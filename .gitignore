@@ -1,0 +1,16 @@
+.gradle/
+build/
+**/build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+captures/
+*.apk
+*.keystore
+*.jks
+data-sources/openskimap/*.geojson
+server/node_modules/
+server/*.db
+server/*.db-*
+server/data/

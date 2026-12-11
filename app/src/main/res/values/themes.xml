@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Always-dark Material3 theme (the app has no light variant). -->
+    <style name="Theme.SkiIn" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/skiin_primary</item>
+        <item name="colorOnPrimary">@color/skiin_on_primary</item>
+        <item name="colorSecondary">@color/skiin_secondary</item>
+        <item name="colorSurface">@color/skiin_surface</item>
+        <item name="colorOnSurface">@color/skiin_text</item>
+        <item name="colorError">@color/skiin_bad</item>
+        <item name="android:colorBackground">@color/skiin_bg</item>
+        <item name="android:windowBackground">@color/skiin_bg</item>
+        <item name="android:statusBarColor">@color/skiin_bg</item>
+        <item name="android:navigationBarColor">@color/skiin_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:textColorPrimary">@color/skiin_text</item>
+        <item name="android:textColorSecondary">@color/skiin_text_dim</item>
+    </style>
+
+    <!-- Full-bleed variant for the GL screens (viewer, avatar editor). -->
+    <style name="Theme.SkiIn.Immersive" parent="Theme.SkiIn">
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+</resources>

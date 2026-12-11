@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Owned by the AVATAR role. -->
+<resources>
+    <string name="avatar_done">סיום</string>
+    <string name="avatar_hint_spin">גררו כדי לסובב את הדמות</string>
+    <string name="avatar_mode_ski">סקי</string>
+    <string name="avatar_mode_board">סנובורד</string>
+    <string name="avatar_part_jacket">מעיל</string>
+    <string name="avatar_part_pants">מכנסיים</string>
+    <string name="avatar_part_helmet">קסדה</string>
+    <string name="avatar_part_goggles">משקפת</string>
+    <string name="avatar_part_gear_ski">מגלשיים</string>
+    <string name="avatar_part_gear_board">קרש</string>
+    <string name="avatar_part_boots">נעליים</string>
+    <string name="avatar_random">הפתעה!</string>
+    <string name="avatar_reset">איפוס</string>
+    <string name="avatar_color_desc">%1$s: %2$s</string>
+    <string-array name="avatar_color_names">
+        <item>אדום</item>
+        <item>כתום</item>
+        <item>צהוב</item>
+        <item>ירוק</item>
+        <item>טורקיז</item>
+        <item>תכלת</item>
+        <item>כחול</item>
+        <item>סגול</item>
+        <item>ורוד</item>
+        <item>לבן</item>
+        <item>אפור</item>
+        <item>שחור</item>
+    </string-array>
+</resources>

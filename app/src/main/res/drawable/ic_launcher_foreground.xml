@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A mountain "drawn" by GPS dots. Safe zone = inner 66dp of the 108dp canvas. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- mountain body -->
+    <path
+        android:fillColor="#2A3F66"
+        android:pathData="M24,76 L46,40 L56,54 L64,44 L84,76 Z" />
+    <!-- snow caps -->
+    <path
+        android:fillColor="#E8EEF9"
+        android:pathData="M46,40 L52.5,49 L48,52 L44,48 L40.5,49 Z" />
+    <path
+        android:fillColor="#E8EEF9"
+        android:pathData="M64,44 L69,52 L65,51 L62,54 L59.5,49.5 Z" />
+    <!-- GPS dots running down the slopes -->
+    <path
+        android:fillColor="#4FC3F7"
+        android:pathData="M44.8,56 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0 M47.8,62 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0 M42.8,67 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0 M46.8,72 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0" />
+    <path
+        android:fillColor="#B388FF"
+        android:pathData="M63,58 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0 M66,64 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0 M63,69 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0 M69,73 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0" />
+</vector>

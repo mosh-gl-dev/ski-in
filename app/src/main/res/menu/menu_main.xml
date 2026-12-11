@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Overflow / debug menu of the main screen (UI role). -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/menu_events"
+        android:title="@string/dbg_events"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/menu_demo_generate"
+        android:title="@string/dbg_demo_generate"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/menu_demo_delete"
+        android:title="@string/dbg_demo_delete"
+        app:showAsAction="never" />
+</menu>

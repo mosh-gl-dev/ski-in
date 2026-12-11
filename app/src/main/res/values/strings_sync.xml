@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Owned by the SYNC role. -->
+<resources>
+    <string name="sync_title">סנכרון לשרת</string>
+    <string name="sync_intro">הסנכרון הוא תוספת בלבד: כל הנקודות נשמרות תמיד בטלפון, וההקלטה ממשיכה גם בלי רשת. שדה כתובת ריק = סנכרון כבוי.</string>
+
+    <string name="sync_section_server">שרת</string>
+    <string name="sync_url_label">כתובת השרת</string>
+    <string name="sync_url_helper">לדוגמה https://ski.example.com — להשאיר ריק כדי לכבות</string>
+    <string name="sync_key_label">מפתח משותף (API key)</string>
+    <string name="sync_wifi_only">לסנכרן רק ב־Wi‑Fi</string>
+    <string name="sync_wifi_only_hint">חוסך גלישה בחו״ל. הנקודות יעלו כשהטלפון יתחבר ל־Wi‑Fi.</string>
+    <string name="sync_pull_history">להוריד גם מסלולים של המכשירים האחרים</string>
+    <string name="sync_pull_history_hint">כל הנקודות של כולם יישמרו גם בטלפון הזה (צורך יותר נתונים). המיקום החי של האחרים מוצג גם בלי זה.</string>
+
+    <string name="sync_btn_save">שמור</string>
+    <string name="sync_btn_test">בדוק חיבור</string>
+    <string name="sync_btn_sync_now">סנכרן עכשיו</string>
+    <string name="sync_btn_reupload">העלה הכול מחדש</string>
+
+    <string name="sync_section_status">מצב</string>
+    <string name="sync_status_disabled">הסנכרון כבוי (לא הוגדרה כתובת שרת).</string>
+    <string name="sync_status_last_ok">סנכרון מוצלח אחרון: %1$s</string>
+    <string name="sync_status_never">עדיין לא בוצע סנכרון מוצלח.</string>
+    <string name="sync_status_error">שגיאה אחרונה: %1$s</string>
+    <string name="sync_status_pending">נקודות שממתינות להעלאה: %1$s</string>
+    <string name="sync_status_pending_none">כל הנקודות של המכשיר הזה הועלו.</string>
+    <string name="sync_status_running">מסנכרן…</string>
+
+    <string name="sync_msg_saved">ההגדרות נשמרו</string>
+    <string name="sync_msg_bad_url">הכתובת חייבת להתחיל ב־http://‎ או https://‎</string>
+    <string name="sync_msg_need_url">קודם צריך להזין כתובת שרת</string>
+    <string name="sync_msg_http_blocked">כתובת שאינה מוצפנת (http) לא נתמכת. השתמשו בכתובת https:// (למשל דרך Caddy או מנהרת cloudflared).</string>
+    <string name="sync_msg_test_not_skiin">משהו עונה בכתובת הזו, אבל זה לא שרת SkiIn (דף כניסה או הפניה?). בדקו את הכתובת.</string>
+    <string name="sync_msg_testing">בודק חיבור…</string>
+    <string name="sync_msg_test_ok">החיבור תקין. מכשירים בשרת: %1$d</string>
+    <string name="sync_msg_test_bad_key">השרת עונה, אבל המפתח המשותף שגוי.</string>
+    <string name="sync_msg_test_fail">אין חיבור לשרת: %1$s</string>
+    <string name="sync_msg_sync_ok">הסנכרון הצליח. הועלו %1$d נקודות ו־%2$d אירועים, הורדו %3$d נקודות.</string>
+    <string name="sync_msg_sync_fail">הסנכרון נכשל: %1$s</string>
+    <string name="sync_msg_sync_busy">סנכרון כבר רץ ברקע. נסה שוב בעוד רגע.</string>
+    <string name="sync_msg_sync_offline">אין חיבור לרשת כרגע. הנקודות יעלו אוטומטית כשתהיה רשת.</string>
+    <string name="sync_msg_sync_wifi">ממתין ל־Wi‑Fi (לפי ההגדרה למעלה).</string>
+    <string name="sync_reupload_title">להעלות הכול מחדש?</string>
+    <string name="sync_reupload_message">כל הנקודות של המכשיר הזה יישלחו שוב לשרת. השרת מתעלם מכפילויות, כך ששום דבר לא ישתכפל. שימושי אחרי החלפת שרת או איפוס שלו.</string>
+    <string name="sync_reupload_confirm">העלה מחדש</string>
+    <string name="sync_cancel">ביטול</string>
+
+    <string name="sync_section_push">התעוררות מרחוק (Firebase) — לא חובה</string>
+    <string name="sync_push_intro">אם השרת רואה שהטלפון הפסיק לשלוח נקודות, הוא שולח הודעת דחיפה שמפעילה מחדש את ההקלטה. צריך פרויקט Firebase; אפשר למשוך את הערכים מהשרת בלחיצה אחת.</string>
+    <string name="sync_fcm_project_label">Project ID</string>
+    <string name="sync_fcm_app_id_label">App ID (‎1:…:android:…‎)</string>
+    <string name="sync_fcm_api_key_label">API key של Firebase</string>
+    <string name="sync_fcm_sender_label">Sender ID (מספר הפרויקט)</string>
+    <string name="sync_btn_fcm_fetch">משוך הגדרות מהשרת</string>
+    <string name="sync_fcm_status_off">דחיפה: לא מוגדרת (מדלגים עליה).</string>
+    <string name="sync_fcm_status_waiting">דחיפה: מוגדרת, ממתין לרישום מול Firebase…</string>
+    <string name="sync_fcm_status_ready">דחיפה: פעילה. המכשיר רשום (%1$s…).</string>
+    <string name="sync_fcm_status_error">דחיפה: שגיאה ברישום — %1$s</string>
+    <string name="sync_msg_fcm_fetching">מושך הגדרות מהשרת…</string>
+    <string name="sync_msg_fcm_fetch_ok">הגדרות הדחיפה התקבלו מהשרת.</string>
+    <string name="sync_msg_fcm_fetch_fail">לא התקבלו הגדרות דחיפה (אין חיבור, או שהשרת לא הוגדר ל־Firebase).</string>
+</resources>

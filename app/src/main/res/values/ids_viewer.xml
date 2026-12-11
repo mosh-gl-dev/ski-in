@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ids of views the viewer creates in code (the gesture test harness finds them by name). Owned by the VIEWER role. -->
+<resources>
+    <item name="viewer_tab_area" type="id" />
+    <item name="viewer_tab_height" type="id" />
+    <item name="viewer_tab_lifts" type="id" />
+    <item name="viewer_tab_places" type="id" />
+    <item name="viewer_tab_piste" type="id" />
+    <item name="viewer_tab_select" type="id" />
+    <item name="viewer_tool_tree" type="id" />
+    <item name="viewer_tool_rock" type="id" />
+    <item name="viewer_tool_hill" type="id" />
+    <item name="viewer_tool_valley" type="id" />
+</resources>

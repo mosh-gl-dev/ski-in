@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Owned by the UI role. Keep the first names below (referenced by the manifest). -->
+<resources>
+    <string name="app_name">סקי-אין</string>
+    <string name="app_name_latin" translatable="false">Ski-In</string>
+    <string name="title_checklist">רשימת בדיקות</string>
+    <string name="title_viewer">תצוגת תלת-ממד</string>
+    <string name="title_avatar">הדמות שלי</string>
+    <string name="title_sync_settings">הגדרות סנכרון</string>
+
+    <!-- ===== common ===== -->
+    <string name="ui_dash" translatable="false">—</string>
+    <string name="ui_ok">אישור</string>
+    <string name="ui_cancel">ביטול</string>
+    <string name="ui_delete">מחק</string>
+    <string name="ui_cannot_open">לא ניתן לפתוח את המסך</string>
+    <string name="ui_age_never">אין עדיין</string>
+    <string name="ui_age_now">עכשיו</string>
+    <string name="ui_age_sec">לפני %1$d שנ׳</string>
+    <string name="ui_age_min">לפני %1$d דק׳</string>
+    <string name="ui_age_hour">לפני %1$d שע׳ ו-%2$d דק׳</string>
+    <string name="ui_age_days">לפני %1$d ימים</string>
+    <string name="ui_dur_min">%1$d דק׳</string>
+    <string name="ui_dur_hour">%1$d שע׳ ו-%2$d דק׳</string>
+
+    <!-- ===== main screen: status ===== -->
+    <string name="main_status_ok">המעקב פועל</string>
+    <string name="main_sub_ok">המיקום מוקלט ברקע. אפשר לנעול את המסך ולשים בכיס.</string>
+    <string name="main_status_problem">בעיה במעקב!</string>
+    <string name="main_status_waiting">ממתין לקליטת GPS…</string>
+    <string name="main_sub_waiting">השירות פועל אבל עוד לא התקבל מיקום עדכני. צא לשטח פתוח.</string>
+    <string name="main_status_off">המעקב כבוי</string>
+    <string name="main_sub_off">שום דבר לא מוקלט. לחץ על ״התחל הקלטה״.</string>
+    <string name="main_status_setup">נדרשת הגדרה ראשונית</string>
+    <string name="main_sub_setup">פתח את רשימת הבדיקות ואשר את ההרשאות כדי שההקלטה תתחיל.</string>
+    <string name="main_problem_not_running">שירות המעקב לא פועל. פתח את רשימת הבדיקות.</string>
+    <string name="main_problem_no_permission">חסרה הרשאת מיקום. פתח את רשימת הבדיקות.</string>
+    <string name="main_problem_location_off">שירותי המיקום במכשיר כבויים. הפעל אותם.</string>
+    <string name="main_problem_no_fix">אין קליטת GPS כבר זמן רב.</string>
+    <string name="main_problem_storage">הנקודות לא נשמרות – אין מקום פנוי בטלפון או שגיאת מסד נתונים. פנה מקום.</string>
+    <string name="main_problem_power_save">אין קליטת GPS ומצב חיסכון בסוללה פועל. כבה את החיסכון בסוללה.</string>
+    <string name="main_problem_fgs_blocked">המערכת חסמה את הפעלת השירות ברקע. השאר את האפליקציה פתוחה לרגע.</string>
+    <string name="main_nickname">מכשיר: %1$s  ✎</string>
+    <string name="main_banner_checklist">%1$d פריטים דורשים טיפול — הקש לתיקון</string>
+
+    <!-- ===== main screen: tiles ===== -->
+    <string name="main_lbl_last_fix">מיקום אחרון</string>
+    <string name="main_lbl_accuracy">דיוק נוכחי</string>
+    <string name="main_lbl_today">נקודות היום</string>
+    <string name="main_lbl_total">סה״כ נקודות</string>
+    <string name="main_lbl_mode">קצב דגימה</string>
+    <string name="main_lbl_battery">חיסכון בסוללה</string>
+    <string name="main_val_accuracy">±%1$s מ׳</string>
+    <string name="main_mode_fast">כל שנייה</string>
+    <string name="main_mode_slow">כל 15 שנ׳ (במנוחה)</string>
+    <string name="main_battery_ok">ללא הגבלה</string>
+    <string name="main_battery_bad">מוגבל!</string>
+
+    <!-- ===== main screen: buttons ===== -->
+    <string name="main_btn_viewer">תצוגת תלת-ממד</string>
+    <string name="main_btn_export">ייצוא</string>
+    <string name="main_btn_import">ייבוא</string>
+    <string name="main_btn_checklist">רשימת בדיקות</string>
+    <string name="main_btn_avatar">הדמות שלי</string>
+    <string name="main_btn_sync">סנכרון</string>
+    <string name="main_btn_start">התחל הקלטה</string>
+    <string name="main_btn_stop">עצור הקלטה</string>
+
+    <!-- ===== main screen: gaps ===== -->
+    <string name="main_gaps_title">חורים בהקלטה ב-24 השעות האחרונות (מעל 2 דק׳)</string>
+    <string name="main_gaps_none">אין חורים ✓</string>
+    <string name="main_gaps_item">%1$s – %2$s  (%3$s)</string>
+    <string name="main_gaps_now">עכשיו</string>
+    <string name="main_gaps_more">ועוד %1$d…</string>
+
+    <!-- ===== main screen: start / stop ===== -->
+    <string name="main_stop_title">לעצור את ההקלטה?</string>
+    <string name="main_stop_msg">המיקום לא יוקלט יותר עד שתלחץ שוב על ״התחל הקלטה״. הנתונים שכבר נאספו נשמרים.</string>
+    <string name="main_stop_yes">עצור</string>
+    <string name="main_stop_no">המשך להקליט</string>
+    <string name="main_need_location">קודם צריך לאשר הרשאת מיקום</string>
+    <string name="main_start_failed">לא ניתן להפעיל את המעקב. פתח את רשימת הבדיקות.</string>
+
+    <!-- ===== nickname ===== -->
+    <string name="main_nick_title_first">ברוך הבא! איך לקרוא למכשיר?</string>
+    <string name="main_nick_title">שם המכשיר</string>
+    <string name="main_nick_msg">השם יופיע בקבצי הייצוא ובתצוגת התלת-ממד, כדי להבדיל בין הטלפונים.</string>
+    <string name="main_nick_hint">למשל: משה, תיק 2</string>
+    <string name="main_nick_save">שמור</string>
+    <string name="main_nick_empty">צריך להזין שם</string>
+
+    <!-- ===== export / import ===== -->
+    <string name="io_export_title">ייצוא כל הנתונים</string>
+    <string name="io_export_choice_share">שיתוף (וואטסאפ, דרייב, בלוטות׳…)</string>
+    <string name="io_export_choice_downloads">שמירה בתיקיית ההורדות</string>
+    <string name="io_exporting">מייצא…</string>
+    <string name="io_importing">מייבא…</string>
+    <string name="io_progress_of">%1$d מתוך %2$d רשומות</string>
+    <string name="io_progress_count">%1$d רשומות</string>
+    <string name="io_progress_lines">%1$d שורות</string>
+    <string name="io_export_done_title">הייצוא הושלם</string>
+    <string name="io_export_failed_title">הייצוא נכשל</string>
+    <string name="io_export_saved">הקובץ נשמר בתיקייה הורדות/SkiIn:\n%1$s</string>
+    <string name="io_export_summary">נקודות: %1$d · אירועים: %2$d · גודל: %3$s</string>
+    <string name="io_export_save_failed">לא ניתן לשמור את הקובץ בתיקיית ההורדות. נסה את אפשרות השיתוף.</string>
+    <string name="io_storage_permission_needed">בלי הרשאת אחסון אי אפשר לשמור בהורדות. אפשר להשתמש בשיתוף.</string>
+    <string name="io_no_share_app">לא נמצאה אפליקציה לשיתוף הקובץ</string>
+    <string name="io_no_picker">לא נמצאה אפליקציה לבחירת קבצים</string>
+    <string name="io_import_file">קובץ %1$d מתוך %2$d</string>
+    <string name="io_import_done_title">סיכום ייבוא</string>
+    <string name="io_import_summary">קבצים: %1$d\nנקודות חדשות: %2$d\nכפילויות (כבר קיימות): %3$d\nשורות פגומות: %4$d\nאירועים חדשים: %5$d\nמכשירים: %6$d\nעריכות מפה: %7$d</string>
+    <string name="io_import_file_error">קובץ %1$d: %2$s</string>
+    <string name="io_import_not_skiin">זה לא קובץ ייצוא של סקי-אין</string>
+    <string name="io_cancelled">הפעולה בוטלה. מה שכבר יובא נשמר.</string>
+    <string name="io_error_title">שגיאה</string>
+
+    <!-- ===== overflow / debug menu ===== -->
+    <string name="dbg_events">100 האירועים האחרונים</string>
+    <string name="dbg_events_empty">אין אירועים</string>
+    <string name="dbg_demo_generate">צור הר הדגמה</string>
+    <string name="dbg_demo_delete">מחק נקודות הדגמה</string>
+    <string name="dbg_demo_delete_confirm">יימחקו רק נקודות ההדגמה. הנתונים האמיתיים לא ייפגעו.</string>
+    <string name="dbg_demo_title">נתוני הדגמה</string>
+    <string name="dbg_demo_generating">יוצר הר הדגמה…</string>
+    <string name="dbg_demo_deleting">מוחק נקודות הדגמה…</string>
+    <string name="dbg_demo_generated">נוצרו %1$d נקודות הדגמה. פתח את תצוגת התלת-ממד כדי לראות אותן.</string>
+    <string name="dbg_demo_deleted">נמחקו %1$d נקודות הדגמה.</string>
+
+    <!-- ===== checklist ===== -->
+    <string name="chk_intro">כדי שההקלטה תעבוד כל היום, גם כשהמסך כבוי והטלפון בכיס, כל הפריטים צריכים להיות ירוקים.</string>
+    <string name="chk_intro_onboarding">עוברים על הרשימה מלמעלה למטה ולוחצים על הכפתור בכל פריט אדום. ברגע ששלוש ההרשאות הראשונות מאושרות, ההקלטה מתחילה מעצמה.</string>
+    <string name="chk_status_running">המעקב פועל ✓</string>
+    <string name="chk_status_missing">חסרות הרשאות חובה</string>
+    <string name="chk_status_stopped">ההקלטה נעצרה ידנית</string>
+    <string name="chk_status_not_running">המעקב עדיין לא פועל</string>
+    <string name="chk_done_checkbox">ביצעתי</string>
+    <string name="chk_btn_continue">המשך</string>
+    <string name="chk_btn_close">סגור</string>
+    <string name="chk_btn_skip">המשך בלי להשלים</string>
+    <string name="chk_started_toast">ההקלטה התחילה</string>
+    <string name="chk_skip_title">להמשיך בלי כל ההרשאות?</string>
+    <string name="chk_skip_msg">בלי מיקום מדויק, מיקום ״כל הזמן״ והתראות, ההקלטה עלולה להיפסק כשהמסך כבוי או אחרי הפעלה מחדש של הטלפון. תמיד אפשר לחזור לרשימת הבדיקות מהמסך הראשי.</string>
+    <string name="chk_skip_yes">המשך בכל זאת</string>
+    <string name="chk_skip_no">חזור לרשימה</string>
+    <string name="chk_need_fine_first">קודם צריך לאשר את הפריט הראשון: מיקום מדויק</string>
+    <string name="chk_bg_title">מיקום ״כל הזמן״</string>
+    <string name="chk_bg_msg">במסך הבא יש לבחור ״כל הזמן״ (Allow all the time) ולהשאיר את ״מיקום מדויק״ פעיל.\n\nבלי זה אנדרואיד עוצר את ההקלטה כשהאפליקציה לא על המסך, והטלפון לא יקליט בתוך התיק.</string>
+    <string name="chk_bg_go">פתח הגדרות</string>
+</resources>

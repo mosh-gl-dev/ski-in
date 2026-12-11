@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Owned by the TRACKING role (tracking and health packages): notification and health-checklist texts. -->
+<resources>
+    <string name="channel_tracking_name">מעקב מיקום</string>
+    <string name="channel_alerts_name">התראות על בעיות במעקב</string>
+    <string name="trk_channel_tracking_desc">ההתראה הקבועה שמראה שהמעקב פועל</string>
+    <string name="trk_channel_alerts_desc">התראה כשהמעקב הפסיק לעבוד וצריך לתקן משהו</string>
+
+    <!-- Ongoing foreground notification -->
+    <string name="trk_notif_title">SkiIn מקליט את המסלול</string>
+    <string name="trk_notif_title_nofix">SkiIn – אין קליטת GPS כרגע</string>
+    <string name="trk_notif_title_problem">SkiIn – המעקב לא פועל, הקישו לתיקון</string>
+    <string name="trk_notif_text_fast">היום %1$d נקודות · אחרונה %2$s</string>
+    <string name="trk_notif_text_slow">היום %1$d נקודות · אחרונה %2$s · במנוחה (כל 15 שניות)</string>
+    <string name="trk_notif_text_waiting">היום %1$d נקודות · ממתין לנקודה ראשונה</string>
+
+    <!-- "Tracking is NOT working" alert -->
+    <string name="trk_problem_title">המעקב לא פועל – הקישו לתיקון</string>
+    <string name="trk_problem_not_running">שירות המעקב נעצר. פתחו את האפליקציה כדי להפעיל אותו מחדש.</string>
+    <string name="trk_problem_no_permission">חסרה הרשאת מיקום. צריך לאשר מיקום מדויק ואת האפשרות ״כל הזמן״.</string>
+    <string name="trk_problem_location_off">שירותי המיקום במכשיר כבויים. הפעילו את המיקום (GPS).</string>
+    <string name="trk_problem_no_fix">אין קליטת GPS כבר זמן רב. בדקו שהמיקום פועל ושהמכשיר לא במצב חיסכון.</string>
+    <string name="trk_problem_storage">הנקודות לא נשמרות! אין מקום פנוי בטלפון או שיש שגיאה במסד הנתונים. פנו מקום (סרטונים, תמונות) ופתחו את האפליקציה.</string>
+    <string name="trk_problem_power_save">אין נקודות GPS כבר יותר מ-10 דקות ומצב חיסכון בסוללה פועל. כבו את החיסכון בסוללה – הוא חוסם את ה-GPS כשהמסך כבוי.</string>
+    <string name="trk_problem_fgs_blocked">אנדרואיד חסם את הפעלת המעקב ברקע. פתחו את האפליקציה פעם אחת כדי לחדש אותו.</string>
+
+    <!-- Health checklist: titles -->
+    <string name="health_fine_title">הרשאת מיקום מדויק</string>
+    <string name="health_background_title">מיקום ״כל הזמן״ (גם ברקע)</string>
+    <string name="health_notifications_title">הרשאת התראות</string>
+    <string name="health_battery_title">ביטול חיסכון בסוללה לאפליקציה</string>
+    <string name="health_location_title">שירותי מיקום פעילים ברמת דיוק גבוהה</string>
+    <string name="health_oem_title">הגדרות סוללה של יצרן המכשיר</string>
+    <string name="health_recents_title">נעילת האפליקציה במסך האפליקציות האחרונות</string>
+
+    <!-- Health checklist: explanations -->
+    <string name="health_fine_expl">האפליקציה דוגמת GPS כל שנייה. בחלון ההרשאה בחרו ״מדויק״ ואז ״בזמן השימוש באפליקציה״.</string>
+    <string name="health_fine_expl_coarse">אושר רק מיקום משוער. היכנסו להרשאות המיקום של האפליקציה והפעילו ״שימוש במיקום מדויק״.</string>
+    <string name="health_background_expl">כדי שהמעקב ימשיך כשהמסך כבוי, אחרי הפעלה מחדש של המכשיר ואחרי שהמערכת סוגרת את האפליקציה, צריך לבחור בהרשאות המיקום ״כל הזמן״ (Allow all the time). אנדרואיד מאפשר זאת רק בשלב שני: לחצו על הכפתור, ובמסך שייפתח בחרו ״כל הזמן״.</string>
+    <string name="health_background_expl_need_fine">קודם אשרו את הרשאת המיקום המדויק (שורה 1), ואז חזרו לכאן ובחרו ״כל הזמן״.</string>
+    <string name="health_background_expl_old">בגרסת האנדרואיד הזו אין צורך בהרשאה נפרדת למיקום ברקע.</string>
+    <string name="health_notifications_expl">ההתראה הקבועה מחזיקה את המעקב בחיים, ודרכה נודיע לכם אם המעקב נעצר.</string>
+    <string name="health_notifications_expl_blocked">ההתראות של האפליקציה חסומות בהגדרות המכשיר. הפעילו אותן.</string>
+    <string name="health_battery_expl">בלי זה אנדרואיד מרדים את האפליקציה כשהמסך כבוי ולא מאפשר לה להתחיל מחדש ברקע. אשרו ״אפשר״ בחלון שייפתח (או בחרו ״ללא הגבלה״ בהגדרות הסוללה של האפליקציה).</string>
+    <string name="health_battery_expl_power_save">\n\nשימו לב: מצב חיסכון בסוללה של המכשיר פעיל כרגע. הוא עלול להפסיק את ה-GPS כשהמסך כבוי – מומלץ לכבות אותו בזמן הגלישה.</string>
+    <string name="health_location_expl">המיקום (GPS) במכשיר חייב להיות פעיל, עם ״דיוק מיקום״ של Google מופעל.</string>
+    <string name="health_recents_expl">טיפ: פתחו את מסך האפליקציות האחרונות, לחצו על הסמל של SkiIn ובחרו ״נעילת האפליקציה״ / ״השאר פתוח״. כך ״סגור הכול״ לא יסגור אותה. אחרי שעשיתם זאת סמנו ״בוצע״.</string>
+
+    <string name="health_oem_expl_samsung">סמסונג: הגדרות ← סוללה ← מגבלות שימוש ברקע ← ״אפליקציות שלעולם לא במצב שינה״ ← הוסיפו את SkiIn.\nבנוסף: הגדרות ← אפליקציות ← SkiIn ← סוללה ← ״ללא הגבלה״.\nכדאי גם לכבות את ״העבר אפליקציות שאינן בשימוש למצב שינה״. בסיום סמנו ״בוצע״.</string>
+    <string name="health_oem_expl_xiaomi">שיאומי / Redmi / POCO: אפשרו ״הפעלה אוטומטית״ (Autostart) ל-SkiIn, ובהגדרות ← אפליקציות ← SkiIn ← חיסכון בסוללה בחרו ״ללא הגבלות״. מומלץ גם לנעול את האפליקציה במסך האפליקציות האחרונות. בסיום סמנו ״בוצע״.</string>
+    <string name="health_oem_expl_huawei">Huawei / Honor: הגדרות ← סוללה ← הפעלת אפליקציות ← SkiIn: כבו את ״ניהול אוטומטי״ והפעילו את שלושת המתגים (הפעלה אוטומטית, הפעלה משנית, פעילות ברקע). בסיום סמנו ״בוצע״.</string>
+    <string name="health_oem_expl_oppo">Oppo / Realme / OnePlus: אפשרו ״הפעלה אוטומטית״ ל-SkiIn, ובהגדרות ← סוללה ← SkiIn אפשרו ״פעילות ברקע״ וכבו ״אופטימיזציה״. נעלו את האפליקציה במסך האפליקציות האחרונות. בסיום סמנו ״בוצע״.</string>
+    <string name="health_oem_expl_vivo">Vivo: אפשרו ל-SkiIn ״הפעלה אוטומטית״ ו״צריכת סוללה גבוהה ברקע״ (הגדרות ← סוללה ← צריכת חשמל גבוהה ברקע). בסיום סמנו ״בוצע״.</string>
+    <string name="health_oem_expl_generic">במסך פרטי האפליקציה ודאו שהסוללה מוגדרת ״ללא הגבלה״ ושאין הגבלת פעילות ברקע. בסיום סמנו ״בוצע״.</string>
+
+    <!-- Health checklist: fix buttons -->
+    <string name="health_fix_grant">אשר הרשאה</string>
+    <string name="health_fix_background">בחר ״כל הזמן״</string>
+    <string name="health_fix_notifications">אפשר התראות</string>
+    <string name="health_fix_battery">בטל חיסכון</string>
+    <string name="health_fix_location">הפעל מיקום</string>
+    <string name="health_fix_oem">פתח הגדרות</string>
+    <string name="health_fix_open_settings">פתח הגדרות</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <queries>
+        <package android:name="app.skiin" />
+    </queries>
+
+    <!-- Instruments itself, so starting it never force-stops the app under test (and its tracking service). -->
+    <instrumentation
+        android:name=".GestureInstrumentation"
+        android:label="SkiIn gesture tests"
+        android:targetPackage="app.skiin.gesturetest" />
+
+    <application
+        android:hasCode="true"
+        android:label="SkiIn gesture test" />
+</manifest>

@@ -1,0 +1,298 @@
+{
+ "findings": [
+  {
+   "severity": "major",
+   "file": "C:\\Users\\mosheg\\AndroidStudioProjects\\SkiIn\\app\\src\\main\\java\\app\\skiin\\viewer\\ViewerCamera.kt",
+   "problem": "גרירה באצבע אחת לא עוקבת אחרי פני השטח: המצלמה מחליקה אופקית בגובה קבוע (panTo/solve), ולכן גרירה במעלה ההר היא בפועל זום פנימה שנתקע, וגרירה במורד מעיפה את המצלמה אל מחוץ להר. אי אפשר להגיע מהבסיס לפסגה בגרירות.",
+   "scenario": "נמדד על RF8Y91HJA4H עם מגע מוזרק (adb shell uinput). מהבסיס (0,0), מרחק 600 מ׳, כיוון הפסגה, 12 גרירות מלאות כלפי מטה (y 700 עד 1700):\n- הטיה 60: ההתקדמות בכל גרירה 303, 227, 160, 122, 94, 67, 47, 33, 22, 16, 11, 8 מ׳. סה״כ 1,111 מ׳ מתוך 2,156 מ׳ עד הפסגה. המרחק לקרקע ירד מ-600 ל-12 מ׳, וגובה העין נשאר 310.\n- הטיה 45: אותה התכנסות, 1,176 מ׳ בסך הכול, מרחק לקרקע 38 מ׳.\n- בסוף המסך כולו שלג לבן בלי שום פרט, והכיתוב \"משבצת = 2 מ׳\": C:\\Users\\mosheg\\AppData\\Local\\Temp\\claude\\3b6a471bc0ce6484\\34fe7ac2-2e68-4e66-b9e1-d32045095ccd\\scratchpad\\ux\\up60_12.png\n- אותו דבר בהטיה 82 אחרי 6 גרירות (מרחק 600 ירד ל-12): C:\\Users\\mosheg\\AppData\\Local\\Temp\\claude\\3b6a471bc0ce6484\\34fe7ac2-2e68-4e66-b9e1-d32045095ccd\\scratchpad\\ux\\c_walk.png\n- בכיוון ההפוך, מהפסגה במרחק 300 מ׳: גרירה אחת מקפיצה את המרחק לקרקע ל-2,273 מ׳, ואחרי 4 גרירות המסך ריק: C:\\Users\\mosheg\\AppData\\Local\\Temp\\claude\\3b6a471bc0ce6484\\34fe7ac2-2e68-4e66-b9e1-d32045095ccd\\scratchpad\\ux\\down_4.png\nבדיקת המחוות לא תופסת את זה כי היא דורשת ש\"pan לא ישנה גובה\".",
+   "fix": "ב-solve() של pan לשמור על גובה העין מעל הקרקע שבמרכז המסך, לא על גובה מוחלט. אחרי כל פתרון אופקי: לדגום את groundZ בנקודת הציר החדשה, להוסיף ל-anchorH את ההפרש מול הדגימה הקודמת (עם החלקה), ולפתור שוב את solveEye כך שהנקודה שנתפסה נשארת מתחת לאצבע. כך המרחק לקרקע (cDist אחרי repivot) נשאר קבוע לאורך הגרירה. לעדכן את בדיקת ה-harness: במקום \"הגובה לא משתנה\" לדרוש \"המרחק לקרקע במרכז המסך לא משתנה ביותר מ-15%\", ולהוסיף תרחיש בסיס-עד-פסגה."
+  },
+  {
+   "severity": "major",
+   "file": "C:\\Users\\mosheg\\AndroidStudioProjects\\SkiIn\\app\\src\\main\\res\\layout\\activity_viewer3d.xml",
+   "problem": "הלוחות שמעל המפה בולעים מגע ושוברים מחוות. viewer_panel_top (חצי-שקוף, כ-55% מרוחב המסך ו-20% מגובהו) ו-viewer_panel_edit מוגדרים clickable=\"true\", ושורת הכפתורים התחתונה היא כפתורים. מחווה שמתחילה עליהם מתה, ומחווה בשתי אצבעות שאחת מהן עליהם מתה או הופכת להזזה.",
+   "scenario": "נמדד על המכשיר במבט מלמעלה, 2000 מ׳:\n- גרירה של 500 פיקסלים באצבע אחת שמתחילה על לוח הנקודות (800,400): המפה זזה 0 מ׳. אותה גרירה משמאל ללוח: 309 מ׳. על מקרא המסלולים: 331 מ׳.\n- צביטה כשאצבע ראשונה על הלוח העליון ושנייה על המפה: שום שינוי.\n- צביטה כשאצבע ראשונה על כפתור \"תצוגה\" ושנייה על המפה: שום זום, ובנוסף הכפתור נלחץ ולוח ההגדרות נפתח. המגעים הבאים שלי נחתו על מחוון \"הגזמת גובה\" ושינו אותו מ-1.5 ל-2.2 בלי שהתכוונתי (החזרתי ל-1.5).\n- אצבע ראשונה על המפה ושנייה על הלוח: המפה זזה (305,1033 אל 363,1137) במקום להתקרב.\n- במצב עריכה הלוח תופס 30% עד 46% מגובה המסך. אגודל על הלוח ואצבע על המפה: שום דבר. מפה קודם ואז אגודל על הלוח: הזזה במקום זום.",
+   "fix": "להפסיק לחלק את האצבעות בין views:\n1. להחליף את viewer_root ב-FrameLayout משלנו שמעביר ל-ViewerTouch את כל זרם המגע, אלא אם ה-ACTION_DOWN נחת על פקד אמיתי (Button, Slider, Switch, שורה לחיצה). ב-onInterceptTouchEvent, כשנוחתת אצבע שנייה והראשונה לא על פקד לחוץ, לבטל את הילדים ולהעביר את המחווה כולה למפה.\n2. להסיר android:clickable מ-viewer_panel_top (כפתור \"חזרה\" ושורות המכשירים נשארים לחיצים), ולהקטין אותו או לאפשר לקפל אותו.\n3. לבטל לחיצת כפתור כשאצבע שנייה נוחתת בזמן שהוא לחוץ."
+  },
+  {
+   "severity": "major",
+   "file": "C:\\Users\\mosheg\\AndroidStudioProjects\\SkiIn\\app\\src\\main\\java\\app\\skiin\\viewer\\TerrainGl.kt",
+   "problem": "קצוות המסלולים חדים רק בזום קרוב. במבט ברירת המחדל (\"הכול\") ובמבט נטוי ממרחק בינוני הם מטושטשים וגבשושיים, וזה מה שנראה \"איכות נמוכה\". ב-shader (סביב שורות 598 עד 604) השוליים הכהים מופעלים רק לפי closeUp, והאטימות היא run * max(t.a, 0.80 * rim). ממרחק rim הוא 0, ולכן הקצה דועך לפי שדה התנועה t.a על פני עשרות פיקסלים.",
+   "scenario": "צילומים טריים מהמכשיר:\n- הטיה 75, 800 מ׳: בשורת פיקסלים y=1000 המעבר שלג-כחול נמרח על כ-30 פיקסלים (c5d9f4, bcd2f2, a6c4ed, 77a2e4, 3f7ddb בדגימה כל 8 פיקסלים). C:\\Users\\mosheg\\AppData\\Local\\Temp\\claude\\3b6a471bc0ce6484\\34fe7ac2-2e68-4e66-b9e1-d32045095ccd\\scratchpad\\ux\\v_800_75.png\n- הטיה 82, 1200 מ׳: מסלולים אדומים עם הילה רכה ומתאר גבשושי. C:\\Users\\mosheg\\AppData\\Local\\Temp\\claude\\3b6a471bc0ce6484\\34fe7ac2-2e68-4e66-b9e1-d32045095ccd\\scratchpad\\ux\\cstart_c.png\n- מבט \"הכול\": קווים רכים ברוחב משתנה, ושולי ההר הם הילה כהה מטושטשת. C:\\Users\\mosheg\\AppData\\Local\\Temp\\claude\\3b6a471bc0ce6484\\34fe7ac2-2e68-4e66-b9e1-d32045095ccd\\scratchpad\\ux\\v_fit_c.png\nמקרוב (12 עד 100 מ׳) הקצה אכן חד, הדמויות והכבלים נקיים. דוח QUALITY בדק רק קלוז-אפים.",
+   "fix": "לנתק את חדות הקצה מהמרחק: לתת לאטימות רצפה בתוך המסלול בכל זום, למשל run * max(t.a, 0.85), כך ש-cover() (פיקסל אחד) קובע את הקצה ולא t.a. להשאיר פס שוליים כהה של פיקסל גם רחוק, במקום להכפיל ב-closeUp. להוסיף mipmaps או סינון אנאיזוטרופי לטקסטורת השדות כדי למנוע מריחה בזווית שטוחה. לצלם מחדש בהטיות 75 ו-82 במרחקים 800 עד 3000 מ׳ ובמבט \"הכול\"."
+  },
+  {
+   "severity": "major",
+   "file": "C:\\Users\\mosheg\\AndroidStudioProjects\\SkiIn\\app\\src\\main\\java\\app\\skiin\\viewer\\EditController.kt",
+   "problem": "כלים שביקשת במפורש מוסתרים מחוץ למסך בשורת הכלים הנגללת, בלי רמז שאפשר לגלול. בקבוצת \"רכבלים\" הכלי \"עמוד\" מוסתר לגמרי.",
+   "scenario": "מיקומי הצ׳יפים שנמדדו על המכשיר (שורת הכלים מתחילה ב-x=51):\n- רכבלים: הצ׳יפ השישי \"עמוד\" נמצא ב-x מ-125- עד 49, כלומר 0 פיקסלים גלויים. חמשת האחרים ממלאים את השורה בדיוק, ואין חץ או דהייה. C:\\Users\\mosheg\\AppData\\Local\\Temp\\claude\\3b6a471bc0ce6484\\34fe7ac2-2e68-4e66-b9e1-d32045095ccd\\scratchpad\\ux\\e_lifts.png\n- מקומות: 6 מתוך 11 מוסתרים (השכרת ציוד, תצפית, סנופארק, מצלמה, הערה ועוד), והחמישי חתוך ב-7 פיקסלים בלבד.\n- אזור: \"אבנים\", \"סלע\" ו\"שלג\" מוסתרים, עם רמז של חצי צ׳יפ.\n- מסלול ומצב: 5 מתוך 10 מוסתרים, כולל כל הסכנות.\nרק אחרי גלילה ידנית \"עמוד\" מופיע: C:\\Users\\mosheg\\AppData\\Local\\Temp\\claude\\3b6a471bc0ce6484\\34fe7ac2-2e68-4e66-b9e1-d32045095ccd\\scratchpad\\ux\\station_modes.png",
+   "fix": "ב-selectGroup להציג את הכלים ברשת של שתי שורות שנשברת (GridLayout או FlexboxLayout) במקום HorizontalScrollView, כך שכל כלי הקבוצה נראים. אם נשארים עם גלילה: להקטין את רוחב הצ׳יפ כך שתמיד מציץ חצי צ׳יפ, ולהוסיף fading edge וחץ בקצה שממנו ממשיכים. בכל מקרה להעביר את \"תחנה\" ו\"עמוד\" לתחילת קבוצת הרכבלים או לוודא ששניהם גלויים."
+  },
+  {
+   "severity": "major",
+   "file": "C:\\Users\\mosheg\\AndroidStudioProjects\\SkiIn\\app\\src\\main\\AndroidManifest.xml",
+   "problem": "מסך התצוגה מסתובב לרוחב (אין screenOrientation, וסיבוב אוטומטי דלוק במכשיר), ובמצב רוחב לוח העריכה מכסה כמעט את כל המפה.",
+   "scenario": "נעלתי זמנית סיבוב לרוחב (cmd window user-rotation lock 1) והחזרתי אחר כך. במצב עריכה, כלי \"גובה\": הלוח תופס y מ-290 עד 1052 מתוך 1080, כ-70% מהגובה, ומהמפה נשאר פס עליון של 290 פיקסלים. עם כרטיס בחירה פתוח הלוח גבוה עוד יותר. C:\\Users\\mosheg\\AppData\\Local\\Temp\\claude\\3b6a471bc0ce6484\\34fe7ac2-2e68-4e66-b9e1-d32045095ccd\\scratchpad\\ux\\land_edit_height.png\nלא בדקתי מחוות במצב רוחב, רק צילומים.",
+   "fix": "הפתרון הקצר: android:screenOrientation=\"portrait\" ל-Viewer3DActivity. לחלופין layout-land שבו לוח העריכה הוא עמודה צרה בצד (כ-320dp) עם גלילה אנכית, והמפה מקבלת את שאר הרוחב."
+  },
+  {
+   "severity": "minor",
+   "file": "C:\\Users\\mosheg\\AndroidStudioProjects\\SkiIn\\app\\src\\main\\java\\app\\skiin\\viewer\\ViewerCamera.kt",
+   "problem": "בהטיה המרבית (82°) גרירה אחת כלפי מעלה מעיפה את המפה קילומטרים, כי הנקודה שנתפסה מוצמדת לאצבע גם כשהיא מתקרבת לאופק.",
+   "scenario": "הטיה 82, מרחק 1200 מ׳, גרירה איטית מ-(540,1800) אל (540,700) בלי fling: המצלמה נסוגה 6,402 מ׳ (ההר ברוחב כ-3 ק״מ) והוא נשאר כתם קטן במרכז. C:\\Users\\mosheg\\AppData\\Local\\Temp\\claude\\3b6a471bc0ce6484\\34fe7ac2-2e68-4e66-b9e1-d32045095ccd\\scratchpad\\ux\\c_0.png\nגרירה מהאופק למטה: 817 מ׳. גרירה הצידה לאורך האופק: 355 מ׳. שתיהן סבירות.",
+   "fix": "להגביל את נסיעת המצלמה במחוות pan אחת (למשל עד פי 1.5 מהמרחק שבתחילתה), או לעצור את ה-y של האצבע לצורכי הפתרון במרחק קבוע מתחת לקו האופק. אפשר גם להוריד את MAX_TILT ל-72 עד 75."
+  },
+  {
+   "severity": "minor",
+   "file": "C:\\Users\\mosheg\\AndroidStudioProjects\\SkiIn\\app\\src\\main\\java\\app\\skiin\\viewer\\ViewerCamera.kt",
+   "problem": "מגע חדש עוצר את אנימציית הזום באמצע (touchDown קורא ל-stopMotion), ולכן הקשות מהירות מאבדות זום. הקשה משולשת נותנת פחות מהקשה כפולה.",
+   "scenario": "נמדד על המכשיר, הקשות של 44 אלפיות שנייה ברווח של 90:\n- הקשה כפולה: ×2.00.\n- שלוש הקשות: ×1.51.\n- שתי הקשות כפולות ברצף: ×3.04 במקום ×4.\n- שלוש הקשות כפולות: ×4.72 במקום ×8.\n- הקשה בשתי אצבעות פעמיים: ×3.22 במקום ×4.",
+   "fix": "ב-touchDown, כשיש zooming פעיל, להשלים את הזום מיד (solvePinch עם exp(zoomLog) המלא) לפני freeze, במקום לקפוא באמצע. לחלופין לצבור את הפקטור הנותר לתוך ה-zoomAt הבא."
+  },
+  {
+   "severity": "minor",
+   "file": "C:\\Users\\mosheg\\AndroidStudioProjects\\SkiIn\\app\\src\\main\\java\\app\\skiin\\viewer\\ViewerTouch.kt",
+   "problem": "בכלי מברשת, צביטה שמתחילה לאט משאירה כתם לא רצוי. ב-ACTION_POINTER_DOWN משיכה ארוכה מ-PAINT_KEEP_MS (450 אלפיות שנייה) נשמרת תמיד, גם אם היא באורך 30 פיקסלים.",
+   "scenario": "כלי \"יער\" במברשת: אצבע ראשונה נוחתת וזזה 35 פיקסלים במשך כ-600 אלפיות שנייה, ואז נוחתת אצבע שנייה וצובטים. הזום עובד, אבל נוספה המלצת יער (56 נהיה 57). כשהאצבע השנייה נוחתת מהר (כ-60 אלפיות שנייה) לא נוסף דבר. \"בטל\" מסיר את הכתם.",
+   "fix": "לשמור את המשיכה רק אם היא גם ארוכה במרחק, למשל אורך המסלול על המסך מעל 48dp. אחרת PAINT_CANCEL. אפשר גם להציג הודעה קצרה \"נוסף אזור\" עם \"בטל\"."
+  },
+  {
+   "severity": "minor",
+   "file": "C:\\Users\\mosheg\\AndroidStudioProjects\\SkiIn\\app\\src\\main\\java\\app\\skiin\\viewer\\Viewer3DActivity.kt",
+   "problem": "הקשה בחלל הריק שמחוץ להר במצב עריכה יוצרת עצם בלתי נראה, קילומטרים מהאתר, בלי שום משוב. הרשומה נשמרת, מיוצאת ומסונכרנת. pickGround נופל למישור אופקי כשאין שטח מתחת לאצבע.",
+   "scenario": "במבט \"הכול\", כלי \"עץ\": הקשה ב-(900,1500) וב-(150,350), שתיהן על הרקע הכהה. המונה עלה מ-56 ל-58, ועל המסך לא נראה שום שינוי. C:\\Users\\mosheg\\AppData\\Local\\Temp\\claude\\3b6a471bc0ce6484\\34fe7ac2-2e68-4e66-b9e1-d32045095ccd\\scratchpad\\ux\\void_after.png\nדיוק ההצבה על ההר עצמו תקין: קצה הסיכה על נקודת ההקשה בהטיות 0 עד 70, וסטייה של עד כ-50 פיקסלים בהטיה 80.",
+   "fix": "ב-EditController.onTap וב-onPaint לדחות נקודה שרחוקה יותר מכ-300 מ׳ מגבולות המשטח או מהנתון הקרוב ביותר, עם הודעה \"הקישו על ההר עצמו\". אם כן מציבים רחוק, להעיף את המצלמה לעצם או להדגיש אותו כדי שייראה."
+  },
+  {
+   "severity": "minor",
+   "file": "C:\\Users\\mosheg\\AndroidStudioProjects\\SkiIn\\app\\src\\main\\java\\app\\skiin\\viewer\\EditController.kt",
+   "problem": "צורה שנמצאת באמצע ציור (מצולע או קו רכבל) נמחקת בשקט ביציאה ממצב עריכה. setEditMode(false) קורא ל-cancelDraft בלי לשאול.",
+   "scenario": "יער במצב מצולע, 5 פינות, ואז מקש \"חזרה\" של המערכת: מצב העריכה נסגר, המונה נשאר 56, והמצולע אבד בלי הודעה ובלי אפשרות לשחזר. לפי הקוד אותו דבר קורה ב\"סיום\" ובמעבר לכלי אחר (setTool), אבל את שני אלה לא הרצתי על המכשיר.",
+   "fix": "כשיש draftN > 0: \"חזרה\" מבטלת קודם את הנקודה האחרונה (כמו \"בטל נקודה\"), או מוצג דיאלוג \"לסגור את הצורה / למחוק / להמשיך\". ב\"סיום\" לסגור אוטומטית צורה חוקית (3 פינות ומעלה, או 2 נקודות לקו)."
+  },
+  {
+   "severity": "minor",
+   "file": "C:\\Users\\mosheg\\AndroidStudioProjects\\SkiIn\\app\\src\\main\\java\\app\\skiin\\viewer\\EditController.kt",
+   "problem": "בכלי \"גובה\", הקשה במקום אחר כשהגבהה כבר נבחרה יוצרת מיד הגבהה נוספת עם ערכי המחוונים האחרונים, במקום לבטל את הבחירה. הטווח מאפשר 300 מ׳ גובה על 10 מ׳ רדיוס, ושינויי הגובה משנים את המשטח לכולם.",
+   "scenario": "הגבהה, גרירת מחוון הגובה ל-193 מ׳ (רוחב 120 מ׳), ואז הקשה אחת במקום אחר במפה: נוצר צריח שני של 193 מ׳ (59 נהיה 60), וכבלי הרכבל מטפסים עליו. C:\\Users\\mosheg\\AppData\\Local\\Temp\\claude\\3b6a471bc0ce6484\\34fe7ac2-2e68-4e66-b9e1-d32045095ccd\\scratchpad\\ux\\hill_second.png",
+   "fix": "כשיש הגבהה נבחרת, הקשה מחוץ לה רק מבטלת את הבחירה, והקשה נוספת יוצרת חדשה. להגביל את יחס הגובה לרדיוס (למשל גובה עד 0.6 מהרדיוס) כדי שלא ייווצרו צריחים."
+  },
+  {
+   "severity": "minor",
+   "file": "C:\\Users\\mosheg\\AndroidStudioProjects\\SkiIn\\app\\src\\main\\res\\layout\\activity_viewer3d.xml",
+   "problem": "הכיתוב \"משבצת = ...\" (viewer_txt_grid) כמעט לא קריא: טקסט אפור עם צל מטושטש ישירות על שלג לבן, וקווי המפה עוברים דרכו.",
+   "scenario": "בכל צילום שבו יש שלג מתחת לפינה השמאלית העליונה, למשל C:\\Users\\mosheg\\AppData\\Local\\Temp\\claude\\3b6a471bc0ce6484\\34fe7ac2-2e68-4e66-b9e1-d32045095ccd\\scratchpad\\ux\\grid_label.png. על רקע כהה (מבט \"הכול\") הוא קריא.",
+   "fix": "לתת ל-viewer_txt_grid את הרקע @drawable/viewer_panel_bg עם ריפוד של 6dp וצבע skiin_text, כמו מקרא המסלולים שמתחתיו."
+  },
+  {
+   "severity": "minor",
+   "file": "C:\\Users\\mosheg\\AndroidStudioProjects\\SkiIn\\app\\src\\main\\java\\app\\skiin\\viewer\\Viewer3DActivity.kt",
+   "problem": "אין גבול להזזה, והזום החוצה מגיע רחוק מדי (setMaxDistance(dist * 5.0)). קל להגיע למסך ריק, ובזום המרבי האתר הוא כתם שמוסתר מתחת לדמויות ולסיכות בגודל המינימלי.",
+   "scenario": "- במבט \"הכול\", שלוש החלקות מהירות שמאלה: המצלמה ב-x=28,271 מ׳ ועל המסך רק רשת כהה. רק \"הכול\" מחזיר.\n- החלקה מהירה אחת (600 פיקסלים ב-90 אלפיות שנייה) גולשת 2.2 רוחבי מסך.\n- זום החוצה עד הסוף (59.7 ק״מ): ההר כולו כ-90 פיקסלים, מתחת ל-4 דמויות וסיכות. C:\\Users\\mosheg\\AppData\\Local\\Temp\\claude\\3b6a471bc0ce6484\\34fe7ac2-2e68-4e66-b9e1-d32045095ccd\\scratchpad\\ux\\q_out.png",
+   "fix": "להגביל את נקודת הציר לתיבת הנתונים ועוד שוליים של חצי מסך, ב-pan וב-fling. להוריד את תקרת הזום לכפי 2 ממרחק ההתאמה. להסתיר או לכווץ דמויות וסיכות כשההר כולו קטן מכרבע מסך."
+  },
+  {
+   "severity": "minor",
+   "file": "C:\\Users\\mosheg\\AndroidStudioProjects\\SkiIn\\app\\src\\main\\java\\app\\skiin\\viewer\\EditGl.kt",
+   "problem": "\"צוק\" ו\"עמק\" לא נראים כמו מה שהם. צוק במצולע מצויר ככתם אפור עם אבנים, זהה ל\"אבנים\". עמק במברשת הוא כתם אפור מטושטש שנראה כמו לכלוך או צל. מרחוק שניהם נראים כמריחות פחם.",
+   "scenario": "C:\\Users\\mosheg\\AppData\\Local\\Temp\\claude\\3b6a471bc0ce6484\\34fe7ac2-2e68-4e66-b9e1-d32045095ccd\\scratchpad\\ux\\stream.png (צוק מרובע ועמק מתחתיו), וגם C:\\Users\\mosheg\\AppData\\Local\\Temp\\claude\\3b6a471bc0ce6484\\34fe7ac2-2e68-4e66-b9e1-d32045095ccd\\scratchpad\\ux\\v_1500_c.png. יער, נחל, מוגלים, רכבלים, תחנות וסיכות נראים טוב וברורים.",
+   "fix": "צוק: לצייר פס סלע תלול לאורך הקצה הנמוך של האזור (קיר עם קווי שבירה כהים) במקום פיזור אבנים. עמק: להסתמך על שינוי הגובה עצמו עם הצללת שקע עדינה וקו תחתית, בלי כתם אפור. לתת לשניהם קצה חד כמו למסלולים."
+  },
+  {
+   "severity": "minor",
+   "file": "C:\\Users\\mosheg\\AndroidStudioProjects\\SkiIn\\gesturetest\\src\\main\\java\\app\\skiin\\gesturetest\\GestureTests.kt",
+   "problem": "בדיקת המחוות נכשלת על ה-build המותקן ב-2 מתוך 75, ומשאירה את ממשק הבדיקה מת.\n- \"pan tilt75 az200 dist500 left\": הגובה השתנה פי 2.149.\n- \"single tap does nothing\": ערכי המצלמה 0 עד 3 השתנו.\n- אחרי ריצה, ה-provider מחזיר \"viewer not open\" אף שהתצוגה פתוחה, עד שסוגרים ופותחים אותה מחדש.",
+   "scenario": "הרצתי am instrument מלא (shots 0) על RF8Y91HJA4H: passed=73 failed=2. הדוח: C:\\Users\\mosheg\\AppData\\Local\\Temp\\claude\\3b6a471bc0ce6484\\34fe7ac2-2e68-4e66-b9e1-d32045095ccd\\scratchpad\\ux\\harness_full.txt\nהסברים מקריאת הקוד, לא אומתו בניסוי מבודד:\n- העלייה: fitClear מעלה את העין ב-SOFT_RISE (1.5%) בכל אירוע מגע כשהיא מתחת ל-comfort, כלומר תלוי בקצב האירועים ולא במרחק. בשחזורים שלי גרירה הצידה נתנה פי 1.00 עד 1.17, ומשיכה אל תוך מדרון פי 1.5 עד 1.7.\n- ההקשה: jump של ה-provider מציב את הציר לפי height.nearest(), והמצלמה עושה repivot לפי ground(), כך שהקשה מזיזה את x, y, z ו-dist.\n- ה-provider: Viewer שנפתח על ידי הבדיקה מאפס את ViewerDebug.current כשהוא נסגר, וה-Viewer המקורי נשאר בלי גישה.",
+   "fix": "- ב-fitClear להפוך את העלייה לתלויה במרחק שהאצבע עברה או בזמן, ורק בגודל החוסר בפועל.\n- ב-GestureProbeProvider.jump להשתמש ב-ground(x, y, 0) ולקרוא ל-repivot מיד, כך שהקשה לא משנה מצב.\n- ב-onResume של Viewer3DActivity לרשום מחדש את ViewerDebug.current.\n- אחרי תיקון הגרירה לפי פני השטח לעדכן את תנאי \"pan changed the height\"."
+  },
+  {
+   "severity": "minor",
+   "problem": "הערת אימות, לא ליקוי: מה נבדק על המכשיר, מה לא, ומה נשאר עליו.\n\nנבדק על RF8Y91HJA4H בלבד, בלי התקנה ובלי שינוי קוד:\n- הבנייה (assembleDebug של app ושל gesturetest) עוברת, וה-APK המותקן זהה ב-md5 לזה שנבנה.\n- ריצה מלאה של בדיקת המחוות: 73 מתוך 75.\n- מגע רב-אצבעות משלי דרך adb shell uinput (מסך מגע וירטואלי), עם קריאת מצב המצלמה מה-provider.\n- כל צילום מסך שציטטתי נצפה.\n\nעבד כמצופה:\n- צביטה, הרמת אצבע אחת והמשך גרירה: בלי קפיצה.\n- סיבוב של 720° במחווה אחת: כיוון 712.2-, מרחק והטיה ללא שינוי, נקודת המרכז נשארה במקומה.\n- 12 סיבובים נפרדים של 60°.\n- זום פנימה עד 12 מ׳ והחוצה עד 59.7 ק״מ.\n- מברשת באצבע אחת: המצלמה לא זזה והיער בדיוק מתחת למסלול האצבע.\n- משיכה ארוכה ואז אצבע שנייה: נשמרת, והצביטה עובדת.\n- מצולע, נחל, עמק, קו רכבל, תחנה, הגבהה עם מחוון, בחירה, פרטים, הזזה, רשימה.\n- \"בטל\" החזיר את המונה ל-56 בכל פעם.\n\nלא נבדק:\n- אצבעות אמיתיות.\n- סימוני 👍/👎, ייצוא, ייבוא, סנכרון.\n- זמני פריים.\n- מחוות במצב רוחב.\n- כלים שלא צוינו: גונדולה, גרירה, מסוע, מסלול מצויר, אזורי מצב, סכנות, הערה.\n- מכשירים אחרים.",
+   "scenario": "מה נשאר על הטלפון:\n- כ-38 המלצות בדיקה שנוצרו ובוטלו, ועוד 3 עצים של ה-harness. מונה ההמלצות חזר ל-56, אבל רשומות המחיקה נשארות ב-map_edits וייכללו בייצוא של TEST3.\n- מחוון \"הגזמת גובה\" שונה בטעות ל-2.2 בגלל ליקוי הלוחות, והוחזר ל-1.5.\n- נעילת הסיבוב הופעלה זמנית והוחזרה (accelerometer_rotation=1, user_rotation=0).\n- קובצי העזר ב-/data/local/tmp נמחקו.\n- בסוף: התצוגה פתוחה במבט \"הכול\", לא במצב עריכה, TrackingService בחזית, אין FATAL EXCEPTION ב-logcat, ו-Gradle daemon נעצר.\n- סקריפטי הבדיקה והצילומים: C:\\Users\\mosheg\\AppData\\Local\\Temp\\claude\\3b6a471bc0ce6484\\34fe7ac2-2e68-4e66-b9e1-d32045095ccd\\scratchpad\\ux",
+   "fix": "אין צורך בתיקון קוד. אם רוצים לנקות את רשומות המחיקה לפני ייצוא מ-TEST3: עריכה > רשימה > \"מחק את כל שלי\". שים לב שזה מוחק גם את 41 המלצות ההדגמה של TEST3."
+  },
+  {
+   "severity": "major",
+   "file": "app/src/main/java/app/skiin/sync/SyncEngine.kt (upload loop, line ~272) + app/src/main/java/app/skiin/viewer/EditController.kt (debugFriends / debugUnfriend, lines 1382-1451)",
+   "problem": "Test map edits are not kept on the phone by sync. EditController.debugFriends says the 'demo-friend*' rows are 'never exported', which holds only for CsvExporter (it skips DeviceIdentity.isDemo). SyncEngine uploads `db.mapEdits().pageAfter(editCursor, room)` for all devices with no demo filter, and server/server.js has no demo filter either. EditController.persist() calls SyncEngine.kick() after every edit, so upload starts as soon as a server URL is set. debugUnfriend only writes tombstones, which are uploaded too. 'Delete demo points' (DemoData) does not touch map_edits.",
+   "scenario": "RF8Y91HJA4H currently holds 10 demo-friend rows, their votes (two of them reject a real TEST3 row), about 41 TEST3-authored demo-scene recommendations and about 100 tombstones. Once a server URL is set on that phone (or if one already is; I did not check the phone), all of it goes to the shared server and every field phone pulls it on its next sync. It can then only be countered with more tombstones.",
+   "fix": "Before sync is enabled on TEST3, hard-delete the test rows: make debugUnfriend call mapEdits().deleteByDevice(\"demo-friend1\") and (\"demo-friend2\") instead of writing tombstones, and remove the TEST3 demo-scene rows and the leftover vote the same way (a debug-only purge command). Check on the phone whether Prefs.serverUrl is set and what the server's /edits returns. Also add `if (DeviceIdentity.isDemo(m.deviceId)) continue` to the map-edit (and vote) upload in SyncEngine; sync/ is frozen for this task, so that one line needs the owner's approval."
+  },
+  {
+   "severity": "major",
+   "file": "app/src/main/java/app/skiin/viewer/Terrain.kt (TerrainBuilder.build, lines 128-163 and 396-405)",
+   "problem": "One map edit placed away from the recorded area lowers the resolution of the whole terrain mesh and piste texture. Every overlay seed within seedLimit = max(3000 m, diagonal of the data) extends the dense raster bbox (minIx..maxIy). When nx*ny exceeds MAX_DENSE (1.2M cells) the mesh cell doubles for the entire resort. The piste texture loses its 2x 'fine' mode above 0.8M texels and doubles its texel above 1.3M.",
+   "scenario": "A resort whose data spans 8 x 6 km builds at a 10 m mesh with a 5 m piste texture. Someone adds a 'parking' pin, or a stray tap while zoomed out, 5 km south-west of the data. The raster becomes about 12.1 x 10.1 km = 1.22M cells, so the mesh drops to 20 m cells and the texture to 10 m texels. This reaches every phone that receives the record via sync or import, which is the 'low quality when zoomed in' complaint again.",
+   "fix": "Do not let seeds drive the raster size. Extend the bbox for a seed only when the raster at the data's own cell size stays within MAX_DENSE and the fine-texture budget; otherwise ignore the seed (EditModel already falls back to HeightField.nearest for objects off the surface). Alternatively accept only seeds within `close` (at most 1200 m) of the data bbox. Add a unit test: data bbox plus one far seed gives the same cs and texCell as without the seed."
+  },
+  {
+   "severity": "major",
+   "file": "app/src/main/java/app/skiin/viewer/EditData.kt (EditConsensus.merge, lines 737-761; PointAcc)",
+   "problem": "The consensus merge collapses one author's own separate objects into a single object. Clustering is only by kind and distance (TREE/ROCK/PYLON 12 m, POI of the same type and NOTE 30 m, STATION 40 m), and an author 'counts once at the mean of what he placed'. That is right for duplicate reports by different people, but it also swallows things the same person deliberately placed next to each other. The unit test oneAuthorCountsOnceHoweverOftenHeTaps pins this behaviour.",
+   "scenario": "(1) The user taps four single trees in a row 10 m apart: two trees are drawn, each halfway between a pair. (2) The user marks the top station of lift A and the bottom station of lift B 30 m apart: one station is drawn in between, with the role of the newer one. (3) Two notes with different text 20 m apart give one pin. Select mode works on the raw rows (findNear), so tapping where a swallowed tree should be selects a row whose drawn object is elsewhere.",
+   "fix": "Never merge two records of the same author. In the cluster search, skip a PointAcc whose byAuthor already contains this author index (start a new cluster) and merge only across different authors. Do not cluster NOTE at all; a note is free text. Change the unit test to assert that one author's two trees 8 m apart stay two, while two authors' trees still merge."
+  },
+  {
+   "severity": "major",
+   "file": "app/src/main/java/app/skiin/viewer/MapEdits.kt (EditModel.outline lines 579-606, resample line 444) + EditController.kt (rebuild, lines 935-947)",
+   "problem": "One degenerate record makes the entire suggestions layer disappear. The scene build and the merge are each wrapped in a single try/catch that returns EditModel.EMPTY / Merged.EMPTY, which also drops every height edit from the terrain. A concrete exception: for a stroke whose points coincide, resample() returns one point (m = 1), and outline()'s end-cap loop then reads line[k2*2+1] with k2 = 1 and throws ArrayIndexOutOfBoundsException.",
+   "scenario": "(a) From the app's own UI: in the piste tool, tap twice on the same spot (geometry is stored to 6 decimals, so points within a few centimetres become identical), press 'finish line', then tap the piste in select mode. selection() calls outline(), the build throws, and all areas, lifts, pins and trees vanish while it is selected. (b) Via sync or import: an AREA with sub 'closed', a radius, and geometry 'lat,lon;lat,lon' with the same point twice. outline() runs for every closed area on every rebuild, so the layer is blank permanently on every phone that receives the row.",
+   "fix": "In outline(), return (or draw a ring) when m < 2. In finishShape/commitStroke, drop consecutive points closer than about 0.2 m and require at least 2 distinct points. In EditModel.build and EditConsensus.merge, put the try/catch around each record or area (log and skip that one) so one bad row cannot blank the rest."
+  },
+  {
+   "severity": "major",
+   "file": "app/src/main/java/app/skiin/viewer/Viewer3DActivity.kt (pickGround, lines 1090-1109)",
+   "problem": "Taps and brush strokes in edit mode are placed with a coarse pick. pickGround marches 260 fixed steps over sMax = min(planeS*3, dist*14) and returns the first sample that is below the ground, with no refinement. The returned point is up to one step beyond the true hit along the ray. ViewerCamera.pickTerrain bisects; this second implementation does not.",
+   "scenario": "At dist 300 m and tilt 52 degrees the step is 3.5 m at screen centre and about 8 m near the top of the screen. At tilt 75 degrees it reaches dist*14/260, about 16 m at 300 m and 54 m at 1000 m. Every brush sample gets an independent overshoot in [0, step). A stream (default radius 4 m) or a piste centreline painted in a tilted view comes out as a zigzag of several metres once viewed from above, and tapped objects land about 10-20 px up-screen from the finger.",
+   "fix": "After the first below-ground sample, bisect between it and the previous sample (about 16 iterations, as in ViewerCamera.pickTerrain). Better, expose the camera's pickTerrain for the goal camera and use it here so there is one pick implementation. Use a step that grows with range instead of a fixed 260 steps."
+  },
+  {
+   "severity": "major",
+   "file": "app/src/main/java/app/skiin/viewer/EditData.kt (merge, lines 746-756), EditController.kt (rebuild; called from Viewer3DActivity.handleLoaded line 532 and onTerrainBuilt line 808), ViewerRenderer.kt (lines 447-472)",
+   "problem": "The edit pipeline will not hold up at thousands of edits; the largest scene tested had 97 rows. (1) Point clustering is O(n^2), and each comparison calls c.x() and c.y(), which iterate a HashMap (two iterator allocations per pair). (2) rebuild() re-merges and re-bakes everything and re-uploads all buffers on every edit, tool change, selection and terrain rebuild, and unconditionally from handleLoaded, which runs on every 5 s tick that brought new GPS rows, so continuously on a recording phone. (3) Single objects (tree, rock, pylon, station) are drawn with one draw call each, plus Matrix ops and a height.ground() lookup, every frame, with no cap and only a far-distance cull. (4) findNear parses every row's geometry string on the UI thread on each tap.",
+   "scenario": "5,000 single-tree or rock records spaced more than 12 m apart give about 12.5M pair checks and 25M iterator allocations per merge, so a rebuild takes on the order of seconds and repeats every few seconds while recording; a newly tapped object appears late. The same data means about 5,000 draw calls per frame on the Mali-G57, which cannot hold 90 fps. These are estimates from reading the code, not measurements.",
+   "fix": "Cluster through a spatial hash (cell = cluster radius, check the 3x3 neighbourhood) and keep running weighted sums in PointAcc so x()/y() are O(1). Skip rebuild() when (rows identity, frame, surface identity, exaggeration, selection, flags) are unchanged; drop the unconditional edit?.rebuild() in handleLoaded and keep the one in onTerrainBuilt. Bake single props into the batched solid/forest buffers, or cap and frustum-cull them, instead of one draw call per object. Cache decoded shapes per editId and timeMs for findNear."
+  },
+  {
+   "severity": "major",
+   "file": "app/src/main/java/app/skiin/viewer/MapEdits.kt (EditModel.scatter, lines 350-378)",
+   "problem": "Large filled forests (and rock or mogul areas) are left bare on their northern part. scatter() sizes the jittered grid to at most cap*1.6 cells over the bounding box, walks it south to north, and returns as soon as `added >= cap`. For a shape that fills more than about 62% of its bbox the cap is hit before the last rows are reached.",
+   "scenario": "A polygon forest of 700 x 700 m gives about 2,880 grid cells, of which about 2,700 are inside the mask. Planting stops at 1,800, roughly two thirds of the way up, so the northern third has the green patch but no trees. A 600 x 600 m square already loses its top rows.",
+   "fix": "Remove the early return. Choose the spacing so the expected count is at most cap (s = sqrt(area/cap) when area/s^2 > cap), or thin evenly by keeping a cell only when hash(gx,gy) < cap/expectedCount. The global MAX_TREES prefix by rank already thins evenly across forests."
+  },
+  {
+   "severity": "minor",
+   "file": "app/src/debug/AndroidManifest.xml, app/src/debug/java/app/skiin/debug/GestureProbeProvider.kt, app/src/main/java/app/skiin/viewer/Viewer3DActivity.kt (registerDebugCamera, lines 828-853)",
+   "problem": "The debug hooks ship to the field. The release variant is clean (provider only in src/debug; receiver and ViewerDebug gated on FLAG_DEBUGGABLE), but the artefact the README tells users to install is SkiIn-debug.apk. It contains the new exported, permission-less provider (authority app.skiin.debug.gesture: open viewer, camera jump, state) and RECEIVER_EXPORTED broadcast actions. Among them, VIEWER_EDITS 'friends' writes fake recommendations and down-votes into map_edits (which then sync, see the first finding), and VIEWER_STRESS allocates a 1M-fix synthetic terrain inside the process that hosts the tracking service.",
+   "scenario": "On a field phone running SkiIn-debug.apk with the viewer open, any installed app (or anyone with adb) can send `app.skiin.debug.VIEWER_EDITS --es cmd friends` and inject rows that hide the user's newest recommendation and propagate through sync, or send VIEWER_STRESS and risk an OutOfMemoryError in the tracking process.",
+   "fix": "Distribute a non-debuggable build to field phones (assembleRelease is already signed with the debug key and installs over the debug build with install -r because the signature is the same; verify once on the test phone). Alternatively protect the provider and receiver with a signature-level permission or RECEIVER_NOT_EXPORTED (adb shell can still reach them when run as the shell user with the permission), and make VIEWER_EDITS inject in memory only."
+  },
+  {
+   "severity": "minor",
+   "file": "app/src/main/java/app/skiin/viewer/Viewer3DActivity.kt (startTerrainBuild / onTerrainBuilt, lines 758-793)",
+   "problem": "A failed terrain build removes the surface and is not retried. When TerrainBuilder.build throws (the catch covers Throwable, so this includes OutOfMemoryError on a large raster with several multi-megabyte temporary arrays), mesh is null but snap is not. onTerrainBuilt still records terrainBuiltVersion/Epoch and builtOverlay as built and queues r.setTerrain(null).",
+   "scenario": "A large area (dense raster near 1.2M cells) on a phone under memory pressure: one build fails, the snow surface disappears while pistes, avatars and edits fall back to raw heights, and nothing rebuilds until the grid version changes. On a phone that is only viewing imported data, that is never.",
+   "fix": "Tell 'grid empty' (snap.n == 0, where clearing the terrain is correct) apart from 'build failed'. On failure keep the previous mesh, do not update terrainBuiltVersion or builtOverlay, and retry once after a delay with a doubled cell size."
+  },
+  {
+   "severity": "minor",
+   "file": "app/src/main/java/app/skiin/viewer/EditData.kt (HeightSource.slopeWidth, lines 439-442)",
+   "problem": "A valley painted with a narrow brush never reaches the depth set on the slider. For a stroke, slopeWidth = max(12, radius), and the mask rises over slopeWidth from the edge, so at the centreline the cover is smoothstep(radius/12). The 1-2-1 blur passes on the 10 m raster reduce it further.",
+   "scenario": "Valley tool, brush radius 6 m, depth slider 8 m: the cover at the centre is 0.5, so the trench is at most 4 m deep before blurring and nearly flat after it. The label still says 8 m.",
+   "fix": "Use slopeWidth = min(max(12, radius), radius) for the mask and scale h so the centreline reaches the requested depth, or enforce a minimum valley brush radius of one mesh cell and say so in the UI. In either case normalise so that cover reaches 1 on the centreline."
+  },
+  {
+   "severity": "minor",
+   "problem": "Informational, not a defect: results of the checks this lens asked for. Room schema: unchanged. Entities.kt, Daos.kt and AppDatabase.kt carry yesterday's timestamps (2026-12-10), version = 1, same four entities, no new columns; all new edit kinds are stored in the existing map_edits columns (kind / geometry / note). A v1 database opens without migration. CSV: CsvFormat.kt is untouched (VERSION 1, the same 12-field M record); new information is carried inside the note field as '~t=..~n=..' with %XX escaping, and old plain notes still parse. Build: `gradlew --no-daemon :app:compileDebugKotlin :app:testDebugUnitTest` succeeded and all 26 unit tests pass; I used --no-daemon so there was no daemon to stop and no other agent's build was affected. I did not find main-thread DB access in the viewer (all reads and writes go through the load and edit executors). GL objects are recreated after context loss from CPU copies kept by DynMesh, TerrainGl tiles and texture, LiftGl and PinGl; this is from reading the code, not from a context-loss test. Empty DB, single point and NaN accuracy paths read as safe. No phone was touched by this review, so nothing here was verified on a device.",
+   "fix": "None needed."
+  }
+ ],
+ "gestures": {
+  "buildOk": true,
+  "summary": "TASK 1 (map gestures) is done: the camera and touch handling were rewritten, and a real multi-touch harness now passes 75/75 scenarios on RF8Y91HJA4H (three consecutive full runs). Only that phone was touched, with `install -r` only; tracking was still a foreground service at the end.\n\n**What was wrong (found by the harness, all fixed)**\n- **Pan was not glued.** The old pan intersected a horizontal plane through the pivot and followed with a 55 ms lag, so on slopes the grabbed point slid away, and near the horizon the pan simply stopped.\n- **Camera hopped or dived into the hill.** Ground clearance was tied to the pivot distance, so re-seating the pivot made the picture jump (287 px measured). On steep ground the camera ended up 52 m under the surface.\n- **Two-finger lock drifted.** Switching zoom or rotation on mid-gesture re-anchored one frame late (11–13 px drift).\n- **Animations opened with a jerk.** The first step of double-tap zoom used the time since the last drawn frame, so about 30% of the zoom happened in one frame.\n- **Coarse picking.** The camera's terrain pick could skip small bumps.\n\n**How it works now**\n- `ViewerCamera.kt` anchors every gesture to the terrain point under the finger and re-solves the camera on each touch event, with no lag.\n  - Pan slides the camera horizontally; pinch and twist keep the midpoint fixed; tilt orbits the ground at screen centre.\n  - Near the horizon the solution is continued linearly instead of exploding.\n  - The camera stays at least 2 m above the snow; when a slope blocks it, it rises or looks steeper.\n  - Zoom-out limit is 5× the fit distance.\n- `ViewerTouch.kt` has a dominant-gesture lock with hysteresis.\n  - Rotation needs 8° normally and 20° once zoom is running; zoom needs 28% once rotation is running.\n  - Every finger-count change re-anchors; a third finger is ignored.\n  - Added double-tap-and-drag zoom and two-finger-tap zoom out.\n- `ViewerRenderer.kt` pulls the near plane in when the eye is low and uses a smoothed distance for fog, clip planes and grid. The depth buffer is 24-bit on this phone.\n\n**Harness**\n- New module `gesturetest` is a self-instrumenting APK that injects events through UiAutomation, one per display frame. It reads the camera through a debug-only provider (`app/src/debug`, authority `app.skiin.debug.gesture`).\n- It is run with `gesturetest\\run.ps1 -Serial <serial>`, documented in the Hebrew README section. I did not run `run.ps1` itself; I ran the same steps from Git Bash.\n- I deliberately did not use `connectedDebugAndroidTest`: it uninstalls the app afterwards, which would wipe the recorded points. The README warns about this.\n- The last report is in `docs\\gesture-test\\report-RF8Y91HJA4H.txt`.\n\n**Things you should know**\n- This phone's display is 90 Hz, so the harness injects at 90 Hz, not the 60 Hz the task named. At 60 Hz the system's touch resampling beats against the frame clock and the app sees a stuttering finger.\n- Drift is measured against the finger position the app received, not the injected one; they differ by up to about 40 px at fling speed because Android resamples.\n- The phone was not in the state the brief described: it has Wi-Fi and is recording real GPS points. I generated the 51,000-point demo mountain and it is still in the database (menu ⋮ > \"מחק נקודות הדגמה\" removes it).\n- The edit-mode test adds three trees and undoes them; the undo leaves three tombstone rows in `map_edits`.\n- `SkiIn-debug.apk` in the project root was replaced with the new build. It contains the exported debug provider (camera state, camera jump, open viewer, a few view positions).\n- No schema change; `tracking`, `sync`, `server`, `health` and `data` were not touched. The Gradle daemon is stopped.",
+  "verified": [
+   "Build: assembleDebug for :app and :gesturetest succeeds; :app:compileReleaseKotlin succeeds",
+   "Full harness run on RF8Y91HJA4H: 75 passed, 0 failed, in three consecutive full runs (two of them after the last camera change)",
+   "One-finger pan, 36 scenarios (tilt 0/45/60/75, eight azimuths, distances 90-3500 m, four directions): grabbed terrain point stays within 0.0-0.8 px of the finger as the app received it; tilt, heading and height unchanged; direction correct",
+   "Pan with a slope rising behind the camera (tilt 75, 500 m): glue holds; tilt only ever goes steeper; no jerk",
+   "Horizon cases at tilt 82 (grab far ground, grab sky, drag from ground into sky): no NaN, no jump, camera travel bounded (249-4135 m at 1200 m distance)",
+   "Pinch in/out, 8 scenarios, centre and off-centre, tilt 0-75: focal point drift under 1 px; tilt and heading change 0.00 deg; zoom factor follows finger spread",
+   "Tilt gesture, 4 scenarios: heading and distance unchanged, screen-centre ground point stays within 0.3 px, range 0 to 82 deg reached, never taken for zoom",
+   "Twist, 4 scenarios: map turns 52-67 deg for 60-75 deg of finger twist (threshold consumed), zoom x1.000, tilt unchanged, focal drift under 0.5 px",
+   "Sloppy pinch+twist+pan, 3 scenarios with noisier fingers: focal drift under 1 px, both zoom and rotation engage",
+   "Transitions (second finger lands mid-pan, first finger lifts mid-pinch, third finger lands and lifts, tilt then one finger pans): 0.0 px picture jump on every finger down/up",
+   "Fling, 5 scenarios: glide decays monotonically to rest in about 1.1-1.2 s, never reverses, no kick at release, travel bounded; a touch stops it",
+   "Double tap zooms x2.00 on the point in about 300 ms; double-tap-and-drag zooms; two-finger tap zooms out x2.00; single tap does nothing",
+   "Resting fingers (one and two, 0.9 s with jitter): camera state unchanged",
+   "Zoom range: from fit distance 11.9 km down to 12 m from a skier (eye 11.7 m above the snow, skier fills the screen in the screenshot) and out to 59.7 km; no early wall",
+   "Eye stays above the terrain in every scenario (minimum clearance check >= 1 m passes)",
+   "Render-on-demand: at least one frame drawn per touch event in every scenario (e.g. 66/63, 91/85)",
+   "Edit mode: one tap adds one object, two quick taps add two and do not zoom, drag and pinch add nothing and still move/zoom the map, undo returns the count to 0, edit mode closes",
+   "Avatar taps: tapping each of the 4 names in the device list flies the camera to within 2 m of that skier, and pan works afterwards",
+   "Screenshots: all 160 before/after shots viewed as contact sheets; pan directions, zoom extremes, tilt limit, edit panel and horizon cases inspected",
+   "After the last run: MainActivity in front, TrackingService still a foreground service, no FATAL EXCEPTION for app.skiin in logcat"
+  ],
+  "notVerified": [
+   "Real human fingers: everything was verified with injected synthetic multi-touch only; subjective feel (thresholds, glide friction, tilt speed) was not judged by a person",
+   "gesturetest\\run.ps1 itself was not executed; the same build/install/instrument steps were run from a Git Bash script",
+   "Events were injected at the display rate (90 Hz on this phone), not at 60 Hz as the task specified; the harness has not been run on a 60 Hz or 120 Hz phone",
+   "Only the demo mountain (51k points, 3 demo skiers plus TEST3) was used; no real resort data and no other terrain shapes",
+   "Portrait only; landscape, rotation mid-gesture and other screen sizes were not tried",
+   "The horizon drag at tilt 82 into a rising slope ends on a nearly featureless snow view (screenshot 074): numerically sane, but whether it reads as acceptable was not judged by a person",
+   "Flakiness beyond three full passes was not measured",
+   "Release APK was only compiled (compileReleaseKotlin), not assembled or installed",
+   "Any rendering or edit-screen changes made by other agents after this build are not covered by these runs"
+  ]
+ },
+ "quality": {
+  "buildOk": true,
+  "summary": "משימה 2 (איכות התצוגה בזום) בוצעה ונבדקה על RF8Y91HJA4H בלבד: קצוות המסלולים חדים וחלקים בכל זום, והתצוגה נשארת ב-90 פריימים לשנייה. מסך העריכה שביקשת בהודעה לא היה חלק מהשלב הזה ולא נגעתי בו.\n\n**מה השתנה**\n- **מסלולים:** הטקסטורה כבר לא תמונה צבועה אלא שדות חלקים (תנועה, שיפוע, אזור עמידה) שה-shader חותך לפי פיקסל המסך. קצה מסלול והגבול כחול/אדום/שחור הם קו חלק ברוחב פיקסל, עם פס כהה דק בשוליים. צורת המסלול כבר לא \"גבשושית\" לפי כמות התנועה בכל תא.\n- **שלג:** תאורה לכל פיקסל, גרעיניות ונצנוצים מטקסטורת רעש קטנה, הצללת שקעים, ושוליים שמתמוססים לרקע (המדרגות שנראו בשולי המשטח נעלמו).\n- **רכבלים:** קו ישר מתחנה לתחנה, שני כבלים עם שקיעה קלה, עמודים עם זרוע ותחנות קצה, ברוחב קבוע בפיקסלים עם קו מתאר.\n- **דמויות:** צל מגע וצל מוטל שנפרשים על פני השטח, קסדה וכפפות עם יותר מצולעים, אותו כיוון אור כמו השלג. מינימום הגודל עלה מ-28dp ל-30dp.\n- **החלקת קצוות:** MSAA ×4 עם נסיגה אוטומטית, גם בעורך הדמות. מיקומים נשלחים ל-GPU יחסית לעין.\n\n**מספרים (הר ההדגמה, 51 אלף נקודות)**\n- משטח: 76,8xx קודקודים, 147,4xx משולשים, 31 אריחים, תא 10 מ׳, טקסטורה 1024×768 ב-5 מ׳, 3 רכבלים. בנייה מלאה 262–293 אלפיות שנייה (לפני: 228–257), משטח ראשון כ-1.4 שניות מתחילת הטעינה.\n- פריימים בזמן גרירה, גלישה, מעוף וזום כפול: ממוצע 11.0–11.4 אלפיות שנייה (מסך 90Hz), אפס פריימים מעל 20. חלון אחד של 99 פריימים במדידת gfxinfo עמד על 12.8. ה-APK הקודם באותו תרחיש: 11.0–11.2.\n- `dumpsys gfxinfo` (שכבת ה-HUD בלבד, לא משטח ה-GL): 2,250 פריימים, 3 janky (0.13%), אחוזון 50 = 11, אחוזון 90 = 20, אחוזון 99 = 25.\n- הגרסה הראשונה שלי עלתה 15.1 אלפיות שנייה בזום קרוב. כל דגימת טקסטורה על מסך מלא עולה כאלפית שנייה ב-GPU הזה, ולכן ירדתי לשתי דגימות לפיקסל ברוב המסך.\n\n**בדיקת המחוות אחרי השינויים: 74 מתוך 75**\n- נכשל `pan tilt75 az200 dist500 left` (\"pan changed the height ×1.97\").\n- זה לא נובע מהעבודה הזו: ה-APK של השלב הקודם נכשל באותו תרחיש 4 מתוך 4 עכשיו. בקוד שלי הוא עבר ב-3 הרצות בודדות עם יחס שנע בין 1.0 ל-1.22.\n- ההשערה שלי, שלא אומתה: הטלפון ממשיך להקליט נקודות אמיתיות והמשטח השתנה מאז הדוח הקודם. זו רגישות של המצלמה ליד האופק מול מדרון, והיא נשארה פתוחה.\n\n**דברים שכדאי לדעת**\n- בזום הקרוב ביותר על מדרון תלול המצלמה מגבילה את ההטיה (ביקשתי 70°, התקבל 32.5°), ולכן אחד הצילומים נקרא `tilt32_slope_limited`.\n- גובה הקרקע שהמצלמה, הדמויות והצללים דוגמים מחושב עכשיו בדיוק כמו המשולשים המצוירים, במקום אינטרפולציה בילינארית.\n- בזום החוצה המקסימלי הדמויות גדולות יחסית להר; זו תוצאה של כלל ה-30dp.\n- בלי mipmaps לטקסטורת המסלולים: בתמונה סטטית בזום החוצה מקסימלי זה נראה תקין, ריצוד בתנועה שם לא נמדד.\n- אין שינוי סכימה, ולא נגעתי ב-tracking, sync, server, health או data. שירות המעקב נשאר ב-foreground, רק `install -r`, ו-Gradle daemon נעצר.\n- `SkiIn-debug.apk` בשורש הפרויקט הוחלף ב-build הסופי.\n\n**קבצים**\n- קוד: `app/src/main/java/app/skiin/viewer/` – `Terrain.kt`, `TerrainGl.kt`, `ViewerEgl.kt` (חדש), `ViewerRenderer.kt`, `ViewerGeo.kt`, `ViewerGl.kt`, `Viewer3DActivity.kt`; `app/src/main/java/app/skiin/avatar/` – `SkierRenderer.kt`, `SkierMesh.kt`, `AvatarPreviewView.kt`.\n- צילומים: `C:\\Users\\mosheg\\AndroidStudioProjects\\SkiIn\\docs\\screens\\q_*.png` (15 קבצים).\n- דוח המחוות: `C:\\Users\\mosheg\\AndroidStudioProjects\\SkiIn\\docs\\gesture-test\\report-RF8Y91HJA4H-after-quality.txt`.\n- תיעוד: סעיף חדש \"איך מצוירת מפת התלת-ממד\" ב-`README.md`, וחתימת `SkierRenderer.draw` ב-`CONTRACTS.md`.",
+  "verified": [
+   "הבנייה (assembleDebug, JDK 17) עוברת; ה-build הסופי מותקן על RF8Y91HJA4H ב-install -r והועתק ל-SkiIn-debug.apk",
+   "MSAA ×4 פעיל במכשיר (logcat: EGL config samples=4, depth 24)",
+   "15 צילומי מסך ב-docs\\screens\\q_*.png: חמש רמות זום (הר שלם, 2500 מ׳, 500 מ׳, 100 מ׳, צמוד לגולש) בשתי הטיות כל אחת, ועוד גבול כחול/אדום מ-12 מ׳, תחנת רכבל וצל דמות; הסתכלתי על כולם",
+   "קצה מסלול שחור צמוד לגולש (14 מ׳): קו חד בלי שיני מסור; תיקנתי שיני מסור שנראו שם בגרסת ביניים",
+   "גבול כחול/אדום מ-40 מ׳ ומ-12 מ׳: קו חד וישר; תיקנתי פס מטושטש ברוחב עשרות פיקסלים שנראה שם בגרסת ביניים",
+   "שולי המשטח מתמוססים לרקע בלי המדרגות של 10 מ׳ שנראו קודם (נבדק גם בערכי פיקסלים)",
+   "צללי הדמויות נראים ורכים על שלג לבן ועל מדרון תלול, בלי חיתוך קשה",
+   "זמני פריים מה-log של הרנדרר (SkiInViewer) בגרירה, גלישה, מעוף וזום כפול בארבע רמות זום: ממוצע 11.0–11.4 אלפיות שנייה, אפס מעל 20; חלון אחד של 99 פריימים ב-12.8",
+   "dumpsys gfxinfo app.skiin בזמן תנועה: 2,250 פריימים, 3 janky (0.13%), אחוזונים 50/90/99 = 11/20/25",
+   "השוואה ל-APK הקודם באותו תרחיש: 11.0–11.2 אלפיות שנייה",
+   "גודל המשטח וזמן הבנייה מה-log: 76,8xx קודקודים, 147,4xx משולשים, 31 אריחים, 262–293 אלפיות שנייה",
+   "בדיקת המחוות המלאה (75 תרחישים) רצה על build שזהה לסופי בקוד המצלמה, המגע ודגימת הגובה: 74 עברו, 1 נכשל",
+   "התרחיש שנכשל נכשל גם ב-APK של השלב הקודם (4 מתוך 4), ועבר 3 מתוך 3 בהרצה בודדת על הקוד שלי",
+   "עורך הדמות נפתח ומצויר תקין עם MSAA",
+   "שירות המעקב ב-foreground בסוף העבודה; מונה הנקודות של TEST3 המשיך לעלות לאורך כל הסשן",
+   "Gradle daemon נעצר"
+  ],
+  "notVerified": [
+   "אחרי בדיקת המחוות המלאה נעשו שני שינויים קוסמטיים ב-shader (שינוי שמות משתנים והערה); על ה-build הסופי הרצתי רק את מדידת הפריימים ושני צילומי מסך, לא את כל 75 התרחישים",
+   "צילומי q_*.png צולמו build אחד לפני שינוי השמות הזה; הציור זהה אבל לא צולמו מחדש",
+   "הסיבה לכישלון התרחיש pan tilt75 az200 dist500 left לא אובחנה; ההשערה שהמשטח השתנה בגלל נקודות אמיתיות חדשות לא נבדקה",
+   "מסלולי הנסיגה לא רצו על שום מכשיר: בלי MSAA, בלי GL_OES_standard_derivatives, ודיוק mediump ב-fragment shader",
+   "מצב עריכה (עצים, סלעים, שטח מוצע) לא צולם אחרי השינויים; רק התרחיש שלו בבדיקת המחוות עבר",
+   "שכבת הנקודות הגולמיות (כבויה כברירת מחדל) לא הודלקה ולא נבדקה מול המשטח החדש",
+   "אזורי עמידה אפורים לא נבדקו מקרוב",
+   "ריצוד של מסלולים דקים בתנועה בזום החוצה מקסימלי לא נמדד; נבדקה רק תמונה סטטית",
+   "אתר גדול מהר ההדגמה (תא רשת של 20 או 40 מ׳) ונתונים אמיתיים מהשטח לא נבדקו",
+   "אובדן הקשר GL (context loss) לא נבדק",
+   "מדידת הפריימים נעשתה עם input swipe של adb ועם אנימציות המעוף והזום הכפול, לא עם צביטה או סיבוב בשתי אצבעות",
+   "הסקריפט gesturetest\\run.ps1 עצמו לא הורץ; הרצתי את am instrument ישירות",
+   "מסך העריכה מההודעה שלך (עצים, נחל, צוק, עמק, אבן, שלג, תחנת רכבל, עמוד) לא טופל בשלב הזה"
+  ]
+ },
+ "editor": {
+  "buildOk": true,
+  "summary": "משימה 3 (מסך עריכת המפה) בנויה ונבדקה על RF8Y91HJA4H בלבד, ב-`install -r` בלבד; המעקב נשאר שירות חזית בסוף. הסכימה של Room לא השתנתה (גרסה 1, בלי Migration).\n\n**מה יש עכשיו**\n- **לוח כלים** בתחתית התצוגה (לחצן \"עריכה\"), בשש קבוצות עם אייקון ותווית בעברית:\n  - אזור: יער, נחל, צוק, עמק, אבנים, שלג, עץ בודד, סלע בודד. מברשת באצבע אחת עם מחוון רוחב, או מצולע בהקשות.\n  - גובה: הגבהה והנמכה עם מחווני גובה ורוחב. משטח השלג עצמו משתנה תוך כדי גרירה.\n  - רכבלים: כיסאות, גונדולה, גרירה, מסוע (קו מתחנה תחתונה דרך עמודים לעליונה), תחנה תחתונה / ביניים / עליונה, עמוד.\n  - מקומות: 10 סוגי סיכות והערת טקסט.\n  - מסלול ומצב: מסלול מצויר ביד עם דרגת קושי, קרח, מוגלים, פודרה, שטח סגור, אזור האטה, 4 סכנות.\n  - בחירה: הזז / פרטים (סוג, שם, הערה) / מחק להמלצה שלי; 👍 / 👎 להמלצה של אחר, שנשמר כרשומה נפרדת.\n- **כללי:** בטל / שחזר, רשימת \"שלי / של אחרים\" עם קפיצה למקום ו\"מחק את כל שלי\", מתג שכבת המלצות, מקש \"חזרה\" יוצא קודם ממצב עריכה.\n- **שילוב ממליצים** הוא פונקציה טהורה (`EditConsensus.merge`): ממוצע למיקומים ולגבהים, רוב לסוגים, הכרעה לפי רוב בכל נקודה בין אזורים סותרים, והמלצה עם יותר קולות נגד מבעד לא מוצגת.\n- **אחסון** בעמודות הקיימות של `map_edits`; רשומות ישנות נקראות כרגיל.\n- **משטח השלג** מתרחב גם למקומות שאף אחד לא גלש בהם כשמסמנים בהם משהו.\n\n**מספרים**\n- 26 בדיקות יחידה עוברות (חוקי השילוב, קידוד, CSV לכל סוג, רשומות מהגרסה הראשונה).\n- פריימים במעוף מצלמה עם 56 המלצות על המפה: 11.4–11.5 אלפיות שנייה, אפס מעל 20; עם השכבה כבויה 11.3–11.6.\n- בניית סצנת ההמלצות: 60–66 אלפיות שנייה ל-73 רשומות, בחוט רקע.\n\n**בדיקת המחוות**\n- ריצה מלאה: 74 מתוך 75. הריצה המלאה האחרונה הייתה לפני שלושה שינויים קטנים שלא נוגעים במגע (מחיקת הכול, הקטנת סיכות ועצמים מרחוק); אחריהם רצו רק 16 תרחישים (עריכה, צביטה, מעברים) וכולם עברו.\n- התרחיש שנכשל הוא \"single tap does nothing\". הוא נכשל באותה צורה גם עם ה-APK שמלפני השינויים שלי (התקנתי אותו ובדקתי), כך שזו לא רגרסיה מהמשימה הזו. למה הוא עבר בריצות הקודמות לא הצלחתי לקבוע; מה שהשתנה מאז הוא שהטלפון התחיל להקליט GPS אמיתי.\n\n**מה נשאר על הטלפון**\n- סצנת הדגמה על הר ההדגמה: 41 המלצות של TEST3, 10 של שני מכשירים מדומים (`demo-friend*`, לא מיוצאות) ו-5 סימונים.\n- ההמלצות של TEST3 כן ייכללו בייצוא שלו, יחד עם כמאה רשומות מחיקה מהבדיקות. למחיקה: עריכה > רשימה > \"מחק את כל שלי\". את המדומות מסירים בפקודת `unfriend` שב-README.\n- בניגוד לתיאור המשימה, TEST3 מקליט עכשיו GPS אמיתי (מעל 2,200 נקודות היום).\n\n**שינויים מחוץ לחבילת התצוגה**\n- `app/build.gradle.kts`: נוספה תלות `junit` לבדיקות.\n- תרחיש העריכה ב-`gesturetest` בוחר עכשיו את כלי העץ לפני ההקשות.\n- `README.md` (מדריך בעברית) ו-`CONTRACTS.md` עודכנו.\n- `SkiIn-debug.apk` בשורש הוחלף בגרסה הסופית.\n- דמון Gradle נעצר.\n\n**קבצים**\n- `C:\\Users\\mosheg\\AndroidStudioProjects\\SkiIn\\app\\src\\main\\java\\app\\skiin\\viewer\\EditController.kt`\n- `C:\\Users\\mosheg\\AndroidStudioProjects\\SkiIn\\app\\src\\main\\java\\app\\skiin\\viewer\\EditData.kt`\n- `C:\\Users\\mosheg\\AndroidStudioProjects\\SkiIn\\app\\src\\main\\java\\app\\skiin\\viewer\\MapEdits.kt`\n- `C:\\Users\\mosheg\\AndroidStudioProjects\\SkiIn\\app\\src\\main\\java\\app\\skiin\\viewer\\EditGl.kt`\n- `C:\\Users\\mosheg\\AndroidStudioProjects\\SkiIn\\app\\src\\test\\java\\app\\skiin\\viewer\\EditConsensusTest.kt`\n- `C:\\Users\\mosheg\\AndroidStudioProjects\\SkiIn\\docs\\screens\\edit_01_palette.png` עד `edit_11_whole_mountain.png`",
+  "verified": [
+   "הבנייה עוברת (assembleDebug) ו-26 בדיקות היחידה עוברות (testDebugUnitTest), גם אחרי השינוי האחרון בקוד שהן מכסות",
+   "על המכשיר, דרך adb: נוצר לפחות אחד מכל סוג – יער, נחל, צוק במצולע, עמק, אבנים, שלג, קרח, מוגלים, פודרה, שטח סגור, אזור האטה, עץ וסלע בודדים, הגבהה והנמכה, ארבעה סוגי רכבל, שלוש תחנות, עמוד, 10 סוגי המקומות (9 מהם נשארו בסצנה הסופית), הערה עם טקסט, 4 סכנות, מסלול מצויר. הסתכלתי על כל צילום מסך",
+   "מחוון הגובה מעוות את משטח השלג תוך כדי גרירה (צילומים באמצע הגרירה ובסופה), ומחוון המברשת משנה את רוחב הציור (40 מ׳ לעומת 120 מ׳)",
+   "במצב עריכה: בכלי בחירה גרירה באצבע אחת מזיזה את המפה; בכלי מברשת אצבע אחת מציירת והמצלמה לא זזה (נמדד במספרי המצלמה); צביטה בשתי אצבעות מקרבת (תרחיש העריכה בבדיקת המחוות עובר)",
+   "בטל, שחזר, הזזה ומחיקה של המלצה שלי (ספירת הרשומות אחרי כל צעד); עריכת פרטים למסלול – שינוי לשחור ושם \"The Wall\" – והמסלול נצבע מחדש",
+   "המלצות של מכשירים אחרים מוצגות: יער ששניים מסכימים עליו, גונדולה ששניים ציירו מתמזגת לאחת, סיכות, הגבהה; סימון 👍 נשמר ומוצג בכרטיס; המלצה שלי עם שני קולות נגד נעלמת מהמפה ומסומנת \"במחלוקת\" ברשימה",
+   "רשימת שלי / של אחרים, קפיצה להמלצה מהרשימה, ו\"מחק את כל שלי\" עם אישור (41 נמחקו, נשארו רק של האחרים)",
+   "שמירה: אחרי כמה התקנות מחדש (התהליך נהרג ועולה) כל הרשומות חזרו וצוירו",
+   "ייצוא אמיתי מהמכשיר: 136 שורות M עם 12 שדות כל אחת, כל הסוגים עם גאומטריה והערות, כולל רשומות מחיקה; רשומות demo לא יוצאו",
+   "ייבוא אמיתי דרך בורר הקבצים של המכשיר, 0 שורות פגומות בכל הפעמים: אותו קובץ שוב (0 שינויים); 41 רשומות שנגזרו מהייצוא תחת מכשיר אחר ובהזזה של כ-800 מ׳ (יובאו וצוירו); קובץ מחיקה שלהן (הוסרו); שחזור 43 הרשומות שלי אחרי \"מחק את כל שלי\"",
+   "מתג השכבה מסתיר הכול כולל שינויי הגובה; מקש \"חזרה\" יוצא קודם ממצב עריכה ואז מהתצוגה",
+   "זמני פריימים במעוף מצלמה עם 56 המלצות: 11.4–11.5 אלפיות שנייה, אפס מעל 20; עם השכבה כבויה 11.3–11.6",
+   "בדיקת המחוות: ריצה מלאה 74 מתוך 75; התרחיש שנכשל נכשל זהה גם עם ה-APK שמלפני השינויים שלי; על ה-APK הסופי רצו 16 תרחישים (עריכה, צביטה, מעברים) וכולם עברו",
+   "קצוות המסלולים האוטומטיים נשארו חדים (השוואת פיקסלים לצילום מתחילת העבודה)",
+   "רק RF8Y91HJA4H היה מחובר ל-adb ורק בו נגעתי; המעקב שירות חזית בסוף"
+  ],
+  "notVerified": [
+   "סנכרון מול שרת לא נבדק (למכשיר אין רשת). הוא משתמש באותה פונקציית מיזוג כמו הייבוא, אבל לא הרצתי אותו",
+   "הריצה המלאה של בדיקת המחוות (75 תרחישים) לא חזרה אחרי שלושת השינויים האחרונים; אחריהם רצו רק 16 תרחישים",
+   "לא קבעתי למה התרחיש \"single tap does nothing\" עבר בריצות הקודמות. בדקתי רק שהוא נכשל זהה גם בלי השינויים שלי",
+   "לא בדקתי בפועל שגרסה ישנה של האפליקציה מתעלמת מהסוגים החדשים בשימוש רגיל; זה נובע מקריאת הקוד הישן, ומריצה קצרה שלו מול הנתונים החדשים שלא קרסה",
+   "אימוג׳י חלופיים למכשירים ישנים (אנדרואיד 8–10) לא נבדקו; נבדק רק אנדרואיד 16",
+   "גבולות עומס לא נבדקו על המכשיר: תקרת 3,500 עצים, מאות אזורים, קווים ארוכים מאוד, אתר גדול עם רשת של 20 מ׳ ומעלה. הסצנה הגדולה ביותר שנבדקה הייתה 97 רשומות",
+   "דילול העצים מרחוק נראה תקין במבט על כל ההר, אבל לא נמדד במספרים",
+   "הזזה של צורה שלמה (אזור או רכבל) ושינוי גודל של אזור קיים במחוונים לא נבדקו על המכשיר; נבדקה הזזה של עץ ושינוי גודל של הגבהה",
+   "ציור במגע אמיתי של אצבע, כולל אצבע שנייה שנוחתת באמצע משיכת מברשת, נבדק רק דרך הזרקת אירועים ולא ביד",
+   "איכות שכדאי לדעת עליה: למסלול מצויר ביד יש שוליים רכים (רשת של 5 מ׳) ולא קצה חד כמו למסלולים האוטומטיים; עמק במברשת צרה נראה כתעלה מוצללת כהה; בזמן גרירת מחוון הגובה המשטח נבנה מחדש ברקע 2–3 פעמים בשנייה (0.3–0.6 שניות לבנייה), והעצמים שעליו מתיישרים באיחור קצר",
+   "נשאר סימון 👍 אחד שלי על רשומת demo שאי אפשר להסיר מהממשק אחרי שהרשומה עצמה מוסרת; הוא לא מוצג"
+  ]
+ }
+}

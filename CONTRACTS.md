@@ -1,0 +1,234 @@
+# SkiIn - contracts between roles
+
+Source of truth = the stub files on disk (each has KDoc describing expected behaviour). This file is the index.
+Package root: `app.skiin` (`app/src/main/java/app/skiin`). Build: Gradle 9.3.1, AGP 8.12.0, Kotlin 2.1.20, KSP 2.1.20-2.0.1, JDK 17, compileSdk/targetSdk 35, minSdk 26, ViewBinding on, `android.nonTransitiveRClass=true` (use `app.skiin.R` for own resources, `com.google.android.material.R` for Material ones).
+
+## Rules for everybody
+
+1. **Never write `/**` or `/*` inside a comment** (e.g. `ui/**`): Kotlin comments nest, the file stops compiling ("Unclosed comment"). Write `ui/..` or "the ui package".
+2. All DAO methods are **blocking** (no `suspend`). Call them from a background thread / `Dispatchers.IO`. Room throws on the main thread.
+3. `data`, `tracking`, `health`, `io` must not import `ui` or `viewer` (nor `avatar`). To open the app use `data.Launcher`. `tracking -> sync.SyncEngine.kick` and `sync -> tracking.TrackingController.ensureRunning` are the only allowed cross links.
+4. Only SCAFFOLD/INTEGRATE edit Gradle files, `AndroidManifest.xml`, `data/..`, `SkiInApp.kt`. Everything the manifest references already exists; **class names and packages below are fixed**.
+5. Do not run Gradle during the Implement phase.
+6. Strings: Hebrew, in your own file. `strings.xml` (UI), `strings_tracking.xml` (TRACKING: tracking + health), `strings_viewer.xml`, `strings_avatar.xml`, `strings_sync.xml`. Names must be unique across files: prefix them (`trk_`, `health_`, `viewer_`, `avatar_`, `sync_`). Existing names that must stay: `app_name`, `title_checklist`, `title_viewer`, `title_avatar`, `title_sync_settings`, `channel_tracking_name`, `channel_alerts_name`.
+7. Layout stubs exist for `activity_main`, `activity_checklist`, `activity_viewer3d`, `activity_avatar_editor`, `activity_sync_settings` (owner replaces them; extra layouts must be prefixed per role: `item_`, `dialog_` for UI, `viewer_`, `avatar_`, `sync_`).
+8. Shared resources (read-only): colors `skiin_bg, skiin_surface, skiin_surface_high, skiin_primary, skiin_on_primary, skiin_secondary, skiin_text, skiin_text_dim, skiin_ok, skiin_bad, skiin_warn`; themes `Theme.SkiIn` (Material3 dark, NoActionBar) and `Theme.SkiIn.Immersive` (viewer); drawable `ic_stat_skiin` (notification small icon); FileProvider authority `app.skiin.fileprovider` (`${applicationId}.fileprovider`), path `cache/exports/`.
+9. RTL: `supportsRtl=true`, but layout direction follows the DEVICE locale. Activities that must be RTL on an English phone set `window.decorView.layoutDirection = View.LAYOUT_DIRECTION_RTL` in onCreate. Use start/end, not left/right.
+
+## data (SCAFFOLD, fully implemented)
+
+```kotlin
+// Entities.kt
+@Entity("points")  data class PointEntity(id: Long = 0, deviceId: String, timeMs: Long, elapsedRealtimeNs: Long = 0,
+    lat: Double, lon: Double, alt: Double? = null, mslAlt: Double? = null, hAcc: Double? = null, vAcc: Double? = null,
+    speed: Double? = null, speedAcc: Double? = null, bearing: Double? = null, provider: String = "",
+    pressureHpa: Double? = null, battery: Int? = null, isMock: Boolean = false)      // UNIQUE(deviceId,timeMs), INDEX(timeMs)
+@Entity("events")  data class EventEntity(id: Long = 0, deviceId: String, timeMs: Long, type: String, detail: String = "") // UNIQUE(deviceId,timeMs,type)
+@Entity("devices") data class DeviceEntity(deviceId: String /*PK*/, nickname: String = "", avatarJson: String = "", updatedMs: Long = 0)
+@Entity("map_edits") data class MapEditEntity(id: Long = 0, editId: String /*UUID, UNIQUE*/, deviceId: String, timeMs: Long, kind: String,
+    lat: Double, lon: Double, radiusM: Double? = null, heightDeltaM: Double? = null, geometry: String = "", note: String = "", deleted: Boolean = false)
+object EventType { SERVICE_START, SERVICE_STOP, BOOT, WATCHDOG_RESTART, TASK_REMOVED, PROVIDER_DISABLED, PROVIDER_ENABLED, PERMISSION_LOST,
+    MODE_CHANGE, NO_FIX_TIMEOUT, LOW_MEMORY, EXPORT, IMPORT, FGS_START_BLOCKED, SOURCE_FALLBACK, DB_ERROR, USER_START, USER_STOP, PUSH_WAKE, SYNC_ERROR, ERROR }
+object MapEditKind { TREE, ROCK, HILL, VALLEY, HEIGHT, NOTE }
+data class PointLite(id, deviceId, timeMs, lat, lon, alt: Double?, mslAlt: Double?, hAcc: Double?, speed: Double?, bearing: Double?)
+data class DeviceSummary(deviceId, pointCount: Long, firstTimeMs: Long, lastTimeMs: Long)
+data class Gap(startMs: Long, endMs: Long) { val durationMs }
+
+// Daos.kt  (all blocking)
+interface PointDao {
+    fun insert(point: PointEntity): Long                    // -1 = duplicate ignored
+    fun insertAll(points: List<PointEntity>): List<Long>    // one transaction; -1 per duplicate
+    fun count(): Long;  fun countSince(sinceMs: Long): Long
+    fun countForDevice(deviceId: String): Long;  fun countForDeviceSince(deviceId: String, sinceMs: Long): Long
+    fun countFiltered(maxHAcc: Double): Long;  fun maxId(): Long
+    fun lastPoint(): PointEntity?;  fun lastPointForDevice(deviceId: String): PointEntity?
+    fun lastPointsForDevice(deviceId: String, n: Int): List<PointEntity>   // newest first
+    fun latestPerDevice(): List<PointEntity>
+    fun pageAfter(afterId: Long, limit: Int): List<PointEntity>            // id > afterId ASC; empty = done
+    fun pageAfterForDevice(deviceId: String, afterId: Long, limit: Int): List<PointEntity>
+    fun litePageAfter(afterId: Long, limit: Int): List<PointLite>
+    fun litePageAfterFiltered(afterId: Long, limit: Int, maxHAcc: Double): List<PointLite>
+    fun timesSince(deviceId: String, sinceMs: Long): List<Long>
+    fun deviceSummaries(): List<DeviceSummary>
+    fun deleteByDevice(deviceId: String): Int
+}
+interface EventDao { insert(e): Long; insertAll(list): List<Long>; count(): Long; pageAfter(afterId, limit); pageAfterForDevice(deviceId, afterId, limit);
+    recent(limit): List<EventEntity> /*newest first*/; since(sinceMs); deleteByDevice(deviceId): Int }
+interface DeviceDao { upsert(d); get(deviceId): DeviceEntity?; all(): List<DeviceEntity>; delete(deviceId): Int }
+interface MapEditDao { insert(e): Long; insertAll(list); upsert(e): Long; get(editId): MapEditEntity?; allActive(); pageAfter(afterId, limit); countActive(): Long; deleteByDevice(deviceId): Int }
+
+// AppDatabase.kt  (skiin.db, WAL, version 1, NO destructive migration)
+AppDatabase.get(context): AppDatabase        // singleton; .points() .events() .devices() .mapEdits()
+AppDatabase.ioExecutor: ExecutorService      // shared single thread for small fire-and-forget writes
+db.upsertDeviceIfNewer(deviceId, nickname, avatarJson, updatedMs)
+db.upsertMapEditIfNewer(edit): Boolean
+db.runInTransaction { ... }                  // Room built-in, for batches
+
+// Prefs.kt   Prefs(context) / Prefs.get(context); file "skiin_prefs"
+var nickname, avatarJson, identityUpdatedMs
+var trackingEnabled (default false, commit()), onboardingDone
+var lastFixTimeMs, serviceHeartbeatMs, lastAccuracyM: Float (-1 = unknown), currentIntervalMs (1000/15000), activeSource ("fused"/"gps")
+var oemStepDone, recentsLockDone, lastExportMs
+var serverUrl, apiKey; val syncEnabled; var syncPointCursor, syncEventCursor, syncMapEditCursor, syncPullCursor, lastSyncOkMs, lastSyncError
+var fcmProjectId, fcmApplicationId, fcmApiKey, fcmSenderId, fcmToken; val fcmConfigured
+getString/putString/getInt/putInt/getLong/putLong/getFloat/putFloat/getBoolean/putBoolean(key, ...)   // role-private settings: prefix keys ("viewer_...")
+registerListener / unregisterListener; val sp: SharedPreferences; key constants Prefs.K_*
+
+// DeviceIdentity.kt
+DeviceIdentity.deviceId(context): String;  shortId(context);  shortOf(deviceId)   // first 8 chars
+DeviceIdentity.nickname(context): String   // never blank (falls back to Build.MODEL)
+DeviceIdentity.setNickname(context, nickname);  avatarJson(context);  setAvatarJson(context, json)
+DeviceIdentity.self(context): DeviceEntity;  fileSafeNickname(context);  persistSelfAsync(context)
+DeviceIdentity.DEMO_DEVICE_ID = "demo"
+
+// EventLog.kt - never throws, async, any thread
+EventLog.log(context, type: String, detail: String = "");  EventLog.error(context, where: String, t: Throwable)
+
+// Gaps.kt
+Gaps.compute(timesAsc: List<Long>, minGapMs = 120_000, windowStartMs = 0, windowEndMs = 0): List<Gap>
+Gaps.recentForThisDevice(context, windowMs = 24h, minGapMs = 2min): List<Gap>   // blocking
+Gaps.startOfTodayMs(): Long
+
+// Launcher.kt - generic PendingIntents (no ui dependency)
+Launcher.pendingIntent(context, requestCode = 1): PendingIntent?      // opens the launcher activity
+Launcher.fixPendingIntent(context, requestCode = 2): PendingIntent?   // opens ChecklistActivity via action "app.skiin.action.FIX_TRACKING"
+Launcher.launchIntent(context): Intent?
+
+// CsvFormat.kt - the one line format for export, import and sync
+// H,<ver>,<deviceId>,<nickname>,<exportTimeMs>,<appVersion>
+// D,<deviceId>,<nickname>,<avatarJson>,<updatedMs>
+// P,<deviceId>,<timeMs>,<elapsedRealtimeNs>,<lat>,<lon>,<alt>,<mslAlt>,<hAcc>,<vAcc>,<speed>,<speedAcc>,<bearing>,<provider>,<pressureHpa>,<battery>,<isMock 0|1>
+// E,<deviceId>,<timeMs>,<type>,<detail>
+// M,<editId>,<deviceId>,<timeMs>,<kind>,<lat>,<lon>,<radiusM>,<heightDeltaM>,<geometry>,<note>,<deleted 0|1>
+// nulls = empty; text RFC-4180 quoted; '#' lines and blank lines ignored; lat/lon 7 decimals, others <= 3.
+CsvFormat.VERSION = 1; FILE_EXTENSION = ".csv.gz"; MIME_TYPE = "application/gzip"
+CsvFormat.encodeHeader(sb, deviceId, nickname, exportTimeMs, appVersion); encodeDevice(sb, d); encodePoint(sb, p); encodeEvent(sb, e); encodeMapEdit(sb, m)  // no '\n' appended
+CsvFormat.headerLine(...), deviceLine(d), pointLine(p), eventLine(e), mapEditLine(m): String
+CsvFormat.decode(line): CsvFormat.Record?   // null = bad line; never throws
+sealed class CsvFormat.Record { Header(version, deviceId, nickname, exportTimeMs, appVersion); Device(device); Point(point); Event(event); MapEdit(edit); Blank; Unknown(type) }
+CsvFormat.exportFileName(fileSafeNickname, deviceIdShort, timeMs): String   // skiin_<nick>_<id8>_<yyyyMMdd_HHmm>.csv.gz
+CsvFormat.split(line): ArrayList<String>; text(sb, s); fixed(sb, v, decimals)
+```
+
+## tracking + health (TRACKING role) - stubs
+
+```kotlin
+enum class TrackingMode(val intervalMs: Long) { FAST(1000), SLOW(15000) }
+enum class TrackingProblem { NONE, NOT_RUNNING, NO_PERMISSION, LOCATION_OFF, NO_FIX, FGS_BLOCKED }
+data class TrackingState(enabled: Boolean, running: Boolean, mode: TrackingMode, source: String, lastFixTimeMs: Long,
+                         lastAccuracyM: Float?, pointsToday: Long, problem: TrackingProblem)
+object TrackingController {
+    val state: StateFlow<TrackingState>
+    val isRunning: Boolean
+    fun start(context): Boolean                      // user/onboarding: enabled=true + start FGS + arm watchdogs
+    fun stop(context)                                // user: enabled=false + stop + cancel watchdogs
+    fun ensureRunning(context, reason: String): Boolean   // guards: boot/alarm/worker/push/app
+    fun onAppStart(context)                          // called by SkiInApp.onCreate on every process start
+    fun isHealthy(context, maxFixAgeMs = 120_000): Boolean
+    internal fun update(transform: (TrackingState) -> TrackingState)
+}
+class TrackingService : Service { ACTION_START, ACTION_STOP, EXTRA_REASON }
+class BootReceiver : BroadcastReceiver
+class WatchdogReceiver : BroadcastReceiver { ACTION_WATCHDOG; schedule(context, delayMs = 10 min); cancel(context) }
+class WatchdogWorker : Worker { UNIQUE_NAME; schedule(context); cancel(context) }
+object Notifications { CHANNEL_TRACKING, CHANNEL_ALERTS, ID_ONGOING = 1001, ID_PROBLEM = 1002; ensureChannels(context); showProblem(context, problem); cancelProblem(context) }
+
+enum class HealthId { FINE_LOCATION, BACKGROUND_LOCATION, NOTIFICATIONS, BATTERY_OPTIMIZATION, LOCATION_SERVICES, OEM_BATTERY, RECENTS_LOCK }
+sealed class HealthFix { object None; class RequestPermissions(permissions: Array<String>, fallback: List<Intent>); class OpenIntents(intents: List<Intent>); object ResolveLocationSettings }
+data class HealthItem(id: HealthId, title: String, explanation: String, ok: Boolean, critical: Boolean, fixLabel: String, fix: HealthFix, manual: Boolean = false)
+object HealthChecks {
+    fun evaluate(context): List<HealthItem>          // 7 rows, HealthId order
+    fun allCriticalOk(context): Boolean
+    fun hasFineLocation(context); hasBackgroundLocation(context); hasNotificationPermission(context); isIgnoringBatteryOptimizations(context); isLocationEnabled(context): Boolean
+    fun resolveLocationSettings(activity: Activity, requestCode: Int)
+    fun setManualDone(context, id: HealthId, done: Boolean)
+    fun oemIntents(context): List<Intent>;  fun appDetailsIntent(context): Intent
+}
+```
+Other tracking classes (LocationSource, AdaptiveRate, ...) are private to the role. The manifest has no `<queries>`; OEM deep links use explicit components inside try/catch (startActivity works without package visibility; `resolveActivity` does not - do not rely on it).
+
+## io + ui (UI role) - stubs
+
+```kotlin
+fun interface IoProgress { fun onProgress(done: Long, total: Long) }      // io/CsvExporter.kt
+object CsvExporter {                                                      // blocking, never throws
+    data class Result(file: File?, points: Long, events: Long, bytes: Long, error: String?) { val ok }
+    fun fileName(context): String
+    fun writeTo(context, out: OutputStream, progress: IoProgress? = null): Result
+    fun exportToCache(context, progress: IoProgress? = null): Result      // cacheDir/exports/<fileName>
+    fun saveToDownloads(context, file: File): Uri?
+    fun shareIntent(context, file: File): Intent
+}
+object CsvImporter {                                                      // blocking, never throws
+    data class Summary(inserted: Long, duplicates: Long, badLines: Long, events: Long, devices: Int, mapEdits: Long, error: String?) { val ok; operator plus }
+    fun importStream(context, input: InputStream, progress: IoProgress? = null): Summary
+    fun importUri(context, uri: Uri, progress: IoProgress? = null): Summary
+}
+class MainActivity : AppCompatActivity          // launcher
+class ChecklistActivity : AppCompatActivity { EXTRA_ONBOARDING }
+```
+MainActivity launches the other screens with plain intents: `Viewer3DActivity`, `AvatarEditorActivity`, `SyncSettingsActivity`; debug menu calls `DemoData.generate/delete` off the main thread.
+
+## viewer (VIEWER role) - stubs
+
+```kotlin
+class Viewer3DActivity : AppCompatActivity      // theme Theme.SkiIn.Immersive, handles its own config changes
+object DemoData { DEMO_DEVICE_ID = "demo"; fun generate(context): Int; fun delete(context): Int }   // blocking
+```
+Avatars: one per device at `points().latestPerDevice()` + `RemoteDevices.latest` (newest wins), config = `AvatarConfig.forDevice(deviceId, avatarJson)` where avatarJson comes from `devices()` / RemoteDevice; own device: `AvatarConfig.load(context)`.
+
+## avatar (AVATAR role)
+
+```kotlin
+data class AvatarConfig(mode: Mode = SKI, jacket: Int, pants: Int, helmet: Int, goggles: Int, gear: Int, boots: Int) {   // ARGB ints; implemented baseline
+    enum class Mode { SKI, SNOWBOARD }
+    fun toJson(): String                         // {"m":"ski"|"board","j":"#RRGGBB","p":..,"h":..,"g":..,"s":..,"b":..}
+    companion { DEFAULT; PALETTE: IntArray (12); fromJson(json: String?, fallback = DEFAULT); forDevice(deviceId, json: String?); load(context); save(context, config) }
+}
+class SkierRenderer {                             // GL thread only, one instance per GL context
+    fun onSurfaceCreated()
+    fun draw(viewProj: FloatArray /*16, column-major*/, worldPos: FloatArray /*x east, y north, z up, metres; feet*/, headingDeg: Float /*0 = north, clockwise*/,
+             scaleMeters: Float /*character height*/, config: AvatarConfig, lightDir: FloatArray /*towards the light*/,
+             slopeX: Float = 0f, slopeY: Float = 0f /*ground slope the figure leans with*/,
+             groundSlopeX: Float = slopeX, groundSlopeY: Float = slopeY /*true ground slope, for the flat shadows*/,
+             ground: Ground? = null /*when given, the shadows are draped over the real surface*/)
+    fun interface Ground { fun z(x: Float, y: Float): Float }   // ground height in the space of worldPos, NaN = unknown
+    fun release()
+}
+class AvatarEditorActivity : AppCompatActivity
+```
+GL state contract for `draw`: entry = DEPTH_TEST on, depth mask on, BLEND off, CULL_FACE off; draw restores exactly that, unbinds buffers, disables its attrib arrays and POLYGON_OFFSET_FILL. The caller re-binds its own program afterwards.
+
+## sync (SYNC role) - stubs
+
+```kotlin
+data class SyncResult(ok: Boolean, uploadedPoints: Long, uploadedEvents: Long, pulledPoints: Long, message: String)
+object SyncEngine { fun kick(context); fun syncNow(context): SyncResult /*blocking*/; fun reschedule(context) }
+class SyncWorker : Worker { UNIQUE_PERIODIC, UNIQUE_ONESHOT }
+class HttpBackend(baseUrl: String, apiKey: String) { data class Response(code: Int, body: String) { val ok }; get(path); postGzip(path, bytes); postJson(path, json) }   // internal, free to change
+data class RemoteDevice(deviceId, nickname, avatarJson, lat: Double, lon: Double, alt: Double?, bearing: Double?, timeMs: Long)
+object RemoteDevices { val latest: StateFlow<List<RemoteDevice>>; fun start(context); fun stop() }
+object PushWake { fun initIfConfigured(context): Boolean; fun fetchConfigAndInit(context, onDone: ((Boolean) -> Unit)? = null) }
+class PushWakeService : FirebaseMessagingService      // {"cmd":"wake"} -> TrackingController.ensureRunning(ctx, "push")
+class SyncSettingsActivity : AppCompatActivity
+```
+Firebase: `firebase-messaging` (BOM 34.18.0) without the google-services plugin. The manifest REMOVES `FirebaseInitProvider` and sets `firebase_messaging_auto_init_enabled=false`; nothing initialises Firebase until `PushWake.initIfConfigured` calls `FirebaseApp.initializeApp(context, FirebaseOptions)`. `SkiInApp.onCreate` calls it on every process start (so the default app exists before `PushWakeService` receives a message). `usesCleartextTraffic=true` so a LAN `http://` test server works.
+Suggested server endpoints are listed in `sync/HttpBackend.kt` (POST /batch, GET /latest, /points, /config, /health, POST /token); SYNC owns both sides and may change them.
+
+## App start order (`SkiInApp.onCreate`, every process start, each step in try/catch)
+
+1. `DeviceIdentity.persistSelfAsync(this)`
+2. `TrackingController.onAppStart(this)`
+3. `PushWake.initIfConfigured(this)`
+
+`SyncEngine.reschedule` is NOT called from app start by SCAFFOLD; SYNC should call it from `PushWake.initIfConfigured` or ask INTEGRATE to add it.
+
+## Map edit mode (requested by the owner, not part of the v1 screens)
+
+The owner wants an "edit map" mode: pick a tool (tree, hill, valley, height brush ...), tap/draw on the map, and have each user's suggestion recorded; one author = taken as is, several authors = all considered. Only the data layer exists for it today: `MapEditEntity` / `MapEditDao` / `AppDatabase.upsertMapEditIfNewer`, CSV record `M`, `Prefs.syncMapEditCursor`. Exporter, importer and sync should already carry `M` records so the feature can be added later without a migration or format change.
+
+## Integration notes (INTEGRATE)
+
+- **Map edit mode** lives in the viewer: `viewer/EditController.kt` (palette + interaction), `viewer/EditData.kt` (pure: kinds, storage codec, geometry, `EditConsensus.merge`), `viewer/MapEdits.kt` (`EditModel`: meshes), `viewer/EditGl.kt` (catalogue, pins). No schema change: new kinds (`AREA`, `LIFT`, `STATION`, `PYLON`, `POI`, `PISTE`, `VOTE`) use the existing columns, see the table at the top of `EditData.kt` (`geometry` = `lat,lon;lat,lon`, `note` = `~t=sub~n=name~x=text~r=target`; a note without a leading `~` is plain text). `MapEditKind` in `data/Entities.kt` still lists only the first kinds; the viewer's `EditKind` is the full list. Every change is written as `mapEdits().upsert(copy(id = 0))` with a fresh `timeMs`; a withdrawal is a tombstone row (`deleted = true`); a vote is its own row with the deterministic id `v:<voter>:<target editId>`. Records travel as `M` lines in export, import and sync (`upsertMapEditIfNewer`). Height suggestions are built into the surface: `TerrainBuilder.build(snapshot, HeightOverlay)`. JVM tests: `app/src/test/java/app/skiin/viewer/EditConsensusTest.kt` (`gradlew :app:testDebugUnitTest`).
+- `DeviceIdentity.isDemo(deviceId)` is true for `demo`, `demo-2`, `demo-3`; the exporter skips all of them (sync only uploads this device's own rows).
+- Manifest: `USE_EXACT_ALARM` + `SCHEDULE_EXACT_ALARM` (maxSdk 32) for the watchdog alarm; cleartext HTTP is allowed only for `127.0.0.1` / `localhost` / `10.0.2.2` (`res/xml/network_security_config.xml`). A real server must be HTTPS.

@@ -1,0 +1,14 @@
+{
+  "name": "skiin-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SkiIn sync server: stores GPS point batches, serves latest positions, sends FCM wake pushes. Zero dependencies.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "license": "UNLICENSED"
+}
