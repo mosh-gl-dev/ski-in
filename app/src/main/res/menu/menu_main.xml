@@ -3,6 +3,10 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
+        android:id="@+id/menu_about"
+        android:title="@string/title_about"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/menu_events"
         android:title="@string/dbg_events"
         app:showAsAction="never" />

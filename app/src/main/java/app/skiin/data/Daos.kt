@@ -66,18 +66,30 @@ interface PointDao {
 
     /** Light cursor paging for the viewer (all accuracies). */
     @Query(
-        "SELECT id, deviceId, timeMs, lat, lon, alt, mslAlt, hAcc, speed, bearing " +
+        "SELECT id, deviceId, timeMs, lat, lon, alt, mslAlt, hAcc, speed, bearing, isMock " +
             "FROM points WHERE id > :afterId ORDER BY id ASC LIMIT :limit"
     )
     fun litePageAfter(afterId: Long, limit: Int): List<PointLite>
 
     /** Light cursor paging for the viewer, only fixes with hAcc <= [maxHAcc] (null hAcc excluded). */
     @Query(
-        "SELECT id, deviceId, timeMs, lat, lon, alt, mslAlt, hAcc, speed, bearing " +
+        "SELECT id, deviceId, timeMs, lat, lon, alt, mslAlt, hAcc, speed, bearing, isMock " +
             "FROM points WHERE id > :afterId AND hAcc IS NOT NULL AND hAcc <= :maxHAcc " +
             "ORDER BY id ASC LIMIT :limit"
     )
     fun litePageAfterFiltered(afterId: Long, limit: Int, maxHAcc: Double): List<PointLite>
+
+    /**
+     * Newest good moving fixes of one device inside a box that carry only an ellipsoid altitude
+     * (for measuring its altitude datum against official run elevations, logic.AltitudeBias).
+     */
+    @Query(
+        "SELECT id, deviceId, timeMs, lat, lon, alt, mslAlt, hAcc, speed, bearing, isMock FROM points " +
+            "WHERE deviceId = :deviceId AND mslAlt IS NULL AND alt IS NOT NULL AND hAcc IS NOT NULL AND hAcc <= 12 " +
+            "AND speed > 2 AND lat BETWEEN :south AND :north AND lon BETWEEN :west AND :east " +
+            "ORDER BY id DESC LIMIT :limit"
+    )
+    fun ellipsoidSample(deviceId: String, south: Double, north: Double, west: Double, east: Double, limit: Int): List<PointLite>
 
     @Query("SELECT COUNT(*) FROM points WHERE hAcc IS NOT NULL AND hAcc <= :maxHAcc")
     fun countFiltered(maxHAcc: Double): Long

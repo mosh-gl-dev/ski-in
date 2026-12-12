@@ -11,4 +11,24 @@
     <item name="viewer_tool_rock" type="id" />
     <item name="viewer_tool_hill" type="id" />
     <item name="viewer_tool_valley" type="id" />
+    <item name="viewer_tool_hand" type="id" />
+    <item name="viewer_tool_forest" type="id" />
+    <item name="viewer_tool_chair" type="id" />
+    <item name="viewer_tool_restaurant" type="id" />
+    <item name="viewer_tool_piste" type="id" />
+    <item name="viewer_opt_0" type="id" />
+    <item name="viewer_opt_1" type="id" />
+    <item name="viewer_opt_2" type="id" />
+    <item name="viewer_opt_3" type="id" />
+    <item name="viewer_card_delete" type="id" />
+    <item name="viewer_card_copy" type="id" />
+    <item name="viewer_card_details" type="id" />
+    <item name="viewer_card_type" type="id" />
+    <item name="viewer_card_up" type="id" />
+    <item name="viewer_card_down" type="id" />
+    <item name="viewer_sheet_close" type="id" />
+    <item name="viewer_sheet_back" type="id" />
+    <item name="viewer_coach" type="id" />
+    <item name="viewer_coach_skip" type="id" />
+    <item name="viewer_coach_next" type="id" />
 </resources>

@@ -313,7 +313,7 @@ internal class DynMesh {
      * Caller has the flat program bound and both attribute arrays enabled. Leaves GL_ARRAY_BUFFER bound to 0.
      * [limit] >= 0 draws only that many vertices from the start of the buffer.
      */
-    fun draw(mode: Int, aPos: Int, aColor: Int, limit: Int = -1) {
+    fun draw(mode: Int, aPos: Int, aColor: Int, limit: Int = -1, spans: IntArray? = null, spanCount: Int = 0) {
         val b = buf ?: return
         if (vertexCount == 0) return
         if (vbo == 0) {
@@ -331,7 +331,16 @@ internal class DynMesh {
         }
         GLES20.glVertexAttribPointer(aPos, 3, GLES20.GL_FLOAT, false, 28, 0)
         GLES20.glVertexAttribPointer(aColor, 4, GLES20.GL_FLOAT, false, 28, 12)
-        GLES20.glDrawArrays(mode, 0, if (limit in 0 until vertexCount) limit else vertexCount)
+        if (spans != null) {
+            // only the parts of the buffer that can be on screen (see CullRanges)
+            for (i in 0 until spanCount) {
+                val first = spans[i * 2]
+                val cnt = min(spans[i * 2 + 1], vertexCount - first)
+                if (first >= 0 && cnt > 0) GLES20.glDrawArrays(mode, first, cnt)
+            }
+        } else {
+            GLES20.glDrawArrays(mode, 0, if (limit in 0 until vertexCount) limit else vertexCount)
+        }
         GLES20.glBindBuffer(GLES20.GL_ARRAY_BUFFER, 0)
     }
 }

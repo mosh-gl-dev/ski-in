@@ -40,7 +40,13 @@ import app.skiin.data.Prefs
 import app.skiin.databinding.ActivityMainBinding
 import app.skiin.databinding.DialogProgressBinding
 import app.skiin.health.HealthChecks
+import app.skiin.io.AutoBackup
 import app.skiin.io.CsvExporter
+import app.skiin.logic.LocationLogic
+import app.skiin.logic.SamplingPolicy
+import app.skiin.logic.Zone
+import app.skiin.resorts.ResortBrowserActivity
+import app.skiin.resorts.Resorts
 import app.skiin.sync.SyncSettingsActivity
 import app.skiin.tracking.TrackingController
 import app.skiin.tracking.TrackingMode
@@ -127,9 +133,28 @@ class MainActivity : AppCompatActivity() {
         b.statTotal.label.setText(R.string.main_lbl_total)
         b.statMode.label.setText(R.string.main_lbl_mode)
         b.statBattery.label.setText(R.string.main_lbl_battery)
+        b.statBackup.label.setText(R.string.main_lbl_backup)
+        // tapping the backup row writes one right now (and proves that it works)
+        b.statBackup.root.setOnClickListener {
+            Ux.tick(it)
+            backupNow()
+        }
+        LocationLogic.restore(this)
+        b.fullRate.isChecked = LocationLogic.fullRateEverywhere(this)
+        b.fullRate.setOnCheckedChangeListener { v, on ->
+            if (v.isPressed) Ux.tick(v)
+            LocationLogic.setFullRateEverywhere(this, on)
+        }
+        b.btnResorts.setOnClickListener {
+            Ux.tick(it)
+            open(ResortBrowserActivity::class.java)
+        }
+        // the index loads in the background (the tracking service usually has it already)
+        Resorts.warm(this)
 
         b.toolbar.setOnMenuItemClickListener { item ->
             when (item.itemId) {
+                R.id.menu_about -> open(AboutActivity::class.java)
                 R.id.menu_events -> showEvents()
                 R.id.menu_demo_generate -> io.demoGenerate()
                 R.id.menu_demo_delete -> confirmDeleteDemo()
@@ -180,8 +205,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         b.footer.text = try {
-            val version = packageManager.getPackageInfo(packageName, 0).versionName ?: ""
-            "v$version  ·  ${DeviceIdentity.shortId(this)}"
+            "v${app.skiin.data.BuildInfo.full}  ·  ${DeviceIdentity.shortId(this)}"
         } catch (_: Throwable) {
             ""
         }
@@ -387,6 +411,30 @@ class MainActivity : AppCompatActivity() {
 
         b.nickname.text = getString(R.string.main_nickname, DeviceIdentity.nickname(this))
 
+        // ---- where we are relative to the ski areas (logic package), and what that does to the sampling
+        val z = LocationLogic.state.value
+        val zoneText: String? = when {
+            !enabled -> null
+            z.reason == SamplingPolicy.REASON_FULL_RATE && z.zone == Zone.INSIDE && !z.inResort -> getString(R.string.main_zone_full_rate)
+            z.reason == SamplingPolicy.REASON_SKI_MOTION -> getString(R.string.main_zone_ski_motion)
+            !z.known -> null
+            z.inResort -> getString(R.string.main_zone_inside, z.resortName)
+            z.zone == Zone.NEAR -> getString(R.string.main_zone_near, z.resortName, nearKm())
+            z.zone == Zone.FAR -> getString(R.string.main_zone_far)
+            else -> null
+        }
+        if (zoneText == null) {
+            b.zoneLine.visibility = View.GONE
+        } else {
+            if (b.zoneLine.text.toString() != zoneText) b.zoneLine.text = zoneText
+            b.zoneLine.visibility = View.VISIBLE
+        }
+        val idx = Resorts.peekIndex()
+        if (idx != null && !resortsCounted) {
+            resortsCounted = true
+            b.resortsSub.text = getString(R.string.main_resorts_sub_n, formatCount(idx.size.toLong()))
+        }
+
         // ---- banner
         if (openChecklistItems > 0) {
             b.banner.text = getString(R.string.main_banner_checklist, openChecklistItems)
@@ -400,7 +448,8 @@ class MainActivity : AppCompatActivity() {
         b.statLastFix.value.setTextColor(
             ContextCompat.getColor(
                 this,
-                if (enabled && (lastFix <= 0L || now - lastFix > STALE_FIX_MS)) R.color.skiin_bad else R.color.skiin_text,
+                // (far from any resort a fix a minute is all that is requested)
+                if (enabled && (lastFix <= 0L || now - lastFix > maxOf(STALE_FIX_MS, 2 * z.intervalMs + 30_000L))) R.color.skiin_bad else R.color.skiin_text,
             )
         )
 
@@ -416,6 +465,8 @@ class MainActivity : AppCompatActivity() {
         val slow = if (s.running) s.mode == TrackingMode.SLOW else prefs.currentIntervalMs >= TrackingMode.SLOW.intervalMs
         b.statMode.value.text = when {
             !enabled -> getString(R.string.ui_dash)
+            s.running && z.known && z.zone == Zone.FAR -> getString(R.string.main_mode_far)
+            s.running && z.known && z.zone == Zone.NEAR -> getString(R.string.main_mode_near)
             slow -> getString(R.string.main_mode_slow)
             else -> getString(R.string.main_mode_fast)
         }
@@ -424,6 +475,15 @@ class MainActivity : AppCompatActivity() {
         b.statBattery.value.setTextColor(
             ContextCompat.getColor(this, if (batteryOk) R.color.skiin_ok else R.color.skiin_bad)
         )
+
+        // ---- the daily automatic backup (io.AutoBackup)
+        if (!backupBusy) {
+            val last = AutoBackup.lastBackupMs(this)
+            b.statBackup.value.text = if (last <= 0L) getString(R.string.main_backup_never) else Ui.age(this, last, now)
+            b.statBackup.value.setTextColor(
+                ContextCompat.getColor(this, if (last > 0L && now - last > 3 * 24 * 3600_000L) R.color.skiin_warn else R.color.skiin_text)
+            )
+        }
 
         // ---- start / stop
         b.btnStartStop.setText(if (enabled) R.string.main_btn_stop else R.string.main_btn_start)
@@ -457,6 +517,35 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun formatCount(n: Long): String = String.format(Locale.US, "%,d", n)
+
+    private var resortsCounted = false
+    private var backupBusy = false
+
+    /** Kilometres to the resort we are near, for the zone line. */
+    private fun nearKm(): String {
+        val km = LocationLogic.state.value.distanceKm
+        return if (km < 0) "<15" else km.toString()
+    }
+
+    private fun backupNow() {
+        if (backupBusy) return
+        backupBusy = true
+        b.statBackup.value.setText(R.string.main_backup_running)
+        val app = applicationContext
+        try {
+            bg.execute {
+                val name = AutoBackup.runNow(app)
+                handler.post {
+                    backupBusy = false
+                    if (isDestroyed || isFinishing) return@post
+                    Ui.toast(this, if (name != null) getString(R.string.main_backup_done, name) else getString(R.string.main_backup_failed), true)
+                    render()
+                }
+            }
+        } catch (_: Throwable) {
+            backupBusy = false
+        }
+    }
 
     private fun formatGaps(list: List<Gap>?, now: Long): CharSequence {
         if (list == null) return getString(R.string.ui_dash)

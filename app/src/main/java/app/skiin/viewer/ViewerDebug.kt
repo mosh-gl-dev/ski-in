@@ -21,6 +21,12 @@ internal object ViewerDebug {
         val ready: () -> Boolean,
         val editMode: () -> Boolean,
         val editCount: () -> Int,
+        /** See EditController.debugInfo. */
+        val editInfo: () -> String = { "" },
+        /** Hides the first-run coach of the editor for good (scripted taps must not land on it). */
+        val editCoachOff: () -> Unit = {},
+        /** Lift lines detected in the GPS data: x, y, z triples per line. */
+        val liftTraces: () -> List<FloatArray> = { emptyList() },
         val avatars: () -> List<AvatarInst>,
     )
 

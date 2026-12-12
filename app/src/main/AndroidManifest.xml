@@ -101,6 +101,19 @@
             android:parentActivityName=".ui.MainActivity"
             android:windowSoftInputMode="adjustResize" />
 
+        <activity
+            android:name=".resorts.ResortBrowserActivity"
+            android:exported="false"
+            android:label="@string/title_resorts"
+            android:parentActivityName=".ui.MainActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+
+        <activity
+            android:name=".ui.AboutActivity"
+            android:exported="false"
+            android:label="@string/title_about"
+            android:parentActivityName=".ui.MainActivity" />
+
         <!-- ================= TRACKING (P0) ================= -->
         <service
             android:name=".tracking.TrackingService"

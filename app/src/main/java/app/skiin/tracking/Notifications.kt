@@ -135,11 +135,34 @@ object Notifications {
             } else {
                 val time = SimpleDateFormat("HH:mm", Locale.US).format(Date(lastFixWallMs))
                 val res = if (mode == TrackingMode.SLOW) R.string.trk_notif_text_slow else R.string.trk_notif_text_fast
-                context.getString(res, pointsToday, time)
+                val zone = zoneText(context)
+                // (far from any resort the one-a-minute heartbeat is the rate, whatever the adaptive mode says)
+                if (zone.isNotEmpty() && app.skiin.logic.LocationLogic.state.value.zone != app.skiin.logic.Zone.INSIDE) {
+                    context.getString(R.string.trk_notif_text_fast, pointsToday, time) + " · " + zone
+                } else if (zone.isNotEmpty()) {
+                    context.getString(res, pointsToday, time) + " · " + zone
+                } else {
+                    context.getString(res, pointsToday, time)
+                }
             }
         } catch (_: Throwable) {
             "$pointsToday"
         }
+    }
+
+    /** "In resort X" / "near X" / "outside ski areas - sparse sampling"; "" while the zone is not known. */
+    @JvmStatic
+    fun zoneText(context: Context): String = try {
+        val s = app.skiin.logic.LocationLogic.state.value
+        when {
+            !s.known -> ""
+            s.zone == app.skiin.logic.Zone.FAR -> context.getString(R.string.trk_zone_far)
+            s.zone == app.skiin.logic.Zone.NEAR -> context.getString(R.string.trk_zone_near, s.resortName)
+            s.inResort -> context.getString(R.string.trk_zone_inside, s.resortName)
+            else -> ""
+        }
+    } catch (_: Throwable) {
+        ""
     }
 
     /** Re-posts the ongoing notification with fresh content (only meaningful while the service is foreground). */

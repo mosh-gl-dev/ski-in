@@ -266,10 +266,6 @@ internal class PinGl {
             val fill = Paint(Paint.ANTI_ALIAS_FLAG)
             val edge = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFFFFFFF.toInt() }
             val shadow = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x55000000 }
-            val text = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                textAlign = Paint.Align.CENTER
-                textSize = CELL * 0.40f
-            }
             for (i in EditCatalog.PLACES.indices) {
                 val p = EditCatalog.PLACES[i]
                 val ox = (i % GRID) * CELL.toFloat()
@@ -288,9 +284,10 @@ internal class PinGl {
                 c.drawCircle(cx, cy, r + 5f, edge)
                 fill.color = p.color
                 c.drawCircle(cx, cy, r, fill)
-                val icon = EditCatalog.safeIcon(p.icon)
-                val fm = text.fontMetrics
-                c.drawText(icon, cx, cy - (fm.ascent + fm.descent) / 2f, text)
+                // the same drawn icon as on the tool tile (white on the pin's colour; dark on the white "closed" pin)
+                val key = if (p.sub == "note") "NOTE" else "poi:" + p.sub
+                val ink = if (p.color == 0xFFFFFFFF.toInt()) 0xFFD92B2B.toInt() else 0xFFFFFFFF.toInt()
+                EditIcons.draw(c, key, cx, cy, r * 1.36f, ink, 1.25f)
             }
             val ids = IntArray(1)
             GLES20.glGenTextures(1, ids, 0)

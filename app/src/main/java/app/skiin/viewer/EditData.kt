@@ -551,17 +551,32 @@ internal class HeightOverlay(val sources: List<HeightSource>, val authorCount: I
 internal class AreaField(val areas: List<MArea>) {
     private val contested = BooleanArray(areas.size)
 
+    /**
+     * For every contested area: the other areas of its group whose bounding box meets its own (rivals
+     * and allies alike). Only those can have a say about a point inside it, so [wins] never looks at
+     * the whole list - with thousands of areas that is the difference between milliseconds and seconds.
+     */
+    private val near = arrayOfNulls<IntArray>(areas.size)
+
     init {
+        val tmp = IntArray(areas.size)
         for (i in areas.indices) {
             val a = areas[i]
             val g = AreaSub.group(a.sub)
             if (g == 3) continue
-            for (b in areas) {
-                if (b === a || b.sub == a.sub || AreaSub.group(b.sub) != g) continue
+            var n = 0
+            var rival = false
+            for (j in areas.indices) {
+                val b = areas[j]
+                if (j == i || AreaSub.group(b.sub) != g) continue
                 if (b.shape.maxX < a.shape.minX || b.shape.minX > a.shape.maxX) continue
                 if (b.shape.maxY < a.shape.minY || b.shape.minY > a.shape.maxY) continue
+                tmp[n++] = j
+                if (b.sub != a.sub) rival = true
+            }
+            if (rival) {
                 contested[i] = true
-                break
+                near[i] = tmp.copyOf(n)
             }
         }
     }
@@ -577,9 +592,14 @@ internal class AreaField(val areas: List<MArea>) {
         val seen = ArrayList<Long>(8) // (sub index, author) -> weight
         val seenW = ArrayList<Float>(8)
         val newest = ArrayList<Long>(4)
-        for (b in areas) {
-            if (AreaSub.group(b.sub) != g) continue
-            if (b !== a && !b.shape.contains(x, y)) continue
+        val others = near[index] ?: return true
+        for (k in -1 until others.size) {
+            val b = if (k < 0) a else areas[others[k]]
+            if (b !== a) {
+                val s = b.shape
+                if (x < s.minX - s.radius || x > s.maxX + s.radius || y < s.minY - s.radius || y > s.maxY + s.radius) continue
+                if (!s.contains(x, y)) continue
+            }
             var si = subs.indexOf(b.sub)
             if (si < 0) {
                 si = subs.size

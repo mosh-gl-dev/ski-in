@@ -66,9 +66,18 @@ internal object EditModel {
         val objects: List<Obj>,
         val pins: FloatArray,
         val pinCount: Int,
+        /** Ground cells of [patches], [solids] and [ribbons]: the renderer draws only those in view. */
+        val patchCells: CullRanges = CullRanges.NONE,
+        val solidCells: CullRanges = CullRanges.NONE,
+        val ribbonCells: CullRanges = CullRanges.NONE,
+        /** Cells of [forest]; inside a cell the trees keep their order (most important first). */
+        val forestCells: CullRanges = CullRanges.NONE,
     )
 
     val EMPTY = Scene(FloatArray(0), 0, FloatArray(0), 0, FloatArray(0), 0, 1, FloatArray(0), 0, emptyList(), FloatArray(0), 0)
+
+    /** Side of a ground cell of the buffers (see [CullRanges]). */
+    private const val CULL_CELL_M = 240f
 
     private class Prop(val x: Float, val y: Float, val z: Float, val size: Float, val rank: Float, val tint: Float)
 
@@ -104,6 +113,9 @@ internal object EditModel {
     }
 
     private val SELECT = floatArrayOf(1.00f, 0.22f, 0.62f)
+    private val OWN_MINE = floatArrayOf(0.36f, 0.78f, 0.98f)
+    private val OWN_BOTH = floatArrayOf(1f, 1f, 1f)
+    private const val MAX_OUTLINE_FLOATS = 600_000
 
     private fun hash(ix: Int, iy: Int, salt: Int): Float {
         var h = ix * 374761393 + iy * 668265263 + salt * 1442695041
@@ -119,7 +131,7 @@ internal object EditModel {
      */
     fun build(
         merged: Merged, rows: List<MapEditEntity>, enu: Enu, height: HeightField, fallbackZ: Float,
-        selectedId: String?, outlines: Boolean, exag: Float,
+        selectedId: String?, outlines: Boolean, exag: Float, ownId: String? = null,
     ): Scene {
         if (merged === Merged.EMPTY) return EMPTY
         val surf = height.surface
@@ -237,6 +249,32 @@ internal object EditModel {
         }
 
         // ---- helper outlines (edit mode) and the selection
+        if (outlines && ownId != null) {
+            // "what can I change here?": an ice-blue ring at the foot of every single object of mine and an
+            // ice-blue hairline around every area of mine (white where somebody else said the same).
+            // What the others drew stays unmarked - a tap on it shows whose it is and how many agree.
+            val owner = HashMap<String, Boolean>(rows.size * 2)
+            for (r in rows) owner[r.editId] = r.deviceId == ownId
+            val limit = ribbons.size + MAX_OUTLINE_FLOATS
+            for (p in merged.points) {
+                var mine = false
+                var other = false
+                for (id in p.ids) if (owner[id] == true) mine = true else other = true
+                if (!mine || ribbons.size > limit) continue
+                val z = ground.z(p.x, p.y)
+                if (z.isNaN()) continue
+                val c = if (other) OWN_BOTH else OWN_MINE
+                ring(ribbons, ground, p.x, p.y, if (p.kind == EditKind.STATION) 9f else 5.5f, 0.7f, c[0], c[1], c[2], 12)
+            }
+            for (a in merged.areas) {
+                if (owner[a.id] != true || a.sub == AreaSub.CLOSED || a.id == selectedId || ribbons.size > limit) continue
+                try {
+                    outline(ribbons, ground, a.shape, 0.5f, OWN_MINE[0], OWN_MINE[1], OWN_MINE[2])
+                } catch (t: Throwable) {
+                    EditConsensus.badRecord(a.id, t)
+                }
+            }
+        }
         if (outlines) {
             for (s in merged.heights.sources) {
                 if (s.shape != null || s.id == selectedId) continue
@@ -271,9 +309,15 @@ internal object EditModel {
 
         val pinArr = FloatArray(pins.size)
         for (k in pins.indices) pinArr[k] = pins[k]
+        // ordered by ground cell, so that a frame only draws what can be on screen
+        val (pData, pCells) = CullRanges.sort(patches.data, patches.size, 7, 3, CULL_CELL_M)
+        val (sData, sCells) = CullRanges.sort(solids.data, solids.size, 7, 3, CULL_CELL_M)
+        val (rData, rCells) = CullRanges.sort(ribbons.data, ribbons.size, RibbonBuilder.STRIDE, 6, CULL_CELL_M)
+        // (a whole tree is one "primitive": the cell of its first vertex takes all of it)
+        val (fData, fCells) = CullRanges.sort(forest, fo, 7, max(1, treeVerts), CULL_CELL_M)
         return Scene(
-            patches.data, patches.size, solids.data, solids.size, forest, fo, max(1, treeVerts),
-            ribbons.data, ribbons.size, objects, pinArr, pinArr.size / PIN_FLOATS,
+            pData, pData.size, sData, sData.size, fData, fData.size, max(1, treeVerts),
+            rData, rData.size, objects, pinArr, pinArr.size / PIN_FLOATS, pCells, sCells, rCells, fCells,
         )
     }
 
@@ -945,6 +989,11 @@ internal object EditModel {
                         } else if (l.sub == "tbar" && hang >= 45f) {
                             hang = 0f
                             rb.seg(px, py, pz, px, py, pz - 4.5f, 0.45f, STEEL_R, STEEL_G, STEEL_B)
+                        } else if (l.sub == "chair" && hang >= 42f) {
+                            // a chair: the hanger and a little seat in the colour of the lift
+                            hang = 0f
+                            rb.seg(px, py, pz, px, py, pz - 2.6f, 0.45f, STEEL_R, STEEL_G, STEEL_B)
+                            rb.seg(px, py, pz - 2.6f, px, py, pz - 3.9f, 1.9f, c[0] * 0.92f, c[1] * 0.92f, c[2] * 0.92f)
                         }
                     }
                 }

@@ -279,6 +279,50 @@ class SkiStatsTest {
     }
 
     @Test
+    fun theDriveHomeIsNotARun() {
+        // a real morning first, then 9 km down the valley road: 6 % at 50 km/h, slowing for the bends
+        val sim = Sim(14)
+        sim.lap()
+        sim.stand(300)
+        val before = sim.trueTop
+        sim.run(540.0, 0.06, 14.0)
+        sim.stand(120)
+        val s = sim.stats().summary
+        assertEquals(1, s.runs)
+        near(300.0, s.vertM.toDouble(), 12.0, "vertical without the road")
+        near(before, s.topMs.toDouble(), 0.8, "top speed without the road")
+    }
+
+    @Test
+    fun aSlowFlatCatTrackIsStillARun() {
+        // 5 % at 20 km/h: slow enough to be skied
+        val sim = Sim(15)
+        sim.stand(20)
+        sim.lift(300, 200.0)
+        sim.stand(10)
+        sim.run(200.0, 0.05, 5.5)
+        sim.stand(60)
+        assertEquals(1, sim.stats().summary.runs)
+    }
+
+    @Test
+    fun theGondolaDownIsNotARun() {
+        val sim = Sim(16)
+        sim.lap()
+        sim.stand(200)
+        // down again in the cabin: 300 m lower, straight, a steady 5 m/s
+        for (i in 0 until 360) {
+            sim.x += 5.0
+            sim.alt -= 300.0 / 360
+            sim.fix(5.0)
+        }
+        sim.stand(120)
+        val s = sim.stats().summary
+        assertEquals(1, s.runs)
+        near(300.0, s.vertM.toDouble(), 12.0, "vertical without the ride down")
+    }
+
+    @Test
     fun emptyAndTinyTracks() {
         assertEquals(0, SkiStats.analyze("t", 0L, TrackBuffer()).summary.runs)
         val b = TrackBuffer()

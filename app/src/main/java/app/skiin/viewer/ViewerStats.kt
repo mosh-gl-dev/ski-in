@@ -221,6 +221,12 @@ internal class ViewerStats(
                 var speed = Float.NaN
                 var alt: Double? = null
                 var summary: DaySummary? = null
+                // (this runs every few seconds while the map is being moved around: it must never take
+                // a big core away from the renderer)
+                try {
+                    android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND)
+                } catch (_: Throwable) {
+                }
                 try {
                     val pts = AppDatabase.get(app).points().lastPointsForDevice(id, 8)
                     if (pts.isNotEmpty()) {
@@ -247,6 +253,11 @@ internal class ViewerStats(
                     }
                 } catch (t: Throwable) {
                     Log.w(GlUtil.TAG, "live readout failed: $t")
+                } finally {
+                    try {
+                        android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_DEFAULT + 1)
+                    } catch (_: Throwable) {
+                    }
                 }
                 val fSpeed = speed
                 val fAlt = alt
@@ -446,10 +457,48 @@ internal class ViewerStats(
             val g = height.ground(sx[k], sy[k], 1)
             z[k] = if (g.isNaN()) alt[k] else g
         }
-        val rb = RibbonBuilder(n * RibbonBuilder.STRIDE * 6)
+        // the ribbon: one continuous band. Fixes closer than a few metres to the last one are left out
+        // (while the skier stands, the jitter of the fixes would knot the band), and every joint is cut
+        // across the direction from the point before to the point after, so the pieces meet exactly.
+        val keep = IntArray(n)
+        var m = 0
+        keep[m++] = 0
         for (k in 1 until n) {
-            val f = ((v[k] + v[k - 1]) * 0.5f / vMax).coerceIn(0f, 1f)
-            rb.seg(sx[k - 1], sy[k - 1], z[k - 1] + TRAIL_LIFT_M, sx[k], sy[k], z[k] + TRAIL_LIFT_M, TRAIL_WIDTH, rampR(f), rampG(f), rampB(f))
+            val p = keep[m - 1]
+            if (k == n - 1 || hypot(sx[k] - sx[p], sy[k] - sy[p]) >= TRAIL_STEP_M) keep[m++] = k
+        }
+        val rb = RibbonBuilder(m * RibbonBuilder.STRIDE * 6)
+        if (m >= 2) {
+            val tx = FloatArray(m)
+            val ty = FloatArray(m)
+            val tz = FloatArray(m)
+            for (j in 0 until m) {
+                val a = keep[max(0, j - 1)]
+                val b = keep[min(m - 1, j + 1)]
+                tx[j] = sx[b] - sx[a]
+                ty[j] = sy[b] - sy[a]
+                tz[j] = z[b] - z[a]
+            }
+            for (j in 1 until m) {
+                val a = keep[j - 1]
+                val b = keep[j]
+                // (a hairpin sharper than a right angle between two fixes: plain ends, or the band would twist)
+                val twist = tx[j - 1] * tx[j] + ty[j - 1] * ty[j] <= 0f
+                val dx = sx[b] - sx[a]
+                val dy = sy[b] - sy[a]
+                val dz = z[b] - z[a]
+                val fa = (v[a] / vMax).coerceIn(0f, 1f)
+                val fb = (v[b] / vMax).coerceIn(0f, 1f)
+                rb.joined(
+                    sx[a], sy[a], z[a] + TRAIL_LIFT_M,
+                    if (twist) dx else tx[j - 1], if (twist) dy else ty[j - 1], if (twist) dz else tz[j - 1],
+                    rampR(fa), rampG(fa), rampB(fa),
+                    sx[b], sy[b], z[b] + TRAIL_LIFT_M,
+                    if (twist) dx else tx[j], if (twist) dy else ty[j], if (twist) dz else tz[j],
+                    rampR(fb), rampG(fb), rampB(fb),
+                    TRAIL_WIDTH,
+                )
+            }
         }
         return Track(deviceId, seg, t, sx, sy, z, alt, v, rb.data, rb.size)
     }
@@ -672,6 +721,7 @@ internal class ViewerStats(
         /** The ribbon floats this far above the snow, metres (it must not dip into the mesh between two fixes). */
         private const val TRAIL_LIFT_M = 2.5f
         private const val TRAIL_WIDTH = 2.1f
+        private const val TRAIL_STEP_M = 3f
 
         // speed ramp of the trail: violet (slow) -> pink -> yellow (fast); one direction, light = fast,
         // and none of the piste colours

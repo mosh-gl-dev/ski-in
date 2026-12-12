@@ -23,6 +23,8 @@ import kotlin.math.min
  *  - the day is cut at the turning points of the altitude with hysteresis (a climb counts after
  *    [SkiStats.UP_H] metres, a descent after [SkiStats.DOWN_H]): a counter-slope inside a run or a
  *    lift that stops for a minute does not cut anything;
+ *  - a descent that was driven (too fast for its gradient) or ridden down on a lift (straight and at a
+ *    constant speed) is not a run, and a climb faster than a lift is not a lift;
  *  - each leg is trimmed to where the skier actually moved (the queue at the bottom is rest), a run
  *    is cut at a stop of [SkiStats.SPLIT_STOP_MS] or more, and distance is only counted while moving
  *    (a standing phone does not collect metres of GPS jitter).
@@ -142,7 +144,7 @@ data class DaySummary(
 
     companion object {
         /** Bump when the algorithm changes: cached summaries of older versions are recomputed. */
-        const val VERSION = 3
+        const val VERSION = 4
 
         fun decode(s: String?): DaySummary? {
             if (s.isNullOrEmpty()) return null
@@ -226,6 +228,13 @@ object SkiStats {
     const val MIN_LIFT_SPAN = 50f
     /** A "lift" faster than this on average is a car. */
     const val MAX_LIFT_AVG_MS = 12f
+    /** A "run" faster on average than BASE + PER_GRADE * gradient (m/s) was driven, not skied. */
+    const val VEHICLE_BASE_MS = 7f
+    const val VEHICLE_PER_GRADE_MS = 60f
+    /** A descent this long, this straight (chord / path) and this steady (sd / mean of the speed) is a lift ride down. */
+    const val RIDE_MIN_DIST = 300f
+    const val RIDE_STRAIGHT = 0.97f
+    const val RIDE_STEADY = 0.10f
     /** Gradient limits of the piste colours - the same as the map (viewer/Terrain.kt). */
     const val GRADE_RED = 0.25f
     const val GRADE_BLACK = 0.40f
@@ -471,7 +480,39 @@ object SkiStats {
         if (drop < MIN_RUN_DROP) return
         val s = measure(RUN, t, x, y, a, v, i0, i1, STOP_V) ?: return
         if (s.distM < MIN_RUN_DIST) return
+        if (isVehicle(s) || isRideDown(s, x, y, v)) return
         out.add(s)
+    }
+
+    /**
+     * The drive home down the valley is not a run: nobody on skis averages such a speed on so gentle a
+     * slope (the limit grows with the gradient: 36 km/h on 5 %, 58 km/h on 15 %, 79 km/h on 25 %).
+     */
+    private fun isVehicle(s: Segment): Boolean {
+        val grade = s.vertM / max(1f, s.distM)
+        return s.avgMs > VEHICLE_BASE_MS + VEHICLE_PER_GRADE_MS * grade
+    }
+
+    /**
+     * Going DOWN on a lift (the gondola back to the village) is not a run either: it is a straight
+     * line at a constant speed, which no skier keeps up for hundreds of metres.
+     */
+    private fun isRideDown(s: Segment, x: FloatArray, y: FloatArray, v: FloatArray): Boolean {
+        if (s.distM < RIDE_MIN_DIST) return false
+        val chord = hypot(x[s.i1] - x[s.i0], y[s.i1] - y[s.i0])
+        if (chord < s.distM * RIDE_STRAIGHT) return false
+        var sum = 0.0
+        var sq = 0.0
+        var m = 0
+        for (i in s.i0..s.i1) {
+            if (v[i] >= STOP_V) {
+                sum += v[i]; sq += v[i].toDouble() * v[i]; m++
+            }
+        }
+        if (m < 30) return false
+        val mean = sum / m
+        val sd = Math.sqrt(max(0.0, sq / m - mean * mean))
+        return sd < mean * RIDE_STEADY
     }
 
     private fun addLift(out: ArrayList<Segment>, t: LongArray, x: FloatArray, y: FloatArray, a: FloatArray, v: FloatArray, from: Int, to: Int) {

@@ -17,6 +17,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
 import app.skiin.R
+import app.skiin.resorts.Resorts
 import app.skiin.ui.Ui
 import app.skiin.ui.Ux
 import app.skiin.viewer.Viewer3DActivity
@@ -405,6 +406,7 @@ class StatsActivity : AppCompatActivity() {
     private fun renderRuns(d: DayStats) {
         var k = 0
         val inflater = LayoutInflater.from(this)
+        val named = ArrayList<Pair<Segment, TextView>>()
         for (s in d.segments) {
             if (s.type == SkiStats.LIFT) {
                 val tv = TextView(this, null, 0, R.style.SkiIn_Text_Label)
@@ -416,6 +418,7 @@ class StatsActivity : AppCompatActivity() {
                 tv.gravity = Gravity.CENTER_VERTICAL
                 tv.setPaddingRelative(dp(22), dp(5), dp(8), dp(5))
                 runsBox.addView(tv)
+                named.add(s to tv)
                 continue
             }
             if (s.type != SkiStats.RUN) continue
@@ -429,8 +432,9 @@ class StatsActivity : AppCompatActivity() {
                 setColor(StatsFmt.difficultyColor(s.difficulty))
                 setStroke(dp(1) + 1, 0x99FFFFFF.toInt())
             }
-            v.findViewById<TextView>(R.id.title).text =
-                StatsFmt.time(s.startMs) + "  ·  " + StatsFmt.difficultyName(this, s.difficulty)
+            val title = v.findViewById<TextView>(R.id.title)
+            title.text = StatsFmt.time(s.startMs) + "  ·  " + StatsFmt.difficultyName(this, s.difficulty)
+            named.add(s to title)
             v.findViewById<TextView>(R.id.line).text =
                 getString(R.string.stats_run_line, StatsFmt.dist(this, s.distM), StatsFmt.int(s.vertM), StatsFmt.clockDur(s.durationMs))
             v.findViewById<TextView>(R.id.speed).text = getString(R.string.stats_val_kmh, StatsFmt.kmh(s.maxMs))
@@ -441,6 +445,45 @@ class StatsActivity : AppCompatActivity() {
                 showOnMap(d, s, number)
             }
             runsBox.addView(v)
+        }
+        nameSegments(d, named)
+    }
+
+    /**
+     * Official names: which piste a run followed and which lift a ride was on, where the track
+     * matches the official map of the resort (resorts.ResortMatcher: nearest line + direction).
+     * Looked up in the background; the rows get their names when they are known.
+     */
+    private fun nameSegments(d: DayStats, rows: List<Pair<Segment, TextView>>) {
+        if (rows.isEmpty() || d.n < 3) return
+        val app = applicationContext
+        try {
+            StatsRepo.exec.execute {
+                val out = ArrayList<String?>(rows.size)
+                try {
+                    val first = rows[0].first
+                    val mid = ((first.i0 + first.i1) / 2).coerceIn(0, d.n - 1)
+                    val resort = Resorts.detailedAt(app, d.lat[mid], d.lon[mid], 3000.0) ?: return@execute
+                    val m = Resorts.matcher(app, resort.id) ?: return@execute
+                    for ((seg, _) in rows) {
+                        val names = m.name(d.lat, d.lon, seg.i0.coerceIn(0, d.n), (seg.i1 + 1).coerceIn(0, d.n), seg.type == SkiStats.LIFT)
+                        out.add(if (names.isEmpty()) null else names.joinToString(" \u2192 "))
+                    }
+                } catch (t: Throwable) {
+                    android.util.Log.w("SkiInStats", "naming failed: $t")
+                    return@execute
+                }
+                runOnUiThread {
+                    if (isDestroyed || day !== d) return@runOnUiThread
+                    for (i in rows.indices) {
+                        val name = out.getOrNull(i) ?: continue
+                        val tv = rows[i].second
+                        // (names are Latin text inside a right-to-left line: isolate them)
+                        tv.text = tv.text.toString() + "  ·  \u2068" + name + "\u2069"
+                    }
+                }
+            }
+        } catch (_: Throwable) {
         }
     }
 

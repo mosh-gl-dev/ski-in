@@ -29,6 +29,8 @@ import kotlin.math.max
  *  - ground (x, y): render-space height of the drawn surface
  *  - jump (x, y, dist, tilt, az): puts the camera pivot on the ground at (x, y)
  *  - rect (arg = view id name, optionally "#childIndex"): position of a view on screen
+ *  - edit: state of the map editor (EditController.debugInfo); coachOff: hides its first-run coach
+ *  - lifts: ends of the lift lines detected in the GPS data; project (x, y): screen pixel of a terrain point
  */
 class GestureProbeProvider : ContentProvider() {
 
@@ -58,6 +60,39 @@ class GestureProbeProvider : ContentProvider() {
                     out.putBoolean("ok", true)
                 }
                 "jump" -> jump(a, extras!!, out)
+                "edit" -> {
+                    out.putString("info", onMain { a.editInfo() } ?: "")
+                    out.putBoolean("ok", true)
+                }
+                "coachOff" -> {
+                    onMain { a.editCoachOff() }
+                    out.putBoolean("ok", true)
+                }
+                "lifts" -> {
+                    // every detected lift line: base x, y and top x, y (frame metres)
+                    val list = a.liftTraces()
+                    val ends = FloatArray(list.size * 4)
+                    for (i in list.indices) {
+                        val p = list[i]
+                        val n = p.size / 3
+                        if (n < 2) continue
+                        ends[i * 4] = p[0]; ends[i * 4 + 1] = p[1]
+                        ends[i * 4 + 2] = p[(n - 1) * 3]; ends[i * 4 + 3] = p[(n - 1) * 3 + 1]
+                    }
+                    out.putFloatArray("ends", ends)
+                    out.putBoolean("ok", true)
+                }
+                "project" -> {
+                    // screen pixel of the terrain point at frame (x, y)
+                    val x = extras!!.getDouble("x")
+                    val y = extras.getDouble("y")
+                    val g = a.height.ground(x.toFloat(), y.toFloat(), 0).let { if (it.isNaN()) a.height.nearest(x.toFloat(), y.toFloat()) else it }
+                    val p = FloatArray(3)
+                    val ok = !g.isNaN() && a.camera.project(x, y, ((g - a.z0()) * a.exaggeration()).toDouble(), p)
+                    out.putFloat("px", p[0])
+                    out.putFloat("py", p[1])
+                    out.putBoolean("ok", ok)
+                }
                 "rect" -> rect(a, arg ?: "", out)
                 else -> out.putString("error", "unknown method $method")
             }
@@ -157,6 +192,22 @@ class GestureProbeProvider : ContentProvider() {
         a.camera.jump(x, y, z, e.getDouble("dist"), e.getDouble("az"), e.getDouble("tilt"))
         (a.view as? GLSurfaceView)?.requestRender()
         out.putBoolean("ok", true)
+    }
+
+    /** Runs [block] on the UI thread and waits for its result (null after two seconds). */
+    private fun <T> onMain(block: () -> T): T? {
+        val latch = CountDownLatch(1)
+        var result: T? = null
+        Handler(Looper.getMainLooper()).post {
+            try {
+                result = block()
+            } catch (_: Throwable) {
+            } finally {
+                latch.countDown()
+            }
+        }
+        latch.await(2, TimeUnit.SECONDS)
+        return result
     }
 
     private fun rect(a: ViewerDebug.Access, spec: String, out: Bundle) {

@@ -20,6 +20,8 @@ class SkiInApp : Application() {
         guarded("tracking") { TrackingController.onAppStart(this) }
         // Runtime Firebase init (no google-services.json); no-op when not configured.
         guarded("push") { PushWake.initIfConfigured(this) }
+        // Daily automatic export to Downloads while charging (WorkManager; a no-op when already scheduled).
+        guarded("backup") { app.skiin.io.AutoBackup.schedule(this) }
     }
 
     private inline fun guarded(what: String, block: () -> Unit) {

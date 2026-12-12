@@ -108,6 +108,26 @@
                     </LinearLayout>
                 </LinearLayout>
 
+                <!-- where we are relative to the ski areas, and what that does to the sampling -->
+                <TextView
+                    android:id="@+id/zoneLine"
+                    style="@style/SkiIn.Text.Subtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_chip"
+                    android:drawablePadding="10dp"
+                    android:gravity="center_vertical"
+                    android:minHeight="44dp"
+                    android:paddingStart="14dp"
+                    android:paddingTop="8dp"
+                    android:paddingEnd="14dp"
+                    android:paddingBottom="8dp"
+                    android:textSize="14.5sp"
+                    android:visibility="gone"
+                    app:drawableStartCompat="@drawable/ic_resort"
+                    app:drawableTint="@color/skiin_primary" />
+
                 <!-- the numbers of today -->
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -263,6 +283,64 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- ============ ski resorts of the world ============ -->
+            <LinearLayout
+                android:id="@+id/btnResorts"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_tile"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="72dp"
+                android:orientation="horizontal"
+                android:paddingStart="14dp"
+                android:paddingTop="10dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="10dp"
+                android:stateListAnimator="@animator/press_scale">
+
+                <ImageView
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_icon_badge"
+                    android:importantForAccessibility="no"
+                    android:padding="10dp"
+                    android:src="@drawable/ic_resort"
+                    app:tint="@color/skiin_primary" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/SkiIn.Text.Subtitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/main_btn_resorts" />
+
+                    <TextView
+                        android:id="@+id/resortsSub"
+                        style="@style/SkiIn.Text.BodyDim"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="1dp"
+                        android:text="@string/main_resorts_sub"
+                        android:textSize="13.5sp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_arrow_forward"
+                    app:tint="@color/skiin_text_dim" />
+            </LinearLayout>
+
             <!-- ============ actions ============ -->
             <LinearLayout
                 android:layout_width="match_parent"
@@ -405,6 +483,38 @@
                 <include
                     android:id="@+id/statBattery"
                     layout="@layout/item_stat_row" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/skiin_outline_soft" />
+
+                <include
+                    android:id="@+id/statBackup"
+                    layout="@layout/item_stat_row" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/skiin_outline_soft" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/fullRate"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="52dp"
+                    android:text="@string/main_full_rate"
+                    android:textColor="@color/skiin_text_dim"
+                    android:textSize="15sp" />
+
+                <TextView
+                    style="@style/SkiIn.Text.Label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    android:lineSpacingMultiplier="1.15"
+                    android:text="@string/main_full_rate_hint"
+                    android:textColor="@color/skiin_text_faint" />
             </LinearLayout>
 
             <!-- ============ gaps ============ -->

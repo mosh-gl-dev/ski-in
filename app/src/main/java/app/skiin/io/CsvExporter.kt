@@ -351,11 +351,8 @@ object CsvExporter {
 
     // ------------------------------------------------------------------ helpers
 
-    private fun appVersion(context: Context): String = try {
-        context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: ""
-    } catch (_: Throwable) {
-        ""
-    }
+    /** Version AND build id ("1.1 (77380e5+ 261212-1432)"): the header field is free text, old importers just keep it. */
+    private fun appVersion(@Suppress("UNUSED_PARAMETER") context: Context): String = app.skiin.data.BuildInfo.full
 
     private fun copy(input: InputStream, output: OutputStream) {
         val buf = ByteArray(1 shl 16)

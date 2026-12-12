@@ -12,6 +12,9 @@
     <string name="trk_notif_title_problem">SkiIn – המעקב לא פועל, הקישו לתיקון</string>
     <string name="trk_notif_text_fast">היום %1$d נקודות · אחרונה %2$s</string>
     <string name="trk_notif_text_slow">היום %1$d נקודות · אחרונה %2$s · במנוחה (כל 15 שניות)</string>
+    <string name="trk_zone_inside">באתר %1$s</string>
+    <string name="trk_zone_near">ליד %1$s · כל 15 שניות</string>
+    <string name="trk_zone_far">מחוץ לאתרי סקי · דגימה דלילה (כל דקה)</string>
     <string name="trk_notif_text_waiting">היום %1$d נקודות · ממתין לנקודה ראשונה</string>
 
     <!-- "Tracking is NOT working" alert -->
@@ -60,5 +63,8 @@
     <string name="health_fix_battery">בטל חיסכון</string>
     <string name="health_fix_location">הפעל מיקום</string>
     <string name="health_fix_oem">פתח הגדרות</string>
+    <string name="health_storage_title">מקום פנוי באחסון: %1$s</string>
+    <string name="health_storage_expl_ok">יש מספיק מקום להקלטה ולגיבויים.</string>
+    <string name="health_storage_expl_low">נשאר פחות מ-1 GB. כשהאחסון מתמלא הנקודות לא נשמרות. מחקו סרטונים או אפליקציות שלא צריך.</string>
     <string name="health_fix_open_settings">פתח הגדרות</string>
 </resources>

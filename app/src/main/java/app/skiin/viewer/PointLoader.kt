@@ -8,12 +8,17 @@ import app.skiin.data.DeviceIdentity
 import app.skiin.data.GeoidCell
 import app.skiin.data.PointEntity
 import app.skiin.data.PointLite
+import app.skiin.logic.AltitudeBias
+import app.skiin.logic.FixQuality
+import app.skiin.resorts.ResortMatcher
+import app.skiin.resorts.Resorts
 import app.skiin.sync.RemoteDevices
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.floor
 import kotlin.math.max
+import kotlin.math.min
 import kotlin.math.sqrt
 
 /** One character to draw: latest known position of a device (ENU metres, true altitude). */
@@ -64,6 +69,12 @@ internal class LoadInfo(
     val areaIndex: Int,
     /** Number of loaded points per entry of [areas]. */
     val areaCounts: List<Long> = emptyList(),
+    /** The resort whose official map covers this area (null = none known here). */
+    val resort: ResortScene? = null,
+    /** The official layer is shown (and its elevations are part of the surface). */
+    val resortOn: Boolean = false,
+    /** Recorded fixes inside the area (the official layer is on by default while this is small). */
+    val areaPoints: Long = 0,
 )
 
 /**
@@ -99,7 +110,26 @@ internal class PointLoader(
     private class Dev(val deviceId: String, val index: Int) {
         var count = 0L
         var lastZ = Float.NaN
+        /** Gates and smoothing for what this device adds to the map (the stored fixes are never touched). */
+        val quality = FixQuality()
+        val demo = DeviceIdentity.isDemo(deviceId)
+        var lastX = Float.NaN
+        var lastY = Float.NaN
     }
+
+    private val qOut = FixQuality.Out()
+    private val near = ResortMatcher.Near()
+
+    /** Official runs and lifts of the current frame's resort (lift snapping), null = none. */
+    private var matcher: ResortMatcher? = null
+
+    /** Per device: ellipsoid altitude minus official elevation, measured on the runs of this resort. */
+    private val altBias = HashMap<String, Float>()
+
+    /** Fixes kept out of the terrain by the quality gates in this load (diagnostics). */
+    @Volatile
+    var rejectedFixes = 0L
+        private set
 
     private class AreaAcc {
         var n = 0L
@@ -130,6 +160,28 @@ internal class PointLoader(
     /** Raw-point layer wanted? Read at the start of every full load. */
     @Volatile
     var emitPoints = false
+
+    /** Finds the official map for a frame (blocking, loader thread; null = none). [resortId] = the one asked for. */
+    fun interface ResortProvider {
+        fun sceneFor(frame: Enu, resortId: String?): ResortScene?
+    }
+
+    @Volatile
+    var resortProvider: ResortProvider? = null
+
+    /** A resort opened by name (the browser): the frame is centred on it and its map is shown. */
+    @Volatile
+    var resortId: String? = null
+
+    /** [RESORT_AUTO] = on while there is little recorded data here, [RESORT_ON], [RESORT_OFF]. */
+    @Volatile
+    var resortMode = RESORT_AUTO
+
+    /** The official map of the current frame (loader thread writes). */
+    @Volatile
+    var scene: ResortScene? = null
+        private set
+    private var sceneFrame: Enu? = null
 
     // ---- loader-thread state ----
     private var emitting = false
@@ -165,9 +217,14 @@ internal class PointLoader(
      * Android 14 would draw the same piste as a second layer tens of metres above the others.
      * When no fix anywhere has both values the offset is 0 for everybody, which is consistent too.
      */
-    private fun altOf(lat: Double, lon: Double, alt: Double?, mslAlt: Double?): Double? {
+    private fun altOf(lat: Double, lon: Double, alt: Double?, mslAlt: Double?, deviceId: String? = null): Double? {
         if (mslAlt != null) return mslAlt
         if (alt == null) return null
+        // measured against the official elevations of the runs this device skied here: better than any geoid model
+        if (deviceId != null && altBias.isNotEmpty()) {
+            val b = altBias[deviceId]
+            if (b != null) return alt - b
+        }
         if (geoid.isEmpty()) return alt
         val la = Math.rint(lat)
         val lo = Math.rint(lon)
@@ -212,7 +269,7 @@ internal class PointLoader(
             Log.e(GlUtil.TAG, "load failed", t)
             if (generation.get() == gen) {
                 try {
-                    sink.onLoaded(buildInfo(gen, valid == 0, false, false))
+                    sink.onLoaded(buildInfo(gen, valid == 0 && !resortShown(), false, false))
                 } catch (_: Throwable) {
                 }
             }
@@ -240,7 +297,7 @@ internal class PointLoader(
             }
             val avatars = collectAvatars()
             if (generation.get() != gen) return
-            if (seq != before) sink.onLoaded(buildInfo(gen, valid == 0, false, false))
+            if (seq != before) sink.onLoaded(buildInfo(gen, valid == 0 && !resortShown(), false, false))
             sink.onAvatars(avatars, legend())
         } catch (t: Throwable) {
             Log.e(GlUtil.TAG, "tick failed", t)
@@ -274,6 +331,8 @@ internal class PointLoader(
                 val p: PointEntity? = (if (ownId.isNotEmpty()) dao.lastPointForDevice(ownId) else null) ?: dao.lastPoint()
                 if (p == null) {
                     clearState()
+                    scene = null
+                    sceneFrame = null
                     enu = null
                     sink.onReset(gen, 0f, true)
                     sink.onLoaded(buildInfo(gen, true, false, false))
@@ -284,6 +343,19 @@ internal class PointLoader(
                 newZ0 = if (a != null && a > -1000.0 && a < 10000.0) a.toFloat() else Float.NaN
             }
         }
+        // the official map of this place, if the shipped data knows one (kept across reloads of the frame)
+        if (sceneFrame !== frame) {
+            sceneFrame = frame
+            scene = try {
+                resortProvider?.sceneFor(frame!!, resortId)
+            } catch (t: Throwable) {
+                Log.w(GlUtil.TAG, "resort scene failed: $t")
+                null
+            }
+        }
+        val sc = scene
+        if (sc != null && origin != null && newZ0.isNaN() && !sc.zLo.isNaN() && resortId != null) newZ0 = sc.zLo
+        measureAltitudeDatum(sc)
         clearState()
         emitting = emitPoints
         val total = if (filtered) dao.countFiltered(MAX_HACC) else dao.count()
@@ -306,7 +378,7 @@ internal class PointLoader(
             val hidden = filtered && dao.count() > 0
             val avatars = collectAvatars()
             if (generation.get() != gen) return
-            sink.onLoaded(buildInfo(gen, true, hidden, !reuse))
+            sink.onLoaded(buildInfo(gen, !resortShown(), hidden, !reuse))
             sink.onAvatars(avatars, legend())
             return
         }
@@ -316,11 +388,58 @@ internal class PointLoader(
         height.flushTracks()
         val avatars = collectAvatars()
         if (generation.get() != gen) return
-        sink.onLoaded(buildInfo(gen, valid == 0, false, !reuse))
+        sink.onLoaded(buildInfo(gen, valid == 0 && !resortShown(), false, !reuse))
         sink.onAvatars(avatars, legend())
     }
 
+    /** The official layer takes part in what is shown now (see [resortMode]). */
+    private fun resortShown(): Boolean {
+        val sc = scene ?: return false
+        if (!sc.hasSeeds) return false
+        return when (resortMode) {
+            RESORT_ON -> true
+            RESORT_OFF -> false
+            else -> areaPoints < RESORT_LITTLE_POINTS
+        }
+    }
+
+    /**
+     * With the official map of the resort at hand: its lift lines (lift rides are snapped to them) and,
+     * for every device that reports only ellipsoid heights, the constant between those and the official
+     * run elevations where it skied. Blocking, loader thread; any failure simply leaves both out.
+     */
+    private fun measureAltitudeDatum(sc: ResortScene?) {
+        altBias.clear()
+        matcher = null
+        if (sc == null) return
+        try {
+            val m = Resorts.matcher(app, sc.resort.id) ?: return
+            matcher = m
+            val dao = AppDatabase.get(app).points()
+            val r = sc.resort
+            val diffs = FloatArray(BIAS_SAMPLES)
+            val nr = ResortMatcher.Near()
+            for (d in dao.deviceSummaries()) {
+                if (DeviceIdentity.isDemo(d.deviceId)) continue
+                val rows = dao.ellipsoidSample(d.deviceId, r.south - 0.02, r.north + 0.02, r.west - 0.03, r.east + 0.03, BIAS_SAMPLES)
+                var n = 0
+                for (p in rows) {
+                    val alt = p.alt ?: continue
+                    if (m.nearest(p.lat, p.lon, 15f, false, nr) && !nr.ele.isNaN()) diffs[n++] = (alt - nr.ele).toFloat()
+                }
+                val b = AltitudeBias.estimate(diffs, n)
+                if (b != null) {
+                    altBias[d.deviceId] = b
+                    Log.i(GlUtil.TAG, "altitude datum of ${DeviceIdentity.shortOf(d.deviceId)}: ellipsoid - official = ${b.toInt()} m ($n fixes on official runs)")
+                }
+            }
+        } catch (t: Throwable) {
+            Log.w(GlUtil.TAG, "altitude datum failed: $t")
+        }
+    }
+
     private fun clearState() {
+        rejectedFixes = 0L
         cursor = 0
         seq = 0
         shown = 0
@@ -357,7 +476,7 @@ internal class PointLoader(
                 val lon = p.lon
                 if (!(lat >= -90.0 && lat <= 90.0 && lon >= -180.0 && lon <= 180.0)) continue
                 if (lat == 0.0 && lon == 0.0) continue
-                val a = altOf(lat, lon, p.alt, p.mslAlt)
+                val a = altOf(lat, lon, p.alt, p.mslAlt, p.deviceId)
                 val z: Float
                 if (a != null && a > -1000.0 && a < 10000.0) {
                     z = a.toFloat()
@@ -372,7 +491,46 @@ internal class PointLoader(
                 // every fix shapes the ground and the pistes; nearby fixes simply land in the same cell
                 if (stats(x, y, z, lat, lon)) {
                     val acc = p.hAcc
-                    height.addFix(dev.index, x, y, z, p.timeMs, if (acc != null) acc.toFloat() else Float.NaN)
+                    val accF = if (acc != null) acc.toFloat() else Float.NaN
+                    val spd = p.speed
+                    val spF = if (spd != null && spd >= 0.0 && spd < 200.0) spd.toFloat() else Float.NaN
+                    val brg = p.bearing
+                    val brF = if (brg != null) brg.toFloat() else Float.NaN
+                    // quality gates + light smoothing (the raw fix stays in the database and in the point layer)
+                    dev.quality.feed(p.timeMs, x, y, accF, spF, brF, p.isMock && !dev.demo, qOut)
+                    if (qOut.accept) {
+                        var gx = qOut.x
+                        var gy = qOut.y
+                        var onLift = false
+                        val m = matcher
+                        if (m != null && !spF.isNaN() && spF in 0.8f..13f && m.nearest(lat, lon, LIFT_SNAP_M, true, near)) {
+                            // going UP along the official line = riding it (skiing down under a lift is not)
+                            var tx = Float.NaN
+                            var ty = 0f
+                            if (!brF.isNaN()) {
+                                val b = Math.toRadians(brF.toDouble())
+                                tx = Math.sin(b).toFloat(); ty = Math.cos(b).toFloat()
+                            } else if (!dev.lastX.isNaN()) {
+                                val dx = x - dev.lastX
+                                val dy = y - dev.lastY
+                                val l = sqrt(dx * dx + dy * dy)
+                                if (l > 2f) { tx = dx / l; ty = dy / l }
+                            }
+                            if (!tx.isNaN() && near.rise != 0f) {
+                                val along = (tx * near.dirX + ty * near.dirY) * (if (near.rise > 0f) 1f else -1f)
+                                if (along > 0.85f) {
+                                    onLift = true
+                                    gx = frame.east(near.lon).toFloat()
+                                    gy = frame.north(near.lat).toFloat()
+                                }
+                            }
+                        }
+                        height.addFix(dev.index, gx, gy, z, p.timeMs, accF, qOut.weight, onLift)
+                    } else {
+                        rejectedFixes++
+                    }
+                    dev.lastX = x
+                    dev.lastY = y
                 }
                 if (!emit || (stride > 1 && idx % stride != 0L)) continue
                 val sp = p.speed
@@ -452,6 +610,19 @@ internal class PointLoader(
                 hi = mid + 10f
             }
         }
+        // a resort that was hardly recorded: its official map is the area on screen
+        val sc = scene
+        val on = resortShown()
+        var bx0 = minX; var bx1 = maxX; var by0 = minY; var by1 = maxY
+        if (sc != null && on && areaPoints < RESORT_LITTLE_POINTS) {
+            if (areaPoints == 0L) {
+                bx0 = sc.minX; bx1 = sc.maxX; by0 = sc.minY; by1 = sc.maxY
+                if (!sc.zLo.isNaN()) { lo = sc.zLo; hi = sc.zHi }
+            } else {
+                bx0 = min(bx0, sc.minX); bx1 = max(bx1, sc.maxX); by0 = min(by0, sc.minY); by1 = max(by1, sc.maxY)
+                if (!sc.zLo.isNaN()) { lo = min(lo, sc.zLo); hi = max(hi, sc.zHi) }
+            }
+        }
         // merge the coarse cells into areas: densest first, anything within 45 km joins a denser one
         val cells = areaCells.values.filter { it.n > 0 }.sortedByDescending { it.n }
         val areas = ArrayList<DoubleArray>()
@@ -493,12 +664,15 @@ internal class PointLoader(
             stride = if (emitting) stride else 1,
             filtered = filtered,
             refit = refit,
-            minX = minX, maxX = maxX, minY = minY, maxY = maxY,
+            minX = bx0, maxX = bx1, minY = by0, maxY = by1,
             zLo = lo, zHi = hi,
             legend = legend(),
             areas = areas,
             areaIndex = areaIndex,
             areaCounts = counts,
+            resort = sc,
+            resortOn = on,
+            areaPoints = areaPoints,
         )
     }
 
@@ -633,6 +807,14 @@ internal class PointLoader(
     companion object {
         /** Display filter: fixes with a worse horizontal accuracy are hidden unless "show all" is on. */
         const val MAX_HACC = 30.0
+        const val RESORT_AUTO = 0
+        const val RESORT_ON = 1
+        const val RESORT_OFF = 2
+        /** Fewer recorded fixes than this in the area: the official map is shown without being asked. */
+        const val RESORT_LITTLE_POINTS = 3000L
+        /** A fix this close to an official lift line, going up along it, is a ride on that lift. */
+        private const val LIFT_SNAP_M = 22f
+        private const val BIAS_SAMPLES = 1500
         /** Above this many rows the cloud is thinned by an integer stride. */
         const val MAX_POINTS = 1_000_000L
         /** Appends may grow the cloud up to this before a re-thinning reload. */

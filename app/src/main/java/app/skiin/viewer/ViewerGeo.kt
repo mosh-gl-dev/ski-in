@@ -181,6 +181,8 @@ internal class HeightField(val cell: Float = 10f) {
         val by = FloatArray(CAP)
         val bz = FloatArray(CAP)
         val bw = FloatArray(CAP)
+        /** The fix was matched to an official lift line while going up along it. */
+        val bl = BooleanArray(CAP)
         var n = 0
 
         /** Leading fixes of the buffer whose altitude is already in the grid (0 or 1). */
@@ -229,9 +231,11 @@ internal class HeightField(val cell: Float = 10f) {
      * [z] = true altitude, [hAcc] = horizontal accuracy in metres (NaN = unknown).
      */
     @Synchronized
-    fun addFix(dev: Int, x: Float, y: Float, z: Float, tMs: Long, hAcc: Float) {
+    fun addFix(dev: Int, x: Float, y: Float, z: Float, tMs: Long, hAcc: Float, quality: Float = Float.NaN, liftHint: Boolean = false) {
         if (hAcc > MAX_ACC || dev < 0 || dev > 4096) return
-        val w = if (hAcc.isNaN()) 0.4f else (8f / max(hAcc, 1f)).coerceIn(0.25f, 1f)
+        // [quality] = the weight the fix-quality logic gave this fix (logic.FixQuality); without it: from the accuracy alone.
+        // [liftHint] = riding an official lift: the altitude is the rider's, not the snow's.
+        val w = if (!quality.isNaN()) quality.coerceIn(0.05f, 1f) else if (hAcc.isNaN()) 0.4f else (8f / max(hAcc, 1f)).coerceIn(0.25f, 1f)
         while (tracks.size <= dev) tracks.add(null)
         var tr = tracks[dev]
         if (tr == null) {
@@ -247,7 +251,7 @@ internal class HeightField(val cell: Float = 10f) {
         }
         if (tr.n == 0) tr.t0 = tMs
         val i = tr.n
-        tr.bx[i] = x; tr.by[i] = y; tr.bz[i] = z; tr.bw[i] = w
+        tr.bx[i] = x; tr.by[i] = y; tr.bz[i] = z; tr.bw[i] = w; tr.bl[i] = liftHint
         tr.n = i + 1
         tr.lastT = tMs
         if (tr.n >= 2) {
@@ -283,7 +287,12 @@ internal class HeightField(val cell: Float = 10f) {
             val ey = (yb - ya) / k
             val grade = (zb - za) / k / max(8f, sqrt(ex * ex + ey * ey))
             val liftSpeed = speed >= 1.2f && speed <= 9.5f
+            var hinted = 0
+            for (i in 0 until n) if (tr.bl[i]) hinted++
             val cls = when {
+                // most of the piece was matched to an official lift, going up along it (also where a
+                // gondola runs nearly level and the grade alone would not say "lift")
+                hinted * 2 > n && speed >= 0.9f && d >= 12f && speed <= 13f -> UP
                 speed < 0.9f || d < 12f -> SLOW
                 grade > 0.035f && liftSpeed -> UP
                 grade < -0.035f -> DOWN
@@ -309,7 +318,7 @@ internal class HeightField(val cell: Float = 10f) {
             }
             for (i in tr.committed until n) {
                 val c = slot(tr.bx[i], tr.by[i])
-                if (c >= 0) accZ(c, tr.bz[i], tr.bw[i], cls == UP)
+                if (c >= 0) accZ(c, tr.bz[i], tr.bw[i], cls == UP || tr.bl[i])
             }
             if (cls == SLOW) {
                 var last = -1
@@ -339,6 +348,7 @@ internal class HeightField(val cell: Float = 10f) {
         } else {
             // the last fix starts the next segment, so the marked traffic stays one unbroken line
             tr.bx[0] = tr.bx[n - 1]; tr.by[0] = tr.by[n - 1]; tr.bz[0] = tr.bz[n - 1]; tr.bw[0] = tr.bw[n - 1]
+            tr.bl[0] = tr.bl[n - 1]
             tr.n = 1
             tr.committed = 1
             tr.t0 = tr.lastT

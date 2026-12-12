@@ -66,6 +66,13 @@ internal class ViewerRenderer(
     /** Layer: everything the users suggested (map edits). */
     @Volatile var showEdits = true
 
+    /** Layer: the official map of the resort (thin reference lines and small names, see [ResortScene]). */
+    @Volatile var showResort = false
+
+    /** Pixels at the top and at the bottom of the view that belong to the controls: no map labels there. */
+    @Volatile var labelSafeTop = 0f
+    @Volatile var labelSafeBottom = 0f
+
     /** The skier of a replayed run (statistics): drawn like the others, without a name chip. */
     @Volatile var ghost: AvatarInst? = null
 
@@ -154,8 +161,17 @@ internal class ViewerRenderer(
     private var treeVerts = 1
     private val draftMesh = DynMesh()
     private val editRibbons = LiftGl()
+
+    // ground cells of the edit buffers: only those in view are drawn (see CullRanges)
+    private var patchCells = CullRanges.NONE
+    private var solidCells = CullRanges.NONE
+    private var ribbonCells = CullRanges.NONE
+    private var forestCells = CullRanges.NONE
+    private var cullSpans = IntArray(8)
     private val draftRibbons = LiftGl()
     private val trailRibbons = LiftGl()
+    private val resortRibbons = LiftGl()
+    private val resortLabels = ResortLabelGl()
     private val pins = PinGl()
     private val labels = LabelGl()
     private var labelRects = FloatArray(0)
@@ -220,12 +236,29 @@ internal class ViewerRenderer(
         editRibbons.set(scene.ribbons, scene.ribbonFloats)
         pins.set(scene.pins, scene.pinCount)
         objects = scene.objects
+        patchCells = scene.patchCells
+        solidCells = scene.solidCells
+        ribbonCells = scene.ribbonCells
+        forestCells = scene.forestCells
+        val need = 2 * max(max(patchCells.count, forestCells.count), max(solidCells.count, ribbonCells.count)) + 2
+        if (cullSpans.size < need) cullSpans = IntArray(need)
     }
 
     /** The shape the user is drawing right now. */
     fun setDraft(d: EditModel.Draft) {
         draftMesh.set(d.tris, d.triFloats)
         draftRibbons.set(d.ribbons, d.ribbonFloats)
+    }
+
+    /** The official layer, draped over the current surface (null = none). GL thread. */
+    fun setResort(g: ResortScene.Geometry?) {
+        if (g != null) resortRibbons.set(g.ribbons, g.floats) else resortRibbons.set(FloatArray(0), 0)
+    }
+
+    /** The labels of the official layer (any thread; painted here, uploaded in the next frame). */
+    fun setResortLabels(specs: List<ResortLabelGl.Spec>) {
+        resortLabels.prepare(specs, density)
+        host.requestRender()
     }
 
     /** The highlighted run of the statistics: a speed-coloured ribbon on the snow (empty = none). */
@@ -314,6 +347,8 @@ internal class ViewerRenderer(
             editRibbons.onSurfaceCreated(deriv)
             draftRibbons.onSurfaceCreated(deriv)
             trailRibbons.onSurfaceCreated(deriv)
+            resortRibbons.onSurfaceCreated(deriv)
+            resortLabels.onSurfaceCreated()
             pins.onSurfaceCreated()
             labels.onSurfaceCreated()
             patchMesh.onContextLost()
@@ -471,7 +506,14 @@ internal class ViewerRenderer(
             GLES20.glDepthMask(false)
             GLES20.glEnable(GLES20.GL_POLYGON_OFFSET_FILL)
             GLES20.glPolygonOffset(-2f, -3f)
-            if (edits) patchMesh.draw(GLES20.GL_TRIANGLES, fAPos, fAColor)
+            if (edits) {
+                if (patchCells.count > 0) {
+                    val n = patchCells.spans(vpRel, ex, ey, ez, zRef, exag, 4f, cullSpans)
+                    if (n > 0) patchMesh.draw(GLES20.GL_TRIANGLES, fAPos, fAColor, -1, cullSpans, n)
+                } else {
+                    patchMesh.draw(GLES20.GL_TRIANGLES, fAPos, fAColor)
+                }
+            }
             if (drafting) {
                 GLES20.glPolygonOffset(-3f, -6f)
                 draftMesh.draw(GLES20.GL_TRIANGLES, fAPos, fAColor)
@@ -482,11 +524,39 @@ internal class ViewerRenderer(
             endFlat()
         }
 
+        // ---- the official map of the resort: pencil strokes on the snow, under everything recorded.
+        // Hairlines with the whole resort in view, a few metres wide (and a little stronger) up close.
+        val resort = showResort && resortRibbons.vertexCount > 0
+        if (resort) {
+            val mppNow = dist / pxPerM
+            val near = (1f - (mppNow - 0.6f) / 4.4f).coerceIn(0f, 1f)
+            GLES20.glEnable(GLES20.GL_BLEND)
+            GLES20.glBlendFunc(GLES20.GL_SRC_ALPHA, GLES20.GL_ONE_MINUS_SRC_ALPHA)
+            GLES20.glDepthMask(false)
+            GLES20.glEnable(GLES20.GL_POLYGON_OFFSET_FILL)
+            GLES20.glPolygonOffset(-2f, -6f)
+            resortRibbons.draw(
+                vpRel, ex, ey, ez, zRef, exag, viewW, viewH, pxPerM, density, 0.50f + 0.25f * near,
+                halfM = 2.2f, maxHalfDp = 1.7f, outline = 0f, alpha = 0.62f + 0.26f * near,
+            )
+            GLES20.glDisable(GLES20.GL_POLYGON_OFFSET_FILL)
+            GLES20.glDepthMask(true)
+            GLES20.glDisable(GLES20.GL_BLEND)
+        }
+
         // ---- lifts: amber cables, pylons and stations as outlined ribbons above the snow
         // (with the whole resort in view the cables thin out to hairlines, like the pistes)
         val liftMin = 1.25f - 0.55f * ((dist / pxPerM - 1.0f) * 0.55f).coerceIn(0f, 1f)
         lifts.draw(vpRel, ex, ey, ez, zRef, exag, viewW, viewH, pxPerM, density, liftMin)
-        if (edits) editRibbons.draw(vpRel, ex, ey, ez, zRef, exag, viewW, viewH, pxPerM, density, liftMin)
+        if (edits) {
+            if (ribbonCells.count > 0) {
+                // (cables hang up to 13 m above their end points and are a few pixels wide)
+                val n = ribbonCells.spans(vpRel, ex, ey, ez, zRef, exag, 20f, cullSpans)
+                editRibbons.draw(vpRel, ex, ey, ez, zRef, exag, viewW, viewH, pxPerM, density, liftMin, cullSpans, n)
+            } else {
+                editRibbons.draw(vpRel, ex, ey, ez, zRef, exag, viewW, viewH, pxPerM, density, liftMin)
+            }
+        }
         draftRibbons.draw(vpRel, ex, ey, ez, zRef, exag, viewW, viewH, pxPerM, density, 1.25f)
         // ---- the run picked in the statistics: a wider ribbon, coloured by speed
         trailRibbons.draw(vpRel, ex, ey, ez, zRef, exag, viewW, viewH, pxPerM, density, 1.7f)
@@ -497,10 +567,27 @@ internal class ViewerRenderer(
             if (solidMesh.vertexCount > 0 || forestMesh.vertexCount > 0) {
                 useFlat(vpRel, ex, ey, ez, zRef, exag, 1e12f, 0f)
                 GLES20.glUniform3f(fRel, ex, ey, ez)
-                solidMesh.draw(GLES20.GL_TRIANGLES, fAPos, fAColor)
-                val trees = forestMesh.vertexCount / treeVerts
-                val shown = (trees * (2600f / max(1f, dist)).coerceIn(0.35f, 1f)).toInt()
-                forestMesh.draw(GLES20.GL_TRIANGLES, fAPos, fAColor, shown * treeVerts)
+                if (solidCells.count > 0) {
+                    val n = solidCells.spans(vpRel, ex, ey, ez, zRef, exag, 25f, cullSpans)
+                    if (n > 0) solidMesh.draw(GLES20.GL_TRIANGLES, fAPos, fAColor, -1, cullSpans, n)
+                } else {
+                    solidMesh.draw(GLES20.GL_TRIANGLES, fAPos, fAColor)
+                }
+                val part = (2600f / max(1f, dist)).coerceIn(0.35f, 1f)
+                if (forestCells.count > 0) {
+                    // only the cells in view, and of each cell the same share of its trees (every cell
+                    // is ordered so that a prefix thins it evenly)
+                    val n = forestCells.spans(vpRel, ex, ey, ez, zRef, exag, 30f, cullSpans, part >= 1f)
+                    if (part < 1f) {
+                        for (i in 0 until n) {
+                            cullSpans[i * 2 + 1] = max(1, (cullSpans[i * 2 + 1] / treeVerts * part).toInt()) * treeVerts
+                        }
+                    }
+                    if (n > 0) forestMesh.draw(GLES20.GL_TRIANGLES, fAPos, fAColor, -1, cullSpans, n)
+                } else {
+                    val trees = forestMesh.vertexCount / treeVerts
+                    forestMesh.draw(GLES20.GL_TRIANGLES, fAPos, fAColor, (trees * part).toInt() * treeVerts)
+                }
                 endFlat()
             }
 
@@ -583,7 +670,8 @@ internal class ViewerRenderer(
             GLES20.glDepthMask(true)
             GLES20.glDisable(GLES20.GL_BLEND)
         }
-        // ---- name chips of the characters, on top of everything
+        // ---- run numbers and lift names of the official layer, then the name chips of the characters on top
+        if (showResort) resortLabels.draw(vp, zRef, exag, viewW, viewH, pxPerM, density, dist, labelSafeTop, labelSafeBottom)
         drawLabels()
         GLES20.glUseProgram(0)
 

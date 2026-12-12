@@ -302,7 +302,8 @@ object TrackingController {
             if (!Prefs(context).trackingEnabled) return false
             if (TrackingService.storageFailing()) return false
             // Monotonic clock: immune to wall-clock jumps.
-            svc.fixAgeMs() <= maxFixAgeMs
+            // (far from any resort only one fix a minute is requested: a fix may be that much older)
+            svc.fixAgeMs() <= svc.healthyFixAgeMs(maxFixAgeMs)
         } catch (_: Throwable) {
             false
         }
@@ -324,7 +325,7 @@ object TrackingController {
                 val p = _state.value.problem
                 return if (p == TrackingProblem.FGS_BLOCKED) p else TrackingProblem.NOT_RUNNING
             }
-            if (svc.fixAgeMs() > TrackingService.NO_FIX_TIMEOUT_MS) TrackingProblem.NO_FIX else TrackingProblem.NONE
+            if (svc.fixAgeMs() > svc.noFixTimeoutMs()) TrackingProblem.NO_FIX else TrackingProblem.NONE
         } catch (_: Throwable) {
             TrackingProblem.NONE
         }

@@ -78,7 +78,7 @@ class SyncSettingsActivity : AppCompatActivity() {
         val prefs = Prefs(this)
         b.syncUrl.setText(prefs.serverUrl)
         b.syncKey.setText(prefs.apiKey)
-        b.syncWifiOnly.isChecked = prefs.getBoolean(SyncEngine.K_WIFI_ONLY, false)
+        b.syncWifiOnly.isChecked = SyncEngine.wifiOnly(prefs)
         b.syncPullHistory.isChecked = prefs.getBoolean(SyncEngine.K_PULL_HISTORY, false)
         loadFcmFields(prefs)
     }

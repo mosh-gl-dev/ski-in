@@ -82,6 +82,19 @@ object SyncEngine {
 
     // Role-private preference keys (generic Prefs accessors).
     const val K_WIFI_ONLY = "sync_wifi_only"
+
+    /**
+     * "Sync on Wi-Fi only". New installs default to ON (a day of 1 Hz fixes over a roaming data plan
+     * is expensive). An explicit choice is never changed, and a phone that was already set up with
+     * a server before this default existed keeps what it did until then (any network).
+     */
+    @JvmStatic
+    fun wifiOnly(prefs: Prefs): Boolean {
+        if (prefs.sp.contains(K_WIFI_ONLY)) return prefs.getBoolean(K_WIFI_ONLY, true)
+        val v = prefs.serverUrl.isBlank()
+        prefs.putBoolean(K_WIFI_ONLY, v)
+        return v
+    }
     const val K_PULL_HISTORY = "sync_pull_history"
     private const val K_EDIT_PULL_CURSOR = "sync_edit_pull_cursor"
     private const val K_IDENTITY_SENT = "sync_identity_sent"
@@ -243,7 +256,7 @@ object SyncEngine {
         val prefs = Prefs(app)
         if (!prefs.syncEnabled) return SyncResult(ok = true, skipped = true, message = "disabled")
         if (!isOnline(app)) return SyncResult(ok = false, skipped = true, message = "offline")
-        if (prefs.getBoolean(K_WIFI_ONLY, false) && !isUnmetered(app)) {
+        if (wifiOnly(prefs) && !isUnmetered(app)) {
             return SyncResult(ok = false, skipped = true, message = "waiting for Wi-Fi")
         }
 
@@ -527,7 +540,7 @@ object SyncEngine {
 
     private fun constraints(prefs: Prefs): Constraints =
         Constraints.Builder()
-            .setRequiredNetworkType(if (prefs.getBoolean(K_WIFI_ONLY, false)) NetworkType.UNMETERED else NetworkType.CONNECTED)
+            .setRequiredNetworkType(if (wifiOnly(prefs)) NetworkType.UNMETERED else NetworkType.CONNECTED)
             .build()
 
     /** Best-effort connectivity check; when in doubt answers true (the request itself has short timeouts). */

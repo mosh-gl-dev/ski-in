@@ -47,6 +47,9 @@ enum class HealthId {
 
     /** 7. Tip: lock the app in recents (manual confirmation). */
     RECENTS_LOCK,
+
+    /** 8. Free space on the internal storage (read-only StatFs; red under 1 GB). Not critical. */
+    FREE_STORAGE,
 }
 
 /** How the UI fixes a red row. */
@@ -507,6 +510,42 @@ object HealthChecks {
                 manual = true,
             )
         }
+
+        HealthId.FREE_STORAGE -> {
+            val free = freeStorageBytes(context)
+            val ok = free < 0L || free >= MIN_FREE_BYTES
+            // (a left-to-right isolate: "102.0 GB" must not be reordered inside the Hebrew title)
+            val gb = "\u2066" + (if (free < 0L) "?" else String.format(java.util.Locale.US, "%.1f", free / 1e9)) + " GB\u2069"
+            HealthItem(
+                id = id,
+                title = context.getString(R.string.health_storage_title, gb),
+                explanation = context.getString(if (ok) R.string.health_storage_expl_ok else R.string.health_storage_expl_low),
+                ok = ok,
+                critical = false,
+                fixLabel = if (ok) "" else context.getString(R.string.health_fix_open_settings),
+                fix = if (ok) {
+                    HealthFix.None
+                } else {
+                    HealthFix.OpenIntents(
+                        listOf(
+                            Intent(android.provider.Settings.ACTION_INTERNAL_STORAGE_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                            appDetailsIntent(context),
+                        )
+                    )
+                },
+            )
+        }
+    }
+
+    /** Under this much free space the storage row is red. */
+    const val MIN_FREE_BYTES = 1_000_000_000L
+
+    /** Free bytes where the database lives (read-only StatFs); -1 when it cannot be read. */
+    @JvmStatic
+    fun freeStorageBytes(context: Context): Long = try {
+        android.os.StatFs(context.filesDir.absolutePath).availableBytes
+    } catch (_: Throwable) {
+        -1L
     }
 
     // ------------------------------------------------------------------ intents

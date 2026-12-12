@@ -29,6 +29,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import app.skiin.R
+import app.skiin.resorts.Resorts
 import app.skiin.data.AppDatabase
 import app.skiin.data.DeviceIdentity
 import app.skiin.data.EventLog
@@ -110,6 +111,12 @@ class Viewer3DActivity : AppCompatActivity() {
     private lateinit var txtSize: TextView
     private lateinit var btnColor: MaterialButton
     private lateinit var btnEdit: MaterialButton
+    private var editOverlay: EditOverlayView? = null
+
+    /** Lift lines detected in the GPS data (x, y, z triples) and the latest surface, for the editor's magnets. */
+    @Volatile
+    private var liftTraces: List<FloatArray> = emptyList()
+    private var pisteMesh: TerrainMesh? = null
     private var edit: EditController? = null
     private var stats: ViewerStats? = null
 
@@ -159,6 +166,29 @@ class Viewer3DActivity : AppCompatActivity() {
     private var wantedOverlay = HeightOverlay.EMPTY
     private var builtOverlay = HeightOverlay.EMPTY
 
+    // ---- the official map of the resort (UI thread): the scene of the current frame, whether its layer
+    // is shown, and what the surface on screen was built with
+    private var resortScene: ResortScene? = null
+    private var resortOn = false
+    private var builtResortSig = 0L
+    private var resortLabelSig = 0L
+    private lateinit var txtResort: TextView
+    private lateinit var txtCredit: TextView
+    private var switchResort: MaterialSwitch? = null
+
+    /** Finds the official map for a frame (loader thread). */
+    private val resortProvider = PointLoader.ResortProvider { frame, id ->
+        val ctx = applicationContext
+        val idx = Resorts.index(ctx) ?: return@ResortProvider null
+        // (the resort that was asked for, unless the frame has moved on to another area since)
+        var r = if (id != null) idx.byId(id) else null
+        if (r != null && r.centreDistanceM(frame.lat0, frame.lon0) > 40_000.0) r = null
+        if (r == null) r = Resorts.detailedAt(ctx, frame.lat0, frame.lon0, 3000.0)
+        if (r == null || !r.hasDetail) return@ResortProvider null
+        val d = Resorts.detail(ctx, r.id) ?: return@ResortProvider null
+        ResortScene(r, d, frame)
+    }
+
     // ------------------------------------------------------------------ lifecycle
 
     @SuppressLint("ClickableViewAccessibility")
@@ -201,6 +231,9 @@ class Viewer3DActivity : AppCompatActivity() {
         txtSize = findViewById(R.id.viewer_txt_size)
         btnColor = findViewById(R.id.viewer_btn_color)
         btnEdit = findViewById(R.id.viewer_btn_edit)
+        editOverlay = findViewById(R.id.viewer_edit_overlay)
+        txtResort = findViewById(R.id.viewer_txt_resort)
+        txtCredit = findViewById(R.id.viewer_txt_credit)
 
         applyInsets()
 
@@ -257,13 +290,24 @@ class Viewer3DActivity : AppCompatActivity() {
                 ready = { !loading && info?.empty == false && heightField.surface != null },
                 editMode = { edit?.editMode == true },
                 editCount = { edit?.count ?: 0 },
+                editInfo = { edit?.debugInfo() ?: "" },
+                editCoachOff = { edit?.debugCoachOff() },
+                liftTraces = { liftTraces },
                 avatars = { avatars },
             )
             ViewerDebug.current = debugAccess
         }
         hud.headingProvider = { camera.currentHeading() }
         scaleBar.metresPerPx = { if (info?.empty == false) renderer?.metresPerPx ?: 0f else 0f }
-        loader = PointLoader(this, heightField, sink).also { it.emitPoints = showPoints }
+        val wantedResort = intent?.getStringExtra(EXTRA_RESORT_ID)?.takeIf { it.isNotEmpty() }
+        loader = PointLoader(this, heightField, sink).also {
+            it.emitPoints = showPoints
+            it.resortProvider = resortProvider
+            it.resortId = wantedResort
+            // a resort opened by name always shows its official map; otherwise the saved choice, and
+            // without one: on while little was recorded here
+            it.resortMode = if (wantedResort != null) PointLoader.RESORT_ON else prefs.getInt(KEY_RESORT_LAYER, PointLoader.RESORT_AUTO)
+        }
 
         edit = EditController(this, camera, heightField, editHost).also { it.setShowEdits(prefs.getBoolean(KEY_SHOW_EDITS, true)) }
         // "back" leaves the edit mode first (its palette hides the on-screen back button)
@@ -299,7 +343,21 @@ class Viewer3DActivity : AppCompatActivity() {
         registerDebugCamera()
         setLoadingUi()
         val wantFiltered = !showAll
-        runLoad { loader?.load(wantFiltered, null, false) }
+        if (wantedResort != null) {
+            // straight to that resort (not to wherever this phone last was)
+            autoAreaTried = true
+            val ctx = applicationContext
+            runLoad {
+                val r = try {
+                    Resorts.index(ctx)?.byId(wantedResort)
+                } catch (_: Throwable) {
+                    null
+                }
+                loader?.load(wantFiltered, if (r != null) doubleArrayOf(r.lat, r.lon) else null, false)
+            }
+        } else {
+            runLoad { loader?.load(wantFiltered, null, false) }
+        }
     }
 
     override fun onStart() {
@@ -423,6 +481,8 @@ class Viewer3DActivity : AppCompatActivity() {
         override fun onCameraMoved() {
             hud.postInvalidateOnAnimation()
             scaleBar.postInvalidateOnAnimation()
+            // the handles and marks of the map editor are drawn in screen space: they follow the camera
+            if (edit?.editMode == true) editOverlay?.postInvalidateOnAnimation()
         }
     }
 
@@ -444,6 +504,18 @@ class Viewer3DActivity : AppCompatActivity() {
 
         override fun onPaint(phase: Int, x: Float, y: Float) {
             edit?.onPaint(phase, x, y)
+        }
+
+        override fun grabStart(x: Float, y: Float): Boolean = edit?.grabStart(x, y) == true
+
+        override fun onGrab(phase: Int, x: Float, y: Float) {
+            edit?.onGrab(phase, x, y)
+        }
+
+        override fun holdStart(x: Float, y: Float): Boolean = edit?.holdStart(x, y) == true
+
+        override fun onHold(phase: Int, x: Float, y: Float) {
+            edit?.onHold(phase, x, y)
         }
     }
 
@@ -482,12 +554,46 @@ class Viewer3DActivity : AppCompatActivity() {
             // skiers and the colour key would only swallow taps meant for the map
             Ux.showSheet(panelButtons, !on)
             findViewById<View>(R.id.viewer_panel_top).visibility = if (on) View.GONE else View.VISIBLE
+            txtResort.visibility = if (on || resortScene == null) View.GONE else View.VISIBLE
             pisteLegend.visibility = if (on) View.GONE else View.VISIBLE
             stats?.onEditMode(on)
             if (prefs.getBoolean(KEY_SHOW_EDITS, true) != (edit?.showEdits != false)) {
                 prefs.putBoolean(KEY_SHOW_EDITS, edit?.showEdits != false)
             }
         }
+
+        override fun liftTraces(): List<FloatArray> = this@Viewer3DActivity.liftTraces
+
+        override fun pisteField(x: Float, y: Float): Float {
+            // From the piste texture (see TerrainBuilder): R = run traffic (0.5 = the edge of a run),
+            // A = distance from the centre line of the run (255 = TerrainBuilder.CENTRE_RANGE_M).
+            // The answer is 1 on a centre line, falling by 1 / CENTRE_RANGE_M per metre, 0 off the runs.
+            val m = pisteMesh ?: return Float.NaN
+            val fx = (x - m.texX0) / m.texCell - 0.5f
+            val fy = (y - m.texY0) / m.texCell - 0.5f
+            val ix = kotlin.math.floor(fx).toInt()
+            val iy = kotlin.math.floor(fy).toInt()
+            if (ix < 0 || iy < 0 || ix >= m.texW - 1 || iy >= m.texH - 1) return 0f
+            val tx = fx - ix
+            val ty = fy - iy
+            return try {
+                var run = 0f
+                var far = 0f
+                for (k in 0 until 4) {
+                    val o = ((iy + (k shr 1)) * m.texW + ix + (k and 1)) * 4
+                    val w = (if (k and 1 == 0) 1f - tx else tx) * (if (k shr 1 == 0) 1f - ty else ty)
+                    run += (m.tex.get(o).toInt() and 0xFF) * w
+                    far += (m.tex.get(o + 3).toInt() and 0xFF) * w
+                }
+                if (run < 127.5f) 0f else 1f - far / 255f
+            } catch (_: Throwable) {
+                Float.NaN
+            }
+        }
+
+        override fun metresPerPx(): Float = renderer?.metresPerPx ?: 1f
+
+        override fun surface(): android.view.SurfaceView? = glView
 
         override fun flyTo(x: Float, y: Float, spanM: Float) {
             val r = renderer ?: return
@@ -647,6 +753,7 @@ class Viewer3DActivity : AppCompatActivity() {
         info = i
         loading = false
         legend = i.legend
+        applyResort(i)
         if (wasLoading) {
             Log.i(GlUtil.TAG, "loaded ${i.totalRows} rows (${heightField.cellCount()} cells) in ${SystemClock.elapsedRealtime() - loadStartMs} ms")
         }
@@ -654,13 +761,20 @@ class Viewer3DActivity : AppCompatActivity() {
         scheduleTerrain(wasLoading || first || i.refit)
         renderer?.zLo = i.zLo
         renderer?.zHi = i.zHi
-        loadingBox.visibility = View.GONE
+        if (i.resortOn && i.areaPoints == 0L && heightField.surface == null && i.resort != null) {
+            // a resort nobody recorded: its surface is built from the official map, which takes a few
+            // seconds for a big one - keep saying so until it is on screen (see onTerrainBuilt)
+            txtLoading.text = getString(R.string.viewer_resort_loading, "⁨" + i.resort.resort.displayName + "⁩")
+        } else {
+            loadingBox.visibility = View.GONE
+        }
         scaleBar.invalidate()
         if (i.empty) {
             txtEmpty.setText(if (i.hiddenByFilter) R.string.viewer_empty_filtered else R.string.viewer_empty)
             txtEmpty.visibility = View.VISIBLE
         } else {
             txtEmpty.visibility = View.GONE
+            if (i.resortOn && i.areaPoints == 0L && i.refit) toast(R.string.viewer_resort_only)
         }
         updateStatus(false)
         updateLegend()
@@ -680,6 +794,43 @@ class Viewer3DActivity : AppCompatActivity() {
             edit?.rebuild()
         }
         glView?.requestRender()
+    }
+
+    /** The official map of the area that was just loaded: the name chip, the switch, the layer itself. */
+    private fun applyResort(i: LoadInfo) {
+        val sc = i.resort
+        val changed = sc !== resortScene || i.resortOn != resortOn
+        resortScene = sc
+        resortOn = i.resortOn && sc != null
+        renderer?.showResort = resortOn
+        renderer?.let {
+            // the top row with its two pills, and the dock with the scale bar above it
+            val d = resources.displayMetrics.density
+            val overlay: View = findViewById(R.id.viewer_overlay)
+            it.labelSafeTop = overlay.paddingTop + 104f * d
+            it.labelSafeBottom = overlay.paddingBottom + 112f * d
+        }
+        if (sc == null) {
+            txtResort.visibility = View.GONE
+        } else {
+            val name = "\u200E" + sc.resort.displayName
+            if (txtResort.text.toString() != name) txtResort.text = name
+            txtResort.visibility = if (edit?.editMode == true) View.GONE else View.VISIBLE
+        }
+        txtCredit.visibility = if (resortOn) View.VISIBLE else View.INVISIBLE
+        switchResort?.let {
+            it.visibility = if (sc != null) View.VISIBLE else View.GONE
+            if (it.isChecked != resortOn) it.isChecked = resortOn
+        }
+        if (changed) {
+            if (!resortOn) {
+                val r = renderer
+                glView?.queueEvent { r?.setResort(null) }
+                r?.setResortLabels(emptyList())
+                resortLabelSig = 0L
+            }
+            scheduleTerrain(true)
+        }
     }
 
     private fun handleAvatars(list: List<AvatarInst>, newLegend: List<LegendEntry>) {
@@ -767,9 +918,6 @@ class Viewer3DActivity : AppCompatActivity() {
         findViewById<MaterialSwitch>(R.id.viewer_switch_edits2).setOnClickListener {
             prefs.putBoolean(KEY_SHOW_EDITS, edit?.showEdits != false)
         }
-        findViewById<MaterialSwitch>(R.id.viewer_switch_edits).setOnClickListener {
-            prefs.putBoolean(KEY_SHOW_EDITS, edit?.showEdits != false)
-        }
 
         // ---- display settings
         val sliderExag: Slider = findViewById(R.id.viewer_slider_exag)
@@ -835,6 +983,19 @@ class Viewer3DActivity : AppCompatActivity() {
             glView?.requestRender()
         }
         updatePointsUi()
+        switchResort = findViewById<MaterialSwitch>(R.id.viewer_switch_resort).also { sw ->
+            sw.setOnCheckedChangeListener { _, checked ->
+                if (checked == resortOn || resortScene == null) return@setOnCheckedChangeListener
+                // an explicit choice is remembered (for every resort); the same frame is loaded again
+                // because the layer also changes what counts as "the area" and the surface itself
+                val mode = if (checked) PointLoader.RESORT_ON else PointLoader.RESORT_OFF
+                prefs.putInt(KEY_RESORT_LAYER, mode)
+                loader?.resortMode = mode
+                setLoadingUi()
+                val wantFiltered = !showAll
+                runLoad { loader?.load(wantFiltered, null, true) }
+            }
+        }
         switchAll.isChecked = showAll
         switchAll.setOnCheckedChangeListener { _, checked ->
             if (checked == showAll) return@setOnCheckedChangeListener
@@ -1003,7 +1164,13 @@ class Viewer3DActivity : AppCompatActivity() {
         if (destroyed || terrainBuilding) return
         val hf = heightField
         val overlay = wantedOverlay
-        if (hf.version == terrainBuiltVersion && hf.epoch == terrainBuiltEpoch && overlay.signature == builtOverlay.signature) return
+        val scene = if (resortOn) resortScene else null
+        val sig = scene?.signature ?: 0L
+        if (hf.version == terrainBuiltVersion && hf.epoch == terrainBuiltEpoch && overlay.signature == builtOverlay.signature &&
+            sig == builtResortSig
+        ) {
+            return
+        }
         terrainBuilding = true
         terrainLastStart = SystemClock.elapsedRealtime()
         if (hf.version != terrainFailVersion) terrainFails = 0
@@ -1013,22 +1180,41 @@ class Viewer3DActivity : AppCompatActivity() {
             var snap: GridSnapshot? = null
             var mesh: TerrainMesh? = null
             var failed = false
+            var geo: ResortScene.Geometry? = null
             try {
                 snap = hf.snapshot()
-                mesh = TerrainBuilder.build(snap, overlay, minCell)
+                mesh = if (scene != null) {
+                    TerrainBuilder.build(snap, overlay, minCell, scene.seeds, sig)
+                } else {
+                    TerrainBuilder.build(snap, overlay, minCell)
+                }
+                // the official lines are draped over exactly this surface
+                if (scene != null && mesh != null) {
+                    geo = try {
+                        scene.geometry(mesh.surface, mesh.officialBias, mesh)
+                    } catch (t: Throwable) {
+                        Log.w(GlUtil.TAG, "resort layer failed: $t")
+                        null
+                    }
+                }
             } catch (t: Throwable) {
                 failed = true
                 Log.e(GlUtil.TAG, "terrain build failed", t)
             }
             val s = snap
-            main.post { onTerrainBuilt(s, mesh, overlay, failed) }
+            main.post { onTerrainBuilt(s, mesh, overlay, failed, geo, sig) }
         }
         if (!ok) terrainBuilding = false
     }
 
-    private fun onTerrainBuilt(snap: GridSnapshot?, mesh: TerrainMesh?, overlay: HeightOverlay, failed: Boolean) {
+    private fun onTerrainBuilt(
+        snap: GridSnapshot?, mesh: TerrainMesh?, overlay: HeightOverlay, failed: Boolean,
+        geo: ResortScene.Geometry? = null, resortSig: Long = 0L,
+    ) {
         terrainBuilding = false
         if (destroyed) return
+        // (whatever came out of it: the "building the resort" notice must not outlive the build)
+        if (!loading) loadingBox.visibility = View.GONE
         val hf = heightField
         if (failed) {
             // keep showing the previous surface; try again a few times, coarser each time
@@ -1048,6 +1234,7 @@ class Viewer3DActivity : AppCompatActivity() {
                     terrainBuiltEpoch = snap.epoch
                 }
                 builtOverlay = overlay
+                builtResortSig = resortSig
             }
             return
         }
@@ -1055,10 +1242,14 @@ class Viewer3DActivity : AppCompatActivity() {
             terrainBuiltVersion = snap.version
             terrainBuiltEpoch = snap.epoch
             builtOverlay = overlay
+            builtResortSig = resortSig
             val r = renderer
             val gl = glView
             if (mesh != null) {
                 hf.surface = mesh.surface
+                // what the editor's magnets hold on to: the lift lines found in the data and the runs
+                liftTraces = snap.lifts
+                pisteMesh = mesh
                 // the camera stays over the map: the drawn surface (it reaches beyond the recorded
                 // data, also to where suggestions were placed) plus the strip in which one may still edit
                 val sf = mesh.surface
@@ -1072,6 +1263,12 @@ class Viewer3DActivity : AppCompatActivity() {
                 gl.queueEvent {
                     r.setTerrain(mesh)
                     r.setTerrainPreview(p)
+                    r.setResort(geo)
+                }
+                if (geo != null && resortSig != resortLabelSig) {
+                    // (the labels hang on the resort, not on the surface: painted once per resort)
+                    resortLabelSig = resortSig
+                    r.setResortLabels(geo.labels)
                 }
                 gl.requestRender()
             }
@@ -1084,10 +1281,12 @@ class Viewer3DActivity : AppCompatActivity() {
                         "${mesh.tiles.size} tiles, mesh cell ${mesh.surface.cell.toInt()} m (${mesh.surface.nx}x${mesh.surface.ny}), " +
                         "texture ${mesh.texW}x${mesh.texH} @${mesh.texCell.toInt()} m, ${mesh.liftCount} lifts, " +
                         "${overlay.sources.size} height edits, ${overlay.seeds.size / 2} seeds" +
+                        (if (resortSig != 0L) ", official layer: ${(geo?.floats ?: 0) / (RibbonBuilder.STRIDE * 6)} segments, ${geo?.labels?.size ?: 0} labels, bias ${mesh.officialBias}" else "") +
                         (if (firstSurfacePending) ", FIRST surface $sinceLoad ms after load start" else "") +
                         (if (loading) " (still loading)" else ""),
                 )
                 firstSurfacePending = false
+                if (!loading) loadingBox.visibility = View.GONE
                 // everything the users suggested sits on the surface: follow its new shape
                 edit?.rebuild()
                 // a run that was waiting for the map
@@ -1095,7 +1294,7 @@ class Viewer3DActivity : AppCompatActivity() {
             }
         }
         if (terrainQueued || hf.version != terrainBuiltVersion || hf.epoch != terrainBuiltEpoch ||
-            wantedOverlay.signature != builtOverlay.signature
+            wantedOverlay.signature != builtOverlay.signature || (if (resortOn) resortScene?.signature ?: 0L else 0L) != builtResortSig
         ) {
             val urgent = terrainUrgent
             terrainQueued = false
@@ -1197,6 +1396,17 @@ class Viewer3DActivity : AppCompatActivity() {
                 e.debugFriends(tgt[0].toFloat(), tgt[1].toFloat())
             }
             "unfriend" -> e.debugUnfriend()
+            // many recommendations of a made-up device around the middle of the screen (performance check)
+            "stress" -> {
+                val tgt = DoubleArray(3)
+                camera.goalTarget(tgt)
+                e.debugStress(tgt[0].toFloat(), tgt[1].toFloat(), intent.getIntExtra("n", 3000), intent.getIntExtra("kinds", 15))
+            }
+            "unstress" -> e.debugUnstress()
+            // shows the first-run coach again (it is otherwise seen once per installation)
+            "coach" -> e.debugCoach()
+            // withdraws what THIS device recommended in the last N minutes (cleaning up after a desk test)
+            "droprecent" -> Log.i(GlUtil.TAG, "edits: withdrew " + e.debugDropRecent(intent.getIntExtra("minutes", 0)) + " recent rows of this device")
             else -> Log.i(GlUtil.TAG, "edits: " + e.debugSummary())
         }
     }
@@ -1388,7 +1598,12 @@ class Viewer3DActivity : AppCompatActivity() {
             legendBox.addView(row, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
         }
         topDots.visibility = if (legend.isEmpty()) View.GONE else View.VISIBLE
-        txtCount.text = if (legend.isEmpty()) getString(R.string.title_viewer) else resources.getQuantityString(R.plurals.viewer_people_count, legend.size, legend.size)
+        txtCount.text = when {
+            // a resort opened from the browser that nobody recorded yet: the skiers in the list are elsewhere
+            info?.resortOn == true && info?.areaPoints == 0L -> getString(R.string.viewer_resort_nobody)
+            legend.isEmpty() -> getString(R.string.title_viewer)
+            else -> resources.getQuantityString(R.plurals.viewer_people_count, legend.size, legend.size)
+        }
         val signature = sig.toString()
         if (signature != labelSignature) {
             labelSignature = signature
@@ -1546,6 +1761,9 @@ class Viewer3DActivity : AppCompatActivity() {
         const val KEY_SHOW_POINTS = "viewer_show_points"
         const val KEY_SHOW_EDITS = "viewer_show_edits"
         const val KEY_SHOW_LABELS = "viewer_show_labels"
+        /** Intent extra: open on this resort (id of the world index) and show its official map. */
+        const val EXTRA_RESORT_ID = Resorts.EXTRA_RESORT_ID
+        const val KEY_RESORT_LAYER = "viewer_resort_layer"
         const val KEY_LEGEND_OPEN = "viewer_legend_open"
         const val KEY_LEGEND_SEEN = "viewer_legend_seen"
         const val ACTION_DEBUG_EDITS = "app.skiin.debug.VIEWER_EDITS"

@@ -32,6 +32,8 @@ import app.skiin.data.Gaps
 import app.skiin.data.PointEntity
 import app.skiin.data.Prefs
 import app.skiin.health.HealthChecks
+import app.skiin.logic.LocationLogic
+import app.skiin.logic.SamplingPolicy
 import app.skiin.sync.SyncEngine
 import java.io.File
 import java.io.FileOutputStream
@@ -79,6 +81,16 @@ class TrackingService : Service() {
     private val adaptive = AdaptiveRate()
     private var mode = TrackingMode.FAST
     private var activeSource = ""
+
+    /**
+     * Resort-aware sampling (logic package): only ever a FLOOR under the interval of [mode]
+     * (0 in a resort / unknown, 15 s near one, 60 s far from any). null or any failure = no floor,
+     * i.e. exactly the behaviour without it.
+     */
+    private var policy: SamplingPolicy? = null
+
+    @Volatile
+    private var zoneFloorMs = 0L
 
     // ---- monotonic clock (SystemClock.elapsedRealtime, ms): immune to wall-clock jumps
     @Volatile
@@ -266,6 +278,18 @@ class TrackingService : Service() {
         stopSelfSafely()
     }
 
+    /** The interval really requested: the adaptive mode, but never shorter than the zone's floor. Any thread. */
+    fun intervalMs(): Long = maxOf(mode.intervalMs, zoneFloorMs)
+
+    /**
+     * No fresh fix for this long = NO_FIX. 90 s normally; with the sparse one-fix-a-minute
+     * heartbeat far from any resort it takes three missed fixes (a single late one is normal).
+     */
+    fun noFixTimeoutMs(): Long = if (intervalMs() >= SPARSE_INTERVAL_MS) 3 * SPARSE_INTERVAL_MS + 30_000L else NO_FIX_TIMEOUT_MS
+
+    /** Up to which fix age the recording counts as healthy for the given default. Any thread. */
+    fun healthyFixAgeMs(defaultMs: Long): Long = maxOf(defaultMs, 2 * intervalMs() + 30_000L)
+
     // ================================================================== start / stop
 
     private fun enterForeground(): Boolean {
@@ -299,6 +323,14 @@ class TrackingService : Service() {
         mode = TrackingMode.FAST
         problem = TrackingProblem.NONE
         alertShown = false
+        zoneFloorMs = 0L
+        policy = try {
+            // (never blocks: the resort index loads on its own thread; until then there is no floor)
+            LocationLogic.newPolicy(applicationContext).also { it.fullRateEverywhere = LocationLogic.fullRateEverywhere(this) }
+        } catch (t: Throwable) {
+            logError("policy", t)
+            null
+        }
 
         acquireWakeLock()
         registerEnvironment()
@@ -317,7 +349,7 @@ class TrackingService : Service() {
         )
 
         try {
-            prefs.currentIntervalMs = mode.intervalMs
+            prefs.currentIntervalMs = intervalMs()
         } catch (_: Throwable) {
         }
         TrackingController.update {
@@ -385,7 +417,7 @@ class TrackingService : Service() {
             return
         }
         permissionOk = true
-        val interval = mode.intervalMs
+        val interval = intervalMs()
         if (FusedSource.isAvailable(this)) {
             val f = FusedSource(this)
             primary = f
@@ -409,7 +441,7 @@ class TrackingService : Service() {
         TrackingController.logRateLimited(this, EventType.SOURCE_FALLBACK, "primary", "gps primary: $why")
         val g = GpsSource(this)
         primary = g
-        g.start(mode.intervalMs, ::onLocation) { e ->
+        g.start(intervalMs(), ::onLocation) { e ->
             TrackingController.logRateLimited(
                 this, EventType.ERROR, "gps_request",
                 "gps request failed: ${e.javaClass.simpleName}: ${e.message ?: ""}",
@@ -424,7 +456,7 @@ class TrackingService : Service() {
         EventLog.log(this, EventType.SOURCE_FALLBACK, "gps backup on (fused silent)")
         val g = GpsSource(this)
         backup = g
-        g.start(mode.intervalMs, ::onLocation) { e ->
+        g.start(intervalMs(), ::onLocation) { e ->
             TrackingController.logRateLimited(
                 this, EventType.ERROR, "gps_backup",
                 "gps backup failed: ${e.javaClass.simpleName}: ${e.message ?: ""}",
@@ -457,7 +489,7 @@ class TrackingService : Service() {
             } catch (_: Throwable) {
             }
             if (tracking) {
-                b.start(mode.intervalMs, ::onLocation) { if (backup === b) backup = null }
+                b.start(intervalMs(), ::onLocation) { if (backup === b) backup = null }
             } else {
                 backup = null
             }
@@ -523,7 +555,7 @@ class TrackingService : Service() {
             consecutiveTimeouts = 0
 
             if (src is FusedSource) {
-                if (lastFusedFixElapsed == 0L || nowEl - lastFusedFixElapsed > 2 * mode.intervalMs + 5_000L) {
+                if (lastFusedFixElapsed == 0L || nowEl - lastFusedFixElapsed > 2 * intervalMs() + 5_000L) {
                     fusedStreakStartElapsed = nowEl
                 }
                 lastFusedFixElapsed = nowEl
@@ -560,20 +592,77 @@ class TrackingService : Service() {
         } catch (t: Throwable) {
             logError("onLocation", t)
         }
+        // Resort-aware floor. The fix is already stored; whatever goes wrong here ends at full rate.
+        try {
+            val p = policy
+            if (p != null) {
+                val alt = if (loc.hasAltitude() && !loc.altitude.isNaN()) loc.altitude else null
+                val acc = if (loc.hasAccuracy() && !loc.accuracy.isNaN()) loc.accuracy else null
+                val nowEl = SystemClock.elapsedRealtime()
+                val ageMs = if (loc.elapsedRealtimeNanos > 0L) nowEl - loc.elapsedRealtimeNanos / 1_000_000L else 0L
+                if (ageMs <= STALE_LOCATION_MS) {
+                    val c = p.onFix(loc.latitude, loc.longitude, alt, acc, nowEl)
+                    if (c != null) applyZone(p, c) else LocationLogic.publish(applicationContext, p, intervalMs())
+                }
+            }
+        } catch (t: Throwable) {
+            zoneFailOpen("zone", t)
+        }
+    }
+
+    /** The sampling logic moved to another zone (or another resort names the current one). Main thread. */
+    private fun applyZone(p: SamplingPolicy, c: SamplingPolicy.Change) {
+        val before = intervalMs()
+        zoneFloorMs = p.floorIntervalMs
+        val now = intervalMs()
+        val dist = if (c.distanceM == Double.MAX_VALUE) "-" else "${c.distanceM.toInt()}m"
+        EventLog.log(
+            this, EventType.MODE_CHANGE,
+            "zone ${c.from}->${c.to} resort=${c.resortName.ifEmpty { "-" }} dist=$dist reason=${c.reason} interval=${now}ms",
+        )
+        if (now != before) {
+            try {
+                prefs.currentIntervalMs = now
+            } catch (_: Throwable) {
+            }
+            // Re-register with the new interval. Sampling never stops: on any failure the fallback /
+            // watchdog paths re-request.
+            startUpdates()
+        }
+        LocationLogic.publish(applicationContext, p, now)
+        updateNotification()
+    }
+
+    /** The zone logic failed: forget it for this run of the service and sample as if it did not exist. */
+    private fun zoneFailOpen(where: String, t: Throwable) {
+        logError(where, t)
+        policy = null
+        if (zoneFloorMs != 0L) {
+            zoneFloorMs = 0L
+            try {
+                prefs.currentIntervalMs = intervalMs()
+            } catch (_: Throwable) {
+            }
+            EventLog.log(this, EventType.MODE_CHANGE, "zone logic failed, full rate interval=${intervalMs()}ms")
+            startUpdates()
+        }
     }
 
     private fun applyMode(newMode: TrackingMode) {
         val old = mode
+        val before = intervalMs()
         mode = newMode
-        EventLog.log(this, EventType.MODE_CHANGE, "$old->$newMode interval=${newMode.intervalMs}ms")
+        EventLog.log(this, EventType.MODE_CHANGE, "$old->$newMode interval=${intervalMs()}ms")
         try {
-            prefs.currentIntervalMs = newMode.intervalMs
+            prefs.currentIntervalMs = intervalMs()
         } catch (_: Throwable) {
         }
         TrackingController.update { it.copy(mode = newMode) }
         // Re-register with the new interval. Sampling never stops: on any failure the fallback /
-        // watchdog paths re-request.
-        startUpdates()
+        // watchdog paths re-request. (Far from any resort the zone's floor already decides the
+        // interval, and there is nothing to re-register.)
+        if (intervalMs() != before) startUpdates()
+        policy?.let { LocationLogic.publish(applicationContext, it, intervalMs()) }
     }
 
     // ================================================================== self check (every 10 s + guards)
@@ -598,9 +687,21 @@ class TrackingService : Service() {
         // --- location master switch
         checkLocationSwitch(now)
 
+        // --- resort-aware floor: the switch "full rate everywhere", and "no position for a while = full rate"
+        try {
+            val p = policy
+            if (p != null) {
+                p.fullRateEverywhere = LocationLogic.fullRateEverywhere(this)
+                val c = p.onTick(now)
+                if (c != null) applyZone(p, c)
+            }
+        } catch (t: Throwable) {
+            zoneFailOpen("zoneTick", t)
+        }
+
         // --- no fix for 90 s: remove + re-request (with back-off while it keeps failing)
         val sinceFix = now - maxOf(lastFreshFixElapsed, trackingStartElapsed)
-        if (permissionOk && sinceFix >= NO_FIX_TIMEOUT_MS) {
+        if (permissionOk && sinceFix >= noFixTimeoutMs()) {
             val shift = (consecutiveTimeouts - 1).coerceIn(0, 4)
             val backoff = (NO_FIX_TIMEOUT_MS shl shift).coerceAtMost(NO_FIX_BACKOFF_MAX_MS)
             if (lastTimeoutElapsed == 0L || now - lastTimeoutElapsed >= backoff) {
@@ -679,7 +780,7 @@ class TrackingService : Service() {
         // Fixes arrive but cannot be written: the most dangerous silent failure there is.
         if (storageFailing()) return TrackingProblem.STORAGE
         val sinceFix = now - maxOf(lastFreshFixElapsed, trackingStartElapsed)
-        if (sinceFix >= NO_FIX_TIMEOUT_MS) {
+        if (sinceFix >= noFixTimeoutMs()) {
             // No fixes and no "all the time" permission: on API 29+ that is the most likely cause
             // (service started from the background only gets location with background permission).
             if (Build.VERSION.SDK_INT >= 29 && !HealthChecks.hasBackgroundLocation(this)) {
@@ -968,6 +1069,9 @@ class TrackingService : Service() {
 
         /** No fresh fix for this long -> NO_FIX_TIMEOUT + re-request. */
         const val NO_FIX_TIMEOUT_MS = 90_000L
+
+        /** From this interval on the sampling counts as the sparse heartbeat (far from any resort). */
+        const val SPARSE_INTERVAL_MS = 60_000L
 
         private const val NO_FIX_BACKOFF_MAX_MS = 10 * 60 * 1000L
         private const val TICK_MS = 10_000L

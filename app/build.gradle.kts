@@ -1,8 +1,24 @@
+import java.text.SimpleDateFormat
+import java.util.Date
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("com.google.devtools.ksp")
 }
+
+// Build id shown on the main screen and written into exports: short git hash (a "+" when the
+// working tree differs from it) and the build time.
+fun gitOut(vararg args: String): String = try {
+    val p = ProcessBuilder(listOf("git") + args).directory(rootDir).redirectErrorStream(true).start()
+    val out = p.inputStream.bufferedReader().readText().trim()
+    if (p.waitFor() == 0) out else ""
+} catch (e: Exception) {
+    ""
+}
+val gitHash: String = gitOut("rev-parse", "--short", "HEAD").ifEmpty { "nogit" } +
+    (if (gitOut("status", "--porcelain", "--untracked-files=no").isNotEmpty()) "+" else "")
+val buildTime: String = SimpleDateFormat("yyMMdd-HHmm").format(Date())
 
 android {
     namespace = "app.skiin"
@@ -13,7 +29,9 @@ android {
         minSdk = 26
         targetSdk = 35
         versionCode = 1
-        versionName = "1.0"
+        versionName = "1.1"
+        buildConfigField("String", "GIT_HASH", "\"$gitHash\"")
+        buildConfigField("String", "BUILD_TIME", "\"$buildTime\"")
     }
 
     buildTypes {
@@ -34,6 +52,13 @@ android {
     buildFeatures {
         viewBinding = true
         buildConfig = true
+    }
+    androidResources {
+        // the resort packs are read by offset straight from the APK (resorts/Resorts.kt)
+        noCompress += "skibin"
+    }
+    testOptions {
+        unitTests.isReturnDefaultValues = true
     }
     lint {
         abortOnError = false

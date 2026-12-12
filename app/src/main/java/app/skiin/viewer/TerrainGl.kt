@@ -703,7 +703,7 @@ void main() {
 internal class LiftGl {
     private var prog = 0
     private var uVp = -1; private var uEye = -1; private var uZ0 = -1; private var uExag = -1
-    private var uView = -1; private var uWidth = -1
+    private var uView = -1; private var uWidth = -1; private var uStyle = -1
     private var aPos = -1; private var aOther = -1; private var aSide = -1; private var aColor = -1
     private var buf: FloatBuffer? = null
     private var vbo = 0
@@ -722,6 +722,7 @@ internal class LiftGl {
             uExag = GLES20.glGetUniformLocation(prog, "uExag")
             uView = GLES20.glGetUniformLocation(prog, "uView")
             uWidth = GLES20.glGetUniformLocation(prog, "uWidth")
+            uStyle = GLES20.glGetUniformLocation(prog, "uStyle")
             aPos = GLES20.glGetAttribLocation(prog, "aPos")
             aOther = GLES20.glGetAttribLocation(prog, "aOther")
             aSide = GLES20.glGetAttribLocation(prog, "aSide")
@@ -745,13 +746,20 @@ internal class LiftGl {
         dirty = true
     }
 
-    /** Expects depth test + depth writes on, blending off. [density] = pixels per dp. */
+    /**
+     * Expects depth test + depth writes on, blending off. [density] = pixels per dp.
+     * [halfM] / [maxHalfDp] = half width on the ground and its cap on screen; [outline] = strength of
+     * the dark rim (0 = a plain stroke); [alpha] below 1 is for a caller that has blending on.
+     */
     fun draw(
         vpRel: FloatArray, ex: Float, ey: Float, ez: Float, zRef: Float, exag: Float,
         viewW: Int, viewH: Int, pxPerM: Float, density: Float, minHalfDp: Float = 1.25f,
+        spans: IntArray? = null, spanCount: Int = 0,
+        halfM: Float = 0.45f, maxHalfDp: Float = 3.0f, outline: Float = 1f, alpha: Float = 1f,
     ) {
         val b = buf ?: return
         if (vertexCount == 0 || prog == 0 || aPos < 0 || aOther < 0 || aSide < 0) return
+        if (spans != null && spanCount == 0) return
         if (vbo == 0) {
             val ids = IntArray(1)
             GLES20.glGenBuffers(1, ids, 0)
@@ -767,7 +775,8 @@ internal class LiftGl {
         GLES20.glUniform2f(uView, viewW.toFloat(), viewH.toFloat())
         // half width: a 0.9 m thick "cable" (drawn much thicker than a real one so that it reads),
         // between 1.25 dp and 3 dp on screen
-        GLES20.glUniform3f(uWidth, 0.45f * pxPerM, minHalfDp * density, 3.0f * density)
+        GLES20.glUniform3f(uWidth, halfM * pxPerM, minHalfDp * density, maxHalfDp * density)
+        GLES20.glUniform2f(uStyle, outline, alpha)
         GLES20.glBindBuffer(GLES20.GL_ARRAY_BUFFER, vbo)
         if (dirty) {
             b.position(0)
@@ -782,7 +791,16 @@ internal class LiftGl {
         GLES20.glVertexAttribPointer(aOther, 3, GLES20.GL_FLOAT, false, STRIDE, 12)
         GLES20.glVertexAttribPointer(aSide, 3, GLES20.GL_FLOAT, false, STRIDE, 24)
         if (aColor >= 0) GLES20.glVertexAttribPointer(aColor, 3, GLES20.GL_FLOAT, false, STRIDE, 36)
-        GLES20.glDrawArrays(GLES20.GL_TRIANGLES, 0, vertexCount)
+        if (spans != null) {
+            // only the parts of the buffer that can be on screen (see CullRanges)
+            for (i in 0 until spanCount) {
+                val first = spans[i * 2]
+                val cnt = kotlin.math.min(spans[i * 2 + 1], vertexCount - first)
+                if (first >= 0 && cnt > 0) GLES20.glDrawArrays(GLES20.GL_TRIANGLES, first, cnt)
+            }
+        } else {
+            GLES20.glDrawArrays(GLES20.GL_TRIANGLES, 0, vertexCount)
+        }
         GLES20.glDisableVertexAttribArray(aPos)
         GLES20.glDisableVertexAttribArray(aOther)
         GLES20.glDisableVertexAttribArray(aSide)
@@ -827,6 +845,7 @@ void main() {
 
         const val FS = """
 precision mediump float;
+uniform vec2 uStyle;
 varying vec3 vColor;
 varying float vAcross;
 void main() {
@@ -838,7 +857,7 @@ void main() {
 #endif
     float k = smoothstep(0.60 - w, 0.60 + w, e);
     vec3 core = vColor * (1.10 - 0.35 * e * e);
-    gl_FragColor = vec4(mix(core, vColor * 0.22, k), 1.0);
+    gl_FragColor = vec4(mix(vColor, mix(core, vColor * 0.22, k), uStyle.x), uStyle.y);
 }
 """
     }

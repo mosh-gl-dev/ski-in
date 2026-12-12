@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ski resort browser and the official layer of the 3D map (resorts package). Prefix: resort_. -->
+<resources>
+    <string name="resort_search_hint">חיפוש לפי שם, כפר או מדינה</string>
+    <string name="resort_clear">ניקוי החיפוש</string>
+    <string name="resort_chip_all">כל העולם</string>
+    <string name="resort_chip_near">קרוב אליי</string>
+    <string name="resort_count">%1$s אתרים · הגדולים קודם</string>
+    <string name="resort_count_near">%1$s אתרים · הקרובים קודם</string>
+    <string name="resort_count_more">מוצגים %1$s הראשונים · חפשו כדי לצמצם</string>
+    <string name="resort_loading">טוען את רשימת האתרים…</string>
+    <string name="resort_unavailable">רשימת האתרים לא זמינה בגרסה הזו.</string>
+    <string name="resort_none">לא נמצא אתר כזה. נסו שם באנגלית או בשפת המקום (למשל Ischgl או Val Thorens).</string>
+    <string name="resort_km">%1$s ק״מ</string>
+    <string name="resort_lifts">%1$d רכבלים</string>
+    <string name="resort_away">%1$s ק״מ ממך</string>
+    <string name="resort_here">אתם כאן</string>
+    <string name="resort_lbl_km">ק״מ מסלולים</string>
+    <string name="resort_lbl_lifts">רכבלים</string>
+    <string name="resort_lbl_alt">גובה במטרים</string>
+    <string name="resort_grades_title">מסלולים לפי דרגת קושי</string>
+    <string name="resort_grade_easy">קל</string>
+    <string name="resort_grade_mid">בינוני</string>
+    <string name="resort_grade_hard">קשה</string>
+    <string name="resort_grade_free">פריירייד</string>
+    <string name="resort_grade_km">%1$s ק״מ</string>
+    <string name="resort_grade_count">%1$d מסלולים</string>
+    <string name="resort_open_3d">פתיחה במפת התלת-ממד</string>
+    <string name="resort_web">אתר האינטרנט של האתר</string>
+    <string name="resort_note_detail">המסלולים והרכבלים הרשמיים מוצגים על המפה גם אם אף אחד עוד לא הקליט שם.\n© OpenStreetMap contributors · OpenSkiMap.org</string>
+    <string name="resort_note_no_detail">לאתר הזה יש רק מיקום וקו מתאר (המסלולים הרשמיים נארזו לאירופה בלבד). המפה תיבנה שם מההקלטות שלכם.\n© OpenStreetMap contributors · OpenSkiMap.org</string>
+    <string name="resort_vertical">הפרש גובה %1$s מ׳</string>
+
+    <!-- the official layer in the 3D map -->
+    <string name="viewer_resort_layer">המפה הרשמית של האתר</string>
+    <string name="viewer_resort_layer_hint">מסלולים, רכבלים ושמות מ-OpenStreetMap, מתחת למה שהוקלט</string>
+    <string name="viewer_resort_loading">טוען את %1$s…</string>
+    <string name="viewer_resort_only">עוד לא הוקלט כאן דבר. מוצגת המפה הרשמית של האתר.</string>
+    <string name="viewer_resort_nobody">עוד לא גלשו כאן</string>
+    <string name="resort_count_one">אתר אחד</string>
+    <string name="viewer_resort_credit">© OpenStreetMap · OpenSkiMap</string>
+</resources>

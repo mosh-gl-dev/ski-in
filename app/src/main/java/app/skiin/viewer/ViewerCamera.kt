@@ -520,6 +520,32 @@ internal class ViewerCamera {
         out[0] = gX; out[1] = gY; out[2] = gZ
     }
 
+    /**
+     * Screen pixel of a render-space point for the CURRENT camera (the inverse of the pick ray): [out] =
+     * px, py and, when it has room, the depth along the view axis. False when the point is behind the eye.
+     */
+    @Synchronized
+    fun project(x: Double, y: Double, z: Double, out: FloatArray): Boolean {
+        val h = Math.toRadians(cHead)
+        val t = Math.toRadians(cTilt)
+        val fx = sin(h)
+        val fy = cos(h)
+        val st = sin(t)
+        val ct = cos(t)
+        val dx = x - (cX - fx * st * cDist)
+        val dy = y - (cY - fy * st * cDist)
+        val dz = z - (cZ + ct * cDist)
+        val depth = dx * fx * st + dy * fy * st - dz * ct
+        if (depth <= 1e-3 || viewW <= 0 || viewH <= 0) return false
+        val nx = (dx * fy - dy * fx) / depth
+        val ny = (dx * fx * ct + dy * fy * ct + dz * st) / depth
+        val th = tan(Math.toRadians(FOV_DEG / 2.0))
+        out[0] = ((nx / (th * viewW / viewH) + 1.0) / 2.0 * viewW).toFloat()
+        out[1] = ((1.0 - ny / th) / 2.0 * viewH).toFloat()
+        if (out.size > 2) out[2] = depth.toFloat()
+        return true
+    }
+
     /** Ray through screen pixel (px, py) for the GOAL camera, render space; direction is not normalised. */
     @Synchronized
     fun pickRay(px: Float, py: Float, origin: DoubleArray, dir: DoubleArray) {

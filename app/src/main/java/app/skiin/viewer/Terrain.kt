@@ -62,6 +62,13 @@ internal class TerrainMesh(
     val vertCount: Int,
     val triCount: Int,
     val buildMs: Long,
+    /**
+     * Official resort elevations ([TerrainBuilder.build], parameter official): what was added to them
+     * to match the altitude datum of the recorded data (0 = no recorded data to compare with);
+     * NaN = they were not used (none given, or they contradict the recorded ground).
+     */
+    val officialBias: Float = Float.NaN,
+    val officialSignature: Long = 0L,
 )
 
 /**
@@ -94,6 +101,14 @@ internal object TerrainBuilder {
     private const val MAX_TEX_DIM = 2048
     const val CABLE_M = 9f
 
+    private val EMPTY_OFFICIAL = FloatArray(0)
+    /** Fewer recorded cells than this (0.15 square kilometres): the official map defines the area. */
+    private const val OFFICIAL_LITTLE_CELLS = 1500
+    /** Official and recorded heights that scatter more than this are not the same ground. */
+    private const val OFFICIAL_MAX_SPREAD_M = 40f
+    /** Weight of a cell that only the official map knows (a "known" cell: it is not smoothed away). */
+    private const val OFFICIAL_WEIGHT = 0.5f
+
     // piste colours (sRGB-ish floats)
     private val BLUE = floatArrayOf(0.12f, 0.45f, 0.95f)
     private val RED = floatArrayOf(0.90f, 0.14f, 0.16f)
@@ -105,8 +120,22 @@ internal object TerrainBuilder {
      * skied there (seeds; their height is interpolated from the surrounding data) and the combined
      * height changes of all authors.
      */
-    fun build(s: GridSnapshot, overlay: HeightOverlay = HeightOverlay.EMPTY, minCell: Float = 0f): TerrainMesh? {
-        if (s.n == 0) return null
+    /**
+     * [official] = x, y, elevation triples from the official map of the resort ([ResortScene.seeds]):
+     * where nobody recorded anything they stand in for the ground, so the resort shows as a light 3D
+     * skeleton. Recorded cells always win. With plenty of recorded data the official points are
+     * treated like map suggestions (they may extend the raster only as far as that costs no
+     * resolution, see [seedBox]); with little or none they define the area.
+     */
+    fun build(
+        s: GridSnapshot,
+        overlay: HeightOverlay = HeightOverlay.EMPTY,
+        minCell: Float = 0f,
+        official: FloatArray = EMPTY_OFFICIAL,
+        officialSignature: Long = 0L,
+    ): TerrainMesh? {
+        var off = official
+        if (s.n == 0 && off.size < 9) return null
         val t0 = SystemClock.elapsedRealtime()
         val g = s.cell
         var minIx = Int.MAX_VALUE; var maxIx = Int.MIN_VALUE
@@ -117,6 +146,52 @@ internal object TerrainBuilder {
             if (x > maxIx) maxIx = x
             if (y < minIy) minIy = y
             if (y > maxIy) maxIy = y
+        }
+        // ---- official elevations against the recorded ground: one datum (GPS heights may be
+        // ellipsoidal, about 50 m above sea level heights in the Alps), or not the same ground at all
+        var officialBias = if (off.size >= 9) 0f else Float.NaN
+        if (off.size >= 9 && s.n > 0) {
+            val own = HashMap<Long, Float>(s.n * 2)
+            for (i in 0 until s.n) if (s.gw[i] >= 1f) own[(s.ix[i].toLong() shl 32) or (s.iy[i].toLong() and 0xFFFFFFFFL)] = s.gz[i]
+            val diffs = FloatArray(min(off.size / 3, 4000))
+            var nd = 0
+            var k3 = 0
+            val stride3 = 3 * max(1, off.size / 3 / 20_000)
+            while (k3 + 2 < off.size && nd < diffs.size) {
+                val z = own[(floor(off[k3] / g).toLong() shl 32) or (floor(off[k3 + 1] / g).toLong() and 0xFFFFFFFFL)]
+                if (z != null) diffs[nd++] = z - off[k3 + 2]
+                k3 += stride3
+            }
+            if (nd >= 30) {
+                java.util.Arrays.sort(diffs, 0, nd)
+                val spread = (diffs[nd * 3 / 4] - diffs[nd / 4]) / 2f
+                if (spread > OFFICIAL_MAX_SPREAD_M) {
+                    // (e.g. the invented demo mountain standing in a real resort)
+                    officialBias = Float.NaN
+                    off = EMPTY_OFFICIAL
+                } else {
+                    officialBias = diffs[nd / 2]
+                }
+            }
+        }
+        var offXY = EMPTY_OFFICIAL
+        if (off.size >= 9) {
+            offXY = FloatArray(off.size / 3 * 2)
+            var a = 0
+            var b = 0
+            while (a + 2 < off.size) { offXY[b++] = off[a]; offXY[b++] = off[a + 1]; a += 3 }
+            if (s.n < OFFICIAL_LITTLE_CELLS) {
+                // (hardly any recorded data: the official map is the area)
+                var b2 = 0
+                while (b2 + 1 < offXY.size) {
+                    val cx = floor(offXY[b2] / g).toInt(); val cy = floor(offXY[b2 + 1] / g).toInt()
+                    if (cx < minIx) minIx = cx
+                    if (cx > maxIx) maxIx = cx
+                    if (cy < minIy) minIy = cy
+                    if (cy > maxIy) maxIy = cy
+                    b2 += 2
+                }
+            }
         }
         val spanX = (maxIx - minIx + 1) * g
         val spanY = (maxIy - minIy + 1) * g
@@ -129,7 +204,7 @@ internal object TerrainBuilder {
         // suggestions outside the recorded area extend the raster - but never at the price of the
         // resolution: a stray record far away must not cost everybody the sharpness of the mesh and
         // of the pistes (see [seedBox])
-        val seeds = overlay.seeds
+        val seeds = if (offXY.isEmpty()) overlay.seeds else if (overlay.seeds.isEmpty()) offXY else overlay.seeds + offXY
         var cs0 = g
         while (cs0 < minCell && cs0 < 320f) cs0 *= 2f
         val box = seedBox(intArrayOf(minIx, maxIx, minIy, maxIy), seeds, g, reach, max(3000f, diag), cs0)
@@ -200,7 +275,11 @@ internal object TerrainBuilder {
             val cw: Float
             val cz: Float
             if (s.gw[i] > 0f) {
-                cw = min(1f, s.gw[i] * 0.5f)
+                // quality-weighted fixes, and distinct passes: a cell that several runs crossed is
+                // trusted fully, a cell that one pass touched only shapes the ground together with
+                // its neighbours
+                val passes = s.down[i] + s.up[i] + s.slow[i]
+                cw = min(1f, s.gw[i] * 0.5f) * (if (passes >= 3) 1f else if (passes == 2) 0.9f else 0.8f)
                 cz = s.gz[i]
             } else if (s.lw[i] > 0f) {
                 // only lift riders passed here (they hang an unknown height above the snow): a very weak
@@ -225,9 +304,34 @@ internal object TerrainBuilder {
                 any = true
             }
         }
+        // ---- the official elevations fill in where nothing solid was recorded
+        if (off.size >= 9) {
+            val oz = FloatArray(total)
+            val on = ShortArray(total)
+            var a = 0
+            while (a + 2 < off.size) {
+                val cx = floor((off[a] - ox) / cs).toInt()
+                val cy = floor((off[a + 1] - oy) / cs).toInt()
+                if (cx in 0 until nx && cy in 0 until ny) {
+                    val o = cy * nx + cx
+                    if (on[o] < 30000) { oz[o] += off[a + 2]; on[o]++ }
+                }
+                a += 3
+            }
+            val bias = if (officialBias.isNaN()) 0f else officialBias
+            for (i in 0 until total) {
+                if (on[i] > 0 && w[i] < 0.2f) {
+                    v[i] = oz[i] / on[i] + bias
+                    w[i] = OFFICIAL_WEIGHT
+                    any = true
+                }
+            }
+        }
         if (!any) return null
         val known = BooleanArray(total)
-        for (i in 0 until total) known[i] = w[i] >= 0.25f
+        // (0.2 = the old 0.25 for a cell that a single pass touched: the pass weighting decides how cells
+        // are AVERAGED into a coarser mesh cell, not whether a recorded cell counts as known ground)
+        for (i in 0 until total) known[i] = w[i] >= 0.2f
         pullPush(v, w, nx, ny)
         val tmp = FloatArray(total)
         // relax the filled-in cells between the known ones (the pyramid fill is a little blocky)
@@ -390,8 +494,19 @@ internal object TerrainBuilder {
             th = (ny * cs / tc).toInt()
         }
         // small areas get twice the resolution (interpolated), which rounds the edges of the pistes
-        val fine = if (tw * 2 <= MAX_TEX_DIM && th * 2 <= MAX_TEX_DIM && tw.toLong() * th * 4 <= MAX_FINE_TEXELS) 2 else 1
-        val tex = pisteTexture(s, ox, oy, tc, tw, th, fine)
+        var fine = if (tw * 2 <= MAX_TEX_DIM && th * 2 <= MAX_TEX_DIM && tw.toLong() * th * 4 <= MAX_FINE_TEXELS) 2 else 1
+        val tex: ByteBuffer
+        if (s.n == 0) {
+            // only the official skeleton, no recorded traffic: an empty field of a few texels says the same
+            // as megabytes of zeros (and saves seconds of blurring them)
+            tw = 8
+            th = 8
+            fine = 1
+            tc = max(nx, ny) * cs / 8f
+            tex = ByteBuffer.allocateDirect(tw * th * 4).order(ByteOrder.nativeOrder())
+        } else {
+            tex = pisteTexture(s, ox, oy, tc, tw, th, fine)
+        }
 
         // ---- lifts
         val lb = RibbonBuilder(4096)
@@ -401,6 +516,7 @@ internal object TerrainBuilder {
         return TerrainMesh(
             s.epoch, s.version, surface, tiles, tex, tw * fine, th * fine, ox, oy, tc / fine,
             lb.data, lb.size, s.lifts.size, texHash(tex), overlay.signature, s.n, vertTotal, triTotal, ms,
+            officialBias, officialSignature,
         )
     }
 
@@ -1085,6 +1201,28 @@ internal class RibbonBuilder(initialFloats: Int = 2048) {
         v(bx, by, bz, ax, ay, az, 1f, -1f, width, r, g, b)
         v(ax, ay, az, bx, by, bz, 1f, 1f, width, r, g, b)
         v(bx, by, bz, ax, ay, az, -1f, 1f, width, r, g, b)
+    }
+
+    /**
+     * One piece of a CONTINUOUS ribbon: the two ends are cut across the given tangents (ta at a, tb at
+     * b, both pointing along the ribbon) instead of across the piece itself, so two neighbours that
+     * pass the same tangent at their common point meet exactly - no notch on the outside of a bend and
+     * no outline crossing the inside. Each end has its own colour (a gradient along the ribbon).
+     */
+    fun joined(
+        ax: Float, ay: Float, az: Float, tax: Float, tay: Float, taz: Float, ar: Float, ag: Float, ab: Float,
+        bx: Float, by: Float, bz: Float, tbx: Float, tby: Float, tbz: Float, br: Float, bg: Float, bb: Float,
+        width: Float,
+    ) {
+        if (size + STRIDE * 6 > data.size) data = data.copyOf(max(data.size * 2, size + STRIDE * 6))
+        val ox = ax + tax; val oy = ay + tay; val oz = az + taz
+        val px = bx - tbx; val py = by - tby; val pz = bz - tbz
+        v(ax, ay, az, ox, oy, oz, -1f, -1f, width, ar, ag, ab)
+        v(ax, ay, az, ox, oy, oz, 1f, 1f, width, ar, ag, ab)
+        v(bx, by, bz, px, py, pz, 1f, -1f, width, br, bg, bb)
+        v(bx, by, bz, px, py, pz, 1f, -1f, width, br, bg, bb)
+        v(ax, ay, az, ox, oy, oz, 1f, 1f, width, ar, ag, ab)
+        v(bx, by, bz, px, py, pz, -1f, 1f, width, br, bg, bb)
     }
 
     /** [side] = which way to push the vertex (seen from this end), [across] = the same for the whole ribbon. */

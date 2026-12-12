@@ -687,6 +687,10 @@ class GestureTests(
             zoomRange()
             editTaps()
             panels()
+            editPaint()
+            editQuickMenu()
+            editHandles()
+            editLift()
             avatarTaps()
         } finally {
             // leave the viewer the way a user would
@@ -1425,8 +1429,9 @@ class GestureTests(
         if (!tapView("viewer_btn_edit")) fails.add("edit button not found")
         var st = state()
         if (!st.editMode) fails.add("edit mode did not open")
-        // the palette opens on "select"; single objects are placed with the tree tool of the area group
-        if (!tapView("viewer_tab_area")) fails.add("area tab not found")
+        call("coachOff")
+        // the editor opens on its tool sheet; single objects are placed with the tree tool of "nature"
+        if (!tapView("viewer_tab_area")) fails.add("nature category not found")
         SystemClock.sleep(200)
         if (!tapView("viewer_tool_tree")) fails.add("tree tool not found")
         SystemClock.sleep(200)
@@ -1437,11 +1442,12 @@ class GestureTests(
         SystemClock.sleep(500)
         val n1 = state().editCount
         s.need(n1 == n0 + 1, "a tap added ${n1 - n0} objects")
-        // a quick second tap is another object, not a zoom
+        // a quick second tap is another object, not a zoom (a finger's width away: a tap right ON the
+        // object just placed would select it instead)
         val d0 = state().c[3]
         tap(s, 0, P(650f, 1050f), 45)
         SystemClock.sleep(100)
-        tap(s, 0, P(655f, 1052f), 45)
+        tap(s, 0, P(790f, 1010f), 45)
         SystemClock.sleep(600)
         val n2 = state().editCount
         s.need(n2 == n1 + 2, "two quick taps added ${n2 - n1} objects")
@@ -1474,6 +1480,483 @@ class GestureTests(
         s.need(!st.editMode, "edit mode did not close")
         s.fails.addAll(0, fails)
         s.report("objects $n0 -> $n1 -> $n2 -> $n3 -> $n4")
+    }
+
+    // ------------------------------------------------------------------ the map editor
+
+    /** State of the editor (EditController.debugInfo) as a map. */
+    private fun info(): Map<String, String> {
+        val m = HashMap<String, String>()
+        for (part in (call("edit").getString("info") ?: "").split(';')) {
+            val i = part.indexOf('=')
+            if (i > 0) m[part.substring(0, i)] = part.substring(i + 1)
+        }
+        return m
+    }
+
+    private fun Map<String, String>.int(key: String): Int = this[key]?.toIntOrNull() ?: -1
+    private fun Map<String, String>.num(key: String): Double = this[key]?.toDoubleOrNull() ?: Double.NaN
+
+    /** Screen position of the handle of [type] of the selected object (view pixels), or null. */
+    private fun handle(i: Map<String, String>, type: Int, index: Int = -1): P? {
+        for (h in (i["handles"] ?: "").split(',')) {
+            val f = h.split(':')
+            if (f.size == 4 && f[0].toIntOrNull() == type && (index < 0 || f[1].toIntOrNull() == index)) {
+                return P(f[2].toFloat(), f[3].toFloat())
+            }
+        }
+        return null
+    }
+
+    private fun screenOf(x: Double, y: Double): P? {
+        val e = Bundle()
+        e.putDouble("x", x)
+        e.putDouble("y", y)
+        val b = call("project", null, e)
+        return if (b.getBoolean("ok")) P(b.getFloat("px"), b.getFloat("py")) else null
+    }
+
+    /** Opens the editor with one tool armed: [path] = the ids to tap in the tool sheet. */
+    private fun openEditor(fails: ArrayList<String>, vararg path: String) {
+        if (!state().editMode && !tapView("viewer_btn_edit")) fails.add("edit button not found")
+        call("coachOff")
+        if (info().int("sheet") != 1 && !tapView("viewer_btn_tool")) fails.add("tool button not found")
+        for (id in path) {
+            SystemClock.sleep(150)
+            if (!tapView(id)) fails.add("$id not found in the tool sheet")
+        }
+        SystemClock.sleep(250)
+    }
+
+    private fun undoTo(target: Int): Int {
+        var guard = 0
+        while (info().int("undo") > target && guard++ < 30) tapView("viewer_btn_undo")
+        SystemClock.sleep(400)
+        return info().int("undo")
+    }
+
+    private fun closeEditor(s: Session) {
+        tapView("viewer_btn_edit_done")
+        s.need(!state().editMode, "edit mode did not close")
+    }
+
+    /** A place on screen with snow under it and no map object near (so a press there selects nothing). */
+    private fun freeSpot(candidates: List<P>): P? {
+        for (p in candidates) {
+            if (pick(p) == null) continue
+            return p
+        }
+        return null
+    }
+
+    /**
+     * Brush: one finger paints and the map stays put; a second finger landing right after the first
+     * turns the gesture into a pinch and leaves no paint; a stroke that starts where the last one ended
+     * extends it instead of making a second record; painting the same place again adds nothing; the
+     * eraser cuts a stroke in two; undo takes it all back.
+     */
+    private fun editPaint() {
+        val name = "edit: brush paints with one finger, a second finger takes over, strokes join, eraser cuts"
+        if (!wants(name)) return
+        placeClear(0, 700.0, 30.0, 20.0)
+        val fails = ArrayList<String>()
+        openEditor(fails, "viewer_tab_area", "viewer_tool_forest")
+        val i0 = info()
+        val s = Session(name, 0.5f)
+        s.checkExcess = false
+        s.need(i0["tool"] == "area:forest", "armed tool is ${i0["tool"]}, not the forest brush")
+        val mine0 = i0.int("mine")
+        val undo0 = i0.int("undo")
+        val cam0 = state().c
+
+        // 1. the first finger starts to paint, the second lands 100 ms later: a pinch, no paint
+        val f = P(540f, 1150f)
+        val a0 = polar(f, 130.0, 20.0)
+        val b0 = polar(f, 130.0, 200.0)
+        s.down(0, a0)
+        s.glide(100) { u -> mapOf(0 to lerp(a0, a0 + P(46f, -10f), u)) }
+        s.down(1, b0)
+        s.glide(380) { u -> val r = 130.0 + 170.0 * smooth(u); mapOf(0 to polar(f, r, 20.0) + P(46f, -10f), 1 to polar(f, r, 200.0)) }
+        s.hold(80)
+        s.up(1)
+        s.up(0)
+        waitRest(1500)
+        SystemClock.sleep(300)
+        val i1 = info()
+        s.need(s.modes.contains(PAINT), "the first finger did not start a stroke (modes ${s.modes})")
+        s.need(s.modes.contains(TWO_XFORM), "the second finger did not turn it into a pinch (modes ${s.modes})")
+        s.need(i1.int("mine") == mine0, "the interrupted stroke left ${i1.int("mine") - mine0} record(s)")
+        val zoom = cam0[3] / state().c[3]
+        s.need(zoom > 1.3, "the pinch zoomed only x${f2(zoom)}")
+
+        // 2. a real stroke: one record, and the camera does not move while painting
+        // (back to the known scale: the brush is 40 m wide, the strokes must be clearly longer)
+        placeClear(0, 700.0, 30.0, 20.0)
+        val c1 = state().c
+        val p0 = P(170f, 930f)
+        val p1 = P(680f, 1070f)
+        s.down(0, p0)
+        s.glide(650) { u -> mapOf(0 to lerp(p0, p1, smooth(u))) }
+        s.hold(60)
+        s.up(0)
+        SystemClock.sleep(600)
+        val i2 = info()
+        val c2 = state().c
+        s.need(i2.int("mine") == mine0 + 1, "a stroke added ${i2.int("mine") - mine0} records")
+        s.need(hypot(c2[0] - c1[0], c2[1] - c1[1]) < 0.01 && abs(c2[3] / c1[3] - 1.0) < 1e-4, "the map moved while painting")
+        s.need(i2["sel"] == null, "the stroke was left selected (${i2["sel"]}): the next stroke would not start freely")
+
+        // 3. the next stroke starts where that one ended: one longer stroke, not two
+        val p2 = P(880f, 1330f)
+        s.down(0, p1 + P(6f, 4f))
+        s.glide(600) { u -> mapOf(0 to lerp(p1 + P(6f, 4f), p2, smooth(u))) }
+        s.hold(60)
+        s.up(0)
+        SystemClock.sleep(600)
+        val i3 = info()
+        s.need(i3.int("mine") == mine0 + 1, "the continued stroke made ${i3.int("mine") - mine0} records instead of 1")
+        s.need(i3.int("undo") == undo0 + 2, "the join is not its own undo step (undo ${i3.int("undo") - undo0})")
+
+        // 4. painting over what is painted adds nothing
+        val q0 = lerp(p0, p1, 0.25)
+        val q1 = lerp(p0, p1, 0.8)
+        s.down(0, q0)
+        s.glide(450) { u -> mapOf(0 to lerp(q0, q1, smooth(u))) }
+        s.up(0)
+        SystemClock.sleep(600)
+        val i4 = info()
+        s.need(i4.int("mine") == mine0 + 1 && i4.int("undo") == undo0 + 2, "painting over the same place changed something (mine ${i4.int("mine") - mine0}, undo ${i4.int("undo") - undo0})")
+
+        // 5. the eraser across the middle of the first part: two pieces
+        if (!tapView("viewer_opt_1")) fails.add("eraser chip not found")
+        SystemClock.sleep(200)
+        val mid = lerp(p0, p1, 0.5)
+        val e0 = mid + P(-40f, 170f)
+        val e1 = mid + P(40f, -170f)
+        s.down(0, e0)
+        s.glide(500) { u -> mapOf(0 to lerp(e0, e1, smooth(u))) }
+        s.up(0)
+        SystemClock.sleep(600)
+        val i5 = info()
+        s.need(i5.int("mine") == mine0 + 2, "the eraser left ${i5.int("mine") - mine0} strokes instead of 2 pieces")
+        s.need(i5.int("undo") == undo0 + 3, "the eraser stroke is not one undo step (undo ${i5.int("undo") - undo0})")
+        s.end()
+
+        // 6. undo everything
+        undoTo(undo0)
+        val i6 = info()
+        s.need(i6.int("mine") == mine0, "undo left ${i6.int("mine") - mine0} test strokes behind")
+        closeEditor(s)
+        s.need(!s.nan, "NaN in the camera")
+        s.fails.addAll(0, fails)
+        s.report("records $mine0 -> ${i2.int("mine")} -> ${i3.int("mine")} -> ${i4.int("mine")} -> ${i5.int("mine")} -> ${i6.int("mine")}, pinch x${f2(zoom)}")
+    }
+
+    /**
+     * Long press with the hand tool: the quick menu opens around the finger, the map does not move, and
+     * the chosen thing lands exactly on the pressed point - by a tap on an item, or by sliding to it.
+     * Long press with a tool armed: the finger steers the spot and the object lands where it lifts.
+     */
+    private fun editQuickMenu() {
+        val name = "edit: long press opens the quick menu and places exactly there"
+        if (!wants(name)) return
+        placeClear(1, 600.0, 35.0, 0.0)
+        val fails = ArrayList<String>()
+        openEditor(fails, "viewer_tool_hand")
+        val s = Session(name, 0.4f)
+        s.checkExcess = false
+        val i0 = info()
+        val mine0 = i0.int("mine")
+        val undo0 = i0.int("undo")
+        val cam0 = state().c
+        var report = ""
+        // a place with snow and nothing on it: a long press ON an object selects that object instead
+        var p: P? = null
+        var held = -1
+        var i1 = i0
+        var tried = 0
+        for (c in listOf(P(560f, 1250f), P(330f, 1480f), P(760f, 1030f), P(300f, 1000f), P(800f, 1500f), P(540f, 900f))) {
+            if (pick(c) == null) continue
+            tried++
+            s.down(0, c)
+            s.hold(620)
+            held = state().touchMode
+            s.up(0)
+            SystemClock.sleep(350)
+            i1 = info()
+            if (i1["menu"] != null) {
+                p = c
+                break
+            }
+            // something was there and got selected: let go of it ("back") and press elsewhere
+            if (i1["sel"] != null) shell("input keyevent 4")
+            SystemClock.sleep(300)
+        }
+        if (p == null) {
+            fails.add("no free snow under any of the $tried test points (last press: touch mode $held, selected ${i1["sel"]})")
+        } else {
+            // 1. press, lift, tap an item
+            val w = pick(p)!!
+            s.need(held == HOLD, "a resting finger was not taken as a long press (touch mode $held)")
+            s.need(i1["menu"] != null, "the quick menu did not open")
+            s.need(i1.int("mine") == mine0, "the long press itself placed something")
+            val c1 = state().c
+            s.need(hypot(c1[0] - cam0[0], c1[1] - cam0[1]) < 0.01, "the map moved under the long press")
+            val item = (i1["menu"] ?: "").split(',').map { it.split(':') }.firstOrNull { it.size == 3 && it[0] == "TREE" }
+            if (item == null) {
+                fails.add("no tree in the quick menu (${i1["menu"]})")
+            } else {
+                tap(s, 0, P(item[1].toFloat(), item[2].toFloat()), 60)
+                SystemClock.sleep(500)
+                i1 = info()
+                s.need(i1.int("mine") == mine0 + 1, "choosing from the menu added ${i1.int("mine") - mine0} objects")
+                s.need(i1["sel"] == "TREE", "the new tree is not selected (${i1["sel"]})")
+                val off = hypot(i1.num("selX") - w[0], i1.num("selY") - w[1])
+                s.need(off < 1.5, "the tree landed ${f2(off)} m from the pressed point")
+                report += "menu tap: ${f2(off)} m off"
+            }
+            // 2. press and slide to an item without lifting
+            val p2 = p + P(-190f, 210f)
+            val w2 = pick(p2)
+            if (w2 != null) {
+                tap(s, 0, p + P(250f, -330f), 50) // lets go of the selection
+                SystemClock.sleep(300)
+                s.down(0, p2)
+                s.hold(620)
+                val im = info()
+                val it2 = (im["menu"] ?: "").split(',').map { it.split(':') }.firstOrNull { it.size == 3 && it[0] == "ROCK" }
+                if (it2 == null) {
+                    s.up(0)
+                    fails.add("no rock in the quick menu (${im["menu"]})")
+                } else {
+                    val target = P(it2[1].toFloat(), it2[2].toFloat())
+                    s.glide(350) { u -> mapOf(0 to lerp(p2, target, smooth(u))) }
+                    s.hold(80)
+                    s.up(0)
+                    SystemClock.sleep(500)
+                    val i2 = info()
+                    s.need(i2.int("mine") == mine0 + 2, "sliding to an item added ${i2.int("mine") - mine0 - 1} objects")
+                    val off = hypot(i2.num("selX") - w2[0], i2.num("selY") - w2[1])
+                    s.need(i2["sel"] == "ROCK" && off < 1.5, "the rock (${i2["sel"]}) landed ${f2(off)} m from the pressed point")
+                    report += ", slide: ${f2(off)} m off"
+                }
+            }
+            // 3. a tool armed: press, steer, lift
+            openEditor(fails, "viewer_tab_area", "viewer_tool_tree")
+            val before = info().int("mine")
+            val p3 = p + P(200f, 240f)
+            val p4 = p3 + P(110f, -90f)
+            s.down(0, p3)
+            s.hold(620)
+            val held3 = state().touchMode
+            s.glide(400) { u -> mapOf(0 to lerp(p3, p4, smooth(u))) }
+            s.hold(120)
+            val seen = state().seen
+            val w4 = pick(P(seen[0], seen[1]))
+            s.up(0)
+            SystemClock.sleep(500)
+            val i3 = info()
+            s.need(held3 == HOLD, "a resting finger with a tool armed was not taken as a long press (touch mode $held3)")
+            s.need(i3.int("mine") == before + 1, "press-steer-lift added ${i3.int("mine") - before} objects")
+            if (w4 != null) {
+                val off = hypot(i3.num("selX") - w4[0], i3.num("selY") - w4[1])
+                s.need(off < 2.0, "the steered tree landed ${f2(off)} m from where the finger lifted")
+                report += ", steer: ${f2(off)} m off"
+            }
+            val c3 = state().c
+            s.need(hypot(c3[0] - cam0[0], c3[1] - cam0[1]) < 0.01 && abs(c3[3] / cam0[3] - 1.0) < 1e-4, "the map moved during the long presses")
+        }
+        s.end()
+        undoTo(undo0)
+        s.need(info().int("mine") == mine0, "undo left ${info().int("mine") - mine0} test objects behind")
+        closeEditor(s)
+        s.fails.addAll(0, fails)
+        s.report(report)
+    }
+
+    /**
+     * Handles of a selected object: the height knob raises a hill (the map does not move), the width
+     * knob widens it to where the finger is, the centre moves it with the finger, and a second finger
+     * landing during a drag puts the object back and pinches the map.
+     */
+    private fun editHandles() {
+        val name = "edit: handles raise, widen and move a hill; a second finger cancels the drag"
+        if (!wants(name)) return
+        placeClear(2, 650.0, 50.0, 10.0)
+        val fails = ArrayList<String>()
+        openEditor(fails, "viewer_tab_height", "viewer_tool_hill")
+        val s = Session(name, 0.4f)
+        s.checkExcess = false
+        val i0 = info()
+        val mine0 = i0.int("mine")
+        val undo0 = i0.int("undo")
+        val cam0 = state().c
+        var report = ""
+        val p = P(520f, 1250f)
+        tap(s, 0, p, 60)
+        SystemClock.sleep(700)
+        var i = info()
+        s.need(i.int("mine") == mine0 + 1 && i["sel"] == "HILL", "a tap with the raise tool did not make a selected hill (sel ${i["sel"]})")
+        val hH = handle(i, 2)
+        val hR = handle(i, 1)
+        val hM = handle(i, 0)
+        if (hH == null || hR == null || hM == null) {
+            fails.add("the hill has no move / width / height handles (${i["handles"]})")
+        } else {
+            // 1. widen first (the height of a bump is limited by its width)
+            val r0 = i.num("selR")
+            val out = hR + P((hR.x - hM.x) * 1.2f, (hR.y - hM.y) * 1.2f)
+            s.down(0, hR)
+            val grabbed = state().touchMode
+            s.glide(450) { u -> mapOf(0 to lerp(hR, out, smooth(u))) }
+            s.hold(100)
+            val seen = state().seen
+            val wEdge = pick(P(seen[0], seen[1]))
+            s.up(0)
+            SystemClock.sleep(600)
+            i = info()
+            s.need(grabbed == GRAB, "a finger on the width knob was not taken as a handle drag (touch mode $grabbed)")
+            val r1 = i.num("selR")
+            s.need(r1 > r0 * 1.5, "the width knob changed the radius only from ${f1(r0)} to ${f1(r1)} m")
+            if (wEdge != null) {
+                val want = hypot(wEdge[0] - i.num("selX"), wEdge[1] - i.num("selY"))
+                s.need(abs(r1 - want) < max(6.0, want * 0.08), "radius ${f1(r1)} m, but the finger is ${f1(want)} m from the centre")
+            }
+            report += "radius ${f1(r0)} -> ${f1(r1)} m"
+            // 2. raise
+            val h0 = i.num("selH")
+            val hH2 = handle(i, 2) ?: hH
+            s.down(0, hH2)
+            s.glide(500) { u -> mapOf(0 to lerp(hH2, hH2 + P(0f, -170f), smooth(u))) }
+            s.hold(100)
+            s.up(0)
+            SystemClock.sleep(600)
+            i = info()
+            val h1 = i.num("selH")
+            s.need(h1 > h0 + 8.0, "the height knob raised the hill only from ${f1(h0)} to ${f1(h1)} m")
+            s.need(h1 <= r1 * 0.6 + 0.5, "hill of ${f1(h1)} m on a radius of ${f1(r1)} m: a needle")
+            report += ", height ${f1(h0)} -> ${f1(h1)} m"
+            // 3. move by the centre handle: the hill ends under the finger (minus the grab offset: none here)
+            val hM2 = handle(i, 0) ?: hM
+            val to = hM2 + P(210f, -150f)
+            s.down(0, hM2)
+            s.glide(500) { u -> mapOf(0 to lerp(hM2, to, smooth(u))) }
+            s.hold(100)
+            val seen2 = state().seen
+            val wTo = pick(P(seen2[0], seen2[1]))
+            s.up(0)
+            SystemClock.sleep(600)
+            i = info()
+            if (wTo != null) {
+                val off = hypot(i.num("selX") - wTo[0], i.num("selY") - wTo[1])
+                s.need(off < max(3.0, state().c[3] * 0.012), "the moved hill is ${f1(off)} m from the finger")
+                report += ", moved to ${f1(off)} m from the finger"
+            }
+            s.need(i.int("undo") == undo0 + 4, "widen, raise and move are not three undo steps (undo ${i.int("undo") - undo0 - 1})")
+            // 4. a second finger during a drag: the hill goes back, the pair zooms
+            val x0 = i.num("selX")
+            val y0 = i.num("selY")
+            val hM3 = handle(i, 0) ?: to
+            val other = hM3 + P(-300f, 330f)
+            val d0 = state().c[3]
+            s.down(0, hM3)
+            s.glide(250) { u -> mapOf(0 to lerp(hM3, hM3 + P(120f, 60f), smooth(u))) }
+            s.down(1, other)
+            s.glide(400) { u -> mapOf(0 to lerp(hM3 + P(120f, 60f), hM3 + P(260f, -90f), smooth(u)), 1 to lerp(other, other + P(-130f, 150f), smooth(u))) }
+            s.hold(80)
+            s.up(1)
+            s.up(0)
+            SystemClock.sleep(600)
+            i = info()
+            val back = hypot(i.num("selX") - x0, i.num("selY") - y0)
+            s.need(back < 0.5, "the cancelled drag left the hill ${f1(back)} m away")
+            s.need(i.int("undo") == undo0 + 4, "the cancelled drag became an undo step")
+            s.need(d0 / state().c[3] > 1.2, "the two fingers did not zoom (x${f2(d0 / state().c[3])})")
+            val cNow = state().c
+            s.need(!cNow[0].isNaN(), "NaN in the camera")
+        }
+        s.end()
+        undoTo(undo0)
+        s.need(info().int("mine") == mine0, "undo left ${info().int("mine") - mine0} test objects behind")
+        closeEditor(s)
+        s.need(hypot(cam0[0], cam0[1]).isFinite(), "NaN")
+        s.fails.addAll(0, fails)
+        s.report(report)
+    }
+
+    /** A lift is two taps, and taps near the ends of a lift line found in the GPS data snap onto them. */
+    private fun editLift() {
+        val name = "edit: a lift is two taps and snaps to the detected lift line"
+        if (!wants(name)) return
+        val ends = call("lifts").getFloatArray("ends") ?: FloatArray(0)
+        val s0 = state()
+        if (ends.size < 4) {
+            val s = Session(name, 0f)
+            s.report("skipped: no lift line was detected in the data")
+            return
+        }
+        // the longest detected line, seen whole from above
+        var k = 0
+        var bestLen = 0.0
+        var j = 0
+        while (j + 3 < ends.size) {
+            val len = hypot((ends[j + 2] - ends[j]).toDouble(), (ends[j + 3] - ends[j + 1]).toDouble())
+            if (len > bestLen) {
+                bestLen = len
+                k = j
+            }
+            j += 4
+        }
+        val bx = ends[k].toDouble(); val by = ends[k + 1].toDouble()
+        val tx = ends[k + 2].toDouble(); val ty = ends[k + 3].toDouble()
+        jump((bx + tx) / 2, (by + ty) / 2, max(900.0, bestLen * 2.7), 20.0, 0.0)
+        waitRest(2000)
+        val fails = ArrayList<String>()
+        openEditor(fails, "viewer_tab_lifts", "viewer_tool_chair")
+        val s = Session(name, 0.4f)
+        s.checkExcess = false
+        val i0 = info()
+        val mine0 = i0.int("mine")
+        val undo0 = i0.int("undo")
+        val pb = screenOf(bx, by)
+        val pt = screenOf(tx, ty)
+        var report = "line of ${f1(bestLen)} m"
+        if (pb == null || pt == null || pb.y > viewH - 520f || pt.y < 330f) {
+            fails.add("the ends of the lift line are not on the free part of the screen ($pb, $pt)")
+        } else {
+            // a finger's width beside each end
+            tap(s, 0, pb + P(34f, 22f), 60)
+            SystemClock.sleep(450)
+            val i1 = info()
+            s.need(i1.int("draft") == 1, "the first tap did not start the line (draft ${i1.int("draft")})")
+            tap(s, 0, pt + P(-30f, 26f), 60)
+            SystemClock.sleep(700)
+            val i2 = info()
+            s.need(i2.int("mine") == mine0 + 1 && i2["sel"] == "LIFT", "two taps did not make a lift (sel ${i2["sel"]}, +${i2.int("mine") - mine0})")
+            s.need(i2.int("selN") == 2, "the lift has ${i2.int("selN")} points")
+            val off = hypot(i2.num("selX") - bx, i2.num("selY") - by)
+            s.need(off < 1.0, "the bottom station is ${f1(off)} m from the end of the detected line")
+            s.need(handle(i2, 3, 0) != null && handle(i2, 3, 1) != null && handle(i2, 4, 0) != null, "the lift has no station handles / mid point (${i2["handles"]})")
+            report += ", bottom station ${f2(off)} m from the detected end"
+            // dragging the "+" in the middle bends the line there (a third point)
+            val mid = handle(i2, 4, 0)
+            if (mid != null) {
+                s.down(0, mid)
+                s.glide(350) { u -> mapOf(0 to lerp(mid, mid + P(90f, 40f), smooth(u))) }
+                s.hold(80)
+                s.up(0)
+                SystemClock.sleep(600)
+                val i3 = info()
+                s.need(i3.int("selN") == 3, "dragging the mid point gave ${i3.int("selN")} points instead of 3")
+            }
+        }
+        s.end()
+        undoTo(undo0)
+        s.need(info().int("mine") == mine0, "undo left ${info().int("mine") - mine0} test objects behind")
+        closeEditor(s)
+        s.need(s0.ready, "viewer not ready")
+        s.fails.addAll(0, fails)
+        s.report(report)
     }
 
     /**
@@ -1585,7 +2068,8 @@ class GestureTests(
             placeClear(0, 900.0, 20.0, 10.0)
             val fails = ArrayList<String>()
             if (!tapView("viewer_btn_edit")) fails.add("edit button not found")
-            if (!tapView("viewer_tab_area")) fails.add("area tab not found")
+            call("coachOff")
+            if (!tapView("viewer_tab_area")) fails.add("nature category not found")
             SystemClock.sleep(200)
             if (!tapView("viewer_tool_tree")) fails.add("tree tool not found")
             SystemClock.sleep(200)
@@ -1599,7 +2083,8 @@ class GestureTests(
                 SystemClock.sleep(500)
                 val n1 = state().editCount
                 s.need(n1 == n0, "a tap on the panel added ${n1 - n0} objects under it")
-                val b = a + P(60f, -560f)
+                // (the hint pill is at the top of the screen: the drag goes down from it)
+                val b = a + P(60f, 560f)
                 s.down(0, a)
                 s.glide(420) { u -> mapOf(0 to lerp(a, b, smooth(u))) }
                 s.hold(120)
@@ -1686,5 +2171,8 @@ class GestureTests(
         const val TWO_XFORM = 5
         const val QUICK_SCALE = 7
         const val ONE_REST = 8
+        const val PAINT = 9
+        const val GRAB = 10
+        const val HOLD = 11
     }
 }

@@ -153,6 +153,7 @@ data class PointLite(
     val hAcc: Double?,
     val speed: Double?,
     val bearing: Double?,
+    val isMock: Boolean = false,
 )
 
 /** See PointDao.geoidOffsets. */

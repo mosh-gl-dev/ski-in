@@ -7,6 +7,7 @@
 -->
 <app.skiin.viewer.ViewerTouchLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/viewer_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -14,6 +15,12 @@
 
     <android.opengl.GLSurfaceView
         android:id="@+id/viewer_gl"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- handles, brush ring, magnifier and quick menu of the map editor (draws only, takes no touches) -->
+    <app.skiin.viewer.EditOverlayView
+        android:id="@+id/viewer_edit_overlay"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
@@ -214,6 +221,27 @@
                         android:layout_height="wrap_content"
                         android:textSize="13.5sp" />
                 </LinearLayout>
+
+                <!-- which resort this is (the official map knows it); not a control: gestures pass through -->
+                <TextView
+                    android:id="@+id/viewer_txt_resort"
+                    android:layout_width="wrap_content"
+                    android:layout_height="34dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/viewer_pill_bg"
+                    android:drawablePadding="7dp"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="center_vertical"
+                    android:maxWidth="230dp"
+                    android:maxLines="1"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="14dp"
+                    android:textColor="@color/skiin_text"
+                    android:textSize="13sp"
+                    android:visibility="gone"
+                    app:drawableStartCompat="@drawable/ic_resort_small"
+                    app:drawableTint="@color/skiin_primary" />
             </LinearLayout>
 
             <View
@@ -305,336 +333,262 @@
             android:layout_gravity="bottom"
             android:orientation="vertical">
 
-            <app.skiin.viewer.ViewerScaleBar
-                android:id="@+id/viewer_scale"
-                android:layout_width="132dp"
-                android:layout_height="26dp"
-                android:layout_gravity="end"
-                android:layout_marginEnd="4dp"
-                android:layout_marginBottom="8dp" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:gravity="bottom"
+                android:orientation="horizontal">
 
-            <!-- map edit mode: hint, selection card, tool options, tool palette, groups, actions -->
+                <!-- attribution of the official layer (shown while the layer is) -->
+                <TextView
+                    android:id="@+id/viewer_txt_credit"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:shadowColor="#CC000000"
+                    android:shadowRadius="3"
+                    android:text="@string/viewer_resort_credit"
+                    android:textAlignment="viewStart"
+                    android:textColor="#B3FFFFFF"
+                    android:textDirection="ltr"
+                    android:textSize="10.5sp"
+                    android:visibility="invisible" />
+
+                <app.skiin.viewer.ViewerScaleBar
+                    android:id="@+id/viewer_scale"
+                    android:layout_width="132dp"
+                    android:layout_height="26dp"
+                    android:layout_marginEnd="4dp" />
+            </LinearLayout>
+
+            <!--
+                Map edit mode. From top to bottom: the "undo" snackbar, the options of the armed tool
+                (brush / eraser / polygon, lift type, piste colour, brush width, "close shape"), the tool
+                sheet (big illustrated tiles, filled in code) and the bar that is always there:
+                current tool, undo, redo, list, done. The hint, the action bar of the selected object
+                and the handles float over the map (see the top of this file and EditOverlayView).
+            -->
             <LinearLayout
                 android:id="@+id/viewer_panel_edit"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/viewer_sheet_bg"
                 android:orientation="vertical"
-                android:paddingStart="10dp"
-                android:paddingTop="8dp"
-                android:paddingEnd="10dp"
-                android:paddingBottom="6dp"
                 android:visibility="gone">
 
                 <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:id="@+id/viewer_edit_snack"
+                    android:layout_width="wrap_content"
+                    android:layout_height="44dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/viewer_snack_bg"
                     android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:id="@+id/viewer_txt_edit_hint"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="4dp"
-                        android:layout_weight="1"
-                        android:maxLines="2"
-                        android:minLines="2"
-                        android:text="@string/viewer_edit_hint_select"
-                        android:textColor="@color/skiin_text_dim"
-                        android:textSize="13sp" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/viewer_btn_edit_done"
-                        android:layout_width="wrap_content"
-                        android:layout_height="40dp"
-                        android:layout_marginStart="6dp"
-                        android:insetTop="0dp"
-                        android:insetBottom="0dp"
-                        android:minWidth="0dp"
-                        android:text="@string/viewer_edit_done" />
-                </LinearLayout>
-
-                <!-- the selected suggestion -->
-                <LinearLayout
-                    android:id="@+id/viewer_edit_card"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:background="@drawable/viewer_card_bg"
-                    android:orientation="vertical"
-                    android:paddingStart="8dp"
-                    android:paddingTop="4dp"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
                     android:paddingEnd="4dp"
                     android:visibility="gone">
 
                     <TextView
-                        android:id="@+id/viewer_txt_card"
-                        android:layout_width="match_parent"
+                        android:id="@+id/viewer_txt_snack"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:maxLines="3"
+                        android:maxLines="1"
                         android:textColor="@color/skiin_text"
                         android:textSize="14sp" />
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/viewer_btn_vote_up"
-                            style="@style/SkiIn.Button.Text"
-                            android:layout_width="wrap_content"
-                            android:layout_height="40dp"
-                            android:insetTop="0dp"
-                            android:insetBottom="0dp"
-                            android:minWidth="0dp"
-                            android:paddingStart="10dp"
-                            android:paddingEnd="10dp"
-                            android:text="@string/viewer_edit_vote_up"
-                            android:textSize="14sp" />
-
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/viewer_btn_vote_down"
-                            style="@style/SkiIn.Button.Text"
-                            android:layout_width="wrap_content"
-                            android:layout_height="40dp"
-                            android:insetTop="0dp"
-                            android:insetBottom="0dp"
-                            android:minWidth="0dp"
-                            android:paddingStart="10dp"
-                            android:paddingEnd="10dp"
-                            android:text="@string/viewer_edit_vote_down"
-                            android:textSize="14sp" />
-
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/viewer_btn_move"
-                            style="@style/SkiIn.Button.Text"
-                            android:layout_width="wrap_content"
-                            android:layout_height="40dp"
-                            android:insetTop="0dp"
-                            android:insetBottom="0dp"
-                            android:minWidth="0dp"
-                            android:paddingStart="10dp"
-                            android:paddingEnd="10dp"
-                            android:text="@string/viewer_edit_move"
-                            android:textSize="14sp" />
-
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/viewer_btn_details"
-                            style="@style/SkiIn.Button.Text"
-                            android:layout_width="wrap_content"
-                            android:layout_height="40dp"
-                            android:insetTop="0dp"
-                            android:insetBottom="0dp"
-                            android:minWidth="0dp"
-                            android:paddingStart="10dp"
-                            android:paddingEnd="10dp"
-                            android:text="@string/viewer_edit_details"
-                            android:textSize="14sp" />
-
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/viewer_btn_delete"
-                            style="@style/SkiIn.Button.Text"
-                            android:layout_width="wrap_content"
-                            android:layout_height="40dp"
-                            android:insetTop="0dp"
-                            android:insetBottom="0dp"
-                            android:minWidth="0dp"
-                            android:paddingStart="10dp"
-                            android:paddingEnd="10dp"
-                            android:text="@string/viewer_edit_delete"
-                            android:textSize="14sp"
-                            android:textColor="@color/skiin_bad" />
-
-                    </LinearLayout>
+                    <TextView
+                        android:id="@+id/viewer_btn_snack"
+                        android:layout_width="wrap_content"
+                        android:layout_height="44dp"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="center"
+                        android:minWidth="64dp"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="14dp"
+                        android:textColor="@color/skiin_primary"
+                        android:textSize="15sp" />
                 </LinearLayout>
 
-                <!-- options of the current tool (filled in code) -->
+                <!-- one row: the modes of the tool (icons), then its size slider or "close shape" -->
                 <LinearLayout
-                    android:id="@+id/viewer_edit_modes"
+                    android:id="@+id/viewer_edit_options"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
+                    android:layout_height="60dp"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/viewer_sheet_bg"
+                    android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:visibility="gone" />
-
-                <LinearLayout
-                    android:id="@+id/viewer_panel_terrain"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
+                    android:paddingStart="6dp"
+                    android:paddingTop="6dp"
+                    android:paddingEnd="6dp"
+                    android:paddingBottom="6dp"
                     android:visibility="gone">
 
                     <LinearLayout
-                        android:id="@+id/viewer_slider_height_row"
-                        android:layout_width="match_parent"
-                        android:layout_height="40dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:id="@+id/viewer_txt_height"
-                            android:layout_width="118dp"
-                            android:layout_height="wrap_content"
-                            android:maxLines="1"
-                            android:textColor="@color/skiin_text"
-                            android:textSize="13sp" />
-
-                        <com.google.android.material.slider.Slider
-                            android:id="@+id/viewer_slider_height"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:value="20"
-                            android:valueFrom="2"
-                            android:valueTo="300" />
-                    </LinearLayout>
+                        android:id="@+id/viewer_edit_modes"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:orientation="horizontal"
+                        android:visibility="gone" />
 
                     <LinearLayout
                         android:id="@+id/viewer_slider_radius_row"
-                        android:layout_width="match_parent"
-                        android:layout_height="40dp"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
                         android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:id="@+id/viewer_txt_radius"
-                            android:layout_width="118dp"
-                            android:layout_height="wrap_content"
-                            android:maxLines="1"
-                            android:textColor="@color/skiin_text"
-                            android:textSize="13sp" />
+                        android:orientation="horizontal"
+                        android:visibility="gone">
 
                         <com.google.android.material.slider.Slider
                             android:id="@+id/viewer_slider_radius"
                             android:layout_width="0dp"
-                            android:layout_height="wrap_content"
+                            android:layout_height="44dp"
                             android:layout_weight="1"
-                            android:value="60"
-                            android:valueFrom="10"
-                            android:valueTo="500" />
+                            android:contentDescription="@string/viewer_edit_width"
+                            android:valueFrom="2"
+                            android:valueTo="120" />
+
+                        <TextView
+                            android:id="@+id/viewer_txt_radius"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:minWidth="46dp"
+                            android:paddingStart="0dp"
+                            android:paddingEnd="4dp"
+                            android:textColor="@color/skiin_text"
+                            android:textSize="13sp" />
                     </LinearLayout>
 
+                    <LinearLayout
+                        android:id="@+id/viewer_edit_actions"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:visibility="gone">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/viewer_btn_shape_done"
+                            style="@style/SkiIn.Button.Primary"
+                            android:layout_width="match_parent"
+                            android:layout_height="44dp"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:minHeight="0dp"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:text="@string/viewer_edit_shape_done"
+                            android:textSize="14sp" />
+                    </LinearLayout>
                 </LinearLayout>
 
                 <LinearLayout
-                    android:id="@+id/viewer_edit_actions"
+                    android:id="@+id/viewer_edit_sheet"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/viewer_sheet_bg"
+                    android:orientation="vertical"
+                    android:paddingStart="10dp"
+                    android:paddingTop="6dp"
+                    android:paddingEnd="10dp"
+                    android:paddingBottom="10dp"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:id="@+id/viewer_edit_bar"
+                    android:layout_width="match_parent"
+                    android:layout_height="64dp"
+                    android:background="@drawable/viewer_sheet_bg"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:visibility="gone">
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp">
+
+                    <LinearLayout
+                        android:id="@+id/viewer_btn_tool"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/viewer_tool_btn_bg"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="10dp">
+
+                        <ImageView
+                            android:id="@+id/viewer_img_tool"
+                            android:layout_width="26dp"
+                            android:layout_height="26dp"
+                            android:importantForAccessibility="no" />
+
+                        <TextView
+                            android:id="@+id/viewer_txt_tool"
+                            android:layout_width="0dp"
+                            android:layout_height="24dp"
+                            android:gravity="center_vertical"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:fontFamily="sans-serif-medium"
+                            android:maxLines="1"
+                            android:textColor="@color/skiin_on_primary"
+                            android:textSize="15sp"
+                            app:autoSizeMaxTextSize="15sp"
+                            app:autoSizeMinTextSize="11sp"
+                            app:autoSizeTextType="uniform" />
+
+                    </LinearLayout>
+
+                    <ImageButton
+                        android:id="@+id/viewer_btn_undo"
+                        android:layout_width="46dp"
+                        android:layout_height="48dp"
+                        android:layout_marginStart="4dp"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/viewer_edit_undo"
+                        android:scaleType="center" />
+
+                    <ImageButton
+                        android:id="@+id/viewer_btn_redo"
+                        android:layout_width="46dp"
+                        android:layout_height="48dp"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/viewer_edit_redo"
+                        android:scaleType="center" />
+
+                    <ImageButton
+                        android:id="@+id/viewer_btn_list"
+                        android:layout_width="46dp"
+                        android:layout_height="48dp"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/viewer_edit_list"
+                        android:scaleType="center" />
 
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/viewer_btn_shape_done"
+                        android:id="@+id/viewer_btn_edit_done"
                         style="@style/SkiIn.Button.Tonal"
                         android:layout_width="wrap_content"
-                        android:layout_height="40dp"
+                        android:layout_height="48dp"
+                        android:layout_marginStart="4dp"
                         android:insetTop="0dp"
                         android:insetBottom="0dp"
                         android:minWidth="0dp"
-                        android:text="@string/viewer_edit_shape_done"
-                        android:textSize="14sp" />
-
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/viewer_btn_shape_back"
-                            style="@style/SkiIn.Button.Text"
-                            android:layout_width="wrap_content"
-                            android:layout_height="40dp"
-                            android:insetTop="0dp"
-                            android:insetBottom="0dp"
-                            android:minWidth="0dp"
-                            android:paddingStart="10dp"
-                            android:paddingEnd="10dp"
-                            android:text="@string/viewer_edit_shape_back"
-                            android:textSize="14sp" />
-
-                    <TextView
-                        android:id="@+id/viewer_txt_shape"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:maxLines="1"
-                        android:textColor="@color/skiin_text_dim"
-                        android:textSize="13sp" />
-                </LinearLayout>
-
-                <!-- the tools of the chosen group: a grid that shows ALL of them at once (filled in code) -->
-                <LinearLayout
-                    android:id="@+id/viewer_edit_tools"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:orientation="vertical" />
-
-                <!-- groups (filled in code) -->
-                <LinearLayout
-                    android:id="@+id/viewer_edit_groups"
-                    android:layout_width="match_parent"
-                    android:layout_height="38dp"
-                    android:layout_marginTop="4dp"
-                    android:orientation="horizontal" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/viewer_btn_undo"
-                            style="@style/SkiIn.Button.Text"
-                            android:layout_width="wrap_content"
-                            android:layout_height="40dp"
-                            android:insetTop="0dp"
-                            android:insetBottom="0dp"
-                            android:minWidth="0dp"
-                            android:paddingStart="10dp"
-                            android:paddingEnd="10dp"
-                            android:text="@string/viewer_edit_undo"
-                            android:textSize="14sp" />
-
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/viewer_btn_redo"
-                            style="@style/SkiIn.Button.Text"
-                            android:layout_width="wrap_content"
-                            android:layout_height="40dp"
-                            android:insetTop="0dp"
-                            android:insetBottom="0dp"
-                            android:minWidth="0dp"
-                            android:paddingStart="10dp"
-                            android:paddingEnd="10dp"
-                            android:text="@string/viewer_edit_redo"
-                            android:textSize="14sp" />
-
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/viewer_btn_list"
-                            style="@style/SkiIn.Button.Text"
-                            android:layout_width="wrap_content"
-                            android:layout_height="40dp"
-                            android:insetTop="0dp"
-                            android:insetBottom="0dp"
-                            android:minWidth="0dp"
-                            android:paddingStart="10dp"
-                            android:paddingEnd="10dp"
-                            android:text="@string/viewer_edit_list"
-                            android:textSize="14sp" />
-
-                    <View
-                        android:layout_width="0dp"
-                        android:layout_height="1dp"
-                        android:layout_weight="1" />
-
-                    <com.google.android.material.materialswitch.MaterialSwitch
-                        android:id="@+id/viewer_switch_edits"
-                        android:layout_width="wrap_content"
-                        android:layout_height="40dp"
-                        android:checked="true"
-                        android:text="@string/viewer_edit_layer"
-                        android:textColor="@color/skiin_text"
-                        android:textSize="13sp" />
+                        android:minHeight="0dp"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp"
+                        android:text="@string/viewer_edit_done"
+                        android:textSize="15sp" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -683,6 +637,16 @@
                     android:text="@string/viewer_show_labels"
                     android:textColor="@color/skiin_text"
                     android:textSize="15sp" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/viewer_switch_resort"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/viewer_resort_layer"
+                    android:textColor="@color/skiin_text"
+                    android:textSize="15sp"
+                    android:visibility="gone" />
 
                 <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/viewer_switch_edits2"
@@ -1074,6 +1038,62 @@
                     android:text="@string/viewer_btn_stats"
                     app:icon="@drawable/ic_stats" />
             </LinearLayout>
+        </LinearLayout>
+
+        <!-- map edit mode: what the armed tool does, in one line (under the back button and the compass) -->
+        <TextView
+            android:id="@+id/viewer_txt_edit_hint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginStart="56dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginEnd="56dp"
+            android:background="@drawable/viewer_hint_bg"
+            android:drawablePadding="8dp"
+            android:gravity="center_vertical"
+            android:maxLines="2"
+            android:minHeight="40dp"
+            android:paddingStart="14dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="6dp"
+            android:textColor="@color/skiin_text"
+            android:textSize="13sp"
+            android:visibility="gone" />
+
+        <!-- map edit mode: the action bar of the selected object; EditController moves it next to the object -->
+        <LinearLayout
+            android:id="@+id/viewer_edit_card"
+            android:layout_width="wrap_content"
+            android:layout_height="52dp"
+            android:layout_gravity="top|left"
+            android:background="@drawable/viewer_sheet_bg"
+            android:gravity="center_vertical"
+            android:layoutDirection="rtl"
+            android:orientation="horizontal"
+            android:paddingStart="14dp"
+            android:paddingEnd="6dp"
+            android:visibility="gone"
+            tools:ignore="RtlHardcoded">
+
+            <TextView
+                android:id="@+id/viewer_txt_card"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:lineSpacingMultiplier="1.05"
+                android:maxWidth="150dp"
+                android:maxLines="2"
+                android:textColor="@color/skiin_text"
+                android:textSize="13sp" />
+
+            <LinearLayout
+                android:id="@+id/viewer_edit_card_actions"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginStart="6dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal" />
         </LinearLayout>
     </FrameLayout>
 </app.skiin.viewer.ViewerTouchLayout>

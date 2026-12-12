@@ -21,6 +21,8 @@ import kotlin.math.min
  *  - two fingers side by side dragged up / down together: tilt
  *  - double tap: zoom in on the point; double tap and drag: zoom (down = in); two-finger tap: zoom out
  *  - single tap: reported to the host (map editing)
+ *  - a finger that lands on something the host owns (a handle of the selected map object) drags that
+ *    and not the map; a finger that rests without moving is a long press (both reported to the host)
  *  - while the host says a brush tool is active: a one-finger drag paints (reported to the host) and
  *    does not move the map; two fingers still zoom, rotate, pan and tilt. A second finger landing
  *    right after the first cancels the stroke that just began (it was meant as a two-finger gesture).
@@ -56,6 +58,19 @@ internal class ViewerTouch(
         fun paintActive(): Boolean = false
         /** A one-finger stroke at view pixel (x, y); [phase] = [PAINT_START] / MOVE / END / CANCEL. */
         fun onPaint(phase: Int, x: Float, y: Float) {}
+        /**
+         * A finger landed at (x, y). True = the host takes this finger for itself (it is on a handle of
+         * the selected map object, or a quick menu is open); its moves arrive through [onGrab].
+         */
+        fun grabStart(x: Float, y: Float): Boolean = false
+        /** The grabbed finger; [phase] = [PAINT_MOVE] / END / CANCEL (cancel = a second finger landed). */
+        fun onGrab(phase: Int, x: Float, y: Float) {}
+        /**
+         * The finger has rested on the map without moving (a long press). True = the host shows something
+         * under it and wants the rest of this finger through [onHold].
+         */
+        fun holdStart(x: Float, y: Float): Boolean = false
+        fun onHold(phase: Int, x: Float, y: Float) {}
     }
 
     private val density = context.resources.displayMetrics.density
@@ -107,6 +122,7 @@ internal class ViewerTouch(
     private var paintY = 0f
 
     private var singleTap: Runnable? = null
+    private var holdCheck: Runnable? = null
     private val main = android.os.Handler(android.os.Looper.getMainLooper())
     private var lastTapTime = 0L
     private var lastTapX = 0f
@@ -168,11 +184,36 @@ internal class ViewerTouch(
                     hypot(ev.x - lastTapX, ev.y - lastTapY) <= doubleTapSlop
                 mode = if (second) DOUBLE_PENDING else ONE_PENDING
                 lastTapTime = 0L
+                holdCheck?.let { main.removeCallbacks(it) }
+                holdCheck = null
+                if (!tapsBlocked && !second && host.grabStart(ev.x, ev.y)) {
+                    mode = GRAB
+                    tapEligible = false
+                } else if (!tapsBlocked && !second) {
+                    // a finger that rests where it landed is a long press
+                    val stamp = downTime
+                    val r = Runnable {
+                        if (mode == ONE_PENDING && downTime == stamp && tapEligible && host.holdStart(downX, downY)) {
+                            mode = HOLD
+                            tapEligible = false
+                            host.requestRender()
+                        }
+                    }
+                    holdCheck = r
+                    main.postDelayed(r, HOLD_MS)
+                }
             }
 
             MotionEvent.ACTION_POINTER_DOWN -> {
                 // a quick, motionless two-finger touch is a "zoom out" tap
                 tapEligible = false
+                if (mode == GRAB) {
+                    host.onGrab(PAINT_CANCEL, seenX, seenY)
+                    mode = NONE
+                } else if (mode == HOLD) {
+                    host.onHold(PAINT_CANCEL, seenX, seenY)
+                    mode = NONE
+                }
                 if (mode == PAINT) {
                     // a stroke that only just began (in time or in length) was the first finger of a
                     // pinch; one that was really drawn is kept
@@ -245,6 +286,16 @@ internal class ViewerTouch(
                         host.onPaint(PAINT_END, x, y)
                     }
 
+                    GRAB -> {
+                        camera.touchUp()
+                        host.onGrab(PAINT_END, x, y)
+                    }
+
+                    HOLD -> {
+                        camera.touchUp()
+                        host.onHold(PAINT_END, x, y)
+                    }
+
                     ONE_PENDING -> {
                         camera.touchUp()
                         if (tapEligible && !tapsBlocked) {
@@ -284,6 +335,8 @@ internal class ViewerTouch(
 
             MotionEvent.ACTION_CANCEL -> {
                 if (mode == PAINT) host.onPaint(PAINT_CANCEL, seenX, seenY)
+                if (mode == GRAB) host.onGrab(PAINT_CANCEL, seenX, seenY)
+                if (mode == HOLD) host.onHold(PAINT_CANCEL, seenX, seenY)
                 camera.touchUp()
                 finish()
             }
@@ -323,6 +376,10 @@ internal class ViewerTouch(
             }
 
             ONE_DRAG -> camera.panTo(x, y)
+
+            GRAB -> host.onGrab(PAINT_MOVE, x, y)
+
+            HOLD -> host.onHold(PAINT_MOVE, x, y)
 
             DOUBLE_PENDING -> if (hypot(x - downX, y - downY) > slop) {
                 mode = QUICK_SCALE
@@ -504,6 +561,11 @@ internal class ViewerTouch(
         const val ONE_REST = 8
         /** One finger is drawing on the map (brush tool). */
         const val PAINT = 9
+        /** One finger drags something of the host (a handle of a map object, the quick menu). */
+        const val GRAB = 10
+        /** One finger rests on the map after a long press (precise placing under a magnifier). */
+        const val HOLD = 11
+        private const val HOLD_MS = 380L
 
         const val PAINT_START = 0
         const val PAINT_MOVE = 1
