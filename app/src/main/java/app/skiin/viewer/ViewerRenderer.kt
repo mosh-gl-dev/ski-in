@@ -25,9 +25,14 @@ import kotlin.math.tan
  *
  * Frame: background gradient -> ground grid (dim) -> snow surface with the pistes -> map suggestions
  * draped on it (area patches, streams, hand-drawn pistes) -> lift ribbons (detected and suggested) ->
- * suggested props (forests, boulders, stations, pylons) -> avatars -> optional raw-point layer (opaque
- * round sprites) -> place pins -> additive glow halos of the points (skipped automatically for huge
- * clouds or when frames get slow).
+ * suggested props (forests, boulders, stations, pylons) -> the anonymous crowd on the pistes and the
+ * carriers on the lifts ([AmbientGl]) -> the characters of the real people -> optional raw-point layer
+ * (opaque round sprites) -> place pins -> additive glow halos of the points (skipped automatically for
+ * huge clouds or when frames get slow) -> labels and the markers of the real people ([PeopleGl]).
+ *
+ * TRUE SCALE: everything that stands in the world has its real size (a person 1.75 m, a tree about
+ * 12 m, a station building 12 m wide) and nothing is inflated with the distance. What keeps a person
+ * findable from afar is his marker, which lives in screen space.
  *
  * All GL objects are recreated in onSurfaceCreated, and the point data is re-uploaded from the CPU
  * copies, so a lost context is harmless.
@@ -45,6 +50,8 @@ internal class ViewerRenderer(
         fun onGridStep(stepM: Float)
         /** GL thread: the camera moved this frame. */
         fun onCameraMoved()
+        /** GL thread: only the crowd is moving; another frame is wanted in [delayMs] (0 = the next one). */
+        fun requestRenderIn(delayMs: Long)
     }
 
     // ---- settings, written by the UI thread ----
@@ -60,8 +67,20 @@ internal class ViewerRenderer(
     /** Optional layer: the raw GPS fixes as glowing points. */
     @Volatile var showPoints = false
 
-    /** Name chips above the characters. */
+    /** Names next to the markers of the real people. */
     @Volatile var showLabels = true
+
+    /** The anonymous skiers on the pistes and the moving carriers on the lifts ("the mountain is alive"). */
+    @Volatile var ambientOn = true
+
+    /** Test harness: the crowd stands still and asks for no frames of its own. */
+    @Volatile var ambientFrozen = false
+
+    /** Where the crowd comes from (set once by the activity). */
+    @Volatile var ambientHub: AmbientHub? = null
+
+    /** Test aid: draw the lines the crowd travels on (pistes magenta, their half width as side lines, lifts cyan). */
+    @Volatile var ambientShowLines = false
 
     /** Layer: everything the users suggested (map edits). */
     @Volatile var showEdits = true
@@ -98,6 +117,14 @@ internal class ViewerRenderer(
     @Volatile var hitRects = FloatArray(0)
         private set
     @Volatile var hitIds: Array<String> = emptyArray()
+        private set
+
+    /** What a tap inside each of [hitRects] means: [PeopleGl.KIND_PERSON], a merged bubble, or an edge arrow. */
+    @Volatile var hitKinds = IntArray(0)
+        private set
+
+    /** Diagnostics of the crowd in the last frame: skiers as meshes, as specks, lift carriers, and the biggest skier (x, y, px). */
+    @Volatile var ambientInfo = FloatArray(7)
         private set
 
     /** Frames drawn so far (gesture test harness: render-on-demand must wake for every touch event). */
@@ -173,9 +200,24 @@ internal class ViewerRenderer(
     private val resortRibbons = LiftGl()
     private val resortLabels = ResortLabelGl()
     private val pins = PinGl()
-    private val labels = LabelGl()
-    private var labelRects = FloatArray(0)
+    private val people = PeopleGl()
+    private val ambient = AmbientGl()
+    private val ambientLines = LiftGl()
+    private var ambientLinesOf: AmbientWorld? = null
+
+    /** The clock of the crowd, seconds (it stands still while the crowd is frozen or switched off). */
+    @Volatile var ambientClock = 0.0
+        private set
+    private var peopleRects = FloatArray(0)
+    private var peopleKinds = IntArray(0)
     private var headPx = FloatArray(0)
+    private var frameDt = 1f / 60f
+    // CPU time of the crowd (simulation and its draw calls), for the frame statistics in logcat
+    private var crowdNs = 0L
+    private var crowdFrames = 0
+    private var crowdAvgMs = 0f
+    private var lastCrowdMs = 0f
+    private var wasAnimating = false
     private var objects: List<EditModel.Obj> = emptyList()
     private val propMeshes = Array(EditModel.MESH_COUNT) { DynMesh() }
     private var propsReady = false
@@ -236,6 +278,7 @@ internal class ViewerRenderer(
         editRibbons.set(scene.ribbons, scene.ribbonFloats)
         pins.set(scene.pins, scene.pinCount)
         objects = scene.objects
+        ambientHub?.setEdits(scene.amb)
         patchCells = scene.patchCells
         solidCells = scene.solidCells
         ribbonCells = scene.ribbonCells
@@ -266,9 +309,15 @@ internal class ViewerRenderer(
         trailRibbons.set(data, floats)
     }
 
-    /** Name chips of the characters (any thread; the bitmap is painted here, uploaded in the next frame). */
-    fun setLabels(specs: List<LabelGl.Spec>) {
-        labels.prepare(specs, density)
+    /** Test aid, GL thread: see [AmbientGl.bench]. */
+    fun benchCrowd(): String {
+        val w = ambientHub?.world ?: return "no world"
+        return ambient.bench(w, ambientClock, height)
+    }
+
+    /** Markers of the real people (any thread; the bitmap is painted here, uploaded in the next frame). */
+    fun setPeople(specs: List<PeopleGl.Spec>) {
+        people.prepare(specs, density)
         host.requestRender()
     }
 
@@ -348,9 +397,11 @@ internal class ViewerRenderer(
             draftRibbons.onSurfaceCreated(deriv)
             trailRibbons.onSurfaceCreated(deriv)
             resortRibbons.onSurfaceCreated(deriv)
+            ambientLines.onSurfaceCreated(deriv)
             resortLabels.onSurfaceCreated()
             pins.onSurfaceCreated()
-            labels.onSurfaceCreated()
+            people.onSurfaceCreated()
+            ambient.onSurfaceCreated()
             patchMesh.onContextLost()
             solidMesh.onContextLost()
             forestMesh.onContextLost()
@@ -407,6 +458,7 @@ internal class ViewerRenderer(
         if (!continuous) dt = 1f / 60f
         dt = dt.coerceIn(0.001f, 0.05f)
         lastFrameNs = now
+        frameDt = dt
 
         val exag = exaggeration
         val zRef = z0
@@ -535,9 +587,10 @@ internal class ViewerRenderer(
             GLES20.glDepthMask(false)
             GLES20.glEnable(GLES20.GL_POLYGON_OFFSET_FILL)
             GLES20.glPolygonOffset(-2f, -6f)
+            // (like the recorded runs: a fine line in the colour of the difficulty on white snow)
             resortRibbons.draw(
-                vpRel, ex, ey, ez, zRef, exag, viewW, viewH, pxPerM, density, 0.50f + 0.25f * near,
-                halfM = 2.2f, maxHalfDp = 1.7f, outline = 0f, alpha = 0.62f + 0.26f * near,
+                vpRel, ex, ey, ez, zRef, exag, viewW, viewH, pxPerM, density, 0.50f + 0.20f * near,
+                halfM = 1.2f, maxHalfDp = 1.15f, outline = 0f, alpha = 0.66f + 0.24f * near,
             )
             GLES20.glDisable(GLES20.GL_POLYGON_OFFSET_FILL)
             GLES20.glDepthMask(true)
@@ -547,14 +600,16 @@ internal class ViewerRenderer(
         // ---- lifts: amber cables, pylons and stations as outlined ribbons above the snow
         // (with the whole resort in view the cables thin out to hairlines, like the pistes)
         val liftMin = 1.25f - 0.55f * ((dist / pxPerM - 1.0f) * 0.55f).coerceIn(0f, 1f)
-        lifts.draw(vpRel, ex, ey, ez, zRef, exag, viewW, viewH, pxPerM, density, liftMin)
+        // (true scale: a cable is a hairline that never gets fat; pylons and station frames, the
+        // segments with a width factor above 1, grow to their real thickness when the camera is close)
+        lifts.draw(vpRel, ex, ey, ez, zRef, exag, viewW, viewH, pxPerM, density, liftMin, halfM = 0.05f, maxHalfDp = 1.6f, structM = STRUCT_HALF_M)
         if (edits) {
             if (ribbonCells.count > 0) {
                 // (cables hang up to 13 m above their end points and are a few pixels wide)
                 val n = ribbonCells.spans(vpRel, ex, ey, ez, zRef, exag, 20f, cullSpans)
-                editRibbons.draw(vpRel, ex, ey, ez, zRef, exag, viewW, viewH, pxPerM, density, liftMin, cullSpans, n)
+                editRibbons.draw(vpRel, ex, ey, ez, zRef, exag, viewW, viewH, pxPerM, density, liftMin, cullSpans, n, halfM = 0.05f, maxHalfDp = 1.6f, structM = STRUCT_HALF_M)
             } else {
-                editRibbons.draw(vpRel, ex, ey, ez, zRef, exag, viewW, viewH, pxPerM, density, liftMin)
+                editRibbons.draw(vpRel, ex, ey, ez, zRef, exag, viewW, viewH, pxPerM, density, liftMin, halfM = 0.05f, maxHalfDp = 1.6f, structM = STRUCT_HALF_M)
             }
         }
         draftRibbons.draw(vpRel, ex, ey, ez, zRef, exag, viewW, viewH, pxPerM, density, 1.25f)
@@ -591,8 +646,9 @@ internal class ViewerRenderer(
                 endFlat()
             }
 
-            // ---- single props: one unit mesh per kind, a model matrix per instance. They keep a
-            // readable size on screen: real size up close, growing with the distance beyond that.
+            // ---- single props: one unit mesh per kind, a model matrix per instance, in their real size
+            // (a station building is 12 m wide and 9 m to the ridge, a lone pylon 10 m): from afar they
+            // are as small as they really are, which is what makes the mountain look big.
             val objs = objects
             if (objs.isNotEmpty()) {
                 useFlat(vp, ex, ey, ez, 0f, 1f, 1e12f, 0f)
@@ -609,13 +665,13 @@ internal class ViewerRenderer(
                     val cx = vp[0] * o.x + vp[4] * o.y + vp[8] * oz + vp[12]
                     val cy = vp[1] * o.x + vp[5] * o.y + vp[9] * oz + vp[13]
                     if (cx < -cw - room || cx > cw + room || cy < -cw - room || cy > cw + room) continue
-                    val votes = 1f + 0.18f * min(4, o.votes - 1)
-                    // (the growth stops: with a whole mountain in view they are small marks, not a pile of houses)
-                    val s = votes * when (o.mesh) {
-                        EditModel.MESH_TREE -> (d * 0.020f).coerceIn(13f, 42f)
-                        EditModel.MESH_ROCK -> (d * 0.012f).coerceIn(6f, 24f)
-                        EditModel.MESH_PYLON -> (d * 0.017f).coerceIn(12f, 36f)
-                        else -> (d * 0.019f).coerceIn(15f, 48f)
+                    // smaller than a pixel or two: not worth a draw call
+                    if (d > PROP_FAR_PER_PX * pxPerM) continue
+                    val s = when (o.mesh) {
+                        EditModel.MESH_TREE -> EditModel.TREE_M
+                        EditModel.MESH_ROCK -> EditModel.ROCK_M
+                        EditModel.MESH_PYLON -> EditModel.PYLON_M
+                        else -> EditModel.STATION_M
                     }
                     Matrix.setIdentityM(model, 0)
                     Matrix.translateM(model, 0, o.x, o.y, oz)
@@ -627,6 +683,50 @@ internal class ViewerRenderer(
                 }
                 endFlat()
             }
+        }
+
+        // ---- the crowd: anonymous skiers on every piste, chairs and cabins on every lift
+        val world = ambientHub?.world
+        val crowdMoves = world != null && ambientOn && !ambientFrozen && (world.skierCount > 0 || world.liftCount > 0)
+        if (world != null) {
+            if (crowdMoves) ambientClock = now / 1e9
+            val c0 = System.nanoTime()
+            ambient.draw(
+                world, ambientClock, ambientOn, vp, vpRel, ex, ey, ez, zRef, exag, pxPerM, density, viewW, viewH, height, terrainLight, mpp,
+            )
+            lastCrowdMs = (System.nanoTime() - c0) / 1e6f
+            crowdAvgMs += (lastCrowdMs - crowdAvgMs) * 0.03f
+            if (ambientShowLines) {
+                if (ambientLinesOf !== world) {
+                    ambientLinesOf = world
+                    val rb = RibbonBuilder(1 shl 14)
+                    for (p in world.paths) {
+                        for (k in 1 until p.n) {
+                            val za = height.nearest(p.x[k - 1], p.y[k - 1]) + 1.5f
+                            val zb = height.nearest(p.x[k], p.y[k]) + 1.5f
+                            if (p.lift) {
+                                rb.seg(p.x[k - 1], p.y[k - 1], p.z[k - 1], p.x[k], p.y[k], p.z[k], 1f, 0.1f, 0.9f, 0.9f)
+                            } else {
+                                rb.seg(p.x[k - 1], p.y[k - 1], za, p.x[k], p.y[k], zb, 1f, 0.95f, 0.1f, 0.8f)
+                                for (side in -1..1 step 2) {
+                                    val ha = p.half[k - 1] * side
+                                    val hb = p.half[k] * side
+                                    rb.seg(
+                                        p.x[k - 1] + p.nx[k - 1] * ha, p.y[k - 1] + p.ny[k - 1] * ha, za,
+                                        p.x[k] + p.nx[k] * hb, p.y[k] + p.ny[k] * hb, zb, 0.5f, 0.2f, 0.7f, 0.2f,
+                                    )
+                                }
+                            }
+                        }
+                    }
+                    ambientLines.set(rb.data, rb.size)
+                }
+                ambientLines.draw(vpRel, ex, ey, ez, zRef, exag, viewW, viewH, pxPerM, density, 1.1f, outline = 0f)
+            }
+            val info = ambientInfo
+            info[0] = ambient.drawnFigures.toFloat(); info[1] = ambient.drawnSpecks.toFloat(); info[2] = ambient.drawnCarriers.toFloat()
+            info[3] = ambient.probe[0]; info[4] = ambient.probe[1]; info[5] = ambient.probe[2]
+            info[6] = crowdAvgMs
         }
 
         drawAvatars(ex, ey, ez, zRef, exag)
@@ -672,7 +772,7 @@ internal class ViewerRenderer(
         }
         // ---- run numbers and lift names of the official layer, then the name chips of the characters on top
         if (showResort) resortLabels.draw(vp, zRef, exag, viewW, viewH, pxPerM, density, dist, labelSafeTop, labelSafeBottom)
-        drawLabels()
+        drawPeople(ex, ey, ez, zRef, exag)
         GLES20.glUseProgram(0)
 
         // ---- adaptive quality: drop the glow pass if moving frames are consistently slow
@@ -681,8 +781,16 @@ internal class ViewerRenderer(
             if (slowFrames > 40) glowDisabledForPerf = true
         }
 
-        // ---- frame statistics while the camera moves (logcat, tag SkiInViewer)
-        if (animating && continuous) {
+        // ---- frame statistics while the camera moves (logcat, tag SkiInViewer). Only frames that
+        // FOLLOW a frame of the same movement count: the crowd alone redraws the map at its own slower
+        // pace, and the gap before the first frame of a flight is that pace, not a dropped frame.
+        val moving = animating && continuous && wasAnimating
+        wasAnimating = animating
+        if (moving) {
+            crowdNs += (lastCrowdMs * 1e6f).toLong()
+            crowdFrames++
+        }
+        if (moving) {
             statN++
             statSum += rawDt
             if (rawDt > statMax) statMax = rawDt
@@ -693,15 +801,30 @@ internal class ViewerRenderer(
                 GlUtil.TAG,
                 "frames n=$statN avg=${"%.1f".format(statSum / statN * 1000f)}ms max=${"%.1f".format(statMax * 1000f)}ms " +
                     "over20ms=$statSlow terrainVerts=$terrainVerts tris=$terrainTris tilesDrawn=${terrain.drawnTiles} " +
-                    "points=${if (showPoints) store.total else 0}",
+                    "points=${if (showPoints) store.total else 0} crowd=${ambient.drawnFigures}+${ambient.drawnSpecks} carriers=${ambient.drawnCarriers} " +
+                    "crowdCpu=${"%.2f".format(crowdNs / 1e6f / max(1, crowdFrames))}ms",
             )
+            crowdNs = 0L
+            crowdFrames = 0
             statN = 0; statSum = 0f; statMax = 0f; statSlow = 0
         } else if (!animating) {
             statN = 0; statSum = 0f; statMax = 0f; statSlow = 0
+            crowdNs = 0L
+            crowdFrames = 0
         }
 
         if (animating || scaleChanged) host.onCameraMoved()
-        if (animating || store.hasPendingUploads() || (cordWanted && corduroy < 1f)) host.requestRender()
+        if (animating || store.hasPendingUploads() || (cordWanted && corduroy < 1f) || people.animating) {
+            host.requestRender()
+        } else if (crowdMoves && ambient.drawnFigures + ambient.drawnSpecks + ambient.drawnCarriers > 0) {
+            // Nothing but the crowd moves. Close up it gets every frame; further out the figures need
+            // many frames to cross a pixel, so about thirty frames a second do, and with a whole
+            // mountain in view about fifteen (battery).
+            host.requestRenderIn(if (mpp < CROWD_FULL_RATE_MPP) 0L else if (mpp < CROWD_HALF_RATE_MPP) 28L else 60L)
+        } else if (crowdMoves) {
+            // (nobody in the picture right now: look again in a while, somebody may ski into it)
+            host.requestRenderIn(400L)
+        }
     }
 
     /** The backdrop, at the far plane: only where nothing was drawn yet. Leaves the depth test on. */
@@ -771,9 +894,9 @@ internal class ViewerRenderer(
     }
 
     private fun drawAvatars(ex: Float, ey: Float, ez: Float, zRef: Float, exag: Float) {
-        if (!skierReady) return
         val list = avatars
         val extra = ghost
+        if (headPx.size != list.size * HEAD) headPx = FloatArray(list.size * HEAD)
         if (list.isEmpty() && extra == null) return
         GLES20.glUseProgram(0)
         GLES20.glBindBuffer(GLES20.GL_ARRAY_BUFFER, 0)
@@ -783,133 +906,148 @@ internal class ViewerRenderer(
         GLES20.glDisable(GLES20.GL_BLEND)
         GLES20.glDisable(GLES20.GL_CULL_FACE)
         val pxPerM = viewH / (2f * tan(Math.toRadians(ViewerCamera.FOV_DEG / 2.0)).toFloat())
-        // never smaller than a small figure: 30 dp, or 6 % of the screen height with the whole mountain in view
-        val minPx = max(AVATAR_MIN_DP * density, AVATAR_FAR_FRAC * viewH)
         groundZRef = zRef
         groundExag = exag
-        if (headPx.size != list.size * 5) headPx = FloatArray(list.size * 5)
         var idx = -1
         try {
             for (a in list) {
                 idx++
-                drawAvatar(a, idx, ex, ey, ez, zRef, exag, pxPerM, minPx)
+                drawAvatar(a, idx, ex, ey, ez, zRef, exag, pxPerM)
             }
-            if (extra != null) drawAvatar(extra, -1, ex, ey, ez, zRef, exag, pxPerM, minPx)
+            if (extra != null) drawAvatar(extra, -1, ex, ey, ez, zRef, exag, pxPerM)
         } catch (t: Throwable) {
             Log.e(GlUtil.TAG, "avatar draw failed", t)
             skierReady = false
         }
     }
 
-    /** One character; [idx] = its place in [avatars] (for the name chip and taps), -1 = none. */
-    private fun drawAvatar(a: AvatarInst, idx: Int, ex: Float, ey: Float, ez: Float, zRef: Float, exag: Float, pxPerM: Float, minPx: Float) {
+    /**
+     * One character, in its real size ([AVATAR_M] tall); [idx] = its place in [avatars] (for the
+     * marker and taps), -1 = none.
+     */
+    private fun drawAvatar(a: AvatarInst, idx: Int, ex: Float, ey: Float, ez: Float, zRef: Float, exag: Float, pxPerM: Float) {
         // feet on the drawn surface (the fix's own altitude only where there is no surface)
         val g = height.ground(a.x, a.y, 0)
         val az = ((if (g.isNaN()) a.z else g) - zRef) * exag
         val dx = a.x - ex; val dy = a.y - ey; val dz = az - ez
-        val d = max(1f, sqrt(dx * dx + dy * dy + dz * dz))
-        avatarPos[0] = a.x
-        avatarPos[1] = a.y
-        avatarPos[2] = az
-        // lean with the slope the character stands on
-        var sx = 0f
-        var sy = 0f
-        var gx = 0f
-        var gy = 0f
-        val surf = height.surface
-        if (surf != null && !g.isNaN()) {
-            surf.slope(a.x, a.y, slopeTmp)
-            // the shadows always lie on the real slope ...
-            gx = slopeTmp[0] * exag
-            gy = slopeTmp[1] * exag
-            // ... the figure leans only up close: from afar a leaning figure just looks toppled over
-            val k = ((LEAN_FAR_M - d) / (LEAN_FAR_M - LEAN_NEAR_M)).coerceIn(0f, 1f)
-            sx = gx * k
-            sy = gy * k
+        val d = max(0.5f, sqrt(dx * dx + dy * dy + dz * dz))
+        // real people: never smaller than a small figure on screen, never enlarged more than a few
+        // times (the same compromise as the anonymous skiers, a little bigger)
+        val realPx = AVATAR_M * pxPerM / d
+        val tall = AVATAR_M * AmbientGl.boost(realPx, AVATAR_SEE_DP * density, AVATAR_MAX_BOOST)
+        val hPx = tall * pxPerM / d
+        // (a figure of a pixel or two is carried by its marker alone)
+        if (skierReady && hPx >= AVATAR_MIN_PX) {
+            avatarPos[0] = a.x
+            avatarPos[1] = a.y
+            avatarPos[2] = az
+            var gx = 0f
+            var gy = 0f
+            val surf = height.surface
+            if (surf != null && !g.isNaN()) {
+                surf.slope(a.x, a.y, slopeTmp)
+                gx = slopeTmp[0] * exag
+                gy = slopeTmp[1] * exag
+            }
+            // the figure leans with the slope it stands on, and its shadows lie on the real snow
+            skier.draw(
+                vp, avatarPos, a.headingDeg, tall, a.config, terrainLight, gx, gy, gx, gy,
+                if (g.isNaN()) null else shadowGround,
+            )
         }
-        val hPx = avatarPx(d, minPx)
-        val hM = hPx * d / pxPerM
-        skier.draw(
-            vp, avatarPos, a.headingDeg, hM, a.config, terrainLight, sx, sy, gx, gy,
-            if (g.isNaN()) null else shadowGround,
-        )
         if (idx < 0) return
-        // where it is on screen: feet (x, y), height in pixels, distance - for the name chip and for taps
-        val o = idx * 5
+        // where it is on screen: the spot it stands on, its height in pixels, its distance, and how
+        // much of the way to it is behind a ridge - for the marker and for taps
+        val o = idx * HEAD
         val cw = vp[3] * a.x + vp[7] * a.y + vp[11] * az + vp[15]
-        if (cw > 0.01f) {
-            val cx = vp[0] * a.x + vp[4] * a.y + vp[8] * az + vp[12]
-            val cy = vp[1] * a.x + vp[5] * a.y + vp[9] * az + vp[13]
-            headPx[o] = (cx / cw * 0.5f + 0.5f) * viewW
-            headPx[o + 1] = (0.5f - cy / cw * 0.5f) * viewH
-            headPx[o + 2] = hPx
-            headPx[o + 3] = d
-            headPx[o + 4] = 1f
-        } else {
-            headPx[o + 4] = 0f
-        }
+        val cx = vp[0] * a.x + vp[4] * a.y + vp[8] * az + vp[12]
+        val cy = vp[1] * a.x + vp[5] * a.y + vp[9] * az + vp[13]
+        val w = if (kotlin.math.abs(cw) < 1e-3f) 1e-3f else cw
+        headPx[o] = (cx / w * 0.5f + 0.5f) * viewW
+        headPx[o + 1] = (0.5f - cy / w * 0.5f) * viewH
+        headPx[o + 2] = hPx
+        headPx[o + 3] = d
+        headPx[o + 4] = cw
+        headPx[o + 5] = if (cw > 0.01f) hiddenBehindTerrain(ex, ey, ez, a.x, a.y, az + tall * 0.8f, zRef, exag) else 0f
+        // a position nobody confirmed for a while: the marker fades (demo skiers never age)
+        headPx[o + 6] = if (a.timeMs > 0L && System.currentTimeMillis() - a.timeMs > STALE_MS) 1f else 0f
     }
 
-    /** Places the name chips above the heads and publishes the tap rectangles of the characters. */
-    private fun drawLabels() {
+    /** 1 when the snow hides the point (x, y, z in render space) from the eye, 0 when it is in plain view. */
+    private fun hiddenBehindTerrain(ex: Float, ey: Float, ez: Float, x: Float, y: Float, z: Float, zRef: Float, exag: Float): Float {
+        val surf = height.surface ?: return 0f
+        var hit = 0
+        for (k in 1 until OCCLUSION_STEPS) {
+            // (denser towards the person: the ridge that hides him is usually close to him)
+            val u = k.toFloat() / OCCLUSION_STEPS
+            val t = 1f - u * u
+            val g = surf.sample(ex + (x - ex) * t, ey + (y - ey) * t)
+            if (g.isNaN()) continue
+            if ((g - zRef) * exag > ez + (z - ez) * t + 1.5f) hit++
+        }
+        return if (hit >= 2) 1f else 0f
+    }
+
+    /** Lays out and draws the markers of the real people and publishes where they can be tapped. */
+    private fun drawPeople(ex: Float, ey: Float, ez: Float, zRef: Float, exag: Float) {
         val list = avatars
         val n = list.size
-        if (headPx.size != n * 5) {
+        if (headPx.size != n * HEAD) {
             if (hitRects.isNotEmpty()) {
                 hitRects = FloatArray(0)
                 hitIds = emptyArray()
+                hitKinds = IntArray(0)
             }
             return
         }
-        if (labelRects.size != n * 4) labelRects = FloatArray(n * 4)
+        if (peopleRects.size != n * 4) {
+            peopleRects = FloatArray(n * 4)
+            peopleKinds = IntArray(n)
+        }
         var rects = hitRects
-        if (rects.size != n * 4 || hitIds.size != n) {
+        var kinds = hitKinds
+        if (rects.size != n * 4 || hitIds.size != n || kinds.size != n) {
             rects = FloatArray(n * 4)
+            kinds = IntArray(n)
             hitIds = Array(n) { list[it].deviceId }
         }
-        labels.begin()
-        // (the add calls are in the order of the list: the rectangles come back in that order;
-        // an avatar that is off screen gets a place far outside, which is dropped)
+        people.begin()
+        // somebody who is not on this map at all (the phone left at home, a friend in another resort)
+        // gets no marker and no arrow: there is nothing here to fly to
+        val sf = height.surface
         for (i in 0 until n) {
-            val o = i * 5
-            val on = showLabels && headPx[o + 4] > 0f
-            val key = if (list[i].isSelf) -1f else headPx[o + 3]
-            labels.add(list[i].deviceId, if (on) headPx[o] else -1e6f, if (on) headPx[o + 1] - headPx[o + 2] * 1.04f else -1e6f, key)
+            val o = i * HEAD
+            val a = list[i]
+            val onMap = sf == null || (a.x > sf.x0 - OFF_MAP_M && a.x < sf.x0 + sf.nx * sf.cell + OFF_MAP_M &&
+                a.y > sf.y0 - OFF_MAP_M && a.y < sf.y0 + sf.ny * sf.cell + OFF_MAP_M)
+            people.add(if (onMap) a.deviceId else "", headPx[o], headPx[o + 1], headPx[o + 4], headPx[o + 2], headPx[o + 3], headPx[o + 5], headPx[o + 6] > 0.5f)
         }
-        labels.flush(viewW, viewH, density, labelRects)
+        people.flush(viewW, viewH, density, labelSafeTop, labelSafeBottom, showLabels, frameDt, peopleRects, peopleKinds)
+        val tap = TAP_DP * density
         for (i in 0 until n) {
-            val o = i * 5
+            val o = i * HEAD
             val q = i * 4
-            if (headPx[o + 4] <= 0f) {
-                rects[q] = 0f; rects[q + 1] = 0f; rects[q + 2] = 0f; rects[q + 3] = 0f
-                continue
-            }
-            val half = headPx[o + 2] * 0.32f
-            var l = headPx[o] - half
-            var t = headPx[o + 1] - headPx[o + 2]
-            var r = headPx[o] + half
-            val b = headPx[o + 1] + headPx[o + 2] * 0.08f
-            if (labelRects[q + 2] > labelRects[q]) {
-                l = min(l, labelRects[q]); t = min(t, labelRects[q + 1]); r = max(r, labelRects[q + 2])
+            var l = peopleRects[q]; var t = peopleRects[q + 1]; var r = peopleRects[q + 2]; var b = peopleRects[q + 3]
+            var kind = peopleKinds[i]
+            // the figure itself, once it is big enough to aim at
+            if (headPx[o + 4] > 0.01f && headPx[o + 2] >= FIGURE_TAP_DP * density) {
+                val half = max(tap / 2f, headPx[o + 2] * 0.32f)
+                val fl = headPx[o] - half
+                val ft = headPx[o + 1] - max(tap, headPx[o + 2])
+                val fr = headPx[o] + half
+                val fb = headPx[o + 1] + headPx[o + 2] * 0.08f
+                if (kind == PeopleGl.KIND_NONE) {
+                    l = fl; t = ft; r = fr; b = fb
+                    kind = PeopleGl.KIND_PERSON
+                } else {
+                    l = min(l, fl); t = min(t, ft); r = max(r, fr); b = max(b, fb)
+                }
             }
             rects[q] = l; rects[q + 1] = t; rects[q + 2] = r; rects[q + 3] = b
+            kinds[i] = kind
         }
+        hitKinds = kinds
         hitRects = rects
-    }
-
-    /**
-     * On-screen height (pixels) of a character [d] metres from the eye. It grows and shrinks with the
-     * zoom like a real object, only slower (square root of the distance): [AVATAR_MAX_FRAC] of the screen
-     * height at the closest zoom, about 5 % at 500 m, and it never drops below [minPx] (so with a whole
-     * mountain in view it is a small figure, not a giant on the summit). The two regimes are blended
-     * with a smooth maximum, so nothing pops.
-     */
-    private fun avatarPx(d: Float, minPx: Float): Float {
-        val frac = min(AVATAR_MAX_FRAC, AVATAR_MAX_FRAC * sqrt(ViewerCamera.MIN_DIST.toFloat() / d))
-        val nat = frac * viewH
-        val a = nat * nat
-        val b = minPx * minPx
-        return min(AVATAR_MAX_FRAC * viewH, sqrt(sqrt(a * a + b * b)))
     }
 
     /**
@@ -961,13 +1099,32 @@ internal class ViewerRenderer(
         const val GLOW_MAX_POINTS = 600_000
         const val GRID_HALF = 22
         /** The corduroy is drawn below this many metres of ground per pixel (see the terrain shader). */
-        const val CORD_MAX_MPP = 0.2f
+        const val CORD_MAX_MPP = 0.05f
         const val CORD_FADE_S = 0.35f
-        const val AVATAR_MIN_DP = 30f
-        const val AVATAR_FAR_FRAC = 0.06f
         const val PIN_DP = 40f
-        const val AVATAR_MAX_FRAC = 0.32f
-        const val LEAN_NEAR_M = 150f
-        const val LEAN_FAR_M = 900f
+        /** Height of a person, metres: the one size of every character, at every zoom. */
+        const val AVATAR_M = 1.75f
+        /** A real person's figure is kept at least this tall on screen, by enlarging it at most [AVATAR_MAX_BOOST] times. */
+        const val AVATAR_SEE_DP = 20f
+        const val AVATAR_MAX_BOOST = 8f
+        /** A character smaller than this many pixels is not drawn (its marker stands for it). */
+        const val AVATAR_MIN_PX = 2.5f
+        /** Floats per character in [headPx]. */
+        const val HEAD = 7
+        const val TAP_DP = 48f
+        /** From this height on screen the figure itself can be tapped. */
+        const val FIGURE_TAP_DP = 14f
+        const val OCCLUSION_STEPS = 18
+        /** A person further than this outside the drawn surface is not on this map. */
+        const val OFF_MAP_M = 1500f
+        /** No fix for this long: the marker of the person fades. */
+        const val STALE_MS = 10L * 60_000L
+        /** Half thickness (metres per unit of width factor) of pylons and station frames, see [LiftGl]. */
+        const val STRUCT_HALF_M = 0.22f
+        /** A prop further away than this many metres per (pixel per metre at 1 m) is under two pixels: skipped. */
+        const val PROP_FAR_PER_PX = 5f
+        /** Metres of ground per pixel below which the crowd gets every frame, and below which every other one. */
+        const val CROWD_FULL_RATE_MPP = 0.5f
+        const val CROWD_HALF_RATE_MPP = 2.5f
     }
 }

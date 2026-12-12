@@ -181,9 +181,9 @@
     <string name="viewer_station_mid_short">ביניים</string>
     <string name="viewer_station_top_short">עליונה</string>
     <string name="viewer_edit_shape_done_n">סגור שטח (%1$d פינות)</string>
-    <string name="viewer_edit_hint_sheet">בחרו מה להוסיף · הקשה על המפה סוגרת</string>
-    <string name="viewer_edit_hint_hand">הקישו על עצם כדי לערוך אותו · לחיצה ארוכה מוסיפה כאן</string>
-    <string name="viewer_edit_hint_hand_empty">אין כאן עצם · לחיצה ארוכה מוסיפה כאן</string>
+    <string name="viewer_edit_hint_sheet">בחרו מה להוסיף, ואז מקישים על המפה</string>
+    <string name="viewer_edit_hint_hand">הקישו על ״הוספה למפה״ · או לחיצה ארוכה על המפה במקום הרצוי</string>
+    <string name="viewer_edit_hint_hand_empty">אין כאן עצם · ״הוספה למפה״ או לחיצה ארוכה מוסיפות</string>
     <string name="viewer_edit_hint_handles">גררו את הידיות כדי להזיז או לשנות · הקשה בצד משחררת</string>
     <string name="viewer_edit_hint_handles_bump">גררו: ↕ גובה · ↔ רוחב · המרכז מזיז. השלג משתנה מיד</string>
     <string name="viewer_edit_hint_vote">המלצה של מישהו אחר · סמנו אם היא נכונה</string>
@@ -220,11 +220,11 @@
     <string name="viewer_edit_everyone">הכול</string>
     <string name="viewer_edit_filter_note">הבחירה מסננת גם את המפה. הקשה על שורה קופצת אליה</string>
     <string name="viewer_coach_1_title">בוחרים מה להוסיף</string>
-    <string name="viewer_coach_1">למטה: יער, רכבל, מסעדה ועוד. בוחרים, ואז מקישים או מציירים על ההר. כל פעולה נשמרת מיד, ו״בטל״ תמיד מחזיר.</string>
-    <string name="viewer_coach_2_title">לחיצה ארוכה = הוספה מהירה</string>
-    <string name="viewer_coach_2">החזיקו אצבע על מקום במפה, ובחרו מהעיגול מה יש שם. עם כלי ביד, לחיצה ארוכה פותחת זכוכית מגדלת להצבה מדויקת.</string>
-    <string name="viewer_coach_3_title">נוגעים כדי לשנות</string>
-    <string name="viewer_coach_3">הקשה על עצם שלכם מציגה ידיות: גוררים כדי להזיז, להרחיב או להגביה. על המלצה של אחרים מסמנים נכון / לא נכון. שתי אצבעות תמיד מזיזות את המפה.</string>
+    <string name="viewer_coach_1">מקישים על ״הוספה למפה״ ובוחרים: עץ, בית, רכבל, מסלול…</string>
+    <string name="viewer_coach_2_title">מקישים על המפה</string>
+    <string name="viewer_coach_2">העצם מופיע במקום שהקשתם, והמפה מתקרבת אליו. לחיצה ארוכה על המפה פותחת תפריט מהיר באותה נקודה.</string>
+    <string name="viewer_coach_3_title">גוררים את הידיות</string>
+    <string name="viewer_coach_3">העיגולים הלבנים מזיזים, מסובבים ומשנים גודל. הכול נשמר מיד, ו״בטל״ מחזיר כל פעולה.</string>
     <string name="viewer_coach_step">%1$d / %2$d</string>
     <string name="viewer_coach_skip">דלג</string>
     <string name="viewer_coach_next">הבא</string>
@@ -233,7 +233,8 @@
     <!-- HUD -->
     <string name="viewer_btn_stats">נתונים</string>
     <string name="viewer_display_title">תצוגה</string>
-    <string name="viewer_show_labels">הצג שמות מעל הגולשים</string>
+    <string name="viewer_show_labels">שמות ליד הגולשים</string>
+    <string name="viewer_show_ambient">גולשים על המסלולים</string>
     <string name="viewer_legend_desc">מקרא צבעים. הקשה מקפלת או פותחת</string>
     <string name="viewer_people_title">על ההר</string>
     <plurals name="viewer_people_count">
@@ -245,4 +246,36 @@
     <string name="viewer_scale_m">%1$d מ׳</string>
     <string name="viewer_scale_km">%1$s ק״מ</string>
     <string name="viewer_me_short">אני</string>
+
+    <!-- the picker, buildings, the guide (task H) -->
+    <string name="viewer_fab_add_desc">הוספה למפה: עצים, בתים, רכבלים ומסלולים</string>
+    <string name="viewer_tab_build">בניינים</string>
+    <string name="viewer_build_house">בית</string>
+    <string name="viewer_build_hut">בקתה</string>
+    <string name="viewer_build_hotel">מלון</string>
+    <string name="viewer_build_station">תחנת רכבל</string>
+    <string name="viewer_build_shed">מחסן</string>
+    <string name="viewer_edit_more">עוד…</string>
+    <string name="viewer_edit_more_tools">עוד כלים</string>
+    <string name="viewer_edit_hint_place">%1$s · הקישו על המפה כדי להציב</string>
+    <string name="viewer_edit_hint_place_more">%1$s · כל הקשה על המפה מוסיפה עוד אחד</string>
+    <string name="viewer_edit_hint_building">גררו את העיגולים: הזזה · סיבוב · גודל. למטה: קומות, גג וצבעים</string>
+    <string name="viewer_edit_hint_spot">בחרו מה להציב בנקודה שסימנתם</string>
+    <string name="viewer_edit_another">עוד אחד</string>
+    <string name="viewer_edit_tap_here">הקישו כאן</string>
+    <string name="viewer_edit_rotated">סיבוב %1$d°</string>
+    <string name="viewer_edit_size_m">%1$s × %2$s מ׳</string>
+    <string name="viewer_build_floors_1">קומה 1</string>
+    <string name="viewer_build_floors_n">%1$d קומות</string>
+    <string name="viewer_build_floor_less">פחות קומה</string>
+    <string name="viewer_build_floor_more">עוד קומה</string>
+    <string name="viewer_build_roof">גג</string>
+    <string name="viewer_build_walls">קירות</string>
+    <string name="viewer_build_tiles">רעפים</string>
+    <string name="viewer_roof_gable">דו-שיפועי</string>
+    <string name="viewer_roof_hip">ארבעה שיפועים</string>
+    <string name="viewer_roof_flat">שטוח</string>
+    <string name="viewer_roof_shed">חד-שיפועי</string>
+    <string name="viewer_edit_help">איך עורכים את המפה?</string>
+    <string name="viewer_guide_title">איך עורכים את המפה</string>
 </resources>

@@ -69,6 +69,11 @@ internal class TerrainMesh(
      */
     val officialBias: Float = Float.NaN,
     val officialSignature: Long = 0L,
+    /**
+     * The line of every detected lift as it is drawn: x, y and the altitude of its cables, a sample
+     * every 20 m from the base to the top (what the moving chairs hang on, see [AmbientWorld]).
+     */
+    val liftLines: List<FloatArray> = emptyList(),
 )
 
 /**
@@ -510,13 +515,14 @@ internal object TerrainBuilder {
 
         // ---- lifts
         val lb = RibbonBuilder(4096)
-        for (l in s.lifts) liftGeometry(lb, l, surface)
+        val liftLines = ArrayList<FloatArray>(s.lifts.size)
+        for (l in s.lifts) liftGeometry(lb, l, surface)?.let { liftLines.add(it) }
 
         val ms = SystemClock.elapsedRealtime() - t0
         return TerrainMesh(
             s.epoch, s.version, surface, tiles, tex, tw * fine, th * fine, ox, oy, tc / fine,
             lb.data, lb.size, s.lifts.size, texHash(tex), overlay.signature, s.n, vertTotal, triTotal, ms,
-            officialBias, officialSignature,
+            officialBias, officialSignature, liftLines,
         )
     }
 
@@ -1007,7 +1013,7 @@ internal object TerrainBuilder {
     private const val STEEL_G = 0.31f
     private const val STEEL_B = 0.39f
     /** Half the distance between the uphill and the downhill cable. */
-    private const val CABLE_HALF_GAP = 2.4f
+    const val CABLE_HALF_GAP = 2.4f
     private const val PYLON_EVERY = 5
     private const val LIFT_STRAIGHT_M = 35f
 
@@ -1015,14 +1021,14 @@ internal object TerrainBuilder {
      * A lift as ribbons: two cables hung from pylon to pylon (about every 100 m, [CABLE_M] above the
      * snow, with a little sag in every span), the pylons with their cross-arms and two end stations.
      */
-    private fun liftGeometry(b: RibbonBuilder, raw: FloatArray, surface: TerrainSurface) {
+    private fun liftGeometry(b: RibbonBuilder, raw: FloatArray, surface: TerrainSurface): FloatArray? {
         val p = straighten(raw)
         val n = p.size / 3
-        if (n < 2) return
+        if (n < 2) return null
         // resample the polyline every ~20 m
         var len = 0f
         for (i in 1 until n) len += hypot(p[i * 3] - p[i * 3 - 3], p[i * 3 + 1] - p[i * 3 - 2])
-        if (len < 1f) return
+        if (len < 1f) return null
         val m = max(2, min(1500, (len / 20f).toInt() + 1))
         val xs = FloatArray(m)
         val ys = FloatArray(m)
@@ -1102,6 +1108,11 @@ internal object TerrainBuilder {
         }
         station(b, xs[0], ys[0], gs[0], cz[0], sx[0], sy[0])
         station(b, xs[m - 1], ys[m - 1], gs[m - 1], cz[m - 1], sx[m - 1], sy[m - 1])
+        val line = FloatArray(m * 3)
+        for (k in 0 until m) {
+            line[k * 3] = xs[k]; line[k * 3 + 1] = ys[k]; line[k * 3 + 2] = cz[k]
+        }
+        return line
     }
 
     /**

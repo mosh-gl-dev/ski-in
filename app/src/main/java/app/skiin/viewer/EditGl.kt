@@ -75,6 +75,15 @@ internal object EditCatalog {
         Choice("top", "🏠", R.string.viewer_station_top),
     )
 
+    /** Buildings: the sub type is the [BuildingType]. */
+    val BUILDINGS: List<Choice> = listOf(
+        Choice(BuildingType.HOUSE, "", R.string.viewer_build_house),
+        Choice(BuildingType.HUT, "", R.string.viewer_build_hut),
+        Choice(BuildingType.HOTEL, "", R.string.viewer_build_hotel),
+        Choice(BuildingType.STATION, "", R.string.viewer_build_station),
+        Choice(BuildingType.SHED, "", R.string.viewer_build_shed),
+    )
+
     val DIFFICULTIES: List<Choice> = listOf(
         Choice("green", "🟢", R.string.viewer_piste_green),
         Choice("blue", "🔵", R.string.viewer_piste_blue),
@@ -100,6 +109,7 @@ internal object EditCatalog {
         EditKind.LIFT -> LIFTS
         EditKind.STATION -> STATIONS
         EditKind.PISTE -> DIFFICULTIES
+        EditKind.BUILDING -> BUILDINGS
         EditKind.POI -> PLACES.subList(0, PLACES.size - 2)
         else -> null
     }
@@ -139,6 +149,7 @@ internal object EditCatalog {
         EditKind.LIFT -> LIFTS.firstOrNull { it.sub == sub }?.label ?: R.string.viewer_lift_chair
         EditKind.STATION -> STATIONS.firstOrNull { it.sub == sub }?.label ?: R.string.viewer_station_bottom
         EditKind.AREA -> AREAS.firstOrNull { it.sub == sub }?.label ?: R.string.viewer_area_forest
+        EditKind.BUILDING -> BUILDINGS.firstOrNull { it.sub == sub }?.label ?: R.string.viewer_build_house
         else -> R.string.viewer_poi_other
     }
 }

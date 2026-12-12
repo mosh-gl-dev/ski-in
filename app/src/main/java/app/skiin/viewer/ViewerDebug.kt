@@ -25,9 +25,20 @@ internal object ViewerDebug {
         val editInfo: () -> String = { "" },
         /** Hides the first-run coach of the editor for good (scripted taps must not land on it). */
         val editCoachOff: () -> Unit = {},
+        /**
+         * Harness mode of the editor (see EditController.harness): true = no camera flight after a
+         * placement, no guide, a long press on the normal map does nothing.
+         */
+        val editHarness: (Boolean) -> Unit = {},
         /** Lift lines detected in the GPS data: x, y, z triples per line. */
         val liftTraces: () -> List<FloatArray> = { emptyList() },
         val avatars: () -> List<AvatarInst>,
+        /**
+         * The crowd of ambient skiers: "freeze" stops it (and its continuous rendering, so that the
+         * gesture harness measures frames that only the fingers caused), "run" starts it again;
+         * anything else just reports. Returns a line of numbers.
+         */
+        val ambient: (String) -> String = { "" },
     )
 
     @Volatile

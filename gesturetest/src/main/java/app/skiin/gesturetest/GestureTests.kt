@@ -645,6 +645,9 @@ class GestureTests(
             if (st != null && st.ready && st.viewW > 0) break
         }
         if (st == null || !st.ready) throw IllegalStateException("viewer did not load a terrain (generate the demo mountain first)")
+        // the crowd of ambient skiers redraws the map continuously: frozen here, so that every frame
+        // that is counted and compared below was caused by a finger
+        log("ambient crowd frozen: " + call("ambient", "freeze").getString("info"))
         waitRest(6000)
         st = state()
         viewX = st.viewX; viewY = st.viewY; viewW = st.viewW; viewH = st.viewH
@@ -694,6 +697,7 @@ class GestureTests(
             avatarTaps()
         } finally {
             // leave the viewer the way a user would
+            call("ambient", "run")
             call("rect", "viewer_gl")
             shell("input keyevent 4")
         }

@@ -167,6 +167,17 @@ internal class EditOverlayView @JvmOverloads constructor(
 
     private val pops = ArrayList<Pop>()
 
+    // ---- "tap here": a finger tapping the middle of the free map while a placing tool waits for its first tap
+    private var tapHintT0 = 0L
+    var tapHint = false
+        set(value) {
+            if (field == value) return
+            field = value
+            tapHintT0 = SystemClock.uptimeMillis()
+            invalidate()
+        }
+    var tapHintText: String? = null
+
     // ------------------------------------------------------------------ API
 
     fun setHandles(list: List<Handle>, animate: Boolean) {
@@ -193,7 +204,7 @@ internal class EditOverlayView @JvmOverloads constructor(
         if (m.sx.isNaN()) return
         val gap = 40f * d
         for (h in handles) {
-            if (h.type != H_RADIUS || h.sx.isNaN()) continue
+            if ((h.type != H_RADIUS && h.type != H_ROTATE) || h.sx.isNaN()) continue
             val dx = h.sx - m.sx
             val dy = h.sy - m.sy
             val len = hypot(dx, dy)
@@ -381,10 +392,55 @@ internal class EditOverlayView @JvmOverloads constructor(
             animating = drawPops(c, pr, now) || animating
             animating = drawHandles(c, pr, now) || animating
         }
+        if (tapHint && !targetOn && menu.isEmpty()) animating = drawTapHint(c, now) || animating
         if (targetOn) drawTarget(c)
         if (menu.isNotEmpty()) animating = drawMenu(c, now) || animating
         onProjected?.invoke()
         if (animating) postInvalidateOnAnimation()
+    }
+
+    /** A finger tapping in the middle of the free part of the map, with "tap here" under it. Fades out by itself. */
+    private fun drawTapHint(c: Canvas, now: Long): Boolean {
+        val age = now - tapHintT0
+        if (age > TAP_HINT_MS) {
+            tapHint = false
+            return false
+        }
+        val a = min(1f, age / 300f) * min(1f, (TAP_HINT_MS - age) / 500f)
+        val u = (age % 1400L) / 1400f
+        val x = width / 2f
+        val y = safeTop + (height - safeBottom - safeTop) * 0.52f
+        // the finger comes down, touches (a ring spreads), lifts
+        val down = if (u < 0.35f) u / 0.35f else if (u < 0.55f) 1f else max(0f, 1f - (u - 0.55f) / 0.3f)
+        if (u in 0.35f..0.95f) {
+            val k = (u - 0.35f) / 0.6f
+            line.pathEffect = null
+            line.strokeWidth = (3.2f - 2.2f * k) * d
+            line.color = (primary and 0x00FFFFFF) or ((255 * a * (1f - k)).toInt() shl 24)
+            c.drawCircle(x, y, (8f + 30f * k) * d, line)
+        }
+        fill.color = (primary and 0x00FFFFFF) or ((230 * a).toInt() shl 24)
+        c.drawCircle(x, y, 4.5f * d, fill)
+        val s = 46f * d
+        val lift = (1f - down) * 16f * d
+        val cx = x + s * (0.5f - 11.1f / 24f) + lift * 0.4f
+        val cy = y + s * (0.5f - 3.8f / 24f) + lift
+        val ia = (255 * a).toInt()
+        EditIcons.draw(c, "finger", cx, cy, s, ((0xD0 * a).toInt() shl 24) or 0x0B1424, 3.4f)
+        EditIcons.draw(c, "finger", cx, cy, s, (ia shl 24) or 0xFFFFFF, 1.5f)
+        val label = tapHintText
+        if (label != null) {
+            val w = text.measureText(label) + 22f * d
+            val ty = y + 74f * d
+            rect.set(x - w / 2f, ty - 13f * d, x + w / 2f, ty + 13f * d)
+            fill.color = ((0xE0 * a).toInt() shl 24) or 0x0C1424
+            c.drawRoundRect(rect, 13f * d, 13f * d, fill)
+            val fm = text.fontMetrics
+            text.color = (textColor and 0x00FFFFFF) or (ia shl 24)
+            c.drawText(label, x, ty - (fm.ascent + fm.descent) / 2f, text)
+            text.color = textColor
+        }
+        return true
     }
 
     private fun drawTraces(c: Canvas, pr: Projector) {
@@ -529,6 +585,7 @@ internal class EditOverlayView @JvmOverloads constructor(
                 H_MOVE -> EditIcons.draw(c, "move", h.sx, h.sy, r * 1.25f, ink, 1.2f)
                 H_HEIGHT -> updown(c, h.sx, h.sy, r * 0.55f, ink, true)
                 H_RADIUS -> updown(c, h.sx, h.sy, r * 0.55f, ink, false)
+                H_ROTATE -> EditIcons.draw(c, "rotate", h.sx, h.sy, r * 1.3f, ink, 1.25f)
                 else -> {
                     fill.color = ink
                     c.drawCircle(h.sx, h.sy, 2.6f * d, fill)
@@ -696,6 +753,9 @@ internal class EditOverlayView @JvmOverloads constructor(
         const val H_HEIGHT = 2
         const val H_VERTEX = 3
         const val H_MID = 4
+        /** Turns a building around its middle. */
+        const val H_ROTATE = 5
+        private const val TAP_HINT_MS = 9000L
 
         private const val MENU_R = 92f
         private const val POP_MS = 420f

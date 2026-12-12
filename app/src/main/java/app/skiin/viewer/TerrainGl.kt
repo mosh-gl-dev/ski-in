@@ -19,8 +19,9 @@ import kotlin.math.sqrt
  * What keeps a close-up sharp (see the fragment shader):
  *  - pistes are not a picture but smooth scalar fields; near an edge the shader reconstructs them
  *    with a bicubic B-spline (four bilinear taps) and thresholds them per SCREEN pixel, so the edge of
- *    a run is a smooth curve about one pixel wide at any zoom, with a thin darker rim like on a piste
- *    map; away from the edges one plain tap is enough;
+ *    a run is a smooth curve about one pixel wide at any zoom; the run itself is only a pale wash on
+ *    the snow, held by a fine line in the full difficulty colour (see [MapPalette]); away from the
+ *    edges one plain tap is enough;
  *  - the snow is lit per pixel from the interpolated surface normal plus a fine normal detail from the
  *    mip-mapped noise texture (grain, a few sparkles), and hollows are shaded;
  *  - positions are sent relative to the eye, so nothing shimmers far from the origin.
@@ -331,8 +332,8 @@ internal class TerrainGl {
         GLES20.glUniform4f(uBumpA, preview[0], preview[1], preview[2], preview[3])
         GLES20.glUniform4f(uBumpB, preview[4], preview[5], preview[6], preview[7])
         GLES20.glUniform1f(uTexelPx, pxPerM * m.texCell)
-        // far-view piste lines: half width in pixels = x + y / (metres per pixel)^2.5
-        GLES20.glUniform3f(uLine, LINE_HALF_DP * density, LINE_WIDEN * density, pxPerM)
+        // the hairline down the middle of a run: half width in pixels
+        GLES20.glUniform3f(uLine, LINE_HALF_DP * density, 0f, pxPerM)
         GLES20.glUniform1f(uCord, corduroy)
         // the detail texture repeats every NOISE_TILE_M metres: measuring from a snapped point near the
         // eye keeps its coordinates small (and exact) anywhere in the world
@@ -434,15 +435,14 @@ internal class TerrainGl {
         const val PHASE_RIM = 2
         private const val STRIDE = TerrainBuilder.VERT_FLOATS * 4
         const val NOISE = 512
-        /** Half width (dp) of a piste line with the whole resort in view, and how fast it widens when zooming in. */
-        const val LINE_HALF_DP = 0.70f
-        const val LINE_WIDEN = 3.6f
+        /** Half width (dp) of the hairline down the middle of a run. */
+        const val LINE_HALF_DP = MapPalette.LINE_HALF_DP
         /** Metres covered by one repeat of the detail texture. */
         const val NOISE_TILE_M = 10f
         /** Amplitude per octave, from the coarsest (4 lattice cells per tile) to the finest. */
         val NOISE_AMP = floatArrayOf(0.35f, 0.6f, 0.9f, 1.0f, 1.0f, 0.8f, 0.6f)
 
-        const val VS = """
+        val VS = """
 uniform mat4 uVP;
 uniform vec3 uEye;
 uniform float uZ0;
@@ -489,13 +489,12 @@ void main() {
     // run across the view would thin out to nothing. Computed per vertex (it is smooth), so the
     // fragment shader pays nothing for it:
     //   x = metres per pixel, y = 1 / effective metres per pixel,
-    //   z = half width of a piste line in metres (unlimited up close, a hairline of constant width
-    //       on screen from afar), w = 0 near .. 1 far
+    //   z = half width in metres of the hairline down the middle of a run (constant on screen),
+    //   w = strength of that hairline: 0 in a close-up .. 1 from the middle distance on
     float mpp = d / uLineV.z;
     float facing = clamp(abs(dot(normalize(vN), rel)) / d, 0.25, 1.0);
     float mppE = mpp * (0.5 + 0.5 / facing);
-    float m1 = max(mpp, 0.05);
-    vZoom = vec4(mpp, 1.0 / mppE, (uLineV.x + uLineV.y / (m1 * m1 * sqrt(m1))) * mppE, clamp((mpp - 1.0) * 0.55, 0.0, 1.0));
+    vZoom = vec4(mpp, 1.0 / mppE, uLineV.x * mppE, clamp((mpp - ${MapPalette.LINE_FADE_FROM}) * ${MapPalette.LINE_FADE_RATE}, 0.0, 1.0));
 }
 """
 
@@ -619,16 +618,19 @@ void main() {
 #endif
     // ---- pistes
     vec4 t = fields(vUvC.xy, uTexelPx / max(dist, 0.001));
-    // Everything about the runs follows the zoom (vZoom, see the vertex shader) continuously:
-    //   close  - the true width on the ground, a crisp edge with a fine dark rim, groomed corduroy;
-    //   middle - the classic piste map;
-    //   far    - a slim, even line around the centre of each run (the A field), in calmer ink, so the
-    //            mountain stays a white relief with a drawing on it instead of bands of paint.
+    // The runs are groomed SNOW, not paint: a very pale wash of the difficulty colour, so that the
+    // mountain reads as a white relief first. What says "blue / red / black" is a fine line in the full
+    // colour, and which line follows the zoom (vZoom, see the vertex shader) continuously:
+    //   close  - a crisp line along both edges of the run, corduroy in the snow between them;
+    //   middle - the edge lines fade out while a hairline down the middle of the run fades in;
+    //   far    - only that hairline (the A field), a constant few pixels wide: a drawing on the relief.
     float mpp = vZoom.x;
-    float farK = vZoom.w;
     float er;
     float run = cover(t.r, 0.5, er) * uPiste;
-    run *= clamp((vZoom.z - t.a * ${TerrainBuilder.CENTRE_RANGE_M}) * vZoom.y + 0.5, 0.0, 1.0);
+    // (the A field is flat-bottomed around the centre line - it was smoothed - so the true distance
+    // from the line is about sqrt(a * (a + 20 m)); thresholding a itself would give a band, not a hairline)
+    float cd = t.a * ${TerrainBuilder.CENTRE_RANGE_M};
+    float line = run * clamp((vZoom.z - sqrt(cd * (cd + 20.0))) * vZoom.y + 0.5, 0.0, 1.0) * vZoom.w;
     float es;
     float slow = cover(t.b, 0.5, es) * (1.0 - run) * uPiste;
 #ifdef DERIV
@@ -643,45 +645,37 @@ void main() {
         float red = clamp((t.g - ${TerrainBuilder.GRADE_CODE_RED}) * gw + 0.5, 0.0, 1.0);
         float black = clamp((t.g - ${TerrainBuilder.GRADE_CODE_BLACK}) * gw + 0.5, 0.0, 1.0);
         vec3 col = mix(mix(${MapPalette.glsl(MapPalette.BLUE)}, ${MapPalette.glsl(MapPalette.RED)}, red), ${MapPalette.glsl(MapPalette.BLACK)}, black);
-        // from afar: a little less saturated and a touch lighter, like ink on paper
-        if (farK > 0.0) {
-            float lum = dot(col, vec3(0.30, 0.59, 0.11));
-            col = mix(col, col * 0.873 + (0.097 * lum + 0.03), farK);
-        }
-        // thin darker rim just inside the edge: full strength up close, a hairline at medium distance (it
-        // is what makes the edge read as drawn, not sprayed), gone with the whole resort in view
+        // the lines along the edges: a couple of pixels just inside the edge, strongest up close and
+        // gone before the run gets so slim on screen that two of them would fill it with colour
         // (the distance in pixels is only meaningful close to the edge itself)
-        float closeUp = max(clamp(uPxPerM / max(dist, 0.001) * 0.3, 0.0, 1.0), 0.45 * (1.0 - farK));
-        float rim = clamp(1.5 - 0.5 * er, 0.0, 1.0) * closeUp * clamp(2.2 - 14.0 * abs(t.r - 0.5), 0.0, 1.0);
-        float rimS = clamp(1.5 - 0.5 * es, 0.0, 1.0) * closeUp * clamp(2.2 - 14.0 * abs(t.b - 0.5), 0.0, 1.0);
-        // the coloured runs get a calmer version of the snow relief, or they look blotchy; from afar they
-        // are flat ink (a line that darkens on every shaded slope reads as dirt)
-        float tone = (0.55 + 0.55 * mix(lam0, lam, 0.5)) * mix(1.0, shade, 0.6);
-        tone = mix(tone, 1.0, 0.75 * farK);
-        // groomed corduroy, only where a stripe is several pixels wide: fine ridges along the fall line.
-        // Four fixed stripe directions (wave vectors that are whole multiples of the detail tile, so
-        // nothing jumps when the tile origin moves) are blended by the direction of the slope (vUvC.zw,
-        // see the vertex shader); at most two of the four are in play. Triangle waves, no trigonometry:
-        // this runs for every pixel of a close-up.
-        float cord = clamp((0.11 - mpp) * 20.0, 0.0, 1.0) * run * uCord;
+        float edgeK = clamp(${MapPalette.EDGE_FADE_FROM} + 1.0 - mpp, 0.0, 1.0);
+        float rim = clamp(1.5 - 0.5 * er, 0.0, 1.0) * edgeK * clamp(2.2 - 14.0 * abs(t.r - 0.5), 0.0, 1.0);
+        float rimS = clamp(1.5 - 0.5 * es, 0.0, 1.0) * edgeK * clamp(2.2 - 14.0 * abs(t.b - 0.5), 0.0, 1.0);
+        // the ink follows the light of the slope a little, so that a line does not glow in the shade
+        float tone = 0.66 + 0.40 * mix(lam0, lam, 0.5);
+        // groomed corduroy, only where a stripe is several pixels wide: fine ridges along the fall line,
+        // in the snow itself. Four fixed stripe directions (wave vectors that are whole multiples of the
+        // detail tile, so nothing jumps when the tile origin moves) are blended by the direction of the
+        // slope (vUvC.zw, see the vertex shader); at most two of the four are in play. Triangle waves,
+        // no trigonometry: this runs for every pixel of a close-up.
+        vec3 groomed = lit;
+        float cord = clamp((0.045 - mpp) * 60.0, 0.0, 1.0) * run * uCord;
         if (cord > 0.0) {
-            vec2 kA = vUvC.z > 0.0 ? vec2(0.0, 2.0) : vec2(2.0, 0.0);
-            vec2 kB = vUvC.w > 0.0 ? vec2(1.4, -1.4) : vec2(1.4, 1.4);
+            // (true scale: a ridge every 12 cm, a handful per ski length - it shows from about 100 m in)
+            vec2 kA = vUvC.z > 0.0 ? vec2(0.0, 8.0) : vec2(8.0, 0.0);
+            vec2 kB = vUvC.w > 0.0 ? vec2(5.6, -5.6) : vec2(5.6, 5.6);
             float wA = abs(fract(dot(vWA.xy, kA)) - 0.5);
             float wB = abs(fract(dot(vWA.xy, kB)) - 0.5);
             float aA = abs(vUvC.z);
             float aB = abs(vUvC.w);
-            tone *= 1.0 + 0.144 * cord * (aA * wA + aB * wB - 0.25 * (aA + aB));
+            groomed *= 1.0 + 0.085 * cord * (aA * wA + aB * wB - 0.25 * (aA + aB));
         }
-        c = mix(lit, ${MapPalette.glsl(MapPalette.SLOW)} * tone * (1.0 - 0.22 * rimS), slow * (0.46 + 0.25 * rimS) * (1.0 - 0.45 * farK));
-        // an even coat right up to the edge: the edge is the one-pixel step of the coverage, not a fade
-        // of the paint
-        float coat = mix(0.90, 0.92, farK);
-        // ... except in a close-up: there a run is groomed snow with a wash of its colour (the grain and
-        // the light of the snow show through), held by the full-strength line along its edge
-        float wash = clamp((0.42 - mpp) * 3.2, 0.0, 1.0);
-        coat = mix(coat, mix(0.60, 0.96, rim), wash);
-        c = mix(c, col * tone * (1.0 - 0.30 * rim) + vec3(glint * 0.4), run * coat);
+        // slow areas: the same idea in a cool grey
+        c = mix(lit, ${MapPalette.glsl(MapPalette.SLOW)} * tone, slow * (${MapPalette.SLOW_WASH} + 0.50 * rimS));
+        // the wash and the edge line of the run ...
+        c = mix(c, mix(groomed, col * tone, max(${MapPalette.PISTE_WASH}, ${MapPalette.EDGE_INK} * rim)), run);
+        // ... and the hairline down its middle, in flat ink
+        c = mix(c, col * mix(tone, 1.0, 0.7) + 0.03, ${MapPalette.LINE_INK} * line);
     }
     // ---- haze, and the rim of the surface dissolves into whatever is behind it (plain alpha, no
     // discard: a shader that may discard loses the early depth test on every pixel of the surface)
@@ -750,12 +744,14 @@ internal class LiftGl {
      * Expects depth test + depth writes on, blending off. [density] = pixels per dp.
      * [halfM] / [maxHalfDp] = half width on the ground and its cap on screen; [outline] = strength of
      * the dark rim (0 = a plain stroke); [alpha] below 1 is for a caller that has blending on.
+     * [structM] > 0: segments with a width factor above 1 (pylons, station frames) are solid things
+     * that many metres thick per unit of their factor - they grow to it when the camera comes close.
      */
     fun draw(
         vpRel: FloatArray, ex: Float, ey: Float, ez: Float, zRef: Float, exag: Float,
         viewW: Int, viewH: Int, pxPerM: Float, density: Float, minHalfDp: Float = 1.25f,
         spans: IntArray? = null, spanCount: Int = 0,
-        halfM: Float = 0.45f, maxHalfDp: Float = 3.0f, outline: Float = 1f, alpha: Float = 1f,
+        halfM: Float = 0.45f, maxHalfDp: Float = 3.0f, outline: Float = 1f, alpha: Float = 1f, structM: Float = 0f,
     ) {
         val b = buf ?: return
         if (vertexCount == 0 || prog == 0 || aPos < 0 || aOther < 0 || aSide < 0) return
@@ -776,7 +772,7 @@ internal class LiftGl {
         // half width: a 0.9 m thick "cable" (drawn much thicker than a real one so that it reads),
         // between 1.25 dp and 3 dp on screen
         GLES20.glUniform3f(uWidth, halfM * pxPerM, minHalfDp * density, maxHalfDp * density)
-        GLES20.glUniform2f(uStyle, outline, alpha)
+        GLES20.glUniform3f(uStyle, outline, alpha, structM * pxPerM)
         GLES20.glBindBuffer(GLES20.GL_ARRAY_BUFFER, vbo)
         if (dirty) {
             b.position(0)
@@ -818,12 +814,13 @@ uniform float uZ0;
 uniform float uExag;
 uniform vec2 uView;
 uniform vec3 uWidth;
+uniform mediump vec3 uStyle;
 attribute vec3 aPos;
 attribute vec3 aOther;
 attribute vec3 aSide;
 attribute vec3 aColor;
 varying vec3 vColor;
-varying float vAcross;
+varying vec2 vAcross;
 void main() {
     vec4 ca = uVP * vec4(vec3(aPos.xy, (aPos.z - uZ0) * uExag) - uEye, 1.0);
     vec4 cb = uVP * vec4(vec3(aOther.xy, (aOther.z - uZ0) * uExag) - uEye, 1.0);
@@ -836,20 +833,23 @@ void main() {
     float l = length(d);
     d = l > 1e-9 ? d / l : vec2(1.0, 0.0);
     float hw = clamp(uWidth.x / max(ca.w, 0.01), uWidth.y, uWidth.z) * aSide.z;
+    // solid parts (width factor above 1) are never thinner than they really are
+    hw = max(hw, step(1.05, aSide.z) * aSide.z * uStyle.z / max(ca.w, 0.01));
     gl_Position = ca;
     gl_Position.xy += vec2(-d.y, d.x) * (aSide.x * hw * 2.0 * ca.w) / uView;
     vColor = aColor;
-    vAcross = aSide.y;
+    // (a hairline - width factor under 0.4 - has no room for a dark rim: it is a plain stroke of its colour)
+    vAcross = vec2(aSide.y, step(0.4, aSide.z));
 }
 """
 
         const val FS = """
 precision mediump float;
-uniform vec2 uStyle;
+uniform vec3 uStyle;
 varying vec3 vColor;
-varying float vAcross;
+varying vec2 vAcross;
 void main() {
-    float e = abs(vAcross);
+    float e = abs(vAcross.x);
 #ifdef DERIV
     float w = fwidth(e);
 #else
@@ -857,7 +857,7 @@ void main() {
 #endif
     float k = smoothstep(0.60 - w, 0.60 + w, e);
     vec3 core = vColor * (1.10 - 0.35 * e * e);
-    gl_FragColor = vec4(mix(vColor, mix(core, vColor * 0.22, k), uStyle.x), uStyle.y);
+    gl_FragColor = vec4(mix(vColor, mix(core, vColor * 0.22, k), uStyle.x * vAcross.y), uStyle.y);
 }
 """
     }

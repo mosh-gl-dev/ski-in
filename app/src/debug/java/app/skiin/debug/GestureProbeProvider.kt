@@ -31,6 +31,8 @@ import kotlin.math.max
  *  - rect (arg = view id name, optionally "#childIndex"): position of a view on screen
  *  - edit: state of the map editor (EditController.debugInfo); coachOff: hides its first-run coach
  *  - lifts: ends of the lift lines detected in the GPS data; project (x, y): screen pixel of a terrain point
+ *  - ambient (arg = "freeze" / "run" / anything else): stops / restarts the crowd of ambient skiers and
+ *    reports how many there are and how many the last frame drew
  */
 class GestureProbeProvider : ContentProvider() {
 
@@ -41,7 +43,10 @@ class GestureProbeProvider : ContentProvider() {
         try {
             if (method == "open") {
                 val ctx = context ?: return out
-                ctx.startActivity(Intent(ctx, Viewer3DActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                // (arg = the id of a resort of the bundled index: the viewer opens on its official map)
+                val i = Intent(ctx, Viewer3DActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                if (!arg.isNullOrEmpty()) i.putExtra("app.skiin.viewer.RESORT_ID", arg)
+                ctx.startActivity(i)
                 out.putBoolean("ok", true)
                 return out
             }
@@ -68,6 +73,11 @@ class GestureProbeProvider : ContentProvider() {
                     onMain { a.editCoachOff() }
                     out.putBoolean("ok", true)
                 }
+                // "on": the editor neither flies the camera nor reacts to a long press on the normal map
+                "harness" -> {
+                    onMain { a.editHarness(arg != "off") }
+                    out.putBoolean("ok", true)
+                }
                 "lifts" -> {
                     // every detected lift line: base x, y and top x, y (frame metres)
                     val list = a.liftTraces()
@@ -92,6 +102,10 @@ class GestureProbeProvider : ContentProvider() {
                     out.putFloat("px", p[0])
                     out.putFloat("py", p[1])
                     out.putBoolean("ok", ok)
+                }
+                "ambient" -> {
+                    out.putString("info", a.ambient(arg ?: ""))
+                    out.putBoolean("ok", true)
                 }
                 "rect" -> rect(a, arg ?: "", out)
                 else -> out.putString("error", "unknown method $method")

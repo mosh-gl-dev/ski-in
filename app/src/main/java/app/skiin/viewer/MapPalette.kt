@@ -8,7 +8,8 @@ import java.util.Locale
  *
  * The piste colours are the classic difficulty colours toned for a white ground (a printed piste map,
  * not a traffic light): a calm alpine blue, a warm signal red that does not vibrate on snow, and a soft
- * blue-black instead of pure black.
+ * blue-black instead of pure black. They are used at full strength only for fine LINES and for the
+ * colour key; the surface of a run is a pale wash of them (see the constants below).
  */
 internal object MapPalette {
     val GREEN = floatArrayOf(0.180f, 0.640f, 0.404f)
@@ -19,6 +20,25 @@ internal object MapPalette {
     val LIFT = floatArrayOf(0.980f, 0.690f, 0.180f)
     /** Slow / standing areas: a cool neutral that stays in the background. */
     val SLOW = floatArrayOf(0.585f, 0.625f, 0.700f)
+
+    // ---- how the pistes sit on the snow (terrain shader, hand-drawn pistes, official layer): the
+    // mountain is a WHITE relief first. A run is a very pale wash of its colour; what tells the
+    // difficulty is a fine line in the full colour - along both edges up close, down the middle from afar.
+
+    /** Share of the difficulty colour in the snow of a run (0.10 .. 0.20 reads as "almost white"). */
+    const val PISTE_WASH = 0.075f
+    /** The same for the grey slow / standing areas. */
+    const val SLOW_WASH = 0.10f
+    /** Strength of the fine line along the edges of a run in a close-up ... */
+    const val EDGE_INK = 0.78f
+    /** ... which starts to fade at this many metres of ground per pixel and is gone one metre per pixel later. */
+    const val EDGE_FADE_FROM = 1.2f
+    /** Strength and half width (dp) of the hairline down the middle of a run ... */
+    const val LINE_INK = 0.80f
+    const val LINE_HALF_DP = 0.75f
+    /** ... which starts to show at this many metres per pixel and is full 0.8 metres per pixel later. */
+    const val LINE_FADE_FROM = 1.5f
+    const val LINE_FADE_RATE = 1.25f
 
     /** Backdrop of the 3D scene, top / middle (also the haze the far terrain dissolves into) / bottom. */
     val SKY_TOP = floatArrayOf(0.020f, 0.039f, 0.094f)

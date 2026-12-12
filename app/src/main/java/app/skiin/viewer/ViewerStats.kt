@@ -64,6 +64,8 @@ internal class ViewerStats(
         fun requestRender()
         /** A run is shown: the dock and the sheets make room for its card. */
         fun onRunMode(on: Boolean)
+        /** The card of a skier came or went (the markers at the edge of the map keep clear of it). */
+        fun onCardChanged() {}
         fun openStats(deviceId: String?)
         fun editMode(): Boolean
     }
@@ -305,7 +307,9 @@ internal class ViewerStats(
         val name = entry?.name ?: deviceId.take(8)
         act.findViewById<TextView>(R.id.viewer_skier_name).text =
             if (deviceId == host.ownId) act.getString(R.string.viewer_legend_me, name) else name
-        val color = ViewerShaders.DEVICE_COLORS[(entry?.colorIndex ?: 0).coerceIn(0, ViewerShaders.DEVICE_COLORS.size - 1)]
+        // (the colour of the person everywhere: the jacket of his character, as on his marker on the map)
+        val color = host.avatars().firstOrNull { it.deviceId == deviceId }?.config?.jacket
+            ?: ViewerShaders.DEVICE_COLORS[(entry?.colorIndex ?: 0).coerceIn(0, ViewerShaders.DEVICE_COLORS.size - 1)]
         act.findViewById<View>(R.id.viewer_skier_dot).background = GradientDrawable().apply {
             shape = GradientDrawable.OVAL
             setColor(color)
@@ -316,6 +320,7 @@ internal class ViewerStats(
         }
         act.findViewById<View>(R.id.viewer_skier_last_run).visibility = View.GONE
         Ux.showSheet(card, true)
+        host.onCardChanged()
         fillCard(deviceId)
     }
 
@@ -323,6 +328,7 @@ internal class ViewerStats(
         if (cardId == null) return
         cardId = null
         Ux.showSheet(card, false)
+        host.onCardChanged()
     }
 
     private fun value(id: Int, s: String) {
@@ -619,7 +625,8 @@ internal class ViewerStats(
         val p = position(tr, progress)
         camera.flyTo(
             p[0].toDouble(), p[1].toDouble(), ((p[2] - host.z0()) * host.exaggeration()).toDouble(),
-            camera.goalDistance().coerceIn(160.0, 300.0), travelHeading(tr, progress, 25_000L, 60f), 42.0,
+            // (true scale: close enough for a 1.75 m skier to be a figure, not a dot)
+            camera.goalDistance().coerceIn(55.0, 75.0), travelHeading(tr, progress, 25_000L, 60f), 55.0,
         )
         Choreographer.getInstance().removeFrameCallback(frame)
         Choreographer.getInstance().postFrameCallback(frame)
@@ -701,11 +708,15 @@ internal class ViewerStats(
         val old = r.ghost
         val heading = if (skis.isNaN()) old?.headingDeg ?: 0f else ((skis + 360.0) % 360.0).toFloat()
         r.ghost = AvatarInst(GHOST_ID, p[0], p[1], p[2], heading, ghostConfig, false)
+        setText(runNow, act.getString(R.string.stats_val_kmh, StatsFmt.kmh(p[3])) + "  ·  " + StatsFmt.metres(act, p[4]))
         if (moveCamera) {
             if (!far.isNaN()) camHead = far
-            camera.follow(p[0].toDouble(), p[1].toDouble(), ((p[2] - host.z0()) * host.exaggeration()).toDouble(), if (playing) camHead else Double.NaN)
+            // The replay runs several times faster than life and the camera eases after its target. Now
+            // that the skier is his real size and the camera is close, that lag would leave him out of
+            // the picture: aim at where he will be when the camera gets there.
+            val q = if (playing) position(tr, min(1f, progress + CHASE_LEAD_S / playSeconds)) else p
+            camera.follow(q[0].toDouble(), q[1].toDouble(), ((q[2] - host.z0()) * host.exaggeration()).toDouble(), if (playing) camHead else Double.NaN)
         }
-        setText(runNow, act.getString(R.string.stats_val_kmh, StatsFmt.kmh(p[3])) + "  ·  " + StatsFmt.metres(act, p[4]))
         seekFromCode = true
         try {
             runSeek.value = progress.coerceIn(0f, 1f)
@@ -718,6 +729,8 @@ internal class ViewerStats(
     companion object {
         private const val LIVE_MAX_AGE_MS = 45_000L
         private const val GHOST_ID = "~replay"
+        /** How far ahead of the replayed skier the chase camera aims, seconds (its own easing time). */
+        private const val CHASE_LEAD_S = 0.32f
         /** The ribbon floats this far above the snow, metres (it must not dip into the mesh between two fixes). */
         private const val TRAIL_LIFT_M = 2.5f
         private const val TRAIL_WIDTH = 2.1f

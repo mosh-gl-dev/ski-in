@@ -145,7 +145,7 @@
                         android:layout_marginTop="2dp"
                         android:layout_marginEnd="14dp"
                         android:lineSpacingMultiplier="1.15"
-                        android:maxWidth="230dp"
+                        android:maxWidth="204dp"
                         android:textSize="12sp" />
                 </LinearLayout>
             </LinearLayout>
@@ -233,7 +233,7 @@
                     android:ellipsize="end"
                     android:fontFamily="sans-serif-medium"
                     android:gravity="center_vertical"
-                    android:maxWidth="230dp"
+                    android:maxWidth="204dp"
                     android:maxLines="1"
                     android:paddingStart="12dp"
                     android:paddingEnd="14dp"
@@ -262,6 +262,20 @@
                     android:layout_height="48dp"
                     android:contentDescription="@string/viewer_compass_desc"
                     android:stateListAnimator="@animator/press_scale" />
+
+                <!-- map edit mode: "how does this work?" - replays the three-step guide at any time -->
+                <ImageButton
+                    android:id="@+id/viewer_btn_help"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/viewer_round_bg"
+                    android:contentDescription="@string/viewer_edit_help"
+                    android:scaleType="center"
+                    android:src="@drawable/ic_help"
+                    android:stateListAnimator="@animator/press_scale"
+                    android:visibility="gone"
+                    app:tint="@color/skiin_primary" />
 
                 <!-- colour key of the pistes (rows are added in code); a tap folds it to its dots -->
                 <LinearLayout
@@ -340,6 +354,44 @@
                 android:gravity="bottom"
                 android:orientation="horizontal">
 
+                <!--
+                    THE way into the map editor, always in view on the normal map: "add to the map".
+                    It opens the edit mode on its big picker (trees, houses, lifts ...).
+                -->
+                <LinearLayout
+                    android:id="@+id/viewer_btn_edit"
+                    android:layout_width="wrap_content"
+                    android:layout_height="54dp"
+                    android:layout_marginStart="2dp"
+                    android:background="@drawable/viewer_fab_bg"
+                    android:clickable="true"
+                    android:contentDescription="@string/viewer_fab_add_desc"
+                    android:elevation="6dp"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="20dp"
+                    android:stateListAnimator="@animator/press_scale">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_add"
+                        app:tint="@color/skiin_on_primary" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:maxLines="1"
+                        android:text="@string/viewer_edit_add_button"
+                        android:textColor="@color/skiin_on_primary"
+                        android:textSize="16sp" />
+                </LinearLayout>
+
                 <!-- attribution of the official layer (shown while the layer is) -->
                 <TextView
                     android:id="@+id/viewer_txt_credit"
@@ -412,7 +464,41 @@
                         android:paddingEnd="14dp"
                         android:textColor="@color/skiin_primary"
                         android:textSize="15sp" />
+
+                    <!-- "one more" after a single object was placed -->
+                    <TextView
+                        android:id="@+id/viewer_btn_snack2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:layout_marginStart="2dp"
+                        android:layout_marginEnd="4dp"
+                        android:background="@drawable/viewer_chip_bg"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="center"
+                        android:minWidth="64dp"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="14dp"
+                        android:textColor="@color/skiin_text"
+                        android:textSize="15sp"
+                        android:visibility="gone" />
                 </LinearLayout>
+
+                <!-- a selected building of mine: floors, roof, colours (filled in code) -->
+                <LinearLayout
+                    android:id="@+id/viewer_edit_build"
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/viewer_sheet_bg"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="6dp"
+                    android:paddingTop="6dp"
+                    android:paddingEnd="6dp"
+                    android:paddingBottom="6dp"
+                    android:visibility="gone" />
 
                 <!-- one row: the modes of the tool (icons), then its size slider or "close shape" -->
                 <LinearLayout
@@ -496,7 +582,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="8dp"
-                    android:background="@drawable/viewer_sheet_bg"
+                    android:background="@drawable/viewer_picker_bg"
                     android:orientation="vertical"
                     android:paddingStart="10dp"
                     android:paddingTop="6dp"
@@ -627,6 +713,16 @@
                     android:value="1.5"
                     android:valueFrom="1"
                     android:valueTo="4" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/viewer_switch_ambient"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:checked="true"
+                    android:text="@string/viewer_show_ambient"
+                    android:textColor="@color/skiin_text"
+                    android:textSize="15sp" />
 
                 <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/viewer_switch_labels"
@@ -988,7 +1084,7 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- the dock: five actions, the one that matters most (edit the map) accented -->
+            <!-- the dock: four quiet actions (editing has its own floating button right above) -->
             <LinearLayout
                 android:id="@+id/viewer_panel_buttons"
                 android:layout_width="match_parent"
@@ -1013,18 +1109,6 @@
                     style="@style/SkiIn.Button.Dock"
                     android:text="@string/viewer_btn_me"
                     app:icon="@drawable/ic_me" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/viewer_btn_edit"
-                    style="@style/SkiIn.Button.Dock"
-                    android:layout_marginStart="4dp"
-                    android:layout_marginEnd="4dp"
-                    android:layout_weight="1.25"
-                    android:text="@string/viewer_btn_edit"
-                    android:textColor="@color/skiin_on_primary"
-                    app:backgroundTint="@color/skiin_primary"
-                    app:icon="@drawable/ic_edit"
-                    app:iconTint="@color/skiin_on_primary" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/viewer_btn_more"

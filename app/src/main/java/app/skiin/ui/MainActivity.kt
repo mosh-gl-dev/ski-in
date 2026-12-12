@@ -179,6 +179,16 @@ class MainActivity : AppCompatActivity() {
             Ux.tick(it)
             open(Viewer3DActivity::class.java)
         }
+        // "edit the map": the 3D map opens straight on its "what do you add?" picker
+        b.btnEditMap.setOnClickListener {
+            Ux.tick(it)
+            try {
+                startActivity(Intent(this, Viewer3DActivity::class.java).putExtra(app.skiin.viewer.ViewerExtras.OPEN_EDIT, true))
+            } catch (t: Throwable) {
+                Log.w(TAG, "cannot open the map editor", t)
+                Ui.toast(this, getString(R.string.ui_cannot_open))
+            }
+        }
         b.btnAvatar.setOnClickListener {
             Ux.tick(it)
             open(AvatarEditorActivity::class.java)

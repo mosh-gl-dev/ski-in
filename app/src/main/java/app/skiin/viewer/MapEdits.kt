@@ -23,7 +23,9 @@ import kotlin.math.sqrt
  *    valley is the hollow in the surface itself with a thin line along its bottom;
  *  - streams and hand-drawn pistes: ribbons draped over the ground;
  *  - lifts: cables on pylons from station to station, drawn as constant-width ribbons;
- *  - single objects (tree, rock, station, pylon): one unit mesh per kind, placed per instance;
+ *  - buildings (house, hut, hotel, lift station, shed - and the station at each end of a drawn lift):
+ *    parametric models baked by [BuildingMesh];
+ *  - single objects (tree, rock, pylon): baked with the forests, or one unit mesh placed per instance;
  *  - places (restaurant, toilets, hazards ...): icon pins of constant screen size.
  *
  * Pure CPU work without GL calls; runs on the viewer's edit thread.
@@ -37,6 +39,17 @@ internal object EditModel {
     const val MESH_STATION_TOP = 4
     const val MESH_PYLON = 5
     const val MESH_COUNT = 6
+
+    // ---- TRUE SCALE: the real size of everything that stands on the map, metres. A person is 1.75 m
+    // (ViewerRenderer.AVATAR_M); these are sized against that and never grow with the distance.
+    /** Height of a single tree (the trees of a forest are 9 to 16 m, see [scatter]). */
+    const val TREE_M = 12f
+    /** Width of a single boulder (about half as high). */
+    const val ROCK_M = 3.5f
+    /** Height of a lone lift pylon. */
+    const val PYLON_M = 10f
+    /** Width of a station building / hut (9 m to the ridge of its roof). */
+    const val STATION_M = 12f
 
     /** Floats per pin: x, y, true z, icon index, scale, alpha. */
     const val PIN_FLOATS = 6
@@ -66,6 +79,8 @@ internal object EditModel {
         val objects: List<Obj>,
         val pins: FloatArray,
         val pinCount: Int,
+        /** The hand-drawn pistes and lifts as lines for the ambient skiers and the moving carriers. */
+        val amb: AmbSource = AmbSource.EMPTY,
         /** Ground cells of [patches], [solids] and [ribbons]: the renderer draws only those in view. */
         val patchCells: CullRanges = CullRanges.NONE,
         val solidCells: CullRanges = CullRanges.NONE,
@@ -145,6 +160,8 @@ internal object EditModel {
         val rocks = ArrayList<Prop>()
         val moguls = ArrayList<Prop>()
         val treeKeys = HashSet<Long>()
+        val ambPistes = ArrayList<AmbLine>()
+        val ambLifts = ArrayList<AmbLine>()
         val ex = max(1f, exag)
 
         // ---- areas
@@ -197,15 +214,16 @@ internal object EditModel {
             try {
                 val line = smooth(p.pts, p.pts.size / 2)
                 val c = pisteColor(p.sub)
-                // a band with a clean edge, like the recorded runs (not a soft stain): strips of about
-                // three metres across follow the ground closely enough not to cut into the slope
+                // like the recorded runs: groomed snow with a pale wash of the colour and a fine line in
+                // the full colour along each side (see MapPalette). Strips of about three metres across
+                // follow the ground closely enough not to cut into the slope.
                 val half = max(4f, p.halfWidth)
                 val across = (ceil(half * 2f / 3f).toInt() + 2).coerceIn(4, 18)
                 if (patches.size < MAX_PATCH_FLOATS) {
-                    drapeRibbon(patches, ground, line, line.size / 2, half, c[0], c[1], c[2], 0.88f, across, 0.35f, 0.1f, 0.5f)
-                    // a darker hairline along each side
-                    drapeEdge(ribbons, ground, line, line.size / 2, half, c[0] * 0.55f, c[1] * 0.55f, c[2] * 0.55f)
+                    drapeRibbon(patches, ground, line, line.size / 2, half, c[0], c[1], c[2], MapPalette.PISTE_WASH + 0.05f, across, 0.35f, 0.1f, 0.5f)
+                    drapeEdge(ribbons, ground, line, line.size / 2, half, c[0], c[1], c[2])
                 }
+                ambPiste(ambPistes, ground, line, half, p.sub)
             } catch (t: Throwable) {
                 EditConsensus.badRecord(p.ids.firstOrNull() ?: "", t)
             }
@@ -214,7 +232,7 @@ internal object EditModel {
         // ---- lifts
         for (l in merged.lifts) {
             try {
-                liftGeometry(ribbons, patches, objects, ground, l)
+                liftGeometry(ribbons, patches, solids, ex, ground, l, ambLifts)
             } catch (t: Throwable) {
                 EditConsensus.badRecord(l.ids.firstOrNull() ?: "", t)
             }
@@ -224,20 +242,26 @@ internal object EditModel {
         for (p in merged.points) {
             val z = ground.z(p.x, p.y)
             if (z.isNaN() || p.x.isNaN() || p.y.isNaN()) continue
-            val votes = 1f + 0.18f * min(4, p.support - 1)
+            // (a tree that several people marked is a slightly bigger tree, not a giant)
+            val votes = 1f + 0.06f * min(4, p.support - 1)
             when (p.kind) {
                 // single trees and rocks are baked with the forests and boulders (one draw call for all
                 // of them, however many there are); first in line, so they are never thinned out
-                EditKind.TREE -> trees.add(Prop(p.x, p.y, z, 15f * votes, -1f, 1f))
-                EditKind.ROCK -> rocks.add(Prop(p.x, p.y, z, 7f * votes, -1f, 1f))
+                EditKind.TREE -> trees.add(Prop(p.x, p.y, z, TREE_M * votes, -1f, 1f))
+                EditKind.ROCK -> rocks.add(Prop(p.x, p.y, z, ROCK_M * votes, -1f, 1f))
                 EditKind.PYLON -> objects.add(Obj(p.x, p.y, z, MESH_PYLON, p.support, 0f))
-                EditKind.STATION -> {
-                    val mesh = when (p.sub) {
-                        "top" -> MESH_STATION_TOP
-                        "mid" -> MESH_STATION_MID
-                        else -> MESH_STATION_BOTTOM
+                // buildings are baked like the boulders: any number of them is one draw call
+                EditKind.BUILDING -> try {
+                    if (solids.size < MAX_PATCH_FLOATS) {
+                        val spec = BuildingSpec.of(p.spec, EditMeta(sub = p.sub, name = p.name))
+                        BuildingMesh.bake(solids, spec, p.x, p.y, { gx, gy -> ground.z(gx, gy) }, ex)
                     }
-                    objects.add(Obj(p.x, p.y, z, mesh, p.support, 0f))
+                } catch (t: Throwable) {
+                    EditConsensus.badRecord(p.ids.firstOrNull() ?: "", t)
+                }
+                // (an old "station" record: the same little station building as at the ends of a lift)
+                EditKind.STATION -> if (solids.size < MAX_PATCH_FLOATS) {
+                    BuildingMesh.bake(solids, BuildingSpec.liftStation(p.sub, 180f), p.x, p.y, { gx, gy -> ground.z(gx, gy) }, ex)
                 }
                 else -> {
                     pins.add(p.x); pins.add(p.y); pins.add(z)
@@ -264,7 +288,12 @@ internal object EditModel {
                 val z = ground.z(p.x, p.y)
                 if (z.isNaN()) continue
                 val c = if (other) OWN_BOTH else OWN_MINE
-                ring(ribbons, ground, p.x, p.y, if (p.kind == EditKind.STATION) 9f else 5.5f, 0.7f, c[0], c[1], c[2], 12)
+                if (p.kind == EditKind.BUILDING) {
+                    val spec = BuildingSpec.of(p.spec, EditMeta(sub = p.sub))
+                    outline(ribbons, ground, Shape(spec.footprint(p.x, p.y, 1.2f), 0f), 0.5f, c[0], c[1], c[2])
+                } else {
+                    ring(ribbons, ground, p.x, p.y, if (p.kind == EditKind.STATION) 9f else 5.5f, 0.7f, c[0], c[1], c[2], 12)
+                }
             }
             for (a in merged.areas) {
                 if (owner[a.id] != true || a.sub == AreaSub.CLOSED || a.id == selectedId || ribbons.size > limit) continue
@@ -317,7 +346,9 @@ internal object EditModel {
         val (fData, fCells) = CullRanges.sort(forest, fo, 7, max(1, treeVerts), CULL_CELL_M)
         return Scene(
             pData, pData.size, sData, sData.size, fData, fData.size, max(1, treeVerts),
-            rData, rData.size, objects, pinArr, pinArr.size / PIN_FLOATS, pCells, sCells, rCells, fCells,
+            rData, rData.size, objects, pinArr, pinArr.size / PIN_FLOATS,
+            if (ambPistes.isEmpty() && ambLifts.isEmpty()) AmbSource.EMPTY else AmbSource(ambPistes, ambLifts),
+            pCells, sCells, rCells, fCells,
         )
     }
 
@@ -895,6 +926,7 @@ internal object EditModel {
                     for (i in 0 until s.n) ring(rb, ground, s.pts[i * 2], s.pts[i * 2 + 1], 9f, 1.1f, r, g, b, 14)
                 }
             }
+            e.kind == EditKind.BUILDING -> outline(rb, ground, Shape(BuildingSpec.fromRow(e).footprint(x, y, 1.6f), 0f), 1.1f, r, g, b)
             else -> ring(rb, ground, x, y, 10f, 1.2f, r, g, b, 18)
         }
     }
@@ -910,14 +942,42 @@ internal object EditModel {
      * about every 90 m), and between them one or two cables with a little sag - or, for a magic carpet,
      * a belt on the snow.
      */
-    private fun liftGeometry(rb: RibbonBuilder, patches: MeshBuilder, objects: ArrayList<Obj>, ground: Ground, l: MLine) {
+    /** A hand-drawn piste as a line for the ambient skiers: from its upper end, with its half width. */
+    private fun ambPiste(out: ArrayList<AmbLine>, ground: Ground, line: FloatArray, half: Float, sub: String) {
+        val n = line.size / 2
+        if (n < 2 || out.size >= 200) return
+        val xyz = FloatArray(n * 3)
+        for (i in 0 until n) {
+            xyz[i * 3] = line[i * 2]; xyz[i * 3 + 1] = line[i * 2 + 1]
+            xyz[i * 3 + 2] = ground.z(line[i * 2], line[i * 2 + 1])
+        }
+        if (xyz[2] < xyz[(n - 1) * 3 + 2]) AmbientTrace.reverse(xyz, n)
+        val grade = when (sub) {
+            "red" -> AmbientWorld.GRADE_RED
+            "black" -> AmbientWorld.GRADE_BLACK
+            else -> AmbientWorld.GRADE_BLUE
+        }
+        out.add(AmbLine(xyz, n, null, half, grade))
+    }
+
+    private fun liftGeometry(
+        rb: RibbonBuilder, patches: MeshBuilder, solids: MeshBuilder, exag: Float, ground: Ground, l: MLine, amb: ArrayList<AmbLine>,
+    ) {
         val p = l.pts
         val n = p.size / 2
         if (n < 2) return
         val c = liftColor(l.sub)
-        val heading = Math.toDegrees(atan2((p[n * 2 - 2] - p[0]).toDouble(), (p[n * 2 - 1] - p[1]).toDouble())).toFloat()
-        objects.add(Obj(p[0], p[1], ground.z(p[0], p[1]), MESH_STATION_BOTTOM, l.support, heading))
-        objects.add(Obj(p[n * 2 - 2], p[n * 2 - 1], ground.z(p[n * 2 - 2], p[n * 2 - 1]), MESH_STATION_TOP, l.support, heading))
+        // a station building at each end, its open hall towards the line
+        val up = Math.toDegrees(atan2((p[2] - p[0]).toDouble(), (p[3] - p[1]).toDouble())).toFloat()
+        val down = Math.toDegrees(atan2((p[n * 2 - 4] - p[n * 2 - 2]).toDouble(), (p[n * 2 - 3] - p[n * 2 - 1]).toDouble())).toFloat()
+        if (solids.size < MAX_PATCH_FLOATS) {
+            val g = { gx: Float, gy: Float -> ground.z(gx, gy) }
+            // (the hall ends where the cable begins: the building stands behind the end point)
+            val sb = BuildingSpec.liftStation("bottom", up)
+            BuildingMesh.bake(solids, sb, p[0] - sb.frontX() * sb.lengthM * 0.5f, p[1] - sb.frontY() * sb.lengthM * 0.5f, g, exag)
+            val st = BuildingSpec.liftStation("top", down)
+            BuildingMesh.bake(solids, st, p[n * 2 - 2] - st.frontX() * st.lengthM * 0.5f, p[n * 2 - 1] - st.frontY() * st.lengthM * 0.5f, g, exag)
+        }
         if (l.sub == "carpet") {
             drapeRibbon(patches, ground, p, n, 2.2f, 0.20f, 0.21f, 0.24f, 0.95f, 2, 0.25f, 0.2f)
             for (i in 0 until n - 1) {
@@ -928,6 +988,12 @@ internal object EditModel {
                     groundLine(rb, ground, p[i * 2] + dy / len * o, p[i * 2 + 1] - dx / len * o, p[i * 2 + 2] + dy / len * o, p[i * 2 + 3] - dx / len * o, 0.55f, c[0], c[1], c[2])
                 }
             }
+            val xyz = FloatArray(n * 3)
+            for (i in 0 until n) {
+                xyz[i * 3] = p[i * 2]; xyz[i * 3 + 1] = p[i * 2 + 1]; xyz[i * 3 + 2] = ground.z(p[i * 2], p[i * 2 + 1])
+            }
+            if (xyz[2] > xyz[(n - 1) * 3 + 2]) AmbientTrace.reverse(xyz, n)
+            amb.add(AmbLine(xyz, n, null, 0f, AmbientWorld.LIFT_CARPET))
             return
         }
         val cableM = when (l.sub) {
@@ -950,7 +1016,9 @@ internal object EditModel {
         }
         sup.add(p[n * 2 - 2]); sup.add(p[n * 2 - 1])
         val m = sup.size / 2
-        var hang = 0f
+        // the middle between the two cables, sample by sample: what the moving chairs / cabins / bars
+        // of the crowd hang on (see AmbientWorld)
+        val cable = ArrayList<Float>()
         for (k in 0 until m - 1) {
             val ax = sup[k * 2]; val ay = sup[k * 2 + 1]
             val bx = sup[k * 2 + 2]; val by = sup[k * 2 + 3]
@@ -981,23 +1049,23 @@ internal object EditModel {
                     rb.seg(px, py, pz, x + sx * o, y + sy * o, z, 1f, c[0], c[1], c[2])
                     px = x + sx * o; py = y + sy * o; pz = z
                     if (side == 0) {
-                        // what hangs on the cable: cabins of a gondola, the bars of a drag lift
-                        hang += len / steps
-                        if (l.sub == "gondola" && hang >= 70f) {
-                            hang = 0f
-                            rb.seg(px, py, pz - 0.8f, px, py, pz - 4.2f, 2.4f, 0.96f, 0.96f, 0.98f)
-                        } else if (l.sub == "tbar" && hang >= 45f) {
-                            hang = 0f
-                            rb.seg(px, py, pz, px, py, pz - 4.5f, 0.45f, STEEL_R, STEEL_G, STEEL_B)
-                        } else if (l.sub == "chair" && hang >= 42f) {
-                            // a chair: the hanger and a little seat in the colour of the lift
-                            hang = 0f
-                            rb.seg(px, py, pz, px, py, pz - 2.6f, 0.45f, STEEL_R, STEEL_G, STEEL_B)
-                            rb.seg(px, py, pz - 2.6f, px, py, pz - 3.9f, 1.9f, c[0] * 0.92f, c[1] * 0.92f, c[2] * 0.92f)
-                        }
+                        if (s == 1 && k == 0) { cable.add(ax); cable.add(ay); cable.add(za + cableM) }
+                        cable.add(x); cable.add(y); cable.add(z)
                     }
                 }
             }
+        }
+        if (cable.size >= 6 && amb.size < 200) {
+            val xyz = FloatArray(cable.size) { cable[it] }
+            val cn = xyz.size / 3
+            // (carriers go up from the lower end, whichever end was tapped first)
+            if (xyz[2] > xyz[(cn - 1) * 3 + 2]) AmbientTrace.reverse(xyz, cn)
+            val type = when (l.sub) {
+                "gondola" -> AmbientWorld.LIFT_GONDOLA
+                "tbar" -> AmbientWorld.LIFT_TBAR
+                else -> AmbientWorld.LIFT_CHAIR
+            }
+            amb.add(AmbLine(xyz, cn, null, 0f, type, gap))
         }
     }
 }

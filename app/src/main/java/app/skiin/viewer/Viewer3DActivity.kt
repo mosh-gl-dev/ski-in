@@ -110,7 +110,10 @@ class Viewer3DActivity : AppCompatActivity() {
     private lateinit var txtExag: TextView
     private lateinit var txtSize: TextView
     private lateinit var btnColor: MaterialButton
-    private lateinit var btnEdit: MaterialButton
+    private lateinit var btnEdit: View
+
+    /** Opened from "edit the map" on the main screen: the picker opens as soon as there is a map. */
+    private var pendingEdit = false
     private var editOverlay: EditOverlayView? = null
 
     /** Lift lines detected in the GPS data (x, y, z triples) and the latest surface, for the editor's magnets. */
@@ -119,6 +122,14 @@ class Viewer3DActivity : AppCompatActivity() {
     private var pisteMesh: TerrainMesh? = null
     private var edit: EditController? = null
     private var stats: ViewerStats? = null
+
+    /** The crowd on the pistes: the lines of every layer of the map come together here. */
+    private var ambientHub: AmbientHub? = null
+    private var resumed = false
+    // (terrain thread only: what the last trace of the recorded pistes was made from)
+    private var ambTraceKey = 0L
+    private var ambTraceSrc: AmbSource? = null
+    private var debugFriends = false
 
     /** Opened by the statistics screen to show one run: "back" returns there. */
     private var launchedForRun = false
@@ -255,7 +266,9 @@ class Viewer3DActivity : AppCompatActivity() {
         r.showPoints = showPoints
         r.showEdits = prefs.getBoolean(KEY_SHOW_EDITS, true)
         r.showLabels = prefs.getBoolean(KEY_SHOW_LABELS, true)
+        r.ambientOn = prefs.getBoolean(KEY_SHOW_AMBIENT, true)
         r.density = resources.displayMetrics.density
+        ambientHub = AmbientHub { glView?.requestRender() }.also { r.ambientHub = it }
         try {
             gl.setEGLContextClientVersion(2)
             gl.setEGLConfigChooser(MsaaConfigChooser())
@@ -292,8 +305,13 @@ class Viewer3DActivity : AppCompatActivity() {
                 editCount = { edit?.count ?: 0 },
                 editInfo = { edit?.debugInfo() ?: "" },
                 editCoachOff = { edit?.debugCoachOff() },
+                editHarness = { on ->
+                    edit?.harness = on
+                    if (on) edit?.debugCoachOff()
+                },
                 liftTraces = { liftTraces },
                 avatars = { avatars },
+                ambient = { cmd -> debugAmbient(cmd) },
             )
             ViewerDebug.current = debugAccess
         }
@@ -334,6 +352,7 @@ class Viewer3DActivity : AppCompatActivity() {
             },
         )
         stats = ViewerStats(this, camera, heightField, statsHost)
+        pendingEdit = savedInstanceState == null && intent?.getBooleanExtra(ViewerExtras.OPEN_EDIT, false) == true
         setupControls()
         buildPisteLegend()
         if (savedInstanceState == null && intent?.hasExtra(StatsActivity.EXTRA_RUN_DEVICE) == true) {
@@ -382,10 +401,14 @@ class Viewer3DActivity : AppCompatActivity() {
             glView?.onResume()
         } catch (_: Throwable) {
         }
+        resumed = true
         glView?.requestRender()
     }
 
     override fun onPause() {
+        // (the crowd stops with the screen: nothing is drawn while the viewer is not in front)
+        resumed = false
+        main.removeCallbacks(crowdFrame)
         try {
             glView?.onPause()
         } catch (_: Throwable) {
@@ -407,6 +430,7 @@ class Viewer3DActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         destroyed = true
+        ambientHub?.shutdown()
         stats?.destroy()
         main.removeCallbacksAndMessages(null)
         loader?.generation?.incrementAndGet() // cancels a running load
@@ -484,7 +508,20 @@ class Viewer3DActivity : AppCompatActivity() {
             // the handles and marks of the map editor are drawn in screen space: they follow the camera
             if (edit?.editMode == true) editOverlay?.postInvalidateOnAnimation()
         }
+
+        override fun requestRenderIn(delayMs: Long) {
+            if (!resumed) return
+            if (delayMs <= 0L) {
+                glView?.requestRender()
+            } else {
+                main.removeCallbacks(crowdFrame)
+                main.postDelayed(crowdFrame, delayMs)
+            }
+        }
     }
+
+    /** The next frame of the crowd when nothing else moves (see ViewerRenderer: paced by the zoom). */
+    private val crowdFrame = Runnable { if (resumed && !destroyed) glView?.requestRender() }
 
     private val touchHost = object : ViewerTouch.Host {
         override fun requestRender() {
@@ -548,8 +585,33 @@ class Viewer3DActivity : AppCompatActivity() {
             updateTerrainPreview()
         }
 
+        override fun reveal(x: Float, y: Float, sizeM: Float) {
+            val r = renderer ?: return
+            val mpp = r.metresPerPx
+            val d = resources.displayMetrics.density
+            if (sizeM <= 0f || !(mpp > 0f)) return
+            // big enough to be seen and to be grabbed by its handles: nothing moves
+            if (sizeM / mpp >= REVEAL_MIN_DP * d) return
+            var g = heightField.ground(x, y, 0)
+            if (g.isNaN()) g = heightField.nearest(x, y)
+            val tgt = DoubleArray(3)
+            camera.goalTarget(tgt)
+            val z = if (g.isNaN()) tgt[2] else ((g - r.z0) * exaggeration).toDouble()
+            // the distance at which it is REVEAL_DP tall (the picture scales with the distance), seen
+            // from the side enough to look like a thing and not like a roof
+            val now = camera.goalDistance()
+            val dist = (now * (sizeM / (REVEAL_DP * d)) / mpp).coerceIn(30.0, now)
+            val tilt = if (camera.goalTilt() < 50.0) 58.0 else Double.NaN
+            camera.flyTo(x.toDouble(), y.toDouble(), z, dist, Double.NaN, tilt)
+            glView?.requestRender()
+        }
+
+        override fun canQuickAdd(): Boolean = !loading && info?.empty == false && stats?.runMode != true
+
         override fun onEditModeChanged(on: Boolean) {
             if (on) showSettings(false)
+            if (on) setTopOpen(false)
+            updateFab()
             // the palette takes the place of the dock, and the map gets the whole screen: the list of
             // skiers and the colour key would only swallow taps meant for the map
             Ux.showSheet(panelButtons, !on)
@@ -637,7 +699,13 @@ class Viewer3DActivity : AppCompatActivity() {
             glView?.requestRender()
         }
 
+        override fun onCardChanged() {
+            updateSafeArea()
+        }
+
         override fun onRunMode(on: Boolean) {
+            updateSafeArea()
+            updateFab()
             if (on) {
                 showSettings(false)
                 setTopOpen(false)
@@ -651,6 +719,12 @@ class Viewer3DActivity : AppCompatActivity() {
         }
 
         override fun editMode(): Boolean = edit?.editMode == true
+    }
+
+    /** The floating "add to the map" button: on the normal map only (the editor has its own bar, a run its card). */
+    private fun updateFab() {
+        val show = edit?.editMode != true && stats?.runMode != true
+        btnEdit.visibility = if (show) View.VISIBLE else View.GONE
     }
 
     private fun openStats(deviceId: String?) {
@@ -793,6 +867,11 @@ class Viewer3DActivity : AppCompatActivity() {
             edit?.reload()
             edit?.rebuild()
         }
+        if (pendingEdit && !i.empty) {
+            // "edit the map" on the main screen: straight into the picker
+            pendingEdit = false
+            main.postDelayed({ if (!destroyed && edit?.editMode != true) edit?.setEditMode(true) }, 350L)
+        }
         glView?.requestRender()
     }
 
@@ -803,13 +882,7 @@ class Viewer3DActivity : AppCompatActivity() {
         resortScene = sc
         resortOn = i.resortOn && sc != null
         renderer?.showResort = resortOn
-        renderer?.let {
-            // the top row with its two pills, and the dock with the scale bar above it
-            val d = resources.displayMetrics.density
-            val overlay: View = findViewById(R.id.viewer_overlay)
-            it.labelSafeTop = overlay.paddingTop + 104f * d
-            it.labelSafeBottom = overlay.paddingBottom + 112f * d
-        }
+        updateSafeArea()
         if (sc == null) {
             txtResort.visibility = View.GONE
         } else {
@@ -833,8 +906,41 @@ class Viewer3DActivity : AppCompatActivity() {
         }
     }
 
-    private fun handleAvatars(list: List<AvatarInst>, newLegend: List<LegendEntry>) {
+    /** Where labels and the markers of people at the edge of the map may go: clear of the controls. */
+    private fun updateSafeArea() {
+        val r = renderer ?: return
+        val d = resources.displayMetrics.density
+        val overlay: View = findViewById(R.id.viewer_overlay)
+        // the top row with its two pills; the dock with the scale bar above it, or the card of a skier / a run
+        r.labelSafeTop = overlay.paddingTop + 104f * d
+        val st = stats
+        // (the dock with the row of the scale bar and the "add to the map" button above it)
+        r.labelSafeBottom = overlay.paddingBottom + (if (st != null && (st.cardVisible || st.runMode)) 290f else 140f) * d
+        glView?.requestRender()
+    }
+
+    private fun handleAvatars(real: List<AvatarInst>, realLegend: List<LegendEntry>) {
         if (destroyed) return
+        var list = real
+        var newLegend = realLegend
+        // desk test ("ambient" hook, command "friends"): made-up friends standing around this phone,
+        // to see the markers merge and come apart. Never stored anywhere.
+        val me = real.firstOrNull { it.isSelf } ?: real.firstOrNull()
+        if (debugFriends && me != null) {
+            val names = arrayOf("נועה", "Itay", "דנה", "Omer")
+            val dx = floatArrayOf(6f, -14f, 38f, 260f)
+            val dy = floatArrayOf(4f, 10f, -30f, 180f)
+            val more = ArrayList(real)
+            val moreLegend = ArrayList(realLegend)
+            for (k in names.indices) {
+                val id = "demo-friend" + (k + 1)
+                val stale = if (k == 2) System.currentTimeMillis() - 45L * 60_000L else 0L
+                more.add(AvatarInst(id, me.x + dx[k], me.y + dy[k], me.z, 30f * k, app.skiin.avatar.AvatarConfig.forDevice(id, null), false, stale))
+                moreLegend.add(LegendEntry(id, (k + 5) % 12, names[k], 0L, false))
+            }
+            list = more
+            newLegend = moreLegend
+        }
         avatars = list
         legend = newLegend
         renderer?.avatars = list
@@ -879,6 +985,13 @@ class Viewer3DActivity : AppCompatActivity() {
         findViewById<View>(R.id.viewer_btn_stats).setOnClickListener {
             Ux.tick(it)
             openStats(null)
+        }
+        val switchAmbient: MaterialSwitch = findViewById(R.id.viewer_switch_ambient)
+        switchAmbient.isChecked = prefs.getBoolean(KEY_SHOW_AMBIENT, true)
+        switchAmbient.setOnCheckedChangeListener { _, checked ->
+            prefs.putBoolean(KEY_SHOW_AMBIENT, checked)
+            renderer?.ambientOn = checked
+            glView?.requestRender()
         }
         val switchLabels: MaterialSwitch = findViewById(R.id.viewer_switch_labels)
         switchLabels.isChecked = prefs.getBoolean(KEY_SHOW_LABELS, true)
@@ -1057,7 +1170,7 @@ class Viewer3DActivity : AppCompatActivity() {
         val r = renderer ?: return false
         val rects = r.hitRects
         val ids = r.hitIds
-        val slop = 10f * resources.displayMetrics.density
+        val slop = 4f * resources.displayMetrics.density
         var best = -1
         var bestD = Float.MAX_VALUE
         for (i in ids.indices) {
@@ -1079,6 +1192,13 @@ class Viewer3DActivity : AppCompatActivity() {
         val id = ids[best]
         val a = avatars.firstOrNull { it.deviceId == id } ?: return false
         Ux.confirm(glView)
+        if (r.hitKinds.getOrElse(best) { PeopleGl.KIND_PERSON } == PeopleGl.KIND_CLUSTER) {
+            // several people under one bubble: go closer, until they come apart
+            val z = ((a.z - r.z0) * exaggeration).toDouble()
+            camera.flyTo(a.x.toDouble(), a.y.toDouble(), z, (camera.goalDistance() * 0.4).coerceAtLeast(AVATAR_VIEW_M), Double.NaN, Double.NaN)
+            glView?.requestRender()
+            return true
+        }
         // (its card covers the lower third of the map: the skier goes to the upper part of the picture)
         flyToAvatar(a, 0.2)
         stats?.showSkier(id)
@@ -1203,6 +1323,28 @@ class Viewer3DActivity : AppCompatActivity() {
             }
             val s = snap
             main.post { onTerrainBuilt(s, mesh, overlay, failed, geo, sig) }
+            // (after the surface is on its way to the screen) the crowd follows the map: the recorded pistes are traced out of the new piste field (only
+            // when that changed), the official lines are taken as they lie on the new surface
+            if (mesh != null) {
+                try {
+                    var key = mesh.texHash * 31L + mesh.liftLines.size
+                    for (l in mesh.liftLines) if (l.size >= 3) key = key * 31L + Math.round(l[0] + l[1] * 3f + l[2] * 0.5f)
+                    var src = ambTraceSrc
+                    if (src == null || key != ambTraceKey) {
+                        val t0 = SystemClock.elapsedRealtime()
+                        src = AmbientTrace.fromTerrain(mesh)
+                        ambTraceSrc = src
+                        ambTraceKey = key
+                        Log.i(GlUtil.TAG, "ambient trace: ${src.pistes.size} recorded pistes, ${src.lifts.size} lifts in ${SystemClock.elapsedRealtime() - t0} ms")
+                    }
+                    ambientHub?.setTerrain(src)
+                    ambientHub?.setResort(
+                        if (scene != null) AmbientTrace.fromResort(scene, mesh.surface, mesh.officialBias, mesh) else AmbSource.EMPTY
+                    )
+                } catch (t: Throwable) {
+                    Log.w(GlUtil.TAG, "ambient lines failed: $t")
+                }
+            }
         }
         if (!ok) terrainBuilding = false
     }
@@ -1403,8 +1545,11 @@ class Viewer3DActivity : AppCompatActivity() {
                 e.debugStress(tgt[0].toFloat(), tgt[1].toFloat(), intent.getIntExtra("n", 3000), intent.getIntExtra("kinds", 15))
             }
             "unstress" -> e.debugUnstress()
-            // shows the first-run coach again (it is otherwise seen once per installation)
-            "coach" -> e.debugCoach()
+            // shows the guide again (it is otherwise seen once per installation, or after a tap on "?")
+            "coach" -> e.debugCoach(intent.getIntExtra("step", 0))
+            // example buildings of the made-up device "demo" (never exported or synced) / away with them
+            "buildings" -> e.debugBuildings()
+            "unbuild" -> e.debugUnbuild()
             // withdraws what THIS device recommended in the last N minutes (cleaning up after a desk test)
             "droprecent" -> Log.i(GlUtil.TAG, "edits: withdrew " + e.debugDropRecent(intent.getIntExtra("minutes", 0)) + " recent rows of this device")
             else -> Log.i(GlUtil.TAG, "edits: " + e.debugSummary())
@@ -1417,6 +1562,10 @@ class Viewer3DActivity : AppCompatActivity() {
         // --es card <device> (its card), --es run <device> --ei n 3 (its 3rd run of its last day), --es run off
         if (intent.hasExtra("live") || intent.hasExtra("card") || intent.hasExtra("run")) {
             debugStats(intent)
+            return
+        }
+        intent.getStringExtra("ambient")?.let {
+            Log.i(GlUtil.TAG, "ambient: " + debugAmbient(it))
             return
         }
         val at = intent.getStringExtra("at")
@@ -1450,6 +1599,88 @@ class Viewer3DActivity : AppCompatActivity() {
         Log.i(GlUtil.TAG, "debug camera: at=$at dist=$dist tilt=$tilt az=$az")
         hud.postInvalidateOnAnimation()
         glView?.requestRender()
+    }
+
+    /** Test hook, see [ViewerDebug.Access.ambient]. */
+    private fun debugAmbient(cmd: String): String {
+        val r = renderer ?: return ""
+        when (cmd) {
+            "freeze" -> r.ambientFrozen = true
+            "run" -> r.ambientFrozen = false
+            "lines" -> r.ambientShowLines = !r.ambientShowLines
+            // (for measurements; the switch in the display sheet is the persistent one)
+            "off" -> r.ambientOn = false
+            "on" -> r.ambientOn = true
+            // made-up friends around this phone (see handleAvatars); they appear with the next refresh
+            "friends" -> main.post {
+                debugFriends = !debugFriends
+                runLoad { loader?.tick() }
+            }
+        }
+        if (cmd == "bench") {
+            val w0 = ambientHub?.world ?: return "no world"
+            val st = AmbState()
+            var best = Long.MAX_VALUE
+            var sum = 0f
+            for (round in 0 until 30) {
+                val t0 = System.nanoTime()
+                for (i in 0 until w0.skierCount) {
+                    w0.skier(i, 1000.0 + round * 0.37, st)
+                    sum += st.x
+                }
+                best = min(best, System.nanoTime() - t0)
+            }
+            val surf = heightField.surface
+            var bestS = Long.MAX_VALUE
+            if (surf != null) {
+                for (round in 0 until 30) {
+                    val t0 = System.nanoTime()
+                    for (i in 0 until w0.skierCount) sum += surf.sample(i * 3f, i * 2f).let { if (it.isNaN()) 0f else it }
+                    bestS = min(bestS, System.nanoTime() - t0)
+                }
+            }
+            glView?.queueEvent { Log.i(GlUtil.TAG, "ambient bench: " + r.benchCrowd()) }
+            glView?.requestRender()
+            return "bench: ${best / max(1, w0.skierCount)} ns per skier, ${bestS / max(1, w0.skierCount)} ns per ground sample ($sum)"
+        }
+        // "goto 12" / "goto 12 40": the camera jumps to ambient skier number 12 (40 m away), "lift 0": to the middle of lift 0
+        val parts = cmd.split(' ', '_')
+        val world = ambientHub?.world
+        if (world != null && parts.size >= 2 && (parts[0] == "goto" || parts[0] == "lift")) {
+            val st = AmbState()
+            val n = parts[1].toIntOrNull() ?: 0
+            var ok = false
+            if (parts[0] == "goto" && world.skierCount > 0) {
+                var i = n.coerceIn(0, world.skierCount - 1)
+                // (a negative number: the first skier who is in leg type -n right now, e.g. -3 = riding a lift)
+                if (n < 0) {
+                    for (k in 0 until world.skierCount) {
+                        world.skier(k, r.ambientClock, st)
+                        if (st.legType == -n && !st.hidden && st.alpha > 0.9f) { i = k; break }
+                    }
+                }
+                world.skier(i, r.ambientClock, st)
+                ok = true
+            } else if (parts[0] == "lift" && world.liftCount > 0) {
+                val p = world.paths[world.lifts[n.coerceIn(0, world.liftCount - 1)]]
+                p.at(p.length * 0.5f, 0f, st)
+                ok = true
+            }
+            if (ok) {
+                val g = heightField.nearest(st.x, st.y)
+                val z = if (g.isNaN()) 0.0 else ((g - r.z0) * exaggeration).toDouble()
+                camera.jump(st.x.toDouble(), st.y.toDouble(), z, (parts.getOrNull(2)?.toDoubleOrNull() ?: 40.0), (parts.getOrNull(3)?.toDoubleOrNull() ?: 20.0), (parts.getOrNull(4)?.toDoubleOrNull() ?: 62.0))
+                glView?.requestRender()
+                return "at ${st.x.toInt()},${st.y.toInt()} leg=${st.legType} alpha=${st.alpha} hidden=${st.hidden} aerial=${st.aerial}"
+            }
+        }
+        glView?.requestRender()
+        val w = ambientHub?.world
+        val i = r.ambientInfo
+        return "skiers=${w?.skierCount ?: 0} lifts=${w?.liftCount ?: 0} lines=${(w?.paths?.size ?: 0) - (w?.liftCount ?: 0)} " +
+            "pisteKm=${"%.1f".format(Locale.US, (w?.pisteLengthM ?: 0f) / 1000f)} frozen=${r.ambientFrozen} on=${r.ambientOn} " +
+            "drawn=${i[0].toInt()} specks=${i[1].toInt()} carriers=${i[2].toInt()} biggest=${i[3].toInt()},${i[4].toInt()},${i[5].toInt()}px " +
+            "cpu=${"%.2f".format(Locale.US, i[6])}ms/frame"
     }
 
     private fun debugStats(intent: Intent) {
@@ -1516,7 +1747,10 @@ class Viewer3DActivity : AppCompatActivity() {
         // only when the list itself changed; otherwise just the numbers are updated in place, so the
         // screen is not laid out again in the middle of a gesture.
         val key = StringBuilder()
-        for (e in legend) key.append(e.deviceId).append('|').append(e.name).append('|').append(e.colorIndex).append('|').append(e.isSelf).append(';')
+        for (e in legend) {
+            key.append(e.deviceId).append('|').append(e.name).append('|').append(e.colorIndex).append('|').append(e.isSelf).append('|')
+                .append(avatars.firstOrNull { it.deviceId == e.deviceId }?.config?.jacket ?: 0).append(';')
+        }
         if (key.toString() == legendSignature && legendCounts.size == minOf(legend.size, 8)) {
             for (i in legendCounts.indices) {
                 val text = fmt(legend[i].count)
@@ -1531,13 +1765,16 @@ class Viewer3DActivity : AppCompatActivity() {
         val d = resources.displayMetrics.density
         val textColor = ContextCompat.getColor(this, R.color.skiin_text)
         val dimColor = ContextCompat.getColor(this, R.color.skiin_text_dim)
-        val specs = ArrayList<LabelGl.Spec>()
+        val specs = ArrayList<PeopleGl.Spec>()
         val sig = StringBuilder()
         var shown = 0
         for (e in legend) {
-            val color = ViewerShaders.DEVICE_COLORS[e.colorIndex.coerceIn(0, ViewerShaders.DEVICE_COLORS.size - 1)]
-            if (specs.size < LabelGl.MAX) {
-                specs.add(LabelGl.Spec(e.deviceId, e.name, color, e.isSelf))
+            // one colour per person everywhere: the jacket of his character (the marker on the map,
+            // the dots in the pill and in this list); the device colour only until a character is known
+            val color = avatars.firstOrNull { it.deviceId == e.deviceId }?.config?.jacket
+                ?: ViewerShaders.DEVICE_COLORS[e.colorIndex.coerceIn(0, ViewerShaders.DEVICE_COLORS.size - 1)]
+            if (specs.size < PeopleGl.MAX) {
+                specs.add(PeopleGl.Spec(e.deviceId, e.name, color, e.isSelf))
                 sig.append(e.deviceId).append('|').append(e.name).append('|').append(color).append('|').append(e.isSelf).append(';')
             }
             if (shown < 4) {
@@ -1609,7 +1846,7 @@ class Viewer3DActivity : AppCompatActivity() {
             labelSignature = signature
             val r = renderer
             // (painting the chips takes a few milliseconds: off the UI thread)
-            if (r != null) runEdit { r.setLabels(specs) }
+            if (r != null) runEdit { r.setPeople(specs) }
         }
     }
 
@@ -1679,8 +1916,12 @@ class Viewer3DActivity : AppCompatActivity() {
     /** [raise] > 0 looks at a point that many viewing distances in front of the skier, so he ends up above the centre. */
     private fun flyToAvatar(a: AvatarInst, raise: Double = 0.0) {
         val r = renderer ?: return
-        val z = ((a.z - r.z0) * exaggeration).toDouble()
-        val dist = camera.goalDistance().coerceIn(120.0, 900.0)
+        // feet on the drawn snow (the fix's own altitude only where there is no surface)
+        val g = heightField.ground(a.x, a.y, 0)
+        val z = (((if (g.isNaN()) a.z else g) - r.z0) * exaggeration).toDouble()
+        // true scale: a person is 1.75 m, so "at the skier" means a few dozen metres away, where the
+        // figure is about a tenth of the screen high (and never further out than the view already is)
+        val dist = camera.goalDistance().coerceIn(ViewerCamera.MIN_DIST, AVATAR_VIEW_M)
         val h = Math.toRadians(camera.currentHeading().toDouble())
         camera.flyTo(a.x - Math.sin(h) * dist * raise, a.y - Math.cos(h) * dist * raise, z, dist, Double.NaN, Double.NaN)
         glView?.requestRender()
@@ -1761,6 +2002,10 @@ class Viewer3DActivity : AppCompatActivity() {
         const val KEY_SHOW_POINTS = "viewer_show_points"
         const val KEY_SHOW_EDITS = "viewer_show_edits"
         const val KEY_SHOW_LABELS = "viewer_show_labels"
+        const val KEY_SHOW_AMBIENT = "viewer_show_ambient"
+
+        /** Viewing distance after flying to a skier, metres: the 1.75 m figure is about 70 dp tall. */
+        const val AVATAR_VIEW_M = 26.0
         /** Intent extra: open on this resort (id of the world index) and show its official map. */
         const val EXTRA_RESORT_ID = Resorts.EXTRA_RESORT_ID
         const val KEY_RESORT_LAYER = "viewer_resort_layer"
@@ -1778,8 +2023,18 @@ class Viewer3DActivity : AppCompatActivity() {
         /** Furthest zoom-out as a multiple of the distance that shows the whole area. */
         const val MAX_ZOOM_OUT = 1.6
 
+        /** An object just placed that is smaller than this on screen (dp) makes the camera fly in until it is [REVEAL_DP] tall. */
+        const val REVEAL_MIN_DP = 44f
+        const val REVEAL_DP = 120f
+
         /** A map suggestion may be placed this far (metres) from the drawn mountain, not further. */
         const val EDIT_REACH_M = 300f
         const val FIRST_PARTIAL_MS = 400L
     }
+}
+
+/** Intent extras of the 3D map that other screens may set. */
+object ViewerExtras {
+    /** Boolean: open the map editor on its "what do you add?" picker as soon as the map is there. */
+    const val OPEN_EDIT = "app.skiin.extra.OPEN_EDIT"
 }

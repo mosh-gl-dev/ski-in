@@ -69,7 +69,22 @@ internal object EditIcons {
         "lift:gondola" to "M3 6 L21 3|M12 4.5 V8|M7 8 H17 Q19 8 19 10 V17 Q19 19 17 19 H7 Q5 19 5 17 V10 Q5 8 7 8 Z|M5 13 H19|M12 8 V13",
         "lift:tbar" to "M3 6 L21 3|M12 4.5 V16.5|M7 16.5 H17",
         "lift:carpet" to "M6 14 H18 A2.5 2.5 0 0 1 18 19 H6 A2.5 2.5 0 0 1 6 14 Z|M7 8.5 H16|M13 5.5 L16 8.5 L13 11.5",
-        "STATION" to "M4 11 L12 4.5 L20 11|M6 10 V19.5 H18 V10|M10 19.5 V14 H14 V19.5",
+        "STATION" to "M3 6 L21 3|M5 20 V11 L19 8.5 V20|M3.5 20 H20.5|M9 20 V14.5 H15 V20",
+        // ---- buildings
+        "build:house" to "M4 11 L12 4.5 L20 11|M6 10 V19.5 H18 V10|M10 19.5 V14 H14 V19.5",
+        "build:hut" to "M2.5 13 L12 6.5 L21.5 13|M5 12 V19.5 H19 V12|M8.5 19.5 V15.5 H11.5 V19.5|M14.5 15.5 H16.5",
+        "build:hotel" to "M6 20.5 V4.5 H18 V20.5|M3.5 20.5 H20.5|M9.5 8 H10|M14 8 H14.5|M9.5 12 H10|M14 12 H14.5|M10.5 20.5 V16.5 H13.5 V20.5",
+        "build:station" to "M3 6 L21 3|M5 20 V11 L19 8.5 V20|M3.5 20 H20.5|M9 20 V14.5 H15 V20",
+        "build:shed" to "M4 10.5 L20 6.5|M5.5 10 V19.5 H18.5 V7|M9 19.5 V13.5 H15 V19.5",
+        "roof:gable" to "M3 17.5 L12 6.5 L21 17.5|M6 17.5 H18",
+        "roof:hip" to "M3 17.5 L8 8 H16 L21 17.5 Z",
+        "roof:flat" to "M3 11 H21 V15.5 H3 Z",
+        "roof:shed" to "M3 17 L21 8 V17 Z",
+        "floors" to "M5 20 V5 H19 V20|M5 10 H19|M5 15 H19|M3.5 20 H20.5",
+        "rotate" to "M19 12 A7 7 0 1 1 16.6 6.7|M16.9 3 L16.6 6.9 L20.4 7.3",
+        "help" to "M9.2 9.3 Q9.2 6.3 12 6.3 Q14.8 6.3 14.8 9.2 Q14.8 11 12 12.6 V14.4|M12 17.6 V17.9",
+        "more" to "M6 12 H6.3|M12 12 H12.3|M18 12 H18.3",
+        "finger" to "M9.5 12 V5.3 A1.6 1.6 0 0 1 12.7 5.3 V11 L17 12 Q19 12.6 18.7 14.6 L18 18.6 Q17.5 20.5 15.5 20.5 H11.8 Q10.3 20.5 9.3 19.2 L6 14.6 Q5.3 13.2 6.9 12.8 L9.5 13.8",
         "PYLON" to "M12 3 V21|M7 6 H17|M7 6 V8.5|M17 6 V8.5|M9 21 H15",
         // ---- places
         "poi:restaurant" to "M7 3 V21|M4.5 3 V8 Q4.5 10.5 7 10.5 Q9.5 10.5 9.5 8 V3|M16.5 21 V3 Q13 5 13 10 V13 H16.5",
@@ -104,6 +119,7 @@ internal object EditIcons {
         EditKind.AREA -> "area:$sub"
         EditKind.LIFT -> "lift:$sub"
         EditKind.POI -> "poi:$sub"
+        EditKind.BUILDING -> "build:" + (if (sub in BuildingType.ALL) sub else BuildingType.HOUSE)
         EditKind.HEIGHT -> EditKind.HILL
         else -> kind
     }

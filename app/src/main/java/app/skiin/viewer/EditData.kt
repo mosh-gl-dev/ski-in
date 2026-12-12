@@ -26,6 +26,7 @@ import kotlin.math.sqrt
  *  POI       -                           -                  -                  t = what, n = name
  *  PISTE     centreline                  half width         -                  t = difficulty, n = name
  *  VOTE      -                           -                  +1 agree, -1 not   r = editId it is about
+ *  BUILDING  the JSON of [BuildingSpec]   -                  -                  t = building type, n = name
  *
  * lat / lon is always a representative point (the object, the centre of the shape, the lift base).
  */
@@ -44,10 +45,13 @@ internal object EditKind {
     const val PISTE = "PISTE"
     const val VOTE = "VOTE"
 
+    /** A house, a hut, a hotel, a lift station building, a shed: see [BuildingSpec]. */
+    const val BUILDING = "BUILDING"
+
     fun isBump(kind: String): Boolean = kind == HILL || kind == VALLEY || kind == HEIGHT
 
     fun isPoint(kind: String): Boolean =
-        kind == TREE || kind == ROCK || kind == STATION || kind == PYLON || kind == POI || kind == NOTE
+        kind == TREE || kind == ROCK || kind == STATION || kind == PYLON || kind == POI || kind == NOTE || kind == BUILDING
 
     fun isLine(kind: String): Boolean = kind == LIFT || kind == PISTE
 
@@ -407,6 +411,8 @@ internal class MPoint(
     val authors: Int,
     /** The records merged into it. */
     val ids: List<String>,
+    /** A building: the JSON of its [BuildingSpec] (of the suggestion with the most voices, the newest on a tie). */
+    val spec: String = "",
 )
 
 /** Something that changes the height of the ground: a round bump or an area with a depth. */
@@ -670,6 +676,10 @@ internal class Merged(
  *  - Objects of the same kind close to each other are ONE object: its position is the average of the
  *    authors (each author once, weighted by his voices), its type (station role, name) the majority,
  *    the newest suggestion breaking a tie.
+ *  - Buildings of different authors that stand within [CLUSTER_BUILDING_M] of each other are ONE
+ *    building at the average position; its shape (size, floors, roof, colours, rotation) is taken whole
+ *    from the suggestion with the most voices (the newest on a tie) - averaging two different houses
+ *    would give a house nobody drew. Its name is the majority name.
  *  - Lifts whose two ends agree are one lift: averaged ends, majority type and name.
  *  - Pistes with the same name share the majority difficulty.
  *  - Heights are averaged per spot ([HeightOverlay]); overlapping areas that contradict each other are
@@ -680,6 +690,7 @@ internal object EditConsensus {
     const val CLUSTER_OBJECT_M = 12f
     const val CLUSTER_PLACE_M = 30f
     const val CLUSTER_STATION_M = 40f
+    const val CLUSTER_BUILDING_M = 25f
     const val CLUSTER_LIFT_M = 60f
 
     /**
@@ -800,6 +811,7 @@ internal object EditConsensus {
                 val reach = when (kind) {
                     EditKind.TREE, EditKind.ROCK, EditKind.PYLON -> CLUSTER_OBJECT_M
                     EditKind.STATION -> CLUSTER_STATION_M
+                    EditKind.BUILDING -> CLUSTER_BUILDING_M
                     else -> CLUSTER_PLACE_M
                 }
                 // a note is free text: two notes are never "the same note"
@@ -813,6 +825,8 @@ internal object EditConsensus {
                 acc.add(e, meta, a, w, x, y)
                 if (kind != EditKind.NOTE) pointGrid.put(acc)
                 seeds.add(x, y)
+                // (the snow must exist under the whole footprint, also where nobody skied)
+                if (kind == EditKind.BUILDING) seeds.ring(x, y, BuildingSpec.of(e.geometry, meta).reachM)
             } else if (kind == EditKind.AREA) {
                 val shape = shapeOf(e, enu) ?: continue
                 val meta = EditMeta.parse(e.note)
@@ -938,6 +952,17 @@ internal object EditConsensus {
                 val reach = tol + (if (e.kind == EditKind.PISTE) s.radius else 0f)
                 if (d > reach) continue
                 score = 1f + d / reach * 0.1f
+            } else if (e.kind == EditKind.BUILDING) {
+                // anywhere on the footprint (a fingertip around it counts too)
+                val bx = enu.east(e.lon).toFloat()
+                val by = enu.north(e.lat).toFloat()
+                val dx = bx - x
+                val dy = by - y
+                val d = sqrt(dx * dx + dy * dy)
+                if (d > tol + 60f) continue
+                val spec = BuildingSpec.fromRow(e)
+                if (d > tol && !spec.covers(bx, by, x, y, tol * 0.5f)) continue
+                score = 0.5f * d / (tol + spec.reachM)
             } else if (EditKind.isPoint(e.kind)) {
                 val dx = enu.east(e.lon).toFloat() - x
                 val dy = enu.north(e.lat).toFloat() - y
@@ -1021,6 +1046,9 @@ internal object EditConsensus {
         val name = Vote()
         val ids = ArrayList<String>(2)
         var hasName = false
+        private var spec = ""
+        private var specW = -1
+        private var specTime = Long.MIN_VALUE
 
         fun x(): Float = (totX / totW).toFloat()
 
@@ -1066,12 +1094,17 @@ internal object EditConsensus {
                 hasName = true
             }
             ids.add(e.editId)
+            if (kind == EditKind.BUILDING && (w > specW || (w == specW && e.timeMs >= specTime))) {
+                spec = e.geometry
+                specW = w
+                specTime = e.timeMs
+            }
         }
 
         fun finish(): MPoint {
             var support = 0
             for (i in 0 until authorCount) support += aw[i]
-            return MPoint(kind, sub.winner(), x(), y(), if (hasName) name.winner() else "", support, authorCount, ids)
+            return MPoint(kind, sub.winner(), x(), y(), if (hasName) name.winner() else "", support, authorCount, ids, spec)
         }
     }
 

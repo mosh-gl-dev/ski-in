@@ -30,6 +30,8 @@ internal class AvatarInst(
     val headingDeg: Float,
     val config: AvatarConfig,
     val isSelf: Boolean,
+    /** When this position was reported (0 = unknown / does not age, e.g. demo skiers and the replay). */
+    val timeMs: Long = 0L,
 )
 
 internal class LegendEntry(
@@ -759,7 +761,7 @@ internal class PointLoader(
                 } catch (_: Throwable) {
                     AvatarConfig.DEFAULT
                 }
-                out.add(AvatarInst(id, x, y, z, c.heading, config, self))
+                out.add(AvatarInst(id, x, y, z, c.heading, config, self, if (DeviceIdentity.isDemo(id)) 0L else c.timeMs))
             }
         } catch (t: Throwable) {
             Log.e(GlUtil.TAG, "avatars failed", t)

@@ -514,6 +514,9 @@ internal class ViewerCamera {
     @Synchronized
     fun goalDistance(): Double = gDist
 
+    @Synchronized
+    fun goalTilt(): Double = gTilt
+
     /** Goal target in render space. */
     @Synchronized
     fun goalTarget(out: DoubleArray) {
@@ -1069,12 +1072,12 @@ internal class ViewerCamera {
 
     companion object {
         const val FOV_DEG = 45.0
-        const val MIN_DIST = 12.0
+        const val MIN_DIST = 8.0
         const val MAX_DIST = 600_000.0
         const val MAX_TILT = 82.0
 
         /** Closest a zoom brings the eye to the point it zooms at, metres. */
-        private const val MIN_RANGE = 7.0
+        private const val MIN_RANGE = 5.0
 
         /** Grazing slope (rise over run, about 5.7 degrees) below which pan sensitivity stops growing. */
         private const val MIN_SLOPE = 0.10

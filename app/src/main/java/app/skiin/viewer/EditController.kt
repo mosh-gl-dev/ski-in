@@ -57,11 +57,22 @@ import kotlin.math.sin
  * always the combination of all authors ([EditConsensus]).
  *
  * How it is used (the whole point of this class: nobody should need instructions):
- *  - One bar at the bottom: the armed tool (opens the tool sheet: big illustrated tiles, recent tools
- *    first), undo, redo, list, done. A one-line hint at the top says what the armed tool does.
+ *  - The way in is the floating "add to the map" button of the normal map (or a long press on the
+ *    map, or the card on the main screen). It opens the picker: twelve big illustrated tiles (tree,
+ *    forest, house, hut, hotel, lift station, lift, piste, rock, cliff, valley, stream) and the
+ *    categories with everything else.
+ *  - Pick a tile, tap the map: the object stands there, the camera flies in until it is big enough to
+ *    see ([Host.reveal] - at true scale a tree is a few pixels when the whole mountain is in view), and
+ *    it stays selected with its handles. Trees and rocks keep the tool armed (tap, tap, tap); a
+ *    building or a place is placed once, and "one more" next to "undo" arms the tool again.
+ *  - One bar at the bottom: the armed tool (opens the picker), undo, redo, list, done. A one-line hint
+ *    at the top always says what to do next; a finger taps "here" on the map until the first tap.
  *  - Tap = place with the armed tool. A tap ON something selects it instead, whatever tool is armed.
  *  - Long press = "what is here?": with the hand tool a quick menu opens around the finger; with a
  *    placing tool the finger steers the exact spot under a magnifier and the object lands on release.
+ *  - A building ([BuildingSpec]) has handles to move, turn and resize it and a row of options
+ *    (floors, roof, colours) while it is selected.
+ *  - "?" (top corner) replays the three-step guide with the real gestures ([EditGuideView]).
  *  - A selected object of mine carries handles (drag to move / resize / raise / reshape, the terrain
  *    follows live) and a small action bar next to it (type, name, duplicate, delete). Somebody else's
  *    object gets "right / wrong" with the count of supporters.
@@ -102,6 +113,13 @@ internal class EditController(
         fun metresPerPx(): Float = 1f
         /** The GL surface (the magnifier copies from it). */
         fun surface(): SurfaceView? = null
+        /**
+         * Flies the camera in until something [sizeM] metres big at (x, y) is comfortable to see.
+         * Does nothing when it already is.
+         */
+        fun reveal(x: Float, y: Float, sizeM: Float) {}
+        /** False while a long press on the normal map must not open the editor (a run is on show ...). */
+        fun canQuickAdd(): Boolean = true
     }
 
     private enum class Mode { HAND, POINT, BUMP, AREA, LINE, PISTE }
@@ -162,6 +180,9 @@ internal class EditController(
     private val btnUndo: ImageButton = act.findViewById(R.id.viewer_btn_undo)
     private val btnRedo: ImageButton = act.findViewById(R.id.viewer_btn_redo)
     private val switchEdits2: MaterialSwitch = act.findViewById(R.id.viewer_switch_edits2)
+    private val btnSnack2: TextView = act.findViewById(R.id.viewer_btn_snack2)
+    private val buildRow: LinearLayout = act.findViewById(R.id.viewer_edit_build)
+    private val btnHelp: View = act.findViewById(R.id.viewer_btn_help)
     private var coach: View? = null
 
     private val colText = ContextCompat.getColor(act, R.color.skiin_text)
@@ -177,6 +198,29 @@ internal class EditController(
     private var sheetOpen = false
     private var sheetGroup = -1
     private var recents = ArrayList<String>()
+
+    /** The armed tool stays armed after it placed something (trees: tap, tap, tap). */
+    private var repeat = true
+    /** The first tap with the armed tool is still to come: the "tap here" finger is shown. */
+    private var hintUsed = false
+    /** The picker was opened for this spot (frame x, y): what is picked lands there. */
+    private var pendingSpot: FloatArray? = null
+    /** Edit mode was entered by a long press on the normal map: left again when nothing is chosen. */
+    private var autoEntered = false
+    /** The snackbar stays until the selection changes ("added: house - one more - undo"). */
+    private var snackSticky = false
+    /** Page of the options row of a selected building: 0 = overview, 1 = roof, 2 = walls, 3 = roof colour. */
+    private var buildPage = 0
+    private var buildRowKey = ""
+    /** The last shape given to a building of each type: the next one of that type starts like it. */
+    private val buildSpecs = HashMap<String, BuildingSpec>()
+
+    /**
+     * Set by the gesture test harness: no camera flight after a placement, no first-run guide, and a
+     * long press on the normal map does nothing (its scenarios measure the camera under the fingers;
+     * the scenarios of these features switch it off).
+     */
+    var harness = false
 
     var editMode = false
         private set
@@ -246,6 +290,8 @@ internal class EditController(
     private var grabChanged = false
     private var grabSnap = false
     private var grabMenu = false
+    private var grabRot0 = 0f
+    private var grabAng0 = 0f
 
     // a long press
     private var holdMenu = false
@@ -255,12 +301,14 @@ internal class EditController(
     private var holdPy = 0f
     private var menuX = 0f
     private var menuY = 0f
-    private var menuTools: List<Tool> = emptyList()
+    /** The items of the open quick menu; null = "more ..." (opens the picker for that spot). */
+    private var menuTools: List<Tool?> = emptyList()
 
     private var snackHide: Runnable? = null
     private val tmp = FloatArray(3)
     private val tmp2 = FloatArray(3)
     private var anchor: FloatArray? = null
+    private var roofY = Float.NaN
 
     val count: Int get() = rows.size
 
@@ -297,6 +345,10 @@ internal class EditController(
             setEditMode(false)
         }
         btnShapeDone.setOnClickListener { finishShape() }
+        btnHelp.setOnClickListener {
+            Ux.tick(it)
+            if (coach != null) hideCoach(true) else showCoach(0)
+        }
         switchEdits2.setOnCheckedChangeListener { _, c -> setShowEdits(c) }
         updateToolButton()
         updateUndoButtons()
@@ -338,8 +390,12 @@ internal class EditController(
         for (c in EditCatalog.LIFTS) {
             tools.add(Tool("lift:" + c.sub, GROUP_LIFTS, Mode.LINE, EditKind.LIFT, c.sub, c.label, if (c.sub == "chair") R.id.viewer_tool_chair else View.NO_ID))
         }
-        tools.add(Tool("STATION", GROUP_LIFTS, Mode.POINT, EditKind.STATION, "", R.string.viewer_tool_station))
         tools.add(Tool("PYLON", GROUP_LIFTS, Mode.POINT, EditKind.PYLON, "", R.string.viewer_tool_pylon))
+
+        val buildIds = intArrayOf(R.id.viewer_tool_house, R.id.viewer_tool_hut, R.id.viewer_tool_hotel, R.id.viewer_tool_station, R.id.viewer_tool_shed)
+        for ((k, c) in EditCatalog.BUILDINGS.withIndex()) {
+            tools.add(Tool("build:" + c.sub, GROUP_BUILD, Mode.POINT, EditKind.BUILDING, c.sub, c.label, buildIds[k]))
+        }
 
         place(GROUP_PLACES, "restaurant", R.id.viewer_tool_restaurant)
         for (s in arrayOf("wc", "aid", "parking", "school", "meet", "rental", "view", "park", "webcam")) place(GROUP_PLACES, s)
@@ -358,36 +414,68 @@ internal class EditController(
         GROUP_LIFTS -> 0xFFFFD166.toInt()
         GROUP_PLACES -> 0xFFFF9E7A.toInt()
         GROUP_PISTE -> 0xFF8FD4FF.toInt()
+        GROUP_BUILD -> 0xFFF0C9A0.toInt()
         else -> colText
     }
+
+    private fun groupLabel(g: Int): Int = when (g) {
+        GROUP_AREA -> R.string.viewer_tab_area
+        GROUP_HEIGHT -> R.string.viewer_tab_height
+        GROUP_LIFTS -> R.string.viewer_tab_lifts
+        GROUP_PLACES -> R.string.viewer_tab_places
+        GROUP_BUILD -> R.string.viewer_tab_build
+        else -> R.string.viewer_tab_piste
+    }
+
+    private fun groupIcon(g: Int): String = when (g) {
+        GROUP_AREA -> "area:forest"
+        GROUP_HEIGHT -> "HILL"
+        GROUP_LIFTS -> "lift:gondola"
+        GROUP_PLACES -> "pin"
+        GROUP_BUILD -> "build:hotel"
+        else -> "PISTE"
+    }
+
+    private fun groupViewId(g: Int): Int = when (g) {
+        GROUP_AREA -> R.id.viewer_tab_area
+        GROUP_HEIGHT -> R.id.viewer_tab_height
+        GROUP_LIFTS -> R.id.viewer_tab_lifts
+        GROUP_PLACES -> R.id.viewer_tab_places
+        GROUP_BUILD -> R.id.viewer_tab_build
+        else -> R.id.viewer_tab_piste
+    }
+
+    /** A tool that places ONE thing and then lets go (the next tap must not drop a second hotel). */
+    private fun singleShot(t: Tool): Boolean = t.kind == EditKind.BUILDING || t.kind == EditKind.POI || t.kind == EditKind.NOTE
 
     private fun toolById(id: String): Tool? = if (id == "hand") handTool else tools.firstOrNull { it.id == id }
 
     // ------------------------------------------------------------------ the tool sheet
 
-    /** A big tile: a drawn icon over a label. */
-    private fun tile(icon: String, label: String, tint: Int, heightDp: Float, iconDp: Float, id: Int, onClick: () -> Unit): View {
+    /** A big tile: a picture (or a drawn icon) over a label. [big] = a tile of the picker's first page. */
+    private fun tile(icon: String, label: String, tint: Int, heightDp: Float, iconDp: Float, id: Int, big: Boolean = false, onClick: () -> Unit): View {
         val box = LinearLayout(act)
         box.orientation = LinearLayout.VERTICAL
         box.gravity = Gravity.CENTER
-        box.setBackgroundResource(R.drawable.viewer_tile_bg)
+        box.setBackgroundResource(if (big) R.drawable.viewer_art_tile_bg else R.drawable.viewer_tile_bg)
         box.setPadding(dp(4f), dp(6f), dp(4f), dp(6f))
         box.isClickable = true
         box.isFocusable = true
         if (id != View.NO_ID) box.id = id
         box.contentDescription = label
         val i = ImageView(act)
-        i.setImageDrawable(EditIcons.drawable(icon, tint, dp(iconDp)))
+        i.setImageDrawable(EditArt.drawable(icon, tint, dp(iconDp)))
         box.addView(i, LinearLayout.LayoutParams(dp(iconDp), dp(iconDp)))
         val t = TextView(act)
         t.text = label
         t.maxLines = 1
         t.gravity = Gravity.CENTER
         t.setTextColor(colText)
+        if (big) t.typeface = android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL)
         // the tile has the width of its grid cell: a long label shrinks a little instead of being cut
-        TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(t, 9, 13, 1, android.util.TypedValue.COMPLEX_UNIT_SP)
-        val lp = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(19f))
-        lp.topMargin = dp(4f)
+        TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(t, 9, if (big) 14 else 13, 1, android.util.TypedValue.COMPLEX_UNIT_SP)
+        val lp = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(if (big) 20f else 19f))
+        lp.topMargin = dp(if (big) 3f else 4f)
         box.addView(t, lp)
         box.setOnClickListener {
             Ux.tick(it)
@@ -463,40 +551,46 @@ internal class EditController(
         sheet.addView(t)
     }
 
-    /** Opens the tool sheet on the categories ([g] < 0) or on the tools of one category. */
+    /** Height of a tile of the picker, dp: as big as the screen allows with [rows] rows next to [fixedDp] of other things. */
+    private fun sheetTileDp(rows: Int, fixedDp: Float): Float {
+        val root: View = act.findViewById(R.id.viewer_overlay)
+        val avail = (root.height - root.paddingTop - root.paddingBottom) / density
+        if (avail <= 0f) return 76f
+        return ((avail - fixedDp) / rows - 6f).coerceIn(52f, 82f)
+    }
+
+    /**
+     * Opens the picker: on its first page ([g] < 0: the twelve things people add most, as big pictures,
+     * and under them the categories with everything else) or on the tools of one category.
+     */
     private fun openSheet(g: Int) {
         settleDraft()
         sheetGroup = g
         sheet.removeAllViews()
         if (g < 0) {
-            sheetHeader(act.getString(R.string.viewer_edit_sheet_title), false)
-            val recent = recents.mapNotNull { toolById(it) }.take(4)
-            if (recent.isNotEmpty()) {
-                sheetCaption(R.string.viewer_edit_recent)
-                grid(sheet, 4, recent.map { t -> tile(t.icon, act.getString(t.short), groupColor(t.group), 64f, 26f, t.viewId) { pickTool(t) }.also { it.isSelected = t === tool } })
-                sheetCaption(R.string.viewer_edit_all_tools, 10f)
-            }
-            val labels = intArrayOf(
-                R.string.viewer_tab_area, R.string.viewer_tab_height, R.string.viewer_tab_lifts,
-                R.string.viewer_tab_places, R.string.viewer_tab_piste,
-            )
-            val icons = arrayOf("area:forest", "HILL", "lift:gondola", "pin", "PISTE")
-            val ids = intArrayOf(R.id.viewer_tab_area, R.id.viewer_tab_height, R.id.viewer_tab_lifts, R.id.viewer_tab_places, R.id.viewer_tab_piste)
+            sheetHeader(act.getString(if (pendingSpot != null) R.string.viewer_edit_hint_spot else R.string.viewer_edit_sheet_title), false)
+            val h = sheetTileDp(4, 352f)
+            val art = (h * 0.58f).coerceIn(30f, 46f)
+            val main = MAIN_TILES.mapNotNull { toolById(it) }
+            grid(sheet, 3, main.map { t ->
+                tile(t.icon, act.getString(t.short), groupColor(t.group), h, art, t.viewId, true) { pickTool(t) }.also { it.isSelected = t === tool }
+            })
+            sheetCaption(R.string.viewer_edit_more_tools, 10f)
             val views = ArrayList<View>()
-            for (k in labels.indices) {
-                views.add(tile(icons[k], act.getString(labels[k]), groupColor(k), 84f, 36f, ids[k]) { openSheet(k) })
+            for (k in GROUP_ORDER) {
+                views.add(tile(groupIcon(k), act.getString(groupLabel(k)), groupColor(k), 56f, 26f, groupViewId(k)) { openSheet(k) })
             }
-            views.add(tile("hand", act.getString(R.string.viewer_tool_hand), colText, 84f, 36f, R.id.viewer_tool_hand) { pickTool(handTool) }.also { it.isSelected = tool === handTool })
-            grid(sheet, 3, views)
+            views.add(tile("hand", act.getString(R.string.viewer_tool_hand), colText, 56f, 24f, R.id.viewer_tool_hand) { pickTool(handTool) }.also { it.isSelected = tool === handTool })
+            grid(sheet, 4, views)
         } else {
-            val titles = intArrayOf(
-                R.string.viewer_tab_area, R.string.viewer_tab_height, R.string.viewer_tab_lifts,
-                R.string.viewer_tab_places, R.string.viewer_tab_piste,
-            )
-            sheetHeader(act.getString(titles[g]), true)
-            val list = tools.filter { it.group == g }
-            val cols = if (list.size <= 3) max(2, list.size) else if (list.size <= 8) 4 else 4
-            grid(sheet, cols, list.map { t -> tile(t.icon, act.getString(t.short), groupColor(g), 74f, 30f, t.viewId) { pickTool(t) }.also { it.isSelected = t === tool } })
+            sheetHeader(act.getString(groupLabel(g)), true)
+            val list = ArrayList(tools.filter { it.group == g })
+            // (the station building belongs to the lifts as much as to the buildings)
+            if (g == GROUP_LIFTS) toolById("build:station")?.let { list.add(4.coerceAtMost(list.size), it) }
+            val cols = if (list.size <= 3) max(2, list.size) else if (list.size == 5 || list.size == 6) 3 else 4
+            grid(sheet, cols, list.map { t ->
+                tile(t.icon, act.getString(t.short), groupColor(t.group), 76f, 34f, t.viewId, true) { pickTool(t) }.also { it.isSelected = t === tool }
+            })
         }
         showSheet(true)
     }
@@ -505,6 +599,8 @@ internal class EditController(
         if (show) {
             select(null)
             hideSnack()
+        } else {
+            pendingSpot = null
         }
         sheetOpen = show
         Ux.showSheet(sheet, show)
@@ -513,6 +609,16 @@ internal class EditController(
     }
 
     private fun pickTool(t: Tool) {
+        val spot = pendingSpot
+        val frame = host.frame()
+        if (spot != null && frame != null && (t.mode == Mode.POINT || t.mode == Mode.BUMP)) {
+            // picked for the spot of a long press: it lands right there
+            showSheet(false)
+            pushRecent(t)
+            Ux.confirm(panel)
+            placeChosen(t, frame, spot[0], spot[1])
+            return
+        }
         setTool(t)
         showSheet(false)
     }
@@ -528,6 +634,10 @@ internal class EditController(
     private fun setTool(t: Tool) {
         if (t !== tool) settleDraft()
         tool = t
+        // trees and rocks, brushes and lines stay in the hand; a building or a place is put down once
+        repeat = !singleShot(t)
+        hintUsed = false
+        autoEntered = false
         erasing = false
         if (areaMode == AREA_ERASE) areaMode = AREA_BRUSH
         pushRecent(t)
@@ -692,6 +802,7 @@ internal class EditController(
         }
         options.visibility = if (modesRow.visibility == View.VISIBLE || showR || showActions) View.VISIBLE else View.GONE
         updateSliderLabel()
+        updateBuildRow()
     }
 
     private fun setRange(lo: Float, hi: Float, value: Float) {
@@ -736,7 +847,11 @@ internal class EditController(
             sheetOpen -> act.getString(R.string.viewer_edit_hint_sheet)
             sel != null && sel.deviceId == host.ownId -> {
                 icon = "move"
-                act.getString(if (EditKind.isBump(sel.kind)) R.string.viewer_edit_hint_handles_bump else R.string.viewer_edit_hint_handles)
+                act.getString(
+                    if (EditKind.isBump(sel.kind)) R.string.viewer_edit_hint_handles_bump
+                    else if (sel.kind == EditKind.BUILDING) R.string.viewer_edit_hint_building
+                    else R.string.viewer_edit_hint_handles
+                )
             }
             sel != null -> {
                 icon = "people"
@@ -754,8 +869,9 @@ internal class EditController(
             }
             tool.mode == Mode.LINE -> act.getString(if (draftN == 0) R.string.viewer_edit_hint_lift else R.string.viewer_edit_hint_lift_top, name)
             tool.mode == Mode.PISTE -> act.getString(R.string.viewer_edit_hint_piste)
-            else -> act.getString(R.string.viewer_edit_hint_object, name)
+            else -> act.getString(if (hintUsed && repeat) R.string.viewer_edit_hint_place_more else R.string.viewer_edit_hint_place, name)
         }
+        updateTapHint()
         txtHint.text = text
         val d = EditIcons.drawable(icon, colPrimary, dp(20f))
         d.setBounds(0, 0, dp(20f), dp(20f))
@@ -763,10 +879,24 @@ internal class EditController(
         txtHint.visibility = View.VISIBLE
     }
 
+    /** The finger that taps "here" on the map: while a placing tool waits for its first tap. */
+    private fun updateTapHint() {
+        val on = editMode && showEdits && !sheetOpen && !overlay.menuOpen && selected == null && draftN == 0 && !hintUsed && coach == null &&
+            tool !== handTool && (tool.mode == Mode.POINT || tool.mode == Mode.BUMP || tool.mode == Mode.LINE)
+        if (on && !overlay.tapHint) {
+            locateBars()
+            overlay.tapHintText = act.getString(R.string.viewer_edit_tap_here)
+        }
+        overlay.tapHint = on
+    }
+
     // ------------------------------------------------------------------ snackbar
 
-    /** "Added forest" with an action (usually "undo"); goes away by itself. */
-    private fun snack(text: String, action: Int = 0, onAction: (() -> Unit)? = null) {
+    /**
+     * "Added forest" with an action (usually "undo"); goes away by itself. With a second action
+     * ("one more") it stays until the selection changes: it belongs to the object just placed.
+     */
+    private fun snack(text: String, action: Int = 0, action2: Int = 0, onAction2: (() -> Unit)? = null, onAction: (() -> Unit)? = null) {
         if (!editMode) return
         txtSnack.text = text
         if (action != 0 && onAction != null) {
@@ -780,6 +910,17 @@ internal class EditController(
         } else {
             btnSnack.visibility = View.GONE
         }
+        if (action2 != 0 && onAction2 != null) {
+            btnSnack2.setText(action2)
+            btnSnack2.visibility = View.VISIBLE
+            btnSnack2.setOnClickListener {
+                Ux.tick(it)
+                hideSnack()
+                onAction2()
+            }
+        } else {
+            btnSnack2.visibility = View.GONE
+        }
         (txtSnack.layoutParams as LinearLayout.LayoutParams).marginEnd = if (btnSnack.visibility == View.VISIBLE) 0 else dp(12f)
         if (snackBox.visibility != View.VISIBLE) {
             snackBox.visibility = View.VISIBLE
@@ -788,9 +929,13 @@ internal class EditController(
             snackBox.animate().alpha(1f).translationY(0f).setDuration(140L).start()
         }
         snackHide?.let { main.removeCallbacks(it) }
-        val r = Runnable { hideSnack() }
-        snackHide = r
-        main.postDelayed(r, if (onAction != null) 4500L else 2600L)
+        snackHide = null
+        snackSticky = onAction2 != null
+        if (!snackSticky) {
+            val r = Runnable { hideSnack() }
+            snackHide = r
+            main.postDelayed(r, if (onAction != null) 4500L else 2600L)
+        }
     }
 
     private fun snack(text: Int) = snack(act.getString(text))
@@ -802,6 +947,7 @@ internal class EditController(
     private fun hideSnack() {
         snackHide?.let { main.removeCallbacks(it) }
         snackHide = null
+        snackSticky = false
         snackBox.animate().cancel()
         snackBox.visibility = View.GONE
     }
@@ -810,7 +956,8 @@ internal class EditController(
 
     // ------------------------------------------------------------------ mode
 
-    fun setEditMode(on: Boolean) {
+    /** [quiet]: entered by a long press on the map - no picker, no guide; the quick menu follows. */
+    fun setEditMode(on: Boolean, quiet: Boolean = false) {
         if (on && host.frame() == null) {
             try {
                 android.widget.Toast.makeText(act, R.string.viewer_edit_no_data, android.widget.Toast.LENGTH_SHORT).show()
@@ -830,18 +977,27 @@ internal class EditController(
         overlay.closeMenu()
         overlay.clearTarget()
         overlay.clearRing()
+        btnHelp.visibility = if (on) View.VISIBLE else View.GONE
+        pendingSpot = null
+        autoEntered = false
+        repeat = true
+        hintUsed = false
         if (on) {
             if (!showEdits) setShowEdits(true)
             tool = handTool
             areaMode = AREA_BRUSH
             updateToolButton()
-            // the way in: "what do you want to add?" (the map itself stays free: a tap on it closes the sheet)
-            openSheet(-1)
-            if (!prefs.getBoolean(KEY_COACH_DONE, false)) showCoach(0)
+            if (!quiet) {
+                // the way in: "what do you want to add?" (the map itself stays free: a tap on it closes the sheet)
+                openSheet(-1)
+                if (!harness && !prefs.getBoolean(KEY_COACH_DONE, false)) showCoach(0)
+            }
         } else {
             select(null)
             sheetOpen = false
             sheet.visibility = View.GONE
+            buildRow.visibility = View.GONE
+            overlay.tapHint = false
             hideSnack()
             hideCoach(false)
             if (filter != 0) {
@@ -945,6 +1101,11 @@ internal class EditController(
 
     fun onTap(px: Float, py: Float) {
         if (!editMode) return
+        if (coach != null) {
+            // (the guide is in front: a tap beside it puts it away, nothing lands on the map)
+            hideCoach(true)
+            return
+        }
         if (overlay.menuOpen) {
             closeMenu()
             return
@@ -1004,6 +1165,7 @@ internal class EditController(
             snack(R.string.viewer_edit_off_map)
             return
         }
+        hintUsed = true
         placeAt(frame, x, y, tol)
     }
 
@@ -1014,17 +1176,23 @@ internal class EditController(
         when (tool.mode) {
             Mode.HAND -> {}
             Mode.POINT -> {
+                val t = tool
                 var snapped = false
-                if (tool.kind == EditKind.STATION) {
+                var rot = Float.NaN
+                if (t.kind == EditKind.STATION || (t.kind == EditKind.BUILDING && t.sub == BuildingType.STATION)) {
                     val s = snapToLift(x, y, tol)
                     if (s != null) {
                         x = s.x; y = s.y
                         snapped = true
+                        rot = alongTrace(s)
                     }
                 }
-                val e = placeObject(tool, frame, x, y)
+                val single = !repeat && singleShot(t)
+                val e = placeObject(t, frame, x, y, rot, if (single) t else null)
+                if (single) disarm()
                 if (snapped) Ux.confirm(panel)
-                if (tool.kind == EditKind.NOTE) showDetails(e)
+                if (t.kind == EditKind.NOTE) showDetails(e)
+                updateHint()
             }
             Mode.BUMP -> placeObject(tool, frame, x, y)
             Mode.AREA -> if (areaMode == AREA_POLYGON) {
@@ -1062,18 +1230,95 @@ internal class EditController(
         }
     }
 
-    /** One object of a point or height tool at (x, y); it stays selected so its handles are right there. */
-    private fun placeObject(t: Tool, frame: Enu, x: Float, y: Float): MapEditEntity {
+    /**
+     * One object of a point or height tool at (x, y); it stays selected so its handles are right there.
+     * [rot]: the bearing a building should face (NaN = down the slope, towards whoever looks at it);
+     * [again]: the tool that "one more" in the snackbar arms (a single-shot placement).
+     */
+    private fun placeObject(t: Tool, frame: Enu, x: Float, y: Float, rot: Float = Float.NaN, again: Tool? = null): MapEditEntity {
         val e = if (t.mode == Mode.BUMP) {
             val r = bumpRadius.toDouble()
             val h = min(bumpHeight, maxBumpHeight(bumpRadius)).toDouble()
             newRow(t.kind, frame, x, y, r, if (t.kind == EditKind.HILL) h else -h, "", "")
+        } else if (t.kind == EditKind.BUILDING) {
+            val base = buildSpecs[t.sub] ?: BuildingSpec.preset(t.sub)
+            val spec = base.copy(type = t.sub, rotationDeg = if (rot.isNaN()) facing(x, y) else rot, name = "")
+            spec.applyTo(newRow(t.kind, frame, x, y, null, null, "", ""))
         } else {
             val sub = if (t.kind == EditKind.STATION) stationRole else t.sub
             newRow(t.kind, frame, x, y, null, null, "", EditMeta(sub = sub).encode())
         }
-        add(e)
+        add(e, null, true, again)
         return e
+    }
+
+    /** Places [t] at a spot that was chosen before the tool was (quick menu, picker opened for a spot). */
+    private fun placeChosen(t: Tool, frame: Enu, x0: Float, y0: Float) {
+        var x = x0
+        var y = y0
+        var rot = Float.NaN
+        if (t.kind == EditKind.BUILDING && t.sub == BuildingType.STATION) {
+            val s = snapToLift(x, y, tolerance())
+            if (s != null) {
+                x = s.x; y = s.y
+                rot = alongTrace(s)
+            }
+        }
+        autoEntered = false
+        hintUsed = true
+        val e = placeObject(t, frame, x, y, rot, if (singleShot(t)) t else null)
+        if (t.kind == EditKind.NOTE) showDetails(e)
+        updateHint()
+    }
+
+    /** Lets go of a single-shot tool after it placed its object (which stays selected). */
+    private fun disarm() {
+        tool = handTool
+        repeat = true
+        updateToolButton()
+        updateOptions()
+        updateMagnets()
+    }
+
+    /** "One more": the tool is armed again and now stays armed. */
+    private fun armAgain(t: Tool) {
+        setTool(t)
+        repeat = true
+        updateHint()
+    }
+
+    /**
+     * Which way a new building faces: down the slope when there is one (a chalet looks into the
+     * valley), otherwise towards the camera, so that its front is what the user sees. Whole 5 degrees.
+     */
+    private fun facing(x: Float, y: Float): Float {
+        val d = 12f
+        val gx = groundZ(x + d, y) - groundZ(x - d, y)
+        val gy = groundZ(x, y + d) - groundZ(x, y - d)
+        val slope = hypot(gx, gy) / (2f * d)
+        var deg = if (!slope.isNaN() && slope > 0.05f) {
+            Math.toDegrees(kotlin.math.atan2(-gx.toDouble(), -gy.toDouble())).toFloat()
+        } else {
+            camera.currentHeading() + 180f
+        }
+        deg = (deg / 5f).roundToInt() * 5f
+        deg %= 360f
+        if (deg < 0f) deg += 360f
+        return deg
+    }
+
+    /** The bearing from the end of a detected lift line that [hit] snapped to along that line (NaN when unknown). */
+    private fun alongTrace(hit: EditSnap.Hit): Float {
+        val p = host.liftTraces().getOrNull(hit.trace) ?: return Float.NaN
+        val n = p.size / 3
+        if (n < 2) return Float.NaN
+        // from the nearer end towards the other one
+        val d0 = hypot(hit.x - p[0], hit.y - p[1])
+        val d1 = hypot(hit.x - p[(n - 1) * 3], hit.y - p[(n - 1) * 3 + 1])
+        val from = if (d0 <= d1) 0 else n - 1
+        val to = if (d0 <= d1) n - 1 else 0
+        val deg = Math.toDegrees(kotlin.math.atan2((p[to * 3] - p[from * 3]).toDouble(), (p[to * 3 + 1] - p[from * 3 + 1]).toDouble())).toFloat()
+        return if (deg < 0f) deg + 360f else deg
     }
 
     private fun snapToLift(x: Float, y: Float, tol: Float): EditSnap.Hit? {
@@ -1090,6 +1335,17 @@ internal class EditController(
      * exact spot under the magnifier and the object lands when it lifts.
      */
     fun holdStart(px: Float, py: Float): Boolean {
+        if (coach != null) return false
+        if (!editMode) {
+            // a long press on the NORMAL map: "add something here" - the editor opens on its quick menu
+            if (harness || !host.canQuickAdd()) return false
+            host.frame() ?: return false
+            val h0 = host.pickGround(px, py) ?: return false
+            if (!host.nearMap(h0[0], h0[1])) return false
+            setEditMode(true, true)
+            if (!editMode) return false
+            autoEntered = true
+        }
         if (!editMode || !showEdits || sheetOpen || overlay.menuOpen || painting) return false
         if (paintActive()) return false
         val frame = host.frame() ?: return false
@@ -1100,11 +1356,14 @@ internal class EditController(
             snack(R.string.viewer_edit_off_map)
             return false
         }
+        hintUsed = true
+        overlay.tapHint = false
         if (tool.mode == Mode.HAND) {
             val near = findNear(frame, x, y, tolerance()) { visible(it) }
             if (near != null) {
                 // a long press on something is just a (firm) way to select it
                 Ux.confirm(panel)
+                autoEntered = false
                 select(near)
                 return false
             }
@@ -1195,35 +1454,58 @@ internal class EditController(
     private fun openQuickMenu(px: Float, py: Float, x: Float, y: Float) {
         menuX = x
         menuY = y
-        // the things one most likely wants to drop on a spot: what was used last, then the classics
-        val ids = ArrayList<String>()
-        for (id in recents) {
-            val t = toolById(id) ?: continue
-            if (t.mode == Mode.POINT || t.mode == Mode.BUMP) ids.add(id)
-        }
-        for (id in arrayOf("TREE", "poi:restaurant", "HILL", "NOTE", "ROCK", "STATION", "poi:meet", "VALLEY")) if (!ids.contains(id)) ids.add(id)
-        menuTools = ids.take(6).mapNotNull { toolById(it) }
+        // always the same ring, so that the thumb learns it: the things one drops on a spot, and "more"
+        val list = ArrayList<Tool?>()
+        for (id in QUICK_MENU) toolById(id)?.let { list.add(it) }
+        list.add(null)
+        menuTools = list
         select(null)
         locateBars()
-        overlay.openMenu(px, py, menuTools.map { t -> EditOverlayView.MenuItem(t.id, t.icon, act.getString(t.short), groupColor(t.group)) })
+        overlay.openMenu(
+            px, py,
+            menuTools.map { t ->
+                if (t == null) EditOverlayView.MenuItem("more", "more", act.getString(R.string.viewer_edit_more), colText)
+                else EditOverlayView.MenuItem(t.id, t.icon, act.getString(t.short), groupColor(t.group))
+            },
+        )
         hideSnack()
         updateHint()
     }
 
+    /** Closes the quick menu without a choice. An editor that only opened for it (long press on the map) closes too. */
     private fun closeMenu() {
         overlay.closeMenu()
+        if (autoEntered) {
+            autoEntered = false
+            setEditMode(false)
+            return
+        }
         updateHint()
     }
 
     private fun chooseMenu(i: Int) {
-        val t = menuTools.getOrNull(i)
-        closeMenu()
-        val frame = host.frame() ?: return
-        if (t == null) return
+        if (i !in menuTools.indices) {
+            closeMenu()
+            return
+        }
+        val t = menuTools[i]
+        overlay.closeMenu()
+        autoEntered = false
+        val frame = host.frame()
+        if (frame == null) {
+            updateHint()
+            return
+        }
+        if (t == null) {
+            // "more ...": the whole picker, for this very spot
+            Ux.tick(panel)
+            pendingSpot = floatArrayOf(menuX, menuY)
+            openSheet(-1)
+            return
+        }
         Ux.confirm(panel)
         pushRecent(t)
-        val e = placeObject(t, frame, menuX, menuY)
-        if (t.kind == EditKind.NOTE) showDetails(e)
+        placeChosen(t, frame, menuX, menuY)
     }
 
     // ------------------------------------------------------------------ touch: handles
@@ -1253,6 +1535,14 @@ internal class EditController(
             EditKind.isBump(s.kind) -> EditConsensus.signedHeightOf(s)
             else -> (s.heightDeltaM ?: -valleyDepth.toDouble()).toFloat()
         }
+        if (s.kind == EditKind.BUILDING) {
+            val frame = host.frame()
+            if (frame != null) {
+                grabRot0 = BuildingSpec.fromRow(s).rotationDeg
+                grabAng0 = Math.toDegrees(kotlin.math.atan2((h.x - frame.east(s.lon)), (h.y - frame.north(s.lat)))).toFloat()
+            }
+        }
+        buildRow.visibility = View.GONE
         grabChanged = false
         grabSnap = false
         overlay.activeHandle = h
@@ -1319,6 +1609,7 @@ internal class EditController(
                 bumpHeight = abs(EditConsensus.signedHeightOf(s))
                 bumpRadius = EditConsensus.radiusOf(s)
             }
+            if (s != null && s.kind == EditKind.BUILDING) BuildingSpec.fromRow(s).let { buildSpecs[it.type] = it }
         }
         refreshSelection()
     }
@@ -1393,8 +1684,29 @@ internal class EditController(
                     val d = hypot(x - grabX0, y - grabY0)
                     label = act.getString(R.string.viewer_edit_moved_m, d.roundToInt())
                 }
+                EditOverlayView.H_ROTATE -> {
+                    // the building turns with the finger around its middle, in steps of five degrees
+                    val cx = frame.east(cur.lon).toFloat()
+                    val cy = frame.north(cur.lat).toFloat()
+                    if (hypot(x - cx, y - cy) < 0.5f) return
+                    val ang = Math.toDegrees(kotlin.math.atan2((x - cx).toDouble(), (y - cy).toDouble())).toFloat()
+                    var rot = (((grabRot0 + ang - grabAng0) / 5f).roundToInt() * 5f) % 360f
+                    if (rot < 0f) rot += 360f
+                    next = BuildingSpec.fromRow(cur).copy(rotationDeg = rot).applyTo(cur)
+                    label = act.getString(R.string.viewer_edit_rotated, rot.roundToInt())
+                }
                 EditOverlayView.H_RADIUS -> {
-                    if (EditKind.isBump(cur.kind)) {
+                    if (cur.kind == EditKind.BUILDING) {
+                        // the side walls (knob 0) or the back wall (knob 1) follow the finger; the middle stays
+                        val s = BuildingSpec.fromRow(cur)
+                        val dx = x - frame.east(cur.lon).toFloat()
+                        val dy = y - frame.north(cur.lat).toFloat()
+                        val v = if (h.index == 0) abs(dx * s.rightX() + dy * s.rightY()) else abs(dx * s.frontX() + dy * s.frontY())
+                        val side = ((v * 2f) * 2f).roundToInt() / 2f
+                        val n = (if (h.index == 0) s.copy(widthM = side) else s.copy(lengthM = side)).sanitized()
+                        next = n.applyTo(cur)
+                        label = act.getString(R.string.viewer_edit_size_m, sizeText(n.widthM), sizeText(n.lengthM))
+                    } else if (EditKind.isBump(cur.kind)) {
                         val cx = frame.east(cur.lon).toFloat()
                         val cy = frame.north(cur.lat).toFloat()
                         val r = EditSnap.nice(hypot(x - cx, y - cy).coerceIn(10f, 500f))
@@ -1443,7 +1755,10 @@ internal class EditController(
             // the exact spot, magnified next to the finger
             if (overlay.projector?.project(x, y, groundZ(x, y), tmp) == true) {
                 val icon = if (type == EditOverlayView.H_MOVE && EditKind.isPoint(cur.kind)) EditIcons.key(cur.kind, EditMeta.parse(cur.note).sub) else null
-                if (type != EditOverlayView.H_RADIUS) overlay.setTarget(tmp[0], tmp[1], px, py, icon, snapped)
+                // (a building is its own cursor: no magnifier over it)
+                if (type != EditOverlayView.H_RADIUS && type != EditOverlayView.H_ROTATE && cur.kind != EditKind.BUILDING) {
+                    overlay.setTarget(tmp[0], tmp[1], px, py, icon, snapped)
+                }
             }
         }
         val n = next ?: return
@@ -1459,12 +1774,15 @@ internal class EditController(
         overlay.handles = list
     }
 
+    private fun sizeText(v: Float): String = if (v == kotlin.math.floor(v)) v.toInt().toString() else String.format(Locale.US, "%.1f", v)
+
     /** The row moved by (dx, dy) metres; a shape moves as a whole. */
     private fun shifted(e: MapEditEntity, frame: Enu, dx: Float, dy: Float): MapEditEntity {
         val ox = frame.east(e.lon).toFloat()
         val oy = frame.north(e.lat).toFloat()
         var geometry = e.geometry
-        if (geometry.isNotEmpty()) {
+        // (the geometry of a building is its description, not a list of points)
+        if (geometry.isNotEmpty() && e.kind != EditKind.BUILDING) {
             val pts = GeoCodec.toLocal(frame, geometry)
             var i = 0
             while (i + 1 < pts.size) {
@@ -1572,6 +1890,21 @@ internal class EditController(
                             out.add(Handle(EditOverlayView.H_HEIGHT, 0, m[0], m[1], groundZ(m[0], m[1]), lift))
                         }
                     }
+                }
+                e.kind == EditKind.BUILDING -> {
+                    // move: in front of the door; width: the right wall; length: the back wall;
+                    // turn: off the front-left corner
+                    val s = BuildingSpec.fromRow(e)
+                    val fx = s.frontX(); val fy = s.frontY()
+                    val sx = s.rightX(); val sy = s.rightY()
+                    val hw = s.widthM / 2f
+                    val hl = s.lengthM / 2f
+                    val out2 = max(3f, min(8f, host.metresPerPx() * 30f * density))
+                    fun at(type: Int, index: Int, px: Float, py: Float) = out.add(Handle(type, index, px, py, groundZ(px, py)))
+                    at(EditOverlayView.H_MOVE, 0, x + fx * (hl + out2), y + fy * (hl + out2))
+                    at(EditOverlayView.H_RADIUS, 0, x + sx * hw, y + sy * hw)
+                    at(EditOverlayView.H_RADIUS, 1, x - fx * hl, y - fy * hl)
+                    at(EditOverlayView.H_ROTATE, 0, x - sx * (hw + out2) + fx * (hl + out2), y - sy * (hw + out2) + fy * (hl + out2))
                 }
                 // a single object: the grip hangs just under its foot, so the object itself stays in view
                 else -> out.add(Handle(EditOverlayView.H_MOVE, 0, x, y, groundZ(x, y), -22f * density))
@@ -1921,20 +2254,40 @@ internal class EditController(
             note = note,
         )
 
-    /** A new row of mine: saved, announced ("added forest - undo"), popped, and selected with its handles. */
-    private fun add(e: MapEditEntity, text: String? = null, grab: Boolean = true) {
+    /**
+     * A new row of mine: saved, popped, selected with its handles, shown (the camera flies in when it
+     * would be too small to see) and announced: "added: house - one more - undo".
+     */
+    private fun add(e: MapEditEntity, text: String? = null, grab: Boolean = true, again: Tool? = null) {
         apply(Op(null, e), true)
         val frame = host.frame()
         if (frame != null) {
             val x = frame.east(e.lon).toFloat()
             val y = frame.north(e.lat).toFloat()
-            if (EditKind.isPoint(e.kind) || EditKind.isBump(e.kind)) overlay.pop(x, y, groundZ(x, y))
+            if (EditKind.isPoint(e.kind) || EditKind.isBump(e.kind)) {
+                overlay.pop(x, y, groundZ(x, y))
+                if (grab && !harness) {
+                    val size = when (e.kind) {
+                        EditKind.BUILDING -> BuildingSpec.fromRow(e).let { max(max(it.widthM, it.lengthM), it.heightM) }
+                        EditKind.TREE -> EditModel.TREE_M
+                        EditKind.ROCK -> EditModel.ROCK_M * 1.8f
+                        EditKind.PYLON, EditKind.STATION -> EditModel.PYLON_M
+                        else -> 0f
+                    }
+                    if (size > 0f) host.reveal(x, y, size)
+                }
+            }
         }
         Ux.tick(panel)
-        snackUndo(text ?: act.getString(R.string.viewer_edit_added, nameOf(e)))
         // what was just made is selected: its handles are right there to adjust it (not after a brush
         // stroke: there the next stroke follows, and a tap on the paint selects it when wanted)
         if (grab) select(rows.firstOrNull { it.editId == e.editId })
+        val said = text ?: act.getString(R.string.viewer_edit_added, nameOf(e))
+        if (again != null) {
+            snack(said, R.string.viewer_edit_undo_short, R.string.viewer_edit_another, { armAgain(again) }) { undo() }
+        } else {
+            snackUndo(said)
+        }
     }
 
     /**
@@ -2191,6 +2544,8 @@ internal class EditController(
 
     private fun select(e: MapEditEntity?) {
         val changed = selected?.editId != e?.editId
+        if (changed && snackSticky) hideSnack()
+        if (changed) buildPage = 0
         selected = e
         if (e != null && EditKind.isBump(e.kind)) previewId = e.editId
         if (e != null && sheetOpen) {
@@ -2206,6 +2561,7 @@ internal class EditController(
     /** Handles and action bar of the selected row, from its present state. */
     private fun refreshSelection(animate: Boolean = false) {
         val e = selected
+        updateBuildRow()
         if (e == null || !editMode) {
             anchor = null
             overlay.setHandles(emptyList(), false)
@@ -2230,6 +2586,176 @@ internal class EditController(
             anchor = floatArrayOf(x, y, groundZ(x, y))
         }
         refreshCard()
+    }
+
+    // ------------------------------------------------------------------ options of a selected building
+
+    private fun swatch(color: Int, sizeDp: Float): View {
+        val v = View(act)
+        val g = android.graphics.drawable.GradientDrawable()
+        g.shape = android.graphics.drawable.GradientDrawable.OVAL
+        g.setColor(0xFF000000.toInt() or color)
+        g.setStroke(dp(1.5f), 0xCCFFFFFF.toInt())
+        v.background = g
+        v.layoutParams = LinearLayout.LayoutParams(dp(sizeDp), dp(sizeDp))
+        return v
+    }
+
+    /** A chip of the building row: a picture ([icon]) or a colour dot, and a label. */
+    private fun buildChip(icon: String?, color: Int, label: String?, desc: String, selected: Boolean, id: Int, weight: Float, onClick: () -> Unit) {
+        val box = LinearLayout(act)
+        box.orientation = LinearLayout.HORIZONTAL
+        box.gravity = Gravity.CENTER
+        box.setBackgroundResource(R.drawable.viewer_chip_bg)
+        box.isSelected = selected
+        box.isClickable = true
+        box.isFocusable = true
+        if (id != View.NO_ID) box.id = id
+        box.contentDescription = desc
+        if (icon != null) {
+            val i = ImageView(act)
+            i.setImageDrawable(EditIcons.drawable(icon, colText, dp(22f)))
+            box.addView(i, LinearLayout.LayoutParams(dp(22f), dp(22f)))
+        } else {
+            box.addView(swatch(color, if (label == null) 26f else 20f))
+        }
+        if (label != null) {
+            val tv = TextView(act)
+            tv.text = label
+            tv.maxLines = 1
+            tv.setTextColor(colText)
+            tv.gravity = Gravity.CENTER_VERTICAL
+            TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(tv, 9, 13, 1, android.util.TypedValue.COMPLEX_UNIT_SP)
+            val lp = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(20f))
+            lp.marginStart = dp(6f)
+            box.addView(tv, lp)
+        }
+        box.setOnClickListener {
+            Ux.tick(it)
+            onClick()
+        }
+        val lp = if (weight > 0f) LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, weight) else LinearLayout.LayoutParams(dp(44f), ViewGroup.LayoutParams.MATCH_PARENT)
+        if (buildRow.childCount > 0) lp.marginStart = dp(5f)
+        buildRow.addView(box, lp)
+    }
+
+    private fun roofLabel(roof: String): Int = when (roof) {
+        RoofType.HIP -> R.string.viewer_roof_hip
+        RoofType.FLAT -> R.string.viewer_roof_flat
+        RoofType.SHED -> R.string.viewer_roof_shed
+        else -> R.string.viewer_roof_gable
+    }
+
+    /**
+     * The options of the selected building of mine, in one row above the bar: floors (- n +), the
+     * roof, the colour of the walls and of the roof. A tap on one of the last three swaps the row for
+     * its choices; picking one comes back. Every change is one undo step.
+     */
+    private fun updateBuildRow() {
+        val e = selected
+        val show = editMode && !sheetOpen && grab == null && e != null && e.kind == EditKind.BUILDING && e.deviceId == host.ownId
+        if (!show) {
+            if (buildRow.visibility != View.GONE) buildRow.visibility = View.GONE
+            buildRowKey = ""
+            return
+        }
+        val s = BuildingSpec.fromRow(e!!)
+        val key = e.editId + "/" + buildPage + "/" + s.floors + s.roof + s.wallColor + "/" + s.roofColor
+        if (key == buildRowKey && buildRow.visibility == View.VISIBLE) return
+        buildRowKey = key
+        buildRow.removeAllViews()
+        fun back() = buildChip("back_rtl", 0, null, act.getString(R.string.viewer_back), false, R.id.viewer_build_back, 0f) {
+            buildPage = 0
+            updateBuildRow()
+        }
+        when (buildPage) {
+            1 -> {
+                back()
+                for ((k, r) in RoofType.ALL.withIndex()) {
+                    val name = act.getString(roofLabel(r))
+                    buildChip("roof:$r", 0, name, name, r == s.roof, intArrayOf(R.id.viewer_opt_0, R.id.viewer_opt_1, R.id.viewer_opt_2, R.id.viewer_opt_3)[k], 1f) {
+                        buildPage = 0
+                        changeBuilding(act.getString(R.string.viewer_edit_changed_to, name)) { it.copy(roof = r) }
+                    }
+                }
+            }
+            2, 3 -> {
+                back()
+                val walls = buildPage == 2
+                for (c in if (walls) BuildingSpec.WALL_COLORS else BuildingSpec.ROOF_COLORS) {
+                    val on = c == (if (walls) s.wallColor else s.roofColor)
+                    buildChip(null, c, null, BuildingSpec.hex(c), on, View.NO_ID, 1f) {
+                        buildPage = 0
+                        changeBuilding(act.getString(R.string.viewer_edit_changed)) { if (walls) it.copy(wallColor = c) else it.copy(roofColor = c) }
+                    }
+                }
+            }
+            else -> {
+                // floors: - n +
+                val step = LinearLayout(act)
+                step.orientation = LinearLayout.HORIZONTAL
+                step.gravity = Gravity.CENTER
+                step.setBackgroundResource(R.drawable.viewer_chip_bg)
+                fun knob(icon: String, id: Int, desc: Int, delta: Int): ImageButton {
+                    val b = ImageButton(act)
+                    b.id = id
+                    b.setImageDrawable(EditIcons.drawable(icon, colText, dp(20f)))
+                    b.setBackgroundResource(android.R.color.transparent)
+                    b.contentDescription = act.getString(desc)
+                    val can = s.floors + delta in BuildingSpec.MIN_FLOORS..BuildingSpec.MAX_FLOORS
+                    b.alpha = if (can) 1f else 0.3f
+                    b.setOnClickListener {
+                        Ux.tick(it)
+                        if (can) {
+                            val n = s.floors + delta
+                            changeBuilding(if (n == 1) act.getString(R.string.viewer_build_floors_1) else act.getString(R.string.viewer_build_floors_n, n)) { it.copy(floors = n) }
+                        }
+                    }
+                    return b
+                }
+                step.addView(knob("minus", R.id.viewer_build_minus, R.string.viewer_build_floor_less, -1), LinearLayout.LayoutParams(dp(42f), ViewGroup.LayoutParams.MATCH_PARENT))
+                val tv = TextView(act)
+                tv.text = if (s.floors == 1) act.getString(R.string.viewer_build_floors_1) else act.getString(R.string.viewer_build_floors_n, s.floors)
+                tv.setTextColor(colText)
+                tv.textSize = 13f
+                tv.gravity = Gravity.CENTER
+                tv.maxLines = 1
+                step.addView(tv, LinearLayout.LayoutParams(dp(60f), ViewGroup.LayoutParams.WRAP_CONTENT))
+                step.addView(knob("plus", R.id.viewer_build_plus, R.string.viewer_build_floor_more, 1), LinearLayout.LayoutParams(dp(42f), ViewGroup.LayoutParams.MATCH_PARENT))
+                buildRow.addView(step, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT))
+                val roofName = act.getString(R.string.viewer_build_roof)
+                buildChip("roof:" + s.roof, 0, roofName, roofName + ": " + act.getString(roofLabel(s.roof)), false, R.id.viewer_build_roof, 1f) {
+                    buildPage = 1
+                    updateBuildRow()
+                }
+                val wallName = act.getString(R.string.viewer_build_walls)
+                buildChip(null, s.wallColor, wallName, wallName, false, R.id.viewer_build_wall, 1.1f) {
+                    buildPage = 2
+                    updateBuildRow()
+                }
+                val tilesName = act.getString(R.string.viewer_build_tiles)
+                buildChip(null, s.roofColor, tilesName, tilesName, false, R.id.viewer_build_tiles, 1.1f) {
+                    buildPage = 3
+                    updateBuildRow()
+                }
+            }
+        }
+        buildRow.visibility = View.VISIBLE
+    }
+
+    /** One change of the selected building of mine (one undo step); the next building of its type starts like it. */
+    private fun changeBuilding(said: String, change: (BuildingSpec) -> BuildingSpec) {
+        val cur = selected ?: return
+        if (cur.kind != EditKind.BUILDING || cur.deviceId != host.ownId) return
+        val s = BuildingSpec.fromRow(cur)
+        val n = change(s).sanitized()
+        if (n == s) {
+            updateBuildRow()
+            return
+        }
+        buildSpecs[n.type] = n
+        apply(Op(cur, n.applyTo(cur)), true)
+        snackUndo(said)
     }
 
     private fun describe(e: MapEditEntity): String {
@@ -2357,6 +2883,15 @@ internal class EditController(
         val p = anchor
         if (card.visibility != View.VISIBLE || p == null || card.width == 0) return
         locateBars()
+        // (a building is tall on screen: its bar goes above the roof, not across the walls)
+        val sb = selected
+        if (sb != null && sb.kind == EditKind.BUILDING) {
+            val spec = BuildingSpec.fromRow(sb)
+            val pr0 = overlay.projector
+            if (pr0 != null && pr0.project(p[0], p[1], p[2] + spec.heightM / host.exaggeration().coerceAtLeast(1f), tmp2)) roofY = tmp2[1] else roofY = Float.NaN
+        } else {
+            roofY = Float.NaN
+        }
         val pr = overlay.projector ?: return
         var ax = overlay.width / 2f
         var ay = overlay.height / 2f
@@ -2364,7 +2899,7 @@ internal class EditController(
             ax = tmp[0]; ay = tmp[1]
         }
         // clear of the handles: above the highest of them, or below the lowest when there is no room
-        var top = ay
+        var top = if (roofY.isNaN()) ay else min(ay, roofY)
         var bottom = ay
         for (h in overlay.handles) {
             if (h.sx.isNaN()) continue
@@ -2376,7 +2911,7 @@ internal class EditController(
         val m = 8f * density
         // (a pin, a tree or a station stands on its point: the bar goes above the object, not across it)
         val s = selected
-        val tall = if (s != null && EditKind.isPoint(s.kind)) 52f * density else 0f
+        val tall = if (s != null && s.kind == EditKind.BUILDING) 0f else if (s != null && EditKind.isPoint(s.kind)) 52f * density else 0f
         var y = top - hgt - 30f * density - tall
         if (y < overlay.safeTop) y = bottom + 30f * density
         y = y.coerceIn(overlay.safeTop, max(overlay.safeTop, overlay.height - overlay.safeBottom - hgt))
@@ -2455,10 +2990,15 @@ internal class EditController(
                 else -> EditIcons.key(e.kind, c.sub)
             }
             val tint = if (e.kind == EditKind.PISTE) rgb(EditModel.pisteColor(c.sub)).let { if (c.sub == "black") 0xFFB8C2D6.toInt() else it } else colText
-            tile(key, act.getString(c.label), tint, 72f, 30f, View.NO_ID) {
+            // (line icons here: a piste is told apart by its colour, which a picture would not show)
+            tile(if (e.kind == EditKind.BUILDING) key else "line:$key", act.getString(c.label), tint, 72f, 30f, View.NO_ID) {
                 dialog?.dismiss()
                 val cur = rows.firstOrNull { it.editId == e.editId } ?: return@tile
                 var next = cur.copy(note = meta.copy(sub = c.sub).encode())
+                if (cur.kind == EditKind.BUILDING) {
+                    val old = BuildingSpec.fromRow(cur)
+                    next = (buildSpecs[c.sub] ?: BuildingSpec.preset(c.sub)).copy(type = c.sub, rotationDeg = old.rotationDeg, name = old.name).applyTo(cur)
+                }
                 // an area that becomes a valley gets a depth, one that stops being a valley loses it
                 if (cur.kind == EditKind.AREA) {
                     next = if (c.sub == AreaSub.VALLEY) next.copy(heightDeltaM = cur.heightDeltaM ?: -valleyDepth.toDouble()) else next.copy(heightDeltaM = null)
@@ -2497,7 +3037,9 @@ internal class EditController(
             .setPositiveButton(R.string.viewer_edit_save) { _, _ ->
                 val cur = rows.firstOrNull { it.editId == e.editId } ?: return@setPositiveButton
                 val m = EditMeta.parse(cur.note).copy(name = if (named) name.text.toString().trim() else meta.name, text = note.text.toString().trim())
-                val next = cur.copy(note = m.encode())
+                var next = cur.copy(note = m.encode())
+                // (the name of a building is also part of its description)
+                if (cur.kind == EditKind.BUILDING) next = BuildingSpec.fromRow(cur).copy(name = m.name).applyTo(next)
                 if (next != cur) {
                     apply(Op(cur, next), true)
                     snackUndo(act.getString(R.string.viewer_edit_changed))
@@ -2652,68 +3194,88 @@ internal class EditController(
         select(rows.firstOrNull { it.editId == e.editId })
     }
 
-    // ------------------------------------------------------------------ first-run coach
+    // ------------------------------------------------------------------ the guide ("how do I edit the map?")
 
-    /** Three short cards the first time the editor opens; "skip" or the last "got it" and never again. */
+    /**
+     * Three cards with a moving picture of the real gesture each ([EditGuideView]): pick what to add,
+     * tap the map, drag the handles. Shown the first time the editor opens and whenever "?" is tapped;
+     * "skip", the last "got it", "back" or a tap beside it put it away.
+     */
     private fun showCoach(step: Int) {
-        hideCoach(false)
         val titles = intArrayOf(R.string.viewer_coach_1_title, R.string.viewer_coach_2_title, R.string.viewer_coach_3_title)
         val texts = intArrayOf(R.string.viewer_coach_1, R.string.viewer_coach_2, R.string.viewer_coach_3)
-        val icons = arrayOf("tools", "pin", "move")
         if (step !in titles.indices) {
-            prefs.putBoolean(KEY_COACH_DONE, true)
+            hideCoach(true)
             return
         }
+        hideCoach(false)
+        if (sheetOpen) showSheet(false)
         val root: FrameLayout = act.findViewById(R.id.viewer_overlay)
         val box = LinearLayout(act)
         box.id = R.id.viewer_coach
         box.orientation = LinearLayout.VERTICAL
         box.layoutDirection = View.LAYOUT_DIRECTION_RTL
-        box.setBackgroundResource(R.drawable.viewer_sheet_bg)
-        box.setPadding(dp(18f), dp(14f), dp(12f), dp(8f))
-        box.elevation = dp(6f).toFloat()
+        box.setBackgroundResource(R.drawable.viewer_picker_bg)
+        box.setPadding(dp(14f), dp(14f), dp(14f), dp(8f))
+        box.elevation = dp(8f).toFloat()
         val head = LinearLayout(act)
         head.orientation = LinearLayout.HORIZONTAL
         head.gravity = Gravity.CENTER_VERTICAL
-        val icon = ImageView(act)
-        icon.setImageDrawable(EditIcons.drawable(icons[step], colPrimary, dp(28f)))
-        head.addView(icon, LinearLayout.LayoutParams(dp(28f), dp(28f)))
+        val kicker = TextView(act)
+        kicker.setText(R.string.viewer_guide_title)
+        kicker.textSize = 12.5f
+        kicker.setTextColor(colPrimary)
+        kicker.typeface = android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL)
+        head.addView(kicker, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).also { it.marginStart = dp(4f) })
+        // where we are: three dots
+        for (k in titles.indices) {
+            val dot = View(act)
+            val g = android.graphics.drawable.GradientDrawable()
+            g.shape = android.graphics.drawable.GradientDrawable.OVAL
+            g.setColor(if (k == step) colPrimary else 0x55FFFFFF)
+            dot.background = g
+            head.addView(dot, LinearLayout.LayoutParams(dp(if (k == step) 9f else 7f), dp(if (k == step) 9f else 7f)).also { it.marginStart = dp(6f) })
+        }
+        box.addView(head, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(24f)))
+        val picture = EditGuideView(act)
+        picture.step = step
+        picture.contentDescription = act.getString(titles[step])
+        box.addView(picture, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).also { it.topMargin = dp(8f) })
         val title = TextView(act)
-        title.setText(titles[step])
-        title.textSize = 16f
+        title.text = act.getString(R.string.viewer_coach_step, step + 1, titles.size) + "   " + act.getString(titles[step])
+        title.textSize = 18f
         title.setTextColor(colText)
         title.typeface = android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL)
-        val tlp = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
-        tlp.marginStart = dp(10f)
-        head.addView(title, tlp)
-        val stepTv = TextView(act)
-        stepTv.text = act.getString(R.string.viewer_coach_step, step + 1, titles.size)
-        stepTv.textSize = 12f
-        stepTv.setTextColor(colDim)
-        head.addView(stepTv)
-        box.addView(head)
+        box.addView(title, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).also {
+            it.topMargin = dp(12f)
+            it.marginStart = dp(4f)
+        })
         val body = TextView(act)
         body.setText(texts[step])
-        body.textSize = 14f
+        body.textSize = 14.5f
         body.setTextColor(colDim)
         body.setLineSpacing(0f, 1.2f)
-        body.setPadding(0, dp(8f), dp(6f), dp(2f))
-        box.addView(body)
+        body.minLines = 2
+        box.addView(body, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).also {
+            it.topMargin = dp(4f)
+            it.marginStart = dp(4f)
+            it.marginEnd = dp(4f)
+        })
         val row = LinearLayout(act)
         row.orientation = LinearLayout.HORIZONTAL
-        row.gravity = Gravity.END or Gravity.CENTER_VERTICAL
-        fun link(id: Int, text: Int, color: Int, onClick: () -> Unit): TextView {
+        row.gravity = Gravity.CENTER_VERTICAL
+        fun link(id: Int, text: Int, primary: Boolean, onClick: () -> Unit): TextView {
             val t = TextView(act)
             t.id = id
             t.setText(text)
-            t.textSize = 15f
-            t.setTextColor(color)
+            t.textSize = 15.5f
+            t.setTextColor(if (primary) colOnPrimary else colDim)
             t.gravity = Gravity.CENTER
             t.typeface = android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL)
-            t.setPadding(dp(16f), 0, dp(16f), 0)
+            t.setPadding(dp(22f), 0, dp(22f), 0)
             t.isClickable = true
             t.isFocusable = true
-            t.setBackgroundResource(R.drawable.viewer_chip_bg)
+            t.setBackgroundResource(if (primary) R.drawable.viewer_tool_btn_bg else R.drawable.viewer_chip_bg)
             t.setOnClickListener {
                 Ux.tick(it)
                 onClick()
@@ -2721,26 +3283,31 @@ internal class EditController(
             return t
         }
         val last = step == titles.size - 1
-        if (!last) row.addView(link(R.id.viewer_coach_skip, R.string.viewer_coach_skip, colDim) { hideCoach(true) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(44f)))
-        val nlp = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(44f))
-        nlp.marginStart = dp(8f)
-        row.addView(link(R.id.viewer_coach_next, if (last) R.string.viewer_coach_done else R.string.viewer_coach_next, colPrimary) { if (last) hideCoach(true) else showCoach(step + 1) }, nlp)
-        box.addView(row, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).also { it.topMargin = dp(6f) })
-        val lp = FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP)
-        lp.topMargin = dp(108f)
-        lp.marginStart = dp(12f)
-        lp.marginEnd = dp(12f)
+        if (!last) row.addView(link(R.id.viewer_coach_skip, R.string.viewer_coach_skip, false) { hideCoach(true) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(46f)))
+        row.addView(View(act), LinearLayout.LayoutParams(0, 1, 1f))
+        row.addView(link(R.id.viewer_coach_next, if (last) R.string.viewer_coach_done else R.string.viewer_coach_next, true) { if (last) hideCoach(true) else showCoach(step + 1) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(46f)))
+        box.addView(row, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).also { it.topMargin = dp(12f) })
+        val lp = FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER_VERTICAL)
+        lp.marginStart = dp(10f)
+        lp.marginEnd = dp(10f)
+        lp.bottomMargin = dp(40f)
         root.addView(box, lp)
         box.alpha = 0f
-        box.animate().alpha(1f).setDuration(180L).start()
+        box.animate().alpha(1f).setDuration(160L).start()
         coach = box
+        updateTapHint()
     }
 
     private fun hideCoach(forGood: Boolean) {
         val c = coach
         coach = null
         if (c != null) (c.parent as? ViewGroup)?.removeView(c)
-        if (forGood) prefs.putBoolean(KEY_COACH_DONE, true)
+        if (forGood) {
+            prefs.putBoolean(KEY_COACH_DONE, true)
+            // back to where the guide interrupted: with nothing in the hand that is the picker
+            if (c != null && editMode && tool === handTool && selected == null && !sheetOpen && !overlay.menuOpen) openSheet(-1)
+        }
+        if (c != null && editMode) updateTapHint()
     }
 
     // ------------------------------------------------------------------ desk testing (debuggable builds)
@@ -2845,6 +3412,9 @@ internal class EditController(
         sb.append(";votes=").append(rows.count { it.deviceId == own && it.kind == EditKind.VOTE })
         sb.append(";undo=").append(undoStack.size)
         sb.append(";areaMode=").append(areaMode)
+        sb.append(";repeat=").append(if (repeat) 1 else 0)
+        sb.append(";hint=").append(if (overlay.tapHint) 1 else 0)
+        sb.append(";snack=").append(if (snackBox.visibility == View.VISIBLE) 1 else 0)
         val s = selected
         val frame = host.frame()
         if (s != null && frame != null) {
@@ -2856,6 +3426,11 @@ internal class EditController(
             sb.append(";selR=").append(s.radiusM ?: 0.0)
             sb.append(";selH=").append(s.heightDeltaM ?: 0.0)
             sb.append(";selN=").append(GeoCodec.decode(s.geometry).size / 2)
+            if (s.kind == EditKind.BUILDING) {
+                val b = BuildingSpec.fromRow(s)
+                sb.append(";selRot=").append(b.rotationDeg).append(";selW=").append(b.widthM).append(";selL=").append(b.lengthM)
+                sb.append(";selFloors=").append(b.floors).append(";selRoof=").append(b.roof)
+            }
             val t = merged.tallyOf(s.editId)
             sb.append(";selUp=").append(t.up).append(";selDown=").append(t.down).append(";selVote=").append(t.mine)
         }
@@ -2970,9 +3545,96 @@ internal class EditController(
         return mine.size
     }
 
-    /** Shows the first-run coach again (for looking at it; it stays "seen"). */
-    fun debugCoach() {
-        if (editMode) showCoach(0)
+    /** Shows the guide (for looking at it; it stays "seen"). */
+    fun debugCoach(step: Int = 0) {
+        if (editMode) showCoach(step)
+    }
+
+    /**
+     * Example buildings of the made-up device "demo" (never exported, never synced) at plausible places
+     * of the mountain on screen: a lift station at the foot of the lowest detected lift, a hotel and a
+     * chalet beside it, a hut where the highest lift arrives. Writing them again only refreshes them.
+     */
+    fun debugBuildings() {
+        val frame = host.frame() ?: return
+        val traces = host.liftTraces().filter { it.size >= 6 }
+        if (traces.isEmpty()) {
+            Log.i(GlUtil.TAG, "demo buildings: no lift line detected, nothing written")
+            return
+        }
+        val low = traces.minByOrNull { it[2] }!!
+        val high = traces.maxByOrNull { it[it.size - 1] }!!
+        val now = System.currentTimeMillis()
+        val out = ArrayList<MapEditEntity>()
+        fun bearing(dx: Float, dy: Float): Float = ((Math.toDegrees(kotlin.math.atan2(dx.toDouble(), dy.toDouble())) + 360.0) % 360.0).toFloat()
+        // off the pistes when possible: the candidate with the least run traffic under it
+        fun spot(x: Float, y: Float, ux: Float, uy: Float, dists: FloatArray): FloatArray {
+            var best = floatArrayOf(x + ux * dists[0], y + uy * dists[0])
+            var bestF = Float.MAX_VALUE
+            for (side in floatArrayOf(1f, -1f)) for (d in dists) {
+                val px = x + ux * d * side
+                val py = y + uy * d * side
+                if (height.ground(px, py, 0).isNaN()) continue
+                val f = host.pisteField(px, py).let { if (it.isNaN()) 0.5f else it }
+                if (f < bestF - 0.01f) {
+                    bestF = f
+                    best = floatArrayOf(px, py)
+                }
+            }
+            return best
+        }
+        fun add(id: String, spec: BuildingSpec, x: Float, y: Float) {
+            val row = MapEditEntity(
+                editId = "dbg-demo-$id", deviceId = DeviceIdentity.DEMO_DEVICE_ID, timeMs = now + out.size, kind = EditKind.BUILDING,
+                lat = frame.lat(y.toDouble()), lon = frame.lon(x.toDouble()),
+            )
+            out.add(spec.applyTo(row))
+        }
+        // the valley station of the lowest lift, its hall towards the line
+        val n = low.size / 3
+        val bx = low[0]; val by = low[1]
+        var dx = low[(n - 1) * 3] - bx
+        var dy = low[(n - 1) * 3 + 1] - by
+        val len = max(1f, hypot(dx, dy))
+        dx /= len; dy /= len
+        val st = BuildingSpec.preset(BuildingType.STATION).copy(rotationDeg = bearing(dx, dy), name = "Talstation")
+        add("station", st, bx - dx * st.lengthM * 0.5f, by - dy * st.lengthM * 0.5f)
+        // beside it, away from the line: the hotel, and a chalet a little further
+        val sx = dy; val sy = -dx
+        val h = spot(bx - dx * 25f, by - dy * 25f, sx, sy, floatArrayOf(55f, 75f, 95f))
+        add("hotel", BuildingSpec.preset(BuildingType.HOTEL).copy(rotationDeg = facing(h[0], h[1]), name = "Hotel Alpenblick"), h[0], h[1])
+        val c = spot(h[0] - dx * 45f, h[1] - dy * 45f, sx, sy, floatArrayOf(0f, 25f, 45f))
+        add("chalet", BuildingSpec.preset(BuildingType.HOUSE).copy(rotationDeg = facing(c[0], c[1]), name = "Chalet Anna"), c[0], c[1])
+        // the hut at the top of the highest lift
+        val m = high.size / 3
+        val tx = high[(m - 1) * 3]; val ty = high[(m - 1) * 3 + 1]
+        var ex = tx - high[0]; var ey = ty - high[1]
+        val el = max(1f, hypot(ex, ey))
+        ex /= el; ey /= el
+        val t = spot(tx + ex * 10f, ty + ey * 10f, ey, -ex, floatArrayOf(30f, 45f, 60f))
+        add("hut", BuildingSpec.preset(BuildingType.HUT).copy(rotationDeg = facing(t[0], t[1]), name = "Gipfelhütte"), t[0], t[1])
+        host.runEdit {
+            val db = AppDatabase.get(app)
+            var changed = 0
+            for (e in out) {
+                // (through the very path an import uses)
+                val rec = CsvFormat.decode(CsvFormat.mapEditLine(e))
+                if (rec is CsvFormat.Record.MapEdit && db.upsertMapEditIfNewer(rec.edit)) changed++
+            }
+            Log.i(GlUtil.TAG, "demo buildings: ${out.size} records, $changed changed the database")
+            main.post { reload() }
+        }
+    }
+
+    /** Removes the example buildings again. */
+    fun debugUnbuild() {
+        host.runEdit {
+            val db = AppDatabase.get(app)
+            val gone = db.mapEdits().allActive().filter { it.editId.startsWith("dbg-demo-") }
+            for (e in gone) db.upsertMapEditIfNewer(e.copy(id = 0, deleted = true, timeMs = System.currentTimeMillis()))
+            Log.i(GlUtil.TAG, "demo buildings: ${gone.size} withdrawn")
+            main.post { reload() }
+        }
     }
 
     /** Test harness: the first-run coach must not sit in the way of scripted taps. */
@@ -2987,6 +3649,21 @@ internal class EditController(
         const val GROUP_PLACES = 3
         const val GROUP_PISTE = 4
         const val GROUP_HAND = 5
+        const val GROUP_BUILD = 6
+
+        /** The categories of the picker, in the order they are shown. */
+        val GROUP_ORDER = intArrayOf(GROUP_AREA, GROUP_BUILD, GROUP_HEIGHT, GROUP_LIFTS, GROUP_PLACES, GROUP_PISTE)
+
+        /** The first page of the picker: what people add most, three to a row. */
+        val MAIN_TILES = arrayOf(
+            "TREE", "area:forest", "build:house",
+            "build:hut", "build:hotel", "build:station",
+            "lift:chair", "PISTE", "ROCK",
+            "area:cliff", "area:valley", "area:stream",
+        )
+
+        /** The ring of a long press (a sixth item, "more", opens the picker for that spot). */
+        val QUICK_MENU = arrayOf("TREE", "build:house", "build:hut", "ROCK", "HILL")
         const val AREA_BRUSH = 0
         const val AREA_ERASE = 1
         const val AREA_POLYGON = 2

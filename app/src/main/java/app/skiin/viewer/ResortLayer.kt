@@ -43,6 +43,8 @@ internal class ResortScene(val resort: Resort, val detail: ResortDetail, frame: 
         val closed: Boolean,
         val label: String,
         val lengthM: Float,
+        /** For a lift: its [app.skiin.resorts.ResortLift] type. */
+        val liftType: Int = 0,
     )
 
     class Geometry(val ribbons: FloatArray, val floats: Int, val labels: List<ResortLabelGl.Spec>)
@@ -70,7 +72,7 @@ internal class ResortScene(val resort: Resort, val detail: ResortDetail, frame: 
         var areaCount = 0
         for (r in detail.runs) for (l in r.lines) if (l.closed) areaCount++ else lineCount++
         drawAreas = areaCount > lineCount * 2
-        fun convert(l: ResortLine, kind: Int, label: String, seedAlong: Boolean) {
+        fun convert(l: ResortLine, kind: Int, label: String, seedAlong: Boolean, liftType: Int = 0) {
             val n = l.size
             val a = FloatArray(n * 3)
             var len = 0f
@@ -83,7 +85,7 @@ internal class ResortScene(val resort: Resort, val detail: ResortDetail, frame: 
                 if (y < minY) minY = y else if (y > maxY) maxY = y
                 if (i > 0) len += dist(a, i - 1, i)
             }
-            out.add(Line(a, n, kind, l.closed, label, len))
+            out.add(Line(a, n, kind, l.closed, label, len, liftType))
             // the ground is known at every vertex; along a run also between them (a run follows the
             // ground, a cable does not)
             for (i in 0 until n) {
@@ -108,7 +110,7 @@ internal class ResortScene(val resort: Resort, val detail: ResortDetail, frame: 
         }
         for (f in detail.lifts) {
             if (!f.isOperating) continue
-            for (l in f.lines) convert(l, KIND_LIFT, f.name, f.isSurface)
+            for (l in f.lines) convert(l, KIND_LIFT, f.name, f.isSurface, f.type)
         }
         for (ring in resort.rings) {
             val n = ring.size / 2
@@ -311,7 +313,7 @@ internal class ResortScene(val resort: Resort, val detail: ResortDetail, frame: 
         private const val SEED_STEP_M = 30f
         private const val DRAPE_STEP_M = 18f
         private const val LINE_RAISE_M = 1.2f
-        private const val CABLE_M = 7f
+        const val CABLE_M = 7f
         private const val MIN_LABEL_LEN_M = 180f
         private const val MAX_SEEDS = 90_000
         private const val FIT_MARGIN_M = 120f

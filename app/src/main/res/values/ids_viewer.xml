@@ -31,4 +31,16 @@
     <item name="viewer_coach" type="id" />
     <item name="viewer_coach_skip" type="id" />
     <item name="viewer_coach_next" type="id" />
+    <item name="viewer_tab_build" type="id" />
+    <item name="viewer_tool_house" type="id" />
+    <item name="viewer_tool_hut" type="id" />
+    <item name="viewer_tool_hotel" type="id" />
+    <item name="viewer_tool_station" type="id" />
+    <item name="viewer_tool_shed" type="id" />
+    <item name="viewer_build_minus" type="id" />
+    <item name="viewer_build_plus" type="id" />
+    <item name="viewer_build_roof" type="id" />
+    <item name="viewer_build_wall" type="id" />
+    <item name="viewer_build_tiles" type="id" />
+    <item name="viewer_build_back" type="id" />
 </resources>
