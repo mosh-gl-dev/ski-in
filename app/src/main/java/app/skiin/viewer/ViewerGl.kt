@@ -177,21 +177,30 @@ attribute vec2 aPos;
 varying vec2 vUv;
 void main() {
     vUv = aPos * 0.5 + 0.5;
-    gl_Position = vec4(aPos, 0.0, 1.0);
+    // on the far plane: the depth test keeps it off everything that is already drawn
+    gl_Position = vec4(aPos, 1.0, 1.0);
 }
 """
 
-    const val BG_FS = """
+    /**
+     * Backdrop: a blue-hour sky that is deepest at the top, with a wide soft light behind the place
+     * where the mountain stands and a darker floor below it. Dithered against banding.
+     */
+    val BG_FS = """
 precision mediump float;
 varying vec2 vUv;
 void main() {
-    vec3 top = vec3(0.016, 0.027, 0.063);
-    vec3 mid = vec3(0.043, 0.071, 0.125);
-    vec3 bot = vec3(0.082, 0.114, 0.208);
+    vec3 top = ${MapPalette.glsl(MapPalette.SKY_TOP)};
+    vec3 mid = ${MapPalette.glsl(MapPalette.SKY_MID)};
+    vec3 bot = ${MapPalette.glsl(MapPalette.SKY_BOTTOM)};
+    // (plain polynomials: this runs for every pixel of the screen, every frame)
     float t = vUv.y;
-    vec3 c = t < 0.5 ? mix(bot, mid, t * 2.0) : mix(mid, top, t * 2.0 - 2.0 + 1.0);
-    vec2 d = vUv - vec2(0.5, 0.45);
-    c *= 1.0 - 0.45 * dot(d, d);
+    float up = clamp(t * 1.72 - 0.72, 0.0, 1.0);
+    float down = clamp(1.0 - t * 1.72, 0.0, 1.0);
+    vec3 c = mix(mix(mid, top, up * up), bot, down * down);
+    vec2 d = (vUv - vec2(0.5, 0.52)) * vec2(1.0, 1.55);
+    float glow = clamp(1.0 - 1.5 * dot(d, d), 0.0, 1.0);
+    c = mix(c, ${MapPalette.glsl(MapPalette.SKY_GLOW)}, 0.72 * glow * glow);
     // dither against banding (interleaved gradient noise: no trigonometry)
     float n = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
     c += (n - 0.5) / 255.0;
@@ -200,7 +209,7 @@ void main() {
 """
 
     /** Fog / haze colour = middle of the background gradient. */
-    val FOG = floatArrayOf(0.043f, 0.071f, 0.125f)
+    val FOG = MapPalette.SKY_MID
 
     /** Per-device colours (12), rgb floats; also used by the legend. */
     val DEVICE_COLORS = intArrayOf(

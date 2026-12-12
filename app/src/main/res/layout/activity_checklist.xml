@@ -12,10 +12,12 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/skiin_bg"
-        android:minHeight="?attr/actionBarSize"
-        app:navigationIcon="?attr/homeAsUpIndicator"
+        android:background="@android:color/transparent"
+        android:minHeight="56dp"
+        app:navigationIcon="@drawable/ic_back"
+        app:navigationIconTint="@color/skiin_text"
         app:title="@string/title_checklist"
+        app:titleTextAppearance="@style/SkiIn.Text.Title"
         app:titleTextColor="@color/skiin_text" />
 
     <ScrollView
@@ -38,9 +40,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textAlignment="viewStart"
+                android:fontFamily="sans-serif-black"
                 android:textColor="@color/skiin_warn"
-                android:textSize="22sp"
-                android:textStyle="bold" />
+                android:textSize="24sp" />
 
             <TextView
                 android:id="@+id/intro"
@@ -52,7 +54,7 @@
                 android:text="@string/chk_intro"
                 android:textAlignment="viewStart"
                 android:textColor="@color/skiin_text_dim"
-                android:textSize="16sp" />
+                android:textSize="15sp" />
 
             <LinearLayout
                 android:id="@+id/rows"
@@ -64,14 +66,14 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnContinue"
-        style="@style/Widget.Material3.Button"
+        style="@style/SkiIn.Button.Primary"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginTop="8dp"
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="12dp"
-        android:minHeight="60dp"
+        android:minHeight="54dp"
         android:text="@string/chk_btn_continue"
-        android:textSize="19sp" />
+        android:textSize="17sp" />
 </LinearLayout>

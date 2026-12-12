@@ -82,6 +82,12 @@
             android:theme="@style/Theme.SkiIn.Immersive" />
 
         <activity
+            android:name=".stats.StatsActivity"
+            android:exported="false"
+            android:label="@string/title_stats"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <activity
             android:name=".avatar.AvatarEditorActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize|uiMode"
             android:exported="false"

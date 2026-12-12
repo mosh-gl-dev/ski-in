@@ -1,14 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    Ski-In design tokens: colours. One dark "blue hour" language for every screen:
+    deep navy grounds, ice-blue as the brand / action colour, warm amber as the accent
+    (lifts, highlights), and three clear state colours. Screens never hard-code a colour.
+-->
 <resources>
-    <color name="skiin_bg">#0B1220</color>
-    <color name="skiin_surface">#141D2F</color>
-    <color name="skiin_surface_high">#1D2942</color>
-    <color name="skiin_primary">#4FC3F7</color>
-    <color name="skiin_on_primary">#00263A</color>
-    <color name="skiin_secondary">#B388FF</color>
-    <color name="skiin_text">#E8EEF9</color>
-    <color name="skiin_text_dim">#9AA8C0</color>
+    <!-- grounds, from the window up to the highest layer -->
+    <color name="skiin_bg">#0A1120</color>
+    <color name="skiin_surface">#121B2E</color>
+    <color name="skiin_surface_high">#1A2640</color>
+    <color name="skiin_surface_top">#233253</color>
+    <color name="skiin_outline">#2C3B5E</color>
+    <color name="skiin_outline_soft">#1E2A45</color>
+
+    <!-- brand / action -->
+    <color name="skiin_primary">#5CC6FA</color>
+    <color name="skiin_on_primary">#032338</color>
+    <color name="skiin_primary_container">#123A5B</color>
+    <color name="skiin_on_primary_container">#CFEBFF</color>
+    <color name="skiin_secondary">#FFB84D</color>
+    <color name="skiin_on_secondary">#3B2500</color>
+
+    <!-- text -->
+    <color name="skiin_text">#EAF0FA</color>
+    <color name="skiin_text_dim">#93A3BF</color>
+    <color name="skiin_text_faint">#5F6F8C</color>
+
+    <!-- states -->
     <color name="skiin_ok">#4ADE80</color>
-    <color name="skiin_bad">#F87171</color>
-    <color name="skiin_warn">#FBBF24</color>
+    <color name="skiin_bad">#FF6B6B</color>
+    <color name="skiin_warn">#FFC24A</color>
+    <color name="skiin_ok_container">#12352A</color>
+    <color name="skiin_bad_container">#3D1B22</color>
+    <color name="skiin_warn_container">#3A2D12</color>
+
+    <!-- floating controls over the 3D map: dark glass with a hairline of light -->
+    <color name="skiin_glass">#E00C1424</color>
+    <color name="skiin_glass_light">#B80C1424</color>
+    <color name="skiin_glass_stroke">#24FFFFFF</color>
+    <color name="skiin_glass_pressed">#33FFFFFF</color>
+    <color name="skiin_scrim">#99050A14</color>
 </resources>

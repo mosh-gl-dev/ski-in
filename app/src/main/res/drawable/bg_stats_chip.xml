@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Choice chip of the statistics screen (day, metric): the selected one is lit in the brand colour. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/skiin_primary" />
+            <corners android:radius="100dp" />
+        </shape>
+    </item>
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/skiin_surface_top" />
+            <corners android:radius="100dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/skiin_surface" />
+            <corners android:radius="100dp" />
+            <stroke android:width="1dp" android:color="@color/skiin_outline_soft" />
+        </shape>
+    </item>
+</selector>

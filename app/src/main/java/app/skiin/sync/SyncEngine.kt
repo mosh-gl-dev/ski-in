@@ -269,8 +269,11 @@ object SyncEngine {
             var room = BATCH_ROWS - points.size
             val events = if (room > 0) db.events().pageAfterForDevice(self.deviceId, eventCursor, room) else emptyList()
             room -= events.size
-            val edits = if (room > 0) db.mapEdits().pageAfter(editCursor, room) else emptyList()
-            val rows = points.size + events.size + edits.size
+            // map edits of made-up test devices ("demo", "demo-friend1" ...) stay on this phone: the page
+            // moves the cursor past them, but they are not part of what is sent
+            val editPage = if (room > 0) db.mapEdits().pageAfter(editCursor, room) else emptyList()
+            val edits = editPage.filter { !DeviceIdentity.isDemo(it.deviceId) }
+            val rows = points.size + events.size + editPage.size
 
             val identityMark = "$url|${self.updatedMs}|${self.nickname}|${self.avatarJson.hashCode()}"
             val identityDirty = prefs.getString(K_IDENTITY_SENT, "") != identityMark
@@ -314,7 +317,7 @@ object SyncEngine {
             // The server stored (or already had) every row -> advance the cursors.
             if (points.isNotEmpty()) prefs.syncPointCursor = points.last().id
             if (events.isNotEmpty()) prefs.syncEventCursor = events.last().id
-            if (edits.isNotEmpty()) prefs.syncMapEditCursor = edits.last().id
+            if (editPage.isNotEmpty()) prefs.syncMapEditCursor = editPage.last().id
             prefs.putString(K_IDENTITY_SENT, identityMark)
             upPoints += points.size
             upEvents += events.size

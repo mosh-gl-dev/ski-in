@@ -41,7 +41,7 @@ internal class TerrainGl {
     private var uTexRect = -1; private var uAlt = -1; private var uLight = -1; private var uFogColor = -1
     private var uFog = -1; private var uTex = -1; private var uPiste = -1; private var uNoise = -1
     private var uTexSize = -1; private var uPxPerM = -1; private var uOrigin = -1; private var uTexelPx = -1
-    private var uBumpA = -1; private var uBumpB = -1
+    private var uBumpA = -1; private var uBumpB = -1; private var uLine = -1; private var uCord = -1
     private var aPos = -1; private var aExtra = -1
 
     /**
@@ -111,6 +111,8 @@ internal class TerrainGl {
             uPiste = GLES20.glGetUniformLocation(prog, "uPiste")
             uBumpA = GLES20.glGetUniformLocation(prog, "uBumpA")
             uBumpB = GLES20.glGetUniformLocation(prog, "uBumpB")
+            uLine = GLES20.glGetUniformLocation(prog, "uLineV")
+            uCord = GLES20.glGetUniformLocation(prog, "uCord")
             aPos = GLES20.glGetAttribLocation(prog, "aPos")
             aExtra = GLES20.glGetAttribLocation(prog, "aExtra")
         }
@@ -294,13 +296,15 @@ internal class TerrainGl {
      *
      * @param vp world -> clip (only for culling the tiles)
      * @param vpRel eye-relative world -> clip (the same camera without its translation)
+     * @param corduroy 0..1 strength of the groomed stripes of a close-up (0 = that part of the shader is skipped)
      */
     fun draw(
         vp: FloatArray, vpRel: FloatArray, ex: Float, ey: Float, ez: Float, zRef: Float, exag: Float,
         zLo: Float, zHi: Float, light: FloatArray, fogStart: Float, fogInv: Float, pistes: Boolean, pxPerM: Float,
+        density: Float, phase: Int = PHASE_ALL, corduroy: Float = 1f,
     ) {
         val m = mesh
-        drawnTiles = 0
+        if (phase != PHASE_RIM) drawnTiles = 0
         if (m == null) {
             if (pendingDelete.isNotEmpty()) {
                 val ids = IntArray(pendingDelete.size) { pendingDelete[it] }
@@ -327,6 +331,9 @@ internal class TerrainGl {
         GLES20.glUniform4f(uBumpA, preview[0], preview[1], preview[2], preview[3])
         GLES20.glUniform4f(uBumpB, preview[4], preview[5], preview[6], preview[7])
         GLES20.glUniform1f(uTexelPx, pxPerM * m.texCell)
+        // far-view piste lines: half width in pixels = x + y / (metres per pixel)^2.5
+        GLES20.glUniform3f(uLine, LINE_HALF_DP * density, LINE_WIDEN * density, pxPerM)
+        GLES20.glUniform1f(uCord, corduroy)
         // the detail texture repeats every NOISE_TILE_M metres: measuring from a snapped point near the
         // eye keeps its coordinates small (and exact) anywhere in the world
         GLES20.glUniform2f(
@@ -355,6 +362,8 @@ internal class TerrainGl {
             val g = tiles[i]
             if (g.vbo == 0) continue
             val t = g.t
+            if (phase == PHASE_OPAQUE && t.rim) continue
+            if (phase == PHASE_RIM && !t.rim) continue
             if (!visible(vp, t.minX, t.maxX, t.minY, t.maxY, (t.minZ - previewAbs - zRef) * exag, (t.maxZ + previewAbs - zRef) * exag)) continue
             val dx = (t.minX + t.maxX) * 0.5f - ex
             val dy = (t.minY + t.maxY) * 0.5f - ey
@@ -418,9 +427,16 @@ internal class TerrainGl {
         return !(left == 8 || right == 8 || bottom == 8 || top == 8 || near == 8 || far == 8)
     }
 
-    private companion object {
-        const val STRIDE = TerrainBuilder.VERT_FLOATS * 4
+    companion object {
+        /** Which tiles [draw] draws: all, only the opaque inside, or only the alpha-blended rim. */
+        const val PHASE_ALL = 0
+        const val PHASE_OPAQUE = 1
+        const val PHASE_RIM = 2
+        private const val STRIDE = TerrainBuilder.VERT_FLOATS * 4
         const val NOISE = 512
+        /** Half width (dp) of a piste line with the whole resort in view, and how fast it widens when zooming in. */
+        const val LINE_HALF_DP = 0.70f
+        const val LINE_WIDEN = 3.6f
         /** Metres covered by one repeat of the detail texture. */
         const val NOISE_TILE_M = 10f
         /** Amplitude per octave, from the coarsest (4 lattice cells per tile) to the finest. */
@@ -436,13 +452,14 @@ uniform vec2 uAlt;
 uniform vec2 uOrigin;
 uniform vec4 uBumpA;
 uniform vec4 uBumpB;
+uniform vec3 uLineV;
 attribute vec3 aPos;
 attribute vec4 aExtra;
+varying vec4 vZoom;
 varying vec3 vN;
-varying vec2 vUv;
+varying vec4 vUvC;
 varying vec4 vMisc;
-varying float vAlt;
-varying vec2 vW;
+varying vec3 vWA;
 varying vec3 vRel;
 void main() {
     // height suggestion being edited right now (zero when there is none)
@@ -455,11 +472,30 @@ void main() {
     vec3 rel = vec3(aPos.xy, (z - uZ0) * uExag) - uEye;
     gl_Position = uVP * vec4(rel, 1.0);
     vRel = rel;
-    vAlt = z * 0.02;
     vN = vec3(-slope.x * uExag, -slope.y * uExag, 1.0);
-    vUv = (aPos.xy - uTexRect.xy) * uTexRect.zw;
-    vW = aPos.xy - uOrigin;
-    vMisc = vec4(aExtra.z, length(rel), clamp((z - uAlt.x) * uAlt.y, 0.0, 1.0), aExtra.w);
+    // xy = position in the detail tile, z = altitude in contour steps
+    vWA = vec3(aPos.xy - uOrigin, z * 0.02);
+    // The corduroy of a groomed run follows the fall line. Its direction as cosine / sine of TWICE
+    // the angle of the slope (a smooth field, unlike the angle itself), fading out on flat ground:
+    // |x| weighs stripes along x or y, |y| stripes along one of the diagonals.
+    float sq = dot(slope, slope);
+    vec2 cord = vec2(slope.x * slope.x - slope.y * slope.y, 2.0 * slope.x * slope.y) / max(sq, 1e-6);
+    vUvC = vec4((aPos.xy - uTexRect.xy) * uTexRect.zw, cord * clamp(sq * 160.0, 0.0, 1.0));
+    float d = max(length(rel), 0.001);
+    vMisc = vec4(aExtra.z, d, clamp((z - uAlt.x) * uAlt.y, 0.0, 1.0), aExtra.w);
+    // Metres of ground per screen pixel here (uLineV.z = pixels per metre at distance 1): about 0.05
+    // in a close-up, 1 with a village in view, 3 to 5 with the whole resort. A slope seen at a flat
+    // angle shows more ground per pixel: the piste lines are widened by half of that, or lines that
+    // run across the view would thin out to nothing. Computed per vertex (it is smooth), so the
+    // fragment shader pays nothing for it:
+    //   x = metres per pixel, y = 1 / effective metres per pixel,
+    //   z = half width of a piste line in metres (unlimited up close, a hairline of constant width
+    //       on screen from afar), w = 0 near .. 1 far
+    float mpp = d / uLineV.z;
+    float facing = clamp(abs(dot(normalize(vN), rel)) / d, 0.25, 1.0);
+    float mppE = mpp * (0.5 + 0.5 / facing);
+    float m1 = max(mpp, 0.05);
+    vZoom = vec4(mpp, 1.0 / mppE, (uLineV.x + uLineV.y / (m1 * m1 * sqrt(m1))) * mppE, clamp((mpp - 1.0) * 0.55, 0.0, 1.0));
 }
 """
 
@@ -469,7 +505,7 @@ void main() {
          * sparkles up close. The pistes are thresholded from the field texture (see the class comment).
          * The rim of the surface (fade < 1) and the far distance dissolve into the haze colour.
          */
-        const val FS = """
+        val FS = """
 #ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
 #else
@@ -484,11 +520,12 @@ uniform vec2 uFog;
 uniform float uPiste;
 uniform float uPxPerM;
 uniform float uTexelPx;
+uniform float uCord;
+varying vec4 vZoom;
 varying vec3 vN;
-varying vec2 vUv;
+varying vec4 vUvC;
 varying vec4 vMisc;
-varying float vAlt;
-varying vec2 vW;
+varying vec3 vWA;
 varying vec3 vRel;
 
 // The piste fields, in three steps of rising cost:
@@ -539,21 +576,22 @@ vec4 fields(vec2 uv, float pxPerTexel) {
     return w0.y * r0 + w1.y * r1 + w2.y * r2 + w3.y * r3;
 }
 
-// 0..1 coverage of "field above 0.5" with a one-pixel soft edge; e = signed distance in pixels
-float cover(float v, out float e) {
+// 0..1 coverage of "field above thr" with a one-pixel soft edge; e = signed distance in pixels
+float cover(float v, float thr, out float e) {
 #ifdef DERIV
-    float w = max(fwidth(v), 0.00005);
+    // the true gradient length: exactly one pixel across the edge also in a flat, foreshortened view
+    float w = max(length(vec2(dFdx(v), dFdy(v))), 0.00005);
 #else
     float w = 0.05;
 #endif
-    e = (v - 0.5) / w;
+    e = (v - thr) / w;
     return clamp(e + 0.5, 0.0, 1.0);
 }
 
 void main() {
     float dist = vMisc.y;
     // ---- snow
-    vec4 n1 = texture2D(uNoise, vW * ${1f / NOISE_TILE_M});
+    vec4 n1 = texture2D(uNoise, vWA.xy * ${1f / NOISE_TILE_M});
     vec2 bump = (n1.rg - 0.5) * 0.42;
     float inv0 = inversesqrt(dot(vN, vN));
     vec3 nd = vec3(vN.xy + bump, vN.z);
@@ -575,33 +613,76 @@ void main() {
     lit += vec3(glint * 1.5);
 #ifdef DERIV
     // a faint contour line every 50 m of true altitude, about one pixel wide at any zoom
-    float cw = fwidth(vAlt);
-    float cl = abs(fract(vAlt - 0.5) - 0.5) / max(cw, 1e-5);
-    lit *= 1.0 - 0.17 * clamp(1.5 - cl, 0.0, 1.0) * clamp(2.0 - 4.0 * cw, 0.0, 1.0);
+    float cw = fwidth(vWA.z);
+    float cl = abs(fract(vWA.z - 0.5) - 0.5) / max(cw, 1e-5);
+    lit *= 1.0 - 0.11 * clamp(1.5 - cl, 0.0, 1.0) * clamp(2.0 - 4.0 * cw, 0.0, 1.0);
 #endif
     // ---- pistes
-    vec4 t = fields(vUv, uTexelPx / max(dist, 0.001));
+    vec4 t = fields(vUvC.xy, uTexelPx / max(dist, 0.001));
+    // Everything about the runs follows the zoom (vZoom, see the vertex shader) continuously:
+    //   close  - the true width on the ground, a crisp edge with a fine dark rim, groomed corduroy;
+    //   middle - the classic piste map;
+    //   far    - a slim, even line around the centre of each run (the A field), in calmer ink, so the
+    //            mountain stays a white relief with a drawing on it instead of bands of paint.
+    float mpp = vZoom.x;
+    float farK = vZoom.w;
     float er;
-    float run = cover(t.r, er) * uPiste;
+    float run = cover(t.r, 0.5, er) * uPiste;
+    run *= clamp((vZoom.z - t.a * ${TerrainBuilder.CENTRE_RANGE_M}) * vZoom.y + 0.5, 0.0, 1.0);
     float es;
-    float slow = cover(t.b, es) * (1.0 - run) * uPiste;
+    float slow = cover(t.b, 0.5, es) * (1.0 - run) * uPiste;
 #ifdef DERIV
     float gw = 1.0 / max(fwidth(t.g), 0.000004);
 #else
     float gw = 20.0;
 #endif
-    float red = clamp((t.g - ${TerrainBuilder.GRADE_CODE_RED}) * gw + 0.5, 0.0, 1.0);
-    float black = clamp((t.g - ${TerrainBuilder.GRADE_CODE_BLACK}) * gw + 0.5, 0.0, 1.0);
-    vec3 col = mix(mix(vec3(0.12, 0.45, 0.95), vec3(0.90, 0.14, 0.16), red), vec3(0.09, 0.09, 0.11), black);
-    // thin darker rim just inside the edge, only once a pixel is small enough to show it
-    // (the distance in pixels is only meaningful close to the edge itself)
-    float closeUp = clamp(uPxPerM / max(dist, 0.001) * 0.3, 0.0, 1.0);
-    float rim = clamp(1.5 - 0.5 * er, 0.0, 1.0) * closeUp * clamp(2.2 - 14.0 * abs(t.r - 0.5), 0.0, 1.0);
-    float rimS = clamp(1.5 - 0.5 * es, 0.0, 1.0) * closeUp * clamp(2.2 - 14.0 * abs(t.b - 0.5), 0.0, 1.0);
-    // the coloured runs get a calmer version of the snow relief, or they look blotchy
-    float tone = (0.55 + 0.55 * mix(lam0, lam, 0.5)) * mix(1.0, shade, 0.6);
-    vec3 c = mix(lit, vec3(0.56, 0.59, 0.63) * tone * (1.0 - 0.22 * rimS), slow * (0.50 + 0.25 * rimS));
-    c = mix(c, col * tone * (1.0 - 0.30 * rim) + vec3(glint * 0.4), run * max(t.a, 0.80 * rim));
+    vec3 c = lit;
+    // (most of the screen is plain snow: everything below is skipped there. The derivatives above
+    // are taken outside the branch, where they are defined)
+    if (run + slow > 0.001) {
+        float red = clamp((t.g - ${TerrainBuilder.GRADE_CODE_RED}) * gw + 0.5, 0.0, 1.0);
+        float black = clamp((t.g - ${TerrainBuilder.GRADE_CODE_BLACK}) * gw + 0.5, 0.0, 1.0);
+        vec3 col = mix(mix(${MapPalette.glsl(MapPalette.BLUE)}, ${MapPalette.glsl(MapPalette.RED)}, red), ${MapPalette.glsl(MapPalette.BLACK)}, black);
+        // from afar: a little less saturated and a touch lighter, like ink on paper
+        if (farK > 0.0) {
+            float lum = dot(col, vec3(0.30, 0.59, 0.11));
+            col = mix(col, col * 0.873 + (0.097 * lum + 0.03), farK);
+        }
+        // thin darker rim just inside the edge: full strength up close, a hairline at medium distance (it
+        // is what makes the edge read as drawn, not sprayed), gone with the whole resort in view
+        // (the distance in pixels is only meaningful close to the edge itself)
+        float closeUp = max(clamp(uPxPerM / max(dist, 0.001) * 0.3, 0.0, 1.0), 0.45 * (1.0 - farK));
+        float rim = clamp(1.5 - 0.5 * er, 0.0, 1.0) * closeUp * clamp(2.2 - 14.0 * abs(t.r - 0.5), 0.0, 1.0);
+        float rimS = clamp(1.5 - 0.5 * es, 0.0, 1.0) * closeUp * clamp(2.2 - 14.0 * abs(t.b - 0.5), 0.0, 1.0);
+        // the coloured runs get a calmer version of the snow relief, or they look blotchy; from afar they
+        // are flat ink (a line that darkens on every shaded slope reads as dirt)
+        float tone = (0.55 + 0.55 * mix(lam0, lam, 0.5)) * mix(1.0, shade, 0.6);
+        tone = mix(tone, 1.0, 0.75 * farK);
+        // groomed corduroy, only where a stripe is several pixels wide: fine ridges along the fall line.
+        // Four fixed stripe directions (wave vectors that are whole multiples of the detail tile, so
+        // nothing jumps when the tile origin moves) are blended by the direction of the slope (vUvC.zw,
+        // see the vertex shader); at most two of the four are in play. Triangle waves, no trigonometry:
+        // this runs for every pixel of a close-up.
+        float cord = clamp((0.11 - mpp) * 20.0, 0.0, 1.0) * run * uCord;
+        if (cord > 0.0) {
+            vec2 kA = vUvC.z > 0.0 ? vec2(0.0, 2.0) : vec2(2.0, 0.0);
+            vec2 kB = vUvC.w > 0.0 ? vec2(1.4, -1.4) : vec2(1.4, 1.4);
+            float wA = abs(fract(dot(vWA.xy, kA)) - 0.5);
+            float wB = abs(fract(dot(vWA.xy, kB)) - 0.5);
+            float aA = abs(vUvC.z);
+            float aB = abs(vUvC.w);
+            tone *= 1.0 + 0.144 * cord * (aA * wA + aB * wB - 0.25 * (aA + aB));
+        }
+        c = mix(lit, ${MapPalette.glsl(MapPalette.SLOW)} * tone * (1.0 - 0.22 * rimS), slow * (0.46 + 0.25 * rimS) * (1.0 - 0.45 * farK));
+        // an even coat right up to the edge: the edge is the one-pixel step of the coverage, not a fade
+        // of the paint
+        float coat = mix(0.90, 0.92, farK);
+        // ... except in a close-up: there a run is groomed snow with a wash of its colour (the grain and
+        // the light of the snow show through), held by the full-strength line along its edge
+        float wash = clamp((0.42 - mpp) * 3.2, 0.0, 1.0);
+        coat = mix(coat, mix(0.60, 0.96, rim), wash);
+        c = mix(c, col * tone * (1.0 - 0.30 * rim) + vec3(glint * 0.4), run * coat);
+    }
     // ---- haze, and the rim of the surface dissolves into whatever is behind it (plain alpha, no
     // discard: a shader that may discard loses the early depth test on every pixel of the surface)
     float fog = clamp((dist - uFog.x) * uFog.y, 0.0, 0.55);
@@ -667,7 +748,7 @@ internal class LiftGl {
     /** Expects depth test + depth writes on, blending off. [density] = pixels per dp. */
     fun draw(
         vpRel: FloatArray, ex: Float, ey: Float, ez: Float, zRef: Float, exag: Float,
-        viewW: Int, viewH: Int, pxPerM: Float, density: Float,
+        viewW: Int, viewH: Int, pxPerM: Float, density: Float, minHalfDp: Float = 1.25f,
     ) {
         val b = buf ?: return
         if (vertexCount == 0 || prog == 0 || aPos < 0 || aOther < 0 || aSide < 0) return
@@ -686,7 +767,7 @@ internal class LiftGl {
         GLES20.glUniform2f(uView, viewW.toFloat(), viewH.toFloat())
         // half width: a 0.9 m thick "cable" (drawn much thicker than a real one so that it reads),
         // between 1.25 dp and 3 dp on screen
-        GLES20.glUniform3f(uWidth, 0.45f * pxPerM, 1.25f * density, 3.0f * density)
+        GLES20.glUniform3f(uWidth, 0.45f * pxPerM, minHalfDp * density, 3.0f * density)
         GLES20.glBindBuffer(GLES20.GL_ARRAY_BUFFER, vbo)
         if (dirty) {
             b.position(0)

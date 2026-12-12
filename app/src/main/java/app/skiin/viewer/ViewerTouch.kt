@@ -45,6 +45,11 @@ internal class ViewerTouch(
         fun requestRender()
         /** A quick tap at view pixel (x, y). @return true if it was used. */
         fun onTap(x: Float, y: Float): Boolean
+        /**
+         * A single tap outside the edit mode at view pixel (x, y), reported once it is certain that it
+         * is not the first half of a double tap. @return true if something was tapped.
+         */
+        fun onSingleTap(x: Float, y: Float): Boolean = false
         /** True while taps place map edits: double-tap zoom is disabled, every tap is reported at once. */
         fun tapsAreEdits(): Boolean
         /** True while a one-finger drag draws on the map instead of panning it. */
@@ -101,6 +106,8 @@ internal class ViewerTouch(
     private var paintX = 0f
     private var paintY = 0f
 
+    private var singleTap: Runnable? = null
+    private val main = android.os.Handler(android.os.Looper.getMainLooper())
     private var lastTapTime = 0L
     private var lastTapX = 0f
     private var lastTapY = 0f
@@ -246,6 +253,14 @@ internal class ViewerTouch(
                             } else if (ev.eventTime - downTime <= TAP_MS) {
                                 lastTapTime = ev.eventTime
                                 lastTapX = x; lastTapY = y
+                                // a tap that no second tap follows is a single tap (e.g. on a skier)
+                                val stamp = lastTapTime
+                                val tx = x
+                                val ty = y
+                                singleTap?.let { main.removeCallbacks(it) }
+                                val r = Runnable { if (lastTapTime == stamp && mode == NONE) host.onSingleTap(tx, ty) }
+                                singleTap = r
+                                main.postDelayed(r, DOUBLE_TAP_MS + 20L)
                             }
                         }
                     }

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Illustration of the "3D map" card of the main screen. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="360dp" android:height="148dp" android:viewportWidth="360" android:viewportHeight="148">
+    <path android:pathData="M0,0 H360 V148 H0 Z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="0" android:startY="0" android:endX="360" android:endY="148"><item android:offset="0" android:color="#FF0F1B36" /><item android:offset="0.55" android:color="#FF16284C" /><item android:offset="1" android:color="#FF1C3A66" /></gradient></aapt:attr></path>
+    <!-- soft light behind the peak -->
+    <path android:pathData="M120,74 m-150,0 a150,110 0 1,0 300,0 a150,110 0 1,0 -300,0">
+        <aapt:attr name="android:fillColor"><gradient android:type="radial" android:centerX="118" android:centerY="80" android:gradientRadius="150">
+            <item android:offset="0" android:color="#663E78C8" /><item android:offset="1" android:color="#003E78C8" /></gradient></aapt:attr>
+    </path>
+    <!-- far ridge -->
+    <path android:fillColor="#FF27426F" android:pathData="M-10,148 L48,92 L78,112 L118,70 L168,118 L205,96 L262,148 Z" />
+    <!-- the mountain -->
+    <path android:pathData="M-6,148 L92,30 L122,60 L150,40 L236,148 Z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="60" android:startY="30" android:endX="150" android:endY="148"><item android:offset="0" android:color="#FFFFFFFF" /><item android:offset="1" android:color="#FFC3D2EC" /></gradient></aapt:attr></path>
+    <!-- shaded faces -->
+    <path android:fillColor="#3D3E5E9A" android:pathData="M92,30 L122,60 L112,96 L134,148 L60,148 L84,86 Z" />
+    <path android:fillColor="#333E5E9A" android:pathData="M150,40 L236,148 L176,148 L160,100 Z" />
+    <!-- pistes -->
+    <path android:fillColor="#00000000" android:strokeColor="#FFDC2F38" android:strokeWidth="4.5" android:strokeLineCap="round"
+        android:pathData="M95,40 C82,62 60,74 52,98 C46,116 30,126 22,146" />
+    <path android:fillColor="#00000000" android:strokeColor="#FF226EDB" android:strokeWidth="4.5" android:strokeLineCap="round"
+        android:pathData="M150,48 C150,70 176,82 170,104 C166,122 184,132 190,148" />
+    <path android:fillColor="#00000000" android:strokeColor="#FF226EDB" android:strokeWidth="4.5" android:strokeLineCap="round"
+        android:pathData="M52,98 C76,104 98,110 118,146" />
+    <!-- lift -->
+    <path android:fillColor="#00000000" android:strokeColor="#FFFAB02E" android:strokeWidth="2" android:strokeLineCap="round"
+        android:pathData="M138,146 L98,36" />
+    <path android:fillColor="#FFFAB02E" android:pathData="M96,34 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0 M138,146 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
+    <!-- stars (kept clear of the title) -->
+    <path android:fillColor="#88FFFFFF" android:pathData="M250,14 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0 M214,22 m-0.9,0 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0 M334,18 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0 M24,22 m-1,0 a1,1 0 1,0 2,0 a1,1 0 1,0 -2,0 M300,10 m-0.8,0 a0.8,0.8 0 1,0 1.6,0 a0.8,0.8 0 1,0 -1.6,0" />
+</vector>

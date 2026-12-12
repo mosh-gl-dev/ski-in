@@ -23,9 +23,9 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="@string/title_avatar"
+            android:fontFamily="sans-serif-black"
             android:textColor="@color/skiin_text"
-            android:textSize="24sp"
-            android:textStyle="bold" />
+            android:textSize="24sp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/avatar_done"
@@ -155,7 +155,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/avatar_random"
-                        style="@style/Widget.Material3.Button.TonalButton"
+                        style="@style/SkiIn.Button.Tonal"
                         android:layout_width="0dp"
                         android:layout_height="54dp"
                         android:layout_weight="2"
@@ -164,7 +164,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/avatar_reset"
-                        style="@style/Widget.Material3.Button.TextButton"
+                        style="@style/SkiIn.Button.Text"
                         android:layout_width="0dp"
                         android:layout_height="54dp"
                         android:layout_marginStart="8dp"

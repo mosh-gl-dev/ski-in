@@ -209,13 +209,20 @@ class ChecklistActivity : AppCompatActivity() {
             else -> R.color.skiin_warn
         }
         val color = ContextCompat.getColor(this, colorRes)
-        row.state.text = when {
-            item.ok -> "✓"
-            item.critical -> "✕"
-            else -> "!"
-        }
-        row.state.setTextColor(color)
-        row.card.strokeColor = color
+        // a tinted badge tells the state; only an open item gets a coloured frame
+        row.state.setImageResource(if (item.ok) R.drawable.ic_check else R.drawable.ic_alert)
+        row.state.imageTintList = android.content.res.ColorStateList.valueOf(color)
+        row.state.backgroundTintList = android.content.res.ColorStateList.valueOf(
+            ContextCompat.getColor(
+                this,
+                when {
+                    item.ok -> R.color.skiin_ok_container
+                    item.critical -> R.color.skiin_bad_container
+                    else -> R.color.skiin_warn_container
+                },
+            ),
+        )
+        row.card.strokeColor = if (item.ok) ContextCompat.getColor(this, R.color.skiin_outline_soft) else color
         row.title.text = item.title
         row.explanation.text = item.explanation
         row.explanation.visibility = if (item.explanation.isBlank()) View.GONE else View.VISIBLE

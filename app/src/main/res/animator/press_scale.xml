@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Press feedback shared by every tappable surface: a quick, small dip. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="true" android:state_pressed="true">
+        <set>
+            <objectAnimator android:duration="90" android:propertyName="scaleX" android:valueTo="0.955" android:valueType="floatType" />
+            <objectAnimator android:duration="90" android:propertyName="scaleY" android:valueTo="0.955" android:valueType="floatType" />
+        </set>
+    </item>
+    <item>
+        <set>
+            <objectAnimator android:duration="160" android:propertyName="scaleX" android:valueTo="1" android:valueType="floatType" />
+            <objectAnimator android:duration="160" android:propertyName="scaleY" android:valueTo="1" android:valueType="floatType" />
+        </set>
+    </item>
+</selector>

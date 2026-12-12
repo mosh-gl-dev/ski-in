@@ -424,7 +424,14 @@ internal class HeightSource(
     /** 0..1: how strongly this source covers (px, py). */
     fun cover(px: Float, py: Float): Float {
         val s = shape
-        if (s != null) return s.mask(px, py, slopeWidth)
+        if (s != null) {
+            if (s.isPolygon) return s.mask(px, py, slopeWidth)
+            // a brush stroke: full depth on its centreline, sloping out to its (effective) edge
+            if (px < s.minX - grow || px > s.maxX + grow || py < s.minY - grow || py > s.maxY + grow) return 0f
+            val t = 1f - s.lineDist(px, py) / slopeWidth
+            if (t <= 0f) return 0f
+            return t * t * (3f - 2f * t)
+        }
         val dx = px - x
         val dy = py - y
         val u2 = (dx * dx + dy * dy) / (r * r)
@@ -433,13 +440,37 @@ internal class HeightSource(
     }
 
     /**
-     * How far from the edge of an area the full depth is reached: a gentle flank (a brush stroke
-     * slopes all the way to its centreline), never a step the 10 m mesh could not show.
+     * How far from the edge of an area the full depth is reached: a gentle flank, never a step the 10 m
+     * mesh could not show. A polygon reaches its depth well before its middle; a brush stroke slopes
+     * all the way to its centreline and is never narrower than [MIN_STROKE_HALF_M] to each side (the
+     * mesh could not show a narrower trench at all).
      */
     private val slopeWidth: Float =
         if (shape == null) 0f
-        else if (shape.isPolygon) (kotlin.math.min(shape.maxX - shape.minX, shape.maxY - shape.minY) * 0.35f).coerceIn(15f, 60f)
-        else max(12f, shape.radius)
+        else if (shape.isPolygon) {
+            val small = kotlin.math.min(shape.maxX - shape.minX, shape.maxY - shape.minY)
+            kotlin.math.min((small * 0.35f).coerceIn(15f, 60f), max(4f, small * 0.42f))
+        } else max(MIN_STROKE_HALF_M, shape.radius)
+
+    /** How far the effect of a stroke reaches beyond the box of the shape as drawn. */
+    private val grow: Float = if (shape != null && !shape.isPolygon) max(0f, slopeWidth - shape.radius) else 0f
+
+    /**
+     * A trench narrower than about three mesh cells loses depth when the surface is smoothed: it is
+     * cut that much deeper, so that what is drawn has (about) the depth the author asked for.
+     */
+    val gain: Float =
+        if (shape != null && !shape.isPolygon && slopeWidth < 60f) 1f + Math.pow((15f / slopeWidth).toDouble(), 1.6).toFloat() else 1f
+
+    /** The box (x0, x1, y0, y1) outside of which this source changes nothing. */
+    fun bounds(out: FloatArray) {
+        val s = shape
+        if (s != null) {
+            out[0] = s.minX - grow; out[1] = s.maxX + grow; out[2] = s.minY - grow; out[3] = s.maxY + grow
+        } else {
+            out[0] = x - reach; out[1] = x + reach; out[2] = y - reach; out[3] = y + reach
+        }
+    }
 
     /** Beyond this many radii a bump has no effect. */
     val reach: Float get() = if (shape != null) 0f else r * REACH
@@ -447,6 +478,7 @@ internal class HeightSource(
     companion object {
         const val REACH2 = 1.7f
         val REACH = sqrt(REACH2)
+        const val MIN_STROKE_HALF_M = 15f
     }
 }
 
@@ -491,7 +523,7 @@ internal class HeightOverlay(val sources: List<HeightSource>, val authorCount: I
         for (s in sources) {
             val g = s.cover(x, y)
             if (g <= 0f) continue
-            sum[s.author] += s.h * g
+            sum[s.author] += s.h * s.gain * g
             val w = g * s.weight
             if (w > wt[s.author]) wt[s.author] = w
         }
@@ -629,6 +661,12 @@ internal object EditConsensus {
     const val CLUSTER_PLACE_M = 30f
     const val CLUSTER_STATION_M = 40f
     const val CLUSTER_LIFT_M = 60f
+
+    /**
+     * Two records of the SAME author only count as one object when they are this close (an accidental
+     * double tap). Further apart he meant two things: four trees in a row stay four trees.
+     */
+    const val SAME_AUTHOR_M = 3f
     const val DEFAULT_RADIUS_M = 60f
     const val DEFAULT_HEIGHT_M = 20f
     const val DEFAULT_PISTE_HALF_M = 12f
@@ -713,6 +751,7 @@ internal object EditConsensus {
         fun weightOf(id: String): Int = tally[id]?.score ?: 1
 
         val pointAccs = ArrayList<PointAcc>()
+        val pointGrid = PointGrid()
         val sources = ArrayList<HeightSource>()
         val areas = ArrayList<MArea>()
         val liftAccs = ArrayList<LiftAcc>()
@@ -720,7 +759,7 @@ internal object EditConsensus {
         val seeds = SeedSet()
 
         val sorted = rows.sortedBy { it.timeMs }
-        for (e in sorted) {
+        for (e in sorted) try {
             if (e.deleted || e.kind == EditKind.VOTE || e.editId in rejected) continue
             val x = enu.east(e.lon).toFloat()
             val y = enu.north(e.lat).toFloat()
@@ -743,21 +782,16 @@ internal object EditConsensus {
                     EditKind.STATION -> CLUSTER_STATION_M
                     else -> CLUSTER_PLACE_M
                 }
-                var acc: PointAcc? = null
-                for (c in pointAccs) {
-                    if (c.key != key) continue
-                    val dx = c.x() - x
-                    val dy = c.y() - y
-                    if (dx * dx + dy * dy <= reach * reach) {
-                        acc = c
-                        break
-                    }
-                }
+                // a note is free text: two notes are never "the same note"
+                var acc: PointAcc? = if (kind == EditKind.NOTE) null else pointGrid.find(key, reach, a, x, y)
                 if (acc == null) {
-                    acc = PointAcc(key, kind)
+                    acc = PointAcc(key, kind, reach)
                     pointAccs.add(acc)
+                } else {
+                    pointGrid.remove(acc)
                 }
                 acc.add(e, meta, a, w, x, y)
+                if (kind != EditKind.NOTE) pointGrid.put(acc)
                 seeds.add(x, y)
             } else if (kind == EditKind.AREA) {
                 val shape = shapeOf(e, enu) ?: continue
@@ -796,6 +830,9 @@ internal object EditConsensus {
                 pisteRows.add(PisteRow(e, meta, a, w, pts, half))
                 seeds.line(pts, pts.size / 2)
             }
+        } catch (t: Throwable) {
+            // one broken record must never take the rest of the map with it
+            badRecord(e.editId, t)
         }
 
         val points = ArrayList<MPoint>(pointAccs.size)
@@ -834,14 +871,30 @@ internal object EditConsensus {
         return Merged(points, areas, lifts, pistes, overlay, tally, rejected)
     }
 
+    /** Called for a record that could not be merged or drawn (set by the app to log it; tests leave it). */
+    @Volatile
+    var onBadRecord: ((String, Throwable) -> Unit)? = null
+
+    fun badRecord(id: String, t: Throwable) {
+        try {
+            onBadRecord?.invoke(id, t)
+        } catch (_: Throwable) {
+        }
+    }
+
     /**
      * The record closest to (x, y) for selecting it: objects and lines within [tol] metres, areas and
      * bumps when the point is inside them. Null when nothing is near. Votes are never returned.
+     * [shapes] (optional) supplies the decoded shape of a record, so a caller can cache them instead of
+     * having every geometry string parsed on every tap.
      */
-    fun findNear(rows: List<MapEditEntity>, enu: Enu, x: Float, y: Float, tol: Float, filter: ((MapEditEntity) -> Boolean)? = null): MapEditEntity? {
+    fun findNear(
+        rows: List<MapEditEntity>, enu: Enu, x: Float, y: Float, tol: Float,
+        shapes: ((MapEditEntity) -> Shape?)? = null, filter: ((MapEditEntity) -> Boolean)? = null,
+    ): MapEditEntity? {
         var best: MapEditEntity? = null
         var bestScore = Float.MAX_VALUE
-        for (e in rows) {
+        for (e in rows) try {
             if (e.deleted || e.kind == EditKind.VOTE) continue
             if (filter != null && !filter(e)) continue
             val score: Float
@@ -853,12 +906,14 @@ internal object EditConsensus {
                 if (d > reach) continue
                 score = 1.5f + d / reach
             } else if (e.kind == EditKind.AREA) {
-                val s = shapeOf(e, enu) ?: continue
+                val s = (if (shapes != null) shapes(e) else shapeOf(e, enu)) ?: continue
+                if (x < s.minX - tol || x > s.maxX + tol || y < s.minY - tol || y > s.maxY + tol) continue
                 val d = s.dist(x, y)
                 if (d > tol * 0.5f) continue
                 score = 1.2f + (if (d > 0f) 0.2f else 0f)
             } else if (EditKind.isLine(e.kind)) {
-                val s = shapeOf(e, enu) ?: continue
+                val s = (if (shapes != null) shapes(e) else shapeOf(e, enu)) ?: continue
+                if (x < s.minX - tol || x > s.maxX + tol || y < s.minY - tol || y > s.maxY + tol) continue
                 val d = s.lineDist(x, y)
                 val reach = tol + (if (e.kind == EditKind.PISTE) s.radius else 0f)
                 if (d > reach) continue
@@ -876,6 +931,8 @@ internal object EditConsensus {
                 bestScore = score
                 best = e
             }
+        } catch (t: Throwable) {
+            badRecord(e.editId, t)
         }
         return best
     }
@@ -924,33 +981,65 @@ internal object EditConsensus {
         var w = 1
     }
 
-    private class PointAcc(val key: String, val kind: String) {
-        val byAuthor = HashMap<Int, AuthorPos>()
+    /**
+     * One object in the making. Every author in it counts once, at the mean of his own (double-tapped)
+     * records; the weighted sums are kept up to date, so the position costs nothing to read.
+     */
+    private class PointAcc(val key: String, val kind: String, val reach: Float) {
+        private var authors = IntArray(2)
+        private var ax = DoubleArray(2)
+        private var ay = DoubleArray(2)
+        private var an = IntArray(2)
+        private var aw = IntArray(2)
+        var authorCount = 0
+            private set
+        private var totX = 0.0
+        private var totY = 0.0
+        private var totW = 0.0
+        var cellKey = 0L
         val sub = Vote()
         val name = Vote()
         val ids = ArrayList<String>(2)
         var hasName = false
 
-        fun x(): Float {
-            var s = 0f; var ws = 0f
-            for (p in byAuthor.values) {
-                s += p.w * p.sx / p.n; ws += p.w
-            }
-            return s / ws
+        fun x(): Float = (totX / totW).toFloat()
+
+        fun y(): Float = (totY / totW).toFloat()
+
+        private fun indexOf(author: Int): Int {
+            for (i in 0 until authorCount) if (authors[i] == author) return i
+            return -1
         }
 
-        fun y(): Float {
-            var s = 0f; var ws = 0f
-            for (p in byAuthor.values) {
-                s += p.w * p.sy / p.n; ws += p.w
-            }
-            return s / ws
+        /** Squared distance from (x, y) to where [author] himself put this object; -1 when he did not. */
+        fun ownDist2(author: Int, x: Float, y: Float): Float {
+            val i = indexOf(author)
+            if (i < 0) return -1f
+            val dx = (ax[i] / an[i]).toFloat() - x
+            val dy = (ay[i] / an[i]).toFloat() - y
+            return dx * dx + dy * dy
         }
 
         fun add(e: MapEditEntity, meta: EditMeta, author: Int, w: Int, x: Float, y: Float) {
-            val p = byAuthor.getOrPut(author) { AuthorPos() }
-            p.sx += x; p.sy += y; p.n++
-            if (w > p.w || p.n == 1) p.w = w
+            var i = indexOf(author)
+            if (i < 0) {
+                if (authorCount == authors.size) {
+                    val n = authorCount * 2
+                    authors = authors.copyOf(n); ax = ax.copyOf(n); ay = ay.copyOf(n); an = an.copyOf(n); aw = aw.copyOf(n)
+                }
+                i = authorCount++
+                authors[i] = author
+                ax[i] = 0.0; ay[i] = 0.0; an[i] = 0; aw[i] = w
+            } else {
+                totX -= aw[i] * ax[i] / an[i]
+                totY -= aw[i] * ay[i] / an[i]
+                totW -= aw[i]
+                if (w > aw[i]) aw[i] = w
+            }
+            ax[i] += x; ay[i] += y; an[i]++
+            totX += aw[i] * ax[i] / an[i]
+            totY += aw[i] * ay[i] / an[i]
+            totW += aw[i]
             sub.add(meta.sub, author, w, e.timeMs)
             if (meta.name.isNotBlank()) {
                 name.add(meta.name.trim(), author, w, e.timeMs)
@@ -961,8 +1050,59 @@ internal object EditConsensus {
 
         fun finish(): MPoint {
             var support = 0
-            for (p in byAuthor.values) support += p.w
-            return MPoint(kind, sub.winner(), x(), y(), if (hasName) name.winner() else "", support, byAuthor.size, ids)
+            for (i in 0 until authorCount) support += aw[i]
+            return MPoint(kind, sub.winner(), x(), y(), if (hasName) name.winner() else "", support, authorCount, ids)
+        }
+    }
+
+    /**
+     * Spatial hash of the objects in the making: finding the cluster a new record belongs to looks at
+     * the nine cells around it instead of at every object on the map (thousands of records stay cheap).
+     */
+    private class PointGrid {
+        private val cells = HashMap<Long, ArrayList<PointAcc>>()
+        private val keyIds = HashMap<String, Int>()
+
+        private fun cell(key: String, reach: Float, x: Float, y: Float, dx: Int, dy: Int): Long {
+            val id = keyIds.getOrPut(key) { keyIds.size }
+            val ix = Math.floor((x / reach).toDouble()).toLong() + dx
+            val iy = Math.floor((y / reach).toDouble()).toLong() + dy
+            return (id.toLong() shl 48) xor ((ix and 0xFFFFFFL) shl 24) xor (iy and 0xFFFFFFL)
+        }
+
+        /**
+         * The closest object of this [key] within [reach] of (x, y) that the record may join: one of
+         * other authors, or one where [author] himself already tapped within [SAME_AUTHOR_M].
+         */
+        fun find(key: String, reach: Float, author: Int, x: Float, y: Float): PointAcc? {
+            var best: PointAcc? = null
+            var bestD = reach * reach
+            for (dy in -1..1) {
+                for (dx in -1..1) {
+                    val list = cells[cell(key, reach, x, y, dx, dy)] ?: continue
+                    for (c in list) {
+                        if (c.key != key) continue
+                        val ex = c.x() - x
+                        val ey = c.y() - y
+                        val d = ex * ex + ey * ey
+                        if (d > bestD) continue
+                        val own = c.ownDist2(author, x, y)
+                        if (own >= 0f && own > SAME_AUTHOR_M * SAME_AUTHOR_M) continue
+                        bestD = d
+                        best = c
+                    }
+                }
+            }
+            return best
+        }
+
+        fun put(c: PointAcc) {
+            c.cellKey = cell(c.key, c.reach, c.x(), c.y(), 0, 0)
+            cells.getOrPut(c.cellKey) { ArrayList(2) }.add(c)
+        }
+
+        fun remove(c: PointAcc) {
+            cells[c.cellKey]?.remove(c)
         }
     }
 

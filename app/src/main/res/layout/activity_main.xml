@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Main status screen (UI role). -->
+<!--
+    Main screen (UI role). From the top: brand bar, status hero with the numbers of today,
+    the door to the 3D map, a grid of actions, recording details, gaps, start / stop.
+    Tokens: values/colors.xml, dimens.xml, themes.xml.
+-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/root"
@@ -12,10 +16,15 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/skiin_bg"
-        android:minHeight="?attr/actionBarSize"
+        android:background="@android:color/transparent"
+        android:minHeight="56dp"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        app:logo="@drawable/ic_brand"
         app:menu="@menu/menu_main"
         app:title="@string/app_name"
+        app:titleMarginStart="14dp"
+        app:titleTextAppearance="@style/SkiIn.Text.Display"
         app:titleTextColor="@color/skiin_text" />
 
     <ScrollView
@@ -23,299 +32,422 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:fillViewport="true">
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:scrollbars="none">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingStart="16dp"
-            android:paddingTop="4dp"
-            android:paddingEnd="16dp"
-            android:paddingBottom="24dp">
+            android:paddingStart="@dimen/screen_gutter"
+            android:paddingTop="@dimen/space_xs"
+            android:paddingEnd="@dimen/screen_gutter"
+            android:paddingBottom="@dimen/space_xl">
 
-            <!-- ============ big status ============ -->
-            <com.google.android.material.card.MaterialCardView
+            <!-- ============ status hero ============ -->
+            <LinearLayout
                 android:id="@+id/statusCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/skiin_surface"
-                app:cardCornerRadius="18dp"
-                app:cardElevation="0dp"
-                app:strokeColor="@color/skiin_warn"
-                app:strokeWidth="3dp">
+                android:background="@drawable/bg_hero"
+                android:orientation="vertical"
+                android:paddingStart="18dp"
+                android:paddingTop="18dp"
+                android:paddingEnd="18dp"
+                android:paddingBottom="14dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="18dp">
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
-                    <TextView
-                        android:id="@+id/statusTitle"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:textAlignment="viewStart"
-                        android:textColor="@color/skiin_warn"
-                        android:textSize="32sp"
-                        android:textStyle="bold" />
+                    <FrameLayout
+                        android:layout_width="52dp"
+                        android:layout_height="52dp">
 
-                    <TextView
-                        android:id="@+id/statusSub"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:textAlignment="viewStart"
-                        android:textColor="@color/skiin_text"
-                        android:textSize="17sp" />
+                        <View
+                            android:id="@+id/statusPulse"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/bg_dot" />
 
-                    <TextView
-                        android:id="@+id/nickname"
-                        android:layout_width="match_parent"
+                        <ImageView
+                            android:id="@+id/statusIcon"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/bg_dot"
+                            android:importantForAccessibility="no"
+                            android:padding="10dp"
+                            android:src="@drawable/ic_check" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:background="?attr/selectableItemBackground"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:minHeight="40dp"
-                        android:gravity="center_vertical"
-                        android:textAlignment="viewStart"
-                        android:textColor="@color/skiin_primary"
-                        android:textSize="17sp" />
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/statusTitle"
+                            style="@style/SkiIn.Text.Display"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textSize="25sp" />
+
+                        <TextView
+                            android:id="@+id/statusSub"
+                            style="@style/SkiIn.Text.BodyDim"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textSize="14sp" />
+                    </LinearLayout>
                 </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+
+                <!-- the numbers of today -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <include
+                        android:id="@+id/statToday"
+                        layout="@layout/item_stat"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1" />
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginBottom="6dp"
+                        android:background="@color/skiin_outline" />
+
+                    <include
+                        android:id="@+id/statLastFix"
+                        layout="@layout/item_stat"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1.25" />
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginBottom="6dp"
+                        android:background="@color/skiin_outline" />
+
+                    <include
+                        android:id="@+id/statAccuracy"
+                        layout="@layout/item_stat"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/nickname"
+                    style="@style/SkiIn.Text.Subtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_chip"
+                    android:clickable="true"
+                    android:drawablePadding="8dp"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:stateListAnimator="@animator/press_scale"
+                    android:textSize="14.5sp"
+                    app:drawableEndCompat="@drawable/ic_pencil_small"
+                    app:drawableStartCompat="@drawable/ic_avatar"
+                    app:drawableTint="@color/skiin_primary" />
+            </LinearLayout>
 
             <!-- ============ checklist warning banner ============ -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/banner"
-                style="@style/Widget.Material3.Button.TonalButton"
+                style="@style/SkiIn.Button.Tonal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="@dimen/space_m"
                 android:minHeight="56dp"
-                android:textColor="@color/skiin_bg"
-                android:textSize="16sp"
+                android:textAlignment="viewStart"
+                android:textColor="@color/skiin_warn"
+                android:textSize="15sp"
                 android:visibility="gone"
-                app:backgroundTint="@color/skiin_warn" />
+                app:backgroundTint="@color/skiin_warn_container"
+                app:cornerRadius="@dimen/radius_m"
+                app:icon="@drawable/ic_alert"
+                app:iconGravity="start"
+                app:iconPadding="10dp"
+                app:iconTint="@color/skiin_warn" />
 
-            <!-- ============ stats ============ -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:baselineAligned="false"
-                android:orientation="horizontal">
-
-                <include
-                    android:id="@+id/statLastFix"
-                    layout="@layout/item_stat"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginEnd="5dp"
-                    android:layout_weight="1" />
-
-                <include
-                    android:id="@+id/statAccuracy"
-                    layout="@layout/item_stat"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="5dp"
-                    android:layout_weight="1" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:baselineAligned="false"
-                android:orientation="horizontal">
-
-                <include
-                    android:id="@+id/statToday"
-                    layout="@layout/item_stat"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginEnd="5dp"
-                    android:layout_weight="1" />
-
-                <include
-                    android:id="@+id/statTotal"
-                    layout="@layout/item_stat"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="5dp"
-                    android:layout_weight="1" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:baselineAligned="false"
-                android:orientation="horizontal">
-
-                <include
-                    android:id="@+id/statMode"
-                    layout="@layout/item_stat"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginEnd="5dp"
-                    android:layout_weight="1" />
-
-                <include
-                    android:id="@+id/statBattery"
-                    layout="@layout/item_stat"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="5dp"
-                    android:layout_weight="1" />
-            </LinearLayout>
-
-            <!-- ============ buttons ============ -->
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnViewer"
-                style="@style/Widget.Material3.Button"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:minHeight="68dp"
-                android:text="@string/main_btn_viewer"
-                android:textSize="22sp" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:baselineAligned="false"
-                android:orientation="horizontal">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnExport"
-                    style="@style/Widget.Material3.Button.TonalButton"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="5dp"
-                    android:layout_weight="1"
-                    android:minHeight="60dp"
-                    android:text="@string/main_btn_export"
-                    android:textSize="18sp" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnImport"
-                    style="@style/Widget.Material3.Button.TonalButton"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="5dp"
-                    android:layout_weight="1"
-                    android:minHeight="60dp"
-                    android:text="@string/main_btn_import"
-                    android:textSize="18sp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:baselineAligned="false"
-                android:orientation="horizontal">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnChecklist"
-                    style="@style/Widget.Material3.Button.TonalButton"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="5dp"
-                    android:layout_weight="1"
-                    android:minHeight="60dp"
-                    android:text="@string/main_btn_checklist"
-                    android:textSize="18sp" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnAvatar"
-                    style="@style/Widget.Material3.Button.TonalButton"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="5dp"
-                    android:layout_weight="1"
-                    android:minHeight="60dp"
-                    android:text="@string/main_btn_avatar"
-                    android:textSize="18sp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:baselineAligned="false"
-                android:orientation="horizontal">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnSync"
-                    style="@style/Widget.Material3.Button.TonalButton"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="5dp"
-                    android:layout_weight="1"
-                    android:minHeight="60dp"
-                    android:text="@string/main_btn_sync"
-                    android:textSize="18sp" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnStartStop"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="5dp"
-                    android:layout_weight="1"
-                    android:minHeight="60dp"
-                    android:text="@string/main_btn_start"
-                    android:textSize="18sp" />
-            </LinearLayout>
-
-            <!-- ============ gaps ============ -->
+            <!-- ============ the door to the 3D map ============ -->
             <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btnViewer"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                app:cardBackgroundColor="@color/skiin_surface"
-                app:cardCornerRadius="14dp"
-                app:cardElevation="0dp"
-                app:strokeWidth="0dp">
+                android:layout_height="148dp"
+                android:layout_marginTop="@dimen/space_m"
+                android:clickable="true"
+                android:focusable="true"
+                android:stateListAnimator="@animator/press_scale"
+                app:cardCornerRadius="@dimen/radius_l"
+                app:rippleColor="@color/skiin_glass_pressed"
+                app:strokeColor="#3D5CC6FA"
+                app:strokeWidth="1dp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/ill_mountain" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="bottom"
                     android:orientation="vertical"
-                    android:padding="14dp">
+                    android:padding="18dp">
 
                     <TextView
-                        android:layout_width="match_parent"
+                        style="@style/SkiIn.Text.Label"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/main_gaps_title"
-                        android:textAlignment="viewStart"
-                        android:textColor="@color/skiin_text_dim"
-                        android:textSize="14sp" />
+                        android:text="@string/main_map_kicker"
+                        android:textColor="@color/skiin_primary" />
 
                     <TextView
-                        android:id="@+id/gaps"
-                        android:layout_width="match_parent"
+                        style="@style/SkiIn.Text.Display"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:lineSpacingMultiplier="1.2"
-                        android:text="@string/ui_dash"
-                        android:textAlignment="viewStart"
-                        android:textColor="@color/skiin_text"
-                        android:textSize="17sp" />
+                        android:text="@string/main_btn_viewer"
+                        android:textSize="24sp" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/viewer_dock_accent_bg"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="12dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="@string/main_map_open"
+                            android:textColor="@color/skiin_on_primary"
+                            android:textSize="15sp" />
+
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:layout_marginStart="6dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_arrow_forward"
+                            app:tint="@color/skiin_on_primary" />
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
+
+            <!-- ============ actions ============ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_m"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:id="@+id/btnAvatar"
+                    style="@style/SkiIn.Tile"
+                    android:layout_marginEnd="5dp">
+
+                    <ImageView
+                        style="@style/SkiIn.TileIcon"
+                        android:src="@drawable/ic_avatar" />
+
+                    <TextView
+                        style="@style/SkiIn.TileLabel"
+                        android:text="@string/main_btn_avatar" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/btnStats"
+                    style="@style/SkiIn.Tile"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginEnd="5dp">
+
+                    <ImageView
+                        style="@style/SkiIn.TileIcon"
+                        android:src="@drawable/ic_stats" />
+
+                    <TextView
+                        style="@style/SkiIn.TileLabel"
+                        android:text="@string/main_btn_stats" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/btnChecklist"
+                    style="@style/SkiIn.Tile"
+                    android:layout_marginStart="5dp">
+
+                    <ImageView
+                        style="@style/SkiIn.TileIcon"
+                        android:src="@drawable/ic_checklist" />
+
+                    <TextView
+                        style="@style/SkiIn.TileLabel"
+                        android:text="@string/main_btn_checklist" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:id="@+id/btnExport"
+                    style="@style/SkiIn.Tile"
+                    android:layout_marginEnd="5dp">
+
+                    <ImageView
+                        style="@style/SkiIn.TileIcon"
+                        android:src="@drawable/ic_export" />
+
+                    <TextView
+                        style="@style/SkiIn.TileLabel"
+                        android:text="@string/main_btn_export" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/btnImport"
+                    style="@style/SkiIn.Tile"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginEnd="5dp">
+
+                    <ImageView
+                        style="@style/SkiIn.TileIcon"
+                        android:src="@drawable/ic_import" />
+
+                    <TextView
+                        style="@style/SkiIn.TileLabel"
+                        android:text="@string/main_btn_import" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/btnSync"
+                    style="@style/SkiIn.Tile"
+                    android:layout_marginStart="5dp">
+
+                    <ImageView
+                        style="@style/SkiIn.TileIcon"
+                        android:src="@drawable/ic_sync" />
+
+                    <TextView
+                        style="@style/SkiIn.TileLabel"
+                        android:text="@string/main_btn_sync" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ============ recording details ============ -->
+            <TextView
+                style="@style/SkiIn.Text.Section"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginTop="@dimen/space_xl"
+                android:layout_marginBottom="@dimen/space_s"
+                android:text="@string/main_section_recording" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_tile"
+                android:orientation="vertical"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <include
+                    android:id="@+id/statTotal"
+                    layout="@layout/item_stat_row" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/skiin_outline_soft" />
+
+                <include
+                    android:id="@+id/statMode"
+                    layout="@layout/item_stat_row" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/skiin_outline_soft" />
+
+                <include
+                    android:id="@+id/statBattery"
+                    layout="@layout/item_stat_row" />
+            </LinearLayout>
+
+            <!-- ============ gaps ============ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_tile"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    style="@style/SkiIn.Text.Label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/main_gaps_title" />
+
+                <TextView
+                    android:id="@+id/gaps"
+                    style="@style/SkiIn.Text.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/ui_dash" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnStartStop"
+                style="@style/SkiIn.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_l"
+                android:minHeight="54dp"
+                android:text="@string/main_btn_start"
+                app:icon="@drawable/ic_play" />
 
             <TextView
                 android:id="@+id/footer"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="@dimen/space_m"
                 android:textAlignment="center"
-                android:textColor="@color/skiin_text_dim"
+                android:textColor="@color/skiin_text_faint"
                 android:textDirection="ltr"
                 android:textSize="12sp" />
         </LinearLayout>

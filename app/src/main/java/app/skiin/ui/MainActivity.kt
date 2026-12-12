@@ -1,7 +1,9 @@
 package app.skiin.ui
 
 import android.Manifest
+import android.animation.ValueAnimator
 import android.app.Dialog
+import android.content.res.ColorStateList
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Typeface
@@ -81,6 +83,8 @@ class MainActivity : AppCompatActivity() {
     private var gaps: List<Gap>? = null
 
     private var openChecklistItems = 0
+    private var shownStatusColor = 0
+    private var pulse: ValueAnimator? = null
     private var batteryOk = false
 
     private var dialog: Dialog? = null
@@ -134,15 +138,46 @@ class MainActivity : AppCompatActivity() {
             true
         }
 
-        b.nickname.setOnClickListener { showNicknameDialog(first = false) }
-        b.banner.setOnClickListener { openChecklist(onboarding = false) }
-        b.btnChecklist.setOnClickListener { openChecklist(onboarding = false) }
-        b.btnViewer.setOnClickListener { open(Viewer3DActivity::class.java) }
-        b.btnAvatar.setOnClickListener { open(AvatarEditorActivity::class.java) }
-        b.btnSync.setOnClickListener { open(SyncSettingsActivity::class.java) }
-        b.btnExport.setOnClickListener { chooseExportTarget() }
-        b.btnImport.setOnClickListener { pickImportFiles() }
-        b.btnStartStop.setOnClickListener { onStartStopClicked() }
+        b.nickname.setOnClickListener {
+            Ux.tick(it)
+            showNicknameDialog(first = false)
+        }
+        b.banner.setOnClickListener {
+            Ux.tick(it)
+            openChecklist(onboarding = false)
+        }
+        b.btnChecklist.setOnClickListener {
+            Ux.tick(it)
+            openChecklist(onboarding = false)
+        }
+        b.btnViewer.setOnClickListener {
+            Ux.tick(it)
+            open(Viewer3DActivity::class.java)
+        }
+        b.btnAvatar.setOnClickListener {
+            Ux.tick(it)
+            open(AvatarEditorActivity::class.java)
+        }
+        b.btnStats.setOnClickListener {
+            Ux.tick(it)
+            Ux.openStats(this)
+        }
+        b.btnSync.setOnClickListener {
+            Ux.tick(it)
+            open(SyncSettingsActivity::class.java)
+        }
+        b.btnExport.setOnClickListener {
+            Ux.tick(it)
+            chooseExportTarget()
+        }
+        b.btnImport.setOnClickListener {
+            Ux.tick(it)
+            pickImportFiles()
+        }
+        b.btnStartStop.setOnClickListener {
+            Ux.confirm(it)
+            onStartStopClicked()
+        }
 
         b.footer.text = try {
             val version = packageManager.getPackageInfo(packageName, 0).versionName ?: ""
@@ -192,6 +227,8 @@ class MainActivity : AppCompatActivity() {
 
     override fun onStop() {
         handler.removeCallbacks(ticker)
+        setPulse(false)
+        shownStatusColor = 0
         super.onStop()
     }
 
@@ -324,7 +361,29 @@ class MainActivity : AppCompatActivity() {
         b.statusTitle.setText(title)
         b.statusTitle.setTextColor(c)
         b.statusSub.text = sub
-        b.statusCard.strokeColor = c
+        // the badge: a tick while all is well (with a slow "live" ripple), a pulse while waiting, a warning otherwise
+        if (color != shownStatusColor) {
+            shownStatusColor = color
+            val container = ContextCompat.getColor(
+                this,
+                when (color) {
+                    R.color.skiin_ok -> R.color.skiin_ok_container
+                    R.color.skiin_bad -> R.color.skiin_bad_container
+                    else -> R.color.skiin_warn_container
+                },
+            )
+            b.statusIcon.backgroundTintList = ColorStateList.valueOf(container)
+            b.statusIcon.imageTintList = ColorStateList.valueOf(c)
+            b.statusPulse.backgroundTintList = ColorStateList.valueOf(c)
+            setPulse(color == R.color.skiin_ok)
+        }
+        b.statusIcon.setImageResource(
+            when {
+                color == R.color.skiin_ok -> R.drawable.ic_check
+                title == R.string.main_status_waiting -> R.drawable.ic_pulse
+                else -> R.drawable.ic_alert
+            },
+        )
 
         b.nickname.text = getString(R.string.main_nickname, DeviceIdentity.nickname(this))
 
@@ -368,9 +427,33 @@ class MainActivity : AppCompatActivity() {
 
         // ---- start / stop
         b.btnStartStop.setText(if (enabled) R.string.main_btn_stop else R.string.main_btn_start)
+        b.btnStartStop.setIconResource(if (enabled) R.drawable.ic_stop else R.drawable.ic_play)
 
         // ---- gaps
         b.gaps.text = formatGaps(gaps, now)
+    }
+
+    /** The slow ripple behind the status badge: runs only while the recording is healthy. */
+    private fun setPulse(on: Boolean) {
+        pulse?.cancel()
+        pulse = null
+        val v = b.statusPulse
+        if (!on) {
+            v.visibility = View.INVISIBLE
+            return
+        }
+        v.visibility = View.VISIBLE
+        val a = ValueAnimator.ofFloat(0f, 1f)
+        a.duration = 2200L
+        a.repeatCount = ValueAnimator.INFINITE
+        a.addUpdateListener {
+            val t = it.animatedValue as Float
+            v.scaleX = 0.84f + 0.30f * t
+            v.scaleY = 0.84f + 0.30f * t
+            v.alpha = 0.30f * (1f - t)
+        }
+        a.start()
+        pulse = a
     }
 
     private fun formatCount(n: Long): String = String.format(Locale.US, "%,d", n)

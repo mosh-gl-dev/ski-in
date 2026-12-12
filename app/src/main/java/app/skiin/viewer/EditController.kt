@@ -10,7 +10,6 @@ import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.BaseAdapter
 import android.widget.EditText
-import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.ListView
 import android.widget.Spinner
@@ -18,6 +17,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.widget.TextViewCompat
 import app.skiin.R
 import app.skiin.data.AppDatabase
 import app.skiin.data.CsvFormat
@@ -69,6 +69,8 @@ internal class EditController(
         fun frame(): Enu?
         /** Ground point under a screen pixel: x, y (frame metres), true altitude; null above the horizon. */
         fun pickGround(px: Float, py: Float): FloatArray?
+        /** True when (x, y) is on the drawn mountain or close enough to it for a suggestion to be seen. */
+        fun nearMap(x: Float, y: Float): Boolean
         fun runEdit(block: () -> Unit): Boolean
         /** Runs [block] on the GL thread and asks for a frame. */
         fun queueGl(block: (ViewerRenderer) -> Unit)
@@ -82,7 +84,22 @@ internal class EditController(
 
     private enum class Mode { SELECT, POINT, BUMP, AREA, LINE, PISTE }
 
-    private class Tool(val group: Int, val mode: Mode, val kind: String, val sub: String, val icon: String, val label: Int, val viewId: Int = View.NO_ID)
+    /** [short] = the label on the palette chip when the full [label] is too long for it. */
+    private class Tool(
+        val group: Int, val mode: Mode, val kind: String, val sub: String, val icon: String, val label: Int,
+        val viewId: Int = View.NO_ID, val short: Int = label,
+    )
+
+    /** What the scene on screen was built from: an unchanged key means there is nothing to rebuild. */
+    private class SceneKey(
+        val rows: List<MapEditEntity>, val frame: Enu, val surface: TerrainSurface?, val exag: Float,
+        val selectedId: String?, val outlines: Boolean, val show: Boolean,
+    ) {
+        fun same(o: SceneKey?): Boolean = o != null && rows === o.rows && frame === o.frame && surface === o.surface &&
+            exag == o.exag && selectedId == o.selectedId && outlines == o.outlines && show == o.show
+    }
+
+    private class ShapeEntry(val row: MapEditEntity, val frame: Enu, val shape: Shape?)
 
     /** One step of the undo history: the row before and after (null = it did not exist). */
     private class Op(val before: MapEditEntity?, val after: MapEditEntity?)
@@ -112,8 +129,7 @@ internal class EditController(
     private val actionsRow: View = act.findViewById(R.id.viewer_edit_actions)
     private val btnShapeDone: MaterialButton = act.findViewById(R.id.viewer_btn_shape_done)
     private val txtShape: TextView = act.findViewById(R.id.viewer_txt_shape)
-    private val toolsScroll: HorizontalScrollView = act.findViewById(R.id.viewer_edit_tools_scroll)
-    private val toolsRow: LinearLayout = act.findViewById(R.id.viewer_edit_tools)
+    private val toolsBox: LinearLayout = act.findViewById(R.id.viewer_edit_tools)
     private val groupsRow: LinearLayout = act.findViewById(R.id.viewer_edit_groups)
     private val switchEdits: MaterialSwitch = act.findViewById(R.id.viewer_switch_edits)
     private val switchEdits2: MaterialSwitch = act.findViewById(R.id.viewer_switch_edits2)
@@ -148,6 +164,14 @@ internal class EditController(
     private var localVersion = 0
     private val undoStack = ArrayList<Op>()
     private val redoStack = ArrayList<Op>()
+    private var sceneKey: SceneKey? = null
+    private val shapeCache = HashMap<String, ShapeEntry>()
+
+    // the latest merge and what it was made from (edit thread only): a change of the selection or of
+    // the surface re-bakes the scene without merging thousands of rows again
+    private var mergeRows: List<MapEditEntity>? = null
+    private var mergeFrame: Enu? = null
+    private var mergeResult: Merged = Merged.EMPTY
 
     // tool settings
     private var areaPolygon = false
@@ -168,6 +192,7 @@ internal class EditController(
     val count: Int get() = rows.size
 
     init {
+        EditConsensus.onBadRecord = { id, t -> Log.w(GlUtil.TAG, "map suggestion $id skipped: $t") }
         buildTools()
         buildGroups()
         for (s in arrayOf(sliderHeight, sliderRadius)) s.labelBehavior = LabelFormatter.LABEL_GONE
@@ -240,7 +265,17 @@ internal class EditController(
         }
         fun place(group: Int, sub: String) {
             val c = EditCatalog.PLACES.first { it.sub == sub }
-            tools.add(Tool(group, Mode.POINT, EditKind.POI, sub, EditCatalog.safeIcon(c.icon), c.label))
+            val short = when (sub) {
+                "aid" -> R.string.viewer_poi_aid_short
+                "school" -> R.string.viewer_poi_school_short
+                "meet" -> R.string.viewer_poi_meet_short
+                "rental" -> R.string.viewer_poi_rental_short
+                "hazard_rocks" -> R.string.viewer_poi_hazard_rocks_short
+                "hazard_ice" -> R.string.viewer_poi_hazard_ice_short
+                "hazard_avalanche" -> R.string.viewer_poi_hazard_avalanche_short
+                else -> c.label
+            }
+            tools.add(Tool(group, Mode.POINT, EditKind.POI, sub, EditCatalog.safeIcon(c.icon), c.label, View.NO_ID, short))
         }
         area(GROUP_AREA, AreaSub.FOREST)
         tools.add(Tool(GROUP_AREA, Mode.POINT, EditKind.TREE, "", EditCatalog.icon(EditKind.TREE, ""), R.string.viewer_tool_tree, R.id.viewer_tool_tree))
@@ -301,25 +336,24 @@ internal class EditController(
         box.orientation = LinearLayout.VERTICAL
         box.gravity = Gravity.CENTER_HORIZONTAL
         box.setBackgroundResource(R.drawable.viewer_chip_bg)
-        box.setPadding(dp(4f), dp(3f), dp(4f), dp(4f))
+        box.setPadding(dp(2f), dp(2f), dp(2f), dp(4f))
         box.isClickable = true
         if (id != View.NO_ID) box.id = id
         box.contentDescription = label
         val i = TextView(act)
         i.text = icon
-        i.textSize = 22f
+        i.textSize = 20f
         i.gravity = Gravity.CENTER
         i.setTextColor(0xFFFFFFFF.toInt())
-        box.addView(i, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(32f)))
+        box.addView(i, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(29f)))
         val t = TextView(act)
         t.text = label
-        t.textSize = 11.5f
-        t.isSingleLine = true
+        t.maxLines = 1
         t.gravity = Gravity.CENTER
         t.setTextColor(ContextCompat.getColor(act, R.color.skiin_text))
-        // (the default of a vertical LinearLayout is MATCH_PARENT, which would clip a long label)
-        box.addView(t, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
-        box.minimumWidth = dp(62f)
+        // the chip has the width of its grid cell: a long label shrinks a little instead of being cut
+        TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(t, 8, 12, 1, android.util.TypedValue.COMPLEX_UNIT_SP)
+        box.addView(t, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(17f)))
         box.setOnClickListener { onClick() }
         return box
     }
@@ -327,35 +361,51 @@ internal class EditController(
     private fun selectGroup(g: Int) {
         group = g
         for (i in groupViews.indices) groupViews[i].isSelected = i == g
-        toolsRow.removeAllViews()
+        // what was being drawn with the old tool is settled before its chips go away
+        settleDraft()
+        toolsBox.removeAllViews()
         toolViews.clear()
         if (g == GROUP_SELECT) {
-            toolsScroll.visibility = View.GONE
+            toolsBox.visibility = View.GONE
             setTool(selectTool)
             return
         }
-        toolsScroll.visibility = View.VISIBLE
-        var first: Tool? = null
-        for (t in tools) {
-            if (t.group != g) continue
-            if (first == null) first = t
-            val v = chip(t.icon, act.getString(t.label), t.viewId) { setTool(t) }
-            val lp = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT)
-            lp.marginEnd = dp(5f)
-            toolsRow.addView(v, lp)
+        toolsBox.visibility = View.VISIBLE
+        // every tool of the group is on screen at once: a grid of one or two rows, never a strip that
+        // hides half of them beyond the edge
+        val list = tools.filter { it.group == g }
+        val n = list.size
+        val cols = if (n <= 5) max(1, n) else min(6, (n + 1) / 2)
+        var row: LinearLayout? = null
+        for (k in list.indices) {
+            val t = list[k]
+            if (k % cols == 0) {
+                row = LinearLayout(act)
+                row.orientation = LinearLayout.HORIZONTAL
+                val rp = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+                if (k > 0) rp.topMargin = dp(4f)
+                toolsBox.addView(row, rp)
+            }
+            val v = chip(t.icon, act.getString(t.short), t.viewId) { setTool(t) }
+            v.contentDescription = act.getString(t.label)
+            val lp = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+            if (k % cols > 0) lp.marginStart = dp(4f)
+            row!!.addView(v, lp)
             toolViews.add(t to v)
         }
-        // back to the first tool (in a right-to-left layout that is the right end of the strip)
-        toolsScroll.post {
-            val rtl = toolsRow.layoutDirection == View.LAYOUT_DIRECTION_RTL
-            toolsScroll.scrollTo(if (rtl) max(0, toolsRow.width - toolsScroll.width) else 0, 0)
+        if (n % cols != 0 && row != null) {
+            for (k in n % cols until cols) {
+                val lp = LinearLayout.LayoutParams(0, 1, 1f)
+                lp.marginStart = dp(4f)
+                row.addView(View(act), lp)
+            }
         }
         // a group opens with its first tool, except when the current tool already belongs to it
-        setTool(if (tool.group == g) tool else (first ?: selectTool))
+        setTool(if (tool.group == g) tool else (list.firstOrNull() ?: selectTool))
     }
 
     private fun setTool(t: Tool) {
-        cancelDraft()
+        if (t !== tool) settleDraft()
         tool = t
         moveArmed = false
         btnMove.isSelected = false
@@ -410,7 +460,7 @@ internal class EditController(
                 listOf(act.getString(R.string.viewer_edit_brush), act.getString(R.string.viewer_edit_polygon)),
                 if (areaPolygon) 1 else 0,
             ) { i ->
-                cancelDraft()
+                if ((i == 1) != areaPolygon) settleDraft()
                 areaPolygon = i == 1
             }
             tool.kind == EditKind.STATION -> setModes(
@@ -535,6 +585,8 @@ internal class EditController(
             return
         }
         if (on == editMode) return
+        // leaving in the middle of a shape: a complete one is kept (it can be undone), never dropped silently
+        if (!on) settleDraft()
         editMode = on
         panel.visibility = if (on) View.VISIBLE else View.GONE
         cancelDraft()
@@ -558,6 +610,49 @@ internal class EditController(
         host.queueGl { it.showEdits = show }
         updateHint()
         rebuild()
+    }
+
+    /**
+     * "Back" while something is in progress: ends the shape being drawn (kept when complete) or the
+     * armed move. @return false when there was nothing to end (the caller then leaves the edit mode).
+     */
+    fun onBack(): Boolean {
+        if (draftN > 0 && !painting) {
+            settleDraft()
+            updateOptions()
+            return true
+        }
+        if (moveArmed) {
+            moveArmed = false
+            btnMove.isSelected = false
+            updateHint()
+            return true
+        }
+        return false
+    }
+
+    /**
+     * The shape made of taps that is still open: saved when it is complete (a polygon with three
+     * corners, a line with two points), otherwise dropped - and the user is told which.
+     */
+    private fun settleDraft() {
+        if (draftN == 0 || painting) {
+            cancelDraft()
+            return
+        }
+        val complete = when (tool.mode) {
+            Mode.AREA -> areaPolygon && draftN >= 3
+            Mode.LINE, Mode.PISTE -> draftN >= 2
+            else -> false
+        }
+        if (complete) {
+            val before = rows.size
+            finishShape()
+            if (rows.size > before) toast(R.string.viewer_edit_draft_saved)
+        } else {
+            toast(R.string.viewer_edit_draft_dropped)
+        }
+        cancelDraft()
     }
 
     /** One finger draws instead of panning (brush tools). */
@@ -588,12 +683,18 @@ internal class EditController(
         val y = hit[1]
         val tol = tolerance()
         val sel = selected
+        val placing = tool.mode != Mode.SELECT || (moveArmed && sel != null)
+        if (placing && !host.nearMap(x, y)) {
+            // a tap on the empty background far from the mountain would make an invisible record
+            toast(R.string.viewer_edit_off_map)
+            return
+        }
         if (moveArmed && sel != null) {
             moveTo(sel, frame, x, y)
             return
         }
         when (tool.mode) {
-            Mode.SELECT -> select(EditConsensus.findNear(rows, frame, x, y, tol), false)
+            Mode.SELECT -> select(findNear(frame, x, y, tol, null), false)
 
             Mode.POINT -> {
                 val sub = when (tool.kind) {
@@ -606,13 +707,17 @@ internal class EditController(
             }
 
             Mode.BUMP -> {
-                val near = EditConsensus.findNear(rows, frame, x, y, tol) { EditKind.isBump(it.kind) }
+                val near = findNear(frame, x, y, tol) { EditKind.isBump(it.kind) }
                 if (near != null && near.deviceId == host.ownId && near.kind == tool.kind) {
                     // tapping one of my own height suggestions selects it for reshaping
                     select(near, false)
+                } else if (sel != null) {
+                    // a tap elsewhere only lets go of the one being shaped; the next tap makes a new one
+                    select(null, false)
                 } else {
-                    val h = sliderHeight.value.toDouble()
-                    add(newRow(tool.kind, frame, x, y, sliderRadius.value.toDouble(), if (tool.kind == EditKind.HILL) h else -h, "", ""))
+                    val r = sliderRadius.value.toDouble()
+                    val h = min(sliderHeight.value.toDouble(), maxBumpHeight(r.toFloat()).toDouble())
+                    add(newRow(tool.kind, frame, x, y, r, if (tool.kind == EditKind.HILL) h else -h, "", ""))
                 }
             }
 
@@ -636,12 +741,20 @@ internal class EditController(
                 draftN = 0
                 painting = true
                 val hit = host.pickGround(px, py)
-                if (hit != null) addDraftPoint(hit[0], hit[1])
+                if (hit != null) {
+                    if (host.nearMap(hit[0], hit[1])) {
+                        addDraftPoint(hit[0], hit[1])
+                    } else {
+                        painting = false
+                        toast(R.string.viewer_edit_off_map)
+                    }
+                }
             }
 
             ViewerTouch.PAINT_MOVE -> {
                 if (!painting) return
                 val hit = host.pickGround(px, py) ?: return
+                if (!host.nearMap(hit[0], hit[1])) return
                 val step = max(1.5f, tolerance() * 0.12f)
                 if (draftN > 0 && hypot(hit[0] - draft[draftN * 2 - 2], hit[1] - draft[draftN * 2 - 1]) < step) return
                 if (draftN >= MAX_STROKE_POINTS) return
@@ -710,7 +823,7 @@ internal class EditController(
     /** The finger lifted: the painted stroke becomes an area or a piste. */
     private fun commitStroke(frame: Enu) {
         val radius = sliderRadius.value
-        val pts = Shape.simplify(draft, draftN, max(0.8f, radius * 0.12f))
+        val pts = distinct(Shape.simplify(draft, draftN, max(0.8f, radius * 0.12f)), false)
         val n = pts.size / 2
         val shape = Shape(pts, radius)
         val e = if (tool.mode == Mode.PISTE) {
@@ -736,11 +849,11 @@ internal class EditController(
     /** "Close shape" / "finish line": the tapped corners become a polygon area, a lift or a piste. */
     private fun finishShape() {
         val frame = host.frame() ?: return
-        val pts = draft.copyOf(draftN * 2)
+        val pts = distinct(draft.copyOf(draftN * 2), tool.mode == Mode.AREA)
         val e: MapEditEntity
         when (tool.mode) {
             Mode.AREA -> {
-                if (draftN < 3) {
+                if (pts.size < 6) {
                     toast(R.string.viewer_edit_shape_need3)
                     return
                 }
@@ -749,7 +862,7 @@ internal class EditController(
                 e = newRow(EditKind.AREA, frame, shape.centreX(), shape.centreY(), null, depth, GeoCodec.fromLocal(frame, pts), EditMeta(sub = tool.sub).encode())
             }
             Mode.LINE, Mode.PISTE -> {
-                if (draftN < 2) {
+                if (pts.size < 4) {
                     toast(R.string.viewer_edit_line_need2)
                     return
                 }
@@ -765,6 +878,45 @@ internal class EditController(
         updateDraft()
         add(e)
         updateOptions()
+    }
+
+    /**
+     * The points without those that (nearly) coincide with the one before them ([closed]: also the last
+     * with the first): two taps on the same spot are one corner, not a shape of zero length.
+     */
+    private fun distinct(pts: FloatArray, closed: Boolean): FloatArray {
+        val n = pts.size / 2
+        val out = FloatArray(pts.size)
+        var m = 0
+        for (i in 0 until n) {
+            val x = pts[i * 2]
+            val y = pts[i * 2 + 1]
+            if (m > 0 && hypot(x - out[m * 2 - 2], y - out[m * 2 - 1]) < MIN_POINT_GAP_M) continue
+            out[m * 2] = x
+            out[m * 2 + 1] = y
+            m++
+        }
+        if (closed && m > 1 && hypot(out[0] - out[m * 2 - 2], out[1] - out[m * 2 - 1]) < MIN_POINT_GAP_M) m--
+        return out.copyOf(m * 2)
+    }
+
+    /** A bump is never a needle: its height is limited by its width. */
+    private fun maxBumpHeight(radius: Float): Float = max(4f, radius * 0.6f)
+
+    /** [EditConsensus.findNear] over the current rows, with the decoded shapes cached between taps. */
+    private fun findNear(frame: Enu, x: Float, y: Float, tol: Float, filter: ((MapEditEntity) -> Boolean)?): MapEditEntity? {
+        if (shapeCache.size > rows.size * 2 + 64) shapeCache.clear()
+        val shapes = { e: MapEditEntity ->
+            val c = shapeCache[e.editId]
+            if (c != null && c.row === e && c.frame === frame) {
+                c.shape
+            } else {
+                val s = EditConsensus.shapeOf(e, frame)
+                shapeCache[e.editId] = ShapeEntry(e, frame, s)
+                s
+            }
+        }
+        return EditConsensus.findNear(rows, frame, x, y, tol, shapes, filter)
     }
 
     // ------------------------------------------------------------------ rows
@@ -915,9 +1067,10 @@ internal class EditController(
 
     /** Merges all rows and rebuilds what is drawn, off the UI thread. */
     fun rebuild() {
-        val seq = buildSeq.incrementAndGet()
         val frame = host.frame()
         if (frame == null) {
+            buildSeq.incrementAndGet()
+            sceneKey = null
             host.queueGl { it.setEdits(EditModel.EMPTY) }
             return
         }
@@ -930,10 +1083,22 @@ internal class EditController(
         val fallbackZ = (tgt[2] / exag + host.z0()).toFloat()
         val own = host.ownId
         val show = showEdits
-        host.runEdit {
+        // nothing that the scene shows changed (a tool was picked, new GPS rows arrived ...): keep it
+        val key = SceneKey(snapshot, frame, height.surface, exag, selectedId, outlines, show)
+        if (key.same(sceneKey)) return
+        sceneKey = key
+        val seq = buildSeq.incrementAndGet()
+        val queued = host.runEdit {
             if (seq != buildSeq.get()) return@runEdit
-            val m = try {
-                EditConsensus.merge(snapshot, frame, own)
+            val tm = android.os.SystemClock.elapsedRealtime()
+            val m = if (mergeRows === snapshot && mergeFrame === frame) mergeResult else try {
+                EditConsensus.merge(snapshot, frame, own).also {
+                    mergeRows = snapshot
+                    mergeFrame = frame
+                    mergeResult = it
+                    val ms = android.os.SystemClock.elapsedRealtime() - tm
+                    if (ms >= 25) Log.i(GlUtil.TAG, "edit merge: $ms ms for ${snapshot.size} rows")
+                }
             } catch (t: Throwable) {
                 Log.e(GlUtil.TAG, "edit merge failed", t)
                 Merged.EMPTY
@@ -961,6 +1126,7 @@ internal class EditController(
                 if (editMode) refreshCard()
             }
         }
+        if (!queued) sceneKey = null
     }
 
     /**
@@ -1002,8 +1168,9 @@ internal class EditController(
             // settings of the tool for the next thing placed
             when (tool.mode) {
                 Mode.BUMP -> {
-                    bumpHeight = sliderHeight.value
                     bumpRadius = sliderRadius.value
+                    if (sliderHeight.value > maxBumpHeight(bumpRadius)) sliderHeight.value = maxBumpHeight(bumpRadius)
+                    bumpHeight = sliderHeight.value
                 }
                 Mode.AREA -> {
                     if (!areaPolygon) {
@@ -1017,8 +1184,12 @@ internal class EditController(
             return
         }
         // live reshaping of the selected row (saved when the finger lifts)
-        val h = sliderHeight.value.toDouble()
+        var h = sliderHeight.value.toDouble()
         val r = sliderRadius.value.toDouble()
+        if (EditKind.isBump(t.kind) && h > maxBumpHeight(r.toFloat())) {
+            h = maxBumpHeight(r.toFloat()).toDouble()
+            sliderHeight.value = h.toFloat().coerceIn(sliderHeight.valueFrom, sliderHeight.valueTo)
+        }
         val n = when {
             EditKind.isBump(t.kind) -> {
                 val signed = when (t.kind) {
@@ -1434,18 +1605,16 @@ internal class EditController(
         }
     }
 
-    /** Withdraws everything [debugFriends] wrote (tombstones through the same import path). */
+    /**
+     * Removes everything [debugFriends] wrote, rows and tombstones alike (they are test data of made-up
+     * devices: neither the export nor the sync ever sends them, so nothing has to be withdrawn elsewhere).
+     */
     fun debugUnfriend() {
-        val gone = rows.filter { it.deviceId.startsWith("demo-friend") }
-        val now = System.currentTimeMillis()
         host.runEdit {
             val db = AppDatabase.get(app)
             var n = 0
-            for (e in gone) {
-                val rec = CsvFormat.decode(CsvFormat.mapEditLine(e.copy(deleted = true, timeMs = now)))
-                if (rec is CsvFormat.Record.MapEdit && db.upsertMapEditIfNewer(rec.edit)) n++
-            }
-            Log.i(GlUtil.TAG, "debug friends: $n records withdrawn")
+            for (dev in arrayOf("demo-friend1", "demo-friend2")) n += db.mapEdits().deleteByDevice(dev)
+            Log.i(GlUtil.TAG, "debug friends: $n records deleted")
             main.post { reload() }
         }
     }
@@ -1467,6 +1636,9 @@ internal class EditController(
         const val GROUP_PISTE = 4
         const val GROUP_SELECT = 5
         const val MAX_STROKE_POINTS = 1500
+
+        /** Points of a shape closer than this (metres) are one point. */
+        const val MIN_POINT_GAP_M = 0.3f
 
         /** Unicode "first strong isolate" / "pop directional isolate". */
         const val FSI = "\u2068"

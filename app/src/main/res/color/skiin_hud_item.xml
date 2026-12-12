@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- icon + label colour of a dock button: lit while selected (e.g. the open display sheet) -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/skiin_primary" android:state_selected="true" />
+    <item android:alpha="0.4" android:color="@color/skiin_text" android:state_enabled="false" />
+    <item android:color="@color/skiin_text" />
+</selector>

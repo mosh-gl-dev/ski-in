@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Tool / group chip of the map edit palette: highlighted while selected. Owned by the VIEWER role. -->
+<!-- Tool / group chip of the map edit palette: highlighted while selected. -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_selected="true">
         <shape android:shape="rectangle">
-            <solid android:color="#554FC3F7" />
+            <solid android:color="#4D5CC6FA" />
             <corners android:radius="12dp" />
             <stroke android:width="1.5dp" android:color="@color/skiin_primary" />
         </shape>
     </item>
     <item android:state_pressed="true">
         <shape android:shape="rectangle">
-            <solid android:color="#33E8EEF9" />
+            <solid android:color="#33EAF0FA" />
             <corners android:radius="12dp" />
         </shape>
     </item>
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="#1FE8EEF9" />
+            <solid android:color="#1AEAF0FA" />
             <corners android:radius="12dp" />
         </shape>
     </item>

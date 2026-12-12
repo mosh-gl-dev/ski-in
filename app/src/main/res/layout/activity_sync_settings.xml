@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/skiin_bg"
-    android:clipToPadding="false"
+    android:clipToPadding="true"
     android:fillViewport="true">
 
     <LinearLayout
@@ -22,10 +22,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/sync_title"
+            android:fontFamily="sans-serif-black"
             android:textAlignment="viewStart"
             android:textColor="@color/skiin_text"
-            android:textSize="26sp"
-            android:textStyle="bold" />
+            android:textSize="26sp" />
 
         <TextView
             android:layout_width="match_parent"
@@ -136,7 +136,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/syncTest"
-                style="@style/Widget.Material3.Button.TonalButton"
+                style="@style/SkiIn.Button.Tonal"
                 android:layout_width="0dp"
                 android:layout_height="56dp"
                 android:layout_marginEnd="6dp"
@@ -146,7 +146,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/syncNow"
-                style="@style/Widget.Material3.Button.TonalButton"
+                style="@style/SkiIn.Button.Tonal"
                 android:layout_width="0dp"
                 android:layout_height="56dp"
                 android:layout_marginStart="6dp"
@@ -199,7 +199,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/syncReupload"
-            style="@style/Widget.Material3.Button.TextButton"
+            style="@style/SkiIn.Button.Text"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
@@ -229,7 +229,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/syncFcmFetch"
-            style="@style/Widget.Material3.Button.TonalButton"
+            style="@style/SkiIn.Button.Tonal"
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:layout_marginTop="10dp"

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Brand mark: the peak with its piste, in the brand colour. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="30dp" android:height="30dp" android:viewportWidth="30" android:viewportHeight="30">
+    <path android:fillColor="#FF123A5B" android:pathData="M15,15 m-15,0 a15,15 0 1,0 30,0 a15,15 0 1,0 -30,0" />
+    <path android:fillColor="#FFEAF0FA" android:pathData="M5.5,22 L12.5,9.5 L15.6,14.6 L18,11.4 L24.5,22 Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#FF5CC6FA" android:strokeWidth="1.8" android:strokeLineCap="round"
+        android:pathData="M12.6,12.2 C11.4,15 14.6,16.6 13.2,19 C12.7,20 12.9,21 13.6,22" />
+</vector>

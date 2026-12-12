@@ -16,21 +16,27 @@ import android.text.SpannableString
 import android.text.Spanned
 import android.text.style.ForegroundColorSpan
 import android.util.Log
+import android.view.Gravity
 import android.view.View
+import android.widget.ImageView
 import android.widget.LinearLayout
-import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import app.skiin.R
+import app.skiin.data.AppDatabase
 import app.skiin.data.DeviceIdentity
 import app.skiin.data.EventLog
 import app.skiin.data.Prefs
+import app.skiin.stats.StatsActivity
+import app.skiin.stats.StatsRepo
 import app.skiin.sync.RemoteDevices
+import app.skiin.ui.Ux
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.materialswitch.MaterialSwitch
 import com.google.android.material.slider.LabelFormatter
@@ -83,9 +89,20 @@ class Viewer3DActivity : AppCompatActivity() {
     private lateinit var hud: ViewerHudView
     private lateinit var txtCount: TextView
     private lateinit var txtStatus: TextView
-    private lateinit var txtGrid: TextView
+    private lateinit var txtPoints: TextView
+    private lateinit var txtLoading: TextView
     private lateinit var txtEmpty: TextView
-    private lateinit var progress: ProgressBar
+    private lateinit var loadingBox: View
+    private lateinit var topBody: View
+    private lateinit var topDots: LinearLayout
+    private lateinit var pisteLegend: LinearLayout
+    private lateinit var scaleBar: ViewerScaleBar
+    private var topOpen = false
+    private var legendOpen = true
+    private val legendLabels = ArrayList<View>()
+    private var labelSignature = ""
+    private var legendSignature = "?"
+    private val legendCounts = ArrayList<TextView>()
     private lateinit var legendBox: LinearLayout
     private lateinit var panelSettings: View
     private lateinit var panelButtons: View
@@ -94,6 +111,16 @@ class Viewer3DActivity : AppCompatActivity() {
     private lateinit var btnColor: MaterialButton
     private lateinit var btnEdit: MaterialButton
     private var edit: EditController? = null
+    private var stats: ViewerStats? = null
+
+    /** Opened by the statistics screen to show one run: "back" returns there. */
+    private var launchedForRun = false
+
+    /** The statistics screen, opened from here: a run chosen there is shown on this map. */
+    private val statsLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        val data = result.data
+        if (result.resultCode == RESULT_OK && data != null) showRunFrom(data)
+    }
 
     private var ownId = ""
     private var started = false
@@ -159,9 +186,14 @@ class Viewer3DActivity : AppCompatActivity() {
         hud = findViewById(R.id.viewer_hud)
         txtCount = findViewById(R.id.viewer_txt_count)
         txtStatus = findViewById(R.id.viewer_txt_status)
-        txtGrid = findViewById(R.id.viewer_txt_grid)
+        txtPoints = findViewById(R.id.viewer_txt_points)
+        txtLoading = findViewById(R.id.viewer_txt_loading)
         txtEmpty = findViewById(R.id.viewer_txt_empty)
-        progress = findViewById(R.id.viewer_progress)
+        loadingBox = findViewById(R.id.viewer_loading)
+        topBody = findViewById(R.id.viewer_top_body)
+        topDots = findViewById(R.id.viewer_top_dots)
+        pisteLegend = findViewById(R.id.viewer_piste_legend)
+        scaleBar = findViewById(R.id.viewer_scale)
         legendBox = findViewById(R.id.viewer_legend)
         panelSettings = findViewById(R.id.viewer_panel_settings)
         panelButtons = findViewById(R.id.viewer_panel_buttons)
@@ -189,6 +221,7 @@ class Viewer3DActivity : AppCompatActivity() {
         r.pointSize = pointSize
         r.showPoints = showPoints
         r.showEdits = prefs.getBoolean(KEY_SHOW_EDITS, true)
+        r.showLabels = prefs.getBoolean(KEY_SHOW_LABELS, true)
         r.density = resources.displayMetrics.density
         try {
             gl.setEGLContextClientVersion(2)
@@ -229,6 +262,7 @@ class Viewer3DActivity : AppCompatActivity() {
             ViewerDebug.current = debugAccess
         }
         hud.headingProvider = { camera.currentHeading() }
+        scaleBar.metresPerPx = { if (info?.empty == false) renderer?.metresPerPx ?: 0f else 0f }
         loader = PointLoader(this, heightField, sink).also { it.emitPoints = showPoints }
 
         edit = EditController(this, camera, heightField, editHost).also { it.setShowEdits(prefs.getBoolean(KEY_SHOW_EDITS, true)) }
@@ -238,17 +272,30 @@ class Viewer3DActivity : AppCompatActivity() {
             object : androidx.activity.OnBackPressedCallback(true) {
                 override fun handleOnBackPressed() {
                     val e = edit
+                    val st = stats
                     // first what is being drawn (kept when it is a complete shape), then the edit mode
                     if (e != null && e.editMode) {
                         if (!e.onBack()) e.setEditMode(false)
+                    } else if (st != null && st.runMode) {
+                        // a run from the statistics: back to the list it was picked from
+                        val id = st.runDevice
+                        st.closeRun()
+                        if (launchedForRun) finish() else openStats(id)
+                    } else if (st != null && st.cardVisible) {
+                        st.hideSkier()
                     } else {
                         finish()
                     }
                 }
             },
         )
+        stats = ViewerStats(this, camera, heightField, statsHost)
         setupControls()
         buildPisteLegend()
+        if (savedInstanceState == null && intent?.hasExtra(StatsActivity.EXTRA_RUN_DEVICE) == true) {
+            launchedForRun = true
+            showRunFrom(intent)
+        }
         registerDebugCamera()
         setLoadingUi()
         val wantFiltered = !showAll
@@ -264,6 +311,7 @@ class Viewer3DActivity : AppCompatActivity() {
         }
         main.removeCallbacks(tickRunnable)
         main.postDelayed(tickRunnable, TICK_MS)
+        stats?.tick()
         if (info != null) runLoad { loader?.reloadIfShrunk() }
     }
 
@@ -301,6 +349,7 @@ class Viewer3DActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         destroyed = true
+        stats?.destroy()
         main.removeCallbacksAndMessages(null)
         loader?.generation?.incrementAndGet() // cancels a running load
         try {
@@ -337,6 +386,7 @@ class Viewer3DActivity : AppCompatActivity() {
                 if (!ok) tickBusy.set(false)
             }
             edit?.reload()
+            stats?.tick()
             main.postDelayed(this, TICK_MS)
         }
     }
@@ -368,11 +418,11 @@ class Viewer3DActivity : AppCompatActivity() {
         }
 
         override fun onGridStep(stepM: Float) {
-            main.post { showGridStep(stepM) }
         }
 
         override fun onCameraMoved() {
             hud.postInvalidateOnAnimation()
+            scaleBar.postInvalidateOnAnimation()
         }
     }
 
@@ -385,6 +435,8 @@ class Viewer3DActivity : AppCompatActivity() {
             edit?.onTap(x, y)
             return true
         }
+
+        override fun onSingleTap(x: Float, y: Float): Boolean = tapSkier(x, y)
 
         override fun tapsAreEdits(): Boolean = edit?.editMode == true
 
@@ -425,12 +477,13 @@ class Viewer3DActivity : AppCompatActivity() {
         }
 
         override fun onEditModeChanged(on: Boolean) {
-            if (on) panelSettings.visibility = View.GONE
-            // the palette takes the place of the main buttons, and the map gets the whole screen: the
-            // counters and the colour key would only swallow taps meant for the map
-            panelButtons.visibility = if (on) View.GONE else View.VISIBLE
+            if (on) showSettings(false)
+            // the palette takes the place of the dock, and the map gets the whole screen: the list of
+            // skiers and the colour key would only swallow taps meant for the map
+            Ux.showSheet(panelButtons, !on)
             findViewById<View>(R.id.viewer_panel_top).visibility = if (on) View.GONE else View.VISIBLE
-            findViewById<View>(R.id.viewer_piste_legend).visibility = if (on) View.GONE else View.VISIBLE
+            pisteLegend.visibility = if (on) View.GONE else View.VISIBLE
+            stats?.onEditMode(on)
             if (prefs.getBoolean(KEY_SHOW_EDITS, true) != (edit?.showEdits != false)) {
                 prefs.putBoolean(KEY_SHOW_EDITS, edit?.showEdits != false)
             }
@@ -446,6 +499,71 @@ class Viewer3DActivity : AppCompatActivity() {
             camera.flyTo(x.toDouble(), y.toDouble(), z, (spanM * 2.6).coerceIn(150.0, 4000.0), Double.NaN, Double.NaN)
             glView?.requestRender()
         }
+    }
+
+    private val statsHost = object : ViewerStats.Host {
+        override val ownId: String get() = this@Viewer3DActivity.ownId
+
+        override fun frame(): Enu? = if (loading) null else loader?.enu
+
+        override fun avatars(): List<AvatarInst> = avatars
+
+        override fun legend(): List<LegendEntry> = legend
+
+        override fun z0(): Float = renderer?.z0 ?: 0f
+
+        override fun exaggeration(): Float = exaggeration
+
+        override fun aspect(): Float {
+            val gl = glView
+            return if (gl != null && gl.width > 0 && gl.height > 0) gl.width.toFloat() / gl.height else 0.5f
+        }
+
+        override fun renderer(): ViewerRenderer? = renderer
+
+        override fun queueGl(block: () -> Unit) {
+            val gl = glView ?: return
+            gl.queueEvent(block)
+            gl.requestRender()
+        }
+
+        override fun requestRender() {
+            glView?.requestRender()
+        }
+
+        override fun onRunMode(on: Boolean) {
+            if (on) {
+                showSettings(false)
+                setTopOpen(false)
+            }
+            // the card of the run takes the place of the dock
+            if (edit?.editMode != true) Ux.showSheet(panelButtons, !on)
+        }
+
+        override fun openStats(deviceId: String?) {
+            this@Viewer3DActivity.openStats(deviceId)
+        }
+
+        override fun editMode(): Boolean = edit?.editMode == true
+    }
+
+    private fun openStats(deviceId: String?) {
+        try {
+            statsLauncher.launch(StatsActivity.intent(this, deviceId, forResult = true))
+        } catch (t: Throwable) {
+            Log.w(GlUtil.TAG, "statistics failed to open: $t")
+        }
+    }
+
+    private fun showRunFrom(data: Intent) {
+        val id = data.getStringExtra(StatsActivity.EXTRA_RUN_DEVICE) ?: return
+        stats?.showRun(
+            id,
+            data.getLongExtra(StatsActivity.EXTRA_RUN_DAY, 0L),
+            data.getLongExtra(StatsActivity.EXTRA_RUN_START, 0L),
+            data.getLongExtra(StatsActivity.EXTRA_RUN_END, 0L),
+            data.getIntExtra(StatsActivity.EXTRA_RUN_NUMBER, 1),
+        )
     }
 
     /** The height suggestion being edited, minus what the surface on screen already contains of it. */
@@ -487,7 +605,7 @@ class Viewer3DActivity : AppCompatActivity() {
             main.post {
                 if (!destroyed && loading && generation == loader?.generation?.get()) {
                     val pct = if (total > 0) (loaded * 100 / total).toInt().coerceIn(0, 100) else 0
-                    txtCount.text = getString(R.string.viewer_loading_pct, pct)
+                    txtLoading.text = getString(R.string.viewer_loading_pct, pct)
                 }
             }
         }
@@ -536,7 +654,8 @@ class Viewer3DActivity : AppCompatActivity() {
         scheduleTerrain(wasLoading || first || i.refit)
         renderer?.zLo = i.zLo
         renderer?.zHi = i.zHi
-        progress.visibility = View.GONE
+        loadingBox.visibility = View.GONE
+        scaleBar.invalidate()
         if (i.empty) {
             txtEmpty.setText(if (i.hiddenByFilter) R.string.viewer_empty_filtered else R.string.viewer_empty)
             txtEmpty.visibility = View.VISIBLE
@@ -546,7 +665,11 @@ class Viewer3DActivity : AppCompatActivity() {
         updateStatus(false)
         updateLegend()
         if (!i.empty) {
-            camera.setBounds(i.minX.toDouble(), i.minY.toDouble(), i.maxX.toDouble(), i.maxY.toDouble())
+            // (once a surface exists, its own extent is the box of the map - see onTerrainBuilt)
+            if (heightField.surface == null || i.refit) {
+                val m = EDIT_REACH_M.toDouble()
+                camera.setBounds(i.minX - m, i.minY - m, i.maxX + m, i.maxY + m)
+            }
             if (!i.refit) camera.setMaxDistance(fitDistance(i) * MAX_ZOOM_OUT)
         }
         if (i.refit && !i.empty) fit(true)
@@ -573,7 +696,7 @@ class Viewer3DActivity : AppCompatActivity() {
 
     private fun applyInsets() {
         val overlay: View = findViewById(R.id.viewer_overlay)
-        val pad = (10 * resources.displayMetrics.density).toInt()
+        val pad = resources.getDimensionPixelSize(R.dimen.hud_margin)
         overlay.setPadding(pad, pad, pad, pad)
         ViewCompat.setOnApplyWindowInsetsListener(overlay) { v, insets ->
             val b = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
@@ -583,9 +706,34 @@ class Viewer3DActivity : AppCompatActivity() {
     }
 
     private fun setupControls() {
-        findViewById<View>(R.id.viewer_btn_back).setOnClickListener { finish() }
+        // (the same as the system "back": it leaves the edit mode first)
+        findViewById<View>(R.id.viewer_btn_back).setOnClickListener {
+            Ux.tick(it)
+            onBackPressedDispatcher.onBackPressed()
+        }
         hud.setOnClickListener {
+            Ux.tick(it)
             camera.northUp()
+            glView?.requestRender()
+        }
+        findViewById<View>(R.id.viewer_top_header).setOnClickListener {
+            Ux.tick(it)
+            setTopOpen(!topOpen)
+        }
+        pisteLegend.setOnClickListener {
+            Ux.tick(it)
+            setLegendOpen(!legendOpen)
+            prefs.putBoolean(KEY_LEGEND_OPEN, legendOpen)
+        }
+        findViewById<View>(R.id.viewer_btn_stats).setOnClickListener {
+            Ux.tick(it)
+            openStats(null)
+        }
+        val switchLabels: MaterialSwitch = findViewById(R.id.viewer_switch_labels)
+        switchLabels.isChecked = prefs.getBoolean(KEY_SHOW_LABELS, true)
+        switchLabels.setOnCheckedChangeListener { _, checked ->
+            prefs.putBoolean(KEY_SHOW_LABELS, checked)
+            renderer?.showLabels = checked
             glView?.requestRender()
         }
 
@@ -597,16 +745,25 @@ class Viewer3DActivity : AppCompatActivity() {
             updateColorButton()
             glView?.requestRender()
         }
-        findViewById<View>(R.id.viewer_btn_fit).setOnClickListener { onFitPressed() }
+        findViewById<View>(R.id.viewer_btn_fit).setOnClickListener {
+            Ux.tick(it)
+            setTopOpen(false)
+            onFitPressed()
+        }
         findViewById<View>(R.id.viewer_btn_me).setOnClickListener {
-            val me = avatars.firstOrNull { it.isSelf }
+            Ux.tick(it)
+            val me = avatars.firstOrNull { a -> a.isSelf }
             if (me == null) toast(R.string.viewer_me_unknown) else flyToAvatar(me)
         }
         findViewById<View>(R.id.viewer_btn_more).setOnClickListener {
-            val show = panelSettings.visibility != View.VISIBLE
-            panelSettings.visibility = if (show) View.VISIBLE else View.GONE
+            Ux.tick(it)
+            showSettings(panelSettings.visibility != View.VISIBLE)
         }
-        btnEdit.setOnClickListener { edit?.let { it.setEditMode(!it.editMode) } }
+        btnEdit.setOnClickListener {
+            Ux.tick(it)
+            setTopOpen(false)
+            edit?.let { e -> e.setEditMode(!e.editMode) }
+        }
         findViewById<MaterialSwitch>(R.id.viewer_switch_edits2).setOnClickListener {
             prefs.putBoolean(KEY_SHOW_EDITS, edit?.showEdits != false)
         }
@@ -702,45 +859,113 @@ class Viewer3DActivity : AppCompatActivity() {
 
     /** The colour-mode button and the point-size slider only make sense while the raw points are shown. */
     private fun updatePointsUi() {
-        btnColor.visibility = if (showPoints) View.VISIBLE else View.GONE
-        val v = if (showPoints) View.VISIBLE else View.GONE
-        txtSize.visibility = v
-        findViewById<View>(R.id.viewer_slider_size).visibility = v
+        findViewById<View>(R.id.viewer_points_options).visibility = if (showPoints) View.VISIBLE else View.GONE
+    }
+
+    private fun showSettings(show: Boolean) {
+        Ux.showSheet(panelSettings, show)
+        findViewById<View>(R.id.viewer_btn_more).isSelected = show
+        if (show) setTopOpen(false)
+    }
+
+    /** The pill at the top: closed = how many skiers, open = the list of them (tap a name to fly there). */
+    private fun setTopOpen(open: Boolean) {
+        if (open == topOpen) return
+        topOpen = open
+        if (open) {
+            showSettings(false)
+            topBody.alpha = 0f
+            topBody.visibility = View.VISIBLE
+            topBody.animate().alpha(1f).setDuration(160L).start()
+        } else {
+            topBody.animate().cancel()
+            topBody.visibility = View.GONE
+        }
+        findViewById<View>(R.id.viewer_top_chevron).animate().rotation(if (open) 180f else 0f).setDuration(160L).start()
+    }
+
+    /** The colour key: open = dots with their names, folded = just the dots. */
+    private fun setLegendOpen(open: Boolean) {
+        legendOpen = open
+        for (v in legendLabels) v.visibility = if (open) View.VISIBLE else View.GONE
+    }
+
+    /** A single tap on a character (or on its name chip) flies to it. */
+    private fun tapSkier(x: Float, y: Float): Boolean {
+        if (destroyed || edit?.editMode == true || stats?.runMode == true) return false
+        val r = renderer ?: return false
+        val rects = r.hitRects
+        val ids = r.hitIds
+        val slop = 10f * resources.displayMetrics.density
+        var best = -1
+        var bestD = Float.MAX_VALUE
+        for (i in ids.indices) {
+            val q = i * 4
+            if (q + 3 >= rects.size) break
+            if (rects[q + 2] <= rects[q]) continue
+            if (x < rects[q] - slop || x > rects[q + 2] + slop || y < rects[q + 1] - slop || y > rects[q + 3] + slop) continue
+            val d = hypot(x - (rects[q] + rects[q + 2]) / 2f, y - (rects[q + 1] + rects[q + 3]) / 2f)
+            if (d < bestD) {
+                bestD = d
+                best = i
+            }
+        }
+        if (best < 0) {
+            // a tap on the open map puts the card of a skier away
+            stats?.hideSkier()
+            return false
+        }
+        val id = ids[best]
+        val a = avatars.firstOrNull { it.deviceId == id } ?: return false
+        Ux.confirm(glView)
+        // (its card covers the lower third of the map: the skier goes to the upper part of the picture)
+        flyToAvatar(a, 0.2)
+        stats?.showSkier(id)
+        return true
     }
 
     /** Colour key of the surface: piste types by difficulty, lifts and slow areas. */
     private fun buildPisteLegend() {
-        val box: LinearLayout = findViewById(R.id.viewer_piste_legend)
+        val box = pisteLegend
         box.removeAllViews()
+        legendLabels.clear()
         val d = resources.displayMetrics.density
         val rows = arrayOf(
-            0xFF1F73F2.toInt() to R.string.viewer_piste_easy,
-            0xFFE62429.toInt() to R.string.viewer_piste_medium,
-            0xFF17171C.toInt() to R.string.viewer_piste_hard,
-            0xFFFFBD14.toInt() to R.string.viewer_piste_lift,
-            0xFF8F969F.toInt() to R.string.viewer_piste_flat,
+            MapPalette.argb(MapPalette.BLUE) to R.string.viewer_piste_easy,
+            MapPalette.argb(MapPalette.RED) to R.string.viewer_piste_medium,
+            MapPalette.argb(MapPalette.BLACK) to R.string.viewer_piste_hard,
+            MapPalette.argb(MapPalette.LIFT) to R.string.viewer_piste_lift,
+            MapPalette.argb(MapPalette.SLOW) to R.string.viewer_piste_flat,
         )
         for ((color, label) in rows) {
             val row = LinearLayout(this)
             row.orientation = LinearLayout.HORIZONTAL
-            row.gravity = android.view.Gravity.CENTER_VERTICAL
+            row.gravity = Gravity.CENTER_VERTICAL
             val dot = View(this)
             dot.background = GradientDrawable().apply {
                 shape = GradientDrawable.OVAL
                 setColor(color)
-                setStroke(max(1, d.toInt()), 0xB0FFFFFF.toInt())
+                setStroke(max(1, (1.2f * d).toInt()), 0xCCFFFFFF.toInt())
             }
-            val lp = LinearLayout.LayoutParams((11 * d).toInt(), (11 * d).toInt())
-            lp.marginEnd = (6 * d).toInt()
-            row.addView(dot, lp)
+            row.addView(dot, LinearLayout.LayoutParams((12 * d).toInt(), (12 * d).toInt()))
             val tv = TextView(this)
             tv.setText(label)
-            tv.textSize = 12f
+            tv.textSize = 12.5f
             tv.setTextColor(ContextCompat.getColor(this, R.color.skiin_text))
             tv.maxLines = 1
-            row.addView(tv)
-            row.setPadding(0, (2 * d).toInt(), 0, (2 * d).toInt())
+            val lp = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+            lp.marginStart = (8 * d).toInt()
+            row.addView(tv, lp)
+            legendLabels.add(tv)
+            row.setPadding((18 * d).toInt(), (4 * d).toInt(), (18 * d).toInt(), (4 * d).toInt())
             box.addView(row)
+        }
+        // the first time it is shown with the names for a few seconds, then it folds away by itself
+        val known = prefs.getBoolean(KEY_LEGEND_SEEN, false)
+        setLegendOpen(if (known) prefs.getBoolean(KEY_LEGEND_OPEN, false) else true)
+        if (!known) {
+            prefs.putBoolean(KEY_LEGEND_SEEN, true)
+            main.postDelayed({ if (!destroyed && legendOpen) setLegendOpen(false) }, 7000L)
         }
     }
 
@@ -832,7 +1057,14 @@ class Viewer3DActivity : AppCompatActivity() {
             builtOverlay = overlay
             val r = renderer
             val gl = glView
-            if (mesh != null) hf.surface = mesh.surface
+            if (mesh != null) {
+                hf.surface = mesh.surface
+                // the camera stays over the map: the drawn surface (it reaches beyond the recorded
+                // data, also to where suggestions were placed) plus the strip in which one may still edit
+                val sf = mesh.surface
+                val m = EDIT_REACH_M.toDouble()
+                camera.setBounds(sf.x0 - m, sf.y0 - m, sf.x0 + sf.nx * sf.cell + m, sf.y0 + sf.ny * sf.cell + m)
+            }
             if (r != null && gl != null) {
                 // the preview must change in the very frame that shows the new mesh, or the bump would
                 // be there twice (or not at all) for a frame
@@ -858,6 +1090,8 @@ class Viewer3DActivity : AppCompatActivity() {
                 firstSurfacePending = false
                 // everything the users suggested sits on the surface: follow its new shape
                 edit?.rebuild()
+                // a run that was waiting for the map
+                stats?.onMapReady()
             }
         }
         if (terrainQueued || hf.version != terrainBuiltVersion || hf.epoch != terrainBuiltEpoch ||
@@ -969,6 +1203,12 @@ class Viewer3DActivity : AppCompatActivity() {
 
     private fun debugCamera(intent: Intent) {
         val r = renderer ?: return
+        // statistics on the map: --es live <device> (readout as if that device were mine and moving),
+        // --es card <device> (its card), --es run <device> --ei n 3 (its 3rd run of its last day), --es run off
+        if (intent.hasExtra("live") || intent.hasExtra("card") || intent.hasExtra("run")) {
+            debugStats(intent)
+            return
+        }
         val at = intent.getStringExtra("at")
         if (at == "fit") {
             fit(false)
@@ -1002,6 +1242,29 @@ class Viewer3DActivity : AppCompatActivity() {
         glView?.requestRender()
     }
 
+    private fun debugStats(intent: Intent) {
+        val st = stats ?: return
+        intent.getStringExtra("live")?.let {
+            st.debugLiveId = if (it == "off") null else it
+            st.tick()
+        }
+        intent.getStringExtra("card")?.let { if (it == "off") st.hideSkier() else st.showSkier(it) }
+        val run = intent.getStringExtra("run") ?: return
+        if (run == "off") {
+            st.closeRun()
+            return
+        }
+        val n = intent.getIntExtra("n", 1)
+        val ctx = applicationContext
+        StatsRepo.exec.execute {
+            val p = AppDatabase.get(ctx).points().lastPointForDevice(run) ?: return@execute
+            val dayStart = StatsRepo.dayStartOf(p.timeMs)
+            val runs = StatsRepo.day(ctx, run, dayStart).runs
+            val s = runs.getOrNull(n - 1) ?: return@execute
+            main.post { if (!destroyed) st.showRun(run, dayStart, s.startMs, s.endMs, n) }
+        }
+    }
+
     private fun updateSettingLabels() {
         txtExag.text = getString(R.string.viewer_exaggeration, String.format(Locale.US, "%.1f", exaggeration))
         txtSize.text = getString(R.string.viewer_point_size, String.format(Locale.US, "%.0f", pointSize))
@@ -1011,15 +1274,17 @@ class Viewer3DActivity : AppCompatActivity() {
         loading = true
         loadStartMs = SystemClock.elapsedRealtime()
         firstSurfacePending = true
-        progress.visibility = View.VISIBLE
+        loadingBox.visibility = View.VISIBLE
         txtEmpty.visibility = View.GONE
-        txtCount.setText(R.string.viewer_loading)
+        txtLoading.setText(R.string.viewer_loading)
     }
 
     private fun updateStatus(checkMemory: Boolean) {
         val i = info ?: return
         if (loading) return
-        txtCount.text = getString(R.string.viewer_points_count, fmt(i.shown.toLong()))
+        // (set only when changed: a text that is set again asks for a new layout of the whole overlay)
+        val points = getString(R.string.viewer_points_count, fmt(i.shown.toLong()))
+        if (txtPoints.text.toString() != points) txtPoints.text = points
         val sb = StringBuilder()
         if (showPoints && i.stride > 1) {
             sb.append(getString(R.string.viewer_status_stride, fmt(i.totalRows), i.stride)).append('\n')
@@ -1032,43 +1297,105 @@ class Viewer3DActivity : AppCompatActivity() {
         if (showPoints && checkMemory && held > 0 && held * i.stride.toLong() + 100_000 < i.shown) {
             sb.append('\n').append(getString(R.string.viewer_status_memory))
         }
-        txtStatus.text = sb
+        if (txtStatus.text.toString() != sb.toString()) txtStatus.text = sb
     }
 
+    /** The list of skiers in the top pill, its title, the stack of colour dots and the name chips on the map. */
     private fun updateLegend() {
+        // This runs every few seconds (the point counts change all the time). The views are rebuilt
+        // only when the list itself changed; otherwise just the numbers are updated in place, so the
+        // screen is not laid out again in the middle of a gesture.
+        val key = StringBuilder()
+        for (e in legend) key.append(e.deviceId).append('|').append(e.name).append('|').append(e.colorIndex).append('|').append(e.isSelf).append(';')
+        if (key.toString() == legendSignature && legendCounts.size == minOf(legend.size, 8)) {
+            for (i in legendCounts.indices) {
+                val text = fmt(legend[i].count)
+                if (legendCounts[i].text.toString() != text) legendCounts[i].text = text
+            }
+            return
+        }
+        legendSignature = key.toString()
+        legendCounts.clear()
         legendBox.removeAllViews()
-        val density = resources.displayMetrics.density
+        topDots.removeAllViews()
+        val d = resources.displayMetrics.density
+        val textColor = ContextCompat.getColor(this, R.color.skiin_text)
+        val dimColor = ContextCompat.getColor(this, R.color.skiin_text_dim)
+        val specs = ArrayList<LabelGl.Spec>()
+        val sig = StringBuilder()
         var shown = 0
         for (e in legend) {
-            if (shown++ >= 8) break
-            val name = if (e.isSelf) getString(R.string.viewer_legend_me, e.name) else e.name
-            val text = SpannableString("● " + getString(R.string.viewer_legend_row, name, fmt(e.count)))
             val color = ViewerShaders.DEVICE_COLORS[e.colorIndex.coerceIn(0, ViewerShaders.DEVICE_COLORS.size - 1)]
-            text.setSpan(ForegroundColorSpan(color), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-            val tv = TextView(this)
-            tv.text = text
-            tv.textSize = 13f
-            tv.setTextColor(ContextCompat.getColor(this, R.color.skiin_text))
-            tv.setPadding(0, (3 * density).toInt(), 0, (3 * density).toInt())
-            tv.maxLines = 1
-            val id = e.deviceId
-            tv.setOnClickListener {
-                val a = avatars.firstOrNull { it.deviceId == id }
-                if (a != null) flyToAvatar(a)
+            if (specs.size < LabelGl.MAX) {
+                specs.add(LabelGl.Spec(e.deviceId, e.name, color, e.isSelf))
+                sig.append(e.deviceId).append('|').append(e.name).append('|').append(color).append('|').append(e.isSelf).append(';')
             }
-            legendBox.addView(tv)
+            if (shown < 4) {
+                val dot = View(this)
+                dot.background = GradientDrawable().apply {
+                    shape = GradientDrawable.OVAL
+                    setColor(color)
+                    setStroke((1.5f * d).toInt(), 0xFF0C1424.toInt())
+                }
+                val lp = LinearLayout.LayoutParams((13 * d).toInt(), (13 * d).toInt())
+                if (shown > 0) lp.marginStart = (-4 * d).toInt()
+                topDots.addView(dot, lp)
+            }
+            if (shown++ >= 8) continue
+            val row = LinearLayout(this)
+            row.orientation = LinearLayout.HORIZONTAL
+            row.gravity = Gravity.CENTER_VERTICAL
+            row.minimumHeight = (48 * d).toInt()
+            row.setPadding((10 * d).toInt(), 0, (10 * d).toInt(), 0)
+            row.setBackgroundResource(R.drawable.viewer_row_bg)
+            val dot = View(this)
+            dot.background = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(color)
+            }
+            row.addView(dot, LinearLayout.LayoutParams((10 * d).toInt(), (10 * d).toInt()))
+            val name = TextView(this)
+            name.text = if (e.isSelf) getString(R.string.viewer_legend_me, e.name) else e.name
+            name.textSize = 15f
+            name.setTextColor(textColor)
+            name.maxLines = 1
+            name.ellipsize = android.text.TextUtils.TruncateAt.END
+            name.textAlignment = View.TEXT_ALIGNMENT_VIEW_START
+            val nlp = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            nlp.marginStart = (10 * d).toInt()
+            row.addView(name, nlp)
+            val count = TextView(this)
+            count.text = fmt(e.count)
+            count.textSize = 12f
+            count.setTextColor(dimColor)
+            count.maxLines = 1
+            val clp = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+            clp.marginStart = (14 * d).toInt()
+            // (wide enough for any count: a changing number must not change the width of the list)
+            count.minWidth = (52 * d).toInt()
+            count.gravity = Gravity.END
+            row.addView(count, clp)
+            legendCounts.add(count)
+            val id = e.deviceId
+            row.setOnClickListener {
+                val a = avatars.firstOrNull { it.deviceId == id }
+                if (a != null) {
+                    Ux.tick(row)
+                    setTopOpen(false)
+                    flyToAvatar(a)
+                }
+            }
+            legendBox.addView(row, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
         }
-    }
-
-    private fun showGridStep(stepM: Float) {
-        if (destroyed) return
-        val size = if (stepM >= 1000f) {
-            val km = stepM / 1000f
-            getString(R.string.viewer_unit_km, if (km >= 10f || km == km.toInt().toFloat()) km.toInt().toString() else String.format(Locale.US, "%.1f", km))
-        } else {
-            getString(R.string.viewer_unit_m, max(1, stepM.roundToInt()))
+        topDots.visibility = if (legend.isEmpty()) View.GONE else View.VISIBLE
+        txtCount.text = if (legend.isEmpty()) getString(R.string.title_viewer) else resources.getQuantityString(R.plurals.viewer_people_count, legend.size, legend.size)
+        val signature = sig.toString()
+        if (signature != labelSignature) {
+            labelSignature = signature
+            val r = renderer
+            // (painting the chips takes a few milliseconds: off the UI thread)
+            if (r != null) runEdit { r.setLabels(specs) }
         }
-        txtGrid.text = getString(R.string.viewer_grid_cell, size)
     }
 
     private fun fmt(n: Long): String = String.format(Locale.US, "%,d", n)
@@ -1134,11 +1461,13 @@ class Viewer3DActivity : AppCompatActivity() {
         }
     }
 
-    private fun flyToAvatar(a: AvatarInst) {
+    /** [raise] > 0 looks at a point that many viewing distances in front of the skier, so he ends up above the centre. */
+    private fun flyToAvatar(a: AvatarInst, raise: Double = 0.0) {
         val r = renderer ?: return
         val z = ((a.z - r.z0) * exaggeration).toDouble()
         val dist = camera.goalDistance().coerceIn(120.0, 900.0)
-        camera.flyTo(a.x.toDouble(), a.y.toDouble(), z, dist, Double.NaN, Double.NaN)
+        val h = Math.toRadians(camera.currentHeading().toDouble())
+        camera.flyTo(a.x - Math.sin(h) * dist * raise, a.y - Math.cos(h) * dist * raise, z, dist, Double.NaN, Double.NaN)
         glView?.requestRender()
     }
 
@@ -1216,6 +1545,9 @@ class Viewer3DActivity : AppCompatActivity() {
         const val KEY_SHOW_ALL = "viewer_show_all"
         const val KEY_SHOW_POINTS = "viewer_show_points"
         const val KEY_SHOW_EDITS = "viewer_show_edits"
+        const val KEY_SHOW_LABELS = "viewer_show_labels"
+        const val KEY_LEGEND_OPEN = "viewer_legend_open"
+        const val KEY_LEGEND_SEEN = "viewer_legend_seen"
         const val ACTION_DEBUG_EDITS = "app.skiin.debug.VIEWER_EDITS"
         const val ACTION_DEBUG_CAM = "app.skiin.debug.VIEWER_CAM"
         const val ACTION_DEBUG_STRESS = "app.skiin.debug.VIEWER_STRESS"

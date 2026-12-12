@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Skier statistics (stats package + the statistics parts of the 3D map). Prefix: stats_. -->
+<resources>
+    <string name="title_stats">נתונים</string>
+    <string name="stats_back">חזרה</string>
+    <string name="stats_loading">מחשב…</string>
+    <string name="stats_all_time">כל הזמן</string>
+    <string name="stats_today">היום</string>
+    <string name="stats_yesterday">אתמול</string>
+    <string name="stats_me">%1$s (אני)</string>
+    <string name="stats_pick_device">של מי הנתונים?</string>
+
+    <string name="stats_unit_kmh">קמ״ש</string>
+    <string name="stats_unit_m">מ׳</string>
+    <string name="stats_unit_km">ק״מ</string>
+    <string name="stats_val_kmh">%1$s קמ״ש</string>
+    <string name="stats_val_m">%1$s מ׳</string>
+    <string name="stats_val_km">%1$s ק״מ</string>
+    <string name="stats_val_min">%1$s דק׳</string>
+    <string name="stats_val_hours">%1$s שע׳</string>
+
+    <string name="stats_top_speed">מהירות שיא</string>
+    <string name="stats_top_speed_all">מהירות שיא · כל הזמן</string>
+    <string name="stats_hero_sub">ממוצע %1$s קמ״ש בזמן גלישה</string>
+    <plurals name="stats_hero_sub_all">
+        <item quantity="one">יום גלישה אחד · %2$s גלישה נטו</item>
+        <item quantity="two">יומיים של גלישה · %2$s גלישה נטו</item>
+        <item quantity="many">%1$s ימי גלישה · %2$s גלישה נטו</item>
+        <item quantity="other">%1$s ימי גלישה · %2$s גלישה נטו</item>
+    </plurals>
+    <string name="stats_vertical">ירידה אנכית</string>
+    <string name="stats_distance">מרחק גלישה</string>
+    <string name="stats_runs">ירידות</string>
+    <string name="stats_lifts">רכבלים</string>
+    <string name="stats_avg_speed">מהירות ממוצעת</string>
+    <string name="stats_time_ski">זמן גלישה</string>
+    <string name="stats_time_lift">זמן ברכבלים</string>
+    <string name="stats_time_rest">מנוחה והמתנה</string>
+    <string name="stats_max_alt">הנקודה הגבוהה</string>
+    <string name="stats_min_alt">הנקודה הנמוכה</string>
+    <string name="stats_longest_run">הירידה הארוכה</string>
+    <string name="stats_steepest">השיפוע התלול</string>
+    <string name="stats_first_lift">רכבל ראשון</string>
+    <string name="stats_last_run">סוף ירידה אחרונה</string>
+    <string name="stats_days">ימי גלישה</string>
+    <string name="stats_time_total">זמן על ההר</string>
+
+    <string name="stats_empty_day">אין גלישה ביום הזה.\nירידות ורכבלים מזוהים לבד מתוך ההקלטה: ברגע שתהיה ירידה ראשונה היא תופיע כאן.</string>
+    <string name="stats_empty_all">עדיין אין נתוני גלישה למכשיר הזה.\nמשאירים את ההקלטה פועלת, גולשים, והמספרים מופיעים כאן לבד.</string>
+    <string name="stats_empty_none">אין עדיין נקודות מוקלטות.\nאחרי יום גלישה ראשון יופיעו כאן המהירויות, המרחקים והירידות.</string>
+
+    <string name="stats_sec_chart">לאורך היום</string>
+    <string name="stats_chart_speed">מהירות · קמ״ש</string>
+    <string name="stats_chart_alt">גובה · מ׳</string>
+    <string name="stats_chart_hint">גררו אצבע על הגרף כדי לראות רגע מסוים</string>
+    <string name="stats_leg_run">ירידה</string>
+    <string name="stats_leg_lift">רכבל</string>
+    <string name="stats_leg_rest">מנוחה</string>
+    <string name="stats_scrub_run">ירידה %1$d</string>
+
+    <string name="stats_sec_runs">הירידות של היום</string>
+    <string name="stats_sec_days">ימי הגלישה</string>
+    <string name="stats_runs_hint">הקשה על ירידה מציגה אותה על מפת ההר</string>
+    <string name="stats_run_line">%1$s · ↓ %2$s מ׳ · %3$s</string>
+    <string name="stats_run_avg">ממוצע %1$s</string>
+    <string name="stats_run_show">הצג ירידה %1$d על המפה</string>
+    <string name="stats_lift_line">רכבל · %1$s · ↑ %2$s מ׳ · %3$s</string>
+    <string name="stats_day_line">%1$s ירידות · ↓ %2$s מ׳</string>
+    <string name="stats_diff_easy">קל</string>
+    <string name="stats_diff_medium">בינוני</string>
+    <string name="stats_diff_hard">קשה</string>
+
+    <string name="stats_sec_board">השוואה בין הגולשים · %1$s</string>
+    <string name="stats_board_speed">מהירות שיא</string>
+    <string name="stats_board_vert">ירידה אנכית</string>
+    <string name="stats_board_runs">ירידות</string>
+    <string name="stats_board_dist">מרחק</string>
+    <string name="stats_board_none">לא גלש</string>
+
+    <string name="stats_sec_records">שיאים אישיים</string>
+    <string name="stats_rec_top">הכי מהר</string>
+    <string name="stats_rec_vert">הכי הרבה ירידה ביום</string>
+    <string name="stats_rec_runs">הכי הרבה ירידות ביום</string>
+    <string name="stats_rec_dist">הכי הרבה מרחק ביום</string>
+    <string name="stats_rec_long">הירידה הכי ארוכה</string>
+    <string name="stats_rec_high">הכי גבוה</string>
+    <string name="stats_rec_steep">הכי תלול</string>
+    <string name="stats_rec_new">שיא</string>
+
+    <!-- 3D map: live readout, skier card, run on the map -->
+    <string name="stats_live_desc">המהירות, הגובה והירידה האנכית שלי היום</string>
+    <string name="stats_live_vert">↓ %1$s מ׳</string>
+    <string name="stats_card_speed">קמ״ש</string>
+    <string name="stats_card_alt">גובה מ׳</string>
+    <string name="stats_card_vert">ירידה מ׳</string>
+    <string name="stats_card_runs">ירידות</string>
+    <string name="stats_card_top">שיא קמ״ש</string>
+    <string name="stats_card_seen">נראה %1$s</string>
+    <string name="stats_card_seen_day">נראה %1$s · הנתונים של %2$s</string>
+    <string name="stats_card_full">כל הנתונים</string>
+    <string name="stats_card_close">סגירה</string>
+    <string name="stats_card_last_run">הירידה האחרונה</string>
+    <string name="stats_run_play">הפעל</string>
+    <string name="stats_run_pause">השהה</string>
+    <string name="stats_run_again">שוב</string>
+    <string name="stats_run_card_title">%1$s · ירידה %2$d</string>
+    <string name="stats_run_card_line">%1$s · %2$s · ↓ %3$s מ׳ · שיא %4$s קמ״ש</string>
+    <string name="stats_run_missing">הירידה הזו לא נמצאת באזור שמוצג במפה</string>
+    <string name="stats_trail_slow">לאט</string>
+    <string name="stats_trail_fast">מהר</string>
+</resources>

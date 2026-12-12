@@ -4,15 +4,15 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
-import android.graphics.Typeface
 import android.util.AttributeSet
 import android.view.View
+import app.skiin.R
 import kotlin.math.min
 
 /**
- * North indicator: a compass disc whose needle always points to true north on the map.
- * The owner supplies the current camera heading through [headingProvider] and invalidates the view
- * whenever the camera moves.
+ * Compass of the 3D map: a round glass button whose needle always points to true north on the map
+ * (red half = north). A tap turns the map north-up. The owner supplies the current camera heading
+ * through [headingProvider] and invalidates the view whenever the camera moves.
  */
 class ViewerHudView @JvmOverloads constructor(
     context: Context,
@@ -24,6 +24,11 @@ class ViewerHudView @JvmOverloads constructor(
 
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val path = Path()
+    private val glass = context.getColor(R.color.skiin_glass)
+    private val stroke = context.getColor(R.color.skiin_glass_stroke)
+    private val north = context.getColor(R.color.skiin_bad)
+    private val south = context.getColor(R.color.skiin_text)
+    private val d = resources.displayMetrics.density
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
@@ -35,12 +40,12 @@ class ViewerHudView @JvmOverloads constructor(
         val cy = h / 2f
 
         paint.style = Paint.Style.FILL
-        paint.color = 0xB3141D2F.toInt()
-        canvas.drawCircle(cx, cy, r * 0.96f, paint)
+        paint.color = glass
+        canvas.drawCircle(cx, cy, r - 0.5f * d, paint)
         paint.style = Paint.Style.STROKE
-        paint.strokeWidth = r * 0.05f
-        paint.color = 0x66E8EEF9
-        canvas.drawCircle(cx, cy, r * 0.93f, paint)
+        paint.strokeWidth = d
+        paint.color = stroke
+        canvas.drawCircle(cx, cy, r - 0.5f * d, paint)
 
         val heading = try {
             headingProvider?.invoke() ?: 0f
@@ -49,30 +54,30 @@ class ViewerHudView @JvmOverloads constructor(
         }
         canvas.save()
         canvas.rotate(-heading, cx, cy)
-
+        // a tick at the rim for north
         paint.style = Paint.Style.FILL
-        // north half of the needle
+        paint.color = north
+        canvas.drawCircle(cx, cy - r * 0.78f, r * 0.055f, paint)
+        // the needle: a slim diamond, red towards north
+        val len = r * 0.56f
+        val half = r * 0.17f
         path.reset()
-        path.moveTo(cx, cy - r * 0.74f)
-        path.lineTo(cx - r * 0.20f, cy)
-        path.lineTo(cx + r * 0.20f, cy)
+        path.moveTo(cx, cy - len)
+        path.lineTo(cx - half, cy)
+        path.lineTo(cx + half, cy)
         path.close()
-        paint.color = 0xFFF87171.toInt()
         canvas.drawPath(path, paint)
-        // south half
         path.reset()
-        path.moveTo(cx, cy + r * 0.74f)
-        path.lineTo(cx - r * 0.20f, cy)
-        path.lineTo(cx + r * 0.20f, cy)
+        path.moveTo(cx, cy + len)
+        path.lineTo(cx - half, cy)
+        path.lineTo(cx + half, cy)
         path.close()
-        paint.color = 0xFF9AA8C0.toInt()
+        paint.color = south
+        paint.alpha = 150
         canvas.drawPath(path, paint)
-
-        paint.color = 0xFFFFFFFF.toInt()
-        paint.textAlign = Paint.Align.CENTER
-        paint.typeface = Typeface.DEFAULT_BOLD
-        paint.textSize = r * 0.30f
-        canvas.drawText("N", cx, cy - r * 0.10f, paint)
+        paint.alpha = 255
+        paint.color = glass
+        canvas.drawCircle(cx, cy, r * 0.06f, paint)
         canvas.restore()
     }
 }

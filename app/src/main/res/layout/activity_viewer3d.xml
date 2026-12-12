@@ -1,11 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 3D viewer: full-screen GL surface with overlay controls. Owned by the VIEWER role. -->
+<!--
+    3D map: full-screen GL surface under a minimal HUD. Owned by the VIEWER role.
+    Top: back, "who is on the mountain" (expands to the list), compass with the collapsible colour key.
+    Bottom: scale bar, then one of: the dock / the display sheet / the edit palette.
+    All floating surfaces are the same dark glass (drawable/viewer_*_bg, tokens in values/colors.xml).
+-->
 <app.skiin.viewer.ViewerTouchLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/viewer_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@android:color/black">
+    android:background="@color/skiin_bg">
 
     <android.opengl.GLSurfaceView
         android:id="@+id/viewer_gl"
@@ -17,153 +22,308 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <!-- top start: back, counters, legend -->
+        <!-- ================= top ================= -->
         <LinearLayout
-            android:id="@+id/viewer_panel_top"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="top|start"
-            android:layout_marginEnd="88dp"
-            android:background="@drawable/viewer_panel_bg"
-            android:orientation="vertical"
-            android:paddingStart="6dp"
-            android:paddingTop="4dp"
-            android:paddingEnd="14dp"
-            android:paddingBottom="8dp">
+            android:layout_gravity="top"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/viewer_btn_back"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/viewer_round_bg"
+                android:contentDescription="@string/viewer_back"
+                android:scaleType="center"
+                android:src="@drawable/ic_back"
+                android:stateListAnimator="@animator/press_scale"
+                app:tint="@color/skiin_text" />
 
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:layout_marginStart="8dp"
+                android:orientation="vertical">
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/viewer_btn_back"
-                    style="@style/Widget.Material3.Button.TextButton"
+            <!-- who is on the mountain: a pill that opens into the list of skiers -->
+            <LinearLayout
+                android:id="@+id/viewer_panel_top"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/viewer_panel_bg"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/viewer_top_header"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:background="@drawable/viewer_row_bg"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="10dp">
+
+                    <LinearLayout
+                        android:id="@+id/viewer_top_dots"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal" />
+
+                    <TextView
+                        android:id="@+id/viewer_txt_count"
+                        style="@style/SkiIn.Text.Subtitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:maxLines="1"
+                        android:text="@string/title_viewer"
+                        android:textSize="15sp" />
+
+                    <ImageView
+                        android:id="@+id/viewer_top_chevron"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_marginStart="4dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_chevron_down"
+                        app:tint="@color/skiin_text_dim" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/viewer_top_body"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:minWidth="0dp"
-                    android:paddingStart="10dp"
-                    android:paddingEnd="10dp"
-                    android:text="@string/viewer_back"
-                    android:textColor="@color/skiin_primary"
-                    android:textSize="16sp" />
+                    android:minWidth="216dp"
+                    android:orientation="vertical"
+                    android:paddingBottom="12dp"
+                    android:visibility="gone">
 
-                <TextView
-                    android:id="@+id/viewer_txt_count"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/viewer_loading"
-                    android:textColor="@color/skiin_text"
-                    android:textSize="17sp"
-                    android:textStyle="bold" />
+                    <LinearLayout
+                        android:id="@+id/viewer_legend"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="4dp" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="14dp"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginEnd="14dp"
+                        android:layout_marginBottom="8dp"
+                        android:background="@color/skiin_glass_stroke" />
+
+                    <TextView
+                        android:id="@+id/viewer_txt_points"
+                        style="@style/SkiIn.Text.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_marginEnd="14dp"
+                        android:textColor="@color/skiin_text" />
+
+                    <TextView
+                        android:id="@+id/viewer_txt_status"
+                        style="@style/SkiIn.Text.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginEnd="14dp"
+                        android:lineSpacingMultiplier="1.15"
+                        android:maxWidth="230dp"
+                        android:textSize="12sp" />
+                </LinearLayout>
             </LinearLayout>
 
-            <TextView
-                android:id="@+id/viewer_txt_status"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:maxWidth="240dp"
-                android:textColor="@color/skiin_text_dim"
-                android:textSize="12sp" />
+                <!-- my numbers right now: speed, altitude, vertical metres of today (shown while moving) -->
+                <LinearLayout
+                    android:id="@+id/viewer_live"
+                    android:layout_width="wrap_content"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/viewer_pill_bg"
+                    android:clickable="true"
+                    android:contentDescription="@string/stats_live_desc"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:stateListAnimator="@animator/press_scale"
+                    android:visibility="gone">
 
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/viewer_live_speed"
+                            style="@style/SkiIn.Text.Display"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:includeFontPadding="false"
+                            android:minWidth="26dp"
+                            android:textAlignment="center"
+                            android:textColor="@color/skiin_primary"
+                            android:textSize="23sp" />
+
+                        <TextView
+                            style="@style/SkiIn.Text.Label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="5dp"
+                            android:text="@string/stats_unit_kmh"
+                            android:textSize="11.5sp" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="18dp"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:background="@color/skiin_glass_stroke" />
+
+                    <TextView
+                        android:id="@+id/viewer_live_alt"
+                        style="@style/SkiIn.Text.Subtitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="13.5sp" />
+
+                    <View
+                        android:id="@+id/viewer_live_sep"
+                        android:layout_width="1dp"
+                        android:layout_height="18dp"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:background="@color/skiin_glass_stroke" />
+
+                    <TextView
+                        android:id="@+id/viewer_live_vert"
+                        style="@style/SkiIn.Text.Subtitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="13.5sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <!-- end column: compass, colour key -->
             <LinearLayout
-                android:id="@+id/viewer_legend"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:layout_marginTop="4dp"
-                android:orientation="vertical" />
+                android:gravity="end"
+                android:orientation="vertical">
+
+                <app.skiin.viewer.ViewerHudView
+                    android:id="@+id/viewer_hud"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:contentDescription="@string/viewer_compass_desc"
+                    android:stateListAnimator="@animator/press_scale" />
+
+                <!-- colour key of the pistes (rows are added in code); a tap folds it to its dots -->
+                <LinearLayout
+                    android:id="@+id/viewer_piste_legend"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/viewer_pill_bg"
+                    android:clickable="true"
+                    android:contentDescription="@string/viewer_legend_desc"
+                    android:focusable="true"
+                    android:minWidth="48dp"
+                    android:orientation="vertical"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp" />
+            </LinearLayout>
         </LinearLayout>
 
-        <!-- top end: north indicator + grid scale -->
+        <!-- ================= centre: loading / empty state ================= -->
         <LinearLayout
+            android:id="@+id/viewer_loading"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="top|end"
-            android:gravity="center_horizontal"
-            android:orientation="vertical">
-
-            <app.skiin.viewer.ViewerHudView
-                android:id="@+id/viewer_hud"
-                android:layout_width="60dp"
-                android:layout_height="60dp"
-                android:contentDescription="@string/viewer_compass_desc" />
-
-            <TextView
-                android:id="@+id/viewer_txt_grid"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:background="@drawable/viewer_panel_bg"
-                android:paddingStart="8dp"
-                android:paddingTop="3dp"
-                android:paddingEnd="8dp"
-                android:paddingBottom="3dp"
-                android:textColor="@color/skiin_text"
-                android:textSize="12sp" />
-
-            <!-- colour key of the pistes (rows are added in code) -->
-            <LinearLayout
-                android:id="@+id/viewer_piste_legend"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/viewer_panel_bg"
-                android:orientation="vertical"
-                android:paddingStart="8dp"
-                android:paddingTop="5dp"
-                android:paddingEnd="8dp"
-                android:paddingBottom="5dp" />
-        </LinearLayout>
-
-        <!-- centre: loading / empty state -->
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="44dp"
             android:layout_gravity="center"
-            android:gravity="center_horizontal"
-            android:orientation="vertical">
+            android:background="@drawable/viewer_panel_bg"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="14dp"
+            android:paddingEnd="18dp">
 
             <ProgressBar
                 android:id="@+id/viewer_progress"
-                style="?android:attr/progressBarStyle"
-                android:layout_width="48dp"
-                android:layout_height="48dp" />
+                style="?android:attr/progressBarStyleSmall"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:indeterminateTint="@color/skiin_primary" />
 
             <TextView
-                android:id="@+id/viewer_txt_empty"
+                android:id="@+id/viewer_txt_loading"
+                style="@style/SkiIn.Text.Subtitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="32dp"
-                android:layout_marginEnd="32dp"
-                android:gravity="center"
-                android:lineSpacingMultiplier="1.2"
-                android:text="@string/viewer_empty"
-                android:textColor="@color/skiin_text"
-                android:textSize="17sp"
-                android:visibility="gone" />
+                android:layout_marginStart="10dp"
+                android:text="@string/viewer_loading"
+                android:textSize="14sp" />
         </LinearLayout>
 
-        <!-- bottom: edit panel, display settings, main buttons -->
+        <TextView
+            android:id="@+id/viewer_txt_empty"
+            style="@style/SkiIn.Text.Body"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="24dp"
+            android:background="@drawable/viewer_panel_bg"
+            android:gravity="center"
+            android:lineSpacingMultiplier="1.25"
+            android:padding="20dp"
+            android:text="@string/viewer_empty"
+            android:textAlignment="center"
+            android:textSize="15sp"
+            android:visibility="gone" />
+
+        <!-- ================= bottom ================= -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="bottom"
             android:orientation="vertical">
 
+            <app.skiin.viewer.ViewerScaleBar
+                android:id="@+id/viewer_scale"
+                android:layout_width="132dp"
+                android:layout_height="26dp"
+                android:layout_gravity="end"
+                android:layout_marginEnd="4dp"
+                android:layout_marginBottom="8dp" />
+
             <!-- map edit mode: hint, selection card, tool options, tool palette, groups, actions -->
             <LinearLayout
                 android:id="@+id/viewer_panel_edit"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/viewer_panel_bg"
+                android:background="@drawable/viewer_sheet_bg"
                 android:orientation="vertical"
-                android:paddingStart="8dp"
-                android:paddingTop="6dp"
-                android:paddingEnd="8dp"
-                android:paddingBottom="4dp"
+                android:paddingStart="10dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="6dp"
                 android:visibility="gone">
 
                 <LinearLayout
@@ -224,7 +384,7 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/viewer_btn_vote_up"
-                            style="@style/Widget.Material3.Button.TextButton"
+                            style="@style/SkiIn.Button.Text"
                             android:layout_width="wrap_content"
                             android:layout_height="40dp"
                             android:insetTop="0dp"
@@ -237,7 +397,7 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/viewer_btn_vote_down"
-                            style="@style/Widget.Material3.Button.TextButton"
+                            style="@style/SkiIn.Button.Text"
                             android:layout_width="wrap_content"
                             android:layout_height="40dp"
                             android:insetTop="0dp"
@@ -250,7 +410,7 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/viewer_btn_move"
-                            style="@style/Widget.Material3.Button.TextButton"
+                            style="@style/SkiIn.Button.Text"
                             android:layout_width="wrap_content"
                             android:layout_height="40dp"
                             android:insetTop="0dp"
@@ -263,7 +423,7 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/viewer_btn_details"
-                            style="@style/Widget.Material3.Button.TextButton"
+                            style="@style/SkiIn.Button.Text"
                             android:layout_width="wrap_content"
                             android:layout_height="40dp"
                             android:insetTop="0dp"
@@ -276,7 +436,7 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/viewer_btn_delete"
-                            style="@style/Widget.Material3.Button.TextButton"
+                            style="@style/SkiIn.Button.Text"
                             android:layout_width="wrap_content"
                             android:layout_height="40dp"
                             android:insetTop="0dp"
@@ -369,7 +529,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/viewer_btn_shape_done"
-                        style="@style/Widget.Material3.Button.TonalButton"
+                        style="@style/SkiIn.Button.Tonal"
                         android:layout_width="wrap_content"
                         android:layout_height="40dp"
                         android:insetTop="0dp"
@@ -380,7 +540,7 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/viewer_btn_shape_back"
-                            style="@style/Widget.Material3.Button.TextButton"
+                            style="@style/SkiIn.Button.Text"
                             android:layout_width="wrap_content"
                             android:layout_height="40dp"
                             android:insetTop="0dp"
@@ -425,7 +585,7 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/viewer_btn_undo"
-                            style="@style/Widget.Material3.Button.TextButton"
+                            style="@style/SkiIn.Button.Text"
                             android:layout_width="wrap_content"
                             android:layout_height="40dp"
                             android:insetTop="0dp"
@@ -438,7 +598,7 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/viewer_btn_redo"
-                            style="@style/Widget.Material3.Button.TextButton"
+                            style="@style/SkiIn.Button.Text"
                             android:layout_width="wrap_content"
                             android:layout_height="40dp"
                             android:insetTop="0dp"
@@ -451,7 +611,7 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/viewer_btn_list"
-                            style="@style/Widget.Material3.Button.TextButton"
+                            style="@style/SkiIn.Button.Text"
                             android:layout_width="wrap_content"
                             android:layout_height="40dp"
                             android:insetTop="0dp"
@@ -478,22 +638,33 @@
                 </LinearLayout>
             </LinearLayout>
 
+            <!-- display sheet -->
             <LinearLayout
                 android:id="@+id/viewer_panel_settings"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
-                android:background="@drawable/viewer_panel_bg"
+                android:background="@drawable/viewer_sheet_bg"
                 android:orientation="vertical"
-                android:padding="12dp"
+                android:paddingStart="16dp"
+                android:paddingTop="14dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="10dp"
                 android:visibility="gone">
 
                 <TextView
-                    android:id="@+id/viewer_txt_exag"
+                    style="@style/SkiIn.Text.Section"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/skiin_text"
-                    android:textSize="14sp" />
+                    android:layout_marginBottom="4dp"
+                    android:text="@string/viewer_display_title" />
+
+                <TextView
+                    android:id="@+id/viewer_txt_exag"
+                    style="@style/SkiIn.Text.Body"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp" />
 
                 <com.google.android.material.slider.Slider
                     android:id="@+id/viewer_slider_exag"
@@ -503,26 +674,13 @@
                     android:valueFrom="1"
                     android:valueTo="4" />
 
-                <TextView
-                    android:id="@+id/viewer_txt_size"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/skiin_text"
-                    android:textSize="14sp" />
-
-                <com.google.android.material.slider.Slider
-                    android:id="@+id/viewer_slider_size"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:value="3"
-                    android:valueFrom="1"
-                    android:valueTo="10" />
-
                 <com.google.android.material.materialswitch.MaterialSwitch
-                    android:id="@+id/viewer_switch_points"
+                    android:id="@+id/viewer_switch_labels"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/viewer_show_points"
+                    android:minHeight="48dp"
+                    android:checked="true"
+                    android:text="@string/viewer_show_labels"
                     android:textColor="@color/skiin_text"
                     android:textSize="15sp" />
 
@@ -530,94 +688,391 @@
                     android:id="@+id/viewer_switch_edits2"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:minHeight="48dp"
                     android:checked="true"
                     android:text="@string/viewer_show_edits"
                     android:textColor="@color/skiin_text"
                     android:textSize="15sp" />
 
                 <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/viewer_switch_points"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/viewer_show_points"
+                    android:textColor="@color/skiin_text"
+                    android:textSize="15sp" />
+
+                <LinearLayout
+                    android:id="@+id/viewer_points_options"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/viewer_btn_color"
+                        style="@style/SkiIn.Button.Tonal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:textSize="14sp"
+                        app:icon="@drawable/ic_palette" />
+
+                    <TextView
+                        android:id="@+id/viewer_txt_size"
+                        style="@style/SkiIn.Text.Body"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp" />
+
+                    <com.google.android.material.slider.Slider
+                        android:id="@+id/viewer_slider_size"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:value="3"
+                        android:valueFrom="1"
+                        android:valueTo="10" />
+                </LinearLayout>
+
+                <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/viewer_switch_all"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:minHeight="48dp"
                     android:text="@string/viewer_show_all"
                     android:textColor="@color/skiin_text"
                     android:textSize="15sp" />
             </LinearLayout>
 
+            <!-- a skier was tapped: who, how fast, how high, how the day went -->
+            <LinearLayout
+                android:id="@+id/viewer_skier_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="6dp"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/viewer_sheet_bg"
+                android:orientation="vertical"
+                android:paddingStart="16dp"
+                android:paddingTop="10dp"
+                android:paddingEnd="8dp"
+                android:paddingBottom="12dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:id="@+id/viewer_skier_dot"
+                        android:layout_width="12dp"
+                        android:layout_height="12dp" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/viewer_skier_name"
+                            style="@style/SkiIn.Text.Title"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:textSize="18sp" />
+
+                        <TextView
+                            android:id="@+id/viewer_skier_seen"
+                            style="@style/SkiIn.Text.Label"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:textSize="12.5sp" />
+                    </LinearLayout>
+
+                    <ImageButton
+                        android:id="@+id/viewer_skier_close"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/stats_card_close"
+                        android:scaleType="center"
+                        android:src="@drawable/ic_close"
+                        app:tint="@color/skiin_text_dim" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <include
+                        android:id="@+id/viewer_skier_speed"
+                        layout="@layout/item_stat"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="0.8" />
+
+                    <include
+                        android:id="@+id/viewer_skier_alt"
+                        layout="@layout/item_stat"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1" />
+
+                    <include
+                        android:id="@+id/viewer_skier_vert"
+                        layout="@layout/item_stat"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1.1" />
+
+                    <include
+                        android:id="@+id/viewer_skier_runs"
+                        layout="@layout/item_stat"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="0.9" />
+
+                    <include
+                        android:id="@+id/viewer_skier_top"
+                        layout="@layout/item_stat"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1.2" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginEnd="8dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/viewer_skier_last_run"
+                        style="@style/SkiIn.Button.Tonal"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:layout_weight="1"
+                        android:minHeight="46dp"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:text="@string/stats_card_last_run"
+                        android:textSize="14sp"
+                        app:icon="@drawable/ic_play" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/viewer_skier_full"
+                        style="@style/SkiIn.Button.Tonal"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:minHeight="46dp"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:text="@string/stats_card_full"
+                        android:textSize="14sp"
+                        app:icon="@drawable/ic_stats" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- a run from the statistics, shown on the map: its numbers, replay, position in the run -->
+            <LinearLayout
+                android:id="@+id/viewer_run_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/viewer_sheet_bg"
+                android:orientation="vertical"
+                android:paddingStart="14dp"
+                android:paddingTop="10dp"
+                android:paddingEnd="8dp"
+                android:paddingBottom="12dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/viewer_run_badge"
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="center"
+                        android:textColor="#FFFFFFFF"
+                        android:textSize="15sp" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/viewer_run_title"
+                            style="@style/SkiIn.Text.Subtitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="1" />
+
+                        <TextView
+                            android:id="@+id/viewer_run_line"
+                            style="@style/SkiIn.Text.Label"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:textSize="12.5sp" />
+                    </LinearLayout>
+
+                    <ImageButton
+                        android:id="@+id/viewer_run_close"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/stats_card_close"
+                        android:scaleType="center"
+                        android:src="@drawable/ic_close"
+                        app:tint="@color/skiin_text_dim" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/viewer_run_play"
+                        style="@style/SkiIn.Button.Primary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minWidth="104dp"
+                        android:minHeight="46dp"
+                        android:text="@string/stats_run_play"
+                        android:textSize="14.5sp"
+                        app:icon="@drawable/ic_play" />
+
+                    <com.google.android.material.slider.Slider
+                        android:id="@+id/viewer_run_seek"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:contentDescription="@string/stats_run_play"
+                        android:layoutDirection="ltr"
+                        android:valueFrom="0"
+                        android:valueTo="1" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/viewer_run_now"
+                        style="@style/SkiIn.Text.Subtitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:maxLines="1"
+                        android:textSize="14.5sp" />
+
+                    <!-- colour key of the trail: slow .. fast -->
+                    <TextView
+                        style="@style/SkiIn.Text.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/stats_trail_slow"
+                        android:textSize="11.5sp" />
+
+                    <View
+                        android:id="@+id/viewer_run_ramp"
+                        android:layout_width="64dp"
+                        android:layout_height="6dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_marginEnd="6dp" />
+
+                    <TextView
+                        style="@style/SkiIn.Text.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/stats_trail_fast"
+                        android:textSize="11.5sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- the dock: five actions, the one that matters most (edit the map) accented -->
             <LinearLayout
                 android:id="@+id/viewer_panel_buttons"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/viewer_pill_bg"
+                android:baselineAligned="false"
                 android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/viewer_btn_color"
-                    style="@style/Widget.Material3.Button.TonalButton"
-                    android:layout_width="0dp"
-                    android:layout_height="52dp"
-                    android:layout_marginEnd="6dp"
-                    android:layout_weight="1.7"
-                    android:maxLines="1"
-                    android:minWidth="0dp"
-                    android:paddingStart="4dp"
-                    android:paddingEnd="4dp"
-                    android:textSize="14sp" />
+                android:orientation="horizontal"
+                android:padding="4dp">
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/viewer_btn_fit"
-                    style="@style/Widget.Material3.Button.TonalButton"
-                    android:layout_width="0dp"
-                    android:layout_height="52dp"
-                    android:layout_marginEnd="6dp"
-                    android:layout_weight="1"
-                    android:maxLines="1"
-                    android:minWidth="0dp"
-                    android:paddingStart="4dp"
-                    android:paddingEnd="4dp"
+                    style="@style/SkiIn.Button.Dock"
                     android:text="@string/viewer_btn_fit"
-                    android:textSize="14sp" />
+                    app:icon="@drawable/ic_fit" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/viewer_btn_me"
-                    style="@style/Widget.Material3.Button.TonalButton"
-                    android:layout_width="0dp"
-                    android:layout_height="52dp"
-                    android:layout_marginEnd="6dp"
-                    android:layout_weight="1"
-                    android:maxLines="1"
-                    android:minWidth="0dp"
-                    android:paddingStart="4dp"
-                    android:paddingEnd="4dp"
+                    style="@style/SkiIn.Button.Dock"
                     android:text="@string/viewer_btn_me"
-                    android:textSize="14sp" />
+                    app:icon="@drawable/ic_me" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/viewer_btn_edit"
-                    style="@style/Widget.Material3.Button.TonalButton"
-                    android:layout_width="0dp"
-                    android:layout_height="52dp"
-                    android:layout_marginEnd="6dp"
-                    android:layout_weight="1.2"
-                    android:maxLines="1"
-                    android:minWidth="0dp"
-                    android:paddingStart="4dp"
-                    android:paddingEnd="4dp"
+                    style="@style/SkiIn.Button.Dock"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1.25"
                     android:text="@string/viewer_btn_edit"
-                    android:textSize="14sp" />
+                    android:textColor="@color/skiin_on_primary"
+                    app:backgroundTint="@color/skiin_primary"
+                    app:icon="@drawable/ic_edit"
+                    app:iconTint="@color/skiin_on_primary" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/viewer_btn_more"
-                    style="@style/Widget.Material3.Button.TonalButton"
-                    android:layout_width="0dp"
-                    android:layout_height="52dp"
-                    android:layout_weight="1.3"
-                    android:maxLines="1"
-                    android:minWidth="0dp"
-                    android:paddingStart="4dp"
-                    android:paddingEnd="4dp"
+                    style="@style/SkiIn.Button.Dock"
                     android:text="@string/viewer_btn_more"
-                    android:textSize="14sp" />
+                    app:icon="@drawable/ic_layers" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/viewer_btn_stats"
+                    style="@style/SkiIn.Button.Dock"
+                    android:text="@string/viewer_btn_stats"
+                    app:icon="@drawable/ic_stats" />
             </LinearLayout>
         </LinearLayout>
     </FrameLayout>

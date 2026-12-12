@@ -28,7 +28,9 @@ import kotlin.math.sqrt
  *  - the terrain point that was under the finger / between the fingers when the gesture locked is
  *    picked by the debug provider (brute force, independent of the camera code) and projected back
  *    with the same matrices the renderer uses: its distance from the finger is the "drift";
- *  - tilt / heading / distance must only change in the gestures that are meant to change them;
+ *  - tilt / heading / distance must only change in the gestures that are meant to change them (a pan
+ *    follows the terrain: what must stay is the height of the eye above the ground in the middle of
+ *    the screen, not its altitude);
  *  - a handful of terrain points spread over the screen must never move more than the fingers
  *    explain (no jumps, in particular when a finger lands or lifts);
  *  - no NaN, the eye stays above the terrain, frames are drawn while the fingers move, and after
@@ -223,8 +225,14 @@ class GestureTests(
         var minClear = Double.MAX_VALUE
         var minTilt = Double.MAX_VALUE; var maxTilt = -Double.MAX_VALUE
         var minHead = Double.MAX_VALUE; var maxHead = -Double.MAX_VALUE
-        /** Height of the eye above the gesture anchor while a pan / pinch runs: the honest measure of zoom. */
+        /** Height of the eye above the gesture anchor while a pinch runs: the honest measure of zoom. */
         var minH = Double.MAX_VALUE; var maxH = -Double.MAX_VALUE
+        /**
+         * While a pan runs: height of the eye above the ground under the pivot, as a fraction of what
+         * the pivot distance and the tilt say it should be (1 = the view axis meets the ground exactly
+         * at the pivot distance). A pan that follows the terrain keeps it constant.
+         */
+        var minFollow = Double.MAX_VALUE; var maxFollow = -Double.MAX_VALUE
         /** Pivot distance while a tilt runs (the pivot may be re-seated between gestures without any visible change). */
         var minPivot = Double.MAX_VALUE; var maxPivot = -Double.MAX_VALUE
         var first: St? = null
@@ -391,9 +399,16 @@ class GestureTests(
                 minTilt = min(minTilt, c[5]); maxTilt = max(maxTilt, c[5])
                 minHead = min(minHead, c[4]); maxHead = max(maxHead, c[4])
                 val m = st.touchMode
-                if (m == ONE_DRAG || m == TWO_XFORM || m == QUICK_SCALE) {
+                if (m == TWO_XFORM || m == QUICK_SCALE) {
                     val hh = abs(st.eye()[2] - c[20])
                     minH = min(minH, hh); maxH = max(maxH, hh)
+                } else if (m == ONE_DRAG) {
+                    val gp = groundZ(c[0], c[1])
+                    val nominal = cos(Math.toRadians(c[5])) * c[3]
+                    if (!gp.isNaN() && nominal > 1.0) {
+                        val fr = (st.eye()[2] - gp) / nominal
+                        minFollow = min(minFollow, fr); maxFollow = max(maxFollow, fr)
+                    }
                 } else if (m == TWO_TILT) {
                     minPivot = min(minPivot, c[3]); maxPivot = max(maxPivot, c[3])
                 }
@@ -549,6 +564,10 @@ class GestureTests(
             return r
         }
 
+        /** Largest over smallest height above the ground in the middle of the screen during the pans (1 = constant). */
+        fun followRatio(): Double =
+            if (minFollow == Double.MAX_VALUE || minFollow <= 0.0) 1.0 else maxFollow / minFollow
+
         fun report(extra: String = "") {
             val ok = fails.isEmpty()
             if (ok) passed++ else failed++
@@ -559,6 +578,7 @@ class GestureTests(
             sb.append(" | drift ").append(if (d >= 0f) f1(d.toDouble()) + "px" else if (dv >= 0f) "(virtual anchor " + f1(dv.toDouble()) + "px)" else "-")
             sb.append(" | tilt d").append(f2(tiltChange())).append(" head d").append(f2(headChange()))
             sb.append(" dist x").append(f3(distRatio()))
+            if (minFollow != Double.MAX_VALUE) sb.append(" follow x").append(f3(followRatio()))
             sb.append(" | still-jump ").append(f1(maxStillJump.toDouble())).append("px")
             sb.append(" | max frame move ").append(f1(maxFrameMove.toDouble())).append("px")
             sb.append(" | frames ").append(touchFrames).append('/').append(touchEvents)
@@ -654,6 +674,7 @@ class GestureTests(
 
         try {
             pans()
+            climb()
             horizon()
             pinches()
             tilts()
@@ -665,6 +686,7 @@ class GestureTests(
             jitter()
             zoomRange()
             editTaps()
+            panels()
             avatarTaps()
         } finally {
             // leave the viewer the way a user would
@@ -705,10 +727,17 @@ class GestureTests(
                 val blocked = nearSlope || s.minClear < max(25.0, dist * 0.06)
                 if (blocked) {
                     s.need(s.last.c[5] <= s.first!!.c[5] + 1e-6, "tilt went towards the horizon")
-                    s.need(s.distRatio() < 1.6, "pan changed the height x${f3(s.distRatio())}")
+                    s.need(s.followRatio() < 1.6, "pan changed the height above the ground x${f3(s.followRatio())}")
                 } else {
                     s.need(s.tiltChange() < 0.05, "pan changed the tilt by ${f2(s.tiltChange())} deg")
-                    s.need(s.distRatio() < 1.01, "pan changed the distance x${f3(s.distRatio())}")
+                    // The pan follows the terrain: the eye keeps its height above the ground in the middle
+                    // of the screen. Where that ground drops out of sight on the way (the view passes over
+                    // a summit or the rim of the map) there is nothing to follow; what counts then is where
+                    // it ends: the ground in the middle of the screen as far away as before, or none there.
+                    val centreOn = pick(P(viewW / 2f, viewH / 2f)) != null
+                    val endRatio = s.last.c[3] / s.start.c[3]
+                    val kept = s.followRatio() < 1.15 || !centreOn || (endRatio > 0.85 && endRatio < 1.18)
+                    s.need(kept, "pan changed the height above the ground x${f3(s.followRatio())} (pivot distance x${f3(endRatio)})")
                 }
                 s.need(s.headChange() < 0.05, "pan changed the heading by ${f2(s.headChange())} deg")
                 // direction: the camera went the opposite way of the finger, measured on screen
@@ -725,6 +754,59 @@ class GestureTests(
                     (if (blocked) "camera against a slope: allowed to look steeper" else ""))
             }
         }
+    }
+
+    /**
+     * Dragging the map again and again towards the camera travels UP the mountain: the camera climbs
+     * with the terrain, every drag covers about the same ground, and the ground in the middle of the
+     * screen stays as far away as it was (it used to slide at a constant altitude and end nose to the snow).
+     */
+    private fun climb() {
+        val name = "pan travels up the mountain keeping its height above the ground"
+        if (!wants(name)) return
+        val s0 = spot(0)
+        val g0 = groundZ(s0[0], s0[1])
+        var bestAz = 0.0
+        var bestRise = -1e9
+        for (k in 0 until 12) {
+            val az = k * 30.0
+            var rise = 0.0
+            var ok = true
+            for (r in listOf(500.0, 1000.0, 1500.0)) {
+                val g = groundZ(s0[0] + sin(Math.toRadians(az)) * r, s0[1] + cos(Math.toRadians(az)) * r)
+                if (g.isNaN()) ok = false else rise = g - g0
+            }
+            if (ok && rise > bestRise) {
+                bestRise = rise
+                bestAz = az
+            }
+        }
+        place(0, 600.0, 60.0, bestAz)
+        val s = Session(name)
+        val c0 = s.start.c
+        val travel = ArrayList<Double>()
+        for (k in 0 until 6) {
+            val before = state().c
+            val a = P(540f, 900f)
+            val b = P(540f, 1760f)
+            s.down(0, a)
+            s.glide(420) { u -> mapOf(0 to lerp(a, b, smooth(u))) }
+            s.hold(130)
+            s.up(0)
+            s.watch(250)
+            val after = state().c
+            travel.add(hypot(after[0] - before[0], after[1] - before[1]))
+        }
+        s.end()
+        s.common(DRIFT_PX, "pan")
+        val c1 = s.last.c
+        val g1 = groundZ(c1[0], c1[1])
+        s.need(c1[3] > c0[3] * 0.8 && c1[3] < c0[3] * 1.25, "distance to the ground went from ${f1(c0[3])} m to ${f1(c1[3])} m")
+        s.need(travel.last() > travel.first() * 0.6, "the drags stalled: ${travel.joinToString { f1(it) }} m")
+        s.need(s.followRatio() < 1.25, "height above the ground changed x${f3(s.followRatio())}")
+        s.need(s.tiltChange() < 0.05 && s.headChange() < 0.05, "tilt / heading changed")
+        s.report("six drags: ${travel.joinToString { f1(it) }} m, ground under the screen centre rose ${f1(if (g1.isNaN()) Double.NaN else g1 - g0)} m " +
+            "(expected about ${f1(bestRise)} m per 1500 m), pivot distance ${f1(c0[3])} -> ${f1(c1[3])} m")
     }
 
     /** Grabbing the far distance / the sky at a flat viewing angle: must stay sane, never explode. */
@@ -750,7 +832,7 @@ class GestureTests(
             val e0 = s.start.eye()
             val e1 = s.last.eye()
             val travel = hypot(e1[0] - e0[0], e1[1] - e0[1])
-            s.need(travel < s.start.c[3] * 8.0, "camera flew ${f1(travel)} m away (distance ${f1(s.start.c[3])} m)")
+            s.need(travel < s.start.c[3] * 2.5, "camera flew ${f1(travel)} m away (distance ${f1(s.start.c[3])} m)")
             s.need(s.tiltChange() < 0.05 && s.headChange() < 0.05, "pan changed tilt / heading")
             s.report("camera travel ${f1(travel)} m, anchor ${if (s.maxDrift(null, true) >= 0f) "on terrain" else "virtual"}")
         }
@@ -1122,6 +1204,35 @@ class GestureTests(
                 s.report()
             }
         }
+        name = "two double taps in quick succession zoom x4"
+        if (wants(name)) {
+            placeClear(0, 2400.0, 50.0, 30.0)
+            val s = Session(name, 0.6f)
+            s.checkExcess = false
+            val p = P(540f, 1400f)
+            val w = pick(p)
+            tap(s, 0, p, 45)
+            SystemClock.sleep(90)
+            tap(s, 0, p, 45, false)
+            // the second pair lands while the first zoom is still running (the picture is sampled every
+            // frame meanwhile: the zoom must go on smoothly through the taps)
+            for (k in 0 until 2) {
+                s.watch(90)
+                s.down(0, p, false)
+                s.watch(45)
+                s.up(0, false)
+            }
+            s.end()
+            s.common(-1f, null, false)
+            if (w != null) {
+                val z = rangeTo(s.start, w) / rangeTo(s.last, w)
+                s.need(z > 3.6 && z < 4.4, "four quick taps zoomed x${f2(z)} (expected x4)")
+                s.report("zoom x${f2(z)} in ${s.restMs} ms")
+            } else {
+                s.fails.add("nothing to pick under the tap")
+                s.report()
+            }
+        }
         name = "double tap and drag zooms (quick scale)"
         if (wants(name)) {
             placeClear(1, 2200.0, 55.0, 200.0)
@@ -1280,7 +1391,9 @@ class GestureTests(
         s.need(closest < 20.0, "closest zoom still ${f1(closest)} m from the skier")
         val onScreen = project(near.c, w)
         s.need(onScreen != null && onScreen.x > 0f && onScreen.x < viewW && onScreen.y > 0f && onScreen.y < viewH, "the skier is not in the picture at the closest zoom")
-        s.need(far.c[3] > fitDist * 3.0, "furthest zoom only ${f1(far.c[3])} m (the whole area needs ${f1(fitDist)} m)")
+        // far enough to see the whole area with room around it - and not so far that it becomes a speck
+        s.need(far.c[3] > fitDist * 1.2, "furthest zoom only ${f1(far.c[3])} m (the whole area needs ${f1(fitDist)} m)")
+        s.need(far.c[3] < fitDist * 2.5, "zoomed out to ${f1(far.c[3])} m: the area (fits at ${f1(fitDist)} m) is a speck")
         s.need(far.c[3] <= far.c[23] * 1.001, "zoomed out past the limit")
         s.need(s.tiltChange() < 1.0 && s.headChange() < 1.5, "tilt / heading changed while zooming (${f2(s.tiltChange())} / ${f2(s.headChange())})")
         s.report("closest ${f1(closest)} m from the skier (pivot distance ${f1(near.c[3])} m, eye ${f1(closeClear)} m above ground), furthest ${f1(far.c[3])} m; pinches without effect: in $stuckIn/14, out $stuckOut/16")
@@ -1363,6 +1476,150 @@ class GestureTests(
         s.report("objects $n0 -> $n1 -> $n2 -> $n3 -> $n4")
     }
 
+    /**
+     * The list of skiers (with the status text under it) lives in the pill at the top, which opens on
+     * a tap of its header: make sure it is open / closed.
+     */
+    private fun topPanel(open: Boolean): Boolean {
+        val isOpen = rect("viewer_txt_status") != null
+        if (isOpen == open) return true
+        if (!tapView("viewer_top_header")) return false
+        SystemClock.sleep(450)
+        return (rect("viewer_txt_status") != null) == open
+    }
+
+    private fun centre(name: String): P? {
+        val r = rect(name) ?: return null
+        return P((r[0] + r[2]) / 2f - viewX, (r[1] + r[3]) / 2f - viewY)
+    }
+
+    /**
+     * The translucent panels over the map do not swallow gestures: a drag or a pinch that starts on the
+     * background of a panel (or with one finger on it) moves the map, a second finger on the map takes
+     * a held button away from the first, and only a TAP on a panel does nothing.
+     */
+    private fun panels() {
+        var name = "panel: a drag that starts on the top panel moves the map"
+        if (wants(name)) {
+            placeClear(0, 1500.0, 15.0, 0.0)
+            topPanel(true)
+            val a = centre("viewer_txt_status")
+            val s = Session(name)
+            if (a == null) {
+                s.fails.add("status text of the top panel not found")
+            } else {
+                val onTerrain = pick(a) != null
+                val b = a + P(-240f, 520f)
+                s.down(0, a)
+                s.glide(450) { u -> mapOf(0 to lerp(a, b, smooth(u))) }
+                s.hold(130)
+                s.up(0)
+                s.end()
+                s.common(if (onTerrain) DRIFT_PX else -1f, "pan")
+                s.need(s.modes.contains(ONE_DRAG), "the drag did not reach the map (modes ${s.modes})")
+                val moved = hypot(s.last.c[0] - s.start.c[0], s.last.c[1] - s.start.c[1])
+                s.need(moved > 60.0, "the map moved only ${f1(moved)} m")
+                s.report("map moved ${f1(moved)} m")
+            }
+            if (a == null) s.report()
+            topPanel(false)
+        }
+        name = "panel: a pinch with the first finger on the top panel zooms the map"
+        if (wants(name)) {
+            placeClear(1, 1500.0, 15.0, 0.0)
+            topPanel(true)
+            val a = centre("viewer_txt_status")
+            val s = Session(name)
+            if (a == null) {
+                s.fails.add("status text of the top panel not found")
+                s.report()
+            } else {
+                val b = P(420f, 1250f)
+                s.down(0, a)
+                s.hold(40)
+                s.down(1, b)
+                s.hold(40)
+                s.glide(520) { u -> mapOf(0 to lerp(a, a + P(40f, -60f), smooth(u)), 1 to lerp(b, b + P(-160f, 560f), smooth(u))) }
+                s.hold(100)
+                s.up(1)
+                s.up(0)
+                s.end()
+                s.common(-1f)
+                s.need(s.modes.contains(TWO_XFORM), "the pinch did not reach the map (modes ${s.modes})")
+                s.need(s.distRatio() > 1.3, "pinch zoomed only x${f3(s.distRatio())}")
+                s.report("zoom x${f2(s.distRatio())}")
+            }
+            topPanel(false)
+        }
+        name = "panel: a second finger on the map takes a held button away (pinch, no click)"
+        if (wants(name)) {
+            placeClear(2, 1500.0, 15.0, 0.0)
+            val a = centre("viewer_btn_more")
+            val s = Session(name)
+            if (a == null) {
+                s.fails.add("display button not found")
+                s.report()
+            } else {
+                val b = P(540f, 1500f)
+                s.down(0, a)
+                s.hold(60)
+                s.down(1, b)
+                s.hold(40)
+                s.glide(520) { u -> mapOf(1 to lerp(b, b + P(-30f, -620f), smooth(u))) }
+                s.hold(100)
+                s.up(1)
+                s.up(0)
+                s.end()
+                s.common(-1f)
+                s.need(s.modes.contains(TWO_XFORM), "the pinch did not reach the map (modes ${s.modes})")
+                s.need(s.distRatio() > 1.3, "pinch zoomed only x${f3(s.distRatio())}")
+                SystemClock.sleep(300)
+                val opened = rect("viewer_panel_settings") != null
+                s.need(!opened, "the button was clicked: the display settings opened")
+                if (opened) tapView("viewer_btn_more")
+                s.report("zoom x${f2(s.distRatio())}")
+            }
+        }
+        name = "panel: a tap on the edit panel places nothing, a drag from it moves the map"
+        if (wants(name)) {
+            placeClear(0, 900.0, 20.0, 10.0)
+            val fails = ArrayList<String>()
+            if (!tapView("viewer_btn_edit")) fails.add("edit button not found")
+            if (!tapView("viewer_tab_area")) fails.add("area tab not found")
+            SystemClock.sleep(200)
+            if (!tapView("viewer_tool_tree")) fails.add("tree tool not found")
+            SystemClock.sleep(200)
+            val n0 = state().editCount
+            val a = centre("viewer_txt_edit_hint")
+            val s = Session(name, 0.6f)
+            if (a == null) {
+                fails.add("hint text of the edit panel not found")
+            } else {
+                tap(s, 0, a, 50)
+                SystemClock.sleep(500)
+                val n1 = state().editCount
+                s.need(n1 == n0, "a tap on the panel added ${n1 - n0} objects under it")
+                val b = a + P(60f, -560f)
+                s.down(0, a)
+                s.glide(420) { u -> mapOf(0 to lerp(a, b, smooth(u))) }
+                s.hold(120)
+                s.up(0)
+                s.end()
+                s.common(-1f)
+                s.need(s.modes.contains(ONE_DRAG), "the drag from the panel did not reach the map (modes ${s.modes})")
+                val moved = hypot(s.last.c[0] - s.start.c[0], s.last.c[1] - s.start.c[1])
+                s.need(moved > 30.0, "the map moved only ${f1(moved)} m")
+                val n2 = state().editCount
+                s.need(n2 == n0, "the drag added ${n2 - n0} objects")
+                for (i in 0 until n2 - n0) tapView("viewer_btn_undo")
+            }
+            tapView("viewer_btn_edit_done")
+            s.need(!state().editMode, "edit mode did not close")
+            s.fails.addAll(0, fails)
+            s.report()
+        }
+    }
+
     private fun avatarTaps() {
         val name = "tapping a name in the list flies to that skier"
         if (!wants(name)) return
@@ -1372,6 +1629,11 @@ class GestureTests(
         s.checkExcess = false
         var flown = 0
         for (i in 0 until min(kids, 4)) {
+            // (a tap on a name closes the list again)
+            topPanel(true)
+            // (this phone records real GPS: its own skier may move a few metres while the camera
+            // flies, so the place it was at when the name was tapped counts as well)
+            val before = state().avatars
             if (!tapView("viewer_legend#$i")) continue
             waitRest(3000)
             val st = state()
@@ -1381,8 +1643,14 @@ class GestureTests(
                 best = min(best, hypot(st.c[0] - st.avatars[k], st.c[1] - st.avatars[k + 1]))
                 k += 3
             }
+            k = 0
+            while (k + 2 < before.size) {
+                best = min(best, hypot(st.c[0] - before[k], st.c[1] - before[k + 1]))
+                k += 3
+            }
             if (best < 2.0) flown++ else s.fails.add("row $i: camera ended ${f1(best)} m from the nearest skier")
         }
+        topPanel(false)
         s.need(kids > 0, "the device list is empty")
         s.need(flown >= min(kids, 4) && flown > 0, "only $flown of ${min(kids, 4)} rows flew to their skier")
         // and the map still answers to the finger afterwards

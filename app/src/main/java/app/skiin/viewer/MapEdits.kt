@@ -18,8 +18,9 @@ import kotlin.math.sqrt
  *
  *  - areas: translucent patches with soft edges, laid exactly on the triangles of the snow mesh
  *    (their grid is the mesh grid, halved); a forest is filled with low-poly conifers, a rocky area
- *    and a cliff with boulders, a mogul field with little mounds - scattered on a jittered world grid,
- *    so the same area always gives the same trees;
+ *    with boulders, a mogul field with little mounds - scattered on a jittered world grid, so the same
+ *    area always gives the same trees; a cliff is a step of dark, layered rock with snow on top, and a
+ *    valley is the hollow in the surface itself with a thin line along its bottom;
  *  - streams and hand-drawn pistes: ribbons draped over the ground;
  *  - lifts: cables on pylons from station to station, drawn as constant-width ribbons;
  *  - single objects (tree, rock, station, pylon): one unit mesh per kind, placed per instance;
@@ -88,10 +89,10 @@ internal object EditModel {
     }
 
     fun pisteColor(sub: String): FloatArray = when (sub) {
-        "green" -> floatArrayOf(0.16f, 0.68f, 0.30f)
-        "red" -> floatArrayOf(0.90f, 0.14f, 0.16f)
-        "black" -> floatArrayOf(0.09f, 0.09f, 0.11f)
-        else -> floatArrayOf(0.12f, 0.45f, 0.95f)
+        "green" -> MapPalette.GREEN
+        "red" -> MapPalette.RED
+        "black" -> MapPalette.BLACK
+        else -> MapPalette.BLUE
     }
 
     /** rgb of the cable of a lift type. */
@@ -136,49 +137,87 @@ internal object EditModel {
 
         // ---- areas
         val field = merged.areaField
+        // (every record on its own: one that cannot be drawn is skipped, the rest of the map stays)
         for (i in merged.areas.indices) {
             val a = merged.areas[i]
-            val c = areaColor(a.sub)
-            val shape = a.shape
-            if (a.sub == AreaSub.STREAM && !shape.isPolygon) {
-                // dark water with a light streak down the middle: reads on snow and on a blue piste alike
-                val line = smooth(shape.pts, shape.n)
-                val half = max(2f, shape.radius)
-                drapeRibbon(patches, ground, line, line.size / 2, half, c[0], c[1], c[2], c[3], 4, 0.45f, 0.25f)
-                drapeRibbon(patches, ground, line, line.size / 2, half * 0.42f, 0.62f, 0.88f, 1.00f, 0.85f, 2, 0.55f, 0.6f)
-            } else if (surf != null && patches.size < MAX_PATCH_FLOATS) {
-                areaPatch(patches, surf, field, i, shape, a.sub == AreaSub.CLIFF, c)
+            try {
+                val c = areaColor(a.sub)
+                val shape = a.shape
+                if (a.sub == AreaSub.STREAM && !shape.isPolygon) {
+                    // dark water with a light streak down the middle: reads on snow and on a blue piste alike
+                    val line = smooth(shape.pts, shape.n)
+                    val half = max(2f, shape.radius)
+                    drapeRibbon(patches, ground, line, line.size / 2, half, c[0], c[1], c[2], c[3], 4, 0.45f, 0.25f)
+                    drapeRibbon(patches, ground, line, line.size / 2, half * 0.42f, 0.62f, 0.88f, 1.00f, 0.85f, 2, 0.55f, 0.6f)
+                } else if (a.sub == AreaSub.CLIFF) {
+                    // the rock itself: a step of dark, layered rock with snow on top
+                    if (surf != null && solids.size < MAX_PATCH_FLOATS) cliffRock(solids, surf, field, i, shape, ex)
+                } else if (a.sub == AreaSub.VALLEY) {
+                    // The hollow itself is in the snow surface. What makes it read as a valley and not as
+                    // a grey stain: the cool blue of snow in shade, deepest along the bottom, a thin line
+                    // down the valley floor and a hairline along each rim.
+                    if (!shape.isPolygon && shape.n >= 2) {
+                        val line = smooth(shape.pts, shape.n)
+                        val half = max(HeightSource.MIN_STROKE_HALF_M, shape.radius)
+                        drapeRibbon(patches, ground, line, line.size / 2, half, 0.42f, 0.60f, 0.95f, 0.34f, 6, 0.30f, 1f, 0f, half * 1.5f)
+                        drapeRibbon(patches, ground, line, line.size / 2, 1.4f, 0.30f, 0.46f, 0.78f, 0.60f, 2, 0.35f, 0.5f, 0f, half)
+                        drapeEdge(ribbons, ground, line, line.size / 2, half * 0.92f, 0.60f, 0.68f, 0.82f, half * 0.8f)
+                    } else if (surf != null && patches.size < MAX_PATCH_FLOATS) {
+                        areaPatch(patches, surf, field, i, shape, false, floatArrayOf(0.42f, 0.60f, 0.95f, 0.26f))
+                        outline(ribbons, ground, shape, 0.32f, 0.60f, 0.68f, 0.82f)
+                    }
+                } else if (surf != null && patches.size < MAX_PATCH_FLOATS) {
+                    areaPatch(patches, surf, field, i, shape, false, c)
+                }
+                when (a.sub) {
+                    AreaSub.FOREST -> scatter(trees, treeKeys, field, i, shape, ground, 13f, 1800, 9f, 16f, 11)
+                    AreaSub.ROCK -> scatter(rocks, null, field, i, shape, ground, 10f, 500, 2.5f, 6.5f, 23)
+                    AreaSub.MOGULS -> scatter(moguls, null, field, i, shape, ground, 6.5f, 900, 3.2f, 4.6f, 53)
+                }
+                if (a.sub == AreaSub.CLOSED) outline(ribbons, ground, shape, 0.9f, 0.93f, 0.16f, 0.16f)
+            } catch (t: Throwable) {
+                EditConsensus.badRecord(a.id, t)
             }
-            when (a.sub) {
-                AreaSub.FOREST -> scatter(trees, treeKeys, field, i, shape, ground, 13f, 1800, 9f, 16f, 11)
-                AreaSub.ROCK -> scatter(rocks, null, field, i, shape, ground, 10f, 500, 2.5f, 6.5f, 23)
-                AreaSub.CLIFF -> scatter(rocks, null, field, i, shape, ground, 8f, 500, 4f, 9f, 37)
-                AreaSub.MOGULS -> scatter(moguls, null, field, i, shape, ground, 6.5f, 900, 3.2f, 4.6f, 53)
-            }
-            if (a.sub == AreaSub.CLOSED) outline(ribbons, ground, shape, 0.9f, 0.93f, 0.16f, 0.16f)
         }
 
         // ---- hand-drawn pistes
         for (p in merged.pistes) {
-            val line = smooth(p.pts, p.pts.size / 2)
-            val c = pisteColor(p.sub)
-            if (surf != null && patches.size < MAX_PATCH_FLOATS) {
-                // like an area: on the triangles of the snow mesh, so it cannot cut into the slope
-                areaPatch(patches, surf, null, -1, Shape(line, max(4f, p.halfWidth)), false, floatArrayOf(c[0], c[1], c[2], 0.92f))
-            } else {
-                drapeRibbon(patches, ground, line, line.size / 2, p.halfWidth, c[0], c[1], c[2], 0.90f, 6, 0.5f, 0.5f)
+            try {
+                val line = smooth(p.pts, p.pts.size / 2)
+                val c = pisteColor(p.sub)
+                // a band with a clean edge, like the recorded runs (not a soft stain): strips of about
+                // three metres across follow the ground closely enough not to cut into the slope
+                val half = max(4f, p.halfWidth)
+                val across = (ceil(half * 2f / 3f).toInt() + 2).coerceIn(4, 18)
+                if (patches.size < MAX_PATCH_FLOATS) {
+                    drapeRibbon(patches, ground, line, line.size / 2, half, c[0], c[1], c[2], 0.88f, across, 0.35f, 0.1f, 0.5f)
+                    // a darker hairline along each side
+                    drapeEdge(ribbons, ground, line, line.size / 2, half, c[0] * 0.55f, c[1] * 0.55f, c[2] * 0.55f)
+                }
+            } catch (t: Throwable) {
+                EditConsensus.badRecord(p.ids.firstOrNull() ?: "", t)
             }
         }
 
         // ---- lifts
-        for (l in merged.lifts) liftGeometry(ribbons, patches, objects, ground, l)
+        for (l in merged.lifts) {
+            try {
+                liftGeometry(ribbons, patches, objects, ground, l)
+            } catch (t: Throwable) {
+                EditConsensus.badRecord(l.ids.firstOrNull() ?: "", t)
+            }
+        }
 
         // ---- single objects and places
         for (p in merged.points) {
             val z = ground.z(p.x, p.y)
+            if (z.isNaN() || p.x.isNaN() || p.y.isNaN()) continue
+            val votes = 1f + 0.18f * min(4, p.support - 1)
             when (p.kind) {
-                EditKind.TREE -> objects.add(Obj(p.x, p.y, z, MESH_TREE, p.support, 0f))
-                EditKind.ROCK -> objects.add(Obj(p.x, p.y, z, MESH_ROCK, p.support, 0f))
+                // single trees and rocks are baked with the forests and boulders (one draw call for all
+                // of them, however many there are); first in line, so they are never thinned out
+                EditKind.TREE -> trees.add(Prop(p.x, p.y, z, 15f * votes, -1f, 1f))
+                EditKind.ROCK -> rocks.add(Prop(p.x, p.y, z, 7f * votes, -1f, 1f))
                 EditKind.PYLON -> objects.add(Obj(p.x, p.y, z, MESH_PYLON, p.support, 0f))
                 EditKind.STATION -> {
                     val mesh = when (p.sub) {
@@ -207,7 +246,11 @@ internal object EditModel {
         }
         if (selectedId != null) {
             val e = rows.firstOrNull { it.editId == selectedId }
-            if (e != null) selection(ribbons, ground, enu, e)
+            try {
+                if (e != null) selection(ribbons, ground, enu, e)
+            } catch (t: Throwable) {
+                EditConsensus.badRecord(selectedId, t)
+            }
         }
 
         // ---- bake the scattered props
@@ -344,6 +387,116 @@ internal object EditModel {
     }
 
     /**
+     * A cliff as rock, not as a stain: inside the area the ground is raised to a shelf - level with the
+     * upper part of the area, at least [CLIFF_MIN_M] and at most [CLIFF_MAX_M] above the snow - that
+     * breaks off at the edge of the area in a wall. The walls are dark rock in layers (strata by
+     * altitude, lit like the terrain), flat tops carry snow. Built on the halved grid of the snow mesh,
+     * opaque, in true altitudes (so the vertical exaggeration of the view stretches it like the mountain).
+     */
+    private fun cliffRock(b: MeshBuilder, surf: TerrainSurface, field: AreaField?, index: Int, shape: Shape, exag: Float) {
+        var step = surf.cell / 2f
+        val bx = surf.x0 + surf.cell / 2f
+        val by = surf.y0 + surf.cell / 2f
+        while (((shape.maxX - shape.minX) / step + 5f) * ((shape.maxY - shape.minY) / step + 5f) > 40_000f) step *= 2f
+        val k0 = floor((shape.minX - bx) / step).toInt() - 1
+        val k1 = ceil((shape.maxX - bx) / step).toInt() + 1
+        val l0 = floor((shape.minY - by) / step).toInt() - 1
+        val l1 = ceil((shape.maxY - by) / step).toInt() + 1
+        val w = k1 - k0 + 1
+        val h = l1 - l0 + 1
+        if (w < 3 || h < 3) return
+        val zs = FloatArray(w * h)
+        val inside = BooleanArray(w * h)
+        val heights = ArrayList<Float>()
+        for (l in 0 until h) {
+            val y = by + (l0 + l) * step
+            for (k in 0 until w) {
+                val x = bx + (k0 + k) * step
+                val o = l * w + k
+                val z = surf.sample(x, y)
+                zs[o] = z
+                if (!z.isNaN() && shape.contains(x, y) && (field == null || field.wins(index, x, y))) {
+                    inside[o] = true
+                    heights.add(z)
+                }
+            }
+        }
+        if (heights.size < 1) return
+        heights.sort()
+        // the shelf is level with the upper part of the area
+        val zRef = heights[min(heights.size - 1, (heights.size * 0.8f).toInt())]
+        val small = min(shape.maxX - shape.minX, shape.maxY - shape.minY)
+        val hMax = (small * 0.30f).coerceIn(CLIFF_MIN_M + 2f, CLIFF_MAX_M)
+        val top = FloatArray(w * h)
+        for (o in 0 until w * h) {
+            val z = zs[o]
+            if (z.isNaN()) {
+                top[o] = Float.NaN
+            } else if (!inside[o]) {
+                top[o] = z + 0.1f
+            } else {
+                val k = o % w + k0
+                val l = o / w + l0
+                // a ragged crest, a little different at every node
+                val jag = 0.78f + 0.44f * hash(k, l, 91)
+                top[o] = z + max(CLIFF_MIN_M * jag, min(zRef - z, hMax) + CLIFF_MIN_M * (jag - 0.78f))
+            }
+        }
+        for (l in 0 until h - 1) {
+            for (k in 0 until w - 1) {
+                val o = l * w + k
+                if (!inside[o] && !inside[o + 1] && !inside[o + w] && !inside[o + w + 1]) continue
+                val za = top[o]; val zb = top[o + 1]; val zc = top[o + w]; val zd = top[o + w + 1]
+                if (za.isNaN() || zb.isNaN() || zc.isNaN() || zd.isNaN()) continue
+                if (b.size > MAX_PATCH_FLOATS) return
+                val x0 = bx + (k0 + k) * step
+                val y0 = by + (l0 + l) * step
+                rockTri(b, x0, y0, za, x0 + step, y0, zb, x0 + step, y0 + step, zd, exag, k0 + k, l0 + l)
+                rockTri(b, x0, y0, za, x0 + step, y0 + step, zd, x0, y0 + step, zc, exag, k0 + k + 7, l0 + l + 3)
+            }
+        }
+    }
+
+    /** One facet of a cliff: snow where it is flat, layered dark rock where it is steep. */
+    private fun rockTri(
+        b: MeshBuilder, ax: Float, ay: Float, az: Float, bx: Float, by: Float, bz: Float, cx: Float, cy: Float, cz: Float,
+        exag: Float, hx: Int, hy: Int,
+    ) {
+        val ux = bx - ax; val uy = by - ay; val uz = (bz - az) * exag
+        val vx = cx - ax; val vy = cy - ay; val vz = (cz - az) * exag
+        var nx = uy * vz - uz * vy
+        var ny = uz * vx - ux * vz
+        var nz = ux * vy - uy * vx
+        val len = sqrt(nx * nx + ny * ny + nz * nz)
+        if (len < 1e-9f) return
+        nx /= len; ny /= len; nz /= len
+        if (nz < 0f) {
+            nx = -nx; ny = -ny; nz = -nz
+        }
+        val lam = max(0f, nx * LIGHT_X + ny * LIGHT_Y + nz * LIGHT_Z)
+        val flat = ((nz - 0.80f) / 0.15f).coerceIn(0f, 1f)
+        // layers of rock by altitude, a little different from facet to facet
+        val zm = (az + bz + cz) / 3f
+        val layer = hash(floor(zm / 2.4f).toInt(), 0, 71)
+        val rock = (0.30f + 0.16f * layer + 0.07f * hash(hx, hy, 5)) * (0.55f + 0.62f * lam)
+        val snow = 0.60f + 0.42f * lam
+        val r = rock * 1.02f * (1f - flat) + snow * 0.93f * flat
+        val g = rock * 0.98f * (1f - flat) + snow * 0.96f * flat
+        val bl = rock * 1.00f * (1f - flat) + snow * 1.00f * flat
+        b.v(ax, ay, az, min(1f, r), min(1f, g), min(1f, bl), 1f)
+        b.v(bx, by, bz, min(1f, r), min(1f, g), min(1f, bl), 1f)
+        b.v(cx, cy, cz, min(1f, r), min(1f, g), min(1f, bl), 1f)
+    }
+
+    private const val CLIFF_MIN_M = 5f
+    private const val CLIFF_MAX_M = 18f
+
+    // the sun of the terrain (see ViewerRenderer.terrainLight)
+    private const val LIGHT_X = -0.551f
+    private const val LIGHT_Y = -0.401f
+    private const val LIGHT_Z = 0.732f
+
+    /**
      * Props inside an area on a jittered grid anchored to the world (deterministic: the same area gives
      * the same trees on every phone). [keys] (optional) drops props that another area already placed.
      */
@@ -351,9 +504,11 @@ internal object EditModel {
         out: ArrayList<Prop>, keys: HashSet<Long>?, field: AreaField, index: Int, shape: Shape, ground: Ground,
         spacing: Float, cap: Int, sizeLo: Float, sizeHi: Float, salt: Int,
     ) {
+        // the grid is made coarse enough that even a shape filling its whole box stays under the cap:
+        // a big forest gets fewer trees per hectare, evenly, instead of trees only in its southern part
         var s = spacing
         val area = (shape.maxX - shape.minX) * (shape.maxY - shape.minY)
-        if (area / (s * s) > cap * 1.6f) s = sqrt(area / (cap * 1.6f))
+        if (area / (s * s) > cap) s = sqrt(area / cap)
         val feather = shape.feather()
         val gx0 = floor(shape.minX / s).toInt()
         val gx1 = floor(shape.maxX / s).toInt()
@@ -372,7 +527,8 @@ internal object EditModel {
                 }
                 val size = (sizeLo + (sizeHi - sizeLo) * hash(gx, gy, salt + 2)) * (0.75f + 0.25f * m)
                 out.add(Prop(x, y, ground.z(x, y), size, hash(gx, gy, salt + 3), 0.82f + 0.36f * hash(gx, gy, salt + 4)))
-                if (++added >= cap) return
+                // (only a guard against a degenerate grid; the spacing above already keeps the count under the cap)
+                if (++added >= cap * 2) return
             }
         }
     }
@@ -467,7 +623,8 @@ internal object EditModel {
      */
     private fun drapeRibbon(
         b: MeshBuilder, ground: Ground, pts: FloatArray, n: Int, half: Float,
-        r: Float, g: Float, bl: Float, a: Float, across: Int, lift: Float, soft: Float,
+        r: Float, g: Float, bl: Float, a: Float, across: Int, lift: Float, soft: Float, edgeM: Float = 0f,
+        fadeEndsM: Float = 0f,
     ) {
         if (n < 2) {
             if (n == 1) disc(b, ground, pts[0], pts[1], half, r, g, bl, a)
@@ -481,9 +638,22 @@ internal object EditModel {
         val py = FloatArray(m * cols)
         val pz = FloatArray(m * cols)
         val pa = FloatArray(cols)
-        for (j in 0 until cols) {
-            val u = abs(j.toFloat() / across * 2f - 1f) // 0 centre .. 1 edge
-            pa[j] = a * ((1f - u) / max(0.05f, soft)).coerceIn(0f, 1f)
+        // position of every column across the band, -1 .. 1
+        val cu = FloatArray(cols)
+        if (edgeM > 0f && across >= 4) {
+            // a clean edge: full colour up to [edgeM] metres from the side, one narrow strip to fade out
+            val e = (edgeM / half).coerceAtMost(0.4f)
+            for (j in 1 until cols - 1) {
+                cu[j] = -(1f - e) + 2f * (1f - e) * (j - 1) / (across - 2)
+                pa[j] = a
+            }
+            cu[0] = -1f; cu[cols - 1] = 1f
+        } else {
+            for (j in 0 until cols) {
+                cu[j] = j.toFloat() / across * 2f - 1f
+                val u = abs(cu[j]) // 0 centre .. 1 edge
+                pa[j] = a * ((1f - u) / max(0.05f, soft)).coerceIn(0f, 1f)
+            }
         }
         for (k in 0 until m) {
             val i0 = max(0, k - 1)
@@ -494,7 +664,7 @@ internal object EditModel {
             val sx = dy / l
             val sy = -dx / l
             for (j in 0 until cols) {
-                val off = half * (j.toFloat() / across * 2f - 1f)
+                val off = half * cu[j]
                 val x = line[k * 2] + sx * off
                 val y = line[k * 2 + 1] + sy * off
                 px[k * cols + j] = x
@@ -502,18 +672,65 @@ internal object EditModel {
                 pz[k * cols + j] = ground.z(x, y) + lift
             }
         }
+        // (optionally the band dissolves towards both of its ends instead of being cut off square)
+        var total = 0f
+        val along = FloatArray(m)
+        for (k in 1 until m) {
+            total += hypot(line[k * 2] - line[k * 2 - 2], line[k * 2 + 1] - line[k * 2 - 1])
+            along[k] = total
+        }
+        val ka = FloatArray(m)
+        for (k in 0 until m) {
+            ka[k] = if (fadeEndsM > 0f) (min(along[k], total - along[k]) / fadeEndsM).coerceIn(0f, 1f) else 1f
+        }
         for (k in 0 until m - 1) {
+            val f0 = ka[k]
+            val f1 = ka[k + 1]
             for (j in 0 until across) {
                 val o00 = k * cols + j
                 val o01 = o00 + 1
                 val o10 = o00 + cols
                 val o11 = o10 + 1
-                b.v(px[o00], py[o00], pz[o00], r, g, bl, pa[j])
-                b.v(px[o01], py[o01], pz[o01], r, g, bl, pa[j + 1])
-                b.v(px[o11], py[o11], pz[o11], r, g, bl, pa[j + 1])
-                b.v(px[o00], py[o00], pz[o00], r, g, bl, pa[j])
-                b.v(px[o11], py[o11], pz[o11], r, g, bl, pa[j + 1])
-                b.v(px[o10], py[o10], pz[o10], r, g, bl, pa[j])
+                b.v(px[o00], py[o00], pz[o00], r, g, bl, pa[j] * f0)
+                b.v(px[o01], py[o01], pz[o01], r, g, bl, pa[j + 1] * f0)
+                b.v(px[o11], py[o11], pz[o11], r, g, bl, pa[j + 1] * f1)
+                b.v(px[o00], py[o00], pz[o00], r, g, bl, pa[j] * f0)
+                b.v(px[o11], py[o11], pz[o11], r, g, bl, pa[j + 1] * f1)
+                b.v(px[o10], py[o10], pz[o10], r, g, bl, pa[j] * f1)
+            }
+        }
+    }
+
+    /** A thin line along both sides of a band of [half] metres around the polyline. */
+    private fun drapeEdge(
+        rb: RibbonBuilder, ground: Ground, pts: FloatArray, n: Int, half: Float, r: Float, g: Float, bl: Float, trimM: Float = 0f,
+    ) {
+        if (n < 2) return
+        val line = resample(pts, n, (half * 0.6f).coerceIn(3f, 6f))
+        val m = line.size / 2
+        if (m < 2) return
+        // [trimM]: the lines stop that far short of both ends of the band
+        var total = 0f
+        val along = FloatArray(m)
+        for (k in 1 until m) {
+            total += hypot(line[k * 2] - line[k * 2 - 2], line[k * 2 + 1] - line[k * 2 - 1])
+            along[k] = total
+        }
+        for (side in 0 until 2) {
+            val o = if (side == 0) half else -half
+            var px = 0f; var py = 0f; var pz = 0f
+            for (k in 0 until m) {
+                val i0 = max(0, k - 1)
+                val i1 = min(m - 1, k + 1)
+                val dx = line[i1 * 2] - line[i0 * 2]
+                val dy = line[i1 * 2 + 1] - line[i0 * 2 + 1]
+                val l = max(1e-3f, hypot(dx, dy))
+                val x = line[k * 2] + dy / l * o
+                val y = line[k * 2 + 1] - dx / l * o
+                val z = ground.z(x, y) + 0.5f
+                val inside = along[k] >= trimM && total - along[k] >= trimM
+                if (k > 0 && inside && along[k - 1] >= trimM) rb.seg(px, py, pz, x, y, z, 0.32f, r, g, bl)
+                px = x; py = y; pz = z
             }
         }
     }
@@ -576,8 +793,14 @@ internal object EditModel {
             ring(rb, ground, p[0], p[1], shape.radius, width, r, g, bl)
         } else {
             // both sides of the stroke and round caps
-            val line = resample(smooth(p, n), smooth(p, n).size / 2, max(6f, shape.radius * 0.5f))
+            val sm = smooth(p, n)
+            val line = resample(sm, sm.size / 2, max(6f, shape.radius * 0.5f))
             val m = line.size / 2
+            if (m < 2) {
+                // all points of the stroke coincide: it is a disc
+                ring(rb, ground, p[0], p[1], shape.radius, width, r, g, bl)
+                return
+            }
             for (side in 0 until 2) {
                 val o = if (side == 0) shape.radius else -shape.radius
                 var px = 0f; var py = 0f

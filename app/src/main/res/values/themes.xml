@@ -1,24 +1,230 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <!-- Always-dark Material3 theme (the app has no light variant). -->
+<!--
+    Ski-In theme and component styles (design tokens: values/colors.xml, values/dimens.xml).
+    Always dark. Every Material colour role is mapped to a token, so stock components (dialogs,
+    switches, sliders, tonal buttons, menus) come out in the colours of the app.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools">
     <style name="Theme.SkiIn" parent="Theme.Material3.Dark.NoActionBar">
         <item name="colorPrimary">@color/skiin_primary</item>
         <item name="colorOnPrimary">@color/skiin_on_primary</item>
-        <item name="colorSecondary">@color/skiin_secondary</item>
+        <item name="colorPrimaryContainer">@color/skiin_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/skiin_on_primary_container</item>
+        <item name="colorPrimaryInverse">@color/skiin_primary_container</item>
+        <item name="colorSecondary">@color/skiin_primary</item>
+        <item name="colorOnSecondary">@color/skiin_on_primary</item>
+        <item name="colorSecondaryContainer">@color/skiin_surface_top</item>
+        <item name="colorOnSecondaryContainer">@color/skiin_text</item>
+        <item name="colorTertiary">@color/skiin_secondary</item>
+        <item name="colorOnTertiary">@color/skiin_on_secondary</item>
+        <item name="colorTertiaryContainer">@color/skiin_warn_container</item>
+        <item name="colorOnTertiaryContainer">@color/skiin_secondary</item>
         <item name="colorSurface">@color/skiin_surface</item>
         <item name="colorOnSurface">@color/skiin_text</item>
+        <item name="colorSurfaceVariant">@color/skiin_surface_high</item>
+        <item name="colorOnSurfaceVariant">@color/skiin_text_dim</item>
+        <item name="colorSurfaceContainerLowest">@color/skiin_bg</item>
+        <item name="colorSurfaceContainerLow">@color/skiin_surface</item>
+        <item name="colorSurfaceContainer">@color/skiin_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/skiin_surface_high</item>
+        <item name="colorSurfaceContainerHighest">@color/skiin_surface_top</item>
+        <item name="colorOutline">@color/skiin_outline</item>
+        <item name="colorOutlineVariant">@color/skiin_outline_soft</item>
         <item name="colorError">@color/skiin_bad</item>
+        <item name="colorOnError">#3B0A10</item>
+        <item name="colorErrorContainer">@color/skiin_bad_container</item>
+        <item name="colorOnErrorContainer">@color/skiin_bad</item>
         <item name="android:colorBackground">@color/skiin_bg</item>
+        <item name="colorOnBackground">@color/skiin_text</item>
         <item name="android:windowBackground">@color/skiin_bg</item>
-        <item name="android:statusBarColor">@color/skiin_bg</item>
-        <item name="android:navigationBarColor">@color/skiin_bg</item>
+        <!-- edge to edge: the content draws behind transparent system bars and pads itself -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">false</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="29">false</item>
         <item name="android:textColorPrimary">@color/skiin_text</item>
         <item name="android:textColorSecondary">@color/skiin_text_dim</item>
+
+        <item name="shapeAppearanceSmallComponent">@style/SkiIn.Shape.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/SkiIn.Shape.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/SkiIn.Shape.Large</item>
+        <item name="materialAlertDialogTheme">@style/SkiIn.Dialog</item>
+        <item name="materialCardViewStyle">@style/SkiIn.Card</item>
     </style>
 
     <!-- Full-bleed variant for the GL screens (viewer, avatar editor). -->
     <style name="Theme.SkiIn.Immersive" parent="Theme.SkiIn">
-        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:windowBackground">@color/skiin_bg</item>
+    </style>
+
+    <style name="SkiIn" parent="" />
+
+    <!-- ===== shapes ===== -->
+    <style name="SkiIn.Shape" parent="" />
+    <style name="SkiIn.Shape.Small" parent="ShapeAppearance.Material3.Corner.Small">
+        <item name="cornerSize">@dimen/radius_s</item>
+    </style>
+    <style name="SkiIn.Shape.Medium" parent="ShapeAppearance.Material3.Corner.Medium">
+        <item name="cornerSize">@dimen/radius_m</item>
+    </style>
+    <style name="SkiIn.Shape.Large" parent="ShapeAppearance.Material3.Corner.Large">
+        <item name="cornerSize">@dimen/radius_l</item>
+    </style>
+
+    <!-- ===== type scale (system sans: Roboto with Noto Sans Hebrew, or the UI font of the phone) ===== -->
+    <style name="SkiIn.Text" parent="">
+        <item name="android:textColor">@color/skiin_text</item>
+        <item name="android:textAlignment">viewStart</item>
+    </style>
+    <style name="SkiIn.Text.Display">
+        <item name="android:textSize">28sp</item>
+        <item name="android:fontFamily">sans-serif-black</item>
+    </style>
+    <style name="SkiIn.Text.Title">
+        <item name="android:textSize">20sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <style name="SkiIn.Text.Subtitle">
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <style name="SkiIn.Text.Body">
+        <item name="android:textSize">15sp</item>
+        <item name="android:lineSpacingMultiplier">1.2</item>
+    </style>
+    <style name="SkiIn.Text.BodyDim" parent="SkiIn.Text.Body">
+        <item name="android:textColor">@color/skiin_text_dim</item>
+    </style>
+    <style name="SkiIn.Text.Label">
+        <item name="android:textSize">12.5sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/skiin_text_dim</item>
+    </style>
+    <style name="SkiIn.Text.Value">
+        <item name="android:textSize">19sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <style name="SkiIn.Text.Section">
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/skiin_text_dim</item>
+        <item name="android:letterSpacing">0.03</item>
+    </style>
+
+    <!-- ===== buttons ===== -->
+    <style name="SkiIn.Button" parent="" />
+    <style name="SkiIn.Button.Primary" parent="Widget.Material3.Button">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:stateListAnimator">@animator/press_scale</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">8dp</item>
+        <item name="iconSize">20dp</item>
+    </style>
+    <style name="SkiIn.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="backgroundTint">@color/skiin_btn_tonal_bg</item>
+        <item name="android:textColor">@color/skiin_text</item>
+        <item name="iconTint">@color/skiin_primary</item>
+        <item name="android:stateListAnimator">@animator/press_scale</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">8dp</item>
+        <item name="iconSize">20dp</item>
+    </style>
+    <style name="SkiIn.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="strokeColor">@color/skiin_outline</item>
+        <item name="android:stateListAnimator">@animator/press_scale</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">8dp</item>
+        <item name="iconSize">20dp</item>
+    </style>
+    <style name="SkiIn.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <!-- one item of the floating dock of the 3D map: icon above a small label -->
+    <style name="SkiIn.Button.Dock" parent="Widget.Material3.Button.TextButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_height">58dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">2dp</item>
+        <item name="android:paddingEnd">2dp</item>
+        <item name="android:paddingTop">9dp</item>
+        <item name="android:paddingBottom">7dp</item>
+        <item name="android:textSize">11.5sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/skiin_hud_item</item>
+        <item name="iconTint">@color/skiin_hud_item</item>
+        <item name="iconGravity">top</item>
+        <item name="iconSize">22dp</item>
+        <item name="iconPadding">3dp</item>
+        <item name="cornerRadius">20dp</item>
+        <item name="rippleColor">@color/skiin_glass_pressed</item>
+        <item name="android:stateListAnimator">@animator/press_scale</item>
+    </style>
+
+    <!-- ===== cards ===== -->
+    <style name="SkiIn.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/skiin_surface</item>
+        <item name="cardCornerRadius">@dimen/radius_m</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="strokeColor">@color/skiin_outline_soft</item>
+    </style>
+
+    <!-- ===== action tiles of the main screen: icon badge above a label ===== -->
+    <style name="SkiIn.Tile" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">92dp</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">10dp</item>
+        <item name="android:paddingStart">4dp</item>
+        <item name="android:paddingEnd">4dp</item>
+        <item name="android:background">@drawable/bg_tile</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:stateListAnimator">@animator/press_scale</item>
+    </style>
+    <style name="SkiIn.TileIcon" parent="">
+        <item name="android:layout_width">40dp</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:padding">9dp</item>
+        <item name="android:background">@drawable/bg_icon_badge</item>
+        <item name="tint">@color/skiin_primary</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+    <style name="SkiIn.TileLabel" parent="SkiIn.Text.Subtitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:textSize">13.5sp</item>
+        <item name="android:textAlignment">center</item>
+        <item name="android:gravity">center</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <!-- ===== dialogs ===== -->
+    <style name="SkiIn.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="shapeAppearanceOverlay">@style/SkiIn.Shape.Large</item>
     </style>
 </resources>

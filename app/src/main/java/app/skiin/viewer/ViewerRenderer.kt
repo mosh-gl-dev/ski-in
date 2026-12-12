@@ -60,8 +60,14 @@ internal class ViewerRenderer(
     /** Optional layer: the raw GPS fixes as glowing points. */
     @Volatile var showPoints = false
 
+    /** Name chips above the characters. */
+    @Volatile var showLabels = true
+
     /** Layer: everything the users suggested (map edits). */
     @Volatile var showEdits = true
+
+    /** The skier of a replayed run (statistics): drawn like the others, without a name chip. */
+    @Volatile var ghost: AvatarInst? = null
 
     /** Vertices / triangles of the current surface mesh (diagnostics). */
     @Volatile var terrainVerts = 0
@@ -71,6 +77,20 @@ internal class ViewerRenderer(
 
     /** Points currently held by the renderer (read by the UI for diagnostics). */
     @Volatile var pointCount = 0
+        private set
+
+    /** Ground metres per screen pixel at the point the camera looks at (for the scale bar). */
+    @Volatile var metresPerPx = 1f
+        private set
+
+    /**
+     * Where the characters are on screen, for taps: per avatar left, top, right, bottom in view pixels
+     * (figure and name chip together; zeros while it is off screen), in the order of [hitIds].
+     * Written by the GL thread every frame, read by the UI thread.
+     */
+    @Volatile var hitRects = FloatArray(0)
+        private set
+    @Volatile var hitIds: Array<String> = emptyArray()
         private set
 
     /** Frames drawn so far (gesture test harness: render-on-demand must wake for every touch event). */
@@ -135,7 +155,11 @@ internal class ViewerRenderer(
     private val draftMesh = DynMesh()
     private val editRibbons = LiftGl()
     private val draftRibbons = LiftGl()
+    private val trailRibbons = LiftGl()
     private val pins = PinGl()
+    private val labels = LabelGl()
+    private var labelRects = FloatArray(0)
+    private var headPx = FloatArray(0)
     private var objects: List<EditModel.Obj> = emptyList()
     private val propMeshes = Array(EditModel.MESH_COUNT) { DynMesh() }
     private var propsReady = false
@@ -158,6 +182,7 @@ internal class ViewerRenderer(
     private var slowFrames = 0
     private var glowDisabledForPerf = false
     private var statN = 0
+    private var corduroy = 0f
     private var statSum = 0f
     private var statMax = 0f
     private var statSlow = 0
@@ -201,6 +226,17 @@ internal class ViewerRenderer(
     fun setDraft(d: EditModel.Draft) {
         draftMesh.set(d.tris, d.triFloats)
         draftRibbons.set(d.ribbons, d.ribbonFloats)
+    }
+
+    /** The highlighted run of the statistics: a speed-coloured ribbon on the snow (empty = none). */
+    fun setTrail(data: FloatArray, floats: Int) {
+        trailRibbons.set(data, floats)
+    }
+
+    /** Name chips of the characters (any thread; the bitmap is painted here, uploaded in the next frame). */
+    fun setLabels(specs: List<LabelGl.Spec>) {
+        labels.prepare(specs, density)
+        host.requestRender()
     }
 
     /** See [TerrainGl.setPreview]. */
@@ -277,7 +313,9 @@ internal class ViewerRenderer(
             lifts.onSurfaceCreated(deriv)
             editRibbons.onSurfaceCreated(deriv)
             draftRibbons.onSurfaceCreated(deriv)
+            trailRibbons.onSurfaceCreated(deriv)
             pins.onSurfaceCreated()
+            labels.onSurfaceCreated()
             patchMesh.onContextLost()
             solidMesh.onContextLost()
             forestMesh.onContextLost()
@@ -368,22 +406,40 @@ internal class ViewerRenderer(
         Matrix.setLookAtM(viewRel, 0, 0f, 0f, 0f, tx - ex, ty - ey, tz - ez, fx * ct, fy * ct, st)
         Matrix.multiplyMM(vpRel, 0, proj, 0, viewRel, 0)
         val pxPerM = viewH / (2f * tan(Math.toRadians(ViewerCamera.FOV_DEG / 2.0)).toFloat())
+        val mpp = dist / pxPerM
+        // (a jump of the camera is a single frame, not an animation: the scale bar must still follow)
+        val scaleChanged = Math.abs(mpp - metresPerPx) > 1e-4f * mpp
+        metresPerPx = mpp
 
         store.upload(PointStore.CHUNK_POINTS * 8)
 
         GLES20.glDepthMask(true)
-        GLES20.glClearColor(0.043f, 0.071f, 0.125f, 1f)
+        GLES20.glClearColor(MapPalette.SKY_MID[0], MapPalette.SKY_MID[1], MapPalette.SKY_MID[2], 1f)
         GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT or GLES20.GL_DEPTH_BUFFER_BIT)
         GLES20.glDisable(GLES20.GL_CULL_FACE)
         GLES20.glDisable(GLES20.GL_BLEND)
-
-        drawBackground()
 
         GLES20.glEnable(GLES20.GL_DEPTH_TEST)
         GLES20.glDepthFunc(GLES20.GL_LEQUAL)
 
         val fogStart = dist * 1.3f
         val fogInv = 1f / (dist * 7f)
+
+        // ---- the snow surface (opaque, lit) with the piste colours. Its opaque inside goes first, front
+        // to back; then the backdrop and the ground grid, which the depth test confines to the pixels
+        // the mountain left free (in a close-up: none, and they cost nothing); then the fading rim of
+        // the surface, blended over them.
+        // The corduroy of a close-up is fine detail that nobody can see while the picture moves, and it
+        // costs a third of a millisecond per frame on a small GPU: it is off during any camera motion
+        // and fades in when the camera has come to rest.
+        val cordWanted = !animating && mpp < CORD_MAX_MPP
+        corduroy = if (!cordWanted) 0f else min(1f, corduroy + rawDt.coerceIn(0.005f, 0.05f) / CORD_FADE_S)
+        terrain.draw(
+            vp, vpRel, ex, ey, ez, zRef, exag, zLo, zHi, terrainLight, dist * 2.2f, 1f / (dist * 14f), true, pxPerM, density,
+            TerrainGl.PHASE_OPAQUE, corduroy,
+        )
+
+        drawBackground()
 
         if (flatProg != 0) {
             // ---- ground grid (translucent, no depth writes)
@@ -398,8 +454,10 @@ internal class ViewerRenderer(
             endFlat()
         }
 
-        // ---- the snow surface (opaque, lit) with the piste colours
-        terrain.draw(vp, vpRel, ex, ey, ez, zRef, exag, zLo, zHi, terrainLight, dist * 2.2f, 1f / (dist * 14f), true, pxPerM)
+        terrain.draw(
+            vp, vpRel, ex, ey, ez, zRef, exag, zLo, zHi, terrainLight, dist * 2.2f, 1f / (dist * 14f), true, pxPerM, density,
+            TerrainGl.PHASE_RIM, corduroy,
+        )
 
         val edits = showEdits
         val drafting = draftMesh.vertexCount > 0
@@ -425,9 +483,13 @@ internal class ViewerRenderer(
         }
 
         // ---- lifts: amber cables, pylons and stations as outlined ribbons above the snow
-        lifts.draw(vpRel, ex, ey, ez, zRef, exag, viewW, viewH, pxPerM, density)
-        if (edits) editRibbons.draw(vpRel, ex, ey, ez, zRef, exag, viewW, viewH, pxPerM, density)
-        draftRibbons.draw(vpRel, ex, ey, ez, zRef, exag, viewW, viewH, pxPerM, density)
+        // (with the whole resort in view the cables thin out to hairlines, like the pistes)
+        val liftMin = 1.25f - 0.55f * ((dist / pxPerM - 1.0f) * 0.55f).coerceIn(0f, 1f)
+        lifts.draw(vpRel, ex, ey, ez, zRef, exag, viewW, viewH, pxPerM, density, liftMin)
+        if (edits) editRibbons.draw(vpRel, ex, ey, ez, zRef, exag, viewW, viewH, pxPerM, density, liftMin)
+        draftRibbons.draw(vpRel, ex, ey, ez, zRef, exag, viewW, viewH, pxPerM, density, 1.25f)
+        // ---- the run picked in the statistics: a wider ribbon, coloured by speed
+        trailRibbons.draw(vpRel, ex, ey, ez, zRef, exag, viewW, viewH, pxPerM, density, 1.7f)
 
         if (flatProg != 0 && edits) {
             // ---- forests and boulders: baked into one buffer each. Far away only a part of the trees
@@ -448,11 +510,18 @@ internal class ViewerRenderer(
             if (objs.isNotEmpty()) {
                 useFlat(vp, ex, ey, ez, 0f, 1f, 1e12f, 0f)
                 for (o in objs) {
-                    val og = height.ground(o.x, o.y, 0)
-                    val oz = ((if (og.isNaN()) o.z else og) - zRef) * exag
+                    // (the scene is rebuilt whenever the surface changes, so its baked height is the ground)
+                    val oz = (o.z - zRef) * exag
                     val dx = o.x - ex; val dy = o.y - ey; val dz = oz - ez
                     val d = sqrt(dx * dx + dy * dy + dz * dz)
                     if (d > far) continue
+                    // outside the picture (with room for its own size): no draw call
+                    val cw = vp[3] * o.x + vp[7] * o.y + vp[11] * oz + vp[15]
+                    val room = 60f + cw * 0.1f
+                    if (cw < -60f) continue
+                    val cx = vp[0] * o.x + vp[4] * o.y + vp[8] * oz + vp[12]
+                    val cy = vp[1] * o.x + vp[5] * o.y + vp[9] * oz + vp[13]
+                    if (cx < -cw - room || cx > cw + room || cy < -cw - room || cy > cw + room) continue
                     val votes = 1f + 0.18f * min(4, o.votes - 1)
                     // (the growth stops: with a whole mountain in view they are small marks, not a pile of houses)
                     val s = votes * when (o.mesh) {
@@ -514,6 +583,8 @@ internal class ViewerRenderer(
             GLES20.glDepthMask(true)
             GLES20.glDisable(GLES20.GL_BLEND)
         }
+        // ---- name chips of the characters, on top of everything
+        drawLabels()
         GLES20.glUseProgram(0)
 
         // ---- adaptive quality: drop the glow pass if moving frames are consistently slow
@@ -541,13 +612,15 @@ internal class ViewerRenderer(
             statN = 0; statSum = 0f; statMax = 0f; statSlow = 0
         }
 
-        if (animating) host.onCameraMoved()
-        if (animating || store.hasPendingUploads()) host.requestRender()
+        if (animating || scaleChanged) host.onCameraMoved()
+        if (animating || store.hasPendingUploads() || (cordWanted && corduroy < 1f)) host.requestRender()
     }
 
+    /** The backdrop, at the far plane: only where nothing was drawn yet. Leaves the depth test on. */
     private fun drawBackground() {
         if (bgProg == 0 || bAPos < 0) return
-        GLES20.glDisable(GLES20.GL_DEPTH_TEST)
+        GLES20.glEnable(GLES20.GL_DEPTH_TEST)
+        GLES20.glDepthFunc(GLES20.GL_LEQUAL)
         GLES20.glDepthMask(false)
         GLES20.glUseProgram(bgProg)
         GLES20.glBindBuffer(GLES20.GL_ARRAY_BUFFER, 0)
@@ -612,7 +685,8 @@ internal class ViewerRenderer(
     private fun drawAvatars(ex: Float, ey: Float, ez: Float, zRef: Float, exag: Float) {
         if (!skierReady) return
         val list = avatars
-        if (list.isEmpty()) return
+        val extra = ghost
+        if (list.isEmpty() && extra == null) return
         GLES20.glUseProgram(0)
         GLES20.glBindBuffer(GLES20.GL_ARRAY_BUFFER, 0)
         GLES20.glBindBuffer(GLES20.GL_ELEMENT_ARRAY_BUFFER, 0)
@@ -621,45 +695,118 @@ internal class ViewerRenderer(
         GLES20.glDisable(GLES20.GL_BLEND)
         GLES20.glDisable(GLES20.GL_CULL_FACE)
         val pxPerM = viewH / (2f * tan(Math.toRadians(ViewerCamera.FOV_DEG / 2.0)).toFloat())
-        val minPx = AVATAR_MIN_DP * density
+        // never smaller than a small figure: 30 dp, or 6 % of the screen height with the whole mountain in view
+        val minPx = max(AVATAR_MIN_DP * density, AVATAR_FAR_FRAC * viewH)
         groundZRef = zRef
         groundExag = exag
-        for (a in list) {
-            try {
-                // feet on the drawn surface (the fix's own altitude only where there is no surface)
-                val g = height.ground(a.x, a.y, 0)
-                val az = ((if (g.isNaN()) a.z else g) - zRef) * exag
-                val dx = a.x - ex; val dy = a.y - ey; val dz = az - ez
-                val d = max(1f, sqrt(dx * dx + dy * dy + dz * dz))
-                avatarPos[0] = a.x
-                avatarPos[1] = a.y
-                avatarPos[2] = az
-                // lean with the slope the character stands on
-                var sx = 0f
-                var sy = 0f
-                var gx = 0f
-                var gy = 0f
-                val surf = height.surface
-                if (surf != null && !g.isNaN()) {
-                    surf.slope(a.x, a.y, slopeTmp)
-                    // the shadows always lie on the real slope ...
-                    gx = slopeTmp[0] * exag
-                    gy = slopeTmp[1] * exag
-                    // ... the figure leans only up close: from afar a leaning figure just looks toppled over
-                    val k = ((LEAN_FAR_M - d) / (LEAN_FAR_M - LEAN_NEAR_M)).coerceIn(0f, 1f)
-                    sx = gx * k
-                    sy = gy * k
-                }
-                skier.draw(
-                    vp, avatarPos, a.headingDeg, avatarPx(d, minPx) * d / pxPerM, a.config, terrainLight, sx, sy, gx, gy,
-                    if (g.isNaN()) null else shadowGround,
-                )
-            } catch (t: Throwable) {
-                Log.e(GlUtil.TAG, "avatar draw failed", t)
-                skierReady = false
-                return
+        if (headPx.size != list.size * 5) headPx = FloatArray(list.size * 5)
+        var idx = -1
+        try {
+            for (a in list) {
+                idx++
+                drawAvatar(a, idx, ex, ey, ez, zRef, exag, pxPerM, minPx)
             }
+            if (extra != null) drawAvatar(extra, -1, ex, ey, ez, zRef, exag, pxPerM, minPx)
+        } catch (t: Throwable) {
+            Log.e(GlUtil.TAG, "avatar draw failed", t)
+            skierReady = false
         }
+    }
+
+    /** One character; [idx] = its place in [avatars] (for the name chip and taps), -1 = none. */
+    private fun drawAvatar(a: AvatarInst, idx: Int, ex: Float, ey: Float, ez: Float, zRef: Float, exag: Float, pxPerM: Float, minPx: Float) {
+        // feet on the drawn surface (the fix's own altitude only where there is no surface)
+        val g = height.ground(a.x, a.y, 0)
+        val az = ((if (g.isNaN()) a.z else g) - zRef) * exag
+        val dx = a.x - ex; val dy = a.y - ey; val dz = az - ez
+        val d = max(1f, sqrt(dx * dx + dy * dy + dz * dz))
+        avatarPos[0] = a.x
+        avatarPos[1] = a.y
+        avatarPos[2] = az
+        // lean with the slope the character stands on
+        var sx = 0f
+        var sy = 0f
+        var gx = 0f
+        var gy = 0f
+        val surf = height.surface
+        if (surf != null && !g.isNaN()) {
+            surf.slope(a.x, a.y, slopeTmp)
+            // the shadows always lie on the real slope ...
+            gx = slopeTmp[0] * exag
+            gy = slopeTmp[1] * exag
+            // ... the figure leans only up close: from afar a leaning figure just looks toppled over
+            val k = ((LEAN_FAR_M - d) / (LEAN_FAR_M - LEAN_NEAR_M)).coerceIn(0f, 1f)
+            sx = gx * k
+            sy = gy * k
+        }
+        val hPx = avatarPx(d, minPx)
+        val hM = hPx * d / pxPerM
+        skier.draw(
+            vp, avatarPos, a.headingDeg, hM, a.config, terrainLight, sx, sy, gx, gy,
+            if (g.isNaN()) null else shadowGround,
+        )
+        if (idx < 0) return
+        // where it is on screen: feet (x, y), height in pixels, distance - for the name chip and for taps
+        val o = idx * 5
+        val cw = vp[3] * a.x + vp[7] * a.y + vp[11] * az + vp[15]
+        if (cw > 0.01f) {
+            val cx = vp[0] * a.x + vp[4] * a.y + vp[8] * az + vp[12]
+            val cy = vp[1] * a.x + vp[5] * a.y + vp[9] * az + vp[13]
+            headPx[o] = (cx / cw * 0.5f + 0.5f) * viewW
+            headPx[o + 1] = (0.5f - cy / cw * 0.5f) * viewH
+            headPx[o + 2] = hPx
+            headPx[o + 3] = d
+            headPx[o + 4] = 1f
+        } else {
+            headPx[o + 4] = 0f
+        }
+    }
+
+    /** Places the name chips above the heads and publishes the tap rectangles of the characters. */
+    private fun drawLabels() {
+        val list = avatars
+        val n = list.size
+        if (headPx.size != n * 5) {
+            if (hitRects.isNotEmpty()) {
+                hitRects = FloatArray(0)
+                hitIds = emptyArray()
+            }
+            return
+        }
+        if (labelRects.size != n * 4) labelRects = FloatArray(n * 4)
+        var rects = hitRects
+        if (rects.size != n * 4 || hitIds.size != n) {
+            rects = FloatArray(n * 4)
+            hitIds = Array(n) { list[it].deviceId }
+        }
+        labels.begin()
+        // (the add calls are in the order of the list: the rectangles come back in that order;
+        // an avatar that is off screen gets a place far outside, which is dropped)
+        for (i in 0 until n) {
+            val o = i * 5
+            val on = showLabels && headPx[o + 4] > 0f
+            val key = if (list[i].isSelf) -1f else headPx[o + 3]
+            labels.add(list[i].deviceId, if (on) headPx[o] else -1e6f, if (on) headPx[o + 1] - headPx[o + 2] * 1.04f else -1e6f, key)
+        }
+        labels.flush(viewW, viewH, density, labelRects)
+        for (i in 0 until n) {
+            val o = i * 5
+            val q = i * 4
+            if (headPx[o + 4] <= 0f) {
+                rects[q] = 0f; rects[q + 1] = 0f; rects[q + 2] = 0f; rects[q + 3] = 0f
+                continue
+            }
+            val half = headPx[o + 2] * 0.32f
+            var l = headPx[o] - half
+            var t = headPx[o + 1] - headPx[o + 2]
+            var r = headPx[o] + half
+            val b = headPx[o + 1] + headPx[o + 2] * 0.08f
+            if (labelRects[q + 2] > labelRects[q]) {
+                l = min(l, labelRects[q]); t = min(t, labelRects[q + 1]); r = max(r, labelRects[q + 2])
+            }
+            rects[q] = l; rects[q + 1] = t; rects[q + 2] = r; rects[q + 3] = b
+        }
+        hitRects = rects
     }
 
     /**
@@ -702,17 +849,17 @@ internal class ViewerRenderer(
             val idxY = ky + i
             val majorX = Math.floorMod(idxX, 5L) == 0L
             val majorY = Math.floorMod(idxY, 5L) == 0L
-            val ax = if (majorX) 0.22f else 0.08f
-            val ay = if (majorY) 0.22f else 0.08f
+            val ax = if (majorX) 0.13f else 0.045f
+            val ay = if (majorY) 0.13f else 0.045f
             val x = x0 + i * step
             val y = y0 + i * step
             for (j in -n until n) {
                 // line parallel to the y axis at x
-                b.v(x, y0 + j * step, gz, 0.55f, 0.70f, 1.0f, ax)
-                b.v(x, y0 + (j + 1) * step, gz, 0.55f, 0.70f, 1.0f, ax)
+                b.v(x, y0 + j * step, gz, 0.50f, 0.66f, 1.0f, ax)
+                b.v(x, y0 + (j + 1) * step, gz, 0.50f, 0.66f, 1.0f, ax)
                 // line parallel to the x axis at y
-                b.v(x0 + j * step, y, gz, 0.55f, 0.70f, 1.0f, ay)
-                b.v(x0 + (j + 1) * step, y, gz, 0.55f, 0.70f, 1.0f, ay)
+                b.v(x0 + j * step, y, gz, 0.50f, 0.66f, 1.0f, ay)
+                b.v(x0 + (j + 1) * step, y, gz, 0.50f, 0.66f, 1.0f, ay)
             }
         }
         gridMesh.set(b.data, b.size)
@@ -725,7 +872,11 @@ internal class ViewerRenderer(
     private companion object {
         const val GLOW_MAX_POINTS = 600_000
         const val GRID_HALF = 22
+        /** The corduroy is drawn below this many metres of ground per pixel (see the terrain shader). */
+        const val CORD_MAX_MPP = 0.2f
+        const val CORD_FADE_S = 0.35f
         const val AVATAR_MIN_DP = 30f
+        const val AVATAR_FAR_FRAC = 0.06f
         const val PIN_DP = 40f
         const val AVATAR_MAX_FRAC = 0.32f
         const val LEAN_NEAR_M = 150f

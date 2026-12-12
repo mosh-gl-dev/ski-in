@@ -10,6 +10,7 @@ import kotlin.math.floor
 import kotlin.math.hypot
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.sqrt
 
 /** One square piece of the surface mesh: indexed triangles with 16-bit indices, own bounding box. */
 internal class TerrainTile(
@@ -244,15 +245,10 @@ internal object TerrainBuilder {
         // ---- what the users say the ground really looks like (hills, valleys), all authors combined
         if (overlay.sources.isNotEmpty()) {
             val touched = BooleanArray(total)
+            val sb = FloatArray(4)
             for (src in overlay.sources) {
-                val sh = src.shape
-                val x0: Float; val x1: Float; val y0: Float; val y1: Float
-                if (sh != null) {
-                    x0 = sh.minX; x1 = sh.maxX; y0 = sh.minY; y1 = sh.maxY
-                } else {
-                    val rr = src.reach
-                    x0 = src.x - rr; x1 = src.x + rr; y0 = src.y - rr; y1 = src.y + rr
-                }
+                src.bounds(sb)
+                val x0 = sb[0]; val x1 = sb[1]; val y0 = sb[2]; val y1 = sb[3]
                 val ix0 = max(0, floor((x0 - ox) / cs - 0.5f).toInt())
                 val ix1 = min(nx - 1, ceil((x1 - ox) / cs - 0.5f).toInt())
                 val iy0 = max(0, floor((y0 - oy) / cs - 0.5f).toInt())
@@ -679,7 +675,10 @@ internal object TerrainBuilder {
      *  G  gradient of those passes ([gradeCode]), smoothed far wider than the traffic so that the
      *     colour does not flicker along a run: blue up to 25 %, red up to 40 %, black above
      *  B  slow / standing traffic outside the runs (grey areas), 0.5 = edge
-     *  A  opacity of the run: a single pass is drawn too, only fainter
+     *  A  distance to the centre line of the run, [CENTRE_RANGE_M] metres = 1 (see [centreDistance]).
+     *     From afar the shader draws only a slim band around that line, so every run becomes an even
+     *     map line however wide it really is; runs with very little traffic get a few metres added, which
+     *     hides them while the lines are slim
      */
     private fun pisteTexture(s: GridSnapshot, ox: Float, oy: Float, tc: Float, tw: Int, th: Int, fine: Int): ByteBuffer {
         val n = tw * th
@@ -736,10 +735,39 @@ internal object TerrainBuilder {
         val ow = tw * fine
         val oh = th * fine
         val out = ByteBuffer.allocateDirect(ow * oh * 4).order(ByteOrder.nativeOrder())
-        val px = ByteArray(ow * 4)
         val inv = 1f / fine
         val runK = 127.5f / RUN_EDGE
         val slowK = 127.5f / SLOW_EDGE
+        // The centre lines of the runs. For an area of ordinary size they are found at the resolution
+        // of the texture itself (from the interpolated run field, pass 1); for a very large one at the
+        // coarse resolution, so that the working memory stays a few megabytes per array.
+        val fineCentre = fine > 1 && ow.toLong() * oh <= MAX_FINE_CENTRE_TEXELS
+        var runF: FloatArray? = null
+        val centre: FloatArray
+        if (fineCentre) {
+            val rf = FloatArray(ow * oh)
+            for (y in 0 until oh) {
+                val fy = ((y + 0.5f) * inv - 0.5f).coerceIn(0f, (th - 1).toFloat())
+                val y0 = min(fy.toInt(), max(0, th - 2))
+                val y1 = min(y0 + 1, th - 1)
+                val ty = fy - y0
+                for (x in 0 until ow) {
+                    val fx = ((x + 0.5f) * inv - 0.5f).coerceIn(0f, (tw - 1).toFloat())
+                    val x0 = min(fx.toInt(), max(0, tw - 2))
+                    val x1 = min(x0 + 1, tw - 1)
+                    val tx = fx - x0
+                    rf[y * ow + x] = dn[y0 * tw + x0] * (1f - tx) * (1f - ty) + dn[y0 * tw + x1] * tx * (1f - ty) +
+                        dn[y1 * tw + x0] * (1f - tx) * ty + dn[y1 * tw + x1] * tx * ty
+                }
+            }
+            runF = rf
+            centre = centreDistance(rf, ow, oh, tc / fine)
+        } else {
+            centre = centreDistance(dn, tw, th, tc)
+        }
+        // pass 2: the texels
+        val px = ByteArray(ow * 4)
+        val centreK = 255f / CENTRE_RANGE_M
         for (y in 0 until oh) {
             val fy = ((y + 0.5f) * inv - 0.5f).coerceIn(0f, (th - 1).toFloat())
             val y0 = min(fy.toInt(), max(0, th - 2))
@@ -758,15 +786,20 @@ internal object TerrainBuilder {
                 val a10 = y0 * tw + x1
                 val a01 = y1 * tw + x0
                 val a11 = y1 * tw + x1
-                val run = dn[a00] * w00 + dn[a10] * w10 + dn[a01] * w01 + dn[a11] * w11
+                val o = y * ow + x
+                val run = if (runF != null) runF[o] else dn[a00] * w00 + dn[a10] * w10 + dn[a01] * w01 + dn[a11] * w11
                 val grade = up[a00] * w00 + up[a10] * w10 + up[a01] * w01 + up[a11] * w11
                 val slow = sl[a00] * w00 + sl[a10] * w10 + sl[a01] * w01 + sl[a11] * w11
+                // st = 0.60 for no traffic .. 0.92 for a busy run: below about 0.74 it is a trace of a
+                // few passes, which gets some metres added (it disappears from the far view first)
                 val a = st[a00] * w00 + st[a10] * w10 + st[a01] * w01 + st[a11] * w11
+                val low = ((0.76f - a) / 0.08f).coerceIn(0f, 1f) * LOW_TRAFFIC_EXTRA_M
+                val c = if (fineCentre) centre[o] else centre[a00] * w00 + centre[a10] * w10 + centre[a01] * w01 + centre[a11] * w11
                 val q4 = x * 4
                 px[q4] = (run * runK + 0.5f).coerceAtMost(255f).toInt().toByte()
                 px[q4 + 1] = (gradeCode(grade) * 255f + 0.5f).toInt().toByte()
                 px[q4 + 2] = (slow * slowK + 0.5f).coerceAtMost(255f).toInt().toByte()
-                px[q4 + 3] = (a * 255f).toInt().toByte()
+                px[q4 + 3] = ((c + low) * centreK + 0.5f).coerceIn(0f, 255f).toInt().toByte()
             }
             out.put(px)
         }
@@ -774,11 +807,86 @@ internal object TerrainBuilder {
         return out
     }
 
+    /** Above this many texels the centre lines are computed on the coarse grid (memory). */
+    private const val MAX_FINE_CENTRE_TEXELS = 1_100_000L
+
+    /** Metres that map to 1.0 in the A channel of the piste texture. */
+    const val CENTRE_RANGE_M = 63.75f
+    /** Added to the centre distance of a run with only a few passes (it disappears from the far view first). */
+    private const val LOW_TRAFFIC_EXTRA_M = 16f
+
+    /**
+     * Distance (metres) of every texel to the centre line of the run it lies in (meaningless outside
+     * the runs, where the run field cuts everything anyway).
+     *
+     * It is "half the local width of the run" minus "distance to the edge of the run", both smooth
+     * fields: the distance to the edge is a chamfer transform of the run mask, the local half width is
+     * its maximum over a small neighbourhood (which is the value on the centre line), and both get
+     * the same smoothing. A band "centre distance < w" is therefore an even ribbon of width 2 w along
+     * the middle of every run, however wide the run is, with edges as smooth as the run's own.
+     */
+    private fun centreDistance(run: FloatArray, nx: Int, ny: Int, cellM: Float): FloatArray {
+        val n = nx * ny
+        val edge = edgeDistance(run, nx, ny, cellM)
+        // local half width: maximum over a neighbourhood of about 15 m (separable)
+        val tmp = FloatArray(n)
+        val half = FloatArray(n)
+        val r = (CENTRE_REACH_M / cellM + 0.5f).toInt().coerceIn(1, 3)
+        for (y in 0 until ny) {
+            val row = y * nx
+            for (x in 0 until nx) {
+                var m = 0f
+                for (q in max(0, x - r)..min(nx - 1, x + r)) if (edge[row + q] > m) m = edge[row + q]
+                tmp[row + x] = m
+            }
+        }
+        for (y in 0 until ny) {
+            val y0 = max(0, y - r)
+            val y1 = min(ny - 1, y + r)
+            for (x in 0 until nx) {
+                var m = 0f
+                for (q in y0..y1) if (tmp[q * nx + x] > m) m = tmp[q * nx + x]
+                half[y * nx + x] = m
+            }
+        }
+        // the same smoothing for both, about 9 m wide whatever the cell size
+        val k = CENTRE_SMOOTH_M / cellM
+        val passes = (2f * k * k + 0.5f).toInt().coerceIn(2, 6)
+        for (p in 0 until passes) {
+            blur(edge, tmp, nx, ny)
+            blur(half, tmp, nx, ny)
+        }
+        // (smoothing a tent lowers its top by about 0.56 cells per square root of a pass: take that
+        // off, so that the centre line is 0)
+        val bias = 0.56f * sqrt(passes.toFloat()) * cellM
+        for (i in 0 until n) half[i] = (half[i] - edge[i] - bias).coerceIn(0f, CENTRE_RANGE_M)
+        return half
+    }
+
+    /** Distance (metres) from every cell inside a run to the edge of the run; 0 outside. */
+    private fun edgeDistance(run: FloatArray, nx: Int, ny: Int, cellM: Float): FloatArray {
+        val n = nx * ny
+        val d = IntArray(n)
+        for (i in 0 until n) d[i] = if (run[i] >= RUN_EDGE) FAR else 0
+        chamfer(d, nx, ny)
+        val k = cellM / 3f
+        val edge = FloatArray(n)
+        for (i in 0 until n) {
+            // (the mask is a threshold of a smooth field: how far the field is above the threshold
+            // places the edge inside the cell, which takes the staircase out of the distance)
+            edge[i] = if (d[i] == 0) 0f else min(CENTRE_RANGE_M, d[i] * k + ((run[i] - RUN_EDGE) / RUN_EDGE).coerceIn(0f, 1f) * cellM * 0.5f)
+        }
+        return edge
+    }
+
+    private const val CENTRE_REACH_M = 15f
+    private const val CENTRE_SMOOTH_M = 8.6f
+
     // ------------------------------------------------------------------ lifts
 
-    private const val CABLE_R = 1.00f
-    private const val CABLE_G = 0.74f
-    private const val CABLE_B = 0.08f
+    private val CABLE_R = MapPalette.LIFT[0]
+    private val CABLE_G = MapPalette.LIFT[1]
+    private val CABLE_B = MapPalette.LIFT[2]
     private const val STEEL_R = 0.27f
     private const val STEEL_G = 0.31f
     private const val STEEL_B = 0.39f

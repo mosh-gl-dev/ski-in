@@ -4,7 +4,7 @@
     <string name="viewer_back">חזרה</string>
     <string name="viewer_loading">בונה את ההר…</string>
     <string name="viewer_loading_pct">בונה את ההר… %1$d%%</string>
-    <string name="viewer_points_count">%1$s נקודות</string>
+    <string name="viewer_points_count">%1$s נקודות GPS</string>
     <string name="viewer_status_filtered">מוצגות רק נקודות בדיוק של עד 30 מ׳</string>
     <string name="viewer_status_all">מוצגות כל הנקודות, כולל לא מדויקות</string>
     <string name="viewer_status_stride">יש %1$s נקודות. לשמירה על תצוגה חלקה מוצגת כל נקודה %2$d</string>
@@ -34,11 +34,11 @@
     <string name="viewer_exaggeration">הגזמת גובה: ×%1$s</string>
     <string name="viewer_point_size">גודל נקודה: %1$s</string>
     <string name="viewer_show_points">הצג גם את הנקודות עצמן</string>
-    <string name="viewer_piste_easy">מסלול קל</string>
-    <string name="viewer_piste_medium">מסלול בינוני</string>
-    <string name="viewer_piste_hard">מסלול קשה</string>
+    <string name="viewer_piste_easy">קל</string>
+    <string name="viewer_piste_medium">בינוני</string>
+    <string name="viewer_piste_hard">קשה</string>
     <string name="viewer_piste_lift">רכבל</string>
-    <string name="viewer_piste_flat">אזור שטוח</string>
+    <string name="viewer_piste_flat">שטוח</string>
     <string name="viewer_show_all">הצג גם נקודות לא מדויקות</string>
 
     <string name="viewer_show_edits">הצג המלצות של משתמשים</string>
@@ -48,7 +48,7 @@
     <string name="viewer_edit_hint_select">הקישו על המלצה כדי לבחור אותה, או בחרו כלי למטה. המפה זזה כרגיל</string>
     <string name="viewer_edit_hint_object">הקישו על המפה במקום שבו זה נמצא</string>
     <string name="viewer_edit_hint_terrain">הקישו במקום שבו הקרקע גבוהה או נמוכה יותר, ואז כוונו גובה ורוחב</string>
-    <string name="viewer_edit_hint_selected">ההמלצה נשמרה. אפשר להמשיך לשנות אותה במחוונים</string>
+    <string name="viewer_edit_hint_selected">ההמלצה נשמרה. המחוונים משנים אותה; הקשה במקום אחר משחררת אותה</string>
     <string name="viewer_edit_hint_brush">ציירו באצבע אחת את האזור. שתי אצבעות מזיזות ומקרבות את המפה</string>
     <string name="viewer_edit_hint_polygon">הקישו על פינות האזור אחת אחרי השנייה, ואז ״סגור צורה״</string>
     <string name="viewer_edit_hint_lift">הקישו על התחנה התחתונה, על העמודים (לא חובה) ועל התחנה העליונה, ואז ״סיים קו״</string>
@@ -138,6 +138,16 @@
     <string name="viewer_edit_vote_removed">הסימון הוסר</string>
     <string name="viewer_edit_nothing_here">אין כאן המלצה</string>
     <string name="viewer_edit_not_yours">אפשר לשנות רק המלצות שלך. המלצה של אחרים אפשר לאשר או לחלוק עליה</string>
+    <string name="viewer_edit_off_map">רחוק מדי מההר. הקישו על ההר עצמו או סמוך אליו</string>
+    <string name="viewer_edit_draft_saved">הצורה שציירתם נשמרה</string>
+    <string name="viewer_edit_draft_dropped">הצורה לא הושלמה ולכן לא נשמרה</string>
+    <string name="viewer_poi_aid_short">עזרה</string>
+    <string name="viewer_poi_school_short">בית ספר</string>
+    <string name="viewer_poi_meet_short">מפגש</string>
+    <string name="viewer_poi_rental_short">השכרה</string>
+    <string name="viewer_poi_hazard_rocks_short">⚠ סלעים</string>
+    <string name="viewer_poi_hazard_ice_short">⚠ קרח</string>
+    <string name="viewer_poi_hazard_avalanche_short">⚠ מפולת</string>
     <string name="viewer_edit_no_ground">הקישו על המפה עצמה, מתחת לקו האופק</string>
     <string name="viewer_edit_no_data">אין עדיין מפה לעריכה. צריך לפחות נקודה אחת</string>
     <string name="viewer_edit_nothing_to_undo">אין מה לבטל</string>
@@ -159,4 +169,19 @@
     <string name="viewer_edit_field_note">הערה</string>
     <string name="viewer_edit_field_type">סוג</string>
     <string name="viewer_edit_layer_off">שכבת ההמלצות כבויה. מדליקים אותה כדי לערוך</string>
+    <!-- HUD -->
+    <string name="viewer_btn_stats">נתונים</string>
+    <string name="viewer_display_title">תצוגה</string>
+    <string name="viewer_show_labels">הצג שמות מעל הגולשים</string>
+    <string name="viewer_legend_desc">מקרא צבעים. הקשה מקפלת או פותחת</string>
+    <string name="viewer_people_title">על ההר</string>
+    <plurals name="viewer_people_count">
+        <item quantity="one">גולש אחד על ההר</item>
+        <item quantity="two">2 גולשים על ההר</item>
+        <item quantity="many">%1$d גולשים על ההר</item>
+        <item quantity="other">%1$d גולשים על ההר</item>
+    </plurals>
+    <string name="viewer_scale_m">%1$d מ׳</string>
+    <string name="viewer_scale_km">%1$s ק״מ</string>
+    <string name="viewer_me_short">אני</string>
 </resources>

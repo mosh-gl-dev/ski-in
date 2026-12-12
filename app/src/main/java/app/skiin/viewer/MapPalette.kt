@@ -1,0 +1,35 @@
+package app.skiin.viewer
+
+import java.util.Locale
+
+/**
+ * The colours of the map, in one place: the terrain shader, the lifts, the hand-drawn pistes and the
+ * colour key of the screen all read them from here, so the legend can never disagree with the mountain.
+ *
+ * The piste colours are the classic difficulty colours toned for a white ground (a printed piste map,
+ * not a traffic light): a calm alpine blue, a warm signal red that does not vibrate on snow, and a soft
+ * blue-black instead of pure black.
+ */
+internal object MapPalette {
+    val GREEN = floatArrayOf(0.180f, 0.640f, 0.404f)
+    val BLUE = floatArrayOf(0.133f, 0.431f, 0.859f)
+    val RED = floatArrayOf(0.863f, 0.184f, 0.220f)
+    val BLACK = floatArrayOf(0.110f, 0.125f, 0.165f)
+    /** Lift cables: warm amber. */
+    val LIFT = floatArrayOf(0.980f, 0.690f, 0.180f)
+    /** Slow / standing areas: a cool neutral that stays in the background. */
+    val SLOW = floatArrayOf(0.585f, 0.625f, 0.700f)
+
+    /** Backdrop of the 3D scene, top / middle (also the haze the far terrain dissolves into) / bottom. */
+    val SKY_TOP = floatArrayOf(0.020f, 0.039f, 0.094f)
+    val SKY_MID = floatArrayOf(0.063f, 0.114f, 0.220f)
+    val SKY_BOTTOM = floatArrayOf(0.027f, 0.051f, 0.118f)
+    /** Soft light behind the mountain. */
+    val SKY_GLOW = floatArrayOf(0.130f, 0.235f, 0.420f)
+
+    fun argb(c: FloatArray): Int =
+        (0xFF shl 24) or ((c[0] * 255f + 0.5f).toInt() shl 16) or ((c[1] * 255f + 0.5f).toInt() shl 8) or (c[2] * 255f + 0.5f).toInt()
+
+    /** "vec3(r, g, b)" for a shader source. */
+    fun glsl(c: FloatArray): String = String.format(Locale.US, "vec3(%.3f, %.3f, %.3f)", c[0], c[1], c[2])
+}

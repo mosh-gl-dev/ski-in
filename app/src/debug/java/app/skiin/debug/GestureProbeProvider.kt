@@ -149,7 +149,10 @@ class GestureProbeProvider : ContentProvider() {
     private fun jump(a: ViewerDebug.Access, e: Bundle, out: Bundle) {
         val x = e.getDouble("x")
         val y = e.getDouble("y")
-        val g = a.height.nearest(x.toFloat(), y.toFloat())
+        // the pivot goes on the DRAWN surface (what the camera itself seats it on), so the jump leaves
+        // the camera in a state that a touch does not change; off the surface: the nearest known height
+        var g = a.height.ground(x.toFloat(), y.toFloat(), 0)
+        if (g.isNaN()) g = a.height.nearest(x.toFloat(), y.toFloat())
         val z = if (g.isNaN()) 0.0 else ((g - a.z0()) * a.exaggeration()).toDouble()
         a.camera.jump(x, y, z, e.getDouble("dist"), e.getDouble("az"), e.getDouble("tilt"))
         (a.view as? GLSurfaceView)?.requestRender()

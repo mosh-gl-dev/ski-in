@@ -1,26 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A mountain "drawn" by GPS dots. Safe zone = inner 66dp of the 108dp canvas. -->
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <!-- mountain body -->
-    <path
-        android:fillColor="#2A3F66"
-        android:pathData="M24,76 L46,40 L56,54 L64,44 L84,76 Z" />
-    <!-- snow caps -->
-    <path
-        android:fillColor="#E8EEF9"
-        android:pathData="M46,40 L52.5,49 L48,52 L44,48 L40.5,49 Z" />
-    <path
-        android:fillColor="#E8EEF9"
-        android:pathData="M64,44 L69,52 L65,51 L62,54 L59.5,49.5 Z" />
-    <!-- GPS dots running down the slopes -->
-    <path
-        android:fillColor="#4FC3F7"
-        android:pathData="M44.8,56 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0 M47.8,62 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0 M42.8,67 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0 M46.8,72 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0" />
-    <path
-        android:fillColor="#B388FF"
-        android:pathData="M63,58 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0 M66,64 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0 M63,69 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0 M69,73 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0" />
+<!-- Launcher icon: a white peak with a blue and a red piste and a lift. Safe zone = inner 66dp of the 108dp canvas. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- far ridge -->
+    <path android:fillColor="#FF2B4A7C" android:pathData="M18,78 L36,56 L44,64 L58,46 L90,78 Z" />
+    <!-- the mountain -->
+    <path android:pathData="M22,78 L49,35 L58,47 L66,39 L88,78 Z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="40" android:startY="35" android:endX="66" android:endY="78"><item android:offset="0" android:color="#FFFFFFFF" /><item android:offset="1" android:color="#FFC9D6EE" /></gradient></aapt:attr></path>
+    <path android:fillColor="#383E5E9A" android:pathData="M49,35 L58,47 L55,60 L62,78 L40,78 L46,56 Z" />
+    <!-- pistes -->
+    <path android:fillColor="#00000000" android:strokeColor="#FFDC2F38" android:strokeWidth="3.2" android:strokeLineCap="round"
+        android:pathData="M49.5,40.5 C45,48 39,52 37,60 C35.5,66 31,70 29.5,76.5" />
+    <path android:fillColor="#00000000" android:strokeColor="#FF226EDB" android:strokeWidth="3.2" android:strokeLineCap="round"
+        android:pathData="M66,44 C66,52 73,55 71.5,63 C70.5,69 75,72 76.5,76.5" />
+    <!-- lift -->
+    <path android:fillColor="#00000000" android:strokeColor="#FFFAB02E" android:strokeWidth="1.5" android:strokeLineCap="round"
+        android:pathData="M60,76.5 L50.5,38.5" />
+    <path android:fillColor="#FFFAB02E" android:pathData="M50.5,38 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0" />
 </vector>

@@ -40,24 +40,28 @@
     <string name="main_problem_storage">הנקודות לא נשמרות – אין מקום פנוי בטלפון או שגיאת מסד נתונים. פנה מקום.</string>
     <string name="main_problem_power_save">אין קליטת GPS ומצב חיסכון בסוללה פועל. כבה את החיסכון בסוללה.</string>
     <string name="main_problem_fgs_blocked">המערכת חסמה את הפעלת השירות ברקע. השאר את האפליקציה פתוחה לרגע.</string>
-    <string name="main_nickname">מכשיר: %1$s  ✎</string>
+    <string name="main_nickname">%1$s</string>
     <string name="main_banner_checklist">%1$d פריטים דורשים טיפול — הקש לתיקון</string>
 
     <!-- ===== main screen: tiles ===== -->
     <string name="main_lbl_last_fix">מיקום אחרון</string>
-    <string name="main_lbl_accuracy">דיוק נוכחי</string>
+    <string name="main_lbl_accuracy">דיוק</string>
     <string name="main_lbl_today">נקודות היום</string>
     <string name="main_lbl_total">סה״כ נקודות</string>
     <string name="main_lbl_mode">קצב דגימה</string>
     <string name="main_lbl_battery">חיסכון בסוללה</string>
     <string name="main_val_accuracy">±%1$s מ׳</string>
     <string name="main_mode_fast">כל שנייה</string>
-    <string name="main_mode_slow">כל 15 שנ׳ (במנוחה)</string>
+    <string name="main_mode_slow">כל 15 שנ׳ · במנוחה</string>
     <string name="main_battery_ok">ללא הגבלה</string>
     <string name="main_battery_bad">מוגבל!</string>
 
     <!-- ===== main screen: buttons ===== -->
-    <string name="main_btn_viewer">תצוגת תלת-ממד</string>
+    <string name="main_btn_viewer">מפת ההר</string>
+    <string name="main_map_kicker">תלת-ממד · מי איפה עכשיו</string>
+    <string name="main_map_open">פתח את המפה</string>
+    <string name="main_btn_stats">נתונים</string>
+    <string name="main_section_recording">ההקלטה</string>
     <string name="main_btn_export">ייצוא</string>
     <string name="main_btn_import">ייבוא</string>
     <string name="main_btn_checklist">רשימת בדיקות</string>
@@ -68,7 +72,7 @@
 
     <!-- ===== main screen: gaps ===== -->
     <string name="main_gaps_title">חורים בהקלטה ב-24 השעות האחרונות (מעל 2 דק׳)</string>
-    <string name="main_gaps_none">אין חורים ✓</string>
+    <string name="main_gaps_none">אין חורים, ההקלטה רציפה</string>
     <string name="main_gaps_item">%1$s – %2$s  (%3$s)</string>
     <string name="main_gaps_now">עכשיו</string>
     <string name="main_gaps_more">ועוד %1$d…</string>
@@ -129,7 +133,7 @@
     <!-- ===== checklist ===== -->
     <string name="chk_intro">כדי שההקלטה תעבוד כל היום, גם כשהמסך כבוי והטלפון בכיס, כל הפריטים צריכים להיות ירוקים.</string>
     <string name="chk_intro_onboarding">עוברים על הרשימה מלמעלה למטה ולוחצים על הכפתור בכל פריט אדום. ברגע ששלוש ההרשאות הראשונות מאושרות, ההקלטה מתחילה מעצמה.</string>
-    <string name="chk_status_running">המעקב פועל ✓</string>
+    <string name="chk_status_running">המעקב פועל</string>
     <string name="chk_status_missing">חסרות הרשאות חובה</string>
     <string name="chk_status_stopped">ההקלטה נעצרה ידנית</string>
     <string name="chk_status_not_running">המעקב עדיין לא פועל</string>

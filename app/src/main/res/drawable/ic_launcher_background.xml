@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <gradient
-        android:angle="270"
-        android:endColor="#0B1220"
-        android:startColor="#16284A" />
-</shape>
+<!-- Launcher icon background: blue-hour sky with a soft light low in the middle. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M0,0 H108 V108 H0 Z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="0" android:startY="0" android:endX="0" android:endY="108"><item android:offset="0" android:color="#FF0D1833" /><item android:offset="0.6" android:color="#FF183058" /><item android:offset="1" android:color="#FF24508A" /></gradient></aapt:attr></path>
+    <path android:pathData="M54,70 m-52,0 a52,40 0 1,0 104,0 a52,40 0 1,0 -104,0">
+        <aapt:attr name="android:fillColor"><gradient android:type="radial" android:centerX="54" android:centerY="72" android:gradientRadius="52">
+            <item android:offset="0" android:color="#665CC6FA" /><item android:offset="1" android:color="#005CC6FA" /></gradient></aapt:attr>
+    </path>
+</vector>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Small pill (device name, state chips). -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/skiin_glass_pressed">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#1FEAF0FA" />
+            <corners android:radius="100dp" />
+        </shape>
+    </item>
+</ripple>

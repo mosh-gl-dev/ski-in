@@ -153,9 +153,9 @@ internal class ViewerCamera {
     }
 
     /**
-     * The box (render-space x / y) that holds everything worth looking at. A pan or a glide keeps the
-     * middle of the screen within it plus a margin that grows with the viewing distance, so the map can
-     * never be thrown out of sight.
+     * The box (render-space x / y) that holds everything worth looking at (the drawn surface and a
+     * margin for suggestions next to it). A pan or a glide keeps the middle of the screen inside it, so
+     * the map can never be thrown out of sight - see [latchBox].
      */
     @Synchronized
     fun setBounds(minX: Double, minY: Double, maxX: Double, maxY: Double) {
@@ -202,6 +202,20 @@ internal class ViewerCamera {
         freshStart = true
     }
 
+    /**
+     * Chases a moving target (the replay of a run): only the goal moves, every frame, and the picture
+     * follows it softly. Distance and tilt stay what they are, so a pinch during the replay keeps working.
+     * NaN [headingDeg] keeps the heading. End the chase with a [flyTo] (it restores the normal pace).
+     */
+    @Synchronized
+    fun follow(x: Double, y: Double, z: Double, headingDeg: Double) {
+        gX = x; gY = y; gZ = z
+        if (!headingDeg.isNaN()) gHead = nearestTurn(headingDeg, gHead)
+        tau = TAU_FOLLOW
+        stopMotion()
+        repivotPending = false
+    }
+
     /** Before an animated [flyTo]: start the picture from further away / flatter for a swoop-in. */
     @Synchronized
     fun offsetCurrent(distFactor: Double, tiltDeg: Double) {
@@ -233,8 +247,8 @@ internal class ViewerCamera {
 
     /**
      * First finger down: a glide stops right where the picture is. A running tap-zoom is NOT cut short
-     * (quick taps would lose most of their zoom); it finishes on its own, or at once when the finger
-     * starts a gesture.
+     * (quick taps would lose most of their zoom): it finishes on its own, is carried into the next
+     * tap-zoom, or ends where it is when the finger starts a gesture of its own.
      */
     @Synchronized
     fun touchDown() {
@@ -256,7 +270,7 @@ internal class ViewerCamera {
     /** One-finger pan starts (or restarts) with the finger at view pixel (px, py). */
     @Synchronized
     fun beginPan(px: Float, py: Float) {
-        settleZoom()
+        zooming = false
         freeze()
         beginAnchor(px, py)
         gesture = G_PAN
@@ -285,7 +299,7 @@ internal class ViewerCamera {
     /** Two-finger zoom / rotate / pan (or a one-finger "quick scale") starts with its focal point at (px, py). */
     @Synchronized
     fun beginPinch(px: Float, py: Float) {
-        settleZoom()
+        zooming = false
         freeze()
         beginAnchor(px, py)
         gesture = G_PINCH
@@ -306,7 +320,7 @@ internal class ViewerCamera {
     /** Two-finger tilt starts: orbit around the ground in the middle of the screen. */
     @Synchronized
     fun beginTilt() {
-        settleZoom()
+        zooming = false
         freeze()
         repivot()
         startTilt = cTilt
@@ -368,13 +382,18 @@ internal class ViewerCamera {
     @Synchronized
     fun zoomAt(px: Float, py: Float, factor: Float) {
         if (factor.isNaN() || factor <= 0f) return
-        // a zoom that is still running is completed first: every tap counts in full
-        settleZoom()
+        // a zoom that is still running is not lost: what is left of it is carried into this one, so
+        // every tap counts in full and the picture never jumps
+        var carry = 0.0
+        if (zooming) {
+            val inv = 1.0 - zoomT
+            carry = zoomLog * inv * inv
+        }
         stopMotion()
         freeze()
         beginAnchor(px, py)
         gesture = G_NONE
-        zoomLog = ln(factor.toDouble())
+        zoomLog = ln(factor.toDouble()) + carry
         zoomT = 0.0
         zooming = true
         freshStart = true
@@ -563,13 +582,6 @@ internal class ViewerCamera {
         zooming = false
     }
 
-    /** Ends a running tap-zoom at its full factor, at once. */
-    private fun settleZoom() {
-        if (!zooming) return
-        solvePinch(anchorPx, anchorPy, exp(zoomLog), 0.0)
-        zooming = false
-    }
-
     /** Radius (metres) over which the ground under the pivot is averaged for terrain following. */
     private fun footprint(dist: Double): Double = (dist * 0.06).coerceIn(4.0, 400.0)
 
@@ -592,16 +604,20 @@ internal class ViewerCamera {
     }
 
     /**
-     * The box the pivot of the pan that begins now (and of its glide) stays in: the data box plus a
-     * margin - widened to where the pivot already is, so a view that was sent outside on purpose (a
-     * flight to a far suggestion) is not pulled back, it just cannot go further out.
+     * The box the pivot of the pan that begins now (and of its glide) stays in. Up close it is the
+     * whole box of the map, so every corner can be brought to the middle of the screen; the further
+     * out the view, the more it is drawn in (up to [BOUNDS_INSET_MAX] of its size from each side), so
+     * that with the whole resort in view the resort cannot be pushed off the screen. It is widened to
+     * where the pivot already is: a view that was sent outside on purpose (a flight to a far
+     * suggestion) is not pulled back, it just cannot go further out.
      */
     private fun latchBox() {
         boxOn = hasBounds
         if (!boxOn) return
-        val m = cDist * BOUNDS_MARGIN
-        boxMinX = min(bMinX - m, cX); boxMaxX = max(bMaxX + m, cX)
-        boxMinY = min(bMinY - m, cY); boxMaxY = max(bMaxY + m, cY)
+        val ix = min((bMaxX - bMinX) * BOUNDS_INSET_MAX, cDist * BOUNDS_INSET)
+        val iy = min((bMaxY - bMinY) * BOUNDS_INSET_MAX, cDist * BOUNDS_INSET)
+        boxMinX = min(bMinX + ix, cX); boxMaxX = max(bMaxX - ix, cX)
+        boxMinY = min(bMinY + iy, cY); boxMaxY = max(bMaxY - iy, cY)
     }
 
     private fun clampX(x: Double): Double = if (boxOn) x.coerceIn(boxMinX, boxMaxX) else x
@@ -804,7 +820,7 @@ internal class ViewerCamera {
         val tilt0 = gTilt
         val dist = gDist
         val base = anchorH - panLift
-        val h = followHeight(px, py, head, tilt0, dist, base)
+        val h = followHeight(px, py, head, tilt0, dist, base, travelPx)
         val budget = travelPx / viewH * dist * RISE_PER_SCREEN
         val tilt = fitClear(px, py, head, tilt0, h + panLift, comfort(dist), budget)
         anchorH = fitH
@@ -829,9 +845,12 @@ internal class ViewerCamera {
     /**
      * Eye height above the anchor at which the pivot of the pan camera lies [followOff] above the
      * ground under it. Starts from [h0] (the height of the previous event) and never moves away from it
-     * faster than a steep slope would explain; returns [h0] where there is no ground to follow.
+     * faster than a steep slope would explain - nor, when the eye is low above the ground it is over,
+     * faster than suits a camera that close to the snow (in a flat view the middle of the screen is far
+     * away: its ups and downs must not toss a camera that skims the ground). Returns [h0] where there
+     * is no ground to follow.
      */
-    private fun followHeight(px: Float, py: Float, headDeg: Double, tiltDeg: Double, dist: Double, h0: Double): Double {
+    private fun followHeight(px: Float, py: Float, headDeg: Double, tiltDeg: Double, dist: Double, h0: Double, travelPx: Double): Double {
         val hr = Math.toRadians(headDeg)
         val tr = Math.toRadians(tiltDeg)
         val fx = sin(hr) * sin(tr) * dist
@@ -851,7 +870,9 @@ internal class ViewerCamera {
         }
         // how far the pivot went since the last event if the height stayed: the pace of any change
         val moved = hypot(eye[0] + fx - cX, eye[1] + fy - cY)
-        val maxStep = moved * FOLLOW_MAX_SLOPE
+        val under = groundZ(eye[0], eye[1])
+        val air = if (under.isNaN()) abs(h0) else max(1.0, eye[2] - under)
+        val maxStep = min(moved * FOLLOW_MAX_SLOPE, air * travelPx / viewH * FOLLOW_PER_SCREEN)
         if (maxStep < 1e-6) return h0
         val lo = h0 - maxStep
         val hi = h0 + maxStep
@@ -874,9 +895,10 @@ internal class ViewerCamera {
             }
             if (abs(eb) <= tol) break
             val slope = (eb - ea) / (hb - ha)
-            // raising the eye must close the gap; where it does not (a view grazing along the slope)
-            // there is no stable answer: stay with the best one found
-            if (slope > -0.05) break
+            // (usually about -1: raising the eye closes the gap. Looking along a slope it can have any
+            // sign - the secant step finds the height either way; only where the gap does not react to
+            // the height at all is there nothing to solve: stay with the best one found)
+            if (abs(slope) < 0.05) break
             val hn = keepSide(hb - eb / slope, h0).coerceIn(lo, hi)
             ha = hb; ea = eb
             hb = hn
@@ -1046,15 +1068,22 @@ internal class ViewerCamera {
         private const val RISE_PER_SCREEN = 0.6
 
         /** Steepest climb / descent (metres up per metre along) with which the camera follows the terrain. */
-        private const val FOLLOW_MAX_SLOPE = 2.0
+        private const val FOLLOW_MAX_SLOPE = 1.2
+
+        /** Largest change of the eye height per screen height of finger travel, as a multiple of its height above the ground below it. */
+        private const val FOLLOW_PER_SCREEN = 4.0
 
         /** A pan never pushes the grabbed point further from the eye than this many viewing distances. */
         private const val PAN_REACH = 1.6
 
-        /** The middle of the screen stays within the data box plus this many viewing distances. */
-        private const val BOUNDS_MARGIN = 0.45
+        /** How far the pan box is drawn in from the sides of the map box: this many viewing distances ... */
+        private const val BOUNDS_INSET = 0.12
+
+        /** ... but never more than this fraction of the size of the map box. */
+        private const val BOUNDS_INSET_MAX = 0.30
 
         private const val TAU_FLY = 0.22
+        private const val TAU_FOLLOW = 0.32
         private const val TAU_SCALE = 0.20
         private const val ZOOM_ANIM_S = 0.30
         private const val FLING_FRICTION = 4.2

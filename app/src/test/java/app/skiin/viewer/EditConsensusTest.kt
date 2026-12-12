@@ -171,18 +171,164 @@ class EditConsensusTest {
     }
 
     @Test
-    fun oneAuthorCountsOnceHoweverOftenHeTaps() {
+    fun aDoubleTapOfOneAuthorCountsOnce() {
         val rows = listOf(
             row("1", "A", EditKind.TREE, 0f, 0f),
-            row("2", "A", EditKind.TREE, 2f, 0f),
-            row("3", "A", EditKind.TREE, 4f, 0f),
-            row("4", "B", EditKind.TREE, 10f, 0f),
+            row("2", "A", EditKind.TREE, 1f, 0f),
+            row("3", "A", EditKind.TREE, 2f, 0f),
+            row("4", "B", EditKind.TREE, 9f, 0f),
         )
         val p = EditConsensus.merge(rows, enu, "A").points.single()
         assertEquals(2, p.authors)
         assertEquals(2, p.support)
-        // A's three taps average to x = 2, B says 10: the two AUTHORS meet in the middle
-        near(6f, p.x)
+        // A's three taps on (nearly) the same spot average to x = 1, B says 9: the two AUTHORS meet in the middle
+        near(5f, p.x)
+    }
+
+    @Test
+    fun oneAuthorsNeighbouringObjectsStaySeparate() {
+        // four trees in a row 10 m apart, two stations 30 m apart: deliberate, not duplicates
+        val rows = listOf(
+            row("t1", "A", EditKind.TREE, 0f, 0f),
+            row("t2", "A", EditKind.TREE, 10f, 0f),
+            row("t3", "A", EditKind.TREE, 20f, 0f),
+            row("t4", "A", EditKind.TREE, 30f, 0f),
+            row("s1", "A", EditKind.STATION, 0f, 500f, meta = EditMeta(sub = "top")),
+            row("s2", "A", EditKind.STATION, 30f, 500f, meta = EditMeta(sub = "bottom")),
+        )
+        val m = EditConsensus.merge(rows, enu, "A")
+        val trees = m.points.filter { it.kind == EditKind.TREE }.sortedBy { it.x }
+        assertEquals(4, trees.size)
+        for (i in 0 until 4) near(10f * i, trees[i].x)
+        val stations = m.points.filter { it.kind == EditKind.STATION }.sortedBy { it.x }
+        assertEquals(2, stations.size)
+        assertEquals("top", stations[0].sub)
+        assertEquals("bottom", stations[1].sub)
+        // another author's tree next to one of them still merges with it (and only with it)
+        val m2 = EditConsensus.merge(rows + row("b", "B", EditKind.TREE, 12f, 0f), enu, "A")
+        val t2 = m2.points.filter { it.kind == EditKind.TREE }
+        assertEquals(4, t2.size)
+        assertEquals(1, t2.count { it.authors == 2 })
+        near(11f, t2.first { it.authors == 2 }.x)
+    }
+
+    @Test
+    fun notesAreNeverMerged() {
+        val rows = listOf(
+            row("n1", "A", EditKind.NOTE, 0f, 0f, meta = EditMeta(text = "ice in the morning")),
+            row("n2", "B", EditKind.NOTE, 5f, 0f, meta = EditMeta(text = "nice view")),
+        )
+        assertEquals(2, EditConsensus.merge(rows, enu, "A").points.size)
+    }
+
+    @Test
+    fun thousandsOfObjectsMergeQuickly() {
+        val rows = ArrayList<MapEditEntity>()
+        // 6000 trees of three authors on a 20 m grid: none of them close enough to merge
+        for (i in 0 until 6000) rows.add(row("t$i", "dev${i % 3}", EditKind.TREE, (i % 100) * 20f, (i / 100) * 20f))
+        // and 300 spots where two authors agree
+        for (i in 0 until 300) {
+            rows.add(row("a$i", "A", EditKind.ROCK, 5000f + i * 30f, 0f))
+            rows.add(row("b$i", "B", EditKind.ROCK, 5004f + i * 30f, 3f))
+        }
+        EditConsensus.merge(rows.subList(0, 200), enu, "A") // warm-up
+        val t0 = System.nanoTime()
+        val m = EditConsensus.merge(rows, enu, "A")
+        val ms = (System.nanoTime() - t0) / 1_000_000
+        assertEquals(6000, m.points.count { it.kind == EditKind.TREE })
+        val rocks = m.points.filter { it.kind == EditKind.ROCK }
+        assertEquals(300, rocks.size)
+        assertTrue(rocks.all { it.authors == 2 })
+        assertTrue("merge of ${rows.size} rows took $ms ms", ms < 1500)
+    }
+
+    @Test
+    fun aNarrowBrushedValleyReachesItsDepthOnTheCentreline() {
+        val line = floatArrayOf(0f, 0f, 200f, 0f)
+        val rows = listOf(
+            row("v", "A", EditKind.AREA, 100f, 0f, r = 6.0, h = -8.0, pts = line, meta = EditMeta(sub = AreaSub.VALLEY)),
+        )
+        val src = EditConsensus.merge(rows, enu, "A").heights.sources.single()
+        // full cover on the centreline, sloping away to nothing; never narrower than the mesh can show
+        near(1f, src.cover(100f, 0f), 0.001f)
+        assertTrue(src.cover(100f, 5f) > 0.5f)
+        near(0f, src.cover(100f, 16f), 0.001f)
+        near(0f, src.cover(100f, -40f), 0.001f)
+        // (what the smoothing of the surface takes away from a narrow trench is added beforehand)
+        assertTrue(src.gain > 1.5f)
+        val wide = listOf(
+            row("w", "A", EditKind.AREA, 100f, 0f, r = 80.0, h = -8.0, pts = line, meta = EditMeta(sub = AreaSub.VALLEY)),
+        )
+        val m = EditConsensus.merge(wide, enu, "A")
+        near(-8f, m.heights.delta(100f, 0f), 0.01f)
+        near(-4f, m.heights.delta(100f, 40f), 0.05f)
+        val b = FloatArray(4)
+        src.bounds(b)
+        assertTrue(b[2] <= -15f && b[3] >= 15f)
+    }
+
+    @Test
+    fun oneDegenerateRecordDoesNotBlankTheLayer() {
+        // a stroke whose points all coincide (two taps on one spot, stored with 6 decimals), "closed"
+        // so that its outline is drawn on every build, and selected on top of that
+        val spot = floatArrayOf(50f, 50f, 50f, 50f)
+        val rows = listOf(
+            row("bad", "B", EditKind.AREA, 50f, 50f, r = 20.0, pts = spot, meta = EditMeta(sub = AreaSub.CLOSED)),
+            row("badPiste", "B", EditKind.PISTE, 50f, 80f, r = 12.0, pts = floatArrayOf(50f, 80f, 50f, 80f), meta = EditMeta(sub = "red")),
+            row("tree", "A", EditKind.TREE, 0f, 0f),
+            row("forest", "A", EditKind.AREA, 300f, 300f, pts = square(200f, 200f, 400f, 400f), meta = EditMeta(sub = AreaSub.FOREST)),
+        )
+        val m = EditConsensus.merge(rows, enu, "A")
+        assertEquals(3, m.areas.size + m.pistes.size)
+        val hf = HeightField()
+        for (sel in listOf<String?>(null, "bad", "badPiste")) {
+            val scene = EditModel.build(m, rows, enu, hf, 100f, sel, true, 1.5f)
+            assertTrue("trees are drawn (selected: $sel)", scene.forestFloats > scene.treeVerts * 7 * 50)
+            assertTrue("outlines are drawn (selected: $sel)", scene.ribbonFloats > 0)
+        }
+    }
+
+    @Test
+    fun aBigForestIsPlantedAllOver() {
+        val rows = listOf(
+            row("forest", "A", EditKind.AREA, 350f, 350f, pts = square(0f, 0f, 700f, 700f), meta = EditMeta(sub = AreaSub.FOREST)),
+        )
+        val m = EditConsensus.merge(rows, enu, "A")
+        val scene = EditModel.build(m, rows, enu, HeightField(), 100f, null, false, 1.5f)
+        val stride = scene.treeVerts * 7
+        val n = scene.forestFloats / stride
+        assertTrue("trees: $n", n in 1000..1900)
+        var north = 0
+        var south = 0
+        for (i in 0 until n) {
+            val y = scene.forest[i * stride + 1]
+            if (y > 520f) north++
+            if (y < 180f) south++
+        }
+        // the northern quarter has as many trees as the southern one (it used to have none)
+        assertTrue("north $north, south $south", north > south * 0.8f && south > north * 0.8f && north > 150)
+    }
+
+    @Test
+    fun aFarAwaySuggestionDoesNotCostResolution() {
+        // data 8 x 6 km on the 10 m grid; alone it gets a 10 m mesh and a 5 m piste texture
+        val data = intArrayOf(0, 799, 0, 599)
+        val alone = TerrainBuilder.rasterQuality(data, 10f, 300f, 10f)
+        near(10f, alone[0], 0.001f)
+        // a parking pin 5 km to the south-west would make the raster 13 x 11 km: coarser for everybody
+        val far = floatArrayOf(-5000f, -5000f)
+        val naive = TerrainBuilder.rasterQuality(intArrayOf(-500, 799, -500, 599), 10f, 300f, 10f)
+        assertTrue(naive[0] > alone[0] || naive[1] > alone[1])
+        val box = TerrainBuilder.seedBox(data, far, 10f, 300f, 10_000f, 10f)
+        val got = TerrainBuilder.rasterQuality(box, 10f, 300f, 10f)
+        near(alone[0], got[0], 0.001f)
+        near(alone[1], got[1], 0.001f)
+        // a suggestion just outside the data still extends the surface
+        val nearBox = TerrainBuilder.seedBox(data, floatArrayOf(-150f, 3000f), 10f, 300f, 10_000f, 10f)
+        assertEquals(-15, nearBox[0])
+        val q = TerrainBuilder.rasterQuality(nearBox, 10f, 300f, 10f)
+        near(alone[0], q[0], 0.001f)
+        near(alone[1], q[1], 0.001f)
     }
 
     @Test
