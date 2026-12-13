@@ -46,7 +46,8 @@ object LocationLogic {
     fun fullRateEverywhere(context: Context): Boolean = try {
         Prefs(context).getBoolean(K_FULL_RATE, false)
     } catch (_: Throwable) {
-        false
+        // (the switch cannot be read: any doubt means the full rate)
+        true
     }
 
     fun setFullRateEverywhere(context: Context, on: Boolean) {

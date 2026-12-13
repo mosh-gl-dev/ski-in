@@ -105,13 +105,15 @@ internal class ViewerRenderer(
     @Volatile var pointCount = 0
         private set
 
-    /** Ground metres per screen pixel at the point the camera looks at (for the scale bar). */
     /** The markers of people outside the picture (off in the map editor: they would sit on its hints and handles). */
     @Volatile var peopleEdges = true
+
+    /** Ground metres per screen pixel at the point the camera looks at (for the scale bar). */
     @Volatile var metresPerPx = 1f
+        private set
+
     /** Pixels of one metre at distance 1 from the eye (GL thread). */
     private var pxPerMetre = 0f
-        private set
 
     /**
      * Where the characters are on screen, for taps: per avatar left, top, right, bottom in view pixels
