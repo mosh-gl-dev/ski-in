@@ -244,8 +244,8 @@ internal class ResortScene(val resort: Resort, val detail: ResortDetail, frame: 
                             )
                         }
                         // the stations: a short fat stroke at either end of the line
-                        if (i == 0) dot(rb, ax, ay, za + raise, bx - ax, by - ay, d, c)
-                        if (i == segs - 1) dot(rb, bx, by, zb + raise, bx - ax, by - ay, d, c)
+                        if (i == 0) dot(rb, ax, ay, za + raise, bx - ax, by - ay, d, COL_STATION)
+                        if (i == segs - 1) dot(rb, bx, by, zb + raise, bx - ax, by - ay, d, COL_STATION)
                     }
                     if (!midDone && along + d >= l.lengthM / 2f && l.label.isNotEmpty() && !za.isNaN() && !zb.isNaN()) {
                         midDone = true
@@ -323,10 +323,12 @@ internal class ResortScene(val resort: Resort, val detail: ResortDetail, frame: 
             mix(MapPalette.BLUE, 0.18f),             // novice / easy
             mix(MapPalette.RED, 0.14f),              // intermediate
             floatArrayOf(0.10f, 0.11f, 0.15f),       // advanced / expert
-            floatArrayOf(0.80f, 0.50f, 0.12f),       // freeride (dashed)
+            floatArrayOf(0.62f, 0.36f, 0.62f),       // freeride (dashed; not amber: that is a lift)
             floatArrayOf(0.45f, 0.50f, 0.58f),       // not graded
         )
-        val COL_LIFT = floatArrayOf(0.24f, 0.26f, 0.33f)
+        /** Lifts: the amber of the colour key (a little deeper, it lies on white), with dark station marks. */
+        val COL_LIFT = floatArrayOf(MapPalette.LIFT[0] * 0.95f, MapPalette.LIFT[1] * 0.90f, MapPalette.LIFT[2] * 0.55f)
+        val COL_STATION = floatArrayOf(0.24f, 0.26f, 0.33f)
         val COL_OUTLINE = floatArrayOf(0.48f, 0.66f, 0.84f)
 
         private fun mix(c: FloatArray, white: Float): FloatArray =
@@ -480,7 +482,7 @@ internal class ResortLabelGl {
      */
     fun draw(
         vp: FloatArray, zRef: Float, exag: Float, viewW: Int, viewH: Int, pxPerM: Float, density: Float, viewDist: Float,
-        safeTop: Float, safeBottom: Float,
+        safeTop: Float, safeBottom: Float, liftScale: Float = LIFT_SCALE,
     ) {
         upload()
         val list = specs
@@ -499,7 +501,7 @@ internal class ResortLabelGl {
             if (cw > viewDist * 2.6f + 300f) continue
             // zoom: lifts are named from the medium zoom on, run numbers a little closer, run names closer still
             val scale = pxPerM / cw
-            val need = if (s.kind == ResortScene.KIND_LIFT) LIFT_SCALE else if (s.text.length <= 5) REF_SCALE else NAME_SCALE
+            val need = if (s.kind == ResortScene.KIND_LIFT) liftScale else if (s.text.length <= 5) REF_SCALE else NAME_SCALE
             if (scale < need) continue
             val cx = vp[0] * s.x + vp[4] * s.y + vp[8] * z + vp[12]
             val cy = vp[1] * s.x + vp[5] * s.y + vp[9] * z + vp[13]

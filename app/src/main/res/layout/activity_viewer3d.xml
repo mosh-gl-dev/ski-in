@@ -347,6 +347,24 @@
             android:layout_gravity="bottom"
             android:orientation="vertical">
 
+            <!-- attribution of the official layer (shown while the layer is): one line of its own above the scale bar -->
+            <TextView
+                android:id="@+id/viewer_txt_credit"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="left"
+                android:layout_marginLeft="10dp"
+                android:layout_marginBottom="5dp"
+                android:maxLines="1"
+                android:shadowColor="#CC000000"
+                android:shadowRadius="3"
+                android:text="@string/viewer_resort_credit"
+                android:textColor="#B3FFFFFF"
+                android:textDirection="ltr"
+                android:textSize="10sp"
+                android:visibility="gone"
+                tools:ignore="RtlHardcoded" />
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -392,21 +410,10 @@
                         android:textSize="16sp" />
                 </LinearLayout>
 
-                <!-- attribution of the official layer (shown while the layer is) -->
-                <TextView
-                    android:id="@+id/viewer_txt_credit"
+                <Space
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:layout_weight="1"
-                    android:shadowColor="#CC000000"
-                    android:shadowRadius="3"
-                    android:text="@string/viewer_resort_credit"
-                    android:textAlignment="viewStart"
-                    android:textColor="#B3FFFFFF"
-                    android:textDirection="ltr"
-                    android:textSize="10.5sp"
-                    android:visibility="invisible" />
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
 
                 <app.skiin.viewer.ViewerScaleBar
                     android:id="@+id/viewer_scale"

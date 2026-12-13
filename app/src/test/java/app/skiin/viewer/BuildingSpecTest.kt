@@ -262,4 +262,56 @@ class BuildingSpecTest {
         // the tree next to it is still its own target
         assertEquals("t", EditConsensus.findNear(rows, enu, 129f, 100f, 4f)?.editId)
     }
+
+    @Test
+    fun onASteepSlopeTheBuildingIsDugIn() {
+        // 45 % of slope across a hut of 14 x 10 m: the corners differ by several metres
+        val slope = { x: Float, _: Float -> 2000f + 0.45f * x }
+        val s = BuildingSpec.preset(BuildingType.HUT).copy(rotationDeg = 0f)
+        val c = s.footprint(0f, 0f, 0.3f)
+        var zLo = Float.MAX_VALUE
+        var zHi = -Float.MAX_VALUE
+        for (k in 0 until 4) {
+            val g = slope(c[k * 2], c[k * 2 + 1])
+            if (g < zLo) zLo = g
+            if (g > zHi) zHi = g
+        }
+        assertTrue(zHi - zLo > 5f)
+        val b = MeshBuilder(1024)
+        BuildingMesh.bake(b, s, 0f, 0f, slope, 1f)
+        var lo = Float.MAX_VALUE
+        var hi = -Float.MAX_VALUE
+        var i = 0
+        while (i < b.size) {
+            val z = b.data[i + 2]
+            if (z < lo) lo = z
+            if (z > hi) hi = z
+            i += 7
+        }
+        // the floor lies between the corners (not on the highest one: that made a plinth as tall as the
+        // hut), at most one floor under the snow on the uphill side
+        val floor = maxOf(zLo + (zHi - zLo) * BuildingMesh.SEAT, zHi - BuildingMesh.MAX_DIG_M)
+        assertTrue(floor < zHi - 1f)
+        assertTrue("the foundation ends ${lo - zLo} m above the lowest corner", lo <= zLo)
+        assertTrue("top ${hi - floor} m above the floor", hi > floor + s.wallM && hi < floor + s.wallM + s.reachM + 3f)
+    }
+
+    @Test
+    fun upCloseATouchOnTheBodyOfATreeFindsIt() {
+        val rows = listOf(
+            MapEditEntity(editId = "tree", deviceId = "me", timeMs = 1, kind = EditKind.TREE, lat = enu.lat(100.0), lon = enu.lon(100.0)),
+            MapEditEntity(editId = "big", deviceId = "me", timeMs = 2, kind = EditKind.TREE, lat = enu.lat(100.0), lon = enu.lon(200.0), radiusM = 30.0),
+            MapEditEntity(editId = "rock", deviceId = "me", timeMs = 3, kind = EditKind.ROCK, lat = enu.lat(300.0), lon = enu.lon(100.0)),
+        )
+        // a fingertip of one metre (the camera stands between the trees): the crown still counts ...
+        assertEquals("tree", EditConsensus.findNear(rows, enu, 103f, 100f, 1f)?.editId)
+        // ... but the snow beside the tree is free for the next one
+        assertNull(EditConsensus.findNear(rows, enu, 105f, 100f, 1f))
+        // a tree made bigger has a bigger body
+        assertEquals("big", EditConsensus.findNear(rows, enu, 207f, 100f, 1f)?.editId)
+        assertEquals("rock", EditConsensus.findNear(rows, enu, 102f, 300f, 1f)?.editId)
+        assertNull(EditConsensus.findNear(rows, enu, 104f, 300f, 1f))
+        // from far away the fingertip is what counts, as before
+        assertEquals("tree", EditConsensus.findNear(rows, enu, 118f, 100f, 20f)?.editId)
+    }
 }

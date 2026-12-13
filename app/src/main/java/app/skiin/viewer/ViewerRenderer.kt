@@ -106,7 +106,11 @@ internal class ViewerRenderer(
         private set
 
     /** Ground metres per screen pixel at the point the camera looks at (for the scale bar). */
+    /** The markers of people outside the picture (off in the map editor: they would sit on its hints and handles). */
+    @Volatile var peopleEdges = true
     @Volatile var metresPerPx = 1f
+    /** Pixels of one metre at distance 1 from the eye (GL thread). */
+    private var pxPerMetre = 0f
         private set
 
     /**
@@ -199,6 +203,10 @@ internal class ViewerRenderer(
     private val trailRibbons = LiftGl()
     private val resortRibbons = LiftGl()
     private val resortLabels = ResortLabelGl()
+
+    /** The names of the buildings that users put on the map (see EditModel.Scene.labels). */
+    private val editLabels = ResortLabelGl()
+    private var editLabelKey = ""
     private val pins = PinGl()
     private val people = PeopleGl()
     private val ambient = AmbientGl()
@@ -279,6 +287,12 @@ internal class ViewerRenderer(
         pins.set(scene.pins, scene.pinCount)
         objects = scene.objects
         ambientHub?.setEdits(scene.amb)
+        // (the little atlas of names is painted again only when a name or its place changed)
+        val key = scene.labels.joinToString("|") { it.text + "@" + Math.round(it.x) + "," + Math.round(it.y) + "," + Math.round(it.z) }
+        if (key != editLabelKey) {
+            editLabelKey = key
+            editLabels.prepare(scene.labels, density)
+        }
         patchCells = scene.patchCells
         solidCells = scene.solidCells
         ribbonCells = scene.ribbonCells
@@ -399,6 +413,7 @@ internal class ViewerRenderer(
             resortRibbons.onSurfaceCreated(deriv)
             ambientLines.onSurfaceCreated(deriv)
             resortLabels.onSurfaceCreated()
+            editLabels.onSurfaceCreated()
             pins.onSurfaceCreated()
             people.onSurfaceCreated()
             ambient.onSurfaceCreated()
@@ -493,6 +508,7 @@ internal class ViewerRenderer(
         Matrix.setLookAtM(viewRel, 0, 0f, 0f, 0f, tx - ex, ty - ey, tz - ez, fx * ct, fy * ct, st)
         Matrix.multiplyMM(vpRel, 0, proj, 0, viewRel, 0)
         val pxPerM = viewH / (2f * tan(Math.toRadians(ViewerCamera.FOV_DEG / 2.0)).toFloat())
+        pxPerMetre = pxPerM
         val mpp = dist / pxPerM
         // (a jump of the camera is a single frame, not an animation: the scale bar must still follow)
         val scaleChanged = Math.abs(mpp - metresPerPx) > 1e-4f * mpp
@@ -752,7 +768,7 @@ internal class ViewerRenderer(
         }
 
         // ---- places: icon pins of constant size on screen
-        if (edits) pins.draw(vpRel, ex, ey, ez, zRef, exag, viewW, viewH, PIN_DP * density)
+        if (edits) pins.draw(vpRel, ex, ey, ez, zRef, exag, viewW, viewH, PIN_DP * density, pxPerMetre, EditModel.FAR_MARK_DP * density)
 
         if (glow && pointProg != 0) {
             // ---- additive halos, depth-tested against the cores but not written
@@ -772,6 +788,8 @@ internal class ViewerRenderer(
         }
         // ---- run numbers and lift names of the official layer, then the name chips of the characters on top
         if (showResort) resortLabels.draw(vp, zRef, exag, viewW, viewH, pxPerM, density, dist, labelSafeTop, labelSafeBottom)
+        // (the name of a house only once the house itself is more than a dot: about a pixel per metre)
+        if (showEdits) editLabels.draw(vp, zRef, exag, viewW, viewH, pxPerM, density, dist, labelSafeTop, labelSafeBottom, BUILDING_NAME_SCALE)
         drawPeople(ex, ey, ez, zRef, exag)
         GLES20.glUseProgram(0)
 
@@ -1022,7 +1040,7 @@ internal class ViewerRenderer(
                 a.y > sf.y0 - OFF_MAP_M && a.y < sf.y0 + sf.ny * sf.cell + OFF_MAP_M)
             people.add(if (onMap) a.deviceId else "", headPx[o], headPx[o + 1], headPx[o + 4], headPx[o + 2], headPx[o + 3], headPx[o + 5], headPx[o + 6] > 0.5f)
         }
-        people.flush(viewW, viewH, density, labelSafeTop, labelSafeBottom, showLabels, frameDt, peopleRects, peopleKinds)
+        people.flush(viewW, viewH, density, labelSafeTop, labelSafeBottom, showLabels, frameDt, peopleRects, peopleKinds, peopleEdges)
         val tap = TAP_DP * density
         for (i in 0 until n) {
             val o = i * HEAD
@@ -1121,6 +1139,9 @@ internal class ViewerRenderer(
         const val STALE_MS = 10L * 60_000L
         /** Half thickness (metres per unit of width factor) of pylons and station frames, see [LiftGl]. */
         const val STRUCT_HALF_M = 0.22f
+
+        /** Pixels per metre of ground from which the names of buildings are shown. */
+        const val BUILDING_NAME_SCALE = 1.0f
         /** A prop further away than this many metres per (pixel per metre at 1 m) is under two pixels: skipped. */
         const val PROP_FAR_PER_PX = 5f
         /** Metres of ground per pixel below which the crowd gets every frame, and below which every other one. */

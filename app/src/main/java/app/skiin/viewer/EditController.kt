@@ -115,9 +115,11 @@ internal class EditController(
         fun surface(): SurfaceView? = null
         /**
          * Flies the camera in until something [sizeM] metres big at (x, y) is comfortable to see.
-         * Does nothing when it already is.
+         * Does nothing when it already is - unless the spot lies under the panels of the editor (or
+         * within [clearBottomDp] above them: the room the options of the object will take), then the
+         * camera moves over it at the same distance.
          */
-        fun reveal(x: Float, y: Float, sizeM: Float) {}
+        fun reveal(x: Float, y: Float, sizeM: Float, clearBottomDp: Float = 0f) {}
         /** False while a long press on the normal map must not open the editor (a run is on show ...). */
         fun canQuickAdd(): Boolean = true
     }
@@ -183,6 +185,7 @@ internal class EditController(
     private val btnSnack2: TextView = act.findViewById(R.id.viewer_btn_snack2)
     private val buildRow: LinearLayout = act.findViewById(R.id.viewer_edit_build)
     private val btnHelp: View = act.findViewById(R.id.viewer_btn_help)
+    private val scaleBar: View = act.findViewById(R.id.viewer_scale)
     private var coach: View? = null
 
     private val colText = ContextCompat.getColor(act, R.color.skiin_text)
@@ -292,6 +295,8 @@ internal class EditController(
     private var grabMenu = false
     private var grabRot0 = 0f
     private var grabAng0 = 0f
+    private var grabSize0 = 0f
+    private var grabDist0 = 1f
 
     // a long press
     private var holdMenu = false
@@ -569,7 +574,7 @@ internal class EditController(
         sheet.removeAllViews()
         if (g < 0) {
             sheetHeader(act.getString(if (pendingSpot != null) R.string.viewer_edit_hint_spot else R.string.viewer_edit_sheet_title), false)
-            val h = sheetTileDp(4, 352f)
+            val h = sheetTileDp(4, 374f)
             val art = (h * 0.58f).coerceIn(30f, 46f)
             val main = MAIN_TILES.mapNotNull { toolById(it) }
             grid(sheet, 3, main.map { t ->
@@ -602,6 +607,8 @@ internal class EditController(
         } else {
             pendingSpot = null
         }
+        // (the open picker reaches up to the top row: the scale bar would sit on the "?" button)
+        scaleBar.visibility = if (show) View.INVISIBLE else View.VISIBLE
         sheetOpen = show
         Ux.showSheet(sheet, show)
         updateOptions()
@@ -640,6 +647,15 @@ internal class EditController(
         autoEntered = false
         erasing = false
         if (areaMode == AREA_ERASE) areaMode = AREA_BRUSH
+        if (t.mode == Mode.AREA) {
+            // a brush about as wide as a fingertip at this zoom: 40 m across is a dab when the whole
+            // mountain is in view and a whole forest when one stands between the trees
+            val finger = host.metresPerPx() * 26f * density
+            if (finger > 0f && !finger.isNaN()) {
+                brushRadius = EditSnap.nice(finger.coerceIn(4f, 60f))
+                streamRadius = EditSnap.nice((finger * 0.3f).coerceIn(2f, 10f))
+            }
+        }
         pushRecent(t)
         select(null)
         updateToolButton()
@@ -845,6 +861,9 @@ internal class EditController(
                 act.getString(R.string.viewer_edit_menu_hint)
             }
             sheetOpen -> act.getString(R.string.viewer_edit_hint_sheet)
+            // (tree, tree, tree: the next tap adds another one, whatever is selected right now)
+            sel != null && tool !== handTool && tool.mode == Mode.POINT && repeat && sel.kind == tool.kind ->
+                act.getString(R.string.viewer_edit_hint_place_more, name)
             sel != null && sel.deviceId == host.ownId -> {
                 icon = "move"
                 act.getString(
@@ -995,6 +1014,7 @@ internal class EditController(
         } else {
             select(null)
             sheetOpen = false
+            scaleBar.visibility = View.VISIBLE
             sheet.visibility = View.GONE
             buildRow.visibility = View.GONE
             overlay.tapHint = false
@@ -1083,7 +1103,7 @@ internal class EditController(
     // ------------------------------------------------------------------ touch: taps
 
     /** A fingertip on the ground, metres: grows with the distance of the camera (about 21 dp on screen). */
-    private fun tolerance(): Float = max(12.0, camera.goalDistance() * 0.035).toFloat()
+    private fun tolerance(): Float = max(2.0, camera.goalDistance() * 0.035).toFloat()
 
     private fun groundZ(x: Float, y: Float): Float {
         var g = height.ground(x, y, 0)
@@ -1137,16 +1157,31 @@ internal class EditController(
             // a tap ON something selects it, whatever tool is armed (with a placing tool only a tap right
             // on a single object does, so that things can still be put next to each other)
             val tight = tool.mode == Mode.POINT || tool.mode == Mode.LINE || (tool.mode == Mode.AREA && areaMode == AREA_POLYGON)
-            val near = findNear(frame, x, y, if (tight) tol * 0.55f else tol) { visible(it) }
+            var near = findNear(frame, x, y, if (tight) tol * 0.55f else tol) { visible(it) }
+            if (tight && near != null && near.kind == EditKind.BUILDING) {
+                // with something to place in the hand a building is only "touched" on its footprint (plus
+                // a finger's edge): from far away its neighbourhood must stay free for the next object
+                val b = BuildingSpec.fromRow(near)
+                if (!b.covers(frame.east(near.lon).toFloat(), frame.north(near.lat).toFloat(), x, y, min(tol * 0.25f, 4f))) near = null
+            }
             val take = when (tool.mode) {
                 Mode.HAND -> near
-                Mode.POINT, Mode.LINE -> near?.takeIf { EditKind.isPoint(it.kind) }
+                Mode.POINT -> near?.takeIf { EditKind.isPoint(it.kind) }
+                // (a lift starts and ends AT stations: a tap on a station building is the end of the line, not a selection)
+                Mode.LINE -> near?.takeIf {
+                    EditKind.isPoint(it.kind) && it.kind != EditKind.STATION &&
+                        !(it.kind == EditKind.BUILDING && EditMeta.parse(it.note).sub == BuildingType.STATION)
+                }
                 Mode.BUMP -> near?.takeIf { EditKind.isBump(it.kind) }
                 Mode.AREA -> if (areaMode == AREA_POLYGON) near?.takeIf { EditKind.isPoint(it.kind) } else if (areaMode == AREA_ERASE) null else near
                 Mode.PISTE -> near
             }
             if (take != null) {
-                if (take.editId != sel?.editId) Ux.tick(panel)
+                if (take.editId != sel?.editId) {
+                    Ux.tick(panel)
+                    // (a tree is a few pixels when the whole mountain is in view: go and look at what was touched)
+                    revealRow(take)
+                }
                 select(take)
                 return
             }
@@ -1359,11 +1394,15 @@ internal class EditController(
         hintUsed = true
         overlay.tapHint = false
         if (tool.mode == Mode.HAND) {
-            val near = findNear(frame, x, y, tolerance()) { visible(it) }
+            // a long press on something is just a (firm) way to select it. Coming from the normal map
+            // ("add something here") only a press right on a thing that can be seen does that: with the
+            // whole mountain in view nearly every spot is "near" some tree too small to see
+            val fresh = autoEntered
+            val near = findNear(frame, x, y, tolerance() * (if (fresh) 0.45f else 1f)) { visible(it) }?.takeIf { !fresh || seen(it) }
             if (near != null) {
-                // a long press on something is just a (firm) way to select it
                 Ux.confirm(panel)
                 autoEntered = false
+                revealRow(near)
                 select(near)
                 return false
             }
@@ -1542,6 +1581,13 @@ internal class EditController(
                 grabAng0 = Math.toDegrees(kotlin.math.atan2((h.x - frame.east(s.lon)), (h.y - frame.north(s.lat)))).toFloat()
             }
         }
+        if (s.kind == EditKind.TREE || s.kind == EditKind.ROCK) {
+            val frame = host.frame()
+            if (frame != null) {
+                grabSize0 = propSize(s)
+                grabDist0 = max(0.5f, hypot(h.x - frame.east(s.lon).toFloat(), h.y - frame.north(s.lat).toFloat()))
+            }
+        }
         buildRow.visibility = View.GONE
         grabChanged = false
         grabSnap = false
@@ -1611,6 +1657,8 @@ internal class EditController(
             }
             if (s != null && s.kind == EditKind.BUILDING) BuildingSpec.fromRow(s).let { buildSpecs[it.type] = it }
         }
+        // (dropped under the panels, or grown over the edge of the screen: the camera makes room)
+        if (keep && grabChanged) selected?.let { if (it.kind == EditKind.BUILDING || h.type == EditOverlayView.H_MOVE) revealRow(it) }
         refreshSelection()
     }
 
@@ -1706,6 +1754,14 @@ internal class EditController(
                         val n = (if (h.index == 0) s.copy(widthM = side) else s.copy(lengthM = side)).sanitized()
                         next = n.applyTo(cur)
                         label = act.getString(R.string.viewer_edit_size_m, sizeText(n.widthM), sizeText(n.lengthM))
+                    } else if (cur.kind == EditKind.TREE || cur.kind == EditKind.ROCK) {
+                        // the knob is pulled away from the object: it grows by as much as the finger went
+                        val d = hypot(x - frame.east(cur.lon).toFloat(), y - frame.north(cur.lat).toFloat())
+                        val rock = cur.kind == EditKind.ROCK
+                        val raw = (grabSize0 * d / grabDist0).coerceIn(if (rock) 1f else 3f, if (rock) 30f else 45f)
+                        val size = (raw * 2f).roundToInt() / 2f
+                        next = cur.copy(radiusM = size.toDouble())
+                        label = act.getString(R.string.viewer_edit_prop_size, sizeText(size))
                     } else if (EditKind.isBump(cur.kind)) {
                         val cx = frame.east(cur.lon).toFloat()
                         val cy = frame.north(cur.lat).toFloat()
@@ -1772,6 +1828,12 @@ internal class EditController(
         overlay.activeHandle = active
         overlay.handleLabel = label
         overlay.handles = list
+    }
+
+    /** The size of a single tree (its height) or rock (its width) in metres. */
+    private fun propSize(e: MapEditEntity): Float {
+        val s = EditConsensus.propSizeOf(e)
+        return if (s > 0f) s else if (e.kind == EditKind.ROCK) EditModel.ROCK_M else EditModel.TREE_M
     }
 
     private fun sizeText(v: Float): String = if (v == kotlin.math.floor(v)) v.toInt().toString() else String.format(Locale.US, "%.1f", v)
@@ -1907,7 +1969,18 @@ internal class EditController(
                     at(EditOverlayView.H_ROTATE, 0, x - sx * (hw + out2) + fx * (hl + out2), y - sy * (hw + out2) + fy * (hl + out2))
                 }
                 // a single object: the grip hangs just under its foot, so the object itself stays in view
-                else -> out.add(Handle(EditOverlayView.H_MOVE, 0, x, y, groundZ(x, y), -22f * density))
+                else -> {
+                    out.add(Handle(EditOverlayView.H_MOVE, 0, x, y, groundZ(x, y), -22f * density))
+                    // (not while the tree / rock tool is still in the hand: the knob would swallow the tap
+                    // that puts the next one right beside this one)
+                    val placing = tool !== handTool && tool.mode == Mode.POINT && repeat
+                    if ((e.kind == EditKind.TREE || e.kind == EditKind.ROCK) && !placing) {
+                        // a tree and a rock can be made bigger or smaller: a knob beside it, never on top of the grip
+                        // (close to the thing it belongs to: just outside its ring, and far enough from the grip under it)
+                        val d = max(propSize(e) * 0.5f, host.metresPerPx() * 36f * density)
+                        out.add(Handle(EditOverlayView.H_RADIUS, 0, x + rx * d, y + ry * d, groundZ(x + rx * d, y + ry * d)))
+                    }
+                }
             }
         } catch (t: Throwable) {
             EditConsensus.badRecord(e.editId, t)
@@ -2266,16 +2339,11 @@ internal class EditController(
             val y = frame.north(e.lat).toFloat()
             if (EditKind.isPoint(e.kind) || EditKind.isBump(e.kind)) {
                 overlay.pop(x, y, groundZ(x, y))
-                if (grab && !harness) {
-                    val size = when (e.kind) {
-                        EditKind.BUILDING -> BuildingSpec.fromRow(e).let { max(max(it.widthM, it.lengthM), it.heightM) }
-                        EditKind.TREE -> EditModel.TREE_M
-                        EditKind.ROCK -> EditModel.ROCK_M * 1.8f
-                        EditKind.PYLON, EditKind.STATION -> EditModel.PYLON_M
-                        else -> 0f
-                    }
-                    if (size > 0f) host.reveal(x, y, size)
-                }
+                // A tree or a rock with its tool still in the hand: the next one follows somewhere else on
+                // the slope, so the view stays exactly as it is (tree, tree, tree along a run). From afar
+                // the new tree shows as its green dot. A house, a place: placed once, the camera goes to it.
+                val more = again == null && (e.kind == EditKind.TREE || e.kind == EditKind.ROCK) && tool.kind == e.kind
+                if (grab && !more) revealRow(e)
             }
         }
         Ux.tick(panel)
@@ -2288,6 +2356,33 @@ internal class EditController(
         } else {
             snackUndo(said)
         }
+    }
+
+    /** How big the thing of a row stands in the world, metres (0 = a marker of constant size on screen). */
+    private fun worldSize(e: MapEditEntity): Float = when (e.kind) {
+        EditKind.BUILDING -> BuildingSpec.fromRow(e).let { max(max(it.widthM, it.lengthM), it.heightM) }
+        EditKind.TREE -> propSize(e)
+        EditKind.ROCK -> propSize(e) * 1.8f
+        EditKind.PYLON, EditKind.STATION -> EditModel.PYLON_M
+        else -> 0f
+    }
+
+    /** True when the thing of a row is big enough on screen to be recognised (markers always are). */
+    private fun seen(e: MapEditEntity): Boolean {
+        val size = worldSize(e)
+        return size <= 0f || size / max(0.001f, host.metresPerPx()) >= 14f * density
+    }
+
+    /**
+     * Brings an object of true size into view: the camera flies in until it can be seen and grabbed, and
+     * moves over it when it stands under the panels of the editor.
+     */
+    private fun revealRow(e: MapEditEntity) {
+        if (harness) return
+        val frame = host.frame() ?: return
+        val size = worldSize(e)
+        if (size <= 0f) return
+        host.reveal(frame.east(e.lon).toFloat(), frame.north(e.lat).toFloat(), size, if (e.kind == EditKind.BUILDING) 150f else 64f)
     }
 
     /**
@@ -2550,6 +2645,7 @@ internal class EditController(
         if (e != null && EditKind.isBump(e.kind)) previewId = e.editId
         if (e != null && sheetOpen) {
             sheetOpen = false
+            scaleBar.visibility = View.VISIBLE
             sheet.visibility = View.GONE
             updateOptions()
         }
@@ -2754,7 +2850,9 @@ internal class EditController(
             return
         }
         buildSpecs[n.type] = n
-        apply(Op(cur, n.applyTo(cur)), true)
+        val next = n.applyTo(cur)
+        apply(Op(cur, next), true)
+        revealRow(next)
         snackUndo(said)
     }
 
@@ -3046,6 +3144,18 @@ internal class EditController(
                 }
             }
             .show()
+            .also { d ->
+                // (Hebrew order of the buttons also on a phone set to English)
+                d.window?.decorView?.layoutDirection = View.LAYOUT_DIRECTION_RTL
+                // ready to type: the cursor in the first field and the keyboard up
+                try {
+                    val first = if (named) name else note
+                    first.requestFocus()
+                    first.setSelection(first.text.length)
+                    d.window?.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE)
+                } catch (_: Throwable) {
+                }
+            }
     }
 
     /** All recommendations, mine or the others', newest first; a tap flies there and selects it. */
@@ -3189,6 +3299,14 @@ internal class EditController(
         } else if (EditKind.isBump(e.kind)) {
             span = max(span, EditConsensus.radiusOf(e) * 3f)
         }
+        // a thing of true size is framed like after a tap on it (about 120 dp tall, clear of the panels);
+        // a fixed span would leave a house a speck under its own handles. Areas and lines: all of them in view.
+        if (shape == null && !harness && worldSize(e) > 0f) {
+            if (sheetOpen) showSheet(false)
+            select(rows.firstOrNull { it.editId == e.editId })
+            revealRow(e)
+            return
+        }
         host.flyTo(x, y, span)
         if (sheetOpen) showSheet(false)
         select(rows.firstOrNull { it.editId == e.editId })
@@ -3242,7 +3360,8 @@ internal class EditController(
         picture.contentDescription = act.getString(titles[step])
         box.addView(picture, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).also { it.topMargin = dp(8f) })
         val title = TextView(act)
-        title.text = act.getString(R.string.viewer_coach_step, step + 1, titles.size) + "   " + act.getString(titles[step])
+        // (no "1 / 3" in front of it: next to Hebrew it is laid out as "3 / 1"; the dots say where we are)
+        title.text = act.getString(titles[step])
         title.textSize = 18f
         title.setTextColor(colText)
         title.typeface = android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL)

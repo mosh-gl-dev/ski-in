@@ -232,6 +232,34 @@ class ZoneLogicTest {
     }
 
     @Test
+    fun onlyVagueFixesFailOpenAfterFiveMinutes() {
+        val p = policy()
+        dwell(p, 32.08, 34.78, 0L, 130)
+        assertEquals(Zone.FAR, p.zone)
+        // from now on nothing but cell-tower fixes (bottom of the bag, a train): not a known position
+        var t = 130_000L
+        var back: SamplingPolicy.Change? = null
+        while (t < 130_000L + 7 * 60_000L && back == null) {
+            p.onFix(32.08, 34.78, 50.0, 1200f, t)
+            back = p.onTick(t)
+            t += 10_000L
+        }
+        assertNotNull("vague fixes kept the sparse rate", back)
+        assertEquals(Zone.INSIDE, p.zone)
+        assertEquals(0L, p.floorIntervalMs)
+        assertTrue(t - 130_000L <= SamplingPolicy.UNKNOWN_AFTER_MS + 20_000L)
+    }
+
+    @Test
+    fun nearAResortIsFullRateToo() {
+        val p = policy()
+        // 6 km from the outline (an outline that covers only a part of its resort): no floor
+        dwell(p, north(6000.0), 10.0, 0L, 600)
+        assertEquals(Zone.NEAR, p.zone)
+        assertEquals(0L, p.floorIntervalMs)
+    }
+
+    @Test
     fun skiMotionCountsAsInsideWhereTheDatabaseKnowsNothing() {
         val p = policy()
         dwell(p, 60.0, 100.0, 0L, 130)

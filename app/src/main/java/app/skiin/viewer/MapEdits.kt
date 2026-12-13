@@ -53,6 +53,8 @@ internal object EditModel {
 
     /** Floats per pin: x, y, true z, icon index, scale, alpha. */
     const val PIN_FLOATS = 6
+    /** A building / a single tree smaller than this on screen (dp) is drawn as a small marker instead (the same limit as "can it be seen" in the editor). */
+    const val FAR_MARK_DP = 14f
 
     private const val MAX_TREES = 3500
     private const val MAX_ROCKS = 1400
@@ -87,12 +89,18 @@ internal object EditModel {
         val ribbonCells: CullRanges = CullRanges.NONE,
         /** Cells of [forest]; inside a cell the trees keep their order (most important first). */
         val forestCells: CullRanges = CullRanges.NONE,
+        /** The names of the named buildings, each over its roof (biggest building first). */
+        val labels: List<ResortLabelGl.Spec> = emptyList(),
     )
 
     val EMPTY = Scene(FloatArray(0), 0, FloatArray(0), 0, FloatArray(0), 0, 1, FloatArray(0), 0, emptyList(), FloatArray(0), 0)
 
+    private const val MAX_NAME_LABELS = 80
+
     /** Side of a ground cell of the buffers (see [CullRanges]). */
     private const val CULL_CELL_M = 240f
+
+    private val singleTree: MeshBuilder by lazy { ViewerMeshes.tree() }
 
     private class Prop(val x: Float, val y: Float, val z: Float, val size: Float, val rank: Float, val tint: Float)
 
@@ -155,6 +163,7 @@ internal object EditModel {
         val solids = MeshBuilder(2048)
         val ribbons = RibbonBuilder(4096)
         val objects = ArrayList<Obj>()
+        val labels = ArrayList<ResortLabelGl.Spec>()
         val pins = ArrayList<Float>()
         val trees = ArrayList<Prop>()
         val rocks = ArrayList<Prop>()
@@ -247,14 +256,27 @@ internal object EditModel {
             when (p.kind) {
                 // single trees and rocks are baked with the forests and boulders (one draw call for all
                 // of them, however many there are); first in line, so they are never thinned out
-                EditKind.TREE -> trees.add(Prop(p.x, p.y, z, TREE_M * votes, -1f, 1f))
-                EditKind.ROCK -> rocks.add(Prop(p.x, p.y, z, ROCK_M * votes, -1f, 1f))
+                EditKind.TREE -> {
+                    val size = if (p.sizeM > 0f) p.sizeM else TREE_M * votes
+                    // (a tree somebody placed by hand is looked at from close by: the detailed model, with snow)
+                    if (solids.size < MAX_PATCH_FLOATS) bakeTo(solids, singleTree, Prop(p.x, p.y, z, size, -1f, 1f), ex, 0.9f)
+                    else trees.add(Prop(p.x, p.y, z, size, -1f, 1f))
+                    // true size is a pixel or two with the mountain in view: a green dot stands in for it there
+                    farMark(pins, p.x, p.y, z, PinGl.CELL_TREE, 0.36f, size)
+                }
+                EditKind.ROCK -> rocks.add(Prop(p.x, p.y, z, if (p.sizeM > 0f) p.sizeM else ROCK_M * votes, -1f, 1f))
                 EditKind.PYLON -> objects.add(Obj(p.x, p.y, z, MESH_PYLON, p.support, 0f))
                 // buildings are baked like the boulders: any number of them is one draw call
                 EditKind.BUILDING -> try {
                     if (solids.size < MAX_PATCH_FLOATS) {
                         val spec = BuildingSpec.of(p.spec, EditMeta(sub = p.sub, name = p.name))
                         BuildingMesh.bake(solids, spec, p.x, p.y, { gx, gy -> ground.z(gx, gy) }, ex)
+                        // too small to see from afar: a little badge of its type takes its place (named or not)
+                        farMark(pins, p.x, p.y, z, PinGl.CELL_BUILDING + max(0, BuildingType.ALL.indexOf(spec.type)), 0.62f, max(spec.widthM, spec.lengthM))
+                        // its name floats over the roof (shown from the medium zoom on, like the lift names)
+                        if (spec.name.isNotBlank() && labels.size < MAX_NAME_LABELS) {
+                            labels.add(ResortLabelGl.Spec(spec.name, ResortScene.KIND_LIFT, p.x, p.y, z + (spec.heightM + 3.5f) / ex, -spec.widthM * spec.lengthM))
+                        }
                     }
                 } catch (t: Throwable) {
                     EditConsensus.badRecord(p.ids.firstOrNull() ?: "", t)
@@ -280,21 +302,8 @@ internal object EditModel {
             val owner = HashMap<String, Boolean>(rows.size * 2)
             for (r in rows) owner[r.editId] = r.deviceId == ownId
             val limit = ribbons.size + MAX_OUTLINE_FLOATS
-            for (p in merged.points) {
-                var mine = false
-                var other = false
-                for (id in p.ids) if (owner[id] == true) mine = true else other = true
-                if (!mine || ribbons.size > limit) continue
-                val z = ground.z(p.x, p.y)
-                if (z.isNaN()) continue
-                val c = if (other) OWN_BOTH else OWN_MINE
-                if (p.kind == EditKind.BUILDING) {
-                    val spec = BuildingSpec.of(p.spec, EditMeta(sub = p.sub))
-                    outline(ribbons, ground, Shape(spec.footprint(p.x, p.y, 1.2f), 0f), 0.5f, c[0], c[1], c[2])
-                } else {
-                    ring(ribbons, ground, p.x, p.y, if (p.kind == EditKind.STATION) 9f else 5.5f, 0.7f, c[0], c[1], c[2], 12)
-                }
-            }
+            // (single objects carry no mark of their own: with dozens of trees the rings were clutter, and a
+            // tap tells whose a thing is. The selected one gets its ring further down.)
             for (a in merged.areas) {
                 if (owner[a.id] != true || a.sub == AreaSub.CLOSED || a.id == selectedId || ribbons.size > limit) continue
                 try {
@@ -349,7 +358,19 @@ internal object EditModel {
             rData, rData.size, objects, pinArr, pinArr.size / PIN_FLOATS,
             if (ambPistes.isEmpty() && ambLifts.isEmpty()) AmbSource.EMPTY else AmbSource(ambPistes, ambLifts),
             pCells, sCells, rCells, fCells,
+            labels.sortedBy { it.priority },
         )
+    }
+
+    /**
+     * A marker of constant size on screen that shows only while the thing itself ([sizeM] across) is
+     * smaller than [FAR_MARK_DP] on screen: the last float of a pin above 1.5 is "world size", see [PinGl].
+     */
+    private fun farMark(pins: ArrayList<Float>, x: Float, y: Float, z: Float, cell: Int, scale: Float, sizeM: Float) {
+        pins.add(x); pins.add(y); pins.add(z)
+        pins.add(cell.toFloat())
+        pins.add(scale)
+        pins.add(max(2f, sizeM))
     }
 
     /** What is being drawn right now (not saved yet): a brush stroke, the corners of a polygon, a lift line. */
@@ -910,24 +931,36 @@ internal object EditModel {
         val y = enu.north(e.lat).toFloat()
         val r = SELECT[0]; val g = SELECT[1]; val b = SELECT[2]
         when {
+            // (a width of 1 is the widest HAIRLINE: constant on screen, never a fat band up close)
             EditKind.isBump(e.kind) -> {
-                ring(rb, ground, x, y, EditConsensus.radiusOf(e), 1.1f, r, g, b)
-                ring(rb, ground, x, y, 4f, 1.1f, r, g, b, 10)
+                ring(rb, ground, x, y, EditConsensus.radiusOf(e), 1f, r, g, b)
+                ring(rb, ground, x, y, 4f, 1f, r, g, b, 10)
             }
             e.kind == EditKind.AREA -> {
                 val s = EditConsensus.shapeOf(e, enu)
-                if (s != null) outline(rb, ground, s, 1.1f, r, g, b)
+                if (s != null) outline(rb, ground, s, 1f, r, g, b)
             }
             EditKind.isLine(e.kind) -> {
                 val s = EditConsensus.shapeOf(e, enu) ?: return
                 if (e.kind == EditKind.PISTE) {
-                    outline(rb, ground, s, 1.1f, r, g, b)
+                    outline(rb, ground, s, 1f, r, g, b)
                 } else {
-                    for (i in 0 until s.n) ring(rb, ground, s.pts[i * 2], s.pts[i * 2 + 1], 9f, 1.1f, r, g, b, 14)
+                    for (i in 0 until s.n) ring(rb, ground, s.pts[i * 2], s.pts[i * 2 + 1], 9f, 1f, r, g, b, 14)
                 }
             }
-            e.kind == EditKind.BUILDING -> outline(rb, ground, Shape(BuildingSpec.fromRow(e).footprint(x, y, 1.6f), 0f), 1.1f, r, g, b)
-            else -> ring(rb, ground, x, y, 10f, 1.2f, r, g, b, 18)
+            e.kind == EditKind.BUILDING -> outline(rb, ground, Shape(BuildingSpec.fromRow(e).footprint(x, y, 1.2f), 0f), 1f, r, g, b)
+            // a ring just around the foot of the thing, at its true size
+            else -> {
+                val size = EditConsensus.propSizeOf(e)
+                val radius = when (e.kind) {
+                    EditKind.TREE -> (if (size > 0f) size else TREE_M) * 0.36f
+                    EditKind.ROCK -> (if (size > 0f) size else ROCK_M) * 0.95f
+                    EditKind.STATION -> 9f
+                    EditKind.PYLON -> 3f
+                    else -> 5f
+                }
+                ring(rb, ground, x, y, radius, 1f, r, g, b, 40)
+            }
         }
     }
 

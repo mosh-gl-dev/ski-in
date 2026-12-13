@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-13",
+  "task": "S - fix, verify, ship",
+  "verified_on": "RF8Y91HJA4H (Galaxy A16)",
+  "findings": [
+    {
+      "title": "\"אני\" נוחת במבט מלמעלה על קסדה, בלי שום הקשר",
+      "severity": "major",
+      "verdict": "confirmed",
+      "action": "fixed",
+      "note": "Viewer3DActivity.flyToAvatar: first flight stops AVATAR_CONTEXT_M = 280 m out and tilts to at least 66 degrees from straight down; a second tap (or a view already that close) goes to 26 m. The reviewer's 60-90 m was tried on the phone and still showed bare snow (the field of view is narrow: 75 m shows about 19 m of ground), so 280 m was chosen. Verified on RF8Y91HJA4H: z_05_me_first.png (piste outlines, a station, another skier in view), z_06_me_second.png."
+    },
+    {
+      "title": "אחרי הצבת העץ הראשון המצלמה מתקרבת פי 20 וההקשר נעלם",
+      "severity": "major",
+      "verdict": "confirmed",
+      "action": "fixed",
+      "note": "EditController.add: a tree / rock placed with its tool still in the hand no longer moves the camera at all. A first attempt (a gentle 2.5x step) still re-centred the view on every tree and was dropped. Verified on the phone: three taps = three trees in the same view (z_22_tree3.png)."
+    },
+    {
+      "title": "מה שמוסיפים כמעט לא נראה במפה הרגילה",
+      "severity": "major",
+      "verdict": "confirmed",
+      "action": "fixed",
+      "note": "Far markers: PinGl draws a round badge with the icon of the building type for every building, and a green dot for every single tree, only while the thing itself is smaller than 14 dp on screen (fades out as it grows). Buildings and trees keep their true size. Verified: z_03_demo_mid.png, z_02_demo_far.png."
+    },
+    {
+      "title": "קפיצה מרשימת ההמלצות: הידיות מכסות את העצם",
+      "severity": "major",
+      "verdict": "confirmed",
+      "action": "fixed",
+      "note": "EditController.jumpTo frames a thing of true size with the same reveal as a tap (about 120 dp tall, clear of the panels); the fixed span stays for areas, lines and places. Verified: z_27_jump_tree.png, z_28_jump_hut.png."
+    },
+    {
+      "title": "שלג בצל נראה אפור ולא לבן מקרוב",
+      "severity": "major",
+      "verdict": "confirmed",
+      "action": "fixed",
+      "note": "Terrain shader: brighter, bluer ambient (MapPalette.SNOW_SHADE / SNOW_SUN), hollows shade towards blue, sparkles only on sunlit snow. Measured on the phone at the same spot: about 190,208,240 instead of 130,141,162. The relief contrast between lit and shaded slopes is lower than before (a deliberate trade)."
+    },
+    {
+      "title": "Ischgl: רכבלים באפור כהה, המקרא אומר ענבר, והם מתבלבלים עם מסלולים שחורים",
+      "severity": "major",
+      "verdict": "confirmed",
+      "action": "fixed",
+      "note": "ResortScene.COL_LIFT is the amber of MapPalette.LIFT (station marks stay dark); the dashed freeride colour moved from amber to a muted violet so it cannot be taken for a lift. Verified: z_10_ischgl_far.png, z_12_ischgl_close.png."
+    },
+    {
+      "title": "קרדיט OpenStreetMap נשבר באמצע מילה לשלוש שורות",
+      "severity": "minor",
+      "verdict": "confirmed",
+      "action": "fixed",
+      "note": "The credit is one line of its own above the scale bar row (full width available, maxLines 1)."
+    },
+    {
+      "title": "במבט הפתיחה ההר לא נראה \"חי\": הגולשים הם נקודות כהות זעירות",
+      "severity": "minor",
+      "verdict": "confirmed",
+      "action": "fixed-partly",
+      "note": "The far specks are now saturated jacket colours, a little bigger (1.9 dp). The opening view itself was not changed."
+    },
+    {
+      "title": "עץ בודד נראה גס בגודל שבו העורך מציג אותו, ולכל עצם שלי יש טבעת",
+      "severity": "minor",
+      "verdict": "confirmed",
+      "action": "fixed",
+      "note": "Single trees are baked with a detailed model (8 sides, three tiers, snow on every tier, trunk). The 'mine' rings of single objects are gone; only the selected one has a smooth single ring."
+    },
+    {
+      "title": "סרגל קנה המידה וסימוני האנשים עולים על ידיות העריכה, וסימוני שוליים נבלעים מאחורי המקרא והמצפן",
+      "severity": "minor",
+      "verdict": "confirmed",
+      "action": "fixed-partly",
+      "note": "The edge markers of people are hidden in the map editor. NOT done: the legend / compass rectangles in the safe area of the edge markers, and the scale bar over a handle in the corner."
+    },
+    {
+      "title": "\"חזרה\" כשרשימת הגולשים פתוחה סוגרת את המפה כולה",
+      "severity": "minor",
+      "verdict": "confirmed",
+      "action": "fixed",
+      "note": "Back closes the open list of skiers, then the display sheet, then the card, then the map. The glass panels are more opaque (skiin_glass 88% -> 93%)."
+    },
+    {
+      "title": "תקלות קטנות בעברית וב-RTL",
+      "severity": "minor",
+      "verdict": "partly confirmed",
+      "action": "fixed-partly",
+      "note": "(1) rotation message: the number and the degree sign are wrapped in an LTR isolate - fixed. (2) 'עוד…' already uses the ellipsis character; in RTL it is drawn at the left end of the word - not a defect. (3) the two lines of the action bar are title / owner by design - not changed. (4) the pencil is highlighted when the object HAS a name or note, by design - not changed. (5) card subtitle shortened ('נראה ... · יום ו׳'). (6) name dialog forced to RTL so 'שמור' is on the left."
+    },
+    {
+      "title": "בקתה על מדרון מתון מקבלת קיר יסוד אפור בגובה של קומה",
+      "severity": "minor",
+      "verdict": "confirmed",
+      "action": "fixed-partly",
+      "note": "The foundation is drawn as courses of stone in two tones instead of one flat grey slab. Its height is unchanged (digging wide buildings deeper was judged too risky for one night)."
+    },
+    {
+      "title": "ידית שינוי הגודל של עץ רחוקה מהעץ",
+      "severity": "minor",
+      "verdict": "confirmed",
+      "action": "fixed",
+      "note": "The knob sits just outside the selection ring (36 dp from the middle instead of 52 dp, or half the size of the thing). Verified in a crop of the phone screen."
+    },
+    {
+      "title": "פרטים קטנים בציור: מסלולים רשמיים, רוכבי הכיסאות, יער על מסלול, רמז ההקשה",
+      "severity": "minor",
+      "verdict": "partly confirmed",
+      "action": "not fixed",
+      "note": "(4) the 'tap here' hint is drawn at 52% of the free area by the code and was in the upper part of the screen only because the panels below are tall; left as is. (1), (2), (3), (5), (6) are real but cosmetic or costly; deferred and listed in the README."
+    },
+    {
+      "title": "סנכרון בסלולר בצד השוויצרי: ברירת המחדל \"Wi-Fi בלבד\" לא חלה על טלפונים שכבר מוגדרים",
+      "severity": "major",
+      "verdict": "confirmed",
+      "action": "not changed in code - owner's decision",
+      "note": "The code does what the reviewer says. Turning mobile sync off also turns off 'where are my friends' on the mountain, so the default was not flipped. A change that made RemoteDevices.pollOnce honour the setting was written and reverted for the same reason (on a fresh install it would have silently hidden the friends). The owner must decide per phone: switch 'Wi-Fi only' on in the sync screen, or switch data roaming off in Switzerland. Documented in the README."
+    },
+    {
+      "title": "אחרי אתחול הטלפון אין הקלטה עד פתיחת הנעילה הראשונה",
+      "severity": "major",
+      "verdict": "confirmed",
+      "action": "not fixed (no safe code fix in one night)",
+      "note": "Direct boot needs the prefs and the database in device-protected storage. Operational: switch off auto restart / automatic system updates on the phones in the bags, unlock each phone once after any reboot, check every morning."
+    },
+    {
+      "title": "דגימה דלילה באתר שהמתאר שלו חלקי או שחסר באינדקס, עד שמזוהות שלוש עליות או ירידות",
+      "severity": "minor",
+      "verdict": "confirmed",
+      "action": "fixed for partial outlines",
+      "note": "Zone.NEAR (within 15 km of an outline) is now full rate like INSIDE, so a resort whose stored outline misses its centre by 2 to 5 km records at full rate. MIN_LEGS stays 3 (2 would call one drive over a hill a ski day; the existing unit test covers that). A resort missing from the index AND more than 15 km from any other still starts sparse; the switch 'full rate everywhere' removes that. Unit test: nearAResortIsFullRateToo."
+    },
+    {
+      "title": "תיקונים מעורפלים (מעל 500 מ׳) מונעים את החזרה האוטומטית לקצב מלא, בניגוד לתיעוד",
+      "severity": "minor",
+      "verdict": "confirmed",
+      "action": "fixed",
+      "note": "SamplingPolicy.onFix counts a fix as a known position only when its accuracy can be judged; after 5 minutes of nothing but vague fixes onTick fails open to the full rate. Unit test: onlyVagueFixesFailOpenAfterFiveMinutes."
+    },
+    {
+      "title": "גיבוי ידני וגיבוי אוטומטי בו-זמנית מוחקים זה לזה את הקובץ הזמני",
+      "severity": "minor",
+      "verdict": "confirmed",
+      "action": "fixed",
+      "note": "AutoBackup.runNow is synchronized: one run at a time."
+    }
+  ]
+}

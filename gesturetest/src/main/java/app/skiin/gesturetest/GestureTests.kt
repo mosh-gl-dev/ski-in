@@ -14,6 +14,7 @@ import java.util.Locale
 import java.util.Random
 import kotlin.math.PI
 import kotlin.math.abs
+import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.hypot
 import kotlin.math.ln
@@ -648,6 +649,9 @@ class GestureTests(
         // the crowd of ambient skiers redraws the map continuously: frozen here, so that every frame
         // that is counted and compared below was caused by a finger
         log("ambient crowd frozen: " + call("ambient", "freeze").getString("info"))
+        // the editor in harness mode: no camera flight to a placed object, no first-run guide and no
+        // quick menu on a long press of the normal map (the scenarios of those switch it off themselves)
+        call("harness", "on")
         waitRest(6000)
         st = state()
         viewX = st.viewX; viewY = st.viewY; viewW = st.viewW; viewH = st.viewH
@@ -694,9 +698,13 @@ class GestureTests(
             editQuickMenu()
             editHandles()
             editLift()
+            editAddButton()
+            editBuilding()
+            editLongPressNormal()
             avatarTaps()
         } finally {
             // leave the viewer the way a user would
+            call("harness", "off")
             call("ambient", "run")
             call("rect", "viewer_gl")
             shell("input keyevent 4")
@@ -1959,6 +1967,319 @@ class GestureTests(
         s.need(info().int("mine") == mine0, "undo left ${info().int("mine") - mine0} test objects behind")
         closeEditor(s)
         s.need(s0.ready, "viewer not ready")
+        s.fails.addAll(0, fails)
+        s.report(report)
+    }
+
+    /** Bearing (degrees clockwise from north) of world point [w] seen from ([cx], [cy]). */
+    private fun bearing(cx: Double, cy: Double, w: DoubleArray): Double =
+        (Math.toDegrees(atan2(w[0] - cx, w[1] - cy)) + 360.0) % 360.0
+
+    /**
+     * The way in for somebody who has never edited: the floating "add to the map" button of the normal
+     * map opens the picker, a big tile arms the house, ONE tap puts it there - selected, with its
+     * handles, and the tool lets go (a second tap must not drop a second house). "One more" in the
+     * snackbar arms it again.
+     */
+    private fun editAddButton() {
+        val name = "edit: the floating add button, pick a house, tap: it stands there selected"
+        if (!wants(name)) return
+        placeClear(1, 260.0, 35.0, 0.0)
+        val fails = ArrayList<String>()
+        if (state().editMode) tapView("viewer_btn_edit_done")
+        SystemClock.sleep(300)
+        val s = Session(name, 0.4f)
+        s.checkExcess = false
+        var report = ""
+        if (rect("viewer_btn_edit") == null) fails.add("the floating add button is not on the normal map")
+        tapView("viewer_btn_edit")
+        SystemClock.sleep(450)
+        call("coachOff")
+        SystemClock.sleep(250)
+        var i = info()
+        val mine0 = i.int("mine")
+        val undo0 = i.int("undo")
+        s.need(state().editMode, "the add button did not open the editor")
+        s.need(i.int("sheet") == 1, "the editor did not open on its picker")
+        s.need(rect("viewer_btn_edit") == null, "the floating button stays on top of the editor")
+        if (!tapView("viewer_tool_house")) fails.add("no house tile on the first page of the picker")
+        SystemClock.sleep(350)
+        i = info()
+        s.need(i["tool"] == "build:house", "the house tile armed ${i["tool"]}")
+        s.need(i.int("sheet") == 0, "the picker stayed open after a tile was chosen")
+        s.need(i.int("hint") == 1, "no \"tap here\" finger while the house waits for its tap")
+        // a free place: a tap right ON an object would select that one instead
+        var placed: P? = null
+        var w: DoubleArray? = null
+        for (c in listOf(P(540f, 1150f), P(330f, 1350f), P(760f, 1000f), P(300f, 950f), P(780f, 1400f))) {
+            w = pick(c) ?: continue
+            tap(s, 0, c, 60)
+            SystemClock.sleep(600)
+            i = info()
+            if (i.int("mine") == mine0 + 1) {
+                placed = c
+                break
+            }
+            // something was there and got selected: let go of it, arm again, try elsewhere
+            shell("input keyevent 4")
+            SystemClock.sleep(250)
+            if (info()["tool"] != "build:house") {
+                tapView("viewer_btn_tool")
+                SystemClock.sleep(200)
+                tapView("viewer_tool_house")
+                SystemClock.sleep(300)
+            }
+        }
+        if (placed == null || w == null) {
+            fails.add("no free snow under any of the test points")
+        } else {
+            s.need(i["sel"] == "BUILDING" && i["selSub"] == "house", "the tap made ${i["sel"]} / ${i["selSub"]}, not a selected house")
+            val off = hypot(i.num("selX") - w[0], i.num("selY") - w[1])
+            s.need(off < 1.5, "the house stands ${f2(off)} m from the tapped point")
+            s.need(i["tool"] == "hand", "the house tool stayed armed after its one house (${i["tool"]})")
+            s.need(i.int("snack") == 1, "no \"added - undo\" message")
+            s.need(handle(i, 0) != null && handle(i, 1, 0) != null && handle(i, 1, 1) != null && handle(i, 5) != null,
+                "the house has no move / width / length / turn handles (${i["handles"]})")
+            s.need(rect("viewer_edit_build") != null, "no options row (floors, roof, colours) under the selected house")
+            report += "house ${f2(off)} m from the tap, ${i.num("selW").toInt()} x ${i.num("selL").toInt()} m, ${i.int("selFloors")} floors"
+            // "one more": armed again, and now it stays armed
+            if (!tapView("viewer_btn_snack2")) fails.add("no \"one more\" next to \"undo\"")
+            SystemClock.sleep(300)
+            i = info()
+            s.need(i["tool"] == "build:house" && i.int("repeat") == 1, "\"one more\" did not arm the house again (${i["tool"]}, repeat ${i.int("repeat")})")
+            val p2 = placed + P(if (placed.x > 540f) -330f else 330f, -260f)
+            if (pick(p2) != null) {
+                tap(s, 0, p2, 60)
+                SystemClock.sleep(600)
+                i = info()
+                s.need(i.int("mine") == mine0 + 2, "the second house: ${i.int("mine") - mine0} objects")
+                s.need(i["tool"] == "build:house", "the tool let go after \"one more\" (${i["tool"]})")
+            }
+        }
+        s.end()
+        undoTo(undo0)
+        s.need(info().int("mine") == mine0, "undo left ${info().int("mine") - mine0} test objects behind")
+        closeEditor(s)
+        SystemClock.sleep(300)
+        s.need(rect("viewer_btn_edit") != null, "the floating add button did not come back after \"done\"")
+        s.fails.addAll(0, fails)
+        s.report(report)
+    }
+
+    /**
+     * Handles of a building: the turn knob rotates it with the finger around its middle (the map and
+     * the house stay where they are), the side knob makes it as wide as the finger says, "+ floor"
+     * adds a floor, a roof chip changes the roof - each one undo step.
+     */
+    private fun editBuilding() {
+        val name = "edit: the rotate handle turns a house, the side knob widens it, options change floors and roof"
+        if (!wants(name)) return
+        placeClear(2, 170.0, 25.0, 0.0)
+        val fails = ArrayList<String>()
+        openEditor(fails, "viewer_tool_house")
+        val s = Session(name, 0.4f)
+        s.checkExcess = false
+        val i0 = info()
+        val mine0 = i0.int("mine")
+        val undo0 = i0.int("undo")
+        val cam0 = state().c
+        var report = ""
+        var i = i0
+        for (c in listOf(P(540f, 1050f), P(360f, 1250f), P(740f, 900f), P(330f, 850f))) {
+            if (pick(c) == null) continue
+            tap(s, 0, c, 60)
+            SystemClock.sleep(650)
+            i = info()
+            if (i.int("mine") == mine0 + 1) break
+            shell("input keyevent 4")
+            SystemClock.sleep(250)
+            if (info()["tool"] != "build:house") openEditor(fails, "viewer_tool_house")
+        }
+        val hT = handle(i, 5)
+        if (i["sel"] != "BUILDING" || hT == null) {
+            fails.add("no selected house with a turn handle (sel ${i["sel"]}, handles ${i["handles"]})")
+        } else {
+            val cx = i.num("selX")
+            val cy = i.num("selY")
+            val centre = screenOf(cx, cy)
+            // 1. turn: the finger goes a sixth of the way round the middle of the house
+            val rot0 = i.num("selRot")
+            if (centre == null) {
+                fails.add("the middle of the house is not on screen")
+            } else {
+                val r = hypot((hT.x - centre.x).toDouble(), (hT.y - centre.y).toDouble())
+                val a0 = Math.toDegrees(atan2((hT.y - centre.y).toDouble(), (hT.x - centre.x).toDouble()))
+                val w0 = pick(hT)
+                s.down(0, hT)
+                val grabbed = state().touchMode
+                s.glide(600) { u -> mapOf(0 to polar(centre, r, a0 + 60.0 * smooth(u))) }
+                s.hold(120)
+                val seen = state().seen
+                val w1 = pick(P(seen[0], seen[1]))
+                s.up(0)
+                SystemClock.sleep(600)
+                i = info()
+                s.need(grabbed == GRAB, "a finger on the turn knob was not taken as a handle drag (touch mode $grabbed)")
+                val rot1 = i.num("selRot")
+                var turned = rot1 - rot0
+                while (turned > 180.0) turned -= 360.0
+                while (turned < -180.0) turned += 360.0
+                s.need(abs(turned) > 30.0, "the turn knob turned the house only ${f1(turned)} degrees")
+                if (w0 != null && w1 != null) {
+                    var want = bearing(cx, cy, w1) - bearing(cx, cy, w0)
+                    while (want > 180.0) want -= 360.0
+                    while (want < -180.0) want += 360.0
+                    s.need(abs(turned - want) < 8.0, "the house turned ${f1(turned)} degrees, the finger went ${f1(want)} round it")
+                    report += "turned ${f1(turned)} deg (finger ${f1(want)})"
+                }
+                s.need(abs(rot1 / 5.0 - Math.round(rot1 / 5.0)) < 1e-3, "rotation ${f1(rot1)} is not a step of five degrees")
+                s.need(hypot(i.num("selX") - cx, i.num("selY") - cy) < 0.05, "turning moved the house")
+                s.need(i.int("undo") == undo0 + 2, "the turn is not one undo step (undo ${i.int("undo") - undo0 - 1})")
+            }
+            // 2. wider: the side knob goes away from the middle
+            val hW = handle(i, 1, 0)
+            val c2 = screenOf(cx, cy)
+            if (hW == null || c2 == null) {
+                fails.add("no width knob after the turn (${i["handles"]})")
+            } else {
+                val w0 = i.num("selW")
+                val out = hW + P((hW.x - c2.x) * 0.8f, (hW.y - c2.y) * 0.8f)
+                s.down(0, hW)
+                s.glide(450) { u -> mapOf(0 to lerp(hW, out, smooth(u))) }
+                s.hold(120)
+                val seen = state().seen
+                val wEdge = pick(P(seen[0], seen[1]))
+                s.up(0)
+                SystemClock.sleep(600)
+                i = info()
+                val w1 = i.num("selW")
+                s.need(w1 > w0 * 1.3, "the side knob changed the width only from ${f1(w0)} to ${f1(w1)} m")
+                if (wEdge != null) {
+                    val want = 2.0 * hypot(wEdge[0] - cx, wEdge[1] - cy)
+                    s.need(abs(w1 - want) < max(1.5, want * 0.1), "width ${f1(w1)} m, but the finger is ${f1(want / 2)} m from the middle")
+                }
+                s.need(hypot(i.num("selX") - cx, i.num("selY") - cy) < 0.05, "resizing moved the middle of the house")
+                report += ", width ${f1(w0)} -> ${f1(w1)} m"
+            }
+            // 3. the options row: one more floor, another roof
+            val f0 = i.int("selFloors")
+            if (!tapView("viewer_build_plus")) fails.add("no \"+ floor\" in the options row")
+            SystemClock.sleep(450)
+            i = info()
+            s.need(i.int("selFloors") == f0 + 1, "\"+ floor\": $f0 -> ${i.int("selFloors")} floors")
+            val roof0 = i["selRoof"]
+            if (!tapView("viewer_build_roof")) fails.add("no roof chip in the options row")
+            SystemClock.sleep(350)
+            if (!tapView("viewer_opt_2")) fails.add("no roof choices after a tap on the roof chip")
+            SystemClock.sleep(450)
+            i = info()
+            s.need(i["selRoof"] != roof0, "the roof stayed $roof0")
+            s.need(i["sel"] == "BUILDING", "the house lost its selection while its options were changed")
+            report += ", floors $f0 -> ${i.int("selFloors")}, roof $roof0 -> ${i["selRoof"]}"
+            val c3 = state().c
+            s.need(hypot(c3[0] - cam0[0], c3[1] - cam0[1]) < 0.01 && abs(c3[3] / cam0[3] - 1.0) < 1e-4, "the map moved while the house was shaped")
+        }
+        s.end()
+        undoTo(undo0)
+        s.need(info().int("mine") == mine0, "undo left ${info().int("mine") - mine0} test objects behind")
+        closeEditor(s)
+        s.fails.addAll(0, fails)
+        s.report(report)
+    }
+
+    /**
+     * A long press on the NORMAL map (no edit mode, nothing armed): the editor opens on its quick menu
+     * around the finger, the chosen house stands on the pressed point, and the camera goes to look at
+     * it. "Back" on the open menu leaves the editor again as if nothing happened.
+     */
+    private fun editLongPressNormal() {
+        val name = "edit: a long press on the normal map opens the quick menu; the house lands there and is shown"
+        if (!wants(name)) return
+        placeClear(1, 1400.0, 40.0, 30.0)
+        if (state().editMode) tapView("viewer_btn_edit_done")
+        SystemClock.sleep(300)
+        call("harness", "off")
+        val fails = ArrayList<String>()
+        val s = Session(name, 0.4f)
+        s.checkExcess = false
+        var report = ""
+        try {
+            val count0 = state().editCount
+            var p: P? = null
+            var i = info()
+            var held = -1
+            for (c in listOf(P(560f, 1200f), P(330f, 1400f), P(760f, 1000f), P(300f, 950f), P(800f, 1450f), P(540f, 850f))) {
+                if (pick(c) == null) continue
+                s.down(0, c)
+                s.hold(620)
+                held = state().touchMode
+                s.up(0)
+                SystemClock.sleep(400)
+                i = info()
+                if (i["menu"] != null) {
+                    p = c
+                    break
+                }
+                // (a press right on something big enough to see selects it: let go, leave, try elsewhere)
+                if (state().editMode) {
+                    shell("input keyevent 4")
+                    SystemClock.sleep(250)
+                    if (state().editMode) tapView("viewer_btn_edit_done")
+                    SystemClock.sleep(300)
+                }
+            }
+            if (p == null) {
+                fails.add("no long press on the normal map opened the quick menu (touch mode $held, selected ${i["sel"]})")
+                s.end()
+            } else {
+                val w = pick(p)!!
+                s.need(held == HOLD, "a resting finger was not taken as a long press (touch mode $held)")
+                s.need(state().editMode, "the quick menu is open but the editor is not")
+                s.need(state().editCount == count0, "the long press itself placed something")
+                // 1. "back": the menu closes and so does the editor that only opened for it
+                shell("input keyevent 4")
+                SystemClock.sleep(450)
+                s.need(!state().editMode, "\"back\" on the quick menu did not leave the editor")
+                s.need(rect("viewer_gl") != null, "\"back\" on the quick menu closed the map")
+                // 2. again, and this time a house
+                s.down(0, p)
+                s.hold(620)
+                s.up(0)
+                SystemClock.sleep(400)
+                i = info()
+                val mine0 = i.int("mine")
+                val undo0 = i.int("undo")
+                val item = (i["menu"] ?: "").split(',').map { it.split(':') }.firstOrNull { it.size == 3 && it[0] == "build_house" }
+                if (item == null) {
+                    fails.add("no house in the quick menu (${i["menu"]})")
+                    shell("input keyevent 4")
+                } else {
+                    uiTap(item[1].toFloat() + viewX, item[2].toFloat() + viewY)
+                    SystemClock.sleep(500)
+                    i = info()
+                    s.need(i.int("mine") == mine0 + 1 && i["sel"] == "BUILDING", "the menu made ${i["sel"]} (+${i.int("mine") - mine0}), not a selected house")
+                    val off = hypot(i.num("selX") - w[0], i.num("selY") - w[1])
+                    s.need(off < 1.5, "the house landed ${f2(off)} m from the pressed point")
+                    // the camera goes there: the house is big enough to see and in the free part of the screen
+                    waitRest(4000)
+                    SystemClock.sleep(300)
+                    val at = screenOf(i.num("selX"), i.num("selY"))
+                    s.need(at != null && at.y > 300f && at.y < viewH - 700f && at.x > 100f && at.x < viewW - 100f,
+                        "after the flight the house is at $at: not in the free part of the screen")
+                    val d = state().c[3]
+                    s.need(d < 700.0, "the camera did not fly in to show the house (distance ${f1(d)} m)")
+                    report += "house ${f2(off)} m from the press, shown from ${f1(d)} m at ${at?.let { "(" + it.x.toInt() + ", " + it.y.toInt() + ")" }}"
+                    i = info()
+                    s.need(handle(i, 0) != null && handle(i, 5) != null, "no handles on the house after the flight (${i["handles"]})")
+                }
+                s.end()
+                undoTo(undo0)
+                s.need(info().int("mine") == mine0, "undo left ${info().int("mine") - mine0} test objects behind")
+                closeEditor(s)
+            }
+        } finally {
+            call("harness", "on")
+        }
         s.fails.addAll(0, fails)
         s.report(report)
     }

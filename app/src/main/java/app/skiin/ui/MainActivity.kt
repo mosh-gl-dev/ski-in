@@ -476,7 +476,6 @@ class MainActivity : AppCompatActivity() {
         b.statMode.value.text = when {
             !enabled -> getString(R.string.ui_dash)
             s.running && z.known && z.zone == Zone.FAR -> getString(R.string.main_mode_far)
-            s.running && z.known && z.zone == Zone.NEAR -> getString(R.string.main_mode_near)
             slow -> getString(R.string.main_mode_slow)
             else -> getString(R.string.main_mode_fast)
         }

@@ -70,7 +70,12 @@ object AutoBackup {
 
     /** Blocking; never throws. @return the name of the file written to Downloads, or null on failure. */
     @JvmStatic
-    fun runNow(context: Context): String? {
+    fun runNow(context: Context): String? = synchronized(LOCK) { runLocked(context) }
+
+    /** (one run at a time: the daily worker and the "back up now" row would delete each other's temporary file) */
+    private val LOCK = Any()
+
+    private fun runLocked(context: Context): String? {
         val app = context.applicationContext
         val prefs = Prefs(app)
         var tmp: File? = null

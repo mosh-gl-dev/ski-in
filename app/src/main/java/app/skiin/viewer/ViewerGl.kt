@@ -469,13 +469,26 @@ internal class PointStore {
 /** Unit-size low-poly props for map edits (height 1 for the tree, width ~1 for the rock), origin at the base. */
 internal object ViewerMeshes {
 
+    /**
+     * The single conifer (a tree somebody placed by hand, seen from close by): a short trunk and three
+     * tiers of eight sides, each with snow lying on its upper part.
+     */
     fun tree(): MeshBuilder {
         val b = MeshBuilder(4096)
-        prism(b, 0.055f, 0f, 0.24f, 5, 0.45f, 0.30f, 0.18f)
-        cone(b, 0.37f, 0.16f, 0.60f, 7, 0.10f, 0.42f, 0.22f)
-        cone(b, 0.29f, 0.40f, 0.82f, 7, 0.14f, 0.52f, 0.27f)
-        cone(b, 0.20f, 0.64f, 1.00f, 7, 0.22f, 0.64f, 0.34f)
+        prism(b, 0.045f, 0f, 0.20f, 8, 0.40f, 0.27f, 0.17f)
+        tier(b, 0.36f, 0.13f, 0.56f, 0.09f, 0.36f, 0.21f)
+        tier(b, 0.28f, 0.38f, 0.80f, 0.11f, 0.42f, 0.24f)
+        tier(b, 0.19f, 0.63f, 1.00f, 0.14f, 0.48f, 0.28f)
         return b
+    }
+
+    private fun tier(b: MeshBuilder, radius: Float, zBase: Float, zTop: Float, r: Float, g: Float, bl: Float) {
+        cone(b, radius, zBase, zTop, 8, r, g, bl)
+        // the snow: a slightly wider cone over all but the green hem of the tier (the tier above hangs over
+        // the upper part, so the snow must start low to be seen at all from above). Brighter than 1: the
+        // faces turned away from the light stay white-blue, the lit ones clip to white when baked.
+        val f = 0.22f
+        cone(b, radius * (1f - f) * 1.08f, zBase + (zTop - zBase) * f, zTop + 0.012f, 8, 1.30f, 1.36f, 1.48f)
     }
 
     fun rock(): MeshBuilder {

@@ -1,0 +1,247 @@
+{
+ "universe": "eu",
+ "countries": [
+  "AD",
+  "AL",
+  "AT",
+  "BA",
+  "BE",
+  "BG",
+  "BY",
+  "CH",
+  "CY",
+  "CZ",
+  "DE",
+  "DK",
+  "EE",
+  "ES",
+  "FI",
+  "FO",
+  "FR",
+  "GB",
+  "GE",
+  "GR",
+  "HR",
+  "HU",
+  "IE",
+  "IS",
+  "IT",
+  "LI",
+  "LT",
+  "LU",
+  "LV",
+  "MC",
+  "MD",
+  "ME",
+  "MK",
+  "MT",
+  "NL",
+  "NO",
+  "PL",
+  "PT",
+  "RO",
+  "RS",
+  "SE",
+  "SI",
+  "SK",
+  "SM",
+  "TR",
+  "UA",
+  "VA",
+  "XK",
+  "AM",
+  "AZ",
+  "IL"
+ ],
+ "anchor": {
+  "lat": 47.0,
+  "lon": 12.0
+ },
+ "origin_cluster": "Alps",
+ "blocks": {
+  "margin_km": 2.0,
+  "max_diag_km": 60.0,
+  "min_core_gap_km": 0.6,
+  "clip_gap_km": 0.3,
+  "hull_edge_max_km": 4.0,
+  "arc_segments": 3,
+  "disc_min_km": 0.8,
+  "disc_km_per_sqrt_km": 0.35,
+  "disc_max_km": 3.0
+ },
+ "clusters": {
+  "link_km": 15.0,
+  "forced": [
+   {
+    "name": "Alps",
+    "origin": [
+     12.0,
+     47.0
+    ],
+    "polygon": [
+     [
+      5.0,
+      44.0
+     ],
+     [
+      5.2,
+      45.2
+     ],
+     [
+      5.6,
+      45.9
+     ],
+     [
+      6.1,
+      46.2
+     ],
+     [
+      6.6,
+      46.5
+     ],
+     [
+      7.4,
+      46.95
+     ],
+     [
+      8.5,
+      47.4
+     ],
+     [
+      9.2,
+      47.75
+     ],
+     [
+      10.0,
+      47.95
+     ],
+     [
+      11.5,
+      47.95
+     ],
+     [
+      13.0,
+      48.0
+     ],
+     [
+      14.5,
+      48.05
+     ],
+     [
+      16.3,
+      48.2
+     ],
+     [
+      16.3,
+      47.5
+     ],
+     [
+      16.0,
+      47.0
+     ],
+     [
+      15.8,
+      46.4
+     ],
+     [
+      14.6,
+      45.9
+     ],
+     [
+      13.8,
+      45.6
+     ],
+     [
+      13.0,
+      45.95
+     ],
+     [
+      12.0,
+      45.75
+     ],
+     [
+      11.0,
+      45.5
+     ],
+     [
+      10.0,
+      45.55
+     ],
+     [
+      9.0,
+      45.65
+     ],
+     [
+      8.0,
+      45.35
+     ],
+     [
+      7.5,
+      44.9
+     ],
+     [
+      8.3,
+      44.1
+     ],
+     [
+      7.6,
+      43.6
+     ],
+     [
+      6.0,
+      43.4
+     ]
+    ]
+   }
+  ]
+ },
+ "shrink": {
+  "in_cluster": {
+   "g0_km": 25.0,
+   "s_km": 10.0
+  },
+  "between_clusters": {
+   "g0_km": 5.0,
+   "s_km": 5.0
+  },
+  "min_weight_gap_km": 0.25,
+  "field_cell_deg": [
+   0.04,
+   0.025
+  ],
+  "field_pad_deg": [
+   5.0,
+   3.0
+  ],
+  "boundary_sample_m": 500.0,
+  "sample_step_km": 2.0,
+  "max_samples": 128,
+  "bearing_weight_in_cluster": 0.0,
+  "bearing_weight_between_clusters": 0.0
+ },
+ "links": [],
+ "layout": {
+  "min_gap_km": 2.0,
+  "gap_tolerance": 0.8
+ },
+ "warp": {
+  "ring_km": 1.0,
+  "ring_fraction": 0.4,
+  "steiner_fine_km": 8.0,
+  "steiner_fine_reach_km": 40.0,
+  "steiner_km": 50.0,
+  "steiner_clear_km": 3.0,
+  "frame_pad_km": 300.0,
+  "frame_step_km": 150.0,
+  "max_refine_rounds": 30,
+  "blend_samples": 32,
+  "blend_sample_m": 500.0,
+  "blend_blocks": 4
+ },
+ "flow": {
+  "step_m": 400.0,
+  "refresh_steps": 25,
+  "stages": 40,
+  "max_steps_factor": 1.5
+ }
+}

@@ -11,8 +11,12 @@ enum class Zone(
     /** In a resort (outline + buffer), or skiing somewhere the database does not know: full rate. */
     INSIDE(0L),
 
-    /** Within a short drive of a resort: every 15 s. */
-    NEAR(15_000L),
+    /**
+     * Within a short drive of a resort: full rate as well (no floor). Some stored outlines cover only a
+     * part of their resort, so "near" may well be ON the mountain, and the hotel, the car park and the
+     * valley station belong to the ski day. The adaptive rest mode (15 s while standing) still applies.
+     */
+    NEAR(0L),
 
     /** Nowhere near a ski area: a sparse heartbeat, one fix a minute. Never zero. */
     FAR(60_000L),
@@ -155,7 +159,7 @@ class SkiMotion {
  * The resort-aware sampling state machine (pure, single-threaded, monotonic clock in ms).
  *
  * It only ever picks a FLOOR for the sampling interval: [Zone.INSIDE] = no floor (exactly the
- * behaviour without this class), [Zone.NEAR] = 15 s, [Zone.FAR] = 60 s. It never stops sampling.
+ * behaviour without this class), [Zone.NEAR] = no floor either (near a resort is treated like the resort), [Zone.FAR] = 60 s. It never stops sampling.
  *
  * FAIL OPEN: whenever the position cannot be judged - no index yet, the classifier throws, no fix
  * for [UNKNOWN_AFTER_MS], only fixes with a hopeless accuracy - the zone is INSIDE.
@@ -221,7 +225,9 @@ class SamplingPolicy(private val classify: (lat: Double, lon: Double, previous: 
      */
     fun onFix(lat: Double, lon: Double, altM: Double?, hAccM: Float?, nowMs: Long): Change? {
         motion.onFix(altM, hAccM, nowMs)
-        lastFixMs = nowMs
+        // (a fix too vague to be judged is not a known position: after UNKNOWN_AFTER_MS of nothing but
+        // such fixes onTick fails open to the full rate)
+        if (hAccM == null || hAccM <= MAX_ACC_M) lastFixMs = nowMs
         if (lastEvalMs != Long.MIN_VALUE && nowMs - lastEvalMs in 0 until EVAL_MS) return null
         lastEvalMs = nowMs
 
@@ -281,7 +287,9 @@ class SamplingPolicy(private val classify: (lat: Double, lon: Double, previous: 
             reason = why
             return null
         }
-        val denser = target.floorIntervalMs < zone.floorIntervalMs
+        // (INSIDE, NEAR, FAR are declared from the densest to the sparsest; NEAR and INSIDE share the full
+        // rate today, the order still decides which way needs no confirmation)
+        val denser = target.ordinal < zone.ordinal
         if (!denser && !immediate) {
             // (the position is known again: whatever made us fail open is over, the rest is only confirmation)
             if (reason == REASON_NO_INDEX || reason == REASON_ERROR || reason == REASON_NO_POSITION) reason = REASON_START

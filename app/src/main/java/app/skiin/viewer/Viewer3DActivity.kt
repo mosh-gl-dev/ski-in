@@ -343,6 +343,11 @@ class Viewer3DActivity : AppCompatActivity() {
                         val id = st.runDevice
                         st.closeRun()
                         if (launchedForRun) finish() else openStats(id)
+                    } else if (topOpen) {
+                        // the open list of skiers, the "display" sheet: "back" puts them away first
+                        setTopOpen(false)
+                    } else if (panelSettings.visibility == View.VISIBLE) {
+                        showSettings(false)
                     } else if (st != null && st.cardVisible) {
                         st.hideSkier()
                     } else {
@@ -585,22 +590,52 @@ class Viewer3DActivity : AppCompatActivity() {
             updateTerrainPreview()
         }
 
-        override fun reveal(x: Float, y: Float, sizeM: Float) {
+        override fun reveal(x: Float, y: Float, sizeM: Float, clearBottomDp: Float) {
             val r = renderer ?: return
             val mpp = r.metresPerPx
             val d = resources.displayMetrics.density
             if (sizeM <= 0f || !(mpp > 0f)) return
-            // big enough to be seen and to be grabbed by its handles: nothing moves
-            if (sizeM / mpp >= REVEAL_MIN_DP * d) return
             var g = heightField.ground(x, y, 0)
             if (g.isNaN()) g = heightField.nearest(x, y)
             val tgt = DoubleArray(3)
             camera.goalTarget(tgt)
             val z = if (g.isNaN()) tgt[2] else ((g - r.z0) * exaggeration).toDouble()
+            // big enough to be seen and to be grabbed by its handles, and in the free part of the
+            // screen (between the hint at the top and the panels of the editor): nothing moves
+            val px = sizeM / mpp
+            val big = px >= REVEAL_MIN_DP * d
+            val root: View = findViewById(R.id.viewer_overlay)
+            val w = root.width.toFloat()
+            val h = root.height.toFloat()
+            var free = false
+            var room = kotlin.math.min(w, h * 0.5f)
+            val at = FloatArray(3)
+            if (w > 0f && h > 0f && camera.project(x.toDouble(), y.toDouble(), z, at)) {
+                val panel: View = findViewById(R.id.viewer_panel_edit)
+                val loc = IntArray(2)
+                var bottom = h * 0.80f
+                if (panel.visibility == View.VISIBLE && panel.height > 0) {
+                    panel.getLocationInWindow(loc)
+                    bottom = loc[1].toFloat()
+                }
+                bottom = kotlin.math.max(h * 0.45f, bottom - clearBottomDp * d)
+                val top = root.paddingTop + 104f * d
+                room = kotlin.math.min(w, bottom - top)
+                // (the thing itself and the handles around it, not only its middle)
+                val half = kotlin.math.min(px * 0.5f, room * 0.3f)
+                free = at[0] - half > w * 0.04f && at[0] + half < w * 0.96f && at[1] - half > top && at[1] + half < bottom
+            }
+            // grown over most of the free screen (a building made bigger): the camera steps back
+            val huge = room > 0f && px > room * 0.62f
+            if (big && free && !huge) return
             // the distance at which it is REVEAL_DP tall (the picture scales with the distance), seen
             // from the side enough to look like a thing and not like a roof
             val now = camera.goalDistance()
-            val dist = (now * (sizeM / (REVEAL_DP * d)) / mpp).coerceIn(30.0, now)
+            val dist = when {
+                !big -> (now * (sizeM / (REVEAL_DP * d)) / mpp).coerceIn(30.0, now)
+                huge -> now * (px / (room * 0.42f))
+                else -> now
+            }
             val tilt = if (camera.goalTilt() < 50.0) 58.0 else Double.NaN
             camera.flyTo(x.toDouble(), y.toDouble(), z, dist, Double.NaN, tilt)
             glView?.requestRender()
@@ -619,6 +654,8 @@ class Viewer3DActivity : AppCompatActivity() {
             txtResort.visibility = if (on || resortScene == null) View.GONE else View.VISIBLE
             pisteLegend.visibility = if (on) View.GONE else View.VISIBLE
             stats?.onEditMode(on)
+            renderer?.peopleEdges = !on
+            glView?.requestRender()
             if (prefs.getBoolean(KEY_SHOW_EDITS, true) != (edit?.showEdits != false)) {
                 prefs.putBoolean(KEY_SHOW_EDITS, edit?.showEdits != false)
             }
@@ -871,6 +908,13 @@ class Viewer3DActivity : AppCompatActivity() {
             // "edit the map" on the main screen: straight into the picker
             pendingEdit = false
             main.postDelayed({ if (!destroyed && edit?.editMode != true) edit?.setEditMode(true) }, 350L)
+        } else if (pendingEdit && !loading) {
+            // nothing to edit yet: say what is missing instead of just showing an empty map
+            pendingEdit = false
+            try {
+                android.widget.Toast.makeText(this, R.string.viewer_edit_no_data, android.widget.Toast.LENGTH_LONG).show()
+            } catch (_: Throwable) {
+            }
         }
         glView?.requestRender()
     }
@@ -890,7 +934,7 @@ class Viewer3DActivity : AppCompatActivity() {
             if (txtResort.text.toString() != name) txtResort.text = name
             txtResort.visibility = if (edit?.editMode == true) View.GONE else View.VISIBLE
         }
-        txtCredit.visibility = if (resortOn) View.VISIBLE else View.INVISIBLE
+        txtCredit.visibility = if (resortOn) View.VISIBLE else View.GONE
         switchResort?.let {
             it.visibility = if (sc != null) View.VISIBLE else View.GONE
             if (it.isChecked != resortOn) it.isChecked = resortOn
@@ -1921,9 +1965,19 @@ class Viewer3DActivity : AppCompatActivity() {
         val z = (((if (g.isNaN()) a.z else g) - r.z0) * exaggeration).toDouble()
         // true scale: a person is 1.75 m, so "at the skier" means a few dozen metres away, where the
         // figure is about a tenth of the screen high (and never further out than the view already is)
-        val dist = camera.goalDistance().coerceIn(ViewerCamera.MIN_DIST, AVATAR_VIEW_M)
+        // First a view with context: far enough to see the piste, the lift and the houses around the
+        // skier, and from the side (the steep "everything" view would show a helmet from above on bare
+        // snow). The character keeps its minimum size on screen there. A second tap on the same skier,
+        // or a view that is already this close, goes right up to the figure.
+        val tgt = DoubleArray(3)
+        camera.goalTarget(tgt)
+        val now = camera.goalDistance()
+        val onHim = Math.hypot(tgt[0] - a.x, tgt[1] - a.y) < now * 0.5 + 6.0
+        val dist = if (now > AVATAR_CONTEXT_M * 1.25 || !onHim) Math.min(now, AVATAR_CONTEXT_M).coerceAtLeast(ViewerCamera.MIN_DIST)
+        else now.coerceIn(ViewerCamera.MIN_DIST, AVATAR_VIEW_M)
+        val tilt = if (camera.goalTilt() < AVATAR_TILT_DEG) AVATAR_TILT_DEG else Double.NaN
         val h = Math.toRadians(camera.currentHeading().toDouble())
-        camera.flyTo(a.x - Math.sin(h) * dist * raise, a.y - Math.cos(h) * dist * raise, z, dist, Double.NaN, Double.NaN)
+        camera.flyTo(a.x - Math.sin(h) * dist * raise, a.y - Math.cos(h) * dist * raise, z, dist, Double.NaN, tilt)
         glView?.requestRender()
     }
 
@@ -2006,6 +2060,10 @@ class Viewer3DActivity : AppCompatActivity() {
 
         /** Viewing distance after flying to a skier, metres: the 1.75 m figure is about 70 dp tall. */
         const val AVATAR_VIEW_M = 26.0
+        /** The first flight to a skier stops this far out, where the pistes and lifts around him are in the picture ... */
+        const val AVATAR_CONTEXT_M = 280.0
+        /** ... and looks at him at least this much from the side (degrees from straight down). */
+        const val AVATAR_TILT_DEG = 66.0
         /** Intent extra: open on this resort (id of the world index) and show its official map. */
         const val EXTRA_RESORT_ID = Resorts.EXTRA_RESORT_ID
         const val KEY_RESORT_LAYER = "viewer_resort_layer"

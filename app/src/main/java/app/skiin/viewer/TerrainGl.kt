@@ -599,17 +599,20 @@ void main() {
     float lam = max(dot(n, uLight), 0.0);
     float steep = 1.0 - vN.z * inv0;
     float hollow = vMisc.w;
-    float shade = (1.0 - 0.20 * clamp(steep * 2.4 - 0.07, 0.0, 1.0))
-        * (1.0 - 0.26 * max(hollow, 0.0) - 0.10 * min(hollow, 0.0))
-        * (0.955 + 0.09 * n1.b);
-    vec3 snow = mix(vec3(0.83, 0.88, 0.96), vec3(1.0, 1.0, 1.0), vMisc.z);
-    vec3 lit = snow * (vec3(0.40, 0.47, 0.61) + vec3(0.62, 0.57, 0.47) * lam) * shade;
+    // (a hollow is shaded towards blue, not towards grey: it takes the red out, hardly any blue)
+    vec3 shade = (vec3(1.0) - vec3(0.16, 0.12, 0.05) * max(hollow, 0.0) - 0.08 * min(hollow, 0.0))
+        * ((1.0 - 0.12 * clamp(steep * 2.4 - 0.07, 0.0, 1.0)) * (0.965 + 0.07 * n1.b));
+    vec3 snow = mix(vec3(0.90, 0.94, 1.0), vec3(1.0, 1.0, 1.0), vMisc.z);
+    // Snow in the shade is still SNOW: bright, and blue from the sky (never a grey). The sun adds the
+    // warm rest; the relief reads from the change of hue as much as from the change of brightness.
+    vec3 lit = snow * (vec3(${MapPalette.glslRaw(MapPalette.SNOW_SHADE)}) + vec3(${MapPalette.glslRaw(MapPalette.SNOW_SUN)}) * lam) * shade;
     // a few sparkles where the snow faces half way between the sun and the eye (n1.a is zero almost
     // everywhere, and its mip-maps average it away with distance)
     float spec = max(dot(n, uLight - vRel / max(dist, 0.001)) * 0.5, 0.0);
     spec *= spec;
     float glint = n1.a * spec * spec;
-    lit += vec3(glint * 1.5);
+    // (only on sunlit snow: white dots on a shaded slope look like noise)
+    lit += vec3(glint * 1.0 * clamp(lam * 4.0 - 2.2, 0.0, 1.0));
 #ifdef DERIV
     // a faint contour line every 50 m of true altitude, about one pixel wide at any zoom
     float cw = fwidth(vWA.z);

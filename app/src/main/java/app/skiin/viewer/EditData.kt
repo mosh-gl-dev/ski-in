@@ -16,7 +16,8 @@ import kotlin.math.sqrt
  * Storage (no schema change, old records stay readable, old app versions ignore the new kinds):
  *
  *  kind      geometry                    radiusM            heightDeltaM       note (see [EditMeta])
- *  TREE/ROCK -                           -                  -                  text
+ *  TREE/ROCK -                           null = usual size, -                  text
+ *                                        else its size, m
  *  HILL/VALLEY/HEIGHT -                  radius of the bump +- metres          text
  *  AREA      outline or brush centreline null = polygon,    optional, metres   t = what is there
  *                                        else brush radius  (valley: negative)
@@ -413,6 +414,8 @@ internal class MPoint(
     val ids: List<String>,
     /** A building: the JSON of its [BuildingSpec] (of the suggestion with the most voices, the newest on a tie). */
     val spec: String = "",
+    /** A tree / a rock: its size in metres as its author set it (0 = the usual size). */
+    val sizeM: Float = 0f,
 )
 
 /** Something that changes the height of the ground: a round bump or an area with a depth. */
@@ -708,6 +711,21 @@ internal object EditConsensus {
 
     fun voteId(deviceId: String, targetId: String): String = "v:" + deviceId.take(12) + ":" + targetId
 
+    /** The size (metres) the author gave a single tree or rock; 0 = he left it at the usual size. */
+    fun propSizeOf(e: MapEditEntity): Float {
+        val r = e.radiusM
+        return if (r != null && r >= 0.5 && r <= 80.0) r.toFloat() else 0f
+    }
+
+    /** How far from its reference point the body of a single object reaches on the ground, metres (0 = a marker). */
+    fun bodyRadius(e: MapEditEntity): Float = when (e.kind) {
+        EditKind.TREE -> propSizeOf(e).let { if (it > 0f) it else 12f } * 0.3f
+        EditKind.ROCK -> propSizeOf(e).let { if (it > 0f) it else 3.5f } * 0.7f
+        EditKind.PYLON -> 1.5f
+        EditKind.STATION -> 6f
+        else -> 0f
+    }
+
     fun radiusOf(e: MapEditEntity): Float {
         val r = e.radiusM
         return if (r != null && r > 1.0 && r < 20_000.0) r.toFloat() else DEFAULT_RADIUS_M
@@ -967,8 +985,10 @@ internal object EditConsensus {
                 val dx = enu.east(e.lon).toFloat() - x
                 val dy = enu.north(e.lat).toFloat() - y
                 val d = sqrt(dx * dx + dy * dy)
-                if (d > tol) continue
-                score = d / tol
+                // (up close a fingertip is smaller than the thing itself: a touch anywhere on its body counts)
+                val reach = max(tol, bodyRadius(e))
+                if (d > reach) continue
+                score = d / reach
             } else {
                 continue
             }
@@ -1049,6 +1069,7 @@ internal object EditConsensus {
         private var spec = ""
         private var specW = -1
         private var specTime = Long.MIN_VALUE
+        private var sizeM = 0f
 
         fun x(): Float = (totX / totW).toFloat()
 
@@ -1099,12 +1120,18 @@ internal object EditConsensus {
                 specW = w
                 specTime = e.timeMs
             }
+            // (the size of a tree / rock: of the suggestion with the most voices, the newest on a tie)
+            if ((kind == EditKind.TREE || kind == EditKind.ROCK) && (w > specW || (w == specW && e.timeMs >= specTime))) {
+                sizeM = propSizeOf(e)
+                specW = w
+                specTime = e.timeMs
+            }
         }
 
         fun finish(): MPoint {
             var support = 0
             for (i in 0 until authorCount) support += aw[i]
-            return MPoint(kind, sub.winner(), x(), y(), if (hasName) name.winner() else "", support, authorCount, ids, spec)
+            return MPoint(kind, sub.winner(), x(), y(), if (hasName) name.winner() else "", support, authorCount, ids, spec, sizeM)
         }
     }
 

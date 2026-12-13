@@ -367,8 +367,9 @@ internal object FlatJson {
  * hotel rows of balconies, a lift station a tall open hall with a coloured band, a shed a big door.
  *
  * Baked into world coordinates (7 floats per vertex: x, y, true z, r, g, b, a), flat-shaded with the
- * sun of the terrain. On a slope the floor is level with the highest corner and a foundation reaches
- * down to the lowest one. Pure maths: no Android, no GL.
+ * sun of the terrain. On a slope the building is dug in like a real one: the floor lies [SEAT] of the
+ * way from the lowest corner up to the highest, the snow covers the foot of the uphill wall and a short
+ * stone foundation reaches down to the lowest corner. Pure maths: no Android, no GL.
  */
 internal object BuildingMesh {
 
@@ -379,7 +380,15 @@ internal object BuildingMesh {
 
     private val SNOW = floatArrayOf(0.97f, 0.98f, 1.00f)
     private val SNOW_EDGE = floatArrayOf(0.84f, 0.89f, 0.97f)
-    private val STONE = floatArrayOf(0.60f, 0.59f, 0.57f)
+    private val STONE = floatArrayOf(0.62f, 0.60f, 0.57f)
+    private val STONE_DARK = floatArrayOf(0.53f, 0.51f, 0.48f)
+    private val PLASTER = floatArrayOf(0.93f, 0.90f, 0.83f)
+
+    /** Where the floor lies between the lowest (0) and the highest (1) corner of the footprint. */
+    const val SEAT = 0.42f
+
+    /** The floor is never more than this far (metres) under the snow at the highest corner: one floor. */
+    const val MAX_DIG_M = 2.9f
     private val DARK_WOOD = floatArrayOf(0.34f, 0.23f, 0.16f)
     private val DECK = floatArrayOf(0.56f, 0.42f, 0.30f)
     private val GLASS = floatArrayOf(0.27f, 0.38f, 0.52f)
@@ -427,8 +436,13 @@ internal object BuildingMesh {
             }
             val nx = na * rx + nb * fx
             val ny = na * ry + nb * fy
-            val s = if (glow) 1f else 0.50f + 0.56f * max(0f, nx * LX + ny * LY + nh * LZ)
-            val r = min(1f, c[0] * s); val g = min(1f, c[1] * s); val bl = min(1f, c[2] * s)
+            val lit = max(0f, nx * LX + ny * LY + nh * LZ)
+            // snow in the shade stays snow: bright and a little blue, never grey
+            val snow = c === SNOW || c === SNOW_EDGE
+            val s = if (glow) 1f else if (snow) 0.80f + 0.22f * lit else 0.54f + 0.52f * lit
+            val r = min(1f, c[0] * s * (if (snow) 0.93f + 0.07f * lit else 1f))
+            val g = min(1f, c[1] * s * (if (snow) 0.97f + 0.03f * lit else 1f))
+            val bl = min(1f, c[2] * (if (snow) s + 0.05f else s))
             out.v(cx + a0 * rx + b0 * fx, cy + a0 * ry + b0 * fy, z0 + h0 / exag, r, g, bl, 1f)
             out.v(cx + a1 * rx + b1 * fx, cy + a1 * ry + b1 * fy, z0 + h1 / exag, r, g, bl, 1f)
             out.v(cx + a2 * rx + b2 * fx, cy + a2 * ry + b2 * fy, z0 + h2 / exag, r, g, bl, 1f)
@@ -479,7 +493,7 @@ internal object BuildingMesh {
         val hw = w / 2f
         val hl = l / 2f
         val type = s.type
-        // the floor is level with the highest corner; a foundation reaches down to the lowest
+        // the floor lies between the lowest and the highest corner; a foundation reaches down to the lowest
         val corners = s.footprint(x, y, 0.3f)
         var zHi = ground(x, y)
         var zLo = zHi
@@ -489,6 +503,8 @@ internal object BuildingMesh {
             if (g < zLo) zLo = g
         }
         val ex = max(1f, exag)
+        // (never more than one floor under the snow on the uphill side)
+        zHi = max(zLo + (zHi - zLo) * SEAT, zHi - MAX_DIG_M)
         val p = Pen(out, x, y, s.rightX(), s.rightY(), s.frontX(), s.frontY(), zHi + 0.1f, ex)
         val wall = rgb(s.wallColor)
         val roofC = rgb(s.roofColor)
@@ -500,14 +516,25 @@ internal object BuildingMesh {
 
         // ---- foundation and walls
         val stoneBase = type == BuildingType.HOUSE || type == BuildingType.HUT
-        val baseC = if (stoneBase) STONE else floatArrayOf(wall[0] * 0.78f, wall[1] * 0.78f, wall[2] * 0.80f)
+        // (a chalet of two floors and more: wood over a plastered ground floor)
+        val baseC = when {
+            type == BuildingType.HOUSE && s.floors >= 2 -> PLASTER
+            stoneBase -> STONE
+            else -> floatArrayOf(wall[0] * 0.78f, wall[1] * 0.78f, wall[2] * 0.80f)
+        }
         val baseH = when {
             type == BuildingType.HOUSE && s.floors >= 2 -> fh
             stoneBase -> 0.9f
             type == BuildingType.HOTEL -> fh
             else -> 0.35f
         }
-        ring(p, hw, hl, foot, 0f, if (stoneBase) STONE else baseC)
+        // the foundation down to the lowest corner: courses of stone, not a slab of concrete
+        val depth = -foot
+        val courses = kotlin.math.ceil(depth / ex / 0.7f).toInt().coerceIn(1, 8)
+        for (k in 0 until courses) {
+            val c = if (!stoneBase) baseC else if (k % 2 == 0) STONE_DARK else STONE
+            ring(p, hw, hl, foot + depth * k / courses, foot + depth * (k + 1) / courses, c)
+        }
         ring(p, hw, hl, 0f, baseH, baseC)
         ring(p, hw, hl, baseH, wallH, wall)
 

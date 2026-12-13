@@ -52,7 +52,7 @@
     <string name="viewer_edit_hint_brush">גררו אצבע כדי לצבוע %1$s · שתי אצבעות להזזת המפה</string>
     <string name="viewer_edit_hint_polygon">הקישו על פינות השטח, אחת אחרי השנייה</string>
     <string name="viewer_edit_hint_lift">%1$s: הקישו על התחנה התחתונה · המגנט נצמד לרכבל שזוהה</string>
-    <string name="viewer_edit_hint_piste">גררו אצבע לאורך המסלול, מלמעלה למטה · שתי אצבעות להזזת המפה</string>
+    <string name="viewer_edit_hint_piste">ציירו את המסלול מלמעלה למטה</string>
     <string name="viewer_edit_hint_move">הקישו על המקום החדש</string>
     <string name="viewer_tool_tree">עץ</string>
     <string name="viewer_tool_rock">סלע</string>
@@ -149,7 +149,7 @@
     <string name="viewer_poi_hazard_ice_short">קרח</string>
     <string name="viewer_poi_hazard_avalanche_short">מפולת</string>
     <string name="viewer_edit_no_ground">הקישו על המפה עצמה, מתחת לקו האופק</string>
-    <string name="viewer_edit_no_data">אין עדיין מפה לעריכה. צריך לפחות נקודה אחת</string>
+    <string name="viewer_edit_no_data">אין עדיין מפה לערוך. צריך נקודות GPS מהאתר, או לפתוח אתר מ״אתרי סקי״</string>
     <string name="viewer_edit_nothing_to_undo">אין מה לבטל</string>
     <string name="viewer_edit_nothing_to_redo">אין מה לשחזר</string>
     <string name="viewer_edit_failed">שמירת ההמלצה נכשלה</string>
@@ -181,10 +181,10 @@
     <string name="viewer_station_mid_short">ביניים</string>
     <string name="viewer_station_top_short">עליונה</string>
     <string name="viewer_edit_shape_done_n">סגור שטח (%1$d פינות)</string>
-    <string name="viewer_edit_hint_sheet">בחרו מה להוסיף, ואז מקישים על המפה</string>
-    <string name="viewer_edit_hint_hand">הקישו על ״הוספה למפה״ · או לחיצה ארוכה על המפה במקום הרצוי</string>
+    <string name="viewer_edit_hint_sheet">בוחרים, ואז מקישים על המפה</string>
+    <string name="viewer_edit_hint_hand">הקישו על עצם כדי לשנות אותו</string>
     <string name="viewer_edit_hint_hand_empty">אין כאן עצם · ״הוספה למפה״ או לחיצה ארוכה מוסיפות</string>
-    <string name="viewer_edit_hint_handles">גררו את הידיות כדי להזיז או לשנות · הקשה בצד משחררת</string>
+    <string name="viewer_edit_hint_handles">גררו את העיגולים כדי להזיז ולשנות</string>
     <string name="viewer_edit_hint_handles_bump">גררו: ↕ גובה · ↔ רוחב · המרכז מזיז. השלג משתנה מיד</string>
     <string name="viewer_edit_hint_vote">המלצה של מישהו אחר · סמנו אם היא נכונה</string>
     <string name="viewer_edit_hint_bump">%1$s: הקישו במקום, ואז גררו את הידיות לגובה ולרוחב</string>
@@ -197,7 +197,7 @@
     <string name="viewer_edit_redo_short">שחזר</string>
     <string name="viewer_edit_layer_show">הצג</string>
     <string name="viewer_edit_lift_too_short">התחנה העליונה צריכה להיות רחוקה יותר</string>
-    <string name="viewer_edit_menu_hint">מה יש כאן? בחרו מהעיגול · הקשה בצד מבטלת</string>
+    <string name="viewer_edit_menu_hint">מה להוסיף כאן? בחרו מהעיגול</string>
     <string name="viewer_edit_changed">השינוי נשמר</string>
     <string name="viewer_edit_changed_to">שונה ל%1$s</string>
     <string name="viewer_edit_off_map_short">רחוק מדי מההר</string>
@@ -258,12 +258,13 @@
     <string name="viewer_edit_more">עוד…</string>
     <string name="viewer_edit_more_tools">עוד כלים</string>
     <string name="viewer_edit_hint_place">%1$s · הקישו על המפה כדי להציב</string>
-    <string name="viewer_edit_hint_place_more">%1$s · כל הקשה על המפה מוסיפה עוד אחד</string>
-    <string name="viewer_edit_hint_building">גררו את העיגולים: הזזה · סיבוב · גודל. למטה: קומות, גג וצבעים</string>
+    <string name="viewer_edit_hint_place_more">%1$s · כל הקשה מוסיפה עוד אחד</string>
+    <string name="viewer_edit_hint_building">גררו: הזזה · סיבוב · גודל</string>
     <string name="viewer_edit_hint_spot">בחרו מה להציב בנקודה שסימנתם</string>
     <string name="viewer_edit_another">עוד אחד</string>
     <string name="viewer_edit_tap_here">הקישו כאן</string>
-    <string name="viewer_edit_rotated">סיבוב %1$d°</string>
+    <string name="viewer_edit_rotated">סיבוב \u2066%1$d°\u2069</string>
+    <string name="viewer_edit_prop_size">גודל %1$s מ׳</string>
     <string name="viewer_edit_size_m">%1$s × %2$s מ׳</string>
     <string name="viewer_build_floors_1">קומה 1</string>
     <string name="viewer_build_floors_n">%1$d קומות</string>
@@ -272,10 +273,10 @@
     <string name="viewer_build_roof">גג</string>
     <string name="viewer_build_walls">קירות</string>
     <string name="viewer_build_tiles">רעפים</string>
-    <string name="viewer_roof_gable">דו-שיפועי</string>
-    <string name="viewer_roof_hip">ארבעה שיפועים</string>
+    <string name="viewer_roof_gable">משולש</string>
+    <string name="viewer_roof_hip">פירמידה</string>
     <string name="viewer_roof_flat">שטוח</string>
-    <string name="viewer_roof_shed">חד-שיפועי</string>
+    <string name="viewer_roof_shed">משופע</string>
     <string name="viewer_edit_help">איך עורכים את המפה?</string>
     <string name="viewer_guide_title">איך עורכים את המפה</string>
 </resources>

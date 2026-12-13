@@ -40,6 +40,13 @@ internal object MapPalette {
     const val LINE_FADE_FROM = 1.5f
     const val LINE_FADE_RATE = 1.25f
 
+    /**
+     * Light of the snow: what a slope turned away from the sun still gets (sky light: bright and blue,
+     * never grey) and what the sun adds on a slope that faces it.
+     */
+    val SNOW_SHADE = floatArrayOf(0.860f, 0.890f, 0.980f)
+    val SNOW_SUN = floatArrayOf(0.190f, 0.150f, 0.040f)
+
     /** Backdrop of the 3D scene, top / middle (also the haze the far terrain dissolves into) / bottom. */
     val SKY_TOP = floatArrayOf(0.020f, 0.039f, 0.094f)
     val SKY_MID = floatArrayOf(0.063f, 0.114f, 0.220f)
@@ -49,6 +56,9 @@ internal object MapPalette {
 
     fun argb(c: FloatArray): Int =
         (0xFF shl 24) or ((c[0] * 255f + 0.5f).toInt() shl 16) or ((c[1] * 255f + 0.5f).toInt() shl 8) or (c[2] * 255f + 0.5f).toInt()
+
+    /** "r, g, b" for a shader source. */
+    fun glslRaw(c: FloatArray): String = String.format(Locale.US, "%.3f, %.3f, %.3f", c[0], c[1], c[2])
 
     /** "vec3(r, g, b)" for a shader source. */
     fun glsl(c: FloatArray): String = String.format(Locale.US, "vec3(%.3f, %.3f, %.3f)", c[0], c[1], c[2])

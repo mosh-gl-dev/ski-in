@@ -422,11 +422,14 @@ internal class AmbientGl {
         // (about the middle of the figure; on a chair the cached height is the cable)
         b[o + 2] = (if (cFlags[i].toInt() == 1) (cG[i] - fZRef) * fExag - SEAT_FEET_M else (cG[i] - fZRef) * fExag) + 0.9f
         b[o + 3] = max(fSpeckPx, px * 1.25f)
-        // (a dot on white snow reads by being darker than the snow)
+        // the jacket, pushed to a clear saturated colour: from afar the crowd is a sprinkle of coloured
+        // dots on the runs (dark specks looked like dirt on the snow)
         val jackets = AmbientWorld.JACKETS
-        b[o + 4] = jackets[j] * 0.55f
-        b[o + 5] = jackets[j + 1] * 0.55f
-        b[o + 6] = jackets[j + 2] * 0.55f
+        val jr = jackets[j]; val jg = jackets[j + 1]; val jb = jackets[j + 2]
+        val grey = (jr + jg + jb) / 3f
+        b[o + 4] = ((grey + (jr - grey) * 1.7f) * 0.92f).coerceIn(0f, 1f)
+        b[o + 5] = ((grey + (jg - grey) * 1.7f) * 0.92f).coerceIn(0f, 1f)
+        b[o + 6] = ((grey + (jb - grey) * 1.7f) * 0.92f).coerceIn(0f, 1f)
         b[o + 7] = cAlpha[i] * SPECK_ALPHA * ((px - SPECK_GONE_PX) / SPECK_FADE_PX).coerceIn(0f, 1f)
         buildSpecks++
     }
@@ -713,7 +716,7 @@ internal class AmbientGl {
 
         /** Below this height on screen a skier is a speck, and below [SPECK_GONE_PX] pixels nothing. */
         private const val MESH_MIN_DP = 2.2f
-        private const val SPECK_DP = 1.5f
+        private const val SPECK_DP = 1.9f
         private const val SPECK_GONE_PX = 0.12f
         private const val SPECK_FADE_PX = 0.16f
         private const val SPECK_ALPHA = 0.9f

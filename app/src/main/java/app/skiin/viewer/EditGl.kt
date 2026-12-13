@@ -163,7 +163,7 @@ internal object EditCatalog {
 internal class PinGl {
     private var prog = 0
     private var uVp = -1; private var uEye = -1; private var uZ0 = -1; private var uExag = -1
-    private var uView = -1; private var uSize = -1; private var uTex = -1
+    private var uView = -1; private var uSize = -1; private var uTex = -1; private var uFar = -1
     private var aPos = -1; private var aCorner = -1; private var aUv = -1
     private var buf: FloatBuffer? = null
     private var vbo = 0
@@ -182,6 +182,7 @@ internal class PinGl {
             uView = GLES20.glGetUniformLocation(prog, "uView")
             uSize = GLES20.glGetUniformLocation(prog, "uSize")
             uTex = GLES20.glGetUniformLocation(prog, "uTex")
+            uFar = GLES20.glGetUniformLocation(prog, "uFar")
             aPos = GLES20.glGetAttribLocation(prog, "aPos")
             aCorner = GLES20.glGetAttribLocation(prog, "aCorner")
             aUv = GLES20.glGetAttribLocation(prog, "aUv")
@@ -222,7 +223,10 @@ internal class PinGl {
     }
 
     /** Expects depth test on; blends, writes no depth; leaves blending off. [sizePx] = height of a pin. */
-    fun draw(vpRel: FloatArray, ex: Float, ey: Float, ez: Float, zRef: Float, exag: Float, viewW: Int, viewH: Int, sizePx: Float) {
+    fun draw(
+        vpRel: FloatArray, ex: Float, ey: Float, ez: Float, zRef: Float, exag: Float, viewW: Int, viewH: Int, sizePx: Float,
+        pxPerM: Float = 0f, farMarkPx: Float = 1f,
+    ) {
         val b = buf ?: return
         if (count == 0 || prog == 0 || aPos < 0 || aCorner < 0 || aUv < 0) return
         if (texId == 0) texId = createAtlas()
@@ -241,6 +245,8 @@ internal class PinGl {
         GLES20.glUniform1f(uExag, exag)
         GLES20.glUniform2f(uView, viewW.toFloat(), viewH.toFloat())
         GLES20.glUniform1f(uSize, sizePx)
+        // (pixels of one metre at distance 1; the size on screen under which a "far marker" shows)
+        GLES20.glUniform2f(uFar, pxPerM, max(1f, farMarkPx))
         GLES20.glActiveTexture(GLES20.GL_TEXTURE0)
         GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, texId)
         GLES20.glUniform1i(uTex, 0)
@@ -300,6 +306,31 @@ internal class PinGl {
                 val ink = if (p.color == 0xFFFFFFFF.toInt()) 0xFFD92B2B.toInt() else 0xFFFFFFFF.toInt()
                 EditIcons.draw(c, key, cx, cy, r * 1.36f, ink, 1.25f)
             }
+            // the far markers: a round badge per building type (no tip: it stands in for the house itself) ...
+            for (i in BuildingType.ALL.indices) {
+                val cell = CELL_BUILDING + i
+                val ox = (cell % GRID) * CELL.toFloat()
+                val oy = (cell / GRID) * CELL.toFloat()
+                val cx = ox + CELL / 2f
+                val r = CELL * 0.36f
+                val cy = oy + CELL - r - 12f
+                c.drawCircle(cx + 2f, cy + 4f, r + 7f, shadow)
+                c.drawCircle(cx, cy, r + 7f, edge)
+                fill.color = 0xFF6B4A36.toInt()
+                c.drawCircle(cx, cy, r, fill)
+                EditIcons.draw(c, "build:" + BuildingType.ALL[i], cx, cy, r * 1.42f, 0xFFFFFFFF.toInt(), 1.5f)
+            }
+            // ... and a fir-green dot with a light rim for a single tree
+            run {
+                val ox = (CELL_TREE % GRID) * CELL.toFloat()
+                val oy = (CELL_TREE / GRID) * CELL.toFloat()
+                val cx = ox + CELL / 2f
+                val r = CELL * 0.17f
+                val cy = oy + CELL - r - 8f
+                c.drawCircle(cx, cy, r + 6f, edge)
+                fill.color = 0xFF1F7A4A.toInt()
+                c.drawCircle(cx, cy, r, fill)
+            }
             val ids = IntArray(1)
             GLES20.glGenTextures(1, ids, 0)
             if (ids[0] == 0) return 0
@@ -320,20 +351,24 @@ internal class PinGl {
         }
     }
 
-    private companion object {
-        const val GRID = 4
-        const val CELL = 128
+    companion object {
+        /** Atlas cells: the places first ([EditCatalog.PLACES]), then one badge per [BuildingType.ALL], then the tree dot. */
+        const val CELL_BUILDING = 16
+        const val CELL_TREE = 24
+        private const val GRID = 8
+        private const val CELL = 128
         /** x, y, z, corner x, corner y, scale, alpha, u, v */
-        const val STRIDE_F = 9
-        const val STRIDE = STRIDE_F * 4
+        private const val STRIDE_F = 9
+        private const val STRIDE = STRIDE_F * 4
 
-        const val VS = """
+        private const val VS = """
 uniform mat4 uVP;
 uniform vec3 uEye;
 uniform float uZ0;
 uniform float uExag;
 uniform vec2 uView;
 uniform float uSize;
+uniform vec2 uFar;
 attribute vec3 aPos;
 attribute vec4 aCorner;
 attribute vec2 aUv;
@@ -350,11 +385,17 @@ void main() {
     c.z -= 0.0008 * c.w;
     gl_Position = c;
     vUv = aUv;
-    vA = aCorner.w;
+    // a "far marker" (w = the size of the thing in metres) shows only while the thing itself is small on screen
+    float a = aCorner.w;
+    if (a > 1.5) {
+        float px = a * uFar.x / max(c.w, 0.01);
+        a = 1.0 - smoothstep(uFar.y * 0.8, uFar.y * 1.3, px);
+    }
+    vA = a;
 }
 """
 
-        const val FS = """
+        private const val FS = """
 precision mediump float;
 uniform sampler2D uTex;
 varying vec2 vUv;

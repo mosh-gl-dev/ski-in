@@ -178,7 +178,7 @@ internal class PeopleGl {
      */
     fun flush(
         viewW: Int, viewH: Int, density: Float, safeTop: Float, safeBottom: Float, showNames: Boolean, dt: Float,
-        rects: FloatArray, kinds: IntArray,
+        rects: FloatArray, kinds: IntArray, edges: Boolean = true,
     ) {
         animating = false
         java.util.Arrays.fill(rects, 0, min(rects.size, n * 4), 0f)
@@ -356,7 +356,7 @@ internal class PeopleGl {
         val bottom = viewH - safeBottom - inset
         val mx = viewW / 2f
         val my = (top + bottom) / 2f
-        if (right > left && bottom > top) {
+        if (edges && right > left && bottom > top) {
             for (k in 0 until n) {
                 val i = order[k]
                 val r = row[i]
