@@ -51,6 +51,7 @@ import app.skiin.sync.SyncSettingsActivity
 import app.skiin.tracking.TrackingController
 import app.skiin.tracking.TrackingMode
 import app.skiin.tracking.TrackingProblem
+import app.skiin.universe.UniverseActivity
 import app.skiin.viewer.Viewer3DActivity
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
@@ -179,15 +180,19 @@ class MainActivity : AppCompatActivity() {
             Ux.tick(it)
             open(Viewer3DActivity::class.java)
         }
-        // "edit the map": the 3D map opens straight on its "what do you add?" picker
+        // "edit the map": the list of all the sites, the chosen one opens in the 3D editor
         b.btnEditMap.setOnClickListener {
             Ux.tick(it)
             try {
-                startActivity(Intent(this, Viewer3DActivity::class.java).putExtra(app.skiin.viewer.ViewerExtras.OPEN_EDIT, true))
+                startActivity(Intent(this, ResortBrowserActivity::class.java).putExtra(ResortBrowserActivity.EXTRA_PICK_FOR_EDIT, true))
             } catch (t: Throwable) {
                 Log.w(TAG, "cannot open the map editor", t)
                 Ui.toast(this, getString(R.string.ui_cannot_open))
             }
+        }
+        b.btnUniverse.setOnClickListener {
+            Ux.tick(it)
+            open(app.skiin.globe.RegionGlobeActivity::class.java)
         }
         b.btnAvatar.setOnClickListener {
             Ux.tick(it)
@@ -336,6 +341,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun render() {
+        // the map of the mountain is for who is (or was, in the last day) in a ski resort
+        val lastResort = LocationLogic.lastInResortMs(this)
+        val inDay = lastResort > 0L && System.currentTimeMillis() - lastResort < 24L * 3600_000L
+        if ((b.btnViewer.visibility == View.VISIBLE) != inDay) b.btnViewer.visibility = if (inDay) View.VISIBLE else View.GONE
         val now = System.currentTimeMillis()
         val prefs = Prefs(this)
         val s = TrackingController.state.value

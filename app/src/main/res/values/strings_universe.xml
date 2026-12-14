@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Universes on a globe (universe package). -->
+<resources>
+    <string name="title_universe">כדור הסקי</string>
+    <string name="universe_eu">אירופה</string>
+    <string name="universe_back">חזרה</string>
+    <string name="universe_home">חזרה לתצוגת הפתיחה</string>
+
+    <!-- the tile on the main screen -->
+    <string name="main_universe_title">יקומי הסקי</string>
+    <string name="main_universe_sub">בחרו אזור על הגלובוס וצללו ליקום שלו</string>
+    <string name="universe_card_open">פתח את מפת ההר</string>
+    <string name="universe_card_sub">%1$s · %2$d ק״מ מסלולים</string>
+    <string name="universe_card_close">סגור</string>
+    <string name="planet_card_sub">%1$d ק״מ מסלולים · %2$d מעליות</string>
+    <!-- the globe of regions -->
+    <string name="title_globe">בחירת אזור</string>
+    <string name="globe_search_hint">חיפוש אתר סקי</string>
+    <string name="globe_open">פתח</string>
+    <string name="globe_region_sub">%1$d אתרים · %2$d ק״מ מסלולים</string>
+    <string name="globe_site_sub">%1$s · %2$d ק״מ מסלולים</string>
+    <string name="globe_not_ready">היקום של האזור הזה עוד לא נבנה</string>
+    <string name="planet_search_hint">חיפוש אתר ביקום הזה</string>
+    <string name="planet_search">חיפוש אתר</string>
+</resources>

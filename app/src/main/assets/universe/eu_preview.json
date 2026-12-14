@@ -1,0 +1,21 @@
+{
+ "source": "layout_eu.png 3000x2591",
+ "crop_px": [
+  304,
+  300,
+  2696,
+  2287
+ ],
+ "size_px": [
+  2392,
+  1987
+ ],
+ "km_per_px": 0.58279,
+ "sea_rgb": [
+  51,
+  119,
+  188
+ ],
+ "land_max_radius_km": 708.7,
+ "globe_radius_km": 650.0
+}

@@ -1,0 +1,3193 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-07-24T11:04:51Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 26865080,
+  "lat": 47.0016667,
+  "lon": 10.3491667,
+  "tags": {
+    "ele": "3089",
+    "name": "Vesulspitze",
+    "natural": "peak",
+    "wikidata": "Q2521262",
+    "wikipedia": "de:Vesulspitze"
+  }
+},
+{
+  "type": "node",
+  "id": 247908421,
+  "lat": 46.9748904,
+  "lon": 10.3120354,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "italian",
+    "name": "Höllboden",
+    "phone": "+43 5444 606806",
+    "website": "https://www.ischgl.com/bergrestaurant-hoellboden-tirol.de.htm"
+  }
+},
+{
+  "type": "node",
+  "id": 249309600,
+  "lat": 46.9910377,
+  "lon": 10.3238479,
+  "tags": {
+    "amenity": "restaurant",
+    "ele": "2624",
+    "name": "Pardorama",
+    "phone": "+43 5444 606831",
+    "website": "https://www.ischgl.com/bergrestaurant-pardorama-tirol.de.htm"
+  }
+},
+{
+  "type": "node",
+  "id": 288425341,
+  "lat": 46.9598586,
+  "lon": 10.3996881,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Hotel Cresta",
+    "stars": "3",
+    "tourism": "hotel",
+    "website": "https://www.hotelcresta.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 288425342,
+  "lat": 46.9594852,
+  "lon": 10.4000073,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Hotel Romantica",
+    "stars": "3",
+    "tourism": "hotel",
+    "website": "https://www.hotelromantica.ch/"
+  }
+},
+{
+  "type": "node",
+  "id": 321620390,
+  "lat": 46.9539885,
+  "lon": 10.3278196,
+  "tags": {
+    "ele": "2744",
+    "name": "Salaaser Kopf",
+    "natural": "peak",
+    "wikidata": "Q22388128"
+  }
+},
+{
+  "type": "node",
+  "id": 321620490,
+  "lat": 46.9375886,
+  "lon": 10.3089838,
+  "tags": {
+    "mountain_pass": "yes",
+    "name": "Zeblasjoch",
+    "natural": "saddle"
+  }
+},
+{
+  "type": "node",
+  "id": 323992146,
+  "lat": 46.9613177,
+  "lon": 10.3189266,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "italian;regional",
+    "ele": "2468",
+    "name": "Schwarzwand",
+    "phone": "+43 5444 606817",
+    "website": "https://www.ischgl.com/berghuette-schwarzwand-tirol.de.htm"
+  }
+},
+{
+  "type": "node",
+  "id": 324007508,
+  "lat": 46.9785522,
+  "lon": 10.3749000,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Skihaus Alp Trida"
+  }
+},
+{
+  "type": "node",
+  "id": 328362825,
+  "lat": 47.0132831,
+  "lon": 10.2238354,
+  "tags": {
+    "ele": "2666",
+    "mountain_pass": "yes",
+    "name": "Dürrschartli",
+    "natural": "saddle",
+    "source": "GPS"
+  }
+},
+{
+  "type": "node",
+  "id": 363928790,
+  "lat": 46.9567884,
+  "lon": 10.2815403,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "burger",
+    "name": "Ischgl Slope Food",
+    "outdoor_seating": "yes",
+    "self_service": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 428167851,
+  "lat": 46.9673764,
+  "lon": 10.2850877,
+  "tags": {
+    "amenity": "restaurant",
+    "check_date": "2024-12-19",
+    "name": "Berghotel Bodenalpe",
+    "phone": "+43 5444 5285",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 611254721,
+  "lat": 47.0130375,
+  "lon": 10.2936236,
+  "tags": {
+    "amenity": "bar",
+    "check_date:opening_hours": "2023-12-22",
+    "contact:facebook": "https://www.facebook.com/schatzibar/",
+    "indoor_seating": "yes",
+    "name": "Schatzi Bar",
+    "note": "table dancing in the afternoon",
+    "opening_hours:signed": "no",
+    "outdoor_seating": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 632827988,
+  "lat": 46.9501998,
+  "lon": 10.3093599,
+  "tags": {
+    "ele": "2864",
+    "name": "Palinkopf",
+    "natural": "peak",
+    "source": "basemap",
+    "wikidata": "Q7127559"
+  }
+},
+{
+  "type": "node",
+  "id": 640043419,
+  "lat": 46.9425970,
+  "lon": 10.3614014,
+  "tags": {
+    "amenity": "parking"
+  }
+},
+{
+  "type": "node",
+  "id": 689914189,
+  "lat": 47.0101086,
+  "lon": 10.2879729,
+  "tags": {
+    "amenity": "toilets",
+    "check_date": "2021-12-14",
+    "fee": "no",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 689914191,
+  "lat": 47.0096317,
+  "lon": 10.2889748,
+  "tags": {
+    "amenity": "pub",
+    "email": "kuhstall@ischgl.at",
+    "fax": "+43 5444 522345",
+    "name": "Kuhstall",
+    "operator": "Sporthotel Silvretta GmbH; Fam. Zangerl",
+    "phone": "+43 5444 5223",
+    "smoking": "yes",
+    "website": "https://www.kuhstall.at/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 710999030,
+  "lat": 47.0132963,
+  "lon": 10.2907965,
+  "tags": {
+    "access": "yes",
+    "amenity": "parking",
+    "fee": "yes",
+    "layer": "-1",
+    "parking": "underground"
+  }
+},
+{
+  "type": "node",
+  "id": 833226194,
+  "lat": 46.9703969,
+  "lon": 10.3745517,
+  "tags": {
+    "name": "Piz Munschuns",
+    "natural": "peak",
+    "wikidata": "Q22387532"
+  }
+},
+{
+  "type": "node",
+  "id": 833248219,
+  "lat": 46.9311725,
+  "lon": 10.3222122,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 833274070,
+  "lat": 46.9366292,
+  "lon": 10.3862637,
+  "tags": {
+    "ele": "2789",
+    "name": "Piz Motnair",
+    "natural": "peak",
+    "wikidata": "Q22387424"
+  }
+},
+{
+  "type": "node",
+  "id": 833291744,
+  "lat": 46.9894685,
+  "lon": 10.3476241,
+  "tags": {
+    "ele": "3033",
+    "name": "Bürkelkopf",
+    "natural": "peak",
+    "wikidata": "Q3780287"
+  }
+},
+{
+  "type": "node",
+  "id": 833320428,
+  "lat": 46.9566421,
+  "lon": 10.3732594,
+  "tags": {
+    "name": "Che d'Mot",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 841685186,
+  "lat": 46.9989214,
+  "lon": 10.2924192,
+  "tags": {
+    "ele": "2145",
+    "name": "Tschamatschkopf",
+    "natural": "peak",
+    "wikidata": "Q21878783"
+  }
+},
+{
+  "type": "node",
+  "id": 842300955,
+  "lat": 46.9861130,
+  "lon": 10.3748618,
+  "tags": {
+    "name": "Mullersattel",
+    "natural": "saddle"
+  }
+},
+{
+  "type": "node",
+  "id": 842370932,
+  "lat": 47.0134485,
+  "lon": 10.2914447,
+  "tags": {
+    "addr:city": "Ischgl",
+    "addr:country": "AT",
+    "addr:housenumber": "4",
+    "addr:postcode": "6561",
+    "addr:street": "Eggerweg",
+    "ambulance_station:patient_transport": "yes",
+    "brand": "Österreichisches Rotes Kreuz",
+    "brand:short": "ÖRK",
+    "brand:wikidata": "Q168276",
+    "emergency": "ambulance_station",
+    "name": "Rotes Kreuz Ortsstelle Ischgl",
+    "official_operator": "Rotes Kreuz Tirol gemeinnützige Rettungsdienst GmbH",
+    "operator": "Rettungsdienst Tirol gGmbH",
+    "short_name": "ÖRK"
+  }
+},
+{
+  "type": "node",
+  "id": 884252734,
+  "lat": 47.0121410,
+  "lon": 10.2916085,
+  "tags": {
+    "amenity": "restaurant",
+    "check_date:opening_hours": "2024-12-15",
+    "name": "Hotel Garni Almfried",
+    "opening_hours:signed": "no",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1105445485,
+  "lat": 47.0128797,
+  "lon": 10.2928294,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Salner",
+    "website": "http://www.cafe-restaurant-salner.at/"
+  }
+},
+{
+  "type": "node",
+  "id": 1117100857,
+  "lat": 46.9599577,
+  "lon": 10.4022678,
+  "tags": {
+    "addr:country": "CH",
+    "addr:housenumber": "35",
+    "addr:postcode": "7562",
+    "addr:street": "Kirchweg",
+    "amenity": "cafe",
+    "name": "Rechsteiner",
+    "opening_hours": "Mo-Sa 07:00-12:00,13:00-18:00; Su 07:00-11:00",
+    "shop": "bakery"
+  }
+},
+{
+  "type": "node",
+  "id": 1119281053,
+  "lat": 46.9588870,
+  "lon": 10.3981982,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Alphütte"
+  }
+},
+{
+  "type": "node",
+  "id": 1123700992,
+  "lat": 47.0109949,
+  "lon": 10.2906698,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "Burger King",
+    "brand:wikidata": "Q177054",
+    "brand:wikipedia": "en:Burger King",
+    "contact:facebook": "https://www.facebook.com/BurgerKing.Oesterreich",
+    "contact:instagram": "https://www.instagram.com/burgerkingaustria/",
+    "contact:phone": "+43 1 22602260",
+    "contact:website": "http://www.burgerking.at/",
+    "cuisine": "burger",
+    "name": "Burger King",
+    "opening_hours": "Mo-Th 17:00-02:00, Fr-Su 15:00-02:00",
+    "operator": "MFAT AdFund",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1123701000,
+  "lat": 46.9598139,
+  "lon": 10.3979778,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Hotel Edi",
+    "stars": "3",
+    "tourism": "hotel",
+    "website": "https://www.hoteledi.ch/"
+  }
+},
+{
+  "type": "node",
+  "id": 1123701019,
+  "lat": 46.9598232,
+  "lon": 10.3986552,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Almrausch",
+    "outdoor_seating": "yes",
+    "website": "https://www.almraus.ch/"
+  }
+},
+{
+  "type": "node",
+  "id": 1502253994,
+  "lat": 46.9715772,
+  "lon": 10.3632945,
+  "tags": {
+    "ele": "2495",
+    "name": "Alptrider Sattel",
+    "natural": "saddle"
+  }
+},
+{
+  "type": "node",
+  "id": 1647173135,
+  "lat": 46.9671421,
+  "lon": 10.2857703,
+  "tags": {
+    "amenity": "fast_food",
+    "cuisine": "sandwich",
+    "internet_access": "no",
+    "name": "Bodenalp-Kiosk"
+  }
+},
+{
+  "type": "node",
+  "id": 1796997419,
+  "lat": 46.9704836,
+  "lon": 10.3743849,
+  "tags": {
+    "name": "Piz Munschuns",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 1797003813,
+  "lat": 46.9435352,
+  "lon": 10.3588044,
+  "tags": {
+    "amenity": "toilets",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 1797009842,
+  "lat": 46.9425048,
+  "lon": 10.3568347,
+  "tags": {
+    "amenity": "parking"
+  }
+},
+{
+  "type": "node",
+  "id": 1828378574,
+  "lat": 46.9742290,
+  "lon": 10.3752455,
+  "tags": {
+    "name": "Aussichtspunkt Piz Munschuns",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 1838724944,
+  "lat": 47.0131423,
+  "lon": 10.2951439,
+  "tags": {
+    "addr:city": "Ischgl",
+    "addr:country": "AT",
+    "addr:housenumber": "3",
+    "addr:postcode": "6561",
+    "addr:street": "Galfeisweg",
+    "amenity": "restaurant",
+    "name": "Kitzloch Ischgl"
+  }
+},
+{
+  "type": "node",
+  "id": 1838725239,
+  "lat": 46.9890552,
+  "lon": 10.2455934,
+  "tags": {
+    "addr:city": "Ischgl",
+    "addr:country": "AT",
+    "addr:housenumber": "4",
+    "addr:postcode": "6562",
+    "addr:street": "St. Sebastianweg",
+    "amenity": "restaurant",
+    "cuisine": "regional",
+    "name": "Wirtshaus Walserstube",
+    "opening_hours": "Dec-Feb: Mo,We,Th,Fr,Sa,Su 16:00-22:00; Tu off",
+    "phone": "+43 5444 20062",
+    "reservation": "recommended",
+    "website": "https://wirtshaus-walserstube.at/"
+  }
+},
+{
+  "type": "node",
+  "id": 1838725434,
+  "lat": 47.0110817,
+  "lon": 10.2905036,
+  "tags": {
+    "addr:city": "Ischgl",
+    "addr:country": "AT",
+    "addr:housenumber": "60",
+    "addr:postcode": "6561",
+    "addr:street": "Dorfstraße",
+    "amenity": "restaurant",
+    "check_date:opening_hours": "2024-12-15",
+    "name": "Dorf-Cafe",
+    "opening_hours": "Mo-Su 17:00-23:00"
+  }
+},
+{
+  "type": "node",
+  "id": 2209725753,
+  "lat": 46.9849573,
+  "lon": 10.2364260,
+  "tags": {
+    "addr:city": "Ischgl",
+    "addr:country": "AT",
+    "addr:housenumber": "99",
+    "addr:postcode": "6562",
+    "addr:street": "Silvrettastraße",
+    "amenity": "restaurant",
+    "at_bev:addr_date": "2023-04-15",
+    "cuisine": "regional",
+    "name": "Wildererhütte"
+  }
+},
+{
+  "type": "node",
+  "id": 2269872432,
+  "lat": 47.0080236,
+  "lon": 10.2851342,
+  "tags": {
+    "addr:city": "Ischgl",
+    "addr:country": "AT",
+    "addr:housenumber": "2",
+    "addr:postcode": "6561",
+    "addr:street": "Maria Schnee Weg",
+    "amenity": "restaurant",
+    "check_date": "2025-12-14",
+    "internet_access": "no",
+    "name": "meets",
+    "opening_hours": "closed",
+    "smoking": "no",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2469780991,
+  "lat": 46.9700317,
+  "lon": 10.3530293,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Restaurant Salaas"
+  }
+},
+{
+  "type": "node",
+  "id": 2688735537,
+  "lat": 46.9913368,
+  "lon": 10.4161990,
+  "tags": {
+    "ele": "2520",
+    "name": "Fließer Berg",
+    "natural": "peak",
+    "wikidata": "Q22484111"
+  }
+},
+{
+  "type": "node",
+  "id": 2688735648,
+  "lat": 46.9892836,
+  "lon": 10.4080900,
+  "tags": {
+    "ele": "2363",
+    "name": "Malfrag",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2688735666,
+  "lat": 46.9922096,
+  "lon": 10.4142431,
+  "tags": {
+    "name": "Matschiberlesattel",
+    "natural": "saddle"
+  }
+},
+{
+  "type": "node",
+  "id": 2688736126,
+  "lat": 46.9957768,
+  "lon": 10.4077505,
+  "tags": {
+    "ele": "2654",
+    "name": "Unterer Malfragkopf",
+    "natural": "peak",
+    "wikidata": "Q22388456"
+  }
+},
+{
+  "type": "node",
+  "id": 2696589070,
+  "lat": 47.0005251,
+  "lon": 10.3893181,
+  "tags": {
+    "ele": "2894",
+    "inscription": "Danke",
+    "name": "Grübelekopf",
+    "natural": "peak",
+    "summit:cross": "yes",
+    "wikidata": "Q4896979"
+  }
+},
+{
+  "type": "node",
+  "id": 2696589088,
+  "lat": 47.0182011,
+  "lon": 10.3925894,
+  "tags": {
+    "ele": "2858",
+    "name": "Karlespitze",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2696589111,
+  "lat": 47.0101434,
+  "lon": 10.3892312,
+  "tags": {
+    "ele": "2888",
+    "name": "Ochsebenekopf",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2696589296,
+  "lat": 47.0299474,
+  "lon": 10.3908313,
+  "tags": {
+    "ele": "2707",
+    "name": "Schafpleiskopf",
+    "natural": "peak",
+    "wikidata": "Q21878730"
+  }
+},
+{
+  "type": "node",
+  "id": 2696589324,
+  "lat": 46.9973419,
+  "lon": 10.3815243,
+  "tags": {
+    "ele": "2694",
+    "name": "Östliches Visnitzjoch",
+    "natural": "saddle"
+  }
+},
+{
+  "type": "node",
+  "id": 2934684951,
+  "lat": 46.9434597,
+  "lon": 10.3612401,
+  "tags": {
+    "addr:country": "CH",
+    "addr:housenumber": "9",
+    "addr:postcode": "7563",
+    "addr:street": "Dorfstrasse",
+    "amenity": "restaurant",
+    "name": "Hotel Post"
+  }
+},
+{
+  "type": "node",
+  "id": 2968327531,
+  "lat": 47.0082645,
+  "lon": 10.2854761,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Grillalm",
+    "opening_hours": "Mo-Su 11:30-23:30"
+  }
+},
+{
+  "type": "node",
+  "id": 3342750294,
+  "lat": 47.0136184,
+  "lon": 10.2952258,
+  "tags": {
+    "addr:city": "Ischgl",
+    "addr:country": "AT",
+    "addr:housenumber": "16",
+    "addr:postcode": "6561",
+    "addr:street": "Dorfstraße",
+    "amenity": "pub",
+    "contact:email": "niki@nikis-stadl.com",
+    "contact:phone": "+43 5444 5300",
+    "contact:website": "http://www.nikis-stadl.com/",
+    "indoor_seating": "yes",
+    "name": "Nikis Stadl",
+    "opening_hours": "Mo-Su,PH 15:00+",
+    "outdoor_seating": "yes",
+    "smoking": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3342750296,
+  "lat": 47.0150022,
+  "lon": 10.2949141,
+  "tags": {
+    "access": "yes",
+    "amenity": "parking",
+    "fee": "yes",
+    "layer": "-1",
+    "lit": "yes",
+    "maxheight": "2.20 m",
+    "name": "Florian-Garage",
+    "opening_hours": "24/7",
+    "operator": "Silvrettaseilbahn AG",
+    "parking": "underground",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "node",
+  "id": 3342825606,
+  "lat": 47.0145987,
+  "lon": 10.2953599,
+  "tags": {
+    "access": "yes",
+    "amenity": "toilets",
+    "drinking_water": "no",
+    "fee": "no",
+    "toilets:disposal": "flush",
+    "toilets:position": "seated;urinal",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3512169111,
+  "lat": 46.9907064,
+  "lon": 10.3721371,
+  "tags": {
+    "ele": "2745",
+    "name": "Visnitzkopf",
+    "natural": "peak",
+    "source": "basemap.at",
+    "wikidata": "Q22426785",
+    "wikipedia": "de:Visnitzkopf"
+  }
+},
+{
+  "type": "node",
+  "id": 3692392612,
+  "lat": 46.9836939,
+  "lon": 10.3987761,
+  "tags": {
+    "name": "Munt da Chierns",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3692423143,
+  "lat": 46.9726447,
+  "lon": 10.4129835,
+  "tags": {
+    "name": "Sugal-Wand",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3786012064,
+  "lat": 47.0171528,
+  "lon": 10.2487890,
+  "tags": {
+    "ele": "2907",
+    "name": "Madleinkopf",
+    "natural": "peak",
+    "wikidata": "Q21878755"
+  }
+},
+{
+  "type": "node",
+  "id": 3786052165,
+  "lat": 47.0203365,
+  "lon": 10.2668421,
+  "tags": {
+    "ele": "2454",
+    "name": "Lattenkopf",
+    "natural": "peak",
+    "wikidata": "Q21878752"
+  }
+},
+{
+  "type": "node",
+  "id": 4206230893,
+  "lat": 47.0133914,
+  "lon": 10.2915194,
+  "tags": {
+    "emergency": "mountain_rescue",
+    "name": "Bergrettung Ischgl"
+  }
+},
+{
+  "type": "node",
+  "id": 4242778511,
+  "lat": 46.9701055,
+  "lon": 10.3340063,
+  "tags": {
+    "ele": "2871",
+    "name": "Greitspitze",
+    "natural": "peak",
+    "wikidata": "Q5607327"
+  }
+},
+{
+  "type": "node",
+  "id": 4243114680,
+  "lat": 46.9567464,
+  "lon": 10.3087092,
+  "tags": {
+    "ele": "2799",
+    "name": "Höllenspitze",
+    "natural": "peak",
+    "wikidata": "Q21878832"
+  }
+},
+{
+  "type": "node",
+  "id": 4243459315,
+  "lat": 47.0118313,
+  "lon": 10.3278153,
+  "tags": {
+    "ele": "2704",
+    "name": "Velillspitze",
+    "natural": "peak",
+    "wikidata": "Q21863722"
+  }
+},
+{
+  "type": "node",
+  "id": 4243545868,
+  "lat": 46.9452053,
+  "lon": 10.2880857,
+  "tags": {
+    "ele": "2470",
+    "name": "Rumsla-Egg",
+    "natural": "peak",
+    "wikidata": "Q21878857"
+  }
+},
+{
+  "type": "node",
+  "id": 4243545871,
+  "lat": 46.9923903,
+  "lon": 10.3552212,
+  "tags": {
+    "ele": "2888",
+    "name": "Bürkelspitzen",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 4243545872,
+  "lat": 47.0007651,
+  "lon": 10.4049474,
+  "tags": {
+    "ele": "2776",
+    "name": "Oberer Mallfragkopf",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 4243545875,
+  "lat": 46.9890994,
+  "lon": 10.2820552,
+  "tags": {
+    "ele": "2478",
+    "name": "Rauher Kopf",
+    "natural": "peak",
+    "summit:cross": "yes",
+    "wikidata": "Q21878794"
+  }
+},
+{
+  "type": "node",
+  "id": 4243545889,
+  "lat": 46.9617718,
+  "lon": 10.2632421,
+  "tags": {
+    "ele": "2886",
+    "name": "Berglerhorn",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 4243545890,
+  "lat": 46.9630312,
+  "lon": 10.2618259,
+  "tags": {
+    "ele": "2903",
+    "name": "Berglerkopf",
+    "natural": "peak",
+    "wikidata": "Q21878823"
+  }
+},
+{
+  "type": "node",
+  "id": 4243545891,
+  "lat": 46.9697989,
+  "lon": 10.2699217,
+  "tags": {
+    "ele": "2729",
+    "name": "Mittagskopf",
+    "natural": "peak",
+    "wikidata": "Q21866069"
+  }
+},
+{
+  "type": "node",
+  "id": 4346389574,
+  "lat": 46.9892467,
+  "lon": 10.2993462,
+  "tags": {
+    "amenity": "toilets",
+    "fee": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4381931294,
+  "lat": 47.0118182,
+  "lon": 10.2909183,
+  "tags": {
+    "addr:city": "Ischgl",
+    "addr:country": "AT",
+    "addr:housenumber": "57",
+    "addr:postcode": "6561",
+    "addr:street": "Dorfstraße",
+    "amenity": "restaurant",
+    "cuisine": "italian;pizza;regional",
+    "indoor_seating": "yes",
+    "name": "Restaurant Sunnalm",
+    "outdoor_seating": "yes",
+    "phone": "+43 5444 5302",
+    "takeaway": "yes",
+    "website": "https://www.sonne-ischgl.at/"
+  }
+},
+{
+  "type": "node",
+  "id": 4507296572,
+  "lat": 47.0101803,
+  "lon": 10.2898063,
+  "tags": {
+    "amenity": "restaurant",
+    "check_date:opening_hours": "2023-12-19",
+    "cuisine": "regional",
+    "name": "Gourmetrestaurant Stiar",
+    "opening_hours:signed": "no",
+    "website": "https://stiar.at"
+  }
+},
+{
+  "type": "node",
+  "id": 4507296583,
+  "lat": 47.0104658,
+  "lon": 10.2907529,
+  "tags": {
+    "amenity": "restaurant",
+    "check_date:opening_hours": "2023-12-22",
+    "cuisine": "regional",
+    "name": "Ursprung",
+    "opening_hours:signed": "no",
+    "website": "https://www.post-ischgl.com/ursprung/"
+  }
+},
+{
+  "type": "node",
+  "id": 4507296585,
+  "lat": 47.0108977,
+  "lon": 10.2909823,
+  "tags": {
+    "amenity": "pub",
+    "check_date:opening_hours": "2025-12-14",
+    "name": "Golden Eagle",
+    "opening_hours": "Mo-Su 16:00-01:00",
+    "website": "https://www.golden-eagle.at/"
+  }
+},
+{
+  "type": "node",
+  "id": 4507296689,
+  "lat": 47.0112100,
+  "lon": 10.2915275,
+  "tags": {
+    "amenity": "bar",
+    "contact:email": "info@kirchwirt-ischgl.at",
+    "contact:phone": "+43 650 6561184",
+    "contact:website": "http://www.kiwi-ischgl.at/",
+    "name": "Kiwi",
+    "opening_hours": "We-Mo 16:00-01:00; Tu off"
+  }
+},
+{
+  "type": "node",
+  "id": 4597700705,
+  "lat": 46.9449398,
+  "lon": 10.3614292,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "mexican;burger",
+    "email": "office@el-rico.ch",
+    "internet_access": "wlan",
+    "name": "El Rico",
+    "name:de": "El Rico",
+    "phone": "+41 81 860 23 74",
+    "website": "https://www.el-rico.ch"
+  }
+},
+{
+  "type": "node",
+  "id": 4598196790,
+  "lat": 46.9436215,
+  "lon": 10.3610601,
+  "tags": {
+    "amenity": "bar",
+    "internet_access": "wlan",
+    "name": "Why Not",
+    "name:de": "Why Not"
+  }
+},
+{
+  "type": "node",
+  "id": 4757383630,
+  "lat": 47.0144877,
+  "lon": 10.2949949,
+  "tags": {
+    "amenity": "pub",
+    "name": "Nevada Alm"
+  }
+},
+{
+  "type": "node",
+  "id": 4796374824,
+  "lat": 47.0098592,
+  "lon": 10.2887251,
+  "tags": {
+    "addr:city": "Ischgl",
+    "addr:country": "AT",
+    "addr:housenumber": "7",
+    "addr:postcode": "6561",
+    "addr:street": "Silvrettaplatz",
+    "amenity": "bar",
+    "at_bev:addr_date": "2017-10-01",
+    "check_date:opening_hours": "2023-12-22",
+    "contact:email": "iinfo@ferienglueck.at",
+    "contact:fax": "+43 5444 5212 45",
+    "contact:phone": "+43 5444 5212",
+    "contact:website": "http://apresski-ischgl.at",
+    "name": "Nikos Hexenküche",
+    "opening_hours:signed": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4796435221,
+  "lat": 46.9449973,
+  "lon": 10.2943618,
+  "tags": {
+    "amenity": "toilets"
+  }
+},
+{
+  "type": "node",
+  "id": 4796445922,
+  "lat": 46.9568439,
+  "lon": 10.2816399,
+  "tags": {
+    "access": "yes",
+    "amenity": "toilets",
+    "toilets:disposal": "flush",
+    "unisex": "yes",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4796610626,
+  "lat": 47.0095503,
+  "lon": 10.2892915,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Stüva",
+    "opening_hours": "Mo-Su 19:00-23:00",
+    "phone": "+43 5444 5275",
+    "website": "https://www.yscla.at/restaurant-ischgl/"
+  }
+},
+{
+  "type": "node",
+  "id": 4932947321,
+  "lat": 47.0102971,
+  "lon": 10.2902096,
+  "tags": {
+    "addr:country": "AT",
+    "addr:postcode": "6561",
+    "amenity": "restaurant",
+    "check_date:opening_hours": "2023-12-22",
+    "cuisine": "asian;sushi",
+    "name": "Lucy Wang",
+    "opening_hours:signed": "no",
+    "phone": "+43544420007",
+    "website": "https://www.lucywang.at/"
+  }
+},
+{
+  "type": "node",
+  "id": 4989141655,
+  "lat": 46.9590938,
+  "lon": 10.3969379,
+  "tags": {
+    "amenity": "cafe"
+  }
+},
+{
+  "type": "node",
+  "id": 5012660508,
+  "lat": 46.9822015,
+  "lon": 10.3438460,
+  "tags": {
+    "ele": "2929",
+    "name": "Flimspitze",
+    "natural": "peak",
+    "wikidata": "Q5459386"
+  }
+},
+{
+  "type": "node",
+  "id": 6003354873,
+  "lat": 47.0221598,
+  "lon": 10.2244896,
+  "tags": {
+    "ele": "2948",
+    "name": "Karkopf",
+    "natural": "peak",
+    "wikidata": "Q21868289"
+  }
+},
+{
+  "type": "node",
+  "id": 6003354930,
+  "lat": 47.0289450,
+  "lon": 10.2294583,
+  "tags": {
+    "ele": "2920",
+    "name": "Südlicher Schönpleiskopf",
+    "natural": "peak",
+    "wikidata": "Q21878734"
+  }
+},
+{
+  "type": "node",
+  "id": 6517100603,
+  "lat": 46.9316326,
+  "lon": 10.2416584,
+  "tags": {
+    "alt_name": "Gemspleisspitze;Gemsbleisspitze",
+    "ele": "3015",
+    "name": "Paraid Naira",
+    "name:de": "Gamspleisspitze",
+    "name:rm": "Paraid Naira",
+    "natural": "peak",
+    "wikidata": "Q7134787",
+    "wikipedia": "de:Gamspleisspitze"
+  }
+},
+{
+  "type": "node",
+  "id": 6797487369,
+  "lat": 47.0115445,
+  "lon": 10.2906714,
+  "tags": {
+    "amenity": "cafe",
+    "check_date:opening_hours": "2025-12-14",
+    "name": "Salners Sportcafe",
+    "opening_hours": "Mo-Su 15:00-22:00",
+    "opening_hours:signed": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6797514588,
+  "lat": 47.0123726,
+  "lon": 10.2910150,
+  "tags": {
+    "amenity": "cafe",
+    "check_date:opening_hours": "2025-12-14",
+    "name": "Cafe Lounge Dorfschmiede",
+    "opening_hours": "Mo-Su 13:00+",
+    "opening_hours:signed": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6797514592,
+  "lat": 47.0126457,
+  "lon": 10.2921262,
+  "tags": {
+    "amenity": "restaurant",
+    "check_date:opening_hours": "2025-12-14",
+    "name": "Eggerstüberl",
+    "opening_hours": "Mo-Su 16:00-24:00"
+  }
+},
+{
+  "type": "node",
+  "id": 6797551780,
+  "lat": 47.0117781,
+  "lon": 10.2906099,
+  "tags": {
+    "amenity": "bar",
+    "check_date:opening_hours": "2023-12-19",
+    "indoor_seating": "yes",
+    "name": "Fuchsloch",
+    "opening_hours:signed": "no",
+    "outdoor_seating": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6797551781,
+  "lat": 47.0117403,
+  "lon": 10.2906964,
+  "tags": {
+    "amenity": "restaurant",
+    "check_date:opening_hours": "2023-12-19",
+    "indoor_seating": "yes",
+    "name": "Tiroler Stube",
+    "opening_hours:signed": "no",
+    "outdoor_seating": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6797572648,
+  "lat": 47.0126032,
+  "lon": 10.2934626,
+  "tags": {
+    "addr:city": "Ischgl",
+    "addr:housenumber": "6",
+    "addr:postcode": "6561",
+    "addr:street": "Fimbabahnweg",
+    "amenity": "restaurant",
+    "check_date:opening_hours": "2025-12-17",
+    "name": "Prenner",
+    "opening_hours:signed": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6797572649,
+  "lat": 47.0129360,
+  "lon": 10.2947978,
+  "tags": {
+    "amenity": "bar",
+    "name": "Wedl Alm"
+  }
+},
+{
+  "type": "node",
+  "id": 7022739179,
+  "lat": 47.0090462,
+  "lon": 10.2870225,
+  "tags": {
+    "amenity": "pub",
+    "check_date:opening_hours": "2023-12-19",
+    "name": "Geris Pub",
+    "opening_hours:signed": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7022739180,
+  "lat": 47.0084311,
+  "lon": 10.2876051,
+  "tags": {
+    "amenity": "bar",
+    "check_date:opening_hours": "2023-12-19",
+    "name": "Schlosslounge",
+    "opening_hours:signed": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7022739181,
+  "lat": 47.0094893,
+  "lon": 10.2891908,
+  "tags": {
+    "amenity": "bar",
+    "check_date:opening_hours": "2023-12-19",
+    "name": "Space 73",
+    "opening_hours:signed": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7022739183,
+  "lat": 46.9889075,
+  "lon": 10.2451468,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "pizza",
+    "name": "Dorfstadl",
+    "opening_hours": "Mo-Su 16:00-01:00",
+    "phone": "+43 5444 51515",
+    "website": "http://www.dorfstadl.mathonerhof.at/"
+  }
+},
+{
+  "type": "node",
+  "id": 7022739199,
+  "lat": 47.0057305,
+  "lon": 10.2836273,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Waldbad Cafe"
+  }
+},
+{
+  "type": "node",
+  "id": 7104850253,
+  "lat": 47.0094300,
+  "lon": 10.2883121,
+  "tags": {
+    "alt_name": "Salz und Pfeffer",
+    "amenity": "restaurant",
+    "cuisine": "international;pizza",
+    "description": "takes no reservations (by design), just show up",
+    "name": "fire & ice",
+    "opening_hours": "Mo-Su 12:00-23:00",
+    "phone": "+43 5444 591856",
+    "website": "https://www.fireandice-ischgl.at/restaurant/"
+  }
+},
+{
+  "type": "node",
+  "id": 7104862854,
+  "lat": 47.0109309,
+  "lon": 10.2906583,
+  "tags": {
+    "addr:city": "Ischgl",
+    "addr:country": "AT",
+    "addr:housenumber": "62",
+    "addr:postcode": "6561",
+    "addr:street": "Dorfstraße",
+    "amenity": "restaurant",
+    "check_date:opening_hours": "2025-12-14",
+    "cuisine": "italian;pizza",
+    "name": "Höllboden",
+    "opening_hours": "Mo-Su 16:00-22:00",
+    "phone": "+435444 201 17 17",
+    "website": "https://www.hoellboden-ischgl.at/"
+  }
+},
+{
+  "type": "node",
+  "id": 7104873750,
+  "lat": 47.0095933,
+  "lon": 10.2891184,
+  "tags": {
+    "addr:city": "Ischgl",
+    "addr:country": "AT",
+    "addr:housenumber": "74",
+    "addr:postcode": "6561",
+    "addr:street": "Dorfstraße",
+    "alt_name": "Bära-Falla",
+    "amenity": "restaurant",
+    "check_date:opening_hours": "2023-12-19",
+    "cuisine": "italian;pizza",
+    "name": "Bärafalla",
+    "opening_hours:signed": "no",
+    "phone": "+43 5444 5223",
+    "website": "http://sporthotel-silvretta.at/silvretta-plus/#baerafolla"
+  }
+},
+{
+  "type": "node",
+  "id": 7104873751,
+  "lat": 47.0082622,
+  "lon": 10.2878688,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "austrian;pizza",
+    "name": "Weinstube",
+    "phone": "+43 5444 5633",
+    "website": "http://www.schlosshotel-ischgl.com/en/gourmet-fine-dining/weinstube.html"
+  }
+},
+{
+  "type": "node",
+  "id": 7104875645,
+  "lat": 47.0168623,
+  "lon": 10.2946037,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "international;pizza;burger",
+    "name": "Castello Bar & Bistro",
+    "opening_hours": "Mo-Su 18:00-21:30",
+    "phone": "+43 5444 5746",
+    "website": "https://www.castello-ischgl.com"
+  }
+},
+{
+  "type": "node",
+  "id": 7183881241,
+  "lat": 46.9569193,
+  "lon": 10.2589229,
+  "tags": {
+    "ele": "2891",
+    "name": "Blauer Kopf",
+    "natural": "peak",
+    "source": "basemap"
+  }
+},
+{
+  "type": "node",
+  "id": 7700346304,
+  "lat": 46.9841620,
+  "lon": 10.2357885,
+  "tags": {
+    "amenity": "parking"
+  }
+},
+{
+  "type": "node",
+  "id": 8536922752,
+  "lat": 47.0105679,
+  "lon": 10.2908499,
+  "tags": {
+    "amenity": "bar",
+    "brewery": "yes",
+    "name": "Bar 67",
+    "website": "https://www.post-ischgl.com/kulinarium/hotelbar-67/"
+  }
+},
+{
+  "type": "node",
+  "id": 8634888059,
+  "lat": 46.9588058,
+  "lon": 10.3986387,
+  "tags": {
+    "amenity": "parking"
+  }
+},
+{
+  "type": "node",
+  "id": 8869359055,
+  "lat": 47.0156128,
+  "lon": 10.2969398,
+  "tags": {
+    "amenity": "toilets"
+  }
+},
+{
+  "type": "node",
+  "id": 9026298916,
+  "lat": 47.0084411,
+  "lon": 10.2853048,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Salnerhof",
+    "opening_hours": "Mo-Su 12:30-22:30"
+  }
+},
+{
+  "type": "node",
+  "id": 9026299531,
+  "lat": 47.0090112,
+  "lon": 10.2875725,
+  "tags": {
+    "addr:city": "Ischgl",
+    "addr:country": "AT",
+    "addr:housenumber": "79",
+    "addr:postcode": "6561",
+    "addr:street": "Dorfstraße",
+    "amenity": "restaurant",
+    "check_date:opening_hours": "2024-12-20",
+    "name": "Plangger Delikatessen",
+    "opening_hours": "Mo-Sa 10:00-19:00; Su,PH 13:00-19:00",
+    "website": "https://www.plangger.net/standorte/ischgl/"
+  }
+},
+{
+  "type": "node",
+  "id": 9028151651,
+  "lat": 47.0093141,
+  "lon": 10.2879415,
+  "tags": {
+    "amenity": "pub",
+    "check_date:opening_hours": "2023-12-19",
+    "name": "Winkler",
+    "opening_hours:signed": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 9047692053,
+  "lat": 46.9989666,
+  "lon": 10.4061239,
+  "tags": {
+    "ele": "2743",
+    "name": "Matthäuskopf",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 9442372317,
+  "lat": 47.0118697,
+  "lon": 10.2934451,
+  "tags": {
+    "amenity": "toilets",
+    "fee": "no",
+    "survey:date": "2022-01-23",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 9506977630,
+  "lat": 46.9892747,
+  "lon": 10.2457144,
+  "tags": {
+    "addr:city": "Ischgl",
+    "addr:housenumber": "28",
+    "addr:postcode": "6562",
+    "addr:street": "Mathoner Straße",
+    "amenity": "restaurant",
+    "check_date:opening_hours": "2025-12-18",
+    "cuisine": "steak_house",
+    "level": "0",
+    "name": "Bodega",
+    "opening_hours:signed": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 9719257190,
+  "lat": 47.0106955,
+  "lon": 10.2877372,
+  "tags": {
+    "access": "yes",
+    "amenity": "parking",
+    "fee": "yes",
+    "layer": "-1",
+    "name": "Silvrettagarage",
+    "parking": "underground"
+  }
+},
+{
+  "type": "node",
+  "id": 10191007038,
+  "lat": 47.0141773,
+  "lon": 10.2918700,
+  "tags": {
+    "amenity": "toilets",
+    "note": "Zugang über Parkgarage"
+  }
+},
+{
+  "type": "node",
+  "id": 10272913850,
+  "lat": 46.9715142,
+  "lon": 10.2925452,
+  "tags": {
+    "access": "yes",
+    "amenity": "toilets",
+    "toilets:disposal": "flush",
+    "unisex": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 10594952415,
+  "lat": 46.9806490,
+  "lon": 10.3165170,
+  "tags": {
+    "emergency": "mountain_rescue",
+    "name": "Pisten- & Rettungsdienst",
+    "phone": "+43 5444 606 600"
+  }
+},
+{
+  "type": "node",
+  "id": 10780304657,
+  "lat": 46.9874107,
+  "lon": 10.2426828,
+  "tags": {
+    "addr:postcode": "6562",
+    "amenity": "restaurant",
+    "cuisine": "austrian;pizza",
+    "diet:vegan": "yes",
+    "diet:vegetarian": "yes",
+    "name": "Glöckner",
+    "opening_hours": "Mo-Su 08:00-22:30",
+    "website": "https://www.gloeckner-ischgl.at/residenz-hotel-gloeckner/hotel-gloeckner/kulinarik/"
+  }
+},
+{
+  "type": "node",
+  "id": 10780313669,
+  "lat": 46.9881848,
+  "lon": 10.2428081,
+  "tags": {
+    "amenity": "restaurant",
+    "check_date:opening_hours": "2024-12-20",
+    "cuisine": "international;pizza",
+    "name": "Föhre",
+    "opening_hours:signed": "no",
+    "website": "https://foehre.at/en/restaurant-pizzeria/"
+  }
+},
+{
+  "type": "node",
+  "id": 10976974138,
+  "lat": 47.0114785,
+  "lon": 10.3614508,
+  "tags": {
+    "ele": "2856",
+    "name": "Riererkopf",
+    "natural": "peak",
+    "source": "basemap"
+  }
+},
+{
+  "type": "node",
+  "id": 10976974139,
+  "lat": 47.0254035,
+  "lon": 10.3602825,
+  "tags": {
+    "description": "nach Süden hin keine erhebliche Prominenz, nur von Norden sieht er bemerkenswert aus",
+    "ele": "2640",
+    "name": "Hühnerbergkopf",
+    "natural": "peak",
+    "note": "der in der ÖK50 verzeichnete Vermessungsstein ist im Luftbild und im TIRIS Surface model klar zu sehen",
+    "source": "ÖK50"
+  }
+},
+{
+  "type": "node",
+  "id": 10980733613,
+  "lat": 46.9443979,
+  "lon": 10.2437474,
+  "tags": {
+    "ele": "2871",
+    "name": "Bidnerspitze",
+    "natural": "peak",
+    "source": "basemap",
+    "wikidata": "Q21878850"
+  }
+},
+{
+  "type": "node",
+  "id": 10980733639,
+  "lat": 46.9535306,
+  "lon": 10.2570113,
+  "tags": {
+    "ele": "2903",
+    "name": "Zirmli",
+    "natural": "peak",
+    "source": "basemap"
+  }
+},
+{
+  "type": "node",
+  "id": 10980868507,
+  "lat": 46.9469411,
+  "lon": 10.2461756,
+  "tags": {
+    "ele": "2771",
+    "name": "Dreiköpflscharte",
+    "natural": "saddle",
+    "source": "ÖK50;basemap"
+  }
+},
+{
+  "type": "node",
+  "id": 10980868508,
+  "lat": 46.9403190,
+  "lon": 10.2480537,
+  "tags": {
+    "ele": "2733",
+    "name": "Bidnerscharte",
+    "natural": "saddle",
+    "source": "ÖK50;basemap"
+  }
+},
+{
+  "type": "node",
+  "id": 11201562093,
+  "lat": 46.9890276,
+  "lon": 10.2471014,
+  "tags": {
+    "addr:city": "Mathon/Ischgl",
+    "addr:housenumber": "75",
+    "addr:postcode": "6562",
+    "addr:street": "Silvrettastraße",
+    "amenity": "restaurant",
+    "cuisine": "burger;austrian;american;international;dessert",
+    "email": "info@route75.restaurant",
+    "name": "Restaurant Route 75",
+    "outdoor_seating": "yes",
+    "phone": "+43 5444 5176",
+    "website": "https://route75.restaurant/",
+    "website:menu": "https://route75.restaurant/wp-content/uploads/2023/07/Speisekarte-1.pdf"
+  }
+},
+{
+  "type": "node",
+  "id": 11443129515,
+  "lat": 47.0123793,
+  "lon": 10.2932933,
+  "tags": {
+    "amenity": "bar",
+    "check_date:opening_hours": "2023-12-22",
+    "indoor_seating": "yes",
+    "name": "Freeride",
+    "opening_hours:signed": "no",
+    "outdoor_seating": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11502413269,
+  "lat": 46.9888750,
+  "lon": 10.2468720,
+  "tags": {
+    "amenity": "restaurant",
+    "contact:instagram": "restaurant_route75",
+    "cuisine": "burger",
+    "diet:vegan": "yes",
+    "name": "Route 75 Food Trailer",
+    "opening_hours": "Th-Tu 16:00-21:00",
+    "seasonal": "summer",
+    "website": "https://route75.restaurant/"
+  }
+},
+{
+  "type": "node",
+  "id": 12040678065,
+  "lat": 46.9906888,
+  "lon": 10.3931167,
+  "tags": {
+    "ele": "2713",
+    "name": "Spatlaskopf",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12040710092,
+  "lat": 46.9465898,
+  "lon": 10.3239575,
+  "tags": {
+    "ele": "2543",
+    "name": "Pischakopf",
+    "natural": "peak",
+    "wikidata": "Q22378859"
+  }
+},
+{
+  "type": "node",
+  "id": 12040710147,
+  "lat": 46.9582912,
+  "lon": 10.4143677,
+  "tags": {
+    "ele": "1837",
+    "name": "Groass Mutta",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12040710237,
+  "lat": 46.9660972,
+  "lon": 10.4018090,
+  "tags": {
+    "ele": "2100",
+    "name": "Piz Urezza",
+    "natural": "peak",
+    "summit:cross": "true",
+    "summit:register": "true",
+    "wikidata": "Q22390036"
+  }
+},
+{
+  "type": "node",
+  "id": 12040710468,
+  "lat": 46.9481781,
+  "lon": 10.3348475,
+  "tags": {
+    "ele": "2687",
+    "name": "Motter Köpf",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12040710498,
+  "lat": 46.9497813,
+  "lon": 10.3319632,
+  "tags": {
+    "ele": "2710",
+    "name": "Piz Val Matruga",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12040710536,
+  "lat": 46.9343002,
+  "lon": 10.3680162,
+  "tags": {
+    "ele": "2163",
+    "name": "Zigerköpfli",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12040710608,
+  "lat": 46.9511927,
+  "lon": 10.3416352,
+  "tags": {
+    "ele": "2800",
+    "name": "Piz Crappa Grischa",
+    "natural": "peak",
+    "wikidata": "Q22383940"
+  }
+},
+{
+  "type": "node",
+  "id": 12040710771,
+  "lat": 46.9609235,
+  "lon": 10.3797243,
+  "tags": {
+    "ele": "2076",
+    "name": "Mot Salatsch",
+    "natural": "peak",
+    "wikidata": "Q22405377"
+  }
+},
+{
+  "type": "node",
+  "id": 12040710878,
+  "lat": 46.9795440,
+  "lon": 10.3879129,
+  "tags": {
+    "ele": "2371",
+    "name": "Piler",
+    "natural": "peak",
+    "wikidata": "Q22697731"
+  }
+},
+{
+  "type": "node",
+  "id": 12040710888,
+  "lat": 46.9624760,
+  "lon": 10.4053827,
+  "tags": {
+    "ele": "1791",
+    "name": "Motta da Stavlas",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12040718895,
+  "lat": 46.9789267,
+  "lon": 10.3405314,
+  "tags": {
+    "ele": "2730",
+    "name": "Ausser Viderjoch",
+    "natural": "saddle"
+  }
+},
+{
+  "type": "node",
+  "id": 12040718999,
+  "lat": 46.9518345,
+  "lon": 10.4075289,
+  "tags": {
+    "ele": "2135",
+    "name": "Fuorcla Curschiglias",
+    "natural": "saddle"
+  }
+},
+{
+  "type": "node",
+  "id": 12040719113,
+  "lat": 46.9540920,
+  "lon": 10.4138457,
+  "tags": {
+    "ele": "2117",
+    "name": "Fuorcla d'Ars",
+    "natural": "saddle"
+  }
+},
+{
+  "type": "node",
+  "id": 12040719115,
+  "lat": 46.9753201,
+  "lon": 10.3375747,
+  "tags": {
+    "ele": "2751",
+    "name": "Idjoch",
+    "natural": "saddle"
+  }
+},
+{
+  "type": "node",
+  "id": 12040719221,
+  "lat": 46.9908849,
+  "lon": 10.3679486,
+  "tags": {
+    "ele": "2673",
+    "name": "Westliches Visnitzjoch",
+    "natural": "saddle"
+  }
+},
+{
+  "type": "node",
+  "id": 12040719351,
+  "lat": 46.9573970,
+  "lon": 10.3290870,
+  "tags": {
+    "ele": "2689",
+    "name": "Inner Viderjoch",
+    "natural": "saddle"
+  }
+},
+{
+  "type": "node",
+  "id": 12040719428,
+  "lat": 46.9865090,
+  "lon": 10.3460847,
+  "tags": {
+    "ele": "2757",
+    "name": "Flimjoch",
+    "natural": "saddle"
+  }
+},
+{
+  "type": "node",
+  "id": 12040719439,
+  "lat": 46.9858324,
+  "lon": 10.3953880,
+  "tags": {
+    "ele": "2541",
+    "name": "Fuorcla",
+    "natural": "saddle"
+  }
+},
+{
+  "type": "node",
+  "id": 12143820651,
+  "lat": 46.9733864,
+  "lon": 10.3060180,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 12152179115,
+  "lat": 47.0041316,
+  "lon": 10.3532997,
+  "tags": {
+    "name": "Vesulscharte",
+    "natural": "saddle"
+  }
+},
+{
+  "type": "node",
+  "id": 12431384542,
+  "lat": 47.0130895,
+  "lon": 10.2887301,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "italian",
+    "name": "Trattoria Silvretta",
+    "opening_hours": "Mo-Su 09:30-23:00"
+  }
+},
+{
+  "type": "node",
+  "id": 12431391499,
+  "lat": 47.0120069,
+  "lon": 10.2906138,
+  "tags": {
+    "amenity": "fast_food",
+    "cuisine": "kebab",
+    "name": "Kebab Corner",
+    "opening_hours": "Mo-Su 12:00-03:00"
+  }
+},
+{
+  "type": "node",
+  "id": 12431420726,
+  "lat": 47.0096802,
+  "lon": 10.2896533,
+  "tags": {
+    "amenity": "restaurant",
+    "check_date:opening_hours": "2024-12-18",
+    "name": "Bistro Guxa",
+    "opening_hours:signed": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 13101219301,
+  "lat": 46.9794413,
+  "lon": 10.3394111,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 13108467350,
+  "lat": 46.9511925,
+  "lon": 10.3751042,
+  "tags": {
+    "amenity": "toilets"
+  }
+},
+{
+  "type": "node",
+  "id": 13386342227,
+  "lat": 47.0214707,
+  "lon": 10.3033374,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "pizza",
+    "name": "Alpenstern",
+    "opening_hours": "Mo-Su 17:00-19:30"
+  }
+},
+{
+  "type": "node",
+  "id": 13699217439,
+  "lat": 46.9522024,
+  "lon": 10.3487466,
+  "tags": {
+    "ele": "2758",
+    "name": "Piz Ot",
+    "natural": "peak",
+    "wikidata": "Q22388252"
+  }
+},
+{
+  "type": "way",
+  "id": 26256701,
+  "center": {
+    "lat": 46.9599286,
+    "lon": 10.4017211
+  },
+  "tags": {
+    "amenity": "parking"
+  }
+},
+{
+  "type": "way",
+  "id": 32347016,
+  "center": {
+    "lat": 46.9739052,
+    "lon": 10.3658605
+  },
+  "tags": {
+    "name": "69",
+    "oneway": "yes",
+    "piste:difficulty": "easy",
+    "piste:grooming": "classic",
+    "piste:type": "snow_park",
+    "ref": "69"
+  }
+},
+{
+  "type": "way",
+  "id": 51030778,
+  "center": {
+    "lat": 46.9715988,
+    "lon": 10.2923701
+  },
+  "tags": {
+    "addr:city": "Ischgl",
+    "addr:country": "AT",
+    "addr:housenumber": "2",
+    "addr:postcode": "6561",
+    "addr:street": "Paznauner Thaja",
+    "amenity": "restaurant",
+    "bar": "yes",
+    "building": "yes",
+    "cuisine": "regional",
+    "name": "Paznauner Thaya",
+    "note": "angesagteste Partyhütte in Ischgl",
+    "website": "https://www.ischgl.com/skihuette-paznaunerthaya-tirol.de.htm"
+  }
+},
+{
+  "type": "way",
+  "id": 51031829,
+  "center": {
+    "lat": 46.9824597,
+    "lon": 10.3174132
+  },
+  "tags": {
+    "amenity": "restaurant",
+    "building": "yes",
+    "cuisine": "regional",
+    "email": "restaurant@silvretta.at",
+    "indoor_seating": "yes",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Idalp-Panorama",
+    "outdoor_seating": "yes",
+    "phone": "+43 5444 606813",
+    "smoking": "separated",
+    "toilets:wheelchair": "yes",
+    "website": "https://www.ischgl.com/bergrestaurant-idalp-tirol.de.htm",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
+  "id": 51031836,
+  "center": {
+    "lat": 46.9821420,
+    "lon": 10.3159830
+  },
+  "tags": {
+    "addr:city": "Ischgl",
+    "addr:country": "AT",
+    "addr:housenumber": "7",
+    "addr:postcode": "6561",
+    "addr:street": "Pardatsch-Idalpe",
+    "amenity": "restaurant",
+    "building": "yes",
+    "cuisine": "italian;burger;regional;sandwich",
+    "ele": "2300",
+    "email": "restaurant@silvretta.at",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Alpenhaus",
+    "phone": "+43 5444 606844",
+    "smoking": "separated",
+    "website": "https://www.ischgl.com/bergrestaurant-alpenhaus-tirol.de.htm",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
+  "id": 54793985,
+  "center": {
+    "lat": 47.0116826,
+    "lon": 10.2877385
+  },
+  "tags": {
+    "access": "yes",
+    "amenity": "parking",
+    "charge": "5 EUR",
+    "fee": "yes",
+    "name": "Silvrettaparkplatz Ost (P2)",
+    "opening_hours": "Mo-Su 07:00-24:00",
+    "parking": "surface",
+    "surface": "asphalt",
+    "website": "https://www.ischgl.com/de/reise-planen/ischgl-a-z/silvrettaparkplatz-ost_infra_100003290"
+  }
+},
+{
+  "type": "way",
+  "id": 86669607,
+  "center": {
+    "lat": 47.0093510,
+    "lon": 10.2876738
+  },
+  "tags": {
+    "addr:city": "Ischgl",
+    "addr:country": "AT",
+    "addr:housenumber": "84",
+    "addr:postcode": "6561",
+    "addr:street": "Dorfstraße",
+    "amenity": "bar",
+    "building": "yes",
+    "check_date:opening_hours": "2023-12-19",
+    "name": "Pazze Nova",
+    "opening_hours:signed": "no",
+    "source": "geoimage.at"
+  }
+},
+{
+  "type": "way",
+  "id": 137093967,
+  "center": {
+    "lat": 47.0106619,
+    "lon": 10.2866202
+  },
+  "tags": {
+    "access": "yes",
+    "amenity": "parking",
+    "fee": "yes",
+    "name": "Silvrettaparkplatz West P1",
+    "parking": "surface",
+    "source": "GeoImage.at"
+  }
+},
+{
+  "type": "way",
+  "id": 138957448,
+  "center": {
+    "lat": 46.9700500,
+    "lon": 10.3530240
+  },
+  "tags": {
+    "amenity": "restaurant",
+    "building": "yes",
+    "cuisine": "regional",
+    "email": "rest.salaas@bergbahnen-samnaun.ch",
+    "name": "Salaas",
+    "phone": "+41 81 861 86 91",
+    "website": "https://www.ischgl.com/skihuette-bergrestaurant-salaas-schweiz.de.htm"
+  }
+},
+{
+  "type": "way",
+  "id": 138957514,
+  "center": {
+    "lat": 46.9421423,
+    "lon": 10.3580186
+  },
+  "tags": {
+    "addr:city": "Samnaun Dorf",
+    "addr:country": "CH",
+    "addr:housenumber": "47",
+    "addr:postcode": "7563",
+    "addr:street": "Dorfstrasse",
+    "amenity": "restaurant",
+    "building": "yes",
+    "name": "Camona",
+    "stars": "3",
+    "tourism": "hotel",
+    "website": "https://www.camona.ch/"
+  }
+},
+{
+  "type": "way",
+  "id": 138957581,
+  "center": {
+    "lat": 46.9859153,
+    "lon": 10.3854794
+  },
+  "tags": {
+    "amenity": "restaurant",
+    "building": "yes",
+    "cuisine": "regional;italian;chicken",
+    "ele": "2380",
+    "email": "rest.alp.bella@bergbahnen-samnaun.ch",
+    "name": "Alp Bella",
+    "phone": "+41 81 868 57 83",
+    "place": "isolated_dwelling"
+  }
+},
+{
+  "type": "way",
+  "id": 138957789,
+  "center": {
+    "lat": 46.9786714,
+    "lon": 10.3730465
+  },
+  "tags": {
+    "addr:city": "Samnaun Dorf",
+    "addr:housenumber": "56",
+    "addr:postcode": "7563",
+    "addr:street": "Alptriderstrasse",
+    "amenity": "restaurant",
+    "building": "yes",
+    "cuisine": "regional;pizza",
+    "name": "Alp Trida",
+    "smoking": "separated"
+  }
+},
+{
+  "type": "way",
+  "id": 138957796,
+  "center": {
+    "lat": 46.9523443,
+    "lon": 10.3705516
+  },
+  "tags": {
+    "addr:city": "Samnaun Dorf",
+    "addr:country": "CH",
+    "addr:housenumber": "4",
+    "addr:postcode": "7563",
+    "addr:street": "Crestasweg",
+    "amenity": "restaurant",
+    "building": "hotel",
+    "contact:email": "info@soldanella-sonneck.ch",
+    "contact:website": "http://www.soldanella-sonneck.ch/",
+    "name": "Hotel Restaurant Soldanella",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 138957802,
+  "center": {
+    "lat": 46.9521651,
+    "lon": 10.3710263
+  },
+  "tags": {
+    "amenity": "restaurant",
+    "building": "hotel",
+    "contact:email": "info@soldanella-sonneck.ch",
+    "contact:website": "http://www.soldanella-sonneck.ch/",
+    "name": "Hotel Restaurant Sonneck",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 138957834,
+  "center": {
+    "lat": 46.9699403,
+    "lon": 10.3670877
+  },
+  "tags": {
+    "addr:city": "Samnaun Dorf",
+    "addr:housenumber": "78",
+    "addr:postcode": "7563",
+    "addr:street": "Alptriderstrasse",
+    "amenity": "restaurant",
+    "building": "yes",
+    "internet_access": "wlan",
+    "name": "Sattel"
+  }
+},
+{
+  "type": "way",
+  "id": 138957843,
+  "center": {
+    "lat": 46.9416696,
+    "lon": 10.3568466
+  },
+  "tags": {
+    "addr:city": "Samnaun Dorf",
+    "addr:country": "CH",
+    "addr:housenumber": "55",
+    "addr:postcode": "7563",
+    "addr:street": "Dorfstrasse",
+    "amenity": "restaurant",
+    "building": "yes",
+    "duty_free": "yes",
+    "name": "Schmuggler-Alm",
+    "shop": "yes",
+    "website": "https://www.schmuggleralm.ch/"
+  }
+},
+{
+  "type": "way",
+  "id": 209224207,
+  "center": {
+    "lat": 47.0062445,
+    "lon": 10.2833137
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "parking",
+    "parking": "surface"
+  }
+},
+{
+  "type": "way",
+  "id": 209395145,
+  "center": {
+    "lat": 47.0083279,
+    "lon": 10.2874321
+  },
+  "tags": {
+    "amenity": "bar",
+    "building": "yes",
+    "check_date:opening_hours": "2023-12-19",
+    "name": "Romatic Champagner Hütt'n",
+    "opening_hours:signed": "no",
+    "website": "https://www.schlosshotel-ischgl.com/nightlife/champagnerhuette.html"
+  }
+},
+{
+  "type": "way",
+  "id": 209395176,
+  "center": {
+    "lat": 47.0083042,
+    "lon": 10.2869298
+  },
+  "tags": {
+    "addr:city": "Ischgl",
+    "addr:country": "AT",
+    "addr:housenumber": "91",
+    "addr:postcode": "6561",
+    "addr:street": "Dorfstraße",
+    "amenity": "restaurant",
+    "building": "yes",
+    "check_date:opening_hours": "2023-12-19",
+    "cuisine": "regional",
+    "name": "Trofana Alm",
+    "opening_hours:signed": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 209398904,
+  "center": {
+    "lat": 47.0121736,
+    "lon": 10.2902866
+  },
+  "tags": {
+    "addr:city": "Ischgl",
+    "addr:country": "AT",
+    "addr:housenumber": "12",
+    "addr:postcode": "6561",
+    "addr:street": "Bachweg",
+    "amenity": "restaurant",
+    "building": "yes",
+    "check_date:opening_hours": "2024-12-18",
+    "name": "Loba",
+    "opening_hours:signed": "no",
+    "tourism": "apartment",
+    "website": "https://www.loba-ischgl.at/"
+  }
+},
+{
+  "type": "way",
+  "id": 209630142,
+  "center": {
+    "lat": 47.0267225,
+    "lon": 10.3096216
+  },
+  "tags": {
+    "addr:city": "Ischgl",
+    "addr:country": "AT",
+    "addr:housenumber": "5",
+    "addr:postcode": "6561",
+    "addr:street": "Vergrössweg",
+    "amenity": "restaurant",
+    "building": "hotel",
+    "name": "Hotel - Restaurant Talblick"
+  }
+},
+{
+  "type": "way",
+  "id": 233788613,
+  "center": {
+    "lat": 46.9582618,
+    "lon": 10.4027882
+  },
+  "tags": {
+    "amenity": "parking"
+  }
+},
+{
+  "type": "way",
+  "id": 246634811,
+  "center": {
+    "lat": 46.9532993,
+    "lon": 10.2829653
+  },
+  "tags": {
+    "addr:postcode": "6561",
+    "amenity": "restaurant",
+    "building": "yes",
+    "cuisine": "regional",
+    "diet:vegan": "yes",
+    "name": "Bergrestaurant Gampenalpe",
+    "opening_hours": "Mo-Su 08:30-16:00",
+    "phone": "+435444606"
+  }
+},
+{
+  "type": "way",
+  "id": 246649713,
+  "center": {
+    "lat": 46.9806866,
+    "lon": 10.3142138
+  },
+  "tags": {
+    "addr:city": "Ischgl",
+    "addr:country": "AT",
+    "addr:housenumber": "8",
+    "addr:place": "Pardatsch-Idalpe",
+    "addr:postcode": "6561",
+    "amenity": "restaurant",
+    "at_bev:addr_date": "2017-10-01",
+    "building": "yes",
+    "cuisine": "regional",
+    "diet:vegan": "yes",
+    "diet:vegetarian": "yes",
+    "name": "Vider Alp"
+  }
+},
+{
+  "type": "way",
+  "id": 246697475,
+  "center": {
+    "lat": 46.9636432,
+    "lon": 10.2312593
+  },
+  "tags": {
+    "amenity": "restaurant",
+    "building": "yes",
+    "cuisine": "regional",
+    "name": "Lareinalm",
+    "phone": "+43 5444 51027",
+    "website": "https://lareinalpe.at/larein-alpe/"
+  }
+},
+{
+  "type": "way",
+  "id": 263255820,
+  "center": {
+    "lat": 47.0000864,
+    "lon": 10.4151541
+  },
+  "tags": {
+    "building": "yes",
+    "ele": "2440",
+    "name": "Untermalfrag Zollhütte",
+    "ref:refuges.info": "5198",
+    "source:ele": "Tiris: contour lines",
+    "tourism": "alpine_hut"
+  }
+},
+{
+  "type": "way",
+  "id": 289933130,
+  "center": {
+    "lat": 46.9423156,
+    "lon": 10.3620990
+  },
+  "tags": {
+    "amenity": "parking",
+    "parking": "surface",
+    "surface": "paved"
+  }
+},
+{
+  "type": "way",
+  "id": 289933131,
+  "center": {
+    "lat": 46.9417031,
+    "lon": 10.3621111
+  },
+  "tags": {
+    "amenity": "parking",
+    "parking": "surface",
+    "surface": "unpaved"
+  }
+},
+{
+  "type": "way",
+  "id": 298686920,
+  "center": {
+    "lat": 46.9896093,
+    "lon": 10.2466000
+  },
+  "tags": {
+    "access": "private",
+    "amenity": "parking",
+    "operator": "Familie Kathrein",
+    "parking": "surface"
+  }
+},
+{
+  "type": "way",
+  "id": 298686921,
+  "center": {
+    "lat": 46.9895726,
+    "lon": 10.2464489
+  },
+  "tags": {
+    "access": "private",
+    "amenity": "parking",
+    "operator": "Familie Kathrein",
+    "parking": "surface"
+  }
+},
+{
+  "type": "way",
+  "id": 301022413,
+  "center": {
+    "lat": 47.0085179,
+    "lon": 10.2960512
+  },
+  "tags": {
+    "bicycle": "no",
+    "bridge": "yes",
+    "bridge:structure": "simple-suspension",
+    "foot": "yes",
+    "highway": "path",
+    "layer": "1",
+    "name": "Hängebrücke Kitzloch",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "way",
+  "id": 320667543,
+  "center": {
+    "lat": 47.0100910,
+    "lon": 10.2884610
+  },
+  "tags": {
+    "access": "no",
+    "amenity": "parking",
+    "note": "Halteverbot; gesamter Platz",
+    "parking": "surface"
+  }
+},
+{
+  "type": "way",
+  "id": 320667544,
+  "center": {
+    "lat": 47.0097540,
+    "lon": 10.2887368
+  },
+  "tags": {
+    "access": "no",
+    "amenity": "parking",
+    "parking": "surface"
+  }
+},
+{
+  "type": "way",
+  "id": 320667551,
+  "center": {
+    "lat": 47.0139504,
+    "lon": 10.2949183
+  },
+  "tags": {
+    "amenity": "parking",
+    "motor_vehicle": "no",
+    "parking": "lane",
+    "surface": "asphalt",
+    "taxi": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 320667552,
+  "center": {
+    "lat": 47.0138013,
+    "lon": 10.2949918
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "parking",
+    "fee": "no",
+    "orientation": "perpendicular",
+    "parking": "street_side",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 320667554,
+  "center": {
+    "lat": 47.0141430,
+    "lon": 10.2951734
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "parking",
+    "fee": "no",
+    "orientation": "perpendicular",
+    "parking": "street_side",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 437032287,
+  "center": {
+    "lat": 47.0143442,
+    "lon": 10.2923222
+  },
+  "tags": {
+    "amenity": "parking",
+    "capacity:disabled": "2",
+    "fixme": "ist das der parkplatz am dach fürs gemeindeamt?",
+    "layer": "1",
+    "level": "5",
+    "maxstay:conditional": "90 @ (06:00-23:00)",
+    "parking": "surface"
+  }
+},
+{
+  "type": "way",
+  "id": 437032293,
+  "center": {
+    "lat": 47.0139494,
+    "lon": 10.2916993
+  },
+  "tags": {
+    "access": "yes",
+    "amenity": "parking",
+    "building": "yes",
+    "fee": "yes",
+    "layer": "-1",
+    "location": "surface",
+    "name": "Parking Lounge Ischgl",
+    "parking": "multi-storey",
+    "start_date": "2016",
+    "surface": "asphalt",
+    "website": "https://www.ischgl.com/de/more/information/ischgl-a-z/parking-lounge_az319728"
+  }
+},
+{
+  "type": "way",
+  "id": 471827638,
+  "center": {
+    "lat": 47.0110678,
+    "lon": 10.2876673
+  },
+  "tags": {
+    "access": "yes",
+    "amenity": "toilets",
+    "building": "toilets",
+    "fee": "yes",
+    "female": "yes",
+    "male": "yes",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
+  "id": 681574390,
+  "center": {
+    "lat": 46.9869307,
+    "lon": 10.3324407
+  },
+  "tags": {
+    "lit": "no",
+    "name": "Funpark",
+    "oneway": "yes",
+    "piste:grooming": "classic",
+    "piste:type": "snow_park"
+  }
+},
+{
+  "type": "way",
+  "id": 724801945,
+  "center": {
+    "lat": 47.0150664,
+    "lon": 10.2952682
+  },
+  "tags": {
+    "access": "yes",
+    "amenity": "parking",
+    "fee": "yes",
+    "name": "Florianparkplatz P3",
+    "parking": "surface",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 724801946,
+  "center": {
+    "lat": 47.0121128,
+    "lon": 10.2934579
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "parking",
+    "fee": "no",
+    "parking": "surface"
+  }
+},
+{
+  "type": "way",
+  "id": 724811886,
+  "center": {
+    "lat": 47.0115234,
+    "lon": 10.2888398
+  },
+  "tags": {
+    "access": "yes",
+    "amenity": "parking",
+    "fee": "no",
+    "parking": "surface"
+  }
+},
+{
+  "type": "way",
+  "id": 766763694,
+  "center": {
+    "lat": 47.0109396,
+    "lon": 10.2883319
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "parking",
+    "fee": "yes",
+    "parking": "surface"
+  }
+},
+{
+  "type": "way",
+  "id": 913842174,
+  "center": {
+    "lat": 46.9432654,
+    "lon": 10.3584425
+  },
+  "tags": {
+    "access": "yes",
+    "amenity": "toilets",
+    "building": "toilets",
+    "centralkey": "eurokey",
+    "changing_table": "no",
+    "fee": "yes",
+    "opening_hours": "24/7",
+    "toilets:disposal": "flush",
+    "unisex": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 913842793,
+  "center": {
+    "lat": 46.9455287,
+    "lon": 10.3621921
+  },
+  "tags": {
+    "access": "yes",
+    "amenity": "toilets",
+    "building": "toilets",
+    "centralkey": "eurokey",
+    "changing_table": "no",
+    "fee": "yes",
+    "opening_hours": "24/7",
+    "toilets:disposal": "flush",
+    "unisex": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 913843537,
+  "center": {
+    "lat": 46.9426921,
+    "lon": 10.3621419
+  },
+  "tags": {
+    "access": "yes",
+    "amenity": "toilets",
+    "building": "toilets",
+    "centralkey": "eurokey",
+    "changing_table": "no",
+    "fee": "yes",
+    "opening_hours": "24/7",
+    "toilets:disposal": "flush",
+    "unisex": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 919656131,
+  "center": {
+    "lat": 47.0103759,
+    "lon": 10.2881842
+  },
+  "tags": {
+    "access": "private",
+    "amenity": "parking",
+    "parking": "surface"
+  }
+},
+{
+  "type": "way",
+  "id": 956125370,
+  "center": {
+    "lat": 47.0105849,
+    "lon": 10.2915176
+  },
+  "tags": {
+    "access": "permit",
+    "amenity": "parking",
+    "fee": "no",
+    "operator": "Hotel Post",
+    "operator:type": "private",
+    "parking": "surface",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1122914806,
+  "center": {
+    "lat": 47.0086141,
+    "lon": 10.2844890
+  },
+  "tags": {
+    "access": "private",
+    "amenity": "parking",
+    "parking": "surface"
+  }
+},
+{
+  "type": "way",
+  "id": 1166163094,
+  "center": {
+    "lat": 46.9853823,
+    "lon": 10.2361421
+  },
+  "tags": {
+    "amenity": "parking",
+    "parking": "surface"
+  }
+},
+{
+  "type": "way",
+  "id": 1179655602,
+  "center": {
+    "lat": 46.9902958,
+    "lon": 10.2491056
+  },
+  "tags": {
+    "amenity": "parking",
+    "parking": "street_side"
+  }
+},
+{
+  "type": "way",
+  "id": 1179655605,
+  "center": {
+    "lat": 46.9893108,
+    "lon": 10.2471328
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "parking",
+    "parking": "surface"
+  }
+},
+{
+  "type": "way",
+  "id": 1179655606,
+  "center": {
+    "lat": 46.9884704,
+    "lon": 10.2453725
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "parking",
+    "fee": "no",
+    "parking": "surface"
+  }
+},
+{
+  "type": "way",
+  "id": 1211316661,
+  "center": {
+    "lat": 46.9422155,
+    "lon": 10.3573377
+  },
+  "tags": {
+    "amenity": "parking",
+    "parking": "street_side"
+  }
+},
+{
+  "type": "way",
+  "id": 1211316662,
+  "center": {
+    "lat": 46.9423635,
+    "lon": 10.3576140
+  },
+  "tags": {
+    "amenity": "parking",
+    "parking": "surface"
+  }
+},
+{
+  "type": "way",
+  "id": 1211316663,
+  "center": {
+    "lat": 46.9419149,
+    "lon": 10.3574790
+  },
+  "tags": {
+    "amenity": "parking"
+  }
+},
+{
+  "type": "way",
+  "id": 1211316664,
+  "center": {
+    "lat": 46.9512570,
+    "lon": 10.3752155
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "parking"
+  }
+},
+{
+  "type": "way",
+  "id": 1211316665,
+  "center": {
+    "lat": 46.9516400,
+    "lon": 10.3747137
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "parking"
+  }
+},
+{
+  "type": "way",
+  "id": 1211316667,
+  "center": {
+    "lat": 46.9497818,
+    "lon": 10.3701538
+  },
+  "tags": {
+    "amenity": "parking"
+  }
+},
+{
+  "type": "way",
+  "id": 1211316668,
+  "center": {
+    "lat": 46.9501431,
+    "lon": 10.3710920
+  },
+  "tags": {
+    "amenity": "parking"
+  }
+},
+{
+  "type": "way",
+  "id": 1211316681,
+  "center": {
+    "lat": 46.9446720,
+    "lon": 10.3605001
+  },
+  "tags": {
+    "amenity": "parking"
+  }
+},
+{
+  "type": "way",
+  "id": 1211316682,
+  "center": {
+    "lat": 46.9514205,
+    "lon": 10.3750904
+  },
+  "tags": {
+    "amenity": "parking"
+  }
+},
+{
+  "type": "way",
+  "id": 1211316683,
+  "center": {
+    "lat": 46.9524239,
+    "lon": 10.3749303
+  },
+  "tags": {
+    "amenity": "parking"
+  }
+},
+{
+  "type": "way",
+  "id": 1211316686,
+  "center": {
+    "lat": 46.9600066,
+    "lon": 10.4021754
+  },
+  "tags": {
+    "amenity": "parking"
+  }
+},
+{
+  "type": "way",
+  "id": 1211316687,
+  "center": {
+    "lat": 46.9602455,
+    "lon": 10.4027090
+  },
+  "tags": {
+    "amenity": "parking"
+  }
+},
+{
+  "type": "way",
+  "id": 1211316688,
+  "center": {
+    "lat": 46.9594149,
+    "lon": 10.3936523
+  },
+  "tags": {
+    "amenity": "parking"
+  }
+},
+{
+  "type": "relation",
+  "id": 14018452,
+  "center": {
+    "lat": 46.9422942,
+    "lon": 10.3564666
+  },
+  "tags": {
+    "amenity": "parking",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 16388519,
+  "center": {
+    "lat": 46.9458784,
+    "lon": 10.3625164
+  },
+  "tags": {
+    "amenity": "parking",
+    "parking": "surface",
+    "type": "multipolygon"
+  }
+}
+
+  ]
+}

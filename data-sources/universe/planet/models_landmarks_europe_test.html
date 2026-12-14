@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>SKI_MODELS - European landmarks</title>
+<style>
+  html, body { margin: 0; overflow: hidden; background: #c4e6a6; font-family: "Segoe UI", Arial, sans-serif; }
+  canvas { display: block; position: fixed; left: 0; top: 0; }
+  .lb { position: absolute; transform: translate(-50%, 0); font-size: 12px; font-weight: 600; color: #17351a;
+        text-align: center; white-space: nowrap; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 2px #fff; }
+  .lb small { display: block; font-weight: 400; font-size: 10px; color: #3a5a3a; }
+  #err { position: absolute; left: 4px; top: 4px; color: #b00000; background: rgba(255,255,255,.85); font: 12px monospace; white-space: pre; z-index: 5; }
+</style>
+</head>
+<body>
+<div id="err"></div>
+<script>
+  window.onerror = function (m, s, l) { document.getElementById('err').textContent += m + ' @' + l + '\n'; };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="models_landmarks_europe.js"></script>
+<script>
+(function () {
+  var q = {};
+  location.search.replace(/[?&]([^=&]+)=([^&]*)/g, function (_, a, b) { q[a] = b; });
+  var err = document.getElementById('err');
+  var names = Object.keys(window.SKI_MODELS || {});
+  if (q.only) names = q.only.split(',');
+  var from = +(q.from || 0), n = +(q.n || names.length);
+  names = names.slice(from, from + n);
+  var cols = +(q.cols || 9), rows = Math.ceil(names.length / cols);
+  var DX = 1.5, DZ = 2.5, EL = 35 * Math.PI / 180, AZ = 0, TURN = -(q.turn === undefined ? 22 : +q.turn) * Math.PI / 180;
+  var W = 0, H = 0;
+
+  var renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setClearColor(0xc4e6a6);
+  document.body.appendChild(renderer.domElement);
+
+  var scene = new THREE.Scene();
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x9fb88a, 0.58));
+  var sun = new THREE.DirectionalLight(0xfff4e0, 0.6);
+  sun.position.set(-4, 8, 6);
+  scene.add(sun);
+  var ground = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshLambertMaterial({ color: 0xbfe3a0 }));
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.y = -0.002;
+  scene.add(ground);
+
+  var items = [];
+  names.forEach(function (name, i) {
+    var x = (i % cols - (cols - 1) / 2) * DX, z = (Math.floor(i / cols) - (rows - 1) / 2) * DZ, tris = 0, label = name;
+    try {
+      var o = window.SKI_MODELS[name](THREE);
+      o.position.set(x, 0, z);
+      o.rotation.y = TURN; /* sheet only: a slight turn so one side is visible too */
+      scene.add(o);
+      if (o.userData.tick) o.userData.tick(1);
+      o.traverse(function (m) { if (m.isMesh) tris += m.geometry.attributes.position.count / 3; });
+      /* exact size from the vertices, measured before the sheet-only turn */
+      o.rotation.y = 0; o.position.set(0, 0, 0); o.updateMatrixWorld(true);
+      var b = new THREE.Box3(), pv = new THREE.Vector3();
+      o.traverse(function (m) {
+        if (!m.isMesh) return;
+        var pa = m.geometry.attributes.position;
+        for (var j = 0; j < pa.count; j++) b.expandByPoint(pv.fromBufferAttribute(pa, j).applyMatrix4(m.matrixWorld));
+      });
+      o.rotation.y = TURN; o.position.set(x, 0, z);
+      var s = b.getSize(new THREE.Vector3());
+      label = name + '<small>' + tris + ' tris' + (o.userData.tick ? ' / tick' : '') + ' / ' +
+        s.x.toFixed(2) + ' x ' + s.y.toFixed(2) + ' x ' + s.z.toFixed(2) + (Math.abs(b.min.y) > 0.01 ? ' / minY ' + b.min.y.toFixed(2) : '') + '</small>';
+    } catch (e) {
+      err.textContent += name + ': ' + (e && e.stack || e) + '\n';
+      label = name + '<small>ERROR</small>';
+    }
+    items.push({ x: x, z: z, label: label });
+  });
+
+  /* orthographic camera, 35 degrees above the ground, fitted to the grid; re-fitted if the window size changes */
+  var cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 500);
+  var dir = new THREE.Vector3(Math.sin(AZ) * Math.cos(EL), Math.sin(EL), Math.cos(AZ) * Math.cos(EL));
+  cam.position.copy(dir).multiplyScalar(100);
+  cam.lookAt(0, 0, 0);
+  cam.updateMatrixWorld(true);
+  var labels = [];
+  function layout() {
+    var nw = document.documentElement.clientWidth || window.innerWidth, nh = document.documentElement.clientHeight || window.innerHeight;
+    if (nw === W && nh === H) return;
+    W = nw; H = nh;
+    renderer.setSize(W, H);
+    var inv = cam.matrixWorldInverse, mn = [1e9, 1e9], mx = [-1e9, -1e9], v = new THREE.Vector3();
+    items.forEach(function (it) {
+      [[-0.7, 0, -0.6], [0.7, 0, -0.6], [-0.7, 0, 1.1], [0.7, 0, 1.1], [-0.7, 1.08, -0.6], [0.7, 1.08, -0.6]].forEach(function (c) {
+        v.set(it.x + c[0], c[1], it.z + c[2]).applyMatrix4(inv);
+        mn[0] = Math.min(mn[0], v.x); mx[0] = Math.max(mx[0], v.x);
+        mn[1] = Math.min(mn[1], v.y); mx[1] = Math.max(mx[1], v.y);
+      });
+    });
+    var cx = (mn[0] + mx[0]) / 2, cy = (mn[1] + mx[1]) / 2, w = mx[0] - mn[0], h = mx[1] - mn[1];
+    if (w / h < W / H) w = h * W / H; else h = w * H / W;
+    cam.left = cx - w / 2; cam.right = cx + w / 2; cam.top = cy + h / 2; cam.bottom = cy - h / 2;
+    cam.updateProjectionMatrix();
+    labels.forEach(function (d) { document.body.removeChild(d); });
+    labels = [];
+    items.forEach(function (it) {
+      v.set(it.x, 0, it.z + 0.6).project(cam);
+      var d = document.createElement('div');
+      d.className = 'lb';
+      d.innerHTML = it.label;
+      d.style.left = ((v.x + 1) / 2 * W) + 'px';
+      d.style.top = ((1 - v.y) / 2 * H) + 'px';
+      document.body.appendChild(d);
+      labels.push(d);
+    });
+    renderer.render(scene, cam);
+  }
+  layout();
+  window.addEventListener('resize', layout);
+  window.addEventListener('load', layout);
+  setTimeout(layout, 300);
+})();
+</script>
+</body>
+</html>

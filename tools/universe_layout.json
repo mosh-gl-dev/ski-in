@@ -53,6 +53,11 @@
   "AZ",
   "IL"
  ],
+ "scope": {
+  "min_km": 5.0,
+  "far_km": 20.0,
+  "per_country": 3
+ },
  "anchor": {
   "lat": 47.0,
   "lon": 12.0
@@ -243,5 +248,66 @@
   "refresh_steps": 25,
   "stages": 40,
   "max_steps_factor": 1.5
- }
+ },
+ "land": {
+  "cell_km": 2.0,
+  "reach_km": 35.0
+ },
+ "preview": {
+  "label_km": 60.0
+ },
+ "report_pairs": [
+  [
+   "Ischgl",
+   "Sinaia"
+  ],
+  [
+   "Ischgl",
+   "Borovets"
+  ],
+  [
+   "Ischgl",
+   "Gudauri"
+  ],
+  [
+   "Ischgl",
+   "Hermon"
+  ],
+  [
+   "Ischgl",
+   "Parnass"
+  ],
+  [
+   "Ischgl",
+   "Bukovel"
+  ],
+  [
+   "Ischgl",
+   "Baqueira"
+  ],
+  [
+   "Ischgl",
+   "Trysil"
+  ],
+  [
+   "Ischgl",
+   "Erciyes"
+  ],
+  [
+   "Ischgl",
+   "Val Thorens"
+  ],
+  [
+   "Ischgl",
+   "Dolomiti"
+  ],
+  [
+   "Zermatt",
+   "Chamonix"
+  ],
+  [
+   "Sinaia",
+   "Borovets"
+  ]
+ ]
 }

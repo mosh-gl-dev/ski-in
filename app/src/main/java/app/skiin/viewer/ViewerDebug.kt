@@ -5,6 +5,9 @@ import android.view.View
 /**
  * Hook for the gesture test harness. Filled by [Viewer3DActivity] in debuggable builds only and read
  * by the debug-only provider in app/src/debug (GestureProbeProvider); release builds never touch it.
+ *
+ * Also the two switches of the frame-budget probe of the universe ([UniverseProbeGl]); both stay off
+ * unless a debuggable build is told otherwise over adb.
  */
 internal object ViewerDebug {
 
@@ -43,4 +46,20 @@ internal object ViewerDebug {
 
     @Volatile
     var current: Access? = null
+        set(value) {
+            field = value
+            // (only debuggable builds ever set this: the adb switch of the probe below exists only there)
+            if (value != null) UniverseProbeGl.attach(value.view.context)
+        }
+
+    /**
+     * Universe, stage 0: how many dummy "base" tiles the renderer draws after the opaque snow
+     * (see [UniverseProbeGl]). 0 = off, and then the renderer does nothing for it but read this field.
+     */
+    @Volatile
+    var probeTiles = 0
+
+    /** A frame-time measurement of [UniverseProbeGl] is running (the renderer reports every frame to it). */
+    @Volatile
+    var probeBench = false
 }

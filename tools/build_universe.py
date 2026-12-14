@@ -58,6 +58,11 @@ def log(*a):
 
 
 T0 = time.time()
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(encoding='utf-8')
+    except Exception:
+        pass
 
 
 # --------------------------------------------------------------------------------------------------------
@@ -1250,6 +1255,43 @@ class Warp:
         return ll, t
 
 
+def in_scope(cfg, areas, feats):
+    """The resorts the universe carries: at least scope.min_km of downhill runs, plus the scope.per_country
+    largest of every country whatever their size (so that no country with skiing is empty).
+
+    Every area also gets a 'tier': 0 = drawn from far (>= scope.far_km, or one of the per_country largest),
+    1 = appears when the camera comes closer. Smaller resorts are not in the universe at all.
+    """
+    S = cfg['scope']
+    by_cc = collections.defaultdict(list)
+    for a in areas.values():
+        by_cc[a['cc']].append(a)
+    top = set()
+    for cc in sorted(by_cc):
+        ranked = sorted(by_cc[cc], key=lambda a: (-a['km'], -a['lifts'], a['id']))
+        top.update(a['id'] for a in ranked[:S['per_country']])
+    kept = {}
+    for i in sorted(areas):
+        a = areas[i]
+        if a['km'] >= S['min_km'] or i in top:
+            a = dict(a)
+            a['tier'] = 0 if (a['km'] >= S['far_km'] or i in top) else 1
+            kept[i] = a
+    fa = [tuple(i for i in ids if i in kept) for ids in feats['areas']]
+    keep = [j for j in range(len(fa)) if fa[j]]
+    start = feats['start']
+    sel = np.concatenate([np.arange(start[j], start[j + 1]) for j in keep]) if keep else np.zeros(0, np.int64)
+    out = {
+        'kind': feats['kind'][keep], 'hull': feats['hull'][keep], 'diff': feats['diff'][keep],
+        'ccs': [feats['ccs'][j] for j in keep], 'areas': [fa[j] for j in keep],
+        'start': np.concatenate([[0], np.cumsum([start[j + 1] - start[j] for j in keep])]).astype(np.int64),
+        'lon': feats['lon'][sel], 'lat': feats['lat'][sel],
+    }
+    log('scope: areas', len(kept), 'of', len(areas), 'far tier', sum(1 for a in kept.values() if a['tier'] == 0),
+        'polylines', len(keep), 'vertices', len(sel))
+    return kept, out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--no-cache', action='store_true', help='re-read the raw OpenSkiMap dumps')
@@ -1258,6 +1300,7 @@ def main():
     cfg = json.load(open(CONFIG, encoding='utf-8'))
     os.makedirs(OUT, exist_ok=True)
     areas, feats = load(cfg, not args.no_cache)
+    areas, feats = in_scope(cfg, areas, feats)
     pin = None
     blocks, block_stats = build_blocks(cfg, areas, feats, pin)
     clusters = build_clusters(cfg, blocks)
@@ -1266,7 +1309,9 @@ def main():
     layout = Layout(cfg, blocks, clusters, field)
     log('layout:', layout.stats)
     layout.solve_blocks()
+    log('solved: blocks inside clusters')
     layout.solve_clusters()
+    log('solved: clusters')
     stages, flow_stats = flow(cfg, blocks, np.array([b.pos for b in blocks]), {})
     for b, q in zip(blocks, stages[-1]):
         b.pos = q
@@ -1275,7 +1320,8 @@ def main():
     log('warp: vertices', len(warp.uv), 'triangles', len(warp.simplices), 'refine rounds', warp.refine_rounds,
         {n: int((warp.kind == k).sum()) for n, k in (('hull', V_HULL), ('ring', V_RING), ('steiner', V_STEINER), ('frame', V_FRAME))},
         'flipped', len(warp.flipped))
-    return areas, feats, blocks, clusters, field, layout, warp
+    import universe_finish
+    universe_finish.finish(sys.modules[__name__], cfg, areas, feats, blocks, clusters, warp)
 
 
 if __name__ == '__main__':

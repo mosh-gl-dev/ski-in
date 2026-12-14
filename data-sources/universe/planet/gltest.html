@@ -1,0 +1,6 @@
+<!DOCTYPE html><html><body style="margin:0;background:#123"><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script>
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(600,400);document.body.appendChild(r.domElement);
+const s=new THREE.Scene(),c=new THREE.PerspectiveCamera(50,1.5,0.1,100);c.position.set(0,0,4);
+s.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1,2),new THREE.MeshLambertMaterial({color:0x44aa66,flatShading:true})));
+const l=new THREE.DirectionalLight(0xffffff,1);l.position.set(2,3,4);s.add(l);r.render(s,c);document.title='ok';
+</script></body></html>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Ski resort browser and the official layer of the 3D map (resorts package). Prefix: resort_. -->
 <resources>
-    <string name="resort_search_hint">חיפוש לפי שם, כפר או מדינה</string>
+    <string name="resort_search_hint">חיפוש לפי שם אתר, כפר או סקי-פס</string>
     <string name="resort_clear">ניקוי החיפוש</string>
     <string name="resort_chip_all">כל העולם</string>
     <string name="resort_chip_near">קרוב אליי</string>
@@ -37,6 +37,9 @@
     <string name="viewer_resort_loading">טוען את %1$s…</string>
     <string name="viewer_resort_only">עוד לא הוקלט כאן דבר. מוצגת המפה הרשמית של האתר.</string>
     <string name="viewer_resort_nobody">עוד לא גלשו כאן</string>
+    <string name="resort_dest_name">%1$s · %2$d אתרים</string>
     <string name="resort_count_one">אתר אחד</string>
     <string name="viewer_resort_credit">© OpenStreetMap\nOpenSkiMap</string>
+    <string name="resort_title_edit">בחירת אתר לעריכה</string>
+    <string name="resort_open_edit">עריכת המפה של האתר</string>
 </resources>

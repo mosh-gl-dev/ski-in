@@ -11,6 +11,12 @@
         android:label="SkiIn gesture tests"
         android:targetPackage="app.skiin.gesturetest" />
 
+    <!-- Two fingers on the globe (universe package): pinch, two-finger tap, one finger <-> two. -->
+    <instrumentation
+        android:name=".GlobeGestureInstrumentation"
+        android:label="SkiIn globe gestures"
+        android:targetPackage="app.skiin.gesturetest" />
+
     <application
         android:hasCode="true"
         android:label="SkiIn gesture test" />

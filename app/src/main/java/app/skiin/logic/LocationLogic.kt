@@ -83,10 +83,36 @@ object LocationLogic {
         }
     }
 
+    private const val K_RESORT_AT = "logic_in_resort_at"
+    private const val RESORT_NOTE_EVERY_MS = 10 * 60_000L
+    @Volatile private var resortNotedAt = 0L
+
+    /** Remembers that the device is in a ski resort now (written at most every ten minutes). */
+    private fun noteInResort(context: Context) {
+        val now = System.currentTimeMillis()
+        if (now - resortNotedAt in 0 until RESORT_NOTE_EVERY_MS) return
+        resortNotedAt = now
+        try {
+            Prefs(context).sp.edit().putLong(K_RESORT_AT, now).apply()
+        } catch (_: Throwable) {
+        }
+    }
+
+    /** When the device was last found inside a ski resort (wall clock, ms), 0 = never. */
+    fun lastInResortMs(context: Context): Long {
+        if (_state.value.inResort) return System.currentTimeMillis()
+        return try {
+            Prefs(context).sp.getLong(K_RESORT_AT, 0L)
+        } catch (_: Throwable) {
+            0L
+        }
+    }
+
     /** Called by the tracking service whenever the policy or the requested interval changed. */
     fun publish(context: Context, p: SamplingPolicy, intervalMs: Long) {
         val km = if (p.distanceM == Double.MAX_VALUE || p.distanceM.isNaN()) -1 else Math.round(p.distanceM / 1000.0).toInt()
         val s = State(p.zone, p.known, p.resortName, p.resortId, p.reason, intervalMs, km)
+        if (s.inResort) noteInResort(context)
         if (s == _state.value) return
         _state.value = s
         try {

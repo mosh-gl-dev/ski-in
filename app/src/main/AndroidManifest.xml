@@ -81,6 +81,40 @@
             android:parentActivityName=".ui.MainActivity"
             android:theme="@style/Theme.SkiIn.Immersive" />
 
+        <!-- A universe on a globe (universe package). Debug builds export it (app/src/debug) so that it
+             can be opened over adb. -->
+        <!-- The globe of the world on which a region is chosen (globe package). -->
+        <activity
+            android:name=".globe.RegionGlobeActivity"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize|uiMode"
+            android:exported="false"
+            android:label="@string/title_globe"
+            android:parentActivityName=".ui.MainActivity"
+            android:windowSoftInputMode="adjustNothing|stateHidden"
+            android:theme="@style/Theme.SkiIn.Immersive" />
+
+        <!-- A planet with every ski site of a geographic group (planet package). -->
+        <activity
+            android:name=".planet.PlanetActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustNothing|stateHidden"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize|uiMode"
+            android:exported="false"
+            android:label="@string/title_universe"
+            android:parentActivityName=".ui.MainActivity"
+            android:theme="@style/Theme.SkiIn.Immersive" />
+
+        <activity
+            android:name=".universe.UniverseActivity"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize|uiMode"
+            android:exported="false"
+            android:label="@string/title_universe"
+            android:launchMode="singleTop"
+            android:parentActivityName=".ui.MainActivity"
+            android:theme="@style/Theme.SkiIn.Immersive" />
+
         <activity
             android:name=".stats.StatsActivity"
             android:exported="false"

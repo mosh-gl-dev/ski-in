@@ -1,0 +1,895 @@
+{
+ "destinations": [
+  {
+   "title": "Killington – Pico",
+   "he": "קילינגטון ופיקו",
+   "members": [
+    "2ead68cb7699",
+    "bfa1a4ca0e9a"
+   ],
+   "reason": "Pico is Killington's sister mountain: same owner, same lift ticket and season pass, about 5 km apart on US-4, shuttle between them; not lift-linked (interconnect planned for decades)."
+  },
+  {
+   "title": "Sugarbush – Mad River Valley",
+   "he": "שוגרבוש ועמק מד ריבר",
+   "members": [
+    "54a4313fa46d",
+    "9cdbcc9c972a"
+   ],
+   "reason": "Sugarbush (Lincoln Peak + Mt. Ellen) and Mad River Glen are the ski areas of Vermont's Mad River Valley (Waitsfield/Warren/Fayston), about 5 km apart on Route 17; the valley is marketed as one destination and the two have sold joint products (Ski The Valley pass, Sugarbush pass 'Add Mad' option). Not lift-linked, separate owners."
+  },
+  {
+   "title": "North Conway – Mount Washington Valley",
+   "he": "נורת' קונוויי – עמק מאונט וושינגטון",
+   "members": [
+    "d0af51cd7f33",
+    "d0f32c76d6a7",
+    "e8ded72c1ac3",
+    "fe1e8d5b9960",
+    "6ea2fe3413c5",
+    "7b047381a678"
+   ],
+   "reason": "One resort town (North Conway/Jackson/Bartlett) with several separate mountains marketed together as Mt. Washington Valley: Attitash and Wildcat (same owner, interchangeable ticket), Cranmore in North Conway itself, Black Mountain in Jackson, King Pine just south, and the Tuckerman Ravine backcountry bowl next to Wildcat at Pinkham Notch."
+  },
+  {
+   "title": "Ellicottville",
+   "he": "אליקוטוויל",
+   "members": [
+    "6b72923c10cd",
+    "7291ee605b2f"
+   ],
+   "reason": "Holiday Valley and HoliMont are the two mountains of the ski town of Ellicottville NY, about 2 km apart on either side of the village (HoliMont is a members club open to the public on weekdays)."
+  },
+  {
+   "title": "Seven Springs – Laurel Highlands",
+   "he": "סבן ספרינגס – לורל היילנדס",
+   "members": [
+    "a8213d51c438",
+    "4bfc34e25b50",
+    "7f70fab6f6d3"
+   ],
+   "reason": "Seven Springs, Hidden Valley and Laurel Mountain are run as one trio by Vail with interchangeable lift tickets, all on Laurel Ridge in Pennsylvania's Laurel Highlands (Hidden Valley about 10 km, Laurel Mountain about 30 km by road from Seven Springs)."
+  },
+  {
+   "title": "Jack Frost – Big Boulder",
+   "he": "ג'ק פרוסט – ביג בולדר",
+   "members": [
+    "8194e7b53902",
+    "849db8eb7094"
+   ],
+   "reason": "Marketed as a single resort 'Jack Frost Big Boulder' with one lift ticket valid at both, about 8 km apart around Lake Harmony in the Poconos."
+  },
+  {
+   "title": "Canaan Valley",
+   "he": "עמק קנען (מערב וירג'יניה)",
+   "members": [
+    "65b91a8f887f",
+    "492aa4962614"
+   ],
+   "reason": "Timberline Mountain and Canaan Valley Resort sit about 4 km apart in the same small valley (Davis, WV); the valley is the destination and guests ski both."
+  },
+  {
+   "title": "Banner Elk – Sugar & Beech",
+   "he": "באנר אלק – שוגר וביץ'",
+   "members": [
+    "c4901338e6ee",
+    "a01c83125da9"
+   ],
+   "reason": "Sugar Mountain and Beech Mountain rise on either side of the town of Banner Elk NC (each about 5-8 km from it); the classic North Carolina High Country ski base with two mountains."
+  },
+  {
+   "title": "Mount Bohemia",
+   "he": "מאונט בוהמיה",
+   "members": [
+    "3e98693e3e09",
+    "1b474c9b3ca8"
+   ],
+   "reason": "Voodoo Mountain is Mount Bohemia's own cat-skiing terrain a few km north, sold and operated by Bohemia (no lifts of its own)."
+  },
+  {
+   "title": "Harbor Springs – The Highlands & Nub's Nob",
+   "he": "הארבור ספרינגס – היילנדס ונאבס נוב",
+   "members": [
+    "320188a7b7be",
+    "865400996464"
+   ],
+   "reason": "The Highlands (ex Boyne Highlands) and Nub's Nob face each other across Pleasantview Road, about 3 km apart, both the ski hills of Harbor Springs, Michigan; visitors routinely ski both in one trip."
+  },
+  {
+   "title": "Snowriver – Big Snow Country",
+   "he": "סנואוריבר – ביג סנואו קאנטרי",
+   "members": [
+    "e5615018a470",
+    "f8a63fbcccef",
+    "cfaa04348775",
+    "8b9cb6b9fcea"
+   ],
+   "reason": "Jackson Creek Summit (ex Indianhead) and Black River Basin (ex Blackjack) are the two halves of Snowriver Mountain Resort - one ticket, shuttle, 2.5 km apart. Big Powderhorn (7 km west) and the small Mount Zion hill in Ironwood share the same Bessemer-Ironwood-Wakefield base, marketed together as Big Snow Country."
+  },
+  {
+   "title": "Shanty Creek Resort",
+   "he": "שאנטי קריק",
+   "members": [
+    "81bc2efa86ff",
+    "fa80387dd467"
+   ],
+   "reason": "Schuss Mountain and Summit Mountain are the two ski hills of Shanty Creek Resort (Bellaire, MI): one lift ticket, resort shuttle, about 4 km apart, not lift-linked."
+  },
+  {
+   "title": "Song & Labrador",
+   "he": "סונג ולברדור",
+   "members": [
+    "1d647ff8176d",
+    "5206a79e192e"
+   ],
+   "reason": "Song Mountain (Tully) and Labrador Mountain (Truxton) have one owner (Intermountain / SkiCNY) with one season pass and tickets valid at both, about 15 km apart south of Syracuse; verified still operating together."
+  }
+ ],
+ "merges": [],
+ "splits": [],
+ "renames": [
+  {
+   "id": "2ead68cb7699",
+   "title": "Killington",
+   "he": "קילינגטון",
+   "alias": [
+    "Killington Resort",
+    "The Beast of the East"
+   ]
+  },
+  {
+   "id": "5115673c9a57",
+   "he": "סאנדיי ריבר",
+   "alias": [
+    "Bethel",
+    "Newry"
+   ]
+  },
+  {
+   "id": "54a4313fa46d",
+   "title": "Sugarbush",
+   "he": "שוגרבוש",
+   "alias": [
+    "Lincoln Peak",
+    "Mount Ellen",
+    "Warren",
+    "Waitsfield"
+   ]
+  },
+  {
+   "id": "2039534a576c",
+   "he": "שוגרלוף",
+   "alias": [
+    "Carrabassett Valley",
+    "Sugarloaf USA"
+   ]
+  },
+  {
+   "id": "ef21d8489caf",
+   "title": "Stratton",
+   "he": "סטראטון",
+   "alias": [
+    "Stratton Mountain Resort"
+   ]
+  },
+  {
+   "id": "04639d35bf5e",
+   "title": "Okemo",
+   "he": "אוקימו",
+   "alias": [
+    "Ludlow",
+    "Jackson Gore"
+   ]
+  },
+  {
+   "id": "7963e146e493",
+   "title": "Stowe",
+   "he": "סטואו",
+   "alias": [
+    "Mount Mansfield",
+    "Spruce Peak"
+   ]
+  },
+  {
+   "id": "4c705e974d58",
+   "he": "מאונט סנואו",
+   "alias": [
+    "West Dover",
+    "Carinthia"
+   ]
+  },
+  {
+   "id": "724cdfba9f13",
+   "title": "Loon Mountain",
+   "he": "לון מאונטן",
+   "alias": [
+    "Lincoln NH"
+   ]
+  },
+  {
+   "id": "e4e015350a8c",
+   "title": "Jay Peak",
+   "he": "ג'יי פיק"
+  },
+  {
+   "id": "30975123506c",
+   "title": "Smugglers' Notch",
+   "he": "סמאגלרס נוטש",
+   "alias": [
+    "Smuggs",
+    "Jeffersonville"
+   ]
+  },
+  {
+   "id": "d7e37e9fb214",
+   "title": "Bretton Woods",
+   "he": "ברטון וודס",
+   "alias": [
+    "Mount Washington Resort"
+   ]
+  },
+  {
+   "id": "13dc1b27981b",
+   "he": "קנון מאונטן",
+   "alias": [
+    "Franconia Notch",
+    "Mittersill"
+   ]
+  },
+  {
+   "id": "d0af51cd7f33",
+   "title": "Attitash",
+   "he": "אטיטאש",
+   "alias": [
+    "Bear Peak",
+    "Bartlett"
+   ]
+  },
+  {
+   "id": "d441a9e737ff",
+   "title": "Saddleback",
+   "he": "סאדלבק",
+   "alias": [
+    "Rangeley"
+   ]
+  },
+  {
+   "id": "23a6ff01296f",
+   "he": "מאונט סונאפי"
+  },
+  {
+   "id": "bfa1a4ca0e9a",
+   "title": "Pico Mountain",
+   "he": "פיקו"
+  },
+  {
+   "id": "4cc3bd88e8f8",
+   "title": "Burke Mountain",
+   "he": "בורק מאונטן",
+   "alias": [
+    "East Burke"
+   ]
+  },
+  {
+   "id": "f926c4092c17",
+   "title": "Bolton Valley"
+  },
+  {
+   "id": "f027b0f683da",
+   "title": "Waterville Valley",
+   "he": "ווטרוויל ואלי"
+  },
+  {
+   "id": "9cdbcc9c972a",
+   "he": "מד ריבר גלן"
+  },
+  {
+   "id": "04f758e3f90b",
+   "title": "Gunstock",
+   "alias": [
+    "Gunstock Mountain Resort",
+    "Gilford"
+   ]
+  },
+  {
+   "id": "d0f32c76d6a7",
+   "he": "ויילדקט",
+   "alias": [
+    "Pinkham Notch"
+   ]
+  },
+  {
+   "id": "de6230b6b836",
+   "title": "Magic Mountain",
+   "alias": [
+    "Londonderry"
+   ]
+  },
+  {
+   "id": "e8ded72c1ac3",
+   "title": "Cranmore",
+   "alias": [
+    "North Conway"
+   ]
+  },
+  {
+   "id": "525d918128a9",
+   "title": "Hermitage Club (Haystack Mountain)",
+   "alias": [
+    "Haystack"
+   ]
+  },
+  {
+   "id": "81900f322666",
+   "title": "Tenney Mountain"
+  },
+  {
+   "id": "a268cf9f6241",
+   "title": "Bromley Mountain",
+   "alias": [
+    "Bromley",
+    "Manchester VT",
+    "Peru"
+   ]
+  },
+  {
+   "id": "44b8e372e44e",
+   "title": "Ragged Mountain"
+  },
+  {
+   "id": "f494e7b34cbd",
+   "title": "Berkshire East",
+   "alias": [
+    "Charlemont"
+   ]
+  },
+  {
+   "id": "3388c885b137",
+   "title": "Jiminy Peak",
+   "alias": [
+    "Hancock"
+   ]
+  },
+  {
+   "id": "5faea8b62856",
+   "title": "Catamount",
+   "alias": [
+    "Hillsdale",
+    "South Egremont"
+   ]
+  },
+  {
+   "id": "2dcf339dc470",
+   "title": "Middlebury Snow Bowl"
+  },
+  {
+   "id": "fe1e8d5b9960",
+   "title": "Black Mountain (Jackson, NH)",
+   "alias": [
+    "Jackson"
+   ]
+  },
+  {
+   "id": "636a622c56bf",
+   "alias": [
+    "Shawnee Peak",
+    "Bridgton"
+   ]
+  },
+  {
+   "id": "3357c13b3ff5",
+   "title": "Big Moose Mountain",
+   "alias": [
+    "Big Squaw",
+    "Moosehead",
+    "Greenville"
+   ]
+  },
+  {
+   "id": "a187c3ace6b6",
+   "title": "Wachusett Mountain"
+  },
+  {
+   "id": "24719cb120dd",
+   "title": "Timber Ridge (Vermont)",
+   "alias": [
+    "Glebe Mountain"
+   ]
+  },
+  {
+   "id": "8d1404036af9",
+   "alias": [
+    "Suicide Six",
+    "Woodstock"
+   ]
+  },
+  {
+   "id": "3dc4686d623d",
+   "title": "Crotched Mountain"
+  },
+  {
+   "id": "67bd1777906a",
+   "alias": [
+    "Mount Ascutney"
+   ]
+  },
+  {
+   "id": "6b79aa2e3116",
+   "title": "Powder Ridge (Connecticut)",
+   "alias": [
+    "Middlefield"
+   ]
+  },
+  {
+   "id": "dbc00406c45b",
+   "he": "גור מאונטן",
+   "alias": [
+    "North Creek",
+    "Ski Bowl"
+   ]
+  },
+  {
+   "id": "0d3642a0699a",
+   "title": "Whiteface Mountain",
+   "he": "וייטפייס",
+   "alias": [
+    "Lake Placid"
+   ]
+  },
+  {
+   "id": "fdb0337762ce",
+   "title": "Belleayre Mountain",
+   "he": "בלייר",
+   "alias": [
+    "Highmount",
+    "Catskills"
+   ]
+  },
+  {
+   "id": "d37841317bbb",
+   "he": "האנטר מאונטן",
+   "alias": [
+    "Catskills"
+   ]
+  },
+  {
+   "id": "6b72923c10cd",
+   "he": "הולידיי ואלי",
+   "alias": [
+    "Ellicottville"
+   ]
+  },
+  {
+   "id": "81f8c271f464",
+   "title": "Windham Mountain",
+   "he": "וינדהאם",
+   "alias": [
+    "Windham Mountain Club",
+    "Ski Windham"
+   ]
+  },
+  {
+   "id": "dd0b7f8e0f6b",
+   "title": "Snowshoe",
+   "he": "סנואושו",
+   "alias": [
+    "Silver Creek"
+   ]
+  },
+  {
+   "id": "a8213d51c438",
+   "title": "Seven Springs",
+   "he": "סבן ספרינגס"
+  },
+  {
+   "id": "2ec248470fac",
+   "title": "Greek Peak",
+   "alias": [
+    "Cortland"
+   ]
+  },
+  {
+   "id": "74365b061261",
+   "title": "Bristol Mountain",
+   "alias": [
+    "Canandaigua"
+   ]
+  },
+  {
+   "id": "b65c5b046aa2",
+   "title": "Elk Mountain"
+  },
+  {
+   "id": "0e7028f719a6",
+   "title": "Blue Mountain (Pennsylvania)",
+   "alias": [
+    "Palmerton"
+   ]
+  },
+  {
+   "id": "7291ee605b2f",
+   "title": "HoliMont",
+   "alias": [
+    "Ellicottville"
+   ]
+  },
+  {
+   "id": "9fe855b93ffc",
+   "title": "Plattekill Mountain",
+   "alias": [
+    "Roxbury"
+   ]
+  },
+  {
+   "id": "696e09d06111",
+   "alias": [
+    "Deep Creek Lake",
+    "McHenry"
+   ]
+  },
+  {
+   "id": "5bf7d1b4b0f5",
+   "title": "Camelback",
+   "he": "קמלבק",
+   "alias": [
+    "Poconos",
+    "Tannersville"
+   ]
+  },
+  {
+   "id": "7530aaf36ddb",
+   "he": "מאונטן קריק",
+   "alias": [
+    "Vernon Valley",
+    "Great Gorge"
+   ]
+  },
+  {
+   "id": "65b91a8f887f",
+   "alias": [
+    "Canaan Valley",
+    "Davis"
+   ]
+  },
+  {
+   "id": "c9fdefd5dac6",
+   "title": "Montage Mountain",
+   "alias": [
+    "Sno Mountain"
+   ]
+  },
+  {
+   "id": "492aa4962614",
+   "title": "Canaan Valley Resort",
+   "alias": [
+    "Davis"
+   ]
+  },
+  {
+   "id": "064e81776034",
+   "title": "Swain"
+  },
+  {
+   "id": "4bfc34e25b50",
+   "title": "Hidden Valley (Pennsylvania)"
+  },
+  {
+   "id": "a627bd55c99d",
+   "title": "Wintergreen"
+  },
+  {
+   "id": "8194e7b53902",
+   "title": "Jack Frost",
+   "alias": [
+    "Jack Frost Big Boulder",
+    "Poconos"
+   ]
+  },
+  {
+   "id": "849db8eb7094",
+   "title": "Big Boulder",
+   "alias": [
+    "Jack Frost Big Boulder",
+    "Lake Harmony"
+   ]
+  },
+  {
+   "id": "7f70fab6f6d3",
+   "title": "Laurel Mountain"
+  },
+  {
+   "id": "c4901338e6ee",
+   "title": "Sugar Mountain",
+   "alias": [
+    "Banner Elk"
+   ]
+  },
+  {
+   "id": "a01c83125da9",
+   "title": "Beech Mountain",
+   "alias": [
+    "Banner Elk"
+   ]
+  },
+  {
+   "id": "f15bc18b96aa",
+   "title": "Bear Creek Mountain Resort"
+  },
+  {
+   "id": "4c3dce0f68bb",
+   "title": "Big Bear at Masthope"
+  },
+  {
+   "id": "569a2a867da9",
+   "alias": [
+    "Wolf Ridge",
+    "Mars Hill"
+   ]
+  },
+  {
+   "id": "bc2c683f638c",
+   "alias": [
+    "Ober Gatlinburg"
+   ]
+  },
+  {
+   "id": "a1127b5d9f71",
+   "title": "The Homestead (Virginia)",
+   "alias": [
+    "Omni Homestead",
+    "Hot Springs"
+   ]
+  },
+  {
+   "id": "3e98693e3e09",
+   "he": "מאונט בוהמיה",
+   "alias": [
+    "Keweenaw",
+    "Lac La Belle"
+   ]
+  },
+  {
+   "id": "1b474c9b3ca8",
+   "title": "Voodoo Mountain (Bohemia cat skiing)"
+  },
+  {
+   "id": "8f4d221c8b9f",
+   "he": "לוטסן",
+   "alias": [
+    "Moose Mountain",
+    "North Shore"
+   ]
+  },
+  {
+   "id": "9d13a5039384",
+   "he": "בוין מאונטן",
+   "alias": [
+    "Boyne Falls"
+   ]
+  },
+  {
+   "id": "320188a7b7be",
+   "title": "The Highlands (Boyne Highlands)",
+   "he": "בוין היילנדס",
+   "alias": [
+    "Boyne Highlands",
+    "The Highlands at Harbor Springs",
+    "Harbor Springs"
+   ]
+  },
+  {
+   "id": "865400996464",
+   "alias": [
+    "Nubs Nob",
+    "Harbor Springs"
+   ]
+  },
+  {
+   "id": "25166af91936",
+   "title": "Granite Peak",
+   "alias": [
+    "Rib Mountain",
+    "Wausau"
+   ]
+  },
+  {
+   "id": "e5615018a470",
+   "title": "Snowriver – Jackson Creek Summit",
+   "alias": [
+    "Indianhead",
+    "Big Snow Resort",
+    "Wakefield"
+   ]
+  },
+  {
+   "id": "f8a63fbcccef",
+   "title": "Snowriver – Black River Basin",
+   "alias": [
+    "Blackjack",
+    "Big Snow Resort",
+    "Bessemer"
+   ]
+  },
+  {
+   "id": "cfaa04348775",
+   "title": "Big Powderhorn",
+   "alias": [
+    "Powderhorn"
+   ]
+  },
+  {
+   "id": "f0d3122f9024",
+   "title": "Terry Peak",
+   "alias": [
+    "Lead",
+    "Deadwood",
+    "Black Hills"
+   ]
+  },
+  {
+   "id": "a1b4466bd085",
+   "title": "Deer Mountain Village (private)",
+   "alias": [
+    "Deer Mountain Village",
+    "Mystic Miner",
+    "Lead"
+   ]
+  },
+  {
+   "id": "845650071850",
+   "title": "Devil's Head"
+  },
+  {
+   "id": "0c4a29ec186d",
+   "title": "Porcupine Mountains",
+   "alias": [
+    "Porkies"
+   ]
+  },
+  {
+   "id": "bd5d9b5c1367",
+   "title": "Giants Ridge"
+  },
+  {
+   "id": "163a12955b56",
+   "title": "Pine Mountain (Iron Mountain)"
+  },
+  {
+   "id": "81bc2efa86ff",
+   "title": "Shanty Creek – Schuss Mountain",
+   "alias": [
+    "Bellaire"
+   ]
+  },
+  {
+   "id": "fa80387dd467",
+   "title": "Shanty Creek – Summit Mountain",
+   "alias": [
+    "Bellaire"
+   ]
+  },
+  {
+   "id": "85f3bcd53ad5",
+   "title": "Norway Mountain"
+  },
+  {
+   "id": "a3883b2bd6a7",
+   "title": "Treetops Resort",
+   "alias": [
+    "Gaylord"
+   ]
+  },
+  {
+   "id": "c981d9d69999",
+   "title": "Alpine Valley (Wisconsin)",
+   "alias": [
+    "East Troy",
+    "Elkhorn"
+   ]
+  },
+  {
+   "id": "bd91c39eebf4",
+   "title": "Alpine Valley (Michigan)",
+   "alias": [
+    "White Lake"
+   ]
+  },
+  {
+   "id": "0a0dd15b2fd9",
+   "title": "Alpine Valley (Ohio)",
+   "alias": [
+    "Chesterland"
+   ]
+  },
+  {
+   "id": "42d48fe9f38c",
+   "title": "Timber Ridge (Michigan)",
+   "alias": [
+    "Gobles"
+   ]
+  },
+  {
+   "id": "701af4334aca",
+   "title": "Mt. Holly"
+  },
+  {
+   "id": "6009f4d898b6",
+   "title": "Tyrol Basin"
+  },
+  {
+   "id": "f114ee6cb0c4",
+   "title": "Powder Ridge (Minnesota)",
+   "alias": [
+    "Kimball"
+   ]
+  },
+  {
+   "id": "aa135bda24c1",
+   "title": "Hidden Valley (Missouri)",
+   "alias": [
+    "Wildwood",
+    "St. Louis"
+   ]
+  },
+  {
+   "id": "e0c72e22c0aa",
+   "title": "Grand Geneva (The Mountain Top)",
+   "alias": [
+    "Lake Geneva"
+   ]
+  },
+  {
+   "id": "0376f281da16",
+   "title": "Pine Knob"
+  },
+  {
+   "id": "f92e97bf39f8",
+   "title": "Mt. Ashwabay",
+   "alias": [
+    "Bayfield",
+    "Ashwabay"
+   ]
+  },
+  {
+   "id": "6ee7290a8f74",
+   "title": "The Homestead (Michigan)",
+   "alias": [
+    "Glen Arbor"
+   ]
+  },
+  {
+   "id": "5c49e9e4524b",
+   "title": "Mt. Abram",
+   "alias": [
+    "Mount Abram",
+    "Greenwood",
+    "Bethel"
+   ]
+  },
+  {
+   "id": "1d647ff8176d",
+   "title": "Song Mountain",
+   "alias": [
+    "Tully",
+    "SkiCNY"
+   ]
+  },
+  {
+   "id": "5206a79e192e",
+   "alias": [
+    "Truxton",
+    "SkiCNY",
+    "Lab"
+   ]
+  },
+  {
+   "id": "7b047381a678",
+   "alias": [
+    "Tuckermans",
+    "Mount Washington",
+    "Pinkham Notch"
+   ]
+  }
+ ],
+ "notes": "Checked against the three files; all ids exist, no site in two destinations. REMOVED destination 'Sunday River – Bethel' (Sunday River + Mt. Abram): different owners, no joint ticket (Sunday River packs cover Sugarloaf/Pleasant Mountain, Mt. Abram is on Indy Pass), 26 min drive apart - proximity only. ADDED destination 'Song & Labrador' (same owner SkiCNY, shared pass; web check shows Labrador was not closed - the closed one was Toggenburg). KEPT Sugarbush + Mad River Glen (Mad River Valley is a real jointly marketed destination with joint pass products) and the other destinations (Killington-Pico, Mt. Washington Valley, Ellicottville, Seven Springs trio, Jack Frost Big Boulder, Canaan Valley, Banner Elk, Bohemia+Voodoo, Harbor Springs, Snowriver/Big Snow Country, Shanty Creek). NOT grouped: Terry Peak + Deer Mountain (Deer Mountain Village is now a private members' community - title marked '(private)'); Stowe + Smugglers' Notch; Mount Snow + Hermitage Club; Hunter + Windham; Boyne Mountain + The Highlands (about 45 km); Whitecap; Otsego Club + Treetops; Bretton Woods (too far from North Conway). No merges or splits: no site in these groups glues distinct resorts and no pair is lift-linked. Hebrew fixes: Smugglers' Notch -> סמאגלרס נוטש, Burke -> בורק מאונטן, Belleayre -> בלייר. Added renames/aliases for Mt. Abram, Song, Labrador, Tuckerman Ravine. Catamount (5faea8b62856) appears in both us_east and us_newengland with the same id; renamed once."
+}

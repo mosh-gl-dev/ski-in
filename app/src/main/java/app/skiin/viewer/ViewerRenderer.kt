@@ -407,6 +407,7 @@ internal class ViewerRenderer(
             store.onContextLost()
             gridMesh.onContextLost()
             terrain.onSurfaceCreated()
+            UniverseProbeGl.onContextLost()
             val deriv = (GLES20.glGetString(GLES20.GL_EXTENSIONS) ?: "").contains("GL_OES_standard_derivatives")
             lifts.onSurfaceCreated(deriv)
             editRibbons.onSurfaceCreated(deriv)
@@ -468,6 +469,7 @@ internal class ViewerRenderer(
     // ------------------------------------------------------------------ frame
 
     private fun drawFrame() {
+        if (ViewerDebug.probeBench) UniverseProbeGl.frameBegin()
         val now = SystemClock.elapsedRealtimeNanos()
         var dt = if (lastFrameNs == 0L) 1f / 60f else (now - lastFrameNs) / 1e9f
         val continuous = dt < 0.1f
@@ -543,6 +545,8 @@ internal class ViewerRenderer(
             vp, vpRel, ex, ey, ez, zRef, exag, zLo, zHi, terrainLight, dist * 2.2f, 1f / (dist * 14f), true, pxPerM, density,
             TerrainGl.PHASE_OPAQUE, corduroy,
         )
+        // (universe, stage 0: the frame-budget probe of the future base pass - a debug switch, off = this one read)
+        if (ViewerDebug.probeTiles > 0) UniverseProbeGl.draw(vpRel, ex, ey, ez, zRef, exag, zLo, zHi, dist * 2.2f, 1f / (dist * 14f), height)
 
         drawBackground()
 
@@ -845,6 +849,7 @@ internal class ViewerRenderer(
             // (nobody in the picture right now: look again in a while, somebody may ski into it)
             host.requestRenderIn(400L)
         }
+        if (ViewerDebug.probeBench) UniverseProbeGl.frameEnd(now, rawDt, terrain.drawnTiles)
     }
 
     /** The backdrop, at the far plane: only where nothing was drawn yet. Leaves the depth test on. */

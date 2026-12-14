@@ -1,0 +1,1065 @@
+{
+ "destinations": [
+  {
+   "title": "Garmisch-Partenkirchen",
+   "he": "גרמיש-פרטנקירכן",
+   "members": [
+    "0aecddbc4d9e",
+    "f692c8791d8b",
+    "b1de45bd8cfe"
+   ],
+   "reason": "One town with separate mountains: Garmisch-Classic and the Zugspitze glacier (both Bayerische Zugspitzbahn, joint multi-day pass) and the small Eckbauer hill in Partenkirchen; not lift-linked."
+  },
+  {
+   "title": "Oberstdorf – Kleinwalsertal",
+   "he": "אוברסטדורף – קליינוולזרטל",
+   "members": [
+    "2ac6a4755b5c",
+    "cf61e7fa5961",
+    "9eb5529dc21d"
+   ],
+   "reason": "Fellhorn/Kanzelwand, Söllereck and Nebelhorn are the three mountains of Oberstdorf, sold on the common Oberstdorf-Kleinwalsertal pass (pass column identical), all within 10 km. The Austrian Kleinwalsertal sites (Ifen, Walmendingerhorn, Heuberg) from the Austria file belong here too."
+  },
+  {
+   "title": "Bad Hindelang – Oberjoch",
+   "he": "באד הינדלאנג – אובריוך",
+   "members": [
+    "2093ce2c0962",
+    "ac1cbb0e4e78",
+    "9ad73fa1db40"
+   ],
+   "reason": "Oberjoch is the main area of the Bad Hindelang municipality; Spieserlifte and Sonnenhanglifte are the village lifts of neighbouring Unterjoch (3-5 km), same municipality and guest card."
+  },
+  {
+   "title": "Oberstaufen",
+   "he": "אוברשטאופן",
+   "members": [
+    "0c75db6db4bb",
+    "dbf5a68752fe",
+    "d0cfa1c8fd8c"
+   ],
+   "reason": "Hündle-Thalkirchdorf, Steibis (Imbergbahn/Skiarena) and the Hochgratbahn in Steibis are the separate mountains of the one resort town Oberstaufen, all within 8 km; Hündle and Imberg/Steibis are sold together through the Oberstaufen PLUS guest card (Hochgrat is separately operated but is the same village, Steibis)."
+  },
+  {
+   "title": "Hörnerdörfer (Ofterschwang – Bolsterlang)",
+   "he": "הרנרדרפר (אופטרשוואנג – בולסטרלנג)",
+   "members": [
+    "d4c641879ba5",
+    "71762ab38a08",
+    "f10f2611763f"
+   ],
+   "reason": "Ofterschwang-Gunzesried, Bolsterlang (Hörnerbahn) and Grasgehren are the ski hills of the jointly marketed Allgäu 'Hörnerdörfer' villages, within about 10 km, with the joint multi-day 'HörnerSchnee(S)paß' (web-confirmed)."
+  },
+  {
+   "title": "Bayrischzell (Sudelfeld & Wendelstein)",
+   "he": "באיירישצל (זודלפלד וונדלשטיין)",
+   "members": [
+    "19e41a7ef9ee",
+    "ceabb16456de"
+   ],
+   "reason": "Two mountains of the same village: the Sudelfeld lifts and the Wendelstein cable car (Bayrischzell-Osterhofen) are about 4 km apart; a skier staying in Bayrischzell uses both. Separate tickets (Wendelstein is not in Alpen Plus)."
+  },
+  {
+   "title": "Tegernsee – Schliersee",
+   "he": "טגרנזה – שלירזה",
+   "members": [
+    "a146c7fdb478",
+    "653c3332c97e",
+    "93c3f7bd4091"
+   ],
+   "reason": "Spitzingsee-Tegernsee (Stümpfling/Sutten side descends to Rottach-Egern) plus the small Wallberg (Rottach-Egern) and Hirschberg lifts (Kreuth) are the ski hills of the Tegernsee valley, within about 12 km."
+  },
+  {
+   "title": "Berchtesgaden",
+   "he": "ברכטסגאדן",
+   "members": [
+    "0cce0cada10f",
+    "7c80ce3722e8",
+    "02eb7e6b73cb",
+    "829a81b75e77"
+   ],
+   "reason": "Small separate hills around the one resort town of Berchtesgaden: Rossfeld–Zinken, Götschen (Bischofswiesen), Obersalzberg and Hochschwarzeck (Ramsau), all within 12 km and marketed together by Berchtesgaden tourism, which sells a Berchtesgaden Verbundskipass (Obersalzberg, Rossfeld, Zinken)."
+  },
+  {
+   "title": "Winterberg",
+   "he": "וינטרברג",
+   "members": [
+    "2e861eeacda1",
+    "9df0e3efc2c3",
+    "e488668c1dfe",
+    "dba5fc77a22f"
+   ],
+   "reason": "Skiliftkarussell Winterberg plus the lift groups of the Winterberg districts Neuastenberg (Postwiese), Altastenberg and Niedersfeld (Eschenberg): one town, 3-8 km apart."
+  },
+  {
+   "title": "Feldberg (Liftverbund Feldberg)",
+   "he": "פלדברג (היער השחור)",
+   "members": [
+    "63c32c359109",
+    "285434d6b387",
+    "2cc6a361d70c",
+    "15183d514d40",
+    "8c6026b82eeb"
+   ],
+   "reason": "Liftverbund Feldberg: one ski pass valid at Feldberg and the surrounding small areas Todtnauberg, Muggenbrunn, Menzenschwand and Altglashütten (Schwarzenbachlift), all within about 10 km of the Feldberg; not lift-linked."
+  },
+  {
+   "title": "Bernau im Schwarzwald",
+   "he": "ברנאו (היער השחור)",
+   "members": [
+    "d257b2ba5831",
+    "c60f1399aa4a"
+   ],
+   "reason": "Hofeck and Spitzenberg/Köpfle are the two lift groups of the same village, Bernau, about 2 km apart."
+  },
+  {
+   "title": "Mehliskopf – Unterstmatt (Schwarzwaldhochstraße)",
+   "he": "מליסקופף – אונטרשטמאט (היער השחור)",
+   "members": [
+    "5676dfdffd4a",
+    "ee000b75b1ba"
+   ],
+   "reason": "Neighbouring lift groups 3 km apart on the same Black Forest High Road above Bühl, always presented together as the Schwarzwaldhochstraße ski lifts."
+  },
+  {
+   "title": "Braunlage – Wurmberg (Harz)",
+   "he": "בראונלאגה – וורמברג (הרץ)",
+   "members": [
+    "bedd4f1159af",
+    "4d4785630ed3",
+    "8353e2c81a74"
+   ],
+   "reason": "Wurmberg is the main Harz area in Braunlage; Matthias-Schmidt-Berg and Sonnenberg are in St. Andreasberg, a district of the town of Braunlage, about 10 km away."
+  },
+  {
+   "title": "Bischofsheim (Rhön) – Arnsberg & Kreuzberg",
+   "he": "בישופסהיים (רן)",
+   "members": [
+    "23b01720e332",
+    "d2650a03cf35"
+   ],
+   "reason": "Two separate hills of the same town, Bischofsheim an der Rhön, 3 km apart."
+  },
+  {
+   "title": "Wasserkuppe",
+   "he": "וסרקופה",
+   "members": [
+    "61d766907b90",
+    "e19124f3e24f"
+   ],
+   "reason": "Ski- und Rodelarena and the Zuckerfeld lifts are two slopes of the same mountain, the Wasserkuppe, 2 km apart."
+  },
+  {
+   "title": "Missen-Wilhams",
+   "he": "מיסן-וילהמס",
+   "members": [
+    "f4e3c79edd40",
+    "73befe93e5fd"
+   ],
+   "reason": "Thaler Höhe and Oberwilhams lifts are the two small hills of the one municipality Missen-Wilhams, 3 km apart."
+  },
+  {
+   "title": "Albstadt",
+   "he": "אלבשטאדט",
+   "members": [
+    "3ed962dcdb52",
+    "838c6b23da2f"
+   ],
+   "reason": "Ebingen and Tailfingen lifts are both in the town of Albstadt, 5 km apart, marketed together as the Albstadt ski lifts."
+  },
+  {
+   "title": "Altenberg (Erzgebirge)",
+   "he": "אלטנברג",
+   "members": [
+    "24a182d450d3",
+    "efe2998ca1bf"
+   ],
+   "reason": "Rehefeld is a district of the town of Altenberg; both small hills belong to the same resort town, 6 km apart."
+  },
+  {
+   "title": "Reykjavík – Bláfjöll & Skálafell",
+   "he": "רייקיאוויק – בלאפיול וסקאלאפל",
+   "members": [
+    "3caa9bc134a8",
+    "a26dd5aa471e"
+   ],
+   "reason": "The two local hills of Reykjavík, run by the same operator (Skíðasvæði höfuðborgarsvæðisins) with one pass; each about 30 km from the city (one-town-several-hills pattern), although about 45 km from each other."
+  },
+  {
+   "title": "Andorra (Grandvalira Resorts)",
+   "he": "אנדורה",
+   "members": [
+    "f1b05f002785",
+    "d011ab675700",
+    "c74ab17c4076"
+   ],
+   "reason": "All three Andorran areas are now under the common brand Grandvalira Resorts and sold on one Andorra Pass (Grandvalira + Pal Arinsal + Ordino Arcalís); visitors treat Andorra as one ski holiday destination, bases 10-25 km apart."
+  },
+  {
+   "title": "Formigal – Panticosa",
+   "he": "פורמיגל – פנטיקוסה",
+   "members": [
+    "a252332ecc2e",
+    "d842ee0800a7"
+   ],
+   "reason": "Sold by Aramón as one ski area 'Formigal-Panticosa' with a single pass; same Valle de Tena, 15 km apart, not lift-linked."
+  },
+  {
+   "title": "Astún – Candanchú",
+   "he": "אסטון – קנדנצ'ו",
+   "members": [
+    "5cf4755880f2",
+    "74bad9d3d3d5"
+   ],
+   "reason": "Neighbouring resorts 2 km apart at the Somport pass (Valle del Aragón) with a joint ski pass and shuttle; not lift-linked."
+  },
+  {
+   "title": "Skipallars (Espot – Port Ainé)",
+   "he": "סקיפליארס (אספוט – פורט איינה)",
+   "members": [
+    "d987427b83a5",
+    "6f2795c915b3"
+   ],
+   "reason": "Both run by FGC and sold together under the 'Skipallars' brand with one pass; same Pallars Sobirà valley."
+  }
+ ],
+ "merges": [
+  {
+   "ids": [
+    "b17e049e251a",
+    "29151574d6db"
+   ],
+   "title": "San Isidro",
+   "he": "סן איסידרו",
+   "reason": "Salencias is the fourth sector of the same San Isidro resort (Cebolledo, Requejines, Riopinos, Salencias): one operator, one piste map, one ticket; listed apart only because of a mapping gap at the pass road."
+  }
+ ],
+ "splits": [],
+ "renames": [
+  {
+   "id": "166541076310",
+   "title": "Steinplatte – Winklmoosalm",
+   "he": "שטיינפלאטה – וינקלמוסאלם",
+   "alias": [
+    "Reit im Winkl",
+    "Waidring",
+    "Winklmoos"
+   ]
+  },
+  {
+   "id": "0aecddbc4d9e",
+   "title": "Garmisch-Classic",
+   "he": "גרמיש קלאסיק",
+   "alias": [
+    "Garmisch-Partenkirchen",
+    "Alpspitze",
+    "Hausberg",
+    "Kreuzeck",
+    "Kandahar"
+   ]
+  },
+  {
+   "id": "2ac6a4755b5c",
+   "title": "Fellhorn – Kanzelwand",
+   "he": "פלהורן – קנצלוונד",
+   "alias": [
+    "Oberstdorf",
+    "Riezlern",
+    "Kleinwalsertal"
+   ]
+  },
+  {
+   "id": "19e41a7ef9ee",
+   "title": "Sudelfeld",
+   "he": "זודלפלד",
+   "alias": [
+    "Bayrischzell",
+    "Oberaudorf"
+   ]
+  },
+  {
+   "id": "36d0a1cfb90f",
+   "title": "Balderschwang",
+   "he": "בלדרשוואנג",
+   "alias": [
+    "Hochschelpen",
+    "Riedberger Horn"
+   ]
+  },
+  {
+   "id": "2093ce2c0962",
+   "title": "Oberjoch – Bad Hindelang",
+   "he": "אובריוך – באד הינדלאנג",
+   "alias": [
+    "Hindelang",
+    "Iseler"
+   ]
+  },
+  {
+   "id": "1eafc7a9bb67",
+   "he": "בראונק",
+   "alias": [
+    "Lenggries"
+   ]
+  },
+  {
+   "id": "2e861eeacda1",
+   "title": "Winterberg – Skiliftkarussell",
+   "he": "וינטרברג",
+   "alias": [
+    "Winterberg",
+    "Sahnehang",
+    "Sauerland"
+   ]
+  },
+  {
+   "id": "63c32c359109",
+   "he": "פלדברג",
+   "alias": [
+    "Schwarzwald",
+    "Black Forest",
+    "Seebuck",
+    "Grafenmatt",
+    "Fahl"
+   ]
+  },
+  {
+   "id": "0c75db6db4bb",
+   "title": "Hündle – Thalkirchdorf",
+   "alias": [
+    "Oberstaufen"
+   ]
+  },
+  {
+   "id": "285434d6b387",
+   "he": "טודטנאוברג",
+   "alias": [
+    "Stübenwasen",
+    "Todtnau"
+   ]
+  },
+  {
+   "id": "dbf5a68752fe",
+   "title": "Steibis – Imberg",
+   "alias": [
+    "Oberstaufen",
+    "Imbergbahn",
+    "Skiarena Steibis"
+   ]
+  },
+  {
+   "id": "f692c8791d8b",
+   "title": "Zugspitze",
+   "he": "צוגשפיצה",
+   "alias": [
+    "Zugspitzplatt",
+    "Garmisch-Partenkirchen",
+    "Gletscher"
+   ]
+  },
+  {
+   "id": "a146c7fdb478",
+   "title": "Spitzingsee – Tegernsee",
+   "he": "שפיצינגזה – טגרנזה",
+   "alias": [
+    "Stümpfling",
+    "Sutten",
+    "Schliersee",
+    "Taubenstein"
+   ]
+  },
+  {
+   "id": "f9b6112351e8",
+   "title": "Münstertal – Wieden",
+   "alias": [
+    "Wiedener Eck"
+   ]
+  },
+  {
+   "id": "d4c641879ba5",
+   "title": "Ofterschwang – Gunzesried",
+   "he": "אופטרשוואנג",
+   "alias": [
+    "Ofterschwanger Horn",
+    "Weltcup Express"
+   ]
+  },
+  {
+   "id": "2f772da4596c",
+   "he": "וילינגן",
+   "alias": [
+    "Ettelsberg",
+    "Sauerland"
+   ]
+  },
+  {
+   "id": "4c6efd8ebfa0",
+   "title": "Oberwiesenthal – Fichtelberg",
+   "he": "אוברוויזנטל",
+   "alias": [
+    "Fichtelberg",
+    "Erzgebirge",
+    "Klínovec"
+   ]
+  },
+  {
+   "id": "71762ab38a08",
+   "title": "Bolsterlang – Hörnerbahn",
+   "alias": [
+    "Hörnerdörfer"
+   ]
+  },
+  {
+   "id": "bedd4f1159af",
+   "title": "Wurmberg – Braunlage",
+   "he": "וורמברג – בראונלאגה",
+   "alias": [
+    "Harz"
+   ]
+  },
+  {
+   "id": "23b01720e332",
+   "title": "Arnsberg (Rhön)",
+   "alias": [
+    "Bischofsheim",
+    "Arnsberglifte"
+   ]
+  },
+  {
+   "id": "cf61e7fa5961",
+   "title": "Söllereck",
+   "he": "זולרק",
+   "alias": [
+    "Oberstdorf"
+   ]
+  },
+  {
+   "id": "9eb5529dc21d",
+   "title": "Nebelhorn",
+   "he": "נבלהורן",
+   "alias": [
+    "Oberstdorf"
+   ]
+  },
+  {
+   "id": "ce44de981f45",
+   "he": "גרוסר ארבר",
+   "alias": [
+    "Arber",
+    "Bayerischer Wald",
+    "Bodenmais",
+    "Bayerisch Eisenstein"
+   ]
+  },
+  {
+   "id": "f10f2611763f",
+   "title": "Grasgehren",
+   "alias": [
+    "Obermaiselstein",
+    "Riedbergpass"
+   ]
+  },
+  {
+   "id": "d2650a03cf35",
+   "title": "Kreuzberg (Rhön)",
+   "alias": [
+    "Bischofsheim"
+   ]
+  },
+  {
+   "id": "ec3d8c9ee3d6",
+   "title": "Geißkopf",
+   "alias": [
+    "Bischofsmais"
+   ]
+  },
+  {
+   "id": "2a442ac8ed9a",
+   "title": "Nesselwang – Alpspitzbahn"
+  },
+  {
+   "id": "1a9dc4280f76",
+   "title": "Kranzegg (Adelharz- & Breitensteinlifte)",
+   "alias": [
+    "Adelharzlifte",
+    "Breitensteinlifte",
+    "Rettenberg",
+    "Grünten"
+   ]
+  },
+  {
+   "id": "bc096cc94bdc",
+   "title": "Sankt Englmar – Pröller",
+   "alias": [
+    "St. Englmar",
+    "Pröller Skidreieck"
+   ]
+  },
+  {
+   "id": "7c80ce3722e8",
+   "title": "Götschen",
+   "alias": [
+    "Götschenkopf",
+    "Bischofswiesen",
+    "Berchtesgaden"
+   ]
+  },
+  {
+   "id": "15183d514d40",
+   "title": "Menzenschwand – Spießhorn",
+   "alias": [
+    "St. Blasien"
+   ]
+  },
+  {
+   "id": "4c082913632a",
+   "title": "Immenstadt – Mittag",
+   "alias": [
+    "Mittagbahn"
+   ]
+  },
+  {
+   "id": "9df0e3efc2c3",
+   "title": "Neuastenberg – Postwiese",
+   "alias": [
+    "Winterberg"
+   ]
+  },
+  {
+   "id": "e488668c1dfe",
+   "title": "Altastenberg",
+   "alias": [
+    "Winterberg"
+   ]
+  },
+  {
+   "id": "7baffec66361",
+   "title": "Kranzberg – Mittenwald"
+  },
+  {
+   "id": "333e25bf3614",
+   "title": "Tegelberg",
+   "alias": [
+    "Schwangau",
+    "Neuschwanstein"
+   ]
+  },
+  {
+   "id": "4d4785630ed3",
+   "title": "St. Andreasberg – Matthias-Schmidt-Berg",
+   "alias": [
+    "Sankt Andreasberg",
+    "Harz"
+   ]
+  },
+  {
+   "id": "cfbbe7bc47fb",
+   "title": "Hahnenklee – Bocksberg",
+   "alias": [
+    "Goslar",
+    "Harz"
+   ]
+  },
+  {
+   "id": "61d766907b90",
+   "title": "Wasserkuppe",
+   "alias": [
+    "Rhön",
+    "Gersfeld"
+   ]
+  },
+  {
+   "id": "e19124f3e24f",
+   "title": "Zuckerfeld (Wasserkuppe)"
+  },
+  {
+   "id": "4c178207e7a1",
+   "title": "Simmelsberg (Gersfeld)",
+   "alias": [
+    "Ski Club Hanau",
+    "Rhön"
+   ]
+  },
+  {
+   "id": "829a81b75e77",
+   "title": "Hochschwarzeck – Ramsau",
+   "alias": [
+    "Hirscheck",
+    "Ramsau bei Berchtesgaden"
+   ]
+  },
+  {
+   "id": "02eb7e6b73cb",
+   "title": "Obersalzberg",
+   "alias": [
+    "Berchtesgaden"
+   ]
+  },
+  {
+   "id": "b1de45bd8cfe",
+   "title": "Eckbauer",
+   "alias": [
+    "Garmisch-Partenkirchen"
+   ]
+  },
+  {
+   "id": "8353e2c81a74",
+   "title": "Sonnenberg (Harz)",
+   "alias": [
+    "St. Andreasberg"
+   ]
+  },
+  {
+   "id": "c60f1399aa4a",
+   "title": "Bernau – Spitzenberg & Köpfle"
+  },
+  {
+   "id": "d257b2ba5831",
+   "title": "Bernau – Hofeck"
+  },
+  {
+   "id": "8c6026b82eeb",
+   "title": "Altglashütten – Schwarzenbachlift",
+   "alias": [
+    "Feldberg"
+   ]
+  },
+  {
+   "id": "584e79e0a92e",
+   "title": "Schlossberg Oberkirnach",
+   "alias": [
+    "St. Georgen"
+   ]
+  },
+  {
+   "id": "b913596c21c1",
+   "title": "Laber – Oberammergau"
+  },
+  {
+   "id": "ece0f81e097b",
+   "title": "Hocheck – Oberaudorf"
+  },
+  {
+   "id": "abd7216b3df6",
+   "title": "Unternberg – Ruhpolding"
+  },
+  {
+   "id": "b1716190a951",
+   "title": "Waltersdorf – Lausche",
+   "alias": [
+    "Zittauer Gebirge"
+   ]
+  },
+  {
+   "id": "8f44574c1ba9",
+   "title": "Glenshee",
+   "he": "גלנשי",
+   "alias": [
+    "Glenshee Ski Centre",
+    "Cairnwell",
+    "Braemar"
+   ]
+  },
+  {
+   "id": "8da6f3bd8764",
+   "he": "נוויס ריינג'",
+   "alias": [
+    "Aonach Mor",
+    "Fort William",
+    "Ben Nevis"
+   ]
+  },
+  {
+   "id": "2e0afe1ffcb7",
+   "title": "Glencoe Mountain",
+   "he": "גלנקו",
+   "alias": [
+    "Glencoe",
+    "Meall a' Bhuiridh"
+   ]
+  },
+  {
+   "id": "b332300491c3",
+   "title": "The Lecht",
+   "alias": [
+    "Lecht 2090",
+    "Tomintoul"
+   ]
+  },
+  {
+   "id": "3caa9bc134a8",
+   "he": "בלאפיול",
+   "alias": [
+    "Blafjoll",
+    "Reykjavik",
+    "Reykjavík"
+   ]
+  },
+  {
+   "id": "a26dd5aa471e",
+   "alias": [
+    "Skalafell",
+    "Reykjavik"
+   ]
+  },
+  {
+   "id": "efc305e7f508",
+   "title": "Ísafjörður – Dalirnir tveir",
+   "alias": [
+    "Isafjordur",
+    "Tungudalur",
+    "Seljalandsdalur"
+   ]
+  },
+  {
+   "id": "b764e5601e10",
+   "title": "Hlíðarfjall – Akureyri",
+   "he": "אקוריירי – הלידרפיאל",
+   "alias": [
+    "Hlidarfjall",
+    "Akureyri"
+   ]
+  },
+  {
+   "id": "6b3d367438e2",
+   "alias": [
+    "Stafdalur",
+    "Seyðisfjörður",
+    "Egilsstaðir"
+   ]
+  },
+  {
+   "id": "1d2f8bcc4f10",
+   "alias": [
+    "Oddsskard",
+    "Eskifjörður",
+    "Fjarðabyggð"
+   ]
+  },
+  {
+   "id": "f00fffe1c919",
+   "title": "Nuuk – Sisorarfiit",
+   "alias": [
+    "Greenland",
+    "Nuuk"
+   ]
+  },
+  {
+   "id": "1507c900cc56",
+   "title": "Dalvík – Böggvisstaðafjall",
+   "alias": [
+    "Dalvik"
+   ]
+  },
+  {
+   "id": "fce1107f3867",
+   "title": "Siglufjörður – Skarðsdalur",
+   "alias": [
+    "Siglufjordur",
+    "Skardsdalur"
+   ]
+  },
+  {
+   "id": "82aafddfb01e",
+   "title": "Tindastóll – Sauðárkrókur",
+   "alias": [
+    "Tindastoll",
+    "Saudarkrokur"
+   ]
+  },
+  {
+   "id": "f1b05f002785",
+   "title": "Grandvalira",
+   "he": "גרנדוולירה",
+   "alias": [
+    "Pas de la Casa",
+    "Grau Roig",
+    "Soldeu",
+    "El Tarter",
+    "Canillo",
+    "Encamp",
+    "Andorra",
+    "Canaro",
+    "פאס דה לה קאסה",
+    "סולדאו"
+   ]
+  },
+  {
+   "id": "1c45985d3d82",
+   "title": "Baqueira Beret",
+   "he": "בקיירה ברט",
+   "alias": [
+    "Baqueira",
+    "Beret",
+    "Bonaigua",
+    "Val d'Aran",
+    "Vielha",
+    "Baqueira/Beret",
+    "בקיירה"
+   ]
+  },
+  {
+   "id": "b9a209a9bd09",
+   "title": "Sierra Nevada",
+   "he": "סיירה נבדה",
+   "alias": [
+    "Pradollano",
+    "Granada",
+    "Veleta"
+   ]
+  },
+  {
+   "id": "a252332ecc2e",
+   "he": "פורמיגל",
+   "alias": [
+    "Aramón Formigal",
+    "Sallent de Gállego",
+    "Valle de Tena"
+   ]
+  },
+  {
+   "id": "61d41ea2dcc0",
+   "title": "La Molina – Masella",
+   "he": "לה מולינה – מאסייה",
+   "alias": [
+    "Alp 2500",
+    "Cerdanya",
+    "Puigcerdà"
+   ]
+  },
+  {
+   "id": "9f05566c9984",
+   "title": "Cerler",
+   "he": "סרלר",
+   "alias": [
+    "Aramón Cerler",
+    "Benasque"
+   ]
+  },
+  {
+   "id": "d011ab675700",
+   "he": "פאל ארינסל",
+   "alias": [
+    "Pal",
+    "Arinsal",
+    "Vallnord",
+    "La Massana",
+    "Andorra"
+   ]
+  },
+  {
+   "id": "23f54bea443d",
+   "he": "בואי טאול",
+   "alias": [
+    "Boi Taull",
+    "Vall de Boí"
+   ]
+  },
+  {
+   "id": "5cf4755880f2",
+   "title": "Astún",
+   "he": "אסטון",
+   "alias": [
+    "Astun",
+    "Jaca",
+    "Canfranc"
+   ]
+  },
+  {
+   "id": "74bad9d3d3d5",
+   "title": "Candanchú",
+   "he": "קנדנצ'ו",
+   "alias": [
+    "Candanchu",
+    "Jaca",
+    "Canfranc"
+   ]
+  },
+  {
+   "id": "db3c9207602e",
+   "title": "Port del Comte",
+   "alias": [
+    "La Coma i la Pedra"
+   ]
+  },
+  {
+   "id": "c74ab17c4076",
+   "title": "Ordino Arcalís",
+   "he": "אורדינו ארקליס",
+   "alias": [
+    "Arcalis",
+    "Vallnord",
+    "Andorra"
+   ]
+  },
+  {
+   "id": "d987427b83a5",
+   "title": "Port Ainé",
+   "alias": [
+    "Port Aine",
+    "Skipallars",
+    "Rialp"
+   ]
+  },
+  {
+   "id": "822fb9787a21",
+   "title": "Valdesquí",
+   "he": "ואלדסקי",
+   "alias": [
+    "Valdesqui",
+    "Madrid",
+    "Navacerrada",
+    "Cotos"
+   ]
+  },
+  {
+   "id": "6f2795c915b3",
+   "title": "Espot Esquí",
+   "alias": [
+    "Espot",
+    "Skipallars",
+    "Super Espot"
+   ]
+  },
+  {
+   "id": "aa0566aa0407",
+   "title": "Alto Campoo",
+   "alias": [
+    "Brañavieja",
+    "Reinosa",
+    "Cantabria"
+   ]
+  },
+  {
+   "id": "d842ee0800a7",
+   "he": "פנטיקוסה",
+   "alias": [
+    "Aramón Panticosa",
+    "Valle de Tena"
+   ]
+  },
+  {
+   "id": "b17e049e251a",
+   "title": "San Isidro",
+   "he": "סן איסידרו",
+   "alias": [
+    "Cebolledo",
+    "Requejines",
+    "Riopinos",
+    "Salencias",
+    "Puerto de San Isidro",
+    "León"
+   ]
+  },
+  {
+   "id": "29151574d6db",
+   "title": "San Isidro – Salencias"
+  },
+  {
+   "id": "f40089ac10be",
+   "title": "Valgrande-Pajares",
+   "alias": [
+    "Pajares",
+    "Payares",
+    "Asturias"
+   ]
+  },
+  {
+   "id": "216e0df13809",
+   "title": "Valdezcaray",
+   "alias": [
+    "Ezcaray",
+    "La Rioja"
+   ]
+  },
+  {
+   "id": "55e6dc0dd5bd",
+   "title": "Vallter 2000",
+   "alias": [
+    "Vallter",
+    "Setcases"
+   ]
+  },
+  {
+   "id": "a8ce97ffa388",
+   "title": "Manzaneda",
+   "alias": [
+    "Cabeza de Manzaneda",
+    "Galicia"
+   ]
+  },
+  {
+   "id": "e3d91c43a943",
+   "title": "Oukaïmeden",
+   "he": "אוקאימדן",
+   "alias": [
+    "Oukaimeden",
+    "Oukaimden",
+    "Marrakech",
+    "Morocco",
+    "Atlas"
+   ]
+  },
+  {
+   "id": "0a4d617ff1c5",
+   "alias": [
+    "Aramón Valdelinares",
+    "Teruel"
+   ]
+  },
+  {
+   "id": "927c359184f8",
+   "alias": [
+    "Aramón Javalambre",
+    "Teruel"
+   ]
+  },
+  {
+   "id": "1a930eea2adf",
+   "title": "Fuentes de Invierno",
+   "alias": [
+    "Puerto de San Isidro",
+    "Asturias"
+   ]
+  },
+  {
+   "id": "fe8023c817c1",
+   "title": "Vall de Núria",
+   "alias": [
+    "Nuria",
+    "Queralbs"
+   ]
+  },
+  {
+   "id": "52f450f1fc94",
+   "he": "סרה דה אשטרלה",
+   "alias": [
+    "Torre",
+    "Covilhã",
+    "Portugal",
+    "Vodafone Ski Resort"
+   ]
+  },
+  {
+   "id": "0cce0cada10f",
+   "title": "Rossfeld – Zinken (Dürrnberg)",
+   "he": "רוספלד – צינקן",
+   "alias": [
+    "Berchtesgaden",
+    "Hallein",
+    "Bad Dürrnberg",
+    "Zinkenlifte",
+    "Oberau"
+   ]
+  },
+  {
+   "id": "994eaf2ba8b6",
+   "title": "Belchen (Schwarzwald)",
+   "alias": [
+    "Belchenbahn",
+    "Black Forest"
+   ]
+  }
+ ],
+ "notes": "Fact-check of de/atlantic/iberia. CHANGES: (1) Split of 0cce0cada10f (Rossfeld / Zinken-Dürrnberg) DROPPED: web check shows Berchtesgaden tourism sells a Berchtesgaden Verbundskipass covering Obersalzberg, Rossfeld and Zinken and lists Zinken among its ski areas, and a ski connection Zinken-Rossfeld is reported, so this is not a clear case of wrong glue; site kept whole, renamed 'Rossfeld – Zinken (Dürrnberg)' and kept in the Berchtesgaden destination. (2) Feldberg: Belchen (994eaf2ba8b6) removed - sources disagree whether the Liftverbund pass is valid there, it has its own tickets and is about 25 km by road. (3) Hörnerdörfer joint pass confirmed on the web (HörnerSchnee(S)paß; it also covers Balderschwang, which stays alone because it lies over the Riedberg pass and is a destination of its own). (4) Oberstaufen kept as one-town destination but reason corrected: a joint pass is confirmed only for Hündle + Imberg/Steibis; Hochgrat is separately operated. (5) Bayrischzell kept as same-village pair, false 'same pass network' claim removed. (6) Winterberg reason no longer leans on the region-wide Wintersport-Arena card. (7) San Isidro + Fuentes de Invierno still NOT a destination: only the 4-resort Asturias/León pass was found. (8) Hebrew fixes: גרנדוולירה, פאל ארינסל, קליינוולזרטל, ואלדסקי, אנדורה (destination), Mehliskopf destination given a readable name; title 'Kranzegg – Grünten' corrected (Grünten lifts are a different, separate area). (9) Kept with lower confidence: Reykjavík (hills 45 km apart but both the city's local hills, one operator/pass), Skipallars (one FGC brand and pass, but about 40 km by road), Andorra (three areas under Grandvalira Resorts / one Andorra Pass; a whole small country, so borderline against the 'no whole region' rule), Tegernsee – Schliersee (Wallberg is mostly a toboggan/ungroomed hill). CROSS-FILE, not added here because the ids are in other files: Kleinwalsertal sites cb4d0da1c50a (Heuberg/Walmendingerhorn) and 88142a73ce22 (Ifen) in at.tsv belong to 'Oberstdorf – Kleinwalsertal' (identical pass column); Klínovec a8ac4850add9 (visegrad.tsv) forms the cross-border 'Fichtelberg – Klínovec' pair with Oberwiesenthal 4c6efd8ebfa0 (joint pass, 3 km). 0cce0cada10f and 290d87a30579 also appear in at.tsv - make sure the Austria pass does not put them in a second destination. No new destinations found beyond the draft: remaining German sites are isolated single hills. The single merge (San Isidro + Salencias sector) is kept: same resort, operator and piste map."
+}

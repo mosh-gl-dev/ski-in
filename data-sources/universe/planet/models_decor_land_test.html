@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>models_decor_land test sheet</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #cfe9f7; font-family: Arial, sans-serif; }
+  canvas { display: block; }
+  .lbl { position: absolute; transform: translate(-50%, 0); font-size: 12px; font-weight: bold; color: #1d3320;
+         background: rgba(255,255,255,.72); padding: 1px 5px; border-radius: 4px; white-space: nowrap; }
+  .lbl small { font-weight: normal; color: #55655a; }
+  #err { position: absolute; left: 6px; top: 6px; color: #b00020; font: 12px monospace; white-space: pre-wrap; background: rgba(255,255,255,.85); }
+</style>
+</head>
+<body>
+<div id="err"></div>
+<script>
+  window.onerror = function (m, s, l) { document.getElementById('err').textContent += m + ' @' + l + '\n'; };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="models_decor_land.js"></script>
+<script>
+function build() {
+  Array.prototype.slice.call(document.querySelectorAll('canvas, .lbl')).forEach(function (e) { e.parentNode.removeChild(e); });
+  // optional query: ?only=cow,sheep  &el=35 (camera elevation, degrees)  &ry=30 (model rotation, degrees)  &cols=8
+  var q = {}; location.search.replace(/[?&]([^=&]+)=([^&]*)/g, function (_, k, v) { q[k] = decodeURIComponent(v); });
+  var errBox = document.getElementById('err');
+  var W = window.innerWidth || 1400, H = window.innerHeight || 1000;
+  var renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setSize(W, H);
+  renderer.setClearColor(0xcfe9f7);
+  document.body.appendChild(renderer.domElement);
+
+  var scene = new THREE.Scene();
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8fa884, 0.62));
+  var sun = new THREE.DirectionalLight(0xffffff, 0.5); sun.position.set(-4, 9, 6); scene.add(sun);
+
+  var names = Object.keys(window.SKI_MODELS || {});
+  if (q.only) names = q.only.split(',');
+  var cols = +(q.cols || Math.min(8, names.length)), rows = Math.ceil(names.length / cols);
+  var cell = 2.2, cellZ = 4.2, size = 1.6, ry = (q.ry == null ? 32 : +q.ry) * Math.PI / 180;
+
+  var ground = new THREE.Mesh(new THREE.PlaneGeometry(cols * cell + 200, rows * cellZ + 200),
+    new THREE.MeshLambertMaterial({ color: 0xa9d98c }));
+  ground.rotation.x = -Math.PI / 2; scene.add(ground);
+
+  var decorMat = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true });
+  var labels = [], ticks = [];
+  names.forEach(function (name, i) {
+    var cx = ((i % cols) - (cols - 1) / 2) * cell, cz = (Math.floor(i / cols) - (rows - 1) / 2) * cellZ;
+    var info = '';
+    try {
+      var o = window.SKI_MODELS[name](THREE), obj;
+      if (o && o.geometry) {
+        obj = new THREE.Mesh(o.geometry, decorMat);
+        info = (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3 + ' tris';
+      } else { obj = o; }
+      obj.position.set(cx, 0, cz); obj.scale.setScalar(size); obj.rotation.y = ry;
+      scene.add(obj);
+      if (obj.userData && obj.userData.tick) ticks.push(obj.userData.tick);
+    } catch (e) { errBox.textContent += name + ': ' + e.message + '\n'; info = 'ERROR'; }
+    labels.push({ name: name, info: info, p: new THREE.Vector3(cx, 0, cz + cellZ * 0.2) });
+  });
+  ticks.forEach(function (f) { f(1); });
+
+  var el = (q.el == null ? 35 : +q.el) * Math.PI / 180;
+  var cam = new THREE.PerspectiveCamera(24, W / H, 0.1, 500);
+  var dir = new THREE.Vector3(0, Math.sin(el), Math.cos(el));
+  var corners = [];
+  [-1, 1].forEach(function (sx) { [-1, 1].forEach(function (sz) { [0, size].forEach(function (y) {
+    corners.push(new THREE.Vector3(sx * cols * cell / 2, y, sz * rows * cellZ / 2));
+  }); }); });
+  for (var d = 4; d < 300; d *= 1.03) {       // back off until the whole grid is in view
+    cam.position.copy(dir).multiplyScalar(d); cam.position.y += 0.3; cam.lookAt(0, 0.3, 0); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+    var ok = corners.every(function (c) { var v = c.clone().project(cam); return Math.abs(v.x) < 0.94 && Math.abs(v.y) < 0.9; });
+    if (ok) break;
+  }
+  renderer.render(scene, cam);
+
+  labels.forEach(function (l) {
+    var v = l.p.clone().project(cam), dv = document.createElement('div');
+    dv.className = 'lbl';
+    dv.innerHTML = l.name + ' <small>' + l.info + '</small>';
+    dv.style.left = ((v.x + 1) / 2 * W) + 'px'; dv.style.top = ((1 - v.y) / 2 * H) + 'px';
+    document.body.appendChild(dv);
+  });
+  requestAnimationFrame(function () { renderer.render(scene, cam); });
+}
+build();
+window.addEventListener('resize', build);
+</script>
+</body>
+</html>

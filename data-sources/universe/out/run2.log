@@ -1,0 +1,14 @@
+[    0.2s] load: cache hit C:\Users\mosheg\AndroidStudioProjects\SkiIn\data-sources\universe\out\cache\features_eu.pkl.gz
+[    0.3s] scope: areas 1082 of 3497 far tier 483 polylines 68968 vertices 1291327
+[    1.9s] blocks: {'domains': 956, 'index_only_areas': 0, 'blocks': 714, 'merge_rounds': 7, 'forced_merges_over_limit': 3, 'margin_cuts': 7, 'blocks_with_several_areas': 137}
+[    2.1s] clusters: 263 largest [(331, 'Alps'), (11, 'FR:Saint-Lary'), (8, 'IT:Area Sciistica Abetone'), (6, 'SK:Veľká Rača'), (6, 'FR:La Bresse - Hohneck'), (6, 'FR:Ax 3 Domaines')]
+[    5.3s] field: (1723, 2055) samples 56401
+[    5.9s] layout: {'neighbour_pairs': 1315, 'ties_inside_clusters': 817, 'ties_between_clusters': 498}
+[    5.9s] solved: blocks inside clusters
+[    5.9s] solved: clusters
+[  440.8s] flow: {'steps': 10805, 'stages': 42, 'step_m': 400.0, 'block_steps_blocked': 152115, 'blocks_short_of_least_squares_position': 132, 'max_distance_from_least_squares_km': 250.77}
+[  457.7s] warp: vertices 72155 triangles 144264 refine rounds 3 {'hull': 31315, 'ring': 31302, 'steiner': 9494, 'frame': 44} flipped 2792
+[  465.5s] countries: 44 grid (755, 874) land cells 136371
+[  465.5s] blocks written
+[  468.3s] preview written
+BAKE FAILED: warp: 2792 flipped triangles

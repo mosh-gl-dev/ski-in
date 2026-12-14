@@ -20,6 +20,7 @@ object Resorts {
     private const val TAG = "SkiInResorts"
     const val ASSET_WORLD = "resorts_world.skibin"
     const val ASSET_EUROPE = "resorts_europe.skibin"
+    const val ASSET_SITES = "resort_sites.json.gz"
 
     /** Intent extra of the 3D map: open on this resort (id of the world index) and show its official map. */
     const val EXTRA_RESORT_ID = "app.skiin.viewer.RESORT_ID"
@@ -75,6 +76,42 @@ object Resorts {
             } catch (t: Throwable) {
                 indexFailed.set(true)
                 Log.w(TAG, "resort index not available: $t")
+                null
+            }
+        }
+    }
+
+    @Volatile
+    private var sites: SiteCatalog? = null
+    private val sitesFailed = AtomicBoolean(false)
+    private val sitesLock = Any()
+
+    /**
+     * Sites, destinations and geographic groups ([SiteCatalog]). Blocking the first time (a few
+     * hundred milliseconds): call off the main thread. Null = not available.
+     */
+    fun sites(context: Context): SiteCatalog? {
+        sites?.let { return it }
+        if (sitesFailed.get()) return null
+        synchronized(sitesLock) {
+            sites?.let { return it }
+            if (sitesFailed.get()) return null
+            val t0 = SystemClock.elapsedRealtime()
+            return try {
+                val am = context.applicationContext.assets
+                // the packaging unpacks a .gz asset and stores it without the ending
+                val stream = try {
+                    am.open(ASSET_SITES.removeSuffix(".gz"))
+                } catch (_: java.io.FileNotFoundException) {
+                    am.open(ASSET_SITES)
+                }
+                val c = stream.use { SiteCatalog.read(it) }
+                sites = c
+                Log.i(TAG, "sites: ${c.sites.size} sites, ${c.dests.size} destinations, ${c.groups.size} groups in ${SystemClock.elapsedRealtime() - t0} ms")
+                c
+            } catch (t: Throwable) {
+                sitesFailed.set(true)
+                Log.w(TAG, "site catalog not available: $t")
                 null
             }
         }

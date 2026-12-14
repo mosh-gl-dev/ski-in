@@ -41,9 +41,11 @@ import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
 /**
- * The ski resorts of the world: search by name, the nearest first when this phone knows where it
- * is, a country filter, and a card per resort (kilometres of runs by difficulty, lifts, altitude
- * range) that opens the 3D map on it. Data: OpenSkiMap.org / OpenStreetMap contributors (ODbL).
+ * The ski sites of the world ([SiteCatalog]): search by name (any name of the site, a village, a
+ * ski pass, Hebrew too), the nearest first when this phone knows where it is, a geographic group
+ * filter, destinations that open into their sites, and a card per site (kilometres of runs by
+ * difficulty, lifts, altitude range) that opens the 3D map on it.
+ * Data: OpenSkiMap.org / OpenStreetMap contributors (ODbL).
  */
 class ResortBrowserActivity : AppCompatActivity() {
 
@@ -51,14 +53,20 @@ class ResortBrowserActivity : AppCompatActivity() {
     private val main = Handler(Looper.getMainLooper())
     private val bg: ExecutorService = Executors.newSingleThreadExecutor { r -> Thread(r, "skiin-resorts-ui").apply { isDaemon = true } }
     private var index: ResortIndex? = null
+    private var catalog: SiteCatalog? = null
+    private val expanded = HashSet<String>()
+    private var lastWords: List<String> = emptyList()
     private var hereLat = Double.NaN
     private var hereLon = Double.NaN
+    /** Id of the chosen geographic group, "" = the world. */
     private var country = ""
     private var nearFirst = false
     private val adapter = Adapter()
     private var sheet: BottomSheetDialog? = null
     private val chipViews = ArrayList<TextView>()
     private val searchRunnable = Runnable { refresh() }
+
+    private var forEdit = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -67,6 +75,8 @@ class ResortBrowserActivity : AppCompatActivity() {
         setContentView(b.root)
         Ui.applySystemBarInsets(b.root)
         b.toolbar.setNavigationOnClickListener { finish() }
+        forEdit = intent?.getBooleanExtra(EXTRA_PICK_FOR_EDIT, false) == true
+        if (forEdit) b.toolbar.setTitle(R.string.resort_title_edit)
         b.list.layoutManager = LinearLayoutManager(this)
         b.list.adapter = adapter
         b.list.itemAnimator = null
@@ -95,6 +105,7 @@ class ResortBrowserActivity : AppCompatActivity() {
         val app = applicationContext
         bg.execute {
             val idx = Resorts.index(app)
+            val cat = Resorts.sites(app)
             // where this phone last was (its own newest fix), for "nearest first"
             var lat = Double.NaN
             var lon = Double.NaN
@@ -107,9 +118,10 @@ class ResortBrowserActivity : AppCompatActivity() {
             main.post {
                 if (isDestroyed || isFinishing) return@post
                 index = idx
+                catalog = cat
                 hereLat = lat
                 hereLon = lon
-                if (idx == null) {
+                if (idx == null || cat == null) {
                     b.count.text = ""
                     b.empty.setText(R.string.resort_unavailable)
                     b.empty.visibility = View.VISIBLE
@@ -118,7 +130,8 @@ class ResortBrowserActivity : AppCompatActivity() {
                 // near a resort (a drive away): the nearest first is what one wants; at home, the famous ones
                 nearFirst = savedInstanceState?.getBoolean(STATE_NEAR)
                     ?: (!lat.isNaN() && idx.search("", "", lat, lon, 1).firstOrNull()?.let { it.centreDistanceM(lat, lon) < 150_000.0 } == true)
-                buildChips(idx)
+                if (country.isNotEmpty() && cat.group(country) == null) country = ""
+                buildChips(cat)
                 refresh()
             }
         }
@@ -142,16 +155,14 @@ class ResortBrowserActivity : AppCompatActivity() {
 
     // ------------------------------------------------------------------ chips
 
-    private fun buildChips(idx: ResortIndex) {
+    private fun buildChips(cat: SiteCatalog) {
         b.chips.removeAllViews()
         chipViews.clear()
         if (!hereLat.isNaN()) addChip(getString(R.string.resort_chip_near), TAG_NEAR)
         addChip(getString(R.string.resort_chip_all), "")
-        // the countries people fly to from here first, then the rest by size
-        val all = idx.countries()
-        val order = FAVOURITES.mapNotNull { cc -> all.firstOrNull { it.first == cc } } +
-            all.filter { it.first !in FAVOURITES && HEBREW.containsKey(it.first) }
-        for (c in order) addChip(HEBREW[c.first] ?: c.second, c.first)
+        // where people fly to from here first, then the rest of the world in its own order
+        val order = FAVOURITES.mapNotNull { cat.group(it) } + cat.groups.filter { it.id !in FAVOURITES }
+        for (g in order) addChip(g.he.ifEmpty { g.en }, g.id)
         styleChips()
         // (a horizontal scroller does not start at the start in a right-to-left layout by itself)
         b.chipScroll.post { b.chipScroll.fullScroll(if (b.chipScroll.layoutDirection == View.LAYOUT_DIRECTION_RTL) View.FOCUS_RIGHT else View.FOCUS_LEFT) }
@@ -178,6 +189,7 @@ class ResortBrowserActivity : AppCompatActivity() {
                 } else {
                     country = tag
                 }
+                expanded.clear()
                 styleChips()
                 refresh()
                 b.list.scrollToPosition(0)
@@ -203,25 +215,33 @@ class ResortBrowserActivity : AppCompatActivity() {
     // ------------------------------------------------------------------ list
 
     private fun refresh() {
-        val idx = index ?: return
+        val cat = catalog ?: return
         val q = b.search.text?.toString()?.trim().orEmpty()
         val near = nearFirst && !hereLat.isNaN()
-        val list = try {
-            idx.search(q, country, if (near) hereLat else Double.NaN, if (near) hereLon else Double.NaN, LIMIT)
+        val found = try {
+            cat.search(q, country, if (near) hereLat else Double.NaN, if (near) hereLon else Double.NaN, LIMIT)
         } catch (t: Throwable) {
             Log.w(TAG, "search failed: $t")
             emptyList()
         }
+        lastWords = Resort.fold(q).split(' ', ',', '/', '-').filter { it.isNotEmpty() }
+        // an open destination shows its sites right under it
+        val list = ArrayList<SiteRow>(found.size + 8)
+        for (r in found) {
+            list.add(r)
+            val d = r.dest
+            if (d != null && d.id in expanded) for (m in d.members) list.add(SiteRow(null, m, child = true))
+        }
         adapter.submit(list)
-        val n = String.format(Locale.US, "%,d", list.size)
+        val n = String.format(Locale.US, "%,d", found.size)
         b.count.text = when {
-            list.isEmpty() -> ""
-            list.size == 1 -> getString(R.string.resort_count_one)
-            list.size >= LIMIT -> getString(R.string.resort_count_more, n)
+            found.isEmpty() -> ""
+            found.size == 1 -> getString(R.string.resort_count_one)
+            found.size >= LIMIT -> getString(R.string.resort_count_more, n)
             near -> getString(R.string.resort_count_near, n)
             else -> getString(R.string.resort_count, n)
         }
-        if (list.isEmpty()) {
+        if (found.isEmpty()) {
             b.empty.setText(R.string.resort_none)
             b.empty.visibility = View.VISIBLE
         } else {
@@ -229,33 +249,46 @@ class ResortBrowserActivity : AppCompatActivity() {
         }
     }
 
-    /** "Austria · Ischgl, Tyrol": the country in Hebrew first, then the Latin place names as one isolated run. */
-    private fun placeOf(r: Resort): String {
-        val latin = listOfNotNull(
-            r.locality.takeIf { it.isNotEmpty() && it != r.displayName },
-            r.region.takeIf { it.isNotEmpty() && it != r.displayName && it != r.locality },
-        ).joinToString(", ")
-        val country = HEBREW[r.cc] ?: r.country
-        return when {
-            latin.isEmpty() -> if (HEBREW.containsKey(r.cc)) country else ISO + country + POP
-            country.isEmpty() -> ISO + latin + POP
-            HEBREW.containsKey(r.cc) -> "$country · $ISO$latin$POP"
-            else -> "$ISO$latin, $country$POP"
-        }
+    /** The area of the world index that stands for a site (its outline, difficulty mix, detail pack). */
+    private fun primary(s: SkiSite): Resort? {
+        val idx = index ?: return null
+        for (id in s.areas) idx.byId(id)?.let { return it }
+        return null
     }
 
-    private fun awayText(r: Resort): String? {
+    /** Latin names are isolated so that they keep their order inside a Hebrew line. */
+    private fun shown(name: String): String = if (name.any { it in '\u0590'..'\u05FF' }) name else ISO + name + POP
+
+    /**
+     * The line under the name: the country (in the world list), then the other names of the row -
+     * the sites of a destination, the areas merged into a site, villages - a name the search hit first.
+     */
+    private fun subOf(r: SiteRow): String {
+        val names = r.subNames
+        val hit = if (lastWords.isEmpty()) emptyList() else names.filter { n -> val f = Resort.fold(n); lastWords.any { f.contains(it) } }
+        val order = (hit + names).distinct().take(6)
+        val parts = ArrayList<String>()
+        if (country.isEmpty() && !r.child) {
+            val cc = r.site.countries.mapNotNull { HEBREW[it] }
+            if (cc.isNotEmpty()) parts.add(cc.joinToString(" / "))
+        }
+        if (order.isNotEmpty()) parts.add(order.joinToString(", ") { shown(it) })
+        return parts.joinToString(" · ")
+    }
+
+    private fun awayText(r: SiteRow): String? {
         if (hereLat.isNaN()) return null
-        val d = r.distanceM(hereLat, hereLon)
+        val p = if (r.dest == null) primary(r.site) else null
+        val d = p?.distanceM(hereLat, hereLon) ?: r.distanceM(hereLat, hereLon)
         if (d <= 0.0) return getString(R.string.resort_here)
         val km = d / 1000.0
         return getString(R.string.resort_away, if (km < 10) String.format(Locale.US, "%.1f", km) else String.format(Locale.US, "%,.0f", km))
     }
 
     private inner class Adapter : RecyclerView.Adapter<Holder>() {
-        private var items: List<Resort> = emptyList()
+        private var items: List<SiteRow> = emptyList()
 
-        fun submit(list: List<Resort>) {
+        fun submit(list: List<SiteRow>) {
             items = list
             @Suppress("NotifyDataSetChanged")
             notifyDataSetChanged()
@@ -268,21 +301,38 @@ class ResortBrowserActivity : AppCompatActivity() {
 
         override fun onBindViewHolder(h: Holder, position: Int) {
             val r = items[position]
-            h.b.name.text = LTR + r.displayName
+            val d = resources.displayMetrics.density
+            val name = if (r.he.isNotEmpty()) r.he else LTR + r.title
+            val dest = r.dest
+            h.b.name.text = if (dest != null) getString(R.string.resort_dest_name, name, dest.members.size) else name
             val away = awayText(r)
-            val place = placeOf(r)
-            h.b.place.text = if (away != null && nearFirst) "$place · $away" else place
+            val place = subOf(r)
+            h.b.place.text = if (away != null && nearFirst && !r.child) listOf(place, away).filter { it.isNotEmpty() }.joinToString(" · ") else place
+            h.b.place.visibility = if (h.b.place.text.isNullOrEmpty()) View.GONE else View.VISIBLE
             h.b.km.text = if (r.km >= 0.5f) getString(R.string.resort_km, fmtKm(r.km)) else getString(R.string.ui_dash)
             h.b.lifts.text = if (r.lifts > 0) getString(R.string.resort_lifts, r.lifts) else ""
-            h.b.bar.set(
-                (r.diff[Difficulty.NOVICE - 1] + r.diff[Difficulty.EASY - 1]).toFloat(),
-                r.diff[Difficulty.INTERMEDIATE - 1].toFloat(),
-                (r.diff[Difficulty.ADVANCED - 1] + r.diff[Difficulty.EXPERT - 1] + r.diff[Difficulty.EXTREME - 1]).toFloat(),
-                r.diff[Difficulty.FREERIDE - 1].toFloat(),
-            )
+            val mix = FloatArray(4)
+            for (m in dest?.members ?: listOf(r.site)) {
+                val p = primary(m) ?: continue
+                mix[0] += (p.diff[Difficulty.NOVICE - 1] + p.diff[Difficulty.EASY - 1]).toFloat()
+                mix[1] += p.diff[Difficulty.INTERMEDIATE - 1].toFloat()
+                mix[2] += (p.diff[Difficulty.ADVANCED - 1] + p.diff[Difficulty.EXPERT - 1] + p.diff[Difficulty.EXTREME - 1]).toFloat()
+                mix[3] += p.diff[Difficulty.FREERIDE - 1].toFloat()
+            }
+            h.b.bar.set(mix[0], mix[1], mix[2], mix[3])
+            // a site inside an open destination sits a step in
+            (h.b.root.layoutParams as? ViewGroup.MarginLayoutParams)?.let {
+                it.marginStart = if (r.child) (22 * d).toInt() else 0
+                h.b.root.layoutParams = it
+            }
             h.b.root.setOnClickListener {
                 Ux.tick(it)
-                showCard(r)
+                if (dest != null) {
+                    if (!expanded.add(dest.id)) expanded.remove(dest.id)
+                    refresh()
+                } else {
+                    showCard(r.site)
+                }
             }
         }
     }
@@ -291,7 +341,12 @@ class ResortBrowserActivity : AppCompatActivity() {
 
     // ------------------------------------------------------------------ card
 
-    private fun showCard(r: Resort) {
+    private fun showCard(site: SkiSite) {
+        val r = primary(site)
+        if (r == null) {
+            Ui.toast(this, getString(R.string.resort_unavailable))
+            return
+        }
         try {
             sheet?.dismiss()
         } catch (_: Throwable) {
@@ -302,16 +357,25 @@ class ResortBrowserActivity : AppCompatActivity() {
         d.setContentView(s.root)
         // (the sheet draws its own rounded background)
         (s.root.parent as? View)?.setBackgroundColor(0)
-        s.name.text = LTR + r.displayName
-        val away = awayText(r)
-        s.place.text = listOfNotNull(placeOf(r).takeIf { it.isNotEmpty() }, away).joinToString(" · ")
+        s.name.text = if (site.he.isNotEmpty()) site.he else LTR + site.title
+        val row = SiteRow(null, site)
+        val away = awayText(row)
+        val cc = site.countries.mapNotNull { HEBREW[it] }.joinToString(" / ")
+        val names = row.subNames.take(8).joinToString(", ") { shown(it) }
+        s.place.text = listOfNotNull(cc.takeIf { it.isNotEmpty() }, names.takeIf { it.isNotEmpty() }, away).joinToString(" · ")
         s.statKm.label.setText(R.string.resort_lbl_km)
         s.statLifts.label.setText(R.string.resort_lbl_lifts)
         s.statAlt.label.setText(R.string.resort_lbl_alt)
-        s.statKm.value.text = if (r.km >= 0.5f) fmtKm(r.km) else getString(R.string.ui_dash)
-        s.statLifts.value.text = if (r.lifts > 0) r.lifts.toString() else getString(R.string.ui_dash)
-        s.statAlt.value.text = if (r.minEl != Resort.NO_ELE && r.maxEl != Resort.NO_ELE) {
-            LTR + String.format(Locale.US, "%,d – %,d", r.minEl, r.maxEl)
+        // one area may stand for a site made of several: then the numbers of the whole site, not of the part
+        val whole = site.areas.size == 1 || r.km >= site.km * 0.8f
+        val km = if (site.km > 0f) site.km else r.km
+        val lifts = if (site.lifts > 0) site.lifts else r.lifts
+        val lo = if (site.minEl != Resort.NO_ELE) site.minEl else r.minEl
+        val hi = if (site.maxEl != Resort.NO_ELE) site.maxEl else r.maxEl
+        s.statKm.value.text = if (km >= 0.5f) fmtKm(km) else getString(R.string.ui_dash)
+        s.statLifts.value.text = if (lifts > 0) lifts.toString() else getString(R.string.ui_dash)
+        s.statAlt.value.text = if (lo != Resort.NO_ELE && hi != Resort.NO_ELE) {
+            LTR + String.format(Locale.US, "%,d – %,d", lo, hi)
         } else {
             getString(R.string.ui_dash)
         }
@@ -324,10 +388,11 @@ class ResortBrowserActivity : AppCompatActivity() {
             ),
         )
         s.note.setText(if (r.hasDetail) R.string.resort_note_detail else R.string.resort_note_no_detail)
+        if (forEdit) s.open3d.setText(R.string.resort_open_edit)
         s.open3d.setOnClickListener {
             Ux.confirm(it)
             try {
-                startActivity(Intent(this, Viewer3DActivity::class.java).putExtra(Resorts.EXTRA_RESORT_ID, r.id))
+                startActivity(Intent(this, Viewer3DActivity::class.java).putExtra(Resorts.EXTRA_RESORT_ID, r.id).putExtra(app.skiin.viewer.ViewerExtras.OPEN_EDIT, forEdit))
             } catch (t: Throwable) {
                 Log.w(TAG, "cannot open the map", t)
             }
@@ -355,11 +420,11 @@ class ResortBrowserActivity : AppCompatActivity() {
             try {
                 bg.execute {
                     val detail = Resorts.detail(app, r.id) ?: return@execute
-                    val km = detail.kmByGrade
+                    val byGrade = detail.kmByGrade
                     main.post {
                         if (sheet !== d || isDestroyed) return@post
-                        fillGrades(s, km, null)
-                        if (detail.operatingLifts > 0) s.statLifts.value.text = detail.operatingLifts.toString()
+                        fillGrades(s, byGrade, null)
+                        if (whole && detail.operatingLifts > 0) s.statLifts.value.text = detail.operatingLifts.toString()
                     }
                 }
             } catch (_: Throwable) {
@@ -416,6 +481,8 @@ class ResortBrowserActivity : AppCompatActivity() {
 
     companion object {
         private const val TAG = "SkiInResorts"
+        /** Opened to choose a site for editing: the chosen site opens in the 3D map with its editor. */
+        const val EXTRA_PICK_FOR_EDIT = "app.skiin.resorts.PICK_FOR_EDIT"
         private const val STATE_COUNTRY = "country"
         private const val STATE_NEAR = "near"
         private const val TAG_NEAR = "~near"
@@ -428,7 +495,8 @@ class ResortBrowserActivity : AppCompatActivity() {
         /** Left-to-right mark: resort names are Latin text inside a right-to-left screen. */
         private const val LTR = "‎"
 
-        private val FAVOURITES = listOf("AT", "FR", "IT", "CH", "AD", "BG", "GE", "DE", "ES")
+        /** Group ids (tools/resort_groups.json) shown first. */
+        private val FAVOURITES = listOf("at", "fr", "it", "ch", "iberia", "balkan_e", "caucasus", "de")
 
         /** Hebrew names of the countries with ski areas worth a chip. */
         val HEBREW: Map<String, String> = linkedMapOf(

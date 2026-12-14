@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>models_landmarks_world test</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #cfe8b4; font-family: Arial, sans-serif; }
+  canvas { display: block; }
+  .lb { position: absolute; transform: translate(-50%, 0); font-size: 11px; color: #12202b; background: rgba(255,255,255,.78);
+        padding: 1px 4px; border-radius: 3px; white-space: nowrap; pointer-events: none; }
+  #err { position: absolute; left: 4px; top: 4px; color: #b00020; font: 12px monospace; white-space: pre-wrap; background: rgba(255,255,255,.85); z-index: 5; }
+  #stats { display: none; }
+</style>
+</head>
+<body>
+<div id="err"></div>
+<pre id="stats"></pre>
+<script>
+  window.onerror = function (m, s, l, c) { document.getElementById('err').textContent += m + ' @' + l + ':' + c + '\n'; };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="models_landmarks_world.js"></script>
+<script>
+(function () {
+  // optional: ?p=<page>&n=<per page>&cols=<columns>&only=a,b,c   (default: everything on one sheet)
+  var q = {}; location.search.replace(/[?&]([^=&]+)=([^&]*)/g, function (m, a, b) { q[a] = decodeURIComponent(b); });
+  var err = document.getElementById('err'), names = Object.keys(window.SKI_MODELS || {});
+  if (q.only) names = q.only.split(',');
+  if (q.n) { var n = +q.n, p = +(q.p || 0); names = names.slice(p * n, p * n + n); }
+  var cols = +(q.cols || (names.length > 24 ? 8 : (names.length > 6 ? 4 : 3)));
+
+  var renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setClearColor(0xcfe8b4);
+  renderer.shadowMap.enabled = true;
+  document.body.appendChild(renderer.domElement);
+  var scene = new THREE.Scene();
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8fae78, 0.62));
+  var sun = new THREE.DirectionalLight(0xffffff, 0.5);
+  sun.position.set(-8, 16, 10); sun.castShadow = true;
+  sun.shadow.mapSize.set(4096, 4096);
+  var sc = sun.shadow.camera; sc.left = -14; sc.right = 14; sc.top = 14; sc.bottom = -14; sc.near = 1; sc.far = 60;
+  scene.add(sun);
+
+  var AZ = 0, SHEAR = 0, TURN = -0.4, DX = 1.55, DZ = 2.2, rows = Math.ceil(names.length / cols), items = [], stats = [];
+  var content = new THREE.Group(); scene.add(content);
+  names.forEach(function (name, i) {
+    var z = (Math.floor(i / cols) - (rows - 1) / 2) * DZ, x = (i % cols - (cols - 1) / 2) * DX + z * SHEAR, obj = null, tris = 0;
+    try {
+      var r = window.SKI_MODELS[name](THREE);
+      if (r && r.geometry) {           // decor entry
+        obj = new THREE.Mesh(r.geometry, new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }));
+      } else obj = r;
+      if (obj.userData && obj.userData.tick) obj.userData.tick(1);
+      obj.position.set(x, 0, z); obj.rotation.y = TURN;   // 3/4 view of every model
+      obj.traverse(function (m) {
+        if (m.isMesh) {
+          m.castShadow = true; m.receiveShadow = true;
+          tris += (m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3;
+        }
+      });
+      content.add(obj);
+      var bb = new THREE.Box3().setFromObject(obj), s = bb.getSize(new THREE.Vector3());
+      stats.push(name + ' tris=' + Math.round(tris) + ' size=' + s.x.toFixed(3) + ',' + s.y.toFixed(3) + ',' + s.z.toFixed(3) +
+        ' minY=' + bb.min.y.toFixed(3) + ' meta=' + JSON.stringify(window.SKI_MODELS[name].meta));
+    } catch (e) {
+      err.textContent += name + ': ' + (e && e.stack || e) + '\n';
+      stats.push(name + ' ERROR ' + e);
+    }
+    items.push({ name: name, x: x, z: z, tris: Math.round(tris) });
+  });
+  document.getElementById('stats').textContent = stats.join('\n');
+
+  var ground = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.MeshLambertMaterial({ color: 0xb4dc92 }));
+  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+
+  // orthographic camera about 35 degrees above, fitted to the sheet
+  var el = 35 * Math.PI / 180, az = AZ;
+  var cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 200);
+  cam.position.set(Math.sin(az) * Math.cos(el) * 60, Math.sin(el) * 60, Math.cos(az) * Math.cos(el) * 60);
+  cam.lookAt(0, 0, 0); cam.updateMatrixWorld(true);
+  var v = new THREE.Vector3(), labels = [];
+  items.forEach(function (it) {
+    var d = document.createElement('div');
+    d.className = 'lb'; d.textContent = it.name + ' \u00b7 ' + it.tris;
+    document.body.appendChild(d); labels.push(d);
+  });
+  function draw() {
+    var W = document.documentElement.clientWidth || window.innerWidth, H = document.documentElement.clientHeight || window.innerHeight;
+    renderer.setSize(W, H);
+    var mnx = 1e9, mxx = -1e9, mny = 1e9, mxy = -1e9;
+    items.forEach(function (it) {
+      [[-0.7, 0, 0.85], [0.7, 0, 0.85], [-0.7, 1.02, -0.5], [0.7, 1.02, -0.5]].forEach(function (c) {
+        v.set(it.x + c[0], c[1], it.z + c[2]).applyMatrix4(cam.matrixWorldInverse);
+        mnx = Math.min(mnx, v.x); mxx = Math.max(mxx, v.x); mny = Math.min(mny, v.y); mxy = Math.max(mxy, v.y);
+      });
+    });
+    var cw = mxx - mnx, ch = mxy - mny, cx = (mnx + mxx) / 2, cy = (mny + mxy) / 2, asp = W / H;
+    if (cw / ch > asp) ch = cw / asp; else cw = ch * asp;
+    cam.left = cx - cw / 2; cam.right = cx + cw / 2; cam.top = cy + ch / 2; cam.bottom = cy - ch / 2;
+    cam.updateProjectionMatrix();
+    renderer.render(scene, cam);
+    items.forEach(function (it, i) {
+      v.set(it.x, 0, it.z + 0.66).project(cam);
+      labels[i].style.left = ((v.x + 1) / 2 * W) + 'px';
+      labels[i].style.top = ((1 - v.y) / 2 * H) + 'px';
+    });
+  }
+  draw();
+  window.addEventListener('resize', draw);
+  setTimeout(draw, 200);
+})();
+</script>
+</body>
+</html>

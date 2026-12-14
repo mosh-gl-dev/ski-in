@@ -1,0 +1,244 @@
+{
+  "destinations": [
+    {
+      "title": "Cortina d'Ampezzo",
+      "he": "קורטינה ד'אמפצו והסביבה",
+      "members": ["06969a522313", "be96a9d73c71", "93598d7673c7", "f5eea71b7d3e"],
+      "reason": "Dolomiti Superski zone 'Cortina d'Ampezzo' = Cortina (Tofane, Faloria-Cristallo, Lagazuoi-5 Torri) + San Vito di Cadore + Misurina + Auronzo, one valley pass, ski-bus linked. The real anchor is the Cortina part split out of 1fc23a30b5e6 (see splits) - add it as first member once the split exists."
+    },
+    {
+      "title": "Val di Fiemme – Obereggen",
+      "he": "ואל די פיימה – אוברגן",
+      "members": ["272d77383d82", "4dd76279d462", "5d6e166681dd", "0f4e644fa25f"],
+      "reason": "Dolomiti Superski valley pass 'Val di Fiemme-Obereggen': Ski Center Latemar (Obereggen-Pampeago-Predazzo), Alpe Cermis above Cavalese, Jochgrimm/Passo Oclini and the Petersberg village lift; all within about 20 km, free ski bus."
+    },
+    {
+      "title": "Moena – Tre Valli (Alpe Lusia – San Pellegrino)",
+      "he": "מואנה – טרה ואלי (אלפה לוזיה – סן פלגרינו)",
+      "members": ["ebc99bfdf99c", "a61fcae9ea39"],
+      "reason": "Sold together as the Dolomiti Superski zone 'Alpe Lusia - San Pellegrino' (Ski Area Tre Valli); both are the home mountains of Moena, about 10 km apart."
+    },
+    {
+      "title": "Carezza – Catinaccio (Val di Fassa – Carezza)",
+      "he": "קארצה – ויגו די פאסה (קטינאצ'ו)",
+      "members": ["f9a1b43e4dfb", "602ff88882fa"],
+      "reason": "Both sides of the Rosengarten/Catinaccio and of Passo Costalunga (about 10 km), same Dolomiti Superski valley pass 'Val di Fassa - Carezza'."
+    },
+    {
+      "title": "Brixen – Gitschberg Jochtal (Eisacktal)",
+      "he": "בריקסן (פלוזה) – גיטשברג יוכטאל",
+      "members": ["1788de32ef8c", "94497c45c0ba", "b42a2d2f3e99"],
+      "reason": "One Dolomiti Superski zone and joint pass 'Gitschberg Jochtal - Brixen' (Rio Pusteria - Bressanone): Plose above Brixen, Gitschberg-Jochtal about 15-20 km away, plus the Villnöss/Funes village lift of the same valley area."
+    },
+    {
+      "title": "Skiworld Ahrntal (Speikboden – Klausberg)",
+      "he": "אהרנטאל (שפייקבודן – קלאוסברג)",
+      "members": ["670343408b85", "3dcac6e483eb", "631d9be0c234"],
+      "reason": "Same Ahrntal/Tauferer valley, one pass and brand 'Skiworld Ahrntal'; Speikboden and Klausberg are 8 km apart, Rein in Taufers is the village lift. Note: site 17b8774c6139 ('Klausberg Skiarena', 60 km / 20 lifts) is the pass aggregate of exactly these three and should be dropped or used as this destination's header."
+    },
+    {
+      "title": "Sterzing – Ratschings (Wipptal)",
+      "he": "שטרצינג – ראטשינגס",
+      "members": ["1a9dd4a30a58", "1a40d49fa5ee", "0e7f0e54411c"],
+      "reason": "The three ski hills around Sterzing/Vipiteno (Ratschings-Jaufen, Rosskopf above the town, Ladurns in Pflersch), each 10-13 km from town, sold with a joint multi-day pass and one ski bus."
+    },
+    {
+      "title": "Meran (Meran 2000 – Vigiljoch)",
+      "he": "מראנו (מראן 2000)",
+      "members": ["faff01ded095", "d5bc8ab19394"],
+      "reason": "The two local hills of Meran/Merano: Meran 2000 (cable car from the town) and Vigiljoch above Lana, 8 km away."
+    },
+    {
+      "title": "Reschenpass (Schöneben – Haideralm – Watles)",
+      "he": "מעבר רשן (שנבן – ואטלס)",
+      "members": ["c3db8c2e1b23", "d3bc1f78c5dc"],
+      "reason": "Upper Vinschgau holiday area Reschenpass: Schöneben-Haideralm at the Reschensee and Watles above Burgeis/Mals, about 12 km apart, joint pass (Zwei Länder Skiarena), same ski bus."
+    },
+    {
+      "title": "Sulden – Trafoi (Ortler)",
+      "he": "זולדן – טרפוי (אורטלר)",
+      "members": ["25ab1767505b", "240557ed82f7"],
+      "reason": "Both in the municipality of Stilfs at the foot of the Ortler, marketed as 'Skigebiet Sulden-Trafoi' with a common pass, about 14 km apart."
+    },
+    {
+      "title": "Bormio – Alta Valtellina",
+      "he": "בורמיו והסביבה",
+      "members": ["d3bca094ec42", "ed0dd6e303b8", "73f254b2973b"],
+      "reason": "The 'Bormio Skipass' covers exactly Bormio, Santa Caterina Valfurva (12 km) and Cima Piazzi - San Colombano (Valdidentro/Valdisotto, 5-8 km); free ski bus, one holiday destination."
+    },
+    {
+      "title": "Presolana – Monte Pora",
+      "he": "פרזולנה – מונטה פורה",
+      "members": ["6ba6fe9643bd", "87fe8171c6e5"],
+      "reason": "One operator, one ski pass and one brand ('Presolana Monte Pora'), 5 km apart at Castione della Presolana."
+    },
+    {
+      "title": "Alpe Cimbra (Folgaria – Lavarone)",
+      "he": "אלפה צ'ימברה (פולגריה – לבארונה)",
+      "members": ["0bce1ade9686", "5fffe4c0de30"],
+      "reason": "Marketed together as 'Skiarea Alpe Cimbra Folgaria-Lavarone' with one pass; neighbouring plateaus about 10 km apart."
+    },
+    {
+      "title": "Altopiano di Asiago",
+      "he": "רמת אזיאגו",
+      "members": ["c37afe4794a3", "3316baec1a23", "e6380e4ccdc9", "ed8eb0d90676", "bd8455c96f64", "b30add9b0cde"],
+      "reason": "All are small separate hills on the one Asiago / Sette Comuni plateau (Gallio, Roana, Asiago, Conco), within about 15-20 km of Asiago town and marketed as one destination 'Altopiano di Asiago'."
+    },
+    {
+      "title": "Via Lattea",
+      "he": "ויה לאטאה (ססטרייר – סאוזה ד'אולקס)",
+      "members": ["202c8c39346a", "0ce11d70459f"],
+      "reason": "Pragelato is an official Vialattea village: on the Vialattea piste map and pass, tied to Sestriere by the Pattemouche cable car / valley run, 10 km by road."
+    },
+    {
+      "title": "Bardonecchia",
+      "he": "ברדונקיה",
+      "members": ["fba8434c1d75", "3530ec1a8db3"],
+      "reason": "One town, one ski pass, two separate mountains (Colomion-Les Arnauds-Melezet and Jafferau) joined by a 5-minute ski bus."
+    },
+    {
+      "title": "Monterosa Ski",
+      "he": "מונטה רוזה סקי והסביבה",
+      "members": ["d8d461e3ad6c", "e63df336bf35", "50e38c93cef7", "ee4c18e55bff", "466c9f8badc2"],
+      "reason": "Satellites of the Monterosa Ski pass in the same valleys: Antagnod and Brusson (Val d'Ayas, 4 and 12 km from Champoluc), Gressoney-Saint-Jean Weissmatten (5 km from Gressoney-La-Trinité), Alpe di Mera/Scopello (Valsesia, about 20 km below Alagna, same operator Monterosa 2000). Champorcher is on the same pass but in another valley, far by road - left out."
+    },
+    {
+      "title": "Cervinia – Valtournenche (Cervino Ski Paradise)",
+      "he": "צ'רביניה והסביבה",
+      "members": ["5e60beaf439d", "03dea9883c10", "37354b695be4"],
+      "reason": "Torgnon and Chamois are the small resorts of the same Valtournenche valley, run by the same company (Cervino S.p.A.) and included in the Cervinia pass; 15-20 km from Cervinia. The anchor site also contains Zermatt (group it,ch) - coordinate with the Swiss review so the site is not put in two destinations."
+    },
+    {
+      "title": "Macugnaga",
+      "he": "מקוניאגה",
+      "members": ["62d4cbb866bd", "818b3ea29ce0"],
+      "reason": "Same village, one ski pass, two separate lift systems (Monte Moro cable car and Belvedere chairlifts) 2 km apart."
+    },
+    {
+      "title": "Roccaraso – Alto Sangro",
+      "he": "רוקאראזו והסביבה",
+      "members": ["5b89f4f12826", "6a548fb0f9d5"],
+      "reason": "Pescocostanzo (Valle Fura) is part of the Skipass Alto Sangro together with Roccaraso-Rivisondoli, 7 km away, same holiday plateau."
+    },
+    {
+      "title": "Campo Felice – Ovindoli",
+      "he": "קמפו פליצ'ה – אובינדולי",
+      "members": ["ad9249235186", "d0725263e0a2"],
+      "reason": "Neighbouring resorts of the Altopiano delle Rocche (Rocca di Cambio - Rocca di Mezzo - Ovindoli), about 12 km apart, sold with a joint pass (Tre Nevi) and booked as one base."
+    }
+  ],
+  "merges": [],
+  "splits": [
+    {
+      "id": "1fc23a30b5e6",
+      "parts": [
+        {
+          "title": "Sella Ronda (Val Gardena – Alta Badia – Val di Fassa – Arabba)",
+          "he": "סלה רונדה (ואל גרדנה – אלטה בדיה – ואל די פאסה – אראבה)",
+          "areas": ["Alta Badia", "Val Gardena", "Val di Fassa", "Gröden", "Gherdëina", "Belvedere - Col Rodella - Passo Pordoi", "Arabba", "Buffaure - Ciampac", "Marmolada"]
+        },
+        {
+          "title": "Cortina d'Ampezzo",
+          "he": "קורטינה ד'אמפצו",
+          "areas": ["Cortina d'Ampezzo", "Cortina Tofane", "Lagazuoi - 5 Torri"]
+        }
+      ],
+      "reason": "Cortina is a separate resort with its own identity and its own Dolomiti Superski valley pass. It touches the Sella Ronda circuit only through the one-way Lagazuoi - Armentarola run (return by bus/taxi); nobody regards Cortina as part of Sella Ronda."
+    }
+  ],
+  "renames": [
+    {"id": "6df5b0316ab0", "he": "דולומיטי סופרסקי", "alias": ["Dolomites", "Dolomiten", "Dolomiti"]},
+    {"id": "1fc23a30b5e6", "title": "Sella Ronda (Val Gardena – Alta Badia – Val di Fassa – Arabba)", "he": "סלה רונדה (ואל גרדנה – אלטה בדיה – ואל די פאסה – אראבה)", "alias": ["Sellaronda", "Selva", "Wolkenstein", "Ortisei", "St. Ulrich", "Santa Cristina", "Corvara", "Colfosco", "La Villa", "San Cassiano", "Canazei", "Campitello", "Alba", "Pozza di Fassa", "Arabba", "Marmolada", "Seceda", "Dolomites"]},
+    {"id": "202c8c39346a", "title": "Via Lattea (Sestriere – Sauze d'Oulx – Montgenèvre)", "he": "ויה לאטאה (ססטרייר – סאוזה ד'אולקס – מונז'נבר)", "alias": ["Vialattea", "Milky Way", "Voie Lactée", "Sansicario", "Claviere", "Cesana", "Monginevro", "Monts de la Lune"]},
+    {"id": "5e60beaf439d", "title": "Zermatt – Cervinia (Matterhorn Ski Paradise)", "he": "צרמט – צ'רביניה", "alias": ["Matterhorn", "Cervino", "Breuil", "Valtournenche", "Plateau Rosa", "Klein Matterhorn"]},
+    {"id": "fade02c3f18b", "title": "La Thuile – La Rosière (Espace San Bernardo)", "he": "לה טואיל – לה רוזייר", "alias": ["Espace San Bernardo", "San Bernardo"]},
+    {"id": "6c8fcb0d98c2", "title": "Madonna di Campiglio – Folgarida-Marilleva – Pinzolo", "he": "מדונה די קמפיליו – פולגרידה-מרילבה – פינצולו", "alias": ["Skiarea Campiglio", "Dolomiti di Brenta", "Val di Sole", "Val Rendena", "Marilleva", "Folgarida", "Campiglio"]},
+    {"id": "f7d90ef5161a", "title": "3 Zinnen Dolomites (Drei Zinnen – Tre Cime)", "he": "טרה צ'ימה / דריי צינן (סקסטן)", "alias": ["Sesto", "Sexten", "San Candido", "Innichen", "Dobbiaco", "Toblach", "Helm", "Monte Elmo", "Rotwand", "Croda Rossa", "Padola", "Alta Pusteria", "Hochpustertal", "Vierschach", "Versciaco"]},
+    {"id": "805e0c6ccbc9", "title": "Kronplatz – Plan de Corones", "he": "קרונפלאץ (פלאן דה קורונס)", "alias": ["Bruneck", "Brunico", "Olang", "Valdaora", "San Vigilio di Marebbe", "St. Vigil", "Reischach", "Riscone", "Piculin"]},
+    {"id": "d0c2062c00b0", "he": "ליביניו", "alias": ["Carosello 3000", "Mottolino"]},
+    {"id": "ad9c780661a8", "title": "Mondolè Ski (Prato Nevoso – Artesina – Frabosa Soprana)", "he": "מונדולה סקי (פראטו נבוזו – ארטזינה)", "alias": ["Mondolè", "Mondole Ski", "Frabosa Sottana"]},
+    {"id": "d8d461e3ad6c", "he": "מונטה רוזה סקי", "alias": ["Champoluc", "Gressoney", "Gressoney-La-Trinité", "Alagna", "Alagna Valsesia", "Ayas", "Frachey", "Stafal", "Monte Rosa"]},
+    {"id": "5b89f4f12826", "title": "Roccaraso – Rivisondoli (Alto Sangro)", "he": "רוקאראזו – ריביזונדולי", "alias": ["Alto Sangro", "Aremogna", "Pizzalto", "Monte Pratello"]},
+    {"id": "998c205ae922", "title": "Alpe di Siusi – Seiser Alm", "he": "אלפה די סיוזי (סייזר אלם)", "alias": ["Ortisei", "St. Ulrich", "Siusi", "Seis", "Castelrotto", "Kastelruth", "Compatsch", "Val Gardena"]},
+    {"id": "8d625f5b7161", "title": "Ski Civetta (Alleghe – Selva di Cadore – Val di Zoldo)", "he": "סקי צ'יבטה (אלגה – ואל די זולדו)", "alias": ["Alleghe", "Selva di Cadore", "Zoldo", "Val di Zoldo", "Pecol", "Palafavera", "Pescul"]},
+    {"id": "17b8774c6139", "title": "Skiworld Ahrntal", "he": "אהרנטאל (ואלה אורינה)", "alias": ["Valle Aurina", "Ahrntal", "Speikboden", "Klausberg", "Sand in Taufers", "Campo Tures"]},
+    {"id": "e6693148238c", "title": "Pontedilegno – Tonale", "he": "פאסו טונאלה – פונטה די לניו", "alias": ["Passo Tonale", "Passo del Tonale", "Ponte di Legno", "Adamello Ski", "Presena", "Temù"]},
+    {"id": "339a3d99d6fc", "title": "Pila", "he": "פילה (אאוסטה)", "alias": ["Aosta", "Gressan"]},
+    {"id": "ebc99bfdf99c", "title": "Passo San Pellegrino – Falcade", "he": "פאסו סן פלגרינו – פלקדה", "alias": ["Tre Valli", "Moena", "Col Margherita"]},
+    {"id": "0bce1ade9686", "he": "פולגריה", "alias": ["Alpe Cimbra", "Fiorentini", "Passo Coe", "Serrada", "Fondo Grande"]},
+    {"id": "b8e3966d24ee", "he": "סן מרטינו די קסטרוצה – פאסו רולה", "alias": ["Primiero", "Tognola", "Ces", "Colverde"]},
+    {"id": "7e614a8b5474", "he": "קורמאיור", "alias": ["Mont Blanc", "Monte Bianco", "Checrouit", "Val Veny", "Dolonne"]},
+    {"id": "da130b56d608", "title": "Limone Piemonte (Riserva Bianca)", "he": "לימונה פיימונטה", "alias": ["Limone", "Limonetto", "Quota 1400"]},
+    {"id": "4606500aaddb", "title": "Abetone", "he": "אבטונה", "alias": ["Val di Luce", "Abetone Cutigliano"]},
+    {"id": "272d77383d82", "title": "Obereggen – Pampeago – Predazzo (Ski Center Latemar)", "he": "אוברגן – פמפיאגו – פרדאצו (לאטמר)", "alias": ["Latemar", "Obereggen", "Pampeago", "Predazzo", "Val di Fiemme", "Eggental"]},
+    {"id": "1c46665ee5c8", "he": "אפריקה (Aprica)", "alias": ["Corteno Golgi", "Palabione", "Baradello", "Magnolta"]},
+    {"id": "fba8434c1d75", "he": "ברדונקיה", "alias": ["Colomion", "Melezet", "Les Arnauds", "Campo Smith"]},
+    {"id": "3530ec1a8db3", "he": "ברדונקיה – יאפרו", "alias": ["Jafferau"]},
+    {"id": "45eacfaaf652", "title": "Madesimo – Campodolcino (Valchiavenna)", "he": "מדזימו", "alias": ["Madesimo", "Campodolcino", "Valle Spluga", "Val di Lei", "Canalone"]},
+    {"id": "fdda36498ae8", "title": "Paganella (Andalo – Fai della Paganella)", "he": "פגנלה (אנדלו)", "alias": ["Andalo", "Fai della Paganella", "Molveno"]},
+    {"id": "0615f8b58e84", "title": "Monte Cimone (Sestola)", "he": "מונטה צ'ימונה", "alias": ["Sestola", "Passo del Lupo", "Le Polle", "Montecreto", "Riolunato", "Cimone"]},
+    {"id": "25ab1767505b", "title": "Sulden – Solda", "he": "זולדן (סולדה)", "alias": ["Solda", "Ortler", "Ortles", "Madritsch"]},
+    {"id": "1788de32ef8c", "he": "גיטשברג יוכטאל", "alias": ["Meransen", "Maranza", "Vals", "Valles", "Mühlbach", "Rio Pusteria"]},
+    {"id": "b88c83a81ca5", "title": "Schnalstal – Val Senales", "he": "ואל סנאלס (שנאלסטאל)", "alias": ["Val Senales", "Kurzras", "Maso Corto", "Alpin Arena Senales", "Schnalstaler Gletscher"]},
+    {"id": "670343408b85", "he": "שפייקבודן", "alias": ["Monte Spico", "Sand in Taufers", "Campo Tures", "Ahrntal", "Valle Aurina"]},
+    {"id": "3dcac6e483eb", "title": "Klausberg (Ahrntal)", "he": "קלאוסברג", "alias": ["Monte Chiusetta", "Steinhaus", "Cadipietra", "Ahrntal", "Valle Aurina"]},
+    {"id": "d3bca094ec42", "title": "Bormio", "he": "בורמיו", "alias": ["Bormio 2000", "Bormio 3000", "Stelvio piste", "Cima Bianca"]},
+    {"id": "a61fcae9ea39", "title": "Alpe Lusia – Bellamonte", "he": "אלפה לוזיה – בלמונטה", "alias": ["Moena", "Bellamonte", "Ronchi"]},
+    {"id": "f9a1b43e4dfb", "he": "קארצה", "alias": ["Karersee", "Welschnofen", "Nova Levante", "Passo Costalunga", "Karerpass", "Rosengarten"]},
+    {"id": "c3db8c2e1b23", "title": "Schöneben – Haideralm (Reschenpass)", "he": "שנבן – היידראלם (מעבר רשן)", "alias": ["Belpiano", "Malga San Valentino", "Reschen", "Resia", "St. Valentin", "San Valentino alla Muta", "Reschensee"]},
+    {"id": "7b6fe547a8f4", "he": "טרביזיו", "alias": ["Monte Lussari", "Camporosso", "Di Prampero", "Tarvisiano"]},
+    {"id": "7b4da33dccbd", "he": "זונקולן", "alias": ["Ravascletto", "Sutrio"]},
+    {"id": "ed0dd6e303b8", "title": "Santa Caterina Valfurva", "he": "סנטה קתרינה ולפורבה", "alias": ["Valfurva", "Bormio"]},
+    {"id": "1a9dd4a30a58", "title": "Ratschings – Jaufen (Racines – Giovo)", "he": "ראטשינגס", "alias": ["Racines", "Giovo", "Sterzing", "Vipiteno"]},
+    {"id": "4dd76279d462", "title": "Alpe Cermis (Cavalese)", "he": "אלפה צ'רמיס (קאבלזה)", "alias": ["Cavalese", "Val di Fiemme"]},
+    {"id": "ad9249235186", "he": "קמפו פליצ'ה", "alias": ["Rocca di Cambio", "Lucoli"]},
+    {"id": "d5cdf023c960", "title": "Valmalenco – Alpe Palù", "he": "ולמלנקו", "alias": ["Chiesa in Valmalenco", "Bernina", "Caspoggio"]},
+    {"id": "06969a522313", "title": "Cortina – Faloria – Cristallo", "he": "קורטינה ד'אמפצו – פלוריה-כריסטלו", "alias": ["Cortina d'Ampezzo", "Faloria", "Cristallo", "Rio Gere"]},
+    {"id": "fe65f02f0702", "title": "Polsa – San Valentino (Brentonico)", "alias": ["Brentonico Ski", "Monte Baldo", "San Giacomo"]},
+    {"id": "94497c45c0ba", "title": "Plose (Brixen – Bressanone)", "he": "פלוזה (בריקסן)", "alias": ["Brixen", "Bressanone", "St. Andrä", "Sant'Andrea"]},
+    {"id": "73f254b2973b", "alias": ["Isolaccia", "Oga", "Valdidentro", "Valdisotto", "Le Motte", "Bormio"]},
+    {"id": "0ce11d70459f", "alias": ["Via Lattea", "Vialattea", "Pattemouche"]},
+    {"id": "a6cf4e69a34a", "title": "San Domenico di Varzo", "alias": ["Alpe Ciamporino", "Varzo", "San Domenico Ski"]},
+    {"id": "f837e6bc2ecf", "alias": ["Bovec", "Canin", "Chiusaforte"]},
+    {"id": "d0725263e0a2", "he": "אובינדולי", "alias": ["Monte Magnola"]},
+    {"id": "36a5c6e7b29c", "title": "Piani di Bobbio – Valtorta", "alias": ["Barzio", "Valsassina"]},
+    {"id": "9aa0965f9dce", "title": "Frontignano (Ussita)", "alias": ["Ussita", "Monti Sibillini"]},
+    {"id": "b7b62005576c", "title": "Passo dello Stelvio – Stilfserjoch (summer ski)", "he": "פאסו סטלביו", "alias": ["Stelvio", "Stilfser Joch", "Pirovano"]},
+    {"id": "534b8791bb5b", "he": "פיו 3000", "alias": ["Peio", "Peio Fonti", "Val di Sole"]},
+    {"id": "faff01ded095", "he": "מראן 2000", "alias": ["Merano 2000", "Meran", "Merano", "Hafling", "Avelengo", "Falzeben"]},
+    {"id": "602ff88882fa", "title": "Vigo di Fassa – Ciampedie (Catinaccio)", "alias": ["Catinaccio", "Rosengarten", "Pera di Fassa", "Val di Fassa"]},
+    {"id": "3555d5a12015", "he": "ספאדה", "alias": ["Plodn", "Sappada 2000"]},
+    {"id": "cfec8b90ea7f", "he": "פיאנקוואלו", "alias": ["Aviano"]},
+    {"id": "1a40d49fa5ee", "title": "Rosskopf – Monte Cavallo (Sterzing)", "alias": ["Sterzing", "Vipiteno", "Monte Cavallo"]},
+    {"id": "466c9f8badc2", "title": "Alpe di Mera (Scopello)", "alias": ["Scopello", "Valsesia", "Mera"]},
+    {"id": "5fffe4c0de30", "title": "Lavarone", "alias": ["Alpe Cimbra", "Bertoldi", "Luserna"]},
+    {"id": "c37afe4794a3", "title": "Le Melette (Gallio – Asiago)", "alias": ["Melette", "Gallio", "Asiago"]},
+    {"id": "e6380e4ccdc9", "alias": ["Valbella", "Gallio"]},
+    {"id": "3316baec1a23", "alias": ["Monte Verena", "Roana", "Asiago"]},
+    {"id": "ed8eb0d90676", "alias": ["Asiago"]},
+    {"id": "6136a789820d", "title": "Schia – Monte Caio"},
+    {"id": "422e3b0561d0", "title": "Febbio – Rescadore", "alias": ["Febbio 2000", "Villa Minozzo"]},
+    {"id": "43bb4de56893", "title": "Cerreto Laghi"},
+    {"id": "df9c203b9d32", "title": "Sant'Annapelago"},
+    {"id": "a278e5e116b8", "title": "Pratospilla"},
+    {"id": "66a5e346fcad", "title": "Ventasso Laghi"},
+    {"id": "853394dc2396", "title": "Zum Zeri", "alias": ["Zeri", "Passo dei Due Santi"]},
+    {"id": "33e75fe3c444", "title": "Piane di Mocogno"},
+    {"id": "52b9fa5a0721", "title": "Pian del Poggio – Monte Chiappo"},
+    {"id": "35c612ec9213", "title": "Piazzatorre"},
+    {"id": "d1ed037dd605", "title": "Lizzola", "alias": ["Valbondione"]},
+    {"id": "d84f80b74854", "title": "Valgrisenche"},
+    {"id": "d5bc8ab19394", "title": "Vigiljoch – San Vigilio (Lana)", "alias": ["Lana", "Monte San Vigilio"]},
+    {"id": "5d6e166681dd", "title": "Jochgrimm – Passo Oclini", "alias": ["Passo Lavazè", "Oclini"]},
+    {"id": "0456ec35f0d0", "title": "Gsieser Tal – Val Casies", "alias": ["Valle di Casies", "St. Magdalena"]},
+    {"id": "2310afb58467", "title": "Lagorai – Passo Brocon", "alias": ["Passo Brocon", "Castello Tesino"]},
+    {"id": "3ccbed944806", "alias": ["Lizzano in Belvedere", "Vidiciatico"]},
+    {"id": "fa973bdd349d", "title": "Etna Sud (Nicolosi – Rifugio Sapienza)", "he": "אתנה דרום", "alias": ["Etna", "Rifugio Sapienza", "Nicolosi"]},
+    {"id": "bc2fede2f47d", "title": "Etna Nord (Linguaglossa – Piano Provenzana)", "he": "אתנה צפון", "alias": ["Etna", "Piano Provenzana", "Linguaglossa"]},
+    {"id": "37c9e274e303", "he": "קמפו אימפרטורה", "alias": ["Gran Sasso", "Assergi"]},
+    {"id": "8a3a7873d710", "he": "טרמינילו", "alias": ["Monte Terminillo", "Rieti"]},
+    {"id": "0002983d947c", "alias": ["Sila", "Monte Curcio"]},
+    {"id": "fe090f211c05", "alias": ["Sila", "Cotronei", "Palumbosila"]}
+  ],
+  "notes": "1) Two rows are pass/alliance aggregates, not real ski areas, and duplicate their members: 6df5b0316ab0 'Dolomiti Superski' (1117 km / 487 lifts = sum of all rows whose pass is Dolomiti Superski) and 17b8774c6139 'Klausberg Skiarena' (60 km / 20 lifts = Speikboden + Klausberg + Rein in Taufers; real name Skiworld Ahrntal). Recommend hiding/dropping both, or using 17b8774c6139 only as the header of the Skiworld Ahrntal destination; neither was placed in a destination to avoid double counting. 2) After splitting 1fc23a30b5e6, the Cortina part should become the anchor of the 'Cortina d'Ampezzo' destination (currently listed with Faloria-Cristallo first because the split part has no id). 3) Seiser Alm/Alpe di Siusi (998c205ae922) conceptually belongs to Val Gardena (shared Val Gardena-Alpe di Siusi pass, gondola from Ortisei), but Val Gardena sits inside the 450 km Sella Ronda site, so it was left standalone; likewise the Fassa part of Sella Ronda is the natural head of the Fassa satellites. 4) 5e60beaf439d (Zermatt - Cervinia) is shared with the Swiss group; it is used here as anchor of the Cervinia destination - reconcile with the ch review. 5) Not grouped on purpose (only proximity or region-wide passes): Tarvisio / Sella Nevea, Pejo / Tonale / Campiglio (Skirama), Monte Baldo (Polsa vs Prà Alpesina), Etna Nord / Sud, the Cuneo small hills around Mondolè, the Sibillini hills, Val Brembana and Val Seriana hills, Champorcher. No merges found with sufficient certainty. Entries are from knowledge without web verification; least certain: Villnöß inside the Brixen destination, Auronzo (about 30 km from Cortina, included because of the pass zone), Haideralm being inside site c3db8c2e1b23."
+}

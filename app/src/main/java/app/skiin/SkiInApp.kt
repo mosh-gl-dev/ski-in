@@ -22,6 +22,8 @@ class SkiInApp : Application() {
         guarded("push") { PushWake.initIfConfigured(this) }
         // Daily automatic export to Downloads while charging (WorkManager; a no-op when already scheduled).
         guarded("backup") { app.skiin.io.AutoBackup.schedule(this) }
+        // Ready-made map content shipped with the app (lifts and places of a resort): once per phone, in the background.
+        guarded("packs") { app.skiin.io.ContentPacks.importNewAsync(this) }
     }
 
     private inline fun guarded(what: String, block: () -> Unit) {

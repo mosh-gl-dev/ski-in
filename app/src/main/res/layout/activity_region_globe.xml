@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The globe on which a region is chosen: GL surface, the names of the regions, the search, the card of what was found. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/globe_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/skiin_bg">
+
+    <android.opengl.GLSurfaceView
+        android:id="@+id/globe_gl"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <app.skiin.globe.GlobeLabels
+        android:id="@+id/globe_labels"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layoutDirection="ltr" />
+
+    <LinearLayout
+        android:id="@+id/globe_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:orientation="vertical"
+        android:padding="@dimen/hud_margin">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/globe_btn_back"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/viewer_round_bg"
+                android:contentDescription="@string/universe_back"
+                android:scaleType="center"
+                android:src="@drawable/ic_back"
+                android:stateListAnimator="@animator/press_scale"
+                app:tint="@color/skiin_text" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/viewer_panel_bg"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="14dp"
+                android:paddingEnd="4dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_search"
+                    app:tint="@color/skiin_text_dim" />
+
+                <EditText
+                    android:id="@+id/globe_search"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:background="@android:color/transparent"
+                    android:hint="@string/globe_search_hint"
+                    android:imeOptions="actionSearch|flagNoExtractUi"
+                    android:importantForAutofill="no"
+                    android:inputType="textNoSuggestions"
+                    android:maxLines="1"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/skiin_text"
+                    android:textColorHint="@color/skiin_text_faint"
+                    android:textSize="16sp" />
+
+                <ImageView
+                    android:id="@+id/globe_clear"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/resort_clear"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_close"
+                    android:visibility="gone"
+                    app:tint="@color/skiin_text_dim" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <ListView
+            android:id="@+id/globe_results"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/viewer_panel_bg"
+            android:divider="@color/skiin_outline"
+            android:dividerHeight="1dp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- what was chosen: a tap on it (or on its region) opens the universe of the region -->
+    <LinearLayout
+        android:id="@+id/globe_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_margin="@dimen/hud_margin"
+        android:background="@drawable/viewer_panel_bg"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="18dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="14dp"
+        android:stateListAnimator="@animator/press_scale"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/globe_card_title"
+                style="@style/SkiIn.Text.Subtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAlignment="viewStart" />
+
+            <TextView
+                android:id="@+id/globe_card_sub"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textAlignment="viewStart"
+                android:textColor="@color/skiin_text_dim"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/globe_card_open"
+            style="@style/SkiIn.Text.Subtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginStart="12dp"
+            android:background="@drawable/bg_chip"
+            android:gravity="center"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:text="@string/globe_open"
+            android:textColor="@color/skiin_primary" />
+    </LinearLayout>
+
+</FrameLayout>
