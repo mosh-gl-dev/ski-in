@@ -14,7 +14,6 @@ server/node_modules/
 server/*.db
 server/*.db-*
 server/data/
-data-sources/openskimap/out/*.pkl
 # regenerable bake output of tools/build_planet.py (the packed planets are in app/src/main/assets/planets)
 data-sources/universe/planet/*.bin
 data-sources/universe/planet/*.json
