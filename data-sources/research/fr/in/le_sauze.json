@@ -1,0 +1,446 @@
+{
+ "key": "le_sauze",
+ "id": "695fa1e660d7",
+ "title": "Le Sauze – Super Sauze",
+ "he": "לה סוז",
+ "km": 51.7,
+ "also": [
+  "Le Sauze 1400 / Le Super-Sauze 1700",
+  "Le Sauze 1400",
+  "Super-Sauze 1700",
+  "Barcelonnette",
+  "Enchastrayes"
+ ],
+ "villages": [
+  "Enchastrayes"
+ ],
+ "web": "https://www.sauze.com",
+ "middle": [
+  44.35348,
+  6.70541
+ ],
+ "heights_m": [
+  1373.9,
+  2437.5
+ ],
+ "box": {
+  "south": 44.3345,
+  "north": 44.3725,
+  "west": 6.6786,
+  "east": 6.7322
+ },
+ "lifts": [
+  {
+   "name": "Brec",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1687,
+   "from_m": 1705,
+   "to_m": 2202,
+   "a": [
+    44.35722,
+    6.68604
+   ],
+   "b": [
+    44.34209,
+    6.6847
+   ]
+  },
+  {
+   "name": "Sauze",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1509,
+   "from_m": 1379,
+   "to_m": 1724,
+   "a": [
+    44.37209,
+    6.68049
+   ],
+   "b": [
+    44.35881,
+    6.68425
+   ]
+  },
+  {
+   "name": "Alp",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1329,
+   "from_m": 1692,
+   "to_m": 2051,
+   "a": [
+    44.3563,
+    6.70005
+   ],
+   "b": [
+    44.35331,
+    6.7162
+   ]
+  },
+  {
+   "name": "Brec II",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1261,
+   "from_m": 1706,
+   "to_m": 2098,
+   "a": [
+    44.35723,
+    6.6862
+   ],
+   "b": [
+    44.34591,
+    6.68679
+   ]
+  },
+  {
+   "name": "Rente",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1171,
+   "from_m": 1686,
+   "to_m": 2006,
+   "a": [
+    44.3543,
+    6.69864
+   ],
+   "b": [
+    44.34392,
+    6.69719
+   ]
+  },
+  {
+   "name": "Dôme",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1159,
+   "from_m": 2051,
+   "to_m": 2388,
+   "a": [
+    44.35311,
+    6.71627
+   ],
+   "b": [
+    44.34823,
+    6.72914
+   ]
+  },
+  {
+   "name": "Col de Fours",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1129,
+   "from_m": 1977,
+   "to_m": 2288,
+   "a": [
+    44.34437,
+    6.69582
+   ],
+   "b": [
+    44.3345,
+    6.69794
+   ]
+  },
+  {
+   "name": "Grand Quartier",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 835,
+   "from_m": 1974,
+   "to_m": 2208,
+   "a": [
+    44.34438,
+    6.69506
+   ],
+   "b": [
+    44.34007,
+    6.68648
+   ]
+  },
+  {
+   "name": "Les Vallons",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 739,
+   "from_m": 1845,
+   "to_m": 2086,
+   "a": [
+    44.35144,
+    6.69327
+   ],
+   "b": [
+    44.34638,
+    6.68726
+   ]
+  },
+  {
+   "name": "Bergères",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 708,
+   "from_m": 2039,
+   "to_m": 2200,
+   "a": [
+    44.35316,
+    6.7155
+   ],
+   "b": [
+    44.34938,
+    6.72264
+   ]
+  },
+  {
+   "name": "Amoureux",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 622,
+   "from_m": 1686,
+   "to_m": 1865,
+   "a": [
+    44.3543,
+    6.6983
+   ],
+   "b": [
+    44.34954,
+    6.69419
+   ]
+  },
+  {
+   "name": "Clots",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 473,
+   "from_m": 1403,
+   "to_m": 1502,
+   "a": [
+    44.37107,
+    6.68339
+   ],
+   "b": [
+    44.36693,
+    6.68455
+   ]
+  },
+  {
+   "name": "3 Mélèzes",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 352,
+   "from_m": 1641,
+   "to_m": 1731,
+   "a": [
+    44.3628,
+    6.68568
+   ],
+   "b": [
+    44.35982,
+    6.68419
+   ]
+  },
+  {
+   "name": "Savonnette 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 230,
+   "from_m": 1374,
+   "to_m": 1414,
+   "a": [
+    44.37245,
+    6.68073
+   ],
+   "b": [
+    44.37048,
+    6.68162
+   ]
+  },
+  {
+   "name": "Pré Clos",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 216,
+   "from_m": 1688,
+   "to_m": 1736,
+   "a": [
+    44.35431,
+    6.69877
+   ],
+   "b": [
+    44.3524,
+    6.69923
+   ]
+  },
+  {
+   "name": "Savonnette 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 203,
+   "from_m": 1375,
+   "to_m": 1410,
+   "a": [
+    44.37238,
+    6.68067
+   ],
+   "b": [
+    44.37064,
+    6.68139
+   ]
+  },
+  {
+   "name": "Petit Brec",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 180,
+   "from_m": 1715,
+   "to_m": 1762,
+   "a": [
+    44.35776,
+    6.6849
+   ],
+   "b": [
+    44.3579,
+    6.68265
+   ]
+  },
+  {
+   "name": "Pré l'Adroit",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 148,
+   "from_m": 1714,
+   "to_m": 1743,
+   "a": [
+    44.35752,
+    6.68518
+   ],
+   "b": [
+    44.35644,
+    6.68408
+   ]
+  },
+  {
+   "name": "Jouquet",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 142,
+   "from_m": 1687,
+   "to_m": 1713,
+   "a": [
+    44.35486,
+    6.70045
+   ],
+   "b": [
+    44.35594,
+    6.7014
+   ]
+  }
+ ],
+ "runs": [
+  "Accroland (advanced)",
+  "Accroland, Fontaine Ronde (intermediate)",
+  "Accroland, Fontaine Ronde, Tête Dure, Tête Dure Hors Piste (intermediate)",
+  "Bologne (intermediate)",
+  "Brec Hors Piste (freeride)",
+  "Carole Merle (intermediate)",
+  "Chemin Côte 2200 (easy)",
+  "Col de Fours (intermediate)",
+  "Côte 2200 (easy)",
+  "De Baume (easy)",
+  "Dôme Hors Piste (freeride)",
+  "Fontaine Ronde (intermediate)",
+  "Grand C (freeride)",
+  "Grand Quartier (intermediate)",
+  "Grand Quartier Hors Piste (freeride)",
+  "Grande C (easy)",
+  "L'Alp (intermediate)",
+  "La Cotelette (advanced)",
+  "La Rente (intermediate)",
+  "La Rose (intermediate)",
+  "La Savonnette (novice)",
+  "La Ticky (easy)",
+  "Le Goulet (advanced)",
+  "Le Sauze 1700 (novice)",
+  "Les 3 Canards (easy)",
+  "Les Begères (easy)",
+  "Les Bergères - Haut (easy)",
+  "Les Bois (intermediate)",
+  "Les Cabanes (intermediate)",
+  "Les Fadas (novice)",
+  "Les Grands Vallons (intermediate)",
+  "Les Marmottes (easy)",
+  "Les Marmottes - Haut (easy)",
+  "Liaison La Rente (easy)",
+  "Liaison La Rente (intermediate)",
+  "Petit Brec (novice)",
+  "Petit Brec Hors Piste (freeride)",
+  "Piste B (intermediate)",
+  "Piste C (novice)",
+  "Piste H (easy)",
+  "Piste des Amoureux (easy)",
+  "Pré Clos (novice)",
+  "Pré l'Adroit (novice)",
+  "Renato (intermediate)",
+  "Soudane (easy)",
+  "Stade (intermediate)",
+  "Tête Dure (advanced)",
+  "Tête Dure Hors Piste (freeride)",
+  "Tête Dure, Tête Dure Hors Piste (advanced)"
+ ]
+}

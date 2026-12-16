@@ -1,0 +1,173 @@
+{
+ "key": "corse",
+ "id": "127d0f678f76",
+ "title": "Corse (Val d'Ese – Ghisoni)",
+ "he": "קורסיקה (ואל ד'אז – גיזוני)",
+ "km": 8.3,
+ "also": [
+  "Val d'Ese",
+  "Ghisoni"
+ ],
+ "villages": [
+  "Bastelica",
+  "Ciamannacce",
+  "Ghisoni"
+ ],
+ "web": "https://www.bastelica.fr/index.php/station-de-ski/",
+ "middle": [
+  42.03862,
+  9.13512
+ ],
+ "heights_m": [
+  1592.3,
+  1871.3
+ ],
+ "box": {
+  "south": 41.9964,
+  "north": 42.0808,
+  "west": 9.12,
+  "east": 9.1502
+ },
+ "lifts": [
+  {
+   "name": "Tarmini",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1032,
+   "from_m": 1636,
+   "to_m": 1811,
+   "a": [
+    42.00248,
+    9.12819
+   ],
+   "b": [
+    42.01124,
+    9.13076
+   ]
+  },
+  {
+   "name": "Capaghjolu",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 763,
+   "from_m": 1673,
+   "to_m": 1871,
+   "a": [
+    42.07745,
+    9.14716
+   ],
+   "b": [
+    42.08023,
+    9.14025
+   ]
+  },
+  {
+   "name": "Vacaghju",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 519,
+   "from_m": 1619,
+   "to_m": 1695,
+   "a": [
+    42.0,
+    9.12456
+   ],
+   "b": [
+    42.00323,
+    9.12003
+   ]
+  },
+  {
+   "name": "Cuperchiata",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 482,
+   "from_m": 1613,
+   "to_m": 1748,
+   "a": [
+    41.99938,
+    9.12442
+   ],
+   "b": [
+    41.99644,
+    9.12871
+   ]
+  },
+  {
+   "name": "Pietra Niella",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 367,
+   "from_m": 1592,
+   "to_m": 1694,
+   "a": [
+    42.07704,
+    9.15021
+   ],
+   "b": [
+    42.07486,
+    9.14726
+   ]
+  },
+  {
+   "name": "Débutants",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 281,
+   "from_m": 1617,
+   "to_m": 1666,
+   "a": [
+    41.99983,
+    9.12443
+   ],
+   "b": [
+    42.00134,
+    9.12172
+   ]
+  },
+  {
+   "name": "Purine",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 131,
+   "from_m": 1662,
+   "to_m": 1681,
+   "a": [
+    42.076,
+    9.14783
+   ],
+   "b": [
+    42.07598,
+    9.14625
+   ]
+  }
+ ],
+ "runs": [
+  "La Pietra Niella (easy)",
+  "La Purine (novice)",
+  "La Sulana (easy)",
+  "La Venge (advanced)",
+  "Tagliu (intermediate)"
+ ]
+}

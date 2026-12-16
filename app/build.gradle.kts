@@ -18,6 +18,11 @@ fun gitOut(vararg args: String): String = try {
 }
 val gitHash: String = gitOut("rev-parse", "--short", "HEAD").ifEmpty { "nogit" } +
     (if (gitOut("status", "--porcelain", "--untracked-files=no").isNotEmpty()) "+" else "")
+// The sync server every fresh install talks to (server/fly.toml). The shared key is read from
+// server/.fly-api-key, which is in git for now (to be replaced before any store release);
+// without that file the build has no default server.
+val defaultApiKey: String = rootProject.file("server/.fly-api-key").let { if (it.isFile) it.readText().trim() else "" }
+val defaultServerUrl: String = if (defaultApiKey.isEmpty()) "" else "https://skiin-sync.fly.dev"
 val buildTime: String = SimpleDateFormat("yyMMdd-HHmm").format(Date())
 
 android {
@@ -32,6 +37,8 @@ android {
         versionName = "1.1"
         buildConfigField("String", "GIT_HASH", "\"$gitHash\"")
         buildConfigField("String", "BUILD_TIME", "\"$buildTime\"")
+        buildConfigField("String", "DEFAULT_SERVER_URL", "\"$defaultServerUrl\"")
+        buildConfigField("String", "DEFAULT_API_KEY", "\"$defaultApiKey\"")
     }
 
     buildTypes {
@@ -101,4 +108,6 @@ dependencies {
 
     // JVM unit tests (app/src/test): the consensus merge of map edits and the CSV round trip
     testImplementation("junit:junit:4.13.2")
+    // the real JSON parser instead of the empty one of the android stub: the tests read the shipped planets
+    testImplementation("org.json:json:20180813")
 }

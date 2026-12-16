@@ -1,0 +1,11 @@
+{
+ "_about": "Places no lift reaches that belong to a space all the same: the ground, houses and roads round them are real too (lat, lon, km = radius). Read by tools/site_reality.py besides the towns of <key>.json.",
+ "chamonix": [{"name": "Mont Blanc", "lat": 45.8326, "lon": 6.8652, "km": 1.2}],
+ "serre_chevalier": [{"name": "Briançon, cité Vauban", "lat": 44.8996, "lon": 6.6460, "km": 0.8}],
+ "deux_alpes": [{"name": "La Meije", "lat": 45.0047, "lon": 6.3086, "km": 1.0}],
+ "gavarnie": [{"name": "Cirque de Gavarnie", "lat": 42.6975, "lon": -0.0080, "km": 1.5}],
+ "hautes_vosges": [{"name": "Gérardmer", "lat": 48.0700, "lon": 6.8700, "km": 1.0}, {"name": "Lac de Gérardmer", "lat": 48.0655, "lon": 6.8530, "km": 0.9}],
+ "neiges_catalanes": [{"name": "Mont-Louis", "lat": 42.5095, "lon": 2.1205, "km": 0.5}],
+ "sancy": [{"name": "Le Mont-Dore", "lat": 45.5760, "lon": 2.8090, "km": 0.6}],
+ "grand_massif": [{"name": "Samoëns", "lat": 46.0835, "lon": 6.7265, "km": 0.7}]
+}

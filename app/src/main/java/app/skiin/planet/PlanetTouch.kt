@@ -22,6 +22,7 @@ internal class PlanetTouch(
     private val camera: PlanetCamera,
     private val onChange: () -> Unit,
     private val onTap: (Float, Float) -> Unit,
+    private val onHold: ((Float, Float) -> Unit)? = null,
 ) : View.OnTouchListener {
 
     private val slop = ViewConfiguration.get(context).scaledTouchSlop.toFloat()
@@ -44,12 +45,16 @@ internal class PlanetTouch(
             return true
         }
 
+        override fun onLongPress(e: MotionEvent) {
+            if (maxFingers == 1) onHold?.invoke(e.x, e.y)
+        }
+
         override fun onDoubleTap(e: MotionEvent): Boolean {
             if (camera.pick(e.x, e.y, picked)) camera.flyTo(picked[0], picked[1], picked[2], camera.distance() / 2.4, 0.45)
             else camera.zoomBy(2.4)
             return true
         }
-    }).apply { setIsLongpressEnabled(false) }
+    }).apply { setIsLongpressEnabled(onHold != null) }
 
     private fun hold(ev: MotionEvent, skip: Int) {
         var cx = 0f; var cy = 0f; var k = 0

@@ -87,7 +87,7 @@ class ZoneLogicTest {
         assertEquals(1, changes.size)
         assertEquals(Zone.FAR, changes[0].to)
         assertEquals(Zone.FAR, p.zone)
-        assertEquals(60_000L, p.floorIntervalMs)
+        assertEquals(600_000L, p.floorIntervalMs)
         assertTrue(p.known)
         assertEquals(SamplingPolicy.REASON_FAR, p.reason)
     }
@@ -97,7 +97,7 @@ class ZoneLogicTest {
         val p = policy()
         dwell(p, north(40_000.0), 10.0, 0L, 130)
         assertEquals(Zone.FAR, p.zone)
-        // sparse heartbeat: one fix a minute while driving towards the resort at 25 m/s
+        // sparse heartbeat: one fix in ten minutes while driving towards the resort at 15 m/s, then one a minute
         var t = 130_000L
         var d = 40_000.0
         var sawNear = false
@@ -106,16 +106,16 @@ class ZoneLogicTest {
             if (c != null && c.to == Zone.NEAR) {
                 sawNear = true
                 // the very first fix inside 15 km switches (no confirmation towards MORE sampling)
-                assertTrue("near at $d", d <= 15_000.0 && d > 15_000.0 - 25.0 * 60.0)
+                assertTrue("near at $d", d <= 15_000.0 && d > 15_000.0 - 15.0 * 600.0)
             }
             if (p.zone == Zone.INSIDE) break
             t += p.floorIntervalMs.coerceAtLeast(1000L)
-            d -= 25.0 * p.floorIntervalMs.coerceAtLeast(1000L) / 1000.0
+            d -= 15.0 * p.floorIntervalMs.coerceAtLeast(1000L) / 1000.0
         }
         assertTrue(sawNear)
         assertEquals(Zone.INSIDE, p.zone)
-        // with 15 s sampling at 25 m/s the 2 km buffer is entered at most 30 s * 25 m late
-        assertTrue("inside at $d", d > 2000.0 - 2 * 30 * 25.0)
+        // the 2 km buffer is entered at most one look (a minute) late: still well before the first lift
+        assertTrue("inside at $d", d > 2000.0 - 60 * 15.0)
         assertEquals("Test a", p.resortName)
         assertEquals(SamplingPolicy.REASON_RESORT, p.reason)
     }
@@ -169,19 +169,19 @@ class ZoneLogicTest {
     }
 
     @Test
-    fun noPositionForFiveMinutesFailsOpen() {
+    fun noPositionForALongTimeFailsOpen() {
         val p = policy()
         dwell(p, 32.08, 34.78, 0L, 130)
         assertEquals(Zone.FAR, p.zone)
-        assertNull(p.onTick(130_000L + 4 * 60_000L))
-        val c = p.onTick(130_000L + 6 * 60_000L)
+        assertNull(p.onTick(130_000L + 24 * 60_000L)) // (two fixes in a row may be late)
+        val c = p.onTick(130_000L + 26 * 60_000L)
         assertNotNull(c)
         assertEquals(Zone.INSIDE, p.zone)
         assertEquals(SamplingPolicy.REASON_NO_POSITION, p.reason)
         // fixes are back: sparse again only after a fresh confirmation
-        assertTrue(dwell(p, 32.08, 34.78, 600_000L, 80).isEmpty())
+        assertTrue(dwell(p, 32.08, 34.78, 1_800_000L, 80).isEmpty())
         assertEquals(Zone.INSIDE, p.zone)
-        dwell(p, 32.08, 34.78, 680_000L, 60)
+        dwell(p, 32.08, 34.78, 1_880_000L, 60)
         assertEquals(Zone.FAR, p.zone)
     }
 
@@ -232,14 +232,14 @@ class ZoneLogicTest {
     }
 
     @Test
-    fun onlyVagueFixesFailOpenAfterFiveMinutes() {
+    fun onlyVagueFixesFailOpenInTheEnd() {
         val p = policy()
         dwell(p, 32.08, 34.78, 0L, 130)
         assertEquals(Zone.FAR, p.zone)
         // from now on nothing but cell-tower fixes (bottom of the bag, a train): not a known position
         var t = 130_000L
         var back: SamplingPolicy.Change? = null
-        while (t < 130_000L + 7 * 60_000L && back == null) {
+        while (t < 130_000L + 30 * 60_000L && back == null) {
             p.onFix(32.08, 34.78, 50.0, 1200f, t)
             back = p.onTick(t)
             t += 10_000L
@@ -251,20 +251,19 @@ class ZoneLogicTest {
     }
 
     @Test
-    fun nearAResortIsFullRateToo() {
+    fun nearAResortIsLookedAtEveryMinute() {
         val p = policy()
-        // 6 km from the outline (an outline that covers only a part of its resort): no floor
         dwell(p, north(6000.0), 10.0, 0L, 600)
         assertEquals(Zone.NEAR, p.zone)
-        assertEquals(0L, p.floorIntervalMs)
+        assertEquals(60_000L, p.floorIntervalMs)
     }
 
     @Test
-    fun skiMotionCountsAsInsideWhereTheDatabaseKnowsNothing() {
+    fun skiMotionCountsAsInsideOutsideTheOutlines() {
         val p = policy()
-        dwell(p, 60.0, 100.0, 0L, 130)
-        assertEquals(Zone.FAR, p.zone)
-        // a ski day at a place missing from the index: lift up 400 m, ski down, at one fix a minute
+        dwell(p, north(6000.0), 10.0, 0L, 130)
+        assertEquals(Zone.NEAR, p.zone)
+        // a ski day beside every outline of the index: lift up 400 m, ski down, at one fix a minute
         var t = 130_000L
         var alt = 1500.0
         var saw: SamplingPolicy.Change? = null
@@ -274,7 +273,7 @@ class ZoneLogicTest {
                 val n = if (up) 7 else 4
                 for (i in 0 until n) {
                     alt += step
-                    val c = p.onFix(60.0, 100.0, alt, 8f, t)
+                    val c = p.onFix(north(6000.0), 10.0, alt, 8f, t)
                     t += p.floorIntervalMs.coerceAtLeast(1000L)
                     if (c != null && c.to == Zone.INSIDE) { saw = c; break@outer }
                 }
@@ -284,11 +283,11 @@ class ZoneLogicTest {
         assertEquals(SamplingPolicy.REASON_SKI_MOTION, saw!!.reason)
         assertEquals(Zone.INSIDE, p.zone)
         // it holds through lunch (an hour without legs) ...
-        dwell(p, 60.0, 100.0, t, 3600, alt)
+        dwell(p, north(6000.0), 10.0, t, 3600, alt)
         assertEquals(Zone.INSIDE, p.zone)
         // ... and lets go two hours after the last leg
-        dwell(p, 60.0, 100.0, t + 3_600_000L, 3 * 3600, alt)
-        assertEquals(Zone.FAR, p.zone)
+        dwell(p, north(6000.0), 10.0, t + 3_600_000L, 3 * 3600, alt)
+        assertEquals(Zone.NEAR, p.zone)
     }
 
     @Test
@@ -336,38 +335,24 @@ class ZoneLogicTest {
     // ---- gaps with the sparse heartbeat
 
     @Test
-    fun sparseHeartbeatIsNotAGap() {
+    fun oneFixInTenMinutesIsNotAGap() {
         val t = ArrayList<Long>()
         var now = 0L
-        // dense, then one fix a minute with a late one (125 s) and a missing one
+        // dense, then one fix in ten minutes with a late one (14 min)
         for (i in 0 until 300) { t.add(now); now += 1000L }
-        for (i in 0 until 20) { t.add(now); now += 60_000L }
-        now += 65_000L
-        for (i in 0 until 20) { t.add(now); now += 61_000L }
+        for (i in 0 until 5) { now += 600_000L; t.add(now) }
+        now += 840_000L
+        for (i in 0 until 5) { t.add(now); now += 601_000L }
+        now = t.last()
         assertTrue(Gaps.compute(t, sparseAware = true).isEmpty())
-        // without the flag the late fix is reported (the old behaviour, kept for other callers)
-        assertEquals(1, Gaps.compute(t).size)
-        // a real hole in the sparse recording is still a hole
-        now += 4 * 60_000L
-        t.add(now)
+        // without the flag every one of them is a hole
+        assertEquals(10, Gaps.compute(t).size)
+        // a missing one is a hole, and so is a trailing one up to "now"
+        t.add(now + 20 * 60_000L)
         val g = Gaps.compute(t, sparseAware = true)
         assertEquals(1, g.size)
-        assertTrue(g[0].durationMs >= 4 * 60_000L)
-        // and a trailing one up to "now"
-        assertEquals(2, Gaps.compute(t, windowEndMs = now + 10 * 60_000L, sparseAware = true).size)
-        assertEquals(1, Gaps.compute(t, windowEndMs = now + 100_000L, sparseAware = true).size)
-    }
-
-    @Test
-    fun denseRecordingIsJudgedAsBefore() {
-        val t = ArrayList<Long>()
-        var now = 0L
-        for (i in 0 until 100) { t.add(now); now += 1000L }
-        now += 130_000L
-        for (i in 0 until 100) { t.add(now); now += 15_000L }
-        now += 125_000L
-        t.add(now)
-        assertEquals(Gaps.compute(t).size, Gaps.compute(t, sparseAware = true).size)
-        assertEquals(2, Gaps.compute(t, sparseAware = true).size)
+        assertEquals(20 * 60_000L, g[0].durationMs)
+        assertEquals(2, Gaps.compute(t, windowEndMs = t.last() + 16 * 60_000L, sparseAware = true).size)
+        assertEquals(1, Gaps.compute(t, windowEndMs = t.last() + 11 * 60_000L, sparseAware = true).size)
     }
 }

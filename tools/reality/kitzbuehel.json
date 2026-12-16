@@ -1,0 +1,63 @@
+{
+ "_about": "What was found by hand about this resort: the names of its lifts in Hebrew, and the colours of the cabins and houses that were seen on photos. Sources: docs/SOURCES.md.",
+ "lifts": {
+  "Hahnenkammbahn": {"he": "האננקאם-באן", "colour": "#c8242b", "seats": 6},
+  "3S Bahn": {"he": "3S · זאוקזר–וורמגג", "seats": 30, "kind": "big"},
+  "Hornbahn I": {"he": "הורנבאן 1"},
+  "Hornbahn II": {"he": "הורנבאן 2"},
+  "Horngipfelbahn": {"he": "הורנגיפפל"},
+  "Raintal": {"he": "ריינטאל"},
+  "Fleckalmbahn": {"he": "פלקאלם"},
+  "Maierlbahn": {"he": "מאיירל"},
+  "Pengelstein I": {"he": "פנגלשטיין 1"},
+  "Pengelstein II": {"he": "פנגלשטיין 2"},
+  "Wagstättbahn": {"he": "ואגשטט"},
+  "Panoramabahn Kitzbüheler Alpen I": {"he": "פנורמה-באן 1"},
+  "Panoramabahn Kitzbüheler Alpen II": {"he": "פנורמה-באן 2"},
+  "Steinbergkogel": {"he": "שטיינברגקוגל"},
+  "Ehrenbachhöhe": {"he": "ארנבאך-הוהה"},
+  "Ochsalm": {"he": "אוקסאלם"},
+  "Walde": {"he": "ואלדה"},
+  "Brunn": {"he": "ברון"},
+  "Kasereck": {"he": "קאזרק"},
+  "Jufen": {"he": "יופן"},
+  "Sonnenrast": {"he": "זוננראסט"},
+  "Silberstube": {"he": "זילברשטובה"},
+  "Trattenbach": {"he": "טראטנבאך"},
+  "Gauxjoch": {"he": "גאוקסיוך"},
+  "Resterhöhe": {"he": "רסטרהוהה"},
+  "Resterkogel": {"he": "רסטרקוגל"},
+  "Zweitausender": {"he": "צווייטאוזנדר"},
+  "Hanglalm": {"he": "האנגלאלם"},
+  "Hochsaukaser": {"he": "הוכזאוקזר"},
+  "Hieslegg": {"he": "היזלג"},
+  "Brunelle": {"he": "ברונלה"},
+  "Gaisberg": {"he": "גאיסברג"},
+  "Ganslern": {"he": "גאנסלרן"},
+  "Bichlalmlift": {"he": "ביכלאלם"},
+  "Alpenhaus": {"he": "אלפנהאוס"},
+  "Hornköpfl": {"he": "הורנקפפל"},
+  "Bärenbadkogel I": {"he": "ברנבאדקוגל 1"},
+  "Bärenbadkogel II": {"he": "ברנבאדקוגל 2"},
+  "Talsen": {"he": "טאלזן"}
+ },
+ "palettes": [
+  {
+   "name": "Kitzbühel old town",
+   "lat": 47.4463,
+   "lon": 12.3917,
+   "km": 0.17,
+   "style": "render",
+   "walls": [
+    "#e8a25f",
+    "#e9b7a4",
+    "#f0d27a",
+    "#f5ead0",
+    "#e2c3b0",
+    "#f7f1e4",
+    "#d98f6a",
+    "#c9d4c0"
+   ]
+  }
+ ]
+}

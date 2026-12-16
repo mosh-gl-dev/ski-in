@@ -25,6 +25,20 @@
         android:layout_gravity="center"
         android:indeterminateTint="@color/skiin_text" />
 
+    <!-- to the place where this phone is now -->
+    <ImageButton
+        android:id="@+id/planet_btn_me"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="@dimen/hud_margin"
+        android:background="@drawable/viewer_round_bg"
+        android:contentDescription="@string/planet_me"
+        android:scaleType="center"
+        android:src="@drawable/ic_me"
+        android:stateListAnimator="@animator/press_scale"
+        app:tint="@color/skiin_primary" />
+
     <LinearLayout
         android:id="@+id/planet_bar"
         android:layout_width="match_parent"
@@ -50,22 +64,27 @@
                 android:stateListAnimator="@animator/press_scale"
                 app:tint="@color/skiin_text" />
 
-            <TextView
-                android:id="@+id/planet_title"
-                style="@style/SkiIn.Text.Subtitle"
-                android:layout_width="wrap_content"
+            <!-- (a long name is cut, it must not push the buttons off the screen) -->
+            <FrameLayout
+                android:layout_width="0dp"
                 android:layout_height="48dp"
                 android:layout_marginStart="8dp"
-                android:background="@drawable/viewer_panel_bg"
-                android:gravity="center"
-                android:paddingStart="18dp"
-                android:paddingEnd="18dp"
-                android:text="" />
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1">
 
-            <View
-                android:layout_width="0dp"
-                android:layout_height="1dp"
-                android:layout_weight="1" />
+                <TextView
+                    android:id="@+id/planet_title"
+                    style="@style/SkiIn.Text.Subtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:background="@drawable/viewer_panel_bg"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="18dp"
+                    android:text="" />
+            </FrameLayout>
 
             <!-- the sites of this planet: a list with a search, a tap flies there -->
             <ImageButton
@@ -88,7 +107,7 @@
                 android:background="@drawable/viewer_round_bg"
                 android:contentDescription="@string/universe_home"
                 android:scaleType="center"
-                android:src="@drawable/ic_target"
+                android:src="@drawable/ic_globe"
                 android:stateListAnimator="@animator/press_scale"
                 app:tint="@color/skiin_text" />
         </LinearLayout>

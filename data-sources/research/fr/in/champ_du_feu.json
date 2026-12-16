@@ -1,0 +1,232 @@
+{
+ "key": "champ_du_feu",
+ "id": "36ada4a27a10",
+ "title": "Le Champ du Feu",
+ "he": "שאן דו פו",
+ "km": 6.8,
+ "also": [],
+ "villages": [],
+ "web": "https://destination.montchampdufeu.com/",
+ "middle": [
+  48.40747,
+  7.26517
+ ],
+ "heights_m": [
+  892.2,
+  1065.6
+ ],
+ "box": {
+  "south": 48.4014,
+  "north": 48.4135,
+  "west": 7.2592,
+  "east": 7.2711
+ },
+ "lifts": [
+  {
+   "name": "Chamois",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 672,
+   "from_m": 894,
+   "to_m": 1033,
+   "a": [
+    48.41317,
+    7.26057
+   ],
+   "b": [
+    48.40864,
+    7.26658
+   ]
+  },
+  {
+   "name": "Slalom",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 461,
+   "from_m": 894,
+   "to_m": 998,
+   "a": [
+    48.413,
+    7.26042
+   ],
+   "b": [
+    48.40922,
+    7.26293
+   ]
+  },
+  {
+   "name": "Rocher",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 454,
+   "from_m": 910,
+   "to_m": 1005,
+   "a": [
+    48.4116,
+    7.25926
+   ],
+   "b": [
+    48.40762,
+    7.26059
+   ]
+  },
+  {
+   "name": "Vieux Prés 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 418,
+   "from_m": 1017,
+   "to_m": 1066,
+   "a": [
+    48.40485,
+    7.26137
+   ],
+   "b": [
+    48.40145,
+    7.26376
+   ]
+  },
+  {
+   "name": "Vieux Prés 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 367,
+   "from_m": 1017,
+   "to_m": 1061,
+   "a": [
+    48.40481,
+    7.26127
+   ],
+   "b": [
+    48.40183,
+    7.26339
+   ]
+  },
+  {
+   "name": "Myrtilles",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 326,
+   "from_m": 1012,
+   "to_m": 1052,
+   "a": [
+    48.41006,
+    7.26764
+   ],
+   "b": [
+    48.40817,
+    7.27101
+   ]
+  },
+  {
+   "name": "Domaines",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 304,
+   "from_m": 1012,
+   "to_m": 1058,
+   "a": [
+    48.40991,
+    7.26758
+   ],
+   "b": [
+    48.40719,
+    7.2672
+   ]
+  },
+  {
+   "name": "Hazemann",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 268,
+   "from_m": 1004,
+   "to_m": 1019,
+   "a": [
+    48.40666,
+    7.26007
+   ],
+   "b": [
+    48.40427,
+    7.26037
+   ]
+  },
+  {
+   "name": "Chapelle",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 235,
+   "from_m": 967,
+   "to_m": 1019,
+   "a": [
+    48.40974,
+    7.261
+   ],
+   "b": [
+    48.40804,
+    7.26287
+   ]
+  },
+  {
+   "name": "Vieux Prés",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 60,
+   "from_m": 1004,
+   "to_m": 1013,
+   "a": [
+    48.40682,
+    7.26032
+   ],
+   "b": [
+    48.40676,
+    7.26112
+   ]
+  }
+ ],
+ "runs": [
+  "Chamois (intermediate)",
+  "Champs-Élysées (easy)",
+  "Domaines (easy)",
+  "Grande Serva (intermediate)",
+  "Hazemann (novice)",
+  "Hubert (intermediate)",
+  "La Chapelle (novice)",
+  "Myrtilles (novice)",
+  "Petite Serva (easy)",
+  "Rocher (easy)",
+  "Slalom 1 (intermediate)",
+  "Slalom 2 (intermediate)",
+  "Vieux Prés 1 (novice)",
+  "Vieux Prés 2 (novice)"
+ ]
+}

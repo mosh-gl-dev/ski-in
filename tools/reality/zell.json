@@ -1,0 +1,38 @@
+{
+ "_about": "What was found by hand about this resort: the names of its lifts in Hebrew, and the colours of the cabins and houses that were seen on photos. Sources: docs/SOURCES.md.",
+ "lifts": {
+  "Schmittenhöhebahn": {"he": "שמיטנהוהה"},
+  "Sonnenalmbahn": {"he": "זוננאלם"},
+  "cityXpress": {"he": "סיטי אקספרס", "colour": "#c9ced4", "kind": "gondola", "station": [ "stationBox", "#5f93b8" ]},
+  "areitXpress": {"he": "ארייט אקספרס"},
+  "Areitbahn II": {"he": "ארייט 2"},
+  "Areitbahn III": {"he": "ארייט 3"},
+  "trassXpress": {"he": "טראס אקספרס"},
+  "zellamseeXpress II": {"he": "צל אם זה אקספרס 2"},
+  "Breiteckbahn": {"he": "ברייטק"},
+  "Sonnkogelbahn": {"he": "זונקוגל"},
+  "Kettingalmbahn": {"he": "קטינגאלם"},
+  "Glocknerbahn": {"he": "גלוקנר"},
+  "Hochmaisbahn": {"he": "הוכמייס"},
+  "Hirschkogel-Express": {"he": "הירשקוגל אקספרס"},
+  "Sonnengratbahn": {"he": "זוננגראט"},
+  "Hochzellerbahn": {"he": "הוכצלר"}
+ },
+ "palettes": [
+  {
+   "name": "Zell am See old town",
+   "lat": 47.3237,
+   "lon": 12.7955,
+   "km": 0.22,
+   "style": "render",
+   "walls": [
+    "#f5ead0",
+    "#f0d58c",
+    "#ecc9a8",
+    "#ffffff",
+    "#e7dccb",
+    "#f2e2b4"
+   ]
+  }
+ ]
+}

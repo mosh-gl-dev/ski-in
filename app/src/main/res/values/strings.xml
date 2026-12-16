@@ -52,7 +52,7 @@
     <string name="main_lbl_battery">חיסכון בסוללה</string>
     <string name="main_val_accuracy">±%1$s מ׳</string>
     <string name="main_mode_fast">כל שנייה</string>
-    <string name="main_mode_slow">כל 15 שנ׳ · במנוחה</string>
+    <string name="main_mode_slow">פעם ב-10 דק׳ · במנוחה</string>
     <string name="main_battery_ok">ללא הגבלה</string>
     <string name="main_battery_bad">מוגבל!</string>
 
@@ -67,19 +67,19 @@
     <string name="main_resorts_sub">חיפוש בכל אתרי העולם ופתיחה בתלת-ממד</string>
     <string name="main_resorts_sub_n">%1$s אתרים · חיפוש ופתיחה בתלת-ממד</string>
     <string name="main_zone_inside">באתר: %1$s</string>
-    <string name="main_zone_near">ליד %1$s (%2$s ק״מ) · דגימה מלאה</string>
-    <string name="main_zone_far">מחוץ לאתרי סקי · דגימה דלילה</string>
+    <string name="main_zone_near">ליד %1$s (%2$s ק״מ) · פעם ב-10 דק׳</string>
+    <string name="main_zone_far">מחוץ לאתרי סקי · פעם ב-10 דק׳</string>
     <string name="main_zone_ski_motion">זוהתה גלישה · דגימה מלאה</string>
     <string name="main_zone_full_rate">דגימה מלאה בכל מקום (לפי ההגדרה)</string>
-    <string name="main_mode_far">כל דקה · מחוץ לאתר</string>
-    <string name="main_mode_near">כל 15 שנ׳ · ליד אתר</string>
+    <string name="main_mode_far">פעם ב-10 דק׳ · מחוץ לאתר</string>
+    <string name="main_mode_near">פעם ב-10 דק׳ · ליד אתר</string>
     <string name="main_lbl_backup">גיבוי אוטומטי</string>
     <string name="main_backup_never">עדיין לא · בטעינה הבאה</string>
     <string name="main_backup_running">מגבה עכשיו…</string>
     <string name="main_backup_done">הגיבוי נשמר בהורדות: %1$s</string>
     <string name="main_backup_failed">הגיבוי נכשל. נסו ״ייצוא״ ידני.</string>
     <string name="main_full_rate">דגימה מלאה בכל מקום</string>
-    <string name="main_full_rate_hint">כבוי: באתר סקי דוגמים כל שנייה, ורחוק מכל אתר רק פעם בדקה (חוסך סוללה ומקום). הדליקו כדי להקליט בקצב מלא גם מחוץ לאתרים.</string>
+    <string name="main_full_rate_hint">כבוי: נקודה בכל שנייה רק בתנועה באתר סקי. במנוחה ומחוץ לאתרים נקודה אחת ב-10 דקות. הדליקו כדי להקליט כל תנועה גם מחוץ לאתרים.</string>
     <string name="about_app_line">Ski-In %1$s</string>
     <string name="about_build">גרסה ובנייה: %1$s</string>
     <string name="about_data_title">נתוני אתרי הסקי</string>
@@ -101,7 +101,7 @@
     <string name="main_btn_stop">עצור הקלטה</string>
 
     <!-- ===== main screen: gaps ===== -->
-    <string name="main_gaps_title">חורים בהקלטה ב-24 השעות האחרונות (מעל 2 דק׳)</string>
+    <string name="main_gaps_title">חורים בהקלטה ב-24 השעות האחרונות (מעל 15 דק׳)</string>
     <string name="main_gaps_none">אין חורים, ההקלטה רציפה</string>
     <string name="main_gaps_item">%1$s – %2$s  (%3$s)</string>
     <string name="main_gaps_now">עכשיו</string>

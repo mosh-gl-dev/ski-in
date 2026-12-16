@@ -1,0 +1,23 @@
+{
+ "_about": "What was found by hand about this resort: the names of its lifts in Hebrew, and the colours of the cabins and houses that were seen on photos. Sources: docs/SOURCES.md.",
+ "lifts": {
+  "Krippensteinbahn 1": {
+   "he": "קריפנשטיין 1",
+   "colour": "#e8b51f",
+   "seats": 60,
+   "kind": "tram"
+  },
+  "Krippensteinbahn 2": {
+   "he": "קריפנשטיין 2",
+   "colour": "#e8b51f",
+   "seats": 60,
+   "kind": "tram"
+  },
+  "Krippensteinbahn 3": {
+   "he": "קריפנשטיין 3",
+   "colour": "#e8b51f",
+   "seats": 35,
+   "kind": "tram"
+  }
+ }
+}

@@ -21,5 +21,11 @@
     <string name="globe_site_sub">%1$s · %2$d ק״מ מסלולים</string>
     <string name="globe_not_ready">היקום של האזור הזה עוד לא נבנה</string>
     <string name="planet_search_hint">חיפוש אתר ביקום הזה</string>
+    <string name="planet_me">המיקום שלי</string>
+    <!-- the flag over the cabin this phone is riding in; %1$s = number and name of the lift -->
+    <string name="planet_me_lift">אני ברכבל</string>
+    <string name="planet_me_lift_name">אני ברכבל %1$s</string>
+    <string name="planet_me_near">האתר הקרוב אליך: %1$s, במרחק %2$d ק״מ</string>
+    <string name="planet_me_far">אין אתר סקי קרוב למיקום שלך</string>
     <string name="planet_search">חיפוש אתר</string>
 </resources>

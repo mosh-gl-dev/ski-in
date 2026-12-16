@@ -83,6 +83,7 @@ def apply_overrides(sites, stubs, areas, feats, ov):
             by_title[norm(ns['title'])].append(ns)
             if o['site'] in by_id and (by_id[o['site']] is s or ns['km'] > by_id[o['site']]['km']):
                 by_id[o['site']] = ns          # the old id now means the biggest part
+    merged = {}                          # old id -> the space it became a part of
     for o in ov.get('merge', []):
         ss = [x for x in (find(n) for n in o['sites']) if x]
         ss = list({id(x): x for x in ss}.values())
@@ -93,6 +94,7 @@ def apply_overrides(sites, stubs, areas, feats, ov):
         ar = [a for x in ss for a in x['areas']]
         ns = rebuild(idx, ar, areas, feats) if idx else dict(ss[0])
         ns['title'] = o['title']
+        ns['space'] = bool(o.get('space'))    # a space of several resorts: every one of them keeps its names
         al = []
         for x in ss:
             al += [x['title']] + x['alias']
@@ -108,9 +110,17 @@ def apply_overrides(sites, stubs, areas, feats, ov):
         by_title[norm(ns['title'])].append(ns)
         for k in old_ids:
             by_id[k] = ns
+            if o.get('space'):
+                merged[k] = ns
     for o in ov.get('rename', []):
         if o['site'] in was_split:
             continue                 # the parts were named by the split
+        if o['site'] in merged:      # a part of a space: its names stay searchable, the space keeps its own
+            ns = merged[o['site']]
+            for a in [o.get('title'), o.get('he')] + o.get('alias', []):
+                if a and norm(a) != norm(ns['title']) and a not in ns['alias']:
+                    ns['alias'].append(a)
+            continue
         s = find(o['site'])
         if not s:
             continue
@@ -285,7 +295,7 @@ def main():
         recs.append({'id': sid, 'title': s['title'], 'he': s.get('he'), 'alias': s['alias'], 'passes': s['passes'],
                      'locs': s['locs'], 'groups': gs, 'cc': [c for c, v in s['cc'] if v >= SHARE] or [c for c, v in s['cc'][:1]],
                      'km': s['km'], 'lifts': s['lifts'], 'minEl': s['minEl'], 'maxEl': s['maxEl'],
-                     'lat': round(s['lat'], 5), 'lon': round(s['lon'], 5), 'tier': tier, 'areas': s['areas'], 'web': s.get('web'), 'dest': dest_of.get(id(s))})
+                     'lat': round(s['lat'], 5), 'lon': round(s['lon'], 5), 'tier': tier, 'areas': s['areas'], 'web': s.get('web'), 'dest': dest_of.get(id(s)), 'space': bool(s.get('space'))})
     # which lifts and runs make each site (for tools/build_planet.py)
     import pickle
     pickle.dump({s['_id']: s['_feats'] for s, gs in out if s.get('_feats') and s.get('_id')},
@@ -342,7 +352,7 @@ def main():
     def slim(d):
         return {k: v for k, v in d.items() if v not in (None, '', [], {})}
     asset = {'v': 1, 'groups': [{'id': g['id'], 'he': g['he'], 'en': g['en']} for g in cfg],
-             'sites': [slim({'i': r['id'], 't': r['title'], 'h': r['he'], 'a': r['alias'][:16], 'p': r['passes'], 'l': r['locs'][:6],
+             'sites': [slim({'i': r['id'], 't': r['title'], 'h': r['he'], 'a': r['alias'][:60 if r['space'] else 16], 'p': r['passes'], 'l': r['locs'][:6],
                              'g': r['groups'], 'c': r['cc'], 'k': r['km'], 'n': r['lifts'],
                              'lo': None if r['minEl'] is None else int(r['minEl']), 'hi': None if r['maxEl'] is None else int(r['maxEl']),
                              'la': r['lat'], 'ln': r['lon'], 'r': r['areas'], 'd': r['dest']}) for r in recs],

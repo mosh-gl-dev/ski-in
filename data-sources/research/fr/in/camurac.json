@@ -1,0 +1,138 @@
+{
+ "key": "camurac",
+ "id": "68bf27b5e8e0",
+ "title": "Camurac",
+ "he": "קמורק",
+ "km": 6.4,
+ "also": [],
+ "villages": [
+  "Camurac",
+  "Mérial",
+  "Montaillou"
+ ],
+ "web": "https://www.station-camurac.com/",
+ "middle": [
+  42.77377,
+  1.92112
+ ],
+ "heights_m": [
+  1513.1,
+  1776
+ ],
+ "box": {
+  "south": 42.7704,
+  "north": 42.7772,
+  "west": 1.9138,
+  "east": 1.9284
+ },
+ "lifts": [
+  {
+   "name": "Coste Rouge 2",
+   "ref": null,
+   "type": "t-bar",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 877,
+   "from_m": 1513,
+   "to_m": 1776,
+   "a": [
+    42.77691,
+    1.92341
+   ],
+   "b": [
+    42.77046,
+    1.91724
+   ]
+  },
+  {
+   "name": "Coste Rouge 1",
+   "ref": null,
+   "type": "t-bar",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 876,
+   "from_m": 1514,
+   "to_m": 1776,
+   "a": [
+    42.77688,
+    1.92346
+   ],
+   "b": [
+    42.77041,
+    1.91735
+   ]
+  },
+  {
+   "name": "Combe",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 365,
+   "from_m": 1514,
+   "to_m": 1617,
+   "a": [
+    42.77701,
+    1.92368
+   ],
+   "b": [
+    42.7752,
+    1.92739
+   ]
+  },
+  {
+   "name": "Pins",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 301,
+   "from_m": 1609,
+   "to_m": 1658,
+   "a": [
+    42.77509,
+    1.9267
+   ],
+   "b": [
+    42.77254,
+    1.92544
+   ]
+  },
+  {
+   "name": "Bamby Kid",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 79,
+   "from_m": 1619,
+   "to_m": 1628,
+   "a": [
+    42.7751,
+    1.92775
+   ],
+   "b": [
+    42.77446,
+    1.92736
+   ]
+  }
+ ],
+ "runs": [
+  "La Combe (easy)",
+  "La Languedocienne (easy)",
+  "Le Lièvre (intermediate)",
+  "Le Timbalh (easy)",
+  "Les Canons (easy)",
+  "Les Eychards (advanced)",
+  "Les Marmottes (novice)",
+  "Les Myrtilles (easy)",
+  "Les Perdreaux (advanced)",
+  "Les Rhodos (intermediate)",
+  "Piste École (novice)"
+ ]
+}

@@ -1,0 +1,688 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/fr/out/evasion_mont_blanc.json",
+ "lifts": {
+  "Rochebrune": {
+   "he": "רושברון",
+   "kind": "tram",
+   "seats": 33,
+   "colour": "#d3281f"
+  },
+  "Rocharbois": {
+   "he": "רושארבואה",
+   "kind": "tram",
+   "seats": 55,
+   "colour": "#d5342b"
+  },
+  "Chamois": {
+   "he": "שאמואה",
+   "kind": "gondola",
+   "seats": 6,
+   "colour": "#262a33"
+  },
+  "Caboche": {
+   "he": "קאבוש",
+   "kind": "gondola",
+   "seats": 12,
+   "colour": "#e8eae8"
+  },
+  "Mont d'Arbois": {
+   "he": "מון ד'ארבואה",
+   "kind": "gondola",
+   "seats": 10,
+   "colour": "#eef0ef"
+  },
+  "Princesse": {
+   "he": "פרנסס",
+   "kind": "gondola",
+   "seats": 8,
+   "colour": "#e9ecee",
+   "station": [
+    "stationBox",
+    "#b5632e"
+   ]
+  },
+  "L'Alpin": {
+   "he": "לאלפן",
+   "kind": "gondola",
+   "seats": 10,
+   "colour": "#2a2a2c"
+  },
+  "Le Valléen": {
+   "he": "לה ואלאן",
+   "kind": "gondola",
+   "seats": 10,
+   "colour": "#2a2a2c",
+   "station": [
+    "stationHood",
+    "#8d9296"
+   ]
+  },
+  "Bettex - Arbois": {
+   "he": "בטקס – ארבואה",
+   "kind": "gondola",
+   "seats": 12,
+   "colour": "#ece9e0"
+  },
+  "Beauregard": {
+   "he": "בורגאר",
+   "kind": "gondola",
+   "seats": 10,
+   "colour": "#2468b8",
+   "station": [
+    "stationHood",
+    "#2b2f36"
+   ]
+  },
+  "Jaillet": {
+   "he": "ז'אייה",
+   "kind": "gondola",
+   "seats": 6,
+   "colour": "#f0f1f0"
+  },
+  "Signal": {
+   "he": "סיניאל",
+   "colour": "#b3202c"
+  },
+  "Montjoie": {
+   "he": "מונז'ואה",
+   "colour": "#b3202c"
+  },
+  "Ruelle": {
+   "he": "רואל",
+   "colour": "#f2f3f4"
+  },
+  "La Gorge": {
+   "he": "לה גורז'",
+   "kind": "gondola",
+   "seats": 10
+  },
+  "Ascenseur des Thermes": {
+   "he": "מעלית התרמות",
+   "colour": "#4a4d52"
+  },
+  "Épaule": {
+   "he": "אפול",
+   "station": [
+    "stationHood",
+    "#1f4a3c"
+   ]
+  },
+  "Croix du Christ": {
+   "he": "קרואה דו כריסט",
+   "station": [
+    "stationHood",
+    "#1f4a3c"
+   ]
+  },
+  "Monts Rosset": {
+   "he": "מון רוסה",
+   "station": [
+    "stationHood",
+    "#1f4a3c"
+   ]
+  },
+  "Les Nants": {
+   "he": "לה נאן",
+   "station": [
+    "stationHood",
+    "#1f4a3c"
+   ]
+  },
+  "Mont Joux": {
+   "he": "מון ז'ו",
+   "station": [
+    "stationHood",
+    "#1f4a3c"
+   ]
+  },
+  "Croix": {
+   "he": "קרואה",
+   "station": [
+    "stationHood",
+    "#1f4a3c"
+   ]
+  },
+  "Chattrix": {
+   "he": "שאטרי",
+   "station": [
+    "stationHood",
+    "#2e3238"
+   ]
+  },
+  "Bûche Croisée": {
+   "he": "בוש קרואזה",
+   "station": [
+    "stationHood",
+    "#2e3238"
+   ]
+  },
+  "Olympique": {
+   "he": "אולימפיק",
+   "station": [
+    "stationHood",
+    "#4b4f4c"
+   ]
+  },
+  "TSD6 du Christomet": {
+   "he": "כריסטומה",
+   "station": [
+    "stationHood",
+    "#4a443e"
+   ]
+  },
+  "Alpette": {
+   "he": "אלפט",
+   "station": [
+    "stationHood",
+    "#f0f1f0"
+   ]
+  },
+  "Petite Fontaine": {
+   "he": "פטיט פונטן",
+   "station": [
+    "stationHood",
+    "#f0f1f0"
+   ]
+  },
+  "Idéal": {
+   "he": "אידאל",
+   "station": [
+    "stationHood",
+    "#f0f1f0"
+   ]
+  },
+  "Col du Joly": {
+   "he": "קול דו ז'ולי",
+   "station": [
+    "stationHood",
+    "#f0f1f0"
+   ]
+  },
+  "TSD6 de Pertuis": {
+   "he": "פרטואי",
+   "station": [
+    "stationHood",
+    "#2e2f33"
+   ]
+  },
+  "TSF4 de la Tête du Torraz": {
+   "he": "טט דו טורא",
+   "station": [
+    "stationHood",
+    "#1f4a3c"
+   ]
+  },
+  "Radaz": {
+   "he": "ראדא",
+   "seats": 6
+  },
+  "TSF4 des Prés": {
+   "he": "לה פרה",
+   "seats": 4
+  },
+  "Nant Rouge": {
+   "he": "נאן רוז'"
+  },
+  "Tierces": {
+   "he": "טיירס"
+  },
+  "Mont Joly": {
+   "he": "מון ז'ולי"
+  },
+  "TSF4 de Jouty": {
+   "he": "ז'וטי"
+  },
+  "Mont Joux III": {
+   "he": "מון ז'ו 3"
+  },
+  "Côte 2000": {
+   "he": "קוט 2000"
+  },
+  "Jardin": {
+   "he": "ז'ארדן"
+  },
+  "Grands Champs": {
+   "he": "גראן שאן"
+  },
+  "Chef-Lieu": {
+   "he": "שף-לייה"
+  },
+  "TSF4 de la Ravine": {
+   "he": "ראבין"
+  },
+  "TSF4 de la Grande Rare": {
+   "he": "גראנד ראר"
+  },
+  "Aiguille Croche": {
+   "he": "אגוי קרוש"
+  },
+  "Jonction": {
+   "he": "ז'ונקסיון"
+  },
+  "Petit Rochebrune": {
+   "he": "פטי רושברון"
+  },
+  "Pierre Plate": {
+   "he": "פייר פלאט"
+  },
+  "Lanchettes": {
+   "he": "לאנשט"
+  },
+  "Roselette": {
+   "he": "רוזלט"
+  },
+  "Grevettaz": {
+   "he": "גרווטה"
+  },
+  "Véleray": {
+   "he": "ולרה"
+  },
+  "Monument": {
+   "he": "מונומאן"
+  },
+  "Choton": {
+   "he": "שוטון"
+  },
+  "Étudiants": {
+   "he": "אטודיאן"
+  },
+  "Grand Vorasset": {
+   "he": "גראן ווראסה"
+  },
+  "Petit Vorasset": {
+   "he": "פטי ווראסה"
+  },
+  "Freddy": {
+   "he": "פרדי"
+  },
+  "Communailles": {
+   "he": "קומונאיי"
+  },
+  "Herney 1": {
+   "he": "ארנה 1"
+  },
+  "Herney 2": {
+   "he": "ארנה 2"
+  },
+  "Frébouge": {
+   "he": "פרבוז'"
+  },
+  "Darbelin": {
+   "he": "דארבלן"
+  },
+  "TKD1 du Torraz": {
+   "he": "טורא"
+  },
+  "TKE1 du Bonjournal": {
+   "he": "בונז'ורנל"
+  },
+  "Rochefort": {
+   "he": "רושפור"
+  },
+  "Plaine Joux": {
+   "he": "פלן ז'ו",
+   "state": "removed"
+  },
+  "TKE1 du Covagnet": {
+   "he": "קובאנייה",
+   "state": "closed"
+  }
+ },
+ "walls": [
+  "#efe9dc",
+  "#e6d6b8",
+  "#dcbf8e",
+  "#5c3f2c",
+  "#7a5639",
+  "#a8774a",
+  "#9b9485"
+ ],
+ "roofs": [
+  "#7f93a3",
+  "#4a4f55",
+  "#a39c90",
+  "#b4bac0",
+  "#6b4a3c",
+  "#a4553f"
+ ],
+ "palettes": [
+  {
+   "name": "Megève",
+   "lat": 45.8568,
+   "lon": 6.618,
+   "km": 0.35,
+   "walls": [
+    "#efe3c6",
+    "#e3c08c",
+    "#d9cfba",
+    "#c4a183",
+    "#d6c8b0",
+    "#8a6040",
+    "#f1f0ea"
+   ],
+   "roofs": [
+    "#4a4f55",
+    "#5a6068",
+    "#8a4a30",
+    "#7f93a3"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Mont d'Arbois",
+   "lat": 45.853,
+   "lon": 6.638,
+   "km": 0.9,
+   "walls": [
+    "#8a5a38",
+    "#7d5638",
+    "#5f4230",
+    "#b98a5a",
+    "#9b9485"
+   ],
+   "roofs": [
+    "#b9b4ab",
+    "#a39b8d",
+    "#7f93a3"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Saint-Gervais",
+   "lat": 45.8925,
+   "lon": 6.7118,
+   "km": 0.4,
+   "walls": [
+    "#f2ead6",
+    "#efe9dc",
+    "#e6d6b8",
+    "#dcbf8e",
+    "#d8cfb8"
+   ],
+   "roofs": [
+    "#5d6468",
+    "#4a4f55",
+    "#6b4a3c"
+   ],
+   "style": "render",
+   "flat": false
+  },
+  {
+   "name": "Le Fayet",
+   "lat": 45.906,
+   "lon": 6.703,
+   "km": 0.35,
+   "walls": [
+    "#efe9dc",
+    "#e6d6b8",
+    "#dcbf8e",
+    "#d8cfb8"
+   ],
+   "roofs": [
+    "#4a4f55",
+    "#6b4a3c",
+    "#4a3a30"
+   ],
+   "style": "render",
+   "flat": false
+  },
+  {
+   "name": "Les Contamines",
+   "lat": 45.8215,
+   "lon": 6.7275,
+   "km": 0.7,
+   "walls": [
+    "#f0e6cc",
+    "#efe9dc",
+    "#7a5639",
+    "#5c3f2c",
+    "#a8774a"
+   ],
+   "roofs": [
+    "#3b3e42",
+    "#7f93a3",
+    "#b4bac0"
+   ],
+   "style": "balcony",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "La Folie Douce",
+   "he": "לה פולי דוס",
+   "kind": "food",
+   "lat": 45.84692,
+   "lon": 6.67632
+  },
+  {
+   "name": "Église Saint-Jean-Baptiste",
+   "he": "כנסיית סן ז'אן בטיסט",
+   "kind": "landmark",
+   "lat": 45.8565,
+   "lon": 6.61836
+  },
+  {
+   "name": "Le Calvaire",
+   "he": "קפלות הקלוואר",
+   "kind": "landmark",
+   "lat": 45.85602,
+   "lon": 6.62646
+  },
+  {
+   "name": "Altiport de Megève",
+   "he": "אלטיפורט מז'ב",
+   "kind": "landmark",
+   "lat": 45.82253,
+   "lon": 6.64977
+  },
+  {
+   "name": "Le Palais",
+   "he": "לה פאלה – קרח ובריכות",
+   "kind": "landmark",
+   "lat": 45.8605,
+   "lon": 6.6179
+  },
+  {
+   "name": "Patinoire de Megève",
+   "he": "משטח ההחלקה על הקרח",
+   "kind": "landmark",
+   "lat": 45.858,
+   "lon": 6.62
+  },
+  {
+   "name": "Four Seasons Megève",
+   "he": "פור סיזונס מז'ב",
+   "kind": "landmark",
+   "lat": 45.84736,
+   "lon": 6.64254
+  },
+  {
+   "name": "Les Fermes de Marie",
+   "he": "לה פרם דה מארי",
+   "kind": "landmark",
+   "lat": 45.85578,
+   "lon": 6.61087
+  },
+  {
+   "name": "Flocons de Sel",
+   "he": "פלוקון דה סל",
+   "kind": "food",
+   "lat": 45.83024,
+   "lon": 6.59687
+  },
+  {
+   "name": "L'Alpette",
+   "he": "ל'אלפט",
+   "kind": "food",
+   "lat": 45.82375,
+   "lon": 6.61702
+  },
+  {
+   "name": "Idéal 1850",
+   "he": "אידאל 1850",
+   "kind": "food",
+   "lat": 45.85645,
+   "lon": 6.66275
+  },
+  {
+   "name": "Chez la Tante",
+   "he": "שה לה טאנט",
+   "kind": "food",
+   "lat": 45.85235,
+   "lon": 6.67423
+  },
+  {
+   "name": "La Petite Fontaine",
+   "he": "לה פטיט פונטן",
+   "kind": "food",
+   "lat": 45.8329,
+   "lon": 6.6343
+  },
+  {
+   "name": "Super Megève",
+   "he": "סופר מז'ב",
+   "kind": "food",
+   "lat": 45.8334,
+   "lon": 6.6131
+  },
+  {
+   "name": "Auberge de Bonjournal",
+   "he": "אוברז' דה בונז'ורנל",
+   "kind": "food",
+   "lat": 45.86263,
+   "lon": 6.56002
+  },
+  {
+   "name": "Lac de Javen",
+   "he": "אגם ז'אבן",
+   "kind": "landmark",
+   "lat": 45.83207,
+   "lon": 6.63759
+  },
+  {
+   "name": "Luge 4 Saisons",
+   "he": "רכבת מזחלות",
+   "kind": "landmark",
+   "lat": 45.865,
+   "lon": 6.6181
+  },
+  {
+   "name": "Le Bettex",
+   "he": "לה בטקס",
+   "kind": "village",
+   "lat": 45.87424,
+   "lon": 6.68817
+  },
+  {
+   "name": "Thermes de Saint-Gervais",
+   "he": "מרחצאות סן ז'רווה",
+   "kind": "landmark",
+   "lat": 45.89656,
+   "lon": 6.70608
+  },
+  {
+   "name": "Pont du Diable",
+   "he": "גשר השטן",
+   "kind": "landmark",
+   "lat": 45.88893,
+   "lon": 6.71229
+  },
+  {
+   "name": "Tramway du Mont-Blanc",
+   "he": "טראם המון בלאן",
+   "kind": "landmark",
+   "lat": 45.90622,
+   "lon": 6.70205
+  },
+  {
+   "name": "Saint-Nicolas-de-Véroce",
+   "he": "סן ניקולא דה וורוס",
+   "kind": "village",
+   "lat": 45.85487,
+   "lon": 6.72302
+  },
+  {
+   "name": "Notre-Dame de la Gorge",
+   "he": "נוטרדאם דה לה גורז'",
+   "kind": "landmark",
+   "lat": 45.79208,
+   "lon": 6.71515
+  },
+  {
+   "name": "L'Étape",
+   "he": "ל'אטאפ",
+   "kind": "landmark",
+   "lat": 45.8028,
+   "lon": 6.7134
+  },
+  {
+   "name": "Chalet du Joly",
+   "he": "שאלה דו ז'ולי",
+   "kind": "food",
+   "lat": 45.78997,
+   "lon": 6.66931
+  },
+  {
+   "name": "Mont Joly",
+   "he": "מון ז'ולי 2525",
+   "kind": "peak",
+   "lat": 45.82596,
+   "lon": 6.69287
+  },
+  {
+   "name": "Aiguille Croche",
+   "he": "אגוי קרוש 2487",
+   "kind": "peak",
+   "lat": 45.80054,
+   "lon": 6.65921
+  },
+  {
+   "name": "Mont Joux",
+   "he": "מון ז'ו 1958",
+   "kind": "peak",
+   "lat": 45.84665,
+   "lon": 6.67625
+  },
+  {
+   "name": "Rochebrune",
+   "he": "רושברון 1753",
+   "kind": "peak",
+   "lat": 45.83315,
+   "lon": 6.6127
+  },
+  {
+   "name": "Plan d'eau biotope de Combloux",
+   "he": "אגם הרחצה של קומבלו",
+   "kind": "landmark",
+   "lat": 45.8977,
+   "lon": 6.6452
+  }
+ ],
+ "he": {
+  "Combloux": "קומבלו",
+  "Demi-Quartier": "דמי-קרטייה",
+  "Flumet": "פלומה",
+  "Hauteluce": "אוטלוס",
+  "La Giettaz": "לה ז'ייטה",
+  "Les Contamines-Montjoie": "לה קונטמין-מונז'ואה",
+  "Megève": "מז'ב",
+  "Praz-sur-Arly": "פרא-סור-ארלי",
+  "Saint-Gervais-les-Bains": "סן ז'רווה-לה-בן",
+  "Sallanches": "סאלאנש",
+  "Cordon": "קורדון"
+ },
+ "crowds": [
+  {
+   "lat": 45.84666,
+   "lon": 6.67625,
+   "heading": 95,
+   "w": 0.012,
+   "d": 0.011,
+   "n": 70,
+   "party": true
+  }
+ ]
+}

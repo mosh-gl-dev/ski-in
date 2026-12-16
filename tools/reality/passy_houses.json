@@ -1,0 +1,41 @@
+{
+ "_about": "Facades seen on photos; url of each in data-sources/research/fr/out/passy.json",
+ "houses": [
+  {
+   "name": "Plaine-Joux hut by the car park",
+   "lat": 45.94988,
+   "lon": 6.73976,
+   "floors": 1,
+   "wall": "#6b4630",
+   "roof": "gable",
+   "roofc": "#a89078",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Plaine-Joux main building",
+   "lat": 45.95055,
+   "lon": 6.73977,
+   "floors": 2,
+   "wall": "#5a3b2a",
+   "roof": "gable",
+   "roofc": "#5b5e62",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Plaine-Joux red-roofed chalet",
+   "lat": 45.9508,
+   "lon": 6.74038,
+   "floors": 2,
+   "wall": "#6b4630",
+   "roof": "gable",
+   "roofc": "#8f3d38",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  }
+ ]
+}

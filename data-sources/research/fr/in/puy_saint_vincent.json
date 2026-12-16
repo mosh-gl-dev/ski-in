@@ -1,0 +1,464 @@
+{
+ "key": "puy_saint_vincent",
+ "id": "2fecd80515a2",
+ "title": "Puy-Saint-Vincent – Vallouise",
+ "he": "פואי סן ונסן – ואלואיז",
+ "km": 56.5,
+ "also": [
+  "Puy-Saint-Vincent",
+  "Pelvoux-Vallouise",
+  "פואי סן ונסן",
+  "Puy Saint Vincent",
+  "PSV",
+  "Vallouise",
+  "Pays des Écrins"
+ ],
+ "villages": [
+  "Puy-Saint-Vincent",
+  "Vallouise"
+ ],
+ "web": "https://www.puysaintvincent.com/",
+ "middle": [
+  44.83469,
+  6.47692
+ ],
+ "heights_m": [
+  1150,
+  2665.6
+ ],
+ "box": {
+  "south": 44.8021,
+  "north": 44.8673,
+  "west": 6.4556,
+  "east": 6.4982
+ },
+ "lifts": [
+  {
+   "name": "Crête des Bans",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 2156,
+   "from_m": 1597,
+   "to_m": 2270,
+   "a": [
+    44.82011,
+    6.49102
+   ],
+   "b": [
+    44.80356,
+    6.47684
+   ]
+  },
+  {
+   "name": "Les Prés",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1863,
+   "from_m": 1413,
+   "to_m": 1843,
+   "a": [
+    44.82657,
+    6.49757
+   ],
+   "b": [
+    44.811,
+    6.48891
+   ]
+  },
+  {
+   "name": "Bergerie",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1442,
+   "from_m": 1685,
+   "to_m": 2097,
+   "a": [
+    44.8181,
+    6.48615
+   ],
+   "b": [
+    44.80878,
+    6.47347
+   ]
+  },
+  {
+   "name": "Préron",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1325,
+   "from_m": 1232,
+   "to_m": 1809,
+   "a": [
+    44.86495,
+    6.48594
+   ],
+   "b": [
+    44.86202,
+    6.46966
+   ]
+  },
+  {
+   "name": "Pendine",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1195,
+   "from_m": 2179,
+   "to_m": 2664,
+   "a": [
+    44.80746,
+    6.46948
+   ],
+   "b": [
+    44.80288,
+    6.4558
+   ]
+  },
+  {
+   "name": "TSF Lauzes",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1027,
+   "from_m": 2074,
+   "to_m": 2388,
+   "a": [
+    44.81004,
+    6.47318
+   ],
+   "b": [
+    44.8092,
+    6.46023
+   ]
+  },
+  {
+   "name": "Crête",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 919,
+   "from_m": 1814,
+   "to_m": 2218,
+   "a": [
+    44.86221,
+    6.46904
+   ],
+   "b": [
+    44.85765,
+    6.45933
+   ]
+  },
+  {
+   "name": "Rocher Noir",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 794,
+   "from_m": 2074,
+   "to_m": 2391,
+   "a": [
+    44.809,
+    6.47529
+   ],
+   "b": [
+    44.80287,
+    6.47017
+   ]
+  },
+  {
+   "name": "Escapade",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 776,
+   "from_m": 1608,
+   "to_m": 1806,
+   "a": [
+    44.8193,
+    6.49059
+   ],
+   "b": [
+    44.81333,
+    6.48551
+   ]
+  },
+  {
+   "name": "TSF Bruyères",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 690,
+   "from_m": 2063,
+   "to_m": 2250,
+   "a": [
+    44.80982,
+    6.47419
+   ],
+   "b": [
+    44.80581,
+    6.46754
+   ]
+  },
+  {
+   "name": "Ajourdines",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 647,
+   "from_m": 1604,
+   "to_m": 1759,
+   "a": [
+    44.85671,
+    6.48017
+   ],
+   "b": [
+    44.85556,
+    6.47234
+   ]
+  },
+  {
+   "name": "Puy",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 542,
+   "from_m": 2168,
+   "to_m": 2318,
+   "a": [
+    44.8087,
+    6.469
+   ],
+   "b": [
+    44.8073,
+    6.46251
+   ]
+  },
+  {
+   "name": "Château d'Eau",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 444,
+   "from_m": 1236,
+   "to_m": 1310,
+   "a": [
+    44.86308,
+    6.48741
+   ],
+   "b": [
+    44.86036,
+    6.48422
+   ]
+  },
+  {
+   "name": "Exercice 1400",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 297,
+   "from_m": 1411,
+   "to_m": 1452,
+   "a": [
+    44.82656,
+    6.49786
+   ],
+   "b": [
+    44.82414,
+    6.49628
+   ]
+  },
+  {
+   "name": "Freyssinnet",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 188,
+   "from_m": 1233,
+   "to_m": 1252,
+   "a": [
+    44.86551,
+    6.48584
+   ],
+   "b": [
+    44.86615,
+    6.48363
+   ]
+  },
+  {
+   "name": "Alp",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 186,
+   "from_m": 1813,
+   "to_m": 1872,
+   "a": [
+    44.86211,
+    6.4692
+   ],
+   "b": [
+    44.86081,
+    6.46771
+   ]
+  },
+  {
+   "name": "Palatin",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 104,
+   "from_m": 1230,
+   "to_m": 1234,
+   "a": [
+    44.86396,
+    6.48667
+   ],
+   "b": [
+    44.86321,
+    6.48746
+   ]
+  },
+  {
+   "name": "Crapahute",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 54,
+   "from_m": 1666,
+   "to_m": 1674,
+   "a": [
+    44.81822,
+    6.48789
+   ],
+   "b": [
+    44.81783,
+    6.48749
+   ]
+  },
+  {
+   "name": "Jardin 1600",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 13,
+   "from_m": 1684,
+   "to_m": 1683,
+   "a": [
+    44.81813,
+    6.48543
+   ],
+   "b": [
+    44.81816,
+    6.48559
+   ]
+  }
+ ],
+ "runs": [
+  "4 Fontaines (easy)",
+  "Bartavelles (intermediate)",
+  "Belettes (novice)",
+  "Bergerie (intermediate)",
+  "Boardercross (None)",
+  "Bois des Coqs (intermediate)",
+  "Burle (easy)",
+  "Carmen (advanced)",
+  "Champira (intermediate)",
+  "Chemin de L'Alp (easy)",
+  "Clôt d'Aval (intermediate)",
+  "Combe du Loup (advanced)",
+  "Combes (easy)",
+  "Coqs (intermediate)",
+  "Crête (intermediate)",
+  "Crête, Les Mélèzes (easy)",
+  "Crêtes (easy)",
+  "Crêtes du Rocher Noir (easy)",
+  "Dahu (easy)",
+  "Dahu, Mésanges (easy)",
+  "Draille (intermediate)",
+  "Essart (easy)",
+  "Freyssinnet (novice)",
+  "Grand Combe (intermediate)",
+  "Granges (easy)",
+  "JARDIN DES NEIGE ESI (None)",
+  "La Balme (easy)",
+  "La Balme (intermediate)",
+  "La Crête direct (intermediate)",
+  "Landes (novice)",
+  "Le Bouisset (advanced)",
+  "Le Bouisset, Le Trappeur (novice)",
+  "Le Bouisset, Mur du Château d'eau, Le Trappeur (novice)",
+  "Le Château d'eau (novice)",
+  "Le Château d'eau, Mur du Château d'eau (novice)",
+  "Le Goîtreux (easy)",
+  "Le Trappeur (novice)",
+  "Le chemin (novice)",
+  "Le chemin, Chemin des Bartavelles (novice)",
+  "Les Ajourdines (intermediate)",
+  "Les Anémones (easy)",
+  "Les Anémones, Les Gentianes (easy)",
+  "Les Anémones, Les Gentianes, Stade (easy)",
+  "Les Clots (easy)",
+  "Les Gentianes (easy)",
+  "Les Mélèzes (easy)",
+  "Marmottes (intermediate)",
+  "Mur de la Ruine (easy)",
+  "Mur du Château d'eau (easy)",
+  "Mésanges (easy)",
+  "Ourson (novice)",
+  "Pendine (advanced)",
+  "Prey Sabeyran (intermediate)",
+  "Rocher Noir (advanced)",
+  "Sitelles (easy)",
+  "Sorbiers (easy)",
+  "Stade (intermediate)",
+  "Traversée (easy)",
+  "Traversée des Écoles (novice)",
+  "Traversée des Écoles, Chemin des Bartavelles (novice)",
+  "Vallon des Auffes (intermediate)",
+  "Vallouise (easy)",
+  "Vergnes (intermediate)",
+  "Écureuils (easy)"
+ ]
+}

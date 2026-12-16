@@ -1,0 +1,681 @@
+{
+ "_about": "What was found by hand about Ischgl / Samnaun. Sources: docs/SOURCES.md and data-sources/research/ischgl/.",
+ "lifts": {
+  "a1": {
+   "he": "סילברטה-באן",
+   "name": "Silvrettabahn",
+   "kind": "big",
+   "seats": 24,
+   "colour": "#17181b"
+  },
+  "a2": {
+   "he": "פרדאטשגראט-באן",
+   "kind": "big",
+   "seats": 28,
+   "colour": "#3b3f45"
+  },
+  "a3": {
+   "he": "פימבה-באן",
+   "name": "Fimbabahn",
+   "kind": "gondola",
+   "seats": 8,
+   "colour": "#101113"
+  },
+  "f2": {
+   "he": "פרדורמה-באן",
+   "kind": "gondola",
+   "seats": 4,
+   "colour": "#c9ced4"
+  },
+  "e5": {
+   "he": "פיץ ואל גרונדה",
+   "kind": "tram",
+   "seats": 150,
+   "colour": "#d6dbe0"
+  },
+  "l1": {
+   "he": "טווינליינר",
+   "kind": "double",
+   "seats": 180,
+   "colour": "#24262b"
+  },
+  "l2": {
+   "he": "רכבל סמנאון",
+   "kind": "tram",
+   "seats": 80,
+   "colour": "#f4f6f8"
+  },
+  "b1": {
+   "he": "וליל",
+   "bubble": true,
+   "colour": "#69727b",
+   "station": [
+    "stationHood",
+    "#f2f2f0"
+   ]
+  },
+  "b2": {
+   "he": "פלימיוך",
+   "bubble": true,
+   "colour": "#69727b",
+   "station": [
+    "stationHood",
+    "#1c1e22"
+   ]
+  },
+  "b3": {
+   "he": "אידיוך",
+   "bubble": true,
+   "colour": "#69727b",
+   "station": [
+    "stationHood",
+    "#f2f2f0"
+   ]
+  },
+  "b5": {
+   "he": "זונן-באן",
+   "bubble": true,
+   "colour": "#69727b",
+   "station": [
+    "stationHood",
+    "#1c1e22"
+   ]
+  },
+  "b8": {
+   "he": "גראט-באן",
+   "bubble": true,
+   "colour": "#69727b",
+   "station": [
+    "stationHood",
+    "#f2f2f0"
+   ]
+  },
+  "c1": {
+   "he": "הלבודן",
+   "bubble": true,
+   "colour": "#69727b",
+   "station": [
+    "stationBox",
+    null
+   ]
+  },
+  "c3": {
+   "he": "זסגלון",
+   "bubble": true,
+   "colour": "#69727b",
+   "station": [
+    "stationBox",
+    null
+   ]
+  },
+  "c4": {
+   "he": "נאכטוויידה",
+   "bubble": true,
+   "colour": "#69727b",
+   "station": [
+    "stationHood",
+    "#f2f2f0"
+   ]
+  },
+  "c5": {
+   "he": "לנגה ואנד",
+   "bubble": true,
+   "colour": "#69727b",
+   "station": [
+    "stationHood",
+    "#1c1e22"
+   ]
+  },
+  "d1": {
+   "he": "פלינקופף",
+   "bubble": true,
+   "colour": "#69727b",
+   "station": [
+    "stationBox",
+    null
+   ]
+  },
+  "d2": {
+   "he": "צבלאס",
+   "bubble": true,
+   "colour": "#69727b",
+   "station": [
+    "stationHood",
+    "#f2f2f0"
+   ]
+  },
+  "e1": {
+   "he": "פצנאונר תאיה",
+   "bubble": true,
+   "colour": "#69727b",
+   "station": [
+    "stationHood",
+    "#f2f2f0"
+   ]
+  },
+  "e2": {
+   "he": "הלשפיץ",
+   "bubble": true,
+   "colour": "#69727b",
+   "station": [
+    "stationHood",
+    "#f2f2f0"
+   ]
+  },
+  "e4": {
+   "he": "גמפן-באן",
+   "bubble": true,
+   "colour": "#69727b",
+   "station": [
+    "stationBox",
+    null
+   ]
+  },
+  "f1": {
+   "he": "וילילק",
+   "bubble": true,
+   "colour": "#69727b",
+   "station": [
+    "stationBox",
+    null
+   ]
+  },
+  "n2": {
+   "he": "ויזניץ",
+   "bubble": true,
+   "colour": "#69727b",
+   "station": [
+    "stationBox",
+    null
+   ]
+  },
+  "n4": {
+   "he": "וידריוך 1",
+   "bubble": true,
+   "colour": "#69727b",
+   "station": [
+    "stationShell",
+    "#b4b8bb"
+   ]
+  },
+  "n6": {
+   "he": "אלפ טרידה זאטל",
+   "bubble": true,
+   "colour": "#69727b",
+   "station": [
+    "stationHood",
+    "#d9dcde"
+   ]
+  },
+  "o1": {
+   "he": "גרייטשפיץ",
+   "bubble": true,
+   "colour": "#69727b",
+   "station": [
+    "stationShell",
+    "#b4b8bb"
+   ]
+  },
+  "o4": {
+   "he": "וידריוך 2",
+   "bubble": true,
+   "colour": "#69727b",
+   "station": [
+    "stationShell",
+    "#b4b8bb"
+   ]
+  },
+  "m2": {
+   "he": "מולר-באן",
+   "bubble": true,
+   "colour": "#f08a1c",
+   "station": [
+    "stationHood",
+    "#c2c6c9"
+   ]
+  },
+  "n1": {
+   "he": "פלימזאטל",
+   "bubble": true,
+   "colour": "#f08a1c",
+   "station": [
+    "stationShell",
+    "#8f8a8c"
+   ]
+  },
+  "c2": {
+   "he": "הלקאר",
+   "bubble": false,
+   "seats": 8,
+   "station": [
+    "stationBox",
+    null
+   ]
+  },
+  "e3": {
+   "he": "בודנאלפ",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#f2f2f0"
+   ]
+  },
+  "m1": {
+   "he": "גריוואלאה",
+   "bubble": false,
+   "station": [
+    "stationShell",
+    "#b4b8bb"
+   ]
+  }
+ },
+ "snow_all": true,
+ "streets": [
+  "Dorfstraße",
+  "Bergbahnstrasse",
+  "Silvrettaplatz",
+  "Musellastrasse",
+  "Ravaisch Strasse",
+  "Laret Strasse"
+ ],
+ "streams": [
+  "Fimbabach",
+  "Fimbabach, Aua da Fenga",
+  "Idbach",
+  "Velillbach",
+  "Schalklbach, Schergenbach",
+  "Vesilbach"
+ ],
+ "tints": {
+  "churchSpire": "#f1e2a2"
+ },
+ "walls": [
+  "#f3ead6",
+  "#ffffff",
+  "#f6e3b4",
+  "#ead2c0",
+  "#fbf7ee",
+  "#dfe4e6",
+  "#b98a5e",
+  "#8a5a3a"
+ ],
+ "places": [
+  {
+   "name": "St. Nikolaus",
+   "he": "כנסיית ניקולאוס הקדוש",
+   "kind": "landmark",
+   "lat": 47.0115927,
+   "lon": 10.29133
+  },
+  {
+   "name": "Silvretta Therme",
+   "he": "מרחצאות סילברטה",
+   "kind": "landmark",
+   "lat": 47.0134517,
+   "lon": 10.2888479
+  },
+  {
+   "name": "Dorftunnel",
+   "he": "מנהרת הכפר",
+   "kind": "landmark",
+   "lat": 47.0115401,
+   "lon": 10.2920443
+  },
+  {
+   "name": "Kuhstall",
+   "he": "קושטאל · אפרה-סקי",
+   "kind": "food",
+   "lat": 47.0096317,
+   "lon": 10.2889748
+  },
+  {
+   "name": "Trofana Alm",
+   "he": "טרופנה אלם",
+   "kind": "food",
+   "lat": 47.0083042,
+   "lon": 10.2869298
+  },
+  {
+   "name": "Schatzi Bar",
+   "he": "שאצי בר",
+   "kind": "food",
+   "lat": 47.0130375,
+   "lon": 10.2936236
+  },
+  {
+   "name": "BP",
+   "he": "תחנת דלק",
+   "kind": "landmark",
+   "lat": 47.0157624,
+   "lon": 10.296936,
+   "model": "fuelStation",
+   "scale": 0.022,
+   "heading": 60
+  },
+  {
+   "name": "Skyfly",
+   "he": "סקייפליי · אומגה",
+   "kind": "landmark",
+   "lat": 46.996428,
+   "lon": 10.302342
+  },
+  {
+   "name": "Idalp",
+   "he": "אידאלפ",
+   "kind": "village",
+   "lat": 46.9826,
+   "lon": 10.3182
+  },
+  {
+   "name": "Pardorama",
+   "he": "פרדורמה",
+   "kind": "food",
+   "lat": 46.991207,
+   "lon": 10.323584
+  },
+  {
+   "name": "Salaas",
+   "he": "סלאס",
+   "kind": "food",
+   "lat": 46.970062,
+   "lon": 10.352941
+  },
+  {
+   "name": "Sattel Panorama",
+   "he": "פנורמה זאטל",
+   "kind": "food",
+   "lat": 46.96994,
+   "lon": 10.367088
+  },
+  {
+   "name": "Snowpark",
+   "he": "סנופארק",
+   "kind": "landmark",
+   "lat": 46.986931,
+   "lon": 10.332441
+  },
+  {
+   "name": "Greitspitze 2872",
+   "he": "גרייטשפיצה 2872",
+   "kind": "peak",
+   "lat": 46.970106,
+   "lon": 10.334006,
+   "model": "summitCross",
+   "scale": 0.014
+  },
+  {
+   "name": "Viderjoch · AT | CH",
+   "he": "וידריוך · גבול אוסטריה–שווייץ",
+   "kind": "landmark",
+   "lat": 46.980449,
+   "lon": 10.33944,
+   "model": "customsHut",
+   "scale": 0.014,
+   "heading": 90
+  },
+  {
+   "name": "Samnaun · Duty Free",
+   "he": "סמנאון · דיוטי פרי",
+   "kind": "village",
+   "lat": 46.9442417,
+   "lon": 10.3600844,
+   "far": true
+  },
+  {
+   "name": "Ravaisch",
+   "he": "רוואיש",
+   "kind": "village",
+   "lat": 46.9522143,
+   "lon": 10.3718255,
+   "far": true
+  },
+  {
+   "name": "Compatsch",
+   "he": "קומפאטש",
+   "kind": "village",
+   "lat": 46.9603339,
+   "lon": 10.4032934,
+   "far": true,
+   "colour": "#ffffff"
+  },
+  {
+   "name": "Paznauner Taja",
+   "he": "פצנאונר טאיה · מסיבה כל יום ב-15:00",
+   "kind": "food",
+   "lat": 46.97146,
+   "lon": 10.29267
+  },
+  {
+   "name": "Alpenhaus",
+   "he": "אלפנהאוס",
+   "kind": "food",
+   "lat": 46.9820703,
+   "lon": 10.3159857
+  },
+  {
+   "name": "Restaurant Idalp",
+   "he": "מסעדת אידאלפ",
+   "kind": "food",
+   "lat": 46.982385,
+   "lon": 10.317737
+  },
+  {
+   "name": "Trofana Royal",
+   "he": "מלון טרופנה רויאל",
+   "kind": "landmark",
+   "lat": 47.008567,
+   "lon": 10.286506
+  },
+  {
+   "name": "Hotel Silvretta",
+   "he": "מלון סילברטה",
+   "kind": "landmark",
+   "lat": 47.009652,
+   "lon": 10.289141
+  },
+  {
+   "name": "Silvrettabahn A1",
+   "he": "סילברטה-באן A1 · התחנה",
+   "kind": "landmark",
+   "lat": 47.010064,
+   "lon": 10.28802
+  },
+  {
+   "name": "Hotel Post",
+   "he": "מלון פוסט",
+   "kind": "landmark",
+   "lat": 47.010507,
+   "lon": 10.291035
+  },
+  {
+   "name": "Hotel Madlein",
+   "he": "מלון מדליין",
+   "kind": "landmark",
+   "lat": 47.013757,
+   "lon": 10.293264
+  },
+  {
+   "name": "Elizabeth Arthotel",
+   "he": "מלון אליזבת",
+   "kind": "landmark",
+   "lat": 47.0132,
+   "lon": 10.29376
+  },
+  {
+   "name": "Schlosshotel",
+   "he": "שלוסהוטל",
+   "kind": "landmark",
+   "lat": 47.00843,
+   "lon": 10.2878
+  },
+  {
+   "name": "Goldener Adler",
+   "he": "גולדנר אדלר",
+   "kind": "landmark",
+   "lat": 47.010931,
+   "lon": 10.291155
+  }
+ ],
+ "towns": [
+  {
+   "name": "Mathon",
+   "lat": 46.989,
+   "lon": 10.245,
+   "km": 0.5
+  },
+  {
+   "name": "Valzur",
+   "lat": 46.9854,
+   "lon": 10.2285,
+   "km": 0.3
+  },
+  {
+   "name": "Platt, Vergröß, Waldhof, Ebene",
+   "lat": 47.03,
+   "lon": 10.315,
+   "km": 0.8
+  },
+  {
+   "name": "Gande, Spissermühle",
+   "lat": 46.9609,
+   "lon": 10.4252,
+   "km": 0.3
+  }
+ ],
+ "he": {
+  "Mathon": "מאטון",
+  "Valzur": "ואלצור",
+  "Ebene": "אבנה",
+  "Versahl": "ורזאל",
+  "Brand": "ברנד",
+  "Paznaun": "פצנאון",
+  "Laret": "לארט",
+  "Plan": "פלאן",
+  "Alp Trida": "אלפ טרידה",
+  "Gande": "גנדה",
+  "Ischgl": "אישגל",
+  "Samnaun": "סמנאון",
+  "Waldhof": "ואלדהוף",
+  "Spissermühle": "שפיסרמילה"
+ },
+ "clear": [],
+ "stations": [
+  {
+   "lat": 46.982475,
+   "lon": 10.316947,
+   "model": null
+  },
+  {
+   "lat": 46.9826548,
+   "lon": 10.317105,
+   "model": null
+  }
+ ],
+ "props": [
+  {
+   "model": "djTower",
+   "lat": 46.9713341,
+   "lon": 10.2924989,
+   "scale": 0.011,
+   "heading": 28
+  },
+  {
+   "model": "barTables",
+   "lat": 46.9715499,
+   "lon": 10.2927095,
+   "scale": 0.011,
+   "heading": 20
+  },
+  {
+   "model": "barTables",
+   "lat": 46.9715319,
+   "lon": 10.2925515,
+   "scale": 0.011,
+   "heading": 200
+  },
+  {
+   "model": "skiRack",
+   "lat": 46.9716758,
+   "lon": 10.2928016,
+   "scale": 0.007,
+   "heading": 200
+  },
+  {
+   "model": "skiRack",
+   "lat": 46.9717028,
+   "lon": 10.29267,
+   "scale": 0.007,
+   "heading": 180
+  },
+  {
+   "model": "pisteBoard",
+   "lat": 46.9819894,
+   "lon": 10.317974,
+   "scale": 0.009,
+   "heading": 170
+  },
+  {
+   "model": "skiSchoolCroc",
+   "lat": 46.9826188,
+   "lon": 10.3186982,
+   "scale": 0.02,
+   "heading": 190
+  },
+  {
+   "model": "deckChairs",
+   "lat": 46.9818724,
+   "lon": 10.3155907,
+   "scale": 0.018,
+   "heading": 160
+  },
+  {
+   "model": "skiRack",
+   "lat": 46.9820883,
+   "lon": 10.3177897,
+   "scale": 0.007,
+   "heading": 170
+  },
+  {
+   "model": "skiRack",
+   "lat": 46.9820703,
+   "lon": 10.3179214,
+   "scale": 0.007,
+   "heading": 170
+  },
+  {
+   "model": "skiRack",
+   "lat": 46.9820523,
+   "lon": 10.318053,
+   "scale": 0.007,
+   "heading": 170
+  }
+ ],
+ "crowds": [
+  {
+   "lat": 46.971451,
+   "lon": 10.2926305,
+   "w": 0.013,
+   "d": 0.013,
+   "n": 130,
+   "heading": 207,
+   "party": true
+  },
+  {
+   "lat": 46.9819084,
+   "lon": 10.317895,
+   "w": 0.05,
+   "d": 0.016,
+   "n": 44,
+   "heading": 0
+  },
+  {
+   "lat": 46.9818904,
+   "lon": 10.3156171,
+   "w": 0.016,
+   "d": 0.012,
+   "n": 16,
+   "heading": 340
+  }
+ ],
+ "true_scale": true
+}

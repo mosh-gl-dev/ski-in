@@ -1,0 +1,366 @@
+{
+ "site": "ischgl",
+ "verified": "2026-12-15",
+ "method": "Each claim was checked against a source other than the one the researcher cited where one could be found (web search, official ischgl.com / tyrol.com listings, lift databases). Colour claims were re-read by the verifier from Wikimedia Commons photos; where possible a DIFFERENT photo than the researcher's was used ('independent photo'), otherwise the same photo was re-read ('same photo, second reading'). 'unverifiable' = no independent source found, not evidence that the claim is wrong.",
+ "checked": [
+  {
+   "claim": "Silvrettabahn cabins are dark grey/black with tinted glass (and a graphic logo)",
+   "item": "Silvrettabahn A1 cabins",
+   "verdict": "wrong",
+   "correct_value": "Only half right. Independent close-up photo: the cabin is TWO-TONE - glossy BLACK upper body and frames with smoke-tinted glass, and a WHITE lower skirt/floor band. The skirt carries a jagged zig-zag 'peaks' graphic in black with a RED block and thin YELLOW outline, plus a round black number badge with yellow digits (e.g. '61') and the small blue triangle logo. Hanger and the two-arm funitel grips are black/dark grey. Rounded barrel-shaped 24-person funitel cabin hanging from TWO parallel ropes.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Kabine_der_Silvrettabahn_Ischgl.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_-_Silvrettabahn_02.jpg",
+    "https://www.lift-world.info/en/lifts/21/datas.htm"
+   ]
+  },
+  {
+   "claim": "Silvrettabahn is the lift leaving from Silvrettaplatz (type implied: big gondola)",
+   "item": "Silvrettabahn A1",
+   "verdict": "confirmed",
+   "correct_value": "24-person FUNITEL (two parallel haul ropes), Doppelmayr 1998, cabins by Koeberl; 63-66 cabins depending on source; valley station 1,360 m, via a mid station (1,683 m) to Idalp 2,321 m; length 3,938 m.",
+   "sources": [
+    "https://www.lift-world.info/en/lifts/21/datas.htm",
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/facilities-at-a-glance/silvrettabahn",
+    "https://www.remontees-mecaniques.net/bdd/reportage-fun-d-silvrettabahn-doppelmayr-5628.html"
+   ]
+  },
+  {
+   "claim": "Silvrettabahn valley station: left block with light grey stone cladding below, white render above, tall blue-tinted glass curtain wall, mono-pitch roof with wide overhang, sign with blue triangle logo 'SILVRETTA SEILBAHN AG'; right: cable hall with low pyramid roof with skylights and dark glass walls",
+   "item": "Silvrettabahn A1 valley station building",
+   "verdict": "confirmed",
+   "correct_value": "Same photo, second reading: agrees. Details to add: the stone is a mid-grey rough ashlar on the lower 2-3 floors; the render is cream/off-white; the glass is strongly BLUE; an LED info screen hangs on the stone wall; the cabin leaves the hall towards the SOUTH (uphill, over the square and Dorfstrasse) through a grey steel gantry. No second independent photo of the building was obtained.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Ischgl_-_Silvrettabahn,_2023.jpg"
+   ]
+  },
+  {
+   "claim": "Fimbabahn cabins and hangers are black with the Ischgl logo",
+   "item": "Fimbabahn A3 cabins",
+   "verdict": "confirmed",
+   "correct_value": "Independent photo: black 8-seat cabins with dark tinted glass and black hangers; a WHITE vertical stripe/panel on the door side carrying the jagged logo and a 3-digit number in orange/red (e.g. 040, 091). Text sources: 8-person monocable gondola, Doppelmayr 2007, heated seats.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Fimba-_und_Silvrettabahn_Ischgl.jpg",
+    "https://www.lift-world.info/en/lifts/12123/datas.htm",
+    "https://service.ischgl.com/en/silvrettaseilbahnag/winter/facilities-at-a-glance/fimbabahn"
+   ]
+  },
+  {
+   "claim": "Fimbabahn valley station is in the east part of the centre at 1,371 m",
+   "item": "Fimbabahn A3 valley station",
+   "verdict": "confirmed",
+   "correct_value": "1,371 m per the operator page. Building look still not found (the yellow-and-glass building labelled 'FIMBA' on Commons is the MID station, not the valley station - do not copy it to the village).",
+   "sources": [
+    "https://service.ischgl.com/en/silvrettaseilbahnag/winter/facilities-at-a-glance/fimbabahn",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_-_Fimbabahn_-_Mittelstation_02.jpg"
+   ]
+  },
+  {
+   "claim": "3-S Pardatschgratbahn valley station at 1,365 m, at the foot of the Prennerhang; long curved glass-and-steel hall, white curved roof band, dark anthracite steel lattice screen over full-height glazing, pale concrete tower element with glass front, ground floor signed 'Hotel VIP-Depot'",
+   "item": "3-S Pardatschgratbahn A2 valley station",
+   "verdict": "confirmed",
+   "correct_value": "Same two photos, second reading: agrees. 1,365 m confirmed by lift-world; lift is a 3S (tricable) gondola, Doppelmayr 2014, CWA Taris cabins for 28 persons, 31 cabins. Note the ischgl.com Skyfly page gives 1,376 m for the station roof.",
+   "sources": [
+    "https://lift-world.info/en/lifts/17678/datas.htm",
+    "https://www.ischgl.com/en/more/cable-car-company/cable-cars/3-s-pardatschgrat-a2",
+    "https://commons.wikimedia.org/wiki/File:3-S_Pardatschgratbahn_-_Ischgl,_2023.jpg",
+    "https://commons.wikimedia.org/wiki/File:Talstation_Pardatschgratbahn_Ischgl.jpg"
+   ]
+  },
+  {
+   "claim": "A bright RED steel bridge with red railings crosses the Fimbabach in front of the 3-S station; stream bed walled with large grey boulders",
+   "item": "Red piste bridge at the Pardatschgratbahn",
+   "verdict": "confirmed",
+   "correct_value": "Confirmed in both photos (2014-ish and 2023): bright red truss railings; the deck is snow-covered in winter (it carries the piste). Red posts are also visible at the station forecourt in 2023.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Talstation_Pardatschgratbahn_Ischgl.jpg",
+    "https://commons.wikimedia.org/wiki/File:3-S_Pardatschgratbahn_-_Ischgl,_2023.jpg"
+   ]
+  },
+  {
+   "claim": "Dorftunnel west portal is marked by a curved YELLOW arc-shaped sign with BLUE letters 'DORFTUNNEL' and a blue circular pictogram",
+   "item": "Dorftunnel sign",
+   "verdict": "wrong",
+   "correct_value": "Yellow arc sign and blue round pictogram are right, but the letters 'DORFTUNNEL' are BLACK, not blue (same 2009 photo, second reading). A second yellow canopy sits over the entrance below it. Whether the sign still looks like this today is unverified (photo is from 2009).",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2009_town.jpg"
+   ]
+  },
+  {
+   "claim": "Dorftunnel: pedestrian tunnel with airport-style moving walkway from Dorfstrasse to the Fimbabahn, lift up to the church midway, built 1998, about 196 m long",
+   "item": "Dorftunnel",
+   "verdict": "confirmed",
+   "correct_value": "Existence, purpose (relieve the Silvrettabahn), mid-tunnel lift and the moving walkway are confirmed by independent guides. The YEAR 1998 and the LENGTH 196 m could not be confirmed independently (1998 is the year the operator rebuilt the Fimbabahn, which fits; the length is the researcher's own computation from OSM). Treat year/length as plausible, single-source.",
+   "sources": [
+    "https://ultimate-ski.com/?p=68984",
+    "https://service.ischgl.com/en/silvrettaseilbahnag/winter/facilities-at-a-glance/fimbabahn",
+    "https://www.komoot.com/highlight/3561137"
+   ]
+  },
+  {
+   "claim": "Prenner tunnel links the Parking Lounge / bus terminal with the Pardatschgratbahn, with escalators; ~130-150 m; opened winter 2015/16",
+   "item": "Prennerpassage / Tunnel Prenner",
+   "verdict": "confirmed",
+   "correct_value": "Confirmed: 150 m tunnel from the garage to the 3-S valley station, escalators at the cable-car end, built with the Parking Lounge in summer 2015. Extra fact: the operator's newsletter says a later fit-out of the tunnel with a conveyor belt (Foerderband) was being examined after the first season - whether built is unknown.",
+   "sources": [
+    "https://www.skiresort.info/ski-resort/ischglsamnaun-silvretta-arena/test-result/arrival-parking",
+    "https://tyrol.com/activities/attractions/all-attractions/parking-lounge",
+    "https://service.kappl.com/media/ischgl/ssag_bilder/seilbahnzeitungen-PDF/7.%20Ausgabe%20Tunnel%20Prenner.pdf"
+   ]
+  },
+  {
+   "claim": "Parish church St. Nikolaus: pale YELLOW walls with WHITE pilasters/surrounds, slender tower with clock, four small gables and a very tall needle spire in GREEN shingles with gilded ball and weathercock, NOT an onion dome; nave roof dark grey-green standing-seam metal; low white flat-roofed modern annex below the choir",
+   "item": "Pfarrkirche St. Nikolaus",
+   "verdict": "confirmed",
+   "correct_value": "Same photo, second reading: every colour agrees (warm pale yellow, white trim, mid-green spire with a diamond shingle pattern, dark green-grey metal roofs, white annex). tyrol.com independently says the spire 'rises prominently over the resort'. First mention of a St Nicholas chapel 1443 is confirmed by the parish page.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Kircheischgl1.jpg",
+    "https://www.tyrol.com/activities/attractions/all-attractions/parish-church-ischgl",
+    "https://www.ischgl.com/da/pfarrkirche-ischgl_infra_100002339"
+   ]
+  },
+  {
+   "claim": "Church was rebuilt 1755/57 and consecrated 1758; tower per chronicler 1459",
+   "item": "Pfarrkirche St. Nikolaus (dates)",
+   "verdict": "unverifiable",
+   "correct_value": null,
+   "sources": [
+    "https://www.ischgl.com/da/pfarrkirche-ischgl_infra_100002339"
+   ]
+  },
+  {
+   "claim": "Kapelle Maria Schnee: bright WHITE roughcast walls with painted grey corner quoins, steep roof of weathered grey-brown wooden shingles with reddish-brown barge boards, small ridge turret with green louvres and a copper-green onion + needle, wooden crucifix under a small canopy on the gable",
+   "item": "Kapelle Maria Schnee (Pasnatsch)",
+   "verdict": "confirmed",
+   "correct_value": "Same photo, second reading: agrees. The turret body is reddish-brown wood with green louvre shutters on a shingled base; the onion is dark verdigris.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Kapellemariaschnee1.jpg",
+    "https://de.wikipedia.org/wiki/Ischgl"
+   ]
+  },
+  {
+   "claim": "Silvretta Therme facade: ~7,500 m2 of ultra-matt stainless steel in a CHAMPAGNE tone; 1,300 m2 ice rink looping around the building on the first floor; Krieger Architekten; opened December 2022",
+   "item": "Silvretta Therme",
+   "verdict": "confirmed",
+   "correct_value": "Champagne-coloured stainless steel (Roofinox 'DURA-matte Champagne'), ice rink 1,300 m2 around the building on the 1st floor, ARGE Krieger + Wimreiter: all confirmed by several sources. Opening: 8 December 2022 (alpen-guide); German Wikipedia says 'opened 2023', which is wrong or refers to the first full year. No photo was re-read by the verifier, colour is from text only.",
+   "sources": [
+    "https://www.alpen-guide.de/artikel/ischgl-silvretta-therme-eroeffnung",
+    "https://www.meinbezirk.at/landeck/c-lokales/spatenstich-fuer-neue-silvretta-therme-in-ischgl_a3608619",
+    "https://www.swietelsky.at/en/media/newsroom/opening-of-the-silvretta-therme-in-ischgl/",
+    "https://www.snowindustrynews.com/articles/new-ice-rink-opened-around-the-silvretta-therme-in-ischgl"
+   ]
+  },
+  {
+   "claim": "Opening Concert is held on the Silvretta car park opposite the Silvrettabahn (16,000 fans in 2026); no permanent stage; P1 = West, P2 = Ost",
+   "item": "Silvrettaparkplatz / Top of the Mountain Opening Concert",
+   "verdict": "confirmed",
+   "correct_value": "Confirmed: Westlife, 28 November 2026, about 16,000 visitors, on the Silvretta car park. More precise than the researcher: the official event page names the venue 'Silvrettaparkplatz OST' (the east lot). The P-numbers are inconsistent between official pages: tyrol.com calls the WEST lot P1 (as the researcher does), the ischgl.com event page writes 'Ost (P1)'. Use the names West/Ost, not the numbers; put the temporary stage on the EAST lot.",
+   "sources": [
+    "https://www.ischgl.com/en/events-experiences/topevents/westlife_event_42210307",
+    "https://www.leadersnet.at/news/106219,westlife-laeuteten-vor-16-000-fans-die-wintersaison-in-ischgl.html",
+    "https://tyrol.com/activities/attractions/all-attractions/silvretta-parking-lot-west"
+   ]
+  },
+  {
+   "claim": "Parking Lounge: long tall fair-faced light-grey CONCRETE garage along the B188 with projecting dark taupe/brown blocks carrying a zig-zag/meander relief; opposite, a low concrete bus-shelter gallery with slanted roof and an 'H' bay on the road; built summer 2015",
+   "item": "Parking Lounge + ski-bus terminal",
+   "verdict": "confirmed",
+   "correct_value": "Same photo, second reading: agrees (warm light-grey concrete panels, 4-5 projecting taupe relief blocks, small square windows in rows, sloped-roof concrete shelter on the other side of the road). Built summer 2015 with a new ski-bus terminal: confirmed. Capacity stays contradictory (600+ 'in the vicinity of the 3-S' vs ~150 day-guest spaces).",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Parkhaus_in_Ischgl.jpeg",
+    "https://www.skiresort.info/ski-resort/ischglsamnaun-silvretta-arena/test-result/arrival-parking",
+    "https://www.ischgl.com/en/More/Directions/Parking"
+   ]
+  },
+  {
+   "claim": "The hotel above the Kuhstall (Hotel Silvretta / 'Sporthotel', Dorfstrasse 74) is SALMON-PINK with a round corner tower, painted red/white stripe friezes, wrought-iron balconies and gold letters 'SPORTHOTEL'",
+   "item": "Hotel Silvretta ('Sporthotel') above the Kuhstall",
+   "verdict": "wrong",
+   "correct_value": "Outdated (2009). Independent 2023 photo: the hotel has been completely re-clad - warm reddish-brown reclaimed TIMBER boarding on all upper floors with dark metal balcony railings and timber gables, and the round corner tower is now faced in grey-beige NATURAL STONE with a dark glazed top storey and a star finial. No pink, no stripe friezes, no gold 'SPORTHOTEL' lettering. Current name: 'Sport- und Genusshotel Silvretta' (5*), operator Silvretta 1930 GmbH, address Dorfstrasse 74 confirmed.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Kuhstall_Apres-ski_bar,_2023.jpg",
+    "https://cms.ischgl.com/Ischgl.com/en/plan-your-trip/ischgl-a-z/kuhstall_infra_100004856",
+    "https://guide.michelin.com/en/hotels-stays/Ischgl-2/sport-und-genusshotel-silvretta-14184"
+   ]
+  },
+  {
+   "claim": "Kuhstall: dark-brown timber hut with ornately carved honey-coloured canopy; entrance gable with a BLACK board with RED letters 'APRES SKI ... KUHSTALL' and a cartoon cow in a red-check shirt holding a beer mug; big YELLOW parasols",
+   "item": "Kuhstall (apres-ski bar)",
+   "verdict": "wrong",
+   "correct_value": "Position (Dorfstrasse 74, at the Silvrettabahn) and the carved honey/red-brown timber pavilion with turned posts and cross braces are confirmed. But the 2023 look differs: big 3D RED letters 'APRES SKI' and 'KUHSTALL' stand directly on the entrance gable (no black board) either side of a black-and-white cartoon COW HEAD with horns and a red tongue (not a full cow with beer mug); the parasols are large DARK GREY/ANTHRACITE umbrellas printed with the cow logo, with turquoise LED strips on the ribs (not yellow); a small brown timber kiosk stands to the right; a barrel marked 'KUHSTALL' at the door.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Kuhstall_Apres-ski_bar,_2023.jpg",
+    "https://cms.ischgl.com/Ischgl.com/en/plan-your-trip/ischgl-a-z/kuhstall_infra_100004856"
+   ]
+  },
+  {
+   "claim": "Umbrella bars on Silvrettaplatz: blue parasols (2023)",
+   "item": "Silvrettaplatz parasols",
+   "verdict": "confirmed",
+   "correct_value": "Same 2023 photo, second reading: closed ROYAL-BLUE parasols at the bar on the station side (with a red/white zig-zag roof edge on the bar hut); dark grey/black parasols with pink/red logos on the Kuhstall/Hexenkueche side.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Ischgl_-_Silvrettabahn,_2023.jpg"
+   ]
+  },
+  {
+   "claim": "Nikos Hexenkueche at Hotel Ferienglueck, Silvrettaplatz 7, with a painted WITCH figure in a blue hat on the roof; yellow parasols",
+   "item": "Nikos Hexenkueche",
+   "verdict": "confirmed",
+   "correct_value": "Address confirmed by the official listing (Ferienglueck, Hotel Garni, Silvrettaplatz 7). Witch figure on the roof still there in 2023: green dress, dark pointed hat with a light band (the hat reads dark/black rather than blue in 2023). Parasols there in 2023 are dark grey/black, not yellow (yellow is the 2009 state).",
+   "sources": [
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/hexenk-che_infra_100001874",
+    "https://www.tyrol.com/activities/food/restaurants/hexenkueche",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_-_Silvrettabahn,_2023.jpg"
+   ]
+  },
+  {
+   "claim": "sport + mode Zangerl: modern all-BLACK shopfront with white lettering, under the Garni Gletscherblick (green shingle band + brown wood); Garni Angelika cream-yellow with white balconies",
+   "item": "sport + mode Zangerl / Garni Gletscherblick / Garni Angelika",
+   "verdict": "confirmed",
+   "correct_value": "Same 2009 photo, second reading: agrees - glossy black shopfront with white letters, dark-GREEN scalloped shingle band above the first floor, brown timber cladding, white upper wall with 'GARNI Gletscherblick' and a blue peak logo; Angelika pale cream-yellow with white balcony bands. Street surface: grey-brown concrete block paving. State as of 2009 only.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2009_town.jpg"
+   ]
+  },
+  {
+   "claim": "Schatzi Bar is at the foot of the Prennerhang beside / in the Hotel Elizabeth, opposite the Pardatschgratbahn",
+   "item": "Schatzi Bar",
+   "verdict": "confirmed",
+   "correct_value": "Confirmed by two guides: at the bottom of run 1a, in/next to Hotel Elizabeth (Elizabeth Arthotel). Exterior colours still not found.",
+   "sources": [
+    "https://wanderlog.com/place/details/6336779/schatzi-bar",
+    "https://www.tyrol.com/activities/food/restaurants/bar"
+   ]
+  },
+  {
+   "claim": "Niki's Stadl at Dorfstrasse 16 (Hotel Piz Buin); Kitzloch at Galfeisweg 3 by the Pardatschgratbahn",
+   "item": "Niki's Stadl / Kitzloch",
+   "verdict": "confirmed",
+   "correct_value": "Niki's Stadl: Piz Buin Ganahl GmbH, Dorfstrasse 16 (official listing), founded 1989 by Niki Ganahl. Kitzloch: bar & restaurant directly next to the Pardatschgratbahn, Galfeisweg 3.",
+   "sources": [
+    "https://www.tyrol.com/activities/food/restaurants/nikis-stadl",
+    "https://cms.ischgl.com/da/niki-s-stadl_infra_100005628",
+    "https://www.tyrol.com/activities/food/restaurants/kitzloch"
+   ]
+  },
+  {
+   "claim": "Pacha Ischgl nightclub is inside Hotel Madlein, Madleinweg",
+   "item": "Pacha Ischgl (Hotel Madlein)",
+   "verdict": "unverifiable",
+   "correct_value": "Address Madleinweg 2 confirmed. Older guides (undated) still list Pacha in the Madlein; the current official ischgl.com listing for the Madlein shows only the restaurant 'Mad Cuisine' and does not mention Pacha. Whether the Pacha brand still operates in 2026/27 could not be established - do not put a 'Pacha' sign on the model without a current source.",
+   "sources": [
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/madlein-ischgl_infra_100006248",
+    "https://www.sno.co.uk/ski-resort/ischgl/bars-ischgl-disco-club-casino/"
+   ]
+  },
+  {
+   "claim": "Burger King on Dorfstrasse in the centre",
+   "item": "Burger King",
+   "verdict": "confirmed",
+   "correct_value": "Dorfstrasse 62, 6561 Ischgl (tyrol.com listing) - fits the researcher's OSM position next to Bruendl (no. 64).",
+   "sources": [
+    "https://www.tyrol.com/activities/food/restaurants/burger-king"
+   ]
+  },
+  {
+   "claim": "Ischgl lies at 1,377 m; Fimbabahn / Silvrettabahn / Pardatschgratbahn are the three valley stations in the village",
+   "item": "Village altitude and the three valley lifts",
+   "verdict": "confirmed",
+   "correct_value": "1,377 m (Wikipedia). Station altitudes: Silvrettabahn 1,360 m, Pardatschgratbahn 1,365 m, Fimbabahn 1,371 m. Valley runs: 1a ('valley run Pardatschgrat') ends at the Pardatschgrat/Fimba stations, run 1 splits above the village and ends at the Silvrettabahn / west quarters.",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ischgl",
+    "https://www.skiresort.info/ski-resort/ischgl-samnaun-silvretta-arena/slope-offering/",
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/facilities-at-a-glance/silvrettabahn"
+   ]
+  },
+  {
+   "claim": "Samnaun: five villages (Compatsch 1,715, Laret 1,731, Plan 1,725, Ravaisch 1,799, Samnaun Dorf 1,846 m); duty-free since 1892; ~40 duty-free shops; cable cars leave from Ravaisch (double-decker Twinliner)",
+   "item": "Samnaun villages",
+   "verdict": "confirmed",
+   "correct_value": "Five Fraktionen, duty-free since 1892, about 40 shops, world's first double-deck cable car from Samnaun-Ravaisch to Alp Trider Sattel: all confirmed. The per-village altitudes are from OSM only; the municipality says the villages lie 'between 1,700 and 1,840 m' and 1,846 m is the official figure for the municipality seat - so they are consistent but not individually confirmed.",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Samnaun",
+    "https://www.samnaun.ch/en/duty-free-shopping/history-samnaun",
+    "https://hls-dhs-dss.ch/de/articles/001527/2012-06-20/",
+    "https://www.myswitzerland.com/en-in/destinations/samnaun/"
+   ]
+  },
+  {
+   "claim": "Kulturzentrum St. Nikolaus next to the church is buried in the slope with a green roof; Parc Architekten 2013; Bauherrenpreis 2014",
+   "item": "Kulturzentrum St. Nikolaus",
+   "verdict": "confirmed",
+   "correct_value": "Bauherrenpreis 2014 confirmed by Wikipedia; the look (green roof) was not re-checked on a photo - text only, from the architects' publication the researcher cited.",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ischgl"
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "what": "Ischgl SKYFLY zip-line - a rider hanging from a cable that crosses the village (the user's 'just a wire' ride)",
+   "details": "Not in the village file at all. Two parallel steel ropes, about 2 km long, from the MID STATION of the Silvrettabahn (1,683 m) down through the Kitzloch gorge and over the east end of the village to a landing platform ON THE ROOF of the 3-S Pardatschgratbahn valley station (1,376 m); drop 307 m, up to 85 km/h, about 50 m above ground, with intermediate stations/supports. Riders hang seated in a harness under a trolley. Runs winter and summer; official page says it is CLOSED in summer 2027 and 2028 (Silvrettabahn rebuilding). For the model: a thin double wire with small hanging figures gliding down to the station roof.",
+   "sources": [
+    "https://www.ischgl.com/en/aktivitaeten/ischgl-skyfly_activity_100178229",
+    "https://www.tyrol.tl/en/leisure-activities/alpine-coaster/skyfly-ischgl/",
+    "https://www.paznaun-ischgl.com/en/Active/Summer-activities/Ischgl-skyfly",
+    "https://ischgl.com/en/silvrettaseilbahnag/construction-blog/Construction-Ischgl-Skyfly_bba_174430?page=22"
+   ]
+  },
+  {
+   "what": "The Silvrettabahn and its valley station are about to be replaced",
+   "details": "Announced January 2026: the 1998 24-person funitel will be replaced by a new Doppelmayr funitel with 18-person cabins, 3,600 p/h, 7.5 m/s, ride 9:40 min, same alignment (1,360 m -> mid station -> Idalp 2,321 m), investment over 100 million euro. Preparatory work starts after the 2026/27 season; stations are dismantled and rebuilt; opening planned for November 2028 (skiresort.info lists '2027, planned'). So the station building and black/white cabins described here are valid for winter 2026/27 only. Details of the new station design: not found.",
+   "sources": [
+    "https://www.snowplaza.nl/weblog/grote-liftplannen-nieuwe-silvrettabahn-voor-ischgl-en-nieuwe-hoofdverbinding-voor-see/",
+    "https://www.skiresort.info/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/l114309/",
+    "https://remontees-mecaniques.net/forums/index.php?showtopic=24926"
+   ]
+  },
+  {
+   "what": "Lift type / capacity of the three village lifts is not stated in the village file",
+   "details": "The file gives positions and cabin colours but never says what the lifts are. Silvrettabahn A1 = 24-person FUNITEL (cabin on two parallel ropes, wide double-arm hanger), 1998, 63-66 cabins. Fimbabahn A3 = 8-person monocable gondola, Doppelmayr 2007. Pardatschgratbahn A2 = 3S tricable gondola, 28 persons, CWA Taris cabins, 31 cabins, 2014 (colour of the 3-S cabins was not checked here). In the village the Silvrettabahn and Fimbabahn lines run side by side up the same slope.",
+   "sources": [
+    "https://www.lift-world.info/en/lifts/21/datas.htm",
+    "https://www.lift-world.info/en/lifts/12123/datas.htm",
+    "https://lift-world.info/en/lifts/17678/datas.htm",
+    "https://de.wikipedia.org/wiki/Ischgl"
+   ]
+  },
+  {
+   "what": "Lift pylons and line furniture above the roofs",
+   "details": "Independent photos: Silvrettabahn pylons are plain light-grey tubular steel masts with a wide grey lattice cross-head carrying four sheave trains (funitel); Fimbabahn towers are grey tubular with a narrow cross-arm. Yellow TechnoAlpin-type snow-gun fans on grey lances stand along the valley run above the village, with wooden snow fences.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Ischgl_-_Silvrettabahn_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fimba-_und_Silvrettabahn_Ischgl.jpg"
+   ]
+  },
+  {
+   "what": "Totenkapelle, cemetery and Widum at the church",
+   "details": "Wikipedia's monument list for Ischgl names, besides the parish church and the Kalvarienberg: the Totenkapelle (mortuary chapel) and cemetery with a carved group of c. 1700 by Jakob Auer, and the Widum (parsonage) above the church. The village file mentions the cemetery and 'old parsonage' only in passing; neither has a look description.",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ischgl"
+   ]
+  },
+  {
+   "what": "Kuhstall-Store / Alpin Silvretta apartment house",
+   "details": "About 50 m from the hotel: apartment house 'Alpin Silvretta' with the 'Testa Rossa' coffee bar and the Kuhstall merchandise store. Not in the file.",
+   "sources": [
+    "https://tyrol.com/book-your-holiday/hotels/a-sporthotel-silvretta"
+   ]
+  },
+  {
+   "what": "Nightclub 'Livingroom' (Hotel Grillalm, Dorfstrasse 97)",
+   "details": "Listed by a nightlife guide at the west end beyond the Trofana Royal; not in the file. Single source, not checked further.",
+   "sources": [
+    "https://www.sno.co.uk/ski-resort/ischgl/bars-ischgl-disco-club-casino/"
+   ]
+  },
+  {
+   "what": "Almost every facade colour in the file is a 2009 state",
+   "details": "The Kuhstall/Hotel Silvretta check shows a complete re-cladding between 2009 and 2023. The same risk applies to everything read from the 'Ischgl 2009 ...' photos: Hotel Yscla (sgraffito), fire & ice (red base wall), Champagnerhuette/Romantic Huett'n, Trofana Alm, Schlosshotel, Zangerl shopfront, Dorftunnel sign, yellow parasols. None of these could be re-checked on a recent independent photo (Wikimedia Commons rate-limited the verifier). They should be treated as 'look in 2009', not as current.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Kuhstall_Apres-ski_bar,_2023.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2009_kuhstall.jpg"
+   ]
+  }
+ ]
+}

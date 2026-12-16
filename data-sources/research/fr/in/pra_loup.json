@@ -1,0 +1,1053 @@
+{
+ "key": "pra_loup",
+ "id": "2cfb6898776a",
+ "title": "Pra Loup – Val d'Allos",
+ "he": "פרה לו – ואל ד'אלוס",
+ "km": 205.2,
+ "also": [
+  "Espace Lumière",
+  "Val d'Allos - La Foux",
+  "Pra-Loup 1600",
+  "Val d'Allos - Le Seignus",
+  "Pra Loup – Val d'Allos La Foux (Espace Lumière)",
+  "פרה לו – ואל ד'אלוס",
+  "Pra Loup",
+  "Praloup",
+  "La Foux d'Allos",
+  "Val d'Allos",
+  "Barcelonnette",
+  "Allos",
+  "Le Seignus",
+  "Val d'Allos 1500"
+ ],
+ "villages": [
+  "Allos",
+  "Les Thuiles",
+  "Méolans-Revel",
+  "Prads-Haute-Bléone"
+ ],
+ "web": "https://www.praloup.com/",
+ "middle": [
+  44.29319,
+  6.57827
+ ],
+ "heights_m": [
+  1495.3,
+  2592.3
+ ],
+ "box": {
+  "south": 44.2162,
+  "north": 44.3702,
+  "west": 6.5353,
+  "east": 6.6213
+ },
+ "lifts": [
+  {
+   "name": "TSD6 Peguieou",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 2353,
+   "from_m": 1817,
+   "to_m": 2410,
+   "a": [
+    44.36083,
+    6.60353
+   ],
+   "b": [
+    44.34875,
+    6.57927
+   ]
+  },
+  {
+   "name": "TSD6 Marin Pascal",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1850,
+   "from_m": 1833,
+   "to_m": 2344,
+   "a": [
+    44.2955,
+    6.56776
+   ],
+   "b": [
+    44.2935,
+    6.5908
+   ]
+  },
+  {
+   "name": "TSD6 La Chaup",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1763,
+   "from_m": 1791,
+   "to_m": 2200,
+   "a": [
+    44.29042,
+    6.56803
+   ],
+   "b": [
+    44.28422,
+    6.54768
+   ]
+  },
+  {
+   "name": "TCD6 Costebelle",
+   "ref": null,
+   "type": "gondola",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1525,
+   "from_m": 1632,
+   "to_m": 2093,
+   "a": [
+    44.36952,
+    6.60016
+   ],
+   "b": [
+    44.36051,
+    6.58573
+   ]
+  },
+  {
+   "name": "TSF3 Quartiers",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 1491,
+   "from_m": 1852,
+   "to_m": 2488,
+   "a": [
+    44.33468,
+    6.57142
+   ],
+   "b": [
+    44.34666,
+    6.56305
+   ]
+  },
+  {
+   "name": "TSF4 Vescal",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1488,
+   "from_m": 2054,
+   "to_m": 2412,
+   "a": [
+    44.29998,
+    6.58228
+   ],
+   "b": [
+    44.31209,
+    6.5744
+   ]
+  },
+  {
+   "name": "TK Lac 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1479,
+   "from_m": 2144,
+   "to_m": 2497,
+   "a": [
+    44.35801,
+    6.57642
+   ],
+   "b": [
+    44.3482,
+    6.5651
+   ]
+  },
+  {
+   "name": "TK Lac 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1475,
+   "from_m": 2144,
+   "to_m": 2496,
+   "a": [
+    44.35793,
+    6.57642
+   ],
+   "b": [
+    44.34814,
+    6.56514
+   ]
+  },
+  {
+   "name": "TSD6 Bergeries",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1415,
+   "from_m": 1971,
+   "to_m": 2399,
+   "a": [
+    44.36237,
+    6.58119
+   ],
+   "b": [
+    44.34975,
+    6.57915
+   ]
+  },
+  {
+   "name": "TSF3 Pouret",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 1402,
+   "from_m": 2017,
+   "to_m": 2503,
+   "a": [
+    44.32409,
+    6.57497
+   ],
+   "b": [
+    44.3174,
+    6.56006
+   ]
+  },
+  {
+   "name": "TSF4 Ubaguets",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1372,
+   "from_m": 1702,
+   "to_m": 2182,
+   "a": [
+    44.33168,
+    6.58633
+   ],
+   "b": [
+    44.32119,
+    6.5773
+   ]
+  },
+  {
+   "name": "TSF3 Agneliers",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 1364,
+   "from_m": 1721,
+   "to_m": 2009,
+   "a": [
+    44.33145,
+    6.58427
+   ],
+   "b": [
+    44.33895,
+    6.57073
+   ]
+  },
+  {
+   "name": "Gros Tapy",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1331,
+   "from_m": 1857,
+   "to_m": 2365,
+   "a": [
+    44.22944,
+    6.61125
+   ],
+   "b": [
+    44.22965,
+    6.59456
+   ]
+  },
+  {
+   "name": "Clos Bertrand",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1272,
+   "from_m": 1515,
+   "to_m": 1905,
+   "a": [
+    44.24133,
+    6.61525
+   ],
+   "b": [
+    44.23053,
+    6.61007
+   ]
+  },
+  {
+   "name": "TMX Clappe",
+   "ref": null,
+   "type": "mixed_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1255,
+   "from_m": 1629,
+   "to_m": 2005,
+   "a": [
+    44.36853,
+    6.60233
+   ],
+   "b": [
+    44.35886,
+    6.59424
+   ]
+  },
+  {
+   "name": "TK Crous 2",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 1219,
+   "from_m": 2037,
+   "to_m": 2410,
+   "a": [
+    44.32216,
+    6.58142
+   ],
+   "b": [
+    44.31236,
+    6.57461
+   ]
+  },
+  {
+   "name": "TSF4 Observatoire",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1159,
+   "from_m": 2134,
+   "to_m": 2575,
+   "a": [
+    44.28547,
+    6.55095
+   ],
+   "b": [
+    44.28429,
+    6.5365
+   ]
+  },
+  {
+   "name": "Autapie 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1153,
+   "from_m": 2006,
+   "to_m": 2415,
+   "a": [
+    44.22466,
+    6.60691
+   ],
+   "b": [
+    44.21637,
+    6.59825
+   ]
+  },
+  {
+   "name": "Autapie 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1144,
+   "from_m": 2006,
+   "to_m": 2412,
+   "a": [
+    44.22469,
+    6.60681
+   ],
+   "b": [
+    44.21646,
+    6.59822
+   ]
+  },
+  {
+   "name": "Signal",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1095,
+   "from_m": 2052,
+   "to_m": 2364,
+   "a": [
+    44.29944,
+    6.58322
+   ],
+   "b": [
+    44.29272,
+    6.59121
+   ]
+  },
+  {
+   "name": "TK Crous 1",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 990,
+   "from_m": 2106,
+   "to_m": 2410,
+   "a": [
+    44.32028,
+    6.5803
+   ],
+   "b": [
+    44.31241,
+    6.57452
+   ]
+  },
+  {
+   "name": "TK Gimette",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 986,
+   "from_m": 1960,
+   "to_m": 2315,
+   "a": [
+    44.36314,
+    6.58146
+   ],
+   "b": [
+    44.36312,
+    6.56907
+   ]
+  },
+  {
+   "name": "TCD6 Molanès",
+   "ref": null,
+   "type": "gondola",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 844,
+   "from_m": 1495,
+   "to_m": 1817,
+   "a": [
+    44.3597,
+    6.61369
+   ],
+   "b": [
+    44.36081,
+    6.60431
+   ]
+  },
+  {
+   "name": "TSF3 Aiguille",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": false,
+   "status": "operating",
+   "m": 749,
+   "from_m": 1788,
+   "to_m": 1985,
+   "a": [
+    44.29032,
+    6.56819
+   ],
+   "b": [
+    44.28612,
+    6.56084
+   ]
+  },
+  {
+   "name": "Font Frede",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 698,
+   "from_m": 1854,
+   "to_m": 2092,
+   "a": [
+    44.22905,
+    6.61135
+   ],
+   "b": [
+    44.2263,
+    6.6035
+   ]
+  },
+  {
+   "name": "Tardée",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 694,
+   "from_m": 1839,
+   "to_m": 2091,
+   "a": [
+    44.29568,
+    6.56739
+   ],
+   "b": [
+    44.29481,
+    6.55887
+   ]
+  },
+  {
+   "name": "TK Courtil 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 678,
+   "from_m": 1949,
+   "to_m": 2141,
+   "a": [
+    44.36225,
+    6.59356
+   ],
+   "b": [
+    44.35762,
+    6.58803
+   ]
+  },
+  {
+   "name": "TK Courtil 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 654,
+   "from_m": 1949,
+   "to_m": 2135,
+   "a": [
+    44.36221,
+    6.59364
+   ],
+   "b": [
+    44.35774,
+    6.5883
+   ]
+  },
+  {
+   "name": "TSF2 Pont de l'Abrau",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 469,
+   "from_m": 1760,
+   "to_m": 1944,
+   "a": [
+    44.28501,
+    6.57158
+   ],
+   "b": [
+    44.28413,
+    6.56582
+   ]
+  },
+  {
+   "name": "TK Stade",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 468,
+   "from_m": 1631,
+   "to_m": 1789,
+   "a": [
+    44.36894,
+    6.60032
+   ],
+   "b": [
+    44.3661,
+    6.59597
+   ]
+  },
+  {
+   "name": "TK Plaines",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 449,
+   "from_m": 1932,
+   "to_m": 2056,
+   "a": [
+    44.28409,
+    6.56658
+   ],
+   "b": [
+    44.28285,
+    6.56122
+   ]
+  },
+  {
+   "name": "TK Sestrière",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 447,
+   "from_m": 1982,
+   "to_m": 2089,
+   "a": [
+    44.36455,
+    6.58711
+   ],
+   "b": [
+    44.36067,
+    6.5857
+   ]
+  },
+  {
+   "name": "Plateau 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 325,
+   "from_m": 1905,
+   "to_m": 1944,
+   "a": [
+    44.28921,
+    6.56264
+   ],
+   "b": [
+    44.2872,
+    6.55969
+   ]
+  },
+  {
+   "name": "Plateau 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 324,
+   "from_m": 1905,
+   "to_m": 1944,
+   "a": [
+    44.28925,
+    6.56258
+   ],
+   "b": [
+    44.28724,
+    6.55964
+   ]
+  },
+  {
+   "name": "Honoré Caire",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 267,
+   "from_m": 1527,
+   "to_m": 1598,
+   "a": [
+    44.24023,
+    6.61601
+   ],
+   "b": [
+    44.23792,
+    6.61512
+   ]
+  },
+  {
+   "name": "TK Bélière",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 233,
+   "from_m": 1960,
+   "to_m": 2012,
+   "a": [
+    44.36084,
+    6.59455
+   ],
+   "b": [
+    44.35916,
+    6.5928
+   ]
+  },
+  {
+   "name": "TK Baby Costebelle",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 200,
+   "from_m": 2052,
+   "to_m": 2091,
+   "a": [
+    44.36161,
+    6.58773
+   ],
+   "b": [
+    44.36,
+    6.58659
+   ]
+  },
+  {
+   "name": "Chauvets 2 (VALD)",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 173,
+   "from_m": 1821,
+   "to_m": 1838,
+   "a": [
+    44.29335,
+    6.56787
+   ],
+   "b": [
+    44.29488,
+    6.56751
+   ]
+  },
+  {
+   "name": "Chauvets 1 (VALD)",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 155,
+   "from_m": 1796,
+   "to_m": 1818,
+   "a": [
+    44.29186,
+    6.56827
+   ],
+   "b": [
+    44.29323,
+    6.56799
+   ]
+  },
+  {
+   "name": "Sorbiers",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 124,
+   "from_m": 1635,
+   "to_m": 1649,
+   "a": [
+    44.36953,
+    6.59945
+   ],
+   "b": [
+    44.36921,
+    6.59795
+   ]
+  },
+  {
+   "name": "Clappiers",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 96,
+   "from_m": 1621,
+   "to_m": 1630,
+   "a": [
+    44.36795,
+    6.60369
+   ],
+   "b": [
+    44.36834,
+    6.60262
+   ]
+  },
+  {
+   "name": "Clos du Serre",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 66,
+   "from_m": 1807,
+   "to_m": 1818,
+   "a": [
+    44.36144,
+    6.60471
+   ],
+   "b": [
+    44.3611,
+    6.60403
+   ]
+  },
+  {
+   "name": "Clos du Serre",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 66,
+   "from_m": 1806,
+   "to_m": 1808,
+   "a": [
+    44.36237,
+    6.60371
+   ],
+   "b": [
+    44.36195,
+    6.60431
+   ]
+  },
+  {
+   "name": "Le Club Piou-Piou",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 31,
+   "from_m": 1625,
+   "to_m": 1628,
+   "a": [
+    44.37018,
+    6.60286
+   ],
+   "b": [
+    44.36996,
+    6.6026
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 0,
+   "from_m": 2592,
+   "to_m": 2592,
+   "a": [
+    44.28505,
+    6.53538
+   ],
+   "b": [
+    44.28505,
+    6.53538
+   ]
+  }
+ ],
+ "runs": [
+  "3 Évêchés (advanced)",
+  "3 Évêchés - Passage supérieur (advanced)",
+  "3 Évêchés - Tracé alternatif (advanced)",
+  "3 Évêchés Hors Piste (freeride)",
+  "Accès Chemin du Bull (easy)",
+  "Accès Peguieou (easy)",
+  "Agneaux (intermediate)",
+  "Aigle (intermediate)",
+  "Aigle - Hors Piste (freeride)",
+  "Aigle - Tracé alternatif (intermediate)",
+  "Aigle Hors Piste (freeride)",
+  "Alpage (easy)",
+  "Ancienne piste Barquettes - Hors Piste (freeride)",
+  "Ancienne piste Clos du Serre - Hors Piste (freeride)",
+  "Ancienne piste Courtil - Hors Piste (freeride)",
+  "Ancienne piste Hermine - Hors Piste (freeride)",
+  "Arnica (intermediate)",
+  "Arnica - Haut (intermediate)",
+  "Baby (novice)",
+  "Bergerie - Freeride (freeride)",
+  "Bergeries (easy)",
+  "Bergeries - Chemin (easy)",
+  "Bergeries - Freeride (freeride)",
+  "Bergeries Hors Piste (freeride)",
+  "Bergers (easy)",
+  "Bergers (freeride)",
+  "Bleuets (easy)",
+  "Bois (intermediate)",
+  "Bois - Freeride (freeride)",
+  "Bois Hors Piste (freeride)",
+  "Bosse à Jugy (intermediate)",
+  "Bretelle (intermediate)",
+  "Bretelle - Chemin (intermediate)",
+  "Bretelle - Freeride (freeride)",
+  "Bretelle Hors Piste (freeride)",
+  "Buse (advanced)",
+  "Buse - Tracé alternatif (expert)",
+  "Bélière 1 (novice)",
+  "Bélière 2 (novice)",
+  "Cabane du Berger (easy)",
+  "Cabane du Berger - Freeride (freeride)",
+  "Cabane du Berger Hors Piste (freeride)",
+  "Captage (easy)",
+  "Captage Hors Piste (freeride)",
+  "Chamois (intermediate)",
+  "Champons (easy)",
+  "Chardons (easy)",
+  "Chemin Combe (intermediate)",
+  "Chemin Gimette (intermediate)",
+  "Chemin Inférieur (easy)",
+  "Chemin Perdrix (intermediate)",
+  "Chemin Quartiers (intermediate)",
+  "Chemin Serge Gousseault (intermediate)",
+  "Chemin Supérieur (easy)",
+  "Chemin de l'Abrau (easy)",
+  "Chemin de plaines (easy)",
+  "Chemin des Agneliers (intermediate)",
+  "Chemin du Bull (easy)",
+  "Choucas (easy)",
+  "Clappe (easy)",
+  "Clappe - Freeride (freeride)",
+  "Clappe Hors Piste (freeride)",
+  "Clappiers (novice)",
+  "Clos du Serre (novice)",
+  "Clots (easy)",
+  "Clots Hors Piste (freeride)",
+  "Colinot (intermediate)",
+  "Combe (intermediate)",
+  "Combe Air France (intermediate)",
+  "Combe Leo Lacroix (advanced)",
+  "Coqs (easy)",
+  "Coqs - Bas (easy)",
+  "Coqs Hors Piste (freeride)",
+  "Costebelle (intermediate)",
+  "Coucous (easy)",
+  "Couloir Hors Piste (freeride)",
+  "Courtil - Chemin (intermediate)",
+  "Crocus (novice)",
+  "Crête (intermediate)",
+  "Crête - Freeride (freeride)",
+  "Crête Hors Piste (freeride)",
+  "Dahut (easy)",
+  "Dalle (intermediate)",
+  "Digitales (easy)",
+  "Digitales - Bas (easy)",
+  "Double Bosses (intermediate)",
+  "Edelweiss (intermediate)",
+  "Escargot (novice)",
+  "Espace ESF Piou-Piou (novice)",
+  "Eterlou (easy)",
+  "Eterlou Hors Piste (freeride)",
+  "Fau (intermediate)",
+  "Fau - Freeride (freeride)",
+  "Fau Hors Piste (freeride)",
+  "Fau, Peguieou, Accès Peguieou (easy)",
+  "Font Frede (easy)",
+  "Forêt (easy)",
+  "Fouines (intermediate)",
+  "Fouines - Bas (intermediate)",
+  "Fraises (intermediate)",
+  "Fraises - Bas (intermediate)",
+  "Front de pistes Pra-Loup 1600 (novice)",
+  "Garcine (easy)",
+  "Garcine - Chemin (easy)",
+  "Garcine - Freeride (freeride)",
+  "Garcine/Clappe Hors Piste (freeride)",
+  "Gentianes (novice)",
+  "Gimette (intermediate)",
+  "Gimette - Freeride (freeride)",
+  "Gimette Hors Piste (freeride)",
+  "Goulet (advanced)",
+  "Grand Duc (easy)",
+  "Grand Duc Hors Piste (freeride)",
+  "Grande Rouge - Chemin (intermediate)",
+  "Grande Rouge - Freeride (freeride)",
+  "Grande Rouge Hors Piste (freeride)",
+  "Grande rouge (intermediate)",
+  "Granges (easy)",
+  "Gros Tapy (intermediate)",
+  "Génépy (advanced)",
+  "Génépy - Tracé altenatif (expert)",
+  "Génépy Hors Piste (expert)",
+  "Génépy, Buse (advanced)",
+  "Honoré Bonnet (intermediate)",
+  "Hors Piste du Col d'Allos (freeride)",
+  "Jonquilles (intermediate)",
+  "Jonquilles - Freeride (freeride)",
+  "Jonquilles Hors Piste (freeride)",
+  "L'Adret (novice)",
+  "L'Aiguille Hors Piste (freeride)",
+  "L'Astuce (easy)",
+  "L'Astuce Hors Piste (freeride)",
+  "L'abreuvoir (advanced)",
+  "La Clappe (advanced)",
+  "La Directe - Freeride (freeride)",
+  "La Directe Hors Piste (freeride)",
+  "La Noire (advanced)",
+  "La Serre (intermediate)",
+  "La directe (intermediate)",
+  "Lac (intermediate)",
+  "Lac - Bas (intermediate)",
+  "Lac - Freeride (freeride)",
+  "Lac Hors Piste (freeride)",
+  "Lagopède (intermediate)",
+  "Langail (intermediate)",
+  "Le Col (easy)",
+  "Le Col (freeride)",
+  "Le Col Grand Hors Piste (freeride)",
+  "Le Col Hors Piste (freeride)",
+  "Le Y (novice)"
+ ]
+}

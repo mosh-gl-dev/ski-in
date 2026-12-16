@@ -1,0 +1,494 @@
+{
+ "key": "evasion_mont_blanc",
+ "status": "open",
+ "status_note": "Season 2026/27: general opening 19 December 2026 to 4 April 2027, Rochebrune partly from 12 December. Three parts not joined by snow (Rochebrune / Mont d'Arbois / Saint-Gervais; Jaillet / Combloux / La Giettaz; Les Contamines / Hauteluce) and tiny Cordon.",
+ "official_km": 445,
+ "official_lifts": 114,
+ "map_errors": [
+  "Mont d'Arbois gondola has 100 seats on the map, 10 in truth (https://www.remontees-mecaniques.net/bdd/reportage-164.html)",
+  "Radaz is a 4-seat chair on the map; since 2026 a detachable 6-seater, 1498 - 1775 m (https://www.skiresort.info/ski-resort/megeve-saint-gervais/ski-lifts/l124277/)",
+  "Plaine Joux drag, 45.81809,6.65379 to 45.81500,6.65551: out of service since 2015 (https://www.remontees-mecaniques.net/bdd/reportage-7681.html), nothing left on the aerial photo",
+  "TKE1 du Covagnet (La Giettaz): out of service since 2025 (https://www.remontees-mecaniques.net/bdd/reportage-3696.html)",
+  "TSF4 des Prés has no seat count on the map: 4",
+  "Names used twice: Montjoie (gondola and 4-seat chair), Signal (gondola and drag), Ruelle (gondola of 16 and drag): the colour given belongs to the gondola only"
+ ],
+ "signature": [
+  "Megève church, 45.8565,6.61836: cream nave, dark roof, square tower with a two-tier grey-green onion and lantern, over the painted village square",
+  "Rochebrune cable car, from 45.84984,6.61508 to 45.83315,6.6127: two small bright red cabins on a lattice-pylon line of 1933, 1945 m long, 603 m rise",
+  "Rocharbois: wide red and black glass cabins on two parallel ropes, crossing almost level over the valley from 45.85389,6.63204 (Mont d'Arbois side) to 45.84534,6.6256 (Rochebrune side)",
+  "Altiport at Côte 2000, 45.82253,6.64977: short sloping runway in the snow with small planes beside the pistes",
+  "Calvaire of Megève, 45.85602,6.62646: white chapels and oratories climbing a meadow hill above the village",
+  "Mont Joly, 45.82596,6.69287, 2525 m: long even pyramid ridge that closes the view; Mont Joux (1958 m) below it carries La Folie Douce with Mont Blanc straight ahead",
+  "Notre-Dame de la Gorge, 45.79208,6.71515: cream baroque chapel with painted front and small dome tower, alone at the end of the valley"
+ ],
+ "facts": [
+  {
+   "about": "Rochebrune",
+   "what": "red cabins with white \"megève\" lettering (new Sigma cabins of 2021); 33 places, 1945 m, 603 m rise, opened 1933 as the first French cable car built for skiers",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Rochebrune_front_de_neige,_Megève,_2025.jpg"
+  },
+  {
+   "about": "Rochebrune",
+   "what": "history, cabins and numbers",
+   "seen": "text",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-1886.html"
+  },
+  {
+   "about": "Rocharbois",
+   "what": "black / glass cabins with bright red top and bottom frames; reversible \"funitel\" on two ropes, dark green pylons",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Funitel_de_Rocharbois,_seen_from_the_Rochebrune_side,_Megève,_2025.jpg"
+  },
+  {
+   "about": "Rocharbois",
+   "what": "Poma 1985, reversible funitel, the only one of its kind; blue until 2013, red since",
+   "seen": "text",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-4761.html"
+  },
+  {
+   "about": "Chamois",
+   "what": "black / dark navy cabins with white \"megève\", Poma 2017",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6592.html"
+  },
+  {
+   "about": "Caboche",
+   "what": "cabins white below, dark glass above, Poma 1989",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-200.html"
+  },
+  {
+   "about": "Mont d'Arbois",
+   "what": "cabins white below, dark above, 10 seats (the map says 100), Poma 1985",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-164.html"
+  },
+  {
+   "about": "Mont d'Arbois",
+   "what": "cabins seen in 2025",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Chalet_Sauvage_with_Télécabine_du_Mont_d'Arbois_gondolas,_Megève,_2025.jpg"
+  },
+  {
+   "about": "Princesse",
+   "what": "white cabins, Sigma 8 seats, 2002, two sections; three stations in orange-brown wood with shingled roofs",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-4832.html"
+  },
+  {
+   "about": "Princesse",
+   "what": "same station look",
+   "seen": "photo",
+   "url": "https://www.megeve-tourisme.fr/equipements/telecabine-princesse/"
+  },
+  {
+   "about": "L'Alpin",
+   "what": "black cabins \"Saint-Gervais Mont-Blanc\", Poma 2024, replaced the old gondola Saint-Gervais - Le Bettex",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-9218.html"
+  },
+  {
+   "about": "Le Valléen",
+   "what": "black cabins, grey tin hoods, Poma 2024, town lift from the railway station Le Fayet to Saint-Gervais",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8868.html"
+  },
+  {
+   "about": "Bettex - Arbois",
+   "what": "white cabins with dark windows, Poma 1989",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-138.html"
+  },
+  {
+   "about": "Beauregard",
+   "what": "new in 2025: dark glass cabins in a bright blue frame, anthracite hoods, Doppelmayr D-Line, instead of the 4-seat chair of 1985",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-9427.html"
+  },
+  {
+   "about": "Jaillet",
+   "what": "white cabins, lattice pylons",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Looking_down_Télécabine_du_Jaillet_towards_Megève,_2025.jpg"
+  },
+  {
+   "about": "Jaillet",
+   "what": "white cabins; top station in dark brown wood with a white metal roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-3630.html"
+  },
+  {
+   "about": "Signal",
+   "what": "gondola: red and black cabins, 2015 (a drag lift of the same name exists too)",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-464.html"
+  },
+  {
+   "about": "Montjoie",
+   "what": "gondola: red and black cabins, 2015 (a 4-seat chair of the same name starts next to its top)",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-782.html"
+  },
+  {
+   "about": "Ruelle",
+   "what": "gondola: white cabins of 16 (a drag lift of the same name exists too)",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-736.html"
+  },
+  {
+   "about": "La Gorge",
+   "what": "new Poma 10-seat gondola, 29 cabins, 490 m, 298 m rise, 7 pylons, opened 12 December 2026; the 4-seat gondola of 1976 closed 29 March 2026. Cabin colour not found",
+   "seen": "text",
+   "url": "https://www.skipass.com/news/contamines-montjoie-80-ans-nouvelle-gorg.html"
+  },
+  {
+   "about": "Ascenseur des Thermes",
+   "what": "one dark grey / anthracite cabin on an inclined steel track, 2024",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8855.html"
+  },
+  {
+   "about": "Ascenseur des Thermes",
+   "what": "cabin and track seen",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:St_Gervais_ascenseur_des_Thermes_2025_d.jpg"
+  },
+  {
+   "about": "Épaule",
+   "what": "top / bottom station hood dark green; chairs without a bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6386.html"
+  },
+  {
+   "about": "Croix du Christ",
+   "what": "top / bottom station hood dark green; chairs without a bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-1470.html"
+  },
+  {
+   "about": "Monts Rosset",
+   "what": "top / bottom station hood dark green; chairs without a bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-4159.html"
+  },
+  {
+   "about": "Les Nants",
+   "what": "top / bottom station hood dark green (2022); chairs without a bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8260.html"
+  },
+  {
+   "about": "Mont Joux",
+   "what": "top / bottom station hood dark green; chairs without a bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5412.html"
+  },
+  {
+   "about": "Croix",
+   "what": "top / bottom station hood dark green; chairs without a bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-140.html"
+  },
+  {
+   "about": "Chattrix",
+   "what": "top / bottom station hood anthracite; chairs without a bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-7099.html"
+  },
+  {
+   "about": "Bûche Croisée",
+   "what": "top / bottom station hood anthracite; chairs without a bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5283.html"
+  },
+  {
+   "about": "Olympique",
+   "what": "top / bottom station hood dark grey-green (2021); chairs without a bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-7859.html"
+  },
+  {
+   "about": "TSD6 du Christomet",
+   "what": "top / bottom station hood dark taupe; chairs without a bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-446.html"
+  },
+  {
+   "about": "Alpette",
+   "what": "top / bottom station hood white; chairs without a bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-157.html"
+  },
+  {
+   "about": "Petite Fontaine",
+   "what": "top / bottom station hood white; chairs without a bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-3216.html"
+  },
+  {
+   "about": "Idéal",
+   "what": "top / bottom station hood white; chairs without a bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-3101.html"
+  },
+  {
+   "about": "Col du Joly",
+   "what": "top / bottom station hood white; chairs without a bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-737.html"
+  },
+  {
+   "about": "TSD6 de Pertuis",
+   "what": "top / bottom station hood dark with wood; chairs without a bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-1656.html"
+  },
+  {
+   "about": "TSF4 de la Tête du Torraz",
+   "what": "top / bottom station hood dark green; chairs without a bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5407.html"
+  },
+  {
+   "about": "Radaz",
+   "what": "the fixed 4-seat chair (Leitner 1996) was replaced in 2026 by a detachable Poma 6-seater: 1070 m, 1498 - 1775 m, 2700 p/h. Look of the new one not found",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/megeve-saint-gervais/ski-lifts/l124277/"
+  },
+  {
+   "about": "Radaz",
+   "what": "same in the list of lifts",
+   "seen": "text",
+   "url": "https://www.remontees-mecaniques.net/bdd/station-40.html"
+  },
+  {
+   "about": "Plaine Joux",
+   "what": "out of service since 2015; on the aerial photo only an empty glade, no pylons",
+   "seen": "text",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-7681.html"
+  },
+  {
+   "about": "TKE1 du Covagnet",
+   "what": "out of service since 2025; whether it was taken down is not known",
+   "seen": "text",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-3696.html"
+  },
+  {
+   "about": "Église Saint-Jean-Baptiste, Megève",
+   "what": "facade: cream wall, dark roof, two-tier grey-green onion tower",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:0_Megève_-_Place_de_l'Eglise_-_72051730.JPG"
+  },
+  {
+   "about": "AAllard",
+   "what": "facade: cream, wooden balconies, green tin roof, pointed corner tower",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:AAllard,_Megève,_2025.jpg"
+  },
+  {
+   "about": "116-128 Place de l'Église",
+   "what": "facade: ochre, copper-brown roof",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:116-128_Place_de_l'Église,_Megève,_2025.jpg"
+  },
+  {
+   "about": "Mairie de Megève",
+   "what": "facade: pink-beige, three arches",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:La_mairie_de_megève_-_panoramio.jpg"
+  },
+  {
+   "about": "Round tower house, Place de l'Église",
+   "what": "facade: beige, dark wooden balconies, round tower",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Megève_-_panoramio_(10).jpg"
+  },
+  {
+   "about": "M de Megève",
+   "what": "facade: brown slatted wood",
+   "seen": "photo",
+   "url": "https://www.megeve-tourisme.fr/hotel/le-m-de-megeve/"
+  },
+  {
+   "about": "Les Fermes de Marie (hotel)",
+   "what": "facade: old wood, grey shingles",
+   "seen": "photo",
+   "url": "https://www.megeve-tourisme.fr/hotel/les-fermes-de-marie/"
+  },
+  {
+   "about": "Grand Hôtel Soleil d'Or",
+   "what": "facade: white with green shutters (which building of the block: not fully sure)",
+   "seen": "photo",
+   "url": "https://www.megeve-tourisme.fr/hotel/grand-hotel-soleil-dor/"
+  },
+  {
+   "about": "Novotel Megève",
+   "what": "facade: white and light wood",
+   "seen": "photo",
+   "url": "https://www.megeve-tourisme.fr/hotel/novotel-megeve-mont-blanc/"
+  },
+  {
+   "about": "Hôtel Saint-Georges",
+   "what": "facade: beige with dark wooden balconies",
+   "seen": "photo",
+   "url": "https://www.megeve-tourisme.fr/hotel/hotel-saint-georges-relais-chateaux/"
+  },
+  {
+   "about": "Four Seasons (hotel)",
+   "what": "facade: brown wood, grey shingles",
+   "seen": "photo",
+   "url": "https://www.megeve-tourisme.fr/hotel/four-seasons-resort-megeve/"
+  },
+  {
+   "about": "Refuge Chez la Tante",
+   "what": "facade: light new wood",
+   "seen": "photo",
+   "url": "https://www.megeve-tourisme.fr/hotel/refuge-chez-la-tante-mont-darbois/"
+  },
+  {
+   "about": "Le Fer à Cheval",
+   "what": "facade: dark wood",
+   "seen": "photo",
+   "url": "https://www.megeve-tourisme.fr/hotel/hotel-le-fer-a-cheval/"
+  },
+  {
+   "about": "L'Alpette (restaurant)",
+   "what": "facade: honey wood, red and white shutters",
+   "seen": "photo",
+   "url": "https://www.megeve-tourisme.fr/restaurant/lalpette-megeve/"
+  },
+  {
+   "about": "Idéal 1850 (restaurant)",
+   "what": "facade: dark wood on a white base",
+   "seen": "photo",
+   "url": "https://www.megeve-tourisme.fr/restaurant/ideal-1850/"
+  },
+  {
+   "about": "La Folie Douce / La Fruitière",
+   "what": "facade: old wood, pale blue-grey roof",
+   "seen": "photo",
+   "url": "https://www.megeve-tourisme.fr/en/restaurant/la-fruitiere/"
+  },
+  {
+   "about": "Chalet at the Rochebrune snow front",
+   "what": "facade: dark brown wood, blue-grey tin roof",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Rochebrune_front_de_neige,_Megève,_2025.jpg"
+  },
+  {
+   "about": "Rochebrune valley station",
+   "what": "facade: brown wood, terracotta-brown roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-1886.html"
+  },
+  {
+   "about": "Le Palais (sports centre)",
+   "what": "facade: strips of wood, dark grey panels and glass",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:South_entrance,_Le_Palais,_Megève,_2025.jpg"
+  },
+  {
+   "about": "Jaillet top station",
+   "what": "facade: dark brown wood, white metal roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-3630.html"
+  },
+  {
+   "about": "Église de Saint-Gervais",
+   "what": "facade: white with ochre painted frames",
+   "seen": "photo",
+   "url": "https://tourism.saintgervais.com/my-inspiration/saint-gervaiss-year-round-cultural-life/saint-gervais-church-saint-gervais-les-bains-en-4247452/"
+  },
+  {
+   "about": "Notre-Dame-des-Alpes, Le Fayet",
+   "what": "facade: cream gable with small square windows, granite base, steep dark brown roof",
+   "seen": "photo",
+   "url": "https://hautesavoiemontblanc-tourisme.com/offres/eglise-notre-dame-des-alpes-saint-gervais-les-bains-fr-6760879/"
+  },
+  {
+   "about": "Thermes de Saint-Gervais (building)",
+   "what": "facade: pale wall with ochre panels, grey mansard roof between two square end towers (pinkish on a photo of 2018)",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Thermes_de_Saint-Gervais-les-Bains_01.jpg"
+  },
+  {
+   "about": "L'Armancette",
+   "what": "facade: cream with wooden balconies",
+   "seen": "photo",
+   "url": "https://www.gillespudlowski.com/?p=254043"
+  },
+  {
+   "about": "Église de Saint-Nicolas-de-Véroce",
+   "what": "facade: white with yellow-ochre pilasters, red door, painted gable under a red eave, grey slate",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Église_Saint-Nicolas-de-Véroce_@_Véroce_@_Saint-Gervais-les-Bains_(50922489623).jpg"
+  },
+  {
+   "about": "Église de la Sainte-Trinité, Les Contamines",
+   "what": "facade: cream with ochre painting",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Les_Contamines-Montjoie_-_Église_de_la_Sainte-Trinité_-_1.jpg"
+  },
+  {
+   "about": "Notre-Dame de la Gorge (chapel)",
+   "what": "facade: cream painted baroque front",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Notre-Dame-de-la-Gorge_Contamines-Montjoie.jpg"
+  },
+  {
+   "about": "L'Étape station",
+   "what": "facade: brown panels on white concrete, huge white roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-464.html"
+  },
+  {
+   "about": "Église de Combloux",
+   "what": "facade: beige wall, tall tiered grey metal spire",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Combloux,_Rhône-Alpes.jpg"
+  },
+  {
+   "about": "Église de Cordon",
+   "what": "facade: white front, blue-grey roof",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Église_Notre-Dame-de-l'Assomption_de_Cordon-Façade-1_(2017).jpg"
+  },
+  {
+   "about": "Église de Combloux",
+   "what": "pale grey-brown shingle roof, beige wall with a sundial",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Eglise_Saint-Nicolas_de_Combloux_53.jpg"
+  },
+  {
+   "about": "La Folie Douce",
+   "what": "real open-air party terrace on top of Mont Joux, opened 5 December 2026 for the season",
+   "seen": "text",
+   "url": "https://lafoliedouce.com/en/saint-gervais-megeve-apres-ski-clubbing.html"
+  },
+  {
+   "about": "Altiport de Megève",
+   "what": "runway position and use",
+   "seen": "text",
+   "url": "https://www.megeve-tourisme.fr/equipements/altiport/"
+  },
+  {
+   "about": "Season 2026/27",
+   "what": "general opening 19 December 2026 - 4 April 2027; Rochebrune partly from 12 December",
+   "seen": "text",
+   "url": "https://forfait.megeve.com/hiver/en/ski-area-opening-information/"
+  },
+  {
+   "about": "Official size",
+   "what": "445 km, 114 lifts, 133 runs",
+   "seen": "text",
+   "url": "https://www.alti-mag.com/domaines-skiables/evasion-mont-blanc"
+  },
+  {
+   "about": "Les Contamines - Hauteluce",
+   "what": "120 km, 25 lifts",
+   "seen": "text",
+   "url": "https://www.skipass.com/news/contamines-montjoie-80-ans-nouvelle-gorg.html"
+  }
+ ]
+}

@@ -1,0 +1,328 @@
+{
+ "_about": "Fronts seen on photos; points checked against IGN BD TOPO buildings",
+ "houses": [
+  {
+   "name": "Église Saint-Bernard-de-Menthon",
+   "lat": 45.447765,
+   "lon": 6.981583,
+   "floors": 2,
+   "wall": "#9b8a74",
+   "roof": "gable",
+   "roofc": "#6b4a34",
+   "style": "render",
+   "tower": "spire"
+  },
+  {
+   "name": "Airelles Val d'Isère",
+   "lat": 45.447495,
+   "lon": 6.979807,
+   "floors": 6,
+   "wall": "#c19a55",
+   "roof": "gable",
+   "roofc": "#8f8d86",
+   "style": "balcony"
+  },
+  {
+   "name": "K2 Chogori",
+   "lat": 45.448584,
+   "lon": 6.981669,
+   "floors": 4,
+   "wall": "#7c746b",
+   "roof": "gable",
+   "roofc": "#8f8d86",
+   "style": "timber"
+  },
+  {
+   "name": "Experimental Chalet Val d'Isère",
+   "lat": 45.44787,
+   "lon": 6.98022,
+   "floors": 6,
+   "wall": "#3c2c22",
+   "roof": "gable",
+   "roofc": "#8f8d86",
+   "style": "balcony"
+  },
+  {
+   "name": "Hôtel Avancher",
+   "lat": 45.446657,
+   "lon": 6.986147,
+   "floors": 4,
+   "wall": "#a0604a",
+   "roof": "gable",
+   "roofc": "#8f8d86",
+   "style": "balcony"
+  },
+  {
+   "name": "Avenue Lodge",
+   "lat": 45.4495,
+   "lon": 6.9781,
+   "floors": 6,
+   "wall": "#3a3431",
+   "roof": "gable",
+   "roofc": "#8f8d86",
+   "style": "timber"
+  },
+  {
+   "name": "La Mourra",
+   "lat": 45.446666,
+   "lon": 6.984731,
+   "floors": 4,
+   "wall": "#9d8468",
+   "roof": "gable",
+   "roofc": "#8f8d86",
+   "style": "timber"
+  },
+  {
+   "name": "Chalet Skadi",
+   "lat": 45.447058,
+   "lon": 6.9861,
+   "floors": 5,
+   "wall": "#a8703f",
+   "roof": "gable",
+   "roofc": "#8f8d86",
+   "style": "balcony"
+  },
+  {
+   "name": "Chalet Hôtel du Fornet",
+   "lat": 45.448764,
+   "lon": 7.010603,
+   "floors": 4,
+   "wall": "#a8977a",
+   "roof": "gable",
+   "roofc": "#8f8d86",
+   "style": "timber"
+  },
+  {
+   "name": "Le Refuge de Solaise",
+   "lat": 45.43475,
+   "lon": 6.9925,
+   "floors": 4,
+   "wall": "#8a5a35",
+   "roof": "gable",
+   "roofc": "#8f979c",
+   "style": "timber"
+  },
+  {
+   "name": "La Plage de l'Ouillette",
+   "lat": 45.42996,
+   "lon": 6.9946,
+   "floors": 2,
+   "wall": "#9a5f38",
+   "roof": "gable",
+   "roofc": "#8f979c",
+   "style": "timber"
+  },
+  {
+   "name": "La Folie Douce",
+   "lat": 45.456834,
+   "lon": 6.943995,
+   "floors": 3,
+   "wall": "#8a5f3c",
+   "roof": "gable",
+   "roofc": "#8f979c",
+   "style": "timber"
+  },
+  {
+   "name": "Notre-Dame-de-Toute-Prudence",
+   "lat": 45.41665,
+   "lon": 7.0302,
+   "floors": 2,
+   "wall": "#8d8b84",
+   "roof": "gable",
+   "roofc": "#7d7a74",
+   "style": "render"
+  },
+  {
+   "name": "La Daille tower 1",
+   "lat": 45.462647,
+   "lon": 6.963428,
+   "floors": 9,
+   "wall": "#4a4540",
+   "roof": "flat",
+   "roofc": "#c9ced1",
+   "style": "balcony"
+  },
+  {
+   "name": "La Daille tower 2",
+   "lat": 45.462552,
+   "lon": 6.962691,
+   "floors": 16,
+   "wall": "#5b5149",
+   "roof": "flat",
+   "roofc": "#c9ced1",
+   "style": "balcony"
+  },
+  {
+   "name": "La Daille tower 3",
+   "lat": 45.46184,
+   "lon": 6.96362,
+   "floors": 12,
+   "wall": "#4a4540",
+   "roof": "flat",
+   "roofc": "#c9ced1",
+   "style": "balcony"
+  },
+  {
+   "name": "La Daille tower 4",
+   "lat": 45.46193,
+   "lon": 6.96185,
+   "floors": 10,
+   "wall": "#3b3733",
+   "roof": "flat",
+   "roofc": "#c9ced1",
+   "style": "balcony"
+  },
+  {
+   "name": "Le Bec Rouge",
+   "lat": 45.469108,
+   "lon": 6.903007,
+   "floors": 10,
+   "wall": "#e8e6e0",
+   "roof": "flat",
+   "roofc": "#9aa0a3",
+   "style": "balcony"
+  },
+  {
+   "name": "Maison de Tignes",
+   "lat": 45.4702,
+   "lon": 6.908,
+   "floors": 3,
+   "wall": "#b5682f",
+   "roof": "gable",
+   "roofc": "#4f7fa8",
+   "style": "timber"
+  },
+  {
+   "name": "Le Lagon",
+   "lat": 45.467998,
+   "lon": 6.905989,
+   "floors": 2,
+   "wall": "#6b3a2c",
+   "roof": "hip",
+   "roofc": "#a9b2b8",
+   "style": "timber"
+  },
+  {
+   "name": "Les Campanules",
+   "lat": 45.468961,
+   "lon": 6.909085,
+   "floors": 6,
+   "wall": "#6e3f2b",
+   "roof": "gable",
+   "roofc": "#8b8d8c",
+   "style": "balcony"
+  },
+  {
+   "name": "Le Taos",
+   "lat": 45.46982,
+   "lon": 6.9096,
+   "floors": 7,
+   "wall": "#a5682f",
+   "roof": "gable",
+   "roofc": "#8b8d8c",
+   "style": "balcony"
+  },
+  {
+   "name": "Le Diamond Rock",
+   "lat": 45.46983,
+   "lon": 6.90885,
+   "floors": 7,
+   "wall": "#b98a56",
+   "roof": "gable",
+   "roofc": "#8b8d8c",
+   "style": "balcony"
+  },
+  {
+   "name": "Le Denali",
+   "lat": 45.469438,
+   "lon": 6.908405,
+   "floors": 6,
+   "wall": "#b07a45",
+   "roof": "gable",
+   "roofc": "#8b8d8c",
+   "style": "balcony"
+  },
+  {
+   "name": "Le Paquis",
+   "lat": 45.468284,
+   "lon": 6.910148,
+   "floors": 5,
+   "wall": "#8f887c",
+   "roof": "gable",
+   "roofc": "#8b8d8c",
+   "style": "balcony"
+  },
+  {
+   "name": "Les Suites du Montana",
+   "lat": 45.471762,
+   "lon": 6.906413,
+   "floors": 4,
+   "wall": "#5c3b2e",
+   "roof": "gable",
+   "roofc": "#8b8d8c",
+   "style": "balcony"
+  },
+  {
+   "name": "Hôtel La Vanoise",
+   "lat": 45.454849,
+   "lon": 6.900288,
+   "floors": 6,
+   "wall": "#ebe7df",
+   "roof": "flat",
+   "roofc": "#8f979c",
+   "style": "balcony"
+  },
+  {
+   "name": "Club Med Tignes",
+   "lat": 45.4553,
+   "lon": 6.89765,
+   "floors": 8,
+   "wall": "#6f564b",
+   "roof": "flat",
+   "roofc": "#8f979c",
+   "style": "glass"
+  },
+  {
+   "name": "Val Claret foot of Bollin",
+   "lat": 45.453329,
+   "lon": 6.898564,
+   "floors": 7,
+   "wall": "#4f3a2e",
+   "roof": "flat",
+   "roofc": "#8f979c",
+   "style": "balcony"
+  },
+  {
+   "name": "Le Génépy",
+   "lat": 45.509789,
+   "lon": 6.919759,
+   "floors": 4,
+   "wall": "#ece6da",
+   "roof": "gable",
+   "roofc": "#8b8d8c",
+   "style": "balcony"
+  },
+  {
+   "name": "Église Saint-Jacques",
+   "lat": 45.4964,
+   "lon": 6.92622,
+   "floors": 2,
+   "wall": "#cfc9bd",
+   "roof": "gable",
+   "roofc": "#7d7a74",
+   "style": "render",
+   "tower": "spire"
+  },
+  {
+   "name": "Église des Brévières",
+   "lat": 45.50779,
+   "lon": 6.92013,
+   "floors": 2,
+   "wall": "#e8dcc0",
+   "roof": "gable",
+   "roofc": "#8b8d8c",
+   "style": "render",
+   "tower": "dome"
+  }
+ ]
+}

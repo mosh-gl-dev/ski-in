@@ -1,0 +1,365 @@
+{
+ "key": "areches",
+ "id": "747cf313a008",
+ "title": "Arêches-Beaufort",
+ "he": "ארש בופור",
+ "km": 41.0,
+ "also": [
+  "Arêches Beaufort",
+  "Arêches",
+  "Beaufort",
+  "Le Planay",
+  "Beaufortain"
+ ],
+ "villages": [
+  "Beaufort",
+  "La Bâthie"
+ ],
+ "web": "https://www.areches-beaufort.com",
+ "middle": [
+  45.66223,
+  6.54793
+ ],
+ "heights_m": [
+  1018.1,
+  2329.2
+ ],
+ "box": {
+  "south": 45.6391,
+  "north": 45.6853,
+  "west": 6.5249,
+  "east": 6.571
+ },
+ "lifts": [
+  {
+   "name": "TKE - Forclaz",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 2270,
+   "from_m": 2073,
+   "to_m": 2073,
+   "a": [
+    45.64658,
+    6.56039
+   ],
+   "b": [
+    45.64658,
+    6.56039
+   ]
+  },
+  {
+   "name": "Le Bois",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 1870,
+   "from_m": 1212,
+   "to_m": 1735,
+   "a": [
+    45.67097,
+    6.54155
+   ],
+   "b": [
+    45.66605,
+    6.56453
+   ]
+  },
+  {
+   "name": "TSD4 - Grand Mont",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1818,
+   "from_m": 1022,
+   "to_m": 1709,
+   "a": [
+    45.68529,
+    6.5659
+   ],
+   "b": [
+    45.66897,
+    6.56612
+   ]
+  },
+  {
+   "name": "TSF4 - Les Bonnets Rouges",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1700,
+   "from_m": 1671,
+   "to_m": 2042,
+   "a": [
+    45.66824,
+    6.56876
+   ],
+   "b": [
+    45.65363,
+    6.56238
+   ]
+  },
+  {
+   "name": "TSD4 - Piapolay",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1632,
+   "from_m": 1199,
+   "to_m": 1873,
+   "a": [
+    45.67143,
+    6.5413
+   ],
+   "b": [
+    45.65765,
+    6.53414
+   ]
+  },
+  {
+   "name": "TSF4 - Combettes",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1421,
+   "from_m": 1716,
+   "to_m": 2132,
+   "a": [
+    45.66107,
+    6.53775
+   ],
+   "b": [
+    45.64958,
+    6.52981
+   ]
+  },
+  {
+   "name": "TKD - Grangettes",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 998,
+   "from_m": 1902,
+   "to_m": 2109,
+   "a": [
+    45.65428,
+    6.56829
+   ],
+   "b": [
+    45.64843,
+    6.55868
+   ]
+  },
+  {
+   "name": "Grande Combe",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 882,
+   "from_m": 1861,
+   "to_m": 2093,
+   "a": [
+    45.65573,
+    6.53388
+   ],
+   "b": [
+    45.65055,
+    6.52537
+   ]
+  },
+  {
+   "name": "TKD - Rognoux",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 800,
+   "from_m": 1912,
+   "to_m": 2080,
+   "a": [
+    45.64729,
+    6.56989
+   ],
+   "b": [
+    45.64596,
+    6.56009
+   ]
+  },
+  {
+   "name": "TKE - Tronchet",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 697,
+   "from_m": 1212,
+   "to_m": 1344,
+   "a": [
+    45.67185,
+    6.53948
+   ],
+   "b": [
+    45.66837,
+    6.53204
+   ]
+  },
+  {
+   "name": "TKD - Cuvy",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 376,
+   "from_m": 1675,
+   "to_m": 1752,
+   "a": [
+    45.66761,
+    6.56846
+   ],
+   "b": [
+    45.66522,
+    6.56505
+   ]
+  },
+  {
+   "name": "TKE - Pauses",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 303,
+   "from_m": 1212,
+   "to_m": 1257,
+   "a": [
+    45.67191,
+    6.53941
+   ],
+   "b": [
+    45.6704,
+    6.53618
+   ]
+  },
+  {
+   "name": "TKD - Lutins",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 179,
+   "from_m": 1706,
+   "to_m": 1721,
+   "a": [
+    45.66847,
+    6.56538
+   ],
+   "b": [
+    45.66691,
+    6.56482
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 90,
+   "from_m": 1201,
+   "to_m": 1192,
+   "a": [
+    45.67289,
+    6.54
+   ],
+   "b": [
+    45.67305,
+    6.54113
+   ]
+  },
+  {
+   "name": "Jardin d'Enfants",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 41,
+   "from_m": 1193,
+   "to_m": 1191,
+   "a": [
+    45.67212,
+    6.54151
+   ],
+   "b": [
+    45.67249,
+    6.5415
+   ]
+  }
+ ],
+ "runs": [
+  "Belle étoile (intermediate)",
+  "Bonne Combe (intermediate)",
+  "Bonnets Rouges (easy)",
+  "Boulevard de Liaison (easy)",
+  "Combe de Perche (intermediate)",
+  "Combe des Chasseurs (intermediate)",
+  "Freeride du Roc Blanc 1 (freeride)",
+  "Freeride du Roc Blanc 1, Freeride du Roc Blanc 2 (freeride)",
+  "Freeride du Roc Blanc 2 (freeride)",
+  "Grand Mont (advanced)",
+  "Grande Combe (easy)",
+  "Grangette (easy)",
+  "L'Alpage (easy)",
+  "L'écharté (easy)",
+  "L'écharté, Combe de Perche (easy)",
+  "La Forclaz (intermediate)",
+  "La Platte (intermediate)",
+  "La noire (advanced)",
+  "Lac rouge (advanced)",
+  "Le Grand Rognoux (intermediate)",
+  "Les Pauses (novice)",
+  "Les Perches (intermediate)",
+  "Liaison Perches (intermediate)",
+  "Lutins (novice)",
+  "Légette (intermediate)",
+  "Marie Bochet (intermediate)",
+  "Marmottes (easy)",
+  "Papillon (easy)",
+  "Pas des vaches (intermediate)",
+  "Perdrix (easy)",
+  "Piapolay (intermediate)",
+  "Roc Blanc (intermediate)",
+  "Sarrazine (easy)",
+  "Sarrazine, L'Alpage (easy)",
+  "Solaret (easy)",
+  "Stade de slalom (easy)",
+  "Super Noire (advanced)",
+  "Télécabine du Bois (freeride)",
+  "Télésiège de Piapolay (freeride)",
+  "Tétras (intermediate)",
+  "Variante Grande Combe (easy)",
+  "Variante Piapolay (easy)",
+  "Variante Roc Blanc (intermediate)"
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "_about": "What was found by hand about this resort: the names of its lifts in Hebrew, and the colours of the cabins and houses that were seen on photos. Sources: docs/SOURCES.md.",
+ "lifts": {
+  "Planaibahn I": {"he": "פלאנאי 1", "colour": "#e8b51f"},
+  "Planaibahn II": {"he": "פלאנאי 2", "colour": "#e8b51f"},
+  "Planai West I": {"he": "פלאנאי וסט 1"},
+  "Planai West II": {"he": "פלאנאי וסט 2"},
+  "Hochwurzen 1": {"he": "הוכוורצן 1"},
+  "Hochwurzen 2": {"he": "הוכוורצן 2"},
+  "Gipfelbahn Hochwurzen": {"he": "הוכוורצן גיפפל"},
+  "Rohrmoos I": {"he": "רוהרמוס 1"},
+  "Rohrmoos II": {"he": "רוהרמוס 2"},
+  "Obertalbahn": {"he": "אוברטאל"},
+  "Preunegg Jet": {"he": "פרוינג ג'ט"},
+  "Silver Jet": {"he": "סילבר ג'ט"},
+  "Senderbahn": {"he": "זנדרבאן"},
+  "Hauser Kaiblingbahn": {"he": "האוזר קייבלינג"},
+  "Schladminger Tauern Seilbahn": {"he": "רכבל הטאוארן"},
+  "Fageralmbahn": {"he": "פאגראלם"},
+  "Rittisbergbahn": {"he": "ריטיסברג"},
+  "Schoberbahn": {"he": "שובר"},
+  "Kaiblinggrat": {"he": "קייבלינגגראט"},
+  "Kaibling 6er": {"he": "קייבלינג 6"},
+  "Alm 6er": {"he": "אלם 6"},
+  "Mitterhausalm I": {"he": "מיטרהאוזאלם 1"},
+  "Mitterhausalm II": {"he": "מיטרהאוזאלם 2"},
+  "Höfi-Express I": {"he": "הפי אקספרס 1"},
+  "Höfi-Express II": {"he": "הפי אקספרס 2"},
+  "Burgstallalmbahn": {"he": "בורגשטאלאלם"},
+  "Märchenwiesebahn": {"he": "מרכנוויזה"},
+  "Lärchkogelbahn": {"he": "לרכקוגל"},
+  "Fastenberg 6er": {"he": "פאסטנברג 6"},
+  "Gasselhöhe II": {"he": "גאסלהוהה"},
+  "Sepp'n Jet Reiteralm II": {"he": "זפן ג'ט"},
+  "Gipfelbahn": {"he": "גיפפלבאן"}
+ },
+ "palettes": [
+  {
+   "name": "Schladming centre",
+   "lat": 47.3937,
+   "lon": 13.6885,
+   "km": 0.2,
+   "style": "render",
+   "walls": [
+    "#f5ead0",
+    "#f0d58c",
+    "#e9b79a",
+    "#ffffff",
+    "#dfe3d2",
+    "#f2e2b4"
+   ]
+  }
+ ]
+}

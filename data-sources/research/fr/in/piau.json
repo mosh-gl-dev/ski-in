@@ -1,0 +1,229 @@
+{
+ "key": "piau",
+ "id": "023d64ef6004",
+ "title": "Piau-Engaly",
+ "he": "פיו אנגלי",
+ "km": 32.2,
+ "also": [
+  "Piau",
+  "Aragnouet"
+ ],
+ "villages": [
+  "Aragnouet"
+ ],
+ "web": "https://www.n-py.com/fr/piau",
+ "middle": [
+  42.77664,
+  0.16119
+ ],
+ "heights_m": [
+  1497.9,
+  2530.3
+ ],
+ "box": {
+  "south": 42.7668,
+  "north": 42.7865,
+  "west": 0.1405,
+  "east": 0.1819
+ },
+ "lifts": [
+  {
+   "name": "Pic de Piau",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1932,
+   "from_m": 1859,
+   "to_m": 2526,
+   "a": [
+    42.78225,
+    0.1597
+   ],
+   "b": [
+    42.76819,
+    0.14581
+   ]
+  },
+  {
+   "name": "Engaly",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1105,
+   "from_m": 1762,
+   "to_m": 2113,
+   "a": [
+    42.78273,
+    0.16688
+   ],
+   "b": [
+    42.7737,
+    0.16127
+   ]
+  },
+  {
+   "name": "Campbielh",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 922,
+   "from_m": 1864,
+   "to_m": 2186,
+   "a": [
+    42.78276,
+    0.1579
+   ],
+   "b": [
+    42.7778,
+    0.14886
+   ]
+  },
+  {
+   "name": "Mouscades",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 654,
+   "from_m": 1823,
+   "to_m": 1959,
+   "a": [
+    42.78612,
+    0.15053
+   ],
+   "b": [
+    42.78108,
+    0.15465
+   ]
+  },
+  {
+   "name": "Lac",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 643,
+   "from_m": 1862,
+   "to_m": 2011,
+   "a": [
+    42.78255,
+    0.15828
+   ],
+   "b": [
+    42.77759,
+    0.15428
+   ]
+  },
+  {
+   "name": "Marmottes 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 184,
+   "from_m": 1870,
+   "to_m": 1895,
+   "a": [
+    42.78307,
+    0.15599
+   ],
+   "b": [
+    42.78403,
+    0.15415
+   ]
+  },
+  {
+   "name": "Marmottes 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 184,
+   "from_m": 1870,
+   "to_m": 1894,
+   "a": [
+    42.78311,
+    0.15602
+   ],
+   "b": [
+    42.78407,
+    0.15419
+   ]
+  },
+  {
+   "name": "Mouscades",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 149,
+   "from_m": 1835,
+   "to_m": 1822,
+   "a": [
+    42.78653,
+    0.15301
+   ],
+   "b": [
+    42.78651,
+    0.15119
+   ]
+  }
+ ],
+ "runs": [
+  "3 ruisseaux (easy)",
+  "Arnica (intermediate)",
+  "Badet (easy)",
+  "Bd. des skieurs (easy)",
+  "Chardons (easy)",
+  "Col (easy)",
+  "Combe Engaly (easy)",
+  "Combe du Piau (easy)",
+  "Combe du Piau, Piau (easy)",
+  "Coume Longue (intermediate)",
+  "Edelweiss (novice)",
+  "Edelweiss, École (novice)",
+  "Fontaine (easy)",
+  "Forêt (intermediate)",
+  "Grande bleue (easy)",
+  "Grives (easy)",
+  "Isards (novice)",
+  "Kamikase (intermediate)",
+  "Kamikase, Combe Engaly (easy)",
+  "Laquette (easy)",
+  "Lucifer (intermediate)",
+  "Ludette (easy)",
+  "Lys (easy)",
+  "Marmottes (novice)",
+  "Mephisto (advanced)",
+  "Myrtilles (advanced)",
+  "Parc (intermediate)",
+  "Perce-neige (easy)",
+  "Perdreaux (advanced)",
+  "Piau (advanced)",
+  "Ramondia (intermediate)",
+  "Samba (advanced)",
+  "Sarrous (None)",
+  "Sarrous (easy)",
+  "Solecou (advanced)",
+  "Tetras (advanced)",
+  "canyon (easy)",
+  "l'Auroise (intermediate)",
+  "rhodos (intermediate)",
+  "skitour: Envers du Pic de Piau (easy)",
+  "skitour: Envers du Pic de Piau, Badet (easy)",
+  "skitour: Soum des Salettes, skitour: Envers du Pic de Piau, Badet (easy)",
+  "tours (easy)",
+  "École (novice)"
+ ]
+}

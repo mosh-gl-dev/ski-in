@@ -1,0 +1,33 @@
+{
+ "_about": "What was found by hand about this resort: the names of its lifts in Hebrew, and the colours of the cabins and houses that were seen on photos. Sources: docs/SOURCES.md.",
+ "lifts": {
+  "Ahornbahn": {"he": "אהורן-באן", "colour": "#e9c32a", "seats": 160, "kind": "tram"},
+  "150er Tux": {"he": "טוקס 150", "seats": 150, "kind": "tram"},
+  "Penkenbahn": {"he": "פנקן-באן", "seats": 24, "kind": "big"},
+  "Kombibahn Penken": {"he": "קומביבאן פנקן"},
+  "Möslbahn I": {"he": "מזל 1"},
+  "Möslbahn II": {"he": "מזל 2"},
+  "Horbergbahn": {"he": "הורברג"},
+  "Finkenberger Almbahn I": {"he": "פינקנברגר אלמבאן 1"},
+  "Finkenberger Almbahn II": {"he": "פינקנברגר אלמבאן 2"},
+  "Rastkogelbahn": {"he": "ראסטקוגל"},
+  "Eggalmbahn": {"he": "אגאלם"},
+  "Eggalm Nord": {"he": "אגאלם צפון"},
+  "8er Ahorn": {"he": "אהורן 8"},
+  "8er Tappenalmbahn": {"he": "טאפנאלם"},
+  "8er Horbergjoch": {"he": "הורברגיוך"},
+  "6er Lämmerbichl": {"he": "למרביכל"},
+  "6er Katzenmoos": {"he": "קאצנמוס"},
+  "6er Gerent": {"he": "גרנט"},
+  "6er Wanglspitz": {"he": "ואנגלשפיץ"},
+  "6er Unterbergalm": {"he": "אונטרברגאלם"},
+  "6er Ebenwald": {"he": "אבנוואלד"},
+  "6er Knorren": {"he": "קנורן"},
+  "6er Schneekar": {"he": "שנקאר"},
+  "Lattenalm": {"he": "לאטנאלם"},
+  "4er Nordhang": {"he": "נורדהאנג"},
+  "4er Sunjet": {"he": "סאנג'ט"},
+  "Penken-Express": {"he": "פנקן אקספרס"},
+  "4er Lärchwald-Express": {"he": "לרכוואלד אקספרס"}
+ }
+}

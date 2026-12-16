@@ -1,0 +1,349 @@
+{
+ "key": "luchon",
+ "id": "61e9740bdc4f",
+ "title": "Luchon-Superbagnères",
+ "he": "לושון – סופרבנייר",
+ "km": 30.1,
+ "also": [
+  "Superbagnères",
+  "Bagnères-de-Luchon",
+  "Luchon"
+ ],
+ "villages": [
+  "Bagnères-de-Luchon",
+  "Castillon-De-Larboust",
+  "Saint-Aventin"
+ ],
+ "web": "https://www.haute-garonne-montagne.com/en/luchon-superbagneres-winter/",
+ "middle": [
+  42.773,
+  0.56603
+ ],
+ "heights_m": [
+  635.1,
+  2123.7
+ ],
+ "box": {
+  "south": 42.7581,
+  "north": 42.7879,
+  "west": 0.5412,
+  "east": 0.5909
+ },
+ "lifts": [
+  {
+   "name": "Crémaillère Express",
+   "ref": null,
+   "type": "gondola",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 2367,
+   "from_m": 635,
+   "to_m": 1785,
+   "a": [
+    42.78793,
+    0.59088
+   ],
+   "b": [
+    42.76855,
+    0.57896
+   ]
+  },
+  {
+   "name": "Céciré Express",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1810,
+   "from_m": 1466,
+   "to_m": 2124,
+   "a": [
+    42.77017,
+    0.56349
+   ],
+   "b": [
+    42.76397,
+    0.54301
+   ]
+  },
+  {
+   "name": "Hount-Estrete",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": false,
+   "status": "operating",
+   "m": 1364,
+   "from_m": 1550,
+   "to_m": 2117,
+   "a": [
+    42.77138,
+    0.55515
+   ],
+   "b": [
+    42.7639,
+    0.54194
+   ]
+  },
+  {
+   "name": "Arbesquens",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1141,
+   "from_m": 1466,
+   "to_m": 1816,
+   "a": [
+    42.77036,
+    0.56468
+   ],
+   "b": [
+    42.76344,
+    0.57499
+   ]
+  },
+  {
+   "name": "Lac",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1088,
+   "from_m": 1459,
+   "to_m": 1788,
+   "a": [
+    42.77062,
+    0.5635
+   ],
+   "b": [
+    42.76892,
+    0.57662
+   ]
+  },
+  {
+   "name": "Record",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 866,
+   "from_m": 1464,
+   "to_m": 1796,
+   "a": [
+    42.77732,
+    0.57869
+   ],
+   "b": [
+    42.76958,
+    0.57768
+   ]
+  },
+  {
+   "name": "Crabioules",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 730,
+   "from_m": 1600,
+   "to_m": 1817,
+   "a": [
+    42.76521,
+    0.58535
+   ],
+   "b": [
+    42.76348,
+    0.57674
+   ]
+  },
+  {
+   "name": "Arbesquens",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 712,
+   "from_m": 1514,
+   "to_m": 1846,
+   "a": [
+    42.76881,
+    0.56609
+   ],
+   "b": [
+    42.76246,
+    0.56504
+   ]
+  },
+  {
+   "name": "Téchous",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 447,
+   "from_m": 1569,
+   "to_m": 1694,
+   "a": [
+    42.76387,
+    0.58806
+   ],
+   "b": [
+    42.76135,
+    0.5838
+   ]
+  },
+  {
+   "name": "Renards",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 297,
+   "from_m": 1708,
+   "to_m": 1792,
+   "a": [
+    42.77052,
+    0.57396
+   ],
+   "b": [
+    42.76982,
+    0.57746
+   ]
+  },
+  {
+   "name": "Baby",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 160,
+   "from_m": 1754,
+   "to_m": 1794,
+   "a": [
+    42.76992,
+    0.57535
+   ],
+   "b": [
+    42.76977,
+    0.5773
+   ]
+  },
+  {
+   "name": "Mouflets",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 71,
+   "from_m": 1782,
+   "to_m": 1789,
+   "a": [
+    42.77011,
+    0.57794
+   ],
+   "b": [
+    42.76958,
+    0.57841
+   ]
+  },
+  {
+   "name": "École",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 58,
+   "from_m": 1778,
+   "to_m": 1785,
+   "a": [
+    42.77026,
+    0.57694
+   ],
+   "b": [
+    42.7701,
+    0.57761
+   ]
+  },
+  {
+   "name": "Tapis ESF",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 28,
+   "from_m": 1793,
+   "to_m": 1796,
+   "a": [
+    42.76958,
+    0.57827
+   ],
+   "b": [
+    42.76947,
+    0.57796
+   ]
+  }
+ ],
+ "runs": [
+  "Baby (easy)",
+  "Balade du Lac (easy)",
+  "Bigourdan (easy)",
+  "Bois des Coqs (advanced)",
+  "Bois des Coqs, entrée bois des coqs (advanced)",
+  "Cabane (easy)",
+  "Campistrous (intermediate)",
+  "Chemin des Biches (easy)",
+  "Coumes (easy)",
+  "Espace débutant (novice)",
+  "Esquiros (advanced)",
+  "Estives (novice)",
+  "Estives depuis plateau (novice)",
+  "Estives, Cabane (novice)",
+  "Estives, Téchous (novice)",
+  "Faucon (novice)",
+  "Gouron (advanced)",
+  "Hount Estrete (intermediate)",
+  "Hount-Estrete (intermediate)",
+  "La Record (intermediate)",
+  "Lac (easy)",
+  "Lafforgue (intermediate)",
+  "Les Marmottes (easy)",
+  "Les Marmottes, Les Dames (intermediate)",
+  "Les Marmottes, Marmottes (easy)",
+  "Les Marmottes, Sarrats (easy)",
+  "Loutres (novice)",
+  "Marmottes (easy)",
+  "Piste à Doudou (easy)",
+  "Renards (easy)",
+  "Renards, La Record (easy)",
+  "Sarnailles (easy)",
+  "Sarrats (advanced)",
+  "Talweg (intermediate)",
+  "Tapis (None)",
+  "Traversée des Marmottes (easy)",
+  "Traversée des Marmottes, Gouron (easy)",
+  "Tremplin (easy)",
+  "Tunnel (easy)",
+  "Tunnel (novice)",
+  "Tunnel, Estives (novice)",
+  "Téchous (easy)",
+  "Tétras (advanced)",
+  "Violettes (advanced)",
+  "entrée bois des coqs (advanced)",
+  "École (None)",
+  "École (novice)"
+ ]
+}

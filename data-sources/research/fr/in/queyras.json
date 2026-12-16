@@ -1,0 +1,832 @@
+{
+ "key": "queyras",
+ "id": "e1d85a6a8dbb",
+ "title": "Queyras",
+ "he": "קיירה",
+ "km": 92.0,
+ "also": [
+  "Queyras - Molines/Saint-Véran",
+  "Queyras - Haut-Guil (Abriès)",
+  "Queyras - Ceillac",
+  "Queyras - Arvieux",
+  "Queyras - Aiguilles",
+  "Queyras – Molines / Saint-Véran",
+  "Molines-en-Queyras",
+  "Saint-Véran",
+  "Beauregard",
+  "Queyras – Abriès",
+  "Abriès",
+  "Haut-Guil",
+  "Ristolas"
+ ],
+ "villages": [
+  "Molines-En-Queyras",
+  "Saint-Véran",
+  "Abriès",
+  "Aiguilles",
+  "Ristolas",
+  "Ceillac",
+  "Arvieux",
+  "Cervières",
+  "Château-Ville-Vieille"
+ ],
+ "web": "https://www.queyras.ski/",
+ "middle": [
+  44.71845,
+  6.84568
+ ],
+ "heights_m": [
+  1448.6,
+  2805.2
+ ],
+ "box": {
+  "south": 44.62,
+  "north": 44.8169,
+  "west": 6.722,
+  "east": 6.9694
+ },
+ "lifts": [
+  {
+   "name": "Sainte-Anne",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1712,
+   "from_m": 2054,
+   "to_m": 2425,
+   "a": [
+    44.636,
+    6.79699
+   ],
+   "b": [
+    44.62288,
+    6.80797
+   ]
+  },
+  {
+   "name": "Cassettes",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1438,
+   "from_m": 2133,
+   "to_m": 2583,
+   "a": [
+    44.70511,
+    6.86749
+   ],
+   "b": [
+    44.70827,
+    6.88512
+   ]
+  },
+  {
+   "name": "TKD1 Ruibon",
+   "ref": "A3",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1417,
+   "from_m": 1884,
+   "to_m": 2400,
+   "a": [
+    44.7985,
+    6.93772
+   ],
+   "b": [
+    44.79946,
+    6.95561
+   ]
+  },
+  {
+   "name": "Pré Girardin",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1309,
+   "from_m": 1693,
+   "to_m": 2086,
+   "a": [
+    44.64859,
+    6.79261
+   ],
+   "b": [
+    44.63776,
+    6.79904
+   ]
+  },
+  {
+   "name": "TSD6 Gilly",
+   "ref": "A1",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1304,
+   "from_m": 1549,
+   "to_m": 2014,
+   "a": [
+    44.79114,
+    6.92976
+   ],
+   "b": [
+    44.79372,
+    6.94586
+   ]
+  },
+  {
+   "name": "Praloupet",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1302,
+   "from_m": 2054,
+   "to_m": 2444,
+   "a": [
+    44.63603,
+    6.79704
+   ],
+   "b": [
+    44.6301,
+    6.80946
+   ]
+  },
+  {
+   "name": "Beauregard 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1234,
+   "from_m": 1982,
+   "to_m": 2438,
+   "a": [
+    44.71652,
+    6.85832
+   ],
+   "b": [
+    44.71451,
+    6.87307
+   ]
+  },
+  {
+   "name": "Burge",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1227,
+   "from_m": 1742,
+   "to_m": 2076,
+   "a": [
+    44.72054,
+    6.84791
+   ],
+   "b": [
+    44.71516,
+    6.86144
+   ]
+  },
+  {
+   "name": "TKD1 Colette",
+   "ref": "A4",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1097,
+   "from_m": 2020,
+   "to_m": 2363,
+   "a": [
+    44.79354,
+    6.94665
+   ],
+   "b": [
+    44.79471,
+    6.96045
+   ]
+  },
+  {
+   "name": "Catinat",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1083,
+   "from_m": 1835,
+   "to_m": 2104,
+   "a": [
+    44.78283,
+    6.74524
+   ],
+   "b": [
+    44.77733,
+    6.75648
+   ]
+  },
+  {
+   "name": "Grand Serre",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1081,
+   "from_m": 2409,
+   "to_m": 2805,
+   "a": [
+    44.70236,
+    6.88575
+   ],
+   "b": [
+    44.704,
+    6.89921
+   ]
+  },
+  {
+   "name": "TKE1 Brune A6",
+   "ref": "A6",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1080,
+   "from_m": 1666,
+   "to_m": 1994,
+   "a": [
+    44.816,
+    6.941
+   ],
+   "b": [
+    44.8064,
+    6.94298
+   ]
+  },
+  {
+   "name": "Clot",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1014,
+   "from_m": 1837,
+   "to_m": 2105,
+   "a": [
+    44.78275,
+    6.7453
+   ],
+   "b": [
+    44.7776,
+    6.75582
+   ]
+  },
+  {
+   "name": "TKD1 Aiguiller",
+   "ref": "A5",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 940,
+   "from_m": 2013,
+   "to_m": 2256,
+   "a": [
+    44.79284,
+    6.94674
+   ],
+   "b": [
+    44.79126,
+    6.95813
+   ]
+  },
+  {
+   "name": "Beauregard 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 914,
+   "from_m": 1982,
+   "to_m": 2292,
+   "a": [
+    44.71648,
+    6.85831
+   ],
+   "b": [
+    44.71352,
+    6.86908
+   ]
+  },
+  {
+   "name": "Amoureux",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 880,
+   "from_m": 1776,
+   "to_m": 2030,
+   "a": [
+    44.72006,
+    6.84982
+   ],
+   "b": [
+    44.71731,
+    6.86025
+   ]
+  },
+  {
+   "name": "Sainte-Marie-Madeleine",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 845,
+   "from_m": 2032,
+   "to_m": 2270,
+   "a": [
+    44.70438,
+    6.86137
+   ],
+   "b": [
+    44.70767,
+    6.87092
+   ]
+  },
+  {
+   "name": "Preyts",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 814,
+   "from_m": 1692,
+   "to_m": 1786,
+   "a": [
+    44.78259,
+    6.73558
+   ],
+   "b": [
+    44.78951,
+    6.73789
+   ]
+  },
+  {
+   "name": "Revue",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": false,
+   "status": "operating",
+   "m": 706,
+   "from_m": 1692,
+   "to_m": 1834,
+   "a": [
+    44.78194,
+    6.73598
+   ],
+   "b": [
+    44.78235,
+    6.7449
+   ]
+  },
+  {
+   "name": "Mélézet",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 525,
+   "from_m": 1691,
+   "to_m": 1792,
+   "a": [
+    44.6491,
+    6.7924
+   ],
+   "b": [
+    44.6489,
+    6.79902
+   ]
+  },
+  {
+   "name": "Bouticari 1",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 468,
+   "from_m": 2066,
+   "to_m": 2206,
+   "a": [
+    44.70197,
+    6.86745
+   ],
+   "b": [
+    44.70377,
+    6.8728
+   ]
+  },
+  {
+   "name": "Serre",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 429,
+   "from_m": 1692,
+   "to_m": 1762,
+   "a": [
+    44.78242,
+    6.73559
+   ],
+   "b": [
+    44.78366,
+    6.74074
+   ]
+  },
+  {
+   "name": "Bouticari 2",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 404,
+   "from_m": 2067,
+   "to_m": 2179,
+   "a": [
+    44.702,
+    6.86743
+   ],
+   "b": [
+    44.70358,
+    6.87203
+   ]
+  },
+  {
+   "name": "Troïka",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 310,
+   "from_m": 1739,
+   "to_m": 1787,
+   "a": [
+    44.72144,
+    6.84767
+   ],
+   "b": [
+    44.72122,
+    6.85139
+   ]
+  },
+  {
+   "name": "Moulin",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 275,
+   "from_m": 1883,
+   "to_m": 1942,
+   "a": [
+    44.72393,
+    6.86148
+   ],
+   "b": [
+    44.72146,
+    6.86139
+   ]
+  },
+  {
+   "name": "Cascade",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 274,
+   "from_m": 1688,
+   "to_m": 1734,
+   "a": [
+    44.64941,
+    6.79215
+   ],
+   "b": [
+    44.64945,
+    6.79562
+   ]
+  },
+  {
+   "name": "Torres",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 249,
+   "from_m": 1742,
+   "to_m": 1785,
+   "a": [
+    44.72091,
+    6.84786
+   ],
+   "b": [
+    44.72104,
+    6.85101
+   ]
+  },
+  {
+   "name": "Pignée",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 222,
+   "from_m": 1450,
+   "to_m": 1470,
+   "a": [
+    44.77727,
+    6.86317
+   ],
+   "b": [
+    44.77531,
+    6.86261
+   ]
+  },
+  {
+   "name": "TKD1 Tempanel",
+   "ref": "A2",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 219,
+   "from_m": 1551,
+   "to_m": 1600,
+   "a": [
+    44.79005,
+    6.93055
+   ],
+   "b": [
+    44.79042,
+    6.93328
+   ]
+  },
+  {
+   "name": "Devez 2",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 145,
+   "from_m": 1451,
+   "to_m": 1472,
+   "a": [
+    44.77704,
+    6.86377
+   ],
+   "b": [
+    44.77574,
+    6.86359
+   ]
+  },
+  {
+   "name": "Tourres",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 123,
+   "from_m": 1652,
+   "to_m": 1667,
+   "a": [
+    44.6696,
+    6.77812
+   ],
+   "b": [
+    44.67063,
+    6.7787
+   ]
+  },
+  {
+   "name": "Auche",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 109,
+   "from_m": 1609,
+   "to_m": 1618,
+   "a": [
+    44.77262,
+    6.95913
+   ],
+   "b": [
+    44.77166,
+    6.95889
+   ]
+  },
+  {
+   "name": "Combettes",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 80,
+   "from_m": 1609,
+   "to_m": 1622,
+   "a": [
+    44.77263,
+    6.95829
+   ],
+   "b": [
+    44.77197,
+    6.95788
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 68,
+   "from_m": 1802,
+   "to_m": 1816,
+   "a": [
+    44.79492,
+    6.72237
+   ],
+   "b": [
+    44.79438,
+    6.72197
+   ]
+  },
+  {
+   "name": "Devez 1",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 54,
+   "from_m": 1449,
+   "to_m": 1456,
+   "a": [
+    44.77714,
+    6.86496
+   ],
+   "b": [
+    44.77671,
+    6.86465
+   ]
+  },
+  {
+   "name": "Lou Pitchounet",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 25,
+   "from_m": 2069,
+   "to_m": 2070,
+   "a": [
+    44.70187,
+    6.86772
+   ],
+   "b": [
+    44.70174,
+    6.86798
+   ]
+  }
+ ],
+ "runs": [
+  "Bambouisson (intermediate)",
+  "Bambuisson (intermediate)",
+  "Barrigart (intermediate)",
+  "Boarder Cross (expert)",
+  "Bouticari Bleu (easy)",
+  "Bouticari Rouge (intermediate)",
+  "Bouticari Vert (novice)",
+  "Chaurionde (intermediate)",
+  "Chaurionde, Le Crouzas (intermediate)",
+  "Coste Belle (advanced)",
+  "D 441 Valpreveyre (intermediate)",
+  "Drayette (easy)",
+  "Espace Découverte (novice)",
+  "Espace Luge (easy)",
+  "Espace Snowpark (easy)",
+  "Jonction Basse (novice)",
+  "L'Arbre (easy)",
+  "L'Ousselat (intermediate)",
+  "L'inglin (easy)",
+  "L'Écureuil (intermediate)",
+  "La Bergerie (easy)",
+  "La Berny (novice)",
+  "La Brune (advanced)",
+  "La Chalp (intermediate)",
+  "La Colette (intermediate)",
+  "La Draye (intermediate)",
+  "La Gaillarde (advanced)",
+  "La Gerabio (easy)",
+  "La Goudine (novice)",
+  "La Lauze (easy)",
+  "La Mandarine (intermediate)",
+  "La Montlhéry (novice)",
+  "La Muande (easy)",
+  "La Roumane (None)",
+  "La Rousse (intermediate)",
+  "La Route (novice)",
+  "La Viso (easy)",
+  "Le Chamois (intermediate)",
+  "Le Colet (intermediate)",
+  "Le Crousas (intermediate)",
+  "Le Forest (novice)",
+  "Le Gourq (easy)",
+  "Le Grand Serre (easy)",
+  "Le Lièvre (advanced)",
+  "Le Lièvre (novice)",
+  "Le Raccord (intermediate)",
+  "Le Raccord Haut (intermediate)",
+  "Le Rial (intermediate)",
+  "Le Ruibon (intermediate)",
+  "Le S du Chamois (easy)",
+  "Le Serre (novice)",
+  "Le Stade (intermediate)",
+  "Le Tétras (advanced)",
+  "Le Vallon (intermediate)",
+  "Les Bambinos (novice)",
+  "Les Casses (easy)",
+  "Les Chevreuils (intermediate)",
+  "Les Clouzeaux (easy)",
+  "Les Combettes (novice)",
+  "Les Fontinets (intermediate)",
+  "Les Garniers (novice)",
+  "Les Garniers, Saint-Claude (novice)",
+  "Les Gorges (novice)",
+  "Les Grangettes (novice)",
+  "Les Jockeys (intermediate)",
+  "Les Jockeys (novice)",
+  "Les Marmottes (novice)",
+  "Les Pylônes (intermediate)",
+  "Les Ramiers (novice)",
+  "Les Rhodos (easy)",
+  "Les Ribettes (easy)",
+  "Les Sagnières (intermediate)",
+  "Les Tourres (novice)",
+  "Les lampions (easy)",
+  "Luge tous petits (novice)",
+  "Ponsole (intermediate)",
+  "Pra Loupet (intermediate)",
+  "Pra Loupet, Sainte-Anne (easy)",
+  "Pré Girardin (intermediate)",
+  "Pré Girardin, Le Crousas (intermediate)",
+  "Pré Girardin, Retour Ceillac (easy)",
+  "Pré Méan (intermediate)",
+  "Raccord de l'étang (intermediate)",
+  "Retour Ceillac (easy)",
+  "Rogger Miegge (easy)",
+  "Rogger Miegge (novice)",
+  "Rogger Miegge, La Rousse (easy)",
+  "Rousine (intermediate)",
+  "Saint-Claude (novice)",
+  "Sainte-Anne (easy)",
+  "Ski tous petits (novice)",
+  "Slalom (easy)",
+  "Souliers, La Route (novice)",
+  "Tempanel 1 (novice)",
+  "Tempanel 2 (novice)",
+  "Valpreveyre (intermediate)"
+ ]
+}

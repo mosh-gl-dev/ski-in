@@ -1,0 +1,463 @@
+{
+ "key": "portes_du_soleil",
+ "status": "open",
+ "status_note": "Season 2026/27: Avoriaz open from 11 Dec 2026, the Swiss side from 18 Dec, the other French resorts from 19 Dec, until 18 April 2027.",
+ "official_km": 600,
+ "official_lifts": 196,
+ "map_errors": [
+  "La Pointe (46.16453,6.65769 to 46.16829,6.64692) is operating on the map; replaced in 2026 by the moved Grains d'Or lift = Pointe Chery Express. https://www.alti-mag.com/alti-actus/stations-de-ski-quoi-de-neuf-pour-la-saison-2026-2027",
+  "Morclan (46.26804,6.85665 to 46.27618,6.85953): 6-seat detachable since 2019, the map says 3 seats. https://www.passionportesdusoleil.com/reportage-tsd6-morclan-a-chatel/",
+  "Atray (46.1728,6.70145 to 46.16875,6.69293) is operating on the map; a specialist forum marks it as taken down and the aerial photo shows no top station. https://www.remontees-mecaniques.net/forums/index.php?showtopic=20877",
+  "Seats missing on the map: Braitaz 4, Petit Chatel 4, Troncs Express 6, Chargeau 3 (specialist list of the Portes du Soleil lifts, remontees-mecaniques.net).",
+  "Platter Corbeau at Super-Chatel (46.26479,6.86046) is among the lifts taken down in the same list; not confirmed, so no state was written.",
+  "Grand Paradis has a bubble on the map; no photo confirmed it."
+ ],
+ "signature": [
+  "Avoriaz (46.1903, 6.7745, 1800 m): dense car-free group of shingled buildings of up to about 10 storeys, honey brown to grey, steep broken roofs, on the edge of a vertical grey cliff.",
+  "Hotel des Dromonts, Avoriaz (46.18924, 6.77645, built 1966): fan-shaped plan on the aerial photo, roof ribs running out from one side, about 35 m across; height not found.",
+  "Shingled spire of Avoriaz beside the tourist office (46.19192, 6.77548), brown #8a5a3c; height not found.",
+  "Top station of the Prodains 3S (46.18741, 6.77482, 1756 m): black flat box above the cliff.",
+  "Carillon of Morgins (about 46.23730, 6.85722): open steel tower with a spiral of bells, roughly 10 m by eye, beside the grey stone church.",
+  "Lac de Montriond (46.20901, 6.72909): long lake between steep forest slopes; above it the goat hamlet Les Lindarets (46.21063, 6.77384), old wooden chalets."
+ ],
+ "facts": [
+  {
+   "about": "Prodains Express 3S",
+   "what": "3S cabins dark grey (some carry turquoise adverts)",
+   "seen": "photo",
+   "url": "https://www.portesdusoleil.com/offres/telepherique-des-prodains-avoriaz-fr-3944483/"
+  },
+  {
+   "about": "Super-Morzine",
+   "what": "cabins white / silver",
+   "seen": "photo",
+   "url": "https://www.portesdusoleil.com/offres/telecabine-de-super-morzine-avoriaz-fr-3944538/"
+  },
+  {
+   "about": "Pléney",
+   "what": "10-seat cabins black; station in black panels with a band of wood",
+   "seen": "photo",
+   "url": "https://www.portesdusoleil.com/offres/telecabine-du-pleney-morzine-fr-3831663/"
+  },
+  {
+   "about": "Nyon",
+   "what": "cable car cabin dark red with white",
+   "seen": "photo",
+   "url": "https://www.portesdusoleil.com/offres/telepherique-de-nyon-morzine-fr-3830999/"
+  },
+  {
+   "about": "Ardent",
+   "what": "cabins charcoal with white lettering Montriond",
+   "seen": "photo",
+   "url": "https://www.portesdusoleil.com/offres/telecabine-dardent-montriond-fr-3897469/"
+  },
+  {
+   "about": "Chavannes",
+   "what": "cabins red",
+   "seen": "photo",
+   "url": "https://www.lesgets.com/les-activites-a-faire-aux-gets/telecabine-des-chavannes-les-gets-fr-6909666/"
+  },
+  {
+   "about": "Mont Chéry",
+   "what": "cabins grey and blue, mixed on one rope; the blue is given",
+   "seen": "photo",
+   "url": "https://www.lesgets.com/les-activites-a-faire-aux-gets/telecabine-du-mont-chery-ete-les-gets-fr-6396178/"
+  },
+  {
+   "about": "Super-Châtel",
+   "what": "10-seat cabins black, lettered chatel",
+   "seen": "photo",
+   "url": "https://www.portesdusoleil.com/offres/telecabine-de-super-chatel-chatel-fr-3831736/"
+  },
+  {
+   "about": "Champéry - Croix de Culet",
+   "what": "cable car cabin red, 125 people",
+   "seen": "photo",
+   "url": "https://www.portesdusoleil.com/offres/telepherique-champery-croix-de-culet-champery-fr-3831109/"
+  },
+  {
+   "about": "Morgins-Foilleuse",
+   "what": "10-seat cabins black; valley station clad in wood slats",
+   "seen": "photo",
+   "url": "https://www.portesdusoleil.com/offres/telecabine-de-morgins-morgins-fr-3831557/"
+  },
+  {
+   "about": "Grande Terche",
+   "what": "cabins cream white",
+   "seen": "photo",
+   "url": "https://www.portesdusoleil.com/offres/telecabine-du-roc-denfer-saint-jean-daulps-fr-3831689/"
+  },
+  {
+   "about": "Essert",
+   "what": "cabins silver grey",
+   "seen": "photo",
+   "url": "https://www.portesdusoleil.com/offres/telecabine-de-lessert-abondance-fr-3863161/"
+  },
+  {
+   "about": "Cases",
+   "what": "black rounded station hood (2019)",
+   "seen": "photo",
+   "url": "https://www.passionportesdusoleil.com/reportage-tsd6-cases-a-avoriaz/"
+  },
+  {
+   "about": "Léchère",
+   "what": "black station hood (Bartholet, 2019)",
+   "seen": "photo",
+   "url": "https://www.passionportesdusoleil.com/chantiers-2019-tsd6-lechere-et-tsd6-cases/"
+  },
+  {
+   "about": "Lac-Intrêts",
+   "what": "black station hood (Leitner, 2023)",
+   "seen": "photo",
+   "url": "https://www.passionportesdusoleil.com/chantier-2023-tsd6-lac-intrets/"
+  },
+  {
+   "about": "Chaux Fleurie",
+   "what": "black station hood",
+   "seen": "photo",
+   "url": "https://www.portesdusoleil.com/offres/telesiege-de-chaux-fleurie-montriond-fr-3831425/"
+  },
+  {
+   "about": "Ranfoilly Express",
+   "what": "black station hood",
+   "seen": "photo",
+   "url": "https://www.lesgets.com/les-activites-a-faire-aux-gets/telesiege-ranfoilly-express-les-gets-fr-6910337/"
+  },
+  {
+   "about": "Pierre Longue",
+   "what": "station in wood and dark glass (2018)",
+   "seen": "photo",
+   "url": "https://www.passionportesdusoleil.com/reportage-tsd6-pierre-longue-a-chatel/"
+  },
+  {
+   "about": "Morclan",
+   "what": "station in wood and dark glass; 6-seat detachable since 2019 (the map says 3 seats)",
+   "seen": "photo",
+   "url": "https://www.passionportesdusoleil.com/reportage-tsd6-morclan-a-chatel/"
+  },
+  {
+   "about": "Conches",
+   "what": "station in wood and dark glass, red / orange seats (2022)",
+   "seen": "photo",
+   "url": "https://www.passionportesdusoleil.com/chantiers/2022-tsd6-conche/"
+  },
+  {
+   "about": "Linga",
+   "what": "big valley station of dark glass in a pale frame; chairlift of 2025 in place of the old gondola",
+   "seen": "photo",
+   "url": "https://www.passionportesdusoleil.com/chantiers/2025-tsd6-linga"
+  },
+  {
+   "about": "Bochasses",
+   "what": "white station hood with blue",
+   "seen": "photo",
+   "url": "https://www.passionportesdusoleil.com/reportage-tsd6-bochasses-a-morgins/"
+  },
+  {
+   "about": "Crosets",
+   "what": "white station hood with blue",
+   "seen": "photo",
+   "url": "https://www.portesdusoleil.com/offres/telesiege-crosets-les-crosets-val-dilliez-fr-3831515/"
+  },
+  {
+   "about": "Mossettes",
+   "what": "white station hood with blue: the Swiss lift; the French Mossettes shares the key and was not seen",
+   "seen": "photo",
+   "url": "https://www.portesdusoleil.com/offres/telesiege-mossettes-les-crosets-val-dilliez-fr-3831398/"
+  },
+  {
+   "about": "Chavannes Express",
+   "what": "white station with blue lettering, dark top",
+   "seen": "photo",
+   "url": "https://www.passionportesdusoleil.com/les-gets/"
+  },
+  {
+   "about": "Perrières Express",
+   "what": "silver top, band of wood",
+   "seen": "photo",
+   "url": "https://www.lesgets.com/les-activites-a-faire-aux-gets/telesiege-des-perrieres-express-les-gets-fr-6909602/"
+  },
+  {
+   "about": "Nauchets Express",
+   "what": "silver top, band of wood",
+   "seen": "photo",
+   "url": "https://www.lesgets.com/les-activites-a-faire-aux-gets/telesiege-des-nauchets-express-les-gets-fr-6910138/"
+  },
+  {
+   "about": "Pointe Chery Express",
+   "what": "silver top, band of wood: seen on the Grains d'Or lift at its old place, moved here in 2026; not seen after the move",
+   "seen": "photo",
+   "url": "https://www.lesgets.com/les-activites-a-faire-aux-gets/telesiege-des-grains-dor-express-les-gets-fr-6909988/"
+  },
+  {
+   "about": "Folliets du Golf",
+   "what": "small white hood",
+   "seen": "photo",
+   "url": "https://www.lesgets.com/les-activites-a-faire-aux-gets/telesiege-des-folliets-du-golf-les-gets-fr-6909656/"
+  },
+  {
+   "about": "La Pointe",
+   "what": "replaced: 'le telesiege 6 places des Grains d'Or a ete demonte et reinstalle a la place du telesiege de la Pointe du Chery'",
+   "seen": "text",
+   "url": "https://www.alti-mag.com/alti-actus/stations-de-ski-quoi-de-neuf-pour-la-saison-2026-2027"
+  },
+  {
+   "about": "Pointe Chery Express",
+   "what": "the Grains d'Or 6-seat detachable, reconditioned and set up again on the upper Mont Chery for winter 2026/27",
+   "seen": "text",
+   "url": "https://www.lesgets.com/nouveau-telesiege-pointe/"
+  },
+  {
+   "about": "Atray",
+   "what": "the specialist forum titles it with the dagger it uses for lifts taken down (title read in a web search only, the page was not opened: the site bars AI agents); the IGN aerial photo shows bare ground where the top station should be (46.16875, 6.69293)",
+   "seen": "text",
+   "url": "https://www.remontees-mecaniques.net/forums/index.php?showtopic=20877"
+  },
+  {
+   "about": "Hôtel Igloo",
+   "what": "front: white with wood, brown roof",
+   "seen": "photo",
+   "url": "https://www.portesdusoleil.com/offres/hotel-igloo-morzine-fr-3831067/"
+  },
+  {
+   "about": "Hôtel Le Samoyède",
+   "what": "front: dark wood, pale roof",
+   "seen": "photo",
+   "url": "https://www.portesdusoleil.com/offres/hotel-le-samoyede-morzine-fr-3831207/"
+  },
+  {
+   "about": "Hôtel Névé",
+   "what": "front: honey wood, blue-grey roof",
+   "seen": "photo",
+   "url": "https://www.portesdusoleil.com/offres/hotel-neve-morzine-fr-4284748/"
+  },
+  {
+   "about": "Hôtel Fleur des Neiges",
+   "what": "front: brown wood and white",
+   "seen": "photo",
+   "url": "https://www.portesdusoleil.com/offres/hotel-fleur-des-neiges-morzine-fr-3831380/"
+  },
+  {
+   "about": "Hôtel Le Sporting",
+   "what": "front: white on a stone base, blue-grey roof",
+   "seen": "photo",
+   "url": "https://www.portesdusoleil.com/offres/hotel-le-sporting-morzine-fr-3831576/"
+  },
+  {
+   "about": "Hôtel & Spa Le Dahu",
+   "what": "front: brown wood",
+   "seen": "photo",
+   "url": "https://www.portesdusoleil.com/offres/hotel-spa-le-dahu-morzine-fr-3831306/"
+  },
+  {
+   "about": "Hameau des Prodains",
+   "what": "front: dark and orange wood",
+   "seen": "photo",
+   "url": "https://www.portesdusoleil.com/offres/hameau-des-prodains-hotel-et-appartement-morzine-fr-3831170/"
+  },
+  {
+   "about": "Hôtel Alpen Sports",
+   "what": "front: wood, grey roof",
+   "seen": "photo",
+   "url": "https://www.lesgets.com/hebergements/hotels/loc-hotel-alpen-sports-les-gets-fr-6300258/"
+  },
+  {
+   "about": "Hôtel Bellevue",
+   "what": "front: dark wood and white",
+   "seen": "photo",
+   "url": "https://www.lesgets.com/hebergements/hotels/hotel-bellevue-les-gets-fr-6300312/"
+  },
+  {
+   "about": "Hôtel Labrador",
+   "what": "front: wood and stone, very pale roof",
+   "seen": "photo",
+   "url": "https://www.lesgets.com/hebergements/hotels/le-labrador-les-gets-fr-6300452/"
+  },
+  {
+   "about": "Hôtel Christiania",
+   "what": "front: white base, dark brown gable",
+   "seen": "photo",
+   "url": "https://www.lesgets.com/hebergements/hotels/le-christiania-les-gets-fr-6300539/"
+  },
+  {
+   "about": "Hôtel L'Alpina",
+   "what": "front: dark wood with red shutters",
+   "seen": "photo",
+   "url": "https://www.lesgets.com/hebergements/hotels/lalpina-les-gets-fr-6300605/"
+  },
+  {
+   "about": "Chalet-Hôtel La Marmotte",
+   "what": "front: orange-brown wood, pale green tin roof",
+   "seen": "photo",
+   "url": "https://www.lesgets.com/hebergements/hotels/chalet-hotel-la-marmotte-la-tapiaz-spa-les-gets-fr-6300632/"
+  },
+  {
+   "about": "Hôtel Crychar",
+   "what": "front: wood with a stone tower",
+   "seen": "photo",
+   "url": "https://www.lesgets.com/hebergements/hotels/le-crychar-hotel-spa-the-authentic-hotels-collection-les-gets-fr-6300346/"
+  },
+  {
+   "about": "Chalet-Hôtel Régina",
+   "what": "front: brown wood",
+   "seen": "photo",
+   "url": "https://www.lesgets.com/hebergements/hotels/chalet-hotel-regina-les-gets-fr-6909881/"
+  },
+  {
+   "about": "Le Chinfrey",
+   "what": "front: mint green with dark wooden balconies",
+   "seen": "photo",
+   "url": "https://www.lesgets.com/hebergements/hotels/le-chinfrey-les-gets-fr-6300327/"
+  },
+  {
+   "about": "La Grande Lanière",
+   "what": "front: white and brown",
+   "seen": "photo",
+   "url": "https://www.lesgets.com/hebergements/hotels/la-grande-laniere-les-gets-fr-6910026/"
+  },
+  {
+   "about": "Musée de la Musique Mécanique",
+   "what": "front: cream render, brown hip roof",
+   "seen": "photo",
+   "url": "https://www.portesdusoleil.com/offres/musee-de-la-musique-mecanique-les-gets-fr-3865106/"
+  },
+  {
+   "about": "Hôtel Alpaka",
+   "what": "front: white and light wood",
+   "seen": "photo",
+   "url": "https://www.portesdusoleil.com/offres/hotel-alpaka-chatel-fr-4262691/"
+  },
+  {
+   "about": "Hôtel Belalp",
+   "what": "front: honey wood with green shutters",
+   "seen": "photo",
+   "url": "https://www.portesdusoleil.com/offres/hotel-belalp-chatel-fr-4242934/"
+  },
+  {
+   "about": "Hôtel Fleur de Neige",
+   "what": "front: white with red-brown wood",
+   "seen": "photo",
+   "url": "https://www.portesdusoleil.com/offres/hotel-fleur-de-neige-chatel-fr-4245861/"
+  },
+  {
+   "about": "Forme d'O",
+   "what": "front: low flat building, dark vertical wood and glass",
+   "seen": "photo",
+   "url": "https://www.portesdusoleil.com/offres/le-centre-aquatique-forme-do-chatel-fr-3962061/"
+  },
+  {
+   "about": "Hôtel Esprit Montagne",
+   "what": "front: white and brown wood",
+   "seen": "photo",
+   "url": "https://www.portesdusoleil.com/offres/hotel-esprit-montagne-la-chapelle-dabondance-fr-3831632/"
+  },
+  {
+   "about": "Hôtel MiL8",
+   "what": "front: honey-coloured larch",
+   "seen": "photo",
+   "url": "https://www.avoriaz.com/fiche/hotel-le-mil8/"
+  },
+  {
+   "about": "Belambra Les Cimes du Soleil",
+   "what": "front: dark shingles with white",
+   "seen": "photo",
+   "url": "https://www.avoriaz.com/fiche/belambra-les-cimes-du-soleil/"
+  },
+  {
+   "about": "Office de tourisme d'Avoriaz",
+   "what": "front: shingles; the shingled spire stands beside it",
+   "seen": "photo",
+   "url": "https://www.avoriaz.com/fiche/office-de-tourisme-avoriaz-1800/"
+  },
+  {
+   "about": "La Folie Douce",
+   "what": "front: wooden chalet of two storeys, a deck and an oval bar outside",
+   "seen": "photo",
+   "url": "https://www.avoriaz.com/fiche/la-folie-douce/"
+  },
+  {
+   "about": "Mountain Lodge",
+   "what": "front: dark wood",
+   "seen": "photo",
+   "url": "https://www.portesdusoleil.com/offres/hotel-restaurant-mountain-lodge-les-crosets-val-dilliez-fr-3831535/"
+  },
+  {
+   "about": "Église de Morgins",
+   "what": "front: grey stone, slate roof, spire",
+   "seen": "photo",
+   "url": "https://www.portesdusoleil.com/offres/eglise-notre-dame-de-lassomption-de-morgins-morgins-fr-3865267/"
+  },
+  {
+   "about": "Abbaye d'Abondance",
+   "what": "front: stone church with a spire",
+   "seen": "photo",
+   "url": "https://www.portesdusoleil.com/offres/abbaye-dabondance-abondance-fr-3830825/"
+  },
+  {
+   "about": "Season 2026/27",
+   "what": "Avoriaz from 11 Dec, the Swiss side 18 Dec, the other French resorts 19 Dec, until 18 April 2027",
+   "seen": "text",
+   "url": "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/"
+  },
+  {
+   "about": "Avoriaz",
+   "what": "35 lifts, 51 pistes, 4 snowparks; whole Portes du Soleil 196 lifts and 286 pistes",
+   "seen": "text",
+   "url": "https://www.avoriaz.com/activites-hiver/ski-et-snow/horaires-et-ouvertures-du-domaine-skiable/"
+  },
+  {
+   "about": "Official size",
+   "what": "600 km and 286 pistes (other pages of the operator give 202 or 208 lifts)",
+   "seen": "text",
+   "url": "https://auvergnerhonealpes-tourisme.com/en/fiches/portes-du-soleil-ski-area"
+  },
+  {
+   "about": "Rosta, Linga, Belvédère",
+   "what": "years of the new lifts: Linga 6-seat and Rosta 8-seat 2025, Morgins gondola and Lac-Intrets 2023, Conches 2022, Belvedere 2021, Lechere, Cases and Morclan 2019, Pierre Longue 2018, Ranfoilly 2017",
+   "seen": "text",
+   "url": "https://www.passionportesdusoleil.com/chantiers/"
+  },
+  {
+   "about": "La Folie Douce party",
+   "what": "'Des 15h, la terrasse se transforme en veritable clubbing a ciel ouvert'",
+   "seen": "text",
+   "url": "https://www.avoriaz.com/fiche/la-folie-douce/"
+  },
+  {
+   "about": "Palette Avoriaz",
+   "what": "tall buildings covered in wooden shingles, honey brown where new and grey where weathered; the roofs slope",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/Category:Avoriaz"
+  },
+  {
+   "about": "Avoriaz architecture",
+   "what": "car-free village of shingled buildings, Hotel des Dromonts 1966",
+   "seen": "photo",
+   "url": "https://www.france.fr/fr/article/avoriaz-ou-larchitecture-davant-garde/"
+  },
+  {
+   "about": "Palette Morzine",
+   "what": "colours of the fronts of this village listed under its houses; roofs compared with the aerial photo",
+   "seen": "photo",
+   "url": "https://www.portesdusoleil.com/offres/hotel-le-samoyede-morzine-fr-3831207/"
+  },
+  {
+   "about": "Palette Les Gets",
+   "what": "colours of the fronts of this village listed under its houses; roofs compared with the aerial photo",
+   "seen": "photo",
+   "url": "https://www.lesgets.com/hebergements/hotels/hotel-bellevue-les-gets-fr-6300312/"
+  },
+  {
+   "about": "Palette Châtel",
+   "what": "colours of the fronts of this village listed under its houses; roofs compared with the aerial photo",
+   "seen": "photo",
+   "url": "https://www.portesdusoleil.com/offres/hotel-belalp-chatel-fr-4242934/"
+  },
+  {
+   "about": "Palette Les Crosets",
+   "what": "colours of the fronts of this village listed under its houses; roofs compared with the aerial photo",
+   "seen": "photo",
+   "url": "https://www.portesdusoleil.com/offres/hotel-restaurant-mountain-lodge-les-crosets-val-dilliez-fr-3831535/"
+  }
+ ]
+}

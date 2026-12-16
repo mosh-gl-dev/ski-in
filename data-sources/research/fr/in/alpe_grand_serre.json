@@ -1,0 +1,334 @@
+{
+ "key": "alpe_grand_serre",
+ "id": "4b3b0aaece76",
+ "title": "L'Alpe du Grand Serre",
+ "he": "אלפ דו גראן סר",
+ "km": 36.7,
+ "also": [
+  "Alpe du Grand Serre",
+  "La Morte"
+ ],
+ "villages": [
+  "La Morte",
+  "Lavaldens",
+  "Villard-St.-Christophe"
+ ],
+ "web": "https://www.alpedugrandserre.info/",
+ "middle": [
+  45.00771,
+  5.84549
+ ],
+ "heights_m": [
+  1362.8,
+  2166.4
+ ],
+ "box": {
+  "south": 44.9885,
+  "north": 45.0269,
+  "west": 5.8275,
+  "east": 5.8635
+ },
+ "lifts": [
+  {
+   "name": "Parché",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1750,
+   "from_m": 1745,
+   "to_m": 2021,
+   "a": [
+    45.00292,
+    5.84822
+   ],
+   "b": [
+    44.99165,
+    5.8333
+   ]
+  },
+  {
+   "name": "Perollier",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1292,
+   "from_m": 1791,
+   "to_m": 2166,
+   "a": [
+    45.00009,
+    5.84426
+   ],
+   "b": [
+    44.99138,
+    5.84506
+   ]
+  },
+  {
+   "name": "Serriou",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1268,
+   "from_m": 1548,
+   "to_m": 1914,
+   "a": [
+    45.01932,
+    5.85546
+   ],
+   "b": [
+    45.00939,
+    5.84757
+   ]
+  },
+  {
+   "name": "Ollière",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1081,
+   "from_m": 1789,
+   "to_m": 2026,
+   "a": [
+    44.99683,
+    5.85649
+   ],
+   "b": [
+    44.98851,
+    5.84976
+   ]
+  },
+  {
+   "name": "Cochettes 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 902,
+   "from_m": 1394,
+   "to_m": 1678,
+   "a": [
+    45.02685,
+    5.84641
+   ],
+   "b": [
+    45.01936,
+    5.85069
+   ]
+  },
+  {
+   "name": "Cloutons",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 869,
+   "from_m": 1889,
+   "to_m": 2126,
+   "a": [
+    44.99323,
+    5.82751
+   ],
+   "b": [
+    45.00032,
+    5.83211
+   ]
+  },
+  {
+   "name": "Blache",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 856,
+   "from_m": 1375,
+   "to_m": 1630,
+   "a": [
+    45.02217,
+    5.8621
+   ],
+   "b": [
+    45.01633,
+    5.85502
+   ]
+  },
+  {
+   "name": "Pâtres",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 852,
+   "from_m": 1746,
+   "to_m": 1959,
+   "a": [
+    45.0023,
+    5.84861
+   ],
+   "b": [
+    44.99495,
+    5.84784
+   ]
+  },
+  {
+   "name": "Cochettes 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 774,
+   "from_m": 1394,
+   "to_m": 1663,
+   "a": [
+    45.02682,
+    5.84636
+   ],
+   "b": [
+    45.02045,
+    5.85028
+   ]
+  },
+  {
+   "name": "Rinnes",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 769,
+   "from_m": 1383,
+   "to_m": 1627,
+   "a": [
+    45.02203,
+    5.86105
+   ],
+   "b": [
+    45.01673,
+    5.85479
+   ]
+  },
+  {
+   "name": "Portes Sud",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 580,
+   "from_m": 1741,
+   "to_m": 1930,
+   "a": [
+    45.00373,
+    5.84898
+   ],
+   "b": [
+    45.00829,
+    5.84539
+   ]
+  },
+  {
+   "name": "Baby Blache",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 211,
+   "from_m": 1386,
+   "to_m": 1424,
+   "a": [
+    45.02357,
+    5.86038
+   ],
+   "b": [
+    45.02226,
+    5.85843
+   ]
+  },
+  {
+   "name": "Bambins 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 185,
+   "from_m": 1363,
+   "to_m": 1388,
+   "a": [
+    45.02208,
+    5.86341
+   ],
+   "b": [
+    45.02114,
+    5.86147
+   ]
+  },
+  {
+   "name": "Bambins 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 163,
+   "from_m": 1363,
+   "to_m": 1383,
+   "a": [
+    45.02199,
+    5.86349
+   ],
+   "b": [
+    45.0212,
+    5.86176
+   ]
+  }
+ ],
+ "runs": [
+  "45e parallèle (easy)",
+  "Auche (intermediate)",
+  "Baby (novice)",
+  "Bambins (novice)",
+  "Bergers (easy)",
+  "Blanche (intermediate)",
+  "Clots (easy)",
+  "Combe Belle (easy)",
+  "Crêtes (easy)",
+  "Fayards (easy)",
+  "Fontaine Froide (intermediate)",
+  "Garcine (easy)",
+  "Gentianes (easy)",
+  "Grand Pré (intermediate)",
+  "Grand Vent (easy)",
+  "Jas (easy)",
+  "Jean Morel (easy)",
+  "Laudent (easy)",
+  "Lava (intermediate)",
+  "Le Mur (advanced)",
+  "Les Lacs (easy)",
+  "Les Écureuils (novice)",
+  "Marais (easy)",
+  "Marmottes (easy)",
+  "Mollaret (novice)",
+  "Puits (intermediate)",
+  "Rhodos (intermediate)",
+  "Roue (advanced)",
+  "Samby (easy)",
+  "Serriou (intermediate)",
+  "Stade (easy)",
+  "Tétras (intermediate)",
+  "Vallons (intermediate)"
+ ]
+}

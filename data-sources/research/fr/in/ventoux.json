@@ -1,0 +1,247 @@
+{
+ "key": "ventoux",
+ "id": "86bd4c4e604e",
+ "title": "Mont Ventoux",
+ "he": "מון ונטו",
+ "km": 16.8,
+ "also": [
+  "Mont Serein",
+  "Chalet Reynard (Mont Ventoux)",
+  "Mont Serein (Mont Ventoux)",
+  "Ventoux Nord"
+ ],
+ "villages": [
+  "Beaumont-Du-Ventoux",
+  "Bedoin",
+  "Brantes"
+ ],
+ "web": "https://capventouxexperiences.com/",
+ "middle": [
+  44.16833,
+  5.29208
+ ],
+ "heights_m": [
+  1387.9,
+  1812.5
+ ],
+ "box": {
+  "south": 44.152,
+  "north": 44.1847,
+  "west": 5.2594,
+  "east": 5.3247
+ },
+ "lifts": [
+  {
+   "name": "Ermitant",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 981,
+   "from_m": 1455,
+   "to_m": 1628,
+   "a": [
+    44.15197,
+    5.31546
+   ],
+   "b": [
+    44.16038,
+    5.31914
+   ]
+  },
+  {
+   "name": "Crêtes",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 979,
+   "from_m": 1416,
+   "to_m": 1809,
+   "a": [
+    44.18323,
+    5.26857
+   ],
+   "b": [
+    44.17457,
+    5.2706
+   ]
+  },
+  {
+   "name": "Signal",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 899,
+   "from_m": 1434,
+   "to_m": 1630,
+   "a": [
+    44.15265,
+    5.31953
+   ],
+   "b": [
+    44.16034,
+    5.32024
+   ]
+  },
+  {
+   "name": "Gros Pin",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 481,
+   "from_m": 1403,
+   "to_m": 1544,
+   "a": [
+    44.18406,
+    5.26989
+   ],
+   "b": [
+    44.18018,
+    5.27255
+   ]
+  },
+  {
+   "name": "Vallon",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 439,
+   "from_m": 1417,
+   "to_m": 1528,
+   "a": [
+    44.18466,
+    5.27366
+   ],
+   "b": [
+    44.18079,
+    5.27266
+   ]
+  },
+  {
+   "name": "Lisière",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 331,
+   "from_m": 1388,
+   "to_m": 1466,
+   "a": [
+    44.18319,
+    5.26277
+   ],
+   "b": [
+    44.18089,
+    5.26541
+   ]
+  },
+  {
+   "name": "Chapelle",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 245,
+   "from_m": 1392,
+   "to_m": 1458,
+   "a": [
+    44.18331,
+    5.26532
+   ],
+   "b": [
+    44.18116,
+    5.26592
+   ]
+  },
+  {
+   "name": "Petite Source",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 187,
+   "from_m": 1390,
+   "to_m": 1436,
+   "a": [
+    44.18302,
+    5.26199
+   ],
+   "b": [
+    44.18135,
+    5.26215
+   ]
+  },
+  {
+   "name": "Prairie",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 165,
+   "from_m": 1400,
+   "to_m": 1428,
+   "a": [
+    44.18277,
+    5.25965
+   ],
+   "b": [
+    44.18128,
+    5.25969
+   ]
+  },
+  {
+   "name": "Jardin d'Enfants",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 85,
+   "from_m": 1391,
+   "to_m": 1406,
+   "a": [
+    44.18295,
+    5.26128
+   ],
+   "b": [
+    44.18232,
+    5.26068
+   ]
+  }
+ ],
+ "runs": [
+  "André Philip (intermediate)",
+  "Bas du Signal (intermediate)",
+  "Combe (easy)",
+  "Ermitant (easy)",
+  "La Chapelle (novice)",
+  "La Lisière (easy)",
+  "La Lisière (novice)",
+  "La Loubatière (intermediate)",
+  "La Loubatière, André Philip (intermediate)",
+  "La Loubatière, La piste en \"S\" (intermediate)",
+  "La Prairie (novice)",
+  "La piste en \"S\" (advanced)",
+  "Le Coupe-Feu (advanced)",
+  "Piste en \"V\" (intermediate)",
+  "Plateau (easy)",
+  "Plateau, Slalom (easy)",
+  "Signal (easy)",
+  "Slalom (intermediate)",
+  "Vallon (easy)",
+  "Vallon (intermediate)"
+ ]
+}

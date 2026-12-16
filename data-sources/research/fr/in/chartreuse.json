@@ -1,0 +1,620 @@
+{
+ "key": "chartreuse",
+ "id": "150d5f9be7e8",
+ "title": "Chartreuse (Saint-Pierre – Col de Marcieu – Les Entremonts)",
+ "he": "שארטרז",
+ "km": 23.4,
+ "also": [
+  "Saint-Pierre-de-Chartreuse",
+  "Les Egaux - St Hugues",
+  "Saint-Hilaire-du-Touvet",
+  "Col de Marcieu",
+  "Les Entremonts",
+  "Le Granier"
+ ],
+ "villages": [
+  "Saint-Pierre-d'Entremont",
+  "Saint-Pierre-de-Chartreuse",
+  "Saint-Hilaire",
+  "Le Touvet",
+  "Saint-Bernard",
+  "Entremont-le-Vieux"
+ ],
+ "web": "https://www.ski-alpin-chartreuse.com",
+ "middle": [
+  45.38726,
+  5.85968
+ ],
+ "heights_m": [
+  948.6,
+  1745.8
+ ],
+ "box": {
+  "south": 45.311,
+  "north": 45.4635,
+  "west": 5.7989,
+  "east": 5.9205
+ },
+ "lifts": [
+  {
+   "name": "Scia",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 972,
+   "from_m": 1353,
+   "to_m": 1682,
+   "a": [
+    45.3456,
+    5.8345
+   ],
+   "b": [
+    45.3449,
+    5.84689
+   ]
+  },
+  {
+   "name": "Bruyères",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 937,
+   "from_m": 1200,
+   "to_m": 1425,
+   "a": [
+    45.45982,
+    5.85746
+   ],
+   "b": [
+    45.46204,
+    5.84636
+   ]
+  },
+  {
+   "name": "Frasses",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 726,
+   "from_m": 1171,
+   "to_m": 1408,
+   "a": [
+    45.45995,
+    5.90588
+   ],
+   "b": [
+    45.45971,
+    5.91517
+   ]
+  },
+  {
+   "name": "Sauzet",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 667,
+   "from_m": 1076,
+   "to_m": 1318,
+   "a": [
+    45.31501,
+    5.88022
+   ],
+   "b": [
+    45.31374,
+    5.87214
+   ]
+  },
+  {
+   "name": "Grand Essart",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 655,
+   "from_m": 1053,
+   "to_m": 1270,
+   "a": [
+    45.35775,
+    5.91763
+   ],
+   "b": [
+    45.35758,
+    5.90926
+   ]
+  },
+  {
+   "name": "Quarty",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 612,
+   "from_m": 1000,
+   "to_m": 1175,
+   "a": [
+    45.4629,
+    5.90001
+   ],
+   "b": [
+    45.45954,
+    5.90621
+   ]
+  },
+  {
+   "name": "Ruches",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 604,
+   "from_m": 977,
+   "to_m": 1186,
+   "a": [
+    45.31356,
+    5.88494
+   ],
+   "b": [
+    45.3133,
+    5.87724
+   ]
+  },
+  {
+   "name": "Écureuils",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 594,
+   "from_m": 1093,
+   "to_m": 1270,
+   "a": [
+    45.36805,
+    5.83741
+   ],
+   "b": [
+    45.36278,
+    5.83625
+   ]
+  },
+  {
+   "name": "Creux de la Neige",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 500,
+   "from_m": 1599,
+   "to_m": 1743,
+   "a": [
+    45.35104,
+    5.84512
+   ],
+   "b": [
+    45.35207,
+    5.85134
+   ]
+  },
+  {
+   "name": "Coleau",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 489,
+   "from_m": 968,
+   "to_m": 1081,
+   "a": [
+    45.31521,
+    5.8008
+   ],
+   "b": [
+    45.31104,
+    5.79887
+   ]
+  },
+  {
+   "name": "Buissonet",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 456,
+   "from_m": 966,
+   "to_m": 1056,
+   "a": [
+    45.3153,
+    5.80131
+   ],
+   "b": [
+    45.31128,
+    5.8002
+   ]
+  },
+  {
+   "name": "Euilles",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 370,
+   "from_m": 1022,
+   "to_m": 1085,
+   "a": [
+    45.35964,
+    5.91992
+   ],
+   "b": [
+    45.35634,
+    5.9205
+   ]
+  },
+  {
+   "name": "Clos",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 342,
+   "from_m": 966,
+   "to_m": 1027,
+   "a": [
+    45.31528,
+    5.80142
+   ],
+   "b": [
+    45.31225,
+    5.80068
+   ]
+  },
+  {
+   "name": "Prés",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 328,
+   "from_m": 1105,
+   "to_m": 1197,
+   "a": [
+    45.45952,
+    5.86415
+   ],
+   "b": [
+    45.45935,
+    5.85996
+   ]
+  },
+  {
+   "name": "Cucheron",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 304,
+   "from_m": 1093,
+   "to_m": 1136,
+   "a": [
+    45.36808,
+    5.8371
+   ],
+   "b": [
+    45.36577,
+    5.83503
+   ]
+  },
+  {
+   "name": "Plan",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 279,
+   "from_m": 1000,
+   "to_m": 1075,
+   "a": [
+    45.46295,
+    5.90008
+   ],
+   "b": [
+    45.46145,
+    5.90295
+   ]
+  },
+  {
+   "name": "Timelles",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 262,
+   "from_m": 1326,
+   "to_m": 1374,
+   "a": [
+    45.34787,
+    5.83363
+   ],
+   "b": [
+    45.34707,
+    5.8367
+   ]
+  },
+  {
+   "name": "Gaz",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 254,
+   "from_m": 1083,
+   "to_m": 1146,
+   "a": [
+    45.36871,
+    5.83779
+   ],
+   "b": [
+    45.36652,
+    5.83873
+   ]
+  },
+  {
+   "name": "Nantets",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 253,
+   "from_m": 1202,
+   "to_m": 1245,
+   "a": [
+    45.46011,
+    5.8578
+   ],
+   "b": [
+    45.46211,
+    5.85626
+   ]
+  },
+  {
+   "name": "École",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 247,
+   "from_m": 974,
+   "to_m": 1020,
+   "a": [
+    45.31384,
+    5.88543
+   ],
+   "b": [
+    45.31528,
+    5.88302
+   ]
+  },
+  {
+   "name": "Bois Bossu",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 234,
+   "from_m": 1014,
+   "to_m": 1085,
+   "a": [
+    45.31486,
+    5.88325
+   ],
+   "b": [
+    45.31443,
+    5.88033
+   ]
+  },
+  {
+   "name": "Uzet",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 194,
+   "from_m": 1327,
+   "to_m": 1365,
+   "a": [
+    45.34741,
+    5.83409
+   ],
+   "b": [
+    45.34637,
+    5.83608
+   ]
+  },
+  {
+   "name": "Seuillet",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 185,
+   "from_m": 1101,
+   "to_m": 1128,
+   "a": [
+    45.36737,
+    5.84116
+   ],
+   "b": [
+    45.36576,
+    5.84057
+   ]
+  },
+  {
+   "name": "Pierre Dorée",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 146,
+   "from_m": 976,
+   "to_m": 1001,
+   "a": [
+    45.31567,
+    5.88584
+   ],
+   "b": [
+    45.31525,
+    5.88407
+   ]
+  },
+  {
+   "name": "Mickey",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 111,
+   "from_m": 1328,
+   "to_m": 1344,
+   "a": [
+    45.34716,
+    5.83377
+   ],
+   "b": [
+    45.34619,
+    5.83341
+   ]
+  },
+  {
+   "name": "Bambi",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 108,
+   "from_m": 949,
+   "to_m": 958,
+   "a": [
+    45.31642,
+    5.80254
+   ],
+   "b": [
+    45.31576,
+    5.80153
+   ]
+  },
+  {
+   "name": "Sauterelle",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 91,
+   "from_m": 1104,
+   "to_m": 1114,
+   "a": [
+    45.36713,
+    5.8418
+   ],
+   "b": [
+    45.36632,
+    5.84169
+   ]
+  },
+  {
+   "name": "Baby Planchamps",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 84,
+   "from_m": 996,
+   "to_m": 1005,
+   "a": [
+    45.46269,
+    5.89941
+   ],
+   "b": [
+    45.46217,
+    5.90021
+   ]
+  },
+  {
+   "name": "Skippy",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 39,
+   "from_m": 1061,
+   "to_m": 1068,
+   "a": [
+    45.35689,
+    5.91788
+   ],
+   "b": [
+    45.35659,
+    5.91761
+   ]
+  }
+ ],
+ "runs": [
+  "Baby (novice)",
+  "Bambi (novice)",
+  "Bois Bossu (easy)",
+  "Buissonets (easy)",
+  "Chevreuils (intermediate)",
+  "Clos (easy)",
+  "Col (intermediate)",
+  "Coleau (intermediate)",
+  "Cucheron (novice)",
+  "L'Enversin (intermediate)",
+  "La Combe (intermediate)",
+  "La Godille (intermediate)",
+  "La Rouge (intermediate)",
+  "Le Goulet (intermediate)",
+  "Le Plan (novice)",
+  "Le S (easy)",
+  "Les Fontenettes (easy)",
+  "Les Frasses (intermediate)",
+  "Les Gelinottes (easy)",
+  "Les Tetras (intermediate)",
+  "Luge (novice)",
+  "Pierre Aique (intermediate)",
+  "Pierre Dorée (novice)",
+  "Quarty (easy)",
+  "Tétras (intermediate)",
+  "École (novice)",
+  "Écureuils (easy)"
+ ]
+}

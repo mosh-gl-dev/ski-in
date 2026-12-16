@@ -1,0 +1,354 @@
+{
+ "key": "ballon_alsace",
+ "id": "76c49920ae2d",
+ "title": "Ballon d'Alsace – La Planche des Belles Filles",
+ "he": "באלון ד'אלזס",
+ "km": 12.2,
+ "also": [
+  "Ballon d'Alsace",
+  "La Planche-des-Belles-Filles",
+  "Le Schlumpf"
+ ],
+ "villages": [
+  "Lepuix",
+  "Sewen",
+  "Auxelles-Haut",
+  "Plancher-les-Mines",
+  "Dolleren",
+  "Kirchberg"
+ ],
+ "web": "https://www.ballondalsace.fr/",
+ "middle": [
+  47.79133,
+  6.8481
+ ],
+ "heights_m": [
+  674.6,
+  1150.5
+ ],
+ "box": {
+  "south": 47.767,
+  "north": 47.8157,
+  "west": 6.7736,
+  "east": 6.9226
+ },
+ "lifts": [
+  {
+   "name": "Dolleroise",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1190,
+   "from_m": 675,
+   "to_m": 1014,
+   "a": [
+    47.79309,
+    6.92255
+   ],
+   "b": [
+    47.78495,
+    6.91225
+   ]
+  },
+  {
+   "name": "Bruyères",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 636,
+   "from_m": 1057,
+   "to_m": 1134,
+   "a": [
+    47.8013,
+    6.84916
+   ],
+   "b": [
+    47.80651,
+    6.85053
+   ]
+  },
+  {
+   "name": "Grand Langenberg",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 635,
+   "from_m": 816,
+   "to_m": 1076,
+   "a": [
+    47.81242,
+    6.85432
+   ],
+   "b": [
+    47.80703,
+    6.85503
+   ]
+  },
+  {
+   "name": "Sommet",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 558,
+   "from_m": 983,
+   "to_m": 1145,
+   "a": [
+    47.77197,
+    6.77443
+   ],
+   "b": [
+    47.76699,
+    6.77356
+   ]
+  },
+  {
+   "name": "Écureuils",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 464,
+   "from_m": 927,
+   "to_m": 1070,
+   "a": [
+    47.81058,
+    6.85692
+   ],
+   "b": [
+    47.80759,
+    6.86126
+   ]
+  },
+  {
+   "name": "Petit Langenberg",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 444,
+   "from_m": 1066,
+   "to_m": 1128,
+   "a": [
+    47.80646,
+    6.85742
+   ],
+   "b": [
+    47.80648,
+    6.85147
+   ]
+  },
+  {
+   "name": "Grande Gentiane",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 425,
+   "from_m": 1026,
+   "to_m": 1099,
+   "a": [
+    47.80177,
+    6.85257
+   ],
+   "b": [
+    47.798,
+    6.8517
+   ]
+  },
+  {
+   "name": "Chalet",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 321,
+   "from_m": 1002,
+   "to_m": 1038,
+   "a": [
+    47.77501,
+    6.77972
+   ],
+   "b": [
+    47.77226,
+    6.77848
+   ]
+  },
+  {
+   "name": "Manheimer",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 304,
+   "from_m": 1091,
+   "to_m": 1150,
+   "a": [
+    47.81042,
+    6.84661
+   ],
+   "b": [
+    47.81209,
+    6.8436
+   ]
+  },
+  {
+   "name": "Refuge",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 267,
+   "from_m": 985,
+   "to_m": 1053,
+   "a": [
+    47.77242,
+    6.77512
+   ],
+   "b": [
+    47.77018,
+    6.77638
+   ]
+  },
+  {
+   "name": "Petite Gentiane 1",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 232,
+   "from_m": 1061,
+   "to_m": 1092,
+   "a": [
+    47.80038,
+    6.84998
+   ],
+   "b": [
+    47.7985,
+    6.85133
+   ]
+  },
+  {
+   "name": "Petite Gentiane 2",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 232,
+   "from_m": 1061,
+   "to_m": 1092,
+   "a": [
+    47.80035,
+    6.84989
+   ],
+   "b": [
+    47.79847,
+    6.85124
+   ]
+  },
+  {
+   "name": "Tourtet",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 223,
+   "from_m": 1091,
+   "to_m": 1135,
+   "a": [
+    47.80832,
+    6.84861
+   ],
+   "b": [
+    47.80684,
+    6.8506
+   ]
+  },
+  {
+   "name": "Chamois",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 196,
+   "from_m": 1062,
+   "to_m": 1066,
+   "a": [
+    47.80764,
+    6.85989
+   ],
+   "b": [
+    47.80665,
+    6.85773
+   ]
+  },
+  {
+   "name": "Verdure",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 171,
+   "from_m": 676,
+   "to_m": 723,
+   "a": [
+    47.79309,
+    6.92232
+   ],
+   "b": [
+    47.79192,
+    6.92084
+   ]
+  },
+  {
+   "name": "Petits Lutins",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 38,
+   "from_m": 995,
+   "to_m": 1001,
+   "a": [
+    47.77538,
+    6.77923
+   ],
+   "b": [
+    47.77519,
+    6.77966
+   ]
+  }
+ ],
+ "runs": [
+  "Grand Langenberg (advanced)",
+  "Grande Gentiane (easy)",
+  "Le trou de la chaudière (freeride)",
+  "Les Bruyères (novice)",
+  "Liaison douce vers les Ecureuils (easy)",
+  "Manheimer (intermediate)",
+  "Petit Langenberg (novice)",
+  "Petite Gentiane (novice)",
+  "Piste de slalom (intermediate)",
+  "Tourtet (easy)",
+  "Écureuils (intermediate)"
+ ]
+}

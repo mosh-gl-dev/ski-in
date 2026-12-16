@@ -1,0 +1,1169 @@
+{
+ "topic": "Ischgl - the three valley lifts A1 Silvrettabahn (funitel), A2 3-S Pardatschgratbahn, A3 Fimbabahn: valley, middle and top station buildings, towers, cabins, rope arrangement",
+ "researched": "2026-12-15",
+ "method": "Read the earlier project research first. Coordinates, footprints (minimum bounding rectangle, metres) and lift bearings were computed from the OpenStreetMap dump on disk; a few positions without an OSM object are offsets from an OSM point and are flagged. Looks were read by eye from about 110 downloaded photos: the remontees-mecaniques.net photo reports (A1 and A2 photographed 10-11 Dec 2014, A3 January 2019), Wikimedia Commons (2015, 2017, 2020, Dec 2023, 30 Jul 2026) and current operator pictures on ischgl.com (2022-2025). Text facts come from the same reports, the operator pages and the VTK/UCT article of March 2015. \"evidence\" says whether a statement rests on text, photo or both; photo_year is the newest photo that shows the item. Hex colours are best guesses from photos. Heights are estimates unless a source is named.",
+ "items": [
+  {
+   "name": "Silvrettabahn A1 valley station - cable hall (the hipped-roof building with the big blue S)",
+   "ref": "A1",
+   "kind": "lift station building (valley, tension station of section 1)",
+   "lat": 47.010064,
+   "lon": 10.28802,
+   "footprint_m": [
+    40.6,
+    18.6
+   ],
+   "floors": 4,
+   "shape": "Long rectangular block lying exactly along the lift axis (long side runs NW-SE, bearing 144 deg). Eaves about 14-15 m above the square, ridge about 20 m (estimated from people in the photos, not measured). The cabins leave through the SE gable at first-floor height (about 5 m above the street) over an open steel gantry that sticks out about 12-15 m under a flat canopy.",
+   "walls": {
+    "desc": "Three horizontal bands on the long NE facade (the one facing the B188 road and the roundabout): (1) ground floor in rough grey natural-stone slabs with 3 big shop windows and several doors; (2) above it a two-storey-high curtain wall of dark blue-grey MIRROR glass, about 35 m long, which reflects the village and the mountains - on it a giant light-blue S-shaped swoosh (about 7 m tall) and the word SILVRETTABAHN in light-blue capitals; (3) a top band in dark grey with a row of about 9 small square windows directly under the eaves. The SE gable (cabin exit) is cream/beige render around a big opening with yellow-painted steel inside.",
+    "hex": "#3f4a55"
+   },
+   "roof": {
+    "desc": "Hipped roof in grey slate/fibre-cement, wide dark overhanging eaves, a row of small skylights and ventilation cowls near the ridge; in a snowy winter it reads as a low white pyramid.",
+    "shape": "hipped (long pyramid)",
+    "hex": "#6f7376"
+   },
+   "materials": "natural stone cladding (grey gneiss), mirror glass curtain wall, render, slate roof, yellow-painted steel machinery, galvanised steel gantry",
+   "signs": "Giant light-blue S swoosh + \"SILVRETTABAHN\" (light blue) on the glass facade (photo 2014; the S is still visible on the right-hand facade in the 2023 photo). On the canopy over the cabin exit a black/red zig-zag \"ISCHGL\" logo on a pale grey fascia. On the tube tower under the gantry a small white panel with the blue-triangle \"SILVRETTA SEILBAHN AG\" logo. Over the passenger stairs a dark band with white capitals \"A1 SILVRETTABAHN\" (2014).",
+   "surroundings": "SW side: joined to the white annex (OSM way 86669594). S/SE corner: joined to the Silvretta Seilbahn AG office block (way 86669617). NE: the one-way street \"Silvrettaplatz\" and, 40 m further, the B188 roundabout \"Kreisverkehr Silvrettabahn\"; the big open car parks P1/P2 are across the B188 to the north. SE (in front of the cabin exit): the paved Silvrettaplatz with the Fire & Ice bar, the Kuhstall and Hotel Astoria; the first tube tower stands on the square.",
+   "details": "Where cabins go: out of the SE gable, over the square, towards the forest on bearing 145 deg; the returning cabins come back in on the SW rope pair (ascending side is the right-hand one). Under the gantry a slanted grey TUBE tower carries two long sheave batteries with red-hubbed sheaves. Inside: bright YELLOW steelwork, yellow return bullwheel frame, cabin parking rails (part of the fleet is garaged here). Passenger entry: wide open-grate steel stairs with stainless handrails lead up from the alley between the buildings to a row of RED Skidata turnstiles on the platform floor. Four wooden planters with small pine trees stand in front of the long facade. A replacement of the whole lift is planned from 2027 (not started in winter 2026/27 according to the sources found).",
+   "model_hint": "Box 40x18.5x14 m with a hipped grey roof; paint the long NE side as stone base + dark mirror band with a light-blue S; open the SE end and push out a flat canopy with a slanted grey cylinder under it. Put yellow inside the opening.",
+   "evidence": "both",
+   "photo_year": 2023,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-fun-d-silvrettabahn-doppelmayr-5628.html",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5628/photos/r_090c5ed54b72a716.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5628/photos/r_367013c6f85e173a.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5628/photos/r_7336df771f23aa08.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5628/photos/r_a32027a1172cf6f1.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5628/photos/r_ec69ed5897b4fab3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_-_Silvrettabahn,_2023.jpg",
+    "https://www.openstreetmap.org/way/86669589",
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/facilities-at-a-glance/silvrettabahn",
+    "https://www.skiresort.info/ski-resort/ischglsamnaun-silvretta-arena/ski-lifts/l114309"
+   ]
+  },
+  {
+   "name": "Silvretta Seilbahn AG office + ticket block at the A1 valley station (stone + blue glass, curved roof)",
+   "ref": "A1",
+   "kind": "office / ski-pass office / sports shop",
+   "lat": 47.009756,
+   "lon": 10.288115,
+   "footprint_m": [
+    20.9,
+    19.7
+   ],
+   "floors": 5,
+   "shape": "Almost square block (21 x 20 m) at the S/SE corner of the station, about 18-20 m high. Two parts: a lower 3-storey stone-clad base and, set back above it, a 2-storey all-glass hall under one big mono-pitch roof that curves gently upwards towards the square and overhangs 3-4 m. On the corner facing the square a slim WHITE rendered stair tower, 5 storeys high, with one continuous vertical strip of blue glass.",
+   "walls": {
+    "desc": "Base: rough grey natural-stone slabs in irregular courses with small square windows (3 rows). Upper hall: blue-tinted mirrored curtain wall in a fine grid. Stair tower: white/cream render with a blue glass strip.",
+    "hex": "#8b8e8a"
+   },
+   "roof": {
+    "desc": "One large mono-pitch roof with a slight concave curve, dark grey metal on top, warm brown TIMBER soffit and exposed timber rafters under the overhang, thin steel struts.",
+    "shape": "curved mono-pitch with large overhang",
+    "hex": "#3c3f42"
+   },
+   "materials": "natural stone cladding, white render, blue mirror glass, timber soffit, metal roof",
+   "signs": "Square white panel near the top of the stair tower: blue triangle with a white S above the words \"SILVRETTA SEILBAHN AG\" (dark blue). A second small dark panel with the same logo lower on the stone wall. A colour LED information screen (about 2.5 x 3 m) on the stone wall at first-floor height facing the square. OSM maps the ticket office \"Silvretta Arena\" (shop=ticket) and \"Silvretta Sports - Shop Silvretta\" (Silvrettaplatz 2) in this block.",
+   "surroundings": "NW: touches the cable hall; the cabins fly out between this block and the canopy of the hall, a few metres from its NE face. E/SE: the open Silvrettaplatz (2023: Fire & Ice umbrella bar with a red neon zig-zag canopy and dark-blue parasols directly in front). S: Dorfstrasse towards Hotel Fortuna and Garni Val Gronda.",
+   "details": "This is the building people remember as \"the Silvrettabahn\": white tower with the logo on the left, blue glass and stone on the right, cabins coming out next to it. Ground floor: glass doors to the ski-pass hall (main ticket office of the resort) and to the Silvretta Sports rental/depot (lockers opened with a keycard, per the operator). The company history page lists a \"new building design of the valley station Silvrettabahn\" for 2006 - that is this glass/stone look.",
+   "model_hint": "Stone-grey box 21x20x11 m; on top a blue glass box 2 storeys high set back 2 m; cover with one thin dark slab tilted up towards the square with a big overhang and brown underside; add a white 4x4x18 m tower with a blue stripe on the square-side corner and a small white logo plate near its top.",
+   "evidence": "both",
+   "photo_year": 2023,
+   "confidence": "high",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Ischgl_-_Silvrettabahn,_2023.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5628/photos/r_a32027a1172cf6f1.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5628/photos/r_88500889c2105dd0.jpg",
+    "https://www.openstreetmap.org/way/86669617",
+    "https://www.openstreetmap.org/node/689914190",
+    "https://www.openstreetmap.org/node/8540462037",
+    "https://service.ischgl.com/en/silvrettaseilbahnag/about-the-company/history",
+    "https://www.tyrol.com/activities/attractions/all-attractions/silvretta-sports-silvrettabahn-talstation-ski-rental-depot-shop-service"
+   ]
+  },
+  {
+   "name": "A1 valley station - rear annex with the downhill exit (\"SILVRETTA BAHN\" gable)",
+   "ref": "A1",
+   "kind": "station annex / exit for passengers riding down",
+   "lat": 47.009923,
+   "lon": 10.287856,
+   "footprint_m": [
+    25.5,
+    19.3
+   ],
+   "floors": 4,
+   "shape": "Plain 4-storey block on the SW (back) side of the hall, about 13 m high, with a gable roof whose ridge runs along the lift axis and a deep timber-lined overhang on the gable.",
+   "walls": {
+    "desc": "White render; the neighbouring house directly to the right is clad in reddish-brown timber shingles with white-framed windows.",
+    "hex": "#f1efe9"
+   },
+   "roof": {
+    "desc": "Gable roof, grey, timber underside; snow-covered in winter.",
+    "shape": "gable",
+    "hex": "#75787a"
+   },
+   "materials": "render, timber, steel grating stairs, glass",
+   "signs": "On the white gable: blue triangle logo and dark-blue capitals in two lines \"SILVRETTA / BAHN\". Blue direction boards with a white arrow, and \"KEIN EINGANG / NO ENTRY\" on the stair risers (photo 2014).",
+   "surroundings": "Stands behind the hall, towards Bodenweg / Sporthotel Almhof (W). A glass-roofed stair runs down beside it.",
+   "details": "A straight open steel-grate staircase of about 17-24 steps (OSM: step_count 17 and 24, surface metal) comes down from the platform floor to street level - this is where people leave after riding down. Next to it a glazed lift shaft. Colours from a 2014 photo; not re-checked on a recent photo.",
+   "model_hint": "White box 25x19x13 m with a low gable roof; a grey stair ramp on the outer side; two-line blue lettering on the gable.",
+   "evidence": "photo",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5628/photos/r_5cd6c387fabc8d34.jpg",
+    "https://www.openstreetmap.org/way/86669594",
+    "https://www.openstreetmap.org/way/919656130",
+    "https://www.openstreetmap.org/way/32320202"
+   ]
+  },
+  {
+   "name": "Silvrettaplatz forecourt, underpass canopy and first tower of A1",
+   "ref": "A1",
+   "kind": "forecourt / square",
+   "lat": 47.010092,
+   "lon": 10.288206,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Open tarmac square about 60 x 35 m along the NE and SE sides of the station, slightly sloping. No kerbs; in winter wet grey asphalt with snow piles.",
+   "walls": {
+    "desc": "not a building",
+    "hex": "#5c5f61"
+   },
+   "roof": {
+    "desc": "A long curved flat canopy (OSM building=roof, 25 x 7 m, layer 1) covers the stairs to the pedestrian underpass under the B188.",
+    "shape": "flat curved canopy",
+    "hex": "#9aa0a4"
+   },
+   "materials": "asphalt, timber planters, steel barriers, red/white striped barrier boom",
+   "signs": "Red-and-white striped barrier boom across the service entrance. Skidata ski racks (A-frames with red tops) and rows of free-standing ski racks in front of the entrance. Bus stop \"Ischgl Silvrettabahn\" (47.010296, 10.287551). Bronze sculpture \"Der Pionier\" by Christian Zangerl at 47.010480, 10.287655.",
+   "surroundings": "N: canopy + stairs (20 steps) to the 44 m underpass that leads to the Silvretta car parks P1/P2 and the underground \"Silvrettagarage\" (entrance 47.010742, 10.287771). NE: Silvrettaplatz 1 (medical centre) and Hotel 24 Steps. E: Hotel Astoria. SE: Kuhstall / Niki's Hexenkueche at Hotel Ferienglueck. W: Sporthotel Almhof.",
+   "details": "First line tower \"P1\" stands right on the square about 20 m in front of the exit: a slanted grey galvanised tube with two long sheave trains. The second tower is on the slope behind the houses 255 m from the station (OSM line node 47.008243, 10.289926). Cabins cross the square only about 8-10 m above people's heads.",
+   "model_hint": "Flat grey plane; 4 timber boxes with small conifers along the hall facade; a thin curved roof strip on the north edge; a few yellow/blue parasol cones on the SE edge.",
+   "evidence": "both",
+   "photo_year": 2023,
+   "confidence": "medium",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Ischgl_-_Silvrettabahn,_2023.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5628/photos/r_7336df771f23aa08.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5628/photos/r_88500889c2105dd0.jpg",
+    "https://www.openstreetmap.org/way/919179432",
+    "https://www.openstreetmap.org/way/104982395",
+    "https://www.openstreetmap.org/node/12494472721",
+    "https://www.openstreetmap.org/node/1179306883"
+   ]
+  },
+  {
+   "name": "Silvrettabahn A1 middle station (Mittelstation, 1683 m; the sign on the wall says 1680 m)",
+   "ref": "A1",
+   "kind": "lift station building (through-running mid station: drive of section 1 + tension of section 2)",
+   "lat": 46.996168,
+   "lon": 10.302264,
+   "footprint_m": [
+    61.2,
+    24.4
+   ],
+   "floors": 3,
+   "shape": "Long hall (61 x 24 m) lying along the lift axis. Seen from the valley side: a white 2-storey masonry base, on top of it a glazed machine/platform hall under one long shallow GABLE roof whose glazed gable ends are framed by exposed timber beams. Height about 12-13 m to the ridge (estimate). Both ends are open: cabins roll through without stopping (people may get on here).",
+   "walls": {
+    "desc": "Lower two floors: white render with two rows of small rectangular windows and grey doors. Upper hall: full-height clear glazing in a white/grey steel grid; inside everything structural is painted bright YELLOW (catwalks, sheave beams), with white concrete columns.",
+    "hex": "#f4f3ee"
+   },
+   "roof": {
+    "desc": "Shallow gable roof, grey metal, wide eaves with brown timber rafters; the 2014 photo shows a long row of solar panels on the SW roof slope.",
+    "shape": "shallow gable",
+    "hex": "#7c8084"
+   },
+   "materials": "white rendered concrete, glass, timber roof beams, yellow-painted steel, galvanised steel",
+   "signs": "On the white downhill gable wall, in dark letters: blue triangle logo with \"1680 m\" under it, then \"SILVRETTABAHN / MITTELSTATION\", and under that \"<- BERGFAHRT   TALFAHRT ->\" with arrows (photo 30 Jul 2026). The word \"SILVRETTABAHN\" is also written vertically on the long side wall.",
+   "surroundings": "The SKYFLY zip-line start is 35 m north of the station centre (OSM node \"Ischgl Skyfly\" 46.996428, 10.302342; zip line starts 46.996480, 10.302358). A long white service wing stands immediately SW (way 246649680). The Fimbabahn middle station is about 180 m to the NNW and 50 m lower. Forest (larch/spruce) on both sides, piste 1 passes on the west.",
+   "details": "At each open end a massive grey galvanised TUBE tower (about 1.5 m diameter, 10-12 m tall) stands right at the building and carries a wide steel cross-frame with four long sheave trains (red-hubbed sheaves): OSM pylons at 46.996425, 10.301895 (valley side) and 46.995726, 10.302629 (mountain side, the double tower P13a/P13b). An open steel staircase with grey grating leads up the outside of the valley-side wall. The line bends only about 2 deg here (145 deg below, 144 deg above).",
+   "model_hint": "White box 61x24x6 m; on it a glass box 5 m high with yellow lines inside; thin grey gable roof with brown eaves; leave both short ends open; put a fat grey cylinder with a T-shaped head at each end.",
+   "evidence": "both",
+   "photo_year": 2026,
+   "confidence": "high",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:AUT_—_Tirol_—_Bezirk_Landeck_—_Gemeinde_Ischgl_—_Silvrettabahn_(Mittelstation_außen)_2026-07-30_Mattes.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5628/photos/r_0f2f165b8c1cacb9.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5628/photos/r_5ddd703713068fae.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5628/photos/r_d5cf816c650013d2.jpg",
+    "https://www.remontees-mecaniques.net/bdd/reportage-fun-d-silvrettabahn-doppelmayr-5628.html",
+    "https://www.openstreetmap.org/way/246649547",
+    "https://www.openstreetmap.org/node/247908091",
+    "https://www.openstreetmap.org/node/4632775166",
+    "https://www.openstreetmap.org/node/4632775165"
+   ]
+  },
+  {
+   "name": "Service wing beside the A1 middle station",
+   "ref": "A1",
+   "kind": "service building (exact use not found)",
+   "lat": 46.995799,
+   "lon": 10.301847,
+   "footprint_m": [
+    54.8,
+    22.7
+   ],
+   "floors": 2,
+   "shape": "Long low block (55 x 23 m) standing SW of the station hall and parallel to it, plus a small 29 x 18 m building at its south end (way 837625026).",
+   "walls": {
+    "desc": "White render, small windows; an outside staircase on the long side (photo 2026). In a 2014 air photo the same footprint is an open-topped white concrete structure divided by cross walls - i.e. it was finished/roofed later.",
+    "hex": "#f2f1ec"
+   },
+   "roof": {
+    "desc": "Shallow pitched roof with timber eaves (2026 photo, seen at an angle).",
+    "shape": "shallow gable",
+    "hex": "#7c8084"
+   },
+   "materials": "rendered concrete, timber eaves",
+   "signs": "none seen",
+   "surroundings": "NE: the station hall. SW: piste and forest.",
+   "details": "Function not stated in any source found (possibly workshop / cabin storage). Model it only as a plain white annex.",
+   "model_hint": "White box 55x23x6 m with a thin grey roof, placed beside the station box.",
+   "evidence": "photo",
+   "photo_year": 2026,
+   "confidence": "low",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:AUT_—_Tirol_—_Bezirk_Landeck_—_Gemeinde_Ischgl_—_Silvrettabahn_(Mittelstation_außen)_2026-07-30_Mattes.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5628/photos/r_0f2f165b8c1cacb9.jpg",
+    "https://www.openstreetmap.org/way/246649680",
+    "https://www.openstreetmap.org/way/837625026"
+   ]
+  },
+  {
+   "name": "Idalp top station of A1 Silvrettabahn + A3 Fimbabahn - CABLE side (north-west face)",
+   "ref": "A1/A3",
+   "kind": "lift station building (top, drive station of A1 section 2 and of A3 section 2)",
+   "lat": 46.982524,
+   "lon": 10.317068,
+   "footprint_m": [
+    34.0,
+    31.0
+   ],
+   "floors": 3,
+   "shape": "A big box about 34 m wide and 31 m deep that forms the western end of the Idalp building complex (the whole complex is 83 x 64 m in OSM, way 51031829). On the downhill NW face it is about 15 m high in three clear layers and has TWO large openings side by side: seen from below, the Fimbabahn gondolas enter on the LEFT (NE) and the wider Silvrettabahn funitel cabins on the RIGHT (SW); the two station axes are 19 m apart.",
+   "walls": {
+    "desc": "Layer 1 (base, 4-5 m): white concrete with sloping buttress-like fins, small square windows and roller doors. Layer 2 (platform level, 5 m): clear glass in a light steel grid, open at the cabin mouths, with bright YELLOW steel sheave frames showing. Layer 3 (top band, 3-4 m): cladding of small brown-grey LARCH SHINGLES (weathered, speckled) wrapping the upper edge like a hat, cut diagonally at the corners; between the two mouths a smooth strip of blue-grey glass.",
+    "hex": "#8a6f4d"
+   },
+   "roof": {
+    "desc": "Flat roof used as a terrace; its edge carries a long row of thin vertical steel posts / fins (like a comb), and a tall glass lift tower (about 4 x 4 m, 8 m above the roof, blue mirror glass) rises on the south-west corner.",
+    "shape": "flat with comb-like railing",
+    "hex": "#b9bdc0"
+   },
+   "materials": "white concrete, larch shingles, glass, yellow-painted steel, galvanised steel",
+   "signs": "None on the cable side. (Signs are on the skier side - see next item.)",
+   "surroundings": "NW (downhill): the two parallel lines arrive over a small ridge; last towers at 46.983303, 10.316058 (A1) and 46.983435, 10.316232 (A3). W/SW: the Alpenhaus restaurant 90 m away (way 51031836). NE: bottom stations of Sonnenbahn B5 and Gratbahn B8 about 100 m away. E: the rest of the Idalp complex (restaurant).",
+   "details": "Directly in front of each mouth stands a short fat grey tube tower with a wide sheave head. A1 has two rope pairs (4 ropes) so its mouth is about twice as wide as the A3 mouth. A white steel stair runs down the west flank. Elevation 2321 m (operator) / 2335 m (OSM tag).",
+   "model_hint": "Three stacked slabs 34x31 m: white 5 m, glass 5 m with two dark openings and yellow blobs inside, brown shingle band 3.5 m; a row of thin pins on top; a blue glass tower on one rear corner.",
+   "evidence": "both",
+   "photo_year": 2026,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5628/photos/r_807df2ccfce562c6.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5628/photos/r_901cd7fa6ae57167.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5628/photos/r_fba945b3e8f2e5de.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/6997/photos/r_32584a07e6a350c6.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/6997/photos/r_59404c35f147f7af.jpg",
+    "https://commons.wikimedia.org/wiki/File:AUT_—_Tirol_—_Bezirk_Landeck_—_Gemeinde_Ischgl_—_Silvrettabahn_(Bergstation_außen)_2026-07-30_Mattes.jpg",
+    "https://www.remontees-mecaniques.net/bdd/reportage-fun-d-silvrettabahn-doppelmayr-5628.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tcd8-fimbabahn-doppelmayr-6997.html",
+    "https://www.openstreetmap.org/way/51031829",
+    "https://www.openstreetmap.org/node/247908092",
+    "https://www.openstreetmap.org/node/247908233",
+    "https://www.ischgl.com/007_BERGBAHNEN/001_SSAG/anlagenbilder/a3_fimbabahn/aktuell/100195377/image-thumb__100195377__image-grid-5/Fimbabahn-A3-Bergstation.65e0f5df.jpg"
+   ]
+  },
+  {
+   "name": "Idalp top station - SKIER side: white curved canopy with the blue panel band, exits \"SILVRETTA A1\" and \"FIMBA A3\"",
+   "ref": "A1/A3",
+   "kind": "lift station building (top) - passenger exit / entrance for the ride down",
+   "lat": 46.982279,
+   "lon": 10.317384,
+   "footprint_m": [
+    33.0,
+    12.0
+   ],
+   "floors": 2,
+   "shape": "On the south side, facing the Idalp snow plateau, the station opens under a big WHITE canopy that sweeps round in a quarter-circle (OSM outline: arc of about 33 m chord). The canopy is a thick white slab about 6 m above the snow, carried by a few slender round white columns; above its edge sits a continuous sloping band of dark-blue panels and above that a frameless glass balustrade (roof terrace). To the left (west) of the arc the facade is straight: a long strip of blue mirror glass on the upper floor over a glazed ground floor.",
+   "walls": {
+    "desc": "White render and white painted concrete; ground floor glass doors; upper floor blue mirror glass. In the July 2026 photo the sloping band on the canopy is made of blue-violet PHOTOVOLTAIC panels; in the 2014-2019 winter photos the same band is dark-blue glass.",
+    "hex": "#f4f4f1"
+   },
+   "roof": {
+    "desc": "Flat terrace roof with glass railing (the \"IGLU\" bar is on the roof); curved blue-violet panel band on the canopy edge.",
+    "shape": "flat, with curved sloping panel band",
+    "hex": "#3b4a96"
+   },
+   "materials": "white concrete, glass, photovoltaic / blue glass panels, steel columns",
+   "signs": "2019 photo: white wall panel \"FIMBA A3\" (thin black capitals, big A3) with small \"2.321 m\" above and a black panel \"TALFAHRT / DOWNHILL RIDE\" with a red gondola pictogram; the same pair for \"SILVRETTA A1 | TALFAHRT\" 15 m to the left. 2014 photo: older white boards with the blue triangle, \"SILVRETTA  A1 Talfahrt\" and \"FIMBA  A3 Talfahrt\". Further left a grey \"IGLU BAR\" sign and a blue board with red letters \"DEPOT\". A large framed piste-map panel with LED status lights stands at the right end of the arc.",
+   "surroundings": "S/SE: the flat Idalp plateau (ski-school meeting place, concert area). E: the Restaurant Idalp wing (white, 2-3 storeys, low pyramid roof, lettering \"RESTAURANT IDALP\" in 2014; OSM name \"Idalp-Panorama\") continues the building to the east. A red snow gun on a tower often stands at the west corner.",
+   "details": "Dozens of free-standing ski racks (silver frames, blue/red tops) fill the space under the canopy. Blue metal benches. Entry for the ride down is through glass sliding doors behind the racks; arriving passengers walk out at the same level. No escalators seen.",
+   "model_hint": "White quarter-ring slab on 5 thin white cylinders; a tilted dark-blue strip around its outer edge; behind it a white wall with two small black/white signs; glass strip (blue) on the straight part to the west.",
+   "evidence": "both",
+   "photo_year": 2026,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5628/photos/r_179ff06c25d44662.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5628/photos/r_c47b6547d4680003.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5628/photos/r_0b86af1d260b1cd8.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/6997/photos/r_0dda1fe1cc6e64fb.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/6997/photos/r_22f9899d5fc76b4c.jpg",
+    "https://commons.wikimedia.org/wiki/File:AUT_—_Tirol_—_Bezirk_Landeck_—_Gemeinde_Ischgl_—_Silvrettabahn_(Bergstation_außen)_2026-07-30_Mattes.jpg",
+    "https://commons.wikimedia.org/wiki/File:Idalp_2020.jpg",
+    "https://www.openstreetmap.org/way/51031829"
+   ]
+  },
+  {
+   "name": "Silvrettabahn A1 line towers (funitel towers, 24 in two sections)",
+   "ref": "A1",
+   "kind": "lift towers",
+   "lat": 47.008243,
+   "lon": 10.289926,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Single round tube shaft, light grey galvanised, about 1.2-1.5 m diameter, heights from about 8 m to about 30 m. On top a very WIDE flat steel cross-head (a horizontal truss frame about 9-10 m wide with maintenance catwalks and railings) because each direction needs two ropes: four sheave trains hang under it in two pairs. Some positions are double towers (two shafts close together, e.g. P13a/P13b after the middle station).",
+   "walls": {
+    "desc": "galvanised steel, not painted",
+    "hex": "#b4b9bd"
+   },
+   "roof": {
+    "desc": "n/a",
+    "shape": "T-shaped head",
+    "hex": "#b4b9bd"
+   },
+   "materials": "galvanised steel tube and lattice cross-head; black sheaves with red hubs on the station-side towers",
+   "signs": "Small number plates only.",
+   "surroundings": "Section 1 (12 towers) climbs steeply through spruce forest above the west end of the village and ends with one very long, high span from tower 12 to the middle station (about 670 m in the OSM geometry). Section 2 (12 towers) runs side by side with the Fimbabahn towers, a few metres apart, across open alpine meadow above the tree line.",
+   "details": "OSM tower positions section 1 (lat, lon): 47.008243,10.289926; 47.006861,10.291326; 47.005711,10.292491; 47.005065,10.293145; 47.004862,10.293351; 47.002920,10.295317; 47.002134,10.296113; 47.001919,10.296331; 47.001646,10.296607; 47.001407,10.296849; 46.996425,10.301895. Section 2: 46.995726,10.302629; 46.994021,10.304472; 46.993148,10.305416; 46.992018,10.306638; 46.989905,10.308922; 46.987980,10.311003; 46.986967,10.312098; 46.985887,10.313265; 46.985737,10.313427; 46.985582,10.313595; 46.983303,10.316058. Tower counts: 24 (lift report) / 12+12 (lift-world). Individual tower heights: not found.",
+   "model_hint": "Grey cylinder with a wide flat grey bar on top (bar 4x wider than a chairlift tower head); 4 thin ropes pass over each tower, in two pairs.",
+   "evidence": "both",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-fun-d-silvrettabahn-doppelmayr-5628.html",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5628/photos/r_b5d940fbb5af9525.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5628/photos/r_5ddd703713068fae.jpg",
+    "https://www.openstreetmap.org/way/22995030",
+    "https://www.openstreetmap.org/way/1547810965",
+    "https://lift-world.info/en/lifts/21/datas.htm"
+   ]
+  },
+  {
+   "name": "Silvrettabahn A1 cabins (Koeberl \"Funitel 24\") and rope arrangement",
+   "ref": "A1",
+   "kind": "cabins + ropes",
+   "lat": 47.0101374,
+   "lon": 10.288008,
+   "footprint_m": [
+    3.6,
+    3.2
+   ],
+   "floors": null,
+   "shape": "Wide, tall, rounded cabin: roughly 3.6 m long, 3.2 m wide, 2.5 m high (sizes estimated from photos), glazed from knee height to the roof, slightly barrel-shaped sides, double sliding doors on both long sides. It hangs from TWO short forked arms (one per rope), set about 3 m apart across the direction of travel - so from the front the cabin looks like it has two \"horns\".",
+   "walls": {
+    "desc": "Upper part: black frame with smoke-grey tinted glazing. Lower shell: split diagonally into a WHITE half and a BLACK half; across both runs the jagged zig-zag \"ISCHGL\" lettering in black, yellow outline and red, with black chevrons on the white part. Seen end-on, one end of a cabin shows a white skirt and the other end a black skirt, which is why photos seem to show \"two liveries\". A yellow cabin number (1-66) in a black oval with a small blue triangle under it sits low on each end.",
+    "hex": "#1b1b1d"
+   },
+   "roof": {
+    "desc": "Black roof carrying the two grey grip arms.",
+    "shape": "rounded",
+    "hex": "#1b1b1d"
+   },
+   "materials": "aluminium frame, tinted acrylic glazing, glass-fibre lower shell",
+   "signs": "Cabin numbers seen: 18, 28, 61. \"Doppelmayr\" on the bumper band. The 24-place cabins are loaded with at most 18 people (4 benches, everybody sits).",
+   "surroundings": "Fleet: 66 cabins (lift report, lift-world) / 63 (operator page) plus a few SERVICE vehicles: plain white box-shaped freight cabins with the same yellow oval - several can be on the line at once.",
+   "details": "Rope arrangement (funitel): ONE endless 47 mm rope is looped twice, so each direction has TWO parallel moving ropes at the same height, a little over 3 m apart; four ropes in total cross every tower. There are no fixed track ropes. Speed 6 m/s, 3440 p/h, 11 min. The exact rope spacing for this lift was not found in a source (the usual Doppelmayr funitel gauge is 3.2 m).",
+   "model_hint": "Rounded black-glass box on a white/black two-tone tub; two short arms on the roof left and right; yellow dot on each end; run pairs of thin lines for the ropes.",
+   "evidence": "both",
+   "photo_year": 2023,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-fun-d-silvrettabahn-doppelmayr-5628.html",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5628/photos/r_d42eb0291bbfa56f.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5628/photos/r_6215f0a28add9476.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5628/photos/r_a3adc155910ef51b.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5628/photos/r_cefb87d3f3e079ac.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kabine_der_Silvrettabahn_Ischgl.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_-_Silvrettabahn,_2023.jpg",
+    "https://lift-world.info/en/lifts/21/datas.htm",
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/facilities-at-a-glance/silvrettabahn"
+   ]
+  },
+  {
+   "name": "3-S Pardatschgratbahn A2 valley station - ROPEWAY wing (the black-lattice glass drum on mushroom columns)",
+   "ref": "A2",
+   "kind": "lift station building (valley, haul-rope tension station, cabin garage below)",
+   "lat": 47.012757,
+   "lon": 10.294445,
+   "footprint_m": [
+    48.6,
+    35.2
+   ],
+   "floors": 3,
+   "shape": "Boat / whale-shaped building on the RIGHT (east) bank of the Fimbabach, 49 m long and 35 m wide, long axis on the lift line (bearing 136 deg). Two parts: (A) towards the village (NW) a big rounded DRUM, D-shaped in plan, which hangs out over the stream-side road on round concrete columns; (B) towards the mountain (SE) a rectangular glass BOX about 25 x 20 m and 8 m high from which the cabins leave. Total height above the stream-side road about 17 m; above the upper terrace (uphill/entrance side) about 9-10 m. All heights are estimates from photos.",
+   "walls": {
+    "desc": "Drum: a ring of full-height clear glazing at platform level; around its upper half and continuing as a band that sweeps down along the south side like a tail, a screen of BLACK steel frames filled with black expanded-metal / louvre panels (roughly 3 m x 4 m fields, 2 rows). Under the glazing a smooth WHITE band (fibre-cement / aluminium panels) forming the rim of the floor slab. Box: clear glass in a white/silver post-and-rail grid with a white panel fascia.",
+    "hex": "#1e2022"
+   },
+   "roof": {
+    "desc": "Drum: flat roof with a broad white fascia ring that tilts and narrows towards the village, so the top edge looks like a tilted white hoop. Box: flat grey roof, used as the SKYFLY landing terrace.",
+    "shape": "flat, tilted white rim",
+    "hex": "#eeeeea"
+   },
+   "materials": "fair-faced light concrete (columns, slabs, portal), white facade panels, glass, black steel lattice / expanded metal, galvanised steel ropeway structure",
+   "signs": "Entrance portal (2014): a plain light-grey stone-panel frame about 12 m wide and 5 m high set into the drum on the terrace side; under its soffit three black information panels with white/red text (\"BETRIEBSZEITEN / RUNNING HOURS\", a live screen, \"TECHNISCHE DATEN / TECHNICAL DETAILS\" with a red profile diagram 1.365 m - 2.616 m). No large lettering on this wing. A 2023 photo shows a ground-floor door signed \"HOTEL VIP-DEPOT\".",
+   "surroundings": "W/NW: the Fimbabach in a channel walled with big grey boulders, crossed by the wide terrace bridge to the infrastructure wing. Under the drum: the Galfeisweg road passes through the undercroft between the columns (OSM tunnel way 578843423). N: a dark-timber chalet with a glazed shop ground floor showing red-cross signs (photo 2014), then Dorfstrasse. NE/E: Galfeisweg 7 and the Kitzloch restaurant. S/SE: the foot of the Prennerhang piste (red 1a) which ends on the terrace right beside the drum.",
+   "details": "Columns: 6-8 round white concrete columns about 1.2 m thick and 6-7 m tall, each with a flat disc capital like a mushroom, under a smooth concrete soffit. Levels: (0) garage for all 31 cabins at road level, partly below stream level, with a glazed wall to the undercroft; (1) platform level = terrace level, 1376 m; cabins go down to the garage on a VERTICAL CABIN LIFT inside the hall. Passenger flow: from the terrace through the portal, 5 RED Skidata turnstiles, then level walk-in to the cabins which crawl round the drum. Cabins LEAVE and ARRIVE through the open SE end of the glass box on a long light-grey steel truss ramp (the \"Tragsattel\" support, with white roller batteries) that rises towards tower P0. South flank: a white wall stepping down in two terraces with a black base line. Addition after 2015: a 2023 photo shows a slim 4-storey stair/lift tower of pale concrete with a tall glass front standing against the drum on the terrace side, and a glazed 2-storey foyer with an open staircase behind the lattice; it is not in the December 2014 photos (year of the change not found). A truss frame with red padded posts (event/finish structure) stood on the piste end in Dec 2023.",
+   "model_hint": "Half-cylinder 35 m across and 8 m high in glass, raised 7 m on 6 white cylinders with disc tops; wrap the upper half with a black grid band that slides down one side; white tilted ring on top. Behind it a 25x20x8 m glass box with a flat grey roof; from its far end a grey truss ramp slopes up to the first tower.",
+   "evidence": "both",
+   "photo_year": 2023,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-3s-pardatschgrat-doppelmayr-5252.html",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_d92897f96b64eb7a.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_c720db6be1d58bfa.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_83400c391220befe.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_bf702d4f0cf95c3b.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_94c1bd25c0520149.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_9e3ce7cfac68b2c2.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_e59ff7514dd56099.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_47a86862c7a083b1.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_09fc6ba2aecded6e.jpg",
+    "https://commons.wikimedia.org/wiki/File:3-S_Pardatschgratbahn_-_Ischgl,_2023.jpg",
+    "https://commons.wikimedia.org/wiki/File:Talstation_Pardatschgratbahn_Ischgl.jpg",
+    "https://www.vtk-uct.ch/media/21956/10-14-ischgl-neue-3s-bahn-ohne-werbung-nr-157.pdf",
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/facilities-at-a-glance/pardatschgratbahn",
+    "https://www.openstreetmap.org/way/173046537",
+    "https://www.openstreetmap.org/way/578843423"
+   ]
+  },
+  {
+   "name": "3-S Pardatschgratbahn A2 valley station - INFRASTRUCTURE wing (small glass drum with ticket office, depot, shop)",
+   "ref": "A2",
+   "kind": "ticket office / ski depot / rental shop building",
+   "lat": 47.012628,
+   "lon": 10.293739,
+   "footprint_m": null,
+   "floors": 3,
+   "shape": "On the LEFT (west) bank of the stream, at the foot of Hotel Elizabeth (OSM way 173046483, Fimbabahnweg 4): a small round tower about 14-15 m in diameter and 3 storeys (about 12 m) high above the lane, standing in front of a white rectangular block that is built into the slope. On the roof a glass lift head inside a tilted black steel cage. NOTE: this wing is not mapped as a building in OpenStreetMap; the position given is estimated from the OSM bridge polygon (way 917989673), the stream line and photos - confidence of the coordinates is low (+-15 m).",
+   "walls": {
+    "desc": "Two storeys of clear, slightly bluish curtain-wall glazing separated by one black spandrel band; a solid white ring (parapet) on top; a white curved balcony-like band over the street entrance. A tilted frame of slim BLACK steel posts leans around the drum and carries a black expanded-metal sunscreen on the stream side - the same language as the big drum opposite.",
+    "hex": "#dfe6ea"
+   },
+   "roof": {
+    "desc": "Flat roof with white parapet ring; glass lift cabin and black steel cage on top.",
+    "shape": "flat",
+    "hex": "#f0f0ec"
+   },
+   "materials": "white concrete, white metal panels, glass, black steel",
+   "signs": "Low-relief white capitals \"3-S PARDATSCHGRAT A2\" on the white ramp wall beside the drum. Above the street doors four dark-grey pictogram plates on the white band: gondola symbol / \"SHOP RENT\" / \"DEPOT\" / \"TICKET KASSA\". In front, by the stream wall, a big free-standing information board: piste-map panorama (about 4 x 3 m) between two black LED status columns under a red LED ticker.",
+   "surroundings": "N/NW: Hotel Elizabeth (dark timber balconies, big lettering \"HOTEL ELIZABETH\") and the Schatzi Bar. E: the stream and, across the bridge terrace, the ropeway wing. S: the walled stream bank and the piste bridge.",
+   "details": "Inside (2014 report): street level = sliding glass doors into the Silvretta Sports rental shop and depot (over 900 depot lockers per the operator); an ESCALATOR up to the ticket hall (ski-pass counters with a sheltered waiting area); a SECOND escalator up to the wide roof terrace, where it surfaces inside a low glass conservatory (white knee-wall, mono-pitch glass roof, about 12 x 5 m). Lifts serve all floors. Since winter 2015/16 the \"Prenner\" pedestrian tunnel with moving walkways brings people here from the ski-bus terminal / Parking Lounge.",
+   "model_hint": "White-topped glass cylinder 14 m across and 12 m high with one black belt; lean 6 thin black sticks around it; small glass cube on the roof; a white wedge-shaped ramp wall beside it with grey raised letters.",
+   "evidence": "both",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_cfc27d60ae55747f.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_3929e3b4baa0bee1.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_d92897f96b64eb7a.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_ec3a119a5da52ff5.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_4acbec0bf5a43618.jpg",
+    "https://www.remontees-mecaniques.net/bdd/reportage-3s-pardatschgrat-doppelmayr-5252.html",
+    "https://www.vtk-uct.ch/media/21956/10-14-ischgl-neue-3s-bahn-ohne-werbung-nr-157.pdf",
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/facilities-at-a-glance/pardatschgratbahn",
+    "https://www.tyrol.com/activities/attractions/all-attractions/silvretta-sports-pardatschgratbahn-talstation-ski-rentaldepotshop-service",
+    "https://www.openstreetmap.org/way/917989673"
+   ]
+  },
+  {
+   "name": "A2 valley station - bridge terrace over the Fimbabach (upper forecourt, 1376 m)",
+   "ref": "A2",
+   "kind": "bridge / roof terrace / forecourt",
+   "lat": 47.012582,
+   "lon": 10.293896,
+   "footprint_m": [
+    30.6,
+    21.9
+   ],
+   "floors": null,
+   "shape": "A wide flat deck of dark tarmac, about 31 x 22 m, that spans the stream and joins the roof of the infrastructure wing to the entrance of the ropeway drum, roughly 10 m above the lane. Carried on a white concrete slab and a few round columns.",
+   "walls": {
+    "desc": "Edges: low white parapet boxes with stainless handrails; on the bridge part a railing of black steel frames with expanded-metal infill, same pattern as the building screen.",
+    "hex": "#55585a"
+   },
+   "roof": {
+    "desc": "Glass conservatory over the escalator head on the west part.",
+    "shape": "flat deck",
+    "hex": "#55585a"
+   },
+   "materials": "asphalt, white concrete, stainless steel, black steel mesh, glass",
+   "signs": "Red waste bins, A-frame ski racks with red/blue tops, a free-standing info totem.",
+   "surroundings": "E: the entrance portal of the ropeway drum. S: snow of piste 1a runs straight onto the deck (skiers take skis off here). W: escalator conservatory, then the roof of the infrastructure wing and Hotel Elizabeth behind. Below, upstream: a separate RED steel bridge with red railings carries the piste across the stream (2015 photo).",
+   "details": "OSM tags it man_made=bridge, bridge:structure=beam, layer 1. A wooden footbridge (OSM way 475511749) crosses the stream at lane level a little north.",
+   "model_hint": "Dark grey slab 31x22 m at +10 m between the two drums; low white rim; small glass lean-to box on it.",
+   "evidence": "both",
+   "photo_year": 2015,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_ec3a119a5da52ff5.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_4acbec0bf5a43618.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_bf702d4f0cf95c3b.jpg",
+    "https://commons.wikimedia.org/wiki/File:Talstation_Pardatschgratbahn_Ischgl.jpg",
+    "https://www.openstreetmap.org/way/917989673",
+    "https://www.openstreetmap.org/way/475511749"
+   ]
+  },
+  {
+   "name": "SKYFLY zip-line landing on the roof of the A2 valley station",
+   "ref": "A2",
+   "kind": "zip-line landing platform",
+   "lat": 47.012719,
+   "lon": 10.294707,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Two parallel steel ropes come down from the south-south-west (from the Fimba gorge, bearing about 19 deg on the last 254 m leg) and end on the flat grey roof of the rectangular glass box of the ropeway wing. On the roof: a railing all round, a small steel brake/arrival frame with RED padded parts and a red seat-return device.",
+   "walls": {
+    "desc": "n/a (open platform)",
+    "hex": "#9a9d9f"
+   },
+   "roof": {
+    "desc": "Flat grey membrane roof with a thin steel railing.",
+    "shape": "flat",
+    "hex": "#9a9d9f"
+   },
+   "materials": "steel ropes, galvanised steel frame, red padding",
+   "signs": "None seen on the landing itself.",
+   "surroundings": "Directly below/east: the grey truss ramp where the 3S cabins leave. S: the piste meadow. The village lies behind to the north.",
+   "details": "Operator text: \"rooftop terrace of the valley station of the 3-S Pardatschgratbahn (1,376 m)\"; two parallel ropes so two people fly side by side; about 2 km, up to 84-85 km/h, about 50 m above ground, two intermediate stations. OSM has the line in three legs: 46.996480,10.302358 -> 47.004520,10.300027 -> (second leg starts 47.004531,10.300187) -> 47.010459,10.293675 -> (third leg starts 47.010544,10.293623) -> 47.012719,10.294707. Riders hang in a seat harness under a small trolley (yellow/grey). Construction blog entry dated 13 Jul 2016; opening date not found. The operator photo used for the landing roof is undated (photo_year null).",
+   "model_hint": "Two thin lines ending on the flat roof of the rear glass box; a tiny red block at the end point; thin railing round the roof.",
+   "evidence": "both",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.ischgl.com/en/summer/skyfly",
+    "https://ischgl.com/en/silvrettaseilbahnag/construction-blog/Construction-Ischgl-Skyfly_bba_174430?page=22",
+    "https://www.ischgl.com/002_ISCHGL/SOMMER/BERGBAHN/SKYFLY/155789439/image-thumb__155789439__hero/Skyfly%20%2821%29.b003ebe6.jpg",
+    "https://www.openstreetmap.org/way/1427934898",
+    "https://www.openstreetmap.org/way/1427934897",
+    "https://www.openstreetmap.org/way/1427934896"
+   ]
+  },
+  {
+   "name": "3-S Pardatschgratbahn A2 lattice tower P0 (23.5 m)",
+   "ref": "A2",
+   "kind": "lift tower (steel lattice)",
+   "lat": 47.011708,
+   "lon": 10.295833,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Four-legged steel LATTICE tower 23.5 m high, legs of round tube splayed like an A (base about 10-12 m square for the tall ones, tapering to about 3 m under the head), X-bracing of thinner round tubes in 4-6 tiers. On top a long horizontal SADDLE head: a box-truss platform about 20-25 m long in the direction of the ropes and about 9 m wide, with grated catwalks and railings on both sides, overhanging the shaft far to the front and back. No sheave trains like a gondola - the two track ropes of each side lie in curved saddles and the haul rope runs on small rollers between them.",
+   "walls": {
+    "desc": "hot-dip galvanised steel, bright silver-grey, unpainted; no red/white aviation markings seen",
+    "hex": "#b9bec2"
+   },
+   "roof": {
+    "desc": "n/a",
+    "shape": "flat saddle platform",
+    "hex": "#b9bec2"
+   },
+   "materials": "galvanised round-tube steel lattice on four concrete plinths",
+   "signs": "Small plate with the tower number (e.g. \"P0\").",
+   "surroundings": "Extra low tower added when the station was moved uphill; stands on the Prennerhang piste (its feet are wrapped in dark green crash mats, a snow-lance line with red poles runs past it). About 148 m from the station point in OSM.",
+   "details": "Position from the OSM lift way 142587945 (node order from the valley). The matching of OSM nodes to tower numbers is my own inference from the published span lengths (P3-P4 = 1143 m), not a labelled source. Heights: remontees-mecaniques report (P0 23.5, P1 55, P2 55, P3 60, P4 60, P5 45 m); the VTK article confirms 55 m for tower 2, \"over 60 m\" for tower 4 and gives 42 m for tower 5.",
+   "model_hint": "Tall thin 4-sided pyramid frame (open, X-braced) in light grey with a long flat rectangular tray on top, much longer than the tower is wide; 6 ropes cross the tray (2+1 each way).",
+   "evidence": "both",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-3s-pardatschgrat-doppelmayr-5252.html",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_5d67e57a5c15eab3.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_7e560f79c63ffc82.jpg",
+    "https://www.vtk-uct.ch/media/21956/10-14-ischgl-neue-3s-bahn-ohne-werbung-nr-157.pdf",
+    "https://www.openstreetmap.org/way/142587945"
+   ]
+  },
+  {
+   "name": "3-S Pardatschgratbahn A2 lattice tower P1 (55.0 m)",
+   "ref": "A2",
+   "kind": "lift tower (steel lattice)",
+   "lat": 47.010363,
+   "lon": 10.297713,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Four-legged steel LATTICE tower 55.0 m high, legs of round tube splayed like an A (base about 10-12 m square for the tall ones, tapering to about 3 m under the head), X-bracing of thinner round tubes in 4-6 tiers. On top a long horizontal SADDLE head: a box-truss platform about 20-25 m long in the direction of the ropes and about 9 m wide, with grated catwalks and railings on both sides, overhanging the shaft far to the front and back. No sheave trains like a gondola - the two track ropes of each side lie in curved saddles and the haul rope runs on small rollers between them.",
+   "walls": {
+    "desc": "hot-dip galvanised steel, bright silver-grey, unpainted; no red/white aviation markings seen",
+    "hex": "#b9bec2"
+   },
+   "roof": {
+    "desc": "n/a",
+    "shape": "flat saddle platform",
+    "hex": "#b9bec2"
+   },
+   "materials": "galvanised round-tube steel lattice on four concrete plinths",
+   "signs": "Small plate with the tower number (e.g. \"P0\").",
+   "surroundings": "On a steep forested slope above the piste, on concrete plinths; a 4-seat gondola of the old lift ran beside it until 2014.",
+   "details": "Position from the OSM lift way 142587945 (node order from the valley). The matching of OSM nodes to tower numbers is my own inference from the published span lengths (P3-P4 = 1143 m), not a labelled source. Heights: remontees-mecaniques report (P0 23.5, P1 55, P2 55, P3 60, P4 60, P5 45 m); the VTK article confirms 55 m for tower 2, \"over 60 m\" for tower 4 and gives 42 m for tower 5.",
+   "model_hint": "Tall thin 4-sided pyramid frame (open, X-braced) in light grey with a long flat rectangular tray on top, much longer than the tower is wide; 6 ropes cross the tray (2+1 each way).",
+   "evidence": "both",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-3s-pardatschgrat-doppelmayr-5252.html",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_7ba83a7c9b769bcf.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_7e560f79c63ffc82.jpg",
+    "https://www.vtk-uct.ch/media/21956/10-14-ischgl-neue-3s-bahn-ohne-werbung-nr-157.pdf",
+    "https://www.openstreetmap.org/way/142587945"
+   ]
+  },
+  {
+   "name": "3-S Pardatschgratbahn A2 lattice tower P2 (55.0 m)",
+   "ref": "A2",
+   "kind": "lift tower (steel lattice)",
+   "lat": 47.008387,
+   "lon": 10.300476,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Four-legged steel LATTICE tower 55.0 m high, legs of round tube splayed like an A (base about 10-12 m square for the tall ones, tapering to about 3 m under the head), X-bracing of thinner round tubes in 4-6 tiers. On top a long horizontal SADDLE head: a box-truss platform about 20-25 m long in the direction of the ropes and about 9 m wide, with grated catwalks and railings on both sides, overhanging the shaft far to the front and back. No sheave trains like a gondola - the two track ropes of each side lie in curved saddles and the haul rope runs on small rollers between them.",
+   "walls": {
+    "desc": "hot-dip galvanised steel, bright silver-grey, unpainted; no red/white aviation markings seen",
+    "hex": "#b9bec2"
+   },
+   "roof": {
+    "desc": "n/a",
+    "shape": "flat saddle platform",
+    "hex": "#b9bec2"
+   },
+   "materials": "galvanised round-tube steel lattice on four concrete plinths",
+   "signs": "Small plate with the tower number (e.g. \"P0\").",
+   "surroundings": "On an extremely steep rock slope in spruce forest; the base is protected by rockfall nets; it was built with its own material ropeway. From here the first long span starts (886 m horizontal in OSM).",
+   "details": "Position from the OSM lift way 142587945 (node order from the valley). The matching of OSM nodes to tower numbers is my own inference from the published span lengths (P3-P4 = 1143 m), not a labelled source. Heights: remontees-mecaniques report (P0 23.5, P1 55, P2 55, P3 60, P4 60, P5 45 m); the VTK article confirms 55 m for tower 2, \"over 60 m\" for tower 4 and gives 42 m for tower 5.",
+   "model_hint": "Tall thin 4-sided pyramid frame (open, X-braced) in light grey with a long flat rectangular tray on top, much longer than the tower is wide; 6 ropes cross the tray (2+1 each way).",
+   "evidence": "both",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-3s-pardatschgrat-doppelmayr-5252.html",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_15201a9829688794.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_7e560f79c63ffc82.jpg",
+    "https://www.vtk-uct.ch/media/21956/10-14-ischgl-neue-3s-bahn-ohne-werbung-nr-157.pdf",
+    "https://www.openstreetmap.org/way/142587945"
+   ]
+  },
+  {
+   "name": "3-S Pardatschgratbahn A2 lattice tower P3 (60.0 m)",
+   "ref": "A2",
+   "kind": "lift tower (steel lattice)",
+   "lat": 47.002599,
+   "lon": 10.308568,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Four-legged steel LATTICE tower 60.0 m high, legs of round tube splayed like an A (base about 10-12 m square for the tall ones, tapering to about 3 m under the head), X-bracing of thinner round tubes in 4-6 tiers. On top a long horizontal SADDLE head: a box-truss platform about 20-25 m long in the direction of the ropes and about 9 m wide, with grated catwalks and railings on both sides, overhanging the shaft far to the front and back. No sheave trains like a gondola - the two track ropes of each side lie in curved saddles and the haul rope runs on small rollers between them.",
+   "walls": {
+    "desc": "hot-dip galvanised steel, bright silver-grey, unpainted; no red/white aviation markings seen",
+    "hex": "#b9bec2"
+   },
+   "roof": {
+    "desc": "n/a",
+    "shape": "flat saddle platform",
+    "hex": "#b9bec2"
+   },
+   "materials": "galvanised round-tube steel lattice on four concrete plinths",
+   "signs": "Small plate with the tower number (e.g. \"P0\").",
+   "surroundings": "In the upper forest / dwarf-pine zone. Start of the longest span of the line: 1143 m to P4 (1067 m horizontal in OSM), with up to 138 m ground clearance.",
+   "details": "Position from the OSM lift way 142587945 (node order from the valley). The matching of OSM nodes to tower numbers is my own inference from the published span lengths (P3-P4 = 1143 m), not a labelled source. Heights: remontees-mecaniques report (P0 23.5, P1 55, P2 55, P3 60, P4 60, P5 45 m); the VTK article confirms 55 m for tower 2, \"over 60 m\" for tower 4 and gives 42 m for tower 5.",
+   "model_hint": "Tall thin 4-sided pyramid frame (open, X-braced) in light grey with a long flat rectangular tray on top, much longer than the tower is wide; 6 ropes cross the tray (2+1 each way).",
+   "evidence": "both",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-3s-pardatschgrat-doppelmayr-5252.html",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_29265a770c129feb.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_7e560f79c63ffc82.jpg",
+    "https://www.vtk-uct.ch/media/21956/10-14-ischgl-neue-3s-bahn-ohne-werbung-nr-157.pdf",
+    "https://www.openstreetmap.org/way/142587945"
+   ]
+  },
+  {
+   "name": "3-S Pardatschgratbahn A2 lattice tower P4 (60.0 m)",
+   "ref": "A2",
+   "kind": "lift tower (steel lattice)",
+   "lat": 46.995644,
+   "lon": 10.318299,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Four-legged steel LATTICE tower 60.0 m high, legs of round tube splayed like an A (base about 10-12 m square for the tall ones, tapering to about 3 m under the head), X-bracing of thinner round tubes in 4-6 tiers. On top a long horizontal SADDLE head: a box-truss platform about 20-25 m long in the direction of the ropes and about 9 m wide, with grated catwalks and railings on both sides, overhanging the shaft far to the front and back. No sheave trains like a gondola - the two track ropes of each side lie in curved saddles and the haul rope runs on small rollers between them.",
+   "walls": {
+    "desc": "hot-dip galvanised steel, bright silver-grey, unpainted; no red/white aviation markings seen",
+    "hex": "#b9bec2"
+   },
+   "roof": {
+    "desc": "n/a",
+    "shape": "flat saddle platform",
+    "hex": "#b9bec2"
+   },
+   "materials": "galvanised round-tube steel lattice on four concrete plinths",
+   "signs": "Small plate with the tower number (e.g. \"P0\").",
+   "surroundings": "Highest tower (\"over 60 m\"), on open scree beside the edge of the \"Abfahrt West\" piste, among long rows of steel avalanche fences; two walkers at its foot look tiny in the photo.",
+   "details": "Position from the OSM lift way 142587945 (node order from the valley). The matching of OSM nodes to tower numbers is my own inference from the published span lengths (P3-P4 = 1143 m), not a labelled source. Heights: remontees-mecaniques report (P0 23.5, P1 55, P2 55, P3 60, P4 60, P5 45 m); the VTK article confirms 55 m for tower 2, \"over 60 m\" for tower 4 and gives 42 m for tower 5.",
+   "model_hint": "Tall thin 4-sided pyramid frame (open, X-braced) in light grey with a long flat rectangular tray on top, much longer than the tower is wide; 6 ropes cross the tray (2+1 each way).",
+   "evidence": "both",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-3s-pardatschgrat-doppelmayr-5252.html",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_5c5e1b4af4603fe1.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_7e560f79c63ffc82.jpg",
+    "https://www.vtk-uct.ch/media/21956/10-14-ischgl-neue-3s-bahn-ohne-werbung-nr-157.pdf",
+    "https://www.openstreetmap.org/way/142587945"
+   ]
+  },
+  {
+   "name": "3-S Pardatschgratbahn A2 lattice tower P5 (45.0 m)",
+   "ref": "A2",
+   "kind": "lift tower (steel lattice)",
+   "lat": 46.992522,
+   "lon": 10.322655,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Four-legged steel LATTICE tower 45.0 m high, legs of round tube splayed like an A (base about 10-12 m square for the tall ones, tapering to about 3 m under the head), X-bracing of thinner round tubes in 4-6 tiers. On top a long horizontal SADDLE head: a box-truss platform about 20-25 m long in the direction of the ropes and about 9 m wide, with grated catwalks and railings on both sides, overhanging the shaft far to the front and back. No sheave trains like a gondola - the two track ropes of each side lie in curved saddles and the haul rope runs on small rollers between them.",
+   "walls": {
+    "desc": "hot-dip galvanised steel, bright silver-grey, unpainted; no red/white aviation markings seen",
+    "hex": "#b9bec2"
+   },
+   "roof": {
+    "desc": "n/a",
+    "shape": "flat saddle platform",
+    "hex": "#b9bec2"
+   },
+   "materials": "galvanised round-tube steel lattice on four concrete plinths",
+   "signs": "Small plate with the tower number (e.g. \"P0\").",
+   "surroundings": "Just below the summit on snow-covered rock; built adjustable because of the permafrost ground. Height 45 m in the lift report, 42 m in the VTK article. The station is 155 m beyond it.",
+   "details": "Position from the OSM lift way 142587945 (node order from the valley). The matching of OSM nodes to tower numbers is my own inference from the published span lengths (P3-P4 = 1143 m), not a labelled source. Heights: remontees-mecaniques report (P0 23.5, P1 55, P2 55, P3 60, P4 60, P5 45 m); the VTK article confirms 55 m for tower 2, \"over 60 m\" for tower 4 and gives 42 m for tower 5.",
+   "model_hint": "Tall thin 4-sided pyramid frame (open, X-braced) in light grey with a long flat rectangular tray on top, much longer than the tower is wide; 6 ropes cross the tray (2+1 each way).",
+   "evidence": "both",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-3s-pardatschgrat-doppelmayr-5252.html",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_d5600a3bded727af.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_7e560f79c63ffc82.jpg",
+    "https://www.vtk-uct.ch/media/21956/10-14-ischgl-neue-3s-bahn-ohne-werbung-nr-157.pdf",
+    "https://www.openstreetmap.org/way/142587945"
+   ]
+  },
+  {
+   "name": "3-S A2 station supports at both ends (truss ramp at the valley box, saddle frame at the summit mouth)",
+   "ref": "A2",
+   "kind": "lift structure",
+   "lat": 46.991804,
+   "lon": 10.323734,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Valley: a sloping light-grey steel box-truss about 25 m long rises out of the SE end of the glass box on two pairs of inclined tube legs set on concrete blocks; cabins hang under it on rails with white roller batteries. Summit: a squat galvanised frame of thick tubes with diagonal braces stands directly in the mouth of the station and carries a saddle platform that projects about 10 m out over the slope.",
+   "walls": {
+    "desc": "galvanised steel",
+    "hex": "#b9bec2"
+   },
+   "roof": {
+    "desc": "n/a",
+    "shape": "n/a",
+    "hex": "#b9bec2"
+   },
+   "materials": "galvanised steel tube trusses",
+   "signs": "none",
+   "surroundings": "Valley end: on the first metres of the Prennerhang. Summit end: over the steep north-west slope of the Pardatschgrat (OSM pylon nodes 46.991804,10.323734 and 46.991643,10.324381).",
+   "details": "At the summit there is no counter-slope: the cabins pass straight from the last saddle into the station.",
+   "model_hint": "A slanted grey lattice beam at the valley box; a short braced grey frame with a tray at the summit box.",
+   "evidence": "photo",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_062a5d694af5ce85.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_6102056a7ffe549a.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_459a67c895ab1eb8.jpg",
+    "https://www.remontees-mecaniques.net/bdd/reportage-3s-pardatschgrat-doppelmayr-5252.html"
+   ]
+  },
+  {
+   "name": "3-S Pardatschgratbahn A2 top station, Pardatschgrat (2616 m platform / 2624 m summit)",
+   "ref": "A2",
+   "kind": "lift station building (top, drive station)",
+   "lat": 46.991577,
+   "lon": 10.324044,
+   "footprint_m": [
+    55.8,
+    25.5
+   ],
+   "floors": 2,
+   "shape": "A sharp-edged, faceted box about 56 m long and 25 m wide, long axis on the lift line, sitting on the ridge with its mouth cantilevered out over the steep NW slope. Height about 12-14 m (estimate). In side view it is a lying wedge: a thick WHITE frame wraps the roof and the lower edge like a folded ribbon, rising to a point at the top of the valley end; the infill between the white bands is dark glass. The mouth end is a plain upright rectangle.",
+   "walls": {
+    "desc": "Infill: black / deep-blue MIRROR glass in large panes that reflects the peaks and the snow like a picture; a few warm-lit horizontal slots (the glazing of the platform hall) show through. Frame: smooth white metal composite panels. Plinth under the mouth: black corrugated / ribbed metal, about 5 m high. The inside of the mouth is dark with the galvanised saddle frame in it.",
+    "hex": "#17222e"
+   },
+   "roof": {
+    "desc": "Folded white panel roof, mono-pitch rising towards the valley end, snow-covered in winter.",
+    "shape": "faceted mono-pitch wedge",
+    "hex": "#f4f4f2"
+   },
+   "materials": "white aluminium composite panels, mirror glass, black ribbed metal plinth, concrete on 29 adjustable single foundations",
+   "signs": "Skier-side entrance: a deep white portal with a full-height black glass wall, across which runs in white: \"3-S PARDATSCHGRAT A2\" (3-S and GRAT bold, A2 very large). Red-and-white tape barriers and a Skidata gate inside.",
+   "surroundings": "SW: joined by a low white link building (way 448687815, with a larch-post fence on its roof) to the old gondola top station, a larch-clad 3-storey box (way 203671105) that now serves the Pardoramabahn F2, and beyond that the Pardorama restaurant (way 203671107), about 40 m from the 3S portal. N/NE: top of Velilleckbahn F1 nearby. SE: open summit snowfield with rows of ski racks.",
+   "details": "The cabins enter and leave through the NW face (the lift arrives on bearing 136 deg). Drive machinery is here: 4 motors; power is quoted as 1310 kW (lift report) or 1880 kW (operator) nominal and 2080 kW peak. Because of permafrost the whole station stands on 29 individually adjustable foundations and is tied back with four tension members in a 160 m long walk-in tube into solid rock (sources say 140-160 m). Waste heat of the gearbox heats the Pardorama. Elevation tags: operator 2616 m, OSM 2637 m. Close-up photos are from Dec 2014; a distant operator photo whose file name suggests 5 Mar 2022 shows the same white-and-black silhouette.",
+   "model_hint": "White-edged wedge 56x25 m: black glossy side panels framed by a white band top and bottom, the top band rising to a point at the valley end; black 5 m plinth under the valley end; square dark opening in the valley face with a grey frame in it.",
+   "evidence": "both",
+   "photo_year": 2022,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-3s-pardatschgrat-doppelmayr-5252.html",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_459a67c895ab1eb8.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_6102056a7ffe549a.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_aced6a79e40e85f3.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_fa3da2928dd5ea8b.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_f60789014b8adbf7.jpg",
+    "https://www.vtk-uct.ch/media/21956/10-14-ischgl-neue-3s-bahn-ohne-werbung-nr-157.pdf",
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/facilities-at-a-glance/pardatschgratbahn",
+    "https://www.ischgl.com/007_BERGBAHNEN/001_SSAG/anlagenbilder/a2_pardatschgratbahn/3-s/100195281/image-thumb__100195281__image-grid-2/Kuerzi220305-0233.072a4a2e.jpg",
+    "https://www.openstreetmap.org/way/448687819",
+    "https://www.openstreetmap.org/node/1560449010"
+   ]
+  },
+  {
+   "name": "Pardorama mountain restaurant (and the larch-clad old gondola station attached to it)",
+   "ref": "A2",
+   "kind": "mountain restaurant / conference centre",
+   "lat": 46.991209,
+   "lon": 10.323749,
+   "footprint_m": [
+    61.9,
+    27.9
+   ],
+   "floors": 3,
+   "shape": "Long 3-storey steel-and-glass bar, 62 x 28 m, lying across the ridge (long axis NNE-SSW). The west half is a glass prism whose end wall leans OUTWARD and comes to a sharp prow; the roof is flat and tilts slightly up towards the prow. The east third is a solid box clad in timber.",
+   "walls": {
+    "desc": "West part: blue mirror glass all over, in big panes behind slim dark frames, reflecting sky and mountains; ground floor a band of clear glass doors onto the terrace. East part: horizontal boards of reddish-brown larch with a scatter of small square windows in turquoise-blue frames; grey rendered ground floor.",
+    "hex": "#3d6ea6"
+   },
+   "roof": {
+    "desc": "Flat roof with grey plant boxes and chimneys, snow-covered.",
+    "shape": "flat, slightly tilted",
+    "hex": "#d9dcde"
+   },
+   "materials": "steel frame, mirror glass, larch cladding, concrete base",
+   "signs": "White capitals \"PARDORAMA\" on a dark-blue band above the ground floor of the glass part (twice), with the black/red zig-zag \"ISCHGL\" logo beside it; small \"PARDORAMA\" lettering also on the timber part. A signpost made of dozens of coloured skis and snowboards pointing in all directions stands on the terrace (2023).",
+   "surroundings": "NE: old gondola station (larch box, now top of Pardoramabahn F2) and the white link to the 3S station. SW/S: big sun terrace with beer benches and several hundred skis in racks. Chairlifts Velilleck F1 and others arrive just north and east.",
+   "details": "Text sources: \"ultra-modern three-storey steel and glass construction\", room for more than 600 people, Austria's highest conference room at 2624 m. Opening year and architect: not found.",
+   "model_hint": "Blue glossy box 40x28x11 m with one end wall tilted outward to a point, joined to a brown box 22x28x11 m with tiny turquoise squares; dark band with white letters at first-floor level.",
+   "evidence": "both",
+   "photo_year": 2023,
+   "confidence": "high",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Pardorama,_Ischgl_(d),_2023.jpg",
+    "https://commons.wikimedia.org/wiki/File:Panorama_restaurant_Pardatschgrat_2020.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pardorama_(b),_Ischgl,_2023.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_02f1bbe878634061.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_f60789014b8adbf7.jpg",
+    "https://www.graubuenden.ch/en/gastronomy/bergrestaurant-pardorama",
+    "https://www.ischgl.com/el/konferenzcenter-pardorama_infra_100002322",
+    "https://www.openstreetmap.org/way/203671107",
+    "https://www.openstreetmap.org/way/203671105"
+   ]
+  },
+  {
+   "name": "3-S Pardatschgratbahn A2 cabins (CWA \"Taris\", 31 cabins) and rope arrangement",
+   "ref": "A2",
+   "kind": "cabins + ropes",
+   "lat": 47.0126825,
+   "lon": 10.2945027,
+   "footprint_m": [
+    6.0,
+    3.0
+   ],
+   "floors": null,
+   "shape": "Long, low, rounded cabin for 28 seated people, about 6 m long, 3 m wide and 2.6 m high (estimated from photos), with a strongly rounded glazed nose at both ends (3 windows per end) and a wide double door in the middle of one long side. It hangs from ONE tall arm fixed to the middle of the roof that curves up and sideways in a swan-neck to a black running carriage with 8 light-coloured wheels (2 x 4) riding on the two track ropes.",
+   "walls": {
+    "desc": "Body ANTHRACITE / dark graphite grey with dark tinted glazing. A bright RED band edged in WHITE frames the door, runs along the whole lower edge of the body and up the corner posts. Big slanted \"ISCHGL\" zig-zag logo in white and red outline on the side, followed by the cabin number in red (e.g. \"11\"); the number is repeated in white on the dark end (e.g. \"15\") and on the floor underside.",
+    "hex": "#3a3d40"
+   },
+   "roof": {
+    "desc": "Anthracite roof with a red/white stripe across it under the arm; the hanger arm itself is bright RED; carriage black with red springs.",
+    "shape": "rounded",
+    "hex": "#3a3d40"
+   },
+   "materials": "aluminium body, tinted glazing, red steel hanger arm",
+   "signs": "Inside: red seats in the middle (with the lift name on the backrests), black seats along the walls. Small white \"STORZ\" sticker on one end window (2014).",
+   "surroundings": "Dated photos are from Dec 2014; an undated current operator photo shows the same livery. All 31 cabins are parked in the basement garage of the valley station at night (reached by the vertical cabin lift, about 30 minutes to put them all on the line).",
+   "details": "Rope arrangement (3S = tricable): for EACH direction two fixed full-locked TRACK ropes of 58 mm lie side by side about 1 m apart and the cabin carriage rolls on them; ONE moving HAUL rope of 55 mm (one endless loop) runs in the middle slightly below and pulls the cabins. So six ropes cross each tower: 2 track + 1 haul going up on the right-hand side, 2 track + 1 haul coming down. Small \"rope riders\" clamped on the track ropes every few hundred metres hold the haul rope up in the long spans. Speed 7.5 m/s, 2800 p/h, ride 7 min 40 s, no middle station. Track-rope gauge in metres: not found.",
+   "model_hint": "Dark grey capsule with a red line round the bottom and round the door; a red hooked arm on top ending in a small black block with wheels; three parallel lines per direction, the middle one thinner.",
+   "evidence": "both",
+   "photo_year": 2014,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-3s-pardatschgrat-doppelmayr-5252.html",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_3c76374d75c8e78b.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_c5378cac34684056.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_dd56b09229d756e8.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_2ae4a78cc4a8e879.jpg",
+    "https://www.vtk-uct.ch/media/21956/10-14-ischgl-neue-3s-bahn-ohne-werbung-nr-157.pdf",
+    "https://www.ischgl.com/007_BERGBAHNEN/001_SSAG/anlagenbilder/a2_pardatschgratbahn/3-s/100195313/image-thumb__100195313__image-grid-1/skiurlaub-ischgl-461-133.42030339.jpg",
+    "https://lift-world.info/en/lifts/17678/datas.htm",
+    "http://www.gondolaproject.com/2015/04/22/pardatschgratbahn-ischgl-austria/"
+   ]
+  },
+  {
+   "name": "Fimbabahn A3 valley station (inside the grey-and-yellow staff-housing building, Fimbabahnweg 3)",
+   "ref": "A3",
+   "kind": "lift station building (valley, tension station) + staff housing",
+   "lat": 47.011584,
+   "lon": 10.293596,
+   "footprint_m": [
+    45.3,
+    24.5
+   ],
+   "floors": 5,
+   "shape": "A long slab 45 x 24 m squeezed into the mouth of the Fimba gorge, long axis exactly on the lift line (bearing 160 deg). On the stream (east) side it shows about 5 levels: a glazed ground floor (the station hall) and 3-4 floors of small rooms above; the upper floors step back and the roof line slopes, so the block looks like a wedge that is highest at the village end (about 18-20 m, estimate). On top at the village end sits a plain YELLOW cube about 12 m wide and 6 m high.",
+   "walls": {
+    "desc": "Main body: light blue-grey metal cassette panels in a regular grid, with small square windows in rows (staff rooms). Accent volumes: flat panels in mustard / signal YELLOW (the roof cube, a strip along the top floor, the walls and columns of the entrance hall). Ground floor on the stream side: floor-to-ceiling glass with yellow posts.",
+    "hex": "#9aa3a9"
+   },
+   "roof": {
+    "desc": "Flat and shallow mono-pitch roofs with grey metal edges; thick snow cover in winter.",
+    "shape": "flat / stepped",
+    "hex": "#8d9498"
+   },
+   "materials": "grey metal cassette cladding, yellow panels, glass, concrete, galvanised steel",
+   "signs": "Big 3D capital letters \"FIMBA\" in silver-grey on the yellow cube, facing north towards the village (about 1.5 m high). A blue square sign with a white gondola pictogram on the grey fascia below. Over the turnstiles three blue-framed LED boards: \"ZUGANG / ENTRY\" with a clock, \"FIMBA-BAHN ... Willkommen\", \"ENTREE / ENTRATA\". A large piste-map board with LED columns beside the entrance.",
+   "surroundings": "E: the Fimbabach stream right along the wall, then the end of piste 1a / Prennerhang. N: a small car park and Fimbabahnweg; the Pardatschgratbahn station is about 135 m to the NNE. W: steep wooded bank with the Dorftunnel portal. S: the narrow gorge, into which the line disappears.",
+   "details": "Three ways in: (1) from the village centre through the DORFTUNNEL - a pale concrete portal with a flat arch and the word \"DORFTUNNEL\" in relief capitals, which opens directly into the covered forecourt on the west side; (2) from the car park below by a free-standing GLASS LIFT TOWER (3 x 3 m, about 12 m high, OSM 47.011896, 10.293495) and a covered timber-roofed staircase of 30 steps beside it; (3) from the piste by a steel-truss FOOTBRIDGE with timber plank sides, 3 m wide and about 28 m long, over the stream (OSM way 137094180); in 2019 its piste end had a red portal arch with the \"Schmuggler Runde\" logo. The forecourt is a covered open hall under the building: yellow walls, ticket windows (\"KASSA / TICKETS\") on the right, then 5 RED Skidata turnstiles. Cabins LEAVE and ARRIVE through a portal in the SOUTH end wall at ground level; the double tower P1a/P1b stands 41 m behind it (OSM 47.011210, 10.293911). Part of the 175 cabins is parked on rails inside this station. A Silvretta Sports depot is also here.",
+   "model_hint": "Grey slab 45x24x15 m with rows of tiny windows; a yellow cube on the roof at the north end with grey letters; glass strip along the bottom of the east side; dark opening in the south end; a thin glass tower and a grey lattice footbridge at the north-east corner.",
+   "evidence": "both",
+   "photo_year": 2019,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tcd8-fimbabahn-doppelmayr-6997.html",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/6997/photos/r_690f1b3b0616e5e4.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/6997/photos/r_9ac782049211fb44.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/6997/photos/r_7f30a886a2275429.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/6997/photos/r_7e98336e313bad2e.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/6997/photos/r_dba53df6e523e748.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/6997/photos/r_0ded1f3c57e60b06.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/6997/photos/r_6000b40f90dcd696.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/6997/photos/r_7fa31ccd40fd0f33.jpg",
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/facilities-at-a-glance/fimbabahn",
+    "https://www.openstreetmap.org/way/246635054",
+    "https://www.openstreetmap.org/way/137094180",
+    "https://www.openstreetmap.org/way/475511747",
+    "https://www.openstreetmap.org/way/246634768",
+    "https://ischgl.com/en/plan-your-trip/ischgl-a-z/silvretta-sports-fimbabahn-talstation-depot-service_infra_100005416"
+   ]
+  },
+  {
+   "name": "Fimbabahn A3 middle station (1631 m) - the long yellow \"FIMBA\" band",
+   "ref": "A3",
+   "kind": "lift station building (mid: drive of section 1 + tension of section 2, underground cabin garage)",
+   "lat": 46.997487,
+   "lon": 10.30106,
+   "footprint_m": [
+    72.1,
+    35.1
+   ],
+   "floors": 1,
+   "shape": "A very long, low hall (visible part about 60 m long, 14 m wide, 7 m high - estimate) standing on a wide concrete platform at the edge of piste 1. The OSM outline (72 x 35 m) includes the platform with the garage under it. Two Doppelmayr \"Uni-G\" stations back to back under one continuous roof; the line turns about 17 deg to the left here (bearing 161 deg below, 144 deg above).",
+   "walls": {
+    "desc": "Lower 3 m: grey concrete and a continuous band of glass doors/windows. Above it a 2.5-3 m high band of flat mustard-YELLOW panels running the full length. Underside and end hoods in silver-grey metal.",
+    "hex": "#e3c540"
+   },
+   "roof": {
+    "desc": "Long shallow BARREL-vault roof in dark anthracite with three broad silver stripes across its middle (summer 2017 photo); in winter it is a smooth white snow hump. At each end the roof finishes in a dark rounded hood from which the rope emerges.",
+    "shape": "shallow barrel vault",
+    "hex": "#2e3134"
+   },
+   "materials": "concrete, yellow facade panels, glass, dark metal roof, galvanised steel",
+   "signs": "Large 3D capitals \"FIMBA\" in grey-blue on the yellow band near the uphill (south-east) end of the long side that faces the piste. Glass doors carry blue-triangle \"Silvretta Seilbahn AG\" stickers; \"KEIN EINGANG / NO ENTRANCE\" on the exit doors; a small black info board with a clock at the entrance.",
+   "surroundings": "W/SW: piste 1 and a parking row for snow guns (yellow fan guns on red carriages are lined up along the wall in the photos). E: forest edge and the Fimba stream valley. The A1 middle station is about 180 m to the SSE and 50 m higher; the Silvrettabahn cabins pass high overhead here. A small building (14 x 11 m, way 246649670) and a long shed (29 x 8 m, way 1180378805) stand beside it.",
+   "details": "At each end a grey tube tower with a lattice cross-head (double towers P12 / P13a-P13b). Passengers can get on and off in both directions; entrance for the ride up is on the piste side, for the ride down round the valley end. A ramp inside leads down to the UNDERGROUND garage, which holds most (not all) of the 175 cabins.",
+   "model_hint": "Box 60x14x3 m grey; on it a yellow band 3 m high; cap with a low black half-cylinder (white in winter); grey letters near one end; fat grey cylinder with T-head at each end.",
+   "evidence": "both",
+   "photo_year": 2019,
+   "confidence": "high",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Ischgl_-_Fimbabahn_-_Mittelstation_01.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/6997/photos/r_82b0cad78f58723f.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/6997/photos/r_dec0b346622bdd87.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/6997/photos/r_696bcdc8f72f5462.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/6997/photos/r_560b39eda993172d.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5628/photos/r_cdc1c164cc62b6c3.jpg",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tcd8-fimbabahn-doppelmayr-6997.html",
+    "https://www.openstreetmap.org/way/246649558",
+    "https://www.openstreetmap.org/node/247908234"
+   ]
+  },
+  {
+   "name": "Fimbabahn A3 line towers (30) and rope",
+   "ref": "A3",
+   "kind": "lift towers",
+   "lat": 47.01121,
+   "lon": 10.293911,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Standard Doppelmayr round-tube towers, light grey galvanised, with a narrow lattice cross-arm and one sheave train per side; several double towers (two shafts one behind the other: P1a/P1b, P4a/P4b, P8a/P8b, P13a/P13b). Heights roughly 8-25 m (not published).",
+   "walls": {
+    "desc": "galvanised steel",
+    "hex": "#b4b9bd"
+   },
+   "roof": {
+    "desc": "n/a",
+    "shape": "T-head",
+    "hex": "#b4b9bd"
+   },
+   "materials": "galvanised steel tube",
+   "signs": "Number plates (1a ... 26).",
+   "surroundings": "Section 1 (15 towers, P1a-P12) climbs the narrow wooded Fimba gorge beside a waterfall and crosses piste 1; section 2 (15 towers, P13a-P26) runs parallel to the Silvrettabahn, about 15-20 m north-east of it, over open slopes and over the disused Idalp reservoir.",
+   "details": "OSM tower nodes section 1: 47.011210,10.293911; 47.010030,10.294521; 47.007980,10.295582; 47.006266,10.296468; 47.004706,10.297274; 47.002730,10.298296; 47.001989,10.298679; 47.001776,10.298790; 46.999655,10.299886; 46.997994,10.300745. Section 2: 46.994157,10.304603; 46.993274,10.305577; 46.992141,10.306798; 46.990016,10.309089; 46.988077,10.311161; 46.987060,10.312253; 46.986375,10.312986; 46.985828,10.313644; 46.985444,10.314035; 46.983435,10.316232. Monocable: ONE 54 mm rope loop per section (one rope up, one rope down, about 6 m apart).",
+   "model_hint": "Grey cylinders with a short T-bar; one rope each side.",
+   "evidence": "both",
+   "photo_year": 2019,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tcd8-fimbabahn-doppelmayr-6997.html",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/6997/photos/r_93f3408d0aa8a8f7.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/6997/photos/r_5d8a0efa71e4583a.jpg",
+    "https://www.openstreetmap.org/way/1547810647",
+    "https://www.openstreetmap.org/way/22995063"
+   ]
+  },
+  {
+   "name": "Fimbabahn A3 cabins (CWA Omega IV-8 LWI, 175 cabins)",
+   "ref": "A3",
+   "kind": "cabins",
+   "lat": 47.011564,
+   "lon": 10.2937278,
+   "footprint_m": [
+    2.6,
+    2.1
+   ],
+   "floors": null,
+   "shape": "Compact rounded 8-seat gondola (about 2.6 x 2.1 x 2.2 m), glass almost all round, double sliding door on one side, outside ski boxes on the door side, single black hanger arm on the roof.",
+   "walls": {
+    "desc": "Very dark: black frame and hanger, lower shell in dark NAVY blue with a metallic sheen (it reads black from a distance), smoke-tinted glazing. On the lower door a tall WHITE panel carrying a slanted black-and-red \"ISCHGL.com\" zig-zag logo and, under it, the 3-digit cabin number in ORANGE (e.g. 040, 048). The inner edges of the door frames are orange-yellow, visible when the cabin is seen from the door side. \"FIMBA\" in small orange capitals on the end window band.",
+    "hex": "#161c33"
+   },
+   "roof": {
+    "desc": "Black roof and hanger.",
+    "shape": "rounded",
+    "hex": "#111214"
+   },
+   "materials": "aluminium, tinted acrylic",
+   "signs": "Numbers 001-175 in orange on white; seats printed with the lift name; heated seats (first lift in Ischgl with them).",
+   "surroundings": "A dense string of small dark cabins - much smaller than the funitel cabins that run beside them on the upper half.",
+   "details": "Earlier project notes called these cabins plain black; close-up photos (2019, and the operator's own picture) show the shell is dark navy with the white door panel.",
+   "model_hint": "Small black/navy rounded cube with one white vertical patch low on one side and an orange dot for the number.",
+   "evidence": "photo",
+   "photo_year": 2023,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/6997/photos/r_50a5223b1f9de1b3.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/6997/photos/r_7fce7aeb2406ae0f.jpg",
+    "https://www.ischgl.com/007_BERGBAHNEN/001_SSAG/anlagenbilder/a3_fimbabahn/aktuell/100195375/image-thumb__100195375__image-grid-1/fimbabahn__3_.3ba0f8af.jpg",
+    "https://www.ischgl.com/007_BERGBAHNEN/001_SSAG/anlagenbilder/a3_fimbabahn/sommer/102392747/image-thumb__102392747__image-grid-3/Kuerzi230927-0813_web.c80098d2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fimba-_und_Silvrettabahn_Ischgl.jpg",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tcd8-fimbabahn-doppelmayr-6997.html"
+   ]
+  }
+ ],
+ "general": [
+  {
+   "fact": "Which OSM building is which at the A1 valley station (worked out from the OSM polygons, the lift bearing of 145 deg and three photos): way 86669589 (40.6 x 18.6 m, lying on the lift axis) is the cable hall with the hipped roof and the blue S; way 86669617 (20.9 x 19.7 m, at its south corner) is the stone-and-blue-glass Silvretta Seilbahn AG block with the white logo tower; way 86669594 (25.5 x 19.3 m, on the south-west side) is the white rear annex with the downhill exit. None of them has building:levels in OSM - floor counts here are read from photos.",
+   "sources": [
+    "https://www.openstreetmap.org/way/86669589",
+    "https://www.openstreetmap.org/way/86669617",
+    "https://www.openstreetmap.org/way/86669594",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_-_Silvrettabahn,_2023.jpg"
+   ]
+  },
+  {
+   "fact": "A1 valley station: the cabins leave towards the SOUTH-EAST over Silvrettaplatz (not over the main road); the B188 with the roundabout lies on the opposite, north-west/north side, and day visitors reach the station from the car parks through an underpass.",
+   "sources": [
+    "https://www.openstreetmap.org/way/22995030",
+    "https://www.openstreetmap.org/way/104982395",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5628/photos/r_88500889c2105dd0.jpg"
+   ]
+  },
+  {
+   "fact": "The Silvrettabahn is to be replaced by a new funitel (18-person cabins, 3500-3600 p/h); sources give construction from 2027 after the 2026/27 season and completion around November 2028, about 100 million euro. In winter 2026/27 the 1998 lift and the buildings described here are therefore still the valid look. No official page describing the new station architecture was found.",
+   "sources": [
+    "https://www.skiresort.info/ski-resort/ischglsamnaun-silvretta-arena/ski-lifts/l114309",
+    "https://www.snowplaza.nl/weblog/grote-liftplannen-nieuwe-silvrettabahn-voor-ischgl-en-nieuwe-hoofdverbinding-voor-see/",
+    "https://remontees-mecaniques.net/forums/index.php?showtopic=42737"
+   ]
+  },
+  {
+   "fact": "A2 valley station is split in two by the Fimbabach: ropeway wing with the cabin garage on the right (east) bank, infrastructure wing with ticket counters, ski depots, shops and rental on the left (west) bank, joined by a wide bridge; lift and escalators connect the levels. Architect of both 3S stations: Manfred Jaeger. Rock excavation 11,000 m3; five cranes at once; glass facade installed from August 2014; opened 27 November 2014; total investment quoted as about 40 million euro (lift report) / about 70 million euro in two years for both 2013-14 projects (VTK).",
+   "sources": [
+    "https://www.vtk-uct.ch/media/21956/10-14-ischgl-neue-3s-bahn-ohne-werbung-nr-157.pdf",
+    "https://www.remontees-mecaniques.net/bdd/reportage-3s-pardatschgrat-doppelmayr-5252.html",
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/facilities-at-a-glance/pardatschgratbahn"
+   ]
+  },
+  {
+   "fact": "The 3S station was moved uphill late in planning (a landowner withdrew), which is why there is an extra low tower P0 and why the cabin garage is UNDER the platform with a vertical cabin lift instead of beside it.",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-3s-pardatschgrat-doppelmayr-5252.html"
+   ]
+  },
+  {
+   "fact": "3S line data: 3424 m long, 1251 m vertical (largest of any 3S when opened), 6 towers, longest span 1143 m between towers 3 and 4, maximum ground clearance 138 m, track ropes 4 x 58 mm (74 t each), haul rope 55 mm (85 t), Fatzer. The VTK article prints \"1,700 m\" for the span 3-4, which contradicts the lift report and the OSM geometry (1067 m horizontal); 1143 m is used here.",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-3s-pardatschgrat-doppelmayr-5252.html",
+    "https://www.vtk-uct.ch/media/21956/10-14-ischgl-neue-3s-bahn-ohne-werbung-nr-157.pdf",
+    "https://www.openstreetmap.org/way/142587945"
+   ]
+  },
+  {
+   "fact": "A2 tower positions used here (OSM way 142587945, from the valley): P0 47.011708,10.295833; P1 47.010363,10.297713; P2 47.008387,10.300476; P3 47.002599,10.308568; P4 46.995644,10.318299; P5 46.992522,10.322655; station-mouth support 46.991804,10.323734.",
+   "sources": [
+    "https://www.openstreetmap.org/way/142587945"
+   ]
+  },
+  {
+   "fact": "Fimbabahn A3: Doppelmayr 2007 (opened 30 Nov 2007), 3847 m, 950 m vertical, 2800 p/h, 5 m/s, 15 min; 175 cabins; 15 + 15 towers; the valley station is integrated in a building with seasonal-staff accommodation of Silvrettaseilbahn AG; the middle station has an underground garage that does not hold all cabins, the rest park in the valley station.",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tcd8-fimbabahn-doppelmayr-6997.html",
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/facilities-at-a-glance/fimbabahn"
+   ]
+  },
+  {
+   "fact": "Silvrettabahn A1: Doppelmayr funitel 1998, two sections with a through-running middle station, 3938 m (operator) / 3680 m (lift report), 961 m vertical, 6 m/s, 3440 p/h, rope 47 mm, cabins garaged partly in the valley station and partly at the top.",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-fun-d-silvrettabahn-doppelmayr-5628.html",
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/facilities-at-a-glance/silvrettabahn"
+   ]
+  },
+  {
+   "fact": "All three valley stations and the top stations use the same RED Skidata turnstile gates (red side plates, black posts) - a small but very visible colour accent at every entrance.",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5628/photos/r_945592c7714ce134.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_9e3ce7cfac68b2c2.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/6997/photos/r_0ded1f3c57e60b06.jpg"
+   ]
+  },
+  {
+   "fact": "Brand marks to reuse on the models: (1) Silvretta Seilbahn AG logo = a mid-blue triangle with a white S-curve, text in dark blue; (2) the resort logo = jagged zig-zag capitals \"ISCHGL\" in black with red, white-outlined on dark backgrounds; (3) each lift is signed with its name in thin capitals plus the bold code A1 / A2 / A3.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Ischgl_-_Silvrettabahn,_2023.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_aced6a79e40e85f3.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/6997/photos/r_0dda1fe1cc6e64fb.jpg"
+   ]
+  },
+  {
+   "fact": "NOT FOUND: building heights in metres for any station (all heights here are estimates from photos); building:levels in OSM; the year the stair tower / \"Hotel VIP-Depot\" foyer was added to the A2 ropeway wing; the exact position and outline of the A2 infrastructure wing (not mapped in OSM); the opening year and architect of the Pardorama; funitel and 3S rope gauges for these lifts; individual tower heights of A1 and A3; any photo of the A1 rear annex or the Fimbabahn valley station newer than 2019.",
+   "sources": []
+  }
+ ]
+}

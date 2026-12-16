@@ -1,0 +1,452 @@
+{
+ "key": "lioran",
+ "id": "8f09e7e21e8d",
+ "title": "Le Lioran",
+ "he": "לה ליוראן",
+ "km": 46.8,
+ "also": [
+  "Super Lioran",
+  "Cantal",
+  "Plomb du Cantal"
+ ],
+ "villages": [
+  "Albepierre-Bredons",
+  "Brezons",
+  "Laveissière",
+  "Paulhac",
+  "St.-Jacques-des-Blats"
+ ],
+ "web": "https://skipass.lelioran.com",
+ "middle": [
+  45.0695,
+  2.75531
+ ],
+ "heights_m": [
+  1160.9,
+  1823.3
+ ],
+ "box": {
+  "south": 45.048,
+  "north": 45.091,
+  "west": 2.7175,
+  "east": 2.7931
+ },
+ "lifts": [
+  {
+   "name": "Plomb du Cantal",
+   "ref": null,
+   "type": "cable_car",
+   "seats": 80,
+   "bubble": null,
+   "status": "operating",
+   "m": 2264,
+   "from_m": 1241,
+   "to_m": 1790,
+   "a": [
+    45.08267,
+    2.75036
+   ],
+   "b": [
+    45.06369,
+    2.76072
+   ]
+  },
+  {
+   "name": "Puy de Rocher 1",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1391,
+   "from_m": 1457,
+   "to_m": 1698,
+   "a": [
+    45.05507,
+    2.78044
+   ],
+   "b": [
+    45.06615,
+    2.77226
+   ]
+  },
+  {
+   "name": "Buron du Baguet",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1344,
+   "from_m": 1240,
+   "to_m": 1463,
+   "a": [
+    45.08162,
+    2.74956
+   ],
+   "b": [
+    45.07155,
+    2.75899
+   ]
+  },
+  {
+   "name": "Rombière",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 1242,
+   "from_m": 1216,
+   "to_m": 1510,
+   "a": [
+    45.08998,
+    2.73331
+   ],
+   "b": [
+    45.09096,
+    2.71758
+   ]
+  },
+  {
+   "name": "Puy de Rocher 2",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1114,
+   "from_m": 1456,
+   "to_m": 1629,
+   "a": [
+    45.05505,
+    2.78038
+   ],
+   "b": [
+    45.06392,
+    2.77383
+   ]
+  },
+  {
+   "name": "Jambe",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1052,
+   "from_m": 1392,
+   "to_m": 1600,
+   "a": [
+    45.05225,
+    2.79305
+   ],
+   "b": [
+    45.04897,
+    2.78051
+   ]
+  },
+  {
+   "name": "Plomb du Cantal",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 960,
+   "from_m": 1556,
+   "to_m": 1822,
+   "a": [
+    45.05854,
+    2.77414
+   ],
+   "b": [
+    45.05962,
+    2.76202
+   ]
+  },
+  {
+   "name": "Combe",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 862,
+   "from_m": 1436,
+   "to_m": 1759,
+   "a": [
+    45.07181,
+    2.75761
+   ],
+   "b": [
+    45.06641,
+    2.76548
+   ]
+  },
+  {
+   "name": "Remberter",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 788,
+   "from_m": 1245,
+   "to_m": 1435,
+   "a": [
+    45.08228,
+    2.75087
+   ],
+   "b": [
+    45.07763,
+    2.75843
+   ]
+  },
+  {
+   "name": "Gardes",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 739,
+   "from_m": 1242,
+   "to_m": 1416,
+   "a": [
+    45.08047,
+    2.7491
+   ],
+   "b": [
+    45.07415,
+    2.7462
+   ]
+  },
+  {
+   "name": "Gare",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 680,
+   "from_m": 1161,
+   "to_m": 1262,
+   "a": [
+    45.09001,
+    2.75291
+   ],
+   "b": [
+    45.0841,
+    2.75124
+   ]
+  },
+  {
+   "name": "Refuge",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 668,
+   "from_m": 1617,
+   "to_m": 1803,
+   "a": [
+    45.06267,
+    2.76971
+   ],
+   "b": [
+    45.06187,
+    2.76129
+   ]
+  },
+  {
+   "name": "Prairie",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 519,
+   "from_m": 1237,
+   "to_m": 1390,
+   "a": [
+    45.08205,
+    2.74819
+   ],
+   "b": [
+    45.08275,
+    2.74167
+   ]
+  },
+  {
+   "name": "Massebœuf",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 465,
+   "from_m": 1193,
+   "to_m": 1388,
+   "a": [
+    45.08712,
+    2.74294
+   ],
+   "b": [
+    45.08308,
+    2.74145
+   ]
+  },
+  {
+   "name": "Slalom",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 357,
+   "from_m": 1364,
+   "to_m": 1459,
+   "a": [
+    45.07485,
+    2.7486
+   ],
+   "b": [
+    45.07167,
+    2.74796
+   ]
+  },
+  {
+   "name": "Prat de Bouc",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 232,
+   "from_m": 1392,
+   "to_m": 1430,
+   "a": [
+    45.05213,
+    2.79288
+   ],
+   "b": [
+    45.05072,
+    2.79071
+   ]
+  },
+  {
+   "name": "Débutants",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 106,
+   "from_m": 1243,
+   "to_m": 1257,
+   "a": [
+    45.08164,
+    2.75041
+   ],
+   "b": [
+    45.08075,
+    2.7509
+   ]
+  },
+  {
+   "name": "Mouflets",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 61,
+   "from_m": 1241,
+   "to_m": 1250,
+   "a": [
+    45.08107,
+    2.74936
+   ],
+   "b": [
+    45.08072,
+    2.74996
+   ]
+  },
+  {
+   "name": "ESF",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 35,
+   "from_m": 1240,
+   "to_m": 1242,
+   "a": [
+    45.08174,
+    2.74978
+   ],
+   "b": [
+    45.08159,
+    2.75017
+   ]
+  }
+ ],
+ "runs": [
+  "Accès Buron du Baguet (novice)",
+  "Blocs (intermediate)",
+  "Bois Veriyère (easy)",
+  "Bois Veyrière (easy)",
+  "Bruyères (easy)",
+  "Buron (easy)",
+  "Cantal (intermediate)",
+  "Creux (intermediate)",
+  "Crêtes (advanced)",
+  "Dujon 5 (intermediate)",
+  "Dujon 6 (advanced)",
+  "Débutants (novice)",
+  "Familiale (novice)",
+  "Font de Cère (novice)",
+  "Gardes (intermediate)",
+  "Gare (novice)",
+  "Genets (easy)",
+  "Gentianes (novice)",
+  "Georges Bouvet (intermediate)",
+  "Griou (intermediate)",
+  "Hors piste de l'ancienne piste de la Variante (freeride)",
+  "L'Aiguillon (advanced)",
+  "La Combe (freeride)",
+  "Les Alpins (easy)",
+  "Les Marmottes (intermediate)",
+  "Marmottes (intermediate)",
+  "Masseboeuf (intermediate)",
+  "Michel Dujon 5 (intermediate)",
+  "Michel Dujon 6 (advanced)",
+  "Mouflons (intermediate)",
+  "Moutons (easy)",
+  "Mur des Alpins (freeride)",
+  "Myrtilles (easy)",
+  "Nouvelle (intermediate)",
+  "Névé (intermediate)",
+  "Parallèle (advanced)",
+  "Pas des Alpins (easy)",
+  "Piquet (easy)",
+  "Prat de Bouc (novice)",
+  "Puy du Rocher (novice)",
+  "Remberter (intermediate)",
+  "Retour (easy)",
+  "Retour (novice)",
+  "Rocher du Cerf (easy)",
+  "Roches (advanced)",
+  "Slalom (intermediate)",
+  "Sources (intermediate)",
+  "Stade (easy)",
+  "Tombe du Père (easy)",
+  "Traversée (easy)",
+  "Tunnel (novice)",
+  "Téton (easy)",
+  "Voie Romaine (easy)"
+ ]
+}

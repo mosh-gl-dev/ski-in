@@ -1,0 +1,28 @@
+{
+ "_about": "What was found by hand about this resort: the names of its lifts in Hebrew, and the colours of the cabins and houses that were seen on photos. Sources: docs/SOURCES.md.",
+ "lifts": {
+  "Seegrubenbahn": {"he": "זגרובה", "colour": "#b9c0c6", "seats": 95, "kind": "tram"},
+  "Hafelekarbahn": {"he": "האפלקאר", "colour": "#b9c0c6", "seats": 69, "kind": "tram"},
+  "Seegrube": {"he": "זגרובה · כיסאות"},
+  "Frau-Hitt Warte": {"he": "פראו היט"}
+ },
+ "palettes": [
+  {
+   "name": "Innsbruck",
+   "lat": 47.2685,
+   "lon": 11.3935,
+   "km": 1.4,
+   "style": "render",
+   "walls": [
+    "#efd38a",
+    "#e8b98f",
+    "#c9d7c4",
+    "#f3e8d2",
+    "#dcb0a0",
+    "#b9cbd6",
+    "#f6efe0",
+    "#e6cf9f"
+   ]
+  }
+ ]
+}

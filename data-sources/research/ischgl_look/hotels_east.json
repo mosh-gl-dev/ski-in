@@ -1,0 +1,3636 @@
+{
+ "topic": "Ischgl hotels - eastern half of the village (parish church -> Pardatschgratbahn/Fimbabahn, Florianplatz, Prenner, north-bank Kichali/Neder) and the hamlets Brand, Versahl, Waldhof, Ebene; plus the west-half hotels named in the brief",
+ "researched": "2026-12-15",
+ "method": "Positions, addresses and footprints: OpenStreetMap dump on disk (data-sources/osm/ischgl.json); footprint_m = [length, width] of the minimum-area bounding rectangle of the building polygon; for node-only hotels the polygon containing the node was used. Look: exterior photos downloaded from the hotels' own websites (trip.com listing photos for Arnika, Piz Buin, Hotel Ischgl, Germania, Angela, Alpenhof) and read by the researcher; colours are the researcher's reading of those photos with best-guess hex values. Floors are counted from photos. evidence = photo / text / both; photo_year only where the file name or page dates the photo, otherwise null. Items whose look was not reached carry nulls and say so. Coordinates come only from OSM.",
+ "items": [
+  {
+   "name": "Hotel Verwall",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0070872,
+   "lon": 10.2827351,
+   "footprint_m": [
+    39.9,
+    21.2
+   ],
+   "floors": 4,
+   "shape": "Large chalet-hotel of two to three stepped wings at the up-valley edge of the village, beside the snow field.",
+   "walls": {
+    "desc": "White/cream render with honey-timber upper floors and balconies.",
+    "hex": "#f2ecdf"
+   },
+   "roof": {
+    "desc": "Several gables",
+    "shape": "multi-gable",
+    "hex": "#5a4a3c"
+   },
+   "materials": "render, timber",
+   "signs": null,
+   "surroundings": "Nearest street: Paznauntalstraße.",
+   "details": "[WEST half of the village - included only because the brief names it] Hamlet Paznaun. OSM node/12389782996, no address tag; nearest named street in the dump: Paznauntalstraße (22 m). Footprint = bounding rectangle of the OSM building polygon (way/85346097, the polygon that contains or adjoins the node): 39.9 x 21.2 m, polygon area 844 m2, long axis azimuth 137 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "Cream box 40 x 21 m, 4 floors, 3 gables.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.openstreetmap.org/node/12389782996",
+    "https://www.verwall.at/wp-content/uploads/2026/11/Winterliches-Hotel-Verwall-im-Schnee_bearb-1-1024x677.png",
+    "https://www.verwall.at/"
+   ]
+  },
+  {
+   "name": "Hotel Montanara",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0066684,
+   "lon": 10.2832234,
+   "footprint_m": [
+    40.7,
+    29.2
+   ],
+   "floors": 5,
+   "shape": "Long 5-floor hotel at the west entrance of the village facing the open valley floor.",
+   "walls": {
+    "desc": "White/cream render, glass and timber balconies, timber top floor.",
+    "hex": "#f3efe6"
+   },
+   "roof": {
+    "desc": "Gable roofs",
+    "shape": "gable",
+    "hex": "#5f5549"
+   },
+   "materials": "render, timber, glass",
+   "signs": null,
+   "surroundings": "Nearest street: Pasnatschweg.",
+   "details": "[WEST half of the village - included only because the brief names it] Dorfstrasse 123; a red house stands at its left. OSM way/85346039, address Dorfstraße 123; nearest named street in the dump: Pasnatschweg (19 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 40.7 x 29.2 m, polygon area 663 m2, long axis azimuth 136 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "Cream box 41 x 29 m, 5 floors.",
+   "evidence": "photo",
+   "photo_year": 2025,
+   "confidence": "medium",
+   "sources": [
+    "https://www.openstreetmap.org/way/85346039",
+    "https://www.montanara.at/files/395--web_hotel-montanara_2025_by_gert_perauer.jpg",
+    "https://www.montanara.at/"
+   ]
+  },
+  {
+   "name": "Hotel Salnerhof",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0085151,
+   "lon": 10.2852837,
+   "footprint_m": [
+    40.1,
+    31.4
+   ],
+   "floors": 5,
+   "shape": "Big multi-gabled hotel with a glazed restaurant terrace wing in front.",
+   "walls": {
+    "desc": "White render; red-brown timber balconies with red flowers.",
+    "hex": "#f6f5f1"
+   },
+   "roof": {
+    "desc": "Several gables, brown",
+    "shape": "multi-gable",
+    "hex": "#6b4a3a"
+   },
+   "materials": "render, timber",
+   "signs": "\"Restaurant\" and hotel name in script on the front wing.",
+   "surroundings": "Nearest street: Dorfstraße.",
+   "details": "[WEST half of the village - included only because the brief names it] Dorfstrasse 98. OSM way/209395182, address Dorfstraße 98; nearest named street in the dump: Dorfstraße (17 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 40.1 x 31.4 m, polygon area 993 m2, long axis azimuth 63 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "White box 40 x 31 m, 4-5 floors, brown stripes, 3 gables.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.openstreetmap.org/way/209395182",
+    "https://www.salnerhof.at/fileadmin/files/Bilder/Hotel/ansicht_FPM3327_be.jpg",
+    "https://www.salnerhof.at/"
+   ]
+  },
+  {
+   "name": "Gramaser",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0081632,
+   "lon": 10.285397,
+   "footprint_m": [
+    29.4,
+    22.4
+   ],
+   "floors": 4,
+   "shape": "Traditional hotel with a painted facade and a glass conservatory restaurant in front (the \"Grillalm\" belongs to it); stands beside the Maria Schnee chapel.",
+   "walls": {
+    "desc": "White/cream render covered with dark sgraffito-like ornaments; dark timber gable.",
+    "hex": "#f1ece2"
+   },
+   "roof": {
+    "desc": "Wide gable, dark timber",
+    "shape": "gable",
+    "hex": "#4d3d33"
+   },
+   "materials": "render, timber, glass conservatory",
+   "signs": "\"GRAMASER\" in red capitals on the front.",
+   "surroundings": "Nearest street: Maria Schnee Weg.",
+   "details": "[WEST half of the village - included only because the brief names it] Next to it the small white chapel with steep roof and cross. The site also shows a rendering of a new building (\"Hotel & Residenz Gramaser\"). OSM node/2968327530, no address tag; nearest named street in the dump: Maria Schnee Weg (9 m). Footprint = bounding rectangle of the OSM building polygon (way/209395181, the polygon that contains or adjoins the node): 29.4 x 22.4 m, polygon area 633 m2, long axis azimuth 150 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "Cream box 29 x 22 m, 4 floors, gable; glass box in front; tiny white chapel beside.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.openstreetmap.org/node/2968327530",
+    "https://ischgl.cc/__l5e/assets-v1/f0c87f1c-95d8-497e-b429-2a8add9f4457/og-gramaser.jpg",
+    "https://ugvvewxwvaxwlcvgduig.supabase.co/storage/v1/object/sign/cms-media/1792504211760-hotel-gramaser-rendering-winter-ki.webp?token=eyJraWQiOiIzMDE0ODczNS02NmJiLTRiNDctYTJkMy02YWJjZGU0Y2NhNTIiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJjbXMtbWVkaWEvMTc5MjUwNDIxMTc2MC1ob3RlbC1ncmFtYXNlci1yZW5kZXJpbmctd2ludGVyLWtpLndlYnAiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzkyNTA0MjEyLCJleHAiOjIxMDc4NjQyMTJ9.zNodklbBAxKxH8jsB36F7pAe4wsJiec_gxtfje8jU28",
+    "https://ischgl.cc/"
+   ]
+  },
+  {
+   "name": "Hotel Casa Sulai",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0078078,
+   "lon": 10.2863641,
+   "footprint_m": [
+    32.5,
+    19.5
+   ],
+   "floors": 5,
+   "shape": "5-floor block on a slope with solid balcony parapets.",
+   "walls": {
+    "desc": "Pale apricot / cream render; balconies with white-cream solid parapets.",
+    "hex": "#f3dcc0"
+   },
+   "roof": {
+    "desc": "Low hip/gable",
+    "shape": "hip (low)",
+    "hex": "#6a6a6c"
+   },
+   "materials": "render",
+   "signs": "\"HOTEL GARNI Chasa Sulai\" - name in red Fraktur letters on a balcony band.",
+   "surroundings": "Nearest street: Maria Schnee Weg.",
+   "details": "[WEST half of the village - included only because the brief names it] Maria Schnee Weg area. OSM node/12389782999, no address tag; nearest named street in the dump: Maria Schnee Weg (23 m). Footprint = bounding rectangle of the OSM building polygon (way/85346102, the polygon that contains or adjoins the node): 32.5 x 19.5 m, polygon area 525 m2, long axis azimuth 142 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "Apricot box 33 x 20 m, 5 floors.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/node/12389782999",
+    "https://www.sulai.at/photos/hotel-in-ischgl-chasa-sulai-winteransicht.jpg",
+    "https://www.sulai.at/"
+   ]
+  },
+  {
+   "name": "Hotel Mirabell",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0120872,
+   "lon": 10.2866715,
+   "footprint_m": [
+    33.7,
+    18.4
+   ],
+   "floors": 4,
+   "shape": "Chalet-style garni, 3 floors + gable.",
+   "walls": {
+    "desc": "White render, timber balcony in the gable, stone plinth.",
+    "hex": "#f4f2ee"
+   },
+   "roof": {
+    "desc": "Gable with timber soffit",
+    "shape": "gable",
+    "hex": "#5a5a5c"
+   },
+   "materials": "render, timber, stone",
+   "signs": "\"GARNI Mirabell APART\" in dark letters on the gable wall.",
+   "surroundings": "Nearest street: Trisannaweg.",
+   "details": "North bank, Trisannaweg (towards the hamlet Brand); steep snowy bank behind. OSM node/6796792276, no address tag; nearest named street in the dump: Trisannaweg (18 m). Footprint = bounding rectangle of the OSM building polygon (way/209398897, the polygon that contains or adjoins the node): 33.7 x 18.4 m, polygon area 600 m2, long axis azimuth 55 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "White box, gable (the OSM polygon 34 x 18 m is shared with Zalwonder).",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.openstreetmap.org/node/6796792276",
+    "https://mirabell-ischgl.at/fileadmin/_processed_/c/4/csm_Au%C3%9Fenansicht_ost_e538e1be43.jpg",
+    "https://mirabell-ischgl.at/"
+   ]
+  },
+  {
+   "name": "Germania",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0121091,
+   "lon": 10.2891843,
+   "footprint_m": [
+    27.5,
+    20.1
+   ],
+   "floors": 5,
+   "shape": "5-floor corner house with rounded bay windows stacked up the corner.",
+   "walls": {
+    "desc": "Cream / pale yellow render; cream balconies; dark-red entrance door.",
+    "hex": "#f1e6c4"
+   },
+   "roof": {
+    "desc": "Gable with dormer, grey",
+    "shape": "gable",
+    "hex": "#77787a"
+   },
+   "materials": "render",
+   "signs": "\"Hotel Germania\" in script; round green/white shield signs above the entrance.",
+   "surroundings": "Nearest street: Persuttweg.",
+   "details": "[WEST half of the village - included only because the brief names it] North of Dorfstrasse near the Silvretta Center (Persuttweg). OSM node/322900357, no address tag; nearest named street in the dump: Persuttweg (12 m). Footprint = bounding rectangle of the OSM building polygon (way/85346037, the polygon that contains or adjoins the node): 27.5 x 20.1 m, polygon area 540 m2, long axis azimuth 144 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "Cream box 28 x 20 m, 5 floors, rounded corner.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.openstreetmap.org/node/322900357",
+    "https://uk.trip.com/hotels/ischgl-hotel-detail-11612617/hotel-germania/"
+   ]
+  },
+  {
+   "name": "Hotel Persura",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0090798,
+   "lon": 10.2894044,
+   "footprint_m": [
+    29.7,
+    17.3
+   ],
+   "floors": 6,
+   "shape": "Tall 5-6 floor white hotel with a corner bay; Silvrettabahn cabins pass above it.",
+   "walls": {
+    "desc": "White render, cream balcony parapets.",
+    "hex": "#f4f3ef"
+   },
+   "roof": {
+    "desc": "Grey gable/hip roofs",
+    "shape": "gable",
+    "hex": "#77787a"
+   },
+   "materials": "render",
+   "signs": null,
+   "surroundings": "Nearest street: Persuraweg.",
+   "details": "[WEST half of the village - included only because the brief names it] Persuraweg, directly under the Silvrettabahn line. OSM node/12497570780, no address tag; nearest named street in the dump: Persuraweg (11 m). Footprint = bounding rectangle of the OSM building polygon (way/155811400, the polygon that contains or adjoins the node): 29.7 x 17.3 m, polygon area 511 m2, long axis azimuth 40 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "White box 30 x 17 m, 6 floors.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.openstreetmap.org/node/12497570780",
+    "https://www.persura.at/media/yootheme/cache/f8/hotel-persura-fruehling-ischgl-f8cc063d.webp",
+    "https://www.persura.at/"
+   ]
+  },
+  {
+   "name": "Hotel Sonne",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0118763,
+   "lon": 10.2909293,
+   "footprint_m": [
+    23.0,
+    12.3
+   ],
+   "floors": 5,
+   "shape": "Renovated 5-floor hotel on Dorfstrasse 57 (photo Dec 2024) with a deep gable roof; modernised front with vertical fins.",
+   "walls": {
+    "desc": "White/light render; the central bay is covered by slender vertical light-timber fins; top floor a dark anthracite band; ground floor a dark shopfront strip.",
+    "hex": "#eeeae2"
+   },
+   "roof": {
+    "desc": "Gable roof with deep overhang and carved light timber rafters/soffit",
+    "shape": "gable",
+    "hex": "#5b5b5d"
+   },
+   "materials": "render, timber lamellae, anthracite panels",
+   "signs": "Round gold/champagne medallion with a white ornate \"S\" monogram on the fins; \"RESTAURANT\" and \"HOTEL SONNE\" in white capitals on the dark ground-floor band.",
+   "surroundings": "Nearest street: Dorfstraße.",
+   "details": "Directly below the parish church (spire visible above its roof); old carved-timber balconies survive on the side. OSM node/508410653, address Dorfstraße 57; nearest named street in the dump: Dorfstraße (11 m). Footprint = bounding rectangle of the OSM building polygon (way/209398929, the polygon that contains or adjoins the node): 23.0 x 12.3 m, polygon area 241 m2, long axis azimuth 107 deg. Stars (OSM): 4S. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "White box 23 x 12 m, 5 floors, with a strip of thin vertical beige slats in the middle and a gold disc; dark band at street level; gable roof.",
+   "evidence": "photo",
+   "photo_year": 2024,
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/node/508410653",
+    "https://sonne-ischgl.at/wp-content/uploads/2025/12/Hotel-Sonne_23.12.2024_HWM_053_NEU.png.webp",
+    "https://sonne-ischgl.at/wp-content/uploads/2024/01/Hotel_Sonne_26.11.2024_HWM_003-1024x1024.webp",
+    "https://sonne-ischgl.at/"
+   ]
+  },
+  {
+   "name": "Hotel Garni Andreas",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0125446,
+   "lon": 10.2916407,
+   "footprint_m": [
+    29.8,
+    22.7
+   ],
+   "floors": 4,
+   "shape": "L-shaped 4-floor pension with hipped roofs, many small dormers and little pointed gablets.",
+   "walls": {
+    "desc": "Bright yellow render with white window frames; a few pink plaster ornaments; curved balconies with flower boxes.",
+    "hex": "#f0d878"
+   },
+   "roof": {
+    "desc": "Hipped roofs in red-brown / terracotta tiles with dormers",
+    "shape": "hip",
+    "hex": "#8a4b36"
+   },
+   "materials": "render, clay-coloured tiles",
+   "signs": "\"Hotel Garni Andreas\" in dark script on the yellow wall.",
+   "surroundings": "Nearest street: Kirchenweg.",
+   "details": "Just north of the parish church. OSM node/320494980, no address tag; nearest named street in the dump: Kirchenweg (6 m). Footprint = bounding rectangle of the OSM building polygon (way/173046476, the polygon that contains or adjoins the node): 29.8 x 22.7 m, polygon area 461 m2, long axis azimuth 30 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "Two yellow boxes in an L (30 x 23 m overall), terracotta hip roofs.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/node/320494980",
+    "https://www.andreas-ischgl.at/fileadmin/_processed_/b/a/csm_header_aussen_so_01_4a7ea60265.jpg",
+    "https://www.andreas-ischgl.at/"
+   ]
+  },
+  {
+   "name": "Apart Laver",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.0132794,
+   "lon": 10.2919599,
+   "footprint_m": [
+    38.0,
+    19.4
+   ],
+   "floors": 4,
+   "shape": "4-floor apartment house with a garage wing.",
+   "walls": {
+    "desc": "Pale yellow render; red-brown timber balconies and garage doors.",
+    "hex": "#f1e3b4"
+   },
+   "roof": {
+    "desc": "Gable, red-brown timber eaves",
+    "shape": "gable",
+    "hex": "#6a4636"
+   },
+   "materials": "render, timber",
+   "signs": "\"APART LAVER\" in grey letters on the wall.",
+   "surroundings": "Nearest street: Eggerweg.",
+   "details": "Grube 1 (shares one long OSM building with Apart Isabelle, Grube 3). OSM node/1838724288, address Grube 1; nearest named street in the dump: Eggerweg (25 m). Footprint = bounding rectangle of the OSM building polygon (way/173046676, the polygon that contains or adjoins the node): 38.0 x 19.4 m, polygon area 506 m2, long axis azimuth 88 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "Yellow box 38 x 19 m, 4 floors, three red-brown balcony stripes.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/node/1838724288",
+    "https://www.laver.at/wp-content/uploads/2026/07/Hausansicht-Laver-Ischgl.jpg",
+    "https://www.laver.at/"
+   ]
+  },
+  {
+   "name": "Hotel Eldorado",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0138706,
+   "lon": 10.2920692,
+   "footprint_m": [
+    27.0,
+    14.9
+   ],
+   "floors": 4,
+   "shape": "Modern 4-floor hotel with a single big CURVED (wave) roof whose underside is timber; long balcony bands.",
+   "walls": {
+    "desc": "Anthracite-grey render and dark glass balustrades on the lower floors; top floor clad in sun-burnt old timber; stone-clad ground floor.",
+    "hex": "#4b4c4f"
+   },
+   "roof": {
+    "desc": "Curved shell roof, light timber soffit, dark edge",
+    "shape": "curved",
+    "hex": "#3a3a3c"
+   },
+   "materials": "render, reclaimed timber, glass, stone",
+   "signs": "Tall gold/yellow vertical banners with a black \"E\" emblem and \"ELDORADO\" / \"RESTAURANT\".",
+   "surroundings": "Nearest street: Dorfstraße.",
+   "details": "North bank above the B188, reached by a looping driveway through grass banks. OSM node/9444703816, no address tag; nearest named street in the dump: Dorfstraße (29 m). Footprint = bounding rectangle of the OSM building polygon (way/724811889, the polygon that contains or adjoins the node): 27.0 x 14.9 m, polygon area 402 m2, long axis azimuth 45 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "Dark box 27 x 15 m, 3 floors, plus a brown timber top floor under a shallow arched roof; two yellow vertical banners.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/node/9444703816",
+    "https://www.eldorado-ischgl.at/photos/4-sterne-hotel-ischgl-slider.webp",
+    "https://www.eldorado-ischgl.at/photos/ischgl-hotel-slider-home.webp",
+    "https://www.eldorado-ischgl.at/"
+   ]
+  },
+  {
+   "name": "Arnika",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0130282,
+   "lon": 10.2921027,
+   "footprint_m": [
+    24.3,
+    22.5
+   ],
+   "floors": 5,
+   "shape": "Two-part hotel: a modern flat-roofed wing with a boldly rounded projecting roof slab, and an older traditional wing with a timber gable.",
+   "walls": {
+    "desc": "Modern wing white render with dark glass balconies and warm-lit soffits; old wing white with painted/sgraffito ornaments and dark timber gable balcony.",
+    "hex": "#f3f2ee"
+   },
+   "roof": {
+    "desc": "Modern wing flat with a rounded white cantilevered roof plate; old wing gable",
+    "shape": "flat + gable",
+    "hex": "#e9e9e7"
+   },
+   "materials": "render, glass, timber",
+   "signs": "\"Hotel\" on the modern wing; \"Arnika\" in gold script on the old wing.",
+   "surroundings": "Nearest street: Eggerweg.",
+   "details": "Eggerweg 5, north of the church; ornate street lamp in front. OSM way/173046672, address Eggerweg 5; nearest named street in the dump: Eggerweg (22 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 24.3 x 22.5 m, polygon area 503 m2, long axis azimuth 132 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "White box 24 x 22 m, 5 floors, with a white roof plate rounded like a ship's bridge; beside it a white gabled box.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.openstreetmap.org/way/173046672",
+    "https://uk.trip.com/hotels/ischgl-hotel-detail-9858691/hotel-arnika"
+   ]
+  },
+  {
+   "name": "Hotel Garni Bellevue",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.010401,
+   "lon": 10.2922729,
+   "footprint_m": [
+    16.9,
+    15.4
+   ],
+   "floors": 4,
+   "shape": "Ornate 4-floor garni with a corner tower.",
+   "walls": {
+    "desc": "Cream render with rich painted/stucco ornament around the windows; warm timber balconies.",
+    "hex": "#f1e8d2"
+   },
+   "roof": {
+    "desc": "Gable roofs; polygonal corner tower with a bell/cone roof in green patina",
+    "shape": "gable + tower",
+    "hex": "#4f7a66"
+   },
+   "materials": "render, timber, copper-green tower cap",
+   "signs": "Script name on the facade.",
+   "surroundings": "Nearest street: Stöcklwaldweg.",
+   "details": "Stoeckwaldweg 4, on the slope south of the church. The photo is published on the sister site nevada.at; identified by its file name \"bellevue_01\". OSM way/209398921, address Stöckwaldweg 4; nearest named street in the dump: Stöcklwaldweg (11 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 16.9 x 15.4 m, polygon area 259 m2, long axis azimuth 25 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "Cream box 17 x 15 m, 4 floors, gable; octagonal turret with green cap on the corner.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.openstreetmap.org/way/209398921",
+    "https://www.nevada.at/fileadmin/_processed_/3/0/csm_bellevue_01_35b7655870.jpg"
+   ]
+  },
+  {
+   "name": "Jägerhof",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0117095,
+   "lon": 10.2923441,
+   "footprint_m": [
+    29.2,
+    24.6
+   ],
+   "floors": 5,
+   "shape": "Symmetrical 5-floor hotel with one broad gable to the street and a polygonal winter-garden on the left of the entrance.",
+   "walls": {
+    "desc": "Light cream-yellow render; balcony parapets cream with stucco ornament panels, partly grey glass/metal rails; red geraniums in summer.",
+    "hex": "#f0e6c4"
+   },
+   "roof": {
+    "desc": "Broad gable with warm timber soffit, grey covering; the winter-garden has a green copper-coloured roof",
+    "shape": "gable",
+    "hex": "#6f7072"
+   },
+   "materials": "render, stucco, timber soffit",
+   "signs": "\"Hotel Jaegerhof\" in red Fraktur script above the entrance; \"RESTAURANT\" in grey capitals.",
+   "surroundings": "Nearest street: Sonnenweg.",
+   "details": "Eggerweg 11, on the upper terrace by the Fimbabahn access; a small flat-roofed glass kiosk stands opposite. OSM way/246635035, address Eggerweg 11; nearest named street in the dump: Sonnenweg (18 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 29.2 x 24.6 m, polygon area 644 m2, long axis azimuth 40 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "Cream box 29 x 25 m, 5 floors, big gable facing front; add a green-roofed octagon at the left front corner.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/way/246635035",
+    "https://www.jaegerhof-ischgl.at/fileadmin/user_upload/jaegerhof/hotel/aussenansicht-sommer_2.jpg",
+    "https://www.jaegerhof-ischgl.at/fileadmin/user_upload/jaegerhof/hotel/aussenansicht-winter_7.jpg",
+    "https://www.jaegerhof-ischgl.at/fileadmin/user_upload/jaegerhof/hotel/aussenansicht-winter_3.jpg",
+    "https://www.jaegerhof-ischgl.at/"
+   ]
+  },
+  {
+   "name": "Hotel Belvedere",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0151611,
+   "lon": 10.2924499,
+   "footprint_m": [
+    29.5,
+    20.0
+   ],
+   "floors": 4,
+   "shape": "Traditional 4-floor guesthouse, gable to the valley with decorative timber truss.",
+   "walls": {
+    "desc": "White render upper floors; salmon/cream rendered ground floor with an arched garage gate; brown timber balconies.",
+    "hex": "#f3efe8"
+   },
+   "roof": {
+    "desc": "Wide gable with exposed timber truss in the peak",
+    "shape": "gable",
+    "hex": "#6a5a4c"
+   },
+   "materials": "render, timber",
+   "signs": "\"Hotel Garni Belvedere\" in script on the base storey.",
+   "surroundings": "Nearest street: Paznauntalstraße.",
+   "details": "Kichaliweg 6, north bank on the slope above the B188 (site map on the hotel page). OSM node/6796875493, no address tag; nearest named street in the dump: Paznauntalstraße (41 m). Footprint = bounding rectangle of the OSM building polygon (way/173046477, the polygon that contains or adjoins the node): 29.5 x 20.0 m, polygon area 518 m2, long axis azimuth 59 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "White box 30 x 20 m on a pinkish plinth, 3 floors above, gable roof.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/node/6796875493",
+    "https://www.belvedere-ischgl.at/",
+    "https://www.belvedere-ischgl.at/images/full/1_belvedere-ischgl.jpg"
+   ]
+  },
+  {
+   "name": "Caroline",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.011392,
+   "lon": 10.2924644,
+   "footprint_m": [
+    19.7,
+    18.0
+   ],
+   "floors": 5,
+   "shape": "Renovated 5-floor block with gable roof, strongly horizontal: white balcony slabs wrap round the corner.",
+   "walls": {
+    "desc": "Upper floors clad in grey-brown sun-aged timber; rough natural-stone ground floor; white balcony slabs lit from below.",
+    "hex": "#8b7b6a"
+   },
+   "roof": {
+    "desc": "Gable roof with small dormers; an anthracite standing-seam canopy skirt above the ground floor",
+    "shape": "gable",
+    "hex": "#3b3b3d"
+   },
+   "materials": "old timber, natural stone, anthracite metal",
+   "signs": "\"Caroline\" in white script on the timber wall.",
+   "surroundings": "Nearest street: Sonnenweg.",
+   "details": "Eggerweg 17, upper terrace near the Fimbabahn. A tall spruce stands at its corner. OSM way/246634763, address Eggerweg 17; nearest named street in the dump: Sonnenweg (12 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 19.7 x 18.0 m, polygon area 354 m2, long axis azimuth 43 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "Box 20 x 18 m: stone-grey base, 4 brown-grey floors separated by white slabs, dark metal skirt at first-floor level, gable roof.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/way/246634763",
+    "https://caroline-ischgl.at/wp-content/uploads/2022/03/Hotel-Garni-Caroline-Ansicht-3-web.jpg",
+    "https://caroline-ischgl.at/"
+   ]
+  },
+  {
+   "name": "Hotel Garni Pfeifer",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0129278,
+   "lon": 10.2925784,
+   "footprint_m": [
+    22.3,
+    15.0
+   ],
+   "floors": null,
+   "shape": "Only the entrance was seen: a modern anthracite ground floor with a rounded canopy and a timber-lined glass lobby. Whole-building shape not found.",
+   "walls": {
+    "desc": "Anthracite render at street level (upper floors not seen).",
+    "hex": "#3c3d40"
+   },
+   "roof": null,
+   "materials": "anthracite render, glass, light timber",
+   "signs": "\"HOTEL GARNI PFEIFER\" in white spaced capitals on the anthracite wall.",
+   "surroundings": "Nearest street: Bichlweg.",
+   "details": "Bichlweg area. OSM node/1105445452, no address tag; nearest named street in the dump: Bichlweg (8 m). Footprint = bounding rectangle of the OSM building polygon (way/173046633, the polygon that contains or adjoins the node): 22.3 x 15.0 m, polygon area 319 m2, long axis azimuth 54 deg.",
+   "model_hint": "Use the footprint 22 x 15 m with a dark ground floor.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/1105445452",
+    "https://www.hotel-pfeifer.com/",
+    "https://www.hotel-pfeifer.com/fileadmin/_processed_/d/9/csm_navi-header__MG_3596_be_0e580f4225.jpg"
+   ]
+  },
+  {
+   "name": "Cresta",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.0127554,
+   "lon": 10.2926855,
+   "footprint_m": [
+    21.0,
+    15.9
+   ],
+   "floors": 5,
+   "shape": "Narrow modern 5-floor apartment house with asymmetric gable.",
+   "walls": {
+    "desc": "White render with large anthracite-grey panels around windows and on the top floor; dark glass balconies.",
+    "hex": "#f2f2f0"
+   },
+   "roof": {
+    "desc": "Gable with timber soffit, dark",
+    "shape": "gable",
+    "hex": "#3e3e40"
+   },
+   "materials": "render, dark panels, glass",
+   "signs": "\"CRESTA APARTMENTS\" in grey capitals on the white wall.",
+   "surroundings": "Nearest street: Brunnenweg.",
+   "details": "Brunnenweg 7. OSM way/173046701, address Brunnenweg 7; nearest named street in the dump: Brunnenweg (11 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 21.0 x 15.9 m, polygon area 254 m2, long axis azimuth 140 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "White box 21 x 16 m, 5 floors, dark grey patches, dark gable roof.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/way/173046701",
+    "https://www.cresta-ischgl.at/",
+    "https://www.cresta-ischgl.at/wp-content/uploads/2022/02/JULIAN_RAGGL_0158_zugeschnitten.jpg"
+   ]
+  },
+  {
+   "name": "Tina",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0156452,
+   "lon": 10.2929982,
+   "footprint_m": [
+    18.3,
+    16.2
+   ],
+   "floors": 4,
+   "shape": "Classic Tyrolean chalet-hotel, 4 floors, rounded corner, big front gable with ornamental timber truss.",
+   "walls": {
+    "desc": "Lower two floors cream render with painted window surrounds; upper floors and gable in golden-brown timber with carved balconies.",
+    "hex": "#c98a4a"
+   },
+   "roof": {
+    "desc": "Gable with fretwork truss",
+    "shape": "gable",
+    "hex": "#5c4a3a"
+   },
+   "materials": "render, carved timber",
+   "signs": "\"hotel Tina GARNI\" (Tina in red script) on a band above the ground floor.",
+   "surroundings": "Nearest street: Johannesweg.",
+   "details": "Johannesweg 3, north bank; an old dark barn to its left. OSM way/173046517, address Johannesweg 3; nearest named street in the dump: Johannesweg (16 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 18.3 x 16.2 m, polygon area 287 m2, long axis azimuth 47 deg. Stars (OSM): 3. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "Box 18 x 16 m: cream lower half, brown timber upper half, steep gable.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/way/173046517",
+    "http://hotel-tina.ischgl.at",
+    "https://www.hotel-tina-ischgl.at/images/full/125_hotel-tina-winter-1.webp",
+    "https://www.hotel-tina-ischgl.at/images/full/126_hotel-tina-winter-2.webp"
+   ]
+  },
+  {
+   "name": "Hotel Fliana",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0122836,
+   "lon": 10.2931913,
+   "footprint_m": [
+    36.2,
+    15.7
+   ],
+   "floors": 5,
+   "shape": "Modern terraced hotel stepping up the slope in two long flat-roofed blocks (front block 4 floors, rear block one terrace higher with 5 floors), every floor a continuous balcony band.",
+   "walls": {
+    "desc": "Mix: white render, warm brown horizontal wood panels between the windows, a vertical tower slab clad in beige-grey natural stone, lots of glass; balcony fronts are dark smoked glass printed with a pale circle/ornament pattern, in anthracite frames.",
+    "hex": "#8a5a3a"
+   },
+   "roof": {
+    "desc": "Flat roofs with anthracite fascia bands; on the front block a rooftop INFINITY POOL (turquoise, about 20 x 5 m) plus a small whirlpool, surrounded by glass",
+    "shape": "flat",
+    "hex": "#3b3d40"
+   },
+   "materials": "render, wood panels, natural stone, printed glass, anthracite metal",
+   "signs": "\"fliana\" in red lower-case script with stars on the stone tower slab (towards the piste and towards the village). A big red heart-shaped \"fliana\" frame stands at the pool edge.",
+   "surroundings": "Fimbabahn valley station ~60 m to the south-east; Aurikel Corso next door to the north-east; an old dark-timber barn and white houses of Brunnenweg above it to the west.",
+   "details": "Blue-grey standing-seam roof over the single-storey bar/terrace annex at the lower right corner with pink/white terrace furniture. Faces the Prennerhang piste and the Fimbabahn. OSM way/173046658, address Fimbabahnweg 8; nearest named street in the dump: Fimbabahnweg (19 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 36.2 x 15.7 m, polygon area 514 m2, long axis azimuth 18 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "Two long boxes (36 x 16 m) offset in height like two stair steps, striped with dark balcony lines; a beige stone slab standing upright in the front with red lettering; a turquoise strip on the front roof.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/way/173046658",
+    "https://www.fliana.com/redakteure/user_upload/website/01_fliana_feel_good/03_bilder_videos/Sommer-Winter/fliana-feel-good-bildergalerie-sommer-winter-21.jpg",
+    "https://www.fliana.com/redakteure/user_upload/website/01_fliana_feel_good/03_bilder_videos/Sommer-Winter/fliana-feel-good-bildergalerie-sommer-winter-18.jpg",
+    "https://www.fliana.com/redakteure/user_upload/website/01_fliana_feel_good/03_bilder_videos/Sommer-Winter/fliana-feel-good-bildergalerie-sommer-winter-16.jpg",
+    "https://www.fliana.com/"
+   ]
+  },
+  {
+   "name": "Hotel Madlein",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.013757,
+   "lon": 10.293264,
+   "footprint_m": [
+    73.4,
+    51.1
+   ],
+   "floors": 5,
+   "shape": "Large modern complex of several flat-roofed wings around a garden (OSM footprint 73 x 51 m is the whole complex): a rendered base storey with full-height glazing, two to three floors of rooms above with continuous balconies, set-back top floor with roof terrace.",
+   "walls": {
+    "desc": "Upper floors clad in grey-weathered vertical timber boards; base storey smooth grey-beige render with large dark-framed glass walls. An older photo (trip.com, year unknown) still shows a white rendered wing with black window frames.",
+    "hex": "#a39887"
+   },
+   "roof": {
+    "desc": "Flat roofs; each floor ends in a thin, far-projecting anthracite slab (balcony/roof edge)",
+    "shape": "flat",
+    "hex": "#3a3a3c"
+   },
+   "materials": "grey silvered timber cladding, render, frameless glass balustrades, anthracite metal fascias",
+   "signs": "No large lettering visible on the garden side (street side not found).",
+   "surroundings": "Prennerpassage tunnel entrance and Dorfstrasse to the north-east; Hotel Solaria / Vista Allegra to the north; Bichlweg houses to the south.",
+   "details": "Garden on the south-west side with a heated outdoor pool (stone-paved rim), a small ROUND-LOG sauna cabin with moose antlers on the gable and fairy lights, and a curved fully glazed single-storey spa pavilion. Sells itself as \"the first design hotel of the Alps\"; houses the Pacha club. Address Madleinweg 2. OSM node/1105445469, no address tag; nearest named street in the dump: Prennerpassage (5 m). Footprint = bounding rectangle of the OSM building polygon (way/173046491, the polygon that contains or adjoins the node): 73.4 x 51.1 m, polygon area 2187 m2, long axis azimuth 132 deg. Stars (OSM): 4. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "Three stacked boxes: wide grey-beige glazed plinth, two grey-wood floors with thin dark slabs sticking out 1.5 m as balconies, a smaller set-back box on top; add a turquoise pool and a tiny log cabin in the garden.",
+   "evidence": "both",
+   "photo_year": 2024,
+   "confidence": "medium",
+   "sources": [
+    "https://www.openstreetmap.org/node/1105445469",
+    "https://www.madlein.com/",
+    "https://www.madlein.com/uploads/tx_bh/273/madlein-hotel-aussenansicht-2024-0038.jpg",
+    "https://www.madlein.com/uploads/tx_bh/544/aussenpool-madlein-2026-1253.jpg",
+    "https://uk.trip.com/hotels/ischgl-hotel-detail-4377605/hotel-madlein"
+   ]
+  },
+  {
+   "name": "Alpenheim Ischgl",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.0142851,
+   "lon": 10.2933308,
+   "footprint_m": [
+    12.8,
+    12.6
+   ],
+   "floors": 5,
+   "shape": "Slim tower-like 5-floor house.",
+   "walls": {
+    "desc": "White render; dark glass balconies stacked on one corner.",
+    "hex": "#f4f4f2"
+   },
+   "roof": {
+    "desc": "Steep gable in grey tiles with an anthracite box dormer",
+    "shape": "gable",
+    "hex": "#8b8d8f"
+   },
+   "materials": "render, glass",
+   "signs": "Name in grey letters low on the wall.",
+   "surroundings": "Nearest street: Dorfstraße.",
+   "details": "Grist 4. OSM node/11942017479, address Grist 4; nearest named street in the dump: Dorfstraße (33 m). Footprint = bounding rectangle of the OSM building polygon (way/173046697, the polygon that contains or adjoins the node): 12.8 x 12.6 m, polygon area 127 m2, long axis azimuth 3 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "White box 13 x 13 m, 5 floors, grey gable roof.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.openstreetmap.org/node/11942017479",
+    "https://alpenheim-ischgl.at/",
+    "https://alpenheim-ischgl.at/wp-content/uploads/2023/05/Alpenheim-Sommer-686x1030.jpg"
+   ]
+  },
+  {
+   "name": "Solaria",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0144628,
+   "lon": 10.293412,
+   "footprint_m": [
+    70.6,
+    29.9
+   ],
+   "floors": 5,
+   "shape": "Big hotel in two parts (shares the 70 x 30 m OSM block with Vista Allegra): a dark main block with gable roof and a lighter side wing with a little pointed turret.",
+   "walls": {
+    "desc": "Main front: dark chocolate-brown timber cladding with WHITE balcony bands (5 rows); side wing ochre-yellow render with brown timber balconies; other sides white render.",
+    "hex": "#4a3226"
+   },
+   "roof": {
+    "desc": "Low gable roof, grey metal; turret with a steep pyramid cap",
+    "shape": "gable",
+    "hex": "#8c8f92"
+   },
+   "materials": "timber cladding, white balcony parapets, render",
+   "signs": "\"solaria\" in white lower-case letters high in the gable; at night huge illuminated white snowflake/mandala ornaments (5-6 discs, 3-5 m across) glow on the dark front and the entrance is outlined in blue light.",
+   "surroundings": "Nearest street: Dorfstraße.",
+   "details": "Dorfstrasse 39. One of the most recognisable night facades in the east part. OSM node/3874298925, address Dorfstraße 39; nearest named street in the dump: Dorfstraße (19 m). Footprint = bounding rectangle of the OSM building polygon (way/173046493, the polygon that contains or adjoins the node): 70.6 x 29.9 m, polygon area 1504 m2, long axis azimuth 120 deg. Stars (OSM): 4. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "Dark brown box with 5 white horizontal stripes and a white word in the gable; attach an ochre box with a small spire on its right.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/node/3874298925",
+    "https://www.solaria.at/fileadmin/user_upload/01-Hotel/01-Aussenansicht/neue-Bilder-1-2025/aussenansicht-solaria-ischgl-hotel-4-sterne-1.jpg",
+    "https://www.solaria.at/fileadmin/_processed_/f/2/csm_SolariaAUSSEN__281_29_06f6b03d2b.jpg",
+    "https://vista-allegra.at/wp-content/uploads/2025/12/20251128_Aussenaufnahmen_Nacht_HWM_003-1.webp",
+    "https://www.solaria.at/de/"
+   ]
+  },
+  {
+   "name": "Alma",
+   "ref": null,
+   "kind": "guest_house",
+   "lat": 47.0133754,
+   "lon": 10.2935222,
+   "footprint_m": [
+    17.0,
+    13.4
+   ],
+   "floors": 3,
+   "shape": "Small modern 2-3 floor apartment house over an open carport.",
+   "walls": {
+    "desc": "White render with anthracite window bands and panels.",
+    "hex": "#f1f1ef"
+   },
+   "roof": {
+    "desc": "Low gable with light timber soffit, dark covering",
+    "shape": "gable",
+    "hex": "#404042"
+   },
+   "materials": "render, anthracite panels",
+   "signs": "\"ALMA ALPIN APPARTMENTS\" in grey capitals with a compass-star logo.",
+   "surroundings": "Nearest street: Prennerpassage.",
+   "details": "Bichlweg 14, just above Hotel Elizabeth. OSM way/173046638, address Bichlweg 14; nearest named street in the dump: Prennerpassage (12 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 17.0 x 13.4 m, polygon area 211 m2, long axis azimuth 118 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "White box 17 x 13 m, 2 floors on an open ground floor, low dark roof.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/way/173046638",
+    "https://www.alma-ischgl.at/fileadmin/_processed_/c/7/csm__FPM5003_6c093a744c.jpg",
+    "https://www.alma-ischgl.at/"
+   ]
+  },
+  {
+   "name": "Elizabeth Arthotel (OSM: Hotel Elizabeth)",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0131973,
+   "lon": 10.2937577,
+   "footprint_m": [
+    63.0,
+    26.6
+   ],
+   "floors": 7,
+   "shape": "Long, slightly curved 6-7 storey slab (63 x 27 m) bending around the forecourt of the 3-S station; the west end has a low-pitched gable section, the rest is flat-roofed with a rooftop spa and infinity pool.",
+   "walls": {
+    "desc": "Very dark: anthracite / near-black facade with dark balcony bands on every floor; warm yellow light from the windows at dusk. Ground floor fully glazed in black frames.",
+    "hex": "#2b2d31"
+   },
+   "roof": {
+    "desc": "Flat roof with rooftop pool and spa on top (text: spa on the \"7th floor\"); partly low gable; all snow-white in winter",
+    "shape": "flat + low gable",
+    "hex": "#35363a"
+   },
+   "materials": "dark render/panels, black metal, glass (text: \"nu-chalet facade\", facade renovated 2017)",
+   "signs": "\"ELIZABETH\" in tall thin pale ice-blue/white capitals with a triangle instead of the A, below it five stars and \"ARTHOTEL\", on a black fascia over the entrance, under a sloping dark canopy; small white sign \"ELIZABETH Skiroom ->\".",
+   "surroundings": "3-S Pardatschgratbahn valley station 30 m to the south-east (its curved white roof almost touches the hotel); Hotel Fliana ~70 m to the south-west up the lane; Golfais and Monte Bianco to the north-east; the Prennerhang piste ends at its door.",
+   "details": "The darkest big building of the east end - reads as a black block beside the white curved station roof. Schatzi Bar is in its ground floor on the piste side. Adults-only 5-star art hotel (130+ artworks). OSM node/2234565918, address Fimbabahnweg 4; nearest named street in the dump: Prennerpassage (13 m). Footprint = bounding rectangle of the OSM building polygon (way/173046483, the polygon that contains or adjoins the node): 63.0 x 26.6 m, polygon area 1080 m2, long axis azimuth 29 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "One long black box 63 x 27 m, 7 floors (~22 m), bent ~15 degrees in the middle, with thin horizontal balcony lines; a small turquoise rectangle (pool) on the roof.",
+   "evidence": "both",
+   "photo_year": 2025,
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/node/2234565918",
+    "https://www.elizabeth.at/",
+    "https://www.elizabeth.at/uploads/tx_bh/1867/elizabetharthotel_hotel_aussen_daemmerung_drohne_drone_2025_sbouzoukas_0031.jpg",
+    "https://www.elizabeth.at/uploads/tx_bh/1913/elizabetharthotel-keyimages-2025-sbouzoukas-0024.jpg",
+    "https://www.elizabeth.at/hotel/lage/",
+    "https://guide.michelin.com/en/hotels-stays/ischgl/elizabeth-arthotel-14514",
+    "https://flanellemag.com/?p=96428",
+    "https://alpineanswers.co.uk/ski-hotels/austria/ischgl/elizabeth-arthotel"
+   ]
+  },
+  {
+   "name": "Hotel Vista Allegra KG",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0142488,
+   "lon": 10.2938592,
+   "footprint_m": [
+    70.6,
+    29.9
+   ],
+   "floors": 6,
+   "shape": "New compact tower-like hotel (photos Nov 2025), 5-6 floors, almost square plan, with a slightly projecting low roof.",
+   "walls": {
+    "desc": "Light beige/cream render with warm timber strips and soffits; vertical window slots with warm light; dark balcony rails.",
+    "hex": "#e6dccb"
+   },
+   "roof": {
+    "desc": "Low hipped roof with broad dark eaves",
+    "shape": "hip (low)",
+    "hex": "#3d3d3f"
+   },
+   "materials": "render, timber, glass",
+   "signs": "Black vertical banner with white \"VA\" monogram on the facade.",
+   "surroundings": "Nearest street: Dorfstraße.",
+   "details": "Stands directly beside Solaria. Restaurant with glass front on the ground floor. OSM node/1838725640, address Grist 8; nearest named street in the dump: Dorfstraße (21 m). Footprint = bounding rectangle of the OSM building polygon (way/173046493, the polygon that contains or adjoins the node): 70.6 x 29.9 m, polygon area 1504 m2, long axis azimuth 120 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "Cream box about 20 x 18 m, 6 floors, dark thin roof plate overhanging 1 m.",
+   "evidence": "photo",
+   "photo_year": 2025,
+   "confidence": "medium",
+   "sources": [
+    "https://www.openstreetmap.org/node/1838725640",
+    "https://vista-allegra.at/",
+    "https://vista-allegra.at/wp-content/uploads/2025/12/20251128_Aussenaufnahmen_Nacht_HWM_002-scaled.webp",
+    "https://vista-allegra.at/wp-content/uploads/2025/12/20251128_Aussenaufnahmen_Nacht_HWM_003-1.webp",
+    "https://vista-allegra.at/wp-content/uploads/2025/12/20251128_Aussenaufnahmen_Nacht_HWM_004-789x1024.webp"
+   ]
+  },
+  {
+   "name": "Rätikon",
+   "ref": null,
+   "kind": "guest_house",
+   "lat": 47.0152111,
+   "lon": 10.2941917,
+   "footprint_m": [
+    36.2,
+    16.8
+   ],
+   "floors": 4,
+   "shape": "Long traditional guesthouse, 4 floors.",
+   "walls": {
+    "desc": "White render below, dark-brown timber cladding and balconies above.",
+    "hex": "#f1eee8"
+   },
+   "roof": {
+    "desc": "Gable",
+    "shape": "gable",
+    "hex": "#5a4a3e"
+   },
+   "materials": "render, timber",
+   "signs": null,
+   "surroundings": "Nearest street: Paznauntalstraße.",
+   "details": "Muehlweg 1, by the B188. OSM way/173046659, address Mühlweg 1; nearest named street in the dump: Paznauntalstraße (22 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 36.2 x 16.8 m, polygon area 582 m2, long axis azimuth 69 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "Box 36 x 17 m, white lower half, dark-brown upper half, gable.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.openstreetmap.org/way/173046659",
+    "https://www.raetikon-ischgl.at/images/pension-zimmer-ferienwohnungen-raetikon-ischgl-haus.jpg",
+    "https://www.raetikon-ischgl.at/"
+   ]
+  },
+  {
+   "name": "Hotel Alpina",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.014472,
+   "lon": 10.294209,
+   "footprint_m": [
+    39.4,
+    20.5
+   ],
+   "floors": 4,
+   "shape": "Elongated traditional hotel, 4 floors, wide low gable to the street; two small towers behind it.",
+   "walls": {
+    "desc": "Cream / light yellow render; dark-brown wooden balconies with flower boxes on three floors; tall timber-framed windows.",
+    "hex": "#f1e4c6"
+   },
+   "roof": {
+    "desc": "Low-pitched gable roof with deep overhang and exposed timber rafters; one tower with a copper-brown pyramid roof, another with a white roof patterned with green diamonds",
+    "shape": "gable",
+    "hex": "#5a4a3c"
+   },
+   "materials": "render, dark timber",
+   "signs": "\"Alpina\" in red script on the white entrance canopy and in pale letters on the facade.",
+   "surroundings": "Nearest street: Mühlweg.",
+   "details": "Dorfstrasse 22. Shop windows on the ground floor. OSM node/12630832826, address Dorfstraße 22; nearest named street in the dump: Mühlweg (12 m). Footprint = bounding rectangle of the OSM building polygon (way/173046488, the polygon that contains or adjoins the node): 39.4 x 20.5 m, polygon area 668 m2, long axis azimuth 123 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "Box 39 x 20 m, 4 floors, cream, low gable roof; two thin square towers with pointed caps behind.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/node/12630832826",
+    "https://www.alpina-ischgl.at/",
+    "https://framerusercontent.com/images/5tGhhuKskSittAcn9EFuPCQdDBs.jpg"
+   ]
+  },
+  {
+   "name": "Monte Bianco",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0136663,
+   "lon": 10.2943442,
+   "footprint_m": [
+    31.6,
+    18.8
+   ],
+   "floors": 5,
+   "shape": "Traditional 5-floor chalet-hotel with a wide low gable, fronted by a low glass shop pavilion.",
+   "walls": {
+    "desc": "Cream render with brown timber balconies on all floors, timber in the gable.",
+    "hex": "#efe3cb"
+   },
+   "roof": {
+    "desc": "Wide low gable, grey",
+    "shape": "gable",
+    "hex": "#6e6e70"
+   },
+   "materials": "render, timber",
+   "signs": "Script hotel name on a white rounded entrance bay; \"Bruendl\" (blue) on the glass sports-shop pavilion with blue \"RENT\" flags.",
+   "surroundings": "Nearest street: Dorfstraße.",
+   "details": "Dorfstrasse 31, by the Fimbabach bridge, about 150 m from the 3-S station. OSM way/173046688, address Dorfstraße 31; nearest named street in the dump: Dorfstraße (21 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 31.6 x 18.8 m, polygon area 476 m2, long axis azimuth 15 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "Cream box 32 x 19 m with brown stripes and gable roof; put a 1-storey glass box in front.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.openstreetmap.org/way/173046688",
+    "https://www.monte-bianco.at/assets/img/header10.webp",
+    "https://www.monte-bianco.at/assets/img/header4.webp",
+    "https://www.monte-bianco.at/"
+   ]
+  },
+  {
+   "name": "Hotel Garni Panorama",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.0145272,
+   "lon": 10.29449,
+   "footprint_m": [
+    20.6,
+    14.2
+   ],
+   "floors": 5,
+   "shape": "Modern 5-floor flat-roofed block with a lower dark wing.",
+   "walls": {
+    "desc": "Main block: light golden larch - horizontal boards and larch-slat balcony rails across the whole front; side wing: anthracite render with a larch box bay.",
+    "hex": "#c9954f"
+   },
+   "roof": {
+    "desc": "Flat",
+    "shape": "flat",
+    "hex": "#55565a"
+   },
+   "materials": "larch cladding, render, glass",
+   "signs": null,
+   "surroundings": "Nearest street: Mühlweg.",
+   "details": "Muehlweg 15, at the foot of a snow slope. A neighbouring round turret with white cone roof peeks over it. OSM way/173046503, address Mühlweg 15; nearest named street in the dump: Mühlweg (10 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 20.6 x 14.2 m, polygon area 252 m2, long axis azimuth 170 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "Golden-wood box 21 x 14 m, 5 floors, horizontal stripes; dark grey 3-floor box attached on the left.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/way/173046503",
+    "https://www.panorama-ischgl.at/assets/img/slider/bild-slider-1.jpg",
+    "https://www.panorama-ischgl.at/"
+   ]
+  },
+  {
+   "name": "Hotel Garni Alpenhof",
+   "ref": null,
+   "kind": "guest_house",
+   "lat": 47.0142455,
+   "lon": 10.2945766,
+   "footprint_m": [
+    27.1,
+    22.5
+   ],
+   "floors": 5,
+   "shape": "Symmetrical 5-floor garni with central gable and two round corner bays.",
+   "walls": {
+    "desc": "Very pale grey-green / white render; red-brown timber balconies and gables.",
+    "hex": "#e9ece4"
+   },
+   "roof": {
+    "desc": "Steep gables in red-brown timber",
+    "shape": "gable",
+    "hex": "#7a4a36"
+   },
+   "materials": "render, timber",
+   "signs": "\"Alpenhof\" script sign over the entrance.",
+   "surroundings": "Nearest street: Dorfstraße.",
+   "details": "Florianplatz 4, between Alpina and Nevada. OSM way/173046478, address Florianplatz 4; nearest named street in the dump: Dorfstraße (16 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 27.1 x 22.5 m, polygon area 474 m2, long axis azimuth 7 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "Pale box 27 x 22 m, 5 floors, red-brown balcony stripes, steep gable.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.openstreetmap.org/way/173046478",
+    "https://uk.trip.com/hotels/ischgl-hotel-detail-9421621/hotel-garni-alpenhof/"
+   ]
+  },
+  {
+   "name": "Hotel Castel",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0168548,
+   "lon": 10.2946123,
+   "footprint_m": [
+    39.9,
+    28.8
+   ],
+   "floors": 4,
+   "shape": "Two joined wings: a modern white wing with a rounded corner tower, and a timber chalet wing with two gables.",
+   "walls": {
+    "desc": "Left wing white render with a round glazed corner; right wing with honey-brown timber balconies and gables (night photo).",
+    "hex": "#f1efe9"
+   },
+   "roof": {
+    "desc": "Gable roofs",
+    "shape": "gable",
+    "hex": "#55504a"
+   },
+   "materials": "render, timber, stone",
+   "signs": "Illuminated hotel sign at the entrance.",
+   "surroundings": "Nearest street: St. Antoniusweg.",
+   "details": "St. Antoniusweg 18, north bank; large open forecourt/car park in front; Castello Bar & Bistro in the house. Tagged only as a named building in the dump (no tourism tag). OSM way/173046484, address St. Antoniusweg 18; nearest named street in the dump: St. Antoniusweg (0 m). Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "White box with a cylinder on its corner + brown double-gabled box, together 40 x 29 m, 4 floors.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.openstreetmap.org/way/173046484",
+    "https://www.castel-ischgl.at/",
+    "https://www.castel-ischgl.at/img/aussenansicht-hotel-castel-ischgl-neu.webp"
+   ]
+  },
+  {
+   "name": "Hotel & Restaurant Nevada",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0145849,
+   "lon": 10.2949394,
+   "footprint_m": [
+    40.6,
+    29.8
+   ],
+   "floors": 4,
+   "shape": "Broad traditional Tyrolean hotel, 3-4 floors plus attic, several intersecting roofs, with a single-storey restaurant wing wrapped around the ground floor and a round corner bay.",
+   "walls": {
+    "desc": "White/cream render with painted salmon-pink baroque window surrounds (Lueftlmalerei); honey-brown timber balconies on every floor; natural-stone plinth.",
+    "hex": "#f3ecdc"
+   },
+   "roof": {
+    "desc": "Multi-part gable/half-hip roofs with deep timber eaves, dark grey metal, dormers; snow-covered",
+    "shape": "gable/half-hip",
+    "hex": "#4a4a4c"
+   },
+   "materials": "render, carved timber balconies, stone plinth",
+   "signs": "\"Nevada\" in red script on the white round corner bay and on the left wall; dark board with gold capitals \"RESTAURANT\" above the timber entrance gable.",
+   "surroundings": "Florianplatz and P3 car park to the east; Hotel Garni Alpenhof to the west; Dorfstrasse to the south.",
+   "details": "Rustic dark-timber hut front \"Nevada Alm\" (apres-ski) attached at the left end with timber gable and stone posts. Florianplatz 2, beside the Billa supermarket and car park P3. OSM node/4757383629, no address tag; nearest named street in the dump: Florianplatz (20 m). Footprint = bounding rectangle of the OSM building polygon (way/173046702, the polygon that contains or adjoins the node): 40.6 x 29.8 m, polygon area 946 m2, long axis azimuth 144 deg. Stars (OSM): 4. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "Main box 40 x 30 m, 4 floors, cream, with a big gable roof plus a lower cross gable; add a one-storey brown timber skirt along the street side and a white cylinder at the right corner.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/node/4757383629",
+    "https://www.nevada.at/",
+    "https://www.nevada.at/fileadmin/_processed_/5/2/csm_Bild_04_be_1c3419d1e3.jpg"
+   ]
+  },
+  {
+   "name": "Piz Arina",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.0132228,
+   "lon": 10.2952425,
+   "footprint_m": [
+    20.5,
+    16.3
+   ],
+   "floors": 4,
+   "shape": "Long 3.5-floor house whose long side carries a saw-tooth row of four small gables; black timber struts under the eaves.",
+   "walls": {
+    "desc": "White render; balconies and all woodwork very dark brown/black.",
+    "hex": "#f2f0ec"
+   },
+   "roof": {
+    "desc": "Main gable roof plus 4 cross-gables in a row, dark timber edges",
+    "shape": "multi-gable",
+    "hex": "#3a302a"
+   },
+   "materials": "render, black-brown timber",
+   "signs": "\"PIZ ARINA\" in dark capitals on the white end wall.",
+   "surroundings": "Nearest street: Galfeisweg.",
+   "details": "Galfeisweg 1, at the Fimbabach by Kitzloch / Niki's Stadl; car park in front. OSM way/173046620, address Galfeisweg 1; nearest named street in the dump: Galfeisweg (17 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 20.5 x 16.3 m, polygon area 319 m2, long axis azimuth 25 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "White box 20 x 16 m, 3 floors; roof = one ridge with four small triangular gables on the long side; two black balcony stripes.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/way/173046620",
+    "https://www.pizarina-ischgl.at/fileadmin/_processed_/csm_hotel_p_03_240cdf093c.jpg",
+    "https://www.pizarina-ischgl.at/fileadmin/_processed_/csm_hotel_p_02_bb26fc4293.jpg",
+    "https://www.pizarina-ischgl.at/"
+   ]
+  },
+  {
+   "name": "Piz Buin",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.013667,
+   "lon": 10.2954044,
+   "footprint_m": [
+    23.0,
+    21.4
+   ],
+   "floors": 5,
+   "shape": "Modern 5-floor block with flat projecting roof, standing behind a rustic apres-ski chalet (Niki's Stadl).",
+   "walls": {
+    "desc": "White render with anthracite bands, dark glass balconies and some brown timber balcony panels.",
+    "hex": "#eeeeec"
+   },
+   "roof": {
+    "desc": "Flat, wide thin roof plate",
+    "shape": "flat",
+    "hex": "#b9babb"
+   },
+   "materials": "render, glass, timber",
+   "signs": "\"PIZ BUIN\" in dark capitals near the top of the front.",
+   "surroundings": "Nearest street: Dorfstraße.",
+   "details": "Dorfstrasse 16, east bank of the Fimbabach at the bridge. In front: Niki's Stadl (OSM node at the same address), a low dark old-timber chalet with timber terrace fence. OSM node/611254739, address Dorfstraße 16; nearest named street in the dump: Dorfstraße (21 m). Footprint = bounding rectangle of the OSM building polygon (way/173046704, the polygon that contains or adjoins the node): 23.0 x 21.4 m, polygon area 445 m2, long axis azimuth 42 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "White box 23 x 21 m, 5 floors, with dark balcony lines; in front a low dark-brown hut with gable roof.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.openstreetmap.org/node/611254739",
+    "https://uk.trip.com/hotels/ischgl-hotel-detail-9217821/sporthotel-piz-buin"
+   ]
+  },
+  {
+   "name": "Hotel Garni Passeier",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0166349,
+   "lon": 10.295695,
+   "footprint_m": [
+    16.8,
+    14.4
+   ],
+   "floors": 4,
+   "shape": "Small 3-floor + attic guesthouse with a front gable.",
+   "walls": {
+    "desc": "White render, honey-timber balconies on two floors, anthracite base/entrance strip.",
+    "hex": "#f4f2ee"
+   },
+   "roof": {
+    "desc": "Gable roof, dark",
+    "shape": "gable",
+    "hex": "#3f3f41"
+   },
+   "materials": "render, timber",
+   "signs": "\"Passeier\" in dark script under the gable; \"HOTEL GARNI\" on the ground-floor band.",
+   "surroundings": "Nearest street: Unterer Nederweg.",
+   "details": "Unterer Nederweg 16, north bank (Neder quarter). OSM way/173046657, address Unterer Nederweg 16; nearest named street in the dump: Unterer Nederweg (31 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 16.8 x 14.4 m, polygon area 228 m2, long axis azimuth 88 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "White box 17 x 14 m, 3 floors, dark gable roof.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/way/173046657",
+    "https://www.passeier.at/fileadmin/_processed_/3/8/csm_passeier-hotel-nacht_d863a5d131.jpg",
+    "https://www.passeier.at/fileadmin/_processed_/4/2/csm_passeier-hotel_5046c58a61.jpg",
+    "https://www.passeier.at/hotel-passeier/willkommen.html"
+   ]
+  },
+  {
+   "name": "Olympia",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.01447,
+   "lon": 10.2960535,
+   "footprint_m": [
+    41.9,
+    28.3
+   ],
+   "floors": 5,
+   "shape": "Long plain 5-storey block with a simple gable roof, balconies in continuous rows on the main front.",
+   "walls": {
+    "desc": "Cream/beige render, base slightly darker; balcony parapets light grey/white.",
+    "hex": "#e9dcc3"
+   },
+   "roof": {
+    "desc": "Gable roof, moderate pitch, grey",
+    "shape": "gable",
+    "hex": "#6b6b6d"
+   },
+   "materials": "render, light balcony rails",
+   "signs": "Black capitals \"HOTEL ****\" and \"OLYMPIA\" on two balcony bands in the middle of the front.",
+   "surroundings": "Nearest street: Bödalaweg.",
+   "details": "Prennerweg 7, east of the Fimbabach. Next to it the dark-timber chalet \"Sylvia Garni-Apartments\" (white lettering on dark wood). OSM node/2143041211, address Prennerweg 7; nearest named street in the dump: Bödalaweg (15 m). Footprint = bounding rectangle of the OSM building polygon (way/173046487, the polygon that contains or adjoins the node): 41.9 x 28.3 m, polygon area 868 m2, long axis azimuth 118 deg. Stars (OSM): 4. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "Box 42 x 28 m, 5 floors, cream, grey gable roof.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/node/2143041211",
+    "https://olympia-ischgl.at/wp-content/uploads/2024/01/Hotel-Olympia-Ansicht-Winter-Ischgl-Schnee-Tirol-Herobild-3.jpg",
+    "https://olympia-ischgl.at/"
+   ]
+  },
+  {
+   "name": "Hotel Garni Ida",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0162274,
+   "lon": 10.2967734,
+   "footprint_m": [
+    24.1,
+    17.7
+   ],
+   "floors": null,
+   "shape": "The one photo on the site shows a small two-storey chalet in front of a taller half-timbered gabled house; which of them is the main Hotel Ida could not be confirmed.",
+   "walls": {
+    "desc": "Chalet: white rendered ground floor on a rough stone plinth, upper floor of big ROUND honey-coloured logs. House behind: white with dark-brown timber gable.",
+    "hex": "#d39a4a"
+   },
+   "roof": {
+    "desc": "Low gable roofs, dark edge",
+    "shape": "gable",
+    "hex": "#3c3c3e"
+   },
+   "materials": "round logs, render, stone",
+   "signs": null,
+   "surroundings": "Nearest street: Unterer Nederweg.",
+   "details": "Unterer Nederweg 1. OSM way/173046475, address Unterer Nederweg 1; nearest named street in the dump: Unterer Nederweg (20 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 24.1 x 17.7 m, polygon area 364 m2, long axis azimuth 59 deg.",
+   "model_hint": "Small box: white lower half, log upper half, low gable.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/173046475",
+    "https://www.ida-ischgl.at/Aussen-Neu-Schnee.webp?ch=2ktv2czT&:hp=12;45",
+    "https://www.ida-ischgl.at/"
+   ]
+  },
+  {
+   "name": "Hotel Garni Vogt",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0144529,
+   "lon": 10.2968686,
+   "footprint_m": [
+    25.9,
+    16.6
+   ],
+   "floors": 4,
+   "shape": "Villa-like 4-floor garni with several hipped roofs and columned balconies.",
+   "walls": {
+    "desc": "White render with grey split-stone panels on the base and between windows; white columns; dark balcony rails.",
+    "hex": "#f4f4f2"
+   },
+   "roof": {
+    "desc": "Hipped roofs, grey",
+    "shape": "hip",
+    "hex": "#6c6c6e"
+   },
+   "materials": "render, grey natural stone",
+   "signs": "Small blue triangle logo \"VOGT\".",
+   "surroundings": "Nearest street: Dorfstraße.",
+   "details": "Dorfstrasse 17, east end, east of the Fimbabach, with a view of the Pardatschgrat lifts. OSM node/3783315368, address Dorfstraße 17; nearest named street in the dump: Dorfstraße (18 m). Footprint = bounding rectangle of the OSM building polygon (way/173046589, the polygon that contains or adjoins the node): 25.9 x 16.6 m, polygon area 420 m2, long axis azimuth 15 deg. Stars (OSM): 4. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "White box 26 x 17 m with grey stone base, grey hip roof.",
+   "evidence": "photo",
+   "photo_year": 2024,
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/node/3783315368",
+    "https://www.hotel-vogt.at/pics/vogt2024.jpg",
+    "https://www.hotel-vogt.at/pics/lage_vogt_2024.jpg",
+    "https://www.hotel-vogt.at/"
+   ]
+  },
+  {
+   "name": "Gradiva Apartments",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.0155722,
+   "lon": 10.2973699,
+   "footprint_m": [
+    19.8,
+    19.1
+   ],
+   "floors": 4,
+   "shape": "4-floor chalet-style apartment house with gable roofs.",
+   "walls": {
+    "desc": "White render, light timber balconies with flower boxes, timber-clad top floor.",
+    "hex": "#f3f1ec"
+   },
+   "roof": {
+    "desc": "Gable roofs, grey standing-seam metal",
+    "shape": "gable",
+    "hex": "#8a8d90"
+   },
+   "materials": "render, timber",
+   "signs": "Small sign on the facade.",
+   "surroundings": "Nearest street: Dorfstraße.",
+   "details": "East edge of the village; green slope behind. OSM node/12005621301, no address tag; nearest named street in the dump: Dorfstraße (15 m). Footprint = bounding rectangle of the OSM building polygon (way/173046648, the polygon that contains or adjoins the node): 19.8 x 19.1 m, polygon area 379 m2, long axis azimuth 20 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "White box 20 x 19 m, 4 floors, grey gable roof.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.openstreetmap.org/node/12005621301",
+    "https://gradiva.at/imgs/gradiva-sommer-aussen.webp",
+    "https://gradiva.at/"
+   ]
+  },
+  {
+   "name": "Hotel Ischgl",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0165537,
+   "lon": 10.2974551,
+   "footprint_m": [
+    42.6,
+    17.9
+   ],
+   "floors": 4,
+   "shape": "Villa-style hotel with several hip roofs and a pointed turret.",
+   "walls": {
+    "desc": "Warm yellow / cream render with white trim and an arched gable window (night photo, colour uncertain).",
+    "hex": "#f0dfa6"
+   },
+   "roof": {
+    "desc": "Hipped and half-hipped roofs with a small spire",
+    "shape": "hip",
+    "hex": "#6d6d6f"
+   },
+   "materials": "render",
+   "signs": null,
+   "surroundings": "Nearest street: Paznauntalstraße.",
+   "details": "East end near the B188. OSM node/6796855621, no address tag; nearest named street in the dump: Paznauntalstraße (22 m). Footprint = bounding rectangle of the OSM building polygon (way/173046651, the polygon that contains or adjoins the node): 42.6 x 17.9 m, polygon area 751 m2, long axis azimuth 130 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "Yellow box 43 x 18 m, 3-4 floors, hip roof, small spire.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.openstreetmap.org/node/6796855621",
+    "https://uk.trip.com/hotels/ischgl-hotel-detail-9849697/hotel-ischgl",
+    "https://www.hotelischgl.at/"
+   ]
+  },
+  {
+   "name": "Versaler Hof",
+   "ref": null,
+   "kind": "guest_house",
+   "lat": 47.0206394,
+   "lon": 10.3025209,
+   "footprint_m": [
+    22.9,
+    15.8
+   ],
+   "floors": 5,
+   "shape": "Tall 5-floor apartment house on the open meadow of Versahl, gable roof, with a recessed centre filled by a timber balcony stack.",
+   "walls": {
+    "desc": "Bright white render; small arched windows; central balcony stack in warm red-brown timber between full-height posts.",
+    "hex": "#f5f4f0"
+   },
+   "roof": {
+    "desc": "Gable roof with timber struts, grey",
+    "shape": "gable",
+    "hex": "#77787a"
+   },
+   "materials": "render, timber",
+   "signs": "\"VERSALERHOF\" in red capitals on the left of the front.",
+   "surroundings": "Nearest street: Versahlweg.",
+   "details": "Hamlet Versahl, about 1.2 km down-valley; green meadow and a dark hay barn beside it. OSM node/6796839631, no address tag; nearest named street in the dump: Versahlweg (61 m). Footprint = bounding rectangle of the OSM building polygon (way/209630094, the polygon that contains or adjoins the node): 22.9 x 15.8 m, polygon area 362 m2, long axis azimuth 38 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "White box 23 x 16 m, 5 floors, gable roof; a brown timber grid (3 bays x 4 floors) set into the middle of the front.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/node/6796839631",
+    "https://www.versalerhof.at/media/yootheme/cache/0d/versalerhof-appartements-ischgl-sommer-hausansicht-0d282139.webp",
+    "https://www.versalerhof.at/"
+   ]
+  },
+  {
+   "name": "Alihof",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.0292609,
+   "lon": 10.3149139,
+   "footprint_m": [
+    22.3,
+    18.5
+   ],
+   "floors": 3,
+   "shape": "Old-style farmhouse/guesthouse, 3 floors.",
+   "walls": {
+    "desc": "White render with a painted bay; top floor and gable in dark-brown timber with balcony.",
+    "hex": "#f2efe9"
+   },
+   "roof": {
+    "desc": "Low gable",
+    "shape": "gable",
+    "hex": "#5a4636"
+   },
+   "materials": "render, dark timber",
+   "signs": "\"Alihof\" painted on the bay.",
+   "surroundings": "Nearest street: Paznauntalstraße.",
+   "details": "On the B188 down-valley (hamlet Waldhof area). OSM way/209630112, address Silvrettastraße 2; nearest named street in the dump: Paznauntalstraße (54 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 22.3 x 18.5 m, polygon area 320 m2, long axis azimuth 17 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "White box 22 x 18 m, brown timber top third, low gable.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.openstreetmap.org/way/209630112",
+    "https://www.alihof.at",
+    "https://www.alihof.at/img/haus.jpg"
+   ]
+  },
+  {
+   "name": "Apart Anna Maria",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.028674,
+   "lon": 10.3160153,
+   "footprint_m": [
+    19.8,
+    13.7
+   ],
+   "floors": 4,
+   "shape": "Plain 3-4 floor apartment house on a slope.",
+   "walls": {
+    "desc": "White render, white balconies.",
+    "hex": "#f4f4f4"
+   },
+   "roof": {
+    "desc": "Gable, grey",
+    "shape": "gable",
+    "hex": "#7a7a7c"
+   },
+   "materials": "render",
+   "signs": null,
+   "surroundings": "Nearest street: Waldhofweg.",
+   "details": "Waldhofweg 25, hamlet Waldhof; forest directly behind. OSM way/209630116, address Waldhofweg 25; nearest named street in the dump: Waldhofweg (23 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 19.8 x 13.7 m, polygon area 270 m2, long axis azimuth 42 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "White box 20 x 14 m, 4 floors, gable.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.openstreetmap.org/way/209630116",
+    "https://www.anna-maria-ischgl.at/",
+    "https://anna-maria-ischgl.at/wp-content/uploads/2023/04/Ferienwohnung-Ischgl-Apart-Anna-Maria-Hero2.jpg"
+   ]
+  },
+  {
+   "name": "Vida Armonia",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.0282923,
+   "lon": 10.3162883,
+   "footprint_m": [
+    18.0,
+    16.5
+   ],
+   "floors": 3,
+   "shape": "Modern 3-floor cube house with wide balconies.",
+   "walls": {
+    "desc": "White render with anthracite balcony fronts and window bands.",
+    "hex": "#f5f5f3"
+   },
+   "roof": {
+    "desc": "Low hip/gable with timber soffit",
+    "shape": "hip (low)",
+    "hex": "#3d3d3f"
+   },
+   "materials": "render, anthracite panels",
+   "signs": "\"VIDA ARMONIA\" with a mountain logo.",
+   "surroundings": "Nearest street: Waldhofweg.",
+   "details": "Waldhofweg 20, hamlet Waldhof. OSM node/10240282423, address Waldhofweg 20; nearest named street in the dump: Waldhofweg (18 m). Footprint = bounding rectangle of the OSM building polygon (way/751187925, the polygon that contains or adjoins the node): 18.0 x 16.5 m, polygon area 246 m2, long axis azimuth 135 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "White cube 18 x 16 m, 3 floors, thin dark roof.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/node/10240282423",
+    "https://www.vida-armonia.at",
+    "https://www.vida-armonia.at/wp-content/uploads/2021/10/WI1-1600x1200.jpg",
+    "https://www.vida-armonia.at/wp-content/uploads/2021/10/WI3-1600x1200.jpg"
+   ]
+  },
+  {
+   "name": "The Ischgl Lodge",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0281187,
+   "lon": 10.3165576,
+   "footprint_m": [
+    29.7,
+    22.0
+   ],
+   "floors": 3,
+   "shape": "New 3-floor lodge (OSM building:levels=3) with wide wrap-around balconies and a glass ground floor.",
+   "walls": {
+    "desc": "White render, anthracite balcony rails, big ground-floor glazing.",
+    "hex": "#f3f3f1"
+   },
+   "roof": {
+    "desc": "Low gable with light timber soffit",
+    "shape": "gable (low)",
+    "hex": "#3f3f41"
+   },
+   "materials": "render, glass, timber soffit",
+   "signs": "\"THE ISCHGL LODGE\" in white back-lit capitals on the top balcony.",
+   "surroundings": "Nearest street: Waldhofweg.",
+   "details": "Waldhofweg 33, hamlet Waldhof. OSM node/10240283774, address Waldhofweg 33; nearest named street in the dump: Waldhofweg (46 m). Footprint = bounding rectangle of the OSM building polygon (way/751187926, the polygon that contains or adjoins the node): 29.7 x 22.0 m, polygon area 394 m2, long axis azimuth 32 deg. Stars (OSM): 4.",
+   "model_hint": "White box 30 x 22 m, 3 floors, dark roof plate.",
+   "evidence": "both",
+   "photo_year": 2026,
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/node/10240283774",
+    "https://the-ischgl-lodge.at",
+    "https://the-ischgl-lodge.at/wp-content/uploads/2026/11/the-ischgl-lodge-winter-eingang-nacht-1024x683.jpg"
+   ]
+  },
+  {
+   "name": "Apart Ebene",
+   "ref": null,
+   "kind": "guest_house",
+   "lat": 47.0346326,
+   "lon": 10.3225117,
+   "footprint_m": [
+    16.1,
+    9.4
+   ],
+   "floors": 3,
+   "shape": "3-floor house in the farm hamlet Ebene.",
+   "walls": {
+    "desc": "White render; gables and top floor in dark-brown timber, balconies with flowers.",
+    "hex": "#f3f1ed"
+   },
+   "roof": {
+    "desc": "Gable with cross gable, dark grey tiles",
+    "shape": "gable",
+    "hex": "#4a4a4e"
+   },
+   "materials": "render, timber",
+   "signs": null,
+   "surroundings": "Nearest street: Ebene.",
+   "details": "Hamlet Ebene: about 10 houses with dark grey and brown roofs in green meadows (aerial photo on the site). OSM node/1668627827, address Ebeneweg 11; nearest named street in the dump: Ebene (140 m). Footprint = bounding rectangle of the OSM building polygon (way/209630097, the polygon that contains or adjoins the node): 16.1 x 9.4 m, polygon area 150 m2, long axis azimuth 136 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "White box 16 x 9 m, brown gable triangles, dark grey roof.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/node/1668627827",
+    "https://www.ebene.at/",
+    "https://www.ebene.at/uploads/Luftig-021-thumb.jpg",
+    "https://www.ebene.at/uploads/big_slideshow__41-2024-10-16-21-45-31.jpg"
+   ]
+  },
+  {
+   "name": "Tannenhof",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0330659,
+   "lon": 10.3229007,
+   "footprint_m": [
+    30.4,
+    22.2
+   ],
+   "floors": 4,
+   "shape": "Modern-renovated 4-floor hotel with a stair tower.",
+   "walls": {
+    "desc": "White render; stair tower white with a large GREEN FIR-TREE graphic; base in rough natural stone; light-wood balconies.",
+    "hex": "#f4f4f2"
+   },
+   "roof": {
+    "desc": "Low gable roof with timber soffit",
+    "shape": "gable (low)",
+    "hex": "#4a4a4c"
+   },
+   "materials": "render, stone, larch",
+   "signs": "\"HOTEL TANNENHOF   RESTAURANT\" in dark capitals on a white fascia.",
+   "surroundings": "Nearest street: Paznauntalstraße.",
+   "details": "Hamlet Ebene, on the B188. OSM node/321616958, no address tag; nearest named street in the dump: Paznauntalstraße (25 m). Footprint = bounding rectangle of the OSM building polygon (way/209630122, the polygon that contains or adjoins the node): 30.4 x 22.2 m, polygon area 589 m2, long axis azimuth 73 deg. Floors counted from the photo (not tagged in OSM).",
+   "model_hint": "White box 30 x 22 m with a taller white slab (tower) carrying a green tree; stone-grey plinth.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/node/321616958",
+    "https://www.tannenhof-ischgl.com",
+    "https://www.tannenhof-ischgl.com/fileadmin/_processed_/0/c/csm_DSC_6105_88b79e9eb5.jpg"
+   ]
+  },
+  {
+   "name": "Zalwonder",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0119878,
+   "lon": 10.2864797,
+   "footprint_m": [
+    33.7,
+    18.4
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Trisannaweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM node/6796839632, no address tag; nearest named street in the dump: Trisannaweg (19 m). Footprint = bounding rectangle of the OSM building polygon (way/209398897, the polygon that contains or adjoins the node): 33.7 x 18.4 m, polygon area 600 m2, long axis azimuth 55 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/6796839632"
+   ]
+  },
+  {
+   "name": "Maria Theresia",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0090883,
+   "lon": 10.2868193,
+   "footprint_m": [
+    25.1,
+    19.2
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Dorfstraße.",
+   "details": "No facade photo on the hotel site (only landscape/drone views). [WEST half of the village - included only because the brief names it] Look not found: no usable exterior photo was reached for this house. OSM way/209395175, address Dorfstraße 90; nearest named street in the dump: Dorfstraße (20 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 25.1 x 19.2 m, polygon area 481 m2, long axis azimuth 149 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/209395175",
+    "https://www.maria-theresia-ischgl.at/",
+    "https://www.ischgl-hotel.tirol/"
+   ]
+  },
+  {
+   "name": "Garni Edelweiss",
+   "ref": null,
+   "kind": "guest_house",
+   "lat": 47.0140458,
+   "lon": 10.2875839,
+   "footprint_m": [
+    25.5,
+    17.9
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Edelweißweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM way/209398910, address Brandweg 18; nearest named street in the dump: Edelweißweg (13 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 25.5 x 17.9 m, polygon area 396 m2, long axis azimuth 146 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/209398910",
+    "https://edelweiss-ischgl.at/index.htm"
+   ]
+  },
+  {
+   "name": "Apartments Brandhof & Brandhof Lodge",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.0140881,
+   "lon": 10.2878539,
+   "footprint_m": [
+    15.3,
+    9.7
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Brandweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM way/209398907, address Brandweg 16; nearest named street in the dump: Brandweg (15 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 15.3 x 9.7 m, polygon area 149 m2, long axis azimuth 147 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/209398907",
+    "https://brandhof-ischgl.at/"
+   ]
+  },
+  {
+   "name": "Astoria",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0101287,
+   "lon": 10.2887761,
+   "footprint_m": [
+    22.1,
+    21.3
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Silvrettaplatz.",
+   "details": "Only the hotel's new \"Chalet M\" annex was seen on astoria-ischgl.at: a 3-floor white cube with grey natural-stone panels, a gable roof with a black chimney and the sign \"CHALET M\" with a mountain logo. The main Hotel Astoria facade at Silvrettaplatz 5 was not seen. [WEST half of the village - included only because the brief names it] Look not found: no usable exterior photo was reached for this house. OSM way/86669626, address Silvrettaplatz 5; nearest named street in the dump: Silvrettaplatz (36 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 22.1 x 21.3 m, polygon area 469 m2, long axis azimuth 139 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/86669626",
+    "https://www.astoria-ischgl.at/fileadmin/_processed_/8/e/csm_home_chalet-m2_48cda51b57.jpg",
+    "https://www.astoria-ischgl.at/"
+   ]
+  },
+  {
+   "name": "Hotel Angelika",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0115246,
+   "lon": 10.2908536,
+   "footprint_m": [
+    18.6,
+    15.7
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Dorfstraße.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM way/209398931, address Dorfstraße 59; nearest named street in the dump: Dorfstraße (9 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 18.6 x 15.7 m, polygon area 261 m2, long axis azimuth 7 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/209398931"
+   ]
+  },
+  {
+   "name": "Gletscherblick B&B",
+   "ref": null,
+   "kind": "guest_house",
+   "lat": 47.0111424,
+   "lon": 10.2908628,
+   "footprint_m": [
+    21.1,
+    12.6
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Kirchenweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM node/1838724437, address Kirchenweg 12; nearest named street in the dump: Kirchenweg (4 m). Footprint = bounding rectangle of the OSM building polygon (way/86669597, the polygon that contains or adjoins the node): 21.1 x 12.6 m, polygon area 246 m2, long axis azimuth 16 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/1838724437"
+   ]
+  },
+  {
+   "name": "Hotel Post",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0105071,
+   "lon": 10.2910345,
+   "footprint_m": [
+    70.1,
+    53.7
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Dorfstraße.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM way/209398934, address Dorfstraße 67; nearest named street in the dump: Dorfstraße (35 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 70.1 x 53.7 m, polygon area 2567 m2, long axis azimuth 107 deg. Stars (OSM): 4S.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/209398934",
+    "https://www.post-ischgl.com/"
+   ]
+  },
+  {
+   "name": "Goldener Adler",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0109735,
+   "lon": 10.2910457,
+   "footprint_m": [
+    23.7,
+    22.3
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Kirchenweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM node/13517049481, address Kirchenweg 19; nearest named street in the dump: Kirchenweg (16 m). Footprint = bounding rectangle of the OSM building polygon (way/209398911, the polygon that contains or adjoins the node): 23.7 x 22.3 m, polygon area 527 m2, long axis azimuth 105 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/13517049481",
+    "https://www.goldener-adler.at/"
+   ]
+  },
+  {
+   "name": "Dorfschmiede",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0122943,
+   "lon": 10.2910893,
+   "footprint_m": [
+    30.5,
+    18.8
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Dorfstraße.",
+   "details": "Gasthof-Restaurant Dorfschmiede, Dorfstrasse 51: dorfschmiede.at shows no facade photo. Look not found: no usable exterior photo was reached for this house. OSM way/173046631, address Dorfstraße 51; nearest named street in the dump: Dorfstraße (12 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 30.5 x 18.8 m, polygon area 509 m2, long axis azimuth 8 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/173046631"
+   ]
+  },
+  {
+   "name": "Hotel Charly",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0111981,
+   "lon": 10.2911413,
+   "footprint_m": [
+    20.4,
+    15.6
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Kirchenweg.",
+   "details": "hotel-charly.at shows interiors only. Look not found: no usable exterior photo was reached for this house. OSM node/4507296588, no address tag; nearest named street in the dump: Kirchenweg (12 m). Footprint = bounding rectangle of the OSM building polygon (way/209398909, the polygon that contains or adjoins the node): 20.4 x 15.6 m, polygon area 318 m2, long axis azimuth 19 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/4507296588"
+   ]
+  },
+  {
+   "name": "Hotel Garni St. Nikolaus",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0121585,
+   "lon": 10.2913973,
+   "footprint_m": [
+    24.3,
+    23.1
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Kirchenweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM node/884252724, address Kirchenweg 8; nearest named street in the dump: Kirchenweg (8 m). Footprint = bounding rectangle of the OSM building polygon (way/246634727, the polygon that contains or adjoins the node): 24.3 x 23.1 m, polygon area 479 m2, long axis azimuth 107 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/884252724",
+    "https://stnikolaus.at/"
+   ]
+  },
+  {
+   "name": "Kirchwirt Appartments",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.011176,
+   "lon": 10.2915649,
+   "footprint_m": [
+    15.4,
+    11.1
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Oberer Kirchenweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM node/6797487367, no address tag; nearest named street in the dump: Oberer Kirchenweg (9 m). Footprint = bounding rectangle of the OSM building polygon (way/246634984, the polygon that contains or adjoins the node): 15.4 x 11.1 m, polygon area 171 m2, long axis azimuth 118 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/6797487367"
+   ]
+  },
+  {
+   "name": "Hotel Garni Almfried",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.012141,
+   "lon": 10.2916085,
+   "footprint_m": [
+    16.8,
+    15.0
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Kirchenweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM node/884252734, no address tag; nearest named street in the dump: Kirchenweg (8 m). Footprint = bounding rectangle of the OSM building polygon (way/246634724, the polygon that contains or adjoins the node): 16.8 x 15.0 m, polygon area 224 m2, long axis azimuth 103 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/884252734"
+   ]
+  },
+  {
+   "name": "Hubertusheim",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.0110086,
+   "lon": 10.2916621,
+   "footprint_m": [
+    26.9,
+    17.2
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Oberer Kirchenweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM node/1838724692, address Oberer Kirchenweg 2; nearest named street in the dump: Oberer Kirchenweg (11 m). Footprint = bounding rectangle of the OSM building polygon (way/246634752, the polygon that contains or adjoins the node): 26.9 x 17.2 m, polygon area 341 m2, long axis azimuth 17 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/1838724692",
+    "https://hubertusheim.at/"
+   ]
+  },
+  {
+   "name": "Brigitte",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0101489,
+   "lon": 10.2918084,
+   "footprint_m": [
+    37.3,
+    25.3
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Oberer Kirchenweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM node/12185789473, address Oberer Kirchenweg 3; nearest named street in the dump: Oberer Kirchenweg (17 m). Footprint = bounding rectangle of the OSM building polygon (way/209398919, the polygon that contains or adjoins the node): 37.3 x 25.3 m, polygon area 745 m2, long axis azimuth 42 deg. Stars (OSM): 4S.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/12185789473",
+    "https://www.hotel-brigitte-ischgl.at/"
+   ]
+  },
+  {
+   "name": "Haus Engadin",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.0124494,
+   "lon": 10.2920269,
+   "footprint_m": [
+    18.6,
+    11.9
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Brunnenweg.",
+   "details": "The brief's \"Hotel Engadin\" is most likely this OSM object \"Haus Engadin\" (tourism=apartment); not confirmed. Look not found: no usable exterior photo was reached for this house. OSM node/6797514590, no address tag; nearest named street in the dump: Brunnenweg (10 m). Footprint = bounding rectangle of the OSM building polygon (way/173046603, the polygon that contains or adjoins the node): 18.6 x 11.9 m, polygon area 214 m2, long axis azimuth 129 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/6797514590"
+   ]
+  },
+  {
+   "name": "Apart Isabelle",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.0132993,
+   "lon": 10.2921288,
+   "footprint_m": [
+    38.0,
+    19.4
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Eggerweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM node/1838724970, address Grube 3; nearest named street in the dump: Eggerweg (37 m). Footprint = bounding rectangle of the OSM building polygon (way/173046676, the polygon that contains or adjoins the node): 38.0 x 19.4 m, polygon area 506 m2, long axis azimuth 88 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/1838724970"
+   ]
+  },
+  {
+   "name": "Hotel Alpvita Piz Tasna",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0100409,
+   "lon": 10.2921939,
+   "footprint_m": [
+    51.8,
+    16.4
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Stöcklwaldweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM node/13736721103, no address tag; nearest named street in the dump: Stöcklwaldweg (10 m). Footprint = bounding rectangle of the OSM building polygon (way/246634750, the polygon that contains or adjoins the node): 51.8 x 16.4 m, polygon area 728 m2, long axis azimuth 44 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/13736721103"
+   ]
+  },
+  {
+   "name": "Garni Eveline",
+   "ref": null,
+   "kind": "guest_house",
+   "lat": 47.0125512,
+   "lon": 10.2923708,
+   "footprint_m": [
+    32.3,
+    18.9
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Brunnenweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM node/1838724237, address Brunnenweg 1; nearest named street in the dump: Brunnenweg (8 m). Footprint = bounding rectangle of the OSM building polygon (way/173046468, the polygon that contains or adjoins the node): 32.3 x 18.9 m, polygon area 535 m2, long axis azimuth 44 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/1838724237",
+    "https://www.eveline-ischgl.at/"
+   ]
+  },
+  {
+   "name": "Alplig",
+   "ref": null,
+   "kind": "guest_house",
+   "lat": 47.0126335,
+   "lon": 10.2924207,
+   "footprint_m": [
+    32.3,
+    18.9
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Brunnenweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM node/1838724911, address Brunnenweg 3; nearest named street in the dump: Brunnenweg (15 m). Footprint = bounding rectangle of the OSM building polygon (way/173046468, the polygon that contains or adjoins the node): 32.3 x 18.9 m, polygon area 535 m2, long axis azimuth 44 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/1838724911"
+   ]
+  },
+  {
+   "name": "Sonnwendhof",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.0123329,
+   "lon": 10.2924319,
+   "footprint_m": [
+    15.6,
+    14.2
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Sonnenweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM way/173046641, address Sonnenweg 1; nearest named street in the dump: Sonnenweg (14 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 15.6 x 14.2 m, polygon area 214 m2, long axis azimuth 43 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/173046641",
+    "https://www.sonnwendhof-ischgl.at/de/apartments-in-ischgl.html"
+   ]
+  },
+  {
+   "name": "Ischgl Chaleo",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.0124321,
+   "lon": 10.2924608,
+   "footprint_m": [
+    12.4,
+    10.7
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Brunnenweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM node/9512800880, no address tag; nearest named street in the dump: Brunnenweg (7 m). Footprint = bounding rectangle of the OSM building polygon (way/173046533, the polygon that contains or adjoins the node): 12.4 x 10.7 m, polygon area 131 m2, long axis azimuth 131 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/9512800880",
+    "https://www.chaleo.at/"
+   ]
+  },
+  {
+   "name": "Raetia Alpinlounge",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.0126789,
+   "lon": 10.292556,
+   "footprint_m": [
+    32.3,
+    18.9
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Brunnenweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM node/1838725308, address Brunnenweg 5; nearest named street in the dump: Brunnenweg (13 m). Footprint = bounding rectangle of the OSM building polygon (way/173046468, the polygon that contains or adjoins the node): 32.3 x 18.9 m, polygon area 535 m2, long axis azimuth 44 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/1838725308",
+    "https://www.raetia-ischgl.at/"
+   ]
+  },
+  {
+   "name": "Hotel Antony",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0160934,
+   "lon": 10.2925587,
+   "footprint_m": [
+    44.7,
+    26.9
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Johannesweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM node/12468849992, no address tag; nearest named street in the dump: Johannesweg (15 m). Footprint = bounding rectangle of the OSM building polygon (way/173046481, the polygon that contains or adjoins the node): 44.7 x 26.9 m, polygon area 788 m2, long axis azimuth 75 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/12468849992"
+   ]
+  },
+  {
+   "name": "Ferienwohnung Pfeifer",
+   "ref": null,
+   "kind": "chalet",
+   "lat": 47.0131859,
+   "lon": 10.2926996,
+   "footprint_m": [
+    20.9,
+    14.6
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Bichlweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM node/13446573501, address Bichlweg 5; nearest named street in the dump: Bichlweg (12 m). Footprint = bounding rectangle of the OSM building polygon (way/173046568, the polygon that contains or adjoins the node): 20.9 x 14.6 m, polygon area 298 m2, long axis azimuth 89 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/13446573501",
+    "http://pfeifer-ischgl.at"
+   ]
+  },
+  {
+   "name": "Apart Viva Ischgl",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.0158629,
+   "lon": 10.2927528,
+   "footprint_m": [
+    20.4,
+    11.7
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Johannesweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM way/655353042, address Johannesweg 4; nearest named street in the dump: Johannesweg (10 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 20.4 x 11.7 m, polygon area 211 m2, long axis azimuth 103 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/655353042",
+    "https://www.apartviva.at/"
+   ]
+  },
+  {
+   "name": "HOTEL GARNI FIMBA",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.011761,
+   "lon": 10.29293,
+   "footprint_m": [
+    22.3,
+    21.2
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Dorftunnel.",
+   "details": "fimba.at shows interiors only; it announces a new breakfast room and an in-house underground garage for winter 2026/27. Look not found: no usable exterior photo was reached for this house. OSM node/11664626663, address Eggerweg 15; nearest named street in the dump: Dorftunnel (12 m). Footprint = bounding rectangle of the OSM building polygon (way/85346061, the polygon that contains or adjoins the node): 22.3 x 21.2 m, polygon area 454 m2, long axis azimuth 143 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/11664626663",
+    "https://fimba.at/"
+   ]
+  },
+  {
+   "name": "Sonnberg",
+   "ref": null,
+   "kind": "guest_house",
+   "lat": 47.0126053,
+   "lon": 10.2929469,
+   "footprint_m": [
+    20.9,
+    13.1
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Brunnenweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM way/173046642, address Brunnenweg 10; nearest named street in the dump: Brunnenweg (15 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 20.9 x 13.1 m, polygon area 248 m2, long axis azimuth 34 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/173046642"
+   ]
+  },
+  {
+   "name": "Pezinerblick",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.0128444,
+   "lon": 10.2929772,
+   "footprint_m": [
+    13.1,
+    11.0
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Brunnenweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM way/173046615, address Brunnenweg 12; nearest named street in the dump: Brunnenweg (12 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 13.1 x 11.0 m, polygon area 141 m2, long axis azimuth 39 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/173046615"
+   ]
+  },
+  {
+   "name": "Apart Chamins",
+   "ref": null,
+   "kind": "chalet",
+   "lat": 47.0130375,
+   "lon": 10.2930195,
+   "footprint_m": [
+    16.7,
+    14.7
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Bichlweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM node/1105445466, no address tag; nearest named street in the dump: Bichlweg (9 m). Footprint = bounding rectangle of the OSM building polygon (way/173046643, the polygon that contains or adjoins the node): 16.7 x 14.7 m, polygon area 240 m2, long axis azimuth 88 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/1105445466",
+    "http://www.apart-chamins.ischgl.at/"
+   ]
+  },
+  {
+   "name": "Patteriol",
+   "ref": null,
+   "kind": "guest_house",
+   "lat": 47.0111468,
+   "lon": 10.2932031,
+   "footprint_m": [
+    17.1,
+    16.2
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Zollhof.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM way/85346106, address Kalvarienweg 1; nearest named street in the dump: Zollhof (42 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 17.1 x 16.2 m, polygon area 276 m2, long axis azimuth 135 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/85346106"
+   ]
+  },
+  {
+   "name": "Wallis",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.0104186,
+   "lon": 10.2932836,
+   "footprint_m": [
+    17.5,
+    10.9
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Stöcklwaldweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM way/246635047, address Kalvarienweg 7; nearest named street in the dump: Stöcklwaldweg (62 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 17.5 x 10.9 m, polygon area 181 m2, long axis azimuth 51 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/246635047"
+   ]
+  },
+  {
+   "name": "Appartement Wallis",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.0104559,
+   "lon": 10.2933341,
+   "footprint_m": [
+    17.5,
+    10.9
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Stöcklwaldweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM node/11268507184, address Kalvarienweg 7; nearest named street in the dump: Stöcklwaldweg (64 m). Footprint = bounding rectangle of the OSM building polygon (way/246635047, the polygon that contains or adjoins the node): 17.5 x 10.9 m, polygon area 181 m2, long axis azimuth 51 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/11268507184",
+    "https://wallis-ischgl.at/"
+   ]
+  },
+  {
+   "name": "Hotel Garni Austria",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0132574,
+   "lon": 10.2933867,
+   "footprint_m": [
+    14.0,
+    10.2
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Bichlweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM node/1105445493, no address tag; nearest named street in the dump: Bichlweg (10 m). Footprint = bounding rectangle of the OSM building polygon (way/173046595, the polygon that contains or adjoins the node): 14.0 x 10.2 m, polygon area 138 m2, long axis azimuth 111 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/1105445493",
+    "http://www.austria.ischgl.com/"
+   ]
+  },
+  {
+   "name": "Zita",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.010642,
+   "lon": 10.2934397,
+   "footprint_m": [
+    16.2,
+    14.1
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Stöcklwaldweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM way/246634738, address Kalvarienweg 5; nearest named street in the dump: Stöcklwaldweg (68 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 16.2 x 14.1 m, polygon area 203 m2, long axis azimuth 63 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/246634738"
+   ]
+  },
+  {
+   "name": "Aurikel Corso",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.0127745,
+   "lon": 10.2934921,
+   "footprint_m": [
+    30.0,
+    14.2
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Fimbabahnweg.",
+   "details": "Fimbabahnweg 6, between Fliana and Elizabeth; in the Fliana drone photo a white rendered multi-storey house stands on this spot, details not readable. Look not found: no usable exterior photo was reached for this house. OSM way/173046652, address Fimbabahnweg 6; nearest named street in the dump: Fimbabahnweg (16 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 30.0 x 14.2 m, polygon area 391 m2, long axis azimuth 20 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/173046652"
+   ]
+  },
+  {
+   "name": "Chalet Madlein",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.014977,
+   "lon": 10.2935638,
+   "footprint_m": [
+    16.1,
+    14.4
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Mühlweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM node/12630832825, address Mühlweg 3; nearest named street in the dump: Mühlweg (14 m). Footprint = bounding rectangle of the OSM building polygon (way/173046703, the polygon that contains or adjoins the node): 16.1 x 14.4 m, polygon area 191 m2, long axis azimuth 98 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/12630832825"
+   ]
+  },
+  {
+   "name": "Hotel Garni Tyola",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0150035,
+   "lon": 10.2938314,
+   "footprint_m": [
+    31.9,
+    26.3
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Mühlweg.",
+   "details": "tyola.com shows no facade photo. Look not found: no usable exterior photo was reached for this house. OSM node/12578345558, no address tag; nearest named street in the dump: Mühlweg (21 m). Footprint = bounding rectangle of the OSM building polygon (way/173046480, the polygon that contains or adjoins the node): 31.9 x 26.3 m, polygon area 571 m2, long axis azimuth 10 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/12578345558"
+   ]
+  },
+  {
+   "name": "Fatlar",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0157947,
+   "lon": 10.2938454,
+   "footprint_m": [
+    15.9,
+    15.3
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: St. Antoniusweg.",
+   "details": "fatlar.at shows interiors only. Look not found: no usable exterior photo was reached for this house. OSM node/9367414915, address Sankt Antoniusweg 4; nearest named street in the dump: St. Antoniusweg (11 m). Footprint = bounding rectangle of the OSM building polygon (way/173046577, the polygon that contains or adjoins the node): 15.9 x 15.3 m, polygon area 242 m2, long axis azimuth 43 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/9367414915",
+    "https://www.fatlar.at/"
+   ]
+  },
+  {
+   "name": "Golfais",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0134389,
+   "lon": 10.294041,
+   "footprint_m": [
+    26.3,
+    18.6
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Prennerpassage.",
+   "details": "Hotel Garni Golfais, Dorfstrasse 33, between Elizabeth and Monte Bianco: the site golfais-ischgl.at shows interiors only. Look not found: no usable exterior photo was reached for this house. OSM way/173046649, address Dorfstraße 33; nearest named street in the dump: Prennerpassage (19 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 26.3 x 18.6 m, polygon area 440 m2, long axis azimuth 57 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/173046649"
+   ]
+  },
+  {
+   "name": "Lux Appartements",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.0168313,
+   "lon": 10.2941022,
+   "footprint_m": [
+    21.1,
+    15.4
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: St. Antoniusweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM way/655353034, address St. Antoniusweg 3; nearest named street in the dump: St. Antoniusweg (20 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 21.1 x 15.4 m, polygon area 323 m2, long axis azimuth 121 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/655353034"
+   ]
+  },
+  {
+   "name": "Hotel Garni Bernina",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0160182,
+   "lon": 10.2942185,
+   "footprint_m": [
+    22.5,
+    17.4
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: St. Antoniusweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM way/173046674, address St. Antoniusweg 6; nearest named street in the dump: St. Antoniusweg (23 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 22.5 x 17.4 m, polygon area 336 m2, long axis azimuth 43 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/173046674",
+    "https://bernina.ws/"
+   ]
+  },
+  {
+   "name": "Mountain living",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.0166489,
+   "lon": 10.2948599,
+   "footprint_m": [
+    39.3,
+    16.3
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Bintaweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM node/1838725199, address Bintaweg 4; nearest named street in the dump: Bintaweg (12 m). Footprint = bounding rectangle of the OSM building polygon (way/173046482, the polygon that contains or adjoins the node): 39.3 x 16.3 m, polygon area 561 m2, long axis azimuth 52 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/1838725199",
+    "https://www.mountain-ischgl.at/"
+   ]
+  },
+  {
+   "name": "Hotel Garni Litzner",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0164308,
+   "lon": 10.2957037,
+   "footprint_m": [
+    20.8,
+    18.9
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Unterer Nederweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM way/173046539, address Unterer Nederweg 18; nearest named street in the dump: Unterer Nederweg (19 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 20.8 x 18.9 m, polygon area 375 m2, long axis azimuth 85 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/173046539"
+   ]
+  },
+  {
+   "name": "Hotel Garni Kardona",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0180369,
+   "lon": 10.2957673,
+   "footprint_m": [
+    28.6,
+    20.9
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: St. Antoniusweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM way/173046677, address St. Antoniusweg 15; nearest named street in the dump: St. Antoniusweg (14 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 28.6 x 20.9 m, polygon area 530 m2, long axis azimuth 64 deg. Stars (OSM): 3.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/173046677",
+    "https://www.kardona.at/"
+   ]
+  },
+  {
+   "name": "Apart Garni Alba",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.0161714,
+   "lon": 10.2957807,
+   "footprint_m": [
+    18.8,
+    11.6
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Unterer Nederweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM way/173046669, address Unterer Nederweg 20; nearest named street in the dump: Unterer Nederweg (17 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 18.8 x 11.6 m, polygon area 219 m2, long axis azimuth 80 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/173046669",
+    "https://alba-ischgl.at/"
+   ]
+  },
+  {
+   "name": "Hotel Sylvia",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0148014,
+   "lon": 10.2958363,
+   "footprint_m": [
+    19.3,
+    18.1
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": {
+    "desc": "dark-brown timber cladding (edge of one photo)",
+    "hex": "#4a3426"
+   },
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Bödalaweg.",
+   "details": "Seen only at the edge of the Olympia drone photo: a dark-brown timber chalet-style house with white lettering \"Sylvia Garni-Apartments\", snow-covered gable roof. Look not found: no usable exterior photo was reached for this house. OSM node/13684114980, no address tag; nearest named street in the dump: Bödalaweg (18 m). Footprint = bounding rectangle of the OSM building polygon (way/173046523, the polygon that contains or adjoins the node): 19.3 x 18.1 m, polygon area 349 m2, long axis azimuth 12 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/13684114980",
+    "https://olympia-ischgl.at/wp-content/uploads/2024/01/Hotel-Olympia-Ansicht-Winter-Ischgl-Schnee-Tirol-Herobild-3.jpg"
+   ]
+  },
+  {
+   "name": "Alaska Appartements",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.0138312,
+   "lon": 10.2964118,
+   "footprint_m": [
+    14.9,
+    10.5
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Dorfstraße.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM node/6866206585, address Dorfstraße 25; nearest named street in the dump: Dorfstraße (14 m). Footprint = bounding rectangle of the OSM building polygon (way/173046474, the polygon that contains or adjoins the node): 14.9 x 10.5 m, polygon area 123 m2, long axis azimuth 54 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/6866206585",
+    "https://ischglalaska.com/"
+   ]
+  },
+  {
+   "name": "The Hotel",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0164266,
+   "lon": 10.2971553,
+   "footprint_m": [
+    20.0,
+    19.0
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Unterer Nederweg.",
+   "details": "thehotel.at shows interiors only. Look not found: no usable exterior photo was reached for this house. OSM way/173046551, address Silvrettastraße 16; nearest named street in the dump: Unterer Nederweg (16 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 20.0 x 19.0 m, polygon area 367 m2, long axis azimuth 131 deg. Stars (OSM): 4.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/173046551",
+    "https://www.thehotel.at/"
+   ]
+  },
+  {
+   "name": "Wolf's aparts + more",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.0157825,
+   "lon": 10.2974832,
+   "footprint_m": [
+    28.5,
+    28.2
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Dorfstraße.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM node/12005621300, no address tag; nearest named street in the dump: Dorfstraße (15 m). Footprint = bounding rectangle of the OSM building polygon (way/173046661, the polygon that contains or adjoins the node): 28.5 x 28.2 m, polygon area 641 m2, long axis azimuth 23 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/12005621300"
+   ]
+  },
+  {
+   "name": "Bauril Toni",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.0167943,
+   "lon": 10.2975798,
+   "footprint_m": [
+    25.1,
+    16.5
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Paznauntalstraße.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM way/173046693, address Silvrettastraße 12; nearest named street in the dump: Paznauntalstraße (34 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 25.1 x 16.5 m, polygon area 366 m2, long axis azimuth 127 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/173046693"
+   ]
+  },
+  {
+   "name": "Haus Wintertraum",
+   "ref": null,
+   "kind": "guest_house",
+   "lat": 47.0160733,
+   "lon": 10.2977528,
+   "footprint_m": [
+    27.9,
+    22.5
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Dorfstraße.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM node/12005621299, no address tag; nearest named street in the dump: Dorfstraße (24 m). Footprint = bounding rectangle of the OSM building polygon (way/655353035, the polygon that contains or adjoins the node): 27.9 x 22.5 m, polygon area 551 m2, long axis azimuth 41 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/12005621299"
+   ]
+  },
+  {
+   "name": "Chalet Bödala",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.0161681,
+   "lon": 10.3003089,
+   "footprint_m": [
+    25.3,
+    23.5
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Bödalaweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM node/10731340474, no address tag; nearest named street in the dump: Bödalaweg (12 m). Footprint = bounding rectangle of the OSM building polygon (way/173046585, the polygon that contains or adjoins the node): 25.3 x 23.5 m, polygon area 580 m2, long axis azimuth 35 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/10731340474"
+   ]
+  },
+  {
+   "name": "Acla",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.0164725,
+   "lon": 10.3003713,
+   "footprint_m": [
+    14.2,
+    8.4
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Bödalaweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM node/10731354567, no address tag; nearest named street in the dump: Bödalaweg (4 m). Footprint = bounding rectangle of the OSM building polygon (way/212771950, the polygon that contains or adjoins the node): 14.2 x 8.4 m, polygon area 107 m2, long axis azimuth 108 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/10731354567",
+    "http://acla.at/"
+   ]
+  },
+  {
+   "name": "Apart Albarella",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.0219715,
+   "lon": 10.3026051,
+   "footprint_m": [
+    17.2,
+    16.0
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Pfannweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM way/209630152, address Pfannweg 8; nearest named street in the dump: Pfannweg (11 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 17.2 x 16.0 m, polygon area 242 m2, long axis azimuth 155 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/209630152",
+    "https://albarella-ischgl.at/"
+   ]
+  },
+  {
+   "name": "Hotel Gipfelherz",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0222642,
+   "lon": 10.3026453,
+   "footprint_m": [
+    30.0,
+    18.2
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Pfannweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM way/209630144, address Versahlweg 52; nearest named street in the dump: Pfannweg (39 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 30.0 x 18.2 m, polygon area 397 m2, long axis azimuth 50 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/209630144"
+   ]
+  },
+  {
+   "name": "Das Birkheim",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.027796,
+   "lon": 10.315023,
+   "footprint_m": [
+    17.9,
+    15.2
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Waldhofweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM node/11906406066, address Waldhofweg 3; nearest named street in the dump: Waldhofweg (15 m). Footprint = bounding rectangle of the OSM building polygon (way/209630125, the polygon that contains or adjoins the node): 17.9 x 15.2 m, polygon area 261 m2, long axis azimuth 38 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/11906406066",
+    "https://birkheim-ischgl.at"
+   ]
+  },
+  {
+   "name": "Haus Waldhof",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.0275489,
+   "lon": 10.315267,
+   "footprint_m": [
+    20.6,
+    11.9
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Waldhofweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM way/209630100, address Waldhofweg 12; nearest named street in the dump: Waldhofweg (18 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 20.6 x 11.9 m, polygon area 236 m2, long axis azimuth 120 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/209630100",
+    "http://www.haus-waldhof.at/"
+   ]
+  },
+  {
+   "name": "Apart Ländle",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.0283472,
+   "lon": 10.3157725,
+   "footprint_m": [
+    14.5,
+    12.3
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Waldhofweg.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM way/209630103, address Waldhofweg 15; nearest named street in the dump: Waldhofweg (16 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 14.5 x 12.3 m, polygon area 178 m2, long axis azimuth 128 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/209630103",
+    "https://laendle-ischgl.at/"
+   ]
+  },
+  {
+   "name": "Residenza Solaris",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.034148,
+   "lon": 10.3222279,
+   "footprint_m": [
+    28.0,
+    19.7
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Ebene.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM node/10258952389, no address tag; nearest named street in the dump: Ebene (101 m). Footprint = bounding rectangle of the OSM building polygon (way/209630120, the polygon that contains or adjoins the node): 28.0 x 19.7 m, polygon area 472 m2, long axis azimuth 138 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/10258952389"
+   ]
+  },
+  {
+   "name": "Apart Tirolerland",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.0345876,
+   "lon": 10.3222708,
+   "footprint_m": [
+    18.4,
+    11.8
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Ebene.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM node/10258952390, no address tag; nearest named street in the dump: Ebene (142 m). Footprint = bounding rectangle of the OSM building polygon (way/209630154, the polygon that contains or adjoins the node): 18.4 x 11.8 m, polygon area 217 m2, long axis azimuth 51 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/10258952390"
+   ]
+  },
+  {
+   "name": "Augl's Hof",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.0342956,
+   "lon": 10.3227315,
+   "footprint_m": [
+    16.9,
+    12.2
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Ebene.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM way/209630151, address Ebeneweg 8; nearest named street in the dump: Ebene (100 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 16.9 x 12.2 m, polygon area 205 m2, long axis azimuth 47 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/209630151"
+   ]
+  },
+  {
+   "name": "Stadl Chalet",
+   "ref": null,
+   "kind": "chalet",
+   "lat": 47.034221,
+   "lon": 10.3230662,
+   "footprint_m": [
+    22.6,
+    14.6
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Nearest street: Paznauntalstraße.",
+   "details": "Look not found: no usable exterior photo was reached for this house. OSM way/1008030864, address Ebeneweg 12; nearest named street in the dump: Paznauntalstraße (87 m). Footprint = bounding rectangle of the OSM building polygon (own polygon): 22.6 x 14.6 m, polygon area 329 m2, long axis azimuth 140 deg.",
+   "model_hint": "Until a photo is checked: footprint box with the village default (4 floors, white render, brown balconies, gable roof).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/1008030864"
+   ]
+  },
+  {
+   "name": "Hotel Garni Val-Sinestra",
+   "ref": null,
+   "kind": "guest_house",
+   "lat": 47.0095431,
+   "lon": 10.2911754,
+   "footprint_m": [
+    20.8,
+    17.1
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "On the slope south of Hotel Post (Stoeckwaldweg).",
+   "details": "Not tagged as lodging in the OSM dump; position = building way/155811385, which carries addr Stoeckwaldweg 8, the address given by booking listings. No facade photo reached.",
+   "model_hint": null,
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/155811385",
+    "https://destinia.com/en/hotels/europe/austria/tirol/ischgl/garni-val-sinestra/ho-4657635"
+   ]
+  },
+  {
+   "name": "Hotel Garni Angela",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0063643,
+   "lon": 10.2835601,
+   "footprint_m": [
+    49.5,
+    22.1
+   ],
+   "floors": 4,
+   "shape": "Long 4-floor chalet-hotel in two stepped wings.",
+   "walls": {
+    "desc": "Timber-dominated front: continuous light-wood balconies with slatted rails on every floor (outlined with LED strips at night), dark base storey. Night photo only, colours uncertain.",
+    "hex": "#b58a57"
+   },
+   "roof": {
+    "desc": "Low gables outlined with light strips",
+    "shape": "gable",
+    "hex": "#4a4038"
+   },
+   "materials": "timber, render",
+   "signs": null,
+   "surroundings": "[WEST half] Pasnatschweg 21, at the up-valley end.",
+   "details": "Not tagged as lodging in the dump; position = building way/209224187 with addr Pasnatschweg 21 (address from the trip.com listing).",
+   "model_hint": "Box 50 x 22 m, 4 floors, wood-coloured balcony stripes, low gable.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/209224187",
+    "https://uk.trip.com/hotels/ischgl-hotel-detail-9858700/hotel-garni-angela/"
+   ]
+  },
+  {
+   "name": "Hotel Zhero (Ischgl/Kappl)",
+   "ref": null,
+   "kind": "hotel",
+   "lat": null,
+   "lon": null,
+   "footprint_m": null,
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "NOT in Ischgl village: address Wiese 687, Kappl, about 7 minutes down-valley, outside the area of the OSM dump.",
+   "details": "5-star design hotel by Jaeger Architektur, completed 2012 (text). Facade not researched because it lies outside the modelled village; coordinates left null on purpose.",
+   "model_hint": null,
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.archilovers.com/projects/90542/hotel-zhero-ischgl-kappl.html"
+   ]
+  },
+  {
+   "name": "Hotel Lamtana",
+   "ref": null,
+   "kind": "hotel",
+   "lat": null,
+   "lon": null,
+   "footprint_m": null,
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": null,
+   "details": "Not in the OSM dump under this name, and lamtana.at shows no exterior photo (rooms/breakfast only, 2024). Position and look: not found.",
+   "model_hint": null,
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://lamtana.at/"
+   ]
+  },
+  {
+   "name": "Hotel Erna",
+   "ref": null,
+   "kind": "hotel",
+   "lat": null,
+   "lon": null,
+   "footprint_m": null,
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": null,
+   "details": "Not found: no object of this name in the OSM dump, and no website or address turned up in the searches made.",
+   "model_hint": null,
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": []
+  },
+  {
+   "name": "Grillalm (restaurant of Hotel Gramaser)",
+   "ref": null,
+   "kind": "restaurant",
+   "lat": 47.0082645,
+   "lon": 10.2854761,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Not a separate hotel: OSM maps Grillalm as a restaurant node beside the Gramaser hotel node; see the Gramaser item for the building.",
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "[WEST half] At Hotel Gramaser, beside the Maria Schnee chapel.",
+   "details": "grillalm.at and gramaser.at both redirect to ischgl.cc (Hotel & Residenz Gramaser).",
+   "model_hint": null,
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.openstreetmap.org/node/2968327531",
+    "https://ischgl.cc/"
+   ]
+  }
+ ],
+ "general": [
+  {
+   "fact": "The OSM dump holds 174 lodging objects (tourism=hotel/guest_house/apartment/chalet) between the hamlet Paznaun and Ebene. Every one in the east half (church -> Pardatschgratbahn/Fimbabahn, Florianplatz, Prenner, the north-bank quarters Kichali/Neder, and the hamlets Brand, Versahl, Waldhof, Ebene) is an item here, with the footprint of its own polygon or of the building polygon that contains the node.",
+   "sources": [
+    "data-sources/osm/ischgl.json"
+   ]
+  },
+  {
+   "fact": "building:levels is tagged on only 15 of 2113 buildings in the dump, and on none of these hotels except The Ischgl Lodge (3). All other floor counts were counted from photos (ground floor included, attic excluded) and can be off by one.",
+   "sources": [
+    "data-sources/osm/ischgl.json"
+   ]
+  },
+  {
+   "fact": "Two style families in the east half. Traditional (majority): 4-5 floors, white/cream/pale-yellow render, brown timber balconies in continuous rows, wide low gable with deep timber eaves, often painted window surrounds or a round corner bay/turret - Nevada, Alpina, Alpenhof, Jaegerhof, Monte Bianco, Tina, Belvedere, Olympia, Andreas (yellow with terracotta hip roof). Modern rebuilds: flat or thin projecting roofs, anthracite + glass + grey/brown timber - Elizabeth (near-black), Madlein (grey timber), Fliana (terraces + rooftop pool), Eldorado (curved roof), Panorama (larch), Vista Allegra, Piz Buin, Arnika new wing, Caroline, Cresta, Sonne (timber fins).",
+   "sources": [
+    "https://vista-allegra.at/wp-content/uploads/2025/12/20251128_Aussenaufnahmen_Nacht_HWM_003-1.webp",
+    "https://www.fliana.com/redakteure/user_upload/website/01_fliana_feel_good/03_bilder_videos/Sommer-Winter/fliana-feel-good-bildergalerie-sommer-winter-21.jpg",
+    "https://www.nevada.at/fileadmin/_processed_/5/2/csm_Bild_04_be_1c3419d1e3.jpg"
+   ]
+  },
+  {
+   "fact": "Cluster at the 3-S Pardatschgratbahn seen from the piste (drone photo 2025): the white curved station roof in the middle; immediately left of it the black 7-floor Elizabeth slab; further left Fliana with its turquoise rooftop pool; right of the station a low flat-roofed glass shop pavilion and traditional gabled hotels around the Dorfstrasse bend; a lattice lift tower on the slope at the right.",
+   "sources": [
+    "https://www.elizabeth.at/uploads/tx_bh/1867/elizabetharthotel_hotel_aussen_daemmerung_drohne_drone_2025_sbouzoukas_0031.jpg"
+   ]
+  },
+  {
+   "fact": "Night view over the east end (Vista Allegra photo, Nov 2025): Solaria's dark timber front with giant lit snowflake ornaments in the foreground, Vista Allegra behind it, the glowing glass 3-S station at the piste foot on the left, a dark conical turret roof in front, and the lit piste with snow-gun plumes.",
+   "sources": [
+    "https://vista-allegra.at/wp-content/uploads/2025/12/20251128_Aussenaufnahmen_Nacht_HWM_003-1.webp"
+   ]
+  },
+  {
+   "fact": "In winter all roofs are white, so what distinguishes buildings from above is plan shape and facade colour. Dark-facade exceptions in the white/cream village: Elizabeth (black), Solaria (dark brown with white stripes), Eldorado (anthracite), Caroline (grey-brown timber), Sylvia (dark timber).",
+   "sources": [
+    "https://olympia-ischgl.at/wp-content/uploads/2024/01/Hotel-Olympia-Ansicht-Winter-Ischgl-Schnee-Tirol-Herobild-3.jpg",
+    "https://www.solaria.at/fileadmin/user_upload/01-Hotel/01-Aussenansicht/neue-Bilder-1-2025/aussenansicht-solaria-ischgl-hotel-4-sterne-1.jpg"
+   ]
+  },
+  {
+   "fact": "Not used because they refused automated access: bergfex.at (403), booking.com (JS challenge), tyrol.com hotel pages (404), and a shared host serving many \"*-ischgl.at\" sites (HTTP 429: Piz Buin own site, Litzner, Kardona, Bernina, Alba, Albarella, Birkheim, Laendle, Brandhof, Wallis, Chaleo, Hubertusheim, St. Nikolaus, Kirchwirt, Apart Viva). Those houses carry OSM position/footprint only.",
+   "sources": []
+  }
+ ]
+}

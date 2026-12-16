@@ -1,0 +1,230 @@
+{
+ "key": "porte_puymorens",
+ "id": "a76c89ed7f70",
+ "title": "Porté-Puymorens",
+ "he": "פורטה-פויימורן",
+ "km": 26.4,
+ "also": [],
+ "villages": [
+  "Porté-Puymorens"
+ ],
+ "web": "https://www.trio-pyrenees.com/porte-puymorens/",
+ "middle": [
+  42.5496,
+  1.79655
+ ],
+ "heights_m": [
+  1618.7,
+  2507.9
+ ],
+ "box": {
+  "south": 42.5394,
+  "north": 42.5599,
+  "west": 1.7684,
+  "east": 1.8247
+ },
+ "lifts": [
+  {
+   "name": "Dôme de la Mine, La Mina",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1987,
+   "from_m": 2087,
+   "to_m": 2474,
+   "a": [
+    42.55142,
+    1.78858
+   ],
+   "b": [
+    42.54122,
+    1.76869
+   ]
+  },
+  {
+   "name": "Font-Frède 1, Fontfreda 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1533,
+   "from_m": 2048,
+   "to_m": 2376,
+   "a": [
+    42.54911,
+    1.80787
+   ],
+   "b": [
+    42.54453,
+    1.79042
+   ]
+  },
+  {
+   "name": "Vignole, La Vinyola",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1410,
+   "from_m": 1870,
+   "to_m": 2109,
+   "a": [
+    42.55598,
+    1.80422
+   ],
+   "b": [
+    42.55018,
+    1.78928
+   ]
+  },
+  {
+   "name": "Vignole, La Vinyola",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 1401,
+   "from_m": 1866,
+   "to_m": 2111,
+   "a": [
+    42.55598,
+    1.80474
+   ],
+   "b": [
+    42.55017,
+    1.78959
+   ]
+  },
+  {
+   "name": "Estagnol, L'Estanyol",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1351,
+   "from_m": 1619,
+   "to_m": 2049,
+   "a": [
+    42.54756,
+    1.82459
+   ],
+   "b": [
+    42.54871,
+    1.80819
+   ]
+  },
+  {
+   "name": "Font-Frède 2, Fontfreda 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1161,
+   "from_m": 2048,
+   "to_m": 2275,
+   "a": [
+    42.54916,
+    1.80785
+   ],
+   "b": [
+    42.54637,
+    1.7942
+   ]
+  },
+  {
+   "name": "Planeil",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 645,
+   "from_m": 1866,
+   "to_m": 2128,
+   "a": [
+    42.55565,
+    1.80482
+   ],
+   "b": [
+    42.55039,
+    1.80154
+   ]
+  },
+  {
+   "name": "Baby Vignole",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 173,
+   "from_m": 1864,
+   "to_m": 1887,
+   "a": [
+    42.55576,
+    1.80538
+   ],
+   "b": [
+    42.55421,
+    1.80533
+   ]
+  },
+  {
+   "name": "Vignole",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 129,
+   "from_m": 1862,
+   "to_m": 1876,
+   "a": [
+    42.55559,
+    1.80599
+   ],
+   "b": [
+    42.55445,
+    1.80631
+   ]
+  }
+ ],
+ "runs": [
+  "Baby Font Frède (novice)",
+  "Baby Vignole (novice)",
+  "Font Frède, Fontfreda (easy)",
+  "La Cheminée, La Canal (advanced)",
+  "La Combe, La Coma (intermediate)",
+  "La Corniche, La Cornisa (intermediate)",
+  "La Coulée, La Dreta (intermediate)",
+  "La Mine, La Mina (easy)",
+  "La Mine, La Mina, Les Baillettes, Les Valletes (easy)",
+  "La Panoramique, La Panoràmica (novice)",
+  "La Solarium, El Solàrium (novice)",
+  "La Traversée (easy)",
+  "La Vignole (novice)",
+  "La Vignole, Les Crêtes, Les Crestes (novice)",
+  "Le CIrque, El Circ (advanced)",
+  "Le Col, El Coll (easy)",
+  "Le Fliper (novice)",
+  "Le Planeil, El Planell (advanced)",
+  "Les Baillettes, Les Valletes (intermediate)",
+  "Les Baillettes, Les Valletes, La Combe, La Coma (intermediate)",
+  "Les Crêtes, Les Crestes (novice)",
+  "Les Sapins, Els Avets (advanced)",
+  "Liaison Col - Vignole (novice)",
+  "Liaison Planeil - Font Frède (novice)",
+  "Martin Bonis (advanced)",
+  "Retour Porté, Retorn Portè (easy)",
+  "Stade Slalom (easy)",
+  "Trou sans fond (advanced)",
+  "Télécorde (novice)"
+ ]
+}

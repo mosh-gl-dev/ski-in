@@ -1,0 +1,158 @@
+{
+ "key": "reallon",
+ "id": "b2625a0e6d8d",
+ "title": "Réallon",
+ "he": "ראלון",
+ "km": 12.4,
+ "also": [],
+ "villages": [
+  "Réallon"
+ ],
+ "web": "https://www.reallon-ski.com/",
+ "middle": [
+  44.58067,
+  6.34997
+ ],
+ "heights_m": [
+  1552.5,
+  2112.4
+ ],
+ "box": {
+  "south": 44.5742,
+  "north": 44.5871,
+  "west": 6.3381,
+  "east": 6.3618
+ },
+ "lifts": [
+  {
+   "name": "Chabrières",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1030,
+   "from_m": 1713,
+   "to_m": 2111,
+   "a": [
+    44.58005,
+    6.35229
+   ],
+   "b": [
+    44.5768,
+    6.34014
+   ]
+  },
+  {
+   "name": "Clos des Aurans",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 798,
+   "from_m": 1555,
+   "to_m": 1716,
+   "a": [
+    44.57657,
+    6.36097
+   ],
+   "b": [
+    44.58082,
+    6.35285
+   ]
+  },
+  {
+   "name": "Courtier",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 706,
+   "from_m": 1558,
+   "to_m": 1645,
+   "a": [
+    44.57737,
+    6.36173
+   ],
+   "b": [
+    44.58205,
+    6.35573
+   ]
+  },
+  {
+   "name": "Font Garnière",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 660,
+   "from_m": 1714,
+   "to_m": 1898,
+   "a": [
+    44.57955,
+    6.35249
+   ],
+   "b": [
+    44.57502,
+    6.34741
+   ]
+  },
+  {
+   "name": "Aigue Noire",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 608,
+   "from_m": 1609,
+   "to_m": 1726,
+   "a": [
+    44.58509,
+    6.3552
+   ],
+   "b": [
+    44.58033,
+    6.35142
+   ]
+  },
+  {
+   "name": "Jas d'Estive",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 69,
+   "from_m": 1553,
+   "to_m": 1558,
+   "a": [
+    44.57653,
+    6.36137
+   ],
+   "b": [
+    44.57715,
+    6.3613
+   ]
+  }
+ ],
+ "runs": [
+  "Aquarius (intermediate)",
+  "Ariès (advanced)",
+  "Ariès Bas (intermediate)",
+  "Auriga (easy)",
+  "Carina (novice)",
+  "Columba (easy)",
+  "La Ripaaa, Cassiopée (novice)",
+  "Le Lac (easy)",
+  "Pictor (novice)",
+  "Pégase (easy)",
+  "Saturne (easy)",
+  "Scorpius (intermediate)",
+  "Sirius (intermediate)",
+  "Virgo (intermediate)"
+ ]
+}

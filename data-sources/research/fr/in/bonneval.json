@@ -1,0 +1,271 @@
+{
+ "key": "bonneval",
+ "id": "f2ff69acfc4b",
+ "title": "Bonneval-sur-Arc",
+ "he": "בונבל סור ארק",
+ "km": 20.5,
+ "also": [
+  "Bonneval",
+  "Haute Maurienne Vanoise"
+ ],
+ "villages": [
+  "Bessans",
+  "Bonneval-sur-Arc"
+ ],
+ "web": "https://www.bonneval-sur-arc.com/",
+ "middle": [
+  45.36254,
+  7.05753
+ ],
+ "heights_m": [
+  1794,
+  2952.4
+ ],
+ "box": {
+  "south": 45.3507,
+  "north": 45.3744,
+  "west": 7.0431,
+  "east": 7.072
+ },
+ "lifts": [
+  {
+   "name": "3000",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1303,
+   "from_m": 2420,
+   "to_m": 2948,
+   "a": [
+    45.35735,
+    7.04342
+   ],
+   "b": [
+    45.35183,
+    7.0581
+   ]
+  },
+  {
+   "name": "Andagne",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1028,
+   "from_m": 2024,
+   "to_m": 2493,
+   "a": [
+    45.37041,
+    7.06267
+   ],
+   "b": [
+    45.36252,
+    7.05586
+   ]
+  },
+  {
+   "name": "Vallonnet",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 882,
+   "from_m": 1814,
+   "to_m": 2057,
+   "a": [
+    45.37439,
+    7.05641
+   ],
+   "b": [
+    45.36929,
+    7.06503
+   ]
+  },
+  {
+   "name": "Mulinet",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 851,
+   "from_m": 2047,
+   "to_m": 2261,
+   "a": [
+    45.36938,
+    7.06675
+   ],
+   "b": [
+    45.36274,
+    7.07196
+   ]
+  },
+  {
+   "name": "Lacs 2",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 740,
+   "from_m": 2461,
+   "to_m": 2638,
+   "a": [
+    45.36355,
+    7.05356
+   ],
+   "b": [
+    45.35743,
+    7.05684
+   ]
+  },
+  {
+   "name": "Lacs 1",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 737,
+   "from_m": 2462,
+   "to_m": 2638,
+   "a": [
+    45.36356,
+    7.05364
+   ],
+   "b": [
+    45.35747,
+    7.05692
+   ]
+  },
+  {
+   "name": "Barme",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 494,
+   "from_m": 2049,
+   "to_m": 2222,
+   "a": [
+    45.36956,
+    7.06571
+   ],
+   "b": [
+    45.36582,
+    7.06231
+   ]
+  },
+  {
+   "name": "Chalençon",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 239,
+   "from_m": 2049,
+   "to_m": 2112,
+   "a": [
+    45.36951,
+    7.06585
+   ],
+   "b": [
+    45.36768,
+    7.06427
+   ]
+  },
+  {
+   "name": "Pierre Fendue",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 175,
+   "from_m": 1819,
+   "to_m": 1862,
+   "a": [
+    45.37347,
+    7.05587
+   ],
+   "b": [
+    45.37246,
+    7.05758
+   ]
+  },
+  {
+   "name": "Pré du Vas",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 138,
+   "from_m": 1796,
+   "to_m": 1814,
+   "a": [
+    45.37297,
+    7.05174
+   ],
+   "b": [
+    45.37421,
+    7.05173
+   ]
+  },
+  {
+   "name": "Piou-piou",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 39,
+   "from_m": 1794,
+   "to_m": 1796,
+   "a": [
+    45.37282,
+    7.05128
+   ],
+   "b": [
+    45.37314,
+    7.05109
+   ]
+  }
+ ],
+ "runs": [
+  "Accenteur (easy)",
+  "Aigle (advanced)",
+  "Aiglon (intermediate)",
+  "Alouette (novice)",
+  "Bartavelle (easy)",
+  "Bergeronnette (easy)",
+  "Boarder cross (None)",
+  "Boarder cross (intermediate)",
+  "Bouvreuil (novice)",
+  "Chardonneret (easy)",
+  "Choucas (intermediate)",
+  "Chouette (easy)",
+  "Circaète (easy)",
+  "Coq (easy)",
+  "Corneille (novice)",
+  "Faucon (intermediate)",
+  "Gypaète (advanced)",
+  "Langopède (intermediate)",
+  "Mésange (novice)",
+  "Niverolle (intermediate)",
+  "Perdrix (novice)",
+  "Polo Boniface (easy)",
+  "Poussin (novice)",
+  "Tichodrome (advanced)",
+  "Troglodyte (easy)",
+  "Troglodyte, Bartavelle (easy)",
+  "Tétras-Lyre (intermediate)",
+  "Épervier (intermediate)"
+ ]
+}

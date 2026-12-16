@@ -1,0 +1,526 @@
+{
+ "key": "bauges",
+ "id": "94566b76f2df",
+ "title": "Bauges (Les Aillons-Margériaz – Savoie Grand Revard)",
+ "he": "בוז' (לז איון-מרז'ריאז – גראן רבאר)",
+ "km": 48.2,
+ "also": [
+  "Aillon-Margériaz",
+  "Col de Plainpalais",
+  "La Féclaz",
+  "Le Revard",
+  "Aillon-le-Jeune",
+  "Les Aillons-Margériaz",
+  "Margériaz 1400",
+  "Aillons 1000",
+  "Bauges"
+ ],
+ "villages": [
+  "Aillon-le-Jeune",
+  "Aillon-le-Vieux",
+  "Le Noyer",
+  "Les Déserts",
+  "Thoiry",
+  "Verel-Pragondran",
+  "Pugny-Chatenod",
+  "Saint-François-de-Sales",
+  "Saint-Offenge-Dessous",
+  "Trévignin"
+ ],
+ "web": "https://www.savoiegrandrevard.com/",
+ "middle": [
+  45.64325,
+  6.04072
+ ],
+ "heights_m": [
+  971.9,
+  1834.7
+ ],
+ "box": {
+  "south": 45.5944,
+  "north": 45.6921,
+  "west": 5.9639,
+  "east": 6.1176
+ },
+ "lifts": [
+  {
+   "name": "Le Roc de Balme",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 2159,
+   "from_m": 1393,
+   "to_m": 1776,
+   "a": [
+    45.64255,
+    6.06061
+   ],
+   "b": [
+    45.63172,
+    6.03761
+   ]
+  },
+  {
+   "name": "Golet",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1751,
+   "from_m": 1461,
+   "to_m": 1830,
+   "a": [
+    45.64195,
+    6.05524
+   ],
+   "b": [
+    45.63562,
+    6.03495
+   ]
+  },
+  {
+   "name": "Agneau",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1609,
+   "from_m": 1461,
+   "to_m": 1827,
+   "a": [
+    45.642,
+    6.0551
+   ],
+   "b": [
+    45.63736,
+    6.03601
+   ]
+  },
+  {
+   "name": "Biolles",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1111,
+   "from_m": 1453,
+   "to_m": 1822,
+   "a": [
+    45.64251,
+    6.05442
+   ],
+   "b": [
+    45.64127,
+    6.04042
+   ]
+  },
+  {
+   "name": "Alpage",
+   "ref": null,
+   "type": "t-bar",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1089,
+   "from_m": 1487,
+   "to_m": 1675,
+   "a": [
+    45.63537,
+    6.05762
+   ],
+   "b": [
+    45.62948,
+    6.04653
+   ]
+  },
+  {
+   "name": "Chamois",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "disused",
+   "m": 1026,
+   "from_m": 1171,
+   "to_m": 1449,
+   "a": [
+    45.64554,
+    6.02073
+   ],
+   "b": [
+    45.63915,
+    6.03025
+   ]
+  },
+  {
+   "name": "Ébats",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1011,
+   "from_m": 1275,
+   "to_m": 1548,
+   "a": [
+    45.69212,
+    5.99923
+   ],
+   "b": [
+    45.68764,
+    5.98793
+   ]
+  },
+  {
+   "name": "Télésiège de l’Orionde",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 889,
+   "from_m": 1324,
+   "to_m": 1529,
+   "a": [
+    45.64553,
+    5.98202
+   ],
+   "b": [
+    45.6466,
+    5.9707
+   ]
+  },
+  {
+   "name": "Ambruniers",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 866,
+   "from_m": 1386,
+   "to_m": 1522,
+   "a": [
+    45.64072,
+    6.06346
+   ],
+   "b": [
+    45.63625,
+    6.05468
+   ]
+  },
+  {
+   "name": "Bergerie",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 812,
+   "from_m": 1569,
+   "to_m": 1734,
+   "a": [
+    45.63424,
+    6.05169
+   ],
+   "b": [
+    45.63048,
+    6.04275
+   ]
+  },
+  {
+   "name": "Téléski du Sire",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 650,
+   "from_m": 1413,
+   "to_m": 1522,
+   "a": [
+    45.63625,
+    5.96456
+   ],
+   "b": [
+    45.63139,
+    5.9692
+   ]
+  },
+  {
+   "name": "Tesson",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 606,
+   "from_m": 1422,
+   "to_m": 1492,
+   "a": [
+    45.68325,
+    5.98805
+   ],
+   "b": [
+    45.68227,
+    5.98038
+   ]
+  },
+  {
+   "name": "Téléski des Gorges",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 562,
+   "from_m": 1366,
+   "to_m": 1457,
+   "a": [
+    45.63871,
+    5.97434
+   ],
+   "b": [
+    45.64353,
+    5.97527
+   ]
+  },
+  {
+   "name": "Pré Boudart",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 332,
+   "from_m": 1394,
+   "to_m": 1467,
+   "a": [
+    45.64382,
+    6.06003
+   ],
+   "b": [
+    45.64219,
+    6.05646
+   ]
+  },
+  {
+   "name": "Col des Ébats",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 324,
+   "from_m": 1422,
+   "to_m": 1464,
+   "a": [
+    45.68333,
+    5.98831
+   ],
+   "b": [
+    45.68571,
+    5.99069
+   ]
+  },
+  {
+   "name": "Téléski du Gust",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 252,
+   "from_m": 1296,
+   "to_m": 1338,
+   "a": [
+    45.6411,
+    5.98299
+   ],
+   "b": [
+    45.64095,
+    5.97976
+   ]
+  },
+  {
+   "name": "Youpi",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 193,
+   "from_m": 1386,
+   "to_m": 1410,
+   "a": [
+    45.64152,
+    6.06284
+   ],
+   "b": [
+    45.64069,
+    6.06067
+   ]
+  },
+  {
+   "name": "Observatoire",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 162,
+   "from_m": 1499,
+   "to_m": 1529,
+   "a": [
+    45.68078,
+    5.97726
+   ],
+   "b": [
+    45.68124,
+    5.97528
+   ]
+  },
+  {
+   "name": "P'tiou",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 114,
+   "from_m": 1394,
+   "to_m": 1402,
+   "a": [
+    45.64327,
+    6.06123
+   ],
+   "b": [
+    45.64428,
+    6.06096
+   ]
+  },
+  {
+   "name": "Crémaillère",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 99,
+   "from_m": 1485,
+   "to_m": 1492,
+   "a": [
+    45.68185,
+    5.97941
+   ],
+   "b": [
+    45.68205,
+    5.98065
+   ]
+  },
+  {
+   "name": "Tapis Les Trives",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 78,
+   "from_m": 1313,
+   "to_m": 1324,
+   "a": [
+    45.64589,
+    5.98529
+   ],
+   "b": [
+    45.64617,
+    5.98437
+   ]
+  },
+  {
+   "name": "Tapis couvert ESF",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 50,
+   "from_m": 1320,
+   "to_m": 1324,
+   "a": [
+    45.64608,
+    5.9835
+   ],
+   "b": [
+    45.64616,
+    5.98413
+   ]
+  }
+ ],
+ "runs": [
+  "Aconit (advanced)",
+  "Ancolie (easy)",
+  "Arnica (intermediate)",
+  "Arnica (liaison) (intermediate)",
+  "Aster (novice)",
+  "Bois de l'Envers (easy)",
+  "Bruyère (novice)",
+  "Campanule (easy)",
+  "Centaurée (intermediate)",
+  "Crémaillère (novice)",
+  "Cyclamen (intermediate)",
+  "Epilobe (easy)",
+  "Gentiane (intermediate)",
+  "Karst (novice)",
+  "L'Aigle (advanced)",
+  "L'Aigle (intermediate)",
+  "L'Ours (intermediate)",
+  "L'Ourson (easy)",
+  "L'Ourson (novice)",
+  "L'Échappade (easy)",
+  "L'Écureuil (easy)",
+  "La Belette (novice)",
+  "La Forêt (None)",
+  "La Forêt (easy)",
+  "La Martre (novice)",
+  "La Musaraigne (easy)",
+  "La Pacot Rassat (advanced)",
+  "La Sciaz (easy)",
+  "La cheminée (freeride)",
+  "Le Blanchot (easy)",
+  "Le Cabri (intermediate)",
+  "Le Chamois (easy)",
+  "Le Chamois (intermediate)",
+  "Le Grand Glacier (easy)",
+  "Le Grand Tétras (intermediate)",
+  "Le Lapiaz (easy)",
+  "Le Lièvre (easy)",
+  "Le Mur des Biolles (advanced)",
+  "Le Mur du Golet (intermediate)",
+  "Le Mur du Goupil (easy)",
+  "Le P'tit Lynx (easy)",
+  "Le Renard (easy)",
+  "Le Tasson (easy)",
+  "Le Tétras (easy)",
+  "Le renardeau (easy)",
+  "Les Choucas (easy)",
+  "Les Coqs (easy)",
+  "Les Crêtes (ski rando), Les Crêtes (raquettes), L'Échappade (easy)",
+  "Les Crêtes (ski rando), Les Crêtes (raquettes), Les Coqs (easy)",
+  "Les Gelinottes (easy)",
+  "Les Gentianes (easy)",
+  "Les Marmottes (novice)",
+  "Martagon (intermediate)",
+  "Muguet (easy)",
+  "Myosotis (novice)",
+  "Narcisse (easy)",
+  "Orchis (advanced)",
+  "Soldanelle (easy)",
+  "Trolle (intermediate)"
+ ]
+}

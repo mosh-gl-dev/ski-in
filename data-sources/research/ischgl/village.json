@@ -1,0 +1,1350 @@
+{
+ "site": "ischgl",
+ "generated": "2026-12-15",
+ "method": "Coordinates and addresses: OpenStreetMap via Overpass API, queried 2026-12-15 (each place cites its OSM object). Visual descriptions: (a) text sources quoted in 'notes', (b) the researcher's own reading of Wikimedia Commons photos - always flagged as 'read from photo', with the photo year where relevant (several are from 2009 and may be outdated). null = not found; nothing was invented.",
+ "places": [
+  {
+   "name": "Silvrettabahn A1 valley station (Talstation)",
+   "kind": "station",
+   "village": "Ischgl",
+   "where": "Silvrettaplatz 2, at the WEST (up-valley) end of the centre, on the south side of the B188 opposite the big Silvretta car parks",
+   "lat": 47.0101374,
+   "lon": 10.288008,
+   "look": "Two joined volumes. Left: a 4-5 storey office/service block - light grey natural-stone cladding on the lower floors, white render above, a tall blue-tinted glass curtain wall, a flat mono-pitch roof with a wide overhang, and a square sign with a blue triangle logo reading 'SILVRETTA SEILBAHN AG'. Right: the actual cable hall - a square pavilion with a low pyramid (hipped) roof with rows of skylights, dark glass walls, the cabins leaving through an open steel gantry on the village side at first-floor height. Cabins seen in the photo are dark grey/black with tinted glass. A paved forecourt (Silvrettaplatz) with turnstiles, blue parasols of the umbrella bars and the Kuhstall directly opposite.",
+   "notes": "Address from the SilvrettaSports depot listing. Colour/shape read by the researcher from the cited Wikimedia Commons photo (not from a text description). Ticket office 'Silvretta Arena' mapped at 47.0097538,10.2881895; Silvretta Sports shop at Silvrettaplatz 2 (47.0099403,10.2882529).",
+   "confidence": "high (position) / medium (look, from one 2023 photo)",
+   "sources": [
+    "https://www.openstreetmap.org/node/247908090",
+    "https://www.tyrol.com/activities/attractions/all-attractions/silvretta-sports-silvrettabahn-talstation-ski-rental-depot-shop-service",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_-_Silvrettabahn,_2023.jpg",
+    "https://www.openstreetmap.org/node/689914190",
+    "https://www.openstreetmap.org/node/8540462037"
+   ]
+  },
+  {
+   "name": "Fimbabahn A3 valley station (Talstation)",
+   "kind": "station",
+   "village": "Ischgl",
+   "where": "East part of the centre at 1,371 m, tucked against the slope behind the hotels of Fimbabahnweg / Eggerweg; it is the east exit of the Dorftunnel. Only ~110 m south-west of the Pardatschgratbahn station",
+   "lat": 47.011564,
+   "lon": 10.2937278,
+   "look": "Station is integrated into a larger building that also contains seasonal staff housing of Silvrettaseilbahn AG (text source). Cabins and hangers are black with the Ischgl logo (text source). Building colours/materials: null - not described in any source found.",
+   "notes": "Three accesses (text source): from the village centre through the tunnel; from the side by a lift and a staircase; from the pistes by a footbridge over the Fimba torrent (a wooden footbridge is mapped at 47.01187,10.29384). An elevator is mapped at 47.01188,10.29345 at the tunnel end. The French report is internally inconsistent about 'west/east of the village'; OSM coordinates show it on the EAST side.",
+   "confidence": "high (position) / medium (description) / colour of building not found",
+   "sources": [
+    "https://www.openstreetmap.org/node/247908235",
+    "https://remontees-mecaniques.net/bdd/reportage-tcd8-fimbabahn-doppelmayr-6997.html",
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/facilities-at-a-glance/fimbabahn",
+    "https://www.openstreetmap.org/node/1503815659",
+    "https://www.openstreetmap.org/way/137094180"
+   ]
+  },
+  {
+   "name": "3-S Pardatschgratbahn A2 valley station (Talstation)",
+   "kind": "station",
+   "village": "Ischgl",
+   "where": "Fimbabahnweg 1, at the EAST (down-valley) end of the village at 1,365 m, at the foot of the Prennerhang slope, beside the Fimbabach stream",
+   "lat": 47.0126825,
+   "lon": 10.2945027,
+   "look": "Very recognisable modern building: a long curved (boat/whale-shaped) glass-and-steel hall on concrete columns. White curved roof band, full-height glazing behind a dark anthracite steel lattice / louvre screen, one tall slim tower-like vertical element in pale concrete with a glass front at the village end. The cable gantry leaves uphill on the right. A bright RED steel bridge with red railings crosses the stream right in front of it, and the snow piste (Prennerhang) runs down to its door. Ground floor signed 'Hotel VIP-Depot'.",
+   "notes": "Colour/shape read by the researcher from the cited Wikimedia Commons photo (not from a text description). Depot address Fimbabahnweg 1 from SilvrettaSports listing. Reached underground from the Parking Lounge / bus terminal through the Prennerpassage (escalators).",
+   "confidence": "high (position) / medium-high (look, two photos 2014-2023)",
+   "sources": [
+    "https://www.openstreetmap.org/node/1560449011",
+    "https://commons.wikimedia.org/wiki/File:Talstation_Pardatschgratbahn_Ischgl.jpg",
+    "https://commons.wikimedia.org/wiki/File:3-S_Pardatschgratbahn_-_Ischgl,_2023.jpg",
+    "https://www.tyrol.com/activities/attractions/all-attractions/silvretta-sports-pardatschgratbahn-talstation-ski-rentaldepotshop-service",
+    "https://www.tyrol.com/infrastructure/pardatschgratbahn-a2"
+   ]
+  },
+  {
+   "name": "Dorftunnel (pedestrian village tunnel with moving walkways)",
+   "kind": "tunnel",
+   "village": "Ischgl",
+   "where": "Runs under the church hill, roughly west-east, from Dorfstrasse (beside sport+mode Zangerl, Dorfstrasse 63 / Seilbahnmuseum) to the Fimbabahn valley station",
+   "lat": 47.0115401,
+   "lon": 10.2920443,
+   "look": "West portal on Dorfstrasse is marked by a curved YELLOW arc-shaped hanging sign with blue letters 'DORFTUNNEL' and a blue circular pictogram (photo 2009). Inside: an airport-style moving walkway (OSM: conveying=both, escalator=yes, surface=metal). Interior colours: null - not found.",
+   "notes": "OSM geometry: west end 47.01135,10.29079 -> bend 47.01134,10.29088 -> mid access 47.01142,10.29202 -> east end 47.01174,10.29329; length about 196 m (computed from OSM geometry). Mid-tunnel elevator 'Dorfmitte' (47.01142,10.29202 / entrance building 'Zugang Dorfmitte' 47.0114228,10.2920024) comes up on top of the Kulturzentrum St. Nikolaus next to the church. Built 1998 by the lift company to relieve the Silvrettabahn (text source). OSM opening hours 07:30-22:00. A separate stepped tunnel (45 steps) is mapped at 47.01214,10.29092 -> 47.01219,10.29151.",
+   "confidence": "high (existence, route) / medium (sign colour from 2009 photo)",
+   "sources": [
+    "https://www.openstreetmap.org/way/137094192",
+    "https://www.openstreetmap.org/node/4692262967",
+    "https://www.openstreetmap.org/way/246634986",
+    "https://remontees-mecaniques.net/bdd/reportage-tcd8-fimbabahn-doppelmayr-6997.html",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2009_town.jpg",
+    "https://www.archdaily.com/596274/kulturzentrum-ischgl-parc-architekten",
+    "https://www.openstreetmap.org/way/553617603"
+   ]
+  },
+  {
+   "name": "Prennerpassage / Tunnel Prenner (pedestrian tunnel with escalators)",
+   "kind": "tunnel",
+   "village": "Ischgl",
+   "where": "From the Parking Lounge garage + ski-bus terminal on the B188 (north edge of the village, by the Gemeindeamt) south-east under the built-up Prenner quarter to the Pardatschgratbahn valley station",
+   "lat": 47.0138161,
+   "lon": 10.2932678,
+   "look": "Underground, not visible from above; only the portals show. Portal look: null - not described.",
+   "notes": "OSM: north end 47.01443,10.29254 (bus stop 'Tunnel Prenner', layer -1) -> 47.01320,10.29400 -> 47.01355,10.29349; mapped length about 230 m in two pieces (OSM carries a 'fixme: location tunnel'). Text sources: 130 m mined section, ~26 m2 cross-section, opened for winter 2015/16; skiresort.com says a 150 m tunnel with escalators up to the cable-car entrance. About 1,000-1,200 people who formerly crossed Dorfstrasse use it (Seilbahn newspaper as quoted in search result). Elevator mapped at 47.01427,10.29210.",
+   "confidence": "high (existence) / medium (exact line)",
+   "sources": [
+    "https://www.openstreetmap.org/way/392973771",
+    "https://www.openstreetmap.org/way/48086700",
+    "https://www.openstreetmap.org/node/4352513996",
+    "https://structurae.net/products-services/construction-of-prenner-pedestrian-tunnel-in-ischgl-austria",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/test-result/arrival-parking/",
+    "https://structurae.net/structures/ischgl-pedestrian-tunnel"
+   ]
+  },
+  {
+   "name": "Pedestrian underpass Silvrettaparkplatz - Silvrettabahn",
+   "kind": "tunnel",
+   "village": "Ischgl",
+   "where": "Under the B188 Paznauntalstrasse between the Silvretta car parks / garage and the Silvrettabahn forecourt",
+   "lat": 47.01058,
+   "lon": 10.2879,
+   "look": null,
+   "notes": "OSM footway tunnel 47.01074,10.28777 -> 47.01042,10.28798 (about 44 m, lit, asphalt) plus a 20-step stair and short side passages (47.01036,10.28735 -> 47.01030,10.28787). Look not found.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.openstreetmap.org/way/104982395",
+    "https://www.openstreetmap.org/way/468428343",
+    "https://www.openstreetmap.org/way/1122411046"
+   ]
+  },
+  {
+   "name": "Galfeisweg road tunnel",
+   "kind": "tunnel",
+   "village": "Ischgl",
+   "where": "Short road tunnel under the piste/forecourt right beside the Pardatschgratbahn station",
+   "lat": 47.0127234,
+   "lon": 10.2943788,
+   "look": null,
+   "notes": "OSM: 47.01256,10.29418 -> 47.01288,10.29457, about 46 m.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.openstreetmap.org/way/578843423"
+   ]
+  },
+  {
+   "name": "Pfarrkirche St. Nikolaus (parish church)",
+   "kind": "church",
+   "village": "Ischgl",
+   "where": "Kirchenweg, on a terrace above Dorfstrasse in the geometric centre of the village; surrounded by the cemetery; the Kulturzentrum and Dorftunnel lift are immediately east of it",
+   "lat": 47.0115927,
+   "lon": 10.29133,
+   "look": "THE landmark from above. Pale YELLOW rendered walls with WHITE corner pilasters and window surrounds. Tall, slender square late-Gothic tower (yellow with white edges) with a round clock face, pointed Gothic tracery sound-windows, four small gables and a very tall, needle-thin octagonal spire ('Giebelspitzhelm') covered in GREEN shingles, topped by a gilded ball and weathercock. NOT an onion dome. Nave roof: dark grey-green standing-seam metal, steep; polygonal (3/8) choir with its own pointed roof. Baroque west facade with three window axes and a curved gable with a niche figure of St Nicholas. A modern low white flat-roofed annex sits below the choir on the meadow side.",
+   "notes": "Text (Wikipedia): baroque hall church with Gothic tower, surrounded by a cemetery; tower and sacristy stand at the west side of the choir; tower carries a 'Giebelspitzhelm'; nave 4 bays, choir 2 bays with 3/8 end; rebuilt 1755/57, consecrated 1758; first mention 1443; tower per chronicler 1459. Colours (yellow walls, green spire, grey-green roof) are Colour/shape read by the researcher from the cited Wikimedia Commons photo (not from a text description). The same yellow body + green spire is visible in the 2020 aerial and 2018 summer panoramas.",
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/way/209398939",
+    "https://de.wikipedia.org/wiki/Pfarrkirche_Ischgl",
+    "https://commons.wikimedia.org/wiki/File:Kircheischgl1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2020_(7).jpg",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_01.jpg",
+    "https://www.tyrol.com/activities/attractions/all-attractions/parish-church-ischgl"
+   ]
+  },
+  {
+   "name": "Kulturzentrum St. Nikolaus + Dorfplatz + 'Zugang Dorfmitte'",
+   "kind": "landmark",
+   "village": "Ischgl",
+   "where": "Directly east of the parish church, Kirchenweg / Eggerweg, set into the slope",
+   "lat": 47.0114679,
+   "lon": 10.2919752,
+   "look": "A building buried in the hillside: the meadow continues over it as a planted GREEN ROOF with a footpath across it; a few elements break through the grass for daylight. It encloses a small new village square with a music pavilion. On top sits the entrance pavilion for the elevators of the Dorftunnel.",
+   "notes": "Parc Architekten, 2013, ~1,200 m2; Oesterreichischer Bauherrenpreis 2014. Main user is the village band (Musikkapelle); the old parsonage holds club rooms. Stone memorial to dead mountain guides at 47.01182,10.29188; Pfarramt at Kirchenweg 7 (47.011732,10.2919222).",
+   "confidence": "medium-high",
+   "sources": [
+    "https://www.openstreetmap.org/way/724799883",
+    "https://www.archdaily.com/596274/kulturzentrum-ischgl-parc-architekten",
+    "https://de.wikipedia.org/wiki/Ischgl",
+    "https://www.openstreetmap.org/node/11446513112",
+    "https://www.openstreetmap.org/way/246635003"
+   ]
+  },
+  {
+   "name": "Kapelle Maria Schnee (Pasnatsch)",
+   "kind": "church",
+   "village": "Ischgl",
+   "where": "West part of Dorfstrasse / Maria Schnee Weg, between Hotel Victoria and the Trofana Royal; a ski-bus stop is named after it",
+   "lat": 47.0081404,
+   "lon": 10.2851603,
+   "look": "Tiny chapel: bright WHITE roughcast walls with painted grey corner quoins, steep roof of weathered grey-brown WOODEN SHINGLES with reddish-brown barge boards, a small wooden ridge turret with green louvres capped by a little copper-green onion + needle and cross. Round-arched dark wooden door, two small arched windows, a wooden crucifix under a little shingle canopy on the gable.",
+   "notes": "Colour/shape read by the researcher from the cited Wikimedia Commons photo (not from a text description).",
+   "confidence": "high (position) / medium-high (look)",
+   "sources": [
+    "https://www.openstreetmap.org/way/209395138",
+    "https://commons.wikimedia.org/wiki/File:Kapellemariaschnee1.jpg"
+   ]
+  },
+  {
+   "name": "Kalvarienberg (calvary group)",
+   "kind": "landmark",
+   "village": "Ischgl",
+   "where": "On the wooded slope just south-east above the church / Kalvarienweg",
+   "lat": 47.0100295,
+   "lon": 10.2934763,
+   "look": "Three wayside crosses mapped side by side (47.01006,10.29350 / 47.01004,10.29348 / 47.01001,10.29347). Look not verified.",
+   "notes": "Listed monument (Commons category 'Kalvarienberg Ischgl').",
+   "confidence": "medium",
+   "sources": [
+    "https://www.openstreetmap.org/way/1114014166",
+    "https://www.openstreetmap.org/node/10191007060",
+    "https://commons.wikimedia.org/wiki/Category:Kalvarienberg_Ischgl"
+   ]
+  },
+  {
+   "name": "Silvretta Therme",
+   "kind": "spa",
+   "village": "Ischgl",
+   "where": "Brandweg 2, on the NORTH bank of the Trisanna (orographic left bank, 'Schmittaboden'), across the river and the B188 from the old centre, a few minutes' walk north-east of the Silvrettabahn",
+   "lat": 47.0134517,
+   "lon": 10.2888479,
+   "look": "Large organic, rounded, terraced building of 3-5 storeys conceived as a 'low-lying silver cloud': about 7,500 m2 of ultra-matt STAINLESS-STEEL panels in a subtle CHAMPAGNE (pale warm silver-beige) tone, uniform without pattern, that takes on the light of the valley. A 1,300 m2 ICE RINK runs as a loop AROUND the building on the first floor (partly through it), edged by a 247 m LED band. Outdoor + indoor pools (~900-1,000 m2 water).",
+   "notes": "Opened December 2022 (construction 2019-2022), Krieger Architekten / ARGE Krieger-Wimreiter, client Silvrettaseilbahn AG, IOC-IPC-IAKS architecture prize 2023. Colour is from TEXT descriptions (Outokumpu/Roofinox, Heinze). OSM maps a curved pedestrian bridge (58 m, 47.01315,10.28917 -> 47.01335,10.28980) and a 90 m pedestrian tunnel (47.01362,10.29014 -> 47.01388,10.29118) leading from the Therme towards the village/Parking Lounge. Bus stop 'Therme' 47.0136535,10.2902803. Trattoria Silvretta inside (47.0130895,10.2887301).",
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/way/993983268",
+    "https://www.outokumpu.com/en/expertise/2024/case-silvretta-therme",
+    "https://www.heinze.de/architekturobjekt/silvretta-therme-ischgl-at/13152489/",
+    "https://www.tt.com/artikel/14780640/60-millionen-euro-fuer-neue-paznauner-therme-in-ischgl",
+    "https://ischgl.com/en/plan-your-trip/ischgl-a-z/silvretta-therme-ice-rink_infra_100003826",
+    "https://www.openstreetmap.org/way/1114014170",
+    "https://www.openstreetmap.org/way/1114014172",
+    "https://iaks.sport/insights/silver-cloud"
+   ]
+  },
+  {
+   "name": "Silvrettaparkplatz West (P1) and Ost (P2) - open car parks; 'Top of the Mountain' Opening Concert site",
+   "kind": "parking",
+   "village": "Ischgl",
+   "where": "Flat open ground on the north side of the B188, directly opposite the Silvrettabahn, between the road and the Trisanna",
+   "lat": 47.0106619,
+   "lon": 10.2866202,
+   "look": "Two big open-air surface car parks (tarmac). In the winter aerial photo they appear as dark rectangles full of cars on the valley floor left (west) of the church. For the season-opening concert in late November the car park becomes an open-air arena with a temporary stage (16,000 fans in 2026).",
+   "notes": "P1 West centre 47.0106619,10.2866202; P2 Ost centre 47.0116826,10.2877385. Under/next to them the Silvrettagarage (entrance 47.0107417,10.2877712). There is NO permanent concert stage: the Opening Concert uses the Silvretta car park; the Easter / Spring / Closing concerts are up on the Idalp at ~2,300 m. Exact stage position on the car park: not found.",
+   "confidence": "high (car parks) / medium (concert use)",
+   "sources": [
+    "https://www.openstreetmap.org/way/137093967",
+    "https://www.openstreetmap.org/way/54793985",
+    "https://www.openstreetmap.org/node/1210375008",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2020_(7).jpg",
+    "https://www.tips.at/nachrichten/oesterreich/oesterreich-welt/743939-westlife-begeistern-16-000-fans-beim-skiopening-in-ischgl",
+    "https://www.tirol.at/aktivitaeten/events/alle-events/top-of-the-mountain-opening-concert",
+    "https://www.tirol.at/aktivitaeten/events/alle-events/easter-concert-ischgl"
+   ]
+  },
+  {
+   "name": "Parking Lounge (multi-storey garage) + ski-bus terminal",
+   "kind": "parking",
+   "village": "Ischgl",
+   "where": "On the B188 Paznauntalstrasse at the north edge of the village, below the Gemeindeamt (Dorfstrasse 24)",
+   "lat": 47.0139494,
+   "lon": 10.2916993,
+   "look": "Long, tall, windowless-looking fair-faced CONCRETE garage (light grey panels) along the main road, rhythmically divided by projecting dark taupe/brown blocks with a raised zig-zag / meander relief pattern. Opposite, a low concrete bus shelter gallery with a slanted roof and a 'H' bus bay painted on the road.",
+   "notes": "Built summer 2015; 600+ spaces in the direct vicinity of the 3-S Pardatschgratbahn per ischgl.com (an older page says ~150 day-guest spaces - conflict). Linked to the Pardatschgratbahn by the Prenner tunnel with escalators; new ski-bus terminal built with it (bus stop 'Tunnel Prenner' 47.0144457,10.2926051). Garage entrances mapped at 47.01331,10.29086. Colour/shape read by the researcher from the cited Wikimedia Commons photo (not from a text description). The photo is captioned only 'Parkhaus in Ischgl'; identification as the Parking Lounge is by its position on the B188 (medium confidence).",
+   "confidence": "high (position/facts) / medium (look)",
+   "sources": [
+    "https://www.openstreetmap.org/way/437032293",
+    "https://commons.wikimedia.org/wiki/File:Parkhaus_in_Ischgl.jpeg",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/test-result/arrival-parking/",
+    "https://www.ischgl.com/en/More/Directions/Parking",
+    "https://tyrol.com/activities/attractions/all-attractions/parking-lounge"
+   ]
+  },
+  {
+   "name": "Florianparkplatz P3 + Florian-Garage",
+   "kind": "parking",
+   "village": "Ischgl",
+   "where": "East end, Florianplatz, on the valley floor just north of the Pardatschgratbahn, between Dorfstrasse and the B188",
+   "lat": 47.0150664,
+   "lon": 10.2952682,
+   "look": "Open car park plus underground garage. Look: null.",
+   "notes": "Garage node 47.0150022,10.2949141. Bus stop 'Florianparkplatz' 47.0143327,10.2950871. Billa supermarket at Florianplatz 6.",
+   "confidence": "high (position)",
+   "sources": [
+    "https://www.openstreetmap.org/way/724801945",
+    "https://www.openstreetmap.org/node/3342750296",
+    "https://www.openstreetmap.org/node/2143041226",
+    "https://cms.ischgl.com/el/parkgarage-florian_infra_100003269"
+   ]
+  },
+  {
+   "name": "Trisanna river",
+   "kind": "other",
+   "village": "Ischgl",
+   "where": "Flows SW -> NE along the whole north side of the village; the old centre is on the south bank, the B188 bypass, the car parks and the Therme are along/over it",
+   "lat": 47.0125,
+   "lon": 10.2886,
+   "look": "Mountain river in a stone-lined channel. Colour: null (not checked).",
+   "notes": "The Fimbabach (from the Fimba valley / ski area) joins the Trisanna at the main village near the hamlet of Brand.",
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/relation/6476367",
+    "https://de.wikipedia.org/wiki/Ischgl"
+   ]
+  },
+  {
+   "name": "Fimbabach stream + red piste bridge at the Pardatschgratbahn",
+   "kind": "bridge",
+   "village": "Ischgl",
+   "where": "East end of the village; the stream comes down the Fimba gorge between the Fimbabahn and Pardatschgratbahn stations",
+   "lat": 47.01352,
+   "lon": 10.29498,
+   "look": "Stream bed walled with large grey boulders; a bright RED steel bridge with red railings carries the piste/skiers across in front of the 3-S station.",
+   "notes": "Colour/shape read by the researcher from the cited Wikimedia Commons photo (not from a text description). Dorfstrasse crosses the stream on an 18 m road bridge at 47.01356,10.29487 -> 47.01348,10.29508 (asphalt); wooden footbridges at 47.01271,10.29391 and 47.01192,10.29401.",
+   "confidence": "medium-high",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Talstation_Pardatschgratbahn_Ischgl.jpg",
+    "https://www.openstreetmap.org/way/56001413",
+    "https://www.openstreetmap.org/way/475511749",
+    "https://www.openstreetmap.org/way/137094180"
+   ]
+  },
+  {
+   "name": "Bridges over the Trisanna",
+   "kind": "bridge",
+   "village": "Ischgl",
+   "where": "Along the north side of the village",
+   "lat": 47.01242,
+   "lon": 10.28894,
+   "look": "Road bridges asphalt; several small footbridges with WOODEN decks.",
+   "notes": "B188 bridges: 47.01242,10.28894 / 47.01517,10.29346 / 47.01568,10.29572. Trisannaweg bridge 47.01260,10.28840 (21 m). Wooden footbridge by the mini-golf 47.01135,10.28604; wooden bridges 47.01461,10.28997 and 47.01426,10.29029; wooden footbridge 47.01440,10.29535; curved pedestrian bridge to the Therme 47.01315,10.28917 -> 47.01335,10.28980.",
+   "confidence": "high (positions)",
+   "sources": [
+    "https://www.openstreetmap.org/way/137093938",
+    "https://www.openstreetmap.org/way/413708282",
+    "https://www.openstreetmap.org/way/209399423",
+    "https://www.openstreetmap.org/way/475490926",
+    "https://www.openstreetmap.org/way/137093964",
+    "https://www.openstreetmap.org/way/1114014170"
+   ]
+  },
+  {
+   "name": "Haengebruecke Kitzloch (suspension bridge)",
+   "kind": "bridge",
+   "village": "Ischgl",
+   "where": "In the Fimba gorge above the village, south-east of the Pardatschgratbahn",
+   "lat": 47.0085179,
+   "lon": 10.2960512,
+   "look": "Simple-suspension footbridge across the gorge (viewpoint).",
+   "notes": "",
+   "confidence": "high (position)",
+   "sources": [
+    "https://www.openstreetmap.org/way/301022413"
+   ]
+  },
+  {
+   "name": "Kuhstall (apres-ski bar)",
+   "kind": "bar",
+   "village": "Ischgl",
+   "where": "Dorfstrasse / Silvrettaplatz, directly at the Silvrettabahn valley station, at the foot of the Hotel Silvretta ('Sporthotel', Dorfstrasse 74)",
+   "lat": 47.0096317,
+   "lon": 10.2889748,
+   "look": "Rustic dark-brown timber hut with an ornately carved honey-coloured wooden canopy (turned posts, cross braces, scalloped fascia) wrapping the base of the hotel. Entrance gable carries a black board with RED letters 'APRES SKI ... KUHSTALL' and a cartoon cow in a red-check shirt holding a beer mug. Big YELLOW parasols on the terrace. The hotel above is SALMON-PINK with a round corner tower, painted stripe ornament and gold letters 'SPORTHOTEL'.",
+   "notes": "Colour/shape read by the researcher from the cited Wikimedia Commons photo (not from a text description). (photo 2009; a 2023 photo shows blue parasols on the square).",
+   "confidence": "high (position) / medium (look may have changed since 2009)",
+   "sources": [
+    "https://www.openstreetmap.org/node/689914191",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2009_kuhstall.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kuhstall_Apres-ski_bar.jpg",
+    "https://www.sno.co.uk/blog/?p=7353",
+    "https://www.openstreetmap.org/way/86669584"
+   ]
+  },
+  {
+   "name": "Trofana Alm (apres-ski / restaurant-pizzeria / disco)",
+   "kind": "bar",
+   "village": "Ischgl",
+   "where": "Dorfstrasse 91, behind / next to the Hotel Trofana Royal at the west end of the pedestrian zone, where the valley run ends",
+   "lat": 47.0083042,
+   "lon": 10.2869298,
+   "look": "Large old-wood alpine chalet: dark weathered brown timber upper storeys with carved balconies and wide gabled roofs, on a WHITE rough-plastered ground floor; a carved wooden BEAR standing in a niche on the facade, a gnarled root sculpture, white Gothic-script lettering 'Trofana Alm Restaurant - Pizzeria', garland of fir along the eaves.",
+   "notes": "Colour/shape read by the researcher from the cited Wikimedia Commons photo (not from a text description). Two-floor dance floors (text). OSM gives Dorfstrasse 91; some guides say 95 (the hotel's number).",
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/way/209395176",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2009_trofana.jpg",
+    "https://www.sno.co.uk/blog/?p=7353"
+   ]
+  },
+  {
+   "name": "Schatzi Bar",
+   "kind": "bar",
+   "village": "Ischgl",
+   "where": "At the foot of the Prennerhang piste, beside / in the Hotel Elizabeth (Fimbabahnweg 4), opposite the Pardatschgratbahn valley station",
+   "lat": 47.0130375,
+   "lon": 10.2936236,
+   "look": "Open-air heated ice bar with raised platforms; dancers in short dirndls (text). Colours: null - not found.",
+   "notes": "",
+   "confidence": "high (position) / look colours not found",
+   "sources": [
+    "https://www.openstreetmap.org/node/611254721",
+    "https://www.sno.co.uk/blog/?p=7353"
+   ]
+  },
+  {
+   "name": "Niki's Stadl",
+   "kind": "bar",
+   "village": "Ischgl",
+   "where": "Dorfstrasse 16, east end of the village, just below the Pardatschgratbahn valley station (Hotel Piz Buin)",
+   "lat": 47.0136184,
+   "lon": 10.2952258,
+   "look": "'Intimate, rustic interior' (text). Exterior colours: null - not found.",
+   "notes": "",
+   "confidence": "high (position)",
+   "sources": [
+    "https://www.openstreetmap.org/node/3342750294",
+    "https://www.sno.co.uk/blog/?p=7353"
+   ]
+  },
+  {
+   "name": "Champagnerhuette / 'Romantic Huett'n' (Schlosshotel Romantica)",
+   "kind": "bar",
+   "village": "Ischgl",
+   "where": "Dorfstrasse 85, on the terrace of the Schlosshotel, west end of the pedestrian zone at the end of the valley run, next to the Trofana Alm",
+   "lat": 47.0083279,
+   "lon": 10.2874321,
+   "look": "Low hut of grey-brown weathered old timber with a shingle roof, fronted by a tall weathered plank fence with carved balusters. Roof-line sign boards with white letters 'ROMANTIC HUETT'N ... APRES CHILL' decorated with crossed red-white skis, and a verdigris-green IBEX statue standing on the ridge. Champagne-brand banners (Moet, Veuve Clicquot). Behind it the Schlosshotel: white with dark red-brown wooden balconies and a round corner bay.",
+   "notes": "Colour/shape read by the researcher from the cited Wikimedia Commons photo (not from a text description). (2009 photo.) The orange piste safety fence of the valley run is visible right behind it.",
+   "confidence": "high (position) / medium (look, 2009)",
+   "sources": [
+    "https://www.openstreetmap.org/way/209395145",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2009_romantichutten.jpg",
+    "https://www.sno.co.uk/blog/?p=7353",
+    "https://www.openstreetmap.org/way/209395171"
+   ]
+  },
+  {
+   "name": "Nikos Hexenkueche (Witch's Kitchen)",
+   "kind": "bar",
+   "village": "Ischgl",
+   "where": "Silvrettaplatz 7, at Hotel Ferienglueck, a few steps from the Kuhstall and the Silvrettabahn",
+   "lat": 47.0098592,
+   "lon": 10.2887251,
+   "look": "Small white-plastered hut with a heavy old-timber shingle roof and a black sign 'NIKOS Hexenkueche'; a painted WITCH figure in a blue hat sits on the roof. Hotel Ferienglueck behind: big chalet with honey-brown timber cladding, carved wooden balconies, a round white corner bay, wide gabled roof. Yellow parasols.",
+   "notes": "Colour/shape read by the researcher from the cited Wikimedia Commons photo (not from a text description).",
+   "confidence": "high (position) / medium (look, 2009 + witch figure still visible in 2023 photo)",
+   "sources": [
+    "https://www.openstreetmap.org/node/4796374824",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2009_hexenkuche.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_-_Silvrettabahn,_2023.jpg",
+    "https://www.openstreetmap.org/way/86669612"
+   ]
+  },
+  {
+   "name": "fire & ice (bar / restaurant)",
+   "kind": "bar",
+   "village": "Ischgl",
+   "where": "Dorfstrasse, next door to the Kuhstall near the Silvrettabahn",
+   "lat": 47.00943,
+   "lon": 10.2883121,
+   "look": "Bright RED rendered base wall with a black band carrying repeated red lettering 'fire & ice & fire & ice'; above it a modern hotel block in white with horizontal larch-wood slat cladding and glass balconies. Behind: a round timber tower with a copper-brown conical roof.",
+   "notes": "Colour/shape read by the researcher from the cited Wikimedia Commons photo (not from a text description).",
+   "confidence": "medium-high",
+   "sources": [
+    "https://www.openstreetmap.org/node/7104850253",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2009_fireandice.jpg",
+    "https://www.sno.co.uk/blog/?p=7353"
+   ]
+  },
+  {
+   "name": "Kitzloch",
+   "kind": "bar",
+   "village": "Ischgl",
+   "where": "Galfeisweg 3, by the Pardatschgratbahn valley station",
+   "lat": 47.0131423,
+   "lon": 10.2951439,
+   "look": null,
+   "notes": "Look not found.",
+   "confidence": "high (position)",
+   "sources": [
+    "https://www.openstreetmap.org/node/1838724944",
+    "https://www.sno.co.uk/blog/?p=7353"
+   ]
+  },
+  {
+   "name": "Nevada Alm (Hotel Nevada)",
+   "kind": "bar",
+   "village": "Ischgl",
+   "where": "Florianplatz 2, east end near the Florian car park",
+   "lat": 47.0144877,
+   "lon": 10.2949949,
+   "look": null,
+   "notes": "Look not found.",
+   "confidence": "high (position)",
+   "sources": [
+    "https://www.openstreetmap.org/node/4757383630",
+    "https://www.openstreetmap.org/way/173046702"
+   ]
+  },
+  {
+   "name": "Wedl Alm",
+   "kind": "bar",
+   "village": "Ischgl",
+   "where": "Between Niki's Stadl and Kitzloch, by the Pardatschgratbahn",
+   "lat": 47.012936,
+   "lon": 10.2947978,
+   "look": "'Modern interiors' (text). Exterior: null.",
+   "notes": "",
+   "confidence": "high (position)",
+   "sources": [
+    "https://www.openstreetmap.org/node/6797572649",
+    "https://www.sno.co.uk/blog/?p=7353"
+   ]
+  },
+  {
+   "name": "Freeride",
+   "kind": "bar",
+   "village": "Ischgl",
+   "where": "Near the Fimbabahn / Pardatschgrat elevator",
+   "lat": 47.0123793,
+   "lon": 10.2932933,
+   "look": null,
+   "notes": "",
+   "confidence": "high (position)",
+   "sources": [
+    "https://www.openstreetmap.org/node/11443129515",
+    "https://www.sno.co.uk/blog/?p=7353"
+   ]
+  },
+  {
+   "name": "Trofana Tenne (nightclub)",
+   "kind": "bar",
+   "village": "Ischgl",
+   "where": "Under Hotel Trofana Alpin, Bachweg 14 / Dorfstrasse, village centre",
+   "lat": 47.012002,
+   "lon": 10.2903607,
+   "look": null,
+   "notes": "",
+   "confidence": "high (position)",
+   "sources": [
+    "https://www.openstreetmap.org/node/7022739182"
+   ]
+  },
+  {
+   "name": "PostHoerndl (nightclub, Hotel Post)",
+   "kind": "bar",
+   "village": "Ischgl",
+   "where": "Dorfstrasse 67",
+   "lat": 47.0106505,
+   "lon": 10.290836,
+   "look": null,
+   "notes": "",
+   "confidence": "high (position)",
+   "sources": [
+    "https://www.openstreetmap.org/node/8536922753"
+   ]
+  },
+  {
+   "name": "Golden Eagle Pub (Hotel Goldener Adler)",
+   "kind": "bar",
+   "village": "Ischgl",
+   "where": "Kirchenweg 19",
+   "lat": 47.0108977,
+   "lon": 10.2909823,
+   "look": "Irish-style pub (text).",
+   "notes": "",
+   "confidence": "high (position)",
+   "sources": [
+    "https://www.openstreetmap.org/node/4507296585",
+    "https://www.sno.co.uk/blog/?p=7353"
+   ]
+  },
+  {
+   "name": "Pacha Ischgl (Hotel Madlein)",
+   "kind": "bar",
+   "village": "Ischgl",
+   "where": "Madleinweg, inside Hotel Madlein",
+   "lat": 47.013757,
+   "lon": 10.293264,
+   "look": null,
+   "notes": "Coordinates are the hotel's.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.sno.co.uk/blog/?p=7353",
+    "https://www.openstreetmap.org/node/1105445469"
+   ]
+  },
+  {
+   "name": "Hotel Trofana Royal (5*)",
+   "kind": "hotel",
+   "village": "Ischgl",
+   "where": "Dorfstrasse 95, west end of the pedestrian zone; several wings (Royal Suedfluegel, Royal Westfluegel, Royal Spa at Dorfstrasse 93)",
+   "lat": 47.0085158,
+   "lon": 10.286533,
+   "look": "Large multi-wing complex with towers: Michelin describes tower rooms with 'fairy-tale windows and mansard roofs'. Facade colour: null - no text source found and no free photo checked.",
+   "notes": "111 rooms; grew from a guesthouse founded 1977. Underground garage entrance 47.0085637,10.2869344.",
+   "confidence": "high (position) / colour not found",
+   "sources": [
+    "https://www.openstreetmap.org/way/209395179",
+    "https://www.openstreetmap.org/way/209395148",
+    "https://www.openstreetmap.org/way/974305067",
+    "https://www.openstreetmap.org/way/974305065",
+    "https://guide.michelin.com/us/en/hotels-stays/Ischgl-2/hotel-trofana-royal-resort-13883"
+   ]
+  },
+  {
+   "name": "Elizabeth Arthotel",
+   "kind": "hotel",
+   "village": "Ischgl",
+   "where": "Fimbabahnweg 4, at the foot of the Prennerhang next to the Pardatschgratbahn station; Schatzi Bar in front",
+   "lat": 47.0131973,
+   "lon": 10.2937577,
+   "look": "Described as 'nue-chalet' style: contemporary take on the Alpine chalet keeping pitched roofs and timber; facade renovated 2017. Colours: null. A dark, long 6-storey balcony-fronted hotel is visible at the left edge of the 3-S valley station photo (dark brown wood balconies) - probably this hotel, unconfirmed.",
+   "notes": "",
+   "confidence": "high (position) / low (look)",
+   "sources": [
+    "https://www.openstreetmap.org/node/2234565918",
+    "https://guide.michelin.com/en/hotels-stays/ischgl/elizabeth-arthotel-14514",
+    "https://commons.wikimedia.org/wiki/File:Talstation_Pardatschgratbahn_Ischgl.jpg"
+   ]
+  },
+  {
+   "name": "Hotel Madlein (design hotel, Pacha club)",
+   "kind": "hotel",
+   "village": "Ischgl",
+   "where": "Madleinweg, east-centre between Dorfstrasse and the Prenner quarter",
+   "lat": 47.013757,
+   "lon": 10.293264,
+   "look": null,
+   "notes": "Ischgl's first design hotel (linked to Guenther Aloys). Exterior look not found.",
+   "confidence": "high (position) / look not found",
+   "sources": [
+    "https://www.openstreetmap.org/node/1105445469",
+    "https://de.wikipedia.org/wiki/Ischgl"
+   ]
+  },
+  {
+   "name": "Hotel Post",
+   "kind": "hotel",
+   "village": "Ischgl",
+   "where": "Dorfstrasse 67, centre, just below the church",
+   "lat": 47.0105475,
+   "lon": 10.2911152,
+   "look": null,
+   "notes": "4* Superior; own garage entrance 47.010825,10.2910095. Exterior look not found.",
+   "confidence": "high (position) / look not found",
+   "sources": [
+    "https://www.openstreetmap.org/way/209398934",
+    "https://www.openstreetmap.org/node/8536922755"
+   ]
+  },
+  {
+   "name": "Hotel Yscla (Gasthof Yscla, Stueva restaurant)",
+   "kind": "hotel",
+   "village": "Ischgl",
+   "where": "Dorfstrasse 73, between the Silvrettabahn and Hotel Post",
+   "lat": 47.0095182,
+   "lon": 10.2893326,
+   "look": "4-storey white building whose street facade is covered with elaborate grey-beige SGRAFFITO ornament (wave bands, scrollwork, emblem) and the lettering 'GASTHOF YSCLA'; wooden balconies, dark roof with twin pointed dormers, wrought-iron railings. A Silvrettabahn cabin passes right above the roofs.",
+   "notes": "Colour/shape read by the researcher from the cited Wikimedia Commons photo (not from a text description).",
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/way/86669622",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2009_town2.jpg"
+   ]
+  },
+  {
+   "name": "Hotel Silvretta ('Sporthotel')",
+   "kind": "hotel",
+   "village": "Ischgl",
+   "where": "Dorfstrasse 74, directly opposite the Silvrettabahn; Kuhstall at its base",
+   "lat": 47.0096828,
+   "lon": 10.2891915,
+   "look": "Salmon-pink facade with painted red/white stripe friezes, a round glazed corner tower, wrought-iron balconies, gold lettering 'SPORTHOTEL'.",
+   "notes": "Colour/shape read by the researcher from the cited Wikimedia Commons photo (not from a text description). (2009).",
+   "confidence": "medium-high",
+   "sources": [
+    "https://www.openstreetmap.org/way/86669584",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2009_kuhstall.jpg"
+   ]
+  },
+  {
+   "name": "Schlosshotel Ischgl (Romantica)",
+   "kind": "hotel",
+   "village": "Ischgl",
+   "where": "Dorfstrasse 85, west end",
+   "lat": 47.0084057,
+   "lon": 10.2878234,
+   "look": "White render with dark red-brown wooden balconies on every floor and round corner bays (seen behind the Champagnerhuette).",
+   "notes": "Colour/shape read by the researcher from the cited Wikimedia Commons photo (not from a text description).",
+   "confidence": "medium",
+   "sources": [
+    "https://www.openstreetmap.org/way/209395171",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2009_romantichutten.jpg"
+   ]
+  },
+  {
+   "name": "Hotel Ferienglueck",
+   "kind": "hotel",
+   "village": "Ischgl",
+   "where": "Silvrettaplatz 7",
+   "lat": 47.0098895,
+   "lon": 10.2889765,
+   "look": "Honey-brown timber-clad chalet hotel, carved balconies, round white bay, wide gable roof.",
+   "notes": "Colour/shape read by the researcher from the cited Wikimedia Commons photo (not from a text description).",
+   "confidence": "medium-high",
+   "sources": [
+    "https://www.openstreetmap.org/way/86669612",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2009_hexenkuche.jpg"
+   ]
+  },
+  {
+   "name": "Other mapped hotels along Dorfstrasse (west -> east)",
+   "kind": "hotel",
+   "village": "Ischgl",
+   "where": "Dorfstrasse",
+   "lat": null,
+   "lon": null,
+   "look": null,
+   "notes": "House numbers run DOWN from west to east. OSM positions: Montanara (123) 47.0066619,10.2832207; Garni Schmid (111) 47.0075892,10.2836196; Garni Zangerl (101) 47.007896,10.2846457; Salnerhof (98) 47.0085921,10.2853869; Albona (96) 47.0087301,10.2857787; Lasalt (94) 47.0088607,10.2860479; Ischglerhof (92) 47.0090241,10.2864145; Maria Theresia (90) 47.0090973,10.2868606; Urezza (88) 47.0092334,10.2871033; Pazanella (86) 47.0092919,10.2873785; Tirol (77) 47.0091351,10.2884529; Fortuna (76) 47.0096754,10.2876686; Garni Montana (75) 47.0093344,10.2889925; Mondin (70) 47.0100212,10.2894703; Christine (68) 47.0105,10.2901983; Angelika (59) 47.0115292,10.2908514; Sonne (57) 47.0118763,10.2909293; Dorfschmiede (51) 47.0123442,10.2910993; Chesa Monte (30) 47.0124822,10.2907588; Golfais (33) 47.0134046,10.2940712; Monte Bianco (31) 47.013666,10.294322; Solaria (39) 47.0144628,10.293412; Alpina (22) 47.014472,10.294209; Piz Buin (16) 47.013667,10.2954044; Garni Vogt (17) 47.0144529,10.2968686. At Silvrettaplatz: 24 Steps (3), Astoria (5). Garni Angelika is cream-yellow with white balconies and Garni Gletscherblick has a green shingle band + brown wood (2009 photo).",
+   "confidence": "high (positions)",
+   "sources": [
+    "https://www.openstreetmap.org/#map=17/47.0110/10.2900",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2009_town.jpg"
+   ]
+  },
+  {
+   "name": "sport + mode Zangerl",
+   "kind": "shop",
+   "village": "Ischgl",
+   "where": "Dorfstrasse 63, centre, right next to the Dorftunnel west entrance",
+   "lat": 47.0112103,
+   "lon": 10.2908135,
+   "look": "Modern all-BLACK shopfront with white lettering 'sport + mode Zangerl' and 'rent or buy', under the Garni Gletscherblick.",
+   "notes": "Colour/shape read by the researcher from the cited Wikimedia Commons photo (not from a text description). (2009).",
+   "confidence": "medium-high",
+   "sources": [
+    "https://www.openstreetmap.org/node/1838725449",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2009_town.jpg"
+   ]
+  },
+  {
+   "name": "Bruendl Sports Ischgl Zentrum",
+   "kind": "shop",
+   "village": "Ischgl",
+   "where": "Dorfstrasse 64, centre",
+   "lat": 47.0107807,
+   "lon": 10.2905307,
+   "look": null,
+   "notes": "Also Bruendl at the Pardatschgratbahn side (47.013475,10.29452) and an outlet (47.0102503,10.2901125).",
+   "confidence": "high (position)",
+   "sources": [
+    "https://www.openstreetmap.org/way/246634729",
+    "https://www.openstreetmap.org/node/1105445483"
+   ]
+  },
+  {
+   "name": "Silvretta Sports - Shop Silvretta",
+   "kind": "shop",
+   "village": "Ischgl",
+   "where": "Silvrettaplatz 2, in the Silvrettabahn valley station",
+   "lat": 47.0099403,
+   "lon": 10.2882529,
+   "look": null,
+   "notes": "Ski rental / depot / shop of the lift company; further depots at the Fimbabahn and Pardatschgratbahn stations.",
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/node/8540462037"
+   ]
+  },
+  {
+   "name": "Hervis Sport",
+   "kind": "shop",
+   "village": "Ischgl",
+   "where": "Dorfstrasse, centre",
+   "lat": 47.0115057,
+   "lon": 10.2907737,
+   "look": null,
+   "notes": "",
+   "confidence": "high (position)",
+   "sources": [
+    "https://www.openstreetmap.org/node/6797487370"
+   ]
+  },
+  {
+   "name": "Hangl's Sport & Mode / Hangl jewellery",
+   "kind": "shop",
+   "village": "Ischgl",
+   "where": "Dorfstrasse 79-91 area, west end",
+   "lat": 47.0090464,
+   "lon": 10.287683,
+   "look": null,
+   "notes": "Jeweller Hangl at 47.0086994,10.2866134; Zegg & Gerlati jeweller at 47.0105912,10.2903069.",
+   "confidence": "high (position)",
+   "sources": [
+    "https://www.openstreetmap.org/node/9026299532",
+    "https://www.openstreetmap.org/node/9016839653",
+    "https://www.openstreetmap.org/node/8543457361"
+   ]
+  },
+  {
+   "name": "MPREIS supermarket (+ Baguette bakery)",
+   "kind": "shop",
+   "village": "Ischgl",
+   "where": "North side of the B188 by the Silvretta car park P2 / bus stop 'Ischgl Silvrettabahn'",
+   "lat": 47.0108433,
+   "lon": 10.2886136,
+   "look": null,
+   "notes": "Look not checked.",
+   "confidence": "high (position)",
+   "sources": [
+    "https://www.openstreetmap.org/way/475486295",
+    "https://www.openstreetmap.org/node/6276637081"
+   ]
+  },
+  {
+   "name": "Billa supermarket",
+   "kind": "shop",
+   "village": "Ischgl",
+   "where": "Florianplatz 6, east end by the Pardatschgratbahn",
+   "lat": 47.0138547,
+   "lon": 10.2947522,
+   "look": null,
+   "notes": "Bipa drugstore at Dorfstrasse 18 next door (47.0139804,10.2946041).",
+   "confidence": "high (position)",
+   "sources": [
+    "https://www.openstreetmap.org/node/2411916186",
+    "https://www.openstreetmap.org/node/4348671872"
+   ]
+  },
+  {
+   "name": "Baeckerei Konditorei Kurz (bakery)",
+   "kind": "shop",
+   "village": "Ischgl",
+   "where": "Dorfstrasse 53, centre; second branch near the Silvrettabahn",
+   "lat": 47.0120868,
+   "lon": 10.2910831,
+   "look": null,
+   "notes": "Branch at 47.0098592,10.2895479. Speckstube (butcher/deli) at 47.0098899,10.2895844 and 47.0116928,10.290703.",
+   "confidence": "high (position)",
+   "sources": [
+    "https://www.openstreetmap.org/way/246635059",
+    "https://www.openstreetmap.org/node/7022642549",
+    "https://www.openstreetmap.org/node/8543457376"
+   ]
+  },
+  {
+   "name": "Burger King",
+   "kind": "restaurant",
+   "village": "Ischgl",
+   "where": "Dorfstrasse, centre",
+   "lat": 47.0109949,
+   "lon": 10.2906698,
+   "look": null,
+   "notes": "",
+   "confidence": "high (position)",
+   "sources": [
+    "https://www.openstreetmap.org/node/1123700992"
+   ]
+  },
+  {
+   "name": "Plangger Delikatessen",
+   "kind": "shop",
+   "village": "Ischgl",
+   "where": "Dorfstrasse 79",
+   "lat": 47.0090112,
+   "lon": 10.2875725,
+   "look": null,
+   "notes": "",
+   "confidence": "high (position)",
+   "sources": [
+    "https://www.openstreetmap.org/node/9026299531"
+   ]
+  },
+  {
+   "name": "BP petrol station",
+   "kind": "other",
+   "village": "Ischgl",
+   "where": "East exit of the village where Dorfstrasse rejoins the B188",
+   "lat": 47.0157624,
+   "lon": 10.296936,
+   "look": null,
+   "notes": "Mapped with a canopy roof.",
+   "confidence": "high (position)",
+   "sources": [
+    "https://www.openstreetmap.org/way/475487414"
+   ]
+  },
+  {
+   "name": "Tourist office (TVB Paznaun-Ischgl) + Gemeinde information",
+   "kind": "other",
+   "village": "Ischgl",
+   "where": "Dorfstrasse 43, north-centre",
+   "lat": 47.0130189,
+   "lon": 10.2912291,
+   "look": null,
+   "notes": "Gemeindeamt (town hall) at Dorfstrasse 24: 47.0144046,10.2925328. Post/bank99 at 47.0132229,10.2908443. Police: Zollhof 6 (47.0115237,10.2927761). Fire station / rescue: Eggerweg 1 (47.0134091,10.2915227). Volksschule: St. Nikolausweg 1 (47.0108484,10.2920878).",
+   "confidence": "high (position)",
+   "sources": [
+    "https://www.openstreetmap.org/node/4359828342",
+    "https://www.openstreetmap.org/node/4348647060",
+    "https://www.openstreetmap.org/way/173046572",
+    "https://www.openstreetmap.org/way/85346031"
+   ]
+  },
+  {
+   "name": "Seilbahnmuseum (cable-car museum)",
+   "kind": "landmark",
+   "village": "Ischgl",
+   "where": "Dorfstrasse, centre, right beside the west entrance of the Dorftunnel",
+   "lat": 47.0114206,
+   "lon": 10.2908576,
+   "look": null,
+   "notes": "A drinking fountain is mapped next to it at 47.01144,10.29079. Mathias Schmid Museum: Stoeckwaldweg 33 (47.0091507,10.2898501).",
+   "confidence": "high (position)",
+   "sources": [
+    "https://www.openstreetmap.org/node/4692262968",
+    "https://www.openstreetmap.org/node/884479455",
+    "https://www.ischgl.com/en/silvrettaseilbahnag/about-the-company/cablecarmuseum",
+    "https://www.openstreetmap.org/way/155811399"
+   ]
+  },
+  {
+   "name": "'Der Pionier' sculpture",
+   "kind": "landmark",
+   "village": "Ischgl",
+   "where": "At the Silvrettabahn / Silvretta car-park side of the B188",
+   "lat": 47.0104804,
+   "lon": 10.2876548,
+   "look": null,
+   "notes": "Sculpture by Christian Zangerl according to OSM tags. No web description found - material and look unknown. Another unnamed sculpture is mapped on Dorfstrasse at 47.01012,10.29000.",
+   "confidence": "medium (existence, single source) / look not found",
+   "sources": [
+    "https://www.openstreetmap.org/node/12494472721",
+    "https://www.openstreetmap.org/node/13614433193"
+   ]
+  },
+  {
+   "name": "Walk of Lyrics",
+   "kind": "landmark",
+   "village": "Ischgl",
+   "where": "Path installation in/around Ischgl with stations for famous song lyrics (e.g. 'Message in a Bottle', 'Umbrella', 'Mit 66 Jahren')",
+   "lat": null,
+   "lon": null,
+   "look": null,
+   "notes": "Only the existence is documented (Commons category); positions and look not researched.",
+   "confidence": "low",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/Category:Walk_of_Lyrics_(Ischgl)"
+   ]
+  },
+  {
+   "name": "Ski-bus stops in the village",
+   "kind": "other",
+   "village": "Ischgl",
+   "where": "Along the B188 and Dorfstrasse",
+   "lat": 47.0109318,
+   "lon": 10.2881157,
+   "look": "Buses seen at the east-end stop: a bright YELLOW regional bus lettered 'Paznauntaler' (line 10 Kappl Dorf) and a LIGHT-BLUE village bus lettered 'dorf'. Digital departure boards on posts.",
+   "notes": "Stops (OSM): Ischgl Silvrettabahn 47.0109318,10.2881157 / 47.0112624,10.2881625 / 47.0102961,10.2875509; Mehrzweckhaus 47.0129199,10.2908136; Therme 47.0136535,10.2902803; Tunnel Prenner (underground terminal) 47.0144457,10.2926051; Florianparkplatz 47.0143327,10.2950871; Maria-Schnee Kapelle 47.0082357,10.2851105; Weiler Paznaun 47.0072183,10.2823889; Marthakapelle 47.0174049,10.294979; Ulrichshof 47.0019113,10.2748569. Colour/shape read by the researcher from the cited Wikimedia Commons photo (not from a text description).",
+   "confidence": "high (positions) / medium (bus colours, one 2026 photo)",
+   "sources": [
+    "https://www.openstreetmap.org/node/1179306888",
+    "https://www.openstreetmap.org/node/2389540149",
+    "https://www.openstreetmap.org/node/10269857129",
+    "https://www.openstreetmap.org/node/4352513996",
+    "https://www.openstreetmap.org/node/2143041226",
+    "https://commons.wikimedia.org/wiki/File:Paznauntaler_No_10,_Ischgl_(LRM_20260214_161402).jpg"
+   ]
+  },
+  {
+   "name": "Hamlet Brand",
+   "kind": "other",
+   "village": "Ischgl",
+   "where": "North bank of the Trisanna, on the sunny slope above the Therme (Brandweg)",
+   "lat": 47.014176,
+   "lon": 10.2883221,
+   "look": "Loose cluster of farmhouses, barns and guesthouses on open meadows, visible in the panoramas as the separate group of buildings across the river from the dense centre.",
+   "notes": "",
+   "confidence": "medium-high",
+   "sources": [
+    "https://www.openstreetmap.org/node/7022790488",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2020_(7).jpg"
+   ]
+  },
+  {
+   "name": "Samnaun Dorf - duty-free main street",
+   "kind": "street",
+   "village": "Samnaun",
+   "where": "Dorfstrasse, the highest of the five villages (1,846 m) at the head of the valley",
+   "lat": 46.9442417,
+   "lon": 10.3600844,
+   "look": "Compact chalet village. Roofs mostly GREY slate / fibre-cement, a few terracotta-orange; white rendered walls with wooden upper storeys and wooden balconies hung with red geraniums; several facades carry Engadine-style painted / sgraffito decoration. Almost every building carries a 'duty free' sign (text).",
+   "notes": "About 40 duty-free shops and several petrol stations in the valley; duty-free since 1892. Bus stop 'Samnaun-Dorf Post' 46.9451244,10.3621783. Guest information: Dorfstrasse 4 (46.9453797,10.3622602). Colour/shape read by the researcher from the cited Wikimedia Commons photo (not from a text description).",
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/node/73016628",
+    "https://commons.wikimedia.org/wiki/File:Blick_ins_Zentrum_-_panoramio.jpg",
+    "https://de.wikipedia.org/wiki/Samnaun",
+    "https://www.swissinfo.ch/eng/a-holiday-in-samnaun-is-anything-but-taxing/3184858",
+    "https://www.samnaun.ch/en/duty-free-shopping/history-samnaun"
+   ]
+  },
+  {
+   "name": "Hangl's 'Samnaunia' shopping house (HANGL Sport & Mode / Parfuemerie & Duty Free)",
+   "kind": "shop",
+   "village": "Samnaun",
+   "where": "Dorfstrasse 5, Samnaun Dorf",
+   "lat": 46.9440266,
+   "lon": 10.3611549,
+   "look": "Unmistakable: the ground floor is wrapped in ARTIFICIAL GREY ROCK with arcades; a hexagonal GLASS TURRET with a pale-green pointed copper roof rises from it; green sign 'SAMNAUNIA' with little white peaks on the roof; the white upper facade is painted with colourful Engadine motifs (animals, suns, ornament frames) under a wide wooden gable roof with stone slates.",
+   "notes": "Colour/shape read by the researcher from the cited Wikimedia Commons photo (not from a text description). (photo ca. 2000s). Further Hangl shops: Haus Carolin (Dorfstrasse 7), Cristal Shoppingcenter (Dorfstrasse 12).",
+   "confidence": "medium-high",
+   "sources": [
+    "https://www.openstreetmap.org/way/289929657",
+    "https://commons.wikimedia.org/wiki/File:Samnaun_Dorf.jpg",
+    "https://www.samnaun.ch/sites/samnaun/files/2021-08/Einkaufsf%C3%BChrer%202020.pdf"
+   ]
+  },
+  {
+   "name": "Zegg duty-free shops (Zegg Geschaefte / Arcada)",
+   "kind": "shop",
+   "village": "Samnaun",
+   "where": "Dorfstrasse 14 and 17, Samnaun Dorf",
+   "lat": 46.9443628,
+   "lon": 10.3609447,
+   "look": "White rendered building with painted beige arches and diamond ornaments around large round-arched shop windows carrying watch-brand names; wooden eaves, grey roof.",
+   "notes": "Colour/shape read by the researcher from the cited Wikimedia Commons photo (not from a text description).",
+   "confidence": "medium-high",
+   "sources": [
+    "https://www.openstreetmap.org/way/231192061",
+    "https://commons.wikimedia.org/wiki/File:Bijouterie_Zegg_mit_Piz_Ot_im_Hintergrund_-_panoramio.jpg",
+    "https://www.samnaun.ch/sites/samnaun/files/2021-08/Einkaufsf%C3%BChrer%202020.pdf",
+    "https://www.samnaun.ch/en/zegg-duty-free-arcada"
+   ]
+  },
+  {
+   "name": "Other Samnaun Dorf places",
+   "kind": "other",
+   "village": "Samnaun",
+   "where": "Dorfstrasse / Votlasstrasse / Suedstrasse",
+   "lat": 46.9435,
+   "lon": 10.3605,
+   "look": null,
+   "notes": "OSM: Hotel Post (Dorfstrasse 9) 46.9435034,10.3610342; Chasa Montana (30) 46.9436998,10.3599064; Silvretta (17) 46.9432408,10.3600182; Nevada / Shopping Nevada (23) 46.9429182,10.359911; Muttler hotel+supermarket 46.9429323,10.3587659; Free-Shop Fadrina (3) 46.9446465,10.362205; Rechsteiner bakery (6) 46.9454909,10.3622906; Drogerie (8) 46.9447216,10.3612448; Plangger butcher (40) 46.9432091,10.3588468; Samnaunerhof (48) 46.9425441,10.3579532; Kapelle Maria Hilf (Dorfstrasse 33) 46.9429138,10.3589802; 'Alpina Tankstelle seit 1959' (Migrol) 46.9430137,10.358665; Why Not bar 46.9436215,10.3610601; Schmuggler-Alm (apres-ski at the end of the Zeblas valley run) 46.9416648,10.3568377; Musella T-bar + magic carpet beginner area 46.9441,10.3561; Graubuendner Kantonalbank 46.943458,10.36041; fire station 46.9448212,10.3621143.",
+   "confidence": "high (positions)",
+   "sources": [
+    "https://www.openstreetmap.org/#map=17/46.9438/10.3600",
+    "https://www.sno.co.uk/blog/?p=7353"
+   ]
+  },
+  {
+   "name": "Samnaun-Ravaisch cable-car valley station (Twinliner double-decker + Luftseilbahn Samnaun)",
+   "kind": "station",
+   "village": "Samnaun",
+   "where": "Bergbahnstrasse 7, Ravaisch, 1,778-1,788 m, on the valley floor below the hamlet",
+   "lat": 46.9514102,
+   "lon": 10.3747362,
+   "look": null,
+   "notes": "Both cable cars to the Alp Trider Sattel start here; free tarmac/gravel parking at the station; bus stop 'Bergbahnen' 46.9511566,10.3745062. Medical practice / pharmacy 'Bergpraxis' beside it. Building look: not researched here (see lifts file).",
+   "confidence": "high (position)",
+   "sources": [
+    "https://www.openstreetmap.org/way/138957401",
+    "https://www.openstreetmap.org/node/247909408",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/test-result/arrival-parking/",
+    "https://de.wikipedia.org/wiki/Samnaun"
+   ]
+  },
+  {
+   "name": "Ravaisch hamlet",
+   "kind": "other",
+   "village": "Samnaun",
+   "where": "1,799 m, on a sunny terrace just north-west of the cable-car station",
+   "lat": 46.9522143,
+   "lon": 10.3718255,
+   "look": "Chalet hotels in white render with brown timber gables and wooden balconies full of red flowers, stepped up a green slope above the turquoise-grey Schergenbach stream with its grey gravel bed and stone embankment.",
+   "notes": "Colour/shape read by the researcher from the cited Wikimedia Commons photo (not from a text description). (photo filed in Commons category 'Ravaisch'). Hotels: Sonneck 46.9521593,10.3710216; Soldanella (Crestasweg 4) 46.9523327,10.3705469; Homann 46.9516429,10.3708953; Sot Punt ski rental 46.9507786,10.3717975. Petrol: Migrol 46.9482689,10.366381, Socar 46.9479904,10.3666863 between Ravaisch and Samnaun Dorf.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.openstreetmap.org/node/1523296405",
+    "https://commons.wikimedia.org/wiki/File:Samnaun01.jpg"
+   ]
+  },
+  {
+   "name": "Laret hamlet",
+   "kind": "other",
+   "village": "Samnaun",
+   "where": "1,731 m, between Plan and Compatsch, on a spur above the valley road",
+   "lat": 46.9600753,
+   "lon": 10.3960222,
+   "look": "Tight cluster of ~40 houses: plain white/cream rendered 3-4 storey houses mixed with dark-brown old timber barns; roofs grey metal/slate with a few rust-red; the valley road (Talstrasse) curves below it; larch/spruce forest around.",
+   "notes": "Colour/shape read by the researcher from the cited Wikimedia Commons photo (not from a text description). Shell station 46.9591371,10.3970489; Sennerei (dairy shop) 46.9589912,10.3979615; Hotel Laret 46.9595332,10.3958601.",
+   "confidence": "medium-high",
+   "sources": [
+    "https://www.openstreetmap.org/node/289026827",
+    "https://commons.wikimedia.org/wiki/File:Laret_2024a.jpg"
+   ]
+  },
+  {
+   "name": "Compatsch: Pfarrkirche St. Jakob + village",
+   "kind": "church",
+   "village": "Samnaun",
+   "where": "Kirchweg 16, Compatsch (1,715 m), the lowest Swiss village of the valley",
+   "lat": 46.9603339,
+   "lon": 10.4032934,
+   "look": "White roughcast church with a steep plain gable facade: round-arched windows with RED frames, a sage-GREEN double door in a rusticated plaster portal, a niche with a red-robed statue of St James, cartouche 'Soli Deo honor et gloria ... erw. 1847', iron cross on the gable; slim tower behind with a very pointed needle spire in dark grey-brown shingles and a gold ball + cross.",
+   "notes": "Colour/shape read by the researcher from the cited Wikimedia Commons photo (not from a text description). Also in Compatsch: Gemeindeverwaltung (Kirchweg 25) 46.9598721,10.4033076; school 46.9597993,10.4010212; Alpenquell bath (Alpenquellweg 37) 46.9595774,10.401896; Rechsteiner cafe-bakery 46.9599577,10.4022678.",
+   "confidence": "medium-high",
+   "sources": [
+    "https://www.openstreetmap.org/way/138957205",
+    "https://commons.wikimedia.org/wiki/Category:Katholische_Pfarrkirche_St._Jakob_(Kirchweg_16,_Samnaun-Compatsch)"
+   ]
+  },
+  {
+   "name": "Plan hamlet + Talmuseum; Spissermuehle customs",
+   "kind": "other",
+   "village": "Samnaun",
+   "where": "Plan 1,725 m between Ravaisch and Laret; Spissermuehle (1,519 m) is the valley entrance with the customs office",
+   "lat": 46.9565309,
+   "lon": 10.3845935,
+   "look": null,
+   "notes": "Talmuseum Samnaun / Chasa Retica: Plan Strasse 22 (46.9564872,10.3849899). Zollamt Spissermuehle 46.9606471,10.4223546. Order of villages going UP the valley: Spissermuehle -> Compatsch (1,715) -> Laret (1,731) -> Plan (1,725) -> Ravaisch (1,799) -> Samnaun Dorf (1,846).",
+   "confidence": "high (positions, OSM elevations)",
+   "sources": [
+    "https://www.openstreetmap.org/node/363885444",
+    "https://www.openstreetmap.org/node/1797002772",
+    "https://www.openstreetmap.org/way/343224173",
+    "https://de.wikipedia.org/wiki/Samnaun"
+   ]
+  }
+ ],
+ "streets": [
+  {
+   "name": "Dorfstrasse (Ischgl)",
+   "description": "The spine of the village, about 1.6 km, running SW -> NE along the south bank parallel to the river. Starts at the hamlet Paznaun/Pasnatsch in the west (c. 47.0067,10.2832, house numbers 120+), passes the Trofana Royal / Trofana Alm (95/91), the Silvrettabahn at Silvrettaplatz, Hotel Post (67), the Dorftunnel entrance + church (c. no. 63-57), tourist office (43), then bends east past the Gemeindeamt (24), Madlein, Billa and crosses the Fimbabach by a bridge at Niki's Stadl (16) to rejoin the B188 at the BP station (47.0160,10.2972). House numbers DEcrease from west to east. The central part (from about no. 92 to no. 30) is tagged living_street (pedestrian-priority zone), closed to traffic 23:00-06:00 on the east section. Surface: grey stone setts/paving in the centre (2009 photo), asphalt elsewhere. Lined almost continuously by 4-6 storey hotels with shops on the ground floor and ornate street lamps with bell-shaped shades.",
+   "sources": [
+    "https://www.openstreetmap.org/way/230455405",
+    "https://www.openstreetmap.org/way/367228401",
+    "https://www.openstreetmap.org/way/29791830",
+    "https://www.openstreetmap.org/way/56001413",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2009_town.jpg"
+   ]
+  },
+  {
+   "name": "Paznauntalstrasse B188 (Silvretta federal road)",
+   "description": "The valley through-road. Bypasses the centre on the north side along the Trisanna: past the Silvretta car parks and Silvrettabahn (c. 47.0105,10.2876), over the river (bridge 47.0124,10.2889), past the Parking Lounge / bus terminal (47.0145,10.2921), bridges at 47.0151,10.2933 and 47.0157,10.2956, then into avalanche-protection tunnels at both ends of the village (down-valley portal c. 47.0185,10.3015; up-valley c. 46.9984,10.2693). In winter the Paznaun valley is a dead end (Silvretta pass road closed).",
+   "sources": [
+    "https://www.openstreetmap.org/way/25952822",
+    "https://www.openstreetmap.org/way/137093938",
+    "https://www.openstreetmap.org/way/23167184",
+    "https://www.openstreetmap.org/way/56980512",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/test-result/arrival-parking/"
+   ]
+  },
+  {
+   "name": "Silvrettaplatz",
+   "description": "Short street + forecourt in front of the Silvrettabahn valley station (c. 47.0100,10.2883); addresses: 2 = station / Silvretta Sports, 3 = Hotel 24 Steps, 5 = Astoria, 7 = Ferienglueck / Hexenkueche. Kuhstall and fire & ice face it.",
+   "sources": [
+    "https://www.openstreetmap.org/way/29355654",
+    "https://www.openstreetmap.org/way/232798540"
+   ]
+  },
+  {
+   "name": "Fimbabahnweg",
+   "description": "Short lane in the east part (c. 47.0128,10.2941) leading from Dorfstrasse up to the Pardatschgratbahn (no. 1) and on towards the Fimbabahn; no. 4 Hotel Elizabeth + Schatzi Bar, no. 6 Prenner / Aurikel Corso, no. 8 Hotel Fliana.",
+   "sources": [
+    "https://www.openstreetmap.org/way/48086694",
+    "https://www.openstreetmap.org/node/2234565918"
+   ]
+  },
+  {
+   "name": "Kirchenweg / Oberer Kirchenweg / St. Nikolausweg / Eggerweg",
+   "description": "The upper terrace of the village around the church (c. 47.0113-47.0122, 10.2909-10.2922): Kirchenweg climbs from Dorfstrasse (Goldener Adler, no. 19) past the church to Garni St. Nikolaus (no. 8); Eggerweg runs behind the Kulturzentrum north to the fire station (no. 1) and kindergarten (no. 4); St. Nikolausweg leads to the primary school.",
+   "sources": [
+    "https://www.openstreetmap.org/way/29791846",
+    "https://www.openstreetmap.org/way/48086696",
+    "https://www.openstreetmap.org/way/48086712",
+    "https://www.openstreetmap.org/way/48086687"
+   ]
+  },
+  {
+   "name": "Galfeisweg / Florianplatz / Madleinweg / Muehlweg / Bichlweg / Brunnenweg",
+   "description": "East quarter 'Prenner' around the Pardatschgratbahn: Galfeisweg (Kitzloch at no. 3; short tunnel under the piste), Florianplatz (Billa no. 6, Hotel Nevada no. 2, car park P3), Madleinweg (Hotel Madlein), Bichlweg and Brunnenweg (guesthouses on the slope between church and Fimbabahn).",
+   "sources": [
+    "https://www.openstreetmap.org/way/41506280",
+    "https://www.openstreetmap.org/way/48086722",
+    "https://www.openstreetmap.org/way/48086719",
+    "https://www.openstreetmap.org/way/48086699",
+    "https://www.openstreetmap.org/way/48086715"
+   ]
+  },
+  {
+   "name": "Brandweg / Trisannaweg / Bachweg / Persuttweg / Centerweg",
+   "description": "North side: Trisannaweg follows the river by the car parks and crosses it (bridge 47.0125,10.2885); Brandweg leads to the Silvretta Therme (no. 2) and the hamlet Brand; Bachweg, Persuttweg and Centerweg are the lanes between Dorfstrasse and the B188 in the lower centre (Trofana Alpin, Hotel Daniel, Germania, Arosa).",
+   "sources": [
+    "https://www.openstreetmap.org/way/29792100",
+    "https://www.openstreetmap.org/way/54793986",
+    "https://www.openstreetmap.org/way/29791897",
+    "https://www.openstreetmap.org/way/29355632",
+    "https://www.openstreetmap.org/way/29792026"
+   ]
+  },
+  {
+   "name": "Persuraweg / Stoeckwaldweg / Kalvarienweg",
+   "description": "South (mountain) side above Dorfstrasse between the Silvrettabahn and the church: Persuraweg (living street), Stoeckwaldweg up to the Mathias Schmid Museum (no. 33), Kalvarienweg to the calvary.",
+   "sources": [
+    "https://www.openstreetmap.org/way/242253580",
+    "https://www.openstreetmap.org/way/123207106"
+   ]
+  },
+  {
+   "name": "Maria Schnee Weg / Pasnatschweg / Paznaunweg / Pischweg",
+   "description": "West end hamlets Pasnatsch and Paznaun (c. 47.0075-47.0082, 10.2816-10.2852) around the Maria Schnee chapel; Paznaunweg crosses the Trisanna on a small bridge (47.0076,10.2823).",
+   "sources": [
+    "https://www.openstreetmap.org/way/327483813",
+    "https://www.openstreetmap.org/way/29791928",
+    "https://www.openstreetmap.org/way/41519512",
+    "https://www.openstreetmap.org/way/41519513"
+   ]
+  },
+  {
+   "name": "St. Antoniusweg / Unterer Nederweg / Silvrettastrasse (north-east quarter)",
+   "description": "North bank, east of the Fimbabach confluence (c. 47.016-47.018, 10.294-10.298): quieter hotel/guesthouse quarter (Hotel Castel, Bernina, Ida, The Hotel, Hotel Ischgl).",
+   "sources": [
+    "https://www.openstreetmap.org/way/29792178",
+    "https://www.openstreetmap.org/way/175460135"
+   ]
+  },
+  {
+   "name": "Samnaun: Talstrasse",
+   "description": "The single valley road linking the five villages from Spissermuehle (customs, 1,519 m) up past Compatsch, Laret, Plan and Ravaisch to Samnaun Dorf, where it becomes Dorfstrasse.",
+   "sources": [
+    "https://www.openstreetmap.org/#map=14/46.9530/10.3850",
+    "https://de.wikipedia.org/wiki/Samnaun"
+   ]
+  },
+  {
+   "name": "Samnaun Dorf: Dorfstrasse",
+   "description": "Duty-free shopping street (c. 46.9420-46.9458, 10.3570-10.3625): no. 3 Free-Shop Fadrina, 4 guest info, 5 Hangl Samnaunia, 6 Rechsteiner, 7 Haus Carolin, 9 Hotel Post, 12 Cristal Shoppingcenter, 14 + 17 Zegg, 23 Shopping Nevada, 30 Chasa Montana, 33 Kapelle Maria Hilf, 40 Plangger, 48 Samnaunerhof. Side streets: Votlasstrasse, Suedstrasse, Musellastrasse, Motnaidastrasse.",
+   "sources": [
+    "https://www.samnaun.ch/sites/samnaun/files/2021-08/Einkaufsf%C3%BChrer%202020.pdf",
+    "https://www.openstreetmap.org/#map=17/46.9438/10.3600"
+   ]
+  },
+  {
+   "name": "Samnaun-Ravaisch: Bergbahnstrasse / Ravaisch Strasse / Pozstrasse",
+   "description": "Bergbahnstrasse leads from the Talstrasse to the cable-car station (no. 7); Ravaisch Strasse and Pozstrasse climb into the hamlet.",
+   "sources": [
+    "https://www.openstreetmap.org/way/138957401"
+   ]
+  },
+  {
+   "name": "Samnaun-Compatsch: Kirchweg / Compatsch Strasse / Schulstrasse",
+   "description": "Kirchweg passes the parish church (no. 16) and the municipal office (no. 25); Schulstrasse the school and library; Obere/Untere Gasse are the old village lanes.",
+   "sources": [
+    "https://www.openstreetmap.org/way/138957205"
+   ]
+  }
+ ],
+ "character": [
+  {
+   "fact": "Linear valley village at 1,377 m: a dense strip about 1.5 km long and only 200-300 m wide on the SOUTH bank of the Trisanna, squeezed between the river/bypass road and the steep forested ski slope. Steep dark spruce forest rises directly behind the last row of houses on both valley sides.",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ischgl",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2020_(7).jpg"
+   ]
+  },
+  {
+   "fact": "Layout west -> east: hamlets Paznaun/Pasnatsch with Maria Schnee chapel -> Trofana Royal / Trofana Alm / Champagnerhuette (valley run 1 ends here) -> Silvrettabahn at Silvrettaplatz with Kuhstall, big open car parks across the B188 -> Hotel Post -> church on its terrace with the Dorftunnel entrance below -> Fimbabahn (hidden against the slope) -> Pardatschgratbahn with Schatzi / Elizabeth / Niki's Stadl at the foot of the Prennerhang -> Florian car park, BP station. North bank: Silvretta Therme and hamlet Brand; Parking Lounge + bus terminal on the B188.",
+   "sources": [
+    "https://www.openstreetmap.org/#map=16/47.0115/10.2910",
+    "https://www.sno.co.uk/blog/?p=7353"
+   ]
+  },
+  {
+   "fact": "Three valley stations: Silvrettabahn in the west-centre, Fimbabahn and Pardatschgratbahn about 450-500 m further east, 110 m from each other. They are tied together underground: Dorftunnel (moving walkway, ~200 m, Dorfstrasse <-> Fimbabahn, lift up to the church/Kulturzentrum midway) and Prenner tunnel (escalators, garage/bus terminal <-> Pardatschgratbahn).",
+   "sources": [
+    "https://www.openstreetmap.org/way/137094192",
+    "https://www.openstreetmap.org/way/392973771",
+    "https://remontees-mecaniques.net/bdd/reportage-tcd8-fimbabahn-doppelmayr-6997.html",
+    "https://structurae.net/products-services/construction-of-prenner-pedestrian-tunnel-in-ischgl-austria"
+   ]
+  },
+  {
+   "fact": "Buildings: almost entirely hotels of 4-6 storeys built wall to wall (the highest density of four-star hotels in Austria). Typical Tyrolean 'big chalet' form: wide low-pitched gable roofs with deep eaves, white / cream / pastel-yellow / salmon rendered lower floors, brown timber-clad upper floors, continuous carved wooden balconies, round corner bays and little turrets, painted or sgraffito facade ornament. A few modern flat/cubic buildings with larch slats and glass.",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ischgl",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2009_town.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2009_town2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2009_kuhstall.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2009_hexenkuche.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2009_fireandice.jpg"
+   ]
+  },
+  {
+   "fact": "Roof colours seen from above (summer panorama): a mix dominated by GREY (standing-seam metal and grey tiles, light to anthracite), with some dark brown and a minority of terracotta / copper-red roofs. In winter everything is white with the yellow church and green spire standing out. Colours read from photos, not from text.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Ischgl_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2020_(7).jpg",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_town.JPG"
+   ]
+  },
+  {
+   "fact": "The church is the only tall vertical accent: pale yellow body, very slim tower with green needle spire, roughly in the middle of the built-up strip and slightly raised.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Kircheischgl1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2020_(7).jpg",
+    "https://de.wikipedia.org/wiki/Pfarrkirche_Ischgl"
+   ]
+  },
+  {
+   "fact": "Apres-ski furniture: rustic old-wood huts squeezed in front of the hotels, big square parasol-umbrella bars (yellow in 2009, blue + dark grey/black in 2023 photos), figures on roofs as trademarks (cow with beer mug = Kuhstall, witch = Hexenkueche, green ibex = Champagnerhuette, carved bear = Trofana Alm).",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2009_kuhstall.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2009_hexenkuche.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2009_romantichutten.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2009_trofana.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_-_Silvrettabahn,_2023.jpg"
+   ]
+  },
+  {
+   "fact": "Gondola lines pass low over the hotel roofs: Silvrettabahn cabins (dark grey/black with tinted glass and a graphic logo) are seen directly above Hotel Yscla; two parallel cabin lines (Fimbabahn + Silvrettabahn) with black cabins climb the same slope.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2009_town2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_-_Silvrettabahn_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fimba-_und_Silvrettabahn_Ischgl.jpg"
+   ]
+  },
+  {
+   "fact": "New big-volume landmarks at the edges: champagne-coloured stainless-steel Silvretta Therme (2022) on the north bank; curved glass 3-S station (2014) in the east; long concrete Parking Lounge with relief panels (2015) on the bypass; green-roofed Kulturzentrum (2013) by the church.",
+   "sources": [
+    "https://www.outokumpu.com/en/expertise/2024/case-silvretta-therme",
+    "https://commons.wikimedia.org/wiki/File:3-S_Pardatschgratbahn_-_Ischgl,_2023.jpg",
+    "https://commons.wikimedia.org/wiki/File:Parkhaus_in_Ischgl.jpeg",
+    "https://www.archdaily.com/596274/kulturzentrum-ischgl-parc-architekten"
+   ]
+  },
+  {
+   "fact": "'Top of the Mountain': no permanent stage in the village. The Opening Concert (end of November) is on the Silvretta car park opposite the Silvrettabahn; Easter/Spring/Closing concerts are on the Idalp at ~2,300 m.",
+   "sources": [
+    "https://www.tips.at/nachrichten/oesterreich/oesterreich-welt/743939-westlife-begeistern-16-000-fans-beim-skiopening-in-ischgl",
+    "https://www.tirol.at/aktivitaeten/events/alle-events/easter-concert-ischgl"
+   ]
+  },
+  {
+   "fact": "Samnaun: five small villages strung along one road in a high side valley (Compatsch 1,715 m, Laret 1,731 m, Plan 1,725 m, Ravaisch 1,799 m, Samnaun Dorf 1,846 m); duty-free since 1892, ~40 duty-free shops, several petrol stations. Engadine look: white rendered houses with painted/sgraffito ornament, wooden balconies with red geraniums, grey slate roofs, dark timber barns in Laret; the cable cars leave from Ravaisch, not from Samnaun Dorf. No road link to Ischgl (about 80 km by car via Landeck).",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Samnaun",
+    "https://commons.wikimedia.org/wiki/File:Samnaun_Dorf.jpg",
+    "https://commons.wikimedia.org/wiki/File:Blick_ins_Zentrum_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:Laret_2024a.jpg",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/test-result/arrival-parking/",
+    "https://www.samnaun.ch/en/duty-free-shopping/history-samnaun"
+   ]
+  }
+ ],
+ "not_found": [
+  "Facade colours of Hotel Trofana Royal, Elizabeth Arthotel, Hotel Madlein, Hotel Post: no text description found (only Yscla, Silvretta/'Sporthotel', Schlosshotel, Ferienglueck could be read from free photos).",
+  "Exterior colours of Schatzi Bar, Niki's Stadl, Kitzloch, Nevada Alm.",
+  "Building look of the Fimbabahn valley station and interior look of the Dorftunnel / Prenner tunnel portals.",
+  "Exact stage position on the Silvretta car park for the Opening Concert.",
+  "'Der Pionier' sculpture: only OSM tags (name, artist Christian Zangerl); material/look unknown.",
+  "Capacities of P1/P2/P3 car parks; Parking Lounge capacity is contradictory (600+ vs ~150).",
+  "Look of the Twinliner valley station building in Samnaun-Ravaisch (left to the lifts research)."
+ ]
+}

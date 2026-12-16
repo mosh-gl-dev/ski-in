@@ -1,0 +1,35 @@
+{
+ "_about": "Fronts seen on photos; points checked against IGN BD TOPO buildings",
+ "houses": [
+  {
+   "name": "La Bergerie",
+   "lat": 45.577719,
+   "lon": 6.893447,
+   "floors": 3,
+   "wall": "#8f887c",
+   "roof": "gable",
+   "roofc": "#8e8a84",
+   "style": "balcony"
+  },
+  {
+   "name": "L'Étoile des Cimes west",
+   "lat": 45.579426,
+   "lon": 6.893808,
+   "floors": 7,
+   "wall": "#efe4bd",
+   "roof": "gable",
+   "roofc": "#a3a29b",
+   "style": "balcony"
+  },
+  {
+   "name": "L'Étoile des Cimes east",
+   "lat": 45.579263,
+   "lon": 6.894169,
+   "floors": 7,
+   "wall": "#efe4bd",
+   "roof": "gable",
+   "roofc": "#a3a29b",
+   "style": "balcony"
+  }
+ ]
+}

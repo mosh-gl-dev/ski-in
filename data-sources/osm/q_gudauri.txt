@@ -1,0 +1,27 @@
+[out:json][timeout:170];
+(
+  way["building"](42.42,44.40,42.60,44.58);
+  relation["building"](42.42,44.40,42.60,44.58);
+  way["highway"](42.42,44.40,42.60,44.58);
+  way["waterway"](42.42,44.40,42.60,44.58);
+  way["natural"~"wood|water|scree|bare_rock|glacier|cliff|scrub"](42.42,44.40,42.60,44.58);
+  relation["natural"~"wood|water|glacier"](42.42,44.40,42.60,44.58);
+  way["landuse"~"forest|reservoir|meadow"](42.42,44.40,42.60,44.58);
+  relation["landuse"~"forest"](42.42,44.40,42.60,44.58);
+  node["aerialway"](42.42,44.40,42.60,44.58);
+  way["aerialway"](42.42,44.40,42.60,44.58);
+  node["amenity"](42.42,44.40,42.60,44.58);
+  node["shop"](42.42,44.40,42.60,44.58);
+  node["tourism"](42.42,44.40,42.60,44.58);
+  node["natural"~"peak|saddle"](42.42,44.40,42.60,44.58);
+  node["man_made"](42.42,44.40,42.60,44.58);
+  way["man_made"](42.42,44.40,42.60,44.58);
+  node["historic"](42.42,44.40,42.60,44.58);
+  way["historic"](42.42,44.40,42.60,44.58);
+  node["place"](42.42,44.40,42.60,44.58);
+  way["leisure"](42.42,44.40,42.60,44.58);
+  node["highway"="bus_stop"](42.42,44.40,42.60,44.58);
+  way["power"="line"](42.42,44.40,42.60,44.58);
+  way["barrier"](42.42,44.40,42.60,44.58);
+);
+out tags geom;

@@ -5,21 +5,24 @@ import kotlin.math.abs
 
 /** Where the phone is relative to the ski areas of the world. */
 enum class Zone(
-    /** The sampling interval may not be shorter than this (0 = no floor: today's 1 s / 15 s logic alone decides). */
+    /**
+     * The sampling interval may not be shorter than this. 0 = no floor: the motion of the phone alone decides,
+     * and only there every fix of a moving phone is recorded; elsewhere one in ten minutes is.
+     */
     val floorIntervalMs: Long,
 ) {
     /** In a resort (outline + buffer), or skiing somewhere the database does not know: full rate. */
     INSIDE(0L),
 
     /**
-     * Within a short drive of a resort: full rate as well (no floor). Some stored outlines cover only a
-     * part of their resort, so "near" may well be ON the mountain, and the hotel, the car park and the
-     * valley station belong to the ski day. The adaptive rest mode (15 s while standing) still applies.
+     * Within a short drive of a resort: a look every minute, so that arriving is noticed at once and a ski
+     * day outside every outline shows in the altitude ([SkiMotion]). (Measured on the Europe pack: 99.9 % of
+     * the points of all pistes and lifts lie within the 2 km around an outline that count as INSIDE.)
      */
-    NEAR(0L),
+    NEAR(60_000L),
 
-    /** Nowhere near a ski area: a sparse heartbeat, one fix a minute. Never zero. */
-    FAR(60_000L),
+    /** Nowhere near a ski area: a sparse heartbeat, one fix in ten minutes. Never zero. */
+    FAR(600_000L),
 }
 
 /** One classification of a position. */
@@ -159,7 +162,7 @@ class SkiMotion {
  * The resort-aware sampling state machine (pure, single-threaded, monotonic clock in ms).
  *
  * It only ever picks a FLOOR for the sampling interval: [Zone.INSIDE] = no floor (exactly the
- * behaviour without this class), [Zone.NEAR] = no floor either (near a resort is treated like the resort), [Zone.FAR] = 60 s. It never stops sampling.
+ * behaviour without this class), [Zone.NEAR] = a minute, [Zone.FAR] = ten minutes. It never stops sampling.
  *
  * FAIL OPEN: whenever the position cannot be judged - no index yet, the classifier throws, no fix
  * for [UNKNOWN_AFTER_MS], only fixes with a hopeless accuracy - the zone is INSIDE.
@@ -287,8 +290,7 @@ class SamplingPolicy(private val classify: (lat: Double, lon: Double, previous: 
             reason = why
             return null
         }
-        // (INSIDE, NEAR, FAR are declared from the densest to the sparsest; NEAR and INSIDE share the full
-        // rate today, the order still decides which way needs no confirmation)
+        // (INSIDE, NEAR, FAR are declared from the densest to the sparsest)
         val denser = target.ordinal < zone.ordinal
         if (!denser && !immediate) {
             // (the position is known again: whatever made us fail open is over, the rest is only confirmation)
@@ -313,7 +315,8 @@ class SamplingPolicy(private val classify: (lat: Double, lon: Double, previous: 
         const val EVAL_MS = 30_000L
         const val CONFIRM_EVALS = 3
         const val CONFIRM_MS = 90_000L
-        const val UNKNOWN_AFTER_MS = 5 * 60 * 1000L
+        /** (Longer than two of the intervals of [Zone.FAR]: one late fix is not a lost position.) */
+        const val UNKNOWN_AFTER_MS = 25 * 60 * 1000L
         const val MAX_ACC_M = 500f
 
         const val REASON_START = "start"

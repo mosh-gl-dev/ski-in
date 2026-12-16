@@ -1,0 +1,270 @@
+{
+ "key": "lac_blanc",
+ "id": "c0fe46a725cd",
+ "title": "Lac Blanc – Col des Bagenelles",
+ "he": "לאק בלאן",
+ "km": 15.0,
+ "also": [
+  "Lac Blanc",
+  "Le Col des Bagenelles"
+ ],
+ "villages": [
+  "Le Bonhomme",
+  "Le Valtin",
+  "Orbey",
+  "Plainfaing",
+  "Soultzeren",
+  "La Croix-aux-Mines",
+  "Sainte-Marie-aux-Mines"
+ ],
+ "web": "https://www.lac-blanc.com",
+ "middle": [
+  48.16585,
+  7.09332
+ ],
+ "heights_m": [
+  855.4,
+  1205.1
+ ],
+ "box": {
+  "south": 48.1323,
+  "north": 48.1994,
+  "west": 7.0741,
+  "east": 7.1126
+ },
+ "lifts": [
+  {
+   "name": "Montjoie",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1193,
+   "from_m": 856,
+   "to_m": 1153,
+   "a": [
+    48.146,
+    7.07705
+   ],
+   "b": [
+    48.1368,
+    7.08528
+   ]
+  },
+  {
+   "name": "Montjoie",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 968,
+   "from_m": 864,
+   "to_m": 1126,
+   "a": [
+    48.14541,
+    7.07735
+   ],
+   "b": [
+    48.13768,
+    7.08333
+   ]
+  },
+  {
+   "name": "Tinfronce",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 849,
+   "from_m": 986,
+   "to_m": 1183,
+   "a": [
+    48.14285,
+    7.08298
+   ],
+   "b": [
+    48.13897,
+    7.09262
+   ]
+  },
+  {
+   "name": "Carrefour 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 519,
+   "from_m": 1141,
+   "to_m": 1205,
+   "a": [
+    48.13693,
+    7.08376
+   ],
+   "b": [
+    48.13232,
+    7.08484
+   ]
+  },
+  {
+   "name": "Carrefour 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 509,
+   "from_m": 1141,
+   "to_m": 1203,
+   "a": [
+    48.13694,
+    7.08386
+   ],
+   "b": [
+    48.13242,
+    7.08492
+   ]
+  },
+  {
+   "name": "Lac Blanc",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 430,
+   "from_m": 1091,
+   "to_m": 1195,
+   "a": [
+    48.13268,
+    7.091
+   ],
+   "b": [
+    48.13291,
+    7.08551
+   ]
+  },
+  {
+   "name": "Bichettes",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 305,
+   "from_m": 1153,
+   "to_m": 1193,
+   "a": [
+    48.13536,
+    7.08798
+   ],
+   "b": [
+    48.13315,
+    7.08555
+   ]
+  },
+  {
+   "name": "Tricky Track",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 254,
+   "from_m": 1066,
+   "to_m": 1111,
+   "a": [
+    48.14018,
+    7.08602
+   ],
+   "b": [
+    48.13807,
+    7.08734
+   ]
+  },
+  {
+   "name": "Baby",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 208,
+   "from_m": 1154,
+   "to_m": 1172,
+   "a": [
+    48.13643,
+    7.08561
+   ],
+   "b": [
+    48.13458,
+    7.08602
+   ]
+  },
+  {
+   "name": "Tricky Track",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 103,
+   "from_m": 1120,
+   "to_m": 1144,
+   "a": [
+    48.13774,
+    7.08756
+   ],
+   "b": [
+    48.13688,
+    7.08809
+   ]
+  },
+  {
+   "name": "Tricky Track",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 40,
+   "from_m": 1111,
+   "to_m": 1120,
+   "a": [
+    48.13807,
+    7.08734
+   ],
+   "b": [
+    48.13774,
+    7.08756
+   ]
+  }
+ ],
+ "runs": [
+  "Aire de Freestyle (intermediate)",
+  "Baby (novice)",
+  "Bichettes (novice)",
+  "Blanche Crête (intermediate)",
+  "Brimbelle (intermediate)",
+  "Carrefour 1 (novice)",
+  "Carrefour 2 (novice)",
+  "Combe (advanced)",
+  "Jardin d'Enfants (novice)",
+  "Jules Fréchard (novice)",
+  "Jules Fréchard, La Tête des Chats, La Graine Johé (novice)",
+  "La Graine Johé (intermediate)",
+  "La Tête des Chats (easy)",
+  "La Tête des Chats, La Graine Johé (easy)",
+  "Maze (easy)",
+  "Monjoie (intermediate)",
+  "Sapinette (novice)",
+  "Saubette (intermediate)",
+  "Stade de Stalom (intermediate)",
+  "Tinfronce (intermediate)",
+  "Violette (intermediate)",
+  "Zone ludique (novice)"
+ ]
+}

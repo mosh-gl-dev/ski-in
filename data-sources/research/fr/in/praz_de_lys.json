@@ -1,0 +1,540 @@
+{
+ "key": "praz_de_lys",
+ "id": "94dbf2cb06d1",
+ "title": "Praz de Lys – Sommand",
+ "he": "פרה דה ליס – סומאן",
+ "km": 47.5,
+ "also": [
+  "Praz de Lys Sommand",
+  "Praz de Lys",
+  "Sommand",
+  "Taninges",
+  "Mieussy"
+ ],
+ "villages": [
+  "Mieussy",
+  "Taninges"
+ ],
+ "web": "https://www.prazdelys-sommand.com/",
+ "middle": [
+  46.14755,
+  6.5709
+ ],
+ "heights_m": [
+  1245.8,
+  1960
+ ],
+ "box": {
+  "south": 46.1292,
+  "north": 46.1659,
+  "west": 6.538,
+  "east": 6.6038
+ },
+ "lifts": [
+  {
+   "name": "Haut Fleury",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1606,
+   "from_m": 1481,
+   "to_m": 1960,
+   "a": [
+    46.14793,
+    6.58431
+   ],
+   "b": [
+    46.14808,
+    6.56348
+   ]
+  },
+  {
+   "name": "Col de Sommand",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1481,
+   "from_m": 1427,
+   "to_m": 1782,
+   "a": [
+    46.16157,
+    6.5566
+   ],
+   "b": [
+    46.15242,
+    6.57055
+   ]
+  },
+  {
+   "name": "Platière",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1227,
+   "from_m": 1416,
+   "to_m": 1653,
+   "a": [
+    46.15601,
+    6.5502
+   ],
+   "b": [
+    46.14631,
+    6.54754
+   ]
+  },
+  {
+   "name": "Pierre Rouge",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1102,
+   "from_m": 1538,
+   "to_m": 1778,
+   "a": [
+    46.16246,
+    6.57077
+   ],
+   "b": [
+    46.15256,
+    6.57068
+   ]
+  },
+  {
+   "name": "Hôtel",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 913,
+   "from_m": 1331,
+   "to_m": 1496,
+   "a": [
+    46.13538,
+    6.59715
+   ],
+   "b": [
+    46.14274,
+    6.59219
+   ]
+  },
+  {
+   "name": "Praz l'Évèque",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 879,
+   "from_m": 1246,
+   "to_m": 1620,
+   "a": [
+    46.15569,
+    6.59139
+   ],
+   "b": [
+    46.16,
+    6.58184
+   ]
+  },
+  {
+   "name": "Planey",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 799,
+   "from_m": 1349,
+   "to_m": 1525,
+   "a": [
+    46.13462,
+    6.59556
+   ],
+   "b": [
+    46.13011,
+    6.59403
+   ]
+  },
+  {
+   "name": "Téléski d'Écherus",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 776,
+   "from_m": 1397,
+   "to_m": 1678,
+   "a": [
+    46.14516,
+    6.53801
+   ],
+   "b": [
+    46.14372,
+    6.54786
+   ]
+  },
+  {
+   "name": "Brésy",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 775,
+   "from_m": 1421,
+   "to_m": 1607,
+   "a": [
+    46.13803,
+    6.59078
+   ],
+   "b": [
+    46.14088,
+    6.58165
+   ]
+  },
+  {
+   "name": "Véran",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 766,
+   "from_m": 1442,
+   "to_m": 1726,
+   "a": [
+    46.15118,
+    6.58251
+   ],
+   "b": [
+    46.15376,
+    6.57329
+   ]
+  },
+  {
+   "name": "Mouille Noire",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 572,
+   "from_m": 1424,
+   "to_m": 1585,
+   "a": [
+    46.15574,
+    6.55157
+   ],
+   "b": [
+    46.15291,
+    6.55775
+   ]
+  },
+  {
+   "name": "Roy",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 556,
+   "from_m": 1499,
+   "to_m": 1702,
+   "a": [
+    46.14586,
+    6.58138
+   ],
+   "b": [
+    46.14216,
+    6.57653
+   ]
+  },
+  {
+   "name": "Buchilles",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 482,
+   "from_m": 1539,
+   "to_m": 1671,
+   "a": [
+    46.16231,
+    6.57114
+   ],
+   "b": [
+    46.15996,
+    6.57639
+   ]
+  },
+  {
+   "name": "Crintat",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 435,
+   "from_m": 1428,
+   "to_m": 1534,
+   "a": [
+    46.16177,
+    6.55671
+   ],
+   "b": [
+    46.16156,
+    6.56233
+   ]
+  },
+  {
+   "name": "Canevet",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 412,
+   "from_m": 1428,
+   "to_m": 1495,
+   "a": [
+    46.13908,
+    6.59272
+   ],
+   "b": [
+    46.14267,
+    6.59187
+   ]
+  },
+  {
+   "name": "Chevaly 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 386,
+   "from_m": 1458,
+   "to_m": 1494,
+   "a": [
+    46.14783,
+    6.59219
+   ],
+   "b": [
+    46.14451,
+    6.59072
+   ]
+  },
+  {
+   "name": "Chevaly 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 381,
+   "from_m": 1458,
+   "to_m": 1494,
+   "a": [
+    46.1478,
+    6.59229
+   ],
+   "b": [
+    46.14452,
+    6.5909
+   ]
+  },
+  {
+   "name": "Téléski de Fleury",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 375,
+   "from_m": 1500,
+   "to_m": 1607,
+   "a": [
+    46.16216,
+    6.56468
+   ],
+   "b": [
+    46.15896,
+    6.5662
+   ]
+  },
+  {
+   "name": "Betex",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 368,
+   "from_m": 1499,
+   "to_m": 1564,
+   "a": [
+    46.14563,
+    6.58174
+   ],
+   "b": [
+    46.14234,
+    6.58214
+   ]
+  },
+  {
+   "name": "Farquet",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 325,
+   "from_m": 1425,
+   "to_m": 1470,
+   "a": [
+    46.16293,
+    6.55652
+   ],
+   "b": [
+    46.16327,
+    6.56071
+   ]
+  },
+  {
+   "name": "Jora",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 252,
+   "from_m": 1459,
+   "to_m": 1496,
+   "a": [
+    46.14325,
+    6.59556
+   ],
+   "b": [
+    46.14342,
+    6.5923
+   ]
+  },
+  {
+   "name": "Mary",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 78,
+   "from_m": 1423,
+   "to_m": 1430,
+   "a": [
+    46.16213,
+    6.55596
+   ],
+   "b": [
+    46.16213,
+    6.55697
+   ]
+  },
+  {
+   "name": "Piou Piou",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 36,
+   "from_m": 1419,
+   "to_m": 1419,
+   "a": [
+    46.16164,
+    6.55442
+   ],
+   "b": [
+    46.16197,
+    6.55436
+   ]
+  }
+ ],
+ "runs": [
+  "Accès Bresy (easy)",
+  "Accès Brésy (easy)",
+  "Accès Planey (easy)",
+  "Accès Praz L'Evèque (easy)",
+  "Accès Praz L'Évêque (easy)",
+  "Beuloz (novice)",
+  "Boarder Cross (intermediate)",
+  "Brésy (easy)",
+  "Brésy (intermediate)",
+  "Brésy, retour station (novice)",
+  "Buchilles 1 (Stade de slalom) (easy)",
+  "Buchilles 2 (intermediate)",
+  "Canevet (easy)",
+  "Chevaly (novice)",
+  "Col de Sommand (easy)",
+  "Farquet 1 (novice)",
+  "Farquet 2 (easy)",
+  "Fleury (intermediate)",
+  "Ima (easy)",
+  "Jora (novice)",
+  "L'Hôtel (easy)",
+  "La Combe (intermediate)",
+  "La Combe Perret (advanced)",
+  "La Face (advanced)",
+  "La Platière (intermediate)",
+  "La Traverse (easy)",
+  "La Traverse (nouvelle liaison 2025) (intermediate)",
+  "Le Haut Fleury (expert)",
+  "Le Vélard (advanced)",
+  "Les Betex (easy)",
+  "Les Betex, Brésy (easy)",
+  "Les Betex, Brésy, retour station (novice)",
+  "Les Betex, retour station (novice)",
+  "Les Chamois (advanced)",
+  "Les Chamois (intermediate)",
+  "Les Fattes (easy)",
+  "Les Granges (easy)",
+  "Les Mottes (intermediate)",
+  "Les Mouflons (intermediate)",
+  "Les Prèses (easy)",
+  "Les Sapins (easy)",
+  "Les Terrasse (easy)",
+  "Les Tétras (easy)",
+  "Les Tétras, Les Mouflons (easy)",
+  "Liaison (easy)",
+  "Marmotte (easy)",
+  "Mary (novice)",
+  "Mouille Noire (intermediate)",
+  "Pierres Rouges (easy)",
+  "Piste du Lac (easy)",
+  "Piste du Lac, La Combe (easy)",
+  "Piste du Lac, La Combe, Le Haut Fleury (easy)",
+  "Piste du Lac, Marmotte (easy)",
+  "Planey (Stade de slalom) (advanced)",
+  "Planey (Stade de slalom), Accès Planey (easy)",
+  "Planey (expert)",
+  "Retour Hôtel (easy)",
+  "Retour station (novice)",
+  "Retour station Buchilles (novice)",
+  "Roche Pallud (intermediate)",
+  "Roy (intermediate)",
+  "Roy, La Traverse (easy)",
+  "Snow Park (intermediate)",
+  "Véran (intermediate)",
+  "retour station (novice)",
+  "Écherus (advanced)"
+ ]
+}

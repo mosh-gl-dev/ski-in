@@ -1,0 +1,623 @@
+{
+ "key": "saint_lary",
+ "id": "3867d5b952b2",
+ "title": "Saint-Lary-Soulan",
+ "he": "סן לארי סולאן",
+ "km": 71.3,
+ "also": [
+  "Saint-Lary",
+  "Pla d'Adet",
+  "Espiaube",
+  "Vallée d'Aure",
+  "Saint Lary-Soulan"
+ ],
+ "villages": [
+  "Aragnouet",
+  "Aulon",
+  "Cadeilhan-Trachère",
+  "Saint-Lary-Soulan",
+  "Vielle-Aure",
+  "Vignec"
+ ],
+ "web": null,
+ "middle": [
+  42.83113,
+  0.26275
+ ],
+ "heights_m": [
+  811.5,
+  2474.6
+ ],
+ "box": {
+  "south": 42.8111,
+  "north": 42.8512,
+  "west": 0.2055,
+  "east": 0.32
+ },
+ "lifts": [
+  {
+   "name": "Vignec - Saint-Lary 1700",
+   "ref": null,
+   "type": "gondola",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 2596,
+   "from_m": 813,
+   "to_m": 1647,
+   "a": [
+    42.81982,
+    0.31913
+   ],
+   "b": [
+    42.81514,
+    0.28799
+   ]
+  },
+  {
+   "name": "Pic Lumière",
+   "ref": null,
+   "type": "cable_car",
+   "seats": 47,
+   "bubble": null,
+   "status": "operating",
+   "m": 1893,
+   "from_m": 819,
+   "to_m": 1657,
+   "a": [
+    42.81665,
+    0.32001
+   ],
+   "b": [
+    42.81317,
+    0.29732
+   ]
+  },
+  {
+   "name": "Bouleaux",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1821,
+   "from_m": 1606,
+   "to_m": 2211,
+   "a": [
+    42.81795,
+    0.28664
+   ],
+   "b": [
+    42.81375,
+    0.26509
+   ]
+  },
+  {
+   "name": "Espiaube",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": false,
+   "status": "operating",
+   "m": 1698,
+   "from_m": 1596,
+   "to_m": 2318,
+   "a": [
+    42.82591,
+    0.25808
+   ],
+   "b": [
+    42.82871,
+    0.23763
+   ]
+  },
+  {
+   "name": "Glacier",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1682,
+   "from_m": 2166,
+   "to_m": 2471,
+   "a": [
+    42.83609,
+    0.2261
+   ],
+   "b": [
+    42.85059,
+    0.22035
+   ]
+  },
+  {
+   "name": "Arrouyes",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1677,
+   "from_m": 2037,
+   "to_m": 2325,
+   "a": [
+    42.82856,
+    0.22217
+   ],
+   "b": [
+    42.84356,
+    0.22025
+   ]
+  },
+  {
+   "name": "Corneblanque",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1480,
+   "from_m": 2024,
+   "to_m": 2429,
+   "a": [
+    42.8276,
+    0.21827
+   ],
+   "b": [
+    42.84072,
+    0.21597
+   ]
+  },
+  {
+   "name": "Foret",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1403,
+   "from_m": 1596,
+   "to_m": 2195,
+   "a": [
+    42.82554,
+    0.25769
+   ],
+   "b": [
+    42.81429,
+    0.26543
+   ]
+  },
+  {
+   "name": "Tourette",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1345,
+   "from_m": 2027,
+   "to_m": 2318,
+   "a": [
+    42.82772,
+    0.22054
+   ],
+   "b": [
+    42.82857,
+    0.23697
+   ]
+  },
+  {
+   "name": "Soum de Matte",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1232,
+   "from_m": 1640,
+   "to_m": 2057,
+   "a": [
+    42.8139,
+    0.29012
+   ],
+   "b": [
+    42.81324,
+    0.27506
+   ]
+  },
+  {
+   "name": "Aulon",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1225,
+   "from_m": 2006,
+   "to_m": 2336,
+   "a": [
+    42.83855,
+    0.25083
+   ],
+   "b": [
+    42.84039,
+    0.23603
+   ]
+  },
+  {
+   "name": "Soumaye",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1196,
+   "from_m": 1939,
+   "to_m": 2333,
+   "a": [
+    42.8321,
+    0.24693
+   ],
+   "b": [
+    42.83928,
+    0.23603
+   ]
+  },
+  {
+   "name": "Saboures",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1188,
+   "from_m": 2036,
+   "to_m": 2217,
+   "a": [
+    42.82854,
+    0.22247
+   ],
+   "b": [
+    42.8322,
+    0.23613
+   ]
+  },
+  {
+   "name": "Lac",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1034,
+   "from_m": 1816,
+   "to_m": 2026,
+   "a": [
+    42.82484,
+    0.20714
+   ],
+   "b": [
+    42.82766,
+    0.2192
+   ]
+  },
+  {
+   "name": "Isards",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 771,
+   "from_m": 2051,
+   "to_m": 2341,
+   "a": [
+    42.8275,
+    0.22341
+   ],
+   "b": [
+    42.8237,
+    0.22962
+   ]
+  },
+  {
+   "name": "Lita",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 722,
+   "from_m": 1751,
+   "to_m": 2098,
+   "a": [
+    42.82322,
+    0.25611
+   ],
+   "b": [
+    42.81676,
+    0.25539
+   ]
+  },
+  {
+   "name": "Adet",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 665,
+   "from_m": 1640,
+   "to_m": 1826,
+   "a": [
+    42.81426,
+    0.28933
+   ],
+   "b": [
+    42.81229,
+    0.28164
+   ]
+  },
+  {
+   "name": "Garlitz",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 590,
+   "from_m": 1718,
+   "to_m": 1894,
+   "a": [
+    42.81214,
+    0.28678
+   ],
+   "b": [
+    42.81109,
+    0.27969
+   ]
+  },
+  {
+   "name": "Col",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 351,
+   "from_m": 2208,
+   "to_m": 2289,
+   "a": [
+    42.8325,
+    0.23574
+   ],
+   "b": [
+    42.83516,
+    0.23344
+   ]
+  },
+  {
+   "name": "Gentianes",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 324,
+   "from_m": 2031,
+   "to_m": 2093,
+   "a": [
+    42.82792,
+    0.21942
+   ],
+   "b": [
+    42.83075,
+    0.21847
+   ]
+  },
+  {
+   "name": "Baby Merlans",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 312,
+   "from_m": 2029,
+   "to_m": 2060,
+   "a": [
+    42.8279,
+    0.22064
+   ],
+   "b": [
+    42.82818,
+    0.22443
+   ]
+  },
+  {
+   "name": "Ludette",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 305,
+   "from_m": 1658,
+   "to_m": 1718,
+   "a": [
+    42.81294,
+    0.29034
+   ],
+   "b": [
+    42.81248,
+    0.28666
+   ]
+  },
+  {
+   "name": "Kid Park",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 136,
+   "from_m": 1671,
+   "to_m": 1687,
+   "a": [
+    42.8125,
+    0.29076
+   ],
+   "b": [
+    42.81207,
+    0.29232
+   ]
+  },
+  {
+   "name": "École",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 128,
+   "from_m": 1678,
+   "to_m": 1687,
+   "a": [
+    42.8121,
+    0.2943
+   ],
+   "b": [
+    42.81187,
+    0.29276
+   ]
+  },
+  {
+   "name": "Isards",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 97,
+   "from_m": 2038,
+   "to_m": 2051,
+   "a": [
+    42.82761,
+    0.22223
+   ],
+   "b": [
+    42.8275,
+    0.22341
+   ]
+  },
+  {
+   "name": "ESF 2",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 62,
+   "from_m": 1687,
+   "to_m": 1690,
+   "a": [
+    42.81187,
+    0.29225
+   ],
+   "b": [
+    42.81187,
+    0.29149
+   ]
+  },
+  {
+   "name": "Jardin d'Enfants",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 19,
+   "from_m": 1688,
+   "to_m": 1688,
+   "a": [
+    42.81157,
+    0.29208
+   ],
+   "b": [
+    42.81157,
+    0.29231
+   ]
+  }
+ ],
+ "runs": [
+  "Adret (advanced)",
+  "Arbizon (advanced)",
+  "Arbizon 1 (advanced)",
+  "Arbizon 3 (advanced)",
+  "Arrouyes (easy)",
+  "Baby (novice)",
+  "Balcon Mouscades (easy)",
+  "Balcon Mouscades 1 (easy)",
+  "Balcon Mouscades 1 (novice)",
+  "Balcon Mouscades 2 (easy)",
+  "Balcon Mouscades 3 (easy)",
+  "Balcon de Cabanne (easy)",
+  "Balcon de l'Oule (advanced)",
+  "Balcon du Lita (easy)",
+  "Bassia (advanced)",
+  "Bastan (intermediate)",
+  "Bouleaux (easy)",
+  "Cabane (easy)",
+  "Chemin du Garlitz (novice)",
+  "Col (easy)",
+  "Combe Saboures (easy)",
+  "Combe Saboures (novice)",
+  "Combe d'Aulon bleu (easy)",
+  "Combes d'Aulon (easy)",
+  "Combes d'Aulon (intermediate)",
+  "Corneblanque (intermediate)",
+  "Corniche I (easy)",
+  "Corniche II (easy)",
+  "Desman (easy)",
+  "Echarpe (novice)",
+  "Escalette (easy)",
+  "Forêt (intermediate)",
+  "François Vignole (intermediate)",
+  "Garlitz (easy)",
+  "Gentianes (novice)",
+  "Isard (intermediate)",
+  "Jetas (easy)",
+  "L'Oule (intermediate)",
+  "Lagopède (advanced)",
+  "Le Couloir (advanced)",
+  "Les Tours (intermediate)",
+  "Ludette (easy)",
+  "Marmottes (easy)",
+  "Mickeys (easy)",
+  "Mickeys, Desman (easy)",
+  "Mirabelle (intermediate)",
+  "Mirabelle I (intermediate)",
+  "Mirabelle II (intermediate)",
+  "Montarrouyes (easy)",
+  "Mur merlans (intermediate)",
+  "Ours (easy)",
+  "Oussadet (advanced)",
+  "Palombes (easy)",
+  "Peyramède (easy)",
+  "Pichaleye (intermediate)",
+  "Rhodos (intermediate)",
+  "Sarrats (advanced)",
+  "Sorbiers (intermediate)",
+  "Soumaye (advanced)",
+  "Terranère (advanced)",
+  "Tortes (easy)",
+  "bassia (None)",
+  "bouleaux (easy)",
+  "carrots (advanced)",
+  "isard (None)",
+  "isard (intermediate)",
+  "soum de matte (easy)",
+  "tétras (easy)",
+  "violette (intermediate)"
+ ]
+}

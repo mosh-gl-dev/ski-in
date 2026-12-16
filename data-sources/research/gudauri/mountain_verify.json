@@ -1,0 +1,287 @@
+{
+  "site": "gudauri",
+  "verifies": "mountain.json",
+  "verified": "2026-12-15",
+  "method": "Web searches + page fetches of sources not cited by the researcher where possible (skiresort.com lift database, remontees-mecaniques.net technical report, travelguide.ge, freerideworldtour.com, powderhounds snippet, wanderlog, news sites) plus an own OpenStreetMap Overpass query (aerialways, amenities, towers, crosses, peaks). No photo was inspected. OSM is the researcher's own source for coordinates, so OSM-only agreements are marked as such.",
+  "checked": [
+    {
+      "claim": "Sadzele lift is a 4-seat open (fixed-grip) Doppelmayr chairlift",
+      "item": "Sadzele chairlift",
+      "verdict": "confirmed",
+      "correct_value": "4-person fixed-grip chairlift, Doppelmayr, built 2008, no bubble (OSM occupancy=4, bubble=no)",
+      "sources": ["https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/l96789/", "https://www.openstreetmap.org/way/158744060"]
+    },
+    {
+      "claim": "Sadzele chairlift has not run for several seasons and should be drawn as a standing but dead lift",
+      "item": "Sadzele chairlift",
+      "verdict": "confirmed",
+      "correct_value": "skiresort.com: 'lift closed and not replaced'; Powderhounds: 'has not been operating for years', 'dysfunctional Sadzele chairlift' still on the map. Nothing says the towers were removed; OSM still maps the line and 6 pylons.",
+      "sources": ["https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/l96789/", "https://www.powderhounds.com/Europe/Georgia/Gudauri.aspx", "https://www.openstreetmap.org/way/158744060"]
+    },
+    {
+      "claim": "Sadzele lower station 2770 m, lift 1300 m long, 488 m vertical, top 3258 m",
+      "item": "Sadzele chairlift / Sadzele lower station",
+      "verdict": "unverifiable",
+      "correct_value": "Independent database gives base 2795 m, top 3276 m, vertical 481 m, length 1410 m. The two sets do not agree; the vertical (~480-490 m) is consistent, the absolute altitudes and the length are not. Straight-line OSM distance between the station nodes is about 1.4 km, which favours 1410 m over 1300 m.",
+      "sources": ["https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/l96789/", "https://www.triplinkhub.com/en/georgia/gudauri/places/mount-sadzele"]
+    },
+    {
+      "claim": "Rollback accident on the Sadzele chair on 16 March 2018, 11 injured",
+      "item": "Sadzele chairlift",
+      "verdict": "confirmed",
+      "correct_value": "Date and lift confirmed. Injury count differs by outlet: 10 (ABC, JAMnews), 11 (Wikipedia), 12 (Euronews). Cause per Bureau Veritas: power failure + operator did not start the backup drive.",
+      "sources": ["https://www.aljazeera.com/news/2018/3/19/georgia-tries-damage-control-as-gudauri-accident-video-goes-viral", "https://unofficialnetworks.com/2018/03/23/investigation-reveals-chairlift-rollback-caused-by-human-error/", "https://www.euronews.com/2018/03/16/chairlift-rollercoaster-as-12-hurt-in-georgian-resort-accident"]
+    },
+    {
+      "claim": "Kudebi is served by a 6-seat chairlift, top station 2993 m",
+      "item": "Kudebi chairlift (Kudebi 2)",
+      "verdict": "confirmed",
+      "correct_value": "'Kudebi 2': 6-person detachable chairlift WITH BUBBLE, Doppelmayr 2018, top 2993 m, 1279 m long. Note: OSM tags it bubble=no, which contradicts skiresort.com and the operator table ('closed type'); bubble=yes is the better supported value.",
+      "sources": ["https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/", "https://skiresort.info/ski-resort/gudauri/ski-lifts/l106791", "https://www.openstreetmap.org/way/663639361"]
+    },
+    {
+      "claim": "Kudebi summit 3006 m; Didi Bidara 3174 m; Patara Bidara 3011 m; Sadzele Main 3307 m; Sadzele West 3258 m; Chrdili 2504 m; Narvani 3319 m",
+      "item": "Peaks",
+      "verdict": "confirmed",
+      "correct_value": "travelguide.ge gives Kudebi 3006, Sadzele 3307, Bidara main 3174 / lower 3011. Chrdili 2504 and Narvani 3319 only re-checked in OSM (same source as the researcher).",
+      "sources": ["https://travelguide.ge/en/what-to-do/kudebi/", "https://travelguide.ge/en/what-to-do/sadzele-mtavari/", "https://georgia.travel/ski-tour-in-gudauri-mount-bidara", "https://www.openstreetmap.org/node/2155251191"]
+    },
+    {
+      "claim": "Kobi Pass gondola top station at 2963 m (operator figure used as alt_m)",
+      "item": "Kobi Pass top station",
+      "verdict": "unverifiable",
+      "correct_value": "The lift-engineering report gives the top station as 2951 m (bottom of the Kobi stage 2516 m, vertical 435 m); skiresort database 2945-2946 m. 2963 m appears only in the gudauri.com table. village.json already uses 2951 m, so the two researcher files disagree with each other: use 2951 m in both.",
+      "sources": ["https://www.remontees-mecaniques.net/bdd/reportage-9222.html", "https://skiresort.info/ski-resort/gudauri/ski-lifts/l107260"]
+    },
+    {
+      "claim": "Station building at Kobi Pass is one of the wood-clad POMA stations (colour/material claim)",
+      "item": "Kobi Pass top station",
+      "verdict": "confirmed",
+      "correct_value": "'gares habillees de bois' (wood-clad stations), POMA Multix, 2018. The top station is ONE shared building: Firni arrives on the left, Kobi on the right, passengers must get out and change. Drive is in the top station. 68 Sigma Diamond 10-seat cabins on the Kobi stage, 14 pylons.",
+      "sources": ["https://www.remontees-mecaniques.net/bdd/reportage-9222.html"]
+    },
+    {
+      "claim": "Kobi Pass has 'one or two cafe-bars' and a viewpoint to Kazbek",
+      "item": "Kobi Pass top station",
+      "verdict": "confirmed",
+      "correct_value": "Visitor reviews: 'Only 1 cafe' and 'No bath rooms' (no toilets); drinks, food and lounge music. Draw one cafe, not two. Cafe name not found.",
+      "sources": ["https://wanderlog.com/place/details/5337367/kobi-gudauri-ski-lifts-1st"]
+    },
+    {
+      "claim": "Mount Kazbek is a 'dominant white volcano', 5054 m (colour claim)",
+      "item": "Mount Kazbek",
+      "verdict": "confirmed",
+      "correct_value": "5,054 m dormant stratovolcano, glaciated (135 km2 of glaciers), permanently snow/ice covered",
+      "sources": ["https://en.wikipedia.org/wiki/Mount_Kazbek"]
+    },
+    {
+      "claim": "Sadzele summer lake is 'turquoise' at about 2800 m (colour claim)",
+      "item": "Sadzele summer lake",
+      "verdict": "unverifiable",
+      "correct_value": null,
+      "sources": ["https://www.triplinkhub.com/en/georgia/gudauri/places/mount-sadzele"]
+    },
+    {
+      "claim": "Old Snow Park lift was a 3-seat chair from 42.49183,44.49461 to 42.49707,44.50197",
+      "item": "Snow Park chairlift (old)",
+      "verdict": "confirmed",
+      "correct_value": "3-person fixed-grip chairlift, Doppelmayr, 1986, no bubble; length 772 m (skiresort.com) / 1060 m (Wikipedia). Station coordinates match OSM.",
+      "sources": ["https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/", "https://www.openstreetmap.org/way/158744055"]
+    },
+    {
+      "claim": "Snow Park is 'served by a drag lift (2720-2850 m, 620 m long) that replaced the old 3-seat chair' AND 'for 2026/27 two new drag lifts replace the old Khada and Snow Park chairs'",
+      "item": "Snow Park",
+      "verdict": "wrong",
+      "correct_value": "The entry mixes two states. Independent databases and OSM still list the 3-seat Snow Park chair and the 3-seat Khada chair as existing lifts up to 2025/26; they were taken down in 2026. For 2026/27 the zone gets TWO new button/surface lifts with a COMBINED length of 1.4 km plus a 200 m covered children's conveyor. The '620 m, 2720-2850 m' drag is therefore one of the two new 2026 lifts (or a table placeholder), not an earlier replacement. Draw: no chairlift in the Snow Park / Khada bowl, two platter lifts (about 620 m + about 780 m) and one covered carpet.",
+      "sources": ["https://frontnews.ge/en/news/irakli-kobakhidze-gudaurshi-igegmeba-mnishvnelovani-proektebis-gankhortsieleba-mat-shoris-shedis-sasrialo-trasebis-khelovnuri-gatovlianebis-sistemit-aghchurva", "https://georgiatoday.ge/georgia-to-boost-winter-tourism-with-two-new-ropeways-in-gudauri/", "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/", "https://www.openstreetmap.org/way/158744063"]
+    },
+    {
+      "claim": "The two new 2026/27 drag lifts are Doppelmayr",
+      "item": "Snow Park / Khada drag lifts",
+      "verdict": "unverifiable",
+      "correct_value": "No independent source names the maker. Government and news reports give only type (button/surface lifts), total length 1.4 km and the 200 m covered conveyor. The existing small drags in the resort are Tatralift (Bombora, Alpina, Baby, 2016) and Poma (Zuma, 2011).",
+      "sources": ["https://sovanews.tv/en/2026/10/07/georgian-authorities-promise-new-slopes-cable-cars-and-snowmaking-system-in-gudauri/amp/", "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/"]
+    },
+    {
+      "claim": "Khada lift was a 3-seat chair from 42.48954,44.49987 to 42.49358,44.50404",
+      "item": "Khada chairlift (old)",
+      "verdict": "confirmed",
+      "correct_value": "OSM: chair_lift 'Khada', occupancy 3, no bubble; stations at those coordinates. Only OSM (researcher's source) - the lift is absent from the skiresort.com list.",
+      "sources": ["https://www.openstreetmap.org/way/158744063"]
+    },
+    {
+      "claim": "Kikilo pistes / Kikilo chair (2500-2750 m) opened in December 2023",
+      "item": "Kikilo chairlift",
+      "verdict": "confirmed",
+      "correct_value": "'Lift 16 - Kikilo': 6-person detachable chairlift with bubble, Doppelmayr 2023, 1345 m, 2400 p/h, first season 2023/24. OSM bubble=yes.",
+      "sources": ["https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/", "https://www.skiresort.info/ski-resort/gudauri/ski-lifts/l113171", "https://www.openstreetmap.org/way/1196532543"]
+    },
+    {
+      "claim": "Cafe Vitamin stands at the Soliko upper station",
+      "item": "Cafe Vitamin (Soliko top)",
+      "verdict": "confirmed",
+      "correct_value": "OSM node 'Vitamin Cafe' 42.49028,44.49876, about 65 m north of Soliko Upper Station; reviews: 'near the top of the Soliko lift', always packed.",
+      "sources": ["https://www.openstreetmap.org/node/4685037390", "https://wanderlog.com/place/details/2545212/cafe-vitamin-gudauri"]
+    },
+    {
+      "claim": "A second Cafe Vitamin sits at the Kudebi upper station",
+      "item": "Cafe Vitamin (Kudebi top)",
+      "verdict": "unverifiable",
+      "correct_value": "Only OSM (node 'Vitamini' + station node tagged cafe) and the skiresort.com webcam title. No independent text describes it; a reviewer mentions an outdoor charcoal grill at a Kudebi venue.",
+      "sources": ["https://www.openstreetmap.org/node/11184488656", "https://www.openstreetmap.org/node/5415086147"]
+    },
+    {
+      "claim": "Khada Hut is about 5 minutes from the Soliko top, beside three communication towers",
+      "item": "Khada Hut / communication towers",
+      "verdict": "confirmed",
+      "correct_value": "Reviews: take the Soliko lift, walk or ski about 5 minutes. OSM building 'Khada Hut' 42.48808,44.50030 with three communication towers within 60 m (OSM only for the towers).",
+      "sources": ["https://madloba.info/en/gudauri/restaurants/khada-hut-khizhina/", "https://www.openstreetmap.org/way/170364891", "https://www.openstreetmap.org/node/1815855247"]
+    },
+    {
+      "claim": "Summit cross on Chrdili and on the small hill south of New Gudauri",
+      "item": "Chrdili cross / hill cross",
+      "verdict": "unverifiable",
+      "correct_value": "Both exist only as untagged OSM man_made=cross nodes (re-checked, still there). No text or independent source found; size and material unknown.",
+      "sources": ["https://www.openstreetmap.org/node/11102804241", "https://www.openstreetmap.org/node/11102804242"]
+    },
+    {
+      "claim": "Snow-making reservoir at 2700 m is used in summer as a wake park with a 200 m two-tower cable since 2021",
+      "item": "Snow-making reservoir / wake park",
+      "verdict": "confirmed",
+      "correct_value": "'White Rabbit' wake park at 2,700 m, lake dug for the snow cannons, 200 m two-tower cable since 2021; advertised as open June-October AND December-March. 'World's highest' is the operator's own claim.",
+      "sources": ["https://www.gudauri.info/blog/wake_park_gudauri", "https://madloba.info/en/faq/ski-and-spa-resorts/gudauri-water-park-what-it-is-and-when-open/", "https://georgia.travel/gudauri-water-park"]
+    },
+    {
+      "claim": "Only the Pirveli slope is floodlit; night skiing Friday and Saturday 20:00-22:00",
+      "item": "Piste Pirveli",
+      "verdict": "confirmed",
+      "correct_value": "Night skiing on the Pirveli chair, Fridays and Saturdays (some sources: weekends and holidays) 20:00-22:00, about 3.50 euro, separate ticket.",
+      "sources": ["https://skiresort.info/ski-resort/gudauri/night-skiing", "https://www.snow-online.com/ski-resort/gudauri-ski-resort.html"]
+    },
+    {
+      "claim": "Pirveli is an open 6-seat chair, 1989 m to 2147 m",
+      "item": "Pirveli chairlift",
+      "verdict": "confirmed",
+      "correct_value": "6-person detachable chairlift without bubble, Doppelmayr 2018, 946 m (it replaced a 1986 3-seat fixed chair, 1993-2165 m, 1051 m). Wikipedia base 1990 m.",
+      "sources": ["https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/", "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/l96785/", "https://www.openstreetmap.org/way/158744059"]
+    },
+    {
+      "claim": "Snow guns are Demaclenko (Italy), installed from 2014, first on Pirveli then Soliko",
+      "item": "Snow-making",
+      "verdict": "confirmed",
+      "correct_value": "2014: 1.1 km under the first ropeway (Pirveli); phase 2: 4 km + reservoirs, Soliko by spring 2015. About 5 km covered today. A later report says TechnoAlpin supplies the system for the second track, so not every gun is Demaclenko.",
+      "sources": ["https://agenda.ge/en/news/2014/2298", "https://messenger.com.ge/issues/3272_december_23_2014/3272_gvanca.html", "https://bm.ge/en/news/gudauri-faces-snowmaking-shortage-but-tourist-occupancy-remains-high-paata-kokaia"]
+    },
+    {
+      "claim": "FWT Qualifier 'Gudauri Freeride Week' 14-15 March 2026 on a Bidara face: 3150 m, 350 m vertical, 29-36 degrees",
+      "item": "Didi Bidara / Bidara freeride",
+      "verdict": "confirmed",
+      "correct_value": "Confirmed on the FWT event page; the page says the qualifier was 'held in Kobi', i.e. the face is on the Kobi (north) side of Bidara, not the east slope that faces the Gudauri pistes.",
+      "sources": ["https://www.freerideworldtour.com/qualifier/events/2026-gudauri-freeride-week-qualifier"]
+    },
+    {
+      "claim": "Heliski operator Heliksir flies a Eurocopter AS350 B3 (pilot, guide, four skiers); helipad beside Marco Polo",
+      "item": "Helipad / heliski",
+      "verdict": "confirmed",
+      "correct_value": "Helicopter type and seating confirmed (inyourpocket, press report). Helipad only in OSM (way 205359384 at 42.45999,44.48544). Livery not found. Note the researcher's lat 42.46 is rounded; OSM centre is 42.45999.",
+      "sources": ["https://www.inyourpocket.com/georgia/gudauri/venues/heliksir", "https://www.pressreader.com/uae/emirates-man/20140501/281642483190356", "https://www.openstreetmap.org/way/205359384"]
+    },
+    {
+      "claim": "Five numbered avalanche-protection tunnels with bypass roads on the Gudauri-Kobi road (not four as in village.json)",
+      "item": "Avalanche tunnels",
+      "verdict": "confirmed",
+      "correct_value": "Road notices name the 1st to 5th avalanche protection tunnels and their bypass roads. village.json ('four concrete avalanche tunnels') should be corrected to five.",
+      "sources": ["https://ipress.ge/en/news/region/traffic-with-trailers-and-semi-trailers-restored-on-the-gudauri-kobi-section", "https://1tv.ge/en/news/traffic-to-move-through-avalanche-protection-tunnels-at-gudauri-kobi-section/"]
+    },
+    {
+      "claim": "Jvari (Cross) Pass altitude 2395 m, with a cross memorial and a communication tower",
+      "item": "Jvari Pass",
+      "verdict": "unverifiable",
+      "correct_value": "Two figures circulate: 2379 m (Georgian Travel Guide, mountain-forecast) and 2395 m (dangerousroads, komoot). The cross is a red-stone cross set up by General Yermolov in 1824, now standing a little off the present road; there is also an obelisk at the high point.",
+      "sources": ["https://georgiantravelguide.com/en/cross-pass", "https://www.mountain-forecast.com/passes/Jvari-Pass", "https://www.dangerousroads.org/eastern-europe/georgia/2000-jvari-pass.html"]
+    },
+    {
+      "claim": "Lomisa monastery tour: 9th-century monastery on a bare ridge, alt_m 2453",
+      "item": "Lomisi forest routes and monastery",
+      "verdict": "wrong",
+      "correct_value": "2453 m is the OSM peak, not the monastery. The monastery itself stands at about 2,200-2,300 m on the Ksani-Aragvi watershed ridge; the trail starts at the 1876 St George church in Kvemo Mleta. If the model places the monastery, use about 2,250 m.",
+      "sources": ["https://en.wikipedia.org/wiki/Lomisa_church", "https://travelguide.ge/en/what-to-do/lomisa-monastery/", "https://georgia.travel/lomisi-church"]
+    },
+    {
+      "claim": "No trees anywhere on the ski slopes (100% above the tree line)",
+      "item": "Character: tree line",
+      "verdict": "confirmed",
+      "correct_value": "Base at 1990 m is already above the forest; all lists describe open treeless slopes. No contradicting source found.",
+      "sources": ["https://en.wikipedia.org/wiki/Gudauri", "https://www.snow-online.com/ski-resort/gudauri-ski-resort.html"]
+    },
+    {
+      "claim": "Recreation Zone hub: Gudaura gondola top (2711 m), Shino top, Firni base and Snow Park base meet on one shelf",
+      "item": "Recreation Zone",
+      "verdict": "confirmed",
+      "correct_value": "OSM stations: Gudaura Upper 42.49238,44.49427 (ele 2711), Shino Upper 42.49278,44.49411, Firni lower 42.49313,44.49385, Snowpark Lower 42.49183,44.49461 - all within 150 m. Gudaura: 10-person Poma gondola 2011, 2360 m; Shino: 6-seat detachable WITHOUT bubble, Doppelmayr 2016, 2400 m.",
+      "sources": ["https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/", "https://www.openstreetmap.org/node/1708888653", "https://www.openstreetmap.org/node/4665823057"]
+    }
+  ],
+  "missing": [
+    {
+      "what": "Old Kudebi 3-seat chairlift (Kudebi 1), a second lift on the Kudebi slope",
+      "details": "skiresort.com still lists 'Kudebi': 3-person fixed-grip Doppelmayr chair of 1986, shortened to about half its original length, now 565 m, base 2688 m, top 2803 m, 1100 p/h, separate from the 2018 six-seat bubble 'Kudebi 2'. Wikipedia also lists both Kudebi (3) and Kudebi II (6). It is not in OSM and not in the gudauri.com table, so its present state (standing / running / removed) needs a check before drawing it; grep of lifts.json found no entry for it.",
+      "sources": ["https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/", "https://skiresort.info/ski-resort/gudauri/ski-lifts/l96787", "https://en.wikipedia.org/wiki/Gudauri"]
+    },
+    {
+      "what": "Kobi Pass top station layout",
+      "details": "One shared wood-clad building for both gondolas (Firni arrives on the left, Kobi on the right, no through-running: everyone gets out). The drive machinery is in the top station. Two wide blue runs start here towards Gudauri. Only one cafe, no toilets. mountain.json gives only a quote about the view.",
+      "sources": ["https://www.remontees-mecaniques.net/bdd/reportage-9222.html", "https://wanderlog.com/place/details/5337367/kobi-gudauri-ski-lifts-1st"]
+    },
+    {
+      "what": "Kobi/Truso middle station: cabin garage",
+      "details": "The bottom station of the Kobi stage (2516 m, the middle station) holds the hydraulic tension and a GARAGE for the cabins, so it is a visibly bigger building than a plain station; the Truso upper station is right beside it (OSM: two station nodes 40 m apart at 42.5317,44.4932 and 42.5318,44.4937). Kobi stage: 68 cabins, 14 pylons, 6 m/s.",
+      "sources": ["https://www.remontees-mecaniques.net/bdd/reportage-9222.html", "https://www.openstreetmap.org/node/6225190103"]
+    },
+    {
+      "what": "Baby drag lift and three Sunkid moving carpets",
+      "details": "skiresort.com lists a 'Baby' J-bar (Tatralift 2016, 100 m) and 3 Sunkid moving carpets; mountain.json mentions only Bombora, Zuma and the new covered carpet. OSM maps two magic carpets: one at the New Gudauri snow front (42.47116,44.49305) and one in Lower Gudauri beside the Pirveli slope (42.46199,44.48365).",
+      "sources": ["https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/", "https://www.openstreetmap.org/way/473280434", "https://www.openstreetmap.org/way/205547600"]
+    },
+    {
+      "what": "Drag-lift makers (affects the look of the small lifts)",
+      "details": "Bombora, Alpina and Baby are Tatralift J-bars/platters of 2016 (260 m, 260 m, 100 m); Zuma is a Poma platter of 2011 (304 m).",
+      "sources": ["https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/"]
+    },
+    {
+      "what": "Freeride World Tour events on the mountain",
+      "details": "Besides the Qualifier on Bidara (Kobi side), the Gudauri Freeride Week JUNIOR event runs on the SOUTH FACE OF SADZELE, i.e. directly above the Snow Park bowl. The main-tour 'Georgia Pro' is a FWT stop in Georgia (the 2026 edition was moved and staged in Kuehtai, Austria).",
+      "sources": ["https://www.freerideworldtour.com/junior/events/2026-gudauri-freeride-week-junior", "https://www.fis-ski.com/freeride/news/2025-26/georgia-pro-staged-in-kuehtai-innsbruck-austria-set-for-february-27-2026"]
+    },
+    {
+      "what": "Wake park is advertised as open in winter too",
+      "details": "The White Rabbit park on the 2700 m reservoir is listed as open December-March as well as June-October, so in winter the lake shelf may carry a winch/cable set-up with two towers rather than being just a snow-covered blank. Needs a photo check.",
+      "sources": ["https://madloba.info/en/faq/ski-and-spa-resorts/gudauri-water-park-what-it-is-and-when-open/"]
+    },
+    {
+      "what": "Snow-making supplier for the extension",
+      "details": "TechnoAlpin is reported as the supplier for the second snow-making track; the first lines (2014) are Demaclenko. Mixed gun types along Pirveli/Soliko vs the newer line.",
+      "sources": ["https://bm.ge/en/news/gudauri-faces-snowmaking-shortage-but-tourist-occupancy-remains-high-paata-kokaia", "https://agenda.ge/en/news/2014/2298"]
+    },
+    {
+      "what": "Planned night lighting on the NEW piste",
+      "details": "The October 2026 government announcement says the new 6 km of slopes (total 86 km) get night lighting, together with new lifts, a travelator and snow-making, in a 31 million GEL package. mountain.json mentions only planned lighting of 'the New Gudauri slope'.",
+      "sources": ["https://sovanews.tv/en/2026/10/07/georgian-authorities-promise-new-slopes-cable-cars-and-snowmaking-system-in-gudauri/amp/"]
+    },
+    {
+      "what": "Lift bubbles in OSM are mis-tagged",
+      "details": "OSM tags Soliko and Kudebi as bubble=no, while skiresort.com and the operator table say both are 6-seat chairs WITH bubble (only Pirveli and Shino are open). Anything in the researcher files taken from OSM bubble tags should be overridden: bubble = Soliko, Kudebi 2, New Goodaura, Kikilo; open = Pirveli, Shino, Sadzele.",
+      "sources": ["https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/", "https://www.openstreetmap.org/way/158744077", "https://www.openstreetmap.org/way/663639361"]
+    },
+    {
+      "what": "Jvari Pass details seen from the mountain",
+      "details": "The cross is a red-stone cross of 1824 (General Yermolov) standing off the modern road, plus an obelisk at the high point; OSM also has a second memorial node at 42.50432,44.45329 and an unnamed 2808 m peak between the pass and Bidara at 42.50466,44.46995.",
+      "sources": ["https://georgiantravelguide.com/en/cross-pass", "https://www.dangerousroads.org/eastern-europe/georgia/2000-jvari-pass.html", "https://www.openstreetmap.org/node/9346824712"]
+    },
+    {
+      "what": "Helicopter accident on the mountain (context for heliski)",
+      "details": "An Airbus AS350 registered 4L-EAA, operated by Aero Expedition, had an accident at Gudauri on 22 March 2021: a second helicopter operator besides Heliksir works here.",
+      "sources": ["https://bea.aero/en/investigation-reports/notified-events/detail/accident-to-the-airbus-as350-registered-4l-eaa-operated-by-aero-expedition-on-22-03-2021-at-gudauri/"]
+    }
+  ]
+}

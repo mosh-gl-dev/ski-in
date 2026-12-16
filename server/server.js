@@ -19,7 +19,7 @@
  *   PORT=8080  HOST=0.0.0.0  DATA_DIR=./data  API_KEY=<shared secret>
  *   FCM_SERVICE_ACCOUNT=<path>      default: DATA_DIR/service-account.json (enables the wake push)
  *   FCM_PROJECT_ID / FCM_APP_ID / FCM_API_KEY / FCM_SENDER_ID   or DATA_DIR/google-services.json
- *   WAKE_STALE_MIN=5   TZ_OFFSET_MIN=<minutes east of UTC at the resort; default: server local zone>
+ *   WAKE_STALE_MIN=25   TZ_OFFSET_MIN=<minutes east of UTC at the resort; default: server local zone>
  */
 
 const http = require('node:http');
@@ -64,7 +64,7 @@ const DATA_DIR = path.resolve(__dirname, cfg('DATA_DIR', 'data'));
 const API_KEY = cfg('API_KEY', '');
 const MAX_BODY = parseInt(cfg('MAX_BODY_MB', '64'), 10) * 1024 * 1024;
 const MAX_INFLATED = parseInt(cfg('MAX_INFLATED_MB', '400'), 10) * 1024 * 1024;
-const WAKE_STALE_MS = parseFloat(cfg('WAKE_STALE_MIN', '5')) * 60000;
+const WAKE_STALE_MS = parseFloat(cfg('WAKE_STALE_MIN', '25')) * 60000;
 const WAKE_FAST_REPEATS = 6; // first pushes every WAKE_STALE_MS, afterwards every 30 min
 const WAKE_SLOW_MS = 30 * 60000;
 const TZ_OFFSET_MIN = cfg('TZ_OFFSET_MIN', null) === null ? null : parseInt(cfg('TZ_OFFSET_MIN', '0'), 10);

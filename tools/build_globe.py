@@ -5,7 +5,7 @@
 
 Reads   data-sources/universe/globe/ne_50m_admin_0_countries.geojson   (Natural Earth, public domain)
         app/src/main/assets/resort_sites.json.gz                       (the sites and their groups)
-Writes  app/src/main/assets/globe/globe.webp       the picture, equirectangular 2048 x 1024
+Writes  app/src/main/assets/globe/globe.webp       the picture, equirectangular 4096 x 2048
         app/src/main/assets/globe/globe_id.png     which group every texel belongs to (0 = none, k = group k-1)
         app/src/main/assets/globe/globe.json       per group: id, names, where its label stands, colour, sites, km
 
@@ -29,7 +29,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'data-sources', 'universe', 'globe', 'ne_50m_admin_0_countries.geojson')
 SITES = os.path.join(ROOT, 'app', 'src', 'main', 'assets', 'resort_sites.json.gz')
 OUT = os.path.join(ROOT, 'app', 'src', 'main', 'assets', 'globe')
-W, H = 4096, 2048          # worked on at this size, the picture is stored at half of it
+W, H = 8192, 4096          # worked on at this size, the picture is stored at half of it
+S = W / 4096.0             # the sizes below were chosen at 4096: lines and dots grow more slowly than the picture,
+SL = S ** 0.5              # so that zooming in on the globe shows finer borders and smaller dots
 ICE = {'AQ', 'GL'}
 
 
@@ -93,7 +95,7 @@ def main():
             _, near = tree.query(xyz(lat[m], lon[m]))
             gid[m] = np.array([gi[s['g'][0]] + 1 for s in ss], np.uint8)[near]
     # a speck of another group inside a group is noise, not a border
-    gid = np.where(land, ndimage.median_filter(gid, size=5), 0).astype(np.uint8)
+    gid = np.where(land, ndimage.median_filter(gid, size=int(4 * S) + 1), 0).astype(np.uint8)
 
     # ---- the picture
     n = len(groups)
@@ -102,16 +104,16 @@ def main():
         h = (0.07 + k * 0.381966) % 1.0
         cols[k + 1] = colorsys.hsv_to_rgb(h, 0.40 + 0.10 * (k % 3), 0.78 + 0.08 * (k % 2))
     rng = np.random.default_rng(7)
-    grain = ndimage.gaussian_filter(rng.random((H, W)), 6, mode='wrap')
+    grain = ndimage.gaussian_filter(rng.random((H, W), dtype=np.float32), 6 * S, mode='wrap')
     grain = (grain - grain.mean()) / grain.std()
     coast = ndimage.distance_transform_edt(~land)
     inland = ndimage.distance_transform_edt(land)
-    sea = np.array([0.045, 0.16, 0.36]) + np.array([0.10, 0.22, 0.26])[None, None, :] * np.exp(-coast / 14.0)[:, :, None]
+    sea = np.array([0.045, 0.16, 0.36]) + np.array([0.10, 0.22, 0.26])[None, None, :] * np.exp(-coast / (14.0 * S))[:, :, None]
     sea = sea * (1.0 + 0.05 * grain[:, :, None]) * (0.86 + 0.14 * np.cos(np.radians(lat)))[:, :, None]
     rgb = sea
     plain = np.array([0.36, 0.40, 0.39]) * (1.0 + 0.07 * grain[:, :, None])
     rgb = np.where(land[:, :, None], plain, rgb)
-    painted = cols[gid] * (0.93 + 0.07 * np.clip(grain, -2, 2)[:, :, None] * 0.5 + 0.07 * np.clip(inland / 30.0, 0, 1)[:, :, None])
+    painted = cols[gid] * (0.93 + 0.07 * np.clip(grain, -2, 2)[:, :, None] * 0.5 + 0.07 * np.clip(inland / (30.0 * S), 0, 1)[:, :, None])
     rgb = np.where((gid > 0)[:, :, None], painted, rgb)
     for cc in ICE:
         if cc in ci:
@@ -124,11 +126,11 @@ def main():
         return e
 
     # borders of countries: faint; borders of groups: a clear dark line; coasts: a light rim
-    c_edge = ndimage.gaussian_filter((edges(country) & land).astype(float), 0.9)
-    g_edge = ndimage.gaussian_filter(ndimage.binary_dilation(edges(gid) & land, iterations=1).astype(float), 1.0)
+    c_edge = ndimage.gaussian_filter((edges(country) & land).astype(np.float32), 0.9 * SL)
+    g_edge = ndimage.gaussian_filter(ndimage.binary_dilation(edges(gid) & land, iterations=max(1, round(SL))).astype(np.float32), 1.0 * SL)
     rgb = rgb * (1.0 - 0.22 * np.clip(c_edge * 2.5, 0, 1)[:, :, None])
     rgb = rgb * (1.0 - 0.62 * np.clip(g_edge * 1.8, 0, 1)[:, :, None])
-    rim = np.exp(-inland / 2.2) * land
+    rim = np.exp(-inland / (2.2 * SL)) * land
     rgb = rgb + 0.10 * rim[:, :, None]
 
     # the ski sites: little snowy dots, bigger where there is more to ski
@@ -137,7 +139,7 @@ def main():
     for s in sorted(sites, key=lambda s: s.get('k', 0)):
         x = (s['ln'] + 180.0) / 360.0 * W
         y = (90.0 - s['la']) / 180.0 * H
-        r = 0.8 + 0.75 * math.log10(1.0 + s.get('k', 0.0))
+        r = (0.8 + 0.75 * math.log10(1.0 + s.get('k', 0.0))) * SL
         rx = r / max(0.25, math.cos(math.radians(s['la'])))
         dr.ellipse([x - rx - 1, y - r - 1, x + rx + 1, y + r + 1], fill=(20, 30, 50, 110))
         dr.ellipse([x - rx, y - r, x + rx, y + r], fill=(255, 255, 255, 235))

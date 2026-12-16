@@ -1,0 +1,656 @@
+{
+ "verified": "2026-12-15",
+ "method": "Independent sources: lift-world.info data sheets (bubble colour field, chair counts, towers), skiresort.com lift list, de.wikipedia table, gondolaproject.com, and Wikimedia Commons photos (2017-2026) downloaded and inspected by eye. remontees-mecaniques.net (the researcher's main source) was not used.",
+ "checked": [
+  {
+   "claim": "Funitel, 24-place cabins, Doppelmayr 1998, cabins by Koeberl, 2 sections with through-running middle station",
+   "item": "Silvrettabahn A1",
+   "verdict": "confirmed",
+   "correct_value": "24-FUT, 1998, cab manufacturer Koeberl, 66 cabins (both sections together), 12 + 12 towers, sections 1360-1683 m and 1683-2321 m. Official page says 'up to 18 passengers per cabin' (seated mode).",
+   "sources": [
+    "https://lift-world.info/en/lifts/21/datas.htm",
+    "https://lift-world.info/en/lifts/10712/datas.htm",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/",
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/facilities-at-a-glance/silvrettabahn"
+   ]
+  },
+  {
+   "claim": "Cabin colour: black lower shell and black frame, smoke glazing, red/yellow/white zig-zag 'Ischgl' flash, yellow number in black oval with small blue triangle",
+   "item": "Silvrettabahn A1",
+   "verdict": "wrong",
+   "correct_value": "Only half right: the fleet has TWO liveries. Some cabins have an all-black lower shell (e.g. cabin 18, photo 2017), others have a WHITE lower shell/skirt with the same black/yellow/red zig-zag 'ISCHGL' graphic (e.g. cabin 61). lift-world states: 'The color distribution on the cabins is different.' Upper part is always black frame + smoke-tinted glass; yellow number in a black oval with small blue triangle is correct; 'Doppelmayr' lettering on the front bumper band. Model should mix black-skirt and white-skirt cabins.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Ischgl_-_Silvrettabahn_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kabine_der_Silvrettabahn_Ischgl.jpg",
+    "https://lift-world.info/en/lifts/21/datas.htm"
+   ]
+  },
+  {
+   "claim": "Middle station (1683 m) is a 'glass box with yellow steel'",
+   "item": "Silvrettabahn A1 Mittelstation",
+   "verdict": "wrong",
+   "correct_value": "Photo of 2026-07-30: a long WHITE rendered building with a shallow pitched dark roof with timber eaves, a glazed band only on the upper floor, black lettering 'SILVRETTABAHN MITTELSTATION' + blue triangle logo and '1680 m' on the white gable wall; outside stairs; the cable side is an open steel frame (yellowish platforms/steelwork inside) with a big grey tubular tower carrying the double sheave trains (red-hub sheaves) right at the building. Sign says 1680 m.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:AUT_—_Tirol_—_Bezirk_Landeck_—_Gemeinde_Ischgl_—_Silvrettabahn_(Mittelstation_außen)_2026-07-30_Mattes.jpg"
+   ]
+  },
+  {
+   "claim": "Base station: grey natural-stone cladding below, large blue mirrored glass above, huge blue 'S' logo and word SILVRETTABAHN, dark overhanging roof",
+   "item": "Silvrettabahn A1 valley station",
+   "verdict": "confirmed",
+   "correct_value": "Confirmed with one correction: the sign on the white stair tower reads 'SILVRETTA SEILBAHN AG' under a blue triangle-S logo (not 'SILVRETTABAHN'). Grey stone-clad lower block, blue mirrored glass upper hall under a big dark mono-pitch overhanging roof, a pyramid-roofed building attached to the right; cabins leave over the main street on a steel gantry.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Ischgl_-_Silvrettabahn,_2023.jpg"
+   ]
+  },
+  {
+   "claim": "Top station Idalp: white structure on round white columns with curved dark-glass roof band",
+   "item": "Silvrettabahn A1 / Fimbabahn A3 top station",
+   "verdict": "confirmed",
+   "correct_value": "Roughly confirmed by a 2026-07-30 photo: white structure with white columns, a long CURVED roof covered with blue/violet photovoltaic panels, plus a blue mirrored-glass block and a tall glazed lift tower on the left; dark stone-gabion wall panels. Signs not legible in the photo.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:AUT_—_Tirol_—_Bezirk_Landeck_—_Gemeinde_Ischgl_—_Silvrettabahn_(Bergstation_außen)_2026-07-30_Mattes.jpg"
+   ]
+  },
+  {
+   "claim": "3S (tricable) gondola, 28 seats, CWA Taris (first ever), 31 cabins, Doppelmayr 2014, 6 towers, no middle station, heated seats",
+   "item": "Pardatschgratbahn A2",
+   "verdict": "confirmed",
+   "correct_value": "28-BGD, built 2013/14, CWA TARIS 2800, 31 cabins, 6 towers, 3424 m, 1365-2616 m, seat heating yes, drive at mountain station, garage at valley station.",
+   "sources": [
+    "https://lift-world.info/en/lifts/17678/datas.htm",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "claim": "Cabin colour: anthracite/near-black body, bright red band edged in white, red hanger arm",
+   "item": "Pardatschgratbahn A2",
+   "verdict": "confirmed",
+   "correct_value": "Independent text: 'slick red, white and black cabins'. The red hanger arm specifically could not be checked independently.",
+   "sources": [
+    "http://www.gondolaproject.com/2015/04/22/pardatschgratbahn-ischgl-austria/"
+   ]
+  },
+  {
+   "claim": "Valley station: rounded/oval glass drum with black steel lattice screen and white band, white concrete base, round columns, bridge over the stream",
+   "item": "Pardatschgratbahn A2 valley station",
+   "verdict": "confirmed",
+   "correct_value": "Confirmed by two photos. Extra detail: the bridge railings/fences beside it are bright red; a second white-roofed glazed oval volume sits behind on round concrete columns.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:3-S_Pardatschgratbahn_-_Ischgl,_2023.jpg",
+    "https://commons.wikimedia.org/wiki/File:Talstation_Pardatschgratbahn_Ischgl.jpg"
+   ]
+  },
+  {
+   "claim": "8-seat monocable gondola, CWA Omega IV-8 LWI, Doppelmayr 2007, 2 sections, 15 + 15 towers, heated seats",
+   "item": "Fimbabahn A3",
+   "verdict": "confirmed",
+   "correct_value": "8-MGD 2007, CWA OMEGA IV-8 LWI, section I 1674 m / 15 towers, 1371-1631 m, seat heater yes.",
+   "sources": [
+    "https://lift-world.info/en/lifts/12123/datas.htm",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "claim": "Cabin colour: black cabins and black hangers, slanted white/red logo on the door side, small cabin number white/orange low on the end",
+   "item": "Fimbabahn A3",
+   "verdict": "wrong",
+   "correct_value": "Black cabins and black hangers are confirmed, but the visible marking is different: every cabin has a tall WHITE vertical panel down the middle of the (sliding) door, carrying a small red/black zig-zag logo at the top and the three-digit cabin number in RED on the white panel (e.g. '040', '091'). From a distance: black cube with one white vertical stripe.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Fimba-_und_Silvrettabahn_Ischgl.jpg"
+   ]
+  },
+  {
+   "claim": "Middle station 1631 m = low flat yellow building with 'FIMBA' lettering, snow-covered flat roof",
+   "item": "Fimbabahn A3 Mittelstation",
+   "verdict": "wrong",
+   "correct_value": "Yellow wall band with dark 'FIMBA' lettering is correct, but the roof is NOT flat: a long dark (black/anthracite) BARREL-VAULT roof with a silver band across the middle sits on top of the yellow band; grey concrete base below; tubular towers with lattice cross-heads at both ends.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Ischgl_-_Fimbabahn_-_Mittelstation_01.jpg"
+   ]
+  },
+  {
+   "claim": "Fimbabahn and Silvrettabahn run parallel on the upper half",
+   "item": "Fimbabahn A3 / Silvrettabahn A1",
+   "verdict": "confirmed",
+   "correct_value": "A photo shows both lines side by side with their towers a few metres apart (black 8-seat gondolas next to the funitel cabins).",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Fimba-_und_Silvrettabahn_Ischgl.jpg"
+   ]
+  },
+  {
+   "claim": "6-seat detachable bubble chair, Doppelmayr 1995, 87 chairs, 13 towers",
+   "item": "Velillbahn B1",
+   "verdict": "confirmed",
+   "correct_value": "6-CLD/B, 1995, 87 chairs, 13 towers, 2321-2602 m; drive and chair garage (ground floor) at the valley station.",
+   "sources": [
+    "https://lift-world.info/en/lifts/136/datas.htm",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "claim": "Bubble colour: clear / untinted",
+   "item": "Velillbahn B1",
+   "verdict": "confirmed",
+   "correct_value": "Bubble colour 'neutral'.",
+   "sources": [
+    "https://lift-world.info/en/lifts/136/datas.htm"
+   ]
+  },
+  {
+   "claim": "Chair colour: blue padded seat and backrest, galvanised grey frame",
+   "item": "Velillbahn B1",
+   "verdict": "unverifiable",
+   "correct_value": null,
+   "sources": [
+    "https://lift-world.info/en/lifts/136/datas.htm"
+   ]
+  },
+  {
+   "claim": "8-seat detachable bubble chair with heated seats, Doppelmayr 2016, 87 chairs",
+   "item": "Flimjochbahn B2",
+   "verdict": "confirmed",
+   "correct_value": "8-CLD/B-H, 2016, 87 chairs, 1797 m, 2298-2752 m, drive at the mountain station, garage at the valley station.",
+   "sources": [
+    "https://lift-world.info/en/lifts/18188/datas.htm",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "claim": "16 towers",
+   "item": "Flimjochbahn B2",
+   "verdict": "wrong",
+   "correct_value": "lift-world gives 18 towers (and notes tower 3 is shared with tower 9 of the Hoellbodenbahn).",
+   "sources": [
+    "https://lift-world.info/en/lifts/18188/datas.htm"
+   ]
+  },
+  {
+   "claim": "Bubble: clear / lightly smoke-tinted",
+   "item": "Flimjochbahn B2",
+   "verdict": "confirmed",
+   "correct_value": "Bubble colour 'neutral'; 2023 photos show clear bubbles.",
+   "sources": [
+    "https://lift-world.info/en/lifts/18188/datas.htm",
+    "https://commons.wikimedia.org/wiki/File:Flimjochbahn,_Ischgl,_2023.jpg"
+   ]
+  },
+  {
+   "claim": "Chair colour: black frame and black seats with red accents/headrests",
+   "item": "Flimjochbahn B2",
+   "verdict": "confirmed",
+   "correct_value": "2023 photos: black frame and hanger, black backs with a continuous RED strip along the top of the backrest, lettering 'FLIMJOCH B2' on the back of the chair, perforated black back panel.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Flimjochbahn,_Ischgl,_2023.jpg",
+    "https://commons.wikimedia.org/wiki/File:Flimjochbahn_crossing_Höllbodenbahn,_Ischgl,_2023.jpg"
+   ]
+  },
+  {
+   "claim": "8-seat detachable bubble chair, Doppelmayr 2001, 81 chairs = 61 with bubble + 20 wind chairs without bubble, 19 towers, no seat heating",
+   "item": "Idjochbahn B3",
+   "verdict": "confirmed",
+   "correct_value": "8-CLD/B, 2001, 81 chairs: '61 chairs with Bubble and 20 windchairs', 19 towers, 2302-2763 m, drive at the mountain station, no seat heater. World's first 8-seater with bubbles.",
+   "sources": [
+    "https://lift-world.info/en/lifts/16/datas.htm",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "claim": "Bubble: clear / slightly dark smoke",
+   "item": "Idjochbahn B3",
+   "verdict": "confirmed",
+   "correct_value": "Bubble colour 'neutral'.",
+   "sources": [
+    "https://lift-world.info/en/lifts/16/datas.htm"
+   ]
+  },
+  {
+   "claim": "Chair colour: blue padded seats and backrests, galvanised grey frame",
+   "item": "Idjochbahn B3",
+   "verdict": "unverifiable",
+   "correct_value": "Not checkable in an independent photo (chairs too small). Grey frame visible.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Idjochbahn_Bergstion,_Ischgl,_2023.jpg"
+   ]
+  },
+  {
+   "claim": "Top station: white UNI-G hood with dark windows, 'IDJOCH B3' lettering, ORANGE cable-entry trumpets",
+   "item": "Idjochbahn B3 top station",
+   "verdict": "wrong",
+   "correct_value": "2023 photo: white UNI-G hood with dark glazed roof band and a thin red stripe, 'IDJOCH B3' lettering - correct - but the trumpets are RED (not orange); the station sits on a dark timber/glass service building with a grey stone base, and a red-roofed low annex below; three tall inclined tubular towers directly in front of it.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Idjochbahn_Bergstion,_Ischgl,_2023.jpg"
+   ]
+  },
+  {
+   "claim": "T-bar (2 persons), Doppelmayr 1980, 548 m, 14 towers, drive at the bottom",
+   "item": "Greitspitzlift B4",
+   "verdict": "confirmed",
+   "correct_value": "2-SL, 1980 (commissioned 01/1981), 14 towers, 548 m, 2753-2874 m, drive at the valley station.",
+   "sources": [
+    "https://lift-world.info/en/lifts/1126/datas.htm",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "claim": "6-seat detachable bubble chair with heated seats, Doppelmayr 2011, 36 chairs, 7 towers, child-safe automatic bar; chair garage underground at the TOP",
+   "item": "Sonnenbahn B5",
+   "verdict": "confirmed",
+   "correct_value": "6-CLD/B, 2011, 36 chairs (model CS10), 7 towers, underground garage at the mountain station, drive at the valley station, 'first child-safe chairlift in the Silvretta Arena', automatic safety bars. Altitudes 2303-2430 m (vs 2306-2434 claimed).",
+   "sources": [
+    "https://lift-world.info/en/lifts/15497/datas.htm",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "claim": "Bubble: clear",
+   "item": "Sonnenbahn B5",
+   "verdict": "confirmed",
+   "correct_value": "Bubble colour 'neutral'.",
+   "sources": [
+    "https://lift-world.info/en/lifts/15497/datas.htm"
+   ]
+  },
+  {
+   "claim": "Chair colour: black frame, black cushions, red top strip/headrest",
+   "item": "Sonnenbahn B5",
+   "verdict": "unverifiable",
+   "correct_value": null,
+   "sources": []
+  },
+  {
+   "claim": "Single-person platter (button) drag lifts, Doppelmayr 1995 / 1996, 375 m / 200 m",
+   "item": "Uebungslift Velill B6, Uebungslift Viderboeden B7",
+   "verdict": "confirmed",
+   "correct_value": "Both 1-SL (skiresort calls them 'J-bar' = single-person surface lift), 1995 375 m 720 p/h and 1996 200 m 711 p/h.",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://lift-world.info/en/lifts/place/ischgl/index.htm"
+   ]
+  },
+  {
+   "claim": "Platter colours: black round plate on orange/black padded pole",
+   "item": "Uebungslift Velill B6, Uebungslift Viderboeden B7",
+   "verdict": "unverifiable",
+   "correct_value": null,
+   "sources": []
+  },
+  {
+   "claim": "6-seat detachable bubble chair, Doppelmayr 2002, 48 chairs, 9 towers, drive at the top, garage at the base",
+   "item": "Gratbahn B8",
+   "verdict": "confirmed",
+   "correct_value": "6-CLD/B, 2002, 48 chairs, 9 towers, 970 m, 2307-2625 m, drive at the mountain station, garage at the valley station; note 'longer hangers' (the chairs hang on visibly longer hanger arms because of the steep line).",
+   "sources": [
+    "https://lift-world.info/en/lifts/1108/datas.htm",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "claim": "Bubble: clear",
+   "item": "Gratbahn B8",
+   "verdict": "confirmed",
+   "correct_value": "Bubble colour 'neutral'.",
+   "sources": [
+    "https://lift-world.info/en/lifts/1108/datas.htm"
+   ]
+  },
+  {
+   "claim": "Chair colour: dark blue padded seats, grey galvanised frame",
+   "item": "Gratbahn B8",
+   "verdict": "unverifiable",
+   "correct_value": null,
+   "sources": []
+  },
+  {
+   "claim": "Conveyor belt 80 m, 2011; 'whether it has a tunnel cover was NOT found'",
+   "item": "Foerderband Viderboeden B10 (and B9 Uebungsareal)",
+   "verdict": "confirmed",
+   "correct_value": "Data confirmed (80 m, 1950 p/h). The gap can be filled: skiresort lists both B9 and B10 as 'People mover with cover' = covered conveyor (gallery/tunnel). Colour of the cover still unknown (Sunkid galleries are normally a clear arched polycarbonate tunnel).",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "claim": "New 8-seat detachable bubble chair with heated seats, Doppelmayr D-Line 2025, 70 chairs, 12 towers, 1265 m, 2141-2379 m, 4200 p/h, top station moved ~500 m east of Idalp",
+   "item": "Hoellbodenbahn C1",
+   "verdict": "confirmed",
+   "correct_value": "8-CLD/B, 2025, DCD 8, 70 chairs, 12 towers, 1265 m, 2141-2379 m, underground garage at the valley station, AURO.",
+   "sources": [
+    "https://lift-world.info/en/lifts/26002/datas.htm",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/",
+    "https://www.samnaun.ch/en/news/two-new-chairlifts-silvretta-ski-arena-samnaunischgl"
+   ]
+  },
+  {
+   "claim": "Bubble: clear / light grey tint",
+   "item": "Hoellbodenbahn C1",
+   "verdict": "confirmed",
+   "correct_value": "Bubble colour 'neutral'.",
+   "sources": [
+    "https://lift-world.info/en/lifts/26002/datas.htm"
+   ]
+  },
+  {
+   "claim": "Chair colour: black hangers, red frame arcs, black-and-red seats; mesh backs with 70 different concert-star pictures",
+   "item": "Hoellbodenbahn C1",
+   "verdict": "unverifiable",
+   "correct_value": "Theme 'Top of the Mountain Concerts' is confirmed only by the operator's own page; no independent photo/text of the colours found.",
+   "sources": [
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter"
+   ]
+  },
+  {
+   "claim": "Old Hoellbodenbahn (2000-2025): 8-seat chair WITHOUT bubbles, white UNI station, ended in the middle of Idalp",
+   "item": "Hoellbodenbahn C1 (old)",
+   "verdict": "confirmed",
+   "correct_value": "2023 photo shows the old top station at Idalp: white UNI hood with dark window band and lettering '...BODEN C1', on a white building with a brown wood-shingle corner tower; open 8-seat chairs with BLUE seats/backs and grey frames, no bubbles. The trumpets in this photo are RED/ORANGE (the file says blue).",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Flimjochbahn_crossing_Höllbodenbahn,_Ischgl,_2023.jpg",
+    "https://lift-world.info/en/lifts/15/datas.htm",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "claim": "New 8-seat detachable chair 2026, D-Line, 89 chairs, 14 towers, heated seats, running WITHOUT bubbles in winter 2026/27 (bubbles from 2027/28)",
+   "item": "Hoellkarbahn C2",
+   "verdict": "confirmed",
+   "correct_value": "Independent databases agree: skiresort '8pers. high speed chairlift with seat heating' (no bubble), lift-world type '8-CLD' (no /B), 89 chairs, 14 towers, 2141-2468 m, underground garage at the valley station.",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/",
+    "https://lift-world.info/en/lifts/26806/datas.htm",
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter"
+   ]
+  },
+  {
+   "claim": "Length 1650 m",
+   "item": "Hoellkarbahn C2",
+   "verdict": "unverifiable",
+   "correct_value": "Conflict: operator says slant length 1650 m; skiresort and lift-world both say 1850 m. With 327 m vertical and the same line as the old 1650 m lift the official figure is more plausible, but check against the map geometry.",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/",
+    "https://lift-world.info/en/lifts/26806/datas.htm",
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter"
+   ]
+  },
+  {
+   "claim": "New 8-seat detachable bubble chair with heated seats, D-Line 2025, 348 m, 23 chairs, 2141-2280 m",
+   "item": "Sassgalunbahn C3",
+   "verdict": "confirmed",
+   "correct_value": "8-CLD/B, 2025, DCD 8, 23 chairs, 348 m, 2141-2280 m, ground-floor garage at the valley station, loading direction backward.",
+   "sources": [
+    "https://lift-world.info/en/lifts/26003/datas.htm",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+   ]
+  },
+  {
+   "claim": "6 towers",
+   "item": "Sassgalunbahn C3",
+   "verdict": "unverifiable",
+   "correct_value": "Operator says 6, lift-world says 5.",
+   "sources": [
+    "https://lift-world.info/en/lifts/26003/datas.htm",
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter"
+   ]
+  },
+  {
+   "claim": "Bubble: clear / light grey tint",
+   "item": "Sassgalunbahn C3",
+   "verdict": "confirmed",
+   "correct_value": "Bubble colour 'neutral'.",
+   "sources": [
+    "https://lift-world.info/en/lifts/26003/datas.htm"
+   ]
+  },
+  {
+   "claim": "6-seat detachable bubble chair, Doppelmayr 2004, 87 chairs, 18 towers, no seat heating, underground garage at the base",
+   "item": "Nachtweidebahn C4",
+   "verdict": "confirmed",
+   "correct_value": "6-CLD/B, 2004, 87 chairs, 18 towers, 1645 m, 2089-2446 m, seat heater no, underground garage at the valley station.",
+   "sources": [
+    "https://lift-world.info/en/lifts/4776/datas.htm",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "claim": "Bubble: clear",
+   "item": "Nachtweidebahn C4",
+   "verdict": "confirmed",
+   "correct_value": "Bubble colour 'neutral'.",
+   "sources": [
+    "https://lift-world.info/en/lifts/4776/datas.htm"
+   ]
+  },
+  {
+   "claim": "Chair colour: blue padded seats, grey frame",
+   "item": "Nachtweidebahn C4",
+   "verdict": "unverifiable",
+   "correct_value": null,
+   "sources": []
+  },
+  {
+   "claim": "6-seat detachable bubble chair with heated seats, Doppelmayr 2010, 74 chairs, 1545 m",
+   "item": "Lange Wandbahn C5",
+   "verdict": "confirmed",
+   "correct_value": "6-CLD/B, 2010, 74 chairs, 16 towers, 1545 m, 2217-2849 m, drive and garage at the valley station; 13 towers can be shifted sideways by 35 cm (creeping ground).",
+   "sources": [
+    "https://lift-world.info/en/lifts/14943/datas.htm",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "claim": "Bubble: clear",
+   "item": "Lange Wandbahn C5",
+   "verdict": "confirmed",
+   "correct_value": "Bubble colour 'neutral'.",
+   "sources": [
+    "https://lift-world.info/en/lifts/14943/datas.htm"
+   ]
+  },
+  {
+   "claim": "Chair colour: completely black chair, only headrests red",
+   "item": "Lange Wandbahn C5",
+   "verdict": "unverifiable",
+   "correct_value": null,
+   "sources": []
+  },
+  {
+   "claim": "6-seat detachable bubble chair with heated seats, first D-Line in Ischgl, 2017, 89 chairs, 18 towers",
+   "item": "Palinkopfbahn D1",
+   "verdict": "confirmed",
+   "correct_value": "6-CLD/B, commissioned 24 Nov 2017, DCD 6, 89 chairs, 18 towers, 1577 m, 2413-2853 m, drive at the mountain station, underground garage at the valley station.",
+   "sources": [
+    "https://lift-world.info/en/lifts/18449/datas.htm",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "claim": "Bubble: clear",
+   "item": "Palinkopfbahn D1",
+   "verdict": "confirmed",
+   "correct_value": "Bubble colour 'neutral'.",
+   "sources": [
+    "https://lift-world.info/en/lifts/18449/datas.htm"
+   ]
+  },
+  {
+   "claim": "Chair colour: black hangers, red frame arcs, black-and-red seats",
+   "item": "Palinkopfbahn D1",
+   "verdict": "unverifiable",
+   "correct_value": null,
+   "sources": []
+  },
+  {
+   "claim": "6-seat detachable bubble chair, Doppelmayr 2000, 1481 m; 'number of chairs not found'",
+   "item": "Zeblasbahn D2",
+   "verdict": "confirmed",
+   "correct_value": "6-CLD/B, 2000, 2400 p/h, 1481 m, 2417-2791 m. Fills the gap: 71 chairs, 17 towers, drive at the mountain station, UNDERGROUND chair garage at the valley station.",
+   "sources": [
+    "https://lift-world.info/en/lifts/138/datas.htm",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "claim": "Bubble: clear",
+   "item": "Zeblasbahn D2",
+   "verdict": "confirmed",
+   "correct_value": "Bubble colour 'neutral'.",
+   "sources": [
+    "https://lift-world.info/en/lifts/138/datas.htm"
+   ]
+  },
+  {
+   "claim": "Chair colour: dark red / burgundy padded bench seats",
+   "item": "Zeblasbahn D2",
+   "verdict": "unverifiable",
+   "correct_value": null,
+   "sources": []
+  },
+  {
+   "claim": "No tinted (orange/blue/yellow) bubbles on any Ischgl-side chairlift A-D; all clear or lightly smoke-grey",
+   "item": "All Ischgl-side bubble chairs",
+   "verdict": "confirmed",
+   "correct_value": "lift-world lists bubble colour 'neutral' for every Ischgl-side bubble chair checked: B1, B2, B3, B5, B8, C1, C3, C4, C5, D1, D2. Photos of 2020 and 2023 show only clear bubbles.",
+   "sources": [
+    "https://lift-world.info/en/lifts/136/datas.htm",
+    "https://lift-world.info/en/lifts/18188/datas.htm",
+    "https://lift-world.info/en/lifts/16/datas.htm",
+    "https://lift-world.info/en/lifts/15497/datas.htm",
+    "https://lift-world.info/en/lifts/1108/datas.htm",
+    "https://lift-world.info/en/lifts/26002/datas.htm",
+    "https://lift-world.info/en/lifts/26003/datas.htm",
+    "https://lift-world.info/en/lifts/4776/datas.htm",
+    "https://lift-world.info/en/lifts/14943/datas.htm",
+    "https://lift-world.info/en/lifts/18449/datas.htm",
+    "https://lift-world.info/en/lifts/138/datas.htm"
+   ]
+  },
+  {
+   "claim": "Three generations: white UNI/UNI-G stations with blue-seat chairs (1995-2004), black 'Ischgl look' from 2010, D-Line from 2017",
+   "item": "Visual families",
+   "verdict": "confirmed",
+   "correct_value": "Consistent with independent photos: white UNI-G hood at Idjoch (2001) and old Hoellboden (2000, blue seats), black/red chairs on Flimjoch (2016). Seat colours of B1/B8/C4/D2 individually not verified.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Idjochbahn_Bergstion,_Ischgl,_2023.jpg",
+    "https://commons.wikimedia.org/wiki/File:Flimjochbahn_crossing_Höllbodenbahn,_Ischgl,_2023.jpg",
+    "https://commons.wikimedia.org/wiki/File:Flimjochbahn,_Ischgl,_2023.jpg"
+   ]
+  },
+  {
+   "claim": "Official list for A-D is A1-A3, B1-B10, C1-C5, D1-D2 (B9 conveyor was missing from the task list)",
+   "item": "Lift list",
+   "verdict": "confirmed",
+   "correct_value": "Same refs in the de.wikipedia table and on skiresort (45 lifts in total there).",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "what": "Silvrettabahn cabins come in two liveries (black skirt and white skirt)",
+   "details": "The 66 funitel cabins are not uniform: part of the fleet has a white lower shell with the black/yellow/red zig-zag ISCHGL graphic, the rest an all-black lower shell with the same graphic. Mix them along the line.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Kabine_der_Silvrettabahn_Ischgl.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_-_Silvrettabahn_01.jpg",
+    "https://lift-world.info/en/lifts/21/datas.htm"
+   ]
+  },
+  {
+   "what": "Fimbabahn cabins: white vertical door panel with red cabin number",
+   "details": "Each black 8-seat cabin has a white vertical stripe/panel down the door with the number in red (040, 091...). This is the main thing that distinguishes them from a distance; missing from the file.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Fimba-_und_Silvrettabahn_Ischgl.jpg"
+   ]
+  },
+  {
+   "what": "Real look of the Silvrettabahn middle station",
+   "details": "White rendered 2-3 storey building with shallow pitched roof and timber eaves, glazed band under the roof, lettering 'SILVRETTABAHN MITTELSTATION 1680 m', outside staircase, open steel gantry and a massive grey tubular tower on the cable side. Not a glass box.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:AUT_—_Tirol_—_Bezirk_Landeck_—_Gemeinde_Ischgl_—_Silvrettabahn_(Mittelstation_außen)_2026-07-30_Mattes.jpg"
+   ]
+  },
+  {
+   "what": "Fimbabahn middle station has a dark barrel-vault roof",
+   "details": "Yellow wall band with FIMBA lettering, grey concrete base, and on top a long black/anthracite curved (barrel) roof with a silver band - not a flat roof.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Ischgl_-_Fimbabahn_-_Mittelstation_01.jpg"
+   ]
+  },
+  {
+   "what": "Idalp top station of A1/A3: curved roof covered with photovoltaic panels and blue mirrored glass",
+   "details": "Summer 2026 photo shows a curved roof clad in blue/violet PV modules and a blue mirrored-glass block with a glazed tower; worth showing as blue glass + PV instead of plain dark glass.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:AUT_—_Tirol_—_Bezirk_Landeck_—_Gemeinde_Ischgl_—_Silvrettabahn_(Bergstation_außen)_2026-07-30_Mattes.jpg"
+   ]
+  },
+  {
+   "what": "Greitspitzlift B4 has a bend in its line",
+   "details": "skiresort notes: 'The Greitspitzlift makes a turn.' The T-bar track is not a straight line (curve tower). Not mentioned in the file.",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+   ]
+  },
+  {
+   "what": "Conveyor belts B9 and B10 are covered",
+   "details": "Both are listed as 'People mover with cover' (80 m, 1950 p/h) - draw them as tunnels/galleries, not open belts. The file left this as unknown.",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+   ]
+  },
+  {
+   "what": "Zeblasbahn D2 chair count and garage",
+   "details": "71 chairs, 17 towers, drive at the top, underground chair garage at the base (file: 'number of chairs not found').",
+   "sources": [
+    "https://lift-world.info/en/lifts/138/datas.htm"
+   ]
+  },
+  {
+   "what": "Tower counts and garages the file omits",
+   "details": "Lange Wand C5: 16 towers (13 laterally adjustable), garage at the base. Flimjoch B2: 18 towers per lift-world (file says 16). Palinkopf D1: underground garage at the base. Nachtweide C4: underground garage at the base. Sassgalun C3: 5 towers per lift-world vs 6 official.",
+   "sources": [
+    "https://lift-world.info/en/lifts/14943/datas.htm",
+    "https://lift-world.info/en/lifts/18188/datas.htm",
+    "https://lift-world.info/en/lifts/18449/datas.htm",
+    "https://lift-world.info/en/lifts/4776/datas.htm",
+    "https://lift-world.info/en/lifts/26003/datas.htm"
+   ]
+  },
+  {
+   "what": "Planned replacement of the Silvrettabahn (not built yet)",
+   "details": "skiresort lists 'planned: Silvrettabahn (YOC 2027)', an 18-person Doppelmayr funitel, 3940 m, 3600 p/h; lift-world lists project entries Silvrettabahn I/II 24-FUT for 2028. No official confirmation found. As of winter 2026/27 the 1998 funitel is still the one running - keep it, but expect a change.",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/l114309/",
+    "https://lift-world.info/en/lifts/place/ischgl/index.htm"
+   ]
+  },
+  {
+   "what": "A 6-seat Fimbabahn existed between 1998 and 2007",
+   "details": "History note in the file jumps from the 1976 4-seat gondola to the current one; lift-world shows Fimbabahn I/II as 6-MGD from 1998 (section II reused the 1983 Silvrettabahn equipment) until the 2007 rebuild. Only relevant if a historic view is drawn.",
+   "sources": [
+    "https://lift-world.info/en/lifts/place/ischgl/index.htm"
+   ]
+  },
+  {
+   "what": "Seat colours of the older chairs remain unconfirmed",
+   "details": "Blue seats (B1, B3, B8, C4), burgundy seats (D2), black/red (B5, C5, D1, C1, C3) and the platter colours (B6, B7) rest only on the researcher's reading of remontees-mecaniques photos. No independent text or identifiable photo was found; only Flimjoch B2 (black/red) and the old Hoellboden chair (blue) were confirmed in Commons photos.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Flimjochbahn_crossing_Höllbodenbahn,_Ischgl,_2023.jpg"
+   ]
+  }
+ ]
+}

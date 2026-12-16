@@ -1,0 +1,1816 @@
+{
+ "topic": "Look of lift stations, vehicles and towers: Ischgl east side (E, F, G lifts) and Samnaun side (L, M, N, O, P lifts), for a toy-scale 3D model",
+ "researched": "2026-12-15",
+ "method": "Coordinates and footprints from the OSM dump on disk (aerialway end nodes, nearest building oriented bounding box). Visual facts from photo reports on remontees-mecaniques.net (each 'reportage' URL is a photo gallery; photos were downloaded and viewed as contact sheets), skiresort.info lift pages, lift-world.info, and 2026 news pages and images of ischgl.com and samnaun.ch. Each item says in its text which facts come from a photo and which from text; 'evidence' gives the overall basis and 'photo_year' the year of the main photos (null = unknown). Hex colours are best guesses read from photos. Null means not found.",
+ "items": [
+  {
+   "name": "Paznauner Thayabahn E1 - bottom station",
+   "ref": "E1",
+   "kind": "detachable 6-chairlift (bubble) bottom station, Doppelmayr UNI-G",
+   "lat": 46.972,
+   "lon": 10.2911,
+   "footprint_m": [
+    21,
+    9
+   ],
+   "floors": 1,
+   "shape": "long rounded plastic terminal shell (UNI-G) on steel legs, plus a small flat-roof operator hut beside it",
+   "walls": {
+    "desc": "white rounded UNI-G plastic shell with a continuous dark navy glass band and a thin red stripe (photo; text: 'Uni-G', 'white with a red band')",
+    "hex": "#F2F2F0"
+   },
+   "roof": {
+    "desc": "shell top is the same white plastic, rounded; operator hut has a flat roof",
+    "shape": "rounded (half-capsule)",
+    "hex": "#F2F2F0"
+   },
+   "materials": "glass-fibre plastic shell, dark glass, galvanised steel, white rendered hut",
+   "signs": "lettering 'PAZNAUNER THAYA E1' with Ischgl logo on the shell side (photo)",
+   "surroundings": "OSM: station building 21x9 m, hut 10x7 m, a 17x12 m building beside (garage access); ele 1972 m. Open piste, no village.",
+   "details": "Underground chair garage with a chain lift at the valley station (text+photo). White flat-roof operator hut with a row of windows; orange corner pads. Chairs (photo 2013): 6-seat, grey hanger and frame, dark navy-blue seat pads (#1F2A44), clear untinted bubble. Towers (photo): 13 grey galvanised round tube towers (#A9ADB0) with orange protective pads (#F28C1E) (text: 13 towers). [OSM, computed: line bearing bottom->top 88 deg, horizontal length about 1235 m.]",
+   "model_hint": "White capsule 21x9x5 m on 4 grey legs with a dark-blue band along the side and a thin red line; add a white 5x4x3 m box hut with a window strip.",
+   "evidence": "both",
+   "photo_year": 2013,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-4874.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Paznauner Thayabahn E1 - top station",
+   "ref": "E1",
+   "kind": "detachable 6-chairlift (bubble) top station (drive), Doppelmayr UNI-G",
+   "lat": 46.97232,
+   "lon": 10.30735,
+   "footprint_m": [
+    21,
+    10
+   ],
+   "floors": 1,
+   "shape": "same rounded UNI-G shell standing on a white service building",
+   "walls": {
+    "desc": "white UNI-G shell with dark glass band and red stripe (photo; text: 'red and white ... stylised black')",
+    "hex": "#F2F2F0"
+   },
+   "roof": {
+    "desc": "white rounded shell",
+    "shape": "rounded (half-capsule)",
+    "hex": "#F2F2F0"
+   },
+   "materials": "plastic shell, dark glass, white rendered base building",
+   "signs": "'PAZNAUNER THAYA E1' on the shell (photo)",
+   "surroundings": "OSM: buildings 21x10 m and 13x8 m; ele 2277 m. The old Sassgalun lift top (demolished) is 62 m east in OSM.",
+   "details": "Drive is at the top station (text). Chairs (photo 2013): 6-seat, grey hanger and frame, dark navy-blue seat pads (#1F2A44), clear untinted bubble. Towers (photo): 13 grey galvanised round tube towers (#A9ADB0) with orange protective pads (#F28C1E) (text: 13 towers). [OSM, computed: line bearing bottom->top 88 deg, horizontal length about 1235 m.]",
+   "model_hint": "White capsule 21x10x5 m on a low white box; dark-blue side band, thin red line.",
+   "evidence": "both",
+   "photo_year": 2013,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-4874.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Hoellspitzbahn E2 - bottom station",
+   "ref": "E2",
+   "kind": "detachable 6-chairlift (bubble) bottom station, old Doppelmayr Uni (1994)",
+   "lat": 46.97137,
+   "lon": 10.29337,
+   "footprint_m": [
+    19,
+    15
+   ],
+   "floors": 1,
+   "shape": "boxy 1990s terminal: white fascia band under a sloped dark glazed skylight roof, red nose at the front",
+   "walls": {
+    "desc": "white metal fascia with dark glazing (photo)",
+    "hex": "#EDEDEA"
+   },
+   "roof": {
+    "desc": "sloping dark tinted glass skylight roof (photo)",
+    "shape": "shallow gable of glass",
+    "hex": "#2B2F33"
+   },
+   "materials": "steel, white sheet metal, dark glass; wooden hut beside",
+   "signs": "black gantry sign 'HÖLLSPITZ E2'; a large piste-map board (photo)",
+   "surroundings": "OSM: station 19x15 m; Paznauner Thaya restaurant (38x34 m) 79 m WNW, another building 35x26 m 37 m W; ele 1993 m.",
+   "details": "Drive, tension and chair garage all at the valley station (text). Red front nose on the terminal. Chairs (photo 2014): 6-seat, black hanger/frame, dark-blue seats (#1F2A44), clear bubble. Towers: 17 (text), pale grey tube (#B4B7BA) with orange pads (#F28C1E) (photo). [OSM, computed: line bearing bottom->top 143 deg, horizontal length about 1686 m.]",
+   "model_hint": "White box 19x15x4 m with a dark glass sloped top and a small red wedge at the front; a black gantry bar over the entry.",
+   "evidence": "both",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-955.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Hoellspitzbahn E2 - top station",
+   "ref": "E2",
+   "kind": "detachable 6-chairlift (bubble) top station (return)",
+   "lat": 46.95928,
+   "lon": 10.30674,
+   "footprint_m": [
+    18,
+    8
+   ],
+   "floors": 1,
+   "shape": "white faceted terminal shell with dark glass carried on one dark central column; small octagonal hut",
+   "walls": {
+    "desc": "white faceted shell with dark glass (photo)",
+    "hex": "#EDEDEA"
+   },
+   "roof": {
+    "desc": "white faceted shell top",
+    "shape": "faceted / angular hood",
+    "hex": "#EDEDEA"
+   },
+   "materials": "sheet metal and glass shell, dark steel column, timber snow fences",
+   "signs": "'HÖLLSPITZ E2' (photo, small)",
+   "surroundings": "OSM: 18x8 m station, hut 9x6 m; ele 2646 m. Exposed ridge with wooden snow fences.",
+   "details": "Dark grey-brown octagonal operator hut (#4A433D) beside the terminal. Chairs (photo 2014): 6-seat, black hanger/frame, dark-blue seats (#1F2A44), clear bubble. Towers: 17 (text), pale grey tube (#B4B7BA) with orange pads (#F28C1E) (photo). [OSM, computed: line bearing bottom->top 143 deg, horizontal length about 1686 m.]",
+   "model_hint": "White angular hood 18x8x4 m on one dark cylinder column 4 m high; add a dark octagonal prism hut 4 m wide.",
+   "evidence": "photo",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-955.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Bodenalpbahn E3 - bottom station",
+   "ref": "E3",
+   "kind": "fixed-grip chairlift bottom station (open terminal)",
+   "lat": 46.96726,
+   "lon": 10.28586,
+   "footprint_m": [
+    12,
+    11
+   ],
+   "floors": 1,
+   "shape": "open terminal: one big horizontal bullwheel on a concrete pedestal, low hut beside",
+   "walls": {
+    "desc": "low white-rendered hut with wooden doors (photo)",
+    "hex": "#F0EEE8"
+   },
+   "roof": {
+    "desc": "hut roof low, colour not clearly seen",
+    "shape": "flat / low pitch",
+    "hex": null
+   },
+   "materials": "concrete, painted steel, render, wood",
+   "signs": "black gantry sign 'BODENALP E3' (photo)",
+   "surroundings": "OSM: hut 12x11 m; Bodenalp-Kiosk; Berghotel Bodenalpe (30x18 m, white render + timber, 3-4 floors in photo) 66 m WNW; small chapel 6x5 m; ele 1827 m.",
+   "details": "Big RED bullwheel (#C8202A) on a white concrete pedestal; green loading carpet; red entry gates; orange pads. Hut roof colour not found. Chairs (photo 2014): open fixed-grip chairs without bubble, grey frame (#8E9296). Towers: 10 (text), grey tube. [OSM, computed: line bearing bottom->top 113 deg, horizontal length about 652 m.]",
+   "model_hint": "Red flat cylinder 5 m wide on a white 3 m concrete block; a white 6x5x3 m box hut; black gantry bar.",
+   "evidence": "photo",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-4976.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Bodenalpbahn E3 - top station",
+   "ref": "E3",
+   "kind": "fixed-grip chairlift top station (open terminal)",
+   "lat": 46.96498,
+   "lon": 10.29377,
+   "footprint_m": [
+    6,
+    5
+   ],
+   "floors": 1,
+   "shape": "red bullwheel on white pedestal and a small shingled hut",
+   "walls": {
+    "desc": "small hut clad in wood shingles (photo)",
+    "hex": "#8A6A45"
+   },
+   "roof": {
+    "desc": "small pitched roof (photo, small)",
+    "shape": "gable",
+    "hex": "#5A5148"
+   },
+   "materials": "concrete, steel, wood shingles",
+   "signs": "none seen",
+   "surroundings": "OSM: hut 6x5 m; ele 2150 m; open piste.",
+   "details": "Red bullwheel on white concrete pedestal. Chairs (photo 2014): open fixed-grip chairs without bubble, grey frame (#8E9296). Towers: 10 (text), grey tube. [OSM, computed: line bearing bottom->top 113 deg, horizontal length about 652 m.]",
+   "model_hint": "Red flat cylinder on a white block plus a 6x5x3 m brown hut with a gable prism roof.",
+   "evidence": "photo",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-4976.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Gampenbahn E4 - bottom station",
+   "ref": "E4",
+   "kind": "detachable 6-chairlift (bubble) bottom station, Doppelmayr D-Line",
+   "lat": 46.95702,
+   "lon": 10.28145,
+   "footprint_m": [
+    32,
+    30
+   ],
+   "floors": 2,
+   "shape": "light grey building wrapped by a curved anthracite band, flat roofs, with attached chair garage wing",
+   "walls": {
+    "desc": "light-grey render with a curved anthracite band wrapping the terminal (photo)",
+    "hex": "#C9CBCB"
+   },
+   "roof": {
+    "desc": "flat roofs; the band is anthracite",
+    "shape": "flat",
+    "hex": "#2F3336"
+   },
+   "materials": "render/concrete, anthracite metal cladding, glass",
+   "signs": "white lettering 'GAMPEN E4' on the dark band (photo)",
+   "surroundings": "OSM: buildings 32x30 m and 41x11 m (garage); 'Ischgl Slope Food' snack 27 m S; ele 1923 m (Gampenalp).",
+   "details": "Chair garage at the valley station (text). Chairs (photo 2019): 6-seat D-Line, black hanger, RED safety bows/bars (#D0202A), black seats with red piping, dark smoke-tinted bubble (#3A3F45). Towers: 25 (text), grey tube with RED pads (photo). 122 chairs (text). [OSM, computed: line bearing bottom->top 111 deg, horizontal length about 2253 m.]",
+   "model_hint": "Light grey box 32x30x7 m with a dark band curving around the front; long dark-grey 41x11x5 m garage box beside it.",
+   "evidence": "both",
+   "photo_year": 2019,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-6927.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Gampenbahn E4 - top station (Palinkopf)",
+   "ref": "E4",
+   "kind": "detachable 6-chairlift (bubble) top station, Doppelmayr D-Line",
+   "lat": 46.9496,
+   "lon": 10.30904,
+   "footprint_m": [
+    26,
+    9
+   ],
+   "floors": 2,
+   "shape": "glossy black D-Line box hood on one round concrete pillar, with a 2-storey panelled service building",
+   "walls": {
+    "desc": "anthracite fibre-cement panels on the 2-storey building over a light-grey concrete base (photo)",
+    "hex": "#34383B"
+   },
+   "roof": {
+    "desc": "glossy black D-Line hood with a thin red top line (photo; text: D-Line)",
+    "shape": "flat box hood",
+    "hex": "#141517"
+   },
+   "materials": "black glossy panels and glass, fibre-cement panels, exposed concrete, glass wind wall",
+   "signs": "white 'GAMPEN E4' with '2.848 m / 1.924 m' on the hood; Silvretta Arena logo on the building (photo)",
+   "surroundings": "OSM: 26x9 m and 15x9 m; ele 2864 m; Palinkopf summit 71 m NNE.",
+   "details": "Glass wind wall at the exit. Chairs (photo 2019): 6-seat D-Line, black hanger, RED safety bows/bars (#D0202A), black seats with red piping, dark smoke-tinted bubble (#3A3F45). Towers: 25 (text), grey tube with RED pads (photo). 122 chairs (text). [OSM, computed: line bearing bottom->top 111 deg, horizontal length about 2253 m.]",
+   "model_hint": "Black glossy box 26x9x4 m on a grey cylinder pillar 5 m high, red hairline on top edge; dark grey 15x9x7 m cube beside on a light grey base.",
+   "evidence": "both",
+   "photo_year": 2019,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-6927.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Piz Val Grondabahn E5 - bottom station",
+   "ref": "E5",
+   "kind": "aerial tramway (reversible, 150 pers.) bottom station, Garaventa 2013",
+   "lat": 46.94493,
+   "lon": 10.29451,
+   "footprint_m": [
+    35,
+    32
+   ],
+   "floors": 1,
+   "shape": "low sculpted building with one rounded end and a dark window band; open steel rope frame on top",
+   "walls": {
+    "desc": "light-grey concrete/render (photo; an earlier note calling it dark was wrong)",
+    "hex": "#C4C6C6"
+   },
+   "roof": {
+    "desc": "dark flat roof",
+    "shape": "flat",
+    "hex": "#3A3D40"
+   },
+   "materials": "concrete, galvanised steel frame, glass",
+   "signs": "'PIZ VAL GRONDA E5' (photo, small)",
+   "surroundings": "OSM: building 35x32 m; ele 2295 m; beside the Vesil piste junction.",
+   "details": "Open galvanised rope-support frame with RED sheaves (#C8202A); small white cube operator room between the two tracks; machinery below. Cabins (photo 2014/15 + text): 2 cabins for 150 persons, CWA Kronos with a special 'inverted' design by Achim Storz, metallised MIRROR-silver finish (#C9CED2) with mirrored glazing, red number '1'/'2' and 'E5', Ischgl logo, red seats inside, black hanger and black carriage. Orange marker balls on the ropes. [OSM, computed: line bearing bottom->top 186 deg, horizontal length about 2393 m.]",
+   "model_hint": "Light grey box 35x32x6 m with one end rounded (half-cylinder) and a dark window strip; a galvanised open frame 10 m long on top with red discs.",
+   "evidence": "both",
+   "photo_year": 2015,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-5361.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Piz Val Grondabahn E5 - top station",
+   "ref": "E5",
+   "kind": "aerial tramway top station",
+   "lat": 46.92355,
+   "lon": 10.29118,
+   "footprint_m": [
+    25,
+    18
+   ],
+   "floors": 1,
+   "shape": "very small station: black panelled operator cube and an open galvanised steel frame on a concrete platform",
+   "walls": {
+    "desc": "black panelled cube (photo)",
+    "hex": "#1E2023"
+   },
+   "roof": {
+    "desc": "flat",
+    "shape": "flat",
+    "hex": "#1E2023"
+   },
+   "materials": "black panels, galvanised steel, concrete",
+   "signs": "'PIZ VAL GRONDA E5' and a piste-map board on the cube (photo)",
+   "surroundings": "OSM: building 25x18 m 18 m S of the line end; ele 2811 m; Piz Val Gronda summit (2812 m) and a boundary stone beside.",
+   "details": "Open galvanised frame with red sheaves; no restaurant. Cabins (photo 2014/15 + text): 2 cabins for 150 persons, CWA Kronos with a special 'inverted' design by Achim Storz, metallised MIRROR-silver finish (#C9CED2) with mirrored glazing, red number '1'/'2' and 'E5', Ischgl logo, red seats inside, black hanger and black carriage. Orange marker balls on the ropes. [OSM, computed: line bearing bottom->top 186 deg, horizontal length about 2393 m.]",
+   "model_hint": "Grey slab 25x18x2 m with a black 5 m cube and an open grey steel frame with red discs.",
+   "evidence": "both",
+   "photo_year": 2015,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-5361.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Piz Val Grondabahn E5 - two lattice towers",
+   "ref": "E5",
+   "kind": "aerial tramway towers",
+   "lat": 46.94078,
+   "lon": 10.29386,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "two tall steel lattice towers with a wide crossarm for two tracks",
+   "walls": {
+    "desc": "steel lattice; appears dark grey in winter photos, galvanised in a construction photo",
+    "hex": "#6E7377"
+   },
+   "roof": {
+    "desc": "not applicable",
+    "shape": "none",
+    "hex": null
+   },
+   "materials": "galvanised steel lattice",
+   "signs": "none",
+   "surroundings": "OSM way nodes: tower 1 at 46.94078,10.29386 (462 m from bottom station); tower 2 at 46.92701,10.29168 (388 m from top).",
+   "details": "Heights from the earlier research file: tower 1 about 90 m, tower 2 about 64 m (text). Exact colour uncertain (dark grey vs galvanised).",
+   "model_hint": "Two tapering lattice prisms, 90 m and 64 m high (scale down for toy look), each with a T crossarm; place at the two coordinates.",
+   "evidence": "both",
+   "photo_year": 2015,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-5361.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Velilleckbahn F1 - bottom station",
+   "ref": "F1",
+   "kind": "detachable 6-chairlift (bubble) bottom station, Doppelmayr D-Line (2019)",
+   "lat": 47.0057,
+   "lon": 10.31731,
+   "footprint_m": [
+    32,
+    24
+   ],
+   "floors": 1,
+   "shape": "raw concrete building dug into the slope with a black D-Line hood on top",
+   "walls": {
+    "desc": "raw light-grey exposed concrete (photo)",
+    "hex": "#BFC1C0"
+   },
+   "roof": {
+    "desc": "black D-Line hood with thin red line (photo)",
+    "shape": "flat box hood",
+    "hex": "#141517"
+   },
+   "materials": "exposed concrete, black glossy panels, glass",
+   "signs": "lettering 'VELILLECK F1' directly on the concrete wall (photo)",
+   "surroundings": "OSM: buildings 32x24 m and 28x9 m; ele 2054 m; Velill valley, no other buildings.",
+   "details": "Chair garage at the valley station (text). Chairs (photo 2020): 6-seat D-Line, red bows, black seats, dark bubble (same family as E4). 79 chairs, 16 towers (text); grey towers with red pads (photo). [OSM, computed: line bearing bottom->top 161 deg, horizontal length about 1879 m.]",
+   "model_hint": "Light grey box 32x24x6 m half sunk in the slope; black box 28x9x4 m on top with a red hairline.",
+   "evidence": "both",
+   "photo_year": 2020,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-7054.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Velilleckbahn F1 - top station",
+   "ref": "F1",
+   "kind": "detachable 6-chairlift (bubble) top station, Doppelmayr D-Line",
+   "lat": 46.98973,
+   "lon": 10.32534,
+   "footprint_m": [
+    25,
+    20
+   ],
+   "floors": 2,
+   "shape": "black D-Line box on a concrete pillar, beside an anthracite 2-storey cube",
+   "walls": {
+    "desc": "anthracite panel cube with square windows (photo)",
+    "hex": "#34383B"
+   },
+   "roof": {
+    "desc": "black D-Line hood",
+    "shape": "flat box hood",
+    "hex": "#141517"
+   },
+   "materials": "fibre-cement/metal panels, concrete, glass",
+   "signs": "'VELILLECK F1' on the hood; Silvretta Arena logo on the cube (photo)",
+   "surroundings": "OSM: building 25x20 m; ele 2620 m; Gratbahn top 67 m WNW; Pardatschgrat ridge.",
+   "details": "Chairs (photo 2020): 6-seat D-Line, red bows, black seats, dark bubble (same family as E4). 79 chairs, 16 towers (text); grey towers with red pads (photo). [OSM, computed: line bearing bottom->top 161 deg, horizontal length about 1879 m.]",
+   "model_hint": "Black box 25x9x4 m on a grey cylinder; dark grey 8 m cube with small square windows next to it.",
+   "evidence": "both",
+   "photo_year": 2020,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-7054.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Pardoramabahn F2 - bottom station",
+   "ref": "F2",
+   "kind": "gondola (detachable, monocable) bottom station, 1990",
+   "lat": 46.99949,
+   "lon": 10.30907,
+   "footprint_m": [
+    49,
+    28
+   ],
+   "floors": 2,
+   "shape": "long hall with shingled walls, round porthole windows and a green steel-and-glass pitched roof; green glazed annex",
+   "walls": {
+    "desc": "orange-brown larch shingles (photo) with round green-framed portholes",
+    "hex": "#B8743A"
+   },
+   "roof": {
+    "desc": "pitched roof of green steel frames and glass (photo)",
+    "shape": "gable (glazed)",
+    "hex": "#2E9B4E"
+   },
+   "materials": "wood shingles, green painted steel, glass",
+   "signs": "white lettering 'PARDORAMABAHN F2' (photo)",
+   "surroundings": "OSM: building 49x28 m, long axis azimuth about 137 deg; ele 1890 m; mid-valley in Velill/Fimba side, no village.",
+   "details": "Inside: yellow drive frame, bright green operator cabin (photo). Cabins (photo ~2015; text CWA Omega, 1990 lift): silver-grey cabins (#B9BEC2), dark windows, black-red Ischgl logo. Towers: grey tube, plus one lattice tower (P20) (photo). [OSM, computed: line bearing bottom->top 129 deg, horizontal length about 1463 m.]",
+   "model_hint": "Orange-brown box 49x28x7 m with dark round dots for portholes and a bright green glass gable prism roof.",
+   "evidence": "both",
+   "photo_year": 2015,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-5632.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Pardoramabahn F2 - top station (Pardatschgrat)",
+   "ref": "F2",
+   "kind": "gondola top station",
+   "lat": 46.99125,
+   "lon": 10.32408,
+   "footprint_m": [
+    42,
+    19
+   ],
+   "floors": 2,
+   "shape": "timber-clad hall over a grey rendered ground floor, with small square windows",
+   "walls": {
+    "desc": "horizontal orange-brown timber cladding above a grey rendered ground floor; blue-tinted windows (photo)",
+    "hex": "#B8743A"
+   },
+   "roof": {
+    "desc": "green steel and glass roof (photo)",
+    "shape": "gable (glazed)",
+    "hex": "#2E9B4E"
+   },
+   "materials": "timber boards, render, green steel, glass",
+   "signs": "lettering 'PARDORAMA' (photo)",
+   "surroundings": "OSM: station 42x19 m; Pardorama restaurant (62x28 m, glass) 27 m W; 3S Pardatschgratbahn A2 top station right beside (buildings 41x19 and 56x26 m); ele 2637 m.",
+   "details": "Red bullwheel and yellow steel inside (photo). Cabins (photo ~2015; text CWA Omega, 1990 lift): silver-grey cabins (#B9BEC2), dark windows, black-red Ischgl logo. Towers: grey tube, plus one lattice tower (P20) (photo). [OSM, computed: line bearing bottom->top 129 deg, horizontal length about 1463 m.]",
+   "model_hint": "Box 42x19x8 m: lower third grey, upper two thirds orange-brown, green glass prism roof; place right next to the glass restaurant box.",
+   "evidence": "both",
+   "photo_year": 2015,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-5632.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Mathon lift G1 - bottom station",
+   "ref": "G1",
+   "kind": "drag lift bottom station (Mathon village lift)",
+   "lat": 46.98632,
+   "lon": 10.24036,
+   "footprint_m": [
+    7,
+    5
+   ],
+   "floors": 1,
+   "shape": "small timber hut with a grey drive unit",
+   "walls": {
+    "desc": "larch board cladding (photo)",
+    "hex": "#A9794A"
+   },
+   "roof": {
+    "desc": "low roof (photo)",
+    "shape": "mono-pitch / low gable",
+    "hex": "#5A5148"
+   },
+   "materials": "timber, galvanised steel",
+   "signs": "black sign 'MATHON G1' (photo)",
+   "surroundings": "OSM: hut 7x5 m; meadow at the edge of Mathon; wooden rail fences; floodlight masts along the lift.",
+   "details": "Grey Doppelmayr drive unit; 7 inclined grey galvanised tube towers with orange pads; mixed T-bars and platters; the line bends (OSM way has 3 nodes, triangular layout in text). [OSM, computed: line bearing bottom->top 343 deg, horizontal length about 441 m.]",
+   "model_hint": "Brown 7x5x3 m box hut and a grey 2 m box drive beside it; thin grey leaning cylinders as towers.",
+   "evidence": "both",
+   "photo_year": 2023,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-8559.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Mathon lift G1 - top station",
+   "ref": "G1",
+   "kind": "drag lift top return",
+   "lat": 46.99011,
+   "lon": 10.23865,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "return wheel on a galvanised mast, no building found",
+   "walls": {
+    "desc": "no building (photo/OSM)",
+    "hex": null
+   },
+   "roof": {
+    "desc": "none",
+    "shape": "none",
+    "hex": null
+   },
+   "materials": "galvanised steel",
+   "signs": "none seen",
+   "surroundings": "Open meadow slope above Mathon.",
+   "details": "No station building in OSM or photos; return mast only. [OSM, computed: line bearing bottom->top 343 deg, horizontal length about 441 m.]",
+   "model_hint": "One grey mast with a small horizontal disc.",
+   "evidence": "photo",
+   "photo_year": 2023,
+   "confidence": "low",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-8559.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Mathon/Velill connecting lift G2 - entry (lower end)",
+   "ref": "G2",
+   "kind": "drag lift, self-service entry (return wheel end)",
+   "lat": 46.98564,
+   "lon": 10.29873,
+   "footprint_m": [
+    4,
+    3
+   ],
+   "floors": 1,
+   "shape": "tiny kiosk",
+   "walls": {
+    "desc": "grey-green kiosk (photo)",
+    "hex": "#7C8A7A"
+   },
+   "roof": {
+    "desc": "white roof (photo)",
+    "shape": "flat",
+    "hex": "#F0F0F0"
+   },
+   "materials": "painted sheet metal/wood",
+   "signs": "none legible",
+   "surroundings": "OSM: hut 4x3 m; beside a forest road; red/yellow safety nets, wooden boards.",
+   "details": "Towers: 11 dark GREEN painted T-masts (#2F5A3A) with orange pads (photo; photo is old, 2014). [OSM, computed: line bearing bottom->top 5 deg, horizontal length about 726 m.]",
+   "model_hint": "Grey-green 4x3x2.5 m box with white top; dark green T-shaped masts along the line.",
+   "evidence": "photo",
+   "photo_year": 2014,
+   "confidence": "low",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-4977.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Mathon/Velill connecting lift G2 - exit (upper end, drive)",
+   "ref": "G2",
+   "kind": "drag lift drive/tension end",
+   "lat": 46.99214,
+   "lon": 10.29955,
+   "footprint_m": null,
+   "floors": 1,
+   "shape": "drive unit with a small operator hut",
+   "walls": {
+    "desc": "operator hut, colour not clearly seen",
+    "hex": null
+   },
+   "roof": {
+    "desc": "not seen",
+    "shape": "unknown",
+    "hex": null
+   },
+   "materials": "steel, wood",
+   "signs": "none seen",
+   "surroundings": "OSM exit node 46.99186,10.29951; forest edge.",
+   "details": "Drive and tension at the exit end (text). Hut look not found in detail. [OSM, computed: line bearing bottom->top 5 deg, horizontal length about 726 m.]",
+   "model_hint": "Small 3 m box hut and a dark green mast with a disc.",
+   "evidence": "both",
+   "photo_year": 2014,
+   "confidence": "low",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-4977.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Twinliner L1 - valley station Samnaun-Ravaisch",
+   "ref": "L1",
+   "kind": "double-deck aerial tramway (180 pers.) valley station",
+   "lat": 46.9514,
+   "lon": 10.37472,
+   "footprint_m": [
+    32,
+    29
+   ],
+   "floors": 6,
+   "shape": "tall block: grey concrete core and grey steel frame under one sloping mono-pitch roof, two glazed lift towers left and right",
+   "walls": {
+    "desc": "silver sheet-metal cladding and grey concrete; two blue-framed glazed lift towers; blue doors (photo 2011, confirmed in 2026 photo)",
+    "hex": "#B9BDC0"
+   },
+   "roof": {
+    "desc": "mono-pitch sloping metal roof",
+    "shape": "mono-pitch",
+    "hex": "#8D9296"
+   },
+   "materials": "concrete, steel frame, sheet metal, glass with blue frames (#1F5FA8)",
+   "signs": "large advertising banner on the front (orange in 2026 photo); Bergbahnen Samnaun signs",
+   "surroundings": "OSM: station building 32x29 m, address Bergbahnstrasse 7; bus stop 'Bergbahnen'; big car park in front; low grey pitched-roof ticket building behind; L2 valley station 45 m ESE; ele 1788 m.",
+   "details": "About 6-7 levels high (estimate from photo). NEW cabins since winter 2026/27 (photo, Sept-Dec 2026): double-deck cabin, BLACK body (#151618) with dark tinted glazing on both decks, upper deck slightly narrower with a dome-like top, brushed silver edge band (#B5B8BB) on the front/rear faces, white 'Samnaun' wordmark with logo and a small Swiss flag on the black band between the decks, white cabin number, black hanger, grey carriage. OLD cabins (until spring 2026): white lower shell, blue window bands, yellow stripes, '180 TWINLINER'. Towers (text): 3 towers of 26/42/55 m, galvanised steel lattice, track width 10.5 m; steel snow fences on Che d'Mot; red marker balls. OSM tower nodes: 46.95634,10.37249; 46.95673,10.37231; 46.96749,10.36743. [OSM, computed: line bearing bottom->top 343 deg, horizontal length about 2163 m.]",
+   "model_hint": "Grey-silver box 32x29x22 m with a slanted top face; two blue-glass vertical prisms on the front corners; an orange banner rectangle on the facade.",
+   "evidence": "both",
+   "photo_year": 2026,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-4425.html",
+    "https://www.samnaun.ch/sites/samnaun/files/2026-09/1.jpg",
+    "https://samnaun.ch/en/ski-arena/news-projekte-skigebiet",
+    "https://www.skiresort.info/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/l87118/",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Twinliner L1 - top station Alp Trider Sattel",
+   "ref": "L1",
+   "kind": "double-deck aerial tramway top station",
+   "lat": 46.96996,
+   "lon": 10.3663,
+   "footprint_m": [
+    32,
+    20
+   ],
+   "floors": 3,
+   "shape": "concrete base with metal-clad hall and a fully glazed blue-framed front, flat roof",
+   "walls": {
+    "desc": "grey/silver metal cladding over a concrete base; blue-framed glazed front (photo 2011); new large glass platform panels (photo 2026)",
+    "hex": "#B4B8BB"
+   },
+   "roof": {
+    "desc": "flat",
+    "shape": "flat",
+    "hex": "#8D9296"
+   },
+   "materials": "concrete, galvanised steel, sheet metal, glass",
+   "signs": "'Schneesport Center / Depot' at ground level (photo 2011)",
+   "surroundings": "OSM: building 32x20 m; Restaurant Sattel (44x34 m) 56 m E; building 15x12 m; L2 top and N6 top stations within 100 m; ele 2511 m.",
+   "details": "NEW cabins since winter 2026/27 (photo, Sept-Dec 2026): double-deck cabin, BLACK body (#151618) with dark tinted glazing on both decks, upper deck slightly narrower with a dome-like top, brushed silver edge band (#B5B8BB) on the front/rear faces, white 'Samnaun' wordmark with logo and a small Swiss flag on the black band between the decks, white cabin number, black hanger, grey carriage. OLD cabins (until spring 2026): white lower shell, blue window bands, yellow stripes, '180 TWINLINER'. Towers (text): 3 towers of 26/42/55 m, galvanised steel lattice, track width 10.5 m; steel snow fences on Che d'Mot; red marker balls. OSM tower nodes: 46.95634,10.37249; 46.95673,10.37231; 46.96749,10.36743. [OSM, computed: line bearing bottom->top 343 deg, horizontal length about 2163 m.]",
+   "model_hint": "Grey box 32x20x12 m on a concrete plinth with one blue-glass face toward the valley.",
+   "evidence": "both",
+   "photo_year": 2026,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-4425.html",
+    "https://www.samnaun.ch/sites/samnaun/files/2026-09/6.jpg",
+    "https://www.ischgl.com/007_BERGBAHNEN/001_SSAG/anlagenbilder/l1_twinliner/2026/156079847/image-thumb__156079847___auto_546c3c4099a3e23ac125f4df4426d4dc/vlcsnap-2026-12-07-08h15m06s107.7e75906a.png",
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Luftseilbahn Samnaun L2 - valley station",
+   "ref": "L2",
+   "kind": "aerial tramway (old, single-deck) valley station",
+   "lat": 46.95121,
+   "lon": 10.37524,
+   "footprint_m": [
+    27,
+    24
+   ],
+   "floors": 5,
+   "shape": "tall narrow station hall with an open front, attached office block",
+   "walls": {
+    "desc": "rust-red/brown vertical metal sheeting; attached white-grey office block with blue-tinted windows (photo, year unknown)",
+    "hex": "#8A4B32"
+   },
+   "roof": {
+    "desc": "not clearly seen",
+    "shape": "unknown",
+    "hex": null
+   },
+   "materials": "profiled sheet metal, brown steel, render, glass",
+   "signs": "not legible",
+   "surroundings": "OSM: building 27x24 m plus 12x12 and 14x12 m; next to the Twinliner valley station; ele 1778 m.",
+   "details": "Floor count is an estimate. Cabin (photo, year unknown): white with a blue band and the Samnaun swoosh logo. OSM tower nodes: 46.95650,10.37317; 46.95693,10.37300; 46.96944,10.36809 (tower look not found; lattice assumed from the parallel Twinliner, low confidence). [OSM, computed: line bearing bottom->top 345 deg, horizontal length about 2185 m.]",
+   "model_hint": "Rust-brown box 27x24x18 m with an open dark front; a pale grey 14x12x9 m box attached.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.skiresort.info/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/l87113/",
+    "https://www.skiresort.info/fileadmin/_processed_/ce/e0/01/1f/516c605f79.jpg",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Luftseilbahn Samnaun L2 - top station Alp Trider Sattel",
+   "ref": "L2",
+   "kind": "aerial tramway top station",
+   "lat": 46.97017,
+   "lon": 10.36781,
+   "footprint_m": [
+    42,
+    19
+   ],
+   "floors": null,
+   "shape": "long building; look NOT found",
+   "walls": {
+    "desc": "not found (no usable photo of this building alone)",
+    "hex": null
+   },
+   "roof": {
+    "desc": "not found",
+    "shape": "unknown",
+    "hex": null
+   },
+   "materials": "unknown",
+   "signs": "unknown",
+   "surroundings": "OSM: building 42x19 m 19 m N of the line end, another 30x18 m; shares the saddle with L1 top, N6 top and Restaurant Sattel; ele 2490 m.",
+   "details": "Only the footprint is known. Earlier research says the SOS/rescue base is in this building (text). Cabin (photo, year unknown): white with a blue band and the Samnaun swoosh logo. OSM tower nodes: 46.95650,10.37317; 46.95693,10.37300; 46.96944,10.36809 (tower look not found; lattice assumed from the parallel Twinliner, low confidence). [OSM, computed: line bearing bottom->top 345 deg, horizontal length about 2185 m.]",
+   "model_hint": "Placeholder grey box 42x19x9 m; colour unknown.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.skiresort.info/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/l87113/",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Grivaleabahn M1 - bottom station",
+   "ref": "M1",
+   "kind": "detachable chairlift bottom station, Garaventa ribbed-shell type",
+   "lat": 46.9828,
+   "lon": 10.38692,
+   "footprint_m": [
+    18,
+    7
+   ],
+   "floors": 1,
+   "shape": "ribbed sheet-metal shell with hipped ends on blue steel legs",
+   "walls": {
+    "desc": "silver-grey ribbed sheet metal (photo, old and low resolution, about 2008-2011)",
+    "hex": "#AEB3B7"
+   },
+   "roof": {
+    "desc": "same ribbed metal, hipped",
+    "shape": "hip",
+    "hex": "#AEB3B7"
+   },
+   "materials": "ribbed sheet metal, blue painted steel (#1F5FA8), concrete",
+   "signs": "yellow tag 'M1' + blue 'GRIVALEA 2310 - 2654 m ü.M.' + Bergbahnen Samnaun logo (photo)",
+   "surroundings": "OSM: 18x7 m; M2 bottom 60 m E; ele 2314 m; open alp, no village.",
+   "details": "Orange-yellow bullwheel; underground chair garage at the valley station (text). Photos are OLD. Chairs (old photo): open chairs WITHOUT bubble, grey frame, dark seat. Towers: grey tube with YELLOW pads (#F2C21A). [OSM, computed: line bearing bottom->top 353 deg, horizontal length about 1511 m.]",
+   "model_hint": "Silver hip-roof prism 18x7x4 m on blue posts with a yellow square tag on the front.",
+   "evidence": "both",
+   "photo_year": 2009,
+   "confidence": "low",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-961.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Grivaleabahn M1 - top station",
+   "ref": "M1",
+   "kind": "detachable chairlift top station",
+   "lat": 46.99627,
+   "lon": 10.3845,
+   "footprint_m": [
+    18,
+    6
+   ],
+   "floors": 1,
+   "shape": "same ribbed shell on a concrete pillar with blue posts, plus a small hut",
+   "walls": {
+    "desc": "silver-grey ribbed sheet metal; hut of concrete/stone with blue frames (photo, old)",
+    "hex": "#AEB3B7"
+   },
+   "roof": {
+    "desc": "ribbed metal, hipped",
+    "shape": "hip",
+    "hex": "#AEB3B7"
+   },
+   "materials": "sheet metal, concrete, stone",
+   "signs": "yellow 'M1' tag",
+   "surroundings": "OSM: 18x6 m and hut 5x5 m; ele 2658 m.",
+   "details": "Chairs (old photo): open chairs WITHOUT bubble, grey frame, dark seat. Towers: grey tube with YELLOW pads (#F2C21A). [OSM, computed: line bearing bottom->top 353 deg, horizontal length about 1511 m.]",
+   "model_hint": "Silver hip-roof prism 18x6x4 m on a grey cylinder; grey 5 m cube hut.",
+   "evidence": "photo",
+   "photo_year": 2009,
+   "confidence": "low",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-961.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Mullerbahn M2 - bottom station",
+   "ref": "M2",
+   "kind": "detachable 6-chairlift (orange bubble) bottom station, Doppelmayr UNI-G",
+   "lat": 46.98253,
+   "lon": 10.38766,
+   "footprint_m": [
+    33,
+    22
+   ],
+   "floors": 1,
+   "shape": "raw concrete bunker with flat roof housing the terminal",
+   "walls": {
+    "desc": "raw grey exposed concrete (photo)",
+    "hex": "#B5B5B0"
+   },
+   "roof": {
+    "desc": "flat concrete roof",
+    "shape": "flat",
+    "hex": "#A8A8A3"
+   },
+   "materials": "exposed concrete, steel",
+   "signs": "yellow tag 'M2 MULLERBAHN' (photo)",
+   "surroundings": "OSM: bunker building 33x22 m, hut 7x5 m; M1 bottom 60 m W; ele 2307 m.",
+   "details": "Garage rail on the downhill side; red bullwheel; drive and tension at the valley station (text). Chairs (photo 2011; text 6-seat, 50 chairs): grey frame, ORANGE bubbles (#F28A1E) and orange seats. Towers: grey tube with orange pads. [OSM, computed: line bearing bottom->top 283 deg, horizontal length about 775 m.]",
+   "model_hint": "Grey concrete box 33x22x6 m with an open slot toward the slope and a yellow tag.",
+   "evidence": "both",
+   "photo_year": 2011,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-3739.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Mullerbahn M2 - top station",
+   "ref": "M2",
+   "kind": "detachable 6-chairlift top station, UNI-G shell",
+   "lat": 46.98411,
+   "lon": 10.37772,
+   "footprint_m": [
+    19,
+    9
+   ],
+   "floors": 1,
+   "shape": "rounded UNI-G shell beside a raw-concrete lookout tower/building",
+   "walls": {
+    "desc": "silver-grey UNI-G shell with dark glass (photo)",
+    "hex": "#C2C6C9"
+   },
+   "roof": {
+    "desc": "rounded shell",
+    "shape": "rounded (half-capsule)",
+    "hex": "#C2C6C9"
+   },
+   "materials": "plastic shell, glass, raw concrete",
+   "signs": "'M2' tag",
+   "surroundings": "OSM: 19x9 m and 8x7 m; ele 2516 m. The planned Laret gondola L3 will end near here.",
+   "details": "Chairs (photo 2011; text 6-seat, 50 chairs): grey frame, ORANGE bubbles (#F28A1E) and orange seats. Towers: grey tube with orange pads. [OSM, computed: line bearing bottom->top 283 deg, horizontal length about 775 m.]",
+   "model_hint": "Silver capsule 19x9x5 m on legs; grey concrete 8x7x7 m tower block beside it.",
+   "evidence": "both",
+   "photo_year": 2011,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-3739.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Flimsattelbahn N1 - bottom station (Alp Trida)",
+   "ref": "N1",
+   "kind": "detachable chairlift (orange bubble) bottom station, Garaventa ribbed-shell type",
+   "lat": 46.97779,
+   "lon": 10.37521,
+   "footprint_m": [
+    24,
+    21
+   ],
+   "floors": 1,
+   "shape": "large ribbed hip-roof shell on a stone-clad base",
+   "walls": {
+    "desc": "taupe / grey-mauve ribbed sheet metal on a natural-stone-clad base (photo)",
+    "hex": "#8F8A8C"
+   },
+   "roof": {
+    "desc": "same ribbed metal, hipped",
+    "shape": "hip",
+    "hex": "#8F8A8C"
+   },
+   "materials": "ribbed sheet metal, stone cladding, GREEN internal steel (#2F8F4E)",
+   "signs": "yellow 'N1' tag + blue 'FLIMSATTEL 2262-2752 m' (photo)",
+   "surroundings": "OSM: 24x21 m; Alp Trida lift cluster (N2, N4, N6 bottoms within 120 m), Skihaus Alp Trida and Restaurant Alp Trida near; ele 2263 m.",
+   "details": "Orange-yellow bullwheel; underground garage (text). Chairs (photo Dec 2014): ORANGE bubbles (#F28A1E) since 2014/15, seat pads alternating black and orange. Towers: 29 (text), grey tube. [OSM, computed: line bearing bottom->top 275 deg, horizontal length about 2661 m.]",
+   "model_hint": "Taupe hip-roof prism 24x12x5 m on a stone-coloured 24x21x3 m base; yellow tag on the front.",
+   "evidence": "both",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-963.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Flimsattelbahn N1 - top station (Flimsattel)",
+   "ref": "N1",
+   "kind": "detachable chairlift top station",
+   "lat": 46.97996,
+   "lon": 10.34032,
+   "footprint_m": [
+    23,
+    14
+   ],
+   "floors": 1,
+   "shape": "same ribbed shell on a concrete pillar, stone-clad hut",
+   "walls": {
+    "desc": "taupe ribbed sheet metal; stone-clad hut; concrete base (photo)",
+    "hex": "#8F8A8C"
+   },
+   "roof": {
+    "desc": "ribbed metal, hipped",
+    "shape": "hip",
+    "hex": "#8F8A8C"
+   },
+   "materials": "sheet metal, stone, concrete",
+   "signs": "yellow 'N1' tag",
+   "surroundings": "OSM: 23x14 m; Flimjochbahn B2 top 52 m W; ele 2735 m; border ridge.",
+   "details": "Green wind deflectors on the shell. Chairs (photo Dec 2014): ORANGE bubbles (#F28A1E) since 2014/15, seat pads alternating black and orange. Towers: 29 (text), grey tube. [OSM, computed: line bearing bottom->top 275 deg, horizontal length about 2661 m.]",
+   "model_hint": "Taupe hip-roof prism 23x8x4 m on a grey cylinder; small stone-grey box hut.",
+   "evidence": "photo",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-963.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Visnitzbahn N2 - bottom station (Alp Trida)",
+   "ref": "N2",
+   "kind": "detachable chairlift (bubble) bottom station, Doppelmayr D-Line",
+   "lat": 46.97829,
+   "lon": 10.37606,
+   "footprint_m": [
+    26,
+    16
+   ],
+   "floors": 1,
+   "shape": "long black D-Line hood with anthracite flat-roof garage/technical buildings",
+   "walls": {
+    "desc": "anthracite flat-roof buildings (photo)",
+    "hex": "#34383B"
+   },
+   "roof": {
+    "desc": "black D-Line hood",
+    "shape": "flat box hood",
+    "hex": "#141517"
+   },
+   "materials": "black glossy panels, glass, metal cladding",
+   "signs": "white 'VISNITZ N2' with '2.261 m / 2.633 m'; Samnaun logo on the building (photo)",
+   "surroundings": "OSM: 23x12 m and 26x16 m; ele 2285 m; Alp Trida cluster.",
+   "details": "Chairs (photo 2020): all-black frame, black seats with blue accents, dark bubble; seat backs printed with historic photos 'VISNITZBAHN N2'. 67 chairs, 13 towers (text). [OSM, computed: line bearing bottom->top 347 deg, horizontal length about 1176 m.]",
+   "model_hint": "Black box 23x9x4 m; dark grey 26x16x5 m box beside.",
+   "evidence": "both",
+   "photo_year": 2020,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-7056.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Visnitzbahn N2 - top station",
+   "ref": "N2",
+   "kind": "detachable chairlift top station, D-Line",
+   "lat": 46.98857,
+   "lon": 10.37251,
+   "footprint_m": [
+    25,
+    7
+   ],
+   "floors": 1,
+   "shape": "black D-Line box on a concrete pillar and a small building",
+   "walls": {
+    "desc": "small taupe-grey building (photo)",
+    "hex": "#8C8782"
+   },
+   "roof": {
+    "desc": "black D-Line hood",
+    "shape": "flat box hood",
+    "hex": "#141517"
+   },
+   "materials": "black panels, concrete",
+   "signs": "'VISNITZ N2'",
+   "surroundings": "OSM: 25x7 m and 8x5 m; ele 2647 m.",
+   "details": "Chairs (photo 2020): all-black frame, black seats with blue accents, dark bubble; seat backs printed with historic photos 'VISNITZBAHN N2'. 67 chairs, 13 towers (text). [OSM, computed: line bearing bottom->top 347 deg, horizontal length about 1176 m.]",
+   "model_hint": "Black box 25x7x4 m on a grey cylinder; taupe 8x5x3 m box.",
+   "evidence": "photo",
+   "photo_year": 2020,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-7056.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Milolift N3 - bottom station",
+   "ref": "N3",
+   "kind": "short drag lift bottom (return + counterweight)",
+   "lat": 46.97807,
+   "lon": 10.37489,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "no building: a galvanised mast with a concrete counterweight block",
+   "walls": {
+    "desc": "no building",
+    "hex": null
+   },
+   "roof": {
+    "desc": "none",
+    "shape": "none",
+    "hex": null
+   },
+   "materials": "galvanised steel, concrete, weathered wood board fences",
+   "signs": "yellow sign with black letters 'MILOLIFT' on the bottom mast (photo)",
+   "surroundings": "Alp Trida; red/yellow safety nets; the lift passes UNDER the chairlifts N1, N4 and N6.",
+   "details": "4 grey galvanised masts with yellow pads (photo; text: 4 towers). Photo is old (2014). [OSM, computed: line bearing bottom->top 240 deg, horizontal length about 286 m.]",
+   "model_hint": "Grey mast with a yellow sign plate and a grey concrete cube 1.5 m.",
+   "evidence": "both",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-5266.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Milolift N3 - top station",
+   "ref": "N3",
+   "kind": "drag lift drive end",
+   "lat": 46.97679,
+   "lon": 10.37163,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "drive unit on a mast; hut look not found",
+   "walls": {
+    "desc": "not found",
+    "hex": null
+   },
+   "roof": {
+    "desc": "not found",
+    "shape": "unknown",
+    "hex": null
+   },
+   "materials": "galvanised steel",
+   "signs": "none seen",
+   "surroundings": "Open piste west of Alp Trida.",
+   "details": "Drive at the top (text). No building in OSM. [OSM, computed: line bearing bottom->top 240 deg, horizontal length about 286 m.]",
+   "model_hint": "Grey mast with a small grey box.",
+   "evidence": "text",
+   "photo_year": 2014,
+   "confidence": "low",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-5266.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Viderjochbahn 1 N4 - bottom station (Alp Trida)",
+   "ref": "N4",
+   "kind": "detachable 6-chairlift (bubble) bottom station, Garaventa MCS ribbed shell",
+   "lat": 46.97755,
+   "lon": 10.37493,
+   "footprint_m": [
+    19,
+    7
+   ],
+   "floors": 1,
+   "shape": "silver ribbed shell with a long low sheet-metal garage",
+   "walls": {
+    "desc": "silver ribbed sheet metal (photo)",
+    "hex": "#B4B8BB"
+   },
+   "roof": {
+    "desc": "silver ribbed metal",
+    "shape": "hip",
+    "hex": "#B4B8BB"
+   },
+   "materials": "sheet metal, blue steel (#1F5FA8)",
+   "signs": "front covered by a pale green/white banner 'Samnaun / N4 - Viderjoch 1' (photo 2020)",
+   "surroundings": "OSM: 19x7 m; garage 38x13 m 17 m SE; ele 2263 m.",
+   "details": "Garage has blue doors; orange bullwheel; garage at the valley station (text). Chairs (photo 2020): clear bubble, blue seats (#1F4E9A). Towers: 15 (text), grey with yellow pads. Capacity 3000 p/h (text). [OSM, computed: line bearing bottom->top 264 deg, horizontal length about 1526 m.]",
+   "model_hint": "Silver hip-roof prism 19x7x4 m on blue posts; long silver 38x13x4 m box with blue door rectangles.",
+   "evidence": "both",
+   "photo_year": 2020,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-965.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Viderjochbahn 1 N4 - top station",
+   "ref": "N4",
+   "kind": "detachable 6-chairlift top station",
+   "lat": 46.976,
+   "lon": 10.35497,
+   "footprint_m": [
+    26,
+    14
+   ],
+   "floors": 1,
+   "shape": "silver ribbed hood with a small hut and a timber-clad canopy",
+   "walls": {
+    "desc": "small grey hut with blue door and window frames (photo)",
+    "hex": "#9A9EA1"
+   },
+   "roof": {
+    "desc": "silver ribbed hood",
+    "shape": "hip",
+    "hex": "#B4B8BB"
+   },
+   "materials": "sheet metal, blue steel, timber canopy",
+   "signs": "'N4' tag",
+   "surroundings": "OSM: 26x14 m; ele 2613 m; Blais Grondalift O2 top 59 m N; a timber-clad footbridge/gallery crosses the arrival area.",
+   "details": "Chairs (photo 2020): clear bubble, blue seats (#1F4E9A). Towers: 15 (text), grey with yellow pads. Capacity 3000 p/h (text). [OSM, computed: line bearing bottom->top 264 deg, horizontal length about 1526 m.]",
+   "model_hint": "Silver hip-roof prism 20x7x4 m; grey 4 m cube hut; brown timber canopy slab.",
+   "evidence": "photo",
+   "photo_year": 2020,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-965.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Alp Trider Ecklift N5 - bottom station",
+   "ref": "N5",
+   "kind": "T-bar drag lift bottom",
+   "lat": 46.97615,
+   "lon": 10.36695,
+   "footprint_m": null,
+   "floors": 1,
+   "shape": "brown wooden octagonal hut raised on a single post",
+   "walls": {
+    "desc": "brown wood (photo)",
+    "hex": "#6B4A2E"
+   },
+   "roof": {
+    "desc": "low octagonal roof",
+    "shape": "pyramidal (octagon)",
+    "hex": "#4A3A2C"
+   },
+   "materials": "wood, galvanised steel",
+   "signs": "yellow 'N5' tag (photo)",
+   "surroundings": "Open slope SW of Alp Trida; no OSM buildings. Base 2377 m (text).",
+   "details": "Tower 1 is a square galvanised tube, towers 2-7 are galvanised LATTICE with yellow pads; red spring poles with black T-bars (photo + text). [OSM, computed: line bearing bottom->top 202 deg, horizontal length about 621 m.]",
+   "model_hint": "Brown octagonal prism 3 m wide on a grey post 2 m high; thin lattice prisms as towers.",
+   "evidence": "both",
+   "photo_year": 2023,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-8560.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Alp Trider Ecklift N5 - top station",
+   "ref": "N5",
+   "kind": "T-bar drag lift top (drive + tension)",
+   "lat": 46.97097,
+   "lon": 10.36392,
+   "footprint_m": null,
+   "floors": 1,
+   "shape": "same type of brown wooden octagonal hut on a post",
+   "walls": {
+    "desc": "brown wood (photo)",
+    "hex": "#6B4A2E"
+   },
+   "roof": {
+    "desc": "low octagonal roof",
+    "shape": "pyramidal (octagon)",
+    "hex": "#4A3A2C"
+   },
+   "materials": "wood, galvanised steel",
+   "signs": "yellow 'N5' tag",
+   "surroundings": "Top 2510 m (text), close to Alp Trider Sattel; no OSM buildings.",
+   "details": "Drive and tension at the top (text). [OSM, computed: line bearing bottom->top 202 deg, horizontal length about 621 m.]",
+   "model_hint": "Brown octagonal prism hut on a post plus a galvanised lattice portal.",
+   "evidence": "both",
+   "photo_year": 2023,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-8560.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Alp Trida Sattelbahn N6 - bottom station (Alp Trida)",
+   "ref": "N6",
+   "kind": "detachable chairlift (bubble) bottom station, Garaventa",
+   "lat": 46.97863,
+   "lon": 10.37389,
+   "footprint_m": [
+    21,
+    8
+   ],
+   "floors": 1,
+   "shape": "rounded shell on a concrete base with a sheet-metal garage",
+   "walls": {
+    "desc": "white/silver rounded shell with blue stripes over a light-grey concrete base with blue-framed windows (photo, OLD: 2014; may have changed in the 2025 rebuild)",
+    "hex": "#D9DCDE"
+   },
+   "roof": {
+    "desc": "rounded shell",
+    "shape": "rounded",
+    "hex": "#D9DCDE"
+   },
+   "materials": "sheet metal/plastic shell, concrete, grey sheet-metal garage",
+   "signs": "'GARAVENTA' + yellow 'N6' tag (photo 2014)",
+   "surroundings": "OSM: 21x8 m, 8x5 m, 24x16 m; Restaurant Alp Trida (40x33 m; small tower with dark pyramid roof in photo) 65 m W; Skihaus Alp Trida 22x13 m; Alp Trida conveyor N7 beside; ele 2274 m.",
+   "details": "Orange-yellow bullwheel; loading points for goods transport (text). Chairs: NEW chairs were fitted in 2025 (text: skiresort.info 'modernized by Doppelmayr in 2025 and equipped with new vehicles'; lift-world '2025: new chairs', 60 chairs, bubble 'neutral', seat 'leather', no seat heating - these fields may predate 2025). The LOOK of the new 2025 chairs was NOT found: no photo. Old chairs (photo Dec 2014): blue seats, clear bubble. Tower 10 is lattice, others tube; tower 3 is shared with N4 (text). [OSM, computed: line bearing bottom->top 208 deg, horizontal length about 1027 m.]",
+   "model_hint": "White-silver rounded box 21x8x4 m with two blue stripes on a light grey base; grey 24x16x4 m garage box.",
+   "evidence": "both",
+   "photo_year": 2014,
+   "confidence": "low",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-962.html",
+    "https://www.skiresort.info/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/l87107/",
+    "https://lift-world.info/en/lifts/184/datas.htm",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Alp Trida Sattelbahn N6 - top station (Alp Trider Sattel)",
+   "ref": "N6",
+   "kind": "detachable chairlift top station (drive, main garage)",
+   "lat": 46.97052,
+   "lon": 10.36745,
+   "footprint_m": [
+    22,
+    9
+   ],
+   "floors": 1,
+   "shape": "rounded shell with lettering; main chair garage here",
+   "walls": {
+    "desc": "white/silver shell with blue stripes (photo, OLD: 2014)",
+    "hex": "#D9DCDE"
+   },
+   "roof": {
+    "desc": "rounded shell",
+    "shape": "rounded",
+    "hex": "#D9DCDE"
+   },
+   "materials": "sheet metal, concrete",
+   "signs": "'Alp Trider Sattel' lettering + yellow 'N6' tag (photo 2014)",
+   "surroundings": "OSM: 22x9 m; L2 top building 42x19 m and 30x18 m building beside; L1 top and Restaurant Sattel near; ele 2509 m.",
+   "details": "Drive station at the top (text, lift-world). Chairs: NEW chairs were fitted in 2025 (text: skiresort.info 'modernized by Doppelmayr in 2025 and equipped with new vehicles'; lift-world '2025: new chairs', 60 chairs, bubble 'neutral', seat 'leather', no seat heating - these fields may predate 2025). The LOOK of the new 2025 chairs was NOT found: no photo. Old chairs (photo Dec 2014): blue seats, clear bubble. Tower 10 is lattice, others tube; tower 3 is shared with N4 (text). [OSM, computed: line bearing bottom->top 208 deg, horizontal length about 1027 m.]",
+   "model_hint": "White-silver rounded box 22x9x4 m with blue stripes.",
+   "evidence": "both",
+   "photo_year": 2014,
+   "confidence": "low",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-962.html",
+    "https://lift-world.info/en/lifts/184/datas.htm",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Greitspitzbahn O1 - bottom station",
+   "ref": "O1",
+   "kind": "detachable chairlift (bubble) bottom station, Garaventa ribbed shell",
+   "lat": 46.96957,
+   "lon": 10.35215,
+   "footprint_m": [
+    22,
+    8
+   ],
+   "floors": 1,
+   "shape": "ribbed hip-roof shell beside a garage building shared with O4",
+   "walls": {
+    "desc": "silver-grey ribbed sheet metal with blue panels (photo, old)",
+    "hex": "#AEB3B7"
+   },
+   "roof": {
+    "desc": "ribbed metal, hipped",
+    "shape": "hip",
+    "hex": "#AEB3B7"
+   },
+   "materials": "sheet metal, blue steel, grey garage building",
+   "signs": "blue lettering 'GREITSPITZ' + yellow 'O1' tag (photo)",
+   "surroundings": "OSM: 22x8 m; shared building 41x18 m; O4 bottom 22 m N; Blais Grondalift O2 bottom and Restaurant Salaas about 130 m E; ele 2460 m.",
+   "details": "Loading carpet. Chairs (photo ~2014): black seats, dark smoke bubble (#3A3F45). Towers: grey with yellow pads. [OSM, computed: line bearing bottom->top 273 deg, horizontal length about 1363 m.]",
+   "model_hint": "Silver hip-roof prism 22x8x4 m; grey 41x18x5 m box between it and the twin O4 station.",
+   "evidence": "photo",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-1064.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Greitspitzbahn O1 - top station (Greitspitze)",
+   "ref": "O1",
+   "kind": "detachable chairlift top station, highest point of the area",
+   "lat": 46.97014,
+   "lon": 10.33422,
+   "footprint_m": [
+    23,
+    18
+   ],
+   "floors": 1,
+   "shape": "ribbed shell on a round concrete pillar with a glass wind screen",
+   "walls": {
+    "desc": "silver-grey ribbed shell; grey hut (photo, old)",
+    "hex": "#AEB3B7"
+   },
+   "roof": {
+    "desc": "ribbed metal, hipped",
+    "shape": "hip",
+    "hex": "#AEB3B7"
+   },
+   "materials": "sheet metal, concrete, glass on blue posts",
+   "signs": "'O1' tag",
+   "surroundings": "OSM: 23x18 m; ele 2878 m; Greitspitze summit; antenna mast beside.",
+   "details": "Chairs (photo ~2014): black seats, dark smoke bubble (#3A3F45). Towers: grey with yellow pads. [OSM, computed: line bearing bottom->top 273 deg, horizontal length about 1363 m.]",
+   "model_hint": "Silver hip-roof prism 20x8x4 m on a grey cylinder; thin tall cylinder as antenna mast.",
+   "evidence": "photo",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-1064.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Blais Grondalift O2 - bottom station",
+   "ref": "O2",
+   "kind": "T-bar drag lift bottom (drive)",
+   "lat": 46.96985,
+   "lon": 10.3538,
+   "footprint_m": [
+    8,
+    7
+   ],
+   "floors": 1,
+   "shape": "drive unit on a grey steel column beside a small rendered hut",
+   "walls": {
+    "desc": "white render (photo, old)",
+    "hex": "#EFEDE7"
+   },
+   "roof": {
+    "desc": "dark shingle gable roof",
+    "shape": "gable",
+    "hex": "#4A4640"
+   },
+   "materials": "render, wood shingles, galvanised steel",
+   "signs": "none legible",
+   "surroundings": "OSM: hut 8x7 m; Restaurant Salaas (37x24 m) 65 m WNW.",
+   "details": "Also a brown wooden octagonal lookout hut on a steel post. 10 galvanised lattice towers with orange/yellow pads; speed 3.1 m/s (text). [OSM, computed: line bearing bottom->top 7 deg, horizontal length about 749 m.]",
+   "model_hint": "White 8x7x3 m box with a dark gable prism; grey column with a disc; lattice prisms as towers.",
+   "evidence": "both",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-5273.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Blais Grondalift O2 - top station",
+   "ref": "O2",
+   "kind": "T-bar drag lift top (counterweight tension)",
+   "lat": 46.97653,
+   "lon": 10.35495,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "return mast with counterweight; no building",
+   "walls": {
+    "desc": "no building",
+    "hex": null
+   },
+   "roof": {
+    "desc": "none",
+    "shape": "none",
+    "hex": null
+   },
+   "materials": "galvanised steel, concrete counterweight",
+   "signs": "none",
+   "surroundings": "59 m N of the N4 top station; a timber-clad footbridge/gallery over the N4 arrival is nearby.",
+   "details": "Counterweight tension at the top (text). [OSM, computed: line bearing bottom->top 7 deg, horizontal length about 749 m.]",
+   "model_hint": "Grey lattice portal with a grey cube counterweight.",
+   "evidence": "both",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-5273.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Viderjochbahn 2 O4 - bottom station",
+   "ref": "O4",
+   "kind": "detachable chairlift (bubble) bottom station, Garaventa ribbed shell",
+   "lat": 46.96977,
+   "lon": 10.35217,
+   "footprint_m": [
+    20,
+    8
+   ],
+   "floors": 1,
+   "shape": "silver ribbed shell attached to a silver sheet-metal building (shared with O1)",
+   "walls": {
+    "desc": "silver ribbed sheet metal (photo, old)",
+    "hex": "#B4B8BB"
+   },
+   "roof": {
+    "desc": "ribbed metal, hipped",
+    "shape": "hip",
+    "hex": "#B4B8BB"
+   },
+   "materials": "sheet metal, blue steel",
+   "signs": "blue 'O4 VIDERJOCHBAHN II' + yellow tag (photo)",
+   "surroundings": "OSM: 20x8 m; O1 bottom 22 m S; ele 2462 m.",
+   "details": "Orange bullwheel. Chairs (photo ~2014): blue seats (#1F4E9A), clear bubble. [OSM, computed: line bearing bottom->top 299 deg, horizontal length about 1259 m.]",
+   "model_hint": "Silver hip-roof prism 20x8x4 m parallel to the O1 station, grey box between them.",
+   "evidence": "photo",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-966.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Viderjochbahn 2 O4 - top station (Idjoch)",
+   "ref": "O4",
+   "kind": "detachable chairlift top station",
+   "lat": 46.9752,
+   "lon": 10.33763,
+   "footprint_m": [
+    25,
+    14
+   ],
+   "floors": 1,
+   "shape": "silver shell with a blue glazed wind screen and a concrete hut",
+   "walls": {
+    "desc": "silver ribbed shell; concrete hut (photo, old)",
+    "hex": "#B4B8BB"
+   },
+   "roof": {
+    "desc": "ribbed metal, hipped",
+    "shape": "hip",
+    "hex": "#B4B8BB"
+   },
+   "materials": "sheet metal, blue-framed glass, concrete",
+   "signs": "'O4' tag",
+   "surroundings": "OSM: 25x14 m; ele 2766 m; Idjoch saddle on the border; Idjochbahn top 70 m N.",
+   "details": "Chairs (photo ~2014): blue seats (#1F4E9A), clear bubble. [OSM, computed: line bearing bottom->top 299 deg, horizontal length about 1259 m.]",
+   "model_hint": "Silver hip-roof prism 20x8x4 m with a blue glass wall on the windward side; grey cube hut.",
+   "evidence": "photo",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-966.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Musellalift P1 - bottom station (Samnaun-Dorf)",
+   "ref": "P1",
+   "kind": "drag lift bottom (drive)",
+   "lat": 46.94392,
+   "lon": 10.35875,
+   "footprint_m": [
+    8,
+    6
+   ],
+   "floors": 1,
+   "shape": "white flat-roof hut and a brown timber drive shed",
+   "walls": {
+    "desc": "white render hut; brown timber shed (photo)",
+    "hex": "#F0EEE8"
+   },
+   "roof": {
+    "desc": "flat",
+    "shape": "flat",
+    "hex": "#6A6460"
+   },
+   "materials": "render, timber, galvanised steel",
+   "signs": "yellow 'P1' tag and a clock board (photo)",
+   "surroundings": "OSM: huts 8x6, 4x3, 6x4 m; village beginner slope, the hotels of Samnaun-Dorf directly behind; conveyors P2/P3 start 25-30 m away.",
+   "details": "6 galvanised lattice portal towers with yellow pads; orange nets (photo; text: 1967 lift rebuilt 1984). [OSM, computed: line bearing bottom->top 277 deg, horizontal length about 403 m.]",
+   "model_hint": "White 8x6x3 m box plus a brown 6x4x3 m box; lattice portal frames up the slope.",
+   "evidence": "both",
+   "photo_year": 2023,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-8561.html",
+    "https://www.skiresort.info/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/l87116/",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Musellalift P1 - top station",
+   "ref": "P1",
+   "kind": "drag lift top (return/tension)",
+   "lat": 46.94435,
+   "lon": 10.35349,
+   "footprint_m": [
+    3,
+    2
+   ],
+   "floors": 1,
+   "shape": "return mast with a tiny dark hut",
+   "walls": {
+    "desc": "dark hut (photo, small)",
+    "hex": "#4A433D"
+   },
+   "roof": {
+    "desc": "not clearly seen",
+    "shape": "unknown",
+    "hex": null
+   },
+   "materials": "steel, wood",
+   "signs": "none",
+   "surroundings": "OSM: hut 3x2 m; meadow slope above the village.",
+   "details": "Return/tension at the top. [OSM, computed: line bearing bottom->top 277 deg, horizontal length about 403 m.]",
+   "model_hint": "Dark 3x2x2 m box and a grey lattice portal.",
+   "evidence": "photo",
+   "photo_year": 2023,
+   "confidence": "low",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-8561.html",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Foerderband Musella 1 P2 - conveyor (both ends)",
+   "ref": "P2",
+   "kind": "covered magic-carpet conveyor",
+   "lat": 46.94378,
+   "lon": 10.35845,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "transparent arched tunnel over the belt",
+   "walls": {
+    "desc": "clear arched gallery on silver hoops with deep-blue fabric side panels (photo, year unknown)",
+    "hex": "#1C2FB0"
+   },
+   "roof": {
+    "desc": "clear polycarbonate arch",
+    "shape": "barrel vault",
+    "hex": "#DDE6EE"
+   },
+   "materials": "aluminium hoops, polycarbonate, fabric, black belt",
+   "signs": "none",
+   "surroundings": "OSM: P2 46.94378,10.35845 -> 46.94388,10.35818; second conveyor P3 46.94388,10.35839 -> 46.94399,10.35775 (39 m, text). Pink/orange nets, village beginner area.",
+   "details": "A blue-green bin at the entry. No station buildings.",
+   "model_hint": "Half-cylinder tunnel 2 m wide along the OSM line, clear with blue lower side panels.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.skiresort.info/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/l112691/",
+    "https://www.skiresort.info/fileadmin/_processed_/a2/27/7a/ab/a8723b362d.jpg",
+    "OpenStreetMap dump on disk (data-sources/osm/ischgl.json)"
+   ]
+  },
+  {
+   "name": "Alp Trida Foerderband N7 - conveyor",
+   "ref": "N7",
+   "kind": "covered magic-carpet conveyor (24 m, text)",
+   "lat": null,
+   "lon": null,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "transparent arched tunnel over the belt",
+   "walls": {
+    "desc": "clear arched gallery on silver hoops with blue panels (photo, year unknown)",
+    "hex": "#1C4FB0"
+   },
+   "roof": {
+    "desc": "clear polycarbonate arch",
+    "shape": "barrel vault",
+    "hex": "#DDE6EE"
+   },
+   "materials": "aluminium hoops, polycarbonate, black belt",
+   "signs": "children's-area banners on yellow fences",
+   "surroundings": "Alp Trida beginner area beside the N6 bottom station; coordinates NOT found in the OSM dump (null).",
+   "details": "Not in the task list but part of the same cluster; position only known as 'Alp Trida kids area'.",
+   "model_hint": "Half-cylinder tunnel 24 m long, 2 m wide, clear with blue stripes.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.skiresort.info/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/l112819/",
+    "https://www.skiresort.info/fileadmin/_processed_/3d/d2/27/70/925f97c394.jpg"
+   ]
+  },
+  {
+   "name": "Laretbahn L3 (planned, under construction) - valley station Laret",
+   "ref": "L3",
+   "kind": "10-seat gondola valley station (rendering)",
+   "lat": null,
+   "lon": null,
+   "footprint_m": null,
+   "floors": 3,
+   "shape": "oval / drum-shaped building on a steep slope, boarding on the top level",
+   "walls": {
+    "desc": "anthracite vertical ribbed cladding with a band of golden vertical timber slats around the middle storey (rendering 2026)",
+    "hex": "#2F3235"
+   },
+   "roof": {
+    "desc": "flat",
+    "shape": "flat",
+    "hex": "#2F3235"
+   },
+   "materials": "ribbed metal cladding, timber slats (#C39A5B), concrete",
+   "signs": "none shown",
+   "surroundings": "Laret hamlet (Samnaun), near the 'Sennerei Samnaun' per the route map; a bridge over the Mühlbach is planned; white village houses around (rendering). Nov 2026 photos show the concrete shell under construction.",
+   "details": "Rendering only - not built yet. Project facts (text): 10-seat Doppelmayr D-Line gondola in two sections, 3180 m, 20 towers, 6 m/s, 11 min, 1600 p/h, 59 cabins at opening (74 final), construction since May 2026, opening planned 25 Nov 2027. Cabin colour NOT published. Exact station coordinates NOT found (lift is not in OSM): lat/lon are null. OSM reference points: Laret hamlet node 46.96008,10.39602 (ele 1731), bus stop 'Laret Dorf' 46.95964,10.39589; top is near the M2 top station (46.98411,10.37772).",
+   "model_hint": "Dark grey oval cylinder 3 storeys high with a golden-brown ring band in the middle; flat top.",
+   "evidence": "both",
+   "photo_year": 2026,
+   "confidence": "medium",
+   "sources": [
+    "https://www.samnaun.ch/en/news/neue-laretbahn",
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter",
+    "https://www.ischgl.com/007_BERGBAHNEN/001_SSAG/neuheiten2027-2028/BS-5.jpg",
+    "https://www.skiresort.info/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/l106376/",
+    "https://www.snowplaza.nl/weblog/bouw-nieuwe-laretbahn-in-samnaun-zo-ver-zijn-ze-in-november/"
+   ]
+  },
+  {
+   "name": "Laretbahn L3 (planned) - mid station Chams",
+   "ref": "L3",
+   "kind": "gondola mid station with line bend (rendering)",
+   "lat": null,
+   "lon": null,
+   "footprint_m": null,
+   "floors": 2,
+   "shape": "low angular hall of concrete and timber slats with an avalanche wedge behind it",
+   "walls": {
+    "desc": "exposed concrete with vertical timber slats (rendering 2026)",
+    "hex": "#B9B6AE"
+   },
+   "roof": {
+    "desc": "flat",
+    "shape": "flat",
+    "hex": "#8E8E8A"
+   },
+   "materials": "concrete, timber slats",
+   "signs": "none shown",
+   "surroundings": "Open alp; altitude given as 1966 m (ischgl.com) or 1992 m (samnaun.ch) - sources disagree. The line bends here.",
+   "details": "Rendering only. Project facts (text): 10-seat Doppelmayr D-Line gondola in two sections, 3180 m, 20 towers, 6 m/s, 11 min, 1600 p/h, 59 cabins at opening (74 final), construction since May 2026, opening planned 25 Nov 2027. Cabin colour NOT published. Exact station coordinates NOT found (lift is not in OSM): lat/lon are null. OSM reference points: Laret hamlet node 46.96008,10.39602 (ele 1731), bus stop 'Laret Dorf' 46.95964,10.39589; top is near the M2 top station (46.98411,10.37772).",
+   "model_hint": "Grey box with golden-brown slatted side faces; a grey wedge prism uphill of it.",
+   "evidence": "both",
+   "photo_year": 2026,
+   "confidence": "low",
+   "sources": [
+    "https://www.samnaun.ch/en/news/neue-laretbahn",
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter",
+    "https://www.ischgl.com/007_BERGBAHNEN/001_SSAG/neuheiten2027-2028/MS-2.jpg"
+   ]
+  },
+  {
+   "name": "Laretbahn L3 (planned) - top station Muller",
+   "ref": "L3",
+   "kind": "gondola top station (rendering)",
+   "lat": null,
+   "lon": null,
+   "footprint_m": null,
+   "floors": 1,
+   "shape": "two offset flat-roof boxes",
+   "walls": {
+    "desc": "silver-grey vertical ribbed cladding with a timber-slat band at ground level (rendering 2026)",
+    "hex": "#A9ADB0"
+   },
+   "roof": {
+    "desc": "flat",
+    "shape": "flat",
+    "hex": "#9A9EA1"
+   },
+   "materials": "ribbed metal, timber slats",
+   "signs": "none shown",
+   "surroundings": "At about 2503 m (text), near the Mullerbahn M2 top station; open snow plateau.",
+   "details": "Rendering only. Project facts (text): 10-seat Doppelmayr D-Line gondola in two sections, 3180 m, 20 towers, 6 m/s, 11 min, 1600 p/h, 59 cabins at opening (74 final), construction since May 2026, opening planned 25 Nov 2027. Cabin colour NOT published. Exact station coordinates NOT found (lift is not in OSM): lat/lon are null. OSM reference points: Laret hamlet node 46.96008,10.39602 (ele 1731), bus stop 'Laret Dorf' 46.95964,10.39589; top is near the M2 top station (46.98411,10.37772).",
+   "model_hint": "Two silver-grey boxes side by side, one set back, with a golden-brown strip along the bottom.",
+   "evidence": "both",
+   "photo_year": 2026,
+   "confidence": "medium",
+   "sources": [
+    "https://www.samnaun.ch/en/news/neue-laretbahn",
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter",
+    "https://www.ischgl.com/007_BERGBAHNEN/001_SSAG/neuheiten2027-2028/TS-5.jpg",
+    "https://www.skiresort.info/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/l106376/"
+   ]
+  }
+ ],
+ "general": [
+  {
+   "fact": "Three clear station families: (1) Ischgl-side new Doppelmayr D-Line lifts (E4 2018, F1 2019) and Samnaun N2: glossy BLACK box hoods on a round concrete pillar, anthracite panel buildings, white lettering 'NAME + ref'; (2) Samnaun-side Garaventa lifts (M1, N1, N4, N6, O1, O4): silver/taupe ribbed sheet-metal hip-roof shells with blue steel, a yellow square tag with the lift ref and blue lettering; (3) Doppelmayr UNI-G rounded plastic shells (E1 white, M2 silver-grey).",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-6927.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-7054.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-7056.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-963.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-4874.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-3739.html"
+   ]
+  },
+  {
+   "fact": "Bubble colours: ORANGE bubbles only on M2 Mullerbahn and N1 Flimsattelbahn; dark smoke bubbles on the D-Line lifts (E4, F1, N2) and O1; clear bubbles on E1, E2, N4, O4 and (old chairs) N6; no bubbles on E3 and M1.",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-3739.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-963.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-6927.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-1064.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-961.html"
+   ]
+  },
+  {
+   "fact": "Tower pad colour is a quick visual key: red pads on Ischgl D-Line lifts (E4, F1), orange pads on E1/E2/M2 and the Mathon lifts, yellow pads on Samnaun Garaventa lifts and Samnaun drag lifts. Towers are grey galvanised tubes; drag lifts N5, O2, P1 have galvanised lattice towers; G2 has dark green T-masts.",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-6927.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-4874.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-965.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-8560.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-4977.html"
+   ]
+  },
+  {
+   "fact": "The Twinliner L1 got new double-deck cabins for winter 2026/27: black with tinted glass, white 'Samnaun' wordmark and Swiss flag; the earlier white/blue/yellow cabins are gone. Stations kept their building but got new glass platform panels.",
+   "sources": [
+    "https://samnaun.ch/en/ski-arena/news-projekte-skigebiet",
+    "https://www.samnaun.ch/sites/samnaun/files/2026-09/6.jpg",
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter"
+   ]
+  },
+  {
+   "fact": "Photo age warning: station photos for E1, E2, E3, E5, F2, G2, L1 buildings, M1, M2, N1, N3, N6, O1, O2, O4 date from about 2009-2015 (older than 2022). Recent photos (2019-2026) exist only for E4, F1, N2, N4, G1, N5, P1, the L1 cabins and the L3 renderings.",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-955.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-962.html"
+   ]
+  },
+  {
+   "fact": "NOT FOUND: look of the new 2025 chairs of N6 Alp Trida Sattelbahn (only text that new chairs were fitted); look of the L2 top station; roof of the L2 valley station; L2 tower look; exact coordinates of the three L3 Laret stations and of the N7 conveyor; L3 cabin colour; hut details at the upper ends of G2, N3 and P1. The remontees-mecaniques forum refused automated access (challenge page) and was not used.",
+   "sources": [
+    "https://www.skiresort.info/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/l87107/",
+    "https://lift-world.info/en/lifts/184/datas.htm",
+    "https://www.samnaun.ch/en/news/neue-laretbahn"
+   ]
+  },
+  {
+   "fact": "All coordinates and footprints are from the OSM dump: coordinates are the aerialway end nodes; footprint_m is the oriented bounding box of the nearest OSM building, so it can include garage or service parts. Floors are estimates from photos.",
+   "sources": [
+    "https://www.openstreetmap.org/"
+   ]
+  }
+ ]
+}

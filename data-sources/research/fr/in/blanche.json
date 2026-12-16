@@ -1,0 +1,469 @@
+{
+ "key": "blanche",
+ "id": "1c0ec02f81dc",
+ "title": "Blanche Serre-Ponçon (Montclar – Chabanon)",
+ "he": "מונקלאר – שבאנון",
+ "km": 50.1,
+ "also": [
+  "Montclar",
+  "Chabanon"
+ ],
+ "villages": [
+  "Le Lauzet-Ubaye",
+  "Montclar",
+  "Seyne",
+  "Auzet",
+  "Selonnet"
+ ],
+ "web": "https://www.montclar.com",
+ "middle": [
+  44.37132,
+  6.34175
+ ],
+ "heights_m": [
+  1333.4,
+  2464.5
+ ],
+ "box": {
+  "south": 44.3317,
+  "north": 44.4109,
+  "west": 6.274,
+  "east": 6.4095
+ },
+ "lifts": [
+  {
+   "name": "Belvédère",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 2021,
+   "from_m": 1335,
+   "to_m": 1957,
+   "a": [
+    44.40983,
+    6.3518
+   ],
+   "b": [
+    44.40274,
+    6.37519
+   ]
+  },
+  {
+   "name": "Télésiège des Lacs",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1502,
+   "from_m": 1955,
+   "to_m": 2300,
+   "a": [
+    44.39955,
+    6.40926
+   ],
+   "b": [
+    44.39522,
+    6.39137
+   ]
+  },
+  {
+   "name": "Dormillouse",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1464,
+   "from_m": 2065,
+   "to_m": 2464,
+   "a": [
+    44.39993,
+    6.40044
+   ],
+   "b": [
+    44.40779,
+    6.38568
+   ]
+  },
+  {
+   "name": "Les Gagniayes",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1289,
+   "from_m": 1609,
+   "to_m": 1975,
+   "a": [
+    44.34621,
+    6.29763
+   ],
+   "b": [
+    44.3347,
+    6.29594
+   ]
+  },
+  {
+   "name": "Brèche",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 1112,
+   "from_m": 1917,
+   "to_m": 2188,
+   "a": [
+    44.39687,
+    6.37768
+   ],
+   "b": [
+    44.3978,
+    6.3916
+   ]
+  },
+  {
+   "name": "Monges",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 984,
+   "from_m": 1574,
+   "to_m": 1946,
+   "a": [
+    44.34566,
+    6.28737
+   ],
+   "b": [
+    44.33776,
+    6.28184
+   ]
+  },
+  {
+   "name": "Combes",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 859,
+   "from_m": 1727,
+   "to_m": 1976,
+   "a": [
+    44.34223,
+    6.29269
+   ],
+   "b": [
+    44.33526,
+    6.29465
+   ]
+  },
+  {
+   "name": "Combe",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 825,
+   "from_m": 1800,
+   "to_m": 1970,
+   "a": [
+    44.39843,
+    6.36913
+   ],
+   "b": [
+    44.39785,
+    6.37948
+   ]
+  },
+  {
+   "name": "Clots",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 784,
+   "from_m": 1534,
+   "to_m": 1645,
+   "a": [
+    44.35003,
+    6.30722
+   ],
+   "b": [
+    44.34515,
+    6.30013
+   ]
+  },
+  {
+   "name": "Fontfroide",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 702,
+   "from_m": 1609,
+   "to_m": 1843,
+   "a": [
+    44.34622,
+    6.29756
+   ],
+   "b": [
+    44.34001,
+    6.29623
+   ]
+  },
+  {
+   "name": "Tête Grosse",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 666,
+   "from_m": 1871,
+   "to_m": 2028,
+   "a": [
+    44.33686,
+    6.27762
+   ],
+   "b": [
+    44.33173,
+    6.27397
+   ]
+  },
+  {
+   "name": "Loup",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 658,
+   "from_m": 1952,
+   "to_m": 2070,
+   "a": [
+    44.39991,
+    6.40953
+   ],
+   "b": [
+    44.40084,
+    6.40135
+   ]
+  },
+  {
+   "name": "Ubarguet",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 630,
+   "from_m": 1690,
+   "to_m": 1961,
+   "a": [
+    44.342,
+    6.29143
+   ],
+   "b": [
+    44.33634,
+    6.29174
+   ]
+  },
+  {
+   "name": "Valanchasses",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 480,
+   "from_m": 1572,
+   "to_m": 1708,
+   "a": [
+    44.34546,
+    6.28755
+   ],
+   "b": [
+    44.34228,
+    6.28958
+   ]
+  },
+  {
+   "name": "Pra Milan",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 403,
+   "from_m": 1615,
+   "to_m": 1725,
+   "a": [
+    44.34608,
+    6.29316
+   ],
+   "b": [
+    44.34248,
+    6.29272
+   ]
+  },
+  {
+   "name": "Bassin",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 281,
+   "from_m": 1617,
+   "to_m": 1680,
+   "a": [
+    44.34621,
+    6.29348
+   ],
+   "b": [
+    44.34369,
+    6.29335
+   ]
+  },
+  {
+   "name": "Barrière",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 268,
+   "from_m": 1908,
+   "to_m": 1978,
+   "a": [
+    44.39655,
+    6.37691
+   ],
+   "b": [
+    44.39683,
+    6.38026
+   ]
+  },
+  {
+   "name": "Les Marmottons",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 196,
+   "from_m": 1609,
+   "to_m": 1630,
+   "a": [
+    44.34624,
+    6.29717
+   ],
+   "b": [
+    44.3461,
+    6.29471
+   ]
+  },
+  {
+   "name": "Graves",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 169,
+   "from_m": 1334,
+   "to_m": 1359,
+   "a": [
+    44.41091,
+    6.3513
+   ],
+   "b": [
+    44.4109,
+    6.35342
+   ]
+  },
+  {
+   "name": "Cabane",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 111,
+   "from_m": 1607,
+   "to_m": 1622,
+   "a": [
+    44.34706,
+    6.29341
+   ],
+   "b": [
+    44.34623,
+    6.29417
+   ]
+  }
+ ],
+ "runs": [
+  "4 Chabanon-Négron (novice)",
+  "Belvédère (easy)",
+  "Blanche Serre-Ponçon (advanced)",
+  "Brèche Express (novice)",
+  "Cabane (easy)",
+  "Chabane vieille rouge (intermediate)",
+  "Chemin de la Chau (easy)",
+  "Chemin des Amoureux (novice)",
+  "Chemin des Marmottes (novice)",
+  "Dalles (intermediate)",
+  "Dôme (intermediate)",
+  "Font Claire (easy)",
+  "Font Claire (intermediate)",
+  "Font Froide (intermediate)",
+  "Font la Souche (intermediate)",
+  "Fort (advanced)",
+  "Gabelle (easy)",
+  "Galisson (intermediate)",
+  "Grave (novice)",
+  "L'Ubarguet Noire (advanced)",
+  "L'Ubarguet Rouge (intermediate)",
+  "La Combe (easy)",
+  "La Croix (easy)",
+  "La Crête des Mélèzes (intermediate)",
+  "Lac (intermediate)",
+  "Le Cougneton (easy)",
+  "Le Jas du Sanglier (intermediate)",
+  "Le Lièvre Blanc (intermediate)",
+  "Le Plateau (novice)",
+  "Le Relais (intermediate)",
+  "Le Réservoir (easy)",
+  "Le Serre (easy)",
+  "Les Clots (novice)",
+  "Les Ganiayes Noires (advanced)",
+  "Les Ganiayes Rouges (intermediate)",
+  "Les Marmottes (intermediate)",
+  "Les Trois Loups (advanced)",
+  "Maisonettes (easy)",
+  "Marmottes (novice)",
+  "Mur sud (easy)",
+  "Mur sud (intermediate)",
+  "Pra Long (novice)",
+  "Pra Vert (easy)",
+  "Pré la Selle (easy)",
+  "Retour Télésiège (novice)",
+  "Retour télésiège (novice)",
+  "Rhododendrons (intermediate)",
+  "Sagnes (easy)",
+  "Tête Grosse (intermediate)",
+  "Ubac (advanced)",
+  "Vallon du Loup (easy)",
+  "Vallon du Loup, Rhododendrons, Dôme, Lac (easy)"
+ ]
+}

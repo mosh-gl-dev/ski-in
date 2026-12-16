@@ -86,18 +86,21 @@ internal class GlobeData(val picture: Bitmap, val ids: Bitmap, val idBytes: Byte
 }
 
 /**
- * Where the globe is turned to. No zoom, no twist: the place in the middle of the screen moves
- * east-west and north-south, north stays up. Written on the UI thread, read on both.
+ * Where the globe is turned to and how close it is looked at. No twist: the place in the middle of
+ * the screen moves east-west and north-south, north stays up. [zoom] narrows the lens (1 = the whole
+ * globe fits the width), the eye stays where it is. Written on the UI thread, read on both.
  */
 internal class GlobeView {
     @Volatile var lat = 46.0
     @Volatile var lon = 10.0
     @Volatile var selected = 0
+    /** 1 = the whole globe, [MAX_ZOOM] = a small country fills a good part of the screen. */
+    @Volatile var zoom = 1.0
     @Volatile var w = 1
     @Volatile var h = 1
 
-    val tanX: Double get() = TAN_HALF
-    val tanY: Double get() = TAN_HALF * h / max(1, w)
+    val tanX: Double get() = TAN_HALF / zoom
+    val tanY: Double get() = tanX * h / max(1, w)
     /** The radius of the globe on the screen, pixels. */
     val radiusPx: Double get() = w / 2.0 * (1.0 / sqrt(DIST * DIST - 1.0)) / tanX
 
@@ -150,6 +153,7 @@ internal class GlobeView {
         /** The eye stands this many radii from the middle of the globe. */
         val DIST = sqrt(1.0 + 1.0 / (FIT * TAN_HALF) / (FIT * TAN_HALF))
         const val MAX_LAT = 72.0
+        const val MAX_ZOOM = 8.0
     }
 }
 
@@ -302,8 +306,7 @@ void main() {
   gl_Position = uMvp * vec4(aPos, 1.0);
 }"""
 
-        // The chosen group glows and breathes, the rest of the world steps back a little. Its edge is
-        // asked at four places around the pixel, so that it is not a staircase.
+        // The chosen group glows and breathes, the rest of the world steps back a little.
         private const val FS = """#version 300 es
 precision highp float;
 in vec2 vUv;
@@ -319,6 +322,16 @@ out vec4 o;
 float isSel(vec2 uv) {
   return 1.0 - step(0.5, abs(texture(uId, uv).r * 255.0 - uSel));
 }
+// the map of the groups is read texel by texel; blending the four around the pixel by hand and
+// sharpening the result gives a smooth, rounded border at any zoom
+float selAt(vec2 uv) {
+  vec2 t = uv / uTexel - 0.5;
+  vec2 f = fract(t);
+  vec2 b = (floor(t) + 0.5) * uTexel;
+  float s = mix(mix(isSel(b), isSel(b + vec2(uTexel.x, 0.0)), f.x),
+                mix(isSel(b + vec2(0.0, uTexel.y)), isSel(b + uTexel), f.x), f.y);
+  return smoothstep(0.38, 0.62, s);
+}
 void main() {
   vec3 n = normalize(vN);
   vec3 col = texture(uPic, vUv).rgb;
@@ -326,8 +339,7 @@ void main() {
   float face = max(dot(n, uOut), 0.0);
   col *= 0.50 + 0.62 * dif;
   if (uSel > 0.5) {
-    vec2 q = uTexel * 0.5;
-    float s = 0.25 * (isSel(vUv + vec2(q.x, q.y)) + isSel(vUv + vec2(-q.x, q.y)) + isSel(vUv + vec2(q.x, -q.y)) + isSel(vUv + vec2(-q.x, -q.y)));
+    float s = selAt(vUv);
     float breath = 0.5 + 0.5 * sin(uTime * 3.2);
     col = mix(col * 0.52, col * 1.18 + vec3(0.16 + 0.12 * breath), s);
   }

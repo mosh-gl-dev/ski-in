@@ -1,0 +1,195 @@
+{
+ "key": "chalmazel",
+ "id": "a7e1e7368868",
+ "title": "Chalmazel",
+ "he": "שאלמזל",
+ "km": 11.0,
+ "also": [],
+ "villages": [
+  "Chalmazel",
+  "Sauvain"
+ ],
+ "web": "https://www.loire.fr/jcms/dlw_1111340/accueil",
+ "middle": [
+  45.66752,
+  3.81489
+ ],
+ "heights_m": [
+  1108.4,
+  1592.2
+ ],
+ "box": {
+  "south": 45.6565,
+  "north": 45.6786,
+  "west": 3.8028,
+  "east": 3.827
+ },
+ "lifts": [
+  {
+   "name": "Jasseries",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1996,
+   "from_m": 1108,
+   "to_m": 1463,
+   "a": [
+    45.67687,
+    3.8269
+   ],
+   "b": [
+    45.66173,
+    3.81314
+   ]
+  },
+  {
+   "name": "Granges",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1774,
+   "from_m": 1125,
+   "to_m": 1447,
+   "a": [
+    45.6766,
+    3.82459
+   ],
+   "b": [
+    45.66281,
+    3.81328
+   ]
+  },
+  {
+   "name": "Couzan 2",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 896,
+   "from_m": 1278,
+   "to_m": 1509,
+   "a": [
+    45.66945,
+    3.80726
+   ],
+   "b": [
+    45.66189,
+    3.80524
+   ]
+  },
+  {
+   "name": "Pierre-sur-Haute",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 819,
+   "from_m": 1448,
+   "to_m": 1592,
+   "a": [
+    45.66263,
+    3.81249
+   ],
+   "b": [
+    45.65647,
+    3.80673
+   ]
+  },
+  {
+   "name": "Cimes",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 682,
+   "from_m": 1408,
+   "to_m": 1582,
+   "a": [
+    45.66477,
+    3.80899
+   ],
+   "b": [
+    45.65891,
+    3.80646
+   ]
+  },
+  {
+   "name": "Couzan 1",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 555,
+   "from_m": 1278,
+   "to_m": 1415,
+   "a": [
+    45.66945,
+    3.80737
+   ],
+   "b": [
+    45.66447,
+    3.80771
+   ]
+  },
+  {
+   "name": "Campanules",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 468,
+   "from_m": 1125,
+   "to_m": 1204,
+   "a": [
+    45.67717,
+    3.82414
+   ],
+   "b": [
+    45.67775,
+    3.81818
+   ]
+  },
+  {
+   "name": "Ourson",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 118,
+   "from_m": 1126,
+   "to_m": 1143,
+   "a": [
+    45.67758,
+    3.82446
+   ],
+   "b": [
+    45.67858,
+    3.82393
+   ]
+  }
+ ],
+ "runs": [
+  "Campanule (easy)",
+  "Couzan (intermediate)",
+  "La Chamboîte (advanced)",
+  "Le Baraban (expert)",
+  "Le Replat (novice)",
+  "Le Stade (advanced)",
+  "Les Jasseries (intermediate)",
+  "Les Sangliers (easy)",
+  "Les gentianes (easy)",
+  "Ourson (novice)",
+  "Pierre sur Haute (intermediate)",
+  "Plumot (novice)"
+ ]
+}

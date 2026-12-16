@@ -1,0 +1,737 @@
+{
+ "key": "tignes_val_disere",
+ "status": "open",
+ "status_note": "Open for winter 2026/27: Tignes since 21 November 2026, Val d'Isere since 28 November, both to 2 May 2027",
+ "official_km": 300,
+ "official_lifts": null,
+ "map_errors": [
+  "TSF3 Panoramic, a 266 m summer chair on the Grande Motte glacier (about 45.4235,6.8904), is missing from the map",
+  "Daille gondola is tagged bubble=yes, which means nothing for a gondola",
+  "Two more lines named 'Funiculaire Perce-Neige' (and one more 'Funival') are only the passing loops in the middle of the track, not lifts of their own",
+  "Carpet 'Club Méditerrannée' at 45.4531,6.89997 belongs to the old Club Med; the new Club Med Tignes stands at 45.45517,6.89771"
+ ],
+ "signature": [
+  "Tignes dam: 45.49556,6.93308, concrete arch 180 m high, 300 m long at the crest, grey-white concrete streaked darker, a smooth white buttress at one side",
+  "Aiguille Percée: 45.48314,6.89351, 2778 m, free-standing arch of grey-brown layered rock with an oval hole, beside taller rock needles on the ridge; size of the hole not found",
+  "Le Bec Rouge: 45.46911,6.90301, curved slab of 10 floors (30 m) along the lake, white and brown stripes, flat roof",
+  "La Daille towers: 45.4622,6.9630, stepped towers of 24-36 m covered in dark grey-brown shingles, flat light roofs",
+  "Lower station of the Perce-Neige funicular: 45.45196,6.8989, dark timber front with two big arches",
+  "La Folie Douce: 45.45684,6.94373, wood and stone buildings around a dancing terrace"
+ ],
+ "facts": [
+  {
+   "about": "Funiculaire Perce-Neige",
+   "what": "Von Roll 1993, two trains of 334: white ribbed tube with a yellow nose; lower station dark timber with two big arches, upper station white tin with blue windows",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6174.html"
+  },
+  {
+   "about": "Funival",
+   "what": "CWA cars, black with red doors, 272 people; stations dark wood and black",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-7932.html"
+  },
+  {
+   "about": "Grande Motte",
+   "what": "Von Roll cable car of 1975, cabins white-silver with a dark window band; lower station a white box on stairs, upper one an open steel lattice",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-25.html"
+  },
+  {
+   "about": "Fornet",
+   "what": "Von Roll cable car of 1973, cream-white cabins with a red-brown band at the bottom; grey concrete portal station",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6197.html"
+  },
+  {
+   "about": "Vallon de l'Iseran",
+   "what": "Poma 10-seat gondola opened 20 December 2024, black cabins; lower station black and glass with a red rim",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-9108.html"
+  },
+  {
+   "about": "Solaise",
+   "what": "Doppelmayr 2016, black tinted CWA Omega cabins; black station hood with a red line",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6210.html"
+  },
+  {
+   "about": "Olympique",
+   "what": "3S Doppelmayr 2002, 30-seat cabins, white livery with blue-tinted glass and the eagle; stations are boxes of dark glass and grey stone",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6752.html"
+  },
+  {
+   "about": "Tovière",
+   "what": "Doppelmayr 2013, 70 ten-seat cabins, silver-grey shell, dark glass, red TIGNES lettering; lower station clad in light brown wood under a dark round roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5537.html"
+  },
+  {
+   "about": "Daille",
+   "what": "Poma Symphony ten-seat cabins, black with a white eagle and lettering; black stations with a red line",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-7836.html"
+  },
+  {
+   "about": "TCD10 des Boisses",
+   "what": "2010, ten-seat cabins with a silver frame, dark glass and red TIGNES; white stations with a blue rim",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-3976.html"
+  },
+  {
+   "about": "TCD8 des Brévières",
+   "what": "Poma 2018, eight-seat cabins, dark blue-tinted glass in a silver frame; lower station in orange wood under a dark barrel roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8516.html"
+  },
+  {
+   "about": "Lanches",
+   "what": "detachable four-seater of 1993, the only chair left with bubbles: clear, grey-white; white stations",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-28.html"
+  },
+  {
+   "about": "TSD6 Grattalu",
+   "what": "white station with dark blue glass and rim",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-4908.html"
+  },
+  {
+   "about": "Merles",
+   "what": "white station with dark blue glass and rim",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-350.html"
+  },
+  {
+   "about": "Palafour",
+   "what": "white station with dark blue glass and rim",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-751.html"
+  },
+  {
+   "about": "TSD6 Tichot",
+   "what": "white station with dark blue glass and rim",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-322.html"
+  },
+  {
+   "about": "Tufs",
+   "what": "white station with dark blue glass and rim",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-4853.html"
+  },
+  {
+   "about": "Tommeuses",
+   "what": "white station with dark blue glass and rim",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-17.html"
+  },
+  {
+   "about": "TSD6 Chaudannes",
+   "what": "white rounded station",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-872.html"
+  },
+  {
+   "about": "Paquis",
+   "what": "white rounded station",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-513.html"
+  },
+  {
+   "about": "Aiguille Percée",
+   "what": "Leitner 2025, lower station white, upper one black",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-9520.html"
+  },
+  {
+   "about": "TSD6 Aiguille Rouge",
+   "what": "2022, dark station",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8309.html"
+  },
+  {
+   "about": "TSD6 Marais",
+   "what": "2024, dark station",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-9138.html"
+  },
+  {
+   "about": "TSD6 Bollin",
+   "what": "old grey station at the foot of Val Claret, shared look with Fresse; the bubbles are gone",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6341.html"
+  },
+  {
+   "about": "Fresse",
+   "what": "old grey station beside Bollin; the bubbles are gone",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6341.html"
+  },
+  {
+   "about": "Vanoise",
+   "what": "white station with blue windows; the bubbles were taken off",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-29.html"
+  },
+  {
+   "about": "Glacier",
+   "what": "white station with a red line",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5462.html"
+  },
+  {
+   "about": "Laisinant",
+   "what": "white station with a red line",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-4260.html"
+  },
+  {
+   "about": "Leissières",
+   "what": "white station with a red line",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5467.html"
+  },
+  {
+   "about": "Borsat",
+   "what": "white station with a red line",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-31.html"
+  },
+  {
+   "about": "Cascade",
+   "what": "white station with a red line",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-521.html"
+  },
+  {
+   "about": "Marmottes Express",
+   "what": "white station with a red line",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-3947.html"
+  },
+  {
+   "about": "Madeleine Express",
+   "what": "white station, red rim and glass",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-588.html"
+  },
+  {
+   "about": "TS Fontaine",
+   "what": "Fontaine Froide, white station with a red rim",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-4903.html"
+  },
+  {
+   "about": "Datcha",
+   "what": "station hood seen, black",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6498.html"
+  },
+  {
+   "about": "Pyramides",
+   "what": "dark station with a red arch",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-602.html"
+  },
+  {
+   "about": "Loyes Express",
+   "what": "Poma station, white with a dark grey stripe",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-942.html"
+  },
+  {
+   "about": "Manchet Express",
+   "what": "Poma station, white-grey with a red and green stripe",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-778.html"
+  },
+  {
+   "about": "Bellevarde Express",
+   "what": "Poma station, white with a dark grey stripe",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-941.html"
+  },
+  {
+   "about": "Grand Pré",
+   "what": "fixed chair with 4 seats",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6297.html"
+  },
+  {
+   "about": "Cugnaï",
+   "what": "fixed chair with 4 seats",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6296.html"
+  },
+  {
+   "about": "Rogoney",
+   "what": "fixed chair with 4 seats",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-4233.html"
+  },
+  {
+   "about": "Village",
+   "what": "fixed chair with 4 seats",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-4217.html"
+  },
+  {
+   "about": "Céma",
+   "what": "fixed chair with 4 seats",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2567.html"
+  },
+  {
+   "about": "Mont Blanc",
+   "what": "fixed chair with 3 seats",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2478.html"
+  },
+  {
+   "about": "TSF3 Col des Vés",
+   "what": "fixed chair with 3 seats",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5406.html"
+  },
+  {
+   "about": "Grand Huit",
+   "what": "fixed chair with 4 seats",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2056.html"
+  },
+  {
+   "about": "Rosset",
+   "what": "fixed chair with 4 seats, lower station of wood and glass",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6179.html"
+  },
+  {
+   "about": "Almes",
+   "what": "fixed chair with 4 seats",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6064.html"
+  },
+  {
+   "about": "3000",
+   "what": "detachable drag lift rebuilt 2018/19; at the top it goes through the ridge in a tunnel",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8375.html"
+  },
+  {
+   "about": "TKD1 Col du Palet",
+   "what": "drag lift, seen on photos",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2027.html"
+  },
+  {
+   "about": "TKD1 Chardonnet",
+   "what": "drag lift, seen on photos",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2040.html"
+  },
+  {
+   "about": "Combe Folle",
+   "what": "drag lift, seen on photos",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2181.html"
+  },
+  {
+   "about": "Montet",
+   "what": "drag lift, seen on photos",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-3861.html"
+  },
+  {
+   "about": "Pays Désert",
+   "what": "drag lift, seen on photos",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6194.html"
+  },
+  {
+   "about": "Signal 1",
+   "what": "drag lift, seen on photos",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5418.html"
+  },
+  {
+   "about": "Signal 2",
+   "what": "drag lift, seen on photos",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5418.html"
+  },
+  {
+   "about": "Slalom",
+   "what": "drag lift, seen on photos",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-4208.html"
+  },
+  {
+   "about": "Snow Park",
+   "what": "drag lift, seen on photos",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-4208.html"
+  },
+  {
+   "about": "Legettaz",
+   "what": "drag lift, seen on photos",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6147.html"
+  },
+  {
+   "about": "Lavachet",
+   "what": "drag lift, seen on photos",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2368.html"
+  },
+  {
+   "about": "TKE Grande Parei",
+   "what": "drag lift, seen on photos",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8509.html"
+  },
+  {
+   "about": "Lanche",
+   "what": "drag lift, seen on photos",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-1819.html"
+  },
+  {
+   "about": "Termignon 1",
+   "what": "twin drag lift also known as 3500, on the summer-ski glacier",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-511.html"
+  },
+  {
+   "about": "Termignon 2",
+   "what": "twin drag lift also known as 3500, on the summer-ski glacier",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-511.html"
+  },
+  {
+   "about": "palette Val d'Isère centre",
+   "what": "grey-beige stone, dark and honey wood, stone-slab roofs",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Hiver-vi.jpg"
+  },
+  {
+   "about": "palette Le Fornet",
+   "what": "old stone hamlet, stone-slab roofs",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Le_Fornet_3.jpg"
+  },
+  {
+   "about": "palette La Daille",
+   "what": "stepped towers of the 1970s covered in dark grey-brown shingles, up to 16 floors, flat roofs",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Val-d%27Isère_-_La_Daille.jpg"
+  },
+  {
+   "about": "palette Tignes le Lac",
+   "what": "brown wood over grey stone, some white; slab-grey roofs",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Tignes_-_Pointe_du_Lavachet.jpg"
+  },
+  {
+   "about": "palette Tignes le Lac paquebot",
+   "what": "long curved slab at the lake, striped white and brown, about 10 floors, flat roof",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Tignes_-_Pointe_du_Lavachet.jpg"
+  },
+  {
+   "about": "palette Le Lavachet",
+   "what": "brown timber and grey stone",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Tignes_-_Pointe_du_Lavachet.jpg"
+  },
+  {
+   "about": "palette Val Claret",
+   "what": "towers of the 60s and 70s: cream and white render, dark brown shingles and balconies, some orange wood, flat grey roofs",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Val_Claret.jpg"
+  },
+  {
+   "about": "palette Tignes 1800 Les Boisses",
+   "what": "white render with orange-red wood, slate grey roofs",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Tignes_1800_view.jpg"
+  },
+  {
+   "about": "palette Les Brévières",
+   "what": "white and cream render with brown wood, grey roofs",
+   "seen": "photo",
+   "url": "https://www.tignes.net/decouvrir/la-station/les-villages-de-tignes"
+  },
+  {
+   "about": "Aiguille Percée",
+   "what": "natural rock arch at 2778 m, grey-brown rock with an oval hole, tall rock needles beside it",
+   "seen": "photo",
+   "url": "https://www.tignes.net/decouvrir/la-station/aiguille-percee"
+  },
+  {
+   "about": "Barrage de Tignes",
+   "what": "arch dam, 180 m high, 300 m long, 43 m thick; grey-white concrete with a smooth white buttress at the side. The fresco of Hercules from 1989 is almost gone",
+   "seen": "photo",
+   "url": "https://www.tignes.net/decouvrir/la-station/le-barrage-de-tignes"
+  },
+  {
+   "about": "Lac de Tignes",
+   "what": "the lake in the middle of the village",
+   "seen": "text",
+   "url": "https://www.tignes.net/decouvrir/la-station/le-lac-de-tignes"
+  },
+  {
+   "about": "La Folie Douce",
+   "what": "enlarged in November 2025, new restaurant in the old top station of the Daille gondola",
+   "seen": "photo",
+   "url": "https://www.mon-sejour-en-montagne.com/actualites/decouvrez-le-nouveau-visage-de-la-folie-douce-a-val-d-isere-inauguration-prevue-le-28-novembre/"
+  },
+  {
+   "about": "La Fruitière",
+   "what": "restaurant of La Folie Douce",
+   "seen": "text",
+   "url": "https://www.valdisere.com/guide-du-village/la-fruitiere-la-folie-douce-val-disere-fr-4041838/"
+  },
+  {
+   "about": "Cocorico",
+   "what": "open-air apres-ski at the foot of the runs",
+   "seen": "text",
+   "url": "https://www.valdisere.com/en/offres/cocorico-apres-ski-val-disere-en-4041940"
+  },
+  {
+   "about": "Le Panoramic",
+   "what": "restaurant at the top of the funicular",
+   "seen": "text",
+   "url": "https://www.tignes.net/decouvrir/la-station/le-glacier-de-la-grande-motte"
+  },
+  {
+   "about": "Le Signal",
+   "what": "restaurant at the top of the Fornet cable car",
+   "seen": "text",
+   "url": "https://www.valdisere.com/guide-du-village/signal-val-disere-fr-4041927/"
+  },
+  {
+   "about": "L'Edelweiss",
+   "what": "mountain restaurant over Le Fornet",
+   "seen": "text",
+   "url": "https://www.valdisere.com/guide-du-village/edelweiss-val-disere-fr-4041826/"
+  },
+  {
+   "about": "facade Église Saint-Bernard-de-Menthon",
+   "what": "stone church, stone tower with a steep brown spire",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Hiver-vi.jpg"
+  },
+  {
+   "about": "facade Airelles Val d'Isère",
+   "what": "honey-yellow wood and stone, long balconies, about 6 floors",
+   "seen": "photo",
+   "url": "https://www.valdisere.com/preparer-mon-sejour/hebergements/hotels/airelles-val-disere-val-disere-fr-4020891/"
+  },
+  {
+   "about": "facade K2 Chogori",
+   "what": "weathered grey wood over stone",
+   "seen": "photo",
+   "url": "https://www.valdisere.com/preparer-mon-sejour/hebergements/hotels/k2-chogori-val-disere-fr-4020929/"
+  },
+  {
+   "about": "facade Experimental Chalet Val d'Isère",
+   "what": "dark brown wood, 6 floors",
+   "seen": "photo",
+   "url": "https://www.valdisere.com/preparer-mon-sejour/hebergements/hotels/experimental-chalet-val-disere-val-disere-fr-5250974/"
+  },
+  {
+   "about": "facade Hôtel Avancher",
+   "what": "grey-pink render and stone with red-brown wood",
+   "seen": "photo",
+   "url": "https://www.valdisere.com/preparer-mon-sejour/hebergements/hotels/avancher-val-disere-fr-4020959/"
+  },
+  {
+   "about": "facade Avenue Lodge",
+   "what": "almost black wood over stone arches, 6 floors",
+   "seen": "photo",
+   "url": "https://www.valdisere.com/preparer-mon-sejour/hebergements/hotels/avenue-lodge-val-disere-fr-4020853/"
+  },
+  {
+   "about": "facade La Mourra",
+   "what": "stone with honey-coloured wood",
+   "seen": "photo",
+   "url": "https://www.valdisere.com/preparer-mon-sejour/hebergements/hotels/la-mourra-val-disere-fr-4020833/"
+  },
+  {
+   "about": "facade Chalet Skadi",
+   "what": "orange-brown wood over stone",
+   "seen": "photo",
+   "url": "https://www.valdisere.com/preparer-mon-sejour/hebergements/autres-hebergements/chalet-skadi-by-village-montana-val-disere-fr-4020856/"
+  },
+  {
+   "about": "facade Chalet Hôtel du Fornet",
+   "what": "beige stone, stone-slab roof",
+   "seen": "photo",
+   "url": "https://www.valdisere.com/preparer-mon-sejour/hebergements/hotels/chalet-hotel-du-fornet-val-disere-fr-4020950/"
+  },
+  {
+   "about": "facade Le Refuge de Solaise",
+   "what": "brown wood, former top station of the old cable car",
+   "seen": "photo",
+   "url": "https://www.valdisere.com/preparer-mon-sejour/hebergements/hotels/le-refuge-de-solaise-val-disere-fr-4020966/"
+  },
+  {
+   "about": "facade La Plage de l'Ouillette",
+   "what": "brown-orange wood, low",
+   "seen": "photo",
+   "url": "https://www.valdisere.com/guide-du-village/la-plage-de-louillette-val-disere-fr-4044886/"
+  },
+  {
+   "about": "facade La Folie Douce",
+   "what": "wood and stone buildings around the terrace",
+   "seen": "photo",
+   "url": "https://www.mon-sejour-en-montagne.com/actualites/decouvrez-le-nouveau-visage-de-la-folie-douce-a-val-d-isere-inauguration-prevue-le-28-novembre/"
+  },
+  {
+   "about": "facade Notre-Dame-de-Toute-Prudence",
+   "what": "grey stone chapel at the Iseran pass, stone-slab roof, square tower",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Notre-Dame-de-Toute-Prudence.jpg"
+  },
+  {
+   "about": "facade La Daille tower 1",
+   "what": "stepped tower covered in dark shingles, flat light roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-7836.html"
+  },
+  {
+   "about": "facade La Daille tower 2",
+   "what": "stepped tower covered in dark shingles, flat light roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-7836.html"
+  },
+  {
+   "about": "facade La Daille tower 3",
+   "what": "stepped tower covered in dark shingles, flat light roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-7836.html"
+  },
+  {
+   "about": "facade La Daille tower 4",
+   "what": "stepped tower covered in dark shingles, flat light roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-7836.html"
+  },
+  {
+   "about": "facade Le Bec Rouge",
+   "what": "long curved slab at the lake, striped white and brown",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Tignes_-_Pointe_du_Lavachet.jpg"
+  },
+  {
+   "about": "facade Maison de Tignes",
+   "what": "orange-brown wood under a blue tin roof",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Maison_de_Tignes.jpg"
+  },
+  {
+   "about": "facade Le Lagon",
+   "what": "low dark red wood under a wide faceted roof",
+   "seen": "photo",
+   "url": "https://www.tignes.net/decouvrir/la-station/le-lac-de-tignes"
+  },
+  {
+   "about": "facade Les Campanules",
+   "what": "red-brown wood, 6 floors",
+   "seen": "photo",
+   "url": "https://seetignes.com/hotels/guide"
+  },
+  {
+   "about": "facade Le Taos",
+   "what": "orange-brown wood over stone",
+   "seen": "photo",
+   "url": "https://seetignes.com/hotels/guide"
+  },
+  {
+   "about": "facade Le Diamond Rock",
+   "what": "light larch with grey, 7 floors",
+   "seen": "photo",
+   "url": "https://seetignes.com/hotels/guide"
+  },
+  {
+   "about": "facade Le Denali",
+   "what": "larch wood with white and glass balconies",
+   "seen": "photo",
+   "url": "https://seetignes.com/hotels/guide"
+  },
+  {
+   "about": "facade Le Paquis",
+   "what": "grey stone gable with orange-brown wood",
+   "seen": "photo",
+   "url": "https://seetignes.com/hotels/guide"
+  },
+  {
+   "about": "facade Les Suites du Montana",
+   "what": "dark red-brown wood over stone",
+   "seen": "photo",
+   "url": "https://seetignes.com/hotels/guide"
+  },
+  {
+   "about": "facade Hôtel La Vanoise",
+   "what": "white with dark brown balconies, flat roof",
+   "seen": "photo",
+   "url": "https://seetignes.com/hotels/guide"
+  },
+  {
+   "about": "facade Club Med Tignes",
+   "what": "brown, white and grey panels, rounded glass balconies, 8 floors",
+   "seen": "photo",
+   "url": "https://www.marcacorona.it/en/projects/club-med-tignes/"
+  },
+  {
+   "about": "facade Val Claret foot of Bollin",
+   "what": "dark brown wood with cream bays, 7 floors",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6341.html"
+  },
+  {
+   "about": "facade Le Génépy",
+   "what": "white with dark brown wood",
+   "seen": "photo",
+   "url": "https://seetignes.com/hotels/guide"
+  },
+  {
+   "about": "facade Église Saint-Jacques",
+   "what": "copy of the church of the drowned village: stone tower with a white pointed spire",
+   "seen": "photo",
+   "url": "https://www.tignes.net/decouvrir/la-station/les-villages-de-tignes"
+  },
+  {
+   "about": "facade Église des Brévières",
+   "what": "cream tower with a metal onion dome",
+   "seen": "photo",
+   "url": "https://www.tignes.net/decouvrir/la-station/les-villages-de-tignes"
+  },
+  {
+   "about": "season",
+   "what": "Tignes opens 21 November 2026 (link with Val d'Isere from 28 November) and closes 2 May 2027",
+   "seen": "text",
+   "url": "https://www.skiinfo.fr/news/tignes-une-saison-de-ski-intense-du-21-novembre-au-2-mai/"
+  },
+  {
+   "about": "official length",
+   "what": "300 km of runs",
+   "seen": "text",
+   "url": "https://www.tignes.net/ski/domaine-skiable"
+  },
+  {
+   "about": "operator",
+   "what": "the Tignes lifts passed to SPL Altta on 1 June 2026; a 610 million euro plan, Tichot and Grand Huit are to be replaced first (not yet done)",
+   "seen": "text",
+   "url": "https://www.mon-sejour-en-montagne.com/actualites/610-millions-d-euros-un-plan-colossal-pour-moderniser-une-des-stations-les-plus-hautes-des-alpes/"
+  },
+  {
+   "about": "TSF3 Panoramic",
+   "what": "short fixed triple on the Grande Motte glacier, 3003 to 3027 m, runs in summer only",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-512.html"
+  }
+ ]
+}

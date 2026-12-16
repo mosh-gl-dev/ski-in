@@ -1,0 +1,615 @@
+{
+  "site": "gudauri",
+  "researched": "2026-12-15",
+  "method": "Web search (EN/RU) + page fetches + one OpenStreetMap Overpass extract (bbox 42.43-42.57 N, 44.42-44.58 E; names, coordinates and 'ele' tags are OSM tags, coordinates of ways are the way centre). Nothing here was seen in a photo by the researcher: every 'look' is taken from a text description or a photo caption quoted by a web page; where no text described the look, look is null. Lift data and village data are in lifts.json / village.json and are not repeated here.",
+  "gaps": [
+    "Colours/materials of every mountain cafe building (Vitamin, Khada Hut, 2300, Soliko, Green and White, Kobi Pass cafe-bars): not found in text. look=null or only furniture described.",
+    "Snowpark features (number and size of kickers, rails, boxes) and its exact outline: not found. Only the lift line and the piste named 'Snow Park' are mapped.",
+    "No source found for a cross, chapel or antennas on Sadzele or Kudebi summits. OSM maps crosses only on Chrdili and on a small hill south of New Gudauri, and three communication towers next to the Soliko top station.",
+    "Avalanche-control structures on the ski slopes themselves (fences, Gazex): not found.",
+    "Helicopter livery, paraglider wing colours, snowcat colours: not found.",
+    "Position and grade of the new pistes Tatra 3 and Kobi 3 (season 2026/27): not found.",
+    "Typical winter fog / flat-light frequency: no source found (only general statements about sun and wind).",
+    "Kobi Pass altitude is inconsistent between sources: 2900, 2945, 2950, 2956, 2963 and 3056 m (see the entry)."
+  ],
+  "places": [
+    {
+      "name": "Sadzele Main (Sadzele Mtavari)",
+      "kind": "peak",
+      "where": "highest summit of the massif, north-east of the Sadzele lift top, on the main ridge; NOT reached by a lift",
+      "alt_m": 3307,
+      "lat": 42.51247,
+      "lon": 44.51255,
+      "look": "bare alpine summit; 'the summits are a mixture of alpine meadows and a rocky ridge' is said of neighbouring Bidara, no text describes the Sadzele summit itself",
+      "notes": "OSM ele=3307.3. skiresort.com: highest lift point is 'just below 3,300 m on Mt. Sadzele (3,307 m)'. tonkosti gives Sadzele 3268 and 3307 m.",
+      "confidence": "high",
+      "sources": ["https://www.openstreetmap.org/node/2103398747", "https://www.skiresort.com/en/ski-resort/gudauri/", "https://tonkosti.ru/%D0%93%D1%83%D0%B4%D0%B0%D1%83%D1%80%D0%B8"]
+    },
+    {
+      "name": "Sadzele West (lift-top summit, alt. name 'Princess Mountain')",
+      "kind": "peak",
+      "where": "top of the Sadzele 4-seat chairlift; OSM 'Sadzele Upper Station' is at 42.50898,44.50321, 75 m south of the peak node",
+      "alt_m": 3258,
+      "lat": 42.50965,
+      "lon": 44.5034,
+      "look": "Only the chairlift top station: 'no cafes, toilets or shelters'. The summit ridge is 30-50 m above the station and is reached on foot. 360-degree panorama: Kazbek to the north, Aragvi valley and the Military Highway to the south. No antenna or cross is mentioned by any source.",
+      "notes": "Published top altitudes differ: 3258 (OSM, triplinkhub, operator table), 3276 (skiresort.com, wander-lush), 3279 (Wikipedia). The Sadzele chairlift has not run for several seasons (rollback accident 16 March 2018) and is not expected to reopen soon, so the top is currently a ski-touring / freeride goal. Sadzele Middle peak: 3268 m at 42.51458,44.50498.",
+      "confidence": "high",
+      "sources": ["https://www.openstreetmap.org/node/2103398743", "https://www.openstreetmap.org/node/1708888530", "https://www.openstreetmap.org/node/2103398741", "https://www.triplinkhub.com/ru/georgia/gudauri/places/mount-sadzele", "https://gudauri.com/about/ski-lifts.html", "https://en.wikipedia.org/wiki/Gudauri"]
+    },
+    {
+      "name": "Sadzele lower station",
+      "kind": "other",
+      "where": "in the bowl above the Snow Park, north of the Gudaura top / Recreation Zone",
+      "alt_m": 2770,
+      "lat": 42.49666,
+      "lon": 44.49881,
+      "look": null,
+      "notes": "Altitude 2770 m from triplinkhub (lift: 4-seat open Doppelmayr, 488 m vertical, 1300 m long). Coordinates OSM.",
+      "confidence": "medium",
+      "sources": ["https://www.openstreetmap.org/node/1708888500", "https://www.triplinkhub.com/ru/georgia/gudauri/places/mount-sadzele"]
+    },
+    {
+      "name": "Kudebi",
+      "kind": "peak",
+      "where": "east end of the upper ski area, top of the Kudebi 6-seat chairlift (top station 2993 m per operator; station node 42.49704,44.50748)",
+      "alt_m": 3006,
+      "lat": 42.49753,
+      "lon": 44.5092,
+      "look": "Rounded treeless summit with the chairlift top station and a cafe (Cafe Vitamin) with outdoor seating right at the station; webcam 'Kudebi/Cafe Vitamin Gudauri (3,006 m)'. Winter paragliding take-off.",
+      "notes": "OSM ele=3006. Paragliding take-off given as about 2,987 m.",
+      "confidence": "high",
+      "sources": ["https://www.openstreetmap.org/node/557822377", "https://www.openstreetmap.org/node/5415086147", "https://gudauri.com/about/ski-lifts.html", "https://www.skiresort.com/en/ski-resort/gudauri/", "https://georgia.travel/paragliding-in-gudauri-kudebi-mountain"]
+    },
+    {
+      "name": "Kobi Pass (saddle + top station of Firni and Kobi gondolas)",
+      "kind": "peak",
+      "where": "saddle on the main Caucasus ridge between Bidara (west) and Sadzele (east); gondola top station at 42.51116,44.49270",
+      "alt_m": 2963,
+      "lat": 42.51053,
+      "lon": 44.49331,
+      "look": "Highest and 'by far the most beautiful' station: 'a viewpoint where you can look directly out to Mount Kazbegi' and 'one or two cafe-bars'. Station building is one of the wood-clad POMA stations (see lifts.json). Ground around the station gets icy; strong wind stops the gondola.",
+      "notes": "Altitude conflict: operator table 2963 m (station); OSM saddle ele=3056; skiresort.info 2945; georgia.travel/FATMAP ~2900-2950; dangerousroads 2956. alt_m uses the operator figure. A ~9 km unpaved steep road climbs to the pass in summer (usually closed October-June). POMA calls the top 'the high-altitude restaurant'.",
+      "confidence": "medium",
+      "sources": ["https://www.openstreetmap.org/node/2103398740", "https://www.openstreetmap.org/node/6211635548", "https://gudauri.com/about/ski-lifts.html", "https://wander-lush.org/kobi-gudauri-cable-car/", "https://www.dangerousroads.org/eastern-europe/georgia/12568-a-memorable-road-trip-to-kobi-pass-in-the-greater-caucasus.html", "https://poma.net/en/work/gudauri-kobi-valley-lift-georgia"]
+    },
+    {
+      "name": "Didi (Big) Bidara",
+      "kind": "peak",
+      "where": "west of Kobi Pass, between the ski area and the Georgian Military Highway / Jvari Pass",
+      "alt_m": 3174,
+      "lat": 42.51322,
+      "lon": 44.48694,
+      "look": "'The summits are a mixture of alpine meadows and a rocky ridge.' East slope faces the Gudauri pistes and gondolas; west slope drops to the Military Highway.",
+      "notes": "Alt. name Baidara. The Freeride World Tour Qualifier 'Gudauri Freeride Week' (14-15 March 2026) used a face listed as Bidara: start 3,150 m, 350 m vertical, 29-36 degrees.",
+      "confidence": "high",
+      "sources": ["https://www.openstreetmap.org/node/2103398744", "https://georgia.travel/ski-tour-in-gudauri-mount-bidara", "https://www.freerideworldtour.com/qualifier/events/2026-gudauri-freeride-week-qualifier/"]
+    },
+    {
+      "name": "Patara (Little) Bidara",
+      "kind": "peak",
+      "where": "south-west of Didi Bidara, west of the Firni gondola line, above the highway",
+      "alt_m": 3011,
+      "lat": 42.50282,
+      "lon": 44.48134,
+      "look": "treeless ridge; alternative ski-tour start at 2,700 m 'via Little Bidara Ridge'; paragliding take-off 'Bidara' at about 2,960 m reached by SUV then a 40 m footpath",
+      "notes": "Whether the paragliding take-off is on Little or Big Bidara is not stated.",
+      "confidence": "medium",
+      "sources": ["https://www.openstreetmap.org/node/2103398742", "https://georgia.travel/ski-tour-in-gudauri-mount-bidara", "https://georgia.travel/paragliding-in-gudauri-mt-bidara"]
+    },
+    {
+      "name": "Chrdili",
+      "kind": "peak",
+      "where": "low summit east of New Gudauri, south-east of the Kikilo lift base, on the rim of the Khada valley",
+      "alt_m": 2504,
+      "lat": 42.47697,
+      "lon": 44.50799,
+      "look": "A summit cross is mapped in OSM exactly on the top (man_made=cross at 42.47703,44.50804; no size/material tag). Early-season freeride: 'grassy slopes sheltered from wind'.",
+      "notes": "Freeride sectors on Chrdili 'require some effort to return to the ski lifts'. The cross look (wood/metal, height) was not found.",
+      "confidence": "medium",
+      "sources": ["https://www.openstreetmap.org/node/2155251191", "https://www.openstreetmap.org/node/11102804241", "https://www.powderhounds.com/Europe/Georgia/Gudauri.aspx"]
+    },
+    {
+      "name": "Hill with cross south of New Gudauri",
+      "kind": "landmark",
+      "where": "small unnamed summit about 900 m south-south-east of the gondola base",
+      "alt_m": null,
+      "lat": 42.46296,
+      "lon": 44.49585,
+      "look": "summit cross (OSM man_made=cross + natural=peak, no further tags)",
+      "notes": "Only OSM; no description found.",
+      "confidence": "low",
+      "sources": ["https://www.openstreetmap.org/node/11102804242", "https://www.openstreetmap.org/node/12878495526"]
+    },
+    {
+      "name": "Narvani",
+      "kind": "peak",
+      "where": "about 5 km east of Sadzele on the main ridge, beyond the Milioni valley",
+      "alt_m": 3319,
+      "lat": 42.51799,
+      "lon": 44.56537,
+      "look": null,
+      "notes": "Goal of the 'Milioni to Narvani valley' ski tour (see freeride entry).",
+      "confidence": "high",
+      "sources": ["https://www.openstreetmap.org/node/413375482"]
+    },
+    {
+      "name": "Mount Kazbek (seen from the mountain)",
+      "kind": "landmark",
+      "where": "northern horizon from Kobi Pass and from the Kobi gondola",
+      "alt_m": 5054,
+      "lat": null,
+      "lon": null,
+      "look": "dominant white volcano; 'Mount Kazbegi, as seen from the highest cable car station'",
+      "notes": "5,054 m per wander-lush. Details in village.json.",
+      "confidence": "high",
+      "sources": ["https://wander-lush.org/kobi-gudauri-cable-car/", "https://en.wikipedia.org/wiki/Gudauri"]
+    },
+    {
+      "name": "Cafe Vitamin (Soliko top)",
+      "kind": "restaurant",
+      "where": "at the Soliko upper station (2689 m per operator table), on the mid-mountain shelf also called the Recreation Zone",
+      "alt_m": 2689,
+      "lat": 42.49028,
+      "lon": 44.49876,
+      "look": "'The interior is tastefully decorated and there's plenty of outdoor seating with beautiful views.' Soft chairs and hammocks facing the mountains. Building colours/materials: not found.",
+      "notes": "Address 'Soliko lift, Gudauri'. One of the best known cafes of the resort; expensive. alt_m is the lift-station altitude, not a measured value for the cafe.",
+      "confidence": "high",
+      "sources": ["https://www.openstreetmap.org/node/4685037390", "https://wanderlog.com/place/details/2545212/cafe-vitamin-gudauri", "https://samokatus.ru/places/georgia-ge/mtskheta-mtianeti-province/food/cafe-vitamin-gudauri", "https://gudauri.com/about/ski-lifts.html"]
+    },
+    {
+      "name": "Cafe Vitamin (Kudebi top)",
+      "kind": "restaurant",
+      "where": "inside / beside the Kudebi upper station at the summit",
+      "alt_m": 2993,
+      "lat": 42.49692,
+      "lon": 44.50748,
+      "look": "cafe with outdoor seating (OSM outdoor_seating=yes) on the highest working lift top; hammocks and soft chairs with mountain view are described for 'Vitamin on top of Kudebi'. Colours: not found.",
+      "notes": "OSM has two cafe objects here ('Vitamin' node and the station node tagged amenity=cafe). samokatus places Cafe Vitamin 'on top of Kudebi' while giving the address 'Soliko lift': both Vitamin locations exist in OSM, the hammock description may belong to either.",
+      "confidence": "medium",
+      "sources": ["https://www.openstreetmap.org/node/11184488656", "https://www.openstreetmap.org/node/5415086147", "https://samokatus.ru/places/georgia-ge/mtskheta-mtianeti-province/food/cafe-vitamin-gudauri", "https://www.skiresort.com/en/ski-resort/gudauri/"]
+    },
+    {
+      "name": "Khada Hut (Khizhina / 'Gudauri 2750')",
+      "kind": "hut",
+      "where": "about 5 minutes' walk or ski from the Soliko top, beside the piste, on the edge above the Khada valley, next to the three communication towers",
+      "alt_m": 2750,
+      "lat": 42.48808,
+      "lon": 44.5003,
+      "look": "'Cozy mountain hut' with a fireplace inside and 'super-comfortable puffs' / 'soft beds' outside to lie on; 'perfect 180-degree view'. Reviewers mention a 'new design'. wander-lush photo caption on the gondola route mentions 'a mountain hut with a pitched roof' (not certain it is this hut). Colours/materials: not found.",
+      "notes": "OSM building tagged restaurant, name 'Khada Hut', name:ru 'Хижина'. Wanderlog coordinates 42.486148,44.502356 differ by ~250 m from OSM.",
+      "confidence": "high",
+      "sources": ["https://www.openstreetmap.org/way/170364891", "https://wanderlog.com/place/details/2882172/khada-hut-khizhina", "https://wander-lush.org/kobi-gudauri-cable-car/"]
+    },
+    {
+      "name": "Recreation Zone (Gudaura top / Shino top hub) with Cafe Gondola and fast food",
+      "kind": "restaurant",
+      "where": "mid-mountain shelf where the Gudaura gondola (top 2710-2711 m), the Shino chair (top 2724 m), the Firni gondola base and the Snow Park lift base meet",
+      "alt_m": 2711,
+      "lat": 42.49238,
+      "lon": 44.49427,
+      "look": "'Several restaurants and bars' and food stalls round the gondola station building; 'Cafe Gondola' sells takeaway pastry. Prices rise the higher you go. Building look: not found.",
+      "notes": "OSM: Gudaura Upper station ele=2711 at 42.49238,44.49427; Shino Upper Station 42.49278,44.49411; unnamed fast_food at 42.49295,44.49502.",
+      "confidence": "high",
+      "sources": ["https://www.openstreetmap.org/node/1708888653", "https://www.openstreetmap.org/node/4685037394", "https://wander-lush.org/visit-gudauri-travel-tips/", "https://wander-lush.org/kobi-gudauri-cable-car/", "https://gudauri.com/about/ski-lifts.html"]
+    },
+    {
+      "name": "Cafe '2300'",
+      "kind": "restaurant",
+      "where": "east of New Gudauri on the Kikilo side (about 370 m east of the lift station node at 42.48077,44.50222)",
+      "alt_m": null,
+      "lat": 42.48091,
+      "lon": 44.50678,
+      "look": null,
+      "notes": "Only OSM (amenity=cafe, name '2300', seasonal=winter). The name suggests 2300 m altitude but no source states it.",
+      "confidence": "low",
+      "sources": ["https://www.openstreetmap.org/node/13938566461"]
+    },
+    {
+      "name": "Cafe Soliko",
+      "kind": "restaurant",
+      "where": "on the lower Soliko / Sportuli pistes between the Pirveli top and New Gudauri",
+      "alt_m": null,
+      "lat": 42.4752,
+      "lon": 44.48933,
+      "look": null,
+      "notes": "Only OSM (amenity=cafe, seasonal=winter, checked 2026-06-15). 'Most of the resort's eateries sit between the first and second lift stages' (tonkosti).",
+      "confidence": "medium",
+      "sources": ["https://www.openstreetmap.org/node/13942256515", "https://tonkosti.ru/%D0%93%D1%83%D0%B4%D0%B0%D1%83%D1%80%D0%B8"]
+    },
+    {
+      "name": "Time Out and Gradus (restaurants at the Pirveli top / Soliko base)",
+      "kind": "restaurant",
+      "where": "on the piste at the junction of the Pirveli upper station (2147 m) and the Soliko lower station; paragliders from Bidara land 'at the Pirveli cable car station near the Time-Out Restaurant'",
+      "alt_m": 2147,
+      "lat": 42.47051,
+      "lon": 44.48743,
+      "look": null,
+      "notes": "OSM buildings: Time Out 42.47051,44.48743; Gradus 42.47087,44.48800. Main paragliding landing field is beside them.",
+      "confidence": "high",
+      "sources": ["https://www.openstreetmap.org/way/170360688", "https://www.openstreetmap.org/way/170360798", "https://georgia.travel/paragliding-in-gudauri-mt-bidara", "https://gudauri.com/about/ski-lifts.html"]
+    },
+    {
+      "name": "Green and White (restaurant at the Kobi/Truso middle station)",
+      "kind": "restaurant",
+      "where": "north side, beside the middle station between the Kobi and Truso gondolas (2519 m per operator)",
+      "alt_m": 2519,
+      "lat": 42.53103,
+      "lon": 44.49422,
+      "look": null,
+      "notes": "Only OSM (amenity=restaurant, cuisine=georgian). Contradicts wander-lush, which says this station 'is basic with fewer amenities and no restaurants', so it may be new or seasonal.",
+      "confidence": "low",
+      "sources": ["https://www.openstreetmap.org/node/12468535501", "https://wander-lush.org/kobi-gudauri-cable-car/", "https://gudauri.com/about/ski-lifts.html"]
+    },
+    {
+      "name": "Snow Park",
+      "kind": "snowpark",
+      "where": "in the bowl above the Recreation Zone, between the Gudaura/Shino top and the Sadzele base; old 3-seat Snow Park chair ran from 42.49183,44.49461 up to 42.49707,44.50197",
+      "alt_m": 2785,
+      "lat": 42.49468,
+      "lon": 44.49827,
+      "look": "Freestyle area with 'jumps, rails and boxes suitable for various skill levels', 'not the biggest park you'll find'. Served by a drag lift (2720-2850 m, 620 m long) that replaced the old 3-seat chair; for 2026/27 two new Doppelmayr drag lifts (1,400 m in total) and a 200 m covered magic carpet replace the old Khada and Snow Park chairs. Beginner drag lift Bombora (2700-2800 m, 257 m) is next to it.",
+      "notes": "alt_m is the middle of the 2720-2850 m lift range. Number/size of features not found. OSM piste 'Snow Park' is graded novice. Wanderlog's 'White Rabbit Snow Park' pin (42.492629,44.495736) is at the Recreation Zone.",
+      "confidence": "medium",
+      "sources": ["https://www.openstreetmap.org/way/158744071", "https://www.openstreetmap.org/way/158744055", "https://gudauri.com/about/ski-lifts.html", "https://polis812.ru/blog/chto-izmenilos-v-gudauri-k-sezonu-2026-2027/", "https://wander-lush.org/visit-gudauri-travel-tips/", "https://thegeorgianguide.pages.dev/destinations/gudauri-ski-guide", "https://wanderlog.com/place/details/5088538/white-rabbit-snow-park"]
+    },
+    {
+      "name": "Snow-making reservoir (summer 'world's highest wake park')",
+      "kind": "lake",
+      "where": "on the Recreation Zone shelf just north-west of the Gudaura/Shino top stations",
+      "alt_m": 2700,
+      "lat": 42.49392,
+      "lon": 44.49195,
+      "look": "Small artificial lake 'originally excavated for the operation of the snow cannons'; since 2021 used in summer for wakeboarding with a '200-meter-long two-tower cable'. Frozen and snow-covered in winter (inferred, not stated).",
+      "notes": "OSM natural=water water=reservoir. About 80,000 m3 of water was reported stored for the snow system. One winter 'the reservoir used to supply potable water was drained by the snow machines'.",
+      "confidence": "medium",
+      "sources": ["https://www.openstreetmap.org/way/897515327", "https://wanderlog.com/place/details/5088538/white-rabbit-snow-park", "https://www.cbw.ge/economy/artificial-lake-to-cover-slopes-with-snow-on-ski-resorts-arranged", "https://wander-lush.org/visit-gudauri-travel-tips/"]
+    },
+    {
+      "name": "Sadzele summer lake",
+      "kind": "lake",
+      "where": "on the route to the Sadzele summit",
+      "alt_m": 2800,
+      "lat": null,
+      "lon": null,
+      "look": "'small mountain lake with turquoise water' (summer only)",
+      "notes": "Position not found; may be the same water body as the snow-making reservoir (2700 m) - unverified.",
+      "confidence": "low",
+      "sources": ["https://www.triplinkhub.com/ru/georgia/gudauri/places/mount-sadzele"]
+    },
+    {
+      "name": "Communication towers at the Soliko top",
+      "kind": "landmark",
+      "where": "three masts on the edge just south-east of the Soliko upper station, beside Khada Hut",
+      "alt_m": null,
+      "lat": 42.4885,
+      "lon": 44.5003,
+      "look": "three communication towers (OSM man_made=tower, tower:type=communication) at 42.48807,44.50084 / 42.48850,44.49996 / 42.48852,44.50030. Height and colour not tagged.",
+      "notes": "These are the only antennas mapped on the mountain. None is mapped on Sadzele or Kudebi.",
+      "confidence": "medium",
+      "sources": ["https://www.openstreetmap.org/node/1815855246", "https://www.openstreetmap.org/node/1815855247", "https://www.openstreetmap.org/node/1815855248"]
+    },
+    {
+      "name": "Piste Pirveli (1A) - night-skiing and race slope",
+      "kind": "piste",
+      "where": "lowest slope, under the Pirveli chair from 2147 m down to 1989 m beside the Marco Polo hotel",
+      "alt_m": 2070,
+      "lat": 42.46652,
+      "lon": 44.48553,
+      "look": "wide gentle beginner slope (OSM novice, also mapped as an area with grooming=competition); the only floodlit piste (OSM lit=yes); snow guns along it",
+      "notes": "Night skiing in recent seasons Fridays and Saturdays 20:00-22:00 on 'the illuminated run under PIRVELI'. Artificial snow on the trails under Pirveli and Soliko.",
+      "confidence": "high",
+      "sources": ["https://www.openstreetmap.org/way/158744076", "https://www.openstreetmap.org/way/473280442", "https://gudauri.com/about/ski-lifts.html"]
+    },
+    {
+      "name": "Pistes Soliko 1 (2A), Sportuli 1 (2C), Sportuli 2",
+      "kind": "piste",
+      "where": "the long central slopes under and beside the Soliko chair, 2689 m down to 2146 m",
+      "alt_m": null,
+      "lat": 42.48042,
+      "lon": 44.4919,
+      "look": "broad open easy (blue) cruisers on a smooth south-facing treeless slope; snow-making is being extended over Soliko (and Kikilo), 7.5 km in total",
+      "notes": "OSM difficulty easy for all three. Sportuli 1 centre 42.47898,44.48890; Sportuli 2 centre 42.47911,44.49093. 'Soliko serves a blue piste and beginner routes'.",
+      "confidence": "high",
+      "sources": ["https://www.openstreetmap.org/way/158744057", "https://www.openstreetmap.org/way/158820480", "https://www.openstreetmap.org/way/1259783834", "https://polis812.ru/blog/chto-izmenilos-v-gudauri-k-sezonu-2026-2027/", "https://qeepl.com/ru/blog/ski-resort-gudauri"]
+    },
+    {
+      "name": "Pistes Tatra 1 (and new Tatra 3)",
+      "kind": "piste",
+      "where": "westernmost slopes under the Shino chair, from the Recreation Zone (2724 m) down to Upper Gudauri (2187 m) beside the highway",
+      "alt_m": null,
+      "lat": 42.48294,
+      "lon": 44.48697,
+      "look": "easy (blue) open slope, not lit (OSM lit=no)",
+      "notes": "Tatra 3 and Kobi 3 are new pistes for 2026/27 (about 6 km together, total 86 km); their position and grade were not found.",
+      "confidence": "medium",
+      "sources": ["https://www.openstreetmap.org/way/472374255", "https://www.openstreetmap.org/way/668794711", "https://polis812.ru/blog/chto-izmenilos-v-gudauri-k-sezonu-2026-2027/"]
+    },
+    {
+      "name": "Pistes Goodaura 1, Goodaura 2, New Goodaura, Zuma-1/2",
+      "kind": "piste",
+      "where": "slopes under the Gudaura gondola and the New Goodaura chair down to the New Gudauri snow front (2157-2192 m)",
+      "alt_m": null,
+      "lat": 42.48166,
+      "lon": 44.49322,
+      "look": "easy (blue) wide slopes ending in the flat novice area with the Zuma platter lift in front of the apartment blocks; floodlighting of 'the New Gudauri slope' is planned (not yet in service)",
+      "notes": "Goodaura 2 centre 42.47637,44.49382; New Goodaura centre 42.47878,44.49848 (lit=no); Zuma-1 42.47138,44.48993 (novice).",
+      "confidence": "high",
+      "sources": ["https://www.openstreetmap.org/way/668794714", "https://www.openstreetmap.org/way/158820418", "https://www.openstreetmap.org/way/1217683224", "https://www.openstreetmap.org/way/473280438", "https://polis812.ru/blog/chto-izmenilos-v-gudauri-k-sezonu-2026-2027/"]
+    },
+    {
+      "name": "Pistes Kikilo 1 and Kikilo 2",
+      "kind": "piste",
+      "where": "eastern slopes under the Kikilo chair (2500-2750 m), between the Soliko top / Khada Hut and the Chrdili side",
+      "alt_m": null,
+      "lat": 42.48758,
+      "lon": 44.50506,
+      "look": "easy (blue) slopes opened in December 2023, not lit; to receive snow-making",
+      "notes": "Kikilo 2 centre 42.48689,44.50448.",
+      "confidence": "high",
+      "sources": ["https://www.openstreetmap.org/way/158744069", "https://www.openstreetmap.org/way/391906884", "https://en.wikipedia.org/wiki/Gudauri", "https://polis812.ru/blog/chto-izmenilos-v-gudauri-k-sezonu-2026-2027/"]
+    },
+    {
+      "name": "Piste Khada (3D)",
+      "kind": "piste",
+      "where": "short slope east of the Soliko top, under the former Khada 3-seat chair (42.48954,44.49987 to 42.49358,44.50404)",
+      "alt_m": null,
+      "lat": 42.49153,
+      "lon": 44.50208,
+      "look": "easy slope; the old chairlift has been dismantled and is replaced by a drag lift for 2026/27",
+      "notes": null,
+      "confidence": "medium",
+      "sources": ["https://www.openstreetmap.org/way/158817289", "https://polis812.ru/blog/chto-izmenilos-v-gudauri-k-sezonu-2026-2027/"]
+    },
+    {
+      "name": "Pistes Kudebi 1 (3E), Kudebi 2, Kudebi 3 (3C)",
+      "kind": "piste",
+      "where": "three runs fanning out from the Kudebi summit (3006 m) down to the Kudebi base (2665 m) and on to the Soliko top",
+      "alt_m": null,
+      "lat": 42.49911,
+      "lon": 44.50706,
+      "look": "steeper upper mountain: red (intermediate) top sections on open convex slopes, easing to blue lower down; 'second hardest after Sadzele', 'all three routes start from the 3006 m summit'",
+      "notes": "OSM: upper parts intermediate, lower parts easy. Other guides grade Kudebi 1-3 'advanced'. Kudebi 3 centre 42.49569,44.50528; Kudebi 2 centre 42.49552,44.50511.",
+      "confidence": "high",
+      "sources": ["https://www.openstreetmap.org/way/158744065", "https://www.openstreetmap.org/way/158744062", "https://www.openstreetmap.org/way/1483001620", "https://101hotels.com/recreation/georgia/region/mtsheta-mtianetiya/infrastructure/ski_trail", "https://peakvisor.com/ski-resort/gudauri.html"]
+    },
+    {
+      "name": "Pistes Sadzele 1, Sadzele 2, Sadzele 3",
+      "kind": "piste",
+      "where": "from the Sadzele lift top (3258 m) down the south face: Sadzele 1 on the west side to the Snow Park / Sadzele base, Sadzele 2 down the middle, Sadzele 3 on the east side towards Kudebi",
+      "alt_m": null,
+      "lat": 42.50592,
+      "lon": 44.50255,
+      "look": "the black / expert runs of the resort on a big open treeless face (OSM: Sadzele 2 difficulty advanced, grooming 'downhill'); longest descent of the resort about 7 km starts here; 'the hardest section runs on the slope next to Mount Kudebi'",
+      "notes": "Currently reachable only on foot/skins because the Sadzele chair is closed. Guides: Sadzele 1 and 2 expert, Sadzele 3 advanced. Sadzele 1 centre 42.50374,44.49978; Sadzele 3 centre 42.50631,44.50614. FIS-certified runs lead back to the Kudebi and Soliko lifts.",
+      "confidence": "medium",
+      "sources": ["https://www.openstreetmap.org/way/170360734", "https://www.openstreetmap.org/way/1478541348", "https://www.openstreetmap.org/way/1478541342", "https://101hotels.com/recreation/georgia/region/mtsheta-mtianetiya/infrastructure/ski_trail", "https://www.triplinkhub.com/ru/georgia/gudauri/places/mount-sadzele", "https://peakvisor.com/ski-resort/gudauri.html"]
+    },
+    {
+      "name": "Piste Firni ('Frini' in OSM)",
+      "kind": "piste",
+      "where": "under the Firni gondola from Kobi Pass (2963 m) south down to the Recreation Zone (2710 m)",
+      "alt_m": null,
+      "lat": 42.50209,
+      "lon": 44.49292,
+      "look": "easy/intermediate open slope in a broad treeless valley between Bidara (west) and Sadzele (east)",
+      "notes": "OSM difficulty easy; guides call Kobi and Firni runs 'mostly intermediate'.",
+      "confidence": "medium",
+      "sources": ["https://www.openstreetmap.org/way/668794719", "https://peakvisor.com/ski-resort/gudauri.html", "https://gudauri.com/about/ski-lifts.html"]
+    },
+    {
+      "name": "Piste Kobi (north side; Kobi 3 new in 2026/27)",
+      "kind": "piste",
+      "where": "from Kobi Pass (2963 m) north down to the middle station (2519 m); the only north-facing marked runs",
+      "alt_m": null,
+      "lat": 42.52143,
+      "lon": 44.49407,
+      "look": "'Apart from two blue runs on the opposite side of the Kobi Pass, all the slopes face south.' Blue runs straight towards Mount Kazbek; colder snow on the shaded side.",
+      "notes": "OSM difficulty easy. No marked piste is mapped below the middle station down to Kobi village (2000 m): that part is freeride only.",
+      "confidence": "high",
+      "sources": ["https://www.openstreetmap.org/way/668794718", "https://www.openstreetmap.org/way/1259783835", "https://wander-lush.org/visit-gudauri-travel-tips/"]
+    },
+    {
+      "name": "Kobi valley freeride",
+      "kind": "freeride",
+      "where": "north side of the main ridge, from the Sadzele top or Kobi Pass down to Kobi village (2000 m) on the Georgian Military Highway",
+      "alt_m": null,
+      "lat": null,
+      "lon": null,
+      "look": "most visited freeride zone: several lines, each 'starts with a small but steep corridor' and ends on the Military Highway at Kobi village; north-facing powder; return by the Truso + Kobi gondolas since 2019",
+      "notes": "'Using the top station of the Sadzele lift, Kobi Gorge is easy to reach.' Guide and avalanche kit advised.",
+      "confidence": "medium",
+      "sources": ["https://fatmap.com/discover/route/georgia/mtskheta-mtianeti/ski-touring/sidecountry-in-kobi-valley/1118045", "https://georgia.travel/freeriding-and-cat-skiing-in-gudauri", "https://www.powderhounds.com/Europe/Georgia/Gudauri.aspx"]
+    },
+    {
+      "name": "Milioni valley ('Alaska')",
+      "kind": "freeride",
+      "where": "behind Kobi, north-east side of the Sadzele massif",
+      "alt_m": null,
+      "lat": null,
+      "lon": null,
+      "look": "steep faces of 30-37 degrees that local freeriders call 'Alaska'",
+      "notes": "Exit towards Kobi village.",
+      "confidence": "medium",
+      "sources": ["https://fatmap.com/discover/route/georgia/mtskheta-mtianeti/ski-touring/freeriding-in-the-milioni-valley/1083677"]
+    },
+    {
+      "name": "Narvani valley / Narvani ridge",
+      "kind": "freeride",
+      "where": "east of Sadzele; tour starts at the top of the Sadzele lift and follows the ridge to about 3,200 m",
+      "alt_m": 3200,
+      "lat": null,
+      "lon": null,
+      "look": "'wildlife of the big mountains', 'a wide choice of both safe and steep lines', gradient 30-38 degrees 'where a real risk of slipping exists'; about 6 hours",
+      "notes": null,
+      "confidence": "medium",
+      "sources": ["https://fatmap.com/discover/route/georgia/mtskheta-mtianeti/ski-touring/ski-adventures-through-milioni-to-narvani-valley/1062843"]
+    },
+    {
+      "name": "Bidara freeride (west circus and east side)",
+      "kind": "freeride",
+      "where": "west of Kobi Pass; start from the gondola top at Kobi Pass (~2,900-2,950 m)",
+      "alt_m": 3174,
+      "lat": 42.51322,
+      "lon": 44.48694,
+      "look": "east slope: open faces back to the Gudauri lifts; west circus: 'wide, gentle slopes of about 20 degrees or less' ending on the Military Highway near Jvari Pass (car pick-up needed; check that the pass road is open)",
+      "notes": "Season January to end of April.",
+      "confidence": "medium",
+      "sources": ["https://georgia.travel/ski-tour-in-gudauri-mount-bidara", "https://fatmap.com/discover/route/georgia/mtskheta-mtianeti/ski-touring/bidara-mountain-general-description-and-western-circus-route/1920812"]
+    },
+    {
+      "name": "Sadzele couloirs and backside of Sadzele West",
+      "kind": "freeride",
+      "where": "north and west faces below the Sadzele lift top",
+      "alt_m": 3258,
+      "lat": 42.50965,
+      "lon": 44.5034,
+      "look": "'the steep couloirs of Gudauri's Mt. Sadzele' and 'incredible open alpine bowls'; uncertified untracked routes descend north and west from the summit; 1,270 m vertical from the top to the Pirveli base",
+      "notes": null,
+      "confidence": "medium",
+      "sources": ["https://www.explore-share.com/trip/gudauri-freeride-skiing-snowboarding-georgia/", "https://www.triplinkhub.com/ru/georgia/gudauri/places/mount-sadzele", "https://www.powderhounds.com/Europe/Georgia/Gudauri.aspx"]
+    },
+    {
+      "name": "Lomisi (Lomisa) forest routes and monastery tour",
+      "kind": "freeride",
+      "where": "below and south-west of Gudauri: Lomisa ridge above Kvemo Mleta in the Aragvi valley (Lomisa peak 2453 m)",
+      "alt_m": 2453,
+      "lat": 42.41155,
+      "lon": 44.48365,
+      "look": "the ONLY tree skiing of the area: 'forest routes just below Gudauri, useful on stormy days'; the tour climbs from the church in Kvemo Mleta through forest, then an open, less steep slope (about 20 degrees, max 35) to the 9th-century monastery on the bare ridge",
+      "notes": "Outside the lift area; shows that the forest starts only well below the resort.",
+      "confidence": "medium",
+      "sources": ["https://www.openstreetmap.org/node/560667814", "https://fatmap.com/routeid/1072830", "https://www.powderhounds.com/Europe/Georgia/Gudauri.aspx"]
+    },
+    {
+      "name": "Khada valley",
+      "kind": "freeride",
+      "where": "deep valley east of the resort, below the Soliko top / Khada Hut / Chrdili rim",
+      "alt_m": null,
+      "lat": null,
+      "lon": null,
+      "look": "backcountry valley with medieval stone defensive towers on its slopes (OSM maps many, e.g. 42.46832,44.51554 and 42.47145,44.51669); descents end far from the lifts",
+      "notes": "Helicopter rescue from Khada cited at about 1,200 euros.",
+      "confidence": "medium",
+      "sources": ["https://www.openstreetmap.org/node/10706450126", "https://www.openstreetmap.org/node/11951469341", "https://www.powderhounds.com/Europe/Georgia/Gudauri.aspx"]
+    },
+    {
+      "name": "Paragliding take-off Kudebi",
+      "kind": "other",
+      "where": "summit of Kudebi, reached in winter by the Kudebi chair",
+      "alt_m": 2987,
+      "lat": 42.49753,
+      "lon": 44.5092,
+      "look": "tandem wings laid out on the snow beside the lift top; pilots ski with big paraglider backpacks ('a man carrying a paragliding backpack on skis'); flights of 10-15 minutes land 'near the first cable car station'",
+      "notes": "Coordinates are those of the peak, not a surveyed launch. Wing colours not found.",
+      "confidence": "medium",
+      "sources": ["https://georgia.travel/paragliding-in-gudauri-kudebi-mountain", "https://wander-lush.org/visit-gudauri-travel-tips/"]
+    },
+    {
+      "name": "Paragliding take-off Bidara",
+      "kind": "other",
+      "where": "Bidara, reached by SUV then a 40 m footpath (best in summer)",
+      "alt_m": 2960,
+      "lat": null,
+      "lon": null,
+      "look": "flights of 10-20 minutes, landing at the Pirveli cable car station near the Time-Out restaurant",
+      "notes": null,
+      "confidence": "medium",
+      "sources": ["https://georgia.travel/paragliding-in-gudauri-mt-bidara"]
+    },
+    {
+      "name": "Paragliding take-off 'Panorama' (roadside, near the Friendship Monument)",
+      "kind": "other",
+      "where": "on the highway east of the Friendship Monument",
+      "alt_m": null,
+      "lat": 42.49108,
+      "lon": 44.46287,
+      "look": "flights of 20-25 minutes landing in the valley by the Tetri (White) Aragvi river",
+      "notes": "OSM node 'Gudauri tandem paragliding'.",
+      "confidence": "medium",
+      "sources": ["https://www.openstreetmap.org/node/6836337685", "https://georgia.travel/paragliding-in-gudauri"]
+    },
+    {
+      "name": "Helipad / heliski pick-up (Lower Gudauri)",
+      "kind": "other",
+      "where": "beside the Marco Polo hotel just below the Pirveli lower station",
+      "alt_m": 1990,
+      "lat": 42.46,
+      "lon": 44.48544,
+      "look": "helipad (OSM aeroway=helipad); helicopter type Eurocopter AS350 B3 carrying pilot, guide and four skiers. Livery not found.",
+      "notes": "Heliski operator Heliksir since 2009; runs between 1,500 and 4,200 m; from 550 euros per day for 3 runs. alt_m is the Pirveli base altitude, approximate for the pad.",
+      "confidence": "medium",
+      "sources": ["https://www.openstreetmap.org/way/205359384", "https://www.inyourpocket.com/Georgia/Gudauri/venues/Heliksir", "https://en.wikipedia.org/wiki/Gudauri"]
+    },
+    {
+      "name": "Avalanche protection tunnels, Gudauri-Kobi road",
+      "kind": "landmark",
+      "where": "Georgian Military Highway north of Jvari Pass down the Bidara gorge to Kobi, i.e. along the foot of the west side of Bidara",
+      "alt_m": null,
+      "lat": null,
+      "lon": null,
+      "look": "five numbered avalanche-protection tunnels, each with an open bypass road used when there is no danger; 'substandard open tunnels and avalanche galleries that are not wide enough'",
+      "notes": "Road authority notices name the 1st to 5th tunnels. village.json says four; the official notices count five. An anti-avalanche structure in the Kobi-Gudauri alpine zone is described at 2238 m. The road was closed on average 44 days a year in 2012-2016.",
+      "confidence": "medium",
+      "sources": ["https://1tv.ge/en/news/traffic-to-move-through-avalanche-protection-tunnels-at-gudauri-kobi-section/", "https://www.adb.org/sites/default/files/project-documents/51257/51257-001-51257-002-dpta-en.pdf", "https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-b507e2dc-8d4a-42f3-9c56-8437dd6823ba/c/10.17512_bozpe.2022.11.01.pdf"]
+    },
+    {
+      "name": "Jvari (Cross) Pass seen from the mountain",
+      "kind": "landmark",
+      "where": "west of the ski area on the highway, below Bidara",
+      "alt_m": 2395,
+      "lat": 42.50446,
+      "lon": 44.45373,
+      "look": "pass with a cross memorial and a communication tower (OSM tower at 42.50460,44.45325)",
+      "notes": "Details in village.json.",
+      "confidence": "high",
+      "sources": ["https://www.openstreetmap.org/node/308521444", "https://www.openstreetmap.org/node/1815846007"]
+    }
+  ],
+  "character": [
+    {
+      "fact": "No trees on the ski slopes at all: 'The slopes of Gudauri are above the tree line'; the resort is '100% above the treeline'. In the OSM extract every natural=wood polygon near the resort lies outside and below the ski area (west of the highway around 42.467,44.468 and 42.477,44.459, south at 42.452,44.497, east in the Khada valley at 42.464,44.526 and 42.469,44.541). The only tree skiing is the Lomisi forest far below. The 3D map should show smooth white rounded slopes with no forest between 1990 m and 3300 m.",
+      "sources": ["https://en.wikipedia.org/wiki/Gudauri", "https://wander-lush.org/visit-gudauri-travel-tips/", "https://www.openstreetmap.org/way/846519285", "https://www.openstreetmap.org/way/846667596", "https://www.powderhounds.com/Europe/Georgia/Gudauri.aspx"]
+    },
+    {
+      "fact": "Aspect: 'Apart from two blue runs on the opposite side of the Kobi Pass, all the slopes face south.' Result: 'bright and sunny conditions are the norm on clear days' and some runs get 'soft by the afternoon'; the north (Kobi) side is shaded and looks at Mount Kazbek.",
+      "sources": ["https://wander-lush.org/visit-gudauri-travel-tips/"]
+    },
+    {
+      "fact": "Shape of the ski area: a staircase of shelves. 1989 m Pirveli base (Lower Gudauri) - 2147 m Pirveli top / Soliko base - 2157-2192 m New Gudauri snow front - about 2700 m the 'Recreation Zone' shelf where Gudaura gondola (2710), Shino (2724) and Soliko (2689) arrive and the reservoir, Snow Park and cafes sit - 2993 m Kudebi top (east) - 2963 m Kobi Pass (north) - 3258 m Sadzele lift top (closed). North side: 2519 m middle station - 2000 m Kobi valley station.",
+      "sources": ["https://gudauri.com/about/ski-lifts.html", "https://www.openstreetmap.org/node/1708888653"]
+    },
+    {
+      "fact": "Size and grading: operator-side figures say 21 marked runs and about 80 km (86 km after the new Tatra 3 and Kobi 3 pistes of 2026/27); skiresort.com measures 34.8 km (4.6 km easy, 19.4 km intermediate, 10.8 km difficult). More than half are intermediate; the two black and four advanced runs are on Sadzele and Kudebi. Altitude range 1989/1993 m to 3276 m.",
+      "sources": ["https://wander-lush.org/visit-gudauri-travel-tips/", "https://www.skiresort.com/en/ski-resort/gudauri/", "https://polis812.ru/blog/chto-izmenilos-v-gudauri-k-sezonu-2026-2027/"]
+    },
+    {
+      "fact": "Sadzele, the highest lift, has stood still for several seasons (rollback accident 16 March 2018, 11 injured) and the operator expects no reopening soon; Khada and the old Snow Park 3-seat chairs were dismantled in 2026 and replaced by two drag lifts (1,400 m together) plus a 200 m covered magic carpet. A stylised map of 2026/27 should show Kudebi (2993 m) and Kobi Pass (2963 m) as the highest working lift tops.",
+      "sources": ["https://gudauri.com/about/ski-lifts.html", "https://en.wikipedia.org/wiki/Gudauri", "https://polis812.ru/blog/chto-izmenilos-v-gudauri-k-sezonu-2026-2027/"]
+    },
+    {
+      "fact": "Night skiing: only the Pirveli slope is floodlit (OSM lit=yes); in recent seasons Fridays and Saturdays 20:00-22:00. Floodlighting of the New Gudauri slope is announced but 'still a plan, not a finished service'.",
+      "sources": ["https://gudauri.com/about/ski-lifts.html", "https://www.openstreetmap.org/way/158744076", "https://madloba.info/en/faq/ski-and-spa-resorts/night-skiing-and-ski-pass-in-georgia/", "https://polis812.ru/blog/chto-izmenilos-v-gudauri-k-sezonu-2026-2027/"]
+    },
+    {
+      "fact": "Snow-making is small: historically only the trails under Pirveli and Soliko (snow guns by the Italian firm Demaclenko, installed from 2014; about 5 km of coverage reported in December 2025); for 2026/27 it is extended over the Soliko and Kikilo runs (7.5 km). Water comes from the artificial lake on the 2700 m shelf. A reviewer: 'just a few snow cannons'.",
+      "sources": ["https://gudauri.com/about/ski-lifts.html", "https://agenda.ge/en/article/2014/218", "https://bm.ge/en/news/gudauri-faces-snowmaking-shortage-but-tourist-occupancy-remains-high-paata-kokaia", "https://polis812.ru/blog/chto-izmenilos-v-gudauri-k-sezonu-2026-2027/", "https://www.snow-forecast.com/resorts/Gudauri/reviews"]
+    },
+    {
+      "fact": "Snow and weather: season December to April (2026/27 opens 20 December 2026); snow depth about 1.5 m on the slopes, 100-250 cm range; January mean -5 to -7 C; summit can reach -20 C with strong wind; wind regularly stops the upper lifts and the gondola; December and early January are often dry. No source was found describing fog or flat light.",
+      "sources": ["https://tonkosti.ru/%D0%93%D1%83%D0%B4%D0%B0%D1%83%D1%80%D0%B8", "https://www.j2ski.com/snow_forecast/Georgia/Gudauri_snow.html", "https://www.triplinkhub.com/ru/georgia/gudauri/places/mount-sadzele", "https://wander-lush.org/kobi-gudauri-cable-car/", "https://polis812.ru/blog/chto-izmenilos-v-gudauri-k-sezonu-2026-2027/"]
+    },
+    {
+      "fact": "Freeride is the resort's signature: off-piste tracks are visible everywhere beside the pistes for days after a snowfall ('on resort territory near the slopes'); named zones are Kobi valley (most popular, north), Milioni ('Alaska', 30-37 degrees), Narvani (30-38 degrees), Bidara (FWT Qualifier face, 3150 m, 350 m vertical, 29-36 degrees), Sadzele couloirs, Chrdili, Khada valley and the Lomisi forest. Heliski all season between 1,500 and 4,200 m.",
+      "sources": ["https://gudauri.com/about/ski-lifts.html", "https://www.freerideworldtour.com/qualifier/events/2026-gudauri-freeride-week-qualifier/", "https://fatmap.com/discover/route/georgia/mtskheta-mtianeti/ski-touring/freeriding-in-the-milioni-valley/1083677", "https://en.wikipedia.org/wiki/Gudauri"]
+    },
+    {
+      "fact": "Life on the slopes: stray dogs ('the multitude of stray dogs on the slopes', 'a dog rolling in the fresh snow'), tandem paragliders launching from Kudebi and landing by the Pirveli top / Time Out restaurant, skiers carrying big paraglider backpacks, bean-bag 'puffs' and hammocks in front of the mountain cafes.",
+      "sources": ["https://wander-lush.org/visit-gudauri-travel-tips/", "https://georgia.travel/paragliding-in-gudauri-kudebi-mountain", "https://wanderlog.com/place/details/2882172/khada-hut-khizhina", "https://samokatus.ru/places/georgia-ge/mtskheta-mtianeti-province/food/cafe-vitamin-gudauri"]
+    },
+    {
+      "fact": "Summit furniture: no text source mentions a cross, chapel or antenna on Sadzele or Kudebi ('only the upper station of the lift' on Sadzele). Mapped objects are: a cross on Chrdili (2504 m), a cross on the small hill south of New Gudauri, three communication towers beside the Soliko top / Khada Hut, and the cross + communication tower at Jvari Pass.",
+      "sources": ["https://www.triplinkhub.com/ru/georgia/gudauri/places/mount-sadzele", "https://www.openstreetmap.org/node/11102804241", "https://www.openstreetmap.org/node/11102804242", "https://www.openstreetmap.org/node/1815855247", "https://www.openstreetmap.org/node/1815846007"]
+    }
+  ]
+}

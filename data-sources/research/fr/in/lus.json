@@ -1,0 +1,105 @@
+{
+ "key": "lus",
+ "id": "2f20f58ead14",
+ "title": "Lus la Jarjatte",
+ "he": "לוס לה ז'ארז'אט",
+ "km": 6.4,
+ "also": [],
+ "villages": [
+  "Lus-la-Croix-Haute"
+ ],
+ "web": "https://www.lesstationsdeladrome.fr/stations/lus-la-jarjatte/",
+ "middle": [
+  44.67194,
+  5.77072
+ ],
+ "heights_m": [
+  1179.8,
+  1518.5
+ ],
+ "box": {
+  "south": 44.6691,
+  "north": 44.6748,
+  "west": 5.7581,
+  "east": 5.7834
+ },
+ "lifts": [
+  {
+   "name": "Aiguilles",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1276,
+   "from_m": 1283,
+   "to_m": 1518,
+   "a": [
+    44.66971,
+    5.76726
+   ],
+   "b": [
+    44.66969,
+    5.78338
+   ]
+  },
+  {
+   "name": "Champ Tondu 2",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 743,
+   "from_m": 1295,
+   "to_m": 1415,
+   "a": [
+    44.67216,
+    5.76775
+   ],
+   "b": [
+    44.67145,
+    5.77708
+   ]
+  },
+  {
+   "name": "Champ Tondu 1",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 507,
+   "from_m": 1222,
+   "to_m": 1297,
+   "a": [
+    44.6735,
+    5.76169
+   ],
+   "b": [
+    44.67243,
+    5.76792
+   ]
+  },
+  {
+   "name": "Vachères",
+   "ref": "1",
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 348,
+   "from_m": 1180,
+   "to_m": 1227,
+   "a": [
+    44.6748,
+    5.75806
+   ],
+   "b": [
+    44.67314,
+    5.76179
+   ]
+  }
+ ],
+ "runs": []
+}

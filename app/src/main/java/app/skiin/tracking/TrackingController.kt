@@ -25,8 +25,11 @@ enum class TrackingMode(val intervalMs: Long) {
     /** Moving: 1 fix / second. */
     FAST(1_000L),
 
-    /** Stationary for 5 minutes: 1 fix / 15 seconds (still HIGH_ACCURACY). */
+    /** Stationary for 5 minutes: 1 fix / 15 seconds (still HIGH_ACCURACY), one in ten minutes is kept. */
     SLOW(15_000L),
+
+    /** Stationary for 20 minutes: 1 fix / 10 minutes (a minute in a ski area), the motion sensor wakes it up. */
+    IDLE(600_000L),
 }
 
 /** Why tracking is not (fully) working. NONE = everything is fine. */
@@ -62,6 +65,8 @@ data class TrackingState(
     /** TrackingService is alive in this process and has requested location updates. */
     val running: Boolean = false,
     val mode: TrackingMode = TrackingMode.FAST,
+    /** Every fix is recorded (moving, in a ski area); false = one in ten minutes is. */
+    val dense: Boolean = true,
     /** "fused" / "gps" / "". */
     val source: String = "",
     /** Wall-clock ms when the last fix was received (0 = none yet in this process; fall back to Prefs.lastFixTimeMs). */
@@ -217,7 +222,7 @@ object TrackingController {
             val svc = TrackingService.instance
             if (svc != null && svc.isTracking) {
                 // Alive. If it looks stale, let it check itself (re-request updates etc.).
-                if (svc.fixAgeMs() > STALE_FIX_MS) {
+                if (svc.fixAgeMs() > svc.healthyFixAgeMs(STALE_FIX_MS)) {
                     runOnMain {
                         try {
                             svc.onGuardKick(reason)
@@ -302,7 +307,7 @@ object TrackingController {
             if (!Prefs(context).trackingEnabled) return false
             if (TrackingService.storageFailing()) return false
             // Monotonic clock: immune to wall-clock jumps.
-            // (far from any resort only one fix a minute is requested: a fix may be that much older)
+            // (at rest and away from the ski areas only one fix in ten minutes is asked for)
             svc.fixAgeMs() <= svc.healthyFixAgeMs(maxFixAgeMs)
         } catch (_: Throwable) {
             false

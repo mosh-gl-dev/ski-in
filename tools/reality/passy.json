@@ -1,0 +1,114 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/fr/out/passy.json",
+ "lifts": {
+  "Barmus": {
+   "he": "ברמוס",
+   "kind": "chair",
+   "seats": 4,
+   "station": [
+    "stationHood",
+    "#34373a"
+   ]
+  },
+  "Arc en ciel": {
+   "he": "ארק אן סייל"
+  },
+  "Blaireau": {
+   "he": "בלרו"
+  },
+  "Beudeix": {
+   "he": "בודה"
+  },
+  "Gypaète": {
+   "he": "ז'יפאט",
+   "kind": "carpet"
+  },
+  "Lutins": {
+   "he": "לוטן"
+  },
+  "Bambi": {
+   "he": "במבי"
+  }
+ },
+ "walls": [
+  "#6b4630",
+  "#5a3b2a",
+  "#7a5639",
+  "#8a6a4c",
+  "#9b9485"
+ ],
+ "roofs": [
+  "#8f3d38",
+  "#8d7f70",
+  "#5b5e62",
+  "#a86f50"
+ ],
+ "palettes": [
+  {
+   "name": "Plaine-Joux",
+   "lat": 45.9506,
+   "lon": 6.7402,
+   "km": 0.2,
+   "walls": [
+    "#6b4630",
+    "#5a3b2a",
+    "#7a5639"
+   ],
+   "roofs": [
+    "#8f3d38",
+    "#8d7f70",
+    "#5b5e62"
+   ],
+   "style": "timber",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "Lac Vert",
+   "he": "האגם הירוק",
+   "kind": "landmark",
+   "lat": 45.94997,
+   "lon": 6.75322
+  },
+  {
+   "name": "Plaine-Joux",
+   "he": "פלן ז'ו",
+   "kind": "village",
+   "lat": 45.9506,
+   "lon": 6.74048
+  },
+  {
+   "name": "Décollage parapente",
+   "he": "המראת מצנחי רחיפה",
+   "kind": "landmark",
+   "lat": 45.94955,
+   "lon": 6.73945
+  },
+  {
+   "name": "Notre-Dame-de-Toute-Grâce",
+   "he": "נוטרדאם דה טוט גראס",
+   "kind": "landmark",
+   "lat": 45.93946,
+   "lon": 6.71056
+  },
+  {
+   "name": "Plateau d'Assy",
+   "he": "פלאטו ד'אסי",
+   "kind": "village",
+   "lat": 45.93885,
+   "lon": 6.70827
+  },
+  {
+   "name": "Passage du Dérochoir",
+   "he": "מעבר דרושואר",
+   "kind": "landmark",
+   "lat": 45.96772,
+   "lon": 6.75129
+  }
+ ],
+ "he": {
+  "Passy": "פסי"
+ },
+ "crowds": []
+}

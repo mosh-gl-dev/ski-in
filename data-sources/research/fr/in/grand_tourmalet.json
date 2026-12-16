@@ -1,0 +1,645 @@
+{
+ "key": "grand_tourmalet",
+ "id": "9399e2de7bda",
+ "title": "Grand Tourmalet (La Mongie – Barèges)",
+ "he": "גראן טורמלה (לה מונז'י – ברז')",
+ "km": 54.2,
+ "also": [
+  "Grand Tourmalet",
+  "La Mongie",
+  "Barèges",
+  "Pic du Midi",
+  "Tourmalet"
+ ],
+ "villages": [
+  "Bagnères-de-Bigorre",
+  "Barèges",
+  "Sers"
+ ],
+ "web": "https://www.n-py.com/fr/grand-tourmalet",
+ "middle": [
+  42.91049,
+  0.1281
+ ],
+ "heights_m": [
+  1456.3,
+  2855.9
+ ],
+ "box": {
+  "south": 42.8844,
+  "north": 42.9365,
+  "west": 0.0746,
+  "east": 0.1816
+ },
+ "lifts": [
+  {
+   "name": "Pic du Midi 2",
+   "ref": null,
+   "type": "cable_car",
+   "seats": 45,
+   "bubble": null,
+   "status": "operating",
+   "m": 2573,
+   "from_m": 2302,
+   "to_m": 2856,
+   "a": [
+    42.92043,
+    0.16409
+   ],
+   "b": [
+    42.93652,
+    0.14143
+   ]
+  },
+  {
+   "name": "Pic du Midi 1",
+   "ref": null,
+   "type": "cable_car",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1703,
+   "from_m": 1744,
+   "to_m": 2302,
+   "a": [
+    42.90954,
+    0.17906
+   ],
+   "b": [
+    42.92023,
+    0.16413
+   ]
+  },
+  {
+   "name": "Béarnais",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1404,
+   "from_m": 1782,
+   "to_m": 2126,
+   "a": [
+    42.90707,
+    0.16379
+   ],
+   "b": [
+    42.91139,
+    0.14762
+   ]
+  },
+  {
+   "name": "Caoubère",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1363,
+   "from_m": 1462,
+   "to_m": 1958,
+   "a": [
+    42.90357,
+    0.10365
+   ],
+   "b": [
+    42.89892,
+    0.11911
+   ]
+  },
+  {
+   "name": "Pourteilh",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1348,
+   "from_m": 1777,
+   "to_m": 2230,
+   "a": [
+    42.90729,
+    0.16547
+   ],
+   "b": [
+    42.89523,
+    0.16408
+   ]
+  },
+  {
+   "name": "Espade",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1307,
+   "from_m": 1788,
+   "to_m": 2107,
+   "a": [
+    42.90616,
+    0.16284
+   ],
+   "b": [
+    42.90645,
+    0.14681
+   ]
+  },
+  {
+   "name": "Tourmalet",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1238,
+   "from_m": 1732,
+   "to_m": 2108,
+   "a": [
+    42.90604,
+    0.13219
+   ],
+   "b": [
+    42.90552,
+    0.14735
+   ]
+  },
+  {
+   "name": "Chapelle",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1220,
+   "from_m": 1748,
+   "to_m": 1798,
+   "a": [
+    42.91017,
+    0.17685
+   ],
+   "b": [
+    42.90579,
+    0.16313
+   ]
+  },
+  {
+   "name": "Piquette",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1110,
+   "from_m": 1497,
+   "to_m": 1843,
+   "a": [
+    42.89495,
+    0.08091
+   ],
+   "b": [
+    42.89397,
+    0.09446
+   ]
+  },
+  {
+   "name": "Sud",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1080,
+   "from_m": 1770,
+   "to_m": 2150,
+   "a": [
+    42.90911,
+    0.17148
+   ],
+   "b": [
+    42.91508,
+    0.16104
+   ]
+  },
+  {
+   "name": "Quatre Termes",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1047,
+   "from_m": 2207,
+   "to_m": 2455,
+   "a": [
+    42.8927,
+    0.16416
+   ],
+   "b": [
+    42.8845,
+    0.17044
+   ]
+  },
+  {
+   "name": "Tournaboup",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1011,
+   "from_m": 1459,
+   "to_m": 1719,
+   "a": [
+    42.90322,
+    0.10297
+   ],
+   "b": [
+    42.89734,
+    0.09351
+   ]
+  },
+  {
+   "name": "Panoramic",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 941,
+   "from_m": 2083,
+   "to_m": 2358,
+   "a": [
+    42.90841,
+    0.14743
+   ],
+   "b": [
+    42.91687,
+    0.14751
+   ]
+  },
+  {
+   "name": "Étoile 2",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 933,
+   "from_m": 1503,
+   "to_m": 1858,
+   "a": [
+    42.89436,
+    0.07858
+   ],
+   "b": [
+    42.88654,
+    0.07522
+   ]
+  },
+  {
+   "name": "Étoile 1",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 930,
+   "from_m": 1503,
+   "to_m": 1858,
+   "a": [
+    42.89436,
+    0.07853
+   ],
+   "b": [
+    42.88657,
+    0.07516
+   ]
+  },
+  {
+   "name": "Campana",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 843,
+   "from_m": 1667,
+   "to_m": 1953,
+   "a": [
+    42.90636,
+    0.12261
+   ],
+   "b": [
+    42.89913,
+    0.11952
+   ]
+  },
+  {
+   "name": "Sapins",
+   "ref": "24",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 777,
+   "from_m": 1750,
+   "to_m": 2059,
+   "a": [
+    42.9087,
+    0.17992
+   ],
+   "b": [
+    42.90292,
+    0.17458
+   ]
+  },
+  {
+   "name": "Castillon",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 662,
+   "from_m": 1608,
+   "to_m": 1838,
+   "a": [
+    42.89839,
+    0.10064
+   ],
+   "b": [
+    42.8941,
+    0.09501
+   ]
+  },
+  {
+   "name": "Toue",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 593,
+   "from_m": 1732,
+   "to_m": 1924,
+   "a": [
+    42.90646,
+    0.13158
+   ],
+   "b": [
+    42.91165,
+    0.12993
+   ]
+  },
+  {
+   "name": "Téléphérique de l'Hôtellerie des Laquets",
+   "ref": null,
+   "type": "cable_car",
+   "seats": 15,
+   "bubble": true,
+   "status": "operating",
+   "m": 428,
+   "from_m": 2621,
+   "to_m": 2852,
+   "a": [
+    42.93469,
+    0.13674
+   ],
+   "b": [
+    42.93648,
+    0.14139
+   ]
+  },
+  {
+   "name": "Carrières",
+   "ref": "25",
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 371,
+   "from_m": 1744,
+   "to_m": 1829,
+   "a": [
+    42.90899,
+    0.18071
+   ],
+   "b": [
+    42.90566,
+    0.18081
+   ]
+  },
+  {
+   "name": "Cortail",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 342,
+   "from_m": 1752,
+   "to_m": 1795,
+   "a": [
+    42.90933,
+    0.17751
+   ],
+   "b": [
+    42.90863,
+    0.17343
+   ]
+  },
+  {
+   "name": "Turon 1",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 308,
+   "from_m": 1747,
+   "to_m": 1794,
+   "a": [
+    42.90983,
+    0.1773
+   ],
+   "b": [
+    42.90889,
+    0.17376
+   ]
+  },
+  {
+   "name": "Adour",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 204,
+   "from_m": 1778,
+   "to_m": 1801,
+   "a": [
+    42.90744,
+    0.1659
+   ],
+   "b": [
+    42.90867,
+    0.16776
+   ]
+  },
+  {
+   "name": "Baby 1",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 169,
+   "from_m": 1772,
+   "to_m": 1804,
+   "a": [
+    42.90865,
+    0.17061
+   ],
+   "b": [
+    42.90932,
+    0.16875
+   ]
+  },
+  {
+   "name": "Baby 2",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 169,
+   "from_m": 1771,
+   "to_m": 1804,
+   "a": [
+    42.90869,
+    0.17064
+   ],
+   "b": [
+    42.90936,
+    0.16878
+   ]
+  },
+  {
+   "name": "Turon 2",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 159,
+   "from_m": 1775,
+   "to_m": 1789,
+   "a": [
+    42.90856,
+    0.17099
+   ],
+   "b": [
+    42.90812,
+    0.17285
+   ]
+  },
+  {
+   "name": "Laquette",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 155,
+   "from_m": 1716,
+   "to_m": 1738,
+   "a": [
+    42.89723,
+    0.09194
+   ],
+   "b": [
+    42.89587,
+    0.09149
+   ]
+  },
+  {
+   "name": "Tremplin",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 78,
+   "from_m": 1760,
+   "to_m": 1757,
+   "a": [
+    42.90907,
+    0.17808
+   ],
+   "b": [
+    42.90871,
+    0.17725
+   ]
+  }
+ ],
+ "runs": [
+  "4 termes (easy)",
+  "Adour (novice)",
+  "Baby (novice)",
+  "Bastan (easy)",
+  "Béarnais (easy)",
+  "Caoubère (easy)",
+  "Caoubère (intermediate)",
+  "Carrieres (novice)",
+  "Castillon (easy)",
+  "Castillon (intermediate)",
+  "Colonque (easy)",
+  "Couelya (easy)",
+  "Coume Lounque (intermediate)",
+  "Coume l'Ayse (advanced)",
+  "Coume l'Ayse, Panoramic, La Coume (easy)",
+  "Espade (easy)",
+  "Espade (intermediate)",
+  "Famose (intermediate)",
+  "Fusée (novice)",
+  "Gentianes (intermediate)",
+  "Gentianes, Sud (easy)",
+  "Goni (intermediate)",
+  "Grenouilles (easy)",
+  "Iris (intermediate)",
+  "La Coume (intermediate)",
+  "La Verte (freeride)",
+  "Labach (easy)",
+  "Maintenon (easy)",
+  "Néouvielle (intermediate)",
+  "Ourdis (easy)",
+  "Panoramic (easy)",
+  "Panoramic (intermediate)",
+  "Panoramic, Tourmalet (via Col) (easy)",
+  "Petit Sapin (easy)",
+  "Piquette (easy)",
+  "Plaine (novice)",
+  "Pourteilh (advanced)",
+  "Pourteilh (easy)",
+  "Rateliers (advanced)",
+  "Ricao (advanced)",
+  "Sapin (easy)",
+  "Sapin (intermediate)",
+  "Sapins (easy)",
+  "Sud (easy)",
+  "Sud (intermediate)",
+  "Toue (easy)",
+  "Tour de France (easy)",
+  "Tourmalet (easy)",
+  "Tourmalet (intermediate)",
+  "Tourmalet (via Col) (easy)",
+  "Tournaboup (easy)",
+  "Tournaboup (novice)",
+  "Tournaboup, Castillon (easy)",
+  "Tremplin (novice)",
+  "Turon 2 (novice)",
+  "Vallée des Indiens (novice)"
+ ]
+}

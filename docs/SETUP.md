@@ -76,12 +76,16 @@ adb -s <serial> install -r app\build\outputs\apk\debug\app-debug.apk
 | קובצי `*.apk` | תוצר בנייה | `gradlew assembleDebug` |
 | `data-sources/openskimap/*.geojson` (כ-1GB) | גדול מדי | להוריד את `ski_areas.geojson`, `lifts.geojson`, `runs.geojson` מ-https://tiles.openskimap.org/geojson/ |
 | `data-sources/universe/planet/*.json`, `*.bin` | תוצר ביניים של `build_planet.py` | נוצר מחדש באפייה, כדקה ליקום |
-| מפתחות חתימה (`*.jks`, `*.keystore`) | סודי | אין כרגע. הבנייה היא debug, והמפתח שלה נוצר לבד בכל מחשב |
+| מפתחות חתימה (`*.jks`, `*.keystore`) | נמצא מחוץ לתיקיית הפרויקט | אין כרגע. הבנייה היא debug, והמפתח שלה נוצר לבד בכל מחשב |
+| `data-sources/osm/*.osm.pbf`, `data-sources/osm/fr/` (כ-3.4GB) | גדול מדי | אוסטריה מ-Geofabrik, צרפת לפי מחוזות מ-https://download.openstreetmap.fr/extracts/ . הרשימה ב-`docs/FRANCE.md` |
+| `data-sources/pyenv/` | סביבת Python | `python -m venv data-sources/pyenv` ואז `pip install numpy scipy pillow rasterio osmium` |
 | מסד הנתונים של השרת | נתונים אישיים | נשאר במחשב שמריץ את השרת |
 
 **שימו לב למפתח ה-debug:** בכל מחשב נוצר מפתח debug אחר, ולכן `install -r` של APK שנבנה במחשב החדש ייכשל על טלפון שהותקן מהמחשב הישן (`INSTALL_FAILED_UPDATE_INCOMPATIBLE`). הפתרון הוא להעתיק את `C:\Users\<שם המשתמש>\.android\debug.keystore` מהמחשב הישן לאותו מקום במחשב החדש, לפני הבנייה הראשונה. **לא להסיר את האפליקציה כדי "לפתור" את זה.**
 
 קובצי הביניים `data-sources/openskimap/out/groups_cache.pkl`, `sites.pkl` ו-`site_feats.pkl` כן נמצאים בריפו, ולכן אפשר לאפות יקומים בלי להוריד את ה-GeoJSON. צריך אותו רק כדי לרענן את הנתונים מ-OpenSkiMap.
+
+מפתח שרת הסנכרון, `server/.fly-api-key`, נמצא בריפו, ולכן בנייה במחשב חדש מתחברת לשרת לבד. לפני הפצה בחנות צריך להחליף אותו ולהוציא אותו מהריפו.
 
 ## הנתונים הנלווים למחשב הישן
 

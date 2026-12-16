@@ -1,0 +1,327 @@
+{
+ "site": "ischgl",
+ "verifies": "data-sources/research/ischgl/mountain.json",
+ "verified": "2026-12-15",
+ "method": "Independent web sources where possible. Colour/shape claims were checked by actually looking at Wikimedia Commons photographs (downloaded and viewed), because no text source states colours. 'unverifiable' = no independent source found, not 'false'.",
+ "checked": [
+  {
+   "claim": "Heidelberger Huette is a WHITE building standing alone",
+   "item": "Heidelberger Huette",
+   "verdict": "confirmed",
+   "correct_value": "White rendered (plastered) walls, 3 storeys + lower 2-storey annex, DARK BROWN wooden shutters on every window, dark grey low-pitched roof, a wooden external stair/balcony on the gable end, grey weathered picket fence round the terrace. 2264 m confirmed.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Heidelberger_H%C3%BCtte_2014a.jpg",
+    "https://www.tirol.at/reisefuehrer/sport/wandern/alpenvereinshuetten/a-heidelberger-huette"
+   ]
+  },
+  {
+   "claim": "Pardorama is a modern GLASS restaurant building at 2624 m, built 2004; colours not stated",
+   "item": "Pardorama",
+   "verdict": "confirmed",
+   "correct_value": "Three-storey STEEL-AND-GLASS box (architect Manfred Jaeger): blue-tinted glass in a BLACK/anthracite steel frame, white columns at ground level, a black fascia band carrying white 'ISCHGL.com' logo and white 'PARDORAMA' lettering. In front: rows of plain wooden beer benches/tables on the snow (photo 2023), not only deck chairs. Altitude 2624 m (ischgl.com conference page) / 2620 m (graubuenden.ch). Build year 2004 confirmed by de.wikipedia.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Pardorama,_Ischgl,_2023.jpg",
+    "https://www.graubuenden.ch/en/gastronomy/bergrestaurant-pardorama",
+    "https://www.ischgl.com/el/konferenzcenter-pardorama_infra_100002322"
+   ]
+  },
+  {
+   "claim": "Pardatschgrat: 'ISCHGL' logo sign, ski sculpture and a signpost of nationalities; colours of logo/sculpture NOT FOUND",
+   "item": "Pardatschgrat photo spot",
+   "verdict": "confirmed",
+   "correct_value": "Colours CAN be given: the free-standing 'ISCHGL' logo is about 2 m high, angular BLACK letters with the 'G' in RED and a red dot, on two short posts at the ridge edge. The 'ski sculpture' and the 'signpost' are the same object: one tall pole (about 5-6 m) with roughly 25 old skis nailed on as direction arrows (yellow, black, red, green, white skis with city names + km, e.g. 'BANGKOK', 'PEKING', 'REYKJAVIK'), an Ischgl logo and an anemometer on top.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Viewpoint_at_Pardorama,_Ischgl,_2023.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pardorama_(a),_Ischgl,_2023.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ausblick_von_der_VIP_Lounge_Alpenhaus_und_Restaurant_Pardorama_in_Ischgl_-_panoramio.jpg"
+   ]
+  },
+  {
+   "claim": "Paznauner Thaya: traditional hut with WOODEN facade, surrounded by trees; colours not stated",
+   "item": "Paznauner Thaya",
+   "verdict": "confirmed",
+   "correct_value": "Not one hut but a cluster of 3-4 joined brown-timber chalets with wide gabled roofs, PLUS an octagonal glazed bar pavilion with a white tent-like roof on the downhill (left) corner; blue-and-white parasols/flags; about 6 rows of wooden loungers on the snow in front. Stands in open larch/spruce forest - trees on all sides. Altitude 1990 m not independently confirmed (resort material usually says ~2000 m).",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Paznauner_Taja_Ischgl.jpg"
+   ]
+  },
+  {
+   "claim": "Vider Alp: rustic wooden cabin, terrace with RED AND WHITE sun umbrellas, 2250 m",
+   "item": "Vider Alp",
+   "verdict": "unverifiable",
+   "correct_value": "Umbrella colour could not be confirmed by any independent text or photo. Altitude differs by source: 2244 m / 2250 m / 2300 m. Treat the red-white umbrellas as single-source (machine alt-text).",
+   "sources": [
+    "https://www.tyrol.com/activities/food/restaurants/vider-alp-lodge-1",
+    "https://www.tirol.at/aktivitaeten/kulinarik/gastronomie/vider-alp"
+   ]
+  },
+  {
+   "claim": "Alpenhaus: modern WOODEN building with big 'ALPENHAUS' lettering, 2300 m, rebuilt 2006, next to Idalp restaurant",
+   "item": "Alpenhaus",
+   "verdict": "confirmed",
+   "correct_value": "2300 m and 'a few metres from the mountain stations of Silvrettabahn and Fimbabahn' confirmed (tyrol.com); rebuilt 2006 confirmed (de.wikipedia). Materials 'wood and glass' confirmed in text; the facade lettering and exact exterior colour were not independently seen.",
+   "sources": [
+    "https://www.tyrol.com/activities/food/restaurants/alpenhaus-mountain-restaurant-1",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "claim": "Restaurant Salaas: distinctive OVAL modern building 2006/07, three levels, alt 2455 m, at valley stations of Greitspitzbahn O1 and Viderjochbahn 2 (O4)",
+   "item": "Restaurant Salaas",
+   "verdict": "confirmed",
+   "correct_value": "Shape confirmed in other words: 'futuristic-looking building with ROUND GLASS FRONTS and organic shapes on three floors' - so model it as a rounded glass-fronted body, not a plain oval box. Altitude is 2447 m on the Swiss tourism pages (researcher derived 2455 m). Lift pair O1 + O4 at its door confirmed.",
+   "sources": [
+    "https://unterwegs.sob.ch/en/service-providers/bergrestaurant-salaas",
+    "https://www.graubuenden.ch/de/gastronomie/bergrestaurant-salaas"
+   ]
+  },
+  {
+   "claim": "Skihaus Alp Trida: old chalet with STONE facade and wooden balcony, in use since 1934, 2262 m",
+   "item": "Skihaus Alp Trida",
+   "verdict": "confirmed",
+   "correct_value": "1934 and 2262 m confirmed by graubuenden.ch / samnaun.ch. The stone facade is NOT independently confirmed (only the ischgl.com alt-text says it).",
+   "sources": [
+    "https://www.graubuenden.ch/en/lodging/bergrestaurant-skihaus-alp-trida",
+    "https://samnaun.ch/en/bergrestaurant-skihaus-alp-trida"
+   ]
+  },
+  {
+   "claim": "Alp Bella: STONE chalet at 2380 m, at the valley stations of Mullerbahn M2 / Grivaleabahn M1",
+   "item": "Alp Bella",
+   "verdict": "confirmed",
+   "correct_value": "2380 m confirmed (samnaun.ch tour text). Lift names/types: M1 Grivaleabahn = 4-seat detachable chair WITHOUT bubble (4-CLD, 1996); M2 Mullerbahn = 6-seat chair with bubble (6-CLD/B, 2010). Access text: 'via Visnitzbahn N2 and piste 66'. Stone construction not independently confirmed. NOTE: from Nov 2027 the top of the new Laret gondola L3 will stand near the M2 top station.",
+   "sources": [
+    "https://www.samnaun.ch/en/tours/senda-alp-trida-alp-bella",
+    "https://www.graubuenden.ch/en/lodging/alp-bella",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "claim": "Gampenalpe: NEW (Dec 2018) large rustic ski hut with large windows; colours not stated",
+   "item": "Bergrestaurant Gampenalpe",
+   "verdict": "unverifiable",
+   "correct_value": "Built 2018 confirmed by de.wikipedia. The only free photo found (undated, probably the PRE-2018 building) shows a low wide house with a red-brown pitched roof, white ground floor and timber gable standing right at a chairlift station - do not use it for the new building's look.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Gampenalpe_Ischgl.jpg",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "claim": "Greitspitze: rocky summit with a LARGE SUMMIT CROSS, lift stations just below the top, 2872 m",
+   "item": "Greitspitze",
+   "verdict": "confirmed",
+   "correct_value": "Photo shows a dark rock tower with a cross on top; chairlift stations sit on the snowy shoulder left/below it; a station in the foreground has a flat roof with a band of blue glazing. 2872 m confirmed.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Greitspitze3.JPG",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "claim": "Ischgl Skyfly: TWO-stage zip-line from the Silvrettabahn mid-station to the roof of the Pardatschgratbahn valley station, up to 85 km/h",
+   "item": "Ischgl Skyfly",
+   "verdict": "wrong",
+   "correct_value": "THREE sections (two intermediate stations where riders are re-hung), with TWO PARALLEL ropes side by side. Start: Silvrettabahn mid-station 1683 m; end: roof terrace of the 3-S Pardatschgratbahn valley station 1376 m. About 2 km, max 50 m above ground (first section, through the Kitzloch gorge). Top speeds 74 / 84 / 52 km/h per section. Endpoints were right; the number of stages was wrong.",
+   "sources": [
+    "https://tourispo.de/magazin/ischgl-skyfly-die-neueste-attraktion-im-paznaun.htm",
+    "https://www.indenbergen.de/sehenswuerdigkeiten/ischgl-skyfly/",
+    "https://www.tirol.tl/de/freizeit-aktiv/schienen-rodelbahnen-flieger/skyfly-ischgl/"
+   ]
+  },
+  {
+   "claim": "Bergrestaurant Schwarzwand (2468 m) is 'about 200 m below the top station of Hoellkarbahn C2'",
+   "item": "Bergrestaurant Schwarzwand",
+   "verdict": "wrong",
+   "correct_value": "The Hoellkarbahn C2 top station is itself at 2468 m (official table: lower 2141 m, upper 2468 m) - the same height as the restaurant. The restaurant stands AT the C2 top station (at most ~200 m horizontally away), not 200 vertical metres below it.",
+   "sources": [
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter",
+    "https://www.schneehoehen.de/artikel/neue-sesselbahnen-ischgl-2025"
+   ]
+  },
+  {
+   "claim": "Hoellboden (2141 m) has the valley stations of Hoellbodenbahn C1, Hoellkarbahn C2 and Sassgalunbahn C3",
+   "item": "Bergrestaurant Hoellboden / Hoellboden basin",
+   "verdict": "confirmed",
+   "correct_value": "All three lower stations are at 2141 m. BUT all three lifts are brand-new Doppelmayr D-Line 8-seat bubble chairs with heated seats (see 'missing'): C1 built 2025 (70 chairs, top 2379 m), C3 built 2025 (23 chairs, top 2280 m, only 348 m long), C2 built 2026 (89 chairs, top 2468 m).",
+   "sources": [
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter",
+    "https://www.schneehoehen.de/artikel/neue-sesselbahnen-ischgl-2025"
+   ]
+  },
+  {
+   "claim": "Snowpark and Funline are served by Velillbahn B1, a 6-seater, starting at Idalp",
+   "item": "Ischgl Snowpark / Velillbahn B1",
+   "verdict": "confirmed",
+   "correct_value": "B1 Velillbahn = 6-CLD/B (6-seat detachable chair with bubble), 1995. Park: two park areas, one funline, one bag jump, a speed line, 16 obstacles.",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://www.paznaun-ischgl.com/en/ischgl-snow-park_activity_100178213"
+   ]
+  },
+  {
+   "claim": "Greitspitzlift B4 is a T-bar",
+   "item": "Greitspitzlift B4",
+   "verdict": "confirmed",
+   "correct_value": "2-SL (two-person T-bar drag lift), built 1980 - the 'wire you hold on to' type the owner mentioned. Other drag lifts: O2 Blais Grondalift 2-SL, N5 Alp Trider Ecklift 2-SL, and single-person platter lifts B6, B7, G1, G2 Schwarzwasserlift, N3 Milolift, P1 Musellalift.",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "claim": "Piz Val Gronda cable car E5: 150-person cabin, opened December 2013",
+   "item": "Piz Val Gronda E5",
+   "verdict": "confirmed",
+   "correct_value": "150-ATW, 2013. Cabin colour (not in researcher's file): SILVER/light-grey box with large windows, two black vertical bands, a big RED 'E5' on the side, black hanger arm with white 'PIZ VAL GRONDA E5' lettering.",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://commons.wikimedia.org/wiki/File:Kabine_Piz-Val-Gronda-Bahn.jpg"
+   ]
+  },
+  {
+   "claim": "Alp Trider Sattel: top stations of the Samnaun double-decker cable car L1 (Twinliner) and of cable car L2",
+   "item": "Twinliner L1 / L2",
+   "verdict": "confirmed",
+   "correct_value": "L1 = double-decker aerial tramway (1995), valley 1778 m, top 2500 m, 3 towers; BOTH CABINS WERE REPLACED IN SUMMER 2026 (new ones 170 persons each; old ones were 180). L2 = 80-person aerial tramway from 1978. Old photos of the L1 cabins are therefore out of date.",
+   "sources": [
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "claim": "Customs post: Austrian customs places it at the ~2800 m Flimsattel",
+   "item": "Customs post",
+   "verdict": "confirmed",
+   "correct_value": "Austrian Finance Ministry press release (primary source): 'im Skigebiet Ischgl am rund 2.800 Meter hohen Flimsattel Oesterreichs hoechstgelegene Zollstelle'. Building look still not found.",
+   "sources": [
+    "https://www.bmf.gv.at/presse/pressemeldungen/2023/dezember/zoll-samnaun.html"
+   ]
+  },
+  {
+   "claim": "Speicherteich Viderboeden: heart-shaped, ~60,000 m3, built 2017/18",
+   "item": "Speicherteich Viderboeden",
+   "verdict": "confirmed",
+   "correct_value": "About 60,000 m3 total (usable ~52,000 m3), finished October 2017, in use from winter 2017/18. The 'heart' is also a figure of speech in the sources ('heart transplant' of the snow-making system) - the literal heart outline rests on the OSM polygon / official photo only.",
+   "sources": [
+    "https://www.schneehoehen.de/artikel/neuerungen-ischgl-samnaun-17-18-4237",
+    "https://www.ischgl.com/en/magazine/VIDEO-Reservoir-bond-Viderboden_bba_174471"
+   ]
+  },
+  {
+   "claim": "Piste 14a 'Lange Wand': up to 70 %, 1.8 km, 633 m vertical; 'Eleven' 11 km Greitspitz -> Ischgl, 1501 m vertical",
+   "item": "Lange Wand / Eleven",
+   "verdict": "unverifiable",
+   "correct_value": "Numbers match de.wikipedia, which is one of the researcher's own sources; no second independent source was checked. ischgl.com facilities page labels piste 13 as 'start piste Eleven' (on B4 and C5), so the chain starts on 13, not '13 or 14'.",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities"
+   ]
+  },
+  {
+   "claim": "Palinkopf: top of Palinkopfbahn D1, Zeblasbahn D2 and Gampenbahn E4 (station 2848 m); summit 2864 m",
+   "item": "Palinkopf",
+   "verdict": "confirmed",
+   "correct_value": "Summit 2864 m. Gampenbahn E4 top 2848 m; the resort gives the Palinkopfbahn D1 top as 2853 m - two slightly different station levels, not one.",
+   "sources": [
+    "https://www.ischgl.com/en/More/Silvrettaseilbahn-AG-the-company/Cable-cars-and-lifts/Palinkopf-D1",
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/facilities-at-a-glance/gampenbahn"
+   ]
+  },
+  {
+   "claim": "Idalp plateau: the two gondolas from the village (A1, A3) arrive and six lifts fan out; Hoellbodenbahn arrives there",
+   "item": "Idalp plateau",
+   "verdict": "wrong",
+   "correct_value": "A1 + A3 arriving at Idalp (2300-2320 m) is confirmed. But since winter 2025/26 the Hoellbodenbahn C1 no longer ends at Idalp: its new top station is about 500 m EAST of Idalp at 2379 m, between pistes 10 and 11, just above the plateau (moved on purpose to stop skier streams crossing at Idalp). Any layout taken from OSM/OpenSkiMap older than 2025 is out of date here.",
+   "sources": [
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter",
+    "https://www.schneehoehen.de/artikel/neue-sesselbahnen-ischgl-2025"
+   ]
+  },
+  {
+   "claim": "Alp Trida basin lifts: Flimsattelbahn N1, Visnitzbahn N2, Alp Trida Sattelbahn N6, Milolift N3",
+   "item": "Alp Trida",
+   "verdict": "confirmed",
+   "correct_value": "Names/codes right. Types: N1 4-seat bubble chair (1994), N2 8-seat heated bubble chair (2018/19), N6 6-seat bubble chair (2000), N3 one-person practice drag lift (1985). The list omits N5 Alp Trider Ecklift (2-person T-bar, 1991).",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities"
+   ]
+  },
+  {
+   "claim": "Bergrestaurant Idalp: large modern building with solar and heat-recovery units on the facade",
+   "item": "Bergrestaurant Idalp / Panorama",
+   "verdict": "confirmed",
+   "correct_value": "Solar + heat-recovery facade confirmed by a second tourism listing. A Commons photo of the Idalp station building shows a curved-roof station hall with brown wood/stone cladding and green garage doors beside the plateau; restaurant colour itself not confirmed.",
+   "sources": [
+    "https://www.tyrol.com/activities/food/restaurants/mountain-restaurant-idalp-panorama-restaurant",
+    "https://commons.wikimedia.org/wiki/File:Silvretta_Arena_%E2%80%93_Ischgl_in_%C3%96sterreich_-_10.jpg"
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "what": "Three brand-new 8-seat chairlifts at Hoellboden (2025 and 2026) - the file describes the old state",
+   "details": "Silvrettaseilbahn AG, EUR 50 M: HOELLBODEN C1 (2025, 8-CLD/B-H, 70 chairs, 12 towers, 2141 -> 2379 m, 1265 m, 4200 p/h), SASSGALUN C3 (2025, 23 chairs, 6 towers, 2141 -> 2280 m, 348 m, 3400 p/h; one line of the page still calls it a fixed 6-seater - conflicting), HOELLKAR C2 (2026, 89 chairs, 14 towers, 2141 -> 2468 m, 1650 m, 4200 p/h). All Doppelmayr D-Line with heated seats. VISUAL: Hoellkar C2 runs the whole 2026/27 season WITHOUT bubbles (wind problem, bubbles from 2027/28) - i.e. open 8-seat chairs. Printed mesh chair-backs: C1 'Top of the Mountain Concerts', C2 history of the company, C3 Silvretta Therme. Station roofs carry 1200 m2 of solar panels. Bubble/seat colours not stated anywhere.",
+   "sources": [
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter",
+    "https://www.schneehoehen.de/artikel/neue-sesselbahnen-ischgl-2025",
+    "https://www.schneehoehen.de/artikel/paznaun-neuigkeiten-winter-2026-2027"
+   ]
+  },
+  {
+   "what": "New Hoellbodenbahn C1 top station east of Idalp",
+   "details": "A new station building about 500 m east of Idalp at 2379 m, between pistes 10 and 11. Not in the places list.",
+   "sources": [
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter"
+   ]
+  },
+  {
+   "what": "Laret gondola L3 under construction on the Swiss side",
+   "details": "10-seat D-Line gondola Samnaun-Laret/Compatsch (1721 m) - mid station (1966 m) - Muller (2503 m, next to the Mullerbahn M2 top station); 3180 m long, 59 cabins, 20 towers; construction since May 2026, opening November 2027. In winter 2026/27 it is a visible building site (towers/stations) along valley run 60, which today has 'no lift at the bottom'.",
+   "sources": [
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter"
+   ]
+  },
+  {
+   "what": "Flimsattelbahn N1 has ORANGE bubbles",
+   "details": "Photo at the Flimjoch: 4-seat chairs with bright ORANGE transparent bubbles, grey lattice-head towers with white-wrapped shafts, over dark scree. This is the only lift colour that could be confirmed by eye in this pass; it also shows the Flimjoch is a broad scree saddle rather than a 'narrow rocky notch'.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Ischgl_-_Flimjoch_-_Flimsattelbahn_-BT-_01.jpg"
+   ]
+  },
+  {
+   "what": "Drag lifts and the Musella beginner area are not mentioned",
+   "details": "N5 Alp Trider Ecklift (2-person T-bar, 1991) at Alp Trida; P1 Musellalift (platter, 1984) with two magic carpets P2/P3 (2012) - the Samnaun village beginner area; O2 Blais Grondalift (T-bar, 1980) near Salaas; G1 Uebungslift Mathon.",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "what": "Idalp second magic carpet and practice lifts",
+   "details": "The file names only B9; there are two conveyor belts (B9 Uebungsareal, B10 Viderboeden, both 2011) and two practice platter lifts (B6 Velill, B7 Viderboeden).",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "what": "Skyfly intermediate stations and Kitzloch gorge",
+   "details": "Two intermediate stations on the forest slope; section 2 passes under the Kitzloch bridge and under the Fimbabahn line. Two riders fly side by side.",
+   "sources": [
+    "https://tourispo.de/magazin/ischgl-skyfly-die-neueste-attraktion-im-paznaun.htm"
+   ]
+  },
+  {
+   "what": "Small hydropower plant at Untere Velillalp",
+   "details": "Built into the existing snow-making pump station P10 (summer 2025), 246 kW. A small technical building in the Velill valley.",
+   "sources": [
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter"
+   ]
+  },
+  {
+   "what": "Typical chair look on the Idalp slopes",
+   "details": "Photos from Idalp show the bubble chairs with DARK (smoke-grey/black) bubbles and red-topped tower/piste poles; orange safety cushions at netted piste edges; brown wind/snow fences along the plateau edge.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Silvretta_Arena_%E2%80%93_Ischgl_in_%C3%96sterreich_-_5.jpg",
+    "https://commons.wikimedia.org/wiki/File:Silvretta_Arena_%E2%80%93_Ischgl_in_%C3%96sterreich_-_10.jpg"
+   ]
+  }
+ ]
+}

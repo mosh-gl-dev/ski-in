@@ -1,0 +1,527 @@
+{
+ "key": "ax",
+ "id": "83fa4638eb2d",
+ "title": "Ax 3 Domaines",
+ "he": "אקס 3 דומיין",
+ "km": 50.9,
+ "also": [
+  "Ax-les-Thermes",
+  "Bonascre",
+  "Ax Bonascre",
+  "Saquet"
+ ],
+ "villages": [
+  "Ax-les-Thermes",
+  "Mérens-les-Vals",
+  "Savignac-Les-Ormeaux"
+ ],
+ "web": null,
+ "middle": [
+  42.68698,
+  1.81103
+ ],
+ "heights_m": [
+  715.4,
+  2345.2
+ ],
+ "box": {
+  "south": 42.6552,
+  "north": 42.7188,
+  "west": 1.7849,
+  "east": 1.8372
+ },
+ "lifts": [
+  {
+   "name": "Baou",
+   "ref": null,
+   "type": "gondola",
+   "seats": 16,
+   "bubble": null,
+   "status": "operating",
+   "m": 2776,
+   "from_m": 715,
+   "to_m": 1376,
+   "a": [
+    42.71877,
+    1.83718
+   ],
+   "b": [
+    42.70115,
+    1.81316
+   ]
+  },
+  {
+   "name": "Bonascre-Le Saquet",
+   "ref": null,
+   "type": "gondola",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 2594,
+   "from_m": 1390,
+   "to_m": 2010,
+   "a": [
+    42.69911,
+    1.81217
+   ],
+   "b": [
+    42.67853,
+    1.7973
+   ]
+  },
+  {
+   "name": "Lièvre Blanc",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 2566,
+   "from_m": 1386,
+   "to_m": 2001,
+   "a": [
+    42.69921,
+    1.8118
+   ],
+   "b": [
+    42.67894,
+    1.79689
+   ]
+  },
+  {
+   "name": "Rebenty",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 1750,
+   "from_m": 1810,
+   "to_m": 2345,
+   "a": [
+    42.66287,
+    1.80823
+   ],
+   "b": [
+    42.65894,
+    1.78754
+   ]
+  },
+  {
+   "name": "Tute",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1242,
+   "from_m": 1860,
+   "to_m": 2295,
+   "a": [
+    42.67461,
+    1.79161
+   ],
+   "b": [
+    42.66347,
+    1.79094
+   ]
+  },
+  {
+   "name": "Ours",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1164,
+   "from_m": 1963,
+   "to_m": 2295,
+   "a": [
+    42.67378,
+    1.79507
+   ],
+   "b": [
+    42.66368,
+    1.79139
+   ]
+  },
+  {
+   "name": "Savis II",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1110,
+   "from_m": 1557,
+   "to_m": 1949,
+   "a": [
+    42.67317,
+    1.81275
+   ],
+   "b": [
+    42.66396,
+    1.81794
+   ]
+  },
+  {
+   "name": "Bisorne",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1075,
+   "from_m": 1557,
+   "to_m": 2037,
+   "a": [
+    42.67324,
+    1.8124
+   ],
+   "b": [
+    42.67513,
+    1.79952
+   ]
+  },
+  {
+   "name": "Mansèdre",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 926,
+   "from_m": 1646,
+   "to_m": 2020,
+   "a": [
+    42.67921,
+    1.80976
+   ],
+   "b": [
+    42.67733,
+    1.79874
+   ]
+  },
+  {
+   "name": "Lusclade",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 864,
+   "from_m": 1391,
+   "to_m": 1564,
+   "a": [
+    42.69867,
+    1.81374
+   ],
+   "b": [
+    42.69211,
+    1.80867
+   ]
+  },
+  {
+   "name": "Orry",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 842,
+   "from_m": 1942,
+   "to_m": 2137,
+   "a": [
+    42.65978,
+    1.80238
+   ],
+   "b": [
+    42.6566,
+    1.79327
+   ]
+  },
+  {
+   "name": "Ours",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 497,
+   "from_m": 1963,
+   "to_m": 2010,
+   "a": [
+    42.67378,
+    1.79507
+   ],
+   "b": [
+    42.67801,
+    1.79702
+   ]
+  },
+  {
+   "name": "Casse",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 485,
+   "from_m": 1963,
+   "to_m": 2103,
+   "a": [
+    42.67356,
+    1.79486
+   ],
+   "b": [
+    42.66969,
+    1.79759
+   ]
+  },
+  {
+   "name": "Col",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 371,
+   "from_m": 1976,
+   "to_m": 2049,
+   "a": [
+    42.6738,
+    1.7957
+   ],
+   "b": [
+    42.67317,
+    1.80016
+   ]
+  },
+  {
+   "name": "Chalets",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 336,
+   "from_m": 1975,
+   "to_m": 2040,
+   "a": [
+    42.67385,
+    1.7957
+   ],
+   "b": [
+    42.67468,
+    1.79964
+   ]
+  },
+  {
+   "name": "Lisière",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 286,
+   "from_m": 1391,
+   "to_m": 1455,
+   "a": [
+    42.69868,
+    1.81368
+   ],
+   "b": [
+    42.69618,
+    1.81287
+   ]
+  },
+  {
+   "name": "Flocon",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 128,
+   "from_m": 2007,
+   "to_m": 2020,
+   "a": [
+    42.67621,
+    1.79747
+   ],
+   "b": [
+    42.67727,
+    1.79808
+   ]
+  },
+  {
+   "name": "Gypaète",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 127,
+   "from_m": 1380,
+   "to_m": 1392,
+   "a": [
+    42.6998,
+    1.81431
+   ],
+   "b": [
+    42.6989,
+    1.81335
+   ]
+  },
+  {
+   "name": "École",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 116,
+   "from_m": 2001,
+   "to_m": 2021,
+   "a": [
+    42.67575,
+    1.79708
+   ],
+   "b": [
+    42.67614,
+    1.7984
+   ]
+  },
+  {
+   "name": "Ariane",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 58,
+   "from_m": 2023,
+   "to_m": 2022,
+   "a": [
+    42.67656,
+    1.79867
+   ],
+   "b": [
+    42.67708,
+    1.79855
+   ]
+  },
+  {
+   "name": "Bulle",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 48,
+   "from_m": 1382,
+   "to_m": 1386,
+   "a": [
+    42.7001,
+    1.81368
+   ],
+   "b": [
+    42.69974,
+    1.81335
+   ]
+  },
+  {
+   "name": "Desman",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 40,
+   "from_m": 1388,
+   "to_m": 1391,
+   "a": [
+    42.69953,
+    1.8132
+   ],
+   "b": [
+    42.69924,
+    1.81292
+   ]
+  },
+  {
+   "name": "Ourson",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 19,
+   "from_m": 1379,
+   "to_m": 1380,
+   "a": [
+    42.69965,
+    1.81452
+   ],
+   "b": [
+    42.69952,
+    1.81437
+   ]
+  },
+  {
+   "name": "Piou Piou",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 17,
+   "from_m": 1378,
+   "to_m": 1379,
+   "a": [
+    42.69965,
+    1.8147
+   ],
+   "b": [
+    42.69954,
+    1.81456
+   ]
+  }
+ ],
+ "runs": [
+  "Berger (intermediate)",
+  "Bisorne (intermediate)",
+  "Bonascre (easy)",
+  "Boulevard de la Griole Bas (novice)",
+  "Boulevard de la Griole Haut (novice)",
+  "Carroutch (intermediate)",
+  "Casse (easy)",
+  "Chalet (novice)",
+  "Combes (intermediate)",
+  "Competition (intermediate)",
+  "Coq (intermediate)",
+  "Corniche (easy)",
+  "Couillade (advanced)",
+  "Espace évolution (novice)",
+  "Estagnole (easy)",
+  "Fontfrede (easy)",
+  "Gentiane (novice)",
+  "Jonction Savis (easy)",
+  "Le Mur (advanced)",
+  "Manseille (easy)",
+  "Mansèdre (advanced)",
+  "Olympique (advanced)",
+  "Orry (intermediate)",
+  "Ours (intermediate)",
+  "Ourson (easy)",
+  "Prat (easy)",
+  "Pylônes (intermediate)",
+  "Ronde des marmottes (novice)",
+  "Sapins (easy)",
+  "Saquet (novice)",
+  "Savis (easy)",
+  "Tremplin (intermediate)",
+  "Trois Jasses (novice)",
+  "Tute (advanced)"
+ ]
+}

@@ -11,10 +11,10 @@
     <string name="trk_notif_title_nofix">SkiIn – אין קליטת GPS כרגע</string>
     <string name="trk_notif_title_problem">SkiIn – המעקב לא פועל, הקישו לתיקון</string>
     <string name="trk_notif_text_fast">היום %1$d נקודות · אחרונה %2$s</string>
-    <string name="trk_notif_text_slow">היום %1$d נקודות · אחרונה %2$s · במנוחה (כל 15 שניות)</string>
+    <string name="trk_notif_text_slow">היום %1$d נקודות · אחרונה %2$s · במנוחה (פעם ב-10 דקות)</string>
     <string name="trk_zone_inside">באתר %1$s</string>
-    <string name="trk_zone_near">ליד %1$s · דגימה מלאה</string>
-    <string name="trk_zone_far">מחוץ לאתרי סקי · דגימה דלילה (כל דקה)</string>
+    <string name="trk_zone_near">ליד %1$s · פעם ב-10 דקות</string>
+    <string name="trk_zone_far">מחוץ לאתרי סקי · פעם ב-10 דקות</string>
     <string name="trk_notif_text_waiting">היום %1$d נקודות · ממתין לנקודה ראשונה</string>
 
     <!-- "Tracking is NOT working" alert -->

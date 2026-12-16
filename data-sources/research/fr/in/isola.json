@@ -1,0 +1,462 @@
+{
+ "key": "isola",
+ "id": "4559a5d7b186",
+ "title": "Isola 2000",
+ "he": "איזולה 2000",
+ "km": 52.8,
+ "also": [
+  "Isola",
+  "Stations du Mercantour"
+ ],
+ "villages": [
+  "Isola",
+  "Valdeblore"
+ ],
+ "web": "https://www.isola2000.com/",
+ "middle": [
+  44.18717,
+  7.14784
+ ],
+ "heights_m": [
+  1827.2,
+  2601
+ ],
+ "box": {
+  "south": 44.171,
+  "north": 44.2034,
+  "west": 7.1179,
+  "east": 7.1777
+ },
+ "lifts": [
+  {
+   "name": "Valette",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1923,
+   "from_m": 1853,
+   "to_m": 2345,
+   "a": [
+    44.19116,
+    7.13638
+   ],
+   "b": [
+    44.17525,
+    7.14575
+   ]
+  },
+  {
+   "name": "Mercantour",
+   "ref": null,
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 1544,
+   "from_m": 1915,
+   "to_m": 2345,
+   "a": [
+    44.18946,
+    7.14976
+   ],
+   "b": [
+    44.17559,
+    7.14958
+   ]
+  },
+  {
+   "name": "Roubines",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1535,
+   "from_m": 2026,
+   "to_m": 2238,
+   "a": [
+    44.18314,
+    7.16024
+   ],
+   "b": [
+    44.17758,
+    7.17652
+   ]
+  },
+  {
+   "name": "Lombarde",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1525,
+   "from_m": 1919,
+   "to_m": 2367,
+   "a": [
+    44.18942,
+    7.15083
+   ],
+   "b": [
+    44.20307,
+    7.15257
+   ]
+  },
+  {
+   "name": "Saint-Sauveur",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1312,
+   "from_m": 2109,
+   "to_m": 2424,
+   "a": [
+    44.18211,
+    7.13925
+   ],
+   "b": [
+    44.17276,
+    7.12967
+   ]
+  },
+  {
+   "name": "Méné",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1170,
+   "from_m": 1828,
+   "to_m": 2325,
+   "a": [
+    44.19308,
+    7.1326
+   ],
+   "b": [
+    44.19027,
+    7.11848
+   ]
+  },
+  {
+   "name": "Combe Grosse",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1126,
+   "from_m": 1918,
+   "to_m": 2288,
+   "a": [
+    44.18929,
+    7.1511
+   ],
+   "b": [
+    44.19122,
+    7.16495
+   ]
+  },
+  {
+   "name": "Merlier",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1122,
+   "from_m": 1992,
+   "to_m": 2340,
+   "a": [
+    44.18668,
+    7.13469
+   ],
+   "b": [
+    44.17965,
+    7.12463
+   ]
+  },
+  {
+   "name": "Pelevos",
+   "ref": null,
+   "type": "gondola",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1000,
+   "from_m": 2013,
+   "to_m": 2311,
+   "a": [
+    44.18472,
+    7.1596
+   ],
+   "b": [
+    44.17626,
+    7.15541
+   ]
+  },
+  {
+   "name": "Grande Combe",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 903,
+   "from_m": 2279,
+   "to_m": 2473,
+   "a": [
+    44.19136,
+    7.16645
+   ],
+   "b": [
+    44.19811,
+    7.17143
+   ]
+  },
+  {
+   "name": "Belvédère",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 892,
+   "from_m": 2026,
+   "to_m": 2167,
+   "a": [
+    44.1833,
+    7.1602
+   ],
+   "b": [
+    44.18296,
+    7.17073
+   ]
+  },
+  {
+   "name": "Parcs",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 825,
+   "from_m": 2049,
+   "to_m": 2309,
+   "a": [
+    44.18003,
+    7.16259
+   ],
+   "b": [
+    44.17417,
+    7.15706
+   ]
+  },
+  {
+   "name": "Front de Neige 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 735,
+   "from_m": 1983,
+   "to_m": 2057,
+   "a": [
+    44.18532,
+    7.15649
+   ],
+   "b": [
+    44.18073,
+    7.16307
+   ]
+  },
+  {
+   "name": "Marmottes",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 633,
+   "from_m": 2180,
+   "to_m": 2346,
+   "a": [
+    44.18098,
+    7.15192
+   ],
+   "b": [
+    44.17548,
+    7.1499
+   ]
+  },
+  {
+   "name": "Chastillon",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 559,
+   "from_m": 1921,
+   "to_m": 1985,
+   "a": [
+    44.18896,
+    7.15151
+   ],
+   "b": [
+    44.18585,
+    7.15683
+   ]
+  },
+  {
+   "name": "Sistron",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 382,
+   "from_m": 2425,
+   "to_m": 2601,
+   "a": [
+    44.17283,
+    7.12929
+   ],
+   "b": [
+    44.17322,
+    7.12454
+   ]
+  },
+  {
+   "name": "Plateau",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 352,
+   "from_m": 2236,
+   "to_m": 2310,
+   "a": [
+    44.17483,
+    7.16143
+   ],
+   "b": [
+    44.17168,
+    7.16111
+   ]
+  },
+  {
+   "name": "Front de neige 1",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 175,
+   "from_m": 2000,
+   "to_m": 2018,
+   "a": [
+    44.18466,
+    7.15809
+   ],
+   "b": [
+    44.18356,
+    7.15966
+   ]
+  },
+  {
+   "name": "Front de neige 2",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 175,
+   "from_m": 2000,
+   "to_m": 2018,
+   "a": [
+    44.18465,
+    7.15807
+   ],
+   "b": [
+    44.18354,
+    7.15963
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 150,
+   "from_m": 2011,
+   "to_m": 2063,
+   "a": [
+    44.18587,
+    7.15941
+   ],
+   "b": [
+    44.18721,
+    7.15958
+   ]
+  }
+ ],
+ "runs": [
+  "Access Geniserie (novice)",
+  "Access Mene (novice)",
+  "Avenue (easy)",
+  "Bartavelle Bas (intermediate)",
+  "Bartavelle Haut (intermediate)",
+  "Blanchon (intermediate)",
+  "Boulevarde (novice)",
+  "Cabane (easy)",
+  "Calada (intermediate)",
+  "Chamois Chapland (easy)",
+  "Chapelle (easy)",
+  "Chastillon (novice)",
+  "Chevrette (easy)",
+  "Clairière (easy)",
+  "Cloutas (intermediate)",
+  "Combe (easy)",
+  "Coq (intermediate)",
+  "Cuggia (easy)",
+  "Ecureuil (easy)",
+  "Espace Tony's Snowland (intermediate)",
+  "Front de neige (novice)",
+  "Grand Tour (novice)",
+  "Grizli (easy)",
+  "Gypaète (intermediate)",
+  "Géant (intermediate)",
+  "Jo Martin (easy)",
+  "Le Lac (novice)",
+  "Levant (freeride)",
+  "Lou Mesclun (advanced)",
+  "Louveteau (novice)",
+  "Marano (easy)",
+  "Merlier (intermediate)",
+  "Morisset (advanced)",
+  "Myrtilles (intermediate)",
+  "Mélèzes (intermediate)",
+  "Panettone (easy)",
+  "Petit Parc (easy)",
+  "Plateau (novice)",
+  "Saint-Sauveur (easy)",
+  "Sapins (intermediate)",
+  "Sierra (easy)",
+  "Sistron (intermediate)",
+  "Stade Slalom (intermediate)",
+  "Super Vallon (advanced)",
+  "SuperVallon (advanced)",
+  "Tetras (easy)",
+  "Vallon (easy)",
+  "Verps (easy)"
+ ]
+}

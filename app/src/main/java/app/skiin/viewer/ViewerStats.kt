@@ -233,7 +233,9 @@ internal class ViewerStats(
                     val pts = AppDatabase.get(app).points().lastPointsForDevice(id, 8)
                     if (pts.isNotEmpty()) {
                         val p = pts[0]
-                        val fresh = debug || System.currentTimeMillis() - p.timeMs < LIVE_MAX_AGE_MS
+                        // (whoever stands still records one fix in ten minutes: that one stays true until he moves)
+                        val age = System.currentTimeMillis() - p.timeMs
+                        val fresh = debug || age < LIVE_MAX_AGE_MS || (age < STILL_MAX_AGE_MS && (p.speed ?: 1.0) < 1.0)
                         if (fresh) {
                             speed = SkiStats.liveSpeed(
                                 LongArray(pts.size) { pts[it].timeMs },
@@ -728,6 +730,7 @@ internal class ViewerStats(
 
     companion object {
         private const val LIVE_MAX_AGE_MS = 45_000L
+        private const val STILL_MAX_AGE_MS = 12 * 60_000L
         private const val GHOST_ID = "~replay"
         /** How far ahead of the replayed skier the chase camera aims, seconds (its own easing time). */
         private const val CHASE_LEAD_S = 0.32f

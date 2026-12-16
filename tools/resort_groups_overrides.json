@@ -263,6 +263,433 @@
    "he": "סן איסידרו",
    "why": "Salencias is the fourth sector of the same San Isidro resort (Cebolledo, Requejines, Riopinos, Salencias): one operator, one piste map, one ticket; listed apart only because of a mapping gap at the pass road.",
    "src": "west_eu"
+  },
+  {
+   "space": true,
+   "sites": [
+    "811c3d141c34",
+    "c2e25f183896",
+    "549e42a1947a",
+    "74983f35df9c",
+    "9fa503e01293",
+    "90c1e1f5d58a",
+    "e8c73641eb8f"
+   ],
+   "title": "Chamonix Mont-Blanc",
+   "he": "שמוני מון בלאן",
+   "why": "one valley, one pass (Mont Blanc Unlimited), valley bus and train; gaps 1-6 km",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "space": true,
+   "sites": [
+    "Megève – Saint-Gervais (Evasion Mont Blanc)",
+    "Les Contamines-Montjoie"
+   ],
+   "title": "Megève – Saint-Gervais – Les Contamines (Evasion Mont Blanc)",
+   "he": "מז'ב – סן ז'רווה – לה קונטמין",
+   "why": "a leftover of the same linked area, gap 0",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "space": true,
+   "sites": [
+    "9d25d2f6f6ff",
+    "9509b260730e"
+   ],
+   "title": "Aravis (La Clusaz – Manigod – Le Grand-Bornand)",
+   "he": "ארוויס (לה קלוזה – לה גרן בורנן)",
+   "why": "Aravis pass, ski bus, 4 km apart",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "space": true,
+   "sites": [
+    "a98450bbc10a",
+    "0ad703f12fe6",
+    "0384509045c3",
+    "a3ab1df78508"
+   ],
+   "title": "Haute Maurienne Vanoise (Val Cenis – Aussois – La Norma – Valfréjus)",
+   "he": "הוט מוריין ונואז (ואל סניס – אוסואה – לה נורמה)",
+   "why": "one valley, one pass; gaps 0-3.5 km",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "space": true,
+   "sites": [
+    "af33ac8796d8",
+    "adffd37ad7cf",
+    "99b4ce8920d0"
+   ],
+   "title": "Les Deux Alpes – La Grave – La Meije",
+   "he": "לה דז אלפ – לה גראב – לה מז'",
+   "why": "they meet on the Girose / Mont-de-Lans glacier; gaps 1-2 km",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "space": true,
+   "sites": [
+    "18ee1cd30a44",
+    "d2ea489c8423"
+   ],
+   "title": "Les Karellis – Albiez-Montrond",
+   "he": "לה קרליס – אלבייה",
+   "why": "1 km apart, two sides of one ridge",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "space": true,
+   "sites": [
+    "d60739673e31",
+    "deecc681ee88"
+   ],
+   "title": "Pra Loup – Val d'Allos",
+   "he": "פרה לו – ואל ד'אלוס",
+   "why": "one Val d'Allos pass; 5 km",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "space": true,
+   "sites": [
+    "87fb95a8b94f",
+    "e3e23edb4f2d",
+    "25d5b633bc3a",
+    "8897f50bddce",
+    "ea714d3affd7"
+   ],
+   "title": "Queyras",
+   "he": "קיירה",
+   "why": "one operator and pass in one regional park",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "space": true,
+   "sites": [
+    "8566b163ed17",
+    "70a1fcb4f2ea"
+   ],
+   "title": "Puy-Saint-Vincent – Vallouise",
+   "he": "פואי סן ונסן – ואלואיז",
+   "why": "one valley, 2 km",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "space": true,
+   "sites": [
+    "a9af650fd287",
+    "147f2f4890aa"
+   ],
+   "title": "Les Orres – Crévoux",
+   "he": "לז אור – קרבו",
+   "why": "neighbour valleys above Embrun, 4 km",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "space": true,
+   "sites": [
+    "9acf48df7640",
+    "2143560cf21c"
+   ],
+   "title": "Valberg – Beuil – Roubion",
+   "he": "ואלברג – רוביון",
+   "why": "3 km",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "space": true,
+   "sites": [
+    "ee003902a411",
+    "78969c2b4fd2"
+   ],
+   "title": "Orcières Merlette – Serre Eyraud",
+   "he": "אורסייר מרלט",
+   "why": "one commune, 3 km",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "space": true,
+   "sites": [
+    "479ba204c92f",
+    "2f25faa78feb",
+    "990418c14686",
+    "8b0df52350cd"
+   ],
+   "title": "Champsaur (Ancelle – Saint-Léger – Chaillol – Laye)",
+   "he": "שאנסור (אנסל – סן לז'ה – שאיול)",
+   "why": "the village resorts of one valley",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "space": true,
+   "sites": [
+    "5334737b7ec9",
+    "95b19ccf08d9"
+   ],
+   "title": "Blanche Serre-Ponçon (Montclar – Chabanon)",
+   "he": "מונקלאר – שבאנון",
+   "why": "one valley (La Blanche), 7 km",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "space": true,
+   "sites": [
+    "95bf86d964d5",
+    "2ec4b6315451",
+    "43e4b2a38c25",
+    "3d5fb1b6fc7a",
+    "66882513b055",
+    "01992af77774"
+   ],
+   "title": "Vercors – Quatre Montagnes (Villard-de-Lans – Autrans)",
+   "he": "ורקור (וילאר דה לאנס – לאנס – אוטרן)",
+   "why": "the four villages of one plateau; gaps 1-7 km",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "space": true,
+   "sites": [
+    "af6b882ac41f",
+    "b55a0a89ea61",
+    "68872829a227",
+    "6ee3f9f89252",
+    "103ef760daaf",
+    "c733417145f5"
+   ],
+   "title": "Chartreuse (Saint-Pierre – Col de Marcieu – Les Entremonts)",
+   "he": "שארטרז",
+   "why": "village hills of one massif",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "space": true,
+   "sites": [
+    "6737c4c114ef",
+    "c4bc9e502c92",
+    "36c68cbe39d7",
+    "fe046584ffe4",
+    "7920841b66db"
+   ],
+   "title": "Bauges (Les Aillons-Margériaz – Savoie Grand Revard)",
+   "he": "בוז' (לז איון-מרז'ריאז – גראן רבאר)",
+   "why": "gaps 0.5-5 km",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "space": true,
+   "sites": [
+    "66fe0a03366c",
+    "11832c7a7ece"
+   ],
+   "title": "Thollon-les-Mémises – Bernex",
+   "he": "טולון – ברנה",
+   "why": "3 km, both above Evian",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "space": true,
+   "sites": [
+    "c06d33d631e7",
+    "125ff435bad9",
+    "4689508f6e68",
+    "f5137bdfe653"
+   ],
+   "title": "Mont-Saxonnex – Romme – Le Reposoir",
+   "he": "מון סקסונה – לה רפוזואר",
+   "why": "gaps 2-4 km",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "space": true,
+   "sites": [
+    "acb321ce4a8a",
+    "55041c83f35b"
+   ],
+   "title": "Les Rousses – La Serra",
+   "he": "לה רוס",
+   "why": "one operator and pass",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "space": true,
+   "sites": [
+    "ccc746f2667f",
+    "f774b8318648",
+    "9da35ecea070",
+    "ee300ed8a01d"
+   ],
+   "title": "Monts Jura (Crozet – Lélex – Mijoux – La Faucille)",
+   "he": "מון ז'ורה",
+   "why": "one brand and pass",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "space": true,
+   "sites": [
+    "e71f38c93183",
+    "29b5bb0bf498"
+   ],
+   "title": "Plateau de Retord – Terre Ronde",
+   "he": "פלאטו דה רטור",
+   "why": "one plateau, 7 km",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "space": true,
+   "sites": [
+    "d236ed32322d",
+    "145860b8954e",
+    "5d118c293869"
+   ],
+   "title": "Métabief – Les Fourgs",
+   "he": "מטאבייף",
+   "why": "one ridge of the Haut-Doubs",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "space": true,
+   "sites": [
+    "39ebb06ee898",
+    "04072a01c78f",
+    "1b78813f8080",
+    "26d7de5727d3",
+    "fd61f234d191",
+    "1bbe21f21ea0",
+    "0bc09a2ee59d",
+    "785e6ef2c5b7",
+    "af247241818f"
+   ],
+   "title": "Hautes Vosges (La Bresse – Gérardmer – Le Markstein)",
+   "he": "הוט ווז' (לה ברס – ז'רארמה – מרקשטיין)",
+   "why": "a chain along the Route des Cretes; gaps 1-6 km",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "space": true,
+   "sites": [
+    "4175d28f56d5",
+    "5ac814674423",
+    "e10b3ea9518b"
+   ],
+   "title": "Ballon d'Alsace – La Planche des Belles Filles",
+   "he": "באלון ד'אלזס",
+   "why": "gaps 5-6 km",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "space": true,
+   "sites": [
+    "a0f450936ff8",
+    "07c239c88ce4"
+   ],
+   "title": "Lac Blanc – Col des Bagenelles",
+   "he": "לאק בלאן",
+   "why": "6 km",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "space": true,
+   "sites": [
+    "62c27b75598f",
+    "2a552e78bc54"
+   ],
+   "title": "Massif du Sancy (Super-Besse – Le Mont-Dore – Chastreix)",
+   "he": "מאסיף דו סנסי (סופר בס – מון דור)",
+   "why": "1 km, round one volcano",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "space": true,
+   "sites": [
+    "3631c4ad99b2",
+    "12de96e85fe2",
+    "b3ef57a40df5",
+    "5acfcabcd67d"
+   ],
+   "title": "Aubrac (Laguiole – Brameloup – Saint-Urcize)",
+   "he": "אוברק",
+   "why": "one plateau; gaps 3-7 km",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "space": true,
+   "sites": [
+    "81468bc0ea54",
+    "7133e35c22a8"
+   ],
+   "title": "Mont Ventoux",
+   "he": "מון ונטו",
+   "why": "two sides of one summit",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "space": true,
+   "sites": [
+    "8dda5f550534",
+    "c19c24ea55e2",
+    "9406b231b825",
+    "e1de3becf350",
+    "337b9125cb6b"
+   ],
+   "title": "Neiges Catalanes (Font-Romeu – Les Angles – Cambre d'Aze)",
+   "he": "פון רומיי – לז אנגל",
+   "why": "one plateau (Cerdagne - Capcir); gaps 2-6 km",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "space": true,
+   "sites": [
+    "1ef46e0c699f",
+    "26bfeec57b2c"
+   ],
+   "title": "Ascou – Mijanès-Donezan",
+   "he": "אסקו – מיז'אנס",
+   "why": "two sides of the Col de Pailheres, 2 km",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "space": true,
+   "sites": [
+    "8bc3da8d9288",
+    "272629b4854f"
+   ],
+   "title": "Peyragudes – Val Louron",
+   "he": "פיירגוד – ואל לורון",
+   "why": "one valley, 2 km",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "space": true,
+   "sites": [
+    "a7b5fa452834",
+    "32045345635f"
+   ],
+   "title": "Cauterets",
+   "he": "קוטרה",
+   "why": "one town and pass",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "space": true,
+   "sites": [
+    "e6425367f04c",
+    "bcca18a647c4"
+   ],
+   "title": "Gourette – Artouste",
+   "he": "גורט – ארטוסט",
+   "why": "one valley (Ossau), 4 km",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "space": true,
+   "sites": [
+    "6a1c0d319366",
+    "0c81a0ade724"
+   ],
+   "title": "Corse (Val d'Ese – Ghisoni)",
+   "he": "קורסיקה (ואל ד'אז – גיזוני)",
+   "why": "7 km",
+   "src": "fr spaces 2026-12-16"
   }
  ],
  "rename": [
@@ -8429,7 +8856,7 @@
   {
    "site": "4b3b0aaece76",
    "title": null,
-   "he": null,
+   "he": "אלפ דו גראן סר",
    "alias": [
     "Alpe du Grand Serre",
     "La Morte"
@@ -8600,7 +9027,7 @@
   {
    "site": "cfd017cc873a",
    "title": null,
-   "he": null,
+   "he": "לוז-ארדידן",
    "alias": [
     "Luz-Saint-Sauveur",
     "Luz Ardiden"
@@ -8656,14 +9083,14 @@
   {
    "site": "02ad68e7f5b3",
    "title": "Col de Rousset",
-   "he": null,
+   "he": "קול דה רוסה",
    "alias": [],
    "src": "fr"
   },
   {
    "site": "59eacb622b30",
    "title": "Les Brasses",
-   "he": null,
+   "he": "לה בראס",
    "alias": [
     "Massif des Brasses",
     "Bogève",
@@ -8693,7 +9120,7 @@
   {
    "site": "02ce1f1cd5fe",
    "title": "Passy Plaine-Joux",
-   "he": null,
+   "he": "פסי פלן-ז'ו",
    "alias": [
     "Plaine Joux",
     "Passy"
@@ -8712,7 +9139,7 @@
   {
    "site": "e89fb27ca08d",
    "title": "Le Bleymard – Mont Lozère",
-   "he": null,
+   "he": "לה בליימאר – מון לוזר",
    "alias": [
     "Mont Lozère",
     "Bleymard"
@@ -8731,7 +9158,7 @@
   {
    "site": "6fd1248fb890",
    "title": "Col d'Ornon",
-   "he": null,
+   "he": "קול ד'אורנון",
    "alias": [],
    "src": "fr"
   },
@@ -8754,7 +9181,7 @@
   {
    "site": "e407190c6c97",
    "title": "Prat Peyrot – Mont Aigoual",
-   "he": null,
+   "he": "פרה פיירו – מון אגואל",
    "alias": [
     "Mont Aigoual",
     "Prat-Peyrot"
@@ -14860,6 +15287,116 @@
     "Black Forest"
    ],
    "src": "west_eu"
+  },
+  {
+   "site": "9a4f1b4391fe",
+   "he": "גוזה",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "site": "a76c89ed7f70",
+   "he": "פורטה-פויימורן",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "site": "ddee626fe590",
+   "he": "הירמנטז – לז אבר",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "site": "be0e041a2f3b",
+   "he": "לה קולה ד'אלוואר",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "site": "020a1538fce6",
+   "he": "גראוליר לה נז'",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "site": "6e9515b9ce97",
+   "he": "גווארני – ז'דר",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "site": "d6b29a1ad28a",
+   "he": "לודיברג",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "site": "7fe4bf76c2ed",
+   "he": "סנט אן לה קונדמין",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "site": "db8e874d1e1e",
+   "he": "פון ד'אורל",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "site": "86e0730a99c0",
+   "he": "מון ד'אולם",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "site": "7ad15d551a92",
+   "he": "לה סמנוז",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "site": "ad572a0f30bb",
+   "he": "גרס אן ורקור",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "site": "4f5669dfbaad",
+   "he": "לה קולמיאן",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "site": "583fc15ff973",
+   "he": "לה מורטיס",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "site": "b2625a0e6d8d",
+   "he": "ראלון",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "site": "a7e1e7368868",
+   "he": "שאלמזל",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "site": "98ccae3a1862",
+   "he": "אוטאקאם",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "site": "36ada4a27a10",
+   "he": "שאן דו פו",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "site": "68bf27b5e8e0",
+   "he": "קמורק",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "site": "2f20f58ead14",
+   "he": "לוס לה ז'ארז'אט",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "site": "6fba0af0b7ab",
+   "he": "לז אסטאבל",
+   "src": "fr spaces 2026-12-16"
+  },
+  {
+   "site": "9b4176775592",
+   "he": "מוט",
+   "src": "fr spaces 2026-12-16"
   }
  ],
  "destinations": [

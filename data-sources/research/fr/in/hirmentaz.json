@@ -1,0 +1,424 @@
+{
+ "key": "hirmentaz",
+ "id": "ddee626fe590",
+ "title": "Hirmentaz - Les Habères",
+ "he": "הירמנטז – לז אבר",
+ "km": 24.4,
+ "also": [],
+ "villages": [
+  "Bellevaux",
+  "Habère-Lullin",
+  "Habère-Poche",
+  "Lullin",
+  "Mégevette"
+ ],
+ "web": "https://hirmentaz-bellevaux.com/",
+ "middle": [
+  46.23855,
+  6.49114
+ ],
+ "heights_m": [
+  940,
+  1604.4
+ ],
+ "box": {
+  "south": 46.2287,
+  "north": 46.2484,
+  "west": 6.4697,
+  "east": 6.5126
+ },
+ "lifts": [
+  {
+   "name": "Incarnes",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1193,
+   "from_m": 1252,
+   "to_m": 1506,
+   "a": [
+    46.24442,
+    6.50548
+   ],
+   "b": [
+    46.23739,
+    6.49386
+   ]
+  },
+  {
+   "name": "Cheneau",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1191,
+   "from_m": 1225,
+   "to_m": 1480,
+   "a": [
+    46.24444,
+    6.50693
+   ],
+   "b": [
+    46.23557,
+    6.4983
+   ]
+  },
+  {
+   "name": "Crêtes",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 859,
+   "from_m": 1112,
+   "to_m": 1517,
+   "a": [
+    46.2416,
+    6.48442
+   ],
+   "b": [
+    46.237,
+    6.49338
+   ]
+  },
+  {
+   "name": "Mottaz",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 813,
+   "from_m": 1248,
+   "to_m": 1412,
+   "a": [
+    46.2434,
+    6.50769
+   ],
+   "b": [
+    46.2361,
+    6.50743
+   ]
+  },
+  {
+   "name": "Darandet",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 773,
+   "from_m": 943,
+   "to_m": 1160,
+   "a": [
+    46.24456,
+    6.47126
+   ],
+   "b": [
+    46.23816,
+    6.47516
+   ]
+  },
+  {
+   "name": "Ouergnes",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 507,
+   "from_m": 1484,
+   "to_m": 1602,
+   "a": [
+    46.23295,
+    6.49259
+   ],
+   "b": [
+    46.22924,
+    6.49454
+   ]
+  },
+  {
+   "name": "Corbeau",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 481,
+   "from_m": 1275,
+   "to_m": 1438,
+   "a": [
+    46.24215,
+    6.50497
+   ],
+   "b": [
+    46.23818,
+    6.50259
+   ]
+  },
+  {
+   "name": "Rhodos",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 469,
+   "from_m": 1448,
+   "to_m": 1604,
+   "a": [
+    46.23431,
+    6.49508
+   ],
+   "b": [
+    46.2301,
+    6.49501
+   ]
+  },
+  {
+   "name": "Replan",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 431,
+   "from_m": 1251,
+   "to_m": 1389,
+   "a": [
+    46.23313,
+    6.47883
+   ],
+   "b": [
+    46.23167,
+    6.484
+   ]
+  },
+  {
+   "name": "Mouilles",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 428,
+   "from_m": 1096,
+   "to_m": 1221,
+   "a": [
+    46.24747,
+    6.51257
+   ],
+   "b": [
+    46.24592,
+    6.50751
+   ]
+  },
+  {
+   "name": "Alpages",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 396,
+   "from_m": 1112,
+   "to_m": 1239,
+   "a": [
+    46.24095,
+    6.48264
+   ],
+   "b": [
+    46.23766,
+    6.48462
+   ]
+  },
+  {
+   "name": "Souffles",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 379,
+   "from_m": 1079,
+   "to_m": 1253,
+   "a": [
+    46.24574,
+    6.51225
+   ],
+   "b": [
+    46.24377,
+    6.50823
+   ]
+  },
+  {
+   "name": "Plagne",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 312,
+   "from_m": 1232,
+   "to_m": 1322,
+   "a": [
+    46.24558,
+    6.50599
+   ],
+   "b": [
+    46.24469,
+    6.50215
+   ]
+  },
+  {
+   "name": "Perry",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 303,
+   "from_m": 1248,
+   "to_m": 1314,
+   "a": [
+    46.24334,
+    6.5076
+   ],
+   "b": [
+    46.24067,
+    6.50689
+   ]
+  },
+  {
+   "name": "Feulattes",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 282,
+   "from_m": 1435,
+   "to_m": 1526,
+   "a": [
+    46.23497,
+    6.49513
+   ],
+   "b": [
+    46.2354,
+    6.49165
+   ]
+  },
+  {
+   "name": "Bois Noir",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 238,
+   "from_m": 942,
+   "to_m": 1006,
+   "a": [
+    46.24458,
+    6.47194
+   ],
+   "b": [
+    46.24252,
+    6.47278
+   ]
+  },
+  {
+   "name": "Sources",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 237,
+   "from_m": 1225,
+   "to_m": 1267,
+   "a": [
+    46.24433,
+    6.50697
+   ],
+   "b": [
+    46.24257,
+    6.50524
+   ]
+  },
+  {
+   "name": "Étang",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 181,
+   "from_m": 940,
+   "to_m": 969,
+   "a": [
+    46.24466,
+    6.46972
+   ],
+   "b": [
+    46.24306,
+    6.47014
+   ]
+  },
+  {
+   "name": "Palet Roulant",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 111,
+   "from_m": 1209,
+   "to_m": 1223,
+   "a": [
+    46.24707,
+    6.50737
+   ],
+   "b": [
+    46.24612,
+    6.50692
+   ]
+  }
+ ],
+ "runs": [
+  "Hirmentaz (intermediate)",
+  "Jardin d'enfant (novice)",
+  "L'Étang (novice)",
+  "La Plagne (intermediate)",
+  "Le Bois Noir (easy)",
+  "Le Darandet (easy)",
+  "Le Palet Roulant (novice)",
+  "Le Perry (novice)",
+  "Le Pély (easy)",
+  "Les Airelles (intermediate)",
+  "Les Aralles (intermediate)",
+  "Les Brettaz (intermediate)",
+  "Les Clus (novice)",
+  "Les Corbeaux (intermediate)",
+  "Les Droits (intermediate)",
+  "Les Feulattes (intermediate)",
+  "Les Grands Prés (easy)",
+  "Les Incarnes (easy)",
+  "Les Mottaz (easy)",
+  "Les Mouilles (easy)",
+  "Les Ouergnes (easy)",
+  "Les Rhodos (advanced)",
+  "Les Sources (novice)",
+  "Les Tetraz (easy)",
+  "Liaison Frastaz (easy)",
+  "Liaison La Frastaz (novice)",
+  "Liaison La Frastaz, Liaison Frastaz (novice)",
+  "Liaison Les Crêtes (novice)",
+  "Pin Sylvestre (intermediate)"
+ ]
+}

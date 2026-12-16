@@ -1,0 +1,538 @@
+{
+ "key": "devoluy",
+ "id": "d60d30054ade",
+ "title": "Le Dévoluy",
+ "he": "דבולואי",
+ "km": 70.3,
+ "also": [
+  "Dévoluy",
+  "SuperDévoluy",
+  "Superdévoluy",
+  "La Joue du Loup"
+ ],
+ "villages": [
+  "La Cluse"
+ ],
+ "web": "https://www.ledevoluy.com/",
+ "middle": [
+  44.66375,
+  5.90719
+ ],
+ "heights_m": [
+  1456.6,
+  2496.3
+ ],
+ "box": {
+  "south": 44.6388,
+  "north": 44.6887,
+  "west": 5.8843,
+  "east": 5.9301
+ },
+ "lifts": [
+  {
+   "name": "Sommarel",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 2252,
+   "from_m": 1866,
+   "to_m": 2368,
+   "a": [
+    44.66172,
+    5.91187
+   ],
+   "b": [
+    44.64301,
+    5.90107
+   ]
+  },
+  {
+   "name": "Festoure",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 2213,
+   "from_m": 1856,
+   "to_m": 2230,
+   "a": [
+    44.66804,
+    5.90096
+   ],
+   "b": [
+    44.64818,
+    5.89984
+   ]
+  },
+  {
+   "name": "Fontettes",
+   "ref": null,
+   "type": "mixed_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 2189,
+   "from_m": 1459,
+   "to_m": 1969,
+   "a": [
+    44.68654,
+    5.89182
+   ],
+   "b": [
+    44.66692,
+    5.88993
+   ]
+  },
+  {
+   "name": "Jas",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1947,
+   "from_m": 1493,
+   "to_m": 1917,
+   "a": [
+    44.67607,
+    5.92611
+   ],
+   "b": [
+    44.66486,
+    5.90723
+   ]
+  },
+  {
+   "name": "Pelourenq",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1942,
+   "from_m": 1475,
+   "to_m": 1861,
+   "a": [
+    44.67422,
+    5.92976
+   ],
+   "b": [
+    44.66183,
+    5.91248
+   ]
+  },
+  {
+   "name": "Clos des Martins",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 1272,
+   "from_m": 1666,
+   "to_m": 2018,
+   "a": [
+    44.66543,
+    5.92019
+   ],
+   "b": [
+    44.65517,
+    5.9132
+   ]
+  },
+  {
+   "name": "Roche",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 1183,
+   "from_m": 1499,
+   "to_m": 1748,
+   "a": [
+    44.67486,
+    5.92686
+   ],
+   "b": [
+    44.66688,
+    5.91723
+   ]
+  },
+  {
+   "name": "Génépy",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1112,
+   "from_m": 1955,
+   "to_m": 2226,
+   "a": [
+    44.65671,
+    5.89008
+   ],
+   "b": [
+    44.64874,
+    5.89854
+   ]
+  },
+  {
+   "name": "Roc",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1056,
+   "from_m": 1460,
+   "to_m": 1692,
+   "a": [
+    44.68742,
+    5.89365
+   ],
+   "b": [
+    44.67794,
+    5.89382
+   ]
+  },
+  {
+   "name": "Pierra",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1056,
+   "from_m": 2185,
+   "to_m": 2494,
+   "a": [
+    44.64735,
+    5.89691
+   ],
+   "b": [
+    44.63905,
+    5.89975
+   ]
+  },
+  {
+   "name": "Chourum",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 992,
+   "from_m": 1696,
+   "to_m": 1918,
+   "a": [
+    44.6712,
+    5.91633
+   ],
+   "b": [
+    44.66542,
+    5.9068
+   ]
+  },
+  {
+   "name": "Serre-Lacroix",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 839,
+   "from_m": 1892,
+   "to_m": 2077,
+   "a": [
+    44.66494,
+    5.896
+   ],
+   "b": [
+    44.65883,
+    5.895
+   ]
+  },
+  {
+   "name": "Loup",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 657,
+   "from_m": 1685,
+   "to_m": 1879,
+   "a": [
+    44.67793,
+    5.89237
+   ],
+   "b": [
+    44.67203,
+    5.89218
+   ]
+  },
+  {
+   "name": "Lauzière",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 587,
+   "from_m": 1878,
+   "to_m": 1966,
+   "a": [
+    44.67166,
+    5.89258
+   ],
+   "b": [
+    44.66656,
+    5.89074
+   ]
+  },
+  {
+   "name": "Veaux",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 585,
+   "from_m": 1905,
+   "to_m": 2040,
+   "a": [
+    44.6641,
+    5.90697
+   ],
+   "b": [
+    44.66001,
+    5.90234
+   ]
+  },
+  {
+   "name": "Pré du Renard",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 492,
+   "from_m": 1857,
+   "to_m": 1984,
+   "a": [
+    44.66745,
+    5.90137
+   ],
+   "b": [
+    44.66309,
+    5.90228
+   ]
+  },
+  {
+   "name": "Pied du Mur",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 227,
+   "from_m": 1849,
+   "to_m": 1896,
+   "a": [
+    44.66008,
+    5.90731
+   ],
+   "b": [
+    44.66043,
+    5.91013
+   ]
+  },
+  {
+   "name": "Chaumattes",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 218,
+   "from_m": 1459,
+   "to_m": 1503,
+   "a": [
+    44.6877,
+    5.89375
+   ],
+   "b": [
+    44.68615,
+    5.89542
+   ]
+  },
+  {
+   "name": "Cros",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 188,
+   "from_m": 1491,
+   "to_m": 1526,
+   "a": [
+    44.677,
+    5.92508
+   ],
+   "b": [
+    44.6762,
+    5.92299
+   ]
+  },
+  {
+   "name": "Combillon",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 184,
+   "from_m": 1476,
+   "to_m": 1511,
+   "a": [
+    44.67439,
+    5.92966
+   ],
+   "b": [
+    44.67375,
+    5.92751
+   ]
+  },
+  {
+   "name": "D'Izzy Land",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 96,
+   "from_m": 1458,
+   "to_m": 1468,
+   "a": [
+    44.68799,
+    5.89379
+   ],
+   "b": [
+    44.68796,
+    5.895
+   ]
+  },
+  {
+   "name": "Jardin d'Enfants (ESF)",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 61,
+   "from_m": 1493,
+   "to_m": 1488,
+   "a": [
+    44.67531,
+    5.92726
+   ],
+   "b": [
+    44.67514,
+    5.928
+   ]
+  },
+  {
+   "name": "Jardin d'Enfants (ESF)",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 56,
+   "from_m": 1459,
+   "to_m": 1461,
+   "a": [
+    44.68814,
+    5.89338
+   ],
+   "b": [
+    44.68858,
+    5.89305
+   ]
+  }
+ ],
+ "runs": [
+  "Aigle (intermediate)",
+  "Arnica (easy)",
+  "Aurouze (easy)",
+  "Aurouze, Chaumettes (easy)",
+  "Bambi Loup (novice)",
+  "Banked Slalom (intermediate)",
+  "Bartavelles (easy)",
+  "Berger (easy)",
+  "Black Ram (advanced)",
+  "Blanchon (intermediate)",
+  "Brocard (easy)",
+  "Cabri (novice)",
+  "Chamois (intermediate)",
+  "Chaumattes (novice)",
+  "Chaume (intermediate)",
+  "Chaumettes (easy)",
+  "Chevreuils (easy)",
+  "Chevreuils, Draille (easy)",
+  "Choucas (easy)",
+  "Croisée (easy)",
+  "Dalles (advanced)",
+  "Draille (intermediate)",
+  "Envers (intermediate)",
+  "Festoure (easy)",
+  "Fontaine (intermediate)",
+  "Front de neige Joue du Loup (novice)",
+  "Galaxie (advanced)",
+  "Hors-pistes du Blanchon (freeride)",
+  "Jardin des neiges de la Joue du Loup (novice)",
+  "Jas (easy)",
+  "Jas, Lièvre (easy)",
+  "Jonction Joue (easy)",
+  "Jonction Super (easy)",
+  "Jonction Super, Sapins (easy)",
+  "La Gaudy (easy)",
+  "Lacs (easy)",
+  "Lagopèdes (intermediate)",
+  "Le Mur (advanced)",
+  "Les Casses (easy)",
+  "Lièvre (easy)",
+  "Louveteaux (novice)",
+  "Loy (intermediate)",
+  "Lutins (novice)",
+  "Marmottes (easy)",
+  "Meules (easy)",
+  "Mirages (easy)",
+  "Myrtilles (advanced)",
+  "Myrtilles, Chevreuils, Draille (easy)",
+  "Myrtilles, Étroits (intermediate)",
+  "Mélèzes (easy)",
+  "Ourson (novice)",
+  "Ourson, Cabri (novice)",
+  "Plattes du Pin (easy)",
+  "Riondels (novice)",
+  "Sapins (easy)",
+  "Sarrazins (intermediate)",
+  "Seille (easy)",
+  "Serre d'Aurouze (easy)",
+  "Snow Park (easy)",
+  "Sommarel (easy)",
+  "Sommarel, Draille (easy)",
+  "Traverse (easy)",
+  "Vallon la Fille (intermediate)",
+  "Vallon la Truie (intermediate)",
+  "Veaux (easy)",
+  "Étroits (intermediate)"
+ ]
+}

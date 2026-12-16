@@ -1,0 +1,175 @@
+{
+ "key": "sainte_foy",
+ "id": "f779413fc0d0",
+ "title": "Sainte-Foy Tarentaise",
+ "he": "סנט פואה טרנטז",
+ "km": 26.8,
+ "also": [
+  "Sainte Foy",
+  "Ste Foy",
+  "Bonconseil"
+ ],
+ "villages": [
+  "Ste.-Foy-Tarentaise"
+ ],
+ "web": "https://www.saintefoy-tarentaise.com/english/",
+ "middle": [
+  45.58212,
+  6.91208
+ ],
+ "heights_m": [
+  1506.2,
+  2620.1
+ ],
+ "box": {
+  "south": 45.5704,
+  "north": 45.5939,
+  "west": 6.8935,
+  "east": 6.9307
+ },
+ "lifts": [
+  {
+   "name": "Marquise",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1638,
+   "from_m": 1844,
+   "to_m": 2418,
+   "a": [
+    45.58893,
+    6.90893
+   ],
+   "b": [
+    45.58785,
+    6.9299
+   ]
+  },
+  {
+   "name": "Aiguille",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1268,
+   "from_m": 2033,
+   "to_m": 2620,
+   "a": [
+    45.58055,
+    6.91498
+   ],
+   "b": [
+    45.57294,
+    6.92708
+   ]
+  },
+  {
+   "name": "Arpettaz",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 925,
+   "from_m": 1770,
+   "to_m": 2102,
+   "a": [
+    45.57952,
+    6.90428
+   ],
+   "b": [
+    45.57877,
+    6.9161
+   ]
+  },
+  {
+   "name": "Grand Plan",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 761,
+   "from_m": 1515,
+   "to_m": 1775,
+   "a": [
+    45.57707,
+    6.89398
+   ],
+   "b": [
+    45.57895,
+    6.90337
+   ]
+  },
+  {
+   "name": "Marmottes",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 75,
+   "from_m": 1509,
+   "to_m": 1517,
+   "a": [
+    45.57647,
+    6.89353
+   ],
+   "b": [
+    45.57715,
+    6.89351
+   ]
+  },
+  {
+   "name": "Galopins",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 50,
+   "from_m": 1525,
+   "to_m": 1534,
+   "a": [
+    45.5783,
+    6.89419
+   ],
+   "b": [
+    45.57861,
+    6.89466
+   ]
+  }
+ ],
+ "runs": [
+  "Camp Filleuil (intermediate)",
+  "Combe des Veaux (intermediate)",
+  "Creux de Formeïan (intermediate)",
+  "Crêt Serru du Bas (easy)",
+  "Crêt Serru du Haut (advanced)",
+  "Foglietta (intermediate)",
+  "Galopins (novice)",
+  "Grand Soliet (easy)",
+  "L'Aiguille (intermediate)",
+  "L'Arpettaz (intermediate)",
+  "La Chapelle (easy)",
+  "La Savonnette (intermediate)",
+  "Le Toboggan (intermediate)",
+  "Les Charmettes (easy)",
+  "Les Combes (easy)",
+  "Liaison Plan des Veaux (intermediate)",
+  "Marmottes (novice)",
+  "Natur' Découverte Grand Bois (easy)",
+  "Natur'Renard (easy)",
+  "Natur’ Crystal Dark (advanced)",
+  "Natur’ Morion (advanced)",
+  "Natur’ Shaper's Paradise (advanced)",
+  "Piste de luge (easy)",
+  "Plan Bois (easy)",
+  "Plan des Veaux (intermediate)",
+  "Retour Bataillettaz (intermediate)",
+  "The Big Bosses (intermediate)"
+ ]
+}

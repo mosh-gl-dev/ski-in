@@ -1,0 +1,46 @@
+{
+ "_about": "What was found by hand about this resort: the names of its lifts in Hebrew, and the colours of the cabins and houses that were seen on photos. Sources: docs/SOURCES.md.",
+ "lifts": {
+  "Schlossalmbahn I": {"he": "שלוסאלם 1", "colour": "#e8761c"},
+  "Schlossalmbahn II": {"he": "שלוסאלם 2", "colour": "#e8761c"},
+  "Stubnerkogelbahn I": {"he": "שטובנרקוגל 1", "colour": "#e8761c"},
+  "Stubnerkogelbahn II": {"he": "שטובנרקוגל 2", "colour": "#e8761c"},
+  "Senderbahn I": {"he": "זנדרבאן 1"},
+  "Senderbahn II": {"he": "זנדרבאן 2"},
+  "Kaserebenbahn": {"he": "קאזרבן"},
+  "Angertalbahn": {"he": "אנגרטאל"},
+  "Sendleitenbahn": {"he": "זנדלייטן"},
+  "Jungeralmbahn": {"he": "יונגראלם"},
+  "Hohe Scharte": {"he": "הוהה שארטה"},
+  "Weitmoser": {"he": "וייטמוזר"}
+ },
+ "palettes": [
+  {
+   "name": "Bad Gastein centre",
+   "lat": 47.1152,
+   "lon": 13.1345,
+   "km": 0.35,
+   "style": "render",
+   "walls": [
+    "#f1e3bd",
+    "#f5ead0",
+    "#ecd18c",
+    "#ffffff",
+    "#e3d8c4"
+   ]
+  },
+  {
+   "name": "Bad Hofgastein",
+   "lat": 47.1722,
+   "lon": 13.0985,
+   "km": 0.3,
+   "style": "render",
+   "walls": [
+    "#f5ead0",
+    "#f0d58c",
+    "#ffffff",
+    "#ecc9a8"
+   ]
+  }
+ ]
+}

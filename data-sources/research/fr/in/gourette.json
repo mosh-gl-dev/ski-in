@@ -1,0 +1,468 @@
+{
+ "key": "gourette",
+ "id": "63f68834af1a",
+ "title": "Gourette – Artouste",
+ "he": "גורט – ארטוסט",
+ "km": 37.5,
+ "also": [
+  "Gourette",
+  "Artouste"
+ ],
+ "villages": [
+  "Eaux-Bonnes",
+  "Laruns"
+ ],
+ "web": "https://www.gourette.com/",
+ "middle": [
+  42.92077,
+  -0.36274
+ ],
+ "heights_m": [
+  1176.7,
+  2454.5
+ ],
+ "box": {
+  "south": 42.88,
+  "north": 42.9616,
+  "west": -0.3992,
+  "east": -0.3263
+ },
+ "lifts": [
+  {
+   "name": "Sagette",
+   "ref": null,
+   "type": "gondola",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1954,
+   "from_m": 1922,
+   "to_m": 1259,
+   "a": [
+    42.8975,
+    -0.39642
+   ],
+   "b": [
+    42.87995,
+    -0.39654
+   ]
+  },
+  {
+   "name": "Plaa Ségouné",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1749,
+   "from_m": 1533,
+   "to_m": 2091,
+   "a": [
+    42.95142,
+    -0.33511
+   ],
+   "b": [
+    42.93676,
+    -0.34285
+   ]
+  },
+  {
+   "name": "Sarrière",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1325,
+   "from_m": 1571,
+   "to_m": 1978,
+   "a": [
+    42.9495,
+    -0.33331
+   ],
+   "b": [
+    42.93876,
+    -0.32631
+   ]
+  },
+  {
+   "name": "Anglas",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1090,
+   "from_m": 2080,
+   "to_m": 2453,
+   "a": [
+    42.93673,
+    -0.34382
+   ],
+   "b": [
+    42.928,
+    -0.33779
+   ]
+  },
+  {
+   "name": "Les Bosses",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 892,
+   "from_m": 1517,
+   "to_m": 1764,
+   "a": [
+    42.95242,
+    -0.33442
+   ],
+   "b": [
+    42.94486,
+    -0.33804
+   ]
+  },
+  {
+   "name": "Bézou",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 794,
+   "from_m": 1346,
+   "to_m": 1595,
+   "a": [
+    42.95741,
+    -0.33416
+   ],
+   "b": [
+    42.95101,
+    -0.33845
+   ]
+  },
+  {
+   "name": "Cotch",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 746,
+   "from_m": 1356,
+   "to_m": 1605,
+   "a": [
+    42.95664,
+    -0.33182
+   ],
+   "b": [
+    42.9502,
+    -0.32926
+   ]
+  },
+  {
+   "name": "Fabrèges",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 637,
+   "from_m": 1773,
+   "to_m": 2006,
+   "a": [
+    42.89412,
+    -0.39909
+   ],
+   "b": [
+    42.89926,
+    -0.39565
+   ]
+  },
+  {
+   "name": "Séous",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 583,
+   "from_m": 1801,
+   "to_m": 2017,
+   "a": [
+    42.89833,
+    -0.37725
+   ],
+   "b": [
+    42.89464,
+    -0.38232
+   ]
+  },
+  {
+   "name": "Ley",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 545,
+   "from_m": 1177,
+   "to_m": 1344,
+   "a": [
+    42.9616,
+    -0.33842
+   ],
+   "b": [
+    42.95762,
+    -0.33452
+   ]
+  },
+  {
+   "name": "Pitchounes",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 510,
+   "from_m": 1578,
+   "to_m": 1657,
+   "a": [
+    42.95157,
+    -0.34144
+   ],
+   "b": [
+    42.94734,
+    -0.33901
+   ]
+  },
+  {
+   "name": "Herrana",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 419,
+   "from_m": 1857,
+   "to_m": 1994,
+   "a": [
+    42.90128,
+    -0.38962
+   ],
+   "b": [
+    42.90015,
+    -0.39452
+   ]
+  },
+  {
+   "name": "Cinto",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 396,
+   "from_m": 1900,
+   "to_m": 2061,
+   "a": [
+    42.94069,
+    -0.32794
+   ],
+   "b": [
+    42.93756,
+    -0.33022
+   ]
+  },
+  {
+   "name": "Perdrix",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 388,
+   "from_m": 1944,
+   "to_m": 2038,
+   "a": [
+    42.89674,
+    -0.3836
+   ],
+   "b": [
+    42.89762,
+    -0.3882
+   ]
+  },
+  {
+   "name": "Sorbiers",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 381,
+   "from_m": 1860,
+   "to_m": 2034,
+   "a": [
+    42.90138,
+    -0.389
+   ],
+   "b": [
+    42.89804,
+    -0.38799
+   ]
+  },
+  {
+   "name": "École 2",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 211,
+   "from_m": 1933,
+   "to_m": 1974,
+   "a": [
+    42.89737,
+    -0.39486
+   ],
+   "b": [
+    42.89906,
+    -0.39369
+   ]
+  },
+  {
+   "name": "École 1",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 205,
+   "from_m": 1932,
+   "to_m": 1973,
+   "a": [
+    42.89739,
+    -0.39495
+   ],
+   "b": [
+    42.89903,
+    -0.39381
+   ]
+  },
+  {
+   "name": "Tetras",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 126,
+   "from_m": 1586,
+   "to_m": 1600,
+   "a": [
+    42.95115,
+    -0.34029
+   ],
+   "b": [
+    42.9504,
+    -0.33912
+   ]
+  },
+  {
+   "name": "Lièvre",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 76,
+   "from_m": 1598,
+   "to_m": 1608,
+   "a": [
+    42.95027,
+    -0.33819
+   ],
+   "b": [
+    42.94959,
+    -0.3383
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 35,
+   "from_m": 1356,
+   "to_m": 1362,
+   "a": [
+    42.95667,
+    -0.33138
+   ],
+   "b": [
+    42.95637,
+    -0.33124
+   ]
+  }
+ ],
+ "runs": [
+  "Arracou (easy)",
+  "Bleu de Cotch (easy)",
+  "Bouy (novice)",
+  "Cabanes (intermediate)",
+  "Cinto (intermediate)",
+  "Cotch (intermediate)",
+  "Dômes séous (easy)",
+  "Fabrèges (easy)",
+  "Hakuna Matata (novice)",
+  "Haut Préhistoire (easy)",
+  "Herrana (easy)",
+  "Iris (novice)",
+  "Isards (advanced)",
+  "L'Amoulat (intermediate)",
+  "L'Ancolie (intermediate)",
+  "L'Arsellaz (intermediate)",
+  "L'Edelweiss (advanced)",
+  "La Balade (novice)",
+  "La Cabane (novice)",
+  "La Combe (intermediate)",
+  "La Forêt (easy)",
+  "La Préhistoire (easy)",
+  "Le \"Z\" bas (intermediate)",
+  "Le \"Z\" haut (intermediate)",
+  "Les Bosses (intermediate)",
+  "Les Coutchets (intermediate)",
+  "Les Crétets (intermediate)",
+  "Les Muguets (easy)",
+  "Les Myrtilles (intermediate)",
+  "Les Rhododendrons (easy)",
+  "Los Biroulets (easy)",
+  "Ossau (easy)",
+  "Ossau (novice)",
+  "Pamplona (easy)",
+  "Perdrix (easy)",
+  "Pène Blanque (intermediate)",
+  "Pène Médaa (intermediate)",
+  "Retour Station (novice)",
+  "Retour station (novice)",
+  "Sapins (intermediate)",
+  "Sarrière (intermediate)",
+  "Sorbiers (easy)",
+  "Sorbiers (intermediate)",
+  "The Wall (advanced)",
+  "The Wall, L'Arsellaz (intermediate)",
+  "skitour: Pic de Ger (easy)",
+  "skitour: Pic de Ger, L'Abreuvoir (easy)",
+  "skitour: Pic de Ger, La Balade (novice)",
+  "skitour: Pic de Ger, Le Serpentin (easy)",
+  "skitour: Pic de Ger, Les Flancs du Ger (advanced)",
+  "skitour: Pic de Ger, Les Pitchouns (easy)",
+  "skitour: Pic de Ger, Les Pitchouns, Hakuna Matata (novice)",
+  "skitour: Pic de Ger, Pamplona (easy)",
+  "skitour: Sanctus par Col d'Ausseilla et Cabane de Bouleste, skitour: Arre Sourins-Sanctus-Gourette, skitour: Ar-Sourins par lac d'Anglas, skitour: Artouste-Gourette, La Glacière (intermediate)"
+ ]
+}

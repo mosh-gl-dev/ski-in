@@ -1,0 +1,480 @@
+{
+ "key": "chamonix",
+ "status": "open",
+ "status_note": "season 2026/27: all four areas open. Grands Montets since 5 December via Plan Joran, Bochard and Tabé; the new Lognan gondola is announced for the Christmas holidays 2026; no lift to the 3275 m summit before December 2027. Panoramic Mont-Blanc is a summer lift.",
+ "official_km": 169,
+ "official_lifts": 82,
+ "map_errors": [
+  "Évettes (45.95542,6.88262 - 45.96105,6.88311): dossier says 6 seats; still the 3-seater of 1981, replacement put off (https://www.mon-sejour-en-montagne.com/actualites/flegere-le-remplacement-du-telesiege-des-evettes-reporte-apres-l-arret-de-l-enquete/)",
+  "Bochard: dossier 16 seats, cabins of 12 since 2022 (https://www.skiresort.info/ski-resort/grands-montets-argentiere-chamonix/ski-lifts/l112295/)",
+  "Panoramic Mont Blanc: dossier cable car with 12 seats; it is a pulsed ropeway with groups of three 4-seat cabins, closed in winter",
+  "Missing: chairlift Glacier des Bossons, 45.90049,6.83984 to 45.89428,6.84908 (IGN BD TOPO; summer only)",
+  "Missing: drag lift Les Chosalets, 45.97498,6.92393 to 45.97400,6.92750 (IGN BD TOPO; season 19/12/2026 - 21/03/2027)",
+  "Missing: drag lifts Grand Tourchet 45.89231,6.80055 to 45.88951,6.80395 and Petit Tourchet 45.89283,6.80097 to 45.89181,6.80221 in Les Houches (IGN BD TOPO)",
+  "Missing: 3S Lognan - Grands Montets 45.96846,6.94384 to 45.94821,6.96001 (IGN BD TOPO 'en construction'; opens December 2027). Must not be drawn as running",
+  "Missing: small funicular Funi 2000 at Planpraz (Bartholet 2015, 16 seats, 73 m long; https://www.skiresort.info/ski-resort/brevent-flegere-chamonix/ski-lifts/l104213/)",
+  "Missing: rack railway of Montenvers (station 45.92261,6.87536 to 45.93174,6.91752, red trains) and Tramway du Mont-Blanc (stop Col de Voza 45.87679,6.76139, winter up to Bellevue)",
+  "Col de Balme drag lift: IGN draws its top higher, at 46.02572,6.96959 (dossier 46.02475,6.96791), 170 m off; not checked on a photo"
+ ],
+ "signature": [
+  "Aiguille du Midi summit, 45.87872,6.88740, 3842 m: needle of orange-grey granite with a grey metal rocket-shaped mast on its tip, a round building below it, and on the north needle (45.87929,6.88700) the cable car station of metal and glass hung on the rock; a footbridge joins both",
+  "Three concrete towers of Roger Taillibert, 45.92618,6.87286 / 45.92596,6.87222 / 45.92563,6.87290, 31-34 m, round star-shaped plan, grey-beige raw concrete, standing among six white triangular concrete shells (45.92600,6.87270, 5-9 m high) and a curved grey tin hall (45.92655,6.87199)",
+  "Montenvers: red rack train with white stripe on a curved stone viaduct (45.93437,6.91573), granite hotel with red-and-white shutters (45.93339,6.91722, 20 m), above the grey rubble-covered glacier Mer de Glace",
+  "Lognan station, 45.96879,6.94318, 1972 m: glass tower of steel lattice like a pyrite cube beside low terraced pale blocks (Renzo Piano, December 2026; height by IGN 13.5 m, seen only as a rendering); twin base in Argentière 45.97856,6.92658, 12 m",
+  "Church Saint-Michel, 45.92392,6.86805: white front with a slender metal bulb spire; next to it the green copper roof of the Maison de la Montagne",
+  "Christ-Roi statue, 45.90270,6.80180: pale concrete figure with raised arm on a chapel base in the forest above Les Houches, 25 m high (tourist office)",
+  "Chapel of Les Praz, 45.94054,6.88733: small grey stone chapel with steep shingle roof and needle spire in front of the Drus"
+ ],
+ "facts": [
+  {
+   "about": "Panoramic Mont Blanc, Kleinkabinenbahn Vallée Blanche, Funivia dei Ghiacciai",
+   "what": "groups of three small cabins, dark glass above, red below; text says closed 28/09/2026 to 16/05/2027 and opening 29/05/2027: a summer lift, it stands in winter but does not run",
+   "seen": "photo",
+   "url": "https://en.chamonix.com/activities/practical-information-about-the-lifts/panoramic-mont-blanc-cable-car"
+  },
+  {
+   "about": "Panoramic Mont Blanc, Kleinkabinenbahn Vallée Blanche, Funivia dei Ghiacciai",
+   "what": "'Closed from November 2nd ...; The Panoramic Mont Blanc is scheduled to open on May 29th, 2027'",
+   "seen": "text",
+   "url": "https://static.apidae-tourisme.com/filestore/objets-touristiques/documents/102/112/43675750/Horaires-hiver_GB.pdf"
+  },
+  {
+   "about": "TPH Aiguille du Midi",
+   "what": "square cabin, black glass front with CHAMONIX, bright red side frames and side panels",
+   "seen": "photo",
+   "url": "https://en.chamonix.com/activities/practical-information-about-the-lifts/aiguille-du-midi-cable-car"
+  },
+  {
+   "about": "TPH Plan de l'Aiguille",
+   "what": "red lower half with AIGUILLE DU MIDI in white, dark windows; closed for upkeep 2 Nov - 18 Dec 2026, then runs all winter; base station a low box of grey concrete and glass under a wide flat roof",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/Special:Search/Téléphérique de l'aiguille du Midi départ"
+  },
+  {
+   "about": "Skyway Monte Bianco",
+   "what": "round turning cabin, dark glass over a light grey metal belly",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Skyway_Monte_Bianco.jpg"
+  },
+  {
+   "about": "Prarion",
+   "what": "8-seat gondola (Poma 2006) gets new panoramic cabins from winter 2026/27; the old ones had green frames; the new colour was not found. Base station: long hall of brown wood",
+   "seen": "text",
+   "url": "https://en.chamonix.com/sites/default/files/media/brochures/DP_CHAMONIX_UK_Winter20262027.pdf"
+  },
+  {
+   "about": "Prarion",
+   "what": "old cabin with green frame and black glass, wooden base station",
+   "seen": "photo",
+   "url": "https://en.chamonix.com/activities/practical-information-about-the-lifts/prarion-lift"
+  },
+  {
+   "about": "Bellevue",
+   "what": "red cabin, BELLEVUE and Mont-Blanc Natural Resort in white; base station with red steel legs and a wooden top on a white base",
+   "seen": "photo",
+   "url": "https://en.chamonix.com/activities/practical-information-about-the-lifts/bellevue-cablecar"
+  },
+  {
+   "about": "Bochard",
+   "what": "12-seat Doppelmayr cabins since 2022 (before: 15/16 seats, 1996); colour not found",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/grands-montets-argentiere-chamonix/ski-lifts/l112295/"
+  },
+  {
+   "about": "Plan Joran",
+   "what": "anthracite cabins with 'Grands Montets 3300m' in white",
+   "seen": "photo",
+   "url": "https://en.chamonix.com/activities/winter/skiing-in-chamonix-mont-blanc-valley/list-of-ski-areas/ski-area-grands-montets"
+  },
+  {
+   "about": "Plan Joran",
+   "what": "base station: dark brown-grey glass box under a low arched roof",
+   "seen": "photo",
+   "url": "https://www.chamonix.net/sites/default/files/images/ski-lifts/plan-joran-gondola-chamonix.jpg"
+  },
+  {
+   "about": "Télécabine de Lognan",
+   "what": "new 10-seat gondola Argentière - Lognan, opens December 2026 (Christmas holidays); the only picture found is the maker's rendering, so no colour was written",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/grands-montets-argentiere-chamonix/ski-lifts/l110026/"
+  },
+  {
+   "about": "Télécabine de Lognan",
+   "what": "glass stations shaped like pyrite crystals by Renzo Piano Building Workshop; new beginner area and restaurant at Lognan 1972 m; Lognan - summit (3S, 24 seats) only December 2027",
+   "seen": "text",
+   "url": "https://en.chamonix.com/sites/default/files/media/brochures/DP_CHAMONIX_UK_Winter20262027.pdf"
+  },
+  {
+   "about": "Télécabine de Lognan",
+   "what": "on 5 December 2026 still used by the builders, 'later in the winter'; open that day: Plan Joran, Bochard, Tabé",
+   "seen": "text",
+   "url": "https://www.chamonix.net/english/news/les-grands-montets-ouvrent-ce-5-decembre-2026"
+  },
+  {
+   "about": "Flégère",
+   "what": "light grey cabin frame, black glass, round white logo; grey pylons",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Télécabine_de_la_Flégère_@_Les_Praz_de_Chamonix.jpg"
+  },
+  {
+   "about": "Flégère",
+   "what": "10-seat gondola of 2019 in place of the old cable car; runs from 28 Nov 2026",
+   "seen": "text",
+   "url": "https://en.chamonix.com/activities/practical-information-about-the-lifts/flegere-gondola-and-index-lift"
+  },
+  {
+   "about": "Planpraz",
+   "what": "light grey-white cabin frame, black glass, 'Chamonix' below",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/brevent-flegere-chamonix/ski-lifts/l88549/"
+  },
+  {
+   "about": "Planpraz",
+   "what": "base station a wooden chalet with a gable; top station a rounded grey tin hood",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/w/index.php?search=télécabine+de+Planpraz+gare"
+  },
+  {
+   "about": "Brévent",
+   "what": "grey frame, all windows, red band with BREVENT in white",
+   "seen": "photo",
+   "url": "https://en.chamonix.com/activities/practical-information-about-the-lifts/brevent-cable-car"
+  },
+  {
+   "about": "Liaison Brévent - Flégère",
+   "what": "light grey cabin, black glass, red band BREVENT-FLEGERE",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/brevent-flegere-chamonix/ski-lifts/l88553/"
+  },
+  {
+   "about": "Charamillon",
+   "what": "10-seat round glass cabin, grey metal frame (2022, in place of the 6-seat one)",
+   "seen": "photo",
+   "url": "https://en.chamonix.com/activities/practical-information-about-the-lifts/balme-charamillon-gondola"
+  },
+  {
+   "about": "Vallorcine",
+   "what": "light grey cabins with dark windows and a small magenta sign",
+   "seen": "photo",
+   "url": "https://en.chamonix.com/activities/practical-information-about-the-lifts/telecabine-de-vallorcine"
+  },
+  {
+   "about": "TC Mer de Glace",
+   "what": "black glass cabin with the white sign of the operator",
+   "seen": "photo",
+   "url": "https://en.chamonix.com/activities/practical-information-about-the-lifts/mer-de-glace-gondola-lift"
+  },
+  {
+   "about": "TC Mer de Glace",
+   "what": "16 cabins of 10 seats on 6 pylons",
+   "seen": "text",
+   "url": "https://www.lyoncapitale.fr/?p=431212"
+  },
+  {
+   "about": "TC Mer de Glace",
+   "what": "opened on 3 February 2024 in place of the lift of 1988",
+   "seen": "text",
+   "url": "https://www.chamonix.net/english/news/chamonix-new-telecabine-montenvers-mer-de-glace"
+  },
+  {
+   "about": "Évettes",
+   "what": "the six-seat Poma lift planned for summer 2026 was NOT built: the public inquiry was stopped; the 3-seater of 1981 runs one more winter",
+   "seen": "text",
+   "url": "https://www.mon-sejour-en-montagne.com/actualites/flegere-le-remplacement-du-telesiege-des-evettes-reporte-apres-l-arret-de-l-enquete/"
+  },
+  {
+   "about": "Évettes",
+   "what": "open on 28 November 2026 with Trappe, Index and the gondola",
+   "seen": "text",
+   "url": "https://www.chamonix.net/francais/actualite/la-station-de-ski-de-la-flegere-ouvre-le-28-novembre-2026"
+  },
+  {
+   "about": "Trappe",
+   "what": "replacement planned for summer 2027",
+   "seen": "text",
+   "url": "https://www.mon-sejour-en-montagne.com/actualites/flegere-le-remplacement-du-telesiege-des-evettes-reporte-apres-l-arret-de-l-enquete/"
+  },
+  {
+   "about": "Chavanne",
+   "what": "3-seat fixed chairlift of 1986",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/brevent-flegere-chamonix/ski-lifts/l88550/"
+  },
+  {
+   "about": "Index",
+   "what": "six-seat chairs without a bubble; station of brown wood and white metal",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/brevent-flegere-chamonix/ski-lifts/l88546/"
+  },
+  {
+   "about": "Col Cornu",
+   "what": "six-seat chairs without a bubble; station of brown wood and white metal",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/brevent-flegere-chamonix/ski-lifts/l88547/"
+  },
+  {
+   "about": "La Herse",
+   "what": "six-seat chairs without a bubble; brown metal station",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/grands-montets-argentiere-chamonix/ski-lifts/l88566/"
+  },
+  {
+   "about": "Grands Montets",
+   "what": "'TC Lognan' is on the piste map 2027; the line to the summit is marked as under construction",
+   "seen": "text",
+   "url": "https://static.apidae-tourisme.com/filestore/objets-touristiques/documents/29/62/43400733/Plan_Hiver_AGM-2027.pdf"
+  },
+  {
+   "about": "season",
+   "what": "Grands Montets 5 Dec 2026 - 2 May 2027; Balme 12 Dec - 11 Apr; Brévent-Flégère 12 Dec - 18 Apr (Flégère from 28 Nov); Les Houches 12 Dec - 11 Apr; Vormaine 19 Dec - 11 Apr",
+   "seen": "text",
+   "url": "https://static.apidae-tourisme.com/filestore/objets-touristiques/documents/102/112/43675750/Horaires-hiver_GB.pdf"
+  },
+  {
+   "about": "official figures",
+   "what": "82 lifts and 169 km of groomed slopes in the whole valley, Les Houches with Saint-Gervais counted 55 km",
+   "seen": "text",
+   "url": "https://en.chamonix.com/sites/default/files/media/brochures/DP_CHAMONIX_UK_Winter20262027.pdf"
+  },
+  {
+   "about": "Panoramic Mont Blanc, Kleinkabinenbahn Vallée Blanche, Funivia dei Ghiacciai",
+   "what": "36 cabins of 4 seats in 12 groups of three",
+   "seen": "text",
+   "url": "https://fr.wikipedia.org/wiki/T%C3%A9l%C3%A9cabine_Panoramic_Mont-Blanc"
+  },
+  {
+   "about": "Mont Blanc",
+   "what": "4807.47 m, measured in autumn 2026",
+   "seen": "text",
+   "url": "https://www.euronews.com/2026/10/14/mont-blanc-gains-nearly-two-metres-now-stands-at-480747-m"
+  },
+  {
+   "about": "Aiguille Verte",
+   "what": "4122 m (the piste map of 2027 prints 4121)",
+   "seen": "text",
+   "url": "https://en.wikipedia.org/wiki/Aiguille_Verte"
+  },
+  {
+   "about": "Les Drus",
+   "what": "3754 m",
+   "seen": "text",
+   "url": "https://en.wikipedia.org/wiki/Les_Drus"
+  },
+  {
+   "about": "Grands Montets",
+   "what": "summit 3275 m on the piste map",
+   "seen": "text",
+   "url": "https://static.apidae-tourisme.com/filestore/objets-touristiques/documents/29/62/43400733/Plan_Hiver_AGM-2027.pdf"
+  },
+  {
+   "about": "La Verte des Houches",
+   "what": "World Cup run Kandahar, reached from the top of the Prarion gondola; the marker stands at that top station of the dossier",
+   "seen": "text",
+   "url": "https://en.chamonix.com/sites/default/files/media/brochures/DP_CHAMONIX_UK_Winter20262027.pdf"
+  },
+  {
+   "about": "Christ-Roi",
+   "what": "statue 25 m high, built 1933/34",
+   "seen": "text",
+   "url": "https://en.chamonix.com/cultural-spring-activities/christ-roi-statue"
+  },
+  {
+   "about": "Refuge du Montenvers",
+   "what": "stone hotel of 1880",
+   "seen": "text",
+   "url": "https://guide.michelin.com/be/fr/hotels-stays/chamonix/refuge-du-montenvers-10034"
+  },
+  {
+   "about": "Chamonix Nord",
+   "what": "sports centre, ENSA and towers planned by Roger Taillibert, 1970-75",
+   "seen": "text",
+   "url": "https://en.wikipedia.org/wiki/P%C3%B4le_sportif_et_culturel_Chamonix_Nord"
+  },
+  {
+   "about": "Tramway du Mont-Blanc",
+   "what": "winter 12/12/2026 - 29/03/2027, up to the plateau of Bellevue",
+   "seen": "text",
+   "url": "https://en.chamonix.com/activities/practical-information-about-the-lifts/tramway-du-mont-blanc"
+  },
+  {
+   "about": "palette Argentière, Grand Roc residences",
+   "what": "three U-shaped blocks: cream piers, dark grey shingle balconies, red tin roofs with white chimneys",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Argentiere_-_Arve.jpg"
+  },
+  {
+   "about": "Résidence Grand Roc, Argentière (middle block)",
+   "what": "cream piers, dark grey balconies, red roof; which of the three blocks was judged from the river, the footbridge and the playground on the aerial photo",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Argentiere_-_Arve.jpg"
+  },
+  {
+   "about": "Casino de Chamonix",
+   "what": "apricot render, green shutters, slate roof with central gable",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Casino_de_Chamonix.jpg"
+  },
+  {
+   "about": "Hôtel de Ville",
+   "what": "cream render, grey-green shutters, three granite arches, dark roof with gable",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Chamonix_035.jpg"
+  },
+  {
+   "about": "Église Saint-Michel",
+   "what": "off-white front, slender metal bulb spire",
+   "seen": "photo",
+   "url": "https://en.chamonix.com/cultural-spring-activities/saint-michel-church-and-priory"
+  },
+  {
+   "about": "Maison de la Montagne",
+   "what": "grey stone render, pale green copper hip roof",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Chamonix_018.jpg"
+  },
+  {
+   "about": "Hôtel Mont-Blanc",
+   "what": "cream front, sky-blue shutters, black balconies",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/w/index.php?search=Chamonix+Mont-Blanc+-+Hôtel+Mont-Blanc"
+  },
+  {
+   "about": "Le Majestic",
+   "what": "long cream palace with a mansard roof",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/w/index.php?search=Former+hotel+Le+Majestic+Chamonix"
+  },
+  {
+   "about": "La Folie Douce Hôtel (ex Savoy Palace)",
+   "what": "white-grey palace, dark mansard, glass winter garden along the terrace",
+   "seen": "photo",
+   "url": "https://en.chamonix.com/plan-my-stay/accommodations/hotels/la-folie-douce-hotels-chamonix"
+  },
+  {
+   "about": "Café La Terrasse / Rose du Pont",
+   "what": "pink-mauve Art Nouveau loggia over the river Arve",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Chamonix_048.jpg"
+  },
+  {
+   "about": "Gare SNCF de Chamonix",
+   "what": "long low cream building, pink shutters, row of dormers, metal canopy",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Gare_de_Chamonix_-_Mont-Blanc.JPG"
+  },
+  {
+   "about": "Gare du Montenvers",
+   "what": "pinkish-beige render, granite corners, dark tin hip roof",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/w/index.php?search=Gare+de+départ+du+Montenvers+à+Chamonix"
+  },
+  {
+   "about": "Alpina Eclectic Hôtel",
+   "what": "stepped tower of brown wooden balconies",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/w/index.php?search=L'hotel+Alpina+panoramio"
+  },
+  {
+   "about": "Tours Taillibert",
+   "what": "three concrete towers of 31-34 m standing among white concrete shells",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Chamonix_-_Place_du_Mont_Blanc.jpg"
+  },
+  {
+   "about": "Chapelle des Praz",
+   "what": "grey stone chapel, steep shingle roof, needle spire, the Drus behind",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/w/index.php?search=Les+Praz+Church"
+  },
+  {
+   "about": "Église Saint-Pierre d'Argentière",
+   "what": "cream walls, brown bulb spire, metal roof",
+   "seen": "photo",
+   "url": "https://en.chamonix.com/cultural-spring-activities/saint-pierre-church-in-argentiere"
+  },
+  {
+   "about": "Église Saint-Jean-Baptiste des Houches",
+   "what": "ochre-cream baroque front, brown roof, green spire",
+   "seen": "photo",
+   "url": "https://en.chamonix.com/cultural-spring-activities/saint-jean-baptiste-church"
+  },
+  {
+   "about": "Église de Vallorcine",
+   "what": "light render, short pointed tower, stone wall against avalanches",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/w/index.php?search=Vallorcine+église+janvier+2021"
+  },
+  {
+   "about": "Gare de Vallorcine",
+   "what": "pink front, olive shutters",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/w/index.php?search=Gare+de+Vallorcine"
+  },
+  {
+   "about": "Hôtel du Buet",
+   "what": "white walls, dark wooden top floor and balconies",
+   "seen": "photo",
+   "url": "https://en.chamonix.com/plan-my-stay/accommodations/hotels/vallorcine-hotel/hotel-du-buet-et-de-la-gare"
+  },
+  {
+   "about": "Refuge du Montenvers (Grand Hôtel)",
+   "what": "granite block of 1880 with red-and-white shutters",
+   "seen": "photo",
+   "url": "https://en.chamonix.com/plan-my-stay/usual-information-services/food-and-drink/raclette-in-chamonix/montenvers-restaurant"
+  },
+  {
+   "about": "Bergerie de Planpraz",
+   "what": "stone base, wooden gable",
+   "seen": "photo",
+   "url": "https://en.chamonix.com/usual-information-services/food-and-drink/mountain-restaurants/bergerie-de-planpraz"
+  },
+  {
+   "about": "Restaurant de Charamillon",
+   "what": "wide wooden chalet with a glass gable and a big terrace",
+   "seen": "photo",
+   "url": "https://en.chamonix.com/restaurants-vegetariens/charamillon"
+  },
+  {
+   "about": "Télécabine du Prarion, gare de départ",
+   "what": "hall of brown wood",
+   "seen": "photo",
+   "url": "https://en.chamonix.com/activities/practical-information-about-the-lifts/prarion-lift"
+  },
+  {
+   "about": "Téléphérique de Bellevue, gare de départ",
+   "what": "wood over a white base, red steel",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/l93047/"
+  },
+  {
+   "about": "Pyrite",
+   "what": "RENDERING, not a photo: terraced pale building with a glass tower, on the architect's picture",
+   "seen": "text",
+   "url": "https://en.chamonix.com/plan-my-stay/usual-information-services/food-and-drink/mountain-restaurants/pyrite"
+  },
+  {
+   "about": "palette Argentière",
+   "what": "salmon, green and cream houses along the main street, grey roofs",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/w/index.php?search=Rue+Charlet+Straton+Argentiere"
+  },
+  {
+   "about": "palette Chamonix centre",
+   "what": "cream, apricot, ochre, brick red and grey granite fronts",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/w/index.php?search=Ice+hockey+mural+Rue+Joseph+Vallot"
+  },
+  {
+   "about": "crowd La Folie Douce",
+   "what": "terrace for apres-ski with live music and DJ, afternoon to 22:00 in winter",
+   "seen": "text",
+   "url": "https://lafoliedouce.com/en/apres-ski-clubbing-hotel-chamonix.html"
+  },
+  {
+   "about": "map",
+   "what": "lines missing from the dossier were compared with the cable layer of IGN BD TOPO (transport_par_cable)",
+   "seen": "text",
+   "url": "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetCapabilities"
+  }
+ ]
+}

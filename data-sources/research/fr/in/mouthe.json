@@ -1,0 +1,115 @@
+{
+ "key": "mouthe",
+ "id": "9b4176775592",
+ "title": "Mouthe",
+ "he": "מוט",
+ "km": 5.5,
+ "also": [],
+ "villages": [
+  "Gellin",
+  "Les Villedieu",
+  "Mouthe",
+  "Rochejean"
+ ],
+ "web": "https://espacesourcedudoubs.com/la-station",
+ "middle": [
+  46.70413,
+  6.2163
+ ],
+ "heights_m": [
+  938.4,
+  1183.1
+ ],
+ "box": {
+  "south": 46.7,
+  "north": 46.7082,
+  "west": 6.208,
+  "east": 6.2246
+ },
+ "lifts": [
+  {
+   "name": "Noirmont 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1256,
+   "from_m": 942,
+   "to_m": 1183,
+   "a": [
+    46.70674,
+    6.20932
+   ],
+   "b": [
+    46.70004,
+    6.22258
+   ]
+  },
+  {
+   "name": "Noirmont 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 805,
+   "from_m": 942,
+   "to_m": 1129,
+   "a": [
+    46.7068,
+    6.20941
+   ],
+   "b": [
+    46.70251,
+    6.2179
+   ]
+  },
+  {
+   "name": "Baby",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 98,
+   "from_m": 939,
+   "to_m": 949,
+   "a": [
+    46.70693,
+    6.20837
+   ],
+   "b": [
+    46.70781,
+    6.20842
+   ]
+  },
+  {
+   "name": "Bamby Kid",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 53,
+   "from_m": 943,
+   "to_m": 947,
+   "a": [
+    46.70767,
+    6.21076
+   ],
+   "b": [
+    46.70727,
+    6.21113
+   ]
+  }
+ ],
+ "runs": [
+  "Familiale (novice)",
+  "Jardin d'enfants (novice)",
+  "La Grangette (easy)",
+  "La Source (novice)",
+  "Pré Bouillet (intermediate)",
+  "Pré Bouillet, La Grangette, Familiale (novice)"
+ ]
+}

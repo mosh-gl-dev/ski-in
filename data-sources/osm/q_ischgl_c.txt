@@ -1,0 +1,5 @@
+[out:json][timeout:120];
+(
+way["natural"~"wood|water|scree|bare_rock|glacier|cliff|scrub"](46.92,10.20,47.04,10.43);relation["natural"~"wood|water|glacier"](46.92,10.20,47.04,10.43);way["landuse"~"forest|reservoir|meadow"](46.92,10.20,47.04,10.43);relation["landuse"~"forest"](46.92,10.20,47.04,10.43);
+);
+out tags geom;

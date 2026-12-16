@@ -1,0 +1,535 @@
+{
+ "key": "sept_laux",
+ "id": "a52e6439adb3",
+ "title": "Les 7 Laux",
+ "he": "לה סט לו",
+ "km": 60.5,
+ "also": [
+  "Les Sept Laux",
+  "7 Laux",
+  "Prapoutel",
+  "Le Pleynet",
+  "Pipay"
+ ],
+ "villages": [
+  "La Ferrière",
+  "Laval",
+  "Les Adrets",
+  "Theys"
+ ],
+ "web": "http://www.les7laux.com/",
+ "middle": [
+  45.26051,
+  6.02435
+ ],
+ "heights_m": [
+  1330,
+  2373.3
+ ],
+ "box": {
+  "south": 45.241,
+  "north": 45.28,
+  "west": 5.9934,
+  "east": 6.0553
+ },
+ "lifts": [
+  {
+   "name": "Chamois",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1990,
+   "from_m": 1336,
+   "to_m": 1977,
+   "a": [
+    45.25664,
+    5.9973
+   ],
+   "b": [
+    45.24714,
+    6.0188
+   ]
+  },
+  {
+   "name": "Gypaète",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1709,
+   "from_m": 1584,
+   "to_m": 2372,
+   "a": [
+    45.25459,
+    6.01592
+   ],
+   "b": [
+    45.24458,
+    6.03246
+   ]
+  },
+  {
+   "name": "Oursière",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1498,
+   "from_m": 1666,
+   "to_m": 2235,
+   "a": [
+    45.26151,
+    6.04805
+   ],
+   "b": [
+    45.25341,
+    6.03279
+   ]
+  },
+  {
+   "name": "Grand Cerf",
+   "ref": null,
+   "type": "mixed_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1420,
+   "from_m": 1563,
+   "to_m": 2113,
+   "a": [
+    45.26438,
+    6.01573
+   ],
+   "b": [
+    45.25713,
+    6.03064
+   ]
+  },
+  {
+   "name": "Aigle",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1406,
+   "from_m": 1455,
+   "to_m": 1930,
+   "a": [
+    45.27063,
+    6.05454
+   ],
+   "b": [
+    45.26431,
+    6.03901
+   ]
+  },
+  {
+   "name": "Pincerie",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1123,
+   "from_m": 1458,
+   "to_m": 1890,
+   "a": [
+    45.27205,
+    6.05457
+   ],
+   "b": [
+    45.27542,
+    6.04106
+   ]
+  },
+  {
+   "name": "Lac",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1120,
+   "from_m": 1474,
+   "to_m": 1880,
+   "a": [
+    45.25216,
+    6.0074
+   ],
+   "b": [
+    45.24495,
+    6.01735
+   ]
+  },
+  {
+   "name": "Bouquetins",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 742,
+   "from_m": 1333,
+   "to_m": 1566,
+   "a": [
+    45.25622,
+    5.9954
+   ],
+   "b": [
+    45.25118,
+    6.00161
+   ]
+  },
+  {
+   "name": "Ardoisière",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 741,
+   "from_m": 1466,
+   "to_m": 1666,
+   "a": [
+    45.25031,
+    5.99711
+   ],
+   "b": [
+    45.24717,
+    6.00546
+   ]
+  },
+  {
+   "name": "Éterlou",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 682,
+   "from_m": 1882,
+   "to_m": 2110,
+   "a": [
+    45.25277,
+    6.02349
+   ],
+   "b": [
+    45.25682,
+    6.03003
+   ]
+  },
+  {
+   "name": "Blanchons",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 594,
+   "from_m": 1572,
+   "to_m": 1711,
+   "a": [
+    45.2647,
+    6.01672
+   ],
+   "b": [
+    45.26305,
+    6.02392
+   ]
+  },
+  {
+   "name": "Soleil",
+   "ref": null,
+   "type": "t-bar",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 559,
+   "from_m": 1826,
+   "to_m": 1952,
+   "a": [
+    45.27191,
+    6.04287
+   ],
+   "b": [
+    45.27231,
+    6.03576
+   ]
+  },
+  {
+   "name": "Piscine",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 514,
+   "from_m": 1357,
+   "to_m": 1519,
+   "a": [
+    45.25441,
+    5.99402
+   ],
+   "b": [
+    45.25182,
+    5.99945
+   ]
+  },
+  {
+   "name": "Marmottons",
+   "ref": null,
+   "type": "t-bar",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 486,
+   "from_m": 1896,
+   "to_m": 1976,
+   "a": [
+    45.25041,
+    6.02315
+   ],
+   "b": [
+    45.24738,
+    6.01869
+   ]
+  },
+  {
+   "name": "Tétras",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 440,
+   "from_m": 1929,
+   "to_m": 2091,
+   "a": [
+    45.2637,
+    6.0402
+   ],
+   "b": [
+    45.26204,
+    6.0351
+   ]
+  },
+  {
+   "name": "Loups",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 361,
+   "from_m": 1924,
+   "to_m": 2049,
+   "a": [
+    45.26479,
+    6.03799
+   ],
+   "b": [
+    45.26789,
+    6.03665
+   ]
+  },
+  {
+   "name": "Écureuils",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 344,
+   "from_m": 1887,
+   "to_m": 1929,
+   "a": [
+    45.27572,
+    6.04074
+   ],
+   "b": [
+    45.27332,
+    6.03797
+   ]
+  },
+  {
+   "name": "Lac",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 322,
+   "from_m": 1864,
+   "to_m": 1973,
+   "a": [
+    45.24364,
+    6.0172
+   ],
+   "b": [
+    45.24102,
+    6.01543
+   ]
+  },
+  {
+   "name": "P'tits Loups",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 242,
+   "from_m": 1334,
+   "to_m": 1392,
+   "a": [
+    45.25621,
+    5.99564
+   ],
+   "b": [
+    45.25455,
+    5.99765
+   ]
+  },
+  {
+   "name": "Plan 1",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 203,
+   "from_m": 1548,
+   "to_m": 1580,
+   "a": [
+    45.25234,
+    6.00286
+   ],
+   "b": [
+    45.25052,
+    6.00288
+   ]
+  },
+  {
+   "name": "Plan 2",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 202,
+   "from_m": 1548,
+   "to_m": 1579,
+   "a": [
+    45.25234,
+    6.00277
+   ],
+   "b": [
+    45.25053,
+    6.0028
+   ]
+  },
+  {
+   "name": "Marcassins",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 132,
+   "from_m": 1572,
+   "to_m": 1591,
+   "a": [
+    45.2648,
+    6.01678
+   ],
+   "b": [
+    45.2645,
+    6.01841
+   ]
+  },
+  {
+   "name": "Oursons",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 88,
+   "from_m": 1448,
+   "to_m": 1463,
+   "a": [
+    45.27016,
+    6.05484
+   ],
+   "b": [
+    45.27011,
+    6.05372
+   ]
+  }
+ ],
+ "runs": [
+  "12 Cabris (easy)",
+  "20 Chanterelle (novice)",
+  "27 Oursière (intermediate)",
+  "29 Les Vallons du Pra (advanced)",
+  "4 Souchette (novice)",
+  "7 Bédina (advanced)",
+  "8 Clapierre (intermediate)",
+  "8 Clapière (intermediate)",
+  "9 Armillaire (intermediate)",
+  "Ardoisière (intermediate)",
+  "Armillaire (intermediate)",
+  "Balcon (novice)",
+  "Biche (easy)",
+  "Boarder cross (advanced)",
+  "Bolet (intermediate)",
+  "Bédina (advanced)",
+  "Chamois (intermediate)",
+  "Chanterelle (easy)",
+  "Chanterelle (intermediate)",
+  "Chanterelle (novice)",
+  "Charbonnière (easy)",
+  "Clapierre (intermediate)",
+  "Combe de Bédina (advanced)",
+  "Coulemelle (easy)",
+  "Coulemelle, Plan du Pra (easy)",
+  "Crêt Garnier (easy)",
+  "Cèpe (easy)",
+  "Faucons (advanced)",
+  "Girolle (easy)",
+  "Girolle (intermediate)",
+  "Jas du Lièvre (intermediate)",
+  "L'Évêque (advanced)",
+  "La Jasse (advanced)",
+  "La biche (easy)",
+  "Lac (intermediate)",
+  "Lagopède (advanced)",
+  "Le Pas du Chien (advanced)",
+  "Les P'tits Loups (novice)",
+  "Les Plagnes (advanced)",
+  "Les Vallons du Pra (advanced)",
+  "Mataru (intermediate)",
+  "Noisette (advanced)",
+  "Oursière (easy)",
+  "Oursière (intermediate)",
+  "Plan du Pra (advanced)",
+  "Plan du Pra (intermediate)",
+  "Pouta (advanced)",
+  "Pouta (intermediate)",
+  "Retour ESF (novice)",
+  "Rhodos (advanced)",
+  "Roche Noire (intermediate)",
+  "Rosée des Prés (easy)",
+  "Russule (easy)",
+  "Souchette (easy)",
+  "Souchette (novice)",
+  "Vallon du pra (petit tracé altnernatif ) (advanced)",
+  "Vallons du Pra 2ème entrée (advanced)",
+  "Variante (advanced)",
+  "snow park (easy)"
+ ]
+}

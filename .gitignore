@@ -18,3 +18,13 @@ server/data/
 data-sources/universe/planet/*.bin
 data-sources/universe/planet/*.json
 .phone-lock/
+
+# big public downloads (docs/SOURCES.md) and the python environment that reads them
+data-sources/osm/*.pbf
+data-sources/pyenv/
+data-sources/osm/fr/
+# logs of the bakes and trial planets, not yet in the app
+data-sources/*.log
+data-sources/osm/*.log
+data-sources/tmp_planets/
+tools/__pycache__/

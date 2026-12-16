@@ -1,0 +1,159 @@
+{
+ "_about": "Sainte-Foy-Tarentaise: what was seen on photos and the aerial; sources in data-sources/research/fr/out/sainte_foy.json",
+ "lifts": {
+  "Marquise": {
+   "he": "רכבל הכיסאות מרקיז",
+   "seats": 6,
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#8a4a2c"
+   ]
+  },
+  "Aiguille": {
+   "he": "רכבל הכיסאות אגוי · אל ראש האתר",
+   "seats": 4,
+   "bubble": false
+  },
+  "Arpettaz": {
+   "he": "רכבל הכיסאות ארפטה",
+   "seats": 6,
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#b4b8ba"
+   ]
+  },
+  "Grand Plan": {
+   "he": "רכבל הכיסאות גראן פלאן · מהכפר",
+   "seats": 4,
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#3a4446"
+   ]
+  },
+  "Marmottes": {
+   "he": "מסוע מרמוט",
+   "kind": "carpet"
+  },
+  "Galopins": {
+   "he": "מסוע גלופן",
+   "kind": "carpet"
+  }
+ },
+ "walls": [
+  "#5a2f20",
+  "#6e4430",
+  "#8a5a3a",
+  "#8f887c",
+  "#efe4bd"
+ ],
+ "roofs": [
+  "#8e8a84",
+  "#857a70",
+  "#a3a29b"
+ ],
+ "palettes": [
+  {
+   "name": "Bonconseil chalets",
+   "lat": 45.577,
+   "lon": 6.8943,
+   "km": 0.45,
+   "walls": [
+    "#5a2f20",
+    "#6e4430",
+    "#8a5a3a",
+    "#8f887c"
+   ],
+   "roofs": [
+    "#8e8a84",
+    "#857a70",
+    "#9a9690"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Bonconseil residences north",
+   "lat": 45.5796,
+   "lon": 6.894,
+   "km": 0.16,
+   "walls": [
+    "#efe4bd",
+    "#6b4230",
+    "#8f887c"
+   ],
+   "roofs": [
+    "#a3a29b",
+    "#8e8a84"
+   ],
+   "style": "balcony",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "Bonconseil",
+   "he": "תחנת סנט פואה · בונקונסיי",
+   "kind": "village",
+   "lat": 45.5772,
+   "lon": 6.894
+  },
+  {
+   "name": "Plan Bois",
+   "he": "פלאן בואה",
+   "kind": "village",
+   "lat": 45.57944,
+   "lon": 6.90322
+  },
+  {
+   "name": "Les Brevettes",
+   "he": "לה ברבט · מסעדה",
+   "kind": "food",
+   "lat": 45.579355,
+   "lon": 6.903534
+  },
+  {
+   "name": "Chez Léon",
+   "he": "שה לאון · מסעדה",
+   "kind": "food",
+   "lat": 45.579349,
+   "lon": 6.902869
+  },
+  {
+   "name": "Les Marquises",
+   "he": "לה מרקיז · מסעדה",
+   "kind": "food",
+   "lat": 45.588474,
+   "lon": 6.911436
+  },
+  {
+   "name": "La Bergerie",
+   "he": "לה ברז׳רי · מסעדה",
+   "kind": "food",
+   "lat": 45.577719,
+   "lon": 6.893447
+  },
+  {
+   "name": "Chapelle Saint-Guérin",
+   "he": "קפלת סן גרן",
+   "kind": "landmark",
+   "lat": 45.58803,
+   "lon": 6.91213
+  },
+  {
+   "name": "Pointe de la Foglietta",
+   "he": "פואנט דה לה פולייטה · 2930 מ׳",
+   "kind": "peak",
+   "lat": 45.5818,
+   "lon": 6.93742
+  }
+ ],
+ "he": {
+  "Ste.-Foy-Tarentaise": "סנט פואה",
+  "Sainte-Foy-Tarentaise": "סנט פואה",
+  "Bonconseil": "בונקונסיי"
+ },
+ "crowds": []
+}

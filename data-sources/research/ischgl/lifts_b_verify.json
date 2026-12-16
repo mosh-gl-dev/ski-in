@@ -1,0 +1,482 @@
+{
+ "file_checked": "lifts_b.json",
+ "verified": "2026-12-15",
+ "method": "Each claim compared with sources other than the one the researcher relied on where possible (lift-world data sheets, German Wikipedia table, operator lift list PDF 2025/26, operator news, Travelbook). Colour claims that the researcher read from skiresort.com photos were re-read by me from a different photo set (remontees-mecaniques.net report photos, 2011-2019, downloaded and viewed). 'unverifiable' = no independent source found.",
+ "checked": [
+  {
+   "claim": "Bubble colour ORANGE, 6-seat detachable, Garaventa/Doppelmayr 2010, 50 chairs",
+   "item": "Mullerbahn M2",
+   "verdict": "confirmed",
+   "correct_value": null,
+   "sources": [
+    "https://lift-world.info/en/lifts/15003/datas.htm",
+    "https://www.remontees-mecaniques.net/bdd/reportage-3739.html (2011 photos viewed: strong orange hoods on grey frames)"
+   ]
+  },
+  {
+   "claim": "seat_heating: false",
+   "item": "Mullerbahn M2",
+   "verdict": "unverifiable",
+   "correct_value": "Sources conflict: lift-world data sheet says 'Seat heating: Yes'; the official Samnaun 2025/26 lift list does NOT mark Mullerbahn with 'Sitzheizung' (it marks Fimba, Flimjoch, Sonnen, Lange Wand, Palinkopf, Gampen, Pardatschgrat). Keep false but low confidence.",
+   "sources": [
+    "https://lift-world.info/en/lifts/15003/datas.htm",
+    "https://www.samnaun.ch/sites/samnaun/files/2025-11/Liftinfos_2025_26.pdf"
+   ]
+  },
+  {
+   "claim": "Base station is a windowless concrete bunker (avalanche protection), drive+tension at the bottom; top station free-standing UNI-G shell",
+   "item": "Mullerbahn M2",
+   "verdict": "confirmed",
+   "correct_value": "Photos add: grey concrete box with one wide dark opening, flat snow-covered roof, orange padding at the corners; RED bullwheel; top station shell is silver/grey with a glazed front.",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-3739.html",
+    "https://lift-world.info/en/lifts/15003/datas.htm"
+   ]
+  },
+  {
+   "claim": "Bubble colour ORANGE since winter 2014/15, 4-seat detachable, Garaventa 1994",
+   "item": "Flimsattelbahn N1",
+   "verdict": "confirmed",
+   "correct_value": "lift-world: bubble colour orange, vehicle 4E98/B, 189 chairs (ischgl.com says 186).",
+   "sources": [
+    "https://lift-world.info/fr/lifts/1129/datas.htm",
+    "https://www.remontees-mecaniques.net/bdd/reportage-963.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-962.html (caption: 'Flimsattelbahn et ses nouvelles bulles oranges', Dec 2014)"
+   ]
+  },
+  {
+   "claim": "Bubble neutral/clear smoke-grey, grey frame, 6 seats, Garaventa 2003",
+   "item": "Viderjochbahn 1 N4",
+   "verdict": "confirmed",
+   "correct_value": "lift-world: bubble 'Neutral', seating leather, 92 chairs. 2014-2020 photos: clear/grey hoods, dark seats.",
+   "sources": [
+    "https://lift-world.info/en/lifts/4212/datas.htm",
+    "https://www.remontees-mecaniques.net/bdd/reportage-965.html"
+   ]
+  },
+  {
+   "claim": "Capacity 2800 p/h",
+   "item": "Viderjochbahn 1 N4",
+   "verdict": "wrong",
+   "correct_value": "3000 p/h (lift-world data sheet, lift-world index and remontees-mecaniques all say 3000; only the Wikipedia table says 2800).",
+   "sources": [
+    "https://lift-world.info/en/lifts/4212/datas.htm",
+    "https://www.lift-world.info/en/lifts/resort/silvretta_arena/index.htm",
+    "https://www.remontees-mecaniques.net/bdd/reportage-965.html"
+   ]
+  },
+  {
+   "claim": "Base station: silver ribbed sheet-metal shell, blue door frames; top station is the drive station",
+   "item": "Viderjochbahn 1 N4",
+   "verdict": "confirmed",
+   "correct_value": "Photos add: entrance sign is a pale-green/grey banner 'Samnaun  N4 - Viderjoch 1' on the front of the shell; inside blue steel beams and an ORANGE-YELLOW bullwheel; long low silver sheet-metal garage hall with blue doors and a yellow tag beside it; grey tubular towers with yellow number plates.",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-965.html"
+   ]
+  },
+  {
+   "claim": "Bubble neutral smoke-grey, grey frame, dark seat, 6 seats, Garaventa 1998",
+   "item": "Greitspitzbahn O1",
+   "verdict": "confirmed",
+   "correct_value": "lift-world: 'Neutral', leather, 78 chairs. Photos: dark-tinted clear hoods.",
+   "sources": [
+    "https://lift-world.info/en/lifts/183/datas.htm",
+    "https://www.remontees-mecaniques.net/bdd/reportage-1064.html"
+   ]
+  },
+  {
+   "claim": "Base: silver ribbed hip-roof shell, blue lettering, yellow 'O1' tag; drive at base; shared garage with Viderjochbahn 2",
+   "item": "Greitspitzbahn O1",
+   "verdict": "confirmed",
+   "correct_value": "Photos add: strong BLUE painted wall panels and blue steel inside the station, orange-yellow bullwheel, grey tubular towers with yellow base padding, grey box garage beside it. lift-world says loading carpet: no (researcher says yes; photo shows a red-striped boarding mat/gates) - leave as minor.",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-1064.html",
+    "https://lift-world.info/en/lifts/183/datas.htm"
+   ]
+  },
+  {
+   "claim": "Bubble neutral smoke-grey, dark-blue seat, 6 seats, Garaventa 2004, 78 chairs, 16 towers",
+   "item": "Viderjochbahn 2 O4",
+   "verdict": "confirmed",
+   "correct_value": "lift-world: bubble 'Neutral', 78 chairs, 16 towers, 3000 p/h. Seat colour not checkable (lift-world just says leather).",
+   "sources": [
+    "https://lift-world.info/en/lifts/5229/datas.htm",
+    "https://www.remontees-mecaniques.net/bdd/reportage-966.html"
+   ]
+  },
+  {
+   "claim": "Bubble neutral lightly tinted; grey frame with BLUE seat pads; 78 chairs",
+   "item": "Alp Trida Sattelbahn N6",
+   "verdict": "wrong",
+   "correct_value": "OUT OF DATE: the lift was modernised by Doppelmayr in 2025 and got NEW vehicles (skiresort: 'modernized by Doppelmayr in 2025 and equipped with new vehicles'; lift-world: '2025: new chairs'). The described chairs (clear hood, verified on Dec-2014 photos) are the OLD ones. Colour/shape of the 2025 chairs could not be found - needs a 2025/26 photo. lift-world also lists 60 chairs, not 78.",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/l87107/",
+    "https://lift-world.info/en/lifts/184/datas.htm",
+    "https://www.remontees-mecaniques.net/bdd/reportage-962.html"
+   ]
+  },
+  {
+   "claim": "Base station: white/light-grey rounded shell, dark-blue beams, orange-yellow bullwheel; top station drive with main garage",
+   "item": "Alp Trida Sattelbahn N6",
+   "verdict": "confirmed",
+   "correct_value": "Photos (2014): long low WHITE barrel shell with two BLUE stripes and 'GARAVENTA' + yellow 'N6' tag, blue garage doors, yellow bullwheel; top station sits on a raw-concrete two-storey building. Main garage at top (remontees) vs lift-world 'valley station' - both exist.",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-962.html",
+    "https://lift-world.info/en/lifts/184/datas.htm"
+   ]
+  },
+  {
+   "claim": "Chairs: black hangers, RED bows, black-and-red seats; dark smoke hood; heated; 6 seats; D-Line 2018; 122 chairs",
+   "item": "Gampenbahn E4",
+   "verdict": "confirmed",
+   "correct_value": "Photos agree: red side bows, black seats with red piping. The hoods look dark BLUE-GREY tinted rather than pure smoke. Tower base padding is RED. Animal prints on seat backs confirmed by operator.",
+   "sources": [
+    "https://service.ischgl.com/en/silvrettaseilbahnag/winter/facilities-at-a-glance/gampenbahn",
+    "https://www.remontees-mecaniques.net/bdd/reportage-6927.html",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "claim": "Top station: black/anthracite glossy D-Line box, white lettering 'GAMPEN E4', cantilevered on a pillar over a light-grey building",
+   "item": "Gampenbahn E4",
+   "verdict": "confirmed",
+   "correct_value": "Photos add: the service building beside it is DARK anthracite on a light concrete base; base station is a black D-Line box with a dark anthracite garage building, lettering 'GAMPEN E4' on the wall.",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-6927.html"
+   ]
+  },
+  {
+   "claim": "Chairs black with red details, red bows, dark hood, heated, 6 seats, D-Line 2019; top: black box 'VELILLECK F1' next to anthracite cube; red tower padding",
+   "item": "Velilleckbahn F1",
+   "verdict": "confirmed",
+   "correct_value": "Photos add: base station is half-buried in a light BEIGE/grey concrete garage building with dark lettering 'VELILLECK F1'. Official Samnaun list does not flag seat heating for F1 but Wikipedia (6-CLD/B-H) and remontees-mecaniques do.",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-7054.html",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://www.samnaun.ch/sites/samnaun/files/2025-11/Liftinfos_2025_26.pdf"
+   ]
+  },
+  {
+   "claim": "8-seat D-Line bubble chair 2019, black chairs, dark hoods, heated; black station with white 'VISNITZ N2'",
+   "item": "Visnitzbahn N2",
+   "verdict": "confirmed",
+   "correct_value": "Photos add: the base station roof is a long dark BARREL-VAULT (arched) shell, not a box; top station is a dark box with a rounded light-grey underside on a pillar; seat backs carry a white 'VISNITZBAHN N2' strip; grey tubular towers with red/white number plates.",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-7056.html",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://www.lift-world.info/en/lifts/resort/silvretta_arena/index.htm"
+   ]
+  },
+  {
+   "claim": "Drive location unclear (valley vs top)",
+   "item": "Visnitzbahn N2",
+   "verdict": "confirmed",
+   "correct_value": "remontees-mecaniques text is explicit: top station is the drive ('Gare motrice: Amont'), tension at the bottom, garage at the bottom.",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-7056.html"
+   ]
+  },
+  {
+   "claim": "Bubble neutral smoke-grey; UNI-G station white shell with dark-blue glazed side and red stripe; 6 seats, Doppelmayr 2003",
+   "item": "Paznauner Thayabahn E1",
+   "verdict": "confirmed",
+   "correct_value": "Photos (2013): the station side is one large DARK-BLUE glazed arch over a white/grey lower shell; white flat-roofed operator building with ORANGE door/trim; tower base padding ORANGE; hoods look blue-grey tinted. Base altitude on the station plate: 1972 m, top 2272 m.",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-4874.html",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "claim": "Cabin SILVER/metallised, large windows all round, black hanger arm, red Ischgl markings; 150 persons; 2 lattice towers",
+   "item": "Piz Val Grondabahn E5",
+   "verdict": "confirmed",
+   "correct_value": "Photos: matt silver/light-grey box with rounded corners, near full-height glazing, black cranked hanger, small RED number on the lower corner. Both lattice towers look galvanised grey in the photos (the 'one dark tower' was not visible). Red aviation markers on the ropes (the file says orange).",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-5361.html",
+    "https://doppelmayr.com/fi/tuotteet/viitteet/150-atw-piz-val-gronda",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "claim": "Base station: 'stone, wood, dark metal and tinted raw concrete'",
+   "item": "Piz Val Grondabahn E5",
+   "verdict": "unverifiable",
+   "correct_value": "Photos show something simpler: a low LIGHT-GREY/white concrete building with a rounded, sculpted end (dark window band), and above it an open galvanised-steel rope frame. Model it light grey, not dark.",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-5361.html"
+   ]
+  },
+  {
+   "claim": "Small 4-seat egg-shaped gondola, cabins silver/light grey with dark windows and red-black Ischgl logo",
+   "item": "Pardoramabahn F2",
+   "verdict": "confirmed",
+   "correct_value": "Wikipedia: the 1990 Pardatschgratbahn had silver gondolas. Photos: silver CWA Omega cabins, logo on the door panel.",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://www.remontees-mecaniques.net/bdd/reportage-5632.html"
+   ]
+  },
+  {
+   "claim": "Base station clad in DARK RED-BROWN wooden shingles, round windows, green steel-and-glass roof, white lettering",
+   "item": "Pardoramabahn F2",
+   "verdict": "wrong",
+   "correct_value": "Colour is off: the shingles are natural ORANGE-BROWN (larch, sunlit warm orange), the window frames and roof steel are bright GREEN, round porthole windows with green frames, lettering 'PARDORAMABAHN F2' in white/light grey; inside a YELLOW drive frame and a bright green operator cabin. Rest confirmed.",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-5632.html"
+   ]
+  },
+  {
+   "claim": "OLD cabins (to spring 2026): white lower body, blue window band, yellow stripes",
+   "item": "Twinliner L1",
+   "verdict": "confirmed",
+   "correct_value": "Photos 2011: upper deck and window frames DARK BLUE, lower body WHITE with a blue-yellow swoosh logo, yellow edge lines, big '180'. Split 105 below / 75 above (remontees) or 110/70 (Wikipedia).",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-4425.html",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "claim": "NEW cabins since 26.11.2026: BLACK/anthracite, dark glazing, white 'Samnaun' wordmark, black hanger; 170 persons",
+   "item": "Twinliner L1",
+   "verdict": "confirmed",
+   "correct_value": "Travelbook text: 'Die neuen, schwarz gestalteten Kabinen'. Doppelmayr press photo viewed: glossy black two-deck cabin, thin silver edge frame, black hanger. Capacity 170 per operator and lift-world (170-AT, 1995/26); Travelbook and the Samnaun 2025/26 map still say 180.",
+   "sources": [
+    "https://www.travelbook.de/ziele/berge/neue-skibahnen-in-den-alpen",
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter",
+    "https://www.lift-world.info/en/lifts/resort/silvretta_arena/index.htm",
+    "https://www.doppelmayr.com/wp-content/uploads/celum/219437/219437_0_16.jpg"
+   ]
+  },
+  {
+   "claim": "Base station: concrete core with big steel structure, mostly grey with blue-framed glazing; two lift towers from the car park; top station smaller copy",
+   "item": "Twinliner L1",
+   "verdict": "confirmed",
+   "correct_value": "Photos: tall grey galvanised steel frame, two glazed elevator/stair towers left and right, shops with advert boards at car-park level; top station glass front with BLUE mullions on a concrete base. Towers are galvanised grey LATTICE masts with snow fences at their feet; red marker balls on the ropes.",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-4425.html"
+   ]
+  },
+  {
+   "claim": "Cabin white with blue window band and yellow-blue swoosh logo",
+   "item": "Luftseilbahn Samnaun L2",
+   "verdict": "unverifiable",
+   "correct_value": null,
+   "sources": [
+    "https://lift-world.info/en/lifts/1133/datas.htm",
+    "https://www.remontees-mecaniques.net/bdd/reportage-4425.html"
+   ]
+  },
+  {
+   "claim": "80 persons, Garaventa 1978, parallel to Twinliner, runs only as backup",
+   "item": "Luftseilbahn Samnaun L2",
+   "verdict": "confirmed",
+   "correct_value": "Official 2025/26 list still shows 'L2 Luftseilbahn 80 Personen, 2297 m / 720 m'. SOS/rescue HQ is in the L2 top station building.",
+   "sources": [
+    "https://www.samnaun.ch/sites/samnaun/files/2025-11/Liftinfos_2025_26.pdf",
+    "https://www.lift-world.info/en/lifts/resort/silvretta_arena/index.htm",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "claim": "4-seat DETACHABLE chair WITHOUT bubble, Garaventa 1996",
+   "item": "Grivaleabahn M1",
+   "verdict": "confirmed",
+   "correct_value": null,
+   "sources": [
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://www.lift-world.info/en/lifts/resort/silvretta_arena/index.htm"
+   ]
+  },
+  {
+   "claim": "4-seat detachable bubble chair, Doppelmayr 1994 (chairs renewed 2004), neutral bubble",
+   "item": "Höllspitzbahn E2",
+   "verdict": "confirmed",
+   "correct_value": "Type/seat count/year confirmed (4-CLD/B, 1994/04). Bubble colour and station look not independently checked.",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://www.lift-world.info/en/lifts/resort/silvretta_arena/index.htm"
+   ]
+  },
+  {
+   "claim": "Fixed-grip 4-seat chair without bubble, Doppelmayr 2000",
+   "item": "Bodenalpbahn E3",
+   "verdict": "confirmed",
+   "correct_value": "Colours (red bullwheel etc.) not independently checked.",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://www.lift-world.info/en/lifts/resort/silvretta_arena/index.htm"
+   ]
+  },
+  {
+   "claim": "Flat transfer platter tow, 681 m, exit 10 m lower than entry, 1 person",
+   "item": "Schwarzwasserlift G2",
+   "verdict": "confirmed",
+   "correct_value": "Official list: 681 m / 10 m. Hut colours not checked.",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://www.samnaun.ch/sites/samnaun/files/2025-11/Liftinfos_2025_26.pdf",
+    "https://www.lift-world.info/en/lifts/resort/silvretta_arena/index.htm"
+   ]
+  },
+  {
+   "claim": "Mixed T-bar/platter beginner lift in Mathon, 449 m, 2009",
+   "item": "Übungslift Mathon G1",
+   "verdict": "confirmed",
+   "correct_value": "Wikipedia classes it 1-SL, lift-world 1/2-SL.",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://www.lift-world.info/en/lifts/resort/silvretta_arena/index.htm",
+    "https://www.samnaun.ch/sites/samnaun/files/2025-11/Liftinfos_2025_26.pdf"
+   ]
+  },
+  {
+   "claim": "T-bars: Alp Trider Ecklift N5 (1991), Blais Grondalift O2 (1980); platters: Milolift N3 (1985), Musellalift P1 (1984)",
+   "item": "Samnaun drag lifts",
+   "verdict": "confirmed",
+   "correct_value": "Types, years, lengths match Wikipedia, lift-world and the official list. Colour details (red poles, hut colours) not independently checked.",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://www.lift-world.info/en/lifts/resort/silvretta_arena/index.htm",
+    "https://www.samnaun.ch/sites/samnaun/files/2025-11/Liftinfos_2025_26.pdf"
+   ]
+  },
+  {
+   "claim": "Zip line from Silvrettabahn middle station 1683 m to the roof terrace of the Pardatschgratbahn valley station 1376 m, 2 km, 2 parallel ropes, 3 sections, ~50 m high, up to 85 km/h, since Aug 2016",
+   "item": "Skyfly",
+   "verdict": "confirmed",
+   "correct_value": "Only the operator page exists as a source; the official piste map also marks 'Ischgl Skyfly'.",
+   "sources": [
+    "https://www.ischgl.com/en/summer/skyfly",
+    "https://www.samnaun.ch/sites/samnaun/files/2025-11/Liftinfos_2025_26.pdf"
+   ]
+  },
+  {
+   "claim": "Dorftunnel length 198 m with moving walkways, three entrances, built 1997",
+   "item": "Dorftunnel",
+   "verdict": "unverifiable",
+   "correct_value": "No independent source for 198 m or the entrance layout was found. The official map legend does confirm 'Tunnel / Fahrtreppe' (tunnel + escalator) symbols in the village. Keep low confidence.",
+   "sources": [
+    "https://www.samnaun.ch/sites/samnaun/files/2025-11/Liftinfos_2025_26.pdf",
+    "https://structurae.net/structures/ischgl-pedestrian-tunnel"
+   ]
+  },
+  {
+   "claim": "Laret L3: 10-person D-Line gondola under construction, 1721 m - mid 1966 m - 2503 m, 3180 m, 59 cabins, 20 towers, opening Nov 2027",
+   "item": "Laret L3 (planned)",
+   "verdict": "confirmed",
+   "correct_value": "Route is Laret - Champs (middle station) - Muller. Wikipedia still calls it an '8-seat gondola from Samnaun Laret' (outdated).",
+   "sources": [
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "claim": "C1 Höllboden and C3 Sassgalun rebuilt 2025 as 8-seat D-Line bubble chairs; C2 Höllkar rebuilt 2026 as 8-seater running WITHOUT bubbles in 2026/27",
+   "item": "General: changes 2023-2026",
+   "verdict": "confirmed",
+   "correct_value": "C1: 70 chairs, 1265 m; C3: 23 chairs, 348 m; C2: 89 chairs, 1650 m, 4200 p/h, bubbles from 2027/28. Old Höllboden lift is being re-erected in See ('Familienglück').",
+   "sources": [
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter",
+    "https://www.travelbook.de/ziele/berge/neue-skibahnen-in-den-alpen",
+    "https://www.lift-world.info/en/lifts/resort/silvretta_arena/index.htm"
+   ]
+  },
+  {
+   "claim": "Orange bubbles exist ONLY on M2 and N1; all other bubble chairs neutral",
+   "item": "General: bubble colours",
+   "verdict": "unverifiable",
+   "correct_value": "True for the lifts checked (N4, O1, O4 neutral per lift-world; M2 and N1 orange), BUT the Alp Trida Sattelbahn N6 got new chairs in 2025 whose hood colour is unknown - the 'only' is not safe until N6 is checked.",
+   "sources": [
+    "https://lift-world.info/en/lifts/4212/datas.htm",
+    "https://lift-world.info/en/lifts/183/datas.htm",
+    "https://lift-world.info/en/lifts/5229/datas.htm",
+    "https://lift-world.info/en/lifts/15003/datas.htm",
+    "https://lift-world.info/en/lifts/184/datas.htm"
+   ]
+  },
+  {
+   "claim": "Total 45 lifts",
+   "item": "General",
+   "verdict": "wrong",
+   "correct_value": "46 lift systems ('Samnaun/Ischgl 46 Anlagen, ca. 239 km Pisten') per the operator's 2025/26 lift info.",
+   "sources": [
+    "https://www.samnaun.ch/sites/samnaun/files/2025-11/Liftinfos_2025_26.pdf"
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "what": "N6 Alp Trida Sattelbahn got NEW chairs in 2025",
+   "details": "Not mentioned anywhere in the file, which still describes the 2000 Garaventa chairs with blue seat pads. Doppelmayr modernisation 2025 with new vehicles; lift-world now lists 60 chairs. Look of the new chairs (hood colour, seat colour) must be researched from a 2025/26 photo before modelling.",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/l87107/",
+    "https://lift-world.info/en/lifts/184/datas.htm"
+   ]
+  },
+  {
+   "what": "Official ref N7 = Alp Trida Förderband",
+   "details": "The file mentions the 2023 covered Sunkid conveyor at Alp Trida only inside the Milolift notes and without a number. The official lift list numbers it N7: 24 m long, 5 m vertical. It should be its own entry next to N3.",
+   "sources": [
+    "https://www.samnaun.ch/sites/samnaun/files/2025-11/Liftinfos_2025_26.pdf"
+   ]
+  },
+  {
+   "what": "P3 Musella 2 Förderband as its own entry",
+   "details": "Official list: P2 Musella 1 Förderband 57 m / 13 m and P3 Musella 2 Förderband 39 m / 7 m. The file only has a P2 entry and mentions P3 in notes. The operator counts 3 lifts on the Samnaun-only pass (P1, P2, P3).",
+   "sources": [
+    "https://www.samnaun.ch/sites/samnaun/files/2025-11/Liftinfos_2025_26.pdf",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "what": "Official name of L1",
+   "details": "The operator's map and Wikipedia call L1 'Doppelstöckige Pendelbahn' / 'Doppelstockbahn Samnaun'; 'Twinliner' is the brand name. Useful for labels/search.",
+   "sources": [
+    "https://www.samnaun.ch/sites/samnaun/files/2025-11/Liftinfos_2025_26.pdf",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "what": "Mountain restaurants and buildings at the Samnaun lift hubs",
+   "details": "Restaurant Sattel Panorama (Alp Trider Sattel, beside L1/L2/N6 tops; ski depot + ski rental inside the L1 top station; SOS/rescue HQ inside the L2 top station), Bergrestaurant Alp Trida and Skihaus Alp Trida (Alp Trida plateau - large chalet-style building with a small tower and dark roof next to the N6 base, seen in photos), Restaurant Alp Bella (M1 base, 2380 m), Restaurant Salaas with 'Salaas Roof Top' terrace opened 20.12.2025 (2456 m, at the O1/O4 bases).",
+   "sources": [
+    "https://www.samnaun.ch/sites/samnaun/files/2025-11/Liftinfos_2025_26.pdf",
+    "https://www.remontees-mecaniques.net/bdd/reportage-962.html"
+   ]
+  },
+  {
+   "what": "Shared colour scheme of the Samnaun Garaventa stations (inside)",
+   "details": "Seen on N4, N6, O1 photos: BLUE painted steel beams and wall panels plus an ORANGE-YELLOW bullwheel under the silver/white shells; Mullerbahn M2 instead has a RED bullwheel and galvanised steel. Tower padding: yellow at Samnaun Garaventa lifts, red at Ischgl D-Line lifts, orange at Thayabahn E1.",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-965.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-962.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-1064.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-3739.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-6927.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-4874.html"
+   ]
+  },
+  {
+   "what": "Twinliner towers and L2 towers",
+   "details": "Galvanised grey lattice towers standing on the rocky Che d'Mot crest inside rows of steel snow/avalanche fences, with the two older L2 lattice towers right beside towers 1 and 2; red marker balls on the track ropes.",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-4425.html"
+   ]
+  },
+  {
+   "what": "Wikipedia capacity/seat data for the rebuilt lifts is stale",
+   "details": "Wikipedia table still lists C1 as 2000 8-seater, C2 as 1998 6-seater, C3 as 6-CLF, L1 as 180-ATW/1620 p/h. Anyone cross-checking against Wikipedia must use the operator news instead (C1/C2/C3 all 8-CLD, L1 170 persons/1530 p/h).",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter"
+   ]
+  },
+  {
+   "what": "Planned Samnaun lifts beyond Laret",
+   "details": "Wikipedia lists further Bergbahnen Samnaun plans: two 6-seat chairs 'Morell' (Ravaischer Salaas - Greitspitze) and 'Ravaischer Salaas' (to Salaaser Kopf); none confirmed. Not to be built in the model, only for awareness.",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  }
+ ]
+}

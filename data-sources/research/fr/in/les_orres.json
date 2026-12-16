@@ -1,0 +1,601 @@
+{
+ "key": "les_orres",
+ "id": "735fd21cddb3",
+ "title": "Les Orres – Crévoux",
+ "he": "לז אור – קרבו",
+ "km": 70.4,
+ "also": [
+  "Les Orres",
+  "Crévoux",
+  "לז אור",
+  "Les Orres 1650",
+  "Les Orres 1800",
+  "Embrun"
+ ],
+ "villages": [
+  "Les Orres",
+  "Crévoux"
+ ],
+ "web": "https://www.lesorres.com",
+ "middle": [
+  44.50576,
+  6.5902
+ ],
+ "heights_m": [
+  1552,
+  2701.6
+ ],
+ "box": {
+  "south": 44.4659,
+  "north": 44.5456,
+  "west": 6.5515,
+  "east": 6.6289
+ },
+ "lifts": [
+  {
+   "name": "Pousterle",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1763,
+   "from_m": 1875,
+   "to_m": 2526,
+   "a": [
+    44.48241,
+    6.56164
+   ],
+   "b": [
+    44.4684,
+    6.57197
+   ]
+  },
+  {
+   "name": "Pic Vert",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1442,
+   "from_m": 1666,
+   "to_m": 2234,
+   "a": [
+    44.49307,
+    6.55812
+   ],
+   "b": [
+    44.48933,
+    6.5755
+   ]
+  },
+  {
+   "name": "Bouche Clauze",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1349,
+   "from_m": 1622,
+   "to_m": 2007,
+   "a": [
+    44.54546,
+    6.60644
+   ],
+   "b": [
+    44.53348,
+    6.60385
+   ]
+  },
+  {
+   "name": "Prélongis",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1276,
+   "from_m": 1660,
+   "to_m": 1897,
+   "a": [
+    44.49198,
+    6.55759
+   ],
+   "b": [
+    44.48095,
+    6.56195
+   ]
+  },
+  {
+   "name": "Crêtes",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1235,
+   "from_m": 2143,
+   "to_m": 2658,
+   "a": [
+    44.48423,
+    6.57429
+   ],
+   "b": [
+    44.4765,
+    6.58545
+   ]
+  },
+  {
+   "name": "Fontaines",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1155,
+   "from_m": 1876,
+   "to_m": 2414,
+   "a": [
+    44.4828,
+    6.56212
+   ],
+   "b": [
+    44.47774,
+    6.57481
+   ]
+  },
+  {
+   "name": "Pic du Ratel",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1105,
+   "from_m": 1973,
+   "to_m": 2383,
+   "a": [
+    44.53429,
+    6.60538
+   ],
+   "b": [
+    44.52485,
+    6.60595
+   ]
+  },
+  {
+   "name": "Prébois",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1076,
+   "from_m": 1640,
+   "to_m": 1897,
+   "a": [
+    44.48783,
+    6.55231
+   ],
+   "b": [
+    44.48082,
+    6.56165
+   ]
+  },
+  {
+   "name": "Pré de l'Étoile",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 952,
+   "from_m": 2202,
+   "to_m": 2537,
+   "a": [
+    44.52739,
+    6.61641
+   ],
+   "b": [
+    44.51912,
+    6.61806
+   ]
+  },
+  {
+   "name": "Pramouton",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 905,
+   "from_m": 1554,
+   "to_m": 1857,
+   "a": [
+    44.49721,
+    6.55545
+   ],
+   "b": [
+    44.49388,
+    6.56585
+   ]
+  },
+  {
+   "name": "Portette",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 833,
+   "from_m": 2369,
+   "to_m": 2656,
+   "a": [
+    44.47891,
+    6.57745
+   ],
+   "b": [
+    44.47227,
+    6.58139
+   ]
+  },
+  {
+   "name": "Champ Lacas",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 799,
+   "from_m": 1567,
+   "to_m": 1853,
+   "a": [
+    44.49934,
+    6.55832
+   ],
+   "b": [
+    44.49469,
+    6.56599
+   ]
+  },
+  {
+   "name": "Stade",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 730,
+   "from_m": 1733,
+   "to_m": 1921,
+   "a": [
+    44.4896,
+    6.55903
+   ],
+   "b": [
+    44.48385,
+    6.56313
+   ]
+  },
+  {
+   "name": "Génépi",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 561,
+   "from_m": 2525,
+   "to_m": 2700,
+   "a": [
+    44.46814,
+    6.57224
+   ],
+   "b": [
+    44.46728,
+    6.57913
+   ]
+  },
+  {
+   "name": "Galopins 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 388,
+   "from_m": 1833,
+   "to_m": 1899,
+   "a": [
+    44.48309,
+    6.55802
+   ],
+   "b": [
+    44.48031,
+    6.56094
+   ]
+  },
+  {
+   "name": "Pravesqua",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 318,
+   "from_m": 1615,
+   "to_m": 1687,
+   "a": [
+    44.54559,
+    6.60444
+   ],
+   "b": [
+    44.54295,
+    6.6029
+   ]
+  },
+  {
+   "name": "Riou Sec",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 311,
+   "from_m": 1792,
+   "to_m": 1837,
+   "a": [
+    44.48628,
+    6.55831
+   ],
+   "b": [
+    44.4835,
+    6.55853
+   ]
+  },
+  {
+   "name": "Viviers",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 236,
+   "from_m": 1616,
+   "to_m": 1666,
+   "a": [
+    44.54548,
+    6.60481
+   ],
+   "b": [
+    44.54336,
+    6.6047
+   ]
+  },
+  {
+   "name": "Prévieux",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 235,
+   "from_m": 1859,
+   "to_m": 1904,
+   "a": [
+    44.48388,
+    6.56107
+   ],
+   "b": [
+    44.48266,
+    6.56348
+   ]
+  },
+  {
+   "name": "Préclaux",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 213,
+   "from_m": 1729,
+   "to_m": 1763,
+   "a": [
+    44.48472,
+    6.55479
+   ],
+   "b": [
+    44.48291,
+    6.55564
+   ]
+  },
+  {
+   "name": "Galopins 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 133,
+   "from_m": 1874,
+   "to_m": 1898,
+   "a": [
+    44.48142,
+    6.55996
+   ],
+   "b": [
+    44.48045,
+    6.56093
+   ]
+  },
+  {
+   "name": "Bois Méan",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 65,
+   "from_m": 1734,
+   "to_m": 1741,
+   "a": [
+    44.48386,
+    6.55416
+   ],
+   "b": [
+    44.4833,
+    6.5544
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 54,
+   "from_m": 1726,
+   "to_m": 1732,
+   "a": [
+    44.48457,
+    6.55397
+   ],
+   "b": [
+    44.4841,
+    6.55409
+   ]
+  },
+  {
+   "name": "Titourson (ESF)",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 33,
+   "from_m": 1655,
+   "to_m": 1657,
+   "a": [
+    44.49426,
+    6.55767
+   ],
+   "b": [
+    44.49397,
+    6.55777
+   ]
+  },
+  {
+   "name": "Piou Piou (ESF)",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 20,
+   "from_m": 1659,
+   "to_m": 1660,
+   "a": [
+    44.4943,
+    6.55789
+   ],
+   "b": [
+    44.49412,
+    6.55791
+   ]
+  },
+  {
+   "name": "Baby Bois Méan (ESseasonal:summer=no",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 18,
+   "from_m": 1740,
+   "to_m": 1741,
+   "a": [
+    44.48315,
+    6.55402
+   ],
+   "b": [
+    44.48314,
+    6.55425
+   ]
+  }
+ ],
+ "runs": [
+  "Bergerie (intermediate)",
+  "Blanchon (advanced)",
+  "Bois Méan (novice)",
+  "Bousquatiers (advanced)",
+  "Cairn (easy)",
+  "Cairn, Crêtes (easy)",
+  "Cembros (intermediate)",
+  "Cimbros (intermediate)",
+  "Cimbros, La Méale (easy)",
+  "Clos Sereis (intermediate)",
+  "Clos de guis (intermediate)",
+  "Clos de guis, Pralonguet (intermediate)",
+  "Coqs (easy)",
+  "Coqs (intermediate)",
+  "Crêtes (easy)",
+  "Edelweiss 1 (novice)",
+  "Edelweiss 2 (novice)",
+  "Faucons (intermediate)",
+  "Fontaines (intermediate)",
+  "Fontaines (novice)",
+  "Galopins (novice)",
+  "Gentianes (intermediate)",
+  "Grand'cabane (intermediate)",
+  "Génépi (intermediate)",
+  "Homme de pierre (intermediate)",
+  "Horrible (advanced)",
+  "L'Ancolie (easy)",
+  "L'Edelweiss (intermediate)",
+  "La Centaurée (intermediate)",
+  "La Méale (easy)",
+  "La Veyre (novice)",
+  "Le Clapier (novice)",
+  "Le Cézier (easy)",
+  "Le Guet (intermediate)",
+  "Le détour (easy)",
+  "Les 7 Melezes (intermediate)",
+  "Les Broues (easy)",
+  "Les Crocus (novice)",
+  "Les Gentianes (easy)",
+  "Les Gentianes, l'Ancolie (easy)",
+  "Les Ramias (easy)",
+  "Les Trolls (easy)",
+  "Les Trolls, Le Cézier (easy)",
+  "Liaison Crêtes-Cairn (intermediate)",
+  "Liaison Fontaines-Marmottes (novice)",
+  "Liaison Gentianes-Pousterle (intermediate)",
+  "Liaison Myrtilles-Edelweiss (intermediate)",
+  "Liaison Myrtilles-Écureuil (advanced)",
+  "Liaison Soldanelle-Coqs (intermediate)",
+  "Marmottes (novice)",
+  "Myrtilles (intermediate)",
+  "Orivette (easy)",
+  "Perdrix (advanced)",
+  "Perdrix (intermediate)",
+  "Portette (intermediate)",
+  "Poussins (novice)",
+  "Pousterle (advanced)",
+  "Pralonguet (intermediate)",
+  "Prébois (novice)",
+  "Ratelle (intermediate)",
+  "Riou Sec (novice)",
+  "Rolande (intermediate)",
+  "Silène (novice)",
+  "Soldanelle (intermediate)",
+  "Stade (intermediate)",
+  "Vallon des Fontaines (intermediate)",
+  "intermédiaire (intermediate)",
+  "l'Ancolie (easy)",
+  "Écureuil (advanced)"
+ ]
+}

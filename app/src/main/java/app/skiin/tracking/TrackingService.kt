@@ -11,6 +11,8 @@ import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
+import android.hardware.TriggerEvent
+import android.hardware.TriggerEventListener
 import android.location.Location
 import android.location.LocationManager
 import android.os.BatteryManager
@@ -47,11 +49,14 @@ import java.util.concurrent.atomic.AtomicLong
  * Declared in the manifest with foregroundServiceType="location", stopWithTask="false", not exported.
  * - onStartCommand: startForeground(...) immediately, then make sure location updates are requested;
  *   START_STICKY. A null intent (sticky restart) is normal.
- * - Fused provider (HIGH_ACCURACY, 1000 ms, no batching) with automatic fallback to
- *   LocationManager.GPS_PROVIDER (and a parallel GPS backup when fused stays silent); every fix is
- *   written unfiltered on one dedicated DB thread; DB errors are logged and the fix is kept in memory
+ * - What is recorded: a fix a second while the phone moves in a ski area, one in ten minutes at rest and
+ *   everywhere else ([AdaptiveRate], logic.SamplingPolicy, [PointFilter]).
+ * - Fused provider (HIGH_ACCURACY, no batching) with automatic fallback to
+ *   LocationManager.GPS_PROVIDER (and a parallel GPS backup when fused stays silent); a fix is
+ *   written as it came, on one dedicated DB thread; DB errors are logged and the fix is kept in memory
  *   for a retry, nothing is thrown.
- * - PARTIAL_WAKE_LOCK while tracking; adaptive rate FAST(1 s) <-> SLOW(15 s) with MODE_CHANGE events.
+ * - PARTIAL_WAKE_LOCK while tracking; adaptive rate FAST(1 s) / SLOW(15 s) / IDLE(1 or 10 min) with MODE_CHANGE
+ *   events; at IDLE the significant-motion sensor brings back SLOW.
  * - Self check every 10 s: no fix for 90 s -> remove + re-request updates (NO_FIX_TIMEOUT, with
  *   back-off), permission / location-switch state, heartbeats, notification text, sync kick.
  * - onTaskRemoved / onDestroy -> restart alarm when tracking is still enabled.
@@ -79,12 +84,48 @@ class TrackingService : Service() {
     private var primary: LocationSource? = null
     private var backup: LocationSource? = null
     private val adaptive = AdaptiveRate()
+    private val filter = PointFilter<PointEntity>()
+
+    /** Every fix is recorded now (moving, in a ski area). */
+    private var dense = true
+
+    /** A lone fix of the sparse recording waits to be sent. */
+    private var sparseToSend = false
+
+    // ---- the motion sensor that ends TrackingMode.IDLE
+    private var motionSensor: Sensor? = null
+    private var motionArmed = false
+
+    /** There is such a sensor and it can be asked. */
+    @Volatile
+    private var motionWorks = false
+    private val motionListener = object : TriggerEventListener() {
+        override fun onTrigger(event: TriggerEvent?) {
+            motionArmed = false // (it fires once)
+            try {
+                if (tracking) adaptive.onMotion(SystemClock.elapsedRealtime())?.let { applyMode(it) }
+            } catch (t: Throwable) {
+                logError("motion", t)
+            }
+        }
+    }
+
+    // ---- the interval that was asked for before the present one, and since when the present one holds
+    private var askedMs = 0L
+
+    @Volatile
+    private var askedBeforeMs = 0L
+
+    @Volatile
+    private var askedSinceElapsed = 0L
+
+    @Volatile
     private var mode = TrackingMode.FAST
     private var activeSource = ""
 
     /**
      * Resort-aware sampling (logic package): only ever a FLOOR under the interval of [mode]
-     * (0 in a resort / unknown, 15 s near one, 60 s far from any). null or any failure = no floor,
+     * (0 in a resort / unknown, a minute near one, ten minutes far from any). null or any failure = no floor,
      * i.e. exactly the behaviour without it.
      */
     private var policy: SamplingPolicy? = null
@@ -126,7 +167,7 @@ class TrackingService : Service() {
     private var alertShown = false
     private var lastNotifText = ""
     private var lastNotifProblem = TrackingProblem.NONE
-    private var lastNotifMode = TrackingMode.FAST
+    private var lastNotifDense = true
     private var lastNotifHadFix = false
     private var lastNotifElapsed = 0L
     private var lastHeartbeatElapsed = 0L
@@ -279,22 +320,37 @@ class TrackingService : Service() {
     }
 
     /** The interval really requested: the adaptive mode, but never shorter than the zone's floor. Any thread. */
-    fun intervalMs(): Long = maxOf(mode.intervalMs, zoneFloorMs)
+    fun intervalMs(): Long {
+        // In a ski area (or without a motion sensor) a long rest is still looked at every minute: should the
+        // sensor sleep through the end of lunch, that costs a minute of the run and not ten. Recorded is one
+        // in ten minutes all the same.
+        val look = mode == TrackingMode.IDLE && (zoneFloorMs == 0L || !motionWorks)
+        return maxOf(if (look) SPARSE_INTERVAL_MS else mode.intervalMs, zoneFloorMs)
+    }
 
     /**
-     * No fresh fix for this long = NO_FIX. 90 s normally; with the sparse one-fix-a-minute
-     * heartbeat far from any resort it takes three missed fixes (a single late one is normal).
+     * How far apart fixes may be right now. Just after the rate went up the last fix is still one of the
+     * slower rate: that is no sign of trouble until the new rate has had the time to bring one.
      */
-    fun noFixTimeoutMs(): Long = if (intervalMs() >= SPARSE_INTERVAL_MS) 3 * SPARSE_INTERVAL_MS + 30_000L else NO_FIX_TIMEOUT_MS
+    private fun expectedMs(): Long {
+        val now = intervalMs()
+        return if (SystemClock.elapsedRealtime() - askedSinceElapsed < RATE_GRACE_MS) maxOf(now, askedBeforeMs) else now
+    }
+
+    /** No fresh fix for this long = NO_FIX. 90 s normally; at the sparse rates a single late one is normal. */
+    fun noFixTimeoutMs(): Long {
+        val e = expectedMs()
+        return if (e >= SPARSE_INTERVAL_MS) maxOf(3 * SPARSE_INTERVAL_MS + 30_000L, 2 * e + 60_000L) else NO_FIX_TIMEOUT_MS
+    }
 
     /** Up to which fix age the recording counts as healthy for the given default. Any thread. */
-    fun healthyFixAgeMs(defaultMs: Long): Long = maxOf(defaultMs, 2 * intervalMs() + 30_000L)
+    fun healthyFixAgeMs(defaultMs: Long): Long = maxOf(defaultMs, 2 * expectedMs() + 30_000L)
 
     // ================================================================== start / stop
 
     private fun enterForeground(): Boolean {
         return try {
-            val n = Notifications.buildOngoing(this, pointsToday.get(), lastFixWallMs, mode, problem)
+            val n = Notifications.buildOngoing(this, pointsToday.get(), lastFixWallMs, dense, problem)
             val type = if (Build.VERSION.SDK_INT >= 29) ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION else 0
             ServiceCompat.startForeground(this, Notifications.ID_ONGOING, n, type)
             foreground = true
@@ -320,7 +376,13 @@ class TrackingService : Service() {
         lastTimeoutElapsed = 0L
         consecutiveTimeouts = 0
         adaptive.reset()
+        filter.reset()
         mode = TrackingMode.FAST
+        dense = true
+        sparseToSend = false
+        askedMs = 0L
+        askedBeforeMs = 0L
+        askedSinceElapsed = now
         problem = TrackingProblem.NONE
         alertShown = false
         zoneFloorMs = 0L
@@ -353,7 +415,7 @@ class TrackingService : Service() {
         } catch (_: Throwable) {
         }
         TrackingController.update {
-            it.copy(enabled = true, running = true, mode = mode, problem = TrackingProblem.NONE)
+            it.copy(enabled = true, running = true, mode = mode, dense = true, problem = TrackingProblem.NONE)
         }
         // A stale "not running / blocked" alert from before this start is no longer true.
         Notifications.cancelProblem(this)
@@ -377,6 +439,7 @@ class TrackingService : Service() {
         tracking = false
         main.removeCallbacks(tick)
         stopUpdates()
+        disarmMotion()
         unregisterEnvironment()
         try {
             persistHeartbeat(force = true)
@@ -418,6 +481,11 @@ class TrackingService : Service() {
         }
         permissionOk = true
         val interval = intervalMs()
+        if (interval != askedMs) {
+            askedBeforeMs = askedMs
+            askedMs = interval
+            askedSinceElapsed = SystemClock.elapsedRealtime()
+        }
         if (FusedSource.isAvailable(this)) {
             val f = FusedSource(this)
             primary = f
@@ -502,7 +570,7 @@ class TrackingService : Service() {
         try {
             val lat = loc.latitude
             val lon = loc.longitude
-            // Only physically impossible coordinates are dropped; everything else is stored unfiltered.
+            // Only physically impossible coordinates are dropped; nothing is corrected here.
             if (lat.isNaN() || lon.isNaN() || lat < -90.0 || lat > 90.0 || lon < -180.0 || lon > 180.0) return
 
             val nowEl = SystemClock.elapsedRealtime()
@@ -524,30 +592,46 @@ class TrackingService : Service() {
                     null
                 }
 
-            store(
-                PointEntity(
-                    deviceId = deviceId,
-                    timeMs = timeMs,
-                    elapsedRealtimeNs = elNs,
-                    lat = lat,
-                    lon = lon,
-                    alt = if (loc.hasAltitude() && !loc.altitude.isNaN()) loc.altitude else null,
-                    mslAlt = mslAltitude(loc),
-                    hAcc = acc?.toDouble(),
-                    vAcc = if (loc.hasVerticalAccuracy()) finite(loc.verticalAccuracyMeters) else null,
-                    speed = speed?.toDouble(),
-                    speedAcc = if (loc.hasSpeedAccuracy()) finite(loc.speedAccuracyMetersPerSecond) else null,
-                    bearing = if (loc.hasBearing()) finite(loc.bearing) else null,
-                    provider = loc.provider ?: src.name,
-                    pressureHpa = pressure,
-                    battery = battery,
-                    isMock = isMock(loc),
-                )
+            val point = PointEntity(
+                deviceId = deviceId,
+                timeMs = timeMs,
+                elapsedRealtimeNs = elNs,
+                lat = lat,
+                lon = lon,
+                alt = if (loc.hasAltitude() && !loc.altitude.isNaN()) loc.altitude else null,
+                mslAlt = mslAltitude(loc),
+                hAcc = acc?.toDouble(),
+                vAcc = if (loc.hasVerticalAccuracy()) finite(loc.verticalAccuracyMeters) else null,
+                speed = speed?.toDouble(),
+                speedAcc = if (loc.hasSpeedAccuracy()) finite(loc.speedAccuracyMetersPerSecond) else null,
+                bearing = if (loc.hasBearing()) finite(loc.bearing) else null,
+                provider = loc.provider ?: src.name,
+                pressureHpa = pressure,
+                battery = battery,
+                isMock = isMock(loc),
             )
 
-            // A cached / replayed old location is stored, but it is not a sign of life.
+            // A cached / replayed old location is no sign of life, and says nothing about moving.
             val ageMs = if (elNs > 0L) nowEl - elNs / 1_000_000L else 0L
-            if (ageMs > STALE_LOCATION_MS) return
+            if (ageMs > STALE_LOCATION_MS) {
+                if (dense) store(point)
+                return
+            }
+
+            // Moving or not is decided first, so that the fix that ends a rest is already recorded. (The new
+            // interval is asked for below, after everything else knows about this fix.)
+            val newMode = try {
+                adaptive.onFix(lat, lon, speed, acc, nowEl)
+            } catch (t: Throwable) {
+                logError("adaptive", t)
+                null
+            }
+            val wasDense = dense
+            dense = adaptive.moving && zoneFloorMs == 0L
+            for (p in filter.offer(point, dense, nowEl)) {
+                store(p)
+                if (!dense) sparseToSend = true
+            }
 
             lastFreshFixElapsed = nowEl
             lastFixWallMs = nowWall
@@ -580,6 +664,7 @@ class TrackingService : Service() {
                 it.copy(
                     running = true,
                     mode = mode,
+                    dense = dense,
                     source = srcName,
                     lastFixTimeMs = nowWall,
                     lastAccuracyM = acc,
@@ -587,12 +672,11 @@ class TrackingService : Service() {
             }
             if (hadNoFix || alertShown) applyProblem(evaluateProblem(nowEl))
 
-            val newMode = adaptive.onFix(lat, lon, speed, acc, nowEl)
-            if (newMode != null && newMode != mode) applyMode(newMode)
+            if (newMode != null && newMode != mode) applyMode(newMode) else if (dense != wasDense) updateNotification()
         } catch (t: Throwable) {
             logError("onLocation", t)
         }
-        // Resort-aware floor. The fix is already stored; whatever goes wrong here ends at full rate.
+        // Resort-aware floor. The fix is already dealt with; whatever goes wrong here ends at full rate.
         try {
             val p = policy
             if (p != null) {
@@ -629,6 +713,7 @@ class TrackingService : Service() {
             // watchdog paths re-request.
             startUpdates()
         }
+        armMotion()
         LocationLogic.publish(applicationContext, p, now)
         updateNotification()
     }
@@ -657,12 +742,43 @@ class TrackingService : Service() {
             prefs.currentIntervalMs = intervalMs()
         } catch (_: Throwable) {
         }
-        TrackingController.update { it.copy(mode = newMode) }
+        TrackingController.update { it.copy(mode = newMode, dense = dense) }
+        armMotion()
         // Re-register with the new interval. Sampling never stops: on any failure the fallback /
         // watchdog paths re-request. (Far from any resort the zone's floor already decides the
         // interval, and there is nothing to re-register.)
         if (intervalMs() != before) startUpdates()
         policy?.let { LocationLogic.publish(applicationContext, it, intervalMs()) }
+    }
+
+    /** At [TrackingMode.IDLE] the phone itself says when it is carried away; otherwise the sensor is off. */
+    private fun armMotion() {
+        // (far from the ski areas there is nothing to wake up for)
+        if (mode != TrackingMode.IDLE || zoneFloorMs >= TrackingMode.IDLE.intervalMs) {
+            disarmMotion()
+            return
+        }
+        val s = motionSensor
+        if (motionArmed || s == null) return
+        motionArmed = try {
+            (getSystemService(Context.SENSOR_SERVICE) as? SensorManager)?.requestTriggerSensor(motionListener, s) == true
+        } catch (t: Throwable) {
+            logError("motionSensor", t)
+            false
+        }
+        if (!motionArmed && motionWorks) {
+            motionWorks = false
+            startUpdates()
+        }
+    }
+
+    private fun disarmMotion() {
+        if (!motionArmed) return
+        motionArmed = false
+        try {
+            motionSensor?.let { (getSystemService(Context.SENSOR_SERVICE) as? SensorManager)?.cancelTriggerSensor(motionListener, it) }
+        } catch (_: Throwable) {
+        }
     }
 
     // ================================================================== self check (every 10 s + guards)
@@ -748,8 +864,10 @@ class TrackingService : Service() {
         }
 
         // --- opportunistic sync; may never affect tracking
-        if (now - lastSyncKickElapsed >= (if (mode == TrackingMode.SLOW) SYNC_KICK_SLOW_MS else SYNC_KICK_MS)) {
+        // (a lone fix in ten minutes goes out right away: it is where the others see this phone)
+        if (sparseToSend || now - lastSyncKickElapsed >= (if (dense) SYNC_KICK_MS else SYNC_KICK_SLOW_MS)) {
             lastSyncKickElapsed = now
+            sparseToSend = false
             try {
                 SyncEngine.kick(applicationContext)
             } catch (t: Throwable) {
@@ -814,22 +932,22 @@ class TrackingService : Service() {
     private fun updateNotification() {
         if (!foreground) return
         try {
-            val text = Notifications.ongoingText(this, pointsToday.get(), lastFixWallMs, mode)
+            val text = Notifications.ongoingText(this, pointsToday.get(), lastFixWallMs, dense)
             if (text == lastNotifText && problem == lastNotifProblem) return
             // Battery: the counter changes every tick, but re-posting costs a binder call + SystemUI
             // work each time. Refresh at most once a minute unless something important changed.
             val nowEl = SystemClock.elapsedRealtime()
             val hasFix = lastFixWallMs != 0L
-            val urgent = problem != lastNotifProblem || mode != lastNotifMode || hasFix != lastNotifHadFix
+            val urgent = problem != lastNotifProblem || dense != lastNotifDense || hasFix != lastNotifHadFix
             if (!urgent && lastNotifElapsed != 0L && nowEl - lastNotifElapsed < NOTIF_MIN_MS) return
             lastNotifElapsed = nowEl
-            lastNotifMode = mode
+            lastNotifDense = dense
             lastNotifHadFix = hasFix
             lastNotifText = text
             lastNotifProblem = problem
             // Re-posting also brings the notification back if the user swiped it away (API 34+).
             Notifications.updateOngoing(
-                this, Notifications.buildOngoing(this, pointsToday.get(), lastFixWallMs, mode, problem),
+                this, Notifications.buildOngoing(this, pointsToday.get(), lastFixWallMs, dense, problem),
             )
         } catch (t: Throwable) {
             Log.w(TAG, "updateNotification failed: $t")
@@ -946,6 +1064,13 @@ class TrackingService : Service() {
         } catch (t: Throwable) {
             logError("barometer", t)
         }
+        // The motion sensor that ends a long rest (no permission, next to no power).
+        motionSensor = try {
+            (getSystemService(Context.SENSOR_SERVICE) as? SensorManager)?.getDefaultSensor(Sensor.TYPE_SIGNIFICANT_MOTION)
+        } catch (_: Throwable) {
+            null
+        }
+        motionWorks = motionSensor != null
         // Location switch, power saver, Doze, clock changes.
         try {
             val r = object : BroadcastReceiver() {
@@ -1070,8 +1195,11 @@ class TrackingService : Service() {
         /** No fresh fix for this long -> NO_FIX_TIMEOUT + re-request. */
         const val NO_FIX_TIMEOUT_MS = 90_000L
 
-        /** From this interval on the sampling counts as the sparse heartbeat (far from any resort). */
+        /** From this interval on the sampling counts as sparse (near a resort; a long rest in one). */
         const val SPARSE_INTERVAL_MS = 60_000L
+
+        /** A higher rate has this long to bring its first fix. */
+        private const val RATE_GRACE_MS = 2 * 60_000L
 
         private const val NO_FIX_BACKOFF_MAX_MS = 10 * 60 * 1000L
         private const val TICK_MS = 10_000L

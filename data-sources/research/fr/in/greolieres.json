@@ -1,0 +1,230 @@
+{
+ "key": "greolieres",
+ "id": "020a1538fce6",
+ "title": "Gréolières-Les-Neiges",
+ "he": "גראוליר לה נז'",
+ "km": 23.0,
+ "also": [],
+ "villages": [
+  "Gréolières",
+  "Roquesteron-Grasse"
+ ],
+ "web": "https://www.stations-greolieres-audibergue.com",
+ "middle": [
+  43.8223,
+  6.96841
+ ],
+ "heights_m": [
+  1398.5,
+  1765
+ ],
+ "box": {
+  "south": 43.8147,
+  "north": 43.8299,
+  "west": 6.9521,
+  "east": 6.9848
+ },
+ "lifts": [
+  {
+   "name": "Monte Cala",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 892,
+   "from_m": 1398,
+   "to_m": 1658,
+   "a": [
+    43.82982,
+    6.97008
+   ],
+   "b": [
+    43.82206,
+    6.9721
+   ]
+  },
+  {
+   "name": "Jas",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 872,
+   "from_m": 1506,
+   "to_m": 1745,
+   "a": [
+    43.82485,
+    6.98071
+   ],
+   "b": [
+    43.81713,
+    6.97889
+   ]
+  },
+  {
+   "name": "Huskies",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 868,
+   "from_m": 1398,
+   "to_m": 1658,
+   "a": [
+    43.82978,
+    6.97029
+   ],
+   "b": [
+    43.82215,
+    6.97252
+   ]
+  },
+  {
+   "name": "Cheiron",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 833,
+   "from_m": 1442,
+   "to_m": 1765,
+   "a": [
+    43.82518,
+    6.96343
+   ],
+   "b": [
+    43.81793,
+    6.96597
+   ]
+  },
+  {
+   "name": "Cime",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 762,
+   "from_m": 1641,
+   "to_m": 1764,
+   "a": [
+    43.82154,
+    6.97092
+   ],
+   "b": [
+    43.81486,
+    6.96884
+   ]
+  },
+  {
+   "name": "Écureuils",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 433,
+   "from_m": 1405,
+   "to_m": 1454,
+   "a": [
+    43.82896,
+    6.96744
+   ],
+   "b": [
+    43.82532,
+    6.96553
+   ]
+  },
+  {
+   "name": "Crêtes",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 433,
+   "from_m": 1629,
+   "to_m": 1756,
+   "a": [
+    43.81986,
+    6.9747
+   ],
+   "b": [
+    43.81615,
+    6.97634
+   ]
+  },
+  {
+   "name": "Deux Étoiles",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 102,
+   "from_m": 1402,
+   "to_m": 1424,
+   "a": [
+    43.82953,
+    6.96858
+   ],
+   "b": [
+    43.82867,
+    6.96904
+   ]
+  },
+  {
+   "name": "Bambi",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 89,
+   "from_m": 1409,
+   "to_m": 1415,
+   "a": [
+    43.82837,
+    6.96667
+   ],
+   "b": [
+    43.82763,
+    6.96623
+   ]
+  }
+ ],
+ "runs": [
+  "Aigle (intermediate)",
+  "Airelles (intermediate)",
+  "Bambi (novice)",
+  "Belette (easy)",
+  "Bergerie (intermediate)",
+  "Caïrn (intermediate)",
+  "Chamois (intermediate)",
+  "Deux Etoiles (novice)",
+  "Dolines Hautes (easy)",
+  "Gréo Parc (easy)",
+  "Le Lièvre (intermediate)",
+  "Le Loup (easy)",
+  "Le Tétras (intermediate)",
+  "Le Vallon (advanced)",
+  "Les Combes (easy)",
+  "Les Dolines (easy)",
+  "Les Dolines, Retour Station (easy)",
+  "Les Pins (intermediate)",
+  "Liaison Promenade - Combes (easy)",
+  "Marmottes (intermediate)",
+  "Marmottons (intermediate)",
+  "Mur (advanced)",
+  "P'tit Loup (novice)",
+  "Perdrix (intermediate)",
+  "Promenade (easy)",
+  "Retour Station (easy)",
+  "Stade (intermediate)",
+  "Écureuils (novice)"
+ ]
+}

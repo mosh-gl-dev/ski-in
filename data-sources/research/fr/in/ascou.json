@@ -1,0 +1,290 @@
+{
+ "key": "ascou",
+ "id": "6b244a1f6708",
+ "title": "Ascou – Mijanès-Donezan",
+ "he": "אסקו – מיז'אנס",
+ "km": 22.1,
+ "also": [
+  "Ascou",
+  "Mijanès-Donezan"
+ ],
+ "villages": [
+  "Ascou",
+  "Mijanès"
+ ],
+ "web": "https://www.ascou.ski/",
+ "middle": [
+  42.72471,
+  1.98539
+ ],
+ "heights_m": [
+  1495.7,
+  2063.5
+ ],
+ "box": {
+  "south": 42.7164,
+  "north": 42.733,
+  "west": 1.9531,
+  "east": 2.0177
+ },
+ "lifts": [
+  {
+   "name": "Canrusc",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1312,
+   "from_m": 1626,
+   "to_m": 2015,
+   "a": [
+    42.72472,
+    2.01291
+   ],
+   "b": [
+    42.71662,
+    2.00125
+   ]
+  },
+  {
+   "name": "Mounegou",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 980,
+   "from_m": 1699,
+   "to_m": 2064,
+   "a": [
+    42.7276,
+    1.96692
+   ],
+   "b": [
+    42.72372,
+    1.97768
+   ]
+  },
+  {
+   "name": "Orri",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 718,
+   "from_m": 1498,
+   "to_m": 1799,
+   "a": [
+    42.73031,
+    1.95412
+   ],
+   "b": [
+    42.7239,
+    1.95323
+   ]
+  },
+  {
+   "name": "Andorra",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 656,
+   "from_m": 1551,
+   "to_m": 1746,
+   "a": [
+    42.72764,
+    1.95824
+   ],
+   "b": [
+    42.72514,
+    1.9655
+   ]
+  },
+  {
+   "name": "Trabe 2",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 573,
+   "from_m": 1536,
+   "to_m": 1665,
+   "a": [
+    42.72767,
+    2.01589
+   ],
+   "b": [
+    42.72405,
+    2.01099
+   ]
+  },
+  {
+   "name": "Trabe 1",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 473,
+   "from_m": 1535,
+   "to_m": 1644,
+   "a": [
+    42.72764,
+    2.01595
+   ],
+   "b": [
+    42.7248,
+    2.01166
+   ]
+  },
+  {
+   "name": "Bessadeil",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 467,
+   "from_m": 1502,
+   "to_m": 1562,
+   "a": [
+    42.7305,
+    1.9548
+   ],
+   "b": [
+    42.72767,
+    1.95901
+   ]
+  },
+  {
+   "name": "Regalecia",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 435,
+   "from_m": 1816,
+   "to_m": 1984,
+   "a": [
+    42.73111,
+    1.97918
+   ],
+   "b": [
+    42.72747,
+    1.98111
+   ]
+  },
+  {
+   "name": "Luges",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 223,
+   "from_m": 1540,
+   "to_m": 1604,
+   "a": [
+    42.72656,
+    2.01687
+   ],
+   "b": [
+    42.7246,
+    2.01629
+   ]
+  },
+  {
+   "name": "Clairière",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 190,
+   "from_m": 1496,
+   "to_m": 1522,
+   "a": [
+    42.7302,
+    1.9531
+   ],
+   "b": [
+    42.72865,
+    1.95408
+   ]
+  },
+  {
+   "name": "École",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 182,
+   "from_m": 1536,
+   "to_m": 1564,
+   "a": [
+    42.72804,
+    2.01637
+   ],
+   "b": [
+    42.72889,
+    2.01446
+   ]
+  },
+  {
+   "name": "École",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 49,
+   "from_m": 1496,
+   "to_m": 1501,
+   "a": [
+    42.73044,
+    1.95357
+   ],
+   "b": [
+    42.7307,
+    1.95405
+   ]
+  }
+ ],
+ "runs": [
+  "Baby (novice)",
+  "Bauzeille (easy)",
+  "Bedeyere (intermediate)",
+  "Bretelle (intermediate)",
+  "Caburlet (advanced)",
+  "Coumeille (easy)",
+  "Coutibe (easy)",
+  "En Mathieu (advanced)",
+  "Estagnet (easy)",
+  "Fontargente (easy)",
+  "Fontnere (intermediate)",
+  "Forestière (easy)",
+  "Gentiane (easy)",
+  "Hêtre (easy)",
+  "Jasse (novice)",
+  "L'Orry (advanced)",
+  "Lagopède (easy)",
+  "Latrabe (novice)",
+  "Lièvre (intermediate)",
+  "Maure (advanced)",
+  "Orri (intermediate)",
+  "Rami Bas (intermediate)",
+  "Rami Haut (intermediate)",
+  "Ruisseau (novice)",
+  "Salies 2 (novice)",
+  "Saline (easy)",
+  "Tapis (novice)",
+  "Tarbesou (intermediate)"
+ ]
+}

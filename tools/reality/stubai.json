@@ -1,0 +1,17 @@
+{
+ "_about": "What was found by hand about this resort: the names of its lifts in Hebrew, and the colours of the cabins and houses that were seen on photos. Sources: docs/SOURCES.md.",
+ "lifts": {
+  "Eisgratbahn 1": {"he": "אייסגראט 1", "colour": "#e8761c", "seats": 32, "kind": "big", "station": [ "stationShell", "#3a3f46" ]},
+  "Eisgratbahn 2": {"he": "אייסגראט 2", "colour": "#e8761c", "seats": 32, "kind": "big", "station": [ "stationShell", "#3a3f46" ]},
+  "Gamsgartenbahn I": {"he": "גאמסגארטן 1"},
+  "Gamsgarten 2": {"he": "גאמסגארטן 2"},
+  "Schaufeljochbahn": {"he": "שאופליוך"},
+  "6er Sesselbahn Eisjoch": {"he": "אייסיוך"},
+  "6er Sesselbahn Fernau": {"he": "פרנאו"},
+  "8er Sesselbahn Rotadl": {"he": "רוטאדל"},
+  "4er Sesselbahn Daunjoch": {"he": "דאוניוך"},
+  "6er Sessellift Murmelebahn": {"he": "מורמלה"},
+  "Doppelsesselbahn Wildspitz": {"he": "וילדשפיץ"},
+  "Doppelsesselbahn Pfaffengrat": {"he": "פפאפנגראט"}
+ }
+}

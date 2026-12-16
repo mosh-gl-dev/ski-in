@@ -1,0 +1,1538 @@
+{
+ "key": "neiges_catalanes",
+ "id": "87ef64bf0bb9",
+ "title": "Neiges Catalanes (Font-Romeu – Les Angles – Cambre d'Aze)",
+ "he": "פון רומיי – לז אנגל",
+ "km": 116.9,
+ "also": [
+  "Font-Romeu Pyrénées 2000",
+  "Font-Romeu",
+  "Les Angles",
+  "Els Angles",
+  "La Quillane",
+  "Formiguères",
+  "Espace Cambre d'Aze",
+  "Font-Romeu – Pyrénées 2000",
+  "פון רומיי",
+  "Font Romeu",
+  "Pyrénées 2000",
+  "Bolquère",
+  "לז אנגל",
+  "Capcir",
+  "Cambre d'Aze",
+  "Eyne",
+  "Saint-Pierre-dels-Forcats"
+ ],
+ "villages": [
+  "Bolquère",
+  "Font-Romeu-Odeillo-Via",
+  "Les Angles",
+  "La Llagonne",
+  "Formiguères",
+  "Eyne",
+  "Saint-Pierre-dels-Forcats"
+ ],
+ "web": "https://font-romeu.fr/",
+ "middle": [
+  42.54518,
+  2.06397
+ ],
+ "heights_m": [
+  1631.3,
+  2388.7
+ ],
+ "box": {
+  "south": 42.4604,
+  "north": 42.63,
+  "west": 2.0051,
+  "east": 2.1228
+ },
+ "lifts": [
+  {
+   "name": "Belvédère, Mirador",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 2007,
+   "from_m": 1778,
+   "to_m": 2002,
+   "a": [
+    42.52146,
+    2.05984
+   ],
+   "b": [
+    42.53429,
+    2.04265
+   ]
+  },
+  {
+   "name": "Airelles Express, Nabius",
+   "ref": null,
+   "type": "gondola",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 1758,
+   "from_m": 1756,
+   "to_m": 1943,
+   "a": [
+    42.50533,
+    2.04198
+   ],
+   "b": [
+    42.51994,
+    2.03385
+   ]
+  },
+  {
+   "name": "Serre de Maury",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1589,
+   "from_m": 1941,
+   "to_m": 2305,
+   "a": [
+    42.62932,
+    2.05149
+   ],
+   "b": [
+    42.62793,
+    2.03218
+   ]
+  },
+  {
+   "name": "Aveillans, Avellans",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1479,
+   "from_m": 1716,
+   "to_m": 2128,
+   "a": [
+    42.54394,
+    2.03954
+   ],
+   "b": [
+    42.53204,
+    2.03153
+   ]
+  },
+  {
+   "name": "Jassettes Express, Jacetes",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1458,
+   "from_m": 1654,
+   "to_m": 2024,
+   "a": [
+    42.57728,
+    2.07055
+   ],
+   "b": [
+    42.57922,
+    2.05297
+   ]
+  },
+  {
+   "name": "Calmazeille",
+   "ref": null,
+   "type": "mixed_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1399,
+   "from_m": 1752,
+   "to_m": 2096,
+   "a": [
+    42.62324,
+    2.06873
+   ],
+   "b": [
+    42.62491,
+    2.0518
+   ]
+  },
+  {
+   "name": "Mouli, Molí",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1323,
+   "from_m": 1631,
+   "to_m": 1943,
+   "a": [
+    42.48461,
+    2.11941
+   ],
+   "b": [
+    42.47277,
+    2.11811
+   ]
+  },
+  {
+   "name": "Pèlerins, Peregrins",
+   "ref": null,
+   "type": "gondola",
+   "seats": 14,
+   "bubble": null,
+   "status": "operating",
+   "m": 1314,
+   "from_m": 1657,
+   "to_m": 2107,
+   "a": [
+    42.57488,
+    2.06907
+   ],
+   "b": [
+    42.57267,
+    2.05332
+   ]
+  },
+  {
+   "name": "Roc d'Aude",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1239,
+   "from_m": 1990,
+   "to_m": 2317,
+   "a": [
+    42.58002,
+    2.05423
+   ],
+   "b": [
+    42.574,
+    2.04151
+   ]
+  },
+  {
+   "name": "Pla del Mir",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1209,
+   "from_m": 1801,
+   "to_m": 2119,
+   "a": [
+    42.56407,
+    2.06485
+   ],
+   "b": [
+    42.57017,
+    2.05264
+   ]
+  },
+  {
+   "name": "Sud 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1185,
+   "from_m": 1935,
+   "to_m": 2127,
+   "a": [
+    42.5213,
+    2.03551
+   ],
+   "b": [
+    42.53142,
+    2.03103
+   ]
+  },
+  {
+   "name": "Sud 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1185,
+   "from_m": 1934,
+   "to_m": 2128,
+   "a": [
+    42.52131,
+    2.03562
+   ],
+   "b": [
+    42.53144,
+    2.03114
+   ]
+  },
+  {
+   "name": "Airelles, Nabius",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1176,
+   "from_m": 1933,
+   "to_m": 2128,
+   "a": [
+    42.52135,
+    2.03617
+   ],
+   "b": [
+    42.53133,
+    2.03145
+   ]
+  },
+  {
+   "name": "Calme Nord, Calma Nord",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1163,
+   "from_m": 1929,
+   "to_m": 2215,
+   "a": [
+    42.54281,
+    2.00533
+   ],
+   "b": [
+    42.53553,
+    2.0155
+   ]
+  },
+  {
+   "name": "San Père, Sant Pere",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1109,
+   "from_m": 2053,
+   "to_m": 2312,
+   "a": [
+    42.56544,
+    2.05012
+   ],
+   "b": [
+    42.57349,
+    2.04214
+   ]
+  },
+  {
+   "name": "Roc d'Aude",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1086,
+   "from_m": 2017,
+   "to_m": 2309,
+   "a": [
+    42.57897,
+    2.05349
+   ],
+   "b": [
+    42.574,
+    2.04209
+   ]
+  },
+  {
+   "name": "Llaret",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1085,
+   "from_m": 2018,
+   "to_m": 2309,
+   "a": [
+    42.579,
+    2.05345
+   ],
+   "b": [
+    42.57409,
+    2.04202
+   ]
+  },
+  {
+   "name": "Perches Blanches 1",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1052,
+   "from_m": 1738,
+   "to_m": 2054,
+   "a": [
+    42.62271,
+    2.06999
+   ],
+   "b": [
+    42.61728,
+    2.05948
+   ]
+  },
+  {
+   "name": "Perches Blanches 2",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1051,
+   "from_m": 1738,
+   "to_m": 2054,
+   "a": [
+    42.62274,
+    2.06995
+   ],
+   "b": [
+    42.61733,
+    2.05943
+   ]
+  },
+  {
+   "name": "Péborny 2, Peborní 2",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1010,
+   "from_m": 2068,
+   "to_m": 2322,
+   "a": [
+    42.58174,
+    2.04596
+   ],
+   "b": [
+    42.57719,
+    2.03529
+   ]
+  },
+  {
+   "name": "Péborny 1, Peborní 1",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1010,
+   "from_m": 2068,
+   "to_m": 2321,
+   "a": [
+    42.58168,
+    2.04601
+   ],
+   "b": [
+    42.57713,
+    2.03534
+   ]
+  },
+  {
+   "name": "Col Rouge, Coll Roig",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 997,
+   "from_m": 2077,
+   "to_m": 2358,
+   "a": [
+    42.58251,
+    2.04285
+   ],
+   "b": [
+    42.57857,
+    2.03194
+   ]
+  },
+  {
+   "name": "Colchiques, Còlquics",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 869,
+   "from_m": 1780,
+   "to_m": 1908,
+   "a": [
+    42.52173,
+    2.05974
+   ],
+   "b": [
+    42.52827,
+    2.05466
+   ]
+  },
+  {
+   "name": "Col del Pam, Coll del Pam",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 830,
+   "from_m": 2001,
+   "to_m": 2128,
+   "a": [
+    42.53394,
+    2.04137
+   ],
+   "b": [
+    42.53163,
+    2.03175
+   ]
+  },
+  {
+   "name": "Col Rouge, Coll Roig",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 816,
+   "from_m": 1889,
+   "to_m": 2123,
+   "a": [
+    42.53979,
+    2.03646
+   ],
+   "b": [
+    42.53429,
+    2.02989
+   ]
+  },
+  {
+   "name": "Pla",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 802,
+   "from_m": 1941,
+   "to_m": 2096,
+   "a": [
+    42.47159,
+    2.1181
+   ],
+   "b": [
+    42.46525,
+    2.12275
+   ]
+  },
+  {
+   "name": "Baliu",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 799,
+   "from_m": 1657,
+   "to_m": 1840,
+   "a": [
+    42.57299,
+    2.07051
+   ],
+   "b": [
+    42.5663,
+    2.06697
+   ]
+  },
+  {
+   "name": "Font Petite",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 776,
+   "from_m": 1919,
+   "to_m": 2178,
+   "a": [
+    42.47388,
+    2.11533
+   ],
+   "b": [
+    42.46691,
+    2.11521
+   ]
+  },
+  {
+   "name": "Bois d'Eyne, Bosc d'Eina",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 773,
+   "from_m": 1963,
+   "to_m": 2283,
+   "a": [
+    42.46651,
+    2.10459
+   ],
+   "b": [
+    42.4611,
+    2.11003
+   ]
+  },
+  {
+   "name": "Font Frède, Fontfreda",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 714,
+   "from_m": 2154,
+   "to_m": 2389,
+   "a": [
+    42.4676,
+    2.11435
+   ],
+   "b": [
+    42.46121,
+    2.11509
+   ]
+  },
+  {
+   "name": "Roc de la Calme",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 663,
+   "from_m": 2049,
+   "to_m": 2214,
+   "a": [
+    42.53038,
+    2.02032
+   ],
+   "b": [
+    42.53519,
+    2.01555
+   ]
+  },
+  {
+   "name": "Nord",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 628,
+   "from_m": 1763,
+   "to_m": 1986,
+   "a": [
+    42.5353,
+    2.05497
+   ],
+   "b": [
+    42.53149,
+    2.04932
+   ]
+  },
+  {
+   "name": "Coulée, Colada",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 618,
+   "from_m": 1776,
+   "to_m": 1964,
+   "a": [
+    42.4704,
+    2.0998
+   ],
+   "b": [
+    42.46569,
+    2.10374
+   ]
+  },
+  {
+   "name": "Gentianes, Gencianes",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 616,
+   "from_m": 1778,
+   "to_m": 1942,
+   "a": [
+    42.52132,
+    2.05917
+   ],
+   "b": [
+    42.5253,
+    2.05395
+   ]
+  },
+  {
+   "name": "Bruyères, Brugueres",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 600,
+   "from_m": 2018,
+   "to_m": 2167,
+   "a": [
+    42.57888,
+    2.0535
+   ],
+   "b": [
+    42.57592,
+    2.04739
+   ]
+  },
+  {
+   "name": "Cabanes",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 569,
+   "from_m": 2104,
+   "to_m": 2242,
+   "a": [
+    42.57256,
+    2.05154
+   ],
+   "b": [
+    42.57184,
+    2.04466
+   ]
+  },
+  {
+   "name": "Perdrix, Perdius",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 549,
+   "from_m": 2051,
+   "to_m": 2199,
+   "a": [
+    42.53058,
+    2.0208
+   ],
+   "b": [
+    42.5353,
+    2.01887
+   ]
+  },
+  {
+   "name": "Mouscadou",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 537,
+   "from_m": 1709,
+   "to_m": 1806,
+   "a": [
+    42.54165,
+    2.11775
+   ],
+   "b": [
+    42.53856,
+    2.11271
+   ]
+  },
+  {
+   "name": "Levant, Llevant",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 499,
+   "from_m": 2001,
+   "to_m": 2101,
+   "a": [
+    42.53381,
+    2.04155
+   ],
+   "b": [
+    42.53157,
+    2.03628
+   ]
+  },
+  {
+   "name": "Tremplin, Trampolí",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 496,
+   "from_m": 1943,
+   "to_m": 2029,
+   "a": [
+    42.52057,
+    2.03254
+   ],
+   "b": [
+    42.52423,
+    2.02908
+   ]
+  },
+  {
+   "name": "Sapinière, Avetosa",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 457,
+   "from_m": 1793,
+   "to_m": 1871,
+   "a": [
+    42.47622,
+    2.10361
+   ],
+   "b": [
+    42.47326,
+    2.10744
+   ]
+  },
+  {
+   "name": "Chapelle",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 409,
+   "from_m": 1747,
+   "to_m": 1817,
+   "a": [
+    42.6226,
+    2.06919
+   ],
+   "b": [
+    42.62249,
+    2.0642
+   ]
+  },
+  {
+   "name": "Plateau",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 406,
+   "from_m": 2092,
+   "to_m": 2121,
+   "a": [
+    42.57422,
+    2.05235
+   ],
+   "b": [
+    42.57062,
+    2.05158
+   ]
+  },
+  {
+   "name": "Liaison, Lligam",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 383,
+   "from_m": 1774,
+   "to_m": 1854,
+   "a": [
+    42.47099,
+    2.10014
+   ],
+   "b": [
+    42.47235,
+    2.10443
+   ]
+  },
+  {
+   "name": "Fount, Font",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 369,
+   "from_m": 1778,
+   "to_m": 1850,
+   "a": [
+    42.4745,
+    2.10086
+   ],
+   "b": [
+    42.47267,
+    2.10462
+   ]
+  },
+  {
+   "name": "Roc",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 358,
+   "from_m": 1781,
+   "to_m": 1850,
+   "a": [
+    42.47463,
+    2.10115
+   ],
+   "b": [
+    42.47276,
+    2.10468
+   ]
+  },
+  {
+   "name": "Bamby",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 296,
+   "from_m": 1635,
+   "to_m": 1683,
+   "a": [
+    42.57513,
+    2.07118
+   ],
+   "b": [
+    42.57648,
+    2.06807
+   ]
+  },
+  {
+   "name": "Grand Baby, Gran Baby",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 257,
+   "from_m": 1790,
+   "to_m": 1829,
+   "a": [
+    42.47606,
+    2.10296
+   ],
+   "b": [
+    42.47405,
+    2.10452
+   ]
+  },
+  {
+   "name": "Liaison, Lligam",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 245,
+   "from_m": 2004,
+   "to_m": 2000,
+   "a": [
+    42.53396,
+    2.04425
+   ],
+   "b": [
+    42.5349,
+    2.04155
+   ]
+  },
+  {
+   "name": "Isard",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 225,
+   "from_m": 1944,
+   "to_m": 1980,
+   "a": [
+    42.52145,
+    2.03353
+   ],
+   "b": [
+    42.5227,
+    2.03138
+   ]
+  },
+  {
+   "name": "Aviateurs",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 225,
+   "from_m": 1709,
+   "to_m": 1744,
+   "a": [
+    42.54171,
+    2.1177
+   ],
+   "b": [
+    42.54073,
+    2.1153
+   ]
+  },
+  {
+   "name": "Baby Pyrénées, Baby Pirineus 200",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 202,
+   "from_m": 1778,
+   "to_m": 1801,
+   "a": [
+    42.52067,
+    2.0585
+   ],
+   "b": [
+    42.51961,
+    2.05651
+   ]
+  },
+  {
+   "name": "Collade, Collada",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 175,
+   "from_m": 1800,
+   "to_m": 1836,
+   "a": [
+    42.56425,
+    2.06532
+   ],
+   "b": [
+    42.56547,
+    2.06666
+   ]
+  },
+  {
+   "name": "Fount, Font",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 142,
+   "from_m": 2105,
+   "to_m": 2120,
+   "a": [
+    42.57173,
+    2.05267
+   ],
+   "b": [
+    42.57051,
+    2.05215
+   ]
+  },
+  {
+   "name": "Éterlou",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 139,
+   "from_m": 1710,
+   "to_m": 1716,
+   "a": [
+    42.54119,
+    2.1178
+   ],
+   "b": [
+    42.54028,
+    2.117
+   ]
+  },
+  {
+   "name": "Petits Princes, Petits Prínceps",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": true,
+   "status": "operating",
+   "m": 127,
+   "from_m": 1636,
+   "to_m": 1655,
+   "a": [
+    42.57491,
+    2.07095
+   ],
+   "b": [
+    42.5753,
+    2.06949
+   ]
+  },
+  {
+   "name": "Pré Guillaume",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 94,
+   "from_m": 1642,
+   "to_m": 1660,
+   "a": [
+    42.48517,
+    2.11646
+   ],
+   "b": [
+    42.48494,
+    2.11536
+   ]
+  },
+  {
+   "name": "Débutants",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 83,
+   "from_m": 1779,
+   "to_m": 1788,
+   "a": [
+    42.52112,
+    2.05886
+   ],
+   "b": [
+    42.52089,
+    2.0579
+   ]
+  },
+  {
+   "name": "Axurit",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 78,
+   "from_m": 1752,
+   "to_m": 1761,
+   "a": [
+    42.6234,
+    2.06881
+   ],
+   "b": [
+    42.62345,
+    2.06786
+   ]
+  },
+  {
+   "name": "Baby Airelles",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 78,
+   "from_m": 1942,
+   "to_m": 1950,
+   "a": [
+    42.52104,
+    2.03341
+   ],
+   "b": [
+    42.5214,
+    2.0326
+   ]
+  },
+  {
+   "name": "Garoloup",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 63,
+   "from_m": 1642,
+   "to_m": 1634,
+   "a": [
+    42.57547,
+    2.07057
+   ],
+   "b": [
+    42.5752,
+    2.07124
+   ]
+  },
+  {
+   "name": "Eyne",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 58,
+   "from_m": 1784,
+   "to_m": 1782,
+   "a": [
+    42.47357,
+    2.10056
+   ],
+   "b": [
+    42.47406,
+    2.10081
+   ]
+  },
+  {
+   "name": "Marmottes",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 51,
+   "from_m": 1942,
+   "to_m": 1947,
+   "a": [
+    42.52125,
+    2.03394
+   ],
+   "b": [
+    42.52169,
+    2.0338
+   ]
+  },
+  {
+   "name": "Saint-Pierre 1",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 50,
+   "from_m": 1659,
+   "to_m": 1655,
+   "a": [
+    42.48438,
+    2.11618
+   ],
+   "b": [
+    42.48436,
+    2.11679
+   ]
+  },
+  {
+   "name": "Saint-Pierre 2",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 49,
+   "from_m": 1655,
+   "to_m": 1652,
+   "a": [
+    42.48436,
+    2.11684
+   ],
+   "b": [
+    42.48432,
+    2.11743
+   ]
+  },
+  {
+   "name": "Airelles",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 45,
+   "from_m": 1943,
+   "to_m": 1946,
+   "a": [
+    42.52077,
+    2.03279
+   ],
+   "b": [
+    42.52117,
+    2.03276
+   ]
+  },
+  {
+   "name": "Piou Piou 2",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 39,
+   "from_m": 1634,
+   "to_m": 1637,
+   "a": [
+    42.57554,
+    2.07153
+   ],
+   "b": [
+    42.57562,
+    2.07107
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 30,
+   "from_m": 1757,
+   "to_m": 1762,
+   "a": [
+    42.6237,
+    2.06835
+   ],
+   "b": [
+    42.62373,
+    2.06799
+   ]
+  },
+  {
+   "name": "Piou Piou 3",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 25,
+   "from_m": 1635,
+   "to_m": 1637,
+   "a": [
+    42.57571,
+    2.07144
+   ],
+   "b": [
+    42.57575,
+    2.07115
+   ]
+  },
+  {
+   "name": "Ourson",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 22,
+   "from_m": 1784,
+   "to_m": 1786,
+   "a": [
+    42.52125,
+    2.0585
+   ],
+   "b": [
+    42.52124,
+    2.05824
+   ]
+  },
+  {
+   "name": "Marmotton",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 21,
+   "from_m": 1942,
+   "to_m": 1944,
+   "a": [
+    42.52121,
+    2.03417
+   ],
+   "b": [
+    42.5214,
+    2.03412
+   ]
+  }
+ ],
+ "runs": [
+  "Aiglr royal (advanced)",
+  "Balcère, Vallsera (intermediate)",
+  "Baliu (easy)",
+  "Belvédère bas, Mirador (easy)",
+  "Belvédère haut, Mirador (easy)",
+  "Bigorre (easy)",
+  "Bigorre Verte (novice)",
+  "Boarder Cross (novice)",
+  "Boarder cross (intermediate)",
+  "Bois Joli (novice)",
+  "Bois Joli, Fornells (novice)",
+  "Bosses, Bonys (intermediate)",
+  "Bouton d'Or, Botó d'Or (advanced)",
+  "Bouton d'Or, Botó d'Or, Primevères (easy)",
+  "Bruyères Basse, Brugueres (intermediate)",
+  "Bruyères Haute, Brugueres (intermediate)",
+  "Ceinture, Cintura (novice)",
+  "Championnat, Campionat (advanced)",
+  "Championnat, Campionat, Myrtilles (advanced)",
+  "Chapelle (novice)",
+  "Charlotte (easy)",
+  "Chevreuil, Cabirol (novice)",
+  "Colchiques (easy)",
+  "Collade, Collada (easy)",
+  "Collets (easy)",
+  "Competition (advanced)",
+  "Compétition (advanced)",
+  "Couillade Bas (intermediate)",
+  "Couillade Haut (easy)",
+  "Coulée d'Eyne (intermediate)",
+  "Courbas (intermediate)",
+  "Delcerf (intermediate)",
+  "Entraînement (intermediate)",
+  "Esquirol (advanced)",
+  "Esquirol (intermediate)",
+  "Fornells (novice)",
+  "Fount (novice)",
+  "Fountanals (intermediate)",
+  "Front de neige (novice)",
+  "Galipette (novice)",
+  "Gallinera (novice)",
+  "Gentianes, Gencianes (intermediate)",
+  "Genêts, Ginebres (easy)",
+  "Grand Tétras (advanced)",
+  "Grand Tétras haut (easy)",
+  "Grand Tétras, Gall fer (intermediate)",
+  "Gypaète (advanced)",
+  "Isard (intermediate)",
+  "Jacques Solère (intermediate)",
+  "Jules (novice)",
+  "L'Aigle (intermediate)",
+  "L'Ours (intermediate)",
+  "La Combe (easy)",
+  "La Coulée de Font Frède (advanced)",
+  "La Jasse (novice)",
+  "La Jasse, Chapelle (novice)",
+  "La Liaison (easy)",
+  "La Marmotte (novice)",
+  "La Panoramique (easy)",
+  "La Panoramique (novice)",
+  "La Petite Fontaine (easy)",
+  "La Petite Verte (novice)",
+  "La Promenade en Forêt (novice)",
+  "La Serre de Maury (easy)",
+  "Lagopède, Perdiu (intermediate)",
+  "Laurent (novice)",
+  "Le Bac (intermediate)",
+  "Le Berger (easy)",
+  "Le Château d'Eau (novice)",
+  "Le Château d'Eau, Roc Long (novice)",
+  "Le Faon (easy)",
+  "Le Grand Tétras (intermediate)",
+  "Le Lièvre (advanced)",
+  "Le Mur Électrique (easy)",
+  "Le Renard (intermediate)",
+  "Le Roc (novice)",
+  "Le Roc Rouge (novice)",
+  "Les Crêtes (intermediate)",
+  "Les Lacs (intermediate)",
+  "Les Marmottes (easy)",
+  "Les Papillons (easy)",
+  "Les Petits Princes (novice)",
+  "Les Petits Princes, Petits Prínceps (novice)",
+  "Les Rhodos (intermediate)",
+  "Les Sorbiers (intermediate)",
+  "Liaison, Lligam (easy)",
+  "Lièvre, Llebre (intermediate)",
+  "Llaret (novice)",
+  "Margaux (novice)",
+  "Mermet (intermediate)",
+  "Mermet Mur (advanced)",
+  "Mouillères, Mulleres (novice)",
+  "Myrtilles (advanced)",
+  "Noire d'Eyne (advanced)",
+  "Ourson, Osset (novice)",
+  "Paillissous (intermediate)",
+  "Pau Ribell 2 (intermediate)",
+  "Paul Ribeil (intermediate)",
+  "Paul Ribell, Pau Ribell (advanced)",
+  "Perce Neige (intermediate)",
+  "Perce Neige, Lliri de Neu (intermediate)",
+  "Perdrix (intermediate)",
+  "Petite Noire (advanced)",
+  "Plan École (easy)",
+  "Plateau (novice)",
+  "Poule au pot, Gallina a l'olla (novice)",
+  "Pradeilles, Pradelles (intermediate)",
+  "Primevères (easy)",
+  "Pré Guillaume (novice)",
+  "Record (advanced)",
+  "Record (intermediate)",
+  "Refuge, Refugi (novice)",
+  "Retour Airelles (novice)",
+  "Retour Airelles, Retorn Nabius (novice)",
+  "Retour Airelles, Retorn Nabius, L'Épaule (novice)",
+  "Retour Pla (intermediate)",
+  "Rhodos, Rododendres (advanced)",
+  "Rigals (easy)",
+  "Roc Long (intermediate)",
+  "Roc Rouge (novice)",
+  "Sapinettes, Avets (easy)",
+  "Ski Bob, Bob (intermediate)",
+  "Ski plan du Roc, Pla del Roc (intermediate)",
+  "Ski plan du levant, Pla de Llevant (novice)",
+  "Socarade, Socarrada (easy)",
+  "Soucarade Noire, Socarrada Negra (advanced)",
+  "Soucarade Pla del Mir (easy)",
+  "Soucarade Pla del Mir, Socarrada Pla del Mir (easy)",
+  "Soucarade Village, Socarrada Vilatge (novice)",
+  "Source, Font (novice)",
+  "Stade de Slalom, Eslàlom (intermediate)",
+  "Tabaries (easy)",
+  "Tremplin, Trampolí (novice)",
+  "Vautour (advanced)",
+  "Écureuil (novice)"
+ ]
+}

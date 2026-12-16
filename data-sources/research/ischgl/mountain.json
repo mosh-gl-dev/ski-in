@@ -1,0 +1,915 @@
+{
+ "site": "ischgl",
+ "scope": "On-mountain places of the Silvretta Arena (Ischgl AT / Samnaun CH). Lifts and villages are in the sibling files.",
+ "researched": "2026-12-15",
+ "method_notes": [
+  "Coordinates: (a) the 'Open map' link on each ischgl.com detail page, (b) OpenStreetMap nodes/ways (local extract data-sources/ischgl/pois.json plus a live Overpass query on 2026-12-15), (c) piste end points and elevations taken from the local OpenSkiMap dump data-sources/openskimap/runs.geojson. Where (a) and (b) disagree it is said in notes.",
+  "alt_m marked 'derived' in notes = read from OpenSkiMap piste vertex elevation next to the building, not from a text source.",
+  "Colours: almost no source states colours in words. Where a 'look' comes from ischgl.com image alt-texts (machine-written descriptions of the official photos) this is said. Anything not found is null / 'not found'. Nothing is invented.",
+  "NOT FOUND despite searching: the physical look of the customs post (hut colour/shape), dimensions/look of the Idalp concert stage, colours of the Pardatschgrat 'Ischgl' logo and ski sculpture, exact tree-line altitude, colour of any restaurant roof."
+ ],
+ "places": [
+  {
+   "name": "Bergrestaurant Idalp / Panorama Restaurant",
+   "kind": "restaurant",
+   "where": "Idalp plateau, the hub of the whole area, beside the top stations of Silvrettabahn A1 and Fimbabahn A3; valley stations of Velillbahn B1, Flimjochbahn B2, Idjochbahn B3 are around it",
+   "alt_m": 2320,
+   "lat": 46.982474,
+   "lon": 10.317675,
+   "look": "Large modern building (alt-text: 'a modern building' behind a busy slope); solar and heat-recovery units on the facade; spacious sun deck in front. Colours: not stated in text.",
+   "notes": "Self-service restaurant + bar + guest kindergarten, table-service 'Panorama'. Renovated 1995 (Wikipedia). OSM node 'Idalp-Panorama' 46.98246,10.31741 agrees. Weather station Ischgl-Idalpe is at 2327 m.",
+   "confidence": "high",
+   "sources": [
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/mountain-restaurant-idalp-panorama-restaurant_infra_100003756",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/test-result/gastronomy/",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Alpenhaus",
+   "kind": "restaurant",
+   "where": "Idalp, ~100 m west of the Idalp restaurant, next to Flimjochbahn B2 (seen in the foreground of the official photo)",
+   "alt_m": 2300,
+   "lat": 46.982097,
+   "lon": 10.316162,
+   "look": "Modern WOODEN building with big 'ALPENHAUS' lettering on the facade, large windows; two sun terraces (first floor + ground-floor self-service) with many sun loungers; interior wood, a stone wall, open fireplace, red lounge chairs. Exterior colour beyond 'wooden': not stated.",
+   "notes": "Oldest mountain restaurant of the area, completely rebuilt 2006. VIP lounge upstairs. Photo caption gives 'Alpenhaus, 2.300 m'; skiresort.info gives 2320 m.",
+   "confidence": "high",
+   "sources": [
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/alpenhaus-mountain-restaurant_infra_100006380",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/test-result/gastronomy/"
+   ]
+  },
+  {
+   "name": "Pardorama",
+   "kind": "restaurant",
+   "where": "Pardatschgrat ridge, at the top station of the 3-S Pardatschgratbahn A2 (also top of Pardoramabahn F2 / Velilleckbahn F1 area). Start of pistes 4, 5, 6, 7",
+   "alt_m": 2624,
+   "lat": 46.991207,
+   "lon": 10.323584,
+   "look": "Modern GLASS restaurant building ('glass restaurant', 'modern mountain station', large windows); rows of deck chairs on the snow in front; self-service on ground floor, a-la-carte on first floor with large sun terrace; 'Austria's highest conference room'. Colours: not stated.",
+   "notes": "Rebuilt 2004 on a height-adjustable three-point foundation (the ridge moves). Hosted a LEGO fan exhibition in 2024. OSM node 46.99104,10.32385 ele 2624.",
+   "confidence": "high",
+   "sources": [
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/pardorama-mountain-restaurant_infra_100005249",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/test-result/gastronomy/",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Vider Alp",
+   "kind": "hut",
+   "where": "Just below Idalp to the south-west (Viderböden), beside pistes 1/2",
+   "alt_m": 2250,
+   "lat": 46.980745,
+   "lon": 10.313955,
+   "look": "Cosy rustic WOODEN mountain cabin; sunny terrace with RED AND WHITE sun umbrellas (alt-text of the official drone photo); ice bar outside; parlour of reclaimed wood.",
+   "notes": "Run by Hotel Post Ischgl; table service. OSM node 46.98069,10.31421.",
+   "confidence": "high",
+   "sources": [
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/vider-alp-lodge_infra_100002075",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/test-result/gastronomy/",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Bergrestaurant Höllboden",
+   "kind": "restaurant",
+   "where": "Höllboden basin south of Idalp: valley stations of Höllbodenbahn C1, Höllkarbahn C2, Sassgalunbahn C3; bottom of pistes 2, 23, 24",
+   "alt_m": 2141,
+   "lat": 46.97496,
+   "lon": 10.311989,
+   "look": "Ski-hut-style restaurant complex with a separate 'tower-gazebo' (Turmpavillon) outdoor bar; inside wooden ceilings, stone walls, red lamps, an escalator at the entrance. Exterior colours: not stated.",
+   "notes": "Built 1980, renovated 2000 and 2012. Self-service + served area + lounge. OSM node 46.97489,10.31204.",
+   "confidence": "high",
+   "sources": [
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/mountain-restaurant-hoellboden_infra_100002612",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/test-result/gastronomy/"
+   ]
+  },
+  {
+   "name": "Bergrestaurant Schwarzwand",
+   "kind": "restaurant",
+   "where": "About 200 m below the top station of Höllkarbahn C2, at the valley stations of Palinkopfbahn D1 / Zeblasbahn D2; pistes 22, 23, 24",
+   "alt_m": 2468,
+   "lat": 46.961294,
+   "lon": 10.318823,
+   "look": "Two-storey WOODEN house ('a wooden house in the mountains', lifts behind it); spacious sun deck; a mural of a chef tossing a pizza with the words 'Pizzeria 1st FLOOR'. A snow-making basin lies directly behind it.",
+   "notes": "Built 1980, rebuilt 1992. Ground floor Austrian self-service, first floor pizzeria. Altitude from OSM ele tag. OSM node 46.96132,10.31893.",
+   "confidence": "high",
+   "sources": [
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/mountain-restaurant-schwarzwand_infra_100003275",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Paznauner Thaya (Taja)",
+   "kind": "hut",
+   "where": "Fimba-side slope below Höllboden, at the valley station of Paznauner Thayabahn E1; bottom of pistes 30, 31, 34, 35",
+   "alt_m": 1990,
+   "lat": 46.971629,
+   "lon": 10.292462,
+   "look": "Traditional hut with WOODEN facade, 'surrounded by trees' (it sits at the tree line); tables set out on the snow, open-air apres-ski with DJ; a name sign at the entrance. Colours: not stated.",
+   "notes": "'Ischgl's most popular hut hangout'. alt_m derived from OpenSkiMap (piste 30 ends at 1989 m at 46.9714,10.2934). OSM node 46.97160,10.29237.",
+   "confidence": "high (position) / medium (altitude)",
+   "sources": [
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/paznauner-taja-lodge_infra_100001615",
+    "https://openskimap.org/",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Berggasthof Bodenalpe",
+   "kind": "hut",
+   "where": "Floor of the Fimba valley, at the valley station of Bodenalpbahn E3 and the Schwarzwasserlift G2; end of pistes 36 and 40b",
+   "alt_m": 1848,
+   "lat": 46.967339,
+   "lon": 10.28508,
+   "look": "A small CLUSTER of alpine houses like a tiny hamlet on the valley floor ('snow-covered mountain village with several houses'); in summer green cow pastures. Colours: not stated.",
+   "notes": "Mountain inn/hotel, privately run. A separate 'Bodenalp-Kiosk' is in OSM at 46.96714,10.28577. A snow-making pump station on the Fimbabach is here.",
+   "confidence": "high",
+   "sources": [
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/mountain-restaurant-bodenalpe_infra_100004505",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Bergrestaurant Gampenalpe",
+   "kind": "restaurant",
+   "where": "Inner Fimba valley, directly on piste 40, about 400 m above/before the valley station of Gampenbahn E4",
+   "alt_m": 1990,
+   "lat": 46.953173,
+   "lon": 10.283198,
+   "look": "New (Dec 2018) large rustic ski hut, 'mountain-hut charm with a modern touch'; large windows; spacious sun deck; has a 'Vogelnestbar' (bird's-nest bar). Colours: not stated.",
+   "notes": "Table service. OSM node 46.95330,10.28297.",
+   "confidence": "high",
+   "sources": [
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/mountain-restaurant-gampenalpe_infra_100003505",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/test-result/gastronomy/",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "name": "Ischgl Slope Food",
+   "kind": "restaurant",
+   "where": "At the valley station of Gampenbahn E4 (and Piz Val Gronda cable car E5 is nearby), inner Fimba valley; end of pistes 38, 40",
+   "alt_m": 1925,
+   "lat": 46.956886,
+   "lon": 10.281508,
+   "look": "Small modern street-food hut with large windows; food is handed out through a hatch made from a cable-car cabin ('cable car service hatch'); rows of wooden benches and long wooden tables outside.",
+   "notes": "Opened 2018. alt_m derived from OpenSkiMap (pistes 38/40 end at 1925 m at 46.9566,10.2816).",
+   "confidence": "high (position) / medium (altitude)",
+   "sources": [
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/ischgl-slope-food_infra_100003089",
+    "https://openskimap.org/"
+   ]
+  },
+  {
+   "name": "Heidelberger Huette",
+   "kind": "hut",
+   "where": "Head of the Fimba valley (Val Fenga), on Swiss soil, far south of the lifts; reached in winter by ski-touring/freeride from Piz Val Gronda or by snowcat/sleigh along the valley",
+   "alt_m": 2264,
+   "lat": 46.909728,
+   "lon": 10.259616,
+   "look": "WHITE building standing alone in the snow (alt-text of the official winter photo).",
+   "notes": "The only German Alpine Club hut on Swiss territory. Outside the piste network - a distant landmark only.",
+   "confidence": "high",
+   "sources": [
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/heidelberger-huette-lodge_infra_100003126",
+    "https://de.wikipedia.org/wiki/Fimbatal",
+    "https://summitpost.org/piz-val-gronda/997363"
+   ]
+  },
+  {
+   "name": "Restaurant Salaas",
+   "kind": "restaurant",
+   "where": "Swiss side, high bowl open to the south-east below Greitspitz, at the valley stations of Greitspitzbahn O1 and Viderjochbahn 2 (O4); end of pistes 70, 70a, 71",
+   "alt_m": 2455,
+   "lat": 46.970062,
+   "lon": 10.352941,
+   "look": "Distinctive OVAL modern building (2006/07) on three levels: self-service below, wine & champagne lounge in the middle, 'Skyline Bar'; rows of wooden benches and loungers on the terrace. Colours: not stated.",
+   "notes": "alt_m derived from OpenSkiMap (piste 70 ends 2454 m at 46.9696,10.3521). OSM node 46.97005,10.35302.",
+   "confidence": "high (position, shape) / medium (altitude)",
+   "sources": [
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/salaas-mountain-restaurant_infra_100006488",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/test-result/gastronomy/",
+    "https://openskimap.org/"
+   ]
+  },
+  {
+   "name": "Panorama Restaurant Sattel",
+   "kind": "restaurant",
+   "where": "Alp Trider Sattel, Swiss side: top stations of the Samnaun double-decker cable car L1 (Twinliner) and of cable car L2, and of Alp Trida Sattelbahn N6; start of pistes 69, 69a, 69b",
+   "alt_m": 2488,
+   "lat": 46.96994,
+   "lon": 10.367088,
+   "look": "Modern building with large glass windows, a 'stylish roof' and plain wood cladding; glass-enclosed 'infinity' terrace; sports bar and cigar lounge upstairs.",
+   "notes": "Built 1984, renovated 2012. COORDINATE WARNING: the ischgl.com map link gives 46.97869,10.37298 which is the Alp Trida restaurant 1 km away (same value on both pages, clearly a copy error); the lat/lon here is the OSM node 'Sattel' on the saddle itself. ischgl.com text says 'valley station of L1' but L1's valley station is in Samnaun-Ravaisch - it is the top station. Saddle itself: OSM 2495 m, myswitzerland 2511 m.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/panorama-restaurant-sattel_infra_100003894",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/test-result/gastronomy/",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Bergrestaurant Alp Trida (SB Dreilaendereck / La Marmotte / Heavens Door bar)",
+   "kind": "restaurant",
+   "where": "Alp Trida basin, heart of the Swiss side: valley stations of Flimsattelbahn N1, Visnitzbahn N2, Alp Trida Sattelbahn N6, Milolift N3; end of pistes 62, 63, 65, 69",
+   "alt_m": 2263,
+   "lat": 46.978671,
+   "lon": 10.373047,
+   "look": "Large traditional mountain house; big sun terrace; wood-fired pizza oven; the apres-ski bar 'Heavens Door' stands beside it. A small spring-festival concert stage is set up here in April.",
+   "notes": "Renovated and enlarged 1983/84. A mountain helipad 'Gebirgslandeplatz HEL Alp Trida' (2267 m) is at 46.97876,10.37136.",
+   "confidence": "high",
+   "sources": [
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/alp-trida-mountain-restaurant_infra_100003389",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/test-result/gastronomy/",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Skihaus Alp Trida",
+   "kind": "hut",
+   "where": "Alp Trida, ~150 m east of the big Alp Trida restaurant; start of valley run 60 to Samnaun-Laret",
+   "alt_m": 2262,
+   "lat": 46.978521,
+   "lon": 10.374857,
+   "look": "Old rustic chalet with a STONE facade and a large wooden balcony, sunny terraces (alt-text of official photo). In use since 1934 - the most traditional house on the Samnaun side.",
+   "notes": "OSM node 46.97855,10.37490.",
+   "confidence": "high",
+   "sources": [
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/skihaus-alp-trida-lodge_infra_100002977",
+    "https://www.graubuenden.ch/en/lodging/bergrestaurant-skihaus-alp-trida",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Alp Bella",
+   "kind": "hut",
+   "where": "North-east corner of the Swiss side, at the valley stations of Mullerbahn M2 / Grivaleabahn M1; pistes 61, 66, 68, 76",
+   "alt_m": 2380,
+   "lat": 46.985915,
+   "lon": 10.385479,
+   "look": "STONE chalet ('one of the most beautiful stone chalets in Switzerland'); sheltered sun terrace; a chicken grill (Hendlgrill) outside. In summer a working cow alp - 'one of Europe's highest cow alps' (2386 m).",
+   "notes": "Enlarged 2002. COORDINATE WARNING: ischgl.com map link gives 46.97419,10.39241 (1.3 km away, on the Laret valley run); the lat/lon here is the OSM building node with ele 2380, which matches the lift layout.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/alp-bella-lodge_infra_100004230",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/test-result/gastronomy/",
+    "https://www.myswitzerland.com/en/experiences/silvretta-arena-double-decker-cable-car/",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Schmuggler-Alm",
+   "kind": "restaurant",
+   "where": "Samnaun Dorf (Dorfstrasse 55), at the very end of the Duty-Free Run (pistes 80/81)",
+   "alt_m": 1860,
+   "lat": 46.94167,
+   "lon": 10.356847,
+   "look": "Rustic themed 'adventure restaurant' hut with sun terrace; apres-ski spot from early afternoon. Colours: not found.",
+   "notes": "alt_m derived from OpenSkiMap (piste 80 ends 1861 m at 46.9418,10.3565). In the village, not on the mountain.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.samnaun.ch/en/erlebnis-restaurant-schmuggleralm",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/test-result/gastronomy/",
+    "https://www.openstreetmap.org/",
+    "https://openskimap.org/"
+   ]
+  },
+  {
+   "name": "Ischgl Snowpark (two park areas + bag jump)",
+   "kind": "snowpark",
+   "where": "On the Velill slope just north-east of Idalp, alongside piste 8, served by Velillbahn B1 (6-seater); the Park Base chill area is at the park exit near Idalp",
+   "alt_m": 2520,
+   "lat": 46.986931,
+   "lon": 10.332441,
+   "look": "Long strip of shaped snow: kickers, 16 obstacles (many boxes, 'funtubes'), a big air-bag jump; at the bottom a 'Park Base' with deckchairs and music. Upper part = Velill area, lower part = Idalp area. Over 1 km long (sources say 1.0-1.5 km).",
+   "notes": "OSM/OpenSkiMap 'Funpark' polygon runs from 46.9884,10.3356 (2587 m) down to 46.9856,10.3288 (2456 m); alt_m here is the mid-point. Was branded 'JEEP Snowpark' on samnaun.ch.",
+   "confidence": "high",
+   "sources": [
+    "https://www.ischgl.com/en/Active/Active-Winter/Skiing-in-Ischgl/Ischgl-Snowpark",
+    "https://samnaun.ch/en/jeepr-snowpark",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/slope-offering/",
+    "https://openskimap.org/"
+   ]
+  },
+  {
+   "name": "Funline 'Get stoked'",
+   "kind": "snowpark",
+   "where": "Above Idalp, reached with Velillbahn B1",
+   "alt_m": null,
+   "lat": null,
+   "lon": null,
+   "look": "A playful mini-course mixing piste, ski-cross and park: snow tunnel, banked steep turns, waves, mini boxes, a punching bag, a giant 'high-five' hand and a xylophone to hit while riding.",
+   "notes": "Exact position not found (only 'above the Idalp', B1).",
+   "confidence": "medium",
+   "sources": [
+    "https://www.ischgl.com/en/Active/Active-Winter/Skiing-in-Ischgl/Ischgl-Snowpark",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/test-result/snow-park/"
+   ]
+  },
+  {
+   "name": "Speed measurement course (piste 8) and public race course (piste 12)",
+   "kind": "other",
+   "where": "Speed course on piste 8 (Velillbahn B1, Idalp); timed race course 'Rennstrecke' on piste 12 below Idjochbahn B3",
+   "alt_m": 2596,
+   "lat": 46.9765,
+   "lon": 10.3322,
+   "look": "Fenced straight speed trap with a display; slalom race lane with start hut and timing. Looks not described in text.",
+   "notes": "lat/lon/alt = top of the OSM 'Rennstrecke' way (46.9765,10.3322, 2596 m -> 46.9793,10.3294, 2496 m).",
+   "confidence": "medium",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/slope-offering/",
+    "https://openskimap.org/"
+   ]
+  },
+  {
+   "name": "Obstacle Freestyle park, Swiss side",
+   "kind": "snowpark",
+   "where": "Samnaun side, by piste 69 below Alp Trider Sattel",
+   "alt_m": null,
+   "lat": 46.973905,
+   "lon": 10.365861,
+   "look": "Small board park, look not described.",
+   "notes": "Position = OSM snow_park object tagged '69'. A separate Swiss-side park is mentioned by the resort.",
+   "confidence": "low",
+   "sources": [
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Schmugglerrunde (Smugglers' Circuit) - Gold / Silver / Bronze",
+   "kind": "other",
+   "where": "Three cross-border loops; all start and finish at the Fimbabahn A3 valley station in Ischgl (from Samnaun: at the Twinliner L1)",
+   "alt_m": null,
+   "lat": null,
+   "lon": null,
+   "look": "Not a place but a marked circuit: checkpoints are at lift stations (signs in gold / silver / bronze); tracked with the iSki app. The physical look of the checkpoint signs is not described.",
+   "notes": "GOLD 61.8 km, 13,740 vertical m incl. lifts, 13 checkpoints: A3 valley > Sassgalunbahn C3 top > Hoellspitzbahn E2 top > Palinkopfbahn D1 top > Piz Val Gronda E5 top > Twinliner L1 valley (Samnaun) > Visnitzbahn N2 top > Grivaleabahn M1 top > Viderjochbahn 1 N4 top > Greitspitzbahn O1 top > Velillbahn B1 top > Velilleckbahn F1 top > A3. SILVER 41.4 km, 10 checkpoints: A3 > C3 top > E2 top > Gampenbahn E4 valley > L1 valley > N2 top > Mullerbahn M2 top > Flimsattelbahn N1 top > Gratbahn B8 top > A3. BRONZE 40.2 km, 11 checkpoints (blue pistes): A3 > Gratbahn B8 top > Flimjochbahn B2 top > piste 62 / valley run 60 to Samnaun-Laret > L1 > Viderjochbahn 1 top > Viderjochbahn 2 top > Hoellkarbahn C2 valley > Zeblasbahn D2 top > Nachtweidebahn C4 top > A3. Exists since season 2016/17. Background: post-war smugglers carried ~40 kg packs of coffee, tobacco, nylon stockings over these passes in 6-7 hours.",
+   "confidence": "high",
+   "sources": [
+    "https://www.ischgl.com/en/Active/Active-Winter/Smugglers-Circuit"
+   ]
+  },
+  {
+   "name": "Customs post in the ski area ('Austria's highest customs office')",
+   "kind": "customs",
+   "where": "Austrian customs describes it as at the ~2800 m 'Flimsattel' in the Ischgl ski area; the state/customs border runs along the ridge 'from the Flimsattel to the Zeblasjoch'. tyrol.com: 'a customs station in the centre of the ski area'.",
+   "alt_m": 2800,
+   "lat": null,
+   "lon": null,
+   "look": "NOT FOUND: no source describes the building. What is documented: Austrian customs officers patrol and check skiers ON SKIS on the pistes coming back from Samnaun (photo captions 'Zollamt Oesterreich kontrolliert auf Skiern', 'mobile Zollkontrollen auf der Schipiste').",
+   "notes": "Exact position not found; the pass between Flimspitze and Buerkelkopf is 'Flimjoch' 2757 m (OSM 46.98651,10.34608) where Flimjochbahn B2 and Flimsattelbahn N1 meet - most likely the place meant, but this is an inference. Duty-free limit EUR 300 per person (150/175 under 15). A komoot route name mentions a 'Border Post Hut AT/CH' near Alp Trida/Laret (unverified).",
+   "confidence": "low (position, look) / high (existence, ski patrols)",
+   "sources": [
+    "https://www.5min.at/5202312272153/deshalb-kontrollieren-zollbeamte-auf-oesterreichs-pisten/",
+    "https://www.tyrol.com/activities/sport/skiing/longest-ski-slopes",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "State border AT/CH on the ridge",
+   "kind": "landmark",
+   "where": "Runs along the main ridge: Flimjoch - Flimspitze - Ausser Viderjoch - Idjoch - Greitspitze - Inner Viderjoch - Salaaser Kopf - Palinkopf - Zeblasjoch. Pistes cross it at Flimjoch, Viderjoch, Idjoch, Greitspitz and Palinkopf/Zeblas.",
+   "alt_m": null,
+   "lat": null,
+   "lon": null,
+   "look": "An 'Ischgl Photo Point' stands exactly on the border at the Viderjoch (see separate entry). Border markers / flags: not described in any source found.",
+   "notes": "Cross-border skiing since 16 Dec 1978.",
+   "confidence": "high",
+   "sources": [
+    "https://www.5min.at/5202312272153/deshalb-kontrollieren-zollbeamte-auf-oesterreichs-pisten/",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://www.komoot.com/highlight/2589107"
+   ]
+  },
+  {
+   "name": "'Eleven' - the 11 km run",
+   "kind": "piste",
+   "where": "From the Greitspitz (highest point, 2872 m) via Idjoch/Idalp down to Ischgl village (1371 m). Starts black/red at the top, then red/blue via Idalp and valley run 1.",
+   "alt_m": 2872,
+   "lat": 46.9701,
+   "lon": 10.334,
+   "look": "Top third: bare rocky ridge and wide open snow bowls; middle: the busy Idalp plateau; lowest third (below ~2000 m): a piste cut through spruce/larch forest into the village.",
+   "notes": "11 km; vertical 1501 m (Wikipedia: 2872-1371) or 1472 m (skiresort.info). Piste numbers of the chain per OpenSkiMap geometry: 13 or 14 from Greitspitz -> 12/11 to Idalp -> 1 to the Silvrettabahn mid-station -> 1 or 1a into the village (the resort does not publish the exact numbering in the sources found). lat/lon = Greitspitze summit.",
+   "confidence": "high (length/ends) / medium (piste chain)",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/slope-offering/",
+    "https://www.tyrol.com/activities/sport/skiing/longest-ski-slopes",
+    "https://openskimap.org/"
+   ]
+  },
+  {
+   "name": "Piste 14a 'Lange Wand' - the steepest run",
+   "kind": "piste",
+   "where": "From just below the Greitspitz (top of Lange Wandbahn C5) straight down the west wall to the C5 valley station near Hoellboden",
+   "alt_m": 2842,
+   "lat": 46.9692,
+   "lon": 10.3338,
+   "look": "A very steep, straight open face (no trees), gradient up to 70 %, 1.8 km long, 633 m vertical. Black. Neighbouring black variants 14b and 14c on the same wall.",
+   "notes": "End point per OpenSkiMap 46.9699,10.3156 at 2243 m. A photo/selfie spot 'Bergstation Lange Wand' at 2853 m is at the top.",
+   "confidence": "high",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/slope-offering/",
+    "https://www.ischgl.com/en/leisure-cuisine/turs",
+    "https://openskimap.org/"
+   ]
+  },
+  {
+   "name": "Other black runs (ischgl.com code 'S')",
+   "kind": "piste",
+   "where": "4 and 4a (Pardatschgrat north face, 2615 -> 2098/2050 m), 7a (lower Velill to the village side, 2050 -> 1615 m), 13 (Greitspitz -> Idalp side), 20 and 21 (Palinkopf north face, 2847 -> 2395 m), 33 (Palinkopf west), 34 and 35 (Hoellspitz -> Paznauner Thaya, ~2630 -> 1990 m), 39 and 41 (Palinkopf / Piz Val Gronda side, partly ski routes), 72 (Greitspitz to the Swiss side)",
+   "alt_m": null,
+   "lat": null,
+   "lon": null,
+   "look": "All above the tree line except the bottoms of 34/35 (reach the first trees at ~2000 m) and 7a/4a (drop into forest).",
+   "notes": "45 km of black runs in total (Wikipedia) / 52 km 'difficult' (skiresort.info). Lift->piste mapping with E/M/S difficulty letters is listed on the ischgl.com facilities page.",
+   "confidence": "high",
+   "sources": [
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://openskimap.org/"
+   ]
+  },
+  {
+   "name": "Duty-Free Run (piste 80, with 81)",
+   "kind": "piste",
+   "where": "From the Palinkopf / top of Gampenbahn E4 (2848 m) over the Zeblasjoch side and down the Val Zeblas to Samnaun Dorf; ends at the Schmuggler-Alm, then flat ski paths 80a/80b on to the cable-car station at Ravaisch",
+   "alt_m": 2848,
+   "lat": 46.943,
+   "lon": 10.3074,
+   "look": "Wide red carving piste in a treeless, lonely side valley (no lifts in it); flattens into a long path along the valley floor into the village with its duty-free shops.",
+   "notes": "Red. OpenSkiMap: 80 from 46.9430,10.3074 (2643 m, after link 80c from the Palinkopf at 2757 m) to 46.9418,10.3565 (1861 m) = roughly 900-1000 m vertical from the Palinkopf. 81 is a black variant (2740 -> 2374 m). Up to 5000 skiers a day ride it in high season. Exact official length not found.",
+   "confidence": "high (course) / low (length)",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/slope-offering/",
+    "https://www.samnaun.ch/en/erlebnis-restaurant-schmuggleralm",
+    "https://www.ischgl.com/en/leisure-cuisine/turs",
+    "https://openskimap.org/"
+   ]
+  },
+  {
+   "name": "Valley runs to Ischgl: 1, 1a, 4/5, 7/7a",
+   "kind": "piste",
+   "where": "Run 1: Idalp (2309 m) -> Silvrettabahn mid-station (1674 m) -> village at the Silvrettabahn A1 valley station (1357-1389 m); also the toboggan track. Run 1a: branches at ~1890 m and ends at the Pardatschgratbahn A2 / Fimbabahn A3 valley stations (1351 m). Runs 4 (black) and 5 (red) come off the Pardatschgrat (2615 m) and join 1a at ~1880-1900 m. Run 7 (red) goes from the Pardatschgrat through the quiet Velill valley to 2050 m, continuing as 7a (black) to 1615 m. Run 3/3a: Hoellboden side -> Fimbabahn mid-station (1642 m).",
+   "alt_m": 1357,
+   "lat": 47.009,
+   "lon": 10.2874,
+   "look": "The ONLY forest pistes of the area: white corridors cut through dark conifer forest on the steep north-west slope above the village, lined with snow guns and floodlights (run 1 is lit for evening tobogganing; the Silvrettabahn runs 19:00-20:30). Very crowded at 16:00.",
+   "notes": "Two valley runs reach Ischgl: one to Pardatschgrat/Fimba stations, one splitting above the village to the Silvrettabahn (skiresort.info). Elevations from OpenSkiMap. lat/lon = end of run 1 in the village.",
+   "confidence": "high",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/slope-offering/",
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+    "https://openskimap.org/"
+   ]
+  },
+  {
+   "name": "Valley run 60 to Samnaun-Laret / Compatsch",
+   "kind": "piste",
+   "where": "From Alp Trida (2261 m) down the Val Musauna to Samnaun-Laret (1707 m), with ski paths on to Compatsch",
+   "alt_m": 2261,
+   "lat": 46.9782,
+   "lon": 10.3752,
+   "look": "Blue, long and gentle; no lift at the bottom - a ski bus brings skiers back to the cable car at Ravaisch.",
+   "notes": "End point 46.9599,10.3983. 'Skiweg Samnaun' built ~2013.",
+   "confidence": "high",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/slope-offering/",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://openskimap.org/"
+   ]
+  },
+  {
+   "name": "Piste 42 Val Gronda and freeride terrain",
+   "kind": "piste",
+   "where": "From the Piz Val Gronda top station (2807 m) north down the Vesil valley to the E5 valley station area (2288 m)",
+   "alt_m": 2807,
+   "lat": 46.9235,
+   "lon": 10.2912,
+   "look": "A single red piste in an otherwise untouched, wide, treeless high valley; the rest is marked/unmarked freeride (wooden marker poles). Eight avalanche-blasting towers protect the cable-car line.",
+   "notes": "The 150-person cable car E5 opened December 2013; ~900 vertical m of freeride into the Fimba valley.",
+   "confidence": "high",
+   "sources": [
+    "https://www.snow-online.com/ski-resort/ischgl_freeride.html",
+    "https://summitpost.org/piz-val-gronda/997363",
+    "https://www.almenrausch.at/einkehr-uebernachtung/detail/heidelberger-huette-2264m-vom-piz-val-gronda/",
+    "https://openskimap.org/"
+   ]
+  },
+  {
+   "name": "Greitspitze (Greitspitz)",
+   "kind": "peak",
+   "where": "On the border ridge south-east of Idalp; highest lift-served point. Reached by Greitspitzbahn O1 (Swiss side), Lange Wandbahn C5 and the Greitspitzlift B4 T-bar",
+   "alt_m": 2872,
+   "lat": 46.970106,
+   "lon": 10.334006,
+   "look": "Rocky summit with a LARGE SUMMIT CROSS; a via ferrata climbs it. Lift stations sit just below the top.",
+   "notes": "2871 m on Swiss maps/OSM, 2872 m in resort material. Prominence 138 m.",
+   "confidence": "high",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Greitspitz",
+    "https://Summitpost.org/greitspitze/152657",
+    "https://www.openstreetmap.org/",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "name": "Palinkopf",
+   "kind": "peak",
+   "where": "Southern corner of the lift network, on the border; top of Palinkopfbahn D1, Zeblasbahn D2 and Gampenbahn E4 (station 2848 m)",
+   "alt_m": 2864,
+   "lat": 46.9502,
+   "lon": 10.30936,
+   "look": "Broad rounded high summit; selfie/photo point at the Gampenbahn top station 'peaks appear within reach'. Start of blacks 20/21, red 40 to Gampenalpe and of the Duty-Free Run.",
+   "notes": "A snow-making pump station is on the Palinkopf.",
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/",
+    "https://www.ischgl.com/en/leisure-cuisine/turs",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "name": "Piz Val Gronda",
+   "kind": "peak",
+   "where": "Far south, on the border east of the Fimba valley; top of the Piz Val Gronda cable car E5",
+   "alt_m": 2812,
+   "lat": 46.923267,
+   "lon": 10.290959,
+   "look": "Isolated summit above empty freeride bowls; view to the Fluchthorn (3398 m) and Heidelberger Huette.",
+   "notes": "summitpost gives 46.91965,10.29557 for the summit; OSM node used here.",
+   "confidence": "high (alt) / medium (lat/lon)",
+   "sources": [
+    "https://summitpost.org/piz-val-gronda/997363",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Pardatschgrat",
+   "kind": "peak",
+   "where": "Ridge north of Idalp, directly above Ischgl village; top of Pardatschgratbahn A2",
+   "alt_m": 2624,
+   "lat": 46.990762,
+   "lon": 10.323888,
+   "look": "Ridge-top station with the Pardorama restaurant; beside it the big 'ISCHGL' logo sign, a ski sculpture and a signpost showing the many nationalities of the guests (popular photo motif). Colours of the logo/sculpture: not found.",
+   "notes": "lat/lon = komoot highlight 'Ischgl Sign and Ski Sculpture Viewpoint' (2610 m).",
+   "confidence": "high",
+   "sources": [
+    "https://www.komoot.com/highlight/6365952",
+    "https://www.tyrol.com/activities/attractions/all-attractions/pardatschgrat-turs-selfie-spot",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "name": "Other peaks framing the area",
+   "kind": "peak",
+   "where": "Flimspitze 2929 (46.98220,10.34385, via ferrata); Buerkelkopf 3033 (46.98947,10.34762); Vesulspitze 3089 (47.00167,10.34917); Velillspitze 2704 (47.01183,10.32782); Hoellenspitze 2799 (46.95675,10.30871); Salaaser Kopf 2744 (46.95399,10.32782); Visnitzkopf 2745 (46.99071,10.37214); Piz Munschuns (46.97040,10.37455, viewpoint); Piz Ot 2758 (46.95220,10.34875)",
+   "alt_m": null,
+   "lat": null,
+   "lon": null,
+   "look": "Dark rocky tops rising a few hundred metres above the pistes; Vesulspitze and Buerkelkopf are the highest (over 3000 m) and close the Velill valley.",
+   "notes": "All positions and heights from OSM.",
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "name": "Idjoch",
+   "kind": "saddle",
+   "where": "Border saddle between Greitspitze and Viderjoch; top of Idjochbahn B3; pistes 11/12 to Idalp, 72a/64 to the Swiss side",
+   "alt_m": 2751,
+   "lat": 46.97532,
+   "lon": 10.337575,
+   "look": "Wide snowy saddle with a lift station; look not described in text.",
+   "notes": "",
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/",
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities"
+   ]
+  },
+  {
+   "name": "Viderjoch (Ausser Viderjoch) and Ischgl Photo Point",
+   "kind": "saddle",
+   "where": "Border saddle north of the Idjoch; top of Viderjochbahn 1 (N4) and close to the top of Flimjochbahn B2; pistes 9, 10, 11 to Idalp, 62/63 to Alp Trida",
+   "alt_m": 2737,
+   "lat": 46.980449,
+   "lon": 10.33944,
+   "look": "The 'Ischgl Photo Point' stands exactly on the Austria/Switzerland border here - busy 'typical tourist photo spot' with views into both countries. Object shape/colour not described.",
+   "notes": "Heights differ: OSM 'Ausser Viderjoch' 2730 m (46.97893,10.34053); Wikipedia/ischgl 2756-2757 m; komoot tip 2752 m; pistes start at 2749 m. The 'Inner Viderjoch' 2689 m is a different saddle further south (46.95740,10.32909) between Greitspitze and Salaaser Kopf.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.komoot.com/highlight/2589107",
+    "https://www.openstreetmap.org/",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://openskimap.org/"
+   ]
+  },
+  {
+   "name": "Flimjoch (Flimsattel)",
+   "kind": "saddle",
+   "where": "Border saddle between Flimspitze and Buerkelkopf; Flimsattelbahn N1 arrives from Alp Trida; said to be the site of the customs post",
+   "alt_m": 2757,
+   "lat": 46.986509,
+   "lon": 10.346085,
+   "look": "Narrow rocky notch; look not described.",
+   "notes": "Austrian customs speaks of 'the ~2800 m Flimsattel'.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.openstreetmap.org/",
+    "https://www.5min.at/5202312272153/deshalb-kontrollieren-zollbeamte-auf-oesterreichs-pisten/"
+   ]
+  },
+  {
+   "name": "Alp Trider Sattel",
+   "kind": "saddle",
+   "where": "Swiss side, ridge between the Alp Trida basin and the Samnaun valley; arrival of both Samnaun cable cars",
+   "alt_m": 2495,
+   "lat": 46.971577,
+   "lon": 10.363295,
+   "look": "Flat saddle with the two cable-car top stations and the glass Sattel restaurant; view down to Samnaun.",
+   "notes": "2495 m OSM / 2488 m skiresort / 2511 m myswitzerland.",
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/",
+    "https://www.myswitzerland.com/en/experiences/silvretta-arena-double-decker-cable-car/"
+   ]
+  },
+  {
+   "name": "Zeblasjoch",
+   "kind": "saddle",
+   "where": "Southern end of the border section inside the ski area, south of the Palinkopf; the Duty-Free Run passes its Swiss side",
+   "alt_m": null,
+   "lat": 46.937589,
+   "lon": 10.308984,
+   "look": "Not described.",
+   "notes": "Altitude not found in the sources used.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.openstreetmap.org/",
+    "https://www.5min.at/5202312272153/deshalb-kontrollieren-zollbeamte-auf-oesterreichs-pisten/"
+   ]
+  },
+  {
+   "name": "Idalp (Idalpe) plateau",
+   "kind": "landmark",
+   "where": "Central sunny plateau where the two gondolas from the village arrive and six lifts fan out",
+   "alt_m": 2320,
+   "lat": 46.9824,
+   "lon": 10.3175,
+   "look": "A crowded flat 'square' of snow: two big restaurants, rows of deck chairs and loungers, ski-school meeting area with magic carpets (B9), rescue station with helipad, lift stations all around. In summer the 'Vider Truja' adventure playground.",
+   "notes": "Rescue station + helipad completed 2002; OSM helipad 'Idalpe' 46.98042,10.31591; 'Pisten- & Rettungsdienst' 46.98065,10.31652.",
+   "confidence": "high",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://www.ischgl.com/en/leisure-cuisine/turs",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Ischgl Stage (Top of the Mountain concerts)",
+   "kind": "stage",
+   "where": "On the Idalp plateau, open air, directly next to the Idalp restaurant and the Alpenhaus (official event page: both restaurants are located directly next to the concert site)",
+   "alt_m": 2320,
+   "lat": 46.9822,
+   "lon": 10.3168,
+   "look": "Temporary big festival stage erected on the snow for the opening / Easter / spring / closing concerts; 8,000 to 26,000 people stand on the slopes in front; concerts start at 13:00 and the ski pass is the ticket. Stage size, colour, exact spot: NOT FOUND.",
+   "notes": "Tradition since Elton John 1994/95 and Tina Turner 1995/96. Crowd figures: Lenny Kravitz 18,000; Muse 14,000; Robin Schulz ~22,000; Christina Aguilera 19,000; Helene Fischer 26,000. A smaller stage is set at Alp Trida for the Spring Snow Festival. lat/lon is only the midpoint between the two restaurants (approximation, not a surveyed stage position). Fenced concert area with ticket checkpoints, food and drink trolleys and toilets. Sportfreunde Stiller 2010: 19,500; Sido: over 20,000.",
+   "confidence": "high (existence, beside the two restaurants) / low (exact spot, look)",
+   "sources": [
+    "https://www.ischgl.com/en/events-experiences/tom-archive",
+    "https://www.tt.com/artikel/15595182/18-000-auf-der-idalp-lenny-kravitz-rockte-in-ischgl-zum-saisonfinale",
+    "https://www.meinbezirk.at/landeck/c-lokales/christina-aguilera-begeistert-19000-fans-auf-der-idalp_a8619410",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://www.paznaun-ischgl.com/en/events/top-of-the-mountain-closing-concert_event_42210615"
+   ]
+  },
+  {
+   "name": "Speicherteich Viderboeden",
+   "kind": "lake",
+   "where": "On the Viderboeden terrace ~400 m south of Idalp, between Idalp and Hoellboden",
+   "alt_m": 2300,
+   "lat": 46.978401,
+   "lon": 10.320385,
+   "look": "HEART-SHAPED artificial lake (alt-text: 'a quiet, heart-shaped mountain lake') in green meadows; frozen/snow-covered in winter. ~60,000 m3 - 'the heart of the Ischgl snow-making system'.",
+   "notes": "Built 2017/18 to replace the old Idalp pond. ischgl.com link gives 46.97797,10.31835; OSM polygon centre used.",
+   "confidence": "high",
+   "sources": [
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/viderb-den-reservoir_infra_100002154",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Speicherteich Idalpe II (Velill)",
+   "kind": "lake",
+   "where": "On the Velill slope north-east of Idalp, beside piste 8 / the snowpark",
+   "alt_m": null,
+   "lat": 46.987162,
+   "lon": 10.330519,
+   "look": "Snow-making basin; look not described.",
+   "notes": "Wikipedia lists a reservoir 'at the Velill'. The original 34,000 m2 'Speicherteich Idalp' (dug 1992) was abandoned ~2017 because of an unstable slope.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.openstreetmap.org/",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "name": "Reservoir behind Restaurant Schwarzwand",
+   "kind": "lake",
+   "where": "Directly behind/below the Schwarzwand restaurant in the Hoellkar",
+   "alt_m": 2460,
+   "lat": 46.960094,
+   "lon": 10.319478,
+   "look": "Small snow-making basin.",
+   "notes": "alt approximate (restaurant is 2468 m).",
+   "confidence": "medium",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Speichersee Viderjoch",
+   "kind": "lake",
+   "where": "Swiss side just below the Viderjoch ridge, above piste 62",
+   "alt_m": 2663,
+   "lat": 46.976797,
+   "lon": 10.344655,
+   "look": "Snow-making reservoir, 'one of the highest reservoirs in Switzerland'.",
+   "notes": "",
+   "confidence": "high",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Natural lakes near the ski area",
+   "kind": "lake",
+   "where": "Pardatscher See (46.98955,10.30000) and Schwarzwasser See (46.99153,10.30056) on the forested shoulder above the Fimba valley near the Schwarzwasserlift; Berglisee 2115 m (46.96926,10.24935) on the opposite (west) side of the Fimba valley, 'crystal-clear lake surrounded by larches'",
+   "alt_m": null,
+   "lat": null,
+   "lon": null,
+   "look": "Small dark tarns; the Berglisee is ringed by larch trees.",
+   "notes": "",
+   "confidence": "medium",
+   "sources": [
+    "https://www.openstreetmap.org/",
+    "https://www.ischgl.com/en/leisure-cuisine/turs"
+   ]
+  },
+  {
+   "name": "TURS selfie / photo points",
+   "kind": "landmark",
+   "where": "Pardatschgrat 2624 m (by the Ischgl logo); Bergstation Lange Wand 2853 m (just below the Greitspitz); Bergstation Gampenbahn 2848 m (Palinkopf); Vider Truja at Idalp 2320 m",
+   "alt_m": null,
+   "lat": null,
+   "lon": null,
+   "look": "Each is a fixed smartphone holder/post for self-timer photos at a panorama spot. Colour/shape of the post: not described.",
+   "notes": "",
+   "confidence": "high",
+   "sources": [
+    "https://www.ischgl.com/en/leisure-cuisine/turs"
+   ]
+  },
+  {
+   "name": "Ischgl Skyfly",
+   "kind": "landmark",
+   "where": "Zip-line from the Silvrettabahn A1 mid-station down over the valley run to the roof of the Pardatschgratbahn valley station in the village",
+   "alt_m": null,
+   "lat": 46.996428,
+   "lon": 10.302342,
+   "look": "Two-stage steel-cable flying fox, riders hang in a harness and fly up to 85 km/h above the forest and the piste.",
+   "notes": "lat/lon = OSM attraction node at the start.",
+   "confidence": "high",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/slope-offering/",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Avalanche defences",
+   "kind": "landmark",
+   "where": "(1) About 70 mapped rows of steel snow bridges plus snow fences on the steep slope above Samnaun-Ravaisch/Plan, centred 46.9600,10.3807 and 46.955,10.372. (2) Across the Austrian ski area: ~100 automatic avalanche-release installations (blasting masts/towers) on ridges and gullies, 8 of them along the Piz Val Gronda cable car; 450 blasting points in all; a helicopter is stationed in the area.",
+   "alt_m": null,
+   "lat": 46.96,
+   "lon": 10.3807,
+   "look": "Rows of dark steel snow bridges stacked up a slope (Samnaun side); single tall masts with a box on top (blasting masts) on the ridges of the Ischgl side.",
+   "notes": "Only ~11 km of the piste network is protected by permanent structures (snow bridges, galleries); the rest by blasting. Exact mast positions not found.",
+   "confidence": "medium",
+   "sources": [
+    "https://www.openstreetmap.org/",
+    "https://arc.lib.montana.edu/snow-science/item/2525",
+    "https://arc.lib.montana.edu/snow-science/objects/ISSW2024_O10.5.pdf",
+    "https://www.snow-online.com/ski-resort/ischgl_freeride.html"
+   ]
+  },
+  {
+   "name": "Fimba valley (Fimbatal / Val Fenga)",
+   "kind": "other",
+   "where": "The long side valley running south from Ischgl along the west foot of the ski area; Bodenalpe and Gampenalpe are on its floor",
+   "alt_m": null,
+   "lat": 46.963,
+   "lon": 10.284,
+   "look": "Narrow V-shaped forested gorge at the mouth (suspension bridges Kitzloch / Baerenfalle near the village), opening south of the Bodenalpe (1848 m) into a broad treeless U-shaped pasture valley with the Fimbabach stream; the Fluchthorn (3398 m) closes the view. Lower part 'strongly shaped by the ski area', upper part natural with a nature reserve.",
+   "notes": "Fimbabach ~20 km long. The state border crosses the valley floor; the upper end is Swiss.",
+   "confidence": "high",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Fimbatal",
+    "https://www.openstreetmap.org/"
+   ]
+  }
+ ],
+ "character": [
+  {
+   "fact": "Almost the whole ski area is treeless high-alpine ground: 'most runs are above the tree line; only the valley runs down to Ischgl pass through forest clearings'. Idalp (2320 m), Hoellboden (2141 m), Alp Trida (2263 m) and everything above are open snow bowls with rock ridges.",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/slope-offering/",
+    "https://www.SkiTalk.com/ams/ischgl-the-modern-classic.297/"
+   ]
+  },
+  {
+   "fact": "Where the trees are: the steep north-west slope between the village (1370 m) and roughly 2000-2100 m (valley runs 1, 1a, lower 4/5, 7a, 3), and the lower Fimba valley up to about the Paznauner Thaya (1990 m, 'surrounded by trees') and Bodenalpe. The tree-line figure of ~2000-2100 m is INFERRED (Thaya at 1990 m is in trees; Berglisee at 2115 m is 'surrounded by larches'); no source states it. Descents into the inner Fimba valley were reforested in 1975.",
+   "sources": [
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/paznauner-taja-lodge_infra_100001615",
+    "https://www.ischgl.com/en/leisure-cuisine/turs",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://www.ultimate-ski.com/?p=68987"
+   ]
+  },
+  {
+   "fact": "The Samnaun (Swiss) side is entirely above the tree line down to Alp Trida; trees start only on the valley runs towards Laret/Samnaun Dorf (~1900 m and below).",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/slope-offering/",
+    "https://openskimap.org/"
+   ]
+  },
+  {
+   "fact": "Size and numbers: 239 km of pistes (47 easy / 140 intermediate / 52 difficult per skiresort.info), 15 km ski routes, altitude range 1360/1377 m to 2872 m, ~45 lifts, about 1,100-1,200 snow guns covering 80-95 % of the pistes, 240 km of snow-making pipes, 36 groomers every night.",
+   "sources": [
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/slope-offering/"
+   ]
+  },
+  {
+   "fact": "Building style on the mountain: the Austrian lift-company restaurants are modern wood-and-glass boxes (Alpenhaus wood with big lettering, Pardorama glass, Idalp with solar facade); the private huts are small dark-wood chalets (Vider Alp with red-and-white umbrellas, Paznauner Thaya); the old Swiss houses are grey STONE chalets (Skihaus Alp Trida 1934, Alp Bella); Salaas is an oval modern building; the Heidelberger Huette is white.",
+   "sources": [
+    "https://www.ischgl.com/en/Active/Active-Winter/Mountain-Restaurants",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "fact": "Deck chairs / sun loungers in rows on the snow in front of nearly every restaurant are a signature sight (Pardorama, Alpenhaus, Salaas, Park Base).",
+   "sources": [
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/pardorama-mountain-restaurant_infra_100005249",
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/alpenhaus-mountain-restaurant_infra_100006380"
+   ]
+  },
+  {
+   "fact": "Piste numbering by sector (ischgl.com): 1-15 Idalp/Pardatschgrat/Greitspitz, 20-26 Palinkopf/Hoellkar, 30-42 Fimba side (Thaya, Hoellspitz, Gampen, Val Gronda), 60-76 Swiss side (Alp Trida, Visnitz, Muller, Greitspitz east), 80-81 Duty-Free Run to Samnaun. Difficulty letters on the site: E = easy (blue), M = medium (red), S = schwer (black).",
+   "sources": [
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+    "https://openskimap.org/"
+   ]
+  },
+  {
+   "fact": "Smuggling theme: the area sells itself with the old smugglers' paths (Schmugglerrunde, Schmuggler-Alm, Duty-Free Run); real customs officers still patrol the pistes on skis.",
+   "sources": [
+    "https://www.ischgl.com/en/Active/Active-Winter/Smugglers-Circuit",
+    "https://www.5min.at/5202312272153/deshalb-kontrollieren-zollbeamte-auf-oesterreichs-pisten/"
+   ]
+  },
+  {
+   "fact": "LEGO is a current visual theme: LEGO-branded cabins on the Silvrettabahn and Pardatschgratbahn in season 2026/27, snow-sculpture contest 'Formen in Weiss / Shapes in White' with LEGO motifs on the mountain, the world's largest LEGO gondola was shown in Ischgl.",
+   "sources": [
+    "https://www.ischgl.com/en/press/Shapes-in-White-LEGO-R-meets-Sports-at-the-2026-Edition-in-Ischgl_ptd_126169315",
+    "https://www.derstandard.at/story/3000000257876/die-weltgroesste-gondel-aus-lego-steht-in-ischgl"
+   ]
+  },
+  {
+   "fact": "Giant snow sculptures ('Formen in Weiss / Shapes in White', every January since 1994): 9-11 sculptures per year carved in five days by pairs of artists, most up to 10 m high (LEGO edition 2024: up to 4 m), placed along the slopes in the middle of the ski area where skiers pass close by; the altitude keeps them standing for a long time. Named positions are not given by the source.",
+   "sources": [
+    "https://www.ischgl.com/en/events-experiences/events/fiw-archive"
+   ]
+  }
+ ]
+}

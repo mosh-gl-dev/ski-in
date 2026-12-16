@@ -1,0 +1,1851 @@
+{
+ "key": "via_lattea",
+ "id": "202c8c39346a",
+ "title": "Via Lattea",
+ "he": "ויה לאטאה (ססטרייר – מונז'נבר)",
+ "km": 264.9,
+ "also": [
+  "Montgenèvre – Sauze D'Oulx – Sestriere",
+  "Claviere",
+  "Sansicario",
+  "Milky Way",
+  "Vialattea",
+  "Voie Lactée",
+  "Montgenèvre",
+  "Sestriere",
+  "Sauze d'Oulx",
+  "Cesana",
+  "Pragelato",
+  "Monginevro",
+  "Monts de la Lune"
+ ],
+ "villages": [
+  "Cervières",
+  "Montgenèvre",
+  "Val-des-Prés",
+  "Sauze d'Oulx",
+  "Sestriere"
+ ],
+ "web": "https://www.montgenevre.com",
+ "middle": [
+  44.95991,
+  6.81489
+ ],
+ "heights_m": [
+  1358,
+  2797.8
+ ],
+ "box": {
+  "south": 44.8939,
+  "north": 45.0259,
+  "west": 6.708,
+  "east": 6.9218
+ },
+ "lifts": [
+  {
+   "name": "Pattemouche-Anfiteatro",
+   "ref": "14",
+   "type": "cable_car",
+   "seats": 60,
+   "bubble": null,
+   "status": "operating",
+   "m": 2534,
+   "from_m": 1599,
+   "to_m": 2099,
+   "a": [
+    44.98817,
+    6.91823
+   ],
+   "b": [
+    44.9676,
+    6.90444
+   ]
+  },
+  {
+   "name": "TMX Serre Thibaud",
+   "ref": "87",
+   "type": "mixed_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 2385,
+   "from_m": 1807,
+   "to_m": 2519,
+   "a": [
+    44.93269,
+    6.73787
+   ],
+   "b": [
+    44.95201,
+    6.72479
+   ]
+  },
+  {
+   "name": "Nuova Nube",
+   "ref": "18",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 2168,
+   "from_m": 1851,
+   "to_m": 2541,
+   "a": [
+    44.96851,
+    6.89055
+   ],
+   "b": [
+    44.95803,
+    6.91375
+   ]
+  },
+  {
+   "name": "Chisonetto-Banchetta",
+   "ref": "19",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 2166,
+   "from_m": 1928,
+   "to_m": 2586,
+   "a": [
+    44.96069,
+    6.88988
+   ],
+   "b": [
+    44.95624,
+    6.91665
+   ]
+  },
+  {
+   "name": "Lago Nero",
+   "ref": "2",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 2066,
+   "from_m": 1724,
+   "to_m": 2274,
+   "a": [
+    45.02137,
+    6.86875
+   ],
+   "b": [
+    45.00336,
+    6.87508
+   ]
+  },
+  {
+   "name": "TSD4 Ski Lodge - La Sellette",
+   "ref": "37",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1961,
+   "from_m": 1725,
+   "to_m": 2253,
+   "a": [
+    44.96377,
+    6.81894
+   ],
+   "b": [
+    44.96412,
+    6.84383
+   ]
+  },
+  {
+   "name": "Sportinia",
+   "ref": "7",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1927,
+   "from_m": 1564,
+   "to_m": 2134,
+   "a": [
+    45.02285,
+    6.86014
+   ],
+   "b": [
+    45.00637,
+    6.86761
+   ]
+  },
+  {
+   "name": "Alpet",
+   "ref": "85",
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1908,
+   "from_m": 2116,
+   "to_m": 2446,
+   "a": [
+    44.94164,
+    6.72376
+   ],
+   "b": [
+    44.95811,
+    6.71937
+   ]
+  },
+  {
+   "name": "Rocher de l'Aigle",
+   "ref": "95",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 1748,
+   "from_m": 2153,
+   "to_m": 2581,
+   "a": [
+    44.91526,
+    6.73061
+   ],
+   "b": [
+    44.90711,
+    6.74956
+   ]
+  },
+  {
+   "name": "Chalmettes",
+   "ref": "99",
+   "type": "mixed_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1730,
+   "from_m": 1823,
+   "to_m": 2199,
+   "a": [
+    44.92854,
+    6.71786
+   ],
+   "b": [
+    44.91518,
+    6.72906
+   ]
+  },
+  {
+   "name": "Colò",
+   "ref": "12",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1626,
+   "from_m": 2168,
+   "to_m": 2687,
+   "a": [
+    44.99127,
+    6.85675
+   ],
+   "b": [
+    44.97684,
+    6.85989
+   ]
+  },
+  {
+   "name": "Rafuyel-Sagnalonga",
+   "ref": "41",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1583,
+   "from_m": 1537,
+   "to_m": 2011,
+   "a": [
+    44.94433,
+    6.78931
+   ],
+   "b": [
+    44.93019,
+    6.7872
+   ]
+  },
+  {
+   "name": "Sestriere - Fraiteve 1",
+   "ref": "32",
+   "type": "gondola",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1563,
+   "from_m": 1986,
+   "to_m": 2293,
+   "a": [
+    44.95385,
+    6.87424
+   ],
+   "b": [
+    44.96536,
+    6.86288
+   ]
+  },
+  {
+   "name": "Cesana-Ski Lodge 2",
+   "ref": "39",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 1554,
+   "from_m": 1549,
+   "to_m": 1714,
+   "a": [
+    44.95201,
+    6.80529
+   ],
+   "b": [
+    44.96241,
+    6.81846
+   ]
+  },
+  {
+   "name": "TSD4 Soleil Boeuf - Roccia Rotonda",
+   "ref": "36",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1536,
+   "from_m": 2056,
+   "to_m": 2479,
+   "a": [
+    44.96786,
+    6.83464
+   ],
+   "b": [
+    44.96817,
+    6.85414
+   ]
+  },
+  {
+   "name": "Trebials",
+   "ref": "23",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1499,
+   "from_m": 1852,
+   "to_m": 2118,
+   "a": [
+    44.9678,
+    6.89027
+   ],
+   "b": [
+    44.95442,
+    6.88813
+   ]
+  },
+  {
+   "name": "Jouvenceaux - Sportinia 1",
+   "ref": "10",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1473,
+   "from_m": 1385,
+   "to_m": 1910,
+   "a": [
+    45.02267,
+    6.84944
+   ],
+   "b": [
+    45.01176,
+    6.86004
+   ]
+  },
+  {
+   "name": "Col Saurel (fermé)",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1431,
+   "from_m": 2062,
+   "to_m": 2399,
+   "a": [
+    44.91596,
+    6.76684
+   ],
+   "b": [
+    44.90314,
+    6.76811
+   ]
+  },
+  {
+   "name": "Cote Faure",
+   "ref": "4",
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": false,
+   "status": "operating",
+   "m": 1363,
+   "from_m": 2078,
+   "to_m": 2472,
+   "a": [
+    45.0107,
+    6.88332
+   ],
+   "b": [
+    45.01399,
+    6.9
+   ]
+  },
+  {
+   "name": "Observatoire",
+   "ref": "103",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1304,
+   "from_m": 2083,
+   "to_m": 2395,
+   "a": [
+    44.91087,
+    6.72364
+   ],
+   "b": [
+    44.90283,
+    6.7116
+   ]
+  },
+  {
+   "name": "Querelay",
+   "ref": "97",
+   "type": "j-bar",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1303,
+   "from_m": 2088,
+   "to_m": 2373,
+   "a": [
+    44.91056,
+    6.72284
+   ],
+   "b": [
+    44.9039,
+    6.70925
+   ]
+  },
+  {
+   "name": "TCD 10 Fournéous",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 1303,
+   "from_m": 2134,
+   "to_m": 2569,
+   "a": [
+    44.9414,
+    6.72164
+   ],
+   "b": [
+    44.94894,
+    6.70899
+   ]
+  },
+  {
+   "name": "Sestriere - Fraiteve",
+   "ref": "32",
+   "type": "gondola",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1258,
+   "from_m": 2293,
+   "to_m": 2685,
+   "a": [
+    44.96536,
+    6.86288
+   ],
+   "b": [
+    44.97645,
+    6.85988
+   ]
+  },
+  {
+   "name": "Rio Nero",
+   "ref": "13",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1256,
+   "from_m": 2222,
+   "to_m": 2614,
+   "a": [
+    44.98875,
+    6.85671
+   ],
+   "b": [
+    44.97929,
+    6.8535
+   ]
+  },
+  {
+   "name": "Serra Granet 1",
+   "ref": "43",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1242,
+   "from_m": 1905,
+   "to_m": 2192,
+   "a": [
+    44.93339,
+    6.76385
+   ],
+   "b": [
+    44.92424,
+    6.77285
+   ]
+  },
+  {
+   "name": "Rocce Nere",
+   "ref": "8",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1234,
+   "from_m": 2131,
+   "to_m": 2418,
+   "a": [
+    45.00642,
+    6.86822
+   ],
+   "b": [
+    44.99535,
+    6.86765
+   ]
+  },
+  {
+   "name": "Cit Roc",
+   "ref": "28",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1177,
+   "from_m": 2023,
+   "to_m": 2346,
+   "a": [
+    44.95598,
+    6.88109
+   ],
+   "b": [
+    44.94682,
+    6.88854
+   ]
+  },
+  {
+   "name": "Capret",
+   "ref": "22",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1175,
+   "from_m": 1852,
+   "to_m": 2050,
+   "a": [
+    44.96816,
+    6.89016
+   ],
+   "b": [
+    44.95857,
+    6.88393
+   ]
+  },
+  {
+   "name": "Sagnalonga-Bercia",
+   "ref": "42",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1141,
+   "from_m": 1999,
+   "to_m": 2291,
+   "a": [
+    44.92928,
+    6.78829
+   ],
+   "b": [
+    44.92097,
+    6.77984
+   ]
+  },
+  {
+   "name": "Brousset",
+   "ref": "94",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1082,
+   "from_m": 1901,
+   "to_m": 2191,
+   "a": [
+    44.92519,
+    6.73279
+   ],
+   "b": [
+    44.91583,
+    6.72912
+   ]
+  },
+  {
+   "name": "Nube d'Argento",
+   "ref": "17",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1071,
+   "from_m": 1839,
+   "to_m": 2229,
+   "a": [
+    44.96982,
+    6.89286
+   ],
+   "b": [
+    44.96177,
+    6.90031
+   ]
+  },
+  {
+   "name": "Gimont",
+   "ref": "44",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1059,
+   "from_m": 2052,
+   "to_m": 2291,
+   "a": [
+    44.91981,
+    6.76571
+   ],
+   "b": [
+    44.92076,
+    6.77909
+   ]
+  },
+  {
+   "name": "Orsiera",
+   "ref": "16",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1057,
+   "from_m": 2095,
+   "to_m": 2436,
+   "a": [
+    44.96707,
+    6.90328
+   ],
+   "b": [
+    44.9621,
+    6.91472
+   ]
+  },
+  {
+   "name": "Gondrans",
+   "ref": "105",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1025,
+   "from_m": 2224,
+   "to_m": 2448,
+   "a": [
+    44.90269,
+    6.71913
+   ],
+   "b": [
+    44.8942,
+    6.71412
+   ]
+  },
+  {
+   "name": "Triplex",
+   "ref": "6",
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 1016,
+   "from_m": 2270,
+   "to_m": 2445,
+   "a": [
+    45.00265,
+    6.87694
+   ],
+   "b": [
+    44.9947,
+    6.8706
+   ]
+  },
+  {
+   "name": "Fraiteve 2",
+   "ref": "34",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 988,
+   "from_m": 2426,
+   "to_m": 2674,
+   "a": [
+    44.96972,
+    6.85078
+   ],
+   "b": [
+    44.97619,
+    6.85936
+   ]
+  },
+  {
+   "name": "Fraiteve 1",
+   "ref": "35",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 987,
+   "from_m": 2426,
+   "to_m": 2674,
+   "a": [
+    44.96975,
+    6.85073
+   ],
+   "b": [
+    44.97622,
+    6.8593
+   ]
+  },
+  {
+   "name": "Tremplin",
+   "ref": "82",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 985,
+   "from_m": 1810,
+   "to_m": 2042,
+   "a": [
+    44.93235,
+    6.73711
+   ],
+   "b": [
+    44.92569,
+    6.72888
+   ]
+  },
+  {
+   "name": "TCD 10 Chalvet",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 971,
+   "from_m": 1855,
+   "to_m": 2130,
+   "a": [
+    44.93324,
+    6.72687
+   ],
+   "b": [
+    44.94119,
+    6.7218
+   ]
+  },
+  {
+   "name": "Cesana-Ski Lodge 1",
+   "ref": "39",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 945,
+   "from_m": 1361,
+   "to_m": 1549,
+   "a": [
+    44.94569,
+    6.79729
+   ],
+   "b": [
+    44.95201,
+    6.80529
+   ]
+  },
+  {
+   "name": "Jouvenceaux - Sportinia 2",
+   "ref": "10",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 930,
+   "from_m": 1910,
+   "to_m": 2167,
+   "a": [
+    45.01176,
+    6.86004
+   ],
+   "b": [
+    45.00412,
+    6.86479
+   ]
+  },
+  {
+   "name": "Chamonier",
+   "ref": "11",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 902,
+   "from_m": 2168,
+   "to_m": 2415,
+   "a": [
+    44.99157,
+    6.85702
+   ],
+   "b": [
+    44.99513,
+    6.8673
+   ]
+  },
+  {
+   "name": "Alp",
+   "ref": "101",
+   "type": "j-bar",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 881,
+   "from_m": 2230,
+   "to_m": 2439,
+   "a": [
+    44.90126,
+    6.7203
+   ],
+   "b": [
+    44.89452,
+    6.71444
+   ]
+  },
+  {
+   "name": "La Coche",
+   "ref": "46",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 874,
+   "from_m": 1747,
+   "to_m": 1941,
+   "a": [
+    44.93964,
+    6.75323
+   ],
+   "b": [
+    44.93643,
+    6.76335
+   ]
+  },
+  {
+   "name": "Gondrans",
+   "ref": "105",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 874,
+   "from_m": 2095,
+   "to_m": 2224,
+   "a": [
+    44.90994,
+    6.72341
+   ],
+   "b": [
+    44.90269,
+    6.71913
+   ]
+  },
+  {
+   "name": "Durance",
+   "ref": "100",
+   "type": "j-bar",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 838,
+   "from_m": 1795,
+   "to_m": 1910,
+   "a": [
+    44.92813,
+    6.71317
+   ],
+   "b": [
+    44.92383,
+    6.72015
+   ]
+  },
+  {
+   "name": "Rocher Rouge",
+   "ref": "102",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 824,
+   "from_m": 2149,
+   "to_m": 2456,
+   "a": [
+    44.96034,
+    6.73153
+   ],
+   "b": [
+    44.95753,
+    6.72184
+   ]
+  },
+  {
+   "name": "Clotes",
+   "ref": "1",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 823,
+   "from_m": 1542,
+   "to_m": 1729,
+   "a": [
+    45.02588,
+    6.86059
+   ],
+   "b": [
+    45.02117,
+    6.86866
+   ]
+  },
+  {
+   "name": "Bourget",
+   "ref": "5",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 784,
+   "from_m": 2098,
+   "to_m": 2365,
+   "a": [
+    45.00792,
+    6.88126
+   ],
+   "b": [
+    45.00142,
+    6.88508
+   ]
+  },
+  {
+   "name": "Tuassieres",
+   "ref": "3",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 766,
+   "from_m": 2177,
+   "to_m": 2459,
+   "a": [
+    45.01941,
+    6.89217
+   ],
+   "b": [
+    45.01678,
+    6.90116
+   ]
+  },
+  {
+   "name": "Garnel 2",
+   "ref": "30",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 700,
+   "from_m": 2056,
+   "to_m": 2284,
+   "a": [
+    44.95203,
+    6.87931
+   ],
+   "b": [
+    44.94898,
+    6.88709
+   ]
+  },
+  {
+   "name": "Col Bœuf",
+   "ref": "47",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 660,
+   "from_m": 1754,
+   "to_m": 2009,
+   "a": [
+    44.93785,
+    6.75106
+   ],
+   "b": [
+    44.93242,
+    6.75442
+   ]
+  },
+  {
+   "name": "Rafuyel",
+   "ref": "40",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 633,
+   "from_m": 1360,
+   "to_m": 1538,
+   "a": [
+    44.9461,
+    6.7974
+   ],
+   "b": [
+    44.94466,
+    6.78963
+   ]
+  },
+  {
+   "name": "Serra Granet 2",
+   "ref": "43",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 598,
+   "from_m": 2192,
+   "to_m": 2288,
+   "a": [
+    44.92424,
+    6.77285
+   ],
+   "b": [
+    44.92104,
+    6.77894
+   ]
+  },
+  {
+   "name": "Prarial",
+   "ref": "90",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 583,
+   "from_m": 1844,
+   "to_m": 2045,
+   "a": [
+    44.92981,
+    6.7234
+   ],
+   "b": [
+    44.92595,
+    6.7284
+   ]
+  },
+  {
+   "name": "Combetta",
+   "ref": "21",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 559,
+   "from_m": 1852,
+   "to_m": 1934,
+   "a": [
+    44.96894,
+    6.8904
+   ],
+   "b": [
+    44.96563,
+    6.88507
+   ]
+  },
+  {
+   "name": "Crête",
+   "ref": "104",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 541,
+   "from_m": 2208,
+   "to_m": 2450,
+   "a": [
+    44.90463,
+    6.72937
+   ],
+   "b": [
+    44.90646,
+    6.73573
+   ]
+  },
+  {
+   "name": "Baby Sansicario",
+   "ref": "38",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 535,
+   "from_m": 1705,
+   "to_m": 1817,
+   "a": [
+    44.96834,
+    6.81648
+   ],
+   "b": [
+    44.96919,
+    6.82317
+   ]
+  },
+  {
+   "name": "Sises",
+   "ref": "29",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 464,
+   "from_m": 2307,
+   "to_m": 2512,
+   "a": [
+    44.94783,
+    6.88849
+   ],
+   "b": [
+    44.94423,
+    6.89147
+   ]
+  },
+  {
+   "name": "Baby 2",
+   "ref": "27",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 419,
+   "from_m": 2028,
+   "to_m": 2115,
+   "a": [
+    44.95654,
+    6.88356
+   ],
+   "b": [
+    44.9545,
+    6.88803
+   ]
+  },
+  {
+   "name": "Baby 1",
+   "ref": "26",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 419,
+   "from_m": 2027,
+   "to_m": 2115,
+   "a": [
+    44.95651,
+    6.88353
+   ],
+   "b": [
+    44.95446,
+    6.888
+   ]
+  },
+  {
+   "name": "Garnel 1",
+   "ref": "30",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 402,
+   "from_m": 1987,
+   "to_m": 2056,
+   "a": [
+    44.95379,
+    6.87485
+   ],
+   "b": [
+    44.95203,
+    6.87931
+   ]
+  },
+  {
+   "name": "La Motta 1",
+   "ref": "20",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 396,
+   "from_m": 2472,
+   "to_m": 2613,
+   "a": [
+    44.95509,
+    6.91208
+   ],
+   "b": [
+    44.95458,
+    6.91705
+   ]
+  },
+  {
+   "name": "Clot",
+   "ref": "80",
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 390,
+   "from_m": 1841,
+   "to_m": 1882,
+   "a": [
+    44.92963,
+    6.72105
+   ],
+   "b": [
+    44.92613,
+    6.72084
+   ]
+  },
+  {
+   "name": "Montquitaine",
+   "ref": "81",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 384,
+   "from_m": 1846,
+   "to_m": 2002,
+   "a": [
+    44.93824,
+    6.74201
+   ],
+   "b": [
+    44.93866,
+    6.73717
+   ]
+  },
+  {
+   "name": "La Motta 2",
+   "ref": "20",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 365,
+   "from_m": 2613,
+   "to_m": 2798,
+   "a": [
+    44.95458,
+    6.91705
+   ],
+   "b": [
+    44.9541,
+    6.92163
+   ]
+  },
+  {
+   "name": "Funicolare di Sansicario",
+   "ref": null,
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 298,
+   "from_m": 1614,
+   "to_m": 1690,
+   "a": [
+    44.96757,
+    6.81047
+   ],
+   "b": [
+    44.96764,
+    6.81425
+   ]
+  },
+  {
+   "name": "Col",
+   "ref": "88",
+   "type": "j-bar",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 190,
+   "from_m": 1846,
+   "to_m": 1889,
+   "a": [
+    44.93026,
+    6.72435
+   ],
+   "b": [
+    44.92942,
+    6.72644
+   ]
+  },
+  {
+   "name": "Jolly",
+   "ref": "25",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 177,
+   "from_m": 2025,
+   "to_m": 2049,
+   "a": [
+    44.95693,
+    6.88233
+   ],
+   "b": [
+    44.95818,
+    6.88373
+   ]
+  },
+  {
+   "name": "Obélisque",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 160,
+   "from_m": 1859,
+   "to_m": 1888,
+   "a": [
+    44.9345,
+    6.72939
+   ],
+   "b": [
+    44.93555,
+    6.728
+   ]
+  },
+  {
+   "name": "Mini Sportinia",
+   "ref": "9",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 128,
+   "from_m": 2115,
+   "to_m": 2133,
+   "a": [
+    45.00727,
+    6.8669
+   ],
+   "b": [
+    45.00618,
+    6.86738
+   ]
+  },
+  {
+   "name": "Principi",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 108,
+   "from_m": 1990,
+   "to_m": 2004,
+   "a": [
+    44.95314,
+    6.87455
+   ],
+   "b": [
+    44.95241,
+    6.87548
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 95,
+   "from_m": 1535,
+   "to_m": 1548,
+   "a": [
+    45.02541,
+    6.85921
+   ],
+   "b": [
+    45.02524,
+    6.86038
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 92,
+   "from_m": 2085,
+   "to_m": 2096,
+   "a": [
+    44.96826,
+    6.90297
+   ],
+   "b": [
+    44.96801,
+    6.90408
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 88,
+   "from_m": 1390,
+   "to_m": 1400,
+   "a": [
+    45.02306,
+    6.84967
+   ],
+   "b": [
+    45.02294,
+    6.85078
+   ]
+  },
+  {
+   "name": "Baby",
+   "ref": "48",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 84,
+   "from_m": 1750,
+   "to_m": 1754,
+   "a": [
+    44.93865,
+    6.75181
+   ],
+   "b": [
+    44.93808,
+    6.75112
+   ]
+  },
+  {
+   "name": "Jardin d'Enfants",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 83,
+   "from_m": 1846,
+   "to_m": 1860,
+   "a": [
+    44.93151,
+    6.72744
+   ],
+   "b": [
+    44.93077,
+    6.72727
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 68,
+   "from_m": 1604,
+   "to_m": 1611,
+   "a": [
+    45.02439,
+    6.86329
+   ],
+   "b": [
+    45.02406,
+    6.86401
+   ]
+  },
+  {
+   "name": "Obélisque",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 66,
+   "from_m": 1868,
+   "to_m": 1879,
+   "a": [
+    44.9345,
+    6.72775
+   ],
+   "b": [
+    44.93509,
+    6.7277
+   ]
+  },
+  {
+   "name": "Jolly DX",
+   "ref": "24",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 62,
+   "from_m": 2025,
+   "to_m": 2030,
+   "a": [
+    44.95687,
+    6.88245
+   ],
+   "b": [
+    44.95731,
+    6.88293
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 54,
+   "from_m": 1719,
+   "to_m": 1725,
+   "a": [
+    44.96304,
+    6.81859
+   ],
+   "b": [
+    44.96342,
+    6.81902
+   ]
+  },
+  {
+   "name": "Anfiteatro",
+   "ref": "15",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 51,
+   "from_m": 2091,
+   "to_m": 2099,
+   "a": [
+    44.96753,
+    6.90351
+   ],
+   "b": [
+    44.96751,
+    6.90415
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 43,
+   "from_m": 1698,
+   "to_m": 1705,
+   "a": [
+    44.96787,
+    6.81593
+   ],
+   "b": [
+    44.96782,
+    6.81647
+   ]
+  },
+  {
+   "name": "Fraiteve",
+   "ref": "33",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 39,
+   "from_m": 2676,
+   "to_m": 2685,
+   "a": [
+    44.97633,
+    6.8593
+   ],
+   "b": [
+    44.97654,
+    6.85969
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 37,
+   "from_m": 1694,
+   "to_m": 1699,
+   "a": [
+    44.96799,
+    6.81551
+   ],
+   "b": [
+    44.96795,
+    6.81598
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 29,
+   "from_m": 1611,
+   "to_m": 1614,
+   "a": [
+    45.02438,
+    6.8649
+   ],
+   "b": [
+    45.02413,
+    6.86501
+   ]
+  },
+  {
+   "name": "Piou Piou",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 27,
+   "from_m": 1863,
+   "to_m": 1867,
+   "a": [
+    44.93415,
+    6.72734
+   ],
+   "b": [
+    44.93439,
+    6.72739
+   ]
+  }
+ ],
+ "runs": [
+  "1 1 (intermediate)",
+  "1 bis (intermediate)",
+  "1 tris (intermediate)",
+  "10 (intermediate)",
+  "10 bis (advanced)",
+  "100 (advanced)",
+  "100 alta (easy)",
+  "100 alta (intermediate)",
+  "100 alta bis (intermediate)",
+  "100 alta tris (intermediate)",
+  "100 alta variante (intermediate)",
+  "100 bassa (easy)",
+  "100 bis 100 bis (easy)",
+  "100 media (intermediate)",
+  "11 alta (easy)",
+  "11 alta (intermediate)",
+  "11 bassa (intermediate)",
+  "11 bis (easy)",
+  "12 alta (intermediate)",
+  "12 bassa (intermediate)",
+  "12 bis (intermediate)",
+  "12 media (intermediate)",
+  "13 (easy)",
+  "13b Variante Olga (intermediate)",
+  "14 (intermediate)",
+  "15 (advanced)",
+  "16 alta (advanced)",
+  "16 bassa (intermediate)",
+  "16 bis (intermediate)",
+  "19 alta (intermediate)",
+  "19 bassa (intermediate)",
+  "2 (advanced)",
+  "2 (intermediate)",
+  "2000 (intermediate)",
+  "2001 (intermediate)",
+  "2002 (intermediate)",
+  "2002 bis (intermediate)",
+  "21 (advanced)",
+  "21 21 (intermediate)",
+  "21 alta (intermediate)",
+  "21 bassa (easy)",
+  "21 media (intermediate)",
+  "21bis (intermediate)",
+  "22 (intermediate)",
+  "23 23 (intermediate)",
+  "23 90 alta (intermediate)",
+  "24 (advanced)",
+  "25 (advanced)",
+  "25 (intermediate)",
+  "26 (intermediate)",
+  "27 alta (easy)",
+  "27 bassa (easy)",
+  "27 bis (easy)",
+  "27bis (easy)",
+  "29 alta (intermediate)",
+  "29 bassa (intermediate)",
+  "29 bis (intermediate)",
+  "29 tris (intermediate)",
+  "3 (easy)",
+  "3 (intermediate)",
+  "3 Fourneous (advanced)",
+  "3 Fournéous (advanced)",
+  "3 bis (easy)",
+  "3 bis (intermediate)",
+  "30 (intermediate)",
+  "3000 (intermediate)",
+  "31 alta (advanced)",
+  "32 (easy)",
+  "32 alta (advanced)",
+  "32 alta (intermediate)",
+  "32 bassa (intermediate)",
+  "33 alta (advanced)",
+  "33 bassa (intermediate)",
+  "34 (intermediate)",
+  "35 (intermediate)",
+  "35 bassa (intermediate)",
+  "35 bis (intermediate)",
+  "35bis (intermediate)",
+  "36 (intermediate)",
+  "4 (advanced)",
+  "4 (easy)",
+  "4 bis (intermediate)",
+  "41 (intermediate)",
+  "42 (intermediate)",
+  "42 Stadio (intermediate)",
+  "42 alta (intermediate)",
+  "46 alta (easy)",
+  "47 (intermediate)",
+  "47 bis (intermediate)",
+  "48 alta (intermediate)",
+  "48 bassa (intermediate)",
+  "5 alta (advanced)",
+  "5 bassa (advanced)",
+  "50 (intermediate)",
+  "51 (intermediate)",
+  "52 Stadio (intermediate)",
+  "52 alta (easy)",
+  "52 bassa (easy)",
+  "53 (easy)",
+  "54 Cloriond (intermediate)",
+  "61 (intermediate)",
+  "62 (intermediate)",
+  "62 alta (advanced)",
+  "63 (intermediate)",
+  "64 (advanced)",
+  "68 alta (easy)",
+  "68 bassa (easy)",
+  "68 bis (easy)",
+  "70 alta (easy)",
+  "70 bassa (easy)",
+  "71 alta (intermediate)",
+  "71 bassa (easy)",
+  "71 bassa (intermediate)",
+  "71 bis (intermediate)",
+  "72 bassa (intermediate)",
+  "72 media (intermediate)",
+  "72 stadio (intermediate)",
+  "74 (advanced)",
+  "76 (advanced)",
+  "76 (intermediate)",
+  "78 (advanced)",
+  "78 bis (intermediate)",
+  "79 alta (intermediate)",
+  "79 bassa (intermediate)",
+  "79 bis (intermediate)",
+  "79 media (intermediate)",
+  "79 stadio (intermediate)",
+  "8 (advanced)",
+  "8 (easy)",
+  "8 (intermediate)",
+  "81 alta (intermediate)",
+  "81 bassa (intermediate)",
+  "82 alta (intermediate)",
+  "82 bassa (easy)",
+  "82 bassa (intermediate)",
+  "82 bis (intermediate)",
+  "87 (easy)",
+  "87 bis (easy)",
+  "9 alta (intermediate)",
+  "9 bassa (intermediate)",
+  "9 bis (advanced)",
+  "90 90 bassa, bassa (easy)",
+  "90 alta (easy)",
+  "90 alta (intermediate)",
+  "90 alta 90 alta (easy)",
+  "90 alta 90 bis (easy)",
+  "90 bassa (easy)",
+  "90 bassa, Strada comunale di Sagna Longa (easy)",
+  "90 tris (freeride)",
+  "91 (easy)"
+ ]
+}

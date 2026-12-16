@@ -1,0 +1,174 @@
+{
+ "key": "estables",
+ "id": "6fba0af0b7ab",
+ "title": "Les Estables",
+ "he": "לז אסטאבל",
+ "km": 5.9,
+ "also": [],
+ "villages": [
+  "Chaudeyrolles",
+  "Les Estables",
+  "Saint-Front"
+ ],
+ "web": "https://www.mezencloiremeygal.fr/decouvrir-et-se-divertir/station-de-ski-du-mezenc/",
+ "middle": [
+  44.91196,
+  4.1577
+ ],
+ "heights_m": [
+  1353.8,
+  1685.7
+ ],
+ "box": {
+  "south": 44.9045,
+  "north": 44.9194,
+  "west": 4.154,
+  "east": 4.1614
+ },
+ "lifts": [
+  {
+   "name": "Chalet 2",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 855,
+   "from_m": 1366,
+   "to_m": 1508,
+   "a": [
+    44.90563,
+    4.15689
+   ],
+   "b": [
+    44.91328,
+    4.1577
+   ]
+  },
+  {
+   "name": "Chalet 1",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 854,
+   "from_m": 1366,
+   "to_m": 1508,
+   "a": [
+    44.90563,
+    4.15681
+   ],
+   "b": [
+    44.91328,
+    4.15762
+   ]
+  },
+  {
+   "name": "Alambre 2",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 625,
+   "from_m": 1506,
+   "to_m": 1686,
+   "a": [
+    44.91349,
+    4.15913
+   ],
+   "b": [
+    44.91779,
+    4.15403
+   ]
+  },
+  {
+   "name": "Alambre 3",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 520,
+   "from_m": 1507,
+   "to_m": 1656,
+   "a": [
+    44.91353,
+    4.15929
+   ],
+   "b": [
+    44.91744,
+    4.15568
+   ]
+  },
+  {
+   "name": "Alambre 1",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 519,
+   "from_m": 1506,
+   "to_m": 1656,
+   "a": [
+    44.91351,
+    4.15923
+   ],
+   "b": [
+    44.91741,
+    4.15561
+   ]
+  },
+  {
+   "name": "Petit Chalet",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 261,
+   "from_m": 1368,
+   "to_m": 1409,
+   "a": [
+    44.90588,
+    4.15646
+   ],
+   "b": [
+    44.90822,
+    4.15625
+   ]
+  },
+  {
+   "name": "Fil Neige",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 58,
+   "from_m": 1354,
+   "to_m": 1358,
+   "a": [
+    44.90454,
+    4.15678
+   ],
+   "b": [
+    44.90506,
+    4.15683
+   ]
+  }
+ ],
+ "runs": [
+  "Alambre (novice)",
+  "Casimir Falcon (intermediate)",
+  "Chaffardon (easy)",
+  "Jardin des Neiges (novice)",
+  "La Plonge (easy)",
+  "Le Petit Chalet (novice)",
+  "Les Prés (novice)",
+  "Louis Eyraud (advanced)",
+  "Parallèle (easy)"
+ ]
+}

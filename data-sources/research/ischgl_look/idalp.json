@@ -1,0 +1,804 @@
+{
+ "topic": "Idalp plateau (2320 m), hub of the Ischgl ski area: every building and object, a normal sunny day and a concert day",
+ "researched": "2026-12-15",
+ "method": "Coordinates and footprints come from the project OSM dump (bounding boxes of building ways; lift and piste end nodes) unless an item says its position is an estimate. Looks come from photos that were downloaded and viewed: Panomax Idalp webcam archive (stills of 30 Apr 2024, 3 May 2025, 20 Mar 2026, 5 Apr 2026, 2 May 2026, with full-resolution tiles), Wikimedia Commons (aerial overview 25 Dec 2023; B2/B3 stations 9 Feb 2020; gondola station 30 Jul 2026; terrace panorama 28 Nov 2009; stage 2008/2009) and the official ischgl.com hero photos of Alpenhaus and Restaurant Idalp (undated). Text facts from ischgl.com / Silvrettaseilbahn news, tirol.at, tyrol.com and a press release. Hex colours are best guesses by eye. Matching of OSM footprints to photographed buildings is my own identification. Unknown = null.",
+ "items": [
+  {
+   "name": "Idalp plateau - overall layout",
+   "kind": "area",
+   "lat": 46.9822,
+   "lon": 10.3172,
+   "footprint_m": [
+    600,
+    350
+   ],
+   "floors": null,
+   "shape": "A gently tilted snow shelf at 2300-2330 m, open to the north-west (drop to the Fimba valley and the village), closed to the east and south by a bowl of slopes. The buildings stand in a rough north-south line on the WESTERN lip of the shelf; everything east of them is open snow.",
+   "walls": {
+    "desc": null,
+    "hex": null
+   },
+   "roof": {
+    "desc": null,
+    "shape": null,
+    "hex": null
+   },
+   "materials": null,
+   "signs": null,
+   "surroundings": "From north to south along the western lip: B5 Sonnenbahn + B8 Gratbahn valley stations (46.9833,10.3167) -> gondola top station A1/A3 glued to the Restaurant Idalp (46.9824,10.3175) -> Alpenhaus (46.9821,10.3160) -> B2 Flimjoch + B3 Idjoch valley stations with a big hall (46.9812,10.3163) -> hangar / piste rescue (46.9806,10.3165) -> Vider Alp hut lower down to the SW (46.9807,10.3142). East of the restaurant: ski-school hut (46.98262,10.31870), B1 Velill station (46.98245,10.31910), two covered conveyors, practice T-bars B6/B7, and the big flat run-out where the concert stage is built in spring. Background seen from the restaurant: a pointed rock pyramid to the ENE and a long dark cliff band to the SE (peak names not verified here).",
+   "life": "Normal sunny day 11:00 (webcam 20 Mar 2026): about 150-250 people visible at once on the snow east of the restaurant; 40-60 standing in loose groups on the flat in front of the terrace (classes, people clipping in), a steady trickle of skiers arriving on pistes 8/10/11 from the east and fanning out to the B1, B2, B3 queues; a queue of 15-25 at B1; chairs moving on four lines at once. Terraces fill around midday. On the afternoon of 25 Dec 2023 (14:11, aerial photo) the terrace side of the restaurant held a dense crowd of several hundred.",
+   "details": "Flow: gondolas A1 (24-person cabins) and A3 (8-person) unload inside the station on the north-west corner; people walk out onto the snow, step into skis, then go ~100 m south-west to B2/B3, ~100 m east to B1, or ~100 m north to B5/B8. Arriving pistes (OSM refs): 8 blue (from Velill), 10 red, 11 blue (from Idjoch), 13 red, 6 blue (from the Sonnenbahn top). Leaving pistes: 1 red (to the Silvrettabahn mid-station and village; starts at 46.9830,10.3168 heading NW), 2 blue (to Hoellboden; starts 46.9817,10.3172 heading S), 2a red (Idalp - Nachtweide Tal), 2b blue, 3 red (to the village; starts lower at 46.9782,10.3136). Piste 12 (red, from Idjoch) ends below the plateau at 46.9773,10.3144.",
+   "model_hint": "One tilted white plane ~600x350 m with the building row on its west edge and chairlift lines radiating east/north-east like a fan from two clusters; scatter ~200 small coloured capsules drifting westwards down the fan to simulate arrivals.",
+   "evidence": "both",
+   "photo_year": 2026,
+   "confidence": "high",
+   "sources": [
+    "https://panodata.panomax.com/cams/331/2026/03/20/11-00-03_default.jpg",
+    "https://commons.wikimedia.org/wiki/File:Overview_Idalp,_Ischgl,_2023.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_pists.jpg",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Joint top station Silvrettabahn A1 + Fimbabahn A3",
+   "kind": "lift_station",
+   "lat": 46.98257,
+   "lon": 10.31703,
+   "footprint_m": [
+    45,
+    30
+   ],
+   "floors": 3,
+   "shape": "Angular glass-and-steel box on the north-west (valley) edge, built against the restaurant; cabins enter from the NW. On top a tall glass lift/stair tower. Attached on one side a long, low, CURVED canopy (banana-shaped in plan) on white round columns - the open concourse. Footprint of the station part is an estimate; OSM maps station + restaurant as one polygon.",
+   "walls": {
+    "desc": "mirror-blue curtain-wall glass in a light grey aluminium grid; bands of dark rough fieldstone cladding above and beside the glass; white plaster base",
+    "hex": "#4f86c6"
+   },
+   "roof": {
+    "desc": "flat roof terrace with a dense row of thin vertical steel posts as railing; the curved canopy is edged with a continuous band of bluish-violet photovoltaic panels (about 25 panels) that shimmer purple",
+    "shape": "flat + curved PV canopy",
+    "hex": "#3b3f8f"
+   },
+   "materials": "glass, aluminium, dark natural stone cladding (#4a4038), white concrete columns",
+   "signs": "Black lettering 'CIGLU BAR' twice on the white wall next to the outside stair; red sign 'DEPOT' and further shop signs under the canopy.",
+   "surroundings": "OSM puts the A1 rope end at 46.98248,10.31695 and the A3 end at 46.98266,10.31710, both inside the combined Idalp building polygon (3300 m2). Weather station 'Idalpe' (2319 m) 70 m south at 46.98177,10.31756. Several thin white antenna masts on the roof.",
+   "life": "Dark A1 cabins (24 people, 3440 p/h per OSM) and smaller A3 cabins (8 people) arrive from the NW hanging over the drop; in the morning a continuous stream of people walks out carrying skis. Sled hire for the toboggan evenings is at SilvrettaSports in this station. In summer hikers and bikers use it.",
+   "details": "The curved PV canopy and the blue glass are confirmed by a photo of 30 Jul 2026. Seen from the east (official winter photo) the station is the left end of the long restaurant complex, glazed, with a glass DOME skylight between station and restaurant (also visible from above in the 2023 aerial photo).",
+   "model_hint": "A blue glass box ~45x30x14 m with dark stone stripes and a glass tower on top, plus a thin curved slab on white columns with a glossy purple-blue edge; animate gondola cabins sliding in and out on two parallel cable lines.",
+   "evidence": "photo",
+   "photo_year": 2026,
+   "confidence": "high",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:AUT_%E2%80%94_Tirol_%E2%80%94_Bezirk_Landeck_%E2%80%94_Gemeinde_Ischgl_%E2%80%94_Silvrettabahn_(Bergstation_au%C3%9Fen)_2026-07-30_Mattes.jpg",
+    "https://www.ischgl.com/deskline/infrastruktur/objekte/Alpenhaus_100006380/155817079/image-thumb__155817079__hero/alpenhaus_128730693.31cb1e98.jpg",
+    "https://www.ischgl.com/deskline/infrastruktur/objekte/Bergrestaurant%20Idalp%20-%20Panorama_100003756/100221537/image-thumb__100221537__hero/idalp_100163852.47a361ba.jpg",
+    "https://commons.wikimedia.org/wiki/File:Overview_Idalp,_Ischgl,_2023.jpg",
+    "https://www.tirol.at/aktivitaeten/sport/rodeln/rodelbahnen/nachtrodelbahn-ischgl",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Restaurant Idalp (Bergrestaurant Idalp / Panorama)",
+   "kind": "restaurant",
+   "lat": 46.98243,
+   "lon": 10.3175,
+   "footprint_m": [
+    97,
+    59
+   ],
+   "floors": 3,
+   "shape": "Long 3-storey block facing east/south-east onto the snow, with two rounded, stacked terrace balconies wrapping the front (each with a glass balustrade); the right-hand end is a traditional gabled chalet end. A small pyramid-roofed lantern sits in the middle of the roof.",
+   "walls": {
+    "desc": "white/cream plaster bands at balcony level; upper floor and the gable end in brown timber boarding; grey-tinted glass balustrades",
+    "hex": "#efe9dc"
+   },
+   "roof": {
+    "desc": "low-pitched roofs under snow; where clear they are silver-grey weathered WOODEN SHINGLES with round log snow-guards; one steep 4-sided pyramid roof on the east wing; some flat dark-brown membrane parts",
+    "shape": "hipped/pyramid + low gable",
+    "hex": "#7d7a74"
+   },
+   "materials": "plaster, timber cladding (#6b4a32), glass balustrades, wooden shingles",
+   "signs": "Black capitals 'RESTAURANT IDALP' centred on the white band between the two terraces, flanked left and right by the 'ISCHGL' logo; small signs 'RENT' and 'GRILL-STATION' at ground level. Striped reddish awnings over both terraces.",
+   "surroundings": "Gondola station attached on the north-west; ski-school hut and B1 60-90 m to the east; the big piste-information board ~50 m south-east (46.98199,10.31797). Guest kindergarten entrance 'on the right near the entrance to the Idalp Restaurant'.",
+   "life": "Self-service + bar + table-service 'Panorama'. Official winter photo: a crowd of roughly 200-300 standing on the snow directly in front (meeting point) around a row of ski racks with red advert shields; both terraces lined with people at the glass rail. Webcam 11:00: about 10 A-frame ski racks full of skis, people clipping in. In Nov 2009 the snow in front held dozens of beer-table sets (brown benches) with 200+ people drinking beer - a snow beer garden.",
+   "details": "Renovated 1995 (earlier project research). The live panorama webcam (Panomax cam 331) is on this roof and looks east; its foreground shows the grey shingle pyramid roof. OSM building polygon (incl. station) 97 m E-W x 59 m N-S, 3300 m2.",
+   "model_hint": "A long cream box with two protruding rounded balcony rings (glass rail), brown timber top storey and snow roof with one grey pyramid; black 'RESTAURANT IDALP' text; a row of 10 red-ended ski racks and ~200 standing figures in front.",
+   "evidence": "both",
+   "photo_year": 2026,
+   "confidence": "high",
+   "sources": [
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/mountain-restaurant-idalp-panorama-restaurant_infra_100003756",
+    "https://www.ischgl.com/deskline/infrastruktur/objekte/Bergrestaurant%20Idalp%20-%20Panorama_100003756/100221537/image-thumb__100221537__hero/idalp_100163852.47a361ba.jpg",
+    "https://panodata.panomax.com/cams/331/2026/03/20/11-00-03_default.jpg",
+    "https://commons.wikimedia.org/wiki/File:Panorama_Ischgl_Idalp.jpg",
+    "https://commons.wikimedia.org/wiki/File:Overview_Idalp,_Ischgl,_2023.jpg",
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/guest-kindergarten-idalp_infra_100001496",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Alpenhaus",
+   "kind": "restaurant",
+   "lat": 46.98207,
+   "lon": 10.31598,
+   "footprint_m": [
+    62,
+    41
+   ],
+   "floors": 2,
+   "shape": "Long two-storey bar of a building (about 60 m) with its own snow terrace in front; one end is a taller glazed pavilion on a projecting timber deck on stilts over the slope; an outside steel stair leads from the snow to the upper terrace.",
+   "walls": {
+    "desc": "massive square pillars and end walls of rough brown-grey natural stone; between them floor-to-ceiling glass; horizontal bands of warm brown timber boarding at the balcony fronts",
+    "hex": "#8a6f55"
+   },
+   "roof": {
+    "desc": "one very large, thin, flat/shallow roof with deep overhang, snow covered; timber underside",
+    "shape": "flat / shallow mono-pitch with wide eaves",
+    "hex": "#e9edf0"
+   },
+   "materials": "natural stone, timber, glass, steel stair, timber deck with grey slatted balustrade",
+   "signs": "Big 'ALPENHAUS' facade lettering is stated by a text source (not legible in the photo viewed); orange square markers on the glass entrance doors; a pink/red advert shield on the ski rack at the corner. VIP lounge on the upper floor (text).",
+   "surroundings": "About 115 m west-south-west of the Restaurant Idalp and ~100 m north of the B2/B3 stations; the gondola station's blue glass rises right behind it. OSM marks a 918 m2 outdoor-seating area (57x34 m) beside it at 46.98195,10.31586.",
+   "life": "Upper terrace: about 3 rows of RED sun loungers (~25) behind a rail, plus tables. On the snow in front: FIVE long parallel columns of beer-table sets (brown wood, roughly 10-12 sets per column, ~55 sets), running away from the facade like comb teeth; in the official photo about a quarter are occupied. A-frame ski racks at the corner. ~10 more tables on the stilted deck. No umbrellas in the photo.",
+   "details": "Oldest restaurant site of the area, rebuilt 2006; altitude 2300 m (earlier project research).",
+   "model_hint": "A 60x18x8 m box: stone piers every ~8 m, glass between, a brown balcony stripe, a big flat white roof slab overhanging 3 m; in front 5 comb-rows of brown bench sets on snow and a line of red loungers on the balcony.",
+   "evidence": "both",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/alpenhaus-mountain-restaurant_infra_100006380",
+    "https://www.ischgl.com/deskline/infrastruktur/objekte/Alpenhaus_100006380/155817079/image-thumb__155817079__hero/alpenhaus_128730693.31cb1e98.jpg",
+    "https://commons.wikimedia.org/wiki/File:Overview_Idalp,_Ischgl,_2023.jpg",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Ski school hut 'Skischule Ischgl - Schneesport Akademie' with giant green crocodile",
+   "kind": "ski_school",
+   "lat": 46.98262,
+   "lon": 10.3187,
+   "footprint_m": [
+    19,
+    15
+   ],
+   "floors": 2,
+   "shape": "Dark timber-and-glass cabin with a flat/low brown roof, a glazed upper storey with horizontal white rails, and a lower one-storey porch in front.",
+   "walls": {
+    "desc": "dark brown stained timber, dark tinted glass",
+    "hex": "#3a2a20"
+   },
+   "roof": {
+    "desc": "dark brown, flat with wide eaves (snow-covered in winter)",
+    "shape": "flat/mono-pitch",
+    "hex": "#4a3328"
+   },
+   "materials": "timber, glass",
+   "signs": "White capitals 'SKISCHULE' + small Ischgl logo on the porch fascia and again on the upper glass, with smaller lines reading '...AKADEMIE' and 'QUALITAET SEIT 1930'; a large RED-WHITE-RED diagonal stripe graphic on the glass; a round red/white disc sign on a post; a tall dark banner flag. Nov 2009 photo: the same hut with a 'SCHNEESPORT AKADEMIE' sign.",
+   "surroundings": "Between the restaurant (~60 m west) and the B1 Velill station (~25 m east); the kids' area and covered conveyor start right beside it.",
+   "life": "On the porch roof sits a GIANT INFLATABLE GREEN CROCODILE-like mascot, about 4-5 m tall, arms spread wide, open mouth with white teeth and pink tongue, wearing a RED helmet (webcam March-April 2026; in the official restaurant photo the figure is green with yellow spots and a red cap; absent in the 2 May 2026 still). The meeting point 'Sammelplatz Idalpe' is next to this mountain office: clusters of pupils around instructors before the 10:30 group-lesson start (daily except Saturday in one booking listing). The school has up to 160 instructors. A dark pop-up gazebo stands in front on concert day.",
+   "details": "Position = OSM building way 246649658 (157 m2), identified by matching the 25 Dec 2023 aerial photo with the webcam view (identification by me, not a labelled source). The mascot's name was not found.",
+   "model_hint": "Small dark-brown box with a glass upper floor and a red-white-red slash; a bright green balloon crocodile (#3fbf3a) with a red helmet (#d22b2b) and outstretched arms on the roof, wobbling slightly.",
+   "evidence": "both",
+   "photo_year": 2026,
+   "confidence": "high",
+   "sources": [
+    "https://panodata.panomax.com/cams/331/2026/03/20/11-00-03_default.jpg",
+    "https://panodata.panomax.com/cams/331/2026/04/05/13-40-04_default.jpg",
+    "https://panodata.panomax.com/cams/331/2026/05/02/13-30-04_default.jpg",
+    "https://www.ischgl.com/deskline/infrastruktur/objekte/Bergrestaurant%20Idalp%20-%20Panorama_100003756/100221537/image-thumb__100221537__hero/idalp_100163852.47a361ba.jpg",
+    "https://commons.wikimedia.org/wiki/File:Panorama_Ischgl_Idalp.jpg",
+    "https://commons.wikimedia.org/wiki/File:Overview_Idalp,_Ischgl,_2023.jpg",
+    "https://www.tyrol.com/infrastructure/skischule-ischgl-schneesport-akademie-office-idalp",
+    "https://www.checkyeti.com/de/d/1154/8068"
+   ]
+  },
+  {
+   "name": "Children's area 'Kinderland' with covered conveyor (Foerderband Uebungsareal) and guest kindergarten",
+   "kind": "kids_area",
+   "lat": 46.98292,
+   "lon": 10.31926,
+   "footprint_m": [
+    90,
+    50
+   ],
+   "floors": null,
+   "shape": "Fenced snow field beside the ski-school hut. Along one side a ~77 m long COVERED conveyor (magic carpet inside a tunnel gallery) climbing to the north-east; inside the fence several short fenced lanes and loops.",
+   "walls": {
+    "desc": "conveyor gallery: ribbed frame with clear arched panels, like a long low greenhouse",
+    "hex": "#8b7a66"
+   },
+   "roof": {
+    "desc": "snow-covered curved gallery roof",
+    "shape": "barrel",
+    "hex": "#f2f4f6"
+   },
+   "materials": "wooden post fences, orange safety netting",
+   "signs": "A colourful ARCH with the inscription 'Kinderland' (official photo caption). A yellow inflatable arch stands at the lower end of the conveyor (aerial photo 2023).",
+   "surroundings": "OSM conveyor from 46.98274,10.31883 up to 46.98311,10.31969 ('Foerderband Uebungsareal', no ref). The practice T-bar B6 'Uebungslift Velill' (432 m) runs from 46.98250,10.31878 to 46.98426,10.32384. Novice pistes lead back down to the hut.",
+   "life": "Kindergarten hours Sun-Fri 10:00-15:30. Aerial photo 14:11 on 25 Dec 2023: about 60-80 people in and around the fenced lanes. The indoor guest kindergarten (no skiing, from 2 years; ski kindergarten 3-5 years) has its entrance near the restaurant entrance.",
+   "details": "The task text calls the conveyors B9/B10: in OSM only the southern one carries ref B10; this one has no ref (possibly B9 - unconfirmed).",
+   "model_hint": "A long low half-tube on the snow with tiny figures gliding up inside, wooden fence loops, a rainbow arch at the gate, a yellow tube arch at the conveyor foot.",
+   "evidence": "both",
+   "photo_year": 2023,
+   "confidence": "medium",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Overview_Idalp,_Ischgl,_2023.jpg",
+    "https://www.openstreetmap.org/",
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/guest-kindergarten-idalp_infra_100001496"
+   ]
+  },
+  {
+   "name": "B1 Velillbahn valley station",
+   "kind": "lift_station",
+   "lat": 46.98245,
+   "lon": 10.3191,
+   "footprint_m": [
+    29,
+    27
+   ],
+   "floors": 1,
+   "shape": "A quarter-barrel glass canopy lying on the snow with a flat vertical glazed front where people enter; a white box-shaped service building with a row of square windows is attached at the side.",
+   "walls": {
+    "desc": "black-framed grid of dark tinted glass panes (about 7 columns x 5 rows on the front)",
+    "hex": "#1e2226"
+   },
+   "roof": {
+    "desc": "curved dark glass with fine light horizontal ribs - looks striped black/silver",
+    "shape": "quarter-barrel",
+    "hex": "#2b3036"
+   },
+   "materials": "steel, tinted glass, white plastered annex",
+   "signs": "Wide BLACK fascia band on top of the front with white text 'VELILL B1', a small white arch logo on the left and the Ischgl logo on the right. In Nov 2009 the sign read 'B1 VELILLBAHN'.",
+   "surroundings": "~25 m east of the ski-school hut; on its uphill side a snow bank with a wooden post-and-rail fence; a yellow sign on a pole.",
+   "life": "6-seat bubble chairs leave to the north-east towards the Velill slope; webcam 11:00: a queue of about 20 people at the entrance. On concert days two portable toilets and a 'WC' flag stand right in front of it and white tents on the bank above.",
+   "details": "OSM building 246649570 (425 m2). Line 1460 m to 46.98833,10.33629, 4.9 min (OSM).",
+   "model_hint": "Black glass quarter-cylinder ~25 m wide with a black sign board 'VELILL B1'; 6-seat chairs with dark bubbles looping out.",
+   "evidence": "photo",
+   "photo_year": 2026,
+   "confidence": "high",
+   "sources": [
+    "https://panodata.panomax.com/cams/331/2026/03/20/11-00-03_default.jpg",
+    "https://panodata.panomax.com/cams/331/2026/05/02/13-30-04_default.jpg",
+    "https://commons.wikimedia.org/wiki/File:Overview_Idalp,_Ischgl,_2023.jpg",
+    "https://commons.wikimedia.org/wiki/File:Panorama_Ischgl_Idalp.jpg",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "B2 Flimjochbahn + B3 Idjochbahn valley stations and hall",
+   "kind": "lift_station",
+   "lat": 46.98128,
+   "lon": 10.31645,
+   "footprint_m": [
+    55,
+    50
+   ],
+   "floors": 2,
+   "shape": "Two long dark barrel-roofed station tubes side by side pointing east, stepped down the slope, and behind them a big hall with a low-pitched roof whose ridge is a continuous glass lantern with a diamond (X) lattice.",
+   "walls": {
+    "desc": "stations: black/anthracite curved glazing with a thin RED horizontal stripe along the lower edge; hall: white/light grey plaster with a band of windows",
+    "hex": "#23262b"
+   },
+   "roof": {
+    "desc": "snow on the flat parts; the ridge lantern is green-tinted glass in a criss-cross steel frame",
+    "shape": "barrel tubes + low gable with glass ridge",
+    "hex": "#7fae9f"
+   },
+   "materials": "steel, dark glazing, plaster",
+   "signs": "White text ending '...JOCH B2' on the nose of the front tube and '...JOCH B3' on the white fascia of the building behind; beside that entrance a large piste-status board with a blue map screen in a dark/red frame and a second smaller red panel.",
+   "surroundings": "OSM entries: B3 46.98117,10.31639 (2305 m), B2 46.98140,10.31658; buildings 921333613 (46x17 m), 921333614 (27x13 m) and the hall 246649551 (1457 m2, address 'Flimjochbahn 1'). Orange net fences on short poles along the piste edge below the stations. Alpenhaus ~100 m north.",
+   "life": "Both are 8-seat bubble chairs (OSM: B2 4 min to Flimjoch, B3 8 min to Idjoch). Photo 10:10 on 9 Feb 2020: about 30 people at the entrance and skiers gliding in. The two rope lines run nearly parallel eastwards across the plateau south of the restaurant; towers are grey with red bases.",
+   "details": "Function of the hall (chair garage / groomer garage?) not confirmed by any source: null. The piste-machine garage asked for in the task could not be located.",
+   "model_hint": "Two black half-cylinders ~40 m long with a red pin-stripe, a white hall with a mint-green glass ridge behind; twin streams of 8-seat bubble chairs heading east.",
+   "evidence": "photo",
+   "photo_year": 2020,
+   "confidence": "high",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Idalp_2020.jpg",
+    "https://commons.wikimedia.org/wiki/File:Overview_Idalp,_Ischgl,_2023.jpg",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "B5 Sonnenbahn + B8 Gratbahn valley stations",
+   "kind": "lift_station",
+   "lat": 46.9834,
+   "lon": 10.31662,
+   "footprint_m": [
+    26,
+    25
+   ],
+   "floors": 1,
+   "shape": "Two compact chairlift terminals side by side on a small rise ~100 m north of the gondola station, with a small operator building.",
+   "walls": {
+    "desc": "dark terminal covers (seen only small and back-lit)",
+    "hex": null
+   },
+   "roof": {
+    "desc": "snow-covered",
+    "shape": "flat",
+    "hex": "#eef1f4"
+   },
+   "materials": "steel",
+   "signs": null,
+   "surroundings": "OSM: Sonnenbahn bottom 46.98332,10.31668, Gratbahn bottom 46.98347,10.31656 (both 2306 m); buildings 246649682 (288 m2) and 246649639 (36 m2). Piste 6 arrives here; piste 1 starts beside them.",
+   "life": "B5 = 6-seat bubble chair with heated seats, short (663 m, 2.8 min) to 46.98586,10.32458; B8 = 6-seat bubble chair up to the Pardatschgrat side (946 m, 3.2 min) - data from OSM. Queue sizes not observed.",
+   "details": "Only visible small in the corner of the aerial photo; no close-up found.",
+   "model_hint": "Two small dark terminal boxes with chair lines diverging to the NE and ENE.",
+   "evidence": "both",
+   "photo_year": 2023,
+   "confidence": "low",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Overview_Idalp,_Ischgl,_2023.jpg",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Old C1 Hoellbodenbahn top station (demolished May 2025)",
+   "kind": "lift_station_removed",
+   "lat": 46.98148,
+   "lon": 10.31906,
+   "footprint_m": [
+    24,
+    21
+   ],
+   "floors": 2,
+   "shape": "Chairlift terminal with a flat oval white-grey lid on a brown timber-clad base, standing alone on the snow ~140 m south-east of the restaurant.",
+   "walls": {
+    "desc": "brown timber base",
+    "hex": "#7a5a3c"
+   },
+   "roof": {
+    "desc": "white/light grey oval cap with a dark window band",
+    "shape": "flat oval",
+    "hex": "#dfe3e6"
+   },
+   "materials": "steel, moulded cover, timber",
+   "signs": "Brown board 'C1 HOELLBODENBAHN' on the front (Nov 2009 photo).",
+   "surroundings": "OSM still has the footprint tagged razed=yes at 46.98148,10.31906, plus a small building (57 m2) at 46.98152,10.31899. Webcam 2026: a small white cube hut with a billboard showing three round portraits stands in this spot.",
+   "life": "Until April 2025 this 8-seater without bubbles (built 2000) unloaded straight into the middle of the plateau; on concert days it stood at the right-hand flank of the crowd.",
+   "details": "Visible in webcam stills of 30 Apr 2024 and 3 May 2025; GONE in all 2026 stills. For a 2025/26+ model do not build it; keep only the white hut.",
+   "model_hint": "Omit (or a ghost outline). Keep a ~10x10 m white cube with a picture board.",
+   "evidence": "both",
+   "photo_year": 2025,
+   "confidence": "high",
+   "sources": [
+    "https://panodata.panomax.com/cams/331/2025/05/03/13-30-04_default.jpg",
+    "https://panodata.panomax.com/cams/331/2024/04/30/13-30-04_default.jpg",
+    "https://panodata.panomax.com/cams/331/2026/03/20/11-00-03_default.jpg",
+    "https://commons.wikimedia.org/wiki/File:Panorama_Ischgl_Idalp.jpg",
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "New C1 Hoellbodenbahn top station (since winter 2025/26)",
+   "kind": "lift_station",
+   "lat": 46.98189,
+   "lon": 10.32473,
+   "footprint_m": null,
+   "floors": 1,
+   "shape": "Low, wide, flat-roofed dark terminal on a ledge of the east slope with open steel legs on the downhill side; from Idalp it reads as a thin black horizontal bar on the hillside.",
+   "walls": {
+    "desc": "black / anthracite panels and dark glass",
+    "hex": "#1c1f24"
+   },
+   "roof": {
+    "desc": "flat, dark; PV modules are announced for the roofs of the new lifts",
+    "shape": "flat",
+    "hex": "#15181c"
+   },
+   "materials": "steel, glass",
+   "signs": null,
+   "surroundings": "'About 500 m east of Idalp, between pistes 10 and 11, just above the Idalp' (operator). OSM top node 46.98189,10.32473, 2379 m.",
+   "life": "8-seat chairs with heated seats, 70 chairs, 4200 p/h, 6 m/s, 4 min from Hoellboden (2141 m). Webcam 11:00: 15-20 people standing on its exit platform, skiers streaming down towards Idalp.",
+   "details": "Built summer 2025 by Doppelmayr, 12 towers, 1265 m. Design theme of the lift: 'Top of the Mountain Concerts'. Identification of the black station in the webcam as C1 rests on its bearing and the operator's description.",
+   "model_hint": "Black flat slab on stilts on the slope ~500 m east of and ~60 m higher than the restaurant; a line of chairs arriving from the south-west.",
+   "evidence": "both",
+   "photo_year": 2026,
+   "confidence": "medium",
+   "sources": [
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter",
+    "https://panodata.panomax.com/cams/331/2026/03/20/11-00-03_default.jpg",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Covered conveyor B10 'Foerderband Viderboeden' and practice T-bar B7",
+   "kind": "practice_lifts",
+   "lat": 46.9812,
+   "lon": 10.31972,
+   "footprint_m": [
+    78,
+    4
+   ],
+   "floors": null,
+   "shape": "A straight ~78 m covered conveyor gallery running east on almost flat snow, with a 237 m T-bar beside it; south-east of the restaurant.",
+   "walls": {
+    "desc": "low gallery with ribs and clear panels",
+    "hex": "#8b7a66"
+   },
+   "roof": {
+    "desc": "snow-covered",
+    "shape": "barrel/low gable",
+    "hex": "#f2f4f6"
+   },
+   "materials": "steel, clear panels, wood",
+   "signs": null,
+   "surroundings": "OSM: B10 from 46.98123,10.31921 to 46.98117,10.32023; B7 'Uebungslift Viderboeden' from 46.98130,10.31896 to 46.98111,10.32207. In the 2023 aerial photo a long gallery runs away from the old C1 station; in the 2026 webcam a ribbed gallery is visible right of the stage.",
+   "life": "Beginner area; numbers not observed. On concert days this strip is directly beside/behind the stage.",
+   "details": "B6 'Uebungslift Velill' (T-bar, 432 m) is the second practice lift, beyond B1.",
+   "model_hint": "Thin 78 m long low tunnel + a T-bar line of small hooks circulating.",
+   "evidence": "both",
+   "photo_year": 2023,
+   "confidence": "medium",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Overview_Idalp,_Ischgl,_2023.jpg",
+    "https://panodata.panomax.com/cams/331/2026/05/02/13-30-04_default.jpg",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Big piste-information board (panorama map)",
+   "kind": "info_board",
+   "lat": 46.98199,
+   "lon": 10.31797,
+   "footprint_m": [
+    7,
+    1
+   ],
+   "floors": null,
+   "shape": "Free-standing billboard roughly 7 m wide and 3.5 m high on short legs, slightly tilted back, on the snow south-east of the restaurant terrace.",
+   "walls": {
+    "desc": "centre: printed winter panorama map (white/blue mountains); left and right: dark columns with rows of small green/red status lights; black frame with red corner accents",
+    "hex": "#1b1b1d"
+   },
+   "roof": {
+    "desc": null,
+    "shape": null,
+    "hex": null
+   },
+   "materials": "steel frame, light panels",
+   "signs": "Lift/piste open-closed indicator columns; red/black branding.",
+   "surroundings": "OSM node tourism=information, information=map, ski=yes at 46.981989,10.317969. Beside it a tall thin pole with a RED FLAG.",
+   "life": "Webcam 11:00: about 10 people standing at it, some bending to clip in. On concert days it ends up at the back edge of the crowd next to the toilet row.",
+   "details": "Size estimated against people standing next to it.",
+   "model_hint": "Black slab 7x3.5 m with a white-blue map texture in the middle and green dot columns each side; 8 figures in front; red flag on a 6 m pole.",
+   "evidence": "photo",
+   "photo_year": 2026,
+   "confidence": "high",
+   "sources": [
+    "https://panodata.panomax.com/cams/331/2026/03/20/11-00-03_full_4_2.jpg",
+    "https://panodata.panomax.com/cams/331/2026/03/20/11-00-03_default.jpg",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Ski racks in front of the Restaurant Idalp",
+   "kind": "ski_racks",
+   "lat": 46.98215,
+   "lon": 10.3179,
+   "footprint_m": [
+    45,
+    6
+   ],
+   "floors": null,
+   "shape": "A curved row of about 9-10 A-frame (tent-shaped) ski racks standing end-on to the terrace.",
+   "walls": {
+    "desc": "grey frames; each rack end carries a RED shield-shaped advert panel with a round white logo",
+    "hex": "#c8232c"
+   },
+   "roof": {
+    "desc": null,
+    "shape": null,
+    "hex": null
+   },
+   "materials": "steel",
+   "signs": "red/white sponsor shields",
+   "surroundings": "Directly below the lower terrace rail. lat/lon estimated from the webcam view, not surveyed.",
+   "life": "Webcam 11:00: racks full of skis, ~15 people standing among them, others seated on the terrace edge above.",
+   "details": null,
+   "model_hint": "10 small grey prisms with a red shield end, thin sticks (skis) leaning on them.",
+   "evidence": "photo",
+   "photo_year": 2026,
+   "confidence": "medium",
+   "sources": [
+    "https://panodata.panomax.com/cams/331/2026/03/20/11-00-03_full_3_2.jpg"
+   ]
+  },
+  {
+   "name": "'Top of the Mountain' concert stage (Ischgl Stage) - temporary, spring",
+   "kind": "stage",
+   "lat": 46.98204,
+   "lon": 10.31893,
+   "footprint_m": [
+    45,
+    20
+   ],
+   "floors": null,
+   "shape": "Classic festival 'house': a main stage box with a shallow ARCHED roof, flanked by two towers carrying side screens; behind it a back-stage compound of crates, vehicles and scaffold. Estimated (scaled from the webcam against the 29 m B1 station): main box ~25 m wide, ~14 m high, total front ~45 m. No published dimensions.",
+   "walls": {
+    "desc": "black scrims and black LED walls; dark red side banners with the white/red ISCHGL logo; the two wing screens are framed in dark red with the line 'Relax. If you can...' above them",
+    "hex": "#141416"
+   },
+   "roof": {
+    "desc": "silver-grey ribbed arched canopy with a dark red fascia edge",
+    "shape": "shallow barrel",
+    "hex": "#9a9da3"
+   },
+   "materials": "truss, roof skin, LED screens",
+   "signs": "Ischgl logo on vertical banners at both sides of the stage opening and on two white boards on top of the towers; 'Relax. If you can...' over each side screen (2026). Older years: blue backdrop with huge white-and-red 'ISCHGL.com' (Elton John, 3 May 2008); black stage apron with the white/red logo (2 May 2009). Left of the stage a big round red-white 'Oe3' radio logo (2024-2026).",
+   "surroundings": "On the flat run-out EAST of the Restaurant Idalp, between the B1 Velill station (left/north) and the former C1 station / B10 conveyor (right/south). The stage front faces roughly WEST-NORTH-WEST, towards the restaurant terraces; the audience fills the snow between stage and restaurant. The coordinates are MY ESTIMATE from webcam geometry (about 95 m from the roof camera at bearing ~115 deg), +-30 m; no source gives a surveyed position.",
+   "life": "Webcam 2 May 2026 13:30 (Christina Aguilera, 19,000 visitors) and 5 Apr 2026 (Robin Schulz, ~22,000): a solid dark carpet of people from the stage back to the restaurant walls, with tongues running past the ski-school hut and B1; people also along the terrace rails. Concert start 13:00; ascent to the concert area from 08:30; access only with a valid ticket/ski pass. Stage lights visible in daylight: rows of turquoise spots and a glowing blue half-disc on the back wall. Right flank: a row of 5 WHITE PAGODA TENTS (pointed roofs, lit inside); behind them 4 portable toilets with red Ischgl graphics and a blue 'WC' flag; a Red Cross teardrop flag, medics in red and yellow hi-vis, yellow-red crowd barriers. Left of the stage: 4 more white pagoda tents on the bank above B1 and two toilets with a 'WC' flag in front of B1. A black scaffold tower with speakers/control stands in the middle of the crowd. Chairlifts keep running overhead, their chairs passing above the stage roof.",
+   "details": "Build-up: on 20 Mar 2026 crates, a scaffold deck and a low truss were already on site behind a snow wall. Snow groomers as scenery: 4 red machines parked in a row left of the stage (30 Apr 2024); a chain of ~15 red groomers lined up on the slope to the north-east (3 May 2025 and 2 May 2026). Dates: Easter Concert on Easter Sunday (5 Apr 2026; 28 Mar 2027); Spring Concert (19 Apr 2026 Ben Zucker; 17 Apr 2027 Die Fantastischen Vier, 'Idalp, 2,320 m'); Closing Concert (30 Apr 2024, 3 May 2025, 2 May 2026, 1 May 2027). The Opening Concert marks the season start in late November; the official archive says concerts take place 'at the Idalp and in the village centre' - which one hosts the opening was not verified here. Largest crowd found: Helene Fischer 2018, 26,000.",
+   "model_hint": "Black box 25x12x14 m with a silver arched lid, two dark-red-framed screens as wings, logos on top; in front ~19,000 points as a dense multi-coloured carpet (instancing; mostly dark jackets with red/blue/yellow dots) pulsing slightly; white tent rows on both flanks; chairs gliding over the roof.",
+   "evidence": "both",
+   "photo_year": 2026,
+   "confidence": "medium",
+   "sources": [
+    "https://panodata.panomax.com/cams/331/2026/05/02/13-30-04_default.jpg",
+    "https://panodata.panomax.com/cams/331/2026/05/02/13-30-04_full_2_1.jpg",
+    "https://panodata.panomax.com/cams/331/2026/05/02/13-30-04_full_3_2.jpg",
+    "https://panodata.panomax.com/cams/331/2026/05/02/13-30-04_full_4_2.jpg",
+    "https://panodata.panomax.com/cams/331/2026/04/05/13-40-04_default.jpg",
+    "https://panodata.panomax.com/cams/331/2025/05/03/13-30-04_default.jpg",
+    "https://panodata.panomax.com/cams/331/2024/04/30/13-30-04_default.jpg",
+    "https://panodata.panomax.com/cams/331/2026/03/20/11-00-03_default.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ishcgl_elton.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ischgl06.jpg",
+    "https://service.ischgl.com/en/press/Legendary-season-finale-Ischgl-sets-new-standards-with-Christina-Aguilera_ptd_131255481",
+    "https://www.tirol.at/aktivitaeten/events/alle-events/top-of-the-mountain-closing-concert",
+    "https://www.ischgl.com/en/events-experiences/tom-archive",
+    "https://www.paznaun-ischgl.com/en/events/top-of-the-mountain-closing-concert_event_42210615"
+   ]
+  },
+  {
+   "name": "Hangar / piste rescue and helipad",
+   "kind": "rescue",
+   "lat": 46.98063,
+   "lon": 10.31646,
+   "footprint_m": [
+    40,
+    40
+   ],
+   "floors": null,
+   "shape": "Building tagged building=hangar (890 m2, address Pardatsch-Idalpe 10) on the southern edge of the plateau below the B2/B3 stations, with a helipad nearby.",
+   "walls": {
+    "desc": null,
+    "hex": null
+   },
+   "roof": {
+    "desc": null,
+    "shape": null,
+    "hex": null
+   },
+   "materials": null,
+   "signs": null,
+   "surroundings": "OSM hangar centre 46.98063,10.31646. From the earlier project research (mountain.json): helipad 'Idalpe' 46.98042,10.31591 and 'Pisten- & Rettungsdienst' 46.98065,10.31652; rescue station + helipad completed 2002.",
+   "life": "Not observed in any photo. On concert days an additional Red Cross post stands beside the crowd (webcam).",
+   "details": "No usable photo of the hangar found: colours null. Exact location of a first-aid room for guests not found.",
+   "model_hint": "Plain box ~40x22 m with a big door + a flat circle with an H.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena"
+   ]
+  },
+  {
+   "name": "Toboggan run start (night tobogganing Idalp - Ischgl)",
+   "kind": "toboggan",
+   "lat": 46.98204,
+   "lon": 10.31644,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Starts between the Restaurant Idalp and the Alpenhaus, runs ~135 m south-west past the Alpenhaus (to 46.98128,10.31506), then turns north-west down the lit track.",
+   "walls": {
+    "desc": null,
+    "hex": null
+   },
+   "roof": {
+    "desc": null,
+    "shape": null,
+    "hex": null
+   },
+   "materials": "groomed snow track; lit (OSM piste:lit=yes)",
+   "signs": null,
+   "surroundings": "OSM piste:type=sled, lit=yes: way from 46.982043,10.316439 to 46.981282,10.315060, continuing as sled piste '1' to 46.988877,10.309186 and on towards the village.",
+   "life": "Mondays and Thursdays 19:00-20:30: riders take the Silvrettabahn up in the dark, hire sleds at SilvrettaSports in the top station and start from here. 7 km, about 950 m descent. Closed to sleds by day. Season listing for last winter: 1 Jan - 5 Apr 2026.",
+   "details": "Number of riders and look of the lighting not found.",
+   "model_hint": "A string of warm lamp dots snaking north-west downhill; small sled figures released every few seconds on Mon/Thu evenings.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/",
+    "https://www.tirol.at/aktivitaeten/sport/rodeln/rodelbahnen/nachtrodelbahn-ischgl",
+    "https://ischgl.com/en/activities/night-tobogganing-in-ischgl_activity_100178215"
+   ]
+  },
+  {
+   "name": "Former Idalp reservoir = 'Vider Truja' summer adventure park; working reservoir Viderboeden",
+   "kind": "lake",
+   "lat": 46.98419,
+   "lon": 10.31477,
+   "footprint_m": [
+    115,
+    102
+   ],
+   "floors": null,
+   "shape": "Hollow north-west of the stations, 6900 m2 (the 1992 snow-making pond, now tagged as a playground); three tiny ponds remain (176, 41, 32 m2) around 46.9847,10.3141-10.3147.",
+   "walls": {
+    "desc": null,
+    "hex": null
+   },
+   "roof": {
+    "desc": null,
+    "shape": null,
+    "hex": null
+   },
+   "materials": null,
+   "signs": null,
+   "surroundings": "OSM: leisure=playground 'Speichersee Idalp' (start_date 1992) and 'Vider Truja Erlebnispark' (2078 m2), picnic site at 46.98478,10.31391.",
+   "life": "Summer playground; under snow in winter.",
+   "details": "The working reservoir is the Speicherteich Viderboeden (OSM start_date 2017, 9800 m2) about 430 m south-east of the restaurant at 46.97851,10.32025; described as heart-shaped in the earlier project research. Winter look not photographed here.",
+   "model_hint": "Winter: a soft white dimple NW of the stations; the reservoir to the SE as a flat heart-shaped outline.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.openstreetmap.org/",
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/viderb-den-reservoir_infra_100002154"
+   ]
+  },
+  {
+   "name": "Vider Alp hut (just below the plateau)",
+   "kind": "hut",
+   "lat": 46.98072,
+   "lon": 10.31417,
+   "footprint_m": [
+    57,
+    30
+   ],
+   "floors": null,
+   "shape": "Group of low chalet buildings with snow roofs on a shelf south-west of and below the Alpenhaus.",
+   "walls": {
+    "desc": "seen only as dark shapes in the aerial photo; 'wooden cabin' per earlier project research",
+    "hex": null
+   },
+   "roof": {
+    "desc": "snow-covered gables",
+    "shape": "gable",
+    "hex": "#f0f2f4"
+   },
+   "materials": "wood (text)",
+   "signs": null,
+   "surroundings": "OSM building 892 m2.",
+   "life": "Not observed.",
+   "details": null,
+   "model_hint": "Two brown chalets with white roofs.",
+   "evidence": "both",
+   "photo_year": 2023,
+   "confidence": "low",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Overview_Idalp,_Ischgl,_2023.jpg",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Snow guns, lift towers, wind sock and slope furniture",
+   "kind": "props",
+   "lat": 46.98249,
+   "lon": 10.32215,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Lance-type snow guns: thin poles leaning at ~45 deg with a RED/ORANGE padded foot along the piste edges (OSM maps about 60 snow_cannon nodes around the plateau, e.g. 46.98249,10.32215 and 46.98195,10.32051). Lift towers: grey galvanised tubes with RED padded bases; one tower near the restaurant has a tall red cone base. Yellow padding on posts near the terrace. Thin marker poles, orange net fences, a red-white striped wind sock on top of a chairlift tower.",
+   "walls": {
+    "desc": "galvanised grey steel",
+    "hex": "#8e949a"
+   },
+   "roof": {
+    "desc": null,
+    "shape": null,
+    "hex": null
+   },
+   "materials": "steel",
+   "signs": "Yellow signs on poles; white banner frames on the slope east of B1.",
+   "surroundings": "All over the east half of the plateau.",
+   "life": "8-seat and 6-seat chairs with dark grey bubbles pass overhead constantly.",
+   "details": "Pylon coordinates for every lift are in the OSM dump (aerialway=pylon nodes). The wind-sock/tower close-up photo is from the Silvretta Arena, 9 Feb 2020, exact tower not stated.",
+   "model_hint": "Instanced leaning sticks with red feet along piste borders; grey T-towers with red bases; one red-white wind sock.",
+   "evidence": "photo",
+   "photo_year": 2026,
+   "confidence": "high",
+   "sources": [
+    "https://panodata.panomax.com/cams/331/2026/03/20/11-00-03_default.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2020.jpg",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Deck chairs and snow seating",
+   "kind": "furniture",
+   "lat": null,
+   "lon": null,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Deck-chair type photographed in the Silvretta Arena on 9 Feb 2020 (exact spot not stated): aluminium-frame loungers with BLUE-AND-WHITE striped fabric and a small adjustable blue sun-canopy over the head, standing directly on the snow, with an A-frame price board beside them. On the Idalp itself the photographed seating is: brown beer-table sets on snow (Alpenhaus, 5 comb rows; Restaurant Idalp in 2009) and red loungers on the Alpenhaus upper terrace.",
+   "walls": {
+    "desc": "blue/white stripes",
+    "hex": "#1f3fa6"
+   },
+   "roof": {
+    "desc": null,
+    "shape": null,
+    "hex": null
+   },
+   "materials": "aluminium, canvas",
+   "signs": "A-frame board headed 'Liegestuhl' next to the chairs.",
+   "surroundings": null,
+   "life": "People lying in jackets facing the sun, bottle in the snow.",
+   "details": "No umbrella field, branded umbrella bar or snow bar was visible on the Idalp in any 2023-2026 photo checked; the 'CIGLU BAR' sign on the gondola station is the only bar branding seen.",
+   "model_hint": "Rows of small blue-white striped wedges with a blue flap; brown plank benches in comb rows.",
+   "evidence": "photo",
+   "photo_year": 2020,
+   "confidence": "medium",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2020_(2).jpg",
+    "https://www.ischgl.com/deskline/infrastruktur/objekte/Alpenhaus_100006380/155817079/image-thumb__155817079__hero/alpenhaus_128730693.31cb1e98.jpg",
+    "https://commons.wikimedia.org/wiki/File:Panorama_Ischgl_Idalp.jpg"
+   ]
+  }
+ ],
+ "general": [
+  {
+   "fact": "Camera for all webcam stills: Panomax cam 331 'Ischgl - Idalp', on the roof of the Restaurant Idalp, looking over the eastern half of the plateau (about north-east through east to south). Public archive by date back to at least April 2023: list via https://api.panomax.com/1.0/cams/331/images/day/YYYY-MM-DD, images at https://panodata.panomax.com/cams/331/YYYY/MM/DD/HH-MM-SS_default.jpg (full-resolution tiles: _full_{col 0-4}_{row 0-2}.jpg). It does NOT show the gondola station, the Alpenhaus or B2/B3, which are behind it.",
+   "sources": [
+    "https://ischgl.panomax.com/idalp",
+    "https://panodata.panomax.com/cams/331/2026/03/20/11-00-03_default.jpg"
+   ]
+  },
+  {
+   "fact": "Normal sunny day 11:00 (20 Mar 2026): deep blue sky, hard shadows, everything white; roughly 200 people spread over the east apron, ~20 queuing at B1, ski racks full, ~10 at the info board, chairlift lines in motion, green crocodile on the ski-school roof; stage build-up material already lying behind a snow wall.",
+   "sources": [
+    "https://panodata.panomax.com/cams/331/2026/03/20/11-00-03_default.jpg"
+   ]
+  },
+  {
+   "fact": "Concert day 13:30 (2 May 2026): spring look - brown grass and rock patches on the sunny slopes, the plateau itself still white; the crowd packed between restaurant and stage, white pagoda tents on both flanks, toilets, Red Cross flag, a chain of red groomers parked on the slope; lifts still running. 3 May 2025: same scene under grey cloud with more bare ground; 30 Apr 2024: full snow cover.",
+   "sources": [
+    "https://panodata.panomax.com/cams/331/2026/05/02/13-30-04_default.jpg",
+    "https://panodata.panomax.com/cams/331/2025/05/03/13-30-04_default.jpg",
+    "https://panodata.panomax.com/cams/331/2024/04/30/13-30-04_default.jpg"
+   ]
+  },
+  {
+   "fact": "Ischgl logo used on the plateau: angular stencil-like capitals 'ISCHGL', white (or black) letters with the G in red and a red dot over the I; slogan 'Relax. If you can...'. No free-standing giant ISCHGL letters or 'Relax. If you can...' sign was found on the Idalp outside the concert stage (the logo sculpture described in the earlier research is on the Pardatschgrat).",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Ishcgl_elton.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ischgl06.jpg",
+    "https://panodata.panomax.com/cams/331/2026/05/02/13-30-04_full_2_1.jpg"
+   ]
+  },
+  {
+   "fact": "Lift changes that alter the Idalp look: the old C1 Hoellbodenbahn top station in the middle of the plateau was dismantled in May 2025; the new C1 top is ~500 m east (2379 m) since winter 2025/26; C3 Sassgalun new 2025; C2 Hoellkar new 2026 (no bubbles in 2026/27). More than 1200 m2 of PV modules on the roofs of the three new lifts.",
+   "sources": [
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter"
+   ]
+  },
+  {
+   "fact": "Times that drive the animation: ascent on concert days from 08:30 and concert start 13:00; ski-school group lessons 10:30; guest kindergarten 10:00-15:30 (Sun-Fri); night tobogganing Mon + Thu 19:00-20:30.",
+   "sources": [
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/guest-kindergarten-idalp_infra_100001496",
+    "https://www.tirol.at/aktivitaeten/sport/rodeln/rodelbahnen/nachtrodelbahn-ischgl",
+    "https://www.tirol.at/aktivitaeten/events/alle-events/top-of-the-mountain-closing-concert",
+    "https://www.checkyeti.com/de/d/1154/8068"
+   ]
+  },
+  {
+   "fact": "NOT FOUND: published stage dimensions and orientation (derived from the webcam only); location/look of the first-aid room and of the ski depot (only a red 'DEPOT' sign on the station); look of the hangar/rescue building; the piste-machine garage; any snow-sculpture position on the Idalp; photo points / selfie frames on the Idalp; umbrella bars and snow bars; close-up look of the B5/B8 stations; the 'B9' reference of the northern conveyor; names of the peaks in the webcam background.",
+   "sources": []
+  }
+ ]
+}

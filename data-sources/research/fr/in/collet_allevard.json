@@ -1,0 +1,253 @@
+{
+ "key": "collet_allevard",
+ "id": "be0e041a2f3b",
+ "title": "Le Collet d'Allevard",
+ "he": "לה קולה ד'אלוואר",
+ "km": 24.2,
+ "also": [],
+ "villages": [
+  "Allevard",
+  "La Chapelle-du-Bard"
+ ],
+ "web": "https://www.lecollet.com",
+ "middle": [
+  45.39593,
+  6.1284
+ ],
+ "heights_m": [
+  1420.7,
+  2085.9
+ ],
+ "box": {
+  "south": 45.3861,
+  "north": 45.4058,
+  "west": 6.1084,
+  "east": 6.1484
+ },
+ "lifts": [
+  {
+   "name": "Claran",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1717,
+   "from_m": 1644,
+   "to_m": 2084,
+   "a": [
+    45.39294,
+    6.12829
+   ],
+   "b": [
+    45.38639,
+    6.14817
+   ]
+  },
+  {
+   "name": "Pré Rond",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 943,
+   "from_m": 1559,
+   "to_m": 1829,
+   "a": [
+    45.40568,
+    6.13158
+   ],
+   "b": [
+    45.39725,
+    6.13267
+   ]
+  },
+  {
+   "name": "Marmottes",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 755,
+   "from_m": 1564,
+   "to_m": 1742,
+   "a": [
+    45.40555,
+    6.1308
+   ],
+   "b": [
+    45.39876,
+    6.13078
+   ]
+  },
+  {
+   "name": "Lac 2",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 710,
+   "from_m": 1646,
+   "to_m": 1730,
+   "a": [
+    45.39239,
+    6.12764
+   ],
+   "b": [
+    45.38905,
+    6.13537
+   ]
+  },
+  {
+   "name": "Lac 1",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 710,
+   "from_m": 1646,
+   "to_m": 1729,
+   "a": [
+    45.39241,
+    6.12768
+   ],
+   "b": [
+    45.38909,
+    6.13543
+   ]
+  },
+  {
+   "name": "Grand Paul",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 694,
+   "from_m": 1462,
+   "to_m": 1684,
+   "a": [
+    45.39567,
+    6.11766
+   ],
+   "b": [
+    45.391,
+    6.12353
+   ]
+  },
+  {
+   "name": "Grand Collet",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 647,
+   "from_m": 1643,
+   "to_m": 1913,
+   "a": [
+    45.39326,
+    6.12858
+   ],
+   "b": [
+    45.39594,
+    6.13593
+   ]
+  },
+  {
+   "name": "Tufs",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 560,
+   "from_m": 1421,
+   "to_m": 1561,
+   "a": [
+    45.39353,
+    6.10838
+   ],
+   "b": [
+    45.39325,
+    6.11553
+   ]
+  },
+  {
+   "name": "Malatrait",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 152,
+   "from_m": 1453,
+   "to_m": 1427,
+   "a": [
+    45.39414,
+    6.11018
+   ],
+   "b": [
+    45.39304,
+    6.10903
+   ]
+  },
+  {
+   "name": "Marmottons",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 71,
+   "from_m": 1568,
+   "to_m": 1578,
+   "a": [
+    45.40539,
+    6.13061
+   ],
+   "b": [
+    45.40487,
+    6.1301
+   ]
+  }
+ ],
+ "runs": [
+  "Agneau (novice)",
+  "Aigle (advanced)",
+  "Bergerie (intermediate)",
+  "Bergerie, Goulet, La Croix, Rhodo, Tremplin, Minmin (novice)",
+  "Bergerie, La Croix (intermediate)",
+  "Bergerie, La Croix, Tremplin (intermediate)",
+  "Blanche Neige (novice)",
+  "Bouquetin (easy)",
+  "Cembro (intermediate)",
+  "Chamois (intermediate)",
+  "Chamois (novice)",
+  "Chemin des Dames (easy)",
+  "Chevrette (novice)",
+  "Choucas (novice)",
+  "Combe (advanced)",
+  "Dahu (easy)",
+  "Gentiane (novice)",
+  "Goulet (easy)",
+  "Jonquille (intermediate)",
+  "L'embrune (easy)",
+  "La Croix (intermediate)",
+  "Loup (novice)",
+  "Marmotte (easy)",
+  "Minmin (novice)",
+  "Rhodo (intermediate)",
+  "Tchontch (easy)",
+  "Tremplin (advanced)",
+  "Tétras (intermediate)",
+  "Variante Chamois (intermediate)",
+  "Variante Dahu (easy)",
+  "Écureuil (intermediate)",
+  "Éterlou (easy)"
+ ]
+}

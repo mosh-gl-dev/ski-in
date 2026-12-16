@@ -1,0 +1,1408 @@
+{
+"_about": "Facades by house, from the photos listed in docs/SOURCES.md (data-sources/research/ischgl_look). Made once by a script, then corrected by hand.",
+"houses": [
+{
+"name": "Hotel-Garni Zangerl",
+"lat": 47.0079,
+"lon": 10.284609,
+"floors": 4,
+"wall": "#f3f1ec",
+"roof": "gable",
+"roofc": "#4b3528",
+"style": "balcony"
+},
+{
+"name": "Hotel Seiblishof",
+"lat": 47.007582,
+"lon": 10.285057,
+"floors": 5,
+"wall": "#e6c56a",
+"roof": "gable",
+"roofc": "#b9a36a",
+"style": "balcony",
+"tower": "dome"
+},
+{
+"name": "Hotel Garni Idhof (photo shows the house lettered Schoenruh)",
+"lat": 47.007754,
+"lon": 10.285313,
+"floors": 3,
+"wall": "#f1ebdd",
+"roof": "gable",
+"roofc": "#4a3328",
+"style": "balcony"
+},
+{
+"name": "Hotel Albona (4*)",
+"lat": 47.008697,
+"lon": 10.285785,
+"floors": 4,
+"wall": "#f3ede2",
+"roof": "gable",
+"roofc": "#8b4d2b",
+"style": "balcony"
+},
+{
+"name": "Hotel Garni Waldschloessl",
+"lat": 47.00704,
+"lon": 10.285839,
+"floors": 5,
+"wall": "#e2bd62",
+"roof": "gable",
+"roofc": "#4a382c",
+"style": "balcony"
+},
+{
+"name": "Hotel Lasalt",
+"lat": 47.008872,
+"lon": 10.28601,
+"floors": 5,
+"wall": "#8c8c8c",
+"roof": "flat",
+"roofc": "#d9d9d9",
+"style": "glass"
+},
+{
+"name": "Alpenhotel Ischglerhof (4* Superior) - conversion 2026",
+"lat": 47.009018,
+"lon": 10.286447,
+"floors": 5,
+"wall": "#9a8571",
+"roof": "gable",
+"roofc": "#2e2e31",
+"style": "balcony",
+"tower": "cone"
+},
+{
+"name": "Hotel Trofana Royal (5* Superior)",
+"lat": 47.008567,
+"lon": 10.286506,
+"floors": 6,
+"wall": "#f3ecdd",
+"roof": "gable",
+"roofc": "#4a4440",
+"style": "balcony",
+"tower": "cone",
+"bays": 4
+},
+{
+"name": "Hotel Seespitz (4* Superior)",
+"lat": 47.008739,
+"lon": 10.287304,
+"floors": 5,
+"wall": "#cdbfa6",
+"roof": "gable",
+"roofc": "#4b3a2e",
+"style": "balcony",
+"tower": "cone"
+},
+{
+"name": "Garni Val Gronda",
+"lat": 47.009524,
+"lon": 10.287793,
+"floors": 4,
+"wall": "#f6f4ef",
+"roof": "gable",
+"roofc": "#5a4a3e",
+"style": "balcony"
+},
+{
+"name": "Schlosshotel Ischgl (5* Superior; formerly Schlosshotel Romantica)",
+"lat": 47.008427,
+"lon": 10.2878,
+"floors": 5,
+"wall": "#efe9da",
+"roof": "hip",
+"roofc": "#4b433d",
+"style": "balcony",
+"tower": "cone"
+},
+{
+"name": "Hotel Tirol (alpin spa)",
+"lat": 47.009222,
+"lon": 10.288547,
+"floors": 5,
+"wall": "#e8e4dc",
+"roof": "flat",
+"roofc": "#8a5a2e",
+"style": "balcony"
+},
+{
+"name": "Hotel Ferienglueck (+ Nikos Hexenkueche in front)",
+"lat": 47.009885,
+"lon": 10.288932,
+"floors": 5,
+"wall": "#e3c27a",
+"roof": "gable",
+"roofc": "#2f2e30",
+"style": "balcony"
+},
+{
+"name": "Sport- und Genusshotel Silvretta (5*, ex Sporthotel Silvretta)",
+"lat": 47.009652,
+"lon": 10.289141,
+"floors": 5,
+"wall": "#8a6a4c",
+"roof": "gable",
+"roofc": "#33312f",
+"style": "timber"
+},
+{
+"name": "Hotel Yscla (Gasthof Yscla, Stueva restaurant)",
+"lat": 47.009514,
+"lon": 10.289341,
+"floors": 4,
+"wall": "#ece8dc",
+"roof": "gable",
+"roofc": "#3c3836",
+"style": "balcony"
+},
+{
+"name": "Hotel Christine (4*)",
+"lat": 47.010494,
+"lon": 10.290185,
+"floors": 5,
+"wall": "#f6f5f2",
+"roof": "gable",
+"roofc": "#55504c",
+"style": "balcony"
+},
+{
+"name": "Apart Loba (Bauernkueche Loba)",
+"lat": 47.012165,
+"lon": 10.290304,
+"floors": 3,
+"wall": "#6b3f28",
+"roof": "gable",
+"roofc": "#4a3a30",
+"style": "timber"
+},
+{
+"name": "Hotel Sonne (4* Superior)",
+"lat": 47.011844,
+"lon": 10.290968,
+"floors": 5,
+"wall": "#e9e4da",
+"roof": "gable",
+"roofc": "#4a4543",
+"style": "balcony"
+},
+{
+"name": "Hotel Post (4* Superior)",
+"lat": 47.010507,
+"lon": 10.291035,
+"floors": 5,
+"wall": "#f1e2a6",
+"roof": "gable",
+"roofc": "#6f6c69",
+"style": "balcony",
+"tower": "cone"
+},
+{
+"name": "Boutique Hotel Gasthof Goldener Adler",
+"lat": 47.010931,
+"lon": 10.291155,
+"floors": 5,
+"wall": "#e7b49b",
+"roof": "gable",
+"roofc": "#3f3d3f",
+"style": "render"
+},
+{
+"name": "Hotel Garni Dorfschmiede",
+"lat": 47.012294,
+"lon": 10.291089,
+"floors": 4,
+"wall": "#f4f2ee",
+"roof": "gable",
+"roofc": "#4d3b2f",
+"style": "balcony"
+},
+{
+"name": "Hotel Brigitte (4* Superior)",
+"lat": 47.010138,
+"lon": 10.291848,
+"floors": 4,
+"wall": "#f5f3ee",
+"roof": "gable",
+"roofc": "#4a4a4d",
+"style": "render"
+},
+{
+"name": "Hotel Alpvita Piz Tasna (4* Superior)",
+"lat": 47.010005,
+"lon": 10.292151,
+"floors": 5,
+"wall": "#efe6cf",
+"roof": "gable",
+"roofc": "#5a5350",
+"style": "balcony"
+},
+{
+"name": "Hotel Jaegerhof (4*)",
+"lat": 47.011709,
+"lon": 10.292344,
+"floors": 5,
+"wall": "#f0dfb0",
+"roof": "gable",
+"roofc": "#5c5a58",
+"style": "balcony"
+},
+{
+"name": "Hotel Solaria (4* Superior)",
+"lat": 47.014409,
+"lon": 10.293642,
+"floors": 7,
+"wall": "#f2efe8",
+"roof": "gable",
+"roofc": "#4e3b30",
+"style": "balcony",
+"tower": "cone"
+},
+{
+"name": "Hotel Olympia (4*)",
+"lat": 47.014471,
+"lon": 10.295947,
+"floors": 5,
+"wall": "#eadfc6",
+"roof": "gable",
+"roofc": "#5a4a3c",
+"style": "balcony"
+},
+{
+"name": "Hotel Verwall",
+"lat": 47.007087,
+"lon": 10.282735,
+"floors": 4,
+"wall": "#f2ecdf",
+"roof": "gable",
+"roofc": "#5a4a3c",
+"style": "balcony"
+},
+{
+"name": "Hotel Montanara",
+"lat": 47.006668,
+"lon": 10.283223,
+"floors": 5,
+"wall": "#f3efe6",
+"roof": "gable",
+"roofc": "#5f5549",
+"style": "balcony"
+},
+{
+"name": "Hotel Salnerhof",
+"lat": 47.008515,
+"lon": 10.285284,
+"floors": 5,
+"wall": "#f6f5f1",
+"roof": "gable",
+"roofc": "#6b4a3a",
+"style": "balcony"
+},
+{
+"name": "Gramaser",
+"lat": 47.008163,
+"lon": 10.285397,
+"floors": 4,
+"wall": "#f1ece2",
+"roof": "gable",
+"roofc": "#4d3d33",
+"style": "balcony"
+},
+{
+"name": "Hotel Casa Sulai",
+"lat": 47.007808,
+"lon": 10.286364,
+"floors": 5,
+"wall": "#f3dcc0",
+"roof": "hip",
+"roofc": "#6a6a6c",
+"style": "balcony"
+},
+{
+"name": "Hotel Mirabell",
+"lat": 47.012087,
+"lon": 10.286672,
+"floors": 4,
+"wall": "#f4f2ee",
+"roof": "gable",
+"roofc": "#5a5a5c",
+"style": "balcony"
+},
+{
+"name": "Germania",
+"lat": 47.012109,
+"lon": 10.289184,
+"floors": 5,
+"wall": "#f1e6c4",
+"roof": "gable",
+"roofc": "#77787a",
+"style": "balcony"
+},
+{
+"name": "Hotel Persura",
+"lat": 47.00908,
+"lon": 10.289404,
+"floors": 6,
+"wall": "#f4f3ef",
+"roof": "gable",
+"roofc": "#77787a",
+"style": "balcony"
+},
+{
+"name": "Hotel Sonne",
+"lat": 47.011876,
+"lon": 10.290929,
+"floors": 5,
+"wall": "#eeeae2",
+"roof": "gable",
+"roofc": "#5b5b5d",
+"style": "balcony"
+},
+{
+"name": "Hotel Garni Andreas",
+"lat": 47.012545,
+"lon": 10.291641,
+"floors": 4,
+"wall": "#f0d878",
+"roof": "hip",
+"roofc": "#8a4b36",
+"style": "balcony"
+},
+{
+"name": "Apart Laver",
+"lat": 47.013279,
+"lon": 10.29196,
+"floors": 4,
+"wall": "#f1e3b4",
+"roof": "gable",
+"roofc": "#6a4636",
+"style": "balcony"
+},
+{
+"name": "Hotel Eldorado",
+"lat": 47.013871,
+"lon": 10.292069,
+"floors": 4,
+"wall": "#4b4c4f",
+"roof": "flat",
+"roofc": "#3a3a3c",
+"style": "balcony"
+},
+{
+"name": "Arnika",
+"lat": 47.013028,
+"lon": 10.292103,
+"floors": 5,
+"wall": "#f3f2ee",
+"roof": "flat",
+"roofc": "#e9e9e7",
+"style": "glass"
+},
+{
+"name": "Hotel Garni Bellevue",
+"lat": 47.010401,
+"lon": 10.292273,
+"floors": 4,
+"wall": "#f1e8d2",
+"roof": "gable",
+"roofc": "#4f7a66",
+"style": "balcony",
+"tower": "cone"
+},
+{
+"name": "Jägerhof",
+"lat": 47.01171,
+"lon": 10.292344,
+"floors": 5,
+"wall": "#f0e6c4",
+"roof": "gable",
+"roofc": "#6f7072",
+"style": "balcony"
+},
+{
+"name": "Hotel Belvedere",
+"lat": 47.015161,
+"lon": 10.29245,
+"floors": 4,
+"wall": "#f3efe8",
+"roof": "gable",
+"roofc": "#6a5a4c",
+"style": "balcony"
+},
+{
+"name": "Caroline",
+"lat": 47.011392,
+"lon": 10.292464,
+"floors": 5,
+"wall": "#8b7b6a",
+"roof": "gable",
+"roofc": "#3b3b3d",
+"style": "timber"
+},
+{
+"name": "Hotel Garni Pfeifer",
+"lat": 47.012928,
+"lon": 10.292578,
+"floors": null,
+"wall": "#3c3d40",
+"roof": "gable",
+"roofc": null,
+"style": "balcony"
+},
+{
+"name": "Cresta",
+"lat": 47.012755,
+"lon": 10.292685,
+"floors": 5,
+"wall": "#f2f2f0",
+"roof": "gable",
+"roofc": "#3e3e40",
+"style": "balcony"
+},
+{
+"name": "Tina",
+"lat": 47.015645,
+"lon": 10.292998,
+"floors": 4,
+"wall": "#c98a4a",
+"roof": "gable",
+"roofc": "#5c4a3a",
+"style": "balcony"
+},
+{
+"name": "Hotel Fliana",
+"lat": 47.012284,
+"lon": 10.293191,
+"floors": 5,
+"wall": "#8a5a3a",
+"roof": "flat",
+"roofc": "#3b3d40",
+"style": "balcony"
+},
+{
+"name": "Hotel Madlein",
+"lat": 47.013757,
+"lon": 10.293264,
+"floors": 5,
+"wall": "#a39887",
+"roof": "flat",
+"roofc": "#3a3a3c",
+"style": "timber"
+},
+{
+"name": "Alpenheim Ischgl",
+"lat": 47.014285,
+"lon": 10.293331,
+"floors": 5,
+"wall": "#f4f4f2",
+"roof": "gable",
+"roofc": "#8b8d8f",
+"style": "glass"
+},
+{
+"name": "Solaria",
+"lat": 47.014463,
+"lon": 10.293412,
+"floors": 5,
+"wall": "#4a3226",
+"roof": "gable",
+"roofc": "#8c8f92",
+"style": "timber",
+"tower": "cone"
+},
+{
+"name": "Alma",
+"lat": 47.013375,
+"lon": 10.293522,
+"floors": 3,
+"wall": "#f1f1ef",
+"roof": "gable",
+"roofc": "#404042",
+"style": "render"
+},
+{
+"name": "Elizabeth Arthotel (OSM: Hotel Elizabeth)",
+"lat": 47.013197,
+"lon": 10.293758,
+"floors": 7,
+"wall": "#2b2d31",
+"roof": "flat",
+"roofc": "#35363a",
+"style": "balcony"
+},
+{
+"name": "Hotel Vista Allegra KG",
+"lat": 47.014249,
+"lon": 10.293859,
+"floors": 6,
+"wall": "#e6dccb",
+"roof": "hip",
+"roofc": "#3d3d3f",
+"style": "balcony"
+},
+{
+"name": "Rätikon",
+"lat": 47.015211,
+"lon": 10.294192,
+"floors": 4,
+"wall": "#f1eee8",
+"roof": "gable",
+"roofc": "#5a4a3e",
+"style": "balcony"
+},
+{
+"name": "Hotel Alpina",
+"lat": 47.014472,
+"lon": 10.294209,
+"floors": 4,
+"wall": "#f1e4c6",
+"roof": "gable",
+"roofc": "#5a4a3c",
+"style": "balcony",
+"tower": "cone"
+},
+{
+"name": "Monte Bianco",
+"lat": 47.013666,
+"lon": 10.294344,
+"floors": 5,
+"wall": "#efe3cb",
+"roof": "gable",
+"roofc": "#6e6e70",
+"style": "balcony"
+},
+{
+"name": "Hotel Garni Panorama",
+"lat": 47.014527,
+"lon": 10.29449,
+"floors": 5,
+"wall": "#c9954f",
+"roof": "flat",
+"roofc": "#55565a",
+"style": "timber"
+},
+{
+"name": "Hotel Garni Alpenhof",
+"lat": 47.014246,
+"lon": 10.294577,
+"floors": 5,
+"wall": "#e9ece4",
+"roof": "gable",
+"roofc": "#7a4a36",
+"style": "balcony"
+},
+{
+"name": "Hotel Castel",
+"lat": 47.016855,
+"lon": 10.294612,
+"floors": 4,
+"wall": "#f1efe9",
+"roof": "gable",
+"roofc": "#55504a",
+"style": "balcony"
+},
+{
+"name": "Hotel & Restaurant Nevada",
+"lat": 47.014585,
+"lon": 10.294939,
+"floors": 4,
+"wall": "#f3ecdc",
+"roof": "gable",
+"roofc": "#4a4a4c",
+"style": "balcony"
+},
+{
+"name": "Piz Arina",
+"lat": 47.013223,
+"lon": 10.295243,
+"floors": 4,
+"wall": "#f2f0ec",
+"roof": "gable",
+"roofc": "#3a302a",
+"style": "balcony"
+},
+{
+"name": "Piz Buin",
+"lat": 47.013667,
+"lon": 10.295404,
+"floors": 5,
+"wall": "#eeeeec",
+"roof": "flat",
+"roofc": "#b9babb",
+"style": "glass"
+},
+{
+"name": "Hotel Garni Passeier",
+"lat": 47.016635,
+"lon": 10.295695,
+"floors": 4,
+"wall": "#f4f2ee",
+"roof": "gable",
+"roofc": "#3f3f41",
+"style": "balcony"
+},
+{
+"name": "Olympia",
+"lat": 47.01447,
+"lon": 10.296053,
+"floors": 5,
+"wall": "#e9dcc3",
+"roof": "gable",
+"roofc": "#6b6b6d",
+"style": "balcony"
+},
+{
+"name": "Hotel Garni Ida",
+"lat": 47.016227,
+"lon": 10.296773,
+"floors": null,
+"wall": "#d39a4a",
+"roof": "gable",
+"roofc": "#3c3c3e",
+"style": "timber"
+},
+{
+"name": "Hotel Garni Vogt",
+"lat": 47.014453,
+"lon": 10.296869,
+"floors": 4,
+"wall": "#f4f4f2",
+"roof": "hip",
+"roofc": "#6c6c6e",
+"style": "balcony"
+},
+{
+"name": "Gradiva Apartments",
+"lat": 47.015572,
+"lon": 10.29737,
+"floors": 4,
+"wall": "#f3f1ec",
+"roof": "gable",
+"roofc": "#8a8d90",
+"style": "balcony"
+},
+{
+"name": "Hotel Ischgl",
+"lat": 47.016554,
+"lon": 10.297455,
+"floors": 4,
+"wall": "#f0dfa6",
+"roof": "hip",
+"roofc": "#6d6d6f",
+"style": "render",
+"tower": "cone"
+},
+{
+"name": "Versaler Hof",
+"lat": 47.020639,
+"lon": 10.302521,
+"floors": 5,
+"wall": "#f5f4f0",
+"roof": "gable",
+"roofc": "#77787a",
+"style": "balcony"
+},
+{
+"name": "Alihof",
+"lat": 47.029261,
+"lon": 10.314914,
+"floors": 3,
+"wall": "#f2efe9",
+"roof": "gable",
+"roofc": "#5a4636",
+"style": "balcony"
+},
+{
+"name": "Apart Anna Maria",
+"lat": 47.028674,
+"lon": 10.316015,
+"floors": 4,
+"wall": "#f4f4f4",
+"roof": "gable",
+"roofc": "#7a7a7c",
+"style": "balcony"
+},
+{
+"name": "Vida Armonia",
+"lat": 47.028292,
+"lon": 10.316288,
+"floors": 3,
+"wall": "#f5f5f3",
+"roof": "hip",
+"roofc": "#3d3d3f",
+"style": "balcony"
+},
+{
+"name": "The Ischgl Lodge",
+"lat": 47.028119,
+"lon": 10.316558,
+"floors": 3,
+"wall": "#f3f3f1",
+"roof": "gable",
+"roofc": "#3f3f41",
+"style": "glass"
+},
+{
+"name": "Apart Ebene",
+"lat": 47.034633,
+"lon": 10.322512,
+"floors": 3,
+"wall": "#f3f1ed",
+"roof": "gable",
+"roofc": "#4a4a4e",
+"style": "balcony"
+},
+{
+"name": "Tannenhof",
+"lat": 47.033066,
+"lon": 10.322901,
+"floors": 4,
+"wall": "#f4f4f2",
+"roof": "gable",
+"roofc": "#4a4a4c",
+"style": "balcony"
+},
+{
+"name": "Hotel Sylvia",
+"lat": 47.014801,
+"lon": 10.295836,
+"floors": null,
+"wall": "#4a3426",
+"roof": "gable",
+"roofc": null,
+"style": "balcony"
+},
+{
+"name": "Hotel Garni Angela",
+"lat": 47.006364,
+"lon": 10.28356,
+"floors": 4,
+"wall": "#b58a57",
+"roof": "gable",
+"roofc": "#4a4038",
+"style": "timber"
+},
+{
+"name": "Silvrettabahn A1 valley station - cable hall (the hipped-roof building with the big blue S)",
+"lat": 47.010064,
+"lon": 10.28802,
+"floors": 4,
+"wall": "#3f4a55",
+"roof": "hip",
+"roofc": "#6f7376",
+"style": "glass"
+},
+{
+"name": "Silvretta Seilbahn AG office + ticket block at the A1 valley station (stone + blue glass, curved roof)",
+"lat": 47.009756,
+"lon": 10.288115,
+"floors": 5,
+"wall": "#8b8e8a",
+"roof": "flat",
+"roofc": "#3c3f42",
+"style": "glass"
+},
+{
+"name": "A1 valley station - rear annex with the downhill exit (\"SILVRETTA BAHN\" gable)",
+"lat": 47.009923,
+"lon": 10.287856,
+"floors": 4,
+"wall": "#f1efe9",
+"roof": "gable",
+"roofc": "#75787a",
+"style": "balcony"
+},
+{
+"name": "Service wing beside the A1 middle station",
+"lat": 46.995799,
+"lon": 10.301847,
+"floors": 2,
+"wall": "#f2f1ec",
+"roof": "gable",
+"roofc": "#7c8084",
+"style": "balcony"
+},
+{
+"name": "3-S Pardatschgratbahn A2 top station, Pardatschgrat (2616 m platform / 2624 m summit)",
+"lat": 46.991577,
+"lon": 10.324044,
+"floors": 2,
+"wall": "#17222e",
+"roof": "gable",
+"roofc": "#f4f4f2",
+"style": "render"
+},
+{
+"name": "Pardorama mountain restaurant (and the larch-clad old gondola station attached to it)",
+"lat": 46.991209,
+"lon": 10.323749,
+"floors": 3,
+"wall": "#3d6ea6",
+"roof": "flat",
+"roofc": "#d9dcde",
+"style": "balcony"
+},
+{
+"name": "Fimbabahn A3 valley station (inside the grey-and-yellow staff-housing building, Fimbabahnweg 3)",
+"lat": 47.011584,
+"lon": 10.293596,
+"floors": 5,
+"wall": "#9aa3a9",
+"roof": "flat",
+"roofc": "#8d9498",
+"style": "render"
+},
+{
+"name": "Paznauner Taja - the old hut (east building, bar front)",
+"lat": 46.97145,
+"lon": 10.2929,
+"floors": 2,
+"wall": "#7a4a2b",
+"roof": "gable",
+"roofc": "#4a3f36",
+"style": "timber"
+},
+{
+"name": "Paznauner Taja - west building with the raised PANORAMA ROOF TERRACE and 'Eisbar'",
+"lat": 46.97158,
+"lon": 10.29238,
+"floors": 2,
+"wall": "#8a5a35",
+"roof": "gable",
+"roofc": "#3f3a36",
+"style": "timber"
+},
+{
+"name": "Alpenhaus - red loungers and VIP terrace",
+"lat": 46.98207,
+"lon": 10.31598,
+"floors": 2,
+"wall": "#3f6f9c",
+"roof": "flat",
+"roofc": "#d9dde0",
+"style": "glass"
+},
+{
+"name": "Pardorama - deck chairs on the ridge",
+"lat": 46.99124,
+"lon": 10.32372,
+"floors": 3,
+"wall": "#3f7fa6",
+"roof": "flat",
+"roofc": "#cfd4d8",
+"style": "glass"
+},
+{
+"name": "Vider Alp - the sunny hut below Idalp",
+"lat": 46.98072,
+"lon": 10.31417,
+"floors": 2,
+"wall": "#b9824e",
+"roof": "gable",
+"roofc": "#6e6259",
+"style": "timber"
+},
+{
+"name": "Bergrestaurant Schwarzwand - packed deck-chair terrace",
+"lat": 46.96128,
+"lon": 10.31882,
+"floors": 2,
+"wall": "#5b3d28",
+"roof": "gable",
+"roofc": "#4a4038",
+"style": "balcony"
+},
+{
+"name": "Berghotel / Berggasthof Bodenalpe - quiet hamlet at the valley floor",
+"lat": 46.96744,
+"lon": 10.28503,
+"floors": 4,
+"wall": "#f1efe9",
+"roof": "flat",
+"roofc": "#55504b",
+"style": "balcony"
+},
+{
+"name": "Bergrestaurant Gampenalpe - long terrace on piste 40",
+"lat": 46.9533,
+"lon": 10.2829,
+"floors": 1,
+"wall": "#efece6",
+"roof": "gable",
+"roofc": "#6f7377",
+"style": "balcony"
+},
+{
+"name": "Panorama Restaurant Sattel (Alp Trider Sattel, Swiss side)",
+"lat": 46.96993,
+"lon": 10.36704,
+"floors": 2,
+"wall": "#7a4a2e",
+"roof": "gable",
+"roofc": "#6b4630",
+"style": "glass"
+},
+{
+"name": "Bergrestaurant Alp Trida (La Marmotte / Dreilaendereck)",
+"lat": 46.97864,
+"lon": 10.37304,
+"floors": 3,
+"wall": "#f0eee8",
+"roof": "gable",
+"roofc": "#3d342e",
+"style": "balcony",
+"tower": "cone"
+},
+{
+"name": "Heavens Door apres-ski bar, Alp Trida (Swiss side)",
+"lat": 46.97877,
+"lon": 10.37353,
+"floors": 1,
+"wall": "#a0522d",
+"roof": "flat",
+"roofc": "#5a3a28",
+"style": "timber"
+},
+{
+"name": "Skihaus Alp Trida (since 1934)",
+"lat": 46.97855,
+"lon": 10.37487,
+"floors": 3,
+"wall": "#8a8479",
+"roof": "gable",
+"roofc": "#4b4540",
+"style": "balcony"
+},
+{
+"name": "Alp Bella (Swiss side)",
+"lat": 46.98588,
+"lon": 10.38546,
+"floors": 1,
+"wall": "#cfc6b8",
+"roof": "gable",
+"roofc": "#5a524b",
+"style": "balcony"
+},
+{
+"name": "Restaurant Idalp (Bergrestaurant Idalp / Panorama)",
+"lat": 46.98243,
+"lon": 10.3175,
+"floors": 3,
+"wall": "#8a6a4a",
+"roof": "flat",
+"roofc": "#7d7a74",
+"style": "timber"
+},
+{
+"name": "Alpenhaus",
+"lat": 46.98207,
+"lon": 10.31598,
+"floors": 2,
+"wall": "#3f6f9c",
+"roof": "flat",
+"roofc": "#e9edf0",
+"style": "glass"
+},
+{
+"name": "Ski school hut 'Skischule Ischgl - Schneesport Akademie' with giant green crocodile",
+"lat": 46.98262,
+"lon": 10.3187,
+"floors": 2,
+"wall": "#3a2a20",
+"roof": "flat",
+"roofc": "#4a3328",
+"style": "timber"
+},
+{
+"name": "B1 Velillbahn valley station",
+"lat": 46.98245,
+"lon": 10.3191,
+"floors": 1,
+"wall": "#1e2226",
+"roof": "gable",
+"roofc": "#2b3036",
+"style": "render"
+},
+{
+"name": "B2 Flimjochbahn + B3 Idjochbahn valley stations and hall",
+"lat": 46.98128,
+"lon": 10.31645,
+"floors": 2,
+"wall": "#23262b",
+"roof": "gable",
+"roofc": "#7fae9f",
+"style": "render"
+},
+{
+"name": "Paznauner Thayabahn E1 - bottom station",
+"lat": 46.972,
+"lon": 10.2911,
+"floors": 1,
+"wall": "#F2F2F0",
+"roof": "gable",
+"roofc": "#F2F2F0",
+"style": "glass"
+},
+{
+"name": "Paznauner Thayabahn E1 - top station",
+"lat": 46.97232,
+"lon": 10.30735,
+"floors": 1,
+"wall": "#F2F2F0",
+"roof": "gable",
+"roofc": "#F2F2F0",
+"style": "render"
+},
+{
+"name": "Hoellspitzbahn E2 - bottom station",
+"lat": 46.97137,
+"lon": 10.29337,
+"floors": 1,
+"wall": "#EDEDEA",
+"roof": "gable",
+"roofc": "#2B2F33",
+"style": "balcony"
+},
+{
+"name": "Hoellspitzbahn E2 - top station",
+"lat": 46.95928,
+"lon": 10.30674,
+"floors": 1,
+"wall": "#EDEDEA",
+"roof": "gable",
+"roofc": "#EDEDEA",
+"style": "balcony"
+},
+{
+"name": "Bodenalpbahn E3 - bottom station",
+"lat": 46.96726,
+"lon": 10.28586,
+"floors": 1,
+"wall": "#F0EEE8",
+"roof": "flat",
+"roofc": null,
+"style": "balcony"
+},
+{
+"name": "Bodenalpbahn E3 - top station",
+"lat": 46.96498,
+"lon": 10.29377,
+"floors": 1,
+"wall": "#8A6A45",
+"roof": "gable",
+"roofc": "#5A5148",
+"style": "balcony"
+},
+{
+"name": "Gampenbahn E4 - bottom station",
+"lat": 46.95702,
+"lon": 10.28145,
+"floors": 2,
+"wall": "#C9CBCB",
+"roof": "flat",
+"roofc": "#2F3336",
+"style": "render"
+},
+{
+"name": "Gampenbahn E4 - top station (Palinkopf)",
+"lat": 46.9496,
+"lon": 10.30904,
+"floors": 2,
+"wall": "#34383B",
+"roof": "flat",
+"roofc": "#141517",
+"style": "render"
+},
+{
+"name": "Piz Val Grondabahn E5 - bottom station",
+"lat": 46.94493,
+"lon": 10.29451,
+"floors": 1,
+"wall": "#C4C6C6",
+"roof": "flat",
+"roofc": "#3A3D40",
+"style": "render"
+},
+{
+"name": "Piz Val Grondabahn E5 - top station",
+"lat": 46.92355,
+"lon": 10.29118,
+"floors": 1,
+"wall": "#1E2023",
+"roof": "flat",
+"roofc": "#1E2023",
+"style": "render"
+},
+{
+"name": "Velilleckbahn F1 - bottom station",
+"lat": 47.0057,
+"lon": 10.31731,
+"floors": 1,
+"wall": "#BFC1C0",
+"roof": "flat",
+"roofc": "#141517",
+"style": "render"
+},
+{
+"name": "Velilleckbahn F1 - top station",
+"lat": 46.98973,
+"lon": 10.32534,
+"floors": 2,
+"wall": "#34383B",
+"roof": "flat",
+"roofc": "#141517",
+"style": "render"
+},
+{
+"name": "Pardoramabahn F2 - bottom station",
+"lat": 46.99949,
+"lon": 10.30907,
+"floors": 2,
+"wall": "#B8743A",
+"roof": "gable",
+"roofc": "#2E9B4E",
+"style": "balcony"
+},
+{
+"name": "Pardoramabahn F2 - top station (Pardatschgrat)",
+"lat": 46.99125,
+"lon": 10.32408,
+"floors": 2,
+"wall": "#B8743A",
+"roof": "gable",
+"roofc": "#2E9B4E",
+"style": "timber"
+},
+{
+"name": "Mathon lift G1 - bottom station",
+"lat": 46.98632,
+"lon": 10.24036,
+"floors": 1,
+"wall": "#A9794A",
+"roof": "gable",
+"roofc": "#5A5148",
+"style": "timber"
+},
+{
+"name": "Mathon/Velill connecting lift G2 - entry (lower end)",
+"lat": 46.98564,
+"lon": 10.29873,
+"floors": 1,
+"wall": "#7C8A7A",
+"roof": "flat",
+"roofc": "#F0F0F0",
+"style": "balcony"
+},
+{
+"name": "Twinliner L1 - valley station Samnaun-Ravaisch",
+"lat": 46.9514,
+"lon": 10.37472,
+"floors": 6,
+"wall": "#B9BDC0",
+"roof": "gable",
+"roofc": "#8D9296",
+"style": "render"
+},
+{
+"name": "Twinliner L1 - top station Alp Trider Sattel",
+"lat": 46.96996,
+"lon": 10.3663,
+"floors": 3,
+"wall": "#B4B8BB",
+"roof": "flat",
+"roofc": "#8D9296",
+"style": "render"
+},
+{
+"name": "Luftseilbahn Samnaun L2 - valley station",
+"lat": 46.95121,
+"lon": 10.37524,
+"floors": 5,
+"wall": "#8A4B32",
+"roof": "gable",
+"roofc": null,
+"style": "render"
+},
+{
+"name": "Grivaleabahn M1 - bottom station",
+"lat": 46.9828,
+"lon": 10.38692,
+"floors": 1,
+"wall": "#AEB3B7",
+"roof": "hip",
+"roofc": "#AEB3B7",
+"style": "render"
+},
+{
+"name": "Grivaleabahn M1 - top station",
+"lat": 46.99627,
+"lon": 10.3845,
+"floors": 1,
+"wall": "#AEB3B7",
+"roof": "hip",
+"roofc": "#AEB3B7",
+"style": "render"
+},
+{
+"name": "Mullerbahn M2 - bottom station",
+"lat": 46.98253,
+"lon": 10.38766,
+"floors": 1,
+"wall": "#B5B5B0",
+"roof": "flat",
+"roofc": "#A8A8A3",
+"style": "render"
+},
+{
+"name": "Mullerbahn M2 - top station",
+"lat": 46.98411,
+"lon": 10.37772,
+"floors": 1,
+"wall": "#C2C6C9",
+"roof": "gable",
+"roofc": "#C2C6C9",
+"style": "render"
+},
+{
+"name": "Flimsattelbahn N1 - bottom station (Alp Trida)",
+"lat": 46.97779,
+"lon": 10.37521,
+"floors": 1,
+"wall": "#8F8A8C",
+"roof": "hip",
+"roofc": "#8F8A8C",
+"style": "render"
+},
+{
+"name": "Flimsattelbahn N1 - top station (Flimsattel)",
+"lat": 46.97996,
+"lon": 10.34032,
+"floors": 1,
+"wall": "#8F8A8C",
+"roof": "hip",
+"roofc": "#8F8A8C",
+"style": "render"
+},
+{
+"name": "Visnitzbahn N2 - bottom station (Alp Trida)",
+"lat": 46.97829,
+"lon": 10.37606,
+"floors": 1,
+"wall": "#34383B",
+"roof": "flat",
+"roofc": "#141517",
+"style": "render"
+},
+{
+"name": "Visnitzbahn N2 - top station",
+"lat": 46.98857,
+"lon": 10.37251,
+"floors": 1,
+"wall": "#8C8782",
+"roof": "flat",
+"roofc": "#141517",
+"style": "render"
+},
+{
+"name": "Viderjochbahn 1 N4 - bottom station (Alp Trida)",
+"lat": 46.97755,
+"lon": 10.37493,
+"floors": 1,
+"wall": "#B4B8BB",
+"roof": "hip",
+"roofc": "#B4B8BB",
+"style": "render"
+},
+{
+"name": "Viderjochbahn 1 N4 - top station",
+"lat": 46.976,
+"lon": 10.35497,
+"floors": 1,
+"wall": "#9A9EA1",
+"roof": "hip",
+"roofc": "#B4B8BB",
+"style": "balcony"
+},
+{
+"name": "Alp Trida Sattelbahn N6 - bottom station (Alp Trida)",
+"lat": 46.97863,
+"lon": 10.37389,
+"floors": 1,
+"wall": "#D9DCDE",
+"roof": "gable",
+"roofc": "#D9DCDE",
+"style": "render"
+},
+{
+"name": "Alp Trida Sattelbahn N6 - top station (Alp Trider Sattel)",
+"lat": 46.97052,
+"lon": 10.36745,
+"floors": 1,
+"wall": "#D9DCDE",
+"roof": "gable",
+"roofc": "#D9DCDE",
+"style": "render"
+},
+{
+"name": "Greitspitzbahn O1 - bottom station",
+"lat": 46.96957,
+"lon": 10.35215,
+"floors": 1,
+"wall": "#AEB3B7",
+"roof": "hip",
+"roofc": "#AEB3B7",
+"style": "render"
+},
+{
+"name": "Blais Grondalift O2 - bottom station",
+"lat": 46.96985,
+"lon": 10.3538,
+"floors": 1,
+"wall": "#EFEDE7",
+"roof": "gable",
+"roofc": "#4A4640",
+"style": "balcony"
+},
+{
+"name": "Viderjochbahn 2 O4 - bottom station",
+"lat": 46.96977,
+"lon": 10.35217,
+"floors": 1,
+"wall": "#B4B8BB",
+"roof": "hip",
+"roofc": "#B4B8BB",
+"style": "render"
+},
+{
+"name": "Viderjochbahn 2 O4 - top station (Idjoch)",
+"lat": 46.9752,
+"lon": 10.33763,
+"floors": 1,
+"wall": "#B4B8BB",
+"roof": "hip",
+"roofc": "#B4B8BB",
+"style": "render"
+},
+{
+"name": "Musellalift P1 - bottom station (Samnaun-Dorf)",
+"lat": 46.94392,
+"lon": 10.35875,
+"floors": 1,
+"wall": "#F0EEE8",
+"roof": "flat",
+"roofc": "#6A6460",
+"style": "balcony"
+},
+{
+"name": "Musellalift P1 - top station",
+"lat": 46.94435,
+"lon": 10.35349,
+"floors": 1,
+"wall": "#4A433D",
+"roof": "gable",
+"roofc": null,
+"style": "balcony"
+}
+]
+}

@@ -1,0 +1,139 @@
+{
+ "key": "mont_lozere",
+ "id": "e89fb27ca08d",
+ "title": "Le Bleymard – Mont Lozère",
+ "he": "לה בליימאר – מון לוזר",
+ "km": 8.4,
+ "also": [
+  "Station de ski Bleymard Mont Lozère",
+  "Mont Lozère",
+  "Bleymard"
+ ],
+ "villages": [
+  "Chasseradès",
+  "Cubières"
+ ],
+ "web": "https://www.lemontlozere.com/",
+ "middle": [
+  44.44539,
+  3.74781
+ ],
+ "heights_m": [
+  1360.2,
+  1569.7
+ ],
+ "box": {
+  "south": 44.4393,
+  "north": 44.4515,
+  "west": 3.7415,
+  "east": 3.7542
+ },
+ "lifts": [
+  {
+   "name": "Touril 2",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 937,
+   "from_m": 1388,
+   "to_m": 1570,
+   "a": [
+    44.44738,
+    3.74341
+   ],
+   "b": [
+    44.43932,
+    3.74492
+   ]
+  },
+  {
+   "name": "Chapelle",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 900,
+   "from_m": 1414,
+   "to_m": 1508,
+   "a": [
+    44.45066,
+    3.74617
+   ],
+   "b": [
+    44.44259,
+    3.74683
+   ]
+  },
+  {
+   "name": "Touril 1",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 876,
+   "from_m": 1388,
+   "to_m": 1562,
+   "a": [
+    44.44736,
+    3.74351
+   ],
+   "b": [
+    44.43983,
+    3.74481
+   ]
+  },
+  {
+   "name": "Estaragnas",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 476,
+   "from_m": 1361,
+   "to_m": 1496,
+   "a": [
+    44.44596,
+    3.75406
+   ],
+   "b": [
+    44.44214,
+    3.75137
+   ]
+  },
+  {
+   "name": "Parc à Moutons",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 188,
+   "from_m": 1421,
+   "to_m": 1403,
+   "a": [
+    44.4501,
+    3.74777
+   ],
+   "b": [
+    44.45087,
+    3.74988
+   ]
+  }
+ ],
+ "runs": [
+  "Agulios (intermediate)",
+  "Estaragnas (advanced)",
+  "Lieson 1 (novice)",
+  "Parc a moutons (easy)",
+  "Pierre Plantée (easy)",
+  "Piste luge (easy)",
+  "Prat Nau (intermediate)",
+  "Retour station (easy)",
+  "Touril (intermediate)"
+ ]
+}

@@ -1,0 +1,330 @@
+{
+ "_about": "What was found by hand about Gudauri. Sources: docs/SOURCES.md and data-sources/research/gudauri/.",
+ "lifts": {
+  "goodaura": {
+   "he": "גודאורה",
+   "kind": "gondola",
+   "seats": 10,
+   "colour": "#d4d9dd"
+  },
+  "firni": {
+   "he": "פירני",
+   "kind": "gondola",
+   "seats": 10,
+   "colour": "#c9252c"
+  },
+  "kobi 1": {
+   "he": "קובי 1 (טרוסו)",
+   "kind": "gondola",
+   "seats": 10,
+   "colour": "#c9252c"
+  },
+  "kobi 2": {
+   "he": "קובי 2",
+   "kind": "gondola",
+   "seats": 10,
+   "colour": "#c9252c"
+  },
+  "soliko": {
+   "he": "סוליקו",
+   "bubble": true,
+   "seats": 6,
+   "colour": "#a9c6dc"
+  },
+  "kudebi": {
+   "he": "קודבי",
+   "bubble": true,
+   "seats": 6,
+   "colour": "#a9c6dc"
+  },
+  "kikilo": {
+   "he": "קיקילו",
+   "bubble": true,
+   "seats": 6,
+   "colour": "#a9c6dc"
+  },
+  "new goodaura": {
+   "he": "ניו גודאורה",
+   "bubble": true,
+   "seats": 6,
+   "colour": "#a9c6dc"
+  },
+  "pirveli": {
+   "he": "פירוולי",
+   "bubble": false,
+   "seats": 6
+  },
+  "shino": {
+   "he": "שינו",
+   "bubble": false,
+   "seats": 6
+  },
+  "sadzele": {
+   "he": "סאדזלה (לא פועל)",
+   "state": "closed",
+   "seats": 4
+  },
+  "khada": {
+   "he": "חאדה",
+   "state": "removed"
+  },
+  "snow park": {
+   "he": "סנו פארק",
+   "kind": "drag"
+  },
+  "zuma": {
+   "he": "זומה"
+  }
+ },
+ "snow_all": true,
+ "style": {
+  "house": "houseCaucasus",
+  "hotel": "blockGudauri",
+  "grand": "blockChalet",
+  "church": "chapel"
+ },
+ "walls": [
+  "#f4f1ea",
+  "#ffffff",
+  "#efe6d4",
+  "#e8dcc6",
+  "#f1ede2",
+  "#f6efe0"
+ ],
+ "places": [
+  {
+   "name": "New Gudauri",
+   "he": "ניו גודאורי",
+   "kind": "village",
+   "lat": 42.4699,
+   "lon": 44.4925
+  },
+  {
+   "name": "Marco Polo",
+   "he": "מלון מרקו פולו",
+   "kind": "landmark",
+   "lat": 42.46128,
+   "lon": 44.48424,
+   "model": "hotelMarcoPolo",
+   "scale": 0.12,
+   "heading": 200
+  },
+  {
+   "name": "Wissol",
+   "he": "תחנת דלק",
+   "kind": "landmark",
+   "lat": 42.46239,
+   "lon": 44.48134,
+   "model": "fuelStation",
+   "scale": 0.06,
+   "heading": 20
+  },
+  {
+   "name": "Church of the Ascension",
+   "he": "כנסיית העלייה",
+   "kind": "landmark",
+   "lat": 42.46008,
+   "lon": 44.47933
+  },
+  {
+   "name": "Recreation Zone 2711",
+   "he": "אזור הבילוי",
+   "kind": "food",
+   "lat": 42.49238,
+   "lon": 44.49427
+  },
+  {
+   "name": "Cafe Vitamin",
+   "he": "קפה ויטמין",
+   "kind": "food",
+   "lat": 42.49028,
+   "lon": 44.49876
+  },
+  {
+   "name": "Khada Hut 2750",
+   "he": "בקתת חאדה",
+   "kind": "food",
+   "lat": 42.48808,
+   "lon": 44.5003
+  },
+  {
+   "name": "Snow Park",
+   "he": "סנו פארק",
+   "kind": "landmark",
+   "lat": 42.49468,
+   "lon": 44.49827
+  },
+  {
+   "name": "Kudebi 3006",
+   "he": "קודבי 3006",
+   "kind": "peak",
+   "lat": 42.49753,
+   "lon": 44.5092
+  },
+  {
+   "name": "Sadzele 3307",
+   "he": "סאדזלה 3307",
+   "kind": "peak",
+   "lat": 42.51247,
+   "lon": 44.51255
+  },
+  {
+   "name": "Kobi Pass 2963",
+   "he": "מעבר קובי 2963",
+   "kind": "peak",
+   "lat": 42.51053,
+   "lon": 44.49331
+  },
+  {
+   "name": "Didi Bidara 3174",
+   "he": "דידי בידארה 3174",
+   "kind": "peak",
+   "lat": 42.51322,
+   "lon": 44.48694
+  },
+  {
+   "name": "Chrdili 2504",
+   "he": "צ׳רדילי 2504",
+   "kind": "peak",
+   "lat": 42.47703,
+   "lon": 44.50804,
+   "model": "summitCross",
+   "scale": 0.05
+  },
+  {
+   "name": "Cross Hill",
+   "he": "גבעת הצלב",
+   "kind": "landmark",
+   "lat": 42.46296,
+   "lon": 44.49585,
+   "model": "summitCross",
+   "scale": 0.045
+  },
+  {
+   "name": "Truso",
+   "he": "תחנת טרוסו",
+   "kind": "landmark",
+   "lat": 42.53174,
+   "lon": 44.49322
+  },
+  {
+   "name": "Kobi",
+   "he": "קובי",
+   "kind": "village",
+   "lat": 42.55672,
+   "lon": 44.49752
+  },
+  {
+   "name": "Friendship Monument",
+   "he": "אנדרטת הידידות",
+   "kind": "landmark",
+   "lat": 42.49227,
+   "lon": 44.4529,
+   "far": true,
+   "model": "mosaicArc",
+   "scale": 0.11,
+   "heading": 250
+  },
+  {
+   "name": "Jvari Pass 2395",
+   "he": "מעבר הצלב 2395",
+   "kind": "landmark",
+   "lat": 42.5046,
+   "lon": 44.45369,
+   "far": true,
+   "model": "crossMonument",
+   "scale": 0.07
+  }
+ ],
+ "quarters": [
+  {
+   "name": "New Gudauri",
+   "lat": 42.4697,
+   "lon": 44.4922,
+   "km": 0.4,
+   "model": "blockChalet"
+  }
+ ],
+ "towns": [
+  {
+   "name": "Seturni, Kumlistsikhe",
+   "lat": 42.4532,
+   "lon": 44.4912,
+   "km": 0.6
+  },
+  {
+   "name": "Kaishaurni, Jaghmiani",
+   "lat": 42.4425,
+   "lon": 44.508,
+   "km": 0.5
+  },
+  {
+   "name": "Zakatkari",
+   "lat": 42.4401,
+   "lon": 44.5203,
+   "km": 0.3
+  },
+  {
+   "name": "Mleta",
+   "lat": 42.4298,
+   "lon": 44.504,
+   "km": 0.7
+  },
+  {
+   "name": "Arakhveti",
+   "lat": 42.4246,
+   "lon": 44.5354,
+   "km": 0.5
+  },
+  {
+   "name": "Kvesheti, Bedoni",
+   "lat": 42.4272,
+   "lon": 44.5555,
+   "km": 0.8
+  },
+  {
+   "name": "Khada valley",
+   "lat": 42.466,
+   "lon": 44.534,
+   "km": 0.7
+  },
+  {
+   "name": "Tskere",
+   "lat": 42.4804,
+   "lon": 44.5353,
+   "km": 0.3
+  },
+  {
+   "name": "road to Kanobi",
+   "lat": 42.575,
+   "lon": 44.5175,
+   "km": 0.3
+  },
+  {
+   "name": "Kanobi, Khurtisi",
+   "lat": 42.5938,
+   "lon": 44.5312,
+   "km": 0.7
+  }
+ ],
+ "he": {
+  "Khurtisi": "חורטיסי",
+  "Kanobi": "קנובי",
+  "Kobi": "קובי",
+  "Almasiani": "אלמסיאני",
+  "Kvemo Mleta": "מלטה תחתית",
+  "Zemo Mleta": "מלטה עילית",
+  "Kaishaurni": "קאישאורני",
+  "Zakatkari": "זקתקרי",
+  "Seturni": "סתורני",
+  "Kumlistsikhe": "קומליסציחה",
+  "Gudauri": "גודאורי",
+  "Benianbegoni": "בניאנבגוני",
+  "Iukho": "יוחו",
+  "Arakhveti": "ארחווטי",
+  "Kvesheti": "קוושתי",
+  "Bedoni": "בדוני",
+  "Jaghmiani": "ג׳אגמיאני",
+  "Lakatkhevi": "לקתחווי"
+ }
+}

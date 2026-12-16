@@ -1,0 +1,179 @@
+{
+ "key": "hautacam",
+ "id": "98ccae3a1862",
+ "title": "Hautacam",
+ "he": "אוטאקאם",
+ "km": 9.6,
+ "also": [],
+ "villages": [
+  "Beaucens",
+  "Gazost"
+ ],
+ "web": "https://www.hautacam.com/",
+ "middle": [
+  42.97055,
+  0.00181
+ ],
+ "heights_m": [
+  1488.3,
+  1726.3
+ ],
+ "box": {
+  "south": 42.9675,
+  "north": 42.9736,
+  "west": -0.0114,
+  "east": 0.015
+ },
+ "lifts": [
+  {
+   "name": "Trois Seigneurs",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 756,
+   "from_m": 1503,
+   "to_m": 1680,
+   "a": [
+    42.97295,
+    0.006
+   ],
+   "b": [
+    42.96889,
+    -0.00079
+   ]
+  },
+  {
+   "name": "Isaby",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 745,
+   "from_m": 1520,
+   "to_m": 1520,
+   "a": [
+    42.97191,
+    -0.00758
+   ],
+   "b": [
+    42.97191,
+    -0.00758
+   ]
+  },
+  {
+   "name": "Naouit 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 715,
+   "from_m": 1499,
+   "to_m": 1723,
+   "a": [
+    42.97328,
+    0.00675
+   ],
+   "b": [
+    42.96778,
+    0.01128
+   ]
+  },
+  {
+   "name": "Naouit 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 669,
+   "from_m": 1499,
+   "to_m": 1726,
+   "a": [
+    42.9733,
+    0.00681
+   ],
+   "b": [
+    42.96815,
+    0.01105
+   ]
+  },
+  {
+   "name": "Tramassel",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 393,
+   "from_m": 1542,
+   "to_m": 1614,
+   "a": [
+    42.9727,
+    0.00166
+   ],
+   "b": [
+    42.97137,
+    -0.00281
+   ]
+  },
+  {
+   "name": "Cardouet",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 340,
+   "from_m": 1518,
+   "to_m": 1592,
+   "a": [
+    42.97169,
+    -0.00864
+   ],
+   "b": [
+    42.96947,
+    -0.00576
+   ]
+  },
+  {
+   "name": "Espace Ludique",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 106,
+   "from_m": 1519,
+   "to_m": 1530,
+   "a": [
+    42.97152,
+    -0.00888
+   ],
+   "b": [
+    42.9707,
+    -0.00823
+   ]
+  }
+ ],
+ "runs": [
+  "Front de Neige (novice)",
+  "Isaby (easy)",
+  "La Moulata (intermediate)",
+  "Le Belvédère (novice)",
+  "Les Aiglons (novice)",
+  "Les Bruyères (easy)",
+  "Les Cabris (intermediate)",
+  "Les Flocons (novice)",
+  "Les Lynx (intermediate)",
+  "Les Marmottes (novice)",
+  "Les Marmottes, Isaby (novice)",
+  "Les Mulots (easy)",
+  "Les Renards (easy)",
+  "Les Sangliers (intermediate)",
+  "Les Sapins (intermediate)"
+ ]
+}

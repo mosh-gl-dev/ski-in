@@ -1,0 +1,1200 @@
+{
+ "topic": "Ischgl - the daily apres-ski party on the piste (Paznauner Taja, piste 37) and all other spots of life on the mountain",
+ "researched": "2026-12-15",
+ "method": "Read the project's mountain.json / mountain_verify.json, the OSM dump (building polygons, lift stations) and ischgl_runs.json (piste 37 end points). Web: ischgl.com venue pages, paznauner-taja.at, skiresort.com test report, sno.co.uk guide, samnaun.ch, tirol.at and others. About 60 photos and one live webcam still (15 Dec 2026, 07:24) were downloaded and looked at; every colour, count and lettering marked 'photo' comes from those. Hex values are my best match by eye. Crowd numbers are my estimates from photos. Coordinates come from OSM unless the text says 'estimate'. Most photos carry no date: photo_year is given only where the file path or name shows it. Unknown = null or 'NOT FOUND'.",
+ "items": [
+  {
+   "name": "THE DAILY PARTY NEXT TO PISTE 37 = Paznauner Taja (Paznauner Thaya) open-air apres-ski",
+   "kind": "party",
+   "lat": 46.97146,
+   "lon": 10.29267,
+   "footprint_m": [
+    30,
+    25
+   ],
+   "floors": null,
+   "shape": "An open snow square (about 30 x 25 m, my estimate from the drone photo and the OSM building outlines) enclosed on three sides: old timber hut on the east, the big restaurant building with a raised glass-fenced roof terrace on the west, a two-storey wooden DJ tower on the south-west corner; the fourth side is open to the piste.",
+   "walls": {
+    "desc": "n/a (open square of trodden snow between brown timber huts)",
+    "hex": "#f2f4f7"
+   },
+   "roof": {
+    "desc": "n/a",
+    "shape": "open air",
+    "hex": null
+   },
+   "materials": "Trodden snow; timber huts; glass wind screens in galvanised steel frames; fabric parasols.",
+   "signs": "See the separate items for the entrance sign, the DJ tower ('PAZNAUNER TAJA - Taja TV' LED screen) and the bars.",
+   "surroundings": "IDENTIFICATION (how sure: HIGH, about 90 %). (1) Geometry: in ischgl_runs.json red piste 37 runs from the Bodenalpbahn E3 top station (46.96498,10.29377, 2150 m) north via 46.96715,10.29434 and 46.96932,10.29401 to 46.97161,10.29324 - that point is about 45 m from the hut - and then continues 1.4 km north to 46.98414,10.29681. So piste 37 passes directly along the open side of the party square; pistes 34 (black) and 30 (red) end at the same point, piste 36 starts 40 m away. (2) It is the ONLY venue on the Ischgl mountain documented with a daily open-air DJ party; OSM itself carries the note 'angesagteste Partyhuette in Ischgl' on the building. (3) Text sources give DJs from about 13:30 until the lifts close at about 16:00, so 15:00 is the peak hour - this matches the owner's '15:00 every day'. None of the other candidates fits: Vider Alp, Hoellboden, Alpenhaus, Idalp are on pistes 1/2/3/23/24; Schwarzwand on 22/23/24; Bodenalpe on 36/40b; Gampenalpe on 40; Salaas and Alp Trida are on the Swiss side (pistes 60-76). Not found: any source that literally writes 'piste 37 party'. Lifts at the door: Hoellspitzbahn E2 (4-seat chair, valley station 46.97137,10.29337, 75 m east) and Paznauner Thayabahn E1 (6-seat bubble chair, valley station 46.97200,10.29110, 110 m west-north-west). Altitude about 1990-2000 m, at the tree line: open larch and spruce forest on all sides.",
+   "life": "DAILY TIMELINE (text + photos): hut opens 09:00 (kitchen 09:00-15:30). Until about 13:00 it is a normal lunch stop: people on beer benches on the roof terrace, a few dozen at the can-tables. About 13:30-14:00 the DJ starts in the tower and the square fills. PEAK about 14:30-15:45: the whole square is one dense standing crowd in ski boots and helmets - I estimate 1,000-1,500 people on the square plus 200-300 seated on the roof terrace (counted roughly from two photos; NO published figure). People stand shoulder to shoulder holding half-litre beers and trays of shots, jump and sing along, film with phones; some in costumes (pink bunny onesies seen). Hundreds of skis and poles are stuck upright in the snow banks at the piste edge and laid flat in rows on the snow; long ski racks along the back wall of the old hut are full. Music: 'essentially an EDM club' / sing-along apres hits, from two black line-array stacks on the tower. In one photo a white plume (fog/CO2 jet or snow gun - cannot tell) rises beside a white inflatable arch with two loudspeakers at the far end of the crowd. About 16:00 the music stops ('the party ends here at 4 pm'), official closing 16:00. Then EXODUS: everybody clicks into skis at once; a queue forms at the Thayabahn E1 and Hoellspitzbahn E2, the rest ski piste 37 north. NOT evidenced anywhere (leave out or keep subtle): dancing on tables, champagne showers, confetti cannons, bouncers.",
+   "details": "Ski-out after the party: (a) piste 37 north from the hut, which ends about 200 m from valley run 3 (46.9855,10.2985); run 3 leads to the Silvrettabahn/Fimbabahn mid-stations (46.9961,10.3022 / 46.9975,10.3010) and on down 1/1a to the village - inferred from end points in ischgl_runs.json, the sources only say 'you ski down the valley run afterwards'; (b) chair E1 up towards the Hoellboden side and back via Idalp. Official rules 2026/27 (until 27 March): pistes open until 16:15, main valley runs 1, 1a, 3, 4, 5, 5a until 16:30, closed from 16:30 (from 28 March everything 30 min later). Guides warn: one or two drinks only, the run home is still ahead. Named DJs in one guide: 'Gallileo and Bomber'; another names 'DJ Boris' (both undated). Prices about 20 % above the village. Operator: Canal Gastronomiebetriebe GmbH; address 'Paznauner Thaya 2'. A live webcam looks over the square.",
+   "model_hint": "Flat white square; drop 300-400 tiny coloured capsules (ski jackets: red, blue, orange, lime, black) packed tight and bobbing 1-2 mm up and down in sync from 13:30, densest at 15:00, dispersing at 16:00 into two streams (one to each chairlift, one down piste 37). Ring the piste edge with a bristle of upright skis; pulse the DJ-tower screen and two black speaker stacks.",
+   "evidence": "both",
+   "photo_year": 2023,
+   "confidence": "high",
+   "sources": [
+    "https://www.openstreetmap.org/",
+    "osm: way 51030778 (tags name=Paznauner Thaya, note='angesagteste Partyhuette in Ischgl')",
+    "local: data-sources/osm/ischgl_runs.json (ref 37 end points)",
+    "https://paznauner-taja.at/wp-content/uploads/2023/03/Paznauner-Taja-Ischgl-Winter-Aussen-004.jpg",
+    "https://paznauner-taja.at/wp-content/uploads/2023/03/Paznauner-Taja-Ischgl-Winter-Aussen-005.jpg",
+    "https://www.skiresort.com/fileadmin/_processed_/1e/e5/52/26/6388f27ebf.jpg",
+    "https://www.skiresort.com/fileadmin/_processed_/61/11/14/46/0d4ecbdf85.jpg",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/test-result/apres-ski/",
+    "https://www.sno.co.uk/blog/?p=7353",
+    "https://paznauner-taja.at/apres-ski-winter/",
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/paznauner-taja-lodge_infra_100001615",
+    "https://www.ischgl.com/en/winter/operating-times-prices",
+    "https://wanderlog.com/place/details/2728898/paznauner-taja",
+    "https://www.snowplaza.nl/oostenrijk/ischgl-samnaun-silvretta-arena/ischgl/apres-ski/20-paznauner-taja/"
+   ]
+  },
+  {
+   "name": "Paznauner Taja - the old hut (east building, bar front)",
+   "kind": "hut",
+   "lat": 46.97145,
+   "lon": 10.2929,
+   "footprint_m": [
+    37,
+    39
+   ],
+   "floors": 2,
+   "shape": "Classic Tyrolean chalet, L-shaped in plan (OSM way 51030779, about 736 m2, bounding box 37 x 39 m): a two-storey gable end faces the party square, with a long low one-storey wing running back from it. Very wide roof overhang at the gable.",
+   "walls": {
+    "desc": "Old sun-burnt timber, horizontal boards and squared logs, dark red-brown; a carved wooden balcony with a board balustrade runs across the whole gable at first-floor level",
+    "hex": "#7a4a2b"
+   },
+   "roof": {
+    "desc": "Low-pitched gable roof with deep eaves, dark weathered covering, usually under 30-60 cm of snow; a white rendered chimney; the gable is filled with an open decorative timber truss (king post with X-braces) in lighter orange-brown wood, a bleached antler skull nailed to the centre post",
+    "shape": "gable",
+    "hex": "#4a3f36"
+   },
+   "materials": "Solid timber, natural stone slab floor inside, larch trusses.",
+   "signs": "Round 'ERDINGER Weissbraeu' enamel badge beside the door; chalk menu boards in wooden frames under the balcony; small heart-shaped and red-white-red decorations; a wooden board sign 'ERDINGER Urweisse' and a deer-antler skull on the side wall at the terrace entrance.",
+   "surroundings": "Faces west/south-west onto the party square. Behind it (east) the Hoellspitzbahn E2 chairlift rises up the open slope; larch forest above. Long ski racks stand along its rear (north-east) wall.",
+   "life": "The OUTDOOR BAR: a rough-timber counter about 12 m long built against the gable front, raised one step, with stacked beer crates (blue, yellow, red), tap columns, staff in T-shirts carrying round trays of shot glasses with little red-white-red sleeves. One cream parasol stands closed at the bar. Guests queue three deep at 15:00.",
+   "details": "In front of the bar on the snow: about 17 round standing tables shaped like giant RED BULL cans (blue-and-silver cylinder with the red bull logo, about 1.1 m high, grey round top about 70 cm, chrome foot ring) and, towards the north side, about 10-15 dark-brown barrel tables with round tops. On the webcam still of 15 Dec 2026 07:24 the barrels stand in rows with snow caps, the square is freshly groomed and empty, and one blue and three white parasols are closed.",
+   "model_hint": "Brown box with a big shallow gable roof and a balcony strip; put a long counter block at its foot; scatter 17 small blue-silver cylinders and 12 brown cylinders as tables. Warm yellow light in the windows from 15:30.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.ischgl.com/deskline/infrastruktur/objekte/Paznauner%20Taja_100001615/100217523/image-thumb__100217523__hero-map/paznauner-taja_1_100001617.2a609d17.jpg",
+    "https://www.ischgl.com/deskline/infrastruktur/objekte/Paznauner%20Taja_100001615/100217527/image-thumb__100217527__lightbox/paznauner-taja_2_100001618.3d800064.jpg",
+    "https://paznauner-taja.at/wp-content/uploads/2022/08/Paznauner-Taja-Ischgl-Winter-Aussen-008.jpg",
+    "https://www.skiresort.com/fileadmin/_processed_/e9/93/32/2f/f64a186220.jpg",
+    "https://webcam.paznauner-taja.at/taja.jpg",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Paznauner Taja - west building with the raised PANORAMA ROOF TERRACE and 'Eisbar'",
+   "kind": "hut",
+   "lat": 46.97158,
+   "lon": 10.29238,
+   "footprint_m": [
+    48,
+    34
+   ],
+   "floors": 2,
+   "shape": "The larger building (OSM way 51030778, about 920 m2, stepped outline about 55 m long and 21 m deep, long axis WSW-ENE). The square-side half is a timber chalet with a dark roof; the south-west half is a flat-roofed base whose roof is a big open terrace one storey above the snow, stepped in two levels.",
+   "walls": {
+    "desc": "Brown timber boarding on the chalet part; white render with a band of honey-coloured timber on the terrace base",
+    "hex": "#8a5a35"
+   },
+   "roof": {
+    "desc": "Chalet part: gable roof, dark, snow-covered, with two white chimneys and two satellite dishes; terrace part: flat deck",
+    "shape": "gable + flat terrace",
+    "hex": "#3f3a36"
+   },
+   "materials": "Timber, render, steel-and-glass wind screens.",
+   "signs": "White fascia at the terrace stairs with black lettering 'Bedienungsterrasse / Zirmstueberl / PAZNAUNER TAJA'; on the glass screens printed logos of partner houses and, in green, a brewery name ending '...BRAEU' (not legible); the word 'Eisbar' is printed on the glass of the upper terrace level.",
+   "surroundings": "Looks west across the Fimba valley to a wall of rocky peaks. Two small hay barns with snow roofs stand about 60-70 m to the south-south-west (OSM 46.97088,10.29221 and 46.97093,10.29214).",
+   "life": "The terrace is the 'sit-down' side of the party: about 25-30 beer-bench sets (orange-varnished benches and tables, green steel legs) and some aluminium-and-wicker chairs with red and lime cushions; 200-300 people eating pizza and grilled chicken, helmets on the tables, watching the crowd below through the glass. A service bar on the terrace has a red counter top, glass-door fridges and heaters under the eaves.",
+   "details": "The whole terrace is ringed by 2 m high glass wind screens in rounded galvanised-steel frames (about 12 panels along the square side). Four to six GIANT parasols stand on square concrete plinths; closed they look like 5-6 m tall white fabric columns with a dark cap (older photos: blue-and-white striped ones) - they are the most recognisable shape from above. Official text: 'sun terrace with a unique view', self-service with pizza baker, table-service restaurant, wine list. Inside: an octagonal bar of grey reclaimed wood with warm LED under-lighting and a black 'PAZNAUNER TAJA' panel with a white mountain line, crazy-paving stone floor, old roof beams. The ICE BAR itself (a bar built of ice blocks) was NOT seen in any photo - only the word 'Eisbar' on the glass.",
+   "model_hint": "Brown gabled block joined to a white flat slab one storey high; fence the slab with thin glass panels, fill it with orange bench rows and stand 5 tall white cones (closed parasols) on it.",
+   "evidence": "both",
+   "photo_year": 2023,
+   "confidence": "high",
+   "sources": [
+    "https://paznauner-taja.at/wp-content/uploads/2023/03/Paznauner-Taja-Ischgl-Winter-Aussen-004.jpg",
+    "https://paznauner-taja.at/wp-content/uploads/2022/08/Paznauner-Taja-Ischgl-Winter-Aussen-003-1.jpg",
+    "https://paznauner-taja.at/wp-content/uploads/2022/08/Paznauner-Taja-Ischgl-Winter-Aussen-011.jpg",
+    "https://paznauner-taja.at/wp-content/uploads/2022/08/Paznauner-Taja-Ischgl-Winter-Aussen-001.jpg",
+    "https://paznauner-taja.at/wp-content/uploads/2022/08/Paznauner-Taja-Ischgl-Bar-002.jpg",
+    "https://www.skiresort.com/fileadmin/_processed_/c3/3d/d7/7f/d7df7f8df0.jpg",
+    "https://paznauner-taja.at/en/",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Paznauner Taja - DJ TOWER ('Taja TV')",
+   "kind": "dj booth",
+   "lat": 46.97137,
+   "lon": 10.2925,
+   "footprint_m": [
+    5,
+    5
+   ],
+   "floors": 2,
+   "shape": "A free-standing two-storey mini chalet about 5 x 5 m and 7 m high, like a watchtower: closed ground floor with a door, upper floor with a shuttered window opening towards the crowd - the DJ stands in that window. A cantilevered wooden balcony wraps one side at first-floor level.",
+   "walls": {
+    "desc": "Fresh light honey-coloured timber (much lighter than the old huts)",
+    "hex": "#c9995f"
+   },
+   "roof": {
+    "desc": "Small gable roof with wide eaves, grey shingles, round log gutters under the eaves; a bleached cattle skull with horns on the gable above the DJ window",
+    "shape": "gable",
+    "hex": "#6b6660"
+   },
+   "materials": "Timber; black line-array loudspeakers; LED wall.",
+   "signs": "Round red-white 'ERDINGER Weissbraeu' badge on the upper wall; a wide LED video wall under the DJ window showing 'PAZNAUNER TAJA - Taja TV' with six round red sponsor badges; an 'ERDINGER' board on the ground-floor shutter.",
+   "surroundings": "Stands on the south-west corner of the square, between the crowd and the glass-fenced roof terrace; the Fimba-valley peaks are its backdrop. Position is my estimate from photos plus the OSM building outlines (not a surveyed point).",
+   "life": "From about 13:30 a DJ in a T-shirt is visible in the window; two black line-array stacks (6 boxes each, about 3 m tall) hang left and right of the window and carry the sound over the whole square. Screen plays video loops. At the far (piste) end of the square a white inflatable half-dome arch about 4 m high with two black loudspeakers on stands was used as a second booth/stage in older photos.",
+   "details": "This is the one object that says 'party' from far away: a little wooden tower with black speaker columns and a glowing screen facing a carpet of people.",
+   "model_hint": "Light-brown cube on a cube with a tiny gable roof; two black slabs hanging on the front, a glowing blue-white rectangle between them; blink the rectangle and add a small figure in the window.",
+   "evidence": "photo",
+   "photo_year": 2023,
+   "confidence": "medium",
+   "sources": [
+    "https://paznauner-taja.at/wp-content/uploads/2023/03/Paznauner-Taja-Ischgl-Winter-Aussen-005.jpg",
+    "https://paznauner-taja.at/wp-content/uploads/2022/08/Paznauner-Taja-Ischgl-Winter-Aussen-011.jpg",
+    "https://www.skiresort.com/fileadmin/_processed_/61/11/14/46/0d4ecbdf85.jpg",
+    "https://www.skiresort.com/fileadmin/_processed_/1e/e5/52/26/6388f27ebf.jpg"
+   ]
+  },
+  {
+   "name": "Paznauner Taja - entrance sign 'DER HUETTENTREFF' with loudspeakers",
+   "kind": "sign",
+   "lat": null,
+   "lon": null,
+   "footprint_m": [
+    2,
+    1
+   ],
+   "floors": null,
+   "shape": "A timber post about 5 m high carrying a shield-shaped board (wide at the top, tapering down), a horizontal beam like a cross-arm, and a second rectangular board below; two old wooden skis are crossed on top and old bamboo ski poles hang from the arm.",
+   "walls": {
+    "desc": "Silver-grey weathered boards with black capital letters",
+    "hex": "#a9a39a"
+   },
+   "roof": {
+    "desc": "n/a",
+    "shape": "none",
+    "hex": null
+   },
+   "materials": "Weathered larch boards, galvanised steel boxes.",
+   "signs": "'PAZNAUNER TAJA' / 'DER HUETTEN-TREFF' in black capitals, a big dark-red disc below the words; lower board: the angular black-and-red 'ISCHGL.com' logo.",
+   "surroundings": "Stands at the piste edge where skiers arrive; two grey horn loudspeakers hang from the cross-arm, two galvanised steel cabinets stand at its foot with a 'Betreten verboten' notice. Exact coordinates not found.",
+   "life": "Skiers stop here to take off skis; skis and poles lean against it.",
+   "details": "Seen in three different photos, so it is a permanent fixture.",
+   "model_hint": "Grey T-shaped post with a shield board and a red dot; two tiny crossed skis on top.",
+   "evidence": "photo",
+   "photo_year": 2023,
+   "confidence": "high",
+   "sources": [
+    "https://www.ischgl.com/deskline/infrastruktur/objekte/Paznauner%20Taja_100001615/100217531/image-thumb__100217531__lightbox/paznauner-taja_3_100001619.f5203d90.jpg",
+    "https://paznauner-taja.at/wp-content/uploads/2022/08/Paznauner-Taja-Ischgl-Winter-Aussen-006.jpg",
+    "https://paznauner-taja.at/wp-content/uploads/2023/03/Paznauner-Taja-Ischgl-Winter-Apres-Ski-001.jpg"
+   ]
+  },
+  {
+   "name": "Bergrestaurant Idalp / Panorama - sun deck at the hub",
+   "kind": "restaurant",
+   "lat": 46.98243,
+   "lon": 10.3175,
+   "footprint_m": [
+    97,
+    59
+   ],
+   "floors": 3,
+   "shape": "Very large long building (OSM about 3,300 m2) of stacked terraces: glass-fronted floors stepping back, a white tent-like pyramid roof in the middle, a lower flat wing to the left.",
+   "walls": {
+    "desc": "Bands of glass between grey-beige parapets, brown timber cladding on the right wing",
+    "hex": "#8a6f55"
+   },
+   "roof": {
+    "desc": "Low-pitched and flat roofs under snow, one white pyramid tent roof",
+    "shape": "flat/low hip",
+    "hex": "#e9ecef"
+   },
+   "materials": "Concrete, glass, timber; solar and heat-recovery panels on the facade (text).",
+   "signs": "'RESTAURANT IDALP' in white capitals on the dark terrace parapet.",
+   "surroundings": "Centre of the Idalp plateau beside the top stations of Silvrettabahn A1 and Fimbabahn A3; a yellow snow gun and the lift halls to the right.",
+   "life": "All day 08:30-16:00 the busiest spot of the mountain: in the official photo roughly 200 people stand and walk on the snow in front (groups meeting, skis in racks), the deck above is full. Self-service, bar, table-service 'Panorama', guest kindergarten. No regular DJ party found - music only at the Top of the Mountain concerts.",
+   "details": "Busy lunch crowd rather than a party.",
+   "model_hint": "Long stepped block with glass stripes; a permanent slow swarm of dots in front of it, thickest 11:30-13:30.",
+   "evidence": "both",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.ischgl.com/deskline/infrastruktur/objekte/Bergrestaurant%20Idalp%20-%20Panorama_100003756/100221537/image-thumb__100221537__lightbox/idalp_100163852.jpg",
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/mountain-restaurant-idalp-panorama-restaurant_infra_100003756",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Alpenhaus - red loungers and VIP terrace",
+   "kind": "restaurant",
+   "lat": 46.98207,
+   "lon": 10.31598,
+   "footprint_m": [
+    62,
+    41
+   ],
+   "floors": 2,
+   "shape": "Two joined volumes (OSM about 1,275 m2): a long flat-roofed two-storey box, and at one end a taller mono-pitch glass hall with a projecting wooden roof.",
+   "walls": {
+    "desc": "Piste side: horizontal honey-coloured larch boards; the other side: dark grey split-stone cladding with full-height glass",
+    "hex": "#c79a5b"
+   },
+   "roof": {
+    "desc": "Flat roof with a timber fascia; mono-pitch over the glass hall",
+    "shape": "flat + mono-pitch",
+    "hex": "#d9dde0"
+   },
+   "materials": "Larch, dark stone, glass.",
+   "signs": "Huge black capitals 'ALPENHAUS' (about 2 m high) across the timber facade facing the piste.",
+   "surroundings": "On the Idalp plateau about 100 m west of the Idalp restaurant, right under the Flimjochbahn B2 chairs; a yellow snow gun on a tower at its corner.",
+   "life": "A single row of about 40 RED deck loungers along the whole snow front, most occupied in sunshine; ground-floor self-service terrace, first-floor VIP lounge with its own sun terrace ('fur-clad sundeck'); fine dining, no DJ found. At dusk the glass hall glows warm yellow.",
+   "details": "Hours 08:30-16:00. Gault&Millau toque 2026.",
+   "model_hint": "Honey box with giant black letters + dark stone-and-glass wedge; a red dotted line of loungers along the foot.",
+   "evidence": "both",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.ischgl.com/deskline/infrastruktur/objekte/Alpenhaus_100006380/155811411/image-thumb__155811411__lightbox/alpenhaus-2.300-m_127975049.376d4a22.jpg",
+    "https://www.ischgl.com/deskline/infrastruktur/objekte/Alpenhaus_100006380/100227313/image-thumb__100227313__lightbox/alpenhaus-winter_100006384.f257a226.jpg",
+    "https://www.ischgl.com/deskline/infrastruktur/objekte/Alpenhaus_100006380/155811413/image-thumb__155811413__lightbox/alpenhaus-bei-nacht_100006382.f1581dc1.jpg",
+    "https://www.skisolutions.com/blog/best-ischgl-apres-ski-and-nightlife",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Pardorama - deck chairs on the ridge",
+   "kind": "restaurant",
+   "lat": 46.99124,
+   "lon": 10.32372,
+   "footprint_m": [
+    63,
+    51
+   ],
+   "floors": 3,
+   "shape": "Long three-storey glass box with a slightly tilted glass front, joined on the right to a timber-clad block and the 3-S station (OSM about 1,340 m2).",
+   "walls": {
+    "desc": "Blue-tinted mirror glass in a dark frame; the right block in red-brown horizontal timber",
+    "hex": "#3f7fa6"
+   },
+   "roof": {
+    "desc": "Flat roofs",
+    "shape": "flat",
+    "hex": "#cfd4d8"
+   },
+   "materials": "Steel, glass, timber.",
+   "signs": "White 'PARDORAMA' and 'ISCHGL.com' on a dark band above the ground floor.",
+   "surroundings": "On the Pardatschgrat ridge 2624 m, top of Pardatschgratbahn A2; the piste falls away in front.",
+   "life": "A broad apron of deck chairs and beer benches on the snow in front (roughly 150 seats in the photo), skis stuck in a line of racks; quiet panorama-and-lunch public, no music found. 08:30-16:00.",
+   "details": "Tandem paragliders take off on skis from this ridge (see paragliding item).",
+   "model_hint": "Blue glass slab + brown cube; a fan of small coloured rectangles (loungers) in front.",
+   "evidence": "both",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.ischgl.com/deskline/infrastruktur/objekte/Pardorama_100005249/108539415/image-thumb__108539415__lightbox/pardorama_103365023.5ef3af0d.jpg",
+    "https://www.ischgl.com/deskline/infrastruktur/objekte/Pardorama_100005249/108539423/image-thumb__108539423__lightbox/pardorama_103365027.ca4db84b.jpg",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Vider Alp - the sunny hut below Idalp",
+   "kind": "hut",
+   "lat": 46.98072,
+   "lon": 10.31417,
+   "footprint_m": [
+    57,
+    30
+   ],
+   "floors": 2,
+   "shape": "Large new chalet (OSM about 890 m2): a big gabled main house with an open timber-frame veranda front, a second gabled wing and a low flat extension; a fenced timber deck wraps the front.",
+   "walls": {
+    "desc": "Honey-to-brown larch: horizontal slat screens on the upper floor, rubble-stone base at ground level",
+    "hex": "#b9824e"
+   },
+   "roof": {
+    "desc": "Gable roofs, grey-brown, snow-covered in winter",
+    "shape": "gable",
+    "hex": "#6e6259"
+   },
+   "materials": "Larch, natural stone base, timber post-and-rail terrace fence.",
+   "signs": "Small white board 'VIDER ALP RESTAURANT' with green lettering on the piste side.",
+   "surroundings": "On the Viderboeden just below Idalp beside blue pistes 1/2; avalanche-fence slopes of the opposite valley side behind it.",
+   "life": "Table-service hut of Hotel Post, 10:00-16:00 (kitchen 11:00-15:30), 'crowded, very difficult to get a place'; 'top sundeck and cool bar for apres drinks'. In the winter close-up the deck has wooden tables and NO parasols up; the summer drone photo (2024) shows four RED parasols with white lettering, a red-topped bar counter and a white goat statue. Rows of coloured loungers on the snow in the distant winter photo. An ice bar is mentioned only by the earlier project file - not confirmed here.",
+   "details": "Relaxed, no DJ party evidenced.",
+   "model_hint": "Brown chalet with a slatted upper floor on a stone base and a fenced deck; 3-4 red discs as parasols on sunny days.",
+   "evidence": "both",
+   "photo_year": 2024,
+   "confidence": "medium",
+   "sources": [
+    "https://www.ischgl.com/deskline/infrastruktur/objekte/Vider%20Alp_100002075/100218311/image-thumb__100218311__lightbox/vider-alp-1_100002078.a83316f5.jpg",
+    "https://www.ischgl.com/deskline/infrastruktur/objekte/Vider%20Alp_100002075/151751159/image-thumb__151751159__lightbox/dji_20240710130440_0091_d-kopie_118806553.c51b59da.jpg",
+    "https://www.ischgl.com/deskline/infrastruktur/objekte/Vider%20Alp_100002075/100218305/image-thumb__100218305__lightbox/vider-alp_100002077.jpg",
+    "https://wanderlog.com/place/details/3141211/vider-alp",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Bergrestaurant Hoellboden - terrace with the tower pavilion bar",
+   "kind": "restaurant",
+   "lat": 46.9749,
+   "lon": 10.31196,
+   "footprint_m": [
+    37,
+    42
+   ],
+   "floors": 2,
+   "shape": "Low spreading complex (main OSM building about 890 m2 plus wings): a two-storey timber-and-stone main house on the left, a long single-storey wing on the right, and between them a big terrace with an octagonal pavilion.",
+   "walls": {
+    "desc": "Brown timber upper floor over grey stone and glass ground floor",
+    "hex": "#7b5a3c"
+   },
+   "roof": {
+    "desc": "Flat and low-pitched roofs, snow-covered; the pavilion has a cream tent-like octagonal roof with a small lantern on top",
+    "shape": "flat + octagonal tent",
+    "hex": "#e6dfcf"
+   },
+   "materials": "Timber, stone, glass.",
+   "signs": "White capitals 'RESTAURANT HOELLBODEN' on a long dark fascia below the terrace.",
+   "surroundings": "In the Hoellboden basin at the valley stations of Hoellbodenbahn C1, Hoellkarbahn C2, Sassgalunbahn C3; pistes 2, 23, 24 end here.",
+   "life": "The 'tower-gazebo' (Turmpavillon) is the outdoor bar 'for a refreshment during the day'; terrace with roughly 40 tables, a red carpet ramp leads up from the snow, long ski racks on the left; in the photo about 40 skiers cross the forecourt. Self-service + lounge; 08:30-16:00. No DJ found.",
+   "details": "Busy crossing point, people stream past all day.",
+   "model_hint": "Flat brown-grey L with a deck; one small cream octagon with a pointed top in the middle of the deck.",
+   "evidence": "both",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.ischgl.com/deskline/infrastruktur/objekte/Bergrestaurant%20H%C3%B6llboden_100002612/156079893/image-thumb__156079893__lightbox/restaurant-hollboden_137491069.jpg",
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/mountain-restaurant-hoellboden_infra_100002612",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Bergrestaurant Schwarzwand - packed deck-chair terrace",
+   "kind": "restaurant",
+   "lat": 46.96128,
+   "lon": 10.31882,
+   "footprint_m": [
+    18,
+    28
+   ],
+   "floors": 2,
+   "shape": "Compact two-storey chalet (OSM about 380 m2) with a single big gable roof, standing alone in a wide snow bowl.",
+   "walls": {
+    "desc": "White rendered ground floor, dark brown timber upper floor",
+    "hex": "#5b3d28"
+   },
+   "roof": {
+    "desc": "Gable roof, snow-covered",
+    "shape": "gable",
+    "hex": "#4a4038"
+   },
+   "materials": "Render, round-log interior, timber.",
+   "signs": "Small sign board under the gable; inside a mural of a chef tossing a pizza 'Pizzeria 1st FLOOR'.",
+   "surroundings": "About 200 m below the top of Hoellkarbahn C2, at the valley stations of Palinkopfbahn D1 and Zeblasbahn D2; a curved snow wall edges the terrace; snow-making pond behind.",
+   "life": "'When the weather is nice this is the place-to-be': in the aerial photo the snow terrace on both sides of the house is completely filled with rows of multi-coloured deck chairs - I estimate 300-400 people - and about 100 pairs of skis lie fanned out on the snow in front. Quiet sunbathing, no stage. 09:00-16:00.",
+   "details": "Ground floor Austrian self-service, first floor pizzeria.",
+   "model_hint": "Small dark chalet with two big confetti-coloured rectangles (deck chairs) left and right and a scatter of thin lines (skis) in front.",
+   "evidence": "both",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.ischgl.com/deskline/infrastruktur/objekte/Bergrestaurant%20Schwarzwand_100003275/113698283/image-thumb__113698283__lightbox/schwarzwand_105276871.1e98f58d.jpg",
+    "https://www.ischgl.com/deskline/infrastruktur/objekte/Bergrestaurant%20Schwarzwand_100003275/100220297/image-thumb__100220297__lightbox/schwarzwand_100003277.8a4f14de.jpg",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Berghotel / Berggasthof Bodenalpe - quiet hamlet at the valley floor",
+   "kind": "hut",
+   "lat": 46.96744,
+   "lon": 10.28503,
+   "footprint_m": [
+    18,
+    30
+   ],
+   "floors": 4,
+   "shape": "A little hamlet: a four-storey hotel block with a flat terrace wing, a big old barn behind it, two or three small sheds and a tiny chapel.",
+   "walls": {
+    "desc": "Hotel: white render with a large panel of honey timber cladding and timber balconies; barn: grey-brown weathered boards on a stone base",
+    "hex": "#f1efe9"
+   },
+   "roof": {
+    "desc": "Hotel: low dark roof; barn: wide gable; all under snow",
+    "shape": "flat + gable",
+    "hex": "#55504b"
+   },
+   "materials": "Render, timber, stone.",
+   "signs": "Black lettering 'Berghotel BODENALPE Restaurant' on the white facade.",
+   "surroundings": "Floor of the Fimba valley 1848 m at the valley station of Bodenalpbahn E3; pistes 36 and 40b end here; a kiosk (46.96714,10.28577) nearby.",
+   "life": "The opposite of the Taja: 11:00-15:00 lunch, a handful of guests on the roof-deck terrace, no music found. A groomed track passes the door. The chapel is pale yellow with a white snow cap, about 4 x 5 m.",
+   "details": "Skiers coming down piste 36 from the Taja pass here to the E3 chair.",
+   "model_hint": "White-and-wood block + grey barn + a tiny yellow chapel; 5-10 dots on the terrace.",
+   "evidence": "both",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.ischgl.com/deskline/infrastruktur/objekte/Berggasthof%20Bodenalpe_100004505/121100861/image-thumb__121100861__lightbox/winterbild_100004507.jpg",
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/mountain-restaurant-bodenalpe_infra_100004505",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Bergrestaurant Gampenalpe - long terrace on piste 40",
+   "kind": "restaurant",
+   "lat": 46.9533,
+   "lon": 10.2829,
+   "footprint_m": [
+    47,
+    38
+   ],
+   "floors": 1,
+   "shape": "Long low hut (OSM about 935 m2): a timber gable front on the left, a long single-storey wing to the right, an anthracite metal box dormer on the roof.",
+   "walls": {
+    "desc": "White render with light timber gable and posts",
+    "hex": "#efece6"
+   },
+   "roof": {
+    "desc": "Grey standing-seam metal, mostly under snow",
+    "shape": "gable",
+    "hex": "#6f7377"
+   },
+   "materials": "Render, timber, metal roof.",
+   "signs": "Small sign on the eaves (not legible).",
+   "surroundings": "Inner Fimba valley directly on red piste 40, about 400 m before the Gampenbahn E4 valley station; bare snow slopes with a few single trees behind.",
+   "life": "The whole length of the snow terrace is full in the photo (I estimate 250-300 seated), fenced by red sponsor banners that double as ski racks stuffed with skis. Table service, 'Vogelnest' bar, 09:30-15:30. No DJ found.",
+   "details": "Interior: fireplace, fluffy white ball lamps.",
+   "model_hint": "Long white bar with a brown gable at one end; a red ribbon fence and a strip of coloured dots along the front.",
+   "evidence": "both",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.ischgl.com/deskline/infrastruktur/objekte/Gampenalpe_100003505/155820903/image-thumb__155820903__lightbox/gampenalpe_129230627.2c301c49.jpg",
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/mountain-restaurant-gampenalpe_infra_100003505",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Ischgl Slope Food - street-food box at the Gampenbahn",
+   "kind": "restaurant",
+   "lat": 46.95695,
+   "lon": 10.28148,
+   "footprint_m": [
+    31,
+    34
+   ],
+   "floors": 1,
+   "shape": "Plain modern single-storey flat-roofed box with a deep roof overhang and a long ribbon of floor-to-ceiling windows; directly attached to the Gampenbahn E4 valley station.",
+   "walls": {
+    "desc": "White",
+    "hex": "#f4f4f2"
+   },
+   "roof": {
+    "desc": "Flat, thin white fascia",
+    "shape": "flat",
+    "hex": "#e8eaec"
+   },
+   "materials": "Render, glass.",
+   "signs": "A red rounded-square outline logo with red capitals 'ISCHGL SLOPE FOOD' on the white wall and on the glass; the neighbouring station is anthracite/grey with white 'GAMPEN E4'.",
+   "surroundings": "End of pistes 38 and 40 in the inner Fimba valley; chair E4 leaves right beside it.",
+   "life": "Quick snack stop: about 12 beer-bench sets (orange wood, green legs) on the snow and a blue-cushioned bench along the window; red banner ski racks at the piste edge; people eat burgers in ski boots and leave within 15 minutes. 09:00-16:00. Inside, the counter openings are shaped like gondola cabins numbered 19 and 63.",
+   "details": "Opened 2018.",
+   "model_hint": "White flat box with a red logo square, glued to a dark grey lift shed; a few orange bench rows.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.ischgl.com/deskline/infrastruktur/objekte/Ischgl%20Slope%20Food_100003089/155811389/image-thumb__155811389__lightbox/ischgl-slope-food_100003093.1e235942.jpg",
+    "https://www.ischgl.com/deskline/infrastruktur/objekte/Ischgl%20Slope%20Food_100003089/155820897/image-thumb__155820897__lightbox/ischgl-slope-food_129230477.be9c66a3.jpg",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Restaurant Salaas with Skyline Bar (Swiss side) - DJ terrace",
+   "kind": "restaurant",
+   "lat": 46.97004,
+   "lon": 10.353,
+   "footprint_m": [
+    35,
+    34
+   ],
+   "floors": 3,
+   "shape": "Futuristic rounded building (OSM about 680 m2): a curved, full-height glass facade sweeping around a white body, a glass-railed roof terrace, and on top a round glazed pavilion with a thin disc roof (the Skyline Bar).",
+   "walls": {
+    "desc": "White smooth body with a curved curtain of glass",
+    "hex": "#f3f5f6"
+   },
+   "roof": {
+    "desc": "Flat terraces; flying-saucer disc on the rooftop pavilion",
+    "shape": "flat + disc",
+    "hex": "#e3e6e8"
+   },
+   "materials": "Concrete, glass, steel.",
+   "signs": "None readable on the facade.",
+   "surroundings": "High bowl open to the south-east below the Greitspitz, at the valley stations of Greitspitzbahn O1 and Viderjochbahn 2; a Swiss flag (red with white cross) on a pole to the left.",
+   "life": "'Sun terrace with loungers, a burger grill and DJ EVENTS' (official); guides call it the more sophisticated alternative to the Taja with 'a rooftop DJ terrace and a champagne lounge'. In the photo: about 30 natural-wood beer-bench sets on the snow in front, a few people on the glass-railed roof. No schedule of the DJ events found. 08:30-16:30.",
+   "details": "Built 2007.",
+   "model_hint": "White curved wedge wrapped in glass with a small round glass drum and disc on top; a red-white flag.",
+   "evidence": "both",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.ischgl.com/deskline/infrastruktur/objekte/Salaas_100006488/100227477/image-thumb__100227477__lightbox/salaas_100006490.jpg",
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/salaas-mountain-restaurant_infra_100006488",
+    "https://www.sno.co.uk/blog/?p=7353",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Panorama Restaurant Sattel (Alp Trider Sattel, Swiss side)",
+   "kind": "restaurant",
+   "lat": 46.96993,
+   "lon": 10.36704,
+   "footprint_m": [
+    48,
+    39
+   ],
+   "floors": 2,
+   "shape": "Wedge-shaped hall: one huge mono-pitch roof folding down into a side wall, with a full glass gable front two storeys high.",
+   "walls": {
+    "desc": "Glass front framed by a thick brown (rust/wood-coloured) roof-and-wall band",
+    "hex": "#7a4a2e"
+   },
+   "roof": {
+    "desc": "Mono-pitch, brown edge",
+    "shape": "mono-pitch",
+    "hex": "#6b4630"
+   },
+   "materials": "Steel, glass, timber/corten-look cladding.",
+   "signs": "On the glass: 'sattel panorama' with 'bar restaurant' below, in dark violet and white.",
+   "surroundings": "On the saddle beside the top stations of the two Samnaun cable cars (L1 Twinliner, L2) and of N6.",
+   "life": "Glass-enclosed 'infinity' terrace, sports bar with live TV, cigar lounge upstairs; 08:30-16:30. Violet and warm-yellow light inside at dusk. A one-off event 'Snowquake Samnaun: DJ Big Tim live on the Alp Trider Sattel' is announced by samnaun.ch (date not given).",
+   "details": "Mostly a calm transit restaurant.",
+   "model_hint": "Brown wedge with a glowing glass face.",
+   "evidence": "both",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.ischgl.com/deskline/infrastruktur/objekte/Panorama%20Restaurant%20Sattel_100003894/144261865/image-thumb__144261865__lightbox/ansicht_116155409.1fbaa779.jpg",
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/panorama-restaurant-sattel_infra_100003894",
+    "https://www.samnaun.ch/en/news/snowquake-samnaun-dj-big-tim-live-alp-trider-sattel",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Bergrestaurant Alp Trida (La Marmotte / Dreilaendereck)",
+   "kind": "restaurant",
+   "lat": 46.97864,
+   "lon": 10.37304,
+   "footprint_m": [
+    46,
+    41
+   ],
+   "floors": 3,
+   "shape": "Big traditional mountain house (OSM about 1,290 m2): white base with four round stone arches, a glazed winter-garden floor, a dark timber gable floor above, and a little square tower with a pointed dark spire at the right corner; a broad timber terrace extends to the left.",
+   "walls": {
+    "desc": "White render and grey stone arches below, dark brown timber above",
+    "hex": "#f0eee8"
+   },
+   "roof": {
+    "desc": "Gable, dark, snow-covered; pointed pyramid spire on the tower",
+    "shape": "gable + spire",
+    "hex": "#3d342e"
+   },
+   "materials": "Render, stone, timber.",
+   "signs": "'La Marmotte' in white script on the timber gable; 'Restaurant Alp Trida' in black gothic letters on the white band.",
+   "surroundings": "Heart of the Swiss side, 2263 m, at the valley stations of Flimsattelbahn N1, Visnitzbahn N2, Alp Trida Sattelbahn N6; a grey garage building to the right.",
+   "life": "'On sunny days the large sun terrace is particularly popular'; wood-fired pizza; 08:30-16:30. The apres-ski happens at the Heavens Door bar next door (own item).",
+   "details": "Small spring-festival concert stage here in April (earlier project file).",
+   "model_hint": "White block with 4 arches, brown top and a tiny spire; a wide brown deck to the left.",
+   "evidence": "both",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.ischgl.com/deskline/infrastruktur/objekte/Alp%20Trida_100003389/100220623/image-thumb__100220623__lightbox/alp-trida-1_100003391.jpg",
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/alp-trida-mountain-restaurant_infra_100003389",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Heavens Door apres-ski bar, Alp Trida (Swiss side)",
+   "kind": "bar",
+   "lat": 46.97877,
+   "lon": 10.37353,
+   "footprint_m": [
+    27,
+    21
+   ],
+   "floors": 1,
+   "shape": "Single-storey flat-roofed bar pavilion, open along the whole front like a market stall, with a chimney block on the roof.",
+   "walls": {
+    "desc": "Red-brown horizontal timber boards",
+    "hex": "#a0522d"
+   },
+   "roof": {
+    "desc": "Flat",
+    "shape": "flat",
+    "hex": "#5a3a28"
+   },
+   "materials": "Timber, stone bar front.",
+   "signs": "A long fascia board with a mountain-panorama photo and gothic lettering 'Alptrida - Heaven's Door - Alptrida'; black sponsor boards on the walls; a metal bird (eagle) figure on the chimney.",
+   "surroundings": "Beside the big Alp Trida restaurant (lat/lon = an unnamed OSM building 40 m north-east of it, about 384 m2 - that this is the bar is my inference); wooden plank deck in front.",
+   "life": "The Swiss-side apres spot: in the photo about 25 people at 8-10 round standing tables on the deck, sitting on log-shaped stools, black loudspeakers on both front corners, a Rivella parasol foot. Sun and drinks from lunchtime; exact music times not found.",
+   "details": "Guests from Ischgl must leave in time for the Flimsattelbahn N1 (see last-lift item).",
+   "model_hint": "Low red-brown box with an open front and a long picture sign; a few standing tables.",
+   "evidence": "both",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.skiresort.com/fileadmin/_processed_/93/33/3e/e8/4c1c02013c.jpg",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/test-result/apres-ski/",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Skihaus Alp Trida (since 1934)",
+   "kind": "hut",
+   "lat": 46.97855,
+   "lon": 10.37487,
+   "footprint_m": [
+    22,
+    14
+   ],
+   "floors": 3,
+   "shape": "Tall narrow three-storey gable house of grey rubble stone, with a long lower wing whose roof edge carries a timber balcony-terrace.",
+   "walls": {
+    "desc": "Grey-brown natural stone, brown window shutters",
+    "hex": "#8a8479"
+   },
+   "roof": {
+    "desc": "Steep gable, snow-covered",
+    "shape": "gable",
+    "hex": "#4b4540"
+   },
+   "materials": "Rubble stone, timber balcony.",
+   "signs": "White board 'SKIHAUS ALP TRIDA' on the gable; long white strip 'RESTAURANT SKIHAUS ALP TRIDA' along the balcony; a blue vertical banner 'Skihaus' and a blue/yellow 'SB Schnitzel' sign; yellow awnings on the ground floor.",
+   "surroundings": "About 150 m east of the big Alp Trida restaurant; start of valley run 60; red Swiss flag on a tall pole.",
+   "life": "Traditional and quiet: fondue, a row of people on the balcony terrace, a few skis leaning at the door.",
+   "details": "",
+   "model_hint": "Grey stone tower-house with a brown balcony strip and yellow awning dashes.",
+   "evidence": "both",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.ischgl.com/deskline/infrastruktur/objekte/Skihaus%20Alp%20Trida_100002977/100219707/image-thumb__100219707__lightbox/skihutte_100002979.jpg",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Alp Bella (Swiss side)",
+   "kind": "hut",
+   "lat": 46.98588,
+   "lon": 10.38546,
+   "footprint_m": [
+    34,
+    57
+   ],
+   "floors": 1,
+   "shape": "Two low gabled alp buildings in a row with a long timber terrace on stilts in front, reached by a steel stair.",
+   "walls": {
+    "desc": "Pale stone/render with timber gables",
+    "hex": "#cfc6b8"
+   },
+   "roof": {
+    "desc": "Low gables under snow",
+    "shape": "gable",
+    "hex": "#5a524b"
+   },
+   "materials": "Stone, timber deck on steel posts.",
+   "signs": "Not legible.",
+   "surroundings": "North-east corner of the Swiss side 2380 m at the valley stations of Mullerbahn M2 / Grivaleabahn M1; Swiss flag on a pole at the terrace.",
+   "life": "'Sheltered sun terrace', chicken grill outside; small groups of skiers stopping at the stair; quiet.",
+   "details": "",
+   "model_hint": "Two pale low houses behind one long brown deck on legs; a red flag.",
+   "evidence": "both",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.ischgl.com/deskline/infrastruktur/objekte/Alp%20Bella_100004230/100222649/image-thumb__100222649__lightbox/alp-bella-1_100004232.jpg",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Schmuggler-Alm, Samnaun Dorf - end of the Duty-Free Run",
+   "kind": "restaurant",
+   "lat": 46.94171,
+   "lon": 10.35684,
+   "footprint_m": [
+    31,
+    28
+   ],
+   "floors": 2,
+   "shape": "Old-style chalet: white ground floor, dark timber upper floor with a carved balcony, wide snow-laden gable roof; a glazed umbrella-bar extension.",
+   "walls": {
+    "desc": "White render with red-and-white chevron (flame-pattern) window shutters; dark brown timber above",
+    "hex": "#f2efe9"
+   },
+   "roof": {
+    "desc": "Gable, deep eaves",
+    "shape": "gable",
+    "hex": "#4a3b30"
+   },
+   "materials": "Render, old timber.",
+   "signs": "Black gothic lettering 'Restaurant' and 'Pizzeria' on the white wall.",
+   "surroundings": "In the village at the bottom of pistes 80/81, larch trees behind.",
+   "life": "'Apres-ski from early afternoon; DJs start at 3 pm' (guide). Terrace with dark wooden tables and red tablecloths, about 60 guests in the photo, RED parasols with big WHITE polka dots (toadstool look). The umbrella bar inside has red beams, fairy lights and a DJ desk.",
+   "details": "Home-brewed 'Schmuggler beer', duty-free prices.",
+   "model_hint": "White-and-brown chalet with red zig-zag shutters and two red-white dotted parasols.",
+   "evidence": "both",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.skiresort.com/fileadmin/_processed_/c6/64/40/0f/9e7435f52d.jpg",
+    "https://www.skiresort.com/fileadmin/_processed_/76/61/1c/ce/b0b19364dd.jpg",
+    "https://www.sno.co.uk/blog/?p=7353",
+    "https://www.samnaun.ch/en/erlebnis-restaurant-schmuggleralm",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Sport Bar Samnaun (umbrella bar on the valley run)",
+   "kind": "bar",
+   "lat": null,
+   "lon": null,
+   "footprint_m": null,
+   "floors": 1,
+   "shape": "Octagonal umbrella bar ('Schirmbar') with glass side panels.",
+   "walls": {
+    "desc": "Glass",
+    "hex": "#cfd8dc"
+   },
+   "roof": {
+    "desc": "Red fabric umbrella roof with white polka dots, a small Swiss flag on the tip",
+    "shape": "octagonal umbrella",
+    "hex": "#b3202a"
+   },
+   "materials": "Steel, glass, fabric.",
+   "signs": "None seen.",
+   "surroundings": "On the valley run in Samnaun (exact coordinates not found); a floodlight mast and larches behind.",
+   "life": "'Apres starts in the morning with relaxed deck chairs; music gets louder from 3 pm.' About 30 people; black rattan lounge sofas with white cushions stand on the snow.",
+   "details": "",
+   "model_hint": "Red dotted cone on a glass octagon, black cubes (sofas) around.",
+   "evidence": "both",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.skiresort.com/fileadmin/_processed_/53/33/35/5e/c2b779911d.jpg",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/test-result/apres-ski/"
+   ]
+  },
+  {
+   "name": "Heidelberger Huette (far end of the Fimba valley)",
+   "kind": "hut",
+   "lat": 46.909728,
+   "lon": 10.259616,
+   "footprint_m": null,
+   "floors": 3,
+   "shape": "Alpine Club hut far outside the lifts; described from the project's own verify file, not re-photographed here.",
+   "walls": {
+    "desc": "White render, dark brown shutters",
+    "hex": "#f2f0ea"
+   },
+   "roof": {
+    "desc": "Dark grey low-pitched roof",
+    "shape": "gable",
+    "hex": "#4a4a4d"
+   },
+   "materials": "Render, timber.",
+   "signs": "Not checked.",
+   "surroundings": "Head of the Fimba valley 2264 m, on Swiss soil.",
+   "life": "Ski tourers and freeriders from Piz Val Gronda, snowcat/sleigh guests; no piste life.",
+   "details": "Position and look taken from mountain.json / mountain_verify.json.",
+   "model_hint": "Small white block alone in an empty valley; 2-3 dots.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "local: data-sources/research/ischgl/mountain_verify.json",
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/heidelberger-huette-lodge_infra_100003126"
+   ]
+  },
+  {
+   "name": "Top of the Mountain concert stage on the Idalp",
+   "kind": "stage",
+   "lat": 46.9822,
+   "lon": 10.3168,
+   "footprint_m": [
+    25,
+    15
+   ],
+   "floors": null,
+   "shape": "Temporary festival stage: a black truss box about 25 m wide and 12 m high with a pitched truss roof, two tall portrait LED screens left and right, black speaker line-arrays, black crowd barrier.",
+   "walls": {
+    "desc": "Black scaffolding with black-white-red banners",
+    "hex": "#1c1c1e"
+   },
+   "roof": {
+    "desc": "Black tarpaulin",
+    "shape": "truss roof",
+    "hex": "#1c1c1e"
+   },
+   "materials": "Truss, tarpaulin, LED.",
+   "signs": "The angular 'ISCHGL' logo (black/white with red G) on banners left, right and on top.",
+   "surroundings": "On the snow of the Idalp plateau next to the Idalp restaurant and Alpenhaus (lat/lon from the earlier project file, approximate).",
+   "life": "Only on concert days (Easter / spring / closing concerts on the Idalp, start 13:00): a sea of several thousand skiers in helmets fills the slope in front, stewards in yellow vests at the barrier. Not a daily event.",
+   "details": "",
+   "model_hint": "Black box with two bright screens; fill the slope in front with dots on concert days only.",
+   "evidence": "both",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.skiresort.com/fileadmin/_processed_/b2/28/81/14/bdb5bcf857.jpg",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/test-result/apres-ski/"
+   ]
+  },
+  {
+   "name": "Ski-school groups at the Idalp meeting place",
+   "kind": "life",
+   "lat": 46.9824,
+   "lon": 10.3175,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Not a building: lines of 6-10 pupils behind one instructor.",
+   "walls": {
+    "desc": "n/a",
+    "hex": null
+   },
+   "roof": {
+    "desc": "n/a",
+    "shape": "none",
+    "hex": null
+   },
+   "materials": "",
+   "signs": "Uniform colour of the instructors: NOT FOUND in any source.",
+   "surroundings": "Meeting place 'Sammelplatz Idalpe next to the mountain office of the ski school', reached by Silvrettabahn/Fimbabahn; beginner magic carpets (B9) and the guest kindergarten in the Idalp restaurant are here (lat/lon = Idalp plateau from the earlier project file).",
+   "life": "Skischule Ischgl Schneesport Akademie (since 1930) employs up to 160 instructors; children's courses 'Bambini' from 3 years. Groups gather in front of the Idalp restaurant and snake down the blue pistes in single file. Exact lesson times not found.",
+   "details": "Other schools exist (SKIINGO, Nikolaus Raggl).",
+   "model_hint": "Chains of 8 small dots following one leader dot in slow S-curves on the blue pistes around Idalp in the morning and early afternoon (times assumed, not sourced).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.checkyeti.com/de/p/1154/skischule-ischgl-schneesport-akademie",
+    "https://www.tirol.at/infrastruktur/skischule-ischgl-schneesport-akademie-buero-idalp"
+   ]
+  },
+  {
+   "name": "Speed course and public race course",
+   "kind": "life",
+   "lat": 46.9765,
+   "lon": 10.3322,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "A fenced straight lane (speed) and a gated slalom lane with timing.",
+   "walls": {
+    "desc": "n/a",
+    "hex": null
+   },
+   "roof": {
+    "desc": "n/a",
+    "shape": "none",
+    "hex": null
+   },
+   "materials": "",
+   "signs": "Piste-map legend has symbols 'Speedstrecke' and 'Rennstrecke'. Display boards: look not found.",
+   "surroundings": "skiresort.info: 'speed measurement course, free; at slope 8 at the Velillbahn (Idalp) a public race course with time measurement, free'. The OSM dump has a way named 'Rennstrecke' at 46.9765,10.3322 -> 46.9793,10.3294 (below Idjochbahn B3) - the two sources disagree on the place; lat/lon here is the OSM one.",
+   "life": "Single skiers start one after another, tuck down the lane, stop at the bottom to read the display.",
+   "details": "",
+   "model_hint": "One dot every 20 s shooting straight down a narrow fenced lane.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.skiresort.info/ski-resort/ischgl-samnaun-silvretta-arena/slope-offering/",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Ischgl Snowpark sessions and Park Base",
+   "kind": "life",
+   "lat": 46.986931,
+   "lon": 10.332441,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Strip of shaped snow over 1 km long beside piste 8: rows of white kickers (table-top jumps about 2-3 m high with a cut vertical side), boxes, tubes, a big air-bag.",
+   "walls": {
+    "desc": "n/a",
+    "hex": "#f5f7fa"
+   },
+   "roof": {
+    "desc": "n/a",
+    "shape": "none",
+    "hex": null
+   },
+   "materials": "Shaped snow; steel rails; padded poles.",
+   "signs": "A grey-and-black punching bag hanging from a curved grey steel gallows with a red padded foot (Funline photo; the bag carries a word ending 'PARK'); orange net fences along the park edge.",
+   "surroundings": "Velill slope north-east of Idalp, served by Velillbahn B1 (lat/lon from the earlier project file).",
+   "life": "'Two park areas, one funline, one bag jump, a speed line; 16 obstacles; several shapers groom daily'. Riders drop one by one; friends stand beside the kicker filming. At the park exit the PARK BASE: 'deckchairs, music and space to socialise'. The Funline has a snow tunnel, banked turns, a giant high-five hand, a xylophone and the punching bag to hit while riding.",
+   "details": "No fixed session times found.",
+   "model_hint": "Row of 3 white wedges; a dot arcs over them every 10 s; small group of dots and a few coloured deck chairs at the bottom.",
+   "evidence": "both",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.ischgl.com/en/Active/Active-Winter/Skiing-in-Ischgl/Ischgl-Snowpark",
+    "https://www.ischgl.com/002_ISCHGL/WINTER/FAMILIE_KINDER/2025_Funpark/155718797/image-thumb__155718797__hero/Ischgl_Funpark%20%287%29.fc16a9a8.jpg",
+    "https://www.ischgl.com/007_BERGBAHNEN/001_SSAG/funpark-ischgl-new/allgemeine-bilder/137287981/image-thumb__137287981__two-images-text-img2-small/Ischgl_Snowpark-2500px_03%20Kopie.a2c4aca9.jpg"
+   ]
+  },
+  {
+   "name": "Evening toboggan run Idalp -> Ischgl (Monday and Thursday)",
+   "kind": "life",
+   "lat": 46.9824785,
+   "lon": 10.3169493,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "A 7 km groomed track, about 950 m drop, from the Silvrettabahn top station (Idalp) to the village.",
+   "walls": {
+    "desc": "n/a",
+    "hex": null
+   },
+   "roof": {
+    "desc": "n/a",
+    "shape": "none",
+    "hex": null
+   },
+   "materials": "Groomed corduroy snow; classic wooden sledges with steel-shod runners.",
+   "signs": "None.",
+   "surroundings": "Start at the Silvrettabahn A1 top station (coordinates = OSM station node), finish above the village church.",
+   "life": "Mon + Thu 19:00-20:30 (the Silvrettabahn runs only for sledgers then), season mid-December to early April (2026/27: 13 Dec - 4 Apr, extra dates around Christmas). Sledges are hired at Silvretta Sports in the top station and returned at the end of the run. In the dusk photos: single sledges and small trains of 4-5 sledgers in file, a pink-violet sky, LAMP POSTS about 6 m high with warm orange lights at intervals of roughly 50-80 m (my estimate), each post wrapped in a red crash pad at the base. The run is CLOSED to sledges by day.",
+   "details": "",
+   "model_hint": "After dark light a dotted line of orange lamps down the run and send little pairs of dots sliding down it, Mon/Thu only; gondola cabins lit.",
+   "evidence": "both",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/night-toboggan-run-ischgl_infra_100005274",
+    "https://www.ischgl.com/deskline/infrastruktur/objekte/Nachtrodelbahn%20Ischgl_100005274/100225039/image-thumb__100225039__lightbox/nachtrodeln_ischgl-33_sm.jpg_100005278.jpg",
+    "https://www.ischgl.com/deskline/infrastruktur/objekte/Nachtrodelbahn%20Ischgl_100005274/100225037/image-thumb__100225037__lightbox/nachtrodeln_ischgl-24_sm.jpg_100005277.jpg",
+    "https://www.tyrol.com/activities/sport/tobogganing/toboggan-runs/night-toboggan-run-ischgl"
+   ]
+  },
+  {
+   "name": "Rescue helicopter 'Robin 3' (Schenk Air) and the Idalp first-aid station",
+   "kind": "life",
+   "lat": 46.98042,
+   "lon": 10.31591,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Twin-engine rescue helicopter with skids fitted with snow pads.",
+   "walls": {
+    "desc": "Body RED with a big YELLOW diagonal band along the cabin and tail boom (yellow about #f4c81e), red swirl logo on the yellow, white registration 'OE-XCS', small red-white-red flag on the fin",
+    "hex": "#d8211e"
+   },
+   "roof": {
+    "desc": "n/a",
+    "shape": "none",
+    "hex": null
+   },
+   "materials": "n/a",
+   "signs": "Registration OE-XCS; Schenk Air swirl logo.",
+   "surroundings": "Base: helipad 'Idalpe' (OSM 46.98042,10.31591) next to the 'Pisten- & Rettungsdienst' (46.98065,10.31652) on the Idalp.",
+   "life": "The first-aid station 'together with the piste rescue centre forms the first link of the rescue chain' and is part of the Robin 3 helicopter base. Flight frequency not published. Helicopter type is not stated by the source.",
+   "details": "Piste rescuers and snowmobiles: numbers and colours not found.",
+   "model_hint": "Red-yellow helicopter parked on a round pad at Idalp; now and then it lifts, flies to a piste point, hovers, returns (frequency is a modelling choice).",
+   "evidence": "both",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/schenk-air-idalp-first-aid-station_infra_100006440",
+    "https://www.ischgl.com/deskline/infrastruktur/objekte/Schenk%20Air%20-%20Erstversorgungsstation%20Idalp_100006440/100227413/image-thumb__100227413__lightbox/schenk-air_100006442.jpg",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "Piste bashers at dusk and avalanche blasting",
+   "kind": "life",
+   "lat": null,
+   "lon": null,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Tracked snow groomers working after closing.",
+   "walls": {
+    "desc": "Colour NOT FOUND",
+    "hex": null
+   },
+   "roof": {
+    "desc": "n/a",
+    "shape": "none",
+    "hex": null
+   },
+   "materials": "",
+   "signs": "None.",
+   "surroundings": "Whole area; machines are kept in heated garages.",
+   "life": "Pistes close at 16:30 (17:00 from 28 March); 'skiing after the slopes close is prohibited and dangerous due to avalanche blasting and piste preparation'. Fleet: 27 machines in the Ischgl area, 36 with Samnaun (company newsletter 2013; the earlier project file also says 36 groomers every night), 460-510 hp, GPS snow-depth measurement in all machines. Avalanche control uses remote blasting systems (about 100 installations per the earlier project file); blasting times are not published.",
+   "details": "",
+   "model_hint": "From 16:45 let pairs of small boxes with two white headlight cones crawl up the empty pistes leaving corduroy stripes; on snowy mornings before opening flash a small puff at 2-3 ridge masts (timing assumed).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.ischgl.com/en/winter/operating-times-prices",
+    "https://service.kappl.com/media/ischgl/ssag_bilder/seilbahnzeitungen-PDF/4.%20Ausgabe%20Silvrettabahn%20Pistenbewalzung.2013.pdf",
+    "https://www.wko.at/oe/transport-verkehr/seilbahnen/ischgl--ressourcenschonung-auf-allen-ebenen",
+    "https://arc.lib.montana.edu/snow-science/item/2525"
+   ]
+  },
+  {
+   "name": "Tandem paragliders from the Pardatschgrat",
+   "kind": "life",
+   "lat": 46.990762,
+   "lon": 10.323888,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Two-person paragliders launched on skis from the piste.",
+   "walls": {
+    "desc": "Wing colours NOT FOUND",
+    "hex": null
+   },
+   "roof": {
+    "desc": "n/a",
+    "shape": "none",
+    "hex": null
+   },
+   "materials": "",
+   "signs": "None.",
+   "surroundings": "Take-off: 'directly from the piste at the Pardatschgrat' (lat/lon = ridge point from the earlier project file). Winter landing place: not stated.",
+   "life": "Operator Twinfly (Mathon): 'start directly with your skis, take off'; only in good weather; passengers 15-100 kg. Number of flights per day not found.",
+   "details": "",
+   "model_hint": "On clear days 1-2 small arcs (wings) with two dots drift slowly from the Pardatschgrat down towards the valley.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://ischgl.com/en/plan-your-trip/ischgl-a-z/twinfly-paragliding-tandem-flights_infra_100002823",
+    "https://www.paznaun-ischgl.com/en/paragliding-in-paznaun_activity_100178235"
+   ]
+  },
+  {
+   "name": "Smugglers' Round (Schmugglerrunde) checkpoints",
+   "kind": "life",
+   "lat": null,
+   "lon": null,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "App-tracked circuit, no gates.",
+   "walls": {
+    "desc": "n/a",
+    "hex": null
+   },
+   "roof": {
+    "desc": "n/a",
+    "shape": "none",
+    "hex": null
+   },
+   "materials": "",
+   "signs": "Physical checkpoint signs: NOT FOUND (checkpoints are shown in the app).",
+   "surroundings": "Start/finish at the Fimbabahn A3 valley station in Ischgl or the Twinliner L1 in Samnaun; checkpoints are at lift stations.",
+   "life": "All checkpoints of one circuit (gold/silver/bronze) must be passed in the right order within one day; no marks for speed. Visually it is just skiers pausing at lift stations with phones out.",
+   "details": "",
+   "model_hint": "No object needed.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.ischgl.com/media/ischgl/ssag_bilder/schmugglerrunde/pdfneu/gold.pdf",
+    "https://www.ischgl.com/en/Active/Active-Winter/Smugglers-Circuit"
+   ]
+  },
+  {
+   "name": "Last-lift rush (15:30-16:30)",
+   "kind": "life",
+   "lat": 46.97864,
+   "lon": 10.37304,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "A funnel of skiers at the lift gates.",
+   "walls": {
+    "desc": "n/a",
+    "hex": null
+   },
+   "roof": {
+    "desc": "n/a",
+    "shape": "none",
+    "hex": null
+   },
+   "materials": "",
+   "signs": "None.",
+   "surroundings": "Alp Trida (Flimsattelbahn N1 back to Ischgl; lat/lon = Alp Trida restaurant) and the Samnaun cable-car valley station; on the Ischgl side the Taja lifts E1/E2.",
+   "life": "Official warning: guests from Ischgl must be at the Samnaun cable-car valley station by 15:45 to catch the Flimsattel connection before 16:00 (16:10 / 16:30 from 28 March); after closing the two villages are linked only by road (bus/taxi). Ischgl side: most lifts until 16:00, Bodenalp chair 16:15, Hoellbodenbahn and Schwarzwasserlift 16:30, Piz Val Gronda 15:30; gondolas down until 17:00.",
+   "details": "",
+   "model_hint": "Between 15:30 and 16:00 thicken the dot queues at N1 and at the Taja lifts; after 16:30 no dots on the pistes.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.ischgl.com/en/winter/operating-times-prices"
+   ]
+  }
+ ],
+ "general": [
+  {
+   "fact": "The party 'every day at 15:00 next to piste 37' is the Paznauner Taja (also spelled Thaya/Thaja), 46.9715 N 10.2925 E, about 2000 m. Evidence: piste 37 passes about 45 m from the hut in ischgl_runs.json; DJs daily from about 13:30 to the 16:00 closing; OSM note 'angesagteste Partyhuette in Ischgl'. Confidence high; no source literally names piste 37.",
+   "sources": [
+    "local: data-sources/osm/ischgl_runs.json",
+    "https://www.sno.co.uk/blog/?p=7353",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/test-result/apres-ski/",
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "fact": "Evidenced brands at the Taja: Erdinger Weissbraeu (round badge on the DJ tower and hut, 'Erdinger Urweisse' boards) and Red Bull (can-shaped standing tables). Moet, Aperol, champagne showers, confetti: NOT evidenced.",
+   "sources": [
+    "https://paznauner-taja.at/wp-content/uploads/2023/03/Paznauner-Taja-Ischgl-Winter-Aussen-005.jpg",
+    "https://www.ischgl.com/deskline/infrastruktur/objekte/Paznauner%20Taja_100001615/100217523/image-thumb__100217523__hero-map/paznauner-taja_1_100001617.2a609d17.jpg"
+   ]
+  },
+  {
+   "fact": "Austrian-side mountain restaurants close at 16:00 (Bodenalpe 15:00, Gampenalpe 15:30), Swiss-side ones at 16:30; so mountain life ends abruptly at 16:00-16:30 and moves to the village apres bars.",
+   "sources": [
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/paznauner-taja-lodge_infra_100001615",
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/salaas-mountain-restaurant_infra_100006488"
+   ]
+  },
+  {
+   "fact": "Apart from the Taja, music on the mountain is documented only for: Salaas ('DJ events', rooftop DJ terrace), Heavens Door bar at Alp Trida (apres bar with loudspeakers), the Snowpark 'Park Base' (music + deckchairs), and at the Swiss valley end the Schmuggler-Alm (DJs from 15:00) and Sport Bar Samnaun (louder from 15:00). Idalp, Alpenhaus, Pardorama, Vider Alp, Hoellboden, Schwarzwand, Bodenalpe, Gampenalpe, Slope Food, Sattel, Skihaus, Alp Bella: sun-terrace life without a documented DJ.",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/test-result/apres-ski/",
+    "https://www.sno.co.uk/blog/?p=7353",
+    "https://www.ischgl.com/en/Active/Active-Winter/Skiing-in-Ischgl/Ischgl-Snowpark"
+   ]
+  },
+  {
+   "fact": "Recognisable terrace furniture by venue (photos): Taja = white closed giant parasols + Red Bull can tables + orange beer benches; Alpenhaus = one row of red loungers; Schwarzwand = two blocks of multi-coloured deck chairs; Gampenalpe and Slope Food = red banner fences used as ski racks; Vider Alp = red parasols (summer photo); Schmuggler-Alm and Sport Bar Samnaun = red parasols with white polka dots; Salaas = plain wooden beer benches and a Swiss flag.",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/test-result/apres-ski/",
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/alpenhaus-mountain-restaurant_infra_100006380"
+   ]
+  },
+  {
+   "fact": "Footprints are axis-aligned bounding boxes of the OSM building polygons (east-west x north-south, metres), not true length x width; floors are counted from photos.",
+   "sources": [
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "fact": "NOT FOUND: night skiing or regular night ski shows on the Ischgl mountain (only the Mon/Thu evening toboggan run); crowd counts for the Taja; the Taja DJ weekly programme; a photo of an actual ice-block bar at the Taja; uniform colours of ski schools, piste rescue and groomers; the look of speed-check displays and Smugglers' Round checkpoints; snowmobile use.",
+   "sources": [
+    "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/night-toboggan-run-ischgl_infra_100005274"
+   ]
+  }
+ ]
+}

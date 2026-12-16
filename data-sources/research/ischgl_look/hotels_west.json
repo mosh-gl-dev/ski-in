@@ -1,0 +1,3082 @@
+{
+ "topic": "Hotels of Ischgl - western and central village (Pasnatsch / Silvrettaplatz to the parish church), plus the named hotels further east",
+ "researched": "2026-12-15",
+ "method": "Positions, addresses and footprints: computed from the OpenStreetMap dump on disk (tourism=hotel|guest_house|apartment with lon <= 10.2925, i.e. up to just east of the parish church at lon 10.2914; node-mapped hotels were matched to the building polygon that contains them). Looks: photos downloaded from hotel websites, Wikimedia Commons and one tour operator (sno.co.uk) and read by the researcher; every colour is a reading from a photo with a best-guess hex. Text facts from hotel pages. 'evidence' says photo/text/both; 'photo_year' is the year in the file name or upload path (null = unknown). Entries with evidence 'text' and null look come from OSM only. Unknowns are null.",
+ "items": [
+  {
+   "name": "Davo Lais",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.008588,
+   "lon": 10.281582,
+   "footprint_m": [
+    14.9,
+    13.9
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Pischweg 5",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM way/209395162 (tourism=apartment); building way/209395162; outline area 186 m2 with 8 corners; address Pischweg 5; stars tag None. Website: https://davo-lais.at/",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/209395162",
+    "https://davo-lais.at/"
+   ]
+  },
+  {
+   "name": "Hotel Apart collina",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.008034,
+   "lon": 10.281869,
+   "footprint_m": [
+    16.5,
+    11.0
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Paznaunweg 6",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/12431420725 (tourism=hotel); building way/209395164; outline area 181 m2 with 4 corners; address Paznaunweg 6; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/12431420725"
+   ]
+  },
+  {
+   "name": "Hotel Verwall",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.007037,
+   "lon": 10.282752,
+   "footprint_m": [
+    39.9,
+    21.2
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Dorfstraße 125",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/12389782996 (tourism=hotel); building way/85346097; outline area 841 m2 with 4 corners; address Dorfstraße 125; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/12389782996"
+   ]
+  },
+  {
+   "name": "Apart Kleinhans",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.007231,
+   "lon": 10.282966,
+   "footprint_m": [
+    13.8,
+    12.3
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Dorfstraße 119",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/12389782994 (tourism=apartment); building way/209224182; outline area 136 m2 with 6 corners; address Dorfstraße 119; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/12389782994"
+   ]
+  },
+  {
+   "name": "Hotel Kristall",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.007249,
+   "lon": 10.283124,
+   "footprint_m": [
+    16.1,
+    15.4
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Dorfstraße 117",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/12389782995 (tourism=hotel); building way/209224181; outline area 246 m2 with 7 corners; address Dorfstraße 117; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/12389782995"
+   ]
+  },
+  {
+   "name": "Haus Kaiser",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.007112,
+   "lon": 10.28317,
+   "footprint_m": [
+    18.4,
+    14.6
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Dorfstraße 121",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/12389782993 (tourism=apartment); building way/209224183; outline area 268 m2 with 5 corners; address Dorfstraße 121; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/12389782993"
+   ]
+  },
+  {
+   "name": "Hotel Montanara",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.006668,
+   "lon": 10.283223,
+   "footprint_m": [
+    40.6,
+    29.2
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Dorfstraße 123",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM way/85346039 (tourism=hotel); building way/85346039; outline area 660 m2 with 12 corners; address Dorfstraße 123; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/85346039"
+   ]
+  },
+  {
+   "name": "Hotel Garni Schmid",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.007614,
+   "lon": 10.283638,
+   "footprint_m": [
+    27.7,
+    13.9
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Dorfstraße 111",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM way/85346028 (tourism=hotel); building way/85346028; outline area 385 m2 with 4 corners; address Dorfstraße 111; stars tag 3. Website: https://www.schmid-ischgl.at",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/85346028",
+    "https://www.schmid-ischgl.at"
+   ]
+  },
+  {
+   "name": "Hotel Schlosshof",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.007254,
+   "lon": 10.283724,
+   "footprint_m": [
+    31.8,
+    20.4
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Pasnatschweg 8",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM way/209224203 (tourism=hotel); building way/209224203; outline area 647 m2 with 4 corners; address Pasnatschweg 8; stars tag 4. Website: https://schlosshof-ischgl.at/",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/209224203",
+    "https://schlosshof-ischgl.at/"
+   ]
+  },
+  {
+   "name": "Hotel Garni Tanzer",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.007446,
+   "lon": 10.283933,
+   "footprint_m": [
+    21.0,
+    13.1
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Dorfstraße 109",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/12731524572 (tourism=hotel); building way/209224179; outline area 234 m2 with 6 corners; address Dorfstraße 109; stars tag 3. Website: https://tanzer-ischgl.at/",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/12731524572",
+    "https://tanzer-ischgl.at/"
+   ]
+  },
+  {
+   "name": "Pension Zangerl",
+   "ref": null,
+   "kind": "guest_house",
+   "lat": 47.007623,
+   "lon": 10.28425,
+   "footprint_m": [
+    19.0,
+    14.3
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Dorfstraße 107",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/508401361 (tourism=guest_house); building way/85346074; outline area 268 m2 with 4 corners; address Dorfstraße 107; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/508401361"
+   ]
+  },
+  {
+   "name": "Hotel-Garni Zangerl",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0079,
+   "lon": 10.284609,
+   "footprint_m": [
+    20.5,
+    19.0
+   ],
+   "floors": 4,
+   "shape": "Classic Paznaun house with a round corner bay tower (small pointed cap) and a wide gable.",
+   "walls": {
+    "desc": "white render with grey stucco/sgraffito ornament bands and salmon-pink window surrounds",
+    "hex": "#f3f1ec"
+   },
+   "roof": {
+    "desc": "gable with deep eaves, dark brown carved timber",
+    "shape": "gable",
+    "hex": "#4b3528"
+   },
+   "materials": "render, dark-brown carved timber balcony, arched ground-floor windows",
+   "signs": "'Hotel-Garni Zangerl' in script on the first-floor band",
+   "surroundings": "Dorfstrasse 101, Pasnatsch (west) end of the village.",
+   "details": "OSM way/85346094 (tourism=hotel); building way/85346094; outline area 390 m2 with 4 corners; address Dorfstraße 101; stars tag None. Floors counted from the photo (OSM has no building:levels here).",
+   "model_hint": "White box 20x19 m, 3 floors + attic, brown gable roof, white cylinder at one corner.",
+   "evidence": "photo",
+   "photo_year": 2023,
+   "confidence": "high",
+   "sources": [
+    "https://hotel-zangerl.at/wp-content/uploads/2023/02/Hotel_Pension_Zangerl_Ischgl_Ansicht.jpg",
+    "https://www.openstreetmap.org/way/85346094"
+   ]
+  },
+  {
+   "name": "Hotel Seiblishof",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.007582,
+   "lon": 10.285057,
+   "footprint_m": [
+    46.9,
+    21.6
+   ],
+   "floors": 5,
+   "shape": "Has a ROUND tower with a glass/lattice DOME on top (lit gold at night).",
+   "walls": {
+    "desc": "yellow render",
+    "hex": "#e6c56a"
+   },
+   "roof": {
+    "desc": "glazed dome on the tower; main roof not seen",
+    "shape": "dome + gable",
+    "hex": "#b9a36a"
+   },
+   "materials": "render, glass dome",
+   "signs": "vertical letters 'SEIBLISHOF' with stars down the tower",
+   "surroundings": "Pasnatschweg 1, Pasnatsch, beside the Maria Schnee chapel.",
+   "details": "Night photo only. OSM node/919587339 (tourism=hotel); building way/209395151; outline area 475 m2 with 11 corners; address Pasnatschweg 1; stars tag None. Floors counted from the photo (OSM has no building:levels here).",
+   "model_hint": "Yellow cylinder 5 floors with a half-sphere cap, attached to a gabled box.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://static1.sno.co.uk/images/accom/v7/wtu/t1399-1.jpg",
+    "https://www.sno.co.uk/ski-holidays/hotel-seiblishof_11496/",
+    "https://www.openstreetmap.org/way/209395151"
+   ]
+  },
+  {
+   "name": "Victoria",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.007969,
+   "lon": 10.285202,
+   "footprint_m": [
+    21.1,
+    14.7
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Maria Schnee Weg 2",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM way/209395154 (tourism=hotel); building way/209395154; outline area 277 m2 with 6 corners; address Maria Schnee Weg 2; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/209395154"
+   ]
+  },
+  {
+   "name": "Hotel Salnerhof",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.008515,
+   "lon": 10.285284,
+   "footprint_m": [
+    40.1,
+    31.3
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Dorfstraße 98",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM way/209395182 (tourism=hotel); building way/209395182; outline area 990 m2 with 17 corners; address Dorfstraße 98; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/209395182"
+   ]
+  },
+  {
+   "name": "Hotel Garni Idhof (photo shows the house lettered Schoenruh)",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.007754,
+   "lon": 10.285313,
+   "footprint_m": [
+    16.8,
+    14.2
+   ],
+   "floors": 3,
+   "shape": "Chalet house: white lower floors, dark brown boarded upper storey and gable.",
+   "walls": {
+    "desc": "cream-white render, dark brown timber upper part",
+    "hex": "#f1ebdd"
+   },
+   "roof": {
+    "desc": "gable, dark brown",
+    "shape": "gable",
+    "hex": "#4a3328"
+   },
+   "materials": "render, timber, white terrace parapet",
+   "signs": "'Schoenruh' in white script on the brown gable",
+   "surroundings": "Maria Schnee Weg 4, Pasnatsch.",
+   "details": "The photo on idhof.at shows a house lettered 'Schoenruh'; it is not certain that this is the mapped Idhof building. OSM way/209395159 (tourism=apartment); building way/209395159; outline area 238 m2 with 4 corners; address Maria Schnee Weg 4; stars tag None. Floors counted from the photo (OSM has no building:levels here).",
+   "model_hint": "White box 17x14 m, 2 floors, brown attic floor and gable.",
+   "evidence": "photo",
+   "photo_year": 2020,
+   "confidence": "low",
+   "sources": [
+    "https://idhof.at/wp-content/uploads/2020/05/Schoenruh-Aussen.jpg",
+    "https://www.openstreetmap.org/way/209395159"
+   ]
+  },
+  {
+   "name": "Gramaser",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.008161,
+   "lon": 10.285482,
+   "footprint_m": [
+    29.4,
+    22.4
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Dorfstraße 97",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/2968327530 (tourism=hotel); building way/209395181; outline area 630 m2 with 6 corners; address Dorfstraße 97; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/2968327530"
+   ]
+  },
+  {
+   "name": "Hotel Garni Alpenblick",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.007158,
+   "lon": 10.285484,
+   "footprint_m": [
+    14.6,
+    11.4
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Innerer Kapellenweg 1",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/13765604133 (tourism=hotel); building way/209395149; outline area 166 m2 with 7 corners; address Innerer Kapellenweg 1; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/13765604133"
+   ]
+  },
+  {
+   "name": "Hotel Albona (4*)",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.008697,
+   "lon": 10.285785,
+   "footprint_m": [
+    34.5,
+    24.4
+   ],
+   "floors": 4,
+   "shape": "Villa-like block on a long one-storey base that follows the street; a polygonal corner bay; open timber gable.",
+   "walls": {
+    "desc": "cream-white render with pale terracotta/peach window surrounds and arches",
+    "hex": "#f3ede2"
+   },
+   "roof": {
+    "desc": "gable roof with deep eaves on reddish-brown timber trusses, open balcony in the gable",
+    "shape": "gable",
+    "hex": "#8b4d2b"
+   },
+   "materials": "render, red-brown timber (windows, gable), black wrought-iron balcony railings",
+   "signs": "'ALBONA' in dark serif capitals twice on the base band (with 'HOTEL ****'); painted coat of arms with a fir tree on the side wall",
+   "surroundings": "Dorfstrasse 96, north side, opposite Trofana Royal; Hotel Salnerhof (98) to the west, Hotel Lasalt (94) and Ischglerhof (92) to the east.",
+   "details": "Arched ground-floor windows; pairs of arched windows with peach frames on the left part. OSM way/209395180 (tourism=hotel); building way/209395180; outline area 658 m2 with 5 corners; address Dorfstraße 96; stars tag 4. Floors counted from the photo (OSM has no building:levels here).",
+   "model_hint": "Cream base box 34x24 m (1 floor) + smaller 3-floor box, red-brown gable prism; chamfered corner bay.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://albona-ischgl.at/assets/hotel-aussenansicht-6dm3FiIu.webp",
+    "https://www.openstreetmap.org/way/209395180"
+   ]
+  },
+  {
+   "name": "Hotel Garni Waldschloessl",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.00704,
+   "lon": 10.285839,
+   "footprint_m": [
+    25.3,
+    17.2
+   ],
+   "floors": 5,
+   "shape": "Tall narrow chalet with stacked rounded balconies/bays under a broad dark roof.",
+   "walls": {
+    "desc": "yellow-ochre render with cream balcony bands",
+    "hex": "#e2bd62"
+   },
+   "roof": {
+    "desc": "gable, dark brown timber underside",
+    "shape": "gable",
+    "hex": "#4a382c"
+   },
+   "materials": "render, timber",
+   "signs": null,
+   "surroundings": "Innerer Kapellenweg 3, on the slope above Pasnatsch.",
+   "details": "Small photo. OSM way/209395157 (tourism=hotel); building way/209395157; outline area 431 m2 with 4 corners; address Innerer Kapellenweg 3; stars tag None. Floors counted from the photo (OSM has no building:levels here).",
+   "model_hint": "Ochre box 25x17 m, 5 floors, dark gable roof.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.waldschloessl.at/waldschloessl.jpg",
+    "https://www.openstreetmap.org/way/209395157"
+   ]
+  },
+  {
+   "name": "Hotel Lasalt",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.008872,
+   "lon": 10.28601,
+   "footprint_m": [
+    29.0,
+    12.8
+   ],
+   "floors": 5,
+   "shape": "Modern flat-roofed block with long horizontal balcony bands (the image is a computer visualisation on the hotel site).",
+   "walls": {
+    "desc": "grey render / panels with white balcony slabs",
+    "hex": "#8c8c8c"
+   },
+   "roof": {
+    "desc": "flat",
+    "shape": "flat",
+    "hex": "#d9d9d9"
+   },
+   "materials": "render, glass railings",
+   "signs": null,
+   "surroundings": "Dorfstrasse 94, north side between Albona and Ischglerhof.",
+   "details": "The only exterior image found is a rendering (social-media card); a 2024 guest review calls the rooms dated, so the modern look may be a planned rebuild - treat as uncertain. OSM way/209395178 (tourism=hotel); building way/209395178; outline area 370 m2 with 4 corners; address Dorfstraße 94; stars tag None. Floors counted from the photo (OSM has no building:levels here).",
+   "model_hint": "Grey box 29x13 m, 5 floors, flat roof, white balcony lines.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://lasalt.at/__l5e/assets-v1/f4d2687c-1ccc-4e5b-b68d-20247502cba5/lasalt-social-1200x630.webp",
+    "https://www.openstreetmap.org/way/209395178"
+   ]
+  },
+  {
+   "name": "Corinna",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.007314,
+   "lon": 10.286266,
+   "footprint_m": [
+    18.4,
+    15.9
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Äußerer Kapellenweg 4",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/2269889406 (tourism=hotel); building way/85346092; outline area 291 m2 with 4 corners; address Äußerer Kapellenweg 4; stars tag None. Website: http://www.corinna.ischgl.com/index.html",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/2269889406",
+    "http://www.corinna.ischgl.com/index.html"
+   ]
+  },
+  {
+   "name": "Hotel Casa Sulai",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.007781,
+   "lon": 10.286436,
+   "footprint_m": [
+    32.5,
+    19.5
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Maria Schnee Weg 12",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/12389782999 (tourism=hotel); building way/85346102; outline area 523 m2 with 6 corners; address Maria Schnee Weg 12; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/12389782999"
+   ]
+  },
+  {
+   "name": "Alpenhotel Ischglerhof (4* Superior) - conversion 2026",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.009018,
+   "lon": 10.286447,
+   "footprint_m": [
+    43.0,
+    35.2
+   ],
+   "floors": 5,
+   "shape": "NEW design (visualisations): gable-fronted chalet block with a slim round stone tower at the entrance, a second white round tower with a dark conical roof and curved balconies on a corner, and a ROOFTOP POOL with sun deck cut into the roof.",
+   "walls": {
+    "desc": "ground floor: light grey rubble stone (#b9b2a6) with a row of arched windows; upper floors: grey-brown weathered timber boarding with vertical timber fins",
+    "hex": "#9a8571"
+   },
+   "roof": {
+    "desc": "anthracite standing-seam metal, steep gables; flat pool terrace in the middle",
+    "shape": "gable + roof terrace + cone",
+    "hex": "#2e2e31"
+   },
+   "materials": "rubble stone, old-wood cladding, anthracite metal balcony fronts, glass gable",
+   "signs": "'ISCHGLERHOF' in white capitals on a curved stone band above the entrance",
+   "surroundings": "Dorfstrasse 92, north side, opposite Trofana Royal / Trofana Alm; Hotel Lasalt (94) to the west, Maria Theresia (90) to the east.",
+   "details": "IMPORTANT: the only current images on the hotel site are AI-assisted visualisations of the conversion works (the site says so and promises real photos; offers start January 2027). The look before 2026 was not captured. Pool water colour #3aa6b8. OSM way/209395177 (tourism=hotel); building way/209395177; outline area 1155 m2 with 8 corners; address Dorfstraße 92; stars tag None. Floors counted from the photo (OSM has no building:levels here).",
+   "model_hint": "Stone-grey base slab, timber-brown box of 3 floors, anthracite gable prism with a turquoise rectangle on top; white cylinder with dark cone at one corner.",
+   "evidence": "both",
+   "photo_year": 2026,
+   "confidence": "medium",
+   "sources": [
+    "https://www.ischglerhof.at/wp-content/uploads/2026/08/fassade2_1800.jpg",
+    "https://www.ischglerhof.at/wp-content/uploads/2026/08/aussen1_1800.jpg",
+    "https://www.ischglerhof.at/",
+    "https://www.openstreetmap.org/way/209395177"
+   ]
+  },
+  {
+   "name": "Zalwonder",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.012011,
+   "lon": 10.286641,
+   "footprint_m": [
+    33.7,
+    18.4
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": null,
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/6796839632 (tourism=hotel); building way/209398897; outline area 598 m2 with 8 corners; address None; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/6796839632"
+   ]
+  },
+  {
+   "name": "Hotel Trofana Royal (5* Superior)",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.008567,
+   "lon": 10.286506,
+   "footprint_m": [
+    52.1,
+    36.5
+   ],
+   "floors": 6,
+   "shape": "Large multi-wing complex (main building 1996/97, west wing 1999, south wing later) wrapped around an inner courtyard with an outdoor pool; the street front is a stack of big Tyrolean chalet gables, each with projecting rounded bay 'towers'.",
+   "walls": {
+    "desc": "ivory-white smooth render with white stucco bands; rounded bays also white",
+    "hex": "#f3ecdd"
+   },
+   "roof": {
+    "desc": "wide low-pitched gable roofs with very deep eaves on ornate carved honey-brown timber trusses (snow covered in all photos; covering not visible - dark grey assumed); one small steep slate-dark turret roof with two weathervanes on the west part",
+    "shape": "multiple gables + small pointed turret",
+    "hex": "#4a4440"
+   },
+   "materials": "render, carved timber (balconies, gable trusses), white balustrade parapets with hexagon medallions on the ground-floor terrace, glass winter-garden",
+   "signs": "white fascia over the entrance: 'TROFANA ROYAL' in dark serif capitals with an orange sun emblem, under it five stars and 'SUPERIOR'; dark-blue vertical flags with a gold emblem at the street",
+   "surroundings": "South side of Dorfstrasse (no. 95) at the west end of the pedestrian centre; Trofana Alm (old-timber chalet, Dorfstrasse 91) directly east on the same side, then Schlosshotel; Hotel Albona (96) and Ischglerhof (92) opposite on the north side; the valley run ends behind it.",
+   "details": "Balconies: honey-brown carved timber (hex #a8672e) alternating with white arched loggias (2-3 arches per floor). Two full-height rounded bays with brown-framed window bands and a round oculus under the gable. Ground floor is a long one-storey cream plinth with brown-framed square windows and a roof terrace with white parapet. Street lamps: green cast-iron twin lanterns. Courtyard: turquoise outdoor pool and a small glass pavilion with a dark pyramid roof. Text: Gasthof Trofana 1977, Trofana Royal opened 1996/97, west wing 1999, 214 beds since 2009, 2,500 m2 spa renewed 2014 and 2025; 'Trofana Suites' (10 suites) announced for December 2026 at a separate central site. OSM way/209395179 (tourism=hotel); building way/209395179; outline area 1817 m2 with 13 corners; address Dorfstraße 95; stars tag 5. Floors counted from the photo (OSM has no building:levels here).",
+   "model_hint": "Long cream box (1 floor) as plinth; on it 3-4 white boxes of 4 floors each topped by wide brown-edged gable prisms facing the street; add white half-cylinders (bays) up the fronts and brown balcony strips; one small dark pyramid turret.",
+   "evidence": "both",
+   "photo_year": 2023,
+   "confidence": "high",
+   "sources": [
+    "https://www.trofana-royal.at/uploads/tx_bh/130/tr-royal_hotel_aussenaufnahmen_winter_010_2023.jpg",
+    "https://www.trofana-royal.at/uploads/tx_bh/126/tr-royal_hotel_aussenaufnahmen_winter_008_2022.jpg",
+    "https://www.trofana-royal.at/uploads/tx_bh/134/tr-royal_hotel_aussenaufnahmen_winter_012_2025.jpg",
+    "https://www.trofana-royal.at/en/resort/the-trofana-royal/",
+    "https://www.openstreetmap.org/way/209395179"
+   ]
+  },
+  {
+   "name": "Alpenhotel Erika",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.007501,
+   "lon": 10.286555,
+   "footprint_m": [
+    34.7,
+    14.4
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Äußerer Kapellenweg 6",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/13545149709 (tourism=hotel); building way/85346080; outline area 500 m2 with 4 corners; address Äußerer Kapellenweg 6; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/13545149709"
+   ]
+  },
+  {
+   "name": "Hotel Mirabell",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.012011,
+   "lon": 10.286641,
+   "footprint_m": [
+    33.7,
+    18.4
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": null,
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/6796792276 (tourism=hotel); building way/209398897; outline area 598 m2 with 8 corners; address None; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/6796792276"
+   ]
+  },
+  {
+   "name": "Maria Theresia",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.009088,
+   "lon": 10.286819,
+   "footprint_m": [
+    25.1,
+    19.2
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Dorfstraße 90",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM way/209395175 (tourism=hotel); building way/209395175; outline area 479 m2 with 5 corners; address Dorfstraße 90; stars tag None. Website: https://www.maria-theresia-ischgl.at/",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/209395175",
+    "https://www.maria-theresia-ischgl.at/"
+   ]
+  },
+  {
+   "name": "Urezza",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.009274,
+   "lon": 10.287059,
+   "footprint_m": [
+    33.8,
+    15.5
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Dorfstraße 88",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM way/209395172 (tourism=hotel); building way/209395172; outline area 522 m2 with 5 corners; address Dorfstraße 88; stars tag 4.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/209395172"
+   ]
+  },
+  {
+   "name": "Hotel Seespitz (4* Superior)",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.008739,
+   "lon": 10.287304,
+   "footprint_m": [
+    28.9,
+    25.3
+   ],
+   "floors": 5,
+   "shape": "Wide multi-wing chalet complex: a long eaves-on wing plus a gable wing, joined at a ROUND corner tower with a conical roof; flat-roofed service wing on the west; one-storey terrace base along the street.",
+   "walls": {
+    "desc": "warm beige/greige render",
+    "hex": "#cdbfa6"
+   },
+   "roof": {
+    "desc": "broad gable roofs (snow covered; dark brown timber edges), conical tower roof",
+    "shape": "gables + cone",
+    "hex": "#4b3a2e"
+   },
+   "materials": "render, dark brown timber balconies and gable boarding (#4a3426), stone base",
+   "signs": "'Hotel SEESPITZ' in gold letters on the dark canopy band above the terrace; separate 'HOTEL GARAGE' sign over the garage entrance",
+   "surroundings": "Dorfstrasse 81, south side, between Schlosshotel (85, west/uphill) and Hotel Tirol (77, east); a round fountain/planter on the forecourt; a dark stone-clad shop building with letter signs to its west.",
+   "details": "Aerial dusk photo (file name suggests a 2021/22 shoot). Tower has window bands on each of 4 floors. OSM node/5252049651 (tourism=hotel); building way/209395169; outline area 611 m2 with 7 corners; address Dorfstraße 81; stars tag 4. Floors counted from the photo (OSM has no building:levels here).",
+   "model_hint": "Beige L of two boxes (5 floors) with dark balcony stripes, big gable roofs, a cylinder + cone at the inner corner, low terrace slab in front.",
+   "evidence": "photo",
+   "photo_year": 2022,
+   "confidence": "medium",
+   "sources": [
+    "https://www.seespitz-ischgl.com/fileadmin/files/Bilder/Hotel/DJI_0956-HDR__Brandnamic.jpg",
+    "https://www.openstreetmap.org/way/209395169"
+   ]
+  },
+  {
+   "name": "Hotel Pazanella",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0093,
+   "lon": 10.287344,
+   "footprint_m": [
+    22.1,
+    16.2
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Dorfstraße 86",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM way/86669611 (tourism=hotel); building way/86669611; outline area 355 m2 with 4 corners; address Dorfstraße 86; stars tag 4. Website: https://pazanella.at/",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/86669611",
+    "https://pazanella.at/"
+   ]
+  },
+  {
+   "name": "Gidis Hof",
+   "ref": null,
+   "kind": "guest_house",
+   "lat": 47.009822,
+   "lon": 10.287415,
+   "footprint_m": [
+    23.8,
+    14.6
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Bodenweg 3",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM way/86669610 (tourism=guest_house); building way/86669610; outline area 347 m2 with 4 corners; address Bodenweg 3; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/86669610"
+   ]
+  },
+  {
+   "name": "Garni Pazze Nova",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.009533,
+   "lon": 10.287488,
+   "footprint_m": [
+    24.7,
+    11.1
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Dorfstraße 82",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM way/86669618 (tourism=apartment); building way/86669618; outline area 251 m2 with 4 corners; address Dorfstraße 82; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/86669618"
+   ]
+  },
+  {
+   "name": "Garni Edelweiss",
+   "ref": null,
+   "kind": "guest_house",
+   "lat": 47.014046,
+   "lon": 10.287584,
+   "footprint_m": [
+    25.5,
+    17.9
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Brandweg 18",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM way/209398910 (tourism=guest_house); building way/209398910; outline area 394 m2 with 11 corners; address Brandweg 18; stars tag None. Website: https://edelweiss-ischgl.at/index.htm",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/209398910",
+    "https://edelweiss-ischgl.at/index.htm"
+   ]
+  },
+  {
+   "name": "Fortuna",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.009688,
+   "lon": 10.287623,
+   "footprint_m": [
+    17.5,
+    16.9
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Dorfstraße 76",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM way/86669614 (tourism=hotel); building way/86669614; outline area 279 m2 with 6 corners; address Dorfstraße 76; stars tag None. Website: https://fortuna-ischgl.at/",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/86669614",
+    "https://fortuna-ischgl.at/"
+   ]
+  },
+  {
+   "name": "Sporthotel Almhof",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.010072,
+   "lon": 10.287684,
+   "footprint_m": [
+    42.6,
+    22.8
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Bodenweg 1",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM way/86669605 (tourism=hotel); building way/86669605; outline area 745 m2 with 22 corners; address Bodenweg 1; stars tag 4.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/86669605"
+   ]
+  },
+  {
+   "name": "Garni Val Gronda",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.009524,
+   "lon": 10.287793,
+   "footprint_m": [
+    18.1,
+    15.8
+   ],
+   "floors": 4,
+   "shape": "Simple white house, gable to the street.",
+   "walls": {
+    "desc": "white render with pale yellow painted window surrounds",
+    "hex": "#f6f4ef"
+   },
+   "roof": {
+    "desc": "gable with deep eaves, ochre-yellow painted verge boards",
+    "shape": "gable",
+    "hex": "#5a4a3e"
+   },
+   "materials": "render, balconies with red flower boxes",
+   "signs": "'Garni Val Gronda' in grey script on the wall",
+   "surroundings": "Dorfstrasse 78, north side near Silvrettaplatz.",
+   "details": "OSM way/86669621 (tourism=apartment); building way/86669621; outline area 272 m2 with 6 corners; address Dorfstraße 78; stars tag None. Floors counted from the photo (OSM has no building:levels here).",
+   "model_hint": "White box 18x16 m, 4 floors, gable roof.",
+   "evidence": "photo",
+   "photo_year": 2021,
+   "confidence": "high",
+   "sources": [
+    "https://val-gronda.at/wp-content/uploads/2021/08/Valgronda-Haus-5-1024x1024.jpg",
+    "https://www.openstreetmap.org/way/86669621"
+   ]
+  },
+  {
+   "name": "Schlosshotel Ischgl (5* Superior; formerly Schlosshotel Romantica)",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.008427,
+   "lon": 10.2878,
+   "footprint_m": [
+    40.8,
+    35.8
+   ],
+   "floors": 5,
+   "shape": "Compact 'castle' block on the slope above Dorfstrasse, roughly square footprint with a lower wing to the west; every corner and several fronts are rounded bays; two slim pointed turrets rise from the roof.",
+   "walls": {
+    "desc": "ivory / off-white smooth render, rounded bays in the same colour",
+    "hex": "#efe9da"
+   },
+   "roof": {
+    "desc": "dark grey-brown standing-seam metal, hipped/gabled with deep eaves on honey timber rafters; two conical turret spires in copper-brown metal with finials",
+    "shape": "hipped + gables + 2 cones",
+    "hex": "#4b433d"
+   },
+   "materials": "render, honey-coloured timber eaves and gable boarding, black wrought-iron balcony railings, natural grey stone retaining wall",
+   "signs": "'SCHLOSS LOUNGE' in metal letters on a dark panel set into the grey stone terrace wall on the piste side",
+   "surroundings": "Dorfstrasse 85, south side, standing higher than the street right beside the end of the valley run (piste on its west/south side); Champagnerhuette / Romantic Huettn and Schlosslounge at its foot; Hotel Seespitz (81) to the north-east, Trofana Alm / Trofana Royal to the west.",
+   "details": "Each floor has arcaded loggias (segmental arches on slim white columns) with black iron railings - not timber balconies (the 2009 Commons photo still showed dark red-brown wooden balconies, so the facade was re-styled since). Cylindrical bays with brown-framed window bands. A low dark-metal pavilion roof (lounge) in front on the terrace. Parish church spire visible about 300 m to the east. OSM way/209395171 (tourism=hotel); building way/209395171; outline area 1330 m2 with 7 corners; address Dorfstraße 85; stars tag None. Floors counted from the photo (OSM has no building:levels here).",
+   "model_hint": "Ivory box 5 floors with ivory cylinders at the corners, thin dark roof slab with brown edge, two small brown cones on top; grey stone podium wall in front.",
+   "evidence": "photo",
+   "photo_year": 2024,
+   "confidence": "high",
+   "sources": [
+    "https://schlosshotel.schlosshotel-ischgl.com/wp-content/uploads/2024/12/SHI_Aussen-Sommer_1800x1200_0004_C-Hannes-Niederkofler_HQ-6938.webp",
+    "https://schlosshotel.schlosshotel-ischgl.com/wp-content/uploads/2024/12/SHI_Aussen-Sommer_1800x1200_0000_C-Hannes-Niederkofler_HQ-7217.webp",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2009_romantichutten.jpg",
+    "https://www.openstreetmap.org/way/209395171"
+   ]
+  },
+  {
+   "name": "Apartments Brandhof & Brandhof Lodge",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.014088,
+   "lon": 10.287854,
+   "footprint_m": [
+    15.3,
+    9.7
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Brandweg 16",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM way/209398907 (tourism=apartment); building way/209398907; outline area 148 m2 with 4 corners; address Brandweg 16; stars tag None. Website: https://brandhof-ischgl.at/",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/209398907",
+    "https://brandhof-ischgl.at/"
+   ]
+  },
+  {
+   "name": "Winkler",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.009386,
+   "lon": 10.287862,
+   "footprint_m": [
+    20.6,
+    12.6
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Dorfstraße 80",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/4507296573 (tourism=apartment); building way/86669599; outline area 258 m2 with 4 corners; address Dorfstraße 80; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/4507296573"
+   ]
+  },
+  {
+   "name": "Ischgl Living",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.012799,
+   "lon": 10.288018,
+   "footprint_m": [
+    28.4,
+    11.3
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Trisannaweg 2",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/6796829125 (tourism=apartment); building way/209398912; outline area 319 m2 with 4 corners; address Trisannaweg 2; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/6796829125"
+   ]
+  },
+  {
+   "name": "Hotel Tirol (alpin spa)",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.009222,
+   "lon": 10.288547,
+   "footprint_m": [
+    46.5,
+    29.8
+   ],
+   "floors": 5,
+   "shape": "Building with a CURVED (quarter-round) street front under a curved roof edge; lower one-storey shop/restaurant wings on both sides; a second, longer chalet wing behind.",
+   "walls": {
+    "desc": "white render on the ground floor with a row of small arched windows; upper floors: grey polished granite piers (#8d8f92) between glazing, honey-brown timber balconies",
+    "hex": "#e8e4dc"
+   },
+   "roof": {
+    "desc": "curved roof edge with a laminated honey-brown timber fascia following the round front (snow covered - covering not visible)",
+    "shape": "curved edge over round front, gable behind",
+    "hex": "#8a5a2e"
+   },
+   "materials": "granite cladding, timber balconies and fascia, anthracite glazing frames, render",
+   "signs": "white band over the entrance: 'Hotel Tirol alpin spa' with a blue mountain logo and four stars; grey shop fascia 'boards & ski for rent'; weathervane on the roof",
+   "surroundings": "Dorfstrasse 77, south side, directly under the Silvrettabahn line (cabins pass a few metres above the roof); Hotel Garni Montana (75) and Yscla (73) to the east, Hotel Seespitz (81) to the west, Silvrettaplatz just across the street to the north.",
+   "details": "Photo is from the hotel gallery uploaded 2018 - check for later changes. OSM way/209395137 (tourism=hotel); building way/209395137; outline area 1223 m2 with 18 corners; address Dorfstraße 77; stars tag None. Floors counted from the photo (OSM has no building:levels here).",
+   "model_hint": "White base box; on it a quarter-cylinder of 4 floors with alternating grey piers and brown balcony bands, capped by a thin curved brown slab; long gabled box behind.",
+   "evidence": "photo",
+   "photo_year": 2018,
+   "confidence": "medium",
+   "sources": [
+    "https://www.tirol-ischgl.at/wp-content/uploads/2018/09/tirol001.jpg",
+    "https://www.openstreetmap.org/way/209395137"
+   ]
+  },
+  {
+   "name": "24 Steps",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.010316,
+   "lon": 10.288549,
+   "footprint_m": [
+    16.0,
+    14.8
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Silvrettaplatz 3",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM way/86669624 (tourism=hotel); building way/86669624; outline area 235 m2 with 4 corners; address Silvrettaplatz 3; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/86669624"
+   ]
+  },
+  {
+   "name": "Astoria",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.010129,
+   "lon": 10.288776,
+   "footprint_m": [
+    22.1,
+    21.2
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Silvrettaplatz 5",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM way/86669626 (tourism=hotel); building way/86669626; outline area 467 m2 with 4 corners; address Silvrettaplatz 5; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/86669626"
+   ]
+  },
+  {
+   "name": "Hotel Ferienglueck (+ Nikos Hexenkueche in front)",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.009885,
+   "lon": 10.288932,
+   "footprint_m": [
+    29.0,
+    18.3
+   ],
+   "floors": 5,
+   "shape": "Rebuilt modern chalet block on the south-east side of Silvrettaplatz: two stone-faced lower floors with a curved corner, upper floors under a steep gable facing the square.",
+   "walls": {
+    "desc": "lower two floors and stair core: pale grey-beige natural-stone tiles (#d9d4c8); upper floors: warm yellow-ochre render with white panels",
+    "hex": "#e3c27a"
+   },
+   "roof": {
+    "desc": "anthracite/black tile or shingle roof, steep gable with a glass-railed loggia in the gable, small dormers",
+    "shape": "gable",
+    "hex": "#2f2e30"
+   },
+   "materials": "stone tile cladding, render, glass and thin metal balcony railings, large dark-framed windows",
+   "signs": "'hotel ferienglueck' in dark lower-case letters with an orange square emblem on the curved stone band above the first floor; red script neon 'Hexenkueche' on the hut roof",
+   "surroundings": "Silvrettaplatz 7, directly opposite (south-east of) the Silvrettabahn valley station forecourt; Hotel Silvretta (old-timber cladding) adjoins on the south/right; Hotel Astoria (Silvrettaplatz 5) on the north/left.",
+   "details": "CHANGED: in 2009 it was a honey-brown timber-clad chalet with carved balconies; current photos show the new stone-and-render building described here. In front stands the one-storey Hexenkueche apres-ski hut: weathered grey wooden shingle roof, timber front, witch figure on the roof, standing tables and ski racks on the square. OSM way/86669612 (tourism=hotel); building way/86669612; outline area 530 m2 with 4 corners; address Silvrettaplatz 7; stars tag None. Floors counted from the photo (OSM has no building:levels here).",
+   "model_hint": "Pale-stone box 29x18 m (2 floors) with a rounded corner, yellow box (2 floors) above, black gable prism; small grey-roofed hut in front.",
+   "evidence": "photo",
+   "photo_year": 2024,
+   "confidence": "high",
+   "sources": [
+    "https://www.ferienglueck.at/fileadmin/_processed_/2/3/csm_Au%C3%9Fenansicht_3_1565e30941.webp",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2009_hexenkuche.jpg",
+    "https://www.openstreetmap.org/way/86669612"
+   ]
+  },
+  {
+   "name": "Hotel Garni Montana",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.009357,
+   "lon": 10.289001,
+   "footprint_m": [
+    18.1,
+    18.0
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Dorfstraße 75",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM way/209395166 (tourism=hotel); building way/209395166; outline area 325 m2 with 4 corners; address Dorfstraße 75; stars tag 3. Website: http://www.montana-ischgl.com/",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/209395166",
+    "http://www.montana-ischgl.com/"
+   ]
+  },
+  {
+   "name": "Sport- und Genusshotel Silvretta (5*, ex Sporthotel Silvretta)",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.009652,
+   "lon": 10.289141,
+   "footprint_m": [
+    45.7,
+    17.4
+   ],
+   "floors": 5,
+   "shape": "Long slab along Dorfstrasse / the south edge of Silvrettaplatz with a big chalet roof; semicircular entrance canopy on the street.",
+   "walls": {
+    "desc": "sun-burnt recycled old timber (grey-brown planks and squared logs) over a light natural-stone ground floor",
+    "hex": "#8a6a4c"
+   },
+   "roof": {
+    "desc": "dark anthracite roof with several dormers and roof windows, deep eaves",
+    "shape": "gable with dormers",
+    "hex": "#33312f"
+   },
+   "materials": "old-wood cladding, anthracite metal balcony railings, granite columns, glass entrance, arched timber door",
+   "signs": "semicircular anthracite canopy band: 'SILVRETTA' in thin silver capitals under a line-drawn mountain silhouette with five stars",
+   "surroundings": "Dorfstrasse 74, north side; Hotel Ferienglueck / Hexenkueche immediately north-west on Silvrettaplatz, Kuhstall apres-ski hut at its base, Hotel Yscla (73) across the street, Hotel Mondin (70) next east. Silvrettabahn cables pass overhead.",
+   "details": "CHANGED: the 2009 look (salmon-pink render, painted stripe friezes, glazed round corner tower, gold 'SPORTHOTEL' letters) is gone; current photos show old-timber cladding (site relaunched 2022 as 5-star 'Sport- und Genusshotel'). A wall decoration of hanging cow-bells on black brackets above the entrance. Whole-building view only seen obliquely (in the Ferienglueck photo) - floors and roof are a medium-confidence reading. OSM way/86669584 (tourism=hotel); building way/86669584; outline area 655 m2 with 17 corners; address Dorfstraße 74; stars tag 5. Floors counted from the photo (OSM has no building:levels here).",
+   "model_hint": "Brown-grey timber box 45x17 m, 4 floors over a pale stone ground floor, anthracite gable roof with small dormers; grey half-cylinder canopy on the street side.",
+   "evidence": "photo",
+   "photo_year": 2024,
+   "confidence": "medium",
+   "sources": [
+    "https://sporthotel-silvretta.at/wp-content/uploads/2024/10/hotel.jpg",
+    "https://www.ferienglueck.at/fileadmin/_processed_/2/3/csm_Au%C3%9Fenansicht_3_1565e30941.webp",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2009_kuhstall.jpg",
+    "https://www.openstreetmap.org/way/86669584"
+   ]
+  },
+  {
+   "name": "Germania",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.012103,
+   "lon": 10.28924,
+   "footprint_m": [
+    27.5,
+    20.1
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Persuttweg 3",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/322900357 (tourism=hotel); building way/85346037; outline area 538 m2 with 4 corners; address Persuttweg 3; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/322900357"
+   ]
+  },
+  {
+   "name": "Hotel Yscla (Gasthof Yscla, Stueva restaurant)",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.009514,
+   "lon": 10.289341,
+   "footprint_m": [
+    30.4,
+    18.5
+   ],
+   "floors": 4,
+   "shape": "Two joined houses along the south side of Dorfstrasse: a long eaves-on wing and a taller gable-fronted house with an arched doorway.",
+   "walls": {
+    "desc": "white render covered with grey-beige sgraffito ornament (wave bands under each floor, scrollwork, an emblem, corner quoins)",
+    "hex": "#ece8dc"
+   },
+   "roof": {
+    "desc": "dark roof, gabled, with a shaped (baroque-curved) gable/dormer front",
+    "shape": "gable",
+    "hex": "#3c3836"
+   },
+   "materials": "render with sgraffito, dark timber balconies and wrought-iron railings",
+   "signs": "painted capitals 'GASTHOF YSCLA' on the gable front",
+   "surroundings": "Dorfstrasse 73, south side, opposite Hotel Silvretta (74); Hotel Garni Montana (75) and Hotel Tirol (77) to the west; the Silvrettabahn cabins cross above the street here.",
+   "details": "Flower boxes and a pair of antlers on the long wing; five-arm street lantern in front. Only an OLD photo (2009) was obtained - the hotel site could not be reached, so a later repaint is possible. OSM way/86669622 (tourism=hotel); building way/86669622; outline area 477 m2 with 8 corners; address Dorfstraße 73; stars tag None. Floors counted from the photo (OSM has no building:levels here).",
+   "model_hint": "White box 30x18 m, 4 floors, dark gable roof; paint grey horizontal ornament bands at each floor line.",
+   "evidence": "photo",
+   "photo_year": 2009,
+   "confidence": "medium",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2009_town2.jpg",
+    "https://www.openstreetmap.org/way/86669622"
+   ]
+  },
+  {
+   "name": "Helvetia",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.01152,
+   "lon": 10.289363,
+   "footprint_m": [
+    20.8,
+    16.4
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Persuttweg 8",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/4507296570 (tourism=hotel); building way/209398936; outline area 305 m2 with 6 corners; address Persuttweg 8; stars tag 3.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/4507296570"
+   ]
+  },
+  {
+   "name": "Hotel Persura",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0091,
+   "lon": 10.289429,
+   "footprint_m": [
+    29.7,
+    17.2
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Persuraweg 17",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/12497570780 (tourism=hotel); building way/155811400; outline area 509 m2 with 4 corners; address Persuraweg 17; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/12497570780"
+   ]
+  },
+  {
+   "name": "Hotel Mondin",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.010048,
+   "lon": 10.289445,
+   "footprint_m": [
+    49.0,
+    25.2
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Dorfstraße 70",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM way/246635052 (tourism=hotel); building way/246635052; outline area 1020 m2 with 9 corners; address Dorfstraße 70; stars tag None. Website: https://www.mondin-ischgl.at/",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/246635052",
+    "https://www.mondin-ischgl.at/"
+   ]
+  },
+  {
+   "name": "Arosa",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.011271,
+   "lon": 10.289415,
+   "footprint_m": [
+    17.5,
+    13.5
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Persuttweg 10",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/4507296571 (tourism=hotel); building way/209398902; outline area 236 m2 with 6 corners; address Persuttweg 10; stars tag 4.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/4507296571"
+   ]
+  },
+  {
+   "name": "Apart Vereina",
+   "ref": null,
+   "kind": "guest_house",
+   "lat": 47.012672,
+   "lon": 10.289473,
+   "footprint_m": [
+    18.2,
+    16.6
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Bachweg 2",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/508409038 (tourism=guest_house); building way/85346044; outline area 262 m2 with 8 corners; address Bachweg 2; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/508409038"
+   ]
+  },
+  {
+   "name": "Funtana",
+   "ref": null,
+   "kind": "guest_house",
+   "lat": 47.01256,
+   "lon": 10.289608,
+   "footprint_m": [
+    18.2,
+    12.9
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Bachweg 4",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM way/85346056 (tourism=guest_house); building way/85346056; outline area 235 m2 with 4 corners; address Bachweg 4; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/85346056"
+   ]
+  },
+  {
+   "name": "Mutta",
+   "ref": null,
+   "kind": "guest_house",
+   "lat": 47.012895,
+   "lon": 10.289726,
+   "footprint_m": [
+    24.2,
+    18.1
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Bachweg 1",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM way/246635061 (tourism=guest_house); building way/246635061; outline area 422 m2 with 9 corners; address Bachweg 1; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/246635061"
+   ]
+  },
+  {
+   "name": "Luf Lodges",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.010657,
+   "lon": 10.289836,
+   "footprint_m": [
+    17.2,
+    11.2
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Persuttweg 20",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM way/1484935916 (tourism=apartment); building way/1484935916; outline area 193 m2 with 4 corners; address Persuttweg 20; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/1484935916"
+   ]
+  },
+  {
+   "name": "Alpenflora",
+   "ref": null,
+   "kind": "guest_house",
+   "lat": 47.012506,
+   "lon": 10.290185,
+   "footprint_m": [
+    61.9,
+    20.9
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Bachweg 3",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/1838724890 (tourism=guest_house); building way/173046489; outline area 881 m2 with 17 corners; address Bachweg 3; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/1838724890"
+   ]
+  },
+  {
+   "name": "Binta",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.012318,
+   "lon": 10.290012,
+   "footprint_m": [
+    18.5,
+    16.6
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Bachweg 10",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM way/85346083 (tourism=apartment); building way/85346083; outline area 307 m2 with 4 corners; address Bachweg 10; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/85346083"
+   ]
+  },
+  {
+   "name": "Haus Enzian",
+   "ref": null,
+   "kind": "guest_house",
+   "lat": 47.011387,
+   "lon": 10.290072,
+   "footprint_m": [
+    13.4,
+    12.0
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Angerli 1",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/12728438899 (tourism=guest_house); building way/209398898; outline area 159 m2 with 4 corners; address Angerli 1; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/12728438899"
+   ]
+  },
+  {
+   "name": "Hotel Christine (4*)",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.010494,
+   "lon": 10.290185,
+   "footprint_m": [
+    54.9,
+    23.1
+   ],
+   "floors": 5,
+   "shape": "White block with a full-height ROUNDED corner (stacked curved balconies) and a barrel-vaulted dormer on top; one-storey shop base wrapping the corner.",
+   "walls": {
+    "desc": "bright white render",
+    "hex": "#f6f5f2"
+   },
+   "roof": {
+    "desc": "mansard-like roof with arched/eyebrow dormers (snow covered; dark edges)",
+    "shape": "mansard with round dormers",
+    "hex": "#55504c"
+   },
+   "materials": "render, white metal balcony railings, large shop windows",
+   "signs": "'Hotel **** Christine' in gold script on the canopy; shop lettering 'ZEGG & CERLATI' in black capitals and a 'ROLEX' panel (jeweller in the base)",
+   "surroundings": "Dorfstrasse 68, north side at the bend where the lane climbs; the end of the valley run / snow slope with red safety netting is directly across the street to the west; Hotel Post across the street to the east; a stone-clad modern building adjoins on the right.",
+   "details": "Looks like an urban white hotel rather than a chalet. Photo from the hotel's 2022 picture set. OSM node/13614433195 (tourism=hotel); building way/1484935914; outline area 1052 m2 with 21 corners; address Dorfstraße 68; stars tag None. Floors counted from the photo (OSM has no building:levels here).",
+   "model_hint": "White box 5 floors with a white quarter-cylinder corner and a half-cylinder dormer on the roof; white one-storey base with shop windows.",
+   "evidence": "photo",
+   "photo_year": 2022,
+   "confidence": "high",
+   "sources": [
+    "https://www.hotel-christine.at/fileadmin/userdaten/Bilder_2022/Hotel/Aussenaufnahmen/hotel-christine-winter-sonne.jpg",
+    "https://www.openstreetmap.org/way/1484935914"
+   ]
+  },
+  {
+   "name": "Apart Forum",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.011683,
+   "lon": 10.290201,
+   "footprint_m": [
+    20.4,
+    14.9
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Angerli 5",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/6708181812 (tourism=apartment); building way/209398927; outline area 288 m2 with 5 corners; address Angerli 5; stars tag None. Website: https://www.apartforum-ischgl.at/",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/6708181812",
+    "https://www.apartforum-ischgl.at/"
+   ]
+  },
+  {
+   "name": "Apart Loba (Bauernkueche Loba)",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.012165,
+   "lon": 10.290304,
+   "footprint_m": [
+    20.6,
+    19.7
+   ],
+   "floors": 3,
+   "shape": "Old Paznaun farmhouse: white masonry ground floor, upper floors of dark sun-burnt log timber, shallow gable roof.",
+   "walls": {
+    "desc": "white render below, dark red-brown old timber above",
+    "hex": "#6b3f28"
+   },
+   "roof": {
+    "desc": "shallow gable, wide eaves",
+    "shape": "gable",
+    "hex": "#4a3a30"
+   },
+   "materials": "log timber, render, carved balcony with flower boxes, a crucifix on the gable",
+   "signs": "'Bauernkueche' in Fraktur and an oval hanging sign 'Loba'",
+   "surroundings": "Bachweg 12, north of Dorfstrasse near Trofana Alpin.",
+   "details": "OSM way/209398904 (tourism=apartment); building way/209398904; outline area 289 m2 with 8 corners; address Bachweg 12; stars tag None. Floors counted from the photo (OSM has no building:levels here).",
+   "model_hint": "White slab + dark-brown box + low gable prism.",
+   "evidence": "photo",
+   "photo_year": 2021,
+   "confidence": "high",
+   "sources": [
+    "https://loba-ischgl.at/wp-content/uploads/2021/06/Haus-Loba2-1.jpg",
+    "https://www.openstreetmap.org/way/209398904"
+   ]
+  },
+  {
+   "name": "Trofana Alpin",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.011946,
+   "lon": 10.29031,
+   "footprint_m": [
+    28.4,
+    25.7
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Bachweg 14",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM way/209398905 (tourism=hotel); building way/209398905; outline area 670 m2 with 8 corners; address Bachweg 14; stars tag None. Website: https://www.trofana-alpin.com/",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/209398905",
+    "https://www.trofana-alpin.com/"
+   ]
+  },
+  {
+   "name": "Stefanie",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.012506,
+   "lon": 10.290185,
+   "footprint_m": [
+    61.9,
+    20.9
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": null,
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/4507296566 (tourism=hotel); building way/173046489; outline area 881 m2 with 17 corners; address None; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/4507296566"
+   ]
+  },
+  {
+   "name": "Alt Paznaun",
+   "ref": null,
+   "kind": "guest_house",
+   "lat": 47.011138,
+   "lon": 10.290439,
+   "footprint_m": [
+    25.3,
+    17.2
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Dorfstraße 60",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/7022739198 (tourism=guest_house); building way/246634730; outline area 366 m2 with 11 corners; address Dorfstraße 60; stars tag None. Website: https://www.alt-paznaun.at/",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/7022739198",
+    "https://www.alt-paznaun.at/"
+   ]
+  },
+  {
+   "name": "Alpenperle",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.011415,
+   "lon": 10.2906,
+   "footprint_m": [
+    13.9,
+    11.9
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Dorfstraße 52",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/6797487368 (tourism=apartment); building way/209398928; outline area 166 m2 with 4 corners; address Dorfstraße 52; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/6797487368"
+   ]
+  },
+  {
+   "name": "Alphotel Salner",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.011594,
+   "lon": 10.290552,
+   "footprint_m": [
+    24.7,
+    21.1
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Dorfstraße 50",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/4507296565 (tourism=hotel); building way/86669595; outline area 388 m2 with 4 corners; address Dorfstraße 50; stars tag 4. Website: https://www.salner.at/",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/4507296565",
+    "https://www.salner.at/"
+   ]
+  },
+  {
+   "name": "Hotel Garni Villa Mark",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.009504,
+   "lon": 10.290508,
+   "footprint_m": [
+    24.6,
+    16.4
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Persuraweg 7",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/5382558822 (tourism=hotel); building way/155811415; outline area 311 m2 with 8 corners; address Persuraweg 7; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/5382558822"
+   ]
+  },
+  {
+   "name": "Central",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.011862,
+   "lon": 10.290536,
+   "footprint_m": [
+    20.2,
+    15.2
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Dorfstraße 44",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/4507296559 (tourism=hotel); building way/209398924; outline area 298 m2 with 5 corners; address Dorfstraße 44; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/4507296559"
+   ]
+  },
+  {
+   "name": "Trisanna",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.012689,
+   "lon": 10.290574,
+   "footprint_m": [
+    36.8,
+    15.9
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Dorfstraße 28",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/4507296555 (tourism=hotel); building way/173046639; outline area 523 m2 with 6 corners; address Dorfstraße 28; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/4507296555"
+   ]
+  },
+  {
+   "name": "Chesa Monte",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.01242,
+   "lon": 10.290691,
+   "footprint_m": [
+    23.4,
+    17.0
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Dorfstraße 30",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/1838725067 (tourism=hotel); building way/173046582; outline area 372 m2 with 4 corners; address Dorfstraße 30; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/1838725067"
+   ]
+  },
+  {
+   "name": "Appartements am dorfplatzl",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.01199,
+   "lon": 10.29076,
+   "footprint_m": [
+    11.8,
+    11.0
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Dorfstraße 42",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/4507296558 (tourism=apartment); building way/209398923; outline area 129 m2 with 5 corners; address Dorfstraße 42; stars tag None. Website: https://www.amdorfplatz.com/",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/4507296558",
+    "https://www.amdorfplatz.com/"
+   ]
+  },
+  {
+   "name": "Hotel Angelika",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.011525,
+   "lon": 10.290854,
+   "footprint_m": [
+    18.5,
+    15.7
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Dorfstraße 59",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM way/209398931 (tourism=hotel); building way/209398931; outline area 261 m2 with 7 corners; address Dorfstraße 59; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/209398931"
+   ]
+  },
+  {
+   "name": "Gletscherblick B&B",
+   "ref": null,
+   "kind": "guest_house",
+   "lat": 47.011227,
+   "lon": 10.290864,
+   "footprint_m": [
+    21.1,
+    12.6
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Kirchenweg 12",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/1838724437 (tourism=guest_house); building way/86669597; outline area 246 m2 with 7 corners; address Kirchenweg 12; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/1838724437"
+   ]
+  },
+  {
+   "name": "Hotel Sonne (4* Superior)",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.011844,
+   "lon": 10.290968,
+   "footprint_m": [
+    23.0,
+    12.2
+   ],
+   "floors": 5,
+   "shape": "Compact rectangular block on Dorfstrasse with the gable to the street; attic floor set back behind a dark glass band; adjoining round-bayed older wing on the left.",
+   "walls": {
+    "desc": "white / light greige render with a full-height field of vertical pale larch battens on the front and a panel of brown timber cladding on the left third",
+    "hex": "#e9e4da"
+   },
+   "roof": {
+    "desc": "gable roof with deep eaves and exposed honey-coloured timber rafters and struts; anthracite metal fascia band and dark glass parapet below it",
+    "shape": "gable",
+    "hex": "#4a4543"
+   },
+   "materials": "render, larch battens, old-wood cladding, anthracite metal bands above the ground floor and below the attic, pale stone ground floor",
+   "signs": "big round gold disc with a white intertwined 'S' monogram on the battens (lit at night); 'HOTEL SONNE' with monogram and 'RESTAURANT' in white letters on the stone ground floor",
+   "surroundings": "Dorfstrasse 57, in the pedestrian zone below the church (green church spire directly behind/above it); Hotel Angelika (59) next door, Dorfschmiede (51) a few houses east; small timber kiosk and terrace in front.",
+   "details": "NEW FACADE: rebuilt in the 2024 off-season (text: 'a new face ... stylish wooden accents', balconies and entrance redone, re-opened July 2024). Brown-framed windows in three columns. The neighbour to the right keeps the classic look: white render, carved honey timber balconies, arched windows. OSM node/508410653 (tourism=hotel); building way/209398929; outline area 240 m2 with 8 corners; address Dorfstraße 57; stars tag 4S. Floors counted from the photo (OSM has no building:levels here).",
+   "model_hint": "Greige box 23x12 m, 4 floors + recessed dark attic strip, honey-edged gable roof; glue vertical thin pale strips on the front and a gold disc.",
+   "evidence": "both",
+   "photo_year": 2024,
+   "confidence": "high",
+   "sources": [
+    "https://sonne-ischgl.at/wp-content/uploads/2025/12/Hotel-Sonne_23.12.2024_HWM_053_NEU.png",
+    "https://sonne-ischgl.at/wp-content/uploads/2024/01/Hotel_Sonne_26.11.2024_HWM_003-1536x1536.webp",
+    "https://sonne-ischgl.at/en/umbau-in-ischgl/",
+    "https://www.openstreetmap.org/way/209398929"
+   ]
+  },
+  {
+   "name": "Hotel Post (4* Superior)",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.010507,
+   "lon": 10.291035,
+   "footprint_m": [
+    70.1,
+    53.5
+   ],
+   "floors": 5,
+   "shape": "The biggest complex in the centre (OSM outline ~2,560 m2 with 43 corners): several wings on both sides of a lane, joined by an ARCH that spans the street; an octagonal corner tower on the main house; long glazed winter-garden / restaurant wing.",
+   "walls": {
+    "desc": "pale yellow-cream render with white pilasters, cornices and window surrounds",
+    "hex": "#f1e2a6"
+   },
+   "roof": {
+    "desc": "gable roofs with timber-boarded soffits; tower with a pointed octagonal grey shingle roof; a baroque curved gable with a round oculus on the left",
+    "shape": "gables + octagonal spire",
+    "hex": "#6f6c69"
+   },
+   "materials": "render, grey tuff/conglomerate stone columns and arch rings, white balustrades and dark timber balcony fronts, glass conservatory",
+   "signs": "'HOTEL POST' in gold serif capitals on the cream arch over the street (back-lit at night); 'BAR 67' panel at the right foot of the arch; golden post-horn weathervane on the tower; round blue cafe-pub sign and a gold emblem on the winter-garden wing (old photo)",
+   "surroundings": "Dorfstrasse 67, south side, in the middle of the pedestrian zone: Intersport building (white, round glass front) opposite to the north-west, Hotel Christine (68) across the street to the west, the pink Gasthof Goldener Adler up the lane behind the arch, parish church on the terrace close by to the east.",
+   "details": "History (text): inn 'zur Post' since 1875, enlarged to 'Alpenhotel Post' in 1928, baroque house of 1673 on the site. Tower has 5 window storeys with white corner pilasters. Wall colour: clearly yellow in the older daylight Commons photo; the 2023 night photo is floodlit so the current tint (cream vs yellow) is not certain. OSM way/209398934 (tourism=hotel); building way/209398934; outline area 2557 m2 with 43 corners; address Dorfstraße 67; stars tag 4S. Floors counted from the photo (OSM has no building:levels here).",
+   "model_hint": "Cluster of 3 cream boxes (4-5 floors) with gable roofs; an octagonal prism tower with a grey pyramid cap at the street corner; a flat cream arch slab bridging the lane with gold letters; low glass box in front.",
+   "evidence": "both",
+   "photo_year": 2023,
+   "confidence": "medium",
+   "sources": [
+    "https://www.post-ischgl.com/wp-content/uploads/2023/02/hotel-post-ischgl-1-1024x682.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ischgl,_Austria_04.jpg",
+    "https://www.post-ischgl.com/geschichte/",
+    "https://www.openstreetmap.org/way/209398934"
+   ]
+  },
+  {
+   "name": "Boutique Hotel Gasthof Goldener Adler",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.010931,
+   "lon": 10.291155,
+   "footprint_m": [
+    23.7,
+    22.2
+   ],
+   "floors": 5,
+   "shape": "Tall, deep old inn with a very steep asymmetric gable front; a narrower front bay with a baroque curved (volute) parapet and four deep arched loggias; modern flat glass winter-garden on steel posts in front.",
+   "walls": {
+    "desc": "salmon-pink render with white stucco window frames and white rusticated corner quoins",
+    "hex": "#e7b49b"
+   },
+   "roof": {
+    "desc": "steep dark grey gable roof with a cream-painted verge",
+    "shape": "steep gable",
+    "hex": "#3f3d3f"
+   },
+   "materials": "render and stucco, black wrought-iron loggia railings, glass-and-steel conservatory, grey rubble-stone terrace wall with iron fence",
+   "signs": "white Gothic (Fraktur) lettering painted on the pink wall: 'Gasthof' and 'Goldener Adler'; gilded wrought-iron eagle bracket sign; round grisaille fresco medallion high on the front bay",
+   "surroundings": "Kirchenweg 19, on the rise just south-west of the parish church, above and behind Hotel Post; a cream hotel with a green-topped shaped gable and timber balconies stands to its right, Golden Eagle Pub in the base.",
+   "details": "Two stacked small oriel windows on the main gable wall; the front bay windows have scalloped white surrounds; lantern lamps along the terrace. OSM node/13517049481 (tourism=hotel); building way/209398911; outline area 525 m2 with 5 corners; address Kirchenweg 19; stars tag None. Floors counted from the photo (OSM has no building:levels here).",
+   "model_hint": "Pink box 24x22 m, 4 floors, with a steep dark gable prism; add a thinner pink slab in front with a curved top; glass box at the base.",
+   "evidence": "photo",
+   "photo_year": 2023,
+   "confidence": "high",
+   "sources": [
+    "https://www.goldener-adler.at/wp-content/uploads/2023/04/Goldeenr-Adler-Ischgl-nacht-scaled.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ischgl,_Austria_04.jpg",
+    "https://www.openstreetmap.org/way/209398911"
+   ]
+  },
+  {
+   "name": "Hotel Garni Dorfschmiede",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.012294,
+   "lon": 10.291089,
+   "footprint_m": [
+    30.4,
+    18.8
+   ],
+   "floors": 4,
+   "shape": "Two-gabled white house on Dorfstrasse with small polygonal bay windows.",
+   "walls": {
+    "desc": "white render",
+    "hex": "#f4f2ee"
+   },
+   "roof": {
+    "desc": "gable roofs with deep eaves (snow covered), dark brown timber gable ends",
+    "shape": "double gable",
+    "hex": "#4d3b2f"
+   },
+   "materials": "render, brown timber balconies and gable boarding, brown window frames",
+   "signs": null,
+   "surroundings": "Dorfstrasse 51, pedestrian zone north-east of Hotel Sonne; the church spire rises directly behind it in the photo.",
+   "details": "Small tour-operator photo only (450 px). OSM way/173046631 (tourism=hotel); building way/173046631; outline area 507 m2 with 8 corners; address Dorfstraße 51; stars tag None. Floors counted from the photo (OSM has no building:levels here).",
+   "model_hint": "White box 30x19 m, 3 floors + attic, two brown-fronted gable prisms.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://static1.sno.co.uk/images/accom/v7/win/atis110-1.jpg",
+    "https://www.sno.co.uk/ski-holidays/hotel-dorfschmiede_10092/",
+    "https://www.openstreetmap.org/way/173046631"
+   ]
+  },
+  {
+   "name": "Hotel Charly",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.011178,
+   "lon": 10.29112,
+   "footprint_m": [
+    20.4,
+    15.6
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Kirchenweg 17",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/4507296588 (tourism=hotel); building way/209398909; outline area 316 m2 with 4 corners; address Kirchenweg 17; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/4507296588"
+   ]
+  },
+  {
+   "name": "Apart Waldhäusl",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.009255,
+   "lon": 10.291143,
+   "footprint_m": [
+    15.4,
+    11.8
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Stöckwaldweg 17",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM way/155811394 (tourism=apartment); building way/155811394; outline area 181 m2 with 4 corners; address Stöckwaldweg 17; stars tag None. Website: https://waldhaeusl.at/",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/155811394",
+    "https://waldhaeusl.at/"
+   ]
+  },
+  {
+   "name": "Hotel Garni St. Nikolaus",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.012124,
+   "lon": 10.291294,
+   "footprint_m": [
+    24.3,
+    23.0
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Kirchenweg 8",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/884252724 (tourism=hotel); building way/246634727; outline area 477 m2 with 11 corners; address Kirchenweg 8; stars tag None. Website: https://stnikolaus.at/",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/884252724",
+    "https://stnikolaus.at/"
+   ]
+  },
+  {
+   "name": "Kirchwirt Appartments",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.011214,
+   "lon": 10.291513,
+   "footprint_m": [
+    15.4,
+    11.1
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Kirchenweg 11",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/6797487367 (tourism=apartment); building way/246634984; outline area 170 m2 with 5 corners; address Kirchenweg 11; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/6797487367"
+   ]
+  },
+  {
+   "name": "Hotel Garni Almfried",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.012137,
+   "lon": 10.291608,
+   "footprint_m": [
+    16.9,
+    14.9
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Kirchenweg 3",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/884252734 (tourism=hotel); building way/246634724; outline area 223 m2 with 10 corners; address Kirchenweg 3; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/884252734"
+   ]
+  },
+  {
+   "name": "Hotel Garni Andreas",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.01255,
+   "lon": 10.29152,
+   "footprint_m": [
+    29.8,
+    22.7
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": null,
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/320494980 (tourism=hotel); building way/173046476; outline area 459 m2 with 11 corners; address None; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/320494980"
+   ]
+  },
+  {
+   "name": "Hubertusheim",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.010926,
+   "lon": 10.291649,
+   "footprint_m": [
+    26.8,
+    17.2
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Oberer Kirchenweg 2",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/1838724692 (tourism=apartment); building way/246634752; outline area 340 m2 with 14 corners; address Oberer Kirchenweg 2; stars tag None. Website: https://hubertusheim.at/",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/1838724692",
+    "https://hubertusheim.at/"
+   ]
+  },
+  {
+   "name": "Hotel Brigitte (4* Superior)",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.010138,
+   "lon": 10.291848,
+   "footprint_m": [
+    37.3,
+    25.2
+   ],
+   "floors": 4,
+   "shape": "White villa-like hotel above the centre with a ROUND entrance rotunda: a semicircular two-storey porch on tall white columns under a shallow rounded roof; main block with gable behind.",
+   "walls": {
+    "desc": "bright white render",
+    "hex": "#f5f3ee"
+   },
+   "roof": {
+    "desc": "dark grey roof with deep eaves; shallow rounded roof over the rotunda",
+    "shape": "gable + round porch roof",
+    "hex": "#4a4a4d"
+   },
+   "materials": "render, white columns, glass entrance",
+   "signs": "'hotel BRIGITTE' in letters on the curved band of the rotunda (lit at night, with a light garland above)",
+   "surroundings": "Oberer Kirchenweg 3, on the slope south of the church at the edge of the piste; Hotel Piz Tasna (Stoeckwaldweg 5) just east, Hotel Post below to the north-west.",
+   "details": "Only a small tour-operator photo (450 px, dusk) was available - floors and roof colour are low-confidence; the hotel website answered 'too many requests'. OSM node/12185789473 (tourism=hotel); building way/209398919; outline area 743 m2 with 11 corners; address Oberer Kirchenweg 3; stars tag 4S. Floors counted from the photo (OSM has no building:levels here).",
+   "model_hint": "White box 37x25 m, 3-4 floors, grey gable roof; white half-cylinder porch with columns on the entrance side.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://static1.sno.co.uk/images/accom/v7/wlc/4d1862ac-b2fe-46b4-bac8-f17b36e56e1a.jpg",
+    "https://www.sno.co.uk/ski-holidays/hotel-brigitte_10087/",
+    "https://www.openstreetmap.org/way/209398919"
+   ]
+  },
+  {
+   "name": "Apart Laver",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.013331,
+   "lon": 10.292027,
+   "footprint_m": [
+    38.0,
+    19.4
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Grube 1",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/1838724288 (tourism=apartment); building way/173046676; outline area 504 m2 with 17 corners; address Grube 1; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/1838724288"
+   ]
+  },
+  {
+   "name": "Haus Engadin",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.012457,
+   "lon": 10.29194,
+   "footprint_m": [
+    18.6,
+    11.8
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Eggerweg 9",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/6797514590 (tourism=apartment); building way/173046603; outline area 214 m2 with 4 corners; address Eggerweg 9; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/6797514590"
+   ]
+  },
+  {
+   "name": "Hotel Eldorado",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.013872,
+   "lon": 10.292127,
+   "footprint_m": [
+    27.0,
+    14.9
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Dorfstraße 41a",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/9444703816 (tourism=hotel); building way/724811889; outline area 400 m2 with 4 corners; address Dorfstraße 41a; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/9444703816"
+   ]
+  },
+  {
+   "name": "Arnika",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.013028,
+   "lon": 10.292103,
+   "footprint_m": [
+    24.3,
+    22.4
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Eggerweg 5",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM way/173046672 (tourism=hotel); building way/173046672; outline area 501 m2 with 8 corners; address Eggerweg 5; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/173046672"
+   ]
+  },
+  {
+   "name": "Apart Isabelle",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.013331,
+   "lon": 10.292027,
+   "footprint_m": [
+    38.0,
+    19.4
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Grube 3",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/1838724970 (tourism=apartment); building way/173046676; outline area 504 m2 with 17 corners; address Grube 3; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/1838724970"
+   ]
+  },
+  {
+   "name": "Hotel Alpvita Piz Tasna (4* Superior)",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.010005,
+   "lon": 10.292151,
+   "footprint_m": [
+    51.7,
+    16.4
+   ],
+   "floors": 5,
+   "shape": "Long slab on the slope above the centre, two joined houses with gable roofs.",
+   "walls": {
+    "desc": "left house cream-white render, right house yellow-ochre render (#e0b85e)",
+    "hex": "#efe6cf"
+   },
+   "roof": {
+    "desc": "gable roofs with deep eaves (snow covered)",
+    "shape": "gable",
+    "hex": "#5a5350"
+   },
+   "materials": "render, brown timber balconies",
+   "signs": null,
+   "surroundings": "Stoeckwaldweg 5, south-east of the church at the edge of the valley run (piste about 20 m away, text); Hotel Brigitte to the west, Hotel Garni Bellevue to the north.",
+   "details": "Only a small dusk tour-operator photo (450 px); 34 rooms (text). OSM node/13736721103 (tourism=hotel); building way/246634750; outline area 725 m2 with 14 corners; address Stöckwaldweg 5; stars tag None. Floors counted from the photo (OSM has no building:levels here).",
+   "model_hint": "Two boxes end to end (cream, ochre), 5 floors, gable roofs, brown balcony lines.",
+   "evidence": "both",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://static1.sno.co.uk/images/accom/v7/wtu/t1423-1.jpg",
+    "https://www.sno.co.uk/ski-holidays/hotel-piz-tasna_11504/",
+    "https://www.openstreetmap.org/way/246634750"
+   ]
+  },
+  {
+   "name": "Hotel Garni Bellevue",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.010401,
+   "lon": 10.292273,
+   "footprint_m": [
+    16.9,
+    15.4
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Stöckwaldweg 4",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM way/209398921 (tourism=hotel); building way/209398921; outline area 258 m2 with 4 corners; address Stöckwaldweg 4; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/209398921"
+   ]
+  },
+  {
+   "name": "Hotel Jaegerhof (4*)",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.011709,
+   "lon": 10.292344,
+   "footprint_m": [
+    29.2,
+    24.5
+   ],
+   "floors": 5,
+   "shape": "Broad chalet block with the gable to the forecourt, stepped white balcony boxes, a small round bay on the left corner.",
+   "walls": {
+    "desc": "cream-yellow render with white balcony parapets carrying raised panels",
+    "hex": "#f0dfb0"
+   },
+   "roof": {
+    "desc": "low-pitched gable with deep eaves, brown timber soffit, grey covering",
+    "shape": "gable",
+    "hex": "#5c5a58"
+   },
+   "materials": "render, white rendered balcony boxes and metal-grid railings, brown window frames, pale concrete forecourt walls",
+   "signs": "'Hotel Jaegerhof' in red-brown Fraktur script and 'RESTAURANT' on the white band above the ground floor",
+   "surroundings": "Eggerweg 11, east of the church: the concrete-and-glass upper portal of the Dorftunnel lift (pictogram signs 'FIMBA / PARDATSCH') stands directly opposite to the west; meadow slope behind.",
+   "details": "A continuous row of pink/red geranium boxes along the first floor in summer; parasols and a small timber kiosk on the terrace. OSM way/246635035 (tourism=hotel); building way/246635035; outline area 641 m2 with 7 corners; address Eggerweg 11; stars tag None. Floors counted from the photo (OSM has no building:levels here).",
+   "model_hint": "Cream box 29x24 m, 5 floors, grey gable prism with brown underside; white balcony strips; red flower line at first floor.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.jaegerhof-ischgl.at/fileadmin/_processed_/c/d/csm_aussenansicht-sommer_1b_e1a22068bb.jpg",
+    "https://www.openstreetmap.org/way/246635035"
+   ]
+  },
+  {
+   "name": "Garni Eveline",
+   "ref": null,
+   "kind": "guest_house",
+   "lat": 47.012636,
+   "lon": 10.292486,
+   "footprint_m": [
+    32.2,
+    18.8
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Brunnenweg 1",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/1838724237 (tourism=guest_house); building way/173046468; outline area 533 m2 with 10 corners; address Brunnenweg 1; stars tag None. Website: https://www.eveline-ischgl.at/",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/1838724237",
+    "https://www.eveline-ischgl.at/"
+   ]
+  },
+  {
+   "name": "Alplig",
+   "ref": null,
+   "kind": "guest_house",
+   "lat": 47.012636,
+   "lon": 10.292486,
+   "footprint_m": [
+    32.2,
+    18.8
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Brunnenweg 3",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/1838724911 (tourism=guest_house); building way/173046468; outline area 533 m2 with 10 corners; address Brunnenweg 3; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/1838724911"
+   ]
+  },
+  {
+   "name": "Sonnwendhof",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.012333,
+   "lon": 10.292432,
+   "footprint_m": [
+    15.6,
+    14.2
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Sonnenweg 1",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM way/173046641 (tourism=apartment); building way/173046641; outline area 213 m2 with 6 corners; address Sonnenweg 1; stars tag None. Website: https://www.sonnwendhof-ischgl.at/de/apartments-in-ischgl.html",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/173046641",
+    "https://www.sonnwendhof-ischgl.at/de/apartments-in-ischgl.html"
+   ]
+  },
+  {
+   "name": "Hotel Belvedere",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.015195,
+   "lon": 10.292527,
+   "footprint_m": [
+    29.4,
+    19.9
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Kichaliweg 6",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/6796875493 (tourism=hotel); building way/173046477; outline area 516 m2 with 11 corners; address Kichaliweg 6; stars tag None. Website: https://www.belvedere-ischgl.at/",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/6796875493",
+    "https://www.belvedere-ischgl.at/"
+   ]
+  },
+  {
+   "name": "Ischgl Chaleo",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.012394,
+   "lon": 10.292509,
+   "footprint_m": [
+    12.3,
+    10.7
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Brunnenweg 2",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM node/9512800880 (tourism=apartment); building way/173046533; outline area 130 m2 with 4 corners; address Brunnenweg 2; stars tag None. Website: https://www.chaleo.at/",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/node/9512800880",
+    "https://www.chaleo.at/"
+   ]
+  },
+  {
+   "name": "Caroline",
+   "ref": null,
+   "kind": "apartment",
+   "lat": 47.011392,
+   "lon": 10.292464,
+   "footprint_m": [
+    19.7,
+    18.0
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Addressed on Eggerweg 17",
+   "details": "Listed from the OSM dump only - no photo examined, look = null. OSM way/246634763 (tourism=apartment); building way/246634763; outline area 353 m2 with 4 corners; address Eggerweg 17; stars tag None.",
+   "model_hint": "Not verified for this house. Fallback: generic Ischgl pension on the OSM footprint - white/cream box of 4 floors, brown balcony bands, wide gable roof.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/246634763"
+   ]
+  },
+  {
+   "name": "Hotel Antony (4*)",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.016112,
+   "lon": 10.292487,
+   "footprint_m": [
+    44.8,
+    26.8
+   ],
+   "floors": null,
+   "shape": null,
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Johannesweg 5, north-east quarter, about 300 m from the Pardatschgratbahn (text).",
+   "details": "No photo could be obtained (hotel domain did not connect; listing sites refuse automated access). Text only: 4 stars, 45 rooms / 80 beds, most rooms with balcony. Look = null. OSM node/12468849992 (tourism=hotel); building way/173046481; outline area 785 m2 with 15 corners; address Johannesweg 5; stars tag None.",
+   "model_hint": "Use the generic Ischgl chalet-hotel template on the OSM footprint until a photo is found.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.bergfex.at/sommer/ischgl/hotel-antony/",
+    "https://www.openstreetmap.org/way/173046481"
+   ]
+  },
+  {
+   "name": "Hotel Solaria (4* Superior)",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.014409,
+   "lon": 10.293642,
+   "footprint_m": [
+    70.5,
+    29.8
+   ],
+   "floors": 7,
+   "shape": "Long stepped complex rising up the slope: a white modern front block, a central gable-fronted block, a slim tower and round turrets.",
+   "walls": {
+    "desc": "white render; the central gable block is clad in rust-brown corten-like panels (#7a4a30); a slim grey tower; a round tower on the east clad in golden-yellow shingles (#c9a04e)",
+    "hex": "#f2efe8"
+   },
+   "roof": {
+    "desc": "mixed: low-pitched gables with dark edges, three conical/pyramidal turret roofs, one steep pyramid on the grey tower",
+    "shape": "gables + cones",
+    "hex": "#4e3b30"
+   },
+   "materials": "render, rust-brown panels, glass loggia band on the white block, grey stone base, dark timber on the top floor",
+   "signs": "'solaria' in white lower-case letters high on the rust-brown gable; a large red spiral logo on the grey tower",
+   "surroundings": "Dorfstrasse 39, east part of the village (outside the west half, included because it was asked for); the BP petrol station stands directly below it on the valley road.",
+   "details": "Balconies on the brown block are white slabs with glass; the white block has 4 floors of brown-framed windows and a mirrored glass loggia band on top. The OSM building polygon is shared with Hotel Vista Allegra (Grist 8). OSM node/3874298925 (tourism=hotel); building way/173046493; outline area 1498 m2 with 27 corners; address Dorfstraße 39; stars tag 4. Floors counted from the photo (OSM has no building:levels here).",
+   "model_hint": "White box (5 floors) in front, taller rust-brown gable-roofed box behind it, grey thin tower with pyramid, yellow cylinder with cone on the right.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.solaria.at/fileadmin/user_upload/01-Hotel/01-Aussenansicht/solaria-4-sterne-hotel-ischgl-winter-2.jpg",
+    "https://www.openstreetmap.org/way/173046493"
+   ]
+  },
+  {
+   "name": "Hotel Olympia (4*)",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.014471,
+   "lon": 10.295947,
+   "footprint_m": [
+    41.8,
+    28.2
+   ],
+   "floors": 5,
+   "shape": "Rectangular chalet block, gable front with a central stack of balconies; grey stone-clad vertical strips.",
+   "walls": {
+    "desc": "cream/beige render with white balcony bands and grey stone strips",
+    "hex": "#eadfc6"
+   },
+   "roof": {
+    "desc": "wide gable with deep eaves (snow covered), dark timber balcony in the gable",
+    "shape": "gable",
+    "hex": "#5a4a3c"
+   },
+   "materials": "render, grey stone cladding, brown window frames, white parapets with metal railings",
+   "signs": "white balcony bands lettered 'HOTEL ****' and 'OLYMPIA' in dark capitals",
+   "surroundings": "Prennerweg 7, east end of the village near the Pardatschgratbahn; Hotel Sylvia (dark timber, 'SAUNA DAMPFBAD' sign) immediately to the right.",
+   "details": "East of the requested area; included because it was named. OSM node/2143041211 (tourism=hotel); building way/173046487; outline area 865 m2 with 14 corners; address Prennerweg 7; stars tag 4. Floors counted from the photo (OSM has no building:levels here).",
+   "model_hint": "Cream box 42x28 m, 5 floors, big gable prism; white horizontal strips with the name.",
+   "evidence": "photo",
+   "photo_year": 2024,
+   "confidence": "high",
+   "sources": [
+    "https://olympia-ischgl.at/wp-content/uploads/2024/01/Hotel-Olympia-Ansicht-Winter-Ischgl-Schnee-Tirol-Herobild-3.jpg",
+    "https://www.openstreetmap.org/way/173046487"
+   ]
+  },
+  {
+   "name": "Hotel Tannenhof (3* Superior)",
+   "ref": null,
+   "kind": "hotel",
+   "lat": 47.0330659,
+   "lon": 10.3229007,
+   "footprint_m": null,
+   "floors": 4,
+   "shape": "Long flat-fronted block along the main road with a white lift/stair tower rising above the roof; mono-pitch roof with timber overhang.",
+   "walls": {
+    "desc": "white render; tower base in grey rubble stone; a big green stylised fir tree painted up the tower",
+    "hex": "#f4f4f1"
+   },
+   "roof": {
+    "desc": "flat mono-pitch roof with pale timber underside and posts",
+    "shape": "flat / mono-pitch",
+    "hex": "#5b5b5b"
+   },
+   "materials": "render, grey stone, light larch balcony cladding (#c99a5b), glass stair slot",
+   "signs": "'HOTEL TANNENHOF *** RESTAURANT' in dark capitals on the white band above the ground floor; green fir-tree roadside sign",
+   "surroundings": "NOT in the village centre: OSM puts it at 47.0331/10.3229, about 2.5-3 km down-valley (north-east) of the church on the valley road; steep forest behind, meadow to the east.",
+   "details": "Flower boxes on the timber balconies. OSM node/321616958 only (no building outline matched).",
+   "model_hint": "White box 4 floors with timber balcony strips, taller white tower block with a green tree painted on it.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "high",
+   "sources": [
+    "https://www.tannenhof-ischgl.com/fileadmin/_processed_/0/c/csm_DSC_6105_88b79e9eb5.jpg",
+    "https://www.openstreetmap.org/node/321616958"
+   ]
+  }
+ ],
+ "general": [
+  {
+   "fact": "OpenStreetMap has almost no height data here: only 15 of 2,113 buildings in the dump carry building:levels, none of the hotels. All floor counts in this file were counted from photos (ground floor included, attic floor under the gable counted as one).",
+   "sources": [
+    "C:/Users/mosheg/AndroidStudioProjects/SkiIn/data-sources/osm/ischgl.json"
+   ]
+  },
+  {
+   "fact": "footprint_m is the minimum bounding rectangle of the OSM building outline [long side, short side] in metres; L- and U-shaped complexes (Post, Trofana, Tirol, Solaria) fill only about 55-70 % of that rectangle - the true outline area is given in 'details'. lat/lon is the centroid of the outline's vertices.",
+   "sources": [
+    "C:/Users/mosheg/AndroidStudioProjects/SkiIn/data-sources/osm/ischgl.json"
+   ]
+  },
+  {
+   "fact": "Three looks coexist in the west/centre: (1) classic 'Tyrolean baroque' luxury - ivory/cream render, rounded bay towers, arcaded loggias, carved honey timber gables (Trofana Royal, Schlosshotel, Post, Albona, Brigitte); (2) the 2020s 'old-wood + stone + anthracite' restyling - sun-burnt recycled timber cladding, pale rubble or tile stone base, anthracite roofs and railings (Silvretta, Sonne 2024, Ferienglueck, Ischglerhof 2026); (3) plain white pension houses with brown gables and flower boxes (Zangerl, Val Gronda, Dorfschmiede).",
+   "sources": [
+    "https://www.trofana-royal.at/uploads/tx_bh/130/tr-royal_hotel_aussenaufnahmen_winter_010_2023.jpg",
+    "https://sporthotel-silvretta.at/wp-content/uploads/2024/10/hotel.jpg",
+    "https://sonne-ischgl.at/en/umbau-in-ischgl/",
+    "https://www.ischglerhof.at/"
+   ]
+  },
+  {
+   "fact": "Changes against the earlier (2009-photo based) research in village.json: Hotel Silvretta is no longer salmon-pink with a glazed tower but clad in old timber with an anthracite round canopy; Hotel Ferienglueck is no longer a honey-timber chalet but pale stone tiles + yellow render + black roof; Schlosshotel has iron-railed white arcades instead of red-brown wooden balconies; Hotel Sonne got a batten-and-old-wood front in 2024; Ischglerhof is under conversion in 2026 (rooftop pool in the visualisations).",
+   "sources": [
+    "https://www.ferienglueck.at/fileadmin/_processed_/2/3/csm_Au%C3%9Fenansicht_3_1565e30941.webp",
+    "https://schlosshotel.schlosshotel-ischgl.com/wp-content/uploads/2024/12/SHI_Aussen-Sommer_1800x1200_0004_C-Hannes-Niederkofler_HQ-6938.webp",
+    "https://sonne-ischgl.at/en/umbau-in-ischgl/"
+   ]
+  },
+  {
+   "fact": "Round elements are the signature of the village and worth modelling as cylinders: corner bay towers (Trofana Royal, Schlosshotel on every corner, Seespitz, Zangerl, Ischglerhof), the octagonal tower of Hotel Post, the rotunda porch of Hotel Brigitte, the curved front of Hotel Tirol, the glass dome of Seiblishof, the rounded corners of Christine and Ferienglueck.",
+   "sources": [
+    "https://www.seespitz-ischgl.com/fileadmin/files/Bilder/Hotel/DJI_0956-HDR__Brandnamic.jpg",
+    "https://www.tirol-ischgl.at/wp-content/uploads/2018/09/tirol001.jpg",
+    "https://static1.sno.co.uk/images/accom/v7/wtu/t1399-1.jpg"
+   ]
+  },
+  {
+   "fact": "Balcony timber is honey to red-brown (#a8672e to #7a4a2c) on the classic houses and grey-brown old wood (#8a6a4c) on the restyled ones; summer flower boxes are red/pink geraniums; winter decoration is warm-white light garlands along the eaves.",
+   "sources": [
+    "https://www.jaegerhof-ischgl.at/fileadmin/_processed_/c/d/csm_aussenansicht-sommer_1b_e1a22068bb.jpg",
+    "https://www.trofana-royal.at/uploads/tx_bh/130/tr-royal_hotel_aussenaufnahmen_winter_010_2023.jpg"
+   ]
+  },
+  {
+   "fact": "Order along Dorfstrasse from west to east by OSM house number (odd = south/slope side, even = north/river side): 125 Verwall, 123 Montanara, 121 Haus Kaiser, 119 Kleinhans, 117 Kristall, 111 Schmid, 109 Tanzer, 107 Pension Zangerl, 101 Hotel-Garni Zangerl, 98 Salnerhof, 97 Gramaser, 96 Albona, 95 Trofana Royal, 94 Lasalt, 92 Ischglerhof, 91 Trofana Alm, 90 Maria Theresia, 88 Urezza, 86 Pazanella, 85 Schlosshotel, 82 Pazze Nova, 81 Seespitz, 80 Winkler, 78 Val Gronda, 77 Tirol, 76 Fortuna, 75 Montana, 74 Silvretta, 73 Yscla, 70 Mondin, 68 Christine, 67 Post, 60 Alt Paznaun, 59 Angelika, 57 Sonne, 52 Alpenperle, 51 Dorfschmiede, 50 Salner, 44 Central, 42 Am Dorfplatzl. Silvrettaplatz: 3 '24 Steps', 5 Astoria, 7 Ferienglueck.",
+   "sources": [
+    "C:/Users/mosheg/AndroidStudioProjects/SkiIn/data-sources/osm/ischgl.json"
+   ]
+  },
+  {
+   "fact": "Not found / not verified: Hotel Antony (no photo at all); Hotel Brigitte, Piz Tasna, Dorfschmiede and Seiblishof (only 450-px tour-operator photos); Hotel Yscla (only a 2009 photo); Hotel Tirol (2018 photo); Hotel Garni Montana (only an illustration, left as OSM-only); roof covering colours of most hotels (the good photos are winter shots with snow on the roofs - roof hex values are guesses from eaves and edges); and about 70 smaller hotels, pensions and apartment houses that are listed here from OSM with null look. Websites of Brigitte, Silvretta, Mondin and Davo Lais answered HTTP 429; Yscla, Antony, Piz Tasna, Schlosshof and St. Nikolaus did not connect; Trofana Royal's pages sit behind a consent wall (image files were reachable directly).",
+   "sources": []
+  },
+  {
+   "fact": "Hotel Tannenhof is not in the village: OSM maps it roughly 2.5-3 km down-valley on the valley road (47.0331, 10.3229).",
+   "sources": [
+    "https://www.openstreetmap.org/node/321616958"
+   ]
+  }
+ ]
+}

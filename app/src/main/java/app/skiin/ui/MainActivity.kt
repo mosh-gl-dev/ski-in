@@ -52,7 +52,6 @@ import app.skiin.tracking.TrackingController
 import app.skiin.tracking.TrackingMode
 import app.skiin.tracking.TrackingProblem
 import app.skiin.universe.UniverseActivity
-import app.skiin.viewer.Viewer3DActivity
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
 import java.util.Locale
@@ -176,9 +175,15 @@ class MainActivity : AppCompatActivity() {
             Ux.tick(it)
             openChecklist(onboarding = false)
         }
+        // "the mountain": the universe, at the place where this phone is now
         b.btnViewer.setOnClickListener {
             Ux.tick(it)
-            open(Viewer3DActivity::class.java)
+            try {
+                startActivity(Intent(this, app.skiin.planet.PlanetActivity::class.java).putExtra(app.skiin.planet.PlanetActivity.EXTRA_ME, true))
+            } catch (t: Throwable) {
+                Log.w(TAG, "cannot open my place in the universe", t)
+                Ui.toast(this, getString(R.string.ui_cannot_open))
+            }
         }
         // "edit the map": the list of all the sites, the chosen one opens in the 3D editor
         b.btnEditMap.setOnClickListener {
@@ -467,7 +472,7 @@ class MainActivity : AppCompatActivity() {
         b.statLastFix.value.setTextColor(
             ContextCompat.getColor(
                 this,
-                // (far from any resort a fix a minute is all that is requested)
+                // (at rest and outside the ski areas there is one in ten minutes)
                 if (enabled && (lastFix <= 0L || now - lastFix > maxOf(STALE_FIX_MS, 2 * z.intervalMs + 30_000L))) R.color.skiin_bad else R.color.skiin_text,
             )
         )
@@ -481,10 +486,11 @@ class MainActivity : AppCompatActivity() {
         b.statToday.value.text = if (today < 0) getString(R.string.ui_dash) else formatCount(today)
         b.statTotal.value.text = if (totalPoints < 0) getString(R.string.ui_dash) else formatCount(totalPoints)
 
-        val slow = if (s.running) s.mode == TrackingMode.SLOW else prefs.currentIntervalMs >= TrackingMode.SLOW.intervalMs
+        val slow = if (s.running) !s.dense else prefs.currentIntervalMs >= TrackingMode.SLOW.intervalMs
         b.statMode.value.text = when {
             !enabled -> getString(R.string.ui_dash)
             s.running && z.known && z.zone == Zone.FAR -> getString(R.string.main_mode_far)
+            s.running && z.known && z.zone == Zone.NEAR -> getString(R.string.main_mode_near)
             slow -> getString(R.string.main_mode_slow)
             else -> getString(R.string.main_mode_fast)
         }

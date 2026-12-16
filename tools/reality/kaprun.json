@@ -1,0 +1,19 @@
+{
+ "_about": "What was found by hand about this resort: the names of its lifts in Hebrew, and the colours of the cabins and houses that were seen on photos. Sources: docs/SOURCES.md.",
+ "lifts": {
+  "Gipfelbahn": {"he": "גיפפלבאן", "colour": "#c4232b"},
+  "3K K-onnection Kaprun Kitzsteinhorn": {"he": "3K קונקשן", "seats": 32, "kind": "big"},
+  "Gletscherjet I": {"he": "גלצ'ר ג'ט 1", "colour": "#c4232b", "seats": 24, "kind": "big"},
+  "Gletscherjet II": {"he": "גלצ'ר ג'ט 2", "colour": "#c4232b"},
+  "Gletscherjet 3": {"he": "גלצ'ר ג'ט 3", "colour": "#c4232b"},
+  "Gletscherjet 4": {"he": "גלצ'ר ג'ט 4", "colour": "#c4232b"},
+  "MK Maiskogelbahn": {"he": "מאייסקוגל"},
+  "Panoramabahn": {"he": "פנורמה"},
+  "Langwiedbahn": {"he": "לאנגוויד"},
+  "Kristallbahn": {"he": "קריסטל"},
+  "Sonnenkarbahn I": {"he": "זוננקאר 1"},
+  "Sonnenkarbahn II": {"he": "זוננקאר 2"},
+  "Schmiedingerbahn": {"he": "שמידינגר"},
+  "Almbahn Kaprun": {"he": "אלמבאן"}
+ }
+}

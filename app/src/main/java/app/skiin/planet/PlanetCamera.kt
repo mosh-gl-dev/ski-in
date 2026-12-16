@@ -35,6 +35,10 @@ internal class PlanetView {
     var tanY = 0f
     /** A direction is over the horizon when its dot with the direction of the eye is below this. */
     var horizonCos = 0f
+    /** This phone rides a lift: then [cabin] is the middle of the cabin it is in, and [cabinPx] how big that is drawn (0 = only a cable). */
+    var riding = false
+    val cabin = FloatArray(3)
+    var cabinPx = 0f
 
     fun copyFrom(o: PlanetView) {
         System.arraycopy(o.mvp, 0, mvp, 0, 16)
@@ -42,6 +46,8 @@ internal class PlanetView {
         System.arraycopy(o.right, 0, right, 0, 3); System.arraycopy(o.up, 0, up, 0, 3); System.arraycopy(o.back, 0, back, 0, 3)
         dist = o.dist; kmPerPx = o.kmPerPx; tilt = o.tilt; near = o.near; far = o.far
         width = o.width; height = o.height; tanX = o.tanX; tanY = o.tanY; horizonCos = o.horizonCos
+        riding = o.riding; cabinPx = o.cabinPx
+        System.arraycopy(o.cabin, 0, cabin, 0, 3)
     }
 
     /** Pixel of a world point; false when it is behind the camera. */
@@ -87,6 +93,7 @@ internal class PlanetCamera(private val planet: Planet) {
     private var flyLen = 0.6
     private val fly0 = DoubleArray(3)
     private val fly1 = DoubleArray(3)
+    private val flyTo3 = DoubleArray(3)
     private var flyD0 = 0.0
     private var flyD1 = 0.0
     private var dirty = true
@@ -278,6 +285,86 @@ internal class PlanetCamera(private val planet: Planet) {
         dirty = true
     }
 
+    /**
+     * Flies to where all of [pts] (x, y, z in km, on the ground) is seen inside this part of the
+     * screen (pixels), as close as that goes but not closer than [least] km.
+     */
+    @Synchronized
+    fun flyToSee(pts: FloatArray, left: Float, top: Float, right: Float, bottom: Float, least: Double, seconds: Double) {
+        if (pts.size < 3 || right - left < 8f || bottom - top < 8f) return
+        stop()
+        val f0 = f.copyOf(); val n0 = n.copyOf(); val d0 = d; val h0 = hF
+        val to = DoubleArray(3)
+        for (a in 0..2) {
+            var lo = Float.MAX_VALUE; var hi = -Float.MAX_VALUE
+            for (i in a until pts.size step 3) {
+                lo = min(lo, pts[i]); hi = max(hi, pts[i])
+            }
+            to[a] = (lo + hi) / 2.0
+        }
+        var l = sqrt(to[0] * to[0] + to[1] * to[1] + to[2] * to[2])
+        for (a in 0..2) to[a] /= l
+        // how far out the way itself is, to turn the planet by it
+        var rad = 0.0
+        for (i in 0 until pts.size / 3) rad += sqrt((pts[i * 3] * pts[i * 3] + pts[i * 3 + 1] * pts[i * 3 + 1] + pts[i * 3 + 2] * pts[i * 3 + 2]).toDouble())
+        rad /= pts.size / 3
+        var dist = max(least, 6.0).coerceIn(minDist, maxDist)
+        // the best of what was tried: next to steep mountains the camera leans in steps and may never settle
+        val best = to.copyOf(); var bestDist = dist; var bestOff = Double.MAX_VALUE
+        val v = PlanetView()
+        val p = FloatArray(2)
+        val a = DoubleArray(3); val b = DoubleArray(3)
+        for (pass in 0 until 40) {
+            // the camera as it will stand there: the flight carries the frame along the same arc
+            System.arraycopy(f0, 0, f, 0, 3); System.arraycopy(n0, 0, n, 0, 3)
+            reframe()
+            carry(f0, to, Math.PI)
+            d = dist
+            standOnGround()
+            fill(v)
+            var x0 = Float.MAX_VALUE; var x1 = -Float.MAX_VALUE; var y0 = Float.MAX_VALUE; var y1 = -Float.MAX_VALUE
+            var all = true
+            for (i in 0 until pts.size / 3) {
+                val x = pts[i * 3]; val y = pts[i * 3 + 1]; val z = pts[i * 3 + 2]
+                if (!v.project(x, y, z, p)) {
+                    all = false
+                    break
+                }
+                x0 = min(x0, p[0]); x1 = max(x1, p[0]); y0 = min(y0, p[1]); y1 = max(y1, p[1])
+            }
+            if (!all) {
+                dist = min(maxDist, dist * 1.6)
+                if (d >= maxDist) break
+                continue
+            }
+            val big = max((x1 - x0) / (right - left), (y1 - y0) / (bottom - top)).toDouble()
+            // the ground in the middle of the way comes to the middle of the free part
+            val moved = onBall((left + right) / 2f, (top + bottom) / 2f, rad, a) && onBall((x0 + x1) / 2f, (y0 + y1) / 2f, rad, b)
+            val off = max(abs(x0 + x1 - left - right), abs(y0 + y1 - top - bottom)) / 2f
+            // pixels outside of the free part count, then how much smaller than it the way is
+            val out = maxOf(left - x0, x1 - right, top - y0, y1 - bottom, 0f)
+            val score = out * 10.0 + if (d <= least * 1.001) off * 0.1 else (1.0 - big).coerceAtLeast(0.0) * 400.0
+            if (score < bestOff) {
+                bestOff = score; bestDist = dist
+                System.arraycopy(to, 0, best, 0, 3)
+            }
+            if (off < 4f && (big in 0.94..1.0 || (big <= 1.0 && dist <= least * 1.001) || (dist >= maxDist * 0.999))) break
+            if (moved) {
+                val ang = acos((a[0] * b[0] + a[1] * b[1] + a[2] * b[2]).coerceIn(-1.0, 1.0))
+                carry(a, b, min(0.5, if (pass < 10) ang else ang * 0.5))
+                System.arraycopy(f, 0, to, 0, 3)
+            } else dist *= 1.3
+            dist = (dist * (big / 0.97).coerceIn(0.5, 2.0)).coerceIn(max(minDist, min(least, maxDist)), maxDist)
+            // it does not settle here: try from further and further away
+            if (pass >= 14) dist = min(maxDist, dist * (1.0 + (pass - 13) * 0.03))
+        }
+        val x = best[0].toFloat(); val y = best[1].toFloat(); val z = best[2].toFloat()
+        System.arraycopy(f0, 0, f, 0, 3); System.arraycopy(n0, 0, n, 0, 3)
+        d = d0; hF = h0
+        reframe()
+        flyTo(x, y, z, bestDist, seconds)
+    }
+
     @Synchronized
     fun zoomBy(factor: Double) {
         flyTo(f[0].toFloat(), f[1].toFloat(), f[2].toFloat(), d / factor, 0.35)
@@ -354,8 +441,9 @@ internal class PlanetCamera(private val planet: Planet) {
             val ang = acos(dot)
             if (ang > 1e-5) {
                 val a = sin((1.0 - s) * ang) / sin(ang); val b = sin(s * ang) / sin(ang)
-                for (i in 0..2) f[i] = fly0[i] * a + fly1[i] * b
-                reframe()
+                for (i in 0..2) flyTo3[i] = fly0[i] * a + fly1[i] * b
+                // turned along the arc, not only moved: else the picture twists a little on a long flight
+                carry(f, flyTo3, Math.PI)
             }
             d = exp(ln(flyD0) + (ln(flyD1) - ln(flyD0)) * s)
             if (flyT >= 1.0) flying = false
@@ -428,7 +516,7 @@ internal class PlanetCamera(private val planet: Planet) {
         val TAN_HALF = tan(Math.toRadians(15.0))
         /** The planet fills this share of the narrow side when the camera is all the way out. */
         const val FIT = 0.92
-        const val MIN_SPAN_KM = 0.7
+        const val MIN_SPAN_KM = 0.16
         val TILT_MAX = Math.toRadians(58.0)
         /** Distance (in radii of the planet) below which the camera leans all the way, and above which not at all. */
         const val TILT_NEAR = 0.2

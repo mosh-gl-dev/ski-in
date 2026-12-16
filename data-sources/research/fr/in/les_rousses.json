@@ -1,0 +1,501 @@
+{
+ "key": "les_rousses",
+ "id": "0169f5d2933f",
+ "title": "Les Rousses – La Serra",
+ "he": "לה רוס",
+ "km": 37.5,
+ "also": [
+  "Les Rousses",
+  "La Serra",
+  "לה רוס",
+  "Station des Rousses",
+  "La Dôle",
+  "Dôle-Tuffes",
+  "Les Tuffes",
+  "Les Jouvencelles",
+  "Le Noirmont",
+  "Lamoura",
+  "Prémanon",
+  "Bois-d'Amont",
+  "Jura sur Léman",
+  "La Givrine"
+ ],
+ "villages": [
+  "Arzier-Le Muids",
+  "Bellefontaine",
+  "Bois-d'Amont",
+  "Chapelle-des-Bois",
+  "Chéserex",
+  "Gingins",
+  "La Cure",
+  "La Rippe",
+  "Les Rousses",
+  "Prémanon",
+  "Saint-Cergue",
+  "Lajoux"
+ ],
+ "web": "https://www.lesrousses.com/",
+ "middle": [
+  46.43093,
+  6.05089
+ ],
+ "heights_m": [
+  1139.6,
+  1669
+ ],
+ "box": {
+  "south": 46.4056,
+  "north": 46.4562,
+  "west": 5.9946,
+  "east": 6.1072
+ },
+ "lifts": [
+  {
+   "name": "Dappes",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1889,
+   "from_m": 1232,
+   "to_m": 1662,
+   "a": [
+    46.43847,
+    6.08286
+   ],
+   "b": [
+    46.42582,
+    6.09928
+   ]
+  },
+  {
+   "name": "Darbella",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1757,
+   "from_m": 1140,
+   "to_m": 1418,
+   "a": [
+    46.4463,
+    6.0448
+   ],
+   "b": [
+    46.44491,
+    6.06633
+   ]
+  },
+  {
+   "name": "Jouvenceaux",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1469,
+   "from_m": 1163,
+   "to_m": 1420,
+   "a": [
+    46.45613,
+    6.05494
+   ],
+   "b": [
+    46.44539,
+    6.06608
+   ]
+  },
+  {
+   "name": "Dappes - Tuffes",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1351,
+   "from_m": 1238,
+   "to_m": 1412,
+   "a": [
+    46.43832,
+    6.08194
+   ],
+   "b": [
+    46.44482,
+    6.06706
+   ]
+  },
+  {
+   "name": "La Serra",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1130,
+   "from_m": 1179,
+   "to_m": 1462,
+   "a": [
+    46.41233,
+    5.99708
+   ],
+   "b": [
+    46.4093,
+    6.01112
+   ]
+  },
+  {
+   "name": "Serra",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1021,
+   "from_m": 1180,
+   "to_m": 1445,
+   "a": [
+    46.41192,
+    5.99679
+   ],
+   "b": [
+    46.40603,
+    6.00699
+   ]
+  },
+  {
+   "name": "Jouvencelles",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 977,
+   "from_m": 1226,
+   "to_m": 1414,
+   "a": [
+    46.45288,
+    6.05728
+   ],
+   "b": [
+    46.44549,
+    6.06409
+   ]
+  },
+  {
+   "name": "Leseneys",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 917,
+   "from_m": 1231,
+   "to_m": 1467,
+   "a": [
+    46.43745,
+    6.08198
+   ],
+   "b": [
+    46.42959,
+    6.08555
+   ]
+  },
+  {
+   "name": "Balancier",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 857,
+   "from_m": 1201,
+   "to_m": 1423,
+   "a": [
+    46.44747,
+    6.07818
+   ],
+   "b": [
+    46.44554,
+    6.06737
+   ]
+  },
+  {
+   "name": "Beauregard",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 621,
+   "from_m": 1176,
+   "to_m": 1275,
+   "a": [
+    46.45395,
+    6.05324
+   ],
+   "b": [
+    46.44937,
+    6.05767
+   ]
+  },
+  {
+   "name": "Tuffes",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 583,
+   "from_m": 1152,
+   "to_m": 1354,
+   "a": [
+    46.45319,
+    6.06594
+   ],
+   "b": [
+    46.44804,
+    6.06455
+   ]
+  },
+  {
+   "name": "Téléphérique de service",
+   "ref": null,
+   "type": "cable_car",
+   "seats": 12,
+   "bubble": null,
+   "status": "operating",
+   "m": 520,
+   "from_m": 1669,
+   "to_m": 1441,
+   "a": [
+    46.42567,
+    6.10038
+   ],
+   "b": [
+    46.4257,
+    6.10716
+   ]
+  },
+  {
+   "name": "Dahut",
+   "ref": null,
+   "type": "j-bar",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 452,
+   "from_m": 1176,
+   "to_m": 1281,
+   "a": [
+    46.41024,
+    5.99462
+   ],
+   "b": [
+    46.40803,
+    5.99955
+   ]
+  },
+  {
+   "name": "Reculet",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 359,
+   "from_m": 1233,
+   "to_m": 1302,
+   "a": [
+    46.43779,
+    6.08251
+   ],
+   "b": [
+    46.43671,
+    6.08692
+   ]
+  },
+  {
+   "name": "Tapis Jouv",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 195,
+   "from_m": 1165,
+   "to_m": 1196,
+   "a": [
+    46.45552,
+    6.0543
+   ],
+   "b": [
+    46.45407,
+    6.05573
+   ]
+  },
+  {
+   "name": "Baby Balancier",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 155,
+   "from_m": 1202,
+   "to_m": 1233,
+   "a": [
+    46.44715,
+    6.07836
+   ],
+   "b": [
+    46.44576,
+    6.07838
+   ]
+  },
+  {
+   "name": "Liaison",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 148,
+   "from_m": 1215,
+   "to_m": 1221,
+   "a": [
+    46.44524,
+    6.08336
+   ],
+   "b": [
+    46.4454,
+    6.08144
+   ]
+  },
+  {
+   "name": "Neige",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 138,
+   "from_m": 1234,
+   "to_m": 1249,
+   "a": [
+    46.44318,
+    6.08637
+   ],
+   "b": [
+    46.44272,
+    6.08803
+   ]
+  },
+  {
+   "name": "Marmots",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 88,
+   "from_m": 1177,
+   "to_m": 1185,
+   "a": [
+    46.41169,
+    5.99604
+   ],
+   "b": [
+    46.41105,
+    5.99672
+   ]
+  },
+  {
+   "name": "Combe des Dappes",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 67,
+   "from_m": 1172,
+   "to_m": 1176,
+   "a": [
+    46.45446,
+    6.05275
+   ],
+   "b": [
+    46.45422,
+    6.05355
+   ]
+  },
+  {
+   "name": "Piou Piou",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 44,
+   "from_m": 1172,
+   "to_m": 1176,
+   "a": [
+    46.45436,
+    6.05298
+   ],
+   "b": [
+    46.4542,
+    6.0535
+   ]
+  }
+ ],
+ "runs": [
+  "Baby Balancier (novice)",
+  "Baby Jouvencelles (novice)",
+  "Balancier (intermediate)",
+  "Balcon de la Dôle (novice)",
+  "Beauregard (novice)",
+  "Boarder cross (easy)",
+  "Chalet (easy)",
+  "Chalet (freeride)",
+  "Club Piou-Piou (novice)",
+  "Competition (freeride)",
+  "Darbella (novice)",
+  "Dévers des Tuffes (easy)",
+  "Dévers des Tuffes (intermediate)",
+  "Dévers des Tuffes, Nathalie Bouvier (easy)",
+  "Espace \"Première Glisse\" (novice)",
+  "F La Pétroule (freeride)",
+  "Franco-Suisse (easy)",
+  "Franco-Suisse (intermediate)",
+  "Franco-Suisse, Les Combes (easy)",
+  "Franco-Suisse, Reculet-Dessous (easy)",
+  "Franco-Suisse, Reculet-Dessous, Liaison Reculet-Dessous - Valdappes (easy)",
+  "Gaston Cottet (novice)",
+  "K La Germine (freeride)",
+  "K, F La Germine, La Pétroule (freeride)",
+  "Les Combes (easy)",
+  "Les Combes, Reculet-Dessous (easy)",
+  "Les Lésines (intermediate)",
+  "Les Quatres-Murs (freeride)",
+  "Les Tétras (easy)",
+  "Liaison Cuvaloup (freeride)",
+  "Liaison Cuvaloup - Valdappes (freeride)",
+  "Liaison Darbella (novice)",
+  "Liaison Franco-Suisse (freeride)",
+  "Liaison Franco-Suisse (novice)",
+  "Liaison Jouvencelles (novice)",
+  "Liaison Léseneys (freeride)",
+  "Liaison Reculet-Dessous - Valdappes (freeride)",
+  "Liaison Tabagnoz (freeride)",
+  "Liaison Valdappes - Cuvaloup (freeride)",
+  "Nathalie Bouvier (easy)",
+  "Reculet-Dessous (easy)",
+  "Reculet-Dessous, Liaison Reculet-Dessous - Valdappes (easy)",
+  "Reculets-Dessus (advanced)",
+  "Route Forestière des Dappes (novice)",
+  "Valdappes (freeride)",
+  "Vincent Gauthier-Manuel (advanced)"
+ ]
+}

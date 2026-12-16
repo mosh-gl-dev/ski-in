@@ -1,0 +1,124 @@
+{
+ "key": "col_dornon",
+ "id": "6fd1248fb890",
+ "title": "Col d'Ornon",
+ "he": "קול ד'אורנון",
+ "km": 6.1,
+ "also": [
+  "Domaine Alpin du Col d'Ornon"
+ ],
+ "villages": [
+  "Chantelouve",
+  "Ornon"
+ ],
+ "web": "https://www.col-dornon.com/fr/index.php",
+ "middle": [
+  45.02112,
+  5.9787
+ ],
+ "heights_m": [
+  1331.8,
+  1866.8
+ ],
+ "box": {
+  "south": 45.0109,
+  "north": 45.0313,
+  "west": 5.9709,
+  "east": 5.9865
+ },
+ "lifts": [
+  {
+   "name": "Bois-Barlet",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 1249,
+   "from_m": 1416,
+   "to_m": 1867,
+   "a": [
+    45.0313,
+    5.98064
+   ],
+   "b": [
+    45.02105,
+    5.98648
+   ]
+  },
+  {
+   "name": "Côtes du Col",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 826,
+   "from_m": 1332,
+   "to_m": 1454,
+   "a": [
+    45.01716,
+    5.97092
+   ],
+   "b": [
+    45.01093,
+    5.97661
+   ]
+  },
+  {
+   "name": "Clos de la Mure",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 335,
+   "from_m": 1426,
+   "to_m": 1497,
+   "a": [
+    45.0309,
+    5.98086
+   ],
+   "b": [
+    45.02789,
+    5.98096
+   ]
+  },
+  {
+   "name": "Baby",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 125,
+   "from_m": 1335,
+   "to_m": 1352,
+   "a": [
+    45.01692,
+    5.97101
+   ],
+   "b": [
+    45.01587,
+    5.97154
+   ]
+  }
+ ],
+ "runs": [
+  "Côtes du Col (novice)",
+  "L'Extrême (advanced)",
+  "L'Extrême, La Garguette (advanced)",
+  "La Forestine (novice)",
+  "La Forestine, Le Clos de la Mure, Les Tétras, La Serpentine, L'Extrême, La Garguette (novice)",
+  "La Garguette (advanced)",
+  "La Serpentine (intermediate)",
+  "La Serpentine, L'Extrême (intermediate)",
+  "Le Clos de la Mure (easy)",
+  "Le Clos de la Mure, Les Tétras, La Serpentine, L'Extrême, La Garguette (easy)",
+  "Les Tétras (intermediate)",
+  "Les Tétras, La Serpentine (intermediate)",
+  "Les Tétras, La Serpentine, L'Extrême (intermediate)",
+  "Les Tétras, La Serpentine, L'Extrême, La Garguette (intermediate)",
+  "Liaison (easy)"
+ ]
+}

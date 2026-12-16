@@ -1,0 +1,180 @@
+{
+ "key": "passy",
+ "id": "02ce1f1cd5fe",
+ "title": "Passy Plaine-Joux",
+ "he": "פסי פלן-ז'ו",
+ "km": 9.9,
+ "also": [
+  "Passy - Plaine Joux",
+  "Plaine Joux",
+  "Passy"
+ ],
+ "villages": [
+  "Passy"
+ ],
+ "web": "https://www.passy-mont-blanc.com",
+ "middle": [
+  45.95416,
+  6.74841
+ ],
+ "heights_m": [
+  1328.8,
+  1727
+ ],
+ "box": {
+  "south": 45.9484,
+  "north": 45.9599,
+  "west": 6.7383,
+  "east": 6.7586
+ },
+ "lifts": [
+  {
+   "name": "Arc en ciel",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1140,
+   "from_m": 1588,
+   "to_m": 1588,
+   "a": [
+    45.9561,
+    6.75808
+   ],
+   "b": [
+    45.9561,
+    6.75808
+   ]
+  },
+  {
+   "name": "Barmus",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1061,
+   "from_m": 1349,
+   "to_m": 1649,
+   "a": [
+    45.9524,
+    6.74017
+   ],
+   "b": [
+    45.95797,
+    6.75128
+   ]
+  },
+  {
+   "name": "Blaireau",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 509,
+   "from_m": 1329,
+   "to_m": 1454,
+   "a": [
+    45.94845,
+    6.74367
+   ],
+   "b": [
+    45.95269,
+    6.74539
+   ]
+  },
+  {
+   "name": "Beudeix",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 269,
+   "from_m": 1330,
+   "to_m": 1375,
+   "a": [
+    45.94856,
+    6.74357
+   ],
+   "b": [
+    45.9509,
+    6.7427
+   ]
+  },
+  {
+   "name": "Gypaète",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 114,
+   "from_m": 1349,
+   "to_m": 1361,
+   "a": [
+    45.94963,
+    6.74196
+   ],
+   "b": [
+    45.95061,
+    6.74156
+   ]
+  },
+  {
+   "name": "Lutins",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 91,
+   "from_m": 1346,
+   "to_m": 1353,
+   "a": [
+    45.94985,
+    6.73826
+   ],
+   "b": [
+    45.94977,
+    6.73943
+   ]
+  },
+  {
+   "name": "Bambi",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 83,
+   "from_m": 1349,
+   "to_m": 1353,
+   "a": [
+    45.95023,
+    6.73847
+   ],
+   "b": [
+    45.95027,
+    6.73954
+   ]
+  }
+ ],
+ "runs": [
+  "Arc en ciel (easy)",
+  "Bambi (novice)",
+  "Barmus (intermediate)",
+  "Blanchot (intermediate)",
+  "Boucle de Barmus, Arc en ciel (easy)",
+  "Dérochoir (advanced)",
+  "L'Azuré (easy)",
+  "Le Stade (intermediate)",
+  "Martre (easy)",
+  "Martre (novice)",
+  "Martre variante (easy)",
+  "Oursons (novice)",
+  "Tetras (easy)"
+ ]
+}

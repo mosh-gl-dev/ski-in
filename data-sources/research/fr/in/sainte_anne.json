@@ -1,0 +1,140 @@
+{
+ "key": "sainte_anne",
+ "id": "7fe4bf76c2ed",
+ "title": "Sainte-Anne la Condamine",
+ "he": "סנט אן לה קונדמין",
+ "km": 16.8,
+ "also": [],
+ "villages": [
+  "La Condamine-Châtelard"
+ ],
+ "web": "https://www.sainte-anne.com",
+ "middle": [
+  44.46017,
+  6.7091
+ ],
+ "heights_m": [
+  1834.4,
+  2409.1
+ ],
+ "box": {
+  "south": 44.4522,
+  "north": 44.4682,
+  "west": 6.6971,
+  "east": 6.7211
+ },
+ "lifts": [
+  {
+   "name": "Mastretes",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1624,
+   "from_m": 1958,
+   "to_m": 2409,
+   "a": [
+    44.46304,
+    6.71632
+   ],
+   "b": [
+    44.45721,
+    6.69758
+   ]
+  },
+  {
+   "name": "Côte 2000",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 733,
+   "from_m": 1836,
+   "to_m": 2012,
+   "a": [
+    44.46754,
+    6.71967
+   ],
+   "b": [
+    44.46431,
+    6.71163
+   ]
+  },
+  {
+   "name": "Mélézet",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 520,
+   "from_m": 1835,
+   "to_m": 1962,
+   "a": [
+    44.46709,
+    6.72088
+   ],
+   "b": [
+    44.46362,
+    6.7165
+   ]
+  },
+  {
+   "name": "Clausis",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 154,
+   "from_m": 1836,
+   "to_m": 1861,
+   "a": [
+    44.46687,
+    6.72112
+   ],
+   "b": [
+    44.46557,
+    6.72046
+   ]
+  },
+  {
+   "name": "Pra Crouset",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 96,
+   "from_m": 1839,
+   "to_m": 1851,
+   "a": [
+    44.46776,
+    6.71864
+   ],
+   "b": [
+    44.46815,
+    6.71756
+   ]
+  }
+ ],
+ "runs": [
+  "1 Les Cabanes (easy)",
+  "11 Les Eyssalps (novice)",
+  "13 Les Minots (novice)",
+  "16 Verdun (easy)",
+  "2 Les Vallons (novice)",
+  "3 La Traditionnelle (easy)",
+  "5 Les Lauzières (easy)",
+  "5, 6 Les Lauzières, Les Viroulets (easy)",
+  "6 Les Viroulets (intermediate)",
+  "7 Le Parc (advanced)",
+  "8 Les Bois (easy)",
+  "Chemin des Sagnes (novice)",
+  "La Solitude (intermediate)",
+  "La Traverse (novice)",
+  "Les essais (novice)"
+ ]
+}

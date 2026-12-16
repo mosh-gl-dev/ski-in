@@ -1,0 +1,316 @@
+{
+ "key": "cauterets",
+ "id": "28041e999f4e",
+ "title": "Cauterets",
+ "he": "קוטרה",
+ "km": 26.8,
+ "also": [
+  "Cauterets Cirque du Lys",
+  "Cauterets Pont d'Espagne",
+  "Cauterets – Cirque du Lys",
+  "קוטרה",
+  "Cirque du Lys",
+  "Cauterets – Pont d'Espagne"
+ ],
+ "villages": [
+  "Cauterets",
+  "Estaing"
+ ],
+ "web": "https://www.cauterets.com/",
+ "middle": [
+  42.86696,
+  -0.14544
+ ],
+ "heights_m": [
+  925.1,
+  2422.1
+ ],
+ "box": {
+  "south": 42.8427,
+  "north": 42.8912,
+  "west": -0.178,
+  "east": -0.1129
+ },
+ "lifts": [
+  {
+   "name": "Lys",
+   "ref": null,
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 3598,
+   "from_m": 925,
+   "to_m": 1839,
+   "a": [
+    42.89124,
+    -0.11289
+   ],
+   "b": [
+    42.88256,
+    -0.15539
+   ]
+  },
+  {
+   "name": "Crêtes",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1790,
+   "from_m": 1729,
+   "to_m": 2306,
+   "a": [
+    42.88528,
+    -0.15293
+   ],
+   "b": [
+    42.88213,
+    -0.17445
+   ]
+  },
+  {
+   "name": "Brèche",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1240,
+   "from_m": 1978,
+   "to_m": 2420,
+   "a": [
+    42.88456,
+    -0.16283
+   ],
+   "b": [
+    42.8832,
+    -0.17792
+   ]
+  },
+  {
+   "name": "Grand Barbat",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1238,
+   "from_m": 1843,
+   "to_m": 2276,
+   "a": [
+    42.88206,
+    -0.15686
+   ],
+   "b": [
+    42.88077,
+    -0.17194
+   ]
+  },
+  {
+   "name": "Touyarolles",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 733,
+   "from_m": 1998,
+   "to_m": 2358,
+   "a": [
+    42.8865,
+    -0.16534
+   ],
+   "b": [
+    42.8868,
+    -0.17431
+   ]
+  },
+  {
+   "name": "Gaube",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": false,
+   "status": "operating",
+   "m": 622,
+   "from_m": 1514,
+   "to_m": 1746,
+   "a": [
+    42.8508,
+    -0.14279
+   ],
+   "b": [
+    42.84551,
+    -0.14525
+   ]
+  },
+  {
+   "name": "Baumes",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 546,
+   "from_m": 1877,
+   "to_m": 2072,
+   "a": [
+    42.88044,
+    -0.15886
+   ],
+   "b": [
+    42.8768,
+    -0.16313
+   ]
+  },
+  {
+   "name": "Puntas",
+   "ref": null,
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 421,
+   "from_m": 1465,
+   "to_m": 1524,
+   "a": [
+    42.85182,
+    -0.13706
+   ],
+   "b": [
+    42.85228,
+    -0.14218
+   ]
+  },
+  {
+   "name": "Source",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 351,
+   "from_m": 1797,
+   "to_m": 1881,
+   "a": [
+    42.88389,
+    -0.15714
+   ],
+   "b": [
+    42.88196,
+    -0.16054
+   ]
+  },
+  {
+   "name": "Clot Long",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 198,
+   "from_m": 1523,
+   "to_m": 1568,
+   "a": [
+    42.85147,
+    -0.14817
+   ],
+   "b": [
+    42.85291,
+    -0.14959
+   ]
+  },
+  {
+   "name": "Clot Court",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 146,
+   "from_m": 1523,
+   "to_m": 1552,
+   "a": [
+    42.85144,
+    -0.14821
+   ],
+   "b": [
+    42.8525,
+    -0.14926
+   ]
+  },
+  {
+   "name": "Bambi (École)",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 140,
+   "from_m": 1860,
+   "to_m": 1851,
+   "a": [
+    42.88084,
+    -0.16
+   ],
+   "b": [
+    42.88137,
+    -0.15845
+   ]
+  },
+  {
+   "name": "Big Foot",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 129,
+   "from_m": 1847,
+   "to_m": 1861,
+   "a": [
+    42.88182,
+    -0.1566
+   ],
+   "b": [
+    42.88095,
+    -0.15765
+   ]
+  }
+ ],
+ "runs": [
+  "Aconit (easy)",
+  "Ancolie (intermediate)",
+  "Asphodèle (intermediate)",
+  "Big foot (novice)",
+  "Campanule (intermediate)",
+  "Chardon (easy)",
+  "Club piou piou (novice)",
+  "Combe du Barbat (advanced)",
+  "Crêtes (None)",
+  "Crêtes (easy)",
+  "Dryade (None)",
+  "Dryade (easy)",
+  "Edelweiss (intermediate)",
+  "Espace Snowpark (None)",
+  "Espace snowpark (None)",
+  "Gaube (easy)",
+  "Gentiane (easy)",
+  "Gentiane Variante (easy)",
+  "Jonction (novice)",
+  "Mahl Blanc (intermediate)",
+  "Malh Blanc (intermediate)",
+  "Martagon (intermediate)",
+  "Orchis (None)",
+  "Orchis (advanced)",
+  "Sacca (easy)",
+  "Sacca (novice)",
+  "Stade Débutants (novice)",
+  "Stade Slalom (intermediate)",
+  "Stade Slalom, Martagon (intermediate)",
+  "Stade de Slalom (intermediate)",
+  "Tremplin (intermediate)"
+ ]
+}

@@ -1,0 +1,288 @@
+{
+ "key": "pralognan",
+ "id": "dcb9720ba1af",
+ "title": "Pralognan-la-Vanoise",
+ "he": "פרלוניאן לה ונואז",
+ "km": 25.3,
+ "also": [
+  "Pralognan"
+ ],
+ "villages": [
+  "Pralognan-la-Vanoise"
+ ],
+ "web": "https://www.pralognan.com",
+ "middle": [
+  45.38479,
+  6.73268
+ ],
+ "heights_m": [
+  1404.7,
+  2351.8
+ ],
+ "box": {
+  "south": 45.3741,
+  "north": 45.3954,
+  "west": 6.7124,
+  "east": 6.753
+ },
+ "lifts": [
+  {
+   "name": "Creux Noir",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1742,
+   "from_m": 1938,
+   "to_m": 2336,
+   "a": [
+    45.38852,
+    6.72877
+   ],
+   "b": [
+    45.39526,
+    6.74838
+   ]
+  },
+  {
+   "name": "Génépi",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1562,
+   "from_m": 1652,
+   "to_m": 2016,
+   "a": [
+    45.38131,
+    6.73624
+   ],
+   "b": [
+    45.38991,
+    6.75203
+   ]
+  },
+  {
+   "name": "L'Ancolie",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1483,
+   "from_m": 1984,
+   "to_m": 2332,
+   "a": [
+    45.38719,
+    6.73317
+   ],
+   "b": [
+    45.39422,
+    6.74928
+   ]
+  },
+  {
+   "name": "Edelweiss",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 945,
+   "from_m": 1415,
+   "to_m": 1660,
+   "a": [
+    45.38099,
+    6.72304
+   ],
+   "b": [
+    45.38192,
+    6.73506
+   ]
+  },
+  {
+   "name": "Mont Bochor",
+   "ref": null,
+   "type": "cable_car",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 878,
+   "from_m": 1412,
+   "to_m": 1999,
+   "a": [
+    45.38076,
+    6.72226
+   ],
+   "b": [
+    45.38627,
+    6.73029
+   ]
+  },
+  {
+   "name": "Gentiane",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 648,
+   "from_m": 1653,
+   "to_m": 1995,
+   "a": [
+    45.38131,
+    6.73558
+   ],
+   "b": [
+    45.38669,
+    6.7324
+   ]
+  },
+  {
+   "name": "Isertan",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 491,
+   "from_m": 1430,
+   "to_m": 1622,
+   "a": [
+    45.37697,
+    6.72539
+   ],
+   "b": [
+    45.37414,
+    6.72998
+   ]
+  },
+  {
+   "name": "Campanules",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 358,
+   "from_m": 1987,
+   "to_m": 2057,
+   "a": [
+    45.38772,
+    6.73271
+   ],
+   "b": [
+    45.38976,
+    6.73627
+   ]
+  },
+  {
+   "name": "Barioz",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 262,
+   "from_m": 1416,
+   "to_m": 1472,
+   "a": [
+    45.38089,
+    6.72314
+   ],
+   "b": [
+    45.38075,
+    6.72649
+   ]
+  },
+  {
+   "name": "Poucet",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 199,
+   "from_m": 1406,
+   "to_m": 1437,
+   "a": [
+    45.38344,
+    6.71485
+   ],
+   "b": [
+    45.38386,
+    6.71238
+   ]
+  },
+  {
+   "name": "Lance Gralette",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 184,
+   "from_m": 1434,
+   "to_m": 1464,
+   "a": [
+    45.38552,
+    6.72051
+   ],
+   "b": [
+    45.38415,
+    6.72183
+   ]
+  },
+  {
+   "name": "Crocus",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 167,
+   "from_m": 1984,
+   "to_m": 2003,
+   "a": [
+    45.38767,
+    6.73206
+   ],
+   "b": [
+    45.38691,
+    6.73022
+   ]
+  }
+ ],
+ "runs": [
+  "Arcelin (novice)",
+  "Arolles (intermediate)",
+  "Barioz (novice)",
+  "Bochor (easy)",
+  "Bosses (intermediate)",
+  "Campanules (easy)",
+  "Combe (easy)",
+  "Combe des Bieux (intermediate)",
+  "Couloir de l'Eau (advanced)",
+  "Crêtes (easy)",
+  "Crêtes, Bochor (easy)",
+  "Epena (advanced)",
+  "Flottes (novice)",
+  "Fontanettes (intermediate)",
+  "Glières (advanced)",
+  "Isertan (intermediate)",
+  "Isertan, Lanches (intermediate)",
+  "Isertan, Stade de Slalom (intermediate)",
+  "Lanches (intermediate)",
+  "Les Pariettes (advanced)",
+  "Marmottes (easy)",
+  "Marmottes (novice)",
+  "Marmottes, Arcelin (novice)",
+  "Monchus (novice)",
+  "Poucet (novice)",
+  "Retour Centre (novice)",
+  "Stade de Slalom (intermediate)",
+  "Torches (intermediate)"
+ ]
+}

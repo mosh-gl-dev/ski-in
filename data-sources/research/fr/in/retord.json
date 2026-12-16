@@ -1,0 +1,346 @@
+{
+ "key": "retord",
+ "id": "89a11306d352",
+ "title": "Plateau de Retord – Terre Ronde",
+ "he": "פלאטו דה רטור",
+ "km": 12.9,
+ "also": [
+  "Plateau de Retord",
+  "Terre Ronde",
+  "Terre Ronde - La Praille"
+ ],
+ "villages": [
+  "Billiat",
+  "Châtillon-en-Michaille",
+  "Lalleyriat",
+  "Songieu",
+  "Villes",
+  "Hauteville-Lompnes",
+  "Ruffieu"
+ ],
+ "web": "https://www.plateauderetord.fr/",
+ "middle": [
+  46.01027,
+  5.66419
+ ],
+ "heights_m": [
+  932.8,
+  1227.5
+ ],
+ "box": {
+  "south": 45.9826,
+  "north": 46.038,
+  "west": 5.6167,
+  "east": 5.7117
+ },
+ "lifts": [
+  {
+   "name": "Grand Couloir",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 797,
+   "from_m": 966,
+   "to_m": 1196,
+   "a": [
+    45.98725,
+    5.62077
+   ],
+   "b": [
+    45.98363,
+    5.62966
+   ]
+  },
+  {
+   "name": "La Culaz",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 691,
+   "from_m": 996,
+   "to_m": 1116,
+   "a": [
+    46.03784,
+    5.69147
+   ],
+   "b": [
+    46.03166,
+    5.69148
+   ]
+  },
+  {
+   "name": "Bulloz",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 497,
+   "from_m": 1014,
+   "to_m": 1115,
+   "a": [
+    46.03688,
+    5.69712
+   ],
+   "b": [
+    46.03277,
+    5.69459
+   ]
+  },
+  {
+   "name": "Chèvre 2",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 473,
+   "from_m": 1100,
+   "to_m": 1227,
+   "a": [
+    46.03185,
+    5.7068
+   ],
+   "b": [
+    46.02792,
+    5.70915
+   ]
+  },
+  {
+   "name": "Chèvre 1",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 444,
+   "from_m": 1100,
+   "to_m": 1227,
+   "a": [
+    46.03186,
+    5.70688
+   ],
+   "b": [
+    46.02818,
+    5.70908
+   ]
+  },
+  {
+   "name": "Terre Ronde",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 427,
+   "from_m": 936,
+   "to_m": 1011,
+   "a": [
+    45.98709,
+    5.61723
+   ],
+   "b": [
+    45.98485,
+    5.62152
+   ]
+  },
+  {
+   "name": "Tours",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 423,
+   "from_m": 1046,
+   "to_m": 1101,
+   "a": [
+    46.03507,
+    5.70219
+   ],
+   "b": [
+    46.0328,
+    5.70659
+   ]
+  },
+  {
+   "name": "Praille",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 411,
+   "from_m": 1082,
+   "to_m": 1193,
+   "a": [
+    45.98354,
+    5.6343
+   ],
+   "b": [
+    45.98313,
+    5.62902
+   ]
+  },
+  {
+   "name": "Bordet 2",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 357,
+   "from_m": 1039,
+   "to_m": 1106,
+   "a": [
+    46.0348,
+    5.70059
+   ],
+   "b": [
+    46.03185,
+    5.69876
+   ]
+  },
+  {
+   "name": "Bordet 1",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 244,
+   "from_m": 1040,
+   "to_m": 1098,
+   "a": [
+    46.03477,
+    5.70066
+   ],
+   "b": [
+    46.03274,
+    5.69946
+   ]
+  },
+  {
+   "name": "École",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 173,
+   "from_m": 933,
+   "to_m": 957,
+   "a": [
+    45.98782,
+    5.61683
+   ],
+   "b": [
+    45.98723,
+    5.61889
+   ]
+  },
+  {
+   "name": "Cabri 2",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 155,
+   "from_m": 1047,
+   "to_m": 1067,
+   "a": [
+    46.03445,
+    5.70236
+   ],
+   "b": [
+    46.03329,
+    5.70346
+   ]
+  },
+  {
+   "name": "Cabri 1",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 155,
+   "from_m": 1048,
+   "to_m": 1068,
+   "a": [
+    46.03447,
+    5.70241
+   ],
+   "b": [
+    46.03331,
+    5.70351
+   ]
+  },
+  {
+   "name": "Praille",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 68,
+   "from_m": 1080,
+   "to_m": 1085,
+   "a": [
+    45.98308,
+    5.63487
+   ],
+   "b": [
+    45.98263,
+    5.63546
+   ]
+  },
+  {
+   "name": "Oursons",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 65,
+   "from_m": 942,
+   "to_m": 948,
+   "a": [
+    45.98766,
+    5.61792
+   ],
+   "b": [
+    45.98761,
+    5.61876
+   ]
+  }
+ ],
+ "runs": [
+  "1 Baby (novice)",
+  "10 Le KL (advanced)",
+  "2 Oursons (novice)",
+  "3 Marmottes (novice)",
+  "4 Tétras (easy)",
+  "5 Lys (easy)",
+  "6 La Praille (intermediate)",
+  "8 Couloir (intermediate)",
+  "9 Souches (intermediate)",
+  "Jonction La Culaz (intermediate)",
+  "La Chèvre (intermediate)",
+  "La Combe (easy)",
+  "La Culaz (easy)",
+  "Le Cabri (novice)",
+  "Le Détour (easy)",
+  "Le Grand Bois (easy)",
+  "Le Petit Bois (easy)",
+  "Le Retour (easy)",
+  "Les Tours (novice)",
+  "Tremplin (intermediate)",
+  "Zone débutant de la Praille (novice)"
+ ]
+}

@@ -1,0 +1,274 @@
+{
+ "key": "monts_dolmes",
+ "id": "86e0730a99c0",
+ "title": "Les Monts d'Olmes",
+ "he": "מון ד'אולם",
+ "km": 15.9,
+ "also": [],
+ "villages": [
+  "Caychax",
+  "Montferrier"
+ ],
+ "web": "https://www.montsdolmes.ski/",
+ "middle": [
+  42.83689,
+  1.74316
+ ],
+ "heights_m": [
+  1396,
+  1954.7
+ ],
+ "box": {
+  "south": 42.8283,
+  "north": 42.8455,
+  "west": 1.7339,
+  "east": 1.7525
+ },
+ "lifts": [
+  {
+   "name": "Sources, Sorsas",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1265,
+   "from_m": 1477,
+   "to_m": 1804,
+   "a": [
+    42.84373,
+    1.74373
+   ],
+   "b": [
+    42.83382,
+    1.73616
+   ]
+  },
+  {
+   "name": "Fage Belle 2, Faja Bèla 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1121,
+   "from_m": 1551,
+   "to_m": 1902,
+   "a": [
+    42.83944,
+    1.74566
+   ],
+   "b": [
+    42.82938,
+    1.74527
+   ]
+  },
+  {
+   "name": "Fage Belle 1, Faja Bèla 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1121,
+   "from_m": 1551,
+   "to_m": 1901,
+   "a": [
+    42.83944,
+    1.74573
+   ],
+   "b": [
+    42.82938,
+    1.74533
+   ]
+  },
+  {
+   "name": "Galinat",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 840,
+   "from_m": 1581,
+   "to_m": 1884,
+   "a": [
+    42.83777,
+    1.74367
+   ],
+   "b": [
+    42.83037,
+    1.74173
+   ]
+  },
+  {
+   "name": "Cadène, Cadena",
+   "ref": null,
+   "type": "j-bar",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 771,
+   "from_m": 1668,
+   "to_m": 1947,
+   "a": [
+    42.83601,
+    1.74083
+   ],
+   "b": [
+    42.83002,
+    1.73613
+   ]
+  },
+  {
+   "name": "Pradeilles 1, Pradelhas 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 599,
+   "from_m": 1488,
+   "to_m": 1612,
+   "a": [
+    42.84238,
+    1.74461
+   ],
+   "b": [
+    42.83731,
+    1.74219
+   ]
+  },
+  {
+   "name": "Pradeilles 2, Pradelhas 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 599,
+   "from_m": 1488,
+   "to_m": 1613,
+   "a": [
+    42.8424,
+    1.74453
+   ],
+   "b": [
+    42.83732,
+    1.74213
+   ]
+  },
+  {
+   "name": "Planas, Las Planas",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 593,
+   "from_m": 1405,
+   "to_m": 1551,
+   "a": [
+    42.84486,
+    1.74926
+   ],
+   "b": [
+    42.84003,
+    1.74621
+   ]
+  },
+  {
+   "name": "Baby 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 298,
+   "from_m": 1471,
+   "to_m": 1535,
+   "a": [
+    42.84425,
+    1.74335
+   ],
+   "b": [
+    42.84189,
+    1.74163
+   ]
+  },
+  {
+   "name": "Baby 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 298,
+   "from_m": 1471,
+   "to_m": 1535,
+   "a": [
+    42.84427,
+    1.74329
+   ],
+   "b": [
+    42.84191,
+    1.74157
+   ]
+  },
+  {
+   "name": "Poussins",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 98,
+   "from_m": 1484,
+   "to_m": 1493,
+   "a": [
+    42.84312,
+    1.7447
+   ],
+   "b": [
+    42.84269,
+    1.74575
+   ]
+  },
+  {
+   "name": "Poussins-Pitchoun",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 80,
+   "from_m": 1485,
+   "to_m": 1489,
+   "a": [
+    42.84304,
+    1.74462
+   ],
+   "b": [
+    42.84246,
+    1.74521
+   ]
+  }
+ ],
+ "runs": [
+  "Bisous (intermediate)",
+  "Chalets (novice)",
+  "Chamois (intermediate)",
+  "Corniche (intermediate)",
+  "Escapade (intermediate)",
+  "Galinat (intermediate)",
+  "Galinat-Fage-Belle (intermediate)",
+  "Isards (intermediate)",
+  "Les Monts d'Olmes (None)",
+  "Myrtilles (easy)",
+  "Myrtilles (novice)",
+  "Perce neige (novice)",
+  "Planas (easy)",
+  "Vallons (intermediate)",
+  "liaison Escapade (intermediate)"
+ ]
+}

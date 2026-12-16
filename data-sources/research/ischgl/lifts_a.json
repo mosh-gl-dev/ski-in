@@ -1,0 +1,403 @@
+{
+  "site": "Silvretta Arena Ischgl (Austria) - Ischgl-side lifts A1-D2",
+  "researched": "2026-12-15",
+  "method": "Numbers and types: official Silvrettaseilbahn AG pages (ischgl.com) + de.wikipedia table + remontees-mecaniques.net (RM) data sheets. Colours: where a text source states the colour it is marked 'text'; otherwise the colour was read by eye from the photos inside the cited RM report and is marked 'photo' (inferred). Photo dates vary (2008-2025), so repaints are possible. Nothing here is guessed: unknown = null.",
+  "lifts": [
+    {
+      "name": "Silvrettabahn", "ref": "A1", "type": "funitel", "seats": 24, "detachable": true,
+      "bubble": false, "bubble_colour": null, "seat_heating": false,
+      "cabin_colour": "black lower shell and black frame, very large smoke-tinted glazing all round; red/yellow/white zig-zag 'Ischgl' flash on the lower side; yellow cabin number in a black oval with a small blue triangle on the front (photo)",
+      "cabin_shape": "Big rounded-box funitel cabin (Koeberl 'FUNITEL 24'), wider than a normal gondola, glass from knee height to roof, hangs from TWO parallel ropes by a short wide four-arm hanger. 24 places but operator loads max 18 so everybody sits (4 benches).",
+      "chair_colour": null,
+      "manufacturer": "Doppelmayr (cabins: Koeberl)", "year": 1998, "capacity_pph": 3440, "length_m": 3938, "vertical_m": 961,
+      "base_station": "Ischgl village west, 1360 m. Massive multi-storey building: grey natural-stone cladding below, large blue mirrored glass facade above with a huge blue 'S' logo and the word SILVRETTABAHN, dark overhanging roof; main ticket office + ski rental/depot inside; underground garage 'Silvretta' beside it. Inside: yellow steelwork (photo).",
+      "top_station": "Idalp, 2321 m. One shared building with the Fimbabahn A3 top station: white structure on round white columns with a curved dark-glass roof band, signs 'SILVRETTA A1' and 'FIMBA A3'; restaurant Idalp attached (photo).",
+      "notes": "TWO sections with a through-running middle station (Mittelstation) at 1683 m - glass box with yellow steel. 24 towers (RM) / 23 (official). 63 cabins (official) / 66 (RM). 6 m/s, 11 min. Runs parallel to the Fimbabahn on the upper half. The SKYFLY zip line starts at this middle station. Summer + winter operation. Evening operation for tobogganing Mon+Thu.",
+      "confidence": "high (data), medium (colours - from photos)",
+      "sources": [
+        "https://www.ischgl.com/de/silvrettaseilbahnag/winter/bergbahnen-ueberblick/silvrettabahn",
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.remontees-mecaniques.net/bdd/reportage-fun-d-silvrettabahn-doppelmayr-5628.html",
+        "https://www.remontees-mecaniques.net/bdd/cache/reportages/5628/photos/r_956932aadcba2a65.jpg",
+        "https://www.remontees-mecaniques.net/bdd/cache/reportages/5628/photos/r_090c5ed54b72a716.jpg",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena"
+      ]
+    },
+    {
+      "name": "Pardatschgratbahn", "ref": "A2", "type": "3s", "seats": 28, "detachable": true,
+      "bubble": false, "bubble_colour": null, "seat_heating": true,
+      "cabin_colour": "anthracite / near-black body with dark tinted glass; a bright RED band edged in white outlines the door side and sweeps along the bottom edge; bright RED curved hanger arm; white-and-red 'ISCHGL' logo + cabin number on the side (photo). Inside: red centre seats, black wall seats (text).",
+      "cabin_shape": "Large CWA 'Taris' cabin (first Taris ever built), long rounded box, panoramic glazing, 3 windows on each end, level-walk-in double doors; carriage with 2x4 rollers running on two track ropes + one haul rope. 31 cabins.",
+      "chair_colour": null,
+      "manufacturer": "Doppelmayr (cabins: CWA Taris)", "year": 2014, "capacity_pph": 2800, "length_m": 3424, "vertical_m": 1251,
+      "base_station": "Ischgl village east, 1365 m. Split in two buildings on either side of the Fimba stream joined by a wide bridge: infrastructure wing (tickets, ski depot, sport shop) and ropeway wing. The ropeway wing is a rounded/oval glass drum with a black steel lattice screen and a white band, white concrete base, big white concrete portal with round columns. Cabin garage one floor BELOW the platform, reached by a vertical cabin elevator. SKYFLY zip line lands on its roof terrace. Architect Manfred Jaeger. Pedestrian tunnel 'Prenner' (2015) links it to the ski-bus terminal.",
+      "top_station": "Pardatschgrat, 2616 m (summit buildings at 2624 m), attached to the east side of the Pardorama restaurant. Angular cantilevered box: white frame, dark mirrored glass facade that reflects the mountains, black base; stands on 29 separate adjustable foundations and is tied back ~140-160 m with cables.",
+      "notes": "NO middle station (direct village to summit in ~8 min at 7.5 m/s). Only 6 towers (+P0), tall steel LATTICE towers 45-60 m; longest span 1143 m, up to 138 m above ground - very different silhouette from the other lifts. Winter only. Seats heated during the whole ride (wheel dynamos on the carriage).",
+      "confidence": "high (data), medium-high (colours: seat colours from text, exterior from photos)",
+      "sources": [
+        "https://www.ischgl.com/de/silvrettaseilbahnag/winter/bergbahnen-ueberblick/pardatschgratbahn",
+        "https://www.remontees-mecaniques.net/bdd/reportage-3s-pardatschgrat-doppelmayr-5252.html",
+        "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_3c76374d75c8e78b.jpg",
+        "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_c5378cac34684056.jpg",
+        "https://www.remontees-mecaniques.net/bdd/cache/reportages/5252/photos/r_fa3da2928dd5ea8b.jpg",
+        "https://www.vtk-uct.ch/media/21956/10-14-ischgl-neue-3s-bahn-ohne-werbung-nr-157.pdf",
+        "https://www.ischgl.com/en/silvrettaseilbahnag/about-the-company/history"
+      ]
+    },
+    {
+      "name": "Fimbabahn", "ref": "A3", "type": "gondola", "seats": 8, "detachable": true,
+      "bubble": false, "bubble_colour": null, "seat_heating": true,
+      "cabin_colour": "black cabins and black hangers (text) with dark tinted glass; slanted white/red 'ISCHGL.com' logo on the door side, small cabin number in white/orange low on the end; some photos show a dark-navy sheen on the lower shell (photo)",
+      "cabin_shape": "Standard 8-seat monocable gondola, CWA Omega IV-8 LWI: compact rounded cube, glass almost all round, outside ski racks (8 ski + 4 snowboard). 175 cabins - a dense string of small dark cabins.",
+      "chair_colour": null,
+      "manufacturer": "Doppelmayr (cabins: CWA Omega IV)", "year": 2007, "capacity_pph": 2800, "length_m": 3847, "vertical_m": 950,
+      "base_station": "Ischgl village east (near the Pardatschgratbahn), 1371 m. Grey and yellow multi-storey building with yellow 'FIMBA' sign, built on the slope above the street: reached by a steel footbridge (Passerelle), a glass elevator tower + stairs, and the village tunnel (Dorftunnel) with moving walkways from the centre.",
+      "top_station": "Idalp, 2321 m, in the same building as the Silvrettabahn top station (see A1): white columns, curved dark-glass roof, sign 'FIMBA A3'.",
+      "notes": "TWO sections: I 1674 m / 260 m vertical (15 towers), II 2173 m / 690 m vertical (15 towers). Middle station at 1631 m = low flat yellow building with 'FIMBA' lettering, snow-covered flat roof, cabin garage underground. 5 m/s, 15 min. History: the first Fimbabahn (1976-1998) was famous for 196 multi-coloured 4-seat gondolas (orange, yellow, red...) - NOT the current look.",
+      "confidence": "high (data), medium-high (colour: 'black cabins and hangers' is from text)",
+      "sources": [
+        "https://www.ischgl.com/de/silvrettaseilbahnag/winter/bergbahnen-ueberblick/fimbabahn",
+        "https://www.remontees-mecaniques.net/bdd/reportage-tcd8-fimbabahn-doppelmayr-6997.html",
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities"
+      ]
+    },
+    {
+      "name": "Velillbahn", "ref": "B1", "type": "chair", "seats": 6, "detachable": true,
+      "bubble": true, "bubble_colour": "clear / untinted (photo) - no colour description found in text",
+      "seat_heating": false,
+      "cabin_colour": null, "cabin_shape": null,
+      "chair_colour": "blue padded bench seat and backrest, galvanised grey steel frame (photo)",
+      "manufacturer": "Doppelmayr", "year": 1995, "capacity_pph": 3000, "length_m": 1464, "vertical_m": 281,
+      "base_station": "Idalp, 2321 m. Drive station; old-generation Doppelmayr 'UNI' cover: long white boat-shaped hood with a continuous dark window band and a thin red stripe, lettering 'VELILL B1'; loading conveyor carpet; chair garage at the base.",
+      "top_station": "Velillscharte side, 2602 m. Same white UNI cover with dark window band (tension station).",
+      "notes": "Oldest bubble six-pack of the resort (first 6-seat bubble chair in Ischgl). 87 chairs (data sheet), 13 towers, 5 m/s. Serves blue beginner pistes + snowpark. Winter only.",
+      "confidence": "high (data), medium (colours from 2013 photos)",
+      "sources": [
+        "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-velillbahn-doppelmayr-5257.html",
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena"
+      ]
+    },
+    {
+      "name": "Flimjochbahn", "ref": "B2", "type": "chair", "seats": 8, "detachable": true,
+      "bubble": true, "bubble_colour": "clear / lightly smoke-tinted (photo) - not described in text",
+      "seat_heating": true,
+      "cabin_colour": null, "cabin_shape": null,
+      "chair_colour": "new Ischgl identity 'red and black' (text): black frame and black seats with red accents/headrests",
+      "manufacturer": "Doppelmayr", "year": 2016, "capacity_pph": 3200, "length_m": 1797, "vertical_m": 454,
+      "base_station": "Idalp, 2298 m, right next to the Idjochbahn B3 base. Doppelmayr UNI-G 'Vision' full cover in the new look: black/grey hood with a red pinstripe and logos on front and back (text).",
+      "top_station": "Viderjoch / Flimjoch, 2752 m, a few metres from the Swiss border. Station cover partly inside a closed glass-and-metal hall; skiers exit to the side or to the rear depending on wind (the lee door is opened). Sits on a special concrete base that can be re-levelled (permafrost ground). Drive station.",
+      "notes": "87 chairs, 16 towers, 5 m/s, ~6 min. Main link to Samnaun. Also summer operation with bike transport. Crosses the Hoellbodenbahn: a 27 m high shared crossing tower 'Hoellboden-Flimjoch' (since 2025).",
+      "confidence": "high (data), high (station colour - text), medium (bubble tint)",
+      "sources": [
+        "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-flimjochbahn-doppelmayr-6205.html",
+        "https://www.ischgl.com/de/silvrettaseilbahnag/winter/bergbahnen-ueberblick/flimjochbahn",
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/magazine/December-2025_bba_126303621"
+      ]
+    },
+    {
+      "name": "Idjochbahn", "ref": "B3", "type": "chair", "seats": 8, "detachable": true,
+      "bubble": true, "bubble_colour": "clear / slightly dark smoke (photo) - not described in text",
+      "seat_heating": false,
+      "cabin_colour": null, "cabin_shape": null,
+      "chair_colour": "blue padded seats and backrests, galvanised grey frame (photo)",
+      "manufacturer": "Doppelmayr", "year": 2001, "capacity_pph": 3000, "length_m": 1797, "vertical_m": 461,
+      "base_station": "Idalp, 2302 m, side by side with the Flimjochbahn B2 base. White UNI-G cover with dark window band; entrance building with round porthole windows and 'IDJOCH B3' sign; chair garage at the base.",
+      "top_station": "Idjoch, 2763 m, on the Austrian/Swiss border ridge. White UNI-G hood with dark windows, 'IDJOCH B3' lettering, orange cable-entry trumpets, small wooden-roofed operator hut beside it. Drive station.",
+      "notes": "Very wide 8-seat chairs. In 2014: 81 chairs of which 61 with bubbles and 20 WITHOUT bubbles and with perforated backrests (used when wind is strong) - a mixed line. 19 towers. Winter + summer.",
+      "confidence": "high (data), medium (colours from 2014 photos; mixed bubble/no-bubble fleet may have changed)",
+      "sources": [
+        "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-idjochbahn-doppelmayr-954.html",
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/silvrettaseilbahnag/about-the-company/history"
+      ]
+    },
+    {
+      "name": "Greitspitzlift", "ref": "B4", "type": "tbar", "seats": 2, "detachable": false,
+      "bubble": false, "bubble_colour": null, "seat_heating": false,
+      "cabin_colour": null, "cabin_shape": null,
+      "chair_colour": "T-bars on grey spring-box retractors (photo); colour of the bar itself not clear",
+      "manufacturer": "Doppelmayr", "year": 1980, "capacity_pph": 1426, "length_m": 548, "vertical_m": 121,
+      "base_station": "2750/2753 m near Idjoch. Open-air drive unit: grey steel frame with a RED horizontal bull wheel, blue sign board 'Greitspitzlift 2750m-2870m B4', white container cabin for the operator. No building.",
+      "top_station": "Greitspitz ridge, 2870/2874 m. Return bull wheel (red) on a steel mast with counterweight, set on a rocky crest; the track finishes over a WOODEN PLANK RAMP/bridge with wooden side walls; small wooden hut.",
+      "notes": "The only T-bar on the Ischgl side and the highest lift: 14 slim towers, steep (max 64 %), 2.6 m/s. This is the 'lift that is just a bar on a cable'. Gives access to the steep black runs (piste 13 'Eleven', 14).",
+      "confidence": "high (data), medium (look from older photos)",
+      "sources": [
+        "https://www.remontees-mecaniques.net/bdd/reportage-tke2-greitspitzlift-doppelmayr-970.html",
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena"
+      ]
+    },
+    {
+      "name": "Sonnenbahn", "ref": "B5", "type": "chair", "seats": 6, "detachable": true,
+      "bubble": true, "bubble_colour": "clear (photo) - not described in text",
+      "seat_heating": true,
+      "cabin_colour": null, "cabin_shape": null,
+      "chair_colour": "black frame, black seat cushions, RED top strip/headrest, lettering 'Sonnenbahn B5' on the backs - 'the two station colours down to the hanger' (text + photo)",
+      "manufacturer": "Doppelmayr", "year": 2011, "capacity_pph": 2400, "length_m": 646, "vertical_m": 128,
+      "base_station": "Idalp, 2306 m, next to the Gratbahn B8 base. UNI-G 'Vision' cover, black/dark-navy with red stripe and red trumpets, Ischgl + Silvretta Arena logos on the rear face. Drive station.",
+      "top_station": "2434 m, next to the Nachtweidebahn C4 top station. Same black Vision cover with 'SONNENBAHN B5'; longer than normal because the underground chair garage continues behind it.",
+      "notes": "Short beginner/family lift, only 36 chairs and 7 towers. Automatic locking restraint bar with individual footrests (child safety). High backrests.",
+      "confidence": "high (data), medium-high (colours: text + 2013 photos)",
+      "sources": [
+        "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-sonnenbahn-doppelmayr-4862.html",
+        "https://www.ischgl.com/de/silvrettaseilbahnag/winter/bergbahnen-ueberblick/sonnenbahn",
+        "https://www.ischgl.com/en/silvrettaseilbahnag/about-the-company/history"
+      ]
+    },
+    {
+      "name": "Übungslift Velill", "ref": "B6", "type": "platter", "seats": 1, "detachable": false,
+      "bubble": false, "bubble_colour": null, "seat_heating": false,
+      "cabin_colour": null, "cabin_shape": null,
+      "chair_colour": "single-person platter (button) hangers: black round plate on an orange/black padded pole hanging from a grey retractor (photo)",
+      "manufacturer": "Doppelmayr", "year": 1995, "capacity_pph": 720, "length_m": 375, "vertical_m": 51,
+      "base_station": "Idalp practice area, 2320 m. Open drive unit on a grey/white steel frame, small white glazed operator cabin, queue lane fenced with red/yellow nets.",
+      "top_station": "2371 m. Return mast with counterweight and a small dark wooden hut.",
+      "notes": "Tiny beginner drag lift, 4 towers, 2.5 m/s, runs underneath the chairlift lines at Idalp.",
+      "confidence": "high (data), medium (look from photos)",
+      "sources": [
+        "https://www.remontees-mecaniques.net/bdd/reportage-tke-ubungslift-velill-doppelmayr-9077.html",
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities"
+      ]
+    },
+    {
+      "name": "Übungslift Viderböden", "ref": "B7", "type": "platter", "seats": 1, "detachable": false,
+      "bubble": false, "bubble_colour": null, "seat_heating": false,
+      "cabin_colour": null, "cabin_shape": null,
+      "chair_colour": "single-person platter hangers with ORANGE padded pole and black plate (photo)",
+      "manufacturer": "Doppelmayr", "year": 1996, "capacity_pph": 711, "length_m": 200, "vertical_m": 32,
+      "base_station": "Idalp / Viderboeden, 2310-2316 m. Drive-tension unit behind a low grey concrete-and-wood wall, RED bull wheel, grey steel, small white container cabin, yellow warning sign.",
+      "top_station": "2342-2348 m. Simple return mast.",
+      "notes": "200 m long, 4 towers, serves a green practice slope beside the conveyor belt B10.",
+      "confidence": "high (data), medium (look from photos)",
+      "sources": [
+        "https://www.remontees-mecaniques.net/bdd/reportage-tke-viderboden-doppelmayr-5633.html",
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities"
+      ]
+    },
+    {
+      "name": "Gratbahn", "ref": "B8", "type": "chair", "seats": 6, "detachable": true,
+      "bubble": true, "bubble_colour": "clear (photo) - not described in text",
+      "seat_heating": false,
+      "cabin_colour": null, "cabin_shape": null,
+      "chair_colour": "dark blue padded seats, grey galvanised frame (photo)",
+      "manufacturer": "Doppelmayr", "year": 2002, "capacity_pph": 2350, "length_m": 970, "vertical_m": 318,
+      "base_station": "Idalp, 2307 m, attached to the Sonnenbahn B5 base. White UNI-G cover with dark window band; chair garage. Tension station.",
+      "top_station": "Pardatschgrat ridge, 2625 m. White UNI-G hood with dark windows, red trumpets, 'GRAT B8' lettering, beside a flat-roofed cube building clad in grey stone slabs. Drive station.",
+      "notes": "Short and steep (average 35 %, max 67 %), 48 chairs, 9 towers. Crosses under the Silvrettabahn/Fimbabahn cables at Idalp.",
+      "confidence": "high (data), medium (colours from photos)",
+      "sources": [
+        "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-gratbahn-doppelmayr-956.html",
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities"
+      ]
+    },
+    {
+      "name": "Förderband Viderböden", "ref": "B10", "type": "magic_carpet", "seats": 0, "detachable": false,
+      "bubble": false, "bubble_colour": null, "seat_heating": false,
+      "cabin_colour": null, "cabin_shape": null, "chair_colour": null,
+      "manufacturer": null, "year": 2011, "capacity_pph": 1950, "length_m": 80, "vertical_m": 9,
+      "base_station": "Idalp / Viderboeden, 2314 m - look not found",
+      "top_station": "2323 m - look not found",
+      "notes": "80 m conveyor belt, 0.9 m/s. Whether it has a tunnel cover, and its colour, was NOT found. Its twin B9 'Foerderband Uebungsareal' (80 m, 7 m vertical, 2011, 2324-2331 m) is missing from the task list - see general.",
+      "confidence": "high (data), none (look)",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena"
+      ]
+    },
+    {
+      "name": "Höllbodenbahn", "ref": "C1", "type": "chair", "seats": 8, "detachable": true,
+      "bubble": true, "bubble_colour": "clear / light grey tint (photo of the identical sister lift Sassgalun) - not described in text",
+      "seat_heating": true,
+      "cabin_colour": null, "cabin_shape": null,
+      "chair_colour": "black hangers, RED frame arcs, black-and-red seats printed with the lift name, black restraint bar (text). The mesh BACK of every one of the 70 chairs carries a different picture of a 'Top of the Mountain' concert star.",
+      "manufacturer": "Doppelmayr (D-Line, DCD 8 chairs)", "year": 2025, "capacity_pph": 4200, "length_m": 1265, "vertical_m": 238,
+      "base_station": "Hoellboden, 2141 m. D-Line station with 'R1' roof (flat, angular, black/anthracite), solar panels on the roof. Common building + common UNDERGROUND chair garage for the three 8-seaters C1, C2, C3; loading carpet with red/white stripes. Tension station.",
+      "top_station": "NEW LOCATION: about 500 m east of Idalp, between pistes 10 and 11 just above Idalp, 2379 m (the old lift ended in the middle of Idalp at 2326 m). D-Line R1 station, glass wind wall at the unloading area. Drive station.",
+      "notes": "REPLACED in summer 2025: old 8-seat chair of 2000 WITHOUT bubbles (white UNI stations with blue trumpets, 917 m, 3700 p/h) was removed and re-erected in See. The new one is longer, on a new alignment, 12 towers, 70 chairs, 6 m/s, AURO autonomous operation. Crosses the Idjoch and Flimjoch chairs at a 27 m high crossing tower.",
+      "confidence": "high",
+      "sources": [
+        "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter",
+        "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-hollboden-doppelmayr-9371.html",
+        "https://www.ischgl.com/en/magazine/December-2025_bba_126303621",
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.remontees-mecaniques.net/bdd/reportage-tsd8-hollbodenbahn-doppelmayr-4378.html"
+      ]
+    },
+    {
+      "name": "Höllkarbahn", "ref": "C2", "type": "chair", "seats": 8, "detachable": true,
+      "bubble": false, "bubble_colour": null,
+      "seat_heating": true,
+      "cabin_colour": null, "cabin_shape": null,
+      "chair_colour": "same Ischgl D-Line livery as C1/C3 (black with red) is expected but no photo/text of the 2026 chairs was found; chair backs themed 'History of the Silvrettaseilbahn AG' (text)",
+      "manufacturer": "Doppelmayr (D-Line)", "year": 2026, "capacity_pph": 4200, "length_m": 1650, "vertical_m": 327,
+      "base_station": "Hoellboden, 2141 m, beside the Hoellboden restaurant and the C1/C3 base; chairs go straight down into the common underground garage.",
+      "top_station": "2468 m at the foot of the Salaaser Kopf, above the Zeblas/Palinkopf base stations.",
+      "notes": "REPLACED in summer 2026 (old lift: 6-seat bubble chair of 1998, white UNI stations with blue trumpets). New 8-seater: 89 chairs, 14 towers, 6 m/s, 5.1 min, same line. IMPORTANT for winter 2026/27: it runs WITHOUT weather bubbles (heated seats only) because the bubble chairs oscillated in the wind during trials; bubbles are planned to return from winter 2027/28. So today: open 8-seat chairs.",
+      "confidence": "high (data and the no-bubble fact - official), low (chair colour)",
+      "sources": [
+        "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter",
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-hollkarbahn-doppelmayr-4402.html"
+      ]
+    },
+    {
+      "name": "Sassgalunbahn", "ref": "C3", "type": "chair", "seats": 8, "detachable": true,
+      "bubble": true, "bubble_colour": "clear / light grey tint (photo) - not described in text",
+      "seat_heating": true,
+      "cabin_colour": null, "cabin_shape": null,
+      "chair_colour": "black hanger and seats, RED tubular frame arcs around the bubble (photo + text 'Ischgl corporate colours'); chair backs show pictures from the Silvretta Therme spa",
+      "manufacturer": "Doppelmayr (D-Line, DCD 8 chairs)", "year": 2025, "capacity_pph": 3400, "length_m": 348, "vertical_m": 139,
+      "base_station": "Hoellboden, 2141 m, shares the black building with the C1 base (its chairs pass through the black building to reach the common garage). Loading at 90 degrees with a conveyor carpet. Drive + tension station.",
+      "top_station": "2280 m, next to the Paznauner Thayabahn E1 top station. D-Line R1 station, anthracite, with an angular black glazed operator building. Return station.",
+      "notes": "REPLACED in summer 2025 (old: fixed-grip 6-seater of 1997). World's shortest 8-seat bubble chairlift: only 348 m, 23 chairs, 6 towers, 1.7 min. Very steep and short - looks like a mini lift with huge chairs.",
+      "confidence": "high",
+      "sources": [
+        "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-sassgalun-doppelmayr-9413.html",
+        "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter",
+        "https://www.ischgl.com/en/magazine/December-2025_bba_126303621"
+      ]
+    },
+    {
+      "name": "Nachtweidebahn", "ref": "C4", "type": "chair", "seats": 6, "detachable": true,
+      "bubble": true, "bubble_colour": "clear (photo) - not described in text",
+      "seat_heating": false,
+      "cabin_colour": null, "cabin_shape": null,
+      "chair_colour": "blue padded seats (seen on a spare bench of this lift in the report photos), grey frame - medium/low certainty",
+      "manufacturer": "Doppelmayr", "year": 2004, "capacity_pph": 2400, "length_m": 1645, "vertical_m": 357,
+      "base_station": "Nachtweide, 2089 m, at the tree line. White UNI-G cover with dark-blue glazed band and red trumpets on top of a low white flat building with small windows; underground chair garage. Tension station.",
+      "top_station": "2446 m, beside the Sonnenbahn B5 top station above Idalp. White UNI-G hood, lettering 'NACHTWEIDE C4', red trumpets, small white hut. Drive station.",
+      "notes": "87 chairs, 18 towers, 4.5 m/s. Second way back to Idalp from the Hoellboden side.",
+      "confidence": "high (data), medium (colours)",
+      "sources": [
+        "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-nachtweidebahn-doppelmayr-4974.html",
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities"
+      ]
+    },
+    {
+      "name": "Lange Wandbahn", "ref": "C5", "type": "chair", "seats": 6, "detachable": true,
+      "bubble": true, "bubble_colour": "clear (photo) - not described in text",
+      "seat_heating": true,
+      "cabin_colour": null, "cabin_shape": null,
+      "chair_colour": "completely BLACK chair: black steel frame, black seats and backs, even black bar signage; only the headrests are RED; 'Lange Wand C5' logo on the backs (text)",
+      "manufacturer": "Doppelmayr", "year": 2010, "capacity_pph": 2400, "length_m": 1545, "vertical_m": 632,
+      "base_station": "Hoellkar, 2217/2221 m. UNI-G 'Vision' full cover in the 'Ischgl Look' introduced with this lift: black/anthracite hood, red stripe, silver front, logos 'LANGE WAND C5'; attached flat block building clad in grey stone slabs.",
+      "top_station": "Shoulder of the Greitspitz, 2850/2853 m - highest chairlift top on the Ischgl side. Same black Vision cover with red, grey stone-clad cube beside it.",
+      "notes": "Very steep line (632 m vertical in 1.5 km), 74 chairs. First Ischgl chair with heated seats. Serves piste 14a (70 % - steepest in the resort).",
+      "confidence": "high (colours from text and photos)",
+      "sources": [
+        "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-lange-wand-doppelmayr-3891.html",
+        "https://www.ischgl.com/de/silvrettaseilbahnag/winter/bergbahnen-ueberblick/lange-wand",
+        "https://newsroom.doppelmayr.com/en/doppelmayr/news/ischgl-new-6-seater-installation-lange-wand-at-2-850-m"
+      ]
+    },
+    {
+      "name": "Palinkopfbahn", "ref": "D1", "type": "chair", "seats": 6, "detachable": true,
+      "bubble": true, "bubble_colour": "clear (photo) - not described in text",
+      "seat_heating": true,
+      "cabin_colour": null, "cabin_shape": null,
+      "chair_colour": "black hangers, RED frame arcs, black-and-red individual seats (520 mm wide) printed with 'Palinkopf D1', black restraint bar (text). Chair backs show stars of past Top of the Mountain concerts.",
+      "manufacturer": "Doppelmayr (D-Line - first D-Line in Ischgl)", "year": 2017, "capacity_pph": 2800, "length_m": 1577, "vertical_m": 440,
+      "base_station": "2413 m, side by side with the Zeblasbahn D2 base. D-Line station with flat 'R1' roof, anthracite/black; chair garage; loading carpet. Tension station.",
+      "top_station": "Palinkopf, 2853 m (lettering on the station says 2.864 m). Black angular D-Line box with a dark glass front carrying big white letters 'PALINKOPF D1', glass wind-protection wall, low black service building. Drive station.",
+      "notes": "89 chairs, 18 towers (old lift had 23), max gradient 77 %. Every tower has a black number plate in Ischgl design.",
+      "confidence": "high",
+      "sources": [
+        "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-palinkopfbahn-doppelmayr-6923.html",
+        "https://www.ischgl.com/de/silvrettaseilbahnag/winter/bergbahnen-ueberblick/palinkopfbahn",
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities"
+      ]
+    },
+    {
+      "name": "Zeblasbahn", "ref": "D2", "type": "chair", "seats": 6, "detachable": true,
+      "bubble": true, "bubble_colour": "clear (photo) - not described in text",
+      "seat_heating": false,
+      "cabin_colour": null, "cabin_shape": null,
+      "chair_colour": "dark RED / burgundy padded bench seats, grey frame (photo, taken around 2008 - may have been re-upholstered since)",
+      "manufacturer": "Doppelmayr", "year": 2000, "capacity_pph": 2400, "length_m": 1481, "vertical_m": 375,
+      "base_station": "2416 m, beside the Palinkopfbahn D1 base. Silver/white UNI-G cover with a dark-blue glazed roof band, sign 'ZEBLASBAHN', glazed queue hall; the operator-cabin cladding was changed in 2017 to match the new black Palinkopf station.",
+      "top_station": "2791 m on the Zeblas ridge. UNI-G cover (white/silver with dark glazing).",
+      "notes": "Parallel partner of the Palinkopfbahn. Number of chairs not found. Access to the long run 80/81 down to Samnaun.",
+      "confidence": "high (data), low-medium (colours: single old photo set)",
+      "sources": [
+        "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-zeblasbahn-doppelmayr-958.html",
+        "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-palinkopfbahn-doppelmayr-6923.html",
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities"
+      ]
+    }
+  ],
+  "general": [
+    {
+      "fact": "COLOURED BUBBLES: no source shows or describes tinted (orange/blue/yellow) bubbles on any Ischgl-side chairlift A-D. All bubbles in the photos are clear or lightly smoke-grey. The only coloured bubbles documented are the ORANGE bubbles of the Mullerbahn M2 on the Samnaun side (official chronicle: '2010 ... reconstruction of the Muller (M2) chairlift with orange weather protection hoods').",
+      "sources": ["https://www.ischgl.com/en/silvrettaseilbahnag/about-the-company/history"]
+    },
+    {
+      "fact": "What really differs between the lifts is the GENERATION, in three visual families. (1) 1995-2004 'white' family: white boat-shaped Doppelmayr UNI/UNI-G station hoods with dark window band and red or orange cable trumpets, chairs with BLUE padded seats (Velill B1, Idjoch B3, Gratbahn B8, Nachtweide C4) or dark red seats (Zeblas D2). (2) 2010-2016 'Ischgl Look' family: black/anthracite UNI-G Vision hoods with a red stripe, black chairs with red headrests (Lange Wand C5, Sonnenbahn B5, Flimjoch B2). (3) 2017+ D-Line family: flat angular black stations, black chairs with red frame arcs, picture-printed chair backs (Palinkopf D1, Hoellboden C1, Sassgalun C3, Hoellkar C2; also Gampen E4 and Velilleck F1).",
+      "sources": [
+        "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-lange-wand-doppelmayr-3891.html",
+        "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-flimjochbahn-doppelmayr-6205.html",
+        "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-palinkopfbahn-doppelmayr-6923.html",
+        "https://www.remontees-mecaniques.net/bdd/reportage-tcd8-fimbabahn-doppelmayr-6997.html"
+      ]
+    },
+    {
+      "fact": "Ischgl corporate colours are RED, BLACK and WHITE and are used on everything since the Fimbabahn of 2007 (cabins, hangers, seats, tower number plates, ski-pass gates, even the machine-room parts: 'Ischgl red' for moving parts, white for covers, black for static parts).",
+      "sources": [
+        "https://www.remontees-mecaniques.net/bdd/reportage-tph150-piz-val-gronda-garaventa-5361.html",
+        "https://www.remontees-mecaniques.net/bdd/reportage-tcd8-fimbabahn-doppelmayr-6997.html"
+      ]
+    },
+    {
+      "fact": "RECENT CHANGES 2025-2026 (OpenStreetMap may still show the old lifts): C1 Hoellboden (new 8-seat bubble chair 2025, NEW ALIGNMENT, top station moved ~500 m east of Idalp), C3 Sassgalun (fixed 6-seater replaced by 8-seat bubble chair 2025), C2 Hoellkar (6-seat bubble chair replaced by 8-seater 2026, running without bubbles in winter 2026/27). EUR 50 million, all Doppelmayr D-Line with AURO autonomous operation, 1200 m2 of solar panels on the six station roofs. The old Hoellboden lift was rebuilt in the See ski area as 'Familienglueck'.",
+      "sources": [
+        "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter",
+        "https://www.ischgl.com/en/silvrettaseilbahnag/about-the-company/history"
+      ]
+    },
+    {
+      "fact": "Lift missing from the task list in the A-D range: B9 'Foerderband Uebungsareal' - conveyor belt, 80 m long, 7 m vertical, 0.9 m/s, 1950 p/h, built 2011, 2324-2331 m at the Idalp practice area. The official B, C and D lists are otherwise exactly B1-B10, C1-C5, D1-D2.",
+      "sources": ["https://www.ischgl.com/en/winter/silvretta-arena/open-facilities", "https://de.wikipedia.org/wiki/Silvretta_Arena"]
+    },
+    {
+      "fact": "Complete official lift list 2026 (46 lifts) for cross-checking the other parts: A1 A2 A3, B1-B10, C1-C5, D1 D2, E1 Paznauner Thayabahn, E2 Hoellspitzbahn, E3 Bodenalpbahn, E4 Gampenbahn, E5 Piz Val Grondabahn (150-person aerial tram), F1 Velilleckbahn, F2 Pardoramabahn (4-seat gondola, old upper section of the 1990 Pardatschgratbahn), G1 Uebungslift Mathon, G2 Schwarzwasserlift; Samnaun: L1 double-decker tram 'Twinliner', L2 Luftseilbahn, M1 Grivaleabahn, M2 Mullerbahn, N1 Flimsattelbahn, N2 Visnitzbahn, N3 Milolift (Uebungslift), N4 Viderjochbahn 1, N5 Alp Trider Ecklift, N6 Alp Trider Sattelbahn, N7 Alp Trida Foerderband, O1 Greitspitzbahn, O2 Blais Grondalift, O4 Viderjochbahn 2, P1 Musellalift, P2/P3 Foerderband Musella 1/2.",
+      "sources": ["https://www.ischgl.com/en/winter/silvretta-arena/open-facilities"]
+    },
+    {
+      "fact": "Coming next (not built yet): L3 Laretbahn, a 10-person D-Line gondola Samnaun-Laret - Champs - Muller with a middle station at 1966 m, 59 cabins, 20 towers, 3180 m, opening November 2027. The Twinliner L1 (Samnaun double-decker) got two NEW cabins and new platform doors in summer 2026.",
+      "sources": ["https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter"]
+    },
+    {
+      "fact": "Three feeder lifts leave the village and all three look different: A1 Silvrettabahn (west end, funitel on two ropes, big black/glass cabins, 2 sections), A3 Fimbabahn (east, string of 175 small black 8-seat gondolas, 2 sections, yellow middle station) and A2 Pardatschgratbahn (east, 31 large black/red 3S cabins on tall lattice towers, no middle station). A1 and A3 both end in ONE shared top building at Idalp 2320 m; A2 ends higher on the Pardatschgrat 2616 m.",
+      "sources": [
+        "https://www.ischgl.com/de/silvrettaseilbahnag/winter/bergbahnen-ueberblick/silvrettabahn",
+        "https://www.remontees-mecaniques.net/bdd/reportage-fun-d-silvrettabahn-doppelmayr-5628.html",
+        "https://www.remontees-mecaniques.net/bdd/reportage-tcd8-fimbabahn-doppelmayr-6997.html"
+      ]
+    },
+    {
+      "fact": "Idalp (2320 m) is the hub: within a few hundred metres are the top of A1+A3, the bases of B1 Velill, B2 Flimjoch + B3 Idjoch (side by side), B5 Sonnenbahn + B8 Gratbahn (side by side), the practice drags B6/B7 and conveyors B9/B10, restaurant Idalp, and - every year from late March to early May - the big open-air concert stage ('Top of the Mountain' concerts). Hoellboden (2141 m) is the second hub: the three 8-seaters C1, C2, C3 start from one common terminal beside the Hoellboden restaurant.",
+      "sources": [
+        "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-hollboden-doppelmayr-9371.html",
+        "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-sassgalun-doppelmayr-9413.html",
+        "https://www.remontees-mecaniques.net/bdd/reportage-tsd8-hollbodenbahn-doppelmayr-4378.html"
+      ]
+    },
+    {
+      "fact": "Village details tied to the lifts: Dorftunnel (1998) - a pedestrian tunnel with moving walkways and elevators from the village centre to the Fimbabahn; pedestrian tunnel 'Prenner' (2015) to the Pardatschgratbahn with a bus terminal; Silvretta underground garage (2002) at the Silvrettabahn base; Florian car park; Silvretta Therme spa (opened after 2020).",
+      "sources": ["https://www.ischgl.com/en/silvrettaseilbahnag/about-the-company/history"]
+    },
+    {
+      "fact": "Ischgl SKYFLY: a 2 km twin zip line (two parallel steel cables, riders hang under the cable) from the Silvrettabahn A1 middle station (1683 m) through the Kitzloch gorge to the ROOF TERRACE of the Pardatschgratbahn A2 valley station (1376 m), ~50 m above ground, up to 85 km/h, since August 2016. Announced closed in summers 2027 and 2028. Could be drawn as a thin cable with tiny flying people.",
+      "sources": ["https://www.ischgl.com/en/activities/ischgl-skyfly_activity_100178229"]
+    },
+    {
+      "fact": "Vider Truja adventure park at Idalp 2320 m (summer): boulder tower, 2 small lakes with a raft, trampolines, a 4-person chairlift swing - a few minutes from the A1/A3 top station.",
+      "sources": ["https://www.ischgl.com/en/activities/vider-truja-adventure-park_activity_100178231"]
+    },
+    {
+      "fact": "NOT FOUND (left null on purpose): the look of conveyor belts B9/B10 (covered or open), the exact bubble tint of any chair in words, chair count and current seat colour of Zeblasbahn D2, photos of the 2026 Hoellkar C2 chairs, the colour of the Greitspitzlift T-bars.",
+      "sources": []
+    }
+  ]
+}

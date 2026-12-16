@@ -28,10 +28,47 @@ internal class PlanetSite(
     val destNameHe: String,
     val line0: Int,
     val lineCount: Int,
+    /** What is known of the real place (empty for most sites): its lifts and runs by name, its places. */
+    val liftNames: List<PlanetLineName> = emptyList(),
+    val runNames: List<PlanetLineName> = emptyList(),
+    val places: List<PlanetPlace> = emptyList(),
+    /** Where the site is on the real earth: latitude and longitude of the middle of its map (null: an older bake). */
+    val real: DoubleArray? = null,
+    /** Which way the real east is at [centre], along the ground. */
+    val east: FloatArray = FloatArray(3),
+    val crowds: List<PlanetCrowd> = emptyList(),
+    /** Everything of this site is in its real size (cabins, people, streets), not in the size of a toy. */
+    val trueScale: Boolean = false,
+    /** Where its real forest stands. */
+    val wood: PlanetWood? = null,
+    /** Its own streets: the first road of the planet that is one of them, and how many. */
+    val road0: Int = 0,
+    val roadN: Int = 0,
 ) {
+    /** Which way the real north is at [centre]. */
+    val north: FloatArray = floatArrayOf(centre[1] * east[2] - centre[2] * east[1], centre[2] * east[0] - centre[0] * east[2], centre[0] * east[1] - centre[1] * east[0])
     val title: String get() = nameHe.ifEmpty { name }
     val destTitle: String get() = destNameHe.ifEmpty { destName }
 }
+
+/** The name of a lift ("A1", "Silvrettabahn") or the number of a run, by the index of its line inside the site. */
+internal class PlanetLineName(val line: Int, val name: String, val ref: String, val nameHe: String)
+
+/** A named place of a site: [kind] 0 peak, 1 hut or restaurant, 2 village, 3 landmark. */
+internal class PlanetPlace(val name: String, val nameHe: String, val kind: Int, val p: FloatArray, val hKm: Float)
+
+/**
+ * People standing together at [p] (unit vector), all looking along [face]: an ellipse of half width
+ * [wKm] across the look and [dKm] along it. A [party] fills up and dances in the afternoon.
+ */
+internal class PlanetCrowd(val p: FloatArray, val face: FloatArray, val wKm: Float, val dKm: Float, val n: Int, val party: Boolean)
+
+/**
+ * The houses of the real places (tools/town_mesh.py), ready for the GPU: 24 bytes a corner (position
+ * float x 3, normal int8 x 3 + style, colour uint8 x 3 + a number of its own, metres along and up the
+ * wall int16 x 2 in 1/20 m). [parts]: x, y, z, radius of every quarter of a village, its first index and how many.
+ */
+internal class PlanetTown(val verts: ByteBuffer, val index: ByteBuffer, val parts: FloatArray, val first: IntArray, val count: IntArray)
 
 internal class PlanetVehicle(val road: Int, val kind: String, val u: Float, val speed: Float, val dir: Int, val tint: Int)
 
@@ -56,12 +93,22 @@ internal class Planet(
     val linePts: FloatArray,
     val lineCnt: IntArray,
     val lineCls: ByteArray,
+    /** Per line, for lifts: the kind of lift (PlanetRenderer.LIFT_*), its seats, the colour of its cabins (0 = not known). */
+    val lineKind: ByteArray,
+    val lineSeats: ByteArray,
+    val lineTint: IntArray,
     val roadPts: FloatArray,
     val roadCnt: IntArray,
     val instances: Map<String, FloatArray>,
+    /** Per kind that has them: the paint of every instance (0 = the model's own). */
+    val instanceTints: Map<String, IntArray>,
     val vehicles: List<PlanetVehicle>,
     val landmarks: List<PlanetLandmark>,
     val highestKm: Float,
+    /** Per point of the roads: how wide, as a share of a planet road (255 = all of it). Empty in an older bake. */
+    val roadWide: ByteArray = ByteArray(0),
+    val town: PlanetTown? = null,
+    val houses: PlanetHouseData? = null,
 ) {
     val side = n + 1
     val perRhombus = side * side
@@ -154,7 +201,61 @@ internal class Planet(
         return (r * per + pj) * per + pi
     }
 
+    /** First point of every line in [linePts]. */
+    private val lineAt: IntArray by lazy {
+        val out = IntArray(lineCnt.size + 1)
+        for (l in lineCnt.indices) out[l + 1] = out[l] + lineCnt[l]
+        out
+    }
+
+    /**
+     * A position of the real earth on this planet. Every site lies here true to scale, only its
+     * place and its turn are imaginary - so a position inside a site has an exact place, and one
+     * between the sites has none (the gaps are not the real ones). Null: no site within [withinKm].
+     */
+    fun place(lat: Double, lon: Double, withinKm: Double): MeSpot? {
+        var best: PlanetSite? = null
+        var bestDir: FloatArray? = null
+        var bestLine = Float.MAX_VALUE
+        var near: PlanetSite? = null
+        var nearKm = withinKm
+        for (s in sites) {
+            val o = s.real ?: continue
+            val x = (lon - o[1]) * 111.32 * kotlin.math.cos(Math.toRadians(o[0])); val y = (lat - o[0]) * 111.2
+            val d = kotlin.math.hypot(x, y)
+            val out = max(0.0, d - s.radiusKm)
+            if (out < nearKm) {
+                nearKm = out; near = s
+            }
+            if (out > EDGE_KM) continue
+            // the same as exp_map of tools/build_planet.py
+            val a = d / radiusKm
+            val k = if (d > 1e-9) kotlin.math.sin(a) / d else 1.0 / radiusKm
+            val c = s.centre; val e = s.east
+            val n = floatArrayOf(c[1] * e[2] - c[2] * e[1], c[2] * e[0] - c[0] * e[2], c[0] * e[1] - c[1] * e[0])
+            val u = FloatArray(3) { i -> (c[i] * kotlin.math.cos(a) + (e[i] * x + n[i] * y) * k).toFloat() }
+            norm3(u)
+            // where the circles of two sites overlap: the one whose lifts and pistes are nearer
+            var line = Float.MAX_VALUE
+            val l1 = min(lineCnt.size, s.line0 + s.lineCount)
+            if (s.line0 < l1) for (q in lineAt[s.line0] until lineAt[l1]) {
+                val px = linePts[q * 3]; val py = linePts[q * 3 + 1]; val pz = linePts[q * 3 + 2]
+                val r = sqrt(px * px + py * py + pz * pz)
+                val dx = px / r - u[0]; val dy = py / r - u[1]; val dz = pz / r - u[2]
+                val dd = dx * dx + dy * dy + dz * dz
+                if (dd < line) line = dd
+            }
+            if (line < bestLine) {
+                bestLine = line; best = s; bestDir = u
+            }
+        }
+        if (best != null) return MeSpot(bestDir, best, 0f)
+        return near?.let { MeSpot(null, it, nearKm.toFloat()) }
+    }
+
     companion object {
+        /** This far outside the circle of a site a position still counts as in it. */
+        private const val EDGE_KM = 1.0
         const val DIR = "planets"
         const val EXT = ".planet"
         const val VERT_BYTES = 20
@@ -199,8 +300,13 @@ internal class Planet(
             }
         }
 
-        fun load(assets: AssetManager, name: String): Planet {
-            val bytes = assets.open("$DIR/$name$EXT").use { it.readBytes() }
+        fun load(assets: AssetManager, name: String): Planet = parse(name, assets.open("$DIR/$name$EXT").use { s ->
+            // (its length is known: one array of that size, not one that grows and is copied ten times)
+            val all = ByteArray(s.available())
+            readFully(s, all); all
+        })
+
+        fun parse(name: String, bytes: ByteArray): Planet {
             val bb = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN)
             require(bytes[0] == 'S'.code.toByte() && bytes[1] == 'K'.code.toByte() && bytes[2] == 'P'.code.toByte() && bytes[3] == 'L'.code.toByte())
             val jsLen = bb.getInt(4)
@@ -233,9 +339,16 @@ internal class Planet(
             val hgrid = ShortArray(eh.getInt("n"))
             bb.position(base + eh.getInt("off"))
             bb.asShortBuffer().get(hgrid)
-            val ec = bin.getJSONObject("line_cls")
-            val cls = ByteArray(ec.getInt("n"))
-            System.arraycopy(bytes, base + ec.getInt("off"), cls, 0, cls.size)
+            fun bytesOf(key: String, n: Int): ByteArray {
+                val out = ByteArray(n)
+                val e = bin.optJSONObject(key) ?: return out
+                System.arraycopy(bytes, base + e.getInt("off"), out, 0, min(n, e.getInt("n")))
+                return out
+            }
+            val cls = bytesOf("line_cls", bin.getJSONObject("line_cls").getInt("n"))
+            val kind = bytesOf("line_kind", cls.size)
+            val seats = bytesOf("line_seats", cls.size)
+            val tint = ints("line_tint").let { if (it.size == cls.size) it else IntArray(cls.size) }
 
             val corners = FloatArray(120)
             val rh = meta.getJSONArray("rhombi")
@@ -250,6 +363,71 @@ internal class Planet(
 
             fun str(o: JSONObject, key: String): String = if (o.isNull(key)) "" else o.optString(key)
 
+            fun lineNames(a: org.json.JSONArray?, lift: Boolean): List<PlanetLineName> {
+                if (a == null) return emptyList()
+                return List(a.length()) { k ->
+                    val e = a.getJSONArray(k)
+                    if (lift) PlanetLineName(e.getInt(0), e.optString(1), e.optString(2), e.optString(3))
+                    else PlanetLineName(e.getInt(0), "", e.optString(1), "")
+                }
+            }
+
+            fun places(a: org.json.JSONArray?): List<PlanetPlace> {
+                if (a == null) return emptyList()
+                return List(a.length()) { k ->
+                    val e = a.getJSONArray(k)
+                    PlanetPlace(e.optString(0), e.optString(1), e.optInt(2),
+                        floatArrayOf(e.getDouble(3).toFloat(), e.getDouble(4).toFloat(), e.getDouble(5).toFloat()), e.getDouble(6).toFloat())
+                }
+            }
+
+            fun crowds(a: org.json.JSONArray?): List<PlanetCrowd> {
+                if (a == null) return emptyList()
+                return List(a.length()) { k ->
+                    val e = a.getJSONArray(k)
+                    fun f(i: Int) = e.getDouble(i).toFloat()
+                    PlanetCrowd(floatArrayOf(f(0), f(1), f(2)), floatArrayOf(f(3), f(4), f(5)), f(6), f(7), e.getInt(8), e.optInt(9) == 1)
+                }
+            }
+
+            fun raw(key: String): ByteBuffer {
+                val e = bin.getJSONObject(key)
+                val b = ByteBuffer.allocateDirect(e.getInt("n") * 4).order(ByteOrder.nativeOrder())
+                b.put(bytes, base + e.getInt("off"), e.getInt("n") * 4).position(0)
+                return b
+            }
+
+            fun town(): PlanetTown? {
+                val a = meta.optJSONArray("town") ?: return null
+                if (!bin.has("town_v")) return null
+                val parts = FloatArray(a.length() * 4); val first = IntArray(a.length()); val count = IntArray(a.length())
+                for (k in 0 until a.length()) {
+                    val e = a.getJSONArray(k)
+                    for (i in 0..3) parts[k * 4 + i] = e.getDouble(i).toFloat()
+                    first[k] = e.getInt(4); count[k] = e.getInt(5)
+                }
+                return PlanetTown(raw("town_v"), raw("town_i"), parts, first, count)
+            }
+
+            fun houses(): PlanetHouseData? {
+                val a = meta.optJSONArray("quarters") ?: return null
+                if (!bin.has("house")) return null
+                val k = a.length() / 6
+                val parts = FloatArray(k * 4); val first = IntArray(k); val count = IntArray(k)
+                for (i in 0 until k) {
+                    for (c in 0..3) parts[i * 4 + c] = a.getDouble(i * 6 + c).toFloat()
+                    first[i] = a.getInt(i * 6 + 4); count[i] = a.getInt(i * 6 + 5)
+                }
+                return PlanetHouseData(raw("house"), parts, first, count)
+            }
+
+            val woods = bin.optJSONObject("wood")?.let { bytesOf("wood", it.getInt("n")) }
+            fun wood(a: org.json.JSONArray?): PlanetWood? {
+                if (a == null || woods == null) return null
+                fun f(i: Int) = a.getDouble(i).toFloat()
+                return PlanetWood(f(0), f(1), f(2), a.getInt(3), a.getInt(4), woods, a.getInt(5))
+            }
+
             val sites = ArrayList<PlanetSite>()
             val sa = meta.getJSONArray("sites")
             for (i in 0 until sa.length()) {
@@ -259,6 +437,12 @@ internal class Planet(
                         str(o, "id"), str(o, "area"), str(o, "t"), str(o, "h"), o.optDouble("km", 0.0).toFloat(), o.optInt("lifts"),
                         o.optDouble("top", 0.0).toFloat() / 1000f, vec(o, "p"), vec(o, "c"), o.optDouble("r", 1.0).toFloat(),
                         str(o, "dest"), str(o, "dt"), str(o, "dh"), o.optInt("l0"), o.optInt("ln"),
+                        lineNames(o.optJSONArray("liftn"), true), lineNames(o.optJSONArray("runn"), false), places(o.optJSONArray("places")),
+                        real = o.optJSONArray("ll")?.let { doubleArrayOf(it.getDouble(0), it.getDouble(1)) },
+                        east = if (o.has("e")) vec(o, "e") else FloatArray(3),
+                        crowds = crowds(o.optJSONArray("crowds")),
+                        trueScale = o.optInt("ts") == 1,
+                        wood = wood(o.optJSONArray("wood")), road0 = o.optInt("r0"), roadN = o.optInt("rn"),
                     ),
                 )
             }
@@ -275,15 +459,20 @@ internal class Planet(
                 marks.add(PlanetLandmark(o.getString("k"), vec(o, "p"), o.getDouble("h").toFloat(), o.getDouble("hd").toFloat(), o.getDouble("s").toFloat()))
             }
             val inst = HashMap<String, FloatArray>()
+            val instTint = HashMap<String, IntArray>()
             val keys = bin.keys()
             while (keys.hasNext()) {
                 val k = keys.next()
                 if (k.startsWith("inst_")) inst[k.substring(5)] = floats(k)
+                if (k.startsWith("tint_")) instTint[k.substring(5)] = ints(k)
             }
             return Planet(
                 name, meta.optString("he", name), meta.getDouble("R").toFloat(), n, verts, hgrid, corners, sites,
-                floats("line_pts"), ints("line_cnt"), cls, floats("road_pts"), ints("road_cnt"), inst, vehicles, marks,
+                floats("line_pts"), ints("line_cnt"), cls, kind, seats, tint, floats("road_pts"), ints("road_cnt"), inst, instTint, vehicles, marks,
                 meta.optDouble("highest", 3000.0).toFloat() / 1000f,
+                roadWide = bin.optJSONObject("road_w")?.let { bytesOf("road_w", it.getInt("n")) } ?: ByteArray(0),
+                town = town(),
+                houses = houses(),
             )
         }
     }

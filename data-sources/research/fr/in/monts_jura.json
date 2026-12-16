@@ -1,0 +1,443 @@
+{
+ "key": "monts_jura",
+ "id": "4c244f71b3fa",
+ "title": "Monts Jura (Crozet – Lélex – Mijoux – La Faucille)",
+ "he": "מון ז'ורה",
+ "km": 40.4,
+ "also": [
+  "Lélex",
+  "Mijoux - La Faucille",
+  "Les Hautes Combes",
+  "Les Moussières",
+  "Monts Jura – Lélex-Crozet",
+  "Crozet",
+  "Monts Jura",
+  "Monts Jura – Mijoux-La Faucille",
+  "Mijoux",
+  "La Faucille",
+  "Col de la Faucille",
+  "Lajoux"
+ ],
+ "villages": [
+  "Crozet",
+  "Lélex",
+  "Sergy",
+  "Gex",
+  "Mijoux",
+  "Les Molunes",
+  "Bellecombe",
+  "Les Moussières"
+ ],
+ "web": "https://www.paysdegex-montsjura.com/station-monts-jura/",
+ "middle": [
+  46.32538,
+  5.95763
+ ],
+ "heights_m": [
+  641.5,
+  1659.4
+ ],
+ "box": {
+  "south": 46.2827,
+  "north": 46.3681,
+  "west": 5.8963,
+  "east": 6.019
+ },
+ "lifts": [
+  {
+   "name": "Fierney",
+   "ref": null,
+   "type": "gondola",
+   "seats": 12,
+   "bubble": null,
+   "status": "operating",
+   "m": 2084,
+   "from_m": 642,
+   "to_m": 1292,
+   "a": [
+    46.28266,
+    6.00685
+   ],
+   "b": [
+    46.2915,
+    5.98297
+   ]
+  },
+  {
+   "name": "Catheline",
+   "ref": null,
+   "type": "gondola",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1752,
+   "from_m": 905,
+   "to_m": 1445,
+   "a": [
+    46.30431,
+    5.94379
+   ],
+   "b": [
+    46.2939,
+    5.96089
+   ]
+  },
+  {
+   "name": "Loges",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1713,
+   "from_m": 1184,
+   "to_m": 1659,
+   "a": [
+    46.30019,
+    5.94952
+   ],
+   "b": [
+    46.2873,
+    5.96166
+   ]
+  },
+  {
+   "name": "Valmijoux",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1212,
+   "from_m": 997,
+   "to_m": 1335,
+   "a": [
+    46.36698,
+    5.99805
+   ],
+   "b": [
+    46.36665,
+    6.01382
+   ]
+  },
+  {
+   "name": "Gélinottes",
+   "ref": null,
+   "type": "j-bar",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1157,
+   "from_m": 1329,
+   "to_m": 1537,
+   "a": [
+    46.36048,
+    6.00022
+   ],
+   "b": [
+    46.35577,
+    6.01364
+   ]
+  },
+  {
+   "name": "Bergers",
+   "ref": null,
+   "type": "mixed_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1101,
+   "from_m": 1270,
+   "to_m": 1594,
+   "a": [
+    46.29072,
+    5.98411
+   ],
+   "b": [
+    46.28848,
+    5.97017
+   ]
+  },
+  {
+   "name": "Mont-Rond",
+   "ref": null,
+   "type": "mixed_lift",
+   "seats": null,
+   "bubble": true,
+   "status": "operating",
+   "m": 1011,
+   "from_m": 1316,
+   "to_m": 1540,
+   "a": [
+    46.36695,
+    6.01579
+   ],
+   "b": [
+    46.35792,
+    6.01731
+   ]
+  },
+  {
+   "name": "Gentianes",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 821,
+   "from_m": 1339,
+   "to_m": 1526,
+   "a": [
+    46.36536,
+    6.01315
+   ],
+   "b": [
+    46.35876,
+    6.01671
+   ]
+  },
+  {
+   "name": "Laurende",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 731,
+   "from_m": 1158,
+   "to_m": 1312,
+   "a": [
+    46.31797,
+    5.89656
+   ],
+   "b": [
+    46.31199,
+    5.90048
+   ]
+  },
+  {
+   "name": "Monthoisey",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 689,
+   "from_m": 1448,
+   "to_m": 1652,
+   "a": [
+    46.29345,
+    5.96053
+   ],
+   "b": [
+    46.28738,
+    5.9623
+   ]
+  },
+  {
+   "name": "Babette",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 666,
+   "from_m": 1208,
+   "to_m": 1376,
+   "a": [
+    46.3019,
+    5.95308
+   ],
+   "b": [
+    46.2978,
+    5.95939
+   ]
+  },
+  {
+   "name": "Baby Laurende",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 508,
+   "from_m": 1158,
+   "to_m": 1242,
+   "a": [
+    46.31802,
+    5.89668
+   ],
+   "b": [
+    46.31386,
+    5.89942
+   ]
+  },
+  {
+   "name": "Mélèzes",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 444,
+   "from_m": 998,
+   "to_m": 1090,
+   "a": [
+    46.36511,
+    5.99387
+   ],
+   "b": [
+    46.36127,
+    5.99493
+   ]
+  },
+  {
+   "name": "Muiset",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 271,
+   "from_m": 866,
+   "to_m": 897,
+   "a": [
+    46.30595,
+    5.94063
+   ],
+   "b": [
+    46.30588,
+    5.94407
+   ]
+  },
+  {
+   "name": "Myrtilles",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 234,
+   "from_m": 1327,
+   "to_m": 1355,
+   "a": [
+    46.3666,
+    6.01277
+   ],
+   "b": [
+    46.36457,
+    6.01203
+   ]
+  },
+  {
+   "name": "Source",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 163,
+   "from_m": 1265,
+   "to_m": 1293,
+   "a": [
+    46.29089,
+    5.98489
+   ],
+   "b": [
+    46.29208,
+    5.98366
+   ]
+  },
+  {
+   "name": "Jardin",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 139,
+   "from_m": 1293,
+   "to_m": 1304,
+   "a": [
+    46.29205,
+    5.9832
+   ],
+   "b": [
+    46.29229,
+    5.98143
+   ]
+  },
+  {
+   "name": "Baby Monthoisey",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 134,
+   "from_m": 1450,
+   "to_m": 1483,
+   "a": [
+    46.29338,
+    5.9607
+   ],
+   "b": [
+    46.29221,
+    5.96113
+   ]
+  }
+ ],
+ "runs": [
+  "Anémones (novice)",
+  "Asters (None)",
+  "Asters (intermediate)",
+  "Bellevue (intermediate)",
+  "Bruyères (intermediate)",
+  "Campanules (novice)",
+  "Clarines (easy)",
+  "Clarines bas (easy)",
+  "Clarines bas, Bellevue (easy)",
+  "Clarines haut (easy)",
+  "Crocus (easy)",
+  "Crocus, Crêtes (easy)",
+  "Crêtes (None)",
+  "Crêtes (easy)",
+  "Edgar (advanced)",
+  "Fieret (novice)",
+  "Gelinottes (easy)",
+  "Gentianes (easy)",
+  "Grand Tétras (easy)",
+  "Guy Perillat (advanced)",
+  "Guy Perillat, Fieret (novice)",
+  "Jardin (novice)",
+  "La Mainaz (easy)",
+  "Le Coucou (advanced)",
+  "Le Lynx, Liaison Mijoux (easy)",
+  "Le Mainaz (easy)",
+  "Le Martre (novice)",
+  "Les Egravines (intermediate)",
+  "Les Lys (novice)",
+  "Les Mélèzes (easy)",
+  "Liaison Mijoux (easy)",
+  "Liaison Mijoux, Route du Petit Mont-Rond (easy)",
+  "Lys (novice)",
+  "Myosotis (easy)",
+  "Myrtilles (novice)",
+  "Myrtilles, Le Martre (novice)",
+  "Narcisses (novice)",
+  "Pimprenelles (novice)",
+  "Prés (easy)",
+  "Prés, Bellevue (easy)",
+  "Rhodos (intermediate)",
+  "Rodhos (intermediate)",
+  "Route Royale (easy)",
+  "Route Royale, Liaison Mijoux (easy)",
+  "Route de la Vieille Faucille (easy)",
+  "Route de la Vieille Faucille, Le Lynx, Liaison Mijoux (easy)",
+  "Route de la Vieille Faucille, Liaison Mijoux (easy)",
+  "Route du Petit Mont-Rond (easy)",
+  "Stade de Slalom (intermediate)",
+  "Tia Tia (intermediate)",
+  "Tiercelet (intermediate)"
+ ]
+}

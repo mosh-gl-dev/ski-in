@@ -1,0 +1,46 @@
+{
+ "_about": "What was found by hand about this resort: the names of its lifts in Hebrew, and the colours of the cabins and houses that were seen on photos. Sources: docs/SOURCES.md.",
+ "lifts": {
+  "G-Link Wagrain": {"he": "ג'י-לינק ואגריין", "seats": 145, "kind": "tram"},
+  "Kogelalmbahn": {"he": "קוגלאלם"},
+  "Flying Mozart I": {"he": "פליינג מוצרט 1"},
+  "Flying Mozart II": {"he": "פליינג מוצרט 2"},
+  "Grafenbergbahn": {"he": "גראפנברג"},
+  "Rote 8er I": {"he": "רוטה אכטר 1", "colour": "#c4232b"},
+  "Rote 8er II": {"he": "רוטה אכטר 2", "colour": "#c4232b"},
+  "Panorama Link": {"he": "פנורמה לינק"},
+  "achterjet": {"he": "אכטרג'ט"},
+  "Alpendorf Gondelbahn": {"he": "גונדולת אלפנדורף"},
+  "Buchaubahn": {"he": "בוכאו"},
+  "Strassalmbahn": {"he": "שטראסאלם"},
+  "Hirschkogelbahn": {"he": "הירשקוגל"},
+  "Gernkogelbahn": {"he": "גרנקוגל"},
+  "Hachau-Bahn": {"he": "האכאו"},
+  "Obergassalmbahn": {"he": "אוברגאסאלם"},
+  "Sonntagskogelbahn I": {"he": "זונטאגסקוגל 1"},
+  "Sonntagskogelbahn II": {"he": "זונטאגסקוגל 2"},
+  "Sonntagskogelbahn III": {"he": "זונטאגסקוגל 3"},
+  "spacejet 1": {"he": "ספייסג'ט 1"},
+  "spacejet 2": {"he": "ספייסג'ט 2"},
+  "Spacejet 3": {"he": "ספייסג'ט 3"},
+  "starjet 1": {"he": "סטארג'ט 1"},
+  "starjet 2": {"he": "סטארג'ט 2"},
+  "Starjet 3": {"he": "סטארג'ט 3"},
+  "Top Liner": {"he": "טופ ליינר"}
+ },
+ "palettes": [
+  {
+   "name": "Wagrain centre",
+   "lat": 47.3352,
+   "lon": 13.2985,
+   "km": 0.15,
+   "style": "render",
+   "walls": [
+    "#f5ead0",
+    "#ecc3b0",
+    "#ffffff",
+    "#f0d58c"
+   ]
+  }
+ ]
+}

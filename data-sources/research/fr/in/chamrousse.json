@@ -1,0 +1,475 @@
+{
+ "key": "chamrousse",
+ "id": "4010f420e1bf",
+ "title": "Chamrousse",
+ "he": "שמרוס",
+ "km": 50.5,
+ "also": [
+  "Domaine Skiable Chamrousse",
+  "Recoin",
+  "Roche Béranger"
+ ],
+ "villages": [
+  "Chamrousse",
+  "Livet-Et-Gavet",
+  "Saint-Martin-d'Uriage",
+  "Séchilienne",
+  "Vaulnaveys-le-Haut"
+ ],
+ "web": "https://www.chamrousse.com/",
+ "middle": [
+  45.12099,
+  5.89491
+ ],
+ "heights_m": [
+  1410.1,
+  2246.2
+ ],
+ "box": {
+  "south": 45.1021,
+  "north": 45.1399,
+  "west": 5.8735,
+  "east": 5.9163
+ },
+ "lifts": [
+  {
+   "name": "La Croix",
+   "ref": null,
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 1845,
+   "from_m": 1662,
+   "to_m": 2245,
+   "a": [
+    45.12537,
+    5.87952
+   ],
+   "b": [
+    45.12559,
+    5.90301
+   ]
+  },
+  {
+   "name": "Bérangère",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1728,
+   "from_m": 1751,
+   "to_m": 2124,
+   "a": [
+    45.11054,
+    5.87707
+   ],
+   "b": [
+    45.1174,
+    5.8968
+   ]
+  },
+  {
+   "name": "Écrin",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1723,
+   "from_m": 1734,
+   "to_m": 2024,
+   "a": [
+    45.1059,
+    5.8759
+   ],
+   "b": [
+    45.11534,
+    5.89327
+   ]
+  },
+  {
+   "name": "Casserousse",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1262,
+   "from_m": 1411,
+   "to_m": 1868,
+   "a": [
+    45.13982,
+    5.88825
+   ],
+   "b": [
+    45.12853,
+    5.88683
+   ]
+  },
+  {
+   "name": "Schuss des Dames",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1176,
+   "from_m": 1740,
+   "to_m": 2028,
+   "a": [
+    45.11735,
+    5.87731
+   ],
+   "b": [
+    45.11737,
+    5.89214
+   ]
+  },
+  {
+   "name": "Amoureux",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1155,
+   "from_m": 1964,
+   "to_m": 2246,
+   "a": [
+    45.12009,
+    5.89152
+   ],
+   "b": [
+    45.1257,
+    5.90389
+   ]
+  },
+  {
+   "name": "Gaboureaux",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1084,
+   "from_m": 1650,
+   "to_m": 1965,
+   "a": [
+    45.1244,
+    5.87873
+   ],
+   "b": [
+    45.12017,
+    5.89115
+   ]
+  },
+  {
+   "name": "Bachat-Bouloud",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1020,
+   "from_m": 1687,
+   "to_m": 1838,
+   "a": [
+    45.10259,
+    5.87567
+   ],
+   "b": [
+    45.1098,
+    5.88369
+   ]
+  },
+  {
+   "name": "Lacs Robert",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 982,
+   "from_m": 2004,
+   "to_m": 2243,
+   "a": [
+    45.1304,
+    5.91585
+   ],
+   "b": [
+    45.12561,
+    5.90535
+   ]
+  },
+  {
+   "name": "Perche",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 781,
+   "from_m": 1800,
+   "to_m": 1960,
+   "a": [
+    45.11449,
+    5.87921
+   ],
+   "b": [
+    45.11605,
+    5.8889
+   ]
+  },
+  {
+   "name": "Aiguille",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 443,
+   "from_m": 1672,
+   "to_m": 1782,
+   "a": [
+    45.12588,
+    5.87999
+   ],
+   "b": [
+    45.12974,
+    5.88134
+   ]
+  },
+  {
+   "name": "Croisette",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 205,
+   "from_m": 1787,
+   "to_m": 1813,
+   "a": [
+    45.11248,
+    5.87893
+   ],
+   "b": [
+    45.11373,
+    5.88084
+   ]
+  },
+  {
+   "name": "Infernet",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 167,
+   "from_m": 2219,
+   "to_m": 2245,
+   "a": [
+    45.12436,
+    5.90455
+   ],
+   "b": [
+    45.12511,
+    5.90639
+   ]
+  },
+  {
+   "name": "Totem 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 158,
+   "from_m": 1686,
+   "to_m": 1704,
+   "a": [
+    45.10214,
+    5.8762
+   ],
+   "b": [
+    45.10312,
+    5.87766
+   ]
+  },
+  {
+   "name": "Lauze",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 157,
+   "from_m": 1759,
+   "to_m": 1792,
+   "a": [
+    45.10942,
+    5.87732
+   ],
+   "b": [
+    45.10934,
+    5.87931
+   ]
+  },
+  {
+   "name": "Totem 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 157,
+   "from_m": 1685,
+   "to_m": 1704,
+   "a": [
+    45.10208,
+    5.87627
+   ],
+   "b": [
+    45.10305,
+    5.8777
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 141,
+   "from_m": 1603,
+   "to_m": 1595,
+   "a": [
+    45.12416,
+    5.87507
+   ],
+   "b": [
+    45.12356,
+    5.8735
+   ]
+  },
+  {
+   "name": "Arselle",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 128,
+   "from_m": 1752,
+   "to_m": 1764,
+   "a": [
+    45.1095,
+    5.87691
+   ],
+   "b": [
+    45.10836,
+    5.87672
+   ]
+  },
+  {
+   "name": "Roche Béranger",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 34,
+   "from_m": 1743,
+   "to_m": 1744,
+   "a": [
+    45.11088,
+    5.87621
+   ],
+   "b": [
+    45.11088,
+    5.87664
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 22,
+   "from_m": 1744,
+   "to_m": 1749,
+   "a": [
+    45.11063,
+    5.87668
+   ],
+   "b": [
+    45.11069,
+    5.87694
+   ]
+  }
+ ],
+ "runs": [
+  "5 (novice)",
+  "Aiguille (novice)",
+  "Anthracite (advanced)",
+  "Arolles (intermediate)",
+  "Bachat Bouloud (novice)",
+  "Balmette (intermediate)",
+  "Bascule (intermediate)",
+  "Boardercross (intermediate)",
+  "Bérangère (easy)",
+  "Casserousse (intermediate)",
+  "Chemin des Demoiselles (easy)",
+  "Col de Balme (easy)",
+  "Col de Balme, Casserousse (easy)",
+  "Col de Balme, Marmottes, Casserousse (easy)",
+  "Coqs (easy)",
+  "Couloir de Casserousse (advanced)",
+  "Crêtes (easy)",
+  "Fusée (easy)",
+  "Gaboureaux (intermediate)",
+  "Grive (easy)",
+  "Jallabres (advanced)",
+  "Jardins (intermediate)",
+  "La Traversée du Rat (easy)",
+  "Lacs Robert (intermediate)",
+  "Lauze (novice)",
+  "Liaison Casserousse (easy)",
+  "Liaison Roche - Recoin (easy)",
+  "Liason Recoin - Roche (easy)",
+  "Liason Recoin - Roche, Liaison Casserousse (easy)",
+  "Liason Roche - Recoin (easy)",
+  "Loups (intermediate)",
+  "Loups et Jardins (intermediate)",
+  "Marmottes (advanced)",
+  "Niverolles (intermediate)",
+  "Olympique Dames (intermediate)",
+  "Olympique Dames, Aiguille (novice)",
+  "Olympique Hommes (advanced)",
+  "Ours (easy)",
+  "Ourson (intermediate)",
+  "Passage Krieg (intermediate)",
+  "Perche (easy)",
+  "Perchette (easy)",
+  "Retour P2 (easy)",
+  "Schuss des Dames (intermediate)",
+  "Simond (intermediate)",
+  "Soldanelles (advanced)",
+  "Stade F. Masnada (intermediate)",
+  "Stade de L'Aiguille (intermediate)",
+  "Stade du Col de Balme (intermediate)",
+  "Totem 1 (novice)",
+  "Vallons (advanced)",
+  "Variante Gaboureaux (intermediate)",
+  "Variante Jallabres (advanced)",
+  "Variante Loups et Jardins (intermediate)",
+  "Variante Perche (easy)",
+  "Éterlou (easy)",
+  "Éterlou (novice)"
+ ]
+}

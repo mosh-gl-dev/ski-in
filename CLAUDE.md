@@ -38,7 +38,8 @@ The phones are three Galaxy A16 (90 Hz, 11.1 ms frame budget).
 ## What the app is
 
 Native Kotlin, package `app.skiin`, hand-written GLES 3. Samples GPS in the
-background all day, stores every point locally (Room), draws the mountain in 3D
+background (owner, 2026-12-16: a point a second only while moving inside a ski
+site, otherwise one in ten minutes; README, "לוגיקת מיקום"), stores every point locally (Room), draws the mountain in 3D
 from the points, lets users recommend map edits, optional sync to the Node
 server in `server/`.
 
@@ -50,15 +51,22 @@ Packages under `app/src/main/java/app/skiin/`:
 - `resorts`: OpenSkiMap data, site catalogue (`SiteCatalog`), resort browser.
 - `globe`: region chooser, a real-ish Earth split into the 31 groups.
 - `planet`: one small fictional planet per group ("universe").
+- `nav`: finding the way inside one site on the planet screen, from a place or
+  from this phone (`docs/PLANETS.md`, "ניווט בתוך אתר"). Built 2026-12-15;
+  planning and the start of live guidance were seen on a phone, skiing along a
+  route was not.
 - `universe`: the older single-Europe universe. Superseded by `planet`, still
   in the tree.
 - `avatar`, `stats`, `ui` (`MainActivity`).
 
 ## Navigation (decided by the owner, 2026-12-14)
 
-1. **"מפת ההר"** opens `Viewer3DActivity`. Shown only if the device was inside a
-   ski site in the last 24 h (`LocationLogic.lastInResortMs`).
-2. **"יקומי הסקי"** opens `globe.RegionGlobeActivity`: rotate only, no zoom,
+1. **"מפת ההר"** opens the universe at the place where the phone is now
+   (`PlanetActivity` with `EXTRA_ME`; owner's decision, 2026-12-15). Where no
+   planet is built for the area it opens `Viewer3DActivity`. Shown only if the
+   device was inside a ski site in the last 24 h (`LocationLogic.lastInResortMs`).
+2. **"יקומי הסקי"** opens `globe.RegionGlobeActivity`: rotate + two-finger zoom (up to 8x, added 2026-12-15 so that a small
+   country like Austria can be tapped),
    site search turns the globe and highlights the region; tapping a region
    opens its planet (`planet.PlanetActivity`, extras `planet` and `site`).
 3. **"עריכת המפה"** opens `ResortBrowserActivity` with `EXTRA_PICK_FOR_EDIT`,
@@ -95,7 +103,9 @@ the device the file is `resort_sites.json`. `Resorts.sites` tries both names.
   helicopters, gliders, birds), clouds as noise shell layers drifting slowly
   round the planet with shadows (3D puff models were rejected: "like
   balloons").
-- Real DEM heights are approved but only as the last stage.
+- Real ground (DEM heights, satellite land cover) is in for all 235 sites of
+  Austria since 2026-12-15, with every real house, street, stream and wood.
+  Between the sites the land stays imaginary. Plan and state: `docs/AUSTRIA.md`.
 
 Pipeline, formats, shader notes and debug commands: `docs/PLANETS.md`.
 
@@ -108,8 +118,10 @@ See `docs/SETUP.md`. In short: JDK 17, `.\gradlew.bat assembleDebug`, then
 
 - Pixel-sized triangles under MSAA x4 are what costs. Textures and big
   triangles are cheap.
-- Planet with the per-pixel ground shader and clouds: about 50 fps far, 45 at
-  mid zoom (distance 12 to 22), about 70 close. Mid zoom is the open problem.
+- Austria with all its real sites: 47 to 60 fps from far to mid zoom, 73 to 80
+  close, 42 over Innsbruck (17,000 houses in view). The limit is the CPU, not
+  the GPU: test a line or a group against the view before moving what is on it.
+  `--ez bench true` shows the milliseconds, `--ei off <mask>` drops layers.
 - GLSL ES 3.00 shaders can be compile-checked without a phone in headless Edge
   (WebGL2).
 
@@ -120,9 +132,7 @@ planet's own search list, twist and double-tap on the planet, real two-finger
 pinching, air traffic in view, tapping a region with no planet.
 
 Known gaps: frame rate at mid zoom; piste ribbons and flat snow at the closest
-zoom; the other 29 planets (not now); what the first main-screen button should
-open (today the detailed map; opening the planet at the detected site was
-never discussed); `models_clouds.js` is still packed into `models.bin` but no
+zoom; the other 29 planets (not now); `models_clouds.js` is still packed into `models.bin` but no
 longer used.
 
 ## Tooling notes

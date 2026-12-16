@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Navigation on the planet (nav package). -->
+<resources>
+    <string name="nav_open">ניווט</string>
+    <string name="nav_title">ניווט באתר</string>
+    <string name="nav_close">סגירה</string>
+    <string name="nav_from">מ־</string>
+    <string name="nav_to">אל</string>
+    <string name="nav_pick_from">מאיפה יוצאים?</string>
+    <string name="nav_pick_to">לאן הולכים?</string>
+    <string name="nav_swap">החלפת הכיוון</string>
+    <string name="nav_me">המיקום שלי</string>
+    <string name="nav_me_sub">לפי ה־GPS של הטלפון</string>
+    <string name="nav_me_old">המיקום האחרון: %1$s</string>
+    <string name="nav_me_none">המיקום שלך לא ידוע, או מחוץ לאתרים של היקום הזה</string>
+    <string name="nav_map">בחירה על המפה</string>
+    <string name="nav_map_sub">נגיעה בנקודה על ההר</string>
+    <string name="nav_map_hint_from">געו במפה בנקודה שממנה יוצאים</string>
+    <string name="nav_map_hint_to">געו במפה בנקודה שאליה הולכים</string>
+    <string name="nav_search_hint">חיפוש מקום, מעלית או מסלול</string>
+    <string name="nav_no_site">התקרבו לאתר במפה, או חפשו אותו כאן בשמו</string>
+    <string name="nav_site_row">מקומות באתר הזה</string>
+    <string name="nav_point">נקודה על המפה</string>
+    <string name="nav_point_run">נקודה ליד %1$s</string>
+    <string name="nav_miss">אין כאן אתר סקי. געו קרוב למסלולים</string>
+
+    <string name="nav_kind_village">יישוב</string>
+    <string name="nav_kind_food">מסעדה או בקתה</string>
+    <string name="nav_kind_peak">פסגה</string>
+    <string name="nav_kind_mark">נקודת ציון</string>
+    <string name="nav_kind_lift_bottom">מעלית · תחנת העלייה</string>
+    <string name="nav_kind_lift_top">מעלית · התחנה העליונה</string>
+    <string name="nav_kind_run">%1$s · תחילת המסלול</string>
+    <string name="nav_spot_lift_top">%1$s (למעלה)</string>
+
+    <string name="nav_taste_easy">עדיף כחול</string>
+    <string name="nav_taste_medium">עד אדום</string>
+    <string name="nav_taste_all">גם שחור</string>
+
+    <string name="nav_building">מכין את מפת הדרכים של האתר…</string>
+    <string name="nav_searching">מחפש דרך…</string>
+    <string name="nav_failed">אי אפשר לחשב דרך כרגע</string>
+    <string name="nav_none">לא נמצאה דרך בין שתי הנקודות</string>
+    <string name="nav_two_sites">אין חיבור בסקי בין %1$s לבין %2$s. אפשר לנווט רק בתוך אתר אחד</string>
+    <string name="nav_lifts_one">מעלית אחת</string>
+    <string name="nav_lifts_many">%1$d מעליות</string>
+    <string name="nav_lifts_none">בלי מעליות</string>
+    <string name="nav_warn_hard">כולל %1$s במסלול קשה ממה שביקשתם: אין דרך קלה סבירה</string>
+    <string name="nav_warn_free">כולל %1$s בשטח לא מוכן</string>
+    <string name="nav_warn_transfer">חלק מהדרך אי אפשר לעשות בסקי</string>
+    <string name="nav_warn_walk">כולל %1$s הליכה</string>
+    <string name="nav_note">הזמנים משוערים. האפליקציה לא יודעת מה פתוח היום: אם משהו סגור, געו בסימן שלידו</string>
+    <string name="nav_closed_count">%1$d סומנו כסגורים · ביטול הסימון</string>
+    <string name="nav_start">התחל ניווט</string>
+
+    <string name="nav_run_number">מסלול %1$s</string>
+    <string name="nav_run_plain">מסלול ללא שם</string>
+    <string name="nav_run_link">מסלול מקשר</string>
+    <string name="nav_do_ski">גלשו ב%1$s</string>
+    <string name="nav_do_left">פנו שמאלה אל %1$s</string>
+    <string name="nav_do_right">פנו ימינה אל %1$s</string>
+    <string name="nav_do_straight">המשיכו ישר אל %1$s</string>
+    <string name="nav_do_up">עלו במעלית %1$s</string>
+    <string name="nav_do_down">רדו במעלית %1$s</string>
+    <string name="nav_do_walk">הליכה קצרה</string>
+    <string name="nav_do_walk_long">הליכה ברגל</string>
+    <string name="nav_do_transfer">מעבר שלא בסקי</string>
+    <string name="nav_transfer_sub">%1$s · אוטובוס, מונית או רכב</string>
+    <string name="nav_grade_blue">כחול</string>
+    <string name="nav_grade_red">אדום</string>
+    <string name="nav_grade_black">שחור</string>
+    <string name="nav_grade_free">לא מוכן</string>
+    <string name="nav_grade_unknown">קושי לא ידוע</string>
+    <string name="nav_mark_closed">זה סגור, חפש דרך אחרת</string>
+
+    <string name="nav_then">עוד %1$s, ואז: %2$s</string>
+    <string name="nav_then_end">עוד %1$s אל היעד</string>
+    <string name="nav_left">נותרו %1$s · %2$s · הגעה ב־%3$s</string>
+    <string name="nav_steps">כל השלבים</string>
+    <string name="nav_stop">סיום</string>
+    <string name="nav_rerouting">יצאתם מהדרך. מחשב מחדש…</string>
+    <string name="nav_lost">מחכה למיקום עדכני</string>
+    <string name="nav_arrived">הגעתם</string>
+    <string name="nav_metres">%1$d מ׳</string>
+    <string name="nav_km">%1$s ק״מ</string>
+</resources>

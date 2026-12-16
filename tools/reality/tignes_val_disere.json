@@ -1,0 +1,792 @@
+{
+ "_about": "Tignes - Val d'Isere: what was seen on photos and the aerial; sources in data-sources/research/fr/out/tignes_val_disere.json",
+ "lifts": {
+  "Funiculaire Perce-Neige": {
+   "he": "הפוניקולר פרס-נז' · במנהרה",
+   "colour": "#e6e2cf",
+   "seats": 220,
+   "station": [
+    "stationBox",
+    "#5b4636"
+   ]
+  },
+  "Funival": {
+   "he": "פוניוואל · לרוש בלווארד",
+   "colour": "#1d1f23",
+   "seats": 220,
+   "station": [
+    "stationBox",
+    "#3a3028"
+   ]
+  },
+  "Brévières": {
+   "he": "מעלית משופעת ברבייר"
+  },
+  "Grande Motte": {
+   "he": "הרכבל לגראנד מוט",
+   "colour": "#dfe3e6",
+   "kind": "tram",
+   "seats": 116,
+   "station": [
+    "stationBox",
+    "#e4e6e6"
+   ]
+  },
+  "Fornet": {
+   "he": "הרכבל של לה פורנה",
+   "colour": "#eceae4",
+   "kind": "tram",
+   "seats": 81,
+   "station": [
+    "stationBox",
+    "#8a8882"
+   ]
+  },
+  "Vallon de l'Iseran": {
+   "he": "רכבל הגונדולות ואלון דה ל'איזראן",
+   "colour": "#1a1b1f",
+   "seats": 10,
+   "station": [
+    "stationHood",
+    "#1c1e22"
+   ]
+  },
+  "Solaise": {
+   "he": "רכבל הגונדולות סולז",
+   "colour": "#17181b",
+   "seats": 10,
+   "station": [
+    "stationHood",
+    "#1c1e22"
+   ]
+  },
+  "Olympique": {
+   "he": "אולימפיק · גונדולה על שלושה כבלים",
+   "colour": "#eef1f4",
+   "kind": "big",
+   "seats": 30,
+   "station": [
+    "stationBox",
+    "#4a4d50"
+   ]
+  },
+  "Tovière": {
+   "he": "רכבל הגונדולות טובייר",
+   "colour": "#8c9299",
+   "seats": 10,
+   "station": [
+    "stationBox",
+    "#c79a55"
+   ]
+  },
+  "Daille": {
+   "he": "רכבל הגונדולות לה דאי",
+   "colour": "#1c1e22",
+   "seats": 10,
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#1c1e22"
+   ]
+  },
+  "TCD10 des Boisses": {
+   "he": "רכבל הגונדולות לה בואס",
+   "colour": "#7d848c",
+   "seats": 10,
+   "station": [
+    "stationHood",
+    "#eef1f4"
+   ]
+  },
+  "TCD8 des Brévières": {
+   "he": "רכבל הגונדולות לה ברבייר",
+   "colour": "#4a525c",
+   "seats": 8,
+   "station": [
+    "stationBox",
+    "#c07a35"
+   ]
+  },
+  "Lanches": {
+   "he": "רכבל הכיסאות לאנש",
+   "colour": "#c9d2d8",
+   "bubble": true,
+   "seats": 4,
+   "station": [
+    "stationHood",
+    "#eef0f2"
+   ]
+  },
+  "TSD6 Grattalu": {
+   "he": "רכבל הכיסאות גראטאלו",
+   "station": [
+    "stationHood",
+    "#eef1f4"
+   ]
+  },
+  "Merles": {
+   "he": "רכבל הכיסאות מרל",
+   "station": [
+    "stationHood",
+    "#eef1f4"
+   ]
+  },
+  "Palafour": {
+   "he": "רכבל הכיסאות פאלאפור",
+   "station": [
+    "stationHood",
+    "#eef1f4"
+   ]
+  },
+  "TSD6 Tichot": {
+   "he": "רכבל הכיסאות טישו",
+   "station": [
+    "stationHood",
+    "#eef1f4"
+   ]
+  },
+  "Tufs": {
+   "he": "רכבל הכיסאות טוף",
+   "station": [
+    "stationHood",
+    "#eef1f4"
+   ]
+  },
+  "Tommeuses": {
+   "he": "רכבל הכיסאות טומז · שמונה מושבים",
+   "station": [
+    "stationHood",
+    "#eef1f4"
+   ]
+  },
+  "TSD6 Chaudannes": {
+   "he": "רכבל הכיסאות שודאן",
+   "station": [
+    "stationHood",
+    "#eef1f4"
+   ]
+  },
+  "Paquis": {
+   "he": "רכבל הכיסאות פאקי",
+   "station": [
+    "stationHood",
+    "#eef1f4"
+   ]
+  },
+  "Aiguille Percée": {
+   "he": "רכבל הכיסאות אגוי פרסה",
+   "station": [
+    "stationHood",
+    "#eef1f4"
+   ]
+  },
+  "TSD6 Aiguille Rouge": {
+   "he": "רכבל הכיסאות אגוי רוז'",
+   "station": [
+    "stationHood",
+    "#2b2d31"
+   ]
+  },
+  "TSD6 Marais": {
+   "he": "רכבל הכיסאות מארה",
+   "station": [
+    "stationHood",
+    "#2b2d31"
+   ]
+  },
+  "TSD6 Bollin": {
+   "he": "רכבל הכיסאות בולן",
+   "station": [
+    "stationHood",
+    "#7c8186"
+   ]
+  },
+  "Fresse": {
+   "he": "רכבל הכיסאות פרס",
+   "station": [
+    "stationHood",
+    "#7c8186"
+   ],
+   "bubble": false
+  },
+  "Vanoise": {
+   "he": "רכבל הכיסאות ואנואז",
+   "station": [
+    "stationHood",
+    "#eef1f4"
+   ],
+   "bubble": false
+  },
+  "Glacier": {
+   "he": "רכבל הכיסאות גלסייה",
+   "station": [
+    "stationHood",
+    "#eef1f4"
+   ],
+   "seats": 6
+  },
+  "Laisinant": {
+   "he": "רכבל הכיסאות לזינאן",
+   "station": [
+    "stationHood",
+    "#eef1f4"
+   ]
+  },
+  "Leissières": {
+   "he": "רכבל הכיסאות לסייר · עובר מעל הרכס",
+   "station": [
+    "stationHood",
+    "#eef1f4"
+   ]
+  },
+  "Borsat": {
+   "he": "רכבל הכיסאות בורסה",
+   "station": [
+    "stationHood",
+    "#eef1f4"
+   ],
+   "seats": 4
+  },
+  "Cascade": {
+   "he": "רכבל הכיסאות קסקאד",
+   "station": [
+    "stationHood",
+    "#eef1f4"
+   ]
+  },
+  "Marmottes Express": {
+   "he": "רכבל הכיסאות מרמוט",
+   "station": [
+    "stationHood",
+    "#eef1f4"
+   ]
+  },
+  "Madeleine Express": {
+   "he": "רכבל הכיסאות מדלן",
+   "station": [
+    "stationHood",
+    "#eef1f4"
+   ]
+  },
+  "TS Fontaine": {
+   "he": "רכבל הכיסאות פונטן פרואד",
+   "station": [
+    "stationHood",
+    "#eef1f4"
+   ]
+  },
+  "Datcha": {
+   "he": "רכבל הכיסאות דאצ'ה",
+   "station": [
+    "stationHood",
+    "#1c1e22"
+   ]
+  },
+  "Pyramides": {
+   "he": "רכבל הכיסאות פירמיד",
+   "station": [
+    "stationHood",
+    "#26282c"
+   ]
+  },
+  "Loyes Express": {
+   "he": "רכבל הכיסאות לואה",
+   "station": [
+    "stationHood",
+    "#e2e4e5"
+   ]
+  },
+  "Manchet Express": {
+   "he": "רכבל הכיסאות מאנשה",
+   "station": [
+    "stationHood",
+    "#e2e4e5"
+   ]
+  },
+  "Bellevarde Express": {
+   "he": "רכבל הכיסאות בלווארד",
+   "station": [
+    "stationHood",
+    "#e2e4e5"
+   ]
+  },
+  "Grand Pré": {
+   "he": "רכבל הכיסאות גראן פרה",
+   "seats": 4
+  },
+  "Cugnaï": {
+   "he": "רכבל הכיסאות קוניאי",
+   "seats": 4
+  },
+  "Rogoney": {
+   "he": "רכבל הכיסאות רוגונה",
+   "seats": 4
+  },
+  "Village": {
+   "he": "רכבל הכיסאות וילאז'",
+   "seats": 4
+  },
+  "Céma": {
+   "he": "רכבל הכיסאות סמה",
+   "seats": 4
+  },
+  "Mont Blanc": {
+   "he": "רכבל הכיסאות מון בלאן",
+   "seats": 3
+  },
+  "TSF3 Col des Vés": {
+   "he": "רכבל הכיסאות קול דה וה",
+   "seats": 3
+  },
+  "Grand Huit": {
+   "he": "רכבל הכיסאות גראנד ואיט",
+   "seats": 4
+  },
+  "Rosset": {
+   "he": "רכבל הכיסאות רוסה",
+   "seats": 4
+  },
+  "Almes": {
+   "he": "רכבל הכיסאות אלם",
+   "seats": 4
+  },
+  "3000": {
+   "he": "המעלית 3000"
+  },
+  "TKD1 Col du Palet": {
+   "he": "מעלית גרירה קול דו פאלה"
+  },
+  "TKD1 Chardonnet": {
+   "he": "מעלית גרירה שרדונה"
+  },
+  "Combe Folle": {
+   "he": "מעלית גרירה קומב פול"
+  },
+  "Montet": {
+   "he": "מעלית גרירה מונטה"
+  },
+  "Pays Désert": {
+   "he": "מעלית גרירה פאיי דזר"
+  },
+  "Signal 1": {
+   "he": "מעלית גרירה סיניאל 1"
+  },
+  "Signal 2": {
+   "he": "מעלית גרירה סיניאל 2"
+  },
+  "Slalom": {
+   "he": "מעלית גרירה סלאלום"
+  },
+  "Snow Park": {
+   "he": "מעלית גרירה סנואו פארק"
+  },
+  "Legettaz": {
+   "he": "מעלית גרירה לז'טאז"
+  },
+  "Lavachet": {
+   "he": "מעלית גרירה לאבאשה"
+  },
+  "TKE Grande Parei": {
+   "he": "מעלית גרירה גראנד פארה"
+  },
+  "Lanche": {
+   "he": "מעלית גרירה לאנש"
+  },
+  "Termignon 1": {
+   "he": "מעלית גרירה טרמיניון 1"
+  },
+  "Termignon 2": {
+   "he": "מעלית גרירה טרמיניון 2"
+  }
+ },
+ "walls": [
+  "#8c8478",
+  "#9a8f80",
+  "#6b4a32",
+  "#4a3427",
+  "#a5682f",
+  "#e6dfd0",
+  "#7a4a2c"
+ ],
+ "roofs": [
+  "#8f8d86",
+  "#a09c92",
+  "#8b8d8c",
+  "#9aa0a3",
+  "#6f767c"
+ ],
+ "palettes": [
+  {
+   "name": "Val d'Isère centre",
+   "lat": 45.448,
+   "lon": 6.981,
+   "km": 1.3,
+   "walls": [
+    "#9a8f80",
+    "#8a8278",
+    "#4a3427",
+    "#6b4a32",
+    "#b57f43"
+   ],
+   "roofs": [
+    "#8f8d86",
+    "#a09c92",
+    "#7d7a74"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Le Fornet",
+   "lat": 45.4495,
+   "lon": 7.0105,
+   "km": 0.3,
+   "walls": [
+    "#968b7c",
+    "#7d7468",
+    "#5d4230"
+   ],
+   "roofs": [
+    "#8f8d86",
+    "#a09c92"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "La Daille",
+   "lat": 45.462,
+   "lon": 6.9635,
+   "km": 0.35,
+   "walls": [
+    "#4a4540",
+    "#5b5149",
+    "#3b3733"
+   ],
+   "roofs": [
+    "#c9ced1",
+    "#aab0b3"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Tignes le Lac",
+   "lat": 45.469,
+   "lon": 6.9072,
+   "km": 0.6,
+   "walls": [
+    "#6a4630",
+    "#7a4a2c",
+    "#8c8478",
+    "#a5682f",
+    "#e8e6e0"
+   ],
+   "roofs": [
+    "#8b8d8c",
+    "#9aa0a3",
+    "#6d6a66"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Tignes le Lac paquebot",
+   "lat": 45.4691,
+   "lon": 6.903,
+   "km": 0.16,
+   "walls": [
+    "#e8e6e0",
+    "#6b4a3a",
+    "#55392d"
+   ],
+   "roofs": [
+    "#9aa0a3",
+    "#8b8d8c"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Le Lavachet",
+   "lat": 45.4718,
+   "lon": 6.91,
+   "km": 0.28,
+   "walls": [
+    "#6a4630",
+    "#7a4a2c",
+    "#8c8478"
+   ],
+   "roofs": [
+    "#8b8d8c",
+    "#7c7b78"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Val Claret",
+   "lat": 45.4552,
+   "lon": 6.8998,
+   "km": 0.45,
+   "walls": [
+    "#e6dfd0",
+    "#f0f0ec",
+    "#3a2f29",
+    "#5a4032",
+    "#b5682f"
+   ],
+   "roofs": [
+    "#8f979c",
+    "#a9b2b8"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Tignes 1800 Les Boisses",
+   "lat": 45.4958,
+   "lon": 6.9258,
+   "km": 0.3,
+   "walls": [
+    "#efeae2",
+    "#b4552a",
+    "#8a4a2b"
+   ],
+   "roofs": [
+    "#6f767c",
+    "#7f868b"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Les Brévières",
+   "lat": 45.5083,
+   "lon": 6.9202,
+   "km": 0.3,
+   "walls": [
+    "#ece6da",
+    "#e2c98a",
+    "#5a3d2c"
+   ],
+   "roofs": [
+    "#8b8d8c",
+    "#9aa0a3"
+   ],
+   "style": "balcony",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "Val Claret",
+   "he": "ואל קלארה",
+   "kind": "village",
+   "lat": 45.4548,
+   "lon": 6.8995
+  },
+  {
+   "name": "Le Lavachet",
+   "he": "לה לאבאשה",
+   "kind": "village",
+   "lat": 45.47235,
+   "lon": 6.91327
+  },
+  {
+   "name": "Les Boisses",
+   "he": "טין 1800 · לה בואס",
+   "kind": "village",
+   "lat": 45.49524,
+   "lon": 6.92555
+  },
+  {
+   "name": "La Daille",
+   "he": "לה דאי",
+   "kind": "village",
+   "lat": 45.46162,
+   "lon": 6.96354
+  },
+  {
+   "name": "Grande Motte",
+   "he": "גראנד מוט · 3653 מ׳",
+   "kind": "peak",
+   "lat": 45.41095,
+   "lon": 6.87013
+  },
+  {
+   "name": "Tsanteleina",
+   "he": "צנטלנה · 3602 מ׳",
+   "kind": "peak",
+   "lat": 45.47952,
+   "lon": 7.04608
+  },
+  {
+   "name": "Mont Pourri",
+   "he": "מון פורי",
+   "kind": "peak",
+   "lat": 45.52805,
+   "lon": 6.86009
+  },
+  {
+   "name": "Aiguille de la Grande Sassière",
+   "he": "גראנד סאסייר",
+   "kind": "peak",
+   "lat": 45.505,
+   "lon": 6.99984
+  },
+  {
+   "name": "Aiguille Percée",
+   "he": "אגוי פרסה · קשת הסלע · 2778 מ׳",
+   "kind": "landmark",
+   "lat": 45.48314,
+   "lon": 6.89351
+  },
+  {
+   "name": "Barrage de Tignes",
+   "he": "סכר טין · 180 מטר",
+   "kind": "landmark",
+   "lat": 45.49556,
+   "lon": 6.93308
+  },
+  {
+   "name": "Lac de Tignes",
+   "he": "אגם טין",
+   "kind": "landmark",
+   "lat": 45.46569,
+   "lon": 6.90437
+  },
+  {
+   "name": "Col de l'Iseran",
+   "he": "מעבר האיזראן · 2764 מ׳",
+   "kind": "landmark",
+   "lat": 45.41712,
+   "lon": 7.03062
+  },
+  {
+   "name": "Église Saint-Bernard-de-Menthon",
+   "he": "כנסיית סן ברנאר",
+   "kind": "landmark",
+   "lat": 45.44779,
+   "lon": 6.98156
+  },
+  {
+   "name": "Rocher de Bellevarde",
+   "he": "רוש דה בלווארד · המסלול האולימפי",
+   "kind": "landmark",
+   "lat": 45.4465,
+   "lon": 6.95091
+  },
+  {
+   "name": "Tête de Solaise",
+   "he": "ראש סולז",
+   "kind": "landmark",
+   "lat": 45.43167,
+   "lon": 6.9932
+  },
+  {
+   "name": "Tignespace",
+   "he": "טיניספאס · מרכז הספורט",
+   "kind": "landmark",
+   "lat": 45.46825,
+   "lon": 6.9043
+  },
+  {
+   "name": "Le Lagon",
+   "he": "לה לאגון · בריכות",
+   "kind": "landmark",
+   "lat": 45.467998,
+   "lon": 6.905989
+  },
+  {
+   "name": "La Folie Douce",
+   "he": "לה פולי דוס · מסיבה על השלג",
+   "kind": "food",
+   "lat": 45.45684,
+   "lon": 6.94373
+  },
+  {
+   "name": "La Fruitière",
+   "he": "לה פרוטייר",
+   "kind": "food",
+   "lat": 45.45664,
+   "lon": 6.94364
+  },
+  {
+   "name": "Cocorico",
+   "he": "קוקוריקו · אפרה-סקי",
+   "kind": "food",
+   "lat": 45.44562,
+   "lon": 6.97837
+  },
+  {
+   "name": "Le Panoramic",
+   "he": "לה פאנורמיק · 3032 מ׳",
+   "kind": "food",
+   "lat": 45.42368,
+   "lon": 6.89122
+  },
+  {
+   "name": "Le Refuge de Solaise",
+   "he": "רפוז׳ דה סולז",
+   "kind": "food",
+   "lat": 45.43475,
+   "lon": 6.9925
+  },
+  {
+   "name": "La Plage de l'Ouillette",
+   "he": "לה פלאז׳ דה לואייט",
+   "kind": "food",
+   "lat": 45.42996,
+   "lon": 6.99456
+  },
+  {
+   "name": "Le Signal",
+   "he": "לה סיניאל",
+   "kind": "food",
+   "lat": 45.4429,
+   "lon": 7.01769
+  },
+  {
+   "name": "L'Edelweiss",
+   "he": "לאדלווייס",
+   "kind": "food",
+   "lat": 45.448938,
+   "lon": 7.0201
+  }
+ ],
+ "he": {
+  "Val d'Isère": "ואל ד'איזר",
+  "Tignes": "טין",
+  "Bonneval-sur-Arc": "בונוואל סור ארק",
+  "Champagny-en-Vanoise": "שמפאני אן ואנואז",
+  "Lanslevillard": "לאנסלווילאר",
+  "Val Claret": "ואל קלארה",
+  "Tignes le Lac": "טין לה לאק",
+  "Les Brévières": "לה ברבייר",
+  "La Daille": "לה דאי",
+  "Le Fornet": "לה פורנה",
+  "Les Boisses": "לה בואס",
+  "Le Lavachet": "לה לאבאשה"
+ },
+ "crowds": [
+  {
+   "lat": 45.45664,
+   "lon": 6.9439,
+   "heading": 350,
+   "w": 0.02,
+   "d": 0.012,
+   "n": 80,
+   "party": true
+  },
+  {
+   "lat": 45.4458,
+   "lon": 6.97855,
+   "heading": 230,
+   "w": 0.012,
+   "d": 0.01,
+   "n": 50,
+   "party": true
+  }
+ ]
+}

@@ -31,7 +31,7 @@ node server.js
 | `HOST` | `0.0.0.0` | כתובת ההאזנה |
 | `DATA_DIR` | `./data` | התיקייה שבה נשמר `skiin-server.db` וקובצי Firebase |
 | `API_KEY` | ריק | המפתח המשותף. **ריק = השרת פתוח לכולם** (מודפסת אזהרה) |
-| `WAKE_STALE_MIN` | `5` | אחרי כמה דקות בלי נקודה שולחים הודעת התעוררות |
+| `WAKE_STALE_MIN` | `25` | אחרי כמה דקות בלי נקודה שולחים הודעת התעוררות (במנוחה הטלפון שולח נקודה פעם ב-10 דקות) |
 | `TZ_OFFSET_MIN` | אזור הזמן של השרת | הפרש הדקות מ-UTC באתר הסקי (למשל `60` לאלפים בחורף). קובע מהו "אותו יום" |
 | `FCM_SERVICE_ACCOUNT` | `DATA_DIR/service-account.json` | קובץ ה-service account לשליחת דחיפות |
 | `FCM_PROJECT_ID`, `FCM_APP_ID`, `FCM_API_KEY`, `FCM_SENDER_ID` | ריק | חלופה לקובץ `google-services.json` (ראו למטה) |

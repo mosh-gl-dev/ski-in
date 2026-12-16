@@ -89,7 +89,7 @@ object Notifications {
         context: Context,
         pointsToday: Long,
         lastFixWallMs: Long,
-        mode: TrackingMode,
+        dense: Boolean,
         problem: TrackingProblem,
     ): Notification {
         val title = context.getString(
@@ -99,7 +99,7 @@ object Notifications {
                 else -> R.string.trk_notif_title_problem
             }
         )
-        val text = ongoingText(context, pointsToday, lastFixWallMs, mode)
+        val text = ongoingText(context, pointsToday, lastFixWallMs, dense)
         val b = NotificationCompat.Builder(context, CHANNEL_TRACKING)
             .setSmallIcon(R.drawable.ic_stat_skiin)
             .setContentTitle(title)
@@ -128,15 +128,15 @@ object Notifications {
 
     /** The text line of the ongoing notification (also used to detect "nothing changed"). */
     @JvmStatic
-    fun ongoingText(context: Context, pointsToday: Long, lastFixWallMs: Long, mode: TrackingMode): String {
+    fun ongoingText(context: Context, pointsToday: Long, lastFixWallMs: Long, dense: Boolean): String {
         return try {
             if (lastFixWallMs <= 0L) {
                 context.getString(R.string.trk_notif_text_waiting, pointsToday)
             } else {
                 val time = SimpleDateFormat("HH:mm", Locale.US).format(Date(lastFixWallMs))
-                val res = if (mode == TrackingMode.SLOW) R.string.trk_notif_text_slow else R.string.trk_notif_text_fast
+                val res = if (dense) R.string.trk_notif_text_fast else R.string.trk_notif_text_slow
                 val zone = zoneText(context)
-                // (far from any resort the one-a-minute heartbeat is the rate, whatever the adaptive mode says)
+                // (outside the ski areas the text of the zone says how often, moving or not)
                 if (zone.isNotEmpty() && app.skiin.logic.LocationLogic.state.value.zone != app.skiin.logic.Zone.INSIDE) {
                     context.getString(R.string.trk_notif_text_fast, pointsToday, time) + " · " + zone
                 } else if (zone.isNotEmpty()) {

@@ -1,0 +1,421 @@
+{
+ "file_checked": "data-sources/research/gudauri/lifts.json",
+ "verified": "2026-12-15",
+ "method_note": "Colours were checked by looking at photos from sources the researcher did not use for colours (wander-lush 2024 photos, POMA data sheet + press photos, Wikimedia Commons 2019, georgiatoday). Where no independent photo exists the cited RM photo was re-inspected and the verdict says so.",
+ "checked": [
+  {
+   "claim": "Kobi-side/2018 gondola cabins: white lower body, dark tinted glass, RED corner pillars, white POMA logo",
+   "item": "Firni / Kobi 1 (Truso) / Kobi 2 (Kobi) cabins",
+   "verdict": "confirmed",
+   "correct_value": "Confirmed on independent photos (wander-lush 2024, POMA data sheet, Commons 2019). Extra detail: the red is a slightly orange-red; cabins are the angular newer Sigma Diamond shape; INSIDE the benches are red/brown-red; ski racks are silver ribbed boxes on the doors.",
+   "sources": [
+    "https://wander-lush.org/wp-content/uploads/2024/03/Emily-Lush-Kobi-Gudauri-Cable-Car-boarding-gondolas.jpg",
+    "https://wander-lush.org/wp-content/uploads/2024/03/Emily-Lush-Kobi-Gudauri-Cable-Car-gondola.jpg",
+    "https://www.poma.net/wp-content/uploads/2021/05/gudauri-kobi-telecabine-ascenseur-valleen-1-1400x1011.jpg",
+    "https://www.poma.net/wp-content/uploads/2020/09/FT_TC10_MULTIX_Georgie_Gudauri_Lift9-10-11_2018.pdf",
+    "https://commons.wikimedia.org/wiki/Category:Aerial_tramway_Kobi-Gudauri"
+   ]
+  },
+  {
+   "claim": "Kobi 2 cabin livery 'assumed same as Firni/Truso' (no photo inspected)",
+   "item": "Kobi 2 (Kobi stage)",
+   "verdict": "confirmed",
+   "correct_value": "Same fleet: POMA sold the three 2018 stages as one installation (Lift 9-10-11, 213 identical cabins); all photographed cabins on the Kobi side are white/dark glass/red corners.",
+   "sources": [
+    "https://www.poma.net/wp-content/uploads/2020/09/FT_TC10_MULTIX_Georgie_Gudauri_Lift9-10-11_2018.pdf",
+    "https://wander-lush.org/kobi-gudauri-cable-car/",
+    "https://commons.wikimedia.org/wiki/Category:Aerial_tramway_Kobi-Gudauri"
+   ]
+  },
+  {
+   "claim": "Goodaura (2011) cabins are 'boxy' and share one livery with the 2018 cabins (silver-white body, red corner pillars)",
+   "item": "Goodaura gondola cabins",
+   "verdict": "wrong",
+   "correct_value": "Colours broadly right but the SHAPE and the amount of red differ: the 2011 Goodaura cabin is the older ROUNDED Sigma Diamond - a red tubular frame runs right round each end (pillars + curved top), bulging dark end windows, silver-grey ribbed lower skirt. The 2018 Kobi-side cabins are the angular flat-sided type with a white body and only thin red corner strips. Model them as two different cabin meshes: Goodaura = rounder and visibly redder, Firni/Kobi/Truso = boxier and whiter. (Judged by comparing the researcher's own Goodaura photo with independent photos of the 2018 lines; I found no independent close-up of a Goodaura cabin.)",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/6562/photos/r_0bad6712662c32f1.jpg",
+    "https://wander-lush.org/wp-content/uploads/2024/03/Emily-Lush-Kobi-Gudauri-Cable-Car-boarding-gondolas.jpg",
+    "https://www.poma.net/wp-content/uploads/2021/05/gudauri-kobi-telecabine-ascenseur-valleen-1-1400x1011.jpg"
+   ]
+  },
+  {
+   "claim": "Goodaura cabins carry an ORANGE 'PLUS' advertising panel",
+   "item": "Goodaura gondola cabins",
+   "verdict": "unverifiable",
+   "correct_value": "Seen only on the 2018 RM photo (cabin 69). Not visible on any 2019-2024 photo I found; treat as a dated detail and leave it out, or make it optional.",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/6562/photos/r_0bad6712662c32f1.jpg"
+   ]
+  },
+  {
+   "claim": "POMA Multix gondola stations: dark glazed roof, red stripe, warm WOOD cladding on sides and underside",
+   "item": "all 4 gondola stages (stations)",
+   "verdict": "confirmed",
+   "correct_value": "Confirmed by POMA data-sheet cover photo (Kobi Pass station: dark glass vault, red end arches and red line, wood slats below, on grey round columns), wander-lush station photos and a 2019 Commons photo of the Kobi valley station. Nuance: the glazed roof is a faceted vault with a hipped end, not a smooth barrel; the wood is orange-brown horizontal boards.",
+   "sources": [
+    "https://www.poma.net/wp-content/uploads/2020/09/FT_TC10_MULTIX_Georgie_Gudauri_Lift9-10-11_2018.pdf",
+    "https://wander-lush.org/wp-content/uploads/2024/03/Emily-Lush-Kobi-Gudauri-Cable-Car-station-departing.jpg",
+    "https://commons.wikimedia.org/wiki/File:Aerial_tramway_Kobi_Gudauri_2019_1.jpg"
+   ]
+  },
+  {
+   "claim": "Kobi village base: wood-clad station with red fascia stripe, white garage hall beside it",
+   "item": "Kobi 1 (Truso) base station",
+   "verdict": "confirmed",
+   "correct_value": "Confirmed on a 2019 Commons photo: wood-clad station with red line and dark glass, big white/cream hall right behind it. Additional things in that photo: a small bright RED timber hut with a white-framed window beside the entrance, galvanised railings, orange mesh fence, gravel forecourt.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Aerial_tramway_Kobi_Gudauri_2019_1.jpg",
+    "https://commons.wikimedia.org/wiki/Category:Aerial_tramway_Kobi-Gudauri"
+   ]
+  },
+  {
+   "claim": "Kobi 1 (Truso) towers are plain grey galvanised tubes; valley has steep green walls and the highway beside the line",
+   "item": "Kobi 1 (Truso)",
+   "verdict": "confirmed",
+   "correct_value": null,
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Aerial_tramway_Kobi_Gudauri_2019_9.jpg",
+    "https://commons.wikimedia.org/wiki/File:Aerial_tramway_Kobi_Gudauri_2019_12.jpg"
+   ]
+  },
+  {
+   "claim": "Kobi Pass top station of Firni: Multix on stilts, antenna masts and a rock outcrop behind",
+   "item": "Firni top station (Kobi Pass)",
+   "verdict": "confirmed",
+   "correct_value": "POMA cover photo shows exactly this: rock outcrop with a red-white antenna on the left, station on round grey columns, cabins parked underneath, orange snow fence.",
+   "sources": [
+    "https://www.poma.net/wp-content/uploads/2020/09/FT_TC10_MULTIX_Georgie_Gudauri_Lift9-10-11_2018.pdf"
+   ]
+  },
+  {
+   "claim": "The three 2018 POMA stages: 213 cabins, 7.1 km, 1217 m total rise, 2800 pph, 6 m/s",
+   "item": "Kobi-Gudauri gondola chain",
+   "verdict": "wrong",
+   "correct_value": "213 cabins / 7100 m / 2800 pph / 6 m/s are right, but the vertical is published two ways: poma.net web page 1217 m (sum of the three stages 245+539+435), POMA technical data sheet 976 m (net Kobi village -> Kobi Pass). Kobi village ~1975-2000 m to pass 2951-2963 m = ~960-980 m. Use 976 m for the height difference between the two ends.",
+   "sources": [
+    "https://www.poma.net/wp-content/uploads/2020/09/FT_TC10_MULTIX_Georgie_Gudauri_Lift9-10-11_2018.pdf",
+    "https://poma.net/en/work/gudauri-kobi-valley-lift-georgia"
+   ]
+  },
+  {
+   "claim": "4 gondolas, all 10-seat POMA: Goodaura 2011 2360 m; Firni 1992 m, Kobi 2271 m, Truso 2837 m (2018)",
+   "item": "gondolas",
+   "verdict": "confirmed",
+   "correct_value": null,
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/",
+    "https://lift-world.info/en/lifts/place/gudauri/index.htm",
+    "https://en.wikipedia.org/wiki/Gudauri",
+    "https://gudauri.com/about/ski-lifts.html"
+   ]
+  },
+  {
+   "claim": "Name mapping: Firni = Kobi-Gudauri 1 (Gudauri side to pass), Kobi = Kobi-Gudauri 2 (mid station to pass), Truso = Kobi-Gudauri 3 (Kobi valley to mid station)",
+   "item": "Firni / Kobi 2 / Kobi 1",
+   "verdict": "confirmed",
+   "correct_value": "skiresort and gudauri.com tables give the same mapping with altitudes 2710-2963 / 2519-2963 / 2000-2519.",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/",
+    "https://gudauri.com/about/ski-lifts.html"
+   ]
+  },
+  {
+   "claim": "New Goodaura: D-Line 6-seat chair with BRIGHT BLUE padded seats and blue footrest pads, black frame, clear/very light grey bubble",
+   "item": "New Goodaura chair",
+   "verdict": "confirmed",
+   "correct_value": "Independent 2024 photo (wander-lush, captioned 'modern chairlift') shows the same chair: royal-blue seat and blue ribbed footrest rollers, black side frames, bubble clear with a faint grey tint, stainless/silver station column with blue Doppelmayr plate. Not orange, not blue-tinted.",
+   "sources": [
+    "https://wander-lush.org/wp-content/uploads/2024/04/Emily-Lush-Gudauri-travel-tips-chairlift.jpg",
+    "https://wander-lush.org/visit-gudauri-travel-tips/"
+   ]
+  },
+  {
+   "claim": "New Goodaura: 6-seat detachable bubble chair, Doppelmayr, 2023, 1235 m, 2400 pph, base beside the gondola in New Gudauri",
+   "item": "New Goodaura",
+   "verdict": "confirmed",
+   "correct_value": "Note gudauri.com gives 2192-2560 m / 1300 m, which is wrong (researcher already flags it).",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/",
+    "https://lift-world.info/en/lifts/place/gudauri/index.htm",
+    "https://gudauri.com/media/images/gudauri/articles/ski-lifts-map-gudauri-side-2026.jpg"
+   ]
+  },
+  {
+   "claim": "Kikilo: 6-seat detachable bubble chair, Doppelmayr, 2023, 1345 m, 2400 pph, from the Chrdili side up to ~2750 m",
+   "item": "Kikilo",
+   "verdict": "confirmed",
+   "correct_value": "Type/year/length confirmed. Position confirmed on the gudauri.com panorama: base on the Chrdili (2504 m) shoulder, top 2750 m east of the Bombora/Soliko-top area; reached from New Goodaura top by a connecting ski-way.",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/",
+    "https://lift-world.info/en/lifts/place/gudauri/index.htm",
+    "https://gudauri.com/media/images/gudauri/articles/ski-lifts-map-gudauri-side-2026.jpg"
+   ]
+  },
+  {
+   "claim": "Kikilo bubble colour 'neutral (clear)'; chair colour null with best guess blue seats/black frame like New Goodaura",
+   "item": "Kikilo",
+   "verdict": "unverifiable",
+   "correct_value": "No independent photo of a Kikilo chair found. Only text is lift-world ('neutral'). Same order/year/D-Line as New Goodaura, so blue seats + black frame + clear bubble is the reasonable model, but it stays a guess.",
+   "sources": [
+    "https://www.lift-world.info/nl/lifts/23115/datas.htm"
+   ]
+  },
+  {
+   "claim": "Soliko: 6-seat detachable WITH bubble (2018, Doppelmayr, ~2231 m); bubble neutral/clear smoky grey",
+   "item": "Soliko",
+   "verdict": "confirmed",
+   "correct_value": "Type confirmed by skiresort ('with bubble'), lift-world (6-CLD/B) and gudauri.com ('closed'). Colour: no independent close-up found; the researcher's cited photos show uncoloured grey-looking bubbles and nothing contradicts 'neutral'. skiresort gives length 2303 m, Wikipedia 2310 m (old line) vs LW/gudauri.com 2231 m.",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/",
+    "https://lift-world.info/en/lifts/place/gudauri/index.htm",
+    "https://gudauri.com/about/ski-lifts.html",
+    "https://en.wikipedia.org/wiki/Gudauri"
+   ]
+  },
+  {
+   "claim": "Kudebi: 6-seat detachable WITH bubble (2018), bubble neutral, top 2989-2993 m under Mt Kudebi 3006 m",
+   "item": "Kudebi",
+   "verdict": "confirmed",
+   "correct_value": "Type and altitudes confirmed (skiresort 'Kudebi 2' 6-seat bubble 2018; gudauri.com 2665-2993 m; panorama map 2993 m). Bubble colour and chair/station look remain unverified - no photo found by me either. Wikipedia calls it 'Kudebi II'.",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/",
+    "https://gudauri.com/about/ski-lifts.html",
+    "https://gudauri.com/media/images/gudauri/articles/ski-lifts-map-gudauri-side-2026.jpg",
+    "https://en.wikipedia.org/wiki/Gudauri"
+   ]
+  },
+  {
+   "claim": "Pirveli: 6-seat detachable, OPEN (no bubble), Doppelmayr 2018, ~913-946 m, Old Gudauri 1989 m -> 2147 m",
+   "item": "Pirveli",
+   "verdict": "confirmed",
+   "correct_value": null,
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/",
+    "https://lift-world.info/en/lifts/place/gudauri/index.htm",
+    "https://gudauri.com/about/ski-lifts.html",
+    "https://en.wikipedia.org/wiki/Gudauri",
+    "https://gudauri.com/media/images/gudauri/articles/ski-lifts-map-gudauri-side-2026.jpg"
+   ]
+  },
+  {
+   "claim": "Pirveli chair/station colours: light-grey galvanised frame, dark seat; white Uni-G station with dark glass; operator hut with bright BLUE roof fascia; blue railings",
+   "item": "Pirveli",
+   "verdict": "unverifiable",
+   "correct_value": "No independent photo found. I re-inspected the cited RM photo and it does show this (white rounded station, hut with royal-blue roof band, blue barriers, grey chair with a pale advert strip on the seat front). Consistent with the standard Doppelmayr look, so keep it.",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/8914/photos/1_7_3.jpg"
+   ]
+  },
+  {
+   "claim": "Shino: 6-seat detachable, OPEN, Doppelmayr 2016, 2353 m, 537 m vertical, base in Upper Gudauri",
+   "item": "Shino",
+   "verdict": "confirmed",
+   "correct_value": "Doppelmayr reference page: 537 m, 2353 m, 5.0 m/s, 2800 p/h, 128 chairs. wander-lush: bottom station by the highway. (skiresort lists 2400 m / 2400 pph.)",
+   "sources": [
+    "https://doppelmayr.com/tr/ueruenler/referans/6-cld-gudauri-lift-8",
+    "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/",
+    "https://wander-lush.org/visit-gudauri-travel-tips/",
+    "https://gudauri.com/media/images/gudauri/articles/ski-lifts-map-gudauri-side-2026.jpg"
+   ]
+  },
+  {
+   "claim": "Shino chair colours: light-grey galvanised frame, dark navy/black slatted seat, blue advert strip on the back",
+   "item": "Shino",
+   "verdict": "confirmed",
+   "correct_value": "Independent wander-lush photo of open 6-seat chairs above the resort shows grey frames with dark seats. On the cited RM close-up the seat slats are dark blue-grey and the strip on the seat FRONT edge (not the backrest) is a purple-blue 'PLUS' advert - a dated sponsor detail.",
+   "sources": [
+    "https://wander-lush.org/wp-content/uploads/2024/04/Emily-Lush-Gudauri-ski-resort-Georgia-lifts.jpg",
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/6517/photos/r_5ca9b825e783abc7.jpg"
+   ]
+  },
+  {
+   "claim": "Sadzele: fixed-grip 4-seat Doppelmayr (2007/08), not operating; site of the 16 March 2018 roll-back",
+   "item": "Sadzele",
+   "verdict": "confirmed",
+   "correct_value": "Wikipedia: 4 seats, top 3279 m, accident 16 Mar 2018, 11 injured; Doppelmayr statement: 4-seat lift installed 2007. wander-lush: 'very rarely open', not expected to run. Whether the hardware still stands: still unverified.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Gudauri",
+    "https://www.aljazeera.com/news/2018/3/19/georgia-tries-damage-control-as-gudauri-accident-video-goes-viral",
+    "https://wander-lush.org/visit-gudauri-travel-tips/",
+    "https://gudauri.com/about/ski-lifts.html"
+   ]
+  },
+  {
+   "claim": "Snow Park and Khada 3-seat chairs (1986 Doppelmayr) were dismantled and are replaced by two new drag lifts (1400 m together) + covered 200 m carpet for 2026/27",
+   "item": "Snow Park / Khada",
+   "verdict": "confirmed",
+   "correct_value": "Confirmed by wander-lush ('Khada and Snow Park lifts being replaced by two new T-bar lifts ... 200 m covered moving carpet') and gudauri.com (Snow Park now a drag lift 2720-2850 m, 620 m). skiresort.com still lists both old chairs (stale).",
+   "sources": [
+    "https://wander-lush.org/visit-gudauri-travel-tips/",
+    "https://gudauri.com/about/ski-lifts.html",
+    "https://polis812.ru/blog/chto-izmenilos-v-gudauri-k-sezonu-2026-2027/"
+   ]
+  },
+  {
+   "claim": "Type of the new 2026 Snow Park lifts 'platter vs T-bar not confirmed'",
+   "item": "New Snow Park drag lifts",
+   "verdict": "unverifiable",
+   "correct_value": "Sources disagree: wander-lush says 'T-bar lifts'; a news summary of the PM's announcement says 'surface (button) lifts'; polis812 says only 'bugel' (generic). gudauri.com uses a T-bar icon for all drag lifts. If one must be drawn: T-bar is the only explicit English-language type given.",
+   "sources": [
+    "https://wander-lush.org/visit-gudauri-travel-tips/",
+    "https://polis812.ru/blog/chto-izmenilos-v-gudauri-k-sezonu-2026-2027/",
+    "https://sovanews.tv/en/2026/10/07/georgian-authorities-promise-new-slopes-cable-cars-and-snowmaking-system-in-gudauri/"
+   ]
+  },
+  {
+   "claim": "Old 1986 3-seat chairs: grey galvanised tube frame, flat dark seat",
+   "item": "Snow Park / Khada (old chairs)",
+   "verdict": "confirmed",
+   "correct_value": "Commons photos of the pre-2018 Gudauri chairs show plain grey tubular 3-seat chairs with dark slatted seats, grey tube towers with a blue number band, a small white hut with a RED base at the top station and a rough timber shed.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Gudauri_(18).jpg",
+    "https://commons.wikimedia.org/wiki/Category:Chairlift_in_Gudauri"
+   ]
+  },
+  {
+   "claim": "Zuma: POMA platter in the New Gudauri beginner area, ~300-317 m, 2150 -> 2210 m",
+   "item": "Zuma",
+   "verdict": "confirmed",
+   "correct_value": "skiresort: Poma 2011, 304 m, 'J-bar' (their label for single-person drags); gudauri.com 317 m; map shows it just left of the gondola base. lift-world gives year 2016 (conflict already noted).",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/",
+    "https://gudauri.com/about/ski-lifts.html",
+    "https://gudauri.com/media/images/gudauri/articles/ski-lifts-map-gudauri-side-2026.jpg"
+   ]
+  },
+  {
+   "claim": "Bombora (Tatralift 2016, ~257 m) at Soliko top; Alpina (2016, ~220 m) at the Alpina Hotel in Upper Gudauri",
+   "item": "Bombora / Alpina",
+   "verdict": "confirmed",
+   "correct_value": "Both on the gudauri.com panorama in those places. skiresort gives 260 m each; lift-world names Poma as maker (conflict already noted).",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/",
+    "https://gudauri.com/about/ski-lifts.html",
+    "https://gudauri.com/media/images/gudauri/articles/ski-lifts-map-gudauri-side-2026.jpg"
+   ]
+  },
+  {
+   "claim": "Baby drag lift: 'location not found; may be gone'",
+   "item": "Baby",
+   "verdict": "wrong",
+   "correct_value": "Location is known: wander-lush says the Recreation Zone (upper plateau, where Soliko/gondola arrive) has two gentle slopes 'Bombora and Baby' for children - i.e. Baby is next to Bombora on the upper plateau, not in the village. Whether it still runs in 2026/27 is unverified (not in the gudauri.com table). lift-world gives Baby 318 m / 2012, skiresort 100 m / 2016.",
+   "sources": [
+    "https://wander-lush.org/visit-gudauri-travel-tips/",
+    "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/",
+    "https://lift-world.info/en/lifts/place/gudauri/index.htm"
+   ]
+  },
+  {
+   "claim": "'Peaks on the official map' / gudauri.com piste maps treated as official",
+   "item": "general layout",
+   "verdict": "wrong",
+   "correct_value": "gudauri.com is a private information site, not the operator (the operator is Mountain Trails Agency, mta.ski). Its map footer says lift and run positions come from OpenStreetMap and terrain from Copernicus DEM - so it is NOT independent of the OSM data already in the project and cannot be used to confirm the OSM name mapping. The peak heights on it are still plausible (Kudebi 3006, Sadzele 3307, Kobi Pass 2963, Chrdili 2504, Jvari Pass 2379).",
+   "sources": [
+    "https://gudauri.com/media/images/gudauri/articles/ski-lifts-map-gudauri-side-2026.jpg",
+    "https://gudauri.com/about/ski-lifts.html"
+   ]
+  },
+  {
+   "claim": "Three station families: Multix wood-clad (gondolas), Uni-G rounded white (2016/2018 chairs), D-Line white box (2023 chairs)",
+   "item": "stations",
+   "verdict": "confirmed",
+   "correct_value": "Multix confirmed independently (above). D-Line: wander-lush photo shows the angular silver/white D-Line underside at the blue-seat chair. Uni-G seen only on the cited RM photos (re-inspected: correct).",
+   "sources": [
+    "https://www.poma.net/wp-content/uploads/2020/09/FT_TC10_MULTIX_Georgie_Gudauri_Lift9-10-11_2018.pdf",
+    "https://wander-lush.org/wp-content/uploads/2024/04/Emily-Lush-Gudauri-travel-tips-chairlift.jpg"
+   ]
+  },
+  {
+   "claim": "'No coloured (orange/blue) bubbles anywhere in Gudauri'",
+   "item": "all bubble chairs",
+   "verdict": "confirmed",
+   "correct_value": "Nothing found that contradicts it: the only independently photographed bubble (New Goodaura) is clear/grey; lift-world says 'neutral' for Kudebi and Kikilo. Soliko/Kudebi/Kikilo remain without an independent close-up.",
+   "sources": [
+    "https://wander-lush.org/wp-content/uploads/2024/04/Emily-Lush-Gudauri-travel-tips-chairlift.jpg",
+    "https://www.lift-world.info/nl/lifts/19764/datas.htm"
+   ]
+  },
+  {
+   "claim": "Lift fleet totals: 4 gondolas + 6 six-seat detachable chairs (4 bubble: Soliko, Kudebi, New Goodaura, Kikilo; 2 open: Pirveli, Shino)",
+   "item": "fleet",
+   "verdict": "confirmed",
+   "correct_value": null,
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/",
+    "https://gudauri.com/about/ski-lifts.html"
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "what": "Two different gondola cabin generations",
+   "details": "Goodaura (2011) uses the older rounded Sigma Diamond cabin with a red frame around each end; the three 2018 stages use the newer angular cabin, white with thin red corner strips. The researcher models them as one shape/livery.",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/cache/reportages/6562/photos/r_0bad6712662c32f1.jpg",
+    "https://www.poma.net/wp-content/uploads/2021/05/gudauri-kobi-telecabine-ascenseur-valleen-1-1400x1011.jpg"
+   ]
+  },
+  {
+   "what": "Gondola cabin interior colour",
+   "details": "Benches inside the 2018 cabins are red / brown-red (visible through open doors); door ski racks are silver ribbed boxes.",
+   "sources": [
+    "https://www.poma.net/wp-content/uploads/2021/05/gudauri-kobi-telecabine-ascenseur-valleen-1-1400x1011.jpg",
+    "https://www.poma.net/wp-content/uploads/2020/09/FT_TC10_MULTIX_Georgie_Gudauri_Lift9-10-11_2018.pdf"
+   ]
+  },
+  {
+   "what": "Night skiing under Pirveli (existing, not only 'planned on New Gudauri')",
+   "details": "Recent seasons: Fridays and Saturdays 20:00-22:00 on the run under Pirveli; so floodlight masts along the Pirveli run in Old Gudauri belong in the model. Snowmaking exists under Pirveli and Soliko.",
+   "sources": [
+    "https://gudauri.com/about/ski-lifts.html",
+    "https://wander-lush.org/visit-gudauri-travel-tips/"
+   ]
+  },
+  {
+   "what": "Baby lift / kids' zone on the upper plateau",
+   "details": "The 'Recreation Zone' at the top of the gondola/Soliko has two gentle fenced slopes, Bombora and Baby, plus a signed kids' area (hand-painted 'ADULTS / KIDS' sign); rescue service is based near the Kudebi base.",
+   "sources": [
+    "https://wander-lush.org/visit-gudauri-travel-tips/"
+   ]
+  },
+  {
+   "what": "Small red hut at the Kobi valley station",
+   "details": "A bright red timber cabin with a white-framed window stands at the entrance of the Kobi village station (2019 photo); orange mesh fencing, gravel yard.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Aerial_tramway_Kobi_Gudauri_2019_1.jpg"
+   ]
+  },
+  {
+   "what": "'Kikilo 1' and 'Kikilo 2' are pistes, not lifts",
+   "details": "Wikipedia says three lifts were added in Dec 2023 ('New Gudaura, Kikilo 1, Kikilo 2'); the panorama map shows Kikilo 1/2 are run names (nos. 10, 11) beside the single Kikilo chair. Only two chairs were built in 2023. Runs near the lifts worth naming: Pirveli, Zuma, Soliko, Sportuli 1/2, Goodaura 1/2, New Goodaura, Tatra, Kikilo 1/2, Khada, Snow Park, Kudebi 1/2/3, Firni.",
+   "sources": [
+    "https://gudauri.com/media/images/gudauri/articles/ski-lifts-map-gudauri-side-2026.jpg",
+    "https://en.wikipedia.org/wiki/Gudauri",
+    "https://www.gudauri.info/blog/gudauri_two_new_cable_lifts_2024"
+   ]
+  },
+  {
+   "what": "POMA's own lift numbering",
+   "details": "POMA calls the three 2018 stages 'Lift 9-10-11'; Doppelmayr calls Shino 'Lift-8', New Goodaura 'Lift-15', Kikilo 'Lift-16'. Useful as refs.",
+   "sources": [
+    "https://www.poma.net/wp-content/uploads/2020/09/FT_TC10_MULTIX_Georgie_Gudauri_Lift9-10-11_2018.pdf",
+    "https://doppelmayr.com/tr/ueruenler/referans/6-cld-gudauri-lift-8",
+    "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/"
+   ]
+  },
+  {
+   "what": "Net height of the Kobi chain",
+   "details": "976 m between Kobi village and Kobi Pass (POMA data sheet) - the 1217 m figure is a sum of stages.",
+   "sources": [
+    "https://www.poma.net/wp-content/uploads/2020/09/FT_TC10_MULTIX_Georgie_Gudauri_Lift9-10-11_2018.pdf"
+   ]
+  },
+  {
+   "what": "Still open after this check",
+   "details": "No independent photo found for: Soliko / Kudebi / Kikilo chairs and bubbles, Kudebi and Kikilo stations, Pirveli chair, the Goodaura base station, the new 2026 drag lifts and covered carpet, and whether Sadzele towers still stand. Wikimedia Commons 'Chairlift in Gudauri' holds only pre-2018 photos.",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/Category:Chairlift_in_Gudauri"
+   ]
+  }
+ ]
+}

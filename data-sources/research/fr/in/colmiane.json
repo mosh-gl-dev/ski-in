@@ -1,0 +1,161 @@
+{
+ "key": "colmiane",
+ "id": "4f5669dfbaad",
+ "title": "La Colmiane",
+ "he": "לה קולמיאן",
+ "km": 14.2,
+ "also": [],
+ "villages": [
+  "Saint-Martin-Vésubie",
+  "Valdeblore"
+ ],
+ "web": null,
+ "middle": [
+  44.06432,
+  7.22593
+ ],
+ "heights_m": [
+  1431.3,
+  1786.9
+ ],
+ "box": {
+  "south": 44.0577,
+  "north": 44.071,
+  "west": 7.2154,
+  "east": 7.2364
+ },
+ "lifts": [
+  {
+   "name": "Pic",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1076,
+   "from_m": 1468,
+   "to_m": 1787,
+   "a": [
+    44.06559,
+    7.22697
+   ],
+   "b": [
+    44.05834,
+    7.21807
+   ]
+  },
+  {
+   "name": "Pic",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 880,
+   "from_m": 1490,
+   "to_m": 1775,
+   "a": [
+    44.06446,
+    7.22551
+   ],
+   "b": [
+    44.0587,
+    7.21825
+   ]
+  },
+  {
+   "name": "Conquet",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 599,
+   "from_m": 1431,
+   "to_m": 1707,
+   "a": [
+    44.06863,
+    7.22938
+   ],
+   "b": [
+    44.06458,
+    7.23432
+   ]
+  },
+  {
+   "name": "Col",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 473,
+   "from_m": 1432,
+   "to_m": 1497,
+   "a": [
+    44.06892,
+    7.22859
+   ],
+   "b": [
+    44.07059,
+    7.22318
+   ]
+  },
+  {
+   "name": "Banane",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 379,
+   "from_m": 1433,
+   "to_m": 1477,
+   "a": [
+    44.06838,
+    7.22898
+   ],
+   "b": [
+    44.06512,
+    7.22758
+   ]
+  },
+  {
+   "name": "Jardin d'Enfants (ESF)",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 45,
+   "from_m": 1502,
+   "to_m": 1499,
+   "a": [
+    44.07096,
+    7.22242
+   ],
+   "b": [
+    44.07093,
+    7.22298
+   ]
+  }
+ ],
+ "runs": [
+  "L'Edelweiss (novice)",
+  "L'Orange (easy)",
+  "La Balma (intermediate)",
+  "La Banane (novice)",
+  "La Citron (easy)",
+  "La Diable (advanced)",
+  "La Mandarine (easy)",
+  "Le Suc (easy)",
+  "Les Airelles (intermediate)",
+  "Les Avocats (easy)",
+  "Les Bachas (advanced)",
+  "Les Crêtes (intermediate)",
+  "Les Câbles (intermediate)",
+  "Les Dahuts (novice)",
+  "Les Myrtilles (intermediate)",
+  "Parc à Slalom (intermediate)"
+ ]
+}

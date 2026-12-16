@@ -1,0 +1,591 @@
+{
+ "key": "thollon",
+ "id": "daf8f4d29a2b",
+ "title": "Thollon-les-Mémises – Bernex",
+ "he": "טולון – ברנה",
+ "km": 34.0,
+ "also": [
+  "Thollon-les-Mémises",
+  "Bernex",
+  "Thollon-les-Memises"
+ ],
+ "villages": [
+  "Bernex",
+  "Thollon-les-Mémises",
+  "Vacheresse"
+ ],
+ "web": "https://www.bernexstation.fr/",
+ "middle": [
+  46.36392,
+  6.72424
+ ],
+ "heights_m": [
+  995.1,
+  1872.7
+ ],
+ "box": {
+  "south": 46.3374,
+  "north": 46.3904,
+  "west": 6.6854,
+  "east": 6.7631
+ },
+ "lifts": [
+  {
+   "name": "Télécabine des Mémises",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 1284,
+   "from_m": 1031,
+   "to_m": 1593,
+   "a": [
+    46.39044,
+    6.7172
+   ],
+   "b": [
+    46.37978,
+    6.72354
+   ]
+  },
+  {
+   "name": "Télésiège du Parchet",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1229,
+   "from_m": 1577,
+   "to_m": 1873,
+   "a": [
+    46.37907,
+    6.73031
+   ],
+   "b": [
+    46.37182,
+    6.74239
+   ]
+  },
+  {
+   "name": "Télésiège du Pré Richard",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1166,
+   "from_m": 995,
+   "to_m": 1351,
+   "a": [
+    46.35607,
+    6.68972
+   ],
+   "b": [
+    46.3467,
+    6.6965
+   ]
+  },
+  {
+   "name": "Télésiège du Petit Combet",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 949,
+   "from_m": 1292,
+   "to_m": 1625,
+   "a": [
+    46.34669,
+    6.7024
+   ],
+   "b": [
+    46.33819,
+    6.70166
+   ]
+  },
+  {
+   "name": "Frasse",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 816,
+   "from_m": 1371,
+   "to_m": 1624,
+   "a": [
+    46.38142,
+    6.74906
+   ],
+   "b": [
+    46.38011,
+    6.7386
+   ]
+  },
+  {
+   "name": "Télésiège de Pelluaz",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 679,
+   "from_m": 1534,
+   "to_m": 1870,
+   "a": [
+    46.34098,
+    6.7078
+   ],
+   "b": [
+    46.33854,
+    6.71591
+   ]
+  },
+  {
+   "name": "Phébus",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 595,
+   "from_m": 1596,
+   "to_m": 1750,
+   "a": [
+    46.37832,
+    6.73178
+   ],
+   "b": [
+    46.37509,
+    6.73796
+   ]
+  },
+  {
+   "name": "Téléski de l'Arête",
+   "ref": null,
+   "type": "j-bar",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 568,
+   "from_m": 1339,
+   "to_m": 1510,
+   "a": [
+    46.34556,
+    6.69687
+   ],
+   "b": [
+    46.34075,
+    6.69745
+   ]
+  },
+  {
+   "name": "Tétras",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 547,
+   "from_m": 1533,
+   "to_m": 1694,
+   "a": [
+    46.37815,
+    6.72267
+   ],
+   "b": [
+    46.37335,
+    6.72112
+   ]
+  },
+  {
+   "name": "Téléski du Mont Baron",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 523,
+   "from_m": 1271,
+   "to_m": 1414,
+   "a": [
+    46.34659,
+    6.69196
+   ],
+   "b": [
+    46.34621,
+    6.68535
+   ]
+  },
+  {
+   "name": "Mottet 1",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 427,
+   "from_m": 1550,
+   "to_m": 1711,
+   "a": [
+    46.37853,
+    6.72619
+   ],
+   "b": [
+    46.37475,
+    6.72717
+   ]
+  },
+  {
+   "name": "Mottet 2",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 424,
+   "from_m": 1550,
+   "to_m": 1711,
+   "a": [
+    46.37849,
+    6.72614
+   ],
+   "b": [
+    46.37474,
+    6.72707
+   ]
+  },
+  {
+   "name": "Cornien",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 382,
+   "from_m": 1380,
+   "to_m": 1432,
+   "a": [
+    46.38016,
+    6.76184
+   ],
+   "b": [
+    46.3815,
+    6.75726
+   ]
+  },
+  {
+   "name": "Choucas 1",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 355,
+   "from_m": 1549,
+   "to_m": 1602,
+   "a": [
+    46.37877,
+    6.72629
+   ],
+   "b": [
+    46.37757,
+    6.73057
+   ]
+  },
+  {
+   "name": "Téléski des Pellys",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 354,
+   "from_m": 1271,
+   "to_m": 1339,
+   "a": [
+    46.34664,
+    6.69232
+   ],
+   "b": [
+    46.34521,
+    6.69639
+   ]
+  },
+  {
+   "name": "Choucas 2",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 307,
+   "from_m": 1548,
+   "to_m": 1599,
+   "a": [
+    46.37872,
+    6.72625
+   ],
+   "b": [
+    46.37767,
+    6.72994
+   ]
+  },
+  {
+   "name": "Téléski du Bécrêt",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 299,
+   "from_m": 1104,
+   "to_m": 1168,
+   "a": [
+    46.35233,
+    6.7033
+   ],
+   "b": [
+    46.3508,
+    6.70011
+   ]
+  },
+  {
+   "name": "Accès",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 297,
+   "from_m": 1563,
+   "to_m": 1594,
+   "a": [
+    46.37906,
+    6.72813
+   ],
+   "b": [
+    46.37975,
+    6.7244
+   ]
+  },
+  {
+   "name": "Téléski du Talot",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 214,
+   "from_m": 1306,
+   "to_m": 1374,
+   "a": [
+    46.34631,
+    6.70166
+   ],
+   "b": [
+    46.34446,
+    6.70092
+   ]
+  },
+  {
+   "name": "École",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 193,
+   "from_m": 1600,
+   "to_m": 1664,
+   "a": [
+    46.37749,
+    6.72966
+   ],
+   "b": [
+    46.37576,
+    6.72963
+   ]
+  },
+  {
+   "name": "Bambi",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 142,
+   "from_m": 1540,
+   "to_m": 1591,
+   "a": [
+    46.37848,
+    6.72464
+   ],
+   "b": [
+    46.37969,
+    6.72405
+   ]
+  },
+  {
+   "name": "Téléski de la Lèche",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 140,
+   "from_m": 1327,
+   "to_m": 1350,
+   "a": [
+    46.34596,
+    6.70003
+   ],
+   "b": [
+    46.34558,
+    6.69829
+   ]
+  },
+  {
+   "name": "Téléski de la Mouille",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 105,
+   "from_m": 996,
+   "to_m": 1012,
+   "a": [
+    46.35596,
+    6.68922
+   ],
+   "b": [
+    46.35507,
+    6.68964
+   ]
+  },
+  {
+   "name": "Télécorde",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 84,
+   "from_m": 1574,
+   "to_m": 1578,
+   "a": [
+    46.37929,
+    6.73053
+   ],
+   "b": [
+    46.3795,
+    6.73157
+   ]
+  },
+  {
+   "name": "Tapis des Mémises",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 58,
+   "from_m": 1593,
+   "to_m": 1598,
+   "a": [
+    46.37961,
+    6.72254
+   ],
+   "b": [
+    46.37966,
+    6.72178
+   ]
+  },
+  {
+   "name": "Cornien",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 36,
+   "from_m": 1432,
+   "to_m": 1438,
+   "a": [
+    46.3815,
+    6.75726
+   ],
+   "b": [
+    46.38162,
+    6.75683
+   ]
+  }
+ ],
+ "runs": [
+  "1 Bécrêt (easy)",
+  "1 Bécrêt, L'Ugine (easy)",
+  "3 Descente aux Esserts (easy)",
+  "3 Descente aux Esserts, Les Pellys (easy)",
+  "5 Crête des Mémises, Combes des Mémises (easy)",
+  "C 11 L'Ugine (easy)",
+  "C 25 L'Ugine, Route de la Dent d'Oche (easy)",
+  "C 25 Les Plagnettes, Route de la Dent d'Oche (easy)",
+  "C 25 Route de la Dent d'Oche (easy)",
+  "Combes des Mémises (intermediate)",
+  "Combes des Mémises (novice)",
+  "Combet (easy)",
+  "Combet, Le Petit Combet (easy)",
+  "Combet, Le Talot (easy)",
+  "Drè Speed (easy)",
+  "Espace apprentissage télécorde (novice)",
+  "Espace d'initiation (novice)",
+  "Espace ludique (novice)",
+  "L'Arête (intermediate)",
+  "L'Azalée (intermediate)",
+  "L'Ugine (easy)",
+  "La Charbonnière (advanced)",
+  "La Frasse (intermediate)",
+  "La Frasse, Les Vieilles Cases (intermediate)",
+  "La Lanche (intermediate)",
+  "La Lanche, Les Plagnettes (easy)",
+  "La Lèche (novice)",
+  "La Mouille (novice)",
+  "La Variante (advanced)",
+  "Le Mont Baron (intermediate)",
+  "Le Petit Combet (intermediate)",
+  "Le Talot (easy)",
+  "Les Bleuets (easy)",
+  "Les Campanules (easy)",
+  "Les Campanules (intermediate)",
+  "Les Chalets Verts (advanced)",
+  "Les Chardons Bleus (easy)",
+  "Les Fées (intermediate)",
+  "Les Gentianes (advanced)",
+  "Les Iris (intermediate)",
+  "Les Lanches (advanced)",
+  "Les Lys (intermediate)",
+  "Les Myrtilles (easy)",
+  "Les Myrtilles (intermediate)",
+  "Les Orgères (advanced)",
+  "Les Pellys (intermediate)",
+  "Les Perce-Neiges (facile) (novice)",
+  "Les Perce-neige (novice)",
+  "Les Plagnettes (easy)",
+  "Les Soldanelles (intermediate)",
+  "Les Vieilles Cases (intermediate)",
+  "Les Vieilles Cases, Les Myrtilles (easy)",
+  "Liaison (easy)",
+  "Ludopark (novice)",
+  "Pelluaz (intermediate)",
+  "Pelluaz, Les Chalets Verts (intermediate)",
+  "Piste des débutants (novice)",
+  "Piste des débutants, Combes des Mémises (novice)",
+  "Piste des débutants, Combes des Mémises, Piste débutants (novice)",
+  "Retour (easy)",
+  "Retour (intermediate)"
+ ]
+}

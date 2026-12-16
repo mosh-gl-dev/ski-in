@@ -1,0 +1,457 @@
+{
+ "key": "auron",
+ "id": "1f430723e01e",
+ "title": "Auron",
+ "he": "אורון",
+ "km": 62.3,
+ "also": [
+  "Saint-Étienne-de-Tinée",
+  "Stations du Mercantour"
+ ],
+ "villages": [
+  "Saint-Étienne-de-Tinée"
+ ],
+ "web": "https://hiver.auron.com/",
+ "middle": [
+  44.22985,
+  6.91175
+ ],
+ "heights_m": [
+  1155.9,
+  2444.9
+ ],
+ "box": {
+  "south": 44.2032,
+  "north": 44.2565,
+  "west": 6.8783,
+  "east": 6.9452
+ },
+ "lifts": [
+  {
+   "name": "Las Donnas",
+   "ref": null,
+   "type": "cable_car",
+   "seats": 60,
+   "bubble": null,
+   "status": "operating",
+   "m": 1628,
+   "from_m": 1638,
+   "to_m": 2252,
+   "a": [
+    44.2202,
+    6.92601
+   ],
+   "b": [
+    44.20858,
+    6.91363
+   ]
+  },
+  {
+   "name": "Butières",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1588,
+   "from_m": 1694,
+   "to_m": 2273,
+   "a": [
+    44.23873,
+    6.88307
+   ],
+   "b": [
+    44.23609,
+    6.90264
+   ]
+  },
+  {
+   "name": "Pinatelle",
+   "ref": null,
+   "type": "gondola",
+   "seats": 12,
+   "bubble": null,
+   "status": "operating",
+   "m": 1504,
+   "from_m": 1156,
+   "to_m": 1754,
+   "a": [
+    44.25648,
+    6.92209
+   ],
+   "b": [
+    44.24687,
+    6.90884
+   ]
+  },
+  {
+   "name": "Prés",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1483,
+   "from_m": 1697,
+   "to_m": 2012,
+   "a": [
+    44.22215,
+    6.92087
+   ],
+   "b": [
+    44.21267,
+    6.90781
+   ]
+  },
+  {
+   "name": "Chalvet Sud",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 1403,
+   "from_m": 1707,
+   "to_m": 2182,
+   "a": [
+    44.2343,
+    6.87843
+   ],
+   "b": [
+    44.22585,
+    6.89147
+   ]
+  },
+  {
+   "name": "Blainon",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1361,
+   "from_m": 1612,
+   "to_m": 2108,
+   "a": [
+    44.2199,
+    6.92973
+   ],
+   "b": [
+    44.20773,
+    6.92808
+   ]
+  },
+  {
+   "name": "Haute Plane",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": false,
+   "status": "operating",
+   "m": 1340,
+   "from_m": 1878,
+   "to_m": 2426,
+   "a": [
+    44.22642,
+    6.90295
+   ],
+   "b": [
+    44.21511,
+    6.89719
+   ]
+  },
+  {
+   "name": "Lieuson",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 1226,
+   "from_m": 1753,
+   "to_m": 2274,
+   "a": [
+    44.2464,
+    6.90868
+   ],
+   "b": [
+    44.23624,
+    6.90275
+   ]
+  },
+  {
+   "name": "Dôme",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1137,
+   "from_m": 1902,
+   "to_m": 2445,
+   "a": [
+    44.21415,
+    6.91245
+   ],
+   "b": [
+    44.21263,
+    6.89836
+   ]
+  },
+  {
+   "name": "Abris",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1135,
+   "from_m": 1901,
+   "to_m": 2408,
+   "a": [
+    44.21444,
+    6.91333
+   ],
+   "b": [
+    44.20453,
+    6.90998
+   ]
+  },
+  {
+   "name": "Colombier",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 903,
+   "from_m": 1780,
+   "to_m": 2107,
+   "a": [
+    44.21564,
+    6.92983
+   ],
+   "b": [
+    44.2076,
+    6.92829
+   ]
+  },
+  {
+   "name": "Télériou",
+   "ref": null,
+   "type": "cable_car",
+   "seats": 30,
+   "bubble": null,
+   "status": "operating",
+   "m": 633,
+   "from_m": 1588,
+   "to_m": 1639,
+   "a": [
+    44.22476,
+    6.93089
+   ],
+   "b": [
+    44.22025,
+    6.92605
+   ]
+  },
+  {
+   "name": "Riou",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 620,
+   "from_m": 1597,
+   "to_m": 1685,
+   "a": [
+    44.22639,
+    6.92799
+   ],
+   "b": [
+    44.22265,
+    6.92242
+   ]
+  },
+  {
+   "name": "Nabines",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 542,
+   "from_m": 1622,
+   "to_m": 1701,
+   "a": [
+    44.21946,
+    6.92706
+   ],
+   "b": [
+    44.22111,
+    6.92067
+   ]
+  },
+  {
+   "name": "Ubac",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 466,
+   "from_m": 1617,
+   "to_m": 1686,
+   "a": [
+    44.21943,
+    6.9283
+   ],
+   "b": [
+    44.21555,
+    6.92614
+   ]
+  },
+  {
+   "name": "Éterlou",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 174,
+   "from_m": 1648,
+   "to_m": 1672,
+   "a": [
+    44.21975,
+    6.92461
+   ],
+   "b": [
+    44.22029,
+    6.92256
+   ]
+  },
+  {
+   "name": "Gaudissart",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 72,
+   "from_m": 1752,
+   "to_m": 1758,
+   "a": [
+    44.24623,
+    6.90877
+   ],
+   "b": [
+    44.24558,
+    6.90874
+   ]
+  },
+  {
+   "name": "Jardin d'Enfants des Nabines",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 54,
+   "from_m": 1652,
+   "to_m": 1657,
+   "a": [
+    44.22061,
+    6.92527
+   ],
+   "b": [
+    44.22081,
+    6.92466
+   ]
+  },
+  {
+   "name": "Jardin des Neiges",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 50,
+   "from_m": 1650,
+   "to_m": 1653,
+   "a": [
+    44.22114,
+    6.92606
+   ],
+   "b": [
+    44.22075,
+    6.92576
+   ]
+  },
+  {
+   "name": "Tapis 3",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 36,
+   "from_m": 1651,
+   "to_m": 1654,
+   "a": [
+    44.22139,
+    6.92584
+   ],
+   "b": [
+    44.22131,
+    6.92541
+   ]
+  }
+ ],
+ "runs": [
+  "Alpages (easy)",
+  "Baisse (easy)",
+  "Baudric (easy)",
+  "Blainon (easy)",
+  "Bois Gaston (intermediate)",
+  "Bouchiet (easy)",
+  "Butières (easy)",
+  "Chalvet (intermediate)",
+  "Champ Roulon (easy)",
+  "Ciavalet (intermediate)",
+  "Colombier (freeride)",
+  "Colombier (intermediate)",
+  "Colombier (novice)",
+  "Combe Armand (intermediate)",
+  "Combe des Abris (advanced)",
+  "Courtils (easy)",
+  "Câbles (advanced)",
+  "Face (advanced)",
+  "Familiale (easy)",
+  "Fausse Olympique (intermediate)",
+  "Fournet (intermediate)",
+  "Gaudissart (easy)",
+  "Haute Plane (intermediate)",
+  "La Coupe (intermediate)",
+  "La Croix (advanced)",
+  "La Croix (intermediate)",
+  "Le Puy (intermediate)",
+  "Lieuson (advanced)",
+  "Lucas (advanced)",
+  "Mur du Riounet (advanced)",
+  "Mélèzes (intermediate)",
+  "Nabines (novice)",
+  "Olympique (advanced)",
+  "Prés (easy)",
+  "Riou (easy)",
+  "Riounet (intermediate)",
+  "Roche Iglière (advanced)",
+  "Stade (intermediate)",
+  "Stade 2B (intermediate)",
+  "Traversée 2000 (easy)",
+  "Traversée Colombier (easy)",
+  "Traversée Ubac (easy)",
+  "Ubac (easy)",
+  "Vallons (easy)"
+ ]
+}

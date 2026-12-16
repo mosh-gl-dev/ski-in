@@ -1,0 +1,742 @@
+{
+ "key": "peyragudes",
+ "id": "40fc0f16d614",
+ "title": "Peyragudes – Val Louron",
+ "he": "פיירגוד – ואל לורון",
+ "km": 58.7,
+ "also": [
+  "Peyragudes",
+  "Val-Louron",
+  "פיירגוד",
+  "Peyresourde",
+  "Les Agudes",
+  "Loudenvielle",
+  "Skyvall"
+ ],
+ "villages": [
+  "Gouaux-de-Larboust",
+  "Loudenvielle",
+  "Adervielle-Pouchergues",
+  "Azet"
+ ],
+ "web": "https://www.n-py.com/fr/peyragudes",
+ "middle": [
+  42.77972,
+  0.42854
+ ],
+ "heights_m": [
+  959,
+  2370.7
+ ],
+ "box": {
+  "south": 42.7601,
+  "north": 42.7993,
+  "west": 0.373,
+  "east": 0.4841
+ },
+ "lifts": [
+  {
+   "name": "Skyvall",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 3006,
+   "from_m": 959,
+   "to_m": 1599,
+   "a": [
+    42.79934,
+    0.41119
+   ],
+   "b": [
+    42.79069,
+    0.44605
+   ]
+  },
+  {
+   "name": "Cap de Pales",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 2219,
+   "from_m": 1581,
+   "to_m": 2231,
+   "a": [
+    42.78734,
+    0.47713
+   ],
+   "b": [
+    42.77466,
+    0.45618
+   ]
+  },
+  {
+   "name": "Privilège",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1910,
+   "from_m": 1599,
+   "to_m": 2232,
+   "a": [
+    42.78963,
+    0.44489
+   ],
+   "b": [
+    42.7745,
+    0.45591
+   ]
+  },
+  {
+   "name": "Lac Barbioules",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1476,
+   "from_m": 1581,
+   "to_m": 2004,
+   "a": [
+    42.7874,
+    0.47698
+   ],
+   "b": [
+    42.78235,
+    0.46027
+   ]
+  },
+  {
+   "name": "Serre Doumenge",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1378,
+   "from_m": 1834,
+   "to_m": 2256,
+   "a": [
+    42.77506,
+    0.47045
+   ],
+   "b": [
+    42.76637,
+    0.45844
+   ]
+  },
+  {
+   "name": "Cimes",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 1261,
+   "from_m": 1842,
+   "to_m": 2214,
+   "a": [
+    42.77925,
+    0.44266
+   ],
+   "b": [
+    42.77212,
+    0.45465
+   ]
+  },
+  {
+   "name": "Myrtilles",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 1243,
+   "from_m": 1454,
+   "to_m": 1922,
+   "a": [
+    42.78965,
+    0.38961
+   ],
+   "b": [
+    42.78163,
+    0.37903
+   ]
+  },
+  {
+   "name": "Sérias",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1079,
+   "from_m": 1608,
+   "to_m": 1967,
+   "a": [
+    42.79097,
+    0.44764
+   ],
+   "b": [
+    42.78647,
+    0.45934
+   ]
+  },
+  {
+   "name": "Soulas",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1078,
+   "from_m": 1592,
+   "to_m": 1921,
+   "a": [
+    42.78669,
+    0.47696
+   ],
+   "b": [
+    42.78076,
+    0.46656
+   ]
+  },
+  {
+   "name": "Plateau",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 910,
+   "from_m": 1478,
+   "to_m": 1729,
+   "a": [
+    42.7911,
+    0.4385
+   ],
+   "b": [
+    42.78347,
+    0.4425
+   ]
+  },
+  {
+   "name": "Bruyères",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 858,
+   "from_m": 1605,
+   "to_m": 1910,
+   "a": [
+    42.78925,
+    0.38033
+   ],
+   "b": [
+    42.78167,
+    0.3785
+   ]
+  },
+  {
+   "name": "Cabanou",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 839,
+   "from_m": 1675,
+   "to_m": 1936,
+   "a": [
+    42.78644,
+    0.44491
+   ],
+   "b": [
+    42.7794,
+    0.44855
+   ]
+  },
+  {
+   "name": "Tuco",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 713,
+   "from_m": 1901,
+   "to_m": 2078,
+   "a": [
+    42.78129,
+    0.3779
+   ],
+   "b": [
+    42.7749,
+    0.37732
+   ]
+  },
+  {
+   "name": "Flamme",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 688,
+   "from_m": 1942,
+   "to_m": 2096,
+   "a": [
+    42.78484,
+    0.45932
+   ],
+   "b": [
+    42.77868,
+    0.45865
+   ]
+  },
+  {
+   "name": "Ardounes",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 675,
+   "from_m": 1900,
+   "to_m": 2071,
+   "a": [
+    42.7813,
+    0.37783
+   ],
+   "b": [
+    42.77525,
+    0.37728
+   ]
+  },
+  {
+   "name": "Col",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 578,
+   "from_m": 1456,
+   "to_m": 1685,
+   "a": [
+    42.79108,
+    0.37466
+   ],
+   "b": [
+    42.78721,
+    0.37937
+   ]
+  },
+  {
+   "name": "Sapins",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 573,
+   "from_m": 1442,
+   "to_m": 1526,
+   "a": [
+    42.78796,
+    0.39243
+   ],
+   "b": [
+    42.78311,
+    0.3901
+   ]
+  },
+  {
+   "name": "Sources",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 509,
+   "from_m": 1548,
+   "to_m": 1737,
+   "a": [
+    42.78988,
+    0.38457
+   ],
+   "b": [
+    42.78561,
+    0.38234
+   ]
+  },
+  {
+   "name": "Cimes",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 492,
+   "from_m": 1894,
+   "to_m": 2028,
+   "a": [
+    42.77667,
+    0.38456
+   ],
+   "b": [
+    42.77647,
+    0.37855
+   ]
+  },
+  {
+   "name": "Barbioules",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 460,
+   "from_m": 1589,
+   "to_m": 1666,
+   "a": [
+    42.78761,
+    0.47617
+   ],
+   "b": [
+    42.78624,
+    0.47088
+   ]
+  },
+  {
+   "name": "1000",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 380,
+   "from_m": 2223,
+   "to_m": 2360,
+   "a": [
+    42.76588,
+    0.45928
+   ],
+   "b": [
+    42.76287,
+    0.46147
+   ]
+  },
+  {
+   "name": "Rochers",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 377,
+   "from_m": 1451,
+   "to_m": 1557,
+   "a": [
+    42.79101,
+    0.38792
+   ],
+   "b": [
+    42.79009,
+    0.38348
+   ]
+  },
+  {
+   "name": "Boum",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 333,
+   "from_m": 2069,
+   "to_m": 2167,
+   "a": [
+    42.77664,
+    0.4599
+   ],
+   "b": [
+    42.77402,
+    0.45794
+   ]
+  },
+  {
+   "name": "Carroussel",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 289,
+   "from_m": 1606,
+   "to_m": 1679,
+   "a": [
+    42.78973,
+    0.44599
+   ],
+   "b": [
+    42.78713,
+    0.44581
+   ]
+  },
+  {
+   "name": "Snow Park",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 173,
+   "from_m": 2034,
+   "to_m": 2063,
+   "a": [
+    42.77706,
+    0.45191
+   ],
+   "b": [
+    42.77551,
+    0.45218
+   ]
+  },
+  {
+   "name": "Trounquet",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 138,
+   "from_m": 1454,
+   "to_m": 1469,
+   "a": [
+    42.78977,
+    0.39023
+   ],
+   "b": [
+    42.78859,
+    0.39074
+   ]
+  },
+  {
+   "name": "Blanche-Neige",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 125,
+   "from_m": 1607,
+   "to_m": 1628,
+   "a": [
+    42.79057,
+    0.44728
+   ],
+   "b": [
+    42.78971,
+    0.44825
+   ]
+  },
+  {
+   "name": "Barbioules Enfants",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 83,
+   "from_m": 1592,
+   "to_m": 1606,
+   "a": [
+    42.78708,
+    0.47632
+   ],
+   "b": [
+    42.7867,
+    0.47545
+   ]
+  },
+  {
+   "name": "Aladin",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 76,
+   "from_m": 1626,
+   "to_m": 1643,
+   "a": [
+    42.78951,
+    0.44727
+   ],
+   "b": [
+    42.78938,
+    0.44818
+   ]
+  },
+  {
+   "name": "ESF 2",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 29,
+   "from_m": 1602,
+   "to_m": 1600,
+   "a": [
+    42.78991,
+    0.44437
+   ],
+   "b": [
+    42.78996,
+    0.44472
+   ]
+  },
+  {
+   "name": "ESF 1",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 29,
+   "from_m": 1602,
+   "to_m": 1598,
+   "a": [
+    42.79008,
+    0.44438
+   ],
+   "b": [
+    42.79015,
+    0.44472
+   ]
+  },
+  {
+   "name": "Piou Piou",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 25,
+   "from_m": 1588,
+   "to_m": 1584,
+   "a": [
+    42.78669,
+    0.47735
+   ],
+   "b": [
+    42.78681,
+    0.4776
+   ]
+  },
+  {
+   "name": "Marmottes",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 21,
+   "from_m": 1589,
+   "to_m": 1584,
+   "a": [
+    42.78651,
+    0.47758
+   ],
+   "b": [
+    42.78662,
+    0.47778
+   ]
+  }
+ ],
+ "runs": [
+  "Aigles (easy)",
+  "Aiglons (easy)",
+  "Ardoisières (intermediate)",
+  "Arouyettes (easy)",
+  "Aubépines (intermediate)",
+  "Aubépines, Combe de Courret (intermediate)",
+  "Barbioules Adultes (novice)",
+  "Barbioules Enfants (novice)",
+  "Bassias (intermediate)",
+  "Belvédère (easy)",
+  "Blanche-Neige (novice)",
+  "Cabane (easy)",
+  "Cap de Pales (intermediate)",
+  "Cap de Pales, Belvédère (easy)",
+  "Cap des Hittes (advanced)",
+  "Carroussel (novice)",
+  "Chevriers (intermediate)",
+  "Circuit des Palombes Haut (easy)",
+  "Circuit des Palombes Haut (novice)",
+  "Col de la Flamme (easy)",
+  "Combe d'Ardounes (intermediate)",
+  "Combe de Courret (intermediate)",
+  "Combe de Magnéras (easy)",
+  "Combe de la Flamme (easy)",
+  "Courbes de Serre Doumenge (easy)",
+  "Courbes de Serre Doumenges (easy)",
+  "Crêtes du Boum (easy)",
+  "Descente (intermediate)",
+  "Dos du Géant (easy)",
+  "Estives de Serre Doumenge (intermediate)",
+  "Estos (advanced)",
+  "Faucons (advanced)",
+  "Faucons Bas (intermediate)",
+  "Front de Neige (novice)",
+  "Gentianes (intermediate)",
+  "Gourgs Blancs (easy)",
+  "Grande Traverse (novice)",
+  "Grande Traverse Haut (novice)",
+  "Isards (intermediate)",
+  "Lapadé (easy)",
+  "Laquette (novice)",
+  "Les Isards (advanced)",
+  "Lumières (intermediate)",
+  "Marmottes (intermediate)",
+  "Myrtilles (intermediate)",
+  "Passe Bleue (easy)",
+  "Perdrix (easy)",
+  "Petite Vallée (intermediate)",
+  "Pla de l'Hourgade (easy)",
+  "Prat (intermediate)",
+  "Pène Nère (advanced)",
+  "Pène Nère, Cap des Hittes (advanced)",
+  "Rhododendrons (intermediate)",
+  "Sapin 1 (novice)",
+  "Sapin 2 (novice)",
+  "Sapin 3 (novice)",
+  "Sarrouyes (easy)",
+  "Solène (advanced)",
+  "Soulit (intermediate)",
+  "Sources (easy)",
+  "Stade de Slalom (intermediate)",
+  "Traverse Rouge (intermediate)",
+  "Traverse des Estives (intermediate)",
+  "Traverse vive (easy)",
+  "Traversée des Isards (easy)",
+  "Trounquet 1 (novice)",
+  "Trounquet 2 (novice)",
+  "Tuco (easy)",
+  "Val de Montségu 1 (advanced)",
+  "Val de Montségu 2 (advanced)",
+  "Val des Agudes (easy)",
+  "Val des Lumières (intermediate)",
+  "Vallée Blanche (intermediate)",
+  "Éperviers (advanced)"
+ ]
+}

@@ -1,0 +1,228 @@
+{
+ "key": "semnoz",
+ "id": "7ad15d551a92",
+ "title": "Le Semnoz",
+ "he": "לה סמנוז",
+ "km": 15.8,
+ "also": [],
+ "villages": [
+  "Gruffy",
+  "Leschaux",
+  "Quintal",
+  "Saint-Jorioz",
+  "Viuz-la-Chiésaz"
+ ],
+ "web": "https://www.semnoz.fr/",
+ "middle": [
+  45.79206,
+  6.10173
+ ],
+ "heights_m": [
+  1408,
+  1694.1
+ ],
+ "box": {
+  "south": 45.7786,
+  "north": 45.8055,
+  "west": 6.0947,
+  "east": 6.1088
+ },
+ "lifts": [
+  {
+   "name": "Panoramique",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1079,
+   "from_m": 1414,
+   "to_m": 1663,
+   "a": [
+    45.78184,
+    6.10763
+   ],
+   "b": [
+    45.78773,
+    6.09659
+   ]
+  },
+  {
+   "name": "Belvédère",
+   "ref": null,
+   "type": "mixed_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 855,
+   "from_m": 1474,
+   "to_m": 1693,
+   "a": [
+    45.80287,
+    6.09727
+   ],
+   "b": [
+    45.79691,
+    6.10421
+   ]
+  },
+  {
+   "name": "Aigle",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 826,
+   "from_m": 1412,
+   "to_m": 1637,
+   "a": [
+    45.78127,
+    6.10733
+   ],
+   "b": [
+    45.77859,
+    6.09741
+   ]
+  },
+  {
+   "name": "Abbaye",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 551,
+   "from_m": 1470,
+   "to_m": 1552,
+   "a": [
+    45.80395,
+    6.09781
+   ],
+   "b": [
+    45.80103,
+    6.10354
+   ]
+  },
+  {
+   "name": "Golet",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 522,
+   "from_m": 1470,
+   "to_m": 1563,
+   "a": [
+    45.80409,
+    6.09793
+   ],
+   "b": [
+    45.80152,
+    6.10356
+   ]
+  },
+  {
+   "name": "Baby",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 288,
+   "from_m": 1475,
+   "to_m": 1524,
+   "a": [
+    45.8049,
+    6.09909
+   ],
+   "b": [
+    45.80369,
+    6.10238
+   ]
+  },
+  {
+   "name": "Cabri",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 265,
+   "from_m": 1414,
+   "to_m": 1463,
+   "a": [
+    45.78216,
+    6.10798
+   ],
+   "b": [
+    45.78452,
+    6.10752
+   ]
+  },
+  {
+   "name": "Remonte Luge",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 180,
+   "from_m": 1484,
+   "to_m": 1523,
+   "a": [
+    45.80553,
+    6.1012
+   ],
+   "b": [
+    45.80483,
+    6.10329
+   ]
+  },
+  {
+   "name": "Bambi",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 173,
+   "from_m": 1480,
+   "to_m": 1501,
+   "a": [
+    45.80528,
+    6.09975
+   ],
+   "b": [
+    45.80453,
+    6.1017
+   ]
+  }
+ ],
+ "runs": [
+  "Abbaye (novice)",
+  "Aiglons (intermediate)",
+  "Baby (novice)",
+  "Bamby (novice)",
+  "Belvédère (easy)",
+  "Bûcherons (novice)",
+  "Canyon (novice)",
+  "Chatillon (intermediate)",
+  "Combettes (intermediate)",
+  "Dahu (expert)",
+  "Flocon Jardin d'enfants (novice)",
+  "Gentianes (novice)",
+  "Golet (easy)",
+  "La Chevrette (novice)",
+  "La Chevrette, Les Faons (novice)",
+  "Les Faons (novice)",
+  "Les Sapinettes (easy)",
+  "Lutins (easy)",
+  "Lutins, La Chevrette, Les Faons (novice)",
+  "Ourson (novice)",
+  "P'tits Loups (novice)",
+  "Vernettes (intermediate)",
+  "Violettes (intermediate)"
+ ]
+}

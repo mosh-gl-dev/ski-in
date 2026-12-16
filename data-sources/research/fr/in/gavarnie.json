@@ -1,0 +1,208 @@
+{
+ "key": "gavarnie",
+ "id": "6e9515b9ce97",
+ "title": "Gavarnie-Gèdre",
+ "he": "גווארני – ז'דר",
+ "km": 20.9,
+ "also": [],
+ "villages": [
+  "Gavarnie"
+ ],
+ "web": "https://www.ski-gavarnie.com/",
+ "middle": [
+  42.72154,
+  -0.03954
+ ],
+ "heights_m": [
+  1817.6,
+  2284.6
+ ],
+ "box": {
+  "south": 42.714,
+  "north": 42.7291,
+  "west": -0.0558,
+  "east": -0.0233
+ },
+ "lifts": [
+  {
+   "name": "Pic des Tentes",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1199,
+   "from_m": 1921,
+   "to_m": 2283,
+   "a": [
+    42.7274,
+    -0.04138
+   ],
+   "b": [
+    42.71692,
+    -0.04478
+   ]
+  },
+  {
+   "name": "Saint-André",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1016,
+   "from_m": 1930,
+   "to_m": 2082,
+   "a": [
+    42.72623,
+    -0.04275
+   ],
+   "b": [
+    42.72315,
+    -0.05275
+   ]
+  },
+  {
+   "name": "Labas Blanc",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 767,
+   "from_m": 1822,
+   "to_m": 2046,
+   "a": [
+    42.7281,
+    -0.03411
+   ],
+   "b": [
+    42.7228,
+    -0.04009
+   ]
+  },
+  {
+   "name": "Mourgat",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 555,
+   "from_m": 1838,
+   "to_m": 2095,
+   "a": [
+    42.72899,
+    -0.02924
+   ],
+   "b": [
+    42.72507,
+    -0.02507
+   ]
+  },
+  {
+   "name": "Soutoulet",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 248,
+   "from_m": 1818,
+   "to_m": 1847,
+   "a": [
+    42.72889,
+    -0.03346
+   ],
+   "b": [
+    42.7289,
+    -0.03649
+   ]
+  },
+  {
+   "name": "TKE Belvédére",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 248,
+   "from_m": 2184,
+   "to_m": 2234,
+   "a": [
+    42.71986,
+    -0.03853
+   ],
+   "b": [
+    42.7203,
+    -0.03556
+   ]
+  },
+  {
+   "name": "Pahule",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 178,
+   "from_m": 1818,
+   "to_m": 1840,
+   "a": [
+    42.729,
+    -0.03332
+   ],
+   "b": [
+    42.72877,
+    -0.03117
+   ]
+  },
+  {
+   "name": "Éterlous",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 102,
+   "from_m": 1837,
+   "to_m": 1846,
+   "a": [
+    42.7285,
+    -0.03067
+   ],
+   "b": [
+    42.72768,
+    -0.03012
+   ]
+  }
+ ],
+ "runs": [
+  "Aigles (advanced)",
+  "Bleuets (easy)",
+  "Canaille (easy)",
+  "Canau (intermediate)",
+  "Cheeseboarder (easy)",
+  "Dahu (easy)",
+  "Desman (advanced)",
+  "Espace Débutants (novice)",
+  "Gentianes (easy)",
+  "Grand Tétras (easy)",
+  "Gypaete (intermediate)",
+  "Génépi (advanced)",
+  "Hermines (novice)",
+  "Iris (easy)",
+  "Isards (intermediate)",
+  "Isards, Laquets bis (intermediate)",
+  "Laquets bis (intermediate)",
+  "Le \"S\" (intermediate)",
+  "Marmottes (novice)",
+  "Myrtilles (easy)",
+  "Noire du Mourgat (advanced)",
+  "OIris (easy)",
+  "Ruines (intermediate)",
+  "Tomato (intermediate)",
+  "Violette (easy)",
+  "Zebigbosses (advanced)"
+ ]
+}

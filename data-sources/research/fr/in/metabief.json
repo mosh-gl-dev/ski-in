@@ -1,0 +1,471 @@
+{
+ "key": "metabief",
+ "id": "0df02d9f1297",
+ "title": "Métabief – Les Fourgs",
+ "he": "מטאבייף",
+ "km": 33.3,
+ "also": [
+  "Metabief - Mont d'or",
+  "Station d'Entre-les-Fourgs",
+  "Les Fourgs",
+  "Métabief",
+  "מטאבייף",
+  "Metabief",
+  "Mont d'Or",
+  "Jougne",
+  "Les Hôpitaux-Neufs"
+ ],
+ "villages": [
+  "Jougne",
+  "Les Hôpitaux-Neufs",
+  "Longevilles-Mont-d'Or",
+  "Métabief",
+  "Rochejean",
+  "L'Auberson",
+  "La Côte-aux-Fées",
+  "La Vraconnaz",
+  "Les Fourgs",
+  "Les Hôpitaux-Vieux",
+  "Verrières-de-Joux"
+ ],
+ "web": "https://www.station-metabief.com/",
+ "middle": [
+  46.7922,
+  6.39213
+ ],
+ "heights_m": [
+  972.8,
+  1419.9
+ ],
+ "box": {
+  "south": 46.7365,
+  "north": 46.8479,
+  "west": 6.3411,
+  "east": 6.4432
+ },
+ "lifts": [
+  {
+   "name": "Morond",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1822,
+   "from_m": 1014,
+   "to_m": 1420,
+   "a": [
+    46.76762,
+    6.35656
+   ],
+   "b": [
+    46.75137,
+    6.35364
+   ]
+  },
+  {
+   "name": "Super-Longevilles 2",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1086,
+   "from_m": 1196,
+   "to_m": 1416,
+   "a": [
+    46.74336,
+    6.34122
+   ],
+   "b": [
+    46.73817,
+    6.35327
+   ]
+  },
+  {
+   "name": "Super-Longevilles 1",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1074,
+   "from_m": 1196,
+   "to_m": 1416,
+   "a": [
+    46.74338,
+    6.34139
+   ],
+   "b": [
+    46.73825,
+    6.3533
+   ]
+  },
+  {
+   "name": "Troupezy",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": false,
+   "status": "operating",
+   "m": 1068,
+   "from_m": 1094,
+   "to_m": 1417,
+   "a": [
+    46.75149,
+    6.36841
+   ],
+   "b": [
+    46.75095,
+    6.35443
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 763,
+   "from_m": 1078,
+   "to_m": 1223,
+   "a": [
+    46.76096,
+    6.41137
+   ],
+   "b": [
+    46.75543,
+    6.4172
+   ]
+  },
+  {
+   "name": "Bellevue 2",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 668,
+   "from_m": 1251,
+   "to_m": 1406,
+   "a": [
+    46.74551,
+    6.34898
+   ],
+   "b": [
+    46.74134,
+    6.35529
+   ]
+  },
+  {
+   "name": "Bellevue 1",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 668,
+   "from_m": 1251,
+   "to_m": 1406,
+   "a": [
+    46.74547,
+    6.34892
+   ],
+   "b": [
+    46.74131,
+    6.35524
+   ]
+  },
+  {
+   "name": "Paradis",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": false,
+   "status": "operating",
+   "m": 659,
+   "from_m": 1251,
+   "to_m": 1417,
+   "a": [
+    46.74565,
+    6.3489
+   ],
+   "b": [
+    46.7509,
+    6.35285
+   ]
+  },
+  {
+   "name": "Berche",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 552,
+   "from_m": 1015,
+   "to_m": 1129,
+   "a": [
+    46.76763,
+    6.35677
+   ],
+   "b": [
+    46.76274,
+    6.35793
+   ]
+  },
+  {
+   "name": "Cheneau",
+   "ref": null,
+   "type": "j-bar",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 538,
+   "from_m": 1131,
+   "to_m": 1198,
+   "a": [
+    46.83286,
+    6.41935
+   ],
+   "b": [
+    46.82807,
+    6.41845
+   ]
+  },
+  {
+   "name": "Citerne",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 507,
+   "from_m": 1302,
+   "to_m": 1419,
+   "a": [
+    46.75558,
+    6.35194
+   ],
+   "b": [
+    46.75111,
+    6.35324
+   ]
+  },
+  {
+   "name": "Granges Berrard",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 458,
+   "from_m": 1140,
+   "to_m": 1224,
+   "a": [
+    46.8474,
+    6.44314
+   ],
+   "b": [
+    46.84347,
+    6.4414
+   ]
+  },
+  {
+   "name": "Berche",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": false,
+   "status": "operating",
+   "m": 451,
+   "from_m": 1028,
+   "to_m": 1132,
+   "a": [
+    46.76661,
+    6.35805
+   ],
+   "b": [
+    46.76269,
+    6.35954
+   ]
+  },
+  {
+   "name": "Meuse",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 370,
+   "from_m": 1095,
+   "to_m": 1188,
+   "a": [
+    46.82953,
+    6.40449
+   ],
+   "b": [
+    46.82687,
+    6.4074
+   ]
+  },
+  {
+   "name": "Girarde",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 352,
+   "from_m": 1188,
+   "to_m": 1224,
+   "a": [
+    46.84065,
+    6.44159
+   ],
+   "b": [
+    46.84378,
+    6.44099
+   ]
+  },
+  {
+   "name": "Rangs",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 336,
+   "from_m": 1124,
+   "to_m": 1168,
+   "a": [
+    46.83387,
+    6.42116
+   ],
+   "b": [
+    46.83093,
+    6.42213
+   ]
+  },
+  {
+   "name": "Prés Midi 2",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 295,
+   "from_m": 1017,
+   "to_m": 1052,
+   "a": [
+    46.76758,
+    6.35797
+   ],
+   "b": [
+    46.76616,
+    6.36125
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 279,
+   "from_m": 1072,
+   "to_m": 1111,
+   "a": [
+    46.76198,
+    6.41203
+   ],
+   "b": [
+    46.75996,
+    6.41418
+   ]
+  },
+  {
+   "name": "Prés Midi 1",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 270,
+   "from_m": 1017,
+   "to_m": 1050,
+   "a": [
+    46.76753,
+    6.35794
+   ],
+   "b": [
+    46.76624,
+    6.36092
+   ]
+  },
+  {
+   "name": "Baby des Rangs",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 115,
+   "from_m": 1124,
+   "to_m": 1135,
+   "a": [
+    46.83385,
+    6.42127
+   ],
+   "b": [
+    46.83285,
+    6.4216
+   ]
+  }
+ ],
+ "runs": [
+  "Accès Citerne (easy)",
+  "Anémone (easy)",
+  "Anémone, Gentiane (easy)",
+  "Anémone, gentiane (easy)",
+  "Belette (intermediate)",
+  "Berche (easy)",
+  "Bois du Roi (novice)",
+  "Campanule (novice)",
+  "Canons a Neige (intermediate)",
+  "Canons a Neige, Tertre (easy)",
+  "Ch'Neau (novice)",
+  "Ch'Neau, Petite Bleu (novice)",
+  "Chamois (easy)",
+  "Combe (easy)",
+  "Combe - Printemps (easy)",
+  "Corniche (intermediate)",
+  "Dahu (intermediate)",
+  "Dahu, Gentiane (easy)",
+  "Eglantine (intermediate)",
+  "Familiale (bis) (novice)",
+  "Familiale (novice)",
+  "Familiale (raccourci) (novice)",
+  "Fraisier (novice)",
+  "Gentiane (easy)",
+  "Girarde (easy)",
+  "Girarde (novice)",
+  "La Familiale (novice)",
+  "La Familiale -Ch'neau (novice)",
+  "Liaison (easy)",
+  "Lys (easy)",
+  "Marmotte (intermediate)",
+  "Petite Bleu (easy)",
+  "Printemps (intermediate)",
+  "Pré-midi (novice)",
+  "Renard (novice)",
+  "Renversée (advanced)",
+  "Tertre (easy)",
+  "Troupezy (intermediate)",
+  "Troupezy, Berche, Renard (novice)",
+  "Troupezy, Renard (novice)",
+  "gentiane (easy)"
+ ]
+}

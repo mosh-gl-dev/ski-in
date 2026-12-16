@@ -1,0 +1,228 @@
+{
+ "key": "col_de_rousset",
+ "id": "02ad68e7f5b3",
+ "title": "Col de Rousset",
+ "he": "קול דה רוסה",
+ "km": 18.8,
+ "also": [
+  "Station du Col de Rousset"
+ ],
+ "villages": [
+  "Chamaloc",
+  "St.-Agnan-en-Vercors"
+ ],
+ "web": "https://www.lesstationsdeladrome.fr/stations/col-du-rousset/",
+ "middle": [
+  44.83594,
+  5.42205
+ ],
+ "heights_m": [
+  1255,
+  1692
+ ],
+ "box": {
+  "south": 44.8291,
+  "north": 44.8428,
+  "west": 5.4042,
+  "east": 5.4399
+ },
+ "lifts": [
+  {
+   "name": "Écondus",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1267,
+   "from_m": 1456,
+   "to_m": 1692,
+   "a": [
+    44.83795,
+    5.42705
+   ],
+   "b": [
+    44.82911,
+    5.43716
+   ]
+  },
+  {
+   "name": "Échelette",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1076,
+   "from_m": 1396,
+   "to_m": 1539,
+   "a": [
+    44.84229,
+    5.42473
+   ],
+   "b": [
+    44.83276,
+    5.4264
+   ]
+  },
+  {
+   "name": "Berger",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 745,
+   "from_m": 1373,
+   "to_m": 1471,
+   "a": [
+    44.84151,
+    5.41877
+   ],
+   "b": [
+    44.83533,
+    5.41516
+   ]
+  },
+  {
+   "name": "Rousset Express",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 692,
+   "from_m": 1256,
+   "to_m": 1507,
+   "a": [
+    44.83912,
+    5.40621
+   ],
+   "b": [
+    44.83425,
+    5.41166
+   ]
+  },
+  {
+   "name": "Abreuvoir",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 657,
+   "from_m": 1374,
+   "to_m": 1480,
+   "a": [
+    44.84089,
+    5.41946
+   ],
+   "b": [
+    44.83639,
+    5.42485
+   ]
+  },
+  {
+   "name": "Vallon",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 618,
+   "from_m": 1266,
+   "to_m": 1413,
+   "a": [
+    44.83813,
+    5.40627
+   ],
+   "b": [
+    44.83272,
+    5.40454
+   ]
+  },
+  {
+   "name": "Bergerie",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 527,
+   "from_m": 1414,
+   "to_m": 1496,
+   "a": [
+    44.83893,
+    5.41278
+   ],
+   "b": [
+    44.83422,
+    5.41215
+   ]
+  },
+  {
+   "name": "Jardin Enfant",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 54,
+   "from_m": 1274,
+   "to_m": 1280,
+   "a": [
+    44.83821,
+    5.40534
+   ],
+   "b": [
+    44.83773,
+    5.40521
+   ]
+  },
+  {
+   "name": "Skieurs",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 35,
+   "from_m": 1273,
+   "to_m": 1274,
+   "a": [
+    44.83829,
+    5.40581
+   ],
+   "b": [
+    44.83825,
+    5.40536
+   ]
+  }
+ ],
+ "runs": [
+  "Berger (novice)",
+  "Bergerie (novice)",
+  "Biche (novice)",
+  "Border Cross (intermediate)",
+  "Boulevard (novice)",
+  "Bouquetin (advanced)",
+  "Cabri (intermediate)",
+  "Cerf (novice)",
+  "Chamois (intermediate)",
+  "Chemin de Beure (novice)",
+  "Echelettes (novice)",
+  "Econdus (easy)",
+  "Econdus (intermediate)",
+  "Faon (novice)",
+  "Fontoune (novice)",
+  "La Forêt (easy)",
+  "La Noire (advanced)",
+  "Lièvre Blanc (easy)",
+  "Marcel Algoud (easy)",
+  "Marcel Algoud (intermediate)",
+  "Marmotte (novice)",
+  "Mouflon (novice)",
+  "Vallon (novice)",
+  "Éterlou (easy)"
+ ]
+}

@@ -1,0 +1,241 @@
+{
+ "key": "mourtis",
+ "id": "583fc15ff973",
+ "title": "Le Mourtis",
+ "he": "לה מורטיס",
+ "km": 13.2,
+ "also": [],
+ "villages": [
+  "Boutx"
+ ],
+ "web": "https://www.haute-garonne-montagne.com/stations/le-mourtis-hiver/",
+ "middle": [
+  42.90517,
+  0.77171
+ ],
+ "heights_m": [
+  1385.2,
+  1796.1
+ ],
+ "box": {
+  "south": 42.8978,
+  "north": 42.9125,
+  "west": 0.7633,
+  "east": 0.7802
+ },
+ "lifts": [
+  {
+   "name": "Tuc de Pan",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1082,
+   "from_m": 1451,
+   "to_m": 1794,
+   "a": [
+    42.91203,
+    0.76849
+   ],
+   "b": [
+    42.90233,
+    0.76765
+   ]
+  },
+  {
+   "name": "Batinore",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 551,
+   "from_m": 1601,
+   "to_m": 1794,
+   "a": [
+    42.89781,
+    0.76872
+   ],
+   "b": [
+    42.90009,
+    0.77472
+   ]
+  },
+  {
+   "name": "Sources",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 473,
+   "from_m": 1386,
+   "to_m": 1490,
+   "a": [
+    42.91066,
+    0.77459
+   ],
+   "b": [
+    42.91019,
+    0.76883
+   ]
+  },
+  {
+   "name": "Courraou",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 423,
+   "from_m": 1406,
+   "to_m": 1525,
+   "a": [
+    42.90991,
+    0.76339
+   ],
+   "b": [
+    42.90887,
+    0.76839
+   ]
+  },
+  {
+   "name": "Gimbres",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 269,
+   "from_m": 1592,
+   "to_m": 1640,
+   "a": [
+    42.90579,
+    0.77903
+   ],
+   "b": [
+    42.90384,
+    0.7771
+   ]
+  },
+  {
+   "name": "Fontaines II",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 228,
+   "from_m": 1445,
+   "to_m": 1490,
+   "a": [
+    42.91218,
+    0.76972
+   ],
+   "b": [
+    42.91024,
+    0.76885
+   ]
+  },
+  {
+   "name": "Fontaines I",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 192,
+   "from_m": 1434,
+   "to_m": 1469,
+   "a": [
+    42.91242,
+    0.77133
+   ],
+   "b": [
+    42.91089,
+    0.77027
+   ]
+  },
+  {
+   "name": "Bambins",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 180,
+   "from_m": 1435,
+   "to_m": 1466,
+   "a": [
+    42.91212,
+    0.7721
+   ],
+   "b": [
+    42.91092,
+    0.7706
+   ]
+  },
+  {
+   "name": "Pierres Blanches",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 142,
+   "from_m": 1458,
+   "to_m": 1478,
+   "a": [
+    42.91126,
+    0.7659
+   ],
+   "b": [
+    42.91061,
+    0.76739
+   ]
+  },
+  {
+   "name": "Espace Ludique",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 30,
+   "from_m": 1435,
+   "to_m": 1437,
+   "a": [
+    42.91254,
+    0.77059
+   ],
+   "b": [
+    42.91245,
+    0.77024
+   ]
+  }
+ ],
+ "runs": [
+  "Bambins (novice)",
+  "Batinore (advanced)",
+  "Boutève (easy)",
+  "Boutève, Narbout (easy)",
+  "Courraou (easy)",
+  "Espace Ludique (novice)",
+  "Fontaines I (novice)",
+  "Fontaines II (novice)",
+  "Gimbres (easy)",
+  "L'Etang (advanced)",
+  "La Promenade (novice)",
+  "Liaison D40 (easy)",
+  "Liaison Retour (novice)",
+  "Liaison Tuc de Pan (novice)",
+  "Narbout (intermediate)",
+  "Pierres Blanches (novice)",
+  "Rouge de l'Artigue (intermediate)",
+  "Rouge de l'Artigue, Gimbres (easy)",
+  "Rouge de l'Artigue, La Promenade (novice)",
+  "Slalom (intermediate)",
+  "Sources (easy)"
+ ]
+}

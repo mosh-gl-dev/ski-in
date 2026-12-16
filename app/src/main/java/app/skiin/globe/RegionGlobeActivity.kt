@@ -15,6 +15,7 @@ import android.util.Log
 import android.view.GestureDetector
 import android.view.LayoutInflater
 import android.view.MotionEvent
+import android.view.ScaleGestureDetector
 import android.view.VelocityTracker
 import android.view.View
 import android.view.ViewGroup
@@ -38,11 +39,13 @@ import app.skiin.ui.Ux
 import kotlin.math.abs
 import kotlin.math.exp
 import kotlin.math.hypot
+import kotlin.math.max
 import kotlin.math.min
 
 /**
- * The whole world on one globe, cut into our regions. It only turns (east-west, north-south): a tap
- * on a region opens the little universe of that region. The search finds any ski site: the globe
+ * The whole world on one globe, cut into our regions. It turns (east-west, north-south) and two
+ * fingers bring it closer, so that a small country can be hit: a tap on a region opens the little
+ * universe of that region. The search finds any ski site: the globe
  * turns to it, its region lights up, and a tap on the region (or on the card) opens the universe
  * at that site.
  */
@@ -67,6 +70,7 @@ class RegionGlobeActivity : Activity() {
     private var flying = false
     private var fly0 = 0L
     private var flyLat0 = 0.0; private var flyLon0 = 0.0; private var flyLat1 = 0.0; private var flyLon1 = 0.0
+    private var flyZoom0 = 1.0; private var flyZoom1 = 1.0
     private var lastTick = 0L
     private var ticking = false
 
@@ -114,9 +118,17 @@ class RegionGlobeActivity : Activity() {
         data = d
         if (savedInstanceState != null) {
             view.lat = savedInstanceState.getDouble("lat", view.lat); view.lon = savedInstanceState.getDouble("lon", view.lon)
+            view.zoom = savedInstanceState.getDouble("zoom", view.zoom).coerceIn(1.0, GlobeView.MAX_ZOOM)
         } else {
             val p = getSharedPreferences(PREFS, MODE_PRIVATE)
             view.lat = p.getFloat("lat", 46f).toDouble(); view.lon = p.getFloat("lon", 10f).toDouble()
+            view.zoom = p.getFloat("zoom", 1f).toDouble().coerceIn(1.0, GlobeView.MAX_ZOOM)
+        }
+        // (for looking at a zoom over adb: --ef zoom 6 --ef lat 47.5 --ef lon 13.5)
+        intent?.let {
+            if (it.hasExtra("zoom")) view.zoom = it.getFloatExtra("zoom", 1f).toDouble().coerceIn(1.0, GlobeView.MAX_ZOOM)
+            if (it.hasExtra("lat")) view.lat = it.getFloatExtra("lat", 46f).toDouble().coerceIn(-GlobeView.MAX_LAT, GlobeView.MAX_LAT)
+            if (it.hasExtra("lon")) view.lon = wrap(it.getFloatExtra("lon", 10f).toDouble())
         }
         val names = HashMap<String, String>()
         for (n in Planet.list(assets)) Planet.groupOf(assets, n)?.let { names[it] = n }
@@ -192,7 +204,7 @@ class RegionGlobeActivity : Activity() {
         quiet = false
         val region = d.regionOf(r.groups.firstOrNull() ?: "") ?: d.region(d.at(r.site.lat, r.site.lon, 12))
         choose(region?.k ?: 0, r, region)
-        flyTo(r.site.lat, r.site.lon)
+        flyTo(r.site.lat, r.site.lon, max(view.zoom, FOUND_ZOOM))
     }
 
     private fun choose(k: Int, row: SiteRow?, region: GlobeRegion?) {
@@ -252,7 +264,8 @@ class RegionGlobeActivity : Activity() {
         var k = labels?.hit(x, y) ?: 0
         if (k == 0) {
             val at = DoubleArray(2)
-            if (view.pick(x, y, at)) k = d.at(at[0], at[1], 6)
+            // (the closer the look, the less a tap beside a coast may reach)
+            if (view.pick(x, y, at)) k = d.at(at[0], at[1], max(1, (6 / view.zoom).toInt()))
         }
         val region = d.region(k)
         if (region == null) {
@@ -281,13 +294,23 @@ class RegionGlobeActivity : Activity() {
                 return true
             }
         })
+        var pinched = false
+        val pinch = ScaleGestureDetector(this, object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
+            override fun onScale(det: ScaleGestureDetector): Boolean {
+                pinched = true
+                zoomAt(det.focusX, det.focusY, view.zoom * det.scaleFactor)
+                redraw()
+                return true
+            }
+        })
         var lastX = 0f; var lastY = 0f
         var tracker: VelocityTracker? = null
         g.setOnTouchListener { _, ev ->
             taps.onTouchEvent(ev)
+            pinch.onTouchEvent(ev)
             when (ev.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
-                    vLon = 0.0; vLat = 0.0; flying = false
+                    vLon = 0.0; vLat = 0.0; flying = false; pinched = false
                     lastX = ev.x; lastY = ev.y
                     tracker?.recycle(); tracker = VelocityTracker.obtain(); tracker?.addMovement(ev)
                 }
@@ -306,7 +329,8 @@ class RegionGlobeActivity : Activity() {
                 MotionEvent.ACTION_UP -> {
                     tracker?.let { t ->
                         t.computeCurrentVelocity(1000)
-                        if (hypot(t.xVelocity, t.yVelocity) > 300f) {
+                        // (the last finger of a pinch leaves in any direction: that is not a throw)
+                        if (!pinched && hypot(t.xVelocity, t.yVelocity) > 300f) {
                             val k = Math.toDegrees(1.0 / view.radiusPx)
                             vLon = -t.xVelocity * k; vLat = t.yVelocity * k
                             tick()
@@ -330,8 +354,25 @@ class RegionGlobeActivity : Activity() {
         view.lat = (view.lat + dy * k).coerceIn(-GlobeView.MAX_LAT, GlobeView.MAX_LAT)
     }
 
-    private fun flyTo(lat: Double, lon: Double) {
+    /** Two fingers: the globe comes closer or steps back, and the place between the fingers stays there. */
+    private fun zoomAt(x: Float, y: Float, zoom: Double) {
+        val z = zoom.coerceIn(1.0, GlobeView.MAX_ZOOM)
+        if (z == view.zoom) return
+        val held = DoubleArray(2); val now = DoubleArray(2)
+        val had = view.pick(x, y, held)
+        view.zoom = z
+        if (!had) return
+        // turning moves what is under the fingers almost, not exactly, by the same angle: twice is enough
+        for (i in 0..1) {
+            if (!view.pick(x, y, now)) return
+            view.lat = (view.lat + held[0] - now[0]).coerceIn(-GlobeView.MAX_LAT, GlobeView.MAX_LAT)
+            view.lon = wrap(view.lon + wrap(held[1] - now[1]))
+        }
+    }
+
+    private fun flyTo(lat: Double, lon: Double, zoom: Double = view.zoom) {
         vLon = 0.0; vLat = 0.0
+        flyZoom0 = view.zoom; flyZoom1 = zoom.coerceIn(1.0, GlobeView.MAX_ZOOM)
         flyLat0 = view.lat; flyLon0 = view.lon
         flyLat1 = lat.coerceIn(-GlobeView.MAX_LAT, GlobeView.MAX_LAT)
         flyLon1 = flyLon0 + wrap(lon - flyLon0)        // the short way round
@@ -352,6 +393,7 @@ class RegionGlobeActivity : Activity() {
                 val s = t * t * (3 - 2 * t)
                 view.lat = flyLat0 + (flyLat1 - flyLat0) * s
                 view.lon = wrap(flyLon0 + (flyLon1 - flyLon0) * s)
+                view.zoom = flyZoom0 + (flyZoom1 - flyZoom0) * s
                 flying = t < 1.0
                 more = true
             } else if (vLon != 0.0 || vLat != 0.0) {
@@ -394,7 +436,7 @@ class RegionGlobeActivity : Activity() {
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        outState.putDouble("lat", view.lat); outState.putDouble("lon", view.lon)
+        outState.putDouble("lat", view.lat); outState.putDouble("lon", view.lon); outState.putDouble("zoom", view.zoom)
     }
 
     override fun onResume() {
@@ -410,7 +452,7 @@ class RegionGlobeActivity : Activity() {
         gl?.removeCallbacks(step)
         ticking = false
         ui.removeCallbacksAndMessages(null)
-        getSharedPreferences(PREFS, MODE_PRIVATE).edit().putFloat("lat", view.lat.toFloat()).putFloat("lon", view.lon.toFloat()).apply()
+        getSharedPreferences(PREFS, MODE_PRIVATE).edit().putFloat("lat", view.lat.toFloat()).putFloat("lon", view.lon.toFloat()).putFloat("zoom", view.zoom.toFloat()).apply()
         gl?.onPause()
         super.onPause()
     }
@@ -432,5 +474,7 @@ class RegionGlobeActivity : Activity() {
 
     private companion object {
         const val PREFS = "globe"
+        /** A site that was searched for is shown at least this close. */
+        const val FOUND_ZOOM = 3.0
     }
 }

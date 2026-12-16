@@ -1,0 +1,5 @@
+[out:json][timeout:120];
+(
+way["highway"](46.92,10.20,47.04,10.43);way["waterway"](46.92,10.20,47.04,10.43);
+);
+out tags geom;

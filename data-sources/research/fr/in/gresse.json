@@ -1,0 +1,239 @@
+{
+ "key": "gresse",
+ "id": "ad572a0f30bb",
+ "title": "Gresse en Vercors",
+ "he": "גרס אן ורקור",
+ "km": 14.4,
+ "also": [],
+ "villages": [
+  "Gresse-en-Vercors"
+ ],
+ "web": "https://www.gresse-en-vercors.fr",
+ "middle": [
+  44.88717,
+  5.53975
+ ],
+ "heights_m": [
+  1247.2,
+  1697.1
+ ],
+ "box": {
+  "south": 44.8769,
+  "north": 44.8974,
+  "west": 5.5266,
+  "east": 5.5529
+ },
+ "lifts": [
+  {
+   "name": "Alleyrons",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1210,
+   "from_m": 1679,
+   "to_m": 1338,
+   "a": [
+    44.8769,
+    5.54574
+   ],
+   "b": [
+    44.88677,
+    5.55175
+   ]
+  },
+  {
+   "name": "Pré Levé",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1030,
+   "from_m": 1362,
+   "to_m": 1696,
+   "a": [
+    44.895,
+    5.53925
+   ],
+   "b": [
+    44.89614,
+    5.52765
+   ]
+  },
+  {
+   "name": "Pierre Blanche",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 926,
+   "from_m": 1378,
+   "to_m": 1678,
+   "a": [
+    44.89348,
+    5.53916
+   ],
+   "b": [
+    44.8914,
+    5.52799
+   ]
+  },
+  {
+   "name": "Pras 2",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 910,
+   "from_m": 1255,
+   "to_m": 1413,
+   "a": [
+    44.89354,
+    5.54732
+   ],
+   "b": [
+    44.89591,
+    5.53628
+   ]
+  },
+  {
+   "name": "Pras 1",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 909,
+   "from_m": 1255,
+   "to_m": 1413,
+   "a": [
+    44.8935,
+    5.5473
+   ],
+   "b": [
+    44.89586,
+    5.53626
+   ]
+  },
+  {
+   "name": "Blanchon",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 598,
+   "from_m": 1256,
+   "to_m": 1406,
+   "a": [
+    44.89186,
+    5.54607
+   ],
+   "b": [
+    44.892,
+    5.53849
+   ]
+  },
+  {
+   "name": "Blavet",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 413,
+   "from_m": 1248,
+   "to_m": 1364,
+   "a": [
+    44.89171,
+    5.54891
+   ],
+   "b": [
+    44.88815,
+    5.5504
+   ]
+  },
+  {
+   "name": "Bessards 1",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 283,
+   "from_m": 1249,
+   "to_m": 1289,
+   "a": [
+    44.89264,
+    5.54748
+   ],
+   "b": [
+    44.89357,
+    5.54414
+   ]
+  },
+  {
+   "name": "Bessards 2",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 281,
+   "from_m": 1249,
+   "to_m": 1289,
+   "a": [
+    44.8927,
+    5.54749
+   ],
+   "b": [
+    44.89362,
+    5.54418
+   ]
+  },
+  {
+   "name": "Jardin d'Enfants (Babar)",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 49,
+   "from_m": 1247,
+   "to_m": 1253,
+   "a": [
+    44.89331,
+    5.54801
+   ],
+   "b": [
+    44.89362,
+    5.54757
+   ]
+  }
+ ],
+ "runs": [
+  "Bessard (novice)",
+  "Bruyères (novice)",
+  "Cerf (intermediate)",
+  "Clos du Roux (novice)",
+  "Coteilles (easy)",
+  "Faisans (easy)",
+  "L'Olagnière (easy)",
+  "La Gélinotte (novice)",
+  "Le Grand Brisou (advanced)",
+  "Le Loup Blanc (easy)",
+  "Le Mur (intermediate)",
+  "Les Bouquetins (intermediate)",
+  "Les Chamois (intermediate)",
+  "Les Cotilles (advanced)",
+  "Les Crêtes - (freeride)",
+  "Les Myrtilles (intermediate)",
+  "Les Tétras (intermediate)",
+  "Marmottes (intermediate)",
+  "Piochanet (easy)"
+ ]
+}

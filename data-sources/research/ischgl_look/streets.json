@@ -1,0 +1,1297 @@
+{
+ "topic": "Ischgl village - streets and public space (streets, squares, pedestrian tunnels, bridges, car parks, bus stops, piste ends)",
+ "researched": "2026-12-15",
+ "method": "Geometry, lengths, tags and coordinates from the OSM dump on disk (data-sources/osm/ischgl.json, ischgl_runs.json) read with small python scripts; rules/bus/parking from official PDFs and ischgl.com pages; looks from photos actually viewed (Wikimedia Commons 2009-2026, komoot highlights undated c. 2021-24, ArchDaily 2014, MK Illumination c. 2020/21, tirol.gv.at live webcams 2026-12-15). Schema note for streets: 'walls' holds the GROUND SURFACE (desc + hex) and 'roof' is not applicable; 'footprint_m' is [length, width] and is null when the width could not even be estimated (length then stands in 'details'). Widths are estimates unless stated as OSM-tagged. 'photo_year' null with evidence 'photo' means an undated upload. Nothing was invented: unknown values are null and named.",
+ "items": [
+  {
+   "name": "Dorfstraße - west residential stretch (B188 junction at Weiler Paznaun to Hotel Salnerhof)",
+   "ref": null,
+   "kind": "street",
+   "lat": 47.0078,
+   "lon": 10.2839,
+   "footprint_m": [
+    200,
+    6
+   ],
+   "floors": null,
+   "shape": "Gently curving two-way village road running WSW->ENE, start 47.00735,10.28274 (junction with B188 and Paznaunweg), end 47.00825,10.28501. Side spur 76 m from 47.00741,10.28302 to 47.00731,10.28397.",
+   "walls": {
+    "desc": "black asphalt, wet/gritted black in winter with white ploughed edges",
+    "hex": "#2b2b2e"
+   },
+   "roof": {
+    "desc": "not applicable (open street)",
+    "shape": null,
+    "hex": null
+   },
+   "materials": "asphalt (OSM surface=asphalt)",
+   "signs": "30 km/h zone (OSM maxspeed=30). No photo of the signs found.",
+   "surroundings": "South side: hotels/garnis of Weiler Paznaun; Maria-Schnee-Kapelle at 47.00824,10.28511 at the east end; north side drops to the B188 with the 'Weiler Paznaun' bus bays (47.00720,10.28248 and 47.00801,10.28402). Piste 1 west branch ends just south at about 47.00728,10.28400 (Pasnatsch).",
+   "details": "OSM: highway=residential, lit=yes. Width 6 m is an ESTIMATE (two-way residential), not measured. Slope not found (no elevation data); the street climbs slightly eastwards towards the village core. No street-level photo of this stretch was found.",
+   "model_hint": "Dark asphalt ribbon 6 m wide, no pavement, snow banks both sides; small white chapel at the east end.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "OSM dump on disk: data-sources/osm/ischgl.json",
+    "https://www.openstreetmap.org/#map=19/47.00780/10.28390"
+   ]
+  },
+  {
+   "name": "Dorfstraße - winter pedestrian zone (house no. 98 Hotel Salnerhof to no. 49 Raiffeisenbank), the main shopping/hotel street",
+   "ref": null,
+   "kind": "pedestrian street / living street",
+   "lat": 47.01082,
+   "lon": 10.29072,
+   "footprint_m": [
+    758,
+    7
+   ],
+   "floors": null,
+   "shape": "L-shaped main street. Leg 1 runs WSW->ENE 315 m from 47.00825,10.28501 (Salnerhof) to 47.00942,10.28878 (junction with Silvrettaplatz); leg 2 one-way 220 m NE to the bend at Hotel Post 47.01082,10.29072 (Kirchenweg forks off uphill, Dorftunnel west portal is 60 m further north); leg 3 runs due north 223 m (92+27+104 m) past 47.01163,10.29075 and 47.01188,10.29077 (Bachweg) to 47.01279,10.29099 just before the 'Kreisverkehr Postamt' mini-roundabout.",
+   "walls": {
+    "desc": "OSM says asphalt; the 2009 photo at the Dorftunnel entrance shows grey-brown concrete block paving laid wall to wall without kerbs, and a red brick-paved forecourt strip in front of Gasthof Yscla. Current (2022+) paving NOT verified.",
+    "hex": "#8d8478"
+   },
+   "roof": {
+    "desc": "not applicable (open street)",
+    "shape": null,
+    "hex": null
+   },
+   "materials": "asphalt per OSM; grey-brown concrete block paving and red clinker strips in 2009 photos (old)",
+   "signs": "Winter rule (every year 20 Nov - 5 May): pedestrian zone 'Dorfstrasse (no. 49 - 98)'. Whole Dorfstrasse is an alcohol-ban zone; no ski boots / carrying skis 20:00-06:00. OSM: living_street, maxspeed 30. Shop signs seen 2009: black Zangerl shopfront, blue vertical 'CAFE PIZZA' sign, A-boards on the paving.",
+   "surroundings": "West->east/north: Hotel Salnerhof (no. 98, 47.00859,10.28539) - hotels of the lower village - junction Silvrettaplatz (to Silvrettabahn A1) - Persuraweg up to the right - Hotel Post bend with Kirchenweg - Dorftunnel west portal + Seilbahnmuseum (47.01142,10.29086) + fountain (47.01144,10.29079) + bench - Garni Angelika (cream-yellow, white balconies) - Gasthof Yscla (white with grey sgraffito) - Bachweg - Raiffeisenbank (no. 49, 47.01260,10.29111). Piste 1 comes down to the street near Hotel Post at about 47.01037,10.29053. Leads to: Silvrettabahn A1 (via Silvrettaplatz), Fimbabahn A3 and Pardatschgratbahn A2 (via Dorftunnel).",
+   "details": "Width 7 m is an ESTIMATE from the 2009 photos (building to building 7-9 m at the tunnel entrance). No pavements: one shared surface. Cars only for guest arrival/departure, deliveries (fresh goods 6-9, other 7-9 and 11-14:30), residents with pass; taxis only when ordered by app. Lamps in 2009: black swan-neck lamps with bell-shaped shades on wall brackets and black double-arm posts with two bell shades (about 4 m high). Wooden planters. Silvrettabahn cabins pass overhead near Gasthof Yscla (2009 photo). Slope: not found numerically; leg 2 rises to the Hotel Post bend, leg 3 is roughly level. Christmas lights, banners and flags inside the Dorfstraße: NOT found in any photo. Taxi rank position: NOT found.",
+   "model_hint": "Car-free shared surface 7 m wide, grey-brown paving colour, buildings tight on both sides; black bell lanterns every ~25 m; people in ski gear; the yellow Dorftunnel sign as landmark on the east side of leg 3.",
+   "evidence": "both",
+   "photo_year": 2009,
+   "confidence": "medium",
+   "sources": [
+    "OSM dump on disk: data-sources/osm/ischgl.json",
+    "https://www.paznaun-ischgl.com/001_TVB/Intern/Sonstige%20Informationen/Winterregeln%20Gemeinde%20Ischgl/A4_Winterregeln_EN.pdf",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2009_town.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2009_town2.jpg",
+    "https://www.openstreetmap.org/#map=19/47.01082/10.29072"
+   ]
+  },
+  {
+   "name": "Kreisverkehr Postamt (mini-roundabout on Dorfstraße)",
+   "ref": null,
+   "kind": "mini-roundabout",
+   "lat": 47.01285,
+   "lon": 10.29095,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Mini-roundabout node joining Dorfstraße (south = pedestrian zone, north-east = two-lane road), Eggerweg (up to the fire station) and the Parking Lounge / post office access.",
+   "walls": {
+    "desc": "black asphalt, wet/gritted black in winter with white ploughed edges",
+    "hex": "#2b2b2e"
+   },
+   "roof": {
+    "desc": "not applicable (open street)",
+    "shape": null,
+    "hex": null
+   },
+   "materials": "asphalt",
+   "signs": "OSM name 'Kreisverkehr Postamt'. Look of the centre island NOT found.",
+   "surroundings": "Raiffeisenbank (Dorfstraße 49) south, tourist office (Dorfstraße 43, 47.01302,10.29123) east, post office bank99 (47.01322,10.29084) and Parking Lounge entrances (47.01325,10.29087 exit / 47.01331,10.29086 main) north-west, bus stop 'Mehrzweckhaus' at 47.01294,10.29078.",
+   "details": "Diameter not found. This is the north end of the winter pedestrian zone.",
+   "model_hint": "Small painted/over-runnable circle about 12 m across (estimate) in dark asphalt.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "OSM dump on disk: data-sources/osm/ischgl.json",
+    "https://www.openstreetmap.org/#map=19/47.01285/10.29095"
+   ]
+  },
+  {
+   "name": "Dorfstraße - north-east two-lane stretch (Postamt roundabout to Florianplatz, on top of the Parking Lounge)",
+   "ref": null,
+   "kind": "street",
+   "lat": 47.01435,
+   "lon": 10.29266,
+   "footprint_m": [
+    475,
+    7
+   ],
+   "floors": null,
+   "shape": "Runs NE 244 m from 47.01290,10.29097 to 47.01435,10.29266 (Gemeindeamt), then E 95 m to 47.01453,10.29376, then bends SE 52 m to 47.01426,10.29433 and 84 m to 47.01359,10.29479 where Florianplatz and Fimbabahnweg meet.",
+   "walls": {
+    "desc": "black asphalt, wet/gritted black in winter with white ploughed edges",
+    "hex": "#2b2b2e"
+   },
+   "roof": {
+    "desc": "not applicable (open street)",
+    "shape": null,
+    "hex": null
+   },
+   "materials": "asphalt; pavements both sides (OSM sidewalk=both)",
+   "signs": "OSM note: 'Die Dorfstraße verläuft oberirdisch über das Parkhaus' (the street runs on the roof of the Parking Lounge garage). 30 km/h.",
+   "surroundings": "West->east: tourist office (no. 43) - children's playground 'directly opposite the Tourism Association' - Gemeindeamt (Dorfstraße 24, 47.01440,10.29253) with the upper end of the Prenner passage/bus stop 'Tunnel Prenner' below at 47.01445,10.29261 - Madleinweg and Bichlweg climb to the south - hotels - Florianplatz. North side overlooks the B188 and the Trisanna.",
+   "details": "Two lanes, pavements both sides, cars allowed all year. Width 7 m carriageway is an ESTIMATE. No street-level photo found. Slope not found.",
+   "model_hint": "Two-lane asphalt road with 1.5 m pavements, running along the top edge of the long concrete garage wall that faces the B188.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "OSM dump on disk: data-sources/osm/ischgl.json",
+    "https://www.openstreetmap.org/#map=19/47.01435/10.29266",
+    "https://www.tyrol.com/"
+   ]
+  },
+  {
+   "name": "Dorfstraße - east stretch (Fimbabach bridge to BP station on the B188)",
+   "ref": null,
+   "kind": "street",
+   "lat": 47.0146,
+   "lon": 10.2961,
+   "footprint_m": [
+    345,
+    6
+   ],
+   "floors": null,
+   "shape": "Crosses the Fimbabach on an 18 m bridge (47.01356,10.29487 -> 47.01348,10.29508), then runs NE 327 m to 47.01574,10.29726 and joins the B188 by two short one-way loops at the BP station (47.0160,10.2974 / 47.01635,10.29755).",
+   "walls": {
+    "desc": "black asphalt, wet/gritted black in winter with white ploughed edges",
+    "hex": "#2b2b2e"
+   },
+   "roof": {
+    "desc": "not applicable (open street)",
+    "shape": null,
+    "hex": null
+   },
+   "materials": "asphalt",
+   "signs": "No signs documented.",
+   "surroundings": "Hotels and apartment houses on both sides; BP petrol station (47.01576,10.29694: flat canopy lit green/yellow, white shop) at the east end; east of it the B188 enters the avalanche gallery.",
+   "details": "Bridge has pavements both sides; the rest a pavement on the left. Width estimate. House numbers on the Dorfstraße DEcrease from west to east.",
+   "model_hint": "Asphalt street 6 m, pavement on the north side, ending at a small petrol station with a green/yellow flat canopy.",
+   "evidence": "both",
+   "photo_year": 2026,
+   "confidence": "medium",
+   "sources": [
+    "OSM dump on disk: data-sources/osm/ischgl.json",
+    "https://webcams.tirol.gv.at/ftpb188/aktuell/cam8.jpg",
+    "https://www.openstreetmap.org/#map=19/47.01460/10.29610"
+   ]
+  },
+  {
+   "name": "B188 Paznauntalstraße / Silvrettastraße (village bypass along the Trisanna)",
+   "ref": null,
+   "kind": "main road (bypass)",
+   "lat": 47.01242,
+   "lon": 10.28894,
+   "footprint_m": [
+    3260,
+    7.5
+   ],
+   "floors": null,
+   "shape": "Two-lane federal road following the valley floor SW->NE north of the village core; 3260 m inside the village bbox. Three bridges over the Trisanna at 47.01242,10.28894 (28 m), 47.01517,10.29346 (24 m) and 47.01568,10.29572 (25 m). Two roundabouts (see separate items). Three lanes near 47.00881,10.28530.",
+   "walls": {
+    "desc": "black asphalt, wet and gritted (not white) in winter; white dashed centre line, white left-turn arrows",
+    "hex": "#26262a"
+   },
+   "roof": {
+    "desc": "not applicable (open street)",
+    "shape": null,
+    "hex": null
+   },
+   "materials": "asphalt, granite kerbs, gravel verge strips; timber post fences on slopes",
+   "signs": "60 km/h in the village (80 west of 47.00668,10.28172); white place-name sign 'Ischgl' with red diagonal at the east exit; green direction signs before the roundabouts. OSM name is 'Paznauntalstraße'; 7 houses in the north-east use the address 'Silvrettastraße'.",
+   "surroundings": "West->east: Weiler Paznaun bus bays - Hotel Maria Theresia (cream) and Ischglerhof on the village side - Silvretta car parks P1 West / P2 Ost and sports ground - west roundabout at the Silvrettabahn - MPREIS (47.01084,10.28861) - bridge - Silvretta Therme - Parking Lounge wall with bus stop 'Therme'/'Tunnel Prenner' - east roundabout - bridge - Florianplatz junction (47.01556,10.29491) - bridge - BP station - avalanche gallery.",
+   "details": "Width 7.5 m is an ESTIMATE from the webcam (two 3.5 m lanes). Lamps: tall plain grey steel posts (~9 m) with flat LED heads / single curved arm. Christmas season (photos c. 2020/21): every lamp post on the west approach carries a warm-white LED 'basket' motif (ring about 1 m across with hanging light strings tapering down); the row of deciduous trees on the meadow side is wrapped in warm-white fairy lights; a foot/cycle path runs beside the road behind a wooden post fence. Snow banks 1.5-2 m after ploughing (webcam 15 Dec 2026). Slope: follows the river, gently falling to the NE; numeric gradient not found.",
+   "model_hint": "Black two-lane ribbon with white dashes, grey lamp posts every ~35 m each with a small warm-white light ring, snow walls on both sides, buses in the bays.",
+   "evidence": "both",
+   "photo_year": 2026,
+   "confidence": "high",
+   "sources": [
+    "OSM dump on disk: data-sources/osm/ischgl.json",
+    "https://webcams.tirol.gv.at/ftpb188/aktuell/cam7.jpg",
+    "https://webcams.tirol.gv.at/ftpb188/aktuell/cam8.jpg",
+    "https://www.mk-illumination.com/en/best-practice/public-spaces",
+    "https://commons.wikimedia.org/wiki/File:Parkhaus_in_Ischgl.jpeg"
+   ]
+  },
+  {
+   "name": "B188 west roundabout at the Silvrettabahn with sculpture 'Der Pionier'",
+   "ref": null,
+   "kind": "roundabout",
+   "lat": 47.01048,
+   "lon": 10.28765,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Roundabout on the B188; arms: B188 west, B188 east, Silvrettaplatz (south-east, to station and Dorfstraße), car-park accesses.",
+   "walls": {
+    "desc": "black asphalt, wet/gritted black in winter with white ploughed edges",
+    "hex": "#2b2b2e"
+   },
+   "roof": {
+    "desc": "not applicable (open street)",
+    "shape": null,
+    "hex": null
+   },
+   "materials": "asphalt",
+   "signs": "Sculpture 'Der Pionier' by Christian Zangerl stands on the centre island (OSM artwork node at 47.01048,10.28765). Its look (material, colour, height) was NOT found - null.",
+   "surroundings": "Silvrettabahn valley station (47.0101374,10.288008) to the south, Silvrettaparkplatz West (P1) to the west, Silvrettaparkplatz Ost (P2) to the north-east, bus bays 'Silvrettabahn' at 47.01129,10.28824 / 47.01093,10.28803 / 47.01027,10.28746, Silvrettagarage entrance 47.01074,10.28777.",
+   "details": "Diameter not measured for this one (the east roundabout has an 82 m centre-line circumference, i.e. about 26 m diameter; this one is assumed similar - ESTIMATE).",
+   "model_hint": "Round island about 14 m across with snow and a figure sculpture (appearance unknown - keep it a neutral grey placeholder).",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "OSM dump on disk: data-sources/osm/ischgl.json",
+    "https://www.openstreetmap.org/#map=19/47.01048/10.28765"
+   ]
+  },
+  {
+   "name": "B188 east roundabout at the Parking Lounge",
+   "ref": null,
+   "kind": "roundabout",
+   "lat": 47.01467,
+   "lon": 10.29219,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Roundabout, centre-line circumference 82 m (about 26 m diameter). Arms: B188 west, B188 east, Parking Lounge / road tunnel into the garage (way 437032294, 132 m, at 47.01398,10.29179), St. Antoniusweg side.",
+   "walls": {
+    "desc": "black asphalt, wet/gritted black in winter with white ploughed edges",
+    "hex": "#2b2b2e"
+   },
+   "roof": {
+    "desc": "not applicable (open street)",
+    "shape": null,
+    "hex": null
+   },
+   "materials": "asphalt, granite kerbs",
+   "signs": "Green direction sign ahead of the roundabout (photo c. 2016).",
+   "surroundings": "South: the Parking Lounge garage wall and the Gemeindeamt above it; bus stop 'Tunnel Prenner' at 47.01445,10.29261 (lower level, with shelter and bench); north: Trisanna.",
+   "details": "Centre island look not found.",
+   "model_hint": "26 m roundabout at the foot of the long grey garage wall.",
+   "evidence": "both",
+   "photo_year": 2016,
+   "confidence": "medium",
+   "sources": [
+    "OSM dump on disk: data-sources/osm/ischgl.json",
+    "https://www.openstreetmap.org/way/437032294",
+    "https://commons.wikimedia.org/wiki/File:Parkhaus_in_Ischgl.jpeg"
+   ]
+  },
+  {
+   "name": "B188 avalanche gallery / tunnel east of the village",
+   "ref": null,
+   "kind": "road tunnel portal",
+   "lat": 47.01698,
+   "lon": 10.29865,
+   "footprint_m": [
+    557,
+    9
+   ],
+   "floors": null,
+   "shape": "Gallery/tunnel 557 m from 47.01698,10.29865 to 47.02011,10.30425.",
+   "walls": {
+    "desc": "grey fair-faced concrete portal",
+    "hex": "#9a9a98"
+   },
+   "roof": {
+    "desc": "flat concrete, snow covered",
+    "shape": "flat",
+    "hex": "#f2f4f6"
+   },
+   "materials": "concrete",
+   "signs": "60 sign and the 'Ischgl' town-exit sign (white with red diagonal) just before the portal; red, white, blue and green LED marker lights inside.",
+   "surroundings": "Webcam pole at 47.01672,10.29796; BP station just west; timber fence on the slope above; Marthakapelle at 47.01740,10.29498.",
+   "details": "Seen on the live webcam 15 Dec 2026 07:47: snow lying on the flat roof, ploughed banks 1.5-2 m.",
+   "model_hint": "Flat-roofed rectangular concrete mouth 9 m wide x 6 m high (estimate) with snow on top.",
+   "evidence": "both",
+   "photo_year": 2026,
+   "confidence": "high",
+   "sources": [
+    "OSM dump on disk: data-sources/osm/ischgl.json",
+    "https://webcams.tirol.gv.at/ftpb188/aktuell/cam7.jpg"
+   ]
+  },
+  {
+   "name": "Silvrettaplatz (street and station forecourt of the Silvrettabahn A1)",
+   "ref": "A1",
+   "kind": "street / square",
+   "lat": 47.01,
+   "lon": 10.2883,
+   "footprint_m": [
+    160,
+    7
+   ],
+   "floors": null,
+   "shape": "Short two-lane street from the west roundabout (47.01041,10.28772) via 47.01035,10.28794 south-east to the Dorfstraße at 47.00942,10.28878 (122 m main leg). The forecourt of the Silvrettabahn lies on its south-west side.",
+   "walls": {
+    "desc": "black asphalt with white dashed centre line, slushy grey snow at the edges",
+    "hex": "#2a2a2c"
+   },
+   "roof": {
+    "desc": "not applicable (open street)",
+    "shape": null,
+    "hex": null
+   },
+   "materials": "asphalt; grey stone base walls; steel crowd barriers",
+   "signs": "Addresses: no. 2 valley station + Silvretta Sports, no. 3 '24 Steps', no. 5 Hotel Astoria, no. 7 Ferienglück / Hexenküche. Alcohol-ban zone. Pedestrian zone 'Silvretta car park from house no. 3' in winter.",
+   "surroundings": "Silvrettabahn valley station (grey stone + cream render + blue glass, hipped cable hall) on the south-west; Kuhstall apres-ski bar and Hotel Silvretta (timber + stone since about 2023) beside it; Hotel Astoria; Bodenweg junction (Almhof no. 1, Gidis Hof no. 3).",
+   "details": "Photo 24 Dec 2023 (camera at 47.009820,10.288480): galvanised crowd barriers and steel turnstile hoops on the forecourt, royal-blue closed parasols, a bar hut with a red/white zigzag roof edge, anthracite umbrellas with a pink logo, a witch figure (Hexenküche), grey box planters with small conifers, a red/white striped barrier pole. Pavement on one side (OSM sidewalk=right). Width estimate. Leads to lift A1 Silvrettabahn.",
+   "model_hint": "7 m asphalt street with a paved forecourt full of steel barrier rows, blue parasols and grey planters with little fir trees.",
+   "evidence": "both",
+   "photo_year": 2023,
+   "confidence": "high",
+   "sources": [
+    "OSM dump on disk: data-sources/osm/ischgl.json",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_-_Silvrettabahn,_2023.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kuhstall_Apres-ski_bar,_2023.jpg",
+    "https://www.paznaun-ischgl.com/001_TVB/Intern/Sonstige%20Informationen/Winterregeln%20Gemeinde%20Ischgl/A4_Winterregeln_EN.pdf",
+    "data-sources/research/ischgl/village.json + village_verify.json (earlier research pass, on disk)"
+   ]
+  },
+  {
+   "name": "Florianplatz (street, bus terminal square and open car park P3)",
+   "ref": "A2",
+   "kind": "street / square / car park",
+   "lat": 47.01455,
+   "lon": 10.29523,
+   "footprint_m": [
+    327,
+    7
+   ],
+   "floors": null,
+   "shape": "Street from the B188 junction (47.01556,10.29491) south via 47.01509,10.29507, 47.01455,10.29523 and 47.01433,10.29509 to the Dorfstraße at 47.01359,10.29479, plus a 98 m parking aisle. The open square/car park lies east of the street (ischgl.com gives 47.015260,10.295270; earlier research 47.0150664,10.2952682, OSM way 724801945).",
+   "walls": {
+    "desc": "wet dark asphalt, open and flat, snow remnants at the edges",
+    "hex": "#2d2d30"
+   },
+   "roof": {
+    "desc": "not applicable (open street)",
+    "shape": null,
+    "hex": null
+   },
+   "materials": "asphalt; light-grey stone/concrete parapet; orange-brown wooden fence panels",
+   "signs": "Amber LED departure board on a black post at the bus stop; bus platforms 'Florianparkplatz' at 47.01432,10.29485 and 47.01433,10.29530; P3 pay parking (winter EUR 7, 07-20 h); 4 EV chargers; alcohol-ban zone; 50 km/h.",
+   "surroundings": "No. 2 Hotel Nevada, no. 4 Hotel Garni Alpenhof (pale mint-green/white render, honey timber balconies, grey roof), no. 6 Billa supermarket, no. 1a staff house of Silvrettaseilbahn; public toilets at 47.01460,10.29536 and 47.01502,10.29542; wooden footbridge over the Fimbabach at 47.01437,10.29545; the curved glass 3-S Pardatschgratbahn station (A2) is in view 200 m south with the Prennerhang piste behind.",
+   "details": "Photo 14 Feb 2026 (camera 47.014462,10.295217, looking south): yellow-green 'Paznauntaler' Mercedes coach on line 10 'Kappl Dorf' and a light-blue VVT Citaro bus standing on the square. Florian-Garage entrance (underground, max height 2.20 m, operator Silvrettaseilbahn AG) at 47.01500,10.29491 - look of the entrance NOT found.",
+   "model_hint": "Flat asphalt square about 90 x 40 m (estimate) with parked cars, two buses (one lime-yellow, one light blue), a black post with amber display, mint-green hotel on the west edge.",
+   "evidence": "both",
+   "photo_year": 2026,
+   "confidence": "high",
+   "sources": [
+    "OSM dump on disk: data-sources/osm/ischgl.json",
+    "https://commons.wikimedia.org/wiki/File:Paznauntaler_No_10,_Ischgl_(LRM_20260214_161402).jpg",
+    "https://www.ischgl.com/en/plan-your-trip/mobility/parking",
+    "https://www.paznaun-ischgl.com/001_TVB/Intern/Sonstige%20Informationen/Winterregeln%20Gemeinde%20Ischgl/A4_Winterregeln_EN.pdf",
+    "https://www.openstreetmap.org/way/724801945"
+   ]
+  },
+  {
+   "name": "Fimbabahnweg (lane to the Fimbabahn A3 and the Dorftunnel east portal)",
+   "ref": "A3",
+   "kind": "pedestrian lane",
+   "lat": 47.01275,
+   "lon": 10.2942,
+   "footprint_m": [
+    226,
+    5
+   ],
+   "floors": null,
+   "shape": "Runs SSW from the Dorfstraße/Florianplatz junction (47.01356,10.29487) along the west bank of the Fimbabach to the Fimbabahn valley station at 47.01195,10.29350.",
+   "walls": {
+    "desc": "rough patched grey asphalt",
+    "hex": "#4a4a4c"
+   },
+   "roof": {
+    "desc": "not applicable (open street)",
+    "shape": null,
+    "hex": null
+   },
+   "materials": "asphalt; boulder retaining walls; timber-roofed stair",
+   "signs": "Winter pedestrian zone ('Fimbabahnweg') and alcohol-ban zone. Hotel Fliana: big red lowercase 'fliana' letters with 5 stars. Fimbabahn station: 'FIMBA' sign on a bright yellow upper volume.",
+   "surroundings": "No. 4 Hotel Elizabeth, no. 6 Aurikel / Corso / Prenner passage entrance, no. 8 Hotel Fliana (white, blue-grey patterned glass balconies). East side: Fimbabach in a boulder channel, grey lattice steel footbridge (about 30 m), then the Prennerhang slope (green in summer, piste 1a in winter). South end: Fimbabahn valley station (3-4 storeys, white/light grey with yellow top, glass lift tower) at 1,371 m, Dorftunnel east portal, public toilets (47.01187,10.29345), lift (47.01189,10.29350) and 30 metal steps (way 475511748).",
+   "details": "Summer komoot photos (undated, c. 2021-24): cars parked along both sides in summer. A long covered wooden staircase with a timber/shingle roof climbs along the retaining wall. Width 5 m is an estimate.",
+   "model_hint": "5 m lane between hotel fronts (west) and the boulder-lined stream (east), ending at a yellow-topped station block.",
+   "evidence": "both",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "OSM dump on disk: data-sources/osm/ischgl.json",
+    "https://www.komoot.com/highlight/3546039",
+    "https://www.komoot.com/highlight/3561137",
+    "https://www.paznaun-ischgl.com/001_TVB/Intern/Sonstige%20Informationen/Winterregeln%20Gemeinde%20Ischgl/A4_Winterregeln_EN.pdf"
+   ]
+  },
+  {
+   "name": "Galfeisweg (lane with short tunnel, Dorfstraße to the Pardatschgratbahn A2 side)",
+   "ref": "A2",
+   "kind": "lane",
+   "lat": 47.01288,
+   "lon": 10.29457,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "From 47.01247,10.29405 through a 46 m tunnel (47.01256,10.29418 -> 47.01288,10.29457, layer -1) to 47.01345,10.29523 on the east bank of the Fimbabach.",
+   "walls": {
+    "desc": "black asphalt, wet/gritted black in winter with white ploughed edges",
+    "hex": "#2b2b2e"
+   },
+   "roof": {
+    "desc": "not applicable (open street)",
+    "shape": null,
+    "hex": null
+   },
+   "materials": "asphalt (OSM)",
+   "signs": "Alcohol-ban zone.",
+   "surroundings": "No. 1 Hotel Piz Arina, no. 3 Kitzloch apres-ski bar; the 3-S Pardatschgratbahn station (47.0126825,10.2945027) sits directly above/beside the tunnelled part; Skyfly zip-line lands at 47.01272,10.29471.",
+   "details": "Length 141 m (OSM geometry); width NOT found (no OSM width tag, no measurable photo). The 46 m covered section passes under the station forecourt / piste end. No photo found.",
+   "model_hint": "Narrow lane diving under the station deck.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "OSM dump on disk: data-sources/osm/ischgl.json",
+    "https://www.openstreetmap.org/#map=19/47.01288/10.29457",
+    "https://www.paznaun-ischgl.com/001_TVB/Intern/Sonstige%20Informationen/Winterregeln%20Gemeinde%20Ischgl/A4_Winterregeln_EN.pdf"
+   ]
+  },
+  {
+   "name": "Kirchenweg (lane from Hotel Post up to the church hill)",
+   "ref": null,
+   "kind": "lane (pedestrian zone upper part)",
+   "lat": 47.01135,
+   "lon": 10.2915,
+   "footprint_m": [
+    278,
+    4.5
+   ],
+   "floors": null,
+   "shape": "Climbs from the Dorfstraße bend at Hotel Post (47.01082,10.29072) NE to 47.01131,10.29106, E to 47.01135,10.29150 (junction with Oberer Kirchenweg), then N via 47.01179,10.29173 to 47.01260,10.29179; spur to 47.01195,10.29204.",
+   "walls": {
+    "desc": "black asphalt, no pavements",
+    "hex": "#2e2e30"
+   },
+   "roof": {
+    "desc": "not applicable (open street)",
+    "shape": null,
+    "hex": null
+   },
+   "materials": "asphalt; fair-faced light-grey concrete retaining walls; grass-paver strips",
+   "signs": "Winter pedestrian zone 'from the Kirchenweg/Oberer Kirchenweg junction'.",
+   "surroundings": "No. 7 Pfarramt/Widum (white, 3 storeys, steep dark-grey hipped roof), no. 8 Garni St. Nikolaus, no. 12 Gletscherblick, no. 19 Hotel Goldener Adler; parish church St. Nikolaus (yellow, green spire) and the Kulturzentrum/Dorfplatz on the east side; mountain-guide memorial stone at 47.01182,10.29188; drinking fountain + 2 benches at 47.01237,10.29213.",
+   "details": "2014 photos: 4-5 m wide (estimate), black swan-neck bell lanterns on the lane and slim modern grey poles with a flat disc head on the square. Uphill from the Dorfstraße; gradient not found.",
+   "model_hint": "Steep 4.5 m asphalt lane between white concrete retaining walls, black bell lanterns.",
+   "evidence": "both",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "OSM dump on disk: data-sources/osm/ischgl.json",
+    "https://www.archdaily.com/596274/kulturzentrum-ischgl-parc-architekten",
+    "https://www.paznaun-ischgl.com/001_TVB/Intern/Sonstige%20Informationen/Winterregeln%20Gemeinde%20Ischgl/A4_Winterregeln_EN.pdf"
+   ]
+  },
+  {
+   "name": "Dorfplatz at the Kulturzentrum St. Nikolaus and the church hill",
+   "ref": null,
+   "kind": "square",
+   "lat": 47.01142,
+   "lon": 10.292,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Terraced public square on the church hill built with the Kulturzentrum (parc architekten, photos 2014): folded ramps and seating steps between the church, the Widum and the Eggerweg.",
+   "walls": {
+    "desc": "light-grey/white large-format concrete slab paving; white exposed-concrete ramps and walls",
+    "hex": "#d9d8d2"
+   },
+   "roof": {
+    "desc": "green (planted) flat roofs on the Kulturzentrum",
+    "shape": "flat",
+    "hex": "#6f8a4e"
+   },
+   "materials": "white exposed concrete, larch-wood seating steps (honey colour), galvanised railings with mesh infill, glass, green roofs",
+   "signs": "Three flagpoles with banners: EU (blue), Tyrol (red-white with eagle), Ischgl.",
+   "surroundings": "Parish church (yellow render, green onion/spire), Widum (white, dark-grey steep roof), a hotel with cream walls and reddish-brown roof, chapel/mortuary building with dark slate gable and yellow door surround, school at St. Nikolausweg 1 (47.01085,10.29209).",
+   "details": "The 'Zugang Dorfmitte' pavilion (OSM building at 47.01142,10.29200, perimeter 33 m) is a white-concrete and translucent-glass cube of about 6 x 6 x 6 m standing on the lawn - the lift/stair head linking the church hill with the Dorftunnel level. Covered stage niche lined in wood with a glass folding front. Low cylindrical bollards along the square edge. Photos are from 2014 (old, but the building is unchanged as far as found).",
+   "model_hint": "Pale concrete terraces with honey-wood steps, a glowing white glass cube on a lawn, three flagpoles.",
+   "evidence": "photo",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "https://www.archdaily.com/596274/kulturzentrum-ischgl-parc-architekten",
+    "OSM dump on disk: data-sources/osm/ischgl.json"
+   ]
+  },
+  {
+   "name": "Kalvarienberg (three crosses on the church hill)",
+   "ref": null,
+   "kind": "monument",
+   "lat": null,
+   "lon": null,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Three wooden crosses with shingled gabled canopies and painted figures, standing on a grey stone wall behind a grey picket fence.",
+   "walls": {
+    "desc": "dark brown wood, grey stone wall",
+    "hex": "#5a4030"
+   },
+   "roof": {
+    "desc": "weathered grey-brown wooden shingles",
+    "shape": "gabled",
+    "hex": "#6b5a4a"
+   },
+   "materials": "wood, shingles, natural stone",
+   "signs": "none",
+   "surroundings": "Address street 'Kalvarienweg' exists in OSM addresses only. Exact coordinates NOT found - null.",
+   "details": "Photo June 2024.",
+   "model_hint": "Three small roofed crosses on a stone plinth.",
+   "evidence": "photo",
+   "photo_year": 2024,
+   "confidence": "low",
+   "sources": [
+    "https://www.kappl-see.com/"
+   ]
+  },
+  {
+   "name": "Eggerweg",
+   "ref": null,
+   "kind": "lane",
+   "lat": 47.01195,
+   "lon": 10.29204,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "From 47.01096,10.29235 (top of Stöcklwaldweg / school) N via 47.01142,10.29216, 47.01195,10.29204 and 47.01275,10.29193, then NW down to 47.01344,10.29107 near the Postamt roundabout. Parts tagged layer=1 (on a deck/structure).",
+   "walls": {
+    "desc": "black asphalt, wet/gritted black in winter with white ploughed edges",
+    "hex": "#2b2b2e"
+   },
+   "roof": {
+    "desc": "not applicable (open street)",
+    "shape": null,
+    "hex": null
+   },
+   "materials": "asphalt; concrete retaining walls",
+   "signs": "none found",
+   "surroundings": "No. 1 fire station (47.01341,10.29152), no. 4 kindergarten, no. 5 Arnika, no. 11 Jägerhof, no. 15 Fimba, no. 17 Caroline, no. 19 Valülla; Kulturzentrum on the west side.",
+   "details": "Length 319 m (OSM geometry); width NOT found (no OSM width tag, no measurable photo). Piste 1 (lit branch) ends at its south end 47.01096,10.29235.",
+   "model_hint": "Narrow asphalt lane behind the church hill.",
+   "evidence": "both",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "OSM dump on disk: data-sources/osm/ischgl.json",
+    "https://www.archdaily.com/596274/kulturzentrum-ischgl-parc-architekten"
+   ]
+  },
+  {
+   "name": "Stöcklwaldweg (addr spelling 'Stöckwaldweg') and the lit toboggan/piste road",
+   "ref": "1",
+   "kind": "lane / toboggan run end",
+   "lat": 47.0099,
+   "lon": 10.291,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Climbing lane from 47.00879,10.28963 NE to 47.01096,10.29235. Parallel way 304252861 (387 m, 47.00822,10.29084 -> 47.01096,10.29235) is the asphalt Idalp road tagged piste:type=sled, lit - the bottom of the night toboggan run.",
+   "walls": {
+    "desc": "black asphalt, wet/gritted black in winter with white ploughed edges",
+    "hex": "#2b2b2e"
+   },
+   "roof": {
+    "desc": "not applicable (open street)",
+    "shape": null,
+    "hex": null
+   },
+   "materials": "asphalt, snow-covered in winter (used as piste/toboggan run)",
+   "signs": "none found",
+   "surroundings": "No. 33 Mathias Schmid Museum (47.00915,10.28985), no. 4 Bellevue, no. 17 Waldhäusl; school at the top.",
+   "details": "Length 353 m (OSM geometry); width NOT found (no OSM width tag, no measurable photo). Slope clearly uphill to the south-west; gradient not found.",
+   "model_hint": "White (snow) lane with lamp posts, coming out of the forest to the school.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "OSM dump on disk: data-sources/osm/ischgl.json",
+    "https://www.openstreetmap.org/way/304252861"
+   ]
+  },
+  {
+   "name": "Persuttweg",
+   "ref": null,
+   "kind": "pedestrian lane",
+   "lat": 47.01156,
+   "lon": 10.2895,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Loop west of the Dorfstraße: 47.01288,10.28946 -> 47.01254,10.28928 -> 47.01156,10.28950 -> 47.01114,10.29000 -> 47.00998,10.28996.",
+   "walls": {
+    "desc": "black asphalt, wet/gritted black in winter with white ploughed edges",
+    "hex": "#2b2b2e"
+   },
+   "roof": {
+    "desc": "not applicable (open street)",
+    "shape": null,
+    "hex": null
+   },
+   "materials": "asphalt (OSM)",
+   "signs": "Winter pedestrian zone ('Persuttweg, access Persuttweg from house no. 10').",
+   "surroundings": "Backs of the Dorfstraße hotels on the east, B188 / disused Silvretta Center (47.01208,10.28957) on the west; unnamed sculpture at 47.01012,10.29000.",
+   "details": "Length 360 m (OSM geometry); width NOT found (no OSM width tag, no measurable photo). No photo found.",
+   "model_hint": "Narrow back lane.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "OSM dump on disk: data-sources/osm/ischgl.json",
+    "https://www.paznaun-ischgl.com/001_TVB/Intern/Sonstige%20Informationen/Winterregeln%20Gemeinde%20Ischgl/A4_Winterregeln_EN.pdf"
+   ]
+  },
+  {
+   "name": "Persuraweg",
+   "ref": null,
+   "kind": "living street",
+   "lat": 47.0095,
+   "lon": 10.2895,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "From the Dorfstraße at 47.00884,10.28878 NE uphill to 47.01029,10.29033.",
+   "walls": {
+    "desc": "black asphalt, wet/gritted black in winter with white ploughed edges",
+    "hex": "#2b2b2e"
+   },
+   "roof": {
+    "desc": "not applicable (open street)",
+    "shape": null,
+    "hex": null
+   },
+   "materials": "asphalt",
+   "signs": "OSM living_street",
+   "surroundings": "Hotels above the Dorfstraße; piste 1 branch ends nearby at 47.00905,10.28737 / 47.00883,10.28687.",
+   "details": "Length 203 m (OSM geometry); width NOT found (no OSM width tag, no measurable photo). No photo found.",
+   "model_hint": "Short uphill lane.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "OSM dump on disk: data-sources/osm/ischgl.json"
+   ]
+  },
+  {
+   "name": "Bachweg",
+   "ref": null,
+   "kind": "pedestrian lane",
+   "lat": 47.0124,
+   "lon": 10.2901,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "From the Dorfstraße at 47.01188,10.29077 NW to 47.01292,10.28938.",
+   "walls": {
+    "desc": "black asphalt, wet/gritted black in winter with white ploughed edges",
+    "hex": "#2b2b2e"
+   },
+   "roof": {
+    "desc": "not applicable (open street)",
+    "shape": null,
+    "hex": null
+   },
+   "materials": "asphalt",
+   "signs": "Winter pedestrian zone; OSM access=destination.",
+   "surroundings": "Runs down towards the B188/Trisanna opposite the Therme.",
+   "details": "Length 160 m (OSM geometry); width NOT found (no OSM width tag, no measurable photo). No photo found.",
+   "model_hint": "Short lane.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "OSM dump on disk: data-sources/osm/ischgl.json",
+    "https://www.paznaun-ischgl.com/001_TVB/Intern/Sonstige%20Informationen/Winterregeln%20Gemeinde%20Ischgl/A4_Winterregeln_EN.pdf"
+   ]
+  },
+  {
+   "name": "Trisannaweg (riverside path, north bank) and Trisanna river",
+   "ref": null,
+   "kind": "path / river",
+   "lat": 47.01143,
+   "lon": 10.28574,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "North-bank path from 47.00868,10.28185 to 47.01318,10.28817 (718 m, unlit) with a branch 47.01143,10.28574 -> 47.01264,10.28838 (242 m) and a 21 m bridge 47.01260,10.28840 -> 47.01243,10.28851 to 47.01231,10.28874.",
+   "walls": {
+    "desc": "river: milky grey-green glacial water between grey boulder banks; path surface not verified",
+    "hex": "#8fa39a"
+   },
+   "roof": {
+    "desc": "not applicable (open street)",
+    "shape": null,
+    "hex": null
+   },
+   "materials": "boulders, gravel; wooden footbridges",
+   "signs": "none",
+   "surroundings": "South side: sports ground (soccer pitch 47.01112,10.28701, fenced) and the Silvretta car parks; north side: meadows, ice rink (47.01316,10.28848), Silvretta Therme (Brandweg 2). Wooden footbridge at 47.01130,10.28610 (14 m); wooden bridges at 47.01464,10.29004 and 47.01424,10.29020.",
+   "details": "Length 1008 m (OSM geometry); width NOT found (no OSM width tag, no measurable photo). Summer photo (undated): willows and birches on the banks. In winter a groomed valley-floor path/loipe runs here; the large illuminated 'ISCHGL' letters stand beside it west of the village (exact coordinates NOT found).",
+   "model_hint": "8-10 m wide pale grey-green stream channel with boulder edges, thin path on the north bank, small timber bridges.",
+   "evidence": "both",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "OSM dump on disk: data-sources/osm/ischgl.json",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_-_Trisanna_01.jpg",
+    "https://www.mk-illumination.com/en/best-practice/public-spaces"
+   ]
+  },
+  {
+   "name": "Brandweg and Edelweißweg (north of the Trisanna, to the Silvretta Therme)",
+   "ref": null,
+   "kind": "lane",
+   "lat": 47.01318,
+   "lon": 10.28817,
+   "footprint_m": [
+    397,
+    2.5
+   ],
+   "floors": null,
+   "shape": "From 47.01264,10.28838 to 47.01288,10.28889 (Therme) and north via 47.01318,10.28817, 47.01414,10.28819 to 47.01448,10.28832. Edelweißweg 74 m.",
+   "walls": {
+    "desc": "black asphalt, wet/gritted black in winter with white ploughed edges",
+    "hex": "#2b2b2e"
+   },
+   "roof": {
+    "desc": "not applicable (open street)",
+    "shape": null,
+    "hex": null
+   },
+   "materials": "asphalt (OSM); OSM width 2.5 m on the northern part",
+   "signs": "none found",
+   "surroundings": "No. 2 Silvretta Therme (opened Dec 2022), no. 16 Brandhof, no. 18 Edelweiss; ice rink at 47.01316,10.28848.",
+   "details": "Therme footbridge way 1114014170 (58 m, at 47.01325,10.28949) crosses the B188/Trisanna and continues as pedestrian tunnel way 1114014172 (89 m, at 47.01375,10.29066) to the Parking Lounge side; bus stop 'Therme' at 47.01365,10.29028. Look of the footbridge NOT found.",
+   "model_hint": "2.5 m lane; a slim footbridge links the Therme to the garage.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "OSM dump on disk: data-sources/osm/ischgl.json",
+    "https://www.openstreetmap.org/way/1114014170",
+    "https://www.openstreetmap.org/way/1114014172"
+   ]
+  },
+  {
+   "name": "Paznaunweg (with bridge over the Trisanna, far west)",
+   "ref": null,
+   "kind": "lane",
+   "lat": 47.00759,
+   "lon": 10.28228,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "From the B188/Dorfstraße west junction 47.00735,10.28274 over a 28 m bridge (47.00745,10.28258 -> 47.00759,10.28228, max weight 25 t) to 47.00781,10.28182 and 47.00856,10.28175.",
+   "walls": {
+    "desc": "black asphalt, wet/gritted black in winter with white ploughed edges",
+    "hex": "#2b2b2e"
+   },
+   "roof": {
+    "desc": "not applicable (open street)",
+    "shape": null,
+    "hex": null
+   },
+   "materials": "asphalt",
+   "signs": "none found",
+   "surroundings": "Weiler Paznaun hamlet; Pischweg (116 m), Rossbodenweg (59 m) nearby; Sandli playground at 47.00903,10.28367.",
+   "details": "Length 187 m (OSM geometry); width NOT found (no OSM width tag, no measurable photo). No photo found.",
+   "model_hint": "Short lane over a plain beam bridge.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "OSM dump on disk: data-sources/osm/ischgl.json"
+   ]
+  },
+  {
+   "name": "Small named lanes of the village (lengths from OSM)",
+   "ref": null,
+   "kind": "lanes (group)",
+   "lat": 47.0119,
+   "lon": 10.2915,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Oberer Kirchenweg 141 m (47.01018,10.29158 -> 47.01098,10.29185 -> 47.01135,10.29150); St. Nikolausweg 43 m; Zollhof 46 m (police at no. 6); Sonnenweg 149 m; Brunnenweg 81 m; Bichlweg 215 m (47.01275,10.29193 -> 47.01396,10.29382); Madleinweg 101 m (47.01379,10.29355 -> 47.01427,10.29244); Mühlweg 126 m; Angerli 98 m (OSM width 3 m); Centerweg 104 m; Johannesweg 113 m; Bintaweg 107 m; Pasnatschweg 228 m (47.00640,10.28330 -> 47.00801,10.28499); Maria Schnee Weg 209 m; Innerer / Äußerer Kapellenweg 100 / 93 m; St. Antoniusweg 637 m (47.01542,10.29323 -> 47.01717,10.29468 -> 47.01888,10.29935); Unterer Nederweg 155 m (width 4 m); Bödalaweg 736 m; Uferweg 807 m (track).",
+   "walls": {
+    "desc": "black asphalt, wet/gritted black in winter with white ploughed edges",
+    "hex": "#2b2b2e"
+   },
+   "roof": {
+    "desc": "not applicable (open street)",
+    "shape": null,
+    "hex": null
+   },
+   "materials": "asphalt (OSM) - all narrow single-lane access lanes",
+   "signs": "Address-only street names without a mapped way: Bodenweg (Almhof no. 1, Gidis Hof no. 3; winter pedestrian zone 'from house no. 3 to the Dorfstrasse junction'), Prennerweg, Kalvarienweg, Grist, Grube, Waldbadweg, Kichaliweg, Silvrettastraße.",
+   "surroundings": "Residential/hotel lanes on the slope south-east of the Dorfstraße and north of the Trisanna.",
+   "details": "No photos. Widths other than the three tagged ones NOT found.",
+   "model_hint": "3-4 m lanes.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "OSM dump on disk: data-sources/osm/ischgl.json"
+   ]
+  },
+  {
+   "name": "Streets asked for but NOT in Ischgl: Untere Gasse, Votlasstrasse, Bergbahnstrasse, Versahlweg",
+   "ref": null,
+   "kind": "not found",
+   "lat": null,
+   "lon": null,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "No way with these names exists in the Ischgl OSM dump.",
+   "walls": {
+    "desc": null,
+    "hex": null
+   },
+   "roof": {
+    "desc": "not applicable (open street)",
+    "shape": null,
+    "hex": null
+   },
+   "materials": null,
+   "signs": null,
+   "surroundings": "Votlasstrasse, Bergbahnstrasse and Untere Gasse are streets of SAMNAUN (Samnaun Dorf / Ravaisch / Compatsch) per the earlier research file. Versahl is a hamlet east of Ischgl (bus stop 'Abzweigung Versahl'); no way named Versahlweg inside the village bbox.",
+   "details": "Do not model these in the Ischgl village.",
+   "model_hint": "omit",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "OSM dump on disk: data-sources/osm/ischgl.json",
+    "data-sources/research/ischgl/village.json + village_verify.json (earlier research pass, on disk)"
+   ]
+  },
+  {
+   "name": "Dorftunnel - east portal (Fimbabahnweg side)",
+   "ref": "A3",
+   "kind": "pedestrian tunnel portal",
+   "lat": 47.01174,
+   "lon": 10.29329,
+   "footprint_m": [
+    8,
+    5
+   ],
+   "floors": null,
+   "shape": "Free-standing portal wall about 8 m wide x 5 m high (estimate from photo) with flared buttress piers on round bases, a splayed concrete hood and an opening about 3.5 m wide.",
+   "walls": {
+    "desc": "board-marked grey concrete",
+    "hex": "#8e8e8a"
+   },
+   "roof": {
+    "desc": "splayed grey concrete hood",
+    "shape": "flat/splayed",
+    "hex": "#8e8e8a"
+   },
+   "materials": "board-marked concrete, bronze letters, grey block paving threshold on an asphalt apron",
+   "signs": "Recessed panel above the opening with bronze/gold 3D letters 'DORFTUNNEL'; orange/black info signs; black piste-map display case with red header on the left (OSM 47.01177,10.29345); blue hydrant.",
+   "surroundings": "Fimbabahn valley station right next to it; a long covered wooden staircase with timber/shingle roof climbs diagonally across the slope above the portal; boulder wall above; lift (way 475511747) and toilets beside.",
+   "details": "Summer komoot photos, undated (c. 2021-24).",
+   "model_hint": "Grey concrete gateway with gold lettering set into the slope, wooden roofed stair crossing above it.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.komoot.com/highlight/3546039",
+    "https://www.komoot.com/highlight/3561137",
+    "https://www.openstreetmap.org/way/137094192"
+   ]
+  },
+  {
+   "name": "Dorftunnel - interior with moving walkways",
+   "ref": null,
+   "kind": "pedestrian tunnel",
+   "lat": 47.01155,
+   "lon": 10.29204,
+   "footprint_m": [
+    196,
+    6
+   ],
+   "floors": null,
+   "shape": "Straight tunnel 196 m under the church hill from the east portal (47.01174,10.29329) to the west portal on the Dorfstraße (47.01135,10.29079). OSM: highway=steps, conveying=both, surface=metal, layer -1.",
+   "walls": {
+    "desc": "vault of rough sprayed dark-grey concrete alternating with segments of curved yellow/ochre slatted panels with black joints",
+    "hex": "#e8c56a"
+   },
+   "roof": {
+    "desc": "second panel colour: dark-grey sprayed concrete",
+    "shape": "barrel vault",
+    "hex": "#55565a"
+   },
+   "materials": "sprayed concrete, yellow slat panels, stainless steel + glass balustrades, black rubber handrails, rubber-stud mats",
+   "signs": "Framed concert photos ('Top of the Mountain') on the walls.",
+   "surroundings": "Mid-way link up to the church hill ('Zugang Dorfmitte' pavilion at 47.01142,10.29200); a separate stepped tunnel with 45 steps (way 553617603, 52 m, at 47.01215,10.29121).",
+   "details": "Two parallel moving walkways with a narrow walking lane between them; recessed square light panels. Width 6 m is an estimate.",
+   "model_hint": "Only portals are visible in a model; if cut open: yellow-ribbed tube with two black-railed travelators.",
+   "evidence": "photo",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.komoot.com/highlight/3546039",
+    "https://www.komoot.com/highlight/3561137",
+    "https://www.openstreetmap.org/way/137094192",
+    "https://www.openstreetmap.org/way/553617603"
+   ]
+  },
+  {
+   "name": "Dorftunnel - west portal on the Dorfstraße (with Seilbahnmuseum)",
+   "ref": null,
+   "kind": "pedestrian tunnel portal",
+   "lat": 47.01135,
+   "lon": 10.29079,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Entrance set into the building line on the east side of the Dorfstraße; 7 m gravel access footway from 47.01136,10.29075.",
+   "walls": {
+    "desc": "stone-clad pillar and rendered surround (2009 photo)",
+    "hex": "#9c948a"
+   },
+   "roof": {
+    "desc": "yellow canopy (2009)",
+    "shape": "arc",
+    "hex": "#f2c200"
+   },
+   "materials": "stone cladding, steel canopy",
+   "signs": "2009 photo (OLD): yellow arc-shaped sign 'DORFTUNNEL' in BLACK letters with a blue round pictogram, under a yellow canopy. Current (2022+) look NOT verified.",
+   "surroundings": "Seilbahnmuseum at 47.01142,10.29086, fountain 47.01144,10.29079, bench 47.01139,10.29079; Garni Angelika (cream-yellow) and the black Zangerl shopfront beside it.",
+   "details": "Size of the opening not found.",
+   "model_hint": "Yellow arched sign with black letters over a doorway in the street front.",
+   "evidence": "photo",
+   "photo_year": 2009,
+   "confidence": "low",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2009_town.jpg",
+    "OSM dump on disk: data-sources/osm/ischgl.json",
+    "data-sources/research/ischgl/village.json + village_verify.json (earlier research pass, on disk)"
+   ]
+  },
+  {
+   "name": "Prennerpassage (pedestrian underpass with conveyors, 3-S station to bus terminal 'Tunnel Prenner')",
+   "ref": "A2",
+   "kind": "pedestrian tunnel",
+   "lat": 47.0138,
+   "lon": 10.2933,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Two ways: 392973771 (177 m, 47.01320,10.29400 -> 47.01443,10.29254) and 48086700 (55 m, 47.01355,10.29349 -> 47.01320,10.29400), tagged conveying=yes. Entrance building at 47.01354,10.29349 and a roof at 47.01326,10.29394; lower exit at the bus stop 'Tunnel Prenner' (47.01445,10.29261, layer -1, shelter, bench) on the B188.",
+   "walls": {
+    "desc": null,
+    "hex": null
+   },
+   "roof": {
+    "desc": "not applicable (open street)",
+    "shape": null,
+    "hex": null
+   },
+   "materials": null,
+   "signs": "Look of portals and interior NOT found (no photo) - null.",
+   "surroundings": "Runs under the Dorfstraße / Gemeindeamt (Dorfstraße 24) from the Pardatschgratbahn valley station to the B188 ski-bus bays A2/A3.",
+   "details": "Length 232 m (OSM geometry); width NOT found (no OSM width tag, no measurable photo). Text: 'In 2015, the Prenner pedestrian underpass from the valley station to the ski bus terminal was built' (ischgl.com Pardatschgratbahn page). The valley station has depot, ticket counter and sports shop joined by bridges, lifts and escalators.",
+   "model_hint": "Invisible underground; model only the lower bus-shelter gallery on the B188 and a small entrance kiosk near the station.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "medium",
+   "sources": [
+    "https://www.openstreetmap.org/way/392973771",
+    "https://www.openstreetmap.org/way/48086700",
+    "https://www.ischgl.com/en/"
+   ]
+  },
+  {
+   "name": "Underpass Silvrettaparkplatz - Silvrettabahn and Silvrettagarage entrance",
+   "ref": "A1",
+   "kind": "pedestrian underpass",
+   "lat": 47.01058,
+   "lon": 10.28787,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Underpass way 104982395 (44 m) under the B188 roundabout area with stair flights of 20, 24 and 17 steps; garage entrance at 47.01074,10.28777 (max height 2.2 m).",
+   "walls": {
+    "desc": null,
+    "hex": null
+   },
+   "roof": {
+    "desc": "not applicable (open street)",
+    "shape": null,
+    "hex": null
+   },
+   "materials": "not found",
+   "signs": "Look NOT found.",
+   "surroundings": "Links car parks P1/P2 and the bus platforms (47.01127,10.28812 and 47.01092,10.28815, real-time boards, no shelter; shelter building at 47.01072,10.28800) with the Silvrettabahn forecourt.",
+   "details": "Length 44 m (OSM geometry); width NOT found (no OSM width tag, no measurable photo). No photo.",
+   "model_hint": "Stair mouths with railings on both sides of the road.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.openstreetmap.org/way/104982395",
+    "OSM dump on disk: data-sources/osm/ischgl.json"
+   ]
+  },
+  {
+   "name": "Parking Lounge (underground/hillside garage under the Dorfstraße, facade on the B188)",
+   "ref": "A2",
+   "kind": "parking garage",
+   "lat": 47.013687,
+   "lon": 10.291455,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Very long multi-storey garage built into the slope between the B188 (bottom) and the Dorfstraße (which runs on its roof). OSM building way 437032293; road tunnel entrance way 437032294 from the east roundabout; pedestrian entrances at 47.01325,10.29087 / 47.01331,10.29086 by the post office.",
+   "walls": {
+    "desc": "light-grey concrete panels with projecting taupe blocks carrying a meander relief; small square windows; entrance wall off-white render",
+    "hex": "#b9b6ae"
+   },
+   "roof": {
+    "desc": "roof is the Dorfstraße (asphalt road with pavements)",
+    "shape": "flat",
+    "hex": "#2b2b2e"
+   },
+   "materials": "precast concrete, render",
+   "signs": "3D anthracite letters 'ParkingLounge' under the black/red ISCHGL logo on the off-white entrance wall (photo 2016). Max height 2.2 m.",
+   "surroundings": "River side of the B188 opposite: a low concrete bus-shelter gallery with a sloped roof on square columns and a white 'H' bay marking; tall plain grey lamp posts with flat LED heads; granite kerbs; gravel strip. Silvretta Therme across the road (footbridge). 3-S station reached through the Prennerpassage.",
+   "details": "600+ spaces 'next to the 3-S'; ceremonially opened 30 June 2016 (tt.com, 1 July 2016; EUR 33 m, municipality + Silvrettaseilbahn + TVB). Footprint and number of visible storeys NOT measured - null. Photo c. 2016, summer.",
+   "model_hint": "Long pale-grey wall (say 150 m x 8 m, ESTIMATE) with a pattern of small taupe relief blocks and tiny square windows along the south side of the B188; road on top.",
+   "evidence": "both",
+   "photo_year": 2016,
+   "confidence": "medium",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Parkhaus_in_Ischgl.jpeg",
+    "https://www.ischgl.com/en/plan-your-trip/mobility/parking",
+    "https://www.openstreetmap.org/way/437032293",
+    "https://www.tt.com/"
+   ]
+  },
+  {
+   "name": "Silvrettaparkplatz West (P1) and Ost (P2) - open car parks",
+   "ref": "A1",
+   "kind": "car park",
+   "lat": 47.0106619,
+   "lon": 10.2866202,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Two open surface car parks on the valley floor between the B188 and the Trisanna: P1 West at 47.0106619,10.2866202 (OSM way 137093967) and P2 Ost at 47.0116826,10.2877385 (way 54793985).",
+   "walls": {
+    "desc": "surface not verified at street level; aerial 2020 shows dark ground completely filled with cars in winter",
+    "hex": "#3a3a3c"
+   },
+   "roof": {
+    "desc": "not applicable (open street)",
+    "shape": null,
+    "hex": null
+   },
+   "materials": "not verified",
+   "signs": "P1 open 07-20, P2 07-24; winter EUR 7, summer free. Alcohol-ban zone. The season-opening concert stage stands on Silvrettaparkplatz OST.",
+   "surroundings": "Sports ground / soccer pitch (47.01112,10.28701) to the west, MPREIS (47.01084,10.28861), west roundabout and Silvrettabahn to the south; under P-area: Silvretta Garage.",
+   "details": "Footprints not computed (the dump lacks amenity=parking polygons) - null.",
+   "model_hint": "Two flat rectangles packed with rows of toy cars, snow piles at the corners.",
+   "evidence": "both",
+   "photo_year": 2020,
+   "confidence": "medium",
+   "sources": [
+    "https://www.ischgl.com/en/plan-your-trip/mobility/parking",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2020_(7).jpg",
+    "https://www.openstreetmap.org/way/137093967",
+    "https://www.openstreetmap.org/way/54793985",
+    "data-sources/research/ischgl/village.json + village_verify.json (earlier research pass, on disk)",
+    "https://www.paznaun-ischgl.com/001_TVB/Intern/Sonstige%20Informationen/Winterregeln%20Gemeinde%20Ischgl/A4_Winterregeln_EN.pdf"
+   ]
+  },
+  {
+   "name": "Bridges over the Fimbabach at the lift stations",
+   "ref": "A2",
+   "kind": "bridges",
+   "lat": 47.01257,
+   "lon": 10.29386,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "(1) Piste/ski bridge at the 3-S station: OSM man_made=bridge way 917989673 (perimeter 96 m, centre 47.01257,10.29386). (2) Wooden footbridge way 475511749 (18 m, 47.01265,10.29399). (3) Wooden track bridge way 137094180 (28 m, width 3 m, 47.01188,10.29384). (4) Dorfstraße road bridge 18 m at 47.01356,10.29487. (5) Wooden footbridge at 47.01437,10.29545 (Florianplatz).",
+   "walls": {
+    "desc": "red steel truss/girder bridge and red steel posts at the piste foot; grey lattice steel footbridge beside it",
+    "hex": "#c8281e"
+   },
+   "roof": {
+    "desc": "not applicable (open street)",
+    "shape": null,
+    "hex": null
+   },
+   "materials": "painted steel, galvanised steel, timber decks; stream bed of grey boulders with stacked boulder walls",
+   "signs": "none",
+   "surroundings": "Fimbabahn (A3) south, Pardatschgratbahn 3-S (A2) east, Hotel Elizabeth / Fliana west.",
+   "details": "Red truss bridge seen c. 2014 and red bridge/posts again in 2023; grey steel footbridge about 30 m. Snow from piste 1a reaches the station forecourt over the bridge. Forecourt 2023: asphalt, concrete cube bollards/seats, black tubular hooked posts, galvanised crowd barriers, floodlight masts on the Prennerhang.",
+   "model_hint": "Boulder-lined stream 6-8 m wide crossed by one red bridge (ski) and one thin grey truss footbridge.",
+   "evidence": "both",
+   "photo_year": 2023,
+   "confidence": "medium",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:3-S_Pardatschgratbahn_-_Ischgl,_2023.jpg",
+    "https://commons.wikimedia.org/wiki/File:Talstation_Pardatschgratbahn_Ischgl.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_-_Fimbabach_01.jpg",
+    "https://www.komoot.com/highlight/3561137",
+    "https://www.openstreetmap.org/way/917989673",
+    "https://www.openstreetmap.org/way/475511749",
+    "https://www.openstreetmap.org/way/137094180"
+   ]
+  },
+  {
+   "name": "Piste ends inside the village (runs 1 and 1a)",
+   "ref": "1/1a",
+   "kind": "piste ends",
+   "lat": 47.01037,
+   "lon": 10.29053,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Run 1 (to the Silvrettabahn side) has branches ending at about 47.00728,10.28400 (far west, Pasnatsch), 47.00883,10.28687 and 47.00905,10.28737 (behind the lower-village hotels), 47.01037,10.29053 (down to the Dorfstraße near Hotel Post) and 47.01096,10.29235 (lit, via Stöcklwaldweg at the school). Run 1a (Prennerhang) ends at 47.01268,10.29450 (Pardatschgratbahn) and 47.01156,10.29373 (Fimbabahn); short lit link 47.01204,10.29461 -> 47.01262,10.29378; link 47.01283,10.29413 -> 47.01310,10.29422.",
+   "walls": {
+    "desc": "white groomed snow",
+    "hex": "#f4f6f8"
+   },
+   "roof": {
+    "desc": "not applicable (open street)",
+    "shape": null,
+    "hex": null
+   },
+   "materials": "snow",
+   "signs": "orange piste markers at the foot (2023 photo)",
+   "surroundings": "Floodlight masts on the Prennerhang; red steel posts and red bridge at the foot of 1a.",
+   "details": "Pistes 4/5 and 7 do NOT reach the village in the runs file (not found in the village bbox). 'Snow carpet' into the village and separate ski bridges over streets: NOT found.",
+   "model_hint": "White tongues of snow coming down between buildings to the Dorfstraße at Hotel Post and to the two stations on the Fimbabach.",
+   "evidence": "both",
+   "photo_year": 2023,
+   "confidence": "medium",
+   "sources": [
+    "data-sources/osm/ischgl_runs.json (on disk)",
+    "https://commons.wikimedia.org/wiki/File:3-S_Pardatschgratbahn_-_Ischgl,_2023.jpg"
+   ]
+  },
+  {
+   "name": "Ski-bus stops along the B188",
+   "ref": null,
+   "kind": "bus stops",
+   "lat": 47.01129,
+   "lon": 10.28824,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Stop order west->east: Weiler Paznaun (47.00723,10.28232 / 47.00797,10.28408, with shelters) - Silvrettabahn (bays 47.01129,10.28824, 47.01093,10.28803, 47.01027,10.28746; platforms with real-time boards) - Therme (47.01365,10.29028) - Tunnel Prenner (47.01445,10.29261, lower level with shelter and bench) - Florianplatz/Florianparkplatz (47.01432,10.29485 / 47.01433,10.29530). Also Mehrzweckhaus (47.01294,10.29078) and Mariaschnee Kapelle.",
+   "walls": {
+    "desc": "bus liveries: lime yellow-green 'Paznauntaler' coaches and light-blue VVT buses",
+    "hex": "#c7d42a"
+   },
+   "roof": {
+    "desc": "not applicable (open street)",
+    "shape": null,
+    "hex": null
+   },
+   "materials": "concrete shelter gallery at the Parking Lounge; older valley stops have wooden shelters with mono-pitch roofs",
+   "signs": "Timetable header black + red with white ISCHGL logo; amber LED departure boards on black posts. Lines 9, 10 (Ischgl-Kappl), 12 (Galtür-Ischgl), 260 (Landeck-Galtür).",
+   "surroundings": "All stops are on the bypass, none inside the pedestrian zone.",
+   "details": "Free with ski pass/guest card. Season timetable 26 Nov 2026 - 2 May 2027 (PDF 'Skibuspläne Ischgl Weiler 2026-2027', linked from the mobility page). Second bus colour light blue #7fc4e8.",
+   "model_hint": "Put a lime-yellow coach and a light-blue bus in the bays at the Silvrettabahn and on Florianplatz.",
+   "evidence": "both",
+   "photo_year": 2026,
+   "confidence": "high",
+   "sources": [
+    "https://www.ischgl.com/en/plan-your-trip/mobility",
+    "https://commons.wikimedia.org/wiki/File:Paznauntaler_No_10,_Ischgl_(LRM_20260214_161402).jpg",
+    "https://commons.wikimedia.org/wiki/File:Parkhaus_in_Ischgl.jpeg",
+    "OSM dump on disk: data-sources/osm/ischgl.json"
+   ]
+  },
+  {
+   "name": "Street furniture and Christmas lighting (general kit of parts)",
+   "ref": null,
+   "kind": "street furniture",
+   "lat": null,
+   "lon": null,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "Lamp type A (B188, car parks): plain grey steel post about 9 m with flat LED head or a single curved arm. Lamp type B (old core, 2009/2014 photos): black swan-neck lamp with bell-shaped shade, on wall brackets or as double-arm posts about 4 m. Lamp type C (Dorfplatz 2014): slim grey pole with flat disc head.",
+   "walls": {
+    "desc": "lamp posts grey steel / black",
+    "hex": "#7d8084"
+   },
+   "roof": {
+    "desc": "not applicable (open street)",
+    "shape": null,
+    "hex": null
+   },
+   "materials": "steel",
+   "signs": "Illuminated 3D letters 'ISCHGL' (gold/champagne boxes with warm-white lights on a plinth, about 2.5 m high) beside the valley-floor path west of the village - exact coordinates NOT found.",
+   "surroundings": "Christmas motif on B188 lamp posts: warm-white LED ring/'basket' with hanging strings; trees wrapped in warm-white fairy lights (MK Illumination, c. 2020/21; the four Paznaun municipalities agreed a unified lighting in 2020).",
+   "details": "Benches, fountains: only OSM positions (bench 47.01139,10.29079; fountain 47.01144,10.29079; drinking fountain + 2 benches 47.01237,10.29213); their look NOT found. Wooden planters (2009), grey box planters with conifers (2023), concrete cube seats (3-S forecourt 2023).",
+   "model_hint": "Warm-white (#ffd9a0) light dots on grey posts along the bypass; black bell lanterns in the core.",
+   "evidence": "photo",
+   "photo_year": 2021,
+   "confidence": "medium",
+   "sources": [
+    "https://www.mk-illumination.com/en/best-practice/public-spaces",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2009_town.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_2009_town2.jpg",
+    "https://www.archdaily.com/596274/kulturzentrum-ischgl-parc-architekten",
+    "https://commons.wikimedia.org/wiki/File:Ischgl_-_Silvrettabahn,_2023.jpg",
+    "https://commons.wikimedia.org/wiki/File:3-S_Pardatschgratbahn_-_Ischgl,_2023.jpg"
+   ]
+  }
+ ],
+ "general": [
+  {
+   "fact": "Winter traffic rules of the municipality (valid every year 20 Nov - 5 May). Pedestrian zones: Dorfstrasse no. 49-98; Kirchenweg from the Kirchenweg/Oberer Kirchenweg junction; Bachweg; Persuttweg and its access from house no. 10; Silvretta car park from house no. 3; Bodenweg from house no. 3 to the Dorfstrasse junction; access from the B188 to the Dorfstrasse from Hotel Ischglerhof; Fimbabahnweg. Exceptions: guest arrival/departure, deliveries (fresh 6-9, other 7-9 and 11-14:30), residents/employees with pass, carts and bikes; taxis only if ordered by app. No ski boots or carried skis 20:00-06:00.",
+   "sources": [
+    "https://www.paznaun-ischgl.com/001_TVB/Intern/Sonstige%20Informationen/Winterregeln%20Gemeinde%20Ischgl/A4_Winterregeln_EN.pdf"
+   ]
+  },
+  {
+   "fact": "Alcohol-ban zone: entire Dorfstrasse, Galfeisweg, Fimbabahnweg, Silvrettaplatz, the Silvrettaplatz-Bodenweg junction, both Silvretta car parks, the area between sports ground and B188, Oberer Moosboden car park, Florianplatz.",
+   "sources": [
+    "https://www.paznaun-ischgl.com/001_TVB/Intern/Sonstige%20Informationen/Winterregeln%20Gemeinde%20Ischgl/A4_Winterregeln_EN.pdf"
+   ]
+  },
+  {
+   "fact": "House no. 98 = Hotel Salnerhof (47.00859,10.28539) and no. 49 = Raiffeisenbank (47.01260,10.29111) in OSM addresses, so the car-free stretch runs from the Salnerhof to just south of the Postamt mini-roundabout (about 760 m). This mapping of numbers to places is my inference from OSM addresses.",
+   "sources": [
+    "OSM dump on disk: data-sources/osm/ischgl.json",
+    "https://www.paznaun-ischgl.com/001_TVB/Intern/Sonstige%20Informationen/Winterregeln%20Gemeinde%20Ischgl/A4_Winterregeln_EN.pdf"
+   ]
+  },
+  {
+   "fact": "OSM has NO highway=pedestrian ways in Ischgl; the core Dorfstraße is tagged living_street (asphalt, 30 km/h, lit). Total Dorfstraße length 2054 m in 21 ways.",
+   "sources": [
+    "OSM dump on disk: data-sources/osm/ischgl.json"
+   ]
+  },
+  {
+   "fact": "Car parks: Silvretta West 07-20 h, Silvretta East 07-24 h, Florian 07-20 h; P1/P2/P3 cost EUR 7 in winter, free in summer. Garages (max height 2.2 m): Silvretta Garage, Parking Lounge (Silvretta Therme), Florian Garage.",
+   "sources": [
+    "https://www.ischgl.com/en/plan-your-trip/mobility/parking"
+   ]
+  },
+  {
+   "fact": "Ski buses run only on the B188 bypass: Weiler Paznaun - Silvrettabahn (A1) - Therme - Tunnel Prenner (A2, A3) - Florianplatz; free with ski pass or guest card.",
+   "sources": [
+    "https://www.ischgl.com/en/plan-your-trip/mobility"
+   ]
+  },
+  {
+   "fact": "Winter look on 15 Dec 2026 07:47 (live road webcams at 47.01672,10.29796): B188 black and wet (gritted), not white; ploughed snow banks 1.5-2 m; snow on all flat roofs.",
+   "sources": [
+    "https://webcams.tirol.gv.at/ftpb188/aktuell/cam7.jpg",
+    "https://webcams.tirol.gv.at/ftpb188/aktuell/cam8.jpg"
+   ]
+  },
+  {
+   "fact": "Village elevations: Silvrettabahn valley station about 1360-1380 m, village 1377 m, Fimbabahn valley station 1,371 m. No per-street elevation data was available, so all street gradients are null.",
+   "sources": [
+    "data-sources/research/ischgl/village.json + village_verify.json (earlier research pass, on disk)",
+    "https://www.ischgl.com/en/"
+   ]
+  },
+  {
+   "fact": "The Silvrettabahn is to be replaced after the 2026/27 season (new lift Nov 2028), so the Silvrettaplatz forecourt will change.",
+   "sources": [
+    "data-sources/research/ischgl/village.json + village_verify.json (earlier research pass, on disk)"
+   ]
+  },
+  {
+   "fact": "NOT FOUND (left null / flagged): recent (2022+) street-level photos of the central Dorfstraße (paving and lamps are known only from 2009); current look of the Dorftunnel west portal; Prennerpassage portals and interior; Florian-Garage and Silvretta-Garage entrances; look of the sculpture 'Der Pionier'; taxi-rank positions; Christmas lights, banners and flags inside the Dorfstraße; look of benches and fountains; street widths (only Angerli 3 m, Brandweg/Edelweißweg 2.5 m, Unterer Nederweg 4 m are tagged - all other widths are estimates and marked so); gradients; pistes 4/5 and 7 and any 'snow carpet' in the village; Versahlweg; Kalvarienberg coordinates. bergfex refused automated access (403) and was not used; overpass was not used.",
+   "sources": [
+    "OSM dump on disk: data-sources/osm/ischgl.json"
+   ]
+  }
+ ]
+}

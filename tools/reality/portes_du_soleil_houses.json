@@ -1,0 +1,306 @@
+{
+ "_about": "Facades seen on photos, each with its url in data-sources/research/fr/out/portes_du_soleil.json; points checked on the aerial photo.",
+ "houses": [
+  {
+   "name": "Hôtel Igloo",
+   "lat": 46.181874,
+   "lon": 6.70005,
+   "floors": 4,
+   "wall": "#d9cdb8",
+   "roof": "gable",
+   "roofc": "#5c5048",
+   "style": "balcony"
+  },
+  {
+   "name": "Hôtel Le Samoyède",
+   "lat": 46.18124,
+   "lon": 6.70426,
+   "floors": 5,
+   "wall": "#6a4228",
+   "roof": "hip",
+   "roofc": "#c9bca8",
+   "style": "balcony"
+  },
+  {
+   "name": "Hôtel Névé",
+   "lat": 46.186225,
+   "lon": 6.69776,
+   "floors": 4,
+   "wall": "#9a6238",
+   "roof": "gable",
+   "roofc": "#5d6b78",
+   "style": "balcony"
+  },
+  {
+   "name": "Hôtel Fleur des Neiges",
+   "lat": 46.18395,
+   "lon": 6.69864,
+   "floors": 5,
+   "wall": "#6b4029",
+   "roof": "gable",
+   "roofc": "#55585c",
+   "style": "balcony"
+  },
+  {
+   "name": "Hôtel Le Sporting",
+   "lat": 46.177343,
+   "lon": 6.707561,
+   "floors": 5,
+   "wall": "#ece6da",
+   "roof": "gable",
+   "roofc": "#64748a",
+   "style": "balcony"
+  },
+  {
+   "name": "Hôtel & Spa Le Dahu",
+   "lat": 46.183781,
+   "lon": 6.707696,
+   "floors": 5,
+   "wall": "#7a4a2c",
+   "roof": "gable",
+   "roofc": "#5a5d62",
+   "style": "balcony"
+  },
+  {
+   "name": "Hameau des Prodains",
+   "lat": 46.1898,
+   "lon": 6.75436,
+   "floors": 3,
+   "wall": "#7b4a2b",
+   "roof": "gable",
+   "roofc": "#b5aea0",
+   "style": "balcony"
+  },
+  {
+   "name": "Hôtel Alpen Sports",
+   "lat": 46.159985,
+   "lon": 6.670997,
+   "floors": 3,
+   "wall": "#a5673a",
+   "roof": "gable",
+   "roofc": "#7d8284",
+   "style": "balcony"
+  },
+  {
+   "name": "Hôtel Bellevue",
+   "lat": 46.158268,
+   "lon": 6.669541,
+   "floors": 4,
+   "wall": "#4d3a30",
+   "roof": "gable",
+   "roofc": "#74807f",
+   "style": "balcony"
+  },
+  {
+   "name": "Hôtel Labrador",
+   "lat": 46.153898,
+   "lon": 6.666759,
+   "floors": 5,
+   "wall": "#9a5e3a",
+   "roof": "gable",
+   "roofc": "#e3e1dc",
+   "style": "balcony"
+  },
+  {
+   "name": "Hôtel Christiania",
+   "lat": 46.156202,
+   "lon": 6.667392,
+   "floors": 4,
+   "wall": "#3d2c24",
+   "roof": "gable",
+   "roofc": "#7a5a4e",
+   "style": "balcony"
+  },
+  {
+   "name": "Hôtel L'Alpina",
+   "lat": 46.154954,
+   "lon": 6.667199,
+   "floors": 6,
+   "wall": "#4a3b35",
+   "roof": "gable",
+   "roofc": "#5f666e",
+   "style": "balcony"
+  },
+  {
+   "name": "Chalet-Hôtel La Marmotte",
+   "lat": 46.156589,
+   "lon": 6.667414,
+   "floors": 6,
+   "wall": "#8a5632",
+   "roof": "gable",
+   "roofc": "#b4c8c0",
+   "style": "balcony"
+  },
+  {
+   "name": "Hôtel Crychar",
+   "lat": 46.155184,
+   "lon": 6.668261,
+   "floors": 4,
+   "wall": "#7b5238",
+   "roof": "gable",
+   "roofc": "#8a7a6e",
+   "style": "balcony"
+  },
+  {
+   "name": "Chalet-Hôtel Régina",
+   "lat": 46.157577,
+   "lon": 6.66721,
+   "floors": 4,
+   "wall": "#7c4d31",
+   "roof": "gable",
+   "roofc": "#6a4e44",
+   "style": "balcony"
+  },
+  {
+   "name": "Le Chinfrey",
+   "lat": 46.14929,
+   "lon": 6.655848,
+   "floors": 4,
+   "wall": "#7fd0a8",
+   "roof": "gable",
+   "roofc": "#4c4f55",
+   "style": "balcony"
+  },
+  {
+   "name": "La Grande Lanière",
+   "lat": 46.148965,
+   "lon": 6.664791,
+   "floors": 4,
+   "wall": "#e8e2d6",
+   "roof": "gable",
+   "roofc": "#6f5a52",
+   "style": "balcony"
+  },
+  {
+   "name": "Musée de la Musique Mécanique",
+   "lat": 46.16086,
+   "lon": 6.672775,
+   "floors": 4,
+   "wall": "#d9d3c6",
+   "roof": "hip",
+   "roofc": "#7a5448",
+   "style": "render"
+  },
+  {
+   "name": "Hôtel Alpaka",
+   "lat": 46.268354,
+   "lon": 6.840376,
+   "floors": 4,
+   "wall": "#c99a6a",
+   "roof": "gable",
+   "roofc": "#a9b5b5",
+   "style": "balcony"
+  },
+  {
+   "name": "Hôtel Belalp",
+   "lat": 46.263739,
+   "lon": 6.841188,
+   "floors": 5,
+   "wall": "#a8652f",
+   "roof": "gable",
+   "roofc": "#b9b3a8",
+   "style": "balcony"
+  },
+  {
+   "name": "Hôtel Fleur de Neige",
+   "lat": 46.262211,
+   "lon": 6.840663,
+   "floors": 5,
+   "wall": "#e9e2d8",
+   "roof": "gable",
+   "roofc": "#c2bcb2",
+   "style": "balcony"
+  },
+  {
+   "name": "Forme d'O",
+   "lat": 46.263235,
+   "lon": 6.839247,
+   "floors": 2,
+   "wall": "#4a3f38",
+   "roof": "flat",
+   "style": "glass"
+  },
+  {
+   "name": "Hôtel Esprit Montagne",
+   "lat": 46.290791,
+   "lon": 6.803886,
+   "floors": 5,
+   "wall": "#e9e4da",
+   "roof": "gable",
+   "roofc": "#8a8078",
+   "style": "balcony"
+  },
+  {
+   "name": "Hôtel MiL8",
+   "lat": 46.19234,
+   "lon": 6.7727,
+   "floors": 7,
+   "wall": "#c08a4a",
+   "roof": "gable",
+   "roofc": "#b3aba3",
+   "style": "timber"
+  },
+  {
+   "name": "Belambra Les Cimes du Soleil",
+   "lat": 46.19196,
+   "lon": 6.77744,
+   "floors": 9,
+   "wall": "#5f3d2e",
+   "roof": "gable",
+   "roofc": "#b3aba3",
+   "style": "timber"
+  },
+  {
+   "name": "Office de tourisme d'Avoriaz",
+   "lat": 46.19192,
+   "lon": 6.77568,
+   "floors": 2,
+   "wall": "#a0623a",
+   "roof": "gable",
+   "roofc": "#b3aba3",
+   "style": "timber"
+  },
+  {
+   "name": "La Folie Douce",
+   "lat": 46.193668,
+   "lon": 6.773825,
+   "floors": 2,
+   "wall": "#8a5a36",
+   "roof": "gable",
+   "roofc": "#8d8279",
+   "style": "timber"
+  },
+  {
+   "name": "Mountain Lodge",
+   "lat": 46.184131,
+   "lon": 6.837189,
+   "floors": 5,
+   "wall": "#5a3b28",
+   "roof": "gable",
+   "roofc": "#8a8a88",
+   "style": "balcony"
+  },
+  {
+   "name": "Église de Morgins",
+   "lat": 46.237325,
+   "lon": 6.857513,
+   "floors": 3,
+   "wall": "#a39a8c",
+   "roof": "gable",
+   "roofc": "#555a60",
+   "style": "render",
+   "tower": "spire"
+  },
+  {
+   "name": "Abbaye d'Abondance",
+   "lat": 46.281241,
+   "lon": 6.720261,
+   "floors": 4,
+   "wall": "#a09686",
+   "roof": "gable",
+   "roofc": "#b5aa98",
+   "style": "render",
+   "tower": "spire"
+  }
+ ]
+}

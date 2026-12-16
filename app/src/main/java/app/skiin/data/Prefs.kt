@@ -66,7 +66,7 @@ class Prefs(context: Context) {
         get() = sp.getFloat(K_LAST_ACC, -1f)
         set(v) = sp.edit().putFloat(K_LAST_ACC, v).apply()
 
-    /** Current sampling interval in ms (1000 or 15000). */
+    /** Current sampling interval in ms (1000 .. 600000). */
     var currentIntervalMs: Long
         get() = sp.getLong(K_INTERVAL, 1000L)
         set(v) = sp.edit().putLong(K_INTERVAL, v).apply()
@@ -95,12 +95,12 @@ class Prefs(context: Context) {
     // ---------------------------------------------------------------- sync
     /** Base URL of the server, e.g. "https://ski.example.com". Empty = sync disabled (default). */
     var serverUrl: String
-        get() = sp.getString(K_SERVER_URL, "") ?: ""
+        get() = sp.getString(K_SERVER_URL, null) ?: app.skiin.BuildConfig.DEFAULT_SERVER_URL   // saved "" = the user switched sync off
         set(v) = sp.edit().putString(K_SERVER_URL, v.trim().trimEnd('/')).apply()
 
     /** Shared API key sent with every request. */
     var apiKey: String
-        get() = sp.getString(K_API_KEY, "") ?: ""
+        get() = sp.getString(K_API_KEY, null) ?: app.skiin.BuildConfig.DEFAULT_API_KEY
         set(v) = sp.edit().putString(K_API_KEY, v.trim()).apply()
 
     val syncEnabled: Boolean get() = serverUrl.isNotBlank()

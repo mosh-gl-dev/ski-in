@@ -1,0 +1,308 @@
+{
+ "key": "pierre_saint_martin",
+ "id": "11d23b3f7b8a",
+ "title": "La Pierre Saint-Martin",
+ "he": "לה פייר סן מרטן",
+ "km": 25.5,
+ "also": [
+  "San Martingo Harria",
+  "Pierre Saint Martin",
+  "Arette"
+ ],
+ "villages": [
+  "Arette",
+  "Lees-Athas"
+ ],
+ "web": "https://www.lapierrestmartin.com/",
+ "middle": [
+  42.97105,
+  -0.73897
+ ],
+ "heights_m": [
+  1519.3,
+  2146.3
+ ],
+ "box": {
+  "south": 42.9616,
+  "north": 42.9805,
+  "west": -0.757,
+  "east": -0.7209
+ },
+ "lifts": [
+  {
+   "name": "Family",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1546,
+   "from_m": 1523,
+   "to_m": 1932,
+   "a": [
+    42.97983,
+    -0.73513
+   ],
+   "b": [
+    42.96969,
+    -0.72217
+   ]
+  },
+  {
+   "name": "Arlas",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1133,
+   "from_m": 1629,
+   "to_m": 1931,
+   "a": [
+    42.97872,
+    -0.74761
+   ],
+   "b": [
+    42.96864,
+    -0.74953
+   ]
+  },
+  {
+   "name": "Braca",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1088,
+   "from_m": 1520,
+   "to_m": 1717,
+   "a": [
+    42.98051,
+    -0.735
+   ],
+   "b": [
+    42.9733,
+    -0.744
+   ]
+  },
+  {
+   "name": "Panoramique",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 971,
+   "from_m": 1886,
+   "to_m": 2146,
+   "a": [
+    42.97123,
+    -0.72091
+   ],
+   "b": [
+    42.96255,
+    -0.72208
+   ]
+  },
+  {
+   "name": "Contrebandiers",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 815,
+   "from_m": 1686,
+   "to_m": 1906,
+   "a": [
+    42.97548,
+    -0.75703
+   ],
+   "b": [
+    42.96851,
+    -0.75397
+   ]
+  },
+  {
+   "name": "Sapins",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 753,
+   "from_m": 1640,
+   "to_m": 1754,
+   "a": [
+    42.97811,
+    -0.74723
+   ],
+   "b": [
+    42.9714,
+    -0.74607
+   ]
+  },
+  {
+   "name": "Pluviomètre",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 369,
+   "from_m": 1689,
+   "to_m": 1761,
+   "a": [
+    42.97575,
+    -0.75634
+   ],
+   "b": [
+    42.97383,
+    -0.75264
+   ]
+  },
+  {
+   "name": "Massaré 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 350,
+   "from_m": 1640,
+   "to_m": 1752,
+   "a": [
+    42.97798,
+    -0.74873
+   ],
+   "b": [
+    42.97637,
+    -0.75241
+   ]
+  },
+  {
+   "name": "Massaré 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 350,
+   "from_m": 1640,
+   "to_m": 1752,
+   "a": [
+    42.97794,
+    -0.7487
+   ],
+   "b": [
+    42.97633,
+    -0.75238
+   ]
+  },
+  {
+   "name": "Telecorde La Combe",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 184,
+   "from_m": 1770,
+   "to_m": 1783,
+   "a": [
+    42.96782,
+    -0.74511
+   ],
+   "b": [
+    42.96938,
+    -0.74434
+   ]
+  },
+  {
+   "name": "Oursons",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 174,
+   "from_m": 1649,
+   "to_m": 1680,
+   "a": [
+    42.97735,
+    -0.74725
+   ],
+   "b": [
+    42.97579,
+    -0.74699
+   ]
+  },
+  {
+   "name": "Marmottes",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 105,
+   "from_m": 1649,
+   "to_m": 1662,
+   "a": [
+    42.97736,
+    -0.7463
+   ],
+   "b": [
+    42.97643,
+    -0.74611
+   ]
+  },
+  {
+   "name": "Piou Piou",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 37,
+   "from_m": 1655,
+   "to_m": 1659,
+   "a": [
+    42.97701,
+    -0.74583
+   ],
+   "b": [
+    42.97669,
+    -0.74572
+   ]
+  }
+ ],
+ "runs": [
+  "Arlas (easy)",
+  "Boulevard des Myrtilles (easy)",
+  "Boulevard des Pyrénées (easy)",
+  "Coccinelles (easy)",
+  "Colchique (intermediate)",
+  "Face Nord (intermediate)",
+  "FamilyPark (novice)",
+  "Gypaète (intermediate)",
+  "Ibéris (easy)",
+  "Isaba (intermediate)",
+  "La Combe (advanced)",
+  "La Junte (easy)",
+  "La Noire (advanced)",
+  "Le Grand Tétras (easy)",
+  "Les Ifs (intermediate)",
+  "Les Lagopèdes (intermediate)",
+  "Les Palombes (easy)",
+  "Les Sapins (novice)",
+  "Pescamou (easy)",
+  "PiouPiou (novice)",
+  "Pist'Cool (novice)",
+  "Pitchoun (novice)",
+  "Premiere Etoile (novice)",
+  "Roncal (easy)",
+  "Réglisse (easy)",
+  "YouPiste (novice)"
+ ]
+}

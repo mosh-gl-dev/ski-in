@@ -1,0 +1,189 @@
+{
+ "key": "audibergue",
+ "id": "d6b29a1ad28a",
+ "title": "L'Audibergue",
+ "he": "לודיברג",
+ "km": 17.3,
+ "also": [],
+ "villages": [
+  "Andon",
+  "Caille",
+  "Escragnolles"
+ ],
+ "web": "https://www.stations-greolieres-audibergue.com",
+ "middle": [
+  43.75598,
+  6.77797
+ ],
+ "heights_m": [
+  1276.3,
+  1637.2
+ ],
+ "box": {
+  "south": 43.7483,
+  "north": 43.7636,
+  "west": 6.7629,
+  "east": 6.793
+ },
+ "lifts": [
+  {
+   "name": "Aups",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1278,
+   "from_m": 1350,
+   "to_m": 1637,
+   "a": [
+    43.75958,
+    6.78609
+   ],
+   "b": [
+    43.74832,
+    6.78338
+   ]
+  },
+  {
+   "name": "Charbonnière",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1106,
+   "from_m": 1277,
+   "to_m": 1575,
+   "a": [
+    43.76357,
+    6.77207
+   ],
+   "b": [
+    43.75517,
+    6.77876
+   ]
+  },
+  {
+   "name": "Signal",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 982,
+   "from_m": 1360,
+   "to_m": 1624,
+   "a": [
+    43.75798,
+    6.78829
+   ],
+   "b": [
+    43.74975,
+    6.7839
+   ]
+  },
+  {
+   "name": "Moulière",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 646,
+   "from_m": 1352,
+   "to_m": 1576,
+   "a": [
+    43.75555,
+    6.76346
+   ],
+   "b": [
+    43.75223,
+    6.77004
+   ]
+  },
+  {
+   "name": "Lavandes",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 223,
+   "from_m": 1360,
+   "to_m": 1390,
+   "a": [
+    43.75809,
+    6.78798
+   ],
+   "b": [
+    43.7572,
+    6.78549
+   ]
+  },
+  {
+   "name": "École",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 222,
+   "from_m": 1348,
+   "to_m": 1401,
+   "a": [
+    43.75657,
+    6.76389
+   ],
+   "b": [
+    43.75531,
+    6.76603
+   ]
+  },
+  {
+   "name": "Bambi",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 68,
+   "from_m": 1366,
+   "to_m": 1374,
+   "a": [
+    43.75808,
+    6.78729
+   ],
+   "b": [
+    43.75773,
+    6.78659
+   ]
+  }
+ ],
+ "runs": [
+  "1 Les Campanules (novice)",
+  "10 Lou Rigaou (intermediate)",
+  "10, 10bis Lou Rigaou, Les Pervenches (intermediate)",
+  "10bis Les Pervenches (intermediate)",
+  "12 Le Cabris (intermediate)",
+  "14 La Noire (advanced)",
+  "14 Le Blaireau (intermediate)",
+  "16 Le Safran (novice)",
+  "19 Le Choucas (easy)",
+  "1bis Les Colchiques (easy)",
+  "2 Paibre d'Ail (easy)",
+  "2 Paibre d'Ail (intermediate)",
+  "20 Salomon (easy)",
+  "4 Ancolie (intermediate)",
+  "4 L'Aiglon (easy)",
+  "5 Farigouletto (intermediate)",
+  "6 Sarriette (intermediate)",
+  "7 Les Carlines (novice)",
+  "8 L'Écureuil (intermediate)",
+  "9 La Cervoise (easy)",
+  "Airelles (intermediate)",
+  "Le Faucon (novice)",
+  "Le Marcassin (novice)",
+  "Le Tétras (intermediate)"
+ ]
+}

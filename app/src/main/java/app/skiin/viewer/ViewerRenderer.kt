@@ -1143,7 +1143,7 @@ internal class ViewerRenderer(
         /** A person further than this outside the drawn surface is not on this map. */
         const val OFF_MAP_M = 1500f
         /** No fix for this long: the marker of the person fades. */
-        const val STALE_MS = 10L * 60_000L
+        const val STALE_MS = 15L * 60_000L // (a phone at rest reports once in ten minutes)
         /** Half thickness (metres per unit of width factor) of pylons and station frames, see [LiftGl]. */
         const val STRUCT_HALF_M = 0.22f
 

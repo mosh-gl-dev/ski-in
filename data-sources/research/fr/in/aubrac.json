@@ -1,0 +1,434 @@
+{
+ "key": "aubrac",
+ "id": "3e2be003619a",
+ "title": "Aubrac (Laguiole – Brameloup – Saint-Urcize)",
+ "he": "אוברק",
+ "km": 18.9,
+ "also": [
+  "Laguiole",
+  "Saint-Urcize",
+  "Nasbinals",
+  "Station de Ski de Brameloup",
+  "Brameloup",
+  "Aubrac"
+ ],
+ "villages": [
+  "Curières",
+  "Laguiole",
+  "Saint-Urcize",
+  "Nasbinals",
+  "Saint-Chely-D'Aubrac",
+  "Prades-D'Aubrac"
+ ],
+ "web": "https://www.tourisme-en-aubrac.com/neige/station-de-laguiole/",
+ "middle": [
+  44.62424,
+  2.96603
+ ],
+ "heights_m": [
+  1191.1,
+  1399.3
+ ],
+ "box": {
+  "south": 44.5742,
+  "north": 44.6743,
+  "west": 2.911,
+  "east": 3.0211
+ },
+ "lifts": [
+  {
+   "name": "Murs",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 1125,
+   "from_m": 1206,
+   "to_m": 1392,
+   "a": [
+    44.67324,
+    2.91386
+   ],
+   "b": [
+    44.66676,
+    2.92478
+   ]
+  },
+  {
+   "name": "Vergnes 1",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 899,
+   "from_m": 1207,
+   "to_m": 1378,
+   "a": [
+    44.58226,
+    3.01361
+   ],
+   "b": [
+    44.57422,
+    3.01266
+   ]
+  },
+  {
+   "name": "Vergnes 2",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 833,
+   "from_m": 1210,
+   "to_m": 1382,
+   "a": [
+    44.58225,
+    3.01381
+   ],
+   "b": [
+    44.5748,
+    3.01294
+   ]
+  },
+  {
+   "name": "Goutals",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 687,
+   "from_m": 1230,
+   "to_m": 1348,
+   "a": [
+    44.67185,
+    2.98165
+   ],
+   "b": [
+    44.66583,
+    2.97979
+   ]
+  },
+  {
+   "name": "Croix du Pal",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 547,
+   "from_m": 1198,
+   "to_m": 1318,
+   "a": [
+    44.67177,
+    2.91319
+   ],
+   "b": [
+    44.66708,
+    2.9114
+   ]
+  },
+  {
+   "name": "Gentianes",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 535,
+   "from_m": 1255,
+   "to_m": 1314,
+   "a": [
+    44.58389,
+    3.0186
+   ],
+   "b": [
+    44.57942,
+    3.0211
+   ]
+  },
+  {
+   "name": "Ruisseau",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 502,
+   "from_m": 1226,
+   "to_m": 1296,
+   "a": [
+    44.67248,
+    2.97868
+   ],
+   "b": [
+    44.66813,
+    2.97702
+   ]
+  },
+  {
+   "name": "Bouyssou 2",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 501,
+   "from_m": 1305,
+   "to_m": 1397,
+   "a": [
+    44.67097,
+    2.92788
+   ],
+   "b": [
+    44.66689,
+    2.92525
+   ]
+  },
+  {
+   "name": "Bouyssou 1",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 501,
+   "from_m": 1304,
+   "to_m": 1398,
+   "a": [
+    44.67093,
+    2.92806
+   ],
+   "b": [
+    44.66684,
+    2.92542
+   ]
+  },
+  {
+   "name": "Lac 2",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 367,
+   "from_m": 1307,
+   "to_m": 1369,
+   "a": [
+    44.67117,
+    2.9259
+   ],
+   "b": [
+    44.66827,
+    2.9245
+   ]
+  },
+  {
+   "name": "Fer à Cheval",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 346,
+   "from_m": 1259,
+   "to_m": 1317,
+   "a": [
+    44.65062,
+    3.01334
+   ],
+   "b": [
+    44.64932,
+    3.01731
+   ]
+  },
+  {
+   "name": "Liaison",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 340,
+   "from_m": 1208,
+   "to_m": 1258,
+   "a": [
+    44.58266,
+    3.01425
+   ],
+   "b": [
+    44.58305,
+    3.01831
+   ]
+  },
+  {
+   "name": "Bosquet",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 327,
+   "from_m": 1306,
+   "to_m": 1355,
+   "a": [
+    44.67139,
+    2.92541
+   ],
+   "b": [
+    44.66891,
+    2.92318
+   ]
+  },
+  {
+   "name": "Lac 1",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 198,
+   "from_m": 1306,
+   "to_m": 1329,
+   "a": [
+    44.67126,
+    2.92635
+   ],
+   "b": [
+    44.66982,
+    2.92488
+   ]
+  },
+  {
+   "name": "Sapins",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 197,
+   "from_m": 1230,
+   "to_m": 1250,
+   "a": [
+    44.67218,
+    2.98119
+   ],
+   "b": [
+    44.67078,
+    2.97967
+   ]
+  },
+  {
+   "name": "Châlet",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 176,
+   "from_m": 1305,
+   "to_m": 1327,
+   "a": [
+    44.6717,
+    2.92391
+   ],
+   "b": [
+    44.67014,
+    2.92353
+   ]
+  },
+  {
+   "name": "Montarquier",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 114,
+   "from_m": 1222,
+   "to_m": 1205,
+   "a": [
+    44.67408,
+    2.91242
+   ],
+   "b": [
+    44.67335,
+    2.91342
+   ]
+  },
+  {
+   "name": "Baby",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 81,
+   "from_m": 1255,
+   "to_m": 1263,
+   "a": [
+    44.58384,
+    3.01858
+   ],
+   "b": [
+    44.58316,
+    3.01894
+   ]
+  },
+  {
+   "name": "Télésucette",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 30,
+   "from_m": 1309,
+   "to_m": 1307,
+   "a": [
+    44.67219,
+    2.92517
+   ],
+   "b": [
+    44.67192,
+    2.92521
+   ]
+  }
+ ],
+ "runs": [
+  "Baby (novice)",
+  "Conchard (easy)",
+  "Faubesse (easy)",
+  "La Croix de Pal (advanced)",
+  "La Draille du Suc (novice)",
+  "La Fontaine (easy)",
+  "La Liaison (novice)",
+  "La Source (easy)",
+  "La Source Blanche (intermediate)",
+  "La Vincente (intermediate)",
+  "Le Châlet (novice)",
+  "Le Lac 1 (novice)",
+  "Le Lac 2 (easy)",
+  "Le Montarquié (novice)",
+  "Le Pascalet (easy)",
+  "Le Ruisseau (novice)",
+  "Les Alisiers (easy)",
+  "Les Dames (easy)",
+  "Les Fayards (novice)",
+  "Les Framboisiers (advanced)",
+  "Les Gentianes (novice)",
+  "Les Goutals (intermediate)",
+  "Les Murs (intermediate)",
+  "Les Myrtilles (intermediate)",
+  "Les Mélèzes (intermediate)",
+  "Les Silènes (easy)",
+  "Les Silènes, Le Lac 2 (easy)",
+  "Les Sorbiers (intermediate)",
+  "Les Vergnes (intermediate)",
+  "Michaloux (novice)",
+  "Télé Sucette (None)"
+ ]
+}

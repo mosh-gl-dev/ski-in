@@ -1,0 +1,723 @@
+{
+ "_about": "What was found by hand about the Portes du Soleil. Sources: data-sources/research/fr/out/portes_du_soleil.json",
+ "lifts": {
+  "Prodains Express 3S": {
+   "he": "פרודן אקספרס",
+   "kind": "big",
+   "seats": 35,
+   "colour": "#3a3d42"
+  },
+  "Super-Morzine": {
+   "he": "סופר מורזין",
+   "kind": "gondola",
+   "colour": "#e6e8ea"
+  },
+  "Pléney": {
+   "he": "פלניי",
+   "kind": "gondola",
+   "seats": 10,
+   "colour": "#1e1f22",
+   "station": [
+    "stationHood",
+    "#2a2b2e"
+   ]
+  },
+  "Nyon": {
+   "he": "ניון",
+   "kind": "tram",
+   "seats": 35,
+   "colour": "#8a2a35"
+  },
+  "Ardent": {
+   "he": "ארדן",
+   "kind": "gondola",
+   "colour": "#2b2d31"
+  },
+  "Chavannes": {
+   "he": "שאוואן",
+   "kind": "gondola",
+   "seats": 6,
+   "colour": "#c8202c"
+  },
+  "Mont Chéry": {
+   "he": "מון שרי",
+   "kind": "gondola",
+   "seats": 6,
+   "colour": "#2f5470"
+  },
+  "Super-Châtel": {
+   "he": "סופר שאטל",
+   "kind": "gondola",
+   "seats": 10,
+   "colour": "#23262b"
+  },
+  "Champéry - Croix de Culet": {
+   "he": "שמפרי · קרואה דה קולה",
+   "kind": "tram",
+   "seats": 125,
+   "colour": "#d8262c"
+  },
+  "Morgins-Foilleuse": {
+   "he": "מורז׳ן · פוייז",
+   "kind": "gondola",
+   "seats": 10,
+   "colour": "#1b1c1f"
+  },
+  "Grande Terche": {
+   "he": "גראנד טרש",
+   "kind": "gondola",
+   "seats": 6,
+   "colour": "#e9e7dc"
+  },
+  "Essert": {
+   "he": "אסר",
+   "kind": "gondola",
+   "seats": 6,
+   "colour": "#c9ccd0"
+  },
+  "Panthiaz": {
+   "he": "פנטיאז",
+   "kind": "gondola"
+  },
+  "Chavannes Express": {
+   "he": "שאוואן אקספרס",
+   "station": [
+    "stationHood",
+    "#e6e9ec"
+   ]
+  },
+  "Mossettes": {
+   "he": "מוסט",
+   "station": [
+    "stationHood",
+    "#e6e9ec"
+   ]
+  },
+  "Cases": {
+   "he": "קאז",
+   "station": [
+    "stationHood",
+    "#1c1d20"
+   ]
+  },
+  "Lac-Intrêts": {
+   "he": "לאק אנטרה",
+   "station": [
+    "stationHood",
+    "#1c1d20"
+   ]
+  },
+  "Grandes Combes": {
+   "he": "גראנד קומב"
+  },
+  "Cornebois": {
+   "he": "קורנבואה"
+  },
+  "Ranfoilly Express": {
+   "he": "רנפויי אקספרס",
+   "station": [
+    "stationHood",
+    "#1f2023"
+   ]
+  },
+  "Linga": {
+   "he": "לינגה",
+   "station": [
+    "stationBox",
+    "#2a2d31"
+   ]
+  },
+  "Léchère": {
+   "he": "לשר",
+   "station": [
+    "stationHood",
+    "#1c1d20"
+   ]
+  },
+  "Combes": {
+   "he": "קומב"
+  },
+  "Charniaz Express": {
+   "he": "שרניאז אקספרס"
+  },
+  "Perrières Express": {
+   "he": "פרייר אקספרס",
+   "station": [
+    "stationHood",
+    "#9a6a44"
+   ]
+  },
+  "Bochasses": {
+   "he": "בושאס",
+   "station": [
+    "stationHood",
+    "#e6e9ec"
+   ]
+  },
+  "Proclou": {
+   "he": "פרוקלו"
+  },
+  "Écho Alpin": {
+   "he": "אקו אלפן"
+  },
+  "Fornet": {
+   "he": "פורנה"
+  },
+  "Pierre Longue": {
+   "he": "פייר לונג",
+   "station": [
+    "stationBox",
+    "#8a5a38"
+   ]
+  },
+  "Tronchey": {
+   "he": "טרונשה"
+  },
+  "Grand Paradis": {
+   "he": "גראן פרדי"
+  },
+  "Prolays": {
+   "he": "פרולה"
+  },
+  "Grand Conche": {
+   "he": "גראן קונש"
+  },
+  "Télésiège des Portes du Soleil": {
+   "he": "פורט דו סוליי"
+  },
+  "Télésiège de Braitaz": {
+   "he": "ברטאז",
+   "seats": 4
+  },
+  "Pré la Joux": {
+   "he": "פרה לה ז׳ו"
+  },
+  "Pointe de Nyon": {
+   "he": "פואנט דה ניון"
+  },
+  "Choucas": {
+   "he": "שוקה"
+  },
+  "Zore": {
+   "he": "זור"
+  },
+  "Chamossière Express": {
+   "he": "שמוסייר אקספרס"
+  },
+  "Conches": {
+   "he": "קונש",
+   "station": [
+    "stationBox",
+    "#8a5a38"
+   ]
+  },
+  "Têtes": {
+   "he": "טט"
+  },
+  "Lindarets": {
+   "he": "לינדרה"
+  },
+  "Fys": {
+   "he": "פיס"
+  },
+  "Corbeau": {
+   "he": "קורבו"
+  },
+  "Crêt Béni": {
+   "he": "קרה בני"
+  },
+  "Chéry Nord": {
+   "he": "שרי נור"
+  },
+  "Barbossine": {
+   "he": "ברבוסין"
+  },
+  "Chaux des Rosées": {
+   "he": "שו דה רוזה"
+  },
+  "Chaux Fleurie": {
+   "he": "שו פלרי",
+   "station": [
+    "stationHood",
+    "#1c1d20"
+   ]
+  },
+  "Torchon": {
+   "he": "טורשון"
+  },
+  "Graydon": {
+   "he": "גרדון"
+  },
+  "Séraussaix": {
+   "he": "סרוסה"
+  },
+  "Pointe Chery Express": {
+   "he": "פואנט דו שרי אקספרס",
+   "station": [
+    "stationHood",
+    "#9a6a44"
+   ]
+  },
+  "Chaux": {
+   "he": "שו"
+  },
+  "Belvédère": {
+   "he": "בלוודר"
+  },
+  "Gabelou": {
+   "he": "גאבלו"
+  },
+  "Nauchets Express": {
+   "he": "נושה אקספרס",
+   "station": [
+    "stationHood",
+    "#9a6a44"
+   ]
+  },
+  "Aiguille des Champeys": {
+   "he": "אגוי דה שאמפה"
+  },
+  "Pauvre Conche": {
+   "he": "פובר קונש"
+  },
+  "Morclan": {
+   "he": "מורקלאן",
+   "station": [
+    "stationBox",
+    "#8a5a38"
+   ],
+   "seats": 6
+  },
+  "La Pointe": {
+   "he": "לה פואנט",
+   "state": "removed"
+  },
+  "Planeys": {
+   "he": "פלאנה"
+  },
+  "Brochaux": {
+   "he": "ברושו"
+  },
+  "Pointe de l'Au": {
+   "he": "פואנט דה לו"
+  },
+  "Crusaz": {
+   "he": "קרוזאז"
+  },
+  "Pré Favre": {
+   "he": "פרה פאבר"
+  },
+  "Folliets du Golf": {
+   "he": "פולייה דו גולף",
+   "station": [
+    "stationHood",
+    "#e6e9ec"
+   ]
+  },
+  "Crosets": {
+   "he": "קרוזה",
+   "station": [
+    "stationHood",
+    "#e6e9ec"
+   ]
+  },
+  "Chavanette": {
+   "he": "שבאנט"
+  },
+  "Atray": {
+   "he": "אטרה",
+   "state": "removed"
+  },
+  "Fontaines": {
+   "he": "פונטן"
+  },
+  "Rosta": {
+   "he": "רוסטה"
+  },
+  "Rochassons": {
+   "he": "רושאסון"
+  },
+  "Stade": {
+   "he": "סטאד"
+  },
+  "Croix": {
+   "he": "קרואה"
+  },
+  "Tour": {
+   "he": "טור"
+  },
+  "Petit Châtel": {
+   "he": "פטי שאטל",
+   "seats": 4
+  },
+  "Troncs Express": {
+   "he": "טרון אקספרס",
+   "seats": 6
+  },
+  "Plateau": {
+   "he": "פלאטו"
+  },
+  "Planachaux": {
+   "he": "פלאנאשו"
+  },
+  "Mouilles": {
+   "he": "מויי"
+  },
+  "Raverettes": {
+   "he": "רברט"
+  },
+  "Nabor": {
+   "he": "נבור"
+  },
+  "Chargeau": {
+   "he": "שארז׳ו",
+   "seats": 3
+  },
+  "Cuboré": {
+   "he": "קובורה"
+  },
+  "Arare 1": {
+   "he": "אראר 1"
+  },
+  "Arare 2": {
+   "he": "אראר 2"
+  },
+  "Chavanette 1": {
+   "he": "שבאנט 1"
+  },
+  "Chavanette 2": {
+   "he": "שבאנט 2"
+  },
+  "Ripaille 1": {
+   "he": "ריפאי 1"
+  },
+  "Ripaille 2": {
+   "he": "ריפאי 2"
+  }
+ },
+ "walls": [
+  "#5b3a26",
+  "#8a5a36",
+  "#a9713f",
+  "#efe9dc",
+  "#e4d9c3",
+  "#8d8880",
+  "#7a6452"
+ ],
+ "roofs": [
+  "#8b9097",
+  "#4a4e55",
+  "#6b5146",
+  "#b9b6ae",
+  "#a9bdb8",
+  "#a8624a"
+ ],
+ "palettes": [
+  {
+   "name": "Morzine",
+   "lat": 46.1805,
+   "lon": 6.7045,
+   "km": 1.2,
+   "walls": [
+    "#d9cdb8",
+    "#6a4228",
+    "#9a6238",
+    "#6b4029",
+    "#ece6da",
+    "#7a4a2c"
+   ],
+   "roofs": [
+    "#5c5048",
+    "#c9bca8",
+    "#5d6b78",
+    "#55585c",
+    "#5a5d62"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Les Gets",
+   "lat": 46.1575,
+   "lon": 6.6685,
+   "km": 0.9,
+   "walls": [
+    "#a5673a",
+    "#4d3a30",
+    "#7b5238",
+    "#9a5e3a",
+    "#8a5632",
+    "#e8e2d6"
+   ],
+   "roofs": [
+    "#7d8284",
+    "#74807f",
+    "#7a5a4e",
+    "#b4c8c0",
+    "#6a4e44",
+    "#5f666e"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Châtel",
+   "lat": 46.267,
+   "lon": 6.8405,
+   "km": 0.9,
+   "walls": [
+    "#c99a6a",
+    "#a8652f",
+    "#e9e2d8",
+    "#8a5a38"
+   ],
+   "roofs": [
+    "#a9b5b5",
+    "#b9b3a8",
+    "#c2bcb2"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Les Crosets",
+   "lat": 46.1845,
+   "lon": 6.8365,
+   "km": 0.5,
+   "walls": [
+    "#5a3b28",
+    "#7a5236",
+    "#e4ddd0"
+   ],
+   "roofs": [
+    "#8a8a88",
+    "#6f7275"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Avoriaz",
+   "lat": 46.1903,
+   "lon": 6.7745,
+   "km": 0.8,
+   "walls": [
+    "#8a5433",
+    "#6e4630",
+    "#7d6a5b",
+    "#8f867c",
+    "#a8693c"
+   ],
+   "roofs": [
+    "#b3aba3",
+    "#9c948c",
+    "#8c5a55"
+   ],
+   "style": "timber"
+  }
+ ],
+ "places": [
+  {
+   "name": "La Folie Douce",
+   "he": "לה פולי דוס",
+   "kind": "food",
+   "lat": 46.193668,
+   "lon": 6.773825
+  },
+  {
+   "name": "Le Mur Suisse (Pas de Chavanette)",
+   "he": "החומה השווייצרית",
+   "kind": "landmark",
+   "lat": 46.17354,
+   "lon": 6.80536
+  },
+  {
+   "name": "O'Padcha",
+   "he": "או פאדשה",
+   "kind": "food",
+   "lat": 46.17394,
+   "lon": 6.80523
+  },
+  {
+   "name": "Cookie Café",
+   "he": "קוקי קפה",
+   "kind": "food",
+   "lat": 46.19219,
+   "lon": 6.81543
+  },
+  {
+   "name": "Pointe des Mossettes",
+   "he": "פואנט דה מוסט 2277",
+   "kind": "peak",
+   "lat": 46.19057,
+   "lon": 6.81652
+  },
+  {
+   "name": "Les Lindarets",
+   "he": "לה לינדרה · כפר העיזים",
+   "kind": "village",
+   "lat": 46.21063,
+   "lon": 6.77384
+  },
+  {
+   "name": "La Crémaillère",
+   "he": "לה קרמאייר",
+   "kind": "food",
+   "lat": 46.2107,
+   "lon": 6.77409
+  },
+  {
+   "name": "Lac de Montriond",
+   "he": "אגם מונריון",
+   "kind": "landmark",
+   "lat": 46.20901,
+   "lon": 6.72909
+  },
+  {
+   "name": "Cascade d'Ardent",
+   "he": "מפל ארדן",
+   "kind": "landmark",
+   "lat": 46.21446,
+   "lon": 6.7551
+  },
+  {
+   "name": "Aquariaz",
+   "he": "אקווריאז · פארק מים",
+   "kind": "landmark",
+   "lat": 46.19118,
+   "lon": 6.77414
+  },
+  {
+   "name": "Hôtel des Dromonts",
+   "he": "מלון דה דרומון",
+   "kind": "landmark",
+   "lat": 46.18924,
+   "lon": 6.77645
+  },
+  {
+   "name": "Village des Enfants",
+   "he": "כפר הילדים",
+   "kind": "landmark",
+   "lat": 46.19013,
+   "lon": 6.77666
+  },
+  {
+   "name": "Lil'Stash",
+   "he": "ליל סטאש · סנופארק",
+   "kind": "landmark",
+   "lat": 46.196129,
+   "lon": 6.754923
+  },
+  {
+   "name": "Refuge des Brochaux",
+   "he": "רפוז׳ דה ברושו",
+   "kind": "food",
+   "lat": 46.199082,
+   "lon": 6.787748
+  },
+  {
+   "name": "Musée de la Musique Mécanique",
+   "he": "מוזיאון המוזיקה המכנית",
+   "kind": "landmark",
+   "lat": 46.16086,
+   "lon": 6.672775
+  },
+  {
+   "name": "Alta Lumina",
+   "he": "אלטה לומינה · מסלול אורות",
+   "kind": "landmark",
+   "lat": 46.152402,
+   "lon": 6.673355
+  },
+  {
+   "name": "Mont Chéry (sommet)",
+   "he": "פסגת מון שרי",
+   "kind": "peak",
+   "lat": 46.1689,
+   "lon": 6.64801
+  },
+  {
+   "name": "Pointe de Nyon (sommet)",
+   "he": "פואנט דה ניון",
+   "kind": "peak",
+   "lat": 46.14671,
+   "lon": 6.72184
+  },
+  {
+   "name": "Chez Nannon",
+   "he": "שה נאנון",
+   "kind": "food",
+   "lat": 46.151289,
+   "lon": 6.711508
+  },
+  {
+   "name": "Chez Crépy",
+   "he": "שה קרפי · פלן דראנס",
+   "kind": "food",
+   "lat": 46.217881,
+   "lon": 6.793499
+  },
+  {
+   "name": "Fantasticable",
+   "he": "פנטסטיקאבל · אומגה",
+   "kind": "landmark",
+   "lat": 46.217641,
+   "lon": 6.794073
+  },
+  {
+   "name": "Forme d'O",
+   "he": "פורם ד׳או · מרכז מים",
+   "kind": "landmark",
+   "lat": 46.263235,
+   "lon": 6.839247
+  },
+  {
+   "name": "Croix de Culet",
+   "he": "קרואה דה קולה",
+   "kind": "landmark",
+   "lat": 46.175091,
+   "lon": 6.845852
+  },
+  {
+   "name": "Abbaye d'Abondance",
+   "he": "מנזר אבונדאנס",
+   "kind": "landmark",
+   "lat": 46.281241,
+   "lon": 6.720261
+  },
+  {
+   "name": "Lac de Morgins",
+   "he": "אגם מורז׳ן",
+   "kind": "landmark",
+   "lat": 46.236354,
+   "lon": 6.853652
+  }
+ ],
+ "he": {
+  "Abondance": "אבונדאנס",
+  "Bellevaux": "בלוו",
+  "Champéry": "שמפרי",
+  "Champoussin": "שמפוסן",
+  "Châtel": "שאטל",
+  "La Chapelle-d'Abondance": "לה שאפל ד׳אבונדאנס",
+  "La Côte-d'Arbroz": "לה קוט ד׳ארברו",
+  "Les Cretes": "לה קרט",
+  "Les Gets": "לה ז׳ה",
+  "Monthey": "מונטה",
+  "Montriond": "מונריון",
+  "Morgins": "מורז׳ן",
+  "Avoriaz": "אבוריאז",
+  "Morzine": "מורזין",
+  "Les Crosets": "לה קרוזה",
+  "Torgon": "טורגון",
+  "Saint-Jean-d'Aulps": "סן ז׳אן ד׳ו",
+  "Les Lindarets": "לה לינדרה"
+ },
+ "crowds": [
+  {
+   "lat": 46.193776,
+   "lon": 6.77363,
+   "heading": 126,
+   "w": 0.011,
+   "d": 0.01,
+   "n": 80,
+   "party": true
+  }
+ ]
+}

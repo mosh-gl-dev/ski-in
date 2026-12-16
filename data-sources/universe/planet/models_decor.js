@@ -195,11 +195,16 @@
     return { geometry: g };
   };
 
-  function def(name, he, en, fn) {
+  // tint: the colours of the model that an instance may repaint (a cabin's body, a house's walls);
+  // tools/pack_models.py marks their vertices, the app's shader mixes the instance's tint in there only
+  function def(name, he, en, fn, tint) {
     var f = function (THREE) { return fn(new Builder(THREE)).done(); };
     f.meta = { he: he, en: en, kind: 'decor' };
+    if (tint) f.meta.tint = tint;
     SKI[name] = f;
   }
+  // the same tools for the libraries that come after this one (models_lifts.js, models_village.js)
+  window.SKI_KIT = { Builder: Builder, def: def, frustumTris: frustumTris, taperTris: taperTris, prismTris: prismTris, latheTris: latheTris };
 
   // ------------------------------------------------------------------ palette
   var WHITE = 0xffffff, SNOW = 0xf4f8fc, SNOW_SH = 0xdbe6f0, CREAM = 0xf3ead6;
@@ -521,6 +526,20 @@
     b.box(0.165, 0.05, 0.03, DARK, 0, 0.87, 0.17);                 // goggles
     b.cyl(0.04, 0.04, 0.3, 3, JACKET, 0.19, 0.7, 0.05, 2.2, 0, 0, 0); b.cyl(0.04, 0.04, 0.3, 3, JACKET, -0.19, 0.7, 0.05, 2.2, 0, 0, 0);
     b.cyl(0.014, 0.014, 0.62, 3, 0x9aa1a8, 0.19, 0.53, 0.3, -2.58, 0, 0, 0); b.cyl(0.014, 0.014, 0.62, 3, 0x9aa1a8, -0.19, 0.53, 0.3, -2.58, 0, 0, 0);
+    return b;
+  });
+
+  // board along +Z (the way it goes), the rider standing across it and looking ahead
+  def('snowboarder', 'גולש סנובורד', 'Snowboarder', function (b) {
+    var JACKET = RED, PANTS = 0x25324c, SKIN = 0xf2c9a0;
+    b.box(0.25, 0.026, 0.92, 0x9b4fd0, 0, 0.013, 0);
+    b.box(0.25, 0.026, 0.1, 0x9b4fd0, 0, 0.03, 0.47, -0.35); b.box(0.25, 0.026, 0.1, 0x9b4fd0, 0, 0.03, -0.47, 0.35);   // raised tips
+    b.post(0.1, 0.38, 0.1, PANTS, 0, 0.026, 0.19); b.post(0.1, 0.38, 0.1, PANTS, 0, 0.026, -0.19);
+    b.box(0.18, 0.34, 0.34, JACKET, 0.02, 0.57, 0);
+    b.box(0.08, 0.08, 0.26, JACKET, 0.03, 0.66, 0.29); b.box(0.08, 0.08, 0.26, JACKET, 0.03, 0.66, -0.29);   // arms out for balance
+    b.box(0.16, 0.15, 0.16, SKIN, 0.02, 0.83, 0.03);
+    b.box(0.18, 0.09, 0.18, YELLOW, 0.02, 0.92, 0.03);             // helmet
+    b.box(0.165, 0.05, 0.03, DARK, 0.02, 0.86, 0.115);             // goggles
     return b;
   });
 

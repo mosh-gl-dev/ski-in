@@ -1,0 +1,325 @@
+{
+ "key": "guzet",
+ "id": "9a4f1b4391fe",
+ "title": "Guzet-Neige",
+ "he": "גוזה",
+ "km": 27.7,
+ "also": [],
+ "villages": [
+  "Aulus-les-Bains",
+  "Ustou"
+ ],
+ "web": "https://www.guzet.ski/",
+ "middle": [
+  42.77228,
+  1.30564
+ ],
+ "heights_m": [
+  1101.6,
+  2048.7
+ ],
+ "box": {
+  "south": 42.749,
+  "north": 42.7956,
+  "west": 1.2939,
+  "east": 1.3174
+ },
+ "lifts": [
+  {
+   "name": "Freychet, Freishet",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 1024,
+   "from_m": 1572,
+   "to_m": 2049,
+   "a": [
+    42.76493,
+    1.30587
+   ],
+   "b": [
+    42.75787,
+    1.3139
+   ]
+  },
+  {
+   "name": "Picou",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 948,
+   "from_m": 1392,
+   "to_m": 1744,
+   "a": [
+    42.77845,
+    1.29977
+   ],
+   "b": [
+    42.7725,
+    1.30807
+   ]
+  },
+  {
+   "name": "Souleillous 1, Solelhons 1",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 754,
+   "from_m": 1321,
+   "to_m": 1517,
+   "a": [
+    42.79215,
+    1.30765
+   ],
+   "b": [
+    42.788,
+    1.30037
+   ]
+  },
+  {
+   "name": "Souleillous 2, Solelhons 2",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 753,
+   "from_m": 1321,
+   "to_m": 1516,
+   "a": [
+    42.79217,
+    1.30763
+   ],
+   "b": [
+    42.78807,
+    1.30029
+   ]
+  },
+  {
+   "name": "Vallon Blanc, Vath Blanca",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 593,
+   "from_m": 1307,
+   "to_m": 1518,
+   "a": [
+    42.79279,
+    1.3023
+   ],
+   "b": [
+    42.78785,
+    1.29957
+   ]
+  },
+  {
+   "name": "Roc 2, Ròc 2",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 557,
+   "from_m": 1570,
+   "to_m": 1771,
+   "a": [
+    42.76522,
+    1.30624
+   ],
+   "b": [
+    42.76214,
+    1.31162
+   ]
+  },
+  {
+   "name": "Roc 1, Ròc 1",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 553,
+   "from_m": 1569,
+   "to_m": 1769,
+   "a": [
+    42.76524,
+    1.30627
+   ],
+   "b": [
+    42.7622,
+    1.31163
+   ]
+  },
+  {
+   "name": "Muscadet",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 514,
+   "from_m": 1416,
+   "to_m": 1536,
+   "a": [
+    42.77871,
+    1.3016
+   ],
+   "b": [
+    42.77571,
+    1.30639
+   ]
+  },
+  {
+   "name": "Col de la Trappe, Còl de la Trapa",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 512,
+   "from_m": 1103,
+   "to_m": 1327,
+   "a": [
+    42.79551,
+    1.31109
+   ],
+   "b": [
+    42.79146,
+    1.30812
+   ]
+  },
+  {
+   "name": "Col d'Escot, Còl d'Escòt",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 448,
+   "from_m": 1626,
+   "to_m": 1744,
+   "a": [
+    42.76838,
+    1.30833
+   ],
+   "b": [
+    42.77239,
+    1.30788
+   ]
+  },
+  {
+   "name": "Écureuil, Esquiròl",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 386,
+   "from_m": 1423,
+   "to_m": 1509,
+   "a": [
+    42.78975,
+    1.29393
+   ],
+   "b": [
+    42.78836,
+    1.29825
+   ]
+  },
+  {
+   "name": "Baby Prat 2",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 140,
+   "from_m": 1499,
+   "to_m": 1516,
+   "a": [
+    42.78905,
+    1.29831
+   ],
+   "b": [
+    42.78813,
+    1.29948
+   ]
+  },
+  {
+   "name": "Baby Prat 1",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 99,
+   "from_m": 1498,
+   "to_m": 1512,
+   "a": [
+    42.78908,
+    1.29837
+   ],
+   "b": [
+    42.78843,
+    1.2992
+   ]
+  },
+  {
+   "name": "Éterlou",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 48,
+   "from_m": 1415,
+   "to_m": 1422,
+   "a": [
+    42.77919,
+    1.30186
+   ],
+   "b": [
+    42.77884,
+    1.3022
+   ]
+  }
+ ],
+ "runs": [
+  "Arrech Noire (advanced)",
+  "Arrech Rouge (intermediate)",
+  "Baby (novice)",
+  "Cabanes (intermediate)",
+  "Coqs (intermediate)",
+  "Cristaux (intermediate)",
+  "Dôme (advanced)",
+  "Ecureuil (novice)",
+  "Gérac (easy)",
+  "Hetres (intermediate)",
+  "Isard (advanced)",
+  "La Trappe (intermediate)",
+  "Liaison Guzet (novice)",
+  "Liaison Prat (novice)",
+  "Mirtilles (intermediate)",
+  "Muscadet (novice)",
+  "Perdrix Rouge (intermediate)",
+  "Picou (easy)",
+  "Picou (intermediate)",
+  "Renard (easy)",
+  "Rhododendrons (advanced)",
+  "Roc (intermediate)",
+  "Schuss (easy)",
+  "Souleillous 1 (easy)",
+  "Souleillous 2 (easy)",
+  "Tobogan (easy)",
+  "Vallon Blanc (intermediate)",
+  "Zig (easy)"
+ ]
+}

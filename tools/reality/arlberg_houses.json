@@ -1,0 +1,1702 @@
+{
+ "_about": "Facades by house, from street panoramas and photos on Wikimedia Commons (docs/SOURCES.md), roofs checked against Google Earth by eye. Only what was seen is here.",
+ "houses": [
+  {
+   "name": "Pfarrkirche St. Anton",
+   "church": true,
+   "lat": 47.131609,
+   "lon": 10.269193,
+   "wall": "#f4f2ec",
+   "roofc": "#6b6660",
+   "eaves": 8,
+   "pitch": 0.8,
+   "towers": [
+    {
+     "w": 6,
+     "h": 19,
+     "cap": "onion",
+     "capw": 0.8,
+     "capc": "#a5342c",
+     "lat": 47.1316225,
+     "lon": 10.2691798
+    },
+    {
+     "w": 4.8,
+     "h": 17,
+     "sides": 6,
+     "cap": "flat",
+     "capc": "#8d8c88",
+     "lat": 47.1315595,
+     "lon": 10.2693052
+    }
+   ]
+  },
+  {
+   "name": "Pfarrkirche St. Jakob",
+   "church": true,
+   "lat": 47.142783,
+   "lon": 10.289196,
+   "wall": "#f4f2ec",
+   "roofc": "#8d8a84",
+   "eaves": 8,
+   "pitch": 0.9,
+   "towers": [
+    {
+     "w": 6,
+     "h": 18,
+     "cap": "spire",
+     "caph": 16,
+     "capc": "#a8452f",
+     "lat": 47.1427686,
+     "lon": 10.2893043
+    }
+   ]
+  },
+  {
+   "name": "St. Nikolaus, Lech",
+   "church": true,
+   "lat": 47.210305,
+   "lon": 10.142744,
+   "wall": "#efe4cb",
+   "roofc": "#77736c",
+   "eaves": 7,
+   "pitch": 1.1,
+   "towers": [
+    {
+     "w": 7.4,
+     "h": 26,
+     "cap": "double",
+     "capw": 0.65,
+     "wall": "#96928a",
+     "capc": "#5f4332",
+     "lat": 47.2103023,
+     "lon": 10.1428194
+    }
+   ]
+  },
+  {
+   "name": "Pfarrkirche Stuben",
+   "church": true,
+   "lat": 47.138312,
+   "lon": 10.158754,
+   "wall": "#f4f2ec",
+   "roofc": "#77736c",
+   "eaves": 6,
+   "pitch": 1.1,
+   "towers": [
+    {
+     "w": 4.2,
+     "h": 15,
+     "cap": "onion",
+     "capw": 0.9,
+     "capc": "#8c3a2e",
+     "lat": 47.1383525,
+     "lon": 10.1587672
+    }
+   ]
+  },
+  {
+   "name": "Bergkirche Zuers",
+   "church": true,
+   "lat": 47.169232,
+   "lon": 10.164989,
+   "wall": "#d9d6cf",
+   "roofc": "#8d8a84",
+   "eaves": 7,
+   "pitch": 0.5,
+   "towers": [
+    {
+     "w": 6,
+     "h": 13,
+     "cap": "pyramid",
+     "wall": "#d9d6cf",
+     "capc": "#6b6660",
+     "cross": [
+      -0.88,
+      -0.45
+     ],
+     "lat": 47.1692068,
+     "lon": 10.1649031
+    }
+   ]
+  },
+  {
+   "name": "Pfarrkirche Warth",
+   "church": true,
+   "lat": 47.259055,
+   "lon": 10.181788,
+   "wall": "#f4f2ec",
+   "roofc": "#8d8a84",
+   "eaves": 6.5,
+   "pitch": 1.0,
+   "towers": [
+    {
+     "w": 5.3,
+     "h": 16,
+     "cap": "spire",
+     "caph": 16,
+     "gablets": true,
+     "capc": "#a83a30",
+     "lat": 47.2591027,
+     "lon": 10.1818833
+    }
+   ]
+  },
+  {
+   "name": "Christophoruskapelle",
+   "church": true,
+   "lat": 47.127376,
+   "lon": 10.213294,
+   "wall": "#e6b3a6",
+   "roofc": "#5f8f7c",
+   "eaves": 6,
+   "pitch": 0.9,
+   "towers": [
+    {
+     "w": 2,
+     "h": 12,
+     "cap": "spire",
+     "caph": 5,
+     "wall": "#5f8f7c",
+     "capc": "#5f8f7c",
+     "lat": 47.127376,
+     "lon": 10.213294
+    }
+   ]
+  },
+  {
+   "name": "Hildegard chapel, Oberlech",
+   "church": true,
+   "lat": 47.216162,
+   "lon": 10.137424,
+   "wall": "#f4f2ec",
+   "roofc": "#77736c",
+   "eaves": 3.5,
+   "pitch": 0.9,
+   "towers": [
+    {
+     "w": 1.3,
+     "h": 7,
+     "cap": "pyramid",
+     "caph": 1.6,
+     "wall": "#6b4a30",
+     "capc": "#6b6660",
+     "lat": 47.216162,
+     "lon": 10.137424
+    }
+   ]
+  },
+  {
+   "name": "Neue Kirche Lech",
+   "church": false,
+   "lat": 47.210276,
+   "lon": 10.143141,
+   "floors": 3,
+   "style": "timber",
+   "wall": "#4a3021",
+   "roof": "flat",
+   "roofc": "#7d8f86"
+  },
+  {
+   "name": "Hotel Post",
+   "lat": 47.128966,
+   "lon": 10.26569,
+   "floors": 6,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "split": 3,
+   "upper": "#4a3021"
+  },
+  {
+   "name": "Alter Bahnhof",
+   "lat": 47.129174,
+   "lon": 10.265204,
+   "floors": 3,
+   "style": "render",
+   "wall": "#dcb269",
+   "roof": "gable",
+   "shutters": "green",
+   "gablec": "#3f6b5a"
+  },
+  {
+   "name": "",
+   "lat": 47.128378,
+   "lon": 10.265601,
+   "floors": 4,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "gablec": "#9c6136"
+  },
+  {
+   "name": "Anthony's Life & Style",
+   "lat": 47.128078,
+   "lon": 10.264621,
+   "floors": 5,
+   "style": "render",
+   "wall": "#f4f2ec",
+   "roof": "flat",
+   "split": 3,
+   "upper": "#4d5156"
+  },
+  {
+   "name": "Alte Post",
+   "lat": 47.128403,
+   "lon": 10.265153,
+   "floors": 0,
+   "style": "render",
+   "wall": "#ecc95f",
+   "roof": "gable"
+  },
+  {
+   "name": "Schwarzer Adler",
+   "lat": 47.130264,
+   "lon": 10.266682,
+   "floors": 5,
+   "style": "render",
+   "wall": "#f1e6cb",
+   "roof": "hip"
+  },
+  {
+   "name": "Schwarzer Adler annexe",
+   "lat": 47.130542,
+   "lon": 10.266637,
+   "floors": 5,
+   "style": "timber",
+   "wall": "#8a5b3c",
+   "roof": "flat"
+  },
+  {
+   "name": "Schwarzer Adler annexe",
+   "lat": 47.130725,
+   "lon": 10.266814,
+   "floors": 5,
+   "style": "timber",
+   "wall": "#8a5b3c",
+   "roof": "flat"
+  },
+  {
+   "name": "Aparthotel Anton",
+   "lat": 47.128116,
+   "lon": 10.263711,
+   "floors": 4,
+   "style": "timber",
+   "wall": "#4a3021",
+   "roof": "flat"
+  },
+  {
+   "name": "Galzigbahn Talstation",
+   "lat": 47.128157,
+   "lon": 10.26286,
+   "floors": 3,
+   "style": "glass",
+   "wall": "#9fc4bd",
+   "roof": "flat"
+  },
+  {
+   "name": "Thoeni-Haus",
+   "lat": 47.130267,
+   "lon": 10.26718,
+   "floors": 2,
+   "style": "timber",
+   "wall": "#4a3021",
+   "roof": "gable"
+  },
+  {
+   "name": "Billa",
+   "lat": 47.130474,
+   "lon": 10.269572,
+   "floors": 5,
+   "style": "timber",
+   "wall": "#7a4030",
+   "roof": "gable"
+  },
+  {
+   "name": "Billa",
+   "lat": 47.130624,
+   "lon": 10.269419,
+   "floors": 5,
+   "style": "timber",
+   "wall": "#7a4030",
+   "roof": "gable"
+  },
+  {
+   "name": "Fuhrmann Stube",
+   "lat": 47.131058,
+   "lon": 10.268431,
+   "floors": 2,
+   "style": "render",
+   "wall": "#f1e6cb",
+   "roof": "gable"
+  },
+  {
+   "name": "school hall",
+   "lat": 47.132069,
+   "lon": 10.271913,
+   "floors": 2,
+   "style": "render",
+   "wall": "#f4f2ec",
+   "roof": "flat"
+  },
+  {
+   "name": "school",
+   "lat": 47.132236,
+   "lon": 10.271349,
+   "floors": 5,
+   "style": "render",
+   "wall": "#f1e6cb",
+   "roof": "flat"
+  },
+  {
+   "name": "Homebase",
+   "lat": 47.131519,
+   "lon": 10.271999,
+   "floors": 1,
+   "style": "timber",
+   "wall": "#6b4a30",
+   "roof": "gable"
+  },
+  {
+   "name": "Tyrol",
+   "lat": 47.131081,
+   "lon": 10.270702,
+   "floors": 6,
+   "style": "balcony",
+   "wall": "#f1e6cb",
+   "roof": "gable",
+   "gablec": "#7a4030"
+  },
+  {
+   "name": "Valluga",
+   "lat": 47.131299,
+   "lon": 10.271138,
+   "floors": 4,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "gablec": "#4a3021"
+  },
+  {
+   "name": "",
+   "lat": 47.130805,
+   "lon": 10.270381,
+   "floors": 4,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "gablec": "#9c6136"
+  },
+  {
+   "name": "",
+   "lat": 47.130961,
+   "lon": 10.270245,
+   "floors": 4,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "gablec": "#9c6136"
+  },
+  {
+   "name": "",
+   "lat": 47.130737,
+   "lon": 10.270228,
+   "floors": 3,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "gablec": "#9c6136"
+  },
+  {
+   "name": "",
+   "lat": 47.130661,
+   "lon": 10.270157,
+   "floors": 3,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "gablec": "#9c6136"
+  },
+  {
+   "name": "Haus Gampen",
+   "lat": 47.130558,
+   "lon": 10.270052,
+   "floors": 4,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "gablec": "#9c6136"
+  },
+  {
+   "name": "Erwin Falch",
+   "lat": 47.130108,
+   "lon": 10.268751,
+   "floors": 4,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable"
+  },
+  {
+   "name": "Haus Bachseite",
+   "lat": 47.129924,
+   "lon": 10.268679,
+   "floors": 3,
+   "style": "render",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "shutters": "red"
+  },
+  {
+   "name": "Post office",
+   "lat": 47.129763,
+   "lon": 10.268329,
+   "floors": 3,
+   "style": "render",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "shutters": "blue"
+  },
+  {
+   "name": "",
+   "lat": 47.129612,
+   "lon": 10.268258,
+   "floors": 2,
+   "style": "render",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "split": 1,
+   "upper": "#6b4a30"
+  },
+  {
+   "name": "St. Antoner Hof",
+   "lat": 47.129463,
+   "lon": 10.26808,
+   "floors": 6,
+   "style": "balcony",
+   "wall": "#54281f",
+   "roof": "gable",
+   "gablec": "#4a3021"
+  },
+  {
+   "name": "Moessmer",
+   "lat": 47.129403,
+   "lon": 10.267536,
+   "floors": 4,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "gablec": "#4a3021"
+  },
+  {
+   "name": "Zwei Jahreszeiten",
+   "lat": 47.129003,
+   "lon": 10.267401,
+   "floors": 4,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable"
+  },
+  {
+   "name": "",
+   "lat": 47.128871,
+   "lon": 10.267144,
+   "floors": 4,
+   "style": "timber",
+   "wall": "#6b4a30",
+   "roof": "gable"
+  },
+  {
+   "name": "Grieshof",
+   "lat": 47.12922,
+   "lon": 10.26689,
+   "floors": 5,
+   "style": "balcony",
+   "wall": "#ecc95f",
+   "roof": "gable"
+  },
+  {
+   "name": "Birkenhof",
+   "lat": 47.128796,
+   "lon": 10.266975,
+   "floors": 5,
+   "style": "balcony",
+   "wall": "#f1e6cb",
+   "roof": "gable",
+   "bays": 1
+  },
+  {
+   "name": "ALPtyrol",
+   "lat": 47.128626,
+   "lon": 10.266792,
+   "floors": 5,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "split": 1,
+   "upper": "#6b4a30"
+  },
+  {
+   "name": "Rosanna",
+   "lat": 47.128473,
+   "lon": 10.26648,
+   "floors": 5,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "gablec": "#4a3021"
+  },
+  {
+   "name": "Sporthotel",
+   "lat": 47.128893,
+   "lon": 10.266269,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable"
+  },
+  {
+   "name": "Arl.Park",
+   "lat": 47.128142,
+   "lon": 10.267579,
+   "floors": 2,
+   "style": "render",
+   "wall": "#f1e6cb",
+   "roof": "flat"
+  },
+  {
+   "name": "Andino",
+   "lat": 47.128235,
+   "lon": 10.266222,
+   "floors": 6,
+   "style": "timber",
+   "wall": "#3b2a21",
+   "roof": "flat"
+  },
+  {
+   "name": "Plangger",
+   "lat": 47.128118,
+   "lon": 10.265732,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "gablec": "#4a3021"
+  },
+  {
+   "name": "Rundeck",
+   "lat": 47.127985,
+   "lon": 10.265906,
+   "floors": 5,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable"
+  },
+  {
+   "name": "Landhaus Klimmer",
+   "lat": 47.127771,
+   "lon": 10.265592,
+   "floors": 5,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "split": 3,
+   "upper": "#4a3021"
+  },
+  {
+   "name": "",
+   "lat": 47.127579,
+   "lon": 10.26522,
+   "floors": 2,
+   "style": "timber",
+   "wall": "#9c6136",
+   "roof": "gable"
+  },
+  {
+   "name": "Great Valluga",
+   "lat": 47.127714,
+   "lon": 10.264899,
+   "floors": 6,
+   "style": "balcony",
+   "wall": "#f1e6cb",
+   "roof": "gable"
+  },
+  {
+   "name": "",
+   "lat": 47.127906,
+   "lon": 10.265035,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#f1e6cb",
+   "roof": "gable"
+  },
+  {
+   "name": "",
+   "lat": 47.127363,
+   "lon": 10.264943,
+   "floors": 3,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable"
+  },
+  {
+   "name": "",
+   "lat": 47.127333,
+   "lon": 10.264442,
+   "floors": 4,
+   "style": "render",
+   "wall": "#eab78c",
+   "roof": "gable"
+  },
+  {
+   "name": "Sailer",
+   "lat": 47.12724,
+   "lon": 10.263965,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "gablec": "#4a3021"
+  },
+  {
+   "name": "Pepis",
+   "lat": 47.126989,
+   "lon": 10.263788,
+   "floors": 0,
+   "style": "timber",
+   "wall": "#4a3021",
+   "roof": "gable"
+  },
+  {
+   "name": "Jennewein",
+   "lat": 47.126988,
+   "lon": 10.263767,
+   "floors": 0,
+   "style": "timber",
+   "wall": "#4a3021",
+   "roof": "gable"
+  },
+  {
+   "name": "Rendlbahn Talstation",
+   "lat": 47.126731,
+   "lon": 10.26316,
+   "floors": 3,
+   "style": "glass",
+   "wall": "#9fc4bd",
+   "roof": "flat"
+  },
+  {
+   "name": "Floriani",
+   "lat": 47.126509,
+   "lon": 10.261828,
+   "floors": 5,
+   "style": "balcony",
+   "wall": "#ecc95f",
+   "roof": "gable"
+  },
+  {
+   "name": "",
+   "lat": 47.125481,
+   "lon": 10.26017,
+   "floors": 4,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable"
+  },
+  {
+   "name": "Lottpark",
+   "lat": 47.125469,
+   "lon": 10.260485,
+   "floors": 3,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "split": 1,
+   "upper": "#8a5b3c"
+  },
+  {
+   "name": "Lottpark",
+   "lat": 47.125358,
+   "lon": 10.26036,
+   "floors": 3,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "split": 1,
+   "upper": "#8a5b3c"
+  },
+  {
+   "name": "Bergkristall",
+   "lat": 47.125356,
+   "lon": 10.259976,
+   "floors": 0,
+   "style": "timber",
+   "wall": "#4a4c4f",
+   "roof": "flat"
+  },
+  {
+   "name": "Patteriol",
+   "lat": 47.125299,
+   "lon": 10.259621,
+   "floors": 4,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "gablec": "#9c6136"
+  },
+  {
+   "name": "",
+   "lat": 47.124897,
+   "lon": 10.259385,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#f2e2a8",
+   "roof": "gable"
+  },
+  {
+   "name": "",
+   "lat": 47.124976,
+   "lon": 10.259845,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable"
+  },
+  {
+   "name": "Personalhaus Tandl",
+   "lat": 47.124806,
+   "lon": 10.258715,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#dcb269",
+   "roof": "gable"
+  },
+  {
+   "name": "Kertess",
+   "lat": 47.124399,
+   "lon": 10.25564,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "gablec": "#6b4a30"
+  },
+  {
+   "name": "Mooser Living",
+   "lat": 47.123586,
+   "lon": 10.254675,
+   "floors": 0,
+   "style": "timber",
+   "wall": "#8a5b3c",
+   "roof": "gable"
+  },
+  {
+   "name": "Freisleben",
+   "lat": 47.122957,
+   "lon": 10.254864,
+   "floors": 4,
+   "style": "balcony",
+   "wall": "#f2e2a8",
+   "roof": "gable"
+  },
+  {
+   "name": "",
+   "lat": 47.12288,
+   "lon": 10.254459,
+   "floors": 4,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable"
+  },
+  {
+   "name": "",
+   "lat": 47.123486,
+   "lon": 10.254441,
+   "floors": 3,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "split": 1,
+   "upper": "#6b4a30"
+  },
+  {
+   "name": "",
+   "lat": 47.123237,
+   "lon": 10.253864,
+   "floors": 0,
+   "style": "timber",
+   "wall": "#4a3021",
+   "roof": "flat"
+  },
+  {
+   "name": "",
+   "lat": 47.123316,
+   "lon": 10.253265,
+   "floors": 0,
+   "style": "timber",
+   "wall": "#6b4a30",
+   "roof": "flat"
+  },
+  {
+   "name": "La Vita",
+   "lat": 47.123005,
+   "lon": 10.253457,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#e4e6b4",
+   "roof": "gable"
+  },
+  {
+   "name": "Schulerpark",
+   "lat": 47.122765,
+   "lon": 10.253756,
+   "floors": 2,
+   "style": "timber",
+   "wall": "#7a4030",
+   "roof": "gable"
+  },
+  {
+   "name": "Schulerpark",
+   "lat": 47.122567,
+   "lon": 10.253632,
+   "floors": 2,
+   "style": "timber",
+   "wall": "#7a4030",
+   "roof": "gable"
+  },
+  {
+   "name": "Kohlereck",
+   "lat": 47.122141,
+   "lon": 10.253264,
+   "floors": 4,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "split": 2,
+   "upper": "#4a3021"
+  },
+  {
+   "name": "Anthony's Team Lodge",
+   "lat": 47.121725,
+   "lon": 10.249773,
+   "floors": 5,
+   "style": "timber",
+   "wall": "#4a4c4f",
+   "roof": "gable"
+  },
+  {
+   "name": "Gabriele",
+   "lat": 47.121472,
+   "lon": 10.248596,
+   "floors": 4,
+   "style": "balcony",
+   "wall": "#f1e6cb",
+   "roof": "gable"
+  },
+  {
+   "name": "Korona",
+   "lat": 47.121557,
+   "lon": 10.249045,
+   "floors": 3,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable"
+  },
+  {
+   "name": "",
+   "lat": 47.121969,
+   "lon": 10.250294,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "gablec": "#6b4a30"
+  },
+  {
+   "name": "Mooserkreuz",
+   "lat": 47.12429,
+   "lon": 10.248359,
+   "floors": 4,
+   "style": "balcony",
+   "wall": "#e3a9a0",
+   "roof": "gable"
+  },
+  {
+   "name": "Arlberg Hospiz Hotel",
+   "lat": 47.127288,
+   "lon": 10.212956,
+   "floors": 6,
+   "style": "render",
+   "wall": "#e6b3a6",
+   "roof": "gable",
+   "pitch": 0.75,
+   "gablec": "#e6b3a6"
+  },
+  {
+   "name": "Landhaus",
+   "lat": 47.126627,
+   "lon": 10.213359,
+   "floors": 5,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "split": 4,
+   "upper": "#6b4a30"
+  },
+  {
+   "name": "Landhaus",
+   "lat": 47.126369,
+   "lon": 10.213564,
+   "floors": 5,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "split": 4,
+   "upper": "#6b4a30"
+  },
+  {
+   "name": "Hit the sky",
+   "lat": 47.12632,
+   "lon": 10.214641,
+   "floors": 5,
+   "style": "render",
+   "wall": "#8d8b88",
+   "roof": "gable",
+   "split": 3,
+   "upper": "#4a3021"
+  },
+  {
+   "name": "",
+   "lat": 47.125963,
+   "lon": 10.214667,
+   "floors": 5,
+   "style": "render",
+   "wall": "#8d8b88",
+   "roof": "gable",
+   "split": 3,
+   "upper": "#4a3021"
+  },
+  {
+   "name": "",
+   "lat": 47.127366,
+   "lon": 10.214178,
+   "floors": 6,
+   "style": "render",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "pitch": 0.8,
+   "gablec": "#f4f2ec"
+  },
+  {
+   "name": "Ski Akademie",
+   "lat": 47.127098,
+   "lon": 10.214185,
+   "floors": 0,
+   "style": "timber",
+   "wall": "#4a4c4f",
+   "roof": "flat"
+  },
+  {
+   "name": "Ski Akademie",
+   "lat": 47.127181,
+   "lon": 10.214351,
+   "floors": 0,
+   "style": "timber",
+   "wall": "#4a4c4f",
+   "roof": "flat"
+  },
+  {
+   "name": "Ski Akademie",
+   "lat": 47.126968,
+   "lon": 10.214064,
+   "floors": 0,
+   "style": "timber",
+   "wall": "#4a4c4f",
+   "roof": "flat"
+  },
+  {
+   "name": "",
+   "lat": 47.128138,
+   "lon": 10.212418,
+   "floors": 3,
+   "style": "render",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "shutters": "red"
+  },
+  {
+   "name": "Mitarbeiterhaus Albona",
+   "lat": 47.128362,
+   "lon": 10.21199,
+   "floors": 4,
+   "style": "render",
+   "wall": "#e0c4ae",
+   "roof": "gable",
+   "shutters": "brown"
+  },
+  {
+   "name": "Gasthof Valluga",
+   "lat": 47.128545,
+   "lon": 10.211376,
+   "floors": 0,
+   "style": "render",
+   "wall": "#f4f2ec",
+   "roof": "gable"
+  },
+  {
+   "name": "Passhoehe",
+   "lat": 47.129592,
+   "lon": 10.210519,
+   "floors": 0,
+   "style": "render",
+   "wall": "#dccdb0",
+   "roof": "gable"
+  },
+  {
+   "name": "Hotel St. Christoph",
+   "lat": 47.12867,
+   "lon": 10.213576,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "pitch": 0.8,
+   "gablec": "#f4f2ec"
+  },
+  {
+   "name": "Berghaus",
+   "lat": 47.138402,
+   "lon": 10.158499,
+   "floors": 4,
+   "style": "render",
+   "wall": "#f1e6cb",
+   "roof": "gable",
+   "shutters": "red"
+  },
+  {
+   "name": "Haus Juliana",
+   "lat": 47.138637,
+   "lon": 10.159608,
+   "floors": 4,
+   "style": "balcony",
+   "wall": "#f1e6cb",
+   "roof": "gable"
+  },
+  {
+   "name": "Haus Alpenblick",
+   "lat": 47.13879,
+   "lon": 10.159333,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#5b2c22",
+   "roof": "gable",
+   "gablec": "#5b2c22"
+  },
+  {
+   "name": "Stubiger-Hof",
+   "lat": 47.138634,
+   "lon": 10.15897,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#f1e6cb",
+   "roof": "gable",
+   "split": 2,
+   "upper": "#4a3021"
+  },
+  {
+   "name": "Albonabahn",
+   "lat": 47.137744,
+   "lon": 10.160121,
+   "floors": 2,
+   "style": "render",
+   "wall": "#b9b7b1",
+   "roof": "flat"
+  },
+  {
+   "name": "Hannes Schneider birth house",
+   "lat": 47.13972,
+   "lon": 10.15838,
+   "floors": 3,
+   "style": "timber",
+   "wall": "#8a5b3c",
+   "roof": "gable"
+  },
+  {
+   "name": "Tannbergerhof",
+   "lat": 47.208816,
+   "lon": 10.142237,
+   "floors": 6,
+   "style": "timber",
+   "wall": "#2e2a28",
+   "roof": "gable",
+   "shutters": "green"
+  },
+  {
+   "name": "Pfefferkorn",
+   "lat": 47.209124,
+   "lon": 10.14223,
+   "floors": 0,
+   "style": "render",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "split": 1,
+   "upper": "#2e2a28"
+  },
+  {
+   "name": "Tourist office",
+   "lat": 47.208677,
+   "lon": 10.142084,
+   "floors": 0,
+   "style": "render",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "split": 1,
+   "upper": "#4a3021"
+  },
+  {
+   "name": "Strolz",
+   "lat": 47.208442,
+   "lon": 10.142131,
+   "floors": 4,
+   "style": "render",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "split": 1,
+   "upper": "#8a5b3c"
+  },
+  {
+   "name": "Pension Schneider",
+   "lat": 47.208241,
+   "lon": 10.142078,
+   "floors": 4,
+   "style": "timber",
+   "wall": "#b8743c",
+   "roof": "gable",
+   "shutters": "green"
+  },
+  {
+   "name": "Berghof",
+   "lat": 47.208457,
+   "lon": 10.142853,
+   "floors": 5,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable"
+  },
+  {
+   "name": "Ruefikopfbahn Talstation",
+   "lat": 47.207958,
+   "lon": 10.142336,
+   "floors": 3,
+   "style": "render",
+   "wall": "#f4f2ec",
+   "roof": "flat"
+  },
+  {
+   "name": "",
+   "lat": 47.207712,
+   "lon": 10.142446,
+   "floors": 0,
+   "style": "render",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "gablec": "#f4f2ec"
+  },
+  {
+   "name": "Pfefferkorn's Hotel",
+   "lat": 47.207592,
+   "lon": 10.141889,
+   "floors": 6,
+   "style": "balcony",
+   "wall": "#f1e6cb",
+   "roof": "gable"
+  },
+  {
+   "name": "Gasthof Post",
+   "lat": 47.207135,
+   "lon": 10.141433,
+   "floors": 5,
+   "style": "render",
+   "wall": "#e9b9a8",
+   "roof": "gable",
+   "shutters": "green",
+   "split": 3,
+   "upper": "#4a3021"
+  },
+  {
+   "name": "Hotel Arlberg",
+   "lat": 47.208398,
+   "lon": 10.141011,
+   "floors": 5,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "shutters": "green",
+   "split": 3,
+   "upper": "#4a3021"
+  },
+  {
+   "name": "Filomena",
+   "lat": 47.207007,
+   "lon": 10.140104,
+   "floors": 4,
+   "style": "render",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "split": 1,
+   "upper": "#8a5b3c"
+  },
+  {
+   "name": "Haldenhof",
+   "lat": 47.208071,
+   "lon": 10.138711,
+   "floors": 4,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "split": 2,
+   "upper": "#4a3021"
+  },
+  {
+   "name": "Krone",
+   "lat": 47.209759,
+   "lon": 10.142148,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "split": 2,
+   "upper": "#5b2c22"
+  },
+  {
+   "name": "school",
+   "lat": 47.210281,
+   "lon": 10.143934,
+   "floors": 2,
+   "style": "timber",
+   "wall": "#6b4a30",
+   "roof": "flat"
+  },
+  {
+   "name": "Kindergarten",
+   "lat": 47.209781,
+   "lon": 10.142626,
+   "floors": 0,
+   "style": "timber",
+   "wall": "#8a5b3c",
+   "roof": "gable"
+  },
+  {
+   "name": "",
+   "lat": 47.209511,
+   "lon": 10.142507,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable"
+  },
+  {
+   "name": "Lechwelten",
+   "lat": 47.211061,
+   "lon": 10.142415,
+   "floors": 0,
+   "style": "timber",
+   "wall": "#b58a58",
+   "roof": "flat"
+  },
+  {
+   "name": "Dorfhus",
+   "lat": 47.2108,
+   "lon": 10.142145,
+   "floors": 0,
+   "style": "timber",
+   "wall": "#b58a58",
+   "roof": "gable"
+  },
+  {
+   "name": "Burg Hotel",
+   "lat": 47.217114,
+   "lon": 10.136791,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "gablec": "#4a3021"
+  },
+  {
+   "name": "Sonnenburg",
+   "lat": 47.216768,
+   "lon": 10.13769,
+   "floors": 5,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "split": 2,
+   "upper": "#4a3021"
+  },
+  {
+   "name": "Montana",
+   "lat": 47.216409,
+   "lon": 10.138268,
+   "floors": 5,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "gablec": "#b58a58"
+  },
+  {
+   "name": "Petersboden",
+   "lat": 47.216044,
+   "lon": 10.136517,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "split": 3,
+   "upper": "#6b4a30"
+  },
+  {
+   "name": "cable car Oberlech",
+   "lat": 47.217083,
+   "lon": 10.136064,
+   "floors": 2,
+   "style": "glass",
+   "wall": "#4a4c4f",
+   "roof": "gable"
+  },
+  {
+   "name": "Petersbodenbahn",
+   "lat": 47.216585,
+   "lon": 10.135982,
+   "floors": 2,
+   "style": "render",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "split": 1,
+   "upper": "#4a3021"
+  },
+  {
+   "name": "Ilga",
+   "lat": 47.217457,
+   "lon": 10.13661,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable"
+  },
+  {
+   "name": "Burgwald",
+   "lat": 47.217891,
+   "lon": 10.135879,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#b8743c",
+   "roof": "gable",
+   "gablec": "#b8743c"
+  },
+  {
+   "name": "Chalet N",
+   "lat": 47.22133,
+   "lon": 10.137517,
+   "floors": 3,
+   "style": "timber",
+   "wall": "#7a6a58",
+   "roof": "gable"
+  },
+  {
+   "name": "Robinson",
+   "lat": 47.168299,
+   "lon": 10.163242,
+   "floors": 5,
+   "style": "balcony",
+   "wall": "#8e2f34",
+   "roof": "gable",
+   "gablec": "#8e2f34"
+  },
+  {
+   "name": "",
+   "lat": 47.168655,
+   "lon": 10.163258,
+   "floors": 0,
+   "style": "render",
+   "wall": "#f4f2ec",
+   "roof": "gable"
+  },
+  {
+   "name": "Robinson Club Alpenrose",
+   "lat": 47.168282,
+   "lon": 10.164165,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#e3a9a0",
+   "roof": "gable",
+   "split": 2,
+   "upper": "#4a3021"
+  },
+  {
+   "name": "Trittkopf Talstation",
+   "lat": 47.168092,
+   "lon": 10.164663,
+   "floors": 3,
+   "style": "timber",
+   "wall": "#4b4038",
+   "roof": "flat"
+  },
+  {
+   "name": "Arlberghaus",
+   "lat": 47.16912,
+   "lon": 10.163688,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#6a2a26",
+   "roof": "gable",
+   "gablec": "#6a2a26"
+  },
+  {
+   "name": "Edelweiss",
+   "lat": 47.169395,
+   "lon": 10.162884,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "split": 3,
+   "upper": "#7a4030"
+  },
+  {
+   "name": "Loruenser",
+   "lat": 47.170434,
+   "lon": 10.163533,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "split": 3,
+   "upper": "#4a3021"
+  },
+  {
+   "name": "Valluga",
+   "lat": 47.170828,
+   "lon": 10.162805,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#6b4a30",
+   "roof": "gable"
+  },
+  {
+   "name": "Thurnhers Alpenhof",
+   "lat": 47.170956,
+   "lon": 10.163398,
+   "floors": 6,
+   "style": "balcony",
+   "wall": "#8d8c88",
+   "roof": "gable",
+   "split": 3,
+   "upper": "#4a3021"
+  },
+  {
+   "name": "Albona Nova",
+   "lat": 47.170817,
+   "lon": 10.161681,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable"
+  },
+  {
+   "name": "Erzberg",
+   "lat": 47.170748,
+   "lon": 10.162162,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "split": 2,
+   "upper": "#4a3021"
+  },
+  {
+   "name": "",
+   "lat": 47.171164,
+   "lon": 10.16269,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable"
+  },
+  {
+   "name": "Appartmenthaus Berg Guggis",
+   "lat": 47.170389,
+   "lon": 10.162035,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#dccdb0",
+   "roof": "gable",
+   "gablec": "#7a4030"
+  },
+  {
+   "name": "Bentleys",
+   "lat": 47.170012,
+   "lon": 10.163014,
+   "floors": 0,
+   "style": "timber",
+   "wall": "#3b2a21",
+   "roof": "gable"
+  },
+  {
+   "name": "Haus Mathies",
+   "lat": 47.169891,
+   "lon": 10.163383,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "split": 2,
+   "upper": "#2e2a28"
+  },
+  {
+   "name": "Enzian",
+   "lat": 47.169341,
+   "lon": 10.165614,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "split": 2,
+   "upper": "#4a3021"
+  },
+  {
+   "name": "Ortsfeuerwehr Zürs",
+   "lat": 47.169528,
+   "lon": 10.164511,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "split": 1,
+   "upper": "#4a3021"
+  },
+  {
+   "name": "",
+   "lat": 47.169301,
+   "lon": 10.164456,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "split": 1,
+   "upper": "#4a3021"
+  },
+  {
+   "name": "Hirlanda",
+   "lat": 47.168665,
+   "lon": 10.163933,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable"
+  },
+  {
+   "name": "Ulli",
+   "lat": 47.171524,
+   "lon": 10.163666,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "gablec": "#4a3021"
+  },
+  {
+   "name": "Villa Edelweiss",
+   "lat": 47.169857,
+   "lon": 10.162668,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable"
+  },
+  {
+   "name": "",
+   "lat": 47.169879,
+   "lon": 10.162239,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable"
+  },
+  {
+   "name": "",
+   "lat": 47.170816,
+   "lon": 10.161083,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable"
+  },
+  {
+   "name": "Garni / Spar",
+   "lat": 47.259427,
+   "lon": 10.182609,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "split": 1,
+   "upper": "#6b4a30"
+  },
+  {
+   "name": "Wiltrud",
+   "lat": 47.259018,
+   "lon": 10.182289,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#6b4a30",
+   "roof": "gable"
+  },
+  {
+   "name": "Haus Huber",
+   "lat": 47.258748,
+   "lon": 10.18227,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "split": 1,
+   "upper": "#6b4a30"
+  },
+  {
+   "name": "Steffisalp",
+   "lat": 47.260477,
+   "lon": 10.175233,
+   "floors": 5,
+   "style": "render",
+   "wall": "#f4f2ec",
+   "roof": "flat"
+  },
+  {
+   "name": "Steffisalp",
+   "lat": 47.260313,
+   "lon": 10.175207,
+   "floors": 5,
+   "style": "render",
+   "wall": "#f4f2ec",
+   "roof": "flat"
+  },
+  {
+   "name": "Pfarrhof",
+   "lat": 47.259031,
+   "lon": 10.183394,
+   "floors": 0,
+   "style": "timber",
+   "wall": "#8a5b3c",
+   "roof": "gable"
+  },
+  {
+   "name": "Sonnalp",
+   "lat": 47.257621,
+   "lon": 10.185683,
+   "floors": 0,
+   "style": "balcony",
+   "wall": "#f4f2ec",
+   "roof": "gable"
+  }
+ ]
+}

@@ -1,0 +1,313 @@
+{
+ "key": "mont_saxonnex",
+ "id": "11d3b35955e5",
+ "title": "Mont-Saxonnex – Romme – Le Reposoir",
+ "he": "מון סקסונה – לה רפוזואר",
+ "km": 15.8,
+ "also": [
+  "Mont Saxonnex",
+  "Le Reposoir Chalet Neuf",
+  "Le Reposoir",
+  "Romme"
+ ],
+ "villages": [
+  "Marnaz",
+  "Mont-Saxonnex",
+  "Le Reposoir",
+  "Nancy-sur-Cluses"
+ ],
+ "web": "https://www.lereposoir.fr/",
+ "middle": [
+  46.02628,
+  6.53375
+ ],
+ "heights_m": [
+  978.1,
+  1628.4
+ ],
+ "box": {
+  "south": 46.0026,
+  "north": 46.05,
+  "west": 6.4856,
+  "east": 6.5819
+ },
+ "lifts": [
+  {
+   "name": "Malacquis",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1452,
+   "from_m": 1213,
+   "to_m": 1499,
+   "a": [
+    46.0447,
+    6.49693
+   ],
+   "b": [
+    46.03236,
+    6.50303
+   ]
+  },
+  {
+   "name": "Chalet Neuf",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1074,
+   "from_m": 1320,
+   "to_m": 1628,
+   "a": [
+    46.00255,
+    6.50821
+   ],
+   "b": [
+    46.0103,
+    6.49996
+   ]
+  },
+  {
+   "name": "Pyramide",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 953,
+   "from_m": 1371,
+   "to_m": 1544,
+   "a": [
+    46.03551,
+    6.50811
+   ],
+   "b": [
+    46.02931,
+    6.49959
+   ]
+  },
+  {
+   "name": "Chavannes",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 842,
+   "from_m": 1193,
+   "to_m": 1398,
+   "a": [
+    46.03253,
+    6.58193
+   ],
+   "b": [
+    46.0255,
+    6.5779
+   ]
+  },
+  {
+   "name": "Mouilles",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 542,
+   "from_m": 1049,
+   "to_m": 1219,
+   "a": [
+    46.04959,
+    6.49369
+   ],
+   "b": [
+    46.0451,
+    6.49574
+   ]
+  },
+  {
+   "name": "Grand Tour",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 395,
+   "from_m": 1316,
+   "to_m": 1404,
+   "a": [
+    46.02807,
+    6.57442
+   ],
+   "b": [
+    46.02515,
+    6.57733
+   ]
+  },
+  {
+   "name": "Névé",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 298,
+   "from_m": 978,
+   "to_m": 1080,
+   "a": [
+    46.00944,
+    6.53557
+   ],
+   "b": [
+    46.00713,
+    6.53367
+   ]
+  },
+  {
+   "name": "Courbes",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 192,
+   "from_m": 1328,
+   "to_m": 1368,
+   "a": [
+    46.02765,
+    6.57622
+   ],
+   "b": [
+    46.02617,
+    6.57751
+   ]
+  },
+  {
+   "name": "Masure",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "disused",
+   "m": 189,
+   "from_m": 999,
+   "to_m": 1054,
+   "a": [
+    46.00966,
+    6.53297
+   ],
+   "b": [
+    46.00832,
+    6.53147
+   ]
+  },
+  {
+   "name": "Éterlou",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 181,
+   "from_m": 1208,
+   "to_m": 1221,
+   "a": [
+    46.02996,
+    6.48557
+   ],
+   "b": [
+    46.02862,
+    6.48689
+   ]
+  },
+  {
+   "name": "Fréchet",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 142,
+   "from_m": 978,
+   "to_m": 1021,
+   "a": [
+    46.00945,
+    6.53552
+   ],
+   "b": [
+    46.00843,
+    6.53441
+   ]
+  },
+  {
+   "name": "Planets (École)",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 121,
+   "from_m": 1037,
+   "to_m": 1054,
+   "a": [
+    46.04948,
+    6.48791
+   ],
+   "b": [
+    46.04843,
+    6.48831
+   ]
+  },
+  {
+   "name": "Baby des Combes",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 110,
+   "from_m": 1044,
+   "to_m": 1062,
+   "a": [
+    46.05001,
+    6.49071
+   ],
+   "b": [
+    46.04907,
+    6.49116
+   ]
+  },
+  {
+   "name": "Prariand",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 108,
+   "from_m": 978,
+   "to_m": 998,
+   "a": [
+    46.00941,
+    6.536
+   ],
+   "b": [
+    46.00852,
+    6.53658
+   ]
+  }
+ ],
+ "runs": [
+  "Canaillou (novice)",
+  "Chemin des Vuargnes (intermediate)",
+  "Les Blanchots (easy)",
+  "Les Chevrettes (intermediate)",
+  "Les Combes (novice)",
+  "Les Gelinottes (easy)",
+  "Les Gentianes (intermediate)",
+  "Les Planets (novice)",
+  "Les Tossons (easy)"
+ ]
+}

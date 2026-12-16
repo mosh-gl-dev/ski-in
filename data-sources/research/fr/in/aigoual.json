@@ -1,0 +1,261 @@
+{
+ "key": "aigoual",
+ "id": "e407190c6c97",
+ "title": "Prat Peyrot – Mont Aigoual",
+ "he": "פרה פיירו – מון אגואל",
+ "km": 9.1,
+ "also": [
+  "Prat-Peyrot",
+  "Mont Aigoual"
+ ],
+ "villages": [
+  "Meyrueis",
+  "Valleraugue"
+ ],
+ "web": "https://www.stationaltiaigoual.com/",
+ "middle": [
+  44.119,
+  3.54976
+ ],
+ "heights_m": [
+  1285.5,
+  1467.6
+ ],
+ "box": {
+  "south": 44.1141,
+  "north": 44.1239,
+  "west": 3.5403,
+  "east": 3.5592
+ },
+ "lifts": [
+  {
+   "name": "Tindelles 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 790,
+   "from_m": 1289,
+   "to_m": 1465,
+   "a": [
+    44.12352,
+    3.5453
+   ],
+   "b": [
+    44.11745,
+    3.54116
+   ]
+  },
+  {
+   "name": "Tindelles 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 785,
+   "from_m": 1289,
+   "to_m": 1466,
+   "a": [
+    44.12348,
+    3.54536
+   ],
+   "b": [
+    44.11745,
+    3.54124
+   ]
+  },
+  {
+   "name": "Source de l'Hérault 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 654,
+   "from_m": 1411,
+   "to_m": 1467,
+   "a": [
+    44.11664,
+    3.54984
+   ],
+   "b": [
+    44.11739,
+    3.54185
+   ]
+  },
+  {
+   "name": "Source de l'Hérault 3",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 642,
+   "from_m": 1411,
+   "to_m": 1468,
+   "a": [
+    44.11657,
+    3.54984
+   ],
+   "b": [
+    44.11732,
+    3.54201
+   ]
+  },
+  {
+   "name": "Ermitage 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 518,
+   "from_m": 1377,
+   "to_m": 1458,
+   "a": [
+    44.1144,
+    3.54928
+   ],
+   "b": [
+    44.11685,
+    3.54378
+   ]
+  },
+  {
+   "name": "Brèze",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 509,
+   "from_m": 1286,
+   "to_m": 1438,
+   "a": [
+    44.12143,
+    3.55282
+   ],
+   "b": [
+    44.12134,
+    3.55918
+   ]
+  },
+  {
+   "name": "Cougourles 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 493,
+   "from_m": 1295,
+   "to_m": 1448,
+   "a": [
+    44.12093,
+    3.54958
+   ],
+   "b": [
+    44.11733,
+    3.54599
+   ]
+  },
+  {
+   "name": "Cougourles 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 493,
+   "from_m": 1295,
+   "to_m": 1448,
+   "a": [
+    44.12097,
+    3.54951
+   ],
+   "b": [
+    44.11736,
+    3.54593
+   ]
+  },
+  {
+   "name": "Ermitage 3",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 444,
+   "from_m": 1411,
+   "to_m": 1468,
+   "a": [
+    44.11418,
+    3.54526
+   ],
+   "b": [
+    44.11708,
+    3.54168
+   ]
+  },
+  {
+   "name": "Ermitage 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 429,
+   "from_m": 1410,
+   "to_m": 1468,
+   "a": [
+    44.11476,
+    3.54609
+   ],
+   "b": [
+    44.1171,
+    3.54183
+   ]
+  },
+  {
+   "name": "Grand Prat Peyrot",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 424,
+   "from_m": 1291,
+   "to_m": 1414,
+   "a": [
+    44.12099,
+    3.55095
+   ],
+   "b": [
+    44.11718,
+    3.55079
+   ]
+  },
+  {
+   "name": "Source de l'Hérault 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 222,
+   "from_m": 1412,
+   "to_m": 1436,
+   "a": [
+    44.11669,
+    3.54984
+   ],
+   "b": [
+    44.11659,
+    3.54706
+   ]
+  }
+ ],
+ "runs": []
+}

@@ -1,0 +1,639 @@
+{
+ "key": "orcieres",
+ "id": "9b9844341ed6",
+ "title": "Orcières Merlette – Serre Eyraud",
+ "he": "אורסייר מרלט",
+ "km": 56.3,
+ "also": [
+  "Orcières Merlette",
+  "Serre Eyraud",
+  "אורסייר מרלט",
+  "Orcières",
+  "Orcières 1850",
+  "Merlette",
+  "Champsaur"
+ ],
+ "villages": [
+  "Champoléon",
+  "Orcières"
+ ],
+ "web": "https://orcieres.com/",
+ "middle": [
+  44.70108,
+  6.31398
+ ],
+ "heights_m": [
+  1462.3,
+  2731.8
+ ],
+ "box": {
+  "south": 44.6658,
+  "north": 44.7364,
+  "west": 6.2756,
+  "east": 6.3524
+ },
+ "lifts": [
+  {
+   "name": "Telemix de Rocherousse",
+   "ref": null,
+   "type": "mixed_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 2313,
+   "from_m": 1846,
+   "to_m": 2286,
+   "a": [
+    44.69728,
+    6.3258
+   ],
+   "b": [
+    44.71737,
+    6.33322
+   ]
+  },
+  {
+   "name": "Muande",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1982,
+   "from_m": 1827,
+   "to_m": 2467,
+   "a": [
+    44.69768,
+    6.32259
+   ],
+   "b": [
+    44.71123,
+    6.30635
+   ]
+  },
+  {
+   "name": "Gnourou",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1612,
+   "from_m": 2345,
+   "to_m": 2731,
+   "a": [
+    44.7199,
+    6.3515
+   ],
+   "b": [
+    44.73438,
+    6.35187
+   ]
+  },
+  {
+   "name": "Estaris",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1486,
+   "from_m": 2286,
+   "to_m": 2581,
+   "a": [
+    44.71826,
+    6.33289
+   ],
+   "b": [
+    44.72936,
+    6.34332
+   ]
+  },
+  {
+   "name": "Drouvet 2",
+   "ref": null,
+   "type": "mixed_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1475,
+   "from_m": 2095,
+   "to_m": 2639,
+   "a": [
+    44.70782,
+    6.3176
+   ],
+   "b": [
+    44.72107,
+    6.31774
+   ]
+  },
+  {
+   "name": "Croze des Hommes",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1142,
+   "from_m": 2289,
+   "to_m": 2638,
+   "a": [
+    44.71783,
+    6.33189
+   ],
+   "b": [
+    44.72098,
+    6.31814
+   ]
+  },
+  {
+   "name": "Drouvet 1",
+   "ref": null,
+   "type": "mixed_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1129,
+   "from_m": 1829,
+   "to_m": 2089,
+   "a": [
+    44.69776,
+    6.32279
+   ],
+   "b": [
+    44.70721,
+    6.3176
+   ]
+  },
+  {
+   "name": "Botte Croze",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1097,
+   "from_m": 2025,
+   "to_m": 2303,
+   "a": [
+    44.70322,
+    6.32493
+   ],
+   "b": [
+    44.71271,
+    6.32387
+   ]
+  },
+  {
+   "name": "Croix de Louret",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1046,
+   "from_m": 1601,
+   "to_m": 1990,
+   "a": [
+    44.6749,
+    6.28829
+   ],
+   "b": [
+    44.66636,
+    6.28346
+   ]
+  },
+  {
+   "name": "Meollion 1",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 954,
+   "from_m": 2099,
+   "to_m": 2458,
+   "a": [
+    44.70769,
+    6.31678
+   ],
+   "b": [
+    44.71199,
+    6.30664
+   ]
+  },
+  {
+   "name": "Meollion 2",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 953,
+   "from_m": 2099,
+   "to_m": 2458,
+   "a": [
+    44.70776,
+    6.31684
+   ],
+   "b": [
+    44.71205,
+    6.3067
+   ]
+  },
+  {
+   "name": "Louret",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 613,
+   "from_m": 1467,
+   "to_m": 1655,
+   "a": [
+    44.67756,
+    6.27588
+   ],
+   "b": [
+    44.67365,
+    6.28131
+   ]
+  },
+  {
+   "name": "Manrouse",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 529,
+   "from_m": 2280,
+   "to_m": 2493,
+   "a": [
+    44.7169,
+    6.33286
+   ],
+   "b": [
+    44.71669,
+    6.32629
+   ]
+  },
+  {
+   "name": "Charpenet",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 478,
+   "from_m": 1980,
+   "to_m": 2091,
+   "a": [
+    44.70321,
+    6.31909
+   ],
+   "b": [
+    44.70728,
+    6.31736
+   ]
+  },
+  {
+   "name": "Soleil",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 369,
+   "from_m": 1829,
+   "to_m": 1967,
+   "a": [
+    44.69453,
+    6.31616
+   ],
+   "b": [
+    44.69762,
+    6.31447
+   ]
+  },
+  {
+   "name": "Torrent",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 190,
+   "from_m": 2278,
+   "to_m": 2301,
+   "a": [
+    44.71643,
+    6.33435
+   ],
+   "b": [
+    44.71756,
+    6.33615
+   ]
+  },
+  {
+   "name": "Rocher",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 184,
+   "from_m": 1848,
+   "to_m": 1886,
+   "a": [
+    44.69736,
+    6.32523
+   ],
+   "b": [
+    44.69899,
+    6.32564
+   ]
+  },
+  {
+   "name": "École",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 168,
+   "from_m": 1462,
+   "to_m": 1481,
+   "a": [
+    44.67814,
+    6.27611
+   ],
+   "b": [
+    44.67793,
+    6.27822
+   ]
+  },
+  {
+   "name": "Schusseis 2",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 163,
+   "from_m": 2094,
+   "to_m": 2116,
+   "a": [
+    44.70781,
+    6.31829
+   ],
+   "b": [
+    44.70926,
+    6.31798
+   ]
+  },
+  {
+   "name": "Schusseis 1",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 163,
+   "from_m": 2094,
+   "to_m": 2117,
+   "a": [
+    44.70782,
+    6.31835
+   ],
+   "b": [
+    44.70927,
+    6.31804
+   ]
+  },
+  {
+   "name": "Tapis de l'Étoile",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 159,
+   "from_m": 1827,
+   "to_m": 1854,
+   "a": [
+    44.69735,
+    6.32177
+   ],
+   "b": [
+    44.69866,
+    6.32095
+   ]
+  },
+  {
+   "name": "Snowpark",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 157,
+   "from_m": 2293,
+   "to_m": 2341,
+   "a": [
+    44.71858,
+    6.33531
+   ],
+   "b": [
+    44.71867,
+    6.33728
+   ]
+  },
+  {
+   "name": "Trait d'Union",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 141,
+   "from_m": 1847,
+   "to_m": 1862,
+   "a": [
+    44.69868,
+    6.32257
+   ],
+   "b": [
+    44.69866,
+    6.32434
+   ]
+  },
+  {
+   "name": "Lutins",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 133,
+   "from_m": 1848,
+   "to_m": 1869,
+   "a": [
+    44.69736,
+    6.32517
+   ],
+   "b": [
+    44.69856,
+    6.32524
+   ]
+  },
+  {
+   "name": "Les Marches",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 112,
+   "from_m": 2065,
+   "to_m": 2098,
+   "a": [
+    44.69972,
+    6.30476
+   ],
+   "b": [
+    44.69895,
+    6.30567
+   ]
+  },
+  {
+   "name": "Fontainon",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 98,
+   "from_m": 2286,
+   "to_m": 2293,
+   "a": [
+    44.71825,
+    6.33403
+   ],
+   "b": [
+    44.71874,
+    6.33505
+   ]
+  },
+  {
+   "name": "jardin des neiges",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 80,
+   "from_m": 1804,
+   "to_m": 1813,
+   "a": [
+    44.69765,
+    6.32991
+   ],
+   "b": [
+    44.69837,
+    6.32982
+   ]
+  },
+  {
+   "name": "Clot",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 56,
+   "from_m": 1802,
+   "to_m": 1806,
+   "a": [
+    44.69754,
+    6.32995
+   ],
+   "b": [
+    44.69707,
+    6.32975
+   ]
+  },
+  {
+   "name": "ESF",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 20,
+   "from_m": 1806,
+   "to_m": 1808,
+   "a": [
+    44.69745,
+    6.32935
+   ],
+   "b": [
+    44.69737,
+    6.32912
+   ]
+  }
+ ],
+ "runs": [
+  "1 Le Baby (novice)",
+  "5 Les Champs Longs (intermediate)",
+  "6 Le Chamois (advanced)",
+  "7 La Croix du Lauzet (intermediate)",
+  "8 La Recula (intermediate)",
+  "9 La Tetras (advanced)",
+  "Baniols (easy)",
+  "Bartavelle (intermediate)",
+  "Botte Croze (easy)",
+  "Bêche (advanced)",
+  "Camille Ricou (intermediate)",
+  "Chamois (advanced)",
+  "Chardonnets (easy)",
+  "Charpenet (easy)",
+  "Favue (intermediate)",
+  "Freissinières (easy)",
+  "La Marmotte (novice)",
+  "Le Goulet (easy)",
+  "Le Gourou (intermediate)",
+  "Le Méollion (intermediate)",
+  "Les Bois (easy)",
+  "Les Bouquetins (easy)",
+  "Les Clots (intermediate)",
+  "Les Crêtes (intermediate)",
+  "Les Gendarmes (intermediate)",
+  "Les Hommes (advanced)",
+  "Les Hommes (intermediate)",
+  "Les Jalabres (intermediate)",
+  "Les Lauzières (intermediate)",
+  "Les Marches (intermediate)",
+  "Les Portettes (advanced)",
+  "Les Provençaux (intermediate)",
+  "Les Pépés (easy)",
+  "Les Vallons (easy)",
+  "Les Vallons Jartoux (intermediate)",
+  "Lutins (novice)",
+  "Manrouse (intermediate)",
+  "Montagnou (easy)",
+  "Mézelle (easy)",
+  "Piste de La Marmotte (Milka) (novice)",
+  "Piste du Gnourou (easy)",
+  "Py-Marty (easy)",
+  "Rochasson (intermediate)",
+  "Rocher (novice)",
+  "Rocher blanc (advanced)",
+  "Sirac (advanced)",
+  "Sirènes (easy)",
+  "Torrent (novice)",
+  "Tranquilité (novice)"
+ ]
+}

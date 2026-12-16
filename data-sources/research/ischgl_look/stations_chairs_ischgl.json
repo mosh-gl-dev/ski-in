@@ -1,0 +1,1636 @@
+{
+ "topic": "stations_chairs_ischgl: bottom and top stations, chairs and towers of every chairlift and surface lift on the Ischgl (Austrian) side - B1-B10, C1-C5, D1-D2",
+ "researched": "2026-12-15",
+ "method": "Read the existing research files (lifts_a.json, lifts_a_verify.json) first. Coordinates: end nodes of the aerialway ways in the OpenStreetMap dump on disk (bottom = lower end), cross-checked against the station markers of the remontees-mecaniques.net report maps. footprint_m: oriented bounding box [length, width] of the OSM building polygon nearest to the station end; null where OSM has no polygon or only a pre-rebuild one. Look: 15 remontees-mecaniques.net photo reports were downloaded and their photos viewed as contact sheets, plus ischgl.com images (construction blog, drone photo of 27 Nov 2026), lift-world.info photos of the new Hoellkarbahn and the Greitspitzlift, and skiresort.com renderings. evidence = \"photo\" when the look was read from photos, \"text\" when only written sources, \"both\" when both. photo_year = year of the newest photo used for that item; many white-generation stations only have 2008-2014 photos and say so. Hex colours are best guesses by eye. Lengths and bearings quoted as \"computed\" come from the two end coordinates. Names are written without umlauts (Hoellboden = Hoellboden with o-umlaut, etc.). For each lift there is a bottom item, a top item and (for chairlifts and B4) a third item for chairs/towers.",
+ "items": [
+  {
+   "name": "Velillbahn - bottom station (Idalp)",
+   "ref": "B1",
+   "kind": "chairlift station, bottom, DRIVE; 1995-generation Doppelmayr UNI machinery hidden in a half-buried glass hall",
+   "lat": 46.9824485,
+   "lon": 10.3191003,
+   "footprint_m": [
+    23,
+    18
+   ],
+   "floors": 1,
+   "shape": "No hood is visible. The station is half buried; its front is a quarter-circle glazed conservatory (steel-frame glass arch) with a wood-shingled upper wall above the entrance.",
+   "walls": {
+    "desc": "steel-and-glass arch front (grey frame, clear glass); upper wall of brown wood shingles; dark sign panel over the entrance",
+    "hex": "#6f5238"
+   },
+   "roof": {
+    "desc": "curved glass arch on steel ribs, snow on the buried part",
+    "shape": "quarter-barrel",
+    "hex": "#8fa3ad"
+   },
+   "materials": "steel frame, glass, wood shingles, earth/snow bank",
+   "signs": "Dark sign with white \"VELILL B1 2.321m-2.601m\" and the red ISCHGL logo. A cartoon crocodile figure (kids area mascot) stood at the entrance in the 2013 photos - not confirmed for today.",
+   "surroundings": "On the Idalp plateau. The ski-school / test-centre building (white base, dark shingled upper floor) is immediately west; the bottom of practice drag B6 is squeezed between the two (24 m west of this point). Idalp-Panorama restaurant about 120 m west.",
+   "details": "Drive is here. Chair garage inside the station at ground level. Red entry gates; green/dark loading carpet (2013 photos). A 2025 photo taken for the B6 report shows the hall unchanged. Computed from the two end coordinates: horizontal length about 1460 m, compass bearing of the uphill direction about 63 deg.",
+   "model_hint": "A box 23 x 18 m sunk into a snow mound, with a quarter-cylinder of glass as its front and a brown shingle band with a dark sign above the door. Do not put a hood on it.",
+   "evidence": "both",
+   "photo_year": 2025,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-velillbahn-doppelmayr-5257.html (photos 2013)",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tke-ubungslift-velill-doppelmayr-9077.html (photos 2025, hall visible in the background)",
+    "https://lift-world.info/en/lifts/136/datas.htm",
+    "OpenStreetMap dump on disk: data-sources/osm/ischgl.json (line way 22995191; building way 246649570 = 23x18 m)"
+   ]
+  },
+  {
+   "name": "Velillbahn - top station",
+   "ref": "B1",
+   "kind": "chairlift station, top, return + tension; classic Doppelmayr UNI hood (1995 generation)",
+   "lat": 46.9883281,
+   "lon": 10.336289,
+   "footprint_m": [
+    22,
+    9
+   ],
+   "floors": 1,
+   "shape": "Classic UNI hood: a long white \"boat\" with one continuous dark window band along each side, standing on ONE grey tubular column.",
+   "walls": {
+    "desc": "white shell, continuous dark (near black) window band, thin red stripe",
+    "hex": "#f2f2f0"
+   },
+   "roof": {
+    "desc": "white, flat-topped, usually snow covered",
+    "shape": "flat/boat",
+    "hex": "#f2f2f0"
+   },
+   "materials": "white shell, dark glazing, galvanised steel column",
+   "signs": "\"VELILL B1\" in black letters on the hood.",
+   "surroundings": "Stands alone on open snow; a small white container-type hut (OSM 6 x 6 m) beside it; timber rail fence around the unloading area.",
+   "details": "Tension station. Red cable trumpets on the valley face. No garage here. Only 2013 close-ups exist - colours may have aged but no rebuild is reported.",
+   "model_hint": "White box 22 x 9 x 4 m with a black window stripe on a single grey cylinder; two small red cones on the downhill face; a white 6 m cube beside it.",
+   "evidence": "photo",
+   "photo_year": 2013,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-velillbahn-doppelmayr-5257.html (photos 2013)",
+    "OpenStreetMap dump on disk: data-sources/osm/ischgl.json (building ways 246649552 = 22x9 m and 246649596 = 6x6 m)"
+   ]
+  },
+  {
+   "name": "Velillbahn - chairs and towers",
+   "ref": "B1",
+   "kind": "chairlift vehicles and line (6-seat bubble chair)",
+   "lat": 46.985388,
+   "lon": 10.327695,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "6-seat bubble chairs, 87 chairs, 13 towers.",
+   "walls": {
+    "desc": "grey galvanised frame and hanger; dark-blue seat pads; white seat-shell underside",
+    "hex": "#2a3f8f"
+   },
+   "roof": {
+    "desc": "bubble clear to light smoke-grey (no colour tint)",
+    "shape": "bubble",
+    "hex": "#6f747a"
+   },
+   "materials": "galvanised steel, acrylic bubble",
+   "signs": "no backrest print seen",
+   "surroundings": "Practice drag B6 runs beside the first part of the line. (lat/lon of this item = midpoint of the line, computed.)",
+   "details": "Towers: plain grey galvanised round tubes with T-heads. Route unchanged versus OSM. Seat colours are from 2013 photos.",
+   "model_hint": "Grey hanger, blue bench with white underside, grey-clear bubble.",
+   "evidence": "both",
+   "photo_year": 2013,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-velillbahn-doppelmayr-5257.html",
+    "https://lift-world.info/en/lifts/136/datas.htm"
+   ]
+  },
+  {
+   "name": "Flimjochbahn - bottom station (Idalp)",
+   "ref": "B2",
+   "kind": "chairlift station, bottom, TENSION; Doppelmayr UNI-G Vision hood (\"Ischgl Look\")",
+   "lat": 46.9813962,
+   "lon": 10.3165843,
+   "footprint_m": [
+    26,
+    11
+   ],
+   "floors": 2,
+   "shape": "Doppelmayr UNI-G \"Vision\" hood in the \"Ischgl Look\": same barrel shape as the white UNI-G but black, with end caps whose outline is pinched in the middle like a bow-tie. Attached to an anthracite panel-clad building; a chair garage and a snow-groomer garage lie UNDER the station and are reached by a ramp.",
+   "walls": {
+    "desc": "black hood with pinched black end face, silver underside, thin red stripe; anthracite facade panels on the building",
+    "hex": "#1c1c1e"
+   },
+   "roof": {
+    "desc": "black / dark smoked barrel",
+    "shape": "barrel",
+    "hex": "#1c1c1e"
+   },
+   "materials": "black hood shell, silver steel underside, anthracite facade panels, concrete garage below",
+   "signs": "On the end face in white: arch logo, \"FLIMJOCH B2\" with \"2.752m / 2.298m\", and the red ISCHGL logo.",
+   "surroundings": "About 30 m north-east of the Idjochbahn B3 base; both lines leave side by side towards the east. Alpenhaus restaurant about 90 m north-west.",
+   "details": "Tension at the bottom, drive at the top. Garage below the station (ramp). Height-adjustable loading carpet. Computed from the two end coordinates: horizontal length about 1758 m, compass bearing of the uphill direction about 95 deg.",
+   "model_hint": "Black half-cylinder 26 x 11 m on a silver tray, one end stuck into an anthracite box, all on a concrete plinth that is open on the downhill side (garage).",
+   "evidence": "both",
+   "photo_year": 2017,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-flimjochbahn-doppelmayr-6205.html (photos 2017)",
+    "https://lift-world.info/en/lifts/18188/datas.htm",
+    "OpenStreetMap dump on disk: data-sources/osm/ischgl.json (line way 22995115; building way 921333614 = 26x11 m)"
+   ]
+  },
+  {
+   "name": "Flimjochbahn - top station (Viderjoch, Swiss border)",
+   "ref": "B2",
+   "kind": "chairlift station, top, DRIVE; Vision hood projecting from a closed hall",
+   "lat": 46.9799558,
+   "lon": 10.3396351,
+   "footprint_m": [
+    27,
+    12
+   ],
+   "floors": 1,
+   "shape": "A flat anthracite box hall (OSM 21 x 10 m) closes the unloading area; the black Vision hood (OSM 27 x 12 m) projects from it towards the valley. Two exit doors, one at the side and one at the rear, used according to the wind.",
+   "walls": {
+    "desc": "anthracite facade panels; one side wall of mirror glass",
+    "hex": "#3a3d40"
+   },
+   "roof": {
+    "desc": "flat on the hall; black barrel on the hood",
+    "shape": "flat + barrel",
+    "hex": "#1c1c1e"
+   },
+   "materials": "facade panels, mirror glass, adjustable concrete base (permafrost)",
+   "signs": "Big white letters \"FLIMJOCH B2\" directly on the anthracite hall.",
+   "surroundings": "On the border ridge; the top station of the Swiss Flimsattelbahn N1 is 52 m east. A mobile-phone mast stands behind the hall.",
+   "details": "Drive station. The station sits on an adjustable concrete base because of permafrost.",
+   "model_hint": "Dark grey box 21 x 10 x 6 m with white letters, a black half-cylinder sticking out of one end, a mirror-glass side, a thin mast behind.",
+   "evidence": "both",
+   "photo_year": 2017,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-flimjochbahn-doppelmayr-6205.html (photos 2017)",
+    "OpenStreetMap dump on disk: data-sources/osm/ischgl.json (building ways 921333615 = 27x12 m and 921333616 = 21x10 m)"
+   ]
+  },
+  {
+   "name": "Flimjochbahn - chairs and towers",
+   "ref": "B2",
+   "kind": "chairlift vehicles and line (8-seat bubble chair)",
+   "lat": 46.980676,
+   "lon": 10.32811,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "8-seat bubble chairs, 87 chairs, 18 towers (numbered up to 16).",
+   "walls": {
+    "desc": "all-black frame and hanger, black seats, red strip along the top of the backrest",
+    "hex": "#1c1c1e"
+   },
+   "roof": {
+    "desc": "clear bubble",
+    "shape": "bubble",
+    "hex": "#8a8f94"
+   },
+   "materials": "black-painted steel",
+   "signs": "\"FLIMJOCH B2\" on the back of the chair",
+   "surroundings": "Since 2025 the new Hoellbodenbahn C1 passes OVER this line; C1 tower 11 is shared with the Flimjochbahn. (lat/lon of this item = midpoint of the line, computed.)",
+   "details": "Towers grey galvanised tubes. Route unchanged versus OSM. A 2023 Wikimedia Commons photo (seen by the earlier verification pass) confirms black chairs with red.",
+   "model_hint": "Black chair with a red stripe on the back, clear bubble.",
+   "evidence": "both",
+   "photo_year": 2017,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-flimjochbahn-doppelmayr-6205.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-hollboden-doppelmayr-9371.html (shared towers)",
+    "https://lift-world.info/en/lifts/18188/datas.htm"
+   ]
+  },
+  {
+   "name": "Idjochbahn - bottom station (Idalp)",
+   "ref": "B3",
+   "kind": "chairlift station, bottom, TENSION; white Doppelmayr UNI-G attached to a large hall",
+   "lat": 46.9811676,
+   "lon": 10.3163867,
+   "footprint_m": [
+    46,
+    16
+   ],
+   "floors": 2,
+   "shape": "White UNI-G hood running alongside / out of a large white hall with a shallow mono-pitch roof. The hall has strip windows and round porthole windows; a glazed steel-and-glass garage wing and white service buildings adjoin.",
+   "walls": {
+    "desc": "white hall with strip windows and round portholes; white hood with dark glazing",
+    "hex": "#f2f2f0"
+   },
+   "roof": {
+    "desc": "shallow mono-pitch snow roof on the hall; dark-blue glazed band on the hood",
+    "shape": "mono-pitch + barrel",
+    "hex": "#8d9296"
+   },
+   "materials": "white rendered/panelled hall, steel-and-glass garage wing",
+   "signs": "\"IDJOCH B3\" sign; a big piste-map / LED information board on the hall.",
+   "surroundings": "About 30 m south-west of the Flimjochbahn B2 base. A hangar (OSM 32 x 30 m) is 60 m south. Alpenhaus restaurant about 100 m north.",
+   "details": "Chair garage at the base (hall, OSM way 246649551 = 43 x 35 m). Red entry gates. Photos are about 2014; the earlier verification pass found a 2023 Commons photo of the TOP station only. Computed from the two end coordinates: horizontal length about 1747 m, compass bearing of the uphill direction about 110 deg.",
+   "model_hint": "White wedge-roofed hall about 43 x 35 m with portholes, and a white half-cylinder with a dark top stripe leaving its east side.",
+   "evidence": "photo",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-idjochbahn-doppelmayr-954.html (photos about 2014)",
+    "https://lift-world.info/en/lifts/16/datas.htm",
+    "OpenStreetMap dump on disk: data-sources/osm/ischgl.json (line way 22995110; building ways 921333613 = 46x16 m, 246649674 = 21x10 m, 246649551 = 43x35 m)"
+   ]
+  },
+  {
+   "name": "Idjochbahn - top station (Idjoch, border ridge)",
+   "ref": "B3",
+   "kind": "chairlift station, top, DRIVE; white UNI-G hood",
+   "lat": 46.9757818,
+   "lon": 10.3379882,
+   "footprint_m": [
+    25,
+    10
+   ],
+   "floors": 1,
+   "shape": "White Doppelmayr UNI-G hood: rounded barrel cross-section, flat end face with a wide dark window, about 4-5 m tall, carried above the snow on a central pier.",
+   "walls": {
+    "desc": "white shell, dark glazed end, thin red stripe",
+    "hex": "#f2f2f0"
+   },
+   "roof": {
+    "desc": "dark-blue glazed roof band between white edges",
+    "shape": "barrel",
+    "hex": "#1b2440"
+   },
+   "materials": "white shell, tinted glazing; hut of stone and timber",
+   "signs": "\"IDJOCH B3\" on the hood.",
+   "surroundings": "Operator hut with grey stone base and timber roof (OSM 7 x 4 m). Orange windbreak net on a timber fence. The top of the Swiss Viderjochbahn 2 is 70 m south-south-west; the bottom of T-bar B4 is about 170 m south-west.",
+   "details": "Drive station. Trumpets were ORANGE in the 2014 photos and RED in the 2023 Commons photo (use red). Three tubular towers (17a, 17b, 17c) stand directly in front.",
+   "model_hint": "White rounded box 25 x 10 x 4.5 m with dark glass top on a grey pier; small stone-and-timber hut; three grey poles in front.",
+   "evidence": "photo",
+   "photo_year": 2023,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-idjochbahn-doppelmayr-954.html (photos about 2014)",
+    "https://commons.wikimedia.org/wiki/File:Idjochbahn_Bergstion,_Ischgl,_2023.jpg (2023; reported by the earlier verify file, not re-opened in this pass)",
+    "OpenStreetMap dump on disk: data-sources/osm/ischgl.json (building ways 138957570 = 25x10 m, 138957644 = 7x4 m)"
+   ]
+  },
+  {
+   "name": "Idjochbahn - chairs and towers",
+   "ref": "B3",
+   "kind": "chairlift vehicles and line (8-seat chair, mixed fleet)",
+   "lat": 46.978475,
+   "lon": 10.327187,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "8-seat chairs: 61 with bubble plus 20 \"wind chairs\" WITHOUT bubble that have perforated dark-blue backs; 19 towers.",
+   "walls": {
+    "desc": "grey galvanised frame, blue seat pads",
+    "hex": "#2a3f8f"
+   },
+   "roof": {
+    "desc": "clear / light-smoke bubble on 61 of the 81 chairs",
+    "shape": "bubble",
+    "hex": "#6f747a"
+   },
+   "materials": "galvanised steel",
+   "signs": "none seen",
+   "surroundings": "Since 2025 the Hoellbodenbahn C1 passes over this line; C1 tower 10 is shared with the Idjochbahn. (lat/lon of this item = midpoint of the line, computed.)",
+   "details": "Towers grey galvanised tubes. The mixed fleet (about every fourth chair open) is a visible trait. Seat colour from about-2014 photos.",
+   "model_hint": "Silver frame, blue bench, grey bubble; every fourth chair without bubble.",
+   "evidence": "both",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-idjochbahn-doppelmayr-954.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-hollboden-doppelmayr-9371.html (shared tower)",
+    "https://lift-world.info/en/lifts/16/datas.htm"
+   ]
+  },
+  {
+   "name": "Greitspitzlift - bottom station",
+   "ref": "B4",
+   "kind": "T-bar drive station, open air (no building)",
+   "lat": 46.974864,
+   "lon": 10.3362354,
+   "footprint_m": [
+    4,
+    4
+   ],
+   "floors": 1,
+   "shape": "Grey steel pedestal drive unit with a RED horizontal bull wheel on top; a white container hut beside it; steel queue rails.",
+   "walls": {
+    "desc": "grey painted steel pedestal; white container",
+    "hex": "#9aa0a6"
+   },
+   "roof": {
+    "desc": "the red bull wheel",
+    "shape": "disc",
+    "hex": "#d0121a"
+   },
+   "materials": "steel, concrete footing",
+   "signs": "Blue sign \"Greitspitzlift 2750m-2870m B4\".",
+   "surroundings": "Just below the Idjoch, about 170 m south-west of the Idjochbahn B3 top station.",
+   "details": "Towers are grey lattice / L-shaped portal masts. The track BENDS at tower 5 (remontees-mecaniques marker 46.9731645, 10.3346613) where a red deflection wheel sits. OSM tags it t-bar with 3 nodes. Computed from the two end coordinates: horizontal length about 535 m, compass bearing of the uphill direction about 199 deg.",
+   "model_hint": "Grey post 1.5 x 1.5 x 4 m with a flat red disc on top, a white container and a blue sign.",
+   "evidence": "photo",
+   "photo_year": 2023,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tke2-greitspitzlift-doppelmayr-970.html (photos Feb 2014)",
+    "https://lift-world.info/media/lifts/photos/7/0/7/3/0/70730-m.jpg (about 2023)",
+    "https://lift-world.info/en/lifts/1126/datas.htm",
+    "OpenStreetMap dump on disk: data-sources/osm/ischgl.json (line way 32345117; hut way 655353043 = 4x4 m)"
+   ]
+  },
+  {
+   "name": "Greitspitzlift - top station (Greitspitz ridge)",
+   "ref": "B4",
+   "kind": "T-bar return station with counterweight",
+   "lat": 46.9703142,
+   "lon": 10.333962,
+   "footprint_m": [
+    4,
+    3
+   ],
+   "floors": 1,
+   "shape": "Lattice return frame with several red sheaves standing on rock; concrete counterweight block; the track ends on a timber plank ramp with timber side walls.",
+   "walls": {
+    "desc": "grey lattice steel; weathered timber ramp",
+    "hex": "#9aa0a6"
+   },
+   "roof": {
+    "desc": "none",
+    "shape": "none",
+    "hex": null
+   },
+   "materials": "steel lattice, timber planks, concrete block, rock",
+   "signs": null,
+   "surroundings": "28 m north-west of the top station of the Swiss Greitspitzbahn O1 (OSM building 23 x 18 m).",
+   "details": "Small hut 4 x 3 m (OSM). remontees-mecaniques puts the top marker at 46.969952, 10.333862 (about 40 m from the OSM end).",
+   "model_hint": "Two thin grey posts with red discs, a wooden ramp leading up, a grey cube behind.",
+   "evidence": "photo",
+   "photo_year": 2023,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tke2-greitspitzlift-doppelmayr-970.html (photos Feb 2014)",
+    "https://lift-world.info/media/lifts/photos/7/0/7/3/2/70732-m.jpg",
+    "OpenStreetMap dump on disk: data-sources/osm/ischgl.json (hut way 246649593 = 4x3 m)"
+   ]
+  },
+  {
+   "name": "Greitspitzlift - T-bars and towers",
+   "ref": "B4",
+   "kind": "surface lift vehicles and line",
+   "lat": 46.9731645,
+   "lon": 10.3346613,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "2-person T-bars on a line with one bend.",
+   "walls": {
+    "desc": "orange pole, black grip / spring box, black T-bar",
+    "hex": "#f08a1c"
+   },
+   "roof": null,
+   "materials": "steel",
+   "signs": null,
+   "surroundings": "lat/lon of this item = the bend point at tower 5 from the remontees-mecaniques map.",
+   "details": "Grey lattice / L-shaped portal towers; red deflection wheel at the bend.",
+   "model_hint": "Thin grey masts and a cable with orange sticks; one kink in the line.",
+   "evidence": "photo",
+   "photo_year": 2023,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tke2-greitspitzlift-doppelmayr-970.html",
+    "https://lift-world.info/media/lifts/photos/7/0/7/3/1/70731-m.jpg",
+    "https://www.remontees-mecaniques.net/ajax/manuallyLoadReportageCarte.php (map fragment of the same report: station markers)"
+   ]
+  },
+  {
+   "name": "Sonnenbahn - bottom station (Idalp north)",
+   "ref": "B5",
+   "kind": "chairlift station, bottom, DRIVE; Doppelmayr UNI-G Vision hood",
+   "lat": 46.9833177,
+   "lon": 10.3166783,
+   "footprint_m": null,
+   "floors": 1,
+   "shape": "Doppelmayr UNI-G \"Vision\" hood in the \"Ischgl Look\": same barrel shape as the white UNI-G but black, with end caps whose outline is pinched in the middle like a bow-tie. Stands free, immediately in front (south-east) of the white Gratbahn B8 base.",
+   "walls": {
+    "desc": "dark navy / black hood with blue-reflecting glazing and a red stripe",
+    "hex": "#161a2c"
+   },
+   "roof": {
+    "desc": "dark blue-black glazed barrel",
+    "shape": "barrel",
+    "hex": "#1b2440"
+   },
+   "materials": "dark hood shell and glazing; operator hut clad in grey stone",
+   "signs": "End face: white arch logo, \"SONNENBAHN B5\", ISCHGL logo. Black gantry with an LED screen in front.",
+   "surroundings": "19 m from the Gratbahn B8 base. The Silvrettabahn / Fimbabahn top station is about 100 m south-south-east.",
+   "details": "Drive at the bottom (tension at the top). Red entry gates. Grey stone-clad operator hut. No OSM building polygon for this station, so footprint is null (use the B8 size, about 24 x 9 m, as a guide). Computed from the two end coordinates: horizontal length about 663 m, compass bearing of the uphill direction about 65 deg.",
+   "model_hint": "Navy-black half-cylinder about 22 x 9 m with a red edge line; place it 19 m in front of the white B8 hood.",
+   "evidence": "both",
+   "photo_year": 2013,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-sonnenbahn-doppelmayr-4862.html (photos 14 Apr 2013)",
+    "https://lift-world.info/en/lifts/15497/datas.htm",
+    "OpenStreetMap dump on disk: data-sources/osm/ischgl.json (line way 142587944)"
+   ]
+  },
+  {
+   "name": "Sonnenbahn - top station",
+   "ref": "B5",
+   "kind": "chairlift station, top, TENSION; Vision hood with UNDERGROUND chair garage behind",
+   "lat": 46.9858594,
+   "lon": 10.324579,
+   "footprint_m": null,
+   "floors": 1,
+   "shape": "Vision hood, longer than a normal one, attached to a flat building that contains the underground garage. Unloading at 90 degrees.",
+   "walls": {
+    "desc": "dark navy/black hood; attached flat building clad in grey stone plus anthracite panels",
+    "hex": "#161a2c"
+   },
+   "roof": {
+    "desc": "dark glazed barrel; flat roof on the attached building",
+    "shape": "barrel + flat",
+    "hex": "#1b2440"
+   },
+   "materials": "hood shell, grey stone cladding, anthracite panels",
+   "signs": "\"SONNENBAHN B5\" on the hood.",
+   "surroundings": "The white Nachtweidebahn C4 top station is 42 m north-east.",
+   "details": "The only lift in this list whose chair garage is at the TOP: all 36 chairs park underground here. Red trumpets.",
+   "model_hint": "Navy half-cylinder running into a grey/anthracite box buried in the slope.",
+   "evidence": "both",
+   "photo_year": 2013,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-sonnenbahn-doppelmayr-4862.html (photos 14 Apr 2013)",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-nachtweidebahn-doppelmayr-4974.html"
+   ]
+  },
+  {
+   "name": "Sonnenbahn - chairs and towers",
+   "ref": "B5",
+   "kind": "chairlift vehicles and line (6-seat bubble chair)",
+   "lat": 46.984589,
+   "lon": 10.320629,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "6-seat bubble chairs, only 36 chairs, 7 towers.",
+   "walls": {
+    "desc": "black frame, black seats with a red headrest strip; seat fabric with a \"Sonnenbahn B5\" pattern",
+    "hex": "#1c1c1e"
+   },
+   "roof": {
+    "desc": "clear bubble",
+    "shape": "bubble",
+    "hex": "#8a8f94"
+   },
+   "materials": "black-painted steel",
+   "signs": "\"Sonnenbahn B5\" pattern on the seats",
+   "surroundings": "Short beginner lift above Idalp. (lat/lon of this item = midpoint of the line, computed.)",
+   "details": "Grey tubular towers. Route unchanged versus OSM.",
+   "model_hint": "Black chair with a red top strip.",
+   "evidence": "both",
+   "photo_year": 2013,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-sonnenbahn-doppelmayr-4862.html"
+   ]
+  },
+  {
+   "name": "Uebungslift Velill - bottom station",
+   "ref": "B6",
+   "kind": "platter (button) drag lift, DRIVE station. OSM tags it t-bar, photos show platters.",
+   "lat": 46.9824975,
+   "lon": 10.3187828,
+   "footprint_m": null,
+   "floors": 1,
+   "shape": "White glazed operator kiosk and a white steel drive portal; no building.",
+   "walls": {
+    "desc": "white steel portal, white kiosk with glass",
+    "hex": "#e6e7e5"
+   },
+   "roof": {
+    "desc": "none",
+    "shape": "none",
+    "hex": null
+   },
+   "materials": "steel",
+   "signs": null,
+   "surroundings": "Between the Velillbahn B1 base (24 m east) and the ski-school building (OSM 17 x 9 m, 15 m north-north-west). Red and yellow net fences along the queue lane.",
+   "details": "Drive at the bottom. Platters: orange pole with a black disc. Computed from the two end coordinates: horizontal length about 432 m, compass bearing of the uphill direction about 63 deg.",
+   "model_hint": "One white portal frame, a white 2 m cube, two rows of red-yellow net.",
+   "evidence": "photo",
+   "photo_year": 2025,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tke-ubungslift-velill-doppelmayr-9077.html (photos about Mar 2025)",
+    "OpenStreetMap dump on disk: data-sources/osm/ischgl.json (line way 142602715; ski-school building way 246649658)"
+   ]
+  },
+  {
+   "name": "Uebungslift Velill - top station",
+   "ref": "B6",
+   "kind": "platter lift return station",
+   "lat": 46.9842643,
+   "lon": 10.3238435,
+   "footprint_m": null,
+   "floors": 0,
+   "shape": "Lattice return frame with red sheaves and a counterweight.",
+   "walls": {
+    "desc": "grey galvanised lattice",
+    "hex": "#9aa0a6"
+   },
+   "roof": {
+    "desc": "red return wheel",
+    "shape": "disc",
+    "hex": "#d0121a"
+   },
+   "materials": "steel",
+   "signs": null,
+   "surroundings": "Open beginner slope beside the Velillbahn line.",
+   "details": "4 towers: grey tubes with T-heads and orange padding.",
+   "model_hint": "Grey beam on two legs with a red disc.",
+   "evidence": "photo",
+   "photo_year": 2025,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tke-ubungslift-velill-doppelmayr-9077.html (photos about Mar 2025)"
+   ]
+  },
+  {
+   "name": "Uebungslift Viderboeden - bottom station",
+   "ref": "B7",
+   "kind": "platter drag lift, DRIVE + hydraulic TENSION station",
+   "lat": 46.9813008,
+   "lon": 10.318961,
+   "footprint_m": null,
+   "floors": 1,
+   "shape": "Red bull wheel on a grey frame behind a low wall; white container hut.",
+   "walls": {
+    "desc": "low wall of grey timber and concrete; white container",
+    "hex": "#9a9c99"
+   },
+   "roof": {
+    "desc": "red bull wheel",
+    "shape": "disc",
+    "hex": "#d0121a"
+   },
+   "materials": "steel, concrete, timber",
+   "signs": "yellow warning sign",
+   "surroundings": "South-east part of the Idalp practice area. The covered conveyor B10 runs beside it. The former top-station building of the OLD Hoellbodenbahn (OSM way 246649556, 26 x 11 m, tagged razed) is about 20 m north; per remontees-mecaniques it remains as storage with its hood removed.",
+   "details": "Platters: orange pole, black disc. Computed from the two end coordinates: horizontal length about 237 m, compass bearing of the uphill direction about 95 deg.",
+   "model_hint": "Red disc on a grey frame behind a low grey wall, plus a white container.",
+   "evidence": "photo",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tke-viderboden-doppelmayr-5633.html (photos 10-11 Dec 2014)",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-hollboden-doppelmayr-9371.html",
+    "OpenStreetMap dump on disk: data-sources/osm/ischgl.json (line way 142602716)"
+   ]
+  },
+  {
+   "name": "Uebungslift Viderboeden - top station",
+   "ref": "B7",
+   "kind": "platter lift fixed return",
+   "lat": 46.9811095,
+   "lon": 10.322068,
+   "footprint_m": null,
+   "floors": 0,
+   "shape": "Simple return mast with a red wheel and a ladder.",
+   "walls": {
+    "desc": "grey steel",
+    "hex": "#9aa0a6"
+   },
+   "roof": {
+    "desc": "red wheel",
+    "shape": "disc",
+    "hex": "#d0121a"
+   },
+   "materials": "steel",
+   "signs": null,
+   "surroundings": "Open slope below the B2/B3 chair lines.",
+   "details": "4 towers.",
+   "model_hint": "Grey pole with a red disc.",
+   "evidence": "photo",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tke-viderboden-doppelmayr-5633.html (photos 10-11 Dec 2014)"
+   ]
+  },
+  {
+   "name": "Foerderband Viderboeden - bottom end",
+   "ref": "B10",
+   "kind": "covered conveyor (magic carpet) - lower portal",
+   "lat": 46.9812259,
+   "lon": 10.3192086,
+   "footprint_m": [
+    78,
+    3
+   ],
+   "floors": 1,
+   "shape": "A straight covered gallery: a tunnel of light timber arch ribs with clear glazing, open at both ends.",
+   "walls": {
+    "desc": "light timber arch ribs with clear panels",
+    "hex": "#c9a26b"
+   },
+   "roof": {
+    "desc": "clear glazing on timber ribs",
+    "shape": "barrel tunnel",
+    "hex": "#dfe9ee"
+   },
+   "materials": "timber ribs, clear glazing, rubber belt",
+   "signs": null,
+   "surroundings": "Runs beside drag lift B7, starting next to its bottom station.",
+   "details": "Seen only in ONE 2014 photo (taken for the B7 report); skiresort.com still lists it as \"people mover with cover\". Width 3 m is an eye estimate; length 78 m is measured on the OSM way. Computed from the two end coordinates: horizontal length about 78 m, compass bearing of the uphill direction about 95 deg.",
+   "model_hint": "Half-cylinder 78 x 3 m with wooden hoops, gently inclined.",
+   "evidence": "both",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tke-viderboden-doppelmayr-5633.html (2014 photo with the gallery in the background)",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/",
+    "OpenStreetMap dump on disk: data-sources/osm/ischgl.json (way 142602713)"
+   ]
+  },
+  {
+   "name": "Foerderband Viderboeden - top end",
+   "ref": "B10",
+   "kind": "covered conveyor - upper portal",
+   "lat": 46.9811703,
+   "lon": 10.3202279,
+   "footprint_m": null,
+   "floors": 1,
+   "shape": "Open end of the same timber-rib gallery; no building.",
+   "walls": {
+    "desc": "light timber ribs with clear panels",
+    "hex": "#c9a26b"
+   },
+   "roof": {
+    "desc": "clear glazing",
+    "shape": "barrel tunnel",
+    "hex": "#dfe9ee"
+   },
+   "materials": "timber, clear glazing",
+   "signs": null,
+   "surroundings": "Beginner slope, B7 drag alongside.",
+   "details": "No separate photo of the upper end was found.",
+   "model_hint": "End of the half-cylinder.",
+   "evidence": "both",
+   "photo_year": 2014,
+   "confidence": "low",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tke-viderboden-doppelmayr-5633.html",
+    "OpenStreetMap dump on disk: data-sources/osm/ischgl.json (way 142602713)"
+   ]
+  },
+  {
+   "name": "Foerderband Uebungsareal (\"Zauberteppich Idalpe\") - bottom end",
+   "ref": "B9",
+   "kind": "covered conveyor (magic carpet) - lower portal. OSM has no ref for it; B9 is the operator number.",
+   "lat": 46.9827378,
+   "lon": 10.3188309,
+   "footprint_m": [
+    77,
+    3
+   ],
+   "floors": 1,
+   "shape": "NOT CONFIRMED. A long low ribbed gallery is visible behind the ski-school building in one 2025 photo and is most likely this conveyor.",
+   "walls": {
+    "desc": "not found (assume the same timber-rib gallery as B10)",
+    "hex": null
+   },
+   "roof": {
+    "desc": "not found",
+    "shape": "barrel tunnel (assumed)",
+    "hex": null
+   },
+   "materials": null,
+   "signs": null,
+   "surroundings": "Starts beside the B6 drag bottom / ski-school building and runs north-east.",
+   "details": "Look could not be found close up: colours are null on purpose. skiresort.com lists it as \"people mover with cover\". Length 77 m measured on the OSM way; width 3 m assumed. Computed from the two end coordinates: horizontal length about 77 m, compass bearing of the uphill direction about 58 deg.",
+   "model_hint": "Reuse the B10 half-cylinder, 77 m long.",
+   "evidence": "both",
+   "photo_year": 2025,
+   "confidence": "low",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tke-ubungslift-velill-doppelmayr-9077.html (2025 photo, gallery in the background)",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/",
+    "OpenStreetMap dump on disk: data-sources/osm/ischgl.json (way 337696666)"
+   ]
+  },
+  {
+   "name": "Foerderband Uebungsareal - top end",
+   "ref": "B9",
+   "kind": "covered conveyor - upper portal",
+   "lat": 46.9831098,
+   "lon": 10.3196875,
+   "footprint_m": null,
+   "floors": 1,
+   "shape": "Not found.",
+   "walls": null,
+   "roof": null,
+   "materials": null,
+   "signs": null,
+   "surroundings": "Idalp practice area north of the ski-school building.",
+   "details": "No photo found.",
+   "model_hint": "End of the reused B10 half-cylinder.",
+   "evidence": "text",
+   "photo_year": null,
+   "confidence": "low",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/",
+    "OpenStreetMap dump on disk: data-sources/osm/ischgl.json (way 337696666)"
+   ]
+  },
+  {
+   "name": "Gratbahn - bottom station (Idalp north)",
+   "ref": "B8",
+   "kind": "chairlift station, bottom, TENSION; white Doppelmayr UNI-G attached to a white garage building",
+   "lat": 46.9834708,
+   "lon": 10.3165578,
+   "footprint_m": [
+    24,
+    12
+   ],
+   "floors": 2,
+   "shape": "White UNI-G hood with a dark glazed end, attached to a white 2-storey building with a roof terrace railing (chair garage).",
+   "walls": {
+    "desc": "white hood and white building",
+    "hex": "#f2f2f0"
+   },
+   "roof": {
+    "desc": "dark-blue glazed barrel band on the hood; flat roof with railing on the building",
+    "shape": "barrel + flat",
+    "hex": "#1b2440"
+   },
+   "materials": "white shell, glazing, white rendered building",
+   "signs": "\"GRAT B8\" on the hood.",
+   "surroundings": "Directly behind the dark Sonnenbahn B5 base (19 m). Silvrettabahn / Fimbabahn top station about 100 m south-south-east.",
+   "details": "Garage at the base in the white building. Photos about 2014. Computed from the two end coordinates: horizontal length about 946 m, compass bearing of the uphill direction about 40 deg.",
+   "model_hint": "White half-cylinder 24 x 9 m with a dark top stripe, rear end in a white 2-storey box.",
+   "evidence": "photo",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-gratbahn-doppelmayr-956.html (photos about 2014)",
+    "https://lift-world.info/en/lifts/1108/datas.htm",
+    "OpenStreetMap dump on disk: data-sources/osm/ischgl.json (line way 22995188; building ways 246649682 = 24x12 m, 246649639 = 11x3 m)"
+   ]
+  },
+  {
+   "name": "Gratbahn - top station (Pardatschgrat)",
+   "ref": "B8",
+   "kind": "chairlift station, top, DRIVE; white UNI-G hood",
+   "lat": 46.9899893,
+   "lon": 10.3245431,
+   "footprint_m": [
+    24,
+    11
+   ],
+   "floors": 1,
+   "shape": "White Doppelmayr UNI-G hood: rounded barrel cross-section, flat end face with a wide dark window, about 4-5 m tall, carried above the snow on a central pier. Beside it a flat-roofed cube (operator room with a strip window).",
+   "walls": {
+    "desc": "white hood; cube clad in grey stone slabs",
+    "hex": "#f2f2f0"
+   },
+   "roof": {
+    "desc": "dark-blue roof glazing",
+    "shape": "barrel",
+    "hex": "#1b2440"
+   },
+   "materials": "white shell, glazing, grey stone slab cladding",
+   "signs": "\"GRAT B8\" on the hood.",
+   "surroundings": "Top station of the Velilleckbahn F1 is 67 m east-south-east; the Pardorama restaurant is about 130-150 m north-north-west.",
+   "details": "Drive station. Red trumpets.",
+   "model_hint": "White rounded box on a pier plus a grey stone cube (OSM 19 x 7 m).",
+   "evidence": "photo",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-gratbahn-doppelmayr-956.html (photos about 2014)",
+    "OpenStreetMap dump on disk: data-sources/osm/ischgl.json (building ways 246649703 = 24x11 m, 246649626 = 19x7 m)"
+   ]
+  },
+  {
+   "name": "Gratbahn - chairs and towers",
+   "ref": "B8",
+   "kind": "chairlift vehicles and line (6-seat bubble chair)",
+   "lat": 46.98673,
+   "lon": 10.32055,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "6-seat bubble chairs on long hangers, 48 chairs, 9 towers.",
+   "walls": {
+    "desc": "grey galvanised frame, dark-blue seat pads",
+    "hex": "#2a3f8f"
+   },
+   "roof": {
+    "desc": "clear / light-smoke bubble",
+    "shape": "bubble",
+    "hex": "#6f747a"
+   },
+   "materials": "galvanised steel",
+   "signs": "none seen",
+   "surroundings": "Steep line from Idalp up to the Pardatschgrat. (lat/lon of this item = midpoint of the line, computed.)",
+   "details": "Grey tubular towers. Route unchanged versus OSM. Colours from about-2014 photos.",
+   "model_hint": "Silver frame, blue bench.",
+   "evidence": "photo",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-gratbahn-doppelmayr-956.html",
+    "https://lift-world.info/en/lifts/1108/datas.htm"
+   ]
+  },
+  {
+   "name": "Hoellbodenbahn - bottom station (Hoellboden hub, rebuilt 2025)",
+   "ref": "C1",
+   "kind": "chairlift station, bottom, TENSION; Doppelmayr D-Line with R1 roof, part of the joint C1 + C3 terminal",
+   "lat": 46.975018,
+   "lon": 10.3111211,
+   "footprint_m": null,
+   "floors": 2,
+   "shape": "Doppelmayr D-Line station with R1 roof: a crisp, angular black box with an almost flat roof and a glazed front band, carried on a tubular column / central core above the loading level. It is the right-hand (east/north) wing of ONE building: C3 hood on the left (west) - a common 2-storey flat-roofed block in the middle - C1 hood on the right, all facing the plaza. The hood sits on a fair-faced concrete substructure which has a diagonal stair / glazing wedge on the valley side.",
+   "walls": {
+    "desc": "black hood with a glazed front band; link block of grey / anthracite fibre-cement panels with a row of square windows; light-grey exposed concrete substructure",
+    "hex": "#1c1c1e"
+   },
+   "roof": {
+    "desc": "near-flat black roof carrying photovoltaic panels; thin red roof edge",
+    "shape": "flat",
+    "hex": "#15171c"
+   },
+   "materials": "black panels, glass, PV modules, fibre-cement panels, fair-faced concrete",
+   "signs": "White letters on the glazed front band: \"HOELLBODEN C1\" (written with umlaut o) with \"2.141m / 2.379m\"; red ISCHGL logo. Black gantry with a pictogram board. A yellow advertising board and a piste-map board on the front.",
+   "surroundings": "The Hoellboden restaurant (OSM building 35 x 29 m) is about 70 m east across the plaza. C3 base 24 m south-west in the same building. The new C2 base is about 40 m south.",
+   "details": "Tension here, drive at the top. UNDERGROUND chair garage; its black door is on the left of the loading bay. Operator cabin with anthracite panels on the right. Red Skidata / timing gates; white loading carpet with red dashed stripes. Red cable trumpets. Coordinates: OSM 46.975018, 10.3111211; remontees-mecaniques marker 46.975155, 10.311379 (about 25 m apart). The older OSM building polygons at this spot predate the rebuild, so footprint is null; a D-Line hood of this type is roughly 25-30 m long and 10-11 m wide (estimate). Computed from the two end coordinates: horizontal length about 1286 m, compass bearing of the uphill direction about 53 deg.",
+   "model_hint": "Black box about 27 x 11 x 4.5 m raised on a grey concrete base, glass front with white letters; attach a grey 2-storey block to one end and the C3 box beyond it.",
+   "evidence": "both",
+   "photo_year": 2026,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-hollboden-doppelmayr-9371.html (photos 7-14 Feb 2026)",
+    "https://www.remontees-mecaniques.net/ajax/manuallyLoadReportageCarte.php (map fragment of the same report: station markers)",
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter",
+    "https://lift-world.info/en/lifts/26002/datas.htm",
+    "OpenStreetMap dump on disk: data-sources/osm/ischgl.json (line way 1453169988)"
+   ]
+  },
+  {
+   "name": "Hoellbodenbahn - top station (NEW site east of Idalp, 2379 m)",
+   "ref": "C1",
+   "kind": "chairlift station, top, DRIVE; D-Line R1; unmanned (AURO)",
+   "lat": 46.9818877,
+   "lon": 10.3247274,
+   "footprint_m": null,
+   "floors": 2,
+   "shape": "Black D-Line hood on a tubular column. A 1-storey anthracite operator building on the left, a tall glass wind wall with black fins on the right, and a 2-storey service building at the rear.",
+   "walls": {
+    "desc": "black hood; anthracite operator building; rear service building anthracite above, light grey below; glass wind wall",
+    "hex": "#1c1c1e"
+   },
+   "roof": {
+    "desc": "flat roof with PV panels",
+    "shape": "flat",
+    "hex": "#15171c"
+   },
+   "materials": "black panels, glass, PV, steel",
+   "signs": "\"HOELLBODEN C1\" with altitudes in white on the hood.",
+   "surroundings": "On the open slope between pistes 10 and 11, east of and above the Idalp plateau.",
+   "details": "MOVED in 2025: the old lift ended in the middle of Idalp (remontees-mecaniques old marker 46.981541, 10.319027); the new top is about 430 m further east at 2379 m. Coordinates: OSM 46.9818877, 10.3247274 (ele 2379); remontees-mecaniques 46.981918, 10.324374 (about 27 m apart). Drive station, runs without an attendant (AURO).",
+   "model_hint": "Black box on a post, an anthracite 1-storey box on one side, a row of glass panels on the other, and a 2-storey dark-over-light cube behind.",
+   "evidence": "both",
+   "photo_year": 2026,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-hollboden-doppelmayr-9371.html (photos 7-14 Feb 2026)",
+    "https://www.remontees-mecaniques.net/ajax/manuallyLoadReportageCarte.php (map fragment of the same report: station markers)",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd8-hollbodenbahn-doppelmayr-4378.html (old alignment)",
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter",
+    "OpenStreetMap dump on disk: data-sources/osm/ischgl.json (line way 1453169988)"
+   ]
+  },
+  {
+   "name": "Hoellbodenbahn - chairs, towers, new route",
+   "ref": "C1",
+   "kind": "chairlift vehicles and line (8-seat bubble chair, Doppelmayr DCD8)",
+   "lat": 46.978453,
+   "lon": 10.317924,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "8-seat D-Line bubble chairs, 70 chairs, 12 towers.",
+   "walls": {
+    "desc": "black hanger, RED tubular frame, black seats with red accents",
+    "hex": "#d0121a"
+   },
+   "roof": {
+    "desc": "smoke-grey bubble",
+    "shape": "bubble",
+    "hex": "#5f646b"
+   },
+   "materials": "painted steel",
+   "signs": "Back panel of each chair: dark print with a concert artist (example seen: \"The Beach Boys 2015\") plus \"HOELLBODEN C1\".",
+   "surroundings": "Passes OVER the Idjochbahn and the Flimjochbahn: C1 tower 10 is shared with the Idjochbahn, tower 11 with the Flimjochbahn. (lat/lon of this item = midpoint of the line, computed.)",
+   "details": "Towers: grey galvanised tubes with lattice cross-arms / catwalks, black number plates, red padding at the foot. ROUTE: the OSM dump already contains the NEW line (2 nodes, no towers). The old lift went to See (Familienglueck).",
+   "model_hint": "Black hanger, red hoop, smoky bubble, dark picture panel on the back.",
+   "evidence": "both",
+   "photo_year": 2026,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-hollboden-doppelmayr-9371.html",
+    "https://lift-world.info/en/lifts/26002/datas.htm",
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter"
+   ]
+  },
+  {
+   "name": "Hoellkarbahn - bottom station (Hoellboden hub, NEW 2026, moved)",
+   "ref": "C2",
+   "kind": "chairlift station, bottom; D-Line R1 (opened 26/27 Nov 2026). Drive or tension: not found.",
+   "lat": 46.974654,
+   "lon": 10.311139,
+   "footprint_m": null,
+   "floors": 2,
+   "shape": "Black D-Line hood; below it an anthracite 1-storey box; a raw concrete block to the right.",
+   "walls": {
+    "desc": "black hood, anthracite box, light-grey raw concrete block",
+    "hex": "#1c1c1e"
+   },
+   "roof": {
+    "desc": "flat D-Line roof (PV panels per the operator)",
+    "shape": "flat",
+    "hex": "#15171c"
+   },
+   "materials": "black panels, glass, concrete",
+   "signs": "\"HOELLKAR C2 2.468m / 2.141m\" in white on the hood. Two big posters on the anthracite box: one for the Silvretta Therme, one with C2 information.",
+   "surroundings": "At the Hoellboden hub by the stream, about 60-70 m west-south-west of the restaurant and about 40 m south of the C1 base. First tower: grey tube with yellow padding; a snow gun beside it.",
+   "details": "LAT/LON IS AN ESTIMATE (+-25 m), not from a map: remontees-mecaniques states that the new Hoellkar base \"est erigee a l'emplacement de l'ancien Sassgalun\", so the centre of the old Sassgalun station building in OSM (way 246649631) is used. OSM still draws the old line, which starts attached to the restaurant at 46.9746103, 10.3119216. Underground garage at the base; loading carpet (lift-world). Official text says \"same route\". Computed from the two end coordinates: horizontal length about 1675 m, compass bearing of the uphill direction about 151 deg.",
+   "model_hint": "Same raised black box as C1, with an anthracite 1-storey box under it facing the plaza and a grey concrete block at one end.",
+   "evidence": "both",
+   "photo_year": 2026,
+   "confidence": "medium",
+   "sources": [
+    "https://lift-world.info/media/lifts/photos/8/4/0/5/7/84057-m.jpg (valley station, winter 2026/27)",
+    "https://lift-world.info/en/lifts/26806/datas.htm",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-sassgalun-doppelmayr-9413.html (text on the site)",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-hollboden-doppelmayr-9371.html (satellite images before/after)",
+    "https://www.ischgl.com/007_BERGBAHNEN/001_SSAG/baublog/2025/dezember/155787767/image-thumb__155787767__img-teaser-portrait/DJI_0399.63426df0.png",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/l114308/ (official renderings)",
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter"
+   ]
+  },
+  {
+   "name": "Hoellkarbahn - top station (2468 m)",
+   "ref": "C2",
+   "kind": "chairlift station, top; D-Line R1 (2026)",
+   "lat": 46.9614408,
+   "lon": 10.3216762,
+   "footprint_m": null,
+   "floors": 1,
+   "shape": "Black D-Line hood with a glazed front; a black operator building on the right; a timber fence on a stone wall on the left.",
+   "walls": {
+    "desc": "black panels, glazed front",
+    "hex": "#1c1c1e"
+   },
+   "roof": {
+    "desc": "flat roof with PV panels",
+    "shape": "flat",
+    "hex": "#15171c"
+   },
+   "materials": "black panels, glass, PV; timber fence, stone wall",
+   "signs": "Glazed front: \"HOELLKAR C2\" in white, Doppelmayr logo and red ISCHGL logo.",
+   "surroundings": "About 280 m east-south-east of the Palinkopf D1 / Zeblas D2 base stations; the Schwarzwand restaurant is about 210 m west.",
+   "details": "Lat/lon = the OLD top station in OSM; the top is PRESUMED to be on the same site (old 2470 m, new 2468 m), not confirmed by a map. Old station buildings in OSM here (21 x 9 m, hut 8 x 7 m) belong to the removed lift.",
+   "model_hint": "Black box on a post, a small black box beside it, a wooden fence on a stone wall.",
+   "evidence": "both",
+   "photo_year": 2026,
+   "confidence": "medium",
+   "sources": [
+    "https://lift-world.info/media/lifts/photos/8/4/0/5/9/84059-m.jpg (mountain station, winter 2026/27)",
+    "https://www.ischgl.com/007_BERGBAHNEN/001_SSAG/anlagenbilder/c2_hoellkarbahn/2026/156068377/image-thumb__156068377__image-grid-1/DJI_20261127132321_0298_D.2b13f979.png (drone photo 27 Nov 2026)",
+    "https://lift-world.info/en/lifts/26806/datas.htm",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/l114308/",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-hollkarbahn-doppelmayr-4402.html (old lift)"
+   ]
+  },
+  {
+   "name": "Hoellkarbahn - chairs, towers, route",
+   "ref": "C2",
+   "kind": "chairlift vehicles and line (8-seat chair)",
+   "lat": 46.968047,
+   "lon": 10.316408,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "8-seat D-Line chairs, 89 chairs, 14 towers. In winter 2026/27 the chairs run OPEN, without bubbles (bubbles expected for 2027/28).",
+   "walls": {
+    "desc": "red frame, black seats",
+    "hex": "#d0121a"
+   },
+   "roof": {
+    "desc": "no bubble this season",
+    "shape": "none",
+    "hex": null
+   },
+   "materials": "painted steel",
+   "signs": "Mesh panels on the chair backs with the theme \"History of Silvrettaseilbahn AG\" (example: \"FIMBABAHN 1976\" with the old yellow gondolas).",
+   "surroundings": "Up the Hoellkar valley. (lat/lon of this item = midpoint of the line, computed.)",
+   "details": "ROUTE vs OSM: OSM way 32322742 still has the OLD geometry (15 nodes); only the tags were updated. The new bottom station is about 60 m west of the OSM start; no source gives new tower coordinates. LENGTH CONFLICT: operator 1650 m, lift-world and skiresort 1850 m. The old 6-seater was moved to Galtuer (Kopsseebahn).",
+   "model_hint": "Open 8-seat chair, red hoop, black seats.",
+   "evidence": "both",
+   "photo_year": 2026,
+   "confidence": "high",
+   "sources": [
+    "https://lift-world.info/media/lifts/photos/8/4/0/5/8/84058-m.jpg (line, winter 2026/27)",
+    "https://www.ischgl.com/007_BERGBAHNEN/001_SSAG/neuheiten-25-26/Mesh/Mesh-Hoellkarbahn-Ischgl.jpg",
+    "https://lift-world.info/en/lifts/26806/datas.htm",
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter",
+    "OpenStreetMap dump on disk: data-sources/osm/ischgl.json (way 32322742)"
+   ]
+  },
+  {
+   "name": "Sassgalunbahn - bottom station (Hoellboden hub, rebuilt 2025, moved)",
+   "ref": "C3",
+   "kind": "chairlift station, bottom, DRIVE + TENSION; D-Line R1",
+   "lat": 46.9748476,
+   "lon": 10.3109187,
+   "footprint_m": null,
+   "floors": 2,
+   "shape": "Black D-Line hood attached to the west end of the common C1/C3 building, standing on a raw concrete substructure over the stream; the concrete carries one timber-boarded panel.",
+   "walls": {
+    "desc": "black hood; raw light-grey concrete below with a timber-boarded panel",
+    "hex": "#1c1c1e"
+   },
+   "roof": {
+    "desc": "flat roof with PV panels",
+    "shape": "flat",
+    "hex": "#15171c"
+   },
+   "materials": "black panels, glass, concrete, timber boards",
+   "signs": "\"SASSGALUN C3\" in white on the hood.",
+   "surroundings": "24 m south-west of the C1 base in the same building; the new C2 base is about 27 m south-east.",
+   "details": "Both drive and tension are in this station. Loading at 90 degrees with a carpet; red gates. MOVED in 2025 down-valley / north-west to sit next to the C1 base (the old base stood where C2 is now). Coordinates: OSM 46.9748476, 10.3109187; remontees-mecaniques 46.974821, 10.311023. Computed from the two end coordinates: horizontal length about 371 m, compass bearing of the uphill direction about 215 deg.",
+   "model_hint": "Black box on a tall grey concrete base at the gully edge, joined by the grey link block to the C1 box.",
+   "evidence": "both",
+   "photo_year": 2026,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-sassgalun-doppelmayr-9413.html (photos 28 Jan 2026)",
+    "https://www.remontees-mecaniques.net/ajax/manuallyLoadReportageCarte.php (map fragment of the same report: station markers)",
+    "https://lift-world.info/en/lifts/26003/datas.htm",
+    "OpenStreetMap dump on disk: data-sources/osm/ischgl.json (line way 1453169986)"
+   ]
+  },
+  {
+   "name": "Sassgalunbahn - top station (2280 m)",
+   "ref": "C3",
+   "kind": "chairlift station, top, return; D-Line R1",
+   "lat": 46.9721175,
+   "lon": 10.3081181,
+   "footprint_m": null,
+   "floors": 2,
+   "shape": "Black D-Line hood plus an angular operator building clad in anthracite panels; a 2-storey anthracite cube at the rear.",
+   "walls": {
+    "desc": "black hood; anthracite facade panels",
+    "hex": "#3a3d40"
+   },
+   "roof": {
+    "desc": "flat",
+    "shape": "flat",
+    "hex": "#15171c"
+   },
+   "materials": "black / anthracite panels, glass",
+   "signs": "\"SASSGALUN C3 2.280m\" on the hood; white arch logo \"Silvretta Arena Ischgl / Samnaun\" on the operator building.",
+   "surroundings": "The Paznauner Thayabahn E1 top station (OSM 21 x 10 m) is 62 m west-north-west.",
+   "details": "Same place as the old top station. Coordinates: OSM 46.9721175, 10.3081181; remontees-mecaniques 46.972062, 10.308330.",
+   "model_hint": "Black box on a post, an angular anthracite building beside it, a 2-storey dark cube behind.",
+   "evidence": "both",
+   "photo_year": 2026,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-sassgalun-doppelmayr-9413.html (photos 28 Jan 2026)",
+    "https://www.remontees-mecaniques.net/ajax/manuallyLoadReportageCarte.php (map fragment of the same report: station markers)",
+    "OpenStreetMap dump on disk: data-sources/osm/ischgl.json (line way 1453169986)"
+   ]
+  },
+  {
+   "name": "Sassgalunbahn - chairs and towers",
+   "ref": "C3",
+   "kind": "chairlift vehicles and line (8-seat bubble chair)",
+   "lat": 46.973483,
+   "lon": 10.309518,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "8-seat D-Line bubble chairs, only 23 chairs, 6 towers.",
+   "walls": {
+    "desc": "same D-Line chair as C1: black hanger, red frame, black seats",
+    "hex": "#d0121a"
+   },
+   "roof": {
+    "desc": "smoke-grey bubble",
+    "shape": "bubble",
+    "hex": "#5f646b"
+   },
+   "materials": "painted steel",
+   "signs": "Chair backs show Silvretta Therme images.",
+   "surroundings": "Very short lift crossing the stream. (lat/lon of this item = midpoint of the line, computed.)",
+   "details": "OSM already has the new 2-node line. The old Sassgalun lift went to Fieberbrunn (Maiskopfbahn).",
+   "model_hint": "As C1.",
+   "evidence": "both",
+   "photo_year": 2026,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-sassgalun-doppelmayr-9413.html",
+    "https://lift-world.info/en/lifts/26003/datas.htm"
+   ]
+  },
+  {
+   "name": "Nachtweidebahn - bottom station (tree line)",
+   "ref": "C4",
+   "kind": "chairlift station, bottom, TENSION; white Doppelmayr UNI-G",
+   "lat": 46.9799021,
+   "lon": 10.305633,
+   "footprint_m": [
+    21,
+    9
+   ],
+   "floors": 1,
+   "shape": "White UNI-G hood on a low white flat-roofed building with small square windows; a glazed white annex that looks like a lift shaft.",
+   "walls": {
+    "desc": "white hood and white low building",
+    "hex": "#f2f2f0"
+   },
+   "roof": {
+    "desc": "dark-blue glazed roof on the hood, thin red stripe; flat roof on the building",
+    "shape": "barrel + flat",
+    "hex": "#1b2440"
+   },
+   "materials": "white shell, glazing, white rendered building",
+   "signs": "\"NACHTWEIDE C4\" on the hood and on a black gantry in front.",
+   "surroundings": "Lowest chairlift base of the area, at the tree line.",
+   "details": "UNDERGROUND chair garage. Red trumpets. Photos about 2014. Computed from the two end coordinates: horizontal length about 1623 m, compass bearing of the uphill direction about 65 deg.",
+   "model_hint": "White half-cylinder 21 x 9 m with a dark top, on a white low box with small windows.",
+   "evidence": "photo",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-nachtweidebahn-doppelmayr-4974.html (photos about 2014)",
+    "https://lift-world.info/en/lifts/4776/datas.htm",
+    "OpenStreetMap dump on disk: data-sources/osm/ischgl.json (line way 31909729; building ways 246649679 = 21x9 m, 246649612 = 11x8 m, 246649667 = 15x6 m)"
+   ]
+  },
+  {
+   "name": "Nachtweidebahn - top station",
+   "ref": "C4",
+   "kind": "chairlift station, top, DRIVE; white UNI-G hood",
+   "lat": 46.9861273,
+   "lon": 10.3249646,
+   "footprint_m": [
+    21,
+    10
+   ],
+   "floors": 1,
+   "shape": "White Doppelmayr UNI-G hood: rounded barrel cross-section, flat end face with a wide dark window, about 4-5 m tall, carried above the snow on a central pier. Small white hut beside it.",
+   "walls": {
+    "desc": "white hood with dark glazed end",
+    "hex": "#f2f2f0"
+   },
+   "roof": {
+    "desc": "dark-blue glazed band",
+    "shape": "barrel",
+    "hex": "#1b2440"
+   },
+   "materials": "white shell, glazing",
+   "signs": "\"NACHTWEIDE C4\" on the hood.",
+   "surroundings": "42 m north-east of the dark Sonnenbahn B5 top station.",
+   "details": "Drive station. Red trumpets.",
+   "model_hint": "White rounded box on a pier plus a white hut (OSM 10 x 7 m).",
+   "evidence": "photo",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-nachtweidebahn-doppelmayr-4974.html (photos about 2014)",
+    "OpenStreetMap dump on disk: data-sources/osm/ischgl.json (building ways 246649686 = 21x10 m, 246649641 = 10x7 m)"
+   ]
+  },
+  {
+   "name": "Nachtweidebahn - chairs and towers",
+   "ref": "C4",
+   "kind": "chairlift vehicles and line (6-seat bubble chair)",
+   "lat": 46.983015,
+   "lon": 10.315299,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "6-seat bubble chairs, 87 chairs, 18 towers.",
+   "walls": {
+    "desc": "grey galvanised frame, blue seat pads",
+    "hex": "#2a3f8f"
+   },
+   "roof": {
+    "desc": "clear bubble",
+    "shape": "bubble",
+    "hex": "#6f747a"
+   },
+   "materials": "galvanised steel",
+   "signs": "none seen",
+   "surroundings": "Long line from the tree line up past Idalp. (lat/lon of this item = midpoint of the line, computed.)",
+   "details": "Grey tubular towers. Route unchanged versus OSM. Colours from about-2014 photos.",
+   "model_hint": "Silver frame, blue bench.",
+   "evidence": "photo",
+   "photo_year": 2014,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-nachtweidebahn-doppelmayr-4974.html",
+    "https://lift-world.info/en/lifts/4776/datas.htm"
+   ]
+  },
+  {
+   "name": "Lange Wandbahn - bottom station (Hoellkar)",
+   "ref": "C5",
+   "kind": "chairlift station, bottom, DRIVE AND TENSION (no power at the top); UNI-G Vision hood - first \"Ischgl Look\" station",
+   "lat": 46.9714864,
+   "lon": 10.3149071,
+   "footprint_m": [
+    24,
+    9
+   ],
+   "floors": 1,
+   "shape": "Doppelmayr UNI-G \"Vision\" hood in the \"Ischgl Look\": same barrel shape as the white UNI-G but black, with end caps whose outline is pinched in the middle like a bow-tie. It stands behind an avalanche dam. A flat operator building beside it; a long semi-buried concrete chair garage inside the dam with a flat, snow-covered roof.",
+   "walls": {
+    "desc": "black hood with red stripe and silver underside; operator building clad in grey stone slabs with square windows; grey concrete garage",
+    "hex": "#1c1c1e"
+   },
+   "roof": {
+    "desc": "black barrel; flat roofs elsewhere",
+    "shape": "barrel + flat",
+    "hex": "#1c1c1e"
+   },
+   "materials": "hood shell, grey stone slabs, concrete",
+   "signs": "End face with logos and \"LANGE WAND C5\".",
+   "surroundings": "In the Hoellkar valley about 490 m south-east of the Hoellboden hub.",
+   "details": "Drive and tension both at the bottom. Garage semi-buried in the avalanche dam. Photos are about 2011-12 (old); no newer close-up found. Computed from the two end coordinates: horizontal length about 1422 m, compass bearing of the uphill direction about 103 deg.",
+   "model_hint": "Black half-cylinder 24 x 9 m, a grey stone cube (OSM 11 x 8 m) on one side and a long grey concrete wedge buried in a snow bank on the other.",
+   "evidence": "both",
+   "photo_year": 2012,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-lange-wand-doppelmayr-3891.html (photos about 2011-12)",
+    "https://lift-world.info/en/lifts/14943/datas.htm",
+    "OpenStreetMap dump on disk: data-sources/osm/ischgl.json (line way 83705826; building ways 246649681 = 24x9 m, 246649559 = 11x8 m)"
+   ]
+  },
+  {
+   "name": "Lange Wandbahn - top station (Greitspitz shoulder, border ridge)",
+   "ref": "C5",
+   "kind": "chairlift station, top, return; UNI-G Vision hood",
+   "lat": 46.9686833,
+   "lon": 10.3331773,
+   "footprint_m": [
+    22,
+    8
+   ],
+   "floors": 1,
+   "shape": "Vision hood with a SILVER end cap and a black roof; a cube clad in grey stone beside it.",
+   "walls": {
+    "desc": "black hood with silver end cap and red stripe; grey stone-clad cube",
+    "hex": "#1c1c1e"
+   },
+   "roof": {
+    "desc": "black barrel",
+    "shape": "barrel",
+    "hex": "#1c1c1e"
+   },
+   "materials": "hood shell, grey stone cladding",
+   "signs": "\"LANGE WAND C5\" on the hood.",
+   "surroundings": "On the Greitspitz shoulder; the Greitspitze summit is 170 m north-north-east; the B4 T-bar top and the Swiss Greitspitzbahn top are about 190 m north.",
+   "details": "Three inclined silver tubular towers stand directly in front.",
+   "model_hint": "Black half-cylinder with a silver nose plus a grey stone cube (OSM 11 x 8 m); three leaning grey poles in front.",
+   "evidence": "both",
+   "photo_year": 2012,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-lange-wand-doppelmayr-3891.html (photos about 2011-12)",
+    "OpenStreetMap dump on disk: data-sources/osm/ischgl.json (building ways 246649688 = 22x8 m, 246649645 = 11x8 m)"
+   ]
+  },
+  {
+   "name": "Lange Wandbahn - chairs and towers",
+   "ref": "C5",
+   "kind": "chairlift vehicles and line (6-seat bubble chair)",
+   "lat": 46.970085,
+   "lon": 10.324042,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "6-seat bubble chairs, 74 chairs, 16 towers.",
+   "walls": {
+    "desc": "all-black frame, black seats, red headrests",
+    "hex": "#1c1c1e"
+   },
+   "roof": {
+    "desc": "clear / light-smoke bubble",
+    "shape": "bubble",
+    "hex": "#8a8f94"
+   },
+   "materials": "black-painted steel",
+   "signs": "\"LANGE WAND C5\" on the back",
+   "surroundings": "Very steep line below the Lange Wand rocks. (lat/lon of this item = midpoint of the line, computed.)",
+   "details": "Silver / grey tubular towers. Route unchanged versus OSM.",
+   "model_hint": "Black chair, red top band.",
+   "evidence": "both",
+   "photo_year": 2012,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-lange-wand-doppelmayr-3891.html",
+    "https://lift-world.info/en/lifts/14943/datas.htm"
+   ]
+  },
+  {
+   "name": "Palinkopfbahn - bottom station",
+   "ref": "D1",
+   "kind": "chairlift station, bottom, TENSION; Doppelmayr D-Line (2017), first D-Line at Ischgl",
+   "lat": 46.9628741,
+   "lon": 10.3186185,
+   "footprint_m": [
+    18,
+    8
+   ],
+   "floors": 2,
+   "shape": "Black D-Line hood with an anthracite panel building whose angled front carries the name; a light-grey concrete garage block below.",
+   "walls": {
+    "desc": "black hood; anthracite facade panels; light-grey concrete garage block",
+    "hex": "#3a3d40"
+   },
+   "roof": {
+    "desc": "flat black D-Line roof",
+    "shape": "flat",
+    "hex": "#1c1c1e"
+   },
+   "materials": "black / anthracite panels, glass, concrete",
+   "signs": "Big white letters \"PALINKOPF D1 2.854m\" on the angled front; \"Relax. If you can...\" in red on the side of the hood.",
+   "surroundings": "Side by side with the white Zeblasbahn D2 base, which is about 40 m south-south-east. Schwarzwand restaurant 175 m south.",
+   "details": "Tension at the bottom, drive at the top. UNDERGROUND chair garage reached by a rack ramp. Loading carpet. Computed from the two end coordinates: horizontal length about 1525 m, compass bearing of the uphill direction about 207 deg.",
+   "model_hint": "Black box over an L of low anthracite boxes (OSM 18 x 8 m and 14 x 9 m) with white letters on the front, on a grey concrete block.",
+   "evidence": "both",
+   "photo_year": 2017,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-palinkopfbahn-doppelmayr-6923.html (photos about Dec 2017)",
+    "https://lift-world.info/en/lifts/18449/datas.htm",
+    "OpenStreetMap dump on disk: data-sources/osm/ischgl.json (line way 22995077; building ways 246634743 = 18x8 m, 246635049 = 14x9 m, 246634967 = 12x4 m)"
+   ]
+  },
+  {
+   "name": "Palinkopfbahn - top station (Palinkopf)",
+   "ref": "D1",
+   "kind": "chairlift station, top, DRIVE; D-Line",
+   "lat": 46.9506973,
+   "lon": 10.309416,
+   "footprint_m": [
+    18,
+    8
+   ],
+   "floors": 2,
+   "shape": "Black D-Line box on a column, a glass wind wall, an anthracite operator building, all on a light-grey base.",
+   "walls": {
+    "desc": "black box; anthracite operator building; light-grey base",
+    "hex": "#1c1c1e"
+   },
+   "roof": {
+    "desc": "flat black",
+    "shape": "flat",
+    "hex": "#1c1c1e"
+   },
+   "materials": "black / anthracite panels, glass, concrete",
+   "signs": "\"PALINKOPF D1 2.854m / 2.413m\" on the box; white arch logo on the operator building.",
+   "surroundings": "The Palinkopf summit is 55 m south; the Zeblasbahn D2 top station is about 150 m east.",
+   "details": "Drive station.",
+   "model_hint": "Black box on a post over a grey base, a glass fence on one side and an anthracite box beside it.",
+   "evidence": "both",
+   "photo_year": 2017,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-palinkopfbahn-doppelmayr-6923.html (photos about Dec 2017)",
+    "OpenStreetMap dump on disk: data-sources/osm/ischgl.json (building ways 246634741 = 18x8 m, 246634921 = 7x3 m)"
+   ]
+  },
+  {
+   "name": "Palinkopfbahn - chairs and towers",
+   "ref": "D1",
+   "kind": "chairlift vehicles and line (6-seat bubble chair, D-Line)",
+   "lat": 46.956786,
+   "lon": 10.314017,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "6-seat D-Line bubble chairs, 89 chairs, 18 towers.",
+   "walls": {
+    "desc": "black hanger, red frame, black seats with red piping",
+    "hex": "#d0121a"
+   },
+   "roof": {
+    "desc": "smoke-grey bubble",
+    "shape": "bubble",
+    "hex": "#5f646b"
+   },
+   "materials": "painted steel",
+   "signs": "seats printed \"PALINKOPF D1\"; chair backs with concert artists",
+   "surroundings": "Runs parallel to the Zeblasbahn at the start. (lat/lon of this item = midpoint of the line, computed.)",
+   "details": "Grey tubular towers. Route unchanged versus OSM.",
+   "model_hint": "As C1 but 6 seats wide.",
+   "evidence": "both",
+   "photo_year": 2017,
+   "confidence": "high",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-palinkopfbahn-doppelmayr-6923.html",
+    "https://lift-world.info/en/lifts/18449/datas.htm"
+   ]
+  },
+  {
+   "name": "Zeblasbahn - bottom station",
+   "ref": "D2",
+   "kind": "chairlift station, bottom; white/silver Doppelmayr UNI-G (first UNI-G generation at Ischgl)",
+   "lat": 46.9625749,
+   "lon": 10.3188808,
+   "footprint_m": [
+    21,
+    15
+   ],
+   "floors": 1,
+   "shape": "White / silver UNI-G hood with a glazed queue hall attached.",
+   "walls": {
+    "desc": "white/silver hood; glazed queue hall; operator cabin re-clad in anthracite in 2017 to match the Palinkopf station",
+    "hex": "#f2f2f0"
+   },
+   "roof": {
+    "desc": "dark-blue glazed roof, thin red stripe",
+    "shape": "barrel",
+    "hex": "#1b2440"
+   },
+   "materials": "hood shell, glass, anthracite panels",
+   "signs": "\"ZEBLAS D2\" in black letters on the hood.",
+   "surroundings": "About 40 m south-south-east of the black Palinkopf D1 base.",
+   "details": "UNDERGROUND chair garage at the base; drive is at the top. Current look taken from a 2017 photo in the Palinkopf report; the dedicated Zeblas report has photos from about 2008. Computed from the two end coordinates: horizontal length about 1439 m, compass bearing of the uphill direction about 203 deg.",
+   "model_hint": "White half-cylinder with a dark top plus a glass lean-to at the back (OSM 21 x 15 m together) and a small anthracite cabin.",
+   "evidence": "photo",
+   "photo_year": 2017,
+   "confidence": "medium",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-palinkopfbahn-doppelmayr-6923.html (2017 photo showing the Zeblas base)",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-zeblasbahn-doppelmayr-958.html (photos about 2008)",
+    "https://lift-world.info/en/lifts/138/datas.htm",
+    "OpenStreetMap dump on disk: data-sources/osm/ischgl.json (line way 22995076; building ways 246635056 = 21x15 m, 246634884 = 12x6 m)"
+   ]
+  },
+  {
+   "name": "Zeblasbahn - top station",
+   "ref": "D2",
+   "kind": "chairlift station, top, DRIVE; white UNI-G hood",
+   "lat": 46.9507206,
+   "lon": 10.3113351,
+   "footprint_m": [
+    25,
+    14
+   ],
+   "floors": 1,
+   "shape": "White Doppelmayr UNI-G hood: rounded barrel cross-section, flat end face with a wide dark window, about 4-5 m tall, carried above the snow on a central pier. Operator hut of timber and glass on a grey base.",
+   "walls": {
+    "desc": "white hood with dark end glazing; timber-and-glass hut",
+    "hex": "#f2f2f0"
+   },
+   "roof": {
+    "desc": "dark-blue glazed band",
+    "shape": "barrel",
+    "hex": "#1b2440"
+   },
+   "materials": "hood shell, glazing, timber",
+   "signs": null,
+   "surroundings": "About 150 m east of the Palinkopf D1 top station.",
+   "details": "Drive station. Trumpets were ORANGE in the only close photos (about 2008); present colour and lettering not confirmed.",
+   "model_hint": "White rounded box on a pier plus a small timber hut.",
+   "evidence": "photo",
+   "photo_year": 2008,
+   "confidence": "low",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-zeblasbahn-doppelmayr-958.html (photos about 2008)",
+    "OpenStreetMap dump on disk: data-sources/osm/ischgl.json (building way 138957835 = 25x14 m)"
+   ]
+  },
+  {
+   "name": "Zeblasbahn - chairs and towers",
+   "ref": "D2",
+   "kind": "chairlift vehicles and line (6-seat bubble chair)",
+   "lat": 46.956648,
+   "lon": 10.315108,
+   "footprint_m": null,
+   "floors": null,
+   "shape": "6-seat bubble chairs, 71 chairs, 17 towers.",
+   "walls": {
+    "desc": "grey frame with black side arms; dark red / burgundy seat pads (2008 photo - old, may have changed)",
+    "hex": "#8b1e24"
+   },
+   "roof": {
+    "desc": "clear bubble",
+    "shape": "bubble",
+    "hex": "#6f747a"
+   },
+   "materials": "galvanised steel",
+   "signs": "none seen",
+   "surroundings": "Parallel to the Palinkopfbahn at the start. (lat/lon of this item = midpoint of the line, computed.)",
+   "details": "Grey tubular towers. Route unchanged versus OSM.",
+   "model_hint": "Silver frame, dark red bench.",
+   "evidence": "photo",
+   "photo_year": 2008,
+   "confidence": "low",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-zeblasbahn-doppelmayr-958.html",
+    "https://lift-world.info/en/lifts/138/datas.htm"
+   ]
+  }
+ ],
+ "general": [
+  {
+   "fact": "FOUR station generations that can be told apart from far away. (1) UNI, 1995 generation: long white \"boat\" hood with a continuous dark window band - Velill B1 top (the B1 bottom is hidden in a glass hall). (2) UNI-G, about 2000-2004: WHITE rounded hood with a dark-blue glazed roof band and a thin red stripe, black lettering - Idjoch B3, Gratbahn B8, Nachtweide C4, Zeblas D2. (3) UNI-G Vision in \"Ischgl Look\", about 2010-2016: the same barrel but BLACK (Sonnenbahn navy-black) with a red stripe and a pinched bow-tie end face, white lettering, grey stone-slab operator cubes - Lange Wand C5, Sonnenbahn B5, Flimjoch B2. (4) D-Line R1, 2017 onwards: angular BLACK box with a glazed front band and big white letters, anthracite panel buildings - Palinkopf D1, Hoellboden C1, Sassgalun C3, Hoellkar C2 (the 2025/26 stations carry photovoltaic panels on the roof).",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-velillbahn-doppelmayr-5257.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-idjochbahn-doppelmayr-954.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-lange-wand-doppelmayr-3891.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-flimjochbahn-doppelmayr-6205.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-palinkopfbahn-doppelmayr-6923.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-hollboden-doppelmayr-9371.html"
+   ]
+  },
+  {
+   "fact": "Suggested palette (hex are best guesses by eye): D-Line / Vision black #1c1c1e; anthracite panels #3a3d40; white UNI-G hood #f2f2f0; dark-blue glazing #1b2440; Ischgl red #d0121a; galvanised grey #9aa0a6; stone slab grey #7d8388; exposed concrete #c9c7c2; light timber #c9a26b; blue seat pads #2a3f8f; burgundy pads #8b1e24; platter / T-bar orange #f08a1c.",
+   "sources": []
+  },
+  {
+   "fact": "Chairs follow the station generations: white-generation lifts have grey galvanised frames with BLUE pads (B1, B3, B8, C4; D2 burgundy in a 2008 photo) and clear bubbles; Vision-generation lifts have ALL-BLACK chairs with a red headrest strip (C5, B5, B2); D-Line lifts have a black hanger, a RED frame, black seats and a printed back panel (D1 and C1: concert artists; C3: Silvretta Therme; C2: company history). No orange or blue tinted bubbles were seen on any Ischgl-side lift: bubbles are clear or smoke-grey. B3 runs 61 bubble chairs + 20 open \"wind chairs\". C2 runs without bubbles in winter 2026/27.",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-idjochbahn-doppelmayr-954.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-lange-wand-doppelmayr-3891.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-sonnenbahn-doppelmayr-4862.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-palinkopfbahn-doppelmayr-6923.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-hollboden-doppelmayr-9371.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-sassgalun-doppelmayr-9413.html",
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter"
+   ]
+  },
+  {
+   "fact": "Towers of all chairlifts here are grey galvanised round tubes with cross-arms and catwalks (no full lattice towers), with orange or red padding at the foot; the new lifts have black number plates. Surface lifts B4/B6/B7 use slim grey masts or lattice frames with RED wheels, and hangers with an orange pole and black disc / T. The OSM dump holds 359 pylon nodes for the whole area, but none for the new C1/C3 lines (2 nodes each).",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-hollboden-doppelmayr-9371.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tke2-greitspitzlift-doppelmayr-970.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tke-ubungslift-velill-doppelmayr-9077.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tke-viderboden-doppelmayr-5633.html",
+    "OpenStreetMap dump on disk: data-sources/osm/ischgl.json"
+   ]
+  },
+  {
+   "fact": "Drive location - bottom: B1, B4, B5, B6, B7, C3 (drive + tension), C5 (drive + tension). Top: B2, B3, B8, C1, C4, D1, D2. C2: not found. Chair garages - at the bottom everywhere except B5 (underground at the TOP). Underground: C1, C2, C3 (Hoellboden hub), C4, D1, D2, and under the station via a ramp at B2. At ground level in a hall or building: B1, B3, B8. Semi-buried in an avalanche dam: C5. Loading carpets seen or documented: B1, B2, C1, C2, C3, D1.",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-velillbahn-doppelmayr-5257.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-flimjochbahn-doppelmayr-6205.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-sonnenbahn-doppelmayr-4862.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-lange-wand-doppelmayr-3891.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-hollboden-doppelmayr-9371.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-sassgalun-doppelmayr-9413.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-palinkopfbahn-doppelmayr-6923.html",
+    "https://lift-world.info/en/lifts/26806/datas.htm"
+   ]
+  },
+  {
+   "fact": "ROUTE CHANGES versus the OSM dump. C1: OSM already has the new line (bottom 46.975018, 10.3111211; top 46.9818877, 10.3247274, 2379 m); the old top was in the middle of Idalp (about 46.98154, 10.31903), so the top moved about 430 m east. C3: OSM already has the new line (bottom 46.9748476, 10.3109187; top 46.9721175, 10.3081181); the bottom moved next to the C1 base, the top stayed. C2: OSM geometry is still the OLD line starting at the restaurant (46.9746103, 10.3119216); the 2026 bottom station stands on the old Sassgalun site about 60 m further west - ESTIMATE 46.974654, 10.311139 (+-25 m, no published coordinate); top presumed unchanged (46.9614408, 10.3216762). All other lifts in this file: unchanged, and the remontees-mecaniques station markers agree with OSM within about 10-20 m (B4 top about 40 m).",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-hollboden-doppelmayr-9371.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-sassgalun-doppelmayr-9413.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd8-hollbodenbahn-doppelmayr-4378.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-hollkarbahn-doppelmayr-4402.html",
+    "https://www.remontees-mecaniques.net/ajax/manuallyLoadReportageCarte.php (map fragment of the same report: station markers)",
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter",
+    "OpenStreetMap dump on disk: data-sources/osm/ischgl.json"
+   ]
+  },
+  {
+   "fact": "Hoellboden hub layout after 2025/26: the restaurant on the east side of a snow plaza; opposite it one long building with the C3 hood at its west end, a grey 2-storey link block, and the C1 hood at its other end; the C2 hood stands separately to the south by the stream. All three share one underground chair garage. Old station building polygons that the OSM dump still has around the hub (for example ways 246649554, 246649705, 246649631, 246649711) predate the rebuild and should not be modelled.",
+   "sources": [
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-hollboden-doppelmayr-9371.html",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-sassgalun-doppelmayr-9413.html",
+    "https://www.ischgl.com/007_BERGBAHNEN/001_SSAG/baublog/2025/dezember/155787767/image-thumb__155787767__img-teaser-portrait/DJI_0399.63426df0.png",
+    "OpenStreetMap dump on disk: data-sources/osm/ischgl.json"
+   ]
+  },
+  {
+   "fact": "The three new D-Line lifts (C1, C3 in 2025; C2 opened 26/27 Nov 2026) cost about EUR 50 million together; about 1200 m2 of photovoltaics on six station roofs (247.5 or 274.5 kWp - sources differ); stations run with the AURO unmanned system.",
+   "sources": [
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsd8b-hollboden-doppelmayr-9371.html"
+   ]
+  },
+  {
+   "fact": "NOT FOUND (left null or flagged in the items): close-up look of conveyor B9 and of the upper ends of B9/B10; drive location of the new C2; surveyed coordinates of the new C2 bottom station and of any new C1/C2/C3 towers; the true C2 length (1650 m vs 1850 m); footprints of the new 2025/26 station buildings (not yet in OSM); photos from 2022 or later of the white-generation stations and chairs (B1 top, B3 base, B8, C4, D2) - their colours rest on 2008-2014 photos, so present trumpet colours (orange vs red) and seat colours are uncertain; Wikimedia Commons throttled automated requests and was not used in this pass.",
+   "sources": []
+  }
+ ]
+}

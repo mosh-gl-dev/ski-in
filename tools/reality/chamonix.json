@@ -1,0 +1,617 @@
+{
+ "_about": "What was found by hand about the Chamonix valley (winter 2026/27). Sources: data-sources/research/fr/out/chamonix.json",
+ "lifts": {
+  "Panoramic Mont Blanc, Kleinkabinenbahn Vallée Blanche, Funivia dei Ghiacciai": {
+   "he": "פנורמיק מון בלאן",
+   "kind": "gondola",
+   "seats": 4,
+   "colour": "#b3232f",
+   "state": "closed"
+  },
+  "TPH Aiguille du Midi": {
+   "he": "אגוי דו מידי 2",
+   "kind": "tram",
+   "seats": 65,
+   "colour": "#a8202b"
+  },
+  "TPH Plan de l'Aiguille": {
+   "he": "אגוי דו מידי 1",
+   "kind": "tram",
+   "seats": 68,
+   "colour": "#a8202b",
+   "station": [
+    "stationBox",
+    "#80847f"
+   ]
+  },
+  "Ligne de service Aiguille du Midi 1": {
+   "he": "קו שירות אגוי דו מידי",
+   "kind": "tram",
+   "seats": 3
+  },
+  "Skyway Monte Bianco": {
+   "he": "סקייוויי מונטה ביאנקו",
+   "kind": "tram",
+   "seats": 80,
+   "colour": "#b9bcba"
+  },
+  "Prarion": {
+   "he": "פראריון"
+  },
+  "Bellevue": {
+   "he": "בלווי",
+   "kind": "tram",
+   "colour": "#c7202e"
+  },
+  "Bochard": {
+   "he": "בושאר",
+   "kind": "gondola",
+   "seats": 12
+  },
+  "Plan Joran": {
+   "he": "פלאן ז'ורן",
+   "seats": 10,
+   "colour": "#2d333b",
+   "station": [
+    "stationBox",
+    "#4b4541"
+   ]
+  },
+  "Télécabine de Lognan": {
+   "he": "לוניאן",
+   "seats": 10
+  },
+  "Flégère": {
+   "he": "פלז'ר",
+   "seats": 10,
+   "colour": "#c3c6c8"
+  },
+  "Planpraz": {
+   "he": "פלאן פרה",
+   "seats": 10,
+   "colour": "#dcdee0"
+  },
+  "Brévent": {
+   "he": "ברבן",
+   "kind": "tram",
+   "colour": "#b8242d"
+  },
+  "Liaison Brévent - Flégère": {
+   "he": "ברבן–פלז'ר",
+   "kind": "tram",
+   "seats": 40,
+   "colour": "#bd2630"
+  },
+  "Charamillon": {
+   "he": "שרמיון",
+   "seats": 10,
+   "colour": "#6a7177"
+  },
+  "Vallorcine": {
+   "he": "ואלורסין",
+   "seats": 8,
+   "colour": "#c9cbcd"
+  },
+  "TC Mer de Glace": {
+   "he": "מר דה גלאס",
+   "kind": "gondola",
+   "seats": 10,
+   "colour": "#23282c"
+  },
+  "TSD Tête de Balme": {
+   "he": "טט דה באלם"
+  },
+  "Autannes": {
+   "he": "אוטאן"
+  },
+  "Index": {
+   "he": "אינדקס",
+   "bubble": false
+  },
+  "Évettes": {
+   "he": "אבט",
+   "seats": 3,
+   "bubble": false
+  },
+  "Trappe": {
+   "he": "טראפ"
+  },
+  "Chavanne": {
+   "he": "שאבאן",
+   "seats": 3,
+   "bubble": false
+  },
+  "Col Cornu": {
+   "he": "קול קורנו",
+   "bubble": false
+  },
+  "Parsa": {
+   "he": "פארסה"
+  },
+  "Charlanon": {
+   "he": "שרלנון"
+  },
+  "Sources": {
+   "he": "סורס"
+  },
+  "La Herse": {
+   "he": "לה ארס",
+   "bubble": false
+  },
+  "Tabé": {
+   "he": "טאבה"
+  },
+  "Retour Pendant": {
+   "he": "רטור פנדאן"
+  },
+  "Crozat": {
+   "he": "קרוזה"
+  },
+  "Mélèzes": {
+   "he": "מלז"
+  },
+  "Maison Neuve": {
+   "he": "מזון נב"
+  },
+  "Voza-Prarion": {
+   "he": "ווזה–פראריון"
+  },
+  "Kandahar": {
+   "he": "קנדהר"
+  },
+  "Coupe du Monde": {
+   "he": "קופ דו מונד"
+  },
+  "Schuss des Dames": {
+   "he": "שוס דה דאם"
+  },
+  "École": {
+   "he": "אקול"
+  },
+  "TS Planards": {
+   "he": "פלנאר"
+  },
+  "Plan des Reines": {
+   "he": "פלאן דה רן"
+  },
+  "Col de Balme": {
+   "he": "קול דה באלם"
+  },
+  "Arve": {
+   "he": "ארב"
+  },
+  "Aiguillette": {
+   "he": "אגוייט"
+  },
+  "Posettes": {
+   "he": "פוזט"
+  },
+  "Floria": {
+   "he": "פלוריה"
+  },
+  "Plancerts": {
+   "he": "פלנסר"
+  },
+  "Grands Bois": {
+   "he": "גראן בואה"
+  },
+  "Mont Blanc": {
+   "he": "מון בלאן"
+  },
+  "Savoy": {
+   "he": "סבוי"
+  },
+  "Samaran": {
+   "he": "סמראן"
+  },
+  "Altitude 2000": {
+   "he": "אלטיטוד 2000"
+  },
+  "Vormaine 3": {
+   "he": "וורמן 3"
+  },
+  "TK Vormaine 2": {
+   "he": "וורמן 2"
+  },
+  "Vormaine 1": {
+   "he": "וורמן 1"
+  },
+  "Poya 1": {
+   "he": "פויה 1"
+  },
+  "Poya 2": {
+   "he": "פויה 2"
+  },
+  "Marmotton": {
+   "he": "מרמוטון"
+  }
+ },
+ "walls": [
+  "#efe8d8",
+  "#e6d8bb",
+  "#d2cbbd",
+  "#8f8b84",
+  "#7a5338",
+  "#a5754a",
+  "#f3f0e8"
+ ],
+ "roofs": [
+  "#565b61",
+  "#6f757b",
+  "#8b949b",
+  "#6a5a4f",
+  "#a3b1b8"
+ ],
+ "palettes": [
+  {
+   "name": "Chamonix centre",
+   "lat": 45.9235,
+   "lon": 6.8695,
+   "km": 0.38,
+   "walls": [
+    "#efe3c6",
+    "#ece5d2",
+    "#e9c894",
+    "#f1eee6",
+    "#d3bfae",
+    "#b98f7c",
+    "#c98642",
+    "#b5462f",
+    "#8b8680"
+   ],
+   "roofs": [
+    "#4f545a",
+    "#6a7076",
+    "#8f9aa3"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Argentière",
+   "lat": 45.9833,
+   "lon": 6.9268,
+   "km": 0.4,
+   "walls": [
+    "#efe9da",
+    "#dc8e6f",
+    "#f2efe8",
+    "#d9d4c6",
+    "#2f8f66",
+    "#8a5a3c"
+   ],
+   "roofs": [
+    "#5d646b",
+    "#7b858e",
+    "#6a5147"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Les Houches village",
+   "lat": 45.8904,
+   "lon": 6.7983,
+   "km": 0.35,
+   "walls": [
+    "#f1ede3",
+    "#d8ccb3",
+    "#a77648",
+    "#8a5a3a"
+   ],
+   "roofs": [
+    "#5a5f65",
+    "#777d82",
+    "#8a5a48"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Le Tour",
+   "lat": 46.0028,
+   "lon": 6.9462,
+   "km": 0.22,
+   "walls": [
+    "#a9713d",
+    "#c4bfb5",
+    "#6b4a33"
+   ],
+   "roofs": [
+    "#636b74",
+    "#868f96"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Chamonix Nord (Taillibert, 1970s)",
+   "lat": 45.9259,
+   "lon": 6.8727,
+   "km": 0.12,
+   "walls": [
+    "#b5afa3",
+    "#a39d91"
+   ],
+   "roofs": [
+    "#e4e5e4",
+    "#b9bcbc"
+   ],
+   "style": "render",
+   "flat": true
+  },
+  {
+   "name": "Argentière, Grand Roc residences",
+   "lat": 45.9804,
+   "lon": 6.9255,
+   "km": 0.1,
+   "walls": [
+    "#ecdfc0",
+    "#4a4c50"
+   ],
+   "roofs": [
+    "#a8323a"
+   ],
+   "style": "balcony"
+  }
+ ],
+ "places": [
+  {
+   "name": "Aiguille du Midi",
+   "he": "אגוי דו מידי 3842",
+   "kind": "peak",
+   "lat": 45.87872,
+   "lon": 6.8874
+  },
+  {
+   "name": "Le Pas dans le Vide",
+   "he": "הצעד אל הריק – תא הזכוכית",
+   "kind": "landmark",
+   "lat": 45.87873,
+   "lon": 6.88737
+  },
+  {
+   "name": "Mont Blanc",
+   "he": "מון בלאן 4807",
+   "kind": "peak",
+   "lat": 45.83267,
+   "lon": 6.86463
+  },
+  {
+   "name": "Les Drus",
+   "he": "לה דרו 3754",
+   "kind": "peak",
+   "lat": 45.93287,
+   "lon": 6.95739
+  },
+  {
+   "name": "Aiguille Verte",
+   "he": "אגוי ורט 4122",
+   "kind": "peak",
+   "lat": 45.93448,
+   "lon": 6.96981
+  },
+  {
+   "name": "Grands Montets",
+   "he": "פסגת גראן מונטה 3275 – הרכבל בבנייה",
+   "kind": "peak",
+   "lat": 45.94825,
+   "lon": 6.96056
+  },
+  {
+   "name": "Mer de Glace",
+   "he": "מר דה גלאס – ים הקרח",
+   "kind": "landmark",
+   "lat": 45.91798,
+   "lon": 6.93226
+  },
+  {
+   "name": "Grotte de la Mer de Glace",
+   "he": "מערת הקרח",
+   "kind": "landmark",
+   "lat": 45.92784,
+   "lon": 6.9227
+  },
+  {
+   "name": "Gare du Montenvers",
+   "he": "תחנת מונטנוור – הרכבת האדומה",
+   "kind": "landmark",
+   "lat": 45.93174,
+   "lon": 6.91752
+  },
+  {
+   "name": "Refuge du Montenvers",
+   "he": "מלון מונטנוור 1880",
+   "kind": "landmark",
+   "lat": 45.93339,
+   "lon": 6.91722
+  },
+  {
+   "name": "Glacier des Bossons",
+   "he": "קרחון בוסון",
+   "kind": "landmark",
+   "lat": 45.87002,
+   "lon": 6.86349
+  },
+  {
+   "name": "Refuge des Cosmiques",
+   "he": "בקתת קוסמיק",
+   "kind": "food",
+   "lat": 45.87321,
+   "lon": 6.88576
+  },
+  {
+   "name": "La Folie Douce Hôtel Chamonix",
+   "he": "לה פולי דוס שמוני",
+   "kind": "food",
+   "lat": 45.92568,
+   "lon": 6.86762
+  },
+  {
+   "name": "Église Saint-Michel",
+   "he": "כנסיית סן מישל",
+   "kind": "landmark",
+   "lat": 45.92391,
+   "lon": 6.8681
+  },
+  {
+   "name": "Statue Saussure et Balmat",
+   "he": "פסל בלמה וסוסיר",
+   "kind": "landmark",
+   "lat": 45.92302,
+   "lon": 6.87019
+  },
+  {
+   "name": "Casino de Chamonix",
+   "he": "קזינו שמוני",
+   "kind": "landmark",
+   "lat": 45.92283,
+   "lon": 6.87057
+  },
+  {
+   "name": "Musée du Mont-Blanc",
+   "he": "מוזיאון המון בלאן",
+   "kind": "landmark",
+   "lat": 45.92404,
+   "lon": 6.87134
+  },
+  {
+   "name": "Centre sportif Richard Bozon",
+   "he": "מגדלי הבטון ומרכז הספורט",
+   "kind": "landmark",
+   "lat": 45.92596,
+   "lon": 6.8727
+  },
+  {
+   "name": "Bergerie de Planpraz",
+   "he": "ברז'רי דה פלאן פרה",
+   "kind": "food",
+   "lat": 45.93628,
+   "lon": 6.85372
+  },
+  {
+   "name": "Altitude 2000",
+   "he": "מסעדת אלטיטוד 2000",
+   "kind": "food",
+   "lat": 45.93792,
+   "lon": 6.85084
+  },
+  {
+   "name": "Le Panoramic",
+   "he": "לה פנורמיק – מסעדת פסגת ברבן",
+   "kind": "food",
+   "lat": 45.93328,
+   "lon": 6.83778
+  },
+  {
+   "name": "L'Adret",
+   "he": "ל'אדרה – מסעדת פלז'ר",
+   "kind": "food",
+   "lat": 45.96022,
+   "lon": 6.88693
+  },
+  {
+   "name": "Lac Blanc",
+   "he": "לאק בלאן",
+   "kind": "landmark",
+   "lat": 45.98144,
+   "lon": 6.89103
+  },
+  {
+   "name": "Plan Joran",
+   "he": "פלאן ז'ורן פוד קורט",
+   "kind": "food",
+   "lat": 45.96653,
+   "lon": 6.93456
+  },
+  {
+   "name": "Pyrite",
+   "he": "פיריט – לוניאן 1972",
+   "kind": "food",
+   "lat": 45.96879,
+   "lon": 6.94318
+  },
+  {
+   "name": "Refuge de Lognan",
+   "he": "בקתת לוניאן",
+   "kind": "food",
+   "lat": 45.97081,
+   "lon": 6.95669
+  },
+  {
+   "name": "Crèmerie du Glacier",
+   "he": "קרמרי דו גלאסייה",
+   "kind": "food",
+   "lat": 45.97832,
+   "lon": 6.93533
+  },
+  {
+   "name": "Chapelle des Praz",
+   "he": "כנסיית לה פרה",
+   "kind": "landmark",
+   "lat": 45.94054,
+   "lon": 6.88733
+  },
+  {
+   "name": "Christ-Roi",
+   "he": "פסל ישו המלך",
+   "kind": "landmark",
+   "lat": 45.9027,
+   "lon": 6.8018
+  },
+  {
+   "name": "La Verte des Houches – Kandahar",
+   "he": "הוורט – מסלול גביע העולם קנדהר",
+   "kind": "landmark",
+   "lat": 45.88623,
+   "lon": 6.75311
+  },
+  {
+   "name": "Hôtel du Prarion",
+   "he": "מלון פראריון",
+   "kind": "food",
+   "lat": 45.88453,
+   "lon": 6.75226
+  },
+  {
+   "name": "Charamillon",
+   "he": "מסעדת שרמיון",
+   "kind": "food",
+   "lat": 46.01354,
+   "lon": 6.95609
+  },
+  {
+   "name": "Refuge du Col de Balme",
+   "he": "בקתת קול דה באלם – גבול שווייץ",
+   "kind": "food",
+   "lat": 46.02669,
+   "lon": 6.96997
+  }
+ ],
+ "he": {
+  "Chamonix": "שמוני",
+  "Chamonix-Mont-Blanc": "שמוני מון בלאן",
+  "Les Houches": "לז הוש",
+  "Saint-Gervais-les-Bains": "סן ז'רבה",
+  "Trient": "טריאן",
+  "Vallorcine": "ואלורסין",
+  "Argentière": "ארז'נטייר",
+  "Les Praz": "לה פרה",
+  "Les Praz de Chamonix": "לה פרה",
+  "Les Bossons": "לה בוסון",
+  "Le Tour": "לה טור",
+  "Montroc": "מונרוק",
+  "Le Lavancher": "לה לבנשה",
+  "Les Tines": "לה טין",
+  "Servoz": "סרווז",
+  "Les Pèlerins": "לה פלרן",
+  "Les Chosalets": "לה שוזלה"
+ },
+ "crowds": [
+  {
+   "lat": 45.92552,
+   "lon": 6.86808,
+   "heading": 191,
+   "w": 0.01,
+   "d": 0.022,
+   "n": 50,
+   "party": true
+  }
+ ]
+}

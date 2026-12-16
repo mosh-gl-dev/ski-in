@@ -1,0 +1,1076 @@
+{
+ "key": "la_rosiere",
+ "id": "fade02c3f18b",
+ "title": "La Rosière – La Thuile (Espace San Bernardo)",
+ "he": "לה רוזייר – לה טואיל",
+ "km": 142.0,
+ "also": [
+  "La Thuile ski – La Rosière",
+  "Espace San Bernardo",
+  "La Rosière",
+  "La Thuile",
+  "Montvalezan",
+  "San Bernardo"
+ ],
+ "villages": [
+  "La Thuile",
+  "Séez",
+  "Montvalezan"
+ ],
+ "web": "https://www.espacesanbernardo.ski/",
+ "middle": [
+  45.66611,
+  6.8763
+ ],
+ "heights_m": [
+  887.6,
+  2806.9
+ ],
+ "box": {
+  "south": 45.6197,
+  "north": 45.7125,
+  "west": 6.7977,
+  "east": 6.9549
+ },
+ "lifts": [
+  {
+   "name": "Roches Noires",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 2200,
+   "from_m": 1860,
+   "to_m": 2332,
+   "a": [
+    45.62931,
+    6.84841
+   ],
+   "b": [
+    45.6469,
+    6.86129
+   ]
+  },
+  {
+   "name": "Argillien Express",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1984,
+   "from_m": 1993,
+   "to_m": 2391,
+   "a": [
+    45.69377,
+    6.94753
+   ],
+   "b": [
+    45.68805,
+    6.92336
+   ]
+  },
+  {
+   "name": "Écudets",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1939,
+   "from_m": 1192,
+   "to_m": 1915,
+   "a": [
+    45.6334,
+    6.82324
+   ],
+   "b": [
+    45.63791,
+    6.8473
+   ]
+  },
+  {
+   "name": "Plan du Repos",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1695,
+   "from_m": 1856,
+   "to_m": 2329,
+   "a": [
+    45.63252,
+    6.86931
+   ],
+   "b": [
+    45.64681,
+    6.86182
+   ]
+  },
+  {
+   "name": "DMC Les Suches",
+   "ref": null,
+   "type": "gondola",
+   "seats": null,
+   "bubble": false,
+   "status": "operating",
+   "m": 1637,
+   "from_m": 1462,
+   "to_m": 2172,
+   "a": [
+    45.71143,
+    6.94916
+   ],
+   "b": [
+    45.69838,
+    6.93945
+   ]
+  },
+  {
+   "name": "Bellecombe 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1624,
+   "from_m": 2189,
+   "to_m": 2430,
+   "a": [
+    45.66352,
+    6.87657
+   ],
+   "b": [
+    45.67238,
+    6.89306
+   ]
+  },
+  {
+   "name": "Bellecombe 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1622,
+   "from_m": 2189,
+   "to_m": 2431,
+   "a": [
+    45.66355,
+    6.87653
+   ],
+   "b": [
+    45.67245,
+    6.89297
+   ]
+  },
+  {
+   "name": "Eucherts",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1563,
+   "from_m": 1831,
+   "to_m": 2188,
+   "a": [
+    45.62601,
+    6.86429
+   ],
+   "b": [
+    45.63975,
+    6.86015
+   ]
+  },
+  {
+   "name": "Moulins Express",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1530,
+   "from_m": 1938,
+   "to_m": 2448,
+   "a": [
+    45.64476,
+    6.8835
+   ],
+   "b": [
+    45.65715,
+    6.89202
+   ]
+  },
+  {
+   "name": "Fourclaz Express",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1478,
+   "from_m": 2011,
+   "to_m": 2484,
+   "a": [
+    45.69848,
+    6.90491
+   ],
+   "b": [
+    45.68594,
+    6.91116
+   ]
+  },
+  {
+   "name": "Chalets Express",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1368,
+   "from_m": 2083,
+   "to_m": 2344,
+   "a": [
+    45.70229,
+    6.93889
+   ],
+   "b": [
+    45.6944,
+    6.9254
+   ]
+  },
+  {
+   "name": "Fort",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1332,
+   "from_m": 2011,
+   "to_m": 2387,
+   "a": [
+    45.6452,
+    6.87777
+   ],
+   "b": [
+    45.6571,
+    6.87594
+   ]
+  },
+  {
+   "name": "Bosco Express",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1287,
+   "from_m": 1471,
+   "to_m": 2087,
+   "a": [
+    45.71184,
+    6.9478
+   ],
+   "b": [
+    45.70191,
+    6.93932
+   ]
+  },
+  {
+   "name": "Petit Bois",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1209,
+   "from_m": 1528,
+   "to_m": 1903,
+   "a": [
+    45.61974,
+    6.87256
+   ],
+   "b": [
+    45.62904,
+    6.86452
+   ]
+  },
+  {
+   "name": "Bellecombe 2",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 1124,
+   "from_m": 2421,
+   "to_m": 2572,
+   "a": [
+    45.67192,
+    6.8939
+   ],
+   "b": [
+    45.67934,
+    6.90369
+   ]
+  },
+  {
+   "name": "Chaz Dura Express 1",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1122,
+   "from_m": 2160,
+   "to_m": 2319,
+   "a": [
+    45.69647,
+    6.93896
+   ],
+   "b": [
+    45.69278,
+    6.92553
+   ]
+  },
+  {
+   "name": "Vedette 1",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 1093,
+   "from_m": 2318,
+   "to_m": 2178,
+   "a": [
+    45.69397,
+    6.92603
+   ],
+   "b": [
+    45.69804,
+    6.93883
+   ]
+  },
+  {
+   "name": "Piccolo San Bernardo Express, Petit-Saint-Bernard Express",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1063,
+   "from_m": 2184,
+   "to_m": 2526,
+   "a": [
+    45.6841,
+    6.88627
+   ],
+   "b": [
+    45.67788,
+    6.89665
+   ]
+  },
+  {
+   "name": "Arnouvaz",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": false,
+   "status": "operating",
+   "m": 937,
+   "from_m": 1934,
+   "to_m": 2235,
+   "a": [
+    45.68886,
+    6.95076
+   ],
+   "b": [
+    45.68965,
+    6.93877
+   ]
+  },
+  {
+   "name": "Vedette 2",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 817,
+   "from_m": 2574,
+   "to_m": 2318,
+   "a": [
+    45.69154,
+    6.91611
+   ],
+   "b": [
+    45.69397,
+    6.92603
+   ]
+  },
+  {
+   "name": "Mont Valaisan Express",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 789,
+   "from_m": 2460,
+   "to_m": 2799,
+   "a": [
+    45.65735,
+    6.89261
+   ],
+   "b": [
+    45.66373,
+    6.89702
+   ]
+  },
+  {
+   "name": "Chaz Dura Express 2",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 776,
+   "from_m": 2319,
+   "to_m": 2560,
+   "a": [
+    45.69278,
+    6.92553
+   ],
+   "b": [
+    45.69026,
+    6.91624
+   ]
+  },
+  {
+   "name": "Belvédére",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 708,
+   "from_m": 2401,
+   "to_m": 2608,
+   "a": [
+    45.68756,
+    6.9063
+   ],
+   "b": [
+    45.68156,
+    6.9033
+   ]
+  },
+  {
+   "name": "Poletta 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 640,
+   "from_m": 2023,
+   "to_m": 2179,
+   "a": [
+    45.63423,
+    6.85572
+   ],
+   "b": [
+    45.63916,
+    6.85932
+   ]
+  },
+  {
+   "name": "Gran Testa, Grande Tête",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 635,
+   "from_m": 2297,
+   "to_m": 2390,
+   "a": [
+    45.69264,
+    6.92737
+   ],
+   "b": [
+    45.68804,
+    6.92254
+   ]
+  },
+  {
+   "name": "Lièvre Blanc 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 632,
+   "from_m": 1863,
+   "to_m": 1990,
+   "a": [
+    45.62873,
+    6.84926
+   ],
+   "b": [
+    45.63184,
+    6.85606
+   ]
+  },
+  {
+   "name": "Lièvre Blanc 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 631,
+   "from_m": 1866,
+   "to_m": 1990,
+   "a": [
+    45.62869,
+    6.84933
+   ],
+   "b": [
+    45.63179,
+    6.85611
+   ]
+  },
+  {
+   "name": "Chardonnet",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 522,
+   "from_m": 2228,
+   "to_m": 2391,
+   "a": [
+    45.66153,
+    6.87936
+   ],
+   "b": [
+    45.65741,
+    6.87616
+   ]
+  },
+  {
+   "name": "Piloni",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 511,
+   "from_m": 2030,
+   "to_m": 2171,
+   "a": [
+    45.70272,
+    6.94225
+   ],
+   "b": [
+    45.69865,
+    6.93921
+   ]
+  },
+  {
+   "name": "Maison Blanche",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 510,
+   "from_m": 1469,
+   "to_m": 1649,
+   "a": [
+    45.71193,
+    6.94757
+   ],
+   "b": [
+    45.70856,
+    6.94312
+   ]
+  },
+  {
+   "name": "Clarines",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 493,
+   "from_m": 1859,
+   "to_m": 1958,
+   "a": [
+    45.63003,
+    6.84691
+   ],
+   "b": [
+    45.63301,
+    6.85158
+   ]
+  },
+  {
+   "name": "Dahu",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 481,
+   "from_m": 1837,
+   "to_m": 1938,
+   "a": [
+    45.62656,
+    6.86485
+   ],
+   "b": [
+    45.63082,
+    6.86385
+   ]
+  },
+  {
+   "name": "Sévolière",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 435,
+   "from_m": 1832,
+   "to_m": 2006,
+   "a": [
+    45.63536,
+    6.8482
+   ],
+   "b": [
+    45.63618,
+    6.8534
+   ]
+  },
+  {
+   "name": "Poletta 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 420,
+   "from_m": 1954,
+   "to_m": 2023,
+   "a": [
+    45.63142,
+    6.85212
+   ],
+   "b": [
+    45.63423,
+    6.85572
+   ]
+  },
+  {
+   "name": "Manessier",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 214,
+   "from_m": 1824,
+   "to_m": 1859,
+   "a": [
+    45.62866,
+    6.84457
+   ],
+   "b": [
+    45.62995,
+    6.84662
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 102,
+   "from_m": 1471,
+   "to_m": 1484,
+   "a": [
+    45.71214,
+    6.94748
+   ],
+   "b": [
+    45.71179,
+    6.94626
+   ]
+  },
+  {
+   "name": "Lutins",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 88,
+   "from_m": 1841,
+   "to_m": 1846,
+   "a": [
+    45.62677,
+    6.86573
+   ],
+   "b": [
+    45.6271,
+    6.86676
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 69,
+   "from_m": 1954,
+   "to_m": 1955,
+   "a": [
+    45.63025,
+    6.8557
+   ],
+   "b": [
+    45.63045,
+    6.85653
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 63,
+   "from_m": 1960,
+   "to_m": 1965,
+   "a": [
+    45.63072,
+    6.85677
+   ],
+   "b": [
+    45.63099,
+    6.85748
+   ]
+  },
+  {
+   "name": "Nastro Gallery",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 50,
+   "from_m": 2381,
+   "to_m": 2389,
+   "a": [
+    45.68754,
+    6.9221
+   ],
+   "b": [
+    45.68797,
+    6.92232
+   ]
+  },
+  {
+   "name": "Sifflote",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 45,
+   "from_m": 1847,
+   "to_m": 1854,
+   "a": [
+    45.62931,
+    6.84618
+   ],
+   "b": [
+    45.62962,
+    6.84655
+   ]
+  },
+  {
+   "name": "Baby Nastro 1",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 45,
+   "from_m": 1469,
+   "to_m": 1474,
+   "a": [
+    45.71253,
+    6.94742
+   ],
+   "b": [
+    45.7124,
+    6.94687
+   ]
+  },
+  {
+   "name": "Panda",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 42,
+   "from_m": 1844,
+   "to_m": 1848,
+   "a": [
+    45.62914,
+    6.84619
+   ],
+   "b": [
+    45.62915,
+    6.84673
+   ]
+  },
+  {
+   "name": "Baby Nastro 2",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 37,
+   "from_m": 1472,
+   "to_m": 1476,
+   "a": [
+    45.71226,
+    6.94701
+   ],
+   "b": [
+    45.71216,
+    6.94656
+   ]
+  },
+  {
+   "name": "Piou Piou",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 34,
+   "from_m": 1849,
+   "to_m": 1852,
+   "a": [
+    45.6292,
+    6.84665
+   ],
+   "b": [
+    45.62917,
+    6.84709
+   ]
+  },
+  {
+   "name": "Eucherts",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 32,
+   "from_m": 1839,
+   "to_m": 1842,
+   "a": [
+    45.62617,
+    6.86347
+   ],
+   "b": [
+    45.62645,
+    6.86355
+   ]
+  },
+  {
+   "name": "Yéti",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 27,
+   "from_m": 1846,
+   "to_m": 1848,
+   "a": [
+    45.62903,
+    6.84714
+   ],
+   "b": [
+    45.62914,
+    6.84684
+   ]
+  },
+  {
+   "name": "Titourson",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 25,
+   "from_m": 1838,
+   "to_m": 1842,
+   "a": [
+    45.62627,
+    6.86386
+   ],
+   "b": [
+    45.62648,
+    6.86399
+   ]
+  }
+ ],
+ "runs": [
+  "10 Gran Testa (intermediate)",
+  "11 Boulevard (easy)",
+  "12 Piloni (easy)",
+  "13 Edelweiss (novice)",
+  "14 La Thuile World Cup Franco Berthod, Terre Noire (easy)",
+  "14 Terre Noire (easy)",
+  "15 Chalets (easy)",
+  "16 Standard (easy)",
+  "17 Corellaz (intermediate)",
+  "18 Ponteilles (intermediate)",
+  "19 (easy)",
+  "19 Fourclaz (intermediate)",
+  "19 Fourdaz (easy)",
+  "19B Var Bellecombe (easy)",
+  "19b Belvedere-Fourdaz (easy)",
+  "2 Diretta (advanced)",
+  "2 La Thuile World Cup Franco Berthod, Diretta (advanced)",
+  "20 Promenade (easy)",
+  "20 Raccordo Ponteilles (intermediate)",
+  "22 Longet (intermediate)",
+  "23 Touriasse (advanced)",
+  "24 Canalino (easy)",
+  "24 Canalino (intermediate)",
+  "25 Belvedere Alta (advanced)",
+  "25 Belvedere Bassa (advanced)",
+  "26 Liaison (easy)",
+  "3 Franco Berthod (advanced)",
+  "3 La Thuile World Cup Franco Berthod, Franco Berthod (advanced)",
+  "3 La Thuile World Cup Franco Berthod, Franco Berthod-Diretta (advanced)",
+  "3 La Thuile World Cup Franco Berthod, Tre Alta (advanced)",
+  "3 La Thuile World Cup Franco Berthod, Tre alta ( World Cup start) (advanced)",
+  "3 Tre Bassa (advanced)",
+  "30 Leyse (easy)",
+  "30 Leyse (intermediate)",
+  "31 Torrent (intermediate)",
+  "33 Maisonettes (advanced)",
+  "34 (intermediate)",
+  "34 Argillien (advanced)",
+  "34 Argillien (intermediate)",
+  "34 Collet (intermediate)",
+  "35 Le Teste (advanced)",
+  "36 Golette (easy)",
+  "36a Variante San Carlo (intermediate)",
+  "37 Maison Blanche (expert)",
+  "4 Tour (intermediate)",
+  "4A Combemar (intermediate)",
+  "5 Muret (advanced)",
+  "6 Nouva (easy)",
+  "6 Nouva (intermediate)",
+  "7 San Bernardo (advanced)",
+  "7 San Bernardo (easy)",
+  "7 San Bernardo (intermediate)",
+  "7, 26 San Bernardo, Liaison (easy)",
+  "7a Variante San Bernardo (intermediate)",
+  "7b Variante San Bernardo 2 (intermediate)",
+  "8 Primavera (intermediate)",
+  "8, 25 Primavera, Belvedere Bassa (intermediate)",
+  "9 Chaz Dura (intermediate)",
+  "9a Chaz Dura Alta (advanced)",
+  "Accès Argilien (intermediate)",
+  "Arnouvaz (intermediate)",
+  "Belette (easy)",
+  "Blaireau (intermediate)",
+  "Blaireau, Traversette (intermediate)",
+  "Blanchot (intermediate)",
+  "Bouleaux (intermediate)",
+  "Bouleaux, Combe (intermediate)",
+  "Bouquetin (easy)",
+  "Bouquetin (intermediate)",
+  "Carabiniers (easy)",
+  "Chamois (intermediate)",
+  "Chevreuil (advanced)",
+  "Choucas (easy)",
+  "Choucas (freeride)",
+  "Club Med (novice)",
+  "Combe (intermediate)",
+  "Dahu (novice)",
+  "Ecudets (advanced)",
+  "Ecudets (easy)",
+  "Elan (intermediate)",
+  "Escargot (novice)",
+  "Faisan (easy)",
+  "Fontaine Froide (easy)",
+  "Fontaine Froide (intermediate)",
+  "Fontaine Froide (novice)",
+  "Fontaine Froide bis (intermediate)",
+  "Forêt (novice)",
+  "Freeride du Mont-Valaisan (advanced)",
+  "Galinette (intermediate)",
+  "Gelinotte (easy)",
+  "Gelinotte (novice)",
+  "Golette (easy)",
+  "Jardin d'Enfants Evolution 2 (novice)",
+  "Jardin d'Enfants de l'ESF (novice)",
+  "Jardin d'enfants ESF (novice)",
+  "La 2800 (intermediate)",
+  "Lac (intermediate)",
+  "Lauzes (easy)",
+  "Libellule (novice)",
+  "Lutins (novice)",
+  "Manessier (novice)",
+  "Marcassin (advanced)",
+  "Marmottes (intermediate)",
+  "Marmottons (easy)",
+  "Mouflon (easy)",
+  "Myrtilles (easy)",
+  "Papillon (easy)",
+  "Perdrix (easy)",
+  "Piloni (easy)",
+  "Raccordo Diretta-San Bernardo (intermediate)",
+  "Renard (easy)",
+  "Retour Seez et Villard-Dessus (easy)",
+  "Roc Noir (intermediate)",
+  "Rouvinettes (easy)",
+  "SS26 Strada statale 26 della Valle d'Aosta (intermediate)",
+  "Stade de Slalom (easy)",
+  "Stade de Slalom Joël Chenal (intermediate)",
+  "Torrent (intermediate)",
+  "Traversette (intermediate)",
+  "Tre Alta (advanced)",
+  "Tre Media (advanced)",
+  "Tétras (easy)",
+  "Variante Diretta (intermediate)",
+  "Écudets (advanced)",
+  "Écureuil (advanced)"
+ ]
+}

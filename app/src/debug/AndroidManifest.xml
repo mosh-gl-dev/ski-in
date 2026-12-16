@@ -20,6 +20,12 @@
             android:exported="true"
             android:permission="android.permission.DUMP"
             tools:replace="android:exported" />
+        <!-- Debug builds only: the region globe the same way (float extras zoom, lat, lon). -->
+        <activity
+            android:name="app.skiin.globe.RegionGlobeActivity"
+            android:exported="true"
+            android:permission="android.permission.DUMP"
+            tools:replace="android:exported" />
         <!-- Debug builds only: the planet can be opened over adb the same way. -->
         <activity
             android:name="app.skiin.planet.PlanetActivity"

@@ -1,0 +1,254 @@
+{
+ "key": "font_durle",
+ "id": "db8e874d1e1e",
+ "title": "Font d'Urle Chaud Clapier",
+ "he": "פון ד'אורל",
+ "km": 16.3,
+ "also": [],
+ "villages": [
+  "Bouvante"
+ ],
+ "web": "https://www.lesstationsdeladrome.fr/",
+ "middle": [
+  44.91014,
+  5.32356
+ ],
+ "heights_m": [
+  1273.1,
+  1540.8
+ ],
+ "box": {
+  "south": 44.9,
+  "north": 44.9203,
+  "west": 5.3121,
+  "east": 5.335
+ },
+ "lifts": [
+  {
+   "name": "Cairn",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1172,
+   "from_m": 1330,
+   "to_m": 1541,
+   "a": [
+    44.91469,
+    5.32398
+   ],
+   "b": [
+    44.90837,
+    5.31209
+   ]
+  },
+  {
+   "name": "Combe",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 772,
+   "from_m": 1273,
+   "to_m": 1473,
+   "a": [
+    44.92012,
+    5.32214
+   ],
+   "b": [
+    44.91584,
+    5.31444
+   ]
+  },
+  {
+   "name": "Forêt",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 576,
+   "from_m": 1373,
+   "to_m": 1460,
+   "a": [
+    44.90959,
+    5.32539
+   ],
+   "b": [
+    44.9045,
+    5.32412
+   ]
+  },
+  {
+   "name": "Chaud Clapier",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 425,
+   "from_m": 1392,
+   "to_m": 1451,
+   "a": [
+    44.90627,
+    5.33056
+   ],
+   "b": [
+    44.90329,
+    5.3339
+   ]
+  },
+  {
+   "name": "Parking",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 258,
+   "from_m": 1389,
+   "to_m": 1428,
+   "a": [
+    44.90659,
+    5.33108
+   ],
+   "b": [
+    44.90606,
+    5.33427
+   ]
+  },
+  {
+   "name": "Lutins",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 256,
+   "from_m": 1388,
+   "to_m": 1428,
+   "a": [
+    44.90664,
+    5.3311
+   ],
+   "b": [
+    44.90618,
+    5.33429
+   ]
+  },
+  {
+   "name": "Lapiaz",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 234,
+   "from_m": 1378,
+   "to_m": 1404,
+   "a": [
+    44.90865,
+    5.32722
+   ],
+   "b": [
+    44.90776,
+    5.32991
+   ]
+  },
+  {
+   "name": "Écureuil",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 94,
+   "from_m": 1391,
+   "to_m": 1402,
+   "a": [
+    44.90675,
+    5.3305
+   ],
+   "b": [
+    44.90662,
+    5.32932
+   ]
+  },
+  {
+   "name": "Éterlou",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 82,
+   "from_m": 1403,
+   "to_m": 1411,
+   "a": [
+    44.90806,
+    5.3316
+   ],
+   "b": [
+    44.90849,
+    5.33243
+   ]
+  },
+  {
+   "name": "École",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 75,
+   "from_m": 1389,
+   "to_m": 1402,
+   "a": [
+    44.90655,
+    5.33111
+   ],
+   "b": [
+    44.90634,
+    5.33201
+   ]
+  },
+  {
+   "name": "Dahu",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 57,
+   "from_m": 1413,
+   "to_m": 1416,
+   "a": [
+    44.9074,
+    5.33298
+   ],
+   "b": [
+    44.90693,
+    5.33325
+   ]
+  }
+ ],
+ "runs": [
+  "Border Cross (advanced)",
+  "Brudour (novice)",
+  "Combe (intermediate)",
+  "Dolomie (easy)",
+  "Dolomie (intermediate)",
+  "Donf d'Urle (expert)",
+  "Forêt (easy)",
+  "Gélinotte (intermediate)",
+  "Lapiaz (novice)",
+  "Le loup (easy)",
+  "Les mouflons (easy)",
+  "Liévre blanc (intermediate)",
+  "Marmotte (easy)",
+  "Ouvala (easy)",
+  "Variante (intermediate)"
+ ]
+}

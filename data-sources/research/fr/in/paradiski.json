@@ -1,0 +1,3315 @@
+{
+ "key": "paradiski",
+ "id": "073ea448ef66",
+ "title": "Paradiski",
+ "he": "פרדיסקי (לה פלאן – לז ארק)",
+ "km": 400.2,
+ "also": [
+  "La Plagne",
+  "Les Arcs",
+  "Peisey-Vallandry",
+  "Arc 1800",
+  "Arc 1950",
+  "Arc 2000",
+  "Bourg-Saint-Maurice",
+  "Montchavin",
+  "Les Coches",
+  "Champagny-en-Vanoise",
+  "Belle Plagne"
+ ],
+ "villages": [
+  "Aime",
+  "Bellentre",
+  "Bourg-Saint-Maurice",
+  "Bozel",
+  "Champagny-en-Vanoise",
+  "Landry",
+  "Peisey-Nancroix",
+  "Villaroger"
+ ],
+ "web": "https://paradiski.com",
+ "middle": [
+  45.53482,
+  6.75226
+ ],
+ "heights_m": [
+  807.7,
+  3216.1
+ ],
+ "box": {
+  "south": 45.4555,
+  "north": 45.6142,
+  "west": 6.6306,
+  "east": 6.874
+ },
+ "lifts": [
+  {
+   "name": "Pré-Saint-Esprit",
+   "ref": "39",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 2817,
+   "from_m": 1828,
+   "to_m": 2298,
+   "a": [
+    45.58213,
+    6.83268
+   ],
+   "b": [
+    45.55789,
+    6.82231
+   ]
+  },
+  {
+   "name": "Funiculaire Les Arcs' Express",
+   "ref": null,
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 2750,
+   "from_m": 808,
+   "to_m": 1616,
+   "a": [
+    45.61395,
+    6.7743
+   ],
+   "b": [
+    45.59735,
+    6.79501
+   ]
+  },
+  {
+   "name": "Roche de Mio 2",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 2561,
+   "from_m": 2277,
+   "to_m": 2713,
+   "a": [
+    45.49483,
+    6.70139
+   ],
+   "b": [
+    45.49402,
+    6.73419
+   ]
+  },
+  {
+   "name": "Blanchets",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 2285,
+   "from_m": 1934,
+   "to_m": 2370,
+   "a": [
+    45.51156,
+    6.69848
+   ],
+   "b": [
+    45.49254,
+    6.70951
+   ]
+  },
+  {
+   "name": "Grizzly",
+   "ref": "68",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 2269,
+   "from_m": 1612,
+   "to_m": 2276,
+   "a": [
+    45.55551,
+    6.76511
+   ],
+   "b": [
+    45.54812,
+    6.79223
+   ]
+  },
+  {
+   "name": "Montalbert",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": false,
+   "status": "operating",
+   "m": 2214,
+   "from_m": 1356,
+   "to_m": 1974,
+   "a": [
+    45.53453,
+    6.63713
+   ],
+   "b": [
+    45.51671,
+    6.64975
+   ]
+  },
+  {
+   "name": "Vagère",
+   "ref": "24",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 2037,
+   "from_m": 1713,
+   "to_m": 2282,
+   "a": [
+    45.57337,
+    6.77941
+   ],
+   "b": [
+    45.56806,
+    6.80442
+   ]
+  },
+  {
+   "name": "Villaroger",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 2034,
+   "from_m": 1199,
+   "to_m": 2114,
+   "a": [
+    45.59468,
+    6.86445
+   ],
+   "b": [
+    45.58395,
+    6.84332
+   ]
+  },
+  {
+   "name": "Carella",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 2019,
+   "from_m": 2302,
+   "to_m": 2717,
+   "a": [
+    45.48947,
+    6.70921
+   ],
+   "b": [
+    45.49365,
+    6.73439
+   ]
+  },
+  {
+   "name": "Glaciers 2",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": true,
+   "status": "operating",
+   "m": 2009,
+   "from_m": 2511,
+   "to_m": 3058,
+   "a": [
+    45.49092,
+    6.74856
+   ],
+   "b": [
+    45.4972,
+    6.77269
+   ]
+  },
+  {
+   "name": "Vallandry",
+   "ref": "74",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 2005,
+   "from_m": 1565,
+   "to_m": 2136,
+   "a": [
+    45.55651,
+    6.76283
+   ],
+   "b": [
+    45.55093,
+    6.78728
+   ]
+  },
+  {
+   "name": "Inversens",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1922,
+   "from_m": 2202,
+   "to_m": 2709,
+   "a": [
+    45.51044,
+    6.72513
+   ],
+   "b": [
+    45.49442,
+    6.73434
+   ]
+  },
+  {
+   "name": "Roche de Mio 1",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 1913,
+   "from_m": 1933,
+   "to_m": 2271,
+   "a": [
+    45.51198,
+    6.69718
+   ],
+   "b": [
+    45.49502,
+    6.70109
+   ]
+  },
+  {
+   "name": "Carreley",
+   "ref": "26",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1880,
+   "from_m": 1794,
+   "to_m": 2386,
+   "a": [
+    45.57253,
+    6.78419
+   ],
+   "b": [
+    45.56976,
+    6.80799
+   ]
+  },
+  {
+   "name": "Vanoise Express 1",
+   "ref": null,
+   "type": "cable_car",
+   "seats": 200,
+   "bubble": null,
+   "status": "operating",
+   "m": 1867,
+   "from_m": 1544,
+   "to_m": 1606,
+   "a": [
+    45.54924,
+    6.73943
+   ],
+   "b": [
+    45.55107,
+    6.76324
+   ]
+  },
+  {
+   "name": "Vanoise Express 2",
+   "ref": null,
+   "type": "cable_car",
+   "seats": 200,
+   "bubble": null,
+   "status": "operating",
+   "m": 1866,
+   "from_m": 1606,
+   "to_m": 1543,
+   "a": [
+    45.55113,
+    6.76322
+   ],
+   "b": [
+    45.54932,
+    6.73942
+   ]
+  },
+  {
+   "name": "Transarc II",
+   "ref": "47",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 1825,
+   "from_m": 2106,
+   "to_m": 2543,
+   "a": [
+    45.56289,
+    6.79462
+   ],
+   "b": [
+    45.55053,
+    6.81
+   ]
+  },
+  {
+   "name": "Arcabulle",
+   "ref": "48",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 1824,
+   "from_m": 2184,
+   "to_m": 2542,
+   "a": [
+    45.56446,
+    6.82412
+   ],
+   "b": [
+    45.551,
+    6.81077
+   ]
+  },
+  {
+   "name": "Champagny",
+   "ref": null,
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 1768,
+   "from_m": 1248,
+   "to_m": 1960,
+   "a": [
+    45.45622,
+    6.69313
+   ],
+   "b": [
+    45.47207,
+    6.69445
+   ]
+  },
+  {
+   "name": "Arpette",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 1764,
+   "from_m": 1934,
+   "to_m": 2341,
+   "a": [
+    45.51255,
+    6.69909
+   ],
+   "b": [
+    45.52256,
+    6.71663
+   ]
+  },
+  {
+   "name": "Lovatière",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1750,
+   "from_m": 1994,
+   "to_m": 2480,
+   "a": [
+    45.50454,
+    6.67478
+   ],
+   "b": [
+    45.48883,
+    6.6754
+   ]
+  },
+  {
+   "name": "La Roche",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1750,
+   "from_m": 1522,
+   "to_m": 2118,
+   "a": [
+    45.52551,
+    6.67286
+   ],
+   "b": [
+    45.51106,
+    6.66404
+   ]
+  },
+  {
+   "name": "Varet",
+   "ref": "40",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": true,
+   "status": "operating",
+   "m": 1723,
+   "from_m": 2120,
+   "to_m": 2679,
+   "a": [
+    45.56947,
+    6.82809
+   ],
+   "b": [
+    45.55497,
+    6.83581
+   ]
+  },
+  {
+   "name": "Cachette",
+   "ref": "6",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1717,
+   "from_m": 1623,
+   "to_m": 2171,
+   "a": [
+    45.59604,
+    6.79403
+   ],
+   "b": [
+    45.58299,
+    6.80576
+   ]
+  },
+  {
+   "name": "Plan Bois",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1701,
+   "from_m": 1372,
+   "to_m": 1877,
+   "a": [
+    45.55446,
+    6.72831
+   ],
+   "b": [
+    45.53961,
+    6.72317
+   ]
+  },
+  {
+   "name": "Lac Noir",
+   "ref": null,
+   "type": "gondola",
+   "seats": 12,
+   "bubble": false,
+   "status": "operating",
+   "m": 1682,
+   "from_m": 1435,
+   "to_m": 1878,
+   "a": [
+    45.55322,
+    6.73164
+   ],
+   "b": [
+    45.53922,
+    6.72351
+   ]
+  },
+  {
+   "name": "Verdons Sud",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1669,
+   "from_m": 1829,
+   "to_m": 2486,
+   "a": [
+    45.47658,
+    6.68938
+   ],
+   "b": [
+    45.48856,
+    6.67652
+   ]
+  },
+  {
+   "name": "Funiplagne Grande Rochette",
+   "ref": null,
+   "type": "gondola",
+   "seats": 26,
+   "bubble": false,
+   "status": "operating",
+   "m": 1614,
+   "from_m": 1989,
+   "to_m": 2496,
+   "a": [
+    45.50529,
+    6.6772
+   ],
+   "b": [
+    45.49167,
+    6.68431
+   ]
+  },
+  {
+   "name": "Mont-Blanc",
+   "ref": "4",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1601,
+   "from_m": 1627,
+   "to_m": 2270,
+   "a": [
+    45.59629,
+    6.7948
+   ],
+   "b": [
+    45.58686,
+    6.81031
+   ]
+  },
+  {
+   "name": "Peisey",
+   "ref": "61",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1588,
+   "from_m": 1612,
+   "to_m": 2083,
+   "a": [
+    45.55072,
+    6.76349
+   ],
+   "b": [
+    45.54763,
+    6.78338
+   ]
+  },
+  {
+   "name": "Montchavin",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1547,
+   "from_m": 1208,
+   "to_m": 1667,
+   "a": [
+    45.55933,
+    6.73759
+   ],
+   "b": [
+    45.54595,
+    6.73222
+   ]
+  },
+  {
+   "name": "Colosses",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 8,
+   "bubble": false,
+   "status": "operating",
+   "m": 1539,
+   "from_m": 1934,
+   "to_m": 2247,
+   "a": [
+    45.51158,
+    6.6978
+   ],
+   "b": [
+    45.49806,
+    6.69365
+   ]
+  },
+  {
+   "name": "Charmettoger",
+   "ref": "28",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1539,
+   "from_m": 1741,
+   "to_m": 2124,
+   "a": [
+    45.56792,
+    6.77729
+   ],
+   "b": [
+    45.56165,
+    6.7949
+   ]
+  },
+  {
+   "name": "Comborcière",
+   "ref": "41",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1537,
+   "from_m": 1827,
+   "to_m": 2315,
+   "a": [
+    45.58266,
+    6.83316
+   ],
+   "b": [
+    45.5861,
+    6.81405
+   ]
+  },
+  {
+   "name": "Transarc I",
+   "ref": "46",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 1532,
+   "from_m": 1707,
+   "to_m": 2106,
+   "a": [
+    45.57138,
+    6.77915
+   ],
+   "b": [
+    45.56289,
+    6.79462
+   ]
+  },
+  {
+   "name": "Rossa",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1515,
+   "from_m": 2063,
+   "to_m": 2376,
+   "a": [
+    45.47316,
+    6.70128
+   ],
+   "b": [
+    45.48499,
+    6.71088
+   ]
+  },
+  {
+   "name": "Bijolin",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1459,
+   "from_m": 1823,
+   "to_m": 2285,
+   "a": [
+    45.54115,
+    6.72489
+   ],
+   "b": [
+    45.52809,
+    6.72346
+   ]
+  },
+  {
+   "name": "Derby",
+   "ref": "69",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1420,
+   "from_m": 1932,
+   "to_m": 2331,
+   "a": [
+    45.55726,
+    6.78005
+   ],
+   "b": [
+    45.55619,
+    6.79821
+   ]
+  },
+  {
+   "name": "Grand Col",
+   "ref": "38",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1357,
+   "from_m": 2446,
+   "to_m": 2830,
+   "a": [
+    45.54785,
+    6.82512
+   ],
+   "b": [
+    45.54336,
+    6.84131
+   ]
+  },
+  {
+   "name": "Plagnettes",
+   "ref": "36",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1291,
+   "from_m": 2248,
+   "to_m": 2542,
+   "a": [
+    45.56042,
+    6.82054
+   ],
+   "b": [
+    45.55092,
+    6.81103
+   ]
+  },
+  {
+   "name": "Colorado",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1280,
+   "from_m": 1987,
+   "to_m": 2297,
+   "a": [
+    45.50488,
+    6.67664
+   ],
+   "b": [
+    45.49355,
+    6.67947
+   ]
+  },
+  {
+   "name": "Pierres Blanches",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1267,
+   "from_m": 1661,
+   "to_m": 2123,
+   "a": [
+    45.546,
+    6.73148
+   ],
+   "b": [
+    45.53462,
+    6.73143
+   ]
+  },
+  {
+   "name": "Bergerie",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1259,
+   "from_m": 1948,
+   "to_m": 2180,
+   "a": [
+    45.50924,
+    6.68163
+   ],
+   "b": [
+    45.50164,
+    6.69358
+   ]
+  },
+  {
+   "name": "Arpette",
+   "ref": "14",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1232,
+   "from_m": 2027,
+   "to_m": 2413,
+   "a": [
+    45.57467,
+    6.79598
+   ],
+   "b": [
+    45.57235,
+    6.81144
+   ]
+  },
+  {
+   "name": "Aollets",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1210,
+   "from_m": 2069,
+   "to_m": 2274,
+   "a": [
+    45.50562,
+    6.68533
+   ],
+   "b": [
+    45.49578,
+    6.69049
+   ]
+  },
+  {
+   "name": "Clocheret",
+   "ref": "8",
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1144,
+   "from_m": 2030,
+   "to_m": 2374,
+   "a": [
+    45.58047,
+    6.79833
+   ],
+   "b": [
+    45.58191,
+    6.81287
+   ]
+  },
+  {
+   "name": "Col de Forcle",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1106,
+   "from_m": 2040,
+   "to_m": 2253,
+   "a": [
+    45.5066,
+    6.70287
+   ],
+   "b": [
+    45.49713,
+    6.70239
+   ]
+  },
+  {
+   "name": "Crozats",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1047,
+   "from_m": 2061,
+   "to_m": 2373,
+   "a": [
+    45.52289,
+    6.72997
+   ],
+   "b": [
+    45.51749,
+    6.71897
+   ]
+  },
+  {
+   "name": "Bécoin",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1035,
+   "from_m": 1990,
+   "to_m": 2339,
+   "a": [
+    45.50453,
+    6.67425
+   ],
+   "b": [
+    45.50184,
+    6.66155
+   ]
+  },
+  {
+   "name": "Glaciers 1",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": true,
+   "status": "operating",
+   "m": 1027,
+   "from_m": 2509,
+   "to_m": 2715,
+   "a": [
+    45.49092,
+    6.74839
+   ],
+   "b": [
+    45.49365,
+    6.73582
+   ]
+  },
+  {
+   "name": "Télémétro",
+   "ref": null,
+   "type": "cable_car",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1015,
+   "from_m": 1974,
+   "to_m": 2102,
+   "a": [
+    45.50649,
+    6.67656
+   ],
+   "b": [
+    45.51109,
+    6.66532
+   ]
+  },
+  {
+   "name": "Droset",
+   "ref": "52",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1011,
+   "from_m": 2118,
+   "to_m": 2347,
+   "a": [
+    45.58376,
+    6.84269
+   ],
+   "b": [
+    45.57469,
+    6.842
+   ]
+  },
+  {
+   "name": "Dos Rond",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1004,
+   "from_m": 2115,
+   "to_m": 2335,
+   "a": [
+    45.53388,
+    6.73061
+   ],
+   "b": [
+    45.52784,
+    6.72104
+   ]
+  },
+  {
+   "name": "Belle Plagne",
+   "ref": null,
+   "type": "gondola",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 991,
+   "from_m": 1926,
+   "to_m": 2071,
+   "a": [
+    45.51234,
+    6.69713
+   ],
+   "b": [
+    45.50727,
+    6.70757
+   ]
+  },
+  {
+   "name": "Bois de l'Ours",
+   "ref": "31",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 967,
+   "from_m": 2019,
+   "to_m": 2413,
+   "a": [
+    45.57307,
+    6.82428
+   ],
+   "b": [
+    45.57191,
+    6.81198
+   ]
+  },
+  {
+   "name": "Aiguille Rouge",
+   "ref": "30",
+   "type": "cable_car",
+   "seats": 70,
+   "bubble": null,
+   "status": "operating",
+   "m": 932,
+   "from_m": 2675,
+   "to_m": 3205,
+   "a": [
+    45.55446,
+    6.83621
+   ],
+   "b": [
+    45.55166,
+    6.84748
+   ]
+  },
+  {
+   "name": "Borseliers",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 896,
+   "from_m": 1819,
+   "to_m": 2104,
+   "a": [
+    45.47305,
+    6.68958
+   ],
+   "b": [
+    45.47481,
+    6.70078
+   ]
+  },
+  {
+   "name": "Lanchettes",
+   "ref": "45",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 871,
+   "from_m": 2136,
+   "to_m": 2493,
+   "a": [
+    45.57063,
+    6.83267
+   ],
+   "b": [
+    45.5701,
+    6.84382
+   ]
+  },
+  {
+   "name": "Plan Leschaux",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 871,
+   "from_m": 2112,
+   "to_m": 2286,
+   "a": [
+    45.53322,
+    6.73157
+   ],
+   "b": [
+    45.5278,
+    6.72359
+   ]
+  },
+  {
+   "name": "Marmottes",
+   "ref": "32",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 853,
+   "from_m": 2022,
+   "to_m": 2206,
+   "a": [
+    45.57273,
+    6.82477
+   ],
+   "b": [
+    45.56523,
+    6.82703
+   ]
+  },
+  {
+   "name": "Chalet de Bellecôte",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 834,
+   "from_m": 2282,
+   "to_m": 2572,
+   "a": [
+    45.49926,
+    6.74252
+   ],
+   "b": [
+    45.49367,
+    6.74964
+   ]
+  },
+  {
+   "name": "Envers",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 807,
+   "from_m": 1791,
+   "to_m": 2122,
+   "a": [
+    45.51703,
+    6.66025
+   ],
+   "b": [
+    45.51022,
+    6.6638
+   ]
+  },
+  {
+   "name": "Grangette",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 802,
+   "from_m": 1356,
+   "to_m": 1611,
+   "a": [
+    45.53448,
+    6.63631
+   ],
+   "b": [
+    45.52735,
+    6.63608
+   ]
+  },
+  {
+   "name": "Bauches",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 727,
+   "from_m": 1791,
+   "to_m": 2079,
+   "a": [
+    45.52231,
+    6.73834
+   ],
+   "b": [
+    45.52403,
+    6.72935
+   ]
+  },
+  {
+   "name": "Saint-Jacques",
+   "ref": "33",
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": false,
+   "status": "operating",
+   "m": 721,
+   "from_m": 2122,
+   "to_m": 2238,
+   "a": [
+    45.56978,
+    6.82864
+   ],
+   "b": [
+    45.56359,
+    6.83135
+   ]
+  },
+  {
+   "name": "Lonzagne",
+   "ref": "73",
+   "type": "gondola",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 712,
+   "from_m": 1313,
+   "to_m": 1596,
+   "a": [
+    45.54921,
+    6.75403
+   ],
+   "b": [
+    45.55088,
+    6.76284
+   ]
+  },
+  {
+   "name": "Snow Park",
+   "ref": "17",
+   "type": "t-bar",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 702,
+   "from_m": 2087,
+   "to_m": 2233,
+   "a": [
+    45.57786,
+    6.7996
+   ],
+   "b": [
+    45.57545,
+    6.80792
+   ]
+  },
+  {
+   "name": "Adrets",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 680,
+   "from_m": 1791,
+   "to_m": 1977,
+   "a": [
+    45.51739,
+    6.65979
+   ],
+   "b": [
+    45.51705,
+    6.65108
+   ]
+  },
+  {
+   "name": "2300",
+   "ref": "66",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 659,
+   "from_m": 2022,
+   "to_m": 2193,
+   "a": [
+    45.55031,
+    6.78103
+   ],
+   "b": [
+    45.54832,
+    6.78899
+   ]
+  },
+  {
+   "name": "Golf",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 632,
+   "from_m": 1989,
+   "to_m": 2122,
+   "a": [
+    45.51511,
+    6.66865
+   ],
+   "b": [
+    45.51053,
+    6.66389
+   ]
+  },
+  {
+   "name": "Les Coches",
+   "ref": null,
+   "type": "gondola",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 631,
+   "from_m": 1217,
+   "to_m": 1436,
+   "a": [
+    45.55921,
+    6.73438
+   ],
+   "b": [
+    45.55363,
+    6.73297
+   ]
+  },
+  {
+   "name": "Villards",
+   "ref": "25",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": false,
+   "status": "operating",
+   "m": 572,
+   "from_m": 1707,
+   "to_m": 1826,
+   "a": [
+    45.57198,
+    6.77903
+   ],
+   "b": [
+    45.57088,
+    6.7862
+   ]
+  },
+  {
+   "name": "1800",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 560,
+   "from_m": 1816,
+   "to_m": 2019,
+   "a": [
+    45.51314,
+    6.67588
+   ],
+   "b": [
+    45.51343,
+    6.66871
+   ]
+  },
+  {
+   "name": "Salla",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 550,
+   "from_m": 2193,
+   "to_m": 2343,
+   "a": [
+    45.52469,
+    6.72303
+   ],
+   "b": [
+    45.52315,
+    6.71634
+   ]
+  },
+  {
+   "name": "Combettes",
+   "ref": "15",
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 482,
+   "from_m": 1622,
+   "to_m": 1757,
+   "a": [
+    45.59463,
+    6.79258
+   ],
+   "b": [
+    45.59182,
+    6.79729
+   ]
+  },
+  {
+   "name": "Borseliers 3",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 449,
+   "from_m": 1955,
+   "to_m": 2100,
+   "a": [
+    45.47344,
+    6.69536
+   ],
+   "b": [
+    45.47455,
+    6.70089
+   ]
+  },
+  {
+   "name": "Dromadaire",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 447,
+   "from_m": 2000,
+   "to_m": 2099,
+   "a": [
+    45.51486,
+    6.66737
+   ],
+   "b": [
+    45.51173,
+    6.66404
+   ]
+  },
+  {
+   "name": "Boulevard",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 446,
+   "from_m": 1953,
+   "to_m": 2006,
+   "a": [
+    45.50815,
+    6.67992
+   ],
+   "b": [
+    45.50421,
+    6.67892
+   ]
+  },
+  {
+   "name": "Dahu",
+   "ref": "21",
+   "type": "cable_car",
+   "seats": 15,
+   "bubble": null,
+   "status": "operating",
+   "m": 445,
+   "from_m": 1711,
+   "to_m": 1809,
+   "a": [
+    45.5741,
+    6.77997
+   ],
+   "b": [
+    45.57333,
+    6.78557
+   ]
+  },
+  {
+   "name": "Télébus",
+   "ref": null,
+   "type": "gondola",
+   "seats": 36,
+   "bubble": false,
+   "status": "operating",
+   "m": 445,
+   "from_m": 1974,
+   "to_m": 2055,
+   "a": [
+    45.50735,
+    6.67851
+   ],
+   "b": [
+    45.5063,
+    6.68401
+   ]
+  },
+  {
+   "name": "TK Éterlou",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 415,
+   "from_m": 1973,
+   "to_m": 2056,
+   "a": [
+    45.47278,
+    6.69581
+   ],
+   "b": [
+    45.47266,
+    6.70112
+   ]
+  },
+  {
+   "name": "Petit Sauget",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 394,
+   "from_m": 1431,
+   "to_m": 1510,
+   "a": [
+    45.55334,
+    6.73502
+   ],
+   "b": [
+    45.54993,
+    6.73366
+   ]
+  },
+  {
+   "name": "Jardin Alpin",
+   "ref": "29",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 392,
+   "from_m": 1673,
+   "to_m": 1769,
+   "a": [
+    45.5688,
+    6.77428
+   ],
+   "b": [
+    45.56753,
+    6.77897
+   ]
+  },
+  {
+   "name": "Écureuils",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 381,
+   "from_m": 1826,
+   "to_m": 1884,
+   "a": [
+    45.54106,
+    6.71804
+   ],
+   "b": [
+    45.53826,
+    6.72084
+   ]
+  },
+  {
+   "name": "Mélèzes",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 378,
+   "from_m": 1842,
+   "to_m": 1952,
+   "a": [
+    45.51035,
+    6.67662
+   ],
+   "b": [
+    45.50878,
+    6.6809
+   ]
+  },
+  {
+   "name": "Dou du Praz",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 377,
+   "from_m": 2065,
+   "to_m": 2141,
+   "a": [
+    45.50643,
+    6.68848
+   ],
+   "b": [
+    45.50784,
+    6.69287
+   ]
+  },
+  {
+   "name": "Vezaille",
+   "ref": "16",
+   "type": "drag_lift",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 352,
+   "from_m": 1739,
+   "to_m": 1815,
+   "a": [
+    45.59137,
+    6.79611
+   ],
+   "b": [
+    45.58838,
+    6.79759
+   ]
+  },
+  {
+   "name": "Crêtes",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 321,
+   "from_m": 2339,
+   "to_m": 2402,
+   "a": [
+    45.50165,
+    6.66104
+   ],
+   "b": [
+    45.49901,
+    6.661
+   ]
+  },
+  {
+   "name": "Parchey",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 289,
+   "from_m": 1655,
+   "to_m": 1761,
+   "a": [
+    45.5472,
+    6.76671
+   ],
+   "b": [
+    45.54812,
+    6.77017
+   ]
+  },
+  {
+   "name": "Quillis",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 281,
+   "from_m": 2304,
+   "to_m": 2368,
+   "a": [
+    45.48934,
+    6.71065
+   ],
+   "b": [
+    45.4917,
+    6.70937
+   ]
+  },
+  {
+   "name": "Télébuffette",
+   "ref": null,
+   "type": "gondola",
+   "seats": 20,
+   "bubble": null,
+   "status": "operating",
+   "m": 281,
+   "from_m": 1373,
+   "to_m": 1436,
+   "a": [
+    45.55427,
+    6.72842
+   ],
+   "b": [
+    45.55337,
+    6.7318
+   ]
+  },
+  {
+   "name": "Rhonaz",
+   "ref": "44",
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 270,
+   "from_m": 1796,
+   "to_m": 1839,
+   "a": [
+    45.58582,
+    6.83487
+   ],
+   "b": [
+    45.58822,
+    6.83537
+   ]
+  },
+  {
+   "name": "Cabri",
+   "ref": "64",
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 264,
+   "from_m": 2029,
+   "to_m": 2078,
+   "a": [
+    45.54969,
+    6.78073
+   ],
+   "b": [
+    45.54799,
+    6.78308
+   ]
+  },
+  {
+   "name": "Replat",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 258,
+   "from_m": 2289,
+   "to_m": 2290,
+   "a": [
+    45.52561,
+    6.72014
+   ],
+   "b": [
+    45.52726,
+    6.72247
+   ]
+  },
+  {
+   "name": "TKE - Gentil",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 254,
+   "from_m": 1539,
+   "to_m": 1611,
+   "a": [
+    45.52812,
+    6.6319
+   ],
+   "b": [
+    45.52624,
+    6.63374
+   ]
+  },
+  {
+   "name": "Montalbert",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 246,
+   "from_m": 1359,
+   "to_m": 1408,
+   "a": [
+    45.53467,
+    6.63767
+   ],
+   "b": [
+    45.53279,
+    6.63933
+   ]
+  },
+  {
+   "name": "Stade",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 239,
+   "from_m": 2081,
+   "to_m": 2123,
+   "a": [
+    45.50849,
+    6.66784
+   ],
+   "b": [
+    45.5095,
+    6.66514
+   ]
+  },
+  {
+   "name": "Cabriolet",
+   "ref": "37",
+   "type": "cable_car",
+   "seats": 32,
+   "bubble": null,
+   "status": "operating",
+   "m": 218,
+   "from_m": 2052,
+   "to_m": 2131,
+   "a": [
+    45.5718,
+    6.82854
+   ],
+   "b": [
+    45.57058,
+    6.83073
+   ]
+  },
+  {
+   "name": "Tommelet",
+   "ref": "10",
+   "type": "drag_lift",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 218,
+   "from_m": 1620,
+   "to_m": 1669,
+   "a": [
+    45.59121,
+    6.79132
+   ],
+   "b": [
+    45.59086,
+    6.79388
+   ]
+  },
+  {
+   "name": "Chevrette",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 216,
+   "from_m": 2063,
+   "to_m": 2119,
+   "a": [
+    45.50536,
+    6.68444
+   ],
+   "b": [
+    45.5038,
+    6.68608
+   ]
+  },
+  {
+   "name": "Funiculaire 1",
+   "ref": null,
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 210,
+   "from_m": 1128,
+   "to_m": 1199,
+   "a": [
+    45.60441,
+    6.77982
+   ],
+   "b": [
+    45.60401,
+    6.78245
+   ]
+  },
+  {
+   "name": "Ange 2",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 182,
+   "from_m": 2313,
+   "to_m": 2342,
+   "a": [
+    45.52093,
+    6.71615
+   ],
+   "b": [
+    45.52242,
+    6.71711
+   ]
+  },
+  {
+   "name": "Ange",
+   "ref": "1",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 182,
+   "from_m": 2313,
+   "to_m": 2342,
+   "a": [
+    45.52094,
+    6.71612
+   ],
+   "b": [
+    45.52244,
+    6.71706
+   ]
+  },
+  {
+   "name": "Tyrolien",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 181,
+   "from_m": 2077,
+   "to_m": 2120,
+   "a": [
+    45.50635,
+    6.70878
+   ],
+   "b": [
+    45.50767,
+    6.71014
+   ]
+  },
+  {
+   "name": "Millerette",
+   "ref": "13",
+   "type": "drag_lift",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 167,
+   "from_m": 1222,
+   "to_m": 1258,
+   "a": [
+    45.60331,
+    6.78323
+   ],
+   "b": [
+    45.6026,
+    6.78512
+   ]
+  },
+  {
+   "name": "Aime-la-Plagne",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 161,
+   "from_m": 2074,
+   "to_m": 2108,
+   "a": [
+    45.50776,
+    6.66875
+   ],
+   "b": [
+    45.50646,
+    6.66782
+   ]
+  },
+  {
+   "name": "Belle Plagne",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 149,
+   "from_m": 2068,
+   "to_m": 2083,
+   "a": [
+    45.5053,
+    6.70712
+   ],
+   "b": [
+    45.50398,
+    6.70731
+   ]
+  },
+  {
+   "name": "Lac des Combes",
+   "ref": "34",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 146,
+   "from_m": 2121,
+   "to_m": 2157,
+   "a": [
+    45.5711,
+    6.83393
+   ],
+   "b": [
+    45.56994,
+    6.83306
+   ]
+  },
+  {
+   "name": "Éterlou",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 140,
+   "from_m": 2182,
+   "to_m": 2187,
+   "a": [
+    45.56522,
+    6.8257
+   ],
+   "b": [
+    45.56603,
+    6.82708
+   ]
+  },
+  {
+   "name": "Plateau de Carella",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 136,
+   "from_m": 2405,
+   "to_m": 2406,
+   "a": [
+    45.49065,
+    6.71554
+   ],
+   "b": [
+    45.48974,
+    6.71438
+   ]
+  },
+  {
+   "name": "Praconduit",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 132,
+   "from_m": 1824,
+   "to_m": 1848,
+   "a": [
+    45.51211,
+    6.67609
+   ],
+   "b": [
+    45.511,
+    6.67549
+   ]
+  },
+  {
+   "name": "Grenouilles",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 129,
+   "from_m": 1940,
+   "to_m": 1969,
+   "a": [
+    45.5184,
+    6.65288
+   ],
+   "b": [
+    45.51739,
+    6.65206
+   ]
+  },
+  {
+   "name": "Premiers Virages",
+   "ref": "65",
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 126,
+   "from_m": 2129,
+   "to_m": 2151,
+   "a": [
+    45.55184,
+    6.788
+   ],
+   "b": [
+    45.55093,
+    6.78896
+   ]
+  },
+  {
+   "name": "Raffort",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 125,
+   "from_m": 1254,
+   "to_m": 1296,
+   "a": [
+    45.45608,
+    6.69239
+   ],
+   "b": [
+    45.45653,
+    6.69093
+   ]
+  },
+  {
+   "name": "Pente École",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 120,
+   "from_m": 1789,
+   "to_m": 1804,
+   "a": [
+    45.59633,
+    6.8012
+   ],
+   "b": [
+    45.59671,
+    6.80264
+   ]
+  },
+  {
+   "name": "Ourson",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 118,
+   "from_m": 1927,
+   "to_m": 1939,
+   "a": [
+    45.51257,
+    6.69836
+   ],
+   "b": [
+    45.513,
+    6.69974
+   ]
+  },
+  {
+   "name": "Petits Loups",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 117,
+   "from_m": 1864,
+   "to_m": 1879,
+   "a": [
+    45.53931,
+    6.72056
+   ],
+   "b": [
+    45.53896,
+    6.72198
+   ]
+  },
+  {
+   "name": "Aiglon",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 116,
+   "from_m": 1973,
+   "to_m": 1995,
+   "a": [
+    45.47271,
+    6.69588
+   ],
+   "b": [
+    45.47267,
+    6.69737
+   ]
+  },
+  {
+   "name": "Biquet",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 112,
+   "from_m": 2044,
+   "to_m": 2056,
+   "a": [
+    45.50603,
+    6.68213
+   ],
+   "b": [
+    45.50553,
+    6.68337
+   ]
+  },
+  {
+   "name": "Solu",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 105,
+   "from_m": 2050,
+   "to_m": 2059,
+   "a": [
+    45.50704,
+    6.68673
+   ],
+   "b": [
+    45.50666,
+    6.68797
+   ]
+  },
+  {
+   "name": "Flamme Olympique",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 99,
+   "from_m": 2142,
+   "to_m": 2159,
+   "a": [
+    45.5696,
+    6.83148
+   ],
+   "b": [
+    45.56978,
+    6.83272
+   ]
+  },
+  {
+   "name": "Le France",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 97,
+   "from_m": 1986,
+   "to_m": 1996,
+   "a": [
+    45.50531,
+    6.67905
+   ],
+   "b": [
+    45.50447,
+    6.67872
+   ]
+  },
+  {
+   "name": "Rhodos",
+   "ref": "42",
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 94,
+   "from_m": 2120,
+   "to_m": 2135,
+   "a": [
+    45.57152,
+    6.83103
+   ],
+   "b": [
+    45.57068,
+    6.83096
+   ]
+  },
+  {
+   "name": "Eldorador",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 94,
+   "from_m": 2136,
+   "to_m": 2147,
+   "a": [
+    45.57067,
+    6.83122
+   ],
+   "b": [
+    45.57139,
+    6.83186
+   ]
+  },
+  {
+   "name": "Plan Vert",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 92,
+   "from_m": 2292,
+   "to_m": 2299,
+   "a": [
+    45.5651,
+    6.811
+   ],
+   "b": [
+    45.56452,
+    6.81183
+   ]
+  },
+  {
+   "name": "Tétras",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 90,
+   "from_m": 1432,
+   "to_m": 1440,
+   "a": [
+    45.59144,
+    6.85941
+   ],
+   "b": [
+    45.59139,
+    6.85825
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 80,
+   "from_m": 2149,
+   "to_m": 2158,
+   "a": [
+    45.56875,
+    6.83116
+   ],
+   "b": [
+    45.56807,
+    6.83084
+   ]
+  },
+  {
+   "name": "Premières Glisses",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 76,
+   "from_m": 2126,
+   "to_m": 2138,
+   "a": [
+    45.55175,
+    6.78771
+   ],
+   "b": [
+    45.55108,
+    6.78787
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 71,
+   "from_m": 2138,
+   "to_m": 2146,
+   "a": [
+    45.56854,
+    6.82958
+   ],
+   "b": [
+    45.56798,
+    6.82912
+   ]
+  },
+  {
+   "name": "Sucette de Montchavin",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 70,
+   "from_m": 1199,
+   "to_m": 1206,
+   "a": [
+    45.56022,
+    6.7374
+   ],
+   "b": [
+    45.55961,
+    6.73755
+   ]
+  },
+  {
+   "name": "Patinoire",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 70,
+   "from_m": 1438,
+   "to_m": 1445,
+   "a": [
+    45.5532,
+    6.73446
+   ],
+   "b": [
+    45.55259,
+    6.73424
+   ]
+  },
+  {
+   "name": "Manège Club Med",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 69,
+   "from_m": 2021,
+   "to_m": 2030,
+   "a": [
+    45.51287,
+    6.66786
+   ],
+   "b": [
+    45.51225,
+    6.66784
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 65,
+   "from_m": 2088,
+   "to_m": 2094,
+   "a": [
+    45.54812,
+    6.78381
+   ],
+   "b": [
+    45.54755,
+    6.78403
+   ]
+  },
+  {
+   "name": "Mélèzes",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 61,
+   "from_m": 1714,
+   "to_m": 1726,
+   "a": [
+    45.57444,
+    6.77991
+   ],
+   "b": [
+    45.57468,
+    6.7806
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 60,
+   "from_m": 2157,
+   "to_m": 2150,
+   "a": [
+    45.55076,
+    6.78893
+   ],
+   "b": [
+    45.55048,
+    6.78827
+   ]
+  },
+  {
+   "name": "Tétras",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 55,
+   "from_m": 1715,
+   "to_m": 1720,
+   "a": [
+    45.5744,
+    6.78002
+   ],
+   "b": [
+    45.57423,
+    6.78068
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 54,
+   "from_m": 2139,
+   "to_m": 2146,
+   "a": [
+    45.56831,
+    6.8299
+   ],
+   "b": [
+    45.56789,
+    6.82954
+   ]
+  },
+  {
+   "name": "Mini Club",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 51,
+   "from_m": 1790,
+   "to_m": 1796,
+   "a": [
+    45.59724,
+    6.80172
+   ],
+   "b": [
+    45.59734,
+    6.80236
+   ]
+  },
+  {
+   "name": "Club Med",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 50,
+   "from_m": 1609,
+   "to_m": 1612,
+   "a": [
+    45.55362,
+    6.76386
+   ],
+   "b": [
+    45.55402,
+    6.76415
+   ]
+  },
+  {
+   "name": "1ers virages 1800",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 49,
+   "from_m": 1827,
+   "to_m": 1830,
+   "a": [
+    45.57075,
+    6.78674
+   ],
+   "b": [
+    45.57067,
+    6.78735
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 47,
+   "from_m": 1740,
+   "to_m": 1745,
+   "a": [
+    45.57032,
+    6.77984
+   ],
+   "b": [
+    45.57055,
+    6.78034
+   ]
+  },
+  {
+   "name": "Sifflote",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 46,
+   "from_m": 1732,
+   "to_m": 1739,
+   "a": [
+    45.57471,
+    6.78123
+   ],
+   "b": [
+    45.57471,
+    6.78183
+   ]
+  },
+  {
+   "name": "Oursons Plagne Montalbert",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 42,
+   "from_m": 1351,
+   "to_m": 1355,
+   "a": [
+    45.53491,
+    6.63658
+   ],
+   "b": [
+    45.53455,
+    6.63642
+   ]
+  },
+  {
+   "name": "Vallandry",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 38,
+   "from_m": 1573,
+   "to_m": 1575,
+   "a": [
+    45.55553,
+    6.76233
+   ],
+   "b": [
+    45.5552,
+    6.76244
+   ]
+  },
+  {
+   "name": "Jackson",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 38,
+   "from_m": 2144,
+   "to_m": 2140,
+   "a": [
+    45.56917,
+    6.83043
+   ],
+   "b": [
+    45.56894,
+    6.83007
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 38,
+   "from_m": 2036,
+   "to_m": 2039,
+   "a": [
+    45.57403,
+    6.82763
+   ],
+   "b": [
+    45.57369,
+    6.82774
+   ]
+  },
+  {
+   "name": "Roche de Mio",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 37,
+   "from_m": 2271,
+   "to_m": 2277,
+   "a": [
+    45.49502,
+    6.70109
+   ],
+   "b": [
+    45.49483,
+    6.70139
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 37,
+   "from_m": 2140,
+   "to_m": 2141,
+   "a": [
+    45.55087,
+    6.78815
+   ],
+   "b": [
+    45.55058,
+    6.78794
+   ]
+  },
+  {
+   "name": "Planchamps",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 31,
+   "from_m": 1240,
+   "to_m": 1241,
+   "a": [
+    45.45547,
+    6.69288
+   ],
+   "b": [
+    45.45572,
+    6.69305
+   ]
+  },
+  {
+   "name": "Blanchot",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 31,
+   "from_m": 2144,
+   "to_m": 2146,
+   "a": [
+    45.56929,
+    6.83058
+   ],
+   "b": [
+    45.56908,
+    6.83085
+   ]
+  },
+  {
+   "name": "Ourson",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 29,
+   "from_m": 1730,
+   "to_m": 1732,
+   "a": [
+    45.57046,
+    6.77907
+   ],
+   "b": [
+    45.57032,
+    6.77937
+   ]
+  },
+  {
+   "name": "Bougnette",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 28,
+   "from_m": 2142,
+   "to_m": 2139,
+   "a": [
+    45.56885,
+    6.83039
+   ],
+   "b": [
+    45.56869,
+    6.83011
+   ]
+  },
+  {
+   "name": "Funiculaire 1",
+   "ref": null,
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 25,
+   "from_m": 808,
+   "to_m": 808,
+   "a": [
+    45.61418,
+    6.77427
+   ],
+   "b": [
+    45.61395,
+    6.7743
+   ]
+  },
+  {
+   "name": "Patinoire",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 25,
+   "from_m": 1440,
+   "to_m": 1441,
+   "a": [
+    45.55324,
+    6.73364
+   ],
+   "b": [
+    45.55311,
+    6.73391
+   ]
+  },
+  {
+   "name": "Piou Piou",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 24,
+   "from_m": 1981,
+   "to_m": 1980,
+   "a": [
+    45.50627,
+    6.67774
+   ],
+   "b": [
+    45.50608,
+    6.67758
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 23,
+   "from_m": 1703,
+   "to_m": 1706,
+   "a": [
+    45.57357,
+    6.7787
+   ],
+   "b": [
+    45.57344,
+    6.77893
+   ]
+  },
+  {
+   "name": "Cap Vacances",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 21,
+   "from_m": 1545,
+   "to_m": 1544,
+   "a": [
+    45.52681,
+    6.63065
+   ],
+   "b": [
+    45.52697,
+    6.63078
+   ]
+  },
+  {
+   "name": "Jardin d'Enfants Plagne Villages",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 20,
+   "from_m": 2055,
+   "to_m": 2054,
+   "a": [
+    45.50548,
+    6.68206
+   ],
+   "b": [
+    45.50538,
+    6.68185
+   ]
+  },
+  {
+   "name": "1ere glisse 1800",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 20,
+   "from_m": 1708,
+   "to_m": 1708,
+   "a": [
+    45.5722,
+    6.7793
+   ],
+   "b": [
+    45.57204,
+    6.77941
+   ]
+  },
+  {
+   "name": "École",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 19,
+   "from_m": 1573,
+   "to_m": 1575,
+   "a": [
+    45.55553,
+    6.7625
+   ],
+   "b": [
+    45.55564,
+    6.76268
+   ]
+  },
+  {
+   "name": "Oxygène",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 17,
+   "from_m": 1980,
+   "to_m": 1982,
+   "a": [
+    45.50698,
+    6.67809
+   ],
+   "b": [
+    45.50686,
+    6.67796
+   ]
+  },
+  {
+   "name": "Petit Chemin",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 15,
+   "from_m": 1731,
+   "to_m": 1731,
+   "a": [
+    45.57458,
+    6.78113
+   ],
+   "b": [
+    45.57446,
+    6.78123
+   ]
+  },
+  {
+   "name": "Aiguillette",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 14,
+   "from_m": 1732,
+   "to_m": 1733,
+   "a": [
+    45.57513,
+    6.78147
+   ],
+   "b": [
+    45.57504,
+    6.7816
+   ]
+  },
+  {
+   "name": "Glaciers",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 13,
+   "from_m": 2509,
+   "to_m": 2511,
+   "a": [
+    45.49092,
+    6.74839
+   ],
+   "b": [
+    45.49092,
+    6.74856
+   ]
+  }
+ ],
+ "runs": [
+  "Accès Arc 1600 (easy)",
+  "Accès Arc 2000 (novice)",
+  "Accès Arcabulle (novice)",
+  "Accès Centre de vacances Jean Franco (intermediate)",
+  "Accès Colorado (None)",
+  "Accès Plan-Peisey (easy)",
+  "Accès Stade de Slalom (advanced)",
+  "Accès Transarc (easy)",
+  "Accès Village des Deux Têtes (easy)",
+  "Accès télécabine Glaicers (easy)",
+  "Adrets (easy)",
+  "Aigle (intermediate)",
+  "Aiglon / Bergerie (novice)",
+  "Aiguille Rouge (advanced)",
+  "Aiguille Rouge (intermediate)",
+  "Aiguille Rouge, Lys (easy)",
+  "Allée du Mont Blanc (easy)",
+  "André Martzolf (intermediate)",
+  "Arandelières (intermediate)",
+  "Arc 1950 (easy)",
+  "Arc1800 vers ND des Vernettes (easy)",
+  "Arc1800 vers ND des Vernettes, Accès Peisey-Vallandry (easy)",
+  "Arc1800 vers ND des Vernettes, Belvédère (easy)",
+  "Arc1800 vers ND des Vernettes, Poney (easy)",
+  "Arc1800 vers ND des Vernettes, Retour Plan Peisey (easy)",
+  "Arc1800 vers ND des Vernettes, Route des Espagnols (easy)",
+  "Arolles (easy)",
+  "Arolles (intermediate)",
+  "Arpette (easy)",
+  "Banzaï (intermediate)",
+  "Barmont (easy)",
+  "Barmont, Accès Transarc (easy)",
+  "Bas KL (novice)",
+  "Bauches (easy)",
+  "Belette (intermediate)",
+  "Belle Plagne (easy)",
+  "Bellecôte (expert)",
+  "Belvédère (easy)",
+  "Biquet (novice)",
+  "Blanchets (easy)",
+  "Blanchets, Les Ours (easy)",
+  "Boardercross (easy)",
+  "Boardercross (intermediate)",
+  "Bois Crozelin (intermediate)",
+  "Bois de Saule (easy)",
+  "Bois de l'Ours (advanced)",
+  "Bosses (advanced)",
+  "Boucle de la retenue Collinaire des Adrets (None)",
+  "Boucle de la retenue Collinaire des Adrets, Arc 1950 (easy)",
+  "Boucle de la retenue Collinaire des Adrets, Chalets (easy)",
+  "Boucle de la retenue Collinaire des Adrets, Marais (easy)",
+  "Boucle de la retenue Collinaire des Adrets, Piste à Steph (easy)",
+  "Boucle de la retenue Collinaire des Adrets, Plan (easy)",
+  "Boulevard (easy)",
+  "Bouquetin (easy)",
+  "Bovet (easy)",
+  "Bozelet (easy)",
+  "Bretelle Trieuse (easy)",
+  "Bridge (easy)",
+  "Cachette (intermediate)",
+  "Capella (easy)",
+  "Carina (intermediate)",
+  "Carreley (intermediate)",
+  "Carroley (easy)",
+  "Chalets (easy)",
+  "Chalets (novice)",
+  "Chantel (easy)",
+  "Charmettes (freeride)",
+  "Charmettoger (easy)",
+  "Chemin Bellecote, Tommelet (easy)",
+  "Chemin de Blanche Murée (easy)",
+  "Chemin du Front de Neige (easy)",
+  "Chevrette (easy)",
+  "Clair Blanc (intermediate)",
+  "Clapet (easy)",
+  "Clocheret (intermediate)",
+  "Col de la Chal (easy)",
+  "Col des Frettes (intermediate)",
+  "Combe (intermediate)",
+  "Combes (advanced)",
+  "Combes (expert)",
+  "Combettes (easy)",
+  "Comborcière (advanced)",
+  "Coqs (easy)",
+  "Cornegidouille (easy)",
+  "Crozats (advanced)",
+  "Crête-Côte (advanced)",
+  "Crête-Côte (easy)",
+  "Crêtes (advanced)",
+  "D 120 Belvédère (easy)",
+  "D 120 La Forêt (easy)",
+  "D 120 Liaison Grizzly (easy)",
+  "Dents du Peigne (easy)",
+  "Dolines (easy)",
+  "Dos Rond (easy)",
+  "Dou de l'Homme (advanced)",
+  "Dou de l'homme (advanced)",
+  "Dou du Praz (easy)",
+  "Droset (advanced)",
+  "Départ MMV (None)",
+  "Dérochoir (advanced)",
+  "Ecureuils (advanced)",
+  "Edelweiss (easy)",
+  "Edmond Blanchoz (easy)",
+  "Eldorador (easy)",
+  "Emile Allais (intermediate)",
+  "Espace débutant Club Med (novice)",
+  "Esselet (intermediate)",
+  "Fond Blanc (advanced)",
+  "Fond Blanc (easy)",
+  "Fornelet (intermediate)",
+  "Frisbee (advanced)",
+  "Froide Fontaine (intermediate)",
+  "Fun Slope (easy)",
+  "Gavotte (easy)",
+  "Gavotte (intermediate)",
+  "Geisha (easy)",
+  "Gentil (easy)",
+  "Golf (easy)",
+  "Golf (intermediate)",
+  "Gollet (easy)",
+  "Grand Col (intermediate)",
+  "Grand Renard (intermediate)",
+  "Grande Pente (advanced)",
+  "Grands Mélèzes (easy)",
+  "Grands Mélèzes (intermediate)",
+  "Grive (easy)",
+  "Génépi (expert)",
+  "Hara Kiri (intermediate)",
+  "Hara-Kiri (intermediate)",
+  "Jardin Millerette (easy)",
+  "Java (intermediate)",
+  "Jean-Marie (easy)",
+  "KL (extreme)",
+  "Kamikaze (intermediate)",
+  "Kilometre Lance (advanced)",
+  "L'Arpette (easy)",
+  "La Combe (intermediate)",
+  "La Duy (intermediate)",
+  "La Forêt (easy)",
+  "La Forêt, Myrtilles (easy)",
+  "La Forêt, Écureuils (easy)",
+  "La Frête (easy)",
+  "La Jaccotaz (easy)",
+  "La Mio (advanced)",
+  "La Route Bleue (easy)",
+  "La Tome (easy)",
+  "La Vallée de la Mort (freeride)",
+  "Lac (intermediate)",
+  "Lanche Ronde (intermediate)"
+ ]
+}

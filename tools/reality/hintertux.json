@@ -1,0 +1,17 @@
+{
+ "_about": "What was found by hand about this resort: the names of its lifts in Hebrew, and the colours of the cabins and houses that were seen on photos. Sources: docs/SOURCES.md.",
+ "lifts": {
+  "Gletscherbus 1": {"he": "גלצ'רבוס 1", "colour": "#2458a6", "seats": 24, "kind": "big"},
+  "Gletscherbus 2": {"he": "גלצ'רבוס 2", "colour": "#2458a6", "seats": 24, "kind": "big"},
+  "Gletscherbus 3": {"he": "גלצ'רבוס 3", "colour": "#2458a6", "seats": 24, "kind": "big"},
+  "10er Tuxer Ferner": {"he": "טוקסר פרנר"},
+  "8er Sommerberg": {"he": "זומרברג"},
+  "Gefrorene Wand": {"he": "גפרורנה ואנד"},
+  "4er Fernerhaus": {"he": "פרנרהאוס"},
+  "Lärmstange 1": {"he": "לרמשטאנגה 1"},
+  "Lärmstange 2": {"he": "לרמשטאנגה 2"},
+  "Tuxerjoch": {"he": "טוקסריוך"},
+  "Sommerberg": {"he": "זומרברג 6"},
+  "Schlegeis": {"he": "שלגאייס"}
+ }
+}

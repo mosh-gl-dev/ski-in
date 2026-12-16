@@ -1,0 +1,481 @@
+{
+ "key": "karellis",
+ "id": "a01d864577df",
+ "title": "Les Karellis – Albiez-Montrond",
+ "he": "לה קרליס – אלבייה",
+ "km": 65.5,
+ "also": [
+  "Les Karellis",
+  "Albiez-Montrond",
+  "לה קרליס",
+  "Karellis",
+  "Montricher-Albanne",
+  "Albanne"
+ ],
+ "villages": [
+  "Albiez-Montrond",
+  "Montricher-Albanne"
+ ],
+ "web": "https://www.karellis.com/",
+ "middle": [
+  45.21373,
+  6.37633
+ ],
+ "heights_m": [
+  1490.1,
+  2483.8
+ ],
+ "box": {
+  "south": 45.1982,
+  "north": 45.2293,
+  "west": 6.3336,
+  "east": 6.4191
+ },
+ "lifts": [
+  {
+   "name": "Chaudannes",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1659,
+   "from_m": 1970,
+   "to_m": 2484,
+   "a": [
+    45.21839,
+    6.39786
+   ],
+   "b": [
+    45.20573,
+    6.38672
+   ]
+  },
+  {
+   "name": "Crêt de l'Âne",
+   "ref": null,
+   "type": "j-bar",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1649,
+   "from_m": 1497,
+   "to_m": 1869,
+   "a": [
+    45.21792,
+    6.35237
+   ],
+   "b": [
+    45.21344,
+    6.36919
+   ]
+  },
+  {
+   "name": "Vinouve",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1639,
+   "from_m": 1600,
+   "to_m": 2129,
+   "a": [
+    45.2272,
+    6.40469
+   ],
+   "b": [
+    45.21258,
+    6.40224
+   ]
+  },
+  {
+   "name": "Grand Loup",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 1479,
+   "from_m": 1515,
+   "to_m": 1830,
+   "a": [
+    45.21856,
+    6.34476
+   ],
+   "b": [
+    45.20601,
+    6.35095
+   ]
+  },
+  {
+   "name": "Arpons",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1414,
+   "from_m": 2014,
+   "to_m": 2358,
+   "a": [
+    45.20094,
+    6.4041
+   ],
+   "b": [
+    45.19907,
+    6.38627
+   ]
+  },
+  {
+   "name": "Tête d'Albiez 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1287,
+   "from_m": 1968,
+   "to_m": 2445,
+   "a": [
+    45.21864,
+    6.39726
+   ],
+   "b": [
+    45.21249,
+    6.3835
+   ]
+  },
+  {
+   "name": "Tête d'Albiez 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1280,
+   "from_m": 1968,
+   "to_m": 2446,
+   "a": [
+    45.21867,
+    6.39722
+   ],
+   "b": [
+    45.21254,
+    6.38353
+   ]
+  },
+  {
+   "name": "Plan du Four",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1169,
+   "from_m": 1600,
+   "to_m": 1989,
+   "a": [
+    45.22741,
+    6.40444
+   ],
+   "b": [
+    45.21946,
+    6.39469
+   ]
+  },
+  {
+   "name": "Loup",
+   "ref": null,
+   "type": "j-bar",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1160,
+   "from_m": 1518,
+   "to_m": 1742,
+   "a": [
+    45.21876,
+    6.34393
+   ],
+   "b": [
+    45.20854,
+    6.34686
+   ]
+  },
+  {
+   "name": "Aplanes",
+   "ref": null,
+   "type": "j-bar",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1063,
+   "from_m": 1796,
+   "to_m": 2012,
+   "a": [
+    45.2055,
+    6.34865
+   ],
+   "b": [
+    45.20309,
+    6.36167
+   ]
+  },
+  {
+   "name": "Fontagnoux",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1030,
+   "from_m": 1910,
+   "to_m": 2265,
+   "a": [
+    45.22182,
+    6.39566
+   ],
+   "b": [
+    45.2177,
+    6.38389
+   ]
+  },
+  {
+   "name": "Plagne",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1002,
+   "from_m": 2040,
+   "to_m": 2422,
+   "a": [
+    45.20423,
+    6.40457
+   ],
+   "b": [
+    45.20719,
+    6.39251
+   ]
+  },
+  {
+   "name": "Casse Massion",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 989,
+   "from_m": 1910,
+   "to_m": 2257,
+   "a": [
+    45.22192,
+    6.39561
+   ],
+   "b": [
+    45.21803,
+    6.38448
+   ]
+  },
+  {
+   "name": "Échaux",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 796,
+   "from_m": 1623,
+   "to_m": 1819,
+   "a": [
+    45.20773,
+    6.33779
+   ],
+   "b": [
+    45.20647,
+    6.34777
+   ]
+  },
+  {
+   "name": "Albanne",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 728,
+   "from_m": 1618,
+   "to_m": 1790,
+   "a": [
+    45.20578,
+    6.41911
+   ],
+   "b": [
+    45.21131,
+    6.41494
+   ]
+  },
+  {
+   "name": "Châtel",
+   "ref": null,
+   "type": "j-bar",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 699,
+   "from_m": 1490,
+   "to_m": 1715,
+   "a": [
+    45.21749,
+    6.33437
+   ],
+   "b": [
+    45.21154,
+    6.33355
+   ]
+  },
+  {
+   "name": "Polytre",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 565,
+   "from_m": 1625,
+   "to_m": 1727,
+   "a": [
+    45.20803,
+    6.33777
+   ],
+   "b": [
+    45.2084,
+    6.34495
+   ]
+  },
+  {
+   "name": "Loix",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 281,
+   "from_m": 1614,
+   "to_m": 1671,
+   "a": [
+    45.22835,
+    6.40253
+   ],
+   "b": [
+    45.22927,
+    6.39918
+   ]
+  },
+  {
+   "name": "Granges",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 218,
+   "from_m": 1546,
+   "to_m": 1593,
+   "a": [
+    45.22765,
+    6.40834
+   ],
+   "b": [
+    45.22738,
+    6.40559
+   ]
+  },
+  {
+   "name": "Loix",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 187,
+   "from_m": 1613,
+   "to_m": 1646,
+   "a": [
+    45.22604,
+    6.40439
+   ],
+   "b": [
+    45.22681,
+    6.40228
+   ]
+  },
+  {
+   "name": "Jardin d'Enfants",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 22,
+   "from_m": 1604,
+   "to_m": 1606,
+   "a": [
+    45.22833,
+    6.40401
+   ],
+   "b": [
+    45.2283,
+    6.40374
+   ]
+  }
+ ],
+ "runs": [
+  "Achères (intermediate)",
+  "Alouette (easy)",
+  "Arpons (easy)",
+  "Bachaches (advanced)",
+  "Chanes (intermediate)",
+  "Combe de la Rama (intermediate)",
+  "Combe des Chamois (intermediate)",
+  "Copies (novice)",
+  "Coucou (novice)",
+  "Crêt Corbeau (easy)",
+  "Crêtes (advanced)",
+  "Côte des Agneaux (advanced)",
+  "Dôme (advanced)",
+  "Embrunes (intermediate)",
+  "Enfers (advanced)",
+  "Fontagnoux (intermediate)",
+  "Gentianes (intermediate)",
+  "Grand Croix (easy)",
+  "Guetton (easy)",
+  "Impène (easy)",
+  "KL (advanced)",
+  "Lac (novice)",
+  "Loup (intermediate)",
+  "Merderel (advanced)",
+  "Mottes (easy)",
+  "Mottes (intermediate)",
+  "Pierre Aigüe (advanced)",
+  "Plan Corbé (intermediate)",
+  "Polytre (easy)",
+  "Ponsonnière (novice)",
+  "Pramol (intermediate)",
+  "Praz Radet (intermediate)",
+  "Pré Fleury (intermediate)",
+  "Pré Perroux (easy)",
+  "Rama (intermediate)",
+  "Route du Lac (novice)",
+  "Somma (easy)",
+  "Stade Slalom (intermediate)",
+  "Tommelliers (easy)",
+  "Vinouve (easy)",
+  "Vordaches (intermediate)",
+  "Vordaches Bis (intermediate)",
+  "Vé (intermediate)",
+  "lac (novice)"
+ ]
+}

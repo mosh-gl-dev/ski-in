@@ -1,0 +1,26 @@
+{
+ "_about": "What was found by hand about this resort: the names of its lifts in Hebrew, and the colours of the cabins and houses that were seen on photos. Sources: docs/SOURCES.md.",
+ "lifts": {
+  "Komperdellbahn": {"he": "קומפרדל"},
+  "Sunliner": {"he": "סאנליינר"},
+  "Alpkopfbahn": {"he": "אלפקופף"},
+  "Lazidbahn": {"he": "לאציד"},
+  "Pezidbahn": {"he": "פציד"},
+  "Waldbahn": {"he": "ואלדבאן"},
+  "Almbahn": {"he": "אלמבאן"},
+  "Möseralmbahn": {"he": "מזראלם"},
+  "Schönjochbahn I": {"he": "שניוך 1", "colour": "#c4232b"},
+  "Schönjochbahn II": {"he": "שניוך 2", "colour": "#c4232b"},
+  "Sonnenbahn Ladis-Fiss": {"he": "זוננבאן לאדיס–פיס"},
+  "Königsleithebahn": {"he": "קניגסלייטה"},
+  "Planseggbahn": {"he": "פלאנזג"},
+  "Masnerkopfbahn": {"he": "מאסנרקופף"},
+  "Arrezjochbahn": {"he": "ארציוך"},
+  "Scheidbahn": {"he": "שייד"},
+  "Lawensbahn": {"he": "לאבנס"},
+  "Sattelbahn": {"he": "זאטל"},
+  "Familienbahn Gampen": {"he": "גמפן · משפחות"},
+  "12-er Bahn": {"he": "צוולפר"},
+  "Schöngampbahn": {"he": "שנגאמפ"}
+ }
+}

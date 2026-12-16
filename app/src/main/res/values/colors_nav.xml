@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Navigation on the planet (nav package). The violet is the one of the route in nav/RouteGl.kt. -->
+<resources>
+    <color name="nav_route">#8A4DFF</color>
+    <color name="nav_on_route">#FFFFFF</color>
+    <color name="nav_blue">#2A78EE</color>
+    <color name="nav_red">#E62B33</color>
+    <color name="nav_black">#15171C</color>
+    <color name="nav_free">#F79E1F</color>
+    <color name="nav_lift">#41506F</color>
+    <color name="nav_chip_on">#408A4DFF</color>
+</resources>

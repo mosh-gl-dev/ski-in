@@ -1,0 +1,275 @@
+{
+ "key": "brasses",
+ "id": "59eacb622b30",
+ "title": "Les Brasses",
+ "he": "לה בראס",
+ "km": 16.2,
+ "also": [
+  "Massif des Brasses",
+  "Bogève",
+  "Onnion",
+  "Viuz-en-Sallaz"
+ ],
+ "villages": [
+  "Bogève",
+  "Habère-Lullin",
+  "Mégevette",
+  "Onnion",
+  "Saint-Jeoire",
+  "Villard",
+  "Viuz-en-Sallaz"
+ ],
+ "web": "https://lesbrasses.com/",
+ "middle": [
+  46.16956,
+  6.45061
+ ],
+ "heights_m": [
+  922,
+  1490.9
+ ],
+ "box": {
+  "south": 46.1582,
+  "north": 46.1809,
+  "west": 6.4389,
+  "east": 6.4623
+ },
+ "lifts": [
+  {
+   "name": "Télésiège de Mont Méton",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 1130,
+   "from_m": 1128,
+   "to_m": 1465,
+   "a": [
+    46.17141,
+    6.45458
+   ],
+   "b": [
+    46.16385,
+    6.44481
+   ]
+  },
+  {
+   "name": "Rotys",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 926,
+   "from_m": 1099,
+   "to_m": 1339,
+   "a": [
+    46.18075,
+    6.44019
+   ],
+   "b": [
+    46.17244,
+    6.43991
+   ]
+  },
+  {
+   "name": "Bonnatrait",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 838,
+   "from_m": 1198,
+   "to_m": 1406,
+   "a": [
+    46.17237,
+    6.45112
+   ],
+   "b": [
+    46.16572,
+    6.44644
+   ]
+  },
+  {
+   "name": "Lavoët",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 638,
+   "from_m": 1319,
+   "to_m": 1434,
+   "a": [
+    46.17186,
+    6.44136
+   ],
+   "b": [
+    46.16688,
+    6.44519
+   ]
+  },
+  {
+   "name": "Crépyr",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 437,
+   "from_m": 1105,
+   "to_m": 1236,
+   "a": [
+    46.18046,
+    6.44138
+   ],
+   "b": [
+    46.17722,
+    6.44459
+   ]
+  },
+  {
+   "name": "Téléski de la Pointe",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 424,
+   "from_m": 1410,
+   "to_m": 1491,
+   "a": [
+    46.16678,
+    6.44597
+   ],
+   "b": [
+    46.1635,
+    6.44316
+   ]
+  },
+  {
+   "name": "Télésiège de la Mouille",
+   "ref": null,
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 384,
+   "from_m": 1308,
+   "to_m": 1435,
+   "a": [
+    46.16239,
+    6.45091
+   ],
+   "b": [
+    46.15909,
+    6.44943
+   ]
+  },
+  {
+   "name": "Chaîne d'Or",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 293,
+   "from_m": 1152,
+   "to_m": 1212,
+   "a": [
+    46.17322,
+    6.45392
+   ],
+   "b": [
+    46.17574,
+    6.45284
+   ]
+  },
+  {
+   "name": "Baby de Chaîne d'Or",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 184,
+   "from_m": 1195,
+   "to_m": 1208,
+   "a": [
+    46.17412,
+    6.45132
+   ],
+   "b": [
+    46.17567,
+    6.45053
+   ]
+  },
+  {
+   "name": "Baby de la Pointe",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 153,
+   "from_m": 1426,
+   "to_m": 1449,
+   "a": [
+    46.16572,
+    6.44493
+   ],
+   "b": [
+    46.16454,
+    6.44393
+   ]
+  },
+  {
+   "name": "Troll Express",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 118,
+   "from_m": 1189,
+   "to_m": 1207,
+   "a": [
+    46.1744,
+    6.45241
+   ],
+   "b": [
+    46.17542,
+    6.45201
+   ]
+  }
+ ],
+ "runs": [
+  "Baby Chaine d'Or (novice)",
+  "Baby la pointe (novice)",
+  "Bellevouarde (intermediate)",
+  "Bonnatrait (easy)",
+  "Chaine d'Or (novice)",
+  "Freeride la Mouille (freeride)",
+  "Jonction (None)",
+  "Jonction (intermediate)",
+  "Jonction Bonnatrait à Chained'Or (easy)",
+  "Jonction avec le Téleski de la Pointe (easy)",
+  "Jonction, La Mouille (intermediate)",
+  "Jontion Chaine d'or/Parking (None)",
+  "La Brasse Cup (easy)",
+  "La Brasses Cup (easy)",
+  "La Chamois (intermediate)",
+  "La Joux (advanced)",
+  "La Joux, Mur de la Noire (advanced)",
+  "La Léman (easy)",
+  "La Mouille (intermediate)",
+  "La Mt Blanc (easy)",
+  "La Pointe (intermediate)",
+  "Le Crépyr (intermediate)",
+  "Les Places (easy)",
+  "Les Rotys (intermediate)",
+  "P'ti Loup (None)"
+ ]
+}

@@ -5,7 +5,7 @@ the app draws: app/src/main/assets/planets/models.bin
     "SKMD" | uint32 length of the JSON | JSON {name: {off, n, kind, he, en}} | padding | vertices
 
 A vertex is 20 bytes: position float32 x 3 (the model is one unit big, +Y up, front +Z, base on
-y = 0), normal int8 x 3 + pad, colour uint8 x 4. Triangles are not indexed. The libraries are run
+y = 0), normal int8 x 3 + pad, colour uint8 x 3 + how much of an instance's tint this vertex takes. Triangles are not indexed. The libraries are run
 in a headless Edge; the page writes everything into the DOM and Edge prints the DOM.
 
     python -I tools/pack_models.py
@@ -57,6 +57,9 @@ PAGE = r"""<!DOCTYPE html><html><head><meta charset="utf-8"></head><body>
           pos.push(P.getX(k), P.getY(k), P.getZ(k)); nor.push(N.getX(k), N.getY(k), N.getZ(k)); col.push(r, gg, b);
         }
       });
+      // the colours an instance may repaint: their vertices get 255 in the fourth colour byte, the rest 0
+      // (a model without such colours is repainted as a whole, as before)
+      var tints = (f.meta && f.meta.tint) ? f.meta.tint.map(function (h) { var c = new THREE.Color(h); return (Math.round(c.r * 255) << 16) | (Math.round(c.g * 255) << 8) | Math.round(c.b * 255); }) : null;
       var n = pos.length / 3, buf = new ArrayBuffer(n * 20), dv = new DataView(buf);
       for (var i = 0; i < n; i++) {
         for (var a = 0; a < 3; a++) {
@@ -64,7 +67,12 @@ PAGE = r"""<!DOCTYPE html><html><head><meta charset="utf-8"></head><body>
           dv.setInt8(i * 20 + 12 + a, Math.max(-127, Math.min(127, Math.round(nor[i * 3 + a] * 127))));
           dv.setUint8(i * 20 + 16 + a, Math.max(0, Math.min(255, Math.round(col[i * 3 + a] * 255))));
         }
-        dv.setUint8(i * 20 + 19, 255);
+        var paint = 255;
+        if (tints) {
+          var key = (Math.round(col[i * 3] * 255) << 16) | (Math.round(col[i * 3 + 1] * 255) << 8) | Math.round(col[i * 3 + 2] * 255);
+          paint = tints.indexOf(key) >= 0 ? 255 : 0;
+        }
+        dv.setUint8(i * 20 + 19, paint);
       }
       var meta = f.meta || {};
       out[name] = { n: n, kind: meta.kind || '', he: meta.he || '', en: meta.en || '', hub: meta.hub || null, hub2: meta.hub2 || null, data: b64(buf) };
