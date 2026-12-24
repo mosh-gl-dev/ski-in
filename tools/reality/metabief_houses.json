@@ -1,0 +1,25 @@
+{
+ "_about": "Fronts seen on photos; points checked on the IGN aerial.",
+ "houses": [
+  {
+   "name": "Long dark hall at the foot of the Prés-Midi lifts",
+   "lat": 46.76795,
+   "lon": 6.358,
+   "floors": 2,
+   "wall": "#4a403a",
+   "roof": "flat",
+   "roofc": "#5a5f66",
+   "style": "timber"
+  },
+  {
+   "name": "Chalet des téléskis d'Entre-les-Fourgs",
+   "lat": 46.76106,
+   "lon": 6.41154,
+   "floors": 1,
+   "wall": "#a8703f",
+   "roof": "gable",
+   "roofc": "#8f97a1",
+   "style": "timber"
+  }
+ ]
+}

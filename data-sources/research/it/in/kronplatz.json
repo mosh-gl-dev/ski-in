@@ -1,0 +1,632 @@
+{
+ "key": "kronplatz",
+ "id": "805e0c6ccbc9",
+ "title": "Kronplatz - Plan de Corones",
+ "he": "קרונפלאץ (פלאן דה קורונס)",
+ "km": 82.4,
+ "also": [
+  "Kronplatz",
+  "Plan de Corones",
+  "Bruneck",
+  "Brunico",
+  "Olang",
+  "Valdaora",
+  "San Vigilio di Marebbe",
+  "St. Vigil",
+  "Reischach",
+  "Riscone",
+  "Piculin"
+ ],
+ "villages": [
+  "San Martino in Badia",
+  "San Vigilio"
+ ],
+ "web": "https://www.kronplatz.com/",
+ "middle": [
+  46.74075,
+  11.95208
+ ],
+ "heights_m": [
+  924.8,
+  2273.6
+ ],
+ "box": {
+  "south": 46.6908,
+  "north": 46.7907,
+  "west": 11.8924,
+  "east": 12.0117
+ },
+ "lifts": [
+  {
+   "name": "Ried",
+   "ref": "112",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 4269,
+   "from_m": 925,
+   "to_m": 1729,
+   "a": [
+    46.79024,
+    11.97811
+   ],
+   "b": [
+    46.75426,
+    11.95878
+   ]
+  },
+  {
+   "name": "Kronplatz 2000",
+   "ref": "102",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 3824,
+   "from_m": 956,
+   "to_m": 2267,
+   "a": [
+    46.77195,
+    11.94103
+   ],
+   "b": [
+    46.73945,
+    11.95722
+   ]
+  },
+  {
+   "name": "Olang I",
+   "ref": "301",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 2923,
+   "from_m": 1164,
+   "to_m": 2066,
+   "a": [
+    46.74669,
+    12.01065
+   ],
+   "b": [
+    46.74355,
+    11.9726
+   ]
+  },
+  {
+   "name": "Kronplatz I - Plan de Corones I, Kronplatz I, Plan de Corones I",
+   "ref": "100",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 2715,
+   "from_m": 956,
+   "to_m": 1861,
+   "a": [
+    46.77212,
+    11.94209
+   ],
+   "b": [
+    46.7488,
+    11.9525
+   ]
+  },
+  {
+   "name": "Alpen Connecting",
+   "ref": "304",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 2178,
+   "from_m": 1613,
+   "to_m": 2144,
+   "a": [
+    46.75212,
+    11.99296
+   ],
+   "b": [
+    46.74327,
+    11.96749
+   ]
+  },
+  {
+   "name": "Miara",
+   "ref": "205",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 1739,
+   "from_m": 1218,
+   "to_m": 1467,
+   "a": [
+    46.70445,
+    11.93046
+   ],
+   "b": [
+    46.71099,
+    11.95115
+   ]
+  },
+  {
+   "name": "Gipfelbahn",
+   "ref": "113",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 1657,
+   "from_m": 1729,
+   "to_m": 2269,
+   "a": [
+    46.75426,
+    11.95878
+   ],
+   "b": [
+    46.73939,
+    11.95801
+   ]
+  },
+  {
+   "name": "Marchner",
+   "ref": "109",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 1651,
+   "from_m": 1554,
+   "to_m": 2001,
+   "a": [
+    46.73366,
+    11.99452
+   ],
+   "b": [
+    46.73653,
+    11.97328
+   ]
+  },
+  {
+   "name": "Piculin",
+   "ref": "215",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 1548,
+   "from_m": 1087,
+   "to_m": 1619,
+   "a": [
+    46.69236,
+    11.89282
+   ],
+   "b": [
+    46.69798,
+    11.91137
+   ]
+  },
+  {
+   "name": "Ruis",
+   "ref": "201",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 1513,
+   "from_m": 1748,
+   "to_m": 2269,
+   "a": [
+    46.72479,
+    11.9641
+   ],
+   "b": [
+    46.73756,
+    11.95729
+   ]
+  },
+  {
+   "name": "Arndt",
+   "ref": "303",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 1453,
+   "from_m": 1662,
+   "to_m": 2081,
+   "a": [
+    46.74429,
+    11.99069
+   ],
+   "b": [
+    46.74307,
+    11.97173
+   ]
+  },
+  {
+   "name": "Col Toron",
+   "ref": "208",
+   "type": "gondola",
+   "seats": 9,
+   "bubble": null,
+   "status": "operating",
+   "m": 1366,
+   "from_m": 1464,
+   "to_m": 1803,
+   "a": [
+    46.7111,
+    11.95059
+   ],
+   "b": [
+    46.71941,
+    11.96376
+   ]
+  },
+  {
+   "name": "Dolomiti",
+   "ref": "305",
+   "type": "chair_lift",
+   "seats": 8,
+   "bubble": true,
+   "status": "operating",
+   "m": 1225,
+   "from_m": 1882,
+   "to_m": 2184,
+   "a": [
+    46.74654,
+    11.98011
+   ],
+   "b": [
+    46.74186,
+    11.96558
+   ]
+  },
+  {
+   "name": "Plateau",
+   "ref": "308",
+   "type": "chair_lift",
+   "seats": 8,
+   "bubble": true,
+   "status": "operating",
+   "m": 1185,
+   "from_m": 2024,
+   "to_m": 2272,
+   "a": [
+    46.74182,
+    11.97491
+   ],
+   "b": [
+    46.73926,
+    11.95984
+   ]
+  },
+  {
+   "name": "Kronplatz II",
+   "ref": "101",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 1116,
+   "from_m": 1861,
+   "to_m": 2269,
+   "a": [
+    46.7488,
+    11.9525
+   ],
+   "b": [
+    46.73936,
+    11.95745
+   ]
+  },
+  {
+   "name": "Olang II",
+   "ref": "302",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 1077,
+   "from_m": 2066,
+   "to_m": 2270,
+   "a": [
+    46.74355,
+    11.9726
+   ],
+   "b": [
+    46.73942,
+    11.95983
+   ]
+  },
+  {
+   "name": "Belvedere",
+   "ref": "103",
+   "type": "gondola",
+   "seats": 15,
+   "bubble": null,
+   "status": "operating",
+   "m": 1062,
+   "from_m": 2005,
+   "to_m": 2273,
+   "a": [
+    46.73658,
+    11.97295
+   ],
+   "b": [
+    46.73839,
+    11.95928
+   ]
+  },
+  {
+   "name": "Korer",
+   "ref": "106",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 1026,
+   "from_m": 944,
+   "to_m": 1103,
+   "a": [
+    46.7727,
+    11.93989
+   ],
+   "b": [
+    46.76376,
+    11.94317
+   ]
+  },
+  {
+   "name": "Pré da Peres",
+   "ref": "204",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 856,
+   "from_m": 1738,
+   "to_m": 2014,
+   "a": [
+    46.72282,
+    11.96517
+   ],
+   "b": [
+    46.71617,
+    11.9708
+   ]
+  },
+  {
+   "name": "Piz de Plaies",
+   "ref": "202",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 728,
+   "from_m": 1309,
+   "to_m": 1618,
+   "a": [
+    46.6966,
+    11.92146
+   ],
+   "b": [
+    46.6977,
+    11.91207
+   ]
+  },
+  {
+   "name": "Sonne",
+   "ref": "105",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 681,
+   "from_m": 2066,
+   "to_m": 2273,
+   "a": [
+    46.73214,
+    11.96156
+   ],
+   "b": [
+    46.7379,
+    11.95853
+   ]
+  },
+  {
+   "name": "Pedagà",
+   "ref": "206",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 665,
+   "from_m": 1184,
+   "to_m": 1309,
+   "a": [
+    46.70053,
+    11.92801
+   ],
+   "b": [
+    46.6966,
+    11.92146
+   ]
+  },
+  {
+   "name": "Costa",
+   "ref": "210",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 597,
+   "from_m": 1739,
+   "to_m": 1860,
+   "a": [
+    46.72299,
+    11.96331
+   ],
+   "b": [
+    46.72685,
+    11.96874
+   ]
+  },
+  {
+   "name": "Rara",
+   "ref": "211",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": false,
+   "status": "operating",
+   "m": 574,
+   "from_m": 1694,
+   "to_m": 1838,
+   "a": [
+    46.7215,
+    11.95958
+   ],
+   "b": [
+    46.71891,
+    11.96608
+   ]
+  },
+  {
+   "name": "Skitrans Bronta",
+   "ref": "203",
+   "type": "gondola",
+   "seats": 12,
+   "bubble": null,
+   "status": "operating",
+   "m": 415,
+   "from_m": 1215,
+   "to_m": 1182,
+   "a": [
+    46.70457,
+    11.92975
+   ],
+   "b": [
+    46.70125,
+    11.92726
+   ]
+  },
+  {
+   "name": "Cianross",
+   "ref": "207",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 306,
+   "from_m": 1203,
+   "to_m": 1307,
+   "a": [
+    46.69769,
+    11.92834
+   ],
+   "b": [
+    46.6965,
+    11.92474
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 113,
+   "from_m": 964,
+   "to_m": 978,
+   "a": [
+    46.77024,
+    11.93951
+   ],
+   "b": [
+    46.76932,
+    11.94011
+   ]
+  }
+ ],
+ "runs": [
+  "0 (easy)",
+  "0 Lumen (intermediate)",
+  "1 (None)",
+  "1 (easy)",
+  "1 Sylvester (advanced)",
+  "10 Sonne (easy)",
+  "11 Sonne (intermediate)",
+  "12 Furcia 12 (intermediate)",
+  "12A Furcia 12 A (intermediate)",
+  "14 Korer (easy)",
+  "15 Korer (easy)",
+  "16 Ried (advanced)",
+  "16 Ried (easy)",
+  "16 Ried (intermediate)",
+  "17 Spitzhorn (easy)",
+  "18 Alpen (easy)",
+  "19 Pracken (easy)",
+  "2 Seewiese (intermediate)",
+  "20 Ruipa (easy)",
+  "21 Gassl (intermediate)",
+  "22 Arndt (easy)",
+  "22 Arndt (intermediate)",
+  "23 Gassl (intermediate)",
+  "24 Lorenzi (easy)",
+  "25 Dolomiti (easy)",
+  "27 Hinterberg (easy)",
+  "28 Marchner (easy)",
+  "28 Marchner 2 (intermediate)",
+  "29 Costa (easy)",
+  "2B Trasse (advanced)",
+  "2a (advanced)",
+  "2d Weiden (easy)",
+  "3 Pramstall (intermediate)",
+  "30 Costa (easy)",
+  "31 Rara (easy)",
+  "32 Pré da Peres 32 V (intermediate)",
+  "32R Pre da Peres 32 (intermediate)",
+  "33 Rara (intermediate)",
+  "34 Col Toron (intermediate)",
+  "34 Rara (intermediate)",
+  "36 Miara (easy)",
+  "37 Cianross (intermediate)",
+  "38 Corn (easy)",
+  "39 Pedagà (easy)",
+  "4 Herrnegg (advanced)",
+  "40 Erta (advanced)",
+  "40B Sorega (advanced)",
+  "41 Piz de Plaies (intermediate)",
+  "45 Piculin (advanced)",
+  "5 Olang 2 (easy)",
+  "6 Plateau (easy)",
+  "7 Belvedere (easy)",
+  "8 Belvedere (easy)",
+  "9 Furcia 9 (easy)",
+  "9A Furcia 9A (easy)",
+  "9B Furcia 9 B (easy)",
+  "9C Costa - Ruis (easy)",
+  "Alpen (easy)",
+  "Erta (advanced)",
+  "Furcia 9 B (easy)",
+  "Furcia 9A - Picio Jarú (easy)",
+  "Korer (None)",
+  "Pedagà (easy)",
+  "Piculin (None)",
+  "Piz de Plaies (intermediate)",
+  "Pre da Peres 32 (advanced)",
+  "Pre da Peres 32 (easy)",
+  "Pre da Peres 32R (advanced)",
+  "Rara (easy)",
+  "Rara 31 (easy)",
+  "Ried (advanced)",
+  "Ried (easy)",
+  "Ried (intermediate)",
+  "SKI Bus SKI: Connecting Skiers: Piculin => Sompunt (None)",
+  "SKI Bus SKI: Connecting Skiers: Sompunt => Piculin (None)",
+  "Sorega (advanced)"
+ ]
+}

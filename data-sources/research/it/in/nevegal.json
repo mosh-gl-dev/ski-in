@@ -1,0 +1,149 @@
+{
+ "key": "nevegal",
+ "id": "6311cb56b2dc",
+ "title": "Alpe del Nevegàl",
+ "he": "נבגל (בלונו)",
+ "km": 11.0,
+ "also": [],
+ "villages": [],
+ "web": "https://dolomitiskiline.com/",
+ "middle": [
+  46.08158,
+  12.2898
+ ],
+ "heights_m": [
+  1048,
+  1664
+ ],
+ "box": {
+  "south": 46.0708,
+  "north": 46.0924,
+  "west": 12.2795,
+  "east": 12.3001
+ },
+ "lifts": [
+  {
+   "name": "Seggiovia Col dei Pez - Faverghera (II tronco)",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 1268,
+   "from_m": 1276,
+   "to_m": 1608,
+   "a": [
+    46.0867,
+    12.28835
+   ],
+   "b": [
+    46.07866,
+    12.29998
+   ]
+  },
+  {
+   "name": "Col Toront",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1147,
+   "from_m": 1393,
+   "to_m": 1664,
+   "a": [
+    46.07714,
+    12.28601
+   ],
+   "b": [
+    46.07078,
+    12.29771
+   ]
+  },
+  {
+   "name": "Sciovia Le Erte",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 943,
+   "from_m": 1419,
+   "to_m": 1661,
+   "a": [
+    46.07844,
+    12.29111
+   ],
+   "b": [
+    46.07162,
+    12.29835
+   ]
+  },
+  {
+   "name": "Seggiovia Nevegal - Col dei Pez (I tronco)",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 827,
+   "from_m": 1048,
+   "to_m": 1271,
+   "a": [
+    46.0923,
+    12.28093
+   ],
+   "b": [
+    46.08689,
+    12.28828
+   ]
+  },
+  {
+   "name": "Sciovia Nevegal - Campo Scuola",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 263,
+   "from_m": 1048,
+   "to_m": 1101,
+   "a": [
+    46.09065,
+    12.27949
+   ],
+   "b": [
+    46.08949,
+    12.28246
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 118,
+   "from_m": 1056,
+   "to_m": 1076,
+   "a": [
+    46.08998,
+    12.2795
+   ],
+   "b": [
+    46.08957,
+    12.28091
+   ]
+  }
+ ],
+ "runs": [
+  "Brigata Cadore (novice)",
+  "Coca (intermediate)",
+  "Col Toront 1 (intermediate)",
+  "Erte alta (intermediate)",
+  "Erte bassa (advanced)",
+  "Grava (advanced)",
+  "Lieta (intermediate)"
+ ]
+}

@@ -1,0 +1,440 @@
+{
+ "key": "monte_baldo",
+ "id": "3c7587860e01",
+ "title": "Monte Baldo (Polsa – San Valentino – Malcesine)",
+ "he": "מונטה בלדו (פולסה – סן ולנטינו – מלצ'זינה)",
+ "km": 29.3,
+ "also": [
+  "Brentonico",
+  "Prà Alpesina",
+  "Polsa – San Valentino (Brentonico)",
+  "Brentonico Ski",
+  "Monte Baldo",
+  "San Giacomo"
+ ],
+ "villages": [],
+ "web": "https://www.brentonicoski.com",
+ "middle": [
+  45.77421,
+  10.88399
+ ],
+ "heights_m": [
+  93.3,
+  1836.2
+ ],
+ "box": {
+  "south": 45.7588,
+  "north": 45.7896,
+  "west": 10.8134,
+  "east": 10.9546
+ },
+ "lifts": [
+  {
+   "name": "Funivia Malcesine-Monte Baldo (secondo tratto)",
+   "ref": "6",
+   "type": "cable_car",
+   "seats": 80,
+   "bubble": null,
+   "status": "operating",
+   "m": 2550,
+   "from_m": 561,
+   "to_m": 1748,
+   "a": [
+    45.76885,
+    10.83156
+   ],
+   "b": [
+    45.76925,
+    10.86438
+   ]
+  },
+  {
+   "name": "Funivia Malcesine-Monte Baldo (tratto primo)",
+   "ref": "6",
+   "type": "cable_car",
+   "seats": 45,
+   "bubble": null,
+   "status": "operating",
+   "m": 1425,
+   "from_m": 93,
+   "to_m": 557,
+   "a": [
+    45.7662,
+    10.81339
+   ],
+   "b": [
+    45.76887,
+    10.83134
+   ]
+  },
+  {
+   "name": "Montagnola",
+   "ref": "1",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1337,
+   "from_m": 1194,
+   "to_m": 1507,
+   "a": [
+    45.78248,
+    10.93831
+   ],
+   "b": [
+    45.77302,
+    10.94892
+   ]
+  },
+  {
+   "name": "Bucaneve",
+   "ref": "5",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1103,
+   "from_m": 1190,
+   "to_m": 1517,
+   "a": [
+    45.7858,
+    10.91992
+   ],
+   "b": [
+    45.7768,
+    10.92585
+   ]
+  },
+  {
+   "name": "Prà Alpesina",
+   "ref": "7",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 958,
+   "from_m": 1446,
+   "to_m": 1836,
+   "a": [
+    45.75991,
+    10.8779
+   ],
+   "b": [
+    45.75984,
+    10.86557
+   ]
+  },
+  {
+   "name": "Ancora",
+   "ref": "4",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 919,
+   "from_m": 1319,
+   "to_m": 1503,
+   "a": [
+    45.78091,
+    10.91476
+   ],
+   "b": [
+    45.77639,
+    10.92466
+   ]
+  },
+  {
+   "name": "Rosa del Sole",
+   "ref": "2",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 871,
+   "from_m": 1232,
+   "to_m": 1541,
+   "a": [
+    45.77739,
+    10.93619
+   ],
+   "b": [
+    45.77295,
+    10.92695
+   ]
+  },
+  {
+   "name": "Momo",
+   "ref": "3",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 557,
+   "from_m": 1424,
+   "to_m": 1581,
+   "a": [
+    45.77155,
+    10.95408
+   ],
+   "b": [
+    45.76656,
+    10.9546
+   ]
+  },
+  {
+   "name": "Pozza della Stella",
+   "ref": "8",
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 374,
+   "from_m": 1714,
+   "to_m": 1803,
+   "a": [
+    45.76669,
+    10.86538
+   ],
+   "b": [
+    45.76339,
+    10.86624
+   ]
+  },
+  {
+   "name": "La Colma",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 337,
+   "from_m": 1685,
+   "to_m": 1767,
+   "a": [
+    45.76922,
+    10.86796
+   ],
+   "b": [
+    45.77091,
+    10.86436
+   ]
+  },
+  {
+   "name": "Baby Paperino",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 239,
+   "from_m": 1773,
+   "to_m": 1739,
+   "a": [
+    45.77127,
+    10.86462
+   ],
+   "b": [
+    45.77143,
+    10.86155
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 142,
+   "from_m": 1195,
+   "to_m": 1221,
+   "a": [
+    45.78737,
+    10.91797
+   ],
+   "b": [
+    45.78661,
+    10.91651
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 134,
+   "from_m": 1256,
+   "to_m": 1279,
+   "a": [
+    45.78041,
+    10.94046
+   ],
+   "b": [
+    45.77947,
+    10.94154
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 132,
+   "from_m": 1256,
+   "to_m": 1279,
+   "a": [
+    45.78037,
+    10.94042
+   ],
+   "b": [
+    45.77946,
+    10.94151
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 89,
+   "from_m": 1195,
+   "to_m": 1209,
+   "a": [
+    45.78732,
+    10.91799
+   ],
+   "b": [
+    45.78683,
+    10.91708
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 64,
+   "from_m": 1314,
+   "to_m": 1322,
+   "a": [
+    45.78123,
+    10.91401
+   ],
+   "b": [
+    45.7807,
+    10.91433
+   ]
+  },
+  {
+   "name": "La Colma",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 48,
+   "from_m": 1768,
+   "to_m": 1768,
+   "a": [
+    45.77096,
+    10.86426
+   ],
+   "b": [
+    45.7712,
+    10.86374
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 44,
+   "from_m": 1769,
+   "to_m": 1774,
+   "a": [
+    45.77177,
+    10.86491
+   ],
+   "b": [
+    45.77137,
+    10.86489
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 41,
+   "from_m": 1250,
+   "to_m": 1254,
+   "a": [
+    45.78072,
+    10.94053
+   ],
+   "b": [
+    45.7804,
+    10.94027
+   ]
+  },
+  {
+   "name": "La Colma",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 10,
+   "from_m": 1767,
+   "to_m": 1768,
+   "a": [
+    45.77091,
+    10.86436
+   ],
+   "b": [
+    45.77096,
+    10.86426
+   ]
+  }
+ ],
+ "runs": [
+  "11 Bellavista (easy)",
+  "11 Polsa 1 (intermediate)",
+  "12 Polsa 2 (intermediate)",
+  "15 Collegamento Momo - Montagnola (easy)",
+  "15 Malga Susine (intermediate)",
+  "16 Collegamento Momo - Polsa (easy)",
+  "19 Collegamento Polsa - Rosa del Sole (easy)",
+  "20 Rosa del sole (advanced)",
+  "21 Variante Rosa del sole (intermediate)",
+  "23 Collegamento San Valentino Polsa (easy)",
+  "27 San Valentino Sud (easy)",
+  "28 San Valentino Nord (easy)",
+  "37 Prà Alpesina (advanced)",
+  "38 Diretta Prà Alpesina (intermediate)",
+  "39 Variante Prà Alpesina (easy)",
+  "39 Variante Prà Alpesina (intermediate)",
+  "Campeggio (intermediate)",
+  "Cronel (intermediate)",
+  "Diretta Bucaneve (intermediate)",
+  "Diretta Postemon (intermediate)",
+  "Intermedia (intermediate)",
+  "Mosee (freeride)",
+  "Panoramica (easy)",
+  "San Valentino Nord (easy)",
+  "Vallette (intermediate)"
+ ]
+}

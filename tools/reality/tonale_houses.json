@@ -1,0 +1,532 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/tonale.json)",
+ "houses": [
+  {
+   "name": "Santissima Trinità (Ponte di Legno)",
+   "church": true,
+   "lat": 46.259826,
+   "lon": 10.510598,
+   "wall": "#e8c876",
+   "roofc": "#6d6158",
+   "eaves": 15,
+   "pitch": 0.45,
+   "towers": [
+    {
+     "w": 7,
+     "h": 33,
+     "cap": "flat",
+     "caph": 1.5,
+     "capc": "#8f8c86",
+     "lat": 46.259917,
+     "lon": 10.51056
+    }
+   ]
+  },
+  {
+   "name": "San Bartolomeo (Temù)",
+   "church": true,
+   "lat": 46.248949,
+   "lon": 10.469161,
+   "wall": "#ecd3a0",
+   "roofc": "#b4b7ad",
+   "eaves": 14,
+   "pitch": 0.5,
+   "towers": []
+  },
+  {
+   "name": "San Martino (Villa Dalegno)",
+   "church": true,
+   "lat": 46.257318,
+   "lon": 10.488942,
+   "wall": "#e6c894",
+   "roofc": "#7a7068",
+   "eaves": 11,
+   "pitch": 0.6,
+   "towers": [
+    {
+     "w": 5,
+     "h": 24,
+     "cap": "flat",
+     "caph": 1,
+     "capc": "#9a8468",
+     "lat": 46.257252,
+     "lon": 10.48899
+    }
+   ]
+  },
+  {
+   "name": "San Giorgio (Peio)",
+   "church": true,
+   "lat": 46.36279,
+   "lon": 10.671913,
+   "wall": "#efece4",
+   "roofc": "#7c776e",
+   "eaves": 7,
+   "pitch": 0.8,
+   "towers": [
+    {
+     "w": 5,
+     "h": 20,
+     "cap": "pyramid",
+     "caph": 6,
+     "capc": "#6f5f4c",
+     "lat": 46.362715,
+     "lon": 10.671763
+    }
+   ]
+  },
+  {
+   "name": "Grand Hotel Miramonti (Tonale)",
+   "lat": 46.25827,
+   "lon": 10.583864,
+   "floors": 5,
+   "wall": "#ebc882",
+   "roof": "hip",
+   "roofc": "#4f4a47",
+   "style": "render",
+   "tower": null
+  },
+  {
+   "name": "Hotel Delle Alpi (Tonale)",
+   "lat": 46.26171,
+   "lon": 10.590383,
+   "floors": 5,
+   "wall": "#e0a94e",
+   "roof": "gable",
+   "roofc": "#57514d",
+   "style": "timber",
+   "tower": null
+  },
+  {
+   "name": "Hotel Adamello (Tonale)",
+   "lat": 46.260304,
+   "lon": 10.589309,
+   "floors": 4,
+   "wall": "#4a4340",
+   "roof": "gable",
+   "roofc": "#6b6763",
+   "style": "timber",
+   "tower": null
+  },
+  {
+   "name": "Sport Hotel Vittoria (Tonale)",
+   "lat": 46.25904,
+   "lon": 10.584382,
+   "floors": 5,
+   "wall": "#ece4da",
+   "roof": "hip",
+   "roofc": "#9fb09a",
+   "style": "render",
+   "tower": null
+  },
+  {
+   "name": "Hotel Gardenia (Tonale)",
+   "lat": 46.260098,
+   "lon": 10.588441,
+   "floors": 4,
+   "wall": "#f0e8d8",
+   "roof": "hip",
+   "roofc": "#57514d",
+   "style": "balcony",
+   "tower": null
+  },
+  {
+   "name": "Hotel Orchidea (Tonale)",
+   "lat": 46.261134,
+   "lon": 10.589195,
+   "floors": 4,
+   "wall": "#efebe4",
+   "roof": "gable",
+   "roofc": "#57514d",
+   "style": "balcony",
+   "tower": null,
+   "bays": 7
+  },
+  {
+   "name": "Hotel Angelo (Tonale)",
+   "lat": 46.259951,
+   "lon": 10.587242,
+   "floors": 4,
+   "wall": "#ebcf94",
+   "roof": "gable",
+   "roofc": "#57514d",
+   "style": "timber",
+   "tower": null
+  },
+  {
+   "name": "Hotel Presena (Tonale)",
+   "lat": 46.259585,
+   "lon": 10.584709,
+   "floors": 5,
+   "wall": "#ece6da",
+   "roof": "gable",
+   "roofc": "#57514d",
+   "style": "balcony",
+   "tower": null
+  },
+  {
+   "name": "Hotel La Torretta (Tonale)",
+   "lat": 46.260319,
+   "lon": 10.584491,
+   "floors": 5,
+   "wall": "#e8e2bd",
+   "roof": "hip",
+   "roofc": "#4f4a47",
+   "style": "balcony",
+   "tower": null
+  },
+  {
+   "name": "Hotel Sole (Tonale)",
+   "lat": 46.260533,
+   "lon": 10.587796,
+   "floors": 5,
+   "wall": "#f1ede6",
+   "roof": "gable",
+   "roofc": "#57514d",
+   "style": "balcony",
+   "tower": null
+  },
+  {
+   "name": "Hotel Sciatori (Tonale)",
+   "lat": 46.2607,
+   "lon": 10.588324,
+   "floors": 5,
+   "wall": "#efece6",
+   "roof": "gable",
+   "roofc": "#57514d",
+   "style": "balcony",
+   "tower": null
+  },
+  {
+   "name": "Sporting Hotel (Tonale)",
+   "lat": 46.2618,
+   "lon": 10.588779,
+   "floors": 5,
+   "wall": "#e9e4da",
+   "roof": "gable",
+   "roofc": "#57514d",
+   "style": "balcony",
+   "tower": null
+  },
+  {
+   "name": "Hotel Redivalle (Tonale)",
+   "lat": 46.259046,
+   "lon": 10.583668,
+   "floors": 4,
+   "wall": "#f1eee8",
+   "roof": "gable",
+   "roofc": "#6b6763",
+   "style": "balcony",
+   "tower": null
+  },
+  {
+   "name": "Skipass office row (Tonale)",
+   "lat": 46.259931,
+   "lon": 10.583963,
+   "floors": 3,
+   "wall": "#dd9450",
+   "roof": "gable",
+   "roofc": "#4f4a47",
+   "style": "balcony",
+   "tower": null
+  },
+  {
+   "name": "Torre A (Tonale)",
+   "lat": 46.259311,
+   "lon": 10.58596,
+   "floors": 11,
+   "wall": "#a8523c",
+   "roof": "flat",
+   "roofc": "#8a8580",
+   "style": "render",
+   "tower": null
+  },
+  {
+   "name": "Twin tower (Tonale)",
+   "lat": 46.259689,
+   "lon": 10.586851,
+   "floors": 11,
+   "wall": "#b55c42",
+   "roof": "flat",
+   "roofc": "#8a8580",
+   "style": "render",
+   "tower": null
+  },
+  {
+   "name": "La Mirandola (Ospizio San Bartolomeo)",
+   "lat": 46.267518,
+   "lon": 10.59076,
+   "floors": 5,
+   "wall": "#ead8a6",
+   "roof": "hip",
+   "roofc": "#6b6763",
+   "style": "render",
+   "tower": null
+  },
+  {
+   "name": "Old hospice (San Bartolomeo)",
+   "lat": 46.26762,
+   "lon": 10.591147,
+   "floors": 4,
+   "wall": "#d8cba6",
+   "roof": "hip",
+   "roofc": "#7a3f3a",
+   "style": "render",
+   "tower": null
+  },
+  {
+   "name": "La Baracca Skibar",
+   "lat": 46.258914,
+   "lon": 10.581455,
+   "floors": 2,
+   "wall": "#4f5a5c",
+   "roof": "flat",
+   "roofc": "#8a9499",
+   "style": "glass",
+   "tower": null
+  },
+  {
+   "name": "Il Faita",
+   "lat": 46.25814,
+   "lon": 10.569262,
+   "floors": 2,
+   "wall": "#d9cbaa",
+   "roof": "gable",
+   "roofc": "#7f8b8c",
+   "style": "render",
+   "tower": null
+  },
+  {
+   "name": "Rifugio Malga Valbiolo",
+   "lat": 46.281239,
+   "lon": 10.579737,
+   "floors": 1,
+   "wall": "#ece6da",
+   "roof": "gable",
+   "roofc": "#4f4a47",
+   "style": "timber",
+   "tower": null
+  },
+  {
+   "name": "Bar Nigritella",
+   "lat": 46.263918,
+   "lon": 10.567488,
+   "floors": 2,
+   "wall": "#7a5238",
+   "roof": "gable",
+   "roofc": "#8f6a58",
+   "style": "timber",
+   "tower": null
+  },
+  {
+   "name": "Capanna Presena",
+   "lat": 46.227687,
+   "lon": 10.579876,
+   "floors": 2,
+   "wall": "#8a7d6c",
+   "roof": "flat",
+   "roofc": "#6f8488",
+   "style": "glass",
+   "tower": null
+  },
+  {
+   "name": "Rifugio Passo Paradiso",
+   "lat": 46.238995,
+   "lon": 10.580518,
+   "floors": 2,
+   "wall": "#6a6f70",
+   "roof": "flat",
+   "roofc": "#7d868a",
+   "style": "glass",
+   "tower": null
+  },
+  {
+   "name": "Capanna Valbione",
+   "lat": 46.248353,
+   "lon": 10.506467,
+   "floors": 2,
+   "wall": "#6b4a33",
+   "roof": "gable",
+   "roofc": "#94705c",
+   "style": "timber",
+   "tower": null
+  },
+  {
+   "name": "Rifugio Petitpierre al Corno d'Aola",
+   "lat": 46.24199,
+   "lon": 10.518767,
+   "floors": 3,
+   "wall": "#5b4433",
+   "roof": "gable",
+   "roofc": "#7f9a88",
+   "style": "timber",
+   "tower": null
+  },
+  {
+   "name": "La Maralsina",
+   "lat": 46.23849,
+   "lon": 10.49984,
+   "floors": 1,
+   "wall": "#b98a5c",
+   "roof": "gable",
+   "roofc": "#7d736b",
+   "style": "timber",
+   "tower": null
+  },
+  {
+   "name": "La Tana dell'Orso",
+   "lat": 46.248503,
+   "lon": 10.531701,
+   "floors": 2,
+   "wall": "#5e4636",
+   "roof": "gable",
+   "roofc": "#6b625c",
+   "style": "timber",
+   "tower": null
+  },
+  {
+   "name": "Hotel Cristallo (Ponte di Legno)",
+   "lat": 46.259386,
+   "lon": 10.504694,
+   "floors": 4,
+   "wall": "#e0917c",
+   "roof": "hip",
+   "roofc": "#5f5c5c",
+   "style": "render",
+   "tower": null,
+   "bays": 9
+  },
+  {
+   "name": "Casa Pino Silvestre (Temù)",
+   "lat": 46.250041,
+   "lon": 10.47168,
+   "floors": 4,
+   "wall": "#e0a24e",
+   "roof": "gable",
+   "roofc": "#7a6258",
+   "style": "render",
+   "tower": null
+  },
+  {
+   "name": "Municipio (Temù)",
+   "lat": 46.248782,
+   "lon": 10.469945,
+   "floors": 3,
+   "wall": "#5a4334",
+   "roof": "gable",
+   "roofc": "#5d5650",
+   "style": "timber",
+   "tower": null
+  },
+  {
+   "name": "Hotel Cristallo (Peio Fonti)",
+   "lat": 46.355083,
+   "lon": 10.663153,
+   "floors": 5,
+   "wall": "#f0ece4",
+   "roof": "gable",
+   "roofc": "#6a6058",
+   "style": "balcony",
+   "tower": null
+  },
+  {
+   "name": "Hotel Vioz (Peio Fonti)",
+   "lat": 46.356076,
+   "lon": 10.667204,
+   "floors": 4,
+   "wall": "#b3483a",
+   "roof": "gable",
+   "roofc": "#5d5853",
+   "style": "balcony",
+   "tower": null
+  },
+  {
+   "name": "Hotel Milano (Peio Fonti)",
+   "lat": 46.354764,
+   "lon": 10.664422,
+   "floors": 4,
+   "wall": "#e6cf9c",
+   "roof": "gable",
+   "roofc": "#6a6058",
+   "style": "balcony",
+   "tower": null
+  },
+  {
+   "name": "Hotel Europa (Peio Fonti)",
+   "lat": 46.353433,
+   "lon": 10.663434,
+   "floors": 5,
+   "wall": "#eef0ec",
+   "roof": "hip",
+   "roofc": "#6a6058",
+   "style": "balcony",
+   "tower": null
+  },
+  {
+   "name": "Hotel Rosa degli Angeli (Peio Fonti)",
+   "lat": 46.354259,
+   "lon": 10.665222,
+   "floors": 4,
+   "wall": "#e8c06a",
+   "roof": "gable",
+   "roofc": "#6a6058",
+   "style": "balcony",
+   "tower": null
+  },
+  {
+   "name": "Albergo Centrale (Peio)",
+   "lat": 46.362834,
+   "lon": 10.672475,
+   "floors": 4,
+   "wall": "#ddd089",
+   "roof": "hip",
+   "roofc": "#c9cf98",
+   "style": "balcony",
+   "tower": null
+  },
+  {
+   "name": "Albergo San Rocco (Peio)",
+   "lat": 46.362184,
+   "lon": 10.671343,
+   "floors": 3,
+   "wall": "#ece8de",
+   "roof": "gable",
+   "roofc": "#5d5650",
+   "style": "balcony",
+   "tower": null
+  },
+  {
+   "name": "Rifugio Scoiattolo (Pejo)",
+   "lat": 46.3704,
+   "lon": 10.661074,
+   "floors": 2,
+   "wall": "#a06a3e",
+   "roof": "gable",
+   "roofc": "#938a80",
+   "style": "timber",
+   "tower": null
+  },
+  {
+   "name": "Rifugio Doss dei Cembri (Pejo)",
+   "lat": 46.380715,
+   "lon": 10.659578,
+   "floors": 3,
+   "wall": "#efebe4",
+   "roof": "gable",
+   "roofc": "#8a6a5c",
+   "style": "timber",
+   "tower": null
+  },
+  {
+   "name": "Baita Tre Larici (Pejo)",
+   "lat": 46.357946,
+   "lon": 10.654977,
+   "floors": 1,
+   "wall": "#8f5a36",
+   "roof": "gable",
+   "roofc": "#7d736b",
+   "style": "timber",
+   "tower": null
+  }
+ ]
+}

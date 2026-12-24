@@ -1,0 +1,27 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/campitello.json)",
+ "houses": [
+  {
+   "name": "Curved residence above the piazza",
+   "lat": 41.46366,
+   "lon": 14.39229,
+   "floors": 6,
+   "wall": "#b98a5e",
+   "roof": "gable",
+   "roofc": "#7d4a3e",
+   "style": "balcony",
+   "bays": 0
+  },
+  {
+   "name": "Curved residence, dark roof",
+   "lat": 41.46276,
+   "lon": 14.39397,
+   "floors": 5,
+   "wall": "#b98a5e",
+   "roof": "gable",
+   "roofc": "#4a4a4e",
+   "style": "balcony",
+   "bays": 0
+  }
+ ]
+}

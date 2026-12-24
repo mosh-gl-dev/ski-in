@@ -1,0 +1,25 @@
+{
+ "_about": "Buildings whose front was seen on photos (see data-sources/research/fr/out/karellis.json)",
+ "houses": [
+  {
+   "name": "Les Karellis, big wooden block above the snow front",
+   "lat": 45.22846,
+   "lon": 6.40463,
+   "floors": 7,
+   "wall": "#7a3f28",
+   "roof": "flat",
+   "roofc": "#9a5f4a",
+   "style": "balcony"
+  },
+  {
+   "name": "Les Karellis, curved gallery building",
+   "lat": 45.22782,
+   "lon": 6.40512,
+   "floors": 2,
+   "wall": "#8f4a2d",
+   "roof": "flat",
+   "roofc": "#9aa893",
+   "style": "balcony"
+  }
+ ]
+}

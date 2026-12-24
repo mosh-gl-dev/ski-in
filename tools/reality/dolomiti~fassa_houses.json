@@ -1,0 +1,419 @@
+{
+ "_about": "Facades seen on photos. Sources: data-sources/research/it/out/dolomiti~fassa.json",
+ "houses": [
+  {
+   "name": "Hotel La Perla, Canazei",
+   "lat": 46.47515,
+   "lon": 11.77211,
+   "floors": 5,
+   "wall": "#ece7dc",
+   "roof": "gable",
+   "roofc": "#6f6359",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hotel Croce Bianca, Canazei",
+   "lat": 46.47639,
+   "lon": 11.77024,
+   "floors": 5,
+   "wall": "#ece7dc",
+   "roof": "gable",
+   "roofc": "#6f6359",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hotel Rita, Canazei",
+   "lat": 46.47553,
+   "lon": 11.77189,
+   "floors": 4,
+   "wall": "#ece7dc",
+   "roof": "gable",
+   "roofc": "#8a5a48",
+   "style": "balcony",
+   "tower": "spire",
+   "bays": 0
+  },
+  {
+   "name": "Hotel Astoria, Canazei",
+   "lat": 46.47682,
+   "lon": 11.7667,
+   "floors": 5,
+   "wall": "#ece7dc",
+   "roof": "gable",
+   "roofc": "#8a5a48",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hotel El Ciasel, Canazei",
+   "lat": 46.47247,
+   "lon": 11.77743,
+   "floors": 4,
+   "wall": "#dba793",
+   "roof": "gable",
+   "roofc": "#8a5a48",
+   "style": "balcony",
+   "tower": "spire",
+   "bays": 0
+  },
+  {
+   "name": "Hotel Gran Paradis, Campitello",
+   "lat": 46.47319,
+   "lon": 11.73509,
+   "floors": 5,
+   "wall": "#ece7dc",
+   "roof": "gable",
+   "roofc": "#b59a72",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hotel La Cacciatora, Alba",
+   "lat": 46.45818,
+   "lon": 11.78681,
+   "floors": 5,
+   "wall": "#efe0bd",
+   "roof": "gable",
+   "roofc": "#8a5a48",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hotel Villa Rosella, Alba",
+   "lat": 46.45758,
+   "lon": 11.79111,
+   "floors": 4,
+   "wall": "#e6dcae",
+   "roof": "gable",
+   "roofc": "#6f6359",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Golf Hotel Carezza",
+   "lat": 46.40402,
+   "lon": 11.60982,
+   "floors": 4,
+   "wall": "#a08a70",
+   "roof": "gable",
+   "roofc": "#77787a",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Castel Latemar",
+   "lat": 46.40402,
+   "lon": 11.60885,
+   "floors": 5,
+   "wall": "#8f7d68",
+   "roof": "gable",
+   "roofc": "#4a4540",
+   "style": "render",
+   "tower": "spire",
+   "bays": 0
+  },
+  {
+   "name": "Grand Hotel Carezza",
+   "lat": 46.407262,
+   "lon": 11.5853,
+   "floors": 6,
+   "wall": "#ece4da",
+   "roof": "hip",
+   "roofc": "#77787a",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Cyprianerhof",
+   "lat": 46.47114,
+   "lon": 11.561806,
+   "floors": 5,
+   "wall": "#8a6444",
+   "roof": "gable",
+   "roofc": "#75685c",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Rifugio Salei",
+   "lat": 46.50369,
+   "lon": 11.75203,
+   "floors": 2,
+   "wall": "#a97a4a",
+   "roof": "gable",
+   "roofc": "#6f6359",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Rifugio Friedrich August",
+   "lat": 46.50041,
+   "lon": 11.74518,
+   "floors": 2,
+   "wall": "#4b3426",
+   "roof": "gable",
+   "roofc": "#6f6359",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Passo Sella Dolomiti Mountain Resort",
+   "lat": 46.5093,
+   "lon": 11.75703,
+   "floors": 4,
+   "wall": "#7a4e30",
+   "roof": "gable",
+   "roofc": "#6f6359",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Rifugio Des Alpes",
+   "lat": 46.49669,
+   "lon": 11.75162,
+   "floors": 3,
+   "wall": "#4b3426",
+   "roof": "gable",
+   "roofc": "#6f6359",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Rifugio Kristiania",
+   "lat": 46.48259,
+   "lon": 11.8018,
+   "floors": 2,
+   "wall": "#ece7dc",
+   "roof": "gable",
+   "roofc": "#4a4540",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Rifugio Fredarola",
+   "lat": 46.47741,
+   "lon": 11.81477,
+   "floors": 2,
+   "wall": "#a58a63",
+   "roof": "gable",
+   "roofc": "#4a4d52",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Rifugio Ciampac",
+   "lat": 46.44542,
+   "lon": 11.77099,
+   "floors": 3,
+   "wall": "#7a4e30",
+   "roof": "gable",
+   "roofc": "#b59a72",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Rifugio Buffaure",
+   "lat": 46.42853,
+   "lon": 11.72349,
+   "floors": 1,
+   "wall": "#4b3426",
+   "roof": "gable",
+   "roofc": "#4a4540",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Baita Checco",
+   "lat": 46.43326,
+   "lon": 11.664074,
+   "floors": 2,
+   "wall": "#4b3426",
+   "roof": "hip",
+   "roofc": "#6f6359",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Rifugio Ciampedie",
+   "lat": 46.43387,
+   "lon": 11.664192,
+   "floors": 3,
+   "wall": "#ece7dc",
+   "roof": "hip",
+   "roofc": "#4a4540",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Baita Pradel",
+   "lat": 46.491595,
+   "lon": 11.779964,
+   "floors": 1,
+   "wall": "#7a4e30",
+   "roof": "gable",
+   "roofc": "#6f6359",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "QC Terme Dolomiti",
+   "lat": 46.42487,
+   "lon": 11.68781,
+   "floors": 3,
+   "wall": "#8a5a3c",
+   "roof": "flat",
+   "roofc": "#6a5a50",
+   "style": "glass",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Chiesa di San Floriano, Canazei",
+   "church": true,
+   "lat": 46.476633,
+   "lon": 11.773934,
+   "wall": "#e6e1d8",
+   "roofc": "#4a4038",
+   "eaves": 7,
+   "pitch": 1.3,
+   "towers": [
+    {
+     "w": 4.5,
+     "h": 17,
+     "cap": "spire",
+     "caph": 7,
+     "capc": "#3f4146",
+     "lat": 46.476713,
+     "lon": 11.773857
+    }
+   ]
+  },
+  {
+   "name": "Chiesa di Santa Giuliana, Vigo di Fassa",
+   "church": true,
+   "lat": 46.42272,
+   "lon": 11.66744,
+   "wall": "#ddd8cc",
+   "roofc": "#5a5652",
+   "eaves": 8,
+   "pitch": 1.3,
+   "towers": [
+    {
+     "w": 5,
+     "h": 21,
+     "cap": "spire",
+     "caph": 14,
+     "capc": "#7a4a40",
+     "lat": 46.422845,
+     "lon": 11.667447
+    }
+   ]
+  },
+  {
+   "name": "Pieve di San Giovanni, San Giovanni di Fassa",
+   "church": true,
+   "lat": 46.421051,
+   "lon": 11.680691,
+   "wall": "#cfc6b6",
+   "roofc": "#55534f",
+   "eaves": 10,
+   "pitch": 1.3,
+   "towers": [
+    {
+     "w": 6,
+     "h": 28,
+     "cap": "spire",
+     "caph": 20,
+     "capc": "#3f4146",
+     "lat": 46.421156,
+     "lon": 11.680629
+    }
+   ]
+  },
+  {
+   "name": "Chiesa del Sacro Cuore, Canazei",
+   "church": true,
+   "lat": 46.477884,
+   "lon": 11.766511,
+   "wall": "#ebe8e0",
+   "roofc": "#7fb0a8",
+   "eaves": 7,
+   "pitch": 0.5,
+   "towers": [
+    {
+     "w": 4.5,
+     "h": 20,
+     "cap": "spire",
+     "caph": 9,
+     "capc": "#4f9a84",
+     "lat": 46.478018,
+     "lon": 11.766704
+    }
+   ]
+  },
+  {
+   "name": "Chiesa della Madonna della Neve, Canazei (Gries)",
+   "church": true,
+   "lat": 46.478513,
+   "lon": 11.764216,
+   "wall": "#eadfb6",
+   "roofc": "#6f6359",
+   "eaves": 6,
+   "pitch": 1.1,
+   "towers": [
+    {
+     "w": 4.5,
+     "h": 16,
+     "cap": "onion",
+     "caph": 8,
+     "capc": "#6e2b30",
+     "lat": 46.478576,
+     "lon": 11.764208
+    }
+   ]
+  },
+  {
+   "name": "San Cipriano - St. Zyprian",
+   "church": true,
+   "lat": 46.471051,
+   "lon": 11.55242,
+   "wall": "#ece7dc",
+   "roofc": "#6a625a",
+   "eaves": 4,
+   "pitch": 0.9,
+   "towers": [
+    {
+     "w": 3.2,
+     "h": 8,
+     "cap": "pyramid",
+     "caph": 5,
+     "capc": "#6a625a",
+     "lat": 46.471096,
+     "lon": 11.5524
+    }
+   ]
+  }
+ ]
+}

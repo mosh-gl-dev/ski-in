@@ -1,0 +1,36 @@
+{
+ "_about": "Facades seen on photos, places checked on the IGN aerial photo. Sources: data-sources/research/fr/out/hirmentaz.json",
+ "houses": [
+  {
+   "name": "Hôtel Le Christania",
+   "lat": 46.24574,
+   "lon": 6.50567,
+   "floors": 4,
+   "wall": "#e9e3d4",
+   "roof": "gable",
+   "roofc": "#6b5347",
+   "style": "balcony"
+  },
+  {
+   "name": "Église Notre-Dame-de-l'Assomption",
+   "church": true,
+   "lat": 46.25675,
+   "lon": 6.53196,
+   "wall": "#dcc394",
+   "roofc": "#333a48",
+   "eaves": 10,
+   "pitch": 0.9,
+   "towers": [
+    {
+     "w": 7.5,
+     "h": 14,
+     "cap": "double",
+     "caph": 15,
+     "capc": "#4a4e52",
+     "lat": 46.25684,
+     "lon": 6.53186
+    }
+   ]
+  }
+ ]
+}

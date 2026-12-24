@@ -1,0 +1,146 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/dolomiti~civetta.json); every point lies inside the building of OpenStreetMap",
+ "houses": [
+  {
+   "name": "Sporthotel Europa, Alleghe",
+   "lat": 46.40661,
+   "lon": 12.01924,
+   "floors": 5,
+   "wall": "#5b4032",
+   "roof": "gable",
+   "roofc": "#4a3f38",
+   "style": "balcony",
+   "tower": null,
+   "bays": 8
+  },
+  {
+   "name": "Hotel Coldai, Alleghe",
+   "lat": 46.40629,
+   "lon": 12.02158,
+   "floors": 5,
+   "wall": "#f0ede6",
+   "roof": "gable",
+   "roofc": "#5a4a40",
+   "style": "balcony",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "Hotel Valgranda, Alleghe",
+   "lat": 46.40601,
+   "lon": 12.02275,
+   "floors": 4,
+   "wall": "#efece4",
+   "roof": "gable",
+   "roofc": "#5a4a40",
+   "style": "render",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "Hotel Edelweiss, Mareson",
+   "lat": 46.39078,
+   "lon": 12.10964,
+   "floors": 4,
+   "wall": "#efe6cc",
+   "roof": "gable",
+   "roofc": "#7b7f83",
+   "style": "balcony",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "Hotel Valgranda, Pecol",
+   "lat": 46.3922,
+   "lon": 12.10472,
+   "floors": 5,
+   "wall": "#f0ede6",
+   "roof": "gable",
+   "roofc": "#4a4038",
+   "style": "balcony",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "Grande Baita Civetta",
+   "lat": 46.41228,
+   "lon": 12.04533,
+   "floors": 2,
+   "wall": "#c4813f",
+   "roof": "gable",
+   "roofc": "#6b6560",
+   "style": "timber",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "Baita Scoiattolo",
+   "lat": 46.41187,
+   "lon": 12.0454,
+   "floors": 2,
+   "wall": "#a5683a",
+   "roof": "gable",
+   "roofc": "#6a5444",
+   "style": "timber",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "Ristoro Fontanabona",
+   "lat": 46.41038,
+   "lon": 12.04829,
+   "floors": 2,
+   "wall": "#8f7a66",
+   "roof": "gable",
+   "roofc": "#6b6560",
+   "style": "timber",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "Ristoro La Ciasela",
+   "lat": 46.42297,
+   "lon": 12.05146,
+   "floors": 2,
+   "wall": "#a5683a",
+   "roof": "gable",
+   "roofc": "#6b6560",
+   "style": "timber",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "Ristoro Fertazza",
+   "lat": 46.42866,
+   "lon": 12.05213,
+   "floors": 1,
+   "wall": "#8a5a3a",
+   "roof": "gable",
+   "roofc": "#8a8f93",
+   "style": "timber",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "San Biagio, Alleghe",
+   "church": true,
+   "lat": 46.40621,
+   "lon": 12.02006,
+   "wall": "#e6e1d6",
+   "roofc": "#77726c",
+   "eaves": 8,
+   "pitch": 1.1,
+   "towers": [
+    {
+     "w": 5,
+     "h": 20,
+     "cap": "spire",
+     "caph": 16,
+     "capc": "#6a6f68",
+     "lat": 46.40621,
+     "lon": 12.02016
+    }
+   ]
+  }
+ ]
+}

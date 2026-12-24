@@ -1,0 +1,245 @@
+{
+ "_about": "Facades seen on photos; url of each in data-sources/research/fr/out/serre_chevalier.json. Heights of church towers are estimated from photos and the aerial.",
+ "houses": [
+  {
+   "name": "Grand Hôtel & Spa Nuxe, Chantemerle",
+   "lat": 44.93373,
+   "lon": 6.58758,
+   "floors": 6,
+   "wall": "#7d5238",
+   "roof": "flat",
+   "roofc": "#d9d5cb",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Centre commercial et pyramide de Chantemerle",
+   "lat": 44.93341,
+   "lon": 6.58671,
+   "floors": 5,
+   "wall": "#e4ddcc",
+   "roof": "hip",
+   "roofc": "#6a5648",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Gare aval de la télécabine de Ratier",
+   "lat": 44.93297,
+   "lon": 6.58741,
+   "floors": 3,
+   "wall": "#4e3b2f",
+   "roof": "gable",
+   "roofc": "#6b6a68",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Le Refuge du Grand Hôtel, Serre Ratier",
+   "lat": 44.92455,
+   "lon": 6.57176,
+   "floors": 3,
+   "wall": "#7a5033",
+   "roof": "gable",
+   "roofc": "#b9b6af",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Le Bivouac de la Casse",
+   "lat": 44.91889,
+   "lon": 6.54955,
+   "floors": 2,
+   "wall": "#7b4a2c",
+   "roof": "gable",
+   "roofc": "#a09a92",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Le Pi Maï, Fréjus",
+   "lat": 44.93255,
+   "lon": 6.53695,
+   "floors": 4,
+   "wall": "#7a4526",
+   "roof": "gable",
+   "roofc": "#928c84",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "L'Aravet 2000",
+   "lat": 44.9251,
+   "lon": 6.56074,
+   "floors": 2,
+   "wall": "#c39a5c",
+   "roof": "gable",
+   "roofc": "#dedbd3",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Rock Noir & Spa, Villeneuve",
+   "lat": 44.94341,
+   "lon": 6.56532,
+   "floors": 3,
+   "wall": "#ebe2d2",
+   "roof": "flat",
+   "roofc": "#cfcac0",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hôtel Le Christiania, La Salle-les-Alpes",
+   "lat": 44.94498,
+   "lon": 6.56277,
+   "floors": 3,
+   "wall": "#ece8e0",
+   "roof": "gable",
+   "roofc": "#d3d3d1",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Club Med Serre Chevalier, main building",
+   "lat": 44.94645,
+   "lon": 6.55028,
+   "floors": 6,
+   "wall": "#8a6546",
+   "roof": "hip",
+   "roofc": "#d8d2c8",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hôtel Le Monêtier",
+   "lat": 44.97585,
+   "lon": 6.50909,
+   "floors": 5,
+   "wall": "#b97b45",
+   "roof": "gable",
+   "roofc": "#8b8782",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Garrigae Caserne de Briançon",
+   "lat": 44.89967,
+   "lon": 6.63197,
+   "floors": 4,
+   "wall": "#ecd9b0",
+   "roof": "gable",
+   "roofc": "#4f565e",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Parc Hôtel (Sowell), Briançon",
+   "lat": 44.897,
+   "lon": 6.63403,
+   "floors": 6,
+   "wall": "#f0f0ee",
+   "roof": "hip",
+   "roofc": "#4a4b50",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hôtel Edelweiss, Briançon",
+   "lat": 44.89798,
+   "lon": 6.6388,
+   "floors": 2,
+   "wall": "#eeedea",
+   "roof": "hip",
+   "roofc": "#b9bdbd",
+   "style": "render",
+   "tower": "spire",
+   "bays": 0
+  },
+  {
+   "name": "Collégiale Notre-Dame-et-Saint-Nicolas, Briançon",
+   "church": true,
+   "lat": 44.90023,
+   "lon": 6.64271,
+   "wall": "#cdb58e",
+   "roofc": "#4f5861",
+   "eaves": 15,
+   "pitch": 0.8,
+   "towers": [
+    {
+     "w": 8,
+     "h": 27,
+     "cap": "onion",
+     "caph": 8,
+     "capc": "#59616a",
+     "lat": 44.90001,
+     "lon": 6.64276
+    },
+    {
+     "w": 8,
+     "h": 27,
+     "cap": "onion",
+     "caph": 8,
+     "capc": "#59616a",
+     "lat": 44.9001,
+     "lon": 6.64298
+    }
+   ]
+  },
+  {
+   "name": "Église de Saint-Chaffrey",
+   "church": true,
+   "lat": 44.92573,
+   "lon": 6.6084,
+   "wall": "#c79a76",
+   "roofc": "#7d756f",
+   "eaves": 7,
+   "pitch": 0.5,
+   "towers": [
+    {
+     "w": 5,
+     "h": 23,
+     "cap": "spire",
+     "caph": 10,
+     "capc": "#8b8477",
+     "lat": 44.92577,
+     "lon": 6.60842
+    }
+   ]
+  },
+  {
+   "name": "Église Saint-Marcellin, La Salle",
+   "church": true,
+   "lat": 44.94519,
+   "lon": 6.57177,
+   "wall": "#a39781",
+   "roofc": "#837b73",
+   "eaves": 7,
+   "pitch": 0.6,
+   "towers": [
+    {
+     "w": 5,
+     "h": 20,
+     "cap": "spire",
+     "caph": 10,
+     "capc": "#8d8575",
+     "lat": 44.94521,
+     "lon": 6.57181
+    }
+   ]
+  }
+ ]
+}

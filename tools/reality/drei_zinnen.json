@@ -1,0 +1,518 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/it/out/drei_zinnen.json",
+ "lifts": {
+  "Vierschach-Helm - Versciaco-Helmissimo, Vierschach-Helm, Versciaco-Helmissimo": {
+   "he": "הלמיסימו",
+   "colour": "#1c1d20",
+   "seats": 10
+  },
+  "Helmjet Sexten": {
+   "he": "הלמג'ט סקסטן",
+   "colour": "#c8281e",
+   "station": [
+    "stationHood",
+    "#8d9094"
+   ]
+  },
+  "Col d'la Tenda": {
+   "he": "קול דה לה טנדה",
+   "station": [
+    "stationHood",
+    "#e6e8ea"
+   ]
+  },
+  "Drei Zinnen, Tre Cime": {
+   "he": "דריי צינן (טרה צ'ימה)",
+   "colour": "#c8321e",
+   "station": [
+    "stationHood",
+    "#34373b"
+   ]
+  },
+  "Rotwand - Croda Rossa, Rotwand, Croda Rossa": {
+   "he": "רוטוואנד (קרודה רוסה)",
+   "colour": "#b9bcbd",
+   "station": [
+    "stationShell",
+    "#d9dadb"
+   ],
+   "seats": 6
+  },
+  "Hasenköpfl": {
+   "he": "האזנקפפל",
+   "colour": "#2a2226",
+   "station": [
+    "stationHood",
+    "#2b2d31"
+   ]
+  },
+  "Taiarezze - Malón": {
+   "he": "טיארצה – מאלון"
+  },
+  "Porzen": {
+   "he": "פורצן",
+   "colour": "#24262a",
+   "station": [
+    "stationHood",
+    "#8b8e92"
+   ],
+   "bubble": true,
+   "seats": 6
+  },
+  "Mittelstation": {
+   "he": "מיטלשטציון",
+   "colour": "#26282c",
+   "station": [
+    "stationHood",
+    "#55585d"
+   ]
+  },
+  "Signaue": {
+   "he": "זיגנאואה",
+   "colour": "#b5281f",
+   "station": [
+    "stationHood",
+    "#dcdedf"
+   ],
+   "seats": 8
+  },
+  "Stiergarten - Orto del Toro, Stiergarten, Orto del Toro": {
+   "he": "שטירגרטן",
+   "colour": "#c8321e",
+   "station": [
+    "stationHood",
+    "#2b46a5"
+   ]
+  },
+  "Malón - Monte Agudo": {
+   "he": "מונטה אגודו",
+   "seats": 2,
+   "bubble": false
+  },
+  "Raut": {
+   "he": "ראוט",
+   "bubble": false
+  },
+  "Übungslift": {
+   "he": "איבונגסליפט",
+   "station": [
+    "stationHood",
+    "#e4e6e8"
+   ],
+   "bubble": false
+  },
+  "Kreuzberg": {
+   "he": "קרויצברג",
+   "kind": "drag",
+   "seats": 1
+  },
+  "12 - Hahnspiel - Gallo Cedrone, Hahnspiel, Gallo Cedrone": {
+   "he": "האנשפיל"
+  },
+  "Waldheim I": {
+   "he": "ולדהיים 1"
+  },
+  "Waldheim II": {
+   "he": "ולדהיים 2",
+   "kind": "carpet"
+  },
+  "Bruggerleite": {
+   "he": "ברוגרלייטה"
+  },
+  "Campo Scuola": {
+   "he": "קמפו סקואולה"
+  },
+  "Ansiei": {
+   "he": "אנסיאיי"
+  },
+  "Croda Rossa": {
+   "he": "קרודה רוסה"
+  }
+ },
+ "walls": [
+  "#f1ece3",
+  "#ece0cd",
+  "#e4d3b4",
+  "#c98f52",
+  "#8a6344",
+  "#5f4632",
+  "#d8cfc3"
+ ],
+ "roofs": [
+  "#5c5a58",
+  "#6e655c",
+  "#7a4b3e",
+  "#a5553c",
+  "#77807f",
+  "#8a7a6a"
+ ],
+ "palettes": [
+  {
+   "name": "Sexten and Moos",
+   "lat": 46.6965,
+   "lon": 12.358,
+   "km": 1.4,
+   "walls": [
+    "#f3efe7",
+    "#ece2cf",
+    "#b98353",
+    "#7d5a40",
+    "#5f4733"
+   ],
+   "roofs": [
+    "#5a5957",
+    "#6c645c",
+    "#77665a",
+    "#8c5344"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Vierschach",
+   "lat": 46.7315,
+   "lon": 12.3295,
+   "km": 0.7,
+   "walls": [
+    "#efe9dd",
+    "#8a6346",
+    "#5d4433",
+    "#7c3b32"
+   ],
+   "roofs": [
+    "#66625d",
+    "#77716a",
+    "#8f5a48"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Auronzo di Cadore",
+   "lat": 46.551,
+   "lon": 12.443,
+   "km": 1.8,
+   "walls": [
+    "#f5f2ec",
+    "#ebe3d2",
+    "#e6d5a6",
+    "#f0e6dc",
+    "#6b4a38"
+   ],
+   "roofs": [
+    "#a8503a",
+    "#8d4540",
+    "#54575c",
+    "#7d8784",
+    "#7a5a4b"
+   ],
+   "style": "render",
+   "flat": false
+  },
+  {
+   "name": "Padola",
+   "lat": 46.602,
+   "lon": 12.4795,
+   "km": 0.8,
+   "walls": [
+    "#f2eee4",
+    "#e9dfc6",
+    "#e8d79c",
+    "#8b6547"
+   ],
+   "roofs": [
+    "#6f6d69",
+    "#85817a",
+    "#9c5a45",
+    "#76574a"
+   ],
+   "style": "render",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "Cima Grande - Große Zinne",
+   "he": "טרה צ'ימה (דריי צינן) 2999",
+   "kind": "peak",
+   "lat": 46.61944,
+   "lon": 12.30254
+  },
+  {
+   "name": "Helm - Monte Elmo",
+   "he": "הלם (מונטה אלמו) 2433",
+   "kind": "peak",
+   "lat": 46.71496,
+   "lon": 12.38706
+  },
+  {
+   "name": "Croda Rossa di Sesto - Sextener Rotwand",
+   "he": "רוטוואנד (קרודה רוסה) 2965",
+   "kind": "peak",
+   "lat": 46.64383,
+   "lon": 12.38169
+  },
+  {
+   "name": "Dreischusterspitze",
+   "he": "דריישוסטרשפיצה 3152",
+   "kind": "peak",
+   "lat": 46.66797,
+   "lon": 12.3176
+  },
+  {
+   "name": "Cima Undici - Elferkofel",
+   "he": "אלפרקופל 3090",
+   "kind": "peak",
+   "lat": 46.63604,
+   "lon": 12.37877
+  },
+  {
+   "name": "Cima Popera",
+   "he": "פופרה 2964",
+   "kind": "peak",
+   "lat": 46.62768,
+   "lon": 12.39337
+  },
+  {
+   "name": "Max Alm",
+   "he": "מקס אלם – אפרה סקי",
+   "kind": "food",
+   "lat": 46.73123,
+   "lon": 12.32852
+  },
+  {
+   "name": "Helm Restaurant",
+   "he": "מסעדת הלם",
+   "kind": "food",
+   "lat": 46.71599,
+   "lon": 12.3621
+  },
+  {
+   "name": "Reinhold Messner Haus",
+   "he": "בית ריינהולד מסנר",
+   "kind": "landmark",
+   "lat": 46.7156,
+   "lon": 12.36369
+  },
+  {
+   "name": "Hahnspielhütte",
+   "he": "האנשפיל הוטה",
+   "kind": "food",
+   "lat": 46.71439,
+   "lon": 12.37522
+  },
+  {
+   "name": "Lärchenhütte",
+   "he": "לרכן הוטה",
+   "kind": "food",
+   "lat": 46.70675,
+   "lon": 12.37147
+  },
+  {
+   "name": "Helmhanghütte",
+   "he": "הלמהאנג הוטה",
+   "kind": "food",
+   "lat": 46.69745,
+   "lon": 12.37229
+  },
+  {
+   "name": "Sillianer Hütte",
+   "he": "סיליאנר הוטה – גבול אוסטריה",
+   "kind": "food",
+   "lat": 46.70608,
+   "lon": 12.4065
+  },
+  {
+   "name": "Klammbachalm",
+   "he": "קלאמבאך אלם",
+   "kind": "food",
+   "lat": 46.68767,
+   "lon": 12.40424
+  },
+  {
+   "name": "Rotwandwiesenhütte",
+   "he": "רוטוואנדוויזן הוטה",
+   "kind": "food",
+   "lat": 46.66523,
+   "lon": 12.37036
+  },
+  {
+   "name": "Rudi-Hütte",
+   "he": "רודי הוטה",
+   "kind": "food",
+   "lat": 46.66455,
+   "lon": 12.37238
+  },
+  {
+   "name": "Hennstoll",
+   "he": "הנשטול",
+   "kind": "food",
+   "lat": 46.68036,
+   "lon": 12.38098
+  },
+  {
+   "name": "Luis Alm",
+   "he": "לואיס אלם",
+   "kind": "food",
+   "lat": 46.68213,
+   "lon": 12.36483
+  },
+  {
+   "name": "Talschlusshütte",
+   "he": "טאלשלוס הוטה – עמק פישליינטאל",
+   "kind": "food",
+   "lat": 46.65138,
+   "lon": 12.35387
+  },
+  {
+   "name": "Dreizinnenhütte - Rifugio Locatelli",
+   "he": "בקתת טרה צ'ימה (לוקטלי)",
+   "kind": "food",
+   "lat": 46.63694,
+   "lon": 12.31049
+  },
+  {
+   "name": "Kreuzbergpass - Passo Monte Croce",
+   "he": "מעבר קרויצברג 1636",
+   "kind": "landmark",
+   "lat": 46.65577,
+   "lon": 12.41977
+  },
+  {
+   "name": "Rifugio Monte Agudo",
+   "he": "רפוג'ו מונטה אגודו",
+   "kind": "food",
+   "lat": 46.54691,
+   "lon": 12.40576
+  },
+  {
+   "name": "Rifugio Col d'la Tenda",
+   "he": "רפוג'ו קול דה לה טנדה",
+   "kind": "food",
+   "lat": 46.60492,
+   "lon": 12.45113
+  },
+  {
+   "name": "Lago di Santa Caterina",
+   "he": "אגם סנטה קתרינה (אאורונצו)",
+   "kind": "landmark",
+   "lat": 46.54404,
+   "lon": 12.45041
+  },
+  {
+   "name": "Parish church of Sexten",
+   "he": "כנסיית סקסטן",
+   "kind": "landmark",
+   "lat": 46.70263,
+   "lon": 12.35057
+  }
+ ],
+ "he": {
+  "Sexten - Sesto": "סקסטן",
+  "Moos - Moso": "מוס",
+  "Auronzo di Cadore": "אאורונצו די קדורה",
+  "Padola": "פדולה",
+  "Dosoledo": "דוזולדו",
+  "Giralba": "ג'יראלבה",
+  "Obervierschach - Versciaco di Sopra": "פירשאך עילית",
+  "Untervierschach - Versciaco di Sotto": "פירשאך",
+  "Bad Moos - Bagni di Moso": "באד מוס",
+  "Fischleintal - Val Fiscalina": "פישליינטאל",
+  "Waldheim": "ולדהיים",
+  "Kartitsch": "קרטיץ'",
+  "Sankt Oswald": "סנקט אוסוואלד",
+  "Hollbruck": "הולברוק",
+  "Terme di Valgrande": "מרחצאות ואלגרנדה"
+ },
+ "parts": [
+  {
+   "name": "Helm – Vierschach",
+   "he": "הלם – פירשאך",
+   "lat": 46.7237,
+   "lon": 12.3478,
+   "km": 6,
+   "also": [
+    "Monte Elmo",
+    "Versciaco",
+    "Helmissimo",
+    "Innichen",
+    "San Candido",
+    "מונטה אלמו"
+   ]
+  },
+  {
+   "name": "Sexten – Rotwand",
+   "he": "סקסטן – רוטוואנד",
+   "lat": 46.6812,
+   "lon": 12.368,
+   "km": 6,
+   "also": [
+    "Sesto",
+    "Moos",
+    "Bad Moos",
+    "Croda Rossa",
+    "Signaue",
+    "קרודה רוסה",
+    "ססטו"
+   ]
+  },
+  {
+   "name": "Stiergarten – Drei Zinnen",
+   "he": "שטירגרטן – דריי צינן",
+   "lat": 46.6946,
+   "lon": 12.3895,
+   "km": 5,
+   "also": [
+    "Orto del Toro",
+    "Tre Cime",
+    "טרה צ'ימה"
+   ]
+  },
+  {
+   "name": "Auronzo – Monte Agudo",
+   "he": "אאורונצו – מונטה אגודו",
+   "lat": 46.554,
+   "lon": 12.412,
+   "km": 6,
+   "also": [
+    "Taiarezze",
+    "Auronzo di Cadore",
+    "Misurina"
+   ]
+  },
+  {
+   "name": "Padola – Comelico",
+   "he": "פדולה – קומליקו",
+   "lat": 46.605,
+   "lon": 12.47,
+   "km": 5,
+   "also": [
+    "Comelico Superiore",
+    "Col d'la Tenda",
+    "Val Comelico"
+   ]
+  },
+  {
+   "name": "Kreuzbergpass",
+   "he": "מעבר קרויצברג",
+   "lat": 46.6558,
+   "lon": 12.4198,
+   "km": 3,
+   "also": [
+    "Passo Monte Croce di Comelico",
+    "Passo Monte Croce"
+   ]
+  }
+ ],
+ "crowds": [
+  {
+   "lat": 46.731,
+   "lon": 12.32855,
+   "heading": 0,
+   "w": 0.013,
+   "d": 0.006,
+   "n": 60,
+   "party": true
+  }
+ ]
+}

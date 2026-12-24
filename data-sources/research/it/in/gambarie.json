@@ -1,0 +1,109 @@
+{
+ "key": "gambarie",
+ "id": "0ae4a1dcae9a",
+ "title": "Gambarie",
+ "he": "גמבריה (אספרומונטה)",
+ "km": 6.5,
+ "also": [],
+ "villages": [],
+ "web": "https://www.gambarie.it/",
+ "middle": [
+  38.16233,
+  15.85522
+ ],
+ "heights_m": [
+  1315.5,
+  1819.7
+ ],
+ "box": {
+  "south": 38.1568,
+  "north": 38.1679,
+  "west": 15.837,
+  "east": 15.8735
+ },
+ "lifts": [
+  {
+   "name": "Gambarie - Monte Scirocco",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1274,
+   "from_m": 1316,
+   "to_m": 1628,
+   "a": [
+    38.16646,
+    15.83698
+   ],
+   "b": [
+    38.16051,
+    15.84941
+   ]
+  },
+  {
+   "name": "Telese",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1185,
+   "from_m": 1397,
+   "to_m": 1748,
+   "a": [
+    38.16741,
+    15.85976
+   ],
+   "b": [
+    38.1568,
+    15.85874
+   ]
+  },
+  {
+   "name": "Nino Martino",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1139,
+   "from_m": 1408,
+   "to_m": 1813,
+   "a": [
+    38.16706,
+    15.86058
+   ],
+   "b": [
+    38.16444,
+    15.87315
+   ]
+  },
+  {
+   "name": "Monte Scirocco - Nardello",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 876,
+   "from_m": 1628,
+   "to_m": 1747,
+   "a": [
+    38.16032,
+    15.84944
+   ],
+   "b": [
+    38.15719,
+    15.85862
+   ]
+  }
+ ],
+ "runs": [
+  "Pista Azzurra (easy)",
+  "Pista Nino Martino (intermediate)",
+  "Pista Nord (intermediate)",
+  "Pista Sud (intermediate)",
+  "Pista Telese (advanced)"
+ ]
+}

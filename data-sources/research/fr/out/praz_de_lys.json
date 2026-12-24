@@ -1,0 +1,139 @@
+{
+ "key": "praz_de_lys",
+ "status": "open",
+ "status_note": "season 2026/27: 19/12/2026 to 04/04/2027 by the official site, after an opening weekend on 12-13/12/2026",
+ "official_km": 72,
+ "official_lifts": 23,
+ "map_errors": [
+  "Drag 'Brésy' (46.13803,6.59078 - 46.14088,6.58165) is replaced by a fixed 4-seat chair on nearly the same line for winter 2026/27 (https://www.remontees-mecaniques.net/bdd/reportage-1877.html)",
+  "The covered carpet 'Beuloz' beside the Chevaly drags (46.14731,6.59287 - 46.14640,6.59266) is missing"
+ ],
+ "signature": [
+  "Pointe de Marcelly (46.12836,6.57536, about 2000 m): a steep pyramid that closes the plateau in the south; terrain, no model needed",
+  "The rocky heads of the Haut Fleury (46.14679,6.56456, 1980 m) over the open bowl; terrain",
+  "The open treeless plateau with scattered brown timber chalets (46.1440,6.5900) and Mont Blanc straight behind it",
+  "White tunnel of the covered carpet Beuloz (46.14731,6.59287), about 100 m long, some 3 m high (height estimated)"
+ ],
+ "facts": [
+  {
+   "about": "season",
+   "what": "19/12/2026 to 04/04/2027; 72 km of alpine pistes by the resort's own count",
+   "seen": "page",
+   "url": "https://www.prazdelys-sommand.com/explorer/la-station/le-domaine-skiable/"
+  },
+  {
+   "about": "opening weekend",
+   "what": "12-13 December 2026, day passes at 15 euro",
+   "seen": "page",
+   "url": "https://espacedeslys.com/fr/plan-des-pistes"
+  },
+  {
+   "about": "Brésy",
+   "what": "the old drag is out of service and replaced for winter 2026/27",
+   "seen": "page",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-1877.html"
+  },
+  {
+   "about": "Brésy",
+   "what": "the project removes the drag and puts a fixed 4-seat chair: bottom 1423-1425 m, top 1574-1583 m, 10 pylons, 2200 p/h",
+   "seen": "page",
+   "url": "https://www.mrae.developpement-durable.gouv.fr/IMG/pdf/20250117_aparaxxx_reamgtsecteurbresy_taninges_74__delibere.pdf"
+  },
+  {
+   "about": "Brésy",
+   "what": "the drag leaves its place to the 4-seat chair 'Glacier' of La Plagne, rebuilt by Ingélo",
+   "seen": "page",
+   "url": "https://www.alti-mag.com/alti-actus/stations-de-ski-quoi-de-neuf-pour-la-saison-2026-2027"
+  },
+  {
+   "about": "TSF4 Brésy",
+   "what": "4-seat fixed chair, Doppelmayr, 796 m, built 2026; the top moved a little to the north-east of the old drag",
+   "seen": "page",
+   "url": "https://www.skiresort.com/en/ski-resort/praz-de-lys-sommand-taninges-mieussy/ski-lifts/l124700/"
+  },
+  {
+   "about": "TSF4 Brésy",
+   "what": "line read from the plan of the project, put on the aerial photo by 7 common points (within 4 m)",
+   "seen": "plan",
+   "url": "https://www.mrae.developpement-durable.gouv.fr/IMG/pdf/20250117_aparaxxx_reamgtsecteurbresy_taninges_74__delibere.pdf"
+  },
+  {
+   "about": "Beuloz",
+   "what": "covered carpet, about 100 m: a light tunnel beside the Chevaly drags on the aerial photo; the name from the lift list",
+   "seen": "aerial",
+   "url": "https://data.geopf.fr/wms-r/wms?LAYERS=ORTHOIMAGERY.ORTHOPHOTOS"
+  },
+  {
+   "about": "Beuloz",
+   "what": "moving carpet with a cover, 105 m, Funspeed 2020",
+   "seen": "page",
+   "url": "https://www.skiresort.com/en/ski-resort/praz-de-lys-sommand-taninges-mieussy/ski-lifts/"
+  },
+  {
+   "about": "Haut Fleury",
+   "what": "Poma 1997, fixed, 4 seats, grey towers, dark seats, no bubble; white-grey drive station",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5223.html"
+  },
+  {
+   "about": "Roy",
+   "what": "Poma 2008, fixed, 4 seats, dark seats, no bubble; round white station",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2413.html"
+  },
+  {
+   "about": "Col de Sommand",
+   "what": "Skirail 1986, fixed, 4 seats, no bubble; white box over the station, dark green posts",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-1014.html"
+  },
+  {
+   "about": "Pierre Rouge",
+   "what": "Poma 2001, fixed, 4 seats, no bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-1015.html"
+  },
+  {
+   "about": "Praz l'Évèque",
+   "what": "Poma 1983, fixed, 3 seats, no bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5178.html"
+  },
+  {
+   "about": "Praz de Lys, walls",
+   "what": "brown timber residences of several floors on the edge of the wood, orange-brown chalets below them, Mont Blanc straight behind",
+   "seen": "photo",
+   "url": "https://www.prazdelys-sommand.com/content/uploads/2026/10/Praz-de-Lys-Sommand-panorama-Pierre-Guilbaud.jpg"
+  },
+  {
+   "about": "Praz de Lys, plateau",
+   "what": "scattered dark timber chalets on an open treeless alp, Mont Blanc on the skyline",
+   "seen": "photo",
+   "url": "https://www.prazdelys-sommand.com/content/uploads/2026/10/Paysage-hiver-PDL-©B.Gousset.jpg"
+  },
+  {
+   "about": "roofs",
+   "what": "grey and blue-grey tin on most roofs, red-brown on some residences of the centre",
+   "seen": "aerial",
+   "url": "https://data.geopf.fr/wms-r/wms?LAYERS=ORTHOIMAGERY.ORTHOPHOTOS"
+  },
+  {
+   "about": "places",
+   "what": "points of peaks, passes, lakes, hamlets and restaurants",
+   "seen": "map",
+   "url": "https://nominatim.openstreetmap.org/"
+  },
+  {
+   "about": "Brésy",
+   "what": "the official lift list of 16/12/2026 has 'TSF Brésy' and no drag Brésy; 23 lifts in all",
+   "seen": "page",
+   "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=praz-lys-sommand&lang=fr&isSoir=false"
+  },
+  {
+   "about": "Col de la Ramaz",
+   "what": "the pass on the road, 1612 m, beside the reservoir",
+   "seen": "map",
+   "url": "https://www.openstreetmap.org/#map=16/46.15932/6.58066"
+  }
+ ]
+}

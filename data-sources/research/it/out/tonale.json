@@ -1,0 +1,531 @@
+{
+ "key": "tonale",
+ "status": "open",
+ "status_note": "winter 2026/27: Presena glacier and part of Tonale from 28 November 2026, everything from 6 December, to about 2 May 2027; Pejo 3000 from 4 December. On 16 December 2026 26 of 29 lifts of Pontedilegno-Tonale ran; closed that day: Corno d'Aola-Angelo (new, not opened yet), Sozzine, Campo Scuola Cida.",
+ "official_km": 120,
+ "official_lifts": 36,
+ "map_errors": [
+  "official_km / official_lifts are the two areas together: Pontedilegno-Tonale 100 km and 29 lifts, Pejo 20 km and 7 lifts; the dossier has 73.6 km and 34 lifts",
+  "Valbione-Corno d'Aola-Angelo (46.24833,10.50738): marked operating, but the official page lists it as closed on 16 December 2026 and in November it was still being built; not marked closed here because it is due this season",
+  "Paradiso (46.25684,10.57173): the map says 15 seats; the old cabins had 12, the new ones of 2026 have 10 - https://www.ildolomiti.it/societa/2026/quasi-un-milione-di-sciatori-e-primi-ingressi-in-aumento-il-comprensorio-pontedilegno-tonale-guarda-al-futuro-tra-skywalk-e-nuovi-impianti",
+  "Pejo Fonti - Tarlenta (46.35604,10.66247): a gondola marked bubble=yes; set to false",
+  "Presanella and Tre Larici are J-bars / drags; three small belts at Passo Tonale are not on the map: Tubbo (150 m, snow tubing), Discovery (105 m) and Atlantis (80 m) - https://www.pontedilegnotonale.com/en/ski-area/lifts/",
+  "Pejo: the J-bar Biancaneve (Peio Fonti, 1998) is not on the map - https://www.skiresort.com/en/ski-resort/pejo-3000/ski-lifts/l91162/",
+  "Two lifts each carry the refs 1-7 because the numbers of Ponte di Legno-Tonale and of Pejo overlap",
+  "Seggiovia Malga Valbiolo is called Tonale Occidentale on the official lift list"
+ ],
+ "signature": [
+  "Sacrario militare (46.25841,10.58216): pale grey stone, plan about 23 x 23 m with a rounded front, wall about 5 m with blunt battlements and two outside stairs, on top a stone pillar and a green bronze winged Victory, together about 14 m (estimate from the photo)",
+  "Two tower blocks of Passo Tonale (46.25931,10.58596 and 46.25969,10.58685): red-brown walls, stepped top, about 11 floors / 33 m (estimate), they stand out of all the other roofs",
+  "Santissima Trinità, Ponte di Legno (46.25983,10.51060): ochre front with five paintings, grey stone tower with battlements, about 33 m (estimate)",
+  "San Giorgio, Peio (46.36279,10.67191): white church with shingles, separate brown stone tower about 26 m (estimate) with a huge Saint Christopher",
+  "Top station of the Paradiso gondola (46.23906,10.58038, 2585 m): big grey hood with a red line and a long curved steel ramp hanging over the rock",
+  "La Baracca (46.25891,10.58146): glass bar with a sloping roof and a leaning grey metal slab, about 8 m (estimate)"
+ ],
+ "facts": [
+  {
+   "about": "Funifor Pejo 3000",
+   "what": "one white cabin for 100 with black windows and \"PEJO3000\" in red; valley station of dark purple-brown ribbed metal (Doppelmayr 2010)",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/pejo-3000/ski-lifts/l91163/"
+  },
+  {
+   "about": "Ponte di Legno - Colonia Vigili",
+   "what": "black glass cabins of 8 in a silver frame, \"Ski\" and a red dot (Leitner 2006)",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/ski-lifts/l89536/"
+  },
+  {
+   "about": "Colonia Vigili - Tonale",
+   "what": "black glass cabins of 8 in a silver frame; white hood with a black glass roof, green pylons",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/ski-lifts/l89529/"
+  },
+  {
+   "about": "Paradiso",
+   "what": "big light grey hood with a red line and a black glass roof at both ends, curved steel ramp on the rock below the top station. The old cabins were orange-red; they were replaced at the end of summer 2026 and no photo of the new ones was found, so no colour is written",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/ski-lifts/l89535/"
+  },
+  {
+   "about": "Bleis",
+   "what": "smoky bubble; grey-white ribbed station with a slanted roof and a green edge (1990)",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/ski-lifts/l89524/"
+  },
+  {
+   "about": "Pejo Fonti - Tarlenta",
+   "what": "white cabins of 6 with dark glass and a small blue-orange \"Pejo\" picture (Agamatic 1994)",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/pejo-3000/ski-lifts/l91160/"
+  },
+  {
+   "about": "Roccolo Ventura",
+   "what": "smoky bubble; white hood with black and white striped glass roof",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/ski-lifts/l89544/"
+  },
+  {
+   "about": "La Croce",
+   "what": "smoky bubble; white hood, black striped glass roof at the valley",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/ski-lifts/l89530/"
+  },
+  {
+   "about": "Seggiovia Passo Contrabbandieri",
+   "what": "brownish smoky bubble; white hood with a light blue band and dark glass",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/ski-lifts/l89547/"
+  },
+  {
+   "about": "Alpe Alta",
+   "what": "smoky bubble; white hood with blue, \"Alpe Alta 1892 m\"",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/ski-lifts/l89521/"
+  },
+  {
+   "about": "Serodine",
+   "what": "smoky bubble; white hood with a light blue band",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/ski-lifts/l89542/"
+  },
+  {
+   "about": "Ghiacciaio Presena",
+   "what": "black glass cabins of 8 in a red frame, \"Presena\" (Leitner 2015); two sections",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/ski-lifts/l100640/"
+  },
+  {
+   "about": "Casola",
+   "what": "smoky bubble; white Leitner hood (2015)",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/ski-lifts/l89526/"
+  },
+  {
+   "about": "Sozzine",
+   "what": "2-seat chair in the forest; white ribbed cap with a green line over the bull wheel",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/ski-lifts/l89548/"
+  },
+  {
+   "about": "Doss delle Pertiche",
+   "what": "open 4-seat chair; white ribbed cap with a green line over the bull wheel",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/ski-lifts/l89527/"
+  },
+  {
+   "about": "Seggiovia Malga Valbiolo",
+   "what": "smoky bubble; white hood with black and white striped glass roof",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/ski-lifts/l89545/"
+  },
+  {
+   "about": "Vittoria",
+   "what": "dark smoky bubble, black and yellow seats (Bartholet 2012)",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/ski-lifts/l89550/"
+  },
+  {
+   "about": "Nigritella",
+   "what": "open 4-seat chair; station with a glass barrel on white beams (Poma 1994)",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/ski-lifts/l89533/"
+  },
+  {
+   "about": "Valena",
+   "what": "6-seat heated chair with bubble (2023); dark red Leitner hood with a black roof, seen at night",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/ski-lifts/l112333/"
+  },
+  {
+   "about": "Cadì Sit",
+   "what": "open 3-seat chair; white ribbed box on a dark green frame",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/ski-lifts/l89525/"
+  },
+  {
+   "about": "Valbione",
+   "what": "smoky bubble; long white hood with a dark green line",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/ski-lifts/l89537/"
+  },
+  {
+   "about": "Stavelin",
+   "what": "3-seat chair; station a white cabin with slanted glass walls",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/pejo-3000/ski-lifts/l91161/"
+  },
+  {
+   "about": "Santissima Trinità (Ponte di Legno)",
+   "what": "church: wall #e8c876, roof #6d6158; square tower of bare grey stone with a swallow-tail / battlement crown, height estimated from the photo",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Ponte_di_Legno,_chiesa_della_Santissima_Trinit%C3%A0_03.jpg"
+  },
+  {
+   "about": "San Bartolomeo (Temù)",
+   "what": "church: wall #ecd3a0, roof #b4b7ad; three mosaic pictures on the front. The 25 m tower on the map was not seen on a photo",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Chiesa_S_Bartolomeo_-_Tem%C3%B9_(Foto_Luca_Giarelli).jpg"
+  },
+  {
+   "about": "San Martino (Villa Dalegno)",
+   "what": "church: wall #e6c894, roof #7a7068; small tower with battlements, 25 m on the map",
+   "seen": "photo",
+   "url": "https://it.wikipedia.org/wiki/Villa_Dalegno"
+  },
+  {
+   "about": "San Giorgio (Peio)",
+   "what": "church: wall #efece4, roof #7c776e; wooden shingle roof, separate brown stone tower with a huge Saint Christopher painted on it, pyramid cap",
+   "seen": "photo",
+   "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Giorgio_(Peio)"
+  },
+  {
+   "about": "Grand Hotel Miramonti (Tonale)",
+   "what": "facade: wall #ebc882, 5 floors, render",
+   "seen": "photo",
+   "url": "https://www.miramonti.com/en"
+  },
+  {
+   "about": "Hotel Delle Alpi (Tonale)",
+   "what": "facade: wall #e0a94e, 5 floors, timber",
+   "seen": "photo",
+   "url": "https://www.trentino.com/en/trentino/val-di-sole-pejo-rabbi/passo-del-tonale/hotel/hotel-delle-alpi/"
+  },
+  {
+   "about": "Hotel Adamello (Tonale)",
+   "what": "facade: wall #4a4340, 4 floors, timber",
+   "seen": "photo",
+   "url": "https://www.trentino.com/en/trentino/val-di-sole-pejo-rabbi/passo-del-tonale/hotel/hotel-adamello/"
+  },
+  {
+   "about": "Sport Hotel Vittoria (Tonale)",
+   "what": "facade: wall #ece4da, 5 floors, render",
+   "seen": "photo",
+   "url": "https://www.trentino.com/en/trentino/val-di-sole-pejo-rabbi/passo-del-tonale/hotel/sport-hotel-vittoria/"
+  },
+  {
+   "about": "Hotel Gardenia (Tonale)",
+   "what": "facade: wall #f0e8d8, 4 floors, balcony",
+   "seen": "photo",
+   "url": "https://www.visitvaldisole.it/en/where-to-stay/gardenia-2698"
+  },
+  {
+   "about": "Hotel Orchidea (Tonale)",
+   "what": "facade: wall #efebe4, 4 floors, balcony",
+   "seen": "photo",
+   "url": "https://www.visitvaldisole.it/en/where-to-stay/orchidea-2428"
+  },
+  {
+   "about": "Hotel Angelo (Tonale)",
+   "what": "facade: wall #ebcf94, 4 floors, timber",
+   "seen": "photo",
+   "url": "https://www.visitvaldisole.it/en/where-to-stay/angelo-2611"
+  },
+  {
+   "about": "Hotel Presena (Tonale)",
+   "what": "facade: wall #ece6da, 5 floors, balcony",
+   "seen": "photo",
+   "url": "https://www.visitvaldisole.it/en/where-to-stay/hotelpresena-2749"
+  },
+  {
+   "about": "Hotel La Torretta (Tonale)",
+   "what": "facade: wall #e8e2bd, 5 floors, balcony",
+   "seen": "photo",
+   "url": "https://www.visitvaldisole.it/en/where-to-stay/latorretta-2441"
+  },
+  {
+   "about": "Hotel Sole (Tonale)",
+   "what": "facade: wall #f1ede6, 5 floors, balcony",
+   "seen": "photo",
+   "url": "https://www.visitvaldisole.it/en/where-to-stay/sole-2733"
+  },
+  {
+   "about": "Hotel Sciatori (Tonale)",
+   "what": "facade: wall #efece6, 5 floors, balcony",
+   "seen": "photo",
+   "url": "https://www.visitvaldisole.it/en/where-to-stay/sciatori-2481"
+  },
+  {
+   "about": "Sporting Hotel (Tonale)",
+   "what": "facade: wall #e9e4da, 5 floors, balcony",
+   "seen": "photo",
+   "url": "https://www.visitvaldisole.it/en/where-to-stay/sportinghotelgazanabr-2451"
+  },
+  {
+   "about": "Hotel Redivalle (Tonale)",
+   "what": "facade: wall #f1eee8, 4 floors, balcony",
+   "seen": "photo",
+   "url": "https://it.wikipedia.org/wiki/Passo_del_Tonale"
+  },
+  {
+   "about": "Skipass office row (Tonale)",
+   "what": "facade: wall #dd9450, 3 floors, balcony",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/photos/"
+  },
+  {
+   "about": "Torre A (Tonale)",
+   "what": "facade: wall #a8523c, 11 floors, render",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/photos/"
+  },
+  {
+   "about": "Twin tower (Tonale)",
+   "what": "facade: wall #b55c42, 11 floors, render",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/photos/"
+  },
+  {
+   "about": "La Mirandola (Ospizio San Bartolomeo)",
+   "what": "facade: wall #ead8a6, 5 floors, render",
+   "seen": "photo",
+   "url": "https://www.visitvaldisole.it/en/where-to-stay/dimorastoricalamirandola-2762"
+  },
+  {
+   "about": "Old hospice (San Bartolomeo)",
+   "what": "facade: wall #d8cba6, 4 floors, render",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Passo_del_Tonale_-_Vecchio_ospizio.jpg"
+  },
+  {
+   "about": "La Baracca Skibar",
+   "what": "facade: wall #4f5a5c, 2 floors, glass",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/photos/"
+  },
+  {
+   "about": "Il Faita",
+   "what": "facade: wall #d9cbaa, 2 floors, render",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/photos/"
+  },
+  {
+   "about": "Rifugio Malga Valbiolo",
+   "what": "facade: wall #ece6da, 1 floors, timber",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/photos/"
+  },
+  {
+   "about": "Bar Nigritella",
+   "what": "facade: wall #7a5238, 2 floors, timber",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/photos/"
+  },
+  {
+   "about": "Capanna Presena",
+   "what": "facade: wall #8a7d6c, 2 floors, glass",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/photos/"
+  },
+  {
+   "about": "Rifugio Passo Paradiso",
+   "what": "facade: wall #6a6f70, 2 floors, glass",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/photos/"
+  },
+  {
+   "about": "Capanna Valbione",
+   "what": "facade: wall #6b4a33, 2 floors, timber",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/photos/"
+  },
+  {
+   "about": "Rifugio Petitpierre al Corno d'Aola",
+   "what": "facade: wall #5b4433, 3 floors, timber",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/photos/"
+  },
+  {
+   "about": "La Maralsina",
+   "what": "facade: wall #b98a5c, 1 floors, timber",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/photos/"
+  },
+  {
+   "about": "La Tana dell'Orso",
+   "what": "facade: wall #5e4636, 2 floors, timber",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/photos/"
+  },
+  {
+   "about": "Hotel Cristallo (Ponte di Legno)",
+   "what": "facade: wall #e0917c, 4 floors, render",
+   "seen": "photo",
+   "url": "https://www.hotelcristallopontedilegno.it/"
+  },
+  {
+   "about": "Casa Pino Silvestre (Temù)",
+   "what": "facade: wall #e0a24e, 4 floors, render",
+   "seen": "photo",
+   "url": "https://it.wikipedia.org/wiki/Tem%C3%B9"
+  },
+  {
+   "about": "Municipio (Temù)",
+   "what": "facade: wall #5a4334, 3 floors, timber",
+   "seen": "photo",
+   "url": "https://it.wikipedia.org/wiki/Tem%C3%B9"
+  },
+  {
+   "about": "Hotel Cristallo (Peio Fonti)",
+   "what": "facade: wall #f0ece4, 5 floors, balcony",
+   "seen": "photo",
+   "url": "https://www.visitvaldisole.it/en/where-to-stay/cristallo-2571"
+  },
+  {
+   "about": "Hotel Vioz (Peio Fonti)",
+   "what": "facade: wall #b3483a, 4 floors, balcony",
+   "seen": "photo",
+   "url": "https://www.visitvaldisole.it/en/where-to-stay/vioz-2620"
+  },
+  {
+   "about": "Hotel Milano (Peio Fonti)",
+   "what": "facade: wall #e6cf9c, 4 floors, balcony",
+   "seen": "photo",
+   "url": "https://www.visitvaldisole.it/en/where-to-stay/milano-2666"
+  },
+  {
+   "about": "Hotel Europa (Peio Fonti)",
+   "what": "facade: wall #eef0ec, 5 floors, balcony",
+   "seen": "photo",
+   "url": "https://www.visitvaldisole.it/en/where-to-stay/europa-2693"
+  },
+  {
+   "about": "Hotel Rosa degli Angeli (Peio Fonti)",
+   "what": "facade: wall #e8c06a, 4 floors, balcony",
+   "seen": "photo",
+   "url": "https://www.visitvaldisole.it/en/where-to-stay/rosadegliangeli-2278"
+  },
+  {
+   "about": "Albergo Centrale (Peio)",
+   "what": "facade: wall #ddd089, 4 floors, balcony",
+   "seen": "photo",
+   "url": "https://www.visitvaldisole.it/en/where-to-stay/centrale-2721"
+  },
+  {
+   "about": "Albergo San Rocco (Peio)",
+   "what": "facade: wall #ece8de, 3 floors, balcony",
+   "seen": "photo",
+   "url": "https://www.visitvaldisole.it/en/where-to-stay/sanrocco-2597"
+  },
+  {
+   "about": "Rifugio Scoiattolo (Pejo)",
+   "what": "facade: wall #a06a3e, 2 floors, timber",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/pejo-3000/photos/"
+  },
+  {
+   "about": "Rifugio Doss dei Cembri (Pejo)",
+   "what": "facade: wall #efebe4, 3 floors, timber",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/pejo-3000/photos/"
+  },
+  {
+   "about": "Baita Tre Larici (Pejo)",
+   "what": "facade: wall #8f5a36, 1 floors, timber",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/pejo-3000/photos/"
+  },
+  {
+   "about": "Valbiolo",
+   "what": "new Leitner gondola of 10 seats (3200 persons/h) instead of the chair, opened for winter 2026/27; listed and OPEN on the live page of the resort on 16 December 2026. The only picture (skiresort.com) is an artist image by the maker: dark grey cabin with one orange-red strip, long black station on concrete. No photo: no colour written",
+   "seen": "text",
+   "url": "https://www.pontedilegnotonale.com/en/ski-area/lifts/"
+  },
+  {
+   "about": "Valbiolo",
+   "what": "artist image: dark cabin with an orange-red strip, black curved station",
+   "seen": "text",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/ski-lifts/l114772/"
+  },
+  {
+   "about": "Valbione-Corno d'Aola-Angelo",
+   "what": "new Leitner gondola of 10 seats with a middle station at 1920 m instead of the Corno d'Aola chair and the Angelo drag lift. Still being built in November 2026; on the live page of the resort it is listed but CLOSED on 16 December 2026 (26 of 29 lifts open). Top building with a hut only in winter 2027/28",
+   "seen": "text",
+   "url": "https://www.ildolomiti.it/societa/2026/impianti-rinnovati-skipass-su-misura-e-tecnologia-al-servizio-di-chi-scia-conto-alla-rovescia-in-val-di-sole"
+  },
+  {
+   "about": "Valbione-Corno d'Aola-Angelo",
+   "what": "artist image: black glass cabin with one blue strip and a resort sign. Not a photo: no colour written",
+   "seen": "text",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/ski-lifts/l114771/"
+  },
+  {
+   "about": "Paradiso",
+   "what": "cabins replaced at the end of summer 2026: square, panoramic, 10 seats, ski racks inside",
+   "seen": "text",
+   "url": "https://www.ildolomiti.it/societa/2026/quasi-un-milione-di-sciatori-e-primi-ingressi-in-aumento-il-comprensorio-pontedilegno-tonale-guarda-al-futuro-tra-skywalk-e-nuovi-impianti"
+  },
+  {
+   "about": "season",
+   "what": "Presena glacier and some Tonale runs from 28 November 2026, all from 6 December; Pejo from 4 December with 7 lifts and 20 km",
+   "seen": "text",
+   "url": "https://www.ildolomiti.it/societa/2026/impianti-rinnovati-skipass-su-misura-e-tecnologia-al-servizio-di-chi-scia-conto-alla-rovescia-in-val-di-sole"
+  },
+  {
+   "about": "season end",
+   "what": "to 2 May 2027 (third party page)",
+   "seen": "text",
+   "url": "https://www.skiinfo.fr/trentin/pontedilegno-tonale-adamello-ski/station-de-ski.html"
+  },
+  {
+   "about": "size",
+   "what": "Pontedilegno-Tonale: 46 runs, 29 lifts (official); 100 km of runs (third party)",
+   "seen": "text",
+   "url": "https://www.pontedilegnotonale.com/en/ski-area/"
+  },
+  {
+   "about": "Sacrario militare del Tonale",
+   "what": "low round-fronted fort of pale grey stone with blunt battlements and two outside stairs, on it a stone pillar with a green bronze winged Victory",
+   "seen": "photo",
+   "url": "https://it.wikipedia.org/wiki/Sacrario_militare_del_Tonale"
+  },
+  {
+   "about": "Passo del Tonale",
+   "what": "white, pale yellow, orange, red and wooden houses with balconies, dark roofs, two red-brown tower blocks in the middle",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/photos/"
+  },
+  {
+   "about": "Ponte di Legno",
+   "what": "cream, ochre, salmon and red render, grey-brown stone slab roofs, a few red ones",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Ponte_di_Legno,_chiesa_della_Santissima_Trinit%C3%A0_03.jpg"
+  },
+  {
+   "about": "Peio Fonti",
+   "what": "white, ochre and wooden hotels, grey-brown roofs",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/pejo-3000/photos/"
+  },
+  {
+   "about": "Après-ski",
+   "what": "La Baracca, Magic Pub, Bar Ombrello, La Botte and the Panorama 3000 sky bar; Gazana Bar is named on the map and by its hotel",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale/test-result/apres-ski/"
+  },
+  {
+   "about": "Magic Pub",
+   "what": "wooden terrace full of people on the snow front",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:%22_Magic_Pub_%22_Ski_Burger,Tonale_-_panoramio.jpg"
+  },
+  {
+   "about": "Gazana Bar",
+   "what": "apres-ski bar of the Sporting Hotel",
+   "seen": "text",
+   "url": "https://www.visitvaldisole.it/en/where-to-stay/sportinghotelgazanabr-2451"
+  },
+  {
+   "about": "Paradice Music",
+   "what": "igloo theatre of 200 seats with instruments of ice near Passo Paradiso, 2600 m, January to April; exact place not found",
+   "seen": "text",
+   "url": "https://www.visitvaldisole.it/it/eventi/Paradice-music"
+  },
+  {
+   "about": "Skywalk",
+   "what": "glass platform at Monticelli near Passo Paradiso, 2585 m, under construction until summer 2027: not for this winter",
+   "seen": "text",
+   "url": "https://www.ildolomiti.it/societa/2026/quasi-un-milione-di-sciatori-e-primi-ingressi-in-aumento-il-comprensorio-pontedilegno-tonale-guarda-al-futuro-tra-skywalk-e-nuovi-impianti"
+  }
+ ]
+}

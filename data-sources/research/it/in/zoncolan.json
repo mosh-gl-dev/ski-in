@@ -1,0 +1,372 @@
+{
+ "key": "zoncolan",
+ "id": "7b4da33dccbd",
+ "title": "Zoncolan",
+ "he": "זונקולן",
+ "km": 26.3,
+ "also": [
+  "Çoncolan",
+  "Ravascletto",
+  "Sutrio"
+ ],
+ "villages": [],
+ "web": "https://www.turismofvg.it/en/mountain365/ski-area-ravascletto-zoncolan",
+ "middle": [
+  46.50594,
+  12.93375
+ ],
+ "heights_m": [
+  888.2,
+  1963.5
+ ],
+ "box": {
+  "south": 46.4903,
+  "north": 46.5215,
+  "west": 12.9152,
+  "east": 12.9523
+ },
+ "lifts": [
+  {
+   "name": "Funivia Funifor Monte Zoncolan",
+   "ref": "101",
+   "type": "cable_car",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1854,
+   "from_m": 890,
+   "to_m": 1707,
+   "a": [
+    46.52154,
+    12.91984
+   ],
+   "b": [
+    46.50725,
+    12.93228
+   ]
+  },
+  {
+   "name": "Seggiovia Valvan",
+   "ref": "102",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1543,
+   "from_m": 1314,
+   "to_m": 1711,
+   "a": [
+    46.5116,
+    12.95097
+   ],
+   "b": [
+    46.50656,
+    12.9322
+   ]
+  },
+  {
+   "name": "Seggiovia Giro d'Italia",
+   "ref": "104",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1109,
+   "from_m": 1461,
+   "to_m": 1759,
+   "a": [
+    46.50456,
+    12.94155
+   ],
+   "b": [
+    46.50027,
+    12.92849
+   ]
+  },
+  {
+   "name": "Seggiovia Cuel d'Ajar",
+   "ref": "103",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1101,
+   "from_m": 1312,
+   "to_m": 1534,
+   "a": [
+    46.51066,
+    12.95061
+   ],
+   "b": [
+    46.50175,
+    12.94437
+   ]
+  },
+  {
+   "name": "Seggiovia Tamai 2000",
+   "ref": "105",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1087,
+   "from_m": 1511,
+   "to_m": 1803,
+   "a": [
+    46.50115,
+    12.94198
+   ],
+   "b": [
+    46.49357,
+    12.93305
+   ]
+  },
+  {
+   "name": "Seggiovia Cima Tamai",
+   "ref": "106",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 509,
+   "from_m": 1743,
+   "to_m": 1962,
+   "a": [
+    46.495,
+    12.93526
+   ],
+   "b": [
+    46.49048,
+    12.93626
+   ]
+  },
+  {
+   "name": "Skilift Arvenis",
+   "ref": "107",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 464,
+   "from_m": 1668,
+   "to_m": 1747,
+   "a": [
+    46.50024,
+    12.93568
+   ],
+   "b": [
+    46.49614,
+    12.93462
+   ]
+  },
+  {
+   "name": "Tappeto Lausc",
+   "ref": "108",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 156,
+   "from_m": 1313,
+   "to_m": 1332,
+   "a": [
+    46.51205,
+    12.95066
+   ],
+   "b": [
+    46.51145,
+    12.94883
+   ]
+  },
+  {
+   "name": "Madessa 1",
+   "ref": "111/1",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 126,
+   "from_m": 894,
+   "to_m": 917,
+   "a": [
+    46.52065,
+    12.92045
+   ],
+   "b": [
+    46.51995,
+    12.92175
+   ]
+  },
+  {
+   "name": "Tappeto Cima Zoncolan",
+   "ref": "110",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 110,
+   "from_m": 1709,
+   "to_m": 1722,
+   "a": [
+    46.50587,
+    12.93159
+   ],
+   "b": [
+    46.50537,
+    12.93035
+   ]
+  },
+  {
+   "name": "Madessa 3",
+   "ref": "111/3",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 105,
+   "from_m": 892,
+   "to_m": 906,
+   "a": [
+    46.52057,
+    12.91696
+   ],
+   "b": [
+    46.51967,
+    12.91656
+   ]
+  },
+  {
+   "name": "Madessa 1",
+   "ref": "111/1",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 102,
+   "from_m": 890,
+   "to_m": 913,
+   "a": [
+    46.52035,
+    12.91969
+   ],
+   "b": [
+    46.51972,
+    12.92066
+   ]
+  },
+  {
+   "name": "Tappeto Cjalcenal",
+   "ref": "109",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 96,
+   "from_m": 1299,
+   "to_m": 1307,
+   "a": [
+    46.51054,
+    12.95229
+   ],
+   "b": [
+    46.51059,
+    12.95104
+   ]
+  },
+  {
+   "name": "Madessa 2",
+   "ref": "111/2",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 70,
+   "from_m": 894,
+   "to_m": 901,
+   "a": [
+    46.51981,
+    12.91905
+   ],
+   "b": [
+    46.51923,
+    12.91868
+   ]
+  },
+  {
+   "name": "Tappeto Collegamento Parcheggi - Casse Skipass",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 63,
+   "from_m": 1303,
+   "to_m": 1309,
+   "a": [
+    46.5127,
+    12.95095
+   ],
+   "b": [
+    46.51216,
+    12.95121
+   ]
+  },
+  {
+   "name": "Tappeto Collegamento Cjalcenal",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 49,
+   "from_m": 1309,
+   "to_m": 1312,
+   "a": [
+    46.51066,
+    12.951
+   ],
+   "b": [
+    46.51107,
+    12.95119
+   ]
+  }
+ ],
+ "runs": [
+  "1 Zoncolan 1 (advanced)",
+  "10 Lavet (intermediate)",
+  "10a Canalone (intermediate)",
+  "11 Campo Scuola Lausc (novice)",
+  "12 Campo Scuola Cjalcenal (novice)",
+  "13 Campi Scuola Cima Zoncolan (novice)",
+  "14/1 Campo Scuola Madessa 1 (novice)",
+  "14/2 Campo Scuola Madessa 2 (novice)",
+  "14/3 Campo Scuola Madessa 3 (novice)",
+  "2 A -Variante Zoncolan 2 (intermediate)",
+  "2 Zoncolan 2 (intermediate)",
+  "2a 2 A - Variante Zoncolan 2 (advanced)",
+  "2b 2 B - Laugiane (advanced)",
+  "2c 2 C - Variante Laugiane (intermediate)",
+  "3 Zoncolan 3 - Bassa (easy)",
+  "3a 3 A - Zoncolan 3 - Alta (intermediate)",
+  "4 Zoncolan 4 (easy)",
+  "5 Goles (easy)",
+  "5a 5 A - Variante Goles (intermediate)",
+  "6 Tamai 1 (intermediate)",
+  "6a 6 A - Arvenis (easy)",
+  "7 Area Freestyle (advanced)",
+  "8 Tamai (advanced)",
+  "8a 8 A - Variante Tamai 2 (intermediate)",
+  "8b Vecchia Tamai (advanced)",
+  "9 Tamai (intermediate)",
+  "Collegamento Valvan - Parcheggi (easy)",
+  "a A - Skiweg Goles (easy)",
+  "b B - Skiweg Arvenis 1 (easy)",
+  "c C - Skiweg Arvenis 2 (easy)",
+  "d Skiweg Tamai (intermediate)",
+  "e Skiweg Pozza (intermediate)",
+  "f F - Skiweg Cima Zoncolan - Goles (easy)",
+  "g Skiweb Stella Alpina (intermediate)",
+  "h Skiweb Cuel Picciul (intermediate)",
+  "i Skiweg Zoncolan 4 (easy)"
+ ]
+}

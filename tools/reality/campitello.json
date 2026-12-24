@@ -1,0 +1,119 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/it/out/campitello.json",
+ "lifts": {
+  "Anfiteatro": {
+   "he": "אנפיטאטרו",
+   "bubble": false
+  },
+  "Del Caprio": {
+   "he": "דל קפריו",
+   "bubble": false
+  },
+  "Capo d'Acqua": {
+   "he": "קאפו ד'אקווה",
+   "bubble": false,
+   "station": [
+    "stationBox",
+    "#e6e8ea"
+   ]
+  },
+  "San Nicola": {
+   "he": "סן ניקולה"
+  },
+  "Piana": {
+   "he": "פיאנה"
+  },
+  "Lavarelle": {
+   "he": "לווארלה",
+   "state": "removed"
+  },
+  "Nastro trasportatore": {
+   "he": "מסוע המתחילים"
+  }
+ },
+ "walls": [
+  "#b98a5e",
+  "#c9a678",
+  "#d8b98a",
+  "#8a5f45",
+  "#e8a24c",
+  "#e6dfd0"
+ ],
+ "roofs": [
+  "#7d4a3e",
+  "#5a4540",
+  "#4a4a4e",
+  "#a5564a"
+ ],
+ "palettes": [
+  {
+   "name": "Campitello Matese",
+   "lat": 41.4625,
+   "lon": 14.392,
+   "km": 0.6,
+   "walls": [
+    "#b98a5e",
+    "#c9a678",
+    "#8a5f45",
+    "#e8a24c",
+    "#e6dfd0"
+   ],
+   "roofs": [
+    "#7d4a3e",
+    "#5a4540",
+    "#4a4a4e"
+   ],
+   "style": "balcony"
+  }
+ ],
+ "places": [
+  {
+   "name": "Monte Miletto",
+   "he": "מונטה מילטו 2050",
+   "kind": "peak",
+   "lat": 41.44961,
+   "lon": 14.37208
+  },
+  {
+   "name": "La Gallinola",
+   "he": "לה גלינולה 1923",
+   "kind": "peak",
+   "lat": 41.43414,
+   "lon": 14.42163
+  },
+  {
+   "name": "Piramide di Campitello",
+   "he": "פירמידת הזכוכית בכיכר",
+   "kind": "landmark",
+   "lat": 41.46216,
+   "lon": 14.39129
+  },
+  {
+   "name": "Piazza di Campitello",
+   "he": "כיכר קמפיטלו",
+   "kind": "village",
+   "lat": 41.46225,
+   "lon": 14.3905
+  },
+  {
+   "name": "Lago di Capo d'Acqua",
+   "he": "מאגר קאפו ד'אקווה",
+   "kind": "landmark",
+   "lat": 41.4527,
+   "lon": 14.3961
+  },
+  {
+   "name": "Piana di Campitello",
+   "he": "מישור קמפיטלו 1420",
+   "kind": "landmark",
+   "lat": 41.4585,
+   "lon": 14.3945
+  }
+ ],
+ "he": {
+  "Campitello Matese": "קמפיטלו מטזה",
+  "San Massimo": "סן מסימו",
+  "Roccamandolfi": "רוקמנדולפי",
+  "Bojano": "בויאנו"
+ }
+}

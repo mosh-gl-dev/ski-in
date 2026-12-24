@@ -1,0 +1,234 @@
+{
+ "_about": "Auron and Saint-Étienne-de-Tinée: cabins, stations and facades seen on photos; the official piste map of 2026/27. Sources: data-sources/research/fr/out/auron.json",
+ "lifts": {
+  "Las Donnas": {
+   "he": "לאס דונאס",
+   "seats": 52,
+   "colour": "#26262a"
+  },
+  "Butières": {
+   "he": "בוטייר"
+  },
+  "Pinatelle": {
+   "he": "פינאטל",
+   "colour": "#e9e6e0"
+  },
+  "Prés": {
+   "he": "פרה"
+  },
+  "Chalvet Sud": {
+   "he": "שאלבה"
+  },
+  "Blainon": {
+   "he": "בלנון"
+  },
+  "Haute Plane": {
+   "he": "הוט פלאן",
+   "seats": 6,
+   "station": [
+    "stationHood",
+    "#9a6a42"
+   ]
+  },
+  "Lieuson": {
+   "he": "ליוזון"
+  },
+  "Dôme": {
+   "he": "דום"
+  },
+  "Abris": {
+   "he": "אברי"
+  },
+  "Colombier": {
+   "he": "קולומבייה",
+   "state": "closed"
+  },
+  "Télériou": {
+   "he": "טלריו"
+  },
+  "Riou": {
+   "he": "ריו"
+  },
+  "Nabines": {
+   "he": "נאבין"
+  },
+  "Ubac": {
+   "he": "אובק"
+  },
+  "Éterlou": {
+   "he": "אטרלו"
+  },
+  "Gaudissart": {
+   "he": "גודיסאר"
+  }
+ },
+ "walls": [
+  "#ece6da",
+  "#e2d2b4",
+  "#d9a860",
+  "#b5794a",
+  "#7a5136",
+  "#a89a86",
+  "#d98a6e"
+ ],
+ "roofs": [
+  "#6a6560",
+  "#4c5057",
+  "#8f8a82",
+  "#8a4438"
+ ],
+ "palettes": [
+  {
+   "name": "Auron 1600",
+   "lat": 44.2258,
+   "lon": 6.931,
+   "km": 0.75,
+   "walls": [
+    "#ece6da",
+    "#e2d8c8",
+    "#b5794a",
+    "#7a5136",
+    "#6a3f30",
+    "#d8c8ac"
+   ],
+   "roofs": [
+    "#6a6560",
+    "#4c5057",
+    "#8f8a82",
+    "#7d8a78"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Residences du Riou",
+   "lat": 44.2287,
+   "lon": 6.9285,
+   "km": 0.15,
+   "walls": [
+    "#4a3a30",
+    "#e6e0d4",
+    "#7a5136"
+   ],
+   "roofs": [
+    "#4c5057",
+    "#565a62"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Saint-Étienne-de-Tinée",
+   "lat": 44.2557,
+   "lon": 6.925,
+   "km": 0.38,
+   "walls": [
+    "#e4c88e",
+    "#d9a860",
+    "#d98a6e",
+    "#eadfc6",
+    "#c9b79a",
+    "#a89a86"
+   ],
+   "roofs": [
+    "#8a4438",
+    "#a24a34",
+    "#6b6660",
+    "#7a5a50"
+   ],
+   "style": "render",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "Chastellarès",
+   "he": "שאסטלארס · חזית השלג 1650",
+   "kind": "landmark",
+   "lat": 44.2205,
+   "lon": 6.9252
+  },
+  {
+   "name": "Las Donnas",
+   "he": "לאס דונאס 2474",
+   "kind": "peak",
+   "lat": 44.20421,
+   "lon": 6.90912
+  },
+  {
+   "name": "Cime de Chavalet",
+   "he": "סים דה שאבאלה 2453",
+   "kind": "peak",
+   "lat": 44.21367,
+   "lon": 6.8951
+  },
+  {
+   "name": "Mont Riounet",
+   "he": "מון ריונה 2537",
+   "kind": "peak",
+   "lat": 44.21296,
+   "lon": 6.88056
+  },
+  {
+   "name": "La Bergerie",
+   "he": "לה ברז'רי",
+   "kind": "food",
+   "lat": 44.21919,
+   "lon": 6.92569
+  },
+  {
+   "name": "La Cabane",
+   "he": "לה קבאן",
+   "kind": "food",
+   "lat": 44.2326,
+   "lon": 6.88935
+  },
+  {
+   "name": "La Buttière",
+   "he": "לה בוטייר",
+   "kind": "food",
+   "lat": 44.23704,
+   "lon": 6.88394
+  },
+  {
+   "name": "Le Grizzly",
+   "he": "לה גריזלי",
+   "kind": "food",
+   "lat": 44.24689,
+   "lon": 6.90923
+  },
+  {
+   "name": "Le Blanchon 1600",
+   "he": "לה בלאנשון 1600",
+   "kind": "food",
+   "lat": 44.22253,
+   "lon": 6.91978
+  },
+  {
+   "name": "Place Centrale",
+   "he": "הכיכר ומשטח ההחלקה",
+   "kind": "landmark",
+   "lat": 44.22513,
+   "lon": 6.93182
+  },
+  {
+   "name": "Chapelle Saint-Érige",
+   "he": "קפלת סנט-אריז'",
+   "kind": "landmark",
+   "lat": 44.22551,
+   "lon": 6.93278
+  },
+  {
+   "name": "Église Saint-Étienne",
+   "he": "כנסיית סנט-אטיין",
+   "kind": "landmark",
+   "lat": 44.2557,
+   "lon": 6.92605
+  }
+ ],
+ "he": {
+  "Saint-Étienne-de-Tinée": "סנט-אטיין-דה-טינה",
+  "Auron": "אורון"
+ },
+ "crowds": []
+}

@@ -1,0 +1,65 @@
+{
+ "_about": "Facades seen on photos; the url of each in data-sources/research/fr/out/le_sauze.json. Floors counted or estimated from the photos.",
+ "houses": [
+  {
+   "name": "Montana Chalet Hôtel",
+   "lat": 44.37262,
+   "lon": 6.6815,
+   "floors": 5,
+   "wall": "#8c5232",
+   "roof": "gable",
+   "roofc": "#7d8288",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Le Soleil des Neiges",
+   "lat": 44.3728,
+   "lon": 6.68075,
+   "floors": 5,
+   "wall": "#e6dcba",
+   "roof": "hip",
+   "roofc": "#7a6a5c",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Les Flocons",
+   "lat": 44.3741,
+   "lon": 6.68103,
+   "floors": 4,
+   "wall": "#eae0c4",
+   "roof": "gable",
+   "roofc": "#a8604a",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Super-Sauze west block",
+   "lat": 44.3577,
+   "lon": 6.68662,
+   "floors": 5,
+   "wall": "#8c4a3a",
+   "roof": "flat",
+   "roofc": "#a3a39e",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Super-Sauze tall block",
+   "lat": 44.35782,
+   "lon": 6.68708,
+   "floors": 8,
+   "wall": "#e0ddd4",
+   "roof": "flat",
+   "roofc": "#b0b2ac",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  }
+ ]
+}

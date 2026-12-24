@@ -1,0 +1,75 @@
+{
+ "key": "pratospilla",
+ "status": "closed",
+ "status_note": "skiresort.com marks the resort 'closed temporarily' (page of 7 Dec 2026); a visitor wrote in September 2024 that the refuge is shut because no operator was found; the official addresses do not answer. Aggregators still print a guessed opening on 26 Dec 2026. No news of a new operator was found, and none that says it is shut for good",
+ "official_km": 10,
+ "official_lifts": 4,
+ "map_errors": [
+  "Rio Spilla is drawn as running; marked closed here on the strength of skiresort.com and the silence of the operator, no notice of the operator itself was found",
+  "The web address of the dossier (pratospilla.pr.it) does not answer",
+  "official_km / official_lifts are from the tourist office of Emilia-Romagna (a chair, a drag, two carpets); the map has one carpet, and the drag Biancani as abandoned"
+ ],
+ "signature": [
+  "Rifugio Pratospilla, 44.36113,10.11051, 1350 m: long dark building whose steep dark grey roof with skylights comes down almost to the ground, about 45 x 18 m",
+  "White rendered building with a tall chimney tower and steep pale roofs, 44.36041,10.11035, at the bottom station of the chair",
+  "Wooden colonnade with a small gate house between the car park and the lawn, 44.3610,10.1112",
+  "Lago Ballano, 44.3682,10.1005: grey-blue lake behind a dam in the beech wood, about 200 x 300 m; Lago Verde, 44.36235,10.0903: round turquoise lake",
+  "Bare grass ridge of Monte Bocco, 44.34578,10.09906, 1790 m, above the beech line"
+ ],
+ "facts": [
+  {
+   "about": "Rio Spilla",
+   "what": "resort 'closed temporarily'",
+   "seen": "text",
+   "url": "https://www.skiresort.com/en/ski-resort/pratospilla/"
+  },
+  {
+   "about": "Rio Spilla",
+   "what": "2-seat fixed chair of 2019 in place of one of 1975",
+   "seen": "text",
+   "url": "https://www.skiresort.com/en/ski-resort/pratospilla/ski-lifts/l106840/"
+  },
+  {
+   "about": "Rifugio Pratospilla",
+   "what": "closed in 2024 for lack of an operator (visitor's note, 1 Sep 2024)",
+   "seen": "text",
+   "url": "https://www.komoot.com/highlight/3972221"
+  },
+  {
+   "about": "Rifugio Pratospilla",
+   "what": "dark timber, steep dark grey roof with skylights",
+   "seen": "photo",
+   "url": "https://www.komoot.com/highlight/3972221"
+  },
+  {
+   "about": "White building with the chimney tower",
+   "what": "white render, steep roofs, chimney tower",
+   "seen": "photo",
+   "url": "https://www.komoot.com/highlight/7671370"
+  },
+  {
+   "about": "Chalet by the piste",
+   "what": "white ground floor, dark timber gallery above, brown roof",
+   "seen": "photo",
+   "url": "https://www.komoot.com/highlight/7671370"
+  },
+  {
+   "about": "Pratospilla",
+   "what": "10 km, four lifts",
+   "seen": "text",
+   "url": "https://emiliaromagnaturismo.it/en/sport/prato-spilla-ski-resort"
+  },
+  {
+   "about": "Monte Bocco",
+   "what": "position and height",
+   "seen": "text",
+   "url": "https://peakvisor.com/peak/monte-bocco.html"
+  },
+  {
+   "about": "Lago Ballano",
+   "what": "position of the dam 44.36950,10.10204",
+   "seen": "text",
+   "url": "https://va.mite.gov.it/File/Documento/663360"
+  }
+ ]
+}

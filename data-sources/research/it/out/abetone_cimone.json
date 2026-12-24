@@ -1,0 +1,148 @@
+{
+ "key": "abetone_cimone",
+ "status": "open",
+ "status_note": "season 2026/27: Abetone opened from 5 Dec 2026, Monte Cimone on 11 Dec, Doganaccia open, Corno alle Scale opened its carpets on 12 Dec and plans its chairs (with the two new ones) from the weekend of 19 Dec. Sant'Annapelago and Piane di Mocogno are announced, opening day not found",
+ "official_km": 50,
+ "official_lifts": 17,
+ "map_errors": [
+  "official_km / official_lifts are of the Abetone Multipass only; the other areas count for themselves (Doganaccia 15 km)",
+  "Direttissima (44.12947,10.81175 - 44.12138,10.81107) is gone: replaced by the new 4-seat chair Polla - Lago Scaffaiolo, 996 m, 44.12825,10.81205 - 44.11939,10.81051 (in new_lifts); it has a middle station near 44.12138,10.81107",
+  "Cavone - Rocce is a new 2-seat chair of 2025 on the old line, in service since 4 Apr 2026",
+  "Lamaccione has 4 seats (Poma 2023), the dossier says 3",
+  "Missing in the dossier, on the official map of Monte Cimone 2026 and in its list of lifts, added as new_lifts: Stellaro (Montecreto), Cervarola, Esperia, Sestola - Pian del Falco; all four were shut on 16 Dec 2026",
+  "Not added: cable car Passo del Lupo - Pian Cavallaro (21 places, 1965) 44.21476,10.71868 - 44.20024,10.70590 is on the official map but not in the list of lifts; whether it still runs was not found",
+  "Not added: Cimoncino second section (2-seat) 44.19524,10.71311 - 44.19331,10.70546: on the official map, not in the list of lifts",
+  "Not added: cable car Doganaccia - Croce Arcana (1964), top 44.12959,10.78182: on the map of Doganaccia, marked disused in OpenStreetMap",
+  "The unnamed drag 44.28141,10.65567 - 44.28675,10.65146 is the lift Duca a second time, drawn the other way round"
+ ],
+ "signature": [
+  "Le Piramidi, 44.14575,10.66491, 1388 m: two grey sandstone pyramids about 10 m high with white coats of arms, on both sides of the main road at the pass of Abetone",
+  "Monte Cimone, 44.19377,10.69888, 2165 m: bare rounded grass dome, the highest of this space; on top two small buildings, an eight-sided helipad 44.1936,10.69958, long buildings and masts just east of it (aerial)",
+  "Corno alle Scale, 44.11954,10.83019, 1945 m: stepped rock wall on one side, grass on the other, iron cross on the summit",
+  "Pian Cavallaro, 44.19951,10.70591, 1878 m: long white-grey box on teal supports with a row of round windows, the top station of the chair Del Cimone",
+  "San Leopoldo at Abetone, 44.14187,10.66816: grey rendered church with a square tower about 17 m + pointed cap of blue-green copper",
+  "Rocca di Sestola, 44.23177,10.7733: stone fortress with walls on a rock straight above the roofs of Sestola"
+ ],
+ "facts": [
+  {
+   "about": "Abetone",
+   "what": "opened for the season from 5 Dec 2026; 50 km, 17 lifts",
+   "seen": "text",
+   "url": "https://multipassabetone.it/comprensorio"
+  },
+  {
+   "about": "Monte Cimone",
+   "what": "list of lifts and their state, 16 Dec 2026",
+   "seen": "text",
+   "url": "https://www.cimonesci.it/winter/impianti-aperti/"
+  },
+  {
+   "about": "Corno alle Scale",
+   "what": "gradual opening from 12 Dec 2026; new chairs Cavone - Rocce and Polla - Lago Scaffaiolo",
+   "seen": "text",
+   "url": "https://cornoallescale.org/la-stagione-sciistica-al-corno-alle-scale-inizia-ad-entrare-nel-vivo-con-unapertura-progressiva-degli-impianti-e-delle-piste/"
+  },
+  {
+   "about": "Polla – Lago Scaffaiolo",
+   "what": "new 4-seat chair, line on the map of June 2026",
+   "seen": "photo",
+   "url": "https://cornoallescale.org/wp-content/uploads/2026/10/CARTINA-AGGIORNATA-GIUGNO-2026.jpg"
+  },
+  {
+   "about": "Direttissima",
+   "what": "removed: the old lifts are demolished when the new Polla - Lago Scaffaiolo chair is built",
+   "seen": "text",
+   "url": "https://www.ilrestodelcarlino.it/bologna/cronaca/corno-alle-scale-si-alla-6a29348b"
+  },
+  {
+   "about": "Direttissima",
+   "what": "not in the list of lifts any more",
+   "seen": "text",
+   "url": "https://www.cornoallescale.org/stato/"
+  },
+  {
+   "about": "Stellaro, Cervarola, Esperia, Sestola – Pian del Falco",
+   "what": "on the official map of 2026",
+   "seen": "photo",
+   "url": "https://www.cimonesci.it/wp-content/uploads/2026/11/Cimone-Mappa-2026.jpg"
+  },
+  {
+   "about": "Cutigliano-Doganaccia",
+   "what": "raspberry red cabin; La Grande Baita beside the top station: white, red-pink shutters, 3 floors, light metal roof",
+   "seen": "photo",
+   "url": "https://doganaccia2000.it/wp-content/uploads/2024/06/La-Grande-Baita-funivia-scaled.jpg"
+  },
+  {
+   "about": "Casa Cantoniera - Monte Gomito",
+   "what": "blue cabins",
+   "seen": "photo",
+   "url": "https://www.visittuscany.com/shared/visittuscany/immagini/natura/abetone-2.jpg"
+  },
+  {
+   "about": "Casa Cantoniera - Monte Gomito",
+   "what": "valley station: long white-cream hood with a blue stripe",
+   "seen": "photo",
+   "url": "https://remontees-mecaniques.net/bdd/reportage-tcd8-casa-cantoniera-leitner-2911.html"
+  },
+  {
+   "about": "Le Regine - Selletta",
+   "what": "grey station hood, yellow wheel",
+   "seen": "photo",
+   "url": "https://www.lanazione.it/pistoia/cronaca/seggiovia-le-regine-6c2b532b"
+  },
+  {
+   "about": "Del Cimone",
+   "what": "top station at Pian Cavallaro: white-grey box, round windows, teal supports",
+   "seen": "photo",
+   "url": "https://www.ilrestodelcarlino.it/modena/cronaca/cimone-la-seggiovia-torna-a-c7370b94"
+  },
+  {
+   "about": "Polle - Valcava",
+   "what": "white-grey station hood",
+   "seen": "photo",
+   "url": "https://www.cimonesci.it/wp-content/uploads/2024/01/anteprima-localita-le-polle.jpg"
+  },
+  {
+   "about": "Stellaro, Cervarola",
+   "what": "common top: dark green A-frame with a glass cabin",
+   "seen": "photo",
+   "url": "https://www.cimonesci.it/wp-content/uploads/2024/01/anteprima-localita-montecreto.jpg"
+  },
+  {
+   "about": "Poggio Scorzatello",
+   "what": "chair and refuge open again since June 2026",
+   "seen": "text",
+   "url": "https://www.ilrestodelcarlino.it/modena/cronaca/turismo-la-scommessa-sugli-impianti-88d0725d"
+  },
+  {
+   "about": "Chiesa di San Leopoldo",
+   "what": "grey render, red-brown metal roof, square tower with blue-green copper cap",
+   "seen": "photo",
+   "url": "https://www.visittuscany.com/shared/visittuscany/immagini/Abetone-San-Leopoldo.jpg"
+  },
+  {
+   "about": "Albergo Passo del Lupo",
+   "what": "cream front, steep brown gables, 4 floors",
+   "seen": "photo",
+   "url": "https://www.cimonesci.it/passo-del-lupo/"
+  },
+  {
+   "about": "La Tana del Lupo",
+   "what": "grey stone, glass front, 2 floors",
+   "seen": "photo",
+   "url": "https://www.cimonesci.it/le-polle/"
+  },
+  {
+   "about": "Hotels Roma, San Marco, Tirolo, Miramonti in Sestola",
+   "what": "fronts: red / cream with stone balconies / grey-brown stone with a steep gable / white",
+   "seen": "photo",
+   "url": "https://www.cimonesci.it/hotel-e-residence/"
+  },
+  {
+   "about": "Palazzo dei Capitani della Montagna",
+   "what": "ochre front with stone coats of arms",
+   "seen": "photo",
+   "url": "https://www.visittuscany.com/shared/visittuscany/immagini/Cutigliano-Tuscany.jpg"
+  }
+ ]
+}

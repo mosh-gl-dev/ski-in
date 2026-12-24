@@ -1,0 +1,85 @@
+{
+ "_about": "Fronts seen on photos; points checked against IGN BD TOPO buildings and the aerial.",
+ "houses": [
+  {
+   "name": "Pescamou",
+   "lat": 42.977684,
+   "lon": -0.745698,
+   "floors": 8,
+   "wall": "#ece7dd",
+   "roof": "flat",
+   "roofc": "#4b4f55",
+   "style": "balcony"
+  },
+  {
+   "name": "Arlas",
+   "lat": 42.977465,
+   "lon": -0.745325,
+   "floors": 8,
+   "wall": "#ece7dd",
+   "roof": "flat",
+   "roofc": "#46566e",
+   "style": "balcony"
+  },
+  {
+   "name": "Mahourat",
+   "lat": 42.977236,
+   "lon": -0.745039,
+   "floors": 8,
+   "wall": "#e6dccb",
+   "roof": "flat",
+   "roofc": "#46566e",
+   "style": "balcony"
+  },
+  {
+   "name": "Low terrace block on the snow front",
+   "lat": 42.97702,
+   "lon": -0.745003,
+   "floors": 5,
+   "wall": "#e6dccb",
+   "roof": "flat",
+   "roofc": "#4d5c72",
+   "style": "balcony"
+  },
+  {
+   "name": "South block on the snow front",
+   "lat": 42.976797,
+   "lon": -0.744989,
+   "floors": 5,
+   "wall": "#e6dccb",
+   "roof": "flat",
+   "roofc": "#46566e",
+   "style": "balcony"
+  },
+  {
+   "name": "Boticotch",
+   "lat": 42.976451,
+   "lon": -0.744997,
+   "floors": 5,
+   "wall": "#e6d8c2",
+   "roof": "hip",
+   "roofc": "#46566e",
+   "style": "balcony"
+  },
+  {
+   "name": "Tower with the green glass bays",
+   "lat": 42.976666,
+   "lon": -0.744574,
+   "floors": 10,
+   "wall": "#e8dac4",
+   "roof": "flat",
+   "roofc": "#46566e",
+   "style": "glass"
+  },
+  {
+   "name": "Les Oursons",
+   "lat": 42.977701,
+   "lon": -0.743662,
+   "floors": 6,
+   "wall": "#c9c2b6",
+   "roof": "flat",
+   "roofc": "#4b4f55",
+   "style": "balcony"
+  }
+ ]
+}

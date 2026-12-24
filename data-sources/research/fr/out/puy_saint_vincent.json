@@ -1,0 +1,126 @@
+{
+ "key": "puy_saint_vincent",
+ "status": "open",
+ "status_note": "Season 2026/27: Puy-Saint-Vincent 12 December 2026 to 11 April 2027; Pelvoux-Vallouise from 19 December 2026 to about 21 March 2027",
+ "official_km": null,
+ "official_lifts": null,
+ "map_errors": [
+  "Les Prés (44.82657,6.49757 - 44.811,6.48891) is a plain 6-seat chair on the map: since 2025 it is a combined lift, 6-seat chairs and 8-seat cabins on one rope (remontees-mecaniques.net). The file has no kind for such a lift, so it stays a chair"
+ ],
+ "signature": [
+  "La Voile, Puy-Saint-Vincent 1600: 44.8189,6.4864, stepped white concrete building about 40 m high (estimate) and about 200 m long with its wings, white with dark balcony bands, flat light roofs, seen from the whole valley",
+  "Larch-clad lift stations with a round tin roof and a rainbow 'Puy Saint Vincent' sign: Les Prés 44.82657,6.49757 and 44.811,6.48891, Crête des Bans 44.82011,6.49102",
+  "Église Saint-Étienne, Vallouise: tower 44.84622,6.48774, stone spire about 38 m high (estimate), dark slate-blue nave roof among grey and rusty tin roofs",
+  "Snowmaking lake with a white lining at the 2000 m level: 44.80708,6.4724"
+ ],
+ "facts": [
+  {
+   "about": "Les Prés",
+   "what": "rebuilt in 2025 as a combined lift: 6-seat chairs and 8-seat cabins (black frame, dark glass, rainbow logo) on one rope",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tscd6-8-des-pres-doppelmayr-9603.html"
+  },
+  {
+   "about": "Les Prés",
+   "what": "both stations are clad in light larch boards under a round grey-brown tin roof, glass gable, rainbow 'Puy Saint Vincent' sign",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tscd6-8-des-pres-doppelmayr-9603.html"
+  },
+  {
+   "about": "Crête des Bans",
+   "what": "Doppelmayr six-seater of 2018, no bubbles; orange-brown wood station with a dark tin roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-de-la-crete-des-bans-doppelmayr-7420.html"
+  },
+  {
+   "about": "Bergerie",
+   "what": "Doppelmayr detachable four-seater of 2000; white hoods with two blue lines and dark windows (photos of 2015)",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd4-de-la-bergerie-doppelmayr-1780.html"
+  },
+  {
+   "about": "Escapade",
+   "what": "fixed four-seater of GMM, 2024, in place of the two-seater of 1980",
+   "seen": "text",
+   "url": "https://www.remontees-mecaniques.net/bdd/station-puy-saint-vincent-20.html"
+  },
+  {
+   "about": "Préron",
+   "what": "GMM fixed four-seater with a small white pod station marked Pelvoux-Vallouise",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsf4-de-preron-gmm-4808.html"
+  },
+  {
+   "about": "Crête",
+   "what": "GMM fixed four-seater, small white pod station",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsf4-de-la-crete-gmm-7394.html"
+  },
+  {
+   "about": "La Voile, Station 1600",
+   "what": "stepped white concrete building with dark balcony bands, flat roofs, highest in the middle, about 12 storeys",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd4-de-la-bergerie-doppelmayr-1780.html"
+  },
+  {
+   "about": "La Voile, Station 1600",
+   "what": "same building seen from the village side",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Station_1600-B.JPG"
+  },
+  {
+   "about": "Hôtel La Pendine",
+   "what": "orange-brown wood front with balconies, porch with a low gable",
+   "seen": "photo",
+   "url": "https://provence-alpes-cotedazur.com/en/plan-your-stay/accommodation/all-accommodation/hotels/hotel-la-pendine-puy-saint-vincent-en-2891995"
+  },
+  {
+   "about": "Hôtel Saint-Roch",
+   "what": "dark slate-grey building, long glass front to the terrace",
+   "seen": "photo",
+   "url": "https://provence-alpes-cotedazur.com/en/plan-your-stay/accommodation/all-accommodation/hotels/hotel-saint-roch-puy-saint-vincent-en-2888220"
+  },
+  {
+   "about": "Hôtel L'Aiglière",
+   "what": "ochre-beige render, dark wood gable and balconies",
+   "seen": "photo",
+   "url": "https://provence-alpes-cotedazur.com/en/plan-your-stay/accommodation/all-accommodation/hotels/hotel-laigliere-puy-saint-vincent-en-2889090"
+  },
+  {
+   "about": "Les Chalets Odalys",
+   "what": "group of brown wooden chalets of four floors with light balconies",
+   "seen": "photo",
+   "url": "https://provence-alpes-cotedazur.com/en/plan-your-stay/accommodation/all-accommodation/residence-de-tourisme-les-chalets-odalys-puy-saint-vincent-en-2854887"
+  },
+  {
+   "about": "Les Bartavelles",
+   "what": "mountain restaurant with a many-sided glass veranda and red chairs",
+   "seen": "photo",
+   "url": "https://provence-alpes-cotedazur.com/en/plan-your-stay/restaurants/all-restaurants/les-bartavelles-puy-saint-vincent-en-2873794"
+  },
+  {
+   "about": "Église Saint-Étienne, Vallouise",
+   "what": "ochre stone walls, dark slate-blue roof, stone tower with a tall stone spire and corner pinnacles",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Église_Saint-Étienne_de_Vallouise_03.jpg"
+  },
+  {
+   "about": "Crête de la Pendine",
+   "what": "summit La Pendine 2749 m at 44.80187,6.45347 (OpenStreetMap; IGN height 2744 m at the point of the file); the top of the Pendine chair is lower, 2664 m",
+   "seen": "text",
+   "url": "https://www.openstreetmap.org/#map=17/44.80187/6.45347"
+  },
+  {
+   "about": "season",
+   "what": "Puy-Saint-Vincent 12 December 2026 to 11 April 2027; new four-season luge at the resort",
+   "seen": "text",
+   "url": "https://www.puysaintvincent.com/"
+  },
+  {
+   "about": "season, Pelvoux-Vallouise",
+   "what": "19 December 2026 to about 21 March 2027; 7 lifts, 18 runs",
+   "seen": "text",
+   "url": "https://www.skiinfo.fr/alpes-du-sud/pelvoux-vallouise/evenements.html"
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "key": "pfelders",
+ "id": "9f8e6c1c07a1",
+ "title": "Pfelders",
+ "he": "פפלדרס (פלאן)",
+ "km": 8.9,
+ "also": [],
+ "villages": [],
+ "web": "https://www.pfelders.info/",
+ "middle": [
+  46.78869,
+  11.09313
+ ],
+ "heights_m": [
+  1598.3,
+  2500.3
+ ],
+ "box": {
+  "south": 46.7797,
+  "north": 46.7976,
+  "west": 11.0795,
+  "east": 11.1068
+ },
+ "lifts": [
+  {
+   "name": "Karjoch Express",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1435,
+   "from_m": 1961,
+   "to_m": 2500,
+   "a": [
+    46.7918,
+    11.09897
+   ],
+   "b": [
+    46.77973,
+    11.10557
+   ]
+  },
+  {
+   "name": "Grünbodenexpress",
+   "ref": null,
+   "type": "mixed_lift",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 904,
+   "from_m": 1600,
+   "to_m": 1994,
+   "a": [
+    46.79699,
+    11.09189
+   ],
+   "b": [
+    46.79124,
+    11.10025
+   ]
+  },
+  {
+   "name": "Gampen",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 403,
+   "from_m": 1622,
+   "to_m": 1702,
+   "a": [
+    46.79494,
+    11.08754
+   ],
+   "b": [
+    46.79717,
+    11.08336
+   ]
+  },
+  {
+   "name": "Zeppichl",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 335,
+   "from_m": 1633,
+   "to_m": 1684,
+   "a": [
+    46.79312,
+    11.08397
+   ],
+   "b": [
+    46.79155,
+    11.08022
+   ]
+  }
+ ],
+ "runs": []
+}

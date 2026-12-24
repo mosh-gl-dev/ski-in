@@ -1,0 +1,324 @@
+{
+ "_about": "What was found by hand about the small ski places under Monviso (Crissolo, Pontechianale, Sampeyre, Pian Munè, Rucas), winter 2026/27. Sources: data-sources/research/it/out/monviso.json",
+ "lifts": {
+  "Seggiovia Maddalena-Serviero": {
+   "he": "מדלנה – סרבירו"
+  },
+  "Varisella": {
+   "he": "וריזלה"
+  },
+  "Sant' Anna": {
+   "he": "סנט אנה"
+  },
+  "Granero Lungo": {
+   "he": "גרנרו לונגו",
+   "state": "closed"
+  },
+  "Seggiovia Monviso": {
+   "he": "מונוויזו",
+   "kind": "double",
+   "seats": 2
+  },
+  "Barmassa": {
+   "he": "ברמאסה"
+  },
+  "Sciovia Savarex": {
+   "he": "סווארקס"
+  },
+  "Seggiovia Pian Croesio": {
+   "he": "פיאן קרוזיו"
+  },
+  "Pian Munè": {
+   "he": "פיאן מונה"
+  },
+  "Sciovia Conce": {
+   "he": "קונצ'ה"
+  },
+  "Ghincia Pastour": {
+   "he": "גינצ'ה פסטור",
+   "state": "closed"
+  },
+  "Paola 2": {
+   "he": "פאולה 2"
+  },
+  "Campo Scuola": {
+   "he": "קמפו סקואולה"
+  },
+  "Sciovia Pineta": {
+   "he": "פינטה"
+  },
+  "Baby": {
+   "he": "בייבי רוקאס"
+  }
+ },
+ "walls": [
+  "#efe8da",
+  "#8f877b",
+  "#b5a68c",
+  "#e9d39a",
+  "#6b4630",
+  "#d9c7a4"
+ ],
+ "roofs": [
+  "#8a8680",
+  "#a09a90",
+  "#6f6a64",
+  "#7a4a3c"
+ ],
+ "palettes": [
+  {
+   "name": "Pontechianale",
+   "lat": 44.6225,
+   "lon": 7.03,
+   "km": 0.5,
+   "walls": [
+    "#8f877b",
+    "#efe8da",
+    "#6b4630",
+    "#b5a68c"
+   ],
+   "roofs": [
+    "#8a8680",
+    "#a09a90"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Sampeyre",
+   "lat": 44.5793,
+   "lon": 7.1888,
+   "km": 0.5,
+   "walls": [
+    "#efe8da",
+    "#e9d39a",
+    "#8f877b",
+    "#d9c7a4",
+    "#b5a68c"
+   ],
+   "roofs": [
+    "#8a8680",
+    "#a09a90",
+    "#6f6a64"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Crissolo",
+   "lat": 44.699,
+   "lon": 7.1575,
+   "km": 0.45,
+   "walls": [
+    "#efede6",
+    "#efe8da",
+    "#8f877b",
+    "#7a3f2c"
+   ],
+   "roofs": [
+    "#8a8680",
+    "#7a4a3c",
+    "#6f6a64"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Rucas",
+   "lat": 44.7571,
+   "lon": 7.2187,
+   "km": 0.2,
+   "walls": [
+    "#efede6",
+    "#e9e4d8"
+   ],
+   "roofs": [
+    "#4b4b4e",
+    "#8a8680"
+   ],
+   "style": "balcony"
+  }
+ ],
+ "places": [
+  {
+   "name": "Baita Pian Croesio",
+   "he": "באיטה פיאן קרוזיו 1870",
+   "kind": "food",
+   "lat": 44.63875,
+   "lon": 7.23068
+  },
+  {
+   "name": "Rifugio Pian Munè",
+   "he": "ריפוג'ו פיאן מונה",
+   "kind": "food",
+   "lat": 44.64374,
+   "lon": 7.2426
+  },
+  {
+   "name": "Rifugio Pian della Regina",
+   "he": "פיאן דלה רג'ינה",
+   "kind": "food",
+   "lat": 44.70078,
+   "lon": 7.11788
+  },
+  {
+   "name": "Rifugio Helios",
+   "he": "ריפוג'ו הליוס 2400",
+   "kind": "food",
+   "lat": 44.6367,
+   "lon": 7.04258
+  },
+  {
+   "name": "Rifugio Meira Garneri",
+   "he": "מיירה גרנרי 1810",
+   "kind": "food",
+   "lat": 44.55707,
+   "lon": 7.15557
+  },
+  {
+   "name": "Baita Sant'Anna",
+   "he": "באיטה סנט אנה",
+   "kind": "food",
+   "lat": 44.56467,
+   "lon": 7.16974
+  },
+  {
+   "name": "Chalet Seggiovia",
+   "he": "שאלה פונטקיאנלה",
+   "kind": "food",
+   "lat": 44.62332,
+   "lon": 7.02901
+  },
+  {
+   "name": "Snow Bar",
+   "he": "שאלה רוקאס",
+   "kind": "food",
+   "lat": 44.75605,
+   "lon": 7.21806
+  },
+  {
+   "name": "Santi Pietro e Paolo, Sampeyre",
+   "he": "כנסיית סמפיירה",
+   "kind": "landmark",
+   "lat": 44.57913,
+   "lon": 7.18868
+  },
+  {
+   "name": "Lago di Castello",
+   "he": "אגם קסטלו",
+   "kind": "landmark",
+   "lat": 44.61587,
+   "lon": 7.04014
+  },
+  {
+   "name": "Grotta di Rio Martino",
+   "he": "מערת ריו מרטינו",
+   "kind": "landmark",
+   "lat": 44.69918,
+   "lon": 7.14632
+  },
+  {
+   "name": "Ghincia Pastour",
+   "he": "גינצ'ה פסטור 2472",
+   "kind": "peak",
+   "lat": 44.68409,
+   "lon": 7.11423
+  },
+  {
+   "name": "Le Conce",
+   "he": "לה קונצ'ה 2429",
+   "kind": "peak",
+   "lat": 44.63354,
+   "lon": 7.0547
+  },
+  {
+   "name": "Punta della Battagliola",
+   "he": "בטליולה 2401",
+   "kind": "peak",
+   "lat": 44.60527,
+   "lon": 7.02738
+  },
+  {
+   "name": "Testa di Garitta Nuova",
+   "he": "גריטה נואובה 2385",
+   "kind": "peak",
+   "lat": 44.62132,
+   "lon": 7.21499
+  },
+  {
+   "name": "Monte Nebin",
+   "he": "מונטה נבין 2510",
+   "kind": "peak",
+   "lat": 44.54299,
+   "lon": 7.14541
+  }
+ ],
+ "he": {
+  "Crissolo": "קריסולו",
+  "Oncino": "אונצ'ינו",
+  "Pontechianale": "פונטקיאנלה",
+  "Sampeyre": "סמפיירה",
+  "Rucas": "רוקאס",
+  "Pian della Regina": "פיאן דלה רג'ינה",
+  "Sant'Anna": "סנט אנה",
+  "Serre": "סרה",
+  "Borgo": "בורגו",
+  "Genzana": "ג'נצאנה",
+  "Forest": "פורסט",
+  "Meire pian Croesio": "מיירה פיאן קרוזיו",
+  "Meire di Luset": "מיירה די לוזט"
+ },
+ "parts": [
+  {
+   "name": "Crissolo – Pian della Regina",
+   "he": "קריסולו – פיאן דלה רג'ינה",
+   "lat": 44.695,
+   "lon": 7.138,
+   "km": 3.5,
+   "also": [
+    "Crissolo",
+    "Monviso Ski"
+   ]
+  },
+  {
+   "name": "Pontechianale",
+   "he": "פונטקיאנלה",
+   "lat": 44.632,
+   "lon": 7.039,
+   "km": 4,
+   "also": [
+    "Pontechianale"
+   ]
+  },
+  {
+   "name": "Sampeyre",
+   "he": "סמפיירה",
+   "lat": 44.566,
+   "lon": 7.172,
+   "km": 3.5,
+   "also": [
+    "Sampeyre"
+   ]
+  },
+  {
+   "name": "Pian Munè – Paesana",
+   "he": "פיאן מונה",
+   "lat": 44.638,
+   "lon": 7.233,
+   "km": 3,
+   "also": [
+    "Pian Mune",
+    "Paesana",
+    "פאזנה"
+   ]
+  },
+  {
+   "name": "Rucas di Bagnolo",
+   "he": "רוקאס",
+   "lat": 44.751,
+   "lon": 7.218,
+   "km": 3,
+   "also": [
+    "Rucaski",
+    "Bagnolo"
+   ]
+  }
+ ]
+}

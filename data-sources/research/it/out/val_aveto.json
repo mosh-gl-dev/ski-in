@@ -1,0 +1,69 @@
+{
+ "key": "val_aveto",
+ "status": "partly",
+ "status_note": "season 2026/27: the chair from Rocca d'Aveto and the refuge opened on 6-8 Dec 2026 with the pistes shut; the pistes open when there is snow (last winter from 31 Jan 2026). The municipality is looking for a new operator for the whole station, tender published November 2026",
+ "official_km": null,
+ "official_lifts": 5,
+ "map_errors": [
+  "Both chairs have 2 seats (fixed, Doppelmayr 2008 and 2010); the dossier does not say",
+  "The operator and the press call the first chair Rio Freddo - Prato della Cipolla, not Rocca d'Aveto - Prato della Cipolla",
+  "The second, unnamed carpet 44.55798,9.48688 - 44.558,9.4877 is the Sunkid carpet Prato della Cipolla of 2008",
+  "official_km not found; montebue.com answers with an almost empty page"
+ ],
+ "signature": [
+  "Prato della Cipolla, 44.5582,9.4868, about 1580 m: long meadow in the beech wood with the log refuge at its upper end, 44.5587,9.48614: one floor, dark brown logs, slate grey roof, red parasols on the terrace",
+  "Monte Maggiorasca, 44.550748,9.489826, 1804 m: flat grass top ringed by grey rock towers, a television mast building in the middle and a statue of the Virgin (1947)",
+  "Monte Bue, 44.55576,9.49278, 1777 m: bald grass top with the station of the second chair and the refuge, wooden cross on the edge",
+  "Chair line from Rocca d'Aveto, 44.5517,9.47325: pale tube-framed double chairs on grey lattice-ladder pylons over the wood, stone-brown apartment blocks and the round car park behind"
+ ],
+ "facts": [
+  {
+   "about": "Rocca d'Aveto - Prato della Cipolla",
+   "what": "open 6-8 Dec 2026, pistes shut",
+   "seen": "photo",
+   "url": "https://www.mentelocale.it/genova/149742-apertura-degli-impiati-a-santo-stefano-d-aveto-per-il-ponte-dell-immacolata.htm"
+  },
+  {
+   "about": "Prato della Cipolla - Monte Bue",
+   "what": "two chairs, drag and carpet in the tender, November 2026",
+   "seen": "text",
+   "url": "https://www.mentelocale.it/genova/148474-santo-stefano-d-aveto-ecco-il-bando-per-la-gestione-di-impianti-e-non-solo.htm"
+  },
+  {
+   "about": "Rocca d'Aveto - Prato della Cipolla, Prato della Cipolla - Monte Bue",
+   "what": "2-seat fixed chairs, 2008 and 2010",
+   "seen": "text",
+   "url": "https://www.skiresort.com/en/ski-resort/monte-bue-santo-stefano-daveto/ski-lifts/"
+  },
+  {
+   "about": "Rocca d'Aveto",
+   "what": "pale double chairs, grey pylon, brown-grey blocks and car park",
+   "seen": "photo",
+   "url": "https://www.mentelocale.it/repository/contenuti/horizontal/148474.jpg"
+  },
+  {
+   "about": "Rifugio Prato della Cipolla",
+   "what": "dark log hut, one floor",
+   "seen": "photo",
+   "url": "https://www.mentelocale.it/repository/contenuti/horizontal/105485.jpg"
+  },
+  {
+   "about": "Monte Bue",
+   "what": "wooden cross",
+   "seen": "photo",
+   "url": "https://www.gulliver.it/wp-content/uploads/2009/04/21/bue-monte-da-rocca-daveto-2_9cba.jpg"
+  },
+  {
+   "about": "Monte Maggiorasca",
+   "what": "1804 m, statue of 1947 and television masts",
+   "seen": "text",
+   "url": "https://en.wikipedia.org/wiki/Monte_Maggiorasca"
+  },
+  {
+   "about": "Monte Maggiorasca",
+   "what": "position",
+   "seen": "text",
+   "url": "https://peakvisor.com/peak/monte-maggiorasca.html"
+  }
+ ]
+}

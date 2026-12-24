@@ -1,0 +1,245 @@
+{
+ "_about": "Isola 2000: cabins, stations and the concrete snow front seen on photos; piste colours from the daily report of December 2026. Sources: data-sources/research/fr/out/isola.json",
+ "lifts": {
+  "Valette": {
+   "he": "ואלט",
+   "station": [
+    "stationHood",
+    "#1f2022"
+   ]
+  },
+  "Mercantour": {
+   "he": "מרקנטור",
+   "colour": "#b9bec2",
+   "station": [
+    "stationHood",
+    "#b5652e"
+   ]
+  },
+  "Roubines": {
+   "he": "רובין"
+  },
+  "Lombarde": {
+   "he": "לומבארד"
+  },
+  "Saint-Sauveur": {
+   "he": "סן-סוור"
+  },
+  "Méné": {
+   "he": "מנה"
+  },
+  "Combe Grosse": {
+   "he": "קומב גרוס"
+  },
+  "Merlier": {
+   "he": "מרלייה"
+  },
+  "Pelevos": {
+   "he": "פלבוס",
+   "colour": "#efece4"
+  },
+  "Grande Combe": {
+   "he": "גראנד קומב"
+  },
+  "Belvédère": {
+   "he": "בלוודר"
+  },
+  "Parcs": {
+   "he": "פארק"
+  },
+  "Front de Neige 1": {
+   "he": "חזית השלג"
+  },
+  "Marmottes": {
+   "he": "מרמוט"
+  },
+  "Chastillon": {
+   "he": "שאסטיון"
+  },
+  "Sistron": {
+   "he": "סיסטרון"
+  },
+  "Plateau": {
+   "he": "פלאטו"
+  }
+ },
+ "pistes": [
+  {
+   "name": "Le Lac",
+   "lat": 44.18152,
+   "lon": 7.17496,
+   "colour": "blue"
+  },
+  {
+   "name": "Levant",
+   "lat": 44.19218,
+   "lon": 7.17016,
+   "colour": "green"
+  }
+ ],
+ "walls": [
+  "#e6dec4",
+  "#cfcabf",
+  "#7a4a30",
+  "#5a4034",
+  "#b5743e",
+  "#e0c27a"
+ ],
+ "roofs": [
+  "#b4b8ba",
+  "#8f8a82",
+  "#a87460",
+  "#6a6560"
+ ],
+ "palettes": [
+  {
+   "name": "Isola 2000 front de neige",
+   "lat": 44.1846,
+   "lon": 7.1601,
+   "km": 0.33,
+   "walls": [
+    "#e6dec4",
+    "#efe8d2",
+    "#d8d0ba",
+    "#cfcabf",
+    "#5a4034"
+   ],
+   "roofs": [
+    "#b4b8ba",
+    "#c4c6c6",
+    "#9a9690"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Isola 2000 upper terraces",
+   "lat": 44.1883,
+   "lon": 7.1575,
+   "km": 0.3,
+   "walls": [
+    "#8a5636",
+    "#7a4a30",
+    "#a8683c",
+    "#e0c27a",
+    "#b5743e"
+   ],
+   "roofs": [
+    "#a87460",
+    "#8f8a82",
+    "#6a6560"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Les Chalets du Mercantour",
+   "lat": 44.187,
+   "lon": 7.162,
+   "km": 0.16,
+   "walls": [
+    "#8a5636",
+    "#a06a42",
+    "#7a4a30"
+   ],
+   "roofs": [
+    "#a39c92",
+    "#8f8a82"
+   ],
+   "style": "timber",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "Front de neige",
+   "he": "חזית השלג של איזולה",
+   "kind": "landmark",
+   "lat": 44.1846,
+   "lon": 7.1588
+  },
+  {
+   "name": "Tony's Snowland",
+   "he": "פארק השלג טוניס סנואולנד",
+   "kind": "landmark",
+   "lat": 44.1783,
+   "lon": 7.1521
+  },
+  {
+   "name": "Cime de Sistron",
+   "he": "סים דה סיסטרון 2603 · נוף לים",
+   "kind": "peak",
+   "lat": 44.17333,
+   "lon": 7.12436
+  },
+  {
+   "name": "Tête de Pelevos",
+   "he": "טט דה פלבוס 2455",
+   "kind": "peak",
+   "lat": 44.1733,
+   "lon": 7.153
+  },
+  {
+   "name": "Col de la Lombarde",
+   "he": "מעבר לומבארד · גבול איטליה",
+   "kind": "landmark",
+   "lat": 44.20255,
+   "lon": 7.15009
+  },
+  {
+   "name": "Mont Malinvern",
+   "he": "מון מלינברן",
+   "kind": "peak",
+   "lat": 44.19862,
+   "lon": 7.18882
+  },
+  {
+   "name": "Cime de la Lombarde",
+   "he": "סים דה לה לומבארד 2800",
+   "kind": "peak",
+   "lat": 44.20814,
+   "lon": 7.16304
+  },
+  {
+   "name": "Cow Club",
+   "he": "קאו קלאב",
+   "kind": "food",
+   "lat": 44.18319,
+   "lon": 7.16125
+  },
+  {
+   "name": "La Marmotte",
+   "he": "לה מרמוט",
+   "kind": "food",
+   "lat": 44.1849,
+   "lon": 7.15944
+  },
+  {
+   "name": "La Génisserie",
+   "he": "לה ז'ניסרי",
+   "kind": "landmark",
+   "lat": 44.19113,
+   "lon": 7.13543
+  },
+  {
+   "name": "Chapelle Notre-Dame-de-Vie",
+   "he": "קפלת נוטרדאם דה וי",
+   "kind": "landmark",
+   "lat": 44.18236,
+   "lon": 7.16214
+  },
+  {
+   "name": "Retenue de la Roubine",
+   "he": "אגם הרובין",
+   "kind": "landmark",
+   "lat": 44.1806,
+   "lon": 7.1747
+  }
+ ],
+ "he": {
+  "Isola": "איזולה",
+  "Isola 2000": "איזולה 2000",
+  "Valdeblore": "ואלדבלור"
+ },
+ "crowds": []
+}

@@ -1,0 +1,298 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/it/out/reschen.json",
+ "lifts": {
+  "Reschen-Piz Schöneben / Cabinovia Piz-Belpiano, Reschen-Piz Schöneben, Cabinovia Piz-Belpiano": {
+   "he": "רשן – פיץ שנבן"
+  },
+  "Haideralm – Schöneben": {
+   "he": "היידראלם – שנבן",
+   "colour": "#5a48b8",
+   "station": [
+    "stationHood",
+    "#1d1d1f"
+   ]
+  },
+  "Höllental": {
+   "he": "הלנטאל",
+   "colour": "#e2bd1f"
+  },
+  "Bergbahn Haideralm, Funivia Malga San Valentino": {
+   "he": "היידראלם",
+   "colour": "#dfe2e4"
+  },
+  "Prämajur-Höferalm": {
+   "he": "פרמאיור – הפראלם"
+  },
+  "Watles - Vatles, Watles, Vatles": {
+   "he": "ואטלס",
+   "kind": "bubble",
+   "bubble": true,
+   "colour": "#8a5a3a"
+  },
+  "Jochbahn - Cabinovia Jochbahn": {
+   "he": "יוכבאן",
+   "kind": "bubble",
+   "bubble": true,
+   "colour": "#e0c02a"
+  },
+  "Rojensesselbahn - Seggiovia Rojen": {
+   "he": "רויין",
+   "kind": "bubble",
+   "bubble": true,
+   "colour": "#8a5f45",
+   "station": [
+    "stationHood",
+    "#e6e6e4"
+   ]
+  },
+  "Zwölferkopfbahn – Seggiovia Zwölferkopf": {
+   "he": "צוולפרקופף",
+   "kind": "chair",
+   "bubble": false
+  },
+  "Fraiten": {
+   "he": "פרייטן",
+   "colour": "#e8c420",
+   "station": [
+    "stationHood",
+    "#1d3f9e"
+   ]
+  },
+  "Tschunggai": {
+   "he": "צ'ונגאי"
+  },
+  "Valatschlift": {
+   "he": "ואלאטש"
+  }
+ },
+ "walls": [
+  "#f2eee4",
+  "#ebdfc6",
+  "#e3cfa6",
+  "#d9c9b4",
+  "#7d5a40",
+  "#c9c2b6"
+ ],
+ "roofs": [
+  "#a95c3e",
+  "#7c6f67",
+  "#8f8a84",
+  "#b0683f",
+  "#5f5a57"
+ ],
+ "palettes": [
+  {
+   "name": "Reschen Graun",
+   "lat": 46.82,
+   "lon": 10.525,
+   "km": 2.2,
+   "walls": [
+    "#f2eee4",
+    "#ebdfc6",
+    "#e2d2b6",
+    "#7d5a40"
+   ],
+   "roofs": [
+    "#a95c3e",
+    "#7c6f67",
+    "#8f8a84"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "St. Valentin auf der Haide",
+   "lat": 46.766,
+   "lon": 10.533,
+   "km": 0.8,
+   "walls": [
+    "#f2eee4",
+    "#e9dcc2",
+    "#7d5a40"
+   ],
+   "roofs": [
+    "#8a7568",
+    "#a95c3e",
+    "#77706b"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Burgeis",
+   "lat": 46.711,
+   "lon": 10.528,
+   "km": 0.6,
+   "walls": [
+    "#f3efe6",
+    "#e8d9ba",
+    "#d8c8ae",
+    "#c9c2b6"
+   ],
+   "roofs": [
+    "#9a6a52",
+    "#7c6a60",
+    "#b0683f"
+   ],
+   "style": "render",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "Kirchturm Alt-Graun",
+   "he": "מגדל הכנסייה הטבועה – רשן",
+   "kind": "landmark",
+   "lat": 46.81071,
+   "lon": 10.53661
+  },
+  {
+   "name": "Reschensee",
+   "he": "אגם רשן",
+   "kind": "landmark",
+   "lat": 46.801,
+   "lon": 10.531
+  },
+  {
+   "name": "Abtei Marienberg",
+   "he": "מנזר מריאנברג",
+   "kind": "landmark",
+   "lat": 46.7062,
+   "lon": 10.5205
+  },
+  {
+   "name": "Fürstenburg",
+   "he": "מצודת פירסטנבורג",
+   "kind": "landmark",
+   "lat": 46.7071,
+   "lon": 10.5259
+  },
+  {
+   "name": "Schöneben Hütte",
+   "he": "סקיהאוס שנבן",
+   "kind": "food",
+   "lat": 46.8044,
+   "lon": 10.4892
+  },
+  {
+   "name": "Haideralm",
+   "he": "היידראלם 2120",
+   "kind": "food",
+   "lat": 46.7615,
+   "lon": 10.5044
+  },
+  {
+   "name": "Plantapatschhütte",
+   "he": "פלנטפאץ' הוטה – ואטלס",
+   "kind": "food",
+   "lat": 46.70752,
+   "lon": 10.49225
+  },
+  {
+   "name": "Höferalm",
+   "he": "הפראלם",
+   "kind": "food",
+   "lat": 46.7032,
+   "lon": 10.49671
+  },
+  {
+   "name": "Spielesee Watles",
+   "he": "אגם המשחקים – ואטלס",
+   "kind": "landmark",
+   "lat": 46.7069,
+   "lon": 10.4922
+  },
+  {
+   "name": "Snowpark Schöneben",
+   "he": "סנופארק שנבן",
+   "kind": "landmark",
+   "lat": 46.79851,
+   "lon": 10.49229
+  },
+  {
+   "name": "Snowpark Watles",
+   "he": "סנופארק ואטלס",
+   "kind": "landmark",
+   "lat": 46.71708,
+   "lon": 10.48819
+  },
+  {
+   "name": "St. Nikolaus Rojen",
+   "he": "כנסיית סנט ניקולאוס – רויין",
+   "kind": "landmark",
+   "lat": 46.80548,
+   "lon": 10.47693
+  },
+  {
+   "name": "Schlössl am See",
+   "he": "הטירה הקטנה על האגם",
+   "kind": "landmark",
+   "lat": 46.82782,
+   "lon": 10.51119
+  },
+  {
+   "name": "Haidersee",
+   "he": "היידרזה",
+   "kind": "landmark",
+   "lat": 46.75,
+   "lon": 10.53333
+  },
+  {
+   "name": "Watles",
+   "he": "ואטלס 2555",
+   "kind": "peak",
+   "lat": 46.72413,
+   "lon": 10.48704
+  },
+  {
+   "name": "Elferspitze",
+   "he": "אלפרשפיצה 2926",
+   "kind": "peak",
+   "lat": 46.77648,
+   "lon": 10.48752
+  },
+  {
+   "name": "Zwölferspitze",
+   "he": "צוולפרשפיצה 2783",
+   "kind": "peak",
+   "lat": 46.78195,
+   "lon": 10.48068
+  },
+  {
+   "name": "Endkopf",
+   "he": "אנדקופף 2652",
+   "kind": "peak",
+   "lat": 46.79361,
+   "lon": 10.565
+  }
+ ],
+ "parts": [
+  {
+   "name": "Schöneben – Haideralm",
+   "he": "שנבן – היידראלם",
+   "lat": 46.788,
+   "lon": 10.505,
+   "km": 8,
+   "also": [
+    "Belpiano",
+    "Reschen",
+    "Resia",
+    "Malga San Valentino"
+   ]
+  },
+  {
+   "name": "Watles",
+   "he": "ואטלס",
+   "lat": 46.709,
+   "lon": 10.496,
+   "km": 4,
+   "also": [
+    "Burgeis",
+    "Burgusio",
+    "Mals",
+    "Malles",
+    "Prämajur"
+   ]
+  }
+ ]
+}

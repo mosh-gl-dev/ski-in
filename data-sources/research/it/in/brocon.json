@@ -1,0 +1,139 @@
+{
+ "key": "brocon",
+ "id": "2310afb58467",
+ "title": "Lagorai – Passo Brocon",
+ "he": "לגוראי – פאסו ברוקון",
+ "km": 10.4,
+ "also": [
+  "Lagorai",
+  "Passo Brocon",
+  "Castello Tesino"
+ ],
+ "villages": [],
+ "web": "https://www.brocon.it/",
+ "middle": [
+  46.1054,
+  11.6609
+ ],
+ "heights_m": [
+  1595.1,
+  2043.4
+ ],
+ "box": {
+  "south": 46.0951,
+  "north": 46.1157,
+  "west": 11.6535,
+  "east": 11.6683
+ },
+ "lifts": [
+  {
+   "name": null,
+   "ref": "A",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1184,
+   "from_m": 1612,
+   "to_m": 1908,
+   "a": [
+    46.11482,
+    11.65977
+   ],
+   "b": [
+    46.10485,
+    11.65442
+   ]
+  },
+  {
+   "name": null,
+   "ref": "B",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 933,
+   "from_m": 1702,
+   "to_m": 2043,
+   "a": [
+    46.09906,
+    11.6676
+   ],
+   "b": [
+    46.09673,
+    11.656
+   ]
+  },
+  {
+   "name": null,
+   "ref": "C",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 532,
+   "from_m": 1706,
+   "to_m": 1853,
+   "a": [
+    46.10518,
+    11.66684
+   ],
+   "b": [
+    46.10457,
+    11.66001
+   ]
+  },
+  {
+   "name": null,
+   "ref": "G",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 184,
+   "from_m": 1620,
+   "to_m": 1663,
+   "a": [
+    46.11442,
+    11.66109
+   ],
+   "b": [
+    46.11277,
+    11.66116
+   ]
+  },
+  {
+   "name": null,
+   "ref": "F",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 137,
+   "from_m": 1597,
+   "to_m": 1615,
+   "a": [
+    46.11571,
+    11.66259
+   ],
+   "b": [
+    46.11515,
+    11.661
+   ]
+  }
+ ],
+ "runs": [
+  "1 Campo Scuola (novice)",
+  "11 Prisco (intermediate)",
+  "13 Laresè (intermediate)",
+  "14 Valfontane (intermediate)",
+  "15 Malga (easy)",
+  "2 Piloni (intermediate)",
+  "3 Bosco (intermediate)",
+  "4 Matusa (easy)",
+  "5 - Strafaiole (advanced)",
+  "6 Paradiso (easy)",
+  "7 - Paradiso (variante) (intermediate)",
+  "8 Monte Rosso (intermediate)"
+ ]
+}

@@ -1,0 +1,634 @@
+{
+ "_about": "Haute Maurienne Vanoise: what was seen on photos, on the aerial and in the news. Sources: data-sources/research/fr/out/haute_maurienne.json",
+ "lifts": {
+  "Ramasse": {
+   "he": "רמאס",
+   "station": [
+    "stationHood",
+    "#a8703c"
+   ]
+  },
+  "Vieux Moulin": {
+   "he": "וייה מולן",
+   "colour": "#23272e",
+   "station": [
+    "stationHood",
+    "#1f6fb0"
+   ]
+  },
+  "Arrondaz": {
+   "he": "ארונדאז",
+   "colour": "#3a3c40",
+   "station": [
+    "stationHood",
+    "#8e4f2e"
+   ]
+  },
+  "Arcellins": {
+   "he": "ארסלן",
+   "station": [
+    "stationHood",
+    "#26292e"
+   ]
+  },
+  "Grand Jeu": {
+   "he": "גראן ז'ה",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#b98850"
+   ]
+  },
+  "Arcelle": {
+   "he": "ארסל",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#3f2b27"
+   ]
+  },
+  "Turra": {
+   "he": "טורה",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#b07c45"
+   ]
+  },
+  "Armoise": {
+   "he": "ארמואז",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#8a4a2c"
+   ]
+  },
+  "TSD6 Grand Coin": {
+   "he": "גראן קואן",
+   "bubble": false
+  },
+  "Repose": {
+   "he": "רפוז",
+   "station": [
+    "stationHood",
+    "#3b4145"
+   ]
+  },
+  "Roches Blanches": {
+   "he": "רוש בלאנש",
+   "station": [
+    "stationHood",
+    "#2c2c2d"
+   ]
+  },
+  "Mélézet": {
+   "he": "מלזה",
+   "colour": "#3b3d42",
+   "station": [
+    "stationBox",
+    "#2d3238"
+   ]
+  },
+  "Girarde": {
+   "he": "ז'ירארד",
+   "station": [
+    "stationHood",
+    "#a4622f"
+   ]
+  },
+  "Punta Bagna": {
+   "he": "פונטה באנייה",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#8e4f2e"
+   ]
+  },
+  "Arlette": {
+   "he": "ארלט"
+  },
+  "Solert": {
+   "he": "סולר",
+   "bubble": false
+  },
+  "Mont Cenis": {
+   "he": "מון סני"
+  },
+  "Norma II": {
+   "he": "נורמה 2"
+  },
+  "Plan Sec": {
+   "he": "פלאן סק"
+  },
+  "Met": {
+   "he": "מט"
+  },
+  "Colomba": {
+   "he": "קולומבה",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#1e5c4a"
+   ]
+  },
+  "Plan Cardinal": {
+   "he": "פלאן קרדינאל"
+  },
+  "Pont des Chèvres": {
+   "he": "פון דה שבר"
+  },
+  "Carrelet": {
+   "he": "קארלה"
+  },
+  "Sources": {
+   "he": "סורס"
+  },
+  "Tannes": {
+   "he": "טאן"
+  },
+  "Fournache": {
+   "he": "פורנאש"
+  },
+  "Petit Vallon": {
+   "he": "פטי ואלון"
+  },
+  "Éterlou": {
+   "he": "אטרלו"
+  },
+  "Féma": {
+   "he": "פמה"
+  },
+  "Charmasson": {
+   "he": "שארמאסון"
+  },
+  "Val Cenis le Haut": {
+   "he": "ואל סני לה או",
+   "colour": "#b3bbbf",
+   "station": [
+    "stationHood",
+    "#5a3a2d"
+   ]
+  },
+  "Clot": {
+   "he": "קלו"
+  },
+  "Envers du Col": {
+   "he": "אנבר דו קול",
+   "bubble": false
+  },
+  "Granges": {
+   "he": "גראנז'"
+  },
+  "Pré Novel": {
+   "he": "פרה נובל"
+  },
+  "Mélèzes": {
+   "he": "מלז"
+  },
+  "Essarts": {
+   "he": "אסאר"
+  },
+  "Plan des Champs": {
+   "he": "פלאן דה שאן"
+  },
+  "Saint-Pierre": {
+   "he": "סן פייר"
+  },
+  "Challe": {
+   "he": "שאל"
+  },
+  "Saint-Joseph": {
+   "he": "סן ז'וזף"
+  },
+  "Fontaine aux Oiseaux": {
+   "he": "פונטן או וואזו"
+  },
+  "Buffa": {
+   "he": "בופה"
+  },
+  "Pont Noir": {
+   "he": "פון נואר"
+  }
+ },
+ "walls": [
+  "#d8ccb2",
+  "#b3a68f",
+  "#8a5534",
+  "#a3663c",
+  "#e2d9c6",
+  "#a89b86",
+  "#6f4a35"
+ ],
+ "roofs": [
+  "#77797b",
+  "#8b8a86",
+  "#9c9a94",
+  "#8a7765",
+  "#8f9a9b"
+ ],
+ "palettes": [
+  {
+   "name": "Valfréjus",
+   "lat": 45.1738,
+   "lon": 6.6528,
+   "km": 0.45,
+   "walls": [
+    "#8a5534",
+    "#d9c8a8",
+    "#a06a40",
+    "#c9b48e",
+    "#6f452d"
+   ],
+   "roofs": [
+    "#8b9aa0",
+    "#7a8488",
+    "#9aa19f"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Valfréjus, the chalets of Le Charmaix",
+   "lat": 45.1727,
+   "lon": 6.6552,
+   "km": 0.22,
+   "walls": [
+    "#8a5534",
+    "#7a4a2f",
+    "#cdbfa6",
+    "#a8754a"
+   ],
+   "roofs": [
+    "#7d7f7e",
+    "#969590",
+    "#6b6c6c"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "La Norma",
+   "lat": 45.2012,
+   "lon": 6.6955,
+   "km": 0.4,
+   "walls": [
+    "#8c5432",
+    "#a3663c",
+    "#c9b491",
+    "#71452e",
+    "#d6c7a9"
+   ],
+   "roofs": [
+    "#8f9a9b",
+    "#7c7f80",
+    "#a4a49d"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "La Norma, the chalets",
+   "lat": 45.2022,
+   "lon": 6.7005,
+   "km": 0.22,
+   "walls": [
+    "#7c4c30",
+    "#93603c",
+    "#6a412b",
+    "#b98a5c"
+   ],
+   "roofs": [
+    "#6f6c69",
+    "#85827c",
+    "#5f5b58"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Aussois, the old village",
+   "lat": 45.2275,
+   "lon": 6.7418,
+   "km": 0.3,
+   "walls": [
+    "#d8c9a9",
+    "#b9a98c",
+    "#e3d9c4",
+    "#a89a82",
+    "#cfae83"
+   ],
+   "roofs": [
+    "#77797b",
+    "#8b8c8c",
+    "#9c9a94",
+    "#6a6460"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Aussois, foot of the slopes",
+   "lat": 45.2316,
+   "lon": 6.742,
+   "km": 0.25,
+   "walls": [
+    "#b27a48",
+    "#d9cbae",
+    "#94603a",
+    "#e2d8c2"
+   ],
+   "roofs": [
+    "#8e8e8a",
+    "#a3a19a",
+    "#77756f"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Lanslebourg",
+   "lat": 45.2852,
+   "lon": 6.8785,
+   "km": 0.6,
+   "walls": [
+    "#e2d8c3",
+    "#d8c3a0",
+    "#c9b091",
+    "#efe8da",
+    "#b58e6e",
+    "#a39884"
+   ],
+   "roofs": [
+    "#77797b",
+    "#8b8a86",
+    "#8a7765",
+    "#9a9c9d"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Lanslevillard",
+   "lat": 45.2905,
+   "lon": 6.9135,
+   "km": 0.45,
+   "walls": [
+    "#cfc4ad",
+    "#a89b86",
+    "#8a5f41",
+    "#e2d9c6",
+    "#6f4a35"
+   ],
+   "roofs": [
+    "#83827e",
+    "#95938c",
+    "#74716c"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Lanslevillard, the residences",
+   "lat": 45.2886,
+   "lon": 6.9045,
+   "km": 0.28,
+   "walls": [
+    "#5a3b2c",
+    "#d8ccb2",
+    "#7a4c34",
+    "#c5b08a"
+   ],
+   "roofs": [
+    "#b1aca1",
+    "#9b978e",
+    "#c4bfb3"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Termignon",
+   "lat": 45.2773,
+   "lon": 6.8168,
+   "km": 0.3,
+   "walls": [
+    "#d8ccb5",
+    "#b3a68f",
+    "#9b7a59",
+    "#e5dccb"
+   ],
+   "roofs": [
+    "#6f7479",
+    "#85878a",
+    "#98938a",
+    "#7f6f60"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Termignon, the residences by the lifts",
+   "lat": 45.2748,
+   "lon": 6.8163,
+   "km": 0.17,
+   "walls": [
+    "#a5552f",
+    "#b5683b",
+    "#8c4628",
+    "#c98a56"
+   ],
+   "roofs": [
+    "#b98a66",
+    "#a97a58",
+    "#c49c7a"
+   ],
+   "style": "balcony"
+  }
+ ],
+ "places": [
+  {
+   "name": "Fort Victor-Emmanuel",
+   "he": "מבצר ויקטור עמנואל · מצודות אסיון",
+   "kind": "landmark",
+   "lat": 45.21195,
+   "lon": 6.73604
+  },
+  {
+   "name": "Fort Marie-Christine",
+   "he": "מבצר מארי כריסטין · אוסואה",
+   "kind": "landmark",
+   "lat": 45.2216,
+   "lon": 6.73468
+  },
+  {
+   "name": "Redoute Marie-Thérèse",
+   "he": "מבצר מארי תרז · צורת פרסה",
+   "kind": "landmark",
+   "lat": 45.20836,
+   "lon": 6.73561
+  },
+  {
+   "name": "Passerelle du Diable",
+   "he": "גשר השטן · מעל קניון הארק",
+   "kind": "landmark",
+   "lat": 45.21024,
+   "lon": 6.73884
+  },
+  {
+   "name": "Monolithe de Sardières",
+   "he": "המונולית של סרדייר · מחט סלע של 93 מטר",
+   "kind": "landmark",
+   "lat": 45.2478,
+   "lon": 6.76827
+  },
+  {
+   "name": "Lac du Mont-Cenis",
+   "he": "אגם מון סני",
+   "kind": "landmark",
+   "lat": 45.23696,
+   "lon": 6.92602
+  },
+  {
+   "name": "Col du Mont-Cenis",
+   "he": "מעבר מון סני 2081",
+   "kind": "landmark",
+   "lat": 45.25985,
+   "lon": 6.90083
+  },
+  {
+   "name": "Pyramide du Mont-Cenis",
+   "he": "הפירמידה של מון סני · כנסייה ומוזאון",
+   "kind": "landmark",
+   "lat": 45.23952,
+   "lon": 6.95082
+  },
+  {
+   "name": "La Canopée des Cimes",
+   "he": "לה קנופה דה סים · מרפסת עגולה בגובה 2800",
+   "kind": "landmark",
+   "lat": 45.26017,
+   "lon": 6.93286
+  },
+  {
+   "name": "Vanoise Expérience",
+   "he": "ונואז אקספריאנס · גשר עץ ומגדל תצפית",
+   "kind": "landmark",
+   "lat": 45.27135,
+   "lon": 6.8473
+  },
+  {
+   "name": "L'Escargot",
+   "he": "אסקרגו · המסלול הירוק הארוך באירופה, 10 ק\"מ",
+   "kind": "landmark",
+   "lat": 45.26835,
+   "lon": 6.89845
+  },
+  {
+   "name": "Chalet La Féma",
+   "he": "שאלה לה פמה",
+   "kind": "food",
+   "lat": 45.27477,
+   "lon": 6.92311
+  },
+  {
+   "name": "La Ranôva",
+   "he": "לה ראנובה · מסעדה בגובה 2200",
+   "kind": "food",
+   "lat": 45.2761,
+   "lon": 6.93112
+  },
+  {
+   "name": "Augustin's Alpage",
+   "he": "אוגוסטן · מסעדה על המסלול",
+   "kind": "food",
+   "lat": 45.27002,
+   "lon": 6.91018
+  },
+  {
+   "name": "Rock'Fuge",
+   "he": "רוק פוז' · מסעדה ברפלה דה קאנון",
+   "kind": "food",
+   "lat": 45.27144,
+   "lon": 6.84801
+  },
+  {
+   "name": "Le Montana",
+   "he": "לה מונטנה · מסעדה בגובה 2150",
+   "kind": "food",
+   "lat": 45.24834,
+   "lon": 6.73451
+  },
+  {
+   "name": "Peyra Levrousa",
+   "he": "פיירה לברוזה · מסעדה בגובה 2300",
+   "kind": "food",
+   "lat": 45.25045,
+   "lon": 6.73412
+  },
+  {
+   "name": "L'Éterlou",
+   "he": "לה אטרלו · מסעדה בראש רכבל מלזה",
+   "kind": "food",
+   "lat": 45.18873,
+   "lon": 6.70044
+  },
+  {
+   "name": "Punta Bagna, le restaurant",
+   "he": "פונטה באנייה · מסעדה בגובה 2700",
+   "kind": "food",
+   "lat": 45.1441,
+   "lon": 6.67035
+  },
+  {
+   "name": "Notre-Dame du Charmaix",
+   "he": "נוטרדאם דו שארמה · כנסייה על גשר בסלע",
+   "kind": "landmark",
+   "lat": 45.17802,
+   "lon": 6.65789
+  },
+  {
+   "name": "Ancienne église de Lanslebourg",
+   "he": "הכנסייה העתיקה · המגדל של לאנלבור",
+   "kind": "landmark",
+   "lat": 45.28568,
+   "lon": 6.87525
+  },
+  {
+   "name": "Gare de Modane",
+   "he": "תחנת הרכבת מודאן · רכבות לפריז ולמילאנו",
+   "kind": "landmark",
+   "lat": 45.19353,
+   "lon": 6.65908
+  },
+  {
+   "name": "Plan d'Amont",
+   "he": "אגם פלאן ד'אמון",
+   "kind": "landmark",
+   "lat": 45.25891,
+   "lon": 6.71912
+  },
+  {
+   "name": "Dent Parrachée",
+   "he": "דאן פאראשה 3697",
+   "kind": "peak",
+   "lat": 45.28905,
+   "lon": 6.75619
+  },
+  {
+   "name": "Aiguille de Scolette",
+   "he": "אגוי דה סקולט 3506",
+   "kind": "peak",
+   "lat": 45.15995,
+   "lon": 6.76775
+  }
+ ],
+ "he": {
+  "Lanslebourg-Mont-Cenis": "לאנלבור מון סני",
+  "Lanslebourg": "לאנלבור",
+  "Lanslevillard": "לאנלווילאר",
+  "Termignon": "טרמיניון",
+  "Sollières-Sardières": "סולייר סרדייר",
+  "Sardières": "סרדייר",
+  "Bramans": "בראמאן",
+  "Aussois": "אוסואה",
+  "Modane": "מודאן",
+  "Avrieux": "אבריו",
+  "Villarodin-Bourget": "וילארודן בורז'ה",
+  "Valfréjus": "ואלפרז'וס",
+  "La Norma": "לה נורמה",
+  "Le Charmaix": "לה שארמה",
+  "Fourneaux": "פורנו",
+  "Val-Cenis": "ואל סני",
+  "Val Cenis": "ואל סני"
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "_about": "Facades seen on photos; sources in data-sources/research/it/out/ortler.json",
+ "houses": [
+  {
+   "name": "Schaubachhütte",
+   "lat": 46.49055,
+   "lon": 10.59733,
+   "floors": 3,
+   "wall": "#d99a83",
+   "roof": "gable",
+   "roofc": "#7c4f43",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Livrio hotel",
+   "lat": 46.51285,
+   "lon": 10.46698,
+   "floors": 5,
+   "wall": "#5a4a3f",
+   "roof": "flat",
+   "roofc": "#7c7b79",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Rifugio Garibaldi",
+   "lat": 46.5306,
+   "lon": 10.45272,
+   "floors": 3,
+   "wall": "#7c5a4b",
+   "roof": "flat",
+   "roofc": "#8a8178",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "naturatrafoi",
+   "lat": 46.5501,
+   "lon": 10.5091,
+   "floors": 1,
+   "wall": "#4d4d4e",
+   "roof": "flat",
+   "roofc": "#7d7c7b",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Furkelhütte",
+   "lat": 46.5699,
+   "lon": 10.50485,
+   "floors": 2,
+   "wall": "#8a6547",
+   "roof": "gable",
+   "roofc": "#55524f",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Tibethütte",
+   "lat": 46.5275,
+   "lon": 10.45592,
+   "floors": 2,
+   "wall": "#8a857c",
+   "roof": "hip",
+   "roofc": "#4b443f",
+   "style": "glass",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "St. Gertraud Sulden",
+   "church": true,
+   "lat": 46.52718,
+   "lon": 10.58422,
+   "wall": "#e3ddcf",
+   "roofc": "#8b8882",
+   "eaves": 9,
+   "pitch": 1.2,
+   "towers": [
+    {
+     "w": 4.5,
+     "h": 20,
+     "cap": "spire",
+     "caph": 9,
+     "capc": "#8b8882",
+     "lat": 46.52727,
+     "lon": 10.58443
+    }
+   ]
+  }
+ ]
+}

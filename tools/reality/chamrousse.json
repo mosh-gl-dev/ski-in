@@ -1,0 +1,278 @@
+{
+ "_about": "Chamrousse: what was seen on photos and the IGN aerial. Sources: data-sources/research/fr/out/chamrousse.json",
+ "lifts": {
+  "La Croix": {
+   "he": "לה קרואה",
+   "seats": 10,
+   "colour": "#b3222b",
+   "station": [
+    "stationHood",
+    "#a0562f"
+   ]
+  },
+  "Bérangère": {
+   "he": "ברנז'ר",
+   "seats": 6,
+   "station": [
+    "stationHood",
+    "#17191c"
+   ]
+  },
+  "Écrin": {
+   "he": "אקרן",
+   "seats": 6,
+   "station": [
+    "stationHood",
+    "#9a5630"
+   ]
+  },
+  "Casserousse": {
+   "he": "קסרוס",
+   "seats": 6
+  },
+  "Schuss des Dames": {
+   "he": "שוס דה דאם"
+  },
+  "Amoureux": {
+   "he": "אמורה",
+   "seats": 4,
+   "station": [
+    "stationHood",
+    "#c9ced3"
+   ]
+  },
+  "Gaboureaux": {
+   "he": "גבורו",
+   "seats": 4,
+   "station": [
+    "stationHood",
+    "#d9d4cb"
+   ]
+  },
+  "Bachat-Bouloud": {
+   "he": "באשה-בולו",
+   "seats": 4
+  },
+  "Lacs Robert": {
+   "he": "לאק רובר",
+   "seats": 4
+  },
+  "Perche": {
+   "he": "פרש"
+  },
+  "Aiguille": {
+   "he": "אגווי"
+  },
+  "Croisette": {
+   "he": "קרואזט"
+  },
+  "Infernet": {
+   "he": "אנפרנה"
+  },
+  "Totem 1": {
+   "he": "טוטם 1"
+  },
+  "Totem 2": {
+   "he": "טוטם 2"
+  },
+  "Lauze": {
+   "he": "לוז"
+  },
+  "Arselle": {
+   "he": "ארסל"
+  },
+  "Roche Béranger": {
+   "he": "רוש ברנז'ה"
+  }
+ },
+ "walls": [
+  "#e6e1d6",
+  "#d8d2c6",
+  "#b9b5ac",
+  "#c98a4a",
+  "#8c5a36",
+  "#5c4232",
+  "#efece4"
+ ],
+ "roofs": [
+  "#9b9a96",
+  "#6f7780",
+  "#54606e",
+  "#7f8890",
+  "#b9b7b1"
+ ],
+ "palettes": [
+  {
+   "name": "Recoin 1650",
+   "lat": 45.1256,
+   "lon": 5.8765,
+   "km": 0.45,
+   "walls": [
+    "#e6e1d6",
+    "#d3cdc2",
+    "#b9b5ac",
+    "#a56a40",
+    "#efece4"
+   ],
+   "roofs": [
+    "#8f9194",
+    "#5a6675",
+    "#a9a7a1"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Roche Béranger 1750",
+   "lat": 45.1105,
+   "lon": 5.8757,
+   "km": 0.55,
+   "walls": [
+    "#dedad0",
+    "#b4b0a8",
+    "#c98a4a",
+    "#6a4a35",
+    "#efece4"
+   ],
+   "roofs": [
+    "#a8a69f",
+    "#8f9194",
+    "#5f6b79"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Villages du Bachat 1700",
+   "lat": 45.1027,
+   "lon": 5.88,
+   "km": 0.35,
+   "walls": [
+    "#a9773f",
+    "#8c5f35",
+    "#6b4a30",
+    "#c0aa8c"
+   ],
+   "roofs": [
+    "#b2b0aa",
+    "#9b9a96"
+   ],
+   "style": "timber",
+   "flat": true
+  }
+ ],
+ "places": [
+  {
+   "name": "Croix de Chamrousse",
+   "he": "קרואה דה שמרוס 2250",
+   "kind": "peak",
+   "lat": 45.125839,
+   "lon": 5.902638
+  },
+  {
+   "name": "Restaurant La Croix de Chamrousse",
+   "he": "מסעדת הפסגה",
+   "kind": "food",
+   "lat": 45.125577,
+   "lon": 5.903029
+  },
+  {
+   "name": "La Croisette",
+   "he": "לה קרואזט",
+   "kind": "food",
+   "lat": 45.111707,
+   "lon": 5.880936
+  },
+  {
+   "name": "La Taverne du Gaulois",
+   "he": "טברן דו גולואה",
+   "kind": "food",
+   "lat": 45.10986,
+   "lon": 5.876306
+  },
+  {
+   "name": "Les Gaboureaux",
+   "he": "לה גבורו",
+   "kind": "food",
+   "lat": 45.12597,
+   "lon": 5.87837
+  },
+  {
+   "name": "Église du Saint-Esprit",
+   "he": "כנסיית סן-אספרי",
+   "kind": "landmark",
+   "lat": 45.108446,
+   "lon": 5.874509
+  },
+  {
+   "name": "Patinoire de Chamrousse",
+   "he": "משטח ההחלקה",
+   "kind": "landmark",
+   "lat": 45.124515,
+   "lon": 5.877999
+  },
+  {
+   "name": "Lac Achard",
+   "he": "לאק אשאר",
+   "kind": "landmark",
+   "lat": 45.113957,
+   "lon": 5.901659
+  },
+  {
+   "name": "Lacs Robert",
+   "he": "לאק רובר",
+   "kind": "landmark",
+   "lat": 45.131903,
+   "lon": 5.914237
+  },
+  {
+   "name": "Recoin",
+   "he": "רקואן 1650",
+   "kind": "village",
+   "lat": 45.125265,
+   "lon": 5.875248
+  },
+  {
+   "name": "Roche Béranger",
+   "he": "רוש ברנז'ה 1750",
+   "kind": "village",
+   "lat": 45.11069,
+   "lon": 5.875243
+  },
+  {
+   "name": "Villages du Bachat",
+   "he": "באשה 1700",
+   "kind": "village",
+   "lat": 45.103162,
+   "lon": 5.88109
+  },
+  {
+   "name": "Grand Van",
+   "he": "גראן ואן 2448",
+   "kind": "peak",
+   "lat": 45.130908,
+   "lon": 5.930794
+  },
+  {
+   "name": "Grand Sorbier",
+   "he": "גראן סורבייה 2526",
+   "kind": "peak",
+   "lat": 45.133922,
+   "lon": 5.933858
+  },
+  {
+   "name": "Lac Luitel",
+   "he": "לאק לואיטל",
+   "kind": "landmark",
+   "lat": 45.090807,
+   "lon": 5.848166
+  }
+ ],
+ "he": {
+  "Chamrousse": "שמרוס",
+  "Livet-Et-Gavet": "ליווה-א-גאווה",
+  "Saint-Martin-d'Uriage": "סן-מרטן-ד'אוריאז'",
+  "Séchilienne": "סשיליאן",
+  "Vaulnaveys-le-Haut": "וולנאווה-לה-או"
+ }
+}

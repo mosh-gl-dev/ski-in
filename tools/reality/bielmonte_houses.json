@@ -1,0 +1,29 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/bielmonte.json). Every point lies inside the outline of OpenStreetMap.",
+ "houses": [
+  {
+   "name": "Long block, Alpe di Mera",
+   "lat": 45.74601,
+   "lon": 8.08906,
+   "floors": 7,
+   "wall": "#4a3327",
+   "roof": "gable",
+   "roofc": "#4b4b4e",
+   "style": "balcony",
+   "tower": null,
+   "bays": 16
+  },
+  {
+   "name": "Albergo Bucaneve",
+   "lat": 45.66206,
+   "lon": 8.0891,
+   "floors": 4,
+   "wall": "#3d2c22",
+   "roof": "gable",
+   "roofc": "#4b4b4e",
+   "style": "timber",
+   "tower": null,
+   "bays": 10
+  }
+ ]
+}

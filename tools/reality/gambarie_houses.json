@@ -1,0 +1,17 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/gambarie.json); points on the aerial photo.",
+ "houses": [
+  {
+   "name": "Hotel Centrale",
+   "lat": 38.16705,
+   "lon": 15.83614,
+   "floors": 5,
+   "wall": "#7a4a35",
+   "roof": "flat",
+   "roofc": "#4a403a",
+   "style": "glass",
+   "tower": null,
+   "bays": 0
+  }
+ ]
+}

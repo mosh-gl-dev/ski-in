@@ -1,0 +1,99 @@
+{
+ "key": "metabief",
+ "status": "open",
+ "status_note": "season 2026/27: foot of the resort opens on 19 December 2026, closing 14 March 2027; Métabief runs the Métabief and Super-Longevilles sides, the third side (Piquemiette) is shut since 2024; Les Fourgs and Entre-les-Fourgs are separate village hills (Les Fourgs announces 25 December 2026 - 21 March 2027)",
+ "official_km": 26,
+ "official_lifts": 12,
+ "map_errors": [
+  "The two unnamed drag lifts at 46.76096,6.41137 and 46.76198,6.41203 are the village hill of Entre-les-Fourgs (Jougne), run by an association; nothing found on its season 2026/27",
+  "Piquemiette sector (chairs Chamois, Piquemiette, Roches; drags Signal, Mini-Pique) is out of service since 2024 and rightly absent from the dossier; whether the towers were taken down was not found",
+  "The map has the name Berche on two lifts: a drag (46.76763,6.35677) and a 3-seat chair (46.76661,6.35805); both run",
+  "Official bulletin has a blue piste Chevreuil (Super-Longevilles) which the map does not name"
+ ],
+ "signature": [
+  "Cliff of the Mont d'Or: white limestone wall facing Switzerland, 46.729-46.742,6.356-6.362, summit 1463 m (terrain, not a model)",
+  "Reservoir lake of the Morond: about 46.7459,6.3565, kidney-shaped, turquoise with a pale rim, some 200 m long",
+  "Four bent apartment bars with dark grey roofs round two swimming pools: 46.7696,6.3543, 60 m long each",
+  "Luge des Cimes: rail toboggan 46.7668,6.3577 up to about 46.7627,6.3595"
+ ],
+ "facts": [
+  {
+   "about": "Morond",
+   "what": "Leitner 2005, detachable 6 seats, no bubble; grey rounded hood with black glass and the red words Le Morond",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-3699.html"
+  },
+  {
+   "about": "Paradis",
+   "what": "Poma 1980, fixed 3 seats; light grey hood hung in a black A-shaped steel frame",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-7914.html"
+  },
+  {
+   "about": "Berche",
+   "what": "Poma 1980, fixed 3 seats, glass-and-grey hood on an A frame; the drag Berche beside it is Montagner 1970",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8496.html"
+  },
+  {
+   "about": "Troupezy",
+   "what": "Poma 1982, fixed 3 seats, runs",
+   "seen": "text",
+   "url": "https://www.remontees-mecaniques.net/bdd/station-metabief-63.html"
+  },
+  {
+   "about": "All lifts and pistes",
+   "what": "12 lifts, 26 pistes of 2026/27 with colours; same as the map",
+   "seen": "text",
+   "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=metabief&lang=fr"
+  },
+  {
+   "about": "Piste map",
+   "what": "winter 2024/25, after the closing of Piquemiette",
+   "seen": "text",
+   "url": "https://www.macommune.info/wp-content/uploads/2019/03/plandespistes24-25-20240930-web.jpg"
+  },
+  {
+   "about": "Métabief",
+   "what": "26 km, opening times 19 December 2026 - 14 March 2027",
+   "seen": "text",
+   "url": "https://www.station-metabief.com/fr/horaires"
+  },
+  {
+   "about": "Piquemiette",
+   "what": "closed in 2024 by the Syndicat Mixte du Mont d'Or",
+   "seen": "text",
+   "url": "https://www.connaissancedesenergies.org/afp/climat-une-station-du-jura-ferme-30-de-son-domaine-skiable-240920-0"
+  },
+  {
+   "about": "Long dark hall at the foot of the Prés-Midi lifts",
+   "what": "two-storey dark boarded hall with low roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-7920.html"
+  },
+  {
+   "about": "Métabief résidences",
+   "what": "pale walls, dark wooden balconies, dark flat-pitched roofs (old postcard; roofs on the aerial)",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-7920.html"
+  },
+  {
+   "about": "Chalet des téléskis d'Entre-les-Fourgs",
+   "what": "two-tone wooden hut, wide low gable",
+   "seen": "photo",
+   "url": "https://en.montagnes-du-jura.fr/cross-country-skiing-lessons/teleskis-dentre-les-fourgs-jougne"
+  },
+  {
+   "about": "Rangs, Meuse, Les Fourgs",
+   "what": "Montaz Mautino 1981 and Poma 1966 drags, blue-green towers, in service",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8971.html"
+  },
+  {
+   "about": "Lac du Morond",
+   "what": "turquoise reservoir with a pale rim",
+   "seen": "photo",
+   "url": "https://www.station-metabief.com/"
+  }
+ ]
+}

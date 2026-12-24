@@ -1,0 +1,77 @@
+{
+ "_about": "Facades seen on photos; sources in data-sources/research/it/out/ahrntal.json",
+ "houses": [
+  {
+   "name": "Amonti Wellnessresort",
+   "lat": 46.99516,
+   "lon": 11.97685,
+   "floors": 5,
+   "wall": "#6a5037",
+   "roof": "flat",
+   "roofc": "#6f6a62",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Lunaris Wellnessresort",
+   "lat": 46.99525,
+   "lon": 11.97798,
+   "floors": 5,
+   "wall": "#5c4634",
+   "roof": "flat",
+   "roofc": "#5f5a53",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Sporthotel Klausberg",
+   "lat": 46.99608,
+   "lon": 11.98252,
+   "floors": 4,
+   "wall": "#f5f2ec",
+   "roof": "gable",
+   "roofc": "#7d5c4a",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hotel Alpin Royal",
+   "lat": 46.98886,
+   "lon": 11.96045,
+   "floors": 5,
+   "wall": "#efe3c8",
+   "roof": "hip",
+   "roofc": "#33383f",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hotel Alpenpalace",
+   "lat": 46.96262,
+   "lon": 11.92135,
+   "floors": 4,
+   "wall": "#eee6d6",
+   "roof": "hip",
+   "roofc": "#3f4044",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hotel Schwarzenstein",
+   "lat": 46.94845,
+   "lon": 11.91885,
+   "floors": 4,
+   "wall": "#5b4433",
+   "roof": "flat",
+   "roofc": "#a59a8a",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  }
+ ]
+}

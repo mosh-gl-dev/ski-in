@@ -1,0 +1,719 @@
+{
+ "_about": "What was found by hand about Cortina d'Ampezzo, San Vito and Misurina (winter 2026/27). Sources: data-sources/research/it/out/dolomiti~cortina.json",
+ "lifts": {
+  "Cortina – Mandres – Faloria": {
+   "he": "פלוריה",
+   "kind": "tram",
+   "seats": 50,
+   "colour": "#e6e9ea"
+  },
+  "Cortina Skyline (Son dei Prade - Cianzopè)": {
+   "he": "סקיילין (סון דיי פראדה – צ'אנצופה)",
+   "kind": "gondola",
+   "seats": 10,
+   "colour": "#1e1f2a",
+   "station": [
+    "stationHood",
+    "#20242a"
+   ]
+  },
+  "Cortina Skyline (Cianzopè - Bai de Dones)": {
+   "he": "סקיילין (צ'אנצופה – באי דה דונס)",
+   "kind": "gondola",
+   "seats": 10,
+   "colour": "#1e1f2a",
+   "station": [
+    "stationHood",
+    "#20242a"
+   ]
+  },
+  "Rio Gere - Son Forca": {
+   "he": "סון פורקה",
+   "kind": "bubble",
+   "seats": 4,
+   "colour": "#e9e8e2",
+   "station": [
+    "stationHood",
+    "#e6ebf0"
+   ]
+  },
+  "Bus Tofana": {
+   "he": "בוס טופאנה",
+   "kind": "bubble",
+   "seats": 4,
+   "colour": "#c9bfc2",
+   "station": [
+    "stationHood",
+    "#3b4046"
+   ]
+  },
+  "Col Drusciè - Ra Valles": {
+   "he": "רה ואלס",
+   "kind": "tram",
+   "seats": 80,
+   "colour": "#e06a1e"
+  },
+  "Ra Valles - Cima Tofana": {
+   "he": "צ'ימה טופאנה",
+   "kind": "tram",
+   "seats": 40,
+   "colour": "#d8321f"
+  },
+  "Fedare - Nuvolao": {
+   "he": "פדארה – נובולאו",
+   "kind": "chair",
+   "seats": 2
+  },
+  "Lacedel-Socrepes": {
+   "he": "סוקרפס",
+   "kind": "gondola",
+   "seats": 10,
+   "colour": "#2b2f36",
+   "station": [
+    "stationBox",
+    "#4a4038"
+   ]
+  },
+  "Col de Varda": {
+   "he": "קול דה וארדה",
+   "kind": "chair",
+   "seats": 2
+  },
+  "5 Torri": {
+   "he": "צ'ינקואה טורי",
+   "kind": "bubble",
+   "seats": 4,
+   "colour": "#c8cdce"
+  },
+  "Cortina - Colfiere": {
+   "he": "קורטינה – קולפיירה",
+   "kind": "gondola",
+   "seats": 10,
+   "colour": "#e0641e",
+   "station": [
+    "stationHood",
+    "#23262b"
+   ]
+  },
+  "Colfiere - Col Drusciè": {
+   "he": "קולפיירה – קול דרושיה",
+   "kind": "gondola",
+   "seats": 10,
+   "colour": "#24408e",
+   "station": [
+    "stationHood",
+    "#23262b"
+   ]
+  },
+  "Olympia": {
+   "he": "אולימפיה",
+   "kind": "chair",
+   "seats": 4,
+   "station": [
+    "stationHood",
+    "#ece9df"
+   ]
+  },
+  "Roncato - Festis (Tofana Express)": {
+   "he": "טופאנה אקספרס",
+   "kind": "chair",
+   "seats": 6,
+   "station": [
+    "stationHood",
+    "#4a4f56"
+   ]
+  },
+  "San Marco": {
+   "he": "סן מרקו",
+   "kind": "chair",
+   "seats": 2
+  },
+  "Pian de Ra Bigontina": {
+   "he": "פיאן דה רה ביגונטינה",
+   "kind": "chair",
+   "seats": 4,
+   "station": [
+    "stationHood",
+    "#e6ebf0"
+   ]
+  },
+  "Piè Tofana - Duca d'Aosta": {
+   "he": "דוקה ד'אאוסטה",
+   "kind": "chair",
+   "seats": 4,
+   "station": [
+    "stationHood",
+    "#ece9df"
+   ]
+  },
+  "Alpe Potor - Nuvolao": {
+   "he": "אבראו",
+   "kind": "chair",
+   "seats": 2
+  },
+  "Falzarego - Lagazuoi": {
+   "he": "לגאצואוי",
+   "kind": "tram",
+   "seats": 50,
+   "colour": "#c8242c",
+   "station": [
+    "stationBox",
+    "#6d6a66"
+   ]
+  },
+  "Vitelli": {
+   "he": "ויטלי",
+   "kind": "chair",
+   "seats": 4,
+   "station": [
+    "stationBox",
+    "#3a3d40"
+   ]
+  },
+  "Tambres": {
+   "he": "טמברס",
+   "kind": "chair",
+   "seats": 3
+  },
+  "Padeon": {
+   "he": "פדאון",
+   "kind": "chair",
+   "seats": 4,
+   "station": [
+    "stationHood",
+    "#e6ebf0"
+   ]
+  },
+  "Col Gallina": {
+   "he": "קול גאלינה",
+   "kind": "drag"
+  },
+  "Duca d'Aosta - Forcella Pomedes": {
+   "he": "פומדס",
+   "kind": "chair",
+   "seats": 3
+  },
+  "La Loita": {
+   "he": "לה לויטה",
+   "kind": "drag"
+  },
+  "Rio Gere - Pian de Ra Bigontina": {
+   "he": "ריו ג'רה",
+   "kind": "chair",
+   "seats": 3
+  },
+  "Donarié": {
+   "he": "דונרייה",
+   "kind": "drag"
+  },
+  "Cacciatori": {
+   "he": "קצ'אטורי",
+   "kind": "chair",
+   "seats": 2
+  },
+  "Tondi di Faloria": {
+   "he": "טונדי",
+   "kind": "drag"
+  },
+  "Falzarego": {
+   "he": "פלצארגו",
+   "kind": "chair",
+   "seats": 3
+  },
+  "Croda Negra": {
+   "he": "קרודה נגרה",
+   "kind": "chair",
+   "seats": 2
+  },
+  "Baby Socrepes": {
+   "he": "בייבי סוקרפס",
+   "kind": "chair",
+   "seats": 2
+  }
+ },
+ "walls": [
+  "#efeade",
+  "#e6d8b4",
+  "#f0ece2",
+  "#8a5a3a",
+  "#6b4630",
+  "#c7beae",
+  "#b98a5c"
+ ],
+ "roofs": [
+  "#4b4038",
+  "#5d554e",
+  "#6f7880",
+  "#8f9aa1",
+  "#7d4a3a"
+ ],
+ "palettes": [
+  {
+   "name": "Pocol",
+   "lat": 46.5246,
+   "lon": 12.1146,
+   "km": 0.4,
+   "walls": [
+    "#f0ece2",
+    "#e3e0d9",
+    "#8a5a3a",
+    "#6b4630"
+   ],
+   "roofs": [
+    "#4b4038",
+    "#868d93",
+    "#5d554e"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Cortina, villages around",
+   "lat": 46.54,
+   "lon": 12.133,
+   "km": 1.4,
+   "walls": [
+    "#f0ece2",
+    "#efeade",
+    "#e6d8b4",
+    "#8a5a3a",
+    "#6b4630"
+   ],
+   "roofs": [
+    "#4b4038",
+    "#5d554e",
+    "#6f7880"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Cortina centre",
+   "lat": 46.538,
+   "lon": 12.1365,
+   "km": 0.42,
+   "walls": [
+    "#efece2",
+    "#e8dfc6",
+    "#efe2b8",
+    "#e0b04a",
+    "#d3a24c",
+    "#d9a184",
+    "#7d3b2c",
+    "#f1eee6"
+   ],
+   "roofs": [
+    "#4b3f38",
+    "#55504a",
+    "#8b969d",
+    "#6a625c"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Misurina",
+   "lat": 46.5825,
+   "lon": 12.2525,
+   "km": 0.7,
+   "walls": [
+    "#f0ece2",
+    "#ead9a0",
+    "#e6d8b4",
+    "#8a5a3a",
+    "#d2a545"
+   ],
+   "roofs": [
+    "#4f4a44",
+    "#5a4a40",
+    "#6f7880"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "San Vito di Cadore",
+   "lat": 46.4605,
+   "lon": 12.2052,
+   "km": 0.6,
+   "walls": [
+    "#efece3",
+    "#e6dcbc",
+    "#e6cfa0",
+    "#8a5a3a"
+   ],
+   "roofs": [
+    "#4f4a44",
+    "#54483f",
+    "#6f7880"
+   ],
+   "style": "balcony"
+  }
+ ],
+ "places": [
+  {
+   "name": "Tofana di Mezzo",
+   "he": "טופאנה די מצו 3244",
+   "kind": "peak",
+   "lat": 46.55099,
+   "lon": 12.06549
+  },
+  {
+   "name": "Tofana di Rozes",
+   "he": "טופאנה די רוצס 3225",
+   "kind": "peak",
+   "lat": 46.53701,
+   "lon": 12.05105
+  },
+  {
+   "name": "Monte Cristallo",
+   "he": "מונטה קריסטלו 3221",
+   "kind": "peak",
+   "lat": 46.57545,
+   "lon": 12.20054
+  },
+  {
+   "name": "Punta Sorapiss",
+   "he": "סוראפיס 3205",
+   "kind": "peak",
+   "lat": 46.50694,
+   "lon": 12.21167
+  },
+  {
+   "name": "Antelao",
+   "he": "אנטלאו 3264",
+   "kind": "peak",
+   "lat": 46.45189,
+   "lon": 12.2618
+  },
+  {
+   "name": "Averau",
+   "he": "אבראו 2649",
+   "kind": "peak",
+   "lat": 46.50055,
+   "lon": 12.0374
+  },
+  {
+   "name": "Croda da Lago",
+   "he": "קרודה דה לאגו 2701",
+   "kind": "peak",
+   "lat": 46.48333,
+   "lon": 12.09749
+  },
+  {
+   "name": "Cinque Torri",
+   "he": "צ'ינקואה טורי – חמשת המגדלים",
+   "kind": "landmark",
+   "lat": 46.50922,
+   "lon": 12.05179
+  },
+  {
+   "name": "Rifugio Lagazuoi",
+   "he": "בקתת לגאצואוי",
+   "kind": "food",
+   "lat": 46.52773,
+   "lon": 12.00816
+  },
+  {
+   "name": "Rifugio Averau",
+   "he": "בקתת אבראו",
+   "kind": "food",
+   "lat": 46.49958,
+   "lon": 12.04053
+  },
+  {
+   "name": "Rifugio Nuvolau",
+   "he": "בקתת נובולאו",
+   "kind": "food",
+   "lat": 46.49526,
+   "lon": 12.04573
+  },
+  {
+   "name": "Rifugio Scoiattoli",
+   "he": "בקתת סקויאטולי",
+   "kind": "food",
+   "lat": 46.50809,
+   "lon": 12.04677
+  },
+  {
+   "name": "Rifugio Cinque Torri",
+   "he": "בקתת צ'ינקואה טורי",
+   "kind": "food",
+   "lat": 46.5082,
+   "lon": 12.05474
+  },
+  {
+   "name": "Super G – Faloria Mountain Club",
+   "he": "סופר ג'י – פלוריה",
+   "kind": "food",
+   "lat": 46.53241,
+   "lon": 12.17331
+  },
+  {
+   "name": "Capanna Tondi",
+   "he": "קפאנה טונדי",
+   "kind": "food",
+   "lat": 46.52758,
+   "lon": 12.18043
+  },
+  {
+   "name": "Rifugio Son Forca",
+   "he": "בקתת סון פורקה",
+   "kind": "food",
+   "lat": 46.56824,
+   "lon": 12.18543
+  },
+  {
+   "name": "Rifugio Duca d'Aosta",
+   "he": "בקתת דוקה ד'אאוסטה",
+   "kind": "food",
+   "lat": 46.53811,
+   "lon": 12.08503
+  },
+  {
+   "name": "Rifugio Pomedes",
+   "he": "בקתת פומדס",
+   "kind": "food",
+   "lat": 46.53634,
+   "lon": 12.07776
+  },
+  {
+   "name": "Chalet Tofane",
+   "he": "שאלה טופאנה",
+   "kind": "food",
+   "lat": 46.53531,
+   "lon": 12.12161
+  },
+  {
+   "name": "El Camineto",
+   "he": "אל קמינטו",
+   "kind": "food",
+   "lat": 46.53749,
+   "lon": 12.10443
+  },
+  {
+   "name": "Col Drusciè – Masi Wine Bar",
+   "he": "קול דרושיה – בר היין מאזי",
+   "kind": "food",
+   "lat": 46.54316,
+   "lon": 12.104
+  },
+  {
+   "name": "Corso Italia",
+   "he": "קורסו איטליה",
+   "kind": "landmark",
+   "lat": 46.53769,
+   "lon": 12.13664
+  },
+  {
+   "name": "Stadio Olimpico del Ghiaccio",
+   "he": "אצטדיון הקרח האולימפי",
+   "kind": "landmark",
+   "lat": 46.54454,
+   "lon": 12.13316
+  },
+  {
+   "name": "Cortina Sliding Centre Eugenio Monti",
+   "he": "מסלול המזחלות האולימפי",
+   "kind": "landmark",
+   "lat": 46.54614,
+   "lon": 12.12679
+  },
+  {
+   "name": "Trampolino Olimpico Italia",
+   "he": "מקפצת הסקי האולימפית",
+   "kind": "landmark",
+   "lat": 46.51058,
+   "lon": 12.14605
+  },
+  {
+   "name": "Olympia delle Tofane",
+   "he": "אולימפיה דלה טופאנה – הזינוק",
+   "kind": "landmark",
+   "lat": 46.5364,
+   "lon": 12.07612
+  },
+  {
+   "name": "Sacrario di Pocol",
+   "he": "אנדרטת פוקול",
+   "kind": "landmark",
+   "lat": 46.52713,
+   "lon": 12.11683
+  },
+  {
+   "name": "Museo della Grande Guerra – Cinque Torri",
+   "he": "מוזיאון מלחמת העולם הראשונה",
+   "kind": "landmark",
+   "lat": 46.51008,
+   "lon": 12.04906
+  },
+  {
+   "name": "Passo Giau",
+   "he": "פאסו ג'או",
+   "kind": "landmark",
+   "lat": 46.48282,
+   "lon": 12.05349
+  },
+  {
+   "name": "Passo Tre Croci",
+   "he": "פאסו טרה קרוצ'י",
+   "kind": "landmark",
+   "lat": 46.55652,
+   "lon": 12.202
+  },
+  {
+   "name": "Lago di Misurina",
+   "he": "אגם מיזורינה",
+   "kind": "landmark",
+   "lat": 46.582,
+   "lon": 12.2545
+  },
+  {
+   "name": "Lago Ghedina",
+   "he": "אגם גדינה",
+   "kind": "landmark",
+   "lat": 46.55502,
+   "lon": 12.11405
+  },
+  {
+   "name": "Lago di Mosigo",
+   "he": "אגם מוזיגו",
+   "kind": "landmark",
+   "lat": 46.46793,
+   "lon": 12.20176
+  },
+  {
+   "name": "Istituto Pio XII – ex Grand Hotel Misurina",
+   "he": "המלון הגדול הישן של מיזורינה",
+   "kind": "landmark",
+   "lat": 46.57805,
+   "lon": 12.25241
+  }
+ ],
+ "parts": [
+  {
+   "name": "Tofana – Socrepes",
+   "he": "טופאנה – סוקרפס",
+   "lat": 46.54,
+   "lon": 12.098,
+   "km": 6,
+   "also": [
+    "Tofana",
+    "Tofane",
+    "Socrepes",
+    "Olympia",
+    "Ra Valles",
+    "טופאנה",
+    "סוקרפס",
+    "אולימפיה"
+   ]
+  },
+  {
+   "name": "Faloria – Cristallo",
+   "he": "פלוריה – קריסטלו",
+   "lat": 46.55,
+   "lon": 12.183,
+   "km": 7,
+   "also": [
+    "Faloria",
+    "Cristallo",
+    "Rio Gere",
+    "Tondi",
+    "פלוריה",
+    "קריסטלו"
+   ]
+  },
+  {
+   "name": "Cinque Torri – Lagazuoi – Falzarego",
+   "he": "צ'ינקואה טורי – לגאצואוי – פלצארגו",
+   "lat": 46.51,
+   "lon": 12.03,
+   "km": 7,
+   "also": [
+    "5 Torri",
+    "Cinque Torri",
+    "Lagazuoi",
+    "Passo Falzarego",
+    "Averau",
+    "Col Gallina",
+    "לגאצואוי",
+    "פלצארגו",
+    "צ'ינקואה טורי"
+   ]
+  },
+  {
+   "name": "San Vito di Cadore",
+   "he": "סן ויטו די קדורה",
+   "lat": 46.464,
+   "lon": 12.22,
+   "km": 4,
+   "also": [
+    "San Vito",
+    "סן ויטו"
+   ]
+  },
+  {
+   "name": "Misurina",
+   "he": "מיזורינה",
+   "lat": 46.582,
+   "lon": 12.256,
+   "km": 4,
+   "also": [
+    "Col de Varda",
+    "Auronzo",
+    "מיזורינה",
+    "אאורונצו"
+   ]
+  }
+ ],
+ "he": {
+  "Cortina d'Ampezzo": "קורטינה ד'אמפצו",
+  "San Vito di Cadore": "סן ויטו די קדורה",
+  "Borca di Cadore": "בורקה די קדורה",
+  "Serdes": "סרדס",
+  "Misurina": "מיזורינה",
+  "Pocol": "פוקול",
+  "Fiames": "פיאמס",
+  "Passo Falzarego": "פאסו פלצארגו",
+  "Passo Giau": "פאסו ג'או",
+  "Alverà": "אלוורה",
+  "Zuel di Sopra": "צואל די סופרה",
+  "Zuel di Sotto": "צואל די סוטו",
+  "Acquabona": "אקואבונה",
+  "Cadin di Sopra": "קאדין די סופרה",
+  "Cadin di Sotto": "קאדין די סוטו",
+  "Lacedel": "לצ'דל",
+  "Mortisa": "מורטיזה",
+  "Gilardon": "ג'ילרדון",
+  "Colfiere": "קולפיירה",
+  "Ronco": "רונקו",
+  "Staolin": "סטאולין",
+  "Chiave": "קיאבה",
+  "Fraina": "פריינה",
+  "Campo di Sopra": "קמפו די סופרה",
+  "Campo di Sotto": "קמפו די סוטו",
+  "Meleres": "מלרס",
+  "Doneà": "דונאה",
+  "Manaigo": "מנאיגו",
+  "Cademai": "קאדמאי",
+  "Lago Scin": "לאגו שין",
+  "Socol": "סוקול",
+  "Crignes": "קרינייס"
+ },
+ "crowds": [
+  {
+   "lat": 46.508005,
+   "lon": 12.04684,
+   "heading": 332,
+   "w": 0.009,
+   "d": 0.004,
+   "n": 45,
+   "party": true
+  },
+  {
+   "lat": 46.535142,
+   "lon": 12.12157,
+   "heading": 80,
+   "w": 0.008,
+   "d": 0.005,
+   "n": 50,
+   "party": true
+  }
+ ]
+}

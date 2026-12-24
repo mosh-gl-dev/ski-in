@@ -1,0 +1,15 @@
+{
+ "_about": "Fronts seen on photos; points checked against IGN BD TOPO buildings and the aerial.",
+ "houses": [
+  {
+   "name": "Base building of Les Espécières (restaurant, Le Cabanon)",
+   "lat": 42.72929,
+   "lon": -0.03066,
+   "floors": 2,
+   "wall": "#b3ab9c",
+   "roof": "flat",
+   "roofc": "#8a8478",
+   "style": "render"
+  }
+ ]
+}

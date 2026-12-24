@@ -1,0 +1,97 @@
+{
+ "key": "monte_catria",
+ "id": "b0232581c651",
+ "title": "Monte Catria",
+ "he": "מונטה קטריה",
+ "km": 9.8,
+ "also": [],
+ "villages": [],
+ "web": "https://www.montecatria.com/",
+ "middle": [
+  43.48063,
+  12.69948
+ ],
+ "heights_m": [
+  569.3,
+  1481.9
+ ],
+ "box": {
+  "south": 43.4764,
+  "north": 43.4848,
+  "west": 12.6856,
+  "east": 12.7134
+ },
+ "lifts": [
+  {
+   "name": "Caprile-Monte Catria",
+   "ref": null,
+   "type": "gondola",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1675,
+   "from_m": 1391,
+   "to_m": 569,
+   "a": [
+    43.47977,
+    12.69305
+   ],
+   "b": [
+    43.48283,
+    12.71335
+   ]
+  },
+  {
+   "name": "Travarco",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 950,
+   "from_m": 1251,
+   "to_m": 1482,
+   "a": [
+    43.48354,
+    12.69564
+   ],
+   "b": [
+    43.47678,
+    12.68847
+   ]
+  },
+  {
+   "name": "Cotaline",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": false,
+   "status": "operating",
+   "m": 363,
+   "from_m": 1363,
+   "to_m": 1455,
+   "a": [
+    43.47983,
+    12.69645
+   ],
+   "b": [
+    43.47803,
+    12.69271
+   ]
+  }
+ ],
+ "runs": [
+  "1 Direttissima (intermediate)",
+  "10 Belvedere (intermediate)",
+  "2 Panoramica (easy)",
+  "3c Faggio (easy)",
+  "4 Variante Faggio (easy)",
+  "5 Cotaline Alta (easy)",
+  "6 Cotaline Bassa (intermediate)",
+  "7 Travarco (intermediate)",
+  "8 Acuto (easy)",
+  "Fondo Valle (intermediate)",
+  "Gorghe (advanced)",
+  "Gorghe (intermediate)"
+ ]
+}

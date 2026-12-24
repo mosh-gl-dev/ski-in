@@ -1,0 +1,343 @@
+{
+ "key": "val_di_fiemme~rolle",
+ "status": "open",
+ "status_note": "season 2026/27: San Martino 4 December 2026 – 4 April 2027, San Pellegrino – Falcade and Alpe Lusia 4 December 2026 – 4 April 2027. On 16 December 2026 the Passo Rolle lifts Castellazzo, Paradiso and the Rolle drag, and Punta Ces (from 18 December) had not opened yet. official_km = San Martino with Rolle 60 + San Pellegrino – Falcade 67.5 + Alpe Lusia 27.5 (skiresort.com); official_lifts = 20 + 15 + 8.",
+ "official_km": 155,
+ "official_lifts": 43,
+ "map_errors": [
+  "Piavac (46.35609,11.68515 – 46.34543,11.69245) has no bubble on the map; photos and the operator say 'con cupola'",
+  "Coston appears twice with the same name and ref 18: it is the way out (980 m) and the way back (557 m), both real",
+  "Punta Ces (46.26821,11.77864): operator lists a 3-seater with bubble, map has 4 seats",
+  "Carpets in the operator's list without a name or missing on the map: Baby Tognola, Nasse Park, Primi passi Prà delle Nasse; their ends could not be read off the aerial photo",
+  "Not drawn on purpose: San Martino – Passo Rolle gondola (work site, opening planned December 2027), Moena – Valbona gondola (planned)",
+  "TOOL: tools/look_air.py outside France draws wrongly. Esri widens the bbox of a square picture to a square in degrees, so the photo covers 1/cos(lat) (here 1.45 times) more north-south than the grid and the lift marks assume. Only the middle fits. Asking for size=S x S*dy/dx and stretching to S x S fits exactly (checked here on hotels and lifts)"
+ ],
+ "signature": [
+  "Cimon della Pala, 46.28491,11.82397, 3184 m: pale rock horn above Passo Rolle and San Martino (terrain), pink at sunset",
+  "Col Margherita cable car, valley station 46.37741,11.80187: open steel shed with a slanting grey roof, about 12 m high (estimated); white cabins of 96 on dark hangers",
+  "Rosetta top station, 46.26482,11.83294 at about 2620 m: a grey concrete and glass block on the bare plateau beside a lattice tower; white restaurant house next to it; red cabins",
+  "Castelir / Fassane stations, 46.31321,11.68804 and 46.32425,11.69826: square tube of rusty corten steel #7a4a30 with a lime-green ceiling, about 10 m high (estimated)",
+  "Tognola valley station, 46.25497,11.79882: long hall with a round-arched blue front, #2a3f66, about 12 m high (estimated)",
+  "Baita Segantini, 46.29858,11.80436 at 2170–2200 m: small brown hut by a pond in front of the Pale"
+ ],
+ "facts": [
+  {
+   "about": "Col Margherita",
+   "what": "white cabin of 96 with a dark window band on a tall dark hanger; valley station = open steel shed with a slanting grey roof",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/passo-san-pellegrino-falcade/ski-lifts/l630/"
+  },
+  {
+   "about": "Funivia Rosetta",
+   "what": "red cabins of 40 (Doppelmayr 2004)",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/san-martino-di-castrozza/ski-lifts/l94088/"
+  },
+  {
+   "about": "Tognola",
+   "what": "round cabins of 15; photos of three paint schemes: white, green, and blue with a blue-striped station hood; blue taken as the latest (the resort's other lifts now share the same blue), the year of the repaint is not stated",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/san-martino-di-castrozza/ski-lifts/l94080/"
+  },
+  {
+   "about": "Colbricon Express",
+   "what": "near black cabins with white letters, 10 seats, 2018",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/san-martino-di-castrozza/ski-lifts/l105738/"
+  },
+  {
+   "about": "Cabinovia Colverde",
+   "what": "new cabins of 8 since 2022/23: dark with green frames; green station hood",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/san-martino-di-castrozza/ski-lifts/l94090/"
+  },
+  {
+   "about": "Valcigolera",
+   "what": "new 2024, cabins of 10, dark with blue frames",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/san-martino-di-castrozza/ski-lifts/l113134/"
+  },
+  {
+   "about": "Punta Ces",
+   "what": "chair with a clear, light grey bubble; white Leitner hood with a blue band",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/san-martino-di-castrozza/ski-lifts/l94089/"
+  },
+  {
+   "about": "Punta Ces",
+   "what": "the operator's list says 3 seats with bubble, the map and skiresort.com say 4; seats left as on the map",
+   "seen": "text",
+   "url": "https://www.sanmartino.com/en/lifts-and-slopes-live-info/lifts-open"
+  },
+  {
+   "about": "Scandola",
+   "what": "new for 2026/27: detachable 6-seater (1324 m, 10 towers) instead of the Conca and Scandola chairs; open since 4 December 2026",
+   "seen": "text",
+   "url": "https://www.sanmartino.com/en/news/what-s-new-in-alpe-tognola-starting-from-the-2026-2027-winter-season"
+  },
+  {
+   "about": "Scandola",
+   "what": "6 seats, detachable, with bubble, Leitner 2026; no photo of the bubble found",
+   "seen": "text",
+   "url": "https://www.skiresort.com/en/ski-resort/san-martino-di-castrozza/ski-lifts/l124097/"
+  },
+  {
+   "about": "Cigolera",
+   "what": "6-seat chair with blue-and-white seats, pale hood, 2019",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/san-martino-di-castrozza/ski-lifts/l106760/"
+  },
+  {
+   "about": "Rododendro",
+   "what": "white hood with black glass roof",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/san-martino-di-castrozza/ski-lifts/l94091/"
+  },
+  {
+   "about": "Cima Tognola",
+   "what": "4-seat fixed chair, white-grey hood with a blue band, 2022",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/san-martino-di-castrozza/ski-lifts/l106761/"
+  },
+  {
+   "about": "Castellazzo / Rolle / Paradiso",
+   "what": "listed as closed on 16 December 2026; Castellazzo, the Rolle drag and the carpet were bought by San Martino Rolle spa in autumn 2026, the aim is to open them this winter, so no state is set",
+   "seen": "text",
+   "url": "https://www.ladige.it/territori/valsugana-primiero/la-san-martino-rolle-ora-ha-tutti-gli-impianti-sj92xv5d"
+  },
+  {
+   "about": "San Martino – Passo Rolle gondola",
+   "what": "under construction since autumn 2025, due December 2027: not drawn",
+   "seen": "text",
+   "url": "https://www.sanmartino.com/en/news/what-s-new-in-alpe-tognola-starting-from-the-2026-2027-winter-season"
+  },
+  {
+   "about": "Costabella",
+   "what": "4-seat chair with a smoked grey bubble and white seat backs; white hood with blue lines",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/passo-san-pellegrino-falcade/ski-lifts/l631/"
+  },
+  {
+   "about": "Saline-Laresei",
+   "what": "smoked grey bubble",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/passo-san-pellegrino-falcade/ski-lifts/l639/"
+  },
+  {
+   "about": "Lago Cavia - Col Margherita",
+   "what": "grey bubble with white seat backs; white-blue hood",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/passo-san-pellegrino-falcade/ski-lifts/l637/"
+  },
+  {
+   "about": "Le Buse - Laresei",
+   "what": "stations with a big brown roof and orange wood cladding; no bubble",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/passo-san-pellegrino-falcade/ski-lifts/l635/"
+  },
+  {
+   "about": "Falcade - Le Buse",
+   "what": "dark blue-grey cabins of 8",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/passo-san-pellegrino-falcade/ski-lifts/l636/"
+  },
+  {
+   "about": "Cima Uomo",
+   "what": "new 4-seat fixed chair of 2025 in place of the double chair of 1984",
+   "seen": "text",
+   "url": "https://www.skiresort.com/en/ski-resort/passo-san-pellegrino-falcade/ski-lifts/l114564/"
+  },
+  {
+   "about": "Ronchi - Valbona",
+   "what": "white and grey cabins of 8 with dark glass",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/alpe-lusia-moena-bellamonte/ski-lifts/l1397/"
+  },
+  {
+   "about": "Valbona - Le Cune",
+   "what": "white and grey cabins of 8, white hood with a black glass roof and a green line",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/alpe-lusia-moena-bellamonte/ski-lifts/l1398/"
+  },
+  {
+   "about": "Piavac",
+   "what": "4-seat chair WITH a clear bubble (the map is silent), orange seats",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/alpe-lusia-moena-bellamonte/ski-lifts/l1399/"
+  },
+  {
+   "about": "Campo - Le Cune",
+   "what": "orange seats under a smoked bubble, white hood with a green band",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/alpe-lusia-moena-bellamonte/ski-lifts/l1400/"
+  },
+  {
+   "about": "Campo - Lasté",
+   "what": "orange seats under a smoked bubble",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/alpe-lusia-moena-bellamonte/ski-lifts/l1401/"
+  },
+  {
+   "about": "Castelir - Fassane",
+   "what": "dark cabins of 10 with frames in magenta, turquoise and lime; station = square tube of rusty (corten) steel with a lime ceiling; magenta is written, the three colours are mixed on the rope",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/alpe-lusia-moena-bellamonte/ski-lifts/l103332/"
+  },
+  {
+   "about": "Fassane - Morea",
+   "what": "same cabins, turquoise is written",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/alpe-lusia-moena-bellamonte/ski-lifts/l104490/"
+  },
+  {
+   "about": "Moena - Valbona gondola",
+   "what": "planned for 2027: not drawn",
+   "seen": "text",
+   "url": "https://www.skiresort.com/en/ski-resort/alpe-lusia-moena-bellamonte/ski-lifts/l104500/"
+  },
+  {
+   "about": "La VolatA",
+   "what": "women's downhill World Cup at the end of December 2026; finish area widened; the piste shuts to the public from 27 December",
+   "seen": "text",
+   "url": "https://www.fassa.com/it/piste-e-impianti/skiarea/san-pellegrino-falcade"
+  },
+  {
+   "about": "Season",
+   "what": "San Pellegrino – Falcade and Alpe Lusia 4 December 2026 – 4 April 2027",
+   "seen": "text",
+   "url": "https://www.fassa.com/it/piste-e-impianti/skiarea/alpe-lusia"
+  },
+  {
+   "about": "Season",
+   "what": "San Martino 4 December 2026 – 4 April 2027, Colverde and Rosetta from 5 December (shut 9–17 December for work) to 21 March 2027",
+   "seen": "text",
+   "url": "https://www.sanmartino.com/en/lifts-and-slopes-live-info/lifts-open"
+  },
+  {
+   "about": "Tognola Campo Base",
+   "what": "after-ski bar with music every day at the Tognola valley station; blue front under a round arch; the exact terrace spot is read off the aerial photo",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/san-martino-di-castrozza/test-result/apres-ski/"
+  },
+  {
+   "about": "Hotel Des Alpes",
+   "what": "six floors, pale green-cream front, flat grey hip roof (photo at night, the wall colour is approximate)",
+   "seen": "photo",
+   "url": "https://www.hoteldesalpes.it/"
+  },
+  {
+   "about": "TH Hotel Majestic Dolomiti",
+   "what": "long white front of six floors, dark wooden gables, green shutters",
+   "seen": "photo",
+   "url": "https://www.majesticdolomiti.com/"
+  },
+  {
+   "about": "Hotel Belvedere",
+   "what": "honey-coloured wood, stone corners, five floors",
+   "seen": "photo",
+   "url": "https://www.sanmartino.com/en/accommodation-facilities/hotel-belvedere"
+  },
+  {
+   "about": "Hotel Panorama",
+   "what": "white, wooden balconies",
+   "seen": "photo",
+   "url": "https://www.sanmartino.com/en/accommodation-facilities/hotel-panorama"
+  },
+  {
+   "about": "Hotel Vienna",
+   "what": "cream, wooden balconies",
+   "seen": "photo",
+   "url": "https://www.sanmartino.com/en/accommodation-facilities/hotel-vienna"
+  },
+  {
+   "about": "Albergo Vezzana",
+   "what": "red-brown cube with big glass, flat roof",
+   "seen": "photo",
+   "url": "https://www.sanmartino.com/en/accommodation-facilities/hotel-vezzana"
+  },
+  {
+   "about": "Hotel Arnika",
+   "what": "long block in orange-brown wood",
+   "seen": "photo",
+   "url": "https://www.fassa.com/en/accommodation/arnika"
+  },
+  {
+   "about": "Hotel Cristallo (San Pellegrino)",
+   "what": "white with arcades and light wood balconies",
+   "seen": "photo",
+   "url": "https://www.fassa.com/en/accommodation/cristallo"
+  },
+  {
+   "about": "Hotel San Marco",
+   "what": "wooden balconies over a white base",
+   "seen": "photo",
+   "url": "https://www.fassa.com/en/accommodation/san-marco"
+  },
+  {
+   "about": "Hotel Costabella",
+   "what": "yellow wooden bay between white towers with stone corners",
+   "seen": "photo",
+   "url": "https://www.fassa.com/en/accommodation/hotel-costabella"
+  },
+  {
+   "about": "Hotel Rododendro",
+   "what": "white with dark red-brown balconies",
+   "seen": "photo",
+   "url": "https://www.fassa.com/en/accommodation/rododendro"
+  },
+  {
+   "about": "Rifugio Fuciade",
+   "what": "light brown wooden hut in a hamlet of small barns",
+   "seen": "photo",
+   "url": "https://www.fassa.com/en/accommodation/fuciade"
+  },
+  {
+   "about": "Malga Passerella",
+   "what": "white with light wood balconies",
+   "seen": "photo",
+   "url": "https://www.fassa.com/en/accommodation/malga-passerella"
+  },
+  {
+   "about": "Snow Thrill / Chalet Isabella / Rifugio Laresei / Rifugio Dolomiti (Falcade)",
+   "what": "stone block with red-white shutters; white with a wooden gable; white with dark roof; white with brown balconies",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/passo-san-pellegrino-falcade/photos/"
+  },
+  {
+   "about": "Malga Ces / Rifugio Tognola",
+   "what": "white with dark wood and a small stone-based tower; long hut in orange wood",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/san-martino-di-castrozza/photos/"
+  },
+  {
+   "about": "Chalet Valbona / Baita Bucaneve / El Zirmo",
+   "what": "stone and wood; white with dark wood; white below and wood above",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/alpe-lusia-moena-bellamonte/photos/"
+  },
+  {
+   "about": "Rifugio Rosetta",
+   "what": "beige block with blue shutters",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Rifugio_Rosetta_2.jpg"
+  },
+  {
+   "about": "Baita Segantini",
+   "what": "small brown wooden hut by a pond",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Baita_Segantini_04.jpg"
+  },
+  {
+   "about": "San Martino e Giuliano",
+   "what": "cream church, steep grey shingle roof, free-standing looking stone tower with a low pyramid",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:San_Martino_di_Castrozza,_chiesa_dei_Santi_Martino_e_Giuliano_02.jpg"
+  },
+  {
+   "about": "Chiesa di Sant'Antonio (Passo San Pellegrino)",
+   "what": "small cream church with a pointed grey shingle roof and a little bell turret",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Passo_San_Pellegrino,_chiesa_di_Sant'Antonio_di_Padova_01.jpg"
+  }
+ ]
+}

@@ -1,0 +1,371 @@
+{
+ "key": "kronplatz",
+ "status": "open",
+ "status_note": "season 2026/27: 28 November 2026 - 11 April 2027; snow bulletin of 16 December 2026 lists all the gondolas and chairs open. New and running this winter (operator, snowplaza): Kronplatz 1+2 (Leitner, 10 seats), Ruis (Doppelmayr, 8 seats), Dolomiti (Doppelmayr, 8-seat chair). New runs Lumen (longer), Weiden, Dolomiti.",
+ "official_km": 125,
+ "official_lifts": 32,
+ "map_errors": [
+  "Kronplatz I and Kronplatz II are drawn with the middle station of 2003 at 46.7488,11.9525 (1861 m). The new lift has it at 1500 m: new clearing seen on the Sentinel-2 picture of 26 September 2026 at 46.75722,11.94849 (10 m pixels, so within about 15 m); lengths on the ground 1727 m and 2100 m fit the 1819 m and 2176 m of the maker. The two old pieces are marked removed and two new ones given. https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/T/QS/2026/9/S2A_32TQS_20260926_1_L2A/TCI.tif",
+  "Dolomiti on the map ends at 46.74654,11.98011 (1882 m, 1225 m long); the maker says 1853 m and 1356 m. The new bottom station is seen on the Sentinel-2 picture of 26 September 2026 at 46.7476,11.98098 (within about 15 m), about 135 m further down. The lift is NOT taken down: the line of the map is marked removed only so that the corrected line in new_lifts takes its place. https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/T/QS/2026/9/S2A_32TQS_20260926_1_L2A/TCI.tif",
+  "Runs Weiden, Dolomiti and the lower part of Lumen are new of 2026 and may be missing on the map.",
+  "tools/look_air.py: outside France the photo of Esri comes squeezed north - south (a square asked in degrees), so things away from the middle look shifted by up to 45 percent of their distance. The points here were checked with imageSR=3857, where the lifts fall on their stations."
+ ],
+ "signature": [
+  "Bare round white dome of the summit, 2275 m, 46.73878,11.95831, pistes and lifts running down on all sides (terrain)",
+  "Concordia 2000 bell, 46.73876,11.95827, 2275 m: four grey steel legs meeting in a needle over a big bronze bell, round base of brown stone with a light rim, about 20 m high (estimated), base about 12 m wide",
+  "Messner Mountain Museum Corones, 46.73729,11.95439 (2275 m): grey concrete (#a9a8a3) tubes by Zaha Hadid sticking out of the edge of the rock, two or three openings about 6 m high (estimated)",
+  "LUMEN museum and AlpiNN restaurant, 46.74081,11.95594: white house with a low gable, about 15 m high (estimated), one big square shutter window to the north; low glass restaurant on its west side, hanging over the slope",
+  "Radio mast at the edge of the summit plateau, 46.74025,11.95960: grey lattice tower with round platforms, long shadow on the aerial photo, about 60 m (estimated)",
+  "Pool on stilts of Hotel Hubertus, 46.75412,12.01004: turquoise strip about 25 m long and 5 m wide standing out over the slope, about 12 m up (estimated), and the black upside-down sauna house beside it"
+ ],
+ "facts": [
+  {
+   "about": "Ried",
+   "what": "dark navy / black cabins in a silver frame, lettering RIED - GIPFEL; valley station at the railway: flat grey hall",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/kronplatz-plan-de-corones/ski-lifts/l95830/"
+  },
+  {
+   "about": "Kronplatz 2000",
+   "what": "silver-grey cabins with dark windows and a blue panel; grey rounded station with a red strip",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/kronplatz-plan-de-corones/ski-lifts/l92990/"
+  },
+  {
+   "about": "Olang I",
+   "what": "black cabins in a white frame, lettering Olang 1+2; white station",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/kronplatz-plan-de-corones/ski-lifts/l106612/"
+  },
+  {
+   "about": "Kronplatz I - Plan de Corones I, Kronplatz I, Plan de Corones I",
+   "what": "the line of 2003 was taken down in spring 2026; the new one has another middle station (see new_lifts)",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/kronplatz-plan-de-corones/ski-lifts/l112484/"
+  },
+  {
+   "about": "Alpen Connecting",
+   "what": "black cabins with a white mountain line and the word Alpen; white station with dark glass",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/kronplatz-plan-de-corones/ski-lifts/l100229/"
+  },
+  {
+   "about": "Miara",
+   "what": "white cabins (lower half) with dark windows and a thin red line",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/kronplatz-plan-de-corones/ski-lifts/l93008/"
+  },
+  {
+   "about": "Gipfelbahn",
+   "what": "dark cabins in a silver frame, RIED - GIPFEL; rounded hood painted in green, yellow and red patches, SUDTIROL",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/kronplatz-plan-de-corones/ski-lifts/l92991/"
+  },
+  {
+   "about": "Marchner",
+   "what": "dark grey cabins in a silver frame",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/kronplatz-plan-de-corones/ski-lifts/l92999/"
+  },
+  {
+   "about": "Piculin",
+   "what": "black / dark blue cabins with a red strip PICULIN; dark rounded hood with red and white",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/kronplatz-plan-de-corones/ski-lifts/l93001/"
+  },
+  {
+   "about": "Ruis",
+   "what": "new Doppelmayr 8-seater of 2026: black cabins RUIS, top station a glass box on a dark green-grey base (picture of the operator)",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/kronplatz-plan-de-corones/ski-lifts/l114412/"
+  },
+  {
+   "about": "Arndt",
+   "what": "deep blue bubbles",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/kronplatz-plan-de-corones/ski-lifts/l105991/"
+  },
+  {
+   "about": "Col Toron",
+   "what": "cabins with a white lower half, yellow and red, large dark windows; ribbed white station with a yellow and red strip",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/kronplatz-plan-de-corones/ski-lifts/l93009/"
+  },
+  {
+   "about": "Dolomiti",
+   "what": "new Doppelmayr 8-seat chair of 2026 with bubble and seat heating; dark flat station on a grey base",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/kronplatz-plan-de-corones/ski-lifts/l124276/"
+  },
+  {
+   "about": "Plateau",
+   "what": "black bubbles with the white Kronplatz feather; white square station with dark glass",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/kronplatz-plan-de-corones/ski-lifts/l112492/"
+  },
+  {
+   "about": "Kronplatz II",
+   "what": "the line of 2003 was taken down in spring 2026; the new one starts 360 m of height lower (see new_lifts)",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/kronplatz-plan-de-corones/ski-lifts/l112485/"
+  },
+  {
+   "about": "Olang II",
+   "what": "black cabins in a white frame",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/kronplatz-plan-de-corones/ski-lifts/l106613/"
+  },
+  {
+   "about": "Belvedere",
+   "what": "black cabins with a red line and a grey foot; low black hood with a red line",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/kronplatz-plan-de-corones/ski-lifts/l92994/"
+  },
+  {
+   "about": "Korer",
+   "what": "red cabins with a woodpecker; silver hood with red strips",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/kronplatz-plan-de-corones/ski-lifts/l92989/"
+  },
+  {
+   "about": "Pré da Peres",
+   "what": "cabins with a white lower half and a yellow-red line",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/kronplatz-plan-de-corones/ski-lifts/l93004/"
+  },
+  {
+   "about": "Piz de Plaies",
+   "what": "cabins with a white lower half and a yellow-red line; dark hood with yellow and red strips",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/kronplatz-plan-de-corones/ski-lifts/l93013/"
+  },
+  {
+   "about": "Sonne",
+   "what": "clear bubbles, light grey chairs with red seats",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/kronplatz-plan-de-corones/ski-lifts/l93003/"
+  },
+  {
+   "about": "Pedagà",
+   "what": "cabins with a white lower half and a yellow-red line",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/kronplatz-plan-de-corones/ski-lifts/l93012/"
+  },
+  {
+   "about": "Costa",
+   "what": "plain grey 4-seat chairs of 1994, no bubble",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/kronplatz-plan-de-corones/ski-lifts/l93006/"
+  },
+  {
+   "about": "Rara",
+   "what": "black cabins in a white frame",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/kronplatz-plan-de-corones/ski-lifts/l106765/"
+  },
+  {
+   "about": "Skitrans Bronta",
+   "what": "white cabins with grey windows, Skitrans BRONTA on yellow",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/kronplatz-plan-de-corones/ski-lifts/l105990/"
+  },
+  {
+   "about": "Cianross",
+   "what": "dark cabins with a white, yellow and red line; dark hood with yellow",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/kronplatz-plan-de-corones/ski-lifts/l93011/"
+  },
+  {
+   "about": "Kronplatz 1 + 2 (new lifts)",
+   "what": "10-seat Leitner Diamond EVO cabins, black with gold lettering Kronplatz 1-2; stations by Pininfarina; opened for winter 2026/27",
+   "seen": "photo",
+   "url": "https://www.smartworld.it/mobilita/cabinovia-plan-de-corones-leitner-pininfarina-40-milioni.html"
+  },
+  {
+   "about": "Kronplatz 1 + 2 (new lifts)",
+   "what": "valley 975 m, new middle station 1500 m, top 2271 m; 1819 m + 2176 m; place of the middle station worked out from length and height on the old line (elevation model there: 1496 m)",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/kronplatz-plan-de-corones/ski-lifts/l112485/"
+  },
+  {
+   "about": "Kronplatz 1 + 2 (new lifts)",
+   "what": "station: dark flat block on a light base in the forest (picture published by the operator before the building)",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/kronplatz-plan-de-corones/ski-lifts/l112484/"
+  },
+  {
+   "about": "Ruis, Kronplatz 1+2, Dolomiti",
+   "what": "all three new lifts run (December 2026)",
+   "seen": "text",
+   "url": "https://www.snowplaza.nl/weblog/kronplatz-neemt-nieuwe-ruis-gondel-in-gebruik/"
+  },
+  {
+   "about": "Dolomiti",
+   "what": "8-seat chair, bottom 1853 m, top 2186 m, new blue run beside it",
+   "seen": "text",
+   "url": "https://www.snow-online.com/skimag/kronplatz-upgrades-three-new-lifts-for-the-2026-27-ski-season.htm"
+  },
+  {
+   "about": "K1, Giggeralm, Gassl, Alpres",
+   "what": "apres-ski: yellow umbrella K1 in front of a dark hall; Giggeralm white house with a dark gable and a red-white round tent; Gassl grey timber house; Alpres wooden bar with music every day",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/kronplatz-plan-de-corones/test-result/apres-ski/"
+  },
+  {
+   "about": "Corones Hütte",
+   "what": "dark glass storey under a hip roof, stone chimney",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/kronplatz-plan-de-corones/test-result/apres-ski/"
+  },
+  {
+   "about": "LUMEN and AlpiNN",
+   "what": "white house with one square window, low glass restaurant in front",
+   "seen": "photo",
+   "url": "https://www.kronplatz.com/news"
+  },
+  {
+   "about": "MMM Corones",
+   "what": "grey concrete balconies sticking out of the rock",
+   "seen": "photo",
+   "url": "https://www.kronplatz.com/news"
+  },
+  {
+   "about": "Concordia 2000",
+   "what": "bell under four steel legs that meet in a needle, on a round stone base",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Concordia_2000.JPG"
+  },
+  {
+   "about": "Parish church of San Vigilio",
+   "what": "cream baroque front, tower with a grey needle on its right side",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Chiesa_S_Vigilio_01.JPG"
+  },
+  {
+   "about": "Church of Reischach",
+   "what": "cream walls, dark red roof and spire",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Reischach,_Kirche.JPG"
+  },
+  {
+   "about": "Falkensteiner Hotel Kronplatz",
+   "what": "brown wooden boxes with glass, flat roofs",
+   "seen": "photo",
+   "url": "https://www.falkensteiner.com/hotel-kronplatz"
+  },
+  {
+   "about": "Hotel Heinz",
+   "what": "white, long dark balconies, two brown gables",
+   "seen": "photo",
+   "url": "https://www.hotelheinz.com/"
+  },
+  {
+   "about": "Hotel Reischach",
+   "what": "honey-coloured wooden balconies, red mansard roof",
+   "seen": "photo",
+   "url": "https://www.hotelriscone.com/"
+  },
+  {
+   "about": "Christof Hotel",
+   "what": "white, orange balconies, round middle bay, red-brown roof",
+   "seen": "photo",
+   "url": "https://www.hotelchristoph.it/"
+  },
+  {
+   "about": "Berghotel Zirm",
+   "what": "five floors of light wooden frames under a gable",
+   "seen": "photo",
+   "url": "https://www.berghotel-zirm.com/"
+  },
+  {
+   "about": "Bärenhotel",
+   "what": "cream five-storey block with a glass stair",
+   "seen": "photo",
+   "url": "https://www.baerenhotel.com"
+  },
+  {
+   "about": "Alpin Panorama Hotel Hubertus",
+   "what": "long curved wooden hotel, pool on stilts, black upside-down sauna house",
+   "seen": "photo",
+   "url": "https://www.hotel-hubertus.com/"
+  },
+  {
+   "about": "Excelsior Dolomites Life Resort",
+   "what": "brown balconies, two wings with gables",
+   "seen": "photo",
+   "url": "https://www.myexcelsior.com/"
+  },
+  {
+   "about": "Hotel Les Alpes",
+   "what": "light stone and plaster, round tower",
+   "seen": "photo",
+   "url": "http://www.hotel-lesalpes.com"
+  },
+  {
+   "about": "Almhof Call",
+   "what": "cream with dark balconies, brown gables",
+   "seen": "photo",
+   "url": "https://www.almhof-call.com/"
+  },
+  {
+   "about": "Hotel Al Plan",
+   "what": "white modern wing",
+   "seen": "photo",
+   "url": "https://www.alplan.it/"
+  },
+  {
+   "about": "Graziani Lodge",
+   "what": "wooden chalet with balconies on a stone foot",
+   "seen": "photo",
+   "url": "https://www.graziani.bz"
+  },
+  {
+   "about": "Kronplatz I - Plan de Corones I, Kronplatz I, Plan de Corones I; Kronplatz II",
+   "what": "second source: the old Kronplatz 1 and 2 were replaced by one 10-seat Leitner; all three new lifts run now (December 2026)",
+   "seen": "text",
+   "url": "https://www.snowplaza.nl/weblog/kronplatz-neemt-nieuwe-ruis-gondel-in-gebruik/"
+  },
+  {
+   "about": "Kronplatz I - Plan de Corones I, Kronplatz I, Plan de Corones I; Kronplatz II",
+   "what": "third source: speaks of the former middle station (ehemalige Mittelstation); 125 km, 32 lifts",
+   "seen": "text",
+   "url": "https://www.schneehoehen.de/artikel/kronplatz-winter-26-27-neue-bahnen"
+  },
+  {
+   "about": "Kronplatz I - Plan de Corones I, Kronplatz I, Plan de Corones I; Kronplatz II",
+   "what": "operator: old mid-station; new stations at 975, 1500 and 2271 m; Ruis 1568 m long, Dolomiti 1356 m",
+   "seen": "text",
+   "url": "https://www.kronplatz.com/en/the-kronplatz/skilifts-slopes/news"
+  },
+  {
+   "about": "Kronplatz 1 + 2 (new lifts)",
+   "what": "satellite picture of 26 September 2026: new clearing and building of the middle station",
+   "seen": "photo",
+   "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/T/QS/2026/9/S2A_32TQS_20260926_1_L2A/TCI.tif"
+  },
+  {
+   "about": "Dolomiti",
+   "what": "the chair stands and runs; the line of the map is replaced because its bottom end is about 135 m short. New bottom station seen on the satellite picture of 26 September 2026",
+   "seen": "photo",
+   "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/T/QS/2026/9/S2A_32TQS_20260926_1_L2A/TCI.tif"
+  },
+  {
+   "about": "Dolomiti",
+   "what": "runs under the new bottom station white with snow, 5 December 2026",
+   "seen": "photo",
+   "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/T/QS/2026/12/S2A_32TQS_20261205_1_L2A/TCI.tif"
+  },
+  {
+   "about": "Season",
+   "what": "bulletin of 16 December 2026: all 21 gondolas and 5 chairs of Kronplatz listed open, also Kronplatz 1, Kronplatz 2, Ruis and Dolomiti",
+   "seen": "text",
+   "url": "https://www.dovesciare.it/bollettinoneve/kronplatz"
+  },
+  {
+   "about": "Hotel Heinz",
+   "what": "a study of 9 April 2026 plans to pull it down and build anew; it still stood on the satellite picture of September 2026, so it stays",
+   "seen": "text",
+   "url": "https://s1.directupload.eu/images/user/260421/wj9pk8vw.pdf"
+  }
+ ]
+}

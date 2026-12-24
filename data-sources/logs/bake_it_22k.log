@@ -1,0 +1,291 @@
+[  36.7s] it: 74 sites, footprint 15324 km2 (discs), planet 22000 km2, radius 41.8 km, fill 70%
+[  50.9s] layout: 74 sites, 6000 iterations, worst overlap left 4.75 km
+[  51.0s] dolomiti: turned 0 degrees, room to the neighbours 0.72 -> 0.72 km (Kanin – Sella Nevea)
+[  51.1s] matterhorn: turned -6 degrees, room to the neighbours -4.15 -> -3.79 km (Domobianca)
+[  51.2s] val_di_fiemme: turned 0 degrees, room to the neighbours 0.61 -> 0.61 km (Schwemmalm)
+[  51.3s] bormio: turned 0 degrees, room to the neighbours 0.60 -> 0.60 km (Schwemmalm)
+[  51.4s] campiglio: turned 0 degrees, room to the neighbours 0.65 -> 0.65 km (Pontedilegno – Tonale – Pejo)
+[  51.5s] drei_zinnen: turned 0 degrees, room to the neighbours 1.08 -> 1.08 km (Dolomiti (Sella Ronda – Val Gardena – Alta Badia – Cortina – Kronplatz))
+[  51.5s] tonale: turned 0 degrees, room to the neighbours 0.65 -> 0.65 km (Madonna di Campiglio – Folgarida-Marilleva – Pinzolo)
+[  51.6s] pila: turned 0 degrees, room to the neighbours 0.57 -> 0.57 km (Matterhorn – Monte Rosa (Zermatt – Cervinia – Monterosa Ski))
+[  51.7s] courmayeur: turned 0 degrees, room to the neighbours 2.43 -> 2.43 km (La Rosière – La Thuile (Espace San Bernardo))
+[  51.7s] reschen: turned 0 degrees, room to the neighbours 0.88 -> 0.88 km (Meran – Sarntal – Ritten (Meran 2000 – Reinswald – Rittner Horn))
+[  51.8s] schnalstal: turned 0 degrees, room to the neighbours 0.61 -> 0.61 km (Pfelders)
+[  51.8s] valmalenco: turned 0 degrees, room to the neighbours 0.62 -> 0.62 km (Presolana – Val Camonica (Monte Pora – Colere – Borno – Montecampione))
+[  51.8s] kanin: turned 0 degrees, room to the neighbours 0.69 -> 0.69 km (Dolomiti (Sella Ronda – Val Gardena – Alta Badia – Cortina – Kronplatz))
+[  51.9s] majella: turned 0 degrees, room to the neighbours 0.73 -> 0.73 km (Roccaraso – Alto Sangro – Scanno – Pescasseroli)
+[  78.7s] mesh: n 384, 1474562 vertices, 2949120 triangles, edge about 121 m
+[ 101.7s] terrain: highest 3610 m, water 4.2%, snow and mountain 48.4%
+[ 151.3s] Dolomiti (Sella Ronda – Val Gardena – Alta Badia – Cortina – Kronplatz): 317 of 350 lifts matched to OpenStreetMap, 229 with real pylons, 932 runs numbered
+[ 166.8s] Matterhorn – Monte Rosa (Zermatt – Cervinia – Monterosa Ski): 126 of 136 lifts matched to OpenStreetMap, 79 with real pylons, 407 runs numbered
+[ 173.7s] Via Lattea (Sestriere – Sauze d'Oulx – Montgenèvre – Pragelato): 88 of 89 lifts matched to OpenStreetMap, 55 with real pylons, 421 runs numbered
+[ 178.1s] Val di Fiemme – San Pellegrino – San Martino di Castrozza: 82 of 83 lifts matched to OpenStreetMap, 64 with real pylons, 249 runs numbered
+[ 180.3s] La Rosière – La Thuile (Espace San Bernardo): 48 of 48 lifts matched to OpenStreetMap, 33 with real pylons, 193 runs numbered
+[ 183.3s] Mondolè – Lurisia – San Giacomo di Roburent: 40 of 40 lifts matched to OpenStreetMap, 21 with real pylons, 119 runs numbered
+[ 185.6s] Bormio – Stelvio – Sulden (Santa Caterina – Trafoi): 54 of 54 lifts matched to OpenStreetMap, 31 with real pylons, 198 runs numbered
+[ 189.0s] Madonna di Campiglio – Folgarida-Marilleva – Pinzolo: 60 of 60 lifts matched to OpenStreetMap, 50 with real pylons, 148 runs numbered
+[ 191.5s] Abetone – Monte Cimone – Corno alle Scale: 52 of 57 lifts matched to OpenStreetMap, 27 with real pylons, 168 runs numbered
+[ 194.0s] Alpe Cimbra – Asiago (Folgaria – Lavarone – Verena – Melette): 75 of 75 lifts matched to OpenStreetMap, 43 with real pylons, 94 runs numbered
+[ 196.7s] 3 Zinnen Dolomites – Auronzo: 31 of 31 lifts matched to OpenStreetMap, 16 with real pylons, 91 runs numbered
+[ 199.4s] Roccaraso – Alto Sangro – Scanno – Pescasseroli: 47 of 48 lifts matched to OpenStreetMap, 32 with real pylons, 90 runs numbered
+[ 200.9s] Presolana – Val Camonica (Monte Pora – Colere – Borno – Montecampione): 35 of 35 lifts matched to OpenStreetMap, 23 with real pylons, 91 runs numbered
+[ 203.1s] Livigno: 37 of 37 lifts matched to OpenStreetMap, 28 with real pylons, 98 runs numbered
+[ 204.5s] Pontedilegno – Tonale – Pejo: 34 of 34 lifts matched to OpenStreetMap, 31 with real pylons, 75 runs numbered
+[ 205.7s] Pila – Cogne: 20 of 20 lifts matched to OpenStreetMap, 16 with real pylons, 87 runs numbered
+[ 207.2s] Skiworld Ahrntal (Speikboden – Klausberg – Rein): 20 of 20 lifts matched to OpenStreetMap, 15 with real pylons, 71 runs numbered
+[ 208.2s] Bardonecchia – Jafferau: 20 of 20 lifts matched to OpenStreetMap, 10 with real pylons, 54 runs numbered
+[ 208.9s] Sterzing (Ratschings – Rosskopf – Ladurns): 19 of 19 lifts matched to OpenStreetMap, 14 with real pylons, 49 runs numbered
+[ 210.4s] Orobie (Piani di Bobbio – Foppolo – Carona): 41 of 41 lifts matched to OpenStreetMap, 22 with real pylons, 56 runs numbered
+[ 213.1s] Meran – Sarntal – Ritten (Meran 2000 – Reinswald – Rittner Horn): 22 of 22 lifts matched to OpenStreetMap, 16 with real pylons, 26 runs numbered
+[ 215.1s] Aprica – Teglio: 16 of 16 lifts matched to OpenStreetMap, 10 with real pylons, 64 runs numbered
+[ 216.7s] Paganella – Monte Bondone (Trento): 20 of 20 lifts matched to OpenStreetMap, 18 with real pylons, 53 runs numbered
+[ 218.1s] Monviso (Crissolo – Pontechianale – Sampeyre – Pian Munè): 16 of 16 lifts matched to OpenStreetMap, 5 with real pylons, 23 runs numbered
+[ 220.7s] Campo Felice – Ovindoli: 27 of 27 lifts matched to OpenStreetMap, 18 with real pylons, 52 runs numbered
+[ 221.4s] Courmayeur: 22 of 24 lifts matched to OpenStreetMap, 11 with real pylons, 66 runs numbered
+[ 222.7s] Limone Piemonte (Riserva Bianca): 18 of 18 lifts matched to OpenStreetMap, 13 with real pylons, 45 runs numbered
+[ 223.4s] Monti Sibillini (Frontignano – Bolognola – Sarnano): 21 of 21 lifts matched to OpenStreetMap, 8 with real pylons, 48 runs numbered
+[ 223.8s] Reschensee (Schöneben – Haideralm – Watles): 18 of 18 lifts matched to OpenStreetMap, 10 with real pylons, 50 runs numbered
+[ 224.3s] Alpe di Mera – Bielmonte (Oasi Zegna): 13 of 13 lifts matched to OpenStreetMap, 9 with real pylons, 44 runs numbered
+[ 224.8s] Madesimo – Campodolcino (Valchiavenna): 10 of 13 lifts matched to OpenStreetMap, 9 with real pylons, 65 runs numbered
+[ 225.3s] Gitschberg Jochtal: 14 of 14 lifts matched to OpenStreetMap, 11 with real pylons, 37 runs numbered
+[ 225.7s] Schnalstal – Val Senales: 11 of 11 lifts matched to OpenStreetMap, 8 with real pylons, 32 runs numbered
+[ 226.0s] Carnia (Sappada – Sauris – Forni di Sopra): 23 of 23 lifts matched to OpenStreetMap, 15 with real pylons, 60 runs numbered
+[ 226.3s] Monte Baldo (Polsa – San Valentino – Malcesine): 20 of 20 lifts matched to OpenStreetMap, 6 with real pylons, 27 runs numbered
+[ 226.9s] Tarvisio: 17 of 17 lifts matched to OpenStreetMap, 10 with real pylons, 53 runs numbered
+[ 227.5s] Zoncolan: 16 of 16 lifts matched to OpenStreetMap, 6 with real pylons, 42 runs numbered
+[ 227.9s] San Domenico – Alpe Devero: 12 of 12 lifts matched to OpenStreetMap, 5 with real pylons, 36 runs numbered
+[ 228.2s] Crévacol: 3 of 3 lifts matched to OpenStreetMap, 2 with real pylons, 22 runs numbered
+[ 228.4s] Valmalenco – Alpe Palù: 9 of 10 lifts matched to OpenStreetMap, 6 with real pylons, 45 runs numbered
+[ 229.4s] Schwemmalm: 6 of 6 lifts matched to OpenStreetMap, 3 with real pylons, 11 runs numbered
+[ 229.6s] Campocatino – Campo Staffi: 9 of 9 lifts matched to OpenStreetMap, 3 with real pylons, 25 runs numbered
+[ 229.8s] Kanin – Sella Nevea: 4 of 4 lifts matched to OpenStreetMap, 2 with real pylons, 23 runs numbered
+[ 229.9s] Terminillo – Campo Stella: 6 of 7 lifts matched to OpenStreetMap, 5 with real pylons, 23 runs numbered
+[ 230.1s] Piancavallo: 14 of 14 lifts matched to OpenStreetMap, 6 with real pylons, 52 runs numbered
+[ 230.4s] Argentera: 4 of 4 lifts matched to OpenStreetMap, 3 with real pylons, 0 runs numbered
+[ 230.5s] Cerreto Laghi – Ventasso: 5 of 5 lifts matched to OpenStreetMap, 3 with real pylons, 12 runs numbered
+[ 230.7s] Champorcher: 7 of 7 lifts matched to OpenStreetMap, 4 with real pylons, 16 runs numbered
+[ 231.1s] Etna (Nicolosi – Linguaglossa): 9 of 9 lifts matched to OpenStreetMap, 6 with real pylons, 1 runs numbered
+[ 231.2s] Gran Sasso (Campo Imperatore – Prati di Tivo – Prato Selva): 12 of 12 lifts matched to OpenStreetMap, 8 with real pylons, 0 runs numbered
+[ 231.3s] Schia – Monte Caio: 4 of 4 lifts matched to OpenStreetMap, 1 with real pylons, 11 runs numbered
+[ 231.4s] Maniva: 8 of 8 lifts matched to OpenStreetMap, 4 with real pylons, 0 runs numbered
+[ 231.5s] Campitello Matese: 7 of 7 lifts matched to OpenStreetMap, 4 with real pylons, 0 runs numbered
+[ 231.6s] Febbio – Rescadore: 3 of 3 lifts matched to OpenStreetMap, 2 with real pylons, 29 runs numbered
+[ 231.7s] Prali: 4 of 4 lifts matched to OpenStreetMap, 2 with real pylons, 7 runs numbered
+[ 231.8s] Domobianca: 10 of 10 lifts matched to OpenStreetMap, 4 with real pylons, 18 runs numbered
+[ 231.9s] Alpe del Nevegàl: 6 of 6 lifts matched to OpenStreetMap, 2 with real pylons, 9 runs numbered
+[ 232.0s] Mottarone: 8 of 8 lifts matched to OpenStreetMap, 1 with real pylons, 22 runs numbered
+[ 232.1s] Lagorai – Passo Brocon: 5 of 5 lifts matched to OpenStreetMap, 3 with real pylons, 11 runs numbered
+[ 232.3s] Monte Catria: 3 of 3 lifts matched to OpenStreetMap, 3 with real pylons, 13 runs numbered
+[ 232.4s] Piana di Vigezzo: 4 of 4 lifts matched to OpenStreetMap, 3 with real pylons, 13 runs numbered
+[ 233.5s] Pfelders: 4 of 4 lifts matched to OpenStreetMap, 4 with real pylons, 0 runs numbered
+[ 233.6s] Rhêmes – Valgrisenche: 5 of 5 lifts matched to OpenStreetMap, 2 with real pylons, 4 runs numbered
+[ 233.7s] Monte Avena: 3 of 3 lifts matched to OpenStreetMap, 3 with real pylons, 7 runs numbered
+[ 233.8s] Majella (Campo di Giove – Passo San Leonardo): 10 of 10 lifts matched to OpenStreetMap, 2 with real pylons, 9 runs numbered
+[ 233.8s] Villaggio Palumbo: 4 of 4 lifts matched to OpenStreetMap, 2 with real pylons, 0 runs numbered
+[ 233.9s] Gambarie: 4 of 4 lifts matched to OpenStreetMap, 2 with real pylons, 5 runs numbered
+[ 234.0s] Sellata - Arioso: 8 of 8 lifts matched to OpenStreetMap, 1 with real pylons, 7 runs numbered
+[ 234.0s] Zum Zeri: 3 of 3 lifts matched to OpenStreetMap, 1 with real pylons, 0 runs numbered
+[ 234.1s] Monte Piselli: 1 of 1 lifts matched to OpenStreetMap, 1 with real pylons, 0 runs numbered
+[ 234.2s] Pratospilla: 2 of 2 lifts matched to OpenStreetMap, 1 with real pylons, 8 runs numbered
+[ 234.3s] Ala di Stura: 4 of 4 lifts matched to OpenStreetMap, 1 with real pylons, 0 runs numbered
+[ 234.5s] Val d'Aveto: 5 of 5 lifts matched to OpenStreetMap, 3 with real pylons, 1 runs numbered
+[ 234.5s] Sirino Sci: 5 of 5 lifts matched to OpenStreetMap, 1 with real pylons, 8 runs numbered
+[ 234.6s] lines: 12417, 183604 points
+[ 237.1s] landmarks: colosseum, pisaTower, veniceRialto, duomoFlorence
+[ 239.8s] Dolomiti (Sella Ronda – Val Gardena – Alta Badia – Cortina – Kronplatz): 1229 stretches of real road, 420.4 km
+[ 240.4s] Matterhorn – Monte Rosa (Zermatt – Cervinia – Monterosa Ski): 241 stretches of real road, 112.6 km
+[ 240.8s] Via Lattea (Sestriere – Sauze d'Oulx – Montgenèvre – Pragelato): 212 stretches of real road, 77.6 km
+[ 241.3s] Val di Fiemme – San Pellegrino – San Martino di Castrozza: 365 stretches of real road, 151.4 km
+[ 241.6s] La Rosière – La Thuile (Espace San Bernardo): 178 stretches of real road, 66.6 km
+[ 242.4s] Mondolè – Lurisia – San Giacomo di Roburent: 169 stretches of real road, 107.9 km
+[ 242.8s] Bormio – Stelvio – Sulden (Santa Caterina – Trafoi): 182 stretches of real road, 73.6 km
+[ 243.3s] Madonna di Campiglio – Folgarida-Marilleva – Pinzolo: 88 stretches of real road, 47.4 km
+[ 244.1s] Abetone – Monte Cimone – Corno alle Scale: 166 stretches of real road, 96.4 km
+[ 245.0s] Alpe Cimbra – Asiago (Folgaria – Lavarone – Verena – Melette): 279 stretches of real road, 181.0 km
+[ 245.4s] 3 Zinnen Dolomites – Auronzo: 114 stretches of real road, 46.9 km
+[ 245.7s] Roccaraso – Alto Sangro – Scanno – Pescasseroli: 103 stretches of real road, 58.2 km
+[ 246.5s] Presolana – Val Camonica (Monte Pora – Colere – Borno – Montecampione): 186 stretches of real road, 83.9 km
+[ 246.6s] Livigno: 73 stretches of real road, 19.7 km
+[ 246.9s] Pontedilegno – Tonale – Pejo: 77 stretches of real road, 30.2 km
+[ 247.7s] Pila – Cogne: 320 stretches of real road, 76.0 km
+[ 248.1s] Skiworld Ahrntal (Speikboden – Klausberg – Rein): 70 stretches of real road, 22.8 km
+[ 248.3s] Bardonecchia – Jafferau: 71 stretches of real road, 14.4 km
+[ 248.8s] Sterzing (Ratschings – Rosskopf – Ladurns): 154 stretches of real road, 52.7 km
+[ 249.3s] Orobie (Piani di Bobbio – Foppolo – Carona): 121 stretches of real road, 52.8 km
+[ 250.5s] Meran – Sarntal – Ritten (Meran 2000 – Reinswald – Rittner Horn): 176 stretches of real road, 63.8 km
+[ 250.9s] Aprica – Teglio: 65 stretches of real road, 26.1 km
+[ 251.5s] Paganella – Monte Bondone (Trento): 136 stretches of real road, 72.1 km
+[ 251.9s] Monviso (Crissolo – Pontechianale – Sampeyre – Pian Munè): 63 stretches of real road, 32.8 km
+[ 252.0s] Campo Felice – Ovindoli: 33 stretches of real road, 14.7 km
+[ 252.2s] Courmayeur: 106 stretches of real road, 22.5 km
+[ 252.3s] Limone Piemonte (Riserva Bianca): 38 stretches of real road, 8.5 km
+[ 252.4s] Monti Sibillini (Frontignano – Bolognola – Sarnano): 21 stretches of real road, 46.8 km
+[ 252.6s] Reschensee (Schöneben – Haideralm – Watles): 84 stretches of real road, 29.4 km
+[ 252.7s] Alpe di Mera – Bielmonte (Oasi Zegna): 38 stretches of real road, 19.6 km
+[ 252.8s] Madesimo – Campodolcino (Valchiavenna): 52 stretches of real road, 13.1 km
+[ 252.9s] Gitschberg Jochtal: 64 stretches of real road, 18.4 km
+[ 252.9s] Schnalstal – Val Senales: 8 stretches of real road, 3.3 km
+[ 253.0s] Carnia (Sappada – Sauris – Forni di Sopra): 81 stretches of real road, 40.2 km
+[ 253.2s] Monte Baldo (Polsa – San Valentino – Malcesine): 37 stretches of real road, 51.7 km
+[ 253.3s] Tarvisio: 90 stretches of real road, 18.1 km
+[ 253.4s] Zoncolan: 39 stretches of real road, 13.5 km
+[ 253.4s] San Domenico – Alpe Devero: 16 stretches of real road, 7.6 km
+[ 253.5s] Crévacol: 27 stretches of real road, 11.9 km
+[ 253.6s] Valmalenco – Alpe Palù: 11 stretches of real road, 4.5 km
+[ 253.7s] Schwemmalm: 46 stretches of real road, 16.8 km
+[ 253.7s] Campocatino – Campo Staffi: 14 stretches of real road, 16.9 km
+[ 253.8s] Kanin – Sella Nevea: 25 stretches of real road, 9.9 km
+[ 253.8s] Terminillo – Campo Stella: 14 stretches of real road, 25.5 km
+[ 253.9s] Piancavallo: 18 stretches of real road, 8.2 km
+[ 253.9s] Argentera: 18 stretches of real road, 6.3 km
+[ 254.0s] Cerreto Laghi – Ventasso: 96 stretches of real road, 39.5 km
+[ 254.1s] Champorcher: 11 stretches of real road, 6.8 km
+[ 254.2s] Etna (Nicolosi – Linguaglossa): 46 stretches of real road, 14.7 km
+[ 254.3s] Gran Sasso (Campo Imperatore – Prati di Tivo – Prato Selva): 21 stretches of real road, 26.4 km
+[ 254.3s] Schia – Monte Caio: 13 stretches of real road, 9.1 km
+[ 254.4s] Maniva: 31 stretches of real road, 22.5 km
+[ 254.5s] Campitello Matese: 4 stretches of real road, 3.5 km
+[ 254.5s] Febbio – Rescadore: 9 stretches of real road, 2.8 km
+[ 254.6s] Prali: 8 stretches of real road, 3.4 km
+[ 254.7s] Alpe del Nevegàl: 17 stretches of real road, 3.9 km
+[ 254.7s] Mottarone: 20 stretches of real road, 8.2 km
+[ 254.8s] Lagorai – Passo Brocon: 7 stretches of real road, 9.4 km
+[ 254.8s] Monte Catria: 24 stretches of real road, 20.9 km
+[ 255.0s] Piana di Vigezzo: 67 stretches of real road, 10.8 km
+[ 255.0s] Pfelders: 4 stretches of real road, 1.8 km
+[ 255.1s] Rhêmes – Valgrisenche: 30 stretches of real road, 13.2 km
+[ 255.2s] Monte Avena: 17 stretches of real road, 27.2 km
+[ 255.2s] Majella (Campo di Giove – Passo San Leonardo): 23 stretches of real road, 20.7 km
+[ 255.3s] Villaggio Palumbo: 5 stretches of real road, 5.7 km
+[ 255.4s] Gambarie: 11 stretches of real road, 8.8 km
+[ 255.4s] Sellata - Arioso: 1 stretches of real road, 6.2 km
+[ 255.4s] Zum Zeri: 7 stretches of real road, 4.1 km
+[ 255.5s] Monte Piselli: 11 stretches of real road, 13.2 km
+[ 255.5s] Ala di Stura: 8 stretches of real road, 4.1 km
+[ 255.6s] Val d'Aveto: 31 stretches of real road, 13.0 km
+[ 255.6s] Sirino Sci: 17 stretches of real road, 12.5 km
+[ 293.7s] roads: 31956, 217534 points
+[ 301.5s] dolomiti: 153 buildings in their real outline (134 with the facade of a photo), 44536 corners, 22672 triangles
+[ 330.1s] Dolomiti (Sella Ronda – Val Gardena – Alta Badia – Cortina – Kronplatz): 28030 of 28030 houses placed, 1 trees, 140 snow guns, 4 avalanche barriers, 1078 named places
+[ 333.2s] matterhorn: 67 buildings in their real outline (56 with the facade of a photo), 73339 corners, 37777 triangles
+[ 346.3s] Matterhorn – Monte Rosa (Zermatt – Cervinia – Monterosa Ski): 13107 of 13107 houses placed, 0 trees, 25 snow guns, 14 avalanche barriers, 660 named places
+[ 347.5s] via_lattea: 23 buildings in their real outline (20 with the facade of a photo), 77267 corners, 39567 triangles
+[ 353.5s] Via Lattea (Sestriere – Sauze d'Oulx – Montgenèvre – Pragelato): 5251 of 5251 houses placed, 1 trees, 24 snow guns, 2 avalanche barriers, 190 named places
+[ 354.9s] val_di_fiemme: 64 buildings in their real outline (57 with the facade of a photo), 87068 corners, 44120 triangles
+[ 363.0s] Val di Fiemme – San Pellegrino – San Martino di Castrozza: 6218 of 6218 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 218 named places
+[ 364.3s] la_rosiere: 19 buildings in their real outline (15 with the facade of a photo), 96741 corners, 49223 triangles
+[ 370.3s] La Rosière – La Thuile (Espace San Bernardo): 4376 of 4376 houses placed, 1 trees, 30 snow guns, 0 avalanche barriers, 113 named places
+[ 371.5s] mondole: 8 buildings in their real outline (8 with the facade of a photo), 102339 corners, 52225 triangles
+[ 377.5s] Mondolè – Lurisia – San Giacomo di Roburent: 5625 of 5625 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 151 named places
+[ 378.3s] bormio: 21 buildings in their real outline (18 with the facade of a photo), 109617 corners, 56075 triangles
+[ 383.3s] Bormio – Stelvio – Sulden (Santa Caterina – Trafoi): 5460 of 5460 houses placed, 1 trees, 0 snow guns, 17 avalanche barriers, 145 named places
+[ 384.1s] campiglio: 29 buildings in their real outline (24 with the facade of a photo), 115448 corners, 58966 triangles
+[ 389.1s] Madonna di Campiglio – Folgarida-Marilleva – Pinzolo: 3902 of 3902 houses placed, 1 trees, 0 snow guns, 0 avalanche barriers, 137 named places
+[ 389.8s] abetone_cimone: 5 buildings in their real outline (4 with the facade of a photo), 115994 corners, 59222 triangles
+[ 395.2s] Abetone – Monte Cimone – Corno alle Scale: 4630 of 4630 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 144 named places
+[ 397.1s] alpe_cimbra: 8 buildings in their real outline (7 with the facade of a photo), 119425 corners, 61055 triangles
+[ 405.7s] Alpe Cimbra – Asiago (Folgaria – Lavarone – Verena – Melette): 8631 of 8631 houses placed, 1 trees, 6 snow guns, 0 avalanche barriers, 237 named places
+[ 406.4s] drei_zinnen: 8 buildings in their real outline (6 with the facade of a photo), 121201 corners, 61875 triangles
+[ 409.2s] 3 Zinnen Dolomites – Auronzo: 3795 of 3795 houses placed, 1 trees, 0 snow guns, 0 avalanche barriers, 86 named places
+[ 409.4s] roccaraso: 3 buildings in their real outline (2 with the facade of a photo), 121508 corners, 62018 triangles
+[ 411.1s] Roccaraso – Alto Sangro – Scanno – Pescasseroli: 1344 of 1344 houses placed, 0 trees, 0 snow guns, 1 avalanche barriers, 53 named places
+[ 412.3s] presolana: 5 buildings in their real outline (5 with the facade of a photo), 122468 corners, 62462 triangles
+[ 420.8s] Presolana – Val Camonica (Monte Pora – Colere – Borno – Montecampione): 7530 of 7530 houses placed, 1 trees, 0 snow guns, 3 avalanche barriers, 131 named places
+[ 421.2s] livigno: 17 buildings in their real outline (15 with the facade of a photo), 128970 corners, 65934 triangles
+[ 422.7s] Livigno: 2107 of 2107 houses placed, 1 trees, 0 snow guns, 0 avalanche barriers, 79 named places
+[ 423.5s] tonale: 45 buildings in their real outline (41 with the facade of a photo), 135459 corners, 69037 triangles
+[ 426.4s] Pontedilegno – Tonale – Pejo: 3749 of 3749 houses placed, 1 trees, 0 snow guns, 0 avalanche barriers, 89 named places
+[ 427.1s] pila: 13 buildings in their real outline (10 with the facade of a photo), 142077 corners, 72525 triangles
+[ 432.2s] Pila – Cogne: 6543 of 6543 houses placed, 1 trees, 23 snow guns, 0 avalanche barriers, 284 named places
+[ 432.4s] ahrntal: 6 buildings in their real outline (6 with the facade of a photo), 142949 corners, 72919 triangles
+[ 433.6s] Skiworld Ahrntal (Speikboden – Klausberg – Rein): 2191 of 2191 houses placed, 1 trees, 0 snow guns, 0 avalanche barriers, 87 named places
+[ 433.8s] bardonecchia: 6 buildings in their real outline (4 with the facade of a photo), 145720 corners, 74412 triangles
+[ 435.3s] Bardonecchia – Jafferau: 1991 of 1991 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 44 named places
+[ 435.7s] sterzing: 4 buildings in their real outline (2 with the facade of a photo), 146195 corners, 74627 triangles
+[ 438.4s] Sterzing (Ratschings – Rosskopf – Ladurns): 3544 of 3544 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 99 named places
+[ 439.5s] orobie: 6 buildings in their real outline (3 with the facade of a photo), 146818 corners, 74918 triangles
+[ 446.6s] Orobie (Piani di Bobbio – Foppolo – Carona): 7879 of 7879 houses placed, 0 trees, 1 snow guns, 3 avalanche barriers, 189 named places
+[ 447.4s] meran_sarntal: 5 buildings in their real outline (3 with the facade of a photo), 147605 corners, 75281 triangles
+[ 454.3s] Meran – Sarntal – Ritten (Meran 2000 – Reinswald – Rittner Horn): 6454 of 6454 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 156 named places
+[ 454.9s] aprica: 1 buildings in their real outline (1 with the facade of a photo), 147685 corners, 75319 triangles
+[ 457.7s] Aprica – Teglio: 3807 of 3807 houses placed, 1 trees, 0 snow guns, 1 avalanche barriers, 83 named places
+[ 458.2s] paganella: 10 buildings in their real outline (9 with the facade of a photo), 150654 corners, 76870 triangles
+[ 461.7s] Paganella – Monte Bondone (Trento): 4336 of 4336 houses placed, 1 trees, 0 snow guns, 0 avalanche barriers, 86 named places
+[ 462.7s] monviso: 6 buildings in their real outline (5 with the facade of a photo), 152246 corners, 77714 triangles
+[ 465.6s] Monviso (Crissolo – Pontechianale – Sampeyre – Pian Munè): 5404 of 5404 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 110 named places
+[ 465.9s] Campo Felice – Ovindoli: 378 of 378 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 34 named places
+[ 466.1s] courmayeur: 11 buildings in their real outline (9 with the facade of a photo), 156152 corners, 79758 triangles
+[ 467.3s] Courmayeur: 2167 of 2167 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 79 named places
+[ 467.5s] limone: 4 buildings in their real outline (3 with the facade of a photo), 157884 corners, 80654 triangles
+[ 469.2s] Limone Piemonte (Riserva Bianca): 1578 of 1578 houses placed, 1 trees, 12 snow guns, 0 avalanche barriers, 32 named places
+[ 470.6s] Monti Sibillini (Frontignano – Bolognola – Sarnano): 1049 of 1049 houses placed, 1 trees, 0 snow guns, 0 avalanche barriers, 24 named places
+[ 470.9s] reschen: 2 buildings in their real outline (2 with the facade of a photo), 158292 corners, 80840 triangles
+[ 473.5s] Reschensee (Schöneben – Haideralm – Watles): 1856 of 1856 houses placed, 1 trees, 0 snow guns, 0 avalanche barriers, 58 named places
+[ 473.8s] bielmonte: 2 buildings in their real outline (2 with the facade of a photo), 160150 corners, 81858 triangles
+[ 475.4s] Alpe di Mera – Bielmonte (Oasi Zegna): 1432 of 1432 houses placed, 1 trees, 0 snow guns, 0 avalanche barriers, 46 named places
+[ 477.0s] Madesimo – Campodolcino (Valchiavenna): 1846 of 1846 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 39 named places
+[ 477.3s] gitschberg: 2 buildings in their real outline (2 with the facade of a photo), 160427 corners, 81983 triangles
+[ 479.2s] Gitschberg Jochtal: 1402 of 1402 houses placed, 1 trees, 0 snow guns, 0 avalanche barriers, 30 named places
+[ 479.3s] Schnalstal – Val Senales: 80 of 80 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 11 named places
+[ 483.0s] Carnia (Sappada – Sauris – Forni di Sopra): 2750 of 2750 houses placed, 1 trees, 0 snow guns, 0 avalanche barriers, 63 named places
+[ 485.9s] Monte Baldo (Polsa – San Valentino – Malcesine): 2526 of 2526 houses placed, 0 trees, 0 snow guns, 2 avalanche barriers, 79 named places
+[ 488.4s] Tarvisio: 1737 of 1737 houses placed, 1 trees, 0 snow guns, 0 avalanche barriers, 64 named places
+[ 489.5s] Zoncolan: 833 of 833 houses placed, 1 trees, 0 snow guns, 0 avalanche barriers, 20 named places
+[ 489.9s] San Domenico – Alpe Devero: 748 of 748 houses placed, 1 trees, 0 snow guns, 0 avalanche barriers, 14 named places
+[ 490.5s] Crévacol: 421 of 421 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 34 named places
+[ 490.9s] valmalenco: 2 buildings in their real outline (2 with the facade of a photo), 160601 corners, 82065 triangles
+[ 493.1s] Valmalenco – Alpe Palù: 2428 of 2428 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 85 named places
+[ 493.6s] Schwemmalm: 563 of 563 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 14 named places
+[ 493.8s] campocatino: 1 buildings in their real outline (1 with the facade of a photo), 160703 corners, 82111 triangles
+[ 494.8s] Campocatino – Campo Staffi: 459 of 459 houses placed, 1 trees, 0 snow guns, 0 avalanche barriers, 24 named places
+[ 495.1s] Kanin – Sella Nevea: 271 of 271 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 17 named places
+[ 495.1s] terminillo: 2 buildings in their real outline (1 with the facade of a photo), 161007 corners, 82247 triangles
+[ 495.6s] Terminillo – Campo Stella: 226 of 226 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 11 named places
+[ 496.3s] Piancavallo: 398 of 398 houses placed, 0 trees, 15 snow guns, 0 avalanche barriers, 16 named places
+[ 496.6s] Argentera: 232 of 232 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 5 named places
+[ 497.0s] cerreto: 2 buildings in their real outline (2 with the facade of a photo), 161733 corners, 82637 triangles
+[ 498.5s] Cerreto Laghi – Ventasso: 960 of 960 houses placed, 1 trees, 0 snow guns, 0 avalanche barriers, 27 named places
+[ 498.6s] champorcher: 2 buildings in their real outline (1 with the facade of a photo), 161987 corners, 82751 triangles
+[ 499.0s] Champorcher: 443 of 443 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 22 named places
+[ 499.1s] Etna (Nicolosi – Linguaglossa): 82 of 82 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 16 named places
+[ 499.2s] gran_sasso: 1 buildings in their real outline (1 with the facade of a photo), 162275 corners, 82875 triangles
+[ 499.7s] Gran Sasso (Campo Imperatore – Prati di Tivo – Prato Selva): 220 of 220 houses placed, 1 trees, 0 snow guns, 2 avalanche barriers, 19 named places
+[ 499.8s] schia: 1 buildings in their real outline (1 with the facade of a photo), 162355 corners, 82913 triangles
+[ 500.0s] Schia – Monte Caio: 184 of 184 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 6 named places
+[ 500.2s] maniva: 2 buildings in their real outline (2 with the facade of a photo), 162655 corners, 83053 triangles
+[ 500.6s] Maniva: 327 of 327 houses placed, 0 trees, 0 snow guns, 1 avalanche barriers, 11 named places
+[ 500.6s] campitello: 1 buildings in their real outline (1 with the facade of a photo), 162913 corners, 83171 triangles
+[ 500.8s] Campitello Matese: 117 of 117 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 6 named places
+[ 501.0s] febbio: 1 buildings in their real outline (1 with the facade of a photo), 163625 corners, 83563 triangles
+[ 501.4s] Febbio – Rescadore: 403 of 403 houses placed, 1 trees, 1 snow guns, 0 avalanche barriers, 11 named places
+[ 501.4s] prali: 1 buildings in their real outline (1 with the facade of a photo), 163771 corners, 83631 triangles
+[ 501.8s] Prali: 335 of 335 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 14 named places
+[ 502.0s] Domobianca: 0 of 0 houses placed, 1 trees, 0 snow guns, 0 avalanche barriers, 12 named places
+[ 502.7s] Alpe del Nevegàl: 550 of 550 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 14 named places
+[ 502.9s] Mottarone: 71 of 71 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 10 named places
+[ 503.0s] Lagorai – Passo Brocon: 93 of 93 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 6 named places
+[ 503.1s] Monte Catria: 65 of 65 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 4 named places
+[ 505.6s] Piana di Vigezzo: 3448 of 3448 houses placed, 0 trees, 0 snow guns, 1 avalanche barriers, 33 named places
+[ 505.8s] Pfelders: 157 of 157 houses placed, 0 trees, 0 snow guns, 5 avalanche barriers, 17 named places
+[ 506.0s] rhemes: 1 buildings in their real outline (0 with the facade of a photo), 163913 corners, 83697 triangles
+[ 506.6s] Rhêmes – Valgrisenche: 449 of 449 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 33 named places
+[ 507.7s] Monte Avena: 833 of 833 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 5 named places
+[ 507.7s] majella: 1 buildings in their real outline (1 with the facade of a photo), 163993 corners, 83735 triangles
+[ 507.9s] Majella (Campo di Giove – Passo San Leonardo): 55 of 55 houses placed, 0 trees, 0 snow guns, 1 avalanche barriers, 8 named places
+[ 508.5s] Villaggio Palumbo: 256 of 256 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 4 named places
+[ 508.9s] Gambarie: 277 of 277 houses placed, 1 trees, 0 snow guns, 0 avalanche barriers, 5 named places
+[ 509.0s] Sellata - Arioso: 21 of 21 houses placed, 1 trees, 0 snow guns, 0 avalanche barriers, 3 named places
+[ 509.2s] Zum Zeri: 154 of 154 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 4 named places
+[ 509.4s] Monte Piselli: 142 of 142 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 3 named places
+[ 509.5s] pratospilla: 2 buildings in their real outline (2 with the facade of a photo), 164175 corners, 83819 triangles
+[ 509.5s] Pratospilla: 11 of 11 houses placed, 1 trees, 0 snow guns, 0 avalanche barriers, 5 named places
+[ 509.6s] ala_di_stura: 1 buildings in their real outline (0 with the facade of a photo), 164317 corners, 83883 triangles
+[ 510.0s] Ala di Stura: 434 of 434 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 15 named places
+[ 510.3s] val_aveto: 1 buildings in their real outline (1 with the facade of a photo), 164411 corners, 83927 triangles
+[ 510.7s] Val d'Aveto: 431 of 431 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 9 named places
+[ 510.8s] Sirino Sci: 16 of 16 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 4 named places
+[ 511.2s] plain houses: 181818 roofs in 11561 quarters
+[ 511.2s] woods: 73 sites, 7.3 MB
+[ 511.3s] things: avalancheFence 57, barn 48, beehives 22, boat 26, boathouse 11, broadleaf 2250, broadleaf2 1125, buoyRed 13, bush 900, campfire 17, campoImperatore 1, churchApennine 53, churchCampanile 255, churchSavoie 19, churchSlate 3, churchSouth 123, churchTirol 85, conifer 22, conifer2 2250, coniferSnowy 9, coronesMuseum 1, cow 454, cyclist 22, deer 64, dragPylon 1205, dragStation 1190, ducks 33, etnaCrater 2, fisherman 22, flowerPatch 1100, fountain 13, fox 17, gornergrat 1, hare 17, hayBales 66, haystack 88, hikers 33, horse 40, ibex 88, lakeCampanile 1, lakeIsland 8, liftPylon 10254, margherita 1, marmot 66, pedalo 17, picnicTable 26, pier 11, roadSign 44, rock 264, rockTower 12, roundTower 2, rowBoat 26, sailboat2 26, scarecrow 17, sheep 168, skiJump 5, skiRack 40, skywayTop 1, sledders 44, snowCannon 277, snowFort 33, snowGroomer 44, stBernard 33, stationBox 65, stationHood 1063, stationShell 81, stationTram 23, streetLamp 88, swan 44, tent 26, tramPylon 237, treCime 1, waterLilies 44, wayCross 88, windmillSmall 11
+[ 546.2s] relief: 53% of the planet has more of it than the mesh shows
+[ 546.2s] wrote it_22k.json 1224009 bytes, it_22k.bin 38731692 bytes

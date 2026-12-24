@@ -1,0 +1,17 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/febbio.json); points inside the outlines of OpenStreetMap / on the aerial.",
+ "houses": [
+  {
+   "name": "Apartment block Rescadore",
+   "lat": 44.29818,
+   "lon": 10.42876,
+   "floors": 5,
+   "wall": "#e6d6b4",
+   "roof": "gable",
+   "roofc": "#9c3f38",
+   "style": "balcony",
+   "tower": null,
+   "bays": 10
+  }
+ ]
+}

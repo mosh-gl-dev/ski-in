@@ -1,0 +1,227 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/livigno.json). Points lie inside the outlines of OpenStreetMap; the aerial mosaic is shifted 5-10 m.",
+ "houses": [
+  {
+   "name": "Chiesa di Sant'Antonio",
+   "church": true,
+   "lat": 46.53827,
+   "lon": 10.13563,
+   "wall": "#d9d3c3",
+   "roofc": "#474d52",
+   "eaves": 7,
+   "pitch": 0.9,
+   "towers": [
+    {
+     "w": 3.6,
+     "h": 17,
+     "cap": "pyramid",
+     "caph": 3,
+     "capc": "#4a4b4c",
+     "lat": 46.5383,
+     "lon": 10.13555
+    }
+   ]
+  },
+  {
+   "name": "Chiesa di San Rocco",
+   "church": true,
+   "lat": 46.52419,
+   "lon": 10.12674,
+   "wall": "#e6dccb",
+   "roofc": "#55514d",
+   "eaves": 8,
+   "pitch": 1.2,
+   "towers": [
+    {
+     "w": 4,
+     "h": 18,
+     "cap": "onion",
+     "caph": 8,
+     "capc": "#3f4448",
+     "lat": 46.52418,
+     "lon": 10.12668
+    }
+   ]
+  },
+  {
+   "name": "Albergo Alpina",
+   "lat": 46.53882,
+   "lon": 10.13603,
+   "floors": 4,
+   "wall": "#e3d6ac",
+   "roof": "hip",
+   "roofc": "#8a857c",
+   "style": "render",
+   "tower": null,
+   "bays": 7
+  },
+  {
+   "name": "Hotel Palù",
+   "lat": 46.54526,
+   "lon": 10.13777,
+   "floors": 5,
+   "wall": "#e9e6df",
+   "roof": "gable",
+   "roofc": "#6b6762",
+   "style": "balcony",
+   "tower": null,
+   "bays": 4
+  },
+  {
+   "name": "Hotel Loredana",
+   "lat": 46.52952,
+   "lon": 10.13792,
+   "floors": 4,
+   "wall": "#ebe3ad",
+   "roof": "gable",
+   "roofc": "#5d5853",
+   "style": "balcony",
+   "tower": null,
+   "bays": 4
+  },
+  {
+   "name": "Hotel Sonne",
+   "lat": 46.54014,
+   "lon": 10.13622,
+   "floors": 4,
+   "wall": "#dcdae2",
+   "roof": "gable",
+   "roofc": "#7a756d",
+   "style": "balcony",
+   "tower": "spire",
+   "bays": 4
+  },
+  {
+   "name": "Hotel Bucaneve",
+   "lat": 46.53468,
+   "lon": 10.14038,
+   "floors": 5,
+   "wall": "#4b3a31",
+   "roof": "gable",
+   "roofc": "#7d756b",
+   "style": "timber",
+   "tower": null,
+   "bays": 8
+  },
+  {
+   "name": "Camana Veglia",
+   "lat": 46.54757,
+   "lon": 10.13926,
+   "floors": 4,
+   "wall": "#5e3f2b",
+   "roof": "gable",
+   "roofc": "#77716a",
+   "style": "timber",
+   "tower": null,
+   "bays": 3
+  },
+  {
+   "name": "Camanel di Planon",
+   "lat": 46.5229,
+   "lon": 10.15018,
+   "floors": 2,
+   "wall": "#5a4334",
+   "roof": "gable",
+   "roofc": "#6b6762",
+   "style": "timber",
+   "tower": null,
+   "bays": 4
+  },
+  {
+   "name": "M'eating Point Mottolino",
+   "lat": 46.52776,
+   "lon": 10.16318,
+   "floors": 3,
+   "wall": "#4e4640",
+   "roof": "gable",
+   "roofc": "#6b6762",
+   "style": "timber",
+   "tower": null,
+   "bays": 7
+  },
+  {
+   "name": "Mottolino Headquarters",
+   "lat": 46.53774,
+   "lon": 10.14265,
+   "floors": 3,
+   "wall": "#5b4f47",
+   "roof": "gable",
+   "roofc": "#5b544e",
+   "style": "glass",
+   "tower": null,
+   "bays": 8
+  },
+  {
+   "name": "Hotel Baita Montana Resort",
+   "lat": 46.53258,
+   "lon": 10.14077,
+   "floors": 5,
+   "wall": "#ece8dc",
+   "roof": "gable",
+   "roofc": "#7d756b",
+   "style": "balcony",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "Hotel Spöl",
+   "lat": 46.54408,
+   "lon": 10.14006,
+   "floors": 5,
+   "wall": "#8f6a42",
+   "roof": "gable",
+   "roofc": "#7f7b74",
+   "style": "timber",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "Hotel Lac Salin",
+   "lat": 46.52772,
+   "lon": 10.12576,
+   "floors": 5,
+   "wall": "#7a4a33",
+   "roof": "gable",
+   "roofc": "#8c7f72",
+   "style": "balcony",
+   "tower": null,
+   "bays": 12
+  },
+  {
+   "name": "Paprika",
+   "lat": 46.54084,
+   "lon": 10.13712,
+   "floors": 2,
+   "wall": "#6a4a38",
+   "roof": "gable",
+   "roofc": "#77716a",
+   "style": "timber",
+   "tower": null,
+   "bays": 4
+  },
+  {
+   "name": "La Scala",
+   "lat": 46.53586,
+   "lon": 10.1347,
+   "floors": 2,
+   "wall": "#8a4a32",
+   "roof": "gable",
+   "roofc": "#77716a",
+   "style": "timber",
+   "tower": null,
+   "bays": 2
+  },
+  {
+   "name": "Hotel del Bosco",
+   "lat": 46.53004,
+   "lon": 10.139,
+   "floors": 4,
+   "wall": "#dcd0bd",
+   "roof": "gable",
+   "roofc": "#7d6a55",
+   "style": "balcony",
+   "tower": null,
+   "bays": 3
+  }
+ ]
+}

@@ -1,0 +1,351 @@
+{
+ "key": "madesimo",
+ "id": "45eacfaaf652",
+ "title": "Madesimo – Campodolcino (Valchiavenna)",
+ "he": "מדזימו",
+ "km": 35.3,
+ "also": [
+  "Skiarea Valchiavenna Madesimo/Campodolcino",
+  "Madesimo",
+  "Campodolcino",
+  "Valle Spluga",
+  "Val di Lei",
+  "Canalone"
+ ],
+ "villages": [],
+ "web": "https://www.skiareavalchiavenna.it/",
+ "middle": [
+  46.42612,
+  9.38269
+ ],
+ "heights_m": [
+  1084.1,
+  2880.9
+ ],
+ "box": {
+  "south": 46.4107,
+  "north": 46.4415,
+  "west": 9.3488,
+  "east": 9.4166
+ },
+ "lifts": [
+  {
+   "name": "Lago Azzurro",
+   "ref": "D",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1574,
+   "from_m": 1538,
+   "to_m": 1954,
+   "a": [
+    46.43353,
+    9.35748
+   ],
+   "b": [
+    46.42551,
+    9.37437
+   ]
+  },
+  {
+   "name": "Val di Lei",
+   "ref": "M",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "disused",
+   "m": 1431,
+   "from_m": 2438,
+   "to_m": 2875,
+   "a": [
+    46.424,
+    9.41616
+   ],
+   "b": [
+    46.41473,
+    9.40325
+   ]
+  },
+  {
+   "name": "Larici",
+   "ref": "E",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": true,
+   "status": "operating",
+   "m": 1308,
+   "from_m": 1540,
+   "to_m": 1879,
+   "a": [
+    46.43576,
+    9.35933
+   ],
+   "b": [
+    46.43096,
+    9.37489
+   ]
+  },
+  {
+   "name": "Serenissima",
+   "ref": "H",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1237,
+   "from_m": 1884,
+   "to_m": 2233,
+   "a": [
+    46.42074,
+    9.36499
+   ],
+   "b": [
+    46.41602,
+    9.37958
+   ]
+  },
+  {
+   "name": "Sky Express",
+   "ref": null,
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1215,
+   "from_m": 1720,
+   "to_m": 1094,
+   "a": [
+    46.42149,
+    9.35305
+   ],
+   "b": [
+    46.41097,
+    9.34885
+   ]
+  },
+  {
+   "name": "Montalto",
+   "ref": "F",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1076,
+   "from_m": 1561,
+   "to_m": 1900,
+   "a": [
+    46.43923,
+    9.36184
+   ],
+   "b": [
+    46.43344,
+    9.37307
+   ]
+  },
+  {
+   "name": "Colmenetta Est",
+   "ref": "I",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 983,
+   "from_m": 1857,
+   "to_m": 2143,
+   "a": [
+    46.42655,
+    9.36954
+   ],
+   "b": [
+    46.41861,
+    9.37517
+   ]
+  },
+  {
+   "name": "Motta",
+   "ref": "B",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 942,
+   "from_m": 1722,
+   "to_m": 1949,
+   "a": [
+    46.42154,
+    9.35478
+   ],
+   "b": [
+    46.41796,
+    9.3659
+   ]
+  },
+  {
+   "name": "Cima Sole",
+   "ref": "J",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 702,
+   "from_m": 1862,
+   "to_m": 2154,
+   "a": [
+    46.42985,
+    9.37514
+   ],
+   "b": [
+    46.42416,
+    9.3791
+   ]
+  },
+  {
+   "name": "Arlecchino",
+   "ref": "G",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 342,
+   "from_m": 1561,
+   "to_m": 1622,
+   "a": [
+    46.44023,
+    9.36173
+   ],
+   "b": [
+    46.44151,
+    9.36577
+   ]
+  },
+  {
+   "name": "Palù",
+   "ref": "C",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 240,
+   "from_m": 1722,
+   "to_m": 1772,
+   "a": [
+    46.42197,
+    9.35513
+   ],
+   "b": [
+    46.42226,
+    9.35823
+   ]
+  },
+  {
+   "name": "Baby Park Larici",
+   "ref": "K",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 62,
+   "from_m": 1873,
+   "to_m": 1880,
+   "a": [
+    46.43035,
+    9.37497
+   ],
+   "b": [
+    46.43086,
+    9.37528
+   ]
+  },
+  {
+   "name": "Sky Express",
+   "ref": null,
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 28,
+   "from_m": 1094,
+   "to_m": 1084,
+   "a": [
+    46.41097,
+    9.34885
+   ],
+   "b": [
+    46.41073,
+    9.34875
+   ]
+  },
+  {
+   "name": "Sky Express",
+   "ref": null,
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 27,
+   "from_m": 1725,
+   "to_m": 1720,
+   "a": [
+    46.42173,
+    9.35314
+   ],
+   "b": [
+    46.42149,
+    9.35305
+   ]
+  }
+ ],
+ "runs": [
+  "1 Caurga (intermediate)",
+  "10 Skiweg Pianello - Vanoni (easy)",
+  "11 Baby Park Larici (easy)",
+  "11 Baby Park Larici (novice)",
+  "12 Vanoni (intermediate)",
+  "13 Muro Vanoni (advanced)",
+  "14 Scoiattolo (intermediate)",
+  "16 Skiweg Scoiattolo - Vanoni (easy)",
+  "17 Skiweg Madepark (easy)",
+  "19 Skiweg Vanoni - Lago Azzurro (easy)",
+  "2 Caurga 2 (intermediate)",
+  "20 Skiweg Vanoni - Interpista (easy)",
+  "21 Interpista (advanced)",
+  "22 Interpista 2 (intermediate)",
+  "22, 24, 25 Interpista 2, Lago Azzurro, Valsecchi (easy)",
+  "22, 25 Interpista 2, Valsecchi (intermediate)",
+  "23 Skiweg Vanoni (easy)",
+  "24 Lago Azzurro (easy)",
+  "24, 25 Lago Azzurro, Valsecchi (easy)",
+  "25 Valsecchi (intermediate)",
+  "25, 17 Valsecchi (intermediate)",
+  "25, 26 Valsecchi, Est (intermediate)",
+  "26 Est (intermediate)",
+  "26, 29 Est, Angiolezza (easy)",
+  "27 Cascèe (intermediate)",
+  "27, 29 Cascèe, Angiolezza (easy)",
+  "27, 30 Cascèe, Skiweg Motta (easy)",
+  "28 Skiweg Cascèe (easy)",
+  "29 Angiolezza (easy)",
+  "3 Reno - Val di Lei (intermediate)",
+  "30 Skiweg Motta (easy)",
+  "31 Skiweg Sky Express (easy)",
+  "32 Skiweg Baita Sole (easy)",
+  "33 Serenissima (easy)",
+  "34 Serenissima 2 (easy)",
+  "35 Skiweg Motta Alta - Serenissima (easy)",
+  "36 Piani (intermediate)",
+  "37 Piani 2 (intermediate)",
+  "38 Palù (easy)",
+  "39 Skiweg Motta Bassa - Lago Azzurro (easy)",
+  "4 Arlecchino (easy)",
+  "5 Italo Pedroncelli (advanced)",
+  "6 Nave (intermediate)",
+  "6, 7 Nave, Montalto (intermediate)",
+  "6, 8 Nave, Pianello (easy)",
+  "7 Montalto (intermediate)",
+  "8 Pianello (easy)",
+  "8, 12 Pianello, Vanoni (easy)",
+  "9 Pianello 2 (intermediate)",
+  "Canalone (freeride)"
+ ]
+}

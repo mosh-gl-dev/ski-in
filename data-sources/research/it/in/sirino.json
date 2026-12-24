@@ -1,0 +1,130 @@
+{
+ "key": "sirino",
+ "id": "65bded920fdf",
+ "title": "Sirino Sci",
+ "he": "סירינו",
+ "km": 5.1,
+ "also": [],
+ "villages": [],
+ "web": "https://www.montesirinosci.it/",
+ "middle": [
+  40.14064,
+  15.8421
+ ],
+ "heights_m": [
+  1423.2,
+  1880
+ ],
+ "box": {
+  "south": 40.1327,
+  "north": 40.1486,
+  "west": 15.8362,
+  "east": 15.848
+ },
+ "lifts": [
+  {
+   "name": "Monte Papa",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1390,
+   "from_m": 1542,
+   "to_m": 1878,
+   "a": [
+    40.14516,
+    15.83869
+   ],
+   "b": [
+    40.13269,
+    15.83784
+   ]
+  },
+  {
+   "name": "Sciovia Conserva",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 428,
+   "from_m": 1494,
+   "to_m": 1613,
+   "a": [
+    40.14206,
+    15.84569
+   ],
+   "b": [
+    40.14246,
+    15.84069
+   ]
+  },
+  {
+   "name": "Sciovia Monte Sirino",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 338,
+   "from_m": 1513,
+   "to_m": 1560,
+   "a": [
+    40.14859,
+    15.83687
+   ],
+   "b": [
+    40.14559,
+    15.83632
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 321,
+   "from_m": 1423,
+   "to_m": 1476,
+   "a": [
+    40.144,
+    15.84801
+   ],
+   "b": [
+    40.14132,
+    15.84662
+   ]
+  },
+  {
+   "name": "Sciovia Principianti",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 187,
+   "from_m": 1525,
+   "to_m": 1556,
+   "a": [
+    40.14734,
+    15.83909
+   ],
+   "b": [
+    40.14567,
+    15.83935
+   ]
+  }
+ ],
+ "runs": [
+  "Collegamento (easy)",
+  "Conserva (intermediate)",
+  "Imperatrice (intermediate)",
+  "Lago Remmo (easy)",
+  "Lauria (easy)",
+  "Monte Sirino (easy)",
+  "Principianti (easy)"
+ ]
+}

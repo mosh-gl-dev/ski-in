@@ -1,0 +1,254 @@
+{
+ "key": "aravis",
+ "status": "open",
+ "status_note": "Season 2026/27: both areas open from 12 December 2026, Le Grand-Bornand until 11 April 2027, La Clusaz to 25 April 2027. La Clusaz-Manigod and Le Grand-Bornand share a pass but are not linked on skis.",
+ "official_km": 215,
+ "official_lifts": 73,
+ "map_errors": [
+  "Col de Balme is mapped as the fixed 4-seat chair; since winter 2026/27 a 6-seat detachable runs on the same line (45.90095,6.48143 to 45.89664,6.50152)",
+  "Côte 2000 (45.88647,6.44458 to 45.8909,6.46313) is mapped as operating; out of service since 2019 and not on the 2027 map",
+  "Taverne (45.94932,6.45099) has 4 seats since 2025, not 2",
+  "Baby Chou (45.85962,6.41431) is out of service since 2020",
+  "L'Envers and Coeur du Village are blue on the official 2027 map, green on the map; Eterlou (Manigod) is black, red on the map",
+  "Transval carries 80, not 100",
+  "Candide Thovex, black piste of the Balme, is not in the list of runs; the red Les Languières of Le Grand-Bornand neither"
+ ],
+ "signature": [
+  "Passerelle de Balme: grey steel footbridge 6.5 m long over the void, 45.89633,6.50162, altitude 2477 m, grated floor and railings",
+  "Église Sainte-Foy: pale stone tower about 22 m with a tiered dark shingle spire of about 15 m, 45.90486,6.42406",
+  "Combe des Juments: 2-seat detachable chair of 1980 with round basket chairs, 45.88615,6.43394 to 45.89063,6.45153",
+  "Transval: two white and black cabins for 80 crossing the valley level at about 1250 m, 45.88601,6.43401 to 45.88344,6.43023",
+  "Vieux Chinaillon: hamlet of weathered wooden farms with a stone chapel and shingled turret, 45.97152,6.44772",
+  "Lac des Confins: round dark lake 45.91603,6.47612 at 1358 m under the wall of the Aravis"
+ ],
+ "facts": [
+  {
+   "about": "Rosay",
+   "what": "10 seats, new cabins in black with white drawings; big brown chalet as top station",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-4848.html"
+  },
+  {
+   "about": "Joyère",
+   "what": "4-seat eggs, lower half red with the cream cross of Savoy, black windows; no chair",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-3217.html"
+  },
+  {
+   "about": "Fernuy",
+   "what": "16-seat cabins, white",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-3676.html"
+  },
+  {
+   "about": "Balme",
+   "what": "12-seat cabins, white with green lettering",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-3684.html"
+  },
+  {
+   "about": "Beauregard",
+   "what": "8-seat cabins, white and black glass; top station with a ribbed grey-brown barrel roof over wood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-4843.html"
+  },
+  {
+   "about": "Bossonnet",
+   "what": "6-seat chairs and 10-seat white and navy cabins; black curved station",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5819.html"
+  },
+  {
+   "about": "Étale",
+   "what": "6-seat chairs and 8-seat cabins, white",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2221.html"
+  },
+  {
+   "about": "Patinoire",
+   "what": "10-seat cabins, white frame, black windows",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-131.html"
+  },
+  {
+   "about": "Transval",
+   "what": "two cabins for 80, white below, black above",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-3682.html"
+  },
+  {
+   "about": "Col de Balme",
+   "what": "fixed 4-seat chair of 1993 taken down in 2026; new Poma 6-seat detachable on the same line for winter 2026/27, half-buried top station",
+   "seen": "text",
+   "url": "https://www.alti-mag.com/alti-actus/stations-de-ski-quoi-de-neuf-pour-la-saison-2026-2027"
+  },
+  {
+   "about": "Col de Balme",
+   "what": "listed in service season 1993-2026 for the old chair",
+   "seen": "text",
+   "url": "https://www.remontees-mecaniques.net/bdd/station-la-clusaz-48.html"
+  },
+  {
+   "about": "Côte 2000",
+   "what": "out of service since 2019, not on the 2027 piste map; still standing on the IGN aerial photo",
+   "seen": "text",
+   "url": "https://www.remontees-mecaniques.net/bdd/station-la-clusaz-48.html"
+  },
+  {
+   "about": "Côte 2000",
+   "what": "the resort says it will be dismantled",
+   "seen": "text",
+   "url": "https://forfait.laclusaz.com/en/nos-engagements"
+  },
+  {
+   "about": "Baby Chou",
+   "what": "out of service since 2020",
+   "seen": "text",
+   "url": "https://www.remontees-mecaniques.net/bdd/station-442.html"
+  },
+  {
+   "about": "Taverne",
+   "what": "2-seat chair of 1973 replaced in 2025 by a fixed 4-seat Poma",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-9481.html"
+  },
+  {
+   "about": "Crêt du Merle",
+   "what": "station with wood side and curved dark glass roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6566.html"
+  },
+  {
+   "about": "Crêt du Loup",
+   "what": "black curved station",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-4856.html"
+  },
+  {
+   "about": "Charmieux",
+   "what": "black station, chairs of grey and black",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8471.html"
+  },
+  {
+   "about": "Piste colours La Clusaz and Manigod",
+   "what": "read on the official map 2026/27",
+   "seen": "photo",
+   "url": "https://www.laclusaz.com/app/uploads/2026/12/PLAN-Laclusaz-2027-scaled.jpg"
+  },
+  {
+   "about": "Piste colours Le Grand-Bornand",
+   "what": "official live list of 2026-12-16",
+   "seen": "text",
+   "url": "https://www.legrandbornand.com/ouvertures-des-pistes-et-remontees-mecaniques/"
+  },
+  {
+   "about": "La-Ô",
+   "what": "terrace party with DJs every day of the school holidays and at weekends, below the Belvédère chair",
+   "seen": "photo",
+   "url": "https://www.laclusaz.com/details/la-o/"
+  },
+  {
+   "about": "Passerelle de Balme",
+   "what": "steel footbridge of 6.5 m over the void at the Col de Balme",
+   "seen": "photo",
+   "url": "https://www.laclusaz.com/details/passerelle-de-balme/"
+  },
+  {
+   "about": "Luge des Bois",
+   "what": "rail toboggan of 820 m from the Bossonnet",
+   "seen": "photo",
+   "url": "https://www.laclusaz.com/details/luge-des-bois/"
+  },
+  {
+   "about": "Église Sainte-Foy",
+   "what": "pale stone tower with a tiered dark spire, wide low roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/station-48.html"
+  },
+  {
+   "about": "Église Notre-Dame-de-l'Assomption",
+   "what": "grey stone, slate roof, brown metal onion",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/station-47.html"
+  },
+  {
+   "about": "Chapelle du Vieux Chinaillon",
+   "what": "rubble stone, shingled turret",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/station-47.html"
+  },
+  {
+   "about": "Chapelle Sainte-Anne",
+   "what": "stone, wooden shingles, small bell turret",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/station-48.html"
+  },
+  {
+   "about": "Hôtel Christiania",
+   "what": "dark wood, white base",
+   "seen": "photo",
+   "url": "https://www.haute-savoie-tourisme.org/hebergement/hotels/hotels-3-etoiles/175288-christiania"
+  },
+  {
+   "about": "Hôtel Carlina",
+   "what": "red-brown wood, stepped gables",
+   "seen": "photo",
+   "url": "https://www.haute-savoie-tourisme.org/hebergement/hotels/hotels-3-etoiles/7376413-hotel-carlina"
+  },
+  {
+   "about": "Le Hameau des Alpes",
+   "what": "old wood over stone",
+   "seen": "photo",
+   "url": "https://www.laclusaz.com/details/le-hameau-des-alpes/"
+  },
+  {
+   "about": "Hôtel La Croix Saint-Maurice",
+   "what": "honey wood, rows of red geraniums",
+   "seen": "photo",
+   "url": "https://www.legrandbornand.com/sejourner/hebergement/hotels/hotel-la-croix-saint-maurice-le-grand-bornand-fr-4806981/"
+  },
+  {
+   "about": "Hôtel Les Ecureuils",
+   "what": "white render, wooden balconies",
+   "seen": "photo",
+   "url": "https://www.legrandbornand.com/sejourner/hebergement/hotels/hotel-les-ecureuils-le-grand-bornand-fr-4807048/"
+  },
+  {
+   "about": "Les Fermes de Pierre et Anna",
+   "what": "old wood farm",
+   "seen": "photo",
+   "url": "https://www.legrandbornand.com/sejourner/hebergement/hotels/hotel-les-fermes-de-pierre-et-anna-le-grand-bornand-fr-4807081/"
+  },
+  {
+   "about": "Hôtel Les Cimes",
+   "what": "red-brown wood chalet",
+   "seen": "photo",
+   "url": "https://www.legrandbornand.com/sejourner/hebergement/hotels/hotel-chalet-les-cimes-le-grand-bornand-fr-4807022/"
+  },
+  {
+   "about": "Hôtel La Crémaillère",
+   "what": "cream render below light wood",
+   "seen": "photo",
+   "url": "https://www.legrandbornand.com/sejourner/hebergement/hotels/hotel-la-cremaillere-le-grand-bornand-fr-4806936/"
+  },
+  {
+   "about": "Hôtel Les Rosières",
+   "what": "wide brown wood gable",
+   "seen": "photo",
+   "url": "https://hautesavoiemontblanc-tourisme.com/offres/hotel-les-rosieres-manigod-fr-5849517/"
+  },
+  {
+   "about": "Hôtel Les Sapins",
+   "what": "wood with white frames, grey-green roof",
+   "seen": "photo",
+   "url": "https://hautesavoiemontblanc-tourisme.com/offres/hotel-les-sapins-wellness-gourmet-manigod-fr-5895273/"
+  },
+  {
+   "about": "Hôtel La Vieille Ferme",
+   "what": "red-brown boards on a stone base",
+   "seen": "photo",
+   "url": "https://hautesavoiemontblanc-tourisme.com/offres/hotel-la-vieille-ferme-manigod-fr-5830485/"
+  }
+ ]
+}

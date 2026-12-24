@@ -1,0 +1,46 @@
+{
+ "key": "monte_piselli",
+ "id": "010bebb03b47",
+ "title": "Monte Piselli",
+ "he": "מונטה פיזלי",
+ "km": 6.0,
+ "also": [],
+ "villages": [],
+ "web": "https://montigemelli.it/impianti-sciistici/",
+ "middle": [
+  42.79022,
+  13.58001
+ ],
+ "heights_m": [
+  1086.6,
+  1650.1
+ ],
+ "box": {
+  "south": 42.7805,
+  "north": 42.8,
+  "west": 13.5734,
+  "east": 13.5866
+ },
+ "lifts": [
+  {
+   "name": "Tre Caciare",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 832,
+   "from_m": 1429,
+   "to_m": 1648,
+   "a": [
+    42.7873,
+    13.5818
+   ],
+   "b": [
+    42.78053,
+    13.58612
+   ]
+  }
+ ],
+ "runs": []
+}

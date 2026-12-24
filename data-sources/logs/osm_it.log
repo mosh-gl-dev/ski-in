@@ -1,0 +1,14 @@
+4 sites, 137861 cells, 11s
+  piemonte.osm.pbf: 2000000 objects, 105s
+  switzerland.osm.pbf: 2000000 objects, 147s
+  switzerland.osm.pbf: 4000000 objects, 197s
+  switzerland.osm.pbf: 6000000 objects, 249s
+  austria.osm.pbf: 2000000 objects, 333s
+  austria.osm.pbf: 4000000 objects, 408s
+  austria.osm.pbf: 6000000 objects, 463s
+  austria.osm.pbf: 8000000 objects, 515s
+Dolomiti (Sella Ronda – Val Gardena – Alta Bad  36752 things, 20241 buildings, 269 lifts, 1800 pylons,  283 cliffs, 1239 streams
+Matterhorn – Monte Rosa (Zermatt – Cervinia –   22111 things, 13037 buildings, 204 lifts,  938 pylons,  836 cliffs, 1045 streams
+Bormio – Stelvio – Sulden (Santa Caterina – Tr   1653 things,   508 buildings,  31 lifts,  141 pylons,    5 cliffs,  212 streams
+Alpe Cimbra – Asiago (Folgaria – Lavarone – Ve   5306 things,  3147 buildings,  61 lifts,  254 pylons,   59 cliffs,  225 streams
+all: 36933 buildings, 578s

@@ -1,0 +1,190 @@
+{
+ "key": "dolomiti~civetta",
+ "status": "open",
+ "status_note": "open since 5 December 2026; 15 of 22 lifts and 22 of 47 runs open on 15 December 2026",
+ "official_km": 72,
+ "official_lifts": 22,
+ "map_errors": [
+  "Campo Scuola Palma: closed in 2016 and not replaced (https://skiresort.info/ski-resort/civetta-allegheselva-di-cadorepalafaverazoldo/ski-lifts/l97515)",
+  "Piani di Pezzè: cabins of 6, dossier silent (https://www.skiresort.com/en/ski-resort/civetta-alleghe-selva-di-cadore-palafavera-zoldo/ski-lifts/l97508/)",
+  "Col de la Grava: has a bubble, dossier silent (https://www.skiresort.com/en/ski-resort/civetta-alleghe-selva-di-cadore-palafavera-zoldo/ski-lifts/l94067/)",
+  "Palma: the sources disagree. The official map marked 2026-2027 lists lift 37 Palma (https://www.dolomitisuperski.com/dam/jcr:de11b316-91a8-445e-ab41-37cea80b8158/12_Civetta_DSS_Karte_fuer_web_2025-2026.pdf) and skiresort.com lists it as standing, the live list of 22 lifts leaves it out (https://skicivetta.com/it/live/impianti-e-piste). No state is set"
+ ],
+ "signature": [
+  "Sporthotel Europa on the lake, 46.40661,12.01924: wide dark wooden gable house (given as a house)",
+  "Church of San Biagio, Alleghe, 46.40621,12.02006: white tower with a needle spire (given as a church; heights estimated)",
+  "Deer sculpture Cervo del Fertazza, 46.42313,12.04641, 7 m high, of old wood (Martalar, 2025)",
+  "North-west wall of the Civetta, 46.38013,12.05335: organ-pipe rock wall above the lake, grey, orange at sunset",
+  "Monte Pelmo, 46.41998,12.13473: isolated armchair-shaped block, pale grey with snow bands"
+ ],
+ "facts": [
+  {
+   "about": "Col dei Baldi",
+   "what": "red cabins for 8; black hood with a red stripe",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/civetta-alleghe-selva-di-cadore-palafavera-zoldo/ski-lifts/l94073/"
+  },
+  {
+   "about": "Piani di Pezzè",
+   "what": "silver-grey cabins for 6 with dark glass",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/civetta-alleghe-selva-di-cadore-palafavera-zoldo/ski-lifts/l97508/"
+  },
+  {
+   "about": "Seggiovia Pescul - Fertazza",
+   "what": "smoked grey bubble; station under a dark tin pyramid roof over wood",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/civetta-alleghe-selva-di-cadore-palafavera-zoldo/ski-lifts/l94064/"
+  },
+  {
+   "about": "Col de la Grava",
+   "what": "clear bubble, red and white chairs; white-red hood with dark glass",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/civetta-alleghe-selva-di-cadore-palafavera-zoldo/ski-lifts/l94067/"
+  },
+  {
+   "about": "Palma",
+   "what": "listed as lift 37 on the official map marked 2026-2027, absent from the live list of 22 lifts: no state is set",
+   "seen": "text",
+   "url": "https://www.dolomitisuperski.com/dam/jcr:de11b316-91a8-445e-ab41-37cea80b8158/12_Civetta_DSS_Karte_fuer_web_2025-2026.pdf"
+  },
+  {
+   "about": "Pian del Crep",
+   "what": "new Leitner gondola of 2026: 43 black cabins of 10 with a white Val di Zoldo logo (seen on a photo-composition of the operator); dark hood of the top station on the webcam",
+   "seen": "photo",
+   "url": "https://skicivetta.com/it/news/ski-civetta-il-5-dicembre-si-torna-sugli-sci-tra-pelmo-e-civetta"
+  },
+  {
+   "about": "Pian del Crep",
+   "what": "replaces the 12-seat gondola of 1989; 1166 m long, 368 m of climb",
+   "seen": "text",
+   "url": "https://skicivetta.com/it/ski-civetta/novita-2026-27"
+  },
+  {
+   "about": "Col Fioret",
+   "what": "no bubble, white and blue hood",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/civetta-alleghe-selva-di-cadore-palafavera-zoldo/ski-lifts/l94063/"
+  },
+  {
+   "about": "Seggiovia Fertazza",
+   "what": "no bubble, cream-white hood",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/civetta-alleghe-selva-di-cadore-palafavera-zoldo/ski-lifts/l94075/"
+  },
+  {
+   "about": "Campo Scuola Palma",
+   "what": "closed in 2016 without replacement; not in the official list of 2026/27",
+   "seen": "text",
+   "url": "https://skiresort.info/ski-resort/civetta-allegheselva-di-cadorepalafaverazoldo/ski-lifts/l97515"
+  },
+  {
+   "about": "Campo Scuola Palma",
+   "what": "second source: not among the lifts of the official map marked 2026-2027",
+   "seen": "text",
+   "url": "https://www.dolomitisuperski.com/dam/jcr:de11b316-91a8-445e-ab41-37cea80b8158/12_Civetta_DSS_Karte_fuer_web_2025-2026.pdf"
+  },
+  {
+   "about": "Places",
+   "what": "points of huts, lakes, churches and summits: OpenStreetMap (extract of the Veneto); huts and the 7 m deer as listed by the operator",
+   "seen": "text",
+   "url": "https://skicivetta.com/it/servizi/rifugi"
+  },
+  {
+   "about": "Sporthotel Europa, Alleghe",
+   "what": "big dark-brown wooden gable over a white base, on the shore of the lake",
+   "seen": "photo",
+   "url": "https://sporthoteleuropa.com/wp-content/uploads/2021/04/inverno-lago-alleghe-sporthotel-europa.jpg"
+  },
+  {
+   "about": "Hotel Coldai, Alleghe",
+   "what": "white, orange-brown wooden balconies with flowers",
+   "seen": "photo",
+   "url": "https://www.hotelcoldai.com/img/coldai/hotel.jpg"
+  },
+  {
+   "about": "Hotel Valgranda, Alleghe",
+   "what": "white, brown shutters",
+   "seen": "photo",
+   "url": "https://www.yesalps.com/en/hotels/monte-civetta/alleghe-valgranda-f5a9a55c4.html"
+  },
+  {
+   "about": "Hotel Edelweiss, Mareson",
+   "what": "white and yellow, orange wooden balconies, grey roof",
+   "seen": "photo",
+   "url": "https://www.yesalps.com/en/hotels/monte-civetta/zoldo-edelweiss-f81c1f6e3.html"
+  },
+  {
+   "about": "Hotel Valgranda, Pecol",
+   "what": "white, orange and dark balconies, dark gable",
+   "seen": "photo",
+   "url": "https://www.yesalps.com/en/hotels/monte-civetta/zoldo-valgranda-f7758d4c6.html"
+  },
+  {
+   "about": "Grande Baita Civetta",
+   "what": "honey-coloured wooden hut with dormers",
+   "seen": "photo",
+   "url": "https://cms.skicivetta.com/api/media/file/rifugio-grande-baita-civetta.webp"
+  },
+  {
+   "about": "Baita Scoiattolo",
+   "what": "brown wooden hut with a broad gable",
+   "seen": "photo",
+   "url": "https://cms.skicivetta.com/api/media/file/rifugio-scoiattolo.webp"
+  },
+  {
+   "about": "Ristoro Fontanabona",
+   "what": "stone and wood hut, a round red and white bar tent beside it",
+   "seen": "photo",
+   "url": "https://cms.skicivetta.com/api/media/file/ristoro-fontanabona.webp"
+  },
+  {
+   "about": "Ristoro La Ciasela",
+   "what": "wood over a stone base",
+   "seen": "photo",
+   "url": "https://cms.skicivetta.com/api/media/file/ristoro-la-ciasela.webp"
+  },
+  {
+   "about": "Ristoro Fertazza",
+   "what": "long low wooden hut, grey roof",
+   "seen": "photo",
+   "url": "https://skicivetta.com/it/servizi/rifugi"
+  },
+  {
+   "about": "San Biagio, Alleghe",
+   "what": "white nave with a steep grey roof, white tower at the end nearer the village, very sharp grey-green spire; heights estimated from the photo",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Alleghe_lake.jpg"
+  },
+  {
+   "about": "Palettes",
+   "what": "Alleghe: white houses with dark wooden balconies and gables round the lake church; Zoldo: white and cream with orange-brown balconies",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Alleghe.jpg"
+  },
+  {
+   "about": "Season 2026/27",
+   "what": "open since 5 December 2026; 15 of 22 lifts and 22 of 47 runs turning on 15 December; 72 km",
+   "seen": "text",
+   "url": "https://skicivetta.com/it/live/impianti-e-piste"
+  },
+  {
+   "about": "Seats",
+   "what": "seats of the chairs from the lift pages of the portal",
+   "seen": "text",
+   "url": "https://www.skiresort.com/en/ski-resort/civetta-alleghe-selva-di-cadore-palafavera-zoldo/ski-lifts/"
+  },
+  {
+   "about": "Season 2026/27, second source",
+   "what": "opens on 5 December 2026, 72 km, 22 lifts",
+   "seen": "text",
+   "url": "https://www.ladige.it/progetti/tanta-neve-e-72-chilometri-di-piste-lo-ski-civetta-apre-il-5-dicembre-mqf39080"
+  },
+  {
+   "about": "Cervo del Fertazza",
+   "what": "7 m high stag of wood from trees felled by the storm Vaia, by Marco Martalar, unveiled on 30 June 2025; newer than the aerial photo, so its point is the one of OpenStreetMap",
+   "seen": "text",
+   "url": "https://www.dolomiti.it/it/civetta-selva-di-cadore/news/il-cervo-del-fertazza"
+  }
+ ]
+}

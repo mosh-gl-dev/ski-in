@@ -1,0 +1,312 @@
+{
+ "key": "bormio",
+ "status": "open",
+ "status_note": "season 2026/27: Bormio from 4 December 2026 (restaurant on the piste gives 11 April 2027 as the end), Cima Piazzi - San Colombano 19 December 2026 - 4 April 2027; dates of Santa Caterina not found",
+ "official_km": 110,
+ "official_lifts": 36,
+ "map_errors": [
+  "(progetto) Ciuk-La Rocca, two pieces 46.44905,10.39226 - 46.44204,10.39875 - 46.43523,10.40476: the map says operating, but it was never built (award annulled in June 2026, valtellinamobile.it); not in the official list of lifts of December 2026. Marked removed",
+  "Baby 2000 (46.44504,10.39069 - 46.44326,10.39445): now the drag The Jungle of 2023, no. 11 of the official list",
+  "Isolaccia - Pian della Mota: seats missing on the map, it is an 8-seater",
+  "Nuova Paradiso: new 4-seater with bubble of 2025 (the length on the map fits the new line)",
+  "Missing: a conveyor at Plaghera (skiresort.info l114403), ends not fixed, not added",
+  "Bormio - Cima Bianca: the map of lift numbers is old (official 2026/27: 1 gondola, 2 cable car, 3 Cimino, 4 Pian dei Larici, 10 Ciuk-Laghetti, 12 Valbella-3000)",
+  "Planned and NOT running: new gondola Bormio - Ciuk - Bormio 2000, new 4-seater Pian dei Larici",
+  "Outlines of buildings lie about 5-12 m south-east of the aerial photo in the whole valley"
+ ],
+ "signature": [
+  "Old town of Bormio, 46.4678,10.3765, 1220 m: dense knot of stone and pastel houses, half of the roofs rusty red-brown, half grey stone or green-grey tin",
+  "Torre Civica, 46.46805,10.37792: square grey-brown stone tower about 26 m high and 8 m wide with battlements and a big painted clock (height estimated from photos)",
+  "Collegiata, 46.46754,10.37789: pink baroque front with grey gable, spire about 44 m high (estimated)",
+  "Kuerc, about 46.4677,10.3774: open hall on stone pillars under a wide four-sided slate roof, about 6 m high, on Piazza Cavour. Needs a model of its own (no walls)",
+  "Pista Stelvio: one steep white cut through dark forest straight down to the town, from 2255 m (46.4386,10.3976) to the finish at about 1200 m (46.4617,10.3729)",
+  "Heaven 3000 with the cable car station, 46.4205,10.4110, 3012 m: black block with a sloping roof and timber terrace on a bare ridge; has no outline in OpenStreetMap, so it needs a model of its own (about 30 x 22 m, 10-12 m high)",
+  "Grand Hotel Bagni Nuovi, 46.48636,10.3608, about 1330 m: long pink five-storey palace with a cream middle and mansard roof under a black rock mountain",
+  "Sunny Valley Kelo Lodge, 46.38703,10.4801, 2640 m: lone lodge of round logs with many gables on open snow",
+  "Forte Venini, 46.4684,10.33928, 1740 m: low flat-roofed fort in the forest above Oga"
+ ],
+ "facts": [
+  {
+   "about": "Bormio 2000 - Cima Bianca",
+   "what": "cable car for 75, Poma 2013: white cabin, black frame and hanger, pink words BORMIO SKI",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/bormio-cima-bianca/ski-lifts/l87574/"
+  },
+  {
+   "about": "Bormio - Bormio 2000",
+   "what": "8-seater Leitner of 2003: red cabins with dark glass; valley station with a red-brown frame",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/bormio-cima-bianca/ski-lifts/l87570/"
+  },
+  {
+   "about": "Valbella - Bormio 3000",
+   "what": "4-seater Leitner of 2004, whitish grey bubble",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/bormio-cima-bianca/ski-lifts/l87567/"
+  },
+  {
+   "about": "Bormio 2000 - Cimino",
+   "what": "4-seater of 2001, cream-grey shell with clear bubble",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/bormio-cima-bianca/ski-lifts/l87566/"
+  },
+  {
+   "about": "Ciuk - Laghetti",
+   "what": "4-seater fixed Doppelmayr of 1999, no bubble",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/bormio-cima-bianca/ski-lifts/l87571/"
+  },
+  {
+   "about": "Bormio 2000 - Pian dei Larici",
+   "what": "old fixed 3-seater of 1995, still running in December 2026; a new 4-seater with bubble is planned",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/bormio-cima-bianca/ski-lifts/l87565/"
+  },
+  {
+   "about": "Scoiattoli 1",
+   "what": "new drag with short hangers, 2023",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/bormio-cima-bianca/ski-lifts/l112934/"
+  },
+  {
+   "about": "Scoiattoli 2",
+   "what": "new drag with short hangers, 2023",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/bormio-cima-bianca/ski-lifts/l112935/"
+  },
+  {
+   "about": "Baby 2000",
+   "what": "replaced in 2023 by the drag The Jungle (official list no. 11, 1949-2029 m) on about the same line; skiresort.info lists Baby 2000 itself as closed",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/bormio-cima-bianca/ski-lifts/l112933/"
+  },
+  {
+   "about": "(progetto) Ciuk-La Rocca",
+   "what": "never built: the award was annulled in June 2026; the old Fontanalonga-Valbella chair was dismantled in 2025",
+   "seen": "text",
+   "url": "https://valtellinamobile.it/olimpiadi-bormio/"
+  },
+  {
+   "about": "(progetto) Ciuk-La Rocca",
+   "what": "listed as planned only",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/bormio-cima-bianca/ski-lifts/l114565/"
+  },
+  {
+   "about": "Bormio lifts",
+   "what": "official list, December 2026: 12 lifts, none from Ciuk to La Rocca; 10 of 12 open; opens 4 December",
+   "seen": "text",
+   "url": "https://www.bormioski.eu/info-impianti-e-piste/"
+  },
+  {
+   "about": "Santa Caterina - Plaghera",
+   "what": "8-seater Leitner of 2004: silver-grey cabins, black glass",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/santa-caterina-valfurva/ski-lifts/l94206/"
+  },
+  {
+   "about": "Plaghera - Sobretta - Vallalpe",
+   "what": "8-seater: silver frame, black glass; the mountain station in the middle is the highest point",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/santa-caterina-valfurva/ski-lifts/l99169/"
+  },
+  {
+   "about": "Plaghera - Sobretta - Vallalpe",
+   "what": "dark cabin with much glass over the ridge of Sobretta",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Cresta_Sobretta_with_a_cablecar.jpg"
+  },
+  {
+   "about": "Vallalpe",
+   "what": "4-seater Leitner of 2005, pale blue-grey bubble",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/santa-caterina-valfurva/ski-lifts/l94205/"
+  },
+  {
+   "about": "Nuova Paradiso",
+   "what": "new Doppelmayr 4-seater with bubble of 2025; no photo found, so no colour",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/santa-caterina-valfurva/ski-lifts/l112044/"
+  },
+  {
+   "about": "Isolaccia - Pian della Mota",
+   "what": "8-seater Leitner of 2007: pink-rose cabins",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/cima-piazzi-san-colombano-isolaccia-oga/ski-lifts/l94208/"
+  },
+  {
+   "about": "Le Motte - Dossaccio",
+   "what": "fixed 4-seater of 1998",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/cima-piazzi-san-colombano-isolaccia-oga/ski-lifts/l99163/"
+  },
+  {
+   "about": "Forte - Tadè",
+   "what": "fixed 2-seater",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/cima-piazzi-san-colombano-isolaccia-oga/ski-lifts/l99164/"
+  },
+  {
+   "about": "La Rossa - San Colombano",
+   "what": "fixed 2-seater, red seats",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/cima-piazzi-san-colombano-isolaccia-oga/ski-lifts/l99168/"
+  },
+  {
+   "about": "Season Bormio",
+   "what": "opened 4 December 2026",
+   "seen": "text",
+   "url": "https://en.ilsole24ore.com/art/20262027-ski-season-early-openings-and-innovations-in-piedmont-trentino-and-friuli-AJfhhXGC"
+  },
+  {
+   "about": "Season Bormio",
+   "what": "Chalet La Rocca on the pistes: 4 December 2026 - 11 April 2027",
+   "seen": "text",
+   "url": "https://chaletlarocca.com/"
+  },
+  {
+   "about": "Season Cima Piazzi",
+   "what": "19 December 2026 - 4 April 2027",
+   "seen": "text",
+   "url": "https://www.skiresort.com/en/ski-resort/cima-piazzi-san-colombano-isolaccia-oga/snow-report/"
+  },
+  {
+   "about": "Kilometres",
+   "what": "one ski pass, three areas: 110 km and 36 lifts; Santa Caterina alone 35 km",
+   "seen": "text",
+   "url": "https://www.santacaterina.it/sci-alpino/"
+  },
+  {
+   "about": "Chalet La Rocca",
+   "what": "dark wood chalet with a flat wide gable, rendered back part, terrace full of people; resident DJ every day, guests at weekends",
+   "seen": "photo",
+   "url": "https://chaletlarocca.com/"
+  },
+  {
+   "about": "Chalet La Rocca",
+   "what": "terrace with music, events and DJ sets",
+   "seen": "text",
+   "url": "https://www.bormioski.eu/ristoranti-sulle-piste/"
+  },
+  {
+   "about": "Heaven 3000",
+   "what": "black slate-clad block with a sloping roof and a long timber terrace on the summit",
+   "seen": "photo",
+   "url": "https://heaven3000.it/"
+  },
+  {
+   "about": "Collegiata dei Santi Gervasio e Protasio",
+   "what": "pink front with grey pilasters and gable, tall pointed stone spire",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Pasquali_2026_-_Bormio_(Italy)_-_5_aprile_2026_-_21.jpg"
+  },
+  {
+   "about": "Torre Civica",
+   "what": "square grey-brown stone tower, painted sundial-like clock, arches, battlements on top",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Pasquali_2026_-_Bormio_(Italy)_-_5_aprile_2026_-_21.jpg"
+  },
+  {
+   "about": "Kuerc",
+   "what": "open hall on stone pillars under a wide slate roof on Piazza Cavour",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Piazza_Cavour,_Bormio.jpg"
+  },
+  {
+   "about": "Palazzo del Podestà",
+   "what": "plain beige-grey render, two rows of small windows",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Palazzo_del_Podestà_Bormio.jpg"
+  },
+  {
+   "about": "Bormio old town",
+   "what": "bare stone and grey render with dark shutters; cream, ochre and pink fronts",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:20150610_34_Bormio_(18148714253).jpg"
+  },
+  {
+   "about": "Grand Hotel Bagni Nuovi",
+   "what": "pink front, cream middle and corners, dark red shutters, mansard roof in grey-green shingle",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Grand_Hotel_Bagni_Nuovi_di_Bormio_-_Valdidentro_-_Italy_-_29.11.2026_03.jpg"
+  },
+  {
+   "about": "Hotel San Lorenzo",
+   "what": "dark green front, white shutters, round iron balconies, stone foot",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Hotel_San_Lorenzo_(Bormio).jpg"
+  },
+  {
+   "about": "Hotel Baita dei Pini",
+   "what": "beige render, dark wood gable and balconies full of flowers",
+   "seen": "photo",
+   "url": "https://www.baitadeipini.com/"
+  },
+  {
+   "about": "Hotel Villa Rina",
+   "what": "white front, brown balconies and gables (night photo)",
+   "seen": "photo",
+   "url": "https://www.hotelvillarina.it/"
+  },
+  {
+   "about": "Villa Feleit",
+   "what": "tall stone house with hipped roof and brown shutters between firs",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Villa_Feleit_-_panoramio.jpg"
+  },
+  {
+   "about": "Hotel Girasole 2000",
+   "what": "mustard yellow, flat roof, red window frames, big black letters",
+   "seen": "photo",
+   "url": "https://www.hotelgirasole2000.it/"
+  },
+  {
+   "about": "Baita de Mario",
+   "what": "white lower floors, dark brown wood above, dormers; on the piste at Ciuk",
+   "seen": "photo",
+   "url": "https://www.baitademario.com/"
+  },
+  {
+   "about": "Park Hotel Santa Caterina",
+   "what": "pink front, dark wood under the half-hipped roof",
+   "seen": "photo",
+   "url": "https://www.parkhotelvalfurva.com/"
+  },
+  {
+   "about": "Residence 3 Signori",
+   "what": "cream render on a stone foot, brown balconies, row of pointed gables",
+   "seen": "photo",
+   "url": "https://www.3signori.it/"
+  },
+  {
+   "about": "Hotel Baita Fiorita di Deborah Compagnoni",
+   "what": "white front, brown wood balconies with red flowers, grey-green shutters",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Albergo_Compagnoni,Santa_Caterina_Valfurva_-_panoramio.jpg"
+  },
+  {
+   "about": "Santa Caterina Valfurva",
+   "what": "white ground floors, red-brown wood above, grey roofs",
+   "seen": "photo",
+   "url": "https://www.flickr.com/photos/82756760@N00/36796181252"
+  },
+  {
+   "about": "Sunny Valley Kelo Lodge",
+   "what": "big lodge of raw grey-brown Kelo logs with many gables, alone on the snow",
+   "seen": "photo",
+   "url": "https://www.sunnyvalley.it/"
+  },
+  {
+   "about": "Isolaccia",
+   "what": "dense village of white and cream houses with grey and red-brown roofs around a light church",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Isolaccia.jpg"
+  },
+  {
+   "about": "Stelvio Ski Centre",
+   "what": "finish of the Olympic downhill at the edge of the town, blue stand for February 2026 (built for the Games; not known if any of it is still there)",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Bormio_Stelvio_Ski_Centre_-_Stelvio_(ski_course)_-_Milano_Cortina_2026_-_01.jpg"
+  }
+ ]
+}

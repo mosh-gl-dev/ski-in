@@ -1,0 +1,231 @@
+{
+ "key": "majella",
+ "id": "270a08c9126c",
+ "title": "Majella (Campo di Giove – Passo San Leonardo)",
+ "he": "מאיילה (קמפו די ג'ובה)",
+ "km": 8.0,
+ "also": [
+  "Campo di Giove",
+  "Passo San Leonardo"
+ ],
+ "villages": [],
+ "web": "https://maiellaparkexperience.com/",
+ "middle": [
+  42.03406,
+  14.0675
+ ],
+ "heights_m": [
+  1136.4,
+  1784.3
+ ],
+ "box": {
+  "south": 41.9904,
+  "north": 42.0777,
+  "west": 14.0254,
+  "east": 14.1096
+ },
+ "lifts": [
+  {
+   "name": "Seggiovia Palena",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 2319,
+   "from_m": 1136,
+   "to_m": 1672,
+   "a": [
+    41.99043,
+    14.1096
+   ],
+   "b": [
+    42.0035,
+    14.08777
+   ]
+  },
+  {
+   "name": "Seggiovia Le Piane-Guado di Coccia",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1325,
+   "from_m": 1165,
+   "to_m": 1666,
+   "a": [
+    41.99589,
+    14.07195
+   ],
+   "b": [
+    42.00262,
+    14.08517
+   ]
+  },
+  {
+   "name": "Roccacannone",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 676,
+   "from_m": 1208,
+   "to_m": 1345,
+   "a": [
+    42.0777,
+    14.02644
+   ],
+   "b": [
+    42.07163,
+    14.02602
+   ]
+  },
+  {
+   "name": "Sciovia Quartarana",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 570,
+   "from_m": 1168,
+   "to_m": 1313,
+   "a": [
+    41.99522,
+    14.07177
+   ],
+   "b": [
+    41.99593,
+    14.0786
+   ]
+  },
+  {
+   "name": "Serra Campanile",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 495,
+   "from_m": 1666,
+   "to_m": 1783,
+   "a": [
+    42.00243,
+    14.0867
+   ],
+   "b": [
+    41.99844,
+    14.08937
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 478,
+   "from_m": 1660,
+   "to_m": 1777,
+   "a": [
+    42.00241,
+    14.08784
+   ],
+   "b": [
+    41.9985,
+    14.09022
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 452,
+   "from_m": 1670,
+   "to_m": 1782,
+   "a": [
+    42.00231,
+    14.08679
+   ],
+   "b": [
+    41.99865,
+    14.08917
+   ]
+  },
+  {
+   "name": "San Leonardo",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 447,
+   "from_m": 1266,
+   "to_m": 1345,
+   "a": [
+    42.07135,
+    14.03133
+   ],
+   "b": [
+    42.06932,
+    14.02668
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 77,
+   "from_m": 1666,
+   "to_m": 1685,
+   "a": [
+    42.00261,
+    14.08579
+   ],
+   "b": [
+    42.0033,
+    14.0857
+   ]
+  },
+  {
+   "name": "Minibelt",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 26,
+   "from_m": 1276,
+   "to_m": 1278,
+   "a": [
+    42.07266,
+    14.03053
+   ],
+   "b": [
+    42.07262,
+    14.03021
+   ]
+  }
+ ],
+ "runs": [
+  "Coccia (easy)",
+  "Le Capre (intermediate)",
+  "Pareti rosse (novice)",
+  "Pista delle Signore (easy)",
+  "Porrara (advanced)",
+  "Roccacannone 1 (easy)",
+  "Roccacannone 2 (easy)",
+  "San Leonardo 1 (easy)",
+  "San Leonardo 2 (easy)",
+  "San Leonardo Roccacannone (easy)"
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "_about": "What was found by hand about this space, winter 2026/27. Sources: data-sources/research/it/out/maniva.json",
+ "lifts": {
+  "Fienili Barard": {
+   "he": "ברארד",
+   "seats": 2,
+   "bubble": false
+  },
+  "Persole - Dasdana": {
+   "he": "פרסולה–דסדנה",
+   "seats": 2,
+   "bubble": false
+  },
+  "Zocchi": {
+   "he": "צוקי",
+   "seats": 2,
+   "bubble": false
+  },
+  "Persech": {
+   "he": "פרסק",
+   "seats": 4,
+   "bubble": false
+  },
+  "Campo Scuolo Baby": {
+   "he": "קמפו סקואולה"
+  },
+  "Bonardi": {
+   "he": "בונרדי"
+  }
+ },
+ "walls": [
+  "#e9e4da",
+  "#a4643c",
+  "#8a5634",
+  "#b3a48c"
+ ],
+ "roofs": [
+  "#5a5f68",
+  "#6d6a66",
+  "#7c5a48"
+ ],
+ "palettes": [
+  {
+   "name": "Maniva",
+   "lat": 45.827,
+   "lon": 10.405,
+   "km": 1.5,
+   "walls": [
+    "#e9e4da",
+    "#a4643c",
+    "#8a5634",
+    "#b3a48c"
+   ],
+   "roofs": [
+    "#5a5f68",
+    "#6d6a66",
+    "#7c5a48"
+   ],
+   "style": "timber"
+  }
+ ],
+ "places": [
+  {
+   "name": "Chalet Maniva",
+   "he": "שאלה מניבה",
+   "kind": "food",
+   "lat": 45.8245,
+   "lon": 10.41001
+  },
+  {
+   "name": "Hotel Bonardi",
+   "he": "מלון בונרדי",
+   "kind": "food",
+   "lat": 45.83119,
+   "lon": 10.39871
+  },
+  {
+   "name": "Chalet Dasdana",
+   "he": "שאלה דסדנה",
+   "kind": "food",
+   "lat": 45.84136,
+   "lon": 10.37652
+  },
+  {
+   "name": "Chalet Igloo",
+   "he": "שאלה איגלו",
+   "kind": "food",
+   "lat": 45.82795,
+   "lon": 10.41701
+  },
+  {
+   "name": "Chiesetta della Regina della Pace",
+   "he": "כנסיית מלכת השלום",
+   "kind": "landmark",
+   "lat": 45.82205,
+   "lon": 10.41144
+  },
+  {
+   "name": "Dasdanino",
+   "he": "דסדנינו 2086",
+   "kind": "peak",
+   "lat": 45.84132,
+   "lon": 10.37669
+  },
+  {
+   "name": "Monte Maniva",
+   "he": "מונטה מניבה 1854",
+   "kind": "peak",
+   "lat": 45.83022,
+   "lon": 10.40344
+  },
+  {
+   "name": "Monte Dasdana",
+   "he": "מונטה דסדנה 2191",
+   "kind": "peak",
+   "lat": 45.84421,
+   "lon": 10.36707
+  }
+ ],
+ "he": {},
+ "parts": [
+  {
+   "name": "Passo Maniva – Persech",
+   "he": "מעבר מניבה – פרסק",
+   "lat": 45.828,
+   "lon": 10.409,
+   "km": 2,
+   "also": [
+    "Bonardi",
+    "Chalet Maniva",
+    "Bagolino",
+    "Valle Trompia"
+   ]
+  },
+  {
+   "name": "Dasdana",
+   "he": "דסדנה",
+   "lat": 45.84,
+   "lon": 10.385,
+   "km": 2,
+   "also": [
+    "Persole",
+    "Dasdanino"
+   ]
+  }
+ ]
+}

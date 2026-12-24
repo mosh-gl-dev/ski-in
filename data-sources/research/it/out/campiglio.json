@@ -1,0 +1,469 @@
+{
+ "key": "campiglio",
+ "status": "open",
+ "status_note": "winter 2026/27: Campiglio 27 November 2026 - 11 April 2027 (Grostè already 21-22 November), Pinzolo 3 December - 31 March, Folgarida-Marilleva 3 December - 4 April; all joined, nothing found closed for good. New: Brenzi 6-seat bubble chair, new Pradalago cabins and valley station, renovated Patascoss chair, the Plaza run.",
+ "official_km": 155,
+ "official_lifts": 58,
+ "map_errors": [
+  "Bassetta (46.27986,10.83746): the map says bubble=yes; the photos and skiresort.info show an open 6-seat chair - https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l102093/",
+  "Pinzolo Campiglio express II and III: seats missing in the dossier, 8 - https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l99616/",
+  "Brenzi (46.28744,10.84657): bubble missing in the dossier; the new chair of 2026 has one - https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l113090/",
+  "skiresort.info still lists two lifts that the map does not have: the J-bar Campo Scuola at Campo Carlo Magno (https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l93785/) and the double chair Ottava (https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l96610/); whether they still stand was not found, so not added",
+  "tools/look_air.py on Esri ground (outside France): the server widens the box to square degrees, so the picture is squeezed north-south by 1/cos(lat) (1.45 here) while the rings are drawn for the asked box; a position read off it is wrong by up to about 30 % of the half height. Asking for size=1000 x 1000*dy/dx and stretching back fixes it; the points here were checked on such a corrected picture and on the OpenStreetMap outlines",
+  "Doss della Pesa (refs 18 chair, 19 drag) and Biancaneve (15 drag, 73 carpet) are two lifts each under one name"
+ ],
+ "signature": [
+  "Marilleva 1400 (46.3022,10.8102): stepped slabs of raw grey concrete on shelves in the forest, flat roofs, 5-7 floors (15-20 m), nothing like the villages around",
+  "Belvedere gondola (46.29887,10.86714 and 46.29067,10.85172): ribbed barrel vaults of rust-brown metal, about 10 m high (estimate)",
+  "Doss del Sabion (46.16712,10.80629, 2100 m): hut renewed in 2023, levels of glass and dark wood leaning outward, about 11 m (estimate), concrete vault of the gondola beside it",
+  "Chalet Spinale (46.22264,10.84842, 2100 m): low cube of dark weathered boards and grey metal with a glass hall, about 9 m (estimate), big terrace",
+  "San Vigilio (46.16491,10.76474): stone church alone in its cemetery, steep dark shingle roof, about 22 m tower with a stone pyramid, frescoes of the Dance of Death under the eaves",
+  "San Lorenzo in Pinzolo (46.15919,10.76554): ochre baroque front and a very slender granite campanile, 72 m on the map"
+ ],
+ "facts": [
+  {
+   "about": "Grostè 1 express",
+   "what": "white cabins of 6 with a dark band, \"Grostè\" on them (Agamatic 1986)",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l96583/"
+  },
+  {
+   "about": "Grostè 2 express",
+   "what": "white cabins of 6",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l96586/"
+  },
+  {
+   "about": "Daolasa 1",
+   "what": "dark glass cabins, silver frame, orange lettering; valley station a glass barrel with a brick red band, 2007",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l93810/"
+  },
+  {
+   "about": "Daolasa 2",
+   "what": "dark glass cabins, silver frame, orange lettering; station with a white curved roof",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l93809/"
+  },
+  {
+   "about": "Fortini Express",
+   "what": "black glass cabins with a white lower band (Doppelmayr D-Line 2020), silver angular station with a glass barrel",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l108374/"
+  },
+  {
+   "about": "Pinzolo Campiglio express I",
+   "what": "black cabins with a white star and \"Pinzolo Campiglio Express\" (Leitner 2011, 8 seats)",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l96417/"
+  },
+  {
+   "about": "Pinzolo Campiglio express II",
+   "what": "black cabins with a white star and \"Pinzolo Campiglio Express\" (Leitner 2011, 8 seats)",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l99616/"
+  },
+  {
+   "about": "Pinzolo Campiglio express III",
+   "what": "black cabins with a white star and \"Pinzolo Campiglio Express\" (Leitner 2011, 8 seats)",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l96588/"
+  },
+  {
+   "about": "Tulot - Malga Cioca",
+   "what": "black cabins \"Funivie Pinzolo\", a few painted yellow (Leitner 2010); white hood with a green line",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l88380/"
+  },
+  {
+   "about": "Rododendro express",
+   "what": "smoky bubble; low white and blue hood",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l93789/"
+  },
+  {
+   "about": "5 Laghi",
+   "what": "black cabins, silver frame, yellow sun and \"5 Laghi\"; white rounded stations with blue glass (2007)",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l88373/"
+  },
+  {
+   "about": "Panciana",
+   "what": "silver and black cabins of 6",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l93807/"
+  },
+  {
+   "about": "Pinzolo - Prà Rodont",
+   "what": "white cabins of 6 with a small blue F (Doppelmayr 1998), dark red pylons",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l88381/"
+  },
+  {
+   "about": "Prà Rodont - Doss del Sabion",
+   "what": "dark blue-black cabins of 10 (Leitner 2023); valley station a cube of light larch slats and concrete, top station a concrete vault under the new hut",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l112241/"
+  },
+  {
+   "about": "Genziana Express",
+   "what": "smoky bubble; white hood with a blue belly, \"Genziana\"",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l93790/"
+  },
+  {
+   "about": "Folgarida",
+   "what": "silver cabins with black windows, \"Funivie Folgarida Marilleva\"",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l93805/"
+  },
+  {
+   "about": "Spinale Express",
+   "what": "tall cabins of 12, most white with a blue belt and the yellow sun, some black or petrol with a yellow belt (Agamatic 1992)",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l96591/"
+  },
+  {
+   "about": "Ometto",
+   "what": "smoky bubble; D-Line box of bronze metal with a red belt (2024)",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l113089/"
+  },
+  {
+   "about": "Belvedere",
+   "what": "white cabins with light blue lettering; both stations a ribbed barrel vault of rust-brown metal",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l93808/"
+  },
+  {
+   "about": "Orso Bruno",
+   "what": "smoky bubble; white hood with blue edges",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l93811/"
+  },
+  {
+   "about": "Marilleva 900",
+   "what": "light grey cabins of 12, red seats, orange lettering (Agudio 1989); station a hall of ribbed grey metal",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l96595/"
+  },
+  {
+   "about": "Grostè",
+   "what": "smoky bubble of the 6-seat chair; white station with a blue arch",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l93788/"
+  },
+  {
+   "about": "Puza dai Fò - Monte Grual",
+   "what": "smoky bubble; white and blue hood",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l88375/"
+  },
+  {
+   "about": "Nube d'Oro",
+   "what": "dark smoky bubble; D-Line box of bronze metal with a yellow belt (2019)",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l107332/"
+  },
+  {
+   "about": "Malga Grual - Doss del Sabion",
+   "what": "open 4-seat chair; blue flat hood, yellow column",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l88374/"
+  },
+  {
+   "about": "Spolverino",
+   "what": "smoky bubble; white hood with a blue line",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l93804/"
+  },
+  {
+   "about": "Malghette",
+   "what": "deep blue bubble (2017); white hood with blue lines; wooden station buildings",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l105209/"
+  },
+  {
+   "about": "Fossadei - Malga Cioca",
+   "what": "open 6-seat chair with blue-white seats; long white Leitner hood with a blue line",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l105992/"
+  },
+  {
+   "about": "Zeledria",
+   "what": "open 4-seat chair; white hood with a blue line",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l93792/"
+  },
+  {
+   "about": "Nube d'Argento",
+   "what": "dark glass cabins of 10 with a bronze frame and a white mountain line (2025); D-Line box of grey-green metal with an advertising screen",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l112242/"
+  },
+  {
+   "about": "Vigo",
+   "what": "smoky bubble; white hood with blue lines",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l96603/"
+  },
+  {
+   "about": "Brenzi",
+   "what": "6 seats with bubble, Doppelmayr, opened December 2026; no photo found yet",
+   "seen": "text",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l113090/"
+  },
+  {
+   "about": "Boch",
+   "what": "smoky bubble; almost black hood with two white lines",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l96582/"
+  },
+  {
+   "about": "Bassetta",
+   "what": "open 6-seat chair, light blue seats, NO bubble; D-Line box of bronze metal, rust-red cabins",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l102093/"
+  },
+  {
+   "about": "Albaré",
+   "what": "silver cabins with an orange lettering on black; blue hood",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l93803/"
+  },
+  {
+   "about": "San Vigilio (Pinzolo)",
+   "what": "church: wall #cdc0a6, roof #5a5249",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Pinzolo_San_Vigilio_1.jpg"
+  },
+  {
+   "about": "San Lorenzo (Pinzolo)",
+   "what": "church: wall #e5c56b, roof #4e4b4a",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Pinzolo,_chiesa_di_San_Lorenzo_03.jpg"
+  },
+  {
+   "about": "Santa Maria Antica (Campiglio)",
+   "what": "church: wall #a39e92, roof #6a6763",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Madonna_di_Campiglio,_due_chiese.jpg"
+  },
+  {
+   "about": "Santa Maria Nuova (Campiglio)",
+   "what": "church: wall #a9a59b, roof #5d4038",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Madonna_di_Campiglio,_chiesa_della_Madonna_di_Campiglio.jpg"
+  },
+  {
+   "about": "Santa Maria Vergine della Selva (Folgarida)",
+   "what": "church: wall #b9b6ae, roof #6f685f",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Folgarida,_chiesa_di_Santa_Maria_Vergine_della_Selva_01.jpg"
+  },
+  {
+   "about": "Suisse (Piazza Righi)",
+   "what": "facade: wall #efe6c8, 5 floors, balcony",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Madonna_di_Campiglio,_Piazza_Righi,_2014-07-03.jpg"
+  },
+  {
+   "about": "Hotel Milano",
+   "what": "facade: wall #e9d3a4, 4 floors, balcony",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Madonna_di_Campiglio,_Piazza_Righi,_2014-07-03.jpg"
+  },
+  {
+   "about": "Chalet Ferrari / Majestic (Piazza Righi)",
+   "what": "facade: wall #6d3427, 4 floors, timber",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Campiglio_Centro.JPG"
+  },
+  {
+   "about": "Sport Campiglio (Piazza Righi)",
+   "what": "facade: wall #d3935a, 6 floors, balcony",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Piazza_Righi.JPG"
+  },
+  {
+   "about": "Hotel Splendid",
+   "what": "facade: wall #ece6da, 5 floors, balcony",
+   "seen": "photo",
+   "url": "https://www.campigliodolomiti.it/en/hotels/splendid"
+  },
+  {
+   "about": "Hotel Ideal",
+   "what": "facade: wall #dc8a36, 4 floors, balcony",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Madonna_di_Campiglio_Hotel_Ideal.jpg"
+  },
+  {
+   "about": "Design Oberosler Hotel",
+   "what": "facade: wall #a5733f, 5 floors, timber",
+   "seen": "photo",
+   "url": "https://www.campigliodolomiti.it/en/hotels/design-oberosler-hotel"
+  },
+  {
+   "about": "Cerana Relax Hotel",
+   "what": "facade: wall #b0613f, 6 floors, timber",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/photos/"
+  },
+  {
+   "about": "Hotel Bertelli",
+   "what": "facade: wall #ece8df, 5 floors, balcony",
+   "seen": "photo",
+   "url": "https://www.campigliodolomiti.it/en/hotels/bertelli"
+  },
+  {
+   "about": "Chalet Spinale",
+   "what": "facade: wall #6b5140, 3 floors, timber",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/photos/"
+  },
+  {
+   "about": "Rifugio Graffer",
+   "what": "facade: wall #8b8478, 4 floors, render",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/photos/"
+  },
+  {
+   "about": "Rifugio Stoppani al Grostè",
+   "what": "facade: wall #7d5436, 3 floors, timber",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/photos/"
+  },
+  {
+   "about": "Rifugio Viviani Pradalago",
+   "what": "facade: wall #a89f8e, 4 floors, render",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/photos/"
+  },
+  {
+   "about": "Malga Montagnoli",
+   "what": "facade: wall #b3a892, 2 floors, render",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/photos/"
+  },
+  {
+   "about": "Rifugio Doss del Sabion",
+   "what": "facade: wall #54453a, 3 floors, glass",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/photos/"
+  },
+  {
+   "about": "Rifugio Solander",
+   "what": "facade: wall #b27c48, 4 floors, timber",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/photos/"
+  },
+  {
+   "about": "Chalet Malghet Aut",
+   "what": "facade: wall #b08a5e, 2 floors, timber",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/photos/"
+  },
+  {
+   "about": "Chalet degli Angeli",
+   "what": "facade: wall #a86f42, 2 floors, timber",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/photos/"
+  },
+  {
+   "about": "Rifugio Rosalpina",
+   "what": "facade: wall #e8dfc0, 3 floors, balcony",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Rifugio_rosa_alpina.JPG"
+  },
+  {
+   "about": "Hotel Union (Folgarida)",
+   "what": "facade: wall #c8a06c, 5 floors, balcony",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l93808/"
+  },
+  {
+   "about": "Hotel Negritella (Folgarida)",
+   "what": "facade: wall #93a5d2, 4 floors, render",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Hotel_negritella_folgarida.JPG"
+  },
+  {
+   "about": "Hotel Madonna delle Nevi (Folgarida)",
+   "what": "facade: wall #f1ece2, 5 floors, balcony",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Hotel_madonna_delle_nevi_folgarida.JPG"
+  },
+  {
+   "about": "TH Marilleva 1400 (west)",
+   "what": "facade: wall #aea79a, 6 floors, render",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l96594/"
+  },
+  {
+   "about": "Lefay Resort & Spa Dolomiti",
+   "what": "facade: wall #4a4440, 5 floors, glass",
+   "seen": "photo",
+   "url": "https://www.campigliodolomiti.it/en/hotels/lefay-resort-spa-dolomiti"
+  },
+  {
+   "about": "Brenzi",
+   "what": "new 6-seat chair with bubble and heated seats replaces the old lift (3000 persons/h), opened for winter 2026/27; its piste widened to 50 m, the Malghet Aut left drag made longer",
+   "seen": "text",
+   "url": "https://www.ildolomiti.it/societa/2026/impianti-rinnovati-skipass-su-misura-e-tecnologia-al-servizio-di-chi-scia-conto-alla-rovescia-in-val-di-sole"
+  },
+  {
+   "about": "Pradalago",
+   "what": "summer 2026: the old white 12-seat cabins sold for 500 euros, new ones in the style of the Fortini gondola (black glass, white band); valley station rebuilt. No photo of the new ones found: no colour written",
+   "seen": "text",
+   "url": "https://www.ladige.it/territori/giudicarie-rendena/val-rendena-le-vecchie-cabine-di-pradalago-in-vendita-a-500-euro-g052l8ws"
+  },
+  {
+   "about": "Patascoss",
+   "what": "chair renovated in 2026, so the colours of the old photos were not written",
+   "seen": "text",
+   "url": "https://www.visittrentino.info/en/articles/ski-and-fun/ski-season-news"
+  },
+  {
+   "about": "Plaza",
+   "what": "new run 2026/27, Puza dai Fò to Ponte Plaza, 1682 m long, 573 m drop: already on the map",
+   "seen": "text",
+   "url": "https://www.visittrentino.info/en/articles/ski-and-fun/ski-season-news"
+  },
+  {
+   "about": "season",
+   "what": "Campiglio 27 November 2026, Pinzolo and Folgarida-Marilleva 3 December 2026",
+   "seen": "text",
+   "url": "https://www.visittrentino.info/en/articles/ski-and-fun/ski-season-news"
+  },
+  {
+   "about": "season end",
+   "what": "Campiglio to 11 April 2027, Pinzolo to 31 March, Folgarida-Marilleva to 4 April (read in a search digest, page not opened)",
+   "seen": "text",
+   "url": "https://www.ladige.it/montagna/sci-lattesa-e-finita-prime-aperture-dal-21-uowkzo4g"
+  },
+  {
+   "about": "Après-ski",
+   "what": "parties: Chalet Spinale terrace with DJ, Super G daily 14:30-18:30, Ober1 at the Spinale valley station, LAB at the Grostè valley station",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/test-result/apres-ski/"
+  },
+  {
+   "about": "Dolomieu Observatory",
+   "what": "immersive theatre inside the Doss del Sabion hut",
+   "seen": "text",
+   "url": "https://www.ski.it/en/activities/Doss-il-tempio-del-tempo-winter"
+  },
+  {
+   "about": "Marilleva 1400",
+   "what": "terraces of grey concrete with flat roofs",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/ski-lifts/l96599/"
+  },
+  {
+   "about": "Pinzolo",
+   "what": "ochre and white render, red tile and dark roofs",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Pinzolo,_chiesa_di_San_Lorenzo_03.jpg"
+  }
+ ]
+}

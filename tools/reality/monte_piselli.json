@@ -1,0 +1,71 @@
+{
+ "_about": "What was found by hand about this space (winter 2026/27). Sources: data-sources/research/it/out/monte_piselli.json",
+ "lifts": {
+  "Tre Caciare": {
+   "he": "טרה קצ'ארה",
+   "seats": 2,
+   "bubble": false,
+   "state": "closed"
+  }
+ },
+ "new_lifts": [
+  {
+   "name": "Tappeto San Giacomo",
+   "he": "סן ג'אקומו",
+   "kind": "carpet",
+   "a": [
+    42.79974,
+    13.5738
+   ],
+   "b": [
+    42.79892,
+    13.5739
+   ]
+  }
+ ],
+ "walls": [
+  "#d3b29b",
+  "#c9b088",
+  "#e4dccd",
+  "#b5a78f"
+ ],
+ "roofs": [
+  "#8f5a48",
+  "#b5674a",
+  "#a89a86",
+  "#c9c8c4"
+ ],
+ "he": {
+  "San Giacomo": "סן ג'אקומו"
+ },
+ "places": [
+  {
+   "name": "Monte Piselli",
+   "he": "מונטה פיזלי 1676",
+   "kind": "peak",
+   "lat": 42.77977,
+   "lon": 13.5852
+  },
+  {
+   "name": "Monte Girella",
+   "he": "מונטה ג'ירלה 1814",
+   "kind": "peak",
+   "lat": 42.76354,
+   "lon": 13.60053
+  },
+  {
+   "name": "Hotel Remigio I",
+   "he": "הוטל רמיג'ו",
+   "kind": "landmark",
+   "lat": 42.8004,
+   "lon": 13.57165
+  },
+  {
+   "name": "Campo Scuola San Giacomo",
+   "he": "מדרון הלימוד סן ג'אקומו",
+   "kind": "landmark",
+   "lat": 42.79935,
+   "lon": 13.5742
+  }
+ ]
+}

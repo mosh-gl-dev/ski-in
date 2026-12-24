@@ -1,0 +1,886 @@
+{
+ "key": "val_di_fiemme~fiemme",
+ "id": "b2daca58b1e8",
+ "title": "fiemme",
+ "he": "ואל די פיימה – סן פלגרינו – סן מרטינו",
+ "km": 197.9,
+ "also": [
+  "Latemar Dolomites",
+  "Ski Area Alpe Lusia",
+  "Ski Area San Pellegrino - Falcade",
+  "Alpe Cermis",
+  "Jochgrimm",
+  "Passo Oclini",
+  "San Martino di Castrozza - Passo Rolle",
+  "San Martino di Castrozza",
+  "Passo Rolle",
+  "Petersberg - Monte San Pietro",
+  "Petersberg",
+  "Monte San Pietro",
+  "Passo San Pellegrino – Falcade",
+  "פאסו סן פלגרינו – פלקדה",
+  "Tre Valli",
+  "Moena",
+  "Col Margherita",
+  "סן מרטינו די קסטרוצה – פאסו רולה",
+  "Primiero",
+  "Tognola",
+  "Ces",
+  "Colverde",
+  "Obereggen – Pampeago – Predazzo (Ski Center Latemar)",
+  "אוברגן – פמפיאגו – פרדאצו (לאטמר)",
+  "Latemar",
+  "Obereggen",
+  "Pampeago",
+  "Predazzo",
+  "Val di Fiemme",
+  "Eggental",
+  "Alpe Lusia – Bellamonte",
+  "אלפה לוזיה – בלמונטה",
+  "Bellamonte",
+  "Ronchi",
+  "Alpe Cermis (Cavalese)",
+  "אלפה צ'רמיס (קאבלזה)",
+  "Cavalese",
+  "Jochgrimm – Passo Oclini",
+  "Passo Lavazè",
+  "Oclini",
+  "Deutschnofen - Nova Ponente"
+ ],
+ "villages": [],
+ "web": "https://www.latemar.it/",
+ "middle": [
+  46.33179,
+  11.51267
+ ],
+ "heights_m": [
+  848.3,
+  2617.9
+ ],
+ "box": {
+  "south": 46.2345,
+  "north": 46.3942,
+  "west": 11.3841,
+  "east": 11.6021
+ },
+ "lifts": [
+  {
+   "name": "Doss dei Laresi - Cermis",
+   "ref": "2",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 2331,
+   "from_m": 1275,
+   "to_m": 2009,
+   "a": [
+    46.26496,
+    11.48073
+   ],
+   "b": [
+    46.25108,
+    11.50341
+   ]
+  },
+  {
+   "name": "Stalimen - Gardonè",
+   "ref": "30",
+   "type": "gondola",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 2312,
+   "from_m": 1051,
+   "to_m": 1649,
+   "a": [
+    46.32772,
+    11.60205
+   ],
+   "b": [
+    46.34056,
+    11.5784
+   ]
+  },
+  {
+   "name": "Fondovalle - Doss dei Laresi",
+   "ref": "1a",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 2146,
+   "from_m": 859,
+   "to_m": 1273,
+   "a": [
+    46.28317,
+    11.47158
+   ],
+   "b": [
+    46.26491,
+    11.48051
+   ]
+  },
+  {
+   "name": "Obereggen - Oberholz",
+   "ref": "20",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1786,
+   "from_m": 1546,
+   "to_m": 2081,
+   "a": [
+    46.38347,
+    11.52699
+   ],
+   "b": [
+    46.37171,
+    11.54281
+   ]
+  },
+  {
+   "name": "Prà Fiori",
+   "ref": "5",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1667,
+   "from_m": 1760,
+   "to_m": 2250,
+   "a": [
+    46.24722,
+    11.48841
+   ],
+   "b": [
+    46.23449,
+    11.49981
+   ]
+  },
+  {
+   "name": "Gardonè - Passo Feudo",
+   "ref": "31",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1652,
+   "from_m": 1636,
+   "to_m": 2167,
+   "a": [
+    46.33943,
+    11.57735
+   ],
+   "b": [
+    46.34686,
+    11.55874
+   ]
+  },
+  {
+   "name": "Tresca",
+   "ref": "16",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1398,
+   "from_m": 1860,
+   "to_m": 2208,
+   "a": [
+    46.34192,
+    11.54868
+   ],
+   "b": [
+    46.33092,
+    11.55746
+   ]
+  },
+  {
+   "name": "Absam - Maierl",
+   "ref": "21",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 1378,
+   "from_m": 1729,
+   "to_m": 2163,
+   "a": [
+    46.36672,
+    11.531
+   ],
+   "b": [
+    46.3635,
+    11.54832
+   ]
+  },
+  {
+   "name": "Ochsenweide",
+   "ref": "22",
+   "type": "gondola",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1291,
+   "from_m": 1539,
+   "to_m": 1830,
+   "a": [
+    46.38291,
+    11.52494
+   ],
+   "b": [
+    46.37251,
+    11.53238
+   ]
+  },
+  {
+   "name": "Kalditsch - Doladizza, Kalditsch, Doladizza",
+   "ref": "12",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1171,
+   "from_m": 1843,
+   "to_m": 2227,
+   "a": [
+    46.34261,
+    11.4367
+   ],
+   "b": [
+    46.33833,
+    11.45061
+   ]
+  },
+  {
+   "name": "Costabella",
+   "ref": "3",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1156,
+   "from_m": 1892,
+   "to_m": 2224,
+   "a": [
+    46.25033,
+    11.49367
+   ],
+   "b": [
+    46.24227,
+    11.50314
+   ]
+  },
+  {
+   "name": "Pala di Santa",
+   "ref": "27",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1141,
+   "from_m": 1935,
+   "to_m": 2310,
+   "a": [
+    46.34978,
+    11.54186
+   ],
+   "b": [
+    46.34731,
+    11.52745
+   ]
+  },
+  {
+   "name": "Monte Agnello",
+   "ref": "15",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1058,
+   "from_m": 1762,
+   "to_m": 2176,
+   "a": [
+    46.34191,
+    11.54106
+   ],
+   "b": [
+    46.33363,
+    11.54782
+   ]
+  },
+  {
+   "name": "Latemar",
+   "ref": "17",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 1057,
+   "from_m": 1762,
+   "to_m": 2016,
+   "a": [
+    46.34238,
+    11.54086
+   ],
+   "b": [
+    46.35065,
+    11.54759
+   ]
+  },
+  {
+   "name": "Lagorai",
+   "ref": "4",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 935,
+   "from_m": 2009,
+   "to_m": 2225,
+   "a": [
+    46.25099,
+    11.50311
+   ],
+   "b": [
+    46.2426,
+    11.50385
+   ]
+  },
+  {
+   "name": "Plateau",
+   "ref": "18",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 895,
+   "from_m": 2232,
+   "to_m": 2422,
+   "a": [
+    46.34787,
+    11.53168
+   ],
+   "b": [
+    46.34567,
+    11.52048
+   ]
+  },
+  {
+   "name": "La Residenza - Passo Feudo",
+   "ref": "32",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 755,
+   "from_m": 1875,
+   "to_m": 2163,
+   "a": [
+    46.34288,
+    11.55027
+   ],
+   "b": [
+    46.34656,
+    11.55853
+   ]
+  },
+  {
+   "name": "Panorama",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 642,
+   "from_m": 1352,
+   "to_m": 1474,
+   "a": [
+    46.39418,
+    11.38406
+   ],
+   "b": [
+    46.39124,
+    11.39126
+   ]
+  },
+  {
+   "name": "Schwarzhorn 2, Corno Nero 2",
+   "ref": "14",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 629,
+   "from_m": 2001,
+   "to_m": 2106,
+   "a": [
+    46.34636,
+    11.45429
+   ],
+   "b": [
+    46.34072,
+    11.45455
+   ]
+  },
+  {
+   "name": "Schwarzhorn 1, Corno Nero 1",
+   "ref": "14",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 623,
+   "from_m": 2001,
+   "to_m": 2105,
+   "a": [
+    46.34633,
+    11.45421
+   ],
+   "b": [
+    46.34073,
+    11.45446
+   ]
+  },
+  {
+   "name": "Reiterjoch",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 8,
+   "bubble": true,
+   "status": "operating",
+   "m": 596,
+   "from_m": 1855,
+   "to_m": 2030,
+   "a": [
+    46.35848,
+    11.53324
+   ],
+   "b": [
+    46.35369,
+    11.5367
+   ]
+  },
+  {
+   "name": "Corno Bianco, Weißhorn",
+   "ref": "13",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 582,
+   "from_m": 1974,
+   "to_m": 2154,
+   "a": [
+    46.34853,
+    11.4531
+   ],
+   "b": [
+    46.35239,
+    11.448
+   ]
+  },
+  {
+   "name": "Cavalese - Fondovalle",
+   "ref": "1",
+   "type": "gondola",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 573,
+   "from_m": 859,
+   "to_m": 970,
+   "a": [
+    46.28317,
+    11.47158
+   ],
+   "b": [
+    46.28519,
+    11.46473
+   ]
+  },
+  {
+   "name": "Obereggen",
+   "ref": "25",
+   "type": "chair_lift",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 525,
+   "from_m": 1938,
+   "to_m": 2030,
+   "a": [
+    46.34994,
+    11.54188
+   ],
+   "b": [
+    46.35325,
+    11.53701
+   ]
+  },
+  {
+   "name": "Campanil",
+   "ref": "42",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 496,
+   "from_m": 1943,
+   "to_m": 2052,
+   "a": [
+    46.34943,
+    11.5433
+   ],
+   "b": [
+    46.35153,
+    11.54899
+   ]
+  },
+  {
+   "name": "Telemix Laner",
+   "ref": "26",
+   "type": "mixed_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 495,
+   "from_m": 1732,
+   "to_m": 1830,
+   "a": [
+    46.36759,
+    11.53106
+   ],
+   "b": [
+    46.37192,
+    11.53246
+   ]
+  },
+  {
+   "name": "Eben",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 476,
+   "from_m": 1553,
+   "to_m": 1650,
+   "a": [
+    46.38379,
+    11.52721
+   ],
+   "b": [
+    46.38235,
+    11.53305
+   ]
+  },
+  {
+   "name": "Campo Scuola Latemar",
+   "ref": "19",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 367,
+   "from_m": 1963,
+   "to_m": 2004,
+   "a": [
+    46.34688,
+    11.54509
+   ],
+   "b": [
+    46.34935,
+    11.54825
+   ]
+  },
+  {
+   "name": "Campo Scuola Gardonè",
+   "ref": "33",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 355,
+   "from_m": 1650,
+   "to_m": 1722,
+   "a": [
+    46.34093,
+    11.57879
+   ],
+   "b": [
+    46.34182,
+    11.57436
+   ]
+  },
+  {
+   "name": "Campo Scuola Cermis",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 173,
+   "from_m": 1991,
+   "to_m": 2013,
+   "a": [
+    46.25184,
+    11.50273
+   ],
+   "b": [
+    46.25085,
+    11.50446
+   ]
+  },
+  {
+   "name": "Doss dei Laresi",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 118,
+   "from_m": 1281,
+   "to_m": 1307,
+   "a": [
+    46.26401,
+    11.48046
+   ],
+   "b": [
+    46.26314,
+    11.48136
+   ]
+  },
+  {
+   "name": "Kinderteppich",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 79,
+   "from_m": 1591,
+   "to_m": 1600,
+   "a": [
+    46.38455,
+    11.52968
+   ],
+   "b": [
+    46.38427,
+    11.53063
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 69,
+   "from_m": 1999,
+   "to_m": 2006,
+   "a": [
+    46.34625,
+    11.45215
+   ],
+   "b": [
+    46.34567,
+    11.45248
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 58,
+   "from_m": 1650,
+   "to_m": 1658,
+   "a": [
+    46.34091,
+    11.57804
+   ],
+   "b": [
+    46.34104,
+    11.57732
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 53,
+   "from_m": 1989,
+   "to_m": 1998,
+   "a": [
+    46.34675,
+    11.45167
+   ],
+   "b": [
+    46.34639,
+    11.45213
+   ]
+  }
+ ],
+ "runs": [
+  "1 Eben (easy)",
+  "1 Fiamme Oro I (advanced)",
+  "1 Rolle 1 (easy)",
+  "10 (easy)",
+  "10 Pampeago (easy)",
+  "11 Cimon (easy)",
+  "11 Raccordo Paradiso (easy)",
+  "11 Skiweg Campo - Fassane (easy)",
+  "11, 7 Raccordo Paradiso, Ferrari I (easy)",
+  "12 Bellaria (easy)",
+  "12 Le Fassane (easy)",
+  "13 Rekord (intermediate)",
+  "14 Ciafuli (easy)",
+  "14 Coston (intermediate)",
+  "14 Raccordo Direttissima (intermediate)",
+  "15 Castelir (easy)",
+  "15 Direttissima di Ces (advanced)",
+  "16 Colbricon (intermediate)",
+  "16 Fraine (easy)",
+  "17 Dolomitica (easy)",
+  "17 Sole (intermediate)",
+  "18 Ski Weg Coston (easy)",
+  "19 Cristiania (intermediate)",
+  "2 Fiamme Oro II (intermediate)",
+  "2 Oberholz (intermediate)",
+  "2 Rolle 2 (easy)",
+  "20 Innamorati (easy)",
+  "20 Innamorati (intermediate)",
+  "20 Pala di Santa (intermediate)",
+  "20 Valbonetta (easy)",
+  "20a Muro Pala di Santa (advanced)",
+  "20b Collegamento Zanggen (intermediate)",
+  "21 Malga Ces (easy)",
+  "21 Variante Bosco (advanced)",
+  "21 Variante Bosco (intermediate)",
+  "21 Zingari (intermediate)",
+  "22 Selftime Campanil (intermediate)",
+  "22 Tognola Uno (advanced)",
+  "23 Campanil (easy)",
+  "23 Campanil 1 (easy)",
+  "23 Laresei (intermediate)",
+  "23 Tognola 1-3 (easy)",
+  "24 Campo Scuola Latemar (easy)",
+  "24 Saline (easy)",
+  "24 Tognola Tre (intermediate)",
+  "25 (easy)",
+  "25 Saline - Lago Cavia (intermediate)",
+  "25 Val Todesca (intermediate)",
+  "26 Conca (easy)",
+  "26 Panoramica (Cyber) (intermediate)",
+  "26 Prà Erto (advanced)",
+  "27 Panoramica (easy)",
+  "27 Panoranica (easy)",
+  "27 Plateau (intermediate)",
+  "27 Scandola (easy)",
+  "27, 25 Plateau, Saline - Lago Cavia (intermediate)",
+  "27a Variante del Gigio (intermediate)",
+  "28 Agnello Alta (intermediate)",
+  "28 Agnello Canalone (intermediate)",
+  "28 Agnello Cengia (intermediate)",
+  "28 Cima Tognola (intermediate)",
+  "28 Skiweg Laresei (easy)",
+  "28, 23 Skiweg Laresei, Laresei (easy)",
+  "28a Agnello Muro (advanced)",
+  "28b Agnello Malga (intermediate)",
+  "29 Campo Scuola Le Buse (easy)",
+  "29 Campo Scuola Le Buse, Raccordo Panoramica - Le Buse (easy)",
+  "29 Cigolera (intermediate)",
+  "29 Naturale Agnello (intermediate)",
+  "29a Naturale Allenamento (advanced)",
+  "29a Naturale Allenamento (intermediate)",
+  "2a Canalone Tomba (advanced)",
+  "2a Obereggen (intermediate)",
+  "2a, 3 Obereggen, Ochsenweide (intermediate)",
+  "2b Skiweg Pozil (easy)",
+  "2b Variante Oberholz (intermediate)",
+  "2c Alfa Fischer (intermediate)",
+  "2d Variante Viezzena (easy)",
+  "2e Aquile Funslope (easy)",
+  "2f Variante Fiamme Oro II (intermediate)",
+  "2g Raccordo Valbona - Piavac (easy)",
+  "3 Castellazzo 3 (intermediate)",
+  "3 Mediolanum (intermediate)",
+  "3 Ochsenweide (intermediate)",
+  "30 Baby Tognola (easy)",
+  "30 Le Buse - Molino (Rossignol) (advanced)",
+  "30 Tresca (intermediate)",
+  "30a Variante Dossi (advanced)",
+  "30b Variante Muro Tresca (advanced)",
+  "30c Variante Val della Pigna (intermediate)",
+  "30d Selftime Tresca (intermediate)",
+  "31 Col Verde (easy)",
+  "31 Raccordo Pradazzo - Lago Cavia (easy)",
+  "31 Residenza (intermediate)",
+  "31bsi Raccordo Pradazzo - Zingari (easy)",
+  "33 Lago Cavia (intermediate)",
+  "34 Skiweg Parcheggi (intermediate)",
+  "35 Cinque Nazioni (intermediate)",
+  "35 Fantabosco (easy)",
+  "35a Variante Slalom (advanced)",
+  "36 Variante Cinque Nazioni (intermediate)",
+  "37 Campo Scuola Gardonè (easy)",
+  "38 Torre di Pisa (advanced)",
+  "4 Campo Scuola Valbona (easy)",
+  "4 Castellazzo 2 (intermediate)",
+  "4 Laner (easy)",
+  "40 Col Margherita (advanced)",
+  "41 La Volata (advanced)",
+  "42 Le Caviette (intermediate)",
+  "43 Raccordo Del Passo (easy)",
+  "44 Del Passo (easy)",
+  "44, 49A Del Passo, Le Coste A (easy)",
+  "48 Campo Scuola Chiesetta (easy)",
+  "49A Le Coste A (easy)",
+  "49A Le Coste A (intermediate)",
+  "49B Le Coste B (intermediate)",
+  "5 Castellazzo 1 (intermediate)",
+  "5 Maierl (intermediate)",
+  "5 Piavac (advanced)",
+  "50 Ciadin (intermediate)",
+  "51 Cima Uomo (intermediate)",
+  "51a Variante Cima Uomo (intermediate)",
+  "52 Nuova Cima Uomo (advanced)",
+  "53 Raccordo Costabella (intermediate)",
+  "54 Variante Ciadin (intermediate)",
+  "55 Panorama (easy)",
+  "56 Raccordo Ciadin (easy)",
+  "57 Paradiso (easy)",
+  "58 Fuchiade (easy)",
+  "59 Costabella (advanced)",
+  "59 Costabella (intermediate)",
+  "6 Absam (intermediate)",
+  "6 Cune - Campo (intermediate)",
+  "6 Ferrari II (intermediate)",
+  "6, 9 Cune - Campo, Zirmes (intermediate)",
+  "60 Monzoni (intermediate)",
+  "60, 57 Monzoni, Paradiso (easy)",
+  "63 Matinet (easy)",
+  "64 Campigol (easy)",
+  "65 Campagnola (easy)",
+  "66 Capanna Margherita (easy)",
+  "66, 58 Capanna Margherita, Fuchiade (easy)",
+  "6a Variante Absam (intermediate)",
+  "7 Direttissima Le Cune (advanced)",
+  "7 Ferrari I (easy)",
+  "7 Skiweg Reiterjoch (easy)",
+  "72 Campo Scuola Doss dei Laresi (easy)",
+  "72 Collegamento Campo Scuola Doss dei Laresi (None)",
+  "73 Carlo Donei (intermediate)",
+  "74 Via del Bosco (easy)"
+ ],
+ "fragment_of": "Val di Fiemme – San Pellegrino – San Martino di Castrozza"
+}

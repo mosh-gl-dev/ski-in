@@ -1,0 +1,374 @@
+{
+ "_about": "Val Thorens, the half west of lon 6.5815: the look of each quarter from winter photographs (see trois_vallees~vt_west_houses.json), places from OpenStreetMap and the IGN geocoder.",
+ "palettes": [
+  {
+   "name": "Péclet station - snow front",
+   "lat": 45.2955,
+   "lon": 6.5762,
+   "km": 0.16,
+   "walls": [
+    "#72736f",
+    "#72736f",
+    "#a06a45"
+   ],
+   "roofs": [
+    "#8f918e",
+    "#717270"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Soleil, snow front",
+   "lat": 45.2965,
+   "lon": 6.5792,
+   "km": 0.18,
+   "walls": [
+    "#7d4a37",
+    "#683f33",
+    "#7c4f3c",
+    "#7a4d3a",
+    "#522e30",
+    "#6d6d6c"
+   ],
+   "roofs": [
+    "#65727a",
+    "#6b7376"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Altapura",
+   "lat": 45.2971,
+   "lon": 6.5743,
+   "km": 0.1,
+   "walls": [
+    "#66524a",
+    "#66524a",
+    "#8d8478"
+   ],
+   "roofs": [
+    "#75787b"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Grande Rue - Caron",
+   "lat": 45.2982,
+   "lon": 6.5799,
+   "km": 0.135,
+   "walls": [
+    "#5a4947",
+    "#7a5a3e",
+    "#493a35",
+    "#4e4a4b",
+    "#c8923f",
+    "#a05a41"
+   ],
+   "roofs": [
+    "#8a9094",
+    "#b6bfbb",
+    "#878f96"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Entrance, P1 - P2",
+   "lat": 45.2984,
+   "lon": 6.5737,
+   "km": 0.13,
+   "walls": [
+    "#54565b",
+    "#66503f",
+    "#553a2f",
+    "#553a2f",
+    "#d0d3d6",
+    "#666660"
+   ],
+   "roofs": [
+    "#6d706f",
+    "#adac9e"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Balcons de Val Thorens",
+   "lat": 45.2999,
+   "lon": 6.5787,
+   "km": 0.1,
+   "walls": [
+    "#975f4b",
+    "#975f4b",
+    "#975f4b",
+    "#8a5a44",
+    "#6b3f22",
+    "#c89b64"
+   ],
+   "roofs": [
+    "#6f706d",
+    "#75777a"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Soleil, upper row",
+   "lat": 45.2972,
+   "lon": 6.5793,
+   "km": 0.1,
+   "walls": [
+    "#5c2f2a",
+    "#553c36",
+    "#8a5f43",
+    "#806a5e",
+    "#917f6c",
+    "#75777c"
+   ],
+   "roofs": [
+    "#65727a",
+    "#6f706d"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Rosaël - Cocoon",
+   "lat": 45.2999,
+   "lon": 6.5809,
+   "km": 0.09,
+   "walls": [
+    "#67524b",
+    "#67524b",
+    "#6e4c3a",
+    "#6e4c3a",
+    "#988064",
+    "#c18656"
+   ],
+   "roofs": [
+    "#63666a",
+    "#6f7173"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Club Med - Cairn",
+   "lat": 45.2988,
+   "lon": 6.578,
+   "km": 0.09,
+   "walls": [
+    "#c2a98a",
+    "#c2a98a",
+    "#a36337",
+    "#c79a58"
+   ],
+   "roofs": [
+    "#75777a",
+    "#6f706d"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Temples du Soleil - Tikal",
+   "lat": 45.2969,
+   "lon": 6.5762,
+   "km": 0.09,
+   "walls": [
+    "#e0cfae",
+    "#e0cfae",
+    "#d9c8ac",
+    "#e5d9ca",
+    "#dfcfca",
+    "#7a4f33"
+   ],
+   "roofs": [
+    "#545757",
+    "#b4b3ac"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Oxalys - Reine Blanche",
+   "lat": 45.2977,
+   "lon": 6.5772,
+   "km": 0.08,
+   "walls": [
+    "#6b5646",
+    "#6b5646",
+    "#563e34",
+    "#e2d9c6"
+   ],
+   "roofs": [
+    "#68757b",
+    "#75777a"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Kashmir",
+   "lat": 45.2987,
+   "lon": 6.5761,
+   "km": 0.06,
+   "walls": [
+    "#5d5348",
+    "#5d5348",
+    "#5d5348",
+    "#dcd8cf"
+   ],
+   "roofs": [
+    "#6f706d"
+   ],
+   "style": "timber",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "Le Board",
+   "he": "מרכז הספורט לה בורד",
+   "kind": "landmark",
+   "lat": 45.2976,
+   "lon": 6.58084
+  },
+  {
+   "name": "Galerie Caron",
+   "he": "גלריית קארון",
+   "kind": "landmark",
+   "lat": 45.29782,
+   "lon": 6.58029
+  },
+  {
+   "name": "Télécabine du Cairn",
+   "he": "תחנת הרכבל קארן",
+   "kind": "landmark",
+   "lat": 45.29864,
+   "lon": 6.57776
+  },
+  {
+   "name": "Funitel de Péclet",
+   "he": "תחנת הפוניטל פקלה",
+   "kind": "landmark",
+   "lat": 45.2954,
+   "lon": 6.57565
+  },
+  {
+   "name": "Club Med Val Thorens Sensations",
+   "he": "קלאב מד ואל טורנס",
+   "kind": "landmark",
+   "lat": 45.29914,
+   "lon": 6.57853
+  },
+  {
+   "name": "Altapura",
+   "he": "מלון אלטפורה",
+   "kind": "landmark",
+   "lat": 45.29729,
+   "lon": 6.57443
+  },
+  {
+   "name": "Hôtel Marielle",
+   "he": "מלון מריאל",
+   "kind": "landmark",
+   "lat": 45.29619,
+   "lon": 6.58012
+  },
+  {
+   "name": "Hôtel Bel Horizon",
+   "he": "מלון בל אוריזון",
+   "kind": "landmark",
+   "lat": 45.29627,
+   "lon": 6.58079
+  },
+  {
+   "name": "MMV Les Arolles",
+   "he": "מלון MMV לז ארול",
+   "kind": "landmark",
+   "lat": 45.29827,
+   "lon": 6.57786
+  },
+  {
+   "name": "Le Hameau du Kashmir",
+   "he": "מלון קשמיר",
+   "kind": "landmark",
+   "lat": 45.29863,
+   "lon": 6.576
+  },
+  {
+   "name": "L'Oxalys",
+   "he": "אוקסליס",
+   "kind": "landmark",
+   "lat": 45.29784,
+   "lon": 6.57711
+  },
+  {
+   "name": "Les Balcons de Val Thorens",
+   "he": "לה בלקון דה ואל טורנס",
+   "kind": "landmark",
+   "lat": 45.29979,
+   "lon": 6.57943
+  },
+  {
+   "name": "UCPA Val Thorens",
+   "he": "אכסניית UCPA",
+   "kind": "landmark",
+   "lat": 45.29838,
+   "lon": 6.56981
+  },
+  {
+   "name": "Parking P1",
+   "he": "חניון P1",
+   "kind": "landmark",
+   "lat": 45.29881,
+   "lon": 6.57339
+  },
+  {
+   "name": "Parking P2",
+   "he": "חניון P2",
+   "kind": "landmark",
+   "lat": 45.29845,
+   "lon": 6.57445
+  },
+  {
+   "name": "La Maison",
+   "he": "מסעדת לה מזון",
+   "kind": "food",
+   "lat": 45.29792,
+   "lon": 6.58132
+  },
+  {
+   "name": "Le Tivoli",
+   "he": "מסעדת לה טיבולי",
+   "kind": "food",
+   "lat": 45.29823,
+   "lon": 6.58134
+  },
+  {
+   "name": "Le Red Fox",
+   "he": "פאב רד פוקס",
+   "kind": "food",
+   "lat": 45.30009,
+   "lon": 6.57944
+  },
+  {
+   "name": "The Shamrock",
+   "he": "פאב שאמרוק",
+   "kind": "food",
+   "lat": 45.29672,
+   "lon": 6.58139
+  },
+  {
+   "name": "Le Vieux Chalet",
+   "he": "מסעדת לה וייה שאלה",
+   "kind": "food",
+   "lat": 45.29657,
+   "lon": 6.57935
+  }
+ ]
+}

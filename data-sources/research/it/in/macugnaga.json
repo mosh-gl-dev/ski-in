@@ -1,0 +1,223 @@
+{
+ "key": "macugnaga",
+ "id": "7e93f4a93d56",
+ "title": "Macugnaga (Monte Moro – Belvedere)",
+ "he": "מקוניאגה",
+ "km": 16.7,
+ "also": [
+  "Macugnaga - Moro",
+  "Macugnaga - Belvedere"
+ ],
+ "villages": [],
+ "web": "https://macugnagamonterosaski.com/",
+ "middle": [
+  45.98097,
+  7.95334
+ ],
+ "heights_m": [
+  1321.6,
+  2876.8
+ ],
+ "box": {
+  "south": 45.9648,
+  "north": 45.9972,
+  "west": 7.9212,
+  "east": 7.9855
+ },
+ "lifts": [
+  {
+   "name": "Funivia Alpe Bill-Passo Moro",
+   "ref": null,
+   "type": "cable_car",
+   "seats": 38,
+   "bubble": null,
+   "status": "operating",
+   "m": 2463,
+   "from_m": 1705,
+   "to_m": 2807,
+   "a": [
+    45.97546,
+    7.96786
+   ],
+   "b": [
+    45.99661,
+    7.97719
+   ]
+  },
+  {
+   "name": "Seggiovia Pecetto - Alpe Burki",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 1580,
+   "from_m": 1373,
+   "to_m": 1594,
+   "a": [
+    45.97076,
+    7.9516
+   ],
+   "b": [
+    45.96693,
+    7.93194
+   ]
+  },
+  {
+   "name": "Ruppenstein",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 1258,
+   "from_m": 2341,
+   "to_m": 2814,
+   "a": [
+    45.98824,
+    7.96992
+   ],
+   "b": [
+    45.9964,
+    7.98117
+   ]
+  },
+  {
+   "name": "Seggiovia Alpe Burki - Belvedere",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 772,
+   "from_m": 1594,
+   "to_m": 1906,
+   "a": [
+    45.96693,
+    7.93194
+   ],
+   "b": [
+    45.96583,
+    7.92209
+   ]
+  },
+  {
+   "name": "Funivia Macugnaga-Alpe Bill",
+   "ref": null,
+   "type": "cable_car",
+   "seats": 15,
+   "bubble": null,
+   "status": "operating",
+   "m": 650,
+   "from_m": 1322,
+   "to_m": 1705,
+   "a": [
+    45.9699,
+    7.965
+   ],
+   "b": [
+    45.9754,
+    7.96782
+   ]
+  },
+  {
+   "name": "Burki 3°",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 535,
+   "from_m": 1502,
+   "to_m": 1656,
+   "a": [
+    45.96945,
+    7.93734
+   ],
+   "b": [
+    45.96841,
+    7.93059
+   ]
+  },
+  {
+   "name": "San Pietro",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 336,
+   "from_m": 2802,
+   "to_m": 2876,
+   "a": [
+    45.99705,
+    7.98045
+   ],
+   "b": [
+    45.99548,
+    7.98417
+   ]
+  },
+  {
+   "name": "Tappeto",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 84,
+   "from_m": 2795,
+   "to_m": 2812,
+   "a": [
+    45.99695,
+    7.97925
+   ],
+   "b": [
+    45.99686,
+    7.97817
+   ]
+  },
+  {
+   "name": "Partenza Pecetto",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 70,
+   "from_m": 1375,
+   "to_m": 1377,
+   "a": [
+    45.971,
+    7.9513
+   ],
+   "b": [
+    45.97092,
+    7.95041
+   ]
+  }
+ ],
+ "runs": [
+  "Belvedere (intermediate)",
+  "Burki (easy)",
+  "Burki, Fillar (novice)",
+  "Fillar (novice)",
+  "Fontanone (easy)",
+  "Fontanone (novice)",
+  "Gare (easy)",
+  "Lago/Ruppenstein (intermediate)",
+  "Meccia (intermediate)",
+  "Moro Bill (intermediate)",
+  "Muro Ruonograbe (advanced)",
+  "Q San Pietro (easy)",
+  "Raccordo Ruonograbe (intermediate)",
+  "Rifugio (intermediate)",
+  "Roccette (advanced)",
+  "Roccette bis (advanced)",
+  "Ruonograbe (intermediate)",
+  "Scoiattoli (novice)",
+  "Skiweg Smeraldo (easy)",
+  "Variante della Svizzera (easy)",
+  "Variante delle gare (intermediate)"
+ ]
+}

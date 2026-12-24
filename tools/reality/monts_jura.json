@@ -1,0 +1,296 @@
+{
+ "_about": "What was found by hand about Monts Jura. Sources: data-sources/research/fr/out/monts_jura.json",
+ "lifts": {
+  "Fierney": {
+   "he": "פיירנה",
+   "seats": 12,
+   "colour": "#eef0ec"
+  },
+  "Catheline": {
+   "he": "קטלין",
+   "seats": 6,
+   "colour": "#e9ebe8",
+   "station": [
+    "stationBox",
+    "#7d8a9c"
+   ]
+  },
+  "Loges": {
+   "he": "לוז'",
+   "kind": "chair",
+   "seats": 6,
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#3b3a3d"
+   ]
+  },
+  "Valmijoux": {
+   "he": "ואל מיז'ו",
+   "kind": "chair",
+   "seats": 4,
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#eceff3"
+   ]
+  },
+  "Bergers": {
+   "he": "ברז'ה",
+   "seats": 6,
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#f1f3f5"
+   ]
+  },
+  "Mont-Rond": {
+   "he": "מון רון",
+   "seats": 6,
+   "bubble": false,
+   "colour": "#e6e8ea",
+   "station": [
+    "stationHood",
+    "#c8843f"
+   ]
+  },
+  "Gélinottes": {
+   "he": "ז'לינוט"
+  },
+  "Gentianes": {
+   "he": "ז'נסיאן"
+  },
+  "Laurende": {
+   "he": "לוראנד"
+  },
+  "Baby Laurende": {
+   "he": "בייבי לוראנד"
+  },
+  "Monthoisey": {
+   "he": "מונטואזה"
+  },
+  "Baby Monthoisey": {
+   "he": "בייבי מונטואזה"
+  },
+  "Babette": {
+   "he": "באבט"
+  },
+  "Mélèzes": {
+   "he": "מלז"
+  },
+  "Muiset": {
+   "he": "מואיזה"
+  },
+  "Myrtilles": {
+   "he": "מירטיי"
+  },
+  "Source": {
+   "he": "סורס"
+  },
+  "Jardin": {
+   "he": "ז'ארדן"
+  }
+ },
+ "walls": [
+  "#ece6da",
+  "#e4d8c4",
+  "#d9b8a4",
+  "#f2efe8",
+  "#8a5a3a",
+  "#5a4032",
+  "#c9b59a"
+ ],
+ "roofs": [
+  "#a8503f",
+  "#6e4a3e",
+  "#8f99a6",
+  "#5b6069",
+  "#b9c0c8"
+ ],
+ "palettes": [
+  {
+   "name": "Lélex",
+   "lat": 46.3045,
+   "lon": 5.9432,
+   "km": 0.6,
+   "walls": [
+    "#f2efe8",
+    "#ece6da",
+    "#e8dcc6",
+    "#6b4632"
+   ],
+   "roofs": [
+    "#a8503f",
+    "#8f99a6",
+    "#6e4a3e",
+    "#b9c0c8"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Résidence Les Monts Jura",
+   "lat": 46.300665,
+   "lon": 5.938368,
+   "km": 0.12,
+   "walls": [
+    "#4a4f58",
+    "#5a5f68",
+    "#e9e6df"
+   ],
+   "roofs": [
+    "#6b717b",
+    "#8f99a6"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Mijoux",
+   "lat": 46.3669,
+   "lon": 5.9955,
+   "km": 0.4,
+   "walls": [
+    "#ece6da",
+    "#f2efe8",
+    "#d9b8a4",
+    "#e4d8c4"
+   ],
+   "roofs": [
+    "#6e4a3e",
+    "#a8503f",
+    "#8f99a6"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "La Faucille",
+   "lat": 46.3675,
+   "lon": 6.016,
+   "km": 0.3,
+   "walls": [
+    "#efe7dc",
+    "#b8743a",
+    "#8a5a3a"
+   ],
+   "roofs": [
+    "#b0584a",
+    "#6e4a3e",
+    "#8a8d91"
+   ],
+   "style": "balcony"
+  }
+ ],
+ "places": [
+  {
+   "name": "Le Yéti",
+   "he": "לה ייטי",
+   "kind": "food",
+   "lat": 46.290406,
+   "lon": 5.985125
+  },
+  {
+   "name": "La Catheline",
+   "he": "קטלין",
+   "kind": "food",
+   "lat": 46.29383,
+   "lon": 5.960534
+  },
+  {
+   "name": "Chalet Pointu",
+   "he": "שאלה פואנטו",
+   "kind": "food",
+   "lat": 46.298239,
+   "lon": 5.948596
+  },
+  {
+   "name": "Refuge de la Loge",
+   "he": "מקלט לה לוז'",
+   "kind": "food",
+   "lat": 46.292749,
+   "lon": 5.954262
+  },
+  {
+   "name": "Le Grand Tétras",
+   "he": "לה גראן טטרה",
+   "kind": "food",
+   "lat": 46.357402,
+   "lon": 6.0174
+  },
+  {
+   "name": "La Petite Chaumière",
+   "he": "לה פטיט שומייר",
+   "kind": "food",
+   "lat": 46.36772,
+   "lon": 6.015207
+  },
+  {
+   "name": "Hôtel du Centre",
+   "he": "אוטל דו סאנטר",
+   "kind": "food",
+   "lat": 46.304823,
+   "lon": 5.943528
+  },
+  {
+   "name": "Antenne du Petit Mont-Rond",
+   "he": "האנטנה של מון רון",
+   "kind": "landmark",
+   "lat": 46.357383,
+   "lon": 6.01667
+  },
+  {
+   "name": "Luge sur rails",
+   "he": "מזחלת הרים",
+   "kind": "landmark",
+   "lat": 46.3641,
+   "lon": 6.015709
+  },
+  {
+   "name": "Pont Charlemagne",
+   "he": "גשר שרלמאן",
+   "kind": "landmark",
+   "lat": 46.367382,
+   "lon": 5.994955
+  },
+  {
+   "name": "Col de la Faucille",
+   "he": "קול דה לה פוסיי 1323",
+   "kind": "peak",
+   "lat": 46.370012,
+   "lon": 6.018913
+  },
+  {
+   "name": "Montoiseau",
+   "he": "מונטואזו",
+   "kind": "peak",
+   "lat": 46.288295,
+   "lon": 5.970637
+  },
+  {
+   "name": "Colomby de Gex",
+   "he": "קולומבי דה ז'קס 1689",
+   "kind": "peak",
+   "lat": 46.322192,
+   "lon": 5.995359
+  }
+ ],
+ "he": {
+  "Crozet": "קרוזה",
+  "Lélex": "ללקס",
+  "Sergy": "סרז'י",
+  "Gex": "ז'קס",
+  "Mijoux": "מיז'ו",
+  "Les Molunes": "לה מולון",
+  "Bellecombe": "בלקומב",
+  "Les Moussières": "לה מוסייר",
+  "Lajoux": "לאז'ו",
+  "La Faucille": "לה פוסיי",
+  "Menthières": "מאנטייר"
+ },
+ "pistes": [
+  {
+   "name": "Les Egravines",
+   "lat": 46.36468,
+   "lon": 6.00405,
+   "colour": "blue"
+  }
+ ]
+}

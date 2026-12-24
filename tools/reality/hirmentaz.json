@@ -1,0 +1,193 @@
+{
+ "_about": "What was found by hand about Hirmentaz - Les Habères (winter 2026/27). Sources: data-sources/research/fr/out/hirmentaz.json",
+ "lifts": {
+  "Cheneau": {
+   "he": "שנו",
+   "seats": 4,
+   "bubble": false
+  },
+  "Crêtes": {
+   "he": "קרט",
+   "seats": 3,
+   "bubble": false,
+   "station": [
+    "stationBox",
+    "#7fa6c9"
+   ]
+  },
+  "Darandet": {
+   "he": "דרנדה",
+   "seats": 4,
+   "bubble": false
+  },
+  "Rhodos": {
+   "he": "רודוס",
+   "seats": 4,
+   "bubble": false
+  },
+  "Souffles": {
+   "he": "סופל",
+   "seats": 3,
+   "bubble": false
+  },
+  "Incarnes": {
+   "he": "אינקארן"
+  },
+  "Mottaz": {
+   "he": "מוטה"
+  },
+  "Ouergnes": {
+   "he": "אוארן"
+  },
+  "Corbeau": {
+   "he": "קורבו"
+  },
+  "Replan": {
+   "he": "רפלאן"
+  },
+  "Mouilles": {
+   "he": "מוי"
+  },
+  "Alpages": {
+   "he": "אלפאז'"
+  },
+  "Plagne": {
+   "he": "פלאן"
+  },
+  "Perry": {
+   "he": "פרי"
+  },
+  "Feulattes": {
+   "he": "פולאט"
+  },
+  "Bois Noir": {
+   "he": "בואה נואר"
+  },
+  "Sources": {
+   "he": "סורס"
+  },
+  "Étang": {
+   "he": "אטאן"
+  },
+  "Palet Roulant": {
+   "he": "פאלה רולאן"
+  }
+ },
+ "pistes": [
+  {
+   "name": "Le Pély",
+   "lat": 46.2442,
+   "lon": 6.47257,
+   "colour": "red"
+  }
+ ],
+ "walls": [
+  "#e9e3d4",
+  "#5a4030",
+  "#7a5638",
+  "#a87648",
+  "#d9c9a6",
+  "#a49c8f"
+ ],
+ "roofs": [
+  "#6b5347",
+  "#9a4d3c",
+  "#b9654a",
+  "#6f747b",
+  "#474d55"
+ ],
+ "palettes": [
+  {
+   "name": "Hirmentaz",
+   "lat": 46.2463,
+   "lon": 6.506,
+   "km": 0.3,
+   "walls": [
+    "#e9e3d4",
+    "#5a4030",
+    "#7a5638"
+   ],
+   "roofs": [
+    "#6b5347",
+    "#6f747b",
+    "#b9654a"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Les Habères, Bois Noir",
+   "lat": 46.2453,
+   "lon": 6.4712,
+   "km": 0.35,
+   "walls": [
+    "#e9e3d4",
+    "#7a5638",
+    "#a87648"
+   ],
+   "roofs": [
+    "#9a4d3c",
+    "#b9654a",
+    "#6f747b"
+   ],
+   "style": "timber"
+  }
+ ],
+ "places": [
+  {
+   "name": "Montagne d'Hirmentaz",
+   "he": "הר הירמנטז 1607",
+   "kind": "peak",
+   "lat": 46.23017,
+   "lon": 6.49498
+  },
+  {
+   "name": "Retenue d'Hirmentaz",
+   "he": "אגם השלג המלאכותי",
+   "kind": "landmark",
+   "lat": 46.23792,
+   "lon": 6.49819
+  },
+  {
+   "name": "Les Pivottes",
+   "he": "לה פיבוט",
+   "kind": "food",
+   "lat": 46.24475,
+   "lon": 6.50564
+  },
+  {
+   "name": "La Chapelle",
+   "he": "לה שאפל",
+   "kind": "food",
+   "lat": 46.24795,
+   "lon": 6.50729
+  },
+  {
+   "name": "Auberge du Bois Noir",
+   "he": "אוברז' דו בואה נואר",
+   "kind": "food",
+   "lat": 46.24542,
+   "lon": 6.47198
+  },
+  {
+   "name": "Église Notre-Dame-de-l'Assomption",
+   "he": "כנסיית בלוו",
+   "kind": "landmark",
+   "lat": 46.25675,
+   "lon": 6.53196
+  },
+  {
+   "name": "Église Saint-François de Sales",
+   "he": "כנסיית אבר פוש",
+   "kind": "landmark",
+   "lat": 46.24875,
+   "lon": 6.4711
+  }
+ ],
+ "he": {
+  "Bellevaux": "בלוו",
+  "Habère-Lullin": "אבר לולן",
+  "Habère-Poche": "אבר פוש",
+  "Lullin": "לולן",
+  "Mégevette": "מז'ווט"
+ }
+}

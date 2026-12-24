@@ -1,0 +1,16 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/ala_di_stura.json). Every point lies inside the outline of OpenStreetMap.",
+ "houses": [
+  {
+   "name": "San Nicola Vescovo",
+   "church": true,
+   "lat": 45.31558,
+   "lon": 7.30496,
+   "wall": "#a8a090",
+   "roofc": "#8b8985",
+   "eaves": 14,
+   "pitch": 0.6,
+   "towers": []
+  }
+ ]
+}

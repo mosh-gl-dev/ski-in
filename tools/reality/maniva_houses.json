@@ -1,0 +1,29 @@
+{
+ "_about": "Facades seen on photos. Sources: data-sources/research/it/out/maniva.json",
+ "houses": [
+  {
+   "name": "Hotel Bonardi",
+   "lat": 45.83119,
+   "lon": 10.39871,
+   "floors": 4,
+   "wall": "#e9e4da",
+   "roof": "gable",
+   "roofc": "#5a5f68",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Chalet Maniva",
+   "lat": 45.8245,
+   "lon": 10.41001,
+   "floors": 3,
+   "wall": "#a4643c",
+   "roof": "gable",
+   "roofc": "#7c5a48",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  }
+ ]
+}

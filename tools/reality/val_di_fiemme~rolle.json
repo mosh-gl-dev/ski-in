@@ -1,0 +1,681 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/it/out/val_di_fiemme~rolle.json",
+ "lifts": {
+  "Col Margherita": {
+   "he": "קול מרגריטה",
+   "colour": "#d3d5d3",
+   "station": [
+    "stationBox",
+    "#6c737a"
+   ]
+  },
+  "Funivia Rosetta": {
+   "he": "רוזטה",
+   "colour": "#cf2e1d",
+   "seats": 40
+  },
+  "Tognola": {
+   "he": "טוניולה",
+   "colour": "#2f80d0",
+   "seats": 15,
+   "station": [
+    "stationHood",
+    "#c6c8cd"
+   ]
+  },
+  "Colbricon Express": {
+   "he": "קולבריקון אקספרס",
+   "colour": "#24222e",
+   "station": [
+    "stationBox",
+    "#3a3c40"
+   ]
+  },
+  "Cabinovia Colverde": {
+   "he": "קולוורדה",
+   "colour": "#1f8a4c",
+   "seats": 8,
+   "station": [
+    "stationHood",
+    "#2f8f82"
+   ]
+  },
+  "Valcigolera": {
+   "he": "ואלצ'יגולרה",
+   "colour": "#1f46a8",
+   "seats": 10,
+   "station": [
+    "stationHood",
+    "#8f8c84"
+   ]
+  },
+  "Cigolera": {
+   "he": "צ'יגולרה",
+   "station": [
+    "stationHood",
+    "#e9ebee"
+   ]
+  },
+  "Scandola": {
+   "he": "סקנדולה"
+  },
+  "Rododendro": {
+   "he": "רודודנדרו",
+   "station": [
+    "stationHood",
+    "#eef0f2"
+   ]
+  },
+  "Cima Tognola": {
+   "he": "צ'ימה טוניולה",
+   "station": [
+    "stationHood",
+    "#e4e6ea"
+   ]
+  },
+  "Punta Ces": {
+   "he": "פונטה צ'ס",
+   "colour": "#c9cbcb",
+   "station": [
+    "stationHood",
+    "#eceef0"
+   ]
+  },
+  "Coston": {
+   "he": "קוסטון"
+  },
+  "Castellazzo": {
+   "he": "קסטלאצו"
+  },
+  "Paradiso": {
+   "he": "פרדיסו"
+  },
+  "Cimon": {
+   "he": "צ'ימון"
+  },
+  "Ferrari": {
+   "he": "פרארי"
+  },
+  "Rolle": {
+   "he": "רולה"
+  },
+  "Baby": {
+   "he": "בייבי טוניולה"
+  },
+  "Prà Nasse": {
+   "he": "פרה דלה נאסה"
+  },
+  "Costabella": {
+   "he": "קוסטאבלה",
+   "colour": "#8d9499",
+   "station": [
+    "stationHood",
+    "#e8eaee"
+   ]
+  },
+  "Gigante": {
+   "he": "ג'יגנטה"
+  },
+  "Cima Uomo": {
+   "he": "צ'ימה אואומו"
+  },
+  "Campigol": {
+   "he": "קמפיגול"
+  },
+  "Del Passo": {
+   "he": "דל פאסו"
+  },
+  "Chiesetta 1": {
+   "he": "קייזטה 1"
+  },
+  "Chiesetta 2": {
+   "he": "קייזטה 2"
+  },
+  "Capanna Margherita": {
+   "he": "קפאנה מרגריטה"
+  },
+  "Lago Cavia - Col Margherita": {
+   "he": "לאגו קאביה – קול מרגריטה",
+   "colour": "#a3a5a3",
+   "station": [
+    "stationHood",
+    "#e2e5ea"
+   ]
+  },
+  "Lago Cavia - Laresei": {
+   "he": "לאגו קאביה – לארזיי"
+  },
+  "Saline-Laresei": {
+   "he": "סאלינה – לארזיי",
+   "colour": "#6f7a86"
+  },
+  "Le Buse - Laresei": {
+   "he": "לה בוזה – לארזיי",
+   "station": [
+    "stationBox",
+    "#b5642c"
+   ]
+  },
+  "Le Buse Scuola": {
+   "he": "לה בוזה – שיפוע לימוד"
+  },
+  "Falcade - Le Buse": {
+   "he": "פלקאדה – לה בוזה",
+   "colour": "#4a4f5e",
+   "station": [
+    "stationHood",
+    "#aeb4ba"
+   ]
+  },
+  "Ronchi - Valbona": {
+   "he": "רונקי – ואלבונה",
+   "colour": "#dfe2e4",
+   "station": [
+    "stationHood",
+    "#eef0f0"
+   ]
+  },
+  "Valbona - Le Cune": {
+   "he": "לה קונה",
+   "colour": "#dfe2e4",
+   "seats": 8,
+   "station": [
+    "stationHood",
+    "#eef0f0"
+   ]
+  },
+  "Piavac": {
+   "he": "פיאבאק",
+   "colour": "#c9601a",
+   "kind": "bubble",
+   "bubble": true,
+   "station": [
+    "stationHood",
+    "#eef0ee"
+   ]
+  },
+  "Campo - Le Cune": {
+   "he": "קמפו – לה קונה",
+   "colour": "#c9601a",
+   "station": [
+    "stationHood",
+    "#e6eae6"
+   ]
+  },
+  "Campo - Lasté": {
+   "he": "לאסטה",
+   "colour": "#c05a1c",
+   "station": [
+    "stationHood",
+    "#e6eae6"
+   ]
+  },
+  "Campo Scuola Valbona": {
+   "he": "ואלבונה – שיפוע לימוד"
+  },
+  "Castelir - Fassane": {
+   "he": "קסטליר – לה פאסאנה",
+   "colour": "#8c2460",
+   "station": [
+    "stationBox",
+    "#7a4a30"
+   ]
+  },
+  "Fassane - Morea": {
+   "he": "לה פאסאנה – לה מוריאה",
+   "colour": "#1f8087",
+   "station": [
+    "stationBox",
+    "#5a4034"
+   ]
+  }
+ },
+ "walls": [
+  "#f3f0e8",
+  "#ffffff",
+  "#e8dcc4",
+  "#c98a4b",
+  "#8a5a36",
+  "#5d3d28",
+  "#8d867a"
+ ],
+ "roofs": [
+  "#4b5153",
+  "#5f6365",
+  "#3f4547",
+  "#6d5646",
+  "#8c8f8e"
+ ],
+ "palettes": [
+  {
+   "name": "San Martino di Castrozza",
+   "lat": 46.2625,
+   "lon": 11.8015,
+   "km": 0.6,
+   "walls": [
+    "#f1ede2",
+    "#ffffff",
+    "#e3d3b4",
+    "#8a5a36",
+    "#5d3d28",
+    "#d9cfbd"
+   ],
+   "roofs": [
+    "#4b5153",
+    "#5a5f60",
+    "#3f4547",
+    "#8c4a3c"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Passo San Pellegrino",
+   "lat": 46.3785,
+   "lon": 11.7875,
+   "km": 0.9,
+   "walls": [
+    "#f4f1ea",
+    "#ffffff",
+    "#c47a3a",
+    "#8a5230",
+    "#7f7a6c"
+   ],
+   "roofs": [
+    "#4a5054",
+    "#5c6266",
+    "#6d5646"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Passo Rolle",
+   "lat": 46.2962,
+   "lon": 11.786,
+   "km": 0.6,
+   "walls": [
+    "#efe8da",
+    "#d9c7a5",
+    "#b9552c",
+    "#8a5a36",
+    "#ffffff"
+   ],
+   "roofs": [
+    "#4d5052",
+    "#5f6365",
+    "#6b4a3c"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Falcade Alto – Molino",
+   "lat": 46.3515,
+   "lon": 11.86,
+   "km": 0.7,
+   "walls": [
+    "#f6f3ec",
+    "#ffffff",
+    "#ead9b5",
+    "#8a5a36",
+    "#a8744a"
+   ],
+   "roofs": [
+    "#9a6a52",
+    "#7c6a60",
+    "#8d8a86",
+    "#5d5f61"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Valbona – Ronchi",
+   "lat": 46.36,
+   "lon": 11.6857,
+   "km": 1.0,
+   "walls": [
+    "#9a6034",
+    "#b98a55",
+    "#c9b48c",
+    "#ffffff"
+   ],
+   "roofs": [
+    "#5b5148",
+    "#4b5153",
+    "#6d5646"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Castelir – Bellamonte",
+   "lat": 46.3125,
+   "lon": 11.686,
+   "km": 0.9,
+   "walls": [
+    "#f4f1ea",
+    "#8a5a36",
+    "#a8744a",
+    "#ffffff"
+   ],
+   "roofs": [
+    "#6d5646",
+    "#5b5148",
+    "#4b5153"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Fuciade",
+   "lat": 46.3925,
+   "lon": 11.8282,
+   "km": 0.5,
+   "walls": [
+    "#b0703a",
+    "#8a5a36",
+    "#7a5236"
+   ],
+   "roofs": [
+    "#7d7a74",
+    "#6d5646",
+    "#8c8f8e"
+   ],
+   "style": "timber"
+  }
+ ],
+ "places": [
+  {
+   "name": "Cimon della Pala",
+   "he": "צ'ימון דלה פאלה 3184",
+   "kind": "peak",
+   "lat": 46.28491,
+   "lon": 11.82397
+  },
+  {
+   "name": "Cima della Vezzana",
+   "he": "צ'ימה דלה וצאנה 3192",
+   "kind": "peak",
+   "lat": 46.28991,
+   "lon": 11.82974
+  },
+  {
+   "name": "Pala di San Martino",
+   "he": "פאלה די סן מרטינו 2982",
+   "kind": "peak",
+   "lat": 46.25375,
+   "lon": 11.85032
+  },
+  {
+   "name": "Cima della Rosetta",
+   "he": "צ'ימה רוזטה 2743",
+   "kind": "peak",
+   "lat": 46.26273,
+   "lon": 11.83121
+  },
+  {
+   "name": "Cima dell'Uomo",
+   "he": "צ'ימה ד'אואומו 3010",
+   "kind": "peak",
+   "lat": 46.40623,
+   "lon": 11.80892
+  },
+  {
+   "name": "Cima Bocche",
+   "he": "צ'ימה בוקה 2745",
+   "kind": "peak",
+   "lat": 46.35422,
+   "lon": 11.75271
+  },
+  {
+   "name": "Passo Rolle",
+   "he": "פאסו רולה",
+   "kind": "village",
+   "lat": 46.2963,
+   "lon": 11.78632
+  },
+  {
+   "name": "Passo San Pellegrino",
+   "he": "פאסו סן פלגרינו",
+   "kind": "village",
+   "lat": 46.37836,
+   "lon": 11.79172
+  },
+  {
+   "name": "Rifugio Rosetta",
+   "he": "בקתת רוזטה",
+   "kind": "food",
+   "lat": 46.26744,
+   "lon": 11.83902
+  },
+  {
+   "name": "Baita Segantini",
+   "he": "באיטה סגנטיני – התצפית על הצ'ימון",
+   "kind": "landmark",
+   "lat": 46.29858,
+   "lon": 11.80436
+  },
+  {
+   "name": "Capanna Cervino",
+   "he": "קפאנה צ'רבינו",
+   "kind": "food",
+   "lat": 46.30066,
+   "lon": 11.79256
+  },
+  {
+   "name": "Malga Ces",
+   "he": "מלגה צ'ס",
+   "kind": "food",
+   "lat": 46.2707,
+   "lon": 11.77323
+  },
+  {
+   "name": "Rifugio Tognola",
+   "he": "בקתת טוניולה",
+   "kind": "food",
+   "lat": 46.24139,
+   "lon": 11.77774
+  },
+  {
+   "name": "Malga Tognola",
+   "he": "מלגה טוניולה",
+   "kind": "food",
+   "lat": 46.24425,
+   "lon": 11.76744
+  },
+  {
+   "name": "Malga Valcigolera",
+   "he": "מלגה ואלצ'יגולרה",
+   "kind": "food",
+   "lat": 46.26138,
+   "lon": 11.76083
+  },
+  {
+   "name": "Tognola Campo Base",
+   "he": "קמפו בייס – אפרה סקי",
+   "kind": "food",
+   "lat": 46.25485,
+   "lon": 11.79831
+  },
+  {
+   "name": "Chiesa San Martino e Giuliano",
+   "he": "כנסיית סן מרטינו",
+   "kind": "landmark",
+   "lat": 46.26213,
+   "lon": 11.80269
+  },
+  {
+   "name": "Laghi di Colbricon",
+   "he": "אגמי קולבריקון",
+   "kind": "landmark",
+   "lat": 46.28176,
+   "lon": 11.7667
+  },
+  {
+   "name": "La VolatA",
+   "he": "לה וולאטה – מסלול גביע העולם לנשים",
+   "kind": "landmark",
+   "lat": 46.36564,
+   "lon": 11.79523
+  },
+  {
+   "name": "InAlto Alfio Ghezzi",
+   "he": "אין אלטו – מסעדת השף בפסגה",
+   "kind": "food",
+   "lat": 46.36754,
+   "lon": 11.79359
+  },
+  {
+   "name": "Rifugio Fuciade",
+   "he": "בקתת פוצ'אדה",
+   "kind": "food",
+   "lat": 46.3927,
+   "lon": 11.82805
+  },
+  {
+   "name": "Chalet Cima Uomo",
+   "he": "שאלה צ'ימה אואומו",
+   "kind": "food",
+   "lat": 46.38499,
+   "lon": 11.79805
+  },
+  {
+   "name": "Baita Paradiso",
+   "he": "באיטה פרדיסו",
+   "kind": "food",
+   "lat": 46.38796,
+   "lon": 11.78726
+  },
+  {
+   "name": "Lago di San Pellegrino",
+   "he": "אגם סן פלגרינו",
+   "kind": "landmark",
+   "lat": 46.37653,
+   "lon": 11.78464
+  },
+  {
+   "name": "Lago di Cavia",
+   "he": "אגם קאביה",
+   "kind": "landmark",
+   "lat": 46.36033,
+   "lon": 11.81672
+  },
+  {
+   "name": "Rifugio Laresei",
+   "he": "בקתת לארזיי",
+   "kind": "food",
+   "lat": 46.3536,
+   "lon": 11.81156
+  },
+  {
+   "name": "Ski Stop Falcade",
+   "he": "סקי סטופ – אפרה סקי בפלקאדה",
+   "kind": "food",
+   "lat": 46.34886,
+   "lon": 11.85948
+  },
+  {
+   "name": "Chalet Valbona",
+   "he": "שאלה ואלבונה",
+   "kind": "food",
+   "lat": 46.35769,
+   "lon": 11.68453
+  },
+  {
+   "name": "Chalet 44",
+   "he": "שאלה 44 – לה מוריאה",
+   "kind": "food",
+   "lat": 46.33086,
+   "lon": 11.70873
+  },
+  {
+   "name": "Rifugio Passo Lusia",
+   "he": "בקתת פאסו לוזיה",
+   "kind": "food",
+   "lat": 46.34338,
+   "lon": 11.70132
+  }
+ ],
+ "parts": [
+  {
+   "name": "Passo San Pellegrino – Falcade",
+   "he": "סן פלגרינו – פלקאדה",
+   "lat": 46.37,
+   "lon": 11.812,
+   "km": 8,
+   "also": [
+    "Falcade",
+    "פלקדה",
+    "Col Margherita",
+    "קול מרגריטה",
+    "Tre Valli",
+    "San Pellegrino"
+   ]
+  },
+  {
+   "name": "San Martino di Castrozza",
+   "he": "סן מרטינו די קסטרוצה",
+   "lat": 46.258,
+   "lon": 11.788,
+   "km": 8,
+   "also": [
+    "Tognola",
+    "טוניולה",
+    "Ces",
+    "צ'ס",
+    "Colverde",
+    "קולוורדה",
+    "Rosetta",
+    "רוזטה",
+    "Primiero"
+   ]
+  },
+  {
+   "name": "Alpe Lusia – Bellamonte",
+   "he": "אלפה לוזיה – בלמונטה",
+   "lat": 46.34,
+   "lon": 11.698,
+   "km": 7,
+   "also": [
+    "Moena",
+    "מואנה",
+    "Bellamonte",
+    "Ronchi",
+    "Castelir",
+    "Lusia"
+   ]
+  },
+  {
+   "name": "Passo Rolle",
+   "he": "פאסו רולה",
+   "lat": 46.296,
+   "lon": 11.787,
+   "km": 4,
+   "also": [
+    "Rolle",
+    "רולה"
+   ]
+  }
+ ],
+ "he": {
+  "San Martino di Castrozza": "סן מרטינו די קסטרוצה",
+  "Falcade": "פלקאדה",
+  "Falcade Alto": "פלקאדה אלטו",
+  "Moena": "מואנה",
+  "Bellamonte": "בלמונטה",
+  "Paneveggio": "פאנווג'ו",
+  "Castelir di Bellamonte": "קסטליר",
+  "Someda": "סומדה",
+  "Somor": "סומור",
+  "Villotta": "וילוטה",
+  "Ganz": "גאנץ",
+  "Col": "קול"
+ },
+ "crowds": [
+  {
+   "lat": 46.25485,
+   "lon": 11.79831,
+   "heading": 45,
+   "w": 0.012,
+   "d": 0.008,
+   "n": 45,
+   "party": true
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "key": "cerreto",
+ "id": "8a7a8581f704",
+ "title": "Cerreto Laghi – Ventasso",
+ "he": "צ'רטו לאגי – ונטאסו",
+ "km": 15.1,
+ "also": [
+  "Area Sciistica Cerreto Laghi",
+  "Area Sciistica Ventasso Laghi",
+  "Cerreto Laghi",
+  "Ventasso Laghi"
+ ],
+ "villages": [],
+ "web": "https://cerretolaghi.info/",
+ "middle": [
+  44.33504,
+  10.2585
+ ],
+ "heights_m": [
+  1224,
+  1844.3
+ ],
+ "box": {
+  "south": 44.2826,
+  "north": 44.3875,
+  "west": 10.2372,
+  "east": 10.2798
+ },
+ "lifts": [
+  {
+   "name": "Seggiovia Alfa Lago-Piella",
+   "ref": "LM 09",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 985,
+   "from_m": 1350,
+   "to_m": 1671,
+   "a": [
+    44.29632,
+    10.24327
+   ],
+   "b": [
+    44.28775,
+    10.24022
+   ]
+  },
+  {
+   "name": "Lago del Ventasso",
+   "ref": "LS 59",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 808,
+   "from_m": 1335,
+   "to_m": 1509,
+   "a": [
+    44.38536,
+    10.27419
+   ],
+   "b": [
+    44.3784,
+    10.27133
+   ]
+  },
+  {
+   "name": "Seggiovia \"Alfa\" La Nuda",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": false,
+   "status": "operating",
+   "m": 584,
+   "from_m": 1652,
+   "to_m": 1844,
+   "a": [
+    44.28768,
+    10.23943
+   ],
+   "b": [
+    44.28263,
+    10.23745
+   ]
+  },
+  {
+   "name": "Campo scuola",
+   "ref": "LS 71",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 175,
+   "from_m": 1314,
+   "to_m": 1327,
+   "a": [
+    44.38737,
+    10.27517
+   ],
+   "b": [
+    44.3858,
+    10.27517
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 74,
+   "from_m": 1350,
+   "to_m": 1363,
+   "a": [
+    44.29647,
+    10.24391
+   ],
+   "b": [
+    44.29614,
+    10.24472
+   ]
+  }
+ ],
+ "runs": [
+  "Belfiore (intermediate)",
+  "Campo Scuola (novice)",
+  "Collegamento (intermediate)",
+  "Nuda 0 (advanced)",
+  "Nuda 1 (intermediate)",
+  "Nuda 2 (intermediate)",
+  "Pista 0 (intermediate)",
+  "Pista 1 (intermediate)",
+  "Pista 2 (intermediate)",
+  "Pista 3 (intermediate)",
+  "Pista 3 Bassa (intermediate)",
+  "Tornello (easy)"
+ ]
+}

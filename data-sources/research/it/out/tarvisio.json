@@ -1,0 +1,107 @@
+{
+ "key": "tarvisio",
+ "status": "open",
+ "status_note": "season 2026/27: 5 Dec 2026 - 29 Mar 2027; on 16 Dec 2026 all lifts ran but Nuova Tarvisio, Hütte and Prasnig",
+ "official_km": 24,
+ "official_lifts": 10,
+ "map_errors": [
+  "Seggiovia Priesnig has no bubble on the map: it is a Leitner of 2002 with bubbles (lift-world 4-CLD/B, photo of the top station)",
+  "The old 6-seat gondola Misconca is gone since 2018 and rightly not on the map",
+  "Tappeto Campo Scuola Evoland and the two Parco Giochi carpets are not in the official lift list, they belong to the private parks"
+ ],
+ "signature": [
+  "Monte Lussari village, 46.4806,13.5222, about 1770 m: one street of some 15 white houses with steep grey shingle roofs along a ridge, 180 m long, looks like a small fortress in the snow",
+  "Sanctuary of Monte Lussari, 46.48050,13.52270: white church, square white tower about 25 m with a grey pointed cap, wide polygonal grey roof beside it, paved terrace",
+  "Two dark green snow-making ponds side by side at the top of Florianca, 46.4866,13.5456",
+  "Red steel heart (a photo frame a few metres high) on the slope between the gondola and the village, seen on a photo, exact place not measured",
+  "Di Prampero: one wide winding forest cut that follows the gondola from the ridge to the valley, 950 m of drop, the word TARVISIO mown into the meadow at its foot (46.5052,13.5360)",
+  "Lower station of the gondola, 46.5065,13.5346: black wedge-shaped roof about 25 x 45 m that narrows to the mountain, round white-roofed pavilion (about 18 m) beside it",
+  "Santi Pietro e Paolo, Tarvisio, 46.50495,13.5787: ochre church with a steep dark roof, ochre tower with a double onion of brown copper, about 40 m, and two round stone towers with cone roofs beside it"
+ ],
+ "facts": [
+  {
+   "about": "Telecabina Monte Lussari",
+   "what": "8-seat Leitner of 2000; cabins with dark glass and silver frame, small red and blue lettering; some look red-brown outside (advertising)",
+   "seen": "photo",
+   "url": "https://www.lift-world.info/en/lifts/870/photos.htm"
+  },
+  {
+   "about": "Seggiovia Priesnig",
+   "what": "4-seat detachable with smoke-grey bubble, Leitner 2002; white station hood with a red stripe below",
+   "seen": "photo",
+   "url": "https://www.lift-world.info/en/lifts/4704/photos.htm"
+  },
+  {
+   "about": "Seggiovia Florianca",
+   "what": "4-seat detachable Leitner 2006, no bubble, white-grey hoods",
+   "seen": "photo",
+   "url": "https://www.lift-world.info/en/lifts/11770/photos.htm"
+  },
+  {
+   "about": "Lifts",
+   "what": "official list with seats and what is open on 16 Dec 2026",
+   "seen": "text",
+   "url": "https://www.turismofvg.it/montagna/infoneve?hub=tarvisio&day=today&type=4"
+  },
+  {
+   "about": "Season",
+   "what": "5 December 2026 to 29 March 2027",
+   "seen": "text",
+   "url": "https://www.turismofvg.it/it/montagna365/tarvisio/calendario-aperture-invernali-tarvisio"
+  },
+  {
+   "about": "Tarvisio",
+   "what": "24 km, 10 lifts, 3 covered carpets",
+   "seen": "text",
+   "url": "https://www.turismofvg.it/it/montagna365/tarvisio"
+  },
+  {
+   "about": "Monte Lussari village",
+   "what": "white houses, grey shingle roofs, white tower with pointed cap",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Monte_Lussari_-_Tarvisio.JPG"
+  },
+  {
+   "about": "Santuario del Monte Lussari",
+   "what": "church and tower from the hill above",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Monte_Lussari_veduta_01.jpg"
+  },
+  {
+   "about": "Rifugio Locanda al Convento",
+   "what": "white three-storey fronts with grey roofs along the street",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Monte_Lussari_veduta_07.jpg"
+  },
+  {
+   "about": "Rifugio Monte Lussari",
+   "what": "white houses under the church",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Monte_Lussari_veduta_06.jpg"
+  },
+  {
+   "about": "First house of the Lussari village",
+   "what": "white house with brown gable and big grey roof at the start of the street",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Monte_Lussari_-_Tarvisio.JPG"
+  },
+  {
+   "about": "Chiesa dei Santi Pietro e Paolo, Tarvisio",
+   "what": "ochre walls, steep dark roof, brown double onion",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Tarvisio,_Sts._Peter_and_Paul_church_02.jpg"
+  },
+  {
+   "about": "Tarvisio centre",
+   "what": "coloured fronts of Via Roma: yellow, pink, blue, green",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Tarvisio,_view_of_Via_Roma.jpg"
+  },
+  {
+   "about": "Heart frame",
+   "what": "dark red steel heart in front of the village",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Monte_Santo_di_Lussari-01.jpg"
+  }
+ ]
+}

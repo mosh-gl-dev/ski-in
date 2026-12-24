@@ -1,0 +1,98 @@
+{
+ "_about": "Facades seen on photos; url of each in data-sources/research/fr/out/les_orres.json. Floors are counted or estimated from the photos.",
+ "houses": [
+  {
+   "name": "The big arc of Les Orres 1650",
+   "lat": 44.49372,
+   "lon": 6.55718,
+   "floors": 9,
+   "wall": "#4f362a",
+   "roof": "flat",
+   "roofc": "#b39a9a",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Tower in the larches, Les Orres 1650",
+   "lat": 44.49488,
+   "lon": 6.55722,
+   "floors": 9,
+   "wall": "#c9b48e",
+   "roof": "flat",
+   "roofc": "#d6d5d1",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Bois Méan, Les Orres 1800, north row",
+   "lat": 44.48502,
+   "lon": 6.5536,
+   "floors": 5,
+   "wall": "#e3ded4",
+   "roof": "gable",
+   "roofc": "#8f8985",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Bois Méan, Les Orres 1800, south house",
+   "lat": 44.48343,
+   "lon": 6.55302,
+   "floors": 5,
+   "wall": "#e3ded4",
+   "roof": "gable",
+   "roofc": "#8f8985",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Le Zénith",
+   "lat": 44.46804,
+   "lon": 6.57161,
+   "floors": 1,
+   "wall": "#4a3a30",
+   "roof": "gable",
+   "roofc": "#6f7478",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Le Refuge Étoilé",
+   "lat": 44.48347,
+   "lon": 6.55608,
+   "floors": 2,
+   "wall": "#b98552",
+   "roof": "gable",
+   "roofc": "#8d8b86",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Église Sainte-Marie-Madeleine, Les Orres",
+   "church": true,
+   "lat": 44.51421,
+   "lon": 6.54852,
+   "wall": "#b3a283",
+   "roofc": "#8f8b86",
+   "eaves": 8,
+   "pitch": 0.7,
+   "towers": [
+    {
+     "w": 5.5,
+     "h": 23,
+     "cap": "spire",
+     "caph": 13,
+     "capc": "#8f8674",
+     "lat": 44.51432,
+     "lon": 6.54861
+    }
+   ]
+  }
+ ]
+}

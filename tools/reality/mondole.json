@@ -1,0 +1,502 @@
+{
+ "_about": "What was found by hand about Mondolè Ski (Prato Nevoso, Artesina, Frabosa Soprana), Lurisia, San Giacomo di Roburent and Saint Grée, winter 2026/27. Sources: data-sources/research/it/out/mondole.json",
+ "lifts": {
+  "Monte Pigna": {
+   "he": "מונטה פיניה",
+   "seats": 2,
+   "colour": "#e9ebea"
+  },
+  "F5 Monte Moro": {
+   "he": "מונטה מורו"
+  },
+  "Monte Alpet": {
+   "he": "מונטה אלפט"
+  },
+  "Mondolè": {
+   "he": "מונדולה"
+  },
+  "Telecabina “La Rossa”": {
+   "he": "לה רוסה",
+   "colour": "#1e2226",
+   "station": [
+    "stationHood",
+    "#2c2d30"
+   ]
+  },
+  "La Turra": {
+   "he": "לה טורה",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#5a5149"
+   ]
+  },
+  "Rocche Giardina": {
+   "he": "רוקה ג'רדינה"
+  },
+  "Rastello": {
+   "he": "רסטלו"
+  },
+  "Malanotte": {
+   "he": "מלאנוטה"
+  },
+  "Pian del Bal": {
+   "he": "פיאן דל באל"
+  },
+  "Burrino": {
+   "he": "בורינו"
+  },
+  "Mirafiori": {
+   "he": "מיראפיורי"
+  },
+  "Borrello": {
+   "he": "בורלו"
+  },
+  "Trucca Turra": {
+   "he": "טרוקה טורה"
+  },
+  "Prel": {
+   "he": "פרל"
+  },
+  "Blu": {
+   "he": "בלו"
+  },
+  "Colletto": {
+   "he": "קולטו"
+  },
+  "Caudano": {
+   "he": "קאודנו",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#4c4e52"
+   ]
+  },
+  "Genzianella": {
+   "he": "ג'נציאנלה"
+  },
+  "F6 Paskireaux Doppia": {
+   "he": "פסקירו"
+  },
+  "Pianea": {
+   "he": "פיאנאה"
+  },
+  "Vallone": {
+   "he": "ואלונה"
+  },
+  "Betulla": {
+   "he": "בטולה"
+  },
+  "Cima Durand": {
+   "he": "צ'ימה דוראנד"
+  },
+  "Alpet": {
+   "he": "אלפט"
+  },
+  "Cronista": {
+   "he": "קרוניסטה"
+  },
+  "Margherita": {
+   "he": "מרגריטה"
+  },
+  "Campetto Baby": {
+   "he": "קמפטו בייבי"
+  },
+  "Mongrosso Baby": {
+   "he": "מונגרוסו בייבי"
+  },
+  "Costabella": {
+   "he": "קוסטבלה"
+  },
+  "Arlecchino": {
+   "he": "ארלקינו"
+  },
+  "Arlecchino 2": {
+   "he": "ארלקינו 2"
+  },
+  "Baby 2": {
+   "he": "בייבי 2"
+  },
+  "Pratolandia 1": {
+   "he": "פראטולנדיה"
+  },
+  "Campo Scuola": {
+   "he": "קמפו סקואולה"
+  },
+  "Baby 1": {
+   "he": "בייבי 1"
+  },
+  "Alpet kids": {
+   "he": "אלפט קידס"
+  },
+  "Giocomondo": {
+   "he": "ג'וקומונדו"
+  }
+ },
+ "walls": [
+  "#efece5",
+  "#e6ddca",
+  "#d9a36a",
+  "#5a3a2e",
+  "#7a4a34",
+  "#b9ad98",
+  "#c96f4a",
+  "#8f8b84"
+ ],
+ "roofs": [
+  "#5b4034",
+  "#a3402f",
+  "#7d7c7a",
+  "#b5583f",
+  "#8e5a48"
+ ],
+ "palettes": [
+  {
+   "name": "Artesina 1300",
+   "lat": 44.2475,
+   "lon": 7.753,
+   "km": 0.35,
+   "walls": [
+    "#efece5",
+    "#e8e4da",
+    "#4c332a",
+    "#5a3a2e",
+    "#d9b45f",
+    "#8a5a3c"
+   ],
+   "roofs": [
+    "#4c332a",
+    "#6b6a68",
+    "#7d7c7a"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Artesina 1400",
+   "lat": 44.2476,
+   "lon": 7.7597,
+   "km": 0.16,
+   "walls": [
+    "#f1eee8",
+    "#c98a56",
+    "#a3432f",
+    "#e8e2d6"
+   ],
+   "roofs": [
+    "#a3322c",
+    "#77787a",
+    "#8a4a3c"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Prato Nevoso",
+   "lat": 44.2554,
+   "lon": 7.7848,
+   "km": 0.55,
+   "walls": [
+    "#efece5",
+    "#d9a36a",
+    "#5a3a2e",
+    "#b5533a",
+    "#e3c97a",
+    "#6f5a48",
+    "#8f8b84"
+   ],
+   "roofs": [
+    "#8e4a3a",
+    "#7c4c40",
+    "#6b6a68",
+    "#9a9894"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Stalle Lunghe",
+   "lat": 44.2532,
+   "lon": 7.7796,
+   "km": 0.17,
+   "walls": [
+    "#5a3c2c",
+    "#6f4a34",
+    "#7d8f6a",
+    "#c98f4a",
+    "#a5574a",
+    "#9a9184"
+   ],
+   "roofs": [
+    "#9a958c",
+    "#85807a",
+    "#a8a39a"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Frabosa Soprana",
+   "lat": 44.2872,
+   "lon": 7.8065,
+   "km": 0.45,
+   "walls": [
+    "#e6ddca",
+    "#d9a56a",
+    "#efe8d8",
+    "#c9b99c",
+    "#d8c08c",
+    "#b9ad98"
+   ],
+   "roofs": [
+    "#a9553f",
+    "#b5654a",
+    "#7f7d78"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Saint Grée",
+   "lat": 44.2766,
+   "lon": 7.956,
+   "km": 0.3,
+   "walls": [
+    "#efeae0",
+    "#e2d8c4",
+    "#f2efe8",
+    "#8a4236"
+   ],
+   "roofs": [
+    "#7d2f33",
+    "#8c3a38",
+    "#943f3a"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "San Giacomo di Roburent",
+   "lat": 44.2925,
+   "lon": 7.8775,
+   "km": 0.5,
+   "walls": [
+    "#efe8d8",
+    "#e6ddca",
+    "#d9b98a",
+    "#c9b99c"
+   ],
+   "roofs": [
+    "#a34a40",
+    "#b5583f",
+    "#8c3a38"
+   ],
+   "style": "render"
+  }
+ ],
+ "places": [
+  {
+   "name": "Chalet Il Rosso",
+   "he": "שאלה איל רוסו 2000",
+   "kind": "food",
+   "lat": 44.23251,
+   "lon": 7.78142
+  },
+  {
+   "name": "Baita del Verde",
+   "he": "באיטה דל ורדה",
+   "kind": "food",
+   "lat": 44.24459,
+   "lon": 7.7865
+  },
+  {
+   "name": "Ski Grill",
+   "he": "סקי גריל",
+   "kind": "food",
+   "lat": 44.24924,
+   "lon": 7.79067
+  },
+  {
+   "name": "The White House",
+   "he": "דה וייט האוס – סנופארק",
+   "kind": "food",
+   "lat": 44.25183,
+   "lon": 7.7845
+  },
+  {
+   "name": "Baita delle Stelle",
+   "he": "באיטה דלה סטלה",
+   "kind": "food",
+   "lat": 44.26954,
+   "lon": 7.79251
+  },
+  {
+   "name": "Baita Malanotte",
+   "he": "באיטה מלאנוטה",
+   "kind": "food",
+   "lat": 44.2588,
+   "lon": 7.79395
+  },
+  {
+   "name": "Baita della Turra",
+   "he": "באיטה דלה טורה",
+   "kind": "food",
+   "lat": 44.24598,
+   "lon": 7.73988
+  },
+  {
+   "name": "Baita Monte Pigna",
+   "he": "באיטה מונטה פיניה",
+   "kind": "food",
+   "lat": 44.26646,
+   "lon": 7.70708
+  },
+  {
+   "name": "Rifugio Balma",
+   "he": "ריפוג'ו באלמה",
+   "kind": "food",
+   "lat": 44.22873,
+   "lon": 7.77593
+  },
+  {
+   "name": "Borgo Stalle Lunghe",
+   "he": "סטאלה לונגה",
+   "kind": "landmark",
+   "lat": 44.2533,
+   "lon": 7.78041
+  },
+  {
+   "name": "Prato Nevoso Village",
+   "he": "פראטו נבוזו וילג'",
+   "kind": "landmark",
+   "lat": 44.2548,
+   "lon": 7.7801
+  },
+  {
+   "name": "Panchina Gigante Rossa",
+   "he": "הספסל האדום הענק",
+   "kind": "landmark",
+   "lat": 44.25488,
+   "lon": 7.77796
+  },
+  {
+   "name": "Monte Mondolé",
+   "he": "מונדולה 2382",
+   "kind": "peak",
+   "lat": 44.22249,
+   "lon": 7.75603
+  },
+  {
+   "name": "Cima Durand",
+   "he": "צ'ימה דוראנד 2092",
+   "kind": "peak",
+   "lat": 44.23128,
+   "lon": 7.73345
+  },
+  {
+   "name": "Terme di Lurisia",
+   "he": "מרחצאות לוריזיה",
+   "kind": "landmark",
+   "lat": 44.29536,
+   "lon": 7.69794
+  },
+  {
+   "name": "San Giovanni Battista, Frabosa Soprana",
+   "he": "כנסיית סן ג'ובאני בטיסטה",
+   "kind": "landmark",
+   "lat": 44.28816,
+   "lon": 7.80755
+  }
+ ],
+ "he": {
+  "Prato Nevoso": "פראטו נבוזו",
+  "Artesina": "ארטזינה",
+  "Frabosa Soprana": "פראבוזה סופראנה",
+  "Frabosa Sottana": "פראבוזה סוטאנה",
+  "Lurisia": "לוריזיה",
+  "San Giacomo di Roburent": "סן ג'קומו די רובורנט",
+  "Miroglio": "מירוליו",
+  "Saint Gréé": "סן גרה",
+  "Pamparato": "פמפראטו",
+  "Serra Pamparato": "סרה פמפראטו",
+  "Borgata Rastello": "רסטלו",
+  "Cardini di Roburent": "קרדיני",
+  "Borgo Stalle Lunghe": "סטאלה לונגה",
+  "Corsaglia": "קורסאליה",
+  "Burrino": "בורינו",
+  "Prà di Roburent": "פרה די רובורנט",
+  "Mondagnola": "מונדניולה",
+  "Frabosa Nuova": "פראבוזה נואובה"
+ },
+ "parts": [
+  {
+   "name": "Prato Nevoso",
+   "he": "פראטו נבוזו",
+   "lat": 44.2475,
+   "lon": 7.786,
+   "km": 4,
+   "also": [
+    "Pratonevoso",
+    "פראטונבוסו"
+   ]
+  },
+  {
+   "name": "Artesina",
+   "he": "ארטזינה",
+   "lat": 44.2415,
+   "lon": 7.752,
+   "km": 4.5,
+   "also": [
+    "ארטסינה"
+   ]
+  },
+  {
+   "name": "Frabosa Soprana",
+   "he": "פראבוזה סופראנה",
+   "lat": 44.274,
+   "lon": 7.804,
+   "km": 4,
+   "also": [
+    "Frabosa",
+    "פראבוסה"
+   ]
+  },
+  {
+   "name": "Lurisia – Monte Pigna",
+   "he": "לוריזיה – מונטה פיניה",
+   "lat": 44.273,
+   "lon": 7.705,
+   "km": 4.5,
+   "also": [
+    "Lurisia"
+   ]
+  },
+  {
+   "name": "San Giacomo di Roburent – Cardini",
+   "he": "סן ג'קומו – קרדיני",
+   "lat": 44.269,
+   "lon": 7.883,
+   "km": 3.5,
+   "also": [
+    "Roburent",
+    "Sangiacomo"
+   ]
+  },
+  {
+   "name": "Saint Grée di Viola",
+   "he": "סן גרה די ויולה",
+   "lat": 44.268,
+   "lon": 7.954,
+   "km": 3.5,
+   "also": [
+    "St. Grée",
+    "San Greé"
+   ]
+  }
+ ],
+ "crowds": [
+  {
+   "lat": 44.23231,
+   "lon": 7.78168,
+   "heading": 230,
+   "w": 0.014,
+   "d": 0.016,
+   "n": 60,
+   "party": true
+  }
+ ]
+}

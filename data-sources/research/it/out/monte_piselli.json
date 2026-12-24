@@ -1,0 +1,55 @@
+{
+ "key": "monte_piselli",
+ "status": "closed",
+ "status_note": "no chair for the second winter: taking down the old 2-seat chair began in autumn 2025 and a new ropeway is to replace it; in winter 2025/26 only the school slope with the carpet by the hotels of San Giacomo was to run. Nothing about the works after Nov 2025 and no opening for 2026/27 was found (web search ran out; the consortium's page says nothing)",
+ "official_km": 5.8,
+ "official_lifts": 1,
+ "map_errors": [
+  "Tre Caciare (42.7873,13.5818 -> 42.78053,13.58612) is shown as operating: it does not run and is being dismantled since autumn 2025; whether the last towers are gone by Dec 2026 was not found, so 'closed', not 'removed'",
+  "The carpet of San Giacomo (42.79974,13.57380 -> 42.79892,13.57390, seen on the aerial as a straight pale line of 90 m) is missing: added as new lift",
+  "The forest still shows the straight cut of the gondola of 1964/66 from San Giacomo (42.7992,13.5744) to Tre Caciare: the lift itself is gone"
+ ],
+ "signature": [
+  "San Giacomo, 42.8001,13.5702, about 1100 m: hotels and villas with red-brown roofs along a road, a wide school slope with a 90 m carpet above a car park",
+  "Straight cut through dark beech wood from San Giacomo up to the Tre Caciare car park (42.7873,13.5810, 1430 m), dirt road with hairpins beside it",
+  "Top of Monte Piselli, 42.7803,13.5864, 1650 m: bare grass and stone, flat grey roof of the old hotel beside the chair station, a round mound with a tall mast (its shadow on the aerial) 250 m north-east"
+ ],
+ "facts": [
+  {
+   "about": "Tre Caciare",
+   "what": "old chair being taken down, only the school slope that winter, new ropeway to come (23 Nov 2025)",
+   "seen": "text",
+   "url": "https://www.ilrestodelcarlino.it/ascoli/cronaca/la-neve-torna-in-montagna-32e9df82"
+  },
+  {
+   "about": "Tre Caciare",
+   "what": "ran with carpet San Giacomo in Feb 2025",
+   "seen": "text",
+   "url": "https://www.ilrestodelcarlino.it/ascoli/cronaca/tanta-neve-in-montagna-coltre-f539892d"
+  },
+  {
+   "about": "Tre Caciare",
+   "what": "2 seats, 825 m",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/monte-piselli-san-giacomo/ski-lifts/"
+  },
+  {
+   "about": "Monti Gemelli",
+   "what": "history: gondola of 1964/66 from San Giacomo",
+   "seen": "text",
+   "url": "https://montigemelli.it/impianti-sciistici/"
+  },
+  {
+   "about": "walls",
+   "what": "pink-beige render, travertine-coloured brick and stone tiles of a country church of the district (no photo of San Giacomo itself was found)",
+   "seen": "photo",
+   "url": "https://montigemelli.it/wp-content/uploads/2021/09/Homepage.png"
+  },
+  {
+   "about": "roofs",
+   "what": "red-brown, grey and white roofs of San Giacomo, from the aerial photo",
+   "seen": "photo",
+   "url": "https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer"
+  }
+ ]
+}

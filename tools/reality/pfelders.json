@@ -1,0 +1,111 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/it/out/pfelders.json",
+ "lifts": {
+  "Karjoch Express": {
+   "he": "קאריוך אקספרס",
+   "colour": "#5d6268"
+  },
+  "Grünbodenexpress": {
+   "he": "גרינבודן אקספרס",
+   "seats": 8,
+   "colour": "#b9bcbe"
+  },
+  "Gampen": {
+   "he": "גאמפן"
+  },
+  "Zeppichl": {
+   "he": "צפיכל"
+  }
+ },
+ "walls": [
+  "#f1eee8",
+  "#e4d9c6",
+  "#9a6d48",
+  "#74523a",
+  "#5a4130",
+  "#a8a198"
+ ],
+ "roofs": [
+  "#77736d",
+  "#8e8982",
+  "#5f5b57",
+  "#9a6350"
+ ],
+ "palettes": [
+  {
+   "name": "Pfelders",
+   "lat": 46.795,
+   "lon": 11.0892,
+   "km": 0.35,
+   "walls": [
+    "#f2efe9",
+    "#e6dccb",
+    "#a0734c",
+    "#74523a",
+    "#b0a99e"
+   ],
+   "roofs": [
+    "#77736d",
+    "#8e8982",
+    "#66625d"
+   ],
+   "style": "balcony",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "Grünboden Hütte",
+   "he": "גרינבודן הוטה",
+   "kind": "food",
+   "lat": 46.79088,
+   "lon": 11.10064
+  },
+  {
+   "name": "Maria Hilf",
+   "he": "כנסיית מריה הילף – פפלדרס",
+   "kind": "landmark",
+   "lat": 46.79538,
+   "lon": 11.08987
+  },
+  {
+   "name": "Pisten Pub",
+   "he": "פיסטן פאב",
+   "kind": "food",
+   "lat": 46.79568,
+   "lon": 11.09236
+  },
+  {
+   "name": "Lazins",
+   "he": "לאצינס",
+   "kind": "food",
+   "lat": 46.78422,
+   "lon": 11.06726
+  },
+  {
+   "name": "Faltschnal-Alm",
+   "he": "פאלטשנאל אלם",
+   "kind": "food",
+   "lat": 46.78464,
+   "lon": 11.08071
+  },
+  {
+   "name": "Zeppichl",
+   "he": "צפיכל",
+   "kind": "food",
+   "lat": 46.79232,
+   "lon": 11.08079
+  },
+  {
+   "name": "Schneidalm",
+   "he": "שניידאלם",
+   "kind": "food",
+   "lat": 46.79842,
+   "lon": 11.07194
+  }
+ ],
+ "he": {
+  "Pfelders - Plan": "פפלדרס",
+  "Zeppichl": "צפיכל"
+ }
+}

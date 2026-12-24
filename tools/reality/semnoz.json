@@ -1,0 +1,118 @@
+{
+ "_about": "What was found by hand about Le Semnoz (winter 2026/27). Sources: data-sources/research/fr/out/semnoz.json",
+ "lifts": {
+  "Panoramique": {
+   "he": "פנורמיק"
+  },
+  "Belvédère": {
+   "he": "בלוודר",
+   "colour": "#2f3f9e",
+   "seats": 6,
+   "station": [
+    "stationBox",
+    "#8d9094"
+   ]
+  },
+  "Aigle": {
+   "he": "אגל"
+  },
+  "Abbaye": {
+   "he": "אביי"
+  },
+  "Golet": {
+   "he": "גולה"
+  },
+  "Baby": {
+   "he": "בייבי"
+  },
+  "Cabri": {
+   "he": "קאברי"
+  },
+  "Remonte Luge": {
+   "he": "מעלה המזחלות"
+  },
+  "Bambi": {
+   "he": "במבי"
+  }
+ },
+ "new_lifts": [
+  {
+   "name": "Tapis Bauges",
+   "he": "המסוע של בוז'",
+   "kind": "carpet",
+   "a": [
+    45.78073,
+    6.10773
+   ],
+   "b": [
+    45.78117,
+    6.10743
+   ]
+  }
+ ],
+ "walls": [
+  "#5a3f2c",
+  "#7a5a3e",
+  "#a98457",
+  "#b9b2a6",
+  "#d9d3c6"
+ ],
+ "roofs": [
+  "#8f969a",
+  "#a9adad",
+  "#6d7073"
+ ],
+ "palettes": [],
+ "places": [
+  {
+   "name": "Crêt de Châtillon",
+   "he": "קרה דה שאטיון 1699 – נוף למון בלאן",
+   "kind": "peak",
+   "lat": 45.79844,
+   "lon": 6.1039
+  },
+  {
+   "name": "Crêt de l'Aigle",
+   "he": "קרה דה ל'אגל 1646",
+   "kind": "peak",
+   "lat": 45.77638,
+   "lon": 6.09531
+  },
+  {
+   "name": "Les Rochers Blancs",
+   "he": "לה רושה בלאן",
+   "kind": "food",
+   "lat": 45.79963,
+   "lon": 6.10799
+  },
+  {
+   "name": "Le Courant d'Ère",
+   "he": "לה קוראן ד'אר",
+   "kind": "food",
+   "lat": 45.7933,
+   "lon": 6.102
+  },
+  {
+   "name": "Le Châtillon",
+   "he": "לה שאטיון",
+   "kind": "food",
+   "lat": 45.80379,
+   "lon": 6.09696
+  },
+  {
+   "name": "Le 1407",
+   "he": "לה 1407 (אצל ז'יי-פי)",
+   "kind": "food",
+   "lat": 45.78208,
+   "lon": 6.10824
+  }
+ ],
+ "he": {
+  "Gruffy": "גריפי",
+  "Leschaux": "לשו",
+  "Quintal": "קנטאל",
+  "Saint-Jorioz": "סן ז'וריו",
+  "Viuz-la-Chiésaz": "ויו לה שייזה"
+ },
+ "crowds": []
+}

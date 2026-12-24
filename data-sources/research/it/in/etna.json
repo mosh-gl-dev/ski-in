@@ -1,0 +1,213 @@
+{
+ "key": "etna",
+ "id": "586fb47d0c0d",
+ "title": "Etna (Nicolosi – Linguaglossa)",
+ "he": "אתנה (ניקולוזי – לינגואגלוסה)",
+ "km": 15.0,
+ "also": [
+  "Etna Nord",
+  "Etna Sud/Nicolosi",
+  "Etna Sud (Nicolosi – Rifugio Sapienza)",
+  "אתנה דרום",
+  "Etna",
+  "Rifugio Sapienza",
+  "Nicolosi",
+  "Etna Nord (Linguaglossa – Piano Provenzana)",
+  "אתנה צפון",
+  "Piano Provenzana",
+  "Linguaglossa"
+ ],
+ "villages": [],
+ "web": "https://www.etnasci.it/",
+ "middle": [
+  37.74959,
+  15.01548
+ ],
+ "heights_m": [
+  1806.8,
+  2600.1
+ ],
+ "box": {
+  "south": 37.7009,
+  "north": 37.7983,
+  "west": 14.9946,
+  "east": 15.0363
+ },
+ "lifts": [
+  {
+   "name": "Funivia Rifugio Sapienza - Montagnola",
+   "ref": null,
+   "type": "gondola",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1890,
+   "from_m": 1918,
+   "to_m": 2496,
+   "a": [
+    37.70105,
+    14.99897
+   ],
+   "b": [
+    37.71801,
+    14.99987
+   ]
+  },
+  {
+   "name": "Monte Conca",
+   "ref": "B",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1312,
+   "from_m": 1819,
+   "to_m": 2095,
+   "a": [
+    37.79324,
+    15.03634
+   ],
+   "b": [
+    37.78671,
+    15.02393
+   ]
+  },
+  {
+   "name": "Pouchoz-Tanaurpi",
+   "ref": "A",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1290,
+   "from_m": 1807,
+   "to_m": 2003,
+   "a": [
+    37.79828,
+    15.03553
+   ],
+   "b": [
+    37.79005,
+    15.02522
+   ]
+  },
+  {
+   "name": "Anfiteatro",
+   "ref": "D",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1052,
+   "from_m": 2053,
+   "to_m": 2333,
+   "a": [
+    37.78497,
+    15.02495
+   ],
+   "b": [
+    37.78319,
+    15.0132
+   ]
+  },
+  {
+   "name": "Coccinelle",
+   "ref": "C",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1026,
+   "from_m": 1987,
+   "to_m": 2316,
+   "a": [
+    37.78947,
+    15.02574
+   ],
+   "b": [
+    37.78914,
+    15.01408
+   ]
+  },
+  {
+   "name": "Seggiovia Monti Silvestri - Capannina",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 880,
+   "from_m": 1926,
+   "to_m": 2140,
+   "a": [
+    37.70091,
+    15.00004
+   ],
+   "b": [
+    37.70881,
+    14.99977
+   ]
+  },
+  {
+   "name": "sciovia Piano dell'Omino - Piccolo Rifugio",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 652,
+   "from_m": 2290,
+   "to_m": 2489,
+   "a": [
+    37.7126,
+    14.99594
+   ],
+   "b": [
+    37.71802,
+    14.99877
+   ]
+  },
+  {
+   "name": "sciovia Piano dell'Omino - Capannina",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 556,
+   "from_m": 2126,
+   "to_m": 2296,
+   "a": [
+    37.70811,
+    14.99808
+   ],
+   "b": [
+    37.71294,
+    14.99649
+   ]
+  },
+  {
+   "name": "sciovia Piccolo Rifugio - Montagnola",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 543,
+   "from_m": 2484,
+   "to_m": 2597,
+   "a": [
+    37.71863,
+    14.99798
+   ],
+   "b": [
+    37.7195,
+    15.00406
+   ]
+  }
+ ],
+ "runs": [
+  "Pista Sci Montagnola - Piccolo Rifugio (intermediate)",
+  "Sentiero a piste sci (easy)"
+ ]
+}

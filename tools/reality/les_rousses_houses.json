@@ -1,0 +1,25 @@
+{
+ "_about": "Fronts seen on photos; points checked on the IGN aerial.",
+ "houses": [
+  {
+   "name": "Hôtel Arbez Franco-Suisse",
+   "lat": 46.464353,
+   "lon": 6.07299,
+   "floors": 3,
+   "wall": "#f2f0ea",
+   "roof": "hip",
+   "roofc": "#a05440",
+   "style": "render"
+  },
+  {
+   "name": "Chalet des Tuffes",
+   "lat": 46.450362,
+   "lon": 6.075606,
+   "floors": 3,
+   "wall": "#4b5057",
+   "roof": "gable",
+   "roofc": "#b9d0c4",
+   "style": "render"
+  }
+ ]
+}

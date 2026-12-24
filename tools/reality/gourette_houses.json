@@ -1,0 +1,145 @@
+{
+ "_about": "Fronts seen on photos; points checked against IGN BD TOPO buildings and the aerial.",
+ "houses": [
+  {
+   "name": "White tower on the snow front",
+   "lat": 42.957857,
+   "lon": -0.33379,
+   "floors": 10,
+   "wall": "#ebe6dc",
+   "roof": "flat",
+   "roofc": "#5a6478",
+   "style": "balcony"
+  },
+  {
+   "name": "Glass gable hall at the Ley gondola",
+   "lat": 42.958185,
+   "lon": -0.334063,
+   "floors": 8,
+   "wall": "#5f6a70",
+   "roof": "gable",
+   "roofc": "#b5cfc0",
+   "style": "glass"
+  },
+  {
+   "name": "Stepped block above the gorge",
+   "lat": 42.958738,
+   "lon": -0.334233,
+   "floors": 5,
+   "wall": "#c9c2b4",
+   "roof": "flat",
+   "roofc": "#b3afa6",
+   "style": "balcony"
+  },
+  {
+   "name": "Maison de Gourette crescent, south",
+   "lat": 42.958799,
+   "lon": -0.332376,
+   "floors": 6,
+   "wall": "#e3dccf",
+   "roof": "flat",
+   "roofc": "#a5b3c4",
+   "style": "balcony"
+  },
+  {
+   "name": "White crescent of terraces",
+   "lat": 42.959155,
+   "lon": -0.332167,
+   "floors": 6,
+   "wall": "#e9e3d8",
+   "roof": "flat",
+   "roofc": "#eceeef",
+   "style": "balcony"
+  },
+  {
+   "name": "Dark glass slab",
+   "lat": 42.958384,
+   "lon": -0.331441,
+   "floors": 9,
+   "wall": "#6d6a52",
+   "roof": "flat",
+   "roofc": "#8b8983",
+   "style": "glass"
+  },
+  {
+   "name": "Square white block over Place Sarrière",
+   "lat": 42.957865,
+   "lon": -0.331439,
+   "floors": 8,
+   "wall": "#e6ddcb",
+   "roof": "flat",
+   "roofc": "#a8997f",
+   "style": "balcony"
+  },
+  {
+   "name": "Commercial centre, west block",
+   "lat": 42.957543,
+   "lon": -0.33244,
+   "floors": 8,
+   "wall": "#cfc8ba",
+   "roof": "flat",
+   "roofc": "#8c8a84",
+   "style": "balcony"
+  },
+  {
+   "name": "Commercial centre, east block (white gables)",
+   "lat": 42.957263,
+   "lon": -0.331123,
+   "floors": 10,
+   "wall": "#e8e8e6",
+   "roof": "flat",
+   "roofc": "#8a8882",
+   "style": "balcony"
+  },
+  {
+   "name": "Belambra Lou Sarri, main house",
+   "lat": 42.958542,
+   "lon": -0.330562,
+   "floors": 4,
+   "wall": "#8a5a3c",
+   "roof": "gable",
+   "roofc": "#b5cfc0",
+   "style": "balcony"
+  },
+  {
+   "name": "Le Cairn",
+   "lat": 42.951284,
+   "lon": -0.338981,
+   "floors": 1,
+   "wall": "#8f8c88",
+   "roof": "flat",
+   "roofc": "#b0aca4",
+   "style": "glass"
+  },
+  {
+   "name": "Le Panoramic (Sagette top)",
+   "lat": 42.897574,
+   "lon": -0.39609,
+   "floors": 4,
+   "wall": "#557194",
+   "roof": "gable",
+   "roofc": "#7590ae",
+   "style": "balcony"
+  },
+  {
+   "name": "Fabrèges, long house on the lake",
+   "lat": 42.879718,
+   "lon": -0.397304,
+   "floors": 4,
+   "wall": "#d9d0c1",
+   "roof": "gable",
+   "roofc": "#4b515b",
+   "style": "render"
+  },
+  {
+   "name": "Fabrèges, east house",
+   "lat": 42.879567,
+   "lon": -0.396143,
+   "floors": 4,
+   "wall": "#d9d0c1",
+   "roof": "gable",
+   "roofc": "#4b515b",
+   "style": "render"
+  }
+ ]
+}

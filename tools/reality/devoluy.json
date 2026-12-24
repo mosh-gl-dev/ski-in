@@ -1,0 +1,302 @@
+{
+ "_about": "What was found by hand about Le Dévoluy (Superdévoluy - La Joue du Loup). Sources: data-sources/research/fr/out/devoluy.json",
+ "lifts": {
+  "Jas": {
+   "he": "ז'א",
+   "kind": "gondola",
+   "seats": 10,
+   "colour": "#23272c",
+   "station": [
+    "stationHood",
+    "#232a30"
+   ]
+  },
+  "Fontettes": {
+   "he": "פונטט",
+   "seats": 6,
+   "bubble": false,
+   "colour": "#cfd2d4",
+   "station": [
+    "stationHood",
+    "#e8e7e2"
+   ]
+  },
+  "Sommarel": {
+   "he": "סומרל",
+   "seats": 6,
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#1f2731"
+   ]
+  },
+  "Pelourenq": {
+   "he": "פלורנק",
+   "seats": 6,
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#1f2731"
+   ]
+  },
+  "Festoure": {
+   "he": "פסטור",
+   "seats": 6,
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#e8e7e2"
+   ]
+  },
+  "Génépy": {
+   "he": "ז'נפי",
+   "seats": 4,
+   "bubble": false
+  },
+  "Roche": {
+   "he": "רוש",
+   "state": "removed"
+  },
+  "Chourum": {
+   "he": "שורום",
+   "state": "removed"
+  },
+  "Pierra": {
+   "he": "פיירה"
+  },
+  "Clos des Martins": {
+   "he": "קלו דה מרטן"
+  },
+  "Serre-Lacroix": {
+   "he": "סר לקרואה"
+  },
+  "Roc": {
+   "he": "רוק"
+  },
+  "Loup": {
+   "he": "לו"
+  },
+  "Lauzière": {
+   "he": "לוזייר"
+  },
+  "Veaux": {
+   "he": "וו"
+  },
+  "Pré du Renard": {
+   "he": "פרה דו רנאר"
+  },
+  "Pied du Mur": {
+   "he": "פייה דו מור"
+  },
+  "Chaumattes": {
+   "he": "שומט"
+  },
+  "Combillon": {
+   "he": "קומביון"
+  },
+  "Cros": {
+   "he": "קרו"
+  }
+ },
+ "walls": [
+  "#6b4a3a",
+  "#8a5a3c",
+  "#efe6d6",
+  "#d9cfbc",
+  "#a88a66",
+  "#a9a08f"
+ ],
+ "roofs": [
+  "#8f9290",
+  "#6f7072",
+  "#5a4640",
+  "#b04a38",
+  "#9fb0ac"
+ ],
+ "palettes": [
+  {
+   "name": "Superdévoluy - Bois d'Aurouze",
+   "lat": 44.6768,
+   "lon": 5.9265,
+   "km": 0.28,
+   "walls": [
+    "#5d4036",
+    "#6b4a3a",
+    "#74503e"
+   ],
+   "roofs": [
+    "#c9c3b5",
+    "#b8b3a8"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Superdévoluy - chalets",
+   "lat": 44.6776,
+   "lon": 5.9295,
+   "km": 0.11,
+   "walls": [
+    "#8a5a3c",
+    "#6b4a3a",
+    "#a88a66"
+   ],
+   "roofs": [
+    "#6f7784",
+    "#7d8590"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "La Joue du Loup - centre",
+   "lat": 44.6879,
+   "lon": 5.8917,
+   "km": 0.22,
+   "walls": [
+    "#e6dfd0",
+    "#d9cfbc",
+    "#8a5a3c",
+    "#6b4a3a"
+   ],
+   "roofs": [
+    "#a3a39e",
+    "#5f4440",
+    "#8f9290"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "La Joue du Loup - chalets",
+   "lat": 44.6896,
+   "lon": 5.8962,
+   "km": 0.22,
+   "walls": [
+    "#8a5a3c",
+    "#a9794e",
+    "#6b4a3a"
+   ],
+   "roofs": [
+    "#8f9290",
+    "#6f7072",
+    "#7d8590"
+   ],
+   "style": "timber",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "Superdévoluy",
+   "he": "סופר דבולואי 1500",
+   "kind": "village",
+   "lat": 44.67654,
+   "lon": 5.92959
+  },
+  {
+   "name": "La Joue du Loup",
+   "he": "לה ז'ו דו לו 1450",
+   "kind": "village",
+   "lat": 44.6884,
+   "lon": 5.89304
+  },
+  {
+   "name": "Le Bois d'Aurouze",
+   "he": "\"אוניית השלג\" · הבניין הענק",
+   "kind": "landmark",
+   "lat": 44.67655,
+   "lon": 5.9276
+  },
+  {
+   "name": "Le Vieux Pisteur",
+   "he": "לה וייה פיסטר · מסעדת הרים",
+   "kind": "food",
+   "lat": 44.66475,
+   "lon": 5.90662
+  },
+  {
+   "name": "Vi Aï Pi",
+   "he": "וי אי פי · מסעדת הרים",
+   "kind": "food",
+   "lat": 44.66837,
+   "lon": 5.90201
+  },
+  {
+   "name": "Le Naïska",
+   "he": "לה נאיסקה · מסעדת הרים",
+   "kind": "food",
+   "lat": 44.67017,
+   "lon": 5.89093
+  },
+  {
+   "name": "Le Loft Bar",
+   "he": "לה לופט · בר",
+   "kind": "food",
+   "lat": 44.67602,
+   "lon": 5.92798
+  },
+  {
+   "name": "L'Inuit Bar",
+   "he": "לינואיט · בר",
+   "kind": "food",
+   "lat": 44.68842,
+   "lon": 5.89133
+  },
+  {
+   "name": "Snowpark 1948",
+   "he": "סנופארק 1948",
+   "kind": "landmark",
+   "lat": 44.66383,
+   "lon": 5.89829
+  },
+  {
+   "name": "Dévoluge",
+   "he": "דבולוז' · מגלשת הרים 4 עונות",
+   "kind": "landmark",
+   "lat": 44.67471,
+   "lon": 5.9264
+  },
+  {
+   "name": "O'dycéa",
+   "he": "אודיסאה · מרחצאות דבולואי",
+   "kind": "landmark",
+   "lat": 44.68985,
+   "lon": 5.89259
+  },
+  {
+   "name": "NOEMA",
+   "he": "נואמה · 12 צלחות טלסקופ רדיו",
+   "kind": "landmark",
+   "lat": 44.63403,
+   "lon": 5.90666
+  },
+  {
+   "name": "Pic de Bure",
+   "he": "פיק דה בור 2709",
+   "kind": "peak",
+   "lat": 44.62666,
+   "lon": 5.93508
+  }
+ ],
+ "he": {
+  "SuperDévoluy": "סופר דבולואי",
+  "Superdévoluy": "סופר דבולואי",
+  "La Joue du Loup": "לה ז'ו דו לו",
+  "La Cluse": "לה קלוז",
+  "Saint-Étienne-en-Dévoluy": "סנט אטיין אן דבולואי",
+  "Agnières-en-Dévoluy": "אנייר אן דבולואי",
+  "Dévoluy": "דבולואי",
+  "Le Dévoluy": "דבולואי",
+  "L'Enclus": "לאנקלו"
+ },
+ "crowds": [],
+ "pistes": [
+  {
+   "name": "Meules",
+   "lat": 44.67511,
+   "lon": 5.91254,
+   "colour": "red"
+  }
+ ]
+}

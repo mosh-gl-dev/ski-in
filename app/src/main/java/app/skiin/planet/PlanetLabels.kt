@@ -70,7 +70,7 @@ internal class PlanetLabels @JvmOverloads constructor(context: Context, attrs: A
         for (l in p.lineCnt.indices) start[l + 1] = start[l] + p.lineCnt[l]
         val map = HashMap<PlanetSite, List<Detail>>()
         for (s in p.sites) {
-            if (s.liftNames.isEmpty() && s.runNames.isEmpty() && s.places.isEmpty()) continue
+            if (s.liftNames.isEmpty() && s.runNames.isEmpty() && s.places.isEmpty() && s.parts.isEmpty()) continue
             val out = ArrayList<Detail>()
             fun mid(rel: Int, liftKm: Float, kind: Int, text: String, colour: Int) {
                 val l = s.line0 + rel
@@ -80,6 +80,11 @@ internal class PlanetLabels @JvmOverloads constructor(context: Context, attrs: A
                 val r = kotlin.math.sqrt(x * x + y * y + z * z)
                 val k = (r + liftKm) / r
                 out.add(Detail(text, kind, x * k, y * k, z * k, colour))
+            }
+            for (q in s.parts) {
+                val rr = p.radiusKm + q.hKm + 0.06f
+                // ("Val Gardena – Selva": on the map the first of its names is enough)
+                out.add(Detail(q.title.substringBefore(" – ").substringBefore(" ("), K_PART, q.p[0] * rr, q.p[1] * rr, q.p[2] * rr, 0))
             }
             for (q in s.places) {
                 val rr = p.radiusKm + q.hKm + 0.03f
@@ -98,7 +103,7 @@ internal class PlanetLabels @JvmOverloads constructor(context: Context, attrs: A
             for (q in s.runNames) {
                 val l = s.line0 + q.line
                 val colour = when (if (l in p.lineCls.indices) p.lineCls[l].toInt() else 0) {
-                    0 -> 0xFF2A78EE.toInt(); 1 -> 0xFFE62B33.toInt(); 2 -> 0xFF15171C.toInt(); 3 -> 0xFFF79E1F.toInt(); else -> 0xFF7C879C.toInt()
+                    0 -> if (p.greenRun(l)) 0xFF1E9E4E.toInt() else 0xFF2A78EE.toInt(); 1 -> 0xFFE62B33.toInt(); 2 -> 0xFF15171C.toInt(); 3 -> 0xFFF79E1F.toInt(); else -> 0xFF7C879C.toInt()
                 }
                 mid(q.line, 0.012f, K_RUN, q.ref, colour)
             }
@@ -116,12 +121,15 @@ internal class PlanetLabels @JvmOverloads constructor(context: Context, attrs: A
         boxes.clear()
         for (q in placed) boxes.add(q.box)
         var count = 0
+        val far = v.kmPerPx > DETAIL_KM_PX
         for ((s, list) in details) {
             val c = s.centre
             val reach = (s.radiusKm + v.kmPerPx * maxOf(width, height)) / p.radiusKm
             if (c[0] * v.focus[0] + c[1] * v.focus[1] + c[2] * v.focus[2] < kotlin.math.cos(minOf(3.1f, reach))) continue
             for (d in list) {
-                if (v.kmPerPx > SHOW_KM_PX[d.kind]) continue
+                // (from far only the ski areas of a big site, and they come first in the list)
+                if (far && d.kind != K_PART) break
+                if (v.kmPerPx > SHOW_KM_PX[d.kind] || d.kind == K_PART && v.kmPerPx < PART_LEAST) continue
                 if (d.x * d.x + d.y * d.y + d.z * d.z >= d.x * v.eye[0] + d.y * v.eye[1] + d.z * v.eye[2]) continue
                 if (!v.project(d.x, d.y, d.z, px)) continue
                 if (px[0] < 0f || px[0] > width || px[1] < 70f * dp || px[1] > height - maxOf(30f * dp, covered)) continue
@@ -348,7 +356,7 @@ internal class PlanetLabels @JvmOverloads constructor(context: Context, attrs: A
             canvas.drawText(name, px[0], box.bottom - 3f * dp, halo)
             canvas.drawText(name, px[0], box.bottom - 3f * dp, text)
         }
-        if (v.kmPerPx < DETAIL_KM_PX && details.isNotEmpty()) drawDetails(canvas, p, v)
+        if (v.kmPerPx < PART_KM_PX && details.isNotEmpty()) drawDetails(canvas, p, v)
         drawMe(canvas, p, v)
     }
 
@@ -365,9 +373,13 @@ internal class PlanetLabels @JvmOverloads constructor(context: Context, attrs: A
         const val K_FOOD = 5
         const val K_TOW = 6
         const val K_CABIN = 7
+        const val K_PART = 8
+        /** Between these two scales the ski areas inside a big site have their names on the map; closer the villages have. */
+        const val PART_KM_PX = 0.034f
+        const val PART_LEAST = 0.0062f
         /** Who gets a place first when there is not room for all. */
-        val RANK = intArrayOf(0, 1, 3, 4, 5, 6, 7, 2)
-        val SHOW_KM_PX = floatArrayOf(0.013f, 0.011f, 0.0075f, 0.0045f, 0.0036f, 0.00062f, 0.0005f, 0.0065f)
-        val SIZE_DP = floatArrayOf(12.5f, 11f, 10f, 10f, 9.5f, 9.5f, 9f, 10.5f)
+        val RANK = intArrayOf(1, 2, 4, 5, 6, 7, 8, 3, 0)
+        val SHOW_KM_PX = floatArrayOf(0.013f, 0.011f, 0.0075f, 0.0045f, 0.0036f, 0.00062f, 0.0005f, 0.0065f, PART_KM_PX)
+        val SIZE_DP = floatArrayOf(12.5f, 11f, 10f, 10f, 9.5f, 9.5f, 9f, 10.5f, 13f)
     }
 }

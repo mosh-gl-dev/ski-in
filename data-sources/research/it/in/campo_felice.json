@@ -1,0 +1,598 @@
+{
+ "key": "campo_felice",
+ "id": "035f45cc6f98",
+ "title": "Campo Felice – Ovindoli",
+ "he": "קמפו פליצ'ה – אובינדולי",
+ "km": 42.7,
+ "also": [
+  "Campo Felice",
+  "Ovindoli",
+  "קמפו פליצ'ה",
+  "Rocca di Cambio",
+  "Lucoli",
+  "אובינדולי",
+  "Monte Magnola"
+ ],
+ "villages": [],
+ "web": "https://www.ovindolimagnola.it/",
+ "middle": [
+  42.17498,
+  13.47141
+ ],
+ "heights_m": [
+  1417.1,
+  2055.9
+ ],
+ "box": {
+  "south": 42.1363,
+  "north": 42.2137,
+  "west": 13.4465,
+  "east": 13.4964
+ },
+ "lifts": [
+  {
+   "name": "Fonte Fredda",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1599,
+   "from_m": 1470,
+   "to_m": 1974,
+   "a": [
+    42.14462,
+    13.49622
+   ],
+   "b": [
+    42.13729,
+    13.47957
+   ]
+  },
+  {
+   "name": "Campo Felice",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1277,
+   "from_m": 1543,
+   "to_m": 1725,
+   "a": [
+    42.21188,
+    13.46042
+   ],
+   "b": [
+    42.20588,
+    13.47362
+   ]
+  },
+  {
+   "name": "Le Fosse",
+   "ref": null,
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 1260,
+   "from_m": 1470,
+   "to_m": 1812,
+   "a": [
+    42.14497,
+    13.49527
+   ],
+   "b": [
+    42.1447,
+    13.48001
+   ]
+  },
+  {
+   "name": "Anfiteatro",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 1193,
+   "from_m": 1813,
+   "to_m": 2054,
+   "a": [
+    42.14436,
+    13.47701
+   ],
+   "b": [
+    42.14277,
+    13.46272
+   ]
+  },
+  {
+   "name": "Nibbio",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 948,
+   "from_m": 1585,
+   "to_m": 1908,
+   "a": [
+    42.20894,
+    13.4612
+   ],
+   "b": [
+    42.20044,
+    13.46046
+   ]
+  },
+  {
+   "name": "Brecciara",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 887,
+   "from_m": 1424,
+   "to_m": 1710,
+   "a": [
+    42.2135,
+    13.47943
+   ],
+   "b": [
+    42.20644,
+    13.47444
+   ]
+  },
+  {
+   "name": "Monte Rotondo",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 784,
+   "from_m": 1670,
+   "to_m": 1944,
+   "a": [
+    42.2052,
+    13.47014
+   ],
+   "b": [
+    42.20141,
+    13.47815
+   ]
+  },
+  {
+   "name": "Cerchiare",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 741,
+   "from_m": 1538,
+   "to_m": 1756,
+   "a": [
+    42.21093,
+    13.4556
+   ],
+   "b": [
+    42.20435,
+    13.45433
+   ]
+  },
+  {
+   "name": "Cisterna",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 734,
+   "from_m": 1663,
+   "to_m": 1923,
+   "a": [
+    42.20571,
+    13.46968
+   ],
+   "b": [
+    42.19916,
+    13.46864
+   ]
+  },
+  {
+   "name": "Capanna Brinn",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 725,
+   "from_m": 1810,
+   "to_m": 1948,
+   "a": [
+    42.14452,
+    13.47794
+   ],
+   "b": [
+    42.14829,
+    13.47078
+   ]
+  },
+  {
+   "name": "Colle Destro",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 604,
+   "from_m": 1716,
+   "to_m": 1906,
+   "a": [
+    42.20347,
+    13.45066
+   ],
+   "b": [
+    42.19881,
+    13.4469
+   ]
+  },
+  {
+   "name": "Campetto Degli Alpini",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 592,
+   "from_m": 1736,
+   "to_m": 1965,
+   "a": [
+    42.1425,
+    13.48289
+   ],
+   "b": [
+    42.13819,
+    13.47867
+   ]
+  },
+  {
+   "name": "Dolce Vita",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 537,
+   "from_m": 1426,
+   "to_m": 1505,
+   "a": [
+    42.14991,
+    13.49475
+   ],
+   "b": [
+    42.14556,
+    13.49193
+   ]
+  },
+  {
+   "name": "Max Bortolotti",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 493,
+   "from_m": 1918,
+   "to_m": 2034,
+   "a": [
+    42.1491,
+    13.4679
+   ],
+   "b": [
+    42.14671,
+    13.46287
+   ]
+  },
+  {
+   "name": "Scuola",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 471,
+   "from_m": 1546,
+   "to_m": 1603,
+   "a": [
+    42.21198,
+    13.45907
+   ],
+   "b": [
+    42.20785,
+    13.45784
+   ]
+  },
+  {
+   "name": "Colle Sinistro",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 445,
+   "from_m": 1719,
+   "to_m": 1901,
+   "a": [
+    42.20372,
+    13.45206
+   ],
+   "b": [
+    42.19987,
+    13.45353
+   ]
+  },
+  {
+   "name": "Skilift Pista Dick",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 321,
+   "from_m": 1540,
+   "to_m": 1603,
+   "a": [
+    42.21085,
+    13.45632
+   ],
+   "b": [
+    42.20797,
+    13.45616
+   ]
+  },
+  {
+   "name": "Topolino",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 257,
+   "from_m": 1464,
+   "to_m": 1502,
+   "a": [
+    42.14609,
+    13.49556
+   ],
+   "b": [
+    42.14515,
+    13.49272
+   ]
+  },
+  {
+   "name": "Minnie",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 217,
+   "from_m": 1464,
+   "to_m": 1489,
+   "a": [
+    42.14679,
+    13.4961
+   ],
+   "b": [
+    42.14657,
+    13.49349
+   ]
+  },
+  {
+   "name": "Snow Park",
+   "ref": null,
+   "type": "t-bar",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 215,
+   "from_m": 1615,
+   "to_m": 1636,
+   "a": [
+    42.20908,
+    13.46632
+   ],
+   "b": [
+    42.20807,
+    13.46855
+   ]
+  },
+  {
+   "name": "Snow Park",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 211,
+   "from_m": 1947,
+   "to_m": 1981,
+   "a": [
+    42.14548,
+    13.46786
+   ],
+   "b": [
+    42.14396,
+    13.46633
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 120,
+   "from_m": 1539,
+   "to_m": 1542,
+   "a": [
+    42.21279,
+    13.45874
+   ],
+   "b": [
+    42.21203,
+    13.45976
+   ]
+  },
+  {
+   "name": "Baby Campo Felice",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 82,
+   "from_m": 1543,
+   "to_m": 1552,
+   "a": [
+    42.21175,
+    13.46028
+   ],
+   "b": [
+    42.21136,
+    13.46113
+   ]
+  },
+  {
+   "name": "Scuola Brecciara",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 80,
+   "from_m": 1419,
+   "to_m": 1436,
+   "a": [
+    42.21356,
+    13.47847
+   ],
+   "b": [
+    42.21296,
+    13.47794
+   ]
+  },
+  {
+   "name": "Belvedere",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 70,
+   "from_m": 1813,
+   "to_m": 1813,
+   "a": [
+    42.14459,
+    13.47872
+   ],
+   "b": [
+    42.14468,
+    13.47956
+   ]
+  },
+  {
+   "name": "Snow Tubing",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 62,
+   "from_m": 1545,
+   "to_m": 1550,
+   "a": [
+    42.21186,
+    13.45808
+   ],
+   "b": [
+    42.2113,
+    13.45802
+   ]
+  },
+  {
+   "name": "Kids",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 39,
+   "from_m": 1816,
+   "to_m": 1820,
+   "a": [
+    42.14414,
+    13.47698
+   ],
+   "b": [
+    42.14379,
+    13.47698
+   ]
+  }
+ ],
+ "runs": [
+  "1 Campo Felice (novice)",
+  "1 Scorpione (novice)",
+  "1 Topolino (easy)",
+  "10 Capanna Brinn (easy)",
+  "10 Lupo (advanced)",
+  "10 Orso (advanced)",
+  "12 Tomba (intermediate)",
+  "12 Volpe (intermediate)",
+  "13 Canalone (intermediate)",
+  "13 Leone (advanced)",
+  "14 Vetrina (advanced)",
+  "15 / 4 Pistone (advanced)",
+  "15 Ariete (intermediate)",
+  "15 Toro (intermediate)",
+  "16 Aquila (advanced)",
+  "16 Giovanni Paolo II (intermediate)",
+  "17 Innamorati (intermediate)",
+  "17 Settebello (advanced)",
+  "18 Campo Scuola (easy)",
+  "18 Panoramica (intermediate)",
+  "19 Campo Scuola (novice)",
+  "19 Scoiattolo (advanced)",
+  "2 Gemelli (easy)",
+  "2 Minnie (easy)",
+  "20 Campo Scuola (easy)",
+  "20 Grifone (advanced)",
+  "21 Campo Scuola (novice)",
+  "22 Max 1 (intermediate)",
+  "23 Max 2 (intermediate)",
+  "24 Skiweg (easy)",
+  "25 Amarena (easy)",
+  "3 Dolce Vita (easy)",
+  "3 Scorpione (intermediate)",
+  "4 Aquile (advanced)",
+  "4 Aquile (freeride)",
+  "5 Falco (freeride)",
+  "5 Fontefredda (intermediate)",
+  "6 Daino (easy)",
+  "6 Rondini (freeride)",
+  "6 Rondini (intermediate)",
+  "7 Anfiteatro (intermediate)",
+  "7 Capricorno (intermediate)",
+  "8 Genziane (intermediate)",
+  "8 Gigi Panei (advanced)",
+  "9 Belvedere (easy)",
+  "9 Sagittario (easy)",
+  "9 Sagittario (freeride)",
+  "Falco (freeride)",
+  "Pista di Collegamento (novice)"
+ ]
+}

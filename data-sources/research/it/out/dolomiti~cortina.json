@@ -1,0 +1,423 @@
+{
+ "key": "dolomiti~cortina",
+ "status": "open",
+ "status_note": "season 2026/27 runs from 27 November 2026 to early May; which lifts turn on a given December day was not found (the live page refuses automatic readers)",
+ "official_km": 120,
+ "official_lifts": 35,
+ "map_errors": [
+  "Apollonio – Mortisa – Lacedel gondola (Apollonio 46.53259,12.13589; Mortisa 46.53177,12.12845; Lacedel 46.53409,12.11926): built, 10-seat, but without clearance and never opened as of 14 Dec 2026; not drawn (https://www.ildolomiti.it/altra-montagna/storia/2026/cabinovia-apollonio-socrepes-cortina-ritardi-olimpiadi)",
+  "Rio Gere - Pian de Ra Bigontina: dossier 2 seats, really 3 (https://www.skiresort.com/en/ski-resort/cortina-dampezzo/ski-lifts/l423/)",
+  "5 Torri 4 seats, Tambres 3, San Marco 2, Col Drusciè - Ra Valles 80, Faloria 50: dossier silent",
+  "Cortina Skyline: 'bubble: true' in the dossier means nothing, it is a closed gondola",
+  "Mietres chairs are closed for good and rightly absent; the same for the old gondola to Forcella Staunies",
+  "Aerial photo against OpenStreetMap: in the high mountains the photo is shifted (Rifugio Nuvolau about 25 m, Rifugio Pomedes about 12 m to the west); the points of the houses follow the outline of the map, because the app draws that outline"
+ ],
+ "signature": [
+  "Campanile of Cortina, 46.53742,12.13680, about 66 m (estimated), square tower of white dolomite stone with a green copper pointed spire (given as a church tower)",
+  "Top station of Cima Tofana on the rock needle, 46.55175,12.06764, 3177 m: grey concrete box overhanging the cliff",
+  "Top station of Lagazuoi on the cliff edge, 46.52754,12.00896, 2727 m: grey metal and wood cube",
+  "Cinque Torri, group of squat grey-ochre rock towers around 46.50922,12.05179 (height not measured)",
+  "Trampolino Italia at Zuel, 46.51058,12.14605: slim leaning concrete ski-jump tower, grey, with the Olympic rings (height not found)",
+  "Cortina Sliding Centre, around 46.54614,12.12679 (the big bend): ice track of concrete bends with white ice, wooden lips and roofs",
+  "Stadio Olimpico del Ghiaccio, 46.54454,12.13316: brown wooden 1956 hall with glass front and black flat roof",
+  "Istituto Pio XII, 46.57805,12.25241: ochre-yellow 6-floor house alone on the meadow at the south end of Lake Misurina (given as a house)"
+ ],
+ "facts": [
+  {
+   "about": "Cortina – Mandres – Faloria",
+   "what": "white cabins for 50 with a grey roof",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/cortina-dampezzo/ski-lifts/l419/"
+  },
+  {
+   "about": "Cortina Skyline (Son dei Prade - Cianzopè)",
+   "what": "near-black navy 10-seat cabins with a white logo, dark hood stations with dark slatted wood",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/cortina-dampezzo/ski-lifts/l107308/"
+  },
+  {
+   "about": "Cortina Skyline (Cianzopè - Bai de Dones)",
+   "what": "same cabins as the first section",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/cortina-dampezzo/ski-lifts/l107308/"
+  },
+  {
+   "about": "Rio Gere - Son Forca",
+   "what": "white shell bubble with a smoked top; white and blue hood",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/cortina-dampezzo/ski-lifts/l425/"
+  },
+  {
+   "about": "Bus Tofana",
+   "what": "clear, slightly rosy bubble, navy seats, anthracite hood",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/cortina-dampezzo/ski-lifts/l105899/"
+  },
+  {
+   "about": "Col Drusciè - Ra Valles",
+   "what": "80 passengers; one orange cabin (the one given) and one blue cabin (#2a4fa0)",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/cortina-dampezzo/ski-lifts/l409/"
+  },
+  {
+   "about": "Ra Valles - Cima Tofana",
+   "what": "red cabin",
+   "seen": "photo",
+   "url": "https://cortina.dolomiti.org/wp-content/uploads/2024/07/Funivia-Ra-Valles_Credits-www.digitalaida-2-1.png"
+  },
+  {
+   "about": "Lacedel-Socrepes",
+   "what": "Doppelmayr 2025, dark Omega V cabins for 10 with a light frame; stations in dark barn-like halls with a larch gable",
+   "seen": "photo",
+   "url": "https://www.lift-world.info/en/lifts/26010/datas.htm"
+  },
+  {
+   "about": "Lacedel-Socrepes",
+   "what": "opened on 4 December 2025 in place of the old Socrepes and Roncato chairs",
+   "seen": "text",
+   "url": "https://www.sportoutdoor24.it/?p=658465"
+  },
+  {
+   "about": "5 Torri",
+   "what": "4 seats, clear whitish bubble, blue seats",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/cortina-dampezzo/ski-lifts/l393/"
+  },
+  {
+   "about": "Cortina - Colfiere",
+   "what": "black glass cabins of 10 with frames alternately orange and blue on both sections; orange given to the lower one; dark hoods",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/cortina-dampezzo/ski-lifts/l106039/"
+  },
+  {
+   "about": "Colfiere - Col Drusciè",
+   "what": "same rope circle and cabins; blue given to the upper section",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/cortina-dampezzo/ski-lifts/l106039/"
+  },
+  {
+   "about": "Olympia",
+   "what": "no bubble, cream-white hood with a blue line",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/cortina-dampezzo/ski-lifts/l400/"
+  },
+  {
+   "about": "Roncato - Festis (Tofana Express)",
+   "what": "6 seats, no bubble, dark and silver hood",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/cortina-dampezzo/ski-lifts/l404/"
+  },
+  {
+   "about": "Pian de Ra Bigontina",
+   "what": "no bubble, hood white above, blue skirt",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/cortina-dampezzo/ski-lifts/l424/"
+  },
+  {
+   "about": "Piè Tofana - Duca d'Aosta",
+   "what": "no bubble, cream-white hood with a blue line",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/cortina-dampezzo/ski-lifts/l405/"
+  },
+  {
+   "about": "Falzarego - Lagazuoi",
+   "what": "red cabins for 50 with a black frame; top station a grey cube on the edge of the cliff",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/cortina-dampezzo/ski-lifts/l390/"
+  },
+  {
+   "about": "Vitelli",
+   "what": "4 seats, no bubble, station in a dark tin hall with a pyramid roof",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/cortina-dampezzo/ski-lifts/l422/"
+  },
+  {
+   "about": "Padeon",
+   "what": "no bubble, hood white above, blue skirt",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/cortina-dampezzo/ski-lifts/l427/"
+  },
+  {
+   "about": "Seats of 5 Torri, San Marco, Tambres, Olympia, Tofana Express, Averau, Fedare, Croda Negra, Vitelli, Falzarego",
+   "what": "numbers printed in the lift list of the official map (5 Torri 4, San Marco 2, Tambres 3)",
+   "seen": "text",
+   "url": "https://www.dolomitisuperski.com/dam/jcr:b588ab66-e995-4fc6-8c8f-541aad80eb23/01_Cortina_DSS_Karte_fuer_web_2025-2026.pdf"
+  },
+  {
+   "about": "Rio Gere - Pian de Ra Bigontina",
+   "what": "3 seats, not 2",
+   "seen": "text",
+   "url": "https://www.skiresort.com/en/ski-resort/cortina-dampezzo/ski-lifts/l423/"
+  },
+  {
+   "about": "Places",
+   "what": "points of the huts, sights and summits: OpenStreetMap (extract of the Veneto)",
+   "seen": "text",
+   "url": "https://www.openstreetmap.org/#map=14/46.53/12.10"
+  },
+  {
+   "about": "Hotel Ancora",
+   "what": "white, brown balconies, light-blue shutters, dark gable",
+   "seen": "photo",
+   "url": "https://www.yesalps.com/en/hotels/cortina-dampezzo/ancora-5ac8b185b1.html"
+  },
+  {
+   "about": "Hotel de la Poste",
+   "what": "yellow front with wooden balconies",
+   "seen": "photo",
+   "url": "https://www.yesalps.com/en/hotels/cortina-dampezzo/delaposte-5acc3bf1b3.html"
+  },
+  {
+   "about": "Hotel Ritz Cortina",
+   "what": "cream front, green shutters (former Hotel Cortina); blue-grey metal roof on the aerial photo",
+   "seen": "photo",
+   "url": "https://www.yesalps.com/en/hotels/cortina-dampezzo/hotelcortina-5acdf7ad0d.html"
+  },
+  {
+   "about": "Hotel Europa",
+   "what": "white below, dark wood above",
+   "seen": "photo",
+   "url": "https://www.yesalps.com/en/hotels/cortina-dampezzo/europa-5acfe92148.html"
+  },
+  {
+   "about": "Franceschi Park Hotel",
+   "what": "off-white cream front in daylight (yellow only under the night lamps), maroon-brown metal roof, corner turrets with spires",
+   "seen": "photo",
+   "url": "https://images.yesalps.com/hp/23268/351903_esterno-estate.jpg"
+  },
+  {
+   "about": "Parc Hotel Victoria",
+   "what": "yellow with white balconies",
+   "seen": "photo",
+   "url": "https://www.yesalps.com/en/hotels/cortina-dampezzo/victoria-5ad519217a.html"
+  },
+  {
+   "about": "Grand Hotel Savoia",
+   "what": "cream, grey metal roof",
+   "seen": "photo",
+   "url": "https://www.yesalps.com/en/hotels/cortina-dampezzo/savoia-92b5844d32a.html"
+  },
+  {
+   "about": "Cristallo",
+   "what": "white-cream palace with turrets; reopens early 2027 as Mandarin Oriental",
+   "seen": "photo",
+   "url": "https://www.yesalps.com/en/hotels/cortina-dampezzo/cristallo-5ac51d024b.html"
+  },
+  {
+   "about": "Miramonti Majestic",
+   "what": "ochre, white balconies, brown-red roof, central tower with a pointed roof",
+   "seen": "photo",
+   "url": "https://www.yesalps.com/en/hotels/cortina-dampezzo/miramonti-5ac613f113.html"
+  },
+  {
+   "about": "Faloria Mountain Spa Resort",
+   "what": "dark brown larch house with a plain gable, between two white chalets with gables",
+   "seen": "photo",
+   "url": "https://www.yesalps.com/en/hotels/cortina-dampezzo/faloria-5ad46638af.html"
+  },
+  {
+   "about": "Rosapetra",
+   "what": "white with wood; pale grey metal roof on the photo and on the aerial photo",
+   "seen": "photo",
+   "url": "https://www.yesalps.com/en/hotels/cortina-dampezzo/rosapetra-7c494af9fab.html"
+  },
+  {
+   "about": "Hotel Mirage",
+   "what": "white, red-brown balconies",
+   "seen": "photo",
+   "url": "https://cortina.dolomiti.org/wp-content/uploads/2025/01/hotel-mirage-cortina-1.jpg"
+  },
+  {
+   "about": "Hotel des Alpes",
+   "what": "white, carved brown balconies",
+   "seen": "photo",
+   "url": "https://www.yesalps.com/en/hotels/cortina-dampezzo/desalpes-5ae2aa67d9.html"
+  },
+  {
+   "about": "Hotel Tofana",
+   "what": "white and grey with dark wood, grey metal roof",
+   "seen": "photo",
+   "url": "https://www.yesalps.com/en/hotels/cortina-dampezzo/tofanacortina-13add3dd42bc.html"
+  },
+  {
+   "about": "Hotel Pontechiesa",
+   "what": "white, wooden top floor, green shutters",
+   "seen": "photo",
+   "url": "https://www.yesalps.com/en/hotels/cortina-dampezzo/pontechiesa-5ae63d49d9.html"
+  },
+  {
+   "about": "Ciasa de ra Regoles",
+   "what": "cream house of the Regole (Museo Mario Rimoldi) on the Corso, grey-blue metal roof",
+   "seen": "photo",
+   "url": "https://cortina.dolomiti.org/wp-content/uploads/2024/04/Museo-Mario-Rimoldi_Credits-Archivio-Fotografico-Museo-Rimoldi-2-scaled.jpg"
+  },
+  {
+   "about": "Corso Italia, ochre painted house",
+   "what": "long ochre painted house beside the church",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Parish_church_of_Cortina.jpg"
+  },
+  {
+   "about": "Former Hotel San Marco",
+   "what": "red-brown front, red roof",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Cortina1.jpg"
+  },
+  {
+   "about": "Hotel Concordia",
+   "what": "salmon front; red tin roof on the aerial photo",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Corso_Italia,_Cortina_d%27Ampezzo.jpg"
+  },
+  {
+   "about": "Stadio Olimpico del Ghiaccio",
+   "what": "brown wood and a glass front, flat black roof",
+   "seen": "photo",
+   "url": "https://cortina.dolomiti.org/wp-content/uploads/2024/07/Stadio-Olimpico-del-Ghiaccio-esterni-giorno_Credits-Se.Am-3-scaled.jpg"
+  },
+  {
+   "about": "Rifugio Lagazuoi",
+   "what": "white base, red-brown wood above",
+   "seen": "photo",
+   "url": "https://cortina.dolomiti.org/wp-content/uploads/2024/07/rifugiolagazuoi-cortina-11.jpg"
+  },
+  {
+   "about": "Rifugio Averau",
+   "what": "white and light larch gable",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Rifugio_Averau.JPG"
+  },
+  {
+   "about": "Rifugio Nuvolau",
+   "what": "stone hut on the edge of the summit",
+   "seen": "photo",
+   "url": "https://cortina.dolomiti.org/wp-content/uploads/2024/07/rifugionuvolau-cortina-11.jpg"
+  },
+  {
+   "about": "Rifugio Scoiattoli",
+   "what": "dark wood",
+   "seen": "photo",
+   "url": "https://cortina.dolomiti.org/wp-content/uploads/2024/07/rifugioscoiattoli-cortina-1.jpg"
+  },
+  {
+   "about": "Rifugio Cinque Torri",
+   "what": "tall pinkish-grey house, brown shutters and two small balconies",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Rifugio_Cinque_Torri.jpg"
+  },
+  {
+   "about": "Rifugio Son Forca",
+   "what": "honey-coloured larch over a white base",
+   "seen": "photo",
+   "url": "https://cortina.dolomiti.org/wp-content/uploads/2024/07/rifugiosonforca-cortina-1.jpg"
+  },
+  {
+   "about": "Rifugio Duca d'Aosta",
+   "what": "white and light wood, gable; grey roof on the aerial photo",
+   "seen": "photo",
+   "url": "https://cortina.dolomiti.org/wp-content/uploads/2024/07/rifugioducadaosta-cortina-11.jpg"
+  },
+  {
+   "about": "Rifugio Pomedes",
+   "what": "white, green tin roof",
+   "seen": "photo",
+   "url": "https://cortina.dolomiti.org/wp-content/uploads/2024/07/rifugiopomedes-cortina-7.jpg"
+  },
+  {
+   "about": "Grand Hotel Misurina",
+   "what": "pale yellow front with green balconies and shutters, grey-brown roof (the present hotel on the north shore)",
+   "seen": "photo",
+   "url": "https://www.grandhotelmisurina.com/sites/misurina/files/styles/feature_large/public/2020-12/105m_0.jpg?itok=1iXHlX-m"
+  },
+  {
+   "about": "Istituto Pio XII, Misurina",
+   "what": "the first Grand Hotel Misurina, on the south shore: big ochre-yellow house of 6 floors with green shutters and balconies, grey hip roof",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Misurina_Lake_-_panoramio.jpg"
+  },
+  {
+   "about": "Albergo Miralago, Misurina",
+   "what": "white with wood",
+   "seen": "photo",
+   "url": "https://www.yesalps.com/en/hotels/cortina-dampezzo/miralago-99f16f95697.html"
+  },
+  {
+   "about": "Hotel Marcora, San Vito",
+   "what": "cream front, dark hip roof",
+   "seen": "photo",
+   "url": "https://www.yesalps.com/en/hotels/cortina-dampezzo/marcora-ad81e06867.html"
+  },
+  {
+   "about": "Parkhotel Ladinia, San Vito",
+   "what": "white with wood; grey roof on the aerial photo",
+   "seen": "photo",
+   "url": "https://www.yesalps.com/en/hotels/cortina-dampezzo/ladinia-ad6ee8df38.html"
+  },
+  {
+   "about": "Basilica Santi Filippo e Giacomo",
+   "what": "pink and cream front (repainted, photo of 2023), green copper roof, free white stone campanile with a green pointed spire; heights estimated from the photo",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Parish_church_of_Cortina.jpg"
+  },
+  {
+   "about": "Crowd Rifugio Scoiattoli",
+   "what": "DJ set at the hut on 10 January 2026 from noon (read as a search result, the page refuses automatic readers); placed on the terrace on the south-east side of the hut",
+   "seen": "text",
+   "url": "https://www.dolomitisuperski.com/en/experiences/events/Cortina-d-Ampezzo/2025/Apres-Ski-Party-Rifugio-Scoiattoli"
+  },
+  {
+   "about": "Super G – Faloria",
+   "what": "club with dance floors and DJs at the top of Faloria (18 and 19 December 2026 announced); describes itself as \"not the terrace of a mountain lodge\", so no open-air crowd is placed",
+   "seen": "text",
+   "url": "https://xceed.me/en/cortina/venue/super-g-cortina"
+  },
+  {
+   "about": "Crowd Chalet Tofane",
+   "what": "every weekend DJs and live bands on the terrace from noon to sunset; the terrace lies on the west side of the house between its two roofs (photo of the owner: https://chalet-tofane.it/assets/og.jpg)",
+   "seen": "text",
+   "url": "https://www.skiresort.com/en/ski-resort/cortina-dampezzo/test-result/apres-ski/"
+  },
+  {
+   "about": "Capanna Tondi",
+   "what": "only one closing party a year (\"Last Run\", 3 May 2026), no regular terrace party: no crowd is placed",
+   "seen": "text",
+   "url": "https://www.dolomitisuperski.com/en/experiences/events/Cortina-d-Ampezzo/2026/The-Last-Run-l-ultima-discesa-che-diventa-festa"
+  },
+  {
+   "about": "Palettes",
+   "what": "pastel renders in the centre (cream, ochre, salmon, red-brown), white bases with dark wood outside it",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/Category:Cortina_d%27Ampezzo"
+  },
+  {
+   "about": "Size of the area",
+   "what": "official map: 120 km of slopes, 35 lifts, with Misurina, San Vito and Auronzo",
+   "seen": "text",
+   "url": "https://www.dolomitisuperski.com/dam/jcr:b588ab66-e995-4fc6-8c8f-541aad80eb23/01_Cortina_DSS_Karte_fuer_web_2025-2026.pdf"
+  },
+  {
+   "about": "Season 2026/27",
+   "what": "started 27 November 2026 with Col Gallina, runs to early May",
+   "seen": "text",
+   "url": "https://en.ilsole24ore.com/art/cortina-punta-tesoro-due-anni-post-olimpiadi-AJqkvaTC"
+  },
+  {
+   "about": "Apollonio-Socrepes gondola",
+   "what": "built but not cleared and never opened (14 December 2026)",
+   "seen": "text",
+   "url": "https://www.ildolomiti.it/altra-montagna/storia/2026/cabinovia-apollonio-socrepes-cortina-ritardi-olimpiadi"
+  },
+  {
+   "about": "Season 2026/27, second source",
+   "what": "Col Gallina opened on Friday 27 November 2026",
+   "seen": "text",
+   "url": "https://www.sportoutdoor24.it/viaggi/dove-sciare/venerdi-27-novembre-si-inizia-a-sciare-a-cortina-apre-la-ski-area-col-gallina/"
+  },
+  {
+   "about": "Lift list 2026-2027",
+   "what": "the official map marked 2026-2027 (the file name still says 2025-2026) lists every lift of the dossier, San Vito and Misurina too; number 87 Apollonio/Socrepes is on it but has not opened",
+   "seen": "text",
+   "url": "https://www.dolomitisuperski.com/dam/jcr:b588ab66-e995-4fc6-8c8f-541aad80eb23/01_Cortina_DSS_Karte_fuer_web_2025-2026.pdf"
+  }
+ ]
+}

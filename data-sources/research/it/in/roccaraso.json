@@ -1,0 +1,1014 @@
+{
+ "key": "roccaraso",
+ "id": "a61cb09c07d3",
+ "title": "Roccaraso – Alto Sangro – Scanno – Pescasseroli",
+ "he": "רוקאראסו – ריביסונדולי – סקאנו – פסקסרולי",
+ "km": 94.5,
+ "also": [
+  "Roccaraso - Rivisondoli",
+  "Valle Fura",
+  "Passo Godi di Scanno",
+  "Scanno",
+  "Pescasseroli",
+  "Roccaraso – Rivisondoli (Alto Sangro)",
+  "רוקאראסו – ריביסונדולי",
+  "Alto Sangro",
+  "Aremogna",
+  "Pizzalto",
+  "Monte Pratello"
+ ],
+ "villages": [],
+ "web": "https://roccaraso.net/",
+ "middle": [
+  41.85062,
+  13.89584
+ ],
+ "heights_m": [
+  1043.3,
+  2130
+ ],
+ "box": {
+  "south": 41.8011,
+  "north": 41.9001,
+  "west": 13.733,
+  "east": 14.0587
+ },
+ "lifts": [
+  {
+   "name": "Vallone–Monte Pratello",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 1861,
+   "from_m": 1394,
+   "to_m": 2031,
+   "a": [
+    41.84777,
+    14.02076
+   ],
+   "b": [
+    41.83758,
+    14.00296
+   ]
+  },
+  {
+   "name": "Scanno-Colle Rotondo",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1616,
+   "from_m": 1043,
+   "to_m": 1612,
+   "a": [
+    41.9001,
+    13.87749
+   ],
+   "b": [
+    41.88641,
+    13.87103
+   ]
+  },
+  {
+   "name": "Valle delle Gravare",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 1567,
+   "from_m": 1488,
+   "to_m": 1571,
+   "a": [
+    41.83357,
+    14.03851
+   ],
+   "b": [
+    41.81963,
+    14.03681
+   ]
+  },
+  {
+   "name": "Valle delle Gravare - Toppe del Tesoro",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 1529,
+   "from_m": 1570,
+   "to_m": 2063,
+   "a": [
+    41.81937,
+    14.0369
+   ],
+   "b": [
+    41.81583,
+    14.01909
+   ]
+  },
+  {
+   "name": "Cabinovia Aremogna",
+   "ref": null,
+   "type": "gondola",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1462,
+   "from_m": 1659,
+   "to_m": 2129,
+   "a": [
+    41.82469,
+    14.02777
+   ],
+   "b": [
+    41.8179,
+    14.01269
+   ]
+  },
+  {
+   "name": "Orsa Maggiore",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1425,
+   "from_m": 1243,
+   "to_m": 1811,
+   "a": [
+    41.81447,
+    13.76306
+   ],
+   "b": [
+    41.81102,
+    13.74652
+   ]
+  },
+  {
+   "name": "Seggiovia Pino Solitario",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1332,
+   "from_m": 1405,
+   "to_m": 1828,
+   "a": [
+    41.84818,
+    14.02141
+   ],
+   "b": [
+    41.83672,
+    14.01677
+   ]
+  },
+  {
+   "name": "Valle delle Gravare",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 1192,
+   "from_m": 1570,
+   "to_m": 1836,
+   "a": [
+    41.81821,
+    14.03686
+   ],
+   "b": [
+    41.81194,
+    14.02521
+   ]
+  },
+  {
+   "name": "Valle Verde 2",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 1177,
+   "from_m": 1861,
+   "to_m": 2047,
+   "a": [
+    41.82698,
+    14.01518
+   ],
+   "b": [
+    41.83338,
+    14.00389
+   ]
+  },
+  {
+   "name": "Heidi",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1160,
+   "from_m": 1423,
+   "to_m": 1666,
+   "a": [
+    41.81003,
+    14.05191
+   ],
+   "b": [
+    41.81125,
+    14.03802
+   ]
+  },
+  {
+   "name": "Cabinovia Pallottieri",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 1049,
+   "from_m": 1664,
+   "to_m": 1902,
+   "a": [
+    41.82495,
+    14.02763
+   ],
+   "b": [
+    41.82281,
+    14.01532
+   ]
+  },
+  {
+   "name": "Seggiovia Prato-Monte Pratello",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 931,
+   "from_m": 1573,
+   "to_m": 1933,
+   "a": [
+    41.85315,
+    14.00097
+   ],
+   "b": [
+    41.84496,
+    13.9987
+   ]
+  },
+  {
+   "name": "Vallefura",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 873,
+   "from_m": 1456,
+   "to_m": 1753,
+   "a": [
+    41.88836,
+    14.05742
+   ],
+   "b": [
+    41.8895,
+    14.04701
+   ]
+  },
+  {
+   "name": "Seggiovia Pizzalto",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 815,
+   "from_m": 1485,
+   "to_m": 1832,
+   "a": [
+    41.8339,
+    14.03852
+   ],
+   "b": [
+    41.83213,
+    14.02898
+   ]
+  },
+  {
+   "name": "Monte Rotondo",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 784,
+   "from_m": 1566,
+   "to_m": 1876,
+   "a": [
+    41.88443,
+    13.87228
+   ],
+   "b": [
+    41.88026,
+    13.86465
+   ]
+  },
+  {
+   "name": "Cabinovia Vallone",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 748,
+   "from_m": 1298,
+   "to_m": 1389,
+   "a": [
+    41.85322,
+    14.02606
+   ],
+   "b": [
+    41.84803,
+    14.02033
+   ]
+  },
+  {
+   "name": "Stazzo - Monte Ceraso",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 713,
+   "from_m": 1504,
+   "to_m": 1765,
+   "a": [
+    41.80426,
+    13.7414
+   ],
+   "b": [
+    41.80616,
+    13.7332
+   ]
+  },
+  {
+   "name": "Macchione",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 597,
+   "from_m": 1622,
+   "to_m": 1879,
+   "a": [
+    41.82297,
+    14.03182
+   ],
+   "b": [
+    41.81965,
+    14.02617
+   ]
+  },
+  {
+   "name": "Del Pratelletto",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 577,
+   "from_m": 1833,
+   "to_m": 2035,
+   "a": [
+    41.83692,
+    14.01637
+   ],
+   "b": [
+    41.8336,
+    14.01102
+   ]
+  },
+  {
+   "name": "Pantano",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 544,
+   "from_m": 1596,
+   "to_m": 1754,
+   "a": [
+    41.83454,
+    13.9267
+   ],
+   "b": [
+    41.83361,
+    13.92026
+   ]
+  },
+  {
+   "name": "Valle Verde 1",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 542,
+   "from_m": 1860,
+   "to_m": 1976,
+   "a": [
+    41.8266,
+    14.01498
+   ],
+   "b": [
+    41.82378,
+    14.00966
+   ]
+  },
+  {
+   "name": "Lago d'Avoli - Orso",
+   "ref": null,
+   "type": "t-bar",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 486,
+   "from_m": 1474,
+   "to_m": 1651,
+   "a": [
+    41.837,
+    14.03638
+   ],
+   "b": [
+    41.83643,
+    14.03057
+   ]
+  },
+  {
+   "name": "Baby Orsetto",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 459,
+   "from_m": 1473,
+   "to_m": 1537,
+   "a": [
+    41.83825,
+    14.0356
+   ],
+   "b": [
+    41.84028,
+    14.03079
+   ]
+  },
+  {
+   "name": "Paradiso 1",
+   "ref": null,
+   "type": "t-bar",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 453,
+   "from_m": 1760,
+   "to_m": 1856,
+   "a": [
+    41.82834,
+    14.02866
+   ],
+   "b": [
+    41.83025,
+    14.02383
+   ]
+  },
+  {
+   "name": "Paradiso 2",
+   "ref": null,
+   "type": "t-bar",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 452,
+   "from_m": 1760,
+   "to_m": 1856,
+   "a": [
+    41.82832,
+    14.02864
+   ],
+   "b": [
+    41.83021,
+    14.02381
+   ]
+  },
+  {
+   "name": "Lo Stazzo",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 444,
+   "from_m": 1535,
+   "to_m": 1639,
+   "a": [
+    41.83668,
+    13.93178
+   ],
+   "b": [
+    41.83544,
+    13.93686
+   ]
+  },
+  {
+   "name": "Sciovia Crete Rosse 1",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 435,
+   "from_m": 1737,
+   "to_m": 1860,
+   "a": [
+    41.8339,
+    14.02078
+   ],
+   "b": [
+    41.83036,
+    14.02299
+   ]
+  },
+  {
+   "name": "Crete Rosse 2",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 433,
+   "from_m": 1738,
+   "to_m": 1861,
+   "a": [
+    41.83387,
+    14.02072
+   ],
+   "b": [
+    41.83035,
+    14.02294
+   ]
+  },
+  {
+   "name": "Valle delle Gravare di Sotto",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 402,
+   "from_m": 1570,
+   "to_m": 1667,
+   "a": [
+    41.8206,
+    14.03661
+   ],
+   "b": [
+    41.81939,
+    14.03205
+   ]
+  },
+  {
+   "name": "Vallefura Gelata",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 357,
+   "from_m": 1458,
+   "to_m": 1524,
+   "a": [
+    41.88815,
+    14.05783
+   ],
+   "b": [
+    41.88525,
+    14.05598
+   ]
+  },
+  {
+   "name": "Valloncello",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 331,
+   "from_m": 1953,
+   "to_m": 2046,
+   "a": [
+    41.83556,
+    13.99951
+   ],
+   "b": [
+    41.83511,
+    14.00346
+   ]
+  },
+  {
+   "name": "Passo Godi",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 328,
+   "from_m": 1556,
+   "to_m": 1620,
+   "a": [
+    41.83751,
+    13.92919
+   ],
+   "b": [
+    41.83578,
+    13.926
+   ]
+  },
+  {
+   "name": "Monte Calvario",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 325,
+   "from_m": 1470,
+   "to_m": 1566,
+   "a": [
+    41.88589,
+    14.05825
+   ],
+   "b": [
+    41.88361,
+    14.0558
+   ]
+  },
+  {
+   "name": "Seggiovia Crete Rosse",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 320,
+   "from_m": 1749,
+   "to_m": 1857,
+   "a": [
+    41.82735,
+    14.02216
+   ],
+   "b": [
+    41.8301,
+    14.02327
+   ]
+  },
+  {
+   "name": "Cucciolo",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 267,
+   "from_m": 1718,
+   "to_m": 1762,
+   "a": [
+    41.8353,
+    13.92189
+   ],
+   "b": [
+    41.83599,
+    13.91881
+   ]
+  },
+  {
+   "name": "Campo Scuola",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 266,
+   "from_m": 1237,
+   "to_m": 1270,
+   "a": [
+    41.81549,
+    13.76275
+   ],
+   "b": [
+    41.81585,
+    13.75959
+   ]
+  },
+  {
+   "name": "Orsetta",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 207,
+   "from_m": 1244,
+   "to_m": 1307,
+   "a": [
+    41.81432,
+    13.76306
+   ],
+   "b": [
+    41.81382,
+    13.76067
+   ]
+  },
+  {
+   "name": "Campo Scuola",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 199,
+   "from_m": 1606,
+   "to_m": 1572,
+   "a": [
+    41.88615,
+    13.87073
+   ],
+   "b": [
+    41.88477,
+    13.87225
+   ]
+  },
+  {
+   "name": "Raccordo",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 195,
+   "from_m": 1249,
+   "to_m": 1284,
+   "a": [
+    41.80773,
+    13.76015
+   ],
+   "b": [
+    41.80945,
+    13.76061
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 111,
+   "from_m": 1487,
+   "to_m": 1488,
+   "a": [
+    41.83304,
+    14.03982
+   ],
+   "b": [
+    41.83204,
+    14.03971
+   ]
+  },
+  {
+   "name": "Campo Scuola Monte Pratello",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 95,
+   "from_m": 1319,
+   "to_m": 1329,
+   "a": [
+    41.85252,
+    14.02622
+   ],
+   "b": [
+    41.8518,
+    14.02563
+   ]
+  },
+  {
+   "name": "Campo Scuolo Pizzalto",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 81,
+   "from_m": 1491,
+   "to_m": 1496,
+   "a": [
+    41.83327,
+    14.03856
+   ],
+   "b": [
+    41.83298,
+    14.03766
+   ]
+  },
+  {
+   "name": "Mobile Snoopy",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 80,
+   "from_m": 1547,
+   "to_m": 1560,
+   "a": [
+    41.83681,
+    13.93004
+   ],
+   "b": [
+    41.83659,
+    13.92912
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 76,
+   "from_m": 1288,
+   "to_m": 1297,
+   "a": [
+    41.85411,
+    14.02528
+   ],
+   "b": [
+    41.85343,
+    14.02527
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 71,
+   "from_m": 1468,
+   "to_m": 1462,
+   "a": [
+    41.88685,
+    14.05804
+   ],
+   "b": [
+    41.88644,
+    14.0587
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 60,
+   "from_m": 1560,
+   "to_m": 1569,
+   "a": [
+    41.8378,
+    13.929
+   ],
+   "b": [
+    41.83761,
+    13.92832
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 53,
+   "from_m": 1468,
+   "to_m": 1463,
+   "a": [
+    41.88742,
+    14.05809
+   ],
+   "b": [
+    41.88712,
+    14.05859
+   ]
+  }
+ ],
+ "runs": [
+  "7 Bis (intermediate)",
+  "Aquila (advanced)",
+  "Azzurra (easy)",
+  "Azzurrina (easy)",
+  "Biancaneve (easy)",
+  "Camoscio (intermediate)",
+  "Campo Scuola (novice)",
+  "Campo Smith (easy)",
+  "Camposcuola (novice)",
+  "Canale (easy)",
+  "Capriolo (intermediate)",
+  "Carapale (intermediate)",
+  "Carving (intermediate)",
+  "Cielo Azzurro (intermediate)",
+  "Collegamento Aremogna - Pratello (easy)",
+  "Crete Rosse (intermediate)",
+  "Del Bosco (advanced)",
+  "Deviazione Tunnel (easy)",
+  "Diga (intermediate)",
+  "Direttissima (advanced)",
+  "Direttissima (intermediate)",
+  "Esse (intermediate)",
+  "Favolosa (intermediate)",
+  "Fontanile (easy)",
+  "Furetto (intermediate)",
+  "Gemelline (advanced)",
+  "Gemelline (intermediate)",
+  "Gran Pista (advanced)",
+  "Gravare (easy)",
+  "La Monica (easy)",
+  "La Sorgente (easy)",
+  "Lago D'avoli (advanced)",
+  "Le Aquile (intermediate)",
+  "Lepre (intermediate)",
+  "Lince (easy)",
+  "Lo Stazzo (easy)",
+  "Lupo (advanced)",
+  "Lupo Bis (advanced)",
+  "Mammellone (intermediate)",
+  "Monte Greco (easy)",
+  "Monte Rotondo 1 (intermediate)",
+  "Monte Rotondo 2 (intermediate)",
+  "Muro (advanced)",
+  "Napoli (easy)",
+  "Nordica (intermediate)",
+  "Orsetta (easy)",
+  "Orsetto (easy)",
+  "Orso Dx (advanced)",
+  "Orso Sx (advanced)",
+  "Panoramica (easy)",
+  "Pantano 1 (intermediate)",
+  "Pantano 2 (intermediate)",
+  "Paradiso (easy)",
+  "Paridiso Sx (None)",
+  "Passo Godi 1 (easy)",
+  "Passo Godi 2 (easy)",
+  "Peter (intermediate)",
+  "Piloni (advanced)",
+  "Pizzalto Pratello (easy)",
+  "Pratelletto (advanced)",
+  "Principessa Giovanna (easy)",
+  "Raccordo (easy)",
+  "Raccordo Pizzalto - Aremogna (easy)",
+  "Rocce Bianche (advanced)",
+  "Rossa (intermediate)",
+  "Snoopy (novice)",
+  "Stazzetto (intermediate)",
+  "Stazzo (easy)",
+  "Super Esse (advanced)",
+  "Super Esse 1 (advanced)",
+  "Topolino (easy)",
+  "Tornante Raccordo (easy)",
+  "V.d.G. Costa Fredda (easy)",
+  "Valico (easy)",
+  "Valloncello (easy)",
+  "Vallone (easy)",
+  "Variante Crete Rosse (easy)",
+  "Variante Lago D'Avoli (intermediate)",
+  "Variante Lago D'Avoli, Lago D'avoli, Orsetto (easy)",
+  "Variante Sx (intermediate)",
+  "Volpe (intermediate)"
+ ]
+}

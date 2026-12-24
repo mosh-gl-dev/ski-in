@@ -1,0 +1,167 @@
+{
+ "key": "meran_sarntal",
+ "status": "open",
+ "status_note": "season 2026/27: Meran 2000 27 Nov 2026 - 29 Mar 2027; Reinswald 4 Dec 2026 - 29 Mar 2027; Rittner Horn from 5 Dec, daily 12 Dec 2026 - 14 Mar 2027; Vigiljoch: cable car all year, single chair from 25 Dec 2026, one natural-snow piste (Rennstrecke) only.",
+ "official_km": 76,
+ "official_lifts": 14,
+ "map_errors": [
+  "The single chair Vigiljoch - Larchbühel (a 46.62841,11.1173, b 46.63593,11.10089, Doppelmayr 1956) has no name in the dossier and so no Hebrew name here: it would be \"לרכביהל\". https://www.skiresort.info/ski-resort/vigiljoch-monte-san-vigilio-lana/ski-lifts/l91621/",
+  "Falzeben gondola has 8 seats, not 6; Kesselberg chair has 3, not 2. https://www.skiresort.info/ski-resort/meran-2000/ski-lifts/",
+  "Alpin Bob is the pull-up line of the alpine coaster, not a ski lift.",
+  "Under construction, do not draw yet: 10-seat gondola Kesselberg (works since 24 Aug 2026, opens winter 2027/28) https://www.alpen-guide.de/artikel/meran-2000-neubau-gondel-kesselberg ; the Reinswald gondola is replaced in summer 2027 https://www.skiresort.info/ski-resort/reinswald-san-martino-in-sarentino/ski-lifts/l124273/ ; Rittner Horn plans to replace gondola, Pennleger and Oberhorn https://www.ritten.com/en/1510-future-2028"
+ ],
+ "signature": [
+  "Meran 2000 cable car stations, 46.6711,11.2101 (645 m) and 46.67788,11.25375 (1889 m): tilted boxes clad in crimson perforated metal, about 15 m high (estimated), about 22 x 14 m, with black glass",
+  "St. Vigil on Vigiljoch, 46.63649,11.09296 (1793 m): tiny grey stone chapel with a square tower of about 20 m (estimated) alone on a bald round hill",
+  "St. Kathrein in der Scharte, Hafling, 46.64795,11.20872 (about 1245 m): small church of reddish stone with a detached-looking square tower of about 24 m (estimated), pyramid roof, alone in a meadow above Meran",
+  "vigilius mountain resort, 46.6269,11.1167 (1490 m): long low bent house of larch slats, 2-3 floors, about 115 m long, grass roof",
+  "Runder Tisch, 46.59354,11.45523 (2060 m): round viewing table of dark steel in front of the Schlern",
+  "Transmission mast and white Rittner Horn Haus on the bald top, 46.6154,11.4604 (2260 m)"
+ ],
+ "facts": [
+  {
+   "about": "Bergbahn Meran 2000 - Funivia Merano 2000, Bergbahn Meran 2000, Funivia Merano 2000",
+   "what": "120-person cable car of 2010: red cabins with black glass; stations are crimson boxes",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/meran-2000/ski-lifts/l89486/"
+  },
+  {
+   "about": "Umlaufbahn Falzeben - Cabinovia Falzeben, Umlaufbahn Falzeben, Cabinovia Falzeben",
+   "what": "8-seat gondola of 1998, yellow-orange cabins",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/meran-2000/ski-lifts/l89483/"
+  },
+  {
+   "about": "Naifjoch - Passo di Nova I, Naifjoch, Passo di Nova",
+   "what": "10-seat gondola of 2022, black cabins with a white mountain line",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/meran-2000/ski-lifts/l109161/"
+  },
+  {
+   "about": "Naifjoch - Passo di Nova II, Naifjoch, Passo di Nova",
+   "what": "same black cabins; dark box station with a glass front",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/meran-2000/ski-lifts/l109162/"
+  },
+  {
+   "about": "Wallpach",
+   "what": "6-seat chair of 2018, dark blue tinted bubble",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/meran-2000/ski-lifts/l105987/"
+  },
+  {
+   "about": "St. Oswald - S. Osvaldo, St. Oswald, S. Osvaldo",
+   "what": "4-seat chair of 2007, clear grey bubble; white-blue round hood stations",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/meran-2000/ski-lifts/l89482/"
+  },
+  {
+   "about": "Mittager",
+   "what": "2-seat fixed chair of 2000, blue seats, no bubble",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/meran-2000/ski-lifts/l89481/"
+  },
+  {
+   "about": "Kesselberg - Costa Valcanova, Kesselberg, Costa Valcanova",
+   "what": "3-seat fixed chair of 2007, no bubble",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/meran-2000/ski-lifts/l89487/"
+  },
+  {
+   "about": "Reinswald",
+   "what": "6-seat gondola of 1997: white-grey cabins with a red R; red-white stations",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/reinswald-san-martino-in-sarentino/ski-lifts/l89491/"
+  },
+  {
+   "about": "Sattele",
+   "what": "4-seat chair of 2005, grey clear bubble; white and blue stations",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/reinswald-san-martino-in-sarentino/ski-lifts/l89488/"
+  },
+  {
+   "about": "Pfnatsch",
+   "what": "new platter lift of 2025 (the map says T-bar)",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/reinswald-san-martino-in-sarentino/ski-lifts/l114816/"
+  },
+  {
+   "about": "Rittnerhornbahn - Funivia del Corno del Renon, Rittnerhornbahn, Funivia del Corno del Renon",
+   "what": "off-white cabins, dark frame",
+   "seen": "photo",
+   "url": "https://www.ritten.com/en/1500-rittner-horn"
+  },
+  {
+   "about": "Vigiljoch - San Vigilio, Vigiljoch, San Vigilio",
+   "what": "silver-grey cabins of 2023 with big glass, 40 people",
+   "seen": "photo",
+   "url": "https://www.vigiljoch.com/de/seilbahn/"
+  },
+  {
+   "about": "Seehof",
+   "what": "pistes Seehof and Jocher stay closed",
+   "seen": "text",
+   "url": "https://www.vigiljoch.com/de/winter/"
+  },
+  {
+   "about": "Jocher - Giogo, Jocher, Giogo",
+   "what": "pistes Seehof and Jocher stay closed",
+   "seen": "text",
+   "url": "https://www.vigiljoch.com/de/winter/"
+  },
+  {
+   "about": "Lana cable car valley station",
+   "what": "white house with a stepped gable, name Vigiljoch S. Vigilio painted on it",
+   "seen": "photo",
+   "url": "https://www.bahndampf.de/erlebnisbahnen/italien/seilbahn-vigiljoch"
+  },
+  {
+   "about": "vigilius mountain resort",
+   "what": "larch slats, flat roof",
+   "seen": "photo",
+   "url": "https://www.vigilius.it/de/"
+  },
+  {
+   "about": "St. Vigil",
+   "what": "grey stone, square tower",
+   "seen": "photo",
+   "url": "https://www.vigiljoch.com/de/winter/"
+  },
+  {
+   "about": "St. Kathrein",
+   "what": "reddish stone, tower with a pyramid roof",
+   "seen": "photo",
+   "url": "https://www.suedtirolerland.it/de/suedtirol/meran-umgebung/hafling/"
+  },
+  {
+   "about": "Hl. Martin, Reinswald",
+   "what": "white church, grey roof, slim red spire; village of white houses with brown balconies",
+   "seen": "photo",
+   "url": "https://www.suedtirolerland.it/de/suedtirol/bozen-umgebung/sarntal/reinswald/"
+  },
+  {
+   "about": "Rittner Horn Haus",
+   "what": "white house on the top",
+   "seen": "photo",
+   "url": "https://www.suedtirolerland.it/de/freizeit-aktiv/wintersport/skigebiete-in-suedtirol/rittner-horn/"
+  },
+  {
+   "about": "Bergrestaurant Pichlberg",
+   "what": "timber and glass gable on a stone base",
+   "seen": "photo",
+   "url": "https://www.suedtirolerland.it/de/freizeit-aktiv/wintersport/skigebiete-in-suedtirol/reinswald/"
+  },
+  {
+   "about": "piste km",
+   "what": "Meran 2000 40 km / 7 lifts, Reinswald 22 / 4, Rittner Horn 14 / 3",
+   "seen": "text",
+   "url": "https://www.suedtirolerland.it/de/freizeit-aktiv/wintersport/skigebiete-in-suedtirol/meran-2000/"
+  },
+  {
+   "about": "Rittner Horn season",
+   "what": "5-8 Dec, from 12 Dec 2026",
+   "seen": "text",
+   "url": "https://www.suedtirolerland.it/de/freizeit-aktiv/wintersport/skigebiete-in-suedtirol/rittner-horn/"
+  }
+ ]
+}

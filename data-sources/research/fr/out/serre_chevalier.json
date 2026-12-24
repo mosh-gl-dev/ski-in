@@ -1,0 +1,310 @@
+{
+ "key": "serre_chevalier",
+ "status": "open",
+ "status_note": "Season 2026/27: 5 December 2026 to 18 April 2027 (Briançon sector from 12 December)",
+ "official_km": 250,
+ "official_lifts": 58,
+ "map_errors": [
+  "TKD Crêtes (44.92685,6.53902 - 44.91925,6.53031) is drawn as operating: out of service since 2026, being taken down in October 2026 (several eyewitnesses on serreche-ski.net; the stations were gone on 29.10.2026, the line towers still stood) and no longer on the operator's map",
+  "Two lifts are called Eychauda (six-seat chair at Le Monêtier and a platter at 44.91216,6.52918) and two Prorel (six-seat chair and a carpet at Pralong): one entry covers both, so the dark hood of the Eychauda chair is left out of the file",
+  "TCD10 Ratier: built as TCD8/10, 8 sitting or 10 standing"
+ ],
+ "signature": [
+  "Briançon, Cité Vauban: 44.8993,6.6434, walled town on a steep rock, grey roofs packed tight, ochre walls, star-shaped ramparts",
+  "Collégiale Notre-Dame: 44.90001,6.64276 and 44.9001,6.64298, two towers about 35 m high (estimate), grey stone and ochre, slate domes",
+  "Fort du Château and the ring of forts: 44.89961,6.64534 (château), 44.90478,6.65174 (Salettes), 44.89592,6.65096 (Trois Têtes)",
+  "Pont d'Asfeld: 44.89879,6.64741, single pale stone arch, about 40 m span, 60 m above the gorge",
+  "Les Grands Bains du Monêtier: 44.97445,6.5060, round fan roof of orange and grey wood about 45 m across, at a dark green lake",
+  "Cable car Serre Chevalier: top station 44.91092,6.5503 at 2475 m, grey wooden house, dark red cabins"
+ ],
+ "facts": [
+  {
+   "about": "TCD10 Pontillas",
+   "what": "Poma 2023, 10 seats; black cabins with golden logo; dark grey hood with a blue line at both ends; lower station behind a pale render hall with a band of horizontal wood slats",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tcd10-du-pontillas-poma-ingelo-8657.html"
+  },
+  {
+   "about": "TCD10 Ratier",
+   "what": "Poma 2013; red cabins, 8 sit or 10 stand; slim dark hood with white top below, wood-clad underside above",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tcd8-10-de-ratier-poma-ingelo-5000.html"
+  },
+  {
+   "about": "Prorel 1",
+   "what": "Poma 1989, 12 places, white cabins with dark tinted glass and a yellow-blue mountain sign; white ribbed tube-like stations with blue ends (photos of 2017)",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tcd12-du-prorel-poma-70.html"
+  },
+  {
+   "about": "Prorel 2",
+   "what": "same installation as Prorel 1, same white cabins",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tcd12-du-prorel-poma-70.html"
+  },
+  {
+   "about": "TCD4 Aravet",
+   "what": "Poma, small round 4-seat eggs, white-cream with dark glass; blue towers (photos of 2013)",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tcd4-de-l-aravet-poma-508.html"
+  },
+  {
+   "about": "Serre Chevalier",
+   "what": "cable car of 1984, second section only, 40 places, dark red cabins; top station is a house clad in grey weathered wood; winter running taken up again",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tph40-de-serre-chevalier-poma-5615.html"
+  },
+  {
+   "about": "Serre Chevalier first section",
+   "what": "60-place first section Chantemerle - Serre Ratier taken out of service in 2013, replaced by Ratier",
+   "seen": "text",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tph60-de-serre-chevalier-i-poma-9530.html"
+  },
+  {
+   "about": "Casse du Bœuf",
+   "what": "Poma 4-seat detachable, white half-round hoods, no bubbles",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd4-de-la-casse-du-boeuf-poma-19.html"
+  },
+  {
+   "about": "TSD4 Orée du Bois",
+   "what": "white half-round Poma hoods, no bubbles",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd4-de-l-oree-du-bois-poma-7.html"
+  },
+  {
+   "about": "Prorel",
+   "what": "Leitner six-seater, white rounded hoods with a blue line",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-du-prorel-leitner-11.html"
+  },
+  {
+   "about": "Vallons",
+   "what": "Bartholet six-seater, dark grey hood with bright blue edges",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-des-vallons-bartholet-montaval-3847.html"
+  },
+  {
+   "about": "TSD6 Côte Chevalier",
+   "what": "Poma six-seater, dark hood, green-and-black seats",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-de-cote-chevalier-poma-6853.html"
+  },
+  {
+   "about": "Combes",
+   "what": "Poma 2007, dark hood with wood underside and blue line",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-des-combes-poma-1676.html"
+  },
+  {
+   "about": "Forêt",
+   "what": "dark grey hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-de-la-foret-poma-120.html"
+  },
+  {
+   "about": "TSD6 Blétonet",
+   "what": "dark grey hood with wood underside",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-du-bletonet-poma-13.html"
+  },
+  {
+   "about": "Eychauda",
+   "what": "chair: Poma six-seater, dark hood, green-and-black seats; a platter of the same name stands at 44.91216,6.52918",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-de-l-eychauda-poma-7466.html"
+  },
+  {
+   "about": "Clot Gauthier",
+   "what": "dark grey hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-de-clot-gauthier-poma-117.html"
+  },
+  {
+   "about": "Grand Serre",
+   "what": "dark grey hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-du-grand-serre-poma-181.html"
+  },
+  {
+   "about": "Bachas",
+   "what": "dark half-round hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd4-bachas-poma-429.html"
+  },
+  {
+   "about": "Rocher Blanc",
+   "what": "GMM fixed 4-seater, green seats, black drive box",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsf4-du-rocher-blanc-gmm-ingelo-6484.html"
+  },
+  {
+   "about": "TKD Crêtes",
+   "what": "drag lift of 1978, out of service in 2026",
+   "seen": "text",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tkd-des-cretes-montaz-mautino-492.html"
+  },
+  {
+   "about": "TKD Crêtes",
+   "what": "no line of it can be made out on the small official piste map of 2026/27",
+   "seen": "photo",
+   "url": "https://www.serre-chevalier.com/en/ski-area/interactive-trail-map"
+  },
+  {
+   "about": "TKD Crêtes",
+   "what": "being dismantled: lower station taken away (23.10.2026), dismantling confirmed by two visitors on 29.10.2026 with the line still standing, a moderator confirms the removal (24.10.2026)",
+   "seen": "text",
+   "url": "https://www.serreche-ski.net/topic/2706-travaux-%C3%A9t%C3%A9-2026/page/3/"
+  },
+  {
+   "about": "TKD Crêtes",
+   "what": "no longer on the piste map in the operator's app (7.11.2026). The same message misses Serre Pelat there, but the operator's printed map of 2026/27 still draws a drag on that slope, so Serre Pelat keeps running in the file",
+   "seen": "text",
+   "url": "https://www.serreche-ski.net/topic/2706-travaux-%C3%A9t%C3%A9-2026/page/4/"
+  },
+  {
+   "about": "Pré Jeanne",
+   "what": "new drag of GMM, 2025, 450 m, on the Méa plateau",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tke-du-pre-de-jeanne-gmm-9503.html"
+  },
+  {
+   "about": "space",
+   "what": "82 runs, 410 ha, 58 lifts with the cable car",
+   "seen": "text",
+   "url": "https://www.serre-chevalier.com/en/ski-area/ski-area-serre-chevalier"
+  },
+  {
+   "about": "space",
+   "what": "250 km of pistes is the operator's own figure; a news article gives 157 km",
+   "seen": "text",
+   "url": "https://www.serre-chevalier.com/en/ski-area/ski-area-serre-chevalier"
+  },
+  {
+   "about": "season",
+   "what": "5 December 2026 to 18 April 2027",
+   "seen": "text",
+   "url": "https://www.serre-chevalier.com/en/blog/all-you-need-know-about-winter-2026-2027-serre-chevalier"
+  },
+  {
+   "about": "crowd at Le Bivouac",
+   "what": "DJ afternoons of the Sound of Altitude series on 31.12.2025, 31.1, 26.2 and 4.4.2026",
+   "seen": "text",
+   "url": "https://www.serre-chevalier.com/en/blog/serre-chevalier-sound-of-altitude"
+  },
+  {
+   "about": "Le Bivouac de la Casse",
+   "what": "two-storey brown log house, terrace with red deck chairs",
+   "seen": "photo",
+   "url": "https://provence-alpes-cotedazur.com/en/plan-your-stay/restaurants/all-restaurants/le-bivouac-de-la-casse-la-salle-les-alpes-en-2871591"
+  },
+  {
+   "about": "Le Pi Maï",
+   "what": "red-brown wooden chalet with shingle roof",
+   "seen": "photo",
+   "url": "https://provence-alpes-cotedazur.com/en/plan-your-stay/restaurants/all-restaurants/le-pi-mai-la-salle-les-alpes-en-2868623"
+  },
+  {
+   "about": "L'Aravet 2000",
+   "what": "light wood front under a gently sloping roof with wide eaves",
+   "seen": "photo",
+   "url": "https://provence-alpes-cotedazur.com/en/plan-your-stay/restaurants/all-restaurants/laravet-2000-la-salle-les-alpes-en-2885467"
+  },
+  {
+   "about": "Le Refuge du Grand Hôtel",
+   "what": "brown chalet with one big gable",
+   "seen": "photo",
+   "url": "https://provence-alpes-cotedazur.com/en/plan-your-stay/accommodation/all-accommodation/hotels/le-refuge-du-grand-hotel-saint-chaffrey-en-2869965"
+  },
+  {
+   "about": "Grand Hôtel & Spa Nuxe",
+   "what": "five rows of brown balconies under a slanting wood crown",
+   "seen": "photo",
+   "url": "https://provence-alpes-cotedazur.com/en/plan-your-stay/accommodation/all-accommodation/hotels/grand-hotel-spa-nuxe-saint-chaffrey-en-2874223"
+  },
+  {
+   "about": "Pyramide de Chantemerle",
+   "what": "white round-ended centre with a brown steep pyramid roof at the foot of the runs",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-du-bletonet-poma-13.html"
+  },
+  {
+   "about": "Gare aval de la télécabine de Ratier",
+   "what": "white base, dark wood gable",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tcd8-10-de-ratier-poma-ingelo-5000.html"
+  },
+  {
+   "about": "Rock Noir & Spa",
+   "what": "cream front with black balconies",
+   "seen": "photo",
+   "url": "https://provence-alpes-cotedazur.com/en/plan-your-stay/accommodation/all-accommodation/hotels/rock-noir-spa-la-salle-les-alpes-en-2869074/"
+  },
+  {
+   "about": "Hôtel Le Christiania",
+   "what": "white chalet with dark wood",
+   "seen": "photo",
+   "url": "https://provence-alpes-cotedazur.com/en/plan-your-stay/accommodation/all-accommodation/hotels/hotel-le-christiania-spa-logis-hotel-la-salle-les-alpes-en-2866364/"
+  },
+  {
+   "about": "Club Med Serre Chevalier",
+   "what": "big brown wood building with pale stepped roofs above a round pool",
+   "seen": "photo",
+   "url": "https://provence-alpes-cotedazur.com/en/plan-your-stay/accommodation/all-accommodation/club-med-serre-chevalier-la-salle-les-alpes-en-2879831/"
+  },
+  {
+   "about": "Hôtel Le Monêtier",
+   "what": "three orange-brown wooden gables, white side wall",
+   "seen": "photo",
+   "url": "https://provence-alpes-cotedazur.com/en/plan-your-stay/accommodation/all-accommodation/hotels/hotel-le-monetier-le-monetier-les-bains-en-2917730/"
+  },
+  {
+   "about": "Garrigae Caserne de Briançon",
+   "what": "long pale yellow barracks, dark roof with dormers; it is the former Caserne Colaud, 42 avenue René Froger: 44.89967,6.63197 on the aerial (dark slate roof, two rows of dormers)",
+   "seen": "photo",
+   "url": "https://provence-alpes-cotedazur.com/en/plan-your-stay/accommodation/all-accommodation/hotels/garrigae-caserne-de-briancon-spa-briancon-en-5785343/"
+  },
+  {
+   "about": "Parc Hôtel",
+   "what": "white with dark mansard roof",
+   "seen": "photo",
+   "url": "https://provence-alpes-cotedazur.com/en/plan-your-stay/accommodation/all-accommodation/sowell-hotels-le-parc-spa-briancon-en-2877782/"
+  },
+  {
+   "about": "Hôtel Edelweiss",
+   "what": "white villa with a small pointed turret",
+   "seen": "photo",
+   "url": "https://provence-alpes-cotedazur.com/en/plan-your-stay/accommodation/all-accommodation/hotels/hotel-edelweiss-briancon-en-3157710/"
+  },
+  {
+   "about": "Collégiale Notre-Dame",
+   "what": "two square towers of grey stone with ochre fields, slate domes with lanterns",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Collégiale_Notre-Dame_(Briançon).JPG"
+  },
+  {
+   "about": "Église de Saint-Chaffrey",
+   "what": "ochre-pink walls, tall stone tower with stone spire",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Saint-Chaffrey_église.jpg"
+  },
+  {
+   "about": "Église Saint-Marcellin",
+   "what": "stone church with an arched porch, stone tower and spire",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Église_paroissiale.jpg"
+  },
+  {
+   "about": "Pont d'Asfeld",
+   "what": "one stone arch, the two banks 40 m apart, 60 m above the Durance",
+   "seen": "text",
+   "url": "https://fr.wikipedia.org/wiki/Pont_d%27Asfeld"
+  },
+  {
+   "about": "Les Grands Bains",
+   "what": "fan-shaped orange and grey wooden roof beside the lake",
+   "seen": "photo",
+   "url": "https://www.geoportail.gouv.fr/carte?c=6.5060,44.9743&z=19&l0=ORTHOIMAGERY.ORTHOPHOTOS::GEOPORTAIL:OGC:WMTS(1)&permalink=yes"
+  }
+ ]
+}

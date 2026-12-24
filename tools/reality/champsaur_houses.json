@@ -1,0 +1,107 @@
+{
+ "_about": "Facades seen on photos; the url of each in data-sources/research/fr/out/champsaur.json. Floors counted or estimated from the photos.",
+ "houses": [
+  {
+   "name": "Le 360",
+   "lat": 44.6193,
+   "lon": 6.19917,
+   "floors": 2,
+   "wall": "#7a5c40",
+   "roof": "flat",
+   "roofc": "#c6c6bf",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Le Bamby",
+   "lat": 44.61903,
+   "lon": 6.1984,
+   "floors": 3,
+   "wall": "#e8e0d0",
+   "roof": "gable",
+   "roofc": "#a09c92",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Le Grillon",
+   "lat": 44.64279,
+   "lon": 6.19981,
+   "floors": 4,
+   "wall": "#e6dcc2",
+   "roof": "gable",
+   "roofc": "#a9ada4",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "La Bagatelle",
+   "lat": 44.68937,
+   "lon": 6.1661,
+   "floors": 3,
+   "wall": "#d9cdb4",
+   "roof": "gable",
+   "roofc": "#a7a59c",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Maison L'Aiguille",
+   "lat": 44.64306,
+   "lon": 6.07297,
+   "floors": 2,
+   "wall": "#e2d8c0",
+   "roof": "gable",
+   "roofc": "#7a7f84",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Église Saint-Martin, Ancelle",
+   "church": true,
+   "lat": 44.62375,
+   "lon": 6.20545,
+   "wall": "#dccfb6",
+   "roofc": "#9a9c98",
+   "eaves": 8,
+   "pitch": 0.75,
+   "towers": [
+    {
+     "w": 5.5,
+     "h": 17,
+     "cap": "spire",
+     "caph": 13,
+     "capc": "#d8cdb8",
+     "lat": 44.623835,
+     "lon": 6.20558
+    }
+   ]
+  },
+  {
+   "name": "Église Saint-Pierre, Saint-Michel-de-Chaillol",
+   "church": true,
+   "lat": 44.68196,
+   "lon": 6.16848,
+   "wall": "#d6cbb6",
+   "roofc": "#8e8a84",
+   "eaves": 7,
+   "pitch": 0.8,
+   "towers": [
+    {
+     "w": 4,
+     "h": 14,
+     "cap": "spire",
+     "caph": 11,
+     "capc": "#9c9282",
+     "lat": 44.681915,
+     "lon": 6.16838
+    }
+   ]
+  }
+ ]
+}

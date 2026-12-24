@@ -1,0 +1,89 @@
+{
+ "_about": "Facades and churches seen on photos. Sources: data-sources/research/it/out/carnia.json",
+ "houses": [
+  {
+   "name": "Chiesa di San Lorenzo, Sauris di Sopra",
+   "church": true,
+   "lat": 46.46747,
+   "lon": 12.68813,
+   "wall": "#e6e1d5",
+   "roofc": "#6c6760",
+   "eaves": 6,
+   "pitch": 1.2,
+   "towers": [
+    {
+     "w": 5.5,
+     "h": 17,
+     "cap": "spire",
+     "caph": 15,
+     "capc": "#6a6a66",
+     "lat": 46.46755,
+     "lon": 12.68824
+    }
+   ]
+  },
+  {
+   "name": "Santuario di Sant'Osvaldo, Sauris di Sotto",
+   "church": true,
+   "lat": 46.46588,
+   "lon": 12.70786,
+   "wall": "#eeece4",
+   "roofc": "#6e6b64",
+   "eaves": 6,
+   "pitch": 0.8,
+   "towers": [
+    {
+     "w": 4.8,
+     "h": 20,
+     "cap": "onion",
+     "caph": 10,
+     "capc": "#5a544c",
+     "lat": 46.46595,
+     "lon": 12.70803
+    }
+   ]
+  },
+  {
+   "name": "Chiesa di Santa Margherita, Sappada",
+   "church": true,
+   "lat": 46.56502,
+   "lon": 12.67867,
+   "wall": "#dca79a",
+   "roofc": "#8f8f8b",
+   "eaves": 11,
+   "pitch": 0.8,
+   "towers": [
+    {
+     "w": 5.5,
+     "h": 26,
+     "cap": "onion",
+     "caph": 11,
+     "capc": "#3f4340",
+     "lat": 46.56518,
+     "lon": 12.67883
+    }
+   ]
+  },
+  {
+   "name": "Chiesa di Sant'Osvaldo, Cima Sappada",
+   "church": true,
+   "lat": 46.56905,
+   "lon": 12.72157,
+   "wall": "#e6cf9c",
+   "roofc": "#77756e",
+   "eaves": 5,
+   "pitch": 1.0,
+   "towers": [
+    {
+     "w": 4,
+     "h": 14,
+     "cap": "spire",
+     "caph": 9,
+     "capc": "#55534f",
+     "lat": 46.56911,
+     "lon": 12.72165
+    }
+   ]
+  }
+ ]
+}

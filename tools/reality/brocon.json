@@ -1,0 +1,125 @@
+{
+ "_about": "What was found by hand about this space, winter 2026/27. Sources: data-sources/research/it/out/brocon.json",
+ "lifts": {
+  "A": {
+   "he": "מלגה מרנדה–מונטה אגרו",
+   "bubble": false
+  },
+  "B": {
+   "he": "לרזה–מונטה אגרו",
+   "bubble": false
+  },
+  "C": {
+   "he": "ולפונטנה–מונטה אגרו",
+   "bubble": false
+  },
+  "F": {
+   "he": "קמפו סקואולה"
+  }
+ },
+ "walls": [
+  "#efe3c4",
+  "#ece6da",
+  "#6b4a36",
+  "#9a6a44",
+  "#b9b3a6"
+ ],
+ "roofs": [
+  "#5f5a56",
+  "#6b4a3c",
+  "#7c8084"
+ ],
+ "palettes": [
+  {
+   "name": "Passo Brocon",
+   "lat": 46.1185,
+   "lon": 11.6883,
+   "km": 0.3,
+   "walls": [
+    "#efe3c4",
+    "#ece6da",
+    "#6b4a36"
+   ],
+   "roofs": [
+    "#5f5a56",
+    "#6b4a3c"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Marande",
+   "lat": 46.1155,
+   "lon": 11.6608,
+   "km": 0.4,
+   "walls": [
+    "#9a6a44",
+    "#6b4a36",
+    "#b9b3a6"
+   ],
+   "roofs": [
+    "#5f5a56",
+    "#7c8084"
+   ],
+   "style": "timber"
+  }
+ ],
+ "places": [
+  {
+   "name": "Monte Agaro",
+   "he": "מונטה אגרו 2062",
+   "kind": "peak",
+   "lat": 46.09347,
+   "lon": 11.65777
+  },
+  {
+   "name": "Monte Gorgantile",
+   "he": "מונטה גורגנטילה 1781",
+   "kind": "peak",
+   "lat": 46.10747,
+   "lon": 11.66629
+  },
+  {
+   "name": "Col della Boia",
+   "he": "קול דלה בויה 2086",
+   "kind": "peak",
+   "lat": 46.12527,
+   "lon": 11.66529
+  },
+  {
+   "name": "Chalet Heidi",
+   "he": "שאלה היידי",
+   "kind": "food",
+   "lat": 46.11568,
+   "lon": 11.66085
+  },
+  {
+   "name": "Chalet Paradiso",
+   "he": "שאלה פרדיזו",
+   "kind": "food",
+   "lat": 46.10513,
+   "lon": 11.65497
+  },
+  {
+   "name": "Malga Valfontane",
+   "he": "מלגה ולפונטנה",
+   "kind": "food",
+   "lat": 46.10469,
+   "lon": 11.66571
+  },
+  {
+   "name": "Passo Brocon",
+   "he": "פאסו ברוקון",
+   "kind": "village",
+   "lat": 46.11848,
+   "lon": 11.68821
+  }
+ ],
+ "he": {
+  "Passo Brocon": "פאסו ברוקון",
+  "Castello Tesino": "קסטלו טזינו",
+  "Marande": "מרנדה",
+  "Canal San Bovo": "קנאל סן בובו"
+ },
+ "parts": [],
+ "crowds": []
+}

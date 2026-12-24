@@ -9,7 +9,7 @@ Input : data-sources/osm/<key>.json     an Overpass dump of the area ("out tags 
 
 Everything is in the site's own plane: x east, y north, kilometres from (lon0, lat0) of the site.
 """
-import json, math, os, pickle, re, zlib
+import json, math, os, pickle, re, unicodedata, zlib
 
 import numpy as np
 from scipy.spatial import cKDTree
@@ -34,13 +34,47 @@ def _json(name):
     return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
 
 
+def pieces(key, end='.json'):
+    """The files of a space: <key>.json, and <key>~<piece>.json of one that was too big to be studied in one go."""
+    rest = sorted(f for f in os.listdir(HAND) if f.startswith(key + '~') and f.endswith(end) and (end != '.json' or not f.endswith('_houses.json')))
+    return [f for f in [key + end] + rest if os.path.exists(os.path.join(HAND, f))]
+
+
+def joined(*keys):
+    """What was found by hand of a space, its pieces put together: lists one after the other, tables into one."""
+    out = {}
+    for f in [f for k in keys for f in pieces(k)]:
+        d = _json(f)
+        if ('~' in f or len(keys) > 1) and (d.get('walls') or d.get('roofs')):
+            # (the colours of one piece are the colours of its own villages, not of the whole space)
+            at = [(q['lat'], q['lon']) for q in (d.get('parts') or []) + (d.get('places') or []) if q.get('lat') is not None]
+            out.setdefault('looks', []).append({'at': at, 'walls': d.pop('walls', None), 'roofs': d.pop('roofs', None)})
+        for k, v in d.items():
+            if isinstance(v, list) and isinstance(out.get(k), list):
+                out[k] = out[k] + v
+            elif isinstance(v, dict) and isinstance(out.get(k), dict):
+                out[k] = {**v, **out[k]}
+            else:
+                out.setdefault(k, v)
+    return out
+
+
 KEYS.update(_json('keys.json'))         # (the spaces of France)
 TOWNS = _json('towns.json')
+MODELS = _json('models.json')
+NEW_LIFTS = _json('new_lifts.json')
+JOINS = _json('joins.json')              # (a space studied on its own that became a part of another one)
 IGN = os.path.join(ROOT, 'data-sources', 'ign')       # tools/fetch_ign.py: the height of every building of France
 
 
-def known(site_id):
-    return site_id in REAL or os.path.exists(os.path.join(OSM, 'sites', site_id + '.pkl')) or KEYS.get(site_id) in TOWNS
+def known(site_id, parts=()):
+    return site_id in REAL or os.path.exists(os.path.join(OSM, 'sites', site_id + '.pkl')) or KEYS.get(site_id, site_id) in TOWNS or any(known(q['id']) for q in parts)
+
+
+def keys_of(site_id, parts=()):
+    """The names of the files of a site. A space merged after its resorts were studied has the files of all of them."""
+    own = [KEYS[site_id]] + JOINS.get(KEYS[site_id], []) if site_id in KEYS else []
+    return own or list(dict.fromkeys(KEYS[q['id']] for q in parts if q['id'] in KEYS)) or [site_id]
 
 # kinds of lift, as the app draws them (PlanetRenderer.LIFT_*)
 CHAIR, BUBBLE, GONDOLA, BIG, TRAM, DOUBLE, DRAG, CARPET, ZIP, CLOSED, RAIL, TUBE, TRAIN = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13      # (RAIL: a funicular on the ground, TUBE: one inside the mountain, TRAIN: a railway)
@@ -97,6 +131,12 @@ def _along(poly, p):
 
 
 _RUNS = {}
+TOURS = re.compile(r'sella ?ronda|gebirgsj|grande guerra|first world war|giro della|skitour|ski tour|collegamento|the challenge|-runde\b|tauernrunde|berg zu tal|\bCC?W\b', re.I)
+
+
+def run_name(name):
+    """The name of the piste itself: OpenStreetMap lists with it every round tour that passes there, in four languages."""
+    return ', '.join(dict.fromkeys(q for q in (q.strip() for q in name.split(',')) if q and not TOURS.search(q)))
 
 
 def all_runs():
@@ -105,36 +145,57 @@ def all_runs():
         for f in os.listdir(OSM):
             if f.startswith('runs_') and f.endswith('.json'):
                 for a, b, c, d, ref, name in json.load(open(os.path.join(OSM, f), encoding='utf-8')):
-                    _RUNS[((a, b), (c, d))] = {'ref': ref, 'name': name}
+                    _RUNS[((a, b), (c, d))] = {'ref': ref, 'name': run_name(name)}
     return _RUNS
 
 
 class Reality:
     def __init__(self, site):
-        self.key = KEYS.get(site.id, site.id)
+        parts = getattr(site, 'parts', None) or []
+        self.keys = keys_of(site.id, parts)
+        self.key = self.keys[0]
         self.site = site
         self.kx = math.cos(math.radians(site.lat0)) * 111.32
         dump = os.path.join(OSM, self.key + '.json')
+        cut = os.path.join(OSM, 'sites', site.id + '.pkl')         # (not there before tools/fetch_osm.py ran)
         if os.path.exists(dump):
             self.el = json.load(open(dump, encoding='utf-8'))['elements']
             for e in self.el:
                 if e['type'] == 'way':
                     g = e.pop('geometry', None) or []
                     e['lon'] = np.array([q['lon'] for q in g]); e['lat'] = np.array([q['lat'] for q in g])
+            if site.group == 'caucasus' and os.path.exists(cut):
+                # what lies past the edge of that older map: the valley of the Kazbek
+                B = [(float(np.mean(e['lon'])), float(np.mean(e['lat']))) for e in self.el if 'building' in (e.get('tags') or {}) and np.size(e.get('lon', ()))]
+                lo, hi = np.min(B, axis=0) - 0.002, np.max(B, axis=0) + 0.002
+                self.el += [e for e in pickle.load(open(cut, 'rb')) if not (lo[0] < np.mean(e['lon']) < hi[0] and lo[1] < np.mean(e['lat']) < hi[1])]
         else:
-            p = os.path.join(OSM, 'sites', site.id + '.pkl')       # (not there before tools/fetch_osm.py ran)
-            self.el = pickle.load(open(p, 'rb')) if os.path.exists(p) else []
-        p = os.path.join(HAND, self.key + '.json')
-        self.hand = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
+            self.el = pickle.load(open(cut, 'rb')) if os.path.exists(cut) else []
+        if not os.path.exists(dump) and (site.group == 'at' or not self.el):
+            # a space merged after its parts were cut out of the map: their cuts too (the other side of a border is in them), what two of them hold taken once
+            have = {(e['type'], e['id']) for e in self.el if 'id' in e}
+            for q in parts:
+                f = os.path.join(OSM, 'sites', q['id'] + '.pkl')
+                for e in pickle.load(open(f, 'rb')) if os.path.exists(f) else []:
+                    if (e['type'], e['id']) not in have:
+                        have.add((e['type'], e['id']))
+                        self.el.append(e)
+        self.hand = joined(*self.keys)
+        # models put in their places by whoever made them, away from the files of the research (tools/reality/models.json)
+        self.hand['props'] = (self.hand.get('props') or []) + [m for k in self.keys for m in MODELS.get(k, [])]
+        self.hand['new_lifts'] = (self.hand.get('new_lifts') or []) + [m for k in self.keys for m in NEW_LIFTS.get(k, [])]
+        self.faces = [q for k in self.keys for f in pieces(k, '_houses.json') for q in _json(f)['houses']]     # (the houses whose front was seen on a photo)
         if site.id not in REAL:
             self.hand.setdefault('true_scale', True)
         he = os.path.join(HAND, 'he.json')          # (the Hebrew names of villages, for all the sites)
         if os.path.exists(he):
             self.hand['he'] = {**json.load(open(he, encoding='utf-8')), **(self.hand.get('he') or {})}
         self.name = self.key if site.id in REAL else site.title
-        self.france = os.path.exists(os.path.join(IGN, site.id + '.pkl'))
+        # drawn the way France and Italy are: funiculars and trains on their rails, flowing pistes, houses in the look of their mountains
+        self.fine = os.path.exists(os.path.join(IGN, site.id + '.pkl')) or getattr(site, 'group', '') in ('it', 'caucasus')
         self.seed = zlib.crc32(self.key.encode())
         self.paint = []                         # (x, y, colour) of the lift stations whose look is known
+        self.halls = []                         # (x, y) of the ends of gondolas that stand inside a building of the map
         self.kept = []                          # (where a lift station has a model: no house of the map there)
 
     # ------------------------------------------------------------------------------------- basics
@@ -158,9 +219,39 @@ class Reality:
             if e['type'] == 'node' and pred(e.get('tags') or {}):
                 yield e, np.array(self.xy(e['lon'], e['lat']))
 
+    def places_known(self):
+        return [t for k in self.keys for t in TOWNS.get(k, [])]
+
     def towns(self):
         """The towns and hamlets round the resort that are part of the site: (x, y, radius km)."""
-        return [self.xy(t['lon'], t['lat']) + (float(t['km']),) for t in (self.hand.get('towns') or []) + TOWNS.get(self.key, [])]
+        return [self.xy(t['lon'], t['lat']) + (float(t['km']),) for t in (self.hand.get('towns') or []) + self.places_known()]
+
+    def colours_at(self, x, y):
+        """The walls and roofs somebody saw where (x, y) is, when the space was studied in pieces: (walls or None, roofs or None)."""
+        L = self.hand.get('looks')
+        if not L:
+            return self.hand.get('walls'), self.hand.get('roofs')
+        if not hasattr(self, '_looks'):
+            P = [(self.xy(lo, la), k) for k, q in enumerate(L) for la, lo in q['at']]
+            self._looks = cKDTree([p for p, _ in P]), [k for _, k in P]
+        d, k = self._looks[0].query([x, y])
+        if d > 6:       # (nobody looked here yet: the look of the region)
+            return None, None
+        q = L[self._looks[1][int(k)]]
+        return q['walls'], q['roofs']
+
+    def modelled(self, at):
+        """Whether a model put there by hand (tools/reality/models.json) stands at (x, y) for the buildings of the map."""
+        return any(q.get('instead') and math.hypot(at[0] - x, at[1] - y) < q['instead'] + 0.04 for q in self.hand['props'] for x, y in [self.xy(q['lon'], q['lat'])])
+
+    def peaks(self):
+        """The summits of the map with their height: (x, y, metres, is it one of the famous ones of towns.json)."""
+        out = [self.xy(t['lon'], t['lat']) + (float(t['peak']), True) for t in self.places_known() if 'peak' in t]
+        for e, p in self.nodes(lambda t: t.get('natural') == 'peak' and t.get('ele')):
+            m = re.match(r'\s*(\d{3,4})([.,]\d+)?\s*(m|$)', str(e['tags']['ele']))
+            if m:
+                out.append((float(p[0]), float(p[1]), float(m.group(1)), False))
+        return out
 
     # -------------------------------------------------------------------------------------- lifts
     def lift_ways(self):
@@ -174,8 +265,11 @@ class Reality:
         name, ref, kind, seats, tint, pylons (arc positions, km)."""
         ways = self.lift_ways()
         hand = {str(k).lower(): v for k, v in (self.hand.get('lifts') or {}).items()}
+        for k, v in (self.hand.get('lifts') or {}).items():      # (a dossier joins the names a lift has in its languages, the map keeps one of them)
+            for part in str(k).split(', '):
+                hand.setdefault(part.strip().lower(), v)
         pyl = [p for _, p in self.nodes(lambda t: t.get('aerialway') == 'pylon')]
-        rails = [(e['tags'], g) for e, g in self.ways(lambda t: t.get('railway') == 'funicular')] if self.france else []
+        rails = [(e['tags'], g) for e, g in self.ways(lambda t: t.get('railway') == 'funicular')] if self.fine else []
         out = []
         for xy, typ in lines:
             best, bd = None, 0.09
@@ -194,7 +288,7 @@ class Reality:
                 seats = 0
             bubble = h.get('bubble', t.get('aerialway:bubble') == 'yes')
             kind = KIND_NAMES.get(h.get('kind')) or kind_of(t.get('aerialway') or typ, seats, bool(bubble))
-            if self.france and typ == 'funicular' and kind not in (RAIL, TUBE):
+            if self.fine and typ == 'funicular' and kind not in (RAIL, TUBE):
                 kind = TUBE if t.get('tunnel') == 'yes' else RAIL
             if h.get('state') == 'closed':             # it still stands, but nothing rides it
                 kind = CLOSED
@@ -204,9 +298,9 @@ class Reality:
                 d, s = _along(xy, p)
                 if d < 0.035 and 0.03 < s < cum - 0.03:
                     pos.append(s)
-            out.append({'name': h.get('name') or name, 'he': bare(h.get('he')) if self.france else h.get('he') or '', 'ref': ref, 'kind': kind, 'seats': seats,
+            out.append({'name': h.get('name') or name, 'he': bare(h.get('he')) if self.fine else h.get('he') or '', 'ref': ref, 'kind': kind, 'seats': seats,
                         'tint': rgba(h.get('colour')), 'pylons': sorted(pos), 'matched': best is not None,
-                        'removed': h.get('state') == 'removed', 'station': h.get('station')})
+                        'removed': h.get('state') == 'removed', 'station': h.get('station'), 'mast': rgba(h.get('pylon'))})
         return out
 
     def rail(self, xy, rails):
@@ -258,11 +352,41 @@ class Reality:
             r = by.get((a, b)) or by.get((b, a)) or {}
             ref, name = (r.get('ref') or '').strip(), (r.get('name') or '').strip()
             # (the pistes of France go by their names, not by numbers)
-            txt = ref or (name if len(name) <= (22 if self.france else 14) else '')
+            txt = ref or (name if len(name) <= (22 if self.fine else 14) else '')
             # (people ski through some villages on the street itself: a street or a road number is no name of a piste)
             if re.search(r'(stra(ß|ss)e|gasse|platz)$|^[BL] ?\d{3}$', txt, re.I):
                 txt = ''
             out.append(txt)
+        return out
+
+    def recolour(self, lines):
+        """The pistes whose colour is another one on the official map ("pistes" of the hand file): [(line, 'green'...)]."""
+        want = self.hand.get('pistes') or []
+        if not want:
+            return []
+        def plain(t):
+            t = ''.join(ch for ch in unicodedata.normalize('NFD', t.lower()) if ch.isalnum())
+            return re.sub(r'^(les?|las?|l|piste)(?=.{4})', '', t)
+        by = all_runs(); out = []; hit = set()
+        for k, ln in enumerate(lines):
+            if ln[0] == 4 or not ln[5]:
+                continue
+            a, b = ln[5]
+            name = (by.get((a, b)) or by.get((b, a)) or {}).get('name') or ''
+            names = [plain(q) for q in name.split(',')]
+            for j, q in enumerate(want):
+                if q.get('lat') is not None:
+                    x, y = self.xy(q['lon'], q['lat'])
+                    d = float(np.min(np.hypot(ln[2][:, 0] - x, ln[2][:, 1] - y)))
+                    if d > (0.25 if name else 0.03):
+                        continue
+                    if name and plain(q['name']) not in names:
+                        continue
+                elif not name or plain(q['name']) not in names:
+                    continue
+                out.append((k, q['colour'])); hit.add(j)
+                break
+        self.unpainted = [q['name'] for j, q in enumerate(want) if j not in hit]
         return out
 
     def extra_lifts(self):
@@ -272,6 +396,12 @@ class Reality:
             out.append({'name': e['tags'].get('name') or '', 'xy': g, 'kind': ZIP})
         return out
 
+    def _along_ab(self, q):
+        """Where the supports of a lift found by hand stand, in km from its first end."""
+        a, b = np.array(self.xy(q['a'][1], q['a'][0])), np.array(self.xy(q['b'][1], q['b'][0]))
+        L = float(np.hypot(*(b - a)))
+        return sorted(float(np.clip((np.array(self.xy(p[1], p[0])) - a) @ (b - a) / L, 0.01, L - 0.01)) for p in q.get('pylons') or [])
+
     def new_lifts(self):
         """Lifts found by hand that the map does not have yet: (what match_lifts would say of it, its line)."""
         out = []
@@ -280,7 +410,7 @@ class Reality:
             if q.get('state') == 'closed':
                 kind = CLOSED
             out.append(({'name': q['name'], 'he': bare(q.get('he')), 'ref': '', 'kind': kind, 'seats': q.get('seats') or 0, 'tint': rgba(q.get('colour')),
-                         'pylons': [], 'matched': False, 'removed': False, 'station': q.get('station')},
+                         'pylons': self._along_ab(q), 'matched': False, 'removed': False, 'station': q.get('station')},
                         np.array([self.xy(q['a'][1], q['a'][0]), self.xy(q['b'][1], q['b'][0])], float)))
         return out
 
@@ -350,13 +480,14 @@ class Reality:
         out = []
         self.outlines = []                      # (the same order: the corners of each, km)
         self.btags = []
+        instead = [self.xy(q['lon'], q['lat']) + (q['instead'],) for q in self.hand['props'] if q.get('instead')]   # (a model stands there for the house of the map)
         for e, g in self.measured(list(self.ways(lambda t: 'building' in t))):
             t = e['tags']
             if len(g) < 4:
                 continue
             c = g[:-1].mean(0)
             area = _area_m2(g[:-1])
-            if area < 25:
+            if area < 25 or any(math.hypot(c[0] - x, c[1] - y) < r for x, y, r in instead):
                 continue
             # the long side of the house decides which way it looks
             d = np.diff(g, axis=0)

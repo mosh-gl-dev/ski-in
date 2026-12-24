@@ -1,0 +1,35 @@
+{
+ "_about": "Fronts seen on photos (Wikimedia Commons), points on the IGN aerial. The tower of the summit is not here: it needs a model of its own.",
+ "houses": [
+  {
+   "name": "Chalet Reynard",
+   "lat": 44.1524,
+   "lon": 5.31906,
+   "floors": 2,
+   "wall": "#efe9dd",
+   "roof": "flat",
+   "roofc": "#8a4a36",
+   "style": "glass"
+  },
+  {
+   "name": "Chalet Liotard",
+   "lat": 44.18103,
+   "lon": 5.25944,
+   "floors": 4,
+   "wall": "#e6dcc4",
+   "roof": "gable",
+   "roofc": "#d9d9d6",
+   "style": "render"
+  },
+  {
+   "name": "Summit observatory, long building",
+   "lat": 44.17366,
+   "lon": 5.27839,
+   "floors": 2,
+   "wall": "#e0d2b4",
+   "roof": "flat",
+   "roofc": "#c9cdc8",
+   "style": "render"
+  }
+ ]
+}

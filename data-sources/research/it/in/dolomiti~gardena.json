@@ -1,0 +1,2225 @@
+{
+ "key": "dolomiti~gardena",
+ "id": "a6ffd91ce3b7",
+ "title": "gardena",
+ "he": "הדולומיטים (סלה רונדה – ואל גרדנה – קורטינה)",
+ "km": 653.1,
+ "also": [
+  "Sella Ronda (Val Gardena – Alta Badia – Val di Fassa – Arabba)",
+  "Alta Badia",
+  "Val Gardena",
+  "Val di Fassa",
+  "Belvedere - Col Rodella - Passo Pordoi",
+  "Arabba",
+  "Buffaure - Ciampac",
+  "Marmolada",
+  "Seiser Alm - Mont de Sëuc - Alpe di Siusi",
+  "Seiser Alm",
+  "Alpe di Siusi",
+  "Mont de Sëuc",
+  "Vigo di Fassa - Ciampedie",
+  "Carezza",
+  "Cortina d'Ampezzo",
+  "Cortina Tofane",
+  "Lagazuoi - 5 Torri",
+  "Cristallo - Faloria",
+  "Misurina",
+  "San Vito di Cadore",
+  "Ski Civetta",
+  "Alpe di Siusi – Seiser Alm",
+  "אלפה די סיוזי (סייזר אלם)",
+  "Ortisei",
+  "St. Ulrich",
+  "Siusi",
+  "Seis",
+  "Castelrotto",
+  "Kastelruth",
+  "Compatsch",
+  "Ski Civetta (Alleghe – Selva di Cadore – Val di Zoldo)",
+  "סקי צ'יבטה (אלגה – ואל די זולדו)",
+  "Alleghe",
+  "Selva di Cadore",
+  "Zoldo",
+  "Val di Zoldo",
+  "Pecol",
+  "Palafavera",
+  "Pescul",
+  "קארצה",
+  "Karersee",
+  "Welschnofen",
+  "Nova Levante",
+  "Passo Costalunga",
+  "Karerpass",
+  "Rosengarten",
+  "Cortina – Faloria – Cristallo",
+  "קורטינה ד'אמפצו – פלוריה-כריסטלו",
+  "Faloria",
+  "Cristallo",
+  "Rio Gere",
+  "Vigo di Fassa – Ciampedie (Catinaccio)",
+  "ויגו די פאסה – צ'מפדיה",
+  "Catinaccio",
+  "Pera di Fassa",
+  "Cadore"
+ ],
+ "villages": [
+  "Abtei-Badia",
+  "Corvara",
+  "San Ćiascian",
+  "Santa Cristina",
+  "Sëlva",
+  "Urtijëi",
+  "Canazei",
+  "Vigo di Fassa",
+  "Seis am Schlern",
+  "Auronzo di Cadore",
+  "Cortina d'Ampezzo",
+  "Zoldo Alto"
+ ],
+ "web": "https://www.altabadia.org/",
+ "middle": [
+  46.55935,
+  11.70295
+ ],
+ "heights_m": [
+  974.9,
+  3236.9
+ ],
+ "box": {
+  "south": 46.5145,
+  "north": 46.6005,
+  "west": 11.5637,
+  "east": 11.8091
+ },
+ "lifts": [
+  {
+   "name": "Seiseralmbahn, Alpe di Siusi Cable Car, Cabinovia Alpe di Siusi",
+   "ref": "83",
+   "type": "gondola",
+   "seats": 16,
+   "bubble": null,
+   "status": "operating",
+   "m": 4085,
+   "from_m": 1012,
+   "to_m": 1853,
+   "a": [
+    46.54021,
+    11.56374
+   ],
+   "b": [
+    46.54236,
+    11.617
+   ]
+  },
+  {
+   "name": "Ortisei - Furnes, St. Ulrich - Furnes",
+   "ref": "2",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 2546,
+   "from_m": 1258,
+   "to_m": 1723,
+   "a": [
+    46.57642,
+    11.67507
+   ],
+   "b": [
+    46.58967,
+    11.70219
+   ]
+  },
+  {
+   "name": "Col Raiser",
+   "ref": "14",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 2292,
+   "from_m": 1550,
+   "to_m": 2105,
+   "a": [
+    46.56507,
+    11.7367
+   ],
+   "b": [
+    46.58478,
+    11.74532
+   ]
+  },
+  {
+   "name": "Dantercëpies I",
+   "ref": "30",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": false,
+   "status": "operating",
+   "m": 2124,
+   "from_m": 1649,
+   "to_m": 2165,
+   "a": [
+    46.55565,
+    11.76798
+   ],
+   "b": [
+    46.55043,
+    11.79467
+   ]
+  },
+  {
+   "name": "Florian",
+   "ref": "65",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1983,
+   "from_m": 1684,
+   "to_m": 2098,
+   "a": [
+    46.53089,
+    11.67143
+   ],
+   "b": [
+    46.51555,
+    11.68458
+   ]
+  },
+  {
+   "name": "Furnes - Seceda",
+   "ref": "3",
+   "type": "cable_car",
+   "seats": 62,
+   "bubble": null,
+   "status": "operating",
+   "m": 1912,
+   "from_m": 1724,
+   "to_m": 2468,
+   "a": [
+    46.5898,
+    11.70232
+   ],
+   "b": [
+    46.59794,
+    11.72435
+   ]
+  },
+  {
+   "name": "Fermeda",
+   "ref": "8",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1832,
+   "from_m": 2036,
+   "to_m": 2507,
+   "a": [
+    46.58664,
+    11.74007
+   ],
+   "b": [
+    46.60054,
+    11.72724
+   ]
+  },
+  {
+   "name": "Goldknopf, Punta d'Oro",
+   "ref": "71",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1779,
+   "from_m": 1885,
+   "to_m": 2221,
+   "a": [
+    46.52579,
+    11.65402
+   ],
+   "b": [
+    46.51451,
+    11.63756
+   ]
+  },
+  {
+   "name": "Saslong",
+   "ref": "17",
+   "type": "gondola",
+   "seats": 12,
+   "bubble": null,
+   "status": "operating",
+   "m": 1761,
+   "from_m": 1413,
+   "to_m": 1955,
+   "a": [
+    46.55702,
+    11.7294
+   ],
+   "b": [
+    46.54338,
+    11.74105
+   ]
+  },
+  {
+   "name": "Ciampinoi",
+   "ref": "29",
+   "type": "gondola",
+   "seats": 12,
+   "bubble": null,
+   "status": "operating",
+   "m": 1757,
+   "from_m": 1563,
+   "to_m": 2254,
+   "a": [
+    46.55331,
+    11.76174
+   ],
+   "b": [
+    46.53862,
+    11.75339
+   ]
+  },
+  {
+   "name": "Mont Sëuc, St. Ulrich - Seiser Alm, Ortisei - Alpe di Siusi",
+   "ref": "1",
+   "type": "gondola",
+   "seats": 15,
+   "bubble": true,
+   "status": "operating",
+   "m": 1724,
+   "from_m": 1231,
+   "to_m": 2006,
+   "a": [
+    46.57286,
+    11.67128
+   ],
+   "b": [
+    46.55805,
+    11.66471
+   ]
+  },
+  {
+   "name": "Piz Sella",
+   "ref": "44",
+   "type": "cable_car",
+   "seats": 100,
+   "bubble": null,
+   "status": "operating",
+   "m": 1614,
+   "from_m": 1783,
+   "to_m": 2229,
+   "a": [
+    46.5337,
+    11.77198
+   ],
+   "b": [
+    46.53199,
+    11.75106
+   ]
+  },
+  {
+   "name": "Floralpina",
+   "ref": "70",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1557,
+   "from_m": 1680,
+   "to_m": 1932,
+   "a": [
+    46.53036,
+    11.66926
+   ],
+   "b": [
+    46.52641,
+    11.64975
+   ]
+  },
+  {
+   "name": "Monte Seura",
+   "ref": "23",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1533,
+   "from_m": 1627,
+   "to_m": 2041,
+   "a": [
+    46.55061,
+    11.71576
+   ],
+   "b": [
+    46.53903,
+    11.72658
+   ]
+  },
+  {
+   "name": "Laurin",
+   "ref": "73",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1446,
+   "from_m": 1769,
+   "to_m": 2020,
+   "a": [
+    46.53754,
+    11.60864
+   ],
+   "b": [
+    46.52739,
+    11.62042
+   ]
+  },
+  {
+   "name": "Panorama",
+   "ref": "62",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 1353,
+   "from_m": 1811,
+   "to_m": 2009,
+   "a": [
+    46.54339,
+    11.62257
+   ],
+   "b": [
+    46.53138,
+    11.62534
+   ]
+  },
+  {
+   "name": "Paradiso",
+   "ref": "74",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 1253,
+   "from_m": 1919,
+   "to_m": 2122,
+   "a": [
+    46.5303,
+    11.63832
+   ],
+   "b": [
+    46.51904,
+    11.63816
+   ]
+  },
+  {
+   "name": "Gherdënia Ronda Express - Gardena Ronda Express, Gardena Ronda Express",
+   "ref": "11",
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1251,
+   "from_m": 1554,
+   "to_m": 1415,
+   "a": [
+    46.56558,
+    11.73679
+   ],
+   "b": [
+    46.55728,
+    11.73142
+   ]
+  },
+  {
+   "name": "Steger Dellai",
+   "ref": "61",
+   "type": "chair_lift",
+   "seats": 8,
+   "bubble": true,
+   "status": "operating",
+   "m": 1032,
+   "from_m": 1774,
+   "to_m": 1950,
+   "a": [
+    46.54642,
+    11.63541
+   ],
+   "b": [
+    46.5372,
+    11.6369
+   ]
+  },
+  {
+   "name": "Spitzbühl",
+   "ref": "64",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 1012,
+   "from_m": 1714,
+   "to_m": 1935,
+   "a": [
+    46.53775,
+    11.60533
+   ],
+   "b": [
+    46.52921,
+    11.60082
+   ]
+  },
+  {
+   "name": "Piz Seteur 1",
+   "ref": "45",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 995,
+   "from_m": 1789,
+   "to_m": 1995,
+   "a": [
+    46.53246,
+    11.77115
+   ],
+   "b": [
+    46.52756,
+    11.76028
+   ]
+  },
+  {
+   "name": "Monte Piz",
+   "ref": "60",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 977,
+   "from_m": 1777,
+   "to_m": 1937,
+   "a": [
+    46.54702,
+    11.63591
+   ],
+   "b": [
+    46.54829,
+    11.64854
+   ]
+  },
+  {
+   "name": "Sochers - Ciampinoi",
+   "ref": "18",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 959,
+   "from_m": 1947,
+   "to_m": 2242,
+   "a": [
+    46.54331,
+    11.74181
+   ],
+   "b": [
+    46.53874,
+    11.75242
+   ]
+  },
+  {
+   "name": "Sotsaslong",
+   "ref": "53",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 955,
+   "from_m": 2013,
+   "to_m": 2185,
+   "a": [
+    46.52611,
+    11.7588
+   ],
+   "b": [
+    46.52511,
+    11.74641
+   ]
+  },
+  {
+   "name": "Tramans",
+   "ref": "21",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 947,
+   "from_m": 1931,
+   "to_m": 2140,
+   "a": [
+    46.53517,
+    11.73709
+   ],
+   "b": [
+    46.53369,
+    11.74926
+   ]
+  },
+  {
+   "name": "Puflatsch - Bullaccia, Puflatsch, Bullaccia",
+   "ref": "63",
+   "type": "mixed_lift",
+   "seats": null,
+   "bubble": true,
+   "status": "operating",
+   "m": 940,
+   "from_m": 1802,
+   "to_m": 2114,
+   "a": [
+    46.54484,
+    11.62404
+   ],
+   "b": [
+    46.55184,
+    11.61718
+   ]
+  },
+  {
+   "name": "Mezdì",
+   "ref": "69",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 908,
+   "from_m": 1821,
+   "to_m": 2066,
+   "a": [
+    46.55121,
+    11.66312
+   ],
+   "b": [
+    46.55848,
+    11.65774
+   ]
+  },
+  {
+   "name": "Comici I",
+   "ref": "51",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 870,
+   "from_m": 2008,
+   "to_m": 2159,
+   "a": [
+    46.52657,
+    11.75877
+   ],
+   "b": [
+    46.52842,
+    11.74774
+   ]
+  },
+  {
+   "name": "Santa Cristina - Monte Pana",
+   "ref": "15",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 802,
+   "from_m": 1389,
+   "to_m": 1627,
+   "a": [
+    46.55655,
+    11.72336
+   ],
+   "b": [
+    46.5518,
+    11.71548
+   ]
+  },
+  {
+   "name": "Val",
+   "ref": "25",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 712,
+   "from_m": 1611,
+   "to_m": 1818,
+   "a": [
+    46.56185,
+    11.77076
+   ],
+   "b": [
+    46.55736,
+    11.7774
+   ]
+  },
+  {
+   "name": "Euro",
+   "ref": "77",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 681,
+   "from_m": 1805,
+   "to_m": 1915,
+   "a": [
+    46.54465,
+    11.62301
+   ],
+   "b": [
+    46.54468,
+    11.61411
+   ]
+  },
+  {
+   "name": "Cir",
+   "ref": "41",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 672,
+   "from_m": 2120,
+   "to_m": 2294,
+   "a": [
+    46.5501,
+    11.80638
+   ],
+   "b": [
+    46.55427,
+    11.80003
+   ]
+  },
+  {
+   "name": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+   "ref": "4",
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 641,
+   "from_m": 1455,
+   "to_m": 1686,
+   "a": [
+    46.58187,
+    11.67359
+   ],
+   "b": [
+    46.58746,
+    11.67562
+   ]
+  },
+  {
+   "name": "Catores",
+   "ref": "81",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 635,
+   "from_m": 2294,
+   "to_m": 2476,
+   "a": [
+    46.59384,
+    11.72777
+   ],
+   "b": [
+    46.59928,
+    11.72529
+   ]
+  },
+  {
+   "name": "Parallel",
+   "ref": "28",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 625,
+   "from_m": 1633,
+   "to_m": 1702,
+   "a": [
+    46.55066,
+    11.71399
+   ],
+   "b": [
+    46.54842,
+    11.7065
+   ]
+  },
+  {
+   "name": "Sochers",
+   "ref": "19",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 618,
+   "from_m": 1935,
+   "to_m": 2123,
+   "a": [
+    46.5428,
+    11.73918
+   ],
+   "b": [
+    46.53778,
+    11.74259
+   ]
+  },
+  {
+   "name": "Hexe, Strega",
+   "ref": "78",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 604,
+   "from_m": 2041,
+   "to_m": 2129,
+   "a": [
+    46.54974,
+    11.61179
+   ],
+   "b": [
+    46.55508,
+    11.61317
+   ]
+  },
+  {
+   "name": "Sanon",
+   "ref": "68",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 579,
+   "from_m": 1838,
+   "to_m": 1938,
+   "a": [
+    46.54706,
+    11.65646
+   ],
+   "b": [
+    46.54841,
+    11.64916
+   ]
+  },
+  {
+   "name": "Leo Demetz",
+   "ref": "67",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 578,
+   "from_m": 1904,
+   "to_m": 2034,
+   "a": [
+    46.55011,
+    11.64893
+   ],
+   "b": [
+    46.55524,
+    11.64775
+   ]
+  },
+  {
+   "name": "Piza Pranseies",
+   "ref": "22",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 544,
+   "from_m": 2032,
+   "to_m": 2233,
+   "a": [
+    46.53401,
+    11.75486
+   ],
+   "b": [
+    46.53834,
+    11.75158
+   ]
+  },
+  {
+   "name": "Senoner",
+   "ref": "47",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 539,
+   "from_m": 1780,
+   "to_m": 1865,
+   "a": [
+    46.53445,
+    11.77168
+   ],
+   "b": [
+    46.53242,
+    11.76528
+   ]
+  },
+  {
+   "name": "Dantercëpies II",
+   "ref": "30",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": false,
+   "status": "operating",
+   "m": 531,
+   "from_m": 2165,
+   "to_m": 2288,
+   "a": [
+    46.55043,
+    11.79467
+   ],
+   "b": [
+    46.55366,
+    11.79976
+   ]
+  },
+  {
+   "name": "Furdenan",
+   "ref": "6",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 497,
+   "from_m": 1221,
+   "to_m": 1332,
+   "a": [
+    46.57128,
+    11.67544
+   ],
+   "b": [
+    46.56865,
+    11.6702
+   ]
+  },
+  {
+   "name": "Risaccia I",
+   "ref": "37",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 471,
+   "from_m": 1637,
+   "to_m": 1740,
+   "a": [
+    46.5571,
+    11.76815
+   ],
+   "b": [
+    46.5565,
+    11.77424
+   ]
+  },
+  {
+   "name": "Risaccia II",
+   "ref": "37",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 471,
+   "from_m": 1637,
+   "to_m": 1740,
+   "a": [
+    46.55716,
+    11.76815
+   ],
+   "b": [
+    46.55655,
+    11.77425
+   ]
+  },
+  {
+   "name": "Zur Sonne - Al Sole, Zur Sonne, Al Sole",
+   "ref": "59",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 432,
+   "from_m": 1857,
+   "to_m": 1998,
+   "a": [
+    46.55384,
+    11.66328
+   ],
+   "b": [
+    46.55771,
+    11.66364
+   ]
+  },
+  {
+   "name": "Costabella",
+   "ref": "31",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 411,
+   "from_m": 1572,
+   "to_m": 1748,
+   "a": [
+    46.5525,
+    11.76393
+   ],
+   "b": [
+    46.55253,
+    11.7693
+   ]
+  },
+  {
+   "name": "Panorama",
+   "ref": "43",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 400,
+   "from_m": 2123,
+   "to_m": 2213,
+   "a": [
+    46.55157,
+    11.79375
+   ],
+   "b": [
+    46.55046,
+    11.79872
+   ]
+  },
+  {
+   "name": "Val Setus",
+   "ref": "42",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 383,
+   "from_m": 2149,
+   "to_m": 2252,
+   "a": [
+    46.55236,
+    11.80909
+   ],
+   "b": [
+    46.55426,
+    11.80492
+   ]
+  },
+  {
+   "name": "Cisles",
+   "ref": "12",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 380,
+   "from_m": 1930,
+   "to_m": 2104,
+   "a": [
+    46.58239,
+    11.75104
+   ],
+   "b": [
+    46.58434,
+    11.74696
+   ]
+  },
+  {
+   "name": "Bamby",
+   "ref": "75",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 379,
+   "from_m": 1904,
+   "to_m": 1970,
+   "a": [
+    46.53108,
+    11.6376
+   ],
+   "b": [
+    46.5339,
+    11.63481
+   ]
+  },
+  {
+   "name": "Puntea",
+   "ref": "26",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 378,
+   "from_m": 1634,
+   "to_m": 1684,
+   "a": [
+    46.55123,
+    11.71328
+   ],
+   "b": [
+    46.55181,
+    11.70842
+   ]
+  },
+  {
+   "name": "Eurotel",
+   "ref": "76",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 370,
+   "from_m": 1813,
+   "to_m": 1868,
+   "a": [
+    46.5438,
+    11.62197
+   ],
+   "b": [
+    46.54435,
+    11.61721
+   ]
+  },
+  {
+   "name": "Comici II",
+   "ref": "52",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 335,
+   "from_m": 2150,
+   "to_m": 2236,
+   "a": [
+    46.52933,
+    11.74789
+   ],
+   "b": [
+    46.53194,
+    11.75006
+   ]
+  },
+  {
+   "name": "Cendevaves",
+   "ref": "27",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 327,
+   "from_m": 1634,
+   "to_m": 1691,
+   "a": [
+    46.55173,
+    11.71283
+   ],
+   "b": [
+    46.55254,
+    11.70873
+   ]
+  },
+  {
+   "name": "Cadepunt",
+   "ref": "35",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 318,
+   "from_m": 1588,
+   "to_m": 1628,
+   "a": [
+    46.55918,
+    11.76407
+   ],
+   "b": [
+    46.55722,
+    11.7671
+   ]
+  },
+  {
+   "name": "Tschucky",
+   "ref": "24",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 316,
+   "from_m": 1627,
+   "to_m": 1661,
+   "a": [
+    46.55069,
+    11.71586
+   ],
+   "b": [
+    46.54847,
+    11.71843
+   ]
+  },
+  {
+   "name": "Biancaneve",
+   "ref": "36",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 301,
+   "from_m": 1595,
+   "to_m": 1635,
+   "a": [
+    46.55753,
+    11.76356
+   ],
+   "b": [
+    46.5563,
+    11.76705
+   ]
+  },
+  {
+   "name": "Larciunei",
+   "ref": "34",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 299,
+   "from_m": 1596,
+   "to_m": 1636,
+   "a": [
+    46.5577,
+    11.76369
+   ],
+   "b": [
+    46.55638,
+    11.76709
+   ]
+  },
+  {
+   "name": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+   "ref": "4",
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 275,
+   "from_m": 1748,
+   "to_m": 1833,
+   "a": [
+    46.58961,
+    11.6764
+   ],
+   "b": [
+    46.59201,
+    11.67727
+   ]
+  },
+  {
+   "name": "Terza Punta",
+   "ref": "39",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 274,
+   "from_m": 1574,
+   "to_m": 1664,
+   "a": [
+    46.55213,
+    11.76156
+   ],
+   "b": [
+    46.55108,
+    11.75832
+   ]
+  },
+  {
+   "name": "Nives",
+   "ref": "32",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 274,
+   "from_m": 1565,
+   "to_m": 1594,
+   "a": [
+    46.55751,
+    11.7595
+   ],
+   "b": [
+    46.5573,
+    11.76306
+   ]
+  },
+  {
+   "name": "Campo Freina",
+   "ref": "38",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 269,
+   "from_m": 1568,
+   "to_m": 1661,
+   "a": [
+    46.55162,
+    11.7622
+   ],
+   "b": [
+    46.54997,
+    11.75963
+   ]
+  },
+  {
+   "name": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+   "ref": "4",
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 256,
+   "from_m": 1990,
+   "to_m": 2087,
+   "a": [
+    46.59533,
+    11.67847
+   ],
+   "b": [
+    46.59757,
+    11.67927
+   ]
+  },
+  {
+   "name": "Palmer",
+   "ref": "7",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 231,
+   "from_m": 1222,
+   "to_m": 1265,
+   "a": [
+    46.57109,
+    11.67662
+   ],
+   "b": [
+    46.5694,
+    11.67488
+   ]
+  },
+  {
+   "name": "Ludy",
+   "ref": "66",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 215,
+   "from_m": 1827,
+   "to_m": 1856,
+   "a": [
+    46.55194,
+    11.66513
+   ],
+   "b": [
+    46.55361,
+    11.66373
+   ]
+  },
+  {
+   "name": "Plan da Tieja",
+   "ref": "16",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 202,
+   "from_m": 1468,
+   "to_m": 1494,
+   "a": [
+    46.56044,
+    11.73121
+   ],
+   "b": [
+    46.56066,
+    11.73383
+   ]
+  },
+  {
+   "name": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+   "ref": "4",
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 192,
+   "from_m": 1326,
+   "to_m": 1401,
+   "a": [
+    46.57915,
+    11.6726
+   ],
+   "b": [
+    46.58082,
+    11.67321
+   ]
+  },
+  {
+   "name": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+   "ref": "4",
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 177,
+   "from_m": 1833,
+   "to_m": 1911,
+   "a": [
+    46.59201,
+    11.67727
+   ],
+   "b": [
+    46.59355,
+    11.67783
+   ]
+  },
+  {
+   "name": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+   "ref": "4",
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 151,
+   "from_m": 1717,
+   "to_m": 1748,
+   "a": [
+    46.58829,
+    11.67592
+   ],
+   "b": [
+    46.58961,
+    11.6764
+   ]
+  },
+  {
+   "name": "Fungeia",
+   "ref": "33",
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": false,
+   "status": "operating",
+   "m": 135,
+   "from_m": 1589,
+   "to_m": 1621,
+   "a": [
+    46.54669,
+    11.76689
+   ],
+   "b": [
+    46.5471,
+    11.76523
+   ]
+  },
+  {
+   "name": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+   "ref": "4",
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 109,
+   "from_m": 1404,
+   "to_m": 1453,
+   "a": [
+    46.58089,
+    11.67323
+   ],
+   "b": [
+    46.58184,
+    11.67358
+   ]
+  },
+  {
+   "name": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+   "ref": "4",
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 107,
+   "from_m": 1948,
+   "to_m": 1989,
+   "a": [
+    46.59436,
+    11.67812
+   ],
+   "b": [
+    46.5953,
+    11.67846
+   ]
+  },
+  {
+   "name": "Mickey Mouse",
+   "ref": "54",
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 89,
+   "from_m": 1586,
+   "to_m": 1595,
+   "a": [
+    46.55792,
+    11.76258
+   ],
+   "b": [
+    46.55794,
+    11.76375
+   ]
+  },
+  {
+   "name": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+   "ref": "4",
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 86,
+   "from_m": 1288,
+   "to_m": 1326,
+   "a": [
+    46.5784,
+    11.67233
+   ],
+   "b": [
+    46.57915,
+    11.6726
+   ]
+  },
+  {
+   "name": null,
+   "ref": "29",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 79,
+   "from_m": 1675,
+   "to_m": 1689,
+   "a": [
+    46.53113,
+    11.67002
+   ],
+   "b": [
+    46.53075,
+    11.67089
+   ]
+  },
+  {
+   "name": null,
+   "ref": "29",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 79,
+   "from_m": 1675,
+   "to_m": 1689,
+   "a": [
+    46.53112,
+    11.67
+   ],
+   "b": [
+    46.53074,
+    11.67087
+   ]
+  },
+  {
+   "name": "Tappeto scuola sci",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 77,
+   "from_m": 1624,
+   "to_m": 1633,
+   "a": [
+    46.55062,
+    11.71515
+   ],
+   "b": [
+    46.55082,
+    11.71419
+   ]
+  },
+  {
+   "name": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+   "ref": "4",
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 73,
+   "from_m": 1915,
+   "to_m": 1944,
+   "a": [
+    46.59363,
+    11.67785
+   ],
+   "b": [
+    46.59427,
+    11.67808
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 71,
+   "from_m": 1906,
+   "to_m": 1919,
+   "a": [
+    46.5309,
+    11.63705
+   ],
+   "b": [
+    46.53029,
+    11.6373
+   ]
+  },
+  {
+   "name": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+   "ref": "4",
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 68,
+   "from_m": 1696,
+   "to_m": 1717,
+   "a": [
+    46.5877,
+    11.67574
+   ],
+   "b": [
+    46.58829,
+    11.67592
+   ]
+  },
+  {
+   "name": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+   "ref": "4",
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 68,
+   "from_m": 1717,
+   "to_m": 1696,
+   "a": [
+    46.58829,
+    11.67592
+   ],
+   "b": [
+    46.58771,
+    11.67567
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 62,
+   "from_m": 1410,
+   "to_m": 1414,
+   "a": [
+    46.55703,
+    11.73043
+   ],
+   "b": [
+    46.5572,
+    11.73121
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 56,
+   "from_m": 1675,
+   "to_m": 1678,
+   "a": [
+    46.53189,
+    11.66924
+   ],
+   "b": [
+    46.53234,
+    11.66893
+   ]
+  },
+  {
+   "name": null,
+   "ref": "75",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 50,
+   "from_m": 1758,
+   "to_m": 1768,
+   "a": [
+    46.53845,
+    11.60928
+   ],
+   "b": [
+    46.53803,
+    11.60906
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 49,
+   "from_m": 1949,
+   "to_m": 1953,
+   "a": [
+    46.54307,
+    11.74119
+   ],
+   "b": [
+    46.54285,
+    11.74063
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 32,
+   "from_m": 1473,
+   "to_m": 1476,
+   "a": [
+    46.5609,
+    11.73163
+   ],
+   "b": [
+    46.56108,
+    11.73196
+   ]
+  },
+  {
+   "name": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+   "ref": "4",
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 30,
+   "from_m": 2090,
+   "to_m": 2099,
+   "a": [
+    46.59765,
+    11.6793
+   ],
+   "b": [
+    46.59791,
+    11.67938
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 29,
+   "from_m": 1634,
+   "to_m": 1636,
+   "a": [
+    46.55673,
+    11.76756
+   ],
+   "b": [
+    46.55697,
+    11.76768
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 28,
+   "from_m": 1597,
+   "to_m": 1600,
+   "a": [
+    46.5569,
+    11.76317
+   ],
+   "b": [
+    46.5568,
+    11.7635
+   ]
+  },
+  {
+   "name": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+   "ref": "4",
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 27,
+   "from_m": 1275,
+   "to_m": 1278,
+   "a": [
+    46.578,
+    11.67216
+   ],
+   "b": [
+    46.57823,
+    11.67226
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 25,
+   "from_m": 1637,
+   "to_m": 1643,
+   "a": [
+    46.55616,
+    11.76744
+   ],
+   "b": [
+    46.55607,
+    11.76774
+   ]
+  },
+  {
+   "name": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+   "ref": "4",
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 20,
+   "from_m": 1278,
+   "to_m": 1288,
+   "a": [
+    46.57823,
+    11.67226
+   ],
+   "b": [
+    46.5784,
+    11.67233
+   ]
+  },
+  {
+   "name": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+   "ref": "4",
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 17,
+   "from_m": 1686,
+   "to_m": 1691,
+   "a": [
+    46.58746,
+    11.67562
+   ],
+   "b": [
+    46.5876,
+    11.67569
+   ]
+  },
+  {
+   "name": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+   "ref": "4",
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 17,
+   "from_m": 1691,
+   "to_m": 1686,
+   "a": [
+    46.58761,
+    11.67564
+   ],
+   "b": [
+    46.58746,
+    11.67562
+   ]
+  },
+  {
+   "name": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+   "ref": "4",
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 11,
+   "from_m": 1696,
+   "to_m": 1691,
+   "a": [
+    46.58771,
+    11.67567
+   ],
+   "b": [
+    46.58761,
+    11.67564
+   ]
+  },
+  {
+   "name": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+   "ref": "4",
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 11,
+   "from_m": 1691,
+   "to_m": 1696,
+   "a": [
+    46.5876,
+    11.67569
+   ],
+   "b": [
+    46.5877,
+    11.67574
+   ]
+  },
+  {
+   "name": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+   "ref": "4",
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 11,
+   "from_m": 1944,
+   "to_m": 1948,
+   "a": [
+    46.59427,
+    11.67808
+   ],
+   "b": [
+    46.59436,
+    11.67812
+   ]
+  },
+  {
+   "name": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+   "ref": "4",
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 9,
+   "from_m": 1911,
+   "to_m": 1915,
+   "a": [
+    46.59355,
+    11.67783
+   ],
+   "b": [
+    46.59363,
+    11.67785
+   ]
+  },
+  {
+   "name": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+   "ref": "4",
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 8,
+   "from_m": 1401,
+   "to_m": 1404,
+   "a": [
+    46.58082,
+    11.67321
+   ],
+   "b": [
+    46.58089,
+    11.67323
+   ]
+  },
+  {
+   "name": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+   "ref": "4",
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 7,
+   "from_m": 2087,
+   "to_m": 2090,
+   "a": [
+    46.59757,
+    11.67927
+   ],
+   "b": [
+    46.59763,
+    11.67929
+   ]
+  },
+  {
+   "name": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+   "ref": "4",
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 4,
+   "from_m": 1989,
+   "to_m": 1990,
+   "a": [
+    46.5953,
+    11.67846
+   ],
+   "b": [
+    46.59533,
+    11.67847
+   ]
+  },
+  {
+   "name": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+   "ref": "4",
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 3,
+   "from_m": 1453,
+   "to_m": 1455,
+   "a": [
+    46.58184,
+    11.67358
+   ],
+   "b": [
+    46.58187,
+    11.67359
+   ]
+  },
+  {
+   "name": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa",
+   "ref": "4",
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 2,
+   "from_m": 2090,
+   "to_m": 2090,
+   "a": [
+    46.59763,
+    11.67929
+   ],
+   "b": [
+    46.59765,
+    11.6793
+   ]
+  }
+ ],
+ "runs": [
+  "1 Boè (intermediate)",
+  "1 Coldai (easy)",
+  "1 Collegamento Carpazza (intermediate)",
+  "1 Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, Coldai (intermediate)",
+  "1 Gebirgsjäger - Grande Guerra CW, Gebirgsjäger-Skitour im Uhrzeigersinn, First World War ski tour clockwise, Grande Guerra in senso orario, Coldai (intermediate)",
+  "1 Salere (intermediate)",
+  "1 Sass Becé (intermediate)",
+  "1 Sellaronda Arancione, Sellaronda orange, Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, Boé (intermediate)",
+  "1 Sellaronda Arancione, Sellaronda orange, Salere (intermediate)",
+  "1 Sellaronda Arancione, Sellaronda orange, Sass Becè (intermediate)",
+  "1 Sellaronda Arancione, Sellaronda orange, Sellaronda Verde, Sellaronda grün, Boé (easy)",
+  "1 Sellaronda Verde, Sellaronda grün, Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, Boé (intermediate)",
+  "1 Sellaronda Verde, Sellaronda grün, Gebirgsjäger - Grande Guerra CW, Gebirgsjäger-Skitour im Uhrzeigersinn, First World War ski tour clockwise, Grande Guerra in senso orario, Boè (intermediate)",
+  "1 Sellaronda Verde, Sellaronda grün, Sass Becè (intermediate)",
+  "1 Spitzbühl 1 (intermediate)",
+  "1 Super8, Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, Armentarola (intermediate)",
+  "1 Super8, Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, Gebirgsjäger - Grande Guerra CW, Gebirgsjäger-Skitour im Uhrzeigersinn, First World War ski tour clockwise, Grande Guerra in senso orario, Armentarola (intermediate)",
+  "1 Thöni (easy)",
+  "1 Thöni (intermediate)",
+  "1 Vallon (advanced)",
+  "1 Vallon, Collegamento Boè - Vallon (easy)",
+  "10 Belamont 1 (easy)",
+  "10 Biok - Saraghes (easy)",
+  "10 Ciampac (advanced)",
+  "10 Fermeda 2 (intermediate)",
+  "10 Laurin - Paradiso (easy)",
+  "10 Potor (easy)",
+  "10 Super8, Gebirgsjäger - Grande Guerra CW, Gebirgsjäger-Skitour im Uhrzeigersinn, First World War ski tour clockwise, Grande Guerra in senso orario, Potor (easy)",
+  "10A Ciampai - n.10 (easy)",
+  "11 3-Tre (advanced)",
+  "11 3-Tre (intermediate)",
+  "11 3-Tre variante Agonistica (intermediate)",
+  "11 Belamont 2 (intermediate)",
+  "11 Bis Mortic (intermediate)",
+  "11 Cinque Torri (intermediate)",
+  "11 Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, Piz Sorega B (easy)",
+  "11 Gebirgsjäger - Grande Guerra CW, Gebirgsjäger-Skitour im Uhrzeigersinn, First World War ski tour clockwise, Grande Guerra in senso orario, Piz Sorega B (easy)",
+  "11 Gherdënia Ronda Express - Gardena Ronda Express, Gardena Ronda Express (None)",
+  "11 Piz Sorega B (easy)",
+  "11 Rodella 3 / Tre (intermediate)",
+  "11 Sella Brunech (intermediate)",
+  "11 Sellaronda Arancione, Sellaronda orange, Portados (intermediate)",
+  "11 Sellaronda Verde, Sellaronda grün, 3-Tre (intermediate)",
+  "12 Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, Fernazza (easy)",
+  "12 Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, Gebirgsjäger - Grande Guerra CW, Gebirgsjäger-Skitour im Uhrzeigersinn, First World War ski tour clockwise, Grande Guerra in senso orario, Fernazza (easy)",
+  "12 Gebirgsjäger - Grande Guerra CW, Gebirgsjäger-Skitour im Uhrzeigersinn, First World War ski tour clockwise, Grande Guerra in senso orario, Fernazza (easy)",
+  "12 Orsa Maggiore (intermediate)",
+  "12 Piz Sorega A (intermediate)",
+  "12 Potor (intermediate)",
+  "12 Rodella (intermediate)",
+  "12 Scoiattoli (intermediate)",
+  "13 Biok (easy)",
+  "13 Cinque Dita (intermediate)",
+  "13 Civetta (intermediate)",
+  "13 Panorama 13 (intermediate)",
+  "13 Sellaronda Verde, Sellaronda grün, Cinque Dita (intermediate)",
+  "13 Variante Ornella (advanced)",
+  "13a Sasso di Rocca 1 (intermediate)",
+  "13b Sasso di Rocca 2 (intermediate)",
+  "14 Azzurra (easy)",
+  "14 Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, La Brancia 14 (easy)",
+  "14 Gebirgsjäger - Grande Guerra CW, Gebirgsjäger-Skitour im Uhrzeigersinn, First World War ski tour clockwise, Grande Guerra in senso orario, La Brancia 14 (easy)",
+  "14 La Brancia 14 (easy)",
+  "14 Lino Lacedelli (intermediate)",
+  "14 Panorama 14 (easy)",
+  "14 Salei (intermediate)",
+  "14 Sellaronda Arancione, Sellaronda orange, Raccordo Salere - Alpenrose (intermediate)",
+  "14a Roseal (intermediate)",
+  "14b Variante Roseal (advanced)",
+  "14c Roseal 2 (intermediate)",
+  "15 Delle Baite (easy)",
+  "15 Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, Gebirgsjäger - Grande Guerra CW, Gebirgsjäger-Skitour im Uhrzeigersinn, First World War ski tour clockwise, Grande Guerra in senso orario (easy)",
+  "15 Gebirgsjäger - Grande Guerra CW, Gebirgsjäger-Skitour im Uhrzeigersinn, First World War ski tour clockwise, Grande Guerra in senso orario (easy)",
+  "15 Grohmann (intermediate)",
+  "15 Panorama - Laurin (intermediate)",
+  "15 Roa Bianca (easy)",
+  "15 Roby - Bamby (easy)",
+  "15A La Brancia 15 (easy)",
+  "16 Panorama - Paradiso (easy)",
+  "16A Bamby 1 (intermediate)",
+  "16B Bamby 2 (intermediate)",
+  "17 Altin (intermediate)",
+  "17 Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, Gran Risa (advanced)",
+  "17 Paradiso (easy)",
+  "18 Campo Scuola Mariaz (novice)",
+  "18 Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, Pre dai Corf (easy)",
+  "18 Streda Rezia, Rezia-Straße, Via Rezia (None)",
+  "19 Coston del Falco (easy)",
+  "19 Punta d'Oro 1 (intermediate)",
+  "19 Roby (easy)",
+  "1A Crep de Mont - Boè (easy)",
+  "1a Buffaure Panorama (intermediate)",
+  "1a Rientro Buffaure (intermediate)",
+  "1b Variante Marmotte (intermediate)",
+  "1b Vulcano (advanced)",
+  "2 Belvedere (easy)",
+  "2 Boè - Crep de Mont (intermediate)",
+  "2 Crep de Mont (easy)",
+  "2 Gebirgsjäger - Grande Guerra CW, Gebirgsjäger-Skitour im Uhrzeigersinn, First World War ski tour clockwise, Grande Guerra in senso orario, Rientro (intermediate)",
+  "2 Lagazuoi (intermediate)",
+  "2 Rientro (advanced)",
+  "2 Rientro (intermediate)",
+  "2 Spitzbühl 2 (intermediate)",
+  "2 Super8, Gebirgsjäger - Grande Guerra CW, Gebirgsjäger-Skitour im Uhrzeigersinn, First World War ski tour clockwise, Grande Guerra in senso orario, Collegamento Lagazuoi - Col Gallina (easy)",
+  "2 Super8, Gebirgsjäger - Grande Guerra CW, Gebirgsjäger-Skitour im Uhrzeigersinn, First World War ski tour clockwise, Grande Guerra in senso orario, Lagazuoi (intermediate)",
+  "2 Tomba (advanced)",
+  "2 Vernel (intermediate)",
+  "20 (easy)",
+  "20 Braia Fraida - Roby (easy)",
+  "20 König Laurin (easy)",
+  "20 König Laurin - 20 Re Laurino, 20 König Laurin, 20 Re Laurino (advanced)",
+  "20 König Laurin - 20 Re Laurino, 20 König Laurin, 20 Re Laurino (intermediate)",
+  "20 Punta d'Oro 2 (intermediate)",
+  "21 Burz (advanced)",
+  "21 Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, 21: Salere (intermediate)",
+  "21 Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, Salere (intermediate)",
+  "21 Incisa (easy)",
+  "21 Laurin II (advanced)",
+  "21 Laurin II (intermediate)",
+  "21 Olympia (easy)",
+  "21 Olympia Pocol (easy)",
+  "21A Seggiovia Pralongià (intermediate)",
+  "21B Pralongiá  - Punta Trieste (easy)",
+  "21B Seggiovia Pralongiá (easy)",
+  "22 Avoie (easy)",
+  "22 Boe - Campolongo (intermediate)",
+  "22 Frommer (easy)",
+  "22 Frommer (intermediate)",
+  "22 Le Ciaune (easy)",
+  "22 Prati (easy)",
+  "22 Sellaronda Arancione, Sellaronda orange, Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, Boe - Campolongo (intermediate)",
+  "22 Sellaronda Verde, Sellaronda grün, Gebirgsjäger - Grande Guerra CW, Gebirgsjäger-Skitour im Uhrzeigersinn, First World War ski tour clockwise, Grande Guerra in senso orario, Avoie (easy)",
+  "22 Variante Frommer (intermediate)",
+  "22A Costoratta (intermediate)",
+  "22A Sellaronda Arancione, Sellaronda orange, Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, Costoratta (intermediate)",
+  "23 Fertazza (intermediate)",
+  "23 Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, La Fraina (intermediate)",
+  "23 Gebirgsjäger - Grande Guerra CW, Gebirgsjäger-Skitour im Uhrzeigersinn, First World War ski tour clockwise, Grande Guerra in senso orario, Fertazza (intermediate)",
+  "23 Monte Coronelle (easy)",
+  "23 Monte Coronelle (intermediate)",
+  "23 Rosà (easy)",
+  "23 Variante Avoie (easy)",
+  "23 Variante Monte Coronelle (easy)",
+  "24 Bamby (easy)",
+  "24 Col Fioret (easy)",
+  "24 Laurin I (easy)",
+  "24 Laurin I (novice)",
+  "24 Savinè (intermediate)",
+  "24 Sellaronda Arancione, Sellaronda orange, Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, Savinè (intermediate)",
+  "24 Sellaronda Arancione, Sellaronda orange, Savinè (intermediate)"
+ ],
+ "fragment_of": "Dolomiti (Sella Ronda – Val Gardena – Alta Badia – Cortina – Civetta)"
+}

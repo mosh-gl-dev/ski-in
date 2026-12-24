@@ -1,0 +1,141 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/it/out/campocatino.json",
+ "lifts": {
+  "Pegaso": {
+   "he": "פגאסו"
+  },
+  "Orsa Minore": {
+   "he": "אורסה מינורה"
+  },
+  "Orsa Maggiore": {
+   "he": "אורסה מג'ורה"
+  },
+  "Sagittario": {
+   "he": "סג'יטריו"
+  },
+  "Seggiovia Ceraso": {
+   "he": "צ'ראזו",
+   "seats": 2
+  },
+  "Seggiovia Anticotento": {
+   "he": "אנטיקוטנטו",
+   "seats": 3
+  },
+  "Tapis roulant": {
+   "he": "מסוע קמפו סטפי"
+  }
+ },
+ "walls": [
+  "#e9d9a6",
+  "#e6dfcf",
+  "#d8c79a",
+  "#b9a98c",
+  "#8a6a4c"
+ ],
+ "roofs": [
+  "#c0625a",
+  "#a5503f",
+  "#4f4744",
+  "#8f5a45"
+ ],
+ "palettes": [
+  {
+   "name": "Campocatino",
+   "lat": 41.8345,
+   "lon": 13.3365,
+   "km": 0.6,
+   "walls": [
+    "#e9d9a6",
+    "#e6dfcf",
+    "#d8c79a"
+   ],
+   "roofs": [
+    "#c0625a",
+    "#a5503f",
+    "#4f4744"
+   ],
+   "style": "render"
+  }
+ ],
+ "places": [
+  {
+   "name": "Campocatino",
+   "he": "קמפוקטינו 1785",
+   "kind": "village",
+   "lat": 41.83464,
+   "lon": 13.33924
+  },
+  {
+   "name": "Long hotel of Campocatino",
+   "he": "המלון הארוך של קמפוקטינו",
+   "kind": "landmark",
+   "lat": 41.83468,
+   "lon": 13.33775
+  },
+  {
+   "name": "Conca di Campocatino",
+   "he": "קערת הקרחון של קמפוקטינו",
+   "kind": "landmark",
+   "lat": 41.8385,
+   "lon": 13.3385
+  },
+  {
+   "name": "Osservatorio astronomico di Campo Catino",
+   "he": "מצפה הכוכבים קמפו קטינו",
+   "kind": "landmark",
+   "lat": 41.82114,
+   "lon": 13.3296
+  },
+  {
+   "name": "Campo Staffi",
+   "he": "קמפו סטפי 1750",
+   "kind": "village",
+   "lat": 41.92326,
+   "lon": 13.33851
+  },
+  {
+   "name": "Monte Cotento",
+   "he": "מונטה קוטנטו 2014",
+   "kind": "peak",
+   "lat": 41.91197,
+   "lon": 13.33063
+  },
+  {
+   "name": "Monte Viglio",
+   "he": "מונטה ויליו 2156",
+   "kind": "peak",
+   "lat": 41.8845,
+   "lon": 13.3736
+  }
+ ],
+ "parts": [
+  {
+   "name": "Campocatino",
+   "he": "קמפוקטינו",
+   "lat": 41.835,
+   "lon": 13.338,
+   "km": 3,
+   "also": [
+    "Guarcino",
+    "גוארצ'ינו"
+   ]
+  },
+  {
+   "name": "Campo Staffi",
+   "he": "קמפו סטפי",
+   "lat": 41.922,
+   "lon": 13.335,
+   "km": 3,
+   "also": [
+    "Filettino",
+    "פילטינו"
+   ]
+  }
+ ],
+ "he": {
+  "Campocatino": "קמפוקטינו",
+  "Campo Staffi": "קמפו סטפי",
+  "Guarcino": "גוארצ'ינו",
+  "Filettino": "פילטינו"
+ }
+}

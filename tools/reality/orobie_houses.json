@@ -1,0 +1,84 @@
+{
+ "_about": "Facades seen on photos. Sources: data-sources/research/it/out/orobie.json",
+ "houses": [
+  {
+   "name": "K2 Residence Hotel, Foppolo",
+   "lat": 46.04122,
+   "lon": 9.75995,
+   "floors": 5,
+   "wall": "#ece7db",
+   "roof": "gable",
+   "roofc": "#7d8285",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Rifugio Sassi Castelli",
+   "lat": 45.9341,
+   "lon": 9.52744,
+   "floors": 3,
+   "wall": "#b5342c",
+   "roof": "gable",
+   "roofc": "#6e7370",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Rifugio Nicola, the pyramid",
+   "lat": 45.94285,
+   "lon": 9.53835,
+   "floors": 4,
+   "wall": "#a7a59f",
+   "roof": "hip",
+   "roofc": "#8c8f90",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Santuario Regina dei Monti e delle Funivie",
+   "church": true,
+   "lat": 45.96137,
+   "lon": 9.49524,
+   "wall": "#f0eee8",
+   "roofc": "#4a5058",
+   "eaves": 3,
+   "pitch": 2.2,
+   "towers": []
+  },
+  {
+   "name": "Madonna della Neve, Foppolo",
+   "church": true,
+   "lat": 46.04277,
+   "lon": 9.75719,
+   "wall": "#e9e7df",
+   "roofc": "#5c6064",
+   "eaves": 2,
+   "pitch": 1.5,
+   "towers": []
+  },
+  {
+   "name": "Madonna degli Alpini, Pian delle Betulle",
+   "church": true,
+   "lat": 46.02929,
+   "lon": 9.40297,
+   "wall": "#e6e4de",
+   "roofc": "#4c4f52",
+   "eaves": 2,
+   "pitch": 1.2,
+   "towers": [
+    {
+     "w": 3,
+     "h": 17,
+     "cap": "flat",
+     "caph": 1,
+     "capc": "#f2f1ec",
+     "lat": 46.02929,
+     "lon": 9.40305
+    }
+   ]
+  }
+ ]
+}

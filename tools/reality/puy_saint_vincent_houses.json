@@ -1,0 +1,86 @@
+{
+ "_about": "Facades seen on photos; url of each in data-sources/research/fr/out/puy_saint_vincent.json. Floors of La Voile and the church tower height are estimated from photos.",
+ "houses": [
+  {
+   "name": "La Voile, Puy-Saint-Vincent 1600",
+   "lat": 44.8189,
+   "lon": 6.4864,
+   "floors": 12,
+   "wall": "#e6e4de",
+   "roof": "flat",
+   "roofc": "#c9c4ba",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hôtel La Pendine",
+   "lat": 44.82626,
+   "lon": 6.49956,
+   "floors": 4,
+   "wall": "#b5763c",
+   "roof": "gable",
+   "roofc": "#5f6670",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hôtel Saint-Roch",
+   "lat": 44.82699,
+   "lon": 6.49706,
+   "floors": 3,
+   "wall": "#3f4144",
+   "roof": "flat",
+   "roofc": "#8d8b86",
+   "style": "glass",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hôtel L'Aiglière",
+   "lat": 44.83412,
+   "lon": 6.48257,
+   "floors": 4,
+   "wall": "#c2a27e",
+   "roof": "gable",
+   "roofc": "#a8aaa8",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Les Chalets Odalys",
+   "lat": 44.8187,
+   "lon": 6.48152,
+   "floors": 4,
+   "wall": "#8a5a36",
+   "roof": "gable",
+   "roofc": "#c9c5bb",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Église Saint-Étienne, Vallouise",
+   "church": true,
+   "lat": 44.8463,
+   "lon": 6.48763,
+   "wall": "#a08c68",
+   "roofc": "#3a404c",
+   "eaves": 8,
+   "pitch": 0.8,
+   "towers": [
+    {
+     "w": 6,
+     "h": 24,
+     "cap": "spire",
+     "caph": 14,
+     "capc": "#857c6c",
+     "lat": 44.84622,
+     "lon": 6.48774
+    }
+   ]
+  }
+ ]
+}

@@ -311,20 +311,46 @@ internal class SkiNet(val lines: List<NetLine>, val radiusKm: Float, private val
                 transfer(t.b, t.a)
             }
         }
-        // ---- ways out of the dead ends
+        // ---- ways out of the dead ends. A way out may lead into a corner that itself only comes back
+        // here, so it is done again until nothing is closed in
+        val doors = lines.indices.filter { lines[it].way == Way.LIFT }.map { if (reversed[it]) to[it] - 1 else from[it] }
+        for (round in 0 until DEAD_END_ROUNDS) if (!openDeadEnds(doors)) break
+        for (round in 0 until DEAD_END_ROUNDS) if (!reachLonelyStarts(ends)) break
+    }
+
+    /** The bottom of a lift that nothing comes to (no run ends there, the map shows none): a way to it from the nearest place. */
+    private fun reachLonelyStarts(ends: IntArray): Boolean {
+        val comp = strong(walking = true)
+        val starts = comp.toHashSet()
+        for (i in 0 until cnt) if (comp[tmpFrom[i]] != comp[tmpTo[i]]) starts.remove(comp[tmpTo[i]])
+        val sizes = HashMap<Int, Int>()
+        for (c in comp) sizes[c] = (sizes[c] ?: 0) + 1
+        starts.remove(sizes.maxByOrNull { it.value }?.key ?: return false)
+        var opened = false
+        for (i in ends) {
+            if (!starts.remove(comp[i])) continue
+            val o = ends.filter { comp[it] != comp[i] }.minByOrNull { flat(it, i) + TRANSFER_HIGH * kotlin.math.abs(nh[it] - nh[i]) / 1000f } ?: continue
+            transfer(o, i)
+            opened = true
+        }
+        return opened
+    }
+
+    /** One round of ways out, false = there was nothing to open. */
+    private fun openDeadEnds(doors: List<Int>): Boolean {
         val comp = strong()
         val sizes = HashMap<Int, Int>()
         for (c in comp) sizes[c] = (sizes[c] ?: 0) + 1
         val leaves = HashSet<Int>(sizes.keys)
         for (i in 0 until cnt) if (tmpKind[i] != WALK && comp[tmpFrom[i]] != comp[tmpTo[i]]) leaves.remove(comp[tmpFrom[i]])
-        val main = sizes.maxByOrNull { it.value }?.key ?: return
+        val main = sizes.maxByOrNull { it.value }?.key ?: return false
         leaves.remove(main)
         val low = HashMap<Int, Int>()
         for (i in 0 until size) if (comp[i] in leaves) {
             val o = low[comp[i]]
             if (o == null || nh[i] < nh[o]) low[comp[i]] = i
         }
-        val doors = lines.indices.filter { lines[it].way == Way.LIFT }.map { if (reversed[it]) to[it] - 1 else from[it] }
+        var opened = false
         for ((c, i) in low) {
             var best = -1
             var bestC = Float.MAX_VALUE
@@ -335,8 +361,12 @@ internal class SkiNet(val lines: List<NetLine>, val radiusKm: Float, private val
                     bestC = d; best = o
                 }
             }
-            if (best >= 0) transfer(i, best)
+            if (best >= 0) {
+                transfer(i, best)
+                opened = true
+            }
         }
+        return opened
     }
 
     private fun transfer(a: Int, b: Int) {
@@ -346,14 +376,14 @@ internal class SkiNet(val lines: List<NetLine>, val radiusKm: Float, private val
         else edge(a, b, TRANSFER, 900f + km * 1.5f * 1000f / 8f, km)
     }
 
-    /** Strongly connected parts by skis and lifts alone (walking up a run does not count). */
-    private fun strong(): IntArray {
+    /** Strongly connected parts by skis and lifts alone (walking up a run only counts when asked). */
+    private fun strong(walking: Boolean = false): IntArray {
         val h = IntArray(size + 1)
-        for (i in 0 until cnt) if (tmpKind[i] != WALK) h[tmpFrom[i] + 1]++
+        for (i in 0 until cnt) if (walking || tmpKind[i] != WALK) h[tmpFrom[i] + 1]++
         for (i in 0 until size) h[i + 1] += h[i]
         val nb = IntArray(h[size])
         val put = h.copyOf()
-        for (i in 0 until cnt) if (tmpKind[i] != WALK) nb[put[tmpFrom[i]]++] = tmpTo[i]
+        for (i in 0 until cnt) if (walking || tmpKind[i] != WALK) nb[put[tmpFrom[i]]++] = tmpTo[i]
         // Tarjan without recursion
         val comp = IntArray(size) { -1 }
         val idx = IntArray(size) { -1 }
@@ -410,6 +440,7 @@ internal class SkiNet(val lines: List<NetLine>, val radiusKm: Float, private val
         private const val FLAT_LIFT_M = 12f
         private const val WRONG_WAY_M = 25f
         private const val TRANSFER_HIGH = 5f
+        private const val DEAD_END_ROUNDS = 12
         /** Getting on a lift: the queue, the gate, waiting for the cabin. */
         const val WAIT_S = 100f
 

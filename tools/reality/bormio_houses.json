@@ -1,0 +1,203 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/bormio.json). Points lie inside the outlines of OpenStreetMap; the aerial mosaic is shifted 5-12 m to the north-west.",
+ "houses": [
+  {
+   "name": "Collegiata dei Santi Gervasio e Protasio",
+   "church": true,
+   "lat": 46.46754,
+   "lon": 10.37789,
+   "wall": "#cfa196",
+   "roofc": "#857d74",
+   "eaves": 15,
+   "pitch": 0.6,
+   "towers": [
+    {
+     "w": 6,
+     "h": 27,
+     "cap": "spire",
+     "caph": 17,
+     "capc": "#8d8880",
+     "lat": 46.46745,
+     "lon": 10.37795
+    }
+   ]
+  },
+  {
+   "name": "Torre Civica",
+   "church": true,
+   "lat": 46.46804,
+   "lon": 10.37792,
+   "wall": "#a89c88",
+   "roofc": "#85827a",
+   "eaves": 6,
+   "pitch": 0.4,
+   "towers": [
+    {
+     "w": 8,
+     "h": 26,
+     "cap": "flat",
+     "caph": 1.5,
+     "capc": "#a89c88",
+     "lat": 46.46804,
+     "lon": 10.37792
+    }
+   ]
+  },
+  {
+   "name": "Grand Hotel Bagni Nuovi",
+   "lat": 46.48636,
+   "lon": 10.3608,
+   "floors": 5,
+   "wall": "#d99a92",
+   "roof": "hip",
+   "roofc": "#77735f",
+   "style": "render",
+   "tower": null,
+   "bays": 11
+  },
+  {
+   "name": "Hotel San Lorenzo",
+   "lat": 46.46819,
+   "lon": 10.37291,
+   "floors": 6,
+   "wall": "#2f4a3c",
+   "roof": "gable",
+   "roofc": "#8a877e",
+   "style": "render",
+   "tower": null,
+   "bays": 7
+  },
+  {
+   "name": "Palazzo del Podestà",
+   "lat": 46.46725,
+   "lon": 10.37714,
+   "floors": 2,
+   "wall": "#cdbfa6",
+   "roof": "gable",
+   "roofc": "#85827a",
+   "style": "render",
+   "tower": null,
+   "bays": 4
+  },
+  {
+   "name": "Hotel Baita dei Pini",
+   "lat": 46.46548,
+   "lon": 10.37308,
+   "floors": 5,
+   "wall": "#cfc6b8",
+   "roof": "gable",
+   "roofc": "#6b6058",
+   "style": "balcony",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "Hotel Villa Rina",
+   "lat": 46.46319,
+   "lon": 10.36484,
+   "floors": 5,
+   "wall": "#e8e2da",
+   "roof": "gable",
+   "roofc": "#75706a",
+   "style": "balcony",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "Villa Feleit",
+   "lat": 46.46246,
+   "lon": 10.38102,
+   "floors": 5,
+   "wall": "#b5a88c",
+   "roof": "hip",
+   "roofc": "#8a8578",
+   "style": "render",
+   "tower": null,
+   "bays": 4
+  },
+  {
+   "name": "Hotel Girasole 2000",
+   "lat": 46.44482,
+   "lon": 10.38864,
+   "floors": 3,
+   "wall": "#b39b4a",
+   "roof": "flat",
+   "roofc": "#6d625a",
+   "style": "render",
+   "tower": null,
+   "bays": 9
+  },
+  {
+   "name": "Baita de Mario",
+   "lat": 46.45404,
+   "lon": 10.38729,
+   "floors": 4,
+   "wall": "#dcd3c4",
+   "roof": "gable",
+   "roofc": "#85827a",
+   "style": "balcony",
+   "tower": null,
+   "bays": 8
+  },
+  {
+   "name": "Chalet La Rocca",
+   "lat": 46.44284,
+   "lon": 10.39849,
+   "floors": 2,
+   "wall": "#4a382d",
+   "roof": "gable",
+   "roofc": "#6f6a63",
+   "style": "timber",
+   "tower": null,
+   "bays": 5
+  },
+  {
+   "name": "Park Hotel Santa Caterina",
+   "lat": 46.412,
+   "lon": 10.49558,
+   "floors": 6,
+   "wall": "#e3b1a8",
+   "roof": "gable",
+   "roofc": "#5f5c58",
+   "style": "render",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "Residence 3 Signori",
+   "lat": 46.41257,
+   "lon": 10.49142,
+   "floors": 6,
+   "wall": "#dcc9ae",
+   "roof": "gable",
+   "roofc": "#6f706c",
+   "style": "balcony",
+   "tower": null,
+   "bays": 12
+  },
+  {
+   "name": "Hotel Baita Fiorita di Deborah Compagnoni",
+   "lat": 46.41255,
+   "lon": 10.49501,
+   "floors": 5,
+   "wall": "#eceae6",
+   "roof": "gable",
+   "roofc": "#6f706c",
+   "style": "balcony",
+   "tower": null,
+   "bays": 5
+  },
+  {
+   "name": "Sunny Valley Kelo Lodge",
+   "lat": 46.38703,
+   "lon": 10.4801,
+   "floors": 3,
+   "wall": "#8f6d4a",
+   "roof": "gable",
+   "roofc": "#77736c",
+   "style": "timber",
+   "tower": null,
+   "bays": 9
+  }
+ ]
+}

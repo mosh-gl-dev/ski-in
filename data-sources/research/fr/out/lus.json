@@ -1,0 +1,64 @@
+{
+ "key": "lus",
+ "status": "partly",
+ "status_note": "Alpine skiing ended: the Drome department announced in September 2026 that the four drags will not run in winter 2026/27 and will be dismantled later; one beginners' rope tow, cross-country skiing, ski touring and sledging go on (opening announced 19 December 2026 to 7 March 2027)",
+ "official_km": 6,
+ "official_lifts": 6,
+ "map_errors": [
+  "All four drags are 'operating' in the dossier; they stand still since 2026 (https://france3-regions.franceinfo.fr/auvergne-rhone-alpes/drome/c-est-affreux-pour-le-village-lus-la-jarjatte-peine-a-tourner-la-page-du-ski-alpin-3428010.html, https://www.ici.fr/emissions/l-info-d-ici-ici-drome-ardeche/on-fait-mourir-les-villages-les-habitants-decus-apres-l-annonce-de-la-fin-des-remontees-mecaniques-de-lus-la-jarjatte-8950758, https://remontees-mecaniques.net/bdd/station-lus-la-jarjatte-1504.html)",
+  "Missing in the dossier: two rope tows, Petits Loups at the front de neige and Marmotins at the foot of the drag Aiguilles (map of 2025: https://membres.remontees-mecaniques.net/benbel/PdP/20250811_Lus_la_Jarjatte.jpg); their exact ends were not found on the aerial",
+  "Contradiction: the tourist office page of the Drome (https://www.drome-cestmanature.com/fiches/domaine-de-ski-alpin-station-lus-la-jarjatte/) still describes TK1 and TK2 as running on weekends and holidays; news and lift database say all four stay closed. Press followed.",
+  "The map has no names of pistes. Official map: Vacheres and Gelinotte green; Lievre Blanc, Bartavelle, Chamois, Forestiere blue; Aiguilles red"
+ ],
+ "signature": [
+  "Wall of pale grey limestone peaks over the head of the valley: Tete de Vacheres 2402 m (44.67437,5.79909), the needle of the Bouffet 2164 m (44.66786,5.79884), Garnesier 2383 m (44.66024,5.7919)",
+  "The wide white gravel bed of the Buech torrent beside the hamlet, about 44.677,5.7565",
+  "Hamlet of La Jarjatte, some 40 stone and rendered houses, 2 floors, grey sheet and red-brown roofs, 44.67525,5.75721",
+  "Pistes are narrow lanes cut in dense fir and pine forest, running east from the hamlet",
+  "Dark wooden station building on posts with a balcony, 44.67446,5.75797, 9 m, and a wooden hut at the foot of the first drag"
+ ],
+ "facts": [
+  {
+   "about": "Aiguilles, Champ Tondu 1, Champ Tondu 2, Vachères",
+   "what": "will not run in winter 2026/27, to be dismantled later, article of 6 October 2026",
+   "seen": "text",
+   "url": "https://france3-regions.franceinfo.fr/auvergne-rhone-alpes/drome/c-est-affreux-pour-le-village-lus-la-jarjatte-peine-a-tourner-la-page-du-ski-alpin-3428010.html"
+  },
+  {
+   "about": "all four drags",
+   "what": "department's decision of September 2026, a small rope tow for beginners is kept, cross-country goes on",
+   "seen": "text",
+   "url": "https://www.ici.fr/emissions/l-info-d-ici-ici-drome-ardeche/on-fait-mourir-les-villages-les-habitants-decus-apres-l-annonce-de-la-fin-des-remontees-mecaniques-de-lus-la-jarjatte-8950758"
+  },
+  {
+   "about": "Vachères",
+   "what": "same source and state as the other three: listed as out of service 2026: Vacheres 1964, Champ Tondu 1 1968, Champ Tondu 2 1976, Aiguilles 1988",
+   "seen": "text",
+   "url": "https://remontees-mecaniques.net/bdd/station-lus-la-jarjatte-1504.html"
+  },
+  {
+   "about": "protest",
+   "what": "a moratorium of one year was asked for on 12 October 2026; no answer found",
+   "seen": "text",
+   "url": "https://www.ici.fr/auvergne-rhone-alpes/drome-26/lus-la-croix-haute/un-moratoire-reclame-sur-la-fermeture-des-remontees-mecaniques-de-la-station-de-lus-la-jarjatte-6849582"
+  },
+  {
+   "about": "station building",
+   "what": "dark brown wood, balcony, grey sheet roof, ticket window under the house",
+   "seen": "photo",
+   "url": "https://remontees-mecaniques.net/bdd/reportage-tkd-de-vacheres-montaz-mautino-9210.html"
+  },
+  {
+   "about": "piste map 2025",
+   "what": "names and colours of the pistes, rope tows",
+   "seen": "photo",
+   "url": "https://membres.remontees-mecaniques.net/benbel/PdP/20250811_Lus_la_Jarjatte.jpg"
+  },
+  {
+   "about": "opening dates",
+   "what": "19 December 2026 to 7 March 2027 for the station as a whole",
+   "seen": "text",
+   "url": "https://www.lesstationsdeladrome.fr/stations/lus-la-jarjatte/"
+  }
+ ]
+}

@@ -1,0 +1,505 @@
+{
+ "key": "via_lattea",
+ "status": "open",
+ "status_note": "Season 2026/27: 5 December 2026 to 11 April 2027 (Italy; the links Sestriere - Sansicario - Sauze d'Oulx were open on 8 December 2026), 28 November 2026 to 17 April 2027 (Montgenèvre). The two new 10-seat gondolas of Montgenèvre, Chalvet and Fournéous, were still 'out of period' on the official live page of 16 December 2026; announced for the Christmas holidays.",
+ "official_km": 400,
+ "official_lifts": 70,
+ "map_errors": [
+  "Sestriere - Fraiteve has cabins of 8, the map says 6 (https://www.remontees-mecaniques.net/bdd/reportage-721.html)",
+  "Chalmettes and TMX Serre Thibaud carry cabins of 8 besides chairs of 6, the map says 6 or nothing (https://www.remontees-mecaniques.net/bdd/reportage-4519.html)",
+  "Col Saurel (44.91596,6.76684 to 44.90314,6.76811) is marked as operating: out of service since 2015, chairs and towers taken down in 2024, its material goes to the new line Gimont - Colletto Verde (https://www.lift-world.info/fr/lifts/2032/datas.htm)",
+  "Trampolini chair (45.00809,6.93963) is marked as operating but out of use",
+  "Gimont - Colletto Verde, detachable chair of 4 from about 2060 to 2560 m near the top of Rocher de l'Aigle: on the official live list of 16 December 2026 but closed, announced for the course of the winter 2026/27; not on the map, left out on purpose until it runs (https://montgenevre.com/en/winter/live/snow-information)",
+  "La Butte (no. 91), a carpet in Montgenèvre, is on the official map of 2025/26 and missing in the dossier; its ends were not found",
+  "Fraiteve, Serra Granet, Gondrans, Garnel, Jouvenceaux - Sportinia and Cesana - Ski Lodge are one lift each with a middle station, the map has two pieces",
+  "OpenStreetMap outlines stand beside the aerial photo of Esri: about 50 m at Sansicario (44.9655,6.811), 25 m at Sauze La Torre, 40 m in the west of Sestriere (44.957,6.8755); no shift in Montgenèvre and Claviere"
+ ],
+ "signature": [
+  "Torre Bianca, Sestriere: 44.95582,6.87682; round white tower about 25 m across, 17 levels on the map (about 50 m, not measured), flat roof, low round base; white #e9e8e3",
+  "Torre Rossa, Sestriere: 44.95598,6.87904; round tower about 20 m across, 13 levels (about 38 m, not measured), flat roof; orange brown #b3703f",
+  "Grand Hotel La Torre, Sauze d'Oulx: 45.02880,6.85790; round white tower 30 m across, hollow inside, 10 levels (about 30 m, not measured), round roof of glass; white #e8ebea",
+  "Grand Hotel Principi di Piemonte, above Sestriere: 44.95035,6.87410; big curved hotel with a round wing and small pointed turrets, about 8 floors (height not found); beige #cdb898, dark roof #4c4d50",
+  "Olympic village, Sestriere: two round white towers about 25 m across, about 9 floors (about 27 m, not measured), dark flat roofs with a rim, at 44.95536,6.87499 and 44.95537,6.87549, joined to low white blocks; around them rows of 3-floor terraces with fronts of turquoise glass #7fc4b4 and red brown flat roofs",
+  "Nest, Sestriere: 44.95820,6.87560; half round stepped building of 5 terraces, sloping glass on every step, glass drum on top; stone, brown wood, blue grey glass; height not found",
+  "Grand Hotel Sestriere: 44.95883,6.87700; curved bar about 170 m long and 6 floors, dark brown #5f4536, stepped red brown terraces to the south, flat grey roof",
+  "Ski jumps of Pragelato 2006: two big landing slopes of green plastic side by side at 45.00683,6.93935, steel inruns up to 45.00586,6.94130, three small jumps at 45.0074,6.9403; out of use; height of the inruns not found",
+  "Pino di vetro, Sestriere: 44.95632,6.87797; slender pointed cone of stacked dark green glass discs #1f4a3a, about 15 m high and 3 m wide below (from the proportions of the photo, not measured), on a stone mound in a round basin 12 m across",
+  "Obelisk of Napoleon, Montgenèvre: 44.93298,6.72781; stone shaft hardly narrower at the blunt top, on a square pedestal, pale grey #a9a49b; height not found (shadow 14 m on the photo of the IGN)"
+ ],
+ "facts": [
+  {
+   "about": "Sestriere - Fraiteve 1, Sestriere - Fraiteve",
+   "what": "Leitner 2005, cabins of 8 (the map says 6): white and silver frame with dark glass; stations under a white hood with black glass",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-721.html"
+  },
+  {
+   "about": "Pattemouche-Anfiteatro",
+   "what": "cable car of Leitner 2005, 60 places, cabin red with black; the lower station is a white house with stone edges and a timber gable",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-3915.html"
+  },
+  {
+   "about": "Rocher de l'Aigle",
+   "what": "Doppelmayr 2023, 10 seats, black cabins, dark grey hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8625.html"
+  },
+  {
+   "about": "TCD 10 Fournéous",
+   "what": "black cabin with the lettering '3 Fournéous / Montgenèvre' on a picture of the announcement, perhaps a rendering: therefore no colour is written in the file of the planet. Doppelmayr, 10 seats",
+   "seen": "photo",
+   "url": "https://www.skipass.com/news/montgenvre-secteur-chalvet-nouveautes.html"
+  },
+  {
+   "about": "TCD 10 Fournéous, TCD 10 Chalvet",
+   "what": "new for the winter 2026/27, announced to open for Christmas 2026; they replace TCD6 Chalvet, TSF2 Chalvet and TKD 3 Fournéous. An opening was not confirmed",
+   "seen": "text",
+   "url": "https://www.iloveski.org/fr/2026/10/20/montgenevre-32-millions-euros/"
+  },
+  {
+   "about": "Chalmettes",
+   "what": "Poma 2008 telemix, cabins of 8 and chairs of 6; cabins silver grey with dark glass, the station a long hood clad in wood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-4519.html"
+  },
+  {
+   "about": "TMX Serre Thibaud",
+   "what": "Poma 2008 telemix 8/6, the station clad in wood with dark glass; colour of the cabins not seen clearly",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6066.html"
+  },
+  {
+   "about": "Cesana-Ski Lodge 1, Cesana-Ski Lodge 2",
+   "what": "Leitner 2004, 8 seats, cabins white frame with dark glass, white hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2571.html"
+  },
+  {
+   "about": "Cit Roc",
+   "what": "Leitner 2022, 6 seats, no bubble; lower station red (Audi), grey above with a red line",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8322.html"
+  },
+  {
+   "about": "Nuova Nube",
+   "what": "lime green hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-630.html"
+  },
+  {
+   "about": "Trebials",
+   "what": "white hood with black glass",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-629.html"
+  },
+  {
+   "about": "Chisonetto-Banchetta",
+   "what": "dark green sheds as stations",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-69.html"
+  },
+  {
+   "about": "TSD4 Ski Lodge - La Sellette",
+   "what": "station with a white roof and blue sides",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2420.html"
+  },
+  {
+   "about": "TSD4 Soleil Boeuf - Roccia Rotonda",
+   "what": "green station",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2419.html"
+  },
+  {
+   "about": "Serra Granet 1, Serra Granet 2",
+   "what": "blue and white station; one chairlift with a station in the middle",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8873.html"
+  },
+  {
+   "about": "Sportinia",
+   "what": "station of grey metal",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8876.html"
+  },
+  {
+   "about": "Jouvenceaux - Sportinia",
+   "what": "white stations with a blue line, open chairs of 4",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2305.html"
+  },
+  {
+   "about": "Lago Nero",
+   "what": "grey stations, open chairs of 4",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8857.html"
+  },
+  {
+   "about": "Rocce Nere",
+   "what": "red Audi panel at the station, open chairs of 4",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8850.html"
+  },
+  {
+   "about": "Gondrans",
+   "what": "white and dark stations, open chairs of 4",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2234.html"
+  },
+  {
+   "about": "Rafuyel-Sagnalonga",
+   "what": "white and dark hood, open chairs of 4",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8861.html"
+  },
+  {
+   "about": "Rafuyel",
+   "what": "green and grey, open chairs of 2",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2100.html"
+  },
+  {
+   "about": "La Coche",
+   "what": "green station, open chairs of 4",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2353.html"
+  },
+  {
+   "about": "Baby Sansicario",
+   "what": "green and white, blue seats",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2354.html"
+  },
+  {
+   "about": "Nube d'Argento",
+   "what": "fixed chair of 4, dark station",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8843.html"
+  },
+  {
+   "about": "Garnel 1, Garnel 2",
+   "what": "fixed chair of 4, blue seats, station in the middle",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-699.html"
+  },
+  {
+   "about": "Crête",
+   "what": "open chairs of 4, 2018",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6937.html"
+  },
+  {
+   "about": "Col Saurel (fermé)",
+   "what": "Poma 2000, out of service since 2015 (how it looked before it was taken down)",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2381.html"
+  },
+  {
+   "about": "Colletto Verde (Gimont - Colletto Verde)",
+   "what": "new detachable chair of 4, 2060 to 2560 m, listed as planned; on the official live list of Montgenèvre of 16 December 2026 it is closed, so it is not in new_lifts",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/via-lattea-sestriere-sauze-doulx-san-sicario-claviere-montgenevre/ski-lifts/l109345/"
+  },
+  {
+   "about": "Trampolini (in disuso)",
+   "what": "two-seat chair of the Olympic ski jumps, out of use; acts of the region in 2026 foresee to bring it back",
+   "seen": "text",
+   "url": "https://www.regione.piemonte.it/governo/bollettino/abbonati/2026/12/attach/dda2010000111_11500.pdf"
+  },
+  {
+   "about": "Trampolini (in disuso)",
+   "what": "the ski jumps of Pragelato are completely out of use",
+   "seen": "text",
+   "url": "https://webthesis.biblio.polito.it/28085/1/tesi.pdf"
+  },
+  {
+   "about": "season",
+   "what": "5 December 2026 to 11 April 2027 on the Italian side",
+   "seen": "text",
+   "url": "https://www.affaritaliani.it/economia/vialattea-e-bardonecchia-via-alla-stagione-sciistica-il-5-dicembre-500-km-di-piste-e-oltre-61-milioni-di-investimenti.html"
+  },
+  {
+   "about": "map of the pistes 2025/26",
+   "what": "list of all the lifts with their numbers; La Butte (91) is a carpet that the map of the dossier does not have",
+   "seen": "text",
+   "url": "https://montgenevre.com/wp-content/uploads/2025/12/Skimap-2025-2026-DEF_compressed.pdf"
+  },
+  {
+   "about": "Torre Bianca (Grand Hotel Duchi d'Aosta)",
+   "what": "round white tower, rows of small windows, flat roof; 17 levels on OpenStreetMap, 14 in a listing",
+   "seen": "photo",
+   "url": "https://www.vallesusa-tesori.it/en/luoghi/architettura-moderna-sestriere/"
+  },
+  {
+   "about": "Torre Rossa",
+   "what": "round orange brown tower, flat roof; 13 levels on OpenStreetMap",
+   "seen": "photo",
+   "url": "https://www.vallesusa-tesori.it/en/luoghi/architettura-moderna-sestriere/"
+  },
+  {
+   "about": "Torre Rossa",
+   "what": "closed by the court in January 2026 for its fire protection; a reopening was not found",
+   "seen": "text",
+   "url": "https://www.open.online/2026/01/11/sequestro-hotel-torre-rossa-sestriere-impianto-antincendio-non-a-norma/"
+  },
+  {
+   "about": "Villaggio degli Atleti",
+   "what": "low white blocks; the two round white towers of about 9 floors at its south side are in the signature",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Sestriere_2017.jpg"
+  },
+  {
+   "about": "Villaggio Olimpico 1",
+   "what": "low terraces with fronts of turquoise glass",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-721.html"
+  },
+  {
+   "about": "Villaggio Olimpico 2",
+   "what": "low terraces with fronts of turquoise glass",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-721.html"
+  },
+  {
+   "about": "Villaggio Olimpico 3",
+   "what": "low terraces with fronts of turquoise glass",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-721.html"
+  },
+  {
+   "about": "Grand Hotel Principi di Piemonte",
+   "what": "beige, dark balconies, a round wing in front, turrets on the dark roof",
+   "seen": "photo",
+   "url": "https://www.icastelli.net/en/roseo-hotel-sestriere"
+  },
+  {
+   "about": "Nest (formerly Shackleton Mountain Resort)",
+   "what": "half round terraces of stone, wood and glass one above the other, a glass drum on top; same address (Via Assietta 1 bis) and registration as the former Shackleton Mountain Resort",
+   "seen": "photo",
+   "url": "https://turismotorino.org/en/visit/accommodation/nest"
+  },
+  {
+   "about": "Grand Hotel Sestriere",
+   "what": "very long curved building, dark brown, stepped terraces to the south, flat grey roof",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Sestriere_2017.jpg"
+  },
+  {
+   "about": "Grand Hotel La Torre",
+   "what": "round white tower of 1937, hollow inside, roof of glass",
+   "seen": "photo",
+   "url": "https://turismotorino.org/en/visit/accommodation/grand-hotel-la-torre"
+  },
+  {
+   "about": "White tower block of Sauze centre",
+   "what": "square white block above the roofs of the centre, seen from far on a panorama; 12 levels on OpenStreetMap, 8 to 9 counted on the photo",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/Category:Sauze_d%27Oulx"
+  },
+  {
+   "about": "Hotel Splendid",
+   "what": "white with balconies of dark wood",
+   "seen": "photo",
+   "url": "https://turismotorino.org/en/visit/accommodation/splendid"
+  },
+  {
+   "about": "Hotel K2",
+   "what": "white concrete with balconies of honey coloured wood, stone ground floor",
+   "seen": "photo",
+   "url": "https://turismotorino.org/en/visit/accommodation/k2"
+  },
+  {
+   "about": "CGH Le Napoléon",
+   "what": "stone below, white and wooden balconies above, three gables",
+   "seen": "photo",
+   "url": "https://montgenevre.com/prestataire/cgh-residences-spas-le-napoleon-917215/"
+  },
+  {
+   "about": "MMV Le Hameau des Airelles",
+   "what": "brown wood and stone",
+   "seen": "photo",
+   "url": "https://montgenevre.com/prestataire/mmv-le-hameau-des-airelles-5810809/"
+  },
+  {
+   "about": "CGH Le Chalet des Dolines",
+   "what": "honey coloured wood",
+   "seen": "photo",
+   "url": "https://montgenevre.com/prestataire/cgh-residences-spas-le-chalet-des-dolines-225428/"
+  },
+  {
+   "about": "Hôtel Valérie",
+   "what": "cream front with dark balconies",
+   "seen": "photo",
+   "url": "https://montgenevre.com/prestataire/hotel-valerie-226862/"
+  },
+  {
+   "about": "VTF Le Grand Hôtel",
+   "what": "cream white, the top floor in dark red brown wood, hip roof of blue grey metal (light grey on the aerial photo)",
+   "seen": "photo",
+   "url": "https://montgenevre.com/prestataire/vtf-le-grand-hotel-923053/"
+  },
+  {
+   "about": "Chalet Saint-Bernard",
+   "what": "pale wall below a gable of dark wood",
+   "seen": "photo",
+   "url": "https://montgenevre.com/prestataire/chalet-saint-bernard-362071/"
+  },
+  {
+   "about": "Les Terrasses du Chalvet",
+   "what": "honey brown wooden chalet on a stone base with a wide terrace",
+   "seen": "photo",
+   "url": "https://montgenevre.com/prestataire/les-terrasses-4879005/"
+  },
+  {
+   "about": "La Baita Colle Bercia",
+   "what": "black brown wood",
+   "seen": "photo",
+   "url": "https://montgenevre.com/prestataire/la-baita-colle-bercia-2288-mt-6856592/"
+  },
+  {
+   "about": "Club Med Pragelato",
+   "what": "village of small houses, yellow cream or white render below, honey brown wood above",
+   "seen": "photo",
+   "url": "https://snowscene.com.au/accommodation/club-med-pragelato-vialattea/"
+  },
+  {
+   "about": "San Giovanni Battista, Sauze d'Oulx",
+   "what": "grey rough stone, roof of stone slabs, Romanesque bell tower with a stone spire and four small corner points (heights estimated from the photo, not measured)",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/Category:Churches_in_Sauze_d%27Oulx"
+  },
+  {
+   "about": "Église Saint-Maurice, Montgenèvre",
+   "what": "ochre brown stone, dark roof, square bell tower with a pointed spire of the same stone (heights estimated from the photo, not measured)",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/Category:Winters_in_Montgen%C3%A8vre"
+  },
+  {
+   "about": "Santa Maria Assunta, Pragelato",
+   "what": "beige front with a round window, square bell tower with a clock at its left corner, very low cap (heights estimated from the photo, not measured)",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/Category:Buildings_in_Pragelato"
+  },
+  {
+   "about": "La Gargote",
+   "what": "chalet at the foot of the pistes, apres-ski with DJ sets, space inside and outside",
+   "seen": "text",
+   "url": "https://www.voloscontato.it/guide-per-viaggiatori/sestriere-discoteche-e-locali-notturni.php"
+  },
+  {
+   "about": "La Gargote",
+   "what": "listed with a terrace outside and DJ sets",
+   "seen": "text",
+   "url": "https://turismotorino.org/visit/where-to-eat/ristorante-la-gargotte"
+  },
+  {
+   "about": "Pino di vetro",
+   "what": "slender cone of dark green glass discs one above the other, on a stone mound inside a round basin of 12 m; about 15 m high by the proportions of the photo",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Sestriere_-_Pino_di_vetro.jpg"
+  },
+  {
+   "about": "Obélisque Napoléon",
+   "what": "pale grey stone shaft, slightly narrower at the blunt top, on a square pedestal; opened 1804, blown up and rebuilt in 1835; height not found, its shadow on the photo of the IGN is 14 m long",
+   "seen": "photo",
+   "url": "https://montgenevre.com/en/provider/napoleon-obelisk-795798"
+  },
+  {
+   "about": "palette Sestriere centre",
+   "what": "white, cream and dark brown blocks under grey roofs",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Sestriere_2017.jpg"
+  },
+  {
+   "about": "palette Pragelato",
+   "what": "beige render, stone and dark wood, roofs of stone slabs; town hall in cream",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/Category:Buildings_in_Pragelato"
+  },
+  {
+   "about": "palette Montgenèvre village, palette Montgenèvre Obélisque",
+   "what": "cream fronts and wood in the village; honey coloured wood above stone around the obelisk",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/Category:Winters_in_Montgen%C3%A8vre"
+  },
+  {
+   "about": "palette Sauze d'Oulx",
+   "what": "white and cream blocks with balconies of brown wood",
+   "seen": "photo",
+   "url": "https://turismotorino.org/en/visit/accommodation/k2"
+  },
+  {
+   "about": "Trampolini di Pragelato",
+   "what": "two big landing slopes of green plastic side by side with inruns of steel, three small ones beside them, light masts",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/Category:Stadio_del_Trampolino"
+  },
+  {
+   "about": "palette Claviere",
+   "what": "yellow ochre house with black brown balconies and a dark roof",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/Category:Buildings_in_Claviere"
+  },
+  {
+   "about": "palette Sansicario Alto",
+   "what": "long brown terraces of concrete and wood behind the lift",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2354.html"
+  },
+  {
+   "about": "palette Cesana, palette Sauze d'Oulx old centre",
+   "what": "roofs of grey stone slabs, seen on the aerial photo",
+   "seen": "photo",
+   "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+  },
+  {
+   "about": "Col Saurel (fermé)",
+   "what": "closed 2015, pulled down 2024, \"rebuilt on new track\"",
+   "seen": "text",
+   "url": "https://www.lift-world.info/fr/lifts/2032/datas.htm"
+  },
+  {
+   "about": "Col Saurel (fermé)",
+   "what": "members report chairs and towers taken down in October 2024",
+   "seen": "text",
+   "url": "https://www.remontees-mecaniques.net/forums/index.php?showtopic=41824"
+  },
+  {
+   "about": "Col Saurel (fermé)",
+   "what": "report of 18 July 2026 from the summit above it: only the lower station is to be seen, the new line far from ready",
+   "seen": "text",
+   "url": "https://www.gulliver.it/itinerari/saurel-cima-da-claviere-per-la-valle-gimont/2026/07/18/344205/"
+  },
+  {
+   "about": "Colletto Verde (Gimont - Colletto Verde)",
+   "what": "official list of all lifts, 16 December 2026 12:20: SG4 Colletto Verde closed; no Col Saurel in the list",
+   "seen": "text",
+   "url": "https://montgenevre.com/en/winter/live/snow-information"
+  },
+  {
+   "about": "Trampolini (in disuso)",
+   "what": "article for the Games of 2026: the jumps were used until 2009 only, the forest has swallowed the chairlift",
+   "seen": "text",
+   "url": "https://web.de/magazine/sport/olympia/winter/schandfleck-umweltbombe-turin-2006-lebt-albtraum-41839536"
+  },
+  {
+   "about": "TCD 10 Fournéous, TCD 10 Chalvet",
+   "what": "official live page, 16 December 2026 12:20: TC10 Chalvet and TC10 Fournéous out of period, not yet running",
+   "seen": "text",
+   "url": "https://montgenevre.com/en/winter/live/snow-information"
+  },
+  {
+   "about": "season",
+   "what": "ANSA 8 December 2026: the season runs, Sestriere, Sansicario and Sauze d'Oulx are linked on skis, until 11 April 2027",
+   "seen": "text",
+   "url": "https://www.ladige.it/attualita/a-sestriere-aperta-la-stagione-dello-sci-con-il-ponte-dellimmacolata-t9t97odz"
+  },
+  {
+   "about": "La Gargote",
+   "what": "apres-ski parties every afternoon with known DJs, 5 to 8 December 2025",
+   "seen": "text",
+   "url": "https://www.vallesusa-tesori.it/en/eventi/2025/12/5/sestriere-snow-week-25/"
+  }
+ ]
+}

@@ -1,0 +1,200 @@
+{
+ "_about": "What was found by hand about Rhêmes-Notre-Dame and Valgrisenche, winter 2026/27. Sources: data-sources/research/it/out/rhemes.json",
+ "lifts": {
+  "Chanavey": {
+   "he": "שאנאווה",
+   "station": [
+    "stationHood",
+    "#e2e5e1"
+   ]
+  },
+  "Chez Carral-Benevy": {
+   "he": "שה קאראל – בנבי"
+  },
+  "Tappeto 1": {
+   "he": "מסוע 1"
+  },
+  "Tappeto 2": {
+   "he": "מסוע 2"
+  },
+  "Tapis": {
+   "he": "המסוע של שאנאווה"
+  }
+ },
+ "walls": [
+  "#ebe7dc",
+  "#8f8a80",
+  "#a39b8d",
+  "#5f4333",
+  "#7a5a40"
+ ],
+ "roofs": [
+  "#8b8985",
+  "#77736d",
+  "#9b9993"
+ ],
+ "palettes": [
+  {
+   "name": "Bruil and Chanavey",
+   "lat": 45.5745,
+   "lon": 7.1205,
+   "km": 0.8,
+   "walls": [
+    "#ebe7dc",
+    "#8f8a80",
+    "#5f4333",
+    "#a39b8d"
+   ],
+   "roofs": [
+    "#8b8985",
+    "#77736d"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Valgrisenche",
+   "lat": 45.6335,
+   "lon": 7.066,
+   "km": 0.8,
+   "walls": [
+    "#ebe7dc",
+    "#a39b8d",
+    "#8f8a80",
+    "#7a5a40"
+   ],
+   "roofs": [
+    "#8b8985",
+    "#77736d"
+   ],
+   "style": "balcony"
+  }
+ ],
+ "places": [
+  {
+   "name": "Hotel Granta Parey",
+   "he": "גרנטה פארה",
+   "kind": "food",
+   "lat": 45.57933,
+   "lon": 7.12287
+  },
+  {
+   "name": "Hotel Grande Rousse",
+   "he": "גראנד רוס",
+   "kind": "food",
+   "lat": 45.57957,
+   "lon": 7.12332
+  },
+  {
+   "name": "Hotel Boule de Neige",
+   "he": "בול דה נז'",
+   "kind": "food",
+   "lat": 45.57782,
+   "lon": 7.12361
+  },
+  {
+   "name": "Chez Lidia",
+   "he": "שה לידיה",
+   "kind": "food",
+   "lat": 45.56893,
+   "lon": 7.1179
+  },
+  {
+   "name": "La Chemine",
+   "he": "לה שמין",
+   "kind": "food",
+   "lat": 45.58672,
+   "lon": 7.12894
+  },
+  {
+   "name": "Chiesa della Visitazione, Bruil",
+   "he": "כנסיית ברואיל",
+   "kind": "landmark",
+   "lat": 45.56972,
+   "lon": 7.11778
+  },
+  {
+   "name": "Chiesa di San Grato",
+   "he": "כנסיית סן גרטו",
+   "kind": "landmark",
+   "lat": 45.63037,
+   "lon": 7.06394
+  },
+  {
+   "name": "Les Tisserands",
+   "he": "לה טיסראן",
+   "kind": "landmark",
+   "lat": 45.63027,
+   "lon": 7.0646
+  },
+  {
+   "name": "Maison des Myrtilles",
+   "he": "מזון דה מירטיי",
+   "kind": "food",
+   "lat": 45.63751,
+   "lon": 7.0693
+  },
+  {
+   "name": "Albergo Grande Sassière",
+   "he": "גראנד סאסייר",
+   "kind": "food",
+   "lat": 45.63454,
+   "lon": 7.06543
+  },
+  {
+   "name": "Clapey Blanc",
+   "he": "קלאפה בלאן 2453",
+   "kind": "peak",
+   "lat": 45.5815,
+   "lon": 7.11171
+  },
+  {
+   "name": "Tête de Sort",
+   "he": "טט דה סור 2634",
+   "kind": "peak",
+   "lat": 45.57139,
+   "lon": 7.14641
+  },
+  {
+   "name": "Becca dell'Aouille",
+   "he": "בקה דל אואי 2688",
+   "kind": "peak",
+   "lat": 45.63238,
+   "lon": 7.04942
+  }
+ ],
+ "he": {
+  "Rhêmes-Notre-Dame": "רם נוטרדאם",
+  "Bruil": "ברואיל",
+  "Chanavey": "שאנאווה",
+  "Valgrisenche": "ולגריזנש",
+  "Planté": "פלאנטה",
+  "Gerbelle": "ז'רבל",
+  "Chez-Carral": "שה קאראל",
+  "La Béthaz": "לה בטה",
+  "Le Pessey": "לה פסה",
+  "Artalle": "ארטאל"
+ },
+ "parts": [
+  {
+   "name": "Rhêmes",
+   "he": "רם",
+   "lat": 45.5775,
+   "lon": 7.129,
+   "km": 3,
+   "also": [
+    "Rhemes",
+    "Chanavey"
+   ]
+  },
+  {
+   "name": "Valgrisenche",
+   "he": "ולגריזנש",
+   "lat": 45.6358,
+   "lon": 7.07,
+   "km": 3,
+   "also": [
+    "Valgrisenche Ski"
+   ]
+  }
+ ]
+}

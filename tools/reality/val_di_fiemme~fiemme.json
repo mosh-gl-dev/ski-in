@@ -1,0 +1,625 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/it/out/val_di_fiemme~fiemme.json",
+ "lifts": {
+  "Doss dei Laresi - Cermis": {
+   "he": "דוס דיי לרזי – צ'רמיס",
+   "colour": "#d6d9dc",
+   "station": [
+    "stationHood",
+    "#eef0f2"
+   ]
+  },
+  "Stalimen - Gardonè": {
+   "he": "סטלימן – גרדונה",
+   "colour": "#b3242a",
+   "seats": 8,
+   "station": [
+    "stationHood",
+    "#c9ced2"
+   ]
+  },
+  "Fondovalle - Doss dei Laresi": {
+   "he": "פונדובאלה – דוס דיי לרזי",
+   "colour": "#9cc4d8"
+  },
+  "Obereggen - Oberholz": {
+   "he": "אובראגן – אוברהולץ",
+   "kind": "bubble",
+   "bubble": true,
+   "colour": "#9fb3bd"
+  },
+  "Prà Fiori": {
+   "he": "פרה פיורי",
+   "station": [
+    "stationHood",
+    "#4b4d52"
+   ],
+   "kind": "bubble",
+   "bubble": true,
+   "colour": "#7d8794"
+  },
+  "Gardonè - Passo Feudo": {
+   "he": "גרדונה – פאסו פאודו",
+   "kind": "bubble",
+   "bubble": true,
+   "colour": "#a9b0b4"
+  },
+  "Tresca": {
+   "he": "טרסקה",
+   "station": [
+    "stationHood",
+    "#4a4d52"
+   ]
+  },
+  "Absam - Maierl": {
+   "he": "אבסאם – מאיירל",
+   "colour": "#4a5058",
+   "station": [
+    "stationHood",
+    "#34383f"
+   ]
+  },
+  "Ochsenweide": {
+   "he": "אוקסנוויידה",
+   "colour": "#3a3e44",
+   "seats": 8,
+   "station": [
+    "stationHood",
+    "#3b4047"
+   ]
+  },
+  "Kalditsch - Doladizza, Kalditsch, Doladizza": {
+   "he": "לה רוקה"
+  },
+  "Costabella": {
+   "he": "קוסטאבלה",
+   "station": [
+    "stationHood",
+    "#eceff2"
+   ]
+  },
+  "Pala di Santa": {
+   "he": "פאלה די סנטה",
+   "station": [
+    "stationHood",
+    "#dfe9f0"
+   ],
+   "kind": "bubble",
+   "bubble": true,
+   "colour": "#8a9298"
+  },
+  "Monte Agnello": {
+   "he": "מונטה אנילו"
+  },
+  "Latemar": {
+   "he": "לאטמר",
+   "colour": "#c0202a",
+   "seats": 10
+  },
+  "Lagorai": {
+   "he": "לגוראיי",
+   "station": [
+    "stationHood",
+    "#eceff2"
+   ]
+  },
+  "Plateau": {
+   "he": "פלטו"
+  },
+  "La Residenza - Passo Feudo": {
+   "he": "לה רזידנצה – פאסו פאודו"
+  },
+  "Panorama": {
+   "he": "פנורמה"
+  },
+  "Schwarzhorn 2, Corno Nero 2": {
+   "he": "קורנו נרו 2"
+  },
+  "Schwarzhorn 1, Corno Nero 1": {
+   "he": "קורנו נרו 1"
+  },
+  "Reiterjoch": {
+   "he": "רייטריוך",
+   "kind": "chair",
+   "seats": 8,
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#17191c"
+   ]
+  },
+  "Corno Bianco, Weißhorn": {
+   "he": "קורנו ביאנקו"
+  },
+  "Cavalese - Fondovalle": {
+   "he": "קוואלזה – פונדובאלה",
+   "colour": "#9cc4d8",
+   "seats": 8,
+   "station": [
+    "stationBox",
+    "#8a6f58"
+   ]
+  },
+  "Obereggen": {
+   "he": "אובראגן",
+   "station": [
+    "stationHood",
+    "#4d5559"
+   ]
+  },
+  "Campanil": {
+   "he": "קמפניל",
+   "station": [
+    "stationBox",
+    "#3a3d40"
+   ]
+  },
+  "Telemix Laner": {
+   "he": "לאנר",
+   "colour": "#c22a28",
+   "station": [
+    "stationHood",
+    "#1f46b8"
+   ]
+  },
+  "Eben": {
+   "he": "אייבן"
+  },
+  "Campo Scuola Latemar": {
+   "he": "לאטמר – שיפוע לימוד"
+  },
+  "Campo Scuola Gardonè": {
+   "he": "גרדונה – שיפוע לימוד"
+  },
+  "Campo Scuola Cermis": {
+   "he": "צ'רמיס – שיפוע לימוד"
+  },
+  "Doss dei Laresi": {
+   "he": "דוס דיי לרזי"
+  },
+  "Kinderteppich": {
+   "he": "מרבד הילדים"
+  }
+ },
+ "new_lifts": [
+  {
+   "name": "Malga Varena",
+   "he": "מלגה ורנה",
+   "kind": "drag",
+   "a": [
+    46.35228,
+    11.48397
+   ],
+   "b": [
+    46.3573,
+    11.48469
+   ]
+  }
+ ],
+ "walls": [
+  "#f6f3ec",
+  "#ffffff",
+  "#efe3cc",
+  "#e8c98a",
+  "#d9b9a0",
+  "#a8713f",
+  "#6e4c34"
+ ],
+ "roofs": [
+  "#6b5a4c",
+  "#8a6650",
+  "#a5684a",
+  "#6c6a66",
+  "#4b4d50"
+ ],
+ "palettes": [
+  {
+   "name": "Obereggen",
+   "lat": 46.3851,
+   "lon": 11.5272,
+   "km": 0.5,
+   "walls": [
+    "#f6f3ec",
+    "#ffffff",
+    "#efe3cc",
+    "#a8713f",
+    "#6e4c34"
+   ],
+   "roofs": [
+    "#6b5a4c",
+    "#8c8a82",
+    "#a8694a",
+    "#7a6a5c"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Cavalese",
+   "lat": 46.2905,
+   "lon": 11.462,
+   "km": 1.0,
+   "walls": [
+    "#f3efe6",
+    "#ead9bf",
+    "#efc9bd",
+    "#d9c3b0",
+    "#e6c3a6",
+    "#ffffff"
+   ],
+   "roofs": [
+    "#8a7362",
+    "#a5684a",
+    "#6c6560",
+    "#b0734e"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Predazzo",
+   "lat": 46.3115,
+   "lon": 11.6025,
+   "km": 0.9,
+   "walls": [
+    "#f0dc9c",
+    "#e8c98a",
+    "#f3ead6",
+    "#e2b98a",
+    "#ffffff",
+    "#8a5a3a"
+   ],
+   "roofs": [
+    "#8a7362",
+    "#a5684a",
+    "#6c6560",
+    "#b5563c"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Pampeago",
+   "lat": 46.3415,
+   "lon": 11.539,
+   "km": 0.35,
+   "walls": [
+    "#5d4030",
+    "#f3efe8",
+    "#8a5a3a"
+   ],
+   "roofs": [
+    "#5a5048",
+    "#6b5a4c"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Alpe Cermis",
+   "lat": 46.2506,
+   "lon": 11.5031,
+   "km": 0.35,
+   "walls": [
+    "#ece6da",
+    "#4a3528",
+    "#8a5a36"
+   ],
+   "roofs": [
+    "#3f5549",
+    "#5a5048"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Passo Lavazè",
+   "lat": 46.3546,
+   "lon": 11.4922,
+   "km": 0.4,
+   "walls": [
+    "#9a6242",
+    "#f0ece2",
+    "#6e4632"
+   ],
+   "roofs": [
+    "#7a4a34",
+    "#6b5a4c"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Petersberg – Pietralba",
+   "lat": 46.3945,
+   "lon": 11.4,
+   "km": 1.6,
+   "walls": [
+    "#f3efe6",
+    "#ffffff",
+    "#efe4cf",
+    "#a8744a"
+   ],
+   "roofs": [
+    "#9a5f4a",
+    "#8c8a82",
+    "#6c6a66"
+   ],
+   "style": "render"
+  }
+ ],
+ "places": [
+  {
+   "name": "Latemar – Eggentaler Horn",
+   "he": "לאטמר – אגנטלר הורן 2799",
+   "kind": "peak",
+   "lat": 46.37191,
+   "lon": 11.55679
+  },
+  {
+   "name": "Schwarzhorn / Corno Nero",
+   "he": "קורנו נרו – שוורצהורן 2439",
+   "kind": "peak",
+   "lat": 46.33478,
+   "lon": 11.4545
+  },
+  {
+   "name": "Weißhorn / Corno Bianco",
+   "he": "קורנו ביאנקו – וייסהורן 2316",
+   "kind": "peak",
+   "lat": 46.35439,
+   "lon": 11.44375
+  },
+  {
+   "name": "Pala di Santa",
+   "he": "פאלה די סנטה 2493",
+   "kind": "peak",
+   "lat": 46.34585,
+   "lon": 11.51231
+  },
+  {
+   "name": "Monte Agnello",
+   "he": "מונטה אנילו 2361",
+   "kind": "peak",
+   "lat": 46.32654,
+   "lon": 11.55878
+  },
+  {
+   "name": "Paion del Cermis",
+   "he": "פאיון דל צ'רמיס 2229",
+   "kind": "peak",
+   "lat": 46.24137,
+   "lon": 11.50355
+  },
+  {
+   "name": "Stadio del salto Giuseppe Dal Ben",
+   "he": "מקפצות הסקי האולימפיות של פרדאצו",
+   "kind": "landmark",
+   "lat": 46.3302,
+   "lon": 11.6052
+  },
+  {
+   "name": "Oberholz",
+   "he": "בקתת אוברהולץ – עץ וזכוכית",
+   "kind": "food",
+   "lat": 46.37167,
+   "lon": 11.54261
+  },
+  {
+   "name": "Ganischgeralm",
+   "he": "גאנישגר אלם – אפרה סקי",
+   "kind": "food",
+   "lat": 46.35122,
+   "lon": 11.54642
+  },
+  {
+   "name": "Platzl Mountain Lounge",
+   "he": "פלאצל – אפרה סקי באובראגן",
+   "kind": "food",
+   "lat": 46.38365,
+   "lon": 11.52644
+  },
+  {
+   "name": "LOOX",
+   "he": "לוקס – מועדון הלילה של אובראגן",
+   "kind": "food",
+   "lat": 46.38326,
+   "lon": 11.52636
+  },
+  {
+   "name": "Epircher Laner Alm",
+   "he": "אפירכר לאנר אלם",
+   "kind": "food",
+   "lat": 46.37251,
+   "lon": 11.53352
+  },
+  {
+   "name": "Mayrl Alm",
+   "he": "מאיירל אלם",
+   "kind": "food",
+   "lat": 46.36172,
+   "lon": 11.54371
+  },
+  {
+   "name": "Zischgalm",
+   "he": "צישגאלם",
+   "kind": "food",
+   "lat": 46.34972,
+   "lon": 11.54802
+  },
+  {
+   "name": "In.Treska",
+   "he": "אין טרסקה",
+   "kind": "food",
+   "lat": 46.33151,
+   "lon": 11.55807
+  },
+  {
+   "name": "Gardoné – The Mountain Riviera",
+   "he": "גרדונה – הריביירה של ההר",
+   "kind": "food",
+   "lat": 46.34045,
+   "lon": 11.57928
+  },
+  {
+   "name": "Rifugio Torre di Pisa",
+   "he": "בקתת טורה די פיזה 2671",
+   "kind": "food",
+   "lat": 46.36093,
+   "lon": 11.55955
+  },
+  {
+   "name": "Rifugio Paion",
+   "he": "בקתת פאיון",
+   "kind": "food",
+   "lat": 46.24217,
+   "lon": 11.50395
+  },
+  {
+   "name": "Baita Tonda",
+   "he": "באיטה טונדה",
+   "kind": "food",
+   "lat": 46.26464,
+   "lon": 11.48033
+  },
+  {
+   "name": "Palazzo della Magnifica Comunità di Fiemme",
+   "he": "ארמון הקהילה של ואל די פיימה",
+   "kind": "landmark",
+   "lat": 46.29169,
+   "lon": 11.45898
+  },
+  {
+   "name": "Pieve di Santa Maria Assunta",
+   "he": "כנסיית סנטה מריה אסונטה בפארק",
+   "kind": "landmark",
+   "lat": 46.2866,
+   "lon": 11.46191
+  },
+  {
+   "name": "Madonna di Pietralba / Maria Weissenstein",
+   "he": "מנזר פייטרלבה – מריה וייסנשטיין",
+   "kind": "landmark",
+   "lat": 46.39173,
+   "lon": 11.41298
+  },
+  {
+   "name": "Bletterbach",
+   "he": "קניון בלטרבאך",
+   "kind": "landmark",
+   "lat": 46.36288,
+   "lon": 11.4117
+  },
+  {
+   "name": "Malga Varena",
+   "he": "מלגה ורנה",
+   "kind": "food",
+   "lat": 46.35258,
+   "lon": 11.48417
+  },
+  {
+   "name": "Isi Hütte",
+   "he": "בקתת איזי",
+   "kind": "food",
+   "lat": 46.3431,
+   "lon": 11.4369
+  },
+  {
+   "name": "Lago di Lavazè",
+   "he": "אגם לבאצה – גלישת שדות",
+   "kind": "landmark",
+   "lat": 46.35579,
+   "lon": 11.49213
+  }
+ ],
+ "parts": [
+  {
+   "name": "Obereggen – Pampeago – Predazzo",
+   "he": "אובראגן – פמפיאגו – פרדאצו",
+   "lat": 46.356,
+   "lon": 11.548,
+   "km": 9,
+   "also": [
+    "Latemar",
+    "לאטמר",
+    "Ski Center Latemar",
+    "Obereggen",
+    "Pampeago",
+    "Predazzo",
+    "Gardone",
+    "Stalimen",
+    "Eggental"
+   ]
+  },
+  {
+   "name": "Alpe Cermis – Cavalese",
+   "he": "אלפה צ'רמיס – קוואלזה",
+   "lat": 46.262,
+   "lon": 11.487,
+   "km": 7,
+   "also": [
+    "Cermis",
+    "צ'רמיס",
+    "Cavalese",
+    "קבלזה",
+    "Val di Fiemme"
+   ]
+  },
+  {
+   "name": "Passo Oclini – Jochgrimm",
+   "he": "פאסו אוקליני – יוכגרים",
+   "lat": 46.345,
+   "lon": 11.448,
+   "km": 5,
+   "also": [
+    "Oclini",
+    "אוקליני",
+    "Jochgrimm",
+    "יוכגרים",
+    "Lavaze",
+    "לבאצה",
+    "Passo Lavazè"
+   ]
+  },
+  {
+   "name": "Petersberg – Monte San Pietro",
+   "he": "פטרסברג",
+   "lat": 46.3935,
+   "lon": 11.388,
+   "km": 3,
+   "also": [
+    "Monte San Pietro",
+    "Panoramalift",
+    "פנורמה"
+   ]
+  }
+ ],
+ "he": {
+  "Cavalese": "קוואלזה",
+  "Predazzo": "פרדאצו",
+  "Obereggen - San Floriano d'Ega": "אובראגן",
+  "Petersberg - Monte San Pietro": "פטרסברג",
+  "Masi di Cavalese": "מאזי",
+  "Piera di Tesero": "פיירה די טזרו",
+  "Stalimen": "סטלימן",
+  "Mezzavalle": "מצאבאלה",
+  "Alpe Cermis": "אלפה צ'רמיס",
+  "Cavazzal": "קוואצאל",
+  "Marzelin": "מרצלין",
+  "Al Fol": "אל פול"
+ },
+ "crowds": [
+  {
+   "lat": 46.38343,
+   "lon": 11.52667,
+   "heading": 340,
+   "w": 0.012,
+   "d": 0.007,
+   "n": 60,
+   "party": true
+  },
+  {
+   "lat": 46.35112,
+   "lon": 11.5466,
+   "heading": 90,
+   "w": 0.01,
+   "d": 0.008,
+   "n": 60,
+   "party": true
+  }
+ ]
+}

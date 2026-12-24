@@ -1,0 +1,134 @@
+{
+ "_about": "Facades seen on photos; the url of each in data-sources/research/fr/out/orcieres.json. Floors counted or estimated from the photos.",
+ "houses": [
+  {
+   "name": "Le Roc Blanc",
+   "lat": 44.69823,
+   "lon": 6.32432,
+   "floors": 12,
+   "wall": "#b06a38",
+   "roof": "flat",
+   "roofc": "#a8aaa2",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Grey tower of Merlette",
+   "lat": 44.69702,
+   "lon": 6.32647,
+   "floors": 13,
+   "wall": "#8f857c",
+   "roof": "flat",
+   "roofc": "#a8a49c",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Orcières Arena 1850",
+   "lat": 44.69562,
+   "lon": 6.32149,
+   "floors": 4,
+   "wall": "#8f5a34",
+   "roof": "flat",
+   "roofc": "#7f8880",
+   "style": "glass",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Rochebrune Les Cimes",
+   "lat": 44.69825,
+   "lon": 6.32711,
+   "floors": 6,
+   "wall": "#b98a52",
+   "roof": "gable",
+   "roofc": "#8a8580",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hôtel Les Gardettes",
+   "lat": 44.69569,
+   "lon": 6.3198,
+   "floors": 3,
+   "wall": "#7a6a58",
+   "roof": "gable",
+   "roofc": "#a8a49c",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Village Club du Soleil",
+   "lat": 44.69452,
+   "lon": 6.32568,
+   "floors": 5,
+   "wall": "#eed6ad",
+   "roof": "flat",
+   "roofc": "#a8a49c",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "La Bergerie des Baniols",
+   "lat": 44.70223,
+   "lon": 6.32315,
+   "floors": 2,
+   "wall": "#b98050",
+   "roof": "gable",
+   "roofc": "#4d4a46",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Chalet de Rocherousse",
+   "lat": 44.71685,
+   "lon": 6.3337,
+   "floors": 2,
+   "wall": "#6b4630",
+   "roof": "gable",
+   "roofc": "#8a8580",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Auberge La Jabiore",
+   "lat": 44.69314,
+   "lon": 6.36977,
+   "floors": 3,
+   "wall": "#a98b6a",
+   "roof": "gable",
+   "roofc": "#a3a09a",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Église Saint-Laurent",
+   "church": true,
+   "lat": 44.68543,
+   "lon": 6.32623,
+   "wall": "#d8c9a0",
+   "roofc": "#a8a49c",
+   "eaves": 8,
+   "pitch": 0.6,
+   "towers": [
+    {
+     "w": 5,
+     "h": 19,
+     "cap": "spire",
+     "caph": 12,
+     "capc": "#8d7d6c",
+     "lat": 44.68529,
+     "lon": 6.32634
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,764 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/it/out/dolomiti~fassa.json",
+ "lifts": {
+  "Tiers am Rosengarten - Frommeralm": {
+   "he": "טירס – פרומרלם",
+   "kind": "double",
+   "seats": 60,
+   "colour": "#23282f"
+  },
+  "Welschnofen Laurin 1 - Nova Levante Laurino 1, Welschnofen Laurin 1, Nova Levante Laurino 1": {
+   "he": "וולשנופן – לאורין",
+   "colour": "#e4e6e6"
+  },
+  "Pradel - Rodella": {
+   "he": "פראדל – רודלה",
+   "colour": "#24262e"
+  },
+  "Col Rodella": {
+   "he": "קול רודלה",
+   "kind": "big",
+   "seats": 30,
+   "colour": "#1f2123",
+   "station": [
+    "stationShell",
+    "#2a2e33"
+   ]
+  },
+  "Fodom (Vauz - Pordoi)": {
+   "he": "פודום (פורדוי)",
+   "colour": "#26282a"
+  },
+  "Tschein": {
+   "he": "צ'איין",
+   "station": [
+    "stationHood",
+    "#dfe2e2"
+   ]
+  },
+  "FUF Alba - Col dei Rossi": {
+   "he": "אלבה – קול דיי רוסי",
+   "kind": "tram",
+   "seats": 100,
+   "colour": "#e3e6e6",
+   "station": [
+    "stationBox",
+    "#e8ecec"
+   ]
+  },
+  "Paolina": {
+   "he": "פאולינה"
+  },
+  "Pian Frataces - Gherdecia": {
+   "he": "פיאן פרטאצ'ס – גרדצ'ה",
+   "colour": "#e6e4de"
+  },
+  "Pozza - Buffaure": {
+   "he": "פוצה – בופאורה",
+   "colour": "#b9bdbf"
+  },
+  "Orsa Maggiore": {
+   "he": "אורסה מאג'ורה",
+   "station": [
+    "stationShell",
+    "#2f8f8c"
+   ]
+  },
+  "Alba – Ciampac": {
+   "he": "אלבה – צ'מפק",
+   "colour": "#2a2d32"
+  },
+  "Vajolet II": {
+   "he": "ואיולט 2",
+   "colour": "#4a4d55"
+  },
+  "Vajolet I": {
+   "he": "ואיולט 1",
+   "colour": "#4a4d55"
+  },
+  "Vigo - Catinaccio": {
+   "he": "ויגו – קטינצ'ו",
+   "colour": "#4f8fb8"
+  },
+  "Furcela de Saslonch - Langkofelschartenbahn - Forcella del Sassolungo, Langkofelschartenbahn, Cabinovia Forcella del Sassolungo, Cablecar Furcela de Saslonch": {
+   "he": "פורצ'לה דל ססולונגו",
+   "state": "closed",
+   "colour": "#e6d48a"
+  },
+  "Franzin": {
+   "he": "פרנצין",
+   "colour": "#202226",
+   "station": [
+    "stationHood",
+    "#26282b"
+   ]
+  },
+  "Sass Pordoi": {
+   "he": "סאס פורדוי",
+   "station": [
+    "stationBox",
+    "#4a4340"
+   ]
+  },
+  "Canazei - Pecol": {
+   "he": "קנאציי – פקול",
+   "colour": "#9aa0a4",
+   "station": [
+    "stationBox",
+    "#8d9194"
+   ]
+  },
+  "Kristiania": {
+   "he": "קריסטיאניה",
+   "station": [
+    "stationShell",
+    "#3a3d42"
+   ]
+  },
+  "Lezuo": {
+   "he": "לצואו",
+   "colour": "#24272a",
+   "station": [
+    "stationHood",
+    "#7fae8a"
+   ]
+  },
+  "Città dei Sassi": {
+   "he": "צ'יטה דיי סאסי"
+  },
+  "Pecol - Col dei Rossi": {
+   "he": "פקול – קול דיי רוסי",
+   "colour": "#2f4a8f"
+  },
+  "Hubertus": {
+   "he": "הוברטוס",
+   "colour": "#eceeee"
+  },
+  "Toè": {
+   "he": "טואה",
+   "colour": "#c9b49a"
+  },
+  "Sasso Levante": {
+   "he": "סאסו לבנטה"
+  },
+  "Col de Valvacin": {
+   "he": "קול דה ולבצ'ין"
+  },
+  "Pra di Tori": {
+   "he": "פרה די טורי"
+  },
+  "Norei - 5 Dita": {
+   "he": "נוריי – צ'ינקווה דיטה",
+   "station": [
+    "stationHood",
+    "#6f9c86"
+   ]
+  },
+  "Gran Paradiso": {
+   "he": "גראן פרדיסו",
+   "colour": "#1f5fc4"
+  },
+  "Sella Brunech": {
+   "he": "סלה ברונק"
+  },
+  "Sass Becè": {
+   "he": "סאס בצ'ה",
+   "colour": "#69645c",
+   "station": [
+    "stationShell",
+    "#4d7a62"
+   ]
+  },
+  "Aloch": {
+   "he": "אלוק"
+  },
+  "König Laurin II - Re Laurino II, König Laurin II, Re Laurino II": {
+   "he": "קניג לאורין 2",
+   "colour": "#1f2226"
+  },
+  "König Laurin I - Re Laurino I, König Laurin I, Re Laurino I": {
+   "he": "קניג לאורין 1",
+   "colour": "#1f2226",
+   "station": [
+    "stationBox",
+    "#2b2e32"
+   ]
+  },
+  "Roseal - Giumela": {
+   "he": "רוזאל – ג'ומלה"
+  },
+  "Pian Peccei - Pramartin": {
+   "he": "פיאן פצ'יי – פראמרטין"
+  },
+  "Pian Peccei - Ciampedie": {
+   "he": "פיאן פצ'יי – צ'מפדיה"
+  },
+  "Camp Scuola Ciampediè": {
+   "he": "צ'מפדיה – מדרון הלימוד"
+  },
+  "Saletei (Maria)": {
+   "he": "סלטיי (מריה)"
+  },
+  "Salei": {
+   "he": "סליי"
+  },
+  "Pala del Gheiger": {
+   "he": "פאלה דל גייגר"
+  },
+  "Belvedere": {
+   "he": "בלוודרה"
+  },
+  "Sole": {
+   "he": "סולה"
+  },
+  "Buffaure": {
+   "he": "בופאורה"
+  },
+  "Rodella des Alpes": {
+   "he": "רודלה דז אלפ"
+  },
+  "Piz Seteur 2": {
+   "he": "פיץ סטאור 2",
+   "colour": "#1f55b0"
+  },
+  "Ciavazes - Grohmann": {
+   "he": "צ'אבאצס – גרוהמן"
+  },
+  "Golf II": {
+   "he": "גולף 2",
+   "kind": "carpet"
+  },
+  "Golf I": {
+   "he": "גולף 1"
+  },
+  "Pudra": {
+   "he": "פודרה"
+  },
+  "Sasso di Rocca": {
+   "he": "סאסו די רוקה"
+  },
+  "Le Pope": {
+   "he": "לה פופה"
+  },
+  "Delle Baite": {
+   "he": "דלה באיטה"
+  },
+  "Gonzaga": {
+   "he": "גונזגה"
+  },
+  "Gabia": {
+   "he": "גאביה"
+  },
+  "Avisio": {
+   "he": "אביזיו",
+   "state": "closed"
+  },
+  "Nani Lift": {
+   "he": "נאני"
+  }
+ },
+ "walls": [
+  "#ece7dc",
+  "#efe0bd",
+  "#e6dcae",
+  "#dba793",
+  "#b98a58",
+  "#7a4e30",
+  "#4b3426",
+  "#a08a70"
+ ],
+ "roofs": [
+  "#6f6359",
+  "#4a4540",
+  "#77787a",
+  "#8a5a48",
+  "#b59a72"
+ ],
+ "palettes": [
+  {
+   "name": "Canazei",
+   "lat": 46.4762,
+   "lon": 11.7705,
+   "km": 0.9,
+   "walls": [
+    "#ece7dc",
+    "#efe0bd",
+    "#b98a58",
+    "#e6dcae",
+    "#dba793",
+    "#7a4e30"
+   ],
+   "roofs": [
+    "#6f6359",
+    "#8a5a48",
+    "#77787a",
+    "#4a4540"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Campitello",
+   "lat": 46.4762,
+   "lon": 11.7415,
+   "km": 0.8,
+   "walls": [
+    "#ece7dc",
+    "#efe0bd",
+    "#b98a58",
+    "#7a4e30"
+   ],
+   "roofs": [
+    "#b59a72",
+    "#6f6359",
+    "#77787a"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Alba - Penia",
+   "lat": 46.4615,
+   "lon": 11.786,
+   "km": 1.2,
+   "walls": [
+    "#ece7dc",
+    "#efe0bd",
+    "#e6dcae",
+    "#7a4e30"
+   ],
+   "roofs": [
+    "#6f6359",
+    "#8a5a48",
+    "#77787a"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Pozza - Pera",
+   "lat": 46.433,
+   "lon": 11.6885,
+   "km": 1.2,
+   "walls": [
+    "#ece7dc",
+    "#efe0bd",
+    "#e6dcae",
+    "#7a4e30"
+   ],
+   "roofs": [
+    "#6f6359",
+    "#8a5a48",
+    "#77787a"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Vigo di Fassa",
+   "lat": 46.42,
+   "lon": 11.6735,
+   "km": 0.9,
+   "walls": [
+    "#ece7dc",
+    "#efe0bd",
+    "#7a4e30"
+   ],
+   "roofs": [
+    "#6f6359",
+    "#77787a",
+    "#4a4540"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Karersee",
+   "lat": 46.408,
+   "lon": 11.587,
+   "km": 0.8,
+   "walls": [
+    "#ece7dc",
+    "#a08a70",
+    "#7a4e30"
+   ],
+   "roofs": [
+    "#77787a",
+    "#4a4540"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Passo Costalunga",
+   "lat": 46.404,
+   "lon": 11.6093,
+   "km": 0.35,
+   "walls": [
+    "#a08a70",
+    "#8f7d68",
+    "#ece7dc"
+   ],
+   "roofs": [
+    "#77787a",
+    "#4a4540"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Passo Sella",
+   "lat": 46.5045,
+   "lon": 11.756,
+   "km": 1.1,
+   "walls": [
+    "#4b3426",
+    "#7a4e30",
+    "#ece7dc"
+   ],
+   "roofs": [
+    "#6f6359",
+    "#4a4540"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Belvedere huts",
+   "lat": 46.48,
+   "lon": 11.802,
+   "km": 1.4,
+   "walls": [
+    "#7a4e30",
+    "#4b3426",
+    "#ece7dc"
+   ],
+   "roofs": [
+    "#4a4540",
+    "#6f6359"
+   ],
+   "style": "timber"
+  }
+ ],
+ "places": [
+  {
+   "name": "Passo Pordoi",
+   "he": "פאסו פורדוי 2239",
+   "kind": "landmark",
+   "lat": 46.48755,
+   "lon": 11.81219
+  },
+  {
+   "name": "Passo Sella",
+   "he": "פאסו סלה",
+   "kind": "landmark",
+   "lat": 46.50807,
+   "lon": 11.76733
+  },
+  {
+   "name": "Rifugio Maria (Sass Pordoi)",
+   "he": "ריפוג'ו מריה – מרפסת הדולומיטים",
+   "kind": "food",
+   "lat": 46.50046,
+   "lon": 11.80772
+  },
+  {
+   "name": "Sacrario militare Pordoi",
+   "he": "אתר ההנצחה הגרמני פורדוי",
+   "kind": "landmark",
+   "lat": 46.49263,
+   "lon": 11.83091
+  },
+  {
+   "name": "Lago di Carezza - Karersee",
+   "he": "אגם קארצה",
+   "kind": "landmark",
+   "lat": 46.4094,
+   "lon": 11.5751
+  },
+  {
+   "name": "Grand Hotel Carezza",
+   "he": "גרנד הוטל קארצה",
+   "kind": "landmark",
+   "lat": 46.407262,
+   "lon": 11.5853
+  },
+  {
+   "name": "Christomannos-Denkmal",
+   "he": "נשר הברונזה כריסטומנוס",
+   "kind": "landmark",
+   "lat": 46.41379,
+   "lon": 11.62301
+  },
+  {
+   "name": "Città dei Sassi (Steinerne Stadt)",
+   "he": "עיר הסלעים",
+   "kind": "landmark",
+   "lat": 46.51219,
+   "lon": 11.75299
+  },
+  {
+   "name": "Rifugio Col Rodella",
+   "he": "ריפוג'ו קול רודלה",
+   "kind": "food",
+   "lat": 46.4954,
+   "lon": 11.74805
+  },
+  {
+   "name": "Rifugio Friedrich August",
+   "he": "פרידריך אוגוסט",
+   "kind": "food",
+   "lat": 46.50041,
+   "lon": 11.74518
+  },
+  {
+   "name": "Rifugio Salei",
+   "he": "ריפוג'ו סליי",
+   "kind": "food",
+   "lat": 46.50369,
+   "lon": 11.75203
+  },
+  {
+   "name": "Rifugio Fredarola",
+   "he": "פרדרולה",
+   "kind": "food",
+   "lat": 46.47741,
+   "lon": 11.81477
+  },
+  {
+   "name": "Baita Cuz",
+   "he": "באיטה קוץ",
+   "kind": "food",
+   "lat": 46.42882,
+   "lon": 11.73154
+  },
+  {
+   "name": "Rifugio Ciampac",
+   "he": "ריפוג'ו צ'מפק",
+   "kind": "food",
+   "lat": 46.44542,
+   "lon": 11.77099
+  },
+  {
+   "name": "Rifugio Ciampedie",
+   "he": "ריפוג'ו צ'מפדיה",
+   "kind": "food",
+   "lat": 46.43387,
+   "lon": 11.664192
+  },
+  {
+   "name": "Kölner Hütte - Rifugio Fronza",
+   "he": "קלנר הוטה (רוזנגרטן)",
+   "kind": "food",
+   "lat": 46.442762,
+   "lon": 11.61201
+  },
+  {
+   "name": "La Signora di Doleda",
+   "he": "הגבירה מדולדה – פסל",
+   "kind": "landmark",
+   "lat": 46.47452,
+   "lon": 11.80268
+  },
+  {
+   "name": "QC Terme Dolomiti",
+   "he": "קיו סי טרמה – מרחצאות",
+   "kind": "landmark",
+   "lat": 46.42487,
+   "lon": 11.68781
+  },
+  {
+   "name": "Après Ski Paradis",
+   "he": "אפרה סקי פרדיס",
+   "kind": "food",
+   "lat": 46.47575,
+   "lon": 11.7737
+  },
+  {
+   "name": "My Kosher Hotel",
+   "he": "מיי קושר הוטל – מלון כשר",
+   "kind": "landmark",
+   "lat": 46.46317,
+   "lon": 11.78322
+  },
+  {
+   "name": "Chiesa di Santa Giuliana",
+   "he": "כנסיית סנטה ג'וליאנה",
+   "kind": "landmark",
+   "lat": 46.42272,
+   "lon": 11.66744
+  },
+  {
+   "name": "Ski Stadium Aloch",
+   "he": "אצטדיון הסקי אלוק",
+   "kind": "landmark",
+   "lat": 46.429,
+   "lon": 11.6944
+  },
+  {
+   "name": "Sassolungo - Langkofel",
+   "he": "ססולונגו 3181",
+   "kind": "peak",
+   "lat": 46.52494,
+   "lon": 11.73531
+  },
+  {
+   "name": "Catinaccio - Rosengarten",
+   "he": "קטינצ'ו – רוזנגרטן 2981",
+   "kind": "peak",
+   "lat": 46.45415,
+   "lon": 11.62162
+  },
+  {
+   "name": "Piz Boè",
+   "he": "פיץ בואה 3152",
+   "kind": "peak",
+   "lat": 46.50892,
+   "lon": 11.8283
+  }
+ ],
+ "he": {
+  "Canazei - Cianacei": "קנאציי",
+  "Canazei": "קנאציי",
+  "Campitello di Fassa - Ciampedel": "קמפיטלו",
+  "Campitello di Fassa": "קמפיטלו",
+  "Alba - Dèlba": "אלבה",
+  "Penìa": "פניאה",
+  "Mazzin - Mazin": "מאצין",
+  "Campestrin - Ciampestrin": "קמפסטרין",
+  "Fontanazzo di sotto - Fontanac' de sot": "פונטנאצו",
+  "Pozza di Fassa - Poza": "פוצה די פאסה",
+  "Pera": "פרה די פאסה",
+  "Vigo di Fassa - Vich": "ויגו די פאסה",
+  "Vigo di Fassa": "ויגו די פאסה",
+  "San Giovanni di Fassa - Sèn Jan": "סן ג'ובאני די פאסה",
+  "Soraga": "סורגה",
+  "Tamion": "טמיון",
+  "Valongia": "ולונג'ה",
+  "Muncion": "מונצ'ון",
+  "Moena": "מואנה",
+  "Welschnofen - Nova Levante": "נובה לבנטה (וולשנופן)",
+  "Karersee - Carezza": "קארצה",
+  "Karerpass - Jouf de Ciareja - passo Carezza": "פאסו קוסטלונגה",
+  "Tiers - Tires": "טירס",
+  "St. Zyprian - San Cipriano": "סן צ'יפריאנו",
+  "Weisslahnbad - Lavina Bianca": "וייסלאנבאד",
+  "Pecol": "פקול",
+  "Plan de Gralba": "פלאן דה גרלבה",
+  "Pont de Vauz": "פונט דה ואוץ",
+  "Sèn Jan": "סן ג'ובאני די פאסה",
+  "Pian": "פיאן",
+  "Ronch": "רונק",
+  "Costa": "קוסטה",
+  "Larcioné": "לארצ'ונה"
+ },
+ "crowds": [],
+ "new_lifts": [
+  {
+   "name": "Col de Lin",
+   "he": "קול דה לין",
+   "kind": "drag",
+   "seats": 1,
+   "a": [
+    46.473847,
+    11.736293
+   ],
+   "b": [
+    46.4755936,
+    11.7338522
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "name": "Belvedere – Canazei",
+   "he": "בלוודרה – קנאציי",
+   "lat": 46.479,
+   "lon": 11.792,
+   "km": 5,
+   "also": [
+    "Canazei",
+    "Pecol",
+    "Col dei Rossi",
+    "קנאציי",
+    "בלוודרה"
+   ]
+  },
+  {
+   "name": "Carezza – Karersee",
+   "he": "קארצה",
+   "lat": 46.425,
+   "lon": 11.595,
+   "km": 7,
+   "also": [
+    "Welschnofen",
+    "Nova Levante",
+    "Passo Costalunga",
+    "Karerpass",
+    "Tiers",
+    "Rosengarten",
+    "נובה לבנטה",
+    "וולשנופן",
+    "רוזנגרטן"
+   ]
+  },
+  {
+   "name": "Col Rodella – Campitello",
+   "he": "קול רודלה – קמפיטלו",
+   "lat": 46.492,
+   "lon": 11.75,
+   "km": 5,
+   "also": [
+    "Campitello di Fassa",
+    "Passo Sella",
+    "קמפיטלו",
+    "פאסו סלה"
+   ]
+  },
+  {
+   "name": "Buffaure – Pozza di Fassa",
+   "he": "בופאורה – פוצה די פאסה",
+   "lat": 46.433,
+   "lon": 11.715,
+   "km": 5,
+   "also": [
+    "Pozza di Fassa",
+    "San Giovanni di Fassa",
+    "Aloch",
+    "פוצה",
+    "בופאורה"
+   ]
+  },
+  {
+   "name": "Ciampac – Alba",
+   "he": "צ'מפק – אלבה",
+   "lat": 46.448,
+   "lon": 11.774,
+   "km": 4,
+   "also": [
+    "Alba di Canazei",
+    "Ciampac",
+    "צ'מפק",
+    "אלבה"
+   ]
+  },
+  {
+   "name": "Ciampedie – Vigo di Fassa",
+   "he": "צ'מפדיה – ויגו די פאסה",
+   "lat": 46.434,
+   "lon": 11.668,
+   "km": 4,
+   "also": [
+    "Catinaccio",
+    "Pera di Fassa",
+    "Vigo di Fassa",
+    "קטינצ'ו",
+    "ויגו די פאסה"
+   ]
+  },
+  {
+   "name": "Passo Pordoi – Sass Pordoi",
+   "he": "פאסו פורדוי – סאס פורדוי",
+   "lat": 46.4905,
+   "lon": 11.813,
+   "km": 4,
+   "also": [
+    "Pordoi",
+    "Pordoijoch",
+    "פורדוי"
+   ]
+  }
+ ]
+}

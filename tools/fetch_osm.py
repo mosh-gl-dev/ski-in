@@ -5,7 +5,7 @@ Input : data-sources/osm/austria.osm.pbf   https://download.geofabrik.de/europe/
 Output: data-sources/osm/sites/<site id>.pkl = list of {'type', 'tags', 'lon', 'lat'} (a node: numbers, a way: arrays)
 
 Run (needs pyosmium, so in its own environment):
-  data-sources/pyenv/Scripts/python tools/fetch_osm.py at data-sources/osm/austria.osm.pbf [more.pbf ...]
+  data-sources/pyenv/Scripts/python tools/fetch_osm.py at data-sources/osm/austria.osm.pbf [more.pbf ...] [--new]
 """
 import math, os, pickle, sys, time
 
@@ -24,7 +24,7 @@ STREETS = {'trunk', 'primary', 'secondary', 'tertiary', 'unclassified', 'residen
 FOOD = {'restaurant', 'cafe', 'bar', 'pub', 'fast_food', 'nightclub', 'biergarten'}
 KEYS = ('building', 'highway', 'waterway', 'aerialway', 'natural', 'man_made', 'barrier', 'amenity', 'tourism', 'shop', 'place', 'railway', 'leisure')
 KEEP = KEYS + ('name', 'name:he', 'name:en', 'ref', 'ele', 'building:levels', 'building:material', 'building:colour', 'roof:shape', 'roof:colour', 'roof:material',
-               'aerialway:occupancy', 'aerialway:bubble', 'aerialway:capacity', 'aerialway:heating', 'tunnel', 'covered', 'layer', 'bridge', 'height', 'historic', 'stars', 'operator', 'service')
+               'aerialway:occupancy', 'aerialway:bubble', 'aerialway:capacity', 'aerialway:heating', 'tunnel', 'covered', 'layer', 'bridge', 'height', 'historic', 'stars', 'operator', 'service', 'religion')
 
 
 def wanted_way(t):
@@ -80,6 +80,9 @@ def main():
     t0 = time.time()
     os.makedirs(OUT, exist_ok=True)
     _, _, sites = bp.load_sites(sys.argv[1])
+    new = '--new' in sys.argv          # only the sites that have no cut yet
+    if new:
+        sites = [s for s in sites if not os.path.exists(os.path.join(OUT, s.id + '.pkl'))]
     lo0, la0, cells = mask_of(sites)
     print('%d sites, %d cells, %.0fs' % (len(sites), len(cells), time.time() - t0), flush=True)
     got = [[] for _ in sites]
@@ -88,7 +91,7 @@ def main():
     def at(lon, lat):
         return cells.get(int((lat - la0) / CELL) * 100000 + int((lon - lo0) / (2 * CELL)))
 
-    for path in sys.argv[2:]:
+    for path in [a for a in sys.argv[2:] if a != '--new']:
         fp = osmium.FileProcessor(path, osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.EmptyTagFilter()).with_filter(osmium.filter.KeyFilter(*KEYS))
         n = 0
         for o in fp:

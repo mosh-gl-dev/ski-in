@@ -1,0 +1,190 @@
+{
+ "_about": "What was found by hand about this space (winter 2026/27). Sources: data-sources/research/it/out/etna.json",
+ "lifts": {
+  "Funivia Rifugio Sapienza - Montagnola": {
+   "he": "רכבל האתנה – ספיינצה",
+   "seats": 6,
+   "colour": "#2c2b38"
+  },
+  "Pouchoz-Tanaurpi": {
+   "he": "פושוז – טנאורפי",
+   "seats": 4,
+   "bubble": true
+  },
+  "Seggiovia Monti Silvestri - Capannina": {
+   "he": "מונטי סילבסטרי",
+   "seats": 2,
+   "bubble": false,
+   "state": "closed"
+  },
+  "Monte Conca": {
+   "he": "מונטה קונקה"
+  },
+  "Anfiteatro": {
+   "he": "אנפיתאטרו"
+  },
+  "Coccinelle": {
+   "he": "קוצ'ינלה"
+  },
+  "sciovia Piano dell'Omino - Piccolo Rifugio": {
+   "he": "פיקולו רפוג'ו",
+   "state": "closed"
+  },
+  "sciovia Piano dell'Omino - Capannina": {
+   "he": "פיאנו דל אומינו",
+   "state": "closed"
+  },
+  "sciovia Piccolo Rifugio - Montagnola": {
+   "he": "מונטניולה",
+   "state": "closed"
+  }
+ },
+ "walls": [
+  "#b0714f",
+  "#4c4b4d",
+  "#e9e8e4",
+  "#a87f4c",
+  "#8a5236",
+  "#c98f74"
+ ],
+ "roofs": [
+  "#5a3f36",
+  "#b86f4e",
+  "#8d9a97",
+  "#c47e5c",
+  "#6a6663"
+ ],
+ "palettes": [
+  {
+   "name": "Rifugio Sapienza",
+   "lat": 37.7,
+   "lon": 14.9985,
+   "km": 0.5,
+   "walls": [
+    "#b0714f",
+    "#e9e8e4",
+    "#4c4b4d",
+    "#a87f4c"
+   ],
+   "roofs": [
+    "#b86f4e",
+    "#5a3f36",
+    "#8d9a97",
+    "#c47e5c"
+   ],
+   "style": "render"
+  }
+ ],
+ "places": [
+  {
+   "name": "Etna",
+   "he": "אתנה – הר הגעש 3403",
+   "kind": "peak",
+   "lat": 37.755,
+   "lon": 14.995
+  },
+  {
+   "name": "Rifugio Sapienza",
+   "he": "רפוג'ו ספיינצה",
+   "kind": "landmark",
+   "lat": 37.7006,
+   "lon": 14.99836
+  },
+  {
+   "name": "Crateri Silvestri superiori",
+   "he": "מכתש סילבסטרי העליון",
+   "kind": "landmark",
+   "lat": 37.70129,
+   "lon": 15.00475
+  },
+  {
+   "name": "Crateri Silvestri inferiori",
+   "he": "מכתש סילבסטרי התחתון",
+   "kind": "landmark",
+   "lat": 37.69763,
+   "lon": 15.00503
+  },
+  {
+   "name": "Montagnola",
+   "he": "מונטניולה",
+   "kind": "landmark",
+   "lat": 37.71767,
+   "lon": 15.00511
+  },
+  {
+   "name": "Piano Provenzana",
+   "he": "פיאנו פרובנצאנה",
+   "kind": "village",
+   "lat": 37.79814,
+   "lon": 15.03842
+  },
+  {
+   "name": "Monte Nero",
+   "he": "מונטה נרו",
+   "kind": "peak",
+   "lat": 37.80741,
+   "lon": 15.02987
+  },
+  {
+   "name": "Monte Frumento Supino",
+   "he": "מונטה פרומנטו סופינו",
+   "kind": "peak",
+   "lat": 37.73281,
+   "lon": 14.9948
+  },
+  {
+   "name": "Osservatorio Pizzi Deneri",
+   "he": "מצפה הגעש פיצי דנרי",
+   "kind": "landmark",
+   "lat": 37.76587,
+   "lon": 15.01679
+  },
+  {
+   "name": "Rifugio Citelli",
+   "he": "רפוג'ו צ'יטלי",
+   "kind": "landmark",
+   "lat": 37.76514,
+   "lon": 15.05966
+  },
+  {
+   "name": "La Cantoniera",
+   "he": "לה קנטוניירה",
+   "kind": "food",
+   "lat": 37.69914,
+   "lon": 14.99546
+  },
+  {
+   "name": "Esagonal",
+   "he": "אזגונל – בר למרגלות הרכבל",
+   "kind": "food",
+   "lat": 37.7001,
+   "lon": 14.99924
+  }
+ ],
+ "parts": [
+  {
+   "name": "Etna Nord – Piano Provenzana",
+   "he": "אתנה צפון – לינגואגלוסה",
+   "lat": 37.79,
+   "lon": 15.026,
+   "km": 4,
+   "also": [
+    "Linguaglossa",
+    "Piano Provenzana",
+    "לינגואגלוסה"
+   ]
+  },
+  {
+   "name": "Etna Sud – Rifugio Sapienza",
+   "he": "אתנה דרום – ניקולוזי",
+   "lat": 37.709,
+   "lon": 14.999,
+   "km": 4,
+   "also": [
+    "Nicolosi",
+    "Rifugio Sapienza",
+    "ניקולוזי"
+   ]
+  }
+ ]
+}

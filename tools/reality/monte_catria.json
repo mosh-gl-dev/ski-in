@@ -1,0 +1,82 @@
+{
+ "_about": "What was found by hand about this space (winter 2026/27). Sources: data-sources/research/it/out/monte_catria.json",
+ "lifts": {
+  "Caprile-Monte Catria": {
+   "he": "קפרילה – קטריה",
+   "seats": 2,
+   "colour": "#eceeef"
+  },
+  "Travarco": {
+   "he": "טרברקו",
+   "seats": 4,
+   "bubble": false
+  },
+  "Cotaline": {
+   "he": "קוטלינה",
+   "seats": 3,
+   "bubble": false
+  }
+ },
+ "walls": [
+  "#e8cf6a",
+  "#f0dda8",
+  "#d9a03c",
+  "#b8442f",
+  "#8a5a3a",
+  "#cfc3ad"
+ ],
+ "roofs": [
+  "#4a4644",
+  "#5b4640",
+  "#a5604a",
+  "#8a6a5a"
+ ],
+ "places": [
+  {
+   "name": "Baita del Catria 1400",
+   "he": "באיטה דל קטריה 1400",
+   "kind": "food",
+   "lat": 43.4794,
+   "lon": 12.69385
+  },
+  {
+   "name": "Monte Catria",
+   "he": "מונטה קטריה 1701",
+   "kind": "peak",
+   "lat": 43.46106,
+   "lon": 12.70427
+  },
+  {
+   "name": "Croce del Monte Catria",
+   "he": "הצלב הגדול של קטריה",
+   "kind": "landmark",
+   "lat": 43.46117,
+   "lon": 12.70435
+  },
+  {
+   "name": "Monte Acuto",
+   "he": "מונטה אקוטו 1668",
+   "kind": "peak",
+   "lat": 43.47517,
+   "lon": 12.68133
+  },
+  {
+   "name": "Madonna degli Scout",
+   "he": "מדונה דלי סקאוט",
+   "kind": "landmark",
+   "lat": 43.46979,
+   "lon": 12.69772
+  },
+  {
+   "name": "Fonte Avellana",
+   "he": "מנזר פונטה אוולנה",
+   "kind": "landmark",
+   "lat": 43.47153,
+   "lon": 12.72649
+  }
+ ],
+ "he": {
+  "Caprile": "קפרילה",
+  "Frontone": "פרונטונה"
+ }
+}

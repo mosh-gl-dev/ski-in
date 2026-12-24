@@ -1,0 +1,81 @@
+{
+ "key": "campocatino",
+ "status": "partly",
+ "status_note": "Campocatino: family park with lifts, hotel and fun park; last season 27 Dec 2025 - 5 Apr 2026, no day for 2026/27 found, no snow on the webcam of 16 Dec 2026. Campo Staffi: shut in the winter 2023/24, the Ceraso chair ran again from 1 Mar 2025 under a new operator (TECNA); nothing found for 2026/27",
+ "official_km": 16.1,
+ "official_lifts": 9,
+ "map_errors": [
+  "Seggiovia Anticotento: 4 seats on the map, skiresort.info has a 3-seat Leitner of 1992 called Cotento (41.91967,13.33858)",
+  "Seggiovia Ceraso: no seats on the map, 2-seat Doppelmayr of 2011 (41.92819,13.32955)",
+  "Campocatino: the carpets Andromeda and Perseo of skiresort.info are missing on the map (a covered strip is seen in the aerial at 41.8357,13.3404)",
+  "Sagittario: two parallel drag lifts share one name (41.8363,13.3380)"
+ ],
+ "signature": [
+  "Conca di Campocatino, 41.8385,13.3385, 1780-1800 m: flat treeless grass bowl about 900 m wide, ringed by pale grey rock ribs and dark beech wood - the whole ski field is in it",
+  "Long hotel, 41.83468,13.33775: cream-yellow block of 3 floors with small windows, about 70 m long in two stepped halves, red roof",
+  "Small square kiosk with a steep green glazed pyramid roof and a mast beside the hotel, 41.83488,13.33786, about 8 m high (estimated)",
+  "Campo Staffi, 41.9225,13.3390: about thirty small chalets with red tile roofs strung along one wide straight road at 1750 m, no hotel block"
+ ],
+ "facts": [
+  {
+   "about": "Pegaso",
+   "what": "4-seat fixed Doppelmayr of 2002, 516 m",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/campo-catino/"
+  },
+  {
+   "about": "Seggiovia Anticotento",
+   "what": "3-seat fixed Leitner of 1992 (Cotento)",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/campo-staffi/"
+  },
+  {
+   "about": "Seggiovia Ceraso",
+   "what": "2-seat fixed Doppelmayr of 2011",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/campo-staffi/"
+  },
+  {
+   "about": "Seggiovia Ceraso",
+   "what": "runs again from 1 March 2025 under TECNA Consorzio Stabile",
+   "seen": "text",
+   "url": "https://anagnia.com/2025/02/27/seggiovia-ceraso-riapre-a-campo-staffi-dal-primo-marzo-2025-torna-lo-sci-a-filettino"
+  },
+  {
+   "about": "Campo Staffi",
+   "what": "mayor announces the closure for at least the season 2023/24 (28 Dec 2023)",
+   "seen": "text",
+   "url": "https://www.youtube.com/watch?v=3dNFx0jR0CA"
+  },
+  {
+   "about": "Campocatino",
+   "what": "cream-yellow long hotel, green glazed pyramid roof, brown bowl without snow, 16 Dec 2026",
+   "seen": "photo",
+   "url": "https://www.youtube.com/watch?v=w4unPcGGD6Y"
+  },
+  {
+   "about": "Campocatino",
+   "what": "the village from the south-east with snow, 26 Dec 2025",
+   "seen": "photo",
+   "url": "https://www.youtube.com/watch?v=4QxZeHkO2Ck"
+  },
+  {
+   "about": "Campocatino",
+   "what": "an Eden Hotel, restaurant, fun park, lifts and runs; which building the hotel is was not confirmed",
+   "seen": "text",
+   "url": "https://www.familyparkcampocatino.it/"
+  },
+  {
+   "about": "Osservatorio astronomico di Campo Catino",
+   "what": "position",
+   "seen": "text",
+   "url": "https://it.wikipedia.org/wiki/Osservatorio_astronomico_di_Campo_Catino"
+  },
+  {
+   "about": "Monte Cotento",
+   "what": "position",
+   "seen": "text",
+   "url": "https://it.wikipedia.org/wiki/Monte_Cotento"
+  }
+ ]
+}

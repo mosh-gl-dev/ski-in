@@ -1,0 +1,744 @@
+{
+ "_about": "What was found by hand about Monterosa Ski (Champoluc, Gressoney, Alagna, Antagnod, Brusson, Weissmatten), winter 2026/27. Sources: data-sources/research/it/out/monterosa.json",
+ "lifts": {
+  "Pianalunga - Cimalegna - Salati": {
+   "he": "פיאנלונגה–סלאטי",
+   "colour": "#5b6b78",
+   "station": [
+    "stationBox",
+    "#8f979c"
+   ]
+  },
+  "Gabiet - Passo dei Salati": {
+   "he": "גביאט–סלאטי",
+   "colour": "#2b2e36",
+   "station": [
+    "stationBox",
+    "#eceded"
+   ]
+  },
+  "Alagna - Pianalunga": {
+   "he": "אלניה–פיאנלונגה",
+   "colour": "#3b3e42"
+  },
+  "Stafal - Gabiet": {
+   "he": "סטאפאל–גביאט",
+   "colour": "#1f2b3a",
+   "station": [
+    "stationHood",
+    "#2b3038"
+   ]
+  },
+  "Sant'Anna - Colle Betta": {
+   "he": "סנטה אנה–קולה בטה",
+   "colour": "#4a4540",
+   "station": [
+    "stationHood",
+    "#e8e9ea"
+   ]
+  },
+  "Champeille-Litteran": {
+   "he": "שמפיי–ליטראן",
+   "bubble": false
+  },
+  "Antagnod - Pian Pera": {
+   "he": "אנטניו–פיאן פרה",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#eceded"
+   ]
+  },
+  "Cimalegna-Passo Salati": {
+   "he": "צ'ימלניה–סלאטי",
+   "colour": "#4c4f52",
+   "station": [
+    "stationHood",
+    "#4e5a58"
+   ]
+  },
+  "Bettaforca": {
+   "he": "בטאפורקה"
+  },
+  "Funivia Passo dei Salati-Punta Indren": {
+   "he": "פונטה אינדרן",
+   "colour": "#eceeee",
+   "station": [
+    "stationHood",
+    "#e6e8e8"
+   ]
+  },
+  "Bedemie - Seehorn": {
+   "he": "בדמי–זיהורן"
+  },
+  "Alpe Mandria": {
+   "he": "אלפה מנדריה",
+   "station": [
+    "stationBox",
+    "#e6e7e6"
+   ]
+  },
+  "Crest - Alpe Ostafa III": {
+   "he": "קרסט–אוסטאפה",
+   "colour": "#dfe2e4",
+   "station": [
+    "stationHood",
+    "#e4e6e7"
+   ]
+  },
+  "Punta Jolanda": {
+   "he": "פונטה יולנדה"
+  },
+  "Pianalunga - Bocchetta": {
+   "he": "פיאנלונגה–בוקטה"
+  },
+  "Estoul - Palasinaz": {
+   "he": "אסטול–פלאזינה",
+   "bubble": false
+  },
+  "Champoluc - Crest": {
+   "he": "שמפולוק–קרסט",
+   "colour": "#22262c"
+  },
+  "Weissmatten": {
+   "he": "וייסמאטן",
+   "kind": "chair",
+   "seats": 2,
+   "bubble": false
+  },
+  "Alpe Ostafa - Colle Sarezza II": {
+   "he": "אוסטאפה–קולה סרצה"
+  },
+  "Stafal - Sant'Anna": {
+   "he": "סטאפאל–סנטה אנה",
+   "colour": "#e9ebea"
+  },
+  "Boudin": {
+   "he": "בודן",
+   "bubble": false
+  },
+  "Lago Ciarcerio - Belvedere": {
+   "he": "לאגו צ'ארצ'ריו–בלוודרה"
+  },
+  "Ronken": {
+   "he": "רונקן"
+  },
+  "Gabiet - Lago": {
+   "he": "גביאט–לאגו"
+  },
+  "Wold 1": {
+   "he": "וולד 1"
+  },
+  "Wold 2": {
+   "he": "וולד 2"
+  },
+  "Moos": {
+   "he": "מוס"
+  },
+  "Estoul Baby": {
+   "he": "אסטול בייבי"
+  },
+  "Funicolare Frachey-Alpe Ciarcerio": {
+   "he": "פראשיי–צ'ארצ'ריו",
+   "colour": "#3f6fa8"
+  },
+  "Fontaney 1": {
+   "he": "פונטניי 1"
+  },
+  "Fontaney 2": {
+   "he": "פונטניי 2"
+  },
+  "Pianalunga": {
+   "he": "פיאנלונגה"
+  },
+  "Tapis Roulant Sant'Anna 1": {
+   "he": "סנטה אנה 1"
+  },
+  "Tapis Roulant Sant'Anna 2": {
+   "he": "סנטה אנה 2"
+  },
+  "Baby Ciarcerio": {
+   "he": "בייבי צ'ארצ'ריו"
+  },
+  "Baby wold": {
+   "he": "בייבי וולד"
+  },
+  "Atagnod 1": {
+   "he": "אנטניו 1"
+  },
+  "Atagnod 2": {
+   "he": "אנטניו 2"
+  }
+ },
+ "walls": [
+  "#ece5d6",
+  "#d9c9ac",
+  "#e8c7a8",
+  "#8f8d85",
+  "#6b4530",
+  "#8a5634",
+  "#4b3427",
+  "#b4622f"
+ ],
+ "roofs": [
+  "#8e8f8a",
+  "#7c7e7b",
+  "#a3a29a",
+  "#6b6b66"
+ ],
+ "palettes": [
+  {
+   "name": "Alagna centre",
+   "lat": 45.853,
+   "lon": 7.9372,
+   "km": 0.45,
+   "walls": [
+    "#ece5d6",
+    "#d8c4a0",
+    "#e3d3b4",
+    "#8f8d85",
+    "#a09a8d",
+    "#5b3f2e"
+   ],
+   "roofs": [
+    "#8e8f8a",
+    "#7c7e7b",
+    "#a3a29a"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Alagna Walser hamlets - Pedemonte",
+   "lat": 45.8606,
+   "lon": 7.9375,
+   "km": 0.22,
+   "walls": [
+    "#5e4030",
+    "#4b3427",
+    "#6f4a33",
+    "#8d8a82"
+   ],
+   "roofs": [
+    "#8e8f8a",
+    "#a3a29a",
+    "#7c7e7b"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Alagna Walser hamlets - Dosso and Piane",
+   "lat": 45.8567,
+   "lon": 7.9297,
+   "km": 0.2,
+   "walls": [
+    "#5e4030",
+    "#4b3427",
+    "#6f4a33",
+    "#8d8a82"
+   ],
+   "roofs": [
+    "#8e8f8a",
+    "#a3a29a",
+    "#7c7e7b"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Alagna Walser hamlets - Otro",
+   "lat": 45.8448,
+   "lon": 7.923,
+   "km": 0.35,
+   "walls": [
+    "#54392a",
+    "#4b3427",
+    "#684632",
+    "#8d8a82"
+   ],
+   "roofs": [
+    "#8e8f8a",
+    "#a3a29a",
+    "#7c7e7b"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Gressoney-Saint-Jean",
+   "lat": 45.7775,
+   "lon": 7.8255,
+   "km": 0.6,
+   "walls": [
+    "#ece5d6",
+    "#f0eee8",
+    "#e6cdb8",
+    "#d9c9ac",
+    "#9a968c",
+    "#6b4530"
+   ],
+   "roofs": [
+    "#8e8f8a",
+    "#7c7e7b",
+    "#a3a29a"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Gressoney-La-Trinité",
+   "lat": 45.8288,
+   "lon": 7.8235,
+   "km": 0.4,
+   "walls": [
+    "#eeeae0",
+    "#e6e0d2",
+    "#7a4330",
+    "#6b3c2b",
+    "#97938a",
+    "#5d4030"
+   ],
+   "roofs": [
+    "#8e8f8a",
+    "#7c7e7b",
+    "#9c9c94"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Staffal",
+   "lat": 45.8592,
+   "lon": 7.8125,
+   "km": 0.35,
+   "walls": [
+    "#b4622f",
+    "#b5692f",
+    "#eeeae2",
+    "#8f8d85",
+    "#8a5634"
+   ],
+   "roofs": [
+    "#8e8f8a",
+    "#7c7e7b",
+    "#a3a29a"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Champoluc",
+   "lat": 45.8325,
+   "lon": 7.727,
+   "km": 0.7,
+   "walls": [
+    "#ece7dc",
+    "#e2d6c0",
+    "#8f8d85",
+    "#6b4530",
+    "#553a2a",
+    "#8a5634"
+   ],
+   "roofs": [
+    "#8e8f8a",
+    "#7c7e7b",
+    "#a3a29a",
+    "#6b6b66"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Antagnod",
+   "lat": 45.8145,
+   "lon": 7.6893,
+   "km": 0.4,
+   "walls": [
+    "#5b3f2e",
+    "#4b3427",
+    "#8f8d85",
+    "#a39e92",
+    "#e9dfc6"
+   ],
+   "roofs": [
+    "#8e8f8a",
+    "#7c7e7b",
+    "#a3a29a"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Brusson",
+   "lat": 45.759,
+   "lon": 7.731,
+   "km": 0.6,
+   "walls": [
+    "#f0ede4",
+    "#e4d9c3",
+    "#a09b90",
+    "#8f8d85",
+    "#7a5038"
+   ],
+   "roofs": [
+    "#8e8f8a",
+    "#7c7e7b",
+    "#a3a29a"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Mascognaz",
+   "lat": 45.8232,
+   "lon": 7.7295,
+   "km": 0.15,
+   "walls": [
+    "#8a6a4c",
+    "#6b4a34",
+    "#8f8d85",
+    "#a09b90"
+   ],
+   "roofs": [
+    "#a3a29a",
+    "#8e8f8a"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Le Crest - Soussun - Cunéaz",
+   "lat": 45.834,
+   "lon": 7.741,
+   "km": 0.35,
+   "walls": [
+    "#a8642c",
+    "#5e4030",
+    "#6f4a33",
+    "#8f8d85"
+   ],
+   "roofs": [
+    "#8e8f8a",
+    "#a3a29a",
+    "#7c7e7b"
+   ],
+   "style": "timber"
+  }
+ ],
+ "places": [
+  {
+   "name": "Castel Savoia",
+   "he": "קסטל סבויה",
+   "kind": "landmark",
+   "lat": 45.76403,
+   "lon": 7.82669
+  },
+  {
+   "name": "Passo dei Salati",
+   "he": "פאסו דיי סלאטי 2970",
+   "kind": "landmark",
+   "lat": 45.87799,
+   "lon": 7.86937
+  },
+  {
+   "name": "Punta Indren",
+   "he": "פונטה אינדרן 3275",
+   "kind": "landmark",
+   "lat": 45.89051,
+   "lon": 7.85717
+  },
+  {
+   "name": "Lago Gabiet",
+   "he": "לאגו גביאט",
+   "kind": "landmark",
+   "lat": 45.85023,
+   "lon": 7.84984
+  },
+  {
+   "name": "Rifugio Gabiet",
+   "he": "ריפוג'ו גביאט",
+   "kind": "food",
+   "lat": 45.85447,
+   "lon": 7.84964
+  },
+  {
+   "name": "Orestes Hütte",
+   "he": "אורסטס הוטה",
+   "kind": "food",
+   "lat": 45.87439,
+   "lon": 7.85006
+  },
+  {
+   "name": "Rifugio Città di Mantova",
+   "he": "ריפוג'ו מנטובה 3498",
+   "kind": "food",
+   "lat": 45.89535,
+   "lon": 7.84797
+  },
+  {
+   "name": "Capanna Gnifetti",
+   "he": "קפנה ניפטי 3625",
+   "kind": "food",
+   "lat": 45.89974,
+   "lon": 7.84996
+  },
+  {
+   "name": "Statua dello Stambecco",
+   "he": "פסל היעל",
+   "kind": "landmark",
+   "lat": 45.8754,
+   "lon": 7.86814
+  },
+  {
+   "name": "Stolemberg",
+   "he": "שטולמברג 3202",
+   "kind": "peak",
+   "lat": 45.8822,
+   "lon": 7.86528
+  },
+  {
+   "name": "Piramide Vincent",
+   "he": "פירמידה וינסנט 4215",
+   "kind": "peak",
+   "lat": 45.90811,
+   "lon": 7.86131
+  },
+  {
+   "name": "Cristo delle Vette",
+   "he": "ישו של הפסגות 4167",
+   "kind": "landmark",
+   "lat": 45.91373,
+   "lon": 7.8581
+  },
+  {
+   "name": "Testa Grigia",
+   "he": "טסטה גריג'ה 3314",
+   "kind": "peak",
+   "lat": 45.8308,
+   "lon": 7.78662
+  },
+  {
+   "name": "Campo Base",
+   "he": "קמפו באזה",
+   "kind": "food",
+   "lat": 45.85992,
+   "lon": 7.75969
+  },
+  {
+   "name": "Rifugio Belvedere",
+   "he": "ריפוג'ו בלוודרה",
+   "kind": "food",
+   "lat": 45.84494,
+   "lon": 7.75156
+  },
+  {
+   "name": "L'Aroula",
+   "he": "לארולה",
+   "kind": "food",
+   "lat": 45.8285,
+   "lon": 7.75145
+  },
+  {
+   "name": "Stadel Soussun",
+   "he": "שטאדל סוסון",
+   "kind": "food",
+   "lat": 45.84903,
+   "lon": 7.74501
+  },
+  {
+   "name": "Hotellerie de Mascognaz",
+   "he": "מלון מסקוניה",
+   "kind": "landmark",
+   "lat": 45.82338,
+   "lon": 7.72923
+  },
+  {
+   "name": "Aethos Monterosa",
+   "he": "אתוס מונטה רוזה",
+   "kind": "landmark",
+   "lat": 45.84665,
+   "lon": 7.73351
+  },
+  {
+   "name": "Rifugio Ferraro",
+   "he": "ריפוג'ו פררו",
+   "kind": "food",
+   "lat": 45.86606,
+   "lon": 7.73987
+  },
+  {
+   "name": "Ristoro Colle Bettaforca",
+   "he": "קולה בטאפורקה 2727",
+   "kind": "food",
+   "lat": 45.87026,
+   "lon": 7.78197
+  },
+  {
+   "name": "Ristoro Sitten",
+   "he": "סיטן",
+   "kind": "food",
+   "lat": 45.85776,
+   "lon": 7.79949
+  },
+  {
+   "name": "Punta Jolanda",
+   "he": "פונטה יולנדה 2238",
+   "kind": "food",
+   "lat": 45.84013,
+   "lon": 7.83197
+  },
+  {
+   "name": "Hotel Busca Thedy",
+   "he": "אוטל בוסקה תדי",
+   "kind": "landmark",
+   "lat": 45.82767,
+   "lon": 7.82369
+  },
+  {
+   "name": "Walser Museum Pedemonte",
+   "he": "מוזיאון ולזר אלניה",
+   "kind": "landmark",
+   "lat": 45.8607,
+   "lon": 7.93821
+  },
+  {
+   "name": "Cascata d'Otro",
+   "he": "מפל אוטרו",
+   "kind": "landmark",
+   "lat": 45.84665,
+   "lon": 7.93587
+  },
+  {
+   "name": "Lago Gover",
+   "he": "לאגו גובר",
+   "kind": "landmark",
+   "lat": 45.7766,
+   "lon": 7.82322
+  },
+  {
+   "name": "Lago di Brusson",
+   "he": "אגם ברוסון",
+   "kind": "landmark",
+   "lat": 45.76042,
+   "lon": 7.71908
+  },
+  {
+   "name": "Miniera di Chamousira",
+   "he": "מכרה הזהב שמוזירה",
+   "kind": "landmark",
+   "lat": 45.75408,
+   "lon": 7.74576
+  },
+  {
+   "name": "Rifugio Mollino - Casa Capriata",
+   "he": "קאזה קפריאטה",
+   "kind": "landmark",
+   "lat": 45.74787,
+   "lon": 7.8248
+  }
+ ],
+ "he": {
+  "Champoluc": "שמפולוק",
+  "Antagnod": "אנטניו",
+  "Brusson": "ברוסון",
+  "Gressoney-La-Trinité": "גרסונה לה טריניטה",
+  "Gressoney-Saint-Jean": "גרסונה סן ז'אן",
+  "Alagna Valsesia / Im Land": "אלניה ולסזיה",
+  "Alagna Valsesia": "אלניה ולסזיה",
+  "Staffal": "סטאפאל",
+  "Le Frachey": "פראשיי",
+  "Le Crest": "קרסט",
+  "Crest-Forné": "קרסט פורנה",
+  "Estoul": "אסטול",
+  "Saint-Jacques-des-Allemands": "סן ז'אק",
+  "Mascognaz": "מסקוניה",
+  "Soussun": "סוסון",
+  "Cunéaz": "קונאז",
+  "Orsia": "אורסיה",
+  "Lignod": "ליניו",
+  "Vollon": "וולון",
+  "Alpe Ciarcerio": "אלפה צ'ארצ'ריו",
+  "Z'Kantmud / Pedemonte": "פדמונטה",
+  "Wold": "וולד",
+  "Biel": "ביל",
+  "Tschaval": "צ'אוול",
+  "Champlan": "שמפלן",
+  "Fum Diss / Dosso": "דוסו",
+  "Champeille": "שמפיי"
+ },
+ "parts": [
+  {
+   "name": "Champoluc – Frachey",
+   "he": "שמפולוק – פראשיי",
+   "lat": 45.844,
+   "lon": 7.748,
+   "km": 7,
+   "also": [
+    "Champoluc",
+    "Frachey",
+    "Val d'Ayas",
+    "Ayas",
+    "שמפולוק",
+    "פראשיי",
+    "ואל ד'איאס"
+   ]
+  },
+  {
+   "name": "Gressoney-La-Trinité – Staffal",
+   "he": "גרסונה לה טריניטה – סטאפאל",
+   "lat": 45.856,
+   "lon": 7.82,
+   "km": 8,
+   "also": [
+    "Gressoney",
+    "Staffal",
+    "Stafal",
+    "Gabiet",
+    "גרסונה",
+    "סטאפאל",
+    "גביאט"
+   ]
+  },
+  {
+   "name": "Alagna Valsesia",
+   "he": "אלניה ולסזיה",
+   "lat": 45.864,
+   "lon": 7.908,
+   "km": 8,
+   "also": [
+    "Alagna",
+    "Pianalunga",
+    "Punta Indren",
+    "אלניה",
+    "פונטה אינדרן"
+   ]
+  },
+  {
+   "name": "Brusson – Estoul",
+   "he": "ברוסון – אסטול",
+   "lat": 45.762,
+   "lon": 7.756,
+   "km": 6,
+   "also": [
+    "Brusson",
+    "Estoul",
+    "Palasinaz",
+    "אסטול"
+   ]
+  },
+  {
+   "name": "Antagnod",
+   "he": "אנטניו",
+   "lat": 45.822,
+   "lon": 7.686,
+   "km": 4,
+   "also": [
+    "Ayas Antagnod",
+    "Pian Pera"
+   ]
+  },
+  {
+   "name": "Gressoney-Saint-Jean – Weissmatten",
+   "he": "גרסונה סן ז'אן – וייסמאטן",
+   "lat": 45.762,
+   "lon": 7.829,
+   "km": 5,
+   "also": [
+    "Gressoney-Saint-Jean",
+    "Weissmatten",
+    "גרסונה סן ז'אן",
+    "וייסמאטן"
+   ]
+  }
+ ]
+}

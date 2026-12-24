@@ -1,0 +1,106 @@
+{
+ "key": "valberg",
+ "status": "open",
+ "status_note": "season 2026/27: Valberg and Roubion both open on Saturday 19 December 2026, Valberg until 4 April 2027; the new Dome opened in 2026",
+ "official_km": 123,
+ "official_lifts": 27,
+ "map_errors": [
+  "Valberg-Beuil has 90 km and 21 lifts, Roubion 33 km and 6 lifts: two resorts with no lift between them, two ski passes (https://cotedazurfrance.fr/app/uploads/cotedazur-france/2026/09/DOSSIER-DE-PRESSE-LES-STATIONS-DES-ALPES-MARITIMES-2026-2027.pdf)",
+  "The piste colours of the map agree with the official map of 2026/27 as far as it can be read; the short black piste \"Iris\" (44.07517,6.94103, map: freeride) could not be read for sure",
+  "The mirror dome stands at 44.09679,6.92888; the IGN aerial photo still shows its building site",
+  "The drag lift Garibeuil and the chair Garibeuil of 2002 are gone since 2019 (covered carpets in their place, right on the map)"
+ ],
+ "signature": [
+  "DOME (planetarium) of Valberg: 44.09679,6.92888, a polished steel half-ellipsoid mirror, about 16 m across and 8 m high, set in a white ring on a stone-paved square (size estimated; the hall inside is 12 m wide)",
+  "Covered carpet tube of the Garibeuil: from 44.09501,6.92921 to 44.09349,6.93087, 215 m long, glass tunnel down the green hill to the village square, with a winding sledge track beside it",
+  "Ski jump of Les Launes: 44.08484,6.96993, old concrete tower and ramp with open stairs, disused",
+  "Roubion: village on a rock ledge under cliffs, 44.0930,7.0510, church tower of rough stone with battlements about 22 m high, three round towers of the old wall",
+  "Beuil: 44.09404,6.99047, slim stone bell tower of about 17 m with a 7 m stone spire over a dense village of tin and rust-red roofs"
+ ],
+ "facts": [
+  {
+   "about": "size",
+   "what": "Valberg 90 km, 56 pistes, 21 lifts; Roubion 33 km, 20 pistes, 6 lifts",
+   "seen": "text",
+   "url": "https://cotedazurfrance.fr/app/uploads/cotedazur-france/2026/09/DOSSIER-DE-PRESSE-LES-STATIONS-DES-ALPES-MARITIMES-2026-2027.pdf"
+  },
+  {
+   "about": "season Roubion",
+   "what": "opening Saturday 19 December",
+   "seen": "text",
+   "url": "https://www.roubion.com/ouverture-samedi-19-decembre/"
+  },
+  {
+   "about": "season Valberg",
+   "what": "19 December 2026 to 4 April 2027",
+   "seen": "text",
+   "url": "https://www.skiinfo.fr/alpes-du-sud/valberg/forfaits-de-ski-saison.html"
+  },
+  {
+   "about": "piste map 2026/27",
+   "what": "all lifts of the dossier drawn; green, blue, red, black as on the map",
+   "seen": "photo",
+   "url": "https://www.valberg.com/app/uploads/2024/03/valberg-plan-des-istes-hiver26-27.pdf"
+  },
+  {
+   "about": "Éguilles",
+   "what": "detachable six-seater of 2005, no bubbles, stations dark glass over brown wood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-des-eguilles-poma-5183.html"
+  },
+  {
+   "about": "Vasson, Garibeuil",
+   "what": "Vasson fixed four-seat chair of 2021; chair and drag Garibeuil out of use since 2019",
+   "seen": "text",
+   "url": "https://www.remontees-mecaniques.net/bdd/station-331.html"
+  },
+  {
+   "about": "DOME de Valberg",
+   "what": "mirror-polished steel dome in a white ring",
+   "seen": "photo",
+   "url": "https://www.valberg.com/app/uploads/iris-images/9126/dome-drone-otvalberg2-485x380-f50_50.webp"
+  },
+  {
+   "about": "DOME de Valberg",
+   "what": "opened in 2026: planetarium of 12 m, house of the Mercantour park, cinema, library",
+   "seen": "text",
+   "url": "https://www.valberg.com/les-activites/dome/"
+  },
+  {
+   "about": "Office de tourisme / Coeur de Station",
+   "what": "orange-brown wood over grey stone arches",
+   "seen": "photo",
+   "url": "https://www.valberg.com/app/uploads/iris-images/2341/valberg-office-tourisme-4-270x445-f50_50.webp"
+  },
+  {
+   "about": "Tower block of Valberg",
+   "what": "brown-red tower of about 11 storeys over the centre; its place deduced from the shadow on the aerial photo",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/station-331.html"
+  },
+  {
+   "about": "Valberg, palette",
+   "what": "brown timber chalets, white and cream balcony houses, black timber gables",
+   "seen": "photo",
+   "url": "https://www.valberg.com/app/uploads/iris-images/1913/valberg-hebergement-hiver-270x445-f50_50.webp"
+  },
+  {
+   "about": "Église Saint-Jean-Baptiste, Beuil",
+   "what": "stone church, bell tower with stone spire",
+   "seen": "photo",
+   "url": "https://fr.wikipedia.org/wiki/Beuil"
+  },
+  {
+   "about": "Ski jump of Les Launes",
+   "what": "concrete ramp and stairs",
+   "seen": "photo",
+   "url": "https://fr.wikipedia.org/wiki/Beuil"
+  },
+  {
+   "about": "Église Notre-Dame-du-Mont-Carmel, Roubion",
+   "what": "grey-brown stone tower with clock and battlements, yellow porch beside it",
+   "seen": "photo",
+   "url": "https://fr.wikipedia.org/wiki/Roubion_(Alpes-Maritimes)"
+  }
+ ]
+}

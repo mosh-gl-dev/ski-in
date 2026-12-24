@@ -1,0 +1,215 @@
+{
+ "_about": "Facades seen on photos; sources in data-sources/research/it/out/kronplatz.json",
+ "houses": [
+  {
+   "name": "LUMEN - Museum of Mountain Photography",
+   "lat": 46.74081,
+   "lon": 11.95594,
+   "floors": 3,
+   "wall": "#e9e8e4",
+   "roof": "flat",
+   "roofc": "#e6e6e3",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Corones Hütte",
+   "lat": 46.7382,
+   "lon": 11.9579,
+   "floors": 2,
+   "wall": "#4a4b4c",
+   "roof": "hip",
+   "roofc": "#8f8a80",
+   "style": "glass",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Graziani Lodge",
+   "lat": 46.73204,
+   "lon": 11.9571,
+   "floors": 3,
+   "wall": "#a87c50",
+   "roof": "gable",
+   "roofc": "#6b645b",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Falkensteiner Hotel Kronplatz",
+   "lat": 46.77446,
+   "lon": 11.94259,
+   "floors": 4,
+   "wall": "#8f6f50",
+   "roof": "flat",
+   "roofc": "#79827a",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hotel Heinz",
+   "lat": 46.77061,
+   "lon": 11.94216,
+   "floors": 4,
+   "wall": "#efece8",
+   "roof": "gable",
+   "roofc": "#6f4c3c",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hotel Reischach",
+   "lat": 46.77614,
+   "lon": 11.94883,
+   "floors": 4,
+   "wall": "#d9a763",
+   "roof": "hip",
+   "roofc": "#b5482c",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Christof Hotel",
+   "lat": 46.74835,
+   "lon": 12.01132,
+   "floors": 3,
+   "wall": "#f3f1ee",
+   "roof": "hip",
+   "roofc": "#9a6256",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Berghotel Zirm",
+   "lat": 46.74638,
+   "lon": 12.00114,
+   "floors": 5,
+   "wall": "#c9a37b",
+   "roof": "gable",
+   "roofc": "#a09c94",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Bärenhotel",
+   "lat": 46.74747,
+   "lon": 12.00353,
+   "floors": 5,
+   "wall": "#f1e9d6",
+   "roof": "flat",
+   "roofc": "#8a8781",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Alpin Panorama Hotel Hubertus",
+   "lat": 46.75372,
+   "lon": 12.00967,
+   "floors": 4,
+   "wall": "#a98a63",
+   "roof": "flat",
+   "roofc": "#7b7a66",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Excelsior Dolomites Life Resort",
+   "lat": 46.69923,
+   "lon": 11.92715,
+   "floors": 5,
+   "wall": "#8a6a4e",
+   "roof": "gable",
+   "roofc": "#8d8175",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hotel Les Alpes",
+   "lat": 46.69804,
+   "lon": 11.9272,
+   "floors": 4,
+   "wall": "#d8cdb9",
+   "roof": "gable",
+   "roofc": "#8e9796",
+   "style": "balcony",
+   "tower": "dome",
+   "bays": 0
+  },
+  {
+   "name": "Almhof Call",
+   "lat": 46.69926,
+   "lon": 11.93465,
+   "floors": 5,
+   "wall": "#efe7d8",
+   "roof": "gable",
+   "roofc": "#7a5a48",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hotel Al Plan",
+   "lat": 46.7029,
+   "lon": 11.92893,
+   "floors": 3,
+   "wall": "#f0efec",
+   "roof": "flat",
+   "roofc": "#9a958c",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Parish church of San Vigilio",
+   "church": true,
+   "lat": 46.69804,
+   "lon": 11.93141,
+   "wall": "#ece3c8",
+   "roofc": "#7b756a",
+   "eaves": 11,
+   "pitch": 0.9,
+   "towers": [
+    {
+     "w": 6,
+     "h": 27,
+     "cap": "spire",
+     "caph": 20,
+     "capc": "#5b5d60",
+     "lat": 46.69799,
+     "lon": 11.93123
+    }
+   ]
+  },
+  {
+   "name": "Church of St. Peter and Paul, Reischach",
+   "church": true,
+   "lat": 46.77697,
+   "lon": 11.9504,
+   "wall": "#f1e8c9",
+   "roofc": "#8a4034",
+   "eaves": 8,
+   "pitch": 1.0,
+   "towers": [
+    {
+     "w": 5,
+     "h": 22,
+     "cap": "spire",
+     "caph": 14,
+     "capc": "#7c3f35",
+     "lat": 46.77691,
+     "lon": 11.95039
+    }
+   ]
+  }
+ ]
+}

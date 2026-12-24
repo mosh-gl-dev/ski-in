@@ -1,0 +1,583 @@
+{
+ "_about": "What was found by hand about Breuil-Cervinia, Valtournenche, Chamois and Torgnon (winter 2026/27). Sources: data-sources/research/it/out/matterhorn~cervinia.json",
+ "lifts": {
+  "Cime Bianche Laghi": {
+   "he": "צ'ימה ביאנקה לאגי",
+   "seats": 12,
+   "colour": "#e6e7ea",
+   "station": [
+    "stationHood",
+    "#d9dbdc"
+   ]
+  },
+  "Plan Maison": {
+   "he": "פלאן מזון",
+   "colour": "#d3d8dc"
+  },
+  "Funivia del Plateau Rosa, Plateau Rosa cableway": {
+   "he": "פלאטו רוזה",
+   "kind": "tram",
+   "seats": 125,
+   "colour": "#1d1e22",
+   "station": [
+    "stationBox",
+    "#e4e6e8"
+   ]
+  },
+  "Bec Carré": {
+   "he": "בק קארה",
+   "colour": "#3c3f47"
+  },
+  "Salette": {
+   "he": "סאלט",
+   "seats": 12,
+   "colour": "#eceae5",
+   "station": [
+    "stationBox",
+    "#e6e6e2"
+   ]
+  },
+  "Pancheron": {
+   "he": "פנשרון",
+   "colour": "#6f6a60"
+  },
+  "Collet": {
+   "he": "קולה",
+   "bubble": false
+  },
+  "Cretaz": {
+   "he": "קרטאז",
+   "colour": "#3f3d42"
+  },
+  "Funivia Buisson - Chamois": {
+   "he": "ביסון–שאמואה",
+   "seats": 30
+  },
+  "Col Fenêtre": {
+   "he": "קול פנטר",
+   "bubble": false
+  },
+  "Lago Goillet": {
+   "he": "לאגו גוייה",
+   "seats": 6,
+   "bubble": true,
+   "colour": "#5a5c62",
+   "station": [
+    "stationHood",
+    "#857a70"
+   ]
+  },
+  "Motta": {
+   "he": "מוטה"
+  },
+  "Gran Sometta": {
+   "he": "גראן סומטה",
+   "colour": "#8e8788",
+   "station": [
+    "stationHood",
+    "#8b8078"
+   ]
+  },
+  "Mongnod - Chantorné": {
+   "he": "מוניו–שנטורנה",
+   "seats": 8
+  },
+  "Cieloalto": {
+   "he": "צ'יילו אלטו",
+   "bubble": false
+  },
+  "Falinére": {
+   "he": "פלינר",
+   "seats": 2,
+   "bubble": false
+  },
+  "Lago Lod - Teppa": {
+   "he": "לאגו לוד–טפה",
+   "seats": 2,
+   "bubble": false
+  },
+  "Chantorné": {
+   "he": "שנטורנה",
+   "bubble": false
+  },
+  "Becca d'Aran": {
+   "he": "בקה ד'אראן"
+  },
+  "Corgnolaz - Lago Lod": {
+   "he": "קורניולה–לאגו לוד",
+   "seats": 2,
+   "bubble": false
+  },
+  "Campetto": {
+   "he": "קמפטו"
+  },
+  "Du Col": {
+   "he": "דו קול"
+  },
+  "Baby La Vieille": {
+   "he": "בייבי לה ויי"
+  },
+  "Baby Salette": {
+   "he": "בייבי סאלט"
+  },
+  "Snowpark": {
+   "he": "סנופארק"
+  }
+ },
+ "walls": [
+  "#efeae0",
+  "#ddd2bd",
+  "#8d8a82",
+  "#6b4630",
+  "#8f5b3a",
+  "#4c3427",
+  "#d6a84e",
+  "#b6afa2"
+ ],
+ "roofs": [
+  "#8c8f8e",
+  "#7a7d7c",
+  "#a2a29b",
+  "#686a6a",
+  "#5b5550"
+ ],
+ "palettes": [
+  {
+   "name": "Breuil-Cervinia centre",
+   "lat": 45.9356,
+   "lon": 7.6303,
+   "km": 0.38,
+   "walls": [
+    "#ece8df",
+    "#e6e3dc",
+    "#d9c8b2",
+    "#d6a030",
+    "#a5623a",
+    "#6b3a2a",
+    "#4f3427",
+    "#8c8980"
+   ],
+   "roofs": [
+    "#8b8d8b",
+    "#75787a",
+    "#a3a39c",
+    "#5e5a55"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Crétaz – Giomein chalets",
+   "lat": 45.9377,
+   "lon": 7.6364,
+   "km": 0.2,
+   "walls": [
+    "#e9e5dc",
+    "#8a5a3a",
+    "#6a452f",
+    "#e2d08e",
+    "#97938a"
+   ],
+   "roofs": [
+    "#8f918f",
+    "#7b7e7e",
+    "#a6a59d"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Giomein red residences",
+   "lat": 45.9363,
+   "lon": 7.6353,
+   "km": 0.1,
+   "walls": [
+    "#6b3328",
+    "#7a3d30",
+    "#5a2c25"
+   ],
+   "roofs": [
+    "#6f7376",
+    "#82868a"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Cielo Alto",
+   "lat": 45.9298,
+   "lon": 7.6345,
+   "km": 0.3,
+   "walls": [
+    "#5a4234",
+    "#6a4b39",
+    "#b3aca0",
+    "#4b382e"
+   ],
+   "roofs": [
+    "#9a9a94",
+    "#8a8d88"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Cristallo hill",
+   "lat": 45.9296,
+   "lon": 7.6285,
+   "km": 0.16,
+   "walls": [
+    "#e9e6df",
+    "#dcd8cf",
+    "#54493f",
+    "#7c7a74"
+   ],
+   "roofs": [
+    "#b7b7b1",
+    "#8a8d8f"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Valtournenche Paquier",
+   "lat": 45.8772,
+   "lon": 7.6237,
+   "km": 0.4,
+   "walls": [
+    "#ece8dd",
+    "#d9b665",
+    "#cfc0ae",
+    "#8f8c84",
+    "#7a4c32",
+    "#5d4030"
+   ],
+   "roofs": [
+    "#979892",
+    "#83857f",
+    "#a9a89f"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Chamois",
+   "lat": 45.8382,
+   "lon": 7.6195,
+   "km": 0.45,
+   "walls": [
+    "#8f938a",
+    "#7d7a72",
+    "#efece4",
+    "#8a5d3e",
+    "#5b4434"
+   ],
+   "roofs": [
+    "#a3a29a",
+    "#8d8d86",
+    "#b4b2a8"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Chamois – La Ville",
+   "lat": 45.8364,
+   "lon": 7.6163,
+   "km": 0.1,
+   "walls": [
+    "#85837b",
+    "#77756e",
+    "#5d4737"
+   ],
+   "roofs": [
+    "#a8a79e",
+    "#94938b"
+   ],
+   "style": "timber"
+  }
+ ],
+ "parts": [
+  {
+   "name": "Breuil-Cervinia",
+   "he": "צ'רביניה",
+   "lat": 45.9365,
+   "lon": 7.645,
+   "km": 7,
+   "also": [
+    "Cervinia",
+    "Breuil",
+    "Plan Maison",
+    "ברויל צ'רביניה",
+    "פלאן מזון"
+   ]
+  },
+  {
+   "name": "Valtournenche",
+   "he": "ולטורננש",
+   "lat": 45.899,
+   "lon": 7.652,
+   "km": 6,
+   "also": [
+    "Salette",
+    "Cime Bianche",
+    "Paquier",
+    "סאלט"
+   ]
+  },
+  {
+   "name": "Torgnon",
+   "he": "טורניון",
+   "lat": 45.811,
+   "lon": 7.556,
+   "km": 4,
+   "also": [
+    "Mongnod",
+    "Chantorné",
+    "Col Fenêtre"
+   ]
+  },
+  {
+   "name": "Chamois",
+   "he": "שאמואה",
+   "lat": 45.843,
+   "lon": 7.624,
+   "km": 4,
+   "also": [
+    "Corgnolaz",
+    "Lago di Lod",
+    "לאגו לוד"
+   ]
+  }
+ ],
+ "places": [
+  {
+   "name": "Matterhorn",
+   "he": "מטרהורן – מונטה צ'רבינו 4478",
+   "kind": "peak",
+   "lat": 45.97643,
+   "lon": 7.6586
+  },
+  {
+   "name": "Testa Grigia",
+   "he": "טסטה גריג'ה – פלאטו רוזה 3480",
+   "kind": "peak",
+   "lat": 45.93414,
+   "lon": 7.70807
+  },
+  {
+   "name": "Rifugio Guide del Cervino",
+   "he": "ריפוג'ו מדריכי הצ'רבינו 3480 – על הגבול",
+   "kind": "food",
+   "lat": 45.93391,
+   "lon": 7.70812
+  },
+  {
+   "name": "Super G",
+   "he": "סופר ג'י – אפרה סקי",
+   "kind": "food",
+   "lat": 45.94781,
+   "lon": 7.65019
+  },
+  {
+   "name": "Love Cervinia",
+   "he": "לאב צ'רביניה – אפרה סקי",
+   "kind": "food",
+   "lat": 45.94487,
+   "lon": 7.64926
+  },
+  {
+   "name": "Chalet Etoile",
+   "he": "שאלה אטואל",
+   "kind": "food",
+   "lat": 45.94553,
+   "lon": 7.6662
+  },
+  {
+   "name": "Bar Ristorante Bontadini",
+   "he": "מסעדת בונטדיני",
+   "kind": "food",
+   "lat": 45.94793,
+   "lon": 7.69408
+  },
+  {
+   "name": "Rocce Nere",
+   "he": "רוצ'ה נרה",
+   "kind": "food",
+   "lat": 45.94193,
+   "lon": 7.65628
+  },
+  {
+   "name": "Baita Cretaz",
+   "he": "באיטה קרטאז",
+   "kind": "food",
+   "lat": 45.93959,
+   "lon": 7.63232
+  },
+  {
+   "name": "Bar Restaurant Pousset",
+   "he": "פוסה",
+   "kind": "food",
+   "lat": 45.92334,
+   "lon": 7.67423
+  },
+  {
+   "name": "Bar Ventina",
+   "he": "בר ונטינה",
+   "kind": "food",
+   "lat": 45.92173,
+   "lon": 7.69247
+  },
+  {
+   "name": "Les Skieurs d'Antan",
+   "he": "לה סקייר ד'אנטאן",
+   "kind": "food",
+   "lat": 45.93516,
+   "lon": 7.63795
+  },
+  {
+   "name": "Ymeletrob",
+   "he": "אימלטרוב",
+   "kind": "food",
+   "lat": 45.93713,
+   "lon": 7.62954
+  },
+  {
+   "name": "La Roisette",
+   "he": "לה רואזט",
+   "kind": "food",
+   "lat": 45.89414,
+   "lon": 7.64893
+  },
+  {
+   "name": "Lo Baracon dou Tène",
+   "he": "לו ברקון דו טן",
+   "kind": "food",
+   "lat": 45.89487,
+   "lon": 7.66152
+  },
+  {
+   "name": "Stazione del Furggen",
+   "he": "תחנת פורגן הנטושה 3492",
+   "kind": "landmark",
+   "lat": 45.95682,
+   "lon": 7.68107
+  },
+  {
+   "name": "Snow Park IndianPark",
+   "he": "סנופארק אינדיאן פארק",
+   "kind": "landmark",
+   "lat": 45.94857,
+   "lon": 7.66978
+  },
+  {
+   "name": "Rifugio Duca degli Abruzzi all'Oriondé",
+   "he": "ריפוג'ו אוריונדה 2810",
+   "kind": "landmark",
+   "lat": 45.95899,
+   "lon": 7.64394
+  },
+  {
+   "name": "Lago Goillet",
+   "he": "אגם גוייה",
+   "kind": "landmark",
+   "lat": 45.92977,
+   "lon": 7.66477
+  },
+  {
+   "name": "Lago Blu",
+   "he": "האגם הכחול",
+   "kind": "landmark",
+   "lat": 45.92273,
+   "lon": 7.61834
+  },
+  {
+   "name": "Golf Club del Cervino",
+   "he": "מגרש הגולף של צ'רביניה",
+   "kind": "landmark",
+   "lat": 45.93475,
+   "lon": 7.6275
+  },
+  {
+   "name": "Madonnina Gran Sometta",
+   "he": "המדונה של גראן סומטה 3166",
+   "kind": "landmark",
+   "lat": 45.91436,
+   "lon": 7.67703
+  },
+  {
+   "name": "Panchina Gigante Valtournenche",
+   "he": "הספסל הענק",
+   "kind": "landmark",
+   "lat": 45.91253,
+   "lon": 7.64912
+  },
+  {
+   "name": "Lago di Lod",
+   "he": "אגם לוד",
+   "kind": "landmark",
+   "lat": 45.84533,
+   "lon": 7.62281
+  },
+  {
+   "name": "Winter Park Torgnon",
+   "he": "וינטר פארק טורניון",
+   "kind": "landmark",
+   "lat": 45.81051,
+   "lon": 7.5552
+  }
+ ],
+ "he": {
+  "Breuil-Cervinia": "צ'רביניה",
+  "Cielo Alto": "צ'יילו אלטו",
+  "Crétaz": "קרטאז",
+  "Plan Maison": "פלאן מזון",
+  "Laghi Cime Bianche": "אגמי צ'ימה ביאנקה",
+  "Vieille": "ויי",
+  "Avuil": "אבויל",
+  "Les Perrères": "לה פרר",
+  "Alpe Perreres": "אלפה פרר",
+  "Valtournenche": "ולטורננש",
+  "Crépin": "קרפאן",
+  "Losanche": "לוזנש",
+  "Singlin Superiore": "סנגלאן העליונה",
+  "Singlin di mezzo": "סנגלאן",
+  "Singlin Inferiore": "סנגלאן התחתונה",
+  "Maen": "מאן",
+  "Ussin": "אוסאן",
+  "Cheneil": "שנייל",
+  "La Montat": "לה מונטה",
+  "Valmartin": "ולמרטאן",
+  "Chamois": "שאמואה",
+  "Corgnolaz": "קורניולה",
+  "La Ville": "לה ויל",
+  "Suisse": "סוויס",
+  "Le Lod": "לוד",
+  "Lieussel": "ליוסל",
+  "Buisson": "ביסון",
+  "Torgnon": "טורניון",
+  "Mongnod": "מוניו",
+  "Pecou": "פקו",
+  "Chatrian": "שטריאן",
+  "Cheille": "שיי",
+  "Antey-Saint-André": "אנטיי סנט אנדרה",
+  "La Magdeleine": "לה מגדלן",
+  "Fiernaz": "פיארנה",
+  "Zermatt": "צרמט"
+ },
+ "crowds": [
+  {
+   "lat": 45.94775,
+   "lon": 7.64997,
+   "heading": 57,
+   "w": 0.014,
+   "d": 0.009,
+   "n": 90,
+   "party": true
+  },
+  {
+   "lat": 45.94474,
+   "lon": 7.64932,
+   "heading": 8,
+   "w": 0.013,
+   "d": 0.006,
+   "n": 60,
+   "party": true
+  }
+ ]
+}

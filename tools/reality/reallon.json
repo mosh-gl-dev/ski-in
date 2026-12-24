@@ -1,0 +1,119 @@
+{
+ "_about": "What was found by hand about Réallon. Sources: data-sources/research/fr/out/reallon.json",
+ "lifts": {
+  "Chabrières": {
+   "he": "שאברייר",
+   "bubble": false
+  },
+  "Clos des Aurans": {
+   "he": "קלו דז אוראן",
+   "bubble": false
+  },
+  "Courtier": {
+   "he": "קורטייה"
+  },
+  "Font Garnière": {
+   "he": "פון גארנייר"
+  },
+  "Aigue Noire": {
+   "he": "אג נואר"
+  },
+  "Jas d'Estive": {
+   "he": "ז'ה ד'אסטיב"
+  }
+ },
+ "walls": [
+  "#8f5230",
+  "#6e4630",
+  "#d8c3a8",
+  "#cdbfa5",
+  "#e0d6c4"
+ ],
+ "roofs": [
+  "#9b9a92",
+  "#8d8f8c",
+  "#7c8078"
+ ],
+ "palettes": [
+  {
+   "name": "Réallon station, the residences",
+   "lat": 44.577,
+   "lon": 6.3628,
+   "km": 0.14,
+   "walls": [
+    "#d8c3a8",
+    "#6e4630",
+    "#cdbfa5",
+    "#7d5a42"
+   ],
+   "roofs": [
+    "#b3b0a4",
+    "#9b9a92"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Les Chalets Joubelle and Les Oucanes",
+   "lat": 44.5786,
+   "lon": 6.3626,
+   "km": 0.12,
+   "walls": [
+    "#8f4a2a",
+    "#9c5a32",
+    "#7d4229"
+   ],
+   "roofs": [
+    "#a5a196",
+    "#9b9a92"
+   ],
+   "style": "timber"
+  }
+ ],
+ "places": [
+  {
+   "name": "Réallon station",
+   "he": "תחנת ראלון 1560",
+   "kind": "village",
+   "lat": 44.577,
+   "lon": 6.362
+  },
+  {
+   "name": "Le Bacchus",
+   "he": "לה בקוס · מסעדה באמצע ההר",
+   "kind": "food",
+   "lat": 44.5803,
+   "lon": 6.35308
+  },
+  {
+   "name": "Le Chamois",
+   "he": "לה שמואה · מסעדה במרכז התחנה",
+   "kind": "food",
+   "lat": 44.57752,
+   "lon": 6.36285
+  },
+  {
+   "name": "Le Balcon des Écrins",
+   "he": "לה בלקון דז אקרן · מלון ובר בחזית השלג",
+   "kind": "food",
+   "lat": 44.57693,
+   "lon": 6.36195
+  },
+  {
+   "name": "Aiguilles de Chabrières",
+   "he": "מחטי שאברייר 2403",
+   "kind": "peak",
+   "lat": 44.57898,
+   "lon": 6.33118
+  },
+  {
+   "name": "Église Saint-Pélade",
+   "he": "כנסיית הכפר ראלון",
+   "kind": "landmark",
+   "lat": 44.59537,
+   "lon": 6.3657
+  }
+ ],
+ "he": {
+  "Réallon": "ראלון"
+ }
+}

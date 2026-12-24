@@ -1,0 +1,425 @@
+{
+ "key": "val_di_fiemme~fiemme",
+ "status": "open",
+ "status_note": "season 2026/27: Latemar (Obereggen – Pampeago – Predazzo) since 27 November 2026 (Predazzo since 4 December), to 4 April 2027, Monte Agnello and Tresca to 11 April; Alpe Cermis open with 8 of 8 lifts on 15 December 2026; Oclini / Jochgrimm 5 December 2026 – 2 April 2027 (with Malga Varena at Lavazè 4 of 5 lifts open in mid December); Petersberg: the opening of this winter was not confirmed. official_km = Latemar 49 + Cermis 25 + Oclini 7 (+ Petersberg 0.6, Malga Varena 1.5); official_lifts = 18 + 8 + 4 + 1 + 1.",
+ "official_km": 83,
+ "official_lifts": 32,
+ "map_errors": [
+  "Reiterjoch (46.35848,11.53324 – 46.35369,11.5367): the map says bubble; photos and skiresort.com show 8 seats without one",
+  "Bubbles missing on the map: Obereggen - Oberholz, Pala di Santa, Gardonè - Passo Feudo, Prà Fiori",
+  "Stalimen - Gardonè: 6 seats on the map, 8 on skiresort.com",
+  "Kalditsch - Doladizza (46.34261,11.4367): the operator's name is La Rocca, number 12; Corno Bianco is number 11, not 13",
+  "Malga Varena J-bar at Passo Lavazè is missing in the dossier though OpenStreetMap has it: added as new_lift 46.35228,11.48397 – 46.3573,11.48469. A track up the meadow from the hut is visible there on the aerial photo, the poles are not",
+  "A short carpet at Passo Lavazè in OpenStreetMap, 46.35411,11.49401 – 46.3539,11.49515, is missing too; no source about it was found, so it was not added",
+  "Doss dei Laresi carpet, three nameless carpets: right, names not found",
+  "The aerial photo over Obereggen, Pampeago and Cermis is older than the new lifts: it shows work sites at the Latemar top station 46.35065,11.54759 and at Rifugio Paion"
+ ],
+ "signature": [
+  "Olympic ski jumps of Predazzo: in-runs at 46.33009,11.60631 (HS141, tower 30 m) and 46.33024,11.60578 (HS107, tower 20 m), jumping towards the west; slim pale grey concrete ramps #c9c7c0, green landing slopes #1f7a55 in summer, white in winter; judges' tower 46.33028,11.60429, about 33 x 13 m on the ground",
+  "Berghütte Oberholz, 46.37167,11.54261 at 2096 m: three gables side by side like branches, glass fronts in dark larch #46413c, about 24 x 26 m, 7 m high (estimated)",
+  "Ganischgeralm umbrella bar, 46.351095,11.546758: round red and white striped roof #b5322c / #f2efe8, about 13 m across, 5 m high (estimated)",
+  "Predazzo church, 46.3119,11.60299: pointed tower over 53 m, roof in yellow-green tiles with white diamonds",
+  "Pietralba / Maria Weissenstein, 46.39173,11.41298 at 1520 m: convent front about 88 m long, two small spires, dark red onion and dark red spire behind",
+  "Cavalese clock tower San Sebastiano, 46.291508,11.459656: white and red stone, battlements, about 30 m (estimated), beside the painted Palazzo della Magnifica Comunità 46.29169,11.45898",
+  "Latemar wall above Obereggen, 46.37191,11.55679, 2799 m: pale rock towers (terrain)",
+  "LOOX at Obereggen, 46.38326,11.52636: low free-form house of curved wooden beams with a glass front; colours not seen from outside"
+ ],
+ "facts": [
+  {
+   "about": "Latemar",
+   "what": "new gondola of 2025 (Pampeago – Passo Pampeago): 10 seats, dark glass in red frames",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/latemar-obereggen-pampeago-predazzo/ski-lifts/l114304/"
+  },
+  {
+   "about": "Ochsenweide",
+   "what": "8 seats, dark glass and grey shell with 'latemar' on it; dark station hood",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/latemar-obereggen-pampeago-predazzo/ski-lifts/l93138/"
+  },
+  {
+   "about": "Stalimen - Gardonè",
+   "what": "black cabins with red frames; station hood grey with a light blue band; skiresort.com says 8 seats, the map 6",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/latemar-obereggen-pampeago-predazzo/ski-lifts/l93153/"
+  },
+  {
+   "about": "Telemix Laner",
+   "what": "red and black cabins between 4-seat chairs, bright blue hood",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/latemar-obereggen-pampeago-predazzo/ski-lifts/l103275/"
+  },
+  {
+   "about": "Obereggen",
+   "what": "new 2026 Leitner chair of 8, no bubble, grey glass hood with 'Obereggen latemar' on it",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/latemar-obereggen-pampeago-predazzo/ski-lifts/l114831/"
+  },
+  {
+   "about": "Reiterjoch",
+   "what": "8 seats WITHOUT a bubble (the map says bubble), black hood",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/latemar-obereggen-pampeago-predazzo/ski-lifts/l107065/"
+  },
+  {
+   "about": "Absam - Maierl",
+   "what": "6 seats with a smoked bubble, dark hood",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/latemar-obereggen-pampeago-predazzo/ski-lifts/l93139/"
+  },
+  {
+   "about": "Obereggen - Oberholz",
+   "what": "4 seats with a smoked blue-grey bubble and white seat backs (the map is silent about the bubble)",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/latemar-obereggen-pampeago-predazzo/ski-lifts/l93136/"
+  },
+  {
+   "about": "Pala di Santa",
+   "what": "bubble; white hood with light blue bands and black glass",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/latemar-obereggen-pampeago-predazzo/ski-lifts/l93145/"
+  },
+  {
+   "about": "Gardonè - Passo Feudo",
+   "what": "clear grey bubble (the map is silent)",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/latemar-obereggen-pampeago-predazzo/ski-lifts/l93151/"
+  },
+  {
+   "about": "Campanil",
+   "what": "6 seats, no bubble, 2022, dark box-like station",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/latemar-obereggen-pampeago-predazzo/ski-lifts/l108125/"
+  },
+  {
+   "about": "Tresca",
+   "what": "new 2023, 4 seats, no bubble, dark hood",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/latemar-obereggen-pampeago-predazzo/ski-lifts/l114245/"
+  },
+  {
+   "about": "Eben",
+   "what": "new drag of 2026 in place of the old one",
+   "seen": "text",
+   "url": "https://www.skiresort.com/en/ski-resort/latemar-obereggen-pampeago-predazzo/ski-lifts/l124542/"
+  },
+  {
+   "about": "Monte Agnello / La Residenza - Passo Feudo",
+   "what": "4 seats, no bubble",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/latemar-obereggen-pampeago-predazzo/ski-lifts/l93147/"
+  },
+  {
+   "about": "Doss dei Laresi - Cermis",
+   "what": "white-grey cabins of 8 with dark glass, white hood with a black glass roof",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/alpe-cermis-cavalese/ski-lifts/l86759/"
+  },
+  {
+   "about": "Cavalese - Fondovalle",
+   "what": "round white cabins of 8 with light blue doors; valley station = slanting roof over wooden slats and glass",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/alpe-cermis-cavalese/ski-lifts/l86770/"
+  },
+  {
+   "about": "Fondovalle - Doss dei Laresi",
+   "what": "the same round white and light blue cabins",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/alpe-cermis-cavalese/ski-lifts/l86762/"
+  },
+  {
+   "about": "Prà Fiori",
+   "what": "4 seats with a grey-blue bubble (the map is silent), dark hood",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/alpe-cermis-cavalese/ski-lifts/l86758/"
+  },
+  {
+   "about": "Lagorai",
+   "what": "4 seats, no bubble, white hood with a blue band",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/alpe-cermis-cavalese/ski-lifts/l86768/"
+  },
+  {
+   "about": "Costabella",
+   "what": "4 seats, no bubble, white hood with a blue band",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/alpe-cermis-cavalese/ski-lifts/l86772/"
+  },
+  {
+   "about": "Kalditsch - Doladizza, Kalditsch, Doladizza",
+   "what": "the operator calls it number 12, La Rocca; Corno Bianco is number 11 there (13 on the map)",
+   "seen": "text",
+   "url": "https://oclini.com/"
+  },
+  {
+   "about": "Malga Varena",
+   "what": "single J-bar by Leitner at Passo Lavazè, 1769 – 1840 m, seen on photos; it is in OpenStreetMap (46.35228,11.48397 – 46.3573,11.48469) but not in the dossier; general season mid December to early April; one of the 5 lifts of Lavazè – Oclini on visittrentino.info",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/malga-varena-passo-lavaze/ski-lifts/l100546/"
+  },
+  {
+   "about": "Panorama",
+   "what": "J-bar Panoramalift Petersberg of 2006; whether it runs in 2026/27 was not found",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/petersberg-monte-s-pietro/ski-lifts/l91330/"
+  },
+  {
+   "about": "Season",
+   "what": "Obereggen from 27 November, Pampeago from 28 November, Predazzo from 4 December 2026, to 4 April 2027; Monte Agnello and Tresca to 11 April",
+   "seen": "text",
+   "url": "https://www.ildolomiti.it/societa/2026/latemar-dolomites-apertura-stagione-sci-impianti"
+  },
+  {
+   "about": "Season",
+   "what": "Alpe Cermis open, 8 of 8 lifts and 18 of 25 km on 15 December 2026",
+   "seen": "text",
+   "url": "https://www.visittrentino.info/it/trentino/aree-sciistiche/sci-alpino/alpe-cermis_md_2193"
+  },
+  {
+   "about": "Season",
+   "what": "Oclini / Jochgrimm 5 December 2026 – 2 April 2027, 4 lifts and 7 km",
+   "seen": "text",
+   "url": "https://oclini.com/"
+  },
+  {
+   "about": "Season",
+   "what": "Lavazè – Oclini open, 4 of 5 lifts and 3 of 6 km in mid December 2026",
+   "seen": "text",
+   "url": "https://www.visittrentino.info/en/trentino/ski-areas/alpine-skiing/passo-di-lavaze-passo-oclini_md_2172"
+  },
+  {
+   "about": "Stadio del salto Giuseppe Dal Ben",
+   "what": "rebuilt for the Olympic Games of February 2026: hills HS141 and HS107, start towers 30 m and 20 m high, pale grey; green mats in summer; new judges' tower",
+   "seen": "photo",
+   "url": "https://www.ufficiostampa.provincia.tn.it/Comunicati/Inaugurato-ufficialmente-lo-stadio-del-salto-G.-Dal-Ben-a-Predazzo"
+  },
+  {
+   "about": "Platzl Mountain Lounge / Ganischgeralm / LOOX",
+   "what": "open-air parties with a DJ: Platzl terrace at the valley station, the red and white umbrella bar of Ganischgeralm on Saturday and Sunday from 14:00",
+   "seen": "text",
+   "url": "https://eggental.com/en/eggental/blog/the-best-apres-ski-locations-in-obereggen"
+  },
+  {
+   "about": "Sporthotel Obereggen",
+   "what": "long flat block, white frames filled with light wood lattice, green roof",
+   "seen": "photo",
+   "url": "https://eggental.com/en/where-to-stay/sporthotel-obereggen_1698"
+  },
+  {
+   "about": "Hotel Sonnalp",
+   "what": "white with brown balconies and a saw-tooth row of small gables",
+   "seen": "photo",
+   "url": "https://eggental.com/en/where-to-stay/hotel-sonnalp_1369"
+  },
+  {
+   "about": "Hotel Cristal",
+   "what": "older block in warm wood with a flat roof (written), newer wing with dark grey gables beside it",
+   "seen": "photo",
+   "url": "https://eggental.com/en/where-to-stay/hotel-cristal_1651"
+  },
+  {
+   "about": "Das Royal",
+   "what": "two white towers with orange wood balconies",
+   "seen": "photo",
+   "url": "https://eggental.com/en/where-to-stay/das-royal_1478"
+  },
+  {
+   "about": "Good Life Hotel Zirm",
+   "what": "white and dark brown gable, wooden balconies",
+   "seen": "photo",
+   "url": "https://eggental.com/en/where-to-stay/good-life-hotel-zirm_1350"
+  },
+  {
+   "about": "Hotel Maria",
+   "what": "cream, brown balconies, orange-red roof",
+   "seen": "photo",
+   "url": "https://www.hotel-maria.it/"
+  },
+  {
+   "about": "Hotel Obereggen",
+   "what": "pale front, light wooden gables, little corner tower",
+   "seen": "photo",
+   "url": "https://eggental.com/en/where-to-stay/hotel-obereggen_1668"
+  },
+  {
+   "about": "Gasthof Specker",
+   "what": "white below, dark wood above",
+   "seen": "photo",
+   "url": "https://eggental.com/en/where-to-stay/gasthof-specker_1430"
+  },
+  {
+   "about": "Kräuterhotel Zischghof",
+   "what": "cream with long light wood balconies, three gables, a small chapel beside",
+   "seen": "photo",
+   "url": "https://eggental.com/en/where-to-stay/kruterhotel-zischghof_1570"
+  },
+  {
+   "about": "Platzl Mountain Lounge",
+   "what": "white round house with a band of glass",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/latemar-obereggen-pampeago-predazzo/photos/"
+  },
+  {
+   "about": "Berghütte Oberholz",
+   "what": "three glass gables in dark weathered larch, shingled roof",
+   "seen": "photo",
+   "url": "https://www.oberholz.com/"
+  },
+  {
+   "about": "Epircher Laner Alm / Mayrl Alm / Zischgalm / Ganischgeralm / Baita Passo Feudo",
+   "what": "wooden huts, stone base at Epircher Laner; a red and white umbrella bar at Ganischgeralm",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/latemar-obereggen-pampeago-predazzo/photos/"
+  },
+  {
+   "about": "In.Treska",
+   "what": "one glass gable in brown wood with a black roof",
+   "seen": "photo",
+   "url": "https://www.visitfiemme.it/en/info/intreska_5675"
+  },
+  {
+   "about": "Baita Gardoné",
+   "what": "dark wood under a wide shingle roof, deck with umbrellas",
+   "seen": "photo",
+   "url": "https://www.visitfiemme.it/en/info/baita-gardon_5758"
+  },
+  {
+   "about": "Sport Hotel Pampeago",
+   "what": "long low house in dark wood",
+   "seen": "photo",
+   "url": "https://www.visitfiemme.it/en/where-to-stay/sport-hotel-pampeago_2701"
+  },
+  {
+   "about": "Hotel Suite Scoiattolo",
+   "what": "white with brown wooden balconies, several gables",
+   "seen": "photo",
+   "url": "https://www.visitfiemme.it/en/where-to-stay/hotel-suite-scoiattolo_2865"
+  },
+  {
+   "about": "Hotel Bellavista",
+   "what": "dusty pink front with dark glass balconies in the middle",
+   "seen": "photo",
+   "url": "https://www.visitfiemme.it/en/where-to-stay/hotel-bellavista_2782"
+  },
+  {
+   "about": "Park Hotel Bella Costa",
+   "what": "white below, dark balconies above, row of small gables",
+   "seen": "photo",
+   "url": "https://www.visitfiemme.it/en/where-to-stay/park-hotel-bellacosta_2617"
+  },
+  {
+   "about": "Hotel Garden",
+   "what": "white, dark red-brown wooden balconies",
+   "seen": "photo",
+   "url": "https://www.visitfiemme.it/en/where-to-stay/hotel-garden_2714"
+  },
+  {
+   "about": "Albergo Dolomiti (Cavalese)",
+   "what": "pink with red corner stones and shutters",
+   "seen": "photo",
+   "url": "https://www.visitfiemme.it/en/where-to-stay/dolomiti_2550"
+  },
+  {
+   "about": "Palazzo della Magnifica Comunità",
+   "what": "painted front: frescoes in ochre and red on pale plaster, wide low gable",
+   "seen": "photo",
+   "url": "https://www.visitfiemme.it/en/info/historical-museum-art-gallery-of-magnifica-comunit_5434"
+  },
+  {
+   "about": "Albergo Dolomiti (Lavazè)",
+   "what": "white fields between dark wooden posts and balconies",
+   "seen": "photo",
+   "url": "https://www.visitfiemme.it/en/where-to-stay/dolomiti_2762"
+  },
+  {
+   "about": "Albergo Bucaneve (Lavazè)",
+   "what": "brown stone house with one white strip",
+   "seen": "photo",
+   "url": "https://www.visitfiemme.it/en/where-to-stay/albergo-bucaneve_2658"
+  },
+  {
+   "about": "Malga Varena",
+   "what": "low wooden hut with a shingle roof",
+   "seen": "photo",
+   "url": "https://www.visitfiemme.it/en/info/malga-varena-hut_5095"
+  },
+  {
+   "about": "Isi Hütte",
+   "what": "wood and glass over a stone base",
+   "seen": "photo",
+   "url": "https://eggental.com/en/info/isi-hut_2559"
+  },
+  {
+   "about": "Hotel Pietralba",
+   "what": "white, grey roof",
+   "seen": "photo",
+   "url": "https://eggental.com/en/where-to-stay/hotel-pietralba_43439"
+  },
+  {
+   "about": "Hotel Corno Bianco",
+   "what": "long white house, reddish roof with many dormers",
+   "seen": "photo",
+   "url": "https://eggental.com/en/where-to-stay/hotel-corno-bianco_45674"
+  },
+  {
+   "about": "Hotel Peter",
+   "what": "white with light wooden balconies",
+   "seen": "photo",
+   "url": "https://eggental.com/en/where-to-stay/hotel-peter_1524"
+  },
+  {
+   "about": "Eurotel (Cermis) / Hotel Sporting (Cermis)",
+   "what": "long house with dark wooden balconies over a pale base; dark wooden house with a white chimney; green roofs",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/alpe-cermis-cavalese/photos/"
+  },
+  {
+   "about": "Rifugio Paion",
+   "what": "light wood and glass, seen lit at dusk after the rebuilding",
+   "seen": "photo",
+   "url": "https://www.visitfiemme.it/en/info/paion_5188"
+  },
+  {
+   "about": "Madonna di Pietralba / Maria Weissenstein",
+   "what": "pale grey convent of four floors, pink pilasters and a painted gable between two small spires; behind it a pointed tower and a bell tower with an onion",
+   "seen": "photo",
+   "url": "https://it.wikipedia.org/wiki/Santuario_della_Madonna_di_Pietralba"
+  },
+  {
+   "about": "Madonna di Pietralba / Maria Weissenstein",
+   "what": "newer photo: onion and spire are dark red",
+   "seen": "photo",
+   "url": "https://eggental.com/en/eggental/cultural-treasures/maria-weissenstein"
+  },
+  {
+   "about": "Pieve di Santa Maria Assunta",
+   "what": "white Gothic church with a steep dark roof and a slim white tower in steps, taller than the trees of its park",
+   "seen": "photo",
+   "url": "https://www.visitfiemme.it/en/info/church-of-s-maria-assunta-cavalese_23477"
+  },
+  {
+   "about": "San Sebastiano (Cavalese)",
+   "what": "clock tower in white and red stone, blue field round the clock, battlements and a flag on top",
+   "seen": "photo",
+   "url": "https://www.visitfiemme.it/en/info/church-san-sebastiano_23469"
+  },
+  {
+   "about": "Santi Filippo e Giacomo (Predazzo)",
+   "what": "plaster with dark stone corners, pointed tower in the middle of the front, roof tiles in yellow-green with white diamonds",
+   "seen": "photo",
+   "url": "https://www.visitfiemme.it/en/info/parish-church-ss-filippo-and-giacomo_23839"
+  },
+  {
+   "about": "Santi Filippo e Giacomo (Predazzo)",
+   "what": "tower over 53 m high with its cross",
+   "seen": "text",
+   "url": "https://www.visitfiemme.it/en/info/parish-church-ss-filippo-and-giacomo_23839"
+  },
+  {
+   "about": "Pfarrkirche Petersberg",
+   "what": "cream church, grey shingles, pointed red spire",
+   "seen": "photo",
+   "url": "https://eggental.com/en/info/parish-church-of-monte-san-pietro_2001"
+  }
+ ]
+}

@@ -1,0 +1,357 @@
+{
+ "_about": "Fronts seen on photos; points checked against IGN BD TOPO buildings. Sources: data-sources/research/fr/out/paradiski.json",
+ "houses": [
+  {
+   "name": "Le Paquebot des Neiges",
+   "lat": 45.510505,
+   "lon": 6.665732,
+   "floors": 18,
+   "wall": "#6b4a34",
+   "roof": "flat",
+   "roofc": "#8d8a84",
+   "style": "balcony"
+  },
+  {
+   "name": "Club Med La Plagne 2100",
+   "lat": 45.509358,
+   "lon": 6.668475,
+   "floors": 9,
+   "wall": "#e8e0d2",
+   "roof": "flat",
+   "roofc": "#8d8a84",
+   "style": "render"
+  },
+  {
+   "name": "Hôtel Terra Nova",
+   "lat": 45.507809,
+   "lon": 6.679415,
+   "floors": 8,
+   "wall": "#5c2b2a",
+   "roof": "flat",
+   "roofc": "#8d8a84",
+   "style": "balcony"
+  },
+  {
+   "name": "Plagne Centre tower",
+   "lat": 45.50562,
+   "lon": 6.674667,
+   "floors": 15,
+   "wall": "#8a4f38",
+   "roof": "flat",
+   "roofc": "#8d8a84",
+   "style": "balcony"
+  },
+  {
+   "name": "Le Vancouver",
+   "lat": 45.50912,
+   "lon": 6.6855,
+   "floors": 5,
+   "wall": "#a8703f",
+   "roof": "gable",
+   "roofc": "#8b8580",
+   "style": "balcony"
+  },
+  {
+   "name": "Les Lodges des Alpages",
+   "lat": 45.508512,
+   "lon": 6.686385,
+   "floors": 6,
+   "wall": "#6f3a2c",
+   "roof": "gable",
+   "roofc": "#6f8077",
+   "style": "balcony"
+  },
+  {
+   "name": "Hôtel Carlina",
+   "lat": 45.508928,
+   "lon": 6.704746,
+   "floors": 5,
+   "wall": "#b5763f",
+   "roof": "gable",
+   "roofc": "#8b8580",
+   "style": "balcony"
+  },
+  {
+   "name": "L'Éden des Cimes",
+   "lat": 45.509129,
+   "lon": 6.707174,
+   "floors": 6,
+   "wall": "#8a3f30",
+   "roof": "gable",
+   "roofc": "#8b8580",
+   "style": "balcony"
+  },
+  {
+   "name": "Plagne Bellecôte block 1",
+   "lat": 45.51374,
+   "lon": 6.697368,
+   "floors": 11,
+   "wall": "#5a4234",
+   "roof": "flat",
+   "roofc": "#8d8a84",
+   "style": "balcony"
+  },
+  {
+   "name": "Plagne Bellecôte block 2",
+   "lat": 45.514221,
+   "lon": 6.69796,
+   "floors": 11,
+   "wall": "#5a4234",
+   "roof": "flat",
+   "roofc": "#8d8a84",
+   "style": "balcony"
+  },
+  {
+   "name": "Plagne Bellecôte block 3",
+   "lat": 45.513483,
+   "lon": 6.69867,
+   "floors": 9,
+   "wall": "#5a4234",
+   "roof": "flat",
+   "roofc": "#8d8a84",
+   "style": "balcony"
+  },
+  {
+   "name": "Les Sittelles",
+   "lat": 45.53404,
+   "lon": 6.640443,
+   "floors": 5,
+   "wall": "#54453a",
+   "roof": "gable",
+   "roofc": "#8b8580",
+   "style": "balcony"
+  },
+  {
+   "name": "Hôtel Les Glières",
+   "lat": 45.45482,
+   "lon": 6.691842,
+   "floors": 4,
+   "wall": "#6b3f2d",
+   "roof": "gable",
+   "roofc": "#7d7871",
+   "style": "balcony"
+  },
+  {
+   "name": "VVF Le Balcon du Mont-Blanc",
+   "lat": 45.5605,
+   "lon": 6.73865,
+   "floors": 2,
+   "wall": "#a5532f",
+   "roof": "gable",
+   "roofc": "#7d7871",
+   "style": "timber"
+  },
+  {
+   "name": "Résidence Bellecôte, Montchavin",
+   "lat": 45.559769,
+   "lon": 6.734664,
+   "floors": 4,
+   "wall": "#b98350",
+   "roof": "gable",
+   "roofc": "#8b8580",
+   "style": "balcony"
+  },
+  {
+   "name": "La Bergerie",
+   "lat": 45.502207,
+   "lon": 6.689641,
+   "floors": 2,
+   "wall": "#c08a4c",
+   "roof": "gable",
+   "roofc": "#7d7871",
+   "style": "timber"
+  },
+  {
+   "name": "L'Arpette",
+   "lat": 45.514027,
+   "lon": 6.708359,
+   "floors": 1,
+   "wall": "#7d6a58",
+   "roof": "gable",
+   "roofc": "#7d7871",
+   "style": "timber"
+  },
+  {
+   "name": "Hôtel du Golf",
+   "lat": 45.574976,
+   "lon": 6.779599,
+   "floors": 7,
+   "wall": "#8c4a34",
+   "roof": "flat",
+   "roofc": "#8d8a84",
+   "style": "balcony"
+  },
+  {
+   "name": "Belambra L'Aiguille Rouge",
+   "lat": 45.571282,
+   "lon": 6.832076,
+   "floors": 9,
+   "wall": "#7c2f2a",
+   "roof": "flat",
+   "roofc": "#8d8a84",
+   "style": "balcony"
+  },
+  {
+   "name": "Club Med Les Arcs Panorama",
+   "lat": 45.597,
+   "lon": 6.8001,
+   "floors": 9,
+   "wall": "#e4ddd0",
+   "roof": "flat",
+   "roofc": "#8d8a84",
+   "style": "render"
+  },
+  {
+   "name": "Hôtel La Cachette",
+   "lat": 45.594999,
+   "lon": 6.792406,
+   "floors": 9,
+   "wall": "#4a2f28",
+   "roof": "flat",
+   "roofc": "#8d8a84",
+   "style": "balcony"
+  },
+  {
+   "name": "La Cascade",
+   "lat": 45.595601,
+   "lon": 6.793579,
+   "floors": 7,
+   "wall": "#6b3a2c",
+   "roof": "flat",
+   "roofc": "#8d8a84",
+   "style": "balcony"
+  },
+  {
+   "name": "Versant Sud",
+   "lat": 45.593028,
+   "lon": 6.791604,
+   "floors": 5,
+   "wall": "#94552f",
+   "roof": "flat",
+   "roofc": "#8d8a84",
+   "style": "balcony"
+  },
+  {
+   "name": "Edenarc",
+   "lat": 45.574597,
+   "lon": 6.786489,
+   "floors": 6,
+   "wall": "#a85f35",
+   "roof": "gable",
+   "roofc": "#8b8580",
+   "style": "balcony"
+  },
+  {
+   "name": "L'Aiguille Grive Chalets-Hôtel",
+   "lat": 45.568394,
+   "lon": 6.779443,
+   "floors": 4,
+   "wall": "#b98a58",
+   "roof": "flat",
+   "roofc": "#77726c",
+   "style": "timber"
+  },
+  {
+   "name": "Les Alpages du Chantel",
+   "lat": 45.574312,
+   "lon": 6.784527,
+   "floors": 4,
+   "wall": "#8a5230",
+   "roof": "gable",
+   "roofc": "#8b8580",
+   "style": "balcony"
+  },
+  {
+   "name": "Le Belmont",
+   "lat": 45.57,
+   "lon": 6.779183,
+   "floors": 9,
+   "wall": "#d9a67a",
+   "roof": "flat",
+   "roofc": "#8d8a84",
+   "style": "balcony"
+  },
+  {
+   "name": "Villages Clubs du Soleil",
+   "lat": 45.568901,
+   "lon": 6.776086,
+   "floors": 9,
+   "wall": "#8a3f30",
+   "roof": "flat",
+   "roofc": "#8d8a84",
+   "style": "balcony"
+  },
+  {
+   "name": "La Folie Douce Les Arcs",
+   "lat": 45.571639,
+   "lon": 6.785103,
+   "floors": 2,
+   "wall": "#a8743f",
+   "roof": "flat",
+   "roofc": "#8a8a88",
+   "style": "glass"
+  },
+  {
+   "name": "Les Chalets de l'Arc",
+   "lat": 45.567595,
+   "lon": 6.827975,
+   "floors": 1,
+   "wall": "#7a5a42",
+   "roof": "gable",
+   "roofc": "#8b8580",
+   "style": "timber"
+  },
+  {
+   "name": "Le Perce-Neige, Arc 1950",
+   "lat": 45.57248,
+   "lon": 6.827926,
+   "floors": 5,
+   "wall": "#e3a86f",
+   "roof": "gable",
+   "roofc": "#8b8580",
+   "style": "render"
+  },
+  {
+   "name": "Église Saint-Sigismond, Champagny",
+   "church": true,
+   "lat": 45.452795,
+   "lon": 6.693315,
+   "wall": "#c9a27e",
+   "roofc": "#5d646b",
+   "eaves": 8,
+   "pitch": 0.9,
+   "towers": [
+    {
+     "w": 4.5,
+     "h": 15,
+     "cap": "pyramid",
+     "caph": 6,
+     "capc": "#5d646b",
+     "lat": 45.452881,
+     "lon": 6.693391
+    }
+   ]
+  },
+  {
+   "name": "Église de la Sainte-Trinité, Peisey",
+   "church": true,
+   "lat": 45.547752,
+   "lon": 6.756265,
+   "wall": "#e9e4d8",
+   "roofc": "#6b6864",
+   "eaves": 9,
+   "pitch": 0.9,
+   "towers": [
+    {
+     "w": 4.5,
+     "h": 24,
+     "cap": "pyramid",
+     "caph": 3.5,
+     "capc": "#4f5357",
+     "lat": 45.547859,
+     "lon": 6.756272
+    }
+   ]
+  }
+ ]
+}

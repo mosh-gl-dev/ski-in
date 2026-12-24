@@ -18,6 +18,8 @@ Work from the root of the repository. For every key you were given:
    sectors, resorts shut for good.
 5. Write the files below, run `python -I -X utf8 tools/check_reality.py <key>` and fix until it prints OK.
 
+The disk is nearly full: keep pictures small (width 900 is plenty), read only those you need, and delete your scratch pictures of a space when its files are written.
+
 Coordinates: never from memory. Take them from the dossier, from
 `curl -sG https://photon.komoot.io/api/ --data-urlencode "q=<name>" -d "lat=..&lon=..&limit=3"` (OpenStreetMap search), from
 `curl -sG https://data.geopf.fr/geocodage/search --data-urlencode "q=<name>" -d "index=poi&limit=3"` (IGN), and confirm on the
@@ -54,6 +56,9 @@ Scratch files go to the scratch directory named in your task, nothing else in th
   Funiculars: leave `kind` out, the map knows which are in a tunnel.
 - `new_lifts`: lifts that really run (or stand) and are missing in the dossier, with both ends from the aerial photo or IGN:
   `"new_lifts": [{"name": "Lognan", "he": "לונאן", "kind": "gondola", "seats": 10, "a": [lat, lon], "b": [lat, lon], "colour": "#.."}]` (a = bottom). Never for something under construction.
+- `pistes`: where the colour of a piste on the map differs from the official piste map of 2025-2027 (read the map, do not guess):
+  `"pistes": [{"name": "Dalles", "lat": 0, "lon": 0, "colour": "green|blue|red|black"}]` (a point on it, name as in the dossier).
+  France has green pistes: the app now draws them green, so green against blue matters.
 - palettes: one for every resort village that looks different from the default (the purpose-built towers of the 60s-70s,
   Avoriaz in dark shingles, stone hamlets, the painted fronts of Chamonix). Later ones win where circles overlap.
 - places: 8-25 for a big space, 3-8 for a small one: what people know and look for. Famous hotels, mountain

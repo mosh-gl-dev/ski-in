@@ -1,0 +1,72 @@
+{
+ "_about": "What was found by hand about this space (winter 2026/27). Sources: data-sources/research/it/out/sellata.json",
+ "lifts": {
+  "Seggiovia Pierfaone3": {
+   "he": "פיירפאונה 3",
+   "seats": 2,
+   "bubble": false
+  },
+  "Sciovia Pierfaone2": {
+   "he": "פיירפאונה 2"
+  },
+  "Sciovia Nibbio": {
+   "he": "ניביו"
+  },
+  "Sciovia Falchetto": {
+   "he": "פלקטו"
+  },
+  "Sciovia Aquilotto": {
+   "he": "אקווילוטו"
+  },
+  "Fosso Neviera": {
+   "he": "פוסו נביירה"
+  }
+ },
+ "walls": [
+  "#d9ccb2",
+  "#cbb894",
+  "#b8a789",
+  "#e6dfd0"
+ ],
+ "roofs": [
+  "#b0694c",
+  "#9c5a44",
+  "#5f5c5a",
+  "#4f9a98"
+ ],
+ "he": {
+  "Sellata": "סלאטה",
+  "La Sellata": "לה סלאטה",
+  "Abriola": "אבריולה"
+ },
+ "places": [
+  {
+   "name": "La Sellata",
+   "he": "לה סלאטה",
+   "kind": "village",
+   "lat": 40.5067,
+   "lon": 15.7642
+  },
+  {
+   "name": "Monte Pierfaone",
+   "he": "מונטה פיירפאונה 1737",
+   "kind": "peak",
+   "lat": 40.5065,
+   "lon": 15.74874
+  },
+  {
+   "name": "Monte Arioso",
+   "he": "מונטה אריוזו 1709",
+   "kind": "peak",
+   "lat": 40.4948,
+   "lon": 15.74623
+  },
+  {
+   "name": "Il rifugio nel bosco",
+   "he": "איל רפוג'ו נל בוסקו",
+   "kind": "landmark",
+   "lat": 40.50605,
+   "lon": 15.72118
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "key": "argentera",
+ "id": "3b4f32d3365a",
+ "title": "Argentera",
+ "he": "ארג'נטרה",
+ "km": 15.9,
+ "also": [],
+ "villages": [],
+ "web": "https://www.vallestura.cn.it/Home/Guida-al-paese?IDDettaglio=29779",
+ "middle": [
+  44.37788,
+  6.95088
+ ],
+ "heights_m": [
+  1628.7,
+  2518.6
+ ],
+ "box": {
+  "south": 44.3664,
+  "north": 44.3894,
+  "west": 6.931,
+  "east": 6.9708
+ },
+ "lifts": [
+  {
+   "name": "Pie del Beu",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1729,
+   "from_m": 1632,
+   "to_m": 2298,
+   "a": [
+    44.3862,
+    6.9629
+   ],
+   "b": [
+    44.37355,
+    6.95029
+   ]
+  },
+  {
+   "name": "Andelplan",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1553,
+   "from_m": 2258,
+   "to_m": 2519,
+   "a": [
+    44.37117,
+    6.94943
+   ],
+   "b": [
+    44.36666,
+    6.93097
+   ]
+  },
+  {
+   "name": "I Larici",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 604,
+   "from_m": 1686,
+   "to_m": 1871,
+   "a": [
+    44.38936,
+    6.95656
+   ],
+   "b": [
+    44.38553,
+    6.95118
+   ]
+  },
+  {
+   "name": "Marmotta",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 522,
+   "from_m": 1631,
+   "to_m": 1696,
+   "a": [
+    44.38662,
+    6.96481
+   ],
+   "b": [
+    44.38467,
+    6.97079
+   ]
+  }
+ ],
+ "runs": []
+}

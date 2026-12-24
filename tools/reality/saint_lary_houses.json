@@ -1,0 +1,137 @@
+{
+ "_about": "Fronts seen on photos; points checked against IGN BD TOPO buildings and the aerial.",
+ "houses": [
+  {
+   "name": "Long slab of Pla d'Adet",
+   "lat": 42.813297,
+   "lon": 0.294826,
+   "floors": 9,
+   "wall": "#8f8a82",
+   "roof": "gable",
+   "roofc": "#6b6761",
+   "style": "balcony"
+  },
+  {
+   "name": "Stepped tower on the snow front",
+   "lat": 42.813166,
+   "lon": 0.291699,
+   "floors": 11,
+   "wall": "#cbc3b8",
+   "roof": "flat",
+   "roofc": "#474c57",
+   "style": "balcony"
+  },
+  {
+   "name": "Upper station of the Pic Lumière",
+   "lat": 42.813169,
+   "lon": 0.297344,
+   "floors": 3,
+   "wall": "#cfc8b8",
+   "roof": "gable",
+   "roofc": "#70706c",
+   "style": "render"
+  },
+  {
+   "name": "Wooden residence, south edge",
+   "lat": 42.811545,
+   "lon": 0.295806,
+   "floors": 5,
+   "wall": "#6b4630",
+   "roof": "gable",
+   "roofc": "#a7a49d",
+   "style": "timber"
+  },
+  {
+   "name": "Refuge de l'Oule",
+   "lat": 42.824433,
+   "lon": 0.207396,
+   "floors": 3,
+   "wall": "#8c5f3c",
+   "roof": "gable",
+   "roofc": "#8b9096",
+   "style": "timber"
+  },
+  {
+   "name": "Lower station of the Pic Lumière",
+   "lat": 42.816674,
+   "lon": 0.320188,
+   "floors": 3,
+   "wall": "#d9d2c3",
+   "roof": "gable",
+   "roofc": "#7b7d7c",
+   "style": "render"
+  },
+  {
+   "name": "Thermes de Saint-Lary",
+   "lat": 42.819497,
+   "lon": 0.320703,
+   "floors": 2,
+   "wall": "#e4dccd",
+   "roof": "gable",
+   "roofc": "#565b64",
+   "style": "render"
+  },
+  {
+   "name": "Espiaube gondola barn",
+   "lat": 42.825942,
+   "lon": 0.257979,
+   "floors": 2,
+   "wall": "#b9854c",
+   "roof": "gable",
+   "roofc": "#2c3442",
+   "style": "timber"
+  },
+  {
+   "name": "Mairie",
+   "lat": 42.815726,
+   "lon": 0.321093,
+   "floors": 2,
+   "wall": "#a89a84",
+   "roof": "gable",
+   "roofc": "#3f4b5c",
+   "style": "render"
+  },
+  {
+   "name": "Chapelle Sainte-Marie",
+   "church": true,
+   "lat": 42.81967,
+   "lon": 0.32312,
+   "wall": "#b5ad9e",
+   "roofc": "#4d525b",
+   "eaves": 6,
+   "pitch": 0.9,
+   "towers": [
+    {
+     "w": 4,
+     "h": 12,
+     "cap": "spire",
+     "caph": 8,
+     "capc": "#4d525b",
+     "lat": 42.81979,
+     "lon": 0.32304
+    }
+   ]
+  },
+  {
+   "name": "Église Saint-Jacques de Vignec",
+   "church": true,
+   "lat": 42.823398,
+   "lon": 0.315941,
+   "wall": "#e3ddcf",
+   "roofc": "#4d525b",
+   "eaves": 7,
+   "pitch": 0.9,
+   "towers": [
+    {
+     "w": 5.5,
+     "h": 14,
+     "cap": "spire",
+     "caph": 9,
+     "capc": "#4d525b",
+     "lat": 42.82343,
+     "lon": 0.31604
+    }
+   ]
+  }
+ ]
+}

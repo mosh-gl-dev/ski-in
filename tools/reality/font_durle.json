@@ -1,0 +1,142 @@
+{
+ "_about": "Font d'Urle Chaud Clapier: seen on photos, the official map and the IGN aerial. Sources: data-sources/research/fr/out/font_durle.json",
+ "lifts": {
+  "Cairn": {
+   "he": "קרן"
+  },
+  "Combe": {
+   "he": "קומב"
+  },
+  "Forêt": {
+   "he": "פורה"
+  },
+  "Chaud Clapier": {
+   "he": "שו קלאפייה"
+  },
+  "Parking": {
+   "he": "פרקינג"
+  },
+  "Lutins": {
+   "he": "לוטן"
+  },
+  "Lapiaz": {
+   "he": "לאפיאז"
+  },
+  "Écureuil": {
+   "he": "אקוריי"
+  },
+  "Éterlou": {
+   "he": "אטרלו"
+  },
+  "École": {
+   "he": "אקול"
+  },
+  "Dahu": {
+   "he": "דאו"
+  }
+ },
+ "pistes": [
+  {
+   "name": "Border Cross",
+   "lat": 44.90756,
+   "lon": 5.31725,
+   "colour": "red"
+  }
+ ],
+ "walls": [
+  "#d8b98a",
+  "#5b3b28",
+  "#a8672f",
+  "#7b4e30",
+  "#e4dccb",
+  "#9a948a"
+ ],
+ "roofs": [
+  "#8592a6",
+  "#6b7382",
+  "#c9cbcb",
+  "#a98d82"
+ ],
+ "palettes": [
+  {
+   "name": "Font d'Urle 1500 chalets",
+   "lat": 44.9,
+   "lon": 5.3236,
+   "km": 0.3,
+   "walls": [
+    "#5b3b28",
+    "#7b4e30",
+    "#a8672f",
+    "#4a3527"
+   ],
+   "roofs": [
+    "#7d8894",
+    "#c9cbcb",
+    "#a98d82",
+    "#5d646e"
+   ],
+   "style": "timber"
+  }
+ ],
+ "places": [
+  {
+   "name": "Le Cairn",
+   "he": "לה קרן",
+   "kind": "food",
+   "lat": 44.9083,
+   "lon": 5.33327
+  },
+  {
+   "name": "Font d'Urle 1500",
+   "he": "כפר פון ד'אורל 1500",
+   "kind": "village",
+   "lat": 44.89984,
+   "lon": 5.32353
+  },
+  {
+   "name": "Chaud Clapier",
+   "he": "שו קלאפייה",
+   "kind": "village",
+   "lat": 44.90831,
+   "lon": 5.33402
+  },
+  {
+   "name": "VTF Font d'Urle",
+   "he": "כפר הנופש פון ד'אורל",
+   "kind": "landmark",
+   "lat": 44.90758,
+   "lon": 5.33384
+  },
+  {
+   "name": "Parc de l'Écureuil",
+   "he": "פארק החבלים אקוריי",
+   "kind": "landmark",
+   "lat": 44.90726,
+   "lon": 5.33291
+  },
+  {
+   "name": "Glacière de Font d'Urle",
+   "he": "מערת הקרח פון ד'אורל",
+   "kind": "landmark",
+   "lat": 44.89507,
+   "lon": 5.32267
+  },
+  {
+   "name": "Grotte du Brudour",
+   "he": "מערת ברודור",
+   "kind": "landmark",
+   "lat": 44.9247,
+   "lon": 5.3217
+  },
+  {
+   "name": "Pas de l'Infernet",
+   "he": "מעבר אנפרנה",
+   "kind": "landmark",
+   "lat": 44.90383,
+   "lon": 5.30427
+  }
+ ],
+ "he": {
+  "Bouvante": "בובאנט"
+ }
+}

@@ -1,0 +1,180 @@
+{
+ "key": "pra_loup",
+ "status": "open",
+ "status_note": "season 2026/27: Pra Loup 12/12/2026 to 04/04/2027 (official). Le Seignus was to open on 19/12/2026, postponed (official site, December 2026). The crossing Pra Loup - La Foux goes by the chairs of the Agneliers valley; a gondola is planned for it, not built",
+ "official_km": 180,
+ "official_lifts": 37,
+ "map_errors": [
+  "Gros Tapy (44.22944,6.61125 - 44.22965,6.59456) is not on the 2026/27 piste map and not among the lifts of Le Seignus; pylons and chairs stand on the aerial photo. https://www.valdallos.com/medias/images/info_pages/plan-des-pistes-val-d-allos-le-seignus-3967.pdf",
+  "Honoré Caire (44.24023,6.61601 - 44.23792,6.61512) is not among the lifts of Le Seignus in 2026/27; a new beginners' area with a rope tow (L'Azuré) is announced at the top of Clos Bertrand 'from 2027'. https://www.valdallos.com/medias/images/info_pages/plan-des-pistes-val-d-allos-le-seignus-3967.pdf",
+  "Molanès is a gondola of 10, not of 6 (remontees-mecaniques.net, skiresort)",
+  "Pistes Crocus and Escargot (La Foux) are green on the map, blue on the official piste map",
+  "The rope tow without a name at 44.28505,6.53538 (0 m) is no lift: a point on the summit of the Observatoire"
+ ],
+ "signature": [
+  "Grande Séolane (44.33744,6.54581, 2909 m): a flat-topped limestone block with cliffs all round that stands over the whole space; terrain, no model needed",
+  "Voile des Neiges, Pra Loup 1600 (44.37096,6.60104): a white tower about 12 floors high whose roof slopes down like a sail; height estimated about 35 m",
+  "The three big stations of Pra Loup (Clappe 44.36853,6.60233; Peguieou 44.36083,6.60353; Bergeries 44.36237,6.58119): long dark glass hood on a belly of honey-coloured timber, about 25 m long, 7 m high (estimated)",
+  "La Foux centre (44.28974,6.56926): a half ring of brown timber houses round an octagonal clock tower, about 15 m (estimated)",
+  "Praloops (44.36871,6.60041): rail toboggan with a full loop of silver tubes on posts beside the bottom pistes",
+  "The turquoise snow-making lake of Pra Loup (44.3550,6.5716, about 2150 m), 300 m long"
+ ],
+ "facts": [
+  {
+   "about": "season",
+   "what": "Pra Loup open 12/12/2026 - 04/04/2027",
+   "seen": "page",
+   "url": "https://www.praloup.com/"
+  },
+  {
+   "about": "Le Seignus",
+   "what": "opening of 19/12/2026 postponed",
+   "seen": "page",
+   "url": "https://www.seignus-allos.fr"
+  },
+  {
+   "about": "Espace Lumière",
+   "what": "all lifts and pistes with their colours read from the official piste map 2025/26-2026/27",
+   "seen": "map",
+   "url": "https://www.praloup.com/wp-content/uploads/2025/10/espace-lumiere-praloup-2026.pdf"
+  },
+  {
+   "about": "Espace Lumière",
+   "what": "planned gondola of the Agneliers (10 M euro voted 11/12/2025), not built",
+   "seen": "page",
+   "url": "https://www.tourmag.com/Telecabine-entre-Pra-Loup-et-La-Foux-d-Allos-la-Region-Sud-accorde-une-enveloppe-de-10M_a129745.html"
+  },
+  {
+   "about": "Gros Tapy",
+   "what": "not among the lifts on the piste map of Le Seignus for 2026/27; stands on the aerial photo",
+   "seen": "map",
+   "url": "https://www.valdallos.com/medias/images/info_pages/plan-des-pistes-val-d-allos-le-seignus-3967.pdf"
+  },
+  {
+   "about": "Honoré Caire",
+   "what": "not among the lifts on the piste map of Le Seignus for 2026/27",
+   "seen": "map",
+   "url": "https://www.valdallos.com/medias/images/info_pages/plan-des-pistes-val-d-allos-le-seignus-3967.pdf"
+  },
+  {
+   "about": "Crocus, Escargot",
+   "what": "blue on the official map",
+   "seen": "map",
+   "url": "https://www.praloup.com/wp-content/uploads/2025/10/espace-lumiere-praloup-2026.pdf"
+  },
+  {
+   "about": "TCD6 Molanès",
+   "what": "cabins with a light grey frame, dark glass and black front with the white wolf and PRALOUP",
+   "seen": "photo",
+   "url": "https://www.praloup.com/wp-content/uploads/2026/09/pra-loup-1500-thomas-bruno-145.jpg"
+  },
+  {
+   "about": "TCD6 Molanès",
+   "what": "gondola of 10 seats, Poma 2009",
+   "seen": "page",
+   "url": "https://remontees-mecaniques.net/bdd/domaine-la-foux-pra-loup-7.html"
+  },
+  {
+   "about": "TMX Clappe",
+   "what": "Poma 2013: chairs of 6 without bubble and dark cabins of 10 with light grey frame; station with dark glass roof and timber belly",
+   "seen": "photo",
+   "url": "https://remontees-mecaniques.net/bdd/reportage-tscd6-10-de-la-clappe-poma-5394.html"
+  },
+  {
+   "about": "TSD6 Peguieou",
+   "what": "Poma 2010, no bubble; timber belly, dark glass roof",
+   "seen": "photo",
+   "url": "https://remontees-mecaniques.net/bdd/reportage-tsd6-de-peguieou-poma-4868.html"
+  },
+  {
+   "about": "TSD6 Bergeries",
+   "what": "Doppelmayr 2012, no bubble; timber sides, dark roof",
+   "seen": "photo",
+   "url": "https://remontees-mecaniques.net/bdd/reportage-tsd6-des-bergeries-doppelmayr-4897.html"
+  },
+  {
+   "about": "TSD6 La Chaup",
+   "what": "Leitner 2009, no bubble; black hood",
+   "seen": "photo",
+   "url": "https://remontees-mecaniques.net/bdd/reportage-tsd6-de-lachaup-leitner-2339.html"
+  },
+  {
+   "about": "TSF4 Observatoire",
+   "what": "Poma 2010, no bubble, small dark grey round hood",
+   "seen": "photo",
+   "url": "https://remontees-mecaniques.net/bdd/reportage-tsf4-de-l-observatoire-poma-3899.html"
+  },
+  {
+   "about": "TCD6 Costebelle",
+   "what": "rebuilt by Poma in 2019 after the accident of 25/03/2018; colour of the new cabins not seen",
+   "seen": "page",
+   "url": "https://remontees-mecaniques.net/bdd/reportage-tcd6-de-costebelle-poma-2549.html"
+  },
+  {
+   "about": "Les Guinnands",
+   "what": "the village gondola Allos - Le Seignus (6x10) is out of service since 2024; not in the dossier either",
+   "seen": "page",
+   "url": "https://remontees-mecaniques.net/bdd/reportage-tcv6x10-des-guinnands-i-ii-poma-2861.html"
+  },
+  {
+   "about": "Hôtel Marmotel",
+   "what": "dark shingled wall with white windows, new front of light timber and glass",
+   "seen": "photo",
+   "url": "https://www.praloup.com/wp-content/uploads/2026/05/brochure-hiver-2025-2026.pdf"
+  },
+  {
+   "about": "Hôtel Les Bergers",
+   "what": "cream render with red-brown timber balconies, grey tin gables",
+   "seen": "photo",
+   "url": "https://www.praloup.com/wp-content/uploads/2026/05/brochure-hiver-2025-2026.pdf"
+  },
+  {
+   "about": "Le Chamois (Le Coq Noir)",
+   "what": "cream wall, light timber balconies",
+   "seen": "photo",
+   "url": "https://www.praloup.com/wp-content/uploads/2026/05/brochure-hiver-2025-2026.pdf"
+  },
+  {
+   "about": "Praloops",
+   "what": "silver rail toboggan with a round loop on posts",
+   "seen": "photo",
+   "url": "https://www.praloup.com/wp-content/uploads/2026/05/brochure-hiver-2025-2026.pdf"
+  },
+  {
+   "about": "Voile des Neiges",
+   "what": "white tower with a sloping top over the resort",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Pra-Loup.jpg"
+  },
+  {
+   "about": "Pra Loup 1600, walls",
+   "what": "white, cream, ochre and brown blocks with flat roofs in the wood",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Pra-Loup.jpg"
+  },
+  {
+   "about": "La Foux, Le Centre",
+   "what": "brown timber houses of 3 floors with gables and an octagonal clock tower",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:La_Foux_d%27Allos_(4451504604).jpg"
+  },
+  {
+   "about": "Le Seignus, walls",
+   "what": "ochre and white houses with timber balconies, grey-blue tin roofs",
+   "seen": "photo",
+   "url": "https://www.valdallos.com/medias/images/info_pages/multitailles/1920x1440_1-village-2-stations-3-ambiances-3961.jpg"
+  },
+  {
+   "about": "Costebelle (restaurant)",
+   "what": "black timber chalet with a dark roof and a round terrace",
+   "seen": "photo",
+   "url": "https://www.praloup.com/wp-content/uploads/2025/07/costebelle-1.jpg"
+  },
+  {
+   "about": "Notre-Dame-de-Valvert",
+   "what": "Romanesque church with a bell wall and a larch shingle roof; not seen on a photo",
+   "seen": "page",
+   "url": "https://monumentum.fr/monument-historique/pa00080349/allos-eglise-notre-dame-de-valvert"
+  }
+ ]
+}

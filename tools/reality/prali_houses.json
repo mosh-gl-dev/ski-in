@@ -1,0 +1,17 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/prali.json). Every point lies inside the outline of OpenStreetMap.",
+ "houses": [
+  {
+   "name": "La Capannina",
+   "lat": 44.87378,
+   "lon": 7.06202,
+   "floors": 2,
+   "wall": "#c9a052",
+   "roof": "gable",
+   "roofc": "#6b5a4c",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  }
+ ]
+}

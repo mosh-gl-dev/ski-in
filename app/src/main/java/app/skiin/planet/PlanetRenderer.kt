@@ -31,6 +31,8 @@ internal class PlanetRenderer(
     private val models: PlanetModels?,
     private val camera: PlanetCamera,
     private val host: Host,
+    /** Reads the relief of the planet (null: it has none). Called once for every surface, off the GL thread. */
+    private val readRelief: () -> PlanetRelief? = { null },
 ) : GLSurfaceView.Renderer {
 
     interface Host {
@@ -221,7 +223,7 @@ internal class PlanetRenderer(
         }
         lineStart[nLines] = at
         ribbons(nLines, lineStart, lineIdx) { l, vb, ib, t ->
-            ribbon(lp, lineStart[l], planet.lineCnt[l], planet.lineCls[l].toInt(), lineStart[l] * 2, if (planet.lineCls[l].toInt() == CLS_RIVER && planet.lineKind[l].toInt() == 1 || planet.lineKind[l].toInt() == LIFT_TUBE) 100 else 255, vb, ib, t)
+            ribbon(lp, lineStart[l], planet.lineCnt[l], planet.lineCls[l].toInt(), lineStart[l] * 2, if (planet.lineCls[l].toInt() == CLS_RIVER && planet.lineKind[l].toInt() == 1 || planet.lineKind[l].toInt() == LIFT_TUBE || planet.greenRun(l)) 100 else 255, vb, ib, t)
         }
         vtx = at * 2
         lineBall = balls(lp, lineStart)
@@ -516,7 +518,8 @@ internal class PlanetRenderer(
                 ribbonVerts.putFloat(pts[o]).putFloat(pts[o + 1]).putFloat(pts[o + 2])
                 ribbonVerts.putFloat(tA[0]).putFloat(tA[1]).putFloat(tA[2])
                 ribbonVerts.putFloat(along)
-                ribbonVerts.put(cls.toByte()).put((s * 255).toByte()).put((first * 37 and 0xff).toByte())
+                ribbonVerts.put(cls.toByte()).put((s * 255).toByte())
+                ribbonVerts.put(if (cls != CLS_ROAD) (first * 37 and 0xff).toByte() else if (planet.roadSnow.size > first + i) planet.roadSnow[first + i] else 0)
                 ribbonVerts.put(if (cls == CLS_ROAD && planet.roadWide.size > first + i) planet.roadWide[first + i] else wide.toByte())
             }
             if (i < m - 1) {
@@ -573,6 +576,18 @@ internal class PlanetRenderer(
             uGroundNoise = GLES30.glGetUniformLocation(progGround, "uNoise")
             uGroundDetail = GLES30.glGetUniformLocation(progGround, "uDetail"); uGroundWood = GLES30.glGetUniformLocation(progGround, "uWood")
             texNoise = noiseTexture()
+            uGroundPatch = GLES30.glGetUniformLocation(progGround, "uPatch"); uGroundGrid = GLES30.glGetUniformLocation(progGround, "uGrid")
+            uGroundRelief = GLES30.glGetUniformLocation(progGround, "uRelief")
+            // (until it is read: one texel that says "nothing to add")
+            texRelief = reliefTexture(PlanetRelief(1, ByteBuffer.allocateDirect(20).also { for (i in 0 until 20) it.put(i, 127) }))
+            Thread {
+                freshRelief = try {
+                    readRelief()
+                } catch (_: Throwable) {
+                    null
+                }
+                if (freshRelief != null) host.requestRender()
+            }.start()
             uSkyRight = GLES30.glGetUniformLocation(progSky, "uRight"); uSkyUp = GLES30.glGetUniformLocation(progSky, "uUp")
             uSkyBack = GLES30.glGetUniformLocation(progSky, "uBack"); uSkyEye = GLES30.glGetUniformLocation(progSky, "uEye")
             uSkyTan = GLES30.glGetUniformLocation(progSky, "uTan"); uSkyR = GLES30.glGetUniformLocation(progSky, "uR")
@@ -736,6 +751,15 @@ internal class PlanetRenderer(
         GLES30.glUniform1f(uGroundTime, time % 600f)
         GLES30.glActiveTexture(GLES30.GL_TEXTURE0); GLES30.glBindTexture(GLES30.GL_TEXTURE_3D, texNoise)
         GLES30.glUniform1i(uGroundNoise, 0)
+        freshRelief?.let {
+            freshRelief = null
+            GLES30.glDeleteTextures(1, intArrayOf(texRelief), 0)
+            texRelief = reliefTexture(it)
+        }
+        GLES30.glActiveTexture(GLES30.GL_TEXTURE1); GLES30.glBindTexture(GLES30.GL_TEXTURE_2D_ARRAY, texRelief); GLES30.glActiveTexture(GLES30.GL_TEXTURE0)
+        GLES30.glUniform1i(uGroundRelief, 1)
+        GLES30.glUniform4fv(GLES30.glGetUniformLocation(progGround, "uPale"), 6, planet.pale, 0)
+        GLES30.glUniform2f(uGroundGrid, planet.side.toFloat(), reliefSide.toFloat())
         turnClouds()
         GLES30.glUniformMatrix3fv(GLES30.glGetUniformLocation(progGround, "uCloudRot"), 1, false, cloudRot, 0)
         GLES30.glUniform1f(GLES30.glGetUniformLocation(progGround, "uCloudRad"), planet.radiusKm + planet.highestKm + 0.6f)
@@ -752,6 +776,8 @@ internal class PlanetRenderer(
             patchSeen[k] = seen
             if (!seen || off and 2 != 0) continue
             GLES30.glBindVertexArray(vaoPatch[k])
+            val o = patchBase[k] % (planet.side * planet.side)
+            GLES30.glUniform4f(uGroundPatch, (o % planet.side).toFloat(), (o / planet.side).toFloat(), (patchBase[k] / (planet.side * planet.side)).toFloat(), 0f)
             GLES30.glBindBuffer(GLES30.GL_ELEMENT_ARRAY_BUFFER, ibo[lod])
             GLES30.glDrawElements(GLES30.GL_TRIANGLES, iboCount[lod], GLES30.GL_UNSIGNED_SHORT, 0)
             patches++
@@ -1667,6 +1693,30 @@ internal class PlanetRenderer(
     }
     private var noiseBytes: ByteBuffer? = null
 
+    @Volatile private var freshRelief: PlanetRelief? = null
+    private var texRelief = 0
+    private var reliefSide = 1
+    private var uGroundPatch = 0; private var uGroundGrid = 0; private var uGroundRelief = 0
+
+    private fun reliefTexture(r: PlanetRelief): Int {
+        val id = IntArray(1)
+        GLES30.glGenTextures(1, id, 0)
+        GLES30.glActiveTexture(GLES30.GL_TEXTURE1)
+        GLES30.glBindTexture(GLES30.GL_TEXTURE_2D_ARRAY, id[0])
+        GLES30.glPixelStorei(GLES30.GL_UNPACK_ALIGNMENT, 1)
+        r.slopes.position(0)
+        GLES30.glTexImage3D(GLES30.GL_TEXTURE_2D_ARRAY, 0, GLES30.GL_RG8, r.side, r.side, 10, 0, GLES30.GL_RG, GLES30.GL_UNSIGNED_BYTE, r.slopes)
+        GLES30.glPixelStorei(GLES30.GL_UNPACK_ALIGNMENT, 4)
+        GLES30.glGenerateMipmap(GLES30.GL_TEXTURE_2D_ARRAY)
+        GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D_ARRAY, GLES30.GL_TEXTURE_MIN_FILTER, GLES30.GL_LINEAR_MIPMAP_LINEAR)
+        GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D_ARRAY, GLES30.GL_TEXTURE_MAG_FILTER, GLES30.GL_LINEAR)
+        GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D_ARRAY, GLES30.GL_TEXTURE_WRAP_S, GLES30.GL_CLAMP_TO_EDGE)
+        GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D_ARRAY, GLES30.GL_TEXTURE_WRAP_T, GLES30.GL_CLAMP_TO_EDGE)
+        GLES30.glActiveTexture(GLES30.GL_TEXTURE0)
+        reliefSide = r.side
+        return id[0]
+    }
+
     private fun program(vs: String, fs: String): Int {
         val p = GLES30.glCreateProgram()
         for ((type, src) in listOf(GLES30.GL_VERTEX_SHADER to vs, GLES30.GL_FRAGMENT_SHADER to fs)) {
@@ -1756,12 +1806,24 @@ uniform mat4 uMvp;
 uniform vec3 uLight;
 uniform vec3 uEye;
 uniform vec3 uFog;
+uniform vec4 uPatch;
+uniform vec2 uGrid;
+uniform vec4 uPale[6];
 out vec3 vCol;
 out vec3 vP;
 out vec3 vN;
 out vec4 vWater;
+out vec3 vUv;
+out float vPale;
 void main() {
+  // where this corner lies in the picture of the relief: column and row of the grid of its rhombus
+  // (uPatch: first column, first row, rhombus; uGrid: corners in a row, texels in a row)
+  int side = int(uGrid.x);
+  vec2 ij = uPatch.xy + vec2(float(gl_VertexID % side), float(gl_VertexID / side));
+  vUv = vec3((ij / (uGrid.x - 1.0) * (uGrid.y - 1.0) + 0.5) / uGrid.y, uPatch.z);
   vec3 up = normalize(aPos);
+  vPale = 0.0;
+  for (int i = 0; i < 6; i++) vPale = max(vPale, smoothstep(uPale[i].w, uPale[i].w + 0.02 * (1.0 - uPale[i].w) + 1e-5, dot(up, uPale[i].xyz)));
   float fog = clamp((distance(aPos, uEye) - uFog.x) / max(uFog.y - uFog.x, 0.001), 0.0, 1.0);
   vCol = aColor.rgb;
   vP = aPos;
@@ -1778,11 +1840,15 @@ void main() {
         private const val GROUND_FS = """#version 300 es
 precision highp float;
 precision mediump sampler3D;
+precision mediump sampler2DArray;
 in vec3 vCol;
 in vec3 vP;
 in vec3 vN;
 in vec4 vWater;
+in vec3 vUv;
+in float vPale;
 uniform sampler3D uNoise;
+uniform sampler2DArray uRelief;
 uniform vec2 uDetail;
 uniform mat3 uCloudRot;
 uniform float uCloudRad;
@@ -1794,6 +1860,10 @@ out vec4 o;
 void main() {
   vec3 up = normalize(vP);
   vec3 n0 = normalize(vN);
+  // the slopes of the real mountain that are finer than the mesh (tools/relief.py)
+  vec2 g = (texture(uRelief, vUv).rg - 127.0 / 255.0) * (255.0 / 80.0);
+  vec3 north = normalize(vec3(0.0, 1.0, 0.0) - up.y * up);
+  n0 = normalize(n0 - (cross(north, up) * g.x + north * g.y) * max(dot(n0, up), 0.3));
   vec4 a = texture(uNoise, vP * 0.31);
   // the finer two only from where they can be told apart
   vec4 b = vec4(0.5);
@@ -1805,9 +1875,11 @@ void main() {
   float rk = smoothstep(0.15, 0.33, steep + 0.14 * det);
   float strata = 0.5 + 0.5 * sin(length(vP) * 46.0 + det * 7.0);
   vec3 rock = mix(vec3(0.47, 0.45, 0.44), vec3(0.67, 0.64, 0.60), 0.22 * strata + 0.4 * b.g + 0.38 * c.g);
+  // (dolomite: the pale mountains, in bands of cream and rose)
+  rock *= mix(vec3(1.0), mix(vec3(1.22, 1.08, 0.95), vec3(1.30, 1.22, 1.10), strata), vPale);
   vec3 land = mix(vCol * (1.0 + 0.34 * det), rock, rk);
   float snow = smoothstep(0.43, 0.57, vWater.w + 0.42 * det - 0.55 * steep);
-  snow *= 1.0 - 0.8 * smoothstep(0.3, 0.52, steep + 0.1 * det);
+  snow *= 1.0 - 0.86 * smoothstep(0.22, 0.42, steep + 0.1 * det);
   // a wood stands dark over its snow: from near its trees do that, from afar its colour
   snow *= 1.0 - uWood * smoothstep(0.40, 0.27, vCol.r + 0.16 * det);
   land = mix(land, vec3(0.95, 0.97, 1.0) * (1.0 + 0.05 * det), snow);
@@ -2067,7 +2139,7 @@ void main() {
   float w = road ? max(uWidth.z * wide, uMin * mix(0.3, 1.0, wide)) : (lift ? uWidth.y : (belt ? uWidth.x * 0.3 : (river ? max(uWidth.x * 0.4, uMin * 0.8) * wide : uWidth.x)));
   vec3 up = normalize(aPos);
   vec3 p = aPos + aSide * (sgn * w) + up * (uWidth.w * (road ? 0.55 : (lift ? 0.3 : (river ? 0.4 : 1.0))));
-  vec3 c = vec3(0.16, 0.47, 0.93);
+  vec3 c = wide < 0.6 ? vec3(0.10, 0.62, 0.30) : vec3(0.16, 0.47, 0.93);
   if (cls > 0.5) c = vec3(0.90, 0.17, 0.20);
   if (cls > 1.5) c = vec3(0.07, 0.07, 0.09);
   if (cls > 2.5) c = vec3(0.97, 0.62, 0.12);
@@ -2075,7 +2147,7 @@ void main() {
   c = mix(c, vec3(1.0), PISTE_LIGHTEN);
   if (cls > 3.5) c = vec3(0.17, 0.19, 0.24);
   if (cls > 4.5) c = vec3(0.62, 0.66, 0.74);
-  if (cls > 5.5) c = vec3(0.33, 0.35, 0.40);
+  if (cls > 5.5) c = mix(vec3(0.33, 0.35, 0.40), vec3(0.80, 0.84, 0.90), aAttr.z / 255.0);      // (packed snow in the streets of a high village)
   if (cls > 6.5) c = vec3(0.22, 0.23, 0.27);
   if (cls > 7.5) c = vec3(0.27, 0.56, 0.86);
   vCol = c;
@@ -2108,7 +2180,7 @@ void main() {
     // a road: a soft verge, asphalt, white lines at the sides and a dashed one in the middle
     float px = fwidth(vUv.x);
     float fine = uAnim * (1.0 - smoothstep(0.08, 0.2, px));
-    c = mix(c, vec3(0.60, 0.56, 0.47), smoothstep(0.80, 0.90, x));
+    c = mix(c, mix(vec3(0.60, 0.56, 0.47), vec3(0.93, 0.95, 0.98), smoothstep(0.40, 0.62, vCol.r)), smoothstep(0.80, 0.90, x));
     float side = smoothstep(0.66, 0.66 + px, x) * (1.0 - smoothstep(0.73, 0.73 + px, x));
     float mid = (1.0 - smoothstep(0.035, 0.035 + px, x)) * step(fract(vUv.y / (0.09 * max(vUv.z, 0.2))), 0.55) * step(0.13, vUv.z);
     fine *= step(0.1, vUv.z);

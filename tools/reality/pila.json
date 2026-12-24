@@ -1,0 +1,477 @@
+{
+ "_about": "What was found by hand about Pila, Aosta and Cogne, winter 2026/27. Sources: data-sources/research/it/out/pila.json",
+ "lifts": {
+  "Aosta / Aoste - Les Fleurs": {
+   "he": "אאוסטה–לה פלר",
+   "colour": "#e8e9ea"
+  },
+  "Les Fleurs - Plan Praz": {
+   "he": "לה פלר–פלאן פרה",
+   "colour": "#e8e9ea"
+  },
+  "Plan Praz - Pila": {
+   "he": "פלאן פרה–פילה",
+   "colour": "#e8e9ea"
+  },
+  "Pila-Gorraz": {
+   "he": "פילה–גוראז",
+   "colour": "#23272b",
+   "station": [
+    "stationHood",
+    "#3a3e42"
+   ]
+  },
+  "Gorraz - Couis": {
+   "he": "גוראז–קואיס",
+   "colour": "#23272b",
+   "station": [
+    "stationHood",
+    "#3a3e42"
+   ]
+  },
+  "Couis - Platta de Grévon": {
+   "he": "קואיס–פלאטה דה גרבון",
+   "colour": "#23272b",
+   "station": [
+    "stationHood",
+    "#3a3e42"
+   ]
+  },
+  "Gorraz - Grand Grimod": {
+   "he": "גראן גרימו",
+   "colour": "#e3e5e6",
+   "station": [
+    "stationBox",
+    "#4a3a30"
+   ]
+  },
+  "Leissé": {
+   "he": "לייסה"
+  },
+  "Chamolé": {
+   "he": "שאמולה"
+  },
+  "La Nouva": {
+   "he": "לה נובה",
+   "kind": "chair",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#e9ebe8"
+   ]
+  },
+  "Couis 2": {
+   "he": "קואיס 2"
+  },
+  "Grimondet": {
+   "he": "גרימונדה"
+  },
+  "Grimod": {
+   "he": "גרימו",
+   "seats": 4,
+   "bubble": false
+  },
+  "Montseuc": {
+   "he": "מונסק",
+   "kind": "gondola",
+   "seats": 12,
+   "colour": "#eef0ee"
+  },
+  "Grand Crot": {
+   "he": "גראן קרו",
+   "bubble": false
+  },
+  "Sylvenoire": {
+   "he": "סילבנואר"
+  },
+  "Baby Gorraz": {
+   "he": "בייבי גוראז"
+  },
+  "Baby Pila 1": {
+   "he": "בייבי פילה 1"
+  },
+  "Baby Pila 2": {
+   "he": "בייבי פילה 2"
+  },
+  "Tapis roulant": {
+   "he": "בייבי קון"
+  }
+ },
+ "walls": [
+  "#f0ece3",
+  "#e6d29e",
+  "#dccdb4",
+  "#9a958a",
+  "#8f8b84",
+  "#6b4a36",
+  "#7d5538"
+ ],
+ "roofs": [
+  "#8e8f8a",
+  "#7c7e7b",
+  "#a3a29a",
+  "#a5583c"
+ ],
+ "palettes": [
+  {
+   "name": "Aosta old town",
+   "lat": 45.7376,
+   "lon": 7.3215,
+   "km": 0.7,
+   "walls": [
+    "#e6d29e",
+    "#ecdcc0",
+    "#d9b98a",
+    "#c9d2bd",
+    "#e3b7a0",
+    "#f0ebe0",
+    "#a39d90"
+   ],
+   "roofs": [
+    "#8a8c86",
+    "#77797a",
+    "#9c9a92",
+    "#a5583c"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Pila",
+   "lat": 45.6862,
+   "lon": 7.3098,
+   "km": 0.65,
+   "walls": [
+    "#8f8b84",
+    "#a7a198",
+    "#6b4a36",
+    "#7d5538",
+    "#e8e4da",
+    "#5a4334"
+   ],
+   "roofs": [
+    "#a3a5a2",
+    "#8a8d8d",
+    "#54585b",
+    "#7b7468"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Grande Gorraz, the brown crescent",
+   "lat": 45.6822,
+   "lon": 7.3099,
+   "km": 0.07,
+   "walls": [
+    "#5d4a3c",
+    "#6b5343",
+    "#4d3d33",
+    "#b5ab9c"
+   ],
+   "roofs": [
+    "#8d8577",
+    "#a39a8a"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Cogne",
+   "lat": 45.6085,
+   "lon": 7.3562,
+   "km": 0.5,
+   "walls": [
+    "#f0ece3",
+    "#e3bf6f",
+    "#ead2c4",
+    "#dccdb4",
+    "#9a958a",
+    "#6b4530",
+    "#cfc5b4"
+   ],
+   "roofs": [
+    "#8e8f8a",
+    "#7c7e7b",
+    "#a3a29a"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Gimillan",
+   "lat": 45.6175,
+   "lon": 7.3588,
+   "km": 0.22,
+   "walls": [
+    "#8f8d85",
+    "#a39d90",
+    "#ece7dc",
+    "#6b4530"
+   ],
+   "roofs": [
+    "#8e8f8a",
+    "#a3a29a",
+    "#7c7e7b"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Valnontey",
+   "lat": 45.5867,
+   "lon": 7.3412,
+   "km": 0.22,
+   "walls": [
+    "#8f8d85",
+    "#a39d90",
+    "#ece7dc",
+    "#6b4530"
+   ],
+   "roofs": [
+    "#8e8f8a",
+    "#a3a29a",
+    "#7c7e7b"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Lillaz",
+   "lat": 45.5941,
+   "lon": 7.3901,
+   "km": 0.25,
+   "walls": [
+    "#8f8d85",
+    "#a39d90",
+    "#ece7dc",
+    "#6b3f33"
+   ],
+   "roofs": [
+    "#8e8f8a",
+    "#a3a29a",
+    "#7c7e7b"
+   ],
+   "style": "balcony"
+  }
+ ],
+ "places": [
+  {
+   "name": "La Stella di Pila",
+   "he": "לה סטלה די פילה 2723",
+   "kind": "food",
+   "lat": 45.65371,
+   "lon": 7.3117
+  },
+  {
+   "name": "Yeti",
+   "he": "יטי",
+   "kind": "food",
+   "lat": 45.68869,
+   "lon": 7.31178
+  },
+  {
+   "name": "La Chatelaine",
+   "he": "לה שאטלן",
+   "kind": "food",
+   "lat": 45.67127,
+   "lon": 7.31645
+  },
+  {
+   "name": "Hermitage",
+   "he": "ארמיטאז'",
+   "kind": "food",
+   "lat": 45.67581,
+   "lon": 7.31066
+  },
+  {
+   "name": "La Société anonyme de consommation",
+   "he": "לה סוסייטה אנונים",
+   "kind": "food",
+   "lat": 45.66836,
+   "lon": 7.31687
+  },
+  {
+   "name": "Lo Baoutson",
+   "he": "לו באוטסון",
+   "kind": "food",
+   "lat": 45.66961,
+   "lon": 7.29462
+  },
+  {
+   "name": "La Baraka",
+   "he": "לה בראקה",
+   "kind": "food",
+   "lat": 45.67549,
+   "lon": 7.32558
+  },
+  {
+   "name": "Lago di Chamolé",
+   "he": "אגם שאמולה",
+   "kind": "landmark",
+   "lat": 45.67552,
+   "lon": 7.33309
+  },
+  {
+   "name": "Rifugio Arbolle",
+   "he": "ריפוג'ו ארבול",
+   "kind": "food",
+   "lat": 45.66758,
+   "lon": 7.34567
+  },
+  {
+   "name": "Grande Gorraz",
+   "he": "גראנד גוראז",
+   "kind": "landmark",
+   "lat": 45.68209,
+   "lon": 7.31045
+  },
+  {
+   "name": "Ermitage de Saint-Grat",
+   "he": "ארמיטאז' סן גרה",
+   "kind": "landmark",
+   "lat": 45.69403,
+   "lon": 7.32501
+  },
+  {
+   "name": "Arco d'Augusto",
+   "he": "קשת אוגוסטוס",
+   "kind": "landmark",
+   "lat": 45.73926,
+   "lon": 7.32814
+  },
+  {
+   "name": "Porta Praetoria",
+   "he": "פורטה פרטוריה",
+   "kind": "landmark",
+   "lat": 45.73791,
+   "lon": 7.32334
+  },
+  {
+   "name": "Teatro romano",
+   "he": "התיאטרון הרומי",
+   "kind": "landmark",
+   "lat": 45.73963,
+   "lon": 7.32187
+  },
+  {
+   "name": "Sant'Orso, Aosta",
+   "he": "סנט'אורסו",
+   "kind": "landmark",
+   "lat": 45.7394,
+   "lon": 7.32546
+  },
+  {
+   "name": "Piazza Chanoux",
+   "he": "פיאצה שאנו",
+   "kind": "landmark",
+   "lat": 45.73727,
+   "lon": 7.32034
+  },
+  {
+   "name": "Hotel Bellevue, Cogne",
+   "he": "אוטל בלוו קון",
+   "kind": "landmark",
+   "lat": 45.60666,
+   "lon": 7.35549
+  },
+  {
+   "name": "Prati di Sant'Orso",
+   "he": "פראטי די סנט'אורסו",
+   "kind": "landmark",
+   "lat": 45.606,
+   "lon": 7.351
+  },
+  {
+   "name": "Museo minerario, Cogne",
+   "he": "מוזיאון המכרות קון",
+   "kind": "landmark",
+   "lat": 45.61073,
+   "lon": 7.3625
+  },
+  {
+   "name": "Maison Gérard Dayné",
+   "he": "מזון ז'ראר דיינה",
+   "kind": "landmark",
+   "lat": 45.60701,
+   "lon": 7.35864
+  },
+  {
+   "name": "Bar Montseuc",
+   "he": "מונסק",
+   "kind": "food",
+   "lat": 45.59601,
+   "lon": 7.36117
+  },
+  {
+   "name": "Cascate di Lillaz",
+   "he": "מפלי לילאז",
+   "kind": "landmark",
+   "lat": 45.59395,
+   "lon": 7.39236
+  },
+  {
+   "name": "Grivola",
+   "he": "גריבולה 3969",
+   "kind": "peak",
+   "lat": 45.596,
+   "lon": 7.25744
+  }
+ ],
+ "he": {
+  "Aosta": "אאוסטה",
+  "Aosta - Aoste": "אאוסטה",
+  "Pila": "פילה",
+  "Cogne": "קון",
+  "Charvensod": "שרבנסו",
+  "Gimillan": "ז'ימיאן",
+  "Valnontey": "ולנונטיי",
+  "Lillaz": "לילאז",
+  "Plan Praz": "פלאן פרה",
+  "Les Fleurs Dessus": "לה פלר",
+  "Les Fleurs Dessous": "לה פלר התחתון",
+  "Gorraz Dessus": "גוראז",
+  "Grand Grimod": "גראן גרימו",
+  "Chamolé": "שאמולה",
+  "Montroz": "מונטרו",
+  "Moline": "מולין"
+ },
+ "parts": [
+  {
+   "name": "Pila",
+   "he": "פילה",
+   "lat": 45.674,
+   "lon": 7.31,
+   "km": 7,
+   "also": [
+    "Pila Aosta Valley",
+    "Gressan",
+    "Couis",
+    "Chamolé",
+    "גרסן",
+    "קואיס"
+   ]
+  },
+  {
+   "name": "Cogne – Montseuc",
+   "he": "קון – מונסק",
+   "lat": 45.601,
+   "lon": 7.36,
+   "km": 5,
+   "also": [
+    "Cogne",
+    "Montseuc",
+    "Gran Paradiso",
+    "קון",
+    "גראן פרדיזו"
+   ]
+  },
+  {
+   "name": "Aosta",
+   "he": "אאוסטה",
+   "lat": 45.734,
+   "lon": 7.32,
+   "km": 4,
+   "also": [
+    "Aoste",
+    "אוסטה"
+   ]
+  }
+ ]
+}

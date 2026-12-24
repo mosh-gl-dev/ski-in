@@ -1,0 +1,115 @@
+{
+ "_about": "What was found by hand about this space (winter 2026/27). Sources: data-sources/research/it/out/gambarie.json",
+ "lifts": {
+  "Gambarie - Monte Scirocco": {
+   "he": "גמבריה – מונטה שירוקו",
+   "seats": 2,
+   "bubble": false,
+   "colour": "#b5342e"
+  },
+  "Telese": {
+   "he": "טלזה",
+   "kind": "chair",
+   "seats": 2,
+   "bubble": false
+  },
+  "Nino Martino": {
+   "he": "נינו מרטינו",
+   "kind": "chair",
+   "seats": 2,
+   "bubble": false
+  },
+  "Monte Scirocco - Nardello": {
+   "he": "שירוקו – נרדלו",
+   "seats": 2,
+   "bubble": false
+  }
+ },
+ "walls": [
+  "#e9e5dc",
+  "#d8b060",
+  "#7a4a35",
+  "#9a8f80",
+  "#cdb79a"
+ ],
+ "roofs": [
+  "#a5604a",
+  "#8a5a4a",
+  "#7a5347",
+  "#6a6560"
+ ],
+ "palettes": [
+  {
+   "name": "Gambarie",
+   "lat": 38.1665,
+   "lon": 15.8375,
+   "km": 0.7,
+   "walls": [
+    "#e9e5dc",
+    "#d8b060",
+    "#7a4a35",
+    "#9a8f80"
+   ],
+   "roofs": [
+    "#a5604a",
+    "#8a5a4a",
+    "#7a5347"
+   ],
+   "style": "balcony"
+  }
+ ],
+ "he": {
+  "Gambarie": "גמבריה"
+ },
+ "places": [
+  {
+   "name": "Gambarie",
+   "he": "גמבריה",
+   "kind": "village",
+   "lat": 38.1674,
+   "lon": 15.83686
+  },
+  {
+   "name": "Piazza Mangeruca",
+   "he": "כיכר מנג'רוקה – מזרקת האשוח",
+   "kind": "landmark",
+   "lat": 38.16696,
+   "lon": 15.83656
+  },
+  {
+   "name": "Monte Scirocco",
+   "he": "מונטה שירוקו 1660",
+   "kind": "peak",
+   "lat": 38.16051,
+   "lon": 15.84941
+  },
+  {
+   "name": "Rifugio Nardello",
+   "he": "רפוג'ו נרדלו",
+   "kind": "landmark",
+   "lat": 38.15569,
+   "lon": 15.85794
+  },
+  {
+   "name": "Rifugio Nino Martino",
+   "he": "רפוג'ו נינו מרטינו",
+   "kind": "landmark",
+   "lat": 38.17251,
+   "lon": 15.87315
+  },
+  {
+   "name": "Monte Basilico",
+   "he": "מונטה בזיליקו",
+   "kind": "peak",
+   "lat": 38.15382,
+   "lon": 15.84571
+  },
+  {
+   "name": "Lago Rumia",
+   "he": "אגם רומיה",
+   "kind": "landmark",
+   "lat": 38.18037,
+   "lon": 15.84743
+  }
+ ]
+}

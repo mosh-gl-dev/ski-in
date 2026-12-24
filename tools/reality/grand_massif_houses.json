@@ -1,0 +1,317 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/fr/out/grand_massif.json); every point checked on the IGN aerial photo",
+ "houses": [
+  {
+   "name": "Bételgeuse, Flaine Forum",
+   "lat": 46.00547,
+   "lon": 6.69216,
+   "floors": 6,
+   "wall": "#b9b1a2",
+   "roof": "flat",
+   "roofc": "#b3b0a8",
+   "style": "balcony",
+   "tower": null,
+   "bays": 14
+  },
+  {
+   "name": "Hôtel Le Flaine, Flaine Forum",
+   "lat": 46.00512,
+   "lon": 6.69216,
+   "floors": 7,
+   "wall": "#b5ad9e",
+   "roof": "flat",
+   "roofc": "#a5a29a",
+   "style": "balcony",
+   "tower": null,
+   "bays": 10
+  },
+  {
+   "name": "Cassiopée, Flaine Forum (diamond-point facade)",
+   "lat": 46.00577,
+   "lon": 6.69344,
+   "floors": 8,
+   "wall": "#cdc4b2",
+   "roof": "flat",
+   "roofc": "#7d7b76",
+   "style": "render",
+   "tower": null,
+   "bays": 16
+  },
+  {
+   "name": "Les Lindars, Flaine Forum (diamond-point facade)",
+   "lat": 46.00559,
+   "lon": 6.69412,
+   "floors": 8,
+   "wall": "#d1c9b8",
+   "roof": "flat",
+   "roofc": "#b3b0a8",
+   "style": "render",
+   "tower": null,
+   "bays": 14
+  },
+  {
+   "name": "Aldébaran, Flaine Forum",
+   "lat": 46.00485,
+   "lon": 6.69529,
+   "floors": 10,
+   "wall": "#a8a194",
+   "roof": "flat",
+   "roofc": "#8f8b84",
+   "style": "balcony",
+   "tower": null,
+   "bays": 16
+  },
+  {
+   "name": "Terminal Neige Totem, Flaine Forum",
+   "lat": 46.00458,
+   "lon": 6.69387,
+   "floors": 4,
+   "wall": "#b8b0a2",
+   "roof": "flat",
+   "roofc": "#b3b0a8",
+   "style": "render",
+   "tower": null,
+   "bays": 14
+  },
+  {
+   "name": "Le Centaure, Flaine Forum (curved, 2012)",
+   "lat": 46.00546,
+   "lon": 6.69505,
+   "floors": 7,
+   "wall": "#dcdcd8",
+   "roof": "flat",
+   "roofc": "#b9b7b0",
+   "style": "balcony",
+   "tower": null,
+   "bays": 12
+  },
+  {
+   "name": "Alhéna, Flaine Front de Neige (west block)",
+   "lat": 46.004,
+   "lon": 6.69503,
+   "floors": 7,
+   "wall": "#d8d4cb",
+   "roof": "flat",
+   "roofc": "#c7c4bd",
+   "style": "render",
+   "tower": null,
+   "bays": 7
+  },
+  {
+   "name": "Alhéna, Flaine Front de Neige (east block)",
+   "lat": 46.0039,
+   "lon": 6.69563,
+   "floors": 7,
+   "wall": "#c3bfb5",
+   "roof": "flat",
+   "roofc": "#c7c4bd",
+   "style": "render",
+   "tower": null,
+   "bays": 7
+  },
+  {
+   "name": "Les Terrasses d'Eos, Montsoleil (west wing)",
+   "lat": 46.00912,
+   "lon": 6.68203,
+   "floors": 7,
+   "wall": "#7a2f22",
+   "roof": "gable",
+   "roofc": "#6e6b6a",
+   "style": "balcony",
+   "tower": null,
+   "bays": 10
+  },
+  {
+   "name": "Les Terrasses d'Eos, Montsoleil (east wing)",
+   "lat": 46.00912,
+   "lon": 6.68305,
+   "floors": 7,
+   "wall": "#7a2f22",
+   "roof": "gable",
+   "roofc": "#6e6b6a",
+   "style": "balcony",
+   "tower": null,
+   "bays": 10
+  },
+  {
+   "name": "Grandes Platières, top station",
+   "lat": 45.98454,
+   "lon": 6.72231,
+   "floors": 2,
+   "wall": "#3a322c",
+   "roof": "flat",
+   "roofc": "#8a5a3e",
+   "style": "glass",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "Club Med Grand Massif, main block",
+   "lat": 46.0558,
+   "lon": 6.70343,
+   "floors": 5,
+   "wall": "#b98d5a",
+   "roof": "flat",
+   "roofc": "#7a4a3c",
+   "style": "balcony",
+   "tower": null,
+   "bays": 10
+  },
+  {
+   "name": "Residence above Chariande, Samoëns 1600 (east)",
+   "lat": 46.05305,
+   "lon": 6.69865,
+   "floors": 7,
+   "wall": "#dccfb5",
+   "roof": "gable",
+   "roofc": "#77837f",
+   "style": "balcony",
+   "tower": null,
+   "bays": 12
+  },
+  {
+   "name": "Residence above Chariande, Samoëns 1600 (west)",
+   "lat": 46.05251,
+   "lon": 6.69749,
+   "floors": 7,
+   "wall": "#94683c",
+   "roof": "gable",
+   "roofc": "#77837f",
+   "style": "balcony",
+   "tower": null,
+   "bays": 12
+  },
+  {
+   "name": "Grand Massif Express, bottom station",
+   "lat": 46.0764,
+   "lon": 6.72147,
+   "floors": 2,
+   "wall": "#8a4a2c",
+   "roof": "gable",
+   "roofc": "#a8a69e",
+   "style": "timber",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "L'Igloo, Morillon",
+   "lat": 46.04795,
+   "lon": 6.66447,
+   "floors": 2,
+   "wall": "#6b2f22",
+   "roof": "gable",
+   "roofc": "#c3c8c8",
+   "style": "timber",
+   "tower": null,
+   "bays": 5
+  },
+  {
+   "name": "Mairie de Morillon",
+   "lat": 46.08344,
+   "lon": 6.67619,
+   "floors": 2,
+   "wall": "#d2703c",
+   "roof": "hip",
+   "roofc": "#8c827a",
+   "style": "render",
+   "tower": null,
+   "bays": 3
+  },
+  {
+   "name": "Mairie d'Arâches-la-Frasse",
+   "lat": 46.0418,
+   "lon": 6.63437,
+   "floors": 3,
+   "wall": "#d6cdc6",
+   "roof": "gable",
+   "roofc": "#5b6167",
+   "style": "render",
+   "tower": null,
+   "bays": 3
+  },
+  {
+   "name": "Notre-Dame-de-l'Assomption, Samoëns",
+   "church": true,
+   "lat": 46.08375,
+   "lon": 6.7271,
+   "wall": "#b9ad94",
+   "roofc": "#8f8676",
+   "eaves": 8,
+   "pitch": 0.9,
+   "towers": [
+    {
+     "w": 7,
+     "h": 18,
+     "cap": "pyramid",
+     "caph": 5,
+     "capc": "#6f8585",
+     "lat": 46.08377,
+     "lon": 6.72686
+    }
+   ]
+  },
+  {
+   "name": "Saint-Christophe, Morillon",
+   "church": true,
+   "lat": 46.08405,
+   "lon": 6.67565,
+   "wall": "#8a8171",
+   "roofc": "#7d7466",
+   "eaves": 8,
+   "pitch": 0.9,
+   "towers": [
+    {
+     "w": 6,
+     "h": 17,
+     "cap": "onion",
+     "caph": 7,
+     "capc": "#3c3d41",
+     "lat": 46.08409,
+     "lon": 6.67551
+    }
+   ]
+  },
+  {
+   "name": "Sainte-Madeleine, Sixt",
+   "church": true,
+   "lat": 46.056,
+   "lon": 6.77663,
+   "wall": "#a7a6a0",
+   "roofc": "#8d8577",
+   "eaves": 8,
+   "pitch": 0.8,
+   "towers": [
+    {
+     "w": 5,
+     "h": 18,
+     "cap": "double",
+     "caph": 13,
+     "capc": "#55585d",
+     "lat": 46.05593,
+     "lon": 6.77674
+    }
+   ]
+  },
+  {
+   "name": "Saint-Michel, Arâches",
+   "church": true,
+   "lat": 46.04306,
+   "lon": 6.63273,
+   "wall": "#cdb68c",
+   "roofc": "#4c5056",
+   "eaves": 7,
+   "pitch": 0.8,
+   "towers": [
+    {
+     "w": 5.5,
+     "h": 18,
+     "cap": "pyramid",
+     "caph": 6,
+     "capc": "#5d7a6c",
+     "lat": 46.0431,
+     "lon": 6.63257
+    }
+   ]
+  }
+ ]
+}

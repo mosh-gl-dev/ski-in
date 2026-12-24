@@ -1,0 +1,122 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/it/out/schwemmalm.json",
+ "lifts": {
+  "Schwemmalmbahn - Cabinovia Malga Guazza, Schwemmalmbahn, Cabinovia Malga Guazza": {
+   "he": "שוואמאלם",
+   "seats": 8,
+   "colour": "#3b3c40"
+  },
+  "Mutegg - Monte Muta, Mutegg, Monte Muta": {
+   "he": "מוטאג",
+   "colour": "#aab0b4"
+  },
+  "Schwemmeregg": {
+   "he": "שוואמראג",
+   "colour": "#47678f",
+   "station": [
+    "stationBox",
+    "#4c4b4c"
+   ]
+  },
+  "Breiteben": {
+   "he": "ברייטאבן",
+   "bubble": false
+  },
+  "Ubungslift": {
+   "he": "ליפט האימונים"
+  },
+  "Förderband": {
+   "he": "מסוע המנהרה"
+  }
+ },
+ "walls": [
+  "#f2eee5",
+  "#e6d9bf",
+  "#8a6143",
+  "#6a4a35",
+  "#4f3a2c",
+  "#b9aea0"
+ ],
+ "roofs": [
+  "#6d6861",
+  "#857f77",
+  "#575351",
+  "#8d5a49"
+ ],
+ "palettes": [
+  {
+   "name": "Kuppelwies",
+   "lat": 46.5308,
+   "lon": 10.959,
+   "km": 0.45,
+   "walls": [
+    "#f2eee5",
+    "#e9c987",
+    "#8a6143",
+    "#6a4a35"
+   ],
+   "roofs": [
+    "#6d6861",
+    "#857f77",
+    "#575351"
+   ],
+   "style": "balcony",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "Äußere Schwemmalm",
+   "he": "אויסרה שוואמאלם",
+   "kind": "food",
+   "lat": 46.53246,
+   "lon": 10.91817
+  },
+  {
+   "name": "Innere Schwemmalm",
+   "he": "אינרה שוואמאלם",
+   "kind": "food",
+   "lat": 46.52829,
+   "lon": 10.9118
+  },
+  {
+   "name": "Breiteben",
+   "he": "ברייטאבן – מרכז הילדים",
+   "kind": "food",
+   "lat": 46.54173,
+   "lon": 10.9321
+  },
+  {
+   "name": "M13 Apres Ski",
+   "he": "בר אפרה-סקי",
+   "kind": "food",
+   "lat": 46.52915,
+   "lon": 10.95538
+  },
+  {
+   "name": "St. Moritz",
+   "he": "כנסיית סנט מוריץ",
+   "kind": "landmark",
+   "lat": 46.5363,
+   "lon": 10.94883
+  },
+  {
+   "name": "Zoggler-Stausee",
+   "he": "אגם צוגלר",
+   "kind": "landmark",
+   "lat": 46.53388,
+   "lon": 10.973
+  },
+  {
+   "name": "Weiberhimmel",
+   "he": "וייברהימל",
+   "kind": "food",
+   "lat": 46.54605,
+   "lon": 10.94077
+  }
+ ],
+ "he": {
+  "Kuppelwies - Pracupola": "קופלוויז",
+  "Sankt Moritz - San Maurizio": "סנט מוריץ"
+ }
+}

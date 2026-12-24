@@ -1,0 +1,190 @@
+{
+ "_about": "What was found by hand about Métabief and Les Fourgs. Sources: data-sources/research/fr/out/metabief.json",
+ "lifts": {
+  "Morond": {
+   "he": "מורון",
+   "kind": "chair",
+   "seats": 6,
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#8b8d92"
+   ]
+  },
+  "Troupezy": {
+   "he": "טרופזי",
+   "kind": "chair",
+   "seats": 3,
+   "bubble": false
+  },
+  "Paradis": {
+   "he": "פרדי",
+   "kind": "chair",
+   "seats": 3,
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#c9ccd0"
+   ]
+  },
+  "Berche": {
+   "he": "ברש"
+  },
+  "Super-Longevilles 1": {
+   "he": "סופר לונז'וויל 1"
+  },
+  "Super-Longevilles 2": {
+   "he": "סופר לונז'וויל 2"
+  },
+  "Bellevue 1": {
+   "he": "בלוו 1"
+  },
+  "Bellevue 2": {
+   "he": "בלוו 2"
+  },
+  "Citerne": {
+   "he": "סיטרן"
+  },
+  "Prés Midi 1": {
+   "he": "פרה מידי 1"
+  },
+  "Prés Midi 2": {
+   "he": "פרה מידי 2"
+  },
+  "Cheneau": {
+   "he": "שנו"
+  },
+  "Granges Berrard": {
+   "he": "גראנז' בראר"
+  },
+  "Meuse": {
+   "he": "מז"
+  },
+  "Girarde": {
+   "he": "ז'ירארד"
+  },
+  "Rangs": {
+   "he": "ראן"
+  },
+  "Baby des Rangs": {
+   "he": "בייבי ראן"
+  }
+ },
+ "walls": [
+  "#efeae0",
+  "#e6dcc8",
+  "#f2f0ea",
+  "#d8ccb8",
+  "#8a5f3f",
+  "#5a4436"
+ ],
+ "roofs": [
+  "#9a5a48",
+  "#a8503f",
+  "#7d5648",
+  "#c48a68",
+  "#8f97a1",
+  "#5a5c62"
+ ],
+ "palettes": [
+  {
+   "name": "Métabief résidences",
+   "lat": 46.7696,
+   "lon": 6.3543,
+   "km": 0.12,
+   "walls": [
+    "#e9e4d8",
+    "#5a4436",
+    "#4a3a30"
+   ],
+   "roofs": [
+    "#5a5c62",
+    "#66686e"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Les Fourgs",
+   "lat": 46.8345,
+   "lon": 6.402,
+   "km": 0.9,
+   "walls": [
+    "#efeae0",
+    "#f2f0ea",
+    "#e6dcc8"
+   ],
+   "roofs": [
+    "#a8503f",
+    "#c48a68",
+    "#9a5a48"
+   ],
+   "style": "render"
+  }
+ ],
+ "places": [
+  {
+   "name": "Le Mont d'Or",
+   "he": "מון ד'אור 1463",
+   "kind": "peak",
+   "lat": 46.733486,
+   "lon": 6.356389
+  },
+  {
+   "name": "Le Morond",
+   "he": "מורון 1420",
+   "kind": "peak",
+   "lat": 46.75126,
+   "lon": 6.35378
+  },
+  {
+   "name": "Luge des Cimes",
+   "he": "מזחלת ההרים סים",
+   "kind": "landmark",
+   "lat": 46.766843,
+   "lon": 6.3577
+  },
+  {
+   "name": "Chalet du Gros Morond",
+   "he": "שאלה דו גרו מורון",
+   "kind": "food",
+   "lat": 46.74714,
+   "lon": 6.35208
+  },
+  {
+   "name": "Chapelle Saint-Maurice",
+   "he": "קפלת סן מוריס",
+   "kind": "landmark",
+   "lat": 46.757633,
+   "lon": 6.391025
+  },
+  {
+   "name": "Lac du Morond",
+   "he": "אגם מורון",
+   "kind": "landmark",
+   "lat": 46.7459,
+   "lon": 6.3565
+  },
+  {
+   "name": "La Boissaude",
+   "he": "לה בואסוד",
+   "kind": "food",
+   "lat": 46.729221,
+   "lon": 6.321113
+  }
+ ],
+ "he": {
+  "Métabief": "מטאבייף",
+  "Jougne": "ז'ון",
+  "Les Hôpitaux-Neufs": "לז אופיטו נף",
+  "Les Hôpitaux-Vieux": "לז אופיטו וייה",
+  "Longevilles-Mont-d'Or": "לונז'וויל מון ד'אור",
+  "Rochejean": "רושז'אן",
+  "Les Fourgs": "לה פור",
+  "Verrières-de-Joux": "ורייר דה ז'ו",
+  "L'Auberson": "לוברסון",
+  "La Côte-aux-Fées": "לה קוט או פה",
+  "La Vraconnaz": "לה ורקונה",
+  "Entre-les-Fourgs": "אנטר לה פור",
+  "Saint-Antoine": "סנט אנטואן"
+ }
+}

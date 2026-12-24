@@ -1,0 +1,63 @@
+{
+ "key": "sirino",
+ "status": "partly",
+ "status_note": "The chair Monte Papa is out of use because of an avalanche (official site); the drags ran at the end of Dec 2025 and in Jan 2026; in mid December 2026 the site shows everything shut and its prices are still those of 2025/26",
+ "official_km": 7.55,
+ "official_lifts": 5,
+ "map_errors": [
+  "Monte Papa (40.14516,15.83869 -> 40.13269,15.83784) is shown as operating: the official site says 'inagibile causa valanga'",
+  "Unnamed drag 40.144,15.84801 -> 40.14132,15.84662 is 'Conserva 2' (350 m)",
+  "The 100 m carpet 'Tappeto Conserva 2' is missing: added, its line read from the aerial",
+  "The official list gives Principianti 310 m, the map 187 m"
+ ],
+ "signature": [
+  "Lago Laudemio (Lago Remmo), 40.14333,15.83664, 1525 m: small round glacial lake in bare beech wood right beside the lifts, frozen and white in winter, below the white ridge",
+  "Monte del Papa, 40.13215,15.83169, 2005 m: open white ridge above the tree line, the chair ends at 1880 m below it",
+  "Rifugio Italia, 40.14817,15.83911: grey-green pyramid roof with a terrace; a long white corrugated hall north-east of it (40.1487,15.8399) - from the aerial, height not seen",
+  "Rifugio Conserva, 40.14503,15.84935: red-tile roofs at the lower car park (aerial)"
+ ],
+ "facts": [
+  {
+   "about": "Monte Papa",
+   "what": "2-seat chair out of use because of an avalanche",
+   "seen": "text",
+   "url": "https://www.montesirinosci.it/comprensorio/"
+  },
+  {
+   "about": "Monte Papa",
+   "what": "lengths and names of all lifts, 5 lifts, 7.55 km, carpet Conserva 2 100 m",
+   "seen": "text",
+   "url": "https://www.montesirinosci.it/impianti-e-piste/"
+  },
+  {
+   "about": "Monte Papa",
+   "what": "chair of 1986",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/monte-sirino/ski-lifts/"
+  },
+  {
+   "about": "Tappeto Conserva",
+   "what": "straight pale line of about 100 m beside the drag Conserva 2",
+   "seen": "photo",
+   "url": "https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer"
+  },
+  {
+   "about": "Lago Laudemio",
+   "what": "frozen lake in bare beech wood below the white ridge",
+   "seen": "photo",
+   "url": "https://www.montesirinosci.it/wp-content/uploads/2016/05/sirino_2.jpg"
+  },
+  {
+   "about": "roofs",
+   "what": "red-tile roofs of Rifugio Conserva, grey-green pyramid roof of Rifugio Italia, white hall",
+   "seen": "photo",
+   "url": "https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer"
+  },
+  {
+   "about": "walls",
+   "what": "no front was seen on a photo: the wall colours are neutral stone and cream tones to fit the region, not evidence",
+   "seen": "text",
+   "url": "https://www.montesirinosci.it/"
+  }
+ ]
+}

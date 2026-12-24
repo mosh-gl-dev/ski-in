@@ -1,0 +1,116 @@
+{
+ "key": "vigezzo",
+ "id": "d69dcc499556",
+ "title": "Piana di Vigezzo",
+ "he": "פיאנה די ויג'צו",
+ "km": 9.3,
+ "also": [],
+ "villages": [],
+ "web": "https://www.pianadivigezzo.it/",
+ "middle": [
+  46.1561,
+  8.47657
+ ],
+ "heights_m": [
+  804.4,
+  2053.4
+ ],
+ "box": {
+  "south": 46.1383,
+  "north": 46.1739,
+  "west": 8.4563,
+  "east": 8.4968
+ },
+ "lifts": [
+  {
+   "name": "Funivia Prestinone - La Piana",
+   "ref": null,
+   "type": "gondola",
+   "seats": 8,
+   "bubble": false,
+   "status": "operating",
+   "m": 2947,
+   "from_m": 1706,
+   "to_m": 804,
+   "a": [
+    46.16446,
+    8.48451
+   ],
+   "b": [
+    46.13833,
+    8.47839
+   ]
+  },
+  {
+   "name": "Cima Trubbio",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 1354,
+   "from_m": 1692,
+   "to_m": 2053,
+   "a": [
+    46.16478,
+    8.48405
+   ],
+   "b": [
+    46.17387,
+    8.49572
+   ]
+  },
+  {
+   "name": "Cima 2",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 627,
+   "from_m": 1512,
+   "to_m": 1794,
+   "a": [
+    46.16807,
+    8.47965
+   ],
+   "b": [
+    46.1628,
+    8.47676
+   ]
+  },
+  {
+   "name": "Gugnin",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 154,
+   "from_m": 1704,
+   "to_m": 1744,
+   "a": [
+    46.16398,
+    8.4841
+   ],
+   "b": [
+    46.16319,
+    8.48247
+   ]
+  }
+ ],
+ "runs": [
+  "Arvogno (freeride)",
+  "Baby (easy)",
+  "Baita Rosa (easy)",
+  "Canalone (easy)",
+  "Canalone (intermediate)",
+  "Cima Due (easy)",
+  "Fraschella (intermediate)",
+  "Gabun (intermediate)",
+  "Principianti (easy)",
+  "Rientro Arvogno (freeride)",
+  "Roccette (advanced)",
+  "Trubbio (intermediate)"
+ ]
+}

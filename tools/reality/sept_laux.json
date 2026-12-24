@@ -1,0 +1,322 @@
+{
+ "_about": "Les Sept Laux: what was seen on photos and the IGN aerial. Sources: data-sources/research/fr/out/sept_laux.json",
+ "lifts": {
+  "Chamois": {
+   "he": "שמואה",
+   "seats": 6,
+   "station": [
+    "stationHood",
+    "#eef1f4"
+   ]
+  },
+  "Gypaète": {
+   "he": "ז'יפאט",
+   "seats": 6,
+   "station": [
+    "stationHood",
+    "#b98a4e"
+   ]
+  },
+  "Oursière": {
+   "he": "אורסייר",
+   "seats": 6,
+   "station": [
+    "stationHood",
+    "#b9895a"
+   ]
+  },
+  "Grand Cerf": {
+   "he": "גראן סר",
+   "seats": 8,
+   "colour": "#2b3a5c",
+   "station": [
+    "stationHood",
+    "#7d756d"
+   ]
+  },
+  "Aigle": {
+   "he": "אגל",
+   "seats": 4,
+   "station": [
+    "stationHood",
+    "#e6ebf2"
+   ]
+  },
+  "Bouquetins": {
+   "he": "בוקטן",
+   "seats": 4,
+   "station": [
+    "stationHood",
+    "#3f5f8e"
+   ]
+  },
+  "Pincerie": {
+   "he": "פנסרי",
+   "seats": 4
+  },
+  "Éterlou": {
+   "he": "אטרלו",
+   "seats": 4
+  },
+  "Lac": {
+   "he": "לאק",
+   "seats": 4
+  },
+  "Ardoisière": {
+   "he": "ארדואזייר"
+  },
+  "Blanchons": {
+   "he": "בלאנשון"
+  },
+  "Soleil": {
+   "he": "סוליי"
+  },
+  "Piscine": {
+   "he": "פיסין"
+  },
+  "Marmottons": {
+   "he": "מרמוטון"
+  },
+  "Tétras": {
+   "he": "טטרס"
+  },
+  "Loups": {
+   "he": "לו"
+  },
+  "Écureuils": {
+   "he": "אקורוי"
+  },
+  "P'tits Loups": {
+   "he": "פטי לו"
+  },
+  "Plan 1": {
+   "he": "פלאן 1"
+  },
+  "Plan 2": {
+   "he": "פלאן 2"
+  },
+  "Marcassins": {
+   "he": "מרקסן"
+  },
+  "Oursons": {
+   "he": "אורסון"
+  }
+ },
+ "walls": [
+  "#e3dac6",
+  "#d5cbb8",
+  "#a9603a",
+  "#8a5230",
+  "#b5633a",
+  "#6b4732",
+  "#b4402a"
+ ],
+ "roofs": [
+  "#aaa69e",
+  "#8f9194",
+  "#6d747c",
+  "#7a6f66",
+  "#b9b6b0"
+ ],
+ "palettes": [
+  {
+   "name": "Prapoutel 1350, front de neige",
+   "lat": 45.2562,
+   "lon": 5.994,
+   "km": 0.28,
+   "walls": [
+    "#ded4c0",
+    "#cfc4b0",
+    "#a5603a",
+    "#8a5230"
+   ],
+   "roofs": [
+    "#aaa69e",
+    "#b9b6b0"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Les Granges des 7 Laux",
+   "lat": 45.25665,
+   "lon": 5.9986,
+   "km": 0.11,
+   "walls": [
+    "#7a4a2e",
+    "#8d5633",
+    "#e8dcc4"
+   ],
+   "roofs": [
+    "#5d6064",
+    "#6d747c"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Prapoutel sud",
+   "lat": 45.2528,
+   "lon": 5.9931,
+   "km": 0.25,
+   "walls": [
+    "#ece3c8",
+    "#a8643a",
+    "#b4402a",
+    "#d8cdb8"
+   ],
+   "roofs": [
+    "#b4b0a8",
+    "#9b9a96"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Le Pleynet 1450",
+   "lat": 45.273,
+   "lon": 6.056,
+   "km": 0.4,
+   "walls": [
+    "#5a3626",
+    "#6b4732",
+    "#e9e5da",
+    "#8a5a3a"
+   ],
+   "roofs": [
+    "#8f9194",
+    "#aaa69e",
+    "#7a6f66"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Pipay 1550",
+   "lat": 45.2648,
+   "lon": 6.0155,
+   "km": 0.2,
+   "walls": [
+    "#6f4a30",
+    "#8a5a36",
+    "#a89f92"
+   ],
+   "roofs": [
+    "#7d7f80",
+    "#6d747c"
+   ],
+   "style": "timber"
+  }
+ ],
+ "places": [
+  {
+   "name": "Prapoutel",
+   "he": "פראפוטל 1350",
+   "kind": "village",
+   "lat": 45.254644,
+   "lon": 5.993851
+  },
+  {
+   "name": "Le Pleynet",
+   "he": "לה פליינה 1450",
+   "kind": "village",
+   "lat": 45.272196,
+   "lon": 6.055837
+  },
+  {
+   "name": "Pipay",
+   "he": "פיפה 1550",
+   "kind": "village",
+   "lat": 45.265044,
+   "lon": 6.014995
+  },
+  {
+   "name": "Chalet des Oudis",
+   "he": "שאלה דז אודי",
+   "kind": "food",
+   "lat": 45.254453,
+   "lon": 6.024657
+  },
+  {
+   "name": "Chalet de Pincerie",
+   "he": "שאלה דה פנסרי",
+   "kind": "food",
+   "lat": 45.275751,
+   "lon": 6.041614
+  },
+  {
+   "name": "Chalet des Cortillets",
+   "he": "שאלה דה קורטייה",
+   "kind": "food",
+   "lat": 45.250719,
+   "lon": 6.002203
+  },
+  {
+   "name": "Le Farinaud",
+   "he": "לה פארינו",
+   "kind": "food",
+   "lat": 45.264817,
+   "lon": 6.015366
+  },
+  {
+   "name": "Le Kaktuss",
+   "he": "לה קקטוס",
+   "kind": "food",
+   "lat": 45.256528,
+   "lon": 5.997932
+  },
+  {
+   "name": "La Peau de l'Ours",
+   "he": "לה פו דה לורס",
+   "kind": "food",
+   "lat": 45.256663,
+   "lon": 5.995253
+  },
+  {
+   "name": "Les Airelles",
+   "he": "לז איירל",
+   "kind": "food",
+   "lat": 45.272466,
+   "lon": 6.055594
+  },
+  {
+   "name": "Wiz luge",
+   "he": "מזחלת ההרים ויז לוז'",
+   "kind": "landmark",
+   "lat": 45.272266,
+   "lon": 6.054642
+  },
+  {
+   "name": "Dent du Pra",
+   "he": "דן דו פרה 2623",
+   "kind": "peak",
+   "lat": 45.238702,
+   "lon": 6.040501
+  },
+  {
+   "name": "Cime de la Jasse",
+   "he": "סים דה לה ז'אס 2478",
+   "kind": "peak",
+   "lat": 45.24165,
+   "lon": 6.033088
+  },
+  {
+   "name": "Roche Noire",
+   "he": "רוש נואר",
+   "kind": "peak",
+   "lat": 45.263116,
+   "lon": 6.035104
+  },
+  {
+   "name": "Col de Merdaret",
+   "he": "קול דה מרדארה",
+   "kind": "landmark",
+   "lat": 45.282769,
+   "lon": 6.040714
+  }
+ ],
+ "he": {
+  "La Ferrière": "לה פרייר",
+  "Laval": "לאוואל",
+  "Les Adrets": "לז אדרה",
+  "Theys": "תיי"
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "_about": "What was found by hand about Argentera (Bersezio), winter 2026/27. Sources: data-sources/research/it/out/argentera.json",
+ "lifts": {
+  "Pie del Beu": {
+   "he": "פיה דל באו",
+   "kind": "double",
+   "seats": 2,
+   "state": "closed"
+  },
+  "Andelplan": {
+   "he": "אנדלפלאן"
+  },
+  "I Larici": {
+   "he": "לריצ'י"
+  },
+  "Marmotta": {
+   "he": "מרמוטה"
+  }
+ },
+ "walls": [
+  "#efece6",
+  "#b9ac94",
+  "#a89a80",
+  "#d9c7a4",
+  "#7a5a44"
+ ],
+ "roofs": [
+  "#8f9193",
+  "#a3a19a",
+  "#8a4a3a",
+  "#6f6a64"
+ ],
+ "palettes": [
+  {
+   "name": "Argentera village",
+   "lat": 44.39613,
+   "lon": 6.93829,
+   "km": 0.3,
+   "walls": [
+    "#efece6",
+    "#b9ac94",
+    "#a89a80"
+   ],
+   "roofs": [
+    "#8f9193",
+    "#a3a19a",
+    "#8a4a3a"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Bersezio",
+   "lat": 44.38065,
+   "lon": 6.969,
+   "km": 0.4,
+   "walls": [
+    "#efece6",
+    "#b9ac94",
+    "#a89a80",
+    "#d9c7a4"
+   ],
+   "roofs": [
+    "#8f9193",
+    "#a3a19a",
+    "#6f6a64"
+   ],
+   "style": "render"
+  }
+ ],
+ "places": [
+  {
+   "name": "Bersezio",
+   "he": "ברסציו",
+   "kind": "village",
+   "lat": 44.38065,
+   "lon": 6.969
+  },
+  {
+   "name": "San Lorenzo",
+   "he": "כנסיית סן לורנצו",
+   "kind": "landmark",
+   "lat": 44.37991,
+   "lon": 6.96946
+  },
+  {
+   "name": "Rifugio Becchi Rossi",
+   "he": "ריפוג'ו בקי רוסי",
+   "kind": "food",
+   "lat": 44.35866,
+   "lon": 6.95501
+  },
+  {
+   "name": "Cima delle Lose",
+   "he": "צ'ימה דלה לוזה 2813",
+   "kind": "peak",
+   "lat": 44.37153,
+   "lon": 6.9246
+  }
+ ],
+ "he": {
+  "Bersezio": "ברסציו",
+  "Argentera": "ארג'נטרה",
+  "Ferrere": "פררה"
+ }
+}

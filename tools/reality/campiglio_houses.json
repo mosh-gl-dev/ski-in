@@ -1,0 +1,370 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/campiglio.json)",
+ "houses": [
+  {
+   "name": "San Vigilio (Pinzolo)",
+   "church": true,
+   "lat": 46.164907,
+   "lon": 10.764744,
+   "wall": "#cdc0a6",
+   "roofc": "#5a5249",
+   "eaves": 7,
+   "pitch": 1.1,
+   "towers": [
+    {
+     "w": 4.5,
+     "h": 17,
+     "cap": "pyramid",
+     "caph": 5,
+     "capc": "#8b8578",
+     "lat": 46.164885,
+     "lon": 10.764557
+    }
+   ]
+  },
+  {
+   "name": "San Lorenzo (Pinzolo)",
+   "church": true,
+   "lat": 46.159286,
+   "lon": 10.765586,
+   "wall": "#e5c56b",
+   "roofc": "#4e4b4a",
+   "eaves": 14,
+   "pitch": 0.8,
+   "towers": [
+    {
+     "w": 6,
+     "h": 50,
+     "cap": "spire",
+     "caph": 21,
+     "capc": "#5f7d72",
+     "lat": 46.159185,
+     "lon": 10.765543
+    }
+   ]
+  },
+  {
+   "name": "Santa Maria Antica (Campiglio)",
+   "church": true,
+   "lat": 46.23095,
+   "lon": 10.82918,
+   "wall": "#a39e92",
+   "roofc": "#6a6763",
+   "eaves": 7,
+   "pitch": 1.1,
+   "towers": [
+    {
+     "w": 3.6,
+     "h": 15,
+     "cap": "spire",
+     "caph": 7,
+     "capc": "#7a766e",
+     "lat": 46.230915,
+     "lon": 10.82929
+    }
+   ]
+  },
+  {
+   "name": "Santa Maria Nuova (Campiglio)",
+   "church": true,
+   "lat": 46.23115,
+   "lon": 10.8293,
+   "wall": "#a9a59b",
+   "roofc": "#5d4038",
+   "eaves": 3.5,
+   "pitch": 0.35,
+   "towers": []
+  },
+  {
+   "name": "Santa Maria Vergine della Selva (Folgarida)",
+   "church": true,
+   "lat": 46.3034,
+   "lon": 10.86006,
+   "wall": "#b9b6ae",
+   "roofc": "#6f685f",
+   "eaves": 2.5,
+   "pitch": 1.4,
+   "towers": [
+    {
+     "w": 2.2,
+     "h": 9,
+     "cap": "pyramid",
+     "caph": 2,
+     "capc": "#6f685f",
+     "lat": 46.30342,
+     "lon": 10.86007
+    }
+   ]
+  },
+  {
+   "name": "Suisse (Piazza Righi)",
+   "lat": 46.231191,
+   "lon": 10.826817,
+   "floors": 5,
+   "wall": "#efe6c8",
+   "roof": "gable",
+   "roofc": "#57504b",
+   "style": "balcony",
+   "tower": null,
+   "bays": 7
+  },
+  {
+   "name": "Hotel Milano",
+   "lat": 46.231419,
+   "lon": 10.826981,
+   "floors": 4,
+   "wall": "#e9d3a4",
+   "roof": "gable",
+   "roofc": "#b5443c",
+   "style": "balcony",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "Chalet Ferrari / Majestic (Piazza Righi)",
+   "lat": 46.230606,
+   "lon": 10.826749,
+   "floors": 4,
+   "wall": "#6d3427",
+   "roof": "hip",
+   "roofc": "#5b534d",
+   "style": "timber",
+   "tower": null,
+   "bays": 7
+  },
+  {
+   "name": "Sport Campiglio (Piazza Righi)",
+   "lat": 46.231013,
+   "lon": 10.826335,
+   "floors": 6,
+   "wall": "#d3935a",
+   "roof": "gable",
+   "roofc": "#4f4843",
+   "style": "balcony",
+   "tower": null,
+   "bays": 5
+  },
+  {
+   "name": "Hotel Splendid",
+   "lat": 46.226715,
+   "lon": 10.826087,
+   "floors": 5,
+   "wall": "#ece6da",
+   "roof": "gable",
+   "roofc": "#5f5751",
+   "style": "balcony",
+   "tower": null,
+   "bays": 8
+  },
+  {
+   "name": "Hotel Ideal",
+   "lat": 46.225361,
+   "lon": 10.825468,
+   "floors": 4,
+   "wall": "#dc8a36",
+   "roof": "gable",
+   "roofc": "#5f5751",
+   "style": "balcony",
+   "tower": null
+  },
+  {
+   "name": "Design Oberosler Hotel",
+   "lat": 46.228943,
+   "lon": 10.829179,
+   "floors": 5,
+   "wall": "#a5733f",
+   "roof": "gable",
+   "roofc": "#8c9fb6",
+   "style": "timber",
+   "tower": null
+  },
+  {
+   "name": "Cerana Relax Hotel",
+   "lat": 46.227643,
+   "lon": 10.830371,
+   "floors": 6,
+   "wall": "#b0613f",
+   "roof": "gable",
+   "roofc": "#a9c3b3",
+   "style": "timber",
+   "tower": null
+  },
+  {
+   "name": "Hotel Bertelli",
+   "lat": 46.234813,
+   "lon": 10.824336,
+   "floors": 5,
+   "wall": "#ece8df",
+   "roof": "hip",
+   "roofc": "#5a5049",
+   "style": "balcony",
+   "tower": null
+  },
+  {
+   "name": "Chalet Spinale",
+   "lat": 46.222635,
+   "lon": 10.848417,
+   "floors": 3,
+   "wall": "#6b5140",
+   "roof": "flat",
+   "roofc": "#4d5154",
+   "style": "timber",
+   "tower": null
+  },
+  {
+   "name": "Rifugio Graffer",
+   "lat": 46.219633,
+   "lon": 10.88942,
+   "floors": 4,
+   "wall": "#8b8478",
+   "roof": "gable",
+   "roofc": "#6d6a66",
+   "style": "render",
+   "tower": null,
+   "bays": 8
+  },
+  {
+   "name": "Rifugio Stoppani al Grostè",
+   "lat": 46.214952,
+   "lon": 10.90066,
+   "floors": 3,
+   "wall": "#7d5436",
+   "roof": "gable",
+   "roofc": "#5e5851",
+   "style": "timber",
+   "tower": null
+  },
+  {
+   "name": "Rifugio Viviani Pradalago",
+   "lat": 46.249438,
+   "lon": 10.814381,
+   "floors": 4,
+   "wall": "#a89f8e",
+   "roof": "gable",
+   "roofc": "#7a3f33",
+   "style": "render",
+   "tower": null
+  },
+  {
+   "name": "Malga Montagnoli",
+   "lat": 46.232767,
+   "lon": 10.846424,
+   "floors": 2,
+   "wall": "#b3a892",
+   "roof": "gable",
+   "roofc": "#5b5550",
+   "style": "render",
+   "tower": null
+  },
+  {
+   "name": "Rifugio Doss del Sabion",
+   "lat": 46.167116,
+   "lon": 10.806289,
+   "floors": 3,
+   "wall": "#54453a",
+   "roof": "flat",
+   "roofc": "#3d3a38",
+   "style": "glass",
+   "tower": null
+  },
+  {
+   "name": "Rifugio Solander",
+   "lat": 46.280799,
+   "lon": 10.832972,
+   "floors": 4,
+   "wall": "#b27c48",
+   "roof": "flat",
+   "roofc": "#cdd2d6",
+   "style": "timber",
+   "tower": null
+  },
+  {
+   "name": "Chalet Malghet Aut",
+   "lat": 46.29048,
+   "lon": 10.851117,
+   "floors": 2,
+   "wall": "#b08a5e",
+   "roof": "gable",
+   "roofc": "#8d8f90",
+   "style": "timber",
+   "tower": null
+  },
+  {
+   "name": "Chalet degli Angeli",
+   "lat": 46.28986,
+   "lon": 10.849735,
+   "floors": 2,
+   "wall": "#a86f42",
+   "roof": "gable",
+   "roofc": "#6b6059",
+   "style": "timber",
+   "tower": null
+  },
+  {
+   "name": "Rifugio Rosalpina",
+   "lat": 46.28963,
+   "lon": 10.847916,
+   "floors": 3,
+   "wall": "#e8dfc0",
+   "roof": "gable",
+   "roofc": "#5d4a3f",
+   "style": "balcony",
+   "tower": null
+  },
+  {
+   "name": "Hotel Union (Folgarida)",
+   "lat": 46.299297,
+   "lon": 10.867012,
+   "floors": 5,
+   "wall": "#c8a06c",
+   "roof": "gable",
+   "roofc": "#65744a",
+   "style": "balcony",
+   "tower": null
+  },
+  {
+   "name": "Hotel Negritella (Folgarida)",
+   "lat": 46.300154,
+   "lon": 10.86718,
+   "floors": 4,
+   "wall": "#93a5d2",
+   "roof": "gable",
+   "roofc": "#66707c",
+   "style": "render",
+   "tower": null
+  },
+  {
+   "name": "Hotel Madonna delle Nevi (Folgarida)",
+   "lat": 46.299791,
+   "lon": 10.86702,
+   "floors": 5,
+   "wall": "#f1ece2",
+   "roof": "gable",
+   "roofc": "#8f6450",
+   "style": "balcony",
+   "tower": null
+  },
+  {
+   "name": "TH Marilleva 1400 (west)",
+   "lat": 46.301638,
+   "lon": 10.809085,
+   "floors": 6,
+   "wall": "#aea79a",
+   "roof": "flat",
+   "roofc": "#b3ada3",
+   "style": "render",
+   "tower": null
+  },
+  {
+   "name": "Lefay Resort & Spa Dolomiti",
+   "lat": 46.16652,
+   "lon": 10.766781,
+   "floors": 5,
+   "wall": "#4a4440",
+   "roof": "flat",
+   "roofc": "#77785f",
+   "style": "glass",
+   "tower": null
+  }
+ ]
+}

@@ -1,0 +1,181 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/it/out/schnalstal.json",
+ "lifts": {
+  "Gletscherbahn - Funivia Ghiacciai, Schnalstaler Gletscherbahn, Funivia Ghiacciai della Val Senales": {
+   "he": "רכבל הקרחון גראוונד",
+   "seats": 80,
+   "colour": "#cc3320"
+  },
+  "Teufelsegg": {
+   "he": "טויפלסאג",
+   "colour": "#4b5057"
+  },
+  "Roter Kofel": {
+   "he": "רוטר קופל",
+   "colour": "#8d8b88"
+  },
+  "Hintereis": {
+   "he": "הינטראייז",
+   "bubble": false
+  },
+  "Lazaun": {
+   "he": "לצאון",
+   "seats": 10,
+   "colour": "#303236"
+  },
+  "Finail 1": {
+   "he": "פינאיל 1"
+  },
+  "Finail 2": {
+   "he": "פינאיל 2"
+  },
+  "Grawand": {
+   "he": "גראוונד",
+   "bubble": false
+  },
+  "Gletschersee 2": {
+   "he": "גלצ'רזה",
+   "bubble": false
+  },
+  "Glocken 1": {
+   "he": "גלוקן 1"
+  },
+  "Glocken 2": {
+   "he": "גלוקן 2"
+  }
+ },
+ "walls": [
+  "#f2efe8",
+  "#6b4a36",
+  "#543a2c",
+  "#8a6646",
+  "#e3d8c4",
+  "#a7a29a"
+ ],
+ "roofs": [
+  "#857e76",
+  "#6a625a",
+  "#a39b91",
+  "#5a4a40"
+ ],
+ "palettes": [
+  {
+   "name": "Kurzras",
+   "lat": 46.7572,
+   "lon": 10.7818,
+   "km": 0.35,
+   "walls": [
+    "#f2efe8",
+    "#6b4a36",
+    "#543a2c",
+    "#e8dfcf",
+    "#7d5c44"
+   ],
+   "roofs": [
+    "#857e76",
+    "#6a625a",
+    "#94897d"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Grawand top",
+   "lat": 46.7701,
+   "lon": 10.7974,
+   "km": 0.15,
+   "walls": [
+    "#5a3e2d",
+    "#6a4a36"
+   ],
+   "roofs": [
+    "#8c9196",
+    "#5f5a55"
+   ],
+   "style": "timber",
+   "flat": true
+  }
+ ],
+ "places": [
+  {
+   "name": "Grawand",
+   "he": "גראוונד 3212 – תחנת ההר",
+   "kind": "landmark",
+   "lat": 46.76994,
+   "lon": 10.79743
+  },
+  {
+   "name": "Glacier Hotel Grawand",
+   "he": "מלון הקרחון גראוונד – מהגבוהים באירופה",
+   "kind": "landmark",
+   "lat": 46.77012,
+   "lon": 10.79727
+  },
+  {
+   "name": "Iceman Ötzi Peak",
+   "he": "תצפית אצי פיק 3251",
+   "kind": "landmark",
+   "lat": 46.76907,
+   "lon": 10.79964
+  },
+  {
+   "name": "Hochjochferner",
+   "he": "קרחון הוכיוך",
+   "kind": "landmark",
+   "lat": 46.7752,
+   "lon": 10.80559
+  },
+  {
+   "name": "Schöne Aussicht",
+   "he": "בקתת בלה ויסטה 2842",
+   "kind": "food",
+   "lat": 46.78341,
+   "lon": 10.79218
+  },
+  {
+   "name": "Teufelsegg Hütte",
+   "he": "טויפלסאג הוטה",
+   "kind": "food",
+   "lat": 46.77439,
+   "lon": 10.78316
+  },
+  {
+   "name": "Lazaun Hütte",
+   "he": "לצאון הוטה",
+   "kind": "food",
+   "lat": 46.75251,
+   "lon": 10.76602
+  },
+  {
+   "name": "Kurzhof",
+   "he": "קורצהוף – החווה העתיקה",
+   "kind": "landmark",
+   "lat": 46.75693,
+   "lon": 10.78194
+  },
+  {
+   "name": "Kurzras chapel",
+   "he": "הקפלה של קורצראס",
+   "kind": "landmark",
+   "lat": 46.75669,
+   "lon": 10.78247
+  },
+  {
+   "name": "Finailspitze",
+   "he": "פינאילשפיצה 3514",
+   "kind": "peak",
+   "lat": 46.78028,
+   "lon": 10.83193
+  },
+  {
+   "name": "Weißkugel",
+   "he": "וייסקוגל 3738",
+   "kind": "peak",
+   "lat": 46.79783,
+   "lon": 10.72607
+  }
+ ],
+ "he": {
+  "Kurzras - Maso Corto": "קורצראס (מאזו קורטו)"
+ }
+}

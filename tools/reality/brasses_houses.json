@@ -1,0 +1,71 @@
+{
+ "_about": "Facades and churches seen on photos (sources: data-sources/research/fr/out/brasses.json)",
+ "houses": [
+  {
+   "name": "Chalet la Chaîne d'Or",
+   "lat": 46.17447,
+   "lon": 6.45019,
+   "floors": 3,
+   "wall": "#e9e0cc",
+   "roof": "gable",
+   "roofc": "#5f7a90",
+   "style": "balcony",
+   "tower": null,
+   "bays": 3
+  },
+  {
+   "name": "Le self de Plaine-Joux",
+   "lat": 46.19802,
+   "lon": 6.46465,
+   "floors": 1,
+   "wall": "#b5ab93",
+   "roof": "gable",
+   "roofc": "#a3acab",
+   "style": "render",
+   "tower": null,
+   "bays": 4
+  },
+  {
+   "name": "Saint-Maurice, Onnion",
+   "church": true,
+   "lat": 46.1715,
+   "lon": 6.47982,
+   "wall": "#cdbfa0",
+   "roofc": "#5e666b",
+   "eaves": 9,
+   "pitch": 0.9,
+   "towers": [
+    {
+     "w": 5,
+     "h": 17,
+     "cap": "double",
+     "caph": 14,
+     "capc": "#b9b79f",
+     "lat": 46.17157,
+     "lon": 6.47995
+    }
+   ]
+  },
+  {
+   "name": "Saint-Étienne, Bogève",
+   "church": true,
+   "lat": 46.19224,
+   "lon": 6.42793,
+   "wall": "#d9d2bf",
+   "roofc": "#a5a49c",
+   "eaves": 9,
+   "pitch": 0.9,
+   "towers": [
+    {
+     "w": 4,
+     "h": 19,
+     "cap": "spire",
+     "caph": 13,
+     "capc": "#4a4f52",
+     "lat": 46.19227,
+     "lon": 6.42775
+    }
+   ]
+  }
+ ]
+}

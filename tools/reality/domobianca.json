@@ -1,0 +1,116 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/it/out/domobianca.json",
+ "lifts": {
+  "Seggiovia Prel": {
+   "he": "פרל"
+  },
+  "Seggiovia Torcelli": {
+   "he": "טורצ'לי"
+  },
+  "Seggiova Casalavera": {
+   "he": "קזאלברה"
+  },
+  "Seggiovia Motti": {
+   "he": "מוטי"
+  },
+  "Sciovia Moncucco": {
+   "he": "מונקוקו"
+  },
+  "Sciovia Baby": {
+   "he": "בייבי"
+  }
+ },
+ "walls": [
+  "#e9e5dc",
+  "#b3aca0",
+  "#958f86",
+  "#6b4c38",
+  "#d8cbb4"
+ ],
+ "roofs": [
+  "#8e8c87",
+  "#75757a",
+  "#a29d94",
+  "#4a4f57"
+ ],
+ "palettes": [
+  {
+   "name": "Alpe Lusentino",
+   "lat": 46.1032,
+   "lon": 8.2562,
+   "km": 0.4,
+   "walls": [
+    "#e9e5dc",
+    "#b3aca0",
+    "#958f86",
+    "#6b4c38"
+   ],
+   "roofs": [
+    "#8e8c87",
+    "#75757a",
+    "#a29d94"
+   ],
+   "style": "render",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "Lusebar",
+   "he": "לוזבאר – אפרה-סקי",
+   "kind": "food",
+   "lat": 46.10253,
+   "lon": 8.25611
+  },
+  {
+   "name": "La Roccia",
+   "he": "לה רוצ'ה",
+   "kind": "food",
+   "lat": 46.10453,
+   "lon": 8.25566
+  },
+  {
+   "name": "Baita Motti",
+   "he": "באיטה מוטי",
+   "kind": "food",
+   "lat": 46.10364,
+   "lon": 8.2465
+  },
+  {
+   "name": "Ski-Bar",
+   "he": "סקי-בר",
+   "kind": "food",
+   "lat": 46.09689,
+   "lon": 8.23616
+  },
+  {
+   "name": "Lago di Casalavera",
+   "he": "אגם קזאלברה",
+   "kind": "landmark",
+   "lat": 46.09549,
+   "lon": 8.23868
+  },
+  {
+   "name": "Moncucco",
+   "he": "מונקוקו 1896",
+   "kind": "peak",
+   "lat": 46.08999,
+   "lon": 8.22924
+  }
+ ],
+ "he": {
+  "Domobianca": "דומוביאנקה",
+  "Foppiano": "פופיאנו"
+ },
+ "crowds": [
+  {
+   "lat": 46.10241,
+   "lon": 8.25624,
+   "heading": 335,
+   "w": 0.014,
+   "d": 0.01,
+   "n": 60,
+   "party": true
+  }
+ ]
+}

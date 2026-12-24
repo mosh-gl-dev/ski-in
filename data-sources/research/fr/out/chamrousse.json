@@ -1,0 +1,148 @@
+{
+ "key": "chamrousse",
+ "status": "open",
+ "status_note": "season 2026/27: alpine area open every day from 5 December 2026 to 11 April 2027, snow permitting",
+ "official_km": 90,
+ "official_lifts": 16,
+ "map_errors": [
+  "Bérangère (45.11054,5.87707 - 45.1174,5.8968): the map says 4 seats; the old Poma was replaced in 2023 by a detachable 6-seat Leitner chair (fixed here with seats 6)",
+  "Nameless drag_lift 45.12416,5.87507 - 45.12356,5.8735: lies across the water of the Lac de la Grenouillère, a summer cable for water-ski / wakeboard, not a ski lift: should not be drawn",
+  "Nameless drag_lift 45.11063,5.87668 - 45.11069,5.87694 (22 m): a tow of the ski kindergarten, not on the piste map",
+  "Perche, Croisette, Schuss des Dames are detachable-pole drag lifts and stand on the piste map 2026/27: right"
+ ],
+ "signature": [
+  "Croix de Chamrousse (45.12584,5.90264, 2250 m): flat bare summit with an iron cross on a cairn, the round-edged brown hood of the gondola and the white concrete block of the old cable car (45.12614,5.90209) with a lattice mast",
+  "Le Vernon (45.12297,5.87555): a single grey concrete slab of about 10 floors beside the oval lake of La Grenouillère, the landmark of Recoin",
+  "Roche Béranger: covered shopping gallery 190 m long on the snow front (45.10967,5.87611), low flat roof, yellow-ochre balconies, with the 5-floor Bellevue at its south end",
+  "Église du Saint-Esprit (45.10846,5.87454): a curved fan-shaped concrete roof that comes down to the ground, with a glass front and rubble-stone walls",
+  "Round ticket building of Roche Béranger (45.11053,5.87707): grey concrete ring with upright wooden slats"
+ ],
+ "facts": [
+  {
+   "about": "La Croix",
+   "what": "Poma 2009, cabins of 8-10: bright red with dark glass; stations brown wood panels with a black glass hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6385.html"
+  },
+  {
+   "about": "Bérangère",
+   "what": "detachable 6-seat Leitner chair of 2023, replaces the 4-seat Poma; black hood with a green line, green seats",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8582.html"
+  },
+  {
+   "about": "Écrin",
+   "what": "detachable 6-seat Poma 2005 (once called Bachat-Bouloud), wood-clad hoods",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-4822.html"
+  },
+  {
+   "about": "Casserousse",
+   "what": "detachable 6-seat Poma 2016",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6993.html"
+  },
+  {
+   "about": "Amoureux",
+   "what": "detachable 4-seat Poma 1992, light grey hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6069.html"
+  },
+  {
+   "about": "Gaboureaux",
+   "what": "detachable 4-seat Poma 1992, white and brown station",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8474.html"
+  },
+  {
+   "about": "Lacs Robert",
+   "what": "fixed 4-seat Poma 1997, no hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-3189.html"
+  },
+  {
+   "about": "Bachat-Bouloud",
+   "what": "fixed 4-seat Poma 2005 (once called Arselle)",
+   "seen": "text",
+   "url": "https://www.remontees-mecaniques.net/bdd/station-chamrousse-216.html"
+  },
+  {
+   "about": "Lifts and pistes 2026/27",
+   "what": "official piste map of winter 2026/27: every named lift of the dossier is on it",
+   "seen": "photo",
+   "url": "https://www.chamrousse.com/medias/documents/documentation/documentation-PPH2627-FR.pdf"
+  },
+  {
+   "about": "Opening dates",
+   "what": "5 December 2026 - 11 April 2027",
+   "seen": "text",
+   "url": "https://www.chamrousse.com/ouverture-piste-remontee-alpin-nordique.html"
+  },
+  {
+   "about": "Restaurant La Croix de Chamrousse",
+   "what": "open in winter 2026/27, at the top of the gondola",
+   "seen": "text",
+   "url": "https://en.chamrousse.com/la-croix-de-chamrousse-restaurant.html"
+  },
+  {
+   "about": "Restaurant La Croisette",
+   "what": "chalet with golden wood gable and dark blue-grey roof, renovated 2025, once Le Malamute",
+   "seen": "photo",
+   "url": "https://www.alpes-isere.com/?p=64215"
+  },
+  {
+   "about": "La Taverne du Gaulois; Les Gaboureaux",
+   "what": "restaurants, coordinates",
+   "seen": "text",
+   "url": "https://www.alpes-isere.com/?p=38631"
+  },
+  {
+   "about": "Le Vernon",
+   "what": "grey slab of about 10 floors beside the lake",
+   "seen": "photo",
+   "url": "https://www.chamrousse.com/le-vernon-n-406-st5-agence-vacanceole-515913-reservation.html"
+  },
+  {
+   "about": "Les Dauphins",
+   "what": "4 floors over garages, white balcony bands with turquoise glass",
+   "seen": "photo",
+   "url": "https://en.chamrousse.com/studio-les-dauphins-chastagnol-immobilier-dau126.html"
+  },
+  {
+   "about": "Résidence La Bérangère",
+   "what": "7 floors with ochre wooden balconies, reopens in winter 2026",
+   "seen": "photo",
+   "url": "https://www.chamrousse.com/residence-la-berangere-reouverture-hiver-2026.html"
+  },
+  {
+   "about": "Le Bellevue; Galerie commerciale de Roche Béranger",
+   "what": "dark block of 5 floors, gallery with ochre balconies",
+   "seen": "photo",
+   "url": "https://www.chamrousse.com/studio-cabine-bellevue-n424-agnes-le-bellevue-agnesbellevue424-reservation.html"
+  },
+  {
+   "about": "Caisses de Roche Béranger",
+   "what": "round concrete building with wood slats",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8582.html"
+  },
+  {
+   "about": "Mairie de Chamrousse",
+   "what": "beige with a blue-grey metal band",
+   "seen": "photo",
+   "url": "https://fr.wikipedia.org/wiki/Chamrousse"
+  },
+  {
+   "about": "Villages du Bachat, main house",
+   "what": "wood-clad flat-roofed houses of 4 floors",
+   "seen": "photo",
+   "url": "https://www.chamrousse.com/animations-de-noel-des-villages-du-bachat-chamrousse-sas-redlodge-chamrousse.html"
+  },
+  {
+   "about": "Église du Saint-Esprit",
+   "what": "concrete fan roof, glass front",
+   "seen": "photo",
+   "url": "https://www.chamrousse.com/eglise-saint-esprit.html"
+  }
+ ]
+}

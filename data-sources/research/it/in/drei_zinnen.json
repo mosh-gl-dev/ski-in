@@ -1,0 +1,744 @@
+{
+ "key": "drei_zinnen",
+ "id": "1c8964bdc3ed",
+ "title": "3 Zinnen Dolomites – Auronzo",
+ "he": "דריי צינן (טרה צ'ימה) – אאורונצו",
+ "km": 100.3,
+ "also": [
+  "Drei Zinnen - Tre Cime",
+  "Drei Zinnen",
+  "Tre Cime",
+  "3 Zinnen Dolomites (Dobbiaco - San Candido - Braies - Sesto - Alta Pusteria)",
+  "Val Comelico - Padola",
+  "Auronzo",
+  "3 Zinnen Dolomites (Drei Zinnen – Tre Cime)",
+  "דריי צינן – טרה צ'ימה (סקסטן)",
+  "Sesto",
+  "Sexten",
+  "San Candido",
+  "Innichen",
+  "Dobbiaco",
+  "Toblach",
+  "Helm",
+  "Monte Elmo",
+  "Rotwand",
+  "Croda Rossa",
+  "Padola",
+  "Alta Pusteria",
+  "Hochpustertal",
+  "Vierschach",
+  "Versciaco"
+ ],
+ "villages": [
+  "Sexten",
+  "Auronzo di Cadore"
+ ],
+ "web": "https://www.dreizinnen.com/de",
+ "middle": [
+  46.63946,
+  12.40373
+ ],
+ "heights_m": [
+  858.1,
+  2223.4
+ ],
+ "box": {
+  "south": 46.5464,
+  "north": 46.7325,
+  "west": 12.3276,
+  "east": 12.4799
+ },
+ "lifts": [
+  {
+   "name": "Vierschach-Helm - Versciaco-Helmissimo, Vierschach-Helm, Versciaco-Helmissimo",
+   "ref": "13",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 2934,
+   "from_m": 1135,
+   "to_m": 2053,
+   "a": [
+    46.73164,
+    12.32978
+   ],
+   "b": [
+    46.71727,
+    12.36201
+   ]
+  },
+  {
+   "name": "Helmjet Sexten",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 2101,
+   "from_m": 1314,
+   "to_m": 2038,
+   "a": [
+    46.6972,
+    12.35812
+   ],
+   "b": [
+    46.71595,
+    12.36139
+   ]
+  },
+  {
+   "name": "Col d'la Tenda",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1991,
+   "from_m": 1212,
+   "to_m": 1941,
+   "a": [
+    46.60482,
+    12.47651
+   ],
+   "b": [
+    46.60573,
+    12.45051
+   ]
+  },
+  {
+   "name": "Drei Zinnen, Tre Cime",
+   "ref": "41",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": false,
+   "status": "operating",
+   "m": 1956,
+   "from_m": 1435,
+   "to_m": 2090,
+   "a": [
+    46.68047,
+    12.38195
+   ],
+   "b": [
+    46.69456,
+    12.39726
+   ]
+  },
+  {
+   "name": "Rotwand - Croda Rossa, Rotwand, Croda Rossa",
+   "ref": "3",
+   "type": "gondola",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1915,
+   "from_m": 1358,
+   "to_m": 1924,
+   "a": [
+    46.68135,
+    12.36489
+   ],
+   "b": [
+    46.66509,
+    12.37306
+   ]
+  },
+  {
+   "name": "Hasenköpfl",
+   "ref": "16",
+   "type": "chair_lift",
+   "seats": 8,
+   "bubble": true,
+   "status": "operating",
+   "m": 1426,
+   "from_m": 1924,
+   "to_m": 2221,
+   "a": [
+    46.72,
+    12.35645
+   ],
+   "b": [
+    46.71658,
+    12.37445
+   ]
+  },
+  {
+   "name": "Taiarezze - Malón",
+   "ref": "AU 80",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1373,
+   "from_m": 859,
+   "to_m": 1360,
+   "a": [
+    46.55879,
+    12.4193
+   ],
+   "b": [
+    46.5548,
+    12.40232
+   ]
+  },
+  {
+   "name": "Porzen",
+   "ref": "5",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1347,
+   "from_m": 1663,
+   "to_m": 1978,
+   "a": [
+    46.66975,
+    12.38279
+   ],
+   "b": [
+    46.66001,
+    12.37234
+   ]
+  },
+  {
+   "name": "Mittelstation",
+   "ref": "14",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 1281,
+   "from_m": 1689,
+   "to_m": 2044,
+   "a": [
+    46.72354,
+    12.34769
+   ],
+   "b": [
+    46.71673,
+    12.36122
+   ]
+  },
+  {
+   "name": "Signaue",
+   "ref": "10",
+   "type": "gondola",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1242,
+   "from_m": 1438,
+   "to_m": 1736,
+   "a": [
+    46.68004,
+    12.38139
+   ],
+   "b": [
+    46.66999,
+    12.37434
+   ]
+  },
+  {
+   "name": "Stiergarten - Orto del Toro, Stiergarten, Orto del Toro",
+   "ref": "40",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 1221,
+   "from_m": 1717,
+   "to_m": 2090,
+   "a": [
+    46.69807,
+    12.38186
+   ],
+   "b": [
+    46.69465,
+    12.39705
+   ]
+  },
+  {
+   "name": "Malón - Monte Agudo",
+   "ref": "AU 82",
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 917,
+   "from_m": 1351,
+   "to_m": 1579,
+   "a": [
+    46.55419,
+    12.40121
+   ],
+   "b": [
+    46.5464,
+    12.40511
+   ]
+  },
+  {
+   "name": "Raut",
+   "ref": "18",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 588,
+   "from_m": 1140,
+   "to_m": 1271,
+   "a": [
+    46.73136,
+    12.32971
+   ],
+   "b": [
+    46.72836,
+    12.33605
+   ]
+  },
+  {
+   "name": "Kreuzberg",
+   "ref": null,
+   "type": "platter",
+   "seats": 720,
+   "bubble": null,
+   "status": "operating",
+   "m": 537,
+   "from_m": 1640,
+   "to_m": 1791,
+   "a": [
+    46.65518,
+    12.41944
+   ],
+   "b": [
+    46.65143,
+    12.415
+   ]
+  },
+  {
+   "name": "Stiergarten - Orto del Toro, Stiergarten, Orto del Toro",
+   "ref": "40",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 524,
+   "from_m": 1669,
+   "to_m": 1717,
+   "a": [
+    46.69687,
+    12.37522
+   ],
+   "b": [
+    46.69807,
+    12.38186
+   ]
+  },
+  {
+   "name": "Übungslift",
+   "ref": "15",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 518,
+   "from_m": 1926,
+   "to_m": 2045,
+   "a": [
+    46.71961,
+    12.35593
+   ],
+   "b": [
+    46.71683,
+    12.36138
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 452,
+   "from_m": 1343,
+   "to_m": 1399,
+   "a": [
+    46.68526,
+    12.36691
+   ],
+   "b": [
+    46.68283,
+    12.37165
+   ]
+  },
+  {
+   "name": "Waldheim II",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 448,
+   "from_m": 1312,
+   "to_m": 1392,
+   "a": [
+    46.69634,
+    12.3539
+   ],
+   "b": [
+    46.69395,
+    12.34918
+   ]
+  },
+  {
+   "name": "Waldheim I",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 448,
+   "from_m": 1312,
+   "to_m": 1392,
+   "a": [
+    46.69629,
+    12.35396
+   ],
+   "b": [
+    46.69391,
+    12.34923
+   ]
+  },
+  {
+   "name": "12 - Hahnspiel - Gallo Cedrone, Hahnspiel, Gallo Cedrone",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 416,
+   "from_m": 2099,
+   "to_m": 2200,
+   "a": [
+    46.71218,
+    12.37151
+   ],
+   "b": [
+    46.71587,
+    12.37234
+   ]
+  },
+  {
+   "name": "Croda Rossa",
+   "ref": "4",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 327,
+   "from_m": 1892,
+   "to_m": 1983,
+   "a": [
+    46.6645,
+    12.37099
+   ],
+   "b": [
+    46.66157,
+    12.37069
+   ]
+  },
+  {
+   "name": "Campo Scuola",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 307,
+   "from_m": 1211,
+   "to_m": 1261,
+   "a": [
+    46.60466,
+    12.47688
+   ],
+   "b": [
+    46.60318,
+    12.47349
+   ]
+  },
+  {
+   "name": "Bruggerleite",
+   "ref": "7",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 288,
+   "from_m": 1350,
+   "to_m": 1435,
+   "a": [
+    46.69064,
+    12.36742
+   ],
+   "b": [
+    46.6917,
+    12.37086
+   ]
+  },
+  {
+   "name": "Ansiei",
+   "ref": "AU 84",
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 210,
+   "from_m": 859,
+   "to_m": 902,
+   "a": [
+    46.55892,
+    12.4193
+   ],
+   "b": [
+    46.5585,
+    12.41663
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 189,
+   "from_m": 1634,
+   "to_m": 1658,
+   "a": [
+    46.65674,
+    12.41466
+   ],
+   "b": [
+    46.65559,
+    12.41648
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 109,
+   "from_m": 1597,
+   "to_m": 1605,
+   "a": [
+    46.64926,
+    12.42912
+   ],
+   "b": [
+    46.64839,
+    12.42979
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 53,
+   "from_m": 1320,
+   "to_m": 1326,
+   "a": [
+    46.69509,
+    12.35412
+   ],
+   "b": [
+    46.69485,
+    12.35351
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 50,
+   "from_m": 1314,
+   "to_m": 1322,
+   "a": [
+    46.69547,
+    12.35438
+   ],
+   "b": [
+    46.69525,
+    12.3538
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 47,
+   "from_m": 1147,
+   "to_m": 1152,
+   "a": [
+    46.73105,
+    12.33014
+   ],
+   "b": [
+    46.73065,
+    12.33034
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 32,
+   "from_m": 1432,
+   "to_m": 1440,
+   "a": [
+    46.68039,
+    12.38155
+   ],
+   "b": [
+    46.68025,
+    12.38119
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 16,
+   "from_m": 1637,
+   "to_m": 1639,
+   "a": [
+    46.65562,
+    12.41944
+   ],
+   "b": [
+    46.65552,
+    12.4193
+   ]
+  }
+ ],
+ "runs": [
+  "1 (None)",
+  "1 - Kreuzberg (intermediate)",
+  "10 Signaue (intermediate)",
+  "10a (easy)",
+  "10b (easy)",
+  "10c Parfal (easy)",
+  "11 - Kristlerhang (intermediate)",
+  "11- Helm Sexten (intermediate)",
+  "11a - Kristlerhang (advanced)",
+  "11a - Kristlerhang (intermediate)",
+  "11b - Hahnspieleck Var. (advanced)",
+  "12a - Training Hahnspiel (intermediate)",
+  "12b (intermediate)",
+  "13 Giro delle Cime, Helm Vierschach - Elmo Versciaco, Helm Vierschach, Elmo Versciaco (intermediate)",
+  "13a Variante \"S\" Versciaco (advanced)",
+  "13b - Raut Vierschach (advanced)",
+  "13c Familienvariante Vierschach (easy)",
+  "14 - Mittelstation (intermediate)",
+  "15 - Übungslift - 15 - Esercizio di sollevamento, 15 - Übungslift, 15 - Esercizio di sollevamento (easy)",
+  "16 - Helm  -  16 - Elmo, 16 - Helm, 16 - Elmo (easy)",
+  "16 - Helm - 16 - Elmo, 16 - Helm, 16 - Elmo (easy)",
+  "16a Giro delle Cime, Helm (easy)",
+  "16a Helm (easy)",
+  "16b Helm II (intermediate)",
+  "16c Steilhang (advanced)",
+  "16d Schuss (advanced)",
+  "16e Direttissima (intermediate)",
+  "18 - Übungshang Raut (easy)",
+  "18;19 Giro delle Cime, I - Skiweg Unesco (easy)",
+  "18a - Skiweg Raut (easy)",
+  "2 - Marc Giradelli (intermediate)",
+  "3 Bad Moos - Rotwand (easy)",
+  "3 Bad Moos - Rotwandwiesen (intermediate)",
+  "3 Giro delle Cime, Bad Moos - Rotwand (easy)",
+  "3a Holzriese I (advanced)",
+  "3b Holzriese II (advanced)",
+  "4 Rotwandwiesen (easy)",
+  "4, 5b Rotwandwiesen, Porzen variante (easy)",
+  "41b (easy)",
+  "4a Rotwandwiesen (intermediate)",
+  "4b (easy)",
+  "5 Giro delle Cime, Porzen (intermediate)",
+  "5 Porzen (intermediate)",
+  "5b Porzen variante (easy)",
+  "6 (easy)",
+  "6b (easy)",
+  "7 - Bruggerleite (easy)",
+  "7a - Verbindung Bruggerleite (easy)",
+  "7b - Verbindung Bruggerleite (easy)",
+  "Alberto Tomba (intermediate)",
+  "Ansiei (easy)",
+  "Campo Scuola (novice)",
+  "Drei Zinnen 41a - Tre Cime 41a, Drei Zinnen 41a, Tre Cime 41a (easy)",
+  "Europa Unita (advanced)",
+  "Fedo (advanced)",
+  "Follina (intermediate)",
+  "Giro delle Cime (None)",
+  "Giro delle Cime (easy)",
+  "Giro delle Cime (intermediate)",
+  "Giro delle Cime, 1 - Kreuzberg (easy)",
+  "Giro delle Cime, 11 - Kristlerhang (intermediate)",
+  "Giro delle Cime, 11- Helm Sexten  -  11 - Elmo Sesto, 11- Helm Sexten, 11 - Elmo Sesto (intermediate)",
+  "Giro delle Cime, 11- Helm Sexten (intermediate)",
+  "Giro delle Cime, 11a - Kristlerhang (intermediate)",
+  "Giro delle Cime, 11c - Hanhspieleck Sexten (intermediate)",
+  "Giro delle Cime, 12 - Hahnspiel  -  12 - Gallo, 12 - Hahnspiel, 12 - Gallo (intermediate)",
+  "Giro delle Cime, 13 - Helm Vierschach - 13 - Elmo Versciaco, 13 - Helm Vierschach, 13 - Elmo Versciaco (intermediate)",
+  "Giro delle Cime, 14 - Mittelstation (intermediate)",
+  "Giro delle Cime, 15 - Übungslift - 15 - Esercizio di sollevamento, 15 - Übungslift, 15 - Esercizio di sollevamento (easy)",
+  "Giro delle Cime, 16 - Helm - 16 - Elmo, 16 - Helm, 16 - Elmo (easy)",
+  "Giro delle Cime, 18 - Übungshang Raut (easy)",
+  "Giro delle Cime, 2 - Marc Giradelli (easy)",
+  "Giro delle Cime, 4b (easy)",
+  "Giro delle Cime, Bad Moos - Rotwandwiesen (easy)",
+  "Giro delle Cime, Bad Moos - Rotwandwiesen (intermediate)",
+  "Giro delle Cime, Campo (easy)",
+  "Giro delle Cime, Campo Scuola (novice)",
+  "Giro delle Cime, Drei Zinnen - Tre Cime, Drei Zinnen, Tre Cime (intermediate)",
+  "Giro delle Cime, I - Skiweg Unesco (easy)",
+  "Giro delle Cime, II - Popera (easy)",
+  "Giro delle Cime, Signaue (intermediate)",
+  "Giro delle Cime, Stiergarten - Orto del Toro, Stiergarten, Orto del Toro (advanced)",
+  "Giro delle Cime, Stiergarten - Orto del Toro, Stiergarten, Orto del Toro (easy)",
+  "Giro delle Cime, Tre Picchi (intermediate)",
+  "II - Popera (easy)",
+  "II - Popera Verlängerung (easy)",
+  "III - Skiweg Kreuzbergpass-Signaue (easy)",
+  "La Varda, II - Popera Verlängerung (easy)",
+  "Malon 1 (intermediate)",
+  "Malon 2 (intermediate)",
+  "Moos-Sexten 41c (easy)",
+  "Pies (intermediate)",
+  "Pra' di guardiani (advanced)",
+  "Stiergarten - Orto del Toro (intermediate)",
+  "Tabiadel (advanced)",
+  "Taiarezze (intermediate)",
+  "Tavella-Valgrande (None)",
+  "Tavella-Valgrande, II - Popera Verlängerung (easy)",
+  "Tre Picchi (intermediate)",
+  "Via Rodolfo Martini (None)"
+ ]
+}

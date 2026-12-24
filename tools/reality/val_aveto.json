@@ -1,0 +1,118 @@
+{
+ "_about": "What was found by hand about Val d'Aveto (winter 2026/27). Sources: data-sources/research/it/out/val_aveto.json",
+ "lifts": {
+  "Rocca d'Aveto - Prato della Cipolla": {
+   "he": "פראטו דלה צ'יפולה",
+   "seats": 2,
+   "bubble": false
+  },
+  "Prato della Cipolla - Monte Bue": {
+   "he": "מונטה בואה",
+   "seats": 2,
+   "bubble": false
+  },
+  "Sciovia Prato Cipolla": {
+   "he": "סקילפט צ'יפולה"
+  },
+  "Tapis Roulant Pista Marco Corvisiero - Seggiovie": {
+   "he": "קורביזיירו"
+  }
+ },
+ "walls": [
+  "#8a7a6a",
+  "#b9ad9c",
+  "#e6dfd2",
+  "#4a362a",
+  "#94908a"
+ ],
+ "roofs": [
+  "#9a948a",
+  "#7f7c78",
+  "#a58c7a",
+  "#6a6c70"
+ ],
+ "palettes": [
+  {
+   "name": "Rocca d'Aveto",
+   "lat": 44.5517,
+   "lon": 9.47,
+   "km": 0.4,
+   "walls": [
+    "#8a7a6a",
+    "#b9ad9c",
+    "#94908a"
+   ],
+   "roofs": [
+    "#9a948a",
+    "#7f7c78",
+    "#a58c7a"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Santo Stefano d'Aveto",
+   "lat": 44.547,
+   "lon": 9.451,
+   "km": 0.6,
+   "walls": [
+    "#e6dfd2",
+    "#b9ad9c",
+    "#94908a"
+   ],
+   "roofs": [
+    "#9a948a",
+    "#7f7c78",
+    "#a58c7a"
+   ],
+   "style": "render"
+  }
+ ],
+ "he": {
+  "Rocca d'Aveto": "רוקה ד'אבטו",
+  "Santo Stefano d'Aveto": "סנטו סטפאנו ד'אבטו"
+ },
+ "places": [
+  {
+   "name": "Rifugio Prato della Cipolla",
+   "he": "רפוג'ו פראטו דלה צ'יפולה",
+   "kind": "food",
+   "lat": 44.5587,
+   "lon": 9.48614
+  },
+  {
+   "name": "Rifugio Monte Bue",
+   "he": "רפוג'ו מונטה בואה",
+   "kind": "food",
+   "lat": 44.55618,
+   "lon": 9.49254
+  },
+  {
+   "name": "Monte Maggiorasca",
+   "he": "מונטה מאג'ורסקה 1804",
+   "kind": "peak",
+   "lat": 44.550748,
+   "lon": 9.489826
+  },
+  {
+   "name": "Monte Bue",
+   "he": "מונטה בואה 1777",
+   "kind": "peak",
+   "lat": 44.555762,
+   "lon": 9.492778
+  },
+  {
+   "name": "Santo Stefano d'Aveto",
+   "he": "סנטו סטפאנו ד'אבטו",
+   "kind": "village",
+   "lat": 44.5471,
+   "lon": 9.4507
+  },
+  {
+   "name": "Rocca d'Aveto",
+   "he": "רוקה ד'אבטו",
+   "kind": "village",
+   "lat": 44.5517,
+   "lon": 9.4706
+  }
+ ]
+}

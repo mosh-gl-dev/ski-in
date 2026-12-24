@@ -1,0 +1,479 @@
+{
+ "_about": "What was found by hand about this space, winter 2026/27. Sources: data-sources/research/it/out/alpe_cimbra.json",
+ "lifts": {
+  "Francolini - Sommo Alto": {
+   "he": "פרנקוליני–סומו אלטו",
+   "colour": "#1c2b49",
+   "station": [
+    "stationBox",
+    "#c08a52"
+   ]
+  },
+  "Val delle Lanze - Costa d'Agra": {
+   "he": "ואל דלה לאנצה–קוסטה ד'אגרה",
+   "bubble": false
+  },
+  "Coston - Monte Coston": {
+   "he": "קוסטון–מונטה קוסטון",
+   "bubble": false
+  },
+  "Serrada - Dosso Martinella": {
+   "he": "סראדה–מרטינלה",
+   "bubble": false
+  },
+  "Laghetto - Virgo Maria": {
+   "he": "לאגטו–וירגו מריה"
+  },
+  "Costa - Moreta": {
+   "he": "קוסטה–מורטה",
+   "bubble": false
+  },
+  "Malga Piovernetta - Monte Pioverna": {
+   "he": "פיוברנטה–מונטה פיוברנה",
+   "bubble": false
+  },
+  "Fondo Piccolo - Plaut": {
+   "he": "פונדו פיקולו–פלאוט",
+   "bubble": false
+  },
+  "Fondo Grande - Sommo Alto": {
+   "he": "פונדו גראנדה–סומו אלטו",
+   "bubble": false
+  },
+  "Fondo Grande - Dosso Martinella": {
+   "he": "פונדו גראנדה–מרטינלה",
+   "bubble": false
+  },
+  "Malga Ortesino - Sommo Alto": {
+   "he": "אורטזינו–סומו אלטו",
+   "bubble": false
+  },
+  "Virgo Maria - Vezzena": {
+   "he": "וצנה–וירגו מריה"
+  },
+  "Tablat": {
+   "he": "טבלאט"
+  },
+  "Malga Piovernetta - Termental": {
+   "he": "פיוברנטה–טרמנטל",
+   "bubble": false
+  },
+  "Laghetto - Ust": {
+   "he": "לאגטו–אוסט"
+  },
+  "Fondo Piccolo - Cargaore": {
+   "he": "קרגאורה",
+   "bubble": false
+  },
+  "Baby Coston": {
+   "he": "בייבי קוסטון"
+  },
+  "Rivetta": {
+   "he": "ריבטה"
+  },
+  "Passo Coe - Plaut": {
+   "he": "פאסו קואה–פלאוט",
+   "bubble": false
+  },
+  "Fondo Piccolo - Cengio Rosso": {
+   "he": "צ'נג'ו רוסו",
+   "bubble": false
+  },
+  "Fiorentini": {
+   "he": "פיורנטיני"
+  },
+  "Fondo Piccolo - Cima Spill": {
+   "he": "צ'ימה ספיל",
+   "bubble": false
+  },
+  "Fondo Piccolo - Trugalait": {
+   "he": "טרוגלאיט",
+   "bubble": false
+  },
+  "Ust": {
+   "he": "אוסט"
+  },
+  "Sonneck": {
+   "he": "זונק"
+  },
+  "Tre Sassi - Monte Coston": {
+   "he": "טרה סאסי",
+   "bubble": false
+  },
+  "Baby Fondo Grande": {
+   "he": "בייבי פונדו גראנדה"
+  },
+  "Collegamento Ortesino - Moreta": {
+   "he": "אורטזינו–מורטה"
+  },
+  "Costa - Dosso della Madonna": {
+   "he": "דוסו דלה מדונה",
+   "bubble": false
+  },
+  "Slittinovia": {
+   "he": "מסלול המזחלות"
+  },
+  "Baby Fondo Piccolo": {
+   "he": "בייבי פונדו פיקולו"
+  },
+  "Baby Passo Coe": {
+   "he": "בייבי פאסו קואה"
+  },
+  "Basson": {
+   "he": "באסון"
+  },
+  "Baby Costa": {
+   "he": "בייבי קוסטה"
+  },
+  "Villaggio": {
+   "he": "וילאג'ו"
+  },
+  "Baby Serrada": {
+   "he": "בייבי סראדה"
+  },
+  "Campo Scuola Fondo Grande": {
+   "he": "שטח לימוד פונדו גראנדה"
+  },
+  "Lago": {
+   "he": "לאגו"
+  },
+  "Cisk": {
+   "he": "צ'יסק"
+  },
+  "Penner": {
+   "he": "פנר"
+  },
+  "Vesan": {
+   "he": "וזאן"
+  },
+  "Lait": {
+   "he": "לאיט"
+  }
+ },
+ "walls": [
+  "#f0ece2",
+  "#e8d9b8",
+  "#e6c98a",
+  "#f0c419",
+  "#d9c6a8",
+  "#ecd3c4",
+  "#a89a80",
+  "#6b4a33"
+ ],
+ "roofs": [
+  "#8b8780",
+  "#77736d",
+  "#a8674b",
+  "#b5744f",
+  "#6a6661"
+ ],
+ "palettes": [
+  {
+   "name": "Folgaria centre",
+   "lat": 45.9155,
+   "lon": 11.172,
+   "km": 0.75,
+   "walls": [
+    "#f0ece2",
+    "#e8d9b8",
+    "#e6c98a",
+    "#d98a3d",
+    "#cfdde0",
+    "#ecd3c4",
+    "#bdb3a2"
+   ],
+   "roofs": [
+    "#a8674b",
+    "#b5744f",
+    "#8b8780",
+    "#77736d"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Costa di Folgaria",
+   "lat": 45.92,
+   "lon": 11.189,
+   "km": 0.45,
+   "walls": [
+    "#f0ece2",
+    "#e9d3b2",
+    "#e3c08a",
+    "#d9c6a8",
+    "#6b4a33"
+   ],
+   "roofs": [
+    "#a8674b",
+    "#8b8780",
+    "#b5744f",
+    "#77736d"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Serrada",
+   "lat": 45.8915,
+   "lon": 11.1535,
+   "km": 0.45,
+   "walls": [
+    "#f0ece2",
+    "#e8d9b8",
+    "#e0b98a",
+    "#d9c6a8"
+   ],
+   "roofs": [
+    "#a8674b",
+    "#b5744f",
+    "#8b8780",
+    "#77736d"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Fondo Piccolo",
+   "lat": 45.8825,
+   "lon": 11.1985,
+   "km": 0.2,
+   "walls": [
+    "#a8663a",
+    "#b87945",
+    "#d9cdb8",
+    "#8a5a38"
+   ],
+   "roofs": [
+    "#77736d",
+    "#8b8780"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Luserna",
+   "lat": 45.9218,
+   "lon": 11.324,
+   "km": 0.45,
+   "walls": [
+    "#f4f2ec",
+    "#ece2cc",
+    "#e5cf9d",
+    "#d9cbb0"
+   ],
+   "roofs": [
+    "#8b8780",
+    "#77736d",
+    "#a8674b"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Lavarone Chiesa",
+   "lat": 45.9413,
+   "lon": 11.2515,
+   "km": 0.25,
+   "walls": [
+    "#f0ece2",
+    "#e8d79f",
+    "#ecdcb0",
+    "#e8d9b8"
+   ],
+   "roofs": [
+    "#77736d",
+    "#8b8780",
+    "#a8674b"
+   ],
+   "style": "render"
+  }
+ ],
+ "places": [
+  {
+   "name": "Sommo Alto",
+   "he": "סומו אלטו 1614",
+   "kind": "landmark",
+   "lat": 45.887,
+   "lon": 11.2008
+  },
+  {
+   "name": "Forte Sommo Alto",
+   "he": "מבצר סומו אלטו",
+   "kind": "landmark",
+   "lat": 45.89186,
+   "lon": 11.20046
+  },
+  {
+   "name": "Rifugio Stella d'Italia",
+   "he": "סטלה ד'איטליה",
+   "kind": "food",
+   "lat": 45.89649,
+   "lon": 11.19504
+  },
+  {
+   "name": "Baita Tonda",
+   "he": "באיטה טונדה",
+   "kind": "food",
+   "lat": 45.88788,
+   "lon": 11.17551
+  },
+  {
+   "name": "Rifugio La Baita",
+   "he": "לה באיטה",
+   "kind": "food",
+   "lat": 45.88202,
+   "lon": 11.19905
+  },
+  {
+   "name": "Malga Ortesino",
+   "he": "מלגה אורטזינו",
+   "kind": "food",
+   "lat": 45.89834,
+   "lon": 11.20532
+  },
+  {
+   "name": "Osteria Coe",
+   "he": "אוסטריה קואה",
+   "kind": "food",
+   "lat": 45.8763,
+   "lon": 11.21782
+  },
+  {
+   "name": "Baita Dos del Gal",
+   "he": "באיטה דוס דל גאל",
+   "kind": "food",
+   "lat": 45.88423,
+   "lon": 11.25648
+  },
+  {
+   "name": "Tana Incantata",
+   "he": "טאנה אינקנטטה",
+   "kind": "food",
+   "lat": 45.95023,
+   "lon": 11.27599
+  },
+  {
+   "name": "Chalet Cimone",
+   "he": "שאלה צ'ימונה",
+   "kind": "food",
+   "lat": 45.95451,
+   "lon": 11.28411
+  },
+  {
+   "name": "Base Tuono",
+   "he": "בסיס הטילים באזה טואונו",
+   "kind": "landmark",
+   "lat": 45.87132,
+   "lon": 11.23185
+  },
+  {
+   "name": "Lago Coe",
+   "he": "אגם קואה",
+   "kind": "landmark",
+   "lat": 45.87174,
+   "lon": 11.22998
+  },
+  {
+   "name": "Forte Belvedere",
+   "he": "מבצר בלוודרה",
+   "kind": "landmark",
+   "lat": 45.92247,
+   "lon": 11.28715
+  },
+  {
+   "name": "Forte Cherle",
+   "he": "מבצר קרלה",
+   "kind": "landmark",
+   "lat": 45.91558,
+   "lon": 11.22934
+  },
+  {
+   "name": "Forte Dosso delle Somme",
+   "he": "מבצר דוסו דלה סומה 1670",
+   "kind": "landmark",
+   "lat": 45.87952,
+   "lon": 11.18828
+  },
+  {
+   "name": "Lago di Lavarone",
+   "he": "אגם לברונה",
+   "kind": "landmark",
+   "lat": 45.93655,
+   "lon": 11.25299
+  },
+  {
+   "name": "Santuario Madonna delle Grazie",
+   "he": "מדונה דלה גראציה",
+   "kind": "landmark",
+   "lat": 45.91358,
+   "lon": 11.1883
+  },
+  {
+   "name": "Cornetto",
+   "he": "קורנטו 2060",
+   "kind": "peak",
+   "lat": 45.94233,
+   "lon": 11.18621
+  },
+  {
+   "name": "Becco di Filadonna",
+   "he": "בקו די פילדונה 2150",
+   "kind": "peak",
+   "lat": 45.96363,
+   "lon": 11.19347
+  }
+ ],
+ "he": {
+  "Folgaria": "פולגריה",
+  "Costa di Folgaria": "קוסטה די פולגריה",
+  "Serrada": "סראדה",
+  "San Sebastiano": "סן סבסטיאנו",
+  "Gionghi": "לברונה ג'ונגי",
+  "Lusérn - Luserna": "לוזרנה",
+  "Bertoldi": "ברטולדי",
+  "Chiesa": "קייזה",
+  "Cappella": "קאפלה",
+  "Carbonare": "קרבונארה",
+  "Fondo Grande": "פונדו גראנדה",
+  "Fondo Piccolo": "פונדו פיקולו",
+  "Francolini": "פרנקוליני",
+  "Lastebasse": "לאסטבאסה",
+  "Pedemonte": "פדמונטה",
+  "Piazza": "פיאצה"
+ },
+ "parts": [
+  {
+   "name": "Folgaria",
+   "he": "פולגריה",
+   "lat": 45.89,
+   "lon": 11.196,
+   "km": 8,
+   "also": [
+    "Fondo Grande",
+    "Serrada",
+    "Costa",
+    "Passo Coe",
+    "פאסו קואה"
+   ]
+  },
+  {
+   "name": "Lavarone",
+   "he": "לברונה",
+   "lat": 45.9525,
+   "lon": 11.285,
+   "km": 6,
+   "also": [
+    "Bertoldi",
+    "Vezzena",
+    "Luserna",
+    "Lusérn",
+    "לוזרנה"
+   ]
+  },
+  {
+   "name": "Fiorentini",
+   "he": "פיורנטיני",
+   "lat": 45.89,
+   "lon": 11.258,
+   "km": 4,
+   "also": [
+    "Coston"
+   ]
+  }
+ ]
+}

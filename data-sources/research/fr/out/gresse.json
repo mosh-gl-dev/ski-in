@@ -1,0 +1,71 @@
+{
+ "key": "gresse",
+ "status": "open",
+ "status_note": "season 2026/27: 19 December 2026 to 7 March 2027 (official page; in December the opening was put off for lack of snow)",
+ "official_km": 20,
+ "official_lifts": 11,
+ "map_errors": [
+  "Missing in the dossier: the carpet L'Age de Glace with the tubing lane, 44.89231,5.54736 > 44.89256,5.54609 (covered tube seen on the IGN aerial, named on the official map http://gresse-en-vercors.fr/wp-content/uploads/2023/08/Plan-des-pistes-Alpin.jpg)",
+  "The official map draws the children's drag Babar beside the foot of the Blavet drag, south of the road; the dossier has it north of the road near the Pras drags",
+  "The dossier says Bessards, the official map and the lift database say Bessard",
+  "Colours of the named pistes agree with the official map; not in the dossier: L'Aigle (black), La 50eme (red), Cascade Expert (red), Campagnole, Noisettes, Ecureuil, Mini Cascade (green), Grande Cascade, Cascade Family (blue)"
+ ],
+ "signature": [
+  "The east wall of the Vercors right above the pistes: banded pale limestone cliffs with ledges of snow, Grand Veymont 2341 m and Pierre Blanche 2106 m (44.88936,5.52415)",
+  "Oval green snow-making lake 70 x 110 m at the foot of the Blanchon chair, 44.8908,5.5457",
+  "White gravel torrent bed running through the middle of the station, 44.894,5.5445",
+  "Apartment village Les Dolomites: long stepped blocks with very pale metal roofs on a terrace with a pool, 44.9013,5.5548",
+  "Church Saint-Barthelemy, 44.90229,5.56694: grey cement walls, pale corner stones, square tower with four corner pinnacles and a slate spire, about 23 m",
+  "Old two-seat Poma chair of 1979 with a low station of brownish-yellow panels and a window strip, 44.89186,5.54607"
+ ],
+ "facts": [
+  {
+   "about": "Blanchon",
+   "what": "2-seat fixed chair Poma 1979, grey round pylons, low yellow-brown Poma station, no bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-3194.html"
+  },
+  {
+   "about": "lifts and season",
+   "what": "9 drags, 1 chair, 1 carpet, 27 pistes, 19 December 2026 to 7 March 2027",
+   "seen": "text",
+   "url": "https://gresse-en-vercors.fr/domaine-alpin/"
+  },
+  {
+   "about": "L'Age de Glace",
+   "what": "carpet with tubing lane on the official map",
+   "seen": "photo",
+   "url": "http://gresse-en-vercors.fr/wp-content/uploads/2023/08/Plan-des-pistes-Alpin.jpg"
+  },
+  {
+   "about": "carpet",
+   "what": "the carpet runs daily 9 to 16:30 with ticket of its own, winter 2025/26",
+   "seen": "text",
+   "url": "https://gresse-en-vercors.fr/wp-content/uploads/2025/12/GresseHiver26.pdf"
+  },
+  {
+   "about": "Saint-Barthelemy",
+   "what": "grey walls, slate spire with four pinnacles; nave re-roofed in slate in autumn 2024",
+   "seen": "photo",
+   "url": "https://gresse-en-vercors.fr/eglise/"
+  },
+  {
+   "about": "village roofs",
+   "what": "red-brown tiles, some slate, beige and grey rendered houses",
+   "seen": "photo",
+   "url": "https://remontees-mecaniques.net/bdd/reportage-tkd-des-pras-1-2-poma-8986.html"
+  },
+  {
+   "about": "km",
+   "what": "20 km, 27 pistes",
+   "seen": "text",
+   "url": "https://skipower.ski/station/gresse-en-vercors/"
+  },
+  {
+   "about": "Le Sun Valley, Le Chalet, Auberge Buissonniere",
+   "what": "restaurants of the station and the village",
+   "seen": "text",
+   "url": "https://gresse-en-vercors.fr/wp-content/uploads/2025/12/GresseHiver26.pdf"
+  }
+ ]
+}

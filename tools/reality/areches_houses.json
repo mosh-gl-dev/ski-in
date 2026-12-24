@@ -1,0 +1,50 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/fr/out/areches.json); every point checked on the IGN aerial photo and against the IGN building outline",
+ "houses": [
+  {
+   "name": "Residence of Le Planay, north",
+   "lat": 45.67269,
+   "lon": 6.54173,
+   "floors": 4,
+   "wall": "#6b3f2c",
+   "roof": "gable",
+   "roofc": "#8d8f90",
+   "style": "balcony",
+   "tower": null,
+   "bays": 5
+  },
+  {
+   "name": "Residence of Le Planay, by the road",
+   "lat": 45.67187,
+   "lon": 6.54182,
+   "floors": 4,
+   "wall": "#6b3f2c",
+   "roof": "gable",
+   "roofc": "#8d8f90",
+   "style": "balcony",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "Église Saint-Jean-Baptiste, Arêches",
+   "church": true,
+   "lat": 45.68608,
+   "lon": 6.56854,
+   "wall": "#ebe6dc",
+   "roofc": "#787c82",
+   "eaves": 9,
+   "pitch": 0.6,
+   "towers": [
+    {
+     "w": 6,
+     "h": 18,
+     "cap": "double",
+     "caph": 19,
+     "capc": "#5b6170",
+     "lat": 45.68608,
+     "lon": 6.56851
+    }
+   ]
+  }
+ ]
+}

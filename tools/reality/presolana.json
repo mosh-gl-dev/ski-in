@@ -1,0 +1,417 @@
+{
+ "_about": "What was found by hand about this space, winter 2026/27. Sources: data-sources/research/it/out/presolana.json",
+ "lifts": {
+  "Vodala": {
+   "he": "וודאלה"
+  },
+  "Carbonera - Malga Polzone": {
+   "he": "קרבונרה–פולצונה",
+   "colour": "#26282b",
+   "station": [
+    "stationHood",
+    "#3a3e42"
+   ]
+  },
+  "Malga Polzone - Cima Bianca": {
+   "he": "צ'ימה ביאנקה",
+   "station": [
+    "stationHood",
+    "#3a3e42"
+   ]
+  },
+  "Sponda Vaga": {
+   "he": "ספונדה ואגה"
+  },
+  "Plai - Monte Altissimo": {
+   "he": "מונטה אלטיסימו"
+  },
+  "Cima Pora": {
+   "he": "צ'ימה פורה"
+  },
+  "Le Ogne - Plai": {
+   "he": "אוניה–פלאי"
+  },
+  "Costa Gosa": {
+   "he": "קוסטה גוזה"
+  },
+  "Rambasì": {
+   "he": "רמבאזי"
+  },
+  "Le Baite": {
+   "he": "לה באיטה",
+   "kind": "chair",
+   "seats": 4,
+   "bubble": false
+  },
+  "Corne Gemelle - Ferrantino": {
+   "he": "פרנטינו"
+  },
+  "Pian de l'Asen": {
+   "he": "פיאן דה לאזן"
+  },
+  "Duadello": {
+   "he": "דואדלו",
+   "state": "closed"
+  },
+  "Valzelli": {
+   "he": "ולצלי"
+  },
+  "Pagherola": {
+   "he": "פגרולה"
+  },
+  "Larice": {
+   "he": "לאריצ'ה",
+   "bubble": false
+  },
+  "Vaccarizza": {
+   "he": "ואקריצה"
+  },
+  "Cavandola": {
+   "he": "קוונדולה"
+  },
+  "Due Baite": {
+   "he": "דואה באיטה"
+  },
+  "Campo scuola": {
+   "he": "קמפו סקואולה"
+  },
+  "Magnolini": {
+   "he": "מניוליני"
+  },
+  "Capanno": {
+   "he": "קפאנו"
+  },
+  "Donico - Paghera Giogo": {
+   "he": "דוניקו–ג'וגו",
+   "bubble": false
+  },
+  "Termen": {
+   "he": "טרמן"
+  },
+  "Ogne 1": {
+   "he": "אוניה 1",
+   "bubble": false
+  },
+  "Gardena": {
+   "he": "גרדנה",
+   "bubble": false
+  },
+  "Giogo": {
+   "he": "ג'וגו"
+  },
+  "Donico V": {
+   "he": "דוניקו"
+  },
+  "Campo Scuola Termen": {
+   "he": "קמפו סקואולה טרמן"
+  },
+  "Campo Scuola Vareno": {
+   "he": "קמפו סקואולה וארנו"
+  }
+ },
+ "walls": [
+  "#dccf9f",
+  "#e8e0cd",
+  "#b9803f",
+  "#a39a8a",
+  "#9a6b4f",
+  "#6b4a32",
+  "#8a5a3a"
+ ],
+ "roofs": [
+  "#b06a50",
+  "#9c6450",
+  "#5a4a42",
+  "#453b35",
+  "#7d756c"
+ ],
+ "palettes": [
+  {
+   "name": "Borno old centre",
+   "lat": 45.9462,
+   "lon": 10.2025,
+   "km": 0.35,
+   "walls": [
+    "#dccf9f",
+    "#b5866a",
+    "#b9803f",
+    "#e8d99a",
+    "#8f887c",
+    "#cdb58a"
+   ],
+   "roofs": [
+    "#b06a50",
+    "#a8624a",
+    "#8f5f4e"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Montecampione 1200",
+   "lat": 45.8285,
+   "lon": 10.1868,
+   "km": 0.8,
+   "walls": [
+    "#9a6b4f",
+    "#a98263",
+    "#7a5240",
+    "#b48a66"
+   ],
+   "roofs": [
+    "#5f554e",
+    "#6b6058",
+    "#4d443e"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Le Baite, Plan di Montecampione 1800",
+   "lat": 45.83745,
+   "lon": 10.23857,
+   "km": 0.16,
+   "walls": [
+    "#b8733a",
+    "#a9662f",
+    "#c07c42",
+    "#6e4527"
+   ],
+   "roofs": [
+    "#453b35",
+    "#3d342f"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Monte Pora, Malga Alta",
+   "lat": 45.8885,
+   "lon": 10.0935,
+   "km": 0.45,
+   "walls": [
+    "#8b6a4a",
+    "#a58d6f",
+    "#7a5538",
+    "#b7aa96"
+   ],
+   "roofs": [
+    "#4a3d35",
+    "#5a4a40",
+    "#3f3832"
+   ],
+   "style": "timber"
+  }
+ ],
+ "places": [
+  {
+   "name": "Presolana",
+   "he": "פרזולנה 2521",
+   "kind": "peak",
+   "lat": 45.9566,
+   "lon": 10.0555
+  },
+  {
+   "name": "Rifugio Albani",
+   "he": "ריפוג'ו אלבאני",
+   "kind": "food",
+   "lat": 45.96613,
+   "lon": 10.05601
+  },
+  {
+   "name": "Chalet dell'Aquila",
+   "he": "שאלה דל'אקווילה",
+   "kind": "food",
+   "lat": 45.9686,
+   "lon": 10.03927
+  },
+  {
+   "name": "Baita Cima Bianca",
+   "he": "באיטה צ'ימה ביאנקה",
+   "kind": "food",
+   "lat": 45.97118,
+   "lon": 10.04207
+  },
+  {
+   "name": "Rifugio Colere 1600",
+   "he": "ריפוג'ו קולרה 1600",
+   "kind": "food",
+   "lat": 45.98095,
+   "lon": 10.05535
+  },
+  {
+   "name": "Baita Termen",
+   "he": "באיטה טרמן",
+   "kind": "food",
+   "lat": 45.88275,
+   "lon": 10.09442
+  },
+  {
+   "name": "Rifugio Pian de la Palù",
+   "he": "ריפוג'ו פיאן דה לה פאלו",
+   "kind": "food",
+   "lat": 45.87548,
+   "lon": 10.0894
+  },
+  {
+   "name": "Rifugio Magnolini",
+   "he": "ריפוג'ו מניוליני",
+   "kind": "food",
+   "lat": 45.87139,
+   "lon": 10.08202
+  },
+  {
+   "name": "Passo della Presolana",
+   "he": "פאסו דלה פרזולנה 1297",
+   "kind": "landmark",
+   "lat": 45.92921,
+   "lon": 10.09902
+  },
+  {
+   "name": "Statua di Marco Pantani",
+   "he": "פסל מרקו פנטאני",
+   "kind": "landmark",
+   "lat": 45.8363,
+   "lon": 10.23865
+  },
+  {
+   "name": "Laghetto di Montecampione",
+   "he": "אגם מונטקמפיונה",
+   "kind": "landmark",
+   "lat": 45.8269,
+   "lon": 10.18179
+  },
+  {
+   "name": "Baita Altissimo",
+   "he": "באיטה אלטיסימו",
+   "kind": "food",
+   "lat": 45.91443,
+   "lon": 10.17364
+  },
+  {
+   "name": "Rifugio Vodala",
+   "he": "ריפוג'ו וודאלה",
+   "kind": "food",
+   "lat": 45.95799,
+   "lon": 9.97613
+  },
+  {
+   "name": "Panchina gigante Vodala",
+   "he": "הספסל הענק",
+   "kind": "landmark",
+   "lat": 45.95759,
+   "lon": 9.97551
+  },
+  {
+   "name": "Rifugio Mirtillo",
+   "he": "ריפוג'ו מירטילו",
+   "kind": "food",
+   "lat": 46.00889,
+   "lon": 10.00651
+  },
+  {
+   "name": "Rifugio Campel",
+   "he": "ריפוג'ו קמפל",
+   "kind": "food",
+   "lat": 46.01932,
+   "lon": 10.00577
+  }
+ ],
+ "he": {
+  "Colere": "קולרה",
+  "Borno": "בורנו",
+  "Montecampione": "מונטקמפיונה",
+  "Plan di Montecampione": "פלאן די מונטקמפיונה",
+  "Alpiaz": "אלפיאץ",
+  "Lizzola": "ליצולה",
+  "Valbondione": "ולבונדיונה",
+  "Bondione": "בונדיונה",
+  "Spiazzi": "ספיאצי די גרומו",
+  "Boario": "בואריו",
+  "Carbonera": "קרבונרה",
+  "Giogo della Presolana": "ג'וגו דלה פרזולנה",
+  "Cantoniera della Presolana": "קנטוניירה",
+  "Donico": "דוניקו",
+  "Malga Alta di Sotto": "מלגה אלטה",
+  "Malga Alta di Sopra": "מלגה אלטה העליונה",
+  "Ave": "אבה",
+  "Dossi": "דוסי",
+  "Teveno": "טבנו",
+  "Pezzolo": "פצולו",
+  "Erbanno": "ארבאנו",
+  "Artogne": "ארטוניה",
+  "Pian Camuno": "פיאן קמונו",
+  "Rogno": "רוניו"
+ },
+ "parts": [
+  {
+   "name": "Monte Pora – Passo della Presolana",
+   "he": "מונטה פורה – פרזולנה",
+   "lat": 45.888,
+   "lon": 10.095,
+   "km": 5,
+   "also": [
+    "Monte Pora",
+    "Castione della Presolana",
+    "Colle Vareno",
+    "מונטה פורה"
+   ]
+  },
+  {
+   "name": "Colere",
+   "he": "קולרה",
+   "lat": 45.977,
+   "lon": 10.055,
+   "km": 4,
+   "also": [
+    "Colere Infinite Mountain",
+    "Val di Scalve",
+    "ואל די סקאלבה"
+   ]
+  },
+  {
+   "name": "Montecampione",
+   "he": "מונטקמפיונה",
+   "lat": 45.832,
+   "lon": 10.215,
+   "km": 6,
+   "also": [
+    "Plan di Montecampione",
+    "Alpiaz",
+    "Artogne"
+   ]
+  },
+  {
+   "name": "Borno – Monte Altissimo",
+   "he": "בורנו – מונטה אלטיסימו",
+   "lat": 45.927,
+   "lon": 10.178,
+   "km": 4,
+   "also": [
+    "Borno",
+    "Altopiano del Sole"
+   ]
+  },
+  {
+   "name": "Lizzola",
+   "he": "ליצולה",
+   "lat": 46.01,
+   "lon": 10.007,
+   "km": 4,
+   "also": [
+    "Valbondione",
+    "Nuova Lizzola",
+    "ולבונדיונה"
+   ]
+  },
+  {
+   "name": "Spiazzi di Gromo",
+   "he": "ספיאצי די גרומו",
+   "lat": 45.964,
+   "lon": 9.967,
+   "km": 3,
+   "also": [
+    "Spiazzi",
+    "Gromo",
+    "Vodala"
+   ]
+  }
+ ]
+}

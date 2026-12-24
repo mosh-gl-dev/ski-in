@@ -1,0 +1,1298 @@
+{
+ "key": "campiglio",
+ "id": "6c8fcb0d98c2",
+ "title": "Madonna di Campiglio – Folgarida-Marilleva – Pinzolo",
+ "he": "מדונה די קמפיליו – פולגרידה-מרילבה – פינצולו",
+ "km": 118.3,
+ "also": [
+  "Campiglio Dolomiti di Brenta – Folgarida-Marilleva – Pinzolo",
+  "Skiarea Campiglio",
+  "Dolomiti di Brenta",
+  "Val di Sole",
+  "Val Rendena",
+  "Marilleva",
+  "Folgarida",
+  "Campiglio"
+ ],
+ "villages": [
+  "Commezzadura",
+  "Pinzolo"
+ ],
+ "web": "https://www.funiviecampiglio.it/",
+ "middle": [
+  46.24101,
+  10.83409
+ ],
+ "heights_m": [
+  789,
+  2510.9
+ ],
+ "box": {
+  "south": 46.1628,
+  "north": 46.3192,
+  "west": 10.7657,
+  "east": 10.9025
+ },
+ "lifts": [
+  {
+   "name": "Grostè 1 express",
+   "ref": "45",
+   "type": "gondola",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 3294,
+   "from_m": 1641,
+   "to_m": 2078,
+   "a": [
+    46.23673,
+    10.83614
+   ],
+   "b": [
+    46.22625,
+    10.87614
+   ]
+  },
+  {
+   "name": "Daolasa 2",
+   "ref": "26",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 2510,
+   "from_m": 1377,
+   "to_m": 2045,
+   "a": [
+    46.30304,
+    10.83675
+   ],
+   "b": [
+    46.2807,
+    10.83234
+   ]
+  },
+  {
+   "name": "Fortini Express",
+   "ref": "32",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": true,
+   "status": "operating",
+   "m": 2420,
+   "from_m": 1643,
+   "to_m": 2100,
+   "a": [
+    46.23579,
+    10.83631
+   ],
+   "b": [
+    46.25053,
+    10.81321
+   ]
+  },
+  {
+   "name": "Pinzolo Campiglio express II",
+   "ref": "71",
+   "type": "gondola",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 2348,
+   "from_m": 1141,
+   "to_m": 1502,
+   "a": [
+    46.19773,
+    10.81976
+   ],
+   "b": [
+    46.21878,
+    10.82189
+   ]
+  },
+  {
+   "name": "Tulot - Malga Cioca",
+   "ref": "60",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 2292,
+   "from_m": 849,
+   "to_m": 1726,
+   "a": [
+    46.1763,
+    10.77082
+   ],
+   "b": [
+    46.17369,
+    10.80032
+   ]
+  },
+  {
+   "name": "Grostè 2 express",
+   "ref": "46",
+   "type": "gondola",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 2274,
+   "from_m": 2078,
+   "to_m": 2437,
+   "a": [
+    46.22625,
+    10.87614
+   ],
+   "b": [
+    46.21511,
+    10.90088
+   ]
+  },
+  {
+   "name": "Rododendro express",
+   "ref": "48",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 2274,
+   "from_m": 1891,
+   "to_m": 2275,
+   "a": [
+    46.2288,
+    10.86575
+   ],
+   "b": [
+    46.21707,
+    10.88992
+   ]
+  },
+  {
+   "name": "5 Laghi",
+   "ref": "55",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 1951,
+   "from_m": 1522,
+   "to_m": 2064,
+   "a": [
+    46.23031,
+    10.82586
+   ],
+   "b": [
+    46.22621,
+    10.80123
+   ]
+  },
+  {
+   "name": "Panciana",
+   "ref": "20",
+   "type": "gondola",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1897,
+   "from_m": 1440,
+   "to_m": 1878,
+   "a": [
+    46.30195,
+    10.8121
+   ],
+   "b": [
+    46.28602,
+    10.82086
+   ]
+  },
+  {
+   "name": "Daolasa 1",
+   "ref": "25",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 1798,
+   "from_m": 813,
+   "to_m": 1377,
+   "a": [
+    46.31918,
+    10.8362
+   ],
+   "b": [
+    46.30304,
+    10.83675
+   ]
+  },
+  {
+   "name": "Pradalago",
+   "ref": "31",
+   "type": "gondola",
+   "seats": 12,
+   "bubble": null,
+   "status": "operating",
+   "m": 1765,
+   "from_m": 1545,
+   "to_m": 2104,
+   "a": [
+    46.23398,
+    10.82557
+   ],
+   "b": [
+    46.24724,
+    10.81299
+   ]
+  },
+  {
+   "name": "Patascoss",
+   "ref": "57",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1720,
+   "from_m": 1699,
+   "to_m": 2148,
+   "a": [
+    46.22975,
+    10.81862
+   ],
+   "b": [
+    46.22893,
+    10.79631
+   ]
+  },
+  {
+   "name": "Pinzolo - Prà Rodont",
+   "ref": "61",
+   "type": "gondola",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1614,
+   "from_m": 789,
+   "to_m": 1506,
+   "a": [
+    46.16352,
+    10.76571
+   ],
+   "b": [
+    46.16714,
+    10.78599
+   ]
+  },
+  {
+   "name": "Prà Rodont - Doss del Sabion",
+   "ref": "62",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 1614,
+   "from_m": 1499,
+   "to_m": 2097,
+   "a": [
+    46.16743,
+    10.78537
+   ],
+   "b": [
+    46.16736,
+    10.8063
+   ]
+  },
+  {
+   "name": "Genziana Express",
+   "ref": "35",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1532,
+   "from_m": 1778,
+   "to_m": 2161,
+   "a": [
+    46.26417,
+    10.82995
+   ],
+   "b": [
+    46.2564,
+    10.81351
+   ]
+  },
+  {
+   "name": "Folgarida",
+   "ref": "1",
+   "type": "gondola",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1529,
+   "from_m": 1295,
+   "to_m": 1851,
+   "a": [
+    46.30331,
+    10.8589
+   ],
+   "b": [
+    46.29065,
+    10.85121
+   ]
+  },
+  {
+   "name": "Spinale Express",
+   "ref": "37",
+   "type": "gondola",
+   "seats": 12,
+   "bubble": null,
+   "status": "operating",
+   "m": 1526,
+   "from_m": 1513,
+   "to_m": 2098,
+   "a": [
+    46.22841,
+    10.82942
+   ],
+   "b": [
+    46.22324,
+    10.84778
+   ]
+  },
+  {
+   "name": "Ometto",
+   "ref": "13",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 1510,
+   "from_m": 1856,
+   "to_m": 2119,
+   "a": [
+    46.28787,
+    10.8186
+   ],
+   "b": [
+    46.2743,
+    10.81897
+   ]
+  },
+  {
+   "name": "Belvedere",
+   "ref": "2",
+   "type": "gondola",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1484,
+   "from_m": 1354,
+   "to_m": 1849,
+   "a": [
+    46.29885,
+    10.86692
+   ],
+   "b": [
+    46.29067,
+    10.85169
+   ]
+  },
+  {
+   "name": "Orso Bruno",
+   "ref": "7",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 1446,
+   "from_m": 1849,
+   "to_m": 2166,
+   "a": [
+    46.28705,
+    10.81935
+   ],
+   "b": [
+    46.27517,
+    10.82695
+   ]
+  },
+  {
+   "name": "Marilleva 900",
+   "ref": "12",
+   "type": "gondola",
+   "seats": 12,
+   "bubble": false,
+   "status": "operating",
+   "m": 1425,
+   "from_m": 905,
+   "to_m": 1444,
+   "a": [
+    46.31405,
+    10.81254
+   ],
+   "b": [
+    46.30139,
+    10.80976
+   ]
+  },
+  {
+   "name": "Grostè",
+   "ref": "47",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 1354,
+   "from_m": 2252,
+   "to_m": 2511,
+   "a": [
+    46.2189,
+    10.88858
+   ],
+   "b": [
+    46.21113,
+    10.90211
+   ]
+  },
+  {
+   "name": "Puza dai Fò - Monte Grual",
+   "ref": "69",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1340,
+   "from_m": 1660,
+   "to_m": 1958,
+   "a": [
+    46.1874,
+    10.81645
+   ],
+   "b": [
+    46.17537,
+    10.81709
+   ]
+  },
+  {
+   "name": "Nube d'Oro",
+   "ref": "40",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 1331,
+   "from_m": 1772,
+   "to_m": 2100,
+   "a": [
+    46.23516,
+    10.84748
+   ],
+   "b": [
+    46.22322,
+    10.84829
+   ]
+  },
+  {
+   "name": "Malga Grual - Doss del Sabion",
+   "ref": "67",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1291,
+   "from_m": 1780,
+   "to_m": 2095,
+   "a": [
+    46.17799,
+    10.81383
+   ],
+   "b": [
+    46.16755,
+    10.80654
+   ]
+  },
+  {
+   "name": "Marilleva",
+   "ref": "16",
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": false,
+   "status": "operating",
+   "m": 1249,
+   "from_m": 1445,
+   "to_m": 1888,
+   "a": [
+    46.30143,
+    10.81186
+   ],
+   "b": [
+    46.29024,
+    10.81298
+   ]
+  },
+  {
+   "name": "Spolverino",
+   "ref": "3",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1184,
+   "from_m": 1844,
+   "to_m": 2091,
+   "a": [
+    46.28993,
+    10.85165
+   ],
+   "b": [
+    46.28557,
+    10.83761
+   ]
+  },
+  {
+   "name": "Malghette",
+   "ref": "6",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1177,
+   "from_m": 1779,
+   "to_m": 2167,
+   "a": [
+    46.26432,
+    10.83055
+   ],
+   "b": [
+    46.27466,
+    10.82736
+   ]
+  },
+  {
+   "name": "Pinzolo Campiglio express III",
+   "ref": "72",
+   "type": "gondola",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1160,
+   "from_m": 1502,
+   "to_m": 1748,
+   "a": [
+    46.21881,
+    10.82189
+   ],
+   "b": [
+    46.22812,
+    10.81514
+   ]
+  },
+  {
+   "name": "Doss della Pesa",
+   "ref": "18",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1140,
+   "from_m": 1784,
+   "to_m": 2143,
+   "a": [
+    46.28968,
+    10.82019
+   ],
+   "b": [
+    46.28,
+    10.81531
+   ]
+  },
+  {
+   "name": "Pinzolo Campiglio express I",
+   "ref": "70",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 1135,
+   "from_m": 1141,
+   "to_m": 1660,
+   "a": [
+    46.19772,
+    10.81976
+   ],
+   "b": [
+    46.1877,
+    10.81705
+   ]
+  },
+  {
+   "name": "Spinale II",
+   "ref": "38",
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 970,
+   "from_m": 1733,
+   "to_m": 2100,
+   "a": [
+    46.2257,
+    10.83538
+   ],
+   "b": [
+    46.22316,
+    10.84743
+   ]
+  },
+  {
+   "name": "Malga Cioca - Zapel",
+   "ref": "65",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 950,
+   "from_m": 1571,
+   "to_m": 1968,
+   "a": [
+    46.17703,
+    10.79652
+   ],
+   "b": [
+    46.17391,
+    10.80799
+   ]
+  },
+  {
+   "name": "Fossadei - Malga Cioca",
+   "ref": "64",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 886,
+   "from_m": 1483,
+   "to_m": 1758,
+   "a": [
+    46.16909,
+    10.78678
+   ],
+   "b": [
+    46.17054,
+    10.79808
+   ]
+  },
+  {
+   "name": "Mastellina",
+   "ref": "22",
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": false,
+   "status": "operating",
+   "m": 881,
+   "from_m": 1851,
+   "to_m": 2044,
+   "a": [
+    46.28771,
+    10.83268
+   ],
+   "b": [
+    46.27982,
+    10.83186
+   ]
+  },
+  {
+   "name": "Zeledria",
+   "ref": "34",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 876,
+   "from_m": 1942,
+   "to_m": 2095,
+   "a": [
+    46.2512,
+    10.82591
+   ],
+   "b": [
+    46.25082,
+    10.81455
+   ]
+  },
+  {
+   "name": "Nube d'Argento",
+   "ref": "39",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 867,
+   "from_m": 1651,
+   "to_m": 1799,
+   "a": [
+    46.24104,
+    10.84318
+   ],
+   "b": [
+    46.2334,
+    10.84541
+   ]
+  },
+  {
+   "name": "Vigo",
+   "ref": "5",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 849,
+   "from_m": 1962,
+   "to_m": 2161,
+   "a": [
+    46.27882,
+    10.83772
+   ],
+   "b": [
+    46.27554,
+    10.82775
+   ]
+  },
+  {
+   "name": "Vagliana",
+   "ref": "49",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 782,
+   "from_m": 1894,
+   "to_m": 2079,
+   "a": [
+    46.22901,
+    10.86632
+   ],
+   "b": [
+    46.2359,
+    10.8683
+   ]
+  },
+  {
+   "name": "Brenzi",
+   "ref": "4",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 718,
+   "from_m": 1857,
+   "to_m": 2091,
+   "a": [
+    46.28744,
+    10.84657
+   ],
+   "b": [
+    46.28534,
+    10.83775
+   ]
+  },
+  {
+   "name": "Boch",
+   "ref": "41",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 674,
+   "from_m": 1952,
+   "to_m": 2064,
+   "a": [
+    46.22512,
+    10.86229
+   ],
+   "b": [
+    46.22413,
+    10.85365
+   ]
+  },
+  {
+   "name": "Bassetta",
+   "ref": "23",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 560,
+   "from_m": 1962,
+   "to_m": 2090,
+   "a": [
+    46.27986,
+    10.83746
+   ],
+   "b": [
+    46.28488,
+    10.83722
+   ]
+  },
+  {
+   "name": "Sghirlat",
+   "ref": "21",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 485,
+   "from_m": 1879,
+   "to_m": 1964,
+   "a": [
+    46.28647,
+    10.8222
+   ],
+   "b": [
+    46.28259,
+    10.82506
+   ]
+  },
+  {
+   "name": "Miramonti",
+   "ref": "56",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 405,
+   "from_m": 1551,
+   "to_m": 1728,
+   "a": [
+    46.23262,
+    10.82413
+   ],
+   "b": [
+    46.23207,
+    10.81893
+   ]
+  },
+  {
+   "name": "Grual - Zapel",
+   "ref": "66",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 381,
+   "from_m": 1888,
+   "to_m": 1968,
+   "a": [
+    46.17258,
+    10.81255
+   ],
+   "b": [
+    46.17391,
+    10.80799
+   ]
+  },
+  {
+   "name": "Larici",
+   "ref": "33",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 371,
+   "from_m": 1930,
+   "to_m": 2006,
+   "a": [
+    46.24945,
+    10.82597
+   ],
+   "b": [
+    46.24995,
+    10.82121
+   ]
+  },
+  {
+   "name": "Pancugolo",
+   "ref": "58",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 370,
+   "from_m": 1875,
+   "to_m": 2087,
+   "a": [
+    46.23063,
+    10.80926
+   ],
+   "b": [
+    46.23207,
+    10.80492
+   ]
+  },
+  {
+   "name": "Grual - Monte Grual",
+   "ref": "68",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 366,
+   "from_m": 1884,
+   "to_m": 1958,
+   "a": [
+    46.173,
+    10.81352
+   ],
+   "b": [
+    46.17508,
+    10.8172
+   ]
+  },
+  {
+   "name": "Bamby",
+   "ref": "8",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 360,
+   "from_m": 1848,
+   "to_m": 1874,
+   "a": [
+    46.29002,
+    10.85156
+   ],
+   "b": [
+    46.28868,
+    10.8473
+   ]
+  },
+  {
+   "name": "Doss della Pesa",
+   "ref": "19",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 335,
+   "from_m": 2054,
+   "to_m": 2138,
+   "a": [
+    46.28319,
+    10.81703
+   ],
+   "b": [
+    46.28034,
+    10.81564
+   ]
+  },
+  {
+   "name": "Biancaneve",
+   "ref": "15",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 297,
+   "from_m": 1430,
+   "to_m": 1484,
+   "a": [
+    46.30147,
+    10.8083
+   ],
+   "b": [
+    46.29891,
+    10.80938
+   ]
+  },
+  {
+   "name": "Malghet Aut - 2",
+   "ref": "10",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 266,
+   "from_m": 1873,
+   "to_m": 1918,
+   "a": [
+    46.2891,
+    10.84709
+   ],
+   "b": [
+    46.28983,
+    10.84381
+   ]
+  },
+  {
+   "name": "Malghet Aut - 1",
+   "ref": "9",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 264,
+   "from_m": 1873,
+   "to_m": 1918,
+   "a": [
+    46.28915,
+    10.8471
+   ],
+   "b": [
+    46.28987,
+    10.84383
+   ]
+  },
+  {
+   "name": "Albaré",
+   "ref": "14",
+   "type": "gondola",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 252,
+   "from_m": 1362,
+   "to_m": 1434,
+   "a": [
+    46.30441,
+    10.8117
+   ],
+   "b": [
+    46.30216,
+    10.81197
+   ]
+  },
+  {
+   "name": "Tapis Roulant Grostè Express - Fortini",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 134,
+   "from_m": 1646,
+   "to_m": 1650,
+   "a": [
+    46.23633,
+    10.83666
+   ],
+   "b": [
+    46.23675,
+    10.83503
+   ]
+  },
+  {
+   "name": "Fiocco di neve",
+   "ref": "63",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 125,
+   "from_m": 1484,
+   "to_m": 1499,
+   "a": [
+    46.1688,
+    10.78591
+   ],
+   "b": [
+    46.16771,
+    10.78554
+   ]
+  },
+  {
+   "name": "Biancaneve",
+   "ref": "73",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 90,
+   "from_m": 1507,
+   "to_m": 1514,
+   "a": [
+    46.16567,
+    10.78682
+   ],
+   "b": [
+    46.16648,
+    10.78693
+   ]
+  },
+  {
+   "name": "Campo primi passi",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 43,
+   "from_m": 1452,
+   "to_m": 1457,
+   "a": [
+    46.30105,
+    10.81043
+   ],
+   "b": [
+    46.30081,
+    10.81087
+   ]
+  },
+  {
+   "name": "Campo primi passi 2",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 42,
+   "from_m": 1458,
+   "to_m": 1463,
+   "a": [
+    46.30073,
+    10.81094
+   ],
+   "b": [
+    46.30046,
+    10.81132
+   ]
+  },
+  {
+   "name": "Tapis Roulant",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 33,
+   "from_m": 2043,
+   "to_m": 2048,
+   "a": [
+    46.28035,
+    10.83268
+   ],
+   "b": [
+    46.28061,
+    10.83289
+   ]
+  }
+ ],
+ "runs": [
+  "1 Nera Folgarida (advanced)",
+  "10 Malghette (intermediate)",
+  "100 Tulot (advanced)",
+  "100 Tulot (easy)",
+  "101 Rododendro (intermediate)",
+  "102 Competition (advanced)",
+  "103 Grual Nera (advanced)",
+  "104 Grual Rossa (intermediate)",
+  "105 Valagola (intermediate)",
+  "106 Mandrel (intermediate)",
+  "107 Cioca 1 (intermediate)",
+  "108 Cioca 2 (intermediate)",
+  "109 Fossadei (easy)",
+  "11 Orso Bruno (easy)",
+  "11, 20 Orso Bruno, Doss della Pesa (easy)",
+  "110 Campo Scuola (easy)",
+  "111 Clump (easy)",
+  "112 Brenta (intermediate)",
+  "113 Variante Rododendro - Cioca 2 (advanced)",
+  "114 Skiweg Fossadei - Rododendro (easy)",
+  "115 Variante Rododendro - Fossadei (easy)",
+  "117 Variante Tulot (advanced)",
+  "118 Skiweg Fossadei - Cioca 2 (easy)",
+  "119 Campo Primi Passi (novice)",
+  "12 Busa del Vigo (intermediate)",
+  "12, 7 Busa del Vigo, Panoramica (easy)",
+  "13 Skiweg Brenzi (easy)",
+  "14 Malghet Aut 1 (easy)",
+  "14 Malghet Aut 2 (easy)",
+  "15 Casina (easy)",
+  "16 Mastellina (easy)",
+  "18 Skiweg Malghet Aut (easy)",
+  "2 Azzurra (easy)",
+  "20 Doss della Pesa (intermediate)",
+  "21 Doss della Pesa facile (easy)",
+  "22 Sghirlat (easy)",
+  "23 Panciana (intermediate)",
+  "24 Skiweg Panciana (easy)",
+  "25 Orti (advanced)",
+  "26 Nera Marilleva (advanced)",
+  "27 Biancaneve (easy)",
+  "28 Skiweg Albarè (easy)",
+  "29 Ometto 1 (easy)",
+  "3 Belvedere (easy)",
+  "3 Belvedere (intermediate)",
+  "30 Ometto 2 (easy)",
+  "31 Campo Primi Passi (easy)",
+  "32 Mastellissima (intermediate)",
+  "34 Bamby (easy)",
+  "35 Skiweg Orti (easy)",
+  "36 Skiweg Mastellissima (intermediate)",
+  "37 Little Grizzly (advanced)",
+  "39 Skiweg Malghetto (easy)",
+  "4 Spolverino (intermediate)",
+  "45 Genziana (intermediate)",
+  "46 Genziana bassa (intermediate)",
+  "47 Variante Genziana (intermediate)",
+  "48 Fiocco di neve (intermediate)",
+  "48, 49 Fiocco di neve, Zeledria (easy)",
+  "49 Zeledria (easy)",
+  "49, 46 Zeledria, Genziana bassa (easy)",
+  "5 Provetti (advanced)",
+  "50 (50) Pradalago Facile (easy)",
+  "50 Pradalago facile (easy)",
+  "51 Larici (easy)",
+  "52 Pradalago provetti (intermediate)",
+  "53 Pradalago diretta (intermediate)",
+  "54 Malga Zeledria - Fortini (easy)",
+  "55 (55) Belvedere (easy)",
+  "55 Belvedere (easy)",
+  "56 (56) Skiweg Campiglio (easy)",
+  "56 Skiweg Campiglio (easy)",
+  "57 Amazzonia (advanced)",
+  "6 Malghetto (easy)",
+  "60 Graffer (easy)",
+  "61 Corna Rossa (intermediate)",
+  "63 Cima Grostè (intermediate)",
+  "64 Lame (intermediate)",
+  "64, 65 Lame, Vagliana (intermediate)",
+  "65 Vagliana (intermediate)",
+  "66 Pozza vecia (easy)",
+  "7 Panoramica (easy)",
+  "70 (70) Spinale Direttissima (advanced)",
+  "70 Spinale Direttissima (advanced)",
+  "71 Boch (easy)",
+  "72 Variante Boch (intermediate)",
+  "73 Spinale diretta (intermediate)",
+  "74 Nube d'oro (advanced)",
+  "74, 73 Nube d'oro, Spinale diretta (intermediate)",
+  "75 Variante marchi (advanced)",
+  "76 Nube d'argento (easy)",
+  "77 Fortini (intermediate)",
+  "78 Skiweg Fortini (easy)",
+  "79 Grotte (easy)",
+  "8 Brenzi (intermediate)",
+  "80 Gendarme (easy)",
+  "81 Montagnoli (easy)",
+  "85 (85) 5 Laghi (easy)",
+  "85 5 Laghi (easy)",
+  "86 5 Laghi Variante 1 (advanced)",
+  "87 Canalino 5 Laghi (advanced)",
+  "88 Fis 3 TRE (intermediate)",
+  "88, 89 Fis 3 TRE, Nambino (intermediate)",
+  "89 Nambino (intermediate)",
+  "9 Delle Rocce (easy)",
+  "90 Pancugolo (advanced)",
+  "91 Miramonti (advanced)",
+  "92 Skiweg Patascoss (easy)",
+  "93 Centenario (intermediate)",
+  "94 Patascoss (intermediate)",
+  "Campo Primi passi (novice)",
+  "Campo primi passi (novice)",
+  "Doss della Pesa / Ometto (intermediate)",
+  "Nera Folgarida (advanced)",
+  "Plaza (None)",
+  "Rododendro (intermediate)",
+  "Snowpark Marilleva Val Panciana (None)",
+  "junction (easy)"
+ ]
+}

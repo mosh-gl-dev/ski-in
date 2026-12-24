@@ -1,0 +1,181 @@
+{
+ "_about": "La Colmiane (Valdeblore): official piste map of the 2026/27 pages, air photo of the hill, tourist office and the church of Saint-Dalmas seen on photos. Sources: data-sources/research/fr/out/colmiane.json",
+ "lifts": {
+  "Pic": {
+   "he": "פיק"
+  },
+  "Conquet": {
+   "he": "קונקה"
+  },
+  "Col": {
+   "he": "קול"
+  },
+  "Banane": {
+   "he": "בננה"
+  },
+  "Jardin d'Enfants (ESF)": {
+   "he": "גן הילדים"
+  }
+ },
+ "walls": [
+  "#e4d6b8",
+  "#d8c49c",
+  "#6a3a20",
+  "#8a5636",
+  "#a89a80",
+  "#efe8da"
+ ],
+ "roofs": [
+  "#b8b4a8",
+  "#9aa4ac",
+  "#6a6560",
+  "#8a5044",
+  "#a03030"
+ ],
+ "palettes": [
+  {
+   "name": "La Colmiane, blocks",
+   "lat": 44.0716,
+   "lon": 7.2226,
+   "km": 0.22,
+   "walls": [
+    "#e4d6b8",
+    "#d8c49c",
+    "#e8dcc4"
+   ],
+   "roofs": [
+    "#b8b4a8",
+    "#a8a498",
+    "#9aa4ac"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "La Colmiane, chalets",
+   "lat": 44.0724,
+   "lon": 7.224,
+   "km": 0.5,
+   "walls": [
+    "#6a3a20",
+    "#8a5636",
+    "#e4d6b8",
+    "#efe8da"
+   ],
+   "roofs": [
+    "#6a6560",
+    "#8a5044",
+    "#7a4a3c"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Saint-Dalmas",
+   "lat": 44.0667,
+   "lon": 7.203,
+   "km": 0.45,
+   "walls": [
+    "#a89a80",
+    "#d8c8a8",
+    "#c8b490",
+    "#efe8da",
+    "#8a5636"
+   ],
+   "roofs": [
+    "#8a6a5c",
+    "#8a5044",
+    "#9aa4ac",
+    "#6a6560"
+   ],
+   "style": "render",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "Pic de la Colmiane",
+   "he": "פיק דה לה קולמיאן 1800",
+   "kind": "peak",
+   "lat": 44.05814,
+   "lon": 7.21827
+  },
+  {
+   "name": "Le Conquet",
+   "he": "לה קונקה 1776",
+   "kind": "peak",
+   "lat": 44.06458,
+   "lon": 7.2345
+  },
+  {
+   "name": "Col Saint-Martin",
+   "he": "קול סן-מרטן 1500",
+   "kind": "landmark",
+   "lat": 44.07096,
+   "lon": 7.22137
+  },
+  {
+   "name": "Col de Colmiane",
+   "he": "קול דה קולמיאן 1641",
+   "kind": "landmark",
+   "lat": 44.06038,
+   "lon": 7.22833
+  },
+  {
+   "name": "La Colmiane",
+   "he": "לה קולמיאן",
+   "kind": "village",
+   "lat": 44.0712,
+   "lon": 7.2224
+  },
+  {
+   "name": "Office de tourisme de La Colmiane",
+   "he": "לשכת התיירות",
+   "kind": "landmark",
+   "lat": 44.07066,
+   "lon": 7.22226
+  },
+  {
+   "name": "Chez Frankie",
+   "he": "שה פרנקי",
+   "kind": "food",
+   "lat": 44.07117,
+   "lon": 7.22286
+  },
+  {
+   "name": "La Barquette",
+   "he": "לה ברקט",
+   "kind": "food",
+   "lat": 44.07114,
+   "lon": 7.22304
+  },
+  {
+   "name": "Colmiane Forest",
+   "he": "פארק החבלים",
+   "kind": "landmark",
+   "lat": 44.07022,
+   "lon": 7.22125
+  },
+  {
+   "name": "Saint-Dalmas",
+   "he": "סן-דלמס",
+   "kind": "village",
+   "lat": 44.0671,
+   "lon": 7.2025
+  },
+  {
+   "name": "Baus de la Frema",
+   "he": "באוס דה לה פרמה 2246",
+   "kind": "peak",
+   "lat": 44.08366,
+   "lon": 7.21901
+  }
+ ],
+ "he": {
+  "La Colmiane": "לה קולמיאן",
+  "Valdeblore": "ולדבלור",
+  "Saint-Martin-Vésubie": "סן-מרטן-וזובי",
+  "Saint-Dalmas": "סן-דלמס"
+ },
+ "crowds": []
+}

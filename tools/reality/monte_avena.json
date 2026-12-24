@@ -1,0 +1,97 @@
+{
+ "_about": "What was found by hand about this space, winter 2026/27. Sources: data-sources/research/it/out/monte_avena.json",
+ "lifts": {
+  "Monte Avena - Campon 1": {
+   "he": "קמפון 1"
+  },
+  "Monte Avena - Baby": {
+   "he": "בייבי מונטה אוונה"
+  }
+ },
+ "walls": [
+  "#efe6cf",
+  "#e6cf8e",
+  "#d8d0c0",
+  "#b9b1a2",
+  "#f2eee4"
+ ],
+ "roofs": [
+  "#8f5f48",
+  "#6a6866",
+  "#8c9194"
+ ],
+ "palettes": [
+  {
+   "name": "Croce d'Aune",
+   "lat": 46.0622,
+   "lon": 11.8298,
+   "km": 0.5,
+   "walls": [
+    "#efe6cf",
+    "#f2eee4",
+    "#e6cf8e",
+    "#b9b1a2"
+   ],
+   "roofs": [
+    "#6a6866",
+    "#8c9194",
+    "#8f5f48"
+   ],
+   "style": "render"
+  }
+ ],
+ "places": [
+  {
+   "name": "Monte Avena",
+   "he": "מונטה אוונה 1454",
+   "kind": "peak",
+   "lat": 46.03126,
+   "lon": 11.82253
+  },
+  {
+   "name": "Malga Campet",
+   "he": "מלגה קמפט",
+   "kind": "food",
+   "lat": 46.03273,
+   "lon": 11.82716
+  },
+  {
+   "name": "Col de Gnao",
+   "he": "קול דה נאו",
+   "kind": "food",
+   "lat": 46.04905,
+   "lon": 11.80753
+  },
+  {
+   "name": "Passo Croce d'Aune",
+   "he": "פאסו קרוצ'ה ד'אונה 1011",
+   "kind": "landmark",
+   "lat": 46.0618,
+   "lon": 11.83008
+  },
+  {
+   "name": "Croce d'Avena",
+   "he": "צלב אוונה",
+   "kind": "landmark",
+   "lat": 46.0303,
+   "lon": 11.81384
+  },
+  {
+   "name": "Croce d'Aune",
+   "he": "קרוצ'ה ד'אונה",
+   "kind": "village",
+   "lat": 46.06203,
+   "lon": 11.82957
+  }
+ ],
+ "he": {
+  "Croce d'Aune": "קרוצ'ה ד'אונה",
+  "Pedavena": "פדבנה",
+  "Feltre": "פלטרה",
+  "Fonzaso": "פונצאזו",
+  "Salzen": "סלצן",
+  "Sovramonte": "סובראמונטה"
+ },
+ "parts": [],
+ "crowds": []
+}

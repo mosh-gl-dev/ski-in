@@ -1,0 +1,357 @@
+{
+ "_about": "Valloire - Valmeinier (Galibier-Thabor): what was seen on photos, on the aerial and in the news. Sources: data-sources/research/fr/out/valloire.json",
+ "lifts": {
+  "TSD4 Inversins": {
+   "he": "אנברסן",
+   "station": [
+    "stationHood",
+    "#e4e6e6"
+   ]
+  },
+  "TSD Montissot": {
+   "he": "מונטיסו",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#b0743a"
+   ]
+  },
+  "TSD6 Jeux": {
+   "he": "ז'ה",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#25272b"
+   ]
+  },
+  "Grandes Drozes": {
+   "he": "גראנד דרוז",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#a03d28"
+   ]
+  },
+  "TCD8 Crêt de la Brive": {
+   "he": "קרה דה לה בריב",
+   "colour": "#d6d9d9",
+   "station": [
+    "stationBox",
+    "#6b6d70"
+   ]
+  },
+  "Cornafond": {
+   "he": "קורנאפון",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#b0763f"
+   ]
+  },
+  "Brive 2": {
+   "he": "בריב 2",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#8a5a33"
+   ]
+  },
+  "TSF4 Roi": {
+   "he": "רואה",
+   "station": [
+    "stationHood",
+    "#e2e4e3"
+   ]
+  },
+  "TSF4 Gros Crey": {
+   "he": "גרו קריי"
+  },
+  "TCD Sétaz": {
+   "he": "סטאז",
+   "colour": "#c4222c",
+   "station": [
+    "stationBox",
+    "#232930"
+   ]
+  },
+  "Sandonière": {
+   "he": "סנדונייר",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#1d2025"
+   ]
+  },
+  "TKD1 Grand Plateau": {
+   "he": "גראן פלאטו"
+  },
+  "Moneul": {
+   "he": "מונל"
+  },
+  "Verneys": {
+   "he": "ורניי",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#c3a987"
+   ]
+  },
+  "Plan Palais 1": {
+   "he": "פלאן פאלה 1"
+  },
+  "Plan Palais 2": {
+   "he": "פלאן פאלה 2"
+  },
+  "Lac de la Vieille": {
+   "he": "לאק דה לה ויי"
+  },
+  "Crête": {
+   "he": "קרט"
+  },
+  "Moulin Benjamin": {
+   "he": "מולן בנז'מן"
+  },
+  "Château Ripaille": {
+   "he": "שאטו ריפאי"
+  },
+  "Arméra": {
+   "he": "ארמרה"
+  },
+  "TSF4 Pré Aynard": {
+   "he": "פרה אינאר"
+  },
+  "Girodière": {
+   "he": "ז'ירודייר"
+  },
+  "Thimel": {
+   "he": "טימל"
+  },
+  "Séa": {
+   "he": "סאה"
+  },
+  "Casses": {
+   "he": "קאס"
+  }
+ },
+ "walls": [
+  "#e3d8c2",
+  "#cbb996",
+  "#8a5734",
+  "#b9a88c",
+  "#a5693f",
+  "#6b4430",
+  "#d8b48c"
+ ],
+ "roofs": [
+  "#6f7479",
+  "#8a8c8c",
+  "#7a6a5e",
+  "#a39a8d",
+  "#9fa8a6"
+ ],
+ "palettes": [
+  {
+   "name": "Valloire",
+   "lat": 45.1645,
+   "lon": 6.429,
+   "km": 0.55,
+   "walls": [
+    "#e3d8c2",
+    "#8a5734",
+    "#cbb996",
+    "#6b4430",
+    "#b9a88c",
+    "#efe8da"
+   ],
+   "roofs": [
+    "#6f7479",
+    "#8a8c8c",
+    "#7a6a5e",
+    "#9fa8a6"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Valloire, the chalets on the east slope",
+   "lat": 45.1645,
+   "lon": 6.4345,
+   "km": 0.3,
+   "walls": [
+    "#8f5c36",
+    "#d8c8a8",
+    "#7a4a2e",
+    "#a9733f"
+   ],
+   "roofs": [
+    "#73777a",
+    "#8d8d89",
+    "#5f6264"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Les Verneys",
+   "lat": 45.147,
+   "lon": 6.419,
+   "km": 0.35,
+   "walls": [
+    "#dccdb2",
+    "#9a6a42",
+    "#b7a78c",
+    "#7c5136"
+   ],
+   "roofs": [
+    "#6b6f74",
+    "#858789",
+    "#7d6d60"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Valmeinier 1800",
+   "lat": 45.1735,
+   "lon": 6.495,
+   "km": 0.42,
+   "walls": [
+    "#cda27c",
+    "#a5693f",
+    "#e0c8a4",
+    "#8a5331",
+    "#d8b48c"
+   ],
+   "roofs": [
+    "#a39a8d",
+    "#b1a99c",
+    "#8f877b"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Valmeinier 1500",
+   "lat": 45.1855,
+   "lon": 6.4812,
+   "km": 0.4,
+   "walls": [
+    "#d9cdb6",
+    "#b9ab93",
+    "#8b5d3c",
+    "#c9b899"
+   ],
+   "roofs": [
+    "#787b7d",
+    "#8f908d",
+    "#6d655d"
+   ],
+   "style": "render"
+  }
+ ],
+ "places": [
+  {
+   "name": "Église Notre-Dame-de-l'Assomption",
+   "he": "כנסיית ואלואר · חזית צהובה מהמאה ה-17",
+   "kind": "landmark",
+   "lat": 45.16538,
+   "lon": 6.42937
+  },
+  {
+   "name": "Crey du Quart",
+   "he": "קריי דו קאר 2530",
+   "kind": "peak",
+   "lat": 45.15905,
+   "lon": 6.47104
+  },
+  {
+   "name": "La Sandonière, la terrasse",
+   "he": "מרפסת התצפית סנדונייר 2750",
+   "kind": "landmark",
+   "lat": 45.1702,
+   "lon": 6.533
+  },
+  {
+   "name": "Pointe de la Sandonière",
+   "he": "פואנט דה לה סנדונייר 2925",
+   "kind": "peak",
+   "lat": 45.16986,
+   "lon": 6.53742
+  },
+  {
+   "name": "Lac de la Vieille",
+   "he": "לאק דה לה ויי · האגם הטורקיז",
+   "kind": "landmark",
+   "lat": 45.1598,
+   "lon": 6.46165
+  },
+  {
+   "name": "Alp de Zélie",
+   "he": "אלפ דה זלי · מסעדה בראש הרכבל",
+   "kind": "food",
+   "lat": 45.16155,
+   "lon": 6.45156
+  },
+  {
+   "name": "L'Edelweiss",
+   "he": "אדלווייס · מסעדה על המסלול",
+   "kind": "food",
+   "lat": 45.16544,
+   "lon": 6.44181
+  },
+  {
+   "name": "Le Panoramic",
+   "he": "פנורמיק · מסעדה ליד הרכבל ז'ה",
+   "kind": "food",
+   "lat": 45.17973,
+   "lon": 6.51551
+  },
+  {
+   "name": "La Cabane d'en Haut",
+   "he": "לה קבאן דאן או · מסעדה בגובה 2150",
+   "kind": "food",
+   "lat": 45.18217,
+   "lon": 6.50413
+  },
+  {
+   "name": "Valmeinier 1800",
+   "he": "ואלמנייה 1800",
+   "kind": "village",
+   "lat": 45.1744,
+   "lon": 6.494
+  },
+  {
+   "name": "Valmeinier 1500",
+   "he": "ואלמנייה 1500",
+   "kind": "village",
+   "lat": 45.18533,
+   "lon": 6.48084
+  },
+  {
+   "name": "Les Verneys",
+   "he": "לה ורניי",
+   "kind": "village",
+   "lat": 45.14723,
+   "lon": 6.4191
+  },
+  {
+   "name": "Fort du Télégraphe",
+   "he": "מבצר טלגרף",
+   "kind": "landmark",
+   "lat": 45.21047,
+   "lon": 6.44614
+  },
+  {
+   "name": "Mont Thabor",
+   "he": "הר תבור הצרפתי 3178",
+   "kind": "peak",
+   "lat": 45.11399,
+   "lon": 6.56398
+  }
+ ],
+ "he": {
+  "Valloire": "ואלואר",
+  "Valmeinier": "ואלמנייה",
+  "Orelle": "אורל",
+  "Les Verneys": "לה ורניי",
+  "Tigny": "טיני",
+  "La Borgé": "לה בורז'ה",
+  "Saint-Michel-de-Maurienne": "סן מישל דה מוריין"
+ }
+}

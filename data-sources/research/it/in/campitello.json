@@ -1,0 +1,160 @@
+{
+ "key": "campitello",
+ "id": "47c3ff7f8530",
+ "title": "Campitello Matese",
+ "he": "קמפיטלו מטזה",
+ "km": 11.9,
+ "also": [],
+ "villages": [],
+ "web": "https://matese.ski/",
+ "middle": [
+  41.4566,
+  14.38572
+ ],
+ "heights_m": [
+  1413.6,
+  1824.2
+ ],
+ "box": {
+  "south": 41.4491,
+  "north": 41.4641,
+  "west": 14.3759,
+  "east": 14.3955
+ },
+ "lifts": [
+  {
+   "name": "Anfiteatro",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1345,
+   "from_m": 1423,
+   "to_m": 1790,
+   "a": [
+    41.45984,
+    14.39108
+   ],
+   "b": [
+    41.45535,
+    14.37612
+   ]
+  },
+  {
+   "name": "Del Caprio",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1304,
+   "from_m": 1824,
+   "to_m": 1434,
+   "a": [
+    41.44953,
+    14.37899
+   ],
+   "b": [
+    41.45841,
+    14.3892
+   ]
+  },
+  {
+   "name": "Capo d'Acqua",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 724,
+   "from_m": 1420,
+   "to_m": 1689,
+   "a": [
+    41.45442,
+    14.39552
+   ],
+   "b": [
+    41.44965,
+    14.38962
+   ]
+  },
+  {
+   "name": "San Nicola",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 455,
+   "from_m": 1414,
+   "to_m": 1490,
+   "a": [
+    41.46407,
+    14.38758
+   ],
+   "b": [
+    41.46121,
+    14.38368
+   ]
+  },
+  {
+   "name": "Piana",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 435,
+   "from_m": 1423,
+   "to_m": 1489,
+   "a": [
+    41.4611,
+    14.39056
+   ],
+   "b": [
+    41.45874,
+    14.38639
+   ]
+  },
+  {
+   "name": "Lavarelle",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 289,
+   "from_m": 1433,
+   "to_m": 1489,
+   "a": [
+    41.46067,
+    14.38875
+   ],
+   "b": [
+    41.45886,
+    14.38626
+   ]
+  },
+  {
+   "name": "Nastro trasportatore",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 97,
+   "from_m": 1424,
+   "to_m": 1434,
+   "a": [
+    41.46092,
+    14.39
+   ],
+   "b": [
+    41.46041,
+    14.38906
+   ]
+  }
+ ],
+ "runs": []
+}

@@ -1,0 +1,79 @@
+{
+ "_about": "What was found by hand about Pratospilla (winter 2026/27). Sources: data-sources/research/it/out/pratospilla.json",
+ "lifts": {
+  "Rio Spilla": {
+   "he": "ריו ספילה",
+   "seats": 2,
+   "bubble": false,
+   "state": "closed"
+  },
+  "Biancani": {
+   "he": "ביאנקאני"
+  },
+  "Baby": {
+   "he": "בייבי"
+  }
+ },
+ "walls": [
+  "#ece9e2",
+  "#4a3d36",
+  "#6b5b4e",
+  "#8a867e"
+ ],
+ "roofs": [
+  "#4f5054",
+  "#6b5a50",
+  "#7c7a78"
+ ],
+ "palettes": [
+  {
+   "name": "Pratospilla",
+   "lat": 44.3608,
+   "lon": 10.1106,
+   "km": 0.3,
+   "walls": [
+    "#ece9e2",
+    "#4a3d36",
+    "#6b5b4e"
+   ],
+   "roofs": [
+    "#4f5054",
+    "#6b5a50"
+   ],
+   "style": "timber"
+  }
+ ],
+ "he": {
+  "Prato Spilla": "פראטו ספילה"
+ },
+ "places": [
+  {
+   "name": "Rifugio Pratospilla",
+   "he": "רפוג'ו פרטוספילה",
+   "kind": "food",
+   "lat": 44.36113,
+   "lon": 10.11051
+  },
+  {
+   "name": "Monte Bocco",
+   "he": "מונטה בוקו 1790",
+   "kind": "peak",
+   "lat": 44.345782,
+   "lon": 10.099057
+  },
+  {
+   "name": "Lago Ballano",
+   "he": "לאגו באלאנו",
+   "kind": "landmark",
+   "lat": 44.3682,
+   "lon": 10.1005
+  },
+  {
+   "name": "Lago Verde",
+   "he": "לאגו ורדה",
+   "kind": "landmark",
+   "lat": 44.36235,
+   "lon": 10.0903
+  }
+ ]
+}

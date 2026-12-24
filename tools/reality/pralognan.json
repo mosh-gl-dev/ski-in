@@ -1,0 +1,179 @@
+{
+ "_about": "What was found by hand about Pralognan-la-Vanoise (winter 2026/27). Sources: data-sources/research/fr/out/pralognan.json",
+ "lifts": {
+  "Mont Bochor": {
+   "he": "מון בושור",
+   "seats": 32,
+   "colour": "#c8202e"
+  },
+  "Creux Noir": {
+   "he": "קרה נואר הישן",
+   "state": "removed"
+  },
+  "Génépi": {
+   "he": "ז'נפי"
+  },
+  "L'Ancolie": {
+   "he": "אנקולי"
+  },
+  "Edelweiss": {
+   "he": "אדלווייס"
+  },
+  "Gentiane": {
+   "he": "ז'נסיאן"
+  },
+  "Isertan": {
+   "he": "איזרטן"
+  },
+  "Campanules": {
+   "he": "קמפנול"
+  },
+  "Barioz": {
+   "he": "באריו"
+  },
+  "Poucet": {
+   "he": "פוסה"
+  },
+  "Lance Gralette": {
+   "he": "לאנס גרלט"
+  },
+  "Crocus": {
+   "he": "קרוקוס"
+  }
+ },
+ "new_lifts": [
+  {
+   "name": "TK Creux Noir",
+   "he": "קרה נואר",
+   "kind": "drag",
+   "seats": 1,
+   "a": [
+    45.38852,
+    6.72877
+   ],
+   "b": [
+    45.39177,
+    6.74171
+   ]
+  }
+ ],
+ "pistes": [
+  {
+   "name": "Campanules",
+   "lat": 45.38876,
+   "lon": 6.73527,
+   "colour": "green"
+  },
+  {
+   "name": "Bochor",
+   "lat": 45.39001,
+   "lon": 6.73999,
+   "colour": "red"
+  },
+  {
+   "name": "Isertan",
+   "lat": 45.37596,
+   "lon": 6.72827,
+   "colour": "black"
+  }
+ ],
+ "walls": [
+  "#9d9384",
+  "#d9c09a",
+  "#7a4a2b",
+  "#e6dcc6",
+  "#e2b873",
+  "#8b7d72",
+  "#d6b294"
+ ],
+ "roofs": [
+  "#9aa0a3",
+  "#7c8084",
+  "#5b5f63",
+  "#6a554a",
+  "#93b3a3"
+ ],
+ "palettes": [
+  {
+   "name": "Pralognan centre",
+   "lat": 45.3815,
+   "lon": 6.7212,
+   "km": 0.3,
+   "walls": [
+    "#d9c09a",
+    "#e6dcc6",
+    "#e2b873",
+    "#9d9384",
+    "#8b7d72",
+    "#7a4a2b"
+   ],
+   "roofs": [
+    "#9aa0a3",
+    "#7c8084",
+    "#5b5f63"
+   ],
+   "style": "balcony"
+  }
+ ],
+ "places": [
+  {
+   "name": "Mont Bochor",
+   "he": "מון בושור 2023",
+   "kind": "peak",
+   "lat": 45.38652,
+   "lon": 6.73077
+  },
+  {
+   "name": "Aiguille de la Vanoise",
+   "he": "אגוי דה לה ואנואז 2797",
+   "kind": "peak",
+   "lat": 45.39532,
+   "lon": 6.7815
+  },
+  {
+   "name": "Refuge des Barmettes",
+   "he": "רפוז' דה ברמט",
+   "kind": "food",
+   "lat": 45.38954,
+   "lon": 6.75284
+  },
+  {
+   "name": "Auberge des Fontanettes",
+   "he": "אוברז' דה פונטנט",
+   "kind": "food",
+   "lat": 45.38116,
+   "lon": 6.7347
+  },
+  {
+   "name": "Le Bochor",
+   "he": "מסעדת לה בושור",
+   "kind": "food",
+   "lat": 45.38793,
+   "lon": 6.73228
+  },
+  {
+   "name": "Patinoire olympique",
+   "he": "היכל הקרח האולימפי (קרלינג 1992)",
+   "kind": "landmark",
+   "lat": 45.37709,
+   "lon": 6.72217
+  },
+  {
+   "name": "Bouquetin de Pralognan",
+   "he": "פסל היעל",
+   "kind": "landmark",
+   "lat": 45.38254,
+   "lon": 6.7196
+  },
+  {
+   "name": "Église Saint-Jean-Baptiste",
+   "he": "כנסיית סן ז'אן בטיסט",
+   "kind": "landmark",
+   "lat": 45.38245,
+   "lon": 6.72047
+  }
+ ],
+ "he": {
+  "Pralognan-la-Vanoise": "פרלוניאן לה ונואז"
+ }
+}

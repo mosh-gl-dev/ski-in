@@ -1,0 +1,760 @@
+{
+ "key": "bormio",
+ "id": "0dcd9a20282e",
+ "title": "Bormio – Santa Caterina – Cima Piazzi",
+ "he": "בורמיו – סנטה קתרינה – צ'ימה פיאצי",
+ "km": 77.7,
+ "also": [
+  "Bormio Ski",
+  "Santa Caterina",
+  "Cima Piazzi – San Colombano",
+  "Bormio",
+  "בורמיו",
+  "Bormio 2000",
+  "Bormio 3000",
+  "Stelvio piste",
+  "Cima Bianca",
+  "Santa Caterina Valfurva",
+  "סנטה קתרינה ואלפורבה",
+  "Valfurva",
+  "Isolaccia",
+  "Oga",
+  "Valdidentro",
+  "Valdisotto",
+  "Le Motte"
+ ],
+ "villages": [
+  "Bormio"
+ ],
+ "web": "https://www.bormioski.eu/",
+ "middle": [
+  46.43387,
+  10.3942
+ ],
+ "heights_m": [
+  1196.6,
+  3015.9
+ ],
+ "box": {
+  "south": 46.3809,
+  "north": 46.4868,
+  "west": 10.2912,
+  "east": 10.4972
+ },
+ "lifts": [
+  {
+   "name": "Bormio 2000 - Cima Bianca",
+   "ref": "10",
+   "type": "cable_car",
+   "seats": 75,
+   "bubble": null,
+   "status": "operating",
+   "m": 3137,
+   "from_m": 1941,
+   "to_m": 3010,
+   "a": [
+    46.44397,
+    10.38839
+   ],
+   "b": [
+    46.4205,
+    10.41102
+   ]
+  },
+  {
+   "name": "Bormio - Bormio 2000",
+   "ref": "1",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": true,
+   "status": "operating",
+   "m": 2330,
+   "from_m": 1197,
+   "to_m": 1943,
+   "a": [
+    46.46214,
+    10.37244
+   ],
+   "b": [
+    46.44425,
+    10.38822
+   ]
+  },
+  {
+   "name": "Plaghera - Sobretta - Vallalpe",
+   "ref": "2",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": true,
+   "status": "operating",
+   "m": 1897,
+   "from_m": 2118,
+   "to_m": 2648,
+   "a": [
+    46.4041,
+    10.48242
+   ],
+   "b": [
+    46.38725,
+    10.47874
+   ]
+  },
+  {
+   "name": "Vallalpe",
+   "ref": "5",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1864,
+   "from_m": 2542,
+   "to_m": 2879,
+   "a": [
+    46.38102,
+    10.4815
+   ],
+   "b": [
+    46.39299,
+    10.46452
+   ]
+  },
+  {
+   "name": "Bormio 2000 - Cimino",
+   "ref": "9",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1765,
+   "from_m": 1944,
+   "to_m": 2631,
+   "a": [
+    46.44426,
+    10.38889
+   ],
+   "b": [
+    46.43327,
+    10.40547
+   ]
+  },
+  {
+   "name": "Valbella - Bormio 3000",
+   "ref": "13",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1756,
+   "from_m": 2532,
+   "to_m": 3007,
+   "a": [
+    46.43588,
+    10.4053
+   ],
+   "b": [
+    46.42066,
+    10.41129
+   ]
+  },
+  {
+   "name": "Nuova Paradiso",
+   "ref": "3",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1509,
+   "from_m": 1731,
+   "to_m": 2221,
+   "a": [
+    46.41143,
+    10.49633
+   ],
+   "b": [
+    46.399,
+    10.48846
+   ]
+  },
+  {
+   "name": "Isolaccia - Pian della Mota",
+   "ref": null,
+   "type": "gondola",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1450,
+   "from_m": 1338,
+   "to_m": 1987,
+   "a": [
+    46.48674,
+    10.30314
+   ],
+   "b": [
+    46.47389,
+    10.30014
+   ]
+  },
+  {
+   "name": "Santa Caterina - Plaghera",
+   "ref": "1",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": true,
+   "status": "operating",
+   "m": 1368,
+   "from_m": 1724,
+   "to_m": 2118,
+   "a": [
+    46.41611,
+    10.48619
+   ],
+   "b": [
+    46.4041,
+    10.48242
+   ]
+  },
+  {
+   "name": "Forte - Tadè",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1321,
+   "from_m": 1706,
+   "to_m": 2157,
+   "a": [
+    46.46735,
+    10.33722
+   ],
+   "b": [
+    46.46485,
+    10.32037
+   ]
+  },
+  {
+   "name": "La Rossa - San Colombano",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1222,
+   "from_m": 2019,
+   "to_m": 2261,
+   "a": [
+    46.46055,
+    10.32537
+   ],
+   "b": [
+    46.45767,
+    10.31
+   ]
+  },
+  {
+   "name": "Palancana",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1125,
+   "from_m": 1967,
+   "to_m": 2199,
+   "a": [
+    46.47343,
+    10.2963
+   ],
+   "b": [
+    46.46508,
+    10.30457
+   ]
+  },
+  {
+   "name": "Le Motte - Dossaccio",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1094,
+   "from_m": 1420,
+   "to_m": 1734,
+   "a": [
+    46.47595,
+    10.34983
+   ],
+   "b": [
+    46.46937,
+    10.33923
+   ]
+  },
+  {
+   "name": "(progetto) Ciuk-La Rocca",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 925,
+   "from_m": 1884,
+   "to_m": 2182,
+   "a": [
+    46.44905,
+    10.39226
+   ],
+   "b": [
+    46.44204,
+    10.39875
+   ]
+  },
+  {
+   "name": "Bormio 2000 - Pian dei Larici",
+   "ref": "8",
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": false,
+   "status": "operating",
+   "m": 916,
+   "from_m": 1944,
+   "to_m": 2242,
+   "a": [
+    46.44432,
+    10.38904
+   ],
+   "b": [
+    46.43861,
+    10.39763
+   ]
+  },
+  {
+   "name": "(progetto) Ciuk-La Rocca",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 888,
+   "from_m": 2182,
+   "to_m": 2545,
+   "a": [
+    46.44204,
+    10.39875
+   ],
+   "b": [
+    46.43523,
+    10.40476
+   ]
+  },
+  {
+   "name": "Ciuk - Laghetti",
+   "ref": "5",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 861,
+   "from_m": 1637,
+   "to_m": 1958,
+   "a": [
+    46.45364,
+    10.38772
+   ],
+   "b": [
+    46.44641,
+    10.39173
+   ]
+  },
+  {
+   "name": "Plaghera di fuori",
+   "ref": "7",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 856,
+   "from_m": 2061,
+   "to_m": 2313,
+   "a": [
+    46.40712,
+    10.4826
+   ],
+   "b": [
+    46.40037,
+    10.47724
+   ]
+  },
+  {
+   "name": "Tresero",
+   "ref": "6",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 553,
+   "from_m": 2006,
+   "to_m": 2135,
+   "a": [
+    46.40554,
+    10.49188
+   ],
+   "b": [
+    46.40146,
+    10.48775
+   ]
+  },
+  {
+   "name": "Masucco",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 552,
+   "from_m": 2184,
+   "to_m": 2365,
+   "a": [
+    46.46604,
+    10.30461
+   ],
+   "b": [
+    46.46194,
+    10.30866
+   ]
+  },
+  {
+   "name": "Scoiattoli 1",
+   "ref": "12",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 543,
+   "from_m": 1942,
+   "to_m": 2072,
+   "a": [
+    46.44329,
+    10.38857
+   ],
+   "b": [
+    46.43952,
+    10.39213
+   ]
+  },
+  {
+   "name": "Monte Masucco",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 405,
+   "from_m": 2233,
+   "to_m": 2366,
+   "a": [
+    46.45866,
+    10.30589
+   ],
+   "b": [
+    46.46163,
+    10.30895
+   ]
+  },
+  {
+   "name": "Baby 2000",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 350,
+   "from_m": 1948,
+   "to_m": 2042,
+   "a": [
+    46.44504,
+    10.39069
+   ],
+   "b": [
+    46.44326,
+    10.39445
+   ]
+  },
+  {
+   "name": "Scoiattoli 2",
+   "ref": "11",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 304,
+   "from_m": 1942,
+   "to_m": 2000,
+   "a": [
+    46.44329,
+    10.38851
+   ],
+   "b": [
+    46.44061,
+    10.38929
+   ]
+  },
+  {
+   "name": "Bambi",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 118,
+   "from_m": 2009,
+   "to_m": 2038,
+   "a": [
+    46.47315,
+    10.3008
+   ],
+   "b": [
+    46.47213,
+    10.30121
+   ]
+  },
+  {
+   "name": "Marmotta",
+   "ref": "6",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 105,
+   "from_m": 1945,
+   "to_m": 1960,
+   "a": [
+    46.44434,
+    10.38921
+   ],
+   "b": [
+    46.44367,
+    10.39017
+   ]
+  },
+  {
+   "name": "Sunny Valley",
+   "ref": "10",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 85,
+   "from_m": 2644,
+   "to_m": 2649,
+   "a": [
+    46.38676,
+    10.47996
+   ],
+   "b": [
+    46.38627,
+    10.48079
+   ]
+  },
+  {
+   "name": "Gipeto",
+   "ref": "7",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 84,
+   "from_m": 1952,
+   "to_m": 1970,
+   "a": [
+    46.44374,
+    10.38956
+   ],
+   "b": [
+    46.44322,
+    10.39034
+   ]
+  },
+  {
+   "name": "Campo Scuola Santa Caterina",
+   "ref": "8",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 61,
+   "from_m": 1732,
+   "to_m": 1735,
+   "a": [
+    46.41116,
+    10.49718
+   ],
+   "b": [
+    46.41069,
+    10.49677
+   ]
+  },
+  {
+   "name": "Leprotto",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 59,
+   "from_m": 1995,
+   "to_m": 2009,
+   "a": [
+    46.47368,
+    10.30108
+   ],
+   "b": [
+    46.47315,
+    10.3011
+   ]
+  },
+  {
+   "name": "Lepre Bianca",
+   "ref": "3",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 57,
+   "from_m": 1621,
+   "to_m": 1632,
+   "a": [
+    46.45493,
+    10.3879
+   ],
+   "b": [
+    46.45446,
+    10.3876
+   ]
+  },
+  {
+   "name": "Le Motte",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 46,
+   "from_m": 1419,
+   "to_m": 1428,
+   "a": [
+    46.4763,
+    10.34944
+   ],
+   "b": [
+    46.4761,
+    10.3489
+   ]
+  }
+ ],
+ "runs": [
+  "6 Y Palancana (intermediate)",
+  "A Deborah Compagnoni (advanced)",
+  "A Deborah Compagnoni (intermediate)",
+  "A1 Stelvio 1 (intermediate)",
+  "A2 Stelvio 2 (intermediate)",
+  "A3 Stelvio 3 (intermediate)",
+  "A3-Stelvio 3 (advanced)",
+  "A4 Stelvio 4 (intermediate)",
+  "B Edelweiss (intermediate)",
+  "B1 Stella Alpina 1 (intermediate)",
+  "B2 Stella Alpina 2 (intermediate)",
+  "B3 Stella Alpina 3 (intermediate)",
+  "B4 Stella Alpina 4 (intermediate)",
+  "Betulle (advanced)",
+  "Bimbi al Sole 1 (intermediate)",
+  "Bimbi al Sole 2 (easy)",
+  "Bimbi al Sole 3 (intermediate)",
+  "Bormio 3000 Bikepark Downhill (intermediate)",
+  "Bosco Basso (easy)",
+  "C Ginepro (intermediate)",
+  "C1 Bimbi al Sole 1 (intermediate)",
+  "C2 Bimbi al Sole 2 (intermediate)",
+  "C3 Bimbi al Sole 3 (intermediate)",
+  "Campo Scuola (easy)",
+  "Campo Scuola Gipeto (novice)",
+  "Campo Scuola Marmotta (novice)",
+  "Cevedale (ex Ferrari) (advanced)",
+  "Cunalta (easy)",
+  "D La Fonte (intermediate)",
+  "D1 Praimont 1 (intermediate)",
+  "D2 Praimont 2 (intermediate)",
+  "D3 Praimont 3 (intermediate)",
+  "Dei Cembri (intermediate)",
+  "Della Mota (advanced)",
+  "E1 Sant'Ambrogio 1 (intermediate)",
+  "E3 Sant'Ambrogio 3, Canalino Fontanalonga (intermediate)",
+  "Ermellini 1 (easy)",
+  "Ermellini 2 (easy)",
+  "F Primavera (intermediate)",
+  "F3 Praimont 3 (intermediate)",
+  "F3, E2 Praimont 3, Sant'Ambrogio 2 (intermediate)",
+  "Fochin (easy)",
+  "G Genziana (intermediate)",
+  "G Plaghera Est (intermediate)",
+  "Genziana (intermediate)",
+  "H Campi Scuola Plaghera (easy)",
+  "H1, Q Ermellini 1 (easy)",
+  "H2, R Ermellini 2 (easy)",
+  "Heaven 3000 (intermediate)",
+  "I Bosco Basso (easy)",
+  "I Dell'Alpe (intermediate)",
+  "I Dell’Alpe (intermediate)",
+  "I Dell’Alpe, Dell'Alpe (intermediate)",
+  "K (intermediate)",
+  "L Adler (advanced)",
+  "La Sposina (intermediate)",
+  "M Betulle (advanced)",
+  "M Genziana (intermediate)",
+  "M Nevada (easy)",
+  "Masucco (easy)",
+  "Muro Heaven 3000 (advanced)",
+  "N Cevedale (intermediate)",
+  "N3 Snowpark (None)",
+  "O Dei Cervi (intermediate)",
+  "O La Rocca (easy)",
+  "O Monte Masucco (easy)",
+  "O Vallalpe (intermediate)",
+  "Ortles (intermediate)",
+  "P Adler (intermediate)",
+  "P Del Sole (intermediate)",
+  "P, Q Del Sole (intermediate)",
+  "Praimont 1 (intermediate)",
+  "Praimont 2 (intermediate)",
+  "Praimont 3 (intermediate)",
+  "Q (easy)",
+  "Q (intermediate)",
+  "Q Cameraccia (intermediate)",
+  "Q Ermellini 1 (easy)",
+  "R Campo Scuola Santa Caterina (easy)",
+  "R Dei Caprioli (intermediate)",
+  "R Doss Alt (intermediate)",
+  "S Campo Scuola Sunny Valley (easy)",
+  "S1 Skiweg Palo 2 (intermediate)",
+  "S3 Skiweg Praimont - Rocca (intermediate)",
+  "S4 Skiweg Pagetta (intermediate)",
+  "S5 Skiweg Bormio (easy)",
+  "Sant'Ambrogio 1 (intermediate)",
+  "Sant'Ambrogio 2 (intermediate)",
+  "Sant'Ambrogio 3 (intermediate)",
+  "Scoiattoli 1 (easy)",
+  "Ski Wegg Bormio 2000 (easy)",
+  "Skiweg Bormio (easy)",
+  "Stella Alpina (intermediate)",
+  "Stella Alpina 3 (intermediate)",
+  "Stelvio 1 (intermediate)",
+  "Stelvio 2 (advanced)",
+  "Stelvio 3 (advanced)",
+  "Stelvio 4 (intermediate)",
+  "T Scoiattoli 1 (easy)",
+  "The Jungle Snowpark Bormio (intermediate)",
+  "U Costa Rossa (intermediate)",
+  "U Scoiattoli 2 (easy)",
+  "Variante Praimont (easy)",
+  "Y Palancana (intermediate)"
+ ]
+}

@@ -1,0 +1,273 @@
+{
+ "_about": "What was found by hand about Praz de Lys - Sommand (winter 2026/27). Sources: data-sources/research/fr/out/praz_de_lys.json",
+ "lifts": {
+  "Haut Fleury": {
+   "he": "או פלרי",
+   "bubble": false
+  },
+  "Col de Sommand": {
+   "he": "קול דה סומאן",
+   "bubble": false
+  },
+  "Platière": {
+   "he": "פלטייר"
+  },
+  "Pierre Rouge": {
+   "he": "פייר רוז'",
+   "bubble": false
+  },
+  "Hôtel": {
+   "he": "אוטל"
+  },
+  "Praz l'Évèque": {
+   "he": "פרה ל'אווק",
+   "bubble": false
+  },
+  "Planey": {
+   "he": "פלנה"
+  },
+  "Téléski d'Écherus": {
+   "he": "אשרו"
+  },
+  "Brésy": {
+   "he": "ברזי הישן",
+   "state": "removed"
+  },
+  "Véran": {
+   "he": "וראן"
+  },
+  "Mouille Noire": {
+   "he": "מוי נואר"
+  },
+  "Roy": {
+   "he": "רואה",
+   "bubble": false
+  },
+  "Buchilles": {
+   "he": "בושי"
+  },
+  "Crintat": {
+   "he": "קרנטה"
+  },
+  "Canevet": {
+   "he": "קנווה"
+  },
+  "Chevaly 2": {
+   "he": "שוואלי 2"
+  },
+  "Chevaly 1": {
+   "he": "שוואלי 1"
+  },
+  "Téléski de Fleury": {
+   "he": "פלרי"
+  },
+  "Betex": {
+   "he": "בטה"
+  },
+  "Farquet": {
+   "he": "פארקה"
+  },
+  "Jora": {
+   "he": "ז'ורה"
+  },
+  "Mary": {
+   "he": "מארי"
+  },
+  "Piou Piou": {
+   "he": "פיו פיו"
+  }
+ },
+ "new_lifts": [
+  {
+   "name": "TSF4 Brésy",
+   "he": "ברזי",
+   "kind": "chair",
+   "seats": 4,
+   "a": [
+    46.13813,
+    6.59062
+   ],
+   "b": [
+    46.1415,
+    6.58248
+   ]
+  },
+  {
+   "name": "Beuloz",
+   "he": "בלוז",
+   "kind": "carpet",
+   "a": [
+    46.14731,
+    6.59287
+   ],
+   "b": [
+    46.1464,
+    6.59266
+   ]
+  }
+ ],
+ "walls": [
+  "#a9713d",
+  "#8a5a3a",
+  "#6b4630",
+  "#c99a66",
+  "#efe8da",
+  "#d8ccb3"
+ ],
+ "roofs": [
+  "#6f757b",
+  "#8d9499",
+  "#7b4b3c",
+  "#8fa3b2"
+ ],
+ "palettes": [
+  {
+   "name": "Praz de Lys, the centre (wooden residences)",
+   "lat": 46.1487,
+   "lon": 6.5935,
+   "km": 0.35,
+   "walls": [
+    "#6b4630",
+    "#5a3a2c",
+    "#8a5a3a",
+    "#a9713d"
+   ],
+   "roofs": [
+    "#6f757b",
+    "#5f656b",
+    "#7b4b3c"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Praz de Lys, the chalets of the plateau",
+   "lat": 46.144,
+   "lon": 6.59,
+   "km": 0.9,
+   "walls": [
+    "#a9713d",
+    "#b98350",
+    "#8a5a3a",
+    "#6b4630"
+   ],
+   "roofs": [
+    "#8d9499",
+    "#6f757b",
+    "#8fa3b2"
+   ],
+   "style": "timber"
+  }
+ ],
+ "places": [
+  {
+   "name": "Pointe de Marcelly",
+   "he": "פואנט דה מרסלי 2000",
+   "kind": "peak",
+   "lat": 46.12836,
+   "lon": 6.57536
+  },
+  {
+   "name": "Pointe du Haut Fleury",
+   "he": "או פלרי 1980 – נוף למון בלאן",
+   "kind": "peak",
+   "lat": 46.14679,
+   "lon": 6.56456
+  },
+  {
+   "name": "Pointe de Véran",
+   "he": "פואנט דה וראן",
+   "kind": "peak",
+   "lat": 46.15138,
+   "lon": 6.56892
+  },
+  {
+   "name": "Col de la Ramaz",
+   "he": "קול דה לה רמאז",
+   "kind": "landmark",
+   "lat": 46.15932,
+   "lon": 6.58066
+  },
+  {
+   "name": "Lac de Roy",
+   "he": "אגם רואה",
+   "kind": "landmark",
+   "lat": 46.14302,
+   "lon": 6.57359
+  },
+  {
+   "name": "Retenue de la Ramaz",
+   "he": "מאגר השלג רמאז",
+   "kind": "landmark",
+   "lat": 46.1605,
+   "lon": 6.57933
+  },
+  {
+   "name": "Chapelle du Praz-de-Lys",
+   "he": "הקפלה של פרה דה ליס",
+   "kind": "landmark",
+   "lat": 46.14363,
+   "lon": 6.58988
+  },
+  {
+   "name": "Praz de Lys",
+   "he": "פרה דה ליס",
+   "kind": "village",
+   "lat": 46.14858,
+   "lon": 6.59416
+  },
+  {
+   "name": "Sommand",
+   "he": "סומאן",
+   "kind": "village",
+   "lat": 46.16075,
+   "lon": 6.55175
+  },
+  {
+   "name": "La Savolière",
+   "he": "לה סבולייר",
+   "kind": "village",
+   "lat": 46.14347,
+   "lon": 6.60105
+  },
+  {
+   "name": "Auberge du Lys Blanc",
+   "he": "אוברז' דו ליס בלאן",
+   "kind": "food",
+   "lat": 46.14036,
+   "lon": 6.586
+  },
+  {
+   "name": "L'Auberge (Sommand)",
+   "he": "ל'אוברז' בסומאן",
+   "kind": "food",
+   "lat": 46.16251,
+   "lon": 6.55704
+  },
+  {
+   "name": "Crêperie de Rovagne",
+   "he": "קרפרי דה רובאני",
+   "kind": "food",
+   "lat": 46.16167,
+   "lon": 6.55613
+  },
+  {
+   "name": "Fruitière des Hauts-Fleury",
+   "he": "מחלבת הגבינות או פלרי",
+   "kind": "food",
+   "lat": 46.13227,
+   "lon": 6.52759
+  },
+  {
+   "name": "Chartreuse de Mélan",
+   "he": "מנזר מלאן",
+   "kind": "landmark",
+   "lat": 46.10254,
+   "lon": 6.59731
+  }
+ ],
+ "he": {
+  "Taninges": "טננז'",
+  "Mieussy": "מיוסי"
+ },
+ "crowds": []
+}

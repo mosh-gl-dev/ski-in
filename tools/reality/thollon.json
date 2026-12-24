@@ -1,0 +1,217 @@
+{
+ "_about": "What was found by hand about Thollon-les-Mémises and Bernex (winter 2026/27). Sources: data-sources/research/fr/out/thollon.json",
+ "lifts": {
+  "Télécabine des Mémises": {
+   "he": "ממיז",
+   "seats": 10,
+   "colour": "#e3e5e7",
+   "station": [
+    "stationHood",
+    "#4a4a46"
+   ]
+  },
+  "Télésiège du Parchet": {
+   "he": "פרשה",
+   "bubble": false
+  },
+  "Télésiège du Pré Richard": {
+   "he": "פרה רישאר",
+   "bubble": false
+  },
+  "Télésiège du Petit Combet": {
+   "he": "פטי קומבה",
+   "bubble": false
+  },
+  "Frasse": {
+   "he": "פראס"
+  },
+  "Télésiège de Pelluaz": {
+   "he": "פלואה",
+   "bubble": false
+  },
+  "Phébus": {
+   "he": "פבוס"
+  },
+  "Téléski de l'Arête": {
+   "he": "ארט"
+  },
+  "Tétras": {
+   "he": "טטרא"
+  },
+  "Téléski du Mont Baron": {
+   "he": "מון בארון"
+  },
+  "Mottet 1": {
+   "he": "מוטה 1"
+  },
+  "Mottet 2": {
+   "he": "מוטה 2"
+  },
+  "Cornien": {
+   "he": "קורניאן"
+  },
+  "Choucas 1": {
+   "he": "שוקה 1"
+  },
+  "Choucas 2": {
+   "he": "שוקה 2"
+  },
+  "Téléski des Pellys": {
+   "he": "פלי"
+  },
+  "Téléski du Bécrêt": {
+   "he": "בקרה"
+  },
+  "Accès": {
+   "he": "אקסה"
+  },
+  "Téléski du Talot": {
+   "he": "טאלו"
+  },
+  "École": {
+   "he": "אקול"
+  },
+  "Bambi": {
+   "he": "במבי",
+   "bubble": false
+  },
+  "Téléski de la Lèche": {
+   "he": "לש"
+  },
+  "Téléski de la Mouille": {
+   "he": "מוי"
+  },
+  "Télécorde": {
+   "he": "חבל מתחילים"
+  },
+  "Tapis des Mémises": {
+   "he": "מסוע ממיז"
+  }
+ },
+ "walls": [
+  "#ece6d8",
+  "#4b3a30",
+  "#7d5a3e",
+  "#b98a56",
+  "#d8cbb2",
+  "#a39c90"
+ ],
+ "roofs": [
+  "#8a4b3a",
+  "#7e6a5e",
+  "#6f7680",
+  "#4d5259",
+  "#a9a49a"
+ ],
+ "palettes": [
+  {
+   "name": "Thollon station",
+   "lat": 46.3903,
+   "lon": 6.7168,
+   "km": 0.3,
+   "walls": [
+    "#ece6d8",
+    "#4b3a30",
+    "#e6dcc4",
+    "#8c5a34"
+   ],
+   "roofs": [
+    "#8a4b3a",
+    "#7e6a5e",
+    "#6f7680"
+   ],
+   "style": "balcony"
+  }
+ ],
+ "places": [
+  {
+   "name": "Les Balcons du Lac",
+   "he": "לה בלקון דו לאק",
+   "kind": "food",
+   "lat": 46.37977,
+   "lon": 6.7231
+  },
+  {
+   "name": "Pic Boré",
+   "he": "פיק בורה 1974",
+   "kind": "peak",
+   "lat": 46.37023,
+   "lon": 6.74229
+  },
+  {
+   "name": "Pic des Mémises",
+   "he": "פיק דה ממיז 1675",
+   "kind": "peak",
+   "lat": 46.37876,
+   "lon": 6.71261
+  },
+  {
+   "name": "Dent d'Oche",
+   "he": "דאן ד'אוש 2221",
+   "kind": "peak",
+   "lat": 46.35298,
+   "lon": 6.73132
+  },
+  {
+   "name": "Pointe de Pelluaz",
+   "he": "פואנט דה פלואה 1908",
+   "kind": "peak",
+   "lat": 46.33834,
+   "lon": 6.7169
+  },
+  {
+   "name": "Refuge de la Dent d'Oche",
+   "he": "רפוז' דאן ד'אוש",
+   "kind": "food",
+   "lat": 46.35262,
+   "lon": 6.72838
+  },
+  {
+   "name": "Le Pré Richard",
+   "he": "מסעדת פרה רישאר",
+   "kind": "food",
+   "lat": 46.34687,
+   "lon": 6.69809
+  },
+  {
+   "name": "Les Marmottes",
+   "he": "לה מרמוט",
+   "kind": "food",
+   "lat": 46.34683,
+   "lon": 6.69735
+  },
+  {
+   "name": "Chalet de Combe",
+   "he": "שאלה דה קומב",
+   "kind": "food",
+   "lat": 46.34114,
+   "lon": 6.70745
+  },
+  {
+   "name": "Luge 4 Saisons",
+   "he": "מזחלת הרים ברנה",
+   "kind": "landmark",
+   "lat": 46.35549,
+   "lon": 6.6896
+  },
+  {
+   "name": "Église Saint-Ours",
+   "he": "כנסיית סנט אורס",
+   "kind": "landmark",
+   "lat": 46.36029,
+   "lon": 6.67486
+  },
+  {
+   "name": "Église Saint-Michel",
+   "he": "כנסיית סן מישל",
+   "kind": "landmark",
+   "lat": 46.3903,
+   "lon": 6.69799
+  }
+ ],
+ "he": {
+  "Bernex": "ברנה",
+  "Thollon-les-Mémises": "טולון לה ממיז",
+  "Vacheresse": "ואשרס"
+ }
+}

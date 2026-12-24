@@ -1,0 +1,116 @@
+{
+ "_about": "Facades seen on photos; sources in data-sources/research/it/out/meran_sarntal.json",
+ "houses": [
+  {
+   "name": "vigilius mountain resort",
+   "lat": 46.62687,
+   "lon": 11.11674,
+   "floors": 3,
+   "wall": "#8a6a4b",
+   "roof": "flat",
+   "roofc": "#6f7559",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Lana cable car valley station",
+   "lat": 46.62055,
+   "lon": 11.13992,
+   "floors": 3,
+   "wall": "#ece9e2",
+   "roof": "gable",
+   "roofc": "#a9604c",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Rittner Horn Haus",
+   "lat": 46.61468,
+   "lon": 11.46142,
+   "floors": 3,
+   "wall": "#efece6",
+   "roof": "gable",
+   "roofc": "#6d655e",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Bergrestaurant Pichlberg",
+   "lat": 46.69501,
+   "lon": 11.44111,
+   "floors": 2,
+   "wall": "#a9825a",
+   "roof": "gable",
+   "roofc": "#4e4c4a",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "St. Vigil, Vigiljoch",
+   "church": true,
+   "lat": 46.63652,
+   "lon": 11.09293,
+   "wall": "#c9c0ae",
+   "roofc": "#8c857a",
+   "eaves": 5,
+   "pitch": 1.1,
+   "towers": [
+    {
+     "w": 5,
+     "h": 18,
+     "cap": "pyramid",
+     "caph": 3,
+     "capc": "#8c857a",
+     "lat": 46.63648,
+     "lon": 11.09304
+    }
+   ]
+  },
+  {
+   "name": "St. Kathrein, Hafling",
+   "church": true,
+   "lat": 46.64798,
+   "lon": 11.20872,
+   "wall": "#b5917b",
+   "roofc": "#8f877b",
+   "eaves": 6,
+   "pitch": 1.0,
+   "towers": [
+    {
+     "w": 5,
+     "h": 19,
+     "cap": "pyramid",
+     "caph": 5,
+     "capc": "#8b8378",
+     "lat": 46.64804,
+     "lon": 11.20878
+    }
+   ]
+  },
+  {
+   "name": "Hl. Martin, Reinswald",
+   "church": true,
+   "lat": 46.68873,
+   "lon": 11.41662,
+   "wall": "#ece6da",
+   "roofc": "#77736c",
+   "eaves": 8,
+   "pitch": 1.3,
+   "towers": [
+    {
+     "w": 4.5,
+     "h": 18,
+     "cap": "spire",
+     "caph": 13,
+     "capc": "#8e4636",
+     "lat": 46.68883,
+     "lon": 11.41662
+    }
+   ]
+  }
+ ]
+}

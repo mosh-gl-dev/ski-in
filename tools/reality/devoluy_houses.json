@@ -1,0 +1,89 @@
+{
+ "_about": "Facades seen on photos; the url of each in data-sources/research/fr/out/devoluy.json. Floors counted or estimated from the photos.",
+ "houses": [
+  {
+   "name": "Le Bois d'Aurouze",
+   "lat": 44.67655,
+   "lon": 5.9276,
+   "floors": 13,
+   "wall": "#5d4036",
+   "roof": "flat",
+   "roofc": "#c9c3b5",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Les Issarts",
+   "lat": 44.67768,
+   "lon": 5.92546,
+   "floors": 10,
+   "wall": "#6b4a3a",
+   "roof": "flat",
+   "roofc": "#c0bcb0",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hôtel Club Chalet Margot",
+   "lat": 44.67475,
+   "lon": 5.93195,
+   "floors": 5,
+   "wall": "#5f4738",
+   "roof": "gable",
+   "roofc": "#a49c90",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Le Vieux Pisteur",
+   "lat": 44.66475,
+   "lon": 5.90662,
+   "floors": 2,
+   "wall": "#5a4030",
+   "roof": "gable",
+   "roofc": "#b04a38",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "L'Écrin des neiges",
+   "lat": 44.68817,
+   "lon": 5.8956,
+   "floors": 4,
+   "wall": "#8a4a2c",
+   "roof": "gable",
+   "roofc": "#8f9290",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "O'dycéa, les Bains du Dévoluy",
+   "lat": 44.68985,
+   "lon": 5.89256,
+   "floors": 2,
+   "wall": "#a39a8c",
+   "roof": "flat",
+   "roofc": "#a9aca8",
+   "style": "glass",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Résidence front de neige, La Joue du Loup",
+   "lat": 44.6872,
+   "lon": 5.89158,
+   "floors": 5,
+   "wall": "#e6dfd0",
+   "roof": "gable",
+   "roofc": "#a3a39e",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  }
+ ]
+}

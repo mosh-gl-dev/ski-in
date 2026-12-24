@@ -2,7 +2,8 @@
 of the map with its number, kind, seats, length and heights.
 
   python -I -X utf8 tools/research_dossiers.py fr
-Needs  tools/reality/keys.json  {site id: key}.   Output: data-sources/research/<group>/in/<key>.json
+Needs  tools/reality/keys.json  {site id: key}. A space too big for one person is cut into fragments (FRAGMENTS): every lift goes to the
+nearest of the points of a fragment, and each fragment has its own files, <key>~<fragment>.json, which the bake puts together again.   Output: data-sources/research/<group>/in/<key>.json
 """
 import json, os, sys
 
@@ -11,6 +12,34 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_planet as bp  # noqa: E402
 import groups_extract as ge  # noqa: E402
+
+
+# (lat, lon) of the valleys of each fragment
+FRAGMENTS = {
+    'dolomiti': {'gardena': [(46.556, 11.72), (46.54, 11.64), (46.575, 11.76)], 'badia': [(46.55, 11.87), (46.497, 11.875), (46.437, 11.87), (46.60, 11.90)],
+                 'fassa': [(46.47, 11.75), (46.43, 11.68), (46.41, 11.60), (46.49, 11.79)],
+                 'cortina': [(46.54, 12.13), (46.51, 12.03), (46.46, 12.22), (46.58, 12.26)], 'civetta': [(46.43, 12.03), (46.39, 12.08), (46.36, 12.13)]},
+    'val_di_fiemme': {'fiemme': [(46.36, 11.53), (46.26, 11.49), (46.345, 11.45)], 'rolle': [(46.37, 11.80), (46.345, 11.69), (46.27, 11.78)]},
+    'matterhorn': {'cervinia': [(45.93, 7.65), (45.87, 7.62), (45.85, 7.63), (45.81, 7.55)], 'zermatt': [(46.0, 7.75), (45.97, 7.71), (45.98, 7.80)]},
+}
+
+
+def fragments(d):
+    """The dossier of a space as one dossier per fragment (or as it is)."""
+    cut = FRAGMENTS.get(d['key'])
+    if not cut:
+        return [d]
+    out = []
+    names = list(cut); pts = [(n, la, lo) for n in names for la, lo in cut[n]]
+    own = {n: [] for n in names}
+    for l in d['lifts']:
+        la, lo = (l['a'][0] + l['b'][0]) / 2, (l['a'][1] + l['b'][1]) / 2
+        own[min(pts, key=lambda q: (q[1] - la) ** 2 + ((q[2] - lo) * 0.69) ** 2)[0]].append(l)
+    for n in names:
+        L = own[n]; P = np.array([l[e] for l in L for e in ('a', 'b')])
+        out.append({**d, 'key': d['key'] + '~' + n, 'fragment_of': d['title'], 'title': n, 'middle': [round(float(v), 5) for v in P.mean(0)],
+                    'box': {'south': round(float(P[:, 0].min()), 4), 'north': round(float(P[:, 0].max()), 4), 'west': round(float(P[:, 1].min()), 4), 'east': round(float(P[:, 1].max()), 4)}, 'lifts': L})
+    return out
 
 
 def main():
@@ -42,12 +71,13 @@ def main():
         r = rg[s.id]; P = np.concatenate([ln[2] for ln in s.lines])
         kx = np.cos(np.radians(s.lat0)) * 111.32
         g = got[s.id]
-        json.dump({'key': keys[s.id], 'id': s.id, 'title': s.title, 'he': s.he, 'km': s.km, 'also': r['alias'], 'villages': r['locs'], 'web': r['web'],
+        doc = {'key': keys[s.id], 'id': s.id, 'title': s.title, 'he': s.he, 'km': s.km, 'also': r['alias'], 'villages': r['locs'], 'web': r['web'],
                    'middle': [round(s.lat0, 5), round(s.lon0, 5)], 'heights_m': [r['minEl'], r['maxEl']],
                    'box': {'south': round(s.lat0 + P[:, 1].min() / 111.2, 4), 'north': round(s.lat0 + P[:, 1].max() / 111.2, 4),
                            'west': round(s.lon0 + P[:, 0].min() / kx, 4), 'east': round(s.lon0 + P[:, 0].max() / kx, 4)},
-                   'lifts': sorted(g['lifts'], key=lambda q: -q['m']), 'runs': sorted(set(g['runs']))[:150]},
-                  open(os.path.join(out, keys[s.id] + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+                   'lifts': sorted(g['lifts'], key=lambda q: -q['m']), 'runs': sorted(set(g['runs']))[:150]}
+        for q in fragments(doc):
+            json.dump(q, open(os.path.join(out, q['key'] + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         print('%-16s %3d lifts (%d named) %3d runs' % (keys[s.id], len(g['lifts']), sum(1 for q in g['lifts'] if q['name']), len(g['runs'])))
 
 

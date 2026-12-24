@@ -1,0 +1,86 @@
+{
+ "key": "sainte_anne",
+ "status": "open",
+ "status_note": "Season 2026/27: 19 December 2026 to 21 March 2027 (official site)",
+ "official_km": 35,
+ "official_lifts": 7,
+ "map_errors": [
+  "1 Les Cabanes (44.45518,6.71079) is blue on the map, green on the official list",
+  "The drag Uvernage (Poma 1984) is still in the official list of lifts, but remontees-mecaniques.net calls it abandoned since the Mastrètes chair of 2009; not on the map, not added"
+ ],
+ "signature": [
+  "Chalet Sainte-Anne (44.46741,6.7209): big mountain hotel of five floors, white walls with two long brown wooden balconies and red shutters under one broad gable of dark blue-grey tin; beside it the long low La Renardière (44.46766,6.72055) with a wooden front",
+  "A circle of a dozen small log chalets with shingle roofs at 44.46576,6.7209",
+  "Grey limestone wall, several hundred metres high, right behind the hotel on the far side of the valley",
+  "Small turquoise snow-making lake at 44.4651,6.7204",
+  "Fort de Tournoux (44.46935,6.75404): stone fort of the 19th century stepped up the cliff over the Ubaye, far below the pistes"
+ ],
+ "facts": [
+  {
+   "about": "Mastretes",
+   "what": "GMM 2009, fixed four-seater with a loading carpet, open chairs; small white motor box on a grey column, wooden hut beside it",
+   "seen": "photo",
+   "url": "https://remontees-mecaniques.net/bdd/reportage-tsf4-des-mastretes-gmm-4164.html"
+  },
+  {
+   "about": "Mélézet",
+   "what": "Poma 1984, fixed two-seater, bare grey steel stations",
+   "seen": "photo",
+   "url": "https://remontees-mecaniques.net/bdd/reportage-tsf2-du-melezet-poma-4165.html"
+  },
+  {
+   "about": "season, size",
+   "what": "open 19 December 2026 to 21 March 2027; 35 km, 13 pistes (6 green, 4 blue, 2 red, 1 black), 7 lifts",
+   "seen": "text",
+   "url": "https://www.ubaye.com/ski/sainte-anne/domaine-skiable-sainte-anne/"
+  },
+  {
+   "about": "piste Les Cabanes",
+   "what": "green on the official list",
+   "seen": "text",
+   "url": "https://www.ubaye.com/ski/sainte-anne/bulletin-neige-sainte-anne/"
+  },
+  {
+   "about": "Uvernage",
+   "what": "drag of 1984, abandoned by the reportage",
+   "seen": "text",
+   "url": "https://remontees-mecaniques.net/bdd/reportage-tkd-de-l-uvernage-poma-7223.html"
+  },
+  {
+   "about": "Chalet Sainte-Anne",
+   "what": "five floors, white walls, brown balconies, red shutters, wooden gable, dark tin roof",
+   "seen": "photo",
+   "url": "https://www.ubaye.com/hotel/chalet-sainte-anne/"
+  },
+  {
+   "about": "La Renardière",
+   "what": "restaurant on the snow front, orange-brown wood over a red-framed ground floor, big terrace",
+   "seen": "photo",
+   "url": "https://www.ubaye.com/restaurant/la-renardiere/"
+  },
+  {
+   "about": "La Résinière",
+   "what": "restaurant at 2000 m, dark brown wood, wide low gable",
+   "seen": "photo",
+   "url": "https://www.ubaye.com/restaurant/la-resiniere/"
+  },
+  {
+   "about": "palette chalets",
+   "what": "small log chalets, honey to red-brown wood",
+   "seen": "photo",
+   "url": "https://www.ubaye.com/hebergement-locatif/chalet-bois-appel-des-coeurs/"
+  },
+  {
+   "about": "Le Belvédère de Sainte-Anne",
+   "what": "beige render below, brown wood above, lean-to roof",
+   "seen": "photo",
+   "url": "https://www.ubaye.com/restaurant/le-belvedere-de-sainte-anne/"
+  },
+  {
+   "about": "Fort de Tournoux",
+   "what": "stone fort in the cliff above La Condamine",
+   "seen": "photo",
+   "url": "https://www.ubaye.com/patrimoine-culturel/fort-de-tournoux-batterie-des-caurres/"
+  }
+ ]
+}

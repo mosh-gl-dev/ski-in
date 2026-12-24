@@ -1,0 +1,82 @@
+{
+ "_about": "What was found by hand about Schia – Monte Caio (winter 2026/27). Sources: data-sources/research/it/out/schia.json",
+ "lifts": {
+  "Pian delle Guide": {
+   "he": "פיאן דלה גווידה",
+   "seats": 2,
+   "bubble": false
+  },
+  "Prato Grosso": {
+   "he": "פראטו גרוסו"
+  },
+  "Campo Scuola": {
+   "he": "קמפו סקואולה"
+  }
+ },
+ "walls": [
+  "#d0894a",
+  "#e3d4b8",
+  "#6a4a34",
+  "#8f887c",
+  "#ece6da"
+ ],
+ "roofs": [
+  "#6f6a64",
+  "#8a6a5a",
+  "#b4694c",
+  "#8a8780"
+ ],
+ "palettes": [
+  {
+   "name": "Schia",
+   "lat": 44.4758,
+   "lon": 10.1795,
+   "km": 0.5,
+   "walls": [
+    "#d0894a",
+    "#e3d4b8",
+    "#6a4a34",
+    "#8f887c"
+   ],
+   "roofs": [
+    "#6f6a64",
+    "#8a6a5a",
+    "#b4694c"
+   ],
+   "style": "balcony"
+  }
+ ],
+ "he": {
+  "Schia": "סקיה"
+ },
+ "places": [
+  {
+   "name": "Schia",
+   "he": "סקיה",
+   "kind": "village",
+   "lat": 44.4764,
+   "lon": 10.1795
+  },
+  {
+   "name": "Rifugio Noè",
+   "he": "רפוג'ו נואה",
+   "kind": "food",
+   "lat": 44.47598,
+   "lon": 10.17788
+  },
+  {
+   "name": "Monte Caio",
+   "he": "מונטה קאיו 1580",
+   "kind": "peak",
+   "lat": 44.467858,
+   "lon": 10.149297
+  },
+  {
+   "name": "Lago di Schia",
+   "he": "האגם של סקיה",
+   "kind": "landmark",
+   "lat": 44.4753,
+   "lon": 10.1692
+  }
+ ]
+}

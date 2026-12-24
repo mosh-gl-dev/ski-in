@@ -1,0 +1,95 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/bardonecchia.json). Every point lies inside the outline of OpenStreetMap.",
+ "houses": [
+  {
+   "name": "Palazzo delle Feste",
+   "lat": 45.0764,
+   "lon": 6.6965,
+   "floors": 3,
+   "wall": "#f0e2b8",
+   "roof": "hip",
+   "roofc": "#4a4a4c",
+   "style": "render",
+   "tower": null,
+   "bays": 9
+  },
+  {
+   "name": "Campo Smith tower",
+   "lat": 45.07038,
+   "lon": 6.69514,
+   "floors": 8,
+   "wall": "#a6a39c",
+   "roof": "flat",
+   "roofc": "#b5b2aa",
+   "style": "balcony",
+   "tower": null,
+   "bays": 8
+  },
+  {
+   "name": "Campo Smith long wing",
+   "lat": 45.07055,
+   "lon": 6.69547,
+   "floors": 5,
+   "wall": "#6b4630",
+   "roof": "flat",
+   "roofc": "#c9c5bc",
+   "style": "balcony",
+   "tower": null,
+   "bays": 10
+  },
+  {
+   "name": "Campo Smith north wing",
+   "lat": 45.0707,
+   "lon": 6.69561,
+   "floors": 4,
+   "wall": "#6b4630",
+   "roof": "flat",
+   "roofc": "#c9c5bc",
+   "style": "balcony",
+   "tower": null,
+   "bays": 8
+  },
+  {
+   "name": "Sant'Ippolito",
+   "church": true,
+   "lat": 45.0802,
+   "lon": 6.69695,
+   "wall": "#f2d7a4",
+   "roofc": "#5c5049",
+   "eaves": 10,
+   "pitch": 0.6,
+   "towers": [
+    {
+     "w": 5,
+     "h": 24,
+     "cap": "pyramid",
+     "caph": 4,
+     "capc": "#7b756c",
+     "lat": 45.08027,
+     "lon": 6.69685
+    }
+   ]
+  },
+  {
+   "name": "Sant'Antonio Abate, Melezet",
+   "church": true,
+   "lat": 45.06095,
+   "lon": 6.68433,
+   "wall": "#e9e4d8",
+   "roofc": "#8f8a82",
+   "eaves": 8,
+   "pitch": 0.6,
+   "towers": [
+    {
+     "w": 5,
+     "h": 20,
+     "cap": "spire",
+     "caph": 12,
+     "capc": "#b8ab96",
+     "lat": 45.06106,
+     "lon": 6.68426
+    }
+   ]
+  }
+ ]
+}

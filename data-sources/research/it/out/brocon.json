@@ -1,0 +1,69 @@
+{
+ "key": "brocon",
+ "status": "open",
+ "status_note": "SkiLagorai opened on 4 Dec 2026; on 16 Dec 3 of 4 lifts and 6 of 12 runs were open (Laresè still closed). Night skiing on Wednesday and Friday, 9 Dec 2026 - 12 Mar 2027. The operator says 12 runs; brocon.it says 12 and 15 km",
+ "official_km": 12,
+ "official_lifts": 4,
+ "map_errors": [
+  "Names of the lifts: A = Malga Marande - Monte Agaro, B = Laresè - Monte Agaro, C = Valfontane - Monte Agaro, F = Campo Scuola (carpet)",
+  "G (46.11442,11.66109, 184 m carpet) is not in the list of lifts of the operator; on the aerial photo only a thin line and a small hut can be seen there",
+  "The hotel village Passo Brocon lies at 46.1185,11.6883, 2 km east of the lifts; the ski base is called Marande"
+ ],
+ "signature": [
+  "Top station of one of the two chairs on Monte Agaro (by the aerial photo rather B, 46.09673,11.65600, 2050 m, than A, 46.10485,11.65442): blue glazed hood with a yellow stripe on a fat grey column, big yellow bull wheel below; beside it a low grey stone hut with a blue and yellow edge",
+  "Chalet Paradiso, 46.10513,11.65497, 1900 m: round wooden restaurant about 25 m wide with a flat round roof, a band of windows and a wooden deck on stilts all around",
+  "Chalet Heidi, 46.11568,11.66085, 1600 m: long lens-shaped wooden building about 70 m long dug into a round bank, sloping roof, terrace along the runs; road and car park run around it in a half circle",
+  "Campo Scuola, 46.11571,11.66259: 140 m carpet in a blue-grey glazed tunnel",
+  "War memorial at Passo Brocon: grey stone obelisk with a bronze eagle, about 6 m"
+ ],
+ "facts": [
+  {
+   "about": "A",
+   "what": "passes Chalet Paradiso: open dark 4-seat chairs with blue seats",
+   "seen": "photo",
+   "url": "https://www.skilagorai.it/it/inverno/skiarea/"
+  },
+  {
+   "about": "B, C",
+   "what": "one top station has a blue glazed hood with a yellow edge, another a green frame with a yellow wheel and no hood; which is which was not found for sure, so no station colour is written",
+   "seen": "photo",
+   "url": "https://www.skilagorai.it/it/inverno/skiarea/"
+  },
+  {
+   "about": "A, B, C",
+   "what": "three fixed 4-seat chairs with loading carpets; names, heights, lengths, what is open",
+   "seen": "text",
+   "url": "https://www.skilagorai.it/it/inverno/skiarea/impianti-e-piste/"
+  },
+  {
+   "about": "season",
+   "what": "opened on 4 Dec 2026",
+   "seen": "text",
+   "url": "https://www.skilagorai.it/it/inverno/news-ed-eventi/stagione-skilagorai-20262027-al-via/"
+  },
+  {
+   "about": "Chalet Paradiso",
+   "what": "round wooden restaurant on stilts",
+   "seen": "photo",
+   "url": "https://www.skilagorai.it/it/inverno/chalet-e-relax/chalet-paradiso/"
+  },
+  {
+   "about": "Chalet Heidi",
+   "what": "long wooden front under a sloping roof, terrace, concrete base",
+   "seen": "photo",
+   "url": "https://www.skilagorai.it/it/inverno/destinazione/"
+  },
+  {
+   "about": "Albergo Passo Brocon",
+   "what": "cream lower floors, dark brown wooden top floor with green shutters",
+   "seen": "photo",
+   "url": "https://www.albergopassobrocon.it"
+  },
+  {
+   "about": "Passo Brocon",
+   "what": "second hotel beside it: pale yellow with red-brown shutters; memorial with an eagle",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Passo_Brocon_02.jpg"
+  }
+ ]
+}

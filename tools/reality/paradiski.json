@@ -1,0 +1,1010 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/fr/out/paradiski.json",
+ "lifts": {
+  "Pré-Saint-Esprit": {
+   "he": "פרה סנט-אספרי",
+   "colour": "#1f5fa8"
+  },
+  "Funiculaire Les Arcs' Express": {
+   "he": "לז ארק אקספרס",
+   "colour": "#eceef0"
+  },
+  "Funiculaire 1": {
+   "he": "לז ארק אקספרס"
+  },
+  "Roche de Mio 1": {
+   "he": "רוש דה מיו 1",
+   "colour": "#1d1f24",
+   "station": [
+    "stationHood",
+    "#3b3d40"
+   ]
+  },
+  "Roche de Mio 2": {
+   "he": "רוש דה מיו 2",
+   "colour": "#1d1f24",
+   "station": [
+    "stationHood",
+    "#3b3d40"
+   ]
+  },
+  "Roche de Mio": {
+   "he": "רוש דה מיו",
+   "colour": "#1d1f24",
+   "station": [
+    "stationHood",
+    "#3b3d40"
+   ]
+  },
+  "Blanchets": {
+   "he": "בלאנשה"
+  },
+  "Grizzly": {
+   "he": "גריזלי"
+  },
+  "Montalbert": {
+   "he": "מונטלבר",
+   "colour": "#22252a",
+   "station": [
+    "stationHood",
+    "#a8692f"
+   ]
+  },
+  "Vagère": {
+   "he": "ואז'ר"
+  },
+  "Villaroger": {
+   "he": "וילארוז'ה",
+   "colour": "#25282d",
+   "station": [
+    "stationHood",
+    "#c9cdd0"
+   ]
+  },
+  "Carella": {
+   "he": "קארלה",
+   "station": [
+    "stationHood",
+    "#b98a45"
+   ]
+  },
+  "Glaciers 1": {
+   "he": "גלסייה 1",
+   "colour": "#1e2126",
+   "station": [
+    "stationHood",
+    "#26282b"
+   ]
+  },
+  "Glaciers 2": {
+   "he": "גלסייה 2",
+   "colour": "#1e2126",
+   "station": [
+    "stationHood",
+    "#26282b"
+   ]
+  },
+  "Glaciers": {
+   "he": "גלסייה",
+   "colour": "#1e2126",
+   "station": [
+    "stationHood",
+    "#26282b"
+   ]
+  },
+  "Vallandry": {
+   "he": "ולאנדרי",
+   "colour": "#2a3140",
+   "station": [
+    "stationHood",
+    "#c9cdd0"
+   ]
+  },
+  "Inversens": {
+   "he": "אנוורסן"
+  },
+  "Carreley": {
+   "he": "קארלי"
+  },
+  "Vanoise Express 1": {
+   "he": "ואנואז אקספרס 1",
+   "colour": "#e6e8ea",
+   "kind": "double",
+   "station": [
+    "stationBox",
+    "#8f8f8c"
+   ]
+  },
+  "Vanoise Express 2": {
+   "he": "ואנואז אקספרס 2",
+   "colour": "#e6e8ea",
+   "kind": "double",
+   "station": [
+    "stationBox",
+    "#8f8f8c"
+   ]
+  },
+  "Transarc I": {
+   "he": "טרנסארק 1",
+   "colour": "#24272c",
+   "station": [
+    "stationHood",
+    "#9a9ea2"
+   ]
+  },
+  "Transarc II": {
+   "he": "טרנסארק 2",
+   "colour": "#24272c",
+   "station": [
+    "stationHood",
+    "#9a9ea2"
+   ]
+  },
+  "Arcabulle": {
+   "he": "ארקאבול",
+   "colour": "#7d746c"
+  },
+  "Champagny": {
+   "he": "שמפאני",
+   "colour": "#1b1e2b"
+  },
+  "Arpette": {
+   "he": "ארפט"
+  },
+  "Lovatière": {
+   "he": "לובאטייר"
+  },
+  "La Roche": {
+   "he": "לה רוש"
+  },
+  "Varet": {
+   "he": "וארה",
+   "colour": "#d8d8d4",
+   "station": [
+    "stationBox",
+    "#eceeef"
+   ]
+  },
+  "Cachette": {
+   "he": "קאשט"
+  },
+  "Plan Bois": {
+   "he": "פלאן בואה",
+   "station": [
+    "stationHood",
+    "#b5562c"
+   ]
+  },
+  "Lac Noir": {
+   "he": "לאק נואר",
+   "colour": "#e6e6e2"
+  },
+  "Verdons Sud": {
+   "he": "ורדון סוד"
+  },
+  "Funiplagne Grande Rochette": {
+   "he": "פוניפלאן גראנד רושט",
+   "colour": "#b9bec4",
+   "kind": "big",
+   "station": [
+    "stationBox",
+    "#d9d6cf"
+   ]
+  },
+  "Mont-Blanc": {
+   "he": "מון בלאן"
+  },
+  "Peisey": {
+   "he": "פזה"
+  },
+  "Montchavin": {
+   "he": "מונשאבן"
+  },
+  "Colosses": {
+   "he": "קולוס"
+  },
+  "Charmettoger": {
+   "he": "שארמטוז'ה"
+  },
+  "Comborcière": {
+   "he": "קומבורסייר"
+  },
+  "Rossa": {
+   "he": "רוסה"
+  },
+  "Bijolin": {
+   "he": "ביז'ולן"
+  },
+  "Derby": {
+   "he": "דרבי"
+  },
+  "Grand Col": {
+   "he": "גראן קול"
+  },
+  "Plagnettes": {
+   "he": "פלאנייט"
+  },
+  "Colorado": {
+   "he": "קולורדו"
+  },
+  "Pierres Blanches": {
+   "he": "פייר בלאנש"
+  },
+  "Bergerie": {
+   "he": "ברז'רי"
+  },
+  "Clocheret": {
+   "he": "קלושרה",
+   "seats": 4
+  },
+  "Crozats": {
+   "he": "קרוזה"
+  },
+  "Bécoin": {
+   "he": "בקואן"
+  },
+  "Télémétro": {
+   "he": "טלמטרו",
+   "colour": "#4a6072",
+   "kind": "tram",
+   "seats": 24
+  },
+  "Droset": {
+   "he": "דרוזה"
+  },
+  "Dos Rond": {
+   "he": "דו רון"
+  },
+  "Belle Plagne": {
+   "he": "בל פלאן",
+   "colour": "#eef0f1"
+  },
+  "Bois de l'Ours": {
+   "he": "בואה דה לורס"
+  },
+  "Aiguille Rouge": {
+   "he": "אגוי רוז'",
+   "colour": "#c8372b",
+   "kind": "tram",
+   "station": [
+    "stationBox",
+    "#23252a"
+   ]
+  },
+  "Borseliers": {
+   "he": "בורסלייה"
+  },
+  "Lanchettes": {
+   "he": "לאנשט",
+   "kind": "chair",
+   "bubble": false
+  },
+  "Marmottes": {
+   "he": "מרמוט"
+  },
+  "Chalet de Bellecôte": {
+   "he": "שאלה דה בלקוט"
+  },
+  "Envers": {
+   "he": "אנוור"
+  },
+  "Bauches": {
+   "he": "בוש"
+  },
+  "Saint-Jacques": {
+   "he": "סן-ז'אק"
+  },
+  "Lonzagne": {
+   "he": "טלווילאז'",
+   "kind": "gondola",
+   "seats": 10,
+   "colour": "#272b2f"
+  },
+  "Adrets": {
+   "he": "אדרה"
+  },
+  "2300": {
+   "he": "2300 מ'"
+  },
+  "Golf": {
+   "he": "גולף"
+  },
+  "Les Coches": {
+   "he": "לה קוש",
+   "colour": "#c9c68e"
+  },
+  "Villards": {
+   "he": "וילאר",
+   "colour": "#c4c9cd",
+   "station": [
+    "stationHood",
+    "#d5d9dc"
+   ]
+  },
+  "1800": {
+   "he": "פלאן 1800"
+  },
+  "Salla": {
+   "he": "סאלה"
+  },
+  "Combettes": {
+   "he": "קומבט"
+  },
+  "Dahu": {
+   "he": "דאהו",
+   "kind": "tram"
+  },
+  "Boulevard": {
+   "he": "בולבאר"
+  },
+  "Télébus": {
+   "he": "טלבוס",
+   "colour": "#eceded",
+   "seats": 12
+  },
+  "Jardin Alpin": {
+   "he": "ז'רדן אלפן"
+  },
+  "Mélèzes": {
+   "he": "מלז"
+  },
+  "Parchey": {
+   "he": "פארשה"
+  },
+  "Quillis": {
+   "he": "קיליס"
+  },
+  "Télébuffette": {
+   "he": "טלבופט",
+   "seats": 10
+  },
+  "Cabriolet": {
+   "he": "קבריולה",
+   "colour": "#2b2d30",
+   "kind": "gondola",
+   "seats": 16
+  },
+  "Col de Forcle": {
+   "he": "קול דה פורקל"
+  },
+  "Snow Park": {
+   "he": "סנופארק"
+  },
+  "Aollets": {
+   "he": "אולה"
+  }
+ },
+ "walls": [
+  "#6b4a34",
+  "#8a5a3a",
+  "#a5683f",
+  "#7a4632",
+  "#5a4234",
+  "#e3d8c4",
+  "#a09686"
+ ],
+ "roofs": [
+  "#8b8580",
+  "#7d7871",
+  "#6f6a64",
+  "#8d8a84",
+  "#5d646b"
+ ],
+ "palettes": [
+  {
+   "name": "Bourg-Saint-Maurice",
+   "lat": 45.6168,
+   "lon": 6.7662,
+   "km": 1.3,
+   "walls": [
+    "#e7c9ae",
+    "#e2b878",
+    "#d8d2c6",
+    "#8d9fae"
+   ],
+   "roofs": [
+    "#a5563c",
+    "#6f747a",
+    "#8b8580"
+   ],
+   "style": "render",
+   "flat": false
+  },
+  {
+   "name": "Peisey village",
+   "lat": 45.5475,
+   "lon": 6.7555,
+   "km": 0.5,
+   "walls": [
+    "#e9e4d8",
+    "#cfc8ba",
+    "#a39b8e",
+    "#7a5a42"
+   ],
+   "roofs": [
+    "#8b8580",
+    "#8a8a88",
+    "#6b6864"
+   ],
+   "style": "render",
+   "flat": false
+  },
+  {
+   "name": "Peisey-Vallandry",
+   "lat": 45.5535,
+   "lon": 6.7633,
+   "km": 0.6,
+   "walls": [
+    "#8a5a3a",
+    "#a5683f",
+    "#6f4a33",
+    "#a09686",
+    "#d9c7a3"
+   ],
+   "roofs": [
+    "#7d7871",
+    "#8b8580",
+    "#6b6864"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Champagny",
+   "lat": 45.455,
+   "lon": 6.6925,
+   "km": 0.7,
+   "walls": [
+    "#8a5a3a",
+    "#6f4a33",
+    "#e3d8c4",
+    "#a09686",
+    "#c9a27e"
+   ],
+   "roofs": [
+    "#7d7871",
+    "#6f6a64",
+    "#5d646b"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Montalbert",
+   "lat": 45.534148,
+   "lon": 6.637017,
+   "km": 0.6,
+   "walls": [
+    "#4f3d30",
+    "#54453a",
+    "#6f4a33",
+    "#e6dcc2"
+   ],
+   "roofs": [
+    "#7d7871",
+    "#6f6a64",
+    "#8b8580"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Les Coches",
+   "lat": 45.554959,
+   "lon": 6.728,
+   "km": 0.35,
+   "walls": [
+    "#4a3428",
+    "#6a4a36",
+    "#d9c39a",
+    "#8a5a3a"
+   ],
+   "roofs": [
+    "#7d7871",
+    "#6f6a64",
+    "#8b8580"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Montchavin",
+   "lat": 45.5597,
+   "lon": 6.7363,
+   "km": 0.35,
+   "walls": [
+    "#a09686",
+    "#8f8577",
+    "#7a5a42",
+    "#a5683f",
+    "#e3d8c4"
+   ],
+   "roofs": [
+    "#8b8580",
+    "#7d7871",
+    "#6b6864"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Plagne 1800",
+   "lat": 45.513,
+   "lon": 6.676,
+   "km": 0.35,
+   "walls": [
+    "#7a4632",
+    "#6f3a2c",
+    "#8a5a3e",
+    "#c9b79c"
+   ],
+   "roofs": [
+    "#7d7871",
+    "#6f6a64",
+    "#8b8580"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Plagne Villages",
+   "lat": 45.50495,
+   "lon": 6.68709,
+   "km": 0.35,
+   "walls": [
+    "#6b4a34",
+    "#7d5a3f",
+    "#54392a",
+    "#8a5a3e"
+   ],
+   "roofs": [
+    "#7d7871",
+    "#6f6a64",
+    "#8d8a84"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Plagne Soleil",
+   "lat": 45.5087,
+   "lon": 6.686,
+   "km": 0.22,
+   "walls": [
+    "#6f3a2c",
+    "#a8703f",
+    "#8a4f35",
+    "#a09686"
+   ],
+   "roofs": [
+    "#6f8077",
+    "#7d7871",
+    "#6f6a64"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Plagne Centre",
+   "lat": 45.506,
+   "lon": 6.6752,
+   "km": 0.4,
+   "walls": [
+    "#7a4632",
+    "#8a5a3e",
+    "#c9b79c",
+    "#5a2f28"
+   ],
+   "roofs": [
+    "#8d8a84",
+    "#9a9790",
+    "#77726c"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Aime 2000",
+   "lat": 45.5105,
+   "lon": 6.6659,
+   "km": 0.3,
+   "walls": [
+    "#6b4a34",
+    "#7d5a3f",
+    "#54392a"
+   ],
+   "roofs": [
+    "#8d8a84",
+    "#9a9790",
+    "#77726c"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Belle Plagne",
+   "lat": 45.5082,
+   "lon": 6.7065,
+   "km": 0.4,
+   "walls": [
+    "#a5683f",
+    "#8a4f35",
+    "#7a3f2e",
+    "#e3d8c4"
+   ],
+   "roofs": [
+    "#6f6a64",
+    "#7d7871",
+    "#8b8580"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Plagne Bellecôte",
+   "lat": 45.5138,
+   "lon": 6.6977,
+   "km": 0.22,
+   "walls": [
+    "#5a4234",
+    "#6d5140",
+    "#c8bda9"
+   ],
+   "roofs": [
+    "#8d8a84",
+    "#9a9790",
+    "#77726c"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Arc 1800",
+   "lat": 45.572,
+   "lon": 6.7805,
+   "km": 0.8,
+   "walls": [
+    "#7d4330",
+    "#96553a",
+    "#6a4a38",
+    "#a85f35",
+    "#d9a67a"
+   ],
+   "roofs": [
+    "#8d8a84",
+    "#9a9790",
+    "#77726c"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Arc 1600",
+   "lat": 45.5952,
+   "lon": 6.7935,
+   "km": 0.45,
+   "walls": [
+    "#5b2a24",
+    "#7b4630",
+    "#a9683d",
+    "#e9e6df"
+   ],
+   "roofs": [
+    "#8d8a84",
+    "#9a9790",
+    "#b0aca3"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Arc 2000",
+   "lat": 45.5713,
+   "lon": 6.8322,
+   "km": 0.35,
+   "walls": [
+    "#7c2f2a",
+    "#8c3a30",
+    "#5f3a2c",
+    "#8a5a3a"
+   ],
+   "roofs": [
+    "#8d8a84",
+    "#77726c",
+    "#6f6a64"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Arc 1950",
+   "lat": 45.5726,
+   "lon": 6.8277,
+   "km": 0.24,
+   "walls": [
+    "#d9a441",
+    "#b8564a",
+    "#e0a878",
+    "#d9c7a3",
+    "#8a5a3a",
+    "#a9a08e"
+   ],
+   "roofs": [
+    "#8b8580",
+    "#77726c",
+    "#9a948c"
+   ],
+   "style": "render",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "Aime 2000",
+   "he": "אם 2000",
+   "kind": "village",
+   "lat": 45.5105,
+   "lon": 6.6659
+  },
+  {
+   "name": "Plagne Centre",
+   "he": "פלאן סנטר",
+   "kind": "village",
+   "lat": 45.5063,
+   "lon": 6.6755
+  },
+  {
+   "name": "Plagne Bellecôte",
+   "he": "פלאן בלקוט",
+   "kind": "village",
+   "lat": 45.51349,
+   "lon": 6.69723
+  },
+  {
+   "name": "Belle Plagne",
+   "he": "בל פלאן",
+   "kind": "village",
+   "lat": 45.508205,
+   "lon": 6.706852
+  },
+  {
+   "name": "Montalbert",
+   "he": "מונטלבר",
+   "kind": "village",
+   "lat": 45.535007,
+   "lon": 6.637666
+  },
+  {
+   "name": "Montchavin",
+   "he": "מונשאבן",
+   "kind": "village",
+   "lat": 45.5597,
+   "lon": 6.7363
+  },
+  {
+   "name": "Les Coches",
+   "he": "לה קוש",
+   "kind": "village",
+   "lat": 45.554959,
+   "lon": 6.7275
+  },
+  {
+   "name": "Arc 1600",
+   "he": "ארק 1600",
+   "kind": "village",
+   "lat": 45.5957,
+   "lon": 6.7935
+  },
+  {
+   "name": "Arc 1800",
+   "he": "ארק 1800",
+   "kind": "village",
+   "lat": 45.57274,
+   "lon": 6.77783
+  },
+  {
+   "name": "Arc 1950",
+   "he": "ארק 1950",
+   "kind": "village",
+   "lat": 45.572765,
+   "lon": 6.8276
+  },
+  {
+   "name": "Arc 2000",
+   "he": "ארק 2000",
+   "kind": "village",
+   "lat": 45.57225,
+   "lon": 6.833085
+  },
+  {
+   "name": "Vallandry",
+   "he": "ולאנדרי",
+   "kind": "village",
+   "lat": 45.55617,
+   "lon": 6.76206
+  },
+  {
+   "name": "La Folie Douce Les Arcs",
+   "he": "לה פולי דוס",
+   "kind": "food",
+   "lat": 45.571639,
+   "lon": 6.785103
+  },
+  {
+   "name": "La Bergerie",
+   "he": "לה ברז'רי",
+   "kind": "food",
+   "lat": 45.502207,
+   "lon": 6.689641
+  },
+  {
+   "name": "L'Arpette",
+   "he": "לארפט",
+   "kind": "food",
+   "lat": 45.514027,
+   "lon": 6.708359
+  },
+  {
+   "name": "Le Chalet de la Roche",
+   "he": "שאלה דה לה רוש",
+   "kind": "food",
+   "lat": 45.525988,
+   "lon": 6.67341
+  },
+  {
+   "name": "L'Altiport",
+   "he": "לאלטיפור",
+   "kind": "food",
+   "lat": 45.577039,
+   "lon": 6.799518
+  },
+  {
+   "name": "Les Chalets de l'Arc",
+   "he": "לה שאלה דה לארק",
+   "kind": "food",
+   "lat": 45.567595,
+   "lon": 6.827975
+  },
+  {
+   "name": "Belliou la Fumée",
+   "he": "בליו לה פומה",
+   "kind": "food",
+   "lat": 45.58251,
+   "lon": 6.83403
+  },
+  {
+   "name": "Vanoise Express La Plagne",
+   "he": "ואנואז אקספרס · תחנת לה פלאן",
+   "kind": "landmark",
+   "lat": 45.549279,
+   "lon": 6.739398
+  },
+  {
+   "name": "Piste olympique de bobsleigh",
+   "he": "מסלול הבובסלי האולימפי",
+   "kind": "landmark",
+   "lat": 45.520591,
+   "lon": 6.67939
+  },
+  {
+   "name": "Passerelle de l'Aiguille Rouge",
+   "he": "גשר התצפית של אגוי רוז'",
+   "kind": "landmark",
+   "lat": 45.55152,
+   "lon": 6.8475
+  },
+  {
+   "name": "La Coupole",
+   "he": "לה קופול · כיפת העץ",
+   "kind": "landmark",
+   "lat": 45.596274,
+   "lon": 6.793807
+  },
+  {
+   "name": "Notre-Dame des Vernettes",
+   "he": "קפלת נוטרדאם דה ורנט",
+   "kind": "landmark",
+   "lat": 45.540765,
+   "lon": 6.78233
+  },
+  {
+   "name": "Aiguille Rouge",
+   "he": "אגוי רוז' 3226",
+   "kind": "peak",
+   "lat": 45.551819,
+   "lon": 6.848611
+  },
+  {
+   "name": "Mont Pourri",
+   "he": "מון פורי 3779",
+   "kind": "peak",
+   "lat": 45.528053,
+   "lon": 6.860091
+  },
+  {
+   "name": "Sommet de Bellecôte",
+   "he": "בלקוט 3417",
+   "kind": "peak",
+   "lat": 45.492503,
+   "lon": 6.782235
+  },
+  {
+   "name": "Roche de Mio",
+   "he": "רוש דה מיו 2739",
+   "kind": "peak",
+   "lat": 45.49255,
+   "lon": 6.73695
+  }
+ ],
+ "he": {
+  "Aime": "אם",
+  "Bellentre": "בלאנטר",
+  "Bourg-Saint-Maurice": "בור-סן-מוריס",
+  "Bozel": "בוזל",
+  "Champagny-en-Vanoise": "שמפאני-אן-ואנואז",
+  "Landry": "לאנדרי",
+  "Peisey-Nancroix": "פזה-נאנקרואה",
+  "Villaroger": "וילארוז'ה",
+  "Plagne Centre": "פלאן סנטר",
+  "Belle Plagne": "בל פלאן",
+  "Plagne Bellecôte": "פלאן בלקוט",
+  "Plagne Villages": "פלאן וילאז'",
+  "Plagne Soleil": "פלאן סוליי",
+  "Plagne 1800": "פלאן 1800",
+  "Aime 2000": "אם 2000",
+  "Montalbert": "מונטלבר",
+  "Montchavin": "מונשאבן",
+  "Les Coches": "לה קוש",
+  "Arc 1600": "ארק 1600",
+  "Arc 1800": "ארק 1800",
+  "Arc 1950": "ארק 1950",
+  "Arc 2000": "ארק 2000",
+  "Plan Peisey": "פלאן פזה",
+  "Vallandry": "ולאנדרי"
+ },
+ "crowds": [
+  {
+   "lat": 45.57137,
+   "lon": 6.78503,
+   "heading": 0,
+   "w": 0.01,
+   "d": 0.007,
+   "n": 60,
+   "party": true
+  },
+  {
+   "lat": 45.50208,
+   "lon": 6.68972,
+   "heading": 20,
+   "w": 0.009,
+   "d": 0.005,
+   "n": 45,
+   "party": true
+  }
+ ],
+ "new_lifts": [
+  {
+   "name": "Indiens",
+   "he": "אינדיאן",
+   "kind": "carpet",
+   "a": [
+    45.505085,
+    6.676724
+   ],
+   "b": [
+    45.504378,
+    6.677004
+   ]
+  }
+ ],
+ "pistes": [
+  {
+   "name": "Jardin Millerette",
+   "colour": "green"
+  },
+  {
+   "name": "Bovet",
+   "colour": "red"
+  }
+ ]
+}

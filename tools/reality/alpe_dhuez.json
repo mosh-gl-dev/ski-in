@@ -1,0 +1,701 @@
+{
+ "_about": "Alpe d'Huez with Huez, Oz, Vaujany, Villard-Reculas and Auris: what was seen on photos and the IGN aerial. Sources: data-sources/research/fr/out/alpe_dhuez.json",
+ "lifts": {
+  "Eau d'Olle Express": {
+   "he": "או ד'אול אקספרס",
+   "colour": "#55505c",
+   "station": [
+    "stationHood",
+    "#22252a"
+   ]
+  },
+  "Clos Giraud": {
+   "he": "קלו ז'ירו",
+   "seats": 10,
+   "colour": "#1c1d20"
+  },
+  "Vaujany-Alpette": {
+   "he": "ווז'אני · אלפט",
+   "kind": "tram",
+   "seats": 160,
+   "colour": "#e9e6da"
+  },
+  "Alpette-Rousses": {
+   "he": "אלפט · רוס",
+   "kind": "tram",
+   "seats": 160,
+   "colour": "#e9e6da"
+  },
+  "Marmottes 1": {
+   "he": "מרמוט 1",
+   "seats": 6,
+   "bubble": true,
+   "colour": "#2b2e33"
+  },
+  "Marmottes 2": {
+   "he": "מרמוט 2",
+   "colour": "#e6e8ea"
+  },
+  "Marmottes 3": {
+   "he": "מרמוט 3",
+   "kind": "big",
+   "seats": 33,
+   "colour": "#eceeee",
+   "station": [
+    "stationShell",
+    "#8f959b"
+   ]
+  },
+  "Pic Blanc 1": {
+   "he": "פיק בלאן 1",
+   "kind": "big",
+   "seats": 23,
+   "colour": "#3a3d42"
+  },
+  "Pic Blanc 2": {
+   "he": "פיק בלאן 2",
+   "kind": "big",
+   "seats": 23,
+   "colour": "#3a3d42"
+  },
+  "Pic Blanc": {
+   "he": "פיק בלאן",
+   "kind": "big",
+   "seats": 23,
+   "colour": "#3a3d42"
+  },
+  "Pic Blanc 3": {
+   "he": "פיק בלאן 3",
+   "kind": "tram",
+   "seats": 70,
+   "colour": "#23272b"
+  },
+  "TC Alpette": {
+   "he": "אלפט",
+   "seats": 12,
+   "bubble": false,
+   "colour": "#e9ebec",
+   "station": [
+    "stationShell",
+    "#c9cdd0"
+   ]
+  },
+  "Le Villarais": {
+   "he": "לה וילארה"
+  },
+  "Auris Express": {
+   "he": "אוריס אקספרס"
+  },
+  "Romains": {
+   "he": "רומאן",
+   "station": [
+    "stationHood",
+    "#9c7650"
+   ]
+  },
+  "Poutran 1": {
+   "he": "פוטראן 1",
+   "seats": 10
+  },
+  "Poutran 2": {
+   "he": "פוטראן 2"
+  },
+  "Poutran": {
+   "he": "פוטראן"
+  },
+  "Chalvet": {
+   "he": "שלבה",
+   "station": [
+    "stationHood",
+    "#7a5636"
+   ]
+  },
+  "Lièvre Blanc": {
+   "he": "לייבר בלאן · הארנב הלבן"
+  },
+  "Jeux": {
+   "he": "ז'ה",
+   "seats": 10,
+   "colour": "#33363b"
+  },
+  "Alpauris": {
+   "he": "אלפוריס"
+  },
+  "Fontfroide": {
+   "he": "פונפרואד"
+  },
+  "Vallonet": {
+   "he": "ואלונה"
+  },
+  "Rif Nel 1": {
+   "he": "ריף נל 1",
+   "colour": "#3a3f47"
+  },
+  "Rif Nel 2": {
+   "he": "ריף נל 2",
+   "seats": 10,
+   "colour": "#3a3f47"
+  },
+  "Rif Nel": {
+   "he": "ריף נל",
+   "colour": "#3a3f47"
+  },
+  "Vaujany-Villette": {
+   "he": "ווז'אני · וילט",
+   "colour": "#25282d"
+  },
+  "Villette-Montfrais": {
+   "he": "וילט · מונפרה",
+   "colour": "#25282d"
+  },
+  "Herpie": {
+   "he": "ארפי"
+  },
+  "Maronne": {
+   "he": "מארון"
+  },
+  "Louvets": {
+   "he": "לובה"
+  },
+  "Montfrais": {
+   "he": "מונפרה"
+  },
+  "Grande Sure": {
+   "he": "גראנד סור"
+  },
+  "Télécentre": {
+   "he": "טלסנטר"
+  },
+  "Signal": {
+   "he": "סיניאל",
+   "seats": 10,
+   "colour": "#33363b",
+   "station": [
+    "stationBox",
+    "#a8824f"
+   ]
+  },
+  "Huez Express": {
+   "he": "הואז אקספרס",
+   "colour": "#23282f",
+   "station": [
+    "stationHood",
+    "#c98f48"
+   ]
+  },
+  "Alpe Express": {
+   "he": "אלפ אקספרס",
+   "colour": "#1f2530",
+   "station": [
+    "stationHood",
+    "#b9803f"
+   ]
+  },
+  "Sures": {
+   "he": "סור",
+   "station": [
+    "stationHood",
+    "#c08a45"
+   ],
+   "colour": "#1a1c1d"
+  },
+  "Lombards": {
+   "he": "לומבאר"
+  },
+  "Enversin": {
+   "he": "אנברסן",
+   "colour": "#1c1d20"
+  },
+  "Lac Blanc": {
+   "he": "לאק בלאן · האגם הלבן",
+   "seats": 4
+  },
+  "Ascenseur Villard": {
+   "he": "מעלית וילאר"
+  },
+  "Petit Prince": {
+   "he": "פטי פרנס · הנסיך הקטן"
+  },
+  "Babars": {
+   "he": "באבאר"
+  },
+  "Stade": {
+   "he": "סטאד"
+  },
+  "TK Alpette": {
+   "he": "אלפט"
+  },
+  "Langaret": {
+   "he": "לאנגארה"
+  },
+  "Forêt": {
+   "he": "פורה · היער"
+  },
+  "Cloudit": {
+   "he": "קלודי"
+  },
+  "Piégut": {
+   "he": "פייגו"
+  },
+  "École 1": {
+   "he": "אקול 1"
+  },
+  "École 2": {
+   "he": "אקול 2"
+  },
+  "Montfrais 1": {
+   "he": "מונפרה 1"
+  },
+  "Clos du Pré": {
+   "he": "קלו דו פרה"
+  },
+  "Champ Clotury": {
+   "he": "שאן קלוטורי"
+  },
+  "Olmet": {
+   "he": "אולמה"
+  },
+  "Lama": {
+   "he": "לאמה"
+  },
+  "Tortue": {
+   "he": "טורטו · הצב"
+  },
+  "Bauchets": {
+   "he": "בו-שה"
+  },
+  "Grenouilles": {
+   "he": "גרנוי · הצפרדעים"
+  },
+  "Sagnes": {
+   "he": "סאן"
+  },
+  "Écureuils": {
+   "he": "אקוריי · הסנאים"
+  },
+  "Rousses": {
+   "he": "רוס"
+  },
+  "Tapis Rif Nel 1": {
+   "he": "מסוע ריף נל 1"
+  },
+  "Tapis Rif Nel 2": {
+   "he": "מסוע ריף נל 2"
+  },
+  "Tapis Moutons": {
+   "he": "מסוע הכבשים"
+  },
+  "Tapis Bergers": {
+   "he": "מסוע ברז'ה"
+  },
+  "Tapis Montfrais": {
+   "he": "מסוע מונפרה"
+  },
+  "Tapis Olmet": {
+   "he": "מסוע אולמה"
+  },
+  "Tapis Bambin": {
+   "he": "מסוע במבן"
+  },
+  "Tapis Escargot": {
+   "he": "מסוע החילזון"
+  },
+  "Fil Neige": {
+   "he": "חבל השלג"
+  }
+ },
+ "walls": [
+  "#eee6d4",
+  "#b9783f",
+  "#8c4a32",
+  "#a9713d",
+  "#5f463c",
+  "#d8cfbc",
+  "#a3482f"
+ ],
+ "roofs": [
+  "#a79c92",
+  "#8f9a98",
+  "#5a5f66",
+  "#6b5548",
+  "#3d4450"
+ ],
+ "palettes": [
+  {
+   "name": "Alpe d'Huez",
+   "lat": 45.0925,
+   "lon": 6.0665,
+   "km": 0.75,
+   "walls": [
+    "#eee3c4",
+    "#b9783f",
+    "#8c4a32",
+    "#efeae0",
+    "#4a4d50"
+   ],
+   "roofs": [
+    "#a79c92",
+    "#8e8a86",
+    "#6f7276"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Les Bergers",
+   "lat": 45.0887,
+   "lon": 6.0785,
+   "km": 0.4,
+   "walls": [
+    "#a3482f",
+    "#5f463c",
+    "#c08158",
+    "#a9713d"
+   ],
+   "roofs": [
+    "#6b5548",
+    "#8b8580",
+    "#5a5f66"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Huez",
+   "lat": 45.081,
+   "lon": 6.0575,
+   "km": 0.4,
+   "walls": [
+    "#e6e0d0",
+    "#c8b79a",
+    "#b0a08a",
+    "#8a6a48"
+   ],
+   "roofs": [
+    "#8f9a98",
+    "#7d858a",
+    "#5a5f66"
+   ],
+   "style": "render",
+   "flat": false
+  },
+  {
+   "name": "Oz 3300",
+   "lat": 45.1285,
+   "lon": 6.0712,
+   "km": 0.45,
+   "walls": [
+    "#b07a44",
+    "#8a5232",
+    "#6a3a2c",
+    "#e4d9c4"
+   ],
+   "roofs": [
+    "#8f9a98",
+    "#4f6660",
+    "#a8adb0"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Vaujany",
+   "lat": 45.158,
+   "lon": 6.0778,
+   "km": 0.6,
+   "walls": [
+    "#efeae0",
+    "#b5783f",
+    "#d8cfbc",
+    "#a5a096"
+   ],
+   "roofs": [
+    "#5d656d",
+    "#7c878d",
+    "#8f9a98"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Villard-Reculas",
+   "lat": 45.094,
+   "lon": 6.0328,
+   "km": 0.5,
+   "walls": [
+    "#5f4330",
+    "#7a5638",
+    "#b0a594",
+    "#e2d9c8"
+   ],
+   "roofs": [
+    "#8f9a98",
+    "#7c8387"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Auris station",
+   "lat": 45.0555,
+   "lon": 6.0775,
+   "km": 0.45,
+   "walls": [
+    "#d8d2c4",
+    "#8a5a3a",
+    "#b9a48a",
+    "#f0ece2"
+   ],
+   "roofs": [
+    "#8b8f92",
+    "#5a5f66",
+    "#6b5548"
+   ],
+   "style": "balcony",
+   "flat": true
+  }
+ ],
+ "places": [
+  {
+   "name": "La Folie Douce",
+   "he": "לה פולי דוס",
+   "kind": "food",
+   "lat": 45.103971,
+   "lon": 6.096168
+  },
+  {
+   "name": "Pic Blanc 3330 m",
+   "he": "תצפית פיק בלאן · 3330 מ׳",
+   "kind": "landmark",
+   "lat": 45.12498,
+   "lon": 6.12754
+  },
+  {
+   "name": "Grotte de Glace",
+   "he": "מערת הקרח",
+   "kind": "landmark",
+   "lat": 45.11814,
+   "lon": 6.10371
+  },
+  {
+   "name": "Église Notre-Dame des Neiges",
+   "he": "כנסיית נוטרדאם דה נז'",
+   "kind": "landmark",
+   "lat": 45.089622,
+   "lon": 6.068767
+  },
+  {
+   "name": "Église Saint-Ferréol · Dutch Corner",
+   "he": "פינת ההולנדים · עיקול 7",
+   "kind": "landmark",
+   "lat": 45.07742,
+   "lon": 6.05328
+  },
+  {
+   "name": "Altiport Henri Giraud",
+   "he": "שדה התעופה אנרי ז'ירו",
+   "kind": "landmark",
+   "lat": 45.088623,
+   "lon": 6.085444
+  },
+  {
+   "name": "Site de Brandes",
+   "he": "בראנד · מכרות הכסף מימי הביניים",
+   "kind": "landmark",
+   "lat": 45.0858,
+   "lon": 6.0861
+  },
+  {
+   "name": "Luge sur rail",
+   "he": "מזחלת ההרים על מסילה",
+   "kind": "landmark",
+   "lat": 45.089603,
+   "lon": 6.077842
+  },
+  {
+   "name": "AgorAlp - Palais des Sports",
+   "he": "אגוראלפ · היכל הספורט",
+   "kind": "landmark",
+   "lat": 45.089633,
+   "lon": 6.070339
+  },
+  {
+   "name": "Piscine de plein air",
+   "he": "הבריכה המחוממת בחוץ",
+   "kind": "landmark",
+   "lat": 45.09241,
+   "lon": 6.06754
+  },
+  {
+   "name": "Club Med La Sarenne",
+   "he": "קלאב מד לה סארן",
+   "kind": "landmark",
+   "lat": 45.089165,
+   "lon": 6.081442
+  },
+  {
+   "name": "Lac Blanc",
+   "he": "לאק בלאן · האגם הלבן",
+   "kind": "landmark",
+   "lat": 45.115093,
+   "lon": 6.106488
+  },
+  {
+   "name": "Lac Besson",
+   "he": "אגם בסון",
+   "kind": "landmark",
+   "lat": 45.117672,
+   "lon": 6.087678
+  },
+  {
+   "name": "Col de Sarenne",
+   "he": "קול דה סארן · 1999 מ׳",
+   "kind": "landmark",
+   "lat": 45.08753,
+   "lon": 6.14906
+  },
+  {
+   "name": "Croix de Cassini",
+   "he": "צלב קסיני",
+   "kind": "landmark",
+   "lat": 45.073155,
+   "lon": 6.134507
+  },
+  {
+   "name": "Lac du Verney",
+   "he": "אגם ורנה",
+   "kind": "landmark",
+   "lat": 45.139781,
+   "lon": 6.046861
+  },
+  {
+   "name": "Pic de l'Étendard",
+   "he": "פיק דה ל'אטנדאר",
+   "kind": "peak",
+   "lat": 45.154544,
+   "lon": 6.143792
+  },
+  {
+   "name": "Dôme des Petites Rousses",
+   "he": "דום דה פטיט רוס · כ-2800 מ׳",
+   "kind": "peak",
+   "lat": 45.127546,
+   "lon": 6.104973
+  },
+  {
+   "name": "Signal de l'Homme",
+   "he": "סיניאל דה ל'אום · כ-2175 מ׳",
+   "kind": "peak",
+   "lat": 45.066255,
+   "lon": 6.086083
+  },
+  {
+   "name": "Signal 2108",
+   "he": "סיניאל 2108",
+   "kind": "food",
+   "lat": 45.09922,
+   "lon": 6.05981
+  },
+  {
+   "name": "Chantebise 2100",
+   "he": "שאנטביז 2100",
+   "kind": "food",
+   "lat": 45.105667,
+   "lon": 6.085407
+  },
+  {
+   "name": "La Cabane",
+   "he": "לה קבאן",
+   "kind": "food",
+   "lat": 45.09789,
+   "lon": 6.08842
+  },
+  {
+   "name": "Plage des Neiges",
+   "he": "פלאז' דה נז' · חוף השלג",
+   "kind": "food",
+   "lat": 45.105996,
+   "lon": 6.078876
+  },
+  {
+   "name": "Chalet du Lac Besson",
+   "he": "שאלה דו לאק בסון",
+   "kind": "food",
+   "lat": 45.115322,
+   "lon": 6.087209
+  },
+  {
+   "name": "Auberge de la Combe Haute",
+   "he": "אוברז' דה לה קומב אוט",
+   "kind": "food",
+   "lat": 45.081537,
+   "lon": 6.096458
+  },
+  {
+   "name": "La Bergerie",
+   "he": "לה ברז'רי",
+   "kind": "food",
+   "lat": 45.096943,
+   "lon": 6.037095
+  },
+  {
+   "name": "Chez Passoud",
+   "he": "שה פאסו",
+   "kind": "food",
+   "lat": 45.138052,
+   "lon": 6.094116
+  },
+  {
+   "name": "L'Île d'Oz",
+   "he": "ליל ד'אוז",
+   "kind": "food",
+   "lat": 45.136607,
+   "lon": 6.088745
+  },
+  {
+   "name": "Les Airelles",
+   "he": "לז ארל",
+   "kind": "food",
+   "lat": 45.160236,
+   "lon": 6.098834
+  },
+  {
+   "name": "Zig Zag",
+   "he": "זיג זאג",
+   "kind": "food",
+   "lat": 45.078744,
+   "lon": 6.085954
+  },
+  {
+   "name": "Smithy's Tavern",
+   "he": "סמית'יז טאברן",
+   "kind": "food",
+   "lat": 45.092053,
+   "lon": 6.064829
+  }
+ ],
+ "he": {
+  "Auris": "אוריס",
+  "Clavans-en-Haut-Oisans": "קלאבאן-אן-או-אואזאן",
+  "Huez": "הואז",
+  "La Garde": "לה גארד",
+  "Le Freney-d'Oisans": "לה פרנה ד'אואזאן",
+  "Oz": "אוז",
+  "Vaujany": "ווז'אני",
+  "Villard-Reculas": "וילאר-רקולא",
+  "Allemond": "אלמון",
+  "Alpe d'Huez": "אלפ דואז",
+  "L'Alpe d'Huez": "אלפ דואז"
+ },
+ "crowds": [
+  {
+   "lat": 45.1038,
+   "lon": 6.09619,
+   "heading": 0,
+   "w": 0.013,
+   "d": 0.007,
+   "n": 80,
+   "party": true
+  }
+ ]
+}

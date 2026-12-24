@@ -1,0 +1,314 @@
+{
+ "key": "bielmonte",
+ "id": "2fc9c30dd5e5",
+ "title": "Alpe di Mera – Bielmonte (Oasi Zegna)",
+ "he": "אלפה די מרה – ביאלמונטה",
+ "km": 35.6,
+ "also": [
+  "Scopello / Alpe di Mera",
+  "Bielmonte",
+  "Alpe di Mera (Scopello)",
+  "Scopello",
+  "Valsesia",
+  "Mera"
+ ],
+ "villages": [],
+ "web": "https://alpedimera.it/",
+ "middle": [
+  45.71484,
+  8.08178
+ ],
+ "heights_m": [
+  683.4,
+  1738
+ ],
+ "box": {
+  "south": 45.6625,
+  "north": 45.7672,
+  "west": 8.0707,
+  "east": 8.0928
+ },
+ "lifts": [
+  {
+   "name": "Scopello - Mera",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 2174,
+   "from_m": 683,
+   "to_m": 1527,
+   "a": [
+    45.76698,
+    8.08609
+   ],
+   "b": [
+    45.74766,
+    8.09012
+   ]
+  },
+  {
+   "name": "Seggiovia Biposto Bimella",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 1313,
+   "from_m": 1345,
+   "to_m": 1722,
+   "a": [
+    45.74769,
+    8.07971
+   ],
+   "b": [
+    45.7371,
+    8.07226
+   ]
+  },
+  {
+   "name": "Dosso Grande",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 968,
+   "from_m": 1228,
+   "to_m": 1620,
+   "a": [
+    45.67029,
+    8.07086
+   ],
+   "b": [
+    45.66552,
+    8.08126
+   ]
+  },
+  {
+   "name": "Camparient",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 927,
+   "from_m": 1421,
+   "to_m": 1737,
+   "a": [
+    45.74646,
+    8.08262
+   ],
+   "b": [
+    45.7386,
+    8.08654
+   ]
+  },
+  {
+   "name": "Buca di Forno",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 617,
+   "from_m": 1445,
+   "to_m": 1619,
+   "a": [
+    45.66517,
+    8.07329
+   ],
+   "b": [
+    45.66533,
+    8.08121
+   ]
+  },
+  {
+   "name": "Moncerchio",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 584,
+   "from_m": 1387,
+   "to_m": 1616,
+   "a": [
+    45.67177,
+    8.08766
+   ],
+   "b": [
+    45.66656,
+    8.08674
+   ]
+  },
+  {
+   "name": "Muschiera",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 561,
+   "from_m": 1287,
+   "to_m": 1494,
+   "a": [
+    45.67511,
+    8.09264
+   ],
+   "b": [
+    45.67495,
+    8.08543
+   ]
+  },
+  {
+   "name": "Piazzale",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 438,
+   "from_m": 1489,
+   "to_m": 1616,
+   "a": [
+    45.66267,
+    8.08601
+   ],
+   "b": [
+    45.66656,
+    8.08674
+   ]
+  },
+  {
+   "name": "Campo",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 382,
+   "from_m": 1510,
+   "to_m": 1600,
+   "a": [
+    45.74321,
+    8.08105
+   ],
+   "b": [
+    45.73978,
+    8.08075
+   ]
+  },
+  {
+   "name": "Massaro",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 292,
+   "from_m": 1432,
+   "to_m": 1491,
+   "a": [
+    45.67259,
+    8.08347
+   ],
+   "b": [
+    45.67454,
+    8.08598
+   ]
+  },
+  {
+   "name": "Montemarca",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 279,
+   "from_m": 1491,
+   "to_m": 1618,
+   "a": [
+    45.66351,
+    8.08381
+   ],
+   "b": [
+    45.66562,
+    8.08186
+   ]
+  },
+  {
+   "name": "Tappetino Piazzale",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 77,
+   "from_m": 1492,
+   "to_m": 1512,
+   "a": [
+    45.66293,
+    8.08533
+   ],
+   "b": [
+    45.66355,
+    8.08576
+   ]
+  },
+  {
+   "name": "Tapis Roulant",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 60,
+   "from_m": 1473,
+   "to_m": 1485,
+   "a": [
+    45.74742,
+    8.08717
+   ],
+   "b": [
+    45.74691,
+    8.08747
+   ]
+  }
+ ],
+ "runs": [
+  "1 Camparient (intermediate)",
+  "1A Boschetto (intermediate)",
+  "6 Canalone (intermediate)",
+  "Baita (intermediate)",
+  "Bimella (advanced)",
+  "Boschetto (intermediate)",
+  "Camparient (intermediate)",
+  "Campo (easy)",
+  "Canalone (intermediate)",
+  "Capricorno (intermediate)",
+  "Colma (intermediate)",
+  "Mera-Scopello (intermediate)",
+  "Pianaccia (easy)",
+  "Pista Buca di Forno 1 (intermediate)",
+  "Pista Buca di Forno 2 (intermediate)",
+  "Pista Cerchio (intermediate)",
+  "Pista Dosso Grande (advanced)",
+  "Pista Gare (intermediate)",
+  "Pista Gare piazzale (intermediate)",
+  "Pista Massaro (easy)",
+  "Pista Muschiera (intermediate)",
+  "Pista Piazzale (intermediate)",
+  "Pista Primavera (intermediate)",
+  "Pista Raccordo (intermediate)",
+  "Pista Raccordo Buca di Forno (easy)",
+  "Pista Raccordo Montemarca (easy)",
+  "Pista Sole (intermediate)",
+  "Pista raccordo Massaro (easy)",
+  "Primavera (intermediate)",
+  "Rastò (intermediate)",
+  "Rientro Capricorno (easy)",
+  "Trogo (intermediate)"
+ ]
+}

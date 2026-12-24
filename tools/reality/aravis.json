@@ -1,0 +1,653 @@
+{
+ "_about": "What was found by hand about the Aravis: La Clusaz, Manigod, Le Grand-Bornand (winter 2026/27). Sources: data-sources/research/fr/out/aravis.json",
+ "lifts": {
+  "Rosay": {
+   "he": "רוזה",
+   "colour": "#1f2022",
+   "bubble": false
+  },
+  "Fernuy": {
+   "he": "פרנואי",
+   "kind": "big",
+   "seats": 16,
+   "colour": "#eceeec"
+  },
+  "Annes": {
+   "he": "אן"
+  },
+  "Terres Rouges": {
+   "he": "טר רוז'"
+  },
+  "Col de Balme": {
+   "he": "קול דה בלם",
+   "kind": "chair",
+   "seats": 6
+  },
+  "Beauregard": {
+   "he": "בורגאר",
+   "seats": 8,
+   "colour": "#e4e6e8",
+   "station": [
+    "stationHood",
+    "#9a8f7c"
+   ]
+  },
+  "Bossonnet": {
+   "he": "בוסונה",
+   "colour": "#f2f4f5",
+   "station": [
+    "stationHood",
+    "#2b2d30"
+   ]
+  },
+  "Côte 2000": {
+   "he": "קוט 2000",
+   "state": "closed"
+  },
+  "Balme": {
+   "he": "בלם",
+   "seats": 12,
+   "colour": "#f0f1ee"
+  },
+  "Floria": {
+   "he": "פלוריה"
+  },
+  "Lachat": {
+   "he": "לאשה"
+  },
+  "Crêt du Merle": {
+   "he": "קרה דו מרל",
+   "station": [
+    "stationHood",
+    "#3a3f45"
+   ]
+  },
+  "Combe des Juments": {
+   "he": "קומב דה ז'ומאן"
+  },
+  "Maroly": {
+   "he": "מארולי"
+  },
+  "Joyère": {
+   "he": "ז'ואייר",
+   "seats": 4,
+   "colour": "#c8232b",
+   "bubble": false
+  },
+  "Almet": {
+   "he": "אלמה"
+  },
+  "Grands Laquais": {
+   "he": "גראן לאקה"
+  },
+  "Col de Châtillon": {
+   "he": "קול דה שאטיון"
+  },
+  "Étale": {
+   "he": "אטאל",
+   "colour": "#e8ecef"
+  },
+  "Tolar": {
+   "he": "טולאר"
+  },
+  "Aiguille": {
+   "he": "אגווי"
+  },
+  "Charmieux": {
+   "he": "שארמיה",
+   "station": [
+    "stationHood",
+    "#2a2b2d"
+   ]
+  },
+  "Torchère": {
+   "he": "טורשר"
+  },
+  "Merle": {
+   "he": "מרל"
+  },
+  "Tête de Cabeau": {
+   "he": "טט דה קאבו"
+  },
+  "Belvédère": {
+   "he": "בלוודר"
+  },
+  "Crêt du Loup": {
+   "he": "קרה דו לו",
+   "station": [
+    "stationHood",
+    "#2f3033"
+   ]
+  },
+  "Châtelet": {
+   "he": "שאטלה"
+  },
+  "Grand Chamois": {
+   "he": "גראן שאמואה"
+  },
+  "Duche": {
+   "he": "דוש"
+  },
+  "Taverne": {
+   "he": "טאוורן",
+   "seats": 4
+  },
+  "Chevreuil": {
+   "he": "שוורוי"
+  },
+  "Crête Blanche": {
+   "he": "קרט בלאנש"
+  },
+  "Stade": {
+   "he": "סטאד"
+  },
+  "Grand Choucas": {
+   "he": "גראן שוקה"
+  },
+  "Juments 2000": {
+   "he": "ז'ומאן 2000"
+  },
+  "Louveteau": {
+   "he": "לובטו"
+  },
+  "Prarian 1": {
+   "he": "פראריאן 1"
+  },
+  "Prarian 2": {
+   "he": "פראריאן 2"
+  },
+  "Arces": {
+   "he": "ארס"
+  },
+  "Grand Crêt": {
+   "he": "גראן קרה"
+  },
+  "Névé": {
+   "he": "נווה"
+  },
+  "Aiglons": {
+   "he": "אגלון"
+  },
+  "Étrivaz": {
+   "he": "אטריוואז"
+  },
+  "P'tit Loup": {
+   "he": "פטי לו"
+  },
+  "Patinoire": {
+   "he": "פטינואר",
+   "seats": 10,
+   "colour": "#eff1f2"
+  },
+  "Bois des Raiches": {
+   "he": "בואה דה רש"
+  },
+  "Ceutire": {
+   "he": "סוטיר"
+  },
+  "Bergerie": {
+   "he": "ברז'רי"
+  },
+  "Petit Chamois": {
+   "he": "פטי שאמואה"
+  },
+  "Transval": {
+   "he": "טרנסוואל",
+   "seats": 80,
+   "colour": "#e9ebea"
+  },
+  "Mulaterie": {
+   "he": "מולטרי"
+  },
+  "Croix Fry": {
+   "he": "קרואה פרי"
+  },
+  "Riffroids": {
+   "he": "ריפרואה"
+  },
+  "Côte": {
+   "he": "קוט"
+  },
+  "Grenêche": {
+   "he": "גרנש"
+  },
+  "Rhodos": {
+   "he": "רודוס"
+  },
+  "Petit Choucas": {
+   "he": "פטי שוקה"
+  },
+  "Combes": {
+   "he": "קומב"
+  },
+  "Blanchot": {
+   "he": "בלאנשו"
+  },
+  "Alpage Express": {
+   "he": "אלפאז' אקספרס"
+  },
+  "Étoile des Neiges": {
+   "he": "אטואל דה נז'"
+  },
+  "Nant": {
+   "he": "נאן"
+  },
+  "Champ Bleu": {
+   "he": "שאן בלה"
+  },
+  "Outalays": {
+   "he": "אוטלה"
+  },
+  "Chevrette": {
+   "he": "שוורט"
+  },
+  "Rosières": {
+   "he": "רוזייר"
+  },
+  "U'Fredy": {
+   "he": "פרדי"
+  },
+  "Baby Chou": {
+   "he": "בייבי שו",
+   "state": "removed"
+  },
+  "Baby": {
+   "he": "בייבי"
+  },
+  "P'tit Bossonnet": {
+   "he": "פטי בוסונה"
+  },
+  "Club des Oursons": {
+   "he": "קלאב דה אורסון"
+  },
+  "Castor": {
+   "he": "קאסטור"
+  },
+  "Piou Piou": {
+   "he": "פיו פיו"
+  },
+  "Champ Giguet": {
+   "he": "שאן ז'יגה"
+  }
+ },
+ "pistes": [
+  {
+   "name": "L'Envers",
+   "lat": 45.88935,
+   "lon": 6.42666,
+   "colour": "blue"
+  },
+  {
+   "name": "L'Envers, Les Joux",
+   "lat": 45.88368,
+   "lon": 6.43092,
+   "colour": "blue"
+  },
+  {
+   "name": "Les Joux, L'Envers",
+   "lat": 45.88334,
+   "lon": 6.43043,
+   "colour": "blue"
+  },
+  {
+   "name": "Le Coeur Du Village",
+   "lat": 45.90223,
+   "lon": 6.42701,
+   "colour": "blue"
+  },
+  {
+   "name": "Eterlou",
+   "lat": 45.86046,
+   "lon": 6.42212,
+   "colour": "black"
+  },
+  {
+   "name": "Col de Chatillon",
+   "lat": 45.95424,
+   "lon": 6.46883,
+   "colour": "blue"
+  },
+  {
+   "name": "Les violettes",
+   "lat": 45.96188,
+   "lon": 6.45924,
+   "colour": "blue"
+  }
+ ],
+ "walls": [
+  "#8a5635",
+  "#a8703f",
+  "#6b4128",
+  "#c08a52",
+  "#efe9dc",
+  "#ddd0b4",
+  "#b9ab95",
+  "#7a3f27"
+ ],
+ "roofs": [
+  "#8b8378",
+  "#746d64",
+  "#9a948a",
+  "#5f6064",
+  "#6e4a3c"
+ ],
+ "palettes": [
+  {
+   "name": "La Clusaz (dark wood over white render, weathered shingles)",
+   "lat": 45.9048,
+   "lon": 6.4245,
+   "km": 0.45,
+   "walls": [
+    "#6b4128",
+    "#8a5635",
+    "#efe9dc",
+    "#e2d8c4",
+    "#a8703f"
+   ],
+   "roofs": [
+    "#8b8378",
+    "#746d64",
+    "#5f6064"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "La Clusaz, blocks of the seventies above the village",
+   "lat": 45.9074,
+   "lon": 6.4266,
+   "km": 0.2,
+   "walls": [
+    "#d9d5cc",
+    "#8b867d",
+    "#5a4536",
+    "#b9b3a8"
+   ],
+   "roofs": [
+    "#6f6b66",
+    "#8b8378"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Le Grand-Bornand village",
+   "lat": 45.9422,
+   "lon": 6.4285,
+   "km": 0.5,
+   "walls": [
+    "#efe6d2",
+    "#e0c79c",
+    "#c08245",
+    "#8a5635",
+    "#b3a891"
+   ],
+   "roofs": [
+    "#857d73",
+    "#6a6660",
+    "#7a4a3c",
+    "#8d9ba3"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Le Chinaillon",
+   "lat": 45.9735,
+   "lon": 6.456,
+   "km": 0.7,
+   "walls": [
+    "#b07a45",
+    "#8a5635",
+    "#a4582f",
+    "#e0d2b0",
+    "#c99b63"
+   ],
+   "roofs": [
+    "#9a948a",
+    "#857d73",
+    "#6f6a63"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Vieux Chinaillon (old farms of wood and stone)",
+   "lat": 45.9716,
+   "lon": 6.4478,
+   "km": 0.15,
+   "walls": [
+    "#6f5a47",
+    "#85705a",
+    "#5a4435",
+    "#cfc4ae"
+   ],
+   "roofs": [
+    "#8b8378",
+    "#756e66"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Manigod, Croix Fry and Merdassier",
+   "lat": 45.868,
+   "lon": 6.408,
+   "km": 1.3,
+   "walls": [
+    "#7a4326",
+    "#7a3a24",
+    "#a0703f",
+    "#5d3a26",
+    "#d8d0c0"
+   ],
+   "roofs": [
+    "#55595e",
+    "#8b8378",
+    "#6b6f73"
+   ],
+   "style": "balcony"
+  }
+ ],
+ "places": [
+  {
+   "name": "Passerelle de Balme",
+   "he": "המרפסת של בלם 2477 – נוף למון בלאן",
+   "kind": "landmark",
+   "lat": 45.89633,
+   "lon": 6.50162
+  },
+  {
+   "name": "Combe de Balme",
+   "he": "קומב דה בלם",
+   "kind": "landmark",
+   "lat": 45.9005,
+   "lon": 6.4905
+  },
+  {
+   "name": "Crêt du Loup",
+   "he": "קרה דו לו 1857",
+   "kind": "landmark",
+   "lat": 45.8909,
+   "lon": 6.4517
+  },
+  {
+   "name": "Plateau de Beauregard",
+   "he": "רמת בורגאר 1650",
+   "kind": "landmark",
+   "lat": 45.89368,
+   "lon": 6.40713
+  },
+  {
+   "name": "Mont Lachat de Châtillon",
+   "he": "מון לאשה 2100",
+   "kind": "peak",
+   "lat": 45.95876,
+   "lon": 6.47719
+  },
+  {
+   "name": "Pointe Percée",
+   "he": "פואנט פרסה 2750",
+   "kind": "peak",
+   "lat": 45.95581,
+   "lon": 6.5558
+  },
+  {
+   "name": "Lac des Confins",
+   "he": "אגם קונפן",
+   "kind": "landmark",
+   "lat": 45.91603,
+   "lon": 6.47612
+  },
+  {
+   "name": "Lac du Maroly",
+   "he": "אגם מארולי",
+   "kind": "landmark",
+   "lat": 45.96868,
+   "lon": 6.48655
+  },
+  {
+   "name": "Col des Aravis",
+   "he": "מעבר אראוויס 1486",
+   "kind": "landmark",
+   "lat": 45.87233,
+   "lon": 6.46489
+  },
+  {
+   "name": "Col de la Croix Fry",
+   "he": "קול דה לה קרואה פרי 1467",
+   "kind": "landmark",
+   "lat": 45.87729,
+   "lon": 6.40447
+  },
+  {
+   "name": "Col de Merdassier",
+   "he": "קול דה מרדסייה 1500",
+   "kind": "landmark",
+   "lat": 45.86316,
+   "lon": 6.41669
+  },
+  {
+   "name": "Église Sainte-Foy",
+   "he": "כנסיית סנט פואה",
+   "kind": "landmark",
+   "lat": 45.90486,
+   "lon": 6.42406
+  },
+  {
+   "name": "Église Notre-Dame-de-l'Assomption",
+   "he": "כנסיית לה גרן בורנאן",
+   "kind": "landmark",
+   "lat": 45.94218,
+   "lon": 6.42794
+  },
+  {
+   "name": "Vieux Chinaillon",
+   "he": "שינאיון הישנה",
+   "kind": "landmark",
+   "lat": 45.97152,
+   "lon": 6.44772
+  },
+  {
+   "name": "Luge des Bois",
+   "he": "מזחלת היער (לוז' דה בואה)",
+   "kind": "landmark",
+   "lat": 45.90496,
+   "lon": 6.43271
+  },
+  {
+   "name": "LCZ Snowpark",
+   "he": "סנופארק לה קלוזה",
+   "kind": "landmark",
+   "lat": 45.89622,
+   "lon": 6.44499
+  },
+  {
+   "name": "Espace Aquatique des Aravis",
+   "he": "הבריכה המחוממת של לה קלוזה",
+   "kind": "landmark",
+   "lat": 45.90744,
+   "lon": 6.42871
+  },
+  {
+   "name": "Le Hameau des Alpes",
+   "he": "מוזיאון הרבלושון",
+   "kind": "landmark",
+   "lat": 45.89666,
+   "lon": 6.42459
+  },
+  {
+   "name": "La-Ô",
+   "he": "לה-או (אפרה-סקי)",
+   "kind": "food",
+   "lat": 45.8753,
+   "lon": 6.43065
+  },
+  {
+   "name": "La Bergerie",
+   "he": "לה ברז'רי 1900",
+   "kind": "food",
+   "lat": 45.90056,
+   "lon": 6.48119
+  },
+  {
+   "name": "La Trace",
+   "he": "לה טראס",
+   "kind": "food",
+   "lat": 45.91032,
+   "lon": 6.46739
+  },
+  {
+   "name": "Le Grizzly",
+   "he": "לה גריזלי",
+   "kind": "food",
+   "lat": 45.89261,
+   "lon": 6.40534
+  },
+  {
+   "name": "La Scierie",
+   "he": "לה סיירי",
+   "kind": "food",
+   "lat": 45.90611,
+   "lon": 6.42815
+  },
+  {
+   "name": "Le Chalet du Maroly",
+   "he": "שאלה דו מארולי",
+   "kind": "food",
+   "lat": 45.97458,
+   "lon": 6.47781
+  },
+  {
+   "name": "La Taverne du Chinaillon",
+   "he": "לה טאוורן",
+   "kind": "food",
+   "lat": 45.9549,
+   "lon": 6.45547
+  },
+  {
+   "name": "Le Châtillon",
+   "he": "לה שאטיון",
+   "kind": "food",
+   "lat": 45.95927,
+   "lon": 6.45684
+  }
+ ],
+ "he": {
+  "La Clusaz": "לה קלוזה",
+  "Le Grand-Bornand": "לה גרן בורנאן",
+  "Manigod": "מאניגו",
+  "Thônes": "טון",
+  "Les Villards-sur-Thônes": "לה וילאר",
+  "Le Chinaillon": "לה שינאיון",
+  "Saint-Jean-de-Sixt": "סן ז'אן דה סיקס",
+  "Les Confins": "לה קונפן",
+  "La Giettaz": "לה ז'ייטה"
+ },
+ "crowds": [
+  {
+   "lat": 45.87523,
+   "lon": 6.43054,
+   "heading": 25,
+   "w": 0.011,
+   "d": 0.007,
+   "n": 60,
+   "party": true
+  }
+ ]
+}

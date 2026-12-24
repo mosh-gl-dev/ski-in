@@ -1,0 +1,325 @@
+{
+ "_about": "What was found by hand about this space, winter 2026/27. Sources: data-sources/research/it/out/asiago.json",
+ "lifts": {
+  "Forte Verena": {
+   "he": "פורטה ורנה",
+   "kind": "bubble",
+   "bubble": true,
+   "colour": "#2a55b8"
+  },
+  "Busa Fonda - Meletta": {
+   "he": "בוזה פונדה–מלטה",
+   "bubble": false
+  },
+  "Ronchetto - Meletta di Gallio": {
+   "he": "רונקטו–מלטה די גאליו",
+   "bubble": false
+  },
+  "Bosco degli Urogalli": {
+   "he": "בוסקו דלי אורוגאלי"
+  },
+  "Busa Fonda - Monte Ongara": {
+   "he": "בוזה פונדה–מונטה אונגרה",
+   "bubble": false
+  },
+  "Meletta Davanti": {
+   "he": "מלטה דבנטי",
+   "bubble": false
+  },
+  "Cima Aquila": {
+   "he": "צ'ימה אקווילה"
+  },
+  "Direttissima Ovest": {
+   "he": "דירטיסימה אובסט"
+  },
+  "Direttissima Est": {
+   "he": "דירטיסימה אסט"
+  },
+  "Casa Rossa": {
+   "he": "קאזה רוסה"
+  },
+  "Biancoia Est": {
+   "he": "ביאנקויה אסט"
+  },
+  "Biancoia Centro": {
+   "he": "ביאנקויה צ'נטרו"
+  },
+  "Biancoia Ovest": {
+   "he": "ביאנקויה אובסט"
+  },
+  "Verenetta Baby": {
+   "he": "ורנטה בייבי"
+  },
+  "Kaberlaba Baby": {
+   "he": "קברלבה בייבי"
+  }
+ },
+ "walls": [
+  "#e8b84a",
+  "#efe4cc",
+  "#d99c82",
+  "#e9d08a",
+  "#8fb5a2",
+  "#cfc6b4",
+  "#c98268"
+ ],
+ "roofs": [
+  "#6d6763",
+  "#57585a",
+  "#7d5f52",
+  "#8c9294",
+  "#4f7a66"
+ ],
+ "palettes": [
+  {
+   "name": "Asiago",
+   "lat": 45.876,
+   "lon": 11.509,
+   "km": 0.9,
+   "walls": [
+    "#d99c82",
+    "#e9d08a",
+    "#e8b84a",
+    "#8fb5a2",
+    "#efe4cc",
+    "#c98268",
+    "#cfc6b4"
+   ],
+   "roofs": [
+    "#6d6763",
+    "#57585a",
+    "#7d5f52",
+    "#8c9294",
+    "#4f7a66"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Gallio",
+   "lat": 45.8918,
+   "lon": 11.549,
+   "km": 0.7,
+   "walls": [
+    "#cfc6b4",
+    "#d8c9a0",
+    "#efe4cc",
+    "#e9d08a"
+   ],
+   "roofs": [
+    "#6d6763",
+    "#7d5f52",
+    "#57585a",
+    "#8c9294"
+   ],
+   "style": "render"
+  }
+ ],
+ "places": [
+  {
+   "name": "Monte Verena",
+   "he": "מונטה ורנה 2015",
+   "kind": "peak",
+   "lat": 45.93066,
+   "lon": 11.41388
+  },
+  {
+   "name": "Monte Ongara",
+   "he": "מונטה אונגרה 1612",
+   "kind": "peak",
+   "lat": 45.91232,
+   "lon": 11.56033
+  },
+  {
+   "name": "Cima Larici",
+   "he": "צ'ימה לריצ'י 2033",
+   "kind": "peak",
+   "lat": 45.98011,
+   "lon": 11.42305
+  },
+  {
+   "name": "Cima Portule",
+   "he": "צ'ימה פורטולה 2310",
+   "kind": "peak",
+   "lat": 45.97919,
+   "lon": 11.44719
+  },
+  {
+   "name": "Forte Verena",
+   "he": "מבצר ורנה",
+   "kind": "landmark",
+   "lat": 45.93088,
+   "lon": 11.414
+  },
+  {
+   "name": "Rifugio Verena",
+   "he": "מקלט ורנה",
+   "kind": "food",
+   "lat": 45.93055,
+   "lon": 11.41304
+  },
+  {
+   "name": "Rifugio Verenetta",
+   "he": "ורנטה",
+   "kind": "food",
+   "lat": 45.91798,
+   "lon": 11.40427
+  },
+  {
+   "name": "Sport&Gourmet",
+   "he": "בוזה פונדה",
+   "kind": "food",
+   "lat": 45.92002,
+   "lon": 11.56198
+  },
+  {
+   "name": "Relax&Gourmet",
+   "he": "מלטה די מצו",
+   "kind": "food",
+   "lat": 45.92449,
+   "lon": 11.57403
+  },
+  {
+   "name": "Rifugio Val Formica",
+   "he": "ואל פורמיקה",
+   "kind": "food",
+   "lat": 45.97295,
+   "lon": 11.40567
+  },
+  {
+   "name": "Rifugio Larici da Alessio",
+   "he": "לריצ'י",
+   "kind": "food",
+   "lat": 45.97081,
+   "lon": 11.41292
+  },
+  {
+   "name": "La Terrazza Casa Rossa",
+   "he": "קאזה רוסה",
+   "kind": "food",
+   "lat": 45.85281,
+   "lon": 11.49548
+  },
+  {
+   "name": "Baita Rifugio Biancoia",
+   "he": "ביאנקויה",
+   "kind": "food",
+   "lat": 45.82715,
+   "lon": 11.62926
+  },
+  {
+   "name": "Sacrario Militare del Leiten",
+   "he": "אנדרטת ההרוגים",
+   "kind": "landmark",
+   "lat": 45.87468,
+   "lon": 11.52097
+  },
+  {
+   "name": "Duomo di San Matteo",
+   "he": "דואומו אזיאגו",
+   "kind": "landmark",
+   "lat": 45.87549,
+   "lon": 11.50746
+  },
+  {
+   "name": "Osservatorio Astrofisico",
+   "he": "מצפה הכוכבים",
+   "kind": "landmark",
+   "lat": 45.86617,
+   "lon": 11.52662
+  },
+  {
+   "name": "Valbella",
+   "he": "ולבלה",
+   "kind": "landmark",
+   "lat": 45.87262,
+   "lon": 11.56572
+  },
+  {
+   "name": "Kaberlaba",
+   "he": "קברלבה",
+   "kind": "village",
+   "lat": 45.84515,
+   "lon": 11.49748
+  }
+ ],
+ "he": {
+  "Asiago": "אזיאגו",
+  "Gallio": "גאליו",
+  "Roana": "רואנה",
+  "Foza": "פוצה",
+  "Conco": "קונקו",
+  "Lusiana": "לוזיאנה",
+  "Rotzo": "רוצו",
+  "Mezzaselva": "מצאסלבה",
+  "Canove": "קאנובה",
+  "Cesuna": "צ'זונה",
+  "Tresché Conca": "טרסקה קונקה",
+  "Camporovere": "קמפורוברה",
+  "Enego": "אנגו",
+  "Sasso": "סאסו",
+  "Treschè Conca": "טרסקה קונקה"
+ },
+ "parts": [
+  {
+   "name": "Monte Verena",
+   "he": "מונטה ורנה",
+   "lat": 45.923,
+   "lon": 11.408,
+   "km": 3.5,
+   "also": [
+    "Roana",
+    "Verenetta"
+   ]
+  },
+  {
+   "name": "Le Melette",
+   "he": "לה מלטה",
+   "lat": 45.921,
+   "lon": 11.568,
+   "km": 3.5,
+   "also": [
+    "Gallio",
+    "Melette"
+   ]
+  },
+  {
+   "name": "Kaberlaba",
+   "he": "קברלבה",
+   "lat": 45.85,
+   "lon": 11.498,
+   "km": 3,
+   "also": [
+    "Asiago"
+   ]
+  },
+  {
+   "name": "Val Formica",
+   "he": "ואל פורמיקה",
+   "lat": 45.972,
+   "lon": 11.404,
+   "km": 2,
+   "also": [
+    "Cima Larici"
+   ]
+  },
+  {
+   "name": "Valbella",
+   "he": "ולבלה",
+   "lat": 45.8715,
+   "lon": 11.5655,
+   "km": 2,
+   "also": []
+  },
+  {
+   "name": "Biancoia",
+   "he": "ביאנקויה",
+   "lat": 45.825,
+   "lon": 11.632,
+   "km": 2.5,
+   "also": [
+    "Conco"
+   ]
+  }
+ ],
+ "crowds": []
+}

@@ -97,14 +97,18 @@ the device the file is `resort_sites.json`. `Resorts.sites` tries both names.
   visibility.
 - Size follows the group's footprint (about 3x, clamped 4,000 to 25,000 km²).
   A fixed 10,000 km² minimum was too empty for small groups.
-- Only `at_20k` (Austria) and `caucasus_5k` are baked. **The owner said: do not
-  bake more planets for now.** Other regions show "not built yet".
+- Four universes are baked: `at_20k` (Austria), `caucasus_5k`, `fr_22k` (France)
+  and `it_22k` (Italy; asked for by the owner on 2026-12-16). Other regions show
+  "not built yet"; bake more only when the owner asks. State of each:
+  `docs/AUSTRIA.md`, `docs/FRANCE.md`, `docs/ITALY.md`, `docs/PLANETS.md`.
+- Merge neighbouring sites as much as possible. France and Italy have no site
+  under 5 km of piste. Every old site name stays findable (`parts`).
 - Wanted and done: good lakes, real roads with cars, random life (balloons,
   helicopters, gliders, birds), clouds as noise shell layers drifting slowly
   round the planet with shadows (3D puff models were rejected: "like
   balloons").
-- Real ground (DEM heights, satellite land cover) is in for all 235 sites of
-  Austria since 2026-12-15, with every real house, street, stream and wood.
+- Real ground (DEM heights, satellite land cover) is in for all sites of all
+  four universes, with every real house, street, stream and wood.
   Between the sites the land stays imaginary. Plan and state: `docs/AUSTRIA.md`.
 
 Pipeline, formats, shader notes and debug commands: `docs/PLANETS.md`.
@@ -132,7 +136,7 @@ planet's own search list, twist and double-tap on the planet, real two-finger
 pinching, air traffic in view, tapping a region with no planet.
 
 Known gaps: frame rate at mid zoom; piste ribbons and flat snow at the closest
-zoom; the other 29 planets (not now); `models_clouds.js` is still packed into `models.bin` but no
+zoom; the other 27 planets (not now); `models_clouds.js` is still packed into `models.bin` but no
 longer used.
 
 ## Tooling notes

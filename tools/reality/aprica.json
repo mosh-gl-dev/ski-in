@@ -1,0 +1,273 @@
+{
+ "_about": "What was found by hand about this space, winter 2026/27. Sources: data-sources/research/it/out/aprica.json",
+ "lifts": {
+  "Baradello - Piana Galli": {
+   "he": "ברדלו",
+   "seats": 4,
+   "bubble": true
+  },
+  "Magnolta": {
+   "he": "מניולטה",
+   "colour": "#202226",
+   "seats": 10
+  },
+  "Palabione": {
+   "he": "פלביונה",
+   "colour": "#b59a66"
+  },
+  "Stella Alpina": {
+   "he": "סטלה אלפינה",
+   "kind": "bubble",
+   "bubble": true,
+   "seats": 4,
+   "colour": "#2a66b4",
+   "station": [
+    "stationHood",
+    "#33373b"
+   ]
+  },
+  "Piana Galli": {
+   "he": "פיאנה גאלי"
+  },
+  "Alpe Vago": {
+   "he": "אלפה ואגו"
+  },
+  "Salina": {
+   "he": "סלינה"
+  },
+  "Combolina": {
+   "he": "קומבולינה",
+   "state": "closed"
+  },
+  "Puncera": {
+   "he": "פונצ'רה"
+  },
+  "Dosso Pasò": {
+   "he": "דוסו פאזו"
+  },
+  "San Pietro": {
+   "he": "סן פייטרו"
+  },
+  "Quadri": {
+   "he": "קוודרי"
+  },
+  "Sunny": {
+   "he": "סאני"
+  },
+  "Cucciolo": {
+   "he": "קוצ'ולו"
+  },
+  "Fantaski": {
+   "he": "פנטסקי"
+  },
+  "Kip Baradello": {
+   "he": "קיפ ברדלו"
+  }
+ },
+ "walls": [
+  "#ece8df",
+  "#e3d6bd",
+  "#d9c39a",
+  "#cfc9be",
+  "#5c4236",
+  "#7a5a44",
+  "#d8b8a4"
+ ],
+ "roofs": [
+  "#7b6a62",
+  "#9a9a95",
+  "#5f4a46",
+  "#85807b",
+  "#8f5a45"
+ ],
+ "palettes": [
+  {
+   "name": "Aprica",
+   "lat": 46.154,
+   "lon": 10.1525,
+   "km": 1.3,
+   "walls": [
+    "#ece8df",
+    "#e3d6bd",
+    "#d9c39a",
+    "#cfc9be",
+    "#5c4236",
+    "#d8b8a4"
+   ],
+   "roofs": [
+    "#7b6a62",
+    "#9a9a95",
+    "#5f4a46",
+    "#85807b"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "San Pietro in Aprica",
+   "lat": 46.157,
+   "lon": 10.166,
+   "km": 0.6,
+   "walls": [
+    "#ece8df",
+    "#e3d6bd",
+    "#d9c39a",
+    "#5c4236"
+   ],
+   "roofs": [
+    "#7b6a62",
+    "#9a9a95",
+    "#5f4a46"
+   ],
+   "style": "balcony"
+  }
+ ],
+ "places": [
+  {
+   "name": "Rifugio Valtellina",
+   "he": "ריפוג'ו ואלטלינה",
+   "kind": "food",
+   "lat": 46.13209,
+   "lon": 10.16176
+  },
+  {
+   "name": "Chalet Baradello",
+   "he": "שאלה ברדלו",
+   "kind": "food",
+   "lat": 46.13735,
+   "lon": 10.17512
+  },
+  {
+   "name": "Ristoro Malga Magnolta",
+   "he": "מלגה מניולטה",
+   "kind": "food",
+   "lat": 46.12962,
+   "lon": 10.14613
+  },
+  {
+   "name": "Ristoro Pasò",
+   "he": "ריסטורו פאזו",
+   "kind": "food",
+   "lat": 46.13911,
+   "lon": 10.15903
+  },
+  {
+   "name": "Baita del Sole",
+   "he": "באיטה דל סולה",
+   "kind": "food",
+   "lat": 46.19003,
+   "lon": 10.0541
+  },
+  {
+   "name": "Chiesetta di San Carlo Borromeo",
+   "he": "כנסיית סן קרלו",
+   "kind": "landmark",
+   "lat": 46.13206,
+   "lon": 10.16138
+  },
+  {
+   "name": "Santuario Maria Ausiliatrice",
+   "he": "כנסיית מריה אאוזיליאטריצ'ה",
+   "kind": "landmark",
+   "lat": 46.15604,
+   "lon": 10.15903
+  },
+  {
+   "name": "Osservatorio faunistico",
+   "he": "תצפית חיות הבר",
+   "kind": "landmark",
+   "lat": 46.14146,
+   "lon": 10.15606
+  },
+  {
+   "name": "Lago Palabione",
+   "he": "אגם פלביונה",
+   "kind": "landmark",
+   "lat": 46.12518,
+   "lon": 10.16189
+  },
+  {
+   "name": "Torre di Teglio",
+   "he": "מגדל טליו",
+   "kind": "landmark",
+   "lat": 46.17053,
+   "lon": 10.06653
+  },
+  {
+   "name": "Monte Palabione",
+   "he": "מונטה פלביונה 2361",
+   "kind": "peak",
+   "lat": 46.12811,
+   "lon": 10.17026
+  },
+  {
+   "name": "Dosso Pasò summit",
+   "he": "דוסו פאזו 2575",
+   "kind": "peak",
+   "lat": 46.11897,
+   "lon": 10.16584
+  },
+  {
+   "name": "Passo dell'Aprica",
+   "he": "מעבר אפריקה",
+   "kind": "landmark",
+   "lat": 46.15433,
+   "lon": 10.15418
+  }
+ ],
+ "he": {
+  "Aprica": "אפריקה",
+  "San Pietro in Aprica": "סן פייטרו",
+  "Teglio": "טליו",
+  "Tresenda": "טרזנדה",
+  "Prato Valentino": "פראטו ולנטינו",
+  "San Rocco": "סן רוקו",
+  "Liscedo": "לישדו",
+  "Gema": "ג'מה",
+  "Masoni": "מזוני",
+  "Ligone": "ליגונה"
+ },
+ "parts": [
+  {
+   "name": "Palabione",
+   "he": "פלביונה",
+   "lat": 46.14,
+   "lon": 10.16,
+   "km": 2,
+   "also": [
+    "Aprica",
+    "Stella Alpina"
+   ]
+  },
+  {
+   "name": "Magnolta",
+   "he": "מניולטה",
+   "lat": 46.136,
+   "lon": 10.143,
+   "km": 2,
+   "also": [
+    "Piana Galli"
+   ]
+  },
+  {
+   "name": "Baradello",
+   "he": "ברדלו",
+   "lat": 46.147,
+   "lon": 10.171,
+   "km": 2,
+   "also": [
+    "San Pietro"
+   ]
+  },
+  {
+   "name": "Teglio – Prato Valentino",
+   "he": "טליו – פראטו ולנטינו",
+   "lat": 46.195,
+   "lon": 10.049,
+   "km": 4,
+   "also": [
+    "Alpe Teglio",
+    "Combolina"
+   ]
+  }
+ ]
+}

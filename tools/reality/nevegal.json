@@ -1,0 +1,124 @@
+{
+ "_about": "What was found by hand about this space, winter 2026/27. Sources: data-sources/research/it/out/nevegal.json",
+ "lifts": {
+  "Seggiovia Nevegal - Col dei Pez (I tronco)": {
+   "he": "נבגל–קול דיי פץ",
+   "bubble": false
+  },
+  "Seggiovia Col dei Pez - Faverghera (II tronco)": {
+   "he": "קול דיי פץ–פברגרה",
+   "bubble": false
+  },
+  "Col Toront": {
+   "he": "קול טורונט",
+   "state": "closed"
+  },
+  "Sciovia Le Erte": {
+   "he": "לה ארטה",
+   "state": "closed"
+  },
+  "Sciovia Nevegal - Campo Scuola": {
+   "he": "קמפו סקואולה"
+  }
+ },
+ "walls": [
+  "#ead9a0",
+  "#d9703c",
+  "#efe8da",
+  "#6b4a36",
+  "#b98a5e"
+ ],
+ "roofs": [
+  "#5f5d5b",
+  "#6b4a3c",
+  "#8c8f90"
+ ],
+ "palettes": [
+  {
+   "name": "Nevegal",
+   "lat": 46.0928,
+   "lon": 12.2805,
+   "km": 0.5,
+   "walls": [
+    "#ead9a0",
+    "#d9703c",
+    "#efe8da",
+    "#6b4a36"
+   ],
+   "roofs": [
+    "#5f5d5b",
+    "#6b4a3c",
+    "#8c8f90"
+   ],
+   "style": "balcony"
+  }
+ ],
+ "places": [
+  {
+   "name": "Monte Faverghera",
+   "he": "מונטה פברגרה 1611",
+   "kind": "peak",
+   "lat": 46.08003,
+   "lon": 12.3018
+  },
+  {
+   "name": "Col Toront",
+   "he": "קול טורונט 1655",
+   "kind": "peak",
+   "lat": 46.07118,
+   "lon": 12.2977
+  },
+  {
+   "name": "Rifugio Bristot",
+   "he": "בריסטוט",
+   "kind": "food",
+   "lat": 46.07246,
+   "lon": 12.2952
+  },
+  {
+   "name": "Rifugio La Grava",
+   "he": "לה גראבה",
+   "kind": "food",
+   "lat": 46.084,
+   "lon": 12.28432
+  },
+  {
+   "name": "Malga Col Toront",
+   "he": "מלגה קול טורונט",
+   "kind": "food",
+   "lat": 46.07744,
+   "lon": 12.28521
+  },
+  {
+   "name": "Birreria Nevegal",
+   "he": "ביררייה נבגל",
+   "kind": "food",
+   "lat": 46.09237,
+   "lon": 12.2785
+  },
+  {
+   "name": "Santuario Nostra Signora di Lourdes",
+   "he": "מקדש גבירתנו מלורד",
+   "kind": "landmark",
+   "lat": 46.09622,
+   "lon": 12.2745
+  },
+  {
+   "name": "Balcone Panoramico",
+   "he": "מרפסת הנוף",
+   "kind": "landmark",
+   "lat": 46.08415,
+   "lon": 12.30043
+  }
+ ],
+ "he": {
+  "Nevegal": "נבגל",
+  "Nevegàl": "נבגל",
+  "Belluno": "בלונו",
+  "Piano Nevegal": "פיאנו נבגל",
+  "Villaggio Olimpo": "וילאג'ו אולימפו",
+  "Ponte nelle Alpi": "פונטה נלה אלפי"
+ },
+ "parts": [],
+ "crowds": []
+}

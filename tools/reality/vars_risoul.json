@@ -1,0 +1,396 @@
+{
+ "_about": "What was found by hand about Vars - Risoul (La Forêt Blanche). Sources: data-sources/research/fr/out/vars_risoul.json",
+ "lifts": {
+  "Chabrières V4": {
+   "he": "שברייר",
+   "colour": "#1c1c1f",
+   "station": [
+    "stationHood",
+    "#1b1b1e"
+   ]
+  },
+  "Vars Speed Master": {
+   "he": "ואר ספיד מאסטר",
+   "station": [
+    "stationHood",
+    "#1b1b1e"
+   ]
+  },
+  "Mayt V5": {
+   "he": "מאיט",
+   "station": [
+    "stationHood",
+    "#1b1b1e"
+   ]
+  },
+  "Bois Noir V12": {
+   "he": "בואה נואר",
+   "station": [
+    "stationHood",
+    "#1b1b1e"
+   ]
+  },
+  "Homme de Pierre": {
+   "he": "אום דה פייר",
+   "station": [
+    "stationHood",
+    "#1b1b1e"
+   ]
+  },
+  "Peyrol V16": {
+   "he": "פיירול",
+   "station": [
+    "stationHood",
+    "#e6e8ea"
+   ]
+  },
+  "Sibières V14": {
+   "he": "סיבייר",
+   "station": [
+    "stationHood",
+    "#e6e8ea"
+   ]
+  },
+  "Sainte-Marie V18": {
+   "he": "סנט מארי",
+   "station": [
+    "stationHood",
+    "#e6e8ea"
+   ]
+  },
+  "Escondus V15": {
+   "he": "אסקונדו"
+  },
+  "Pré du Bois R8": {
+   "he": "פרה דו בואה",
+   "station": [
+    "stationHood",
+    "#eceae6"
+   ]
+  },
+  "Peyrefolle R6": {
+   "he": "פיירפול",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#eceae6"
+   ]
+  },
+  "Platte de la Nonne R5": {
+   "he": "פלאט דה לה נון",
+   "bubble": false
+  },
+  "Peyniers V9": {
+   "he": "פניה"
+  },
+  "Plans V10": {
+   "he": "פלאן"
+  },
+  "Fontbonne V11": {
+   "he": "פונבון",
+   "bubble": false
+  },
+  "Razis R7": {
+   "he": "ראזי"
+  },
+  "Clos Chardon R9": {
+   "he": "קלו שרדון"
+  },
+  "Mélézet R4": {
+   "he": "מלזה",
+   "bubble": false
+  },
+  "Clos du Vallon R2": {
+   "he": "קלו דו ואלון",
+   "bubble": false
+  },
+  "Clos Fournier R1": {
+   "he": "קלו פורנייה",
+   "colour": "#e8e7e2"
+  },
+  "Combals R15": {
+   "he": "קומבאל"
+  },
+  "Mélézet 1 R12": {
+   "he": "מלזה 1"
+  },
+  "Mélézet 2 R12": {
+   "he": "מלזה 2"
+  },
+  "Bergerie R16": {
+   "he": "ברז'רי"
+  },
+  "Crévoux 1 V19": {
+   "he": "קרבו 1"
+  },
+  "Crévoux 2 V20": {
+   "he": "קרבו 2"
+  },
+  "Eyssina V18": {
+   "he": "אייסינה"
+  },
+  "Pelinche": {
+   "he": "פלנש"
+  },
+  "Orée du Bois": {
+   "he": "אורה דו בואה"
+  },
+  "Écrins V6": {
+   "he": "אקרן"
+  },
+  "Exercice": {
+   "he": "אגזרסיס"
+  }
+ },
+ "pistes": [
+  {
+   "name": "Chemin des Florins",
+   "lat": 44.59286,
+   "lon": 6.63943,
+   "colour": "blue"
+  },
+  {
+   "name": "Chemin des Cassettes",
+   "lat": 44.57141,
+   "lon": 6.66899,
+   "colour": "green"
+  },
+  {
+   "name": "Mélèzes",
+   "lat": 44.57079,
+   "lon": 6.69486,
+   "colour": "red"
+  }
+ ],
+ "walls": [
+  "#d9cfbd",
+  "#c9b49a",
+  "#8a5c3a",
+  "#5b4030",
+  "#a9a194",
+  "#e2ddd2",
+  "#b98a5e"
+ ],
+ "roofs": [
+  "#a9a69f",
+  "#8d8b86",
+  "#6f7073",
+  "#b9b5ab",
+  "#8fa0ab"
+ ],
+ "palettes": [
+  {
+   "name": "Risoul 1850",
+   "lat": 44.6217,
+   "lon": 6.6342,
+   "km": 0.5,
+   "walls": [
+    "#33261f",
+    "#d89c80",
+    "#4a3428",
+    "#d9cdb8",
+    "#6a3f2c",
+    "#c98a6c"
+   ],
+   "roofs": [
+    "#9a958c",
+    "#86827b",
+    "#a5a19a"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Vars les Claux, the buildings of the 1970s",
+   "lat": 44.5722,
+   "lon": 6.6812,
+   "km": 0.3,
+   "walls": [
+    "#cdbd98",
+    "#8c5a3c",
+    "#d8d4cb",
+    "#5a3a2e"
+   ],
+   "roofs": [
+    "#b4b0a6",
+    "#c8c4ba",
+    "#8fa0a6"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Vars les Claux, the chalets",
+   "lat": 44.5755,
+   "lon": 6.6808,
+   "km": 0.22,
+   "walls": [
+    "#8a5c3a",
+    "#a8764a",
+    "#e2ddd2",
+    "#6b4630"
+   ],
+   "roofs": [
+    "#b4b0a6",
+    "#8d8b86",
+    "#7d8994"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Vars 1900, Écrins",
+   "lat": 44.568,
+   "lon": 6.6835,
+   "km": 0.3,
+   "walls": [
+    "#a9683a",
+    "#8a5230",
+    "#d8d4cb",
+    "#c08450"
+   ],
+   "roofs": [
+    "#a09c94",
+    "#8d8b86"
+   ],
+   "style": "balcony"
+  }
+ ],
+ "places": [
+  {
+   "name": "Pic de Chabrières",
+   "he": "פיק דה שברייר 2750",
+   "kind": "peak",
+   "lat": 44.57157,
+   "lon": 6.64239
+  },
+  {
+   "name": "KL de Chabrières",
+   "he": "מסלול סקי המהירות של שברייר · שיאי עולם",
+   "kind": "landmark",
+   "lat": 44.56849,
+   "lon": 6.65045
+  },
+  {
+   "name": "La Grotte du Yéti",
+   "he": "לה גרוט דו יטי · אפרה סקי",
+   "kind": "food",
+   "lat": 44.62122,
+   "lon": 6.63098
+  },
+  {
+   "name": "L'Auberge de l'Homme de Pierre",
+   "he": "אוברז' דה ל'אום דה פייר · מסעדת פסגה",
+   "kind": "food",
+   "lat": 44.61091,
+   "lon": 6.61253
+  },
+  {
+   "name": "Chal'Heureux",
+   "he": "שאל-ארו · מסעדה ומלון על המסלול",
+   "kind": "food",
+   "lat": 44.57315,
+   "lon": 6.66557
+  },
+  {
+   "name": "Le Barjo",
+   "he": "לה ברז'ו · מסעדת הר",
+   "kind": "food",
+   "lat": 44.56563,
+   "lon": 6.66793
+  },
+  {
+   "name": "Les Balcons de Peynier",
+   "he": "לה בלקון דה פניה · מסעדת פסגה",
+   "kind": "food",
+   "lat": 44.57534,
+   "lon": 6.69954
+  },
+  {
+   "name": "L'Après Ski",
+   "he": "ל'אפרה סקי · בר וג'אז",
+   "kind": "food",
+   "lat": 44.56958,
+   "lon": 6.68285
+  },
+  {
+   "name": "Lac de Peyrol",
+   "he": "אגם פיירול",
+   "kind": "landmark",
+   "lat": 44.59301,
+   "lon": 6.67037
+  },
+  {
+   "name": "Snowpark Vars",
+   "he": "סנופארק ואר",
+   "kind": "landmark",
+   "lat": 44.5625,
+   "lon": 6.6592
+  },
+  {
+   "name": "Homme de Pierre",
+   "he": "אום דה פייר 2361 · תצפית על אגם סר-פונסון",
+   "kind": "peak",
+   "lat": 44.61115,
+   "lon": 6.6119
+  },
+  {
+   "name": "Vars les Claux",
+   "he": "ואר לה קלו 1850",
+   "kind": "village",
+   "lat": 44.57061,
+   "lon": 6.68299
+  },
+  {
+   "name": "Vars Sainte-Marie",
+   "he": "ואר סנט מארי 1650",
+   "kind": "village",
+   "lat": 44.59497,
+   "lon": 6.6903
+  },
+  {
+   "name": "Risoul 1850",
+   "he": "ריזול 1850",
+   "kind": "village",
+   "lat": 44.62127,
+   "lon": 6.63584
+  },
+  {
+   "name": "Église Saint-Nicolas et Sainte-Luce",
+   "he": "כנסיית ריזול",
+   "kind": "landmark",
+   "lat": 44.64925,
+   "lon": 6.6396
+  },
+  {
+   "name": "Refuge Napoléon",
+   "he": "רפוז' נפוליאון · בדרך למעבר ואר",
+   "kind": "landmark",
+   "lat": 44.55686,
+   "lon": 6.69606
+  },
+  {
+   "name": "Col de Vars",
+   "he": "מעבר ההרים ואר 2108",
+   "kind": "peak",
+   "lat": 44.53888,
+   "lon": 6.70283
+  }
+ ],
+ "he": {
+  "Vars": "ואר",
+  "Risoul": "ריזול",
+  "Crévoux": "קרבו",
+  "Saint-Andre-D'Embrun": "סנט אנדרה ד'אמברן"
+ },
+ "crowds": [
+  {
+   "lat": 44.62108,
+   "lon": 6.63092,
+   "heading": 335,
+   "w": 0.02,
+   "d": 0.011,
+   "n": 70,
+   "party": true
+  }
+ ]
+}

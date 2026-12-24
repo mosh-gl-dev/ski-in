@@ -1,0 +1,38 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/champorcher.json). Every point lies inside the outline of OpenStreetMap.",
+ "houses": [
+  {
+   "name": "San Nicola, Champorcher",
+   "church": true,
+   "lat": 45.62295,
+   "lon": 7.62308,
+   "wall": "#a39b8d",
+   "roofc": "#8b8985",
+   "eaves": 9,
+   "pitch": 0.7,
+   "towers": [
+    {
+     "w": 4,
+     "h": 22,
+     "cap": "spire",
+     "caph": 9,
+     "capc": "#8f8a80",
+     "lat": 45.62298,
+     "lon": 7.62324
+    }
+   ]
+  },
+  {
+   "name": "Castello di Champorcher",
+   "lat": 45.62307,
+   "lon": 7.62253,
+   "floors": 5,
+   "wall": "#8f8a80",
+   "roof": "flat",
+   "roofc": "#77736d",
+   "style": "render",
+   "tower": null,
+   "bays": 2
+  }
+ ]
+}

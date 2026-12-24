@@ -1,0 +1,369 @@
+{
+ "_about": "What was found by hand about Orcières Merlette 1850 and Serre-Eyraud. Sources: data-sources/research/fr/out/orcieres.json",
+ "lifts": {
+  "Telemix de Rocherousse": {
+   "he": "רושרוס",
+   "colour": "#8b9498",
+   "station": [
+    "stationHood",
+    "#c3ccd1"
+   ]
+  },
+  "Drouvet 1": {
+   "he": "דרובה 1",
+   "colour": "#8b9498",
+   "station": [
+    "stationHood",
+    "#b98748"
+   ]
+  },
+  "Drouvet 2": {
+   "he": "דרובה 2",
+   "colour": "#8b9498",
+   "station": [
+    "stationHood",
+    "#7a4a2c"
+   ]
+  },
+  "Muande": {
+   "he": "מואנד",
+   "seats": 6,
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#3a3d42"
+   ]
+  },
+  "Estaris": {
+   "he": "אסטאריס",
+   "seats": 6,
+   "bubble": false
+  },
+  "Gnourou": {
+   "he": "ניורו",
+   "seats": 4,
+   "bubble": false
+  },
+  "Croze des Hommes": {
+   "he": "קרוז דז אום",
+   "seats": 4,
+   "bubble": false
+  },
+  "Soleil": {
+   "he": "סוליי",
+   "seats": 2,
+   "bubble": false
+  },
+  "Botte Croze": {
+   "he": "בוט קרוז"
+  },
+  "Meollion 1": {
+   "he": "מאוליון 1"
+  },
+  "Meollion 2": {
+   "he": "מאוליון 2"
+  },
+  "Manrouse": {
+   "he": "מנרוז"
+  },
+  "Charpenet": {
+   "he": "שרפנה"
+  },
+  "Torrent": {
+   "he": "טוראן"
+  },
+  "Rocher": {
+   "he": "רושה"
+  },
+  "Les Marches": {
+   "he": "לה מארש"
+  },
+  "Trait d'Union": {
+   "he": "טרה ד'אוניון"
+  },
+  "Snowpark": {
+   "he": "סנופארק"
+  },
+  "Schusseis 1": {
+   "he": "שוסייס 1"
+  },
+  "Schusseis 2": {
+   "he": "שוסייס 2"
+  },
+  "Croix de Louret": {
+   "he": "קרואה דה לורה"
+  },
+  "Louret": {
+   "he": "לורה"
+  },
+  "École": {
+   "he": "אקול"
+  },
+  "Tapis de l'Étoile": {
+   "he": "אטואל"
+  },
+  "Lutins": {
+   "he": "לוטן"
+  }
+ },
+ "walls": [
+  "#b06a38",
+  "#8a5a38",
+  "#7a5a44",
+  "#d8c9a6",
+  "#b9aa8c",
+  "#8c7f74",
+  "#a5713f",
+  "#c9b48c"
+ ],
+ "roofs": [
+  "#9a9c98",
+  "#8a8580",
+  "#a8a49c",
+  "#6c7076",
+  "#b5b2aa"
+ ],
+ "palettes": [
+  {
+   "name": "Orcières-Merlette 1850",
+   "lat": 44.6966,
+   "lon": 6.3222,
+   "km": 0.75,
+   "walls": [
+    "#a5713f",
+    "#8a5a38",
+    "#7a5a44",
+    "#d8c9a6",
+    "#8c7f74",
+    "#b9aa8c"
+   ],
+   "roofs": [
+    "#a8a49c",
+    "#9a9c98",
+    "#8a8580"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Rochebrune",
+   "lat": 44.6976,
+   "lon": 6.3272,
+   "km": 0.18,
+   "walls": [
+    "#b98a52",
+    "#a5642c",
+    "#d8c9a6",
+    "#8a5a38"
+   ],
+   "roofs": [
+    "#8a8580",
+    "#9a9c98"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Orcières village",
+   "lat": 44.6848,
+   "lon": 6.3252,
+   "km": 0.35,
+   "walls": [
+    "#d8c9a6",
+    "#c9b48c",
+    "#b9aa8c",
+    "#e6dcc6"
+   ],
+   "roofs": [
+    "#a8a49c",
+    "#8a8580",
+    "#6c7076"
+   ],
+   "style": "render",
+   "flat": false
+  },
+  {
+   "name": "Prapic",
+   "lat": 44.6932,
+   "lon": 6.3694,
+   "km": 0.25,
+   "walls": [
+    "#a98b6a",
+    "#b9aa8c",
+    "#8f8068",
+    "#c9be9e"
+   ],
+   "roofs": [
+    "#a3a09a",
+    "#8a8580",
+    "#8c5a48",
+    "#6c7076"
+   ],
+   "style": "render",
+   "flat": false
+  },
+  {
+   "name": "Serre-Eyraud",
+   "lat": 44.6789,
+   "lon": 6.2755,
+   "km": 0.25,
+   "walls": [
+    "#d8c9a6",
+    "#b9aa8c",
+    "#7a5a44"
+   ],
+   "roofs": [
+    "#a8a49c",
+    "#8a8580",
+    "#6c7076"
+   ],
+   "style": "render",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "Orcières-Merlette 1850",
+   "he": "אורסייר מרלט 1850",
+   "kind": "village",
+   "lat": 44.69721,
+   "lon": 6.32355
+  },
+  {
+   "name": "Prapic",
+   "he": "פראפיק · כפר האבן",
+   "kind": "village",
+   "lat": 44.69357,
+   "lon": 6.3699
+  },
+  {
+   "name": "Serre-Eyraud",
+   "he": "סר אירו",
+   "kind": "village",
+   "lat": 44.67899,
+   "lon": 6.27507
+  },
+  {
+   "name": "Le Drouvet",
+   "he": "לה דרובה 2655 · תחנת אומגת הענק",
+   "kind": "peak",
+   "lat": 44.72117,
+   "lon": 6.31752
+  },
+  {
+   "name": "Roc des Hommes",
+   "he": "רוק דז אום 2775",
+   "kind": "peak",
+   "lat": 44.72749,
+   "lon": 6.32019
+  },
+  {
+   "name": "Orcières Arena 1850",
+   "he": "אורסייר ארנה · בריכה, החלקה ובאולינג",
+   "kind": "landmark",
+   "lat": 44.69562,
+   "lon": 6.32149
+  },
+  {
+   "name": "Le Roc Blanc",
+   "he": "לה רוק בלאן · מגדל בלמברה",
+   "kind": "landmark",
+   "lat": 44.69823,
+   "lon": 6.32432
+  },
+  {
+   "name": "Chalet de Rocherousse",
+   "he": "שאלה רושרוס · מסעדה 2280",
+   "kind": "food",
+   "lat": 44.71685,
+   "lon": 6.3337
+  },
+  {
+   "name": "La Bergerie des Baniols",
+   "he": "לה ברז'רי דה בניול · מסעדה",
+   "kind": "food",
+   "lat": 44.70223,
+   "lon": 6.32315
+  },
+  {
+   "name": "Moonshine",
+   "he": "מונשיין · בר",
+   "kind": "food",
+   "lat": 44.69597,
+   "lon": 6.32113
+  },
+  {
+   "name": "The New Guest Pub",
+   "he": "ניו גסט פאב",
+   "kind": "food",
+   "lat": 44.69591,
+   "lon": 6.32053
+  },
+  {
+   "name": "Auberge La Jabiore",
+   "he": "לה ז'ביור · מסעדה בפראפיק",
+   "kind": "food",
+   "lat": 44.69311,
+   "lon": 6.36977
+  },
+  {
+   "name": "Refuge des Estaris",
+   "he": "מקלט אסטאריס 2570",
+   "kind": "landmark",
+   "lat": 44.73018,
+   "lon": 6.34501
+  },
+  {
+   "name": "Lac Long",
+   "he": "לאק לון · אגם",
+   "kind": "landmark",
+   "lat": 44.72503,
+   "lon": 6.33972
+  },
+  {
+   "name": "Lac Profond",
+   "he": "לאק פרופון · אגם",
+   "kind": "landmark",
+   "lat": 44.72484,
+   "lon": 6.34333
+  },
+  {
+   "name": "Lac des Sirènes",
+   "he": "לאק דה סירן · אגם",
+   "kind": "landmark",
+   "lat": 44.71953,
+   "lon": 6.34129
+  },
+  {
+   "name": "Église Saint-Laurent",
+   "he": "כנסיית אורסייר",
+   "kind": "landmark",
+   "lat": 44.68543,
+   "lon": 6.32623
+  },
+  {
+   "name": "Base de loisirs O2 Area",
+   "he": "או 2 אריאה · מרכז סקי נורדי וקארטינג",
+   "kind": "landmark",
+   "lat": 44.68048,
+   "lon": 6.31901
+  }
+ ],
+ "he": {
+  "Champoléon": "שאמפולאון",
+  "Orcières": "אורסייר",
+  "Orcières-Merlette": "אורסייר מרלט",
+  "Serre-Eyraud": "סר אירו",
+  "Prapic": "פראפיק",
+  "Les Estaris": "לז אסטאריס"
+ },
+ "crowds": [],
+ "pistes": [
+  {
+   "name": "Les Hommes",
+   "lat": 44.71918,
+   "lon": 6.33054,
+   "colour": "black"
+  }
+ ]
+}

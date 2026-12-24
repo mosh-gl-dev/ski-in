@@ -1,0 +1,97 @@
+{
+ "_about": "Fronts seen on photos of the tourist office, remontees-mecaniques.net and Wikipedia; points checked on the IGN aerial.",
+ "houses": [
+  {
+   "name": "La Petite Chaumière",
+   "lat": 46.36772,
+   "lon": 6.015207,
+   "floors": 4,
+   "wall": "#eee6dc",
+   "roof": "gable",
+   "roofc": "#b5604f",
+   "style": "balcony"
+  },
+  {
+   "name": "Hôtel du Centre",
+   "lat": 46.304823,
+   "lon": 5.943528,
+   "floors": 5,
+   "wall": "#f1efe9",
+   "roof": "hip",
+   "roofc": "#a8443a",
+   "style": "render"
+  },
+  {
+   "name": "Le Yéti",
+   "lat": 46.290406,
+   "lon": 5.985125,
+   "floors": 3,
+   "wall": "#5c5148",
+   "roof": "gable",
+   "roofc": "#4b5058",
+   "style": "balcony"
+  },
+  {
+   "name": "Mairie de Mijoux",
+   "lat": 46.36642,
+   "lon": 5.99669,
+   "floors": 2,
+   "wall": "#d9b8a4",
+   "roof": "hip",
+   "roofc": "#a8564a",
+   "style": "render"
+  },
+  {
+   "name": "Chalet Pointu",
+   "lat": 46.298239,
+   "lon": 5.948596,
+   "floors": 2,
+   "wall": "#9a5f38",
+   "roof": "gable",
+   "roofc": "#b5482f",
+   "style": "timber"
+  },
+  {
+   "name": "Église Saint-Michel, Lélex",
+   "church": true,
+   "lat": 46.30524,
+   "lon": 5.94436,
+   "wall": "#ebe6da",
+   "roofc": "#a9b6c4",
+   "eaves": 7,
+   "pitch": 0.9,
+   "towers": [
+    {
+     "w": 4,
+     "h": 14,
+     "cap": "spire",
+     "caph": 9,
+     "capc": "#4f5a6b",
+     "lat": 46.305144,
+     "lon": 5.944287
+    }
+   ]
+  },
+  {
+   "name": "Église de Mijoux",
+   "church": true,
+   "lat": 46.367929,
+   "lon": 5.994384,
+   "wall": "#e0d3bd",
+   "roofc": "#7a4a44",
+   "eaves": 7,
+   "pitch": 0.7,
+   "towers": [
+    {
+     "w": 4,
+     "h": 12,
+     "cap": "onion",
+     "caph": 3,
+     "capc": "#4a5058",
+     "lat": 46.368008,
+     "lon": 5.99427
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "_about": "Facades seen on photos; sources in data-sources/research/it/out/reschen.json",
+ "houses": [
+  {
+   "name": "Abtei Marienberg",
+   "lat": 46.70588,
+   "lon": 10.5207,
+   "floors": 6,
+   "wall": "#f4f2ec",
+   "roof": "gable",
+   "roofc": "#7f7a74",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Fürstenburg",
+   "lat": 46.70705,
+   "lon": 10.52602,
+   "floors": 4,
+   "wall": "#b3aa9b",
+   "roof": "gable",
+   "roofc": "#8f877c",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Plantapatschhütte",
+   "lat": 46.70752,
+   "lon": 10.49225,
+   "floors": 2,
+   "wall": "#8a5c38",
+   "roof": "gable",
+   "roofc": "#6b6661",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Traube Post Graun",
+   "lat": 46.80872,
+   "lon": 10.54065,
+   "floors": 4,
+   "wall": "#e9e5dc",
+   "roof": "flat",
+   "roofc": "#77706b",
+   "style": "glass",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Kirchturm Alt-Graun",
+   "church": true,
+   "lat": 46.81071,
+   "lon": 10.5366,
+   "wall": "#94897a",
+   "roofc": "#8d9194",
+   "eaves": 5,
+   "pitch": 1.0,
+   "towers": [
+    {
+     "w": 6.2,
+     "h": 17,
+     "cap": "spire",
+     "caph": 7,
+     "capc": "#8d9194",
+     "lat": 46.81071,
+     "lon": 10.5366
+    }
+   ]
+  }
+ ]
+}

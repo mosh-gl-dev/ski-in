@@ -1,0 +1,29 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/brocon.json).",
+ "houses": [
+  {
+   "name": "Chalet Heidi, Marande",
+   "lat": 46.11568,
+   "lon": 11.66085,
+   "floors": 2,
+   "wall": "#9a6a44",
+   "roof": "flat",
+   "roofc": "#5f5a56",
+   "style": "timber",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "Albergo Passo Brocon",
+   "lat": 46.11848,
+   "lon": 11.68821,
+   "floors": 3,
+   "wall": "#ece3cf",
+   "roof": "hip",
+   "roofc": "#5f5a56",
+   "style": "timber",
+   "tower": null,
+   "bays": 6
+  }
+ ]
+}

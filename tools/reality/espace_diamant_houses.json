@@ -1,0 +1,198 @@
+{
+ "_about": "Facades seen on photos. Sources: data-sources/research/fr/out/espace_diamant.json",
+ "houses": [
+  {
+   "name": "Les Saisies, Notre-Dame-de-Haute-Lumière",
+   "church": true,
+   "lat": 45.75922,
+   "lon": 6.53374,
+   "wall": "#d5d3cb",
+   "roofc": "#85888a",
+   "eaves": 3,
+   "pitch": 0.9,
+   "towers": [
+    {
+     "w": 4,
+     "h": 15,
+     "cap": "spire",
+     "caph": 12,
+     "capc": "#2b2d30",
+     "lat": 45.75931,
+     "lon": 6.53372
+    }
+   ]
+  },
+  {
+   "name": "Hauteluce, Saint-Jacques-d'Assyrie",
+   "church": true,
+   "lat": 45.75046,
+   "lon": 6.58509,
+   "wall": "#dccdb0",
+   "roofc": "#34363b",
+   "eaves": 9,
+   "pitch": 0.7,
+   "towers": [
+    {
+     "w": 7,
+     "h": 24,
+     "cap": "onion",
+     "caph": 26,
+     "capc": "#6e7276",
+     "lat": 45.75058,
+     "lon": 6.58522
+    }
+   ]
+  },
+  {
+   "name": "Crest-Voland, Nativité-de-Notre-Dame",
+   "church": true,
+   "lat": 45.79486,
+   "lon": 6.50519,
+   "wall": "#ddd5bf",
+   "roofc": "#77706a",
+   "eaves": 8,
+   "pitch": 0.8,
+   "towers": [
+    {
+     "w": 5,
+     "h": 18,
+     "cap": "spire",
+     "caph": 12,
+     "capc": "#3a3d42",
+     "lat": 45.79486,
+     "lon": 6.50533
+    }
+   ]
+  },
+  {
+   "name": "Notre-Dame-de-Bellecombe, Nativité-de-Marie",
+   "church": true,
+   "lat": 45.80822,
+   "lon": 6.51737,
+   "wall": "#cfc6b2",
+   "roofc": "#8d97a0",
+   "eaves": 8,
+   "pitch": 0.8,
+   "towers": [
+    {
+     "w": 5,
+     "h": 20,
+     "cap": "onion",
+     "caph": 16,
+     "capc": "#34373b",
+     "lat": 45.80822,
+     "lon": 6.51737
+    }
+   ]
+  },
+  {
+   "name": "Flumet, Saint-Théodule",
+   "church": true,
+   "lat": 45.81869,
+   "lon": 6.51605,
+   "wall": "#a9a399",
+   "roofc": "#9aa8b0",
+   "eaves": 10,
+   "pitch": 0.6,
+   "towers": [
+    {
+     "w": 6,
+     "h": 22,
+     "cap": "pyramid",
+     "caph": 5,
+     "capc": "#5f6164",
+     "lat": 45.81872,
+     "lon": 6.51618
+    }
+   ]
+  },
+  {
+   "name": "Hauteluce, town hall",
+   "lat": 45.75058,
+   "lon": 6.58563,
+   "floors": 3,
+   "wall": "#ece6d8",
+   "roof": "hip",
+   "roofc": "#7e7d78",
+   "style": "balcony",
+   "bays": 0
+  },
+  {
+   "name": "Hauteluce, white house with a pyramid roof",
+   "lat": 45.75035,
+   "lon": 6.58537,
+   "floors": 3,
+   "wall": "#eceae3",
+   "roof": "hip",
+   "roofc": "#b4bcc2",
+   "style": "balcony",
+   "bays": 0
+  },
+  {
+   "name": "Crest-Voland, SkiGliss Café",
+   "lat": 45.79434,
+   "lon": 6.50456,
+   "floors": 3,
+   "wall": "#3d2c24",
+   "roof": "gable",
+   "roofc": "#9fb0ac",
+   "style": "timber",
+   "bays": 0
+  },
+  {
+   "name": "Crest-Voland, chalet with the terrace on the snow front",
+   "lat": 45.79449,
+   "lon": 6.5048,
+   "floors": 3,
+   "wall": "#e8dfc4",
+   "roof": "gable",
+   "roofc": "#9fb0ac",
+   "style": "balcony",
+   "bays": 0
+  },
+  {
+   "name": "Mont Lachat, La Belle Métairie",
+   "lat": 45.7882,
+   "lon": 6.52261,
+   "floors": 2,
+   "wall": "#7a5238",
+   "roof": "gable",
+   "roofc": "#8b8984",
+   "style": "timber",
+   "bays": 0
+  },
+  {
+   "name": "Les Saisies, Piccard Sports",
+   "lat": 45.75769,
+   "lon": 6.53709,
+   "floors": 4,
+   "wall": "#7a5238",
+   "roof": "gable",
+   "roofc": "#7d8a86",
+   "style": "timber",
+   "bays": 0
+  },
+  {
+   "name": "Flumet, yellow house over the Arly",
+   "lat": 45.81849,
+   "lon": 6.51571,
+   "floors": 5,
+   "wall": "#d8ac4e",
+   "roof": "gable",
+   "roofc": "#77706a",
+   "style": "render",
+   "bays": 0
+  },
+  {
+   "name": "Flumet, big cream house at the bridge",
+   "lat": 45.81873,
+   "lon": 6.51653,
+   "floors": 3,
+   "wall": "#e3ddcf",
+   "roof": "hip",
+   "roofc": "#6f706c",
+   "style": "balcony",
+   "bays": 0
+  }
+ ]
+}

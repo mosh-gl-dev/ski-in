@@ -96,6 +96,9 @@ internal class PlanetCamera(private val planet: Planet) {
     private val flyTo3 = DoubleArray(3)
     private var flyD0 = 0.0
     private var flyD1 = 0.0
+    /** How far the picture still turns on this flight, and how much of the flight has turned it. */
+    private var flyTurn = 0.0
+    private var flyTurned = 0.0
     private var dirty = true
 
     init {
@@ -274,14 +277,16 @@ internal class PlanetCamera(private val planet: Planet) {
         dirty = true
     }
 
+    /** With [north] (along the ground where it lands) the flight ends with that direction at the top of the screen: the map of the country. */
     @Synchronized
-    fun flyTo(x: Float, y: Float, z: Float, dist: Double, seconds: Double = 0.75) {
+    fun flyTo(x: Float, y: Float, z: Float, dist: Double, seconds: Double = 0.75, north: FloatArray? = null) {
         stop()
         System.arraycopy(f, 0, fly0, 0, 3)
         val l = sqrt((x * x + y * y + z * z).toDouble())
         fly1[0] = x / l; fly1[1] = y / l; fly1[2] = z / l
         flyD0 = d; flyD1 = dist.coerceIn(minDist, maxDist)
         flyT = 0.0; flyLen = seconds; flying = true
+        flyTurn = if (north != null) turnTo(north) else 0.0; flyTurned = 0.0
         dirty = true
     }
 
@@ -372,7 +377,18 @@ internal class PlanetCamera(private val planet: Planet) {
 
     @Synchronized
     fun goHome() {
-        flyTo(0f, 0f, 1f, maxDist, 0.9)
+        flyTo(0f, 0f, 1f, maxDist, 0.9, floatArrayOf(0f, 1f, 0f))
+    }
+
+    /** By how much the screen has to turn after it was carried to where the flight lands, so that [north] is up there. */
+    private fun turnTo(north: FloatArray): Double {
+        if (abs(north[0]) + abs(north[1]) + abs(north[2]) < 0.1f) return 0.0
+        val f0 = f.copyOf(); val n0 = n.copyOf()
+        carry(f0, fly1, Math.PI)
+        val a = kotlin.math.atan2(north[0] * e[0] + north[1] * e[1] + north[2] * e[2], north[0] * n[0] + north[1] * n[1] + north[2] * n[2])
+        System.arraycopy(f0, 0, f, 0, 3); System.arraycopy(n0, 0, n, 0, 3)
+        reframe()
+        return a
     }
 
     /** The direction of the ground under a pixel, or false when the pixel shows the sky. */
@@ -444,6 +460,11 @@ internal class PlanetCamera(private val planet: Planet) {
                 for (i in 0..2) flyTo3[i] = fly0[i] * a + fly1[i] * b
                 // turned along the arc, not only moved: else the picture twists a little on a long flight
                 carry(f, flyTo3, Math.PI)
+            }
+            if (flyTurn != 0.0) {
+                val q = flyTurn * (s - flyTurned); flyTurned = s
+                for (i in 0..2) n[i] = n[i] * cos(q) + e[i] * sin(q)
+                reframe()
             }
             d = exp(ln(flyD0) + (ln(flyD1) - ln(flyD0)) * s)
             if (flyT >= 1.0) flying = false

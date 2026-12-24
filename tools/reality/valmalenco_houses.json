@@ -1,0 +1,29 @@
+{
+ "_about": "Facades seen on photos. Sources: data-sources/research/it/out/valmalenco.json",
+ "houses": [
+  {
+   "name": "Rifugio Lago Palù",
+   "lat": 46.30388,
+   "lon": 9.86881,
+   "floors": 3,
+   "wall": "#a9a294",
+   "roof": "gable",
+   "roofc": "#85837c",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Alpe Palù restaurant by the Pedrana top station",
+   "lat": 46.29155,
+   "lon": 9.86427,
+   "floors": 2,
+   "wall": "#b5803f",
+   "roof": "gable",
+   "roofc": "#8f9498",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "_about": "Mont Ventoux (Mont Serein north, Chalet Reynard south): seen on photos, the official piste map and the IGN aerial. Sources: data-sources/research/fr/out/ventoux.json",
+ "lifts": {
+  "Ermitant": {
+   "he": "ארמיטאן"
+  },
+  "Crêtes": {
+   "he": "קרט"
+  },
+  "Signal": {
+   "he": "סיניאל"
+  },
+  "Gros Pin": {
+   "he": "גרו פן"
+  },
+  "Vallon": {
+   "he": "ואלון"
+  },
+  "Lisière": {
+   "he": "ליזייר"
+  },
+  "Chapelle": {
+   "he": "שאפל"
+  },
+  "Petite Source": {
+   "he": "פטיט סורס"
+  },
+  "Prairie": {
+   "he": "פררי"
+  },
+  "Jardin d'Enfants": {
+   "he": "ז'רדן ד'אנפאן"
+  }
+ },
+ "walls": [
+  "#efe9dd",
+  "#e6dcc4",
+  "#e0d2b4",
+  "#cfc6b4",
+  "#6b3f2a",
+  "#b9aa92"
+ ],
+ "roofs": [
+  "#d9d9d6",
+  "#9aa0a3",
+  "#c9cdc8",
+  "#8a4a36"
+ ],
+ "places": [
+  {
+   "name": "Mont Ventoux",
+   "he": "מון ונטו 1910",
+   "kind": "peak",
+   "lat": 44.17396,
+   "lon": 5.27829
+  },
+  {
+   "name": "Mont Serein",
+   "he": "מון סרן",
+   "kind": "peak",
+   "lat": 44.18541,
+   "lon": 5.26076
+  },
+  {
+   "name": "Station du Mont Serein",
+   "he": "תחנת מון סרן",
+   "kind": "village",
+   "lat": 44.18483,
+   "lon": 5.26837
+  },
+  {
+   "name": "Chalet Reynard",
+   "he": "שאלה ריינאר",
+   "kind": "food",
+   "lat": 44.1524,
+   "lon": 5.31906
+  },
+  {
+   "name": "Chalet Liotard",
+   "he": "שאלה ליוטאר",
+   "kind": "food",
+   "lat": 44.18103,
+   "lon": 5.25944
+  },
+  {
+   "name": "Chapelle Sainte-Croix",
+   "he": "קפלת סנט-קרואה",
+   "kind": "landmark",
+   "lat": 44.1731,
+   "lon": 5.27555
+  },
+  {
+   "name": "Radome",
+   "he": "כדור המכ\"ם",
+   "kind": "landmark",
+   "lat": 44.17422,
+   "lon": 5.26836
+  },
+  {
+   "name": "Col des Tempêtes",
+   "he": "מעבר הסערות",
+   "kind": "landmark",
+   "lat": 44.17392,
+   "lon": 5.2838
+  }
+ ],
+ "he": {
+  "Beaumont-Du-Ventoux": "בומון-דו-ונטו",
+  "Bedoin": "בדואן",
+  "Brantes": "בראנט"
+ }
+}

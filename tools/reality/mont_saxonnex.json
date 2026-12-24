@@ -1,0 +1,138 @@
+{
+ "_about": "What was found by hand about Mont-Saxonnex, Romme and Le Reposoir (winter 2026/27). Sources: data-sources/research/fr/out/mont_saxonnex.json",
+ "lifts": {
+  "Malacquis": {
+   "he": "מלאקי"
+  },
+  "Chalet Neuf": {
+   "he": "שאלה נף"
+  },
+  "Pyramide": {
+   "he": "פירמיד"
+  },
+  "Chavannes": {
+   "he": "שאוואן"
+  },
+  "Mouilles": {
+   "he": "מוי"
+  },
+  "Grand Tour": {
+   "he": "גראן טור"
+  },
+  "Névé": {
+   "he": "נווה"
+  },
+  "Courbes": {
+   "he": "קורב"
+  },
+  "Masure": {
+   "he": "מאזור"
+  },
+  "Éterlou": {
+   "he": "אטרלו"
+  },
+  "Fréchet": {
+   "he": "פרשה"
+  },
+  "Planets (École)": {
+   "he": "פלאנה"
+  },
+  "Baby des Combes": {
+   "he": "בייבי קומב"
+  },
+  "Prariand": {
+   "he": "פראריאן"
+  }
+ },
+ "walls": [
+  "#d8d0c0",
+  "#cfc4ad",
+  "#b9b1a3",
+  "#a87b4e",
+  "#7a5436",
+  "#5d4230"
+ ],
+ "roofs": [
+  "#8d5f4e",
+  "#7a5448",
+  "#8a8d90",
+  "#6b655f",
+  "#b0a592"
+ ],
+ "palettes": [
+  {
+   "name": "Chartreuse du Reposoir",
+   "lat": 46.00505,
+   "lon": 6.5381,
+   "km": 0.12,
+   "walls": [
+    "#d9d3c6",
+    "#cdc5b5"
+   ],
+   "roofs": [
+    "#857f7a",
+    "#978d81"
+   ],
+   "style": "render",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "Chartreuse du Reposoir (Carmel)",
+   "he": "מנזר הרפוזואר (מ-1151)",
+   "kind": "landmark",
+   "lat": 46.00531,
+   "lon": 6.5381
+  },
+  {
+   "name": "Église Notre-Dame de l'Assomption",
+   "he": "כנסיית מון סקסונה, עם כיפת הבצל",
+   "kind": "landmark",
+   "lat": 46.05532,
+   "lon": 6.48374
+  },
+  {
+   "name": "Lac Bénit",
+   "he": "אגם בני",
+   "kind": "landmark",
+   "lat": 46.02772,
+   "lon": 6.50442
+  },
+  {
+   "name": "Romme",
+   "he": "רום",
+   "kind": "village",
+   "lat": 46.03068,
+   "lon": 6.57107
+  },
+  {
+   "name": "Morsulaz",
+   "he": "מורסולאז",
+   "kind": "village",
+   "lat": 46.02702,
+   "lon": 6.48514
+  },
+  {
+   "name": "Foyer de ski de Romme",
+   "he": "בית הסקי של רום",
+   "kind": "food",
+   "lat": 46.029945,
+   "lon": 6.574498
+  },
+  {
+   "name": "Pointe Blanche",
+   "he": "פואנט בלאנש 2438",
+   "kind": "peak",
+   "lat": 45.99891,
+   "lon": 6.46018
+  }
+ ],
+ "he": {
+  "Marnaz": "מארנה",
+  "Mont-Saxonnex": "מון סקסונה",
+  "Le Reposoir": "לה רפוזואר",
+  "Nancy-sur-Cluses": "נאנסי סור קלוז"
+ },
+ "crowds": []
+}

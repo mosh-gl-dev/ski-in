@@ -1,0 +1,536 @@
+{
+ "_about": "Les Deux Alpes, La Grave and Le Chazelet: what was seen on photos and the IGN aerial. Sources: data-sources/research/fr/out/deux_alpes.json",
+ "lifts": {
+  "Jandri I": {
+   "he": "ז'אנדרי 1",
+   "kind": "big",
+   "seats": 32,
+   "colour": "#1b1d22",
+   "station": [
+    "stationBox",
+    "#7d858c"
+   ]
+  },
+  "Jandri II": {
+   "he": "ז'אנדרי 2",
+   "kind": "big",
+   "seats": 32,
+   "colour": "#1b1d22",
+   "station": [
+    "stationBox",
+    "#b4b8ba"
+   ]
+  },
+  "Glaciers de La Meije I": {
+   "he": "קרחוני לה מז' 1",
+   "kind": "gondola",
+   "seats": 6,
+   "colour": "#ee8a1c"
+  },
+  "Glaciers de La Meije II": {
+   "he": "קרחוני לה מז' 2",
+   "kind": "gondola",
+   "seats": 6,
+   "colour": "#e2572b"
+  },
+  "Pierre Grosse": {
+   "he": "פייר גרוס",
+   "seats": 8,
+   "bubble": false,
+   "colour": "#26282c",
+   "station": [
+    "stationHood",
+    "#8c9196"
+   ]
+  },
+  "Diable": {
+   "he": "דיאבל",
+   "seats": 6,
+   "colour": "#2c2b2f",
+   "station": [
+    "stationHood",
+    "#eceef0"
+   ]
+  },
+  "Vallée Blanche": {
+   "he": "ואלה בלאנש",
+   "seats": 10,
+   "colour": "#262c3c",
+   "station": [
+    "stationHood",
+    "#9a6a38"
+   ]
+  },
+  "Belle Étoile": {
+   "he": "בל אטואל",
+   "seats": 10,
+   "colour": "#24262a",
+   "station": [
+    "stationHood",
+    "#e6e8ea"
+   ]
+  },
+  "Super Venosc": {
+   "he": "סופר ונוסק",
+   "seats": 10,
+   "colour": "#1f1f22",
+   "station": [
+    "stationHood",
+    "#8d5a30"
+   ]
+  },
+  "Venosc": {
+   "he": "ונוסק",
+   "seats": 6,
+   "colour": "#a3a5a6"
+  },
+  "Dôme Express": {
+   "he": "דום אקספרס",
+   "colour": "#f1f3f4"
+  },
+  "Ascenceur Incliné": {
+   "he": "המעלית המשופעת",
+   "colour": "#b9bdc0"
+  },
+  "Fée": {
+   "he": "לה פיי",
+   "station": [
+    "stationHood",
+    "#eef0f1"
+   ]
+  },
+  "Village 1800": {
+   "he": "וילאז' 1800",
+   "station": [
+    "stationHood",
+    "#dfe3e5"
+   ]
+  },
+  "Crêtes": {
+   "he": "קרט",
+   "station": [
+    "stationHood",
+    "#eef0f1"
+   ]
+  },
+  "Signal": {
+   "he": "סיניאל"
+  },
+  "Bellecombe": {
+   "he": "בלקומב",
+   "station": [
+    "stationHood",
+    "#eef0f1"
+   ]
+  },
+  "Toura": {
+   "he": "טורה",
+   "station": [
+    "stationHood",
+    "#eef0f1"
+   ]
+  },
+  "Super Diable": {
+   "he": "סופר דיאבל"
+  },
+  "Mont-de-Lans": {
+   "he": "מון-דה-לאנס"
+  },
+  "Côte": {
+   "he": "לה קוט"
+  },
+  "Petite Aiguille": {
+   "he": "פטיט אגוי"
+  },
+  "Thuit Crêtes": {
+   "he": "טואי קרט"
+  },
+  "Sautet": {
+   "he": "סוטיי"
+  },
+  "Alpette": {
+   "he": "אלפט"
+  },
+  "Girose": {
+   "he": "ז'ירוז"
+  },
+  "Puy Salié 1": {
+   "he": "פואי סאלייה 1"
+  },
+  "Puy Salié 2": {
+   "he": "פואי סאלייה 2"
+  },
+  "Dôme Nord": {
+   "he": "דום נור"
+  },
+  "Dôme Sud": {
+   "he": "דום סוד"
+  },
+  "Lauze": {
+   "he": "לוז"
+  },
+  "Muretouse": {
+   "he": "מורטוז"
+  },
+  "Plateau d'Emparis": {
+   "he": "רמת אמפארי"
+  },
+  "Plagnes": {
+   "he": "פלאן"
+  },
+  "Narcisses": {
+   "he": "נרסיס"
+  },
+  "Balmettes": {
+   "he": "בלמט"
+  },
+  "Côte Brune": {
+   "he": "קוט ברון"
+  },
+  "Lutins": {
+   "he": "לוטן"
+  },
+  "Champamé": {
+   "he": "שאמפאמה"
+  },
+  "Séa": {
+   "he": "סאה"
+  },
+  "Envers": {
+   "he": "אנבר"
+  },
+  "Gentianes": {
+   "he": "ז'אנסיאן"
+  },
+  "Grand Viking": {
+   "he": "גראן ויקינג"
+  },
+  "Orée des pistes": {
+   "he": "אורה דה פיסט"
+  }
+ },
+ "walls": [
+  "#efeae0",
+  "#8c5a34",
+  "#5d3d2a",
+  "#b0703a",
+  "#d8c6a6",
+  "#9c8d76",
+  "#e9dfcd"
+ ],
+ "roofs": [
+  "#6f7a86",
+  "#7b7f83",
+  "#8f9294",
+  "#a59d8e",
+  "#b26f5c"
+ ],
+ "palettes": [
+  {
+   "name": "Les Deux Alpes",
+   "lat": 45.0095,
+   "lon": 6.1235,
+   "km": 1.2,
+   "walls": [
+    "#efeae0",
+    "#8c5a34",
+    "#5d3d2a",
+    "#b0703a",
+    "#d8c6a6",
+    "#e9dfcd",
+    "#3f3d3c"
+   ],
+   "roofs": [
+    "#6f7a86",
+    "#7b7f83",
+    "#8f9294",
+    "#d3d4d0",
+    "#b26f5c"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Village 1800",
+   "lat": 45.0187,
+   "lon": 6.13,
+   "km": 0.3,
+   "walls": [
+    "#8a4c3a",
+    "#a4603c",
+    "#c58a55",
+    "#efe6da",
+    "#6e3b2c"
+   ],
+   "roofs": [
+    "#d0b4a6",
+    "#b7ada4",
+    "#9c9c98",
+    "#d3d6d0"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "La Grave",
+   "lat": 45.0456,
+   "lon": 6.306,
+   "km": 0.35,
+   "walls": [
+    "#9c8d76",
+    "#b3a48b",
+    "#d6ccba",
+    "#b9b3a8",
+    "#c98e72",
+    "#7f7566"
+   ],
+   "roofs": [
+    "#a59d8e",
+    "#8d8a83",
+    "#716b66",
+    "#8a5a4a"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Venosc village",
+   "lat": 44.9895,
+   "lon": 6.1155,
+   "km": 0.35,
+   "walls": [
+    "#a0968a",
+    "#c9bda8",
+    "#e5ddcf",
+    "#8d8274"
+   ],
+   "roofs": [
+    "#6f7884",
+    "#808a94",
+    "#8b8d8f"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Mont-de-Lans village",
+   "lat": 45.0363,
+   "lon": 6.1303,
+   "km": 0.3,
+   "walls": [
+    "#a08c6e",
+    "#cfc3ad",
+    "#e8e0d2",
+    "#d9a98a"
+   ],
+   "roofs": [
+    "#6d7177",
+    "#8794a0",
+    "#8e8f8f",
+    "#a2604c"
+   ],
+   "style": "render"
+  }
+ ],
+ "places": [
+  {
+   "name": "Le Pano Bar",
+   "he": "פאנו בר 2600",
+   "kind": "food",
+   "lat": 44.995226,
+   "lon": 6.173058
+  },
+  {
+   "name": "Chalet de la Toura",
+   "he": "שאלה דה לה טורה",
+   "kind": "food",
+   "lat": 44.995578,
+   "lon": 6.172885
+  },
+  {
+   "name": "Le Diable au Cœur",
+   "he": "לה דיאבל או קר",
+   "kind": "food",
+   "lat": 44.997366,
+   "lon": 6.147704
+  },
+  {
+   "name": "Chalet de la Fée",
+   "he": "שאלה דה לה פיי",
+   "kind": "food",
+   "lat": 45.015921,
+   "lon": 6.165065
+  },
+  {
+   "name": "La Troïka",
+   "he": "לה טרויקה",
+   "kind": "food",
+   "lat": 45.008915,
+   "lon": 6.105471
+  },
+  {
+   "name": "La Bergerie Kanata",
+   "he": "לה ברז'רי קנאטה",
+   "kind": "food",
+   "lat": 45.017304,
+   "lon": 6.119857
+  },
+  {
+   "name": "Le 3200",
+   "he": "מסעדת 3200",
+   "kind": "food",
+   "lat": 44.996592,
+   "lon": 6.204579
+  },
+  {
+   "name": "La Molière",
+   "he": "לה מולייר",
+   "kind": "food",
+   "lat": 45.026225,
+   "lon": 6.100865
+  },
+  {
+   "name": "Umbrella Bar",
+   "he": "אמברלה בר",
+   "kind": "food",
+   "lat": 45.008135,
+   "lon": 6.125378
+  },
+  {
+   "name": "The Polar Bear Pub",
+   "he": "פולאר בר פאב",
+   "kind": "food",
+   "lat": 45.007257,
+   "lon": 6.121952
+  },
+  {
+   "name": "Smithy's Tavern",
+   "he": "סמית'יז טברן",
+   "kind": "food",
+   "lat": 45.005709,
+   "lon": 6.120697
+  },
+  {
+   "name": "Place des 2 Alpes / Jandri",
+   "he": "תחנת ז'אנדרי",
+   "kind": "landmark",
+   "lat": 45.00991,
+   "lon": 6.126506
+  },
+  {
+   "name": "Chalet Mounier",
+   "he": "מלון שאלה מונייה",
+   "kind": "landmark",
+   "lat": 45.00356,
+   "lon": 6.120801
+  },
+  {
+   "name": "Patinoire",
+   "he": "משטח ההחלקה",
+   "kind": "landmark",
+   "lat": 45.010741,
+   "lon": 6.1256568
+  },
+  {
+   "name": "Snowpark 2600",
+   "he": "סנופארק 2600",
+   "kind": "landmark",
+   "lat": 44.986452,
+   "lon": 6.176194
+  },
+  {
+   "name": "Grotte de glace",
+   "he": "מערת הקרח 3400",
+   "kind": "landmark",
+   "lat": 44.9974983,
+   "lon": 6.2236347
+  },
+  {
+   "name": "Belvédère des Écrins",
+   "he": "מצפה אקרן",
+   "kind": "landmark",
+   "lat": 44.99472,
+   "lon": 6.22038
+  },
+  {
+   "name": "Lac Noir",
+   "he": "אגם נואר",
+   "kind": "landmark",
+   "lat": 44.9873201,
+   "lon": 6.1812461
+  },
+  {
+   "name": "La Cabine",
+   "he": "לה קבין 3200",
+   "kind": "food",
+   "lat": 45.010099,
+   "lon": 6.263104
+  },
+  {
+   "name": "Refuge Évariste Chancel",
+   "he": "בקתת שאנסל",
+   "kind": "food",
+   "lat": 45.026886,
+   "lon": 6.271171
+  },
+  {
+   "name": "Lac de Puy Vachier",
+   "he": "אגם פואי ואשייה",
+   "kind": "landmark",
+   "lat": 45.0244744,
+   "lon": 6.2742837
+  },
+  {
+   "name": "Église Notre-Dame-de-l'Assomption, La Grave",
+   "he": "כנסיית לה גראב",
+   "kind": "landmark",
+   "lat": 45.04589,
+   "lon": 6.304813
+  },
+  {
+   "name": "Barrage du Chambon",
+   "he": "סכר שאמבון",
+   "kind": "landmark",
+   "lat": 45.0460365,
+   "lon": 6.137897
+  },
+  {
+   "name": "Grand Pic de la Meije",
+   "he": "לה מז' 3983",
+   "kind": "peak",
+   "lat": 45.0048261,
+   "lon": 6.3084272
+  },
+  {
+   "name": "Dôme de la Lauze",
+   "he": "דום דה לה לוז 3559",
+   "kind": "peak",
+   "lat": 44.9971305,
+   "lon": 6.2460457
+  },
+  {
+   "name": "Tête de la Toura",
+   "he": "טט דה לה טורה",
+   "kind": "peak",
+   "lat": 44.984234,
+   "lon": 6.182989
+  }
+ ],
+ "he": {
+  "La Grave": "לה גראב",
+  "Saint-Christophe-En-Oisans": "סן-כריסטוף-אן-אואזאן",
+  "Vénosc": "ונוסק",
+  "Les Deux Alpes": "לה דז אלפ",
+  "Mont-de-Lans": "מון-דה-לאנס",
+  "Le Chazelet": "לה שאזלה",
+  "Les Terrasses": "לה טראס",
+  "Ventelon": "ונטלון"
+ },
+ "crowds": [
+  {
+   "lat": 44.99532,
+   "lon": 6.17293,
+   "heading": 137,
+   "w": 0.009,
+   "d": 0.007,
+   "n": 80,
+   "party": true
+  }
+ ]
+}

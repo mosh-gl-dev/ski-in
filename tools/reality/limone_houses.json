@@ -1,0 +1,62 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/limone.json). Every point lies inside the outline of OpenStreetMap.",
+ "houses": [
+  {
+   "name": "Palazzo Comunale",
+   "lat": 44.2014,
+   "lon": 7.57592,
+   "floors": 3,
+   "wall": "#e0a876",
+   "roof": "hip",
+   "roofc": "#a9a9a6",
+   "style": "render",
+   "tower": null,
+   "bays": 7
+  },
+  {
+   "name": "Grand Hotel Principe",
+   "lat": 44.19947,
+   "lon": 7.58085,
+   "floors": 6,
+   "wall": "#b5a892",
+   "roof": "gable",
+   "roofc": "#74706a",
+   "style": "balcony",
+   "tower": null,
+   "bays": 9
+  },
+  {
+   "name": "Capanna Niculin",
+   "lat": 44.16341,
+   "lon": 7.59194,
+   "floors": 2,
+   "wall": "#9a8f82",
+   "roof": "gable",
+   "roofc": "#5a5048",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "San Pietro in Vincoli",
+   "church": true,
+   "lat": 44.20114,
+   "lon": 7.57625,
+   "wall": "#b9ad9a",
+   "roofc": "#7b6c5b",
+   "eaves": 10,
+   "pitch": 0.7,
+   "towers": [
+    {
+     "w": 6,
+     "h": 28,
+     "cap": "pyramid",
+     "caph": 8,
+     "capc": "#a39a8c",
+     "lat": 44.20123,
+     "lon": 7.57617
+    }
+   ]
+  }
+ ]
+}

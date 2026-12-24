@@ -1,0 +1,266 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/fr/out/gourette.json",
+ "lifts": {
+  "Sagette": {
+   "he": "סאז'ט",
+   "colour": "#b9bcc0"
+  },
+  "Plaa Ségouné": {
+   "he": "פלה סגונה",
+   "station": [
+    "stationHood",
+    "#d9d8d2"
+   ]
+  },
+  "Sarrière": {
+   "he": "סרייר",
+   "station": [
+    "stationHood",
+    "#3c3f46"
+   ]
+  },
+  "Anglas": {
+   "he": "אנגלאס",
+   "station": [
+    "stationHood",
+    "#eceeee"
+   ]
+  },
+  "Les Bosses": {
+   "he": "לה בוס"
+  },
+  "Bézou": {
+   "he": "בזו",
+   "colour": "#e6e8ea",
+   "station": [
+    "stationHood",
+    "#8d8577"
+   ]
+  },
+  "Cotch": {
+   "he": "קוטש",
+   "colour": "#1b2234",
+   "station": [
+    "stationHood",
+    "#1d1f24"
+   ]
+  },
+  "Ley": {
+   "he": "ליי",
+   "colour": "#e4e6e6",
+   "station": [
+    "stationHood",
+    "#b9aea0"
+   ]
+  },
+  "Pitchounes": {
+   "he": "פיצ'ון"
+  },
+  "Sorbiers": {
+   "he": "סורבייה"
+  },
+  "Fabrèges": {
+   "he": "פברז'"
+  },
+  "Séous": {
+   "he": "סאוס"
+  },
+  "Herrana": {
+   "he": "אראנה"
+  },
+  "Cinto": {
+   "he": "סינטו"
+  },
+  "Perdrix": {
+   "he": "פרדרי"
+  },
+  "École 1": {
+   "he": "אקול 1"
+  },
+  "École 2": {
+   "he": "אקול 2"
+  },
+  "Tetras": {
+   "he": "טטרה"
+  },
+  "Lièvre": {
+   "he": "לייבר"
+  }
+ },
+ "walls": [
+  "#ece6da",
+  "#d8cfbf",
+  "#c9c3b6",
+  "#8a8171",
+  "#a9794e",
+  "#6f5540",
+  "#e3d3ad"
+ ],
+ "roofs": [
+  "#5c6575",
+  "#4a4f59",
+  "#8c8a84",
+  "#b5cfc0",
+  "#7f8896"
+ ],
+ "palettes": [
+  {
+   "name": "Gourette 1400",
+   "lat": 42.9583,
+   "lon": -0.3322,
+   "km": 0.42,
+   "walls": [
+    "#ece6da",
+    "#d8cfbf",
+    "#c9c3b6",
+    "#8a8171"
+   ],
+   "roofs": [
+    "#8c8a84",
+    "#a29f98",
+    "#5c6575"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Belambra Lou Sarri",
+   "lat": 42.95885,
+   "lon": -0.3306,
+   "km": 0.12,
+   "walls": [
+    "#efece5",
+    "#7a4a34",
+    "#c9c3b6"
+   ],
+   "roofs": [
+    "#b5cfc0",
+    "#c9d6cc"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Artouste-Fabrèges",
+   "lat": 42.8798,
+   "lon": -0.3971,
+   "km": 0.25,
+   "walls": [
+    "#d9d0c1",
+    "#c8bda9",
+    "#e4ddcf"
+   ],
+   "roofs": [
+    "#4b515b",
+    "#5a616c"
+   ],
+   "style": "render"
+  }
+ ],
+ "places": [
+  {
+   "name": "Gourette",
+   "he": "גורט 1345",
+   "kind": "village",
+   "lat": 42.95845,
+   "lon": -0.33274
+  },
+  {
+   "name": "Artouste-Fabrèges",
+   "he": "ארטוסט-פברז' 1250",
+   "kind": "village",
+   "lat": 42.87972,
+   "lon": -0.3973
+  },
+  {
+   "name": "Le Cairn",
+   "he": "לה קרן",
+   "kind": "food",
+   "lat": 42.951284,
+   "lon": -0.338981
+  },
+  {
+   "name": "Le Snow K'Fé",
+   "he": "סנואו קפה",
+   "kind": "food",
+   "lat": 42.949961,
+   "lon": -0.329765
+  },
+  {
+   "name": "Le Panoramic",
+   "he": "לה פנורמיק",
+   "kind": "food",
+   "lat": 42.897574,
+   "lon": -0.39609
+  },
+  {
+   "name": "Petit train d'Artouste",
+   "he": "הרכבת הקטנה של ארטוסט",
+   "kind": "landmark",
+   "lat": 42.899319,
+   "lon": -0.391513
+  },
+  {
+   "name": "Lac de Fabrèges",
+   "he": "אגם פברז'",
+   "kind": "landmark",
+   "lat": 42.875739,
+   "lon": -0.396869
+  },
+  {
+   "name": "Barrage de Fabrèges",
+   "he": "סכר פברז'",
+   "kind": "landmark",
+   "lat": 42.882763,
+   "lon": -0.401771
+  },
+  {
+   "name": "Notre-Dame-des-Neiges",
+   "he": "נוטרדאם דה נז'",
+   "kind": "landmark",
+   "lat": 42.960055,
+   "lon": -0.332222
+  },
+  {
+   "name": "Pic de Ger",
+   "he": "פיק דה ז'ר 2613",
+   "kind": "peak",
+   "lat": 42.936603,
+   "lon": -0.354307
+  },
+  {
+   "name": "Pène Médaa",
+   "he": "פן מדאה 2520",
+   "kind": "peak",
+   "lat": 42.93378,
+   "lon": -0.33568
+  },
+  {
+   "name": "Pic d'Amoulat",
+   "he": "פיק ד'אמולה 2594",
+   "kind": "peak",
+   "lat": 42.927786,
+   "lon": -0.35321
+  },
+  {
+   "name": "Pène Sarrière",
+   "he": "פן סרייר 1944",
+   "kind": "peak",
+   "lat": 42.944907,
+   "lon": -0.325612
+  },
+  {
+   "name": "Pic de la Sagette",
+   "he": "פיק דה לה סאז'ט 2031",
+   "kind": "peak",
+   "lat": 42.897193,
+   "lon": -0.403715
+  }
+ ],
+ "he": {
+  "Eaux-Bonnes": "או-בון",
+  "Laruns": "לארונס",
+  "Gourette": "גורט",
+  "Artouste": "ארטוסט",
+  "Fabrèges": "פברז'"
+ }
+}

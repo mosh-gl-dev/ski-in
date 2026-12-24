@@ -1,0 +1,873 @@
+{
+ "key": "orobie",
+ "id": "19a26b53475a",
+ "title": "Orobie (Piani di Bobbio – Foppolo – Carona)",
+ "he": "אורוביה (פיאני די בוביו – פופולו – קרונה)",
+ "km": 49.8,
+ "also": [
+  "Piani di Bobbio - Valtorta Skiarea",
+  "Piani di Artavaggio",
+  "Pescegallo",
+  "Pian delle Betulle",
+  "Foppolo-Carona",
+  "Piazzatorre Ski Area",
+  "Piani di Bobbio – Valtorta",
+  "Barzio",
+  "Valsassina",
+  "Piazzatorre",
+  "Piani dell'Avaro"
+ ],
+ "villages": [
+  "Barzio",
+  "Carona"
+ ],
+ "web": "https://www.pianidibobbio.com/",
+ "middle": [
+  45.98794,
+  9.59359
+ ],
+ "heights_m": [
+  755.3,
+  2165.1
+ ],
+ "box": {
+  "south": 45.9297,
+  "north": 46.0462,
+  "west": 9.3832,
+  "east": 9.804
+ },
+ "lifts": [
+  {
+   "name": "Moggio - Artavaggio",
+   "ref": "A",
+   "type": "cable_car",
+   "seats": 46,
+   "bubble": null,
+   "status": "operating",
+   "m": 2507,
+   "from_m": 890,
+   "to_m": 1637,
+   "a": [
+    45.92972,
+    9.49177
+   ],
+   "b": [
+    45.93306,
+    9.52379
+   ]
+  },
+  {
+   "name": "Funivia ENEL Carona - Pian Casere",
+   "ref": null,
+   "type": "cable_car",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 2378,
+   "from_m": 1107,
+   "to_m": 1846,
+   "a": [
+    46.01964,
+    9.78194
+   ],
+   "b": [
+    45.99949,
+    9.79218
+   ]
+  },
+  {
+   "name": "Barzio - Piani di Bobbio",
+   "ref": "A",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": true,
+   "status": "operating",
+   "m": 1993,
+   "from_m": 808,
+   "to_m": 1628,
+   "a": [
+    45.95535,
+    9.4639
+   ],
+   "b": [
+    45.96149,
+    9.48808
+   ]
+  },
+  {
+   "name": "Carisole - Conca Nevosa",
+   "ref": "R",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1756,
+   "from_m": 1728,
+   "to_m": 2148,
+   "a": [
+    46.03286,
+    9.78326
+   ],
+   "b": [
+    46.04039,
+    9.80323
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "gondola",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1557,
+   "from_m": 862,
+   "to_m": 1524,
+   "a": [
+    45.9887,
+    9.68305
+   ],
+   "b": [
+    45.97966,
+    9.69841
+   ]
+  },
+  {
+   "name": "Funivia Margno-Pian delle Betulle",
+   "ref": null,
+   "type": "cable_car",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1302,
+   "from_m": 755,
+   "to_m": 1452,
+   "a": [
+    46.03141,
+    9.38317
+   ],
+   "b": [
+    46.02837,
+    9.39943
+   ]
+  },
+  {
+   "name": "Chiavello",
+   "ref": "H",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1297,
+   "from_m": 1334,
+   "to_m": 1722,
+   "a": [
+    45.97676,
+    9.50998
+   ],
+   "b": [
+    45.96906,
+    9.4974
+   ]
+  },
+  {
+   "name": "Funivia ENEL Carona - Sardegnana",
+   "ref": null,
+   "type": "cable_car",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1207,
+   "from_m": 1751,
+   "to_m": 1129,
+   "a": [
+    46.01666,
+    9.804
+   ],
+   "b": [
+    46.02269,
+    9.79102
+   ]
+  },
+  {
+   "name": "Montebello",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1135,
+   "from_m": 1772,
+   "to_m": 2078,
+   "a": [
+    46.04465,
+    9.76838
+   ],
+   "b": [
+    46.04602,
+    9.78279
+   ]
+  },
+  {
+   "name": "Pescegallo",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 1105,
+   "from_m": 1455,
+   "to_m": 1849,
+   "a": [
+    46.03789,
+    9.57041
+   ],
+   "b": [
+    46.02815,
+    9.57322
+   ]
+  },
+  {
+   "name": "Gremei 1",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1070,
+   "from_m": 1106,
+   "to_m": 1550,
+   "a": [
+    45.99663,
+    9.70548
+   ],
+   "b": [
+    45.98916,
+    9.71419
+   ]
+  },
+  {
+   "name": "Alpe Soliva",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1061,
+   "from_m": 1162,
+   "to_m": 1756,
+   "a": [
+    46.02153,
+    9.78071
+   ],
+   "b": [
+    46.03087,
+    9.78347
+   ]
+  },
+  {
+   "name": "Camosci",
+   "ref": "D",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1026,
+   "from_m": 1660,
+   "to_m": 1860,
+   "a": [
+    45.95964,
+    9.49461
+   ],
+   "b": [
+    45.95688,
+    9.50726
+   ]
+  },
+  {
+   "name": "Carisole - Valgussera",
+   "ref": "M",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1000,
+   "from_m": 1754,
+   "to_m": 2159,
+   "a": [
+    46.03664,
+    9.78633
+   ],
+   "b": [
+    46.03901,
+    9.77385
+   ]
+  },
+  {
+   "name": "Nuova Ongania",
+   "ref": "C",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 951,
+   "from_m": 1621,
+   "to_m": 1774,
+   "a": [
+    45.95936,
+    9.49008
+   ],
+   "b": [
+    45.95391,
+    9.49955
+   ]
+  },
+  {
+   "name": "Gremei",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 926,
+   "from_m": 1528,
+   "to_m": 1786,
+   "a": [
+    45.97966,
+    9.69876
+   ],
+   "b": [
+    45.97858,
+    9.71064
+   ]
+  },
+  {
+   "name": "Fortino",
+   "ref": "F",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 909,
+   "from_m": 1624,
+   "to_m": 1732,
+   "a": [
+    45.95986,
+    9.48991
+   ],
+   "b": [
+    45.96102,
+    9.50153
+   ]
+  },
+  {
+   "name": "Ronchi - III Baita",
+   "ref": "J",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 769,
+   "from_m": 1636,
+   "to_m": 1755,
+   "a": [
+    46.04255,
+    9.75783
+   ],
+   "b": [
+    46.04445,
+    9.7674
+   ]
+  },
+  {
+   "name": "Salmurano",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 680,
+   "from_m": 1824,
+   "to_m": 1984,
+   "a": [
+    46.02886,
+    9.57266
+   ],
+   "b": [
+    46.02277,
+    9.57324
+   ]
+  },
+  {
+   "name": "Capanno",
+   "ref": "E",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 617,
+   "from_m": 1331,
+   "to_m": 1484,
+   "a": [
+    45.97731,
+    9.50941
+   ],
+   "b": [
+    45.97653,
+    9.50151
+   ]
+  },
+  {
+   "name": "Gremei 2",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 605,
+   "from_m": 1556,
+   "to_m": 1776,
+   "a": [
+    45.98889,
+    9.71422
+   ],
+   "b": [
+    45.98489,
+    9.71953
+   ]
+  },
+  {
+   "name": "Cima Laghetto",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 564,
+   "from_m": 1475,
+   "to_m": 1721,
+   "a": [
+    46.03022,
+    9.40412
+   ],
+   "b": [
+    46.03011,
+    9.41142
+   ]
+  },
+  {
+   "name": "Chiesetta",
+   "ref": "G",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 504,
+   "from_m": 1680,
+   "to_m": 1732,
+   "a": [
+    45.96192,
+    9.49454
+   ],
+   "b": [
+    45.96145,
+    9.50101
+   ]
+  },
+  {
+   "name": "Nuova Orscellera",
+   "ref": "B",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 480,
+   "from_m": 1620,
+   "to_m": 1849,
+   "a": [
+    45.95934,
+    9.48994
+   ],
+   "b": [
+    45.95518,
+    9.49161
+   ]
+  },
+  {
+   "name": "Paese - Piazzale Alberghi",
+   "ref": "I",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 397,
+   "from_m": 1498,
+   "to_m": 1630,
+   "a": [
+    46.04319,
+    9.75114
+   ],
+   "b": [
+    46.04178,
+    9.75586
+   ]
+  },
+  {
+   "name": "Bimby",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 220,
+   "from_m": 1756,
+   "to_m": 1730,
+   "a": [
+    46.03117,
+    9.78376
+   ],
+   "b": [
+    46.03312,
+    9.78426
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 171,
+   "from_m": 1698,
+   "to_m": 1720,
+   "a": [
+    46.04186,
+    9.7622
+   ],
+   "b": [
+    46.04256,
+    9.76418
+   ]
+  },
+  {
+   "name": "Campo Scuola",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 153,
+   "from_m": 1666,
+   "to_m": 1695,
+   "a": [
+    46.04093,
+    9.76052
+   ],
+   "b": [
+    46.04165,
+    9.76221
+   ]
+  },
+  {
+   "name": "Collegamento Valtorta",
+   "ref": "N",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 149,
+   "from_m": 1714,
+   "to_m": 1732,
+   "a": [
+    45.96052,
+    9.49994
+   ],
+   "b": [
+    45.96093,
+    9.50177
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 138,
+   "from_m": 1483,
+   "to_m": 1509,
+   "a": [
+    46.02918,
+    9.40396
+   ],
+   "b": [
+    46.02896,
+    9.40571
+   ]
+  },
+  {
+   "name": "Area Sci",
+   "ref": "T3",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 130,
+   "from_m": 1626,
+   "to_m": 1640,
+   "a": [
+    45.93269,
+    9.52971
+   ],
+   "b": [
+    45.93322,
+    9.52821
+   ]
+  },
+  {
+   "name": "Area Sci",
+   "ref": "T2",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 114,
+   "from_m": 1620,
+   "to_m": 1633,
+   "a": [
+    45.93362,
+    9.53025
+   ],
+   "b": [
+    45.9332,
+    9.53158
+   ]
+  },
+  {
+   "name": "Area Bob e slittino",
+   "ref": "T4",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 113,
+   "from_m": 1639,
+   "to_m": 1650,
+   "a": [
+    45.93309,
+    9.52709
+   ],
+   "b": [
+    45.93329,
+    9.52566
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 102,
+   "from_m": 1612,
+   "to_m": 1626,
+   "a": [
+    45.96006,
+    9.4867
+   ],
+   "b": [
+    45.9603,
+    9.48797
+   ]
+  },
+  {
+   "name": "Valtorta",
+   "ref": "I",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 90,
+   "from_m": 1330,
+   "to_m": 1339,
+   "a": [
+    45.97708,
+    9.51071
+   ],
+   "b": [
+    45.97723,
+    9.51185
+   ]
+  },
+  {
+   "name": "Area Sci",
+   "ref": "T1",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 83,
+   "from_m": 1610,
+   "to_m": 1621,
+   "a": [
+    45.93431,
+    9.52937
+   ],
+   "b": [
+    45.93384,
+    9.5302
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 59,
+   "from_m": 1851,
+   "to_m": 1858,
+   "a": [
+    46.02759,
+    9.57357
+   ],
+   "b": [
+    46.02706,
+    9.5736
+   ]
+  },
+  {
+   "name": "Snowland",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 55,
+   "from_m": 1067,
+   "to_m": 1077,
+   "a": [
+    45.99574,
+    9.70098
+   ],
+   "b": [
+    45.99602,
+    9.70156
+   ]
+  },
+  {
+   "name": "Area Bob e Slittino 1",
+   "ref": "L",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 46,
+   "from_m": 1625,
+   "to_m": 1632,
+   "a": [
+    45.96037,
+    9.48832
+   ],
+   "b": [
+    45.96035,
+    9.48891
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 37,
+   "from_m": 1106,
+   "to_m": 1114,
+   "a": [
+    46.01966,
+    9.78606
+   ],
+   "b": [
+    46.0196,
+    9.78653
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 27,
+   "from_m": 1652,
+   "to_m": 1656,
+   "a": [
+    45.96109,
+    9.49075
+   ],
+   "b": [
+    45.96103,
+    9.49042
+   ]
+  }
+ ],
+ "runs": [
+  "1 Gremei (intermediate)",
+  "1 Salmurano Est (easy)",
+  "1 Skiweg Fortino (easy)",
+  "10 Nube Bianca (intermediate)",
+  "11 Tre Signori (advanced)",
+  "12 Piani di Bobbio - Valtorta (intermediate)",
+  "13 Valtorta - Piani di Bobbio (easy)",
+  "14 Arale (easy)",
+  "14 Cedrino (advanced)",
+  "15 Ceresola (intermediate)",
+  "15 Foppelle (easy)",
+  "16 Pitarocca A (intermediate)",
+  "16 Variante Piero Busi (intermediate)",
+  "17 Ongania (intermediate)",
+  "18 Pitarocca B (intermediate)",
+  "19 Canalino per Foppolo (intermediate)",
+  "19 Montebello, Canalino per Foppolo (novice)",
+  "2 Orscellera (intermediate)",
+  "2 Panoramica (easy)",
+  "2 Salmurano Ovest (easy)",
+  "20 Snowpark (None)",
+  "24 Delle Terre Rosse (intermediate)",
+  "25 Conca Nevosa (intermediate)",
+  "26 Del Siltro (intermediate)",
+  "27 Giretta (intermediate)",
+  "28 Muro del Giretta (advanced)",
+  "3 Del Bosco (intermediate)",
+  "3 Luigi Curtoni (intermediate)",
+  "3 Luigi Curtoni, L. Curtoni (intermediate)",
+  "3 Orscellera Centrale (advanced)",
+  "33 Carisole - Campo Scuola (easy)",
+  "4 L. Curtoni (intermediate)",
+  "4 Pesciola (intermediate)",
+  "4 Scala (advanced)",
+  "4 Scala (intermediate)",
+  "5 Campelli (intermediate)",
+  "6 Camosci (intermediate)",
+  "7 Baite (easy)",
+  "8 Fortino (easy)",
+  "9 Chiesetta (easy)",
+  "Baby (novice)",
+  "Bosco (intermediate)",
+  "Cappelletta (advanced)",
+  "Collegamento per Foppolo (intermediate)",
+  "Montebello (novice)",
+  "Muro (advanced)",
+  "Presepe (intermediate)",
+  "Rocca 2 (None)",
+  "Snowland (novice)",
+  "Stradina (None)",
+  "Vago (intermediate)"
+ ]
+}

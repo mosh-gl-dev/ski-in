@@ -1,0 +1,115 @@
+{
+ "_about": "What was found by hand about Sainte-Anne la Condamine. Sources: data-sources/research/fr/out/sainte_anne.json",
+ "lifts": {
+  "Mastretes": {
+   "he": "מסטרט",
+   "seats": 4,
+   "bubble": false
+  },
+  "Mélézet": {
+   "he": "מלזה",
+   "seats": 2,
+   "bubble": false
+  },
+  "Côte 2000": {
+   "he": "קוט 2000"
+  },
+  "Clausis": {
+   "he": "קלוזיס"
+  },
+  "Pra Crouset": {
+   "he": "פרה קרוזה"
+  }
+ },
+ "walls": [
+  "#f0ebe0",
+  "#a8623a",
+  "#8a4e2c",
+  "#b98a58",
+  "#c8bda4",
+  "#8f8878"
+ ],
+ "roofs": [
+  "#4e5866",
+  "#8e918e",
+  "#a9aaa2",
+  "#a0816a"
+ ],
+ "palettes": [
+  {
+   "name": "Sainte-Anne chalets",
+   "lat": 44.46576,
+   "lon": 6.7209,
+   "km": 0.12,
+   "walls": [
+    "#a8623a",
+    "#8a4e2c",
+    "#b98a58"
+   ],
+   "roofs": [
+    "#8e918e",
+    "#7d7a74"
+   ],
+   "style": "timber",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "Sainte-Anne",
+   "he": "סנט אן 1830",
+   "kind": "village",
+   "lat": 44.46772,
+   "lon": 6.72038
+  },
+  {
+   "name": "Chalet Sainte-Anne",
+   "he": "שאלה סנט אן · מלון ומסעדה",
+   "kind": "food",
+   "lat": 44.46741,
+   "lon": 6.7209
+  },
+  {
+   "name": "La Renardière",
+   "he": "לה רנרדייר · מסעדה עם מרפסת",
+   "kind": "food",
+   "lat": 44.46766,
+   "lon": 6.72055
+  },
+  {
+   "name": "La Résinière",
+   "he": "לה רזינייר · מסעדת הרים",
+   "kind": "food",
+   "lat": 44.46352,
+   "lon": 6.71705
+  },
+  {
+   "name": "Le Belvédère de Sainte-Anne",
+   "he": "לה בלוודר · מסעדה",
+   "kind": "food",
+   "lat": 44.47165,
+   "lon": 6.72447
+  },
+  {
+   "name": "Fort de Tournoux",
+   "he": "מבצר טורנו · חצוב בסלע",
+   "kind": "landmark",
+   "lat": 44.46935,
+   "lon": 6.75404
+  }
+ ],
+ "he": {
+  "La Condamine-Châtelard": "לה קונדמין שטלאר",
+  "Sainte-Anne": "סנט אן",
+  "Sainte-Anne la Condamine": "סנט אן לה קונדמין"
+ },
+ "crowds": [],
+ "pistes": [
+  {
+   "name": "Les Cabanes",
+   "lat": 44.45518,
+   "lon": 6.71079,
+   "colour": "green"
+  }
+ ]
+}

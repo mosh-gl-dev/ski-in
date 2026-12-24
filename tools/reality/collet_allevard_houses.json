@@ -1,0 +1,65 @@
+{
+ "_about": "Fronts seen on photos; points checked against IGN BD TOPO buildings and the aerial photo.",
+ "houses": [
+  {
+   "name": "Le Collet, Malatrait front building",
+   "lat": 45.393047,
+   "lon": 6.108168,
+   "floors": 4,
+   "wall": "#e6dfcb",
+   "roof": "flat",
+   "roofc": "#b9b5ac",
+   "style": "balcony"
+  },
+  {
+   "name": "Résidence Les Marmottes",
+   "lat": 45.393742,
+   "lon": 6.108034,
+   "floors": 5,
+   "wall": "#e6dfcb",
+   "roof": "flat",
+   "roofc": "#b9b5ac",
+   "style": "balcony"
+  },
+  {
+   "name": "Le Collet, second block",
+   "lat": 45.393942,
+   "lon": 6.108563,
+   "floors": 4,
+   "wall": "#e3dbc6",
+   "roof": "flat",
+   "roofc": "#b9b5ac",
+   "style": "balcony"
+  },
+  {
+   "name": "Le Collet, third block",
+   "lat": 45.394186,
+   "lon": 6.109043,
+   "floors": 4,
+   "wall": "#e6dfcb",
+   "roof": "flat",
+   "roofc": "#b9b5ac",
+   "style": "balcony"
+  },
+  {
+   "name": "Le Very",
+   "lat": 45.39325,
+   "lon": 6.1277,
+   "floors": 2,
+   "wall": "#7a4c2c",
+   "roof": "gable",
+   "roofc": "#6f777e",
+   "style": "timber"
+  },
+  {
+   "name": "L'Écureuil",
+   "lat": 45.406115,
+   "lon": 6.131192,
+   "floors": 2,
+   "wall": "#b07a42",
+   "roof": "gable",
+   "roofc": "#7f868c",
+   "style": "timber"
+  }
+ ]
+}

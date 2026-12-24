@@ -1,0 +1,291 @@
+{
+ "_about": "What was found by hand about Limone Piemonte – Riserva Bianca, winter 2026/27. Sources: data-sources/research/it/out/limone.json",
+ "lifts": {
+  "Severino Bottero": {
+   "he": "סוורינו בוטרו",
+   "kind": "gondola",
+   "seats": 8,
+   "colour": "#c9ccd0"
+  },
+  "Pian del Leone Pancani": {
+   "he": "פיאן דל לאונה פנקאני"
+  },
+  "Cabanaira": {
+   "he": "קבנאירה"
+  },
+  "Limonetto - Pernante": {
+   "he": "לימונטו – פרננטה"
+  },
+  "Alpetta": {
+   "he": "אלפטה"
+  },
+  "Belvedere": {
+   "he": "בלוודרה"
+  },
+  "Pian del Sole": {
+   "he": "פיאן דל סולה"
+  },
+  "Panice": {
+   "he": "פניצ'ה"
+  },
+  "Colle di Tenda": {
+   "he": "קולה די טנדה"
+  },
+  "Morel Limonetto": {
+   "he": "מורל לימונטו"
+  },
+  "Morel 1400": {
+   "he": "מורל 1400"
+  },
+  "San Secondo": {
+   "he": "סן סקונדו"
+  },
+  "Gegia": {
+   "he": "ג'ג'ה"
+  },
+  "Carosello": {
+   "he": "קרוזלו"
+  },
+  "Campo Principe": {
+   "he": "קמפו פרינצ'יפה"
+  },
+  "Tapis Roulant 1400": {
+   "he": "המסוע של 1400"
+  }
+ },
+ "walls": [
+  "#d8c6a6",
+  "#e0a876",
+  "#e3c48c",
+  "#efe8da",
+  "#b9ad9a",
+  "#c98a68",
+  "#8d7f70"
+ ],
+ "roofs": [
+  "#8f9193",
+  "#a9a9a6",
+  "#74706a",
+  "#5a4a42",
+  "#9a6a52"
+ ],
+ "palettes": [
+  {
+   "name": "Limone old town",
+   "lat": 44.2015,
+   "lon": 7.5765,
+   "km": 0.4,
+   "walls": [
+    "#b9ad9a",
+    "#e0a876",
+    "#e3c48c",
+    "#d8c6a6",
+    "#c98a68",
+    "#efe8da"
+   ],
+   "roofs": [
+    "#a9a9a6",
+    "#8f9193",
+    "#74706a"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Limone south",
+   "lat": 44.1975,
+   "lon": 7.5815,
+   "km": 0.45,
+   "walls": [
+    "#efe8da",
+    "#d8c6a6",
+    "#e0c090",
+    "#a08a72"
+   ],
+   "roofs": [
+    "#8f9193",
+    "#74706a",
+    "#5a4a42"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Limonetto",
+   "lat": 44.1733,
+   "lon": 7.5571,
+   "km": 0.4,
+   "walls": [
+    "#efe8da",
+    "#b9ad9a",
+    "#8d7f70",
+    "#e3d3b4"
+   ],
+   "roofs": [
+    "#a9a9a6",
+    "#8f9193"
+   ],
+   "style": "render"
+  }
+ ],
+ "places": [
+  {
+   "name": "Capanna Niculin",
+   "he": "קפאנה ניקולין",
+   "kind": "food",
+   "lat": 44.16341,
+   "lon": 7.59194
+  },
+  {
+   "name": "Baita 2000",
+   "he": "באיטה 2000",
+   "kind": "food",
+   "lat": 44.15925,
+   "lon": 7.59079
+  },
+  {
+   "name": "Chalet Le Marmotte",
+   "he": "שאלה לה מרמוטה",
+   "kind": "food",
+   "lat": 44.15628,
+   "lon": 7.56358
+  },
+  {
+   "name": "Baita del Sole Le Buffe",
+   "he": "באיטה דל סולה",
+   "kind": "food",
+   "lat": 44.18072,
+   "lon": 7.58675
+  },
+  {
+   "name": "Beccorosso",
+   "he": "בקורוסו",
+   "kind": "food",
+   "lat": 44.16566,
+   "lon": 7.57055
+  },
+  {
+   "name": "Chalet 1400",
+   "he": "שאלה 1400",
+   "kind": "food",
+   "lat": 44.16642,
+   "lon": 7.56852
+  },
+  {
+   "name": "Vetta",
+   "he": "וטה",
+   "kind": "food",
+   "lat": 44.17566,
+   "lon": 7.59432
+  },
+  {
+   "name": "Chalet Morel",
+   "he": "שאלה מורל",
+   "kind": "food",
+   "lat": 44.16663,
+   "lon": 7.56138
+  },
+  {
+   "name": "Grogia",
+   "he": "גרוג'ה",
+   "kind": "food",
+   "lat": 44.18035,
+   "lon": 7.58067
+  },
+  {
+   "name": "Forte Colle Alto",
+   "he": "פורט סנטרל – קולה די טנדה",
+   "kind": "landmark",
+   "lat": 44.15098,
+   "lon": 7.56935
+  },
+  {
+   "name": "Lago Terrasole",
+   "he": "אגם טרסולה",
+   "kind": "landmark",
+   "lat": 44.16957,
+   "lon": 7.59702
+  },
+  {
+   "name": "San Pietro in Vincoli",
+   "he": "כנסיית סן פייטרו",
+   "kind": "landmark",
+   "lat": 44.20114,
+   "lon": 7.57625
+  },
+  {
+   "name": "Museo dello Sci",
+   "he": "מוזאון הסקי",
+   "kind": "landmark",
+   "lat": 44.19845,
+   "lon": 7.57733
+  },
+  {
+   "name": "Stazione di Limone",
+   "he": "תחנת הרכבת לימונה",
+   "kind": "landmark",
+   "lat": 44.20369,
+   "lon": 7.5777
+  },
+  {
+   "name": "Riserva Bianca Hotel & Spa",
+   "he": "מלון ריזרבה ביאנקה",
+   "kind": "landmark",
+   "lat": 44.16746,
+   "lon": 7.5675
+  },
+  {
+   "name": "Bric Campanin",
+   "he": "בריק קמפנין 2262",
+   "kind": "peak",
+   "lat": 44.15779,
+   "lon": 7.60098
+  },
+  {
+   "name": "Cima del Becco Rosso",
+   "he": "צ'ימה דל בקו רוסו 2214",
+   "kind": "peak",
+   "lat": 44.15019,
+   "lon": 7.59128
+  }
+ ],
+ "he": {
+  "Limone Piemonte": "לימונה פיימונטה",
+  "Limonetto": "לימונטו",
+  "Panice Soprana": "פניצ'ה סופראנה",
+  "Panice Sottana": "פניצ'ה סוטאנה",
+  "Tetti Mecci": "טטי מצ'י"
+ },
+ "parts": [
+  {
+   "name": "Limone – Severino Bottero",
+   "he": "לימונה – סוורינו בוטרו",
+   "lat": 44.185,
+   "lon": 7.587,
+   "km": 3,
+   "also": [
+    "Limone",
+    "לימונה"
+   ]
+  },
+  {
+   "name": "Limonetto",
+   "he": "לימונטו",
+   "lat": 44.164,
+   "lon": 7.554,
+   "km": 3,
+   "also": [
+    "Limonetto"
+   ]
+  },
+  {
+   "name": "Quota 1400",
+   "he": "קוטה 1400",
+   "lat": 44.164,
+   "lon": 7.572,
+   "km": 3,
+   "also": [
+    "Quota 1400",
+    "Panice"
+   ]
+  }
+ ]
+}

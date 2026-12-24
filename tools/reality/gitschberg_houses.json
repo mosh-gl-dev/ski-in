@@ -1,0 +1,41 @@
+{
+ "_about": "Facades seen on photos; sources in data-sources/research/it/out/gitschberg.json",
+ "houses": [
+  {
+   "name": "Hotel Familiamus",
+   "lat": 46.81845,
+   "lon": 11.6622,
+   "floors": 5,
+   "wall": "#3c3835",
+   "roof": "flat",
+   "roofc": "#6b6862",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hotel Milla Montis",
+   "lat": 46.81625,
+   "lon": 11.67305,
+   "floors": 3,
+   "wall": "#2e2c2b",
+   "roof": "gable",
+   "roofc": "#3a3836",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Falkensteiner Hotel Falkensteinerhof",
+   "lat": 46.84305,
+   "lon": 11.62685,
+   "floors": 6,
+   "wall": "#b48a5c",
+   "roof": "flat",
+   "roofc": "#3d4148",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  }
+ ]
+}

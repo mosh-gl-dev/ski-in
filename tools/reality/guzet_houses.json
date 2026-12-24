@@ -1,0 +1,55 @@
+{
+ "_about": "Fronts seen on photos; points checked against IGN BD TOPO buildings and the aerial.",
+ "houses": [
+  {
+   "name": "Big residence of Guzet 1400",
+   "lat": 42.779559,
+   "lon": 1.300579,
+   "floors": 5,
+   "wall": "#b8752f",
+   "roof": "gable",
+   "roofc": "#4d545f",
+   "style": "timber"
+  },
+  {
+   "name": "Dark brown block",
+   "lat": 42.779588,
+   "lon": 1.301599,
+   "floors": 5,
+   "wall": "#5a352a",
+   "roof": "gable",
+   "roofc": "#4d545f",
+   "style": "balcony"
+  },
+  {
+   "name": "Restaurants and shops on the snow front (Le Refuge, Le Certerscans)",
+   "lat": 42.779236,
+   "lon": 1.301247,
+   "floors": 2,
+   "wall": "#8b7a66",
+   "roof": "hip",
+   "roofc": "#4d545f",
+   "style": "timber"
+  },
+  {
+   "name": "Prat Mataou, red-brown block at the Écureuil lift",
+   "lat": 42.788054,
+   "lon": 1.298034,
+   "floors": 6,
+   "wall": "#4a2a26",
+   "roof": "flat",
+   "roofc": "#8a97a6",
+   "style": "render"
+  },
+  {
+   "name": "Le Chalet de Beauregard",
+   "lat": 42.768113,
+   "lon": 1.308409,
+   "floors": 1,
+   "wall": "#8a6a4c",
+   "roof": "hip",
+   "roofc": "#4b5059",
+   "style": "timber"
+  }
+ ]
+}

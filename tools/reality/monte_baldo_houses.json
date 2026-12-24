@@ -1,0 +1,17 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/monte_baldo.json).",
+ "houses": [
+  {
+   "name": "Baita dei Forti, top station",
+   "lat": 45.76889,
+   "lon": 10.8644,
+   "floors": 3,
+   "wall": "#f1f1ee",
+   "roof": "hip",
+   "roofc": "#5f6a68",
+   "style": "render",
+   "tower": null,
+   "bays": 4
+  }
+ ]
+}

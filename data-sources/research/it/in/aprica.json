@@ -1,0 +1,406 @@
+{
+ "key": "aprica",
+ "id": "176380195dff",
+ "title": "Aprica – Teglio",
+ "he": "אפריקה – טליו",
+ "km": 47.6,
+ "also": [
+  "Aprica",
+  "Alpe Teglio",
+  "אפריקה (ולטלינה)",
+  "Corteno Golgi",
+  "Palabione",
+  "Baradello",
+  "Magnolta"
+ ],
+ "villages": [
+  "Aprica"
+ ],
+ "web": "https://www.apricaonline.com/index.php",
+ "middle": [
+  46.16908,
+  10.10838
+ ],
+ "heights_m": [
+  1154.6,
+  2480
+ ],
+ "box": {
+  "south": 46.124,
+  "north": 46.2141,
+  "west": 10.0375,
+  "east": 10.1792
+ },
+ "lifts": [
+  {
+   "name": "Baradello - Piana Galli",
+   "ref": "15",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 2126,
+   "from_m": 1157,
+   "to_m": 1966,
+   "a": [
+    46.15523,
+    10.16636
+   ],
+   "b": [
+    46.13746,
+    10.17644
+   ]
+  },
+  {
+   "name": "Magnolta",
+   "ref": "1",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": true,
+   "status": "operating",
+   "m": 1905,
+   "from_m": 1212,
+   "to_m": 1872,
+   "a": [
+    46.14926,
+    10.14635
+   ],
+   "b": [
+    46.13271,
+    10.14005
+   ]
+  },
+  {
+   "name": "Palabione",
+   "ref": "4",
+   "type": "gondola",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 1400,
+   "from_m": 1178,
+   "to_m": 1672,
+   "a": [
+    46.15169,
+    10.15414
+   ],
+   "b": [
+    46.13956,
+    10.15887
+   ]
+  },
+  {
+   "name": "Stella Alpina",
+   "ref": "5",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1242,
+   "from_m": 1679,
+   "to_m": 2044,
+   "a": [
+    46.13928,
+    10.15936
+   ],
+   "b": [
+    46.12869,
+    10.16442
+   ]
+  },
+  {
+   "name": "Piana Galli",
+   "ref": "2",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1219,
+   "from_m": 1839,
+   "to_m": 2055,
+   "a": [
+    46.13302,
+    10.1382
+   ],
+   "b": [
+    46.1263,
+    10.15066
+   ]
+  },
+  {
+   "name": "Salina",
+   "ref": "7",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1051,
+   "from_m": 1673,
+   "to_m": 1998,
+   "a": [
+    46.14037,
+    10.16006
+   ],
+   "b": [
+    46.13252,
+    10.16763
+   ]
+  },
+  {
+   "name": "Combolina",
+   "ref": "C",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "disused",
+   "m": 994,
+   "from_m": 2137,
+   "to_m": 2480,
+   "a": [
+    46.20547,
+    10.04297
+   ],
+   "b": [
+    46.21414,
+    10.03987
+   ]
+  },
+  {
+   "name": "Puncera",
+   "ref": "3",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 664,
+   "from_m": 1692,
+   "to_m": 1890,
+   "a": [
+    46.138,
+    10.14235
+   ],
+   "b": [
+    46.13204,
+    10.14199
+   ]
+  },
+  {
+   "name": "Dosso Pasò",
+   "ref": "6",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 607,
+   "from_m": 2035,
+   "to_m": 2254,
+   "a": [
+    46.12937,
+    10.16492
+   ],
+   "b": [
+    46.12406,
+    10.16668
+   ]
+  },
+  {
+   "name": "San Pietro",
+   "ref": "11",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 406,
+   "from_m": 1190,
+   "to_m": 1260,
+   "a": [
+    46.15281,
+    10.15882
+   ],
+   "b": [
+    46.14936,
+    10.16054
+   ]
+  },
+  {
+   "name": "Alpe Vago",
+   "ref": "9",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 289,
+   "from_m": 1192,
+   "to_m": 1253,
+   "a": [
+    46.15185,
+    10.15707
+   ],
+   "b": [
+    46.14947,
+    10.15857
+   ]
+  },
+  {
+   "name": "Quadri",
+   "ref": "11",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 268,
+   "from_m": 1189,
+   "to_m": 1229,
+   "a": [
+    46.15276,
+    10.15838
+   ],
+   "b": [
+    46.1505,
+    10.15957
+   ]
+  },
+  {
+   "name": "Sunny",
+   "ref": "D",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 102,
+   "from_m": 1670,
+   "to_m": 1684,
+   "a": [
+    46.1898,
+    10.05607
+   ],
+   "b": [
+    46.18977,
+    10.05475
+   ]
+  },
+  {
+   "name": "Cucciolo",
+   "ref": "10",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 76,
+   "from_m": 1189,
+   "to_m": 1199,
+   "a": [
+    46.15261,
+    10.15818
+   ],
+   "b": [
+    46.15197,
+    10.15853
+   ]
+  },
+  {
+   "name": "Palabione",
+   "ref": "8",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 69,
+   "from_m": 1663,
+   "to_m": 1674,
+   "a": [
+    46.14018,
+    10.15874
+   ],
+   "b": [
+    46.13961,
+    10.15911
+   ]
+  },
+  {
+   "name": "Fantaski",
+   "ref": "13",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 58,
+   "from_m": 1193,
+   "to_m": 1201,
+   "a": [
+    46.15206,
+    10.15776
+   ],
+   "b": [
+    46.15162,
+    10.15816
+   ]
+  },
+  {
+   "name": "Kip Baradello",
+   "ref": "16",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 30,
+   "from_m": 1159,
+   "to_m": 1165,
+   "a": [
+    46.15487,
+    10.16699
+   ],
+   "b": [
+    46.1546,
+    10.16709
+   ]
+  }
+ ],
+ "runs": [
+  "1 Alpe Teglio (intermediate)",
+  "1, 3, 4 Alpe Teglio, Del Sole, Amore (easy)",
+  "1, 4 Alpe Teglio, Amore (easy)",
+  "2 San Valentino (intermediate)",
+  "3 Del Sole (easy)",
+  "4 Amore (easy)",
+  "4, 2 Amore, San Valentino (easy)",
+  "5 Saline (intermediate)",
+  "6 Fontanacce (intermediate)",
+  "7 Sunny Ski (novice)",
+  "8 Sunny Bob (novice)",
+  "A Piana dei Galli (easy)",
+  "A1 Collegamento Granvia del Gallo Magnolta - Palabione (easy)",
+  "B Puncera (intermediate)",
+  "C Magnolta Inferiore (advanced)",
+  "Coll. Gran Via del Gallo M P (easy)",
+  "D Collegamento B - Magnolta (easy)",
+  "D Collegamento B - Magnolta, Coll. \"B\"-Magnolta (easy)",
+  "D, D1 Collegamento B - Magnolta, Collegamento Magnolta - B (easy)",
+  "D1 Collegamento Magnolta - B (easy)",
+  "E Dosso Pasò (Valletta) (intermediate)",
+  "E1 Collegamento Granvia del Gallo Palabione - Magnolta (easy)",
+  "F Dosso Pasò (Valletta) (intermediate)",
+  "G Benedetti (advanced)",
+  "H Lago Palabione (intermediate)",
+  "I Salina (intermediate)",
+  "J Roccolo (intermediate)",
+  "J, B Roccolo, Puncera (intermediate)",
+  "L Medici (easy)",
+  "M B del Palabione (intermediate)",
+  "M, N B del Palabione, C del Palabione (intermediate)",
+  "N C del Palabione (intermediate)",
+  "N1 Variante dell'Orso (intermediate)",
+  "O K (easy)",
+  "O K (intermediate)",
+  "P Campetti (easy)",
+  "Q Collegamento Campetti - Palabione (easy)",
+  "R Collegamento alto Palabione - Baradello - Palabione (intermediate)",
+  "S Superpanoramica (easy)",
+  "T Collegamento A Palabione-Baradello, Collegamento A Palabione - Baradello (easy)",
+  "U Direttissima (advanced)",
+  "V Valscesa Est (intermediate)",
+  "W Valscesa Ovest (advanced)",
+  "X Collegamento Campetti - Baradello (easy)",
+  "Z Collegamento Baradello - Campetti (easy)"
+ ]
+}

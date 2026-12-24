@@ -1,0 +1,464 @@
+{
+ "key": "bardonecchia",
+ "id": "6090034ebfad",
+ "title": "Bardonecchia – Jafferau",
+ "he": "ברדונקיה – ז'אפרו",
+ "km": 57.1,
+ "also": [
+  "Bardonecchia",
+  "ברדונקיה",
+  "Colomion",
+  "Melezet",
+  "Les Arnauds",
+  "Campo Smith",
+  "ברדונקיה – ז'אפרו",
+  "Jafferau"
+ ],
+ "villages": [],
+ "web": "https://www.bardonecchiaski.com",
+ "middle": [
+  45.06284,
+  6.72412
+ ],
+ "heights_m": [
+  1272.9,
+  2707.9
+ ],
+ "box": {
+  "south": 45.0336,
+  "north": 45.0921,
+  "west": 6.6816,
+  "east": 6.7667
+ },
+ "lifts": [
+  {
+   "name": "Bardonecchia - Fregiusia",
+   "ref": null,
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 1756,
+   "from_m": 1348,
+   "to_m": 1931,
+   "a": [
+    45.0811,
+    6.71309
+   ],
+   "b": [
+    45.08544,
+    6.73457
+   ]
+  },
+  {
+   "name": "6 Gigante",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1584,
+   "from_m": 1920,
+   "to_m": 2358,
+   "a": [
+    45.08592,
+    6.73407
+   ],
+   "b": [
+    45.08667,
+    6.75419
+   ]
+  },
+  {
+   "name": "Seba",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1570,
+   "from_m": 1788,
+   "to_m": 2228,
+   "a": [
+    45.04551,
+    6.69034
+   ],
+   "b": [
+    45.04046,
+    6.70899
+   ]
+  },
+  {
+   "name": "Colomion",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1524,
+   "from_m": 1551,
+   "to_m": 2030,
+   "a": [
+    45.0651,
+    6.7035
+   ],
+   "b": [
+    45.05222,
+    6.71009
+   ]
+  },
+  {
+   "name": "Melezet - Chesal",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1479,
+   "from_m": 1365,
+   "to_m": 1816,
+   "a": [
+    45.05761,
+    6.68274
+   ],
+   "b": [
+    45.04667,
+    6.69342
+   ]
+  },
+  {
+   "name": "Chesal - Sellette 4",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1381,
+   "from_m": 1789,
+   "to_m": 2178,
+   "a": [
+    45.04557,
+    6.69048
+   ],
+   "b": [
+    45.04535,
+    6.70804
+   ]
+  },
+  {
+   "name": "Clos",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1368,
+   "from_m": 1614,
+   "to_m": 2091,
+   "a": [
+    45.05696,
+    6.69552
+   ],
+   "b": [
+    45.04741,
+    6.70649
+   ]
+  },
+  {
+   "name": "Bosco",
+   "ref": "15",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1296,
+   "from_m": 1777,
+   "to_m": 2173,
+   "a": [
+    45.04499,
+    6.68807
+   ],
+   "b": [
+    45.036,
+    6.69855
+   ]
+  },
+  {
+   "name": "Pra Reymond",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1279,
+   "from_m": 1505,
+   "to_m": 1881,
+   "a": [
+    45.06445,
+    6.69876
+   ],
+   "b": [
+    45.05475,
+    6.70749
+   ]
+  },
+  {
+   "name": "Ban",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1128,
+   "from_m": 2294,
+   "to_m": 2708,
+   "a": [
+    45.08977,
+    6.75266
+   ],
+   "b": [
+    45.08724,
+    6.76656
+   ]
+  },
+  {
+   "name": "Les Arnauds",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 857,
+   "from_m": 1351,
+   "to_m": 1615,
+   "a": [
+    45.0628,
+    6.6884
+   ],
+   "b": [
+    45.05744,
+    6.69623
+   ]
+  },
+  {
+   "name": "Challier",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 748,
+   "from_m": 1704,
+   "to_m": 1938,
+   "a": [
+    45.08742,
+    6.72573
+   ],
+   "b": [
+    45.08626,
+    6.7351
+   ]
+  },
+  {
+   "name": "Smith 4",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 711,
+   "from_m": 1274,
+   "to_m": 1550,
+   "a": [
+    45.07068,
+    6.69774
+   ],
+   "b": [
+    45.06518,
+    6.70235
+   ]
+  },
+  {
+   "name": "Vallon Cros",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 499,
+   "from_m": 2175,
+   "to_m": 2384,
+   "a": [
+    45.03572,
+    6.69901
+   ],
+   "b": [
+    45.03359,
+    6.70459
+   ]
+  },
+  {
+   "name": "Pian del Sole",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 384,
+   "from_m": 1524,
+   "to_m": 1633,
+   "a": [
+    45.06441,
+    6.70031
+   ],
+   "b": [
+    45.06181,
+    6.70351
+   ]
+  },
+  {
+   "name": "Baby Gavard",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 229,
+   "from_m": 1364,
+   "to_m": 1393,
+   "a": [
+    45.05828,
+    6.68329
+   ],
+   "b": [
+    45.05694,
+    6.6855
+   ]
+  },
+  {
+   "name": "Baby 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 168,
+   "from_m": 1283,
+   "to_m": 1304,
+   "a": [
+    45.06999,
+    6.69411
+   ],
+   "b": [
+    45.0685,
+    6.69432
+   ]
+  },
+  {
+   "name": "Baby 1",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 151,
+   "from_m": 1278,
+   "to_m": 1294,
+   "a": [
+    45.07,
+    6.69614
+   ],
+   "b": [
+    45.06897,
+    6.6949
+   ]
+  },
+  {
+   "name": "Baby 3",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 75,
+   "from_m": 1283,
+   "to_m": 1292,
+   "a": [
+    45.06977,
+    6.69469
+   ],
+   "b": [
+    45.0691,
+    6.69481
+   ]
+  },
+  {
+   "name": "Baby",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 51,
+   "from_m": 1914,
+   "to_m": 1919,
+   "a": [
+    45.08506,
+    6.73356
+   ],
+   "b": [
+    45.08544,
+    6.73391
+   ]
+  }
+ ],
+ "runs": [
+  "1 (novice)",
+  "2 (novice)",
+  "27bis Vallon Cros alta (intermediate)",
+  "3 (novice)",
+  "31 Biowej (intermediate)",
+  "31 Ripert (intermediate)",
+  "31 Roccia nera (intermediate)",
+  "32 Issard (intermediate)",
+  "33 Belcotte (intermediate)",
+  "34 Belvedere (intermediate)",
+  "35 Gialla (intermediate)",
+  "35 Gran pista (intermediate)",
+  "36 Plateau (intermediate)",
+  "37 Primavera (intermediate)",
+  "Aquila Nera (intermediate)",
+  "Baby (novice)",
+  "Bosco (easy)",
+  "Bretella (easy)",
+  "Bucaneve (easy)",
+  "Bucaneve (intermediate)",
+  "Campo Smith (easy)",
+  "Challier (intermediate)",
+  "Chapelle (easy)",
+  "Dahu (intermediate)",
+  "Fisi 50 (intermediate)",
+  "Fortini (intermediate)",
+  "Genzianella (easy)",
+  "Grand combe (intermediate)",
+  "Granges Clos (easy)",
+  "Guglia Rossa (easy)",
+  "Guglia Rossa (intermediate)",
+  "Horres (intermediate)",
+  "Larici (easy)",
+  "Les Arnauds (intermediate)",
+  "Mezzo Di (intermediate)",
+  "Olimpica (easy)",
+  "Olimpica (intermediate)",
+  "Planà (easy)",
+  "Rapillion (intermediate)",
+  "Roccette (advanced)",
+  "Seba (easy)",
+  "Selletta (easy)",
+  "Smith (intermediate)",
+  "Snow Park (easy)",
+  "Sole (intermediate)",
+  "Thabor (intermediate)",
+  "Vallon Cros (advanced)"
+ ]
+}

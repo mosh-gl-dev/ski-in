@@ -1,0 +1,222 @@
+{
+ "key": "vars_risoul",
+ "status": "open",
+ "status_note": "Season 2026/27: from 5 December 2026 (progressive) to 11 April 2027",
+ "official_km": 185,
+ "official_lifts": 36,
+ "map_errors": [
+  "Chabrières V4 (44.57234,6.67883 - 44.56867,6.66349) is a combined lift, chairs of 6 and cabins of 10 on one rope; seats 6 on the map is only the chairs (remontees-mecaniques.net)",
+  "Clos Fournier R1 (44.62079,6.63296 - 44.61848,6.63) is not a closed gondola but a pulsed lift with open white baskets in groups of three",
+  "Eyssina is marked V18 on the map, the same number as Sainte-Marie V18",
+  "Chemin des Florins (44.59286,6.63943) is green on the map, blue on the official piste map 2026/27; Chemin des Cassettes (44.57141,6.66899) is blue on the map, green officially; Mélèzes (44.57079,6.69486) is blue on the map, red officially",
+  "The piste between Peyrol and Vars called 'Blanchons / Bérardie' on the official map has no name in the dossier"
+ ],
+ "signature": [
+  "Long black Leitner stations with a red line and white names (Chabrières 44.57234,6.67883, Mayt 44.57265,6.6785, Vars Speed Master 44.56914,6.66278, Homme de Pierre 44.62142,6.63274), about 25-30 m long, 7 m high (estimate)",
+  "The speed-skiing piste of Chabrières, a straight smooth strip down the face of the Pic: 44.56849,6.65045, about 1 km long, red frame fences on the official map",
+  "Vars les Claux: cream eleven-storey tower 44.57312,6.68005, about 33 m high (estimate), flat roof, brown balconies",
+  "Risoul 1850: compact resort of dark brown wood and pink-ochre houses of 6-8 floors with grey gable roofs, snow front at 44.6210,6.6328",
+  "Round water reservoir above the Risoul beginners area: 44.6173,6.6290, dark blue, about 70 x 110 m",
+  "Church of Risoul village: stone spire 44.64922,6.63965, about 34 m (estimate)"
+ ],
+ "facts": [
+  {
+   "about": "Chabrières V4",
+   "what": "combined lift of 2019: six-seat chairs and ten-seat cabins; cabins black with bright red frames, white Vars logo; black stations with a red line",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tscd6-10-de-chabrieres-leitner-7377.html"
+  },
+  {
+   "about": "Vars Speed Master",
+   "what": "Leitner six-seater of 2022, no bubbles; long black station with a red line",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-vars-speed-master-leitner-8742.html"
+  },
+  {
+   "about": "Mayt V5",
+   "what": "Leitner six-seater of 2022, no bubbles; black stations with a red line",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-de-la-mayt-leitner-8747.html"
+  },
+  {
+   "about": "Bois Noir V12",
+   "what": "Leitner six-seater of 2020; black station with a red line, white lettering",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-du-bois-noir-leitner-8047.html"
+  },
+  {
+   "about": "Homme de Pierre",
+   "what": "Leitner six-seater of 2024 in place of the Césier chair and the Homme de Pierre and Alpet drags; black stations with a red line",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-de-l-homme-de-pierre-leitner-9097.html"
+  },
+  {
+   "about": "Peyniers V9",
+   "what": "fixed four-seater of 2023 (CCM Finotello), small square black station with red frame",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsf4-de-peynier-ccm-finotello-8768.html"
+  },
+  {
+   "about": "Plans V10",
+   "what": "fixed four-seater of 2023 (CCM Finotello), small black station with red frame",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsf4-des-plans-ccm-finotello-8761.html"
+  },
+  {
+   "about": "Peyrol V16",
+   "what": "white station with dark blue glass",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-de-peyrol-leitner-442.html"
+  },
+  {
+   "about": "Sibières V14",
+   "what": "white station with a blue line",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-des-sibieres-leitner-2891.html"
+  },
+  {
+   "about": "Sainte-Marie V18",
+   "what": "white rounded station with a blue line",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd4-de-sainte-marie-leitner-368.html"
+  },
+  {
+   "about": "Pré du Bois R8",
+   "what": "Poma eight-seater of 2001, no bubbles; white station with a red line, wood below",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd8-du-pre-du-bois-poma-110.html"
+  },
+  {
+   "about": "Peyrefolle R6",
+   "what": "Leitner six-seater of 2005, no bubbles; white station with a red line and dark glass",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-peyrefolle-leitner-507.html"
+  },
+  {
+   "about": "Clos Fournier R1",
+   "what": "pulsed lift of open white baskets in groups of three (télépulsé), free beginners area",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tb3x6-du-clos-fournier-poma-3434.html"
+  },
+  {
+   "about": "Chemin des Florins",
+   "what": "'route florins' is blue on the piste map of Risoul 2026/27",
+   "seen": "photo",
+   "url": "https://files.ublo.app/production/LBM%20RISOUL/Plans/26-27/RIS_plan-des-pistes_H2026-27.pdf"
+  },
+  {
+   "about": "Chemin des Cassettes",
+   "what": "green on the piste map of Vars 2026/27",
+   "seen": "photo",
+   "url": "https://www.vars.com/app/uploads/vars/2026/10/Vars-Risoul-Fond2027BD.pdf"
+  },
+  {
+   "about": "Mélèzes",
+   "what": "red on the piste map of Vars 2026/27",
+   "seen": "photo",
+   "url": "https://www.vars.com/app/uploads/vars/2026/10/Vars-Risoul-Fond2027BD.pdf"
+  },
+  {
+   "about": "season",
+   "what": "opening from 5 December 2026, closing 11 April 2027; 185 km",
+   "seen": "text",
+   "url": "https://www.envie-de-queyras.com/agenda/ouverture-station-vars-hiver-2026-2027/"
+  },
+  {
+   "about": "La Grotte du Yéti",
+   "what": "apres-ski bar in the Résidence Les Mélèzes, sunny terrace on the piste, DJ every day 16:00-19:00",
+   "seen": "text",
+   "url": "https://provence-alpes-cotedazur.com/que-faire/detente-et-loisirs/toutes-les-activites-detente-et-loisirs/la-grotte-du-yeti-apres-ski-bar-risoul-fr-4727318/"
+  },
+  {
+   "about": "Résidence Les Mélèzes, Risoul (La Grotte du Yéti)",
+   "what": "seven floors, pink and cream render below, dark wood above, red-brown balconies, gable roofs; a big open-air crowd in front",
+   "seen": "photo",
+   "url": "https://provence-alpes-cotedazur.com/sejourner/restaurants/tous-les-restaurants/la-grotte-du-yeti-restaurant-big-food-risoul-fr-2866021/"
+  },
+  {
+   "about": "Front de neige, Risoul 1850",
+   "what": "pink-ochre houses with dark wood on the west side, a dark brown house with cream lower floors beside the Homme de Pierre station",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-de-l-homme-de-pierre-leitner-9097.html"
+  },
+  {
+   "about": "The tower of Vars les Claux",
+   "what": "yellowish-cream tower with brown balcony panels, flat roof, about eleven floors",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd4-des-escondus-leitner-5927.html"
+  },
+  {
+   "about": "The long white building above the Claux slope",
+   "what": "stepped white balcony bands, flat roof (seen from the piste)",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd4-des-escondus-leitner-5927.html"
+  },
+  {
+   "about": "Le Pic de Chabrières, Vars les Claux",
+   "what": "dark red-brown panels with white balcony lines, flat roof, in the larch wood",
+   "seen": "photo",
+   "url": "https://www.maeva.com/en-gb/residence-pierre-vacances-le-pic-de-chabrieres_17568.html"
+  },
+  {
+   "about": "L'Albane, Vars les Claux",
+   "what": "orange-brown wooden front, gable roofs",
+   "seen": "photo",
+   "url": "https://www.vars.com/winter/offers/pierre-vacances-lalbane-vars-en-winter-3895861/"
+  },
+  {
+   "about": "Résidence Arya - Living Stone, Vars les Claux",
+   "what": "cream render, light wood balconies, stone base",
+   "seen": "photo",
+   "url": "https://www.vars.com/summer/offers/residence-arya-living-stone-vars-en-summer-5644640/"
+  },
+  {
+   "about": "Hôtel Les Carlines, Vars",
+   "what": "cream front, dark brown balconies, three floors",
+   "seen": "photo",
+   "url": "https://provence-alpes-cotedazur.com/sejourner/hebergements/tous-les-hebergements/hotels/les-carlines-vars-fr-3890271/"
+  },
+  {
+   "about": "Chal'Heureux",
+   "what": "wooden chalet with a big sunny terrace on the piste",
+   "seen": "photo",
+   "url": "https://provence-alpes-cotedazur.com/sejourner/restaurants/tous-les-restaurants/chalheureux-vars-fr-3334388/"
+  },
+  {
+   "about": "Le Barjo",
+   "what": "wooden chalet, terrace, above the Escondus valley",
+   "seen": "photo",
+   "url": "https://provence-alpes-cotedazur.com/sejourner/restaurants/tous-les-restaurants/le-barjo-vars-fr-2901822/"
+  },
+  {
+   "about": "Les Balcons de Peynier",
+   "what": "mountain restaurant at the top of Peynier",
+   "seen": "text",
+   "url": "https://provence-alpes-cotedazur.com/sejourner/restaurants/tous-les-restaurants/les-balcons-de-peynier-vars-fr-3888882/"
+  },
+  {
+   "about": "L'Après Ski",
+   "what": "larch chalet, bar with live jazz",
+   "seen": "photo",
+   "url": "https://provence-alpes-cotedazur.com/sejourner/restaurants/tous-les-restaurants/lapres-ski-vars-fr-2888577/"
+  },
+  {
+   "about": "L'Auberge de l'Homme de Pierre",
+   "what": "restaurant at 2361 m beside the top station, view of the Serre-Ponçon lake",
+   "seen": "photo",
+   "url": "https://provence-alpes-cotedazur.com/sejourner/restaurants/tous-les-restaurants/lauberge-de-lhomme-de-pierre-risoul-fr-3323338/"
+  },
+  {
+   "about": "Église Saint-Nicolas et Sainte-Luce, Risoul",
+   "what": "cream render with an arcade porch, grey shingle roof, stone tower with a tall stone spire",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Église_de_risoul.jpg"
+  },
+  {
+   "about": "KL de Chabrières",
+   "what": "speed-skiing piste, world record runs",
+   "seen": "text",
+   "url": "https://www.remontees-mecaniques.net/bdd/station-vars-105.html"
+  }
+ ]
+}

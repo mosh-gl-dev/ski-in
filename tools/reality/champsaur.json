@@ -1,0 +1,297 @@
+{
+ "_about": "What was found by hand about the Champsaur resorts (Ancelle, Saint-Léger-les-Mélèzes, Chaillol, Laye). Sources: data-sources/research/fr/out/champsaur.json",
+ "lifts": {
+  "Chatégré": {
+   "he": "שטגרה",
+   "seats": 4,
+   "bubble": false
+  },
+  "Taillas": {
+   "he": "טאיה",
+   "seats": 4,
+   "bubble": false
+  },
+  "Libouze": {
+   "he": "ליבוז",
+   "seats": 4,
+   "bubble": false
+  },
+  "Cuchon": {
+   "he": "קושון",
+   "seats": 4,
+   "bubble": false
+  },
+  "Lauzière": {
+   "he": "לוזייר",
+   "seats": 4,
+   "bubble": false
+  },
+  "Clot Chenu": {
+   "he": "קלו שנו",
+   "seats": 4,
+   "bubble": false
+  },
+  "Lauzon": {
+   "he": "לוזון"
+  },
+  "Champets": {
+   "he": "שאנפה"
+  },
+  "Grand Clot": {
+   "he": "גראן קלו"
+  },
+  "Serre de l'Homme": {
+   "he": "סר דה ל'אום"
+  },
+  "Moissière": {
+   "he": "מואסייר"
+  },
+  "Coste-Belle": {
+   "he": "קוסט בל"
+  },
+  "Serreglier": {
+   "he": "סרגלייה"
+  },
+  "Bois Noir": {
+   "he": "בואה נואר"
+  },
+  "Coustaouille": {
+   "he": "קוסטאוי"
+  },
+  "Tanchit": {
+   "he": "טאנשי"
+  },
+  "Aiguille": {
+   "he": "אגוי"
+  },
+  "Cognets": {
+   "he": "קונייה"
+  }
+ },
+ "walls": [
+  "#e0d4ba",
+  "#d9cbb0",
+  "#cdb98c",
+  "#a89a80",
+  "#8a6242",
+  "#6a4a36",
+  "#eee6d6"
+ ],
+ "roofs": [
+  "#9a9c98",
+  "#8a8580",
+  "#8c6a60",
+  "#b0705a",
+  "#7a7f84"
+ ],
+ "palettes": [
+  {
+   "name": "Ancelle village",
+   "lat": 44.6236,
+   "lon": 6.2068,
+   "km": 0.4,
+   "walls": [
+    "#e0d4ba",
+    "#d9cbb0",
+    "#eee6d6",
+    "#b5a78c"
+   ],
+   "roofs": [
+    "#9a9c98",
+    "#8c6a60",
+    "#b0705a",
+    "#8a8580"
+   ],
+   "style": "render",
+   "flat": false
+  },
+  {
+   "name": "Saint-Michel-de-Chaillol",
+   "lat": 44.6818,
+   "lon": 6.168,
+   "km": 0.2,
+   "walls": [
+    "#a89a80",
+    "#b5a78c",
+    "#d9cbb0"
+   ],
+   "roofs": [
+    "#9a9c98",
+    "#8a8580"
+   ],
+   "style": "render",
+   "flat": false
+  },
+  {
+   "name": "Chaillol 1600",
+   "lat": 44.6885,
+   "lon": 6.1632,
+   "km": 0.4,
+   "walls": [
+    "#e0d4ba",
+    "#8a6242",
+    "#6a4a36",
+    "#d9cbb0"
+   ],
+   "roofs": [
+    "#9a9c98",
+    "#8a8580",
+    "#7a7f84"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Laye station",
+   "lat": 44.6436,
+   "lon": 6.0738,
+   "km": 0.3,
+   "walls": [
+    "#cdb98c",
+    "#d9c79c",
+    "#8a6242"
+   ],
+   "roofs": [
+    "#a5a7a2",
+    "#8a8580",
+    "#9a9c98"
+   ],
+   "style": "balcony",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "Ancelle",
+   "he": "אנסל 1350",
+   "kind": "village",
+   "lat": 44.62357,
+   "lon": 6.20979
+  },
+  {
+   "name": "Saint-Léger-les-Mélèzes",
+   "he": "סן לז'ה לה מלז 1260",
+   "kind": "village",
+   "lat": 44.64421,
+   "lon": 6.19937
+  },
+  {
+   "name": "Chaillol 1600",
+   "he": "שאיול 1600",
+   "kind": "village",
+   "lat": 44.68839,
+   "lon": 6.16322
+  },
+  {
+   "name": "Laye",
+   "he": "ליי 1300",
+   "kind": "village",
+   "lat": 44.6429,
+   "lon": 6.0731
+  },
+  {
+   "name": "Le 360",
+   "he": "לה 360 · הבניין העגול",
+   "kind": "food",
+   "lat": 44.6193,
+   "lon": 6.19917
+  },
+  {
+   "name": "Le Bamby",
+   "he": "לה במבי · מסעדה",
+   "kind": "food",
+   "lat": 44.61901,
+   "lon": 6.1984
+  },
+  {
+   "name": "Le Grillon",
+   "he": "לה גריון · מסעדה",
+   "kind": "food",
+   "lat": 44.64278,
+   "lon": 6.1998
+  },
+  {
+   "name": "Le Relais de Libouze",
+   "he": "לה רלה דה ליבוז · מסעדת הרים",
+   "kind": "food",
+   "lat": 44.64444,
+   "lon": 6.21381
+  },
+  {
+   "name": "La Bagatelle",
+   "he": "לה בגאטל · מסעדה",
+   "kind": "food",
+   "lat": 44.68935,
+   "lon": 6.16612
+  },
+  {
+   "name": "Maison L'Aiguille",
+   "he": "מזון ל'אגוי · מסעדה",
+   "kind": "food",
+   "lat": 44.64306,
+   "lon": 6.07295
+  },
+  {
+   "name": "Laiterie du Col Bayard",
+   "he": "מחלבת קול באיאר · מסעדת גבינות",
+   "kind": "food",
+   "lat": 44.6401,
+   "lon": 6.0835
+  },
+  {
+   "name": "Église Saint-Martin, Ancelle",
+   "he": "כנסיית אנסל",
+   "kind": "landmark",
+   "lat": 44.62375,
+   "lon": 6.20545
+  },
+  {
+   "name": "Église Saint-Pierre, Chaillol",
+   "he": "כנסיית סן מישל דה שאיול",
+   "kind": "landmark",
+   "lat": 44.68196,
+   "lon": 6.16846
+  },
+  {
+   "name": "Pic de l'Aiguille",
+   "he": "פיק דה ל'אגוי 2140",
+   "kind": "peak",
+   "lat": 44.64084,
+   "lon": 6.04902
+  },
+  {
+   "name": "Petite Autane",
+   "he": "פטיט אוטאן 2519",
+   "kind": "peak",
+   "lat": 44.64088,
+   "lon": 6.24701
+  },
+  {
+   "name": "Le Cuchon",
+   "he": "לה קושון 2002",
+   "kind": "peak",
+   "lat": 44.63585,
+   "lon": 6.22374
+  }
+ ],
+ "he": {
+  "Ancelle": "אנסל",
+  "Saint-Léger-les-Mélèzes": "סן לז'ה לה מלז",
+  "Saint-Michel-de-Chaillol": "סן מישל דה שאיול",
+  "Chaillol 1600": "שאיול 1600",
+  "Laye": "ליי",
+  "Saint-Jean-Saint-Nicolas": "סן ז'אן סן ניקולא",
+  "Chabottes": "שאבוט",
+  "Saint-Bonnet-en-Champsaur": "סן בונה אן שאנסור",
+  "Manse": "מאנס"
+ },
+ "crowds": [],
+ "pistes": [
+  {
+   "name": "Champ La Croix",
+   "lat": 44.61606,
+   "lon": 6.19975,
+   "colour": "green"
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "_about": "What was found by hand about this space (winter 2026/27). Sources: data-sources/research/it/out/sirino.json",
+ "lifts": {
+  "Monte Papa": {
+   "he": "מונטה פאפה",
+   "seats": 2,
+   "bubble": false,
+   "state": "closed"
+  },
+  "Sciovia Conserva": {
+   "he": "קונסרבה 1"
+  },
+  "Sciovia Monte Sirino": {
+   "he": "מונטה סירינו"
+  },
+  "Sciovia Principianti": {
+   "he": "מתחילים"
+  }
+ },
+ "new_lifts": [
+  {
+   "name": "Tappeto Conserva",
+   "he": "מסוע קונסרבה",
+   "kind": "carpet",
+   "a": [
+    40.14407,
+    15.84766
+   ],
+   "b": [
+    40.14325,
+    15.84726
+   ]
+  }
+ ],
+ "walls": [
+  "#ded5c3",
+  "#cdbfa6",
+  "#a99c88",
+  "#e8e6e0"
+ ],
+ "roofs": [
+  "#a8583f",
+  "#8c4d3c",
+  "#7d8a80",
+  "#d4d5d2"
+ ],
+ "places": [
+  {
+   "name": "Monte del Papa",
+   "he": "מונטה דל פאפה 2005",
+   "kind": "peak",
+   "lat": 40.13215,
+   "lon": 15.83169
+  },
+  {
+   "name": "Lago Laudemio",
+   "he": "אגם לאודמיו",
+   "kind": "landmark",
+   "lat": 40.14333,
+   "lon": 15.83664
+  },
+  {
+   "name": "Rifugio Italia",
+   "he": "רפוג'ו איטליה",
+   "kind": "landmark",
+   "lat": 40.14817,
+   "lon": 15.83911
+  },
+  {
+   "name": "Rifugio Conserva",
+   "he": "רפוג'ו קונסרבה",
+   "kind": "landmark",
+   "lat": 40.14503,
+   "lon": 15.84935
+  },
+  {
+   "name": "Bar La Seggiovia",
+   "he": "בר לה סג'וביה",
+   "kind": "food",
+   "lat": 40.1451,
+   "lon": 15.8385
+  }
+ ]
+}

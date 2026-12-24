@@ -90,6 +90,23 @@ class SiteRow(val dest: SkiDest?, val site: SkiSite, val child: Boolean = false)
         Resort.fold(sb.toString())
     }
 
+    /**
+     * What of this row somebody meant who typed [query]: its own name, or one of the many it holds
+     * (Cortina in the Dolomites, Courchevel in Les Trois Vallées): the site that has that name, and the name.
+     */
+    fun meant(query: String): Pair<SkiSite, String> {
+        val own = if (he.isNotEmpty()) he else title
+        val words = Resort.fold(query).split(' ', ',', '/', '-').filter { it.isNotEmpty() }
+        fun has(s: String) = (" " + Resort.fold(s).replace('-', ' ')).let { k -> words.all { k.contains(" $it") } }
+        // (what stands in brackets is a list of places, not the name: who types one of them wants that one)
+        if (words.isEmpty() || has(he.substringBefore('(')) || has(title.substringBefore('('))) return site to own
+        val members = dest?.members ?: listOf(site)
+        for (m in members) if (has(m.he) || has(m.title)) return m to m.displayName
+        // (the shortest of them: "Cortina", not "Cortina - Faloria - Cristallo")
+        for (m in members) (m.alias + m.villages).filter { has(it) }.minByOrNull { it.length }?.let { return m to it }
+        return site to own
+    }
+
     fun distanceM(lat: Double, lon: Double): Double {
         var best = Double.MAX_VALUE
         for (m in dest?.members ?: listOf(site)) {

@@ -1,0 +1,127 @@
+{
+ "key": "val_aveto",
+ "id": "56ad3eaf141a",
+ "title": "Val d'Aveto",
+ "he": "ואל ד'אבטו",
+ "km": 5.2,
+ "also": [],
+ "villages": [],
+ "web": "https://www.montebue.com/",
+ "middle": [
+  44.55416,
+  9.48294
+ ],
+ "heights_m": [
+  1270.5,
+  1777.5
+ ],
+ "box": {
+  "south": 44.5481,
+  "north": 44.5602,
+  "west": 9.4728,
+  "east": 9.493
+ },
+ "lifts": [
+  {
+   "name": "Rocca d'Aveto - Prato della Cipolla",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": false,
+   "status": "operating",
+   "m": 1132,
+   "from_m": 1276,
+   "to_m": 1598,
+   "a": [
+    44.5517,
+    9.47325
+   ],
+   "b": [
+    44.55626,
+    9.48601
+   ]
+  },
+  {
+   "name": "Prato della Cipolla - Monte Bue",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": false,
+   "status": "operating",
+   "m": 508,
+   "from_m": 1603,
+   "to_m": 1777,
+   "a": [
+    44.55635,
+    9.48664
+   ],
+   "b": [
+    44.55561,
+    9.49296
+   ]
+  },
+  {
+   "name": "Sciovia Prato Cipolla",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 364,
+   "from_m": 1581,
+   "to_m": 1624,
+   "a": [
+    44.55821,
+    9.4859
+   ],
+   "b": [
+    44.55541,
+    9.48828
+   ]
+  },
+  {
+   "name": "Tapis Roulant Pista Marco Corvisiero - Seggiovie",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 114,
+   "from_m": 1584,
+   "to_m": 1606,
+   "a": [
+    44.55502,
+    9.48693
+   ],
+   "b": [
+    44.55604,
+    9.4867
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 65,
+   "from_m": 1593,
+   "to_m": 1606,
+   "a": [
+    44.55798,
+    9.48688
+   ],
+   "b": [
+    44.558,
+    9.4877
+   ]
+  }
+ ],
+ "runs": [
+  "Babycamp Prato Cipolla 1 (easy)",
+  "Babycamp Prato Cipolla 2 (easy)",
+  "Collegamento Ex-Intermedia (easy)",
+  "Skiweg Prato Cipolla (easy)"
+ ]
+}

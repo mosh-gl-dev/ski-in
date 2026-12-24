@@ -1,0 +1,298 @@
+{
+ "_about": "Fronts seen on photos; points checked against IGN BD TOPO buildings and the aerial. Heights of the church towers are estimates from photos.",
+ "houses": [
+  {
+   "name": "Jandri lower station",
+   "lat": 45.00991,
+   "lon": 6.126506,
+   "floors": 4,
+   "wall": "#6b757e",
+   "roof": "flat",
+   "roofc": "#aaa39b",
+   "style": "glass"
+  },
+  {
+   "name": "Jandri middle station, La Toura",
+   "lat": 44.997775,
+   "lon": 6.172152,
+   "floors": 3,
+   "wall": "#d4d6d6",
+   "roof": "flat",
+   "roofc": "#8b8c8e",
+   "style": "render"
+  },
+  {
+   "name": "Jandri upper station 3200",
+   "lat": 44.996592,
+   "lon": 6.204579,
+   "floors": 3,
+   "wall": "#c9cccd",
+   "roof": "flat",
+   "roofc": "#8d9298",
+   "style": "render"
+  },
+  {
+   "name": "Old glacier building 3200",
+   "lat": 44.997055,
+   "lon": 6.204435,
+   "floors": 3,
+   "wall": "#e9ecec",
+   "roof": "gable",
+   "roofc": "#eef0f1",
+   "style": "render"
+  },
+  {
+   "name": "Club Belambra L'Orée des Pistes",
+   "lat": 45.010458,
+   "lon": 6.125451,
+   "floors": 6,
+   "wall": "#a5383c",
+   "roof": "gable",
+   "roofc": "#6f7a88",
+   "style": "balcony"
+  },
+  {
+   "name": "Chalet Mounier",
+   "lat": 45.00356,
+   "lon": 6.120801,
+   "floors": 4,
+   "wall": "#c07a38",
+   "roof": "gable",
+   "roofc": "#7c8085",
+   "style": "balcony"
+  },
+  {
+   "name": "mmv Le Panorama",
+   "lat": 45.016215,
+   "lon": 6.126141,
+   "floors": 6,
+   "wall": "#ead9bf",
+   "roof": "flat",
+   "roofc": "#70757d",
+   "style": "balcony"
+  },
+  {
+   "name": "Hôtel Côte Brune",
+   "lat": 45.008138,
+   "lon": 6.12513,
+   "floors": 5,
+   "wall": "#8f5931",
+   "roof": "gable",
+   "roofc": "#6f7275",
+   "style": "balcony"
+  },
+  {
+   "name": "Hôtel de la Valentin",
+   "lat": 45.014287,
+   "lon": 6.125487,
+   "floors": 5,
+   "wall": "#efece6",
+   "roof": "gable",
+   "roofc": "#c98f8c",
+   "style": "balcony"
+  },
+  {
+   "name": "Hôtel Ibiza",
+   "lat": 45.004036,
+   "lon": 6.118351,
+   "floors": 7,
+   "wall": "#5e4f45",
+   "roof": "flat",
+   "roofc": "#c4c8ca",
+   "style": "render"
+  },
+  {
+   "name": "Hôtel Les Mélèzes",
+   "lat": 45.006473,
+   "lon": 6.124271,
+   "floors": 4,
+   "wall": "#b87a42",
+   "roof": "gable",
+   "roofc": "#7c8187",
+   "style": "balcony"
+  },
+  {
+   "name": "Base Camp Lodge",
+   "lat": 45.005498,
+   "lon": 6.122412,
+   "floors": 5,
+   "wall": "#efece5",
+   "roof": "gable",
+   "roofc": "#73767a",
+   "style": "balcony"
+  },
+  {
+   "name": "Hôtel Le Sherpa",
+   "lat": 45.011188,
+   "lon": 6.12466,
+   "floors": 5,
+   "wall": "#e8dcc6",
+   "roof": "gable",
+   "roofc": "#d5d2cb",
+   "style": "balcony"
+  },
+  {
+   "name": "Le Chalet des Glaciers",
+   "lat": 45.017456,
+   "lon": 6.129169,
+   "floors": 5,
+   "wall": "#efeae1",
+   "roof": "gable",
+   "roofc": "#d3d6d0",
+   "style": "balcony"
+  },
+  {
+   "name": "Au Cœur des Ours",
+   "lat": 45.017747,
+   "lon": 6.125614,
+   "floors": 5,
+   "wall": "#bd7433",
+   "roof": "gable",
+   "roofc": "#656b72",
+   "style": "balcony"
+  },
+  {
+   "name": "Club du Soleil 1800",
+   "lat": 45.019998,
+   "lon": 6.12899,
+   "floors": 9,
+   "wall": "#7d4a3a",
+   "roof": "flat",
+   "roofc": "#d0b4a6",
+   "style": "render"
+  },
+  {
+   "name": "Chalet de la Toura",
+   "lat": 44.995578,
+   "lon": 6.172885,
+   "floors": 2,
+   "wall": "#b98a55",
+   "roof": "gable",
+   "roofc": "#b9bdbb",
+   "style": "timber"
+  },
+  {
+   "name": "Chalet de la Fée",
+   "lat": 45.015921,
+   "lon": 6.165065,
+   "floors": 2,
+   "wall": "#c29a62",
+   "roof": "flat",
+   "roofc": "#a39a90",
+   "style": "timber"
+  },
+  {
+   "name": "Le Diable au Cœur",
+   "lat": 44.997366,
+   "lon": 6.147704,
+   "floors": 2,
+   "wall": "#8a5a2e",
+   "roof": "gable",
+   "roofc": "#8d8c89",
+   "style": "timber"
+  },
+  {
+   "name": "Hôtel des Alpes - Skiers Lodge, La Grave",
+   "lat": 45.045185,
+   "lon": 6.30555,
+   "floors": 5,
+   "wall": "#b9b3a8",
+   "roof": "gable",
+   "roofc": "#8a867e",
+   "style": "balcony"
+  },
+  {
+   "name": "Auberge Edelweiss, La Grave",
+   "lat": 45.046088,
+   "lon": 6.306725,
+   "floors": 3,
+   "wall": "#c98e72",
+   "roof": "gable",
+   "roofc": "#6a6964",
+   "style": "render"
+  },
+  {
+   "name": "La Grave cable car station",
+   "lat": 45.044287,
+   "lon": 6.303117,
+   "floors": 2,
+   "wall": "#7c5238",
+   "roof": "gable",
+   "roofc": "#8a7f72",
+   "style": "timber"
+  },
+  {
+   "name": "La Cabine 3200",
+   "lat": 45.010099,
+   "lon": 6.263104,
+   "floors": 1,
+   "wall": "#6e553a",
+   "roof": "flat",
+   "roofc": "#85898a",
+   "style": "timber"
+  },
+  {
+   "name": "Église Notre-Dame-de-l'Assomption, La Grave",
+   "church": true,
+   "lat": 45.04589,
+   "lon": 6.304813,
+   "wall": "#988a74",
+   "roofc": "#8b8276",
+   "eaves": 6,
+   "pitch": 0.8,
+   "towers": [
+    {
+     "w": 4.5,
+     "h": 16,
+     "cap": "spire",
+     "caph": 9,
+     "capc": "#8f8371",
+     "lat": 45.045855,
+     "lon": 6.304836
+    }
+   ]
+  },
+  {
+   "name": "Église de l'Assomption, Mont-de-Lans",
+   "church": true,
+   "lat": 45.03678,
+   "lon": 6.130522,
+   "wall": "#9f8a6b",
+   "roofc": "#8f8c88",
+   "eaves": 7,
+   "pitch": 0.8,
+   "towers": [
+    {
+     "w": 5,
+     "h": 17,
+     "cap": "spire",
+     "caph": 13,
+     "capc": "#97876d",
+     "lat": 45.03683,
+     "lon": 6.130619
+    }
+   ]
+  },
+  {
+   "name": "Église Saint-Pierre, Venosc",
+   "church": true,
+   "lat": 44.990342,
+   "lon": 6.11521,
+   "wall": "#a59d90",
+   "roofc": "#8a8279",
+   "eaves": 8,
+   "pitch": 0.9,
+   "towers": [
+    {
+     "w": 5,
+     "h": 17,
+     "cap": "spire",
+     "caph": 11,
+     "capc": "#8d8069",
+     "lat": 44.990415,
+     "lon": 6.115314
+    }
+   ]
+  }
+ ]
+}

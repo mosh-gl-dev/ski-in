@@ -1,0 +1,554 @@
+{
+ "key": "dolomiti~badia",
+ "status": "open",
+ "status_note": "season 2026/27: Alta Badia 4 December 2026 - 4 April 2027, Arabba/Marmolada 4 December 2026 - 18 April 2027. Codes, La Crusc 1 and Forcelles are new of 2025; the drags La Para and Abrusé were replaced in 2026. Planned for 2027 and not drawn: Piz Sorega 10-seat gondola, Val d'Arei, Pescoi, Pescoi - Sass de la Vegla. official_km = Alta Badia 130 + Arabba/Marmolada 63 (skiresort.info); official_lifts = 53 + 24 less 5 counted in both.",
+ "official_km": 193,
+ "official_lifts": 72,
+ "map_errors": [
+  "Codes drag (ref 10, Leitner 2025, 294 m) is missing: bottom 46.55949,11.92360 (from the aerial photo), top 46.55695,11.92254 (map); https://www.skiresort.info/ski-resort/alta-badia/ski-lifts/l114331/",
+  "Biok and Arlara are marked with a bubble; there is none today: Biok shows none on its photo, the covers of Arlara were taken off in the overhaul of 2023 (https://www.skiresort.info/ski-resort/alta-badia/ski-lifts/l105201/ , https://www.skiresort.info/ski-resort/alta-badia/ski-lifts/l157/)",
+  "Pradüc: from_m and to_m are both 1351, doubtful for a lift of 959 m; real heights not looked up",
+  "Refs of Cherz I and Cherz II are swapped (officially 24 = Cherz 1, 31 = Cherz 2)",
+  "Aerial photo at Punta Rocca is distorted at the ridge (the station appears about 100 m to the south-east); the building outline at 46.43370,11.86225 is right; confirmed on the Italian state orthophoto of 2000 (wms.pcn.minambiente.it), where the station stands exactly there",
+  "Abandoned lifts Fedaia - Pian dei Fiacconi (46.45859,11.86333 - 46.44592,11.86012, shut 2019) and Fedaia - Sass del Mul (46.45346,11.88847 - 46.44342,11.88130, shut 2012) are rightly absent from the dossier and must not be drawn as running",
+  "La Para (new 2026, 471 m; on the map about 395 m) and Abrusé (new 2026, 284 m; on the map about 245 m) are drawn on their old lines; exact new ends not found; https://www.skiresort.info/ski-resort/alta-badia/ski-lifts/l124822/ , https://www.skiresort.info/ski-resort/alta-badia/ski-lifts/l124821/"
+ ],
+ "signature": [
+  "Punta Rocca top station, 46.43370,11.86225 at 3265 m: grey metal block (#8f959b) with a flat roof on the bare ridge, about 25 m high (estimated from a photo)",
+  "Boè valley station in Corvara, 46.54875,11.87153: grey metal triangle hall (A-frame), about 15 m high (estimated), #8f9499; yellow cabins #e3b71a",
+  "Piz Sorega valley station, San Cassiano, 46.56755,11.93775: blue box #2a6fc0 with yellow letters, yellow cabins (height not measured)",
+  "La Crusc, 46.61430,11.93822 at 2045 m: small white church with a pointed cap (about 24 m, estimated) beside a cream hospice with a hip shingle roof, right under the wall of the Heiligkreuzkofel",
+  "Sassongher, 46.56794,11.86430, 2665 m: free-standing pale rock tower over Corvara and Colfosco (terrain)",
+  "Funifor Arabba - Porta Vescovo, 46.49542,11.87444 to 46.47311,11.86711: blue cabins of 80 (#1b5cb8) with a green roof; at the top the low white glass-and-steel arch of Rifugio Gorza 46.47306,11.86805"
+ ],
+ "facts": [
+  {
+   "about": "Boè",
+   "what": "yellow cabins; valley station = big grey metal triangle hall (A-frame)",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/alta-badia/ski-lifts/l99992/"
+  },
+  {
+   "about": "Funifor Arabba - Portavescovo",
+   "what": "Funifor, two cabins of 80: blue front and skirt, dark glass, green roof",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/arabbamarmolada/ski-lifts/l200/"
+  },
+  {
+   "about": "Padon",
+   "what": "four-seat chair with clear, uncoloured bubble (so no colour given)",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/arabbamarmolada/ski-lifts/l46335/"
+  },
+  {
+   "about": "La Crusc 1",
+   "what": "new 2025: 10-seat gondola, black cabins with red edges",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/alta-badia/ski-lifts/l113552/"
+  },
+  {
+   "about": "La Crusc 2",
+   "what": "10-seat gondola, black cabins with red edges; station hood = black dome over a grey band with a red line, wooden base",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/alta-badia/ski-lifts/l106876/"
+  },
+  {
+   "about": "Piz la Ila",
+   "what": "yellow cabins of 15",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/alta-badia/ski-lifts/l193/"
+  },
+  {
+   "about": "Piz la Ila",
+   "what": "valley station: blue walls with glass over a white base",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/alta-badia/ski-lifts/l158/"
+  },
+  {
+   "about": "Piz Sorega",
+   "what": "yellow cabins; valley station = blue box with yellow letters",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/alta-badia/ski-lifts/l190/"
+  },
+  {
+   "about": "Frara",
+   "what": "red cabins",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/alta-badia/ski-lifts/l152/"
+  },
+  {
+   "about": "Plans",
+   "what": "red cabins; white rounded hall where it meets Frara",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/alta-badia/ski-lifts/l153/"
+  },
+  {
+   "about": "Malga Ciapela-Coston d’Antermoja",
+   "what": "blue cabins of 70 with an orange bottom edge",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/arabbamarmolada/ski-lifts/l46331/"
+  },
+  {
+   "about": "Coston d’Antermoja - Serauta",
+   "what": "blue cabins of 70 with an orange bottom edge",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/arabbamarmolada/ski-lifts/l46329/"
+  },
+  {
+   "about": "Serauta - Punta Rocca",
+   "what": "blue cabins of 70 with an orange bottom edge; top station = grey metal block",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/arabbamarmolada/ski-lifts/l46330/"
+  },
+  {
+   "about": "Carpazza",
+   "what": "six-seat chair with clear bubble; dark blue-grey ribbed tin hood",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/arabbamarmolada/ski-lifts/l99757/"
+  },
+  {
+   "about": "Colfosco",
+   "what": "silver-grey cabins",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/alta-badia/ski-lifts/l151/"
+  },
+  {
+   "about": "Col Pradat",
+   "what": "silver-grey cabins",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/alta-badia/ski-lifts/l159/"
+  },
+  {
+   "about": "Portados",
+   "what": "dark cabins with silver; timber-clad station",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/arabbamarmolada/ski-lifts/l209/"
+  },
+  {
+   "about": "Borest",
+   "what": "orange cabins (a few yellow ones)",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/alta-badia/ski-lifts/l100922/"
+  },
+  {
+   "about": "Arlara",
+   "what": "four-seat chair; the covers were removed in the overhaul of 2023 (text of the page; its older photos still show them)",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/alta-badia/ski-lifts/l157/"
+  },
+  {
+   "about": "Braia Fraida",
+   "what": "six-seat chair, new in 2024",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/alta-badia/ski-lifts/l113551/"
+  },
+  {
+   "about": "Forcelles",
+   "what": "six-seat chair, new in 2025",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/alta-badia/ski-lifts/l113579/"
+  },
+  {
+   "about": "Pradüc",
+   "what": "four-seat chair with clear bubble; black ribbed hood with a red stripe",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/alta-badia/ski-lifts/l187/"
+  },
+  {
+   "about": "Col Alto",
+   "what": "yellow cabins",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/alta-badia/ski-lifts/l162/"
+  },
+  {
+   "about": "Alpenrose (Vauz - La Viza)",
+   "what": "six-seat chair with clear bubble; black hood over a green edge",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/arabbamarmolada/ski-lifts/l100977/"
+  },
+  {
+   "about": "Biok",
+   "what": "six-seat chair WITHOUT bubble (the map says bubble)",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/alta-badia/ski-lifts/l105201/"
+  },
+  {
+   "about": "Sodlisia",
+   "what": "eight-seat chair, clear bubble, red seats; black rounded hood lettered SODLISIA",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/alta-badia/ski-lifts/l108083/"
+  },
+  {
+   "about": "Antercrëp",
+   "what": "six-seat chair, new in 2024",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/arabbamarmolada/ski-lifts/l113214/"
+  },
+  {
+   "about": "Costoratta",
+   "what": "eight-seat chair, black bubble, yellow seats",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/alta-badia/ski-lifts/l108084/"
+  },
+  {
+   "about": "Codes",
+   "what": "drag lift of Leitner, new 2025, 294 m, missing in the dossier",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/alta-badia/ski-lifts/l114331/"
+  },
+  {
+   "about": "Padon",
+   "what": "overhauled 2025/26",
+   "seen": "text",
+   "url": "https://www.arabba.it/en/info-events/events-news/copia-di-winter-lifts-news-2024/2025-in-arabba-marmolada-skiarea/114-176591.html"
+  },
+  {
+   "about": "Alta Badia, news of 2026/27",
+   "what": "new piste 5c at Arlara; obsolete drag lifts replaced",
+   "seen": "text",
+   "url": "https://www.dolomitisuperski.com/dam/jcr:92f51c2d-ec03-4c05-9a48-8cf67db8e301/Dolomiti_Superski_Comunicato_Stampa_Inverno_2026_27_Novita_Prezzi.pdf"
+  },
+  {
+   "about": "season 2026/27",
+   "what": "Alta Badia 4 Dec 2026 - 4 Apr 2027, Arabba/Marmolada 4 Dec 2026 - 18 Apr 2027",
+   "seen": "text",
+   "url": "https://www.dolomiti.it/en/dolomites/news/dolomiti-superski-winter-ski-season"
+  },
+  {
+   "about": "Fedaia - Pian dei Fiacconi",
+   "what": "basket lift shut since 2019, remains stand; not to be drawn as running",
+   "seen": "text",
+   "url": "https://www.ildolomiti.it/montagna/2025/montagna-in-crisi-tra-strutture-dismesse-e-dimenticate-e-sprechi-milionari-a-pian-dei-fiacconi-per-legambiente-limpianto-della-vergogna-abbandonato-dal-2020"
+  },
+  {
+   "about": "Hotel Posta Zirm",
+   "what": "facade: dark grey-brown timber (roof colour from the aerial photo)",
+   "seen": "photo",
+   "url": "https://www.postazirm.com/"
+  },
+  {
+   "about": "Hotel Sassongher",
+   "what": "facade: white with brown wooden balconies (roof colour from the aerial photo)",
+   "seen": "photo",
+   "url": "https://www.sassongher.it/"
+  },
+  {
+   "about": "Hotel Col Alto",
+   "what": "facade: pale render, brown balconies, brown roof (roof colour from the aerial photo)",
+   "seen": "photo",
+   "url": "https://www.colalto.it/"
+  },
+  {
+   "about": "Hotel Tablé",
+   "what": "facade: white, brown gables and balconies, round corner drum with a shallow round roof (roof colour from the aerial photo)",
+   "seen": "photo",
+   "url": "https://www.hoteltable.it/"
+  },
+  {
+   "about": "Hotel Arkadia",
+   "what": "facade: white with light larch balconies and gable, round glazed stair tower with a pointed roof (roof colour from the aerial photo)",
+   "seen": "photo",
+   "url": "https://www.hotelarkadia.it/"
+  },
+  {
+   "about": "Hotel Antines",
+   "what": "facade: cream with wooden balconies (roof colour from the aerial photo)",
+   "seen": "photo",
+   "url": "https://www.hotelantines.it/"
+  },
+  {
+   "about": "Hotel Savoy",
+   "what": "facade: cream with a green strip (evening photo), dark balconies (roof colour from the aerial photo)",
+   "seen": "photo",
+   "url": "https://www.savoy-altabadia.it/"
+  },
+  {
+   "about": "Hotel La Majun",
+   "what": "facade: dark brown board front, white side walls (dusk photo) (roof colour from the aerial photo)",
+   "seen": "photo",
+   "url": "https://www.lamajun.it/"
+  },
+  {
+   "about": "Aman Rosa Alpina",
+   "what": "facade: brown timber (roof colour from the aerial photo)",
+   "seen": "photo",
+   "url": "https://www.aman.com/it/resorts/aman-rosa-alpina"
+  },
+  {
+   "about": "Hotel Cappella",
+   "what": "facade: brown timber over a white base (roof colour from the aerial photo)",
+   "seen": "photo",
+   "url": "https://www.hotelcappella.com/"
+  },
+  {
+   "about": "Kolfuschgerhof",
+   "what": "facade: cream with wood (roof colour from the aerial photo)",
+   "seen": "photo",
+   "url": "https://www.kolfuschgerhof.com/"
+  },
+  {
+   "about": "Hotel Lujanta",
+   "what": "facade: cream with dark wooden balconies (roof colour from the aerial photo)",
+   "seen": "photo",
+   "url": "https://www.luianta.it/"
+  },
+  {
+   "about": "Hotel Alpenrose Arabba",
+   "what": "facade: white with a round white turret under a shallow round roof (roof colour from the aerial photo)",
+   "seen": "photo",
+   "url": "https://www.alpenrosearabba.it/"
+  },
+  {
+   "about": "Hotel Melodia del Bosco",
+   "what": "facade: larch lattice balconies round the house, white stair shaft (roof colour from the aerial photo)",
+   "seen": "photo",
+   "url": "https://www.melodiadelbosco.it/"
+  },
+  {
+   "about": "Hotel Monte Cherz",
+   "what": "facade: wood over white, green shutters (roof colour from the aerial photo)",
+   "seen": "photo",
+   "url": "https://www.montecherz.com/"
+  },
+  {
+   "about": "Club Moritzino",
+   "what": "facade: dark timber hut (roof colour from the aerial photo)",
+   "seen": "photo",
+   "url": "https://www.moritzino.it/"
+  },
+  {
+   "about": "Las Vegas Lodge",
+   "what": "facade: brown timber (roof colour from the aerial photo)",
+   "seen": "photo",
+   "url": "https://www.lasvegasonline.it/"
+  },
+  {
+   "about": "Rifugio Pralongià",
+   "what": "facade: new building of light larch (roof colour from the aerial photo)",
+   "seen": "photo",
+   "url": "https://www.pralongia.it/"
+  },
+  {
+   "about": "Ütia de Bioch",
+   "what": "facade: brown timber (roof colour from the aerial photo)",
+   "seen": "photo",
+   "url": "https://www.bioch.it/"
+  },
+  {
+   "about": "Piz Arlara",
+   "what": "facade: oval house clad in wood, low many-sided brown hip roof",
+   "seen": "photo",
+   "url": "https://www.pizarlara.it/"
+  },
+  {
+   "about": "Punta Trieste",
+   "what": "facade: brown timber (roof colour from the aerial photo)",
+   "seen": "photo",
+   "url": "https://www.puntatrieste.it/"
+  },
+  {
+   "about": "Ütia Boconara",
+   "what": "facade: one-storey dark timber pavilion with a gable (roof colour from the aerial photo)",
+   "seen": "photo",
+   "url": "https://www.boconara.com/"
+  },
+  {
+   "about": "Crëp de Munt",
+   "what": "facade: white with wood, grey roof (roof colour from the aerial photo)",
+   "seen": "photo",
+   "url": "https://www.crepdemunt.it/"
+  },
+  {
+   "about": "Rifugio Luigi Gorza",
+   "what": "facade: low white steel and glass arch beside the Porta Vescovo station (roof colour from the aerial photo)",
+   "seen": "photo",
+   "url": "https://rifugiogorza.it/"
+  },
+  {
+   "about": "La Crusc hospice",
+   "what": "facade: cream render with small shuttered windows, grey wooden shingle (roof colour from the aerial photo)",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:La_Crusc.jpg"
+  },
+  {
+   "about": "Hotel Principe Marmolada",
+   "what": "facade: white with brown balconies (roof colour from the aerial photo)",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/arabba-marmolada/test-result/accommodations/"
+  },
+  {
+   "about": "Punta Rocca station",
+   "what": "facade: grey metal block on the ridge (roof colour from the aerial photo)",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Marmolada_-_Punta_Rocca_-_Stazione_della_funivia.jpg"
+  },
+  {
+   "about": "Ciastel Colz",
+   "what": "facade: cream stone mansion, grey shingle (roof colour from the aerial photo)",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Castel_colz.jpg"
+  },
+  {
+   "about": "La Crusc / Santa Croce",
+   "what": "white pilgrim church at 2045 m, grey shingle roof, square white tower with red shutters and a pointed grey-brown cap (heights estimated)",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:KircheMitHospiz.jpg"
+  },
+  {
+   "about": "San Vigilio, Colfosco",
+   "what": "white church, grey shingle roof, onion cap with a spike (heights estimated)",
+   "seen": "photo",
+   "url": "https://it.wikipedia.org/wiki/Colfosco_%28Corvara_in_Badia%29"
+  },
+  {
+   "about": "San Cassiano church 46.57102,11.93232",
+   "what": "facade: white with green trim, grey roof; tower at 46.57106,11.93235, w 5 m, h about 22 m, onion cap about 9 m #6b5548",
+   "seen": "photo",
+   "url": "https://it.wikipedia.org/wiki/San_Cassiano_%28Badia%29"
+  },
+  {
+   "about": "Berghotel Ladinia 46.54699,11.87791",
+   "what": "facade: 4 floors, brown timber #8b6a3f",
+   "seen": "photo",
+   "url": "https://www.berghotelladinia.it/"
+  },
+  {
+   "about": "Ütia Forcelles 46.55859,11.84127",
+   "what": "facade: 2 floors, light timber #b08557",
+   "seen": "photo",
+   "url": "https://www.utiaforcelles.it/"
+  },
+  {
+   "about": "Gardenacia hut 46.58468,11.87971",
+   "what": "facade: 5 floors, pale render #ece8de",
+   "seen": "photo",
+   "url": "https://www.gardenacia.it/it/rifugio-alta-badia"
+  },
+  {
+   "about": "Capanna Nera hut 46.54047,11.89427",
+   "what": "facade: 3 floors, nearly black timber #4a2f22, red shutters",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/alta-badia/test-result/gastronomy/"
+  },
+  {
+   "about": "La Brancia hut 46.55265,11.90661",
+   "what": "facade: brown timber #8a6a45",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/alta-badia/test-result/gastronomy/"
+  },
+  {
+   "about": "i Tablà 46.55176,11.90711",
+   "what": "facade: 3 floors, white and wood",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/alta-badia/test-result/gastronomy/"
+  },
+  {
+   "about": "Malga Saraghes 46.55018,11.93217",
+   "what": "facade: 2 floors, brown timber #8a5a32",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/alta-badia/test-result/gastronomy/"
+  },
+  {
+   "about": "Ciampai hut 46.55553,11.91540",
+   "what": "facade: 3 floors, brown timber #8b5a3a, flat",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/alta-badia/test-result/gastronomy/"
+  },
+  {
+   "about": "Col Pradat hut 46.56161,11.85891",
+   "what": "facade: 3 floors, grey render #b3aca0",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/alta-badia/test-result/gastronomy/"
+  },
+  {
+   "about": "Col de Burz 46.50007,11.86114",
+   "what": "facade: 2 floors, light timber #a07748",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/arabba-marmolada/test-result/gastronomy/"
+  },
+  {
+   "about": "Rifugio Fedaia 46.45353,11.88790",
+   "what": "facade: 4 floors, white #ece7dc, gable",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/arabba-marmolada/test-result/gastronomy/"
+  },
+  {
+   "about": "palette Corvara",
+   "what": "white render, brown balconies and gables",
+   "seen": "photo",
+   "url": "https://it.wikipedia.org/wiki/Corvara_in_Badia"
+  },
+  {
+   "about": "palette Colfosco",
+   "what": "white houses with wooden balconies",
+   "seen": "photo",
+   "url": "https://it.wikipedia.org/wiki/Colfosco_%28Corvara_in_Badia%29"
+  },
+  {
+   "about": "palette La Villa",
+   "what": "white and cream houses with wood, grey and brown roofs",
+   "seen": "photo",
+   "url": "https://it.wikipedia.org/wiki/La_Villa_%28Badia%29"
+  },
+  {
+   "about": "palette San Cassiano",
+   "what": "white and wood, grey shingle and dark roofs",
+   "seen": "photo",
+   "url": "https://it.wikipedia.org/wiki/San_Cassiano_%28Badia%29"
+  },
+  {
+   "about": "palette Arabba",
+   "what": "white and ochre houses, dark wood balconies, grey-black roofs, slim white church spire",
+   "seen": "photo",
+   "url": "https://it.wikipedia.org/wiki/Arabba"
+  },
+  {
+   "about": "palette Malga Ciapela",
+   "what": "white hotels with brown balconies and dark roofs",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/arabba-marmolada/test-result/accommodations/"
+  },
+  {
+   "about": "Las Vegas Lodge",
+   "what": "open-air party on the terrace, packed, live band",
+   "seen": "photo",
+   "url": "https://www.lasvegasonline.it/"
+  },
+  {
+   "about": "Club Moritzino",
+   "what": "apres-ski with DJ, outdoor bar on the terrace west of the hut",
+   "seen": "photo",
+   "url": "https://www.moritzino.it/"
+  },
+  {
+   "about": "Forcelles, La Crusc 1, Codes",
+   "what": "second source, press release of Dolomiti Superski 2025/26: all three new for that winter; Codes 289 m, 48 m up, replaces the old drag at Piz Sorega; Padon overhauled",
+   "seen": "text",
+   "url": "https://mydolomiti.dolomitisuperski.com/dam/jcr:adbe69a0-955c-4c3c-b824-1904fa1ceda2/CS%20Dolomiti%20Superski%20-%20Novit%C3%A0%20%20impianti%20e%20piste%202025-26_IT.pdf"
+  },
+  {
+   "about": "La Para",
+   "what": "drag replaced in 2026, 471 m",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/alta-badia/ski-lifts/l124822/"
+  },
+  {
+   "about": "Abrusé",
+   "what": "drag replaced in 2026, 284 m, three towers instead of four",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/alta-badia/ski-lifts/l124821/"
+  },
+  {
+   "about": "Museum Ladin Ursus ladinicus",
+   "what": "museum of the cave bear in San Cassiano (the main Museum Ladin is in San Martino in Badia)",
+   "seen": "text",
+   "url": "https://www.altabadia.org/it/info/museum-ladin-ursus-ladinicus.html"
+  },
+  {
+   "about": "Hebrew of La Crusc and Pradüc",
+   "what": "Ladin spelling: final sc = sh, final c = ch (tsh), s between vowels = z",
+   "seen": "text",
+   "url": "https://en.wikipedia.org/wiki/Ladin_language"
+  }
+ ]
+}

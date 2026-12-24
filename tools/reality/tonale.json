@@ -1,0 +1,606 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/it/out/tonale.json",
+ "lifts": {
+  "Funifor Pejo 3000": {
+   "he": "פוניפור פייו 3000",
+   "colour": "#eceeee",
+   "station": [
+    "stationBox",
+    "#4a3a44"
+   ]
+  },
+  "Ponte di Legno - Colonia Vigili": {
+   "he": "פונטה די לניו – קולוניה ויג'ילי",
+   "colour": "#3a3f46"
+  },
+  "Colonia Vigili - Tonale": {
+   "he": "קולוניה ויג'ילי – טונאלה",
+   "colour": "#3a3f46",
+   "station": [
+    "stationHood",
+    "#eceeee"
+   ]
+  },
+  "Valbiolo": {
+   "he": "ולביולו"
+  },
+  "Paradiso": {
+   "he": "פרדיזו",
+   "station": [
+    "stationHood",
+    "#d9dcde"
+   ],
+   "seats": 10
+  },
+  "Valbione-Corno d'Aola-Angelo": {
+   "he": "ולביונה – קורנו ד'אאולה – אנג'לו"
+  },
+  "Bleis": {
+   "he": "בלייס",
+   "colour": "#6d7378",
+   "station": [
+    "stationBox",
+    "#c9ccc8"
+   ]
+  },
+  "Pejo Fonti - Tarlenta": {
+   "he": "פייו פונטי – טרלנטה",
+   "colour": "#d5dadd",
+   "bubble": false
+  },
+  "Roccolo Ventura": {
+   "he": "רוקולו ונטורה",
+   "colour": "#59636d",
+   "station": [
+    "stationHood",
+    "#eef0f0"
+   ]
+  },
+  "La Croce": {
+   "he": "לה קרוצ'ה",
+   "colour": "#5c646c",
+   "station": [
+    "stationHood",
+    "#eef0f0"
+   ]
+  },
+  "Seggiovia Passo Contrabbandieri": {
+   "he": "פאסו קונטרבנדיירי",
+   "colour": "#7a6f68",
+   "station": [
+    "stationHood",
+    "#e9eef2"
+   ]
+  },
+  "Alpe Alta": {
+   "he": "אלפה אלטה",
+   "colour": "#6b7178",
+   "station": [
+    "stationHood",
+    "#e9eef2"
+   ]
+  },
+  "Serodine": {
+   "he": "סרודינה",
+   "colour": "#6f6c6b",
+   "station": [
+    "stationHood",
+    "#e9eef2"
+   ]
+  },
+  "Ghiacciaio Presena": {
+   "he": "קרחון פרזנה",
+   "colour": "#8f2a25"
+  },
+  "Doss dei Cembri": {
+   "he": "דוס דיי צ'מברי"
+  },
+  "Casola": {
+   "he": "קזולה",
+   "colour": "#5c646c",
+   "station": [
+    "stationHood",
+    "#eceee8"
+   ]
+  },
+  "Sozzine": {
+   "he": "סוצינה"
+  },
+  "Santa Giulia": {
+   "he": "סנטה ג'וליה"
+  },
+  "Saroden": {
+   "he": "סרודן"
+  },
+  "Doss delle Pertiche": {
+   "he": "דוס דלה פרטיקה"
+  },
+  "Seggiovia Malga Valbiolo": {
+   "he": "מלגה ולביולו (טונאלה אוצ'ידנטלה)",
+   "colour": "#5f676e",
+   "station": [
+    "stationHood",
+    "#eef0f0"
+   ]
+  },
+  "Mezoli": {
+   "he": "מצולי"
+  },
+  "Vittoria": {
+   "he": "ויטוריה",
+   "colour": "#3f4347"
+  },
+  "Nigritella": {
+   "he": "ניגריטלה",
+   "station": [
+    "stationShell",
+    "#b9cdd4"
+   ]
+  },
+  "Valena": {
+   "he": "ולנה",
+   "station": [
+    "stationHood",
+    "#8f1f1c"
+   ]
+  },
+  "Cadì Sit": {
+   "he": "קאדי סיט",
+   "station": [
+    "stationBox",
+    "#e6e8e6"
+   ]
+  },
+  "Valbione": {
+   "he": "ולביונה",
+   "colour": "#5c646c",
+   "station": [
+    "stationHood",
+    "#e9ebe4"
+   ]
+  },
+  "Scoiattolo": {
+   "he": "סקויאטולו"
+  },
+  "Presanella": {
+   "he": "פרזנלה"
+  },
+  "Stavelin": {
+   "he": "סטבלין",
+   "station": [
+    "stationBox",
+    "#eceeee"
+   ]
+  },
+  "Tre Larici": {
+   "he": "טרה לאריצ'י"
+  },
+  "Campo Scuola Cida": {
+   "he": "קמפו סקואולה צ'ידה"
+  }
+ },
+ "walls": [
+  "#f1ece0",
+  "#ecd9a0",
+  "#e0a25c",
+  "#c8735f",
+  "#b08258",
+  "#d9c9b0"
+ ],
+ "roofs": [
+  "#5b5754",
+  "#6b625c",
+  "#7d736b",
+  "#8a8580",
+  "#9a5c48"
+ ],
+ "palettes": [
+  {
+   "name": "Passo del Tonale",
+   "lat": 46.26,
+   "lon": 10.5875,
+   "km": 0.55,
+   "walls": [
+    "#f1ece0",
+    "#ecd9a0",
+    "#e0a25c",
+    "#c8735f",
+    "#b08258",
+    "#d9c9b0",
+    "#f3f0e8"
+   ],
+   "roofs": [
+    "#5b5754",
+    "#4a4644",
+    "#6b4a42",
+    "#8a8580"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Ponte di Legno",
+   "lat": 46.2588,
+   "lon": 10.509,
+   "km": 0.9,
+   "walls": [
+    "#efe6d0",
+    "#e3c476",
+    "#d98a6a",
+    "#c9604e",
+    "#e8d9b8",
+    "#b9ada0",
+    "#f3f0e8"
+   ],
+   "roofs": [
+    "#6b625c",
+    "#7d736b",
+    "#8a8078",
+    "#a86048"
+   ],
+   "style": "render",
+   "flat": false
+  },
+  {
+   "name": "Temù",
+   "lat": 46.249,
+   "lon": 10.4695,
+   "km": 0.5,
+   "walls": [
+    "#efe4cc",
+    "#e6cf98",
+    "#d9a25a",
+    "#f2efe6",
+    "#cfc0a6"
+   ],
+   "roofs": [
+    "#77695d",
+    "#8f6a55",
+    "#a56a50",
+    "#6a6058"
+   ],
+   "style": "render",
+   "flat": false
+  },
+  {
+   "name": "Villa Dalegno",
+   "lat": 46.2575,
+   "lon": 10.4895,
+   "km": 0.35,
+   "walls": [
+    "#f0ebe0",
+    "#e6cf98",
+    "#e9e0cc",
+    "#b58a5e"
+   ],
+   "roofs": [
+    "#6f665f",
+    "#7d736b",
+    "#8a6a58"
+   ],
+   "style": "render",
+   "flat": false
+  },
+  {
+   "name": "Peio",
+   "lat": 46.3627,
+   "lon": 10.6732,
+   "km": 0.35,
+   "walls": [
+    "#f2eee4",
+    "#e9d79a",
+    "#cfa877",
+    "#ddd3c2"
+   ],
+   "roofs": [
+    "#6a625b",
+    "#8a857e",
+    "#9a5c48",
+    "#b0aba3"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Peio Fonti",
+   "lat": 46.3548,
+   "lon": 10.6645,
+   "km": 0.55,
+   "walls": [
+    "#f1ece0",
+    "#e6c98d",
+    "#c9a27a",
+    "#b3483a",
+    "#8fa085"
+   ],
+   "roofs": [
+    "#5d5650",
+    "#6f6862",
+    "#7a5a4a"
+   ],
+   "style": "balcony",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "Sacrario militare del Tonale",
+   "he": "אנדרטת החיילים של טונאלה",
+   "kind": "landmark",
+   "lat": 46.258408,
+   "lon": 10.582162
+  },
+  {
+   "name": "La Baracca Skibar",
+   "he": "לה בראקה (אפרה סקי)",
+   "kind": "food",
+   "lat": 46.258914,
+   "lon": 10.581455
+  },
+  {
+   "name": "Magic Pub",
+   "he": "מג'יק פאב (אפרה סקי)",
+   "kind": "food",
+   "lat": 46.260295,
+   "lon": 10.584073
+  },
+  {
+   "name": "Gazana Bar",
+   "he": "גזאנה בר (אפרה סקי)",
+   "kind": "food",
+   "lat": 46.262318,
+   "lon": 10.588405
+  },
+  {
+   "name": "Rifugio Passo Paradiso",
+   "he": "בקתת פאסו פרדיזו",
+   "kind": "food",
+   "lat": 46.238995,
+   "lon": 10.580518
+  },
+  {
+   "name": "Capanna Presena",
+   "he": "קפאנה פרזנה",
+   "kind": "food",
+   "lat": 46.227687,
+   "lon": 10.579876
+  },
+  {
+   "name": "Panorama 3000 Glacier",
+   "he": "פנורמה 3000 – בר הקרחון",
+   "kind": "food",
+   "lat": 46.220062,
+   "lon": 10.585267
+  },
+  {
+   "name": "Lago di Monticello",
+   "he": "אגם מונטיצ'לו",
+   "kind": "landmark",
+   "lat": 46.23623,
+   "lon": 10.581751
+  },
+  {
+   "name": "Passo Contrabbandieri",
+   "he": "מעבר המבריחים",
+   "kind": "landmark",
+   "lat": 46.293094,
+   "lon": 10.570894
+  },
+  {
+   "name": "Il Faita",
+   "he": "איל פאיטה",
+   "kind": "food",
+   "lat": 46.25814,
+   "lon": 10.569262
+  },
+  {
+   "name": "Bar Nigritella",
+   "he": "בר ניגריטלה",
+   "kind": "food",
+   "lat": 46.263918,
+   "lon": 10.567488
+  },
+  {
+   "name": "Rifugio Malga Valbiolo",
+   "he": "מלגה ולביולו",
+   "kind": "food",
+   "lat": 46.281239,
+   "lon": 10.579737
+  },
+  {
+   "name": "Capanna Bleis",
+   "he": "קפאנה בלייס",
+   "kind": "food",
+   "lat": 46.277793,
+   "lon": 10.55911
+  },
+  {
+   "name": "Capanna Valbione",
+   "he": "קפאנה ולביונה",
+   "kind": "food",
+   "lat": 46.248353,
+   "lon": 10.506467
+  },
+  {
+   "name": "Rifugio Petitpierre al Corno d'Aola",
+   "he": "בקתת פטיפייר – קורנו ד'אאולה",
+   "kind": "food",
+   "lat": 46.24199,
+   "lon": 10.518767
+  },
+  {
+   "name": "La Maralsina",
+   "he": "לה מראלסינה",
+   "kind": "food",
+   "lat": 46.23849,
+   "lon": 10.49984
+  },
+  {
+   "name": "Cima Presanella",
+   "he": "צ'ימה פרזנלה 3557",
+   "kind": "peak",
+   "lat": 46.219932,
+   "lon": 10.664119
+  },
+  {
+   "name": "Castellaccio",
+   "he": "קסטלאצ'ו 3028",
+   "kind": "peak",
+   "lat": 46.233407,
+   "lon": 10.568077
+  },
+  {
+   "name": "Monte Vioz",
+   "he": "מונטה ויוז 3645",
+   "kind": "peak",
+   "lat": 46.401546,
+   "lon": 10.632975
+  },
+  {
+   "name": "Rifugio Scoiattolo (Pejo)",
+   "he": "בקתת סקויאטולו",
+   "kind": "food",
+   "lat": 46.3704,
+   "lon": 10.661074
+  },
+  {
+   "name": "Rifugio Doss dei Cembri",
+   "he": "בקתת דוס דיי צ'מברי",
+   "kind": "food",
+   "lat": 46.380715,
+   "lon": 10.659578
+  },
+  {
+   "name": "Rifugio Mythe Peio 3000",
+   "he": "מית פייו 3000",
+   "kind": "food",
+   "lat": 46.383877,
+   "lon": 10.631492
+  },
+  {
+   "name": "Museo della Guerra Bianca",
+   "he": "מוזאון המלחמה הלבנה",
+   "kind": "landmark",
+   "lat": 46.249246,
+   "lon": 10.469412
+  },
+  {
+   "name": "Chiesa della Santissima Trinità",
+   "he": "כנסיית השילוש הקדוש – פונטה די לניו",
+   "kind": "landmark",
+   "lat": 46.259833,
+   "lon": 10.510585
+  }
+ ],
+ "he": {
+  "Passo del Tonale": "פאסו טונאלה",
+  "Ponte di Legno": "פונטה די לניו",
+  "Temù": "טמו",
+  "Villa Dalegno": "וילה דלניו",
+  "Pontagna": "פונטאניה",
+  "Zoanno": "דזואנו",
+  "Peio": "פייו",
+  "Peio Fonti": "פייו פונטי",
+  "Cogolo": "קוגולו",
+  "Lecanù": "לקאנו"
+ },
+ "parts": [
+  {
+   "name": "Passo Tonale",
+   "he": "פאסו טונאלה",
+   "lat": 46.264,
+   "lon": 10.583,
+   "km": 6,
+   "also": [
+    "Passo del Tonale",
+    "טונאלה",
+    "Tonale"
+   ]
+  },
+  {
+   "name": "Ponte di Legno",
+   "he": "פונטה די לניו",
+   "lat": 46.25,
+   "lon": 10.512,
+   "km": 5,
+   "also": [
+    "Pontedilegno",
+    "Valbione",
+    "Corno d'Aola"
+   ]
+  },
+  {
+   "name": "Temù",
+   "he": "טמו",
+   "lat": 46.2425,
+   "lon": 10.485,
+   "km": 4,
+   "also": [
+    "Temu",
+    "Villa Dalegno"
+   ]
+  },
+  {
+   "name": "Presena Glacier",
+   "he": "קרחון פרזנה",
+   "lat": 46.232,
+   "lon": 10.581,
+   "km": 5,
+   "also": [
+    "Ghiacciaio Presena",
+    "Presena",
+    "Paradiso"
+   ]
+  },
+  {
+   "name": "Pejo 3000",
+   "he": "פייו 3000",
+   "lat": 46.37,
+   "lon": 10.656,
+   "km": 6,
+   "also": [
+    "Peio",
+    "Peio Fonti",
+    "Val di Sole"
+   ]
+  }
+ ],
+ "crowds": [
+  {
+   "lat": 46.25876,
+   "lon": 10.58138,
+   "heading": 200,
+   "w": 0.012,
+   "d": 0.008,
+   "n": 50,
+   "party": true
+  },
+  {
+   "lat": 46.26012,
+   "lon": 10.58409,
+   "heading": 180,
+   "w": 0.008,
+   "d": 0.01,
+   "n": 60,
+   "party": true
+  },
+  {
+   "lat": 46.26239,
+   "lon": 10.58865,
+   "heading": 75,
+   "w": 0.012,
+   "d": 0.005,
+   "n": 40,
+   "party": true
+  },
+  {
+   "lat": 46.25792,
+   "lon": 10.56909,
+   "heading": 180,
+   "w": 0.012,
+   "d": 0.007,
+   "n": 50,
+   "party": false
+  }
+ ]
+}

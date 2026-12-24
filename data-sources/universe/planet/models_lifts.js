@@ -168,7 +168,7 @@
     b.box(0.62, 0.05, 0.1, STEEL, 0, 0.95, 0);                               // saddle beam
     for (s = -1; s <= 1; s += 2) b.box(0.05, 0.05, 0.44, STEEL_D, s * 0.28, 0.985, 0);
     return b;
-  });
+  }, [STEEL, STEEL_L]);
 
   def('dragPylon', 'עמוד מעלית גרר', 'Drag lift pylon', function (b) {
     b.cyl(0.035, 0.025, 0.93, 5, STEEL_L, 0, 0, 0, 0, 0, 0, 0);

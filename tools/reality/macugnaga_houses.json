@@ -1,0 +1,38 @@
+{
+ "_about": "Facades seen on photos; sources in data-sources/research/it/out/macugnaga.json",
+ "houses": [
+  {
+   "name": "Chiesa Vecchia di Santa Maria",
+   "church": true,
+   "lat": 45.9709,
+   "lon": 7.96398,
+   "wall": "#b7aea1",
+   "roofc": "#85827c",
+   "eaves": 5,
+   "pitch": 1.1,
+   "towers": [
+    {
+     "w": 4.5,
+     "h": 17,
+     "cap": "pyramid",
+     "caph": 1.6,
+     "capc": "#7d7a74",
+     "lat": 45.97095,
+     "lon": 7.96402
+    }
+   ]
+  },
+  {
+   "name": "Cable car valley station (Funivie)",
+   "lat": 45.96995,
+   "lon": 7.96496,
+   "floors": 3,
+   "wall": "#efede8",
+   "roof": "gable",
+   "roofc": "#57504c",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  }
+ ]
+}

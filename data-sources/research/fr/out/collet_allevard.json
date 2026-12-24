@@ -1,0 +1,98 @@
+{
+ "key": "collet_allevard",
+ "status": "open",
+ "status_note": "season 2026/27: 19 December 2026 - 29 March 2027, depending on the snow (bergfex, skiinfo); night skiing on Tuesdays of the school holidays",
+ "official_km": 35,
+ "official_lifts": 11,
+ "map_errors": [
+  "Missing: the covered carpet Tapetto of Malatrait, on the official map as TK Malatrait Tapetto, seen on the IGN aerial 45.392806,6.108881 - 45.392882,6.109351 (added as new_lift)",
+  "Missing: a second carpet of about 30 m in the ski kindergarten of Super Collet, 45.392878,6.126957 - 45.392614,6.127068 on the IGN aerial; it has no name on the piste map (not added)",
+  "All other lifts and all piste colours agree with the official map of winter 2026"
+ ],
+ "signature": [
+  "Malatrait (45.3942,6.1088): a row of five equal cream blocks of 4-5 floors with dark wooden balconies and a dark edge round a flat light roof, one after the other along the road above the valley",
+  "Claran (45.39294,6.12829 and 45.38639,6.14817, about 2090 m): long hood with a ribbed clear roof over a band of light wood, the top one standing alone on a bare ridge with a view of Mont Blanc",
+  "Tufs top station (45.39325,6.11553): a white boxy control cabin on one grey post, over the bull wheel",
+  "L'Écureuil at Pré Rond (45.406115,6.131192): wooden chalet with two old white gondola cabins on its terrace"
+ ],
+ "facts": [
+  {
+   "about": "Claran",
+   "what": "detachable 6-seat Poma 2016, wood band with translucent roof, red and black seats, no bubbles",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6108.html"
+  },
+  {
+   "about": "Grand Paul",
+   "what": "fixed 4-seat Poma 1987, bottom station with a white and blue-glass hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-3534.html"
+  },
+  {
+   "about": "Grand Collet",
+   "what": "fixed 4-seat Skirail 2005, open station",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-3500.html"
+  },
+  {
+   "about": "Tufs",
+   "what": "fixed 4-seat Skirail 2002, grey posts",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6325.html"
+  },
+  {
+   "about": "Lifts and pistes",
+   "what": "official piste map published September 2026: names, colours, heights",
+   "seen": "photo",
+   "url": "https://www.lecollet.com/app/uploads/le-collet/2026/09/documentation-PLANPISTE-FR.pdf"
+  },
+  {
+   "about": "Tapetto",
+   "what": "named on the official map; grey covered carpet about 38 m long on the IGN aerial",
+   "seen": "photo",
+   "url": "https://www.lecollet.com/app/uploads/le-collet/2026/09/documentation-PLANPISTE-FR.pdf"
+  },
+  {
+   "about": "Domain",
+   "what": "27 pistes, 35 km, 3 sectors, night skiing",
+   "seen": "text",
+   "url": "https://www.lecollet.com/hiver/la-station/le-domaine-skiable/"
+  },
+  {
+   "about": "Season 2026/27",
+   "what": "19 December 2026 - 29 March 2027",
+   "seen": "text",
+   "url": "https://www.bergfex.at/le-collet-d-allevard/"
+  },
+  {
+   "about": "Le Collet, Malatrait front building; Résidence Les Marmottes; second block; third block",
+   "what": "cream render, dark brown wooden balconies, flat roof with a dark edge",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6325.html"
+  },
+  {
+   "about": "Le Very",
+   "what": "wood chalet with grey roof and glass veranda at Super Collet",
+   "seen": "photo",
+   "url": "https://www.lecollet.com/hiver/offres/restaurant-le-very-le-collet-fr-hiver-2655251/"
+  },
+  {
+   "about": "L'Écureuil",
+   "what": "light wood chalet, grey metal gable roof, two gondola cabins on the terrace",
+   "seen": "photo",
+   "url": "https://www.lecollet.com/hiver/offres/snack-bar-lecureuil-le-collet-fr-hiver-2655160/"
+  },
+  {
+   "about": "Les Marmottes",
+   "what": "bar on the ground floor of the first block, coordinates",
+   "seen": "text",
+   "url": "https://www.lecollet.com/hiver/offres/snack-bar-les-marmottes-le-collet-fr-hiver-2655210/"
+  },
+  {
+   "about": "Le Collet, chalets",
+   "what": "brown wood chalets",
+   "seen": "photo",
+   "url": "https://www.lecollet.com/hiver/offres/chalet-du-schuss-valentinois-le-collet-fr-hiver-2655188/"
+  }
+ ]
+}

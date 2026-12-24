@@ -1,0 +1,362 @@
+{
+ "_about": "What was found by hand about this space, winter 2026/27. Sources: data-sources/research/it/out/carnia.json",
+ "lifts": {
+  "Seggiovia Varmost 1": {
+   "he": "ורמוסט 1"
+  },
+  "Seggiovia Varmost 2": {
+   "he": "ורמוסט 2"
+  },
+  "Seggiovia Varmost 3": {
+   "he": "ורמוסט 3"
+  },
+  "Seggiovia Monte Siera": {
+   "he": "מונטה סיירה"
+  },
+  "Seggiovia Hochbolt": {
+   "he": "הוכבולט",
+   "state": "removed"
+  },
+  "Seggiovia Miravalle": {
+   "he": "מיראוואלה",
+   "state": "removed"
+  },
+  "Seggiovia Pian dei Nidi": {
+   "he": "פיאן דיי נידי"
+  },
+  "Seggiovia Eiben Col dei Mughi": {
+   "he": "אייבן – קול דיי מוגי"
+  },
+  "Seggiovia Cimacuta": {
+   "he": "צ'ימקוטה"
+  },
+  "Sciovia Richelan": {
+   "he": "ריקלאן"
+  },
+  "Sciovia Sauris di Sotto": {
+   "he": "סאוריס די סוטו"
+  },
+  "Sciovia Campetto 1": {
+   "he": "קמפטו 1"
+  },
+  "Sciovia Campetto 2": {
+   "he": "קמפטו 2"
+  },
+  "Sciovia Creta Forata": {
+   "he": "קרטה פוראטה"
+  },
+  "Sciovia Davost": {
+   "he": "דאווסט"
+  },
+  "Tappeto Davost": {
+   "he": "דאווסט"
+  },
+  "Tappeto Campo Scuola": {
+   "he": "גבעת המתחילים"
+  },
+  "Tappeto Primi Passi": {
+   "he": "צעדים ראשונים"
+  },
+  "Tappeto Fantasy Snow Park": {
+   "he": "פנטזי סנואו פארק"
+  },
+  "Tappeto Sauris di Sopra": {
+   "he": "סאוריס די סופרה"
+  },
+  "Tappeto Sauris di Sotto": {
+   "he": "סאוריס די סוטו"
+  },
+  "Tappeto Taisa": {
+   "he": "טאיזה"
+  }
+ },
+ "walls": [
+  "#ebe6da",
+  "#e2d2b2",
+  "#5b4332",
+  "#7a5a42",
+  "#a49c8c",
+  "#d9d4c8"
+ ],
+ "roofs": [
+  "#5c5a56",
+  "#77756e",
+  "#6f4f42",
+  "#85695a"
+ ],
+ "palettes": [
+  {
+   "name": "Sappada",
+   "lat": 46.5668,
+   "lon": 12.688,
+   "km": 1.6,
+   "walls": [
+    "#ebe6da",
+    "#e2d2b2",
+    "#5b4332",
+    "#7a5a42",
+    "#e9d9c9"
+   ],
+   "roofs": [
+    "#5c5a56",
+    "#6b6862",
+    "#77756e",
+    "#7d5a4c"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Cima Sappada",
+   "lat": 46.5697,
+   "lon": 12.7215,
+   "km": 0.4,
+   "walls": [
+    "#5b4332",
+    "#4a3628",
+    "#e2d2b2",
+    "#ebe6da"
+   ],
+   "roofs": [
+    "#5c5a56",
+    "#77756e"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Sauris di Sopra",
+   "lat": 46.4681,
+   "lon": 12.6852,
+   "km": 0.5,
+   "walls": [
+    "#54402f",
+    "#6b5440",
+    "#a49c8c",
+    "#e8e4da"
+   ],
+   "roofs": [
+    "#77756e",
+    "#66655f",
+    "#6f4f42"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Sauris di Sotto",
+   "lat": 46.4653,
+   "lon": 12.7092,
+   "km": 0.5,
+   "walls": [
+    "#54402f",
+    "#6b5440",
+    "#a49c8c",
+    "#e8e4da"
+   ],
+   "roofs": [
+    "#77756e",
+    "#66655f",
+    "#6f4f42"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Forni di Sopra",
+   "lat": 46.4235,
+   "lon": 12.58,
+   "km": 0.9,
+   "walls": [
+    "#efece4",
+    "#e6dcc6",
+    "#b3a48a",
+    "#efece4",
+    "#d8cfc0"
+   ],
+   "roofs": [
+    "#6f4f42",
+    "#85584a",
+    "#5c5a56",
+    "#94705c"
+   ],
+   "style": "balcony"
+  }
+ ],
+ "places": [
+  {
+   "name": "Rifugio 2000 Berghütte",
+   "he": "ריפוג'ו ספאדה 2000",
+   "kind": "food",
+   "lat": 46.58405,
+   "lon": 12.69735
+  },
+  {
+   "name": "Rifugio Monte Siera",
+   "he": "ריפוג'ו מונטה סיירה",
+   "kind": "food",
+   "lat": 46.55597,
+   "lon": 12.71961
+  },
+  {
+   "name": "Rifugio Monte Ferro",
+   "he": "ריפוג'ו מונטה פרו",
+   "kind": "food",
+   "lat": 46.57637,
+   "lon": 12.68166
+  },
+  {
+   "name": "Baita Mondschein",
+   "he": "באיטה מונדשיין",
+   "kind": "food",
+   "lat": 46.56138,
+   "lon": 12.68468
+  },
+  {
+   "name": "Chiesa di Santa Margherita",
+   "he": "כנסיית סנטה מרגריטה",
+   "kind": "landmark",
+   "lat": 46.565,
+   "lon": 12.67859
+  },
+  {
+   "name": "Chiesa di Sant'Osvaldo, Cima Sappada",
+   "he": "כנסיית סנט'אוסוואלדו, צ'ימה ספאדה",
+   "kind": "landmark",
+   "lat": 46.56903,
+   "lon": 12.72155
+  },
+  {
+   "name": "Laghi d'Olbe",
+   "he": "אגמי אולבה",
+   "kind": "landmark",
+   "lat": 46.59672,
+   "lon": 12.69235
+  },
+  {
+   "name": "Monte Siera",
+   "he": "מונטה סיירה 2443",
+   "kind": "peak",
+   "lat": 46.54932,
+   "lon": 12.71125
+  },
+  {
+   "name": "Monte del Ferro",
+   "he": "מונטה דל פרו 2347",
+   "kind": "peak",
+   "lat": 46.58336,
+   "lon": 12.66854
+  },
+  {
+   "name": "Chiesa di San Lorenzo, Sauris di Sopra",
+   "he": "כנסיית סן לורנצו, סאוריס",
+   "kind": "landmark",
+   "lat": 46.46746,
+   "lon": 12.68815
+  },
+  {
+   "name": "Santuario di Sant'Osvaldo, Sauris di Sotto",
+   "he": "כנסיית סנט'אוסוואלדו, סאוריס",
+   "kind": "landmark",
+   "lat": 46.46585,
+   "lon": 12.70786
+  },
+  {
+   "name": "Prosciuttificio Wolf Sauris",
+   "he": "בית הפרשוטו וולף סאוריס",
+   "kind": "food",
+   "lat": 46.46786,
+   "lon": 12.70863
+  },
+  {
+   "name": "Lago di Sauris",
+   "he": "אגם סאוריס",
+   "kind": "landmark",
+   "lat": 46.44919,
+   "lon": 12.71509
+  },
+  {
+   "name": "Monte Bivera",
+   "he": "מונטה ביוורה 2474",
+   "kind": "peak",
+   "lat": 46.44137,
+   "lon": 12.64199
+  },
+  {
+   "name": "Malga Varmost",
+   "he": "מלגה ורמוסט",
+   "kind": "food",
+   "lat": 46.45005,
+   "lon": 12.56199
+  },
+  {
+   "name": "Baita La Suita",
+   "he": "באיטה לה סוויטה",
+   "kind": "food",
+   "lat": 46.44424,
+   "lon": 12.55984
+  },
+  {
+   "name": "Paladolomiti Forni di Sopra",
+   "he": "היכל הקרח פאלאדולומיטי",
+   "kind": "landmark",
+   "lat": 46.42136,
+   "lon": 12.57818
+  },
+  {
+   "name": "Fantasy Snow Park",
+   "he": "פנטזי סנואו פארק",
+   "kind": "landmark",
+   "lat": 46.41926,
+   "lon": 12.5783
+  }
+ ],
+ "he": {
+  "Sappada": "ספאדה",
+  "Granvilla": "גראנווילה",
+  "Cima Sappada": "צ'ימה ספאדה",
+  "Sauris di Sopra": "סאוריס די סופרה",
+  "Sauris di Sotto": "סאוריס די סוטו",
+  "Lateis": "לאטייס",
+  "La Maina": "לה מאינה",
+  "Forni di Sopra": "פורני די סופרה",
+  "Vico": "ויקו",
+  "Cella": "צ'לה",
+  "Andrazza": "אנדראצה",
+  "Forni di Sotto": "פורני די סוטו"
+ },
+ "parts": [
+  {
+   "name": "Sappada",
+   "he": "ספאדה",
+   "lat": 46.5665,
+   "lon": 12.7,
+   "km": 5,
+   "also": [
+    "Plodn",
+    "Sappada 2000",
+    "Cima Sappada",
+    "פלודן"
+   ]
+  },
+  {
+   "name": "Forni di Sopra – Varmost",
+   "he": "פורני די סופרה – ורמוסט",
+   "lat": 46.437,
+   "lon": 12.569,
+   "km": 6,
+   "also": [
+    "Varmost",
+    "Davost"
+   ]
+  },
+  {
+   "name": "Sauris",
+   "he": "סאוריס",
+   "lat": 46.4665,
+   "lon": 12.695,
+   "km": 4,
+   "also": [
+    "Zahre",
+    "Sauris di Sopra",
+    "Sauris di Sotto"
+   ]
+  }
+ ]
+}

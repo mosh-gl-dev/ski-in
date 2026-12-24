@@ -1,0 +1,70 @@
+{
+ "key": "col_dornon",
+ "status": "open",
+ "status_note": "season 2026/27 from 19 December 2026 to 7 March 2027 (if there is snow); not yet open on 16 December",
+ "official_km": 8,
+ "official_lifts": 4,
+ "map_errors": [
+  "The official name is written 'Bois Barlet' (map: Bois-Barlet)"
+ ],
+ "signature": [
+  "Snow front of the Plan du Col: 45.0172,5.9713, one steep-roofed timber chalet about 10 m high (#a8612f, roof #5a6664) beside a flat meadow at 1335 m with two green drag lifts",
+  "Église d'Ornon: 45.04813,5.97793, beige stone, tower about 15 m with an 8 m grey spire, light tin roof (heights estimated)"
+ ],
+ "facts": [
+  {
+   "about": "season",
+   "what": "2026/27: Saturday 19 December 2026 to Sunday 7 March 2027; the lifts listed are Côtes du Col, Clos de la Mure and Bois Barlet",
+   "seen": "text",
+   "url": "https://www.col-dornon.com/preparer/etat-des-pistes/"
+  },
+  {
+   "about": "season, second source",
+   "what": "planned 19 December 2026 to 7 March 2027, 4 lifts, 8 pistes",
+   "seen": "text",
+   "url": "https://www.skiinfo.fr/alpes-du-nord/col-dornon/station-de-ski.html"
+  },
+  {
+   "about": "size",
+   "what": "8 marked pistes and 4 drag lifts, 21 km of cross-country tracks",
+   "seen": "text",
+   "url": "https://www.col-dornon.com/decouvrir/la-station-de-ski-du-col-dornon/"
+  },
+  {
+   "about": "size",
+   "what": "about 8 km of pistes between 1350 and 1900 m, night skiing; in January only Wednesdays and weekends",
+   "seen": "text",
+   "url": "https://www.oisans.com/domaine/domaine-alpin-du-col-dornon/"
+  },
+  {
+   "about": "drag lifts Côtes du Col, Bois-Barlet, Clos de la Mure",
+   "what": "platter lifts with thin dark green round posts and green wheels; small log hut at the bottom",
+   "seen": "photo",
+   "url": "https://www.col-dornon.com/wp-content/uploads/2020/08/station-col-dornon-01-900x600.jpg"
+  },
+  {
+   "about": "Chalet at the foot of the slopes",
+   "what": "three floors, orange-brown timber gable with balcony, steep dark green-grey roof with skylights",
+   "seen": "photo",
+   "url": "https://www.col-dornon.com/wp-content/uploads/2020/08/station-col-dornon-02-1200x800.jpg"
+  },
+  {
+   "about": "Église d'Ornon and the village",
+   "what": "beige stone church, light grey-blue tin roof, square tower with a twin-arched belfry and a stone-grey spire; old houses in stone and brown render",
+   "seen": "photo",
+   "url": "https://www.oisans.com/patrimoine-culturel/ornon-village-et-hameaux/"
+  },
+  {
+   "about": "cross-country house",
+   "what": "cream render with brown shutters and a dark timber gable; its place was not found",
+   "seen": "photo",
+   "url": "https://www.oisans.com/domaine/domaine-nordique-dornon/"
+  },
+  {
+   "about": "Plan du Col, Col d'Ornon, Le Rivier, Grand Renaud",
+   "what": "coordinates of the IGN place names, heights from the IGN ground model (1368 m, about 2765 m)",
+   "seen": "text",
+   "url": "https://data.geopf.fr/geocodage/search?q=Col%20d%27Ornon&index=poi"
+  }
+ ]
+}

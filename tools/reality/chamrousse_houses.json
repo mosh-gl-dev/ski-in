@@ -1,0 +1,95 @@
+{
+ "_about": "Fronts seen on photos; points checked against IGN BD TOPO buildings and the aerial photo.",
+ "houses": [
+  {
+   "name": "Le Vernon",
+   "lat": 45.122972,
+   "lon": 5.875552,
+   "floors": 10,
+   "wall": "#a9a59d",
+   "roof": "flat",
+   "roofc": "#b5b3ad",
+   "style": "balcony"
+  },
+  {
+   "name": "Les Dauphins",
+   "lat": 45.126191,
+   "lon": 5.874594,
+   "floors": 4,
+   "wall": "#e9e7e1",
+   "roof": "flat",
+   "roofc": "#a8a69f",
+   "style": "balcony"
+  },
+  {
+   "name": "Résidence La Bérangère",
+   "lat": 45.11365,
+   "lon": 5.878475,
+   "floors": 7,
+   "wall": "#c48642",
+   "roof": "flat",
+   "roofc": "#b5b3ad",
+   "style": "balcony"
+  },
+  {
+   "name": "Le Bellevue",
+   "lat": 45.108669,
+   "lon": 5.876233,
+   "floors": 5,
+   "wall": "#4a4a4c",
+   "roof": "gable",
+   "roofc": "#5f6b79",
+   "style": "balcony"
+  },
+  {
+   "name": "Galerie commerciale de Roche Béranger",
+   "lat": 45.10967,
+   "lon": 5.87611,
+   "floors": 3,
+   "wall": "#d9b46a",
+   "roof": "flat",
+   "roofc": "#a8a69f",
+   "style": "balcony"
+  },
+  {
+   "name": "Caisses de Roche Béranger",
+   "lat": 45.110534,
+   "lon": 5.877074,
+   "floors": 1,
+   "wall": "#b98a58",
+   "roof": "flat",
+   "roofc": "#b5b3ad",
+   "style": "timber"
+  },
+  {
+   "name": "Restaurant La Croisette",
+   "lat": 45.111736,
+   "lon": 5.880926,
+   "floors": 2,
+   "wall": "#b87838",
+   "roof": "gable",
+   "roofc": "#4d5a68",
+   "style": "timber"
+  },
+  {
+   "name": "Mairie de Chamrousse",
+   "lat": 45.111344,
+   "lon": 5.875111,
+   "floors": 2,
+   "wall": "#e2d9c5",
+   "roof": "flat",
+   "roofc": "#7d8a93",
+   "style": "render"
+  },
+  {
+   "name": "Villages du Bachat, main house",
+   "lat": 45.102741,
+   "lon": 5.879328,
+   "floors": 4,
+   "wall": "#9a6a3a",
+   "roof": "flat",
+   "roofc": "#b2b0aa",
+   "style": "timber"
+  }
+ ]
+}

@@ -1,0 +1,247 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/it/out/plose.json",
+ "lifts": {
+  "Pfannspitz - Monte Fana, Pfannspitz, Monte Fana": {
+   "he": "פפאנשפיץ",
+   "colour": "#c1521f"
+  },
+  "Schönbodenbahn": {
+   "he": "שנבודן",
+   "colour": "#1a4cc0"
+  },
+  "Plosebahn I": {
+   "he": "פלוזה 1",
+   "colour": "#2350a5"
+  },
+  "Plosebahn II": {
+   "he": "פלוזה 2",
+   "colour": "#2350a5"
+  },
+  "Rossalm": {
+   "he": "רוסאלם",
+   "colour": "#b4bcc2"
+  },
+  "Filler": {
+   "he": "פילר"
+  },
+  "Palmschoß - Plancios, Palmschoß, Plancios": {
+   "he": "פלמשוס",
+   "kind": "chair",
+   "bubble": false
+  },
+  "Rifugio Cai": {
+   "he": "רפוג'ו קאי",
+   "kind": "chair",
+   "bubble": false
+  },
+  "Randötsch": {
+   "he": "רנדטש"
+  }
+ },
+ "walls": [
+  "#f2ede2",
+  "#e9dcc0",
+  "#d9b98a",
+  "#8b6544",
+  "#5d4433",
+  "#c4baa8"
+ ],
+ "roofs": [
+  "#77716a",
+  "#8a8279",
+  "#8f5443",
+  "#57534f",
+  "#a0583f"
+ ],
+ "palettes": [
+  {
+   "name": "St. Andrä",
+   "lat": 46.699,
+   "lon": 11.6765,
+   "km": 0.5,
+   "walls": [
+    "#f3eee4",
+    "#ecdfc5",
+    "#d8b98c",
+    "#8c6847"
+   ],
+   "roofs": [
+    "#a0583f",
+    "#7a736b",
+    "#8a5242"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Palmschoss Forestis",
+   "lat": 46.6757,
+   "lon": 11.7095,
+   "km": 0.25,
+   "walls": [
+    "#4d382c",
+    "#5b4232",
+    "#6e5440"
+   ],
+   "roofs": [
+    "#6d6760",
+    "#85807a"
+   ],
+   "style": "timber",
+   "flat": true
+  },
+  {
+   "name": "St. Magdalena Villnöss",
+   "lat": 46.6425,
+   "lon": 11.715,
+   "km": 0.6,
+   "walls": [
+    "#f3efe6",
+    "#e8dcc4",
+    "#7b5a40",
+    "#5f4532"
+   ],
+   "roofs": [
+    "#8d8880",
+    "#777069",
+    "#8c5443"
+   ],
+   "style": "balcony",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "St. Johann in Ranui",
+   "he": "הקפלה ברנואי (סנט יוהאן)",
+   "kind": "landmark",
+   "lat": 46.63506,
+   "lon": 11.72428
+  },
+  {
+   "name": "St. Magdalena church",
+   "he": "כנסיית סנטה מדלנה – ואל די פונס",
+   "kind": "landmark",
+   "lat": 46.64473,
+   "lon": 11.7193
+  },
+  {
+   "name": "Forestis",
+   "he": "מלון פורסטיס – שלושת המגדלים",
+   "kind": "landmark",
+   "lat": 46.67569,
+   "lon": 11.70871
+  },
+  {
+   "name": "Plosehütte",
+   "he": "פלוזה הוטה 2447",
+   "kind": "food",
+   "lat": 46.69499,
+   "lon": 11.73217
+  },
+  {
+   "name": "Pfannspitzhütte",
+   "he": "פפאנשפיץ הוטה",
+   "kind": "food",
+   "lat": 46.69102,
+   "lon": 11.74495
+  },
+  {
+   "name": "Rossalm",
+   "he": "רוסאלם",
+   "kind": "food",
+   "lat": 46.68518,
+   "lon": 11.73888
+  },
+  {
+   "name": "La Finestra",
+   "he": "לה פינסטרה",
+   "kind": "food",
+   "lat": 46.68535,
+   "lon": 11.7099
+  },
+  {
+   "name": "Geisler",
+   "he": "גייזלר",
+   "kind": "food",
+   "lat": 46.6831,
+   "lon": 11.7111
+  },
+  {
+   "name": "Skihütte Schlemmer",
+   "he": "סקי הוטה שלמר",
+   "kind": "food",
+   "lat": 46.6774,
+   "lon": 11.73815
+  },
+  {
+   "name": "Fun Park Plose",
+   "he": "פאן פארק פלוזה",
+   "kind": "landmark",
+   "lat": 46.6896,
+   "lon": 11.7255
+  },
+  {
+   "name": "Schatzerhütte",
+   "he": "שצר הוטה",
+   "kind": "food",
+   "lat": 46.67391,
+   "lon": 11.75364
+  },
+  {
+   "name": "Telegraph",
+   "he": "טלגרף 2486",
+   "kind": "peak",
+   "lat": 46.70128,
+   "lon": 11.73307
+  },
+  {
+   "name": "Großer Gabler",
+   "he": "גרוסר גבלר 2562",
+   "kind": "peak",
+   "lat": 46.69025,
+   "lon": 11.763
+  },
+  {
+   "name": "My Arbor",
+   "he": "מלון מיי ארבור",
+   "kind": "landmark",
+   "lat": 46.7032,
+   "lon": 11.68365
+  }
+ ],
+ "he": {
+  "St. Andrä - S. Andrea in Monte": "סנט אנדרה",
+  "St. Magdalena - Santa Maddalena": "סנטה מדלנה (וילנס)",
+  "St. Peter - San Pietro": "סנט פטר (וילנס)",
+  "Kreuztal - Val Croce": "קרויצטאל",
+  "Palmschoß - Plancios": "פלמשוס",
+  "Villnöß - Funes": "וילנס (ואל די פונס)"
+ },
+ "parts": [
+  {
+   "name": "Plose – Brixen",
+   "he": "פלוזה – בריקסן",
+   "lat": 46.687,
+   "lon": 11.716,
+   "km": 6,
+   "also": [
+    "Bressanone",
+    "Brixen",
+    "St. Andrä"
+   ]
+  },
+  {
+   "name": "Villnöss – Val di Funes",
+   "he": "וילנס – ואל די פונס",
+   "lat": 46.6405,
+   "lon": 11.716,
+   "km": 3,
+   "also": [
+    "Funes",
+    "St. Magdalena",
+    "Santa Maddalena"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "key": "hautacam",
+ "status": "partly",
+ "status_note": "The resort announced the end of downhill skiing in 2025, then reopened a small beginners area: Cardouet (carpet, Cardouet and Isaby platter lifts), and for winter 2026/27 the Tramassel drag again. 10 km, 8 runs, 4 lifts; 19 December 2026 - 3 January 2027 first, further by the snow. Naouit and Trois Seigneurs do not run.",
+ "official_km": 10,
+ "official_lifts": 4,
+ "map_errors": [
+  "Isaby in the dossier has both ends on one point (42.97191,-0.00758): drawn on the map as a closed loop of 745 m. The real platter lift goes from there to the return wheel at 42.97118,-0.0032 just under the Col de Tramassel (pylons visible on the IGN aerial); given in new_lifts",
+  "Naouit 1 and 2 and Trois Seigneurs are out of service since 2025; runs under them (La Moulata, Les Cabris, Les Lynx, Les Sangliers, Les Renards ...) are not groomed any more"
+ ],
+ "signature": [
+  "Bare grassy ridge without trees, road with wide hairpins climbing to it (finish of the Tour de France), 42.972,-0.0055",
+  "Mountain luge: silver rail in seven hairpins beside a straight covered uphill line of 160 m, 42.97182,-0.00609 to 42.9723,-0.0050",
+  "Low wooden base houses with steep dark slate roofs on the snow front, 42.97209,-0.00727 and 42.9716,-0.00937, 7-12 m"
+ ],
+ "facts": [
+  {
+   "about": "Official offer this winter",
+   "what": "Cardouet sector: carpet and two drag lifts; Tramassel drag back in service with 2 green and 2 blue runs",
+   "seen": "text",
+   "url": "https://www.hautacam.com/fr/station-de-ski"
+  },
+  {
+   "about": "Opening",
+   "what": "19 December - 3 January, then by the snow; 10 km, 8 runs, 4 lifts",
+   "seen": "text",
+   "url": "https://www.hautacam.com/"
+  },
+  {
+   "about": "Naouit 1, Naouit 2",
+   "what": "Poma 1975/1990, out of service 2025",
+   "seen": "text",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tkd-naouit-1-2-poma-4192.html"
+  },
+  {
+   "about": "Trois Seigneurs",
+   "what": "Poma 1975, out of service 2025",
+   "seen": "text",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tkd-trois-seigneurs-poma-4209.html"
+  },
+  {
+   "about": "Isaby",
+   "what": "Doppelmayr platter lift 2008, black wheel, blue motor; ends near the Col de Tramassel",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tke-isaby-doppelmayr-4219.html"
+  },
+  {
+   "about": "Cardouet",
+   "what": "LST platter lift 2013, red wheels, orange bars",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tke-cardouet-lst-4918.html"
+  },
+  {
+   "about": "Tramassel",
+   "what": "Montaz Mautino 1983, grey masts with orange pads, small wooden hut",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tkd-tramassel-montaz-mautino-4201.html"
+  },
+  {
+   "about": "End of skiing announced in 2025",
+   "what": "decision to stop downhill skiing after winters without snow",
+   "seen": "text",
+   "url": "https://www.connexionfrance.com/news/french-ski-resort-in-the-pyrenees-announces-end-of-skiing-due-to-lack-of-snow/721571"
+  },
+  {
+   "about": "Small part reopened",
+   "what": "part of the area reopened",
+   "seen": "text",
+   "url": "https://www.nevasport.com/noticias/art/69409/hautacam-volvera-a-abrir-una-pequena-parte-de-la-estacion-de-esqui/"
+  },
+  {
+   "about": "Base building at the luge",
+   "what": "one floor, brown wooden front, long dark slate roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tke-isaby-doppelmayr-4219.html"
+  },
+  {
+   "about": "Le Tramassel",
+   "what": "restaurant at the Col de Tramassel",
+   "seen": "text",
+   "url": "https://www.hautacam.com/fr/restauration"
+  }
+ ]
+}

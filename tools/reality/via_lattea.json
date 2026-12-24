@@ -1,0 +1,820 @@
+{
+ "_about": "What was found by hand about the Via Lattea (Sestriere, Sauze d'Oulx, Sansicario, Cesana, Claviere, Pragelato, Montgenèvre). Sources: data-sources/research/it/out/via_lattea.json",
+ "lifts": {
+  "Sestriere - Fraiteve 1": {
+   "he": "פרייטבה",
+   "seats": 8,
+   "colour": "#dfe2e3",
+   "station": [
+    "stationHood",
+    "#eceeee"
+   ]
+  },
+  "Sestriere - Fraiteve": {
+   "he": "פרייטבה",
+   "seats": 8,
+   "colour": "#dfe2e3",
+   "station": [
+    "stationHood",
+    "#eceeee"
+   ]
+  },
+  "Pattemouche-Anfiteatro": {
+   "he": "פאטמוש – אנפיטאטרו",
+   "colour": "#c4161f"
+  },
+  "Rocher de l'Aigle": {
+   "he": "רושה דה ל'אגל",
+   "colour": "#1d1f23",
+   "station": [
+    "stationHood",
+    "#3a3d41"
+   ]
+  },
+  "TCD 10 Fournéous": {
+   "he": "פורנאוס"
+  },
+  "TCD 10 Chalvet": {
+   "he": "שלבה"
+  },
+  "Chalmettes": {
+   "he": "שלמט",
+   "seats": 8,
+   "colour": "#b9bec0",
+   "station": [
+    "stationHood",
+    "#b5702e"
+   ]
+  },
+  "TMX Serre Thibaud": {
+   "he": "סר טיבו",
+   "seats": 8,
+   "station": [
+    "stationHood",
+    "#a5602c"
+   ]
+  },
+  "Cesana-Ski Lodge 1": {
+   "he": "צ'זאנה – סקי לודג'",
+   "colour": "#e6e6e2",
+   "station": [
+    "stationHood",
+    "#eceeee"
+   ]
+  },
+  "Cesana-Ski Lodge 2": {
+   "he": "צ'זאנה – סקי לודג'",
+   "colour": "#e6e6e2",
+   "station": [
+    "stationHood",
+    "#eceeee"
+   ]
+  },
+  "Nuova Nube": {
+   "he": "נואובה נובה",
+   "station": [
+    "stationHood",
+    "#a3b02f"
+   ]
+  },
+  "Chisonetto-Banchetta": {
+   "he": "קיזונטו – בנקטה",
+   "station": [
+    "stationBox",
+    "#2f4a38"
+   ]
+  },
+  "Lago Nero": {
+   "he": "לאגו נרו"
+  },
+  "TSD4 Ski Lodge - La Sellette": {
+   "he": "סקי לודג' – לה סלט",
+   "station": [
+    "stationHood",
+    "#1f3f8f"
+   ]
+  },
+  "Sportinia": {
+   "he": "ספורטיניה",
+   "station": [
+    "stationHood",
+    "#9da1a4"
+   ]
+  },
+  "Colò": {
+   "he": "קולו"
+  },
+  "Rafuyel-Sagnalonga": {
+   "he": "רפויאל – סניה לונגה"
+  },
+  "TSD4 Soleil Boeuf - Roccia Rotonda": {
+   "he": "סוליי בף – רוצ'ה רוטונדה",
+   "station": [
+    "stationHood",
+    "#3c8a35"
+   ]
+  },
+  "Trebials": {
+   "he": "טרביאלס",
+   "station": [
+    "stationHood",
+    "#eceeee"
+   ]
+  },
+  "Jouvenceaux - Sportinia 1": {
+   "he": "ז'ובנסו – ספורטיניה"
+  },
+  "Jouvenceaux - Sportinia 2": {
+   "he": "ז'ובנסו – ספורטיניה"
+  },
+  "Col Saurel (fermé)": {
+   "he": "קול סורל",
+   "state": "removed"
+  },
+  "Cote Faure": {
+   "he": "קוט פור"
+  },
+  "Observatoire": {
+   "he": "אובסרבטואר"
+  },
+  "Serra Granet 1": {
+   "he": "סרה גרנה",
+   "station": [
+    "stationHood",
+    "#2f6fb5"
+   ]
+  },
+  "Serra Granet 2": {
+   "he": "סרה גרנה",
+   "station": [
+    "stationHood",
+    "#2f6fb5"
+   ]
+  },
+  "Rocce Nere": {
+   "he": "רוצ'ה נרה"
+  },
+  "Cit Roc": {
+   "he": "צ'יט רוק",
+   "seats": 6,
+   "station": [
+    "stationHood",
+    "#c8141e"
+   ]
+  },
+  "Capret": {
+   "he": "קפרט"
+  },
+  "Sagnalonga-Bercia": {
+   "he": "סניה לונגה – ברצ'ה"
+  },
+  "Brousset": {
+   "he": "ברוסה"
+  },
+  "Nube d'Argento": {
+   "he": "נובה ד'ארג'נטו"
+  },
+  "Gimont": {
+   "he": "ז'ימון"
+  },
+  "Gondrans": {
+   "he": "גונדראן"
+  },
+  "Triplex": {
+   "he": "טריפלקס"
+  },
+  "Tremplin": {
+   "he": "טרמפלן"
+  },
+  "Chamonier": {
+   "he": "שמונייה"
+  },
+  "La Coche": {
+   "he": "לה קוש"
+  },
+  "Rocher Rouge": {
+   "he": "רושה רוז'"
+  },
+  "Clotes": {
+   "he": "קלוט"
+  },
+  "Garnel 1": {
+   "he": "גרנל"
+  },
+  "Garnel 2": {
+   "he": "גרנל"
+  },
+  "Col Bœuf": {
+   "he": "קול בף"
+  },
+  "Rafuyel": {
+   "he": "רפויאל"
+  },
+  "Prarial": {
+   "he": "פראריאל"
+  },
+  "Crête": {
+   "he": "קרט"
+  },
+  "Baby Sansicario": {
+   "he": "בייבי סנסיקאריו"
+  },
+  "Montquitaine": {
+   "he": "מונקיטן"
+  },
+  "Funicolare di Sansicario": {
+   "he": "סנסיקאריו"
+  },
+  "Alpet": {
+   "he": "אלפה"
+  },
+  "Querelay": {
+   "he": "קרלה"
+  },
+  "Rio Nero": {
+   "he": "ריו נרו"
+  },
+  "Orsiera": {
+   "he": "אורסיירה"
+  },
+  "Fraiteve 1": {
+   "he": "פרייטבה"
+  },
+  "Fraiteve 2": {
+   "he": "פרייטבה"
+  },
+  "Alp": {
+   "he": "אלפ"
+  },
+  "Durance": {
+   "he": "דוראנס"
+  },
+  "Bourget": {
+   "he": "בורז'ה"
+  },
+  "Tuassieres": {
+   "he": "טואסייר"
+  },
+  "Combetta": {
+   "he": "קומבטה"
+  },
+  "Sises": {
+   "he": "סיזס"
+  },
+  "Baby 1": {
+   "he": "בייבי"
+  },
+  "Baby 2": {
+   "he": "בייבי"
+  },
+  "La Motta 1": {
+   "he": "לה מוטה"
+  },
+  "La Motta 2": {
+   "he": "לה מוטה"
+  },
+  "Clot": {
+   "he": "קלו"
+  },
+  "Sciovia Baby": {
+   "he": "בייבי"
+  },
+  "Col": {
+   "he": "קול"
+  },
+  "Jolly": {
+   "he": "ג'ולי"
+  },
+  "Obélisque": {
+   "he": "אובליסק"
+  },
+  "Mini Sportinia": {
+   "he": "מיני ספורטיניה"
+  },
+  "Principi": {
+   "he": "פרינצ'יפי"
+  },
+  "Trampolini (in disuso)": {
+   "he": "טרמפוליני",
+   "state": "closed"
+  }
+ },
+ "walls": [
+  "#d8c9ae",
+  "#e9e6df",
+  "#b98a55",
+  "#8a5a36",
+  "#8d8a83",
+  "#6b4630",
+  "#e0c896"
+ ],
+ "roofs": [
+  "#8d8a83",
+  "#6c6560",
+  "#a09c94",
+  "#5b5552",
+  "#7a5a4a"
+ ],
+ "palettes": [
+  {
+   "name": "Sestriere centre",
+   "lat": 44.957,
+   "lon": 6.879,
+   "km": 0.5,
+   "walls": [
+    "#e6e2d8",
+    "#e9e6df",
+    "#d8cdb8",
+    "#6f4430",
+    "#5a4638",
+    "#a8a39a"
+   ],
+   "roofs": [
+    "#4c4d50",
+    "#7d7f80",
+    "#6a5a50",
+    "#8d8a84"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Sestriere Olympic village",
+   "lat": 44.95515,
+   "lon": 6.87445,
+   "km": 0.13,
+   "walls": [
+    "#7fc4b4",
+    "#e8e8e4",
+    "#a9cfc4",
+    "#d9dad6"
+   ],
+   "roofs": [
+    "#7a5f52",
+    "#8c8d72",
+    "#55585c"
+   ],
+   "style": "glass",
+   "flat": true
+  },
+  {
+   "name": "Sauze d'Oulx",
+   "lat": 45.0275,
+   "lon": 6.861,
+   "km": 0.8,
+   "walls": [
+    "#e9e6df",
+    "#e2d3b2",
+    "#c9a878",
+    "#6b4a32",
+    "#d8c9ae",
+    "#9a6a44"
+   ],
+   "roofs": [
+    "#6c6560",
+    "#8d8a83",
+    "#4f4d4c",
+    "#7a5a4a"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Sauze d'Oulx old centre",
+   "lat": 45.0262,
+   "lon": 6.8568,
+   "km": 0.16,
+   "walls": [
+    "#8d8a83",
+    "#a39b8c",
+    "#d6c8ac",
+    "#6b4a32",
+    "#b7ab96"
+   ],
+   "roofs": [
+    "#8d8a83",
+    "#a09c94",
+    "#75726d"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Montgenèvre village",
+   "lat": 44.9313,
+   "lon": 6.7225,
+   "km": 0.5,
+   "walls": [
+    "#e0c896",
+    "#e6d9bf",
+    "#b98a55",
+    "#8a5a36",
+    "#ddd5c4",
+    "#a8835c"
+   ],
+   "roofs": [
+    "#8e9296",
+    "#6b6f74",
+    "#5b5552",
+    "#a9a59c"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Montgenèvre Obélisque",
+   "lat": 44.9348,
+   "lon": 6.7293,
+   "km": 0.25,
+   "walls": [
+    "#b8874f",
+    "#8a5a36",
+    "#9a8f80",
+    "#a5713f",
+    "#c49a64"
+   ],
+   "roofs": [
+    "#7d7f80",
+    "#5f5c58",
+    "#8d8a84"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Claviere",
+   "lat": 44.9388,
+   "lon": 6.7505,
+   "km": 0.4,
+   "walls": [
+    "#d9a63c",
+    "#8a5a36",
+    "#e2d6bd",
+    "#6b4630",
+    "#c9b48e"
+   ],
+   "roofs": [
+    "#5c5a58",
+    "#7a5048",
+    "#8d8a84"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Cesana",
+   "lat": 44.9524,
+   "lon": 6.7907,
+   "km": 0.45,
+   "walls": [
+    "#d8c39a",
+    "#c9ae80",
+    "#a39b8c",
+    "#e4dccb",
+    "#7a5638"
+   ],
+   "roofs": [
+    "#8d8a83",
+    "#a09c94",
+    "#6c6560"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Sansicario Alto",
+   "lat": 44.9675,
+   "lon": 6.8135,
+   "km": 0.35,
+   "walls": [
+    "#7a5638",
+    "#a08468",
+    "#6b4a34",
+    "#b9a58c"
+   ],
+   "roofs": [
+    "#6c5a4c",
+    "#55504c",
+    "#8a8078"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Pragelato",
+   "lat": 45.0158,
+   "lon": 6.9412,
+   "km": 0.4,
+   "walls": [
+    "#b8aa8a",
+    "#d9c6a4",
+    "#7a5638",
+    "#e8e2d6",
+    "#a39b8c"
+   ],
+   "roofs": [
+    "#8d8a83",
+    "#a09c94",
+    "#6a5a50"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Pragelato Club Med",
+   "lat": 44.989,
+   "lon": 6.9187,
+   "km": 0.25,
+   "walls": [
+    "#e0c078",
+    "#d9b56c",
+    "#a9733f",
+    "#e8e4da",
+    "#8a5a36"
+   ],
+   "roofs": [
+    "#6c6560",
+    "#8d8a83",
+    "#7a5a4a"
+   ],
+   "style": "timber"
+  }
+ ],
+ "places": [
+  {
+   "name": "Torre Bianca (Duchi d'Aosta)",
+   "he": "המגדל הלבן",
+   "kind": "landmark",
+   "lat": 44.95582,
+   "lon": 6.87682
+  },
+  {
+   "name": "Torre Rossa",
+   "he": "המגדל האדום",
+   "kind": "landmark",
+   "lat": 44.95598,
+   "lon": 6.87904
+  },
+  {
+   "name": "Principi di Piemonte",
+   "he": "פרינצ'יפי די פיימונטה",
+   "kind": "landmark",
+   "lat": 44.95035,
+   "lon": 6.8741
+  },
+  {
+   "name": "Pino di vetro",
+   "he": "אורן הזכוכית",
+   "kind": "landmark",
+   "lat": 44.95632,
+   "lon": 6.87797
+  },
+  {
+   "name": "La Gargote",
+   "he": "לה גרגוט",
+   "kind": "food",
+   "lat": 44.953754,
+   "lon": 6.877639
+  },
+  {
+   "name": "Rifugio Alpette",
+   "he": "אלפטה",
+   "kind": "food",
+   "lat": 44.949783,
+   "lon": 6.886596
+  },
+  {
+   "name": "La Tana della Volpe",
+   "he": "לה טאנה דלה וולפה",
+   "kind": "food",
+   "lat": 44.957395,
+   "lon": 6.913949
+  },
+  {
+   "name": "Grand Hotel La Torre",
+   "he": "לה טורה",
+   "kind": "landmark",
+   "lat": 45.0288,
+   "lon": 6.8579
+  },
+  {
+   "name": "Capanna Kind",
+   "he": "קפאנה קינד",
+   "kind": "food",
+   "lat": 45.005595,
+   "lon": 6.866847
+  },
+  {
+   "name": "Capanna Mollino",
+   "he": "קפאנה מולינו",
+   "kind": "food",
+   "lat": 45.002934,
+   "lon": 6.875214
+  },
+  {
+   "name": "Ciao Pais",
+   "he": "צ'או פאיס",
+   "kind": "food",
+   "lat": 45.018845,
+   "lon": 6.876485
+  },
+  {
+   "name": "Il Capricorno",
+   "he": "איל קפריקורנו",
+   "kind": "food",
+   "lat": 45.019779,
+   "lon": 6.86979
+  },
+  {
+   "name": "Lago Nero (lago)",
+   "he": "האגם השחור",
+   "kind": "landmark",
+   "lat": 44.999942,
+   "lon": 6.870469
+  },
+  {
+   "name": "Trampolini di Pragelato",
+   "he": "מקפצות הסקי האולימפיות",
+   "kind": "landmark",
+   "lat": 45.00683,
+   "lon": 6.93935
+  },
+  {
+   "name": "La Baita Colle Bercia",
+   "he": "לה באיטה",
+   "kind": "food",
+   "lat": 44.920441,
+   "lon": 6.779104
+  },
+  {
+   "name": "Baita Gimont",
+   "he": "באיטה ז'ימון",
+   "kind": "food",
+   "lat": 44.921497,
+   "lon": 6.765748
+  },
+  {
+   "name": "Obélisque Napoléon",
+   "he": "אובליסק נפוליאון",
+   "kind": "landmark",
+   "lat": 44.93298,
+   "lon": 6.72781
+  },
+  {
+   "name": "Durancia",
+   "he": "ספא דוראנסיה",
+   "kind": "landmark",
+   "lat": 44.928194,
+   "lon": 6.716796
+  },
+  {
+   "name": "Les Terrasses du Chalvet",
+   "he": "לה טראס",
+   "kind": "food",
+   "lat": 44.940417,
+   "lon": 6.720978
+  },
+  {
+   "name": "Lac Gignoux",
+   "he": "אגם שבעת הצבעים",
+   "kind": "landmark",
+   "lat": 44.900534,
+   "lon": 6.765845
+  },
+  {
+   "name": "Fort du Gondran",
+   "he": "מבצר גונדראן",
+   "kind": "landmark",
+   "lat": 44.89376,
+   "lon": 6.713611
+  },
+  {
+   "name": "Monte Fraiteve",
+   "he": "פרייטבה 2702",
+   "kind": "peak",
+   "lat": 44.976772,
+   "lon": 6.860892
+  },
+  {
+   "name": "Monte Motta",
+   "he": "מוטה 2823",
+   "kind": "peak",
+   "lat": 44.954556,
+   "lon": 6.92273
+  },
+  {
+   "name": "Monte Sises",
+   "he": "סיזס 2658",
+   "kind": "peak",
+   "lat": 44.943356,
+   "lon": 6.895709
+  },
+  {
+   "name": "Mont Chaberton",
+   "he": "שברטון 3132",
+   "kind": "peak",
+   "lat": 44.964294,
+   "lon": 6.751588
+  }
+ ],
+ "he": {
+  "Sestriere": "ססטרייר",
+  "Sauze d'Oulx": "סאוזה ד'אולקס",
+  "Montgenèvre": "מונז'נבר",
+  "Claviere": "קלאביירה",
+  "Cesana Torinese": "צ'זאנה",
+  "Pragelato": "פראג'לאטו",
+  "San Sicario": "סנסיקאריו",
+  "San Sicario Alto": "סנסיקאריו אלטו",
+  "Borgata": "בורגאטה",
+  "Grangesises": "גרנז'סיזס",
+  "Sportinia": "ספורטיניה",
+  "Sagna Longa": "סניה לונגה",
+  "Pattemouche": "פאטמוש",
+  "Plan": "פלאן",
+  "Traverses": "טראברס",
+  "La Ruà": "לה רואה",
+  "Soucheres Hautes": "סושר אוט",
+  "Champlas du Col": "שמפלה דו קול",
+  "Sauze di Cesana": "סאוזה די צ'זאנה",
+  "Bousson": "בוסון",
+  "Fenils": "פניל",
+  "Jouvenceaux": "ז'ובנסו",
+  "Cervières": "סרבייר",
+  "Val-des-Prés": "ואל דה פרה"
+ },
+ "crowds": [
+  {
+   "lat": 44.953648,
+   "lon": 6.877555,
+   "heading": 210,
+   "w": 0.008,
+   "d": 0.005,
+   "n": 45,
+   "party": true
+  }
+ ],
+ "parts": [
+  {
+   "name": "Sestriere",
+   "he": "ססטרייר",
+   "lat": 44.958453,
+   "lon": 6.878685,
+   "km": 6,
+   "also": [
+    "Sestrieres",
+    "Borgata",
+    "ססטריירה"
+   ]
+  },
+  {
+   "name": "Sauze d'Oulx",
+   "he": "סאוזה ד'אולקס",
+   "lat": 45.0265,
+   "lon": 6.8585,
+   "km": 6,
+   "also": [
+    "Sportinia",
+    "Jouvenceaux",
+    "סאוז ד'אולקס"
+   ]
+  },
+  {
+   "name": "Montgenèvre",
+   "he": "מונז'נבר",
+   "lat": 44.931171,
+   "lon": 6.7218,
+   "km": 7,
+   "also": [
+    "Montgenevre",
+    "Monginevro",
+    "מונטג'נבר"
+   ]
+  },
+  {
+   "name": "Sansicario – Cesana",
+   "he": "סנסיקאריו – צ'זאנה",
+   "lat": 44.9633,
+   "lon": 6.815,
+   "km": 5,
+   "also": [
+    "San Sicario",
+    "Cesana Torinese",
+    "סן סיקאריו"
+   ]
+  },
+  {
+   "name": "Claviere",
+   "he": "קלאביירה",
+   "lat": 44.938799,
+   "lon": 6.750294,
+   "km": 5,
+   "also": [
+    "Clavière",
+    "קלאבייר"
+   ]
+  },
+  {
+   "name": "Pragelato",
+   "he": "פראג'לאטו",
+   "lat": 45.0159,
+   "lon": 6.941,
+   "km": 7,
+   "also": [
+    "Pattemouche",
+    "Pragelà"
+   ]
+  }
+ ]
+}

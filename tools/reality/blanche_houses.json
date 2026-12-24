@@ -1,0 +1,70 @@
+{
+ "_about": "Facades seen on photos. Sources: data-sources/research/fr/out/blanche.json",
+ "houses": [
+  {
+   "name": "Montclar, dark block by the Belvédère station",
+   "lat": 44.41002,
+   "lon": 6.35114,
+   "floors": 5,
+   "wall": "#2e2724",
+   "roof": "flat",
+   "roofc": "#75726d",
+   "style": "timber",
+   "bays": 0
+  },
+  {
+   "name": "Montclar, Le Perce Neige",
+   "lat": 44.41119,
+   "lon": 6.35083,
+   "floors": 3,
+   "wall": "#2e2724",
+   "roof": "gable",
+   "roofc": "#75726d",
+   "style": "timber",
+   "bays": 0
+  },
+  {
+   "name": "Chabanon, stepped residence by the Cabane lift",
+   "lat": 44.34745,
+   "lon": 6.29315,
+   "floors": 7,
+   "wall": "#3b2a24",
+   "roof": "gable",
+   "roofc": "#8b8378",
+   "style": "balcony",
+   "bays": 0
+  },
+  {
+   "name": "Chabanon, Le Refuge du Grimpeur",
+   "lat": 44.34718,
+   "lon": 6.29378,
+   "floors": 3,
+   "wall": "#e6dcc4",
+   "roof": "gable",
+   "roofc": "#6f4f48",
+   "style": "balcony",
+   "bays": 0
+  },
+  {
+   "name": "Selonnet, Notre-Dame et Saint-Antoine",
+   "church": true,
+   "lat": 44.37091,
+   "lon": 6.31026,
+   "wall": "#cdc3ad",
+   "roofc": "#8b8378",
+   "eaves": 6,
+   "pitch": 1.0,
+   "towers": [
+    {
+     "w": 5,
+     "h": 15,
+     "cap": "spire",
+     "caph": 7,
+     "capc": "#9a8f7c",
+     "lat": 44.37091,
+     "lon": 6.30997
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+[ 206.7s] fr: 97 sites, footprint 12169 km2 (discs), planet 22000 km2, radius 41.8 km, fill 55%
+[ 229.6s] layout: 97 sites, 1803 iterations, worst overlap left 0.03 km
+[ 230.1s] portes_du_soleil: turned 0 degrees, room to the neighbours 2.23 -> 2.23 km (Thollon-les-Mémises – Bernex)
+[ 230.6s] paradiski: turned 0 degrees, room to the neighbours 0.58 -> 0.58 km (Megève – Saint-Gervais – Les Contamines (Evasion Mont Blanc))
+[ 230.8s] tignes_val_disere: turned 0 degrees, room to the neighbours 3.12 -> 3.12 km (Via Lattea (Sestriere – Sauze d'Oulx – Montgenèvre – Pragelato))
+[ 231.2s] grand_massif: turned 0 degrees, room to the neighbours 0.59 -> 0.59 km (Hirmentaz - Les Habères)
+[ 231.5s] aravis: turned 0 degrees, room to the neighbours 0.58 -> 0.58 km (Megève – Saint-Gervais – Les Contamines (Evasion Mont Blanc))
+[ 231.9s] serre_chevalier: turned 0 degrees, room to the neighbours 4.07 -> 4.07 km (Valloire – Valmeinier (Galibier-Thabor))
+[ 232.4s] chamonix: turned 0 degrees, room to the neighbours 0.59 -> 0.59 km (Paradiski)
+[ 232.6s] deux_alpes: turned 0 degrees, room to the neighbours 0.60 -> 0.60 km (Valloire – Valmeinier (Galibier-Thabor))
+[ 232.9s] valloire: turned 0 degrees, room to the neighbours 0.60 -> 0.60 km (Les Deux Alpes – La Grave – La Meije)
+[ 233.2s] neiges_catalanes: turned 0 degrees, room to the neighbours 1.90 -> 1.90 km (Ax 3 Domaines)
+[ 233.5s] hautes_vosges: turned 0 degrees, room to the neighbours 0.59 -> 0.59 km (Ballon d'Alsace – La Planche des Belles Filles)
+[ 233.6s] sancy: turned 0 degrees, room to the neighbours 3.71 -> 3.71 km (Chalmazel)
+[ 233.7s] devoluy: turned 0 degrees, room to the neighbours 2.46 -> 2.46 km (Champsaur (Ancelle – Saint-Léger – Chaillol – Laye))
+[ 234.1s] puy_saint_vincent: turned 0 degrees, room to the neighbours 0.61 -> 0.61 km (Champsaur (Ancelle – Saint-Léger – Chaillol – Laye))
+[ 234.3s] areches: turned 0 degrees, room to the neighbours 0.59 -> 0.59 km (Paradiski)
+[ 234.5s] gourette: turned 0 degrees, room to the neighbours 0.60 -> 0.60 km (Cauterets)
+[ 234.8s] cauterets: turned 0 degrees, room to the neighbours 0.62 -> 0.62 km (Gourette – Artouste)
+[ 235.0s] pralognan: turned 0 degrees, room to the neighbours 1.41 -> 1.41 km (Paradiski)
+[ 235.1s] chartreuse: turned 0 degrees, room to the neighbours 3.21 -> 3.21 km (Vercors – Quatre Montagnes (Villard-de-Lans – Autrans))
+[ 235.4s] gavarnie: turned 0 degrees, room to the neighbours 1.91 -> 1.91 km (Guzet-Neige)
+[ 235.5s] gresse: turned 0 degrees, room to the neighbours 4.22 -> 4.22 km (L'Alpe du Grand Serre)
+[ 348.7s] mesh: n 384, 1474562 vertices, 2949120 triangles, edge about 121 m
+[ 445.9s] terrain: highest 3813 m, water 4.2%, snow and mountain 45.6%
+[ 536.6s] Les Trois Vallées: 166 of 172 lifts matched to OpenStreetMap, 117 with real pylons, 590 runs numbered
+[ 605.5s] Les Portes du Soleil: 197 of 197 lifts matched to OpenStreetMap, 132 with real pylons, 665 runs numbered
+[ 647.3s] Paradiski: 161 of 164 lifts matched to OpenStreetMap, 94 with real pylons, 696 runs numbered
+[ 682.2s] Megève – Saint-Gervais – Les Contamines (Evasion Mont Blanc): 113 of 114 lifts matched to OpenStreetMap, 76 with real pylons, 372 runs numbered
+[ 714.0s] Via Lattea (Sestriere – Sauze d'Oulx – Montgenèvre – Pragelato): 88 of 89 lifts matched to OpenStreetMap, 55 with real pylons, 421 runs numbered
+[ 723.3s] Tignes - Val d'Isère: 78 of 84 lifts matched to OpenStreetMap, 54 with real pylons, 313 runs numbered
+[ 729.0s] Pra Loup – Val d'Allos: 45 of 45 lifts matched to OpenStreetMap, 33 with real pylons, 267 runs numbered
+C:\Users\mosheg\AndroidStudioProjects\SkiIn\tools\build_planet.py:338: RuntimeWarning: invalid value encountered in scalar divide
+  k = max(1, int(round(step / max(1e-6, arc[-1] / (len(arc) - 1)))))
+[ 738.2s] Espace Diamant (Les Saisies): 85 of 85 lifts matched to OpenStreetMap, 61 with real pylons, 209 runs numbered
+[ 751.6s] Haute Maurienne Vanoise (Val Cenis – Aussois – La Norma – Valfréjus): 67 of 67 lifts matched to OpenStreetMap, 40 with real pylons, 230 runs numbered
+[ 761.7s] Le Grand Massif (Flaine): 69 of 69 lifts matched to OpenStreetMap, 50 with real pylons, 317 runs numbered
+[ 777.3s] Alpe d'Huez: 80 of 82 lifts matched to OpenStreetMap, 52 with real pylons, 250 runs numbered
+[ 786.3s] Aravis (La Clusaz – Manigod – Le Grand-Bornand): 77 of 77 lifts matched to OpenStreetMap, 54 with real pylons, 198 runs numbered
+[ 796.8s] Les Sybelles: 73 of 73 lifts matched to OpenStreetMap, 48 with real pylons, 201 runs numbered
+[ 804.8s] Serre Chevalier: 70 of 70 lifts matched to OpenStreetMap, 47 with real pylons, 305 runs numbered
+[ 819.0s] Chamonix Mont-Blanc: 70 of 73 lifts matched to OpenStreetMap, 54 with real pylons, 258 runs numbered
+[ 835.9s] La Rosière – La Thuile (Espace San Bernardo): 48 of 48 lifts matched to OpenStreetMap, 33 with real pylons, 193 runs numbered
+[ 842.3s] Les Deux Alpes – La Grave – La Meije: 53 of 56 lifts matched to OpenStreetMap, 39 with real pylons, 127 runs numbered
+[ 847.2s] Vars – Risoul (La Forêt Blanche): 38 of 38 lifts matched to OpenStreetMap, 32 with real pylons, 130 runs numbered
+[ 850.0s] Valloire – Valmeinier (Galibier-Thabor): 34 of 34 lifts matched to OpenStreetMap, 22 with real pylons, 146 runs numbered

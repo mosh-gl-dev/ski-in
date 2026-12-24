@@ -1,0 +1,62 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/fr/out/valmorel.json); every point checked on the IGN aerial photo and against the IGN building outline",
+ "houses": [
+  {
+   "name": "Dark wooden residence behind the Pierrafort gondola, Valmorel",
+   "lat": 45.45846,
+   "lon": 6.44251,
+   "floors": 6,
+   "wall": "#4f382c",
+   "roof": "gable",
+   "roofc": "#857d73",
+   "style": "balcony",
+   "tower": null,
+   "bays": 10
+  },
+  {
+   "name": "The tall beige block of Longchamp 1650",
+   "lat": 45.41901,
+   "lon": 6.36538,
+   "floors": 10,
+   "wall": "#c3b193",
+   "roof": "flat",
+   "roofc": "#a5a096",
+   "style": "balcony",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "The curved residence of Longchamp 1650",
+   "lat": 45.41719,
+   "lon": 6.36265,
+   "floors": 5,
+   "wall": "#8f5f4a",
+   "roof": "flat",
+   "roofc": "#9b968c",
+   "style": "balcony",
+   "tower": null,
+   "bays": 16
+  },
+  {
+   "name": "Église de l'Assomption, Celliers",
+   "church": true,
+   "lat": 45.47881,
+   "lon": 6.41951,
+   "wall": "#d6c08a",
+   "roofc": "#7d8086",
+   "eaves": 7,
+   "pitch": 0.75,
+   "towers": [
+    {
+     "w": 5,
+     "h": 15,
+     "cap": "pyramid",
+     "caph": 3.5,
+     "capc": "#6f7377",
+     "lat": 45.47884,
+     "lon": 6.41937
+    }
+   ]
+  }
+ ]
+}

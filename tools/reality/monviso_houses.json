@@ -1,0 +1,86 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/monviso.json). Every point lies inside the outline of OpenStreetMap.",
+ "houses": [
+  {
+   "name": "Rucas, western triangle",
+   "lat": 44.75697,
+   "lon": 7.2176,
+   "floors": 6,
+   "wall": "#efede6",
+   "roof": "gable",
+   "roofc": "#4b4b4e",
+   "style": "render",
+   "tower": null,
+   "bays": 9
+  },
+  {
+   "name": "Rucas, second block",
+   "lat": 44.75722,
+   "lon": 7.21841,
+   "floors": 7,
+   "wall": "#efede6",
+   "roof": "gable",
+   "roofc": "#8a8680",
+   "style": "balcony",
+   "tower": null,
+   "bays": 9
+  },
+  {
+   "name": "Rucas, third block",
+   "lat": 44.75731,
+   "lon": 7.21913,
+   "floors": 7,
+   "wall": "#efede6",
+   "roof": "gable",
+   "roofc": "#8a8680",
+   "style": "balcony",
+   "tower": null,
+   "bays": 9
+  },
+  {
+   "name": "Rucas, fourth block",
+   "lat": 44.75694,
+   "lon": 7.21966,
+   "floors": 8,
+   "wall": "#efede6",
+   "roof": "gable",
+   "roofc": "#8a8680",
+   "style": "balcony",
+   "tower": null,
+   "bays": 8
+  },
+  {
+   "name": "Rifugio Pian Munè",
+   "lat": 44.64374,
+   "lon": 7.2426,
+   "floors": 2,
+   "wall": "#7d7066",
+   "roof": "gable",
+   "roofc": "#6f6a64",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Santi Pietro e Paolo, Sampeyre",
+   "church": true,
+   "lat": 44.57913,
+   "lon": 7.18868,
+   "wall": "#b5573f",
+   "roofc": "#8a8680",
+   "eaves": 10,
+   "pitch": 0.8,
+   "towers": [
+    {
+     "w": 5,
+     "h": 26,
+     "cap": "pyramid",
+     "caph": 2,
+     "capc": "#8a8680",
+     "lat": 44.57922,
+     "lon": 7.18863
+    }
+   ]
+  }
+ ]
+}

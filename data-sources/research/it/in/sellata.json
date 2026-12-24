@@ -1,0 +1,187 @@
+{
+ "key": "sellata",
+ "id": "04c4fdecf5ac",
+ "title": "Sellata - Arioso",
+ "he": "סלאטה – אריוזו",
+ "km": 6.2,
+ "also": [],
+ "villages": [],
+ "web": "https://www.skisellata.it/arioso.asp",
+ "middle": [
+  40.4989,
+  15.75241
+ ],
+ "heights_m": [
+  1366.6,
+  1722.8
+ ],
+ "box": {
+  "south": 40.4908,
+  "north": 40.507,
+  "west": 15.7398,
+  "east": 15.765
+ },
+ "lifts": [
+  {
+   "name": "Seggiovia Pierfaone3",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 728,
+   "from_m": 1460,
+   "to_m": 1723,
+   "a": [
+    40.50259,
+    15.76008
+   ],
+   "b": [
+    40.50551,
+    15.75239
+   ]
+  },
+  {
+   "name": "Sciovia Pierfaone2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 507,
+   "from_m": 1371,
+   "to_m": 1486,
+   "a": [
+    40.50671,
+    15.76436
+   ],
+   "b": [
+    40.50464,
+    15.75903
+   ]
+  },
+  {
+   "name": "Sciovia Nibbio",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 391,
+   "from_m": 1591,
+   "to_m": 1704,
+   "a": [
+    40.49419,
+    15.74164
+   ],
+   "b": [
+    40.49479,
+    15.74619
+   ]
+  },
+  {
+   "name": "Sciovia Falchetto",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 325,
+   "from_m": 1606,
+   "to_m": 1648,
+   "a": [
+    40.49211,
+    15.74005
+   ],
+   "b": [
+    40.49081,
+    15.74348
+   ]
+  },
+  {
+   "name": "Sciovia Aquilotto",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 224,
+   "from_m": 1643,
+   "to_m": 1707,
+   "a": [
+    40.49708,
+    15.74637
+   ],
+   "b": [
+    40.4978,
+    15.74884
+   ]
+  },
+  {
+   "name": "Fosso Neviera",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 189,
+   "from_m": 1686,
+   "to_m": 1701,
+   "a": [
+    40.50265,
+    15.74818
+   ],
+   "b": [
+    40.50096,
+    15.74828
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 122,
+   "from_m": 1696,
+   "to_m": 1701,
+   "a": [
+    40.49987,
+    15.74891
+   ],
+   "b": [
+    40.50088,
+    15.74835
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 69,
+   "from_m": 1370,
+   "to_m": 1381,
+   "a": [
+    40.50679,
+    15.76425
+   ],
+   "b": [
+    40.50652,
+    15.76352
+   ]
+  }
+ ],
+ "runs": [
+  "Arioso Nord (intermediate)",
+  "Campo del Sole (easy)",
+  "Fossa Neviera (intermediate)",
+  "La Sorgente (intermediate)",
+  "Pietra del Tasso (easy)",
+  "Scoiattolo (easy)",
+  "Serra Giumenta (intermediate)"
+ ]
+}

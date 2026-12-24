@@ -1,0 +1,157 @@
+{
+ "_about": "Buildings whose front was seen on photos (see data-sources/research/fr/out/haute_maurienne.json)",
+ "houses": [
+  {
+   "name": "Fort Victor-Emmanuel, long barracks",
+   "lat": 45.21195,
+   "lon": 6.73604,
+   "floors": 3,
+   "wall": "#c9b489",
+   "roof": "gable",
+   "roofc": "#8d8377",
+   "style": "render"
+  },
+  {
+   "name": "Fort Victor-Emmanuel, second barracks",
+   "lat": 45.21168,
+   "lon": 6.73593,
+   "floors": 3,
+   "wall": "#c9b489",
+   "roof": "gable",
+   "roofc": "#8d8377",
+   "style": "render"
+  },
+  {
+   "name": "Fort Victor-Emmanuel, third barracks",
+   "lat": 45.21143,
+   "lon": 6.73584,
+   "floors": 3,
+   "wall": "#c4ae84",
+   "roof": "gable",
+   "roofc": "#8d8377",
+   "style": "render"
+  },
+  {
+   "name": "Fort Marie-Christine",
+   "lat": 45.2216,
+   "lon": 6.73468,
+   "floors": 3,
+   "wall": "#b9ab90",
+   "roof": "hip",
+   "roofc": "#8a857c",
+   "style": "render"
+  },
+  {
+   "name": "Vieux Moulin gondola, bottom station",
+   "lat": 45.2884,
+   "lon": 6.90385,
+   "floors": 2,
+   "wall": "#8a4a35",
+   "roof": "gable",
+   "roofc": "#a9a59d",
+   "style": "timber"
+  },
+  {
+   "name": "Girarde chair, bottom station",
+   "lat": 45.27382,
+   "lon": 6.81704,
+   "floors": 2,
+   "wall": "#a8682f",
+   "roof": "gable",
+   "roofc": "#5c5049",
+   "style": "timber"
+  },
+  {
+   "name": "Termignon, residence by the Girarde chair",
+   "lat": 45.27429,
+   "lon": 6.81764,
+   "floors": 5,
+   "wall": "#a5552f",
+   "roof": "gable",
+   "roofc": "#b98a66",
+   "style": "balcony"
+  },
+  {
+   "name": "Termignon, residence by the Girarde chair, west part",
+   "lat": 45.27429,
+   "lon": 6.81743,
+   "floors": 4,
+   "wall": "#a5552f",
+   "roof": "gable",
+   "roofc": "#b98a66",
+   "style": "balcony"
+  },
+  {
+   "name": "Aussois, ski pass and ski school chalet",
+   "lat": 45.23225,
+   "lon": 6.74046,
+   "floors": 2,
+   "wall": "#d9cdb3",
+   "roof": "gable",
+   "roofc": "#a7a29a",
+   "style": "timber"
+  },
+  {
+   "name": "Le Montana, Aussois",
+   "lat": 45.24834,
+   "lon": 6.73451,
+   "floors": 2,
+   "wall": "#6b4a35",
+   "roof": "gable",
+   "roofc": "#8c8983",
+   "style": "timber"
+  },
+  {
+   "name": "Valfréjus, residence with the blue roof by the Charmasson chair",
+   "lat": 45.17603,
+   "lon": 6.65656,
+   "floors": 5,
+   "wall": "#ddd0b5",
+   "roof": "gable",
+   "roofc": "#3f6f9c",
+   "style": "balcony"
+  },
+  {
+   "name": "Lanslebourg, the old church (Espace baroque)",
+   "church": true,
+   "lat": 45.28571,
+   "lon": 6.87527,
+   "wall": "#ddd2bb",
+   "roofc": "#8d6f58",
+   "eaves": 8,
+   "pitch": 0.7,
+   "towers": [
+    {
+     "w": 5,
+     "h": 19,
+     "cap": "spire",
+     "caph": 13,
+     "capc": "#a08f77",
+     "lat": 45.28566,
+     "lon": 6.87519
+    }
+   ]
+  },
+  {
+   "name": "Aussois, Notre-Dame de l'Assomption",
+   "church": true,
+   "lat": 45.22742,
+   "lon": 6.74206,
+   "wall": "#d6cbb4",
+   "roofc": "#8f8d87",
+   "eaves": 9,
+   "pitch": 0.7,
+   "towers": [
+    {
+     "w": 5,
+     "h": 20,
+     "cap": "spire",
+     "caph": 12,
+     "capc": "#6e757c",
+     "lat": 45.22737,
+     "lon": 6.74222
+    }
+   ]
+  }
+ ]
+}

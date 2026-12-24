@@ -1,0 +1,65 @@
+{
+ "_about": "Facades seen on photos. Sources: data-sources/research/it/out/presolana.json",
+ "houses": [
+  {
+   "name": "Residence Le Baite, Plan di Montecampione",
+   "lat": 45.8379,
+   "lon": 10.2385,
+   "floors": 4,
+   "wall": "#b8733a",
+   "roof": "gable",
+   "roofc": "#453b35",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Baita Termen",
+   "lat": 45.88275,
+   "lon": 10.09442,
+   "floors": 2,
+   "wall": "#a58d6f",
+   "roof": "hip",
+   "roofc": "#4a3d35",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Chalet dell'Aquila",
+   "lat": 45.9686,
+   "lon": 10.03927,
+   "floors": 2,
+   "wall": "#6b5f50",
+   "roof": "gable",
+   "roofc": "#6f6a64",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Baita Cima Bianca",
+   "lat": 45.97118,
+   "lon": 10.04207,
+   "floors": 2,
+   "wall": "#5d4634",
+   "roof": "gable",
+   "roofc": "#5a5048",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Rifugio Pian de la Palù",
+   "lat": 45.87548,
+   "lon": 10.0894,
+   "floors": 2,
+   "wall": "#6e5a48",
+   "roof": "hip",
+   "roofc": "#4a443e",
+   "style": "glass",
+   "tower": null,
+   "bays": 0
+  }
+ ]
+}

@@ -23,6 +23,7 @@ data-sources/universe/planet/*.json
 data-sources/osm/*.pbf
 data-sources/pyenv/
 data-sources/osm/fr/
+data-sources/osm/it/
 # logs of the bakes and trial planets, not yet in the app
 data-sources/*.log
 data-sources/osm/*.log

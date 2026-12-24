@@ -1,0 +1,461 @@
+{
+ "_about": "What was found by hand about Livigno (winter 2026/27). Sources: data-sources/research/it/out/livigno.json",
+ "lifts": {
+  "Mottolino Gondola (3)": {
+   "he": "מוטולינו",
+   "seats": 10,
+   "colour": "#1b2029",
+   "station": [
+    "stationBox",
+    "#5b4f47"
+   ]
+  },
+  "Carosello 3000 I (11)": {
+   "he": "קרוזלו 3000 א'",
+   "seats": 10,
+   "colour": "#2a2320"
+  },
+  "Carosello 3000 II (12)": {
+   "he": "קרוזלו 3000 ב'",
+   "seats": 10,
+   "colour": "#2a2320"
+  },
+  "Livigno-Tagliede (25)": {
+   "he": "ליביניו–טליידה",
+   "colour": "#e5a619"
+  },
+  "Tagliede - Costaccia (27)": {
+   "he": "טליידה–קוסטאצ'ה",
+   "colour": "#e5a619"
+  },
+  "Cassana (30)": {
+   "he": "קסאנה",
+   "colour": "#2c7cc9"
+  },
+  "Monte Sponda (5)": {
+   "he": "מונטה ספונדה",
+   "colour": "#1d2129"
+  },
+  "Valfin Monte della Neve (4)": {
+   "he": "ואלפין–מונטה דלה נווה",
+   "colour": "#b9bdc3"
+  },
+  "Valandrea - Vetta (28)": {
+   "he": "ואלאנדרה–וטה",
+   "colour": "#262b30"
+  },
+  "Alta Vista (16)": {
+   "he": "אלטה ויסטה",
+   "kind": "bubble",
+   "seats": 6,
+   "bubble": true
+  },
+  "Blesaccia I (15)": {
+   "he": "בלסאצ'ה"
+  },
+  "Fontane Vetta (19)": {
+   "he": "פונטאנה–וטה"
+  },
+  "Teola Pianoni Bassi (1)": {
+   "he": "טאולה–פיאנוני באסי",
+   "colour": "#8f8d97"
+  },
+  "Yepi Lift (7)": {
+   "he": "ייפי – פאסו ד'איירה"
+  },
+  "Federia (14)": {
+   "he": "פדריה",
+   "colour": "#cfcfd1"
+  },
+  "Trepalle (8)": {
+   "he": "טרפאלה",
+   "colour": "#dcd8cd"
+  },
+  "Botarel (29a)": {
+   "he": "בוטארל",
+   "colour": "#2a78d0"
+  },
+  "Campo Scuola (23)": {
+   "he": "קמפו סקואולה"
+  },
+  "San Rocco (17a)": {
+   "he": "סן רוקו"
+  },
+  "San Rocco (17b)": {
+   "he": "סן רוקו"
+  },
+  "Baby Lac Salin (13)": {
+   "he": "בייבי לאק סאלין"
+  },
+  "Planon Skilift (2)": {
+   "he": "פלאנון"
+  },
+  "Pian della Volpe (22)": {
+   "he": "פיאן דלה וולפה"
+  },
+  "Doss (18)": {
+   "he": "דוס"
+  },
+  "Amerikan (10)": {
+   "he": "אמריקן"
+  },
+  "Easy Lift (6)": {
+   "he": "איזי ליפט"
+  },
+  "Valandrea (29b)": {
+   "he": "ואלאנדרה"
+  },
+  "Palipert (9)": {
+   "he": "פאליפרט"
+  },
+  "Mini Lift Scuola (24)": {
+   "he": "מיני ליפט"
+  },
+  "Sciovia del Sole (21)": {
+   "he": "דל סולה"
+  },
+  "Ski School Area (20)": {
+   "he": "סקי סקול"
+  }
+ },
+ "walls": [
+  "#e9e3d3",
+  "#e3d6ac",
+  "#d9d1c0",
+  "#4b3a31",
+  "#6a4733",
+  "#8a5638",
+  "#a9a79f",
+  "#efece4"
+ ],
+ "roofs": [
+  "#7f7b74",
+  "#6b6762",
+  "#918d86",
+  "#56524e",
+  "#7a6a5c"
+ ],
+ "palettes": [
+  {
+   "name": "Livigno centre – Via Plan",
+   "lat": 46.5392,
+   "lon": 10.1363,
+   "km": 0.35,
+   "walls": [
+    "#e9e3d3",
+    "#e3d6ac",
+    "#dcdae2",
+    "#b3b0a6",
+    "#4b3a31",
+    "#8a4a32",
+    "#efece4"
+   ],
+   "roofs": [
+    "#7f7b74",
+    "#6b6762",
+    "#918d86"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Santa Maria – Ostaria",
+   "lat": 46.5462,
+   "lon": 10.1392,
+   "km": 0.4,
+   "walls": [
+    "#e9e6df",
+    "#e3d6ac",
+    "#5e3f2b",
+    "#6a4733",
+    "#8f6a42",
+    "#d9d1c0"
+   ],
+   "roofs": [
+    "#7f7b74",
+    "#8c877f",
+    "#5d5853"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "San Rocco",
+   "lat": 46.524,
+   "lon": 10.1264,
+   "km": 0.45,
+   "walls": [
+    "#e6dccb",
+    "#b46a3c",
+    "#b5a58e",
+    "#5a4232",
+    "#8a5638",
+    "#efece4"
+   ],
+   "roofs": [
+    "#7f7b74",
+    "#6b6762",
+    "#918d86"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Teola",
+   "lat": 46.532,
+   "lon": 10.1395,
+   "km": 0.45,
+   "walls": [
+    "#4b3a31",
+    "#5f4433",
+    "#ece8dc",
+    "#ebe3ad",
+    "#7c5238",
+    "#dcd0bd"
+   ],
+   "roofs": [
+    "#7d756b",
+    "#6b6762",
+    "#8c877f"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Trepalle",
+   "lat": 46.5266,
+   "lon": 10.1762,
+   "km": 0.5,
+   "walls": [
+    "#e9e6df",
+    "#d9d1c0",
+    "#5f4433",
+    "#7c5238"
+   ],
+   "roofs": [
+    "#7f7b74",
+    "#6b6762"
+   ],
+   "style": "balcony"
+  }
+ ],
+ "places": [
+  {
+   "name": "Mottolino",
+   "he": "מוטולינו 2400",
+   "kind": "landmark",
+   "lat": 46.5281,
+   "lon": 10.1628
+  },
+  {
+   "name": "M'eating Point",
+   "he": "מיטינג פוינט – מוטולינו",
+   "kind": "food",
+   "lat": 46.52776,
+   "lon": 10.16318
+  },
+  {
+   "name": "Camanel di Planon",
+   "he": "קאמאנל די פלאנון",
+   "kind": "food",
+   "lat": 46.5229,
+   "lon": 10.15018
+  },
+  {
+   "name": "Kosmo",
+   "he": "קוסמו – בסיס מוטולינו",
+   "kind": "food",
+   "lat": 46.53774,
+   "lon": 10.14265
+  },
+  {
+   "name": "Stalet",
+   "he": "סטאלט – אפרה סקי",
+   "kind": "food",
+   "lat": 46.5214,
+   "lon": 10.12326
+  },
+  {
+   "name": "Ristoro Carosello 3000",
+   "he": "מסעדת קרוזלו 3000",
+   "kind": "food",
+   "lat": 46.51663,
+   "lon": 10.0883
+  },
+  {
+   "name": "Costaccia",
+   "he": "קוסטאצ'ה 2360",
+   "kind": "food",
+   "lat": 46.54286,
+   "lon": 10.11678
+  },
+  {
+   "name": "Tea da Borch",
+   "he": "טאה דה בורק",
+   "kind": "food",
+   "lat": 46.52163,
+   "lon": 10.11938
+  },
+  {
+   "name": "Camana Veglia",
+   "he": "קאמאנה וליה",
+   "kind": "food",
+   "lat": 46.54757,
+   "lon": 10.13926
+  },
+  {
+   "name": "Olympic Livigno Snowpark",
+   "he": "הסנופארק האולימפי של ליביניו",
+   "kind": "landmark",
+   "lat": 46.5384,
+   "lon": 10.1452
+  },
+  {
+   "name": "Aquagranda",
+   "he": "אקווה גראנדה – בריכות וספא",
+   "kind": "landmark",
+   "lat": 46.55461,
+   "lon": 10.14331
+  },
+  {
+   "name": "Lago di Livigno",
+   "he": "אגם ליביניו",
+   "kind": "landmark",
+   "lat": 46.553,
+   "lon": 10.164
+  },
+  {
+   "name": "Cacciabombardiere di Mottolino",
+   "he": "מטוס הקרב של מוטולינו",
+   "kind": "landmark",
+   "lat": 46.53224,
+   "lon": 10.16171
+  },
+  {
+   "name": "Passo d'Eira",
+   "he": "פאסו ד'איירה 2210",
+   "kind": "landmark",
+   "lat": 46.53785,
+   "lon": 10.1663
+  },
+  {
+   "name": "Chiesa di Sant'Antonio",
+   "he": "כנסיית סנט אנטוניו",
+   "kind": "landmark",
+   "lat": 46.53827,
+   "lon": 10.13563
+  },
+  {
+   "name": "Chiesa di San Rocco",
+   "he": "כנסיית סן רוקו",
+   "kind": "landmark",
+   "lat": 46.52419,
+   "lon": 10.12674
+  },
+  {
+   "name": "Chiesa di Santa Maria Nascente",
+   "he": "כנסיית סנטה מריה",
+   "kind": "landmark",
+   "lat": 46.5449,
+   "lon": 10.14165
+  },
+  {
+   "name": "Mus! Museo di Livigno e Trepalle",
+   "he": "מוזיאון ליביניו",
+   "kind": "landmark",
+   "lat": 46.54661,
+   "lon": 10.13837
+  },
+  {
+   "name": "Via Plan",
+   "he": "ויה פלאן – רחוב הקניות הפטור ממס",
+   "kind": "landmark",
+   "lat": 46.5402,
+   "lon": 10.1367
+  },
+  {
+   "name": "Monte della Neve",
+   "he": "מונטה דלה נווה 2785",
+   "kind": "peak",
+   "lat": 46.50894,
+   "lon": 10.14934
+  },
+  {
+   "name": "Vetta Blesaccia",
+   "he": "בלסאצ'ה 2797",
+   "kind": "peak",
+   "lat": 46.52615,
+   "lon": 10.0908
+  },
+  {
+   "name": "Cima Lac Salin",
+   "he": "לאק סאלין 2795",
+   "kind": "peak",
+   "lat": 46.51775,
+   "lon": 10.0871
+  },
+  {
+   "name": "Monte Sponda",
+   "he": "מונטה ספונדה 2576",
+   "kind": "peak",
+   "lat": 46.51721,
+   "lon": 10.15979
+  }
+ ],
+ "parts": [
+  {
+   "name": "Carosello 3000",
+   "he": "קרוזלו 3000",
+   "lat": 46.519,
+   "lon": 10.103,
+   "km": 5,
+   "also": [
+    "San Rocco",
+    "סן רוקו"
+   ]
+  },
+  {
+   "name": "Mottolino",
+   "he": "מוטולינו",
+   "lat": 46.525,
+   "lon": 10.156,
+   "km": 5,
+   "also": [
+    "Trepalle",
+    "Passo d'Eira",
+    "טרפאלה"
+   ]
+  },
+  {
+   "name": "Sitas – Costaccia",
+   "he": "קוסטאצ'ה – סיטאס",
+   "lat": 46.543,
+   "lon": 10.121,
+   "km": 4,
+   "also": [
+    "Sitas",
+    "Cassana",
+    "סיטאס"
+   ]
+  }
+ ],
+ "he": {
+  "Livigno": "ליביניו",
+  "Trepalle": "טרפאלה",
+  "San Rocco": "סן רוקו",
+  "Sant'Antonio": "סנט אנטוניו",
+  "Santa Maria": "סנטה מריה",
+  "Teola": "טאולה",
+  "Eira": "איירה",
+  "Ostaria": "אוסטריה",
+  "Rasia": "ראזיה",
+  "Florin": "פלורין"
+ },
+ "crowds": [
+  {
+   "lat": 46.52106,
+   "lon": 10.12314,
+   "heading": 180,
+   "w": 0.018,
+   "d": 0.01,
+   "n": 85,
+   "party": true
+  }
+ ]
+}

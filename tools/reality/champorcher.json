@@ -1,0 +1,127 @@
+{
+ "_about": "What was found by hand about Champorcher, winter 2026/27. Sources: data-sources/research/it/out/champorcher.json",
+ "lifts": {
+  "Cimetta Rossa": {
+   "he": "צ'ימטה רוסה"
+  },
+  "Chardonney - Laris": {
+   "he": "שרדונה – לריס",
+   "seats": 6,
+   "colour": "#7c1f2a"
+  },
+  "Laris": {
+   "he": "לריס"
+  },
+  "Madeleine": {
+   "he": "מדלן"
+  },
+  "Baby Laris": {
+   "he": "בייבי לריס"
+  },
+  "Tapis Roulant": {
+   "he": "המסוע של לריס"
+  },
+  "Snow Park": {
+   "he": "המסוע של הסנופארק"
+  }
+ },
+ "walls": [
+  "#e9e5da",
+  "#8f8a80",
+  "#a39b8d",
+  "#5f4333",
+  "#d8c9a8"
+ ],
+ "roofs": [
+  "#8b8985",
+  "#77736d",
+  "#6a5a4c"
+ ],
+ "palettes": [
+  {
+   "name": "Champorcher",
+   "lat": 45.6228,
+   "lon": 7.6215,
+   "km": 0.5,
+   "walls": [
+    "#e9e5da",
+    "#8f8a80",
+    "#a39b8d",
+    "#5f4333"
+   ],
+   "roofs": [
+    "#8b8985",
+    "#77736d"
+   ],
+   "style": "balcony"
+  }
+ ],
+ "places": [
+  {
+   "name": "Bar le Foyer",
+   "he": "לה פואייה",
+   "kind": "food",
+   "lat": 45.62207,
+   "lon": 7.61596
+  },
+  {
+   "name": "Rifugio Dondena",
+   "he": "ריפוג'ו דונדנה",
+   "kind": "food",
+   "lat": 45.61208,
+   "lon": 7.5515
+  },
+  {
+   "name": "San Nicola, Champorcher",
+   "he": "כנסיית סן ניקולה",
+   "kind": "landmark",
+   "lat": 45.62295,
+   "lon": 7.62308
+  },
+  {
+   "name": "Castello di Champorcher",
+   "he": "מגדל הטירה של שמפורשה",
+   "kind": "landmark",
+   "lat": 45.62307,
+   "lon": 7.62253
+  },
+  {
+   "name": "Bec Raty centrale",
+   "he": "בק רטי 2398",
+   "kind": "peak",
+   "lat": 45.62089,
+   "lon": 7.57106
+  },
+  {
+   "name": "Cima Rousse",
+   "he": "צ'ימה רוס 2566",
+   "kind": "peak",
+   "lat": 45.60038,
+   "lon": 7.56415
+  },
+  {
+   "name": "Bec de Laris",
+   "he": "בק דה לריס 2427",
+   "kind": "peak",
+   "lat": 45.60003,
+   "lon": 7.58525
+  },
+  {
+   "name": "Pointe Champchévry",
+   "he": "פואנט שאנשברי 2213",
+   "kind": "peak",
+   "lat": 45.60899,
+   "lon": 7.6001
+  }
+ ],
+ "he": {
+  "Champorcher": "שמפורשה",
+  "Le Chardonney": "לה שרדונה",
+  "Le Château": "לה שאטו",
+  "Frumire": "פרומיר",
+  "Raty": "רטי",
+  "Vercoche": "ורקוש",
+  "Le Coulin": "לה קולן",
+  "Dondena": "דונדנה"
+ }
+}

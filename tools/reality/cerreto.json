@@ -1,0 +1,159 @@
+{
+ "_about": "What was found by hand about Cerreto Laghi and Ventasso (winter 2026/27). Sources: data-sources/research/it/out/cerreto.json",
+ "lifts": {
+  "Seggiovia Alfa Lago-Piella": {
+   "he": "לאגו – פיילה",
+   "seats": 4,
+   "bubble": false
+  },
+  "Seggiovia \"Alfa\" La Nuda": {
+   "he": "לה נודה",
+   "seats": 3,
+   "bubble": false
+  },
+  "Lago del Ventasso": {
+   "he": "לאגו דל ונטאסו"
+  },
+  "Campo scuola": {
+   "he": "קמפו סקואולה"
+  }
+ },
+ "walls": [
+  "#eeebe6",
+  "#d9d4ca",
+  "#8d8a86",
+  "#5a4638",
+  "#c9b79a"
+ ],
+ "roofs": [
+  "#77767a",
+  "#8a6a5c",
+  "#b8644e",
+  "#a8433c",
+  "#8f8a84"
+ ],
+ "palettes": [
+  {
+   "name": "Cerreto Laghi",
+   "lat": 44.2976,
+   "lon": 10.244,
+   "km": 0.6,
+   "walls": [
+    "#eeebe6",
+    "#e3ded4",
+    "#8d8a86",
+    "#5a4638"
+   ],
+   "roofs": [
+    "#77767a",
+    "#8a6a5c",
+    "#b8644e",
+    "#8f8a84"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Ventasso Laghi",
+   "lat": 44.3855,
+   "lon": 10.2746,
+   "km": 0.35,
+   "walls": [
+    "#eeebe6",
+    "#d9d4ca",
+    "#c9b79a"
+   ],
+   "roofs": [
+    "#9a5a48",
+    "#a8644e",
+    "#8a6a5c"
+   ],
+   "style": "render"
+  }
+ ],
+ "he": {
+  "Cerreto Laghi": "צ'רטו לאגי",
+  "Ventasso Laghi": "ונטאסו לאגי"
+ },
+ "places": [
+  {
+   "name": "Lago Cerretano",
+   "he": "אגם צ'רטו",
+   "kind": "landmark",
+   "lat": 44.29702,
+   "lon": 10.24432
+  },
+  {
+   "name": "Monte La Nuda",
+   "he": "מונטה לה נודה",
+   "kind": "peak",
+   "lat": 44.28135,
+   "lon": 10.23736
+  },
+  {
+   "name": "Rifugio La Piella",
+   "he": "רפוג'ו לה פיילה",
+   "kind": "food",
+   "lat": 44.28746,
+   "lon": 10.23997
+  },
+  {
+   "name": "Palaghiaccio",
+   "he": "היכל הקרח של צ'רטו",
+   "kind": "landmark",
+   "lat": 44.29875,
+   "lon": 10.23798
+  },
+  {
+   "name": "Hotel Cristallo",
+   "he": "הוטל קריסטאלו",
+   "kind": "landmark",
+   "lat": 44.29663,
+   "lon": 10.24541
+  },
+  {
+   "name": "Passo del Cerreto",
+   "he": "פאסו דל צ'רטו",
+   "kind": "landmark",
+   "lat": 44.30408,
+   "lon": 10.21713
+  },
+  {
+   "name": "Lago Calamone",
+   "he": "לאגו קאלאמונה",
+   "kind": "landmark",
+   "lat": 44.3821,
+   "lon": 10.28174
+  },
+  {
+   "name": "Rifugio Venusta",
+   "he": "רפוג'ו ונוסטה",
+   "kind": "food",
+   "lat": 44.38128,
+   "lon": 10.28163
+  }
+ ],
+ "parts": [
+  {
+   "name": "Cerreto Laghi",
+   "he": "צ'רטו לאגי",
+   "lat": 44.2925,
+   "lon": 10.242,
+   "km": 3,
+   "also": [
+    "Cerreto",
+    "צ'רטו"
+   ]
+  },
+  {
+   "name": "Ventasso Laghi",
+   "he": "ונטאסו לאגי",
+   "lat": 44.383,
+   "lon": 10.275,
+   "km": 3,
+   "also": [
+    "Ventasso",
+    "ונטאסו"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/campocatino.json)",
+ "houses": [
+  {
+   "name": "Long hotel of Campocatino",
+   "lat": 41.83468,
+   "lon": 13.33775,
+   "floors": 3,
+   "wall": "#e9d9a6",
+   "roof": "gable",
+   "roofc": "#c0625a",
+   "style": "render",
+   "bays": 0
+  }
+ ]
+}

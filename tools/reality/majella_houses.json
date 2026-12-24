@@ -1,0 +1,27 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/majella.json)",
+ "houses": [
+  {
+   "name": "Rifugio Guado di Coccia",
+   "lat": 42.00294,
+   "lon": 14.08453,
+   "floors": 2,
+   "wall": "#d9d5cb",
+   "roof": "gable",
+   "roofc": "#b86a4c",
+   "style": "render",
+   "bays": 0
+  },
+  {
+   "name": "Hotel Passo San Leonardo",
+   "lat": 42.07264,
+   "lon": 14.02984,
+   "floors": 3,
+   "wall": "#e9e7e1",
+   "roof": "hip",
+   "roofc": "#a44a42",
+   "style": "render",
+   "bays": 0
+  }
+ ]
+}

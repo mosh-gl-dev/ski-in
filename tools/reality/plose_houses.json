@@ -1,0 +1,119 @@
+{
+ "_about": "Facades seen on photos; sources in data-sources/research/it/out/plose.json",
+ "houses": [
+  {
+   "name": "Forestis tower east",
+   "lat": 46.6758,
+   "lon": 11.70901,
+   "floors": 8,
+   "wall": "#4a352a",
+   "roof": "flat",
+   "roofc": "#7c766e",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Forestis tower middle",
+   "lat": 46.67569,
+   "lon": 11.70871,
+   "floors": 10,
+   "wall": "#4a352a",
+   "roof": "flat",
+   "roofc": "#7c766e",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Forestis tower west",
+   "lat": 46.6755,
+   "lon": 11.70844,
+   "floors": 8,
+   "wall": "#4a352a",
+   "roof": "flat",
+   "roofc": "#7c766e",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "My Arbor",
+   "lat": 46.7033,
+   "lon": 11.68368,
+   "floors": 5,
+   "wall": "#8a6a4c",
+   "roof": "flat",
+   "roofc": "#5c5a57",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Santre",
+   "lat": 46.6993,
+   "lon": 11.6737,
+   "floors": 4,
+   "wall": "#54463a",
+   "roof": "flat",
+   "roofc": "#6b675f",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Plosehütte",
+   "lat": 46.69499,
+   "lon": 11.7321,
+   "floors": 2,
+   "wall": "#d9d0bb",
+   "roof": "gable",
+   "roofc": "#6e4a41",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "St. Johann in Ranui",
+   "church": true,
+   "lat": 46.63505,
+   "lon": 11.7243,
+   "wall": "#f2eee6",
+   "roofc": "#4c4a48",
+   "eaves": 5,
+   "pitch": 1.2,
+   "towers": [
+    {
+     "w": 2.4,
+     "h": 11,
+     "cap": "onion",
+     "caph": 6,
+     "capc": "#26272a",
+     "lat": 46.63508,
+     "lon": 11.72425
+    }
+   ]
+  },
+  {
+   "name": "St. Magdalena",
+   "church": true,
+   "lat": 46.64473,
+   "lon": 11.7193,
+   "wall": "#e6dfcf",
+   "roofc": "#85817a",
+   "eaves": 8,
+   "pitch": 1.3,
+   "towers": [
+    {
+     "w": 4.5,
+     "h": 18,
+     "cap": "spire",
+     "caph": 11,
+     "capc": "#7b776f",
+     "lat": 46.64479,
+     "lon": 11.71938
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "_about": "Valberg, Beuil-Les Launes and Roubion-Les Buisses: facades, churches and the mirror dome seen on photos; piste map of 2026/27. Sources: data-sources/research/fr/out/valberg.json",
+ "houses": [
+  {
+   "name": "Office de tourisme / Coeur de Station",
+   "lat": 44.09556,
+   "lon": 6.93043,
+   "floors": 4,
+   "wall": "#b0703a",
+   "roof": "flat",
+   "roofc": "#b8b4a8",
+   "style": "balcony"
+  },
+  {
+   "name": "Tower block of Valberg",
+   "lat": 44.09615,
+   "lon": 6.92933,
+   "floors": 11,
+   "wall": "#8b5a48",
+   "roof": "flat",
+   "roofc": "#b8bcbe",
+   "style": "balcony"
+  },
+  {
+   "name": "Église Saint-Jean-Baptiste, Beuil",
+   "church": true,
+   "lat": 44.094,
+   "lon": 6.99058,
+   "wall": "#a39274",
+   "roofc": "#a39a88",
+   "eaves": 8,
+   "pitch": 0.9,
+   "towers": [
+    {
+     "w": 4,
+     "h": 17,
+     "cap": "spire",
+     "caph": 7,
+     "capc": "#8f8a78",
+     "lat": 44.09404,
+     "lon": 6.99047
+    }
+   ]
+  },
+  {
+   "name": "Église Notre-Dame-du-Mont-Carmel, Roubion",
+   "church": true,
+   "lat": 44.09311,
+   "lon": 7.0516,
+   "wall": "#a3957e",
+   "roofc": "#b5ada0",
+   "eaves": 10,
+   "pitch": 0.6,
+   "towers": [
+    {
+     "w": 5,
+     "h": 22,
+     "cap": "flat",
+     "caph": 1,
+     "capc": "#a3957e",
+     "lat": 44.09304,
+     "lon": 7.05145
+    }
+   ]
+  }
+ ]
+}

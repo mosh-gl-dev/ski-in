@@ -1,0 +1,29 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/cerreto.json); points inside the outlines of OpenStreetMap / on the aerial.",
+ "houses": [
+  {
+   "name": "Hotel Cristallo",
+   "lat": 44.29663,
+   "lon": 10.24541,
+   "floors": 5,
+   "wall": "#eeebe6",
+   "roof": "flat",
+   "roofc": "#77767a",
+   "style": "balcony",
+   "tower": null,
+   "bays": 9
+  },
+  {
+   "name": "Rifugio La Piella",
+   "lat": 44.28746,
+   "lon": 10.23997,
+   "floors": 3,
+   "wall": "#5a4638",
+   "roof": "gable",
+   "roofc": "#b8644e",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  }
+ ]
+}

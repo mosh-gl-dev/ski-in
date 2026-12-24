@@ -1,0 +1,145 @@
+{
+ "_about": "What was found by hand about Prali, winter 2026/27. Sources: data-sources/research/it/out/prali.json",
+ "lifts": {
+  "Pian dell'Alpet": {
+   "he": "פיאן דל אלפט",
+   "kind": "double",
+   "seats": 2,
+   "colour": "#2a4fae"
+  },
+  "Ciatlet": {
+   "he": "צ'אטלט"
+  },
+  "Bric Rond": {
+   "he": "בריק רונד",
+   "kind": "double",
+   "seats": 2,
+   "colour": "#2a4fae"
+  },
+  "Baby Ghigo": {
+   "he": "בייבי גיגו"
+  }
+ },
+ "walls": [
+  "#e0c48a",
+  "#f1ede4",
+  "#8d8170",
+  "#c9a052",
+  "#6f4a34",
+  "#b9a88c"
+ ],
+ "roofs": [
+  "#8f8b82",
+  "#a19d94",
+  "#6b5a4c",
+  "#7a4a3c"
+ ],
+ "palettes": [
+  {
+   "name": "Ghigo di Prali",
+   "lat": 44.8892,
+   "lon": 7.049,
+   "km": 0.35,
+   "walls": [
+    "#e0c48a",
+    "#f1ede4",
+    "#8d8170",
+    "#b9a88c",
+    "#c98f5a"
+   ],
+   "roofs": [
+    "#8f8b82",
+    "#a19d94",
+    "#6b5a4c"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Malzat",
+   "lat": 44.8835,
+   "lon": 7.0445,
+   "km": 0.3,
+   "walls": [
+    "#8d8170",
+    "#6f4a34",
+    "#e8dfcc"
+   ],
+   "roofs": [
+    "#8f8b82",
+    "#7a7268"
+   ],
+   "style": "timber"
+  }
+ ],
+ "places": [
+  {
+   "name": "La Capannina",
+   "he": "לה קפנינה 2230",
+   "kind": "food",
+   "lat": 44.87378,
+   "lon": 7.06202
+  },
+  {
+   "name": "Agape Centro Ecumenico",
+   "he": "אגאפה",
+   "kind": "landmark",
+   "lat": 44.89242,
+   "lon": 7.05413
+  },
+  {
+   "name": "Museo Valdese",
+   "he": "המוזאון הוולדנזי",
+   "kind": "landmark",
+   "lat": 44.88858,
+   "lon": 7.04941
+  },
+  {
+   "name": "Hotel Salei",
+   "he": "מלון סליי",
+   "kind": "landmark",
+   "lat": 44.88885,
+   "lon": 7.04864
+  },
+  {
+   "name": "Albergo Miramonti",
+   "he": "מירמונטי",
+   "kind": "food",
+   "lat": 44.88389,
+   "lon": 7.04462
+  },
+  {
+   "name": "Cappello d'Envie",
+   "he": "קפלו ד'אנבי 2638",
+   "kind": "peak",
+   "lat": 44.87112,
+   "lon": 7.07377
+  },
+  {
+   "name": "13 Laghi",
+   "he": "13 האגמים",
+   "kind": "landmark",
+   "lat": 44.86456,
+   "lon": 7.07612
+  }
+ ],
+ "he": {
+  "Prali / Prâl": "פראלי",
+  "Ghigo di Prali / lî Guiggou": "גיגו",
+  "Malzat": "מלצאט",
+  "Giordano": "ג'ורדנו",
+  "Orgiere": "אורג'רה",
+  "Pomieri": "פומיירי",
+  "Cugno": "קוניו"
+ },
+ "crowds": [
+  {
+   "lat": 44.87372,
+   "lon": 7.06185,
+   "heading": 270,
+   "w": 0.012,
+   "d": 0.012,
+   "n": 45,
+   "party": true
+  }
+ ]
+}

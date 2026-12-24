@@ -1,0 +1,29 @@
+{
+ "_about": "Facades seen on photos; sources in data-sources/research/it/out/san_domenico.json",
+ "houses": [
+  {
+   "name": "Rifugio 2000",
+   "lat": 46.26011,
+   "lon": 8.19425,
+   "floors": 2,
+   "wall": "#3c2c26",
+   "roof": "gable",
+   "roofc": "#3a3838",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Albergo Cuccini",
+   "lat": 46.24881,
+   "lon": 8.19321,
+   "floors": 4,
+   "wall": "#7a3b28",
+   "roof": "gable",
+   "roofc": "#b5563f",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  }
+ ]
+}

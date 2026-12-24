@@ -1,0 +1,83 @@
+{
+ "_about": "Facades and churches seen on photos. Sources: data-sources/research/it/out/tarvisio.json",
+ "houses": [
+  {
+   "name": "Santuario del Monte Lussari",
+   "church": true,
+   "lat": 46.48053,
+   "lon": 13.5228,
+   "wall": "#f0efeb",
+   "roofc": "#7d7b76",
+   "eaves": 6,
+   "pitch": 0.9,
+   "towers": [
+    {
+     "w": 5,
+     "h": 17,
+     "cap": "pyramid",
+     "caph": 8,
+     "capc": "#7d7b76",
+     "lat": 46.48046,
+     "lon": 13.52296
+    }
+   ]
+  },
+  {
+   "name": "Chiesa dei Santi Pietro e Paolo, Tarvisio",
+   "church": true,
+   "lat": 46.50497,
+   "lon": 13.57864,
+   "wall": "#e2c98a",
+   "roofc": "#54504d",
+   "eaves": 9,
+   "pitch": 1.2,
+   "towers": [
+    {
+     "w": 6,
+     "h": 24,
+     "cap": "onion",
+     "caph": 17,
+     "capc": "#5e3b31",
+     "lat": 46.50494,
+     "lon": 13.57891
+    }
+   ]
+  },
+  {
+   "name": "Rifugio Locanda al Convento",
+   "lat": 46.48073,
+   "lon": 13.52207,
+   "floors": 3,
+   "wall": "#f0efeb",
+   "roof": "gable",
+   "roofc": "#7d7b76",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Rifugio Monte Lussari",
+   "lat": 46.48012,
+   "lon": 13.52278,
+   "floors": 3,
+   "wall": "#f0efeb",
+   "roof": "gable",
+   "roofc": "#7d7b76",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "First house of the Lussari village",
+   "lat": 46.48102,
+   "lon": 13.52155,
+   "floors": 3,
+   "wall": "#f0efeb",
+   "roof": "hip",
+   "roofc": "#7d7b76",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  }
+ ]
+}

@@ -1,0 +1,1084 @@
+{
+ "key": "monterosa",
+ "id": "7d817f8a1426",
+ "title": "Monterosa Ski (Champoluc – Gressoney – Alagna – Brusson)",
+ "he": "מונטה רוזה סקי (שמפולוק – גרסונה – אלניה)",
+ "km": 104.8,
+ "also": [
+  "Monterosa Ski",
+  "Antagnod",
+  "Brusson",
+  "Gressoney-Saint-Jean",
+  "Colle di Joux",
+  "מונטה רוזה סקי",
+  "Champoluc",
+  "Gressoney",
+  "Gressoney-La-Trinité",
+  "Alagna",
+  "Alagna Valsesia",
+  "Ayas",
+  "Frachey",
+  "Stafal",
+  "Monte Rosa"
+ ],
+ "villages": [],
+ "web": "https://monterosaski.eu/en",
+ "middle": [
+  45.8165,
+  7.80674
+ ],
+ "heights_m": [
+  1201,
+  3267.5
+ ],
+ "box": {
+  "south": 45.7425,
+  "north": 45.8905,
+  "west": 7.672,
+  "east": 7.9414
+ },
+ "lifts": [
+  {
+   "name": "Pianalunga - Cimalegna - Salati",
+   "ref": "30",
+   "type": "cable_car",
+   "seats": 100,
+   "bubble": null,
+   "status": "operating",
+   "m": 3000,
+   "from_m": 2041,
+   "to_m": 2970,
+   "a": [
+    45.86571,
+    7.90393
+   ],
+   "b": [
+    45.87797,
+    7.86946
+   ]
+  },
+  {
+   "name": "Gabiet - Passo dei Salati",
+   "ref": "25",
+   "type": "gondola",
+   "seats": 12,
+   "bubble": false,
+   "status": "operating",
+   "m": 2967,
+   "from_m": 2305,
+   "to_m": 2966,
+   "a": [
+    45.85545,
+    7.8449
+   ],
+   "b": [
+    45.87687,
+    7.86769
+   ]
+  },
+  {
+   "name": "Alagna - Pianalunga",
+   "ref": null,
+   "type": "gondola",
+   "seats": 8,
+   "bubble": false,
+   "status": "operating",
+   "m": 2816,
+   "from_m": 1207,
+   "to_m": 2041,
+   "a": [
+    45.85329,
+    7.93513
+   ],
+   "b": [
+    45.86548,
+    7.90329
+   ]
+  },
+  {
+   "name": "Stafal - Gabiet",
+   "ref": "20",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": false,
+   "status": "operating",
+   "m": 2535,
+   "from_m": 1821,
+   "to_m": 2315,
+   "a": [
+    45.85787,
+    7.812
+   ],
+   "b": [
+    45.85564,
+    7.84454
+   ]
+  },
+  {
+   "name": "Sant'Anna - Colle Betta",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 2284,
+   "from_m": 2172,
+   "to_m": 2719,
+   "a": [
+    45.85515,
+    7.8026
+   ],
+   "b": [
+    45.87006,
+    7.78236
+   ]
+  },
+  {
+   "name": "Champeille-Litteran",
+   "ref": "74",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1832,
+   "from_m": 1737,
+   "to_m": 2236,
+   "a": [
+    45.75955,
+    7.75223
+   ],
+   "b": [
+    45.77207,
+    7.76754
+   ]
+  },
+  {
+   "name": "Antagnod - Pian Pera",
+   "ref": "2",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1813,
+   "from_m": 1733,
+   "to_m": 2305,
+   "a": [
+    45.81948,
+    7.69298
+   ],
+   "b": [
+    45.83073,
+    7.67608
+   ]
+  },
+  {
+   "name": "Cimalegna-Passo Salati",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1661,
+   "from_m": 2654,
+   "to_m": 3030,
+   "a": [
+    45.87155,
+    7.88664
+   ],
+   "b": [
+    45.87833,
+    7.86754
+   ]
+  },
+  {
+   "name": "Bettaforca",
+   "ref": "16",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1555,
+   "from_m": 2295,
+   "to_m": 2700,
+   "a": [
+    45.86668,
+    7.76117
+   ],
+   "b": [
+    45.86984,
+    7.78071
+   ]
+  },
+  {
+   "name": "Funivia Passo dei Salati-Punta Indren",
+   "ref": null,
+   "type": "cable_car",
+   "seats": 60,
+   "bubble": null,
+   "status": "operating",
+   "m": 1549,
+   "from_m": 2963,
+   "to_m": 3268,
+   "a": [
+    45.87746,
+    7.86411
+   ],
+   "b": [
+    45.89051,
+    7.85717
+   ]
+  },
+  {
+   "name": "Bedemie - Seehorn",
+   "ref": "23",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 1418,
+   "from_m": 1905,
+   "to_m": 2387,
+   "a": [
+    45.84428,
+    7.82231
+   ],
+   "b": [
+    45.8491,
+    7.83925
+   ]
+  },
+  {
+   "name": "Alpe Mandria",
+   "ref": "15",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1401,
+   "from_m": 1975,
+   "to_m": 2449,
+   "a": [
+    45.8556,
+    7.74286
+   ],
+   "b": [
+    45.86012,
+    7.75973
+   ]
+  },
+  {
+   "name": "Crest - Alpe Ostafa III",
+   "ref": "11",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": false,
+   "status": "operating",
+   "m": 1345,
+   "from_m": 1978,
+   "to_m": 2428,
+   "a": [
+    45.83273,
+    7.74428
+   ],
+   "b": [
+    45.83455,
+    7.76143
+   ]
+  },
+  {
+   "name": "Punta Jolanda",
+   "ref": "24",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 1138,
+   "from_m": 1637,
+   "to_m": 2234,
+   "a": [
+    45.83192,
+    7.82331
+   ],
+   "b": [
+    45.84017,
+    7.83196
+   ]
+  },
+  {
+   "name": "Pianalunga - Bocchetta",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 1131,
+   "from_m": 2026,
+   "to_m": 2399,
+   "a": [
+    45.86515,
+    7.90554
+   ],
+   "b": [
+    45.87505,
+    7.90222
+   ]
+  },
+  {
+   "name": "Estoul - Palasinaz",
+   "ref": "73",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1105,
+   "from_m": 1833,
+   "to_m": 2120,
+   "a": [
+    45.7594,
+    7.76391
+   ],
+   "b": [
+    45.76932,
+    7.76457
+   ]
+  },
+  {
+   "name": "Champoluc - Crest",
+   "ref": null,
+   "type": "gondola",
+   "seats": 8,
+   "bubble": true,
+   "status": "operating",
+   "m": 1082,
+   "from_m": 1582,
+   "to_m": 1978,
+   "a": [
+    45.83661,
+    7.73149
+   ],
+   "b": [
+    45.83273,
+    7.74428
+   ]
+  },
+  {
+   "name": "Weissmatten",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 869,
+   "from_m": 1620,
+   "to_m": 2043,
+   "a": [
+    45.75524,
+    7.83017
+   ],
+   "b": [
+    45.74824,
+    7.82524
+   ]
+  },
+  {
+   "name": "Alpe Ostafa - Colle Sarezza II",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 802,
+   "from_m": 2412,
+   "to_m": 2702,
+   "a": [
+    45.83345,
+    7.76275
+   ],
+   "b": [
+    45.83879,
+    7.7697
+   ]
+  },
+  {
+   "name": "Weissmatten",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 692,
+   "from_m": 1369,
+   "to_m": 1620,
+   "a": [
+    45.76084,
+    7.83405
+   ],
+   "b": [
+    45.75524,
+    7.83017
+   ]
+  },
+  {
+   "name": "Stafal - Sant'Anna",
+   "ref": null,
+   "type": "cable_car",
+   "seats": 70,
+   "bubble": null,
+   "status": "operating",
+   "m": 662,
+   "from_m": 1822,
+   "to_m": 2171,
+   "a": [
+    45.85744,
+    7.81191
+   ],
+   "b": [
+    45.8554,
+    7.80389
+   ]
+  },
+  {
+   "name": "Boudin",
+   "ref": "1",
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 618,
+   "from_m": 1727,
+   "to_m": 1879,
+   "a": [
+    45.81803,
+    7.69069
+   ],
+   "b": [
+    45.82194,
+    7.68504
+   ]
+  },
+  {
+   "name": "Lago Ciarcerio - Belvedere",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 590,
+   "from_m": 2215,
+   "to_m": 2375,
+   "a": [
+    45.849,
+    7.75464
+   ],
+   "b": [
+    45.85371,
+    7.75813
+   ]
+  },
+  {
+   "name": "Ronken",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 490,
+   "from_m": 1375,
+   "to_m": 1468,
+   "a": [
+    45.76139,
+    7.83369
+   ],
+   "b": [
+    45.76116,
+    7.82738
+   ]
+  },
+  {
+   "name": "Lago Ciarcerio - Belvedere",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 447,
+   "from_m": 2215,
+   "to_m": 2311,
+   "a": [
+    45.849,
+    7.75464
+   ],
+   "b": [
+    45.84543,
+    7.752
+   ]
+  },
+  {
+   "name": "Gabiet - Lago",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": false,
+   "status": "operating",
+   "m": 378,
+   "from_m": 2305,
+   "to_m": 2390,
+   "a": [
+    45.85542,
+    7.84535
+   ],
+   "b": [
+    45.85246,
+    7.84773
+   ]
+  },
+  {
+   "name": "Wold 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 319,
+   "from_m": 1258,
+   "to_m": 1349,
+   "a": [
+    45.86589,
+    7.93792
+   ],
+   "b": [
+    45.86436,
+    7.9414
+   ]
+  },
+  {
+   "name": "Wold 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 317,
+   "from_m": 1259,
+   "to_m": 1351,
+   "a": [
+    45.86595,
+    7.93798
+   ],
+   "b": [
+    45.86442,
+    7.94143
+   ]
+  },
+  {
+   "name": "Moos",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 303,
+   "from_m": 1836,
+   "to_m": 1908,
+   "a": [
+    45.86093,
+    7.8128
+   ],
+   "b": [
+    45.85992,
+    7.80917
+   ]
+  },
+  {
+   "name": "Estoul Baby",
+   "ref": "71",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 248,
+   "from_m": 1832,
+   "to_m": 1882,
+   "a": [
+    45.75876,
+    7.76448
+   ],
+   "b": [
+    45.76024,
+    7.76686
+   ]
+  },
+  {
+   "name": "Funicolare Frachey-Alpe Ciarcerio",
+   "ref": null,
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 234,
+   "from_m": 1637,
+   "to_m": 1739,
+   "a": [
+    45.85485,
+    7.73402
+   ],
+   "b": [
+    45.85557,
+    7.73685
+   ]
+  },
+  {
+   "name": "Funicolare Frachey-Alpe Ciarcerio",
+   "ref": null,
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 220,
+   "from_m": 1835,
+   "to_m": 1967,
+   "a": [
+    45.85609,
+    7.739
+   ],
+   "b": [
+    45.85677,
+    7.74165
+   ]
+  },
+  {
+   "name": "Funicolare Frachey-Alpe Ciarcerio",
+   "ref": null,
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 176,
+   "from_m": 1739,
+   "to_m": 1835,
+   "a": [
+    45.85557,
+    7.73685
+   ],
+   "b": [
+    45.85609,
+    7.739
+   ]
+  },
+  {
+   "name": "Funicolare Frachey-Alpe Ciarcerio",
+   "ref": null,
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 176,
+   "from_m": 1835,
+   "to_m": 1739,
+   "a": [
+    45.85609,
+    7.739
+   ],
+   "b": [
+    45.85557,
+    7.73685
+   ]
+  },
+  {
+   "name": "Fontaney 2",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 138,
+   "from_m": 1975,
+   "to_m": 1998,
+   "a": [
+    45.83201,
+    7.74427
+   ],
+   "b": [
+    45.83153,
+    7.7459
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 126,
+   "from_m": 1374,
+   "to_m": 1389,
+   "a": [
+    45.76305,
+    7.8361
+   ],
+   "b": [
+    45.76271,
+    7.83764
+   ]
+  },
+  {
+   "name": "Tapis roulant",
+   "ref": "72",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 119,
+   "from_m": 1834,
+   "to_m": 1857,
+   "a": [
+    45.75922,
+    7.76424
+   ],
+   "b": [
+    45.75992,
+    7.76541
+   ]
+  },
+  {
+   "name": "Atagnod 2",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 115,
+   "from_m": 1773,
+   "to_m": 1792,
+   "a": [
+    45.82129,
+    7.69127
+   ],
+   "b": [
+    45.82218,
+    7.69051
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 103,
+   "from_m": 1377,
+   "to_m": 1390,
+   "a": [
+    45.76293,
+    7.83639
+   ],
+   "b": [
+    45.76265,
+    7.83765
+   ]
+  },
+  {
+   "name": "Pianalunga",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 87,
+   "from_m": 2027,
+   "to_m": 2028,
+   "a": [
+    45.86497,
+    7.90535
+   ],
+   "b": [
+    45.8652,
+    7.90427
+   ]
+  },
+  {
+   "name": "Tapis Roulant Sant'Anna 2",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 78,
+   "from_m": 2175,
+   "to_m": 2191,
+   "a": [
+    45.85586,
+    7.80282
+   ],
+   "b": [
+    45.85642,
+    7.80221
+   ]
+  },
+  {
+   "name": "Fontaney 1",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 74,
+   "from_m": 1965,
+   "to_m": 1975,
+   "a": [
+    45.83209,
+    7.74326
+   ],
+   "b": [
+    45.83222,
+    7.7442
+   ]
+  },
+  {
+   "name": "Tapis Roulant Sant'Anna 1",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 67,
+   "from_m": 2171,
+   "to_m": 2175,
+   "a": [
+    45.85534,
+    7.80317
+   ],
+   "b": [
+    45.85591,
+    7.80286
+   ]
+  },
+  {
+   "name": "Baby Ciarcerio",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 53,
+   "from_m": 1972,
+   "to_m": 1976,
+   "a": [
+    45.85607,
+    7.7424
+   ],
+   "b": [
+    45.85652,
+    7.74219
+   ]
+  },
+  {
+   "name": "Baby wold",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 52,
+   "from_m": 1257,
+   "to_m": 1261,
+   "a": [
+    45.86616,
+    7.93703
+   ],
+   "b": [
+    45.86654,
+    7.93743
+   ]
+  },
+  {
+   "name": "Atagnod 1",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 41,
+   "from_m": 1773,
+   "to_m": 1780,
+   "a": [
+    45.82118,
+    7.69098
+   ],
+   "b": [
+    45.8214,
+    7.69056
+   ]
+  },
+  {
+   "name": "Funicolare Frachey-Alpe Ciarcerio",
+   "ref": null,
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 37,
+   "from_m": 1622,
+   "to_m": 1633,
+   "a": [
+    45.85471,
+    7.73348
+   ],
+   "b": [
+    45.85483,
+    7.73394
+   ]
+  },
+  {
+   "name": "Funicolare Frachey-Alpe Ciarcerio",
+   "ref": null,
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 27,
+   "from_m": 1971,
+   "to_m": 1982,
+   "a": [
+    45.85681,
+    7.74178
+   ],
+   "b": [
+    45.85689,
+    7.7421
+   ]
+  },
+  {
+   "name": "Funicolare Frachey-Alpe Ciarcerio",
+   "ref": null,
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 10,
+   "from_m": 1967,
+   "to_m": 1971,
+   "a": [
+    45.85677,
+    7.74165
+   ],
+   "b": [
+    45.85681,
+    7.74178
+   ]
+  },
+  {
+   "name": "Funicolare Frachey-Alpe Ciarcerio",
+   "ref": null,
+   "type": "funicular",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 7,
+   "from_m": 1633,
+   "to_m": 1637,
+   "a": [
+    45.85483,
+    7.73394
+   ],
+   "b": [
+    45.85485,
+    7.73402
+   ]
+  }
+ ],
+ "runs": [
+  "A1 Miniera (easy)",
+  "A3 Vascotcha (intermediate)",
+  "A4 Boudin (easy)",
+  "B1 (intermediate)",
+  "B1 Betta 1 (intermediate)",
+  "B1 Pistone Betta (intermediate)",
+  "B2 Betta 1 (intermediate)",
+  "B3 Nera (advanced)",
+  "B5 Diretta Staffal (intermediate)",
+  "B6 Delle Marmotte (intermediate)",
+  "B8-B9 Fun Slope (intermediate)",
+  "Baby Ronken (easy)",
+  "Baby Weissmatten (novice)",
+  "Baby snow park Antagnod (novice)",
+  "Boudin (easy)",
+  "C1 Del Bosco (advanced)",
+  "C10 Del Lago (easy)",
+  "C11 Del Monte (intermediate)",
+  "C13 Liason (intermediate)",
+  "C14 Del colle (intermediate)",
+  "C15 Dei Larici (intermediate)",
+  "C16 Pian de la Sal (intermediate)",
+  "C18 Baby Ciarcerio (novice)",
+  "C2 (novice)",
+  "C2 Fontaney 1 (novice)",
+  "C2 Fontaney 2 (novice)",
+  "C3 Ostafa 2 (intermediate)",
+  "C4 Ostafa 1 (intermediate)",
+  "C5 Sarezza (intermediate)",
+  "C5V Sarezza Variante (intermediate)",
+  "C6 Sarezza-Contenéry (advanced)",
+  "C7 Belvedere (easy)",
+  "C8 Ciosal (intermediate)",
+  "C9 Contenéry (intermediate)",
+  "Ciamp Sec (easy)",
+  "Collegamento ski-weg (intermediate)",
+  "E2 Baby Fenilietaz (easy)",
+  "E2 Baby Fenilietaz (novice)",
+  "E4 Estoul Gigante (easy)",
+  "E4 Estoul Gigante (intermediate)",
+  "E5 Arpet (intermediate)",
+  "E6 Palasinaz (intermediate)",
+  "E7 Champeille (intermediate)",
+  "E8 Pelletsira (intermediate)",
+  "E9 Gomba (intermediate)",
+  "Fontane (easy)",
+  "Fontaney (intermediate)",
+  "G10 Chamois (intermediate)",
+  "G11 Collegamento Gabiet (intermediate)",
+  "G12 Collegamento Ricka (intermediate)",
+  "G13 Seehorn (intermediate)",
+  "G14 Salati 2 (intermediate)",
+  "G2 Orsia (intermediate)",
+  "G3 Jolanda (intermediate)",
+  "G4 Jolanda 1 (advanced)",
+  "G5 Alpe Ricka (intermediate)",
+  "G5 Castore-Ricka (intermediate)",
+  "G6 Moos (advanced)",
+  "G7 Salati (intermediate)",
+  "G7A Variante Salati (intermediate)",
+  "G8 Salati 1 (intermediate)",
+  "G9 Castore (easy)",
+  "Larici (easy)",
+  "Larici Variante 1 (easy)",
+  "Leonardo David S.G. (intermediate)",
+  "Leonardo David S.L. (advanced)",
+  "Leonardo David Special, Baby Ronken (easy)",
+  "Leonardo David Special, Leonardo David (intermediate)",
+  "Leonardo David Special, Leonardo David S.G. (intermediate)",
+  "Leonardo David Special, Leonardo David S.L. (advanced)",
+  "Leonardo David variante 1 (intermediate)",
+  "Leonardo David variante 2 (advanced)",
+  "Miniera (easy)",
+  "Sant Anna (intermediate)",
+  "Strada Castello Savoia (easy)",
+  "V1 Alagna (advanced)",
+  "V1 Alagna (intermediate)",
+  "V13 Baby Wold (novice)",
+  "V13 Wold 1 (easy)",
+  "V13 Wold 2 (easy)",
+  "V15 Baby Pianalunga (novice)",
+  "V2 Mullero (intermediate)",
+  "V3 Olen (advanced)",
+  "V4 Cimalegna (easy)",
+  "V4 Cimalegna (intermediate)",
+  "V4A Bodwitch (easy)",
+  "V6 Mullero Competition (advanced)",
+  "V7 Mullero Competition Raccordo (advanced)",
+  "Vascotcha (advanced)",
+  "Welde (intermediate)"
+ ]
+}

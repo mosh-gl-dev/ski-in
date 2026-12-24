@@ -1,0 +1,140 @@
+{
+ "_about": "Facades seen on photos; sources in data-sources/research/it/out/drei_zinnen.json",
+ "houses": [
+  {
+   "name": "Max Alm, Punka valley station",
+   "lat": 46.73123,
+   "lon": 12.32852,
+   "floors": 2,
+   "wall": "#3d3731",
+   "roof": "flat",
+   "roofc": "#6d6a55",
+   "style": "glass",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Sport & Kurhotel Bad Moos",
+   "lat": 46.68117,
+   "lon": 12.36431,
+   "floors": 5,
+   "wall": "#c98b4c",
+   "roof": "gable",
+   "roofc": "#4c565f",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Family Resort Rainer",
+   "lat": 46.68571,
+   "lon": 12.36927,
+   "floors": 5,
+   "wall": "#e9dfcf",
+   "roof": "flat",
+   "roofc": "#4b4d50",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Berghotel Sexten",
+   "lat": 46.69189,
+   "lon": 12.36763,
+   "floors": 4,
+   "wall": "#8a6040",
+   "roof": "gable",
+   "roofc": "#5c564f",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hotel Mooserhof",
+   "lat": 46.69279,
+   "lon": 12.3645,
+   "floors": 4,
+   "wall": "#f1ece2",
+   "roof": "gable",
+   "roofc": "#8a5142",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Post Alpina Family Mountain Chalets",
+   "lat": 46.73013,
+   "lon": 12.32813,
+   "floors": 3,
+   "wall": "#7a3b30",
+   "roof": "gable",
+   "roofc": "#77716a",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Parish church of St. Peter and Paul, Sexten",
+   "church": true,
+   "lat": 46.70263,
+   "lon": 12.35057,
+   "wall": "#ecd9c6",
+   "roofc": "#5f5e5c",
+   "eaves": 12,
+   "pitch": 1.0,
+   "towers": [
+    {
+     "w": 6.5,
+     "h": 37,
+     "cap": "onion",
+     "caph": 9,
+     "capc": "#a0624a",
+     "lat": 46.70277,
+     "lon": 12.35055
+    }
+   ]
+  },
+  {
+   "name": "San Luca, Padola",
+   "church": true,
+   "lat": 46.60204,
+   "lon": 12.47853,
+   "wall": "#e8e0d2",
+   "roofc": "#8a857d",
+   "eaves": 13,
+   "pitch": 0.6,
+   "towers": [
+    {
+     "w": 6.5,
+     "h": 42,
+     "cap": "spire",
+     "caph": 15,
+     "capc": "#6c7d7a",
+     "lat": 46.60184,
+     "lon": 12.4785
+    }
+   ]
+  },
+  {
+   "name": "San Lucano, Auronzo",
+   "church": true,
+   "lat": 46.54559,
+   "lon": 12.458,
+   "wall": "#f3f0ea",
+   "roofc": "#b8663e",
+   "eaves": 14,
+   "pitch": 0.6,
+   "towers": [
+    {
+     "w": 6.5,
+     "h": 41,
+     "cap": "pyramid",
+     "caph": 5,
+     "capc": "#b8663e",
+     "lat": 46.5455,
+     "lon": 12.4575
+    }
+   ]
+  }
+ ]
+}

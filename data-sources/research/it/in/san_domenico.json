@@ -1,0 +1,292 @@
+{
+ "key": "san_domenico",
+ "id": "1a4968854e32",
+ "title": "San Domenico – Alpe Devero",
+ "he": "סן דומניקו – אלפה דברו",
+ "km": 24.6,
+ "also": [
+  "Skiarea San Domenico",
+  "Alpe Devero",
+  "San Domenico di Varzo",
+  "Alpe Ciamporino",
+  "Varzo",
+  "San Domenico Ski"
+ ],
+ "villages": [],
+ "web": "https://www.san-domenico.com/",
+ "middle": [
+  46.28212,
+  8.22261
+ ],
+ "heights_m": [
+  1366.8,
+  2492.9
+ ],
+ "box": {
+  "south": 46.2495,
+  "north": 46.3148,
+  "west": 8.1873,
+  "east": 8.2579
+ },
+ "lifts": [
+  {
+   "name": "CD4 Ciamporino - Dosso",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1891,
+   "from_m": 1936,
+   "to_m": 2477,
+   "a": [
+    46.26069,
+    8.1947
+   ],
+   "b": [
+    46.26262,
+    8.21783
+   ]
+  },
+  {
+   "name": "Funivia San Domenico - Ciamporino",
+   "ref": null,
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 1341,
+   "from_m": 1367,
+   "to_m": 1934,
+   "a": [
+    46.24946,
+    8.18819
+   ],
+   "b": [
+    46.26047,
+    8.1942
+   ]
+  },
+  {
+   "name": "CF4 Ciamporino",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1221,
+   "from_m": 1904,
+   "to_m": 2141,
+   "a": [
+    46.26079,
+    8.19266
+   ],
+   "b": [
+    46.26633,
+    8.20636
+   ]
+  },
+  {
+   "name": "Monte Cazzola",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1086,
+   "from_m": 1640,
+   "to_m": 1925,
+   "a": [
+    46.31477,
+    8.25613
+   ],
+   "b": [
+    46.3051,
+    8.25427
+   ]
+  },
+  {
+   "name": "SBK6 Bondolero",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 1041,
+   "from_m": 2200,
+   "to_m": 2490,
+   "a": [
+    46.27206,
+    8.21691
+   ],
+   "b": [
+    46.26325,
+    8.22143
+   ]
+  },
+  {
+   "name": "Seggiovia San Domenico - Casa Rossa",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 749,
+   "from_m": 1749,
+   "to_m": 1420,
+   "a": [
+    46.25736,
+    8.19099
+   ],
+   "b": [
+    46.25063,
+    8.1911
+   ]
+  },
+  {
+   "name": "Cazzola 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 663,
+   "from_m": 1896,
+   "to_m": 2051,
+   "a": [
+    46.30608,
+    8.25552
+   ],
+   "b": [
+    46.30084,
+    8.25143
+   ]
+  },
+  {
+   "name": "Cazzola 3",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 575,
+   "from_m": 2039,
+   "to_m": 2200,
+   "a": [
+    46.30132,
+    8.25155
+   ],
+   "b": [
+    46.29939,
+    8.24461
+   ]
+  },
+  {
+   "name": "Tappeto 1",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 100,
+   "from_m": 1938,
+   "to_m": 1952,
+   "a": [
+    46.26048,
+    8.19547
+   ],
+   "b": [
+    46.26101,
+    8.19651
+   ]
+  },
+  {
+   "name": "Tappeto 2",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 91,
+   "from_m": 1953,
+   "to_m": 1968,
+   "a": [
+    46.26108,
+    8.19661
+   ],
+   "b": [
+    46.26173,
+    8.19732
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 50,
+   "from_m": 1642,
+   "to_m": 1652,
+   "a": [
+    46.31424,
+    8.25591
+   ],
+   "b": [
+    46.3138,
+    8.25584
+   ]
+  },
+  {
+   "name": "Cazzola 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 42,
+   "from_m": 1891,
+   "to_m": 1896,
+   "a": [
+    46.30641,
+    8.2558
+   ],
+   "b": [
+    46.30608,
+    8.25552
+   ]
+  }
+ ],
+ "runs": [
+  "Bondolero 1 (advanced)",
+  "Bondolero 2 (advanced)",
+  "Bondolero 2 (muro) (expert)",
+  "Bondolero 2, Bondolero 1 (advanced)",
+  "Bondolero 3 (intermediate)",
+  "Bondolero 3 bis (intermediate)",
+  "Campo Scuola (easy)",
+  "Campo Scuola (novice)",
+  "Campo scuola (easy)",
+  "Casa Rossa (intermediate)",
+  "Ciamporino (intermediate)",
+  "Diei (advanced)",
+  "Diei Bis (advanced)",
+  "Dosso (easy)",
+  "Intermedia (intermediate)",
+  "La Rossa (intermediate)",
+  "Pista Cazzola (intermediate)",
+  "Pista Pian Menta (intermediate)",
+  "Pista dei Camosci (easy)",
+  "Salarioli (easy)",
+  "Sella (intermediate)",
+  "Snow Park (easy)",
+  "Tappeto 1 (novice)",
+  "Tappeto 2 (novice)",
+  "Valletta (advanced)",
+  "Valletta Bis (advanced)",
+  "Valletta bis (advanced)",
+  "Variante Bondolero (easy)",
+  "Varinte Bondolero 2 (easy)"
+ ]
+}

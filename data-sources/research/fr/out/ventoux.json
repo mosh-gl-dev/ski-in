@@ -1,0 +1,84 @@
+{
+ "key": "ventoux",
+ "status": "open",
+ "status_note": "Mont Serein opens when there is snow, season planned 26 December 2026 to 14 March 2027; nothing runs yet in mid-December. Chalet Reynard on the south side runs only very rarely for lack of snow; no source for a final closure found",
+ "official_km": 12,
+ "official_lifts": 10,
+ "map_errors": [
+  "La Loubatiere: the official map shows its upper part black and its lower part red; the dossier has one red line (https://www.remontees-mecaniques.net/forums/uploads/1762641858/gallery_1381_8722_198593.jpg)",
+  "Pistes named on the official map and without a name in the dossier: Les Orties (black), Compressoir (blue), Picasso (red), La Source (blue)",
+  "The 12 km and 18 pistes are those of Mont Serein only (7 drags, 1 carpet); Chalet Reynard adds 2 drags and 4 pistes"
+ ],
+ "signature": [
+  "Bare summit cap of white limestone scree, looks snow-covered all summer, 44.1740,5.2783, above dark pine forest",
+  "Summit tower, 44.17376,5.27777: square tapering concrete tower 42 m, white-grey panels, then a red and white drum and mast of about 20 m",
+  "Radar ball, 44.17422,5.26836: white sphere about 12 m across of polygon panels on a wide conical many-sided stone-coloured base about 19 m across",
+  "Chapelle Sainte-Croix, 44.1731,5.27555: low wide stone gable front with one big round arch, blue-grey door, and a pale concrete cross as high as the roof before it",
+  "Chalet Liotard, 44.18103,5.25944: big cream block with gable front and the name painted in large letters, alone at the forest edge",
+  "Chapel of Mont Serein with a very steep white triangular roof, 44.18411,5.26613 (seen on the aerial only)",
+  "Chalet Reynard, 44.1524,5.31906: long low white building with red-brown roof edge and a glazed terrace",
+  "Straight piste lanes cut through black pine forest up to the white scree on the north slope"
+ ],
+ "facts": [
+  {
+   "about": "Mont Serein",
+   "what": "8 lifts (7 drags, 1 carpet), 12 km, 18 pistes",
+   "seen": "text",
+   "url": "https://capventouxexperiences.com/nos-pistes"
+  },
+  {
+   "about": "season",
+   "what": "26 December 2026 to 14 March 2027 planned",
+   "seen": "text",
+   "url": "https://www.bergfex.com/mont-serein/"
+  },
+  {
+   "about": "Chalet Reynard",
+   "what": "2 drags, 4 pistes, opens very rarely",
+   "seen": "text",
+   "url": "https://www.alti-mag.com/stations/chalet-reynard-mont-ventoux-sud"
+  },
+  {
+   "about": "pistes",
+   "what": "colours of the official map agree with the dossier but for La Loubatiere",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/forums/uploads/1762641858/gallery_1381_8722_198593.jpg"
+  },
+  {
+   "about": "drags",
+   "what": "Cretes 1960, Gros Pin 1962, Lisiere 1964, Vallon 1966, Petite Source 1972, Chapelle 1973, Prairie 1977",
+   "seen": "text",
+   "url": "https://remontees-mecaniques.net/bdd/station-mont-serein-ventoux-643.html"
+  },
+  {
+   "about": "Crêtes",
+   "what": "old Poma drag: pale grey lattice drive station, small cream rendered hut",
+   "seen": "photo",
+   "url": "https://remontees-mecaniques.net/bdd/reportage-tkd-des-cretes-poma-9285.html"
+  },
+  {
+   "about": "Gros Pin",
+   "what": "lattice drive station, cream rendered hut with low gable roof; the small drags below have dark brown wooden huts",
+   "seen": "photo",
+   "url": "https://remontees-mecaniques.net/bdd/reportage-tkd-du-gros-pin-poma-3706.html"
+  },
+  {
+   "about": "summit tower, radar ball, chapel Sainte-Croix",
+   "what": "white-grey tower with red and white top; white ball; stone arch with cross",
+   "seen": "photo",
+   "url": "https://fr.wikipedia.org/wiki/Mont_Ventoux"
+  },
+  {
+   "about": "Chalet Liotard",
+   "what": "cream walls, 4 levels, gable front, lower wing in front, name on the gable",
+   "seen": "photo",
+   "url": "https://fr.wikipedia.org/wiki/Mont_Serein"
+  },
+  {
+   "about": "Chalet Reynard building",
+   "what": "white render, red-brown roof edge, glazed terrace on brown wood",
+   "seen": "photo",
+   "url": "https://fr.wikipedia.org/wiki/Chalet_Reynard"
+  }
+ ]
+}

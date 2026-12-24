@@ -1,0 +1,307 @@
+{
+ "_about": "Val Thorens, the half east of lon 6.5815: the look of each quarter from winter photographs (see trois_vallees~vt_east_houses.json), places from OpenStreetMap.",
+ "palettes": [
+  {
+   "name": "Grande Rue - Église",
+   "lat": 45.2984,
+   "lon": 6.5828,
+   "km": 0.2,
+   "walls": [
+    "#5a5048",
+    "#5a5048",
+    "#8b6b52",
+    "#a5522f",
+    "#594e4c",
+    "#4a342c"
+   ],
+   "roofs": [
+    "#5f6062",
+    "#9fb0bd",
+    "#b09a92"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Plein Sud",
+   "lat": 45.2987,
+   "lon": 6.5851,
+   "km": 0.14,
+   "walls": [
+    "#6a4429",
+    "#6a4429",
+    "#6b4027",
+    "#8f6236",
+    "#7d5a4e",
+    "#4f3428"
+   ],
+   "roofs": [
+    "#5d5f62",
+    "#77797b",
+    "#8b8d8f"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Place de Péclet - Névés",
+   "lat": 45.2971,
+   "lon": 6.5849,
+   "km": 0.1,
+   "walls": [
+    "#a0622f",
+    "#a0622f",
+    "#96593a",
+    "#aa7d55",
+    "#d9d8d4",
+    "#b69577"
+   ],
+   "roofs": [
+    "#b3a998",
+    "#b3a998",
+    "#e2e1de"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Terraces under the cliff",
+   "lat": 45.2973,
+   "lon": 6.5868,
+   "km": 0.08,
+   "walls": [
+    "#a5776b",
+    "#a5776b",
+    "#a5776b",
+    "#7a4a34",
+    "#4a3026"
+   ],
+   "roofs": [
+    "#a5a09a",
+    "#8b8d8f"
+   ],
+   "style": "render",
+   "flat": false
+  },
+  {
+   "name": "Les Niverolles - Hermine",
+   "lat": 45.2967,
+   "lon": 6.5865,
+   "km": 0.08,
+   "walls": [
+    "#7a4f38",
+    "#5a3a24",
+    "#6d3a2a",
+    "#5c3630"
+   ],
+   "roofs": [
+    "#6b727d",
+    "#b5b7b8",
+    "#c9cac9"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Lombarde - Val Chavière",
+   "lat": 45.2962,
+   "lon": 6.5836,
+   "km": 0.13,
+   "walls": [
+    "#855c30",
+    "#8a5433",
+    "#67513f",
+    "#6b3d28",
+    "#63352b"
+   ],
+   "roofs": [
+    "#63666b",
+    "#5f7082",
+    "#66707a"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Place du Slalom",
+   "lat": 45.2953,
+   "lon": 6.5854,
+   "km": 0.13,
+   "walls": [
+    "#e3e1dc",
+    "#e3e1dc",
+    "#e0dbd3",
+    "#8c8279",
+    "#4a3434",
+    "#8a6248"
+   ],
+   "roofs": [
+    "#b3a998",
+    "#b3a998",
+    "#b5ab9a"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Pashmina",
+   "lat": 45.2956,
+   "lon": 6.5873,
+   "km": 0.08,
+   "walls": [
+    "#cdae84",
+    "#cdae84",
+    "#cdae84",
+    "#8a7442"
+   ],
+   "roofs": [
+    "#a9a39a",
+    "#5c6068"
+   ],
+   "style": "timber",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "Place de Péclet",
+   "he": "כיכר פקלה",
+   "kind": "landmark",
+   "lat": 45.29663,
+   "lon": 6.58501
+  },
+  {
+   "name": "Galerie de Péclet",
+   "he": "גלריית פקלה",
+   "kind": "landmark",
+   "lat": 45.29724,
+   "lon": 6.58448
+  },
+  {
+   "name": "Chapelle Notre-Dame-des-Neiges",
+   "he": "הכנסייה של ואל טורנס",
+   "kind": "landmark",
+   "lat": 45.29801,
+   "lon": 6.58377
+  },
+  {
+   "name": "Fitz Roy",
+   "he": "מלון פיץ רוי",
+   "kind": "landmark",
+   "lat": 45.2984,
+   "lon": 6.58302
+  },
+  {
+   "name": "Koh-I Nor",
+   "he": "מלון קו-אי-נור",
+   "kind": "landmark",
+   "lat": 45.2991,
+   "lon": 6.5853
+  },
+  {
+   "name": "Hôtel Le Val Thorens",
+   "he": "מלון לה ואל טורנס",
+   "kind": "landmark",
+   "lat": 45.29769,
+   "lon": 6.58316
+  },
+  {
+   "name": "Hôtel Pashmina",
+   "he": "מלון פשמינה",
+   "kind": "landmark",
+   "lat": 45.29562,
+   "lon": 6.58728
+  },
+  {
+   "name": "Fahrenheit Seven",
+   "he": "מלון פרנהייט 7",
+   "kind": "landmark",
+   "lat": 45.2953,
+   "lon": 6.58379
+  },
+  {
+   "name": "Hôtel Les Trois Vallées",
+   "he": "מלון טרואה ואלה",
+   "kind": "landmark",
+   "lat": 45.29675,
+   "lon": 6.58379
+  },
+  {
+   "name": "The Frog and Roastbeef",
+   "he": "פאב הפרוג",
+   "kind": "food",
+   "lat": 45.29769,
+   "lon": 6.58498
+  },
+  {
+   "name": "Malaysia",
+   "he": "מועדון מלזיה",
+   "kind": "landmark",
+   "lat": 45.29803,
+   "lon": 6.58167
+  },
+  {
+   "name": "Klub Summit",
+   "he": "קלאב סאמיט",
+   "kind": "landmark",
+   "lat": 45.29689,
+   "lon": 6.58535
+  },
+  {
+   "name": "O'Connells",
+   "he": "פאב או׳קונלס",
+   "kind": "food",
+   "lat": 45.29741,
+   "lon": 6.58521
+  },
+  {
+   "name": "La Fondue",
+   "he": "מסעדת לה פונדו",
+   "kind": "food",
+   "lat": 45.29754,
+   "lon": 6.58315
+  },
+  {
+   "name": "Café Péclet",
+   "he": "קפה פקלה",
+   "kind": "food",
+   "lat": 45.29673,
+   "lon": 6.58531
+  },
+  {
+   "name": "ESF Val Thorens",
+   "he": "בית ספר לסקי ESF",
+   "kind": "landmark",
+   "lat": 45.2984,
+   "lon": 6.58225
+  },
+  {
+   "name": "Office de Tourisme",
+   "he": "לשכת התיירות",
+   "kind": "landmark",
+   "lat": 45.29846,
+   "lon": 6.58212
+  },
+  {
+   "name": "Parking P0",
+   "he": "חניון P0",
+   "kind": "landmark",
+   "lat": 45.29926,
+   "lon": 6.58351
+  },
+  {
+   "name": "Cabinet médical",
+   "he": "המרפאה",
+   "kind": "landmark",
+   "lat": 45.29593,
+   "lon": 6.58547
+  },
+  {
+   "name": "Cinéma Le Lac Blanc",
+   "he": "הקולנוע",
+   "kind": "landmark",
+   "lat": 45.2975,
+   "lon": 6.5841
+  }
+ ]
+}

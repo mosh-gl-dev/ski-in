@@ -1,0 +1,55 @@
+{
+ "_about": "Fronts seen on photos (remontees-mecaniques.net reportage, tourist office); points on the IGN aerial.",
+ "houses": [
+  {
+   "name": "Large stepped residence at the roundabout",
+   "lat": 44.84015,
+   "lon": 5.40581,
+   "floors": 6,
+   "wall": "#cfc3a6",
+   "roof": "gable",
+   "roofc": "#8e9bb0",
+   "style": "balcony"
+  },
+  {
+   "name": "Tower residence above the slope",
+   "lat": 44.84006,
+   "lon": 5.40666,
+   "floors": 8,
+   "wall": "#cfbd94",
+   "roof": "gable",
+   "roofc": "#8e9bb0",
+   "style": "balcony"
+  },
+  {
+   "name": "Long stone hall (Les Runes, Algoud Sports, ticket office)",
+   "lat": 44.83943,
+   "lon": 5.40651,
+   "floors": 2,
+   "wall": "#a59a88",
+   "roof": "gable",
+   "roofc": "#77726a",
+   "style": "timber"
+  },
+  {
+   "name": "Le Carnotzet",
+   "lat": 44.83945,
+   "lon": 5.4056,
+   "floors": 2,
+   "wall": "#e6e0d4",
+   "roof": "gable",
+   "roofc": "#6f8398",
+   "style": "timber"
+  },
+  {
+   "name": "Old stone house of the pass",
+   "lat": 44.83968,
+   "lon": 5.40559,
+   "floors": 3,
+   "wall": "#b5a58c",
+   "roof": "gable",
+   "roofc": "#6f8398",
+   "style": "render"
+  }
+ ]
+}

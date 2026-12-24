@@ -20,6 +20,7 @@ import app.skiin.ui.Ui
 import app.skiin.ui.Ux
 import app.skiin.universe.UniverseConfigChooser
 import kotlin.math.max
+import kotlin.math.min
 
 /**
  * A universe: one small planet with every ski site of a geographic group on it. The whole planet
@@ -165,7 +166,7 @@ class PlanetActivity : AppCompatActivity() {
                     override fun onFailed() {
                         ui.post { fail() }
                     }
-                })
+                }) { PlanetRelief.load(applicationContext.assets, name) }
                 Log.i(PlanetRenderer.TAG, "planet $name ready in ${System.currentTimeMillis() - t0} ms: ${p.sites.size} sites, models ${models != null}; planet ${t1 - t0}, models ${t2 - t1}, scene ${System.currentTimeMillis() - t2}")
                 ui.post { if (!isDestroyed) start(p, cam, r) }
             } catch (t: Throwable) {
@@ -213,12 +214,13 @@ class PlanetActivity : AppCompatActivity() {
         gl.requestRender()
         findViewById<View>(R.id.planet_loading).visibility = View.GONE
 
-        setUpSearch(p, cam)
+        setUpSearch(p)
         // opened for one site (the search of the globe): the camera goes down to it
         val wanted = intent.getStringExtra(EXTRA_SITE)
         val ws = if (wanted != null) p.sites.firstOrNull { it.id == wanted || it.name.equals(wanted, true) } else null
         if (ws != null) {
-            cam.flyTo(ws.centre[0], ws.centre[1], ws.centre[2], siteDist(ws), 1.6)
+            val inside = finder?.inside(ws, intent.getStringExtra(EXTRA_PLACE) ?: "")
+            if (inside != null) flyTo(inside, 1.6) else cam.flyTo(ws.heart[0], ws.heart[1], ws.heart[2], siteDist(ws), 1.6, ws.north)
             gl.requestRender()
         }
         askedForMe = intent.getBooleanExtra(EXTRA_ME, false)
@@ -229,7 +231,7 @@ class PlanetActivity : AppCompatActivity() {
             val site = intent.getStringExtra("site")
             val s = if (site != null) p.sites.firstOrNull { it.name.equals(site, true) || it.id == site } else null
             val dist = intent.getFloatExtra("dist", 0f)
-            if (s != null && dist > 0f) cam.flyTo(s.centre[0], s.centre[1], s.centre[2], if (dist > 0f) dist.toDouble() else siteDist(s), 0.05)
+            if (s != null && dist > 0f) cam.flyTo(s.heart[0], s.heart[1], s.heart[2], if (dist > 0f) dist.toDouble() else siteDist(s), 0.05, s.north)
             else {
                 val look = intent.getStringExtra("look")?.split(",")?.mapNotNull { it.trim().toFloatOrNull() }
                 if (look != null && look.size == 3) cam.flyTo(look[0], look[1], look[2], if (dist > 0f) dist.toDouble() else 6.0, 0.05)
@@ -340,7 +342,7 @@ class PlanetActivity : AppCompatActivity() {
             System.arraycopy(dir, 0, meDir, 0, 3)
             // (a cabin of a site in its real size is a small thing: closer)
             val want = if (meRide != null && spot.site.trueScale) RIDE_DIST else ME_DIST
-            cam.flyTo(dir[0], dir[1], dir[2], if (cam.distance() > want) want else cam.distance(), 1.4)
+            cam.flyTo(dir[0], dir[1], dir[2], if (cam.distance() > want) want else cam.distance(), 1.4, spot.site.north)
             glView?.requestRender()
             return
         }
@@ -358,7 +360,7 @@ class PlanetActivity : AppCompatActivity() {
                     finish()
                 } else if (spot != null) {
                     val s = spot.site
-                    cam.flyTo(s.centre[0], s.centre[1], s.centre[2], siteDist(s), 1.4)
+                    cam.flyTo(s.heart[0], s.heart[1], s.heart[2], siteDist(s), 1.4, s.north)
                     glView?.requestRender()
                     Ui.toast(this, getString(R.string.planet_me_near, s.title, max(1, Math.round(spot.awayKm))))
                 } else Ui.toast(this, getString(R.string.planet_me_far))
@@ -385,7 +387,19 @@ class PlanetActivity : AppCompatActivity() {
         finish()
     }
 
-    private fun siteDist(s: PlanetSite): Double = max(7.0, s.radiusKm * 2.3 / PlanetCamera.TAN_HALF / 2.0)
+    private fun siteDist(s: PlanetSite): Double = max(7.0, min(s.radiusKm * 2.3f, (s.heartKm + 1f) * 2.6f) / PlanetCamera.TAN_HALF / 2.0)
+
+    /** A ski area of a big site fills the screen, a village is seen with the slopes over it. */
+    private fun flyTo(f: PlanetFind, seconds: Double) {
+        val cam = camera ?: return
+        val dist = when {
+            f.part != null -> max(4.5, f.part.wideKm * 1.15 / PlanetCamera.TAN_HALF / 2.0)
+            f.place != null -> 4.5
+            else -> siteDist(f.site)
+        }
+        cam.flyTo(f.at[0], f.at[1], f.at[2], dist, seconds, f.site.north)
+        glView?.requestRender()
+    }
 
     private val picked = FloatArray(3)
 
@@ -409,32 +423,32 @@ class PlanetActivity : AppCompatActivity() {
         if (site != null) {
             // a tap only brings the camera closer; the site comes to life by itself as it grows
             val want = siteDist(site)
-            cam.flyTo(site.centre[0], site.centre[1], site.centre[2], if (cam.distance() > want * 1.3) want else cam.distance())
+            val nearer = cam.distance() > want * 1.3
+            cam.flyTo(site.heart[0], site.heart[1], site.heart[2], if (nearer) want else cam.distance(), 0.75, if (nearer) site.north else null)
             glView?.requestRender()
         }
     }
 
-    /**
-     * The sites of this planet as a list with a search: a tap flies the camera to the site. The
-     * biggest first; every word of the search has to be in one of the names of the site.
-     */
-    private fun setUpSearch(p: Planet, cam: PlanetCamera) {
+    private var finder: PlanetFinder? = null
+
+    /** The sites of this planet as a list with a search ([PlanetFinder]): a tap flies the camera there. */
+    private fun setUpSearch(p: Planet) {
         val panel: View = findViewById(R.id.planet_search_panel)
         val field: android.widget.EditText = findViewById(R.id.planet_search)
         val list: android.widget.ListView = findViewById(R.id.planet_results)
-        val all = p.sites.sortedByDescending { it.km }
-        val keys = all.associateWith { app.skiin.resorts.Resort.fold(it.name + " " + it.nameHe + " " + it.destName + " " + it.destNameHe) }
-        val shown = ArrayList<PlanetSite>(all)
+        val find = PlanetFinder(p)
+        finder = find
+        val shown = ArrayList<PlanetFind>(find.find(""))
         val adapter = object : android.widget.BaseAdapter() {
             override fun getCount(): Int = shown.size
             override fun getItem(position: Int): Any = shown[position]
             override fun getItemId(position: Int): Long = position.toLong()
             override fun getView(position: Int, convertView: View?, parent: android.view.ViewGroup): View {
                 val v = convertView ?: layoutInflater.inflate(R.layout.item_globe_result, parent, false)
-                val s = shown[position]
-                v.findViewById<TextView>(R.id.result_title).text = s.title
-                val latin = if (s.title != s.name) s.name + " · " else ""
-                v.findViewById<TextView>(R.id.result_sub).text = latin + getString(R.string.planet_card_sub, Math.round(s.km), s.lifts)
+                val f = shown[position]
+                v.findViewById<TextView>(R.id.result_title).text = f.title
+                val latin = if (f.title != f.latin) f.latin + " · " else ""
+                v.findViewById<TextView>(R.id.result_sub).text = latin + (if (f.at === f.site.heart) getString(R.string.planet_card_sub, Math.round(f.site.km), f.site.lifts) else f.site.title)
                 return v
             }
         }
@@ -452,22 +466,21 @@ class PlanetActivity : AppCompatActivity() {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
             override fun afterTextChanged(s: android.text.Editable?) {
-                val words = app.skiin.resorts.Resort.fold(s?.toString() ?: "").split(' ', ',', '/', '-').filter { it.isNotEmpty() }
                 shown.clear()
-                for (site in all) if (words.all { keys.getValue(site).contains(it) }) shown.add(site)
+                shown.addAll(find.find(s?.toString() ?: ""))
                 adapter.notifyDataSetChanged()
             }
         })
         list.setOnItemClickListener { v, _, position, _ ->
             Ux.tick(v)
-            val s = shown[position]
+            val f = shown[position]
             close()
-            cam.flyTo(s.centre[0], s.centre[1], s.centre[2], siteDist(s), 1.2)
-            glView?.requestRender()
+            flyTo(f, 1.2)
         }
     }
 
     @Volatile private var nowSite: PlanetSite? = null
+    private var nowPart: PlanetPart? = null
 
     /**
      * GL thread, every frame: which site the camera is in. Nobody opens a site - zooming into one is
@@ -486,21 +499,35 @@ class PlanetActivity : AppCompatActivity() {
                 }
             }
         }
-        if (site !== nowSite) {
-            nowSite = site
-            ui.post { showSite(site) }
+        // inside a big site also which of its ski areas: the nearest one
+        var part: PlanetPart? = null
+        if (site != null && site.parts.isNotEmpty() && view.kmPerPx < PART_KM_PX) {
+            var best = -1f
+            for (q in site.parts) {
+                val dot = q.p[0] * view.focus[0] + q.p[1] * view.focus[1] + q.p[2] * view.focus[2]
+                if (dot > best) {
+                    best = dot; part = q
+                }
+            }
+            // (far from all of them the camera is simply in the site)
+            if (part != null && kotlin.math.acos(best.coerceIn(-1f, 1f)) * p.radiusKm > max(4f, part.wideKm)) part = null
+        }
+        if (site !== nowSite || part !== nowPart) {
+            nowSite = site; nowPart = part
+            ui.post { showSite(site, part) }
         }
     }
 
-    private fun showSite(s: PlanetSite?) {
+    private fun showSite(s: PlanetSite?, part: PlanetPart?) {
         val chip = findViewById<View>(R.id.planet_site)
         if (s == null) {
             chip.animate().alpha(0f).setDuration(180).withEndAction { chip.visibility = View.GONE }.start()
             return
         }
-        findViewById<TextView>(R.id.planet_site_title).text = s.title
+        findViewById<TextView>(R.id.planet_site_title).text = part?.title ?: s.title
         val sub = StringBuilder()
-        if (s.destTitle.isNotEmpty() && s.destTitle != s.title) sub.append(s.destTitle).append("\n")
+        if (part != null && part.title != s.title) sub.append(s.title).append("\n")
+        else if (s.destTitle.isNotEmpty() && s.destTitle != s.title) sub.append(s.destTitle).append("\n")
         sub.append(getString(R.string.planet_card_sub, Math.round(s.km), s.lifts))
         findViewById<TextView>(R.id.planet_site_sub).text = sub
         if (chip.visibility != View.VISIBLE) {
@@ -560,6 +587,8 @@ class PlanetActivity : AppCompatActivity() {
         const val EXTRA_PLANET = "planet"
         /** The id of a site of the planet to fly to when it opens. */
         const val EXTRA_SITE = "site"
+        /** What was typed to find that site: when it names a ski area or a village inside it, the camera goes there. */
+        const val EXTRA_PLACE = "place"
         /** Open where this phone is now (then [EXTRA_PLANET] is not needed). */
         const val EXTRA_ME = "me"
         /** How far away the camera stands from the phone: the screen is about 1.6 km wide. */
@@ -575,5 +604,7 @@ class PlanetActivity : AppCompatActivity() {
         private const val FAR_FRAME_MS = 90L
         /** Closer than this many km to a pixel the camera is "in" the site under it. */
         private const val SITE_KM_PX = 0.02f
+        /** And below this one its name is that of the ski area inside a big site. */
+        private const val PART_KM_PX = 0.012f
     }
 }

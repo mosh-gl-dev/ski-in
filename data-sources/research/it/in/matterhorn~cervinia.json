@@ -1,0 +1,909 @@
+{
+ "key": "matterhorn~cervinia",
+ "id": "b53357bcd01f",
+ "title": "cervinia",
+ "he": "מטרהורן (צרמט – צ'רביניה – ולטורננש)",
+ "km": 254.4,
+ "also": [
+  "Zermatt - Breuil-Cervinia",
+  "Breuil-Cervinia Ski Paradise",
+  "Valtournenche",
+  "Chamois",
+  "Torgnon",
+  "Zermatt – Cervinia (Matterhorn Ski Paradise)",
+  "צרמט – צ'רביניה",
+  "Zermatt",
+  "Cervinia",
+  "Breuil-Cervinia",
+  "Matterhorn Ski Paradise",
+  "Matterhorn glacier paradise",
+  "Klein Matterhorn",
+  "Gornergrat",
+  "Rothorn",
+  "Cervino",
+  "צרמט",
+  "צ'רביניה",
+  "מטרהורן",
+  "Zermatt – Cervinia (Matterhorn)",
+  "Matterhorn",
+  "Breuil",
+  "Plateau Rosa",
+  "La Magdeleine"
+ ],
+ "villages": [
+  "Zermatt"
+ ],
+ "web": "https://www.matterhornparadise.ch",
+ "middle": [
+  45.88556,
+  7.63063
+ ],
+ "heights_m": [
+  1119.8,
+  3891.6
+ ],
+ "box": {
+  "south": 45.8045,
+  "north": 45.9568,
+  "west": 7.5393,
+  "east": 7.7077
+ },
+ "lifts": [
+  {
+   "name": "Cime Bianche Laghi",
+   "ref": "T",
+   "type": "gondola",
+   "seats": 12,
+   "bubble": null,
+   "status": "operating",
+   "m": 2250,
+   "from_m": 2537,
+   "to_m": 2819,
+   "a": [
+    45.94098,
+    7.65581
+   ],
+   "b": [
+    45.93005,
+    7.68025
+   ]
+  },
+  {
+   "name": "Plan Maison",
+   "ref": "N",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 2227,
+   "from_m": 2545,
+   "to_m": 2875,
+   "a": [
+    45.94174,
+    7.65645
+   ],
+   "b": [
+    45.94522,
+    7.68479
+   ]
+  },
+  {
+   "name": "Funivia del Plateau Rosa, Plateau Rosa cableway",
+   "ref": "F",
+   "type": "cable_car",
+   "seats": 125,
+   "bubble": null,
+   "status": "operating",
+   "m": 2155,
+   "from_m": 2820,
+   "to_m": 3462,
+   "a": [
+    45.92997,
+    7.68058
+   ],
+   "b": [
+    45.93447,
+    7.70765
+   ]
+  },
+  {
+   "name": "Bec Carré",
+   "ref": "(f)",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 1981,
+   "from_m": 2420,
+   "to_m": 2895,
+   "a": [
+    45.90576,
+    7.6526
+   ],
+   "b": [
+    45.9097,
+    7.67754
+   ]
+  },
+  {
+   "name": "Salette",
+   "ref": "(d)",
+   "type": "gondola",
+   "seats": 12,
+   "bubble": null,
+   "status": "operating",
+   "m": 1886,
+   "from_m": 1558,
+   "to_m": 2279,
+   "a": [
+    45.88823,
+    7.624
+   ],
+   "b": [
+    45.89315,
+    7.64729
+   ]
+  },
+  {
+   "name": "Pancheron",
+   "ref": "C",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 1807,
+   "from_m": 2432,
+   "to_m": 2941,
+   "a": [
+    45.94783,
+    7.64942
+   ],
+   "b": [
+    45.95676,
+    7.66892
+   ]
+  },
+  {
+   "name": "Collet",
+   "ref": "D",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1747,
+   "from_m": 1860,
+   "to_m": 2260,
+   "a": [
+    45.80949,
+    7.55293
+   ],
+   "b": [
+    45.82518,
+    7.55278
+   ]
+  },
+  {
+   "name": "Plan Maison",
+   "ref": "A",
+   "type": "gondola",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1746,
+   "from_m": 2018,
+   "to_m": 2542,
+   "a": [
+    45.93428,
+    7.63366
+   ],
+   "b": [
+    45.9408,
+    7.65418
+   ]
+  },
+  {
+   "name": "Plan Maison",
+   "ref": "B",
+   "type": "cable_car",
+   "seats": 65,
+   "bubble": null,
+   "status": "operating",
+   "m": 1718,
+   "from_m": 2021,
+   "to_m": 2526,
+   "a": [
+    45.93413,
+    7.63364
+   ],
+   "b": [
+    45.94049,
+    7.65385
+   ]
+  },
+  {
+   "name": "Cretaz",
+   "ref": "E",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 1637,
+   "from_m": 2009,
+   "to_m": 2472,
+   "a": [
+    45.93713,
+    7.63137
+   ],
+   "b": [
+    45.94567,
+    7.64859
+   ]
+  },
+  {
+   "name": "Funivia Buisson - Chamois",
+   "ref": null,
+   "type": "cable_car",
+   "seats": 40,
+   "bubble": null,
+   "status": "operating",
+   "m": 1494,
+   "from_m": 1120,
+   "to_m": 1805,
+   "a": [
+    45.83256,
+    7.60114
+   ],
+   "b": [
+    45.83796,
+    7.61878
+   ]
+  },
+  {
+   "name": "Col Fenêtre",
+   "ref": "C",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1434,
+   "from_m": 1744,
+   "to_m": 2080,
+   "a": [
+    45.80502,
+    7.55715
+   ],
+   "b": [
+    45.80835,
+    7.5393
+   ]
+  },
+  {
+   "name": "Lago Goillet",
+   "ref": "Z",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1399,
+   "from_m": 2693,
+   "to_m": 3092,
+   "a": [
+    45.92277,
+    7.67296
+   ],
+   "b": [
+    45.91901,
+    7.69019
+   ]
+  },
+  {
+   "name": "Motta",
+   "ref": "(e)",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1177,
+   "from_m": 2266,
+   "to_m": 2445,
+   "a": [
+    45.89452,
+    7.64639
+   ],
+   "b": [
+    45.90381,
+    7.65365
+   ]
+  },
+  {
+   "name": "Gran Sometta",
+   "ref": "(h)",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 1176,
+   "from_m": 2858,
+   "to_m": 3091,
+   "a": [
+    45.91091,
+    7.68082
+   ],
+   "b": [
+    45.91882,
+    7.69087
+   ]
+  },
+  {
+   "name": "Mongnod - Chantorné",
+   "ref": "A",
+   "type": "gondola",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1028,
+   "from_m": 1542,
+   "to_m": 1895,
+   "a": [
+    45.8045,
+    7.5677
+   ],
+   "b": [
+    45.80943,
+    7.5565
+   ]
+  },
+  {
+   "name": "Cieloalto",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1017,
+   "from_m": 2119,
+   "to_m": 2482,
+   "a": [
+    45.92934,
+    7.63326
+   ],
+   "b": [
+    45.92223,
+    7.6415
+   ]
+  },
+  {
+   "name": "Falinére",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 980,
+   "from_m": 2494,
+   "to_m": 2231,
+   "a": [
+    45.85191,
+    7.6447
+   ],
+   "b": [
+    45.8488,
+    7.63287
+   ]
+  },
+  {
+   "name": "Lago Lod - Teppa",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 965,
+   "from_m": 2024,
+   "to_m": 2253,
+   "a": [
+    45.84478,
+    7.62407
+   ],
+   "b": [
+    45.84991,
+    7.6341
+   ]
+  },
+  {
+   "name": "Chantorné",
+   "ref": "B",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 941,
+   "from_m": 1824,
+   "to_m": 1961,
+   "a": [
+    45.8073,
+    7.55212
+   ],
+   "b": [
+    45.81509,
+    7.55682
+   ]
+  },
+  {
+   "name": "Becca d'Aran",
+   "ref": "(c)",
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": false,
+   "status": "operating",
+   "m": 848,
+   "from_m": 2223,
+   "to_m": 2435,
+   "a": [
+    45.89119,
+    7.65111
+   ],
+   "b": [
+    45.89691,
+    7.65835
+   ]
+  },
+  {
+   "name": "Corgnolaz - Lago Lod",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 733,
+   "from_m": 1814,
+   "to_m": 2020,
+   "a": [
+    45.83846,
+    7.6195
+   ],
+   "b": [
+    45.84452,
+    7.62319
+   ]
+  },
+  {
+   "name": "Baby La Vieille",
+   "ref": "L",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 477,
+   "from_m": 2540,
+   "to_m": 2594,
+   "a": [
+    45.94143,
+    7.65708
+   ],
+   "b": [
+    45.94189,
+    7.6632
+   ]
+  },
+  {
+   "name": "Campetto",
+   "ref": "H",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 441,
+   "from_m": 2010,
+   "to_m": 2113,
+   "a": [
+    45.93737,
+    7.63139
+   ],
+   "b": [
+    45.94025,
+    7.63529
+   ]
+  },
+  {
+   "name": "Du Col",
+   "ref": "(g)",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 210,
+   "from_m": 2858,
+   "to_m": 2892,
+   "a": [
+    45.91037,
+    7.68023
+   ],
+   "b": [
+    45.90948,
+    7.67785
+   ]
+  },
+  {
+   "name": null,
+   "ref": "F",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 145,
+   "from_m": 1867,
+   "to_m": 1886,
+   "a": [
+    45.80997,
+    7.55381
+   ],
+   "b": [
+    45.80974,
+    7.55565
+   ]
+  },
+  {
+   "name": "Tapis Roulant",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 145,
+   "from_m": 1867,
+   "to_m": 1886,
+   "a": [
+    45.80998,
+    7.55381
+   ],
+   "b": [
+    45.80975,
+    7.55566
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 127,
+   "from_m": 2274,
+   "to_m": 2286,
+   "a": [
+    45.89482,
+    7.64799
+   ],
+   "b": [
+    45.8937,
+    7.64828
+   ]
+  },
+  {
+   "name": "Snowpark",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 117,
+   "from_m": 2276,
+   "to_m": 2307,
+   "a": [
+    45.89491,
+    7.64845
+   ],
+   "b": [
+    45.89506,
+    7.64995
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 110,
+   "from_m": 2022,
+   "to_m": 2037,
+   "a": [
+    45.84566,
+    7.62421
+   ],
+   "b": [
+    45.84665,
+    7.62427
+   ]
+  },
+  {
+   "name": "Cretaz",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 109,
+   "from_m": 2010,
+   "to_m": 2019,
+   "a": [
+    45.93732,
+    7.63092
+   ],
+   "b": [
+    45.9383,
+    7.63087
+   ]
+  },
+  {
+   "name": "Tappeto",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 108,
+   "from_m": 2267,
+   "to_m": 2284,
+   "a": [
+    45.89461,
+    7.64706
+   ],
+   "b": [
+    45.8954,
+    7.64788
+   ]
+  },
+  {
+   "name": "Baby Salette",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 88,
+   "from_m": 2274,
+   "to_m": 2287,
+   "a": [
+    45.89472,
+    7.64786
+   ],
+   "b": [
+    45.89393,
+    7.64793
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 54,
+   "from_m": 2018,
+   "to_m": 2025,
+   "a": [
+    45.84605,
+    7.62343
+   ],
+   "b": [
+    45.84649,
+    7.62371
+   ]
+  },
+  {
+   "name": "Plan Maison",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 53,
+   "from_m": 2544,
+   "to_m": 2540,
+   "a": [
+    45.94152,
+    7.65505
+   ],
+   "b": [
+    45.94198,
+    7.65488
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 38,
+   "from_m": 1872,
+   "to_m": 1875,
+   "a": [
+    45.81072,
+    7.55444
+   ],
+   "b": [
+    45.81107,
+    7.55451
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 35,
+   "from_m": 2020,
+   "to_m": 2023,
+   "a": [
+    45.8445,
+    7.62361
+   ],
+   "b": [
+    45.84454,
+    7.62405
+   ]
+  }
+ ],
+ "runs": [
+  "1 Chantorné-Mongnod (easy)",
+  "1 Chantorné-Mongnod (intermediate)",
+  "1 Gran Pista di Valtournenche (intermediate)",
+  "1 Reine Bianche (intermediate)",
+  "1 Untere National (intermediate)",
+  "10 Alpe Giomein 2 (easy)",
+  "10 Du Col (easy)",
+  "10 Pista Beuc Teup (intermediate)",
+  "11 Gran Roc-Pre de Veau (intermediate)",
+  "11 Gran Sometta (easy)",
+  "11 Rotweng (intermediate)",
+  "12 Gran Lago (intermediate)",
+  "12 Muro Europa (advanced)",
+  "12 Schneehuhn (intermediate)",
+  "13 Downhill (advanced)",
+  "13 Ventina-Cieloalto (intermediate)",
+  "14 Baby Cretaz (novice)",
+  "14 Kumme (intermediate)",
+  "14 Tunnel (easy)",
+  "15 E. Noussan (easy)",
+  "15 E. Noussan (intermediate)",
+  "15 Tufternkumme (intermediate)",
+  "15a Sigari (advanced)",
+  "15b Tufternkumme (advanced)",
+  "16 Chamois (freeride)",
+  "16 Cieloalto-Cervinia (intermediate)",
+  "16 Gran Collet (easy)",
+  "16 Gran Collet (intermediate)",
+  "17 Cieloalto-Cervinia (intermediate)",
+  "17 Marmotte (freeride)",
+  "19 Fluhalp (intermediate)",
+  "1a Chateau (intermediate)",
+  "1b Chantorné-Mongnod (intermediate)",
+  "1b Trecar (advanced)",
+  "2 Campetto (easy)",
+  "2 Chantorné (easy)",
+  "2 Cretaz (easy)",
+  "2 Ried (intermediate)",
+  "21 Cieloalto 1 (advanced)",
+  "22 Cieloalto 2 (advanced)",
+  "24 Pancheron (intermediate)",
+  "24bis Variante Pancheron (advanced)",
+  "25 Berter (advanced)",
+  "26 Grünsee (intermediate)",
+  "26 Rocce Nere 1 (easy)",
+  "27 Balmbrunnen (intermediate)",
+  "28 White Hare (intermediate)",
+  "29 Kelle (intermediate)",
+  "29 Rocce Bianche (intermediate)",
+  "29a Kelle (advanced)",
+  "29bis Alpe Giomein 1 (intermediate)",
+  "2a Ried (intermediate)",
+  "3 Crot (easy)",
+  "3 Plan Torrette-Pre de Veau (intermediate)",
+  "3 Tronc (easy)",
+  "3 Untere National (intermediate)",
+  "3.0 Plan Torrette-Pre de Veau (intermediate)",
+  "3.00 Pirovano - Cervinia (intermediate)",
+  "3.00 Pirovano-Cervinia (intermediate)",
+  "32 Grieschumme (freeride)",
+  "33 Bardoney (intermediate)",
+  "33 Triftji (freeride)",
+  "33, 13 Bardoney, Ventina-Cieloalto (intermediate)",
+  "34 Raccordo Cieloalto-Bardoney (intermediate)",
+  "34 Stockhorn (freeride)",
+  "35 Gifthittli (intermediate)",
+  "35 Ventina - Colle Cime Bianche (intermediate)",
+  "36 Gornergrat (easy)",
+  "36 Gran Sometta 1 (intermediate)",
+  "37 / 11 Gran Sometta 3 / Gran Sometta 3 (intermediate)",
+  "37 Gran Sometta 3 (intermediate)",
+  "37 Riffelhorn (easy)",
+  "37/38 Gran Sometta 3/Gran Sometta 2 (intermediate)",
+  "38 Gran Sometta 2 (intermediate)",
+  "38 Rotenboden (easy)",
+  "39 Gaspard (intermediate)",
+  "39 Riffelalp (intermediate)",
+  "3bis Falliniere (intermediate)",
+  "4 Brunnjeschbord (intermediate)",
+  "4 Collet (intermediate)",
+  "4 Motta (easy)",
+  "4 Plan Torrette (easy)",
+  "40 Riffelboden (intermediate)",
+  "41 Landtunnel (intermediate)",
+  "42 Schweigmatten (intermediate)",
+  "43 Moos (easy)",
+  "43 Moos (freeride)",
+  "43 Skiroute Moos (intermediate)",
+  "44 Hohtälli (intermediate)",
+  "45 Iglupiste (easy)",
+  "46 Bontadini (intermediate)",
+  "46 Bontadini 2 (intermediate)",
+  "46, 6 Bontadini, Plateau Rosa - Bontadini (intermediate)",
+  "47 Fornet 2 (intermediate)",
+  "49 Bielti (freeride)",
+  "4b bis - Variante (advanced)",
+  "5 Eisfluh (easy)",
+  "5 Larici (advanced)",
+  "5 Larici (easy)",
+  "5 Larici (intermediate)",
+  "5 Plan Maison - Cervinia (easy)",
+  "5 Plan Maison-Cervinia (easy)",
+  "5 S. Canestrini (intermediate)",
+  "50 Blatten (intermediate)",
+  "50 skitour: Haute Route Chamonix-Zermatt, Blatten (intermediate)",
+  "50 skitour: Haute Route Chamonix-Zermatt, Zen Steckenstrasse (intermediate)",
+  "51 Weisse Perle (intermediate)",
+  "51 Weisse Perle Traverse (intermediate)",
+  "52 Stafelalp (easy)",
+  "52 Stafelalp (intermediate)",
+  "52 skitour: Haute Route Chamonix-Zermatt, Stafelalp (intermediate)",
+  "53 Oberer Tiefbach (intermediate)",
+  "54 Hörnli (advanced)",
+  "54 Hörnli (intermediate)",
+  "55 Hirli (intermediate)",
+  "56 Kuhbodmen (easy)",
+  "57 Aroleid (intermediate)",
+  "58 Hermetje (freeride)",
+  "59 Pista Nera del Cervino (advanced)",
+  "59 Tiefbach (freeride)",
+  "5a Canestrini bis (intermediate)",
+  "5bis Vallone 5bis (advanced)",
+  "6 Canalino (intermediate)",
+  "6 Easy Run (easy)",
+  "6 Fontin (intermediate)",
+  "6 Plateau Rosa - Bontadini (currently both ways) (intermediate)",
+  "6 Plateau Rosa - Bontadini (intermediate)",
+  "6.0 Fornet 1 (intermediate)",
+  "6.00 Plan Maison 1 (easy)",
+  "60 Momatt (freeride)",
+  "61 Skiweg (intermediate)",
+  "62 Furgg - Furi (advanced)",
+  "62 Gran Roc (advanced)",
+  "63 Sandiger Boden (intermediate)",
+  "64 Garten (intermediate)",
+  "65 Rennstrecke (intermediate)",
+  "66 Theodulsee (intermediate)",
+  "67 Garten Buckelpiste (freeride)",
+  "68 Tumigu (freeride)",
+  "69 Matterhorn (intermediate)",
+  "6a Easy Run via Paradies (intermediate)",
+  "6b bis - Variante (advanced)",
+  "6bis Theodulo - Plan Maison (intermediate)",
+  "7 Piergiorgio Grange (intermediate)",
+  "7 Rientro 1 (easy)",
+  "7 Standard (easy)",
+  "7 Ventina Ghiacciaio (intermediate)",
+  "7.0 Ventina Goillet (intermediate)",
+  "7.00 Ventina Bardoney 1 (intermediate)",
+  "70 Schusspiste (intermediate)"
+ ],
+ "fragment_of": "Matterhorn (Zermatt – Cervinia – Valtournenche – Torgnon)"
+}

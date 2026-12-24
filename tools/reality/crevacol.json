@@ -1,0 +1,84 @@
+{
+ "_about": "What was found by hand about Crévacol (Saint-Rhémy-en-Bosses), winter 2026/27. Sources: data-sources/research/it/out/crevacol.json",
+ "lifts": {
+  "Testa Bassa": {
+   "he": "טסטה באסה",
+   "colour": "#2f4f9e"
+  },
+  "Saint-Rhémy": {
+   "he": "סן רמי"
+  },
+  "Baby La Rosière": {
+   "he": "בייבי לה רוזייר"
+  }
+ },
+ "walls": [
+  "#8f8a80",
+  "#a39b8d",
+  "#e6e1d6",
+  "#6b4a36",
+  "#7a5a40"
+ ],
+ "roofs": [
+  "#8b8985",
+  "#77736d",
+  "#9a6a52"
+ ],
+ "palettes": [],
+ "places": [
+  {
+   "name": "Arp du Jeu",
+   "he": "ארפ דו ז'ה",
+   "kind": "food",
+   "lat": 45.82863,
+   "lon": 7.15638
+  },
+  {
+   "name": "Hôtel des Alpes",
+   "he": "דז אלפ",
+   "kind": "food",
+   "lat": 45.82205,
+   "lon": 7.17225
+  },
+  {
+   "name": "Cappella Gorres",
+   "he": "קפלה גור",
+   "kind": "landmark",
+   "lat": 45.82081,
+   "lon": 7.16507
+  },
+  {
+   "name": "Basse Tête",
+   "he": "באס טט 2448",
+   "kind": "peak",
+   "lat": 45.83852,
+   "lon": 7.15903
+  },
+  {
+   "name": "Mont Bortsalet",
+   "he": "בורצלה 2506",
+   "kind": "peak",
+   "lat": 45.84035,
+   "lon": 7.15034
+  },
+  {
+   "name": "Tête de Crevacol",
+   "he": "טט דה קרבקול 2612",
+   "kind": "peak",
+   "lat": 45.84305,
+   "lon": 7.14064
+  }
+ ],
+ "he": {
+  "Saint-Rhémy-en-Bosses": "סן רמי אן בוס",
+  "Saint-Rhémy": "סן רמי",
+  "La Thuilettaz": "לה טווילטה",
+  "Les Gorres": "לה גור",
+  "La Vulpillière": "לה וולפילייר",
+  "Le Suil": "לה סוויל",
+  "Le Tat": "לה טה",
+  "Les Mottes": "לה מוט",
+  "Farettes": "פארט",
+  "Cuchepache": "קושפאש"
+ }
+}

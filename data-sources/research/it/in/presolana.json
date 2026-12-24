@@ -1,0 +1,827 @@
+{
+ "key": "presolana",
+ "id": "5c96ab9f4ff1",
+ "title": "Presolana – Val Camonica (Monte Pora – Colere – Borno – Montecampione)",
+ "he": "פרזולנה – ואל קמוניקה (מונטה פורה – בורנו)",
+ "km": 85.8,
+ "also": [
+  "Monte Pora",
+  "Presolana",
+  "Colere",
+  "Nuova Lizzola",
+  "Spiazzi di Gromo",
+  "Borno",
+  "Montecampione",
+  "Val Palot",
+  "Lizzola",
+  "Valbondione",
+  "Schilpario"
+ ],
+ "villages": [],
+ "web": "https://www.montepora.com/",
+ "middle": [
+  45.90395,
+  10.10393
+ ],
+ "heights_m": [
+  950,
+  2176.8
+ ],
+ "box": {
+  "south": 45.7841,
+  "north": 46.0238,
+  "west": 9.9592,
+  "east": 10.2487
+ },
+ "lifts": [
+  {
+   "name": "Vodala",
+   "ref": "3",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 1809,
+   "from_m": 1177,
+   "to_m": 1626,
+   "a": [
+    45.9705,
+    9.96176
+   ],
+   "b": [
+    45.95779,
+    9.97633
+   ]
+  },
+  {
+   "name": "Carbonera - Malga Polzone",
+   "ref": "B",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": true,
+   "status": "operating",
+   "m": 1531,
+   "from_m": 1058,
+   "to_m": 1555,
+   "a": [
+    45.97661,
+    10.07384
+   ],
+   "b": [
+    45.98081,
+    10.05499
+   ]
+  },
+  {
+   "name": "Malga Polzone - Cima Bianca",
+   "ref": "D",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1452,
+   "from_m": 1553,
+   "to_m": 2081,
+   "a": [
+    45.98086,
+    10.0547
+   ],
+   "b": [
+    45.97136,
+    10.04183
+   ]
+  },
+  {
+   "name": "Sponda Vaga",
+   "ref": "5",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 1352,
+   "from_m": 1678,
+   "to_m": 2028,
+   "a": [
+    45.99414,
+    9.99993
+   ],
+   "b": [
+    46.00479,
+    10.00836
+   ]
+  },
+  {
+   "name": "Plai - Monte Altissimo",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1245,
+   "from_m": 1290,
+   "to_m": 1688,
+   "a": [
+    45.92573,
+    10.17676
+   ],
+   "b": [
+    45.91466,
+    10.17444
+   ]
+  },
+  {
+   "name": "Cima Pora",
+   "ref": "2",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1218,
+   "from_m": 1457,
+   "to_m": 1866,
+   "a": [
+    45.88934,
+    10.09365
+   ],
+   "b": [
+    45.8857,
+    10.10847
+   ]
+  },
+  {
+   "name": "Le Ogne - Plai",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1209,
+   "from_m": 999,
+   "to_m": 1293,
+   "a": [
+    45.93635,
+    10.17827
+   ],
+   "b": [
+    45.92562,
+    10.17587
+   ]
+  },
+  {
+   "name": "Costa Gosa",
+   "ref": "5",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 1162,
+   "from_m": 1159,
+   "to_m": 1593,
+   "a": [
+    45.96891,
+    9.95917
+   ],
+   "b": [
+    45.95975,
+    9.96639
+   ]
+  },
+  {
+   "name": "Rambasì",
+   "ref": "4",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 1127,
+   "from_m": 1493,
+   "to_m": 1965,
+   "a": [
+    46.01934,
+    10.00604
+   ],
+   "b": [
+    46.00922,
+    10.00582
+   ]
+  },
+  {
+   "name": "Le Baite",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1046,
+   "from_m": 1671,
+   "to_m": 1831,
+   "a": [
+    45.8351,
+    10.23535
+   ],
+   "b": [
+    45.83716,
+    10.2485
+   ]
+  },
+  {
+   "name": "Corne Gemelle - Ferrantino",
+   "ref": "C",
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": false,
+   "status": "operating",
+   "m": 1029,
+   "from_m": 1830,
+   "to_m": 2174,
+   "a": [
+    45.97609,
+    10.04743
+   ],
+   "b": [
+    45.96926,
+    10.03846
+   ]
+  },
+  {
+   "name": "Pian de l'Asen",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1000,
+   "from_m": 1592,
+   "to_m": 1861,
+   "a": [
+    45.89233,
+    10.09855
+   ],
+   "b": [
+    45.88645,
+    10.1083
+   ]
+  },
+  {
+   "name": "Duadello",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "disused",
+   "m": 951,
+   "from_m": 1073,
+   "to_m": 1326,
+   "a": [
+    45.79163,
+    10.1748
+   ],
+   "b": [
+    45.78411,
+    10.169
+   ]
+  },
+  {
+   "name": "Valzelli",
+   "ref": "7",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 926,
+   "from_m": 1433,
+   "to_m": 1637,
+   "a": [
+    45.88691,
+    10.08049
+   ],
+   "b": [
+    45.88228,
+    10.09041
+   ]
+  },
+  {
+   "name": "Pagherola",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 856,
+   "from_m": 1445,
+   "to_m": 1680,
+   "a": [
+    45.92231,
+    10.17457
+   ],
+   "b": [
+    45.91466,
+    10.17339
+   ]
+  },
+  {
+   "name": "Larice",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 706,
+   "from_m": 1666,
+   "to_m": 1798,
+   "a": [
+    45.83475,
+    10.23439
+   ],
+   "b": [
+    45.83059,
+    10.22751
+   ]
+  },
+  {
+   "name": "Vaccarizza",
+   "ref": "4",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 645,
+   "from_m": 1558,
+   "to_m": 1691,
+   "a": [
+    45.95942,
+    9.97091
+   ],
+   "b": [
+    45.95622,
+    9.97786
+   ]
+  },
+  {
+   "name": "Cavandola",
+   "ref": "2",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 629,
+   "from_m": 1258,
+   "to_m": 1494,
+   "a": [
+    46.02379,
+    10.01114
+   ],
+   "b": [
+    46.0193,
+    10.00621
+   ]
+  },
+  {
+   "name": "Due Baite",
+   "ref": "3",
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": false,
+   "status": "operating",
+   "m": 565,
+   "from_m": 1449,
+   "to_m": 1655,
+   "a": [
+    46.02087,
+    10.00829
+   ],
+   "b": [
+    46.01594,
+    10.01004
+   ]
+  },
+  {
+   "name": "Campo scuola",
+   "ref": "2",
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": false,
+   "status": "operating",
+   "m": 503,
+   "from_m": 1160,
+   "to_m": 1257,
+   "a": [
+    45.96935,
+    9.95952
+   ],
+   "b": [
+    45.96677,
+    9.96486
+   ]
+  },
+  {
+   "name": "Magnolini",
+   "ref": "7",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 486,
+   "from_m": 1593,
+   "to_m": 1636,
+   "a": [
+    45.88116,
+    10.08745
+   ],
+   "b": [
+    45.87699,
+    10.08561
+   ]
+  },
+  {
+   "name": "Capanno",
+   "ref": "E",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 450,
+   "from_m": 1430,
+   "to_m": 1593,
+   "a": [
+    45.97856,
+    10.06004
+   ],
+   "b": [
+    45.97831,
+    10.05423
+   ]
+  },
+  {
+   "name": "Donico - Paghera Giogo",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 437,
+   "from_m": 1206,
+   "to_m": 1344,
+   "a": [
+    45.9306,
+    10.0846
+   ],
+   "b": [
+    45.927,
+    10.08688
+   ]
+  },
+  {
+   "name": "Termen",
+   "ref": "1",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 377,
+   "from_m": 1516,
+   "to_m": 1635,
+   "a": [
+    45.88622,
+    10.09278
+   ],
+   "b": [
+    45.88332,
+    10.0953
+   ]
+  },
+  {
+   "name": "Ogne 1",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 364,
+   "from_m": 950,
+   "to_m": 1018,
+   "a": [
+    45.93965,
+    10.18076
+   ],
+   "b": [
+    45.93653,
+    10.17936
+   ]
+  },
+  {
+   "name": "Campo Scuola",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 298,
+   "from_m": 1746,
+   "to_m": 1792,
+   "a": [
+    45.83762,
+    10.23976
+   ],
+   "b": [
+    45.83657,
+    10.2433
+   ]
+  },
+  {
+   "name": "Gardena",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 287,
+   "from_m": 1145,
+   "to_m": 1206,
+   "a": [
+    45.82763,
+    10.18971
+   ],
+   "b": [
+    45.82586,
+    10.19241
+   ]
+  },
+  {
+   "name": "Giogo",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 243,
+   "from_m": 1288,
+   "to_m": 1349,
+   "a": [
+    45.92935,
+    10.09297
+   ],
+   "b": [
+    45.92717,
+    10.09276
+   ]
+  },
+  {
+   "name": "Donico V",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 211,
+   "from_m": 1200,
+   "to_m": 1242,
+   "a": [
+    45.93056,
+    10.08349
+   ],
+   "b": [
+    45.92873,
+    10.08415
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "disused",
+   "m": 145,
+   "from_m": 1071,
+   "to_m": 1090,
+   "a": [
+    45.79184,
+    10.17465
+   ],
+   "b": [
+    45.79125,
+    10.17299
+   ]
+  },
+  {
+   "name": "Campo scuola",
+   "ref": "1",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": false,
+   "status": "operating",
+   "m": 133,
+   "from_m": 1277,
+   "to_m": 1296,
+   "a": [
+    46.0221,
+    10.0164
+   ],
+   "b": [
+    46.02104,
+    10.01719
+   ]
+  },
+  {
+   "name": "Campo Scuola Termen",
+   "ref": "6",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 111,
+   "from_m": 1632,
+   "to_m": 1647,
+   "a": [
+    45.88265,
+    10.09561
+   ],
+   "b": [
+    45.8833,
+    10.0967
+   ]
+  },
+  {
+   "name": "Campo Scuola Vareno",
+   "ref": "1",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 110,
+   "from_m": 1375,
+   "to_m": 1400,
+   "a": [
+    45.90167,
+    10.10601
+   ],
+   "b": [
+    45.90073,
+    10.10643
+   ]
+  },
+  {
+   "name": "Campo Scuola",
+   "ref": "A",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": true,
+   "status": "operating",
+   "m": 100,
+   "from_m": 1558,
+   "to_m": 1572,
+   "a": [
+    45.98067,
+    10.05473
+   ],
+   "b": [
+    45.97979,
+    10.05444
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 99,
+   "from_m": 1268,
+   "to_m": 1284,
+   "a": [
+    45.92999,
+    10.09085
+   ],
+   "b": [
+    45.92952,
+    10.09194
+   ]
+  },
+  {
+   "name": "Campo Scuola",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 99,
+   "from_m": 1268,
+   "to_m": 1284,
+   "a": [
+    45.92999,
+    10.09086
+   ],
+   "b": [
+    45.92952,
+    10.09195
+   ]
+  },
+  {
+   "name": "Campo scuola",
+   "ref": "1",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 69,
+   "from_m": 1174,
+   "to_m": 1180,
+   "a": [
+    45.97104,
+    9.96172
+   ],
+   "b": [
+    45.97066,
+    9.96242
+   ]
+  }
+ ],
+ "runs": [
+  "1 Sei (easy)",
+  "1 Vareno (advanced)",
+  "1 Vilminore (advanced)",
+  "1, 4 Presolana (intermediate)",
+  "10 Area bob Vareno (novice)",
+  "10 Croce Blu (intermediate)",
+  "10 Polzone (intermediate)",
+  "10 Skiweg del sole alto (easy)",
+  "11 Bretella Corne Gemelle (intermediate)",
+  "11 Raccordo Pozza (intermediate)",
+  "11 Skiweg del sole basso (easy)",
+  "11 Testa (advanced)",
+  "12 Del Sole alta (intermediate)",
+  "12 Fausto Radici (advanced)",
+  "12 Raccordo Cima Pora (intermediate)",
+  "12 Snowboard Cross Park (intermediate)",
+  "12 Vodala (intermediate)",
+  "13 Cima Pora e Coppa Europa (intermediate)",
+  "13 Del Sole bassa (easy)",
+  "13 Orsini (advanced)",
+  "14 Campo scuola (novice)",
+  "14 Raccordo Cima Pora (easy)",
+  "16 Cima Pora destra (intermediate)",
+  "17 Variante Malga Alta (intermediate)",
+  "18 Malga Alta (intermediate)",
+  "19 Variante Boschetto (easy)",
+  "2 Campo Scuola (novice)",
+  "2 Magnolini (easy)",
+  "2 Valgrande (intermediate)",
+  "20 Boschetto (easy)",
+  "21 Pian del Termen illuminata (intermediate)",
+  "22 Campo scuola Pian del Termen (novice)",
+  "23 Snow Tube (novice)",
+  "24 Baita Termen (easy)",
+  "25 Raccordo Magnolini (intermediate)",
+  "26 Valzelli (intermediate)",
+  "3 Due Baite Slalom, Due Baite slalom (intermediate)",
+  "3 Italia (advanced)",
+  "3 Stradina del Vareno (easy)",
+  "3, 5 Stradina del Vareno, Canalone del Vareno (easy)",
+  "4 Due Baite (easy)",
+  "4 Variante canalone del Vareno (intermediate)",
+  "5 Canalone del Vareno (intermediate)",
+  "5 Diretta Carbonera (advanced)",
+  "5 Turistica (intermediate)",
+  "6 Agonistica (intermediate)",
+  "6 Corne Gemelle (intermediate)",
+  "6 Raccordo canalone del Vareno (advanced)",
+  "6 Tappeto campo scuola (novice)",
+  "7 Campo scuola B (intermediate)",
+  "7 Canalino (intermediate)",
+  "7 Raccordo Cima Pora - Vareno (easy)",
+  "7 Variante Turistica (advanced)",
+  "7, 8 Raccordo Cima Pora - Vareno (easy)",
+  "8 Agonistica alta (advanced)",
+  "8 Campo scuola A (intermediate)",
+  "8 Diretta Capanno (intermediate)",
+  "8 Pian dell'Asen sinistra (intermediate)",
+  "9 Bretella Italia (intermediate)",
+  "9 Pagherolo (intermediate)",
+  "9 Pian dell'Asen destra (intermediate)",
+  "Campo Scuola (novice)",
+  "Canalone (advanced)",
+  "Col de Serf (intermediate)",
+  "Diretta (advanced)",
+  "Direttissima (advanced)",
+  "Fodestal (intermediate)",
+  "Gardena (easy)",
+  "Intermedia (intermediate)",
+  "La Splaza (intermediate)",
+  "Larice (intermediate)",
+  "Ogne (advanced)",
+  "Pagherola (easy)",
+  "Panoramica (intermediate)",
+  "Pian d'Aprile (intermediate)",
+  "Regina dei Monti (intermediate)",
+  "SK1 Valzelli, Sentiero Monte Alto (easy)",
+  "Secondino (intermediate)",
+  "Secondino la nera (advanced)",
+  "Sentiero Monte Alto (easy)",
+  "Valmaione (easy)",
+  "Valmaione (intermediate)",
+  "verso Scanapà (easy)",
+  "verso Scanapà (freeride)"
+ ]
+}

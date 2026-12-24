@@ -169,4 +169,107 @@
     b.cyl(2, 1.35, 9, 8, 0xd8d3c6, 0, 8, 0); b.cyl(1.9, 1.1, 4.6, 8, 0xe2ddd0, 0, 15.5, 0); b.ball(1.05, 0xe2ddd0, 0, 21.2, 0); b.cyl(0.5, 0.36, 4.6, 6, 0xe2ddd0, 1.3, 18.8, 0, 0, 0, -0.5); b.cyl(0.5, 0.4, 3.6, 6, 0xe2ddd0, -1.3, 19, 0.3, 0.5, 0, 2.7);
     return b;
   });
+
+  // ------------------------------------------------------------------ Val Thorens (measured on the aerial photo of the IGN, looks from photographs)
+  function beam(b, ax, ay, az, bx, by, bz, w, col) {          // a straight steel member from one point to another
+    var dx = bx - ax, dy = by - ay, dz = bz - az, L = Math.sqrt(dx * dx + dy * dy + dz * dz);
+    b.box(w, L, w, col, (ax + bx) / 2, (ay + by) / 2, (az + bz) / 2, Math.atan2(dz, dy), 0, -Math.asin(dx / L));
+  }
+  // Caron 3200: a cube of pale metal on a narrow dark foot, two floors of glass to the valley, a terrace with a glass rail on its roof (21 m)
+  def('caron3200', 'קארון 3200', 'Caron 3200', function (b) {
+    b.post(16, 9, 15, 0x3a3d40, 0, -5, 0);
+    b.post(21, 11, 20, [0xc9cdd0, 0x8a8175], 0, 4, 0);
+    b.box(19.4, 7.4, 0.3, 0x2c4456, 0, 9.4, 10.05); b.box(0.3, 7.4, 13, 0x2c4456, -10.55, 9.4, 3);
+    for (var i = -4; i <= 4; i++) b.box(0.22, 7.4, 0.2, 0xdfe3e6, i * 2.2, 9.4, 10.25);
+    b.box(19.4, 0.4, 0.4, 0xdfe3e6, 0, 9.4, 10.2);
+    b.box(21.2, 1.0, 0.12, 0x9fc0d2, 0, 15.5, 10); b.box(21.2, 1.0, 0.12, 0x9fc0d2, 0, 15.5, -10); b.box(0.12, 1.0, 20, 0x9fc0d2, 10.5, 15.5, 0); b.box(0.12, 1.0, 20, 0x9fc0d2, -10.5, 15.5, 0);
+    b.post(9, 3.2, 8, [0xb3b8bc, SNOW], 3.5, 15, -5);
+    for (i = 0; i < 5; i++) { b.cyl(1.1, 0.1, 0.5, 6, i % 2 ? 0x2f3336 : 0x8b2f2a, -7.5 + i * 3.6, 17.2, 5.5); b.box(0.1, 2.2, 0.1, DARK, -7.5 + i * 3.6, 16.1, 5.5); }
+    return b;
+  });
+  // the top of the cable car of Cime Caron: two leaning lattice towers of dark steel, 36 m from one to the other, the cables between their heads (44 m)
+  def('caronTowers', 'רכבל סים קארון', 'Top station of the Cime Caron cable car', function (b) {
+    var C = 0x43494d;
+    b.post(11, 3, 12, [0x9b968d, SNOW], 0, -1, -14); b.post(10, 8, 26, [0x8d8a84, SNOW], 0, -2, 0); b.post(11, 5, 11, [0x6d6a64, SNOW], 0, 4, 4);
+    function tower(z0, z1, top) {
+      for (var s = -1; s <= 1; s += 2) for (var t = -1; t <= 1; t += 2) beam(b, s * 4.6, 0, z0 + t * 3.2, s * 3.4, top, z1 + t * 1.5, 0.55, C);
+      for (var k = 0; k < 5; k++) {
+        var u = k / 5, v = (k + 1) / 5, zu = z0 + (z1 - z0) * u, zv = z0 + (z1 - z0) * v, wu = 4.6 - 1.2 * u, wv = 4.6 - 1.2 * v, du = 3.2 - 1.7 * u, dv = 3.2 - 1.7 * v;
+        for (s = -1; s <= 1; s += 2) { beam(b, s * wu, top * u, zu + du, s * wv, top * v, zv - dv, 0.28, C); beam(b, s * wu, top * u, zu - du, s * wv, top * v, zv + dv, 0.28, C); beam(b, -s * wu, top * u, zu + s * du, s * wv, top * v, zv + s * dv, 0.28, C); }
+        b.box(wv * 2, 0.3, 0.3, C, 0, top * v, zv + dv); b.box(wv * 2, 0.3, 0.3, C, 0, top * v, zv - dv);
+      }
+      b.box(9.6, 1.1, 4.4, [C, SNOW], 0, top + 0.4, z1);
+    }
+    tower(17, 21.5, 19); tower(-15, -20, 21);
+    for (var s = -1; s <= 1; s += 2) beam(b, s * 3, 19.8, 21.5, s * 3, 21.8, -20, 0.2, DARK);
+    return b;
+  });
+  // the walk of glass on Cime Caron: one straight piece of the tube on its legs (as long as its scale), and the round room where the pieces meet
+  def('glassWalk', 'המעבר הפנורמי', 'Panoramic walkway', function (b) {
+    b.cyl(1.7, 1.7, 36, 8, function (nx, ny) { return ny > 0.8 ? 0xe9eef2 : ny < -0.2 ? 0x9aa2a8 : 0x9fc2d6; }, 0, 5, -18, PI / 2, 0, 0);
+    for (var i = 0; i <= 12; i++) b.cyl(1.82, 1.82, 0.3, 8, 0xe4e8ea, 0, 5, -18 + i * 2.97, PI / 2, 0, 0);
+    for (i = -1; i <= 1; i++) for (var s = -1; s <= 1; s += 2) beam(b, 0, 3.6, i * 13, s * 1.8, -6, i * 13, 0.4, 0xc3c8cb);
+    return b;
+  });
+  def('glassRound', 'חדר התצפית', 'Round room of the walkway', function (b) {
+    b.cyl(4.6, 4.6, 0.6, 12, [0xb7bdc1, SNOW], 0, 3, 0); b.cyl(4.4, 4.4, 2.6, 12, 0x9fc2d6, 0, 3.6, 0); b.cyl(4.8, 0.2, 1.5, 12, 0xe6ebee, 0, 6.2, 0);
+    for (var i = 0; i < 12; i++) b.box(0.22, 2.6, 0.22, 0xe4e8ea, Math.sin(i * PI / 6) * 4.5, 4.9, Math.cos(i * PI / 6) * 4.5);
+    for (i = 0; i < 4; i++) b.box(0.4, 10, 0.4, 0xc3c8cb, i < 2 ? -2.6 : 2.6, -2, i % 2 ? 2.6 : -2.6);
+    return b;
+  });
+  // Funitel Peclet, the foot: the long hall of green-grey metal on slanting stilts, white triangles along its side, two houses of six corners
+  // with white walls and a pyramid of glass, the garage of the cabins (84 m; +X = east, +Z = south when it looks south)
+  def('pecletBase', 'פוניטל פקלה', 'Funitel Peclet', function (b) {
+    var G = 0x4c5a56, ROOF = [0x3c4643, SNOW];
+    b.box(43, 7, 17, function (nx, ny) { return ny > 0.6 ? SNOW : G; }, 14, 8.5, 8, 0, -0.1, 0);
+    b.box(3, 5.4, 12, DARK, 35.4, 8.2, 10.2, 0, -0.1, 0);
+    for (var i = 0; i < 9; i++) for (var s = -1; s <= 1; s += 2) {
+      var x = -5 + i * 4.6, z = 8 + (x - 14) * 0.1 + s * 8.6;
+      b.prism([[-1.7, 0], [1.7, 0], [0, 2.6]], 0.2, WHITE, x, 8.6, z, 0, -0.1, 0);
+    }
+    for (i = 0; i < 6; i++) for (s = -1; s <= 1; s += 2) { x = 0 + i * 6; beam(b, x, 5.2, 8 + (x - 14) * 0.1 + s * 7, x + 2.4, -3, 8 + (x - 14) * 0.1 + s * 5, 0.5, 0x6d7672); }
+    b.box(34, 6.5, 19, function (nx, ny) { return ny > 0.6 ? SNOW : 0x6a7076; }, -31, 3.2, 17, 0, 0.57, 0); b.post(8, 6.5, 14, [G, SNOW], -10.5, 0, 9);
+    function hexa(x, z, r, h) { b.cyl(r, r, h, 6, [WHITE, SNOW], x, 0, z, 0, 0.5, 0); b.cyl(r * 1.04, r * 1.04, 0.7, 6, [0xd8dcde, SNOW], x, h, z, 0, 0.5, 0); for (var k = 0; k < 6; k++) { var a = 0.5 + (k + 0.5) * PI / 3; b.prism([[-r * 0.34, 0], [r * 0.34, 0], [0, h * 0.8]], 0.2, 0x8c2f2c, x + Math.sin(a) * r * 0.88, 0.2, z + Math.cos(a) * r * 0.88, 0, a, 0); } }
+    hexa(-3, -17, 12.5, 5); hexa(14, -25, 8.8, 4.4);
+    b.cyl(3.6, 0, 9.5, 4, function (nx, ny, nz) { return nx + nz > 0 ? 0x9cc4dc : 0xdfeaf2; }, 14, 4.8, -25, 0, 0.4, 0);
+    b.box(13, 2.0, 0.5, RED, 14, 3.6, -33.6);
+    b.cyl(1.9, 1.9, 13, 8, 0xcfe0ea, -1.5, 2.6, -8, PI / 2, 0, 0);
+    return b;
+  });
+  // Funitel Peclet, the top at 2940 m: a white box, its valley end in the air on a white steel frame (52 m, the cables leave along +Z)
+  def('pecletTop', 'פסגת הפוניטל', 'Top of the Funitel Peclet', function (b) {
+    b.box(17, 9, 45, function (nx, ny) { return ny > 0.6 ? SNOW : 0xe8ebec; }, 0, 9, -4); b.post(16, 6, 24, [0xb9b5ac, SNOW], 0, -2, -14); b.box(13, 6, 0.4, DARK, 0, 8.6, 18.6);
+    b.box(17.1, 1.2, 44, 0x5f7f9a, 0, 11.6, -4);
+    for (var s = -1; s <= 1; s += 2) {
+      beam(b, s * 7.6, 13, 18, s * 7.6, 13, 26, 0.5, WHITE); beam(b, s * 7.6, 5, 18, s * 7.6, 5, 26, 0.5, WHITE); beam(b, s * 7.6, 5, 26, s * 7.6, 13, 26, 0.5, WHITE); beam(b, s * 7.6, 5, 18, s * 7.6, 13, 26, 0.4, WHITE);
+      for (var k = 0; k < 3; k++) { beam(b, s * 7.6, 4.6, 2 + k * 8, s * 7.6, -9, 2 + k * 8, 0.7, WHITE); beam(b, s * 7.6, 4.6, 2 + k * 8, s * 7.6, -9, -4 + k * 8, 0.4, WHITE); }
+    }
+    b.box(16, 0.5, 0.5, WHITE, 0, 13, 26); b.box(16, 0.5, 0.5, WHITE, 0, 5, 26);
+    return b;
+  });
+  // the gondola Face Nord, the top at 2996 m: a tall dark hall with a slanting front on a foot of concrete (30 m, the cable leaves along +Z)
+  def('faceNordTop', 'פסגת פאס נור', 'Top of the Face Nord gondola', function (b) {
+    var C = 0x3b3633;
+    b.post(13, 7, 16, [0x8c8983, SNOW], 0, -4, -5);
+    b.add(K.prismTris([[-13, 0], [9, 0], [15, 9], [12, 15.5], [-13, 13]], 15), function (nx, ny, nz) { return ny > 0.75 ? SNOW : Math.abs(nz) > 0.8 ? 0x443e3a : C; }, b.mat(0, 3, 0, 0, -PI / 2, 0));
+    b.box(11, 6, 0.6, 0x15181b, 0, 10.5, 12.4, 0.5); b.box(15.2, 1.3, 18, 0x6f8494, 0, 12.6, -3);
+    for (var s = -1; s <= 1; s += 2) { beam(b, s * 5.5, 3.2, 8, s * 5.5, -6, 1, 0.7, 0x70757a); beam(b, s * 5.5, 3.2, 2, s * 5.5, -6, 1, 0.7, 0x70757a); }
+    return b;
+  });
+  // the gondola Deux Lacs, the top at 2512 m: a long hood of black glass over a wall of grey glass (42 m, the cable leaves along +Z)
+  def('deuxLacsTop', 'פסגת דה לאק', 'Top of the Deux Lacs gondola', function (b) {
+    b.post(13.5, 5.4, 38, [0x75838b, SNOW], 0, 0, -1);
+    for (var i = -7; i <= 7; i++) for (var s = -1; s <= 1; s += 2) b.box(0.12, 5.2, 0.3, 0xd5dadd, s * 6.8, 2.7, i * 2.6 - 1);
+    b.add(K.prismTris([[-5.6, 0], [5.6, 0], [6.4, 2.2], [5.2, 4.8], [-5.2, 4.8], [-6.4, 2.2]], 41), function (nx, ny) { return ny > 0.8 ? SNOW : 0x17191c; }, b.mat(0, 5.6, 0, 0, 0, 0));
+    for (i = -6; i <= 6; i++) for (s = -1; s <= 1; s += 2) b.box(0.1, 2.4, 0.35, 0x6b747b, s * 6.1, 8.6, i * 3.1, 0, 0, s * 0.42);
+    b.box(9.5, 3.6, 0.3, 0x2a3138, 0, 8, 20.6);
+    return b;
+  });
+  // where the zip line La Bee starts: half a barrel of grey tin, wood below it, everything yellow (12 m)
+  def('beeHut', 'לה בי', 'La Bee zip line', function (b) {
+    b.cyl(4.2, 4.2, 10, 14, function (nx, ny) { return ny > 0.7 ? SNOW : TIN; }, 0, 0, -5, PI / 2, 0, 0, 3); b.box(11, 3.2, 3, 0x7a5236, 3, 1.6, 6); b.box(11.6, 0.5, 4, [0x6b4e38, SNOW], 3, 3.5, 6);
+    for (var i = 0; i < 4; i++) b.box(1.9, 2.2, 0.15, 0xf6c51c, -1 + i * 2.6, 1.8, 7.6);
+    b.box(1.7, 6.4, 0.5, 0xf6c51c, -4.6, 3.2, 8); b.box(0.5, 7.4, 0.6, 0x7b8085, -3.5, 3.7, 8); b.box(1.8, 1.8, 0.2, 0x1e1f20, -4.6, 4.6, 8.3);
+    b.box(4, 0.4, 6, 0x8e959b, 7, 1.2, -3); return b;
+  });
 })();

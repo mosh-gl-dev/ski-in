@@ -1,0 +1,17 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/fr/out/semnoz.json)",
+ "houses": [
+  {
+   "name": "Le 1407 (Chez JP), Bauges side",
+   "lat": 45.78208,
+   "lon": 6.10824,
+   "floors": 2,
+   "wall": "#4f3626",
+   "roof": "gable",
+   "roofc": "#8f969a",
+   "style": "timber",
+   "tower": null,
+   "bays": 3
+  }
+ ]
+}

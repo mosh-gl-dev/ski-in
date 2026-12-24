@@ -1,0 +1,372 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/it/out/ahrntal.json",
+ "lifts": {
+  "Speikboden - Monte Spico, Speikboden, Monte Spico": {
+   "he": "שפייקבודן",
+   "colour": "#eceded",
+   "station": [
+    "stationHood",
+    "#b9bcbf"
+   ]
+  },
+  "Klaussee 2": {
+   "he": "קלאוסזה 2",
+   "colour": "#c4202a",
+   "station": [
+    "stationHood",
+    "#26272b"
+   ]
+  },
+  "Sonnen": {
+   "he": "זונן",
+   "colour": "#b01e28",
+   "station": [
+    "stationBox",
+    "#a3202a"
+   ]
+  },
+  "Bernhard Glück": {
+   "he": "ברנהרד גליק",
+   "kind": "bubble",
+   "seats": 6,
+   "bubble": true,
+   "station": [
+    "stationHood",
+    "#23272d"
+   ]
+  },
+  "Klaussee 1": {
+   "he": "קלאוסזה 1"
+  },
+  "Seenock": {
+   "he": "זיינוק",
+   "colour": "#3a3d44"
+  },
+  "K-Express": {
+   "he": "קיי אקספרס",
+   "colour": "#c4202a"
+  },
+  "Panorama": {
+   "he": "פנורמה",
+   "colour": "#c4202a"
+  },
+  "Sonnklar": {
+   "he": "זונקלאר",
+   "bubble": true,
+   "kind": "bubble",
+   "station": [
+    "stationHood",
+    "#e6e7e6"
+   ]
+  },
+  "Pichler": {
+   "he": "פיכלר"
+  },
+  "Alm-Express": {
+   "he": "אלם אקספרס",
+   "colour": "#eceded"
+  },
+  "Almboden": {
+   "he": "אלמבודן",
+   "kind": "chair",
+   "bubble": false
+  },
+  "Steinhaus": {
+   "he": "שטיינהאוס"
+  },
+  "Brugger": {
+   "he": "ברוגר"
+  },
+  "Berger": {
+   "he": "ברגר"
+  },
+  "Alpinwellt Family Skilift Weißenbach": {
+   "he": "וייסנבאך"
+  },
+  "Family Fun Park": {
+   "he": "פמילי פאן פארק"
+  },
+  "Tottomandl": {
+   "he": "טוטומנדל"
+  },
+  "Snow Tubing Area": {
+   "he": "סנואו טיובינג"
+  }
+ },
+ "walls": [
+  "#f2eee5",
+  "#ece1c9",
+  "#e3cfa6",
+  "#9b7048",
+  "#6d4a32",
+  "#b9a78c",
+  "#c9b79a"
+ ],
+ "roofs": [
+  "#6f6861",
+  "#8a8278",
+  "#9c5a44",
+  "#54524f",
+  "#7a5b49"
+ ],
+ "palettes": [
+  {
+   "name": "Steinhaus",
+   "lat": 46.9957,
+   "lon": 11.981,
+   "km": 0.55,
+   "walls": [
+    "#f4f1ea",
+    "#efe4cc",
+    "#e8cf9c",
+    "#a3713f",
+    "#74502f"
+   ],
+   "roofs": [
+    "#7c756c",
+    "#938b80",
+    "#a0573f",
+    "#5a5753"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Speikboden plateau",
+   "lat": 46.9257,
+   "lon": 11.9037,
+   "km": 0.25,
+   "walls": [
+    "#7a5a3d",
+    "#a98a63",
+    "#c9c4b8",
+    "#8f9396"
+   ],
+   "roofs": [
+    "#8a8c8d",
+    "#5f5a54",
+    "#a35a48"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Klausberg huts",
+   "lat": 46.9838,
+   "lon": 11.9845,
+   "km": 0.3,
+   "walls": [
+    "#8a6240",
+    "#6b4a30",
+    "#e9e1d2"
+   ],
+   "roofs": [
+    "#8d867c",
+    "#6d675f"
+   ],
+   "style": "timber",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "Sonnklarhütte",
+   "he": "זונקלאר הוטה ומגדל התצפית 2400",
+   "kind": "food",
+   "lat": 46.91538,
+   "lon": 11.90345
+  },
+  {
+   "name": "Bergrestaurant Speikboden",
+   "he": "מסעדת שפייקבודן",
+   "kind": "food",
+   "lat": 46.92565,
+   "lon": 11.90253
+  },
+  {
+   "name": "Iglu Après-Ski",
+   "he": "בר האיגלו – אפרה סקי",
+   "kind": "food",
+   "lat": 46.92576,
+   "lon": 11.90303
+  },
+  {
+   "name": "Trejeralm",
+   "he": "טרייר אלם",
+   "kind": "food",
+   "lat": 46.92221,
+   "lon": 11.91375
+  },
+  {
+   "name": "Snowpark Speikboden",
+   "he": "סנופארק שפייקבודן",
+   "kind": "landmark",
+   "lat": 46.923,
+   "lon": 11.89157
+  },
+  {
+   "name": "Speikboden",
+   "he": "שפייקבודן 2517",
+   "kind": "peak",
+   "lat": 46.91818,
+   "lon": 11.89026
+  },
+  {
+   "name": "Kristallalm",
+   "he": "קריסטל אלם",
+   "kind": "food",
+   "lat": 46.985,
+   "lon": 11.9846
+  },
+  {
+   "name": "Moaregg Alm",
+   "he": "מוארג אלם",
+   "kind": "food",
+   "lat": 46.98392,
+   "lon": 11.98526
+  },
+  {
+   "name": "Almboden",
+   "he": "אלמבודן",
+   "kind": "food",
+   "lat": 46.9833,
+   "lon": 11.98255
+  },
+  {
+   "name": "Alpine Coaster Klausberg-Flitzer",
+   "he": "רכבת ההרים קלאוסברג פליצר",
+   "kind": "landmark",
+   "lat": 46.9823,
+   "lon": 11.9825
+  },
+  {
+   "name": "Speckalm",
+   "he": "שפק אלם",
+   "kind": "food",
+   "lat": 46.97654,
+   "lon": 11.98773
+  },
+  {
+   "name": "Baurschaftalm",
+   "he": "באורשאפט אלם",
+   "kind": "food",
+   "lat": 46.97369,
+   "lon": 11.99098
+  },
+  {
+   "name": "Klaussee",
+   "he": "אגם קלאוסזה 2162",
+   "kind": "landmark",
+   "lat": 46.96499,
+   "lon": 11.99362
+  },
+  {
+   "name": "Snowpark Funtaklaus",
+   "he": "סנופארק פונטקלאוס",
+   "kind": "landmark",
+   "lat": 46.96672,
+   "lon": 11.99969
+  },
+  {
+   "name": "Rauchkofel",
+   "he": "ראוכקופל 2653",
+   "kind": "peak",
+   "lat": 46.9587,
+   "lon": 11.99749
+  },
+  {
+   "name": "Hexenkessel",
+   "he": "הקסנקסל – אפרה סקי",
+   "kind": "food",
+   "lat": 46.99361,
+   "lon": 11.97875
+  },
+  {
+   "name": "Kornkasten mining museum",
+   "he": "מוזיאון המכרות קורנקסטן",
+   "kind": "landmark",
+   "lat": 46.99381,
+   "lon": 11.97587
+  },
+  {
+   "name": "Burg Taufers",
+   "he": "טירת טאופרס",
+   "kind": "landmark",
+   "lat": 46.92324,
+   "lon": 11.94867
+  },
+  {
+   "name": "Reiner Pfarrkirche",
+   "he": "כנסיית ריין",
+   "kind": "landmark",
+   "lat": 46.9477,
+   "lon": 12.0613
+  }
+ ],
+ "he": {
+  "Steinhaus - Cadipietra": "שטיינהאוס (קדיפייטרה)",
+  "Luttach - Lutago": "לוטאך (לוטאגו)",
+  "Sand in Taufers - Campo Tures": "זנד אין טאופרס (קמפו טורס)",
+  "Mühlen in Taufers - Molini di Tures": "מילן אין טאופרס",
+  "Rein in Taufers - Riva di Tures": "ריין אין טאופרס (ריבה די טורס)",
+  "Weißenbach - Riobianco": "וייסנבאך (ריו ביאנקו)",
+  "St. Johann im Ahrntal - San Giovanni Valle Aurina": "סנט יוהאן (סן ג'ובאני)"
+ },
+ "crowds": [
+  {
+   "lat": 46.92545,
+   "lon": 11.90262,
+   "heading": 60,
+   "w": 0.012,
+   "d": 0.008,
+   "n": 45,
+   "party": true
+  }
+ ],
+ "parts": [
+  {
+   "name": "Klausberg – Steinhaus",
+   "he": "קלאוסברג – שטיינהאוס",
+   "lat": 46.979,
+   "lon": 11.989,
+   "km": 5,
+   "also": [
+    "Monte Chiusetta",
+    "Cadipietra",
+    "Ahrntal",
+    "ארנטל"
+   ]
+  },
+  {
+   "name": "Speikboden – Sand in Taufers",
+   "he": "שפייקבודן – זנד אין טאופרס",
+   "lat": 46.925,
+   "lon": 11.912,
+   "km": 5,
+   "also": [
+    "Monte Spico",
+    "Campo Tures"
+   ]
+  },
+  {
+   "name": "Rein in Taufers",
+   "he": "ריין אין טאופרס",
+   "lat": 46.95,
+   "lon": 12.062,
+   "km": 3,
+   "also": [
+    "Riva di Tures"
+   ]
+  },
+  {
+   "name": "Weißenbach",
+   "he": "וייסנבאך",
+   "lat": 46.946,
+   "lon": 11.864,
+   "km": 3,
+   "also": [
+    "Rio Bianco"
+   ]
+  }
+ ]
+}

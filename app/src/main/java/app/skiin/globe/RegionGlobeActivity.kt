@@ -61,6 +61,9 @@ class RegionGlobeActivity : Activity() {
     private var planets: Map<String, String> = emptyMap()
 
     private var chosenSite: String? = null
+    /** What was typed to find it: it may name one ski area or village inside a big site. */
+    private var chosenPlace: String? = null
+    private var typed = ""
     private var quiet = false
     private var opening = false
 
@@ -82,9 +85,11 @@ class RegionGlobeActivity : Activity() {
         override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
             val v = convertView ?: LayoutInflater.from(parent.context).inflate(R.layout.item_globe_result, parent, false)
             val r = results[position]
-            v.findViewById<TextView>(R.id.result_title).text = if (r.he.isNotEmpty()) r.he else r.title
+            v.findViewById<TextView>(R.id.result_title).text = r.meant(typed).second
             val region = data?.regionOf(r.groups.firstOrNull() ?: "")?.title ?: ""
-            val latin = if (r.he.isNotEmpty()) r.title else ""
+            // (under the name of a part, the big site it is in)
+            val own = if (r.he.isNotEmpty()) r.he else r.title
+            val latin = if (r.meant(typed).second != own) own else if (r.he.isNotEmpty()) r.title else ""
             v.findViewById<TextView>(R.id.result_sub).text = listOf(latin, region).filter { it.isNotEmpty() }.joinToString(" · ")
             return v
         }
@@ -167,6 +172,7 @@ class RegionGlobeActivity : Activity() {
                 val q = s?.toString()?.trim() ?: ""
                 clear.visibility = if (q.isEmpty()) View.GONE else View.VISIBLE
                 results.clear()
+                if (!quiet) typed = q
                 if (q.length >= 2) catalog?.search(q, limit = 300)?.sortedByDescending { it.km }?.take(7)?.let { results.addAll(it) }
                 Log.i(GlobeRenderer.TAG, "search '$q': ${results.size} rows, catalog ${catalog != null}, quiet $quiet")
                 if (quiet) results.clear()
@@ -199,19 +205,21 @@ class RegionGlobeActivity : Activity() {
         search.clearFocus()
         (getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager)?.hideSoftInputFromWindow(search.windowToken, 0)
         findViewById<View>(R.id.globe_results).visibility = View.GONE
+        val (site, name) = r.meant(typed)
         quiet = true
-        search.setText(if (r.he.isNotEmpty()) r.he else r.title)
+        search.setText(name)
         quiet = false
-        val region = d.regionOf(r.groups.firstOrNull() ?: "") ?: d.region(d.at(r.site.lat, r.site.lon, 12))
-        choose(region?.k ?: 0, r, region)
-        flyTo(r.site.lat, r.site.lon, max(view.zoom, FOUND_ZOOM))
+        val region = d.regionOf(r.groups.firstOrNull() ?: "") ?: d.region(d.at(site.lat, site.lon, 12))
+        choose(region?.k ?: 0, r, region, site, name)
+        flyTo(site.lat, site.lon, max(view.zoom, FOUND_ZOOM))
     }
 
-    private fun choose(k: Int, row: SiteRow?, region: GlobeRegion?) {
+    private fun choose(k: Int, row: SiteRow?, region: GlobeRegion?, site: app.skiin.resorts.SkiSite? = row?.site, name: String? = null) {
         view.selected = k
-        chosenSite = row?.site?.id
+        chosenSite = site?.id
+        chosenPlace = name
         labels?.let {
-            it.pinLat = row?.site?.lat ?: Double.NaN; it.pinLon = row?.site?.lon ?: Double.NaN
+            it.pinLat = site?.lat ?: Double.NaN; it.pinLon = site?.lon ?: Double.NaN
         }
         val card: View = findViewById(R.id.globe_card)
         if (k == 0 || region == null) {
@@ -220,7 +228,7 @@ class RegionGlobeActivity : Activity() {
             val title: TextView = findViewById(R.id.globe_card_title)
             val sub: TextView = findViewById(R.id.globe_card_sub)
             if (row != null) {
-                title.text = if (row.he.isNotEmpty()) row.he else row.title
+                title.text = name ?: if (row.he.isNotEmpty()) row.he else row.title
                 sub.text = getString(R.string.globe_site_sub, region.title, Math.round(row.km))
             } else {
                 title.text = region.title
@@ -243,7 +251,7 @@ class RegionGlobeActivity : Activity() {
         opening = true
         try {
             val i = Intent(this, PlanetActivity::class.java).putExtra(PlanetActivity.EXTRA_PLANET, planet)
-            if (siteId != null) i.putExtra(PlanetActivity.EXTRA_SITE, siteId)
+            if (siteId != null) i.putExtra(PlanetActivity.EXTRA_SITE, siteId).putExtra(PlanetActivity.EXTRA_PLACE, chosenPlace)
             startActivity(i)
             overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
         } catch (t: Throwable) {

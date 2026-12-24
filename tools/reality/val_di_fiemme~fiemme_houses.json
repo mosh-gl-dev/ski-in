@@ -1,0 +1,557 @@
+{
+ "_about": "Facades seen on photos; sources in data-sources/research/it/out/val_di_fiemme~fiemme.json",
+ "houses": [
+  {
+   "name": "Sporthotel Obereggen",
+   "lat": 46.3842,
+   "lon": 11.5264,
+   "floors": 4,
+   "wall": "#efece4",
+   "roof": "flat",
+   "roofc": "#7c8464",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hotel Sonnalp",
+   "lat": 46.38496,
+   "lon": 11.52885,
+   "floors": 5,
+   "wall": "#f7f5ef",
+   "roof": "gable",
+   "roofc": "#a8694a",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hotel Cristal",
+   "lat": 46.38525,
+   "lon": 11.52966,
+   "floors": 5,
+   "wall": "#9a5a34",
+   "roof": "flat",
+   "roofc": "#8c8a82",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Das Royal",
+   "lat": 46.38545,
+   "lon": 11.52907,
+   "floors": 6,
+   "wall": "#f7f6f2",
+   "roof": "gable",
+   "roofc": "#6b5a4c",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Good Life Hotel Zirm",
+   "lat": 46.38546,
+   "lon": 11.52805,
+   "floors": 4,
+   "wall": "#f3f1ec",
+   "roof": "gable",
+   "roofc": "#5d5650",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hotel Maria",
+   "lat": 46.38492,
+   "lon": 11.52456,
+   "floors": 5,
+   "wall": "#f6f1e4",
+   "roof": "gable",
+   "roofc": "#b4623c",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hotel Obereggen",
+   "lat": 46.3848,
+   "lon": 11.52524,
+   "floors": 4,
+   "wall": "#f3ece0",
+   "roof": "gable",
+   "roofc": "#7a6a5c",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Gasthof Specker",
+   "lat": 46.38432,
+   "lon": 11.52515,
+   "floors": 4,
+   "wall": "#f3f0e8",
+   "roof": "gable",
+   "roofc": "#8a6650",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Kräuterhotel Zischghof",
+   "lat": 46.38616,
+   "lon": 11.52051,
+   "floors": 4,
+   "wall": "#f0e4cc",
+   "roof": "gable",
+   "roofc": "#7a6a5c",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Platzl Mountain Lounge",
+   "lat": 46.38365,
+   "lon": 11.52644,
+   "floors": 2,
+   "wall": "#eef0f0",
+   "roof": "flat",
+   "roofc": "#e6dfc8",
+   "style": "glass",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Berghütte Oberholz",
+   "lat": 46.37167,
+   "lon": 11.54261,
+   "floors": 2,
+   "wall": "#46413c",
+   "roof": "gable",
+   "roofc": "#57514a",
+   "style": "glass",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Epircher Laner Alm",
+   "lat": 46.37251,
+   "lon": 11.53352,
+   "floors": 3,
+   "wall": "#b0743c",
+   "roof": "gable",
+   "roofc": "#6d5646",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Mayrl Alm",
+   "lat": 46.36172,
+   "lon": 11.54371,
+   "floors": 2,
+   "wall": "#a8713f",
+   "roof": "gable",
+   "roofc": "#6d5646",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Zischgalm",
+   "lat": 46.34972,
+   "lon": 11.54802,
+   "floors": 3,
+   "wall": "#b36a30",
+   "roof": "gable",
+   "roofc": "#5f6365",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Ganischgeralm",
+   "lat": 46.35122,
+   "lon": 11.54642,
+   "floors": 2,
+   "wall": "#6e4c34",
+   "roof": "gable",
+   "roofc": "#8a8070",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "In.Treska",
+   "lat": 46.33151,
+   "lon": 11.55807,
+   "floors": 1,
+   "wall": "#8a5a3a",
+   "roof": "gable",
+   "roofc": "#33363a",
+   "style": "glass",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Baita Passo Feudo",
+   "lat": 46.34718,
+   "lon": 11.55948,
+   "floors": 1,
+   "wall": "#9a6a40",
+   "roof": "gable",
+   "roofc": "#6d5646",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Baita Gardoné",
+   "lat": 46.34045,
+   "lon": 11.57928,
+   "floors": 2,
+   "wall": "#6b4a34",
+   "roof": "gable",
+   "roofc": "#7d7468",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Sport Hotel Pampeago",
+   "lat": 46.34194,
+   "lon": 11.53957,
+   "floors": 4,
+   "wall": "#5d4030",
+   "roof": "gable",
+   "roofc": "#5a5048",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hotel Suite Scoiattolo",
+   "lat": 46.3407,
+   "lon": 11.53741,
+   "floors": 5,
+   "wall": "#f3efe8",
+   "roof": "gable",
+   "roofc": "#6b5a4c",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hotel Bellavista",
+   "lat": 46.29106,
+   "lon": 11.46396,
+   "floors": 5,
+   "wall": "#cdb6a6",
+   "roof": "hip",
+   "roofc": "#5d5a58",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Park Hotel Bella Costa",
+   "lat": 46.28959,
+   "lon": 11.44936,
+   "floors": 4,
+   "wall": "#f3efe6",
+   "roof": "gable",
+   "roofc": "#a5744f",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hotel Garden",
+   "lat": 46.28922,
+   "lon": 11.44775,
+   "floors": 4,
+   "wall": "#f5f4f0",
+   "roof": "gable",
+   "roofc": "#8a6650",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Albergo Dolomiti (Cavalese)",
+   "lat": 46.29235,
+   "lon": 11.46132,
+   "floors": 5,
+   "wall": "#f0cbbf",
+   "roof": "hip",
+   "roofc": "#6a6560",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Palazzo della Magnifica Comunità",
+   "lat": 46.29169,
+   "lon": 11.45898,
+   "floors": 3,
+   "wall": "#e6c3a6",
+   "roof": "gable",
+   "roofc": "#b0734e",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Albergo Dolomiti (Lavazè)",
+   "lat": 46.35426,
+   "lon": 11.4925,
+   "floors": 3,
+   "wall": "#ece7dc",
+   "roof": "gable",
+   "roofc": "#7a4a34",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Albergo Bucaneve (Lavazè)",
+   "lat": 46.35458,
+   "lon": 11.49194,
+   "floors": 3,
+   "wall": "#94603f",
+   "roof": "gable",
+   "roofc": "#7a4f3a",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Malga Varena",
+   "lat": 46.35258,
+   "lon": 11.48417,
+   "floors": 1,
+   "wall": "#9a6a3e",
+   "roof": "gable",
+   "roofc": "#8a8070",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Isi Hütte",
+   "lat": 46.3431,
+   "lon": 11.4369,
+   "floors": 2,
+   "wall": "#a5672f",
+   "roof": "gable",
+   "roofc": "#6d6a64",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hotel Pietralba",
+   "lat": 46.391756,
+   "lon": 11.414613,
+   "floors": 4,
+   "wall": "#efece4",
+   "roof": "gable",
+   "roofc": "#6c6a66",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hotel Corno Bianco",
+   "lat": 46.391117,
+   "lon": 11.413862,
+   "floors": 2,
+   "wall": "#f3efe6",
+   "roof": "gable",
+   "roofc": "#9a5f4a",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hotel Peter",
+   "lat": 46.3972,
+   "lon": 11.3889,
+   "floors": 4,
+   "wall": "#f3f0e8",
+   "roof": "gable",
+   "roofc": "#6b5a4c",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Eurotel (Cermis)",
+   "lat": 46.25102,
+   "lon": 11.50244,
+   "floors": 5,
+   "wall": "#ece6da",
+   "roof": "gable",
+   "roofc": "#3f5549",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hotel Sporting (Cermis)",
+   "lat": 46.25015,
+   "lon": 11.5028,
+   "floors": 3,
+   "wall": "#4a3528",
+   "roof": "gable",
+   "roofc": "#3f4a42",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Rifugio Paion",
+   "lat": 46.24217,
+   "lon": 11.50395,
+   "floors": 2,
+   "wall": "#b5793f",
+   "roof": "gable",
+   "roofc": "#5f5a52",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Madonna di Pietralba / Maria Weissenstein",
+   "church": true,
+   "lat": 46.39173,
+   "lon": 11.41298,
+   "wall": "#e4e1da",
+   "roofc": "#a07a66",
+   "eaves": 14,
+   "pitch": 0.75,
+   "towers": [
+    {
+     "w": 6,
+     "h": 25,
+     "cap": "pyramid",
+     "caph": 10,
+     "capc": "#7d3b38",
+     "lat": 46.39162,
+     "lon": 11.4129
+    },
+    {
+     "w": 6,
+     "h": 26,
+     "cap": "onion",
+     "caph": 9,
+     "capc": "#7d3b38",
+     "lat": 46.39156,
+     "lon": 11.41317
+    },
+    {
+     "w": 4,
+     "h": 17,
+     "cap": "pyramid",
+     "caph": 8,
+     "capc": "#8f8a85",
+     "lat": 46.391798,
+     "lon": 11.412946
+    },
+    {
+     "w": 4,
+     "h": 17,
+     "cap": "pyramid",
+     "caph": 8,
+     "capc": "#8f8a85",
+     "lat": 46.391708,
+     "lon": 11.41286
+    }
+   ]
+  },
+  {
+   "name": "Pieve di Santa Maria Assunta",
+   "church": true,
+   "lat": 46.2866,
+   "lon": 11.46191,
+   "wall": "#f1eee6",
+   "roofc": "#4a4440",
+   "eaves": 8,
+   "pitch": 1.2,
+   "towers": [
+    {
+     "w": 6,
+     "h": 34,
+     "cap": "onion",
+     "caph": 5,
+     "capc": "#3a3436",
+     "lat": 46.286524,
+     "lon": 11.461923
+    }
+   ]
+  },
+  {
+   "name": "San Sebastiano (Cavalese)",
+   "church": true,
+   "lat": 46.2914,
+   "lon": 11.45962,
+   "wall": "#c9a58c",
+   "roofc": "#6c6560",
+   "eaves": 8,
+   "pitch": 0.8,
+   "towers": [
+    {
+     "w": 5,
+     "h": 30,
+     "cap": "flat",
+     "caph": 1,
+     "capc": "#8a4f40",
+     "lat": 46.291508,
+     "lon": 11.459656
+    }
+   ]
+  },
+  {
+   "name": "Santi Filippo e Giacomo (Predazzo)",
+   "church": true,
+   "lat": 46.3119,
+   "lon": 11.60299,
+   "wall": "#bfa98f",
+   "roofc": "#a39a5c",
+   "eaves": 13,
+   "pitch": 1.0,
+   "towers": [
+    {
+     "w": 7,
+     "h": 36,
+     "cap": "spire",
+     "caph": 17,
+     "capc": "#5b5655",
+     "lat": 46.312031,
+     "lon": 11.602852
+    }
+   ]
+  },
+  {
+   "name": "Pfarrkirche Petersberg",
+   "church": true,
+   "lat": 46.39702,
+   "lon": 11.39181,
+   "wall": "#ece3cf",
+   "roofc": "#8c8a82",
+   "eaves": 8,
+   "pitch": 1.2,
+   "towers": [
+    {
+     "w": 4,
+     "h": 17,
+     "cap": "spire",
+     "caph": 8,
+     "capc": "#a3483a",
+     "lat": 46.39706,
+     "lon": 11.39183
+    }
+   ]
+  }
+ ]
+}

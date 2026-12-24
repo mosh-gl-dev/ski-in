@@ -1,0 +1,753 @@
+{
+ "key": "tonale",
+ "id": "e33e663b0152",
+ "title": "Pontedilegno – Tonale – Pejo",
+ "he": "פונטה די לניו – טונאלה – פייו",
+ "km": 73.6,
+ "also": [
+  "Ponte di Legno - Passo Tonale",
+  "Pejo 3000",
+  "Pontedilegno – Tonale",
+  "פאסו טונאלה – פונטה די לניו",
+  "Passo Tonale",
+  "Passo del Tonale",
+  "Ponte di Legno",
+  "Adamello Ski",
+  "Presena",
+  "Temù",
+  "פייו 3000",
+  "Peio",
+  "Peio Fonti",
+  "Val di Sole"
+ ],
+ "villages": [
+  "Passo del Tonale",
+  "Ponte di Legno"
+ ],
+ "web": "https://www.pontedilegnotonale.com/",
+ "middle": [
+  46.30358,
+  10.57207
+ ],
+ "heights_m": [
+  1119.6,
+  2997.1
+ ],
+ "box": {
+  "south": 46.2199,
+  "north": 46.3873,
+  "west": 10.4727,
+  "east": 10.6714
+ },
+ "lifts": [
+  {
+   "name": "Funifor Pejo 3000",
+   "ref": "7",
+   "type": "cable_car",
+   "seats": 100,
+   "bubble": null,
+   "status": "operating",
+   "m": 2661,
+   "from_m": 2000,
+   "to_m": 2982,
+   "a": [
+    46.36985,
+    10.6596
+   ],
+   "b": [
+    46.38375,
+    10.63141
+   ]
+  },
+  {
+   "name": "Ponte di Legno - Colonia Vigili",
+   "ref": "11",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 2578,
+   "from_m": 1254,
+   "to_m": 1639,
+   "a": [
+    46.25455,
+    10.51112
+   ],
+   "b": [
+    46.25207,
+    10.54441
+   ]
+  },
+  {
+   "name": "Colonia Vigili - Tonale",
+   "ref": "12",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 2382,
+   "from_m": 1639,
+   "to_m": 1912,
+   "a": [
+    46.25207,
+    10.54441
+   ],
+   "b": [
+    46.25945,
+    10.57346
+   ]
+  },
+  {
+   "name": "Valbiolo",
+   "ref": "24",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 2118,
+   "from_m": 1900,
+   "to_m": 2232,
+   "a": [
+    46.26308,
+    10.59067
+   ],
+   "b": [
+    46.28094,
+    10.58117
+   ]
+  },
+  {
+   "name": "Paradiso",
+   "ref": "27",
+   "type": "gondola",
+   "seats": 15,
+   "bubble": null,
+   "status": "operating",
+   "m": 2089,
+   "from_m": 1851,
+   "to_m": 2575,
+   "a": [
+    46.25684,
+    10.57173
+   ],
+   "b": [
+    46.23906,
+    10.58038
+   ]
+  },
+  {
+   "name": "Valbione-Corno d'Aola-Angelo",
+   "ref": "7",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 1972,
+   "from_m": 1507,
+   "to_m": 2107,
+   "a": [
+    46.24833,
+    10.50738
+   ],
+   "b": [
+    46.23519,
+    10.52371
+   ]
+  },
+  {
+   "name": "Bleis",
+   "ref": "14",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1690,
+   "from_m": 2085,
+   "to_m": 2510,
+   "a": [
+    46.26381,
+    10.56823
+   ],
+   "b": [
+    46.27741,
+    10.55846
+   ]
+  },
+  {
+   "name": "Pejo Fonti - Tarlenta",
+   "ref": "1",
+   "type": "gondola",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 1568,
+   "from_m": 1404,
+   "to_m": 1998,
+   "a": [
+    46.35604,
+    10.66247
+   ],
+   "b": [
+    46.37004,
+    10.66017
+   ]
+  },
+  {
+   "name": "Roccolo Ventura",
+   "ref": "1",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1556,
+   "from_m": 1120,
+   "to_m": 1730,
+   "a": [
+    46.24648,
+    10.47284
+   ],
+   "b": [
+    46.23863,
+    10.48957
+   ]
+  },
+  {
+   "name": "La Croce",
+   "ref": "2",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1352,
+   "from_m": 1501,
+   "to_m": 1895,
+   "a": [
+    46.24376,
+    10.48369
+   ],
+   "b": [
+    46.23511,
+    10.496
+   ]
+  },
+  {
+   "name": "Seggiovia Passo Contrabbandieri",
+   "ref": "26",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1338,
+   "from_m": 2203,
+   "to_m": 2567,
+   "a": [
+    46.28111,
+    10.58284
+   ],
+   "b": [
+    46.29164,
+    10.57449
+   ]
+  },
+  {
+   "name": "Alpe Alta",
+   "ref": "22",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1291,
+   "from_m": 1888,
+   "to_m": 2237,
+   "a": [
+    46.25968,
+    10.58283
+   ],
+   "b": [
+    46.27081,
+    10.57812
+   ]
+  },
+  {
+   "name": "Serodine",
+   "ref": "16",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1255,
+   "from_m": 1880,
+   "to_m": 2221,
+   "a": [
+    46.25818,
+    10.57678
+   ],
+   "b": [
+    46.26869,
+    10.57088
+   ]
+  },
+  {
+   "name": "Ghiacciaio Presena",
+   "ref": "28",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 1143,
+   "from_m": 2585,
+   "to_m": 2722,
+   "a": [
+    46.23837,
+    10.58098
+   ],
+   "b": [
+    46.22811,
+    10.58036
+   ]
+  },
+  {
+   "name": "Doss dei Cembri",
+   "ref": "2",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1127,
+   "from_m": 1968,
+   "to_m": 2311,
+   "a": [
+    46.37061,
+    10.66401
+   ],
+   "b": [
+    46.38021,
+    10.65936
+   ]
+  },
+  {
+   "name": "Casola",
+   "ref": "5",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1030,
+   "from_m": 1497,
+   "to_m": 1860,
+   "a": [
+    46.24899,
+    10.50588
+   ],
+   "b": [
+    46.23989,
+    10.50353
+   ]
+  },
+  {
+   "name": "Sozzine",
+   "ref": "10",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 992,
+   "from_m": 1304,
+   "to_m": 1720,
+   "a": [
+    46.24878,
+    10.52722
+   ],
+   "b": [
+    46.24703,
+    10.51459
+   ]
+  },
+  {
+   "name": "Ghiacciaio Presena",
+   "ref": "28",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 970,
+   "from_m": 2722,
+   "to_m": 2993,
+   "a": [
+    46.22811,
+    10.58036
+   ],
+   "b": [
+    46.2201,
+    10.58529
+   ]
+  },
+  {
+   "name": "Santa Giulia",
+   "ref": "3",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 925,
+   "from_m": 1631,
+   "to_m": 1902,
+   "a": [
+    46.24275,
+    10.49287
+   ],
+   "b": [
+    46.23486,
+    10.49665
+   ]
+  },
+  {
+   "name": "Saroden",
+   "ref": "3",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 909,
+   "from_m": 2177,
+   "to_m": 2468,
+   "a": [
+    46.37537,
+    10.66918
+   ],
+   "b": [
+    46.38214,
+    10.66256
+   ]
+  },
+  {
+   "name": "Doss delle Pertiche",
+   "ref": "4",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 846,
+   "from_m": 1632,
+   "to_m": 1872,
+   "a": [
+    46.24272,
+    10.49367
+   ],
+   "b": [
+    46.23939,
+    10.50354
+   ]
+  },
+  {
+   "name": "Seggiovia Malga Valbiolo",
+   "ref": "25",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 837,
+   "from_m": 2224,
+   "to_m": 2431,
+   "a": [
+    46.28002,
+    10.58095
+   ],
+   "b": [
+    46.27907,
+    10.57016
+   ]
+  },
+  {
+   "name": "Mezoli",
+   "ref": "6",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 763,
+   "from_m": 1408,
+   "to_m": 1543,
+   "a": [
+    46.35548,
+    10.66158
+   ],
+   "b": [
+    46.35812,
+    10.65242
+   ]
+  },
+  {
+   "name": "Vittoria",
+   "ref": "20",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 746,
+   "from_m": 1889,
+   "to_m": 2034,
+   "a": [
+    46.25928,
+    10.58178
+   ],
+   "b": [
+    46.26551,
+    10.57821
+   ]
+  },
+  {
+   "name": "Nigritella",
+   "ref": "13",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 710,
+   "from_m": 1790,
+   "to_m": 2083,
+   "a": [
+    46.25756,
+    10.5648
+   ],
+   "b": [
+    46.2636,
+    10.56778
+   ]
+  },
+  {
+   "name": "Valena",
+   "ref": "23",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 700,
+   "from_m": 1888,
+   "to_m": 2005,
+   "a": [
+    46.25996,
+    10.58323
+   ],
+   "b": [
+    46.26624,
+    10.58347
+   ]
+  },
+  {
+   "name": "Cadì Sit",
+   "ref": "17",
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": false,
+   "status": "operating",
+   "m": 692,
+   "from_m": 1881,
+   "to_m": 2035,
+   "a": [
+    46.25829,
+    10.57694
+   ],
+   "b": [
+    46.26422,
+    10.57427
+   ]
+  },
+  {
+   "name": "Valbione",
+   "ref": "6",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 670,
+   "from_m": 1255,
+   "to_m": 1507,
+   "a": [
+    46.25447,
+    10.50901
+   ],
+   "b": [
+    46.24873,
+    10.50635
+   ]
+  },
+  {
+   "name": "Scoiattolo",
+   "ref": "18",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 332,
+   "from_m": 1883,
+   "to_m": 1927,
+   "a": [
+    46.25846,
+    10.57872
+   ],
+   "b": [
+    46.26132,
+    10.57751
+   ]
+  },
+  {
+   "name": "Presanella",
+   "ref": "19",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 320,
+   "from_m": 1883,
+   "to_m": 1910,
+   "a": [
+    46.25837,
+    10.58099
+   ],
+   "b": [
+    46.26115,
+    10.57992
+   ]
+  },
+  {
+   "name": "Stavelin",
+   "ref": "4",
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 298,
+   "from_m": 1971,
+   "to_m": 2078,
+   "a": [
+    46.3704,
+    10.66302
+   ],
+   "b": [
+    46.37287,
+    10.66152
+   ]
+  },
+  {
+   "name": "Tre Larici",
+   "ref": "15",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 280,
+   "from_m": 1880,
+   "to_m": 1920,
+   "a": [
+    46.25816,
+    10.57666
+   ],
+   "b": [
+    46.26049,
+    10.57529
+   ]
+  },
+  {
+   "name": "Campo Scuola Cida",
+   "ref": "9",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 112,
+   "from_m": 1255,
+   "to_m": 1267,
+   "a": [
+    46.25485,
+    10.51182
+   ],
+   "b": [
+    46.25418,
+    10.5129
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 45,
+   "from_m": 2234,
+   "to_m": 2241,
+   "a": [
+    46.28128,
+    10.58079
+   ],
+   "b": [
+    46.28118,
+    10.58021
+   ]
+  }
+ ],
+ "runs": [
+  "( (intermediate)",
+  "(16) Campo Scuola Cida (novice)",
+  "(17) Pegrà (intermediate)",
+  "(23) Tre Larici (easy)",
+  "(31) Alpe Alta (intermediate)",
+  "(36) Contrabbandieri (intermediate)",
+  "(40) Presena Paradiso (easy)",
+  "1 Tarlenta (intermediate)",
+  "1 Temù (advanced)",
+  "10 Casola II (advanced)",
+  "11 Scoiattolo (intermediate)",
+  "11 Valbione I (intermediate)",
+  "12 Val della Mite (intermediate)",
+  "12 Valbione II (intermediate)",
+  "13 Variante Corno d'Aola (advanced)",
+  "13 Variante dei Monti (intermediate)",
+  "14 Corno d'Aola (advanced)",
+  "15 Angelo (intermediate)",
+  "15 Val Scura (intermediate)",
+  "17 Pegrà (expert)",
+  "17 Pegrà (intermediate)",
+  "18 Tonalina (easy)",
+  "2 Mezoli (easy)",
+  "20 Alpino (intermediate)",
+  "21 Guiliana (intermediate)",
+  "22 Bleis (intermediate)",
+  "24 Serodine I (intermediate)",
+  "25 Sarodine II (intermediate)",
+  "26 Cadì Sit (easy)",
+  "26 Cadì Sit (intermediate)",
+  "27 Scoiatollo (easy)",
+  "28 Presanella (easy)",
+  "29 Vittoria (easy)",
+  "29 Vittoria (intermediate)",
+  "3 Roccolo Ventura I (intermediate)",
+  "30 Cinque Dossi (intermediate)",
+  "32 Cadì Carosello (advanced)",
+  "33 Valena (easy)",
+  "34 Valbiolo (easy)",
+  "35 Tonale Occidentale (intermediate)",
+  "36 Contrabbandieri (intermediate)",
+  "37 Paradiso (advanced)",
+  "38 Variante Paradiso (intermediate)",
+  "39 Variante Presena Paradiso (intermediate)",
+  "39, 40 Variante Presena Paradiso (easy)",
+  "4 Doss dei Gembri (intermediate)",
+  "40 Variante Presena Paradiso (easy)",
+  "41 Ghiacciaio Presena (advanced)",
+  "5 Roccolo Sartori (intermediate)",
+  "6 Campo Scuola Scoiattolo (easy)",
+  "6 Santa Giulia (intermediate)",
+  "7 Doss delle Pertiche (intermediate)",
+  "7 Saroden (intermediate)",
+  "8 Casola Skiweg (easy)",
+  "9 Casola I (intermediate)",
+  "Beverina (intermediate)",
+  "Collegamento Covel - Peio (easy)",
+  "Freeride delle Gole (advanced)",
+  "La Croce (intermediate)",
+  "Roccolo Ventura II (intermediate)",
+  "Scoiattolo (easy)"
+ ]
+}

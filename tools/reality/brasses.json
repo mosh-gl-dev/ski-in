@@ -1,0 +1,152 @@
+{
+ "_about": "What was found by hand about Les Brasses (winter 2026/27). Sources: data-sources/research/fr/out/brasses.json",
+ "lifts": {
+  "Télésiège de Mont Méton": {
+   "he": "מון מטון"
+  },
+  "Rotys": {
+   "he": "רוטי"
+  },
+  "Bonnatrait": {
+   "he": "בונטרה"
+  },
+  "Lavoët": {
+   "he": "לאבואה"
+  },
+  "Crépyr": {
+   "he": "קרפיר"
+  },
+  "Téléski de la Pointe": {
+   "he": "לה פואנט"
+  },
+  "Télésiège de la Mouille": {
+   "he": "לה מוי",
+   "kind": "drag"
+  },
+  "Chaîne d'Or": {
+   "he": "שן ד'אור"
+  },
+  "Baby de Chaîne d'Or": {
+   "he": "בייבי שן ד'אור"
+  },
+  "Baby de la Pointe": {
+   "he": "בייבי פואנט",
+   "state": "closed"
+  },
+  "Troll Express": {
+   "he": "טרול אקספרס"
+  }
+ },
+ "new_lifts": [
+  {
+   "name": "P'tit Loup",
+   "he": "פטי לו",
+   "kind": "carpet",
+   "a": [
+    46.17532,
+    6.45125
+   ],
+   "b": [
+    46.17558,
+    6.45096
+   ]
+  }
+ ],
+ "pistes": [
+  {
+   "name": "Baby la pointe",
+   "lat": 46.16549,
+   "lon": 6.44431,
+   "colour": "blue"
+  },
+  {
+   "name": "La Brasse Cup",
+   "lat": 46.1654,
+   "lon": 6.45125,
+   "colour": "red"
+  },
+  {
+   "name": "La Brasses Cup",
+   "lat": 46.16477,
+   "lon": 6.44921,
+   "colour": "red"
+  }
+ ],
+ "walls": [
+  "#e9e0cc",
+  "#d9d2bf",
+  "#b5ab93",
+  "#8a6240",
+  "#6b4329",
+  "#4e3322"
+ ],
+ "roofs": [
+  "#8b5f52",
+  "#9a6f5c",
+  "#85888c",
+  "#5f7a90",
+  "#a5a49c"
+ ],
+ "palettes": [],
+ "places": [
+  {
+   "name": "Pointe des Brasses",
+   "he": "פואנט דה בראס 1503",
+   "kind": "peak",
+   "lat": 46.16333,
+   "lon": 6.44274
+  },
+  {
+   "name": "Chaîne d'Or",
+   "he": "שן ד'אור – אזור המתחילים",
+   "kind": "landmark",
+   "lat": 46.1761,
+   "lon": 6.45205
+  },
+  {
+   "name": "Le Panoramique",
+   "he": "לה פנורמיק",
+   "kind": "food",
+   "lat": 46.16517,
+   "lon": 6.44552
+  },
+  {
+   "name": "Les Choucas",
+   "he": "לה שוקה",
+   "kind": "food",
+   "lat": 46.16366,
+   "lon": 6.44885
+  },
+  {
+   "name": "Plaine-Joux",
+   "he": "פליין ז'ו – סקי צפוני",
+   "kind": "village",
+   "lat": 46.19797,
+   "lon": 6.45837
+  },
+  {
+   "name": "Le self de Plaine-Joux",
+   "he": "המזנון של פליין ז'ו",
+   "kind": "food",
+   "lat": 46.19802,
+   "lon": 6.46465
+  },
+  {
+   "name": "Les Places",
+   "he": "לה פלאס",
+   "kind": "village",
+   "lat": 46.18129,
+   "lon": 6.44084
+  }
+ ],
+ "he": {
+  "Bogève": "בוז'ב",
+  "Habère-Lullin": "אבר לולן",
+  "Mégevette": "מז'בט",
+  "Onnion": "אוניון",
+  "Saint-Jeoire": "סן ז'ואר",
+  "Villard": "וילאר",
+  "Viuz-en-Sallaz": "ויו אן סאלאז"
+ },
+ "crowds": []
+}

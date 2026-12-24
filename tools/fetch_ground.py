@@ -28,6 +28,8 @@ OUT = os.path.join(bp.ROOT, 'data-sources', 'ground')
 STEP = 0.025            # km
 MARGIN = 3.6            # km round the pistes and the towns
 DEM = '/vsicurl/https://copernicus-dem-30m.s3.amazonaws.com/{n}/{n}.tif'
+# over Armenia and Azerbaijan the DEM is not given out: there SRTM (NASA, 30 m, public domain) from the terrain tiles of AWS
+SRTM = 'https://elevation-tiles-prod.s3.amazonaws.com/skadi/{a}/{a}{b}.hgt.gz'
 COVER = '/vsicurl/https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_{}_Map.tif'
 TREE, BARE = 10, 60
 
@@ -54,6 +56,20 @@ def window(url, lon0, lat0, lon1, lat1):
         return a, t.c + (c0 + 0.5) * t.a, t.f + (r0 + 0.5) * t.e, t.a, t.e
 
 
+def srtm(la, lo, lon0, lat0, lon1, lat1):
+    """The same of one degree of SRTM (3601 x 3601, big-endian int16, from the north-west corner)."""
+    import gzip, urllib.request
+    raw = urllib.request.urlopen(urllib.request.Request(SRTM.format(a=ns(la), b=ew(lo)), headers={'User-Agent': 'map-research-script/0.1'}), timeout=120).read()
+    a = np.frombuffer(gzip.decompress(raw), '>i2').astype(np.float32)
+    n = int(math.sqrt(len(a))); a = a.reshape(n, n).copy(); d = 1.0 / (n - 1)
+    if (a < -1000).any():
+        from scipy import ndimage
+        a = a[tuple(ndimage.distance_transform_edt(a < -1000, return_distances=False, return_indices=True))]
+    c0, c1 = max(0, int((lon0 - lo) / d) - 2), min(n, int((lon1 - lo) / d) + 3)
+    r0, r1 = max(0, int((la + 1 - lat1) / d) - 2), min(n, int((la + 1 - lat0) / d) + 3)
+    return (a[r0:r1, c0:c1], lo + c0 * d, la + 1 - r0 * d, d, -d) if c1 > c0 and r1 > r0 else None
+
+
 def site_window(s):
     P = np.concatenate([ln[2] for ln in s.lines])
     tw = s.real.towns() if s.real else []
@@ -77,7 +93,12 @@ def fetch(s):
     for la in range(math.floor(box[1]), math.floor(box[3]) + 1):
         for lo_ in range(math.floor(box[0]), math.floor(box[2]) + 1):
             n = 'Copernicus_DSM_COG_10_%s_00_%s_00_DEM' % (ns(la), ew(lo_))
-            q = window(DEM.format(n=n), *box)
+            try:
+                q = window(DEM.format(n=n), *box)
+            except Exception as e:
+                if '404' not in str(e) and 'does not exist' not in str(e) and 'not recognized' not in str(e):
+                    raise
+                q = srtm(la, lo_, *box)
             if q is None:
                 continue
             a, x0, y0, dx, dy = q

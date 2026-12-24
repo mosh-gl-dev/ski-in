@@ -1,0 +1,103 @@
+{
+ "key": "monte_baldo",
+ "status": "partly",
+ "status_note": "Two separate areas. Polsa - San Valentino (Brentonico Ski): all lifts every day from 19 Dec 2026. Malcesine cable car: closed for maintenance from 2 Nov to 25 Dec 2026, winter service 26 Dec 2026 - 21 Feb 2027. official_km = 22 (Brentonico, skiresort.info; the operator says 25) + 10 (Malcesine); official_lifts = 8 + 6",
+ "official_km": 32,
+ "official_lifts": 14,
+ "map_errors": [
+  "Ancora (45.78091,10.91476 - 45.77639,10.92466) is not on the piste map of the operator nor in the list of skiresort.info, and no pylons can be seen on the aerial photo: out of use",
+  "The numbers of the map are old: on the piste map 1 Montagnola, 2 Rosa del Sole, 3 Momo, 4 Bucaneve",
+  "La Colma is cut into three pieces (337, 48 and 10 m); it is one drag of about 400 m",
+  "The magic carpets of Polsa and San Valentino are drawn twice, beside each other",
+  "Prà Alpesina: fixed 4-seat chair, Leitner 2008; Montagnola is the only detachable chair (2001)",
+  "Cable car: lower section 45 people, upper section 75-80 people with a turning round cabin; both sections were renewed by Doppelmayr in 2025"
+ ],
+ "signature": [
+  "Middle station San Michele, 45.76887,10.83140, 560 m: two open white shells back to back like a butterfly, glass in their mouths, about 40 x 30 m, 15 m high, above the lake",
+  "Valley station Malcesine, 45.76630,10.81320: silver half-barrel with a curved glass front among olive trees",
+  "Top station Monte Baldo, 45.76925,10.86438, 1750 m: white ribbed vault with a round glass end, yellow wheels on two steel masts on the roof; terrace with a glass arch pavilion (Skywalk bar) beside it",
+  "Turning round cabin (Rotair), silver with dark windows, light blue ring at the bottom, long curved grey arm, railings around it",
+  "Castello Scaligero, Malcesine, tower at 45.76629,10.80892: square keep of pale stone about 30 m high with swallow-tail battlements, walls on a rock 20-25 m above Lake Garda",
+  "Lake Garda itself, level 65 m: 1700 m straight below the top station to the west"
+ ],
+ "facts": [
+  {
+   "about": "Funivia Malcesine-Monte Baldo (secondo tratto)",
+   "what": "round turning cabin, silver-grey, dark glass, light blue ring and lettering",
+   "seen": "photo",
+   "url": "https://funiviedelbaldo.it/images/header/funivia-malcesine/01-funivia-monte-baldo-malcesine.jpg"
+  },
+  {
+   "about": "Funivia Malcesine-Monte Baldo (tratto primo)",
+   "what": "silver-white cabin with light blue lettering (photo of 2014; whether the renewal of 2025 changed the colours was not found)",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Malcesine_061014_-_Funivia_02.JPG"
+  },
+  {
+   "about": "Funivia Malcesine-Monte Baldo (tratto primo)",
+   "what": "middle station: two white shells with glass",
+   "seen": "photo",
+   "url": "https://funiviedelbaldo.it/images/content/funivia-malcesine/01-funivia-monte-baldo-malcesine.jpg"
+  },
+  {
+   "about": "Funivia Malcesine-Monte Baldo (secondo tratto)",
+   "what": "top station: white ribbed vault, round glass end",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Monte-Baldo-Funivia-Bergstation-CTH.JPG"
+  },
+  {
+   "about": "Cable car",
+   "what": "42 and 75 people, 2002, renewed by Doppelmayr in 2025",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/monte-baldo-malcesine-pra-alpesina/ski-lifts/"
+  },
+  {
+   "about": "Cable car, season",
+   "what": "maintenance 2 Nov - 25 Dec 2026, winter 26 Dec 2026 - 21 Feb 2027",
+   "seen": "text",
+   "url": "https://funiviedelbaldo.it/en/"
+  },
+  {
+   "about": "Prà Alpesina",
+   "what": "open 4-seat chairs, dark pylons",
+   "seen": "photo",
+   "url": "https://funiviedelbaldo.it/images/content/funivie-baldo/seggiovia-pra-alpesina/seggiovia-pra-alpesina-monte-baldo.jpg"
+  },
+  {
+   "about": "Brentonico Ski, season",
+   "what": "all lifts every day from 19 December, 25 km, 8 lifts",
+   "seen": "text",
+   "url": "https://www.brentonicoski.com/"
+  },
+  {
+   "about": "Ancora",
+   "what": "missing on the piste map and in its list of lifts",
+   "seen": "photo",
+   "url": "https://www.brentonicoski.com/images/skimapHD.jpg"
+  },
+  {
+   "about": "Montagnola, Rosa del Sole, Bucaneve",
+   "what": "4 seats; detachable Leitner 2001, fixed Leitner 2008, fixed Doppelmayr 1997; no bubble is named",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/altopiano-di-brentonico-polsa-san-valentino/ski-lifts/"
+  },
+  {
+   "about": "Skywalk bar",
+   "what": "glass arch pavilion with a terrace of artificial grass",
+   "seen": "photo",
+   "url": "https://funiviedelbaldo.it/images/content/funivie-baldo/esperienze/bar-skywalk-funivie-monte-baldo.jpg"
+  },
+  {
+   "about": "Castello Scaligero and the old town",
+   "what": "pale stone castle; cream, yellow and ochre houses, red tile roofs",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Malcesine_061014_-_Castello_di_Malcesine.JPG"
+  },
+  {
+   "about": "Baita dei Forti, top station",
+   "what": "white house with three rows of windows beside the station",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Monte_Baldo_-_Arrivo_funivia.jpg"
+  }
+ ]
+}

@@ -1,0 +1,913 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/it/out/dolomiti~gardena.json",
+ "lifts": {
+  "Seiseralmbahn, Alpe di Siusi Cable Car, Cabinovia Alpe di Siusi": {
+   "he": "סייזר אלם",
+   "colour": "#4f9fd0",
+   "kind": "big",
+   "station": [
+    "stationBox",
+    "#b9c2c9"
+   ]
+  },
+  "Ortisei - Furnes, St. Ulrich - Furnes": {
+   "he": "אורטיזיי – פורנס",
+   "colour": "#6f5a4c"
+  },
+  "Col Raiser": {
+   "he": "קול רייזר",
+   "colour": "#e6e3dc"
+  },
+  "Dantercëpies I": {
+   "he": "דנטרצ'פיס 1",
+   "colour": "#e2601e",
+   "station": [
+    "stationHood",
+    "#1d1e21"
+   ]
+  },
+  "Dantercëpies II": {
+   "he": "דנטרצ'פיס 2",
+   "colour": "#e2601e",
+   "station": [
+    "stationHood",
+    "#1d1e21"
+   ]
+  },
+  "Furnes - Seceda": {
+   "he": "סצ'דה",
+   "colour": "#a98a5f"
+  },
+  "Saslong": {
+   "he": "ססלונג",
+   "colour": "#b01c28"
+  },
+  "Ciampinoi": {
+   "he": "צ'מפינוי",
+   "colour": "#d0202c"
+  },
+  "Mont Sëuc, St. Ulrich - Seiser Alm, Ortisei - Alpe di Siusi": {
+   "he": "אורטיזיי – אלפה די סיוזי",
+   "colour": "#d8301f"
+  },
+  "Piz Sella": {
+   "he": "פיץ סלה",
+   "colour": "#33363b"
+  },
+  "Piz Seteur 1": {
+   "he": "פיץ סטאור 1",
+   "colour": "#1f52a8",
+   "station": [
+    "stationBox",
+    "#8f6a49"
+   ]
+  },
+  "Gherdënia Ronda Express - Gardena Ronda Express, Gardena Ronda Express": {
+   "he": "גרדנה רונדה אקספרס",
+   "colour": "#d9dbdc",
+   "station": [
+    "stationBox",
+    "#6c1f33"
+   ]
+  },
+  "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa": {
+   "he": "רשייזה (ראשץ)",
+   "colour": "#dd2f20"
+  },
+  "Puflatsch - Bullaccia, Puflatsch, Bullaccia": {
+   "he": "פופלאטש (בולאצ'ה)",
+   "colour": "#9aa0a6",
+   "seats": 8,
+   "bubble": true
+  },
+  "Florian": {
+   "he": "פלוריאן",
+   "colour": "#6a5250"
+  },
+  "Goldknopf, Punta d'Oro": {
+   "he": "גולדקנופף (פונטה ד'אורו)",
+   "bubble": true
+  },
+  "Floralpina": {
+   "he": "פלוראלפינה",
+   "station": [
+    "stationHood",
+    "#f2f4f6"
+   ]
+  },
+  "Monte Seura": {
+   "he": "מונטה סאורה",
+   "station": [
+    "stationHood",
+    "#eef1f4"
+   ]
+  },
+  "Laurin": {
+   "he": "לאורין"
+  },
+  "Panorama": {
+   "he": "פנורמה"
+  },
+  "Paradiso": {
+   "he": "פרדיסו"
+  },
+  "Steger Dellai": {
+   "he": "שטגר דלאי",
+   "kind": "bubble",
+   "seats": 8,
+   "bubble": true
+  },
+  "Spitzbühl": {
+   "he": "שפיצביל"
+  },
+  "Monte Piz": {
+   "he": "מונטה פיץ",
+   "station": [
+    "stationHood",
+    "#eef1f4"
+   ]
+  },
+  "Sochers - Ciampinoi": {
+   "he": "סוקרס – צ'מפינוי",
+   "bubble": false,
+   "kind": "chair",
+   "station": [
+    "stationHood",
+    "#f0f0f0"
+   ]
+  },
+  "Sotsaslong": {
+   "he": "סוט-ססלונג",
+   "station": [
+    "stationHood",
+    "#23262b"
+   ]
+  },
+  "Tramans": {
+   "he": "טראמאנס"
+  },
+  "Mezdì": {
+   "he": "מזדי",
+   "station": [
+    "stationShell",
+    "#3a3f46"
+   ]
+  },
+  "Comici I": {
+   "he": "קומיצ'י 1",
+   "colour": "#1d56c8",
+   "station": [
+    "stationHood",
+    "#2e3135"
+   ]
+  },
+  "Comici II": {
+   "he": "קומיצ'י 2",
+   "bubble": false,
+   "kind": "chair",
+   "station": [
+    "stationHood",
+    "#dfe1e2"
+   ]
+  },
+  "Santa Cristina - Monte Pana": {
+   "he": "מונטה פאנה"
+  },
+  "Val": {
+   "he": "ואל (לאנגנטאל)"
+  },
+  "Euro": {
+   "he": "יורו"
+  },
+  "Cir": {
+   "he": "צ'יר",
+   "station": [
+    "stationHood",
+    "#1d1e21"
+   ]
+  },
+  "Catores": {
+   "he": "קאטורס"
+  },
+  "Sochers": {
+   "he": "סוקרס"
+  },
+  "Sanon": {
+   "he": "סאנון"
+  },
+  "Leo Demetz": {
+   "he": "ליאו דמץ"
+  },
+  "Piza Pranseies": {
+   "he": "פיצה פראנסאייס"
+  },
+  "Zur Sonne - Al Sole, Zur Sonne, Al Sole": {
+   "he": "אל סולה"
+  },
+  "Costabella": {
+   "he": "קוסטאבלה",
+   "station": [
+    "stationHood",
+    "#1d1e21"
+   ]
+  },
+  "Val Setus": {
+   "he": "ואל סטוס",
+   "station": [
+    "stationHood",
+    "#eef0ee"
+   ]
+  },
+  "Cisles": {
+   "he": "צ'יסלס"
+  },
+  "Bamby": {
+   "he": "במבי"
+  },
+  "Fungeia": {
+   "he": "פונג'איה"
+  },
+  "Fermeda": {
+   "he": "פרמדה"
+  },
+  "Parallel": {
+   "he": "פאראלל"
+  },
+  "Hexe, Strega": {
+   "he": "הקסה (סטרגה)"
+  },
+  "Senoner": {
+   "he": "סנונר"
+  },
+  "Furdenan": {
+   "he": "פורדנאן"
+  },
+  "Risaccia I": {
+   "he": "ריסאצ'ה 1"
+  },
+  "Risaccia II": {
+   "he": "ריסאצ'ה 2"
+  },
+  "Puntea": {
+   "he": "פונטאה"
+  },
+  "Eurotel": {
+   "he": "יורוטל"
+  },
+  "Cendevaves": {
+   "he": "צ'נדוואבס"
+  },
+  "Cadepunt": {
+   "he": "קאדפונט"
+  },
+  "Tschucky": {
+   "he": "צ'וקי"
+  },
+  "Biancaneve": {
+   "he": "ביאנקאנבה (שלגיה)"
+  },
+  "Larciunei": {
+   "he": "לארצ'וניי"
+  },
+  "Terza Punta": {
+   "he": "טרצה פונטה"
+  },
+  "Nives": {
+   "he": "ניבס"
+  },
+  "Campo Freina": {
+   "he": "קמפו פריינה"
+  },
+  "Palmer": {
+   "he": "פאלמר"
+  },
+  "Ludy": {
+   "he": "לודי"
+  },
+  "Plan da Tieja": {
+   "he": "פלאן דה טיאיה"
+  },
+  "Mickey Mouse": {
+   "he": "מיקי מאוס"
+  },
+  "Tappeto scuola sci": {
+   "he": "מסוע בית הספר לסקי"
+  },
+  "83": {
+   "he": "סייזר אלם",
+   "colour": "#4f9fd0",
+   "kind": "big",
+   "station": [
+    "stationBox",
+    "#b9c2c9"
+   ]
+  },
+  "2": {
+   "he": "אורטיזיי – פורנס",
+   "colour": "#6f5a4c"
+  },
+  "1": {
+   "he": "אורטיזיי – אלפה די סיוזי",
+   "colour": "#d8301f"
+  },
+  "11": {
+   "he": "גרדנה רונדה אקספרס",
+   "colour": "#d9dbdc",
+   "station": [
+    "stationBox",
+    "#6c1f33"
+   ]
+  },
+  "4": {
+   "he": "רשייזה (ראשץ)",
+   "colour": "#dd2f20"
+  },
+  "63": {
+   "he": "פופלאטש (בולאצ'ה)",
+   "colour": "#9aa0a6",
+   "seats": 8,
+   "bubble": true
+  },
+  "71": {
+   "he": "גולדקנופף (פונטה ד'אורו)",
+   "bubble": true
+  },
+  "78": {
+   "he": "הקסה (סטרגה)"
+  },
+  "59": {
+   "he": "אל סולה"
+  }
+ },
+ "walls": [
+  "#f4f0e6",
+  "#ffffff",
+  "#ece0c8",
+  "#efe6d2",
+  "#f0d9a0",
+  "#e8d3c4",
+  "#8a5f3f",
+  "#6f4a31"
+ ],
+ "roofs": [
+  "#7b7065",
+  "#8a5a44",
+  "#5d5650",
+  "#9a948a",
+  "#6b4a3c",
+  "#4a4743"
+ ],
+ "palettes": [
+  {
+   "name": "Seiser Alm huts",
+   "lat": 46.537,
+   "lon": 11.646,
+   "km": 2.6,
+   "walls": [
+    "#6f4a31",
+    "#8a5f3f",
+    "#5b4030",
+    "#a5764c"
+   ],
+   "roofs": [
+    "#8a857c",
+    "#7b7065",
+    "#6b6259"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Selva",
+   "lat": 46.5555,
+   "lon": 11.759,
+   "km": 1.3,
+   "walls": [
+    "#ffffff",
+    "#f4f0e6",
+    "#efe6d2",
+    "#e9d08a",
+    "#7a5236"
+   ],
+   "roofs": [
+    "#857a6d",
+    "#6b6259",
+    "#7a5a48",
+    "#5a5652",
+    "#97704f"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Ortisei",
+   "lat": 46.5755,
+   "lon": 11.6725,
+   "km": 1.1,
+   "walls": [
+    "#f4f0e6",
+    "#ffffff",
+    "#efe2c4",
+    "#e8d3c4",
+    "#8a5f3f"
+   ],
+   "roofs": [
+    "#8a5344",
+    "#7a5647",
+    "#6b6259",
+    "#7b7065",
+    "#5a5754"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Santa Cristina",
+   "lat": 46.5595,
+   "lon": 11.719,
+   "km": 1.0,
+   "walls": [
+    "#f4f0e6",
+    "#ece0c2",
+    "#e0cdbf",
+    "#ffffff",
+    "#8a4f33"
+   ],
+   "roofs": [
+    "#7a6154",
+    "#6b6259",
+    "#9a7a68",
+    "#5d5650"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Seis am Schlern",
+   "lat": 46.544,
+   "lon": 11.5635,
+   "km": 1.0,
+   "walls": [
+    "#ffffff",
+    "#f4f0e6",
+    "#f0e2c0",
+    "#8a5f3f"
+   ],
+   "roofs": [
+    "#8a5344",
+    "#7a5a48",
+    "#6b6259"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Passo Gardena",
+   "lat": 46.55,
+   "lon": 11.8075,
+   "km": 0.6,
+   "walls": [
+    "#f1eee6",
+    "#d8c8a0",
+    "#7a5236"
+   ],
+   "roofs": [
+    "#7a5a45",
+    "#8d9296",
+    "#6b6259"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Compatsch",
+   "lat": 46.5415,
+   "lon": 11.617,
+   "km": 0.6,
+   "walls": [
+    "#b07a4e",
+    "#e9e6df",
+    "#b9b4ab",
+    "#8a5f3f"
+   ],
+   "roofs": [
+    "#8f9496",
+    "#7b7065",
+    "#6d665f",
+    "#a0624a"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Ortisei centre",
+   "lat": 46.5743,
+   "lon": 11.6722,
+   "km": 0.33,
+   "walls": [
+    "#f0d27a",
+    "#e2ac5e",
+    "#d99c86",
+    "#a9bccb",
+    "#f4efe4",
+    "#c98f7c",
+    "#efe2c4"
+   ],
+   "roofs": [
+    "#8a5344",
+    "#6f5046",
+    "#5a5754",
+    "#7b7065"
+   ],
+   "style": "render",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "Sassolungo",
+   "he": "ססולונגו (לאנגקופל) 3181",
+   "kind": "peak",
+   "lat": 46.52494,
+   "lon": 11.73531
+  },
+  {
+   "name": "Sasso Piatto",
+   "he": "סאסו פיאטו (פלאטקופל) 2958",
+   "kind": "peak",
+   "lat": 46.51414,
+   "lon": 11.71578
+  },
+  {
+   "name": "Secëda",
+   "he": "סצ'דה 2519",
+   "kind": "peak",
+   "lat": 46.60059,
+   "lon": 11.72578
+  },
+  {
+   "name": "Gran Cir",
+   "he": "גראן צ'יר 2592",
+   "kind": "peak",
+   "lat": 46.55852,
+   "lon": 11.80619
+  },
+  {
+   "name": "Santner",
+   "he": "סנטנר 2414",
+   "kind": "peak",
+   "lat": 46.52496,
+   "lon": 11.57166
+  },
+  {
+   "name": "Saslong – World Cup start",
+   "he": "ססלונג – זינוק גביע העולם",
+   "kind": "landmark",
+   "lat": 46.53892,
+   "lon": 11.75272
+  },
+  {
+   "name": "Saslong – finish",
+   "he": "ססלונג – קו הסיום",
+   "kind": "landmark",
+   "lat": 46.55683,
+   "lon": 11.7304
+  },
+  {
+   "name": "Gardenissima – start",
+   "he": "גרדניסימה – הזינוק",
+   "kind": "landmark",
+   "lat": 46.6005,
+   "lon": 11.7269
+  },
+  {
+   "name": "Snowpark Seiser Alm",
+   "he": "סנופארק סייזר אלם",
+   "kind": "landmark",
+   "lat": 46.5325,
+   "lon": 11.6145
+  },
+  {
+   "name": "Emilio Comici",
+   "he": "בקתת אמיליו קומיצ'י",
+   "kind": "food",
+   "lat": 46.52866,
+   "lon": 11.74808
+  },
+  {
+   "name": "Piz Setëur",
+   "he": "פיץ סטאור – אפרה סקי",
+   "kind": "food",
+   "lat": 46.52617,
+   "lon": 11.76303
+  },
+  {
+   "name": "Apreski Snowbar (Bacher)",
+   "he": "סנו-בר באכר – אפרה סקי",
+   "kind": "food",
+   "lat": 46.55714,
+   "lon": 11.73008
+  },
+  {
+   "name": "Baita Saslonch",
+   "he": "באיטה ססלונק",
+   "kind": "food",
+   "lat": 46.5433,
+   "lon": 11.74922
+  },
+  {
+   "name": "Dantercëpies Mountain Lounge",
+   "he": "דנטרצ'פיס מאונטן לאונג'",
+   "kind": "food",
+   "lat": 46.55366,
+   "lon": 11.79976
+  },
+  {
+   "name": "Baita Sofie",
+   "he": "באיטה סופי",
+   "kind": "food",
+   "lat": 46.59771,
+   "lon": 11.72712
+  },
+  {
+   "name": "Baita Daniel",
+   "he": "באיטה דניאל",
+   "kind": "food",
+   "lat": 46.59489,
+   "lon": 11.73357
+  },
+  {
+   "name": "Baita Troier",
+   "he": "באיטה טרוייר",
+   "kind": "food",
+   "lat": 46.59803,
+   "lon": 11.73954
+  },
+  {
+   "name": "Rifugio Firenze",
+   "he": "בקתת פירנצה (רגנסבורגר)",
+   "kind": "food",
+   "lat": 46.58753,
+   "lon": 11.75833
+  },
+  {
+   "name": "Juac",
+   "he": "בקתת ז'ואק",
+   "kind": "food",
+   "lat": 46.57319,
+   "lon": 11.74993
+  },
+  {
+   "name": "Castel Gardena (Fischburg)",
+   "he": "טירת גרדנה (פישבורג)",
+   "kind": "landmark",
+   "lat": 46.55576,
+   "lon": 11.73352
+  },
+  {
+   "name": "Ruine Wolkenstein",
+   "he": "חורבת טירת וולקנשטיין",
+   "kind": "landmark",
+   "lat": 46.56423,
+   "lon": 11.76876
+  },
+  {
+   "name": "Vallunga",
+   "he": "ואלונגה (לאנגנטאל)",
+   "kind": "landmark",
+   "lat": 46.56781,
+   "lon": 11.78281
+  },
+  {
+   "name": "Saltos",
+   "he": "סלטוס – אפרה סקי",
+   "kind": "food",
+   "lat": 46.55333,
+   "lon": 11.76366
+  },
+  {
+   "name": "Luislkeller",
+   "he": "לואיסל-קלר",
+   "kind": "food",
+   "lat": 46.55306,
+   "lon": 11.76301
+  },
+  {
+   "name": "La Stua",
+   "he": "לה סטואה – אפרה סקי",
+   "kind": "food",
+   "lat": 46.55194,
+   "lon": 11.76297
+  },
+  {
+   "name": "Chalet Gérard",
+   "he": "שאלה ז'ראר",
+   "kind": "food",
+   "lat": 46.53652,
+   "lon": 11.77931
+  },
+  {
+   "name": "Passo Gardena",
+   "he": "פאסו גרדנה 2121",
+   "kind": "landmark",
+   "lat": 46.54982,
+   "lon": 11.80839
+  },
+  {
+   "name": "Rifugio Jimmy",
+   "he": "בקתת ג'ימי",
+   "kind": "food",
+   "lat": 46.55645,
+   "lon": 11.81053
+  },
+  {
+   "name": "Museum Gherdëina",
+   "he": "מוזאון גרדנה",
+   "kind": "landmark",
+   "lat": 46.573925,
+   "lon": 11.674645
+  },
+  {
+   "name": "San Durich",
+   "he": "כנסיית אולריך הקדוש",
+   "kind": "landmark",
+   "lat": 46.57518,
+   "lon": 11.67192
+  },
+  {
+   "name": "Gostner Schwaige",
+   "he": "גוסטנר שוואייגה",
+   "kind": "food",
+   "lat": 46.53864,
+   "lon": 11.63478
+  },
+  {
+   "name": "Rauchhütte",
+   "he": "ראוך-היטה",
+   "kind": "food",
+   "lat": 46.53825,
+   "lon": 11.66066
+  },
+  {
+   "name": "Williamshütte",
+   "he": "ויליאמס-היטה",
+   "kind": "food",
+   "lat": 46.51525,
+   "lon": 11.68488
+  },
+  {
+   "name": "Arnikahütte",
+   "he": "ארניקה-היטה",
+   "kind": "food",
+   "lat": 46.55934,
+   "lon": 11.60775
+  },
+  {
+   "name": "Hexenbänke",
+   "he": "ספסלי המכשפות",
+   "kind": "landmark",
+   "lat": 46.56407,
+   "lon": 11.61401
+  },
+  {
+   "name": "Engelsrast",
+   "he": "אנגלסראסט – תצפית",
+   "kind": "landmark",
+   "lat": 46.552,
+   "lon": 11.61899
+  },
+  {
+   "name": "Laurinhütte",
+   "he": "לאורין-היטה",
+   "kind": "food",
+   "lat": 46.52748,
+   "lon": 11.61951
+  },
+  {
+   "name": "St. Valentin",
+   "he": "כנסיית סנט ולנטין",
+   "kind": "landmark",
+   "lat": 46.54974,
+   "lon": 11.56289
+  }
+ ],
+ "parts": [
+  {
+   "name": "Alpe di Siusi – Seiser Alm",
+   "he": "אלפה די סיוזי – סייזר אלם",
+   "lat": 46.537,
+   "lon": 11.638,
+   "km": 8,
+   "also": [
+    "Seiser Alm",
+    "Compatsch",
+    "Saltria",
+    "Mont Sëuc",
+    "סייזר אלם"
+   ]
+  },
+  {
+   "name": "Selva – Ciampinoi – Dantercëpies",
+   "he": "סלבה – צ'מפינוי – דנטרצ'פיס",
+   "lat": 46.55,
+   "lon": 11.765,
+   "km": 5,
+   "also": [
+    "Wolkenstein",
+    "Selva di Val Gardena",
+    "Sëlva",
+    "Plan de Gralba",
+    "וולקנשטיין",
+    "סלבה",
+    "ואל גרדנה"
+   ]
+  },
+  {
+   "name": "Ortisei – Seceda",
+   "he": "אורטיזיי – סצ'דה",
+   "lat": 46.586,
+   "lon": 11.7,
+   "km": 6,
+   "also": [
+    "St. Ulrich",
+    "Urtijëi",
+    "Raschötz",
+    "Resciesa",
+    "אורטיזיי"
+   ]
+  },
+  {
+   "name": "Santa Cristina – Saslong – Col Raiser",
+   "he": "סנטה כריסטינה – ססלונג – קול רייזר",
+   "lat": 46.56,
+   "lon": 11.732,
+   "km": 5,
+   "also": [
+    "St. Christina",
+    "Monte Pana",
+    "Saslong",
+    "סנטה כריסטינה"
+   ]
+  },
+  {
+   "name": "Passo Gardena",
+   "he": "פאסו גרדנה",
+   "lat": 46.55,
+   "lon": 11.808,
+   "km": 3,
+   "also": [
+    "Grödner Joch",
+    "Grödnerjoch"
+   ]
+  }
+ ],
+ "he": {
+  "Urtijëi": "אורטיזיי",
+  "Urtijëi - St. Ulrich - Ortisei": "אורטיזיי",
+  "Sëlva": "סלבה",
+  "Sëlva - Wolkenstein in Gröden - Selva di Val Gardena": "סלבה",
+  "Santa Cristina": "סנטה כריסטינה",
+  "Santa Cristina - Santa Cristina - Sankt Christina": "סנטה כריסטינה",
+  "Seis am Schlern": "סיוזי (סייס)",
+  "Seis am Schlern - Siusi allo Sciliar": "סיוזי (סייס)",
+  "Compatsch": "קומפאטש",
+  "Saltria": "סלטריה",
+  "Plan de Gralba": "פלאן דה גרלבה",
+  "Ruacia": "רואצ'ה",
+  "Plan": "פלאן",
+  "La Poza": "לה פוצה",
+  "Bula - Pufels - Bulla": "בולה (פופלס)",
+  "Sacun - St. Jakob - San Giacomo": "סאקון (סנט יאקוב)",
+  "Kastelruth - Ciastel - Castelrotto": "קאסטלרוטו (קאסטלרות)",
+  "Sankt Michael - San Michele": "סן מיקלה",
+  "Plan da Tieja": "פלאן דה טיאיה",
+  "La Vila": "לה וילה",
+  "La Sëlva": "לה סלבה",
+  "Daunëi": "דאוניי",
+  "St. Valentin - S. Valentino": "סנט ולנטין",
+  "Frëina": "פריינה",
+  "Runcadic - Runggaditsch - Roncadizza": "רונקאדיצה",
+  "Pontives": "פונטיבס",
+  "Larciunëi": "לארצ'וניי"
+ },
+ "crowds": [
+  {
+   "lat": 46.525894,
+   "lon": 11.762828,
+   "heading": 325,
+   "w": 0.014,
+   "d": 0.006,
+   "n": 60,
+   "party": true
+  },
+  {
+   "lat": 46.557045,
+   "lon": 11.73007,
+   "heading": 0,
+   "w": 0.011,
+   "d": 0.005,
+   "n": 40,
+   "party": true
+  }
+ ]
+}

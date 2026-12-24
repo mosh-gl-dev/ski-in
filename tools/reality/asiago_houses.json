@@ -1,0 +1,83 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/asiago.json).",
+ "houses": [
+  {
+   "name": "Duomo di San Matteo, Asiago",
+   "church": true,
+   "lat": 45.87549,
+   "lon": 11.50746,
+   "wall": "#d8a084",
+   "roofc": "#b9c2c0",
+   "eaves": 17,
+   "pitch": 0.45,
+   "towers": [
+    {
+     "w": 7,
+     "h": 36,
+     "cap": "onion",
+     "caph": 7,
+     "capc": "#5f7d74",
+     "lat": 45.87568,
+     "lon": 11.50732
+    }
+   ]
+  },
+  {
+   "name": "San Bartolomeo, Gallio",
+   "church": true,
+   "lat": 45.89267,
+   "lon": 11.54623,
+   "wall": "#b9b2a2",
+   "roofc": "#c9cdcc",
+   "eaves": 14,
+   "pitch": 0.5,
+   "towers": [
+    {
+     "w": 5.5,
+     "h": 32,
+     "cap": "spire",
+     "caph": 11,
+     "capc": "#8d9092",
+     "lat": 45.89282,
+     "lon": 11.54651
+    }
+   ]
+  },
+  {
+   "name": "Town hall of Asiago",
+   "lat": 45.87567,
+   "lon": 11.50866,
+   "floors": 4,
+   "wall": "#dca37c",
+   "roof": "hip",
+   "roofc": "#5f6a62",
+   "style": "render",
+   "tower": "spire",
+   "bays": 4
+  },
+  {
+   "name": "Rifugio Verenetta",
+   "lat": 45.91798,
+   "lon": 11.40427,
+   "floors": 3,
+   "wall": "#eaa83a",
+   "roof": "hip",
+   "roofc": "#8f979b",
+   "style": "timber",
+   "tower": null,
+   "bays": 5
+  },
+  {
+   "name": "Rifugio Verena",
+   "lat": 45.93055,
+   "lon": 11.41304,
+   "floors": 2,
+   "wall": "#8e9492",
+   "roof": "gable",
+   "roofc": "#8e9492",
+   "style": "glass",
+   "tower": null,
+   "bays": 4
+  }
+ ]
+}

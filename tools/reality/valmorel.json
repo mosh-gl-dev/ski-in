@@ -1,0 +1,521 @@
+{
+ "_about": "What was found by hand about Valmorel - Saint-François-Longchamp, Le Grand Domaine (winter 2026/27). Sources: data-sources/research/fr/out/valmorel.json",
+ "lifts": {
+  "Combelouvière": {
+   "he": "קומבלובייר",
+   "colour": "#1f2226",
+   "station": [
+    "stationHood",
+    "#1d1f22"
+   ]
+  },
+  "Planchamp": {
+   "he": "פלאנשאן",
+   "colour": "#1d2026",
+   "station": [
+    "stationHood",
+    "#23272e"
+   ]
+  },
+  "Pierrafort": {
+   "he": "פייראפור",
+   "colour": "#24262b",
+   "station": [
+    "stationHood",
+    "#223a33"
+   ]
+  },
+  "Celliers": {
+   "he": "סלייה",
+   "colour": "#2c2e2c",
+   "station": [
+    "stationHood",
+    "#a0672f"
+   ]
+  },
+  "Télébourg": {
+   "he": "טלבור",
+   "seats": 15,
+   "colour": "#2f5a3c"
+  },
+  "Madeleine": {
+   "he": "מדלן",
+   "station": [
+    "stationHood",
+    "#3a3f44"
+   ]
+  },
+  "Frêne": {
+   "he": "פרן",
+   "station": [
+    "stationHood",
+    "#3b3129"
+   ]
+  },
+  "Morel": {
+   "he": "מורל",
+   "station": [
+    "stationHood",
+    "#223a33"
+   ]
+  },
+  "Lune Bleue": {
+   "he": "לון בלה",
+   "station": [
+    "stationHood",
+    "#a0672f"
+   ]
+  },
+  "Mottet": {
+   "he": "מוטה",
+   "station": [
+    "stationHood",
+    "#223a33"
+   ]
+  },
+  "Lauzière": {
+   "he": "לוזייר"
+  },
+  "Biollène": {
+   "he": "ביולן",
+   "station": [
+    "stationHood",
+    "#223a33"
+   ]
+  },
+  "Marquis": {
+   "he": "מרקי",
+   "station": [
+    "stationHood",
+    "#8a5f45"
+   ]
+  },
+  "Soleil Rouge": {
+   "he": "סוליי רוז'"
+  },
+  "Mollaret": {
+   "he": "מולארה"
+  },
+  "Lanchettes": {
+   "he": "לאנשט"
+  },
+  "Roset": {
+   "he": "רוזה"
+  },
+  "Clochettes": {
+   "he": "קלושט"
+  },
+  "Rochette": {
+   "he": "רושט"
+  },
+  "Montolivet": {
+   "he": "מונטוליבה"
+  },
+  "Prariond": {
+   "he": "פראריון"
+  },
+  "Cote 2305": {
+   "he": "קוט 2305"
+  },
+  "Rocher Blanc": {
+   "he": "רושה בלאן"
+  },
+  "Gollet": {
+   "he": "גולה"
+  },
+  "Côte Soleil": {
+   "he": "קוט סוליי"
+  },
+  "Sources": {
+   "he": "סורס"
+  },
+  "Valette": {
+   "he": "ואלט"
+  },
+  "Rocher": {
+   "he": "רושה"
+  },
+  "Sapin": {
+   "he": "סאפן"
+  },
+  "Gelaz": {
+   "he": "ז'לאז"
+  },
+  "Schuss": {
+   "he": "שוס"
+  },
+  "Stade 1": {
+   "he": "סטאד 1"
+  },
+  "Stade 2": {
+   "he": "סטאד 2"
+  },
+  "Riondet": {
+   "he": "ריונדה"
+  },
+  "Slalom 1": {
+   "he": "סלאלום 1"
+  },
+  "Slalom 2": {
+   "he": "סלאלום 2"
+  },
+  "Pélèves": {
+   "he": "פלב"
+  },
+  "Malatrai": {
+   "he": "מלאטרה"
+  },
+  "Blanchot": {
+   "he": "בלאנשו"
+  },
+  "Tapis Beaudin": {
+   "he": "בודן"
+  },
+  "Cheval Blanc": {
+   "he": "שבאל בלאן"
+  },
+  "Bois de la Croix": {
+   "he": "בואה דה לה קרואה"
+  },
+  "Roches Blanches": {
+   "he": "רוש בלאנש"
+  },
+  "Roche Blanche": {
+   "he": "רוש בלאנש 1400"
+  },
+  "Téléski des fées": {
+   "he": "הפיות"
+  },
+  "Doucy": {
+   "he": "דוסי"
+  },
+  "Tapis du Crouès": {
+   "he": "קרואה"
+  }
+ },
+ "pistes": [
+  {
+   "name": "Le Gollet",
+   "lat": 45.4477,
+   "lon": 6.4567,
+   "colour": "red"
+  },
+  {
+   "name": "Free ride du Gollet",
+   "lat": 45.4468,
+   "lon": 6.4559,
+   "colour": "red"
+  },
+  {
+   "name": "Le Soleil",
+   "lat": 45.4172,
+   "lon": 6.375,
+   "colour": "blue"
+  },
+  {
+   "name": "Le Soleil",
+   "lat": 45.4164,
+   "lon": 6.3799,
+   "colour": "blue"
+  },
+  {
+   "name": "La Cornue",
+   "lat": 45.4075,
+   "lon": 6.3711,
+   "colour": "blue"
+  },
+  {
+   "name": "Le Mollaret",
+   "lat": 45.4186,
+   "lon": 6.3799,
+   "colour": "blue"
+  }
+ ],
+ "walls": [
+  "#4f382c",
+  "#6b4735",
+  "#5b4034",
+  "#8a6046",
+  "#d8c8a8",
+  "#b9a78a",
+  "#a0672f"
+ ],
+ "roofs": [
+  "#857d73",
+  "#6f6a65",
+  "#9a958d",
+  "#5c5f63",
+  "#a7a9aa"
+ ],
+ "palettes": [
+  {
+   "name": "Valmorel, the dark wooden hamlets and the Bourg",
+   "lat": 45.4597,
+   "lon": 6.442,
+   "km": 0.62,
+   "walls": [
+    "#4f382c",
+    "#3f2e27",
+    "#6b4735",
+    "#5b4034",
+    "#8a6b52",
+    "#cbb491"
+   ],
+   "roofs": [
+    "#857d73",
+    "#6f6a65",
+    "#9a958d"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Doucy-Combelouvière, dark wood and stone arches",
+   "lat": 45.4992,
+   "lon": 6.4551,
+   "km": 0.3,
+   "walls": [
+    "#473d39",
+    "#5b4034",
+    "#3a322e",
+    "#8b8680",
+    "#cdb98f"
+   ],
+   "roofs": [
+    "#5c5f63",
+    "#7a7d80"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Longchamp 1650, the resort blocks",
+   "lat": 45.4178,
+   "lon": 6.3634,
+   "km": 0.42,
+   "walls": [
+    "#c3b193",
+    "#a98f72",
+    "#8f5f4a",
+    "#b5693a",
+    "#d9d0bd"
+   ],
+   "roofs": [
+    "#9b968c",
+    "#6f7377",
+    "#8a8d90"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Longchamp, the chalets above the road",
+   "lat": 45.4217,
+   "lon": 6.3605,
+   "km": 0.3,
+   "walls": [
+    "#7a5238",
+    "#9c6b42",
+    "#d9d0bd",
+    "#5f4332"
+   ],
+   "roofs": [
+    "#7f8488",
+    "#a7a9aa",
+    "#6f7377"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Celliers, the old village",
+   "lat": 45.4787,
+   "lon": 6.4196,
+   "km": 0.3,
+   "walls": [
+    "#cdb983",
+    "#d9d0bd",
+    "#8a8378",
+    "#6b4735"
+   ],
+   "roofs": [
+    "#8d9499",
+    "#6f7377",
+    "#8f5d48"
+   ],
+   "style": "render"
+  }
+ ],
+ "places": [
+  {
+   "name": "Valmorel",
+   "he": "ואלמורל 1400",
+   "kind": "village",
+   "lat": 45.46135,
+   "lon": 6.44308
+  },
+  {
+   "name": "Doucy-Combelouvière",
+   "he": "דוסי קומבלובייר 1250",
+   "kind": "village",
+   "lat": 45.49925,
+   "lon": 6.45552
+  },
+  {
+   "name": "Celliers",
+   "he": "סלייה 1270",
+   "kind": "village",
+   "lat": 45.47895,
+   "lon": 6.4204
+  },
+  {
+   "name": "Longchamp 1650",
+   "he": "לונשאן 1650",
+   "kind": "village",
+   "lat": 45.41784,
+   "lon": 6.36348
+  },
+  {
+   "name": "Saint-François-Longchamp 1450",
+   "he": "סן פרנסואה לונשאן 1450",
+   "kind": "village",
+   "lat": 45.40786,
+   "lon": 6.34678
+  },
+  {
+   "name": "Le Cheval Noir",
+   "he": "לה שבאל נואר 2832 – הסוס השחור",
+   "kind": "peak",
+   "lat": 45.42191,
+   "lon": 6.41368
+  },
+  {
+   "name": "Grand Pic de la Lauzière",
+   "he": "גראן פיק דה לה לוזייר 2829",
+   "kind": "peak",
+   "lat": 45.45926,
+   "lon": 6.36626
+  },
+  {
+   "name": "Crève-Tête",
+   "he": "קרב-טט 2342",
+   "kind": "peak",
+   "lat": 45.45072,
+   "lon": 6.46766
+  },
+  {
+   "name": "Col de la Madeleine",
+   "he": "קול דה לה מדלן 2000",
+   "kind": "landmark",
+   "lat": 45.43482,
+   "lon": 6.37511
+  },
+  {
+   "name": "Col du Mottet",
+   "he": "קול דו מוטה 2403",
+   "kind": "landmark",
+   "lat": 45.429,
+   "lon": 6.433
+  },
+  {
+   "name": "Rue du Bourg",
+   "he": "רחוב הבור – לב ואלמורל",
+   "kind": "landmark",
+   "lat": 45.46146,
+   "lon": 6.44339
+  },
+  {
+   "name": "Village Pirates",
+   "he": "כפר הפיראטים של ואלמורל",
+   "kind": "landmark",
+   "lat": 45.4487,
+   "lon": 6.4242
+  },
+  {
+   "name": "Club Med Valmorel",
+   "he": "קלאב מד ואלמורל",
+   "kind": "landmark",
+   "lat": 45.45612,
+   "lon": 6.44494
+  },
+  {
+   "name": "Luge La Comète",
+   "he": "מזחלת ההרים לה קומט",
+   "kind": "landmark",
+   "lat": 45.41837,
+   "lon": 6.36581
+  },
+  {
+   "name": "Église de l'Assomption, Celliers",
+   "he": "הכנסייה של סלייה",
+   "kind": "landmark",
+   "lat": 45.47882,
+   "lon": 6.41949
+  },
+  {
+   "name": "Lac Bleu",
+   "he": "האגם הכחול 2150",
+   "kind": "landmark",
+   "lat": 45.41443,
+   "lon": 6.39451
+  },
+  {
+   "name": "L'Altipiano",
+   "he": "ל'אלטיפיאנו",
+   "kind": "food",
+   "lat": 45.44268,
+   "lon": 6.43964
+  },
+  {
+   "name": "Les Voiles du Nant",
+   "he": "לה וואל דו נאן",
+   "kind": "food",
+   "lat": 45.44819,
+   "lon": 6.42429
+  },
+  {
+   "name": "Le Prariond",
+   "he": "לה פראריון",
+   "kind": "food",
+   "lat": 45.45161,
+   "lon": 6.43954
+  },
+  {
+   "name": "La Vache Orange",
+   "he": "לה ואש אוראנז' – הפרה הכתומה",
+   "kind": "food",
+   "lat": 45.46231,
+   "lon": 6.42391
+  },
+  {
+   "name": "Le Rognolet",
+   "he": "לה רוניולה",
+   "kind": "food",
+   "lat": 45.47919,
+   "lon": 6.42155
+  },
+  {
+   "name": "La Banquise 2000",
+   "he": "לה באנקיז 2000",
+   "kind": "food",
+   "lat": 45.43482,
+   "lon": 6.3753
+  },
+  {
+   "name": "L'Alpage",
+   "he": "ל'אלפאז'",
+   "kind": "food",
+   "lat": 45.41647,
+   "lon": 6.38498
+  },
+  {
+   "name": "La Bergerie du Soleil",
+   "he": "לה ברז'רי דו סוליי",
+   "kind": "food",
+   "lat": 45.41319,
+   "lon": 6.37083
+  }
+ ],
+ "he": {
+  "La Léchère": "לה לשר",
+  "Les Avanchers-Valmorel": "לזאוונשה-ואלמורל",
+  "Montgellafrey": "מונז'לאפרה"
+ },
+ "crowds": []
+}

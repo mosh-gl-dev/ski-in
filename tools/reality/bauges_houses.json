@@ -1,0 +1,53 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/fr/out/bauges.json); every point checked on the IGN aerial photo and against the IGN building outline",
+ "houses": [
+  {
+   "name": "Les Balcons d'Aix, west wing, La Féclaz",
+   "lat": 45.64165,
+   "lon": 5.98054,
+   "floors": 4,
+   "wall": "#e9e6de",
+   "roof": "gable",
+   "roofc": "#63676c",
+   "style": "balcony",
+   "tower": null,
+   "bays": 16
+  },
+  {
+   "name": "Les Balcons d'Aix, east wing, La Féclaz",
+   "lat": 45.64164,
+   "lon": 5.98097,
+   "floors": 3,
+   "wall": "#b5713a",
+   "roof": "gable",
+   "roofc": "#63676c",
+   "style": "balcony",
+   "tower": null,
+   "bays": 16
+  },
+  {
+   "name": "Chalet de l'Aurore, La Féclaz",
+   "lat": 45.64102,
+   "lon": 5.98347,
+   "floors": 3,
+   "wall": "#e6dcc4",
+   "roof": "gable",
+   "roofc": "#6f8076",
+   "style": "render",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "White chalet of the viewpoint, Le Revard",
+   "lat": 45.68123,
+   "lon": 5.97469,
+   "floors": 3,
+   "wall": "#f0f0ee",
+   "roof": "gable",
+   "roofc": "#8d9297",
+   "style": "render",
+   "tower": null,
+   "bays": 4
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "key": "nevegal",
+ "status": "partly",
+ "status_note": "Winter 2026/27: the operator Dolomiti Ski Line sells passes only for the Campo Scuola and for the run Coca (prices for December 2026 - March 2027, 8:30-16:30). Whether the second chair (Col dei Pez - Faverghera) runs was not found; the operator writes the openings only on its social pages. skiresort.info: 5.5 km, 5 lifts",
+ "official_km": 5.5,
+ "official_lifts": 5,
+ "map_errors": [
+  "Col Toront and Sciovia Le Erte are not among the working lifts of skiresort.info; Le Erte is in its list of planned lifts (a new drag). Their pylons still stand on the aerial photo",
+  "skiresort.info counts two carpets (68 and 28 m), the map has one (118 m)",
+  "Two 3-seat chairs, fixed, Leitner 1994, without bubbles"
+ ],
+ "signature": [
+  "Sanctuary of Our Lady of Lourdes, 46.09622,12.27450, 1030 m: modern church like a fan or an open tent, 66 x 44 m, dark copper-brown roof that rises to one side, walls of glass between red-brown stone pillars",
+  "Lodge with a mast, 46.07735,12.30048, 1600 m, above the top of the second chair: long pale house with a grey roof bent in the middle, about 30 x 15 m, mast with aerials on the roof",
+  "The open grass back Faverghera - Col Toront, 1600-1650 m, with the wide view north over the Piave valley and Belluno, 1200 m below",
+  "Camp site of caravans with little roofs, 46.09799,12.27626, dense rows at the foot of the area"
+ ],
+ "facts": [
+  {
+   "about": "Seggiovia Nevegal - Col dei Pez (I tronco)",
+   "what": "open 3-seat chairs, thin grey frames, dark seats, grey pylons; valley station a low open steel roof",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Seggiovia_Nevegal_01.jpg"
+  },
+  {
+   "about": "Seggiovia Col dei Pez - Faverghera (II tronco)",
+   "what": "open 3-seat chairs, grey frames",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Seggiovia_Nevegal_04.jpg"
+  },
+  {
+   "about": "Seggiovia Nevegal - Col dei Pez (I tronco)",
+   "what": "3 seats fixed, Leitner 1994",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/alpe-del-nevegal/ski-lifts/"
+  },
+  {
+   "about": "Col Toront",
+   "what": "not in the list of lifts",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/alpe-del-nevegal/ski-lifts/"
+  },
+  {
+   "about": "Sciovia Le Erte",
+   "what": "only in the list of planned lifts",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/alpe-del-nevegal/ski-lifts/"
+  },
+  {
+   "about": "season, passes",
+   "what": "passes only for Campo Scuola and Pista Coca; December 2026 - March 2027",
+   "seen": "text",
+   "url": "https://dolomitiskiline.com/"
+  },
+  {
+   "about": "Hotel Slalom and neighbours",
+   "what": "cream-yellow house of 4 floors, orange house on its right, dark wooden chalet on its left; a small webcam picture, the names were given by the place on the map",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/alpe-del-nevegal/photos/"
+  },
+  {
+   "about": "Santuario Nostra Signora di Lourdes",
+   "what": "dark roof, glass, red-brown stone pillars",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Santuario_Nevegal.jpg"
+  },
+  {
+   "about": "lodge with a mast, camp site, sanctuary",
+   "what": "seen from above",
+   "seen": "photo",
+   "url": "https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer"
+  }
+ ]
+}

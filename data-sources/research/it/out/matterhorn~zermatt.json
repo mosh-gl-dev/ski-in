@@ -1,0 +1,494 @@
+{
+ "key": "matterhorn~zermatt",
+ "status": "open",
+ "status_note": "season 2026/27: winter timetable 1 Nov 2026 - 2 May 2027; Sunnegga - Rothorn 28 Nov - 11 Apr; Gifthittli and Riffelberg-Express to 18 Apr; Glacier Ride II (to Italy) closed for revision 7 Jan - 26 Feb 2027",
+ "official_km": null,
+ "official_lifts": null,
+ "map_errors": [
+  "The Gornergrat rack railway (Zermatt 46.0239,7.7485 - Riffelalp 46.0048,7.7543 - Riffelberg 45.9929,7.7552 - Gornergrat 45.9833,7.7823, 1898) is not in the list of lifts",
+  "Kumme: the map says 8 seats, skiresort.com 10 (46.0356,7.7731 / 46.0210,7.7983)",
+  "Patrullarve: the map does not know the bubble; the chair of 2026 has one (46.0261,7.7681)",
+  "Furgg - Sandiger Boden is signposted Theodul Express (45.9880,7.7140)",
+  "Trockener Steg - Klein Matterhorn Glacier Ride is drawn from the top to the bottom (first point 45.93842,7.7292 is the top)",
+  "Four carpets have no name: two in Riffelberg (45.9928,7.7533 / 45.9922,7.7537), one in Furi (46.0019,7.7286), one in Schwarzsee (45.9915,7.7099)",
+  "Aerial mosaic (Esri) and the outlines of OpenStreetMap differ by 10-40 m; the houses follow the outlines"
+ ],
+ "signature": [
+  "Kulmhotel Gornergrat with two observatories, 45.98336,7.78367, about 3100 m: brown-grey stone castle about 33 m long, round towers on both ends with silver domes about 9 m wide",
+  "Klein Matterhorn, 45.93836,7.72989, 3883 m: steep rock tooth out of the glacier, station in the rock face, dark glass restaurant on its south side (45.93748,7.7292)",
+  "Trockener Steg, 45.97137,7.72201, 2939 m: black hall of the 3S, long glass restaurant and a slanted beige concrete tower on grey rock",
+  "Ring pylon of the cable car Zermatt - Furi over the bottom station, about 46.0139,7.7422: steel lattice mast that ends in an open steel ring, the blue cabin passes through it (height not found)",
+  "Church St. Mauritius, 46.01949,7.7465: cream nave, stone tower with a green-grey spire, about 40 m (estimated on photos)",
+  "Hinterdorf, 46.0206,7.74835: lane of black-brown barns standing on stone plates, slab roofs"
+ ],
+ "facts": [
+  {
+   "about": "Trockener Steg - Klein Matterhorn Glacier Ride",
+   "what": "3S ropeway of 2018, 28 seats, dark navy / black cabins, long black station hall at Trockener Steg",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l99534/"
+  },
+  {
+   "about": "Trockener Steg - Klein Matterhorn Glacier Ride",
+   "what": "dark blue cabins in December 2019",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:CH.VS.Zermatt_2019-12-27_Klein-Matterhorn_6918_16x9-R_5K.jpg"
+  },
+  {
+   "about": "Matterhorn Glacier Ride II",
+   "what": "3S ropeway of 2023, 28 seats; dark grey-brown box of the station at Testa Grigia with a canopy",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l95642/"
+  },
+  {
+   "about": "Matterhorn Glacier Ride II",
+   "what": "closed for revision 7 Jan - 26 Feb 2027",
+   "seen": "text",
+   "url": "https://www.matterhornparadise.ch/ZBAG/17-PDF/flyer/flyer-winter/2026-2027/fahrplan_winter%202026_27.pdf"
+  },
+  {
+   "about": "Matterhorn Glacier Ride II",
+   "what": "cabins of dark glass in a bright blue frame",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-3s-matterhorn-glacier-ride-ii-leitner-8706.html"
+  },
+  {
+   "about": "Trockener Steg - Matterhorn glacier paradise",
+   "what": "bright blue cabin with white letters on the press photo of the operator, article of spring 2026",
+   "seen": "photo",
+   "url": "https://www.schneehoehen.de/artikel/zermatt-neuerungen-2026"
+  },
+  {
+   "about": "Trockener Steg - Matterhorn glacier paradise",
+   "what": "older livery, until the rebuilding of spring 2026: red cabins with a white band (1979, 100 seats)",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l92988/"
+  },
+  {
+   "about": "Trockener Steg - Matterhorn glacier paradise",
+   "what": "12 May 2026: refurbished cabins, now in the blue of Zermatt Bergbahnen",
+   "seen": "text",
+   "url": "https://zermatt.swiss/en/news/fully-modernised-cable-car-from-trockener-steg-to-matterhorn-glacier-paradise"
+  },
+  {
+   "about": "Furi - Trockener Steg",
+   "what": "red cabins with a white band, 125 seats, 1982; slanted beige concrete tower as top station",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l92978/"
+  },
+  {
+   "about": "Furi - Trockener Steg",
+   "what": "the concrete tower of the cable cars at Trockener Steg",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Trockener_Steg_station.jpg"
+  },
+  {
+   "about": "Furi - Trockener Steg",
+   "what": "the cabin at Furi is red and white on 4 April 2026",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Seilbahnstation_Furi.jpg"
+  },
+  {
+   "about": "Zermatt - Furi",
+   "what": "bright blue cabin for 100 (2023), first pylon is a steel ring through which the cabin passes",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l103047/"
+  },
+  {
+   "about": "Zermatt - Furi",
+   "what": "blue cabin and the ring pylon over the village",
+   "seen": "photo",
+   "url": "https://blog.zermatt.ch/die-erste-auro-pendelbahn-der-welt/"
+  },
+  {
+   "about": "Matterhorn Express 1",
+   "what": "black-blue cabins with a light bottom, yellow letters, 8 seats, 2002 (older photo, before the new cabins of 2022)",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l92973/"
+  },
+  {
+   "about": "Matterhorn Express 2",
+   "what": "same dark cabins, 2002 (older photo, before the new cabins of 2022)",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l92974/"
+  },
+  {
+   "about": "Matterhorn Express 3",
+   "what": "same dark cabins, 2009 (older photo, before the new cabins of 2022)",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l101138/"
+  },
+  {
+   "about": "Matterhorn Express 4",
+   "what": "same dark cabins, 2009 (older photo, before the new cabins of 2022)",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l92975/"
+  },
+  {
+   "about": "Matterhorn Express 1, Matterhorn Express 2, Matterhorn Express 3, Matterhorn Express 4",
+   "what": "since 2022 most cabins have a bright blue frame round black glass, the rest (of 2009) a silver-grey one; both kinds run on all sections. The blue is given",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tcd8-matterhorn-express-i-ii-iii-doppelmayr-garaventa-1052.html"
+  },
+  {
+   "about": "Matterhorn Express",
+   "what": "154 of the 260 cabins replaced in June 2022",
+   "seen": "text",
+   "url": "https://www.matterhornparadise.ch/en/about/news/new-matterhorn-express-cabins_news_3001137"
+  },
+  {
+   "about": "Riffelberg-Express",
+   "what": "same dark cabins, silver rounded station, 8 seats, 2006",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l92970/"
+  },
+  {
+   "about": "Kumme",
+   "what": "dark blue cabins, 10 seats (the map says 8), 2020; dark box with a bright blue window frame",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l106012/"
+  },
+  {
+   "about": "Sunnegga-Blauherd",
+   "what": "six-seat chairs and 8-seat cabins on one rope, dark cabins with yellow letters, 2005",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l92967/"
+  },
+  {
+   "about": "Blauherd - Rothorn",
+   "what": "150 seats, 1996; one blue cabin, the other red and blue. Blue is given for both",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l92958/"
+  },
+  {
+   "about": "Gant - Hohtälli",
+   "what": "dark red cabins, 125 seats, 1998",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l92962/"
+  },
+  {
+   "about": "Rote Nase",
+   "what": "orange-red cabin with a beige band, 60 seats, 1986",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l92965/"
+  },
+  {
+   "about": "Zermatt–Sunnegga funicular",
+   "what": "runs in a tunnel, dark grey and white cars, 200 seats, renewed 2013",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l99537/"
+  },
+  {
+   "about": "Leisee-Shuttle",
+   "what": "two small white cars with dark glass, 8 seats, 2008",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l100851/"
+  },
+  {
+   "about": "Furggsattel Gletscherbahn",
+   "what": "smoked beige-clear bubble, black seats, 2003",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l92977/"
+  },
+  {
+   "about": "Hirli",
+   "what": "bright blue bubble, blue hood of the station, 2015",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l99536/"
+  },
+  {
+   "about": "Gifthittli",
+   "what": "new since 28 Nov 2025: eight seats, bright blue bubble; replaced a six-seater",
+   "seen": "photo",
+   "url": "https://www.schneehoehen.de/artikel/neue-8er-sesselbahn-zermatt-gifthitli-gornergrat"
+  },
+  {
+   "about": "Patrullarve",
+   "what": "new for winter 2026/27 (Leitner ROPERA): six seats with a bubble; replaced the four-seater of 1989",
+   "seen": "text",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l112928/"
+  },
+  {
+   "about": "Patrullarve",
+   "what": "opened on 12 December 2026; bright blue bubble, light blue seats, black station hood with a blue rim beside a wooden garage for the chairs",
+   "seen": "photo",
+   "url": "https://www.matterhornparadise.ch/en/about/news/new-patrullarve-chairlift-a-swiss-first-with-innovative-cableway-technology_news_5310332"
+  },
+  {
+   "about": "Hublot-Express (Gant - Blauherd)",
+   "what": "six seats, no bubble, black hood with a blue rim, 2016",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l102931/"
+  },
+  {
+   "about": "Furgg - Sandiger Boden",
+   "what": "signposted Theodul Express; four seats, dark bubble, 1991",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l92976/"
+  },
+  {
+   "about": "Findelbahn (Eja-Sunnegga), Findelbahn (Eja-Breitenboden)",
+   "what": "four seats, no bubble, white hood with dark blue glass, 2007",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l101137/"
+  },
+  {
+   "about": "Eisfluh",
+   "what": "two seats, small triangular station, 2002",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l92959/"
+  },
+  {
+   "about": "Bontadini",
+   "what": "four seats, smoked grey-beige bubble, white box station, 1995",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l88473/"
+  },
+  {
+   "about": "Fornet",
+   "what": "four seats, clear pale bubble, white hood with a blue-green band, 1998",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l88475/"
+  },
+  {
+   "about": "season 2026/27",
+   "what": "winter timetable 1 Nov 2026 - 2 May 2027; Sunnegga - Rothorn side 28 Nov - 11 Apr; Kumme, Patrullarve, Eisfluh from 12 Dec; Hirli and Theodul Express from 19 Dec; Gifthittli and Riffelberg-Express to 18 Apr; Hohtälli - Rote Nase from 30 Jan 2027 depending on snow; the t-bar Plateau Rosa only until 27 Nov",
+   "seen": "text",
+   "url": "https://www.matterhornparadise.ch/ZBAG/17-PDF/flyer/flyer-winter/2026-2027/fahrplan_winter%202026_27.pdf"
+  },
+  {
+   "about": "size of the whole space",
+   "what": "322 km of slopes and 51 lifts for Zermatt, Cervinia and Valtournenche together; no number for the Swiss side alone",
+   "seen": "text",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/"
+  },
+  {
+   "about": "Gornergrat railway",
+   "what": "orange-brown and white rack trains Zermatt - Riffelalp - Riffelberg - Gornergrat",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/Category:Gornergratbahn"
+  },
+  {
+   "about": "Gornergrat railway",
+   "what": "rack railway of 1898",
+   "seen": "text",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l92972/"
+  },
+  {
+   "about": "crowd Hennu Stall",
+   "what": "packed snow terrace in front of the hut beside the valley run",
+   "seen": "photo",
+   "url": "https://www.hennustall.ch"
+  },
+  {
+   "about": "crowd Hennu Stall",
+   "what": "DJ and live band; opens 4 Dec 2026",
+   "seen": "text",
+   "url": "https://zermatt.swiss/en/Media/Restaurants-bars-clubs/Pub-Bistro-Bar-Zermatt-Hennu-Stall"
+  },
+  {
+   "about": "Cervo",
+   "what": "terrace with tables and view to the Matterhorn, DJ sets and live music from 15:00. No crowd is placed: on the map the terrace lies inside the outline of the house",
+   "seen": "photo",
+   "url": "https://cervo.swiss/en/culture/magazine/your-winter-at-cervo"
+  },
+  {
+   "about": "Pfarrkirche St. Mauritius",
+   "what": "cream nave with a steep grey slab roof, porch of arches, square stone tower with clocks and a tall green-grey spire",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Church_of_Saint_Mauritius_(Zermatt).jpg"
+  },
+  {
+   "about": "Kapelle Zur Heiligen Familie, Winkelmatten",
+   "what": "white chapel, slab roof, open stone belfry on the ridge",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Zermatt_Heilige_Familie.JPG"
+  },
+  {
+   "about": "Kulmhotel Gornergrat and Observatorium Gornergrat",
+   "what": "brown-grey stone castle, reddish mansard, two round towers with silver domes, glass front on the ground floor",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/Category:Gornergrat_Kulm_Hotel"
+  },
+  {
+   "about": "Mont Cervin Palace",
+   "what": "cream-white, brown shutters, half-timbering under a dark slate mansard with pointed dormers",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Mont_Cervin_Palace_2019.jpg"
+  },
+  {
+   "about": "Grand Hotel Zermatterhof",
+   "what": "cream front, balconies with flowers, green-grey metal roof, higher middle part",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Zermatterhof_2016.jpg"
+  },
+  {
+   "about": "Monte Rosa",
+   "what": "white block of six floors, red shutters, dark mansard",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Monte_Rosa_im_Sommer.jpg"
+  },
+  {
+   "about": "Gemeindehaus Zermatt",
+   "what": "white with red shutters, stairs in front",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/Category:Town_Hall_(Zermatt)"
+  },
+  {
+   "about": "The Omnia",
+   "what": "wood and glass on a rock over the village (photo at dusk: the exact colour is unsure)",
+   "seen": "photo",
+   "url": "https://hotelsforkings.com/city/zermatt/the-omnia"
+  },
+  {
+   "about": "Parkhotel Beau Site",
+   "what": "cream palace with a dark mansard",
+   "seen": "photo",
+   "url": "https://www.beausitezermatt.ch"
+  },
+  {
+   "about": "Hotel Alex",
+   "what": "seven floors of dark wood balconies under a wide gable (photo at dusk)",
+   "seen": "photo",
+   "url": "https://hotelalexzermatt.com/en/"
+  },
+  {
+   "about": "Backstage Hotel",
+   "what": "old dark barn wood over glass cubes (photo at dusk)",
+   "seen": "photo",
+   "url": "https://backstagehotel.ch/en/"
+  },
+  {
+   "about": "Hotel Firefly",
+   "what": "light brown wood panels, stone foot",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Hotel_Firefly.jpg"
+  },
+  {
+   "about": "Alpenlodge",
+   "what": "reddish wood over stone",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Hotel_Alpenlodge.jpg"
+  },
+  {
+   "about": "Bahnhof Zermatt, front house",
+   "what": "orange-brown wood with rows of balconies and flowers",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:20240903.Zermatt_railway_station.-012.1.jpg"
+  },
+  {
+   "about": "Cervo, main house and chalet",
+   "what": "brown timber chalets between larches",
+   "seen": "photo",
+   "url": "https://cervo.swiss/en"
+  },
+  {
+   "about": "Hotel Sonnmatten, Winkelmatten",
+   "what": "orange-brown boards over a white ground floor",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Sonnmatten_Hotel_und_Restaurant_in_Zermatt-Winkelmatten_-_panoramio.jpg"
+  },
+  {
+   "about": "Hennu Stall",
+   "what": "dark red-brown log hut with an open wooden bar",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Hennu_stall_at_ski_run_Blatten_-_panoramio.jpg"
+  },
+  {
+   "about": "Restaurant Farmerhaus, Furi",
+   "what": "brown timber hut on the run",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Restaurant_Farmerhaus,_Zermatt_-_panoramio.jpg"
+  },
+  {
+   "about": "Riffelalp Resort",
+   "what": "cream house of five floors with a dark hipped roof, beside it dark brown timber wings with pale slab roofs, small red tram",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Riffelalp_Resort_with_it's_highest_Tram.jpg"
+  },
+  {
+   "about": "Riffelalp, south house",
+   "what": "long cream house with rows of brown balconies and a dark gable roof",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:3976_-_Zermatt_and_Riffelalp_viewed_from_Riffelberg_-_B.jpg"
+  },
+  {
+   "about": "Buffet & Bar Riffelberg",
+   "what": "low house, brown wood, pale slab roofs in many gables; blue-white hood of the gondola beside it",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Railway_station_Riffelberg.jpg"
+  },
+  {
+   "about": "Hotel Schwarzsee",
+   "what": "lone beige house with a wide gable front and red shutters under the Matterhorn",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Hotel_Schwartzsee_Zermatt.jpg"
+  },
+  {
+   "about": "Trockener Steg, station and restaurant",
+   "what": "black hall of the 3S, long low building with bands of glass, beige concrete tower",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Trockener_Steg.jpg"
+  },
+  {
+   "about": "Matterhorn Glacier Paradise, restaurant",
+   "what": "dark glass-and-solar front leaning against the rock",
+   "seen": "photo",
+   "url": "https://www.baunetzwissen.de/nachhaltig-bauen/objekte/kultur-freizeit/restaurant-auf-dem-klein-matterhorn-1674557"
+  },
+  {
+   "about": "Panoramarestaurant Rothorn",
+   "what": "stone foot and brown wood, low gable",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Restaurant_Rothorn_Panoramarestaurant_auf_3100_m_-_panoramio.jpg"
+  },
+  {
+   "about": "palette Zermatt, Bahnhofstrasse",
+   "what": "brown wood and cream render, grey slab and dark roofs",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Zermatt_-_view_10.jpg"
+  },
+  {
+   "about": "palette Hinterdorf",
+   "what": "black-brown barns on stone plates, slab roofs",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:3716_-_Zermatt_-_Hinterdorfstrasse.JPG"
+  },
+  {
+   "about": "palette Findeln",
+   "what": "red-brown to black timber with pale slab roofs",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/Category:Findeln"
+  },
+  {
+   "about": "palette Zum See – Blatten",
+   "what": "dark timber huts with slab roofs, some white ground floors (Blatten seen, Zum See taken as alike)",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Blatten_2019.jpg"
+  },
+  {
+   "about": "palette Furi",
+   "what": "timber huts on the meadows",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Furi_2019.jpg"
+  },
+  {
+   "about": "palette Riffelalp",
+   "what": "dark brown timber, cream house, pale slab roofs",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/Category:Riffelalp_Resort_2222_m"
+  },
+  {
+   "about": "palette Winkelmatten – Steg",
+   "what": "chalets in light and dark wood over white ground floors",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Zermatt_Winkelmatten.jpg"
+  },
+  {
+   "about": "Iglu-Dorf",
+   "what": "igloo village below Rotenboden, 19 Dec 2026 - 4 Apr 2027",
+   "seen": "text",
+   "url": "https://www.iglu-dorf.com/en/location/zermatt"
+  }
+ ]
+}

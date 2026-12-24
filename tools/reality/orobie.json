@@ -1,0 +1,388 @@
+{
+ "_about": "What was found by hand about this space, winter 2026/27. Sources: data-sources/research/it/out/orobie.json",
+ "lifts": {
+  "Moggio - Artavaggio": {
+   "he": "מוג'ו–ארטבאג'ו",
+   "colour": "#c8322a",
+   "seats": 46
+  },
+  "Funivia ENEL Carona - Pian Casere": {
+   "he": "קרונה–פיאן קזרה"
+  },
+  "Barzio - Piani di Bobbio": {
+   "he": "בארציו–פיאני די בוביו",
+   "colour": "#1f2224"
+  },
+  "Carisole - Conca Nevosa": {
+   "he": "קונקה נבוזה"
+  },
+  "Funivia Margno-Pian delle Betulle": {
+   "he": "מרניו–פיאן דלה בטולה",
+   "colour": "#dfe2e0",
+   "seats": 20
+  },
+  "Chiavello": {
+   "he": "קיאבלו"
+  },
+  "Funivia ENEL Carona - Sardegnana": {
+   "he": "קרונה–סרדניאנה"
+  },
+  "Montebello": {
+   "he": "מונטבלו",
+   "station": [
+    "stationHood",
+    "#d9dbd6"
+   ]
+  },
+  "Pescegallo": {
+   "he": "פשגאלו"
+  },
+  "Gremei 1": {
+   "he": "גרמיי 1"
+  },
+  "Alpe Soliva": {
+   "he": "אלפה סוליבה",
+   "bubble": false
+  },
+  "Camosci": {
+   "he": "קמושי"
+  },
+  "Carisole - Valgussera": {
+   "he": "ולגוסרה"
+  },
+  "Nuova Ongania": {
+   "he": "אונגניה"
+  },
+  "Gremei": {
+   "he": "טורקולה סוליבה",
+   "state": "closed"
+  },
+  "Fortino": {
+   "he": "פורטינו"
+  },
+  "Ronchi - III Baita": {
+   "he": "טרצה באיטה"
+  },
+  "Salmurano": {
+   "he": "סלמוראנו"
+  },
+  "Capanno": {
+   "he": "קפאנו"
+  },
+  "Gremei 2": {
+   "he": "גרמיי 2"
+  },
+  "Cima Laghetto": {
+   "he": "צ'ימה לגטו",
+   "kind": "chair",
+   "seats": 3,
+   "bubble": false
+  },
+  "Chiesetta": {
+   "he": "קיאזטה"
+  },
+  "Nuova Orscellera": {
+   "he": "אורשלרה"
+  },
+  "Paese - Piazzale Alberghi": {
+   "he": "פיאצלה אלברגי"
+  },
+  "Bimby": {
+   "he": "בימבי"
+  },
+  "Campo Scuola": {
+   "he": "קמפו סקואולה"
+  },
+  "Collegamento Valtorta": {
+   "he": "מעבר ולטורטה"
+  },
+  "Valtorta": {
+   "he": "ולטורטה"
+  },
+  "Snowland": {
+   "he": "סנולנד"
+  }
+ },
+ "walls": [
+  "#ece7db",
+  "#ddd0b4",
+  "#c9b48c",
+  "#9a9488",
+  "#7d6a58",
+  "#7a4a2c",
+  "#5f4030"
+ ],
+ "roofs": [
+  "#8f918c",
+  "#74777a",
+  "#8a7f74",
+  "#a0715c",
+  "#5d5f61"
+ ],
+ "palettes": [
+  {
+   "name": "Foppolo",
+   "lat": 46.0432,
+   "lon": 9.7565,
+   "km": 0.6,
+   "walls": [
+    "#ece7db",
+    "#e2dccd",
+    "#cfc6b4",
+    "#8a5230",
+    "#9a8f80"
+   ],
+   "roofs": [
+    "#8f9296",
+    "#7d8285",
+    "#a3a19a",
+    "#9a6a5a"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Pian delle Betulle",
+   "lat": 46.0298,
+   "lon": 9.4025,
+   "km": 0.35,
+   "walls": [
+    "#7d6a58",
+    "#6a4a36",
+    "#8f887c",
+    "#e4dfd3"
+   ],
+   "roofs": [
+    "#8f918c",
+    "#74777a",
+    "#9aa3a8"
+   ],
+   "style": "timber"
+  }
+ ],
+ "places": [
+  {
+   "name": "Santuario Regina dei Monti",
+   "he": "כנסיית מלכת ההרים",
+   "kind": "landmark",
+   "lat": 45.96137,
+   "lon": 9.49524
+  },
+  {
+   "name": "Rifugio Gran Baita",
+   "he": "ריפוג'ו גראן באיטה",
+   "kind": "food",
+   "lat": 45.96061,
+   "lon": 9.49347
+  },
+  {
+   "name": "Rifugio Lecco",
+   "he": "ריפוג'ו לקו",
+   "kind": "food",
+   "lat": 45.95602,
+   "lon": 9.50243
+  },
+  {
+   "name": "Rifugio Campelli",
+   "he": "ריפוג'ו קמפלי",
+   "kind": "food",
+   "lat": 45.9597,
+   "lon": 9.49228
+  },
+  {
+   "name": "Rifugio Nicola",
+   "he": "ריפוג'ו ניקולה – הפירמידה",
+   "kind": "food",
+   "lat": 45.94285,
+   "lon": 9.53835
+  },
+  {
+   "name": "Rifugio Cazzaniga-Merlini",
+   "he": "ריפוג'ו קצניגה",
+   "kind": "food",
+   "lat": 45.94449,
+   "lon": 9.53717
+  },
+  {
+   "name": "Rifugio Sassi Castelli",
+   "he": "ריפוג'ו סאסי קסטלי",
+   "kind": "food",
+   "lat": 45.9341,
+   "lon": 9.52744
+  },
+  {
+   "name": "Terrazza Salomon",
+   "he": "טראצה סלומון",
+   "kind": "food",
+   "lat": 46.04614,
+   "lon": 9.78252
+  },
+  {
+   "name": "Rifugio Mirtillo",
+   "he": "ריפוג'ו מירטילו",
+   "kind": "food",
+   "lat": 46.0369,
+   "lon": 9.79556
+  },
+  {
+   "name": "Rifugio Terre Rosse",
+   "he": "ריפוג'ו טרה רוסה",
+   "kind": "food",
+   "lat": 46.03348,
+   "lon": 9.78574
+  },
+  {
+   "name": "Lago Moro",
+   "he": "אגם מורו",
+   "kind": "landmark",
+   "lat": 46.052,
+   "lon": 9.79496
+  },
+  {
+   "name": "Rifugio Laghi Gemelli",
+   "he": "ריפוג'ו לאגי ג'מלי",
+   "kind": "food",
+   "lat": 45.99301,
+   "lon": 9.80347
+  },
+  {
+   "name": "Rifugio Gremei",
+   "he": "ריפוג'ו גרמיי",
+   "kind": "food",
+   "lat": 45.98882,
+   "lon": 9.71338
+  },
+  {
+   "name": "Chiesa della Madonna degli Alpini",
+   "he": "כנסיית האלפיני",
+   "kind": "landmark",
+   "lat": 46.02929,
+   "lon": 9.40297
+  },
+  {
+   "name": "Rifugio Salmurano",
+   "he": "ריפוג'ו סלמוראנו",
+   "kind": "food",
+   "lat": 46.02813,
+   "lon": 9.57355
+  },
+  {
+   "name": "Lago di Pescegallo",
+   "he": "אגם פשגאלו",
+   "kind": "landmark",
+   "lat": 46.03766,
+   "lon": 9.58664
+  },
+  {
+   "name": "Pizzo dei Tre Signori",
+   "he": "פיצו דיי טרה סיניורי 2554",
+   "kind": "peak",
+   "lat": 46.01154,
+   "lon": 9.52747
+  },
+  {
+   "name": "Zuccone Campelli",
+   "he": "צוקונה קמפלי 2161",
+   "kind": "peak",
+   "lat": 45.95468,
+   "lon": 9.51703
+  }
+ ],
+ "he": {
+  "Barzio": "בארציו",
+  "Carona": "קרונה",
+  "Foppolo": "פופולו",
+  "Piani di Bobbio": "פיאני די בוביו",
+  "Piazzatorre": "פיאצטורה",
+  "Valtorta": "ולטורטה",
+  "Moggio": "מוג'ו",
+  "Margno": "מרניו",
+  "Cremeno": "קרמנו",
+  "Casargo": "קזרגו",
+  "Pasturo": "פסטורו",
+  "Pescegallo": "פשגאלו",
+  "Pian delle Betulle": "פיאן דלה בטולה",
+  "Valleve": "ולבה",
+  "Branzi": "בראנצי",
+  "Averara": "אבררה",
+  "Piazzolo": "פיאצולו",
+  "Cassina Valsassina": "קסינה ולססינה",
+  "Crandola Valsassina": "קרנדולה",
+  "Taceno": "טצ'נו",
+  "Alpe di Paglio": "אלפה די פאליו",
+  "Pagliari": "פליארי",
+  "Baite Ceresola": "צ'רזולה"
+ },
+ "parts": [
+  {
+   "name": "Piani di Bobbio – Valtorta",
+   "he": "פיאני די בוביו – ולטורטה",
+   "lat": 45.962,
+   "lon": 9.495,
+   "km": 5,
+   "also": [
+    "Barzio",
+    "Valsassina",
+    "Ceresola",
+    "בארציו"
+   ]
+  },
+  {
+   "name": "Foppolo – Carona",
+   "he": "פופולו – קרונה",
+   "lat": 46.038,
+   "lon": 9.777,
+   "km": 6,
+   "also": [
+    "Belmont Alpi di Bergamo",
+    "Brembo Ski",
+    "Val Carisole",
+    "ואל קריזולה"
+   ]
+  },
+  {
+   "name": "Piazzatorre",
+   "he": "פיאצטורה",
+   "lat": 45.99,
+   "lon": 9.705,
+   "km": 4,
+   "also": [
+    "Torcola",
+    "Gremei"
+   ]
+  },
+  {
+   "name": "Piani di Artavaggio",
+   "he": "פיאני די ארטבאג'ו",
+   "lat": 45.937,
+   "lon": 9.526,
+   "km": 4,
+   "also": [
+    "Moggio",
+    "Artavaggio"
+   ]
+  },
+  {
+   "name": "Pescegallo",
+   "he": "פשגאלו",
+   "lat": 46.032,
+   "lon": 9.572,
+   "km": 3,
+   "also": [
+    "Valgerola",
+    "Gerola Alta"
+   ]
+  },
+  {
+   "name": "Pian delle Betulle",
+   "he": "פיאן דלה בטולה",
+   "lat": 46.03,
+   "lon": 9.403,
+   "km": 3,
+   "also": [
+    "Margno",
+    "Alpe Paglio",
+    "Casargo"
+   ]
+  }
+ ]
+}

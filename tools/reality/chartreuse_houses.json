@@ -1,0 +1,88 @@
+{
+ "_about": "Fronts seen on photos; points checked against IGN BD TOPO buildings and the aerial photo.",
+ "houses": [
+  {
+   "name": "Église de Saint-Pierre-de-Chartreuse",
+   "church": true,
+   "lat": 45.342276,
+   "lon": 5.813661,
+   "wall": "#e8e2d2",
+   "roofc": "#6e737a",
+   "eaves": 8,
+   "pitch": 0.7,
+   "towers": [
+    {
+     "w": 5,
+     "h": 17,
+     "cap": "spire",
+     "caph": 13,
+     "capc": "#4b4f57",
+     "lat": 45.342384,
+     "lon": 5.813615
+    }
+   ]
+  },
+  {
+   "name": "Église Saint-Hugues, Musée Arcabas",
+   "church": true,
+   "lat": 45.323262,
+   "lon": 5.805799,
+   "wall": "#cfc8b8",
+   "roofc": "#6b6660",
+   "eaves": 8,
+   "pitch": 0.8,
+   "towers": [
+    {
+     "w": 4.5,
+     "h": 15,
+     "cap": "spire",
+     "caph": 10,
+     "capc": "#5b5c62",
+     "lat": 45.323324,
+     "lon": 5.805653
+    }
+   ]
+  },
+  {
+   "name": "Église de Saint-Pierre-d'Entremont",
+   "church": true,
+   "lat": 45.415043,
+   "lon": 5.854026,
+   "wall": "#eeeae2",
+   "roofc": "#4e535b",
+   "eaves": 12,
+   "pitch": 0.9,
+   "towers": [
+    {
+     "w": 3.5,
+     "h": 19,
+     "cap": "spire",
+     "caph": 14,
+     "capc": "#5d6168",
+     "lat": 45.415046,
+     "lon": 5.853816
+    }
+   ]
+  },
+  {
+   "name": "Mairie de Saint-Pierre-de-Chartreuse",
+   "lat": 45.341818,
+   "lon": 5.816,
+   "floors": 2,
+   "wall": "#eee3bf",
+   "roof": "hip",
+   "roofc": "#84594a",
+   "style": "render"
+  },
+  {
+   "name": "Claret Sport, Le Planolet",
+   "lat": 45.368975,
+   "lon": 5.837463,
+   "floors": 2,
+   "wall": "#6f6357",
+   "roof": "gable",
+   "roofc": "#7d8084",
+   "style": "timber"
+  }
+ ]
+}

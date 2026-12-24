@@ -1,0 +1,115 @@
+{
+ "_about": "Fronts seen on photos; points checked against IGN BD TOPO buildings and the aerial photo.",
+ "houses": [
+  {
+   "name": "Prapoutel front de neige, west block",
+   "lat": 45.256549,
+   "lon": 5.99402,
+   "floors": 11,
+   "wall": "#d8cebb",
+   "roof": "flat",
+   "roofc": "#aaa69e",
+   "style": "balcony"
+  },
+  {
+   "name": "Prapoutel front de neige, high block",
+   "lat": 45.256558,
+   "lon": 5.994375,
+   "floors": 11,
+   "wall": "#d8cebb",
+   "roof": "flat",
+   "roofc": "#b4b0a8",
+   "style": "balcony"
+  },
+  {
+   "name": "Prapoutel front de neige, east block",
+   "lat": 45.256675,
+   "lon": 5.994847,
+   "floors": 8,
+   "wall": "#9c5b38",
+   "roof": "flat",
+   "roofc": "#aaa69e",
+   "style": "balcony"
+  },
+  {
+   "name": "Office de tourisme de Prapoutel",
+   "lat": 45.256774,
+   "lon": 5.995573,
+   "floors": 2,
+   "wall": "#4a3a30",
+   "roof": "gable",
+   "roofc": "#8f9194",
+   "style": "timber"
+  },
+  {
+   "name": "Les Granges des 7 Laux (Le Kaktuss)",
+   "lat": 45.2567,
+   "lon": 5.998187,
+   "floors": 5,
+   "wall": "#7a4a2e",
+   "roof": "gable",
+   "roofc": "#5d6064",
+   "style": "timber"
+  },
+  {
+   "name": "VVF Club Les 7 Laux",
+   "lat": 45.254808,
+   "lon": 5.993001,
+   "floors": 5,
+   "wall": "#ece3c8",
+   "roof": "flat",
+   "roofc": "#b4b0a8",
+   "style": "render"
+  },
+  {
+   "name": "Village Club Miléade",
+   "lat": 45.251253,
+   "lon": 5.993359,
+   "floors": 5,
+   "wall": "#a8643a",
+   "roof": "flat",
+   "roofc": "#c2c5c6",
+   "style": "balcony"
+  },
+  {
+   "name": "Résidence Cévéo du Pleynet",
+   "lat": 45.271696,
+   "lon": 6.054976,
+   "floors": 6,
+   "wall": "#5a3626",
+   "roof": "gable",
+   "roofc": "#8f9194",
+   "style": "balcony"
+  },
+  {
+   "name": "Le Farinaud",
+   "lat": 45.264817,
+   "lon": 6.015366,
+   "floors": 2,
+   "wall": "#6f4a30",
+   "roof": "gable",
+   "roofc": "#7d7f80",
+   "style": "timber"
+  },
+  {
+   "name": "Chalet de Pincerie",
+   "lat": 45.275751,
+   "lon": 6.041614,
+   "floors": 2,
+   "wall": "#5f4230",
+   "roof": "gable",
+   "roofc": "#6d747c",
+   "style": "timber"
+  },
+  {
+   "name": "Chalet des Cortillets",
+   "lat": 45.250719,
+   "lon": 6.002203,
+   "floors": 1,
+   "wall": "#8a5536",
+   "roof": "gable",
+   "roofc": "#7d7f80",
+   "style": "timber"
+  }
+ ]
+}

@@ -1,0 +1,307 @@
+{
+ "_about": "Chartreuse: what was seen on photos and the IGN aerial. Sources: data-sources/research/fr/out/chartreuse.json",
+ "lifts": {
+  "Scia": {
+   "he": "סיה",
+   "seats": 4,
+   "state": "closed",
+   "station": [
+    "stationHood",
+    "#6b4128"
+   ]
+  },
+  "Bruyères": {
+   "he": "ברוייר"
+  },
+  "Frasses": {
+   "he": "פראס"
+  },
+  "Sauzet": {
+   "he": "סוזה"
+  },
+  "Grand Essart": {
+   "he": "גראן אסאר"
+  },
+  "Quarty": {
+   "he": "קארטי"
+  },
+  "Ruches": {
+   "he": "רוש"
+  },
+  "Écureuils": {
+   "he": "אקורוי"
+  },
+  "Creux de la Neige": {
+   "he": "קרה דה לה נז'"
+  },
+  "Coleau": {
+   "he": "קולו"
+  },
+  "Buissonet": {
+   "he": "ביסונה"
+  },
+  "Euilles": {
+   "he": "אוי"
+  },
+  "Clos": {
+   "he": "קלו"
+  },
+  "Prés": {
+   "he": "פרה"
+  },
+  "Cucheron": {
+   "he": "קושרון"
+  },
+  "Plan": {
+   "he": "פלאן"
+  },
+  "Timelles": {
+   "he": "טימל"
+  },
+  "Gaz": {
+   "he": "גאז"
+  },
+  "Nantets": {
+   "he": "נאנטה"
+  },
+  "École": {
+   "he": "אקול"
+  },
+  "Bois Bossu": {
+   "he": "בואה בוסי"
+  },
+  "Uzet": {
+   "he": "אוזה"
+  },
+  "Seuillet": {
+   "he": "סייה"
+  },
+  "Pierre Dorée": {
+   "he": "פייר דורה"
+  },
+  "Mickey": {
+   "he": "מיקי"
+  },
+  "Bambi": {
+   "he": "במבי"
+  },
+  "Sauterelle": {
+   "he": "סוטרל"
+  },
+  "Baby Planchamps": {
+   "he": "בייבי פלאנשאן"
+  },
+  "Skippy": {
+   "he": "סקיפי"
+  }
+ },
+ "walls": [
+  "#e9dfc6",
+  "#e4d6b6",
+  "#d8d0c0",
+  "#c9c2b4",
+  "#8a6a4a",
+  "#f0ebdf"
+ ],
+ "roofs": [
+  "#5d6168",
+  "#7a5a4c",
+  "#8a5e4e",
+  "#6e737a",
+  "#4e5258"
+ ],
+ "palettes": [
+  {
+   "name": "Saint-Pierre-de-Chartreuse",
+   "lat": 45.3418,
+   "lon": 5.815,
+   "km": 0.6,
+   "walls": [
+    "#e9dfc6",
+    "#e4d6b6",
+    "#f0ebdf",
+    "#d8d0c0"
+   ],
+   "roofs": [
+    "#7a5a4c",
+    "#8a5e4e",
+    "#5d6168"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Le Planolet",
+   "lat": 45.369,
+   "lon": 5.8378,
+   "km": 0.5,
+   "walls": [
+    "#6f6357",
+    "#8a6a4a",
+    "#efe9da"
+   ],
+   "roofs": [
+    "#6e737a",
+    "#8f9296"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Les Égaux, Saint-Hugues",
+   "lat": 45.3165,
+   "lon": 5.802,
+   "km": 0.6,
+   "walls": [
+    "#e6dfce",
+    "#d8d0c0",
+    "#8a6a4a"
+   ],
+   "roofs": [
+    "#5d6168",
+    "#6e737a"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Saint-Pierre-d'Entremont",
+   "lat": 45.415,
+   "lon": 5.854,
+   "km": 0.6,
+   "walls": [
+    "#e8d3a2",
+    "#e6dfce",
+    "#d8d0c0"
+   ],
+   "roofs": [
+    "#5d6168",
+    "#8a5e4e",
+    "#4e5258"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Entremont-le-Vieux",
+   "lat": 45.4525,
+   "lon": 5.8842,
+   "km": 0.5,
+   "walls": [
+    "#e6dfce",
+    "#e0c78e",
+    "#d8d0c0"
+   ],
+   "roofs": [
+    "#4e5258",
+    "#6e737a",
+    "#8a5e4e"
+   ],
+   "style": "render"
+  }
+ ],
+ "places": [
+  {
+   "name": "Saint-Pierre-de-Chartreuse",
+   "he": "סן-פייר-דה-שארטרז",
+   "kind": "village",
+   "lat": 45.341818,
+   "lon": 5.816
+  },
+  {
+   "name": "Saint-Hilaire du Touvet",
+   "he": "סן-אילר",
+   "kind": "village",
+   "lat": 45.310303,
+   "lon": 5.886609
+  },
+  {
+   "name": "Saint-Pierre-d'Entremont",
+   "he": "סן-פייר-ד'אנטרמון",
+   "kind": "village",
+   "lat": 45.415642,
+   "lon": 5.853436
+  },
+  {
+   "name": "Le Planolet",
+   "he": "לה פלאנולה",
+   "kind": "village",
+   "lat": 45.369318,
+   "lon": 5.837848
+  },
+  {
+   "name": "Les Essarts",
+   "he": "לז אסאר, לה סטאס",
+   "kind": "village",
+   "lat": 45.345403,
+   "lon": 5.832873
+  },
+  {
+   "name": "Les Égaux",
+   "he": "לז אגו",
+   "kind": "village",
+   "lat": 45.315687,
+   "lon": 5.800918
+  },
+  {
+   "name": "Col de Marcieu",
+   "he": "קול דה מרסייה",
+   "kind": "village",
+   "lat": 45.355816,
+   "lon": 5.918724
+  },
+  {
+   "name": "Monastère de la Grande Chartreuse",
+   "he": "מנזר גראנד שארטרז",
+   "kind": "landmark",
+   "lat": 45.362817,
+   "lon": 5.793352
+  },
+  {
+   "name": "Église Saint-Hugues, Musée Arcabas",
+   "he": "כנסיית סן-איג, ציורי ארקבאס",
+   "kind": "landmark",
+   "lat": 45.323262,
+   "lon": 5.805799
+  },
+  {
+   "name": "Cirque de Saint-Même",
+   "he": "סירק דה סן-מם",
+   "kind": "landmark",
+   "lat": 45.392787,
+   "lon": 5.891337
+  },
+  {
+   "name": "La Scia",
+   "he": "לה סיה 1791",
+   "kind": "peak",
+   "lat": 45.34888,
+   "lon": 5.85064
+  },
+  {
+   "name": "Grand Som",
+   "he": "גראן סום 2026",
+   "kind": "peak",
+   "lat": 45.370343,
+   "lon": 5.812028
+  },
+  {
+   "name": "Dent de Crolles",
+   "he": "דן דה קרול 2062",
+   "kind": "peak",
+   "lat": 45.308097,
+   "lon": 5.855102
+  },
+  {
+   "name": "Mont Granier",
+   "he": "מון גרנייה 1933",
+   "kind": "peak",
+   "lat": 45.464409,
+   "lon": 5.92525
+  }
+ ],
+ "he": {
+  "Saint-Pierre-d'Entremont": "סן-פייר-ד'אנטרמון",
+  "Saint-Pierre-de-Chartreuse": "סן-פייר-דה-שארטרז",
+  "Saint-Hilaire": "סן-אילר",
+  "Le Touvet": "לה טובה",
+  "Saint-Bernard": "סן-ברנאר",
+  "Entremont-le-Vieux": "אנטרמון-לה-וייה"
+ }
+}

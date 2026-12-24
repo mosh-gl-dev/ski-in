@@ -1,0 +1,45 @@
+{
+ "_about": "Isola 2000: cabins, stations and the concrete snow front seen on photos; piste colours from the daily report of December 2026. Sources: data-sources/research/fr/out/isola.json",
+ "houses": [
+  {
+   "name": "Hôtel Le Pas du Loup",
+   "lat": 44.1841,
+   "lon": 7.16055,
+   "floors": 10,
+   "wall": "#cfcabf",
+   "roof": "flat",
+   "roofc": "#5c6064",
+   "style": "balcony"
+  },
+  {
+   "name": "Front de neige, long bar",
+   "lat": 44.1854,
+   "lon": 7.15905,
+   "floors": 6,
+   "wall": "#e6dec4",
+   "roof": "flat",
+   "roofc": "#b4b8ba",
+   "style": "balcony"
+  },
+  {
+   "name": "Front de neige, tower over the Pelevos",
+   "lat": 44.1851,
+   "lon": 7.15993,
+   "floors": 10,
+   "wall": "#5a4034",
+   "roof": "flat",
+   "roofc": "#b4b8ba",
+   "style": "timber"
+  },
+  {
+   "name": "Front de neige, east block",
+   "lat": 44.18484,
+   "lon": 7.16041,
+   "floors": 9,
+   "wall": "#e8dfc2",
+   "roof": "flat",
+   "roofc": "#b89c90",
+   "style": "balcony"
+  }
+ ]
+}

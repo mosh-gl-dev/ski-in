@@ -1,0 +1,155 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/courmayeur.json); points inside the outlines of OpenStreetMap.",
+ "houses": [
+  {
+   "name": "Chiesa di San Pantaleone",
+   "church": true,
+   "lat": 45.79154,
+   "lon": 6.9728,
+   "wall": "#d8cbb4",
+   "roofc": "#8f8d86",
+   "eaves": 8,
+   "pitch": 0.5,
+   "towers": [
+    {
+     "w": 6,
+     "h": 24,
+     "cap": "pyramid",
+     "caph": 9,
+     "capc": "#6f6c66",
+     "lat": 45.79166,
+     "lon": 6.97284
+    }
+   ]
+  },
+  {
+   "name": "Notre-Dame de la Guérison",
+   "church": true,
+   "lat": 45.81351,
+   "lon": 6.94789,
+   "wall": "#f1eee8",
+   "roofc": "#84807a",
+   "eaves": 8,
+   "pitch": 0.6,
+   "towers": [
+    {
+     "w": 3,
+     "h": 12,
+     "cap": "pyramid",
+     "caph": 5,
+     "capc": "#6f6c66",
+     "lat": 45.81347,
+     "lon": 6.94781
+    }
+   ]
+  },
+  {
+   "name": "Società delle Guide Alpine",
+   "lat": 45.79187,
+   "lon": 6.97255,
+   "floors": 4,
+   "wall": "#f0ede6",
+   "roof": "gable",
+   "roofc": "#77746c",
+   "style": "render",
+   "tower": null,
+   "bays": 3
+  },
+  {
+   "name": "Grand Hotel Royal e Golf",
+   "lat": 45.78893,
+   "lon": 6.97262,
+   "floors": 7,
+   "wall": "#a5673a",
+   "roof": "gable",
+   "roofc": "#c4c2ba",
+   "style": "balcony",
+   "tower": null,
+   "bays": 12
+  },
+  {
+   "name": "Grand Hotel Courmayeur Mont Blanc",
+   "lat": 45.7961,
+   "lon": 6.97255,
+   "floors": 4,
+   "wall": "#7f7d78",
+   "roof": "gable",
+   "roofc": "#77746c",
+   "style": "glass",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "Hotel Courmayeur",
+   "lat": 45.78794,
+   "lon": 6.97323,
+   "floors": 5,
+   "wall": "#f0ede6",
+   "roof": "gable",
+   "roofc": "#7a7973",
+   "style": "balcony",
+   "tower": null,
+   "bays": 4
+  },
+  {
+   "name": "Hotel Pavillon",
+   "lat": 45.78435,
+   "lon": 6.97298,
+   "floors": 5,
+   "wall": "#5b4a3b",
+   "roof": "gable",
+   "roofc": "#5c5853",
+   "style": "balcony",
+   "tower": null,
+   "bays": 5
+  },
+  {
+   "name": "Hotel Bouton d'Or",
+   "lat": 45.79237,
+   "lon": 6.96996,
+   "floors": 5,
+   "wall": "#a08c48",
+   "roof": "gable",
+   "roofc": "#8f8d86",
+   "style": "render",
+   "tower": null,
+   "bays": 5
+  },
+  {
+   "name": "Super G",
+   "lat": 45.7906,
+   "lon": 6.94466,
+   "floors": 3,
+   "wall": "#3b3836",
+   "roof": "gable",
+   "roofc": "#8f918b",
+   "style": "timber",
+   "tower": null,
+   "bays": 4
+  },
+  {
+   "name": "Rifugio Maison Vieille",
+   "lat": 45.79078,
+   "lon": 6.93099,
+   "floors": 2,
+   "wall": "#d9a24a",
+   "roof": "gable",
+   "roofc": "#75726b",
+   "style": "render",
+   "tower": null,
+   "bays": 5
+  },
+  {
+   "name": "Funivia Val Veny",
+   "lat": 45.81378,
+   "lon": 6.95725,
+   "floors": 4,
+   "wall": "#c6cacb",
+   "roof": "flat",
+   "roofc": "#e6e9ea",
+   "style": "glass",
+   "tower": null,
+   "bays": 3
+  }
+ ]
+}

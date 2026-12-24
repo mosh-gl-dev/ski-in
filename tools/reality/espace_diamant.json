@@ -1,0 +1,599 @@
+{
+ "_about": "What was found by hand about the Espace Diamant - Les Saisies, Crest-Voland, Notre-Dame-de-Bellecombe, Flumet, Praz-sur-Arly, Hauteluce (winter 2026/27). Sources: data-sources/research/fr/out/espace_diamant.json",
+ "lifts": {
+  "Crêt du Midi": {
+   "he": "קרה דו מידי",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#4a4d50"
+   ]
+  },
+  "Bisanne": {
+   "he": "ביזאן",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#2c2e31"
+   ]
+  },
+  "Cernix": {
+   "he": "סרניקס",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#3b4147"
+   ]
+  },
+  "Chard du Beurre": {
+   "he": "שאר דו בר",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#45484b"
+   ]
+  },
+  "Évettes": {
+   "he": "אווט"
+  },
+  "TCD10 Logère": {
+   "he": "לוז'ר",
+   "colour": "#2f3338",
+   "station": [
+    "stationHood",
+    "#2c3036"
+   ]
+  },
+  "Mont Rond": {
+   "he": "מון רון",
+   "bubble": false,
+   "seats": 6,
+   "station": [
+    "stationHood",
+    "#b9bdc0"
+   ]
+  },
+  "Covetan": {
+   "he": "קובטאן",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#34373a"
+   ]
+  },
+  "Réguet": {
+   "he": "רגה"
+  },
+  "Lac": {
+   "he": "לאק"
+  },
+  "Ban Rouge": {
+   "he": "באן רוז'"
+  },
+  "Lachat": {
+   "he": "לאשה",
+   "state": "closed"
+  },
+  "Gentianes": {
+   "he": "ז'נסיאן"
+  },
+  "Bernards": {
+   "he": "ברנאר"
+  },
+  "Plan Dessert 1": {
+   "he": "פלאן דסר 1"
+  },
+  "Plan Dessert 2": {
+   "he": "פלאן דסר 2"
+  },
+  "Bellasta": {
+   "he": "בלאסטה",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#4a4d4c"
+   ]
+  },
+  "Reys": {
+   "he": "ריי"
+  },
+  "Carrets": {
+   "he": "קארה"
+  },
+  "Jorets": {
+   "he": "ז'ורה"
+  },
+  "Rosières": {
+   "he": "רוזייר",
+   "colour": "#2b2c2f",
+   "station": [
+    "stationHood",
+    "#3a3d40"
+   ]
+  },
+  "Légette": {
+   "he": "לז'ט",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#2c2e31"
+   ]
+  },
+  "Palette": {
+   "he": "פאלט"
+  },
+  "Planay": {
+   "he": "פלאנה"
+  },
+  "Manant": {
+   "he": "מאנאן"
+  },
+  "Chozal": {
+   "he": "שוזאל"
+  },
+  "Varins": {
+   "he": "ואראן"
+  },
+  "Périots": {
+   "he": "פריו"
+  },
+  "Bâches": {
+   "he": "באש",
+   "bubble": false,
+   "seats": 4
+  },
+  "Stade": {
+   "he": "סטאד"
+  },
+  "Boulangère": {
+   "he": "בולנז'ר"
+  },
+  "Douce": {
+   "he": "דוס",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#2c2e31"
+   ]
+  },
+  "Tour du Pin": {
+   "he": "טור דו פאן"
+  },
+  "Vorès": {
+   "he": "וורס"
+  },
+  "Brichou": {
+   "he": "ברישו"
+  },
+  "Chamois": {
+   "he": "שאמואה"
+  },
+  "Challiers": {
+   "he": "שאלייה"
+  },
+  "Crestera": {
+   "he": "קרסטרה"
+  },
+  "Plan des Fours": {
+   "he": "פלאן דה פור"
+  },
+  "Planet": {
+   "he": "פלאנט"
+  },
+  "Molliettes": {
+   "he": "מולייט"
+  },
+  "Quarts": {
+   "he": "קאר"
+  },
+  "Rosière": {
+   "he": "רוזייר"
+  },
+  "Forêt": {
+   "he": "פורה"
+  },
+  "Coqs": {
+   "he": "קוק"
+  },
+  "Goléron": {
+   "he": "גולרון",
+   "state": "closed"
+  },
+  "Grattary": {
+   "he": "גראטרי"
+  },
+  "Roche Blanche": {
+   "he": "רוש בלאנש"
+  },
+  "Nant Rouge": {
+   "he": "נאן רוז'",
+   "bubble": false,
+   "seats": 4
+  },
+  "3 Coins": {
+   "he": "טרואה קואן"
+  },
+  "Pierre": {
+   "he": "פייר"
+  },
+  "Quézet": {
+   "he": "קזה"
+  },
+  "Teux": {
+   "he": "טה"
+  },
+  "Combe Noire": {
+   "he": "קומב נואר"
+  },
+  "Trolliers": {
+   "he": "טרולייה"
+  },
+  "Gueux": {
+   "he": "גה"
+  },
+  "Verdets": {
+   "he": "ורדה"
+  },
+  "Biolles 1": {
+   "he": "ביול 1"
+  },
+  "Biolles 2": {
+   "he": "ביול 2"
+  },
+  "Terret": {
+   "he": "טרה"
+  },
+  "Combes 1": {
+   "he": "קומב 1"
+  },
+  "Combes 2": {
+   "he": "קומב 2"
+  },
+  "Aiglon": {
+   "he": "אגלון"
+  },
+  "Petits Champions": {
+   "he": "פטי שמפיון"
+  },
+  "Baby 1": {
+   "he": "בייבי 1"
+  },
+  "Baby 2": {
+   "he": "בייבי 2"
+  },
+  "Prarian": {
+   "he": "פראריאן"
+  },
+  "Écureuil": {
+   "he": "אקוריי"
+  },
+  "Grand Bois": {
+   "he": "גראן בואה"
+  },
+  "Moliettes Ecole": {
+   "he": "מולייט אקול"
+  },
+  "Télétraineau (installé en hiver)": {
+   "he": "טלה טרנו",
+   "kind": "drag"
+  }
+ },
+ "walls": [
+  "#5e4030",
+  "#7a5238",
+  "#3d2c24",
+  "#e9e2d0",
+  "#d9ccb0",
+  "#8f6b4a",
+  "#b7b0a4"
+ ],
+ "roofs": [
+  "#7d8285",
+  "#5f6468",
+  "#9aa3a3",
+  "#77706a",
+  "#7a4d42"
+ ],
+ "palettes": [
+  {
+   "name": "Les Saisies",
+   "lat": 45.7573,
+   "lon": 6.5385,
+   "km": 0.95,
+   "walls": [
+    "#5e4030",
+    "#7a5238",
+    "#3d2c24",
+    "#8f6b4a",
+    "#e9e2d0"
+   ],
+   "roofs": [
+    "#7d8285",
+    "#5f6468",
+    "#9aa3a3"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Crest-Voland",
+   "lat": 45.7943,
+   "lon": 6.5045,
+   "km": 0.6,
+   "walls": [
+    "#3d2c24",
+    "#5e4030",
+    "#e8dfc4",
+    "#7a5238"
+   ],
+   "roofs": [
+    "#7d8285",
+    "#9aa3a3",
+    "#77706a"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Hauteluce",
+   "lat": 45.7506,
+   "lon": 6.5856,
+   "km": 0.3,
+   "walls": [
+    "#e9e2d0",
+    "#f0ebdf",
+    "#d9ccb0",
+    "#5e4030"
+   ],
+   "roofs": [
+    "#7d8285",
+    "#5f6468",
+    "#9aa3a3"
+   ],
+   "style": "render",
+   "flat": false
+  },
+  {
+   "name": "Flumet, Rue du Mont-Blanc",
+   "lat": 45.8186,
+   "lon": 6.5153,
+   "km": 0.25,
+   "walls": [
+    "#d8ac4e",
+    "#d9ccb0",
+    "#b7b0a4",
+    "#e9e2d0",
+    "#c98f5a"
+   ],
+   "roofs": [
+    "#77706a",
+    "#7d8285",
+    "#7a4d42"
+   ],
+   "style": "render",
+   "flat": false
+  },
+  {
+   "name": "Praz-sur-Arly",
+   "lat": 45.8375,
+   "lon": 6.571,
+   "km": 0.8,
+   "walls": [
+    "#6b4530",
+    "#5e4030",
+    "#8f6b4a",
+    "#e9e2d0"
+   ],
+   "roofs": [
+    "#7d8285",
+    "#5f6468",
+    "#77706a"
+   ],
+   "style": "balcony",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "Les Saisies",
+   "he": "לה סזי 1650",
+   "kind": "village",
+   "lat": 45.75733,
+   "lon": 6.53945
+  },
+  {
+   "name": "Le Cernix",
+   "he": "לה סרניקס",
+   "kind": "village",
+   "lat": 45.78301,
+   "lon": 6.49873
+  },
+  {
+   "name": "Bisanne 1500",
+   "he": "ביזאן 1500",
+   "kind": "village",
+   "lat": 45.73807,
+   "lon": 6.50584
+  },
+  {
+   "name": "Mont Bisanne",
+   "he": "מון ביזאן 1940",
+   "kind": "peak",
+   "lat": 45.74712,
+   "lon": 6.50572
+  },
+  {
+   "name": "Le Chard du Beurre",
+   "he": "שאר דו בר 1889",
+   "kind": "peak",
+   "lat": 45.7694,
+   "lon": 6.54732
+  },
+  {
+   "name": "La Légette",
+   "he": "לה לז'ט 1865",
+   "kind": "peak",
+   "lat": 45.75653,
+   "lon": 6.5572
+  },
+  {
+   "name": "Ban Rouge",
+   "he": "באן רוז' 1983",
+   "kind": "peak",
+   "lat": 45.80287,
+   "lon": 6.58271
+  },
+  {
+   "name": "Crêt du Midi",
+   "he": "קרה דו מידי 1890",
+   "kind": "peak",
+   "lat": 45.81176,
+   "lon": 6.58204
+  },
+  {
+   "name": "Mont de Vorès",
+   "he": "מון דה וורס 2067",
+   "kind": "peak",
+   "lat": 45.79245,
+   "lon": 6.59922
+  },
+  {
+   "name": "Sommet de l'Espace Diamant",
+   "he": "פסגת אספס דיאמאן 2069",
+   "kind": "peak",
+   "lat": 45.78119,
+   "lon": 6.58934
+  },
+  {
+   "name": "Col des Saisies",
+   "he": "מעבר סזי 1650",
+   "kind": "landmark",
+   "lat": 45.76156,
+   "lon": 6.53336
+  },
+  {
+   "name": "Chapelle Notre-Dame-de-Haute-Lumière",
+   "he": "כנסיית האור – לה סזי",
+   "kind": "landmark",
+   "lat": 45.75923,
+   "lon": 6.53372
+  },
+  {
+   "name": "Saint-Jacques-d'Assyrie, Hauteluce",
+   "he": "מגדל הבצל של אוטלוס",
+   "kind": "landmark",
+   "lat": 45.75053,
+   "lon": 6.5852
+  },
+  {
+   "name": "Le Signal",
+   "he": "לה סיניאל – בריכה ומרכז פנאי",
+   "kind": "landmark",
+   "lat": 45.75988,
+   "lon": 6.53266
+  },
+  {
+   "name": "Mountain Twister",
+   "he": "מאונטן טוויסטר – מזחלת על מסילה",
+   "kind": "landmark",
+   "lat": 45.7594,
+   "lon": 6.5361
+  },
+  {
+   "name": "Forêt des Elfes",
+   "he": "יער האלפים",
+   "kind": "landmark",
+   "lat": 45.76156,
+   "lon": 6.53802
+  },
+  {
+   "name": "Lac du Guï",
+   "he": "לאק דו גי",
+   "kind": "landmark",
+   "lat": 45.78492,
+   "lon": 6.56902
+  },
+  {
+   "name": "Le Panoramique 2000",
+   "he": "לה פנורמיק 2000",
+   "kind": "food",
+   "lat": 45.74736,
+   "lon": 6.50785
+  },
+  {
+   "name": "Bergerie de la Palette",
+   "he": "ברז'רי דה לה פאלט",
+   "kind": "food",
+   "lat": 45.76246,
+   "lon": 6.50976
+  },
+  {
+   "name": "Le Benetton",
+   "he": "לה בנטון",
+   "kind": "food",
+   "lat": 45.76025,
+   "lon": 6.55128
+  },
+  {
+   "name": "Au Cœur du Diamant",
+   "he": "או קר דו דיאמאן",
+   "kind": "food",
+   "lat": 45.77993,
+   "lon": 6.58107
+  },
+  {
+   "name": "Le Patafan",
+   "he": "לה פטאפאן",
+   "kind": "food",
+   "lat": 45.77619,
+   "lon": 6.59377
+  },
+  {
+   "name": "La Belle Métairie",
+   "he": "לה בל מטרי",
+   "kind": "food",
+   "lat": 45.78821,
+   "lon": 6.52257
+  },
+  {
+   "name": "Le Petit Tétras",
+   "he": "לה פטי טטרא",
+   "kind": "food",
+   "lat": 45.81557,
+   "lon": 6.57938
+  },
+  {
+   "name": "SkiGliss Café",
+   "he": "סקיגליס קפה",
+   "kind": "food",
+   "lat": 45.79434,
+   "lon": 6.50456
+  }
+ ],
+ "pistes": [
+  {
+   "name": "Les Rhodos",
+   "lat": 45.784,
+   "lon": 6.5092,
+   "colour": "green"
+  },
+  {
+   "name": "Liaison Légette",
+   "lat": 45.7546,
+   "lon": 6.5389,
+   "colour": "blue"
+  }
+ ],
+ "he": {
+  "Cohennoz": "קואנו",
+  "Crest-Voland": "קרה וולאן",
+  "Flumet": "פלומה",
+  "Hauteluce": "אוטלוס",
+  "Megève": "מז'ב",
+  "Notre-Dame-de-Bellecombe": "נוטרדאם דה בלקומב",
+  "Praz-sur-Arly": "פרא סור ארלי",
+  "Villard-sur-Doron": "וילאר סור דורון",
+  "Les Saisies": "לה סזי"
+ },
+ "crowds": []
+}

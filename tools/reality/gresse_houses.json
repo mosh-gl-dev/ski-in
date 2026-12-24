@@ -1,0 +1,26 @@
+{
+ "_about": "Church seen on the photo of the municipality, tower placed on the IGN aerial; heights estimated from the photo.",
+ "houses": [
+  {
+   "name": "Saint-Barthélemy",
+   "church": true,
+   "lat": 44.902286,
+   "lon": 5.56694,
+   "wall": "#8b8378",
+   "roofc": "#5f656e",
+   "eaves": 9,
+   "pitch": 0.9,
+   "towers": [
+    {
+     "w": 5,
+     "h": 15,
+     "cap": "spire",
+     "caph": 8,
+     "capc": "#6f747c",
+     "lat": 44.9023,
+     "lon": 5.567
+    }
+   ]
+  }
+ ]
+}

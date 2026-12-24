@@ -1,0 +1,273 @@
+{
+ "key": "schnalstal",
+ "id": "b88c83a81ca5",
+ "title": "Schnalstal – Val Senales",
+ "he": "ואל סנאלס (שנאלסטאל)",
+ "km": 32.6,
+ "also": [
+  "Schnalstal",
+  "Val Senales",
+  "Kurzras",
+  "Maso Corto",
+  "Alpin Arena Senales",
+  "Schnalstaler Gletscher"
+ ],
+ "villages": [],
+ "web": "https://www.schnalstal.com/",
+ "middle": [
+  46.77239,
+  10.78653
+ ],
+ "heights_m": [
+  2001.7,
+  3200.5
+ ],
+ "box": {
+  "south": 46.7519,
+  "north": 46.7929,
+  "west": 10.7636,
+  "east": 10.8094
+ },
+ "lifts": [
+  {
+   "name": "Gletscherbahn - Funivia Ghiacciai, Schnalstaler Gletscherbahn, Funivia Ghiacciai della Val Senales",
+   "ref": "1",
+   "type": "cable_car",
+   "seats": 80,
+   "bubble": null,
+   "status": "operating",
+   "m": 1790,
+   "from_m": 2015,
+   "to_m": 3200,
+   "a": [
+    46.75743,
+    10.78272
+   ],
+   "b": [
+    46.76996,
+    10.79742
+   ]
+  },
+  {
+   "name": "Teufelsegg",
+   "ref": "8",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1789,
+   "from_m": 2436,
+   "to_m": 3030,
+   "a": [
+    46.77383,
+    10.78244
+   ],
+   "b": [
+    46.78363,
+    10.76384
+   ]
+  },
+  {
+   "name": "Roter Kofel",
+   "ref": "9",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1739,
+   "from_m": 2021,
+   "to_m": 2441,
+   "a": [
+    46.75809,
+    10.78241
+   ],
+   "b": [
+    46.77371,
+    10.78194
+   ]
+  },
+  {
+   "name": "Hintereis",
+   "ref": "7",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 1263,
+   "from_m": 2776,
+   "to_m": 3122,
+   "a": [
+    46.7818,
+    10.79748
+   ],
+   "b": [
+    46.7919,
+    10.78991
+   ]
+  },
+  {
+   "name": "Lazaun",
+   "ref": "12",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": false,
+   "status": "operating",
+   "m": 1206,
+   "from_m": 2005,
+   "to_m": 2434,
+   "a": [
+    46.75551,
+    10.78107
+   ],
+   "b": [
+    46.75265,
+    10.76582
+   ]
+  },
+  {
+   "name": "Finail 1",
+   "ref": "3",
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 990,
+   "from_m": 2936,
+   "to_m": 3138,
+   "a": [
+    46.77873,
+    10.8073
+   ],
+   "b": [
+    46.76993,
+    10.80917
+   ]
+  },
+  {
+   "name": "Finail 2",
+   "ref": "4",
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 990,
+   "from_m": 2936,
+   "to_m": 3137,
+   "a": [
+    46.77874,
+    10.80747
+   ],
+   "b": [
+    46.76994,
+    10.80927
+   ]
+  },
+  {
+   "name": "Grawand",
+   "ref": "2",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 699,
+   "from_m": 3009,
+   "to_m": 3199,
+   "a": [
+    46.77603,
+    10.8004
+   ],
+   "b": [
+    46.76999,
+    10.7979
+   ]
+  },
+  {
+   "name": "Gletschersee 2",
+   "ref": "6",
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": false,
+   "status": "operating",
+   "m": 466,
+   "from_m": 2773,
+   "to_m": 3011,
+   "a": [
+    46.77978,
+    10.79709
+   ],
+   "b": [
+    46.77656,
+    10.80099
+   ]
+  },
+  {
+   "name": "Glocken 1",
+   "ref": "10",
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 335,
+   "from_m": 2014,
+   "to_m": 2088,
+   "a": [
+    46.75675,
+    10.7831
+   ],
+   "b": [
+    46.75776,
+    10.78723
+   ]
+  },
+  {
+   "name": "Glocken 2",
+   "ref": "11",
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 332,
+   "from_m": 2015,
+   "to_m": 2088,
+   "a": [
+    46.75671,
+    10.78315
+   ],
+   "b": [
+    46.75772,
+    10.78724
+   ]
+  }
+ ],
+ "runs": [
+  "F1 (easy)",
+  "F2 (easy)",
+  "G1 (intermediate)",
+  "G2 (intermediate)",
+  "G2 (novice)",
+  "G2, G3 (easy)",
+  "G2, G3 (intermediate)",
+  "G2, G3 (novice)",
+  "G3 (easy)",
+  "G3 (intermediate)",
+  "Hasen-Abfahrt (easy)",
+  "Hintereis 1 (intermediate)",
+  "Hintereis 2 (easy)",
+  "K1 Glocken 1 (easy)",
+  "K2 Glocken 2 (easy)",
+  "L1 Familienpiste Lazaun (intermediate)",
+  "L2 (intermediate)",
+  "L2 Rennpiste Lazaun (intermediate)",
+  "S1, S2 Gletschersee 2 (intermediate)",
+  "S2 (easy)",
+  "S2, S1 Gletschersee 1 (easy)",
+  "S3 Leo Gurschler (advanced)",
+  "Schmugglerabfahrt - Pista dei Contrabbandieri, Schmugglerabfahrt, Pista dei Contrabbandieri (intermediate)",
+  "T2 Schmugglerabfahrt - Pista dei Contrabbandieri, Schmugglerabfahrt, Pista dei Contrabbandieri (intermediate)",
+  "Teufelsegg 2 (intermediate)",
+  "Teufelsegg 2 Variante (advanced)",
+  "Teufelsegg R1 (advanced)",
+  "Teufelsegg R2 (advanced)",
+  "Transhumanz (advanced)"
+ ]
+}

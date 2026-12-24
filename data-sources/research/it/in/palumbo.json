@@ -1,0 +1,107 @@
+{
+ "key": "palumbo",
+ "id": "fe090f211c05",
+ "title": "Villaggio Palumbo",
+ "he": "וילאג'ו פלומבו (סילה)",
+ "km": 7.2,
+ "also": [
+  "Sila",
+  "Cotronei",
+  "Palumbosila"
+ ],
+ "villages": [],
+ "web": "https://www.palumbosila.it/",
+ "middle": [
+  39.18608,
+  16.64473
+ ],
+ "heights_m": [
+  1327.5,
+  1651.3
+ ],
+ "box": {
+  "south": 39.1814,
+  "north": 39.1908,
+  "west": 16.6395,
+  "east": 16.65
+ },
+ "lifts": [
+  {
+   "name": null,
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 724,
+   "from_m": 1339,
+   "to_m": 1600,
+   "a": [
+    39.19043,
+    16.64777
+   ],
+   "b": [
+    39.18393,
+    16.64743
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 719,
+   "from_m": 1338,
+   "to_m": 1600,
+   "a": [
+    39.19041,
+    16.64761
+   ],
+   "b": [
+    39.18396,
+    16.64726
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 347,
+   "from_m": 1559,
+   "to_m": 1651,
+   "a": [
+    39.18434,
+    16.64171
+   ],
+   "b": [
+    39.18135,
+    16.64056
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 118,
+   "from_m": 1344,
+   "to_m": 1372,
+   "a": [
+    39.19001,
+    16.64734
+   ],
+   "b": [
+    39.18929,
+    16.64633
+   ]
+  }
+ ],
+ "runs": []
+}

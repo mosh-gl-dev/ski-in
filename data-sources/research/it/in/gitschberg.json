@@ -1,0 +1,332 @@
+{
+ "key": "gitschberg",
+ "id": "1788de32ef8c",
+ "title": "Gitschberg Jochtal",
+ "he": "גיטשברג יוכטאל",
+ "km": 32.9,
+ "also": [
+  "Rio Pusteria",
+  "Meransen",
+  "Maranza",
+  "Vals",
+  "Valles",
+  "Mühlbach"
+ ],
+ "villages": [],
+ "web": "https://www.gitschberg-jochtal.com",
+ "middle": [
+  46.83483,
+  11.64013
+ ],
+ "heights_m": [
+  1305.1,
+  2496.6
+ ],
+ "box": {
+  "south": 46.8105,
+  "north": 46.8592,
+  "west": 11.591,
+  "east": 11.6892
+ },
+ "lifts": [
+  {
+   "name": "Schilling",
+   "ref": null,
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 2013,
+   "from_m": 1371,
+   "to_m": 1817,
+   "a": [
+    46.85058,
+    11.6224
+   ],
+   "b": [
+    46.8424,
+    11.64599
+   ]
+  },
+  {
+   "name": "Gaisjoch",
+   "ref": null,
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 1929,
+   "from_m": 1631,
+   "to_m": 1809,
+   "a": [
+    46.83493,
+    11.66923
+   ],
+   "b": [
+    46.8423,
+    11.64631
+   ]
+  },
+  {
+   "name": "Jochtalbahn",
+   "ref": null,
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 1700,
+   "from_m": 1373,
+   "to_m": 2006,
+   "a": [
+    46.85056,
+    11.62105
+   ],
+   "b": [
+    46.84395,
+    11.60091
+   ]
+  },
+  {
+   "name": "Nesselbahn",
+   "ref": null,
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 1628,
+   "from_m": 1629,
+   "to_m": 2109,
+   "a": [
+    46.8354,
+    11.66981
+   ],
+   "b": [
+    46.84629,
+    11.68407
+   ]
+  },
+  {
+   "name": "Bergbahn",
+   "ref": null,
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 1581,
+   "from_m": 1391,
+   "to_m": 1629,
+   "a": [
+    46.82153,
+    11.66531
+   ],
+   "b": [
+    46.8354,
+    11.66981
+   ]
+  },
+  {
+   "name": "Tasa",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1166,
+   "from_m": 1305,
+   "to_m": 1461,
+   "a": [
+    46.83551,
+    11.63037
+   ],
+   "b": [
+    46.84598,
+    11.6307
+   ]
+  },
+  {
+   "name": "Hinterberg",
+   "ref": "304",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1081,
+   "from_m": 1816,
+   "to_m": 2089,
+   "a": [
+    46.83829,
+    11.60636
+   ],
+   "b": [
+    46.84233,
+    11.59346
+   ]
+  },
+  {
+   "name": "Ski Express I",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 1022,
+   "from_m": 1702,
+   "to_m": 2049,
+   "a": [
+    46.83525,
+    11.68394
+   ],
+   "b": [
+    46.84439,
+    11.68509
+   ]
+  },
+  {
+   "name": "Ski Express II",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 784,
+   "from_m": 2049,
+   "to_m": 2214,
+   "a": [
+    46.84439,
+    11.68509
+   ],
+   "b": [
+    46.85141,
+    11.68597
+   ]
+  },
+  {
+   "name": "Gitschberg - Monte Cuzzo, Gitschberg, Monte Cuzzo",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 763,
+   "from_m": 2202,
+   "to_m": 2497,
+   "a": [
+    46.8524,
+    11.68593
+   ],
+   "b": [
+    46.85922,
+    11.68697
+   ]
+  },
+  {
+   "name": "Steinermandl",
+   "ref": "305",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 716,
+   "from_m": 1817,
+   "to_m": 2113,
+   "a": [
+    46.8378,
+    11.60653
+   ],
+   "b": [
+    46.83354,
+    11.5995
+   ]
+  },
+  {
+   "name": "Brunner",
+   "ref": null,
+   "type": "platter",
+   "seats": 800,
+   "bubble": null,
+   "status": "operating",
+   "m": 465,
+   "from_m": 1406,
+   "to_m": 1495,
+   "a": [
+    46.81649,
+    11.66407
+   ],
+   "b": [
+    46.81939,
+    11.65968
+   ]
+  },
+  {
+   "name": "Pobist",
+   "ref": "202",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 463,
+   "from_m": 1368,
+   "to_m": 1426,
+   "a": [
+    46.81045,
+    11.6562
+   ],
+   "b": [
+    46.81407,
+    11.65921
+   ]
+  },
+  {
+   "name": "Manovia Restaurant",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 174,
+   "from_m": 1992,
+   "to_m": 2005,
+   "a": [
+    46.84375,
+    11.59799
+   ],
+   "b": [
+    46.84399,
+    11.60026
+   ]
+  }
+ ],
+ "runs": [
+  "1 (easy)",
+  "1 Tasa (easy)",
+  "10 Seepiste (easy)",
+  "11 Panorama (easy)",
+  "12 Steinermandl (advanced)",
+  "13 Gimmy Fun Ride (easy)",
+  "14 (easy)",
+  "14 Restaurant (easy)",
+  "2 Schilling (easy)",
+  "20 Gitsch (intermediate)",
+  "21 (easy)",
+  "21 Mitterwiese (easy)",
+  "22 Breiteben (easy)",
+  "23A Wastl Huber (intermediate)",
+  "23B Segerwiese (intermediate)",
+  "24 Nesselwiese (intermediate)",
+  "25 Gaisraste (intermediate)",
+  "26 Kanonenrohr (intermediate)",
+  "27 Pobist (easy)",
+  "28 Brunner (easy)",
+  "28 Connection Slope Brunner Huber (easy)",
+  "29 Connection Slope Brunner Huber (easy)",
+  "29 Family Slope (easy)",
+  "3 Schwandt (intermediate)",
+  "4 Jochtal Talabfahrt (intermediate)",
+  "5 Mitterling (advanced)",
+  "6 Jöchl (advanced)",
+  "8 (intermediate)",
+  "8 Hinterberg (intermediate)",
+  "8b Trainingspiste (intermediate)",
+  "9 Sonnenhang (intermediate)"
+ ]
+}

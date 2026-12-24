@@ -1,0 +1,159 @@
+{
+ "key": "sept_laux",
+ "status": "open",
+ "status_note": "season 2026/27: planned opening 19 December 2026, closing 28 March 2027, depending on the snow (skiinfo.fr)",
+ "official_km": 120,
+ "official_lifts": 22,
+ "map_errors": [
+  "All the lifts of the dossier stand on the official piste map of winter 2026, and no lift of that map is missing; run colours agree too",
+  "Écureuils: the official map writes Écureuil; the run Crêt Garnier is written Crêt Granier there",
+  "The tourist office puts the Chalet des Oudis at 45.257755,6.029133; photos and the aerial show it at the foot of the Éterlou chair (45.254453,6.024657), which is the point used here"
+ ],
+ "signature": [
+  "Prapoutel front de neige (45.25656,5.99438): one long stepped slab of flats above the snow front, 8 to 11 floors, up to 29 m, cream concrete bands with rust-brown and orange balcony backs, flat roofs in steps going down to the east",
+  "Wiz luge (45.272266,6.054642): alpine coaster of grey steel pipes at Le Pleynet, a raised spiral of about 20 m across with yellow sledges, 700 m down",
+  "Grand Cerf (bottom 45.26438,6.01573): the only lift of the space with cabins and chairs on the same rope; barrel-roofed cabin hall of grey-brown corrugated metal on steel legs beside the bottom station",
+  "Gypaète and Oursière stations (45.25459,6.01592; 45.26151,6.04805): long rounded hoods clad in blond wood with a dark glass front",
+  "Village Club Miléade (45.25125,5.99336): two long bars of about 5 floors with vertical orange-brown wood strips between cream walls, snow-white low roofs"
+ ],
+ "facts": [
+  {
+   "about": "Grand Cerf",
+   "what": "Doppelmayr 2004, 6-seat chairs and 8-seat cabins mixed; cabins dark navy blue below with the station logo, silver frame; grey-brown metal hall",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-165.html"
+  },
+  {
+   "about": "Chamois",
+   "what": "detachable 6-seat Doppelmayr 2001, white rounded hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-739.html"
+  },
+  {
+   "about": "Gypaète",
+   "what": "detachable 6-seat Doppelmayr 2014, long hood clad in light wood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5451.html"
+  },
+  {
+   "about": "Oursière",
+   "what": "detachable 6-seat Doppelmayr 2010, wood-clad hood with glass front; no bubbles",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-3890.html"
+  },
+  {
+   "about": "Aigle",
+   "what": "detachable 4-seat Doppelmayr 1999, white hood with blue line and blue glass",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-197.html"
+  },
+  {
+   "about": "Bouquetins",
+   "what": "detachable 4-seat Doppelmayr 1998, blue glass hood with white frame",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-1073.html"
+  },
+  {
+   "about": "Pincerie",
+   "what": "fixed 4-seat Doppelmayr 2006, red bull wheel without hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-1569.html"
+  },
+  {
+   "about": "Éterlou",
+   "what": "fixed 4-seat Skirail 1999",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-1363.html"
+  },
+  {
+   "about": "Lac",
+   "what": "fixed 4-seat Poma 1996",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-1675.html"
+  },
+  {
+   "about": "Lifts, pistes and peaks",
+   "what": "official piste map of 2026: names, colours, heights 2623 and 2478",
+   "seen": "photo",
+   "url": "https://www.les7laux.com/app/uploads/les-sept-laux/2026/02/PLAN-DES-PISTES-2026-7L.pdf"
+  },
+  {
+   "about": "Season 2026/27",
+   "what": "19 December 2026 - 28 March 2027 planned",
+   "seen": "text",
+   "url": "https://www.skiinfo.fr/alpes-du-nord/les-7-laux/station-de-ski"
+  },
+  {
+   "about": "Prapoutel front de neige, west block; high block; east block",
+   "what": "cream concrete bands, rust-brown and orange balcony backs, stepped flat roofs",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-1073.html"
+  },
+  {
+   "about": "Office de tourisme de Prapoutel",
+   "what": "dark wood boards, tall glass front, pointed gable; coordinates",
+   "seen": "photo",
+   "url": "https://www.les7laux.com/hiver/offres/bureau-dinformation-touristique-de-prapoutel-les-7-laux-les-sept-laux-prapoutel-fr-hiver-2681454/"
+  },
+  {
+   "about": "Les Granges des 7 Laux (Le Kaktuss)",
+   "what": "5 floors of brown wood balconies on a stone base, grey gable roof",
+   "seen": "photo",
+   "url": "https://www.les7laux.com/hiver/offres/restaurant-le-kaktuss-les-sept-laux-prapoutel-fr-hiver-2646348/"
+  },
+  {
+   "about": "VVF Club Les 7 Laux",
+   "what": "cream blocks with a rust-red top floor",
+   "seen": "photo",
+   "url": "https://www.les7laux.com/hiver/offres/vvf-club-les-7-laux-les-sept-laux-prapoutel-fr-hiver-2646510/"
+  },
+  {
+   "about": "Village Club Miléade",
+   "what": "orange-brown wood strips, seen from the air",
+   "seen": "photo",
+   "url": "https://www.les7laux.com/hiver/offres/village-club-mileade-les-7-laux-les-sept-laux-prapoutel-fr-hiver-2646413/"
+  },
+  {
+   "about": "Résidence Cévéo du Pleynet",
+   "what": "dark brown gabled block with wooden balconies over white arcades",
+   "seen": "photo",
+   "url": "https://www.les7laux.com/hiver/offres/residence-ceveo-du-pleynet-les-sept-laux-le-pleynet-fr-hiver-2646477/"
+  },
+  {
+   "about": "Le Farinaud",
+   "what": "low wood and stone hall with a terrace at Pipay, open in winter",
+   "seen": "photo",
+   "url": "https://www.les7laux.com/hiver/offres/restaurant-le-farinaud-les-sept-laux-pipay-fr-hiver-2646356/"
+  },
+  {
+   "about": "Chalet de Pincerie",
+   "what": "brown wood chalet with grey gable roof, open in winter",
+   "seen": "photo",
+   "url": "https://www.les7laux.com/hiver/offres/restaurant-le-chalet-de-pincerie-haut-breda-fr-hiver-2646494/"
+  },
+  {
+   "about": "Chalet des Cortillets",
+   "what": "low brown wood chalet in the forest",
+   "seen": "photo",
+   "url": "https://www.les7laux.com/hiver/offres/restaurant-le-chalet-des-cortillets-les-sept-laux-prapoutel-fr-hiver-2646496/"
+  },
+  {
+   "about": "Chalet des Oudis",
+   "what": "light wood chalet with one big sloping roof at the foot of the Éterlou chair",
+   "seen": "photo",
+   "url": "https://www.les7laux.com/hiver/offres/restaurant-le-chalet-des-oudis-les-sept-laux-prapoutel-fr-hiver-2646283/"
+  },
+  {
+   "about": "La Peau de l'Ours; Les Airelles",
+   "what": "restaurants, coordinates",
+   "seen": "text",
+   "url": "https://www.les7laux.com/hiver/offres/restaurant-la-peau-de-lours-les-sept-laux-prapoutel-fr-hiver-2646514/"
+  },
+  {
+   "about": "Wiz luge",
+   "what": "alpine coaster, grey pipes, yellow sledges",
+   "seen": "photo",
+   "url": "https://www.les7laux.com/hiver/offres/wiz-luge-la-luge-4-saisons-des-7-laux-les-sept-laux-le-pleynet-fr-hiver-2646522/"
+  }
+ ]
+}

@@ -1,0 +1,519 @@
+{
+ "key": "dolomiti~fassa",
+ "status": "open",
+ "status_note": "season 2026/27: 4 December 2026 to 4 April 2027 (Carezza and Catinaccio to 29 March); the whole space runs, seen on the live pages of fassa.com on 16 December 2026. New: Valvacin gondola (Buffaure). New in 2025/26: 3S Campitello, Lezuo and Franzin gondolas. The Forcella del Sassolungo gondola runs in summer only; the Avisio drag in Canazei stays closed this winter.",
+ "official_km": 110,
+ "official_lifts": 54,
+ "map_errors": [
+  "Furcela de Saslonch / Forcella del Sassolungo (46.50889,11.75593): marked as operating, but it runs in summer only; winter service ended in 1990 - https://www.remontees-mecaniques.net/bdd/reportage-tcf2-forcella-del-sassolungo-trojer-leitner-9558.html",
+  "Col de Lin drag at Campitello missing: 46.47385,11.73629 to 46.47559,11.73385 - https://www.skiresort.com/en/ski-resort/belvedere-col-rodella-ciampac-buffaure-canazei-campitello-alba-pozza-di-fassa/ski-lifts/l671/",
+  "Golf II (46.40844,11.59143): platter on the map, a covered moving carpet since 2023 - https://www.skiresort.com/en/ski-resort/carezza/ski-lifts/l113924/",
+  "Tiers - Frommeralm (46.44538,11.58942): plain cable car on the map, really a two-deck cabrio - https://www.skiresort.com/en/ski-resort/carezza/ski-lifts/l105735/",
+  "Vigo - Catinaccio (46.42127,11.6712): 100 places on the map, 89 at skiresort.info - https://www.skiresort.com/en/ski-resort/catinaccio-ciampedie-vigo-di-fassa-pera-di-fassa/ski-lifts/l376/",
+  "Nani Lift (carpet, 46.44467,11.58933) carries ref 401, the number of the Welschnofen gondola",
+  "tools/look_air.py (the tool, not the map): outside France its yellow rings and grid are displaced north-south, because Esri widens the latitude of a square picture asked for in EPSG:4326; asking in EPSG:3857 cures it. All points here were checked with such a corrected picture",
+  "Avisio (46.47449,11.76926): marked as operating, closed for the winter season 2026-2027 - https://www.fassa.com/it/piste-e-impianti/skiarea/belvedere-col-rodella"
+ ],
+ "signature": [
+  "Top station of the Alba funifor on Col dei Rossi (46.47429,11.80197), 2370 m: long white cantilever box with teal glass on black pillars, over the edge of the ridge, beside the older Pecol cable car station",
+  "3S Campitello valley station (46.47449,11.7467): leaning hall of dark glass with slanting dark ribs, about 12-15 m high (estimated); black cabins of 30; the same look at the top on Col Rodella (46.49586,11.75129)",
+  "Sass Pordoi (46.50028,11.80775), 2947 m: flat-topped rock tower with vertical ochre walls; on its edge a long dark box station with greenish glass on a white steel truss and a grey cable frame",
+  "Santa Giuliana above Vigo (46.42272,11.66744): pale stone church alone between meadow and forest, needle spire of reddish-brown shingle, about 35 m in all (estimated)",
+  "Grand Hotel Carezza (46.40726,11.5853): long historic hotel, over 70 m, 6 floors, rubble stone below, pale render above, hipped cross gables, grey roof; about 800 m west of it the small green Karersee lake (46.4094,11.5751) in the forest",
+  "Christomannos memorial (46.41379,11.62301): bronze eagle 2.5 m high on a rock under the wall of Roda di Vael"
+ ],
+ "facts": [
+  {
+   "about": "Tiers am Rosengarten - Frommeralm",
+   "what": "cabrio cable car of 2021 (Doppelmayr, 60 people, open upper deck): near-black blue-grey cabin with white lettering \"Tiers\"",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/carezza/ski-lifts/l105735/"
+  },
+  {
+   "about": "Welschnofen Laurin 1 - Nova Levante Laurino 1, Welschnofen Laurin 1, Nova Levante Laurino 1",
+   "what": "cabins of 10 (2013), silver-white with a white and orange panel",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/carezza/ski-lifts/l984/"
+  },
+  {
+   "about": "Pradel - Rodella",
+   "what": "cabins of 8 (2016), dark navy to black",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/belvedere-col-rodella-ciampac-buffaure-canazei-campitello-alba-pozza-di-fassa/ski-lifts/l669/"
+  },
+  {
+   "about": "Col Rodella",
+   "what": "new 3S of Doppelmayr, open since 19 December 2025: 16 black cabins for 30; stations are leaning halls of dark glass with slanting ribs",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-3s-campitello-doppelmayr-9366.html"
+  },
+  {
+   "about": "Fodom (Vauz - Pordoi)",
+   "what": "cabins of 10 (Leitner 2017), black with green edges",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/belvedere-col-rodella-ciampac-buffaure-canazei-campitello-alba-pozza-di-fassa/ski-lifts/l105440/"
+  },
+  {
+   "about": "Tschein",
+   "what": "chair of 6 without a bubble; white and grey hood with black glass at the station",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/carezza/ski-lifts/l101332/"
+  },
+  {
+   "about": "FUF Alba - Col dei Rossi",
+   "what": "funifor of 2015, 100 people: white frame with dark glass; top station a long white cantilever box with teal glass on black pillars",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/belvedere-col-rodella-ciampac-buffaure-canazei-campitello-alba-pozza-di-fassa/ski-lifts/l101949/"
+  },
+  {
+   "about": "Pian Frataces - Gherdecia",
+   "what": "cabins of 8 (1998), white with very dark glass; station white with a dark green hood",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/belvedere-col-rodella-ciampac-buffaure-canazei-campitello-alba-pozza-di-fassa/ski-lifts/l661/"
+  },
+  {
+   "about": "Pozza - Buffaure",
+   "what": "cabins of 6 (1996), silver-grey with dark glass; station white with a blue stripe",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/belvedere-col-rodella-ciampac-buffaure-canazei-campitello-alba-pozza-di-fassa/ski-lifts/l368/"
+  },
+  {
+   "about": "Orsa Maggiore",
+   "what": "chair of 4 with bubble (2004); bottom station a rounded teal-green hall",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd4b-orsa-maggiore-doppelmayr-8591.html"
+  },
+  {
+   "about": "Alba – Ciampac",
+   "what": "cabins of 10 (D-Line, 2017), dark black and silver",
+   "seen": "photo",
+   "url": "https://www.hotelvillarosella.it/"
+  },
+  {
+   "about": "Vajolet II",
+   "what": "chair of 4 with smoked grey bubble, yellow seat backs",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/catinaccio-ciampedie-vigo-di-fassa-pera-di-fassa/ski-lifts/l105439/"
+  },
+  {
+   "about": "Vajolet I",
+   "what": "chair of 4 with smoked grey bubble, yellow seat backs",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/catinaccio-ciampedie-vigo-di-fassa-pera-di-fassa/ski-lifts/l105210/"
+  },
+  {
+   "about": "Vigo - Catinaccio",
+   "what": "cable car of 2005 (89-100 people): light blue cabin with a red, orange and yellow sweep",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/catinaccio-ciampedie-vigo-di-fassa-pera-di-fassa/ski-lifts/l376/"
+  },
+  {
+   "about": "Furcela de Saslonch - Langkofelschartenbahn - Forcella del Sassolungo, Langkofelschartenbahn, Cabinovia Forcella del Sassolungo, Cablecar Furcela de Saslonch",
+   "what": "SUMMER ONLY: standing cabins for 2 people (Trojer 1959, Leitner 1992); winter running stopped in 1990 after accidents, season of operation given as summer",
+   "seen": "text",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tcf2-forcella-del-sassolungo-trojer-leitner-9558.html"
+  },
+  {
+   "about": "Furcela de Saslonch - Langkofelschartenbahn - Forcella del Sassolungo, Langkofelschartenbahn, Cabinovia Forcella del Sassolungo, Cablecar Furcela de Saslonch",
+   "what": "narrow cream-yellow upright cabins with black numbers",
+   "seen": "photo",
+   "url": "https://img.outdoor-magazin.com/_/bg:FFFFFF/f:best/h:243/rt:fill/w:430/plain/2288910.jpg"
+  },
+  {
+   "about": "Franzin",
+   "what": "new gondola of Leitner (2025), black cabins of 10 with the Carezza logo, black station hood",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/carezza/ski-lifts/l101333/"
+  },
+  {
+   "about": "Sass Pordoi",
+   "what": "top station at 2947 m: long flat box with a dark bronze roof edge and greenish glass, on a white steel truss over the cliff, big grey cable frame above",
+   "seen": "photo",
+   "url": "https://www.bahndampf.de/erlebnisbahnen/italien/sass-pordoi"
+  },
+  {
+   "about": "Canazei - Pecol",
+   "what": "cabins of 12 (Agamatic 1992, cabins renewed 2004), silver-grey with dark glass and an orange sign; valley station a box of grey metal on concrete",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tcd12-canazei-pecol-agamatic-3484.html"
+  },
+  {
+   "about": "Kristiania",
+   "what": "chair of 6 with bubble (Doppelmayr D-Line 2020), red seats; stations in ribbed anthracite with dark glass",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-kristiania-doppelmayr-8338.html"
+  },
+  {
+   "about": "Lezuo",
+   "what": "gondola of Leitner (winter 2025/26, GD10): black cabins of 10 with one bright green edge; valley station with a light green hood under black glass",
+   "seen": "photo",
+   "url": "https://www.leitner.com/en/company/references/detail/gd10-lezuo/"
+  },
+  {
+   "about": "Pecol - Col dei Rossi",
+   "what": "cable car of 1997 (80 people): grey-white cabin with a wide blue band and yellow",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/belvedere-col-rodella-ciampac-buffaure-canazei-campitello-alba-pozza-di-fassa/ski-lifts/l653/"
+  },
+  {
+   "about": "Hubertus",
+   "what": "cabins of 8 (2008), white with an orange top",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/carezza/ski-lifts/l969/"
+  },
+  {
+   "about": "Toè",
+   "what": "cabins of 8 (2007), beige to champagne",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/belvedere-col-rodella-ciampac-buffaure-canazei-campitello-alba-pozza-di-fassa/ski-lifts/l660/"
+  },
+  {
+   "about": "Sasso Levante",
+   "what": "chair of 6 (Leitner 2011), white station hood with black glass",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l773/"
+  },
+  {
+   "about": "Col de Valvacin",
+   "what": "new gondola of winter 2026/27 (Doppelmayr, cabins of 10, 2600 people/h) in place of the chair of 1997; open since December 2026 (live page of 16 December 2026: open); valley station mostly underground; colour of the cabins not seen on a photo (only on a drawing)",
+   "seen": "text",
+   "url": "https://www.skiresort.com/en/ski-resort/belvedere-col-rodella-ciampac-buffaure-canazei-campitello-alba-pozza-di-fassa/ski-lifts/l124840/"
+  },
+  {
+   "about": "Pra di Tori",
+   "what": "chair of 4 with bubble (2008); grey-green station hood with black glass",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/carezza/ski-lifts/l970/"
+  },
+  {
+   "about": "Norei - 5 Dita",
+   "what": "chair of 4 with bubble (2002), dark blue seats, grey-green station hood with black glass",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd4b-norei-5-dita-doppelmayr-3489.html"
+  },
+  {
+   "about": "Gran Paradiso",
+   "what": "chair of 8 with bright blue bubble",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l766/"
+  },
+  {
+   "about": "Sella Brunech",
+   "what": "chair of 4 (2017), dark pyramid-shaped hood with a green arch",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/belvedere-col-rodella-ciampac-buffaure-canazei-campitello-alba-pozza-di-fassa/ski-lifts/l105203/"
+  },
+  {
+   "about": "Aloch",
+   "what": "chair of 3 (1986) with red seats, beside the race stadium",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/belvedere-col-rodella-ciampac-buffaure-canazei-campitello-alba-pozza-di-fassa/ski-lifts/l370/"
+  },
+  {
+   "about": "König Laurin II - Re Laurino II, König Laurin II, Re Laurino II",
+   "what": "cabins of 10 (2020), black",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/carezza/ski-lifts/l106579/"
+  },
+  {
+   "about": "König Laurin I - Re Laurino I, König Laurin I, Re Laurino I",
+   "what": "black cabins of 10 (2020); station a black box with slanting glass front, white lettering \"Koenig Laurin 1+2\"",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/carezza/ski-lifts/l108694/"
+  },
+  {
+   "about": "Piz Seteur 2",
+   "what": "blue cabins of 10 with dark glass and the gold and white lettering \"Sassolungo\"",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l105197/"
+  },
+  {
+   "about": "Golf II",
+   "what": "covered moving carpet since 2023, no longer a drag lift",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/carezza/ski-lifts/l113924/"
+  },
+  {
+   "about": "Col de Lin (missing on the map of the dossier)",
+   "what": "J-bar drag of Leitner (2002, 700 people/h, 278 m) at Campitello, 1420 to 1481 m; bottom station and four portal towers seen on the aerial photo, the top end (from OpenStreetMap) lies in line with them under trees; runs 20 December 2026 to 1 March 2027",
+   "seen": "text",
+   "url": "https://www.skiresort.com/en/ski-resort/belvedere-col-rodella-ciampac-buffaure-canazei-campitello-alba-pozza-di-fassa/ski-lifts/l671/"
+  },
+  {
+   "about": "Hotel La Perla, Canazei",
+   "what": "white render, brown balconies, green trim, 4-5 floors",
+   "seen": "photo",
+   "url": "https://hotellaperla.net/it/"
+  },
+  {
+   "about": "Hotel Croce Bianca, Canazei",
+   "what": "by day white render with much honey-coloured larch wood (gables, balconies), grey-brown roof; the ochre of the night photo is lamp light",
+   "seen": "photo",
+   "url": "https://www.hotelcrocebianca.com/images/testate/lowres_17122021-_mrp8416-hdr-modifica-2.jpg"
+  },
+  {
+   "about": "Hotel Rita, Canazei",
+   "what": "white with blue trims, round corner turret with a reddish shingled spire, reddish-brown roof",
+   "seen": "photo",
+   "url": "https://www.hotelrita.com/"
+  },
+  {
+   "about": "Hotel Astoria, Canazei",
+   "what": "white wall with long wooden balconies, red shutters, broad gable; reddish-brown roof (aerial photo)",
+   "seen": "photo",
+   "url": "https://hotel-astoria.net/wp-content/uploads/2019/10/hotel-astoria-canazei-fassa.jpg"
+  },
+  {
+   "about": "Hotel El Ciasel, Canazei",
+   "what": "pink, corner turret with shingle spire, wooden balconies, reddish-brown roof",
+   "seen": "photo",
+   "url": "https://www.hotelelciasel.it/"
+  },
+  {
+   "about": "Hotel Gran Paradis, Campitello",
+   "what": "white, wooden balconies, light wood-shingle roof",
+   "seen": "photo",
+   "url": "https://www.granparadis.com/wp-content/uploads/2022/05/hgp-hotel-1.jpg"
+  },
+  {
+   "about": "Hotel La Cacciatora, Alba",
+   "what": "cream walls, brown balconies, broad gable",
+   "seen": "photo",
+   "url": "https://hotellacacciatora.it/it/"
+  },
+  {
+   "about": "Hotel Villa Rosella, Alba",
+   "what": "pale yellow, green shutters, brown-grey roof with dormers",
+   "seen": "photo",
+   "url": "https://www.hotelvillarosella.it/"
+  },
+  {
+   "about": "Golf Hotel Carezza",
+   "what": "rough brown-grey stone, red shutters, shingle roof with rows of dormers",
+   "seen": "photo",
+   "url": "https://www.golfhotelcarezza.it/it"
+  },
+  {
+   "about": "Castel Latemar",
+   "what": "grey-brown stone with a pointed corner spire, dark roof",
+   "seen": "photo",
+   "url": "https://www.castellatemar.com/it/"
+  },
+  {
+   "about": "Grand Hotel Carezza",
+   "what": "lower floors rubble stone, upper floors white to pinkish render, blue shutters, dark wooden balconies, two hipped cross gables",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Grand_Hotel_Carezza,_South_Tyrol.jpg"
+  },
+  {
+   "about": "Cyprianerhof",
+   "what": "three wood-clad blocks under low gables, long balconies on every floor",
+   "seen": "photo",
+   "url": "https://www.cyprianerhof.com/wp-content/uploads/2025/04/cyprianerhof-summer-lake-night-hubermichael.jpg"
+  },
+  {
+   "about": "Rifugio Salei",
+   "what": "light honey-coloured timber above white ground floor, broad gable",
+   "seen": "photo",
+   "url": "https://www.rifugiosalei.it/it.html"
+  },
+  {
+   "about": "Rifugio Friedrich August",
+   "what": "dark wood with a large terrace",
+   "seen": "photo",
+   "url": "https://www.friedrichaugust.it/"
+  },
+  {
+   "about": "Passo Sella Dolomiti Mountain Resort",
+   "what": "white ground floor, brown timber above",
+   "seen": "photo",
+   "url": "https://passosella-resort.com/"
+  },
+  {
+   "about": "Rifugio Des Alpes",
+   "what": "dark brown logs, red and white shutters",
+   "seen": "photo",
+   "url": "https://www.fassa.com/it/punti-di-interesse/rifugio-des-alpes"
+  },
+  {
+   "about": "Rifugio Kristiania",
+   "what": "white render and wood, red shutters",
+   "seen": "photo",
+   "url": "https://www.fassa.com/it/punti-di-interesse/kristiania"
+  },
+  {
+   "about": "Rifugio Fredarola",
+   "what": "pale wood and half-timber under a low gable, dark blue-grey roof (aerial photo)",
+   "seen": "photo",
+   "url": "https://www.fassa.com/it/punti-di-interesse/rifugio-fredarola"
+  },
+  {
+   "about": "Rifugio Ciampac",
+   "what": "wood above a white arcaded ground floor",
+   "seen": "photo",
+   "url": "https://www.fassa.com/it/punti-di-interesse/rifugio-ciampac"
+  },
+  {
+   "about": "Rifugio Buffaure",
+   "what": "low hut of dark logs",
+   "seen": "photo",
+   "url": "https://www.fassa.com/it/punti-di-interesse/rifugio-buffaure"
+  },
+  {
+   "about": "Baita Checco",
+   "what": "dark logs on stone, pyramid roof of shingles",
+   "seen": "photo",
+   "url": "https://www.fassa.com/it/punti-di-interesse/baita-checco"
+  },
+  {
+   "about": "Rifugio Ciampedie",
+   "what": "white, steep dark shingle pyramid roof with dormers, blue shutters",
+   "seen": "photo",
+   "url": "https://www.fassa.com/it/punti-di-interesse/rifugio-ciampedie"
+  },
+  {
+   "about": "Baita Pradel",
+   "what": "small wooden hut",
+   "seen": "photo",
+   "url": "https://www.fassa.com/it/punti-di-interesse/baita-pradel"
+  },
+  {
+   "about": "QC Terme Dolomiti",
+   "what": "modern, rust-coloured cladding with wood and glass",
+   "seen": "photo",
+   "url": "https://www.fassa.com/it/punti-di-interesse/qc-terme-dolomiti"
+  },
+  {
+   "about": "Chiesa di San Floriano, Canazei",
+   "what": "white render, steep dark shingle roof, square tower with grey-brown corner stones, clock and slate spire (metres estimated from the photo)",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Canazei,_chiesa_di_San_Floriano_01.jpg"
+  },
+  {
+   "about": "Chiesa di Santa Giuliana, Vigo di Fassa",
+   "what": "pale stone Gothic church alone on the meadow edge, slender tower with four gables and a tall reddish-brown needle spire (metres estimated from the photo)",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:S._Giuliana_-_panoramio.jpg"
+  },
+  {
+   "about": "Pieve di San Giovanni, San Giovanni di Fassa",
+   "what": "stone parish church, strong tower with Gothic gables and a very long dark slate spire (metres estimated from the photo)",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Pieve_di_San_Giovanni_-_panoramio_(1).jpg"
+  },
+  {
+   "about": "Chiesa del Sacro Cuore, Canazei",
+   "what": "white modern church with a pale green metal roof; slim white tower with arched openings and a green patterned spire (metres estimated from the photo)",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Canazei,_chiesa_del_Sacro_Cuore_di_Gesù.jpg"
+  },
+  {
+   "about": "Chiesa della Madonna della Neve, Canazei (Gries)",
+   "what": "small cream church, cream tower with an octagonal lantern and a dark red shingled onion dome (metres estimated from the photo)",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Canazei,_chiesa_della_Madonna_della_Neve_-_Campanile_02.jpg"
+  },
+  {
+   "about": "San Cipriano - St. Zyprian",
+   "what": "small white chapel on the meadow before the Rosengarten, square white tower with a grey pointed roof (metres estimated from the photo)",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Saints_Cyprian_and_Justina_church_in_San_Cipriano,_Salto-Sciliar,_Trentino-Alto_Adige,_Italy,_2025_October.jpg"
+  },
+  {
+   "about": "season 2026/27",
+   "what": "Val di Fassa / Carezza: 4 December 2026 to the beginning of April 2027; new Valvacin gondola on Buffaure",
+   "seen": "text",
+   "url": "https://www.dolomitisuperski.com/dam/jcr:92f51c2d-ec03-4c05-9a48-8cf67db8e301/Dolomiti_Superski_Comunicato_Stampa_Inverno_2026_27_Novita_Prezzi.pdf"
+  },
+  {
+   "about": "winter 2025/26 news",
+   "what": "three new lifts: 3S Campitello - Col Rodella, Lezuo gondola, Franzin gondola",
+   "seen": "text",
+   "url": "https://www.fassa.com/it/press-area/comunicati-stampa/val-di-fassa-l-inverno-della-svolta"
+  },
+  {
+   "about": "My Kosher Hotel, Alba",
+   "what": "kosher mehadrin hotel in Alba di Canazei, season 6 December 2026 - 4 April 2027; front not seen",
+   "seen": "text",
+   "url": "https://www.totallyjewishtravel.com/vacations/ski_and_mountain/all-year-round-kosher-hotel-in-italy"
+  },
+  {
+   "about": "Après Ski Paradis, Canazei",
+   "what": "DJ sets from the afternoon, but indoors and small: no crowd was placed",
+   "seen": "text",
+   "url": "https://www.fassa.com/it/punti-di-interesse/apres-ski-paradis"
+  },
+  {
+   "about": "walls, roofs and palettes of the villages",
+   "what": "white, cream and yellow render with honey to dark brown timber, brown balconies and green or red shutters, brown gable tops; shingle and brown-grey roofs",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Campitello-Langkofel-Gruppe-1.jpg"
+  },
+  {
+   "about": "Sass Becè",
+   "what": "chair of 6 with a smoked brown-grey bubble; bottom station two long black glass shells with green frames",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6b-sass-bece-agamatic-3476.html"
+  },
+  {
+   "about": "Avisio",
+   "what": "drag of the nursery slope in Canazei (no. 162): \"closed for the winter season 2026-2027\"",
+   "seen": "text",
+   "url": "https://www.fassa.com/it/piste-e-impianti/skiarea/belvedere-col-rodella"
+  },
+  {
+   "about": "Avisio",
+   "what": "second source: the only lift of the winter list 2026/27 without dates",
+   "seen": "text",
+   "url": "https://www.valgardena.it/it/vacanze-invernali-dolomiti/piste-e-impianti/impianti-aperti/"
+  },
+  {
+   "about": "Furcela de Saslonch - Langkofelschartenbahn - Forcella del Sassolungo, Langkofelschartenbahn, Cabinovia Forcella del Sassolungo, Cablecar Furcela de Saslonch",
+   "what": "second source for closed in winter: timetable 2026 is 30 May to 11 October only; the winter list 2026/27 of Val Gardena does not have it",
+   "seen": "text",
+   "url": "https://www.suedtirol.com/wanderurlaub-suedtirol/oeffnungszeiten-seilbahnen"
+  },
+  {
+   "about": "Furcela de Saslonch - Langkofelschartenbahn - Forcella del Sassolungo, Langkofelschartenbahn, Cabinovia Forcella del Sassolungo, Cablecar Furcela de Saslonch",
+   "what": "winter list 2026/27 of the whole area (dates of every lift): Forcella del Sassolungo is not in it",
+   "seen": "text",
+   "url": "https://www.valgardena.it/it/vacanze-invernali-dolomiti/piste-e-impianti/impianti-aperti/"
+  },
+  {
+   "about": "Col de Valvacin",
+   "what": "open to the public from 4 December 2026",
+   "seen": "text",
+   "url": "https://www.ladige.it/catinaccio-buffaure-societa-benefit-crescono-proseguono-i-lavori-del-col-de-valvacin-vwipxxbj"
+  },
+  {
+   "about": "Col de Valvacin",
+   "what": "live status of 16 December 2026: no. 206, gondola of 10, open 08:30-16:30",
+   "seen": "text",
+   "url": "https://www.fassa.com/it/piste-e-impianti/skiarea/buffaure-ciampac"
+  },
+  {
+   "about": "Vigo - Catinaccio",
+   "what": "newer photo (published October 2026): cabin with much black glass, black lower part and sky-blue edges, small orange sweep",
+   "seen": "photo",
+   "url": "https://www.ladige.it/catinaccio-buffaure-societa-benefit-crescono-proseguono-i-lavori-del-col-de-valvacin-vwipxxbj"
+  },
+  {
+   "about": "Franzin",
+   "what": "station hood black with black glass: photos 2 to 5 of the same page",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/carezza/ski-lifts/l101333/"
+  },
+  {
+   "about": "Rifugio Buffaure",
+   "what": "approved in 2026: to be pulled down and rebuilt a few dozen metres away; still listed as open in December 2026, no source says that it is gone",
+   "seen": "text",
+   "url": "https://www.ildolomiti.it/ambiente/2026/la-provincia-da-lok-a-ricostruire-il-buffaure-5-volte-piu-grande-dentro-un-maxi-ristorante-suite-e-area-wellness-in-deroga-alle-norme-tutela-del-paesaggio-alla-deriva"
+  },
+  {
+   "about": "season 2026/27",
+   "what": "dates of every lift of the area",
+   "seen": "text",
+   "url": "https://www.valgardena.it/it/vacanze-invernali-dolomiti/piste-e-impianti/impianti-aperti/"
+  }
+ ]
+}

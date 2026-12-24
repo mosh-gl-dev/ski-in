@@ -1,0 +1,646 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/it/out/kronplatz.json",
+ "lifts": {
+  "Ried": {
+   "he": "ריד",
+   "colour": "#262832",
+   "station": [
+    "stationHood",
+    "#7f8286"
+   ]
+  },
+  "Kronplatz 2000": {
+   "he": "קרונפלאץ 2000",
+   "colour": "#c9ccd0",
+   "station": [
+    "stationHood",
+    "#9a9da1"
+   ]
+  },
+  "Olang I": {
+   "he": "אולנג 1",
+   "colour": "#17181c",
+   "station": [
+    "stationHood",
+    "#e3e5e7"
+   ]
+  },
+  "Kronplatz I - Plan de Corones I, Kronplatz I, Plan de Corones I": {
+   "he": "קרונפלאץ 1",
+   "state": "removed"
+  },
+  "Alpen Connecting": {
+   "he": "אלפן קונקטינג",
+   "colour": "#1a1b1e",
+   "station": [
+    "stationHood",
+    "#e2e4e6"
+   ]
+  },
+  "Miara": {
+   "he": "מיארה",
+   "colour": "#e6e4df",
+   "station": [
+    "stationShell",
+    "#dcdcd7"
+   ]
+  },
+  "Gipfelbahn": {
+   "he": "גיפפלבאן",
+   "colour": "#262832",
+   "station": [
+    "stationHood",
+    "#8c9a45"
+   ]
+  },
+  "Marchner": {
+   "he": "מרכנר",
+   "colour": "#33363d",
+   "station": [
+    "stationHood",
+    "#7e8185"
+   ]
+  },
+  "Piculin": {
+   "he": "פיקולין",
+   "colour": "#22232b",
+   "station": [
+    "stationHood",
+    "#2f3138"
+   ]
+  },
+  "Ruis": {
+   "he": "רויס",
+   "colour": "#1c1d20",
+   "station": [
+    "stationBox",
+    "#5b6a6b"
+   ]
+  },
+  "Arndt": {
+   "he": "ארנדט",
+   "colour": "#22309a"
+  },
+  "Col Toron": {
+   "he": "קול טורון",
+   "colour": "#dddbd5",
+   "station": [
+    "stationShell",
+    "#d6d6d0"
+   ]
+  },
+  "Dolomiti": {
+   "he": "דולומיטי",
+   "state": "removed"
+  },
+  "Plateau": {
+   "he": "פלאטו",
+   "colour": "#1d1e22",
+   "station": [
+    "stationBox",
+    "#e4e5e4"
+   ]
+  },
+  "Kronplatz II": {
+   "he": "קרונפלאץ 2",
+   "state": "removed"
+  },
+  "Olang II": {
+   "he": "אולנג 2",
+   "colour": "#17181c",
+   "station": [
+    "stationHood",
+    "#e3e5e7"
+   ]
+  },
+  "Belvedere": {
+   "he": "בלוודרה",
+   "colour": "#1d1d20",
+   "station": [
+    "stationHood",
+    "#222327"
+   ],
+   "seats": 15
+  },
+  "Korer": {
+   "he": "קורר",
+   "colour": "#b2182c",
+   "station": [
+    "stationHood",
+    "#b4b7bb"
+   ]
+  },
+  "Pré da Peres": {
+   "he": "פרה דה פרס",
+   "colour": "#e6e3da",
+   "station": [
+    "stationHood",
+    "#d9d5c8"
+   ]
+  },
+  "Piz de Plaies": {
+   "he": "פיץ דה פלאייס",
+   "colour": "#e8e5dc",
+   "station": [
+    "stationHood",
+    "#3a3d42"
+   ]
+  },
+  "Sonne": {
+   "he": "סונה",
+   "colour": "#d9dadb",
+   "station": [
+    "stationHood",
+    "#6d7075"
+   ]
+  },
+  "Pedagà": {
+   "he": "פדאגה",
+   "colour": "#e8e5dc",
+   "station": [
+    "stationHood",
+    "#3a3d42"
+   ]
+  },
+  "Costa": {
+   "he": "קוסטה",
+   "kind": "chair",
+   "bubble": false
+  },
+  "Rara": {
+   "he": "רארה",
+   "colour": "#17181c",
+   "station": [
+    "stationShell",
+    "#3b4048"
+   ]
+  },
+  "Skitrans Bronta": {
+   "he": "ברונטה",
+   "colour": "#dedcd5",
+   "station": [
+    "stationShell",
+    "#c9cac6"
+   ]
+  },
+  "Cianross": {
+   "he": "צ'אנרוס",
+   "colour": "#55565c",
+   "station": [
+    "stationHood",
+    "#2f3237"
+   ]
+  }
+ },
+ "new_lifts": [
+  {
+   "name": "Kronplatz 1",
+   "he": "קרונפלאץ 1",
+   "kind": "gondola",
+   "seats": 10,
+   "a": [
+    46.77212,
+    11.94209
+   ],
+   "b": [
+    46.75722,
+    11.94849
+   ],
+   "colour": "#1b1a1d",
+   "station": [
+    "stationBox",
+    "#33363a"
+   ]
+  },
+  {
+   "name": "Kronplatz 2",
+   "he": "קרונפלאץ 2",
+   "kind": "gondola",
+   "seats": 10,
+   "a": [
+    46.75722,
+    11.94849
+   ],
+   "b": [
+    46.73936,
+    11.95745
+   ],
+   "colour": "#1b1a1d",
+   "station": [
+    "stationBox",
+    "#33363a"
+   ]
+  },
+  {
+   "name": "Dolomiti",
+   "he": "דולומיטי",
+   "kind": "bubble",
+   "seats": 8,
+   "a": [
+    46.7476,
+    11.98098
+   ],
+   "b": [
+    46.74186,
+    11.96558
+   ],
+   "station": [
+    "stationHood",
+    "#26282b"
+   ]
+  }
+ ],
+ "walls": [
+  "#f1ede4",
+  "#ece0c6",
+  "#e6d3a8",
+  "#d9c3a0",
+  "#9a7450",
+  "#6d4b33",
+  "#b9b4aa"
+ ],
+ "roofs": [
+  "#6b5a4c",
+  "#7a4a3c",
+  "#8c6a55",
+  "#57585b",
+  "#a5573c",
+  "#7d786f"
+ ],
+ "palettes": [
+  {
+   "name": "San Vigilio",
+   "lat": 46.699,
+   "lon": 11.9308,
+   "km": 0.8,
+   "walls": [
+    "#f2eee6",
+    "#ece2cc",
+    "#e7d2a4",
+    "#8a6344",
+    "#6b4a33"
+   ],
+   "roofs": [
+    "#6f675d",
+    "#5d5a57",
+    "#7d5a49",
+    "#8d8a83"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Reischach",
+   "lat": 46.776,
+   "lon": 11.947,
+   "km": 0.9,
+   "walls": [
+    "#f3efe6",
+    "#efe3c4",
+    "#e8d7b4",
+    "#d8a866",
+    "#8c6747"
+   ],
+   "roofs": [
+    "#a5573c",
+    "#8a4b3a",
+    "#5c5d60",
+    "#7a6a5c"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Geiselsberg and Gassl",
+   "lat": 46.7478,
+   "lon": 12.006,
+   "km": 0.8,
+   "walls": [
+    "#f3efe8",
+    "#c79a6c",
+    "#8f6a4a",
+    "#efe2c8"
+   ],
+   "roofs": [
+    "#8c5646",
+    "#77695e",
+    "#5f6063",
+    "#a05a40"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Kronplatz summit",
+   "lat": 46.739,
+   "lon": 11.9585,
+   "km": 0.5,
+   "walls": [
+    "#8d9092",
+    "#3a3c40",
+    "#dcdcd8",
+    "#7a5f48"
+   ],
+   "roofs": [
+    "#8d8f91",
+    "#4a4c50",
+    "#e2e2df"
+   ],
+   "style": "glass",
+   "flat": true
+  }
+ ],
+ "places": [
+  {
+   "name": "Kronplatz - Plan de Corones",
+   "he": "קרונפלאץ 2275",
+   "kind": "peak",
+   "lat": 46.73878,
+   "lon": 11.95831
+  },
+  {
+   "name": "Concordia 2000",
+   "he": "פעמון השלום קונקורדיה 2000",
+   "kind": "landmark",
+   "lat": 46.73876,
+   "lon": 11.95827
+  },
+  {
+   "name": "Messner Mountain Museum Corones",
+   "he": "מוזיאון מסנר קורונס (זאהה חדיד)",
+   "kind": "landmark",
+   "lat": 46.73729,
+   "lon": 11.95439
+  },
+  {
+   "name": "LUMEN",
+   "he": "לומן – מוזיאון צילום ההרים",
+   "kind": "landmark",
+   "lat": 46.74081,
+   "lon": 11.95594
+  },
+  {
+   "name": "AlpiNN",
+   "he": "אלפין (נורברט נידרקופלר)",
+   "kind": "food",
+   "lat": 46.74074,
+   "lon": 11.95565
+  },
+  {
+   "name": "Corones Hütte",
+   "he": "קורונס הוטה",
+   "kind": "food",
+   "lat": 46.7382,
+   "lon": 11.9579
+  },
+  {
+   "name": "Kron",
+   "he": "מסעדת קרון",
+   "kind": "food",
+   "lat": 46.73907,
+   "lon": 11.96011
+  },
+  {
+   "name": "Cima",
+   "he": "מסעדת צ'ימה",
+   "kind": "food",
+   "lat": 46.73907,
+   "lon": 11.95891
+  },
+  {
+   "name": "Graziani Lodge",
+   "he": "גרציאני לודג'",
+   "kind": "food",
+   "lat": 46.73204,
+   "lon": 11.9571
+  },
+  {
+   "name": "P5 Mountain Club",
+   "he": "פי 5 מאונטן קלאב",
+   "kind": "food",
+   "lat": 46.73217,
+   "lon": 11.96243
+  },
+  {
+   "name": "Geiselsberger Hütte",
+   "he": "גייזלסברגר הוטה",
+   "kind": "food",
+   "lat": 46.74246,
+   "lon": 11.97086
+  },
+  {
+   "name": "Lorenzi Hütte",
+   "he": "לורנצי הוטה",
+   "kind": "food",
+   "lat": 46.74481,
+   "lon": 11.99093
+  },
+  {
+   "name": "Oberegger Alm",
+   "he": "אובראגר אלם",
+   "kind": "food",
+   "lat": 46.74535,
+   "lon": 11.99607
+  },
+  {
+   "name": "Herzlalm",
+   "he": "הרצלאלם",
+   "kind": "food",
+   "lat": 46.75453,
+   "lon": 11.95845
+  },
+  {
+   "name": "Marchner Hütte",
+   "he": "מרכנר הוטה",
+   "kind": "food",
+   "lat": 46.73448,
+   "lon": 11.99442
+  },
+  {
+   "name": "Alpres",
+   "he": "אלפרס – אפרה סקי",
+   "kind": "food",
+   "lat": 46.75173,
+   "lon": 11.99306
+  },
+  {
+   "name": "K1",
+   "he": "קיי 1 – אפרה סקי",
+   "kind": "food",
+   "lat": 46.77221,
+   "lon": 11.94143
+  },
+  {
+   "name": "Giggeralm",
+   "he": "גיגראלם – אפרה סקי",
+   "kind": "food",
+   "lat": 46.77242,
+   "lon": 11.94237
+  },
+  {
+   "name": "Tenne",
+   "he": "טנה – אפרה סקי",
+   "kind": "food",
+   "lat": 46.77042,
+   "lon": 11.942
+  },
+  {
+   "name": "Gassl",
+   "he": "גאסל – אפרה סקי",
+   "kind": "food",
+   "lat": 46.74655,
+   "lon": 12.01076
+  },
+  {
+   "name": "Passo Furcia - Furkelpass",
+   "he": "מעבר פורצ'ה 1789",
+   "kind": "landmark",
+   "lat": 46.72292,
+   "lon": 11.9647
+  },
+  {
+   "name": "Pracken lake",
+   "he": "אגם פראקן",
+   "kind": "landmark",
+   "lat": 46.75573,
+   "lon": 11.98204
+  },
+  {
+   "name": "Aqua Bad Cortina",
+   "he": "מרחצאות אקווה באד קורטינה",
+   "kind": "landmark",
+   "lat": 46.69491,
+   "lon": 11.93176
+  },
+  {
+   "name": "San Vigilio church",
+   "he": "כנסיית סן ויג'יליו",
+   "kind": "landmark",
+   "lat": 46.69804,
+   "lon": 11.93141
+  },
+  {
+   "name": "Schloss Bruneck",
+   "he": "טירת ברונק – מוזיאון מסנר ריפה",
+   "kind": "landmark",
+   "lat": 46.79437,
+   "lon": 11.93953
+  },
+  {
+   "name": "Lamprechtsburg",
+   "he": "טירת למפרכטסבורג",
+   "kind": "landmark",
+   "lat": 46.78347,
+   "lon": 11.96462
+  }
+ ],
+ "he": {
+  "Al Plan de Mareo - St. Vigil in Enneberg - San Vigilio di Marebbe": "סן ויג'יליו די מרבה",
+  "San Vigilio": "סן ויג'יליו",
+  "San Martino in Badia": "סן מרטינו אין באדיה",
+  "St. Martin - San Martino": "סן מרטינו",
+  "Reischach - Riscone": "ריישאך (ריסקונה)",
+  "Bruneck - Brunico": "ברונק (ברוניקו)",
+  "Olang - Valdaora": "אולנג (ולדאורה)",
+  "Niederolang - Valdaora di Sotto": "נידראולנג",
+  "Mitterolang - Valdaora di Mezzo": "מיטראולנג",
+  "Oberolang - Valdaora di Sopra": "אובראולנג",
+  "Percha - Perca": "פרכה",
+  "Geiselsberg - Sorafurcia": "גייזלסברג",
+  "Picolin - Pikolein - Piccolino": "פיקולין",
+  "La Plì de Mareo - Enneberg - Pieve di Marebbe": "לה פלי (פייבה די מרבה)",
+  "St. Lorenzen - San Lorenzo di Sebato": "סן לורנצו",
+  "Stefansdorf - Santo Stefano": "שטפנסדורף",
+  "Gassl - Casola": "גאסל",
+  "Longega - Zwischenwasser": "לונגגה",
+  "Niederrasen - Rasun di Sotto": "נידרראזן"
+ },
+ "parts": [
+  {
+   "name": "Reischach – Bruneck",
+   "he": "ריישאך – ברונק",
+   "lat": 46.7721,
+   "lon": 11.942,
+   "km": 6,
+   "also": [
+    "Riscone",
+    "Brunico",
+    "Bruneck",
+    "ברוניקו",
+    "ריסקונה"
+   ]
+  },
+  {
+   "name": "San Vigilio di Marebbe",
+   "he": "סן ויג'יליו די מרבה",
+   "lat": 46.7045,
+   "lon": 11.93,
+   "km": 7,
+   "also": [
+    "St. Vigil",
+    "Al Plan",
+    "Marebbe",
+    "Enneberg",
+    "Furcia",
+    "פורצ'ה"
+   ]
+  },
+  {
+   "name": "Olang – Valdaora",
+   "he": "אולנג – ולדאורה",
+   "lat": 46.7467,
+   "lon": 12.003,
+   "km": 6,
+   "also": [
+    "Valdaora",
+    "Olang",
+    "Geiselsberg",
+    "Gassl",
+    "גייזלסברג"
+   ]
+  },
+  {
+   "name": "Piculin – San Martino in Badia",
+   "he": "פיקולין",
+   "lat": 46.695,
+   "lon": 11.902,
+   "km": 4,
+   "also": [
+    "Piccolino",
+    "Piz de Plaies",
+    "San Martino in Badia"
+   ]
+  },
+  {
+   "name": "Percha – Ried",
+   "he": "פרכה – ריד",
+   "lat": 46.7902,
+   "lon": 11.9781,
+   "km": 5,
+   "also": [
+    "Perca",
+    "Skizug"
+   ]
+  }
+ ],
+ "crowds": [
+  {
+   "lat": 46.7722,
+   "lon": 11.94152,
+   "heading": 0,
+   "w": 0.014,
+   "d": 0.009,
+   "n": 80,
+   "party": true
+  },
+  {
+   "lat": 46.75162,
+   "lon": 11.99288,
+   "heading": 60,
+   "w": 0.008,
+   "d": 0.006,
+   "n": 45,
+   "party": true
+  }
+ ]
+}

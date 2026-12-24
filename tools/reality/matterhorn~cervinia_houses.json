@@ -1,0 +1,299 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/matterhorn~cervinia.json). The aerial mosaic is shifted 10-60 m against the map in this steep valley, so every point was put inside the outline of the building on OpenStreetMap.",
+ "houses": [
+  {
+   "name": "Chiesa Maria Regina Vallis Augustanae",
+   "church": true,
+   "lat": 45.93473,
+   "lon": 7.63117,
+   "wall": "#efeee9",
+   "roofc": "#4d4742",
+   "eaves": 5,
+   "pitch": 0.5,
+   "towers": [
+    {
+     "w": 5,
+     "h": 17,
+     "cap": "spire",
+     "caph": 8,
+     "capc": "#4f7566",
+     "lat": 45.93471,
+     "lon": 7.63106
+    }
+   ]
+  },
+  {
+   "name": "Chiesa di Sant'Antonio Abate, Valtournenche",
+   "church": true,
+   "lat": 45.87687,
+   "lon": 7.62325,
+   "wall": "#cfc0ae",
+   "roofc": "#8f918b",
+   "eaves": 9,
+   "pitch": 0.5,
+   "towers": [
+    {
+     "w": 5,
+     "h": 21,
+     "cap": "spire",
+     "caph": 14,
+     "capc": "#5f7268",
+     "lat": 45.87698,
+     "lon": 7.62315
+    }
+   ]
+  },
+  {
+   "name": "Hotel Breuil",
+   "lat": 45.93526,
+   "lon": 7.63157,
+   "floors": 6,
+   "wall": "#e6e3dc",
+   "roof": "flat",
+   "roofc": "#9b9c99",
+   "style": "balcony",
+   "tower": null,
+   "bays": 10
+  },
+  {
+   "name": "Hotel Chateau des Dames",
+   "lat": 45.93503,
+   "lon": 7.63139,
+   "floors": 5,
+   "wall": "#eeebe3",
+   "roof": "gable",
+   "roofc": "#8f8f89",
+   "style": "render",
+   "tower": null,
+   "bays": 4
+  },
+  {
+   "name": "Hotel Meynet",
+   "lat": 45.935,
+   "lon": 7.63111,
+   "floors": 4,
+   "wall": "#d6a030",
+   "roof": "gable",
+   "roofc": "#6a6863",
+   "style": "balcony",
+   "tower": null,
+   "bays": 3
+  },
+  {
+   "name": "Hotel Marmore",
+   "lat": 45.93514,
+   "lon": 7.6304,
+   "floors": 7,
+   "wall": "#a5623a",
+   "roof": "hip",
+   "roofc": "#7f9488",
+   "style": "balcony",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "Hotel Lyskamm",
+   "lat": 45.93707,
+   "lon": 7.6303,
+   "floors": 5,
+   "wall": "#d9c6ae",
+   "roof": "gable",
+   "roofc": "#8a7a66",
+   "style": "balcony",
+   "tower": null,
+   "bays": 3
+  },
+  {
+   "name": "Hostellerie des Guides",
+   "lat": 45.93618,
+   "lon": 7.63049,
+   "floors": 4,
+   "wall": "#5b2f25",
+   "roof": "hip",
+   "roofc": "#5d7063",
+   "style": "balcony",
+   "tower": null,
+   "bays": 5
+  },
+  {
+   "name": "Hotel Europa",
+   "lat": 45.93785,
+   "lon": 7.62945,
+   "floors": 5,
+   "wall": "#e2dccf",
+   "roof": "flat",
+   "roofc": "#a5a6a2",
+   "style": "balcony",
+   "tower": null,
+   "bays": 12
+  },
+  {
+   "name": "Hotel Miravidi",
+   "lat": 45.93868,
+   "lon": 7.62947,
+   "floors": 4,
+   "wall": "#a8683a",
+   "roof": "gable",
+   "roofc": "#8b8c86",
+   "style": "balcony",
+   "tower": null,
+   "bays": 4
+  },
+  {
+   "name": "Hotel Furggen",
+   "lat": 45.93771,
+   "lon": 7.63419,
+   "floors": 4,
+   "wall": "#8a5a3a",
+   "roof": "gable",
+   "roofc": "#7e807d",
+   "style": "balcony",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "Saint Hubertus Resort",
+   "lat": 45.93173,
+   "lon": 7.62878,
+   "floors": 5,
+   "wall": "#e8e6e0",
+   "roof": "gable",
+   "roofc": "#8b8e8f",
+   "style": "balcony",
+   "tower": null,
+   "bays": 5
+  },
+  {
+   "name": "Grand Hotel Cervino",
+   "lat": 45.92684,
+   "lon": 7.61813,
+   "floors": 5,
+   "wall": "#77634f",
+   "roof": "flat",
+   "roofc": "#4f4a45",
+   "style": "balcony",
+   "tower": null,
+   "bays": 14
+  },
+  {
+   "name": "Valtur Cristallo",
+   "lat": 45.92946,
+   "lon": 7.62914,
+   "floors": 5,
+   "wall": "#ecebe7",
+   "roof": "flat",
+   "roofc": "#b5b6b2",
+   "style": "render",
+   "tower": null,
+   "bays": 14
+  },
+  {
+   "name": "White terraced residence under the Cristallo",
+   "lat": 45.92915,
+   "lon": 7.62706,
+   "floors": 7,
+   "wall": "#e6e3dc",
+   "roof": "flat",
+   "roofc": "#c2c1bb",
+   "style": "balcony",
+   "tower": null,
+   "bays": 10
+  },
+  {
+   "name": "Cielo Alto – Condominio Circus",
+   "lat": 45.92942,
+   "lon": 7.63393,
+   "floors": 6,
+   "wall": "#5f4536",
+   "roof": "flat",
+   "roofc": "#a9a59b",
+   "style": "balcony",
+   "tower": null,
+   "bays": 14
+  },
+  {
+   "name": "Cielo Alto – Condominio Grand'Ourse",
+   "lat": 45.92992,
+   "lon": 7.63653,
+   "floors": 8,
+   "wall": "#6b5547",
+   "roof": "flat",
+   "roofc": "#a9a79f",
+   "style": "balcony",
+   "tower": null,
+   "bays": 10
+  },
+  {
+   "name": "Cielo Alto – I Dadi",
+   "lat": 45.92977,
+   "lon": 7.63187,
+   "floors": 6,
+   "wall": "#56402f",
+   "roof": "flat",
+   "roofc": "#b3b1a9",
+   "style": "balcony",
+   "tower": null,
+   "bays": 12
+  },
+  {
+   "name": "Cielo Alto – red round tower",
+   "lat": 45.93056,
+   "lon": 7.63767,
+   "floors": 7,
+   "wall": "#a4583c",
+   "roof": "flat",
+   "roofc": "#c27f61",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Cielo Alto – spiral residence",
+   "lat": 45.93003,
+   "lon": 7.63745,
+   "floors": 5,
+   "wall": "#5a4a40",
+   "roof": "flat",
+   "roofc": "#9b8e82",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Giomein red residence, east wing",
+   "lat": 45.93636,
+   "lon": 7.63634,
+   "floors": 6,
+   "wall": "#6b3328",
+   "roof": "gable",
+   "roofc": "#6f7376",
+   "style": "balcony",
+   "tower": null,
+   "bays": 14
+  },
+  {
+   "name": "Giomein red residence, middle",
+   "lat": 45.93611,
+   "lon": 7.63529,
+   "floors": 6,
+   "wall": "#74392d",
+   "roof": "gable",
+   "roofc": "#6f7376",
+   "style": "balcony",
+   "tower": null,
+   "bays": 8
+  },
+  {
+   "name": "Stazione di valle telecabina Breuil – Plan Maison",
+   "lat": 45.93422,
+   "lon": 7.63352,
+   "floors": 4,
+   "wall": "#b5a27f",
+   "roof": "flat",
+   "roofc": "#b98674",
+   "style": "render",
+   "tower": null,
+   "bays": 8
+  }
+ ]
+}

@@ -1,0 +1,262 @@
+{
+ "key": "gran_sasso",
+ "id": "af063d28fa9f",
+ "title": "Gran Sasso (Campo Imperatore – Prati di Tivo – Prato Selva)",
+ "he": "גראן סאסו (קמפו אימפרטורה – פראטי די טיבו)",
+ "km": 15.0,
+ "also": [
+  "Campo Imperatore",
+  "Prati di Tivo",
+  "Prato Selva",
+  "קמפו אימפרטורה",
+  "Gran Sasso",
+  "Assergi"
+ ],
+ "villages": [],
+ "web": "https://www.ilgransasso.it/",
+ "middle": [
+  42.47512,
+  13.53271
+ ],
+ "heights_m": [
+  1129.9,
+  2191.4
+ ],
+ "box": {
+  "south": 42.4264,
+  "north": 42.5238,
+  "west": 13.4892,
+  "east": 13.5762
+ },
+ "lifts": [
+  {
+   "name": "Funivia del Gran Sasso d'Italia",
+   "ref": null,
+   "type": "cable_car",
+   "seats": 100,
+   "bubble": null,
+   "status": "operating",
+   "m": 3016,
+   "from_m": 1130,
+   "to_m": 2129,
+   "a": [
+    42.42645,
+    13.52846
+   ],
+   "b": [
+    42.44283,
+    13.55771
+   ]
+  },
+  {
+   "name": "Seggiovia Abetone",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1895,
+   "from_m": 1378,
+   "to_m": 1772,
+   "a": [
+    42.5231,
+    13.49223
+   ],
+   "b": [
+    42.50617,
+    13.49455
+   ]
+  },
+  {
+   "name": "La Madonnina",
+   "ref": null,
+   "type": "mixed_lift",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 1525,
+   "from_m": 1457,
+   "to_m": 2002,
+   "a": [
+    42.49916,
+    13.5587
+   ],
+   "b": [
+    42.48735,
+    13.56811
+   ]
+  },
+  {
+   "name": "Scindarella",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 944,
+   "from_m": 1893,
+   "to_m": 2190,
+   "a": [
+    42.44047,
+    13.576
+   ],
+   "b": [
+    42.43214,
+    13.57385
+   ]
+  },
+  {
+   "name": "Fontari",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 923,
+   "from_m": 1948,
+   "to_m": 2125,
+   "a": [
+    42.44039,
+    13.57074
+   ],
+   "b": [
+    42.44252,
+    13.55988
+   ]
+  },
+  {
+   "name": "Seggiovia Ginestra",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 919,
+   "from_m": 1540,
+   "to_m": 1376,
+   "a": [
+    42.51601,
+    13.49302
+   ],
+   "b": [
+    42.52378,
+    13.48923
+   ]
+  },
+  {
+   "name": "Pilone di Mezzo",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 899,
+   "from_m": 1497,
+   "to_m": 1802,
+   "a": [
+    42.49723,
+    13.55716
+   ],
+   "b": [
+    42.48918,
+    13.55821
+   ]
+  },
+  {
+   "name": "Fonte Cristiana",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 442,
+   "from_m": 1446,
+   "to_m": 1546,
+   "a": [
+    42.4996,
+    13.55641
+   ],
+   "b": [
+    42.49563,
+    13.55662
+   ]
+  },
+  {
+   "name": "Jolly 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 289,
+   "from_m": 1399,
+   "to_m": 1437,
+   "a": [
+    42.50236,
+    13.55467
+   ],
+   "b": [
+    42.49996,
+    13.55599
+   ]
+  },
+  {
+   "name": "Jolly 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 289,
+   "from_m": 1399,
+   "to_m": 1437,
+   "a": [
+    42.50238,
+    13.55472
+   ],
+   "b": [
+    42.49997,
+    13.55604
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 82,
+   "from_m": 1454,
+   "to_m": 1468,
+   "a": [
+    42.49941,
+    13.5574
+   ],
+   "b": [
+    42.49869,
+    13.55753
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 79,
+   "from_m": 1382,
+   "to_m": 1398,
+   "a": [
+    42.5233,
+    13.49085
+   ],
+   "b": [
+    42.52259,
+    13.4908
+   ]
+  }
+ ],
+ "runs": []
+}

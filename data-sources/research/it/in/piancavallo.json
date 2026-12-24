@@ -1,0 +1,354 @@
+{
+ "key": "piancavallo",
+ "id": "1fcfb8a9285e",
+ "title": "Piancavallo",
+ "he": "פיאנקוואלו",
+ "km": 16.6,
+ "also": [
+  "פיאנקוואלו",
+  "Aviano"
+ ],
+ "villages": [
+  "Piancavallo"
+ ],
+ "web": "https://www.turismofvg.it/en/mountain365/ski-area-piancavallo",
+ "middle": [
+  46.10582,
+  12.51151
+ ],
+ "heights_m": [
+  1266.3,
+  1812.9
+ ],
+ "box": {
+  "south": 46.0969,
+  "north": 46.1148,
+  "west": 12.491,
+  "east": 12.5321
+ },
+ "lifts": [
+  {
+   "name": "Seggiovia Tremol 2",
+   "ref": "107",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1701,
+   "from_m": 1432,
+   "to_m": 1812,
+   "a": [
+    46.10113,
+    12.50252
+   ],
+   "b": [
+    46.11445,
+    12.49173
+   ]
+  },
+  {
+   "name": "Seggiovia Tremol 1",
+   "ref": "108",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1321,
+   "from_m": 1291,
+   "to_m": 1629,
+   "a": [
+    46.11054,
+    12.51549
+   ],
+   "b": [
+    46.10955,
+    12.49843
+   ]
+  },
+  {
+   "name": "Seggiovia Sauc",
+   "ref": "104",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 946,
+   "from_m": 1267,
+   "to_m": 1604,
+   "a": [
+    46.10493,
+    12.51097
+   ],
+   "b": [
+    46.09702,
+    12.50646
+   ]
+  },
+  {
+   "name": "Seggiovia Busa Grande",
+   "ref": "105",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 538,
+   "from_m": 1273,
+   "to_m": 1481,
+   "a": [
+    46.10522,
+    12.51005
+   ],
+   "b": [
+    46.10331,
+    12.50364
+   ]
+  },
+  {
+   "name": "Seggiovia Sole",
+   "ref": "106",
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 438,
+   "from_m": 1267,
+   "to_m": 1339,
+   "a": [
+    46.10529,
+    12.51087
+   ],
+   "b": [
+    46.10919,
+    12.51162
+   ]
+  },
+  {
+   "name": "Seggiovia Casere",
+   "ref": "103",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 371,
+   "from_m": 1273,
+   "to_m": 1361,
+   "a": [
+    46.10532,
+    12.51442
+   ],
+   "b": [
+    46.10203,
+    12.51368
+   ]
+  },
+  {
+   "name": "Tappeto Caprioli",
+   "ref": "109",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 212,
+   "from_m": 1282,
+   "to_m": 1317,
+   "a": [
+    46.10928,
+    12.51558
+   ],
+   "b": [
+    46.10937,
+    12.51284
+   ]
+  },
+  {
+   "name": "Tappeto Collalto",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "construction",
+   "m": 150,
+   "from_m": 1277,
+   "to_m": 1286,
+   "a": [
+    46.11435,
+    12.52381
+   ],
+   "b": [
+    46.11313,
+    12.52299
+   ]
+  },
+  {
+   "name": "Tappeto Genzianella",
+   "ref": "102",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": true,
+   "status": "operating",
+   "m": 120,
+   "from_m": 1280,
+   "to_m": 1304,
+   "a": [
+    46.10478,
+    12.5153
+   ],
+   "b": [
+    46.10372,
+    12.51563
+   ]
+  },
+  {
+   "name": "Tappeto Nevelandia Area Bob",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 116,
+   "from_m": 1281,
+   "to_m": 1294,
+   "a": [
+    46.11349,
+    12.52423
+   ],
+   "b": [
+    46.11245,
+    12.52417
+   ]
+  },
+  {
+   "name": "Tappeto Busa",
+   "ref": "110",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 87,
+   "from_m": 1269,
+   "to_m": 1273,
+   "a": [
+    46.10516,
+    12.51183
+   ],
+   "b": [
+    46.10505,
+    12.51294
+   ]
+  },
+  {
+   "name": "Tappeto Daini",
+   "ref": "101",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 87,
+   "from_m": 1273,
+   "to_m": 1285,
+   "a": [
+    46.10563,
+    12.51567
+   ],
+   "b": [
+    46.10486,
+    12.51585
+   ]
+  },
+  {
+   "name": "Tappeto Tremol",
+   "ref": "112",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 83,
+   "from_m": 1279,
+   "to_m": 1290,
+   "a": [
+    46.10951,
+    12.51612
+   ],
+   "b": [
+    46.11021,
+    12.51575
+   ]
+  },
+  {
+   "name": "Tappeto Bambi",
+   "ref": "110",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 65,
+   "from_m": 1280,
+   "to_m": 1287,
+   "a": [
+    46.10904,
+    12.51651
+   ],
+   "b": [
+    46.10879,
+    12.51574
+   ]
+  },
+  {
+   "name": "Tappeto Nevelandia Area Baby",
+   "ref": "D",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 42,
+   "from_m": 1292,
+   "to_m": 1295,
+   "a": [
+    46.11243,
+    12.52329
+   ],
+   "b": [
+    46.11221,
+    12.52372
+   ]
+  }
+ ],
+ "runs": [
+  "1 Campo Scuola Daini (novice)",
+  "10 Nazionale Alta (intermediate)",
+  "11 Nazionale Bassa (intermediate)",
+  "11, 6 Nazionale Bassa, Busa Grande (intermediate)",
+  "11, 6, 4b Nazionale Bassa, Busa Grande, Sauc Basso (intermediate)",
+  "12a Salomon Alta (intermediate)",
+  "12b Salomon Bassa (intermediate)",
+  "12b, 14c Salomon Bassa, Caprioli 3 (easy)",
+  "12b, 8 Salomon Bassa, Sole (intermediate)",
+  "13 Varriante Salomon, Variante Salomon (intermediate)",
+  "13, 12a Varriante Salomon, Salomon Alta (intermediate)",
+  "14a Caprioli 1 (intermediate)",
+  "14b Caprioli 2 (easy)",
+  "14c Caprioli 3 (easy)",
+  "14c, 14a Caprioli 3, Caprioli 1 (easy)",
+  "14c, 14b, 14a Caprioli 3, Caprioli 2, Caprioli 1 (easy)",
+  "2 Casere (intermediate)",
+  "2 Genzianella (easy)",
+  "3a Casere (intermediate)",
+  "3b Casere 2 (intermediate)",
+  "3c Casere 3 (Skicross) (easy)",
+  "3d Casere 4 (easy)",
+  "4a Sauc Alto (advanced)",
+  "4b Sauc Basso (intermediate)",
+  "4b, a Sauc Basso, Skiweg Sauc (easy)",
+  "5 Sauc 2 (intermediate)",
+  "6 Busa Grande (intermediate)",
+  "7 Tublat (intermediate)",
+  "8 Sole (intermediate)",
+  "8, 7 Sole, Tublat (intermediate)",
+  "9 Variante Sole (intermediate)",
+  "Collalto 1 (easy)",
+  "Collalto 2 (easy)",
+  "D Campo Scuola Nevelandia (novice)",
+  "Skiweg Collalto (easy)",
+  "a Skiweg Sauc (easy)"
+ ]
+}

@@ -1,0 +1,374 @@
+{
+ "key": "deux_alpes",
+ "status": "open",
+ "status_note": "season 2026/27: Les 2 Alpes open since 28 November 2026 (to 2 May, glacier to 4 July 2027); La Grave 19 December to 2 May; Le Chazelet 19 December to 14 March",
+ "official_km": 220,
+ "official_lifts": 41,
+ "map_errors": [
+  "Champamé drag lift (45.01548,6.12708 - 45.01503,6.13178): rebuilt a few metres away for winter 2026/27, the line on the map is the old one",
+  "Glaciers de La Meije I and II are typed cable_car; really a pulsed ropeway with trains of four 6-seat cabins",
+  "Pierre Grosse is tagged bubble=yes, which means nothing for a gondola",
+  "A second 'Dôme Express' of 106 m (44.99596,6.21419 - 44.9958,6.21287, going down) is no lift of its own: nothing of it is seen on the aerial, the real funicular is the 1726 m line",
+  "Belle Étoile and Vallée Blanche mix 6-seat chairs with 10-seat cabins (map: 6 seats / silent); Super Venosc has 10 seats (map silent)",
+  "Name in the map 'Ascenceur Incliné' is misspelt (Ascenseur)",
+  "Drag lift Côte Brune (45.00662,6.12731 - 45.00636,6.13325) still stands on the aerial but is missing from the operator's list of 41 lifts of December 2026; no second source, so no state was given"
+ ],
+ "signature": [
+  "Jandri lower station: 45.00991,6.12651, about 19 m high, glass front under a sloping frame, sides of white / grey / black diamond tiles, flat brown-grey roof, black 3S cabins",
+  "La Grave station and its trains of cabins: 45.0443,6.3032, A-shaped wooden hall with glass gable, about 9 m; four small cabins in a row yellow, light orange, orange, red",
+  "La Meije above La Grave: 45.00483,6.30843, 3983 m, dark rock crown with hanging glaciers",
+  "Upper station of the Ruillans: 45.01016,6.26344, about 10 m, white tin wedge rising to one side, steel lattice support in front",
+  "Les Deux Alpes itself: one 2.5 km street on a flat saddle at 1650 m (45.002 - 45.023, 6.12 - 6.127), wood and white blocks, the reddish stepped towers of Village 1800 above its north end (45.0198,6.1291, about 35-44 m)",
+  "Chambon dam and its turquoise lake at the foot: 45.04604,6.13755, gravity dam 90 m high above the river and 294 m long at the crest"
+ ],
+ "facts": [
+  {
+   "about": "Jandri I, Jandri II",
+   "what": "Poma 3S of December 2024 in two sections, 32-seat black cabins with JANDRI in white; replaces the DMC Jandri Express and the Oeufs Blancs gondola, both taken down",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-9131.html"
+  },
+  {
+   "about": "Pierre Grosse",
+   "what": "Bartholet 2019, 8-seat black cabins with a white frame and a red 2; grey rounded station hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-7479.html"
+  },
+  {
+   "about": "Diable",
+   "what": "Poma 2022, chairs of 6 with black-red seats and black 6-seat cabins; lower station in a wooden barn, upper one a white hood with a black roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8287.html"
+  },
+  {
+   "about": "Vallée Blanche",
+   "what": "Poma 2022, chairs of 6 and dark blue-black 10-seat cabins; hood of light brown wood with black glass",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8336.html"
+  },
+  {
+   "about": "Belle Étoile",
+   "what": "Doppelmayr 2023, chairs of 6 and black 10-seat cabins; white hood with a black glass roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8725.html"
+  },
+  {
+   "about": "Super Venosc",
+   "what": "Poma 2021, black 10-seat cabins; brown wooden hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-7870.html"
+  },
+  {
+   "about": "Venosc",
+   "what": "Poma 1994, 6-seat cabins of silver-grey metal with dark glass; upper station wood and concrete",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-402.html"
+  },
+  {
+   "about": "Dôme Express",
+   "what": "Poma 1989, 125 people, train white with blue, whole line in a tunnel under the glacier",
+   "seen": "photo",
+   "url": "https://www.les2alpes.com/winter/offers/funicular-access-to-destination-3400-les-deux-alpes-en-winter-3467641/"
+  },
+  {
+   "about": "Ascenceur Incliné",
+   "what": "Skirail 1989, silver rounded cabin on an open steel track",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6073.html"
+  },
+  {
+   "about": "Glaciers de La Meije I, Glaciers de La Meije II",
+   "what": "pulsed ropeway of 1976: trains of four 6-seat cabins, yellow, light orange, orange and red one after the other; not a big cable car",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-15.html"
+  },
+  {
+   "about": "Crêtes",
+   "what": "Ingelo-Doppelmayr 2019, 8 seats, white hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-7679.html"
+  },
+  {
+   "about": "Toura",
+   "what": "Doppelmayr 2018, 8 seats, white hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6827.html"
+  },
+  {
+   "about": "Bellecombe",
+   "what": "Doppelmayr 2005, 6 seats, white hood with black windows",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-766.html"
+  },
+  {
+   "about": "Fée",
+   "what": "Poma 1996, 6 seats, white hood on the top",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-1724.html"
+  },
+  {
+   "about": "Village 1800",
+   "what": "Poma 1988, 4 seats detachable, white tin hood with a gable",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-1008.html"
+  },
+  {
+   "about": "Signal",
+   "what": "two lifts of this name: Doppelmayr 1995 detachable on the glacier side, and Poma 2008 fixed-grip 4-seater at Le Chazelet",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-777.html"
+  },
+  {
+   "about": "Retour Chancel",
+   "what": "2-seat chair of La Grave (2003), taken down; rightly absent from the map",
+   "seen": "text",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5174.html"
+  },
+  {
+   "about": "Champamé",
+   "what": "drag lift rebuilt a few metres away for winter 2026/27 because of a new residence",
+   "seen": "text",
+   "url": "https://www.les2alpes.com/winter/discover/skiing-in-les-2-alpes/ski-area/"
+  },
+  {
+   "about": "Season of Les 2 Alpes",
+   "what": "28 November 2026 to 2 May 2027, then high-altitude skiing to 4 July",
+   "seen": "text",
+   "url": "https://www.les2alpes.com/winter/discover/skiing-in-les-2-alpes/ski-area/"
+  },
+  {
+   "about": "Season of La Grave",
+   "what": "19 December 2026 to 2 May 2027; the pass includes the Girose drag lift",
+   "seen": "text",
+   "url": "https://la-grave.com/hiver-tarifs-horaires/"
+  },
+  {
+   "about": "Season of Le Chazelet",
+   "what": "19 December 2026 to 14 March 2027, 6 lifts",
+   "seen": "text",
+   "url": "https://www.chazelet.com/"
+  },
+  {
+   "about": "Third section La Grave",
+   "what": "planned cable car to the Dôme de la Lauze (3559 m) in place of the Girose drag lift, not built; works suspended by the administrative court of Marseille on 26 May 2026",
+   "seen": "text",
+   "url": "https://reporterre.net/Telepherique-sur-le-glacier-de-la-Girose-le-projet-freine-grace-a-des-oiseaux-proteges"
+  },
+  {
+   "about": "Official size",
+   "what": "220 km of runs, 96 runs, 41 lifts",
+   "seen": "text",
+   "url": "https://www.alti-mag.com/domaines-skiables/les-2-alpes"
+  },
+  {
+   "about": "Pano Bar",
+   "what": "open-air party on the terrace at 2600 m, hundreds of people; the DJ plays from the small eight-sided wooden kiosk 'Panobar' at the south-east corner, the crowd looks at it (about 137 degrees); the black tent beside is The Toura Bar; open 28 November 2026 to 2 May 2027",
+   "seen": "photo",
+   "url": "https://www.les2alpes.com/winter/offers/bar-panobar-alt-2600m-les-deux-alpes-en-winter-6781118/"
+  },
+  {
+   "about": "Belvédère des Écrins",
+   "what": "steel footbridge over the void above the Vénéon",
+   "seen": "photo",
+   "url": "https://www.les2alpes.com/winter/offers/belvedere-des-ecrins-viewing-platform-les-deux-alpes-en-winter-2958928/"
+  },
+  {
+   "about": "Barrage du Chambon",
+   "what": "gravity dam of 1935, 90 m high above the river, 294 m long",
+   "seen": "text",
+   "url": "https://fr.wikipedia.org/wiki/Barrage_du_Chambon"
+  },
+  {
+   "about": "Palettes La Grave",
+   "what": "rubble stone houses, grey and beige render, stepped gables, beige-grey roofs",
+   "seen": "photo",
+   "url": "https://www.lagrave-lameije.com/"
+  },
+  {
+   "about": "Palette Village 1800",
+   "what": "stepped red-brown and ochre blocks, pinkish flat roofs",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8336.html"
+  },
+  {
+   "about": "Jandri lower station",
+   "what": "front all glass with a grey metal frame, sides in white / grey / black diamond tiles, brown-grey flat roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-9131.html"
+  },
+  {
+   "about": "Jandri middle station, La Toura",
+   "what": "white and grey diamond tiles over bare concrete",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-9131.html"
+  },
+  {
+   "about": "Jandri upper station 3200",
+   "what": "white and grey diamond tiles over bare concrete, wooden roof terrace",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-9131.html"
+  },
+  {
+   "about": "Old glacier building 3200",
+   "what": "white tin, blue windows, white roof; the inclined lift ends in it",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6073.html"
+  },
+  {
+   "about": "Club Belambra L'Orée des Pistes",
+   "what": "red front, wooden balconies, grey-blue roof",
+   "seen": "photo",
+   "url": "https://www.les2alpes.com/winter/offers/hotel-belambra-club-loree-des-pistes-les-deux-alpes-en-winter-2958833/"
+  },
+  {
+   "about": "Chalet Mounier",
+   "what": "honey-coloured wood with carved balconies",
+   "seen": "photo",
+   "url": "https://www.les2alpes.com/winter/offers/hotel-chalet-mounier-les-deux-alpes-en-winter-2958624/"
+  },
+  {
+   "about": "mmv Le Panorama",
+   "what": "long cream slab with orange-red balconies, flat roof",
+   "seen": "photo",
+   "url": "https://www.les2alpes.com/winter/offers/hotel-club-mmv-le-panorama-les-deux-alpes-en-winter-3490286/"
+  },
+  {
+   "about": "Hôtel Côte Brune",
+   "what": "brown wooden chalet, flower balconies, red parasols",
+   "seen": "photo",
+   "url": "https://www.les2alpes.com/winter/offers/hotel-cote-brune-les-deux-alpes-en-winter-2958145/"
+  },
+  {
+   "about": "Hôtel de la Valentin",
+   "what": "white below, dark wood above, black balconies",
+   "seen": "photo",
+   "url": "https://www.les2alpes.com/winter/offers/hotel-de-la-valentin-les-deux-alpes-en-winter-2958824/"
+  },
+  {
+   "about": "Hôtel Ibiza",
+   "what": "tower of brown cladding and stone with a glazed wooden porch",
+   "seen": "photo",
+   "url": "https://www.les2alpes.com/winter/offers/hotel-ibiza-les-deux-alpes-en-winter-2958770/"
+  },
+  {
+   "about": "Hôtel Les Mélèzes",
+   "what": "wooden chalet on the snow front",
+   "seen": "photo",
+   "url": "https://www.les2alpes.com/winter/offers/hotel-les-melezes-les-deux-alpes-en-winter-2958311/"
+  },
+  {
+   "about": "Base Camp Lodge",
+   "what": "white front with light wooden sides, gable roof with dormers; the official point lies on the small house next door, the hotel is the long building 20 m south of it (OpenStreetMap, aerial)",
+   "seen": "photo",
+   "url": "https://www.les2alpes.com/winter/offers/base-camp-lodge-les-2-alpes-les-deux-alpes-en-winter-3219582/"
+  },
+  {
+   "about": "Hôtel Le Sherpa",
+   "what": "cream walls, yellow wooden loggias",
+   "seen": "photo",
+   "url": "https://www.les2alpes.com/winter/offers/bar-le-sherpa-les-deux-alpes-en-winter-2958430/"
+  },
+  {
+   "about": "Le Chalet des Glaciers",
+   "what": "white with wooden balconies, stone base",
+   "seen": "photo",
+   "url": "https://www.les2alpes.com/winter/offers/le-chalet-des-glaciers-les-deux-alpes-en-winter-3022714/"
+  },
+  {
+   "about": "Au Cœur des Ours",
+   "what": "orange wood above, white below",
+   "seen": "photo",
+   "url": "https://www.les2alpes.com/winter/offers/vacanceole-au-coeur-des-ours-les-deux-alpes-en-winter-3291129/"
+  },
+  {
+   "about": "Club du Soleil 1800",
+   "what": "stepped red-brown block with white window bays",
+   "seen": "photo",
+   "url": "https://www.les2alpes.com/winter/offers/club-du-soleil-holiday-villages-les-deux-alpes-en-winter-2958186/"
+  },
+  {
+   "about": "Chalet de la Toura",
+   "what": "light wooden chalet with a large terrace",
+   "seen": "photo",
+   "url": "https://www.les2alpes.com/winter/offers/mountain-restaurant-chalet-la-toura-alt-2600m-les-deux-alpes-en-winter-2958388/"
+  },
+  {
+   "about": "Chalet de la Fée",
+   "what": "light wood between dark red edges",
+   "seen": "photo",
+   "url": "https://www.les2alpes.com/winter/offers/mountain-restaurant-chalet-de-la-fee-alt-2242m-les-deux-alpes-en-winter-2958286/"
+  },
+  {
+   "about": "Le Diable au Cœur",
+   "what": "brown wooden chalet, an old red cabin on the terrace",
+   "seen": "photo",
+   "url": "https://www.les2alpes.com/winter/offers/mountain-restaurant-le-diable-au-coeur-alt-2400m-les-deux-alpes-en-winter-2958111/"
+  },
+  {
+   "about": "Hôtel des Alpes - Skiers Lodge, La Grave",
+   "what": "grey render, dark wooden balconies, arched windows at street level",
+   "seen": "photo",
+   "url": "https://provence-alpes-cotedazur.com/en/plan-your-stay/accommodation/all-accommodation/hotels/skiers-lodge-hotel-des-alpes-la-grave-en-5620164"
+  },
+  {
+   "about": "Auberge Edelweiss, La Grave",
+   "what": "salmon-pink render",
+   "seen": "photo",
+   "url": "https://provence-alpes-cotedazur.com/en/offers/hotel-auberge-edelweiss-la-grave-en-2869202/"
+  },
+  {
+   "about": "La Grave cable car station",
+   "what": "A-shaped wooden hall with a glass gable, brown-grey tin roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-15.html"
+  },
+  {
+   "about": "La Cabine 3200",
+   "what": "low hut of weathered dark-brown wood with a thin dark roof and a terrace, beside the white tin wedge of the station (photos of the Ruillans, 2021)",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-15.html"
+  },
+  {
+   "about": "Église Notre-Dame-de-l'Assomption, La Grave",
+   "what": "stone nave, square stone tower with a stone spire and four corner pinnacles",
+   "seen": "photo",
+   "url": "https://www.hautesvallees.com/patrimoine-culturel/eglise-notre-dame-de-lassomption-la-grave/"
+  },
+  {
+   "about": "Église de l'Assomption, Mont-de-Lans",
+   "what": "stone nave, square stone tower with a stone spire and four corner pinnacles",
+   "seen": "photo",
+   "url": "https://www.les2alpes.com/winter/offers/eglise-notre-dame-de-lassomption-les-deux-alpes-en-winter-3159711/"
+  },
+  {
+   "about": "Église Saint-Pierre, Venosc",
+   "what": "stone nave, square stone tower with a stone spire and four corner pinnacles",
+   "seen": "photo",
+   "url": "https://www.les2alpes.com/winter/offers/venosc-church-venosc-en-winter-2975645/"
+  },
+  {
+   "about": "Lifts of Les 2 Alpes in service",
+   "what": "official live page of 16 December 2026: 41 lifts, every chair, gondola and funicular of the map is on it (35 running at that hour); only the drags Côte Brune and Champamé are not listed",
+   "seen": "text",
+   "url": "https://www.skipass-2alpes.com/fr/ouvertures"
+  },
+  {
+   "about": "Season of Les 2 Alpes, second source",
+   "what": "28 November 2026 to 2 May 2027",
+   "seen": "text",
+   "url": "https://www.skiworld.co.uk/blog/?p=15681"
+  },
+  {
+   "about": "Season of La Grave, second source",
+   "what": "19 December 2026 to 2 May 2027; the Girose drag lift runs only when the weather allows",
+   "seen": "text",
+   "url": "https://www.hautesvallees.com/la-grave/que-faire/telepheriques-des-glaciers-de-la-meije/"
+  },
+  {
+   "about": "Season of Le Chazelet, second source",
+   "what": "19 December 2026 to 14 March 2027",
+   "seen": "text",
+   "url": "https://www.skiinfo.fr/alpes-du-sud/le-chazelet/station-de-ski"
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "key": "palumbo",
+ "status": "open",
+ "status_note": "Nothing found about the season 2026/27: the official site refuses automated readers and the web search ran out. No notice of a closure was found; open is an assumption",
+ "official_km": 20,
+ "official_lifts": 4,
+ "map_errors": [
+  "All lifts are without a name: by skiresort.info they are Palumbo Sila I (3-seat chair, 745 m), Palumbo Sila II (2-seat chair, 744 m), Palumbo Sila III (T-bar, 300 m)",
+  "One of the two parallel chairs (39.1904,16.6477 -> 39.1839,16.6474) has 3 seats and the other 2; which is which was not found. Without a name this cannot be written in the lifts list",
+  "The upper drag (39.18434,16.64171 -> 39.18135,16.64056) is mapped as a platter; skiresort.info calls it a T-bar",
+  "20 km of pistes is the claim of the resort; the lifts serve much less"
+ ],
+ "signature": [
+  "Two chairs side by side, 10-15 m apart, in one straight cut through beech and pine, 39.1904,16.6477 -> 39.1839,16.6474, 1340-1600 m",
+  "Hotel complexes with large red-tile roofs at the foot of the lifts, 39.1908,16.6463 and 39.1921,16.6477 (aerial; fronts not seen)",
+  "Lago Ampollino, 39.19717,16.61905, 1270 m: long blue-green reservoir between dark pine woods, the view from every piste",
+  "Church Madonna delle Nevi in the village (coordinates not found): A-frame with a dark roof to the ground, front of round river stones, large cross"
+ ],
+ "facts": [
+  {
+   "about": "Palumbo Sila I",
+   "what": "3-seat chair 745 m; II 2-seat chair 744 m; III T-bar 300 m",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/palumbosila/ski-lifts/"
+  },
+  {
+   "about": "walls",
+   "what": "church: round river stone front, dark A-frame roof to the ground",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Chiesa_della_Madonna_delle_Nevi_a_Villaggio_Palumbo_Sila.jpg"
+  },
+  {
+   "about": "walls",
+   "what": "restaurant by the lake: white ground floor, dark wood above, green roof",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Lago_Ampollino_Ristorante_tipico_-_panoramio.jpg"
+  },
+  {
+   "about": "roofs",
+   "what": "large red-tile roofs at the foot of the lifts",
+   "seen": "photo",
+   "url": "https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer"
+  },
+  {
+   "about": "Villaggio Palumbo",
+   "what": "part of Trepido, district of Cotronei: lifts, bob run and ice hall",
+   "seen": "text",
+   "url": "https://it.wikipedia.org/wiki/Cotronei"
+  }
+ ]
+}

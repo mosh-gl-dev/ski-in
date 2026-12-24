@@ -1,0 +1,389 @@
+{
+ "key": "alpe_dhuez",
+ "status": "open",
+ "status_note": "open since 5 December 2026, to 25 April 2027 (Villard-Reculas and Auris to 18 April)",
+ "official_km": 250,
+ "official_lifts": 68,
+ "map_errors": [
+  "Poutran 1 and the short link Poutran are tagged 12 seats; rebuilt in 2025 with 10-seat cabins",
+  "Pic Blanc 3 is tagged 93 seats; the cars of 2025 take 70",
+  "Rif Nel 2 has no seats in the map (10)",
+  "Lac Blanc is tagged 2 seats; it is a 4-seat Skirail chair",
+  "Marmottes 3 is typed cable_car; it is a funitel with 33-person cabins on two cables",
+  "TC Alpette is tagged bubble=yes, which means nothing for a gondola",
+  "Jeux and Signal mix 8-seat chairs with 10-seat cabins, Sures and Clos Giraud 6-seat chairs with 10-seat cabins, Marmottes 1 6-seat bubble chairs with cabins (map silent or only one number)",
+  "Télécentre is typed gondola; it is an old pulsed ropeway with groups of open 4-person baskets (1982)",
+  "The inclined lift at the Eau d'Olle Express (15 people, about 85 m, 2022) is missing",
+  "Two different lifts share the name Poutran (the 765 m drag lift and the 32 m gondola link)"
+ ],
+ "signature": [
+  "Notre-Dame des Neiges: 45.08962,6.06875, round church, fan of dark copper roofs (about 8 m, #4b5058) turning round a white drum tower 9 m wide and about 22 m high, dark shingled bell slab about 25 m beside it",
+  "Pic Blanc top station: 45.12525,6.12740, 3330 m, timber-clad box about 10 m high open to the valley, on a round concrete base in brown rock, wide terrace on steel beams",
+  "The 21 bends of the road from Le Bourg-d'Oisans (about 720 m) to 1850 m; bend 7 with the stone chapel Saint-Ferréol 45.07742,6.05328, spire about 22 m, #c8a878",
+  "Royal Ours Blanc: 45.09042,6.06776, stepped many-sided block of 9 floors, about 25 m, red-brown wood #b5532f, flat pinkish-grey roof",
+  "Vaujany cable car: 45.15738,6.07904 to 45.12855,6.1049, two sections with white and yellow cars for 160 people and a tall white hanger, steel lattice towers",
+  "Snow front of the Rond-Point: 45.0978,6.0695, a wide white bowl with a row of dark glass and timber station hoods, facing the big timber box of Signal 2108 (45.10004,6.06004)"
+ ],
+ "facts": [
+  {
+   "about": "season",
+   "what": "2026/27: open from 5 December 2026 to 25 April 2027 (Villard-Reculas and Auris to 18 April); week of 12-18 December 59 pistes and 53 lifts; news are only two fun slopes, no new lift; Villard-Reculas still reached by the Villarais chair",
+   "seen": "text",
+   "url": "https://skipass.alpedhuez.com/blog/ouverture-domaine/"
+  },
+  {
+   "about": "season, second source",
+   "what": "snow report of 16 December 2026: open, 47 of 72 lifts and 81 of 137 pistes; planned 5 December to 25 April",
+   "seen": "text",
+   "url": "https://www.skiinfo.fr/alpes-du-nord/alpe-dhuez/bulletin-neige"
+  },
+  {
+   "about": "lifts of the space",
+   "what": "68 lifts, seats of the new Pic Blanc and Poutran cabins",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/alpe-dhuez/ski-lifts/"
+  },
+  {
+   "about": "planned lifts",
+   "what": "gondolas for Villarais, Lièvre Blanc and Sarenne are plans only",
+   "seen": "text",
+   "url": "https://accommodation.alpedhuez.com/altitude3300/"
+  },
+  {
+   "about": "Pic Blanc 1, Pic Blanc 2, Pic Blanc",
+   "what": "2 cables, new anthracite 23-seat cabins with silver frame",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/fileadmin/user_upload/skigebiete/mitteleuropa/france/alpe_d_huez_ID_242/foto/03_lifte_bahnen/extern_23dub_pic_blanc.jpg"
+  },
+  {
+   "about": "Pic Blanc 1, Pic Blanc 2",
+   "what": "23 seats, inaugurated 10 January 2025",
+   "seen": "text",
+   "url": "https://www.mon-sejour-en-montagne.com/actualites/technologie-l-alpe-d-huez-modernise-ses-remontees-mecaniques/"
+  },
+  {
+   "about": "Pic Blanc 3",
+   "what": "new cars of 2025, near-black glass with a silver-grey edge, 70 people; a car hit a crane on 26 August 2026",
+   "seen": "photo",
+   "url": "https://www.nevasport.com/fotos/270826/1098832-Un-accidente-de-un-teleferico-en-Val-dIsere-provoca-23-heridos.jpg"
+  },
+  {
+   "about": "Pic Blanc 3 in December 2026",
+   "what": "running again, time slots can be booked",
+   "seen": "text",
+   "url": "https://skipass.alpedhuez.com/hiver/reservation-pic-blanc/"
+  },
+  {
+   "about": "Pic Blanc top station",
+   "what": "timber-clad box open to the valley, on a round concrete base in the rock, with a wide terrace on steel beams",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tph93-du-pic-blanc-dcsa-creissels-212.html"
+  },
+  {
+   "about": "Rif Nel 1, Rif Nel 2, Rif Nel",
+   "what": "Poma 2025, dark grey 10-seat cabins",
+   "seen": "photo",
+   "url": "https://skipass.alpedhuez.com/wp-content/uploads/2026/12/rif-nel-cabine-poma.webp"
+  },
+  {
+   "about": "Alpe Express",
+   "what": "black-blue 10-seat cabins; stations with timber sides under a curved glass roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tcd10-alpe-express-poma-6800.html"
+  },
+  {
+   "about": "Huez Express",
+   "what": "dark 10-seat cabins, hood of light timber",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tcd10-huez-express-poma-8326.html"
+  },
+  {
+   "about": "Jeux",
+   "what": "dark grey 10-seat cabins and 8-seat chairs orange / black",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tscd8-10-des-jeux-poma-5726.html"
+  },
+  {
+   "about": "Signal",
+   "what": "dark cabins, 8-seat chairs red / orange; top station a large flat timber box on posts",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tscd8-10-du-signal-poma-6139.html"
+  },
+  {
+   "about": "Sures",
+   "what": "6-seat chairs orange / black and near-black 10-seat cabins (glass and frame), timber hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tscd6-10-des-sures-poma-8281.html"
+  },
+  {
+   "about": "Marmottes 1",
+   "what": "dark cabins between 6-seat bubble chairs",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tscd6b-6-des-marmottes-i-poma-7935.html"
+  },
+  {
+   "about": "Marmottes 2",
+   "what": "white 6-seat cabins",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tcd6-des-marmottes-ii-poma-597.html"
+  },
+  {
+   "about": "Marmottes 3",
+   "what": "funitel: white cabins with black glass on two arms, 33 people, grey steel stations with a curved tin roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-fun-v-des-marmottes-iii-doppelmayr-5735.html"
+  },
+  {
+   "about": "Eau d'Olle Express",
+   "what": "dark grey-violet cabins, glossy black station hoods",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tcd10-de-l-eau-d-olle-express-leitner-7652.html"
+  },
+  {
+   "about": "Enversin",
+   "what": "black cabins with a white belly",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tcd8-de-l-enversin-bartholet-6418.html"
+  },
+  {
+   "about": "Vaujany-Villette, Villette-Montfrais",
+   "what": "dark 6-seat cabins, ribbed grey-cream stations",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tcd6-de-montfrais-poma-6808.html"
+  },
+  {
+   "about": "Clos Giraud",
+   "what": "6-seat chairs and 10-seat cabins, 2023 Bartholet; cabins black with dark glass over a white skirt",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tscd6-10-du-clos-giraud-bartholet-mnd-ropeways-8033.html"
+  },
+  {
+   "about": "Vaujany-Alpette, Alpette-Rousses",
+   "what": "160 people, white cars with a yellow band and a tall white hanger",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tph160-du-dome-des-petites-rousses-i-ii-poma-607.html"
+  },
+  {
+   "about": "TC Alpette",
+   "what": "white 12-seat cabins with a blue and green skirt; long half-round ribbed station halls with a blue and green OZ gable",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tcd12-de-l-alpette-poma-2180.html"
+  },
+  {
+   "about": "Chalvet",
+   "what": "6-seat chair of 2022, brown timber side under a dark glass roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-du-chalvet-poma-7978.html"
+  },
+  {
+   "about": "Romains",
+   "what": "6-seat chair, timber side under a dark glass roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-des-romains-poma-7292.html"
+  },
+  {
+   "about": "Lac Blanc",
+   "what": "4-seat chair by Skirail",
+   "seen": "text",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsf4-du-lac-blanc-skirail-3462.html"
+  },
+  {
+   "about": "La Folie Douce",
+   "what": "gabled timber chalet with a big terrace and a stage, crowd in front of it",
+   "seen": "photo",
+   "url": "https://www.alpedhuez.com/wp-content/uploads/2025/12/25572853-1-scaled.jpg"
+  },
+  {
+   "about": "Notre-Dame des Neiges",
+   "what": "fan of dark copper roofs turning round a white drum, shingled bell slab beside it; Jean Marol 1968-70",
+   "seen": "photo",
+   "url": "https://www.alpes-isere.com/sit/eglise-notre-dame-des-neiges-205429/"
+  },
+  {
+   "about": "Saint-Ferréol",
+   "what": "stone chapel with stone spire, dark slate roof, at bend 7",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Huez_07.jpg"
+  },
+  {
+   "about": "Sainte-Anne, Huez",
+   "what": "cream render with stone corners, slim tower with twin-arched belfry and a grey stone spire, grey-green roof",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Clocher_de_l'église_Sainte-Anne,_Huez,_France.jpg"
+  },
+  {
+   "about": "Église de Vaujany",
+   "what": "pale render and stone, slender spire; place from the aerial photo",
+   "seen": "photo",
+   "url": "https://www.alpes-isere.com/sit/eglise-de-vaujany-425574/"
+  },
+  {
+   "about": "Royal Ours Blanc",
+   "what": "facade, roof and shape as in the houses file",
+   "seen": "photo",
+   "url": "https://www.alpedhuez.com/fr/selections-apidae/hotels/royal-ours-blanc/"
+  },
+  {
+   "about": "Résidence L'Ours Blanc",
+   "what": "facade, roof and shape as in the houses file",
+   "seen": "photo",
+   "url": "https://www.alpedhuez.com/fr/selections-apidae/residences-de-tourisme-villages-vacances/residence-pierre-vacances-lours-blanc/"
+  },
+  {
+   "about": "Daria-I Nor",
+   "what": "facade, roof and shape as in the houses file",
+   "seen": "photo",
+   "url": "https://www.alpedhuez.com/fr/selections-apidae/famille_plus-20167/daria-i-nor-by-les-etincelles/"
+  },
+  {
+   "about": "Au Chamois d'Or",
+   "what": "facade, roof and shape as in the houses file",
+   "seen": "photo",
+   "url": "https://www.alpedhuez.com/fr/selections-apidae/famille_plus-20167/au-chamois-dor/"
+  },
+  {
+   "about": "Grandes Rousses",
+   "what": "facade, roof and shape as in the houses file",
+   "seen": "photo",
+   "url": "https://www.alpedhuez.com/fr/selections-apidae/famille_plus-20167/grandes-rousses-hotel-spa/"
+  },
+  {
+   "about": "Hôtel Pic Blanc",
+   "what": "red-brown wood, 7 floors, steep crossed gables; blue-grey roof on the aerial photo",
+   "seen": "photo",
+   "url": "https://www.alpedhuez.com/fr/selections-apidae/famille_plus-20167/pic-blanc/"
+  },
+  {
+   "about": "Résidence Les Bergers",
+   "what": "facade, roof and shape as in the houses file",
+   "seen": "photo",
+   "url": "https://www.alpedhuez.com/fr/selections-apidae/famille_plus-20167/residence-pierre-vacances-les-bergers/"
+  },
+  {
+   "about": "Le Cristal de l'Alpe",
+   "what": "facade, roof and shape as in the houses file",
+   "seen": "photo",
+   "url": "https://www.alpedhuez.com/fr/selections-apidae/famille_plus-20167/cgh-residences-spas-le-cristal-de-lalpe/"
+  },
+  {
+   "about": "Village Club Les Bergers",
+   "what": "facade, roof and shape as in the houses file",
+   "seen": "photo",
+   "url": "https://www.alpedhuez.com/fr/selections-apidae/famille_plus-20167/village-club-mmv-les-bergers/"
+  },
+  {
+   "about": "Le Dôme",
+   "what": "six floors of beige concrete with white balcony rails, one dark end wall, flat roof",
+   "seen": "photo",
+   "url": "https://www.alpedhuez.com/fr/selections-apidae/hotels/le-dome/"
+  },
+  {
+   "about": "Eliova Le Chaix",
+   "what": "facade, roof and shape as in the houses file",
+   "seen": "photo",
+   "url": "https://www.alpedhuez.com/fr/selections-apidae/hotels/eliova-le-chaix/"
+  },
+  {
+   "about": "L'Alpenrose",
+   "what": "facade, roof and shape as in the houses file",
+   "seen": "photo",
+   "url": "https://www.alpedhuez.com/fr/selections-apidae/residences-de-tourisme-villages-vacances/residence-lalpenrose-lagrange-vacances/"
+  },
+  {
+   "about": "Résidence Phoenix",
+   "what": "facade, roof and shape as in the houses file",
+   "seen": "photo",
+   "url": "https://www.alpedhuez.com/fr/selections-apidae/residences-de-tourisme-villages-vacances/residence-prestige-phoenix/"
+  },
+  {
+   "about": "VTF Le Balcon de l'Alpe",
+   "what": "many-sided blocks in cream render with strips of ochre and orange wood, flat roofs",
+   "seen": "photo",
+   "url": "https://www.alpedhuez.com/fr/selections-apidae/residences-de-tourisme-villages-vacances/vtf-le-balcon-de-lalpe/"
+  },
+  {
+   "about": "L'Éclose",
+   "what": "gabled blocks in brown timber on a grey stone base, joined by white cubes; light grey roofs on the aerial photo",
+   "seen": "photo",
+   "url": "https://www.alpedhuez.com/fr/selections-apidae/famille_plus-20167/apparthotel-prestige-odalys-leclose/"
+  },
+  {
+   "about": "La Cabane",
+   "what": "facade, roof and shape as in the houses file",
+   "seen": "photo",
+   "url": "https://www.alpedhuez.com/fr/selections-apidae/restaurants-daltitude/la-cabane/"
+  },
+  {
+   "about": "La Bergerie",
+   "what": "facade, roof and shape as in the houses file",
+   "seen": "photo",
+   "url": "https://www.alpedhuez.com/fr/selections-apidae/restaurants-daltitude/la-bergerie/"
+  },
+  {
+   "about": "Chalet du Lac Besson",
+   "what": "facade, roof and shape as in the houses file",
+   "seen": "photo",
+   "url": "https://www.alpedhuez.com/fr/selections-apidae/ete_restaurants-18602/chalet-du-lac-besson-le/"
+  },
+  {
+   "about": "Chez Passoud",
+   "what": "facade, roof and shape as in the houses file",
+   "seen": "photo",
+   "url": "https://www.alpedhuez.com/fr/selections-apidae/restaurants-daltitude/restaurant-daltitude-chez-passoud-lalpette/"
+  },
+  {
+   "about": "Le V de Vaujany",
+   "what": "white render, honey wood balconies, gable",
+   "seen": "photo",
+   "url": "https://www.alpes-isere.com/hotel/le-v-de-vaujany-5365891/"
+  },
+  {
+   "about": "Les Valmonts de Vaujany",
+   "what": "white and stone base, wood gable and balconies",
+   "seen": "photo",
+   "url": "https://www.oisans.com/hebergement/residence-les-valmonts-de-vaujany/"
+  },
+  {
+   "about": "Les Balcons de Vaujany",
+   "what": "orange-brown wood balconies over stone arches",
+   "seen": "photo",
+   "url": "https://www.oisans.com/hebergement/les-balcons-de-vaujany/"
+  },
+  {
+   "about": "Le Chalet des Neiges, Oz",
+   "what": "group of dark red-brown timber chalets over cream ground floors, dark green-grey roofs with dormers; the roofs and dormers fit the chalets at 45.128,6.0719 (hotel point of OpenStreetMap), not the white-roofed block at 45.1293",
+   "seen": "photo",
+   "url": "https://www.oisans.com/hebergement-locatif/m-humbert-residence-chalet-des-neiges-chalet-le-bouquetin-appartement-e5/"
+  },
+  {
+   "about": "L'Île d'Oz",
+   "what": "low chalet, brown timber and stone, grey roof, red chairs outside",
+   "seen": "photo",
+   "url": "https://www.oisans.com/restaurant/restaurant-lile-doz/"
+  },
+  {
+   "about": "Auris station",
+   "what": "1970s blocks in light grey and wood round the snow front",
+   "seen": "photo",
+   "url": "https://www.oisans.com/patrimoine-culturel/village-dauris-en-oisans/"
+  },
+  {
+   "about": "Villard-Reculas",
+   "what": "dark timber chalets over old stone houses, grey tin roofs",
+   "seen": "photo",
+   "url": "https://www.oisans.com/patrimoine-culturel/village-de-villard-reculas/"
+  },
+  {
+   "about": "peaks, lakes, Col de Sarenne, La Fare",
+   "what": "coordinates of the IGN place names, heights rounded from the IGN ground model",
+   "seen": "text",
+   "url": "https://data.geopf.fr/geocodage/search?q=Signal%20de%20l%27Homme&index=poi"
+  },
+  {
+   "about": "Grotte de Glace",
+   "what": "carved under the snow at the top of the second section of the Pic Blanc gondola, 2700 m; open winter 2026/27",
+   "seen": "text",
+   "url": "https://www.parisselectbook.com/2026/12/03/a-2-700-metres-la-station-de-ski-de-lalpe-dhuez-ouvre-sa-grotte-de-glace-des-debut-decembre/"
+  }
+ ]
+}

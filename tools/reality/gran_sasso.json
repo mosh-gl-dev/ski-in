@@ -1,0 +1,232 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/it/out/gran_sasso.json",
+ "lifts": {
+  "Funivia del Gran Sasso d'Italia": {
+   "he": "פוניביה דל גראן סאסו",
+   "seats": 100,
+   "colour": "#22386e",
+   "station": [
+    "stationBox",
+    "#b4bcc0"
+   ]
+  },
+  "Seggiovia Abetone": {
+   "he": "אבטונה",
+   "state": "closed"
+  },
+  "La Madonnina": {
+   "he": "לה מדונינה",
+   "colour": "#54595d",
+   "station": [
+    "stationHood",
+    "#2b3446"
+   ],
+   "state": "closed"
+  },
+  "Scindarella": {
+   "he": "שינדרלה",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#e9e9e6"
+   ]
+  },
+  "Fontari": {
+   "he": "פונטארי",
+   "bubble": false,
+   "station": [
+    "stationBox",
+    "#b9b6ab"
+   ]
+  },
+  "Seggiovia Ginestra": {
+   "he": "ג'ינסטרה",
+   "state": "closed"
+  },
+  "Pilone di Mezzo": {
+   "he": "פילונה די מצו",
+   "state": "closed"
+  },
+  "Fonte Cristiana": {
+   "he": "פונטה קריסטיאנה",
+   "state": "closed"
+  },
+  "Jolly 2": {
+   "he": "ג'ולי 2",
+   "state": "closed"
+  },
+  "Jolly 1": {
+   "he": "ג'ולי 1",
+   "state": "closed"
+  }
+ },
+ "walls": [
+  "#b7a88f",
+  "#d9cfbb",
+  "#e6ddc8",
+  "#a4402f",
+  "#c9b48c",
+  "#9d9383"
+ ],
+ "roofs": [
+  "#a5664b",
+  "#8a5a48",
+  "#6a5a50",
+  "#5d6163"
+ ],
+ "palettes": [
+  {
+   "name": "Campo Imperatore",
+   "lat": 42.4425,
+   "lon": 13.559,
+   "km": 0.4,
+   "walls": [
+    "#a4402f",
+    "#a89c88",
+    "#b9b6ab"
+   ],
+   "roofs": [
+    "#5d5450",
+    "#6b6f70"
+   ],
+   "style": "render",
+   "flat": true
+  },
+  {
+   "name": "Prati di Tivo",
+   "lat": 42.4995,
+   "lon": 13.558,
+   "km": 0.6,
+   "walls": [
+    "#e4dbc6",
+    "#b7a88f",
+    "#cdb27e"
+   ],
+   "roofs": [
+    "#9c4a3c",
+    "#8a5a48",
+    "#6a5a50"
+   ],
+   "style": "render"
+  }
+ ],
+ "places": [
+  {
+   "name": "Albergo Campo Imperatore",
+   "he": "מלון קמפו אימפרטורה (כלא מוסוליני)",
+   "kind": "landmark",
+   "lat": 42.44243,
+   "lon": 13.55902
+  },
+  {
+   "name": "Osservatorio di Campo Imperatore",
+   "he": "מצפה הכוכבים",
+   "kind": "landmark",
+   "lat": 42.4442,
+   "lon": 13.55792
+  },
+  {
+   "name": "Giardino Alpino",
+   "he": "הגן הבוטני האלפיני",
+   "kind": "landmark",
+   "lat": 42.44375,
+   "lon": 13.55827
+  },
+  {
+   "name": "Corno Grande",
+   "he": "קורנו גרנדה 2912",
+   "kind": "peak",
+   "lat": 42.46937,
+   "lon": 13.56505
+  },
+  {
+   "name": "Corno Piccolo",
+   "he": "קורנו פיקולו 2655",
+   "kind": "peak",
+   "lat": 42.47913,
+   "lon": 13.55998
+  },
+  {
+   "name": "Pizzo d'Intermesoli",
+   "he": "פיצו ד'אינטרמזולי 2635",
+   "kind": "peak",
+   "lat": 42.47252,
+   "lon": 13.52723
+  },
+  {
+   "name": "Rifugio Duca degli Abruzzi",
+   "he": "ריפוג'ו דוקה דלי אברוצי",
+   "kind": "food",
+   "lat": 42.44811,
+   "lon": 13.5521
+  },
+  {
+   "name": "Rifugio Carlo Franchetti",
+   "he": "ריפוג'ו פרנקטי",
+   "kind": "food",
+   "lat": 42.47714,
+   "lon": 13.56522
+  },
+  {
+   "name": "Fonte Cerreto",
+   "he": "פונטה צ'רטו (תחתית הפוניביה)",
+   "kind": "village",
+   "lat": 42.42601,
+   "lon": 13.5291
+  },
+  {
+   "name": "Prati di Tivo",
+   "he": "פראטי די טיבו",
+   "kind": "village",
+   "lat": 42.49976,
+   "lon": 13.55958
+  },
+  {
+   "name": "Prato Selva",
+   "he": "פראטו סלבה",
+   "kind": "village",
+   "lat": 42.52314,
+   "lon": 13.49112
+  }
+ ],
+ "parts": [
+  {
+   "name": "Campo Imperatore",
+   "he": "קמפו אימפרטורה",
+   "lat": 42.438,
+   "lon": 13.56,
+   "km": 6,
+   "also": [
+    "Fonte Cerreto",
+    "Assergi",
+    "Gran Sasso",
+    "אסרג'י"
+   ]
+  },
+  {
+   "name": "Prati di Tivo",
+   "he": "פראטי די טיבו",
+   "lat": 42.495,
+   "lon": 13.56,
+   "km": 4,
+   "also": [
+    "Pietracamela"
+   ]
+  },
+  {
+   "name": "Prato Selva",
+   "he": "פראטו סלבה",
+   "lat": 42.516,
+   "lon": 13.492,
+   "km": 4
+  }
+ ],
+ "he": {
+  "Prati di Tivo": "פראטי די טיבו",
+  "Prato Selva": "פראטו סלבה",
+  "Fonte Cerreto": "פונטה צ'רטו",
+  "Assergi": "אסרג'י",
+  "Pietracamela": "פייטרקמלה",
+  "Fano Adriano": "פאנו אדריאנו"
+ }
+}

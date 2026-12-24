@@ -1,0 +1,254 @@
+{
+ "_about": "What was found by hand about this space, winter 2026/27. Sources: data-sources/research/it/out/tarvisio.json",
+ "lifts": {
+  "Telecabina Monte Lussari": {
+   "he": "לוסארי",
+   "colour": "#4a4a50",
+   "seats": 8
+  },
+  "Seggiovia Priesnig": {
+   "he": "פריסניג",
+   "kind": "bubble",
+   "bubble": true,
+   "colour": "#5b6066",
+   "seats": 4
+  },
+  "Seggiovia Florianca": {
+   "he": "פלוריאנקה",
+   "bubble": false
+  },
+  "Seggiovia Hütte": {
+   "he": "היטה"
+  },
+  "Seggiovia Prasnig": {
+   "he": "פראסניג"
+  },
+  "Seggiovia Nuova Tarvisio": {
+   "he": "נואובה טרביזיו"
+  },
+  "Seggiovia Tschopfen": {
+   "he": "צ'ופפן"
+  },
+  "Seggiovia Duca d'Aosta": {
+   "he": "דוקה ד'אאוסטה"
+  },
+  "Seggiovia dell'Angelo": {
+   "he": "דל אנג'לו"
+  },
+  "Skilift Campo Scuola": {
+   "he": "גבעת המתחילים"
+  },
+  "Tappeto Campo Scuola": {
+   "he": "גבעת המתחילים"
+  },
+  "Tappeto Valle 1": {
+   "he": "ואלה 1"
+  },
+  "Tappeto Valle 2": {
+   "he": "ואלה 2"
+  },
+  "Tappeto Parco Giochi 1": {
+   "he": "פאן פארק 1"
+  },
+  "Tappeto Parco Giochi 2": {
+   "he": "פאן פארק 2"
+  },
+  "Tappeto Campo Scuola Evoland": {
+   "he": "אבולנד"
+  }
+ },
+ "walls": [
+  "#efeeea",
+  "#e3c98c",
+  "#e6dcc6",
+  "#d9a184",
+  "#b9b3a4",
+  "#7a5c45"
+ ],
+ "roofs": [
+  "#7d7b76",
+  "#4f4a48",
+  "#8f5d4a",
+  "#7c918e"
+ ],
+ "palettes": [
+  {
+   "name": "Tarvisio centre",
+   "lat": 46.5053,
+   "lon": 13.5785,
+   "km": 0.6,
+   "walls": [
+    "#e3c07a",
+    "#d99a7a",
+    "#7f9cc0",
+    "#a9bf8c",
+    "#efeeea",
+    "#e6d7b8"
+   ],
+   "roofs": [
+    "#8f5d4a",
+    "#4f4a48",
+    "#7c918e",
+    "#a4654b"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Monte Lussari village",
+   "lat": 46.4806,
+   "lon": 13.5222,
+   "km": 0.3,
+   "walls": [
+    "#f0efeb",
+    "#e8e6df",
+    "#f0efeb",
+    "#7a5c45"
+   ],
+   "roofs": [
+    "#7d7b76",
+    "#8a8882",
+    "#6d6b67"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Camporosso",
+   "lat": 46.5093,
+   "lon": 13.533,
+   "km": 0.5,
+   "walls": [
+    "#efeeea",
+    "#e6d7b8",
+    "#cfc9ba",
+    "#8a6548"
+   ],
+   "roofs": [
+    "#4f4a48",
+    "#7a4f40",
+    "#7d7b76"
+   ],
+   "style": "balcony"
+  }
+ ],
+ "places": [
+  {
+   "name": "Santuario del Monte Lussari",
+   "he": "מקדש מונטה לוסארי",
+   "kind": "landmark",
+   "lat": 46.48053,
+   "lon": 13.5228
+  },
+  {
+   "name": "Rifugio Locanda al Convento",
+   "he": "לוקנדה אל קונבנטו",
+   "kind": "food",
+   "lat": 46.48073,
+   "lon": 13.52207
+  },
+  {
+   "name": "Rifugio Monte Lussari",
+   "he": "ריפוג'ו מונטה לוסארי",
+   "kind": "food",
+   "lat": 46.48012,
+   "lon": 13.52278
+  },
+  {
+   "name": "Baita Florianca",
+   "he": "באיטה פלוריאנקה",
+   "kind": "food",
+   "lat": 46.48601,
+   "lon": 13.54762
+  },
+  {
+   "name": "Monte Lussari",
+   "he": "מונטה לוסארי 1789",
+   "kind": "peak",
+   "lat": 46.47976,
+   "lon": 13.5235
+  },
+  {
+   "name": "Monte Florianca",
+   "he": "מונטה פלוריאנקה 1653",
+   "kind": "peak",
+   "lat": 46.48626,
+   "lon": 13.5469
+  },
+  {
+   "name": "Di Prampero",
+   "he": "מסלול די פרמפרו",
+   "kind": "landmark",
+   "lat": 46.4845,
+   "lon": 13.5222
+  },
+  {
+   "name": "Bob su rotaia",
+   "he": "מזחלת הרים טרביזיו",
+   "kind": "landmark",
+   "lat": 46.50562,
+   "lon": 13.5549
+  },
+  {
+   "name": "Fun Park dell'Angelo",
+   "he": "פאן פארק דל אנג'לו",
+   "kind": "landmark",
+   "lat": 46.5054,
+   "lon": 13.5562
+  },
+  {
+   "name": "Chiesa dei Santi Pietro e Paolo",
+   "he": "כנסיית פטרוס ופאולוס",
+   "kind": "landmark",
+   "lat": 46.50495,
+   "lon": 13.57874
+  },
+  {
+   "name": "Torre medievale di Tarvisio",
+   "he": "המגדל העגול של טרביזיו",
+   "kind": "landmark",
+   "lat": 46.50522,
+   "lon": 13.57882
+  },
+  {
+   "name": "Mercato di Tarvisio",
+   "he": "השוק של טרביזיו",
+   "kind": "landmark",
+   "lat": 46.50369,
+   "lon": 13.58187
+  }
+ ],
+ "he": {
+  "Tarvisio": "טרביזיו",
+  "Camporosso": "קמפורוסו",
+  "Camporosso in Valcanale": "קמפורוסו",
+  "Valbruna": "ואלברונה",
+  "Monte Lussari": "מונטה לוסארי",
+  "Borgo Lussari": "בורגו לוסארי"
+ },
+ "parts": [
+  {
+   "name": "Monte Lussari – Camporosso",
+   "he": "מונטה לוסארי – קמפורוסו",
+   "lat": 46.494,
+   "lon": 13.528,
+   "km": 4,
+   "also": [
+    "Luschari",
+    "Svete Višarje",
+    "Di Prampero",
+    "לושארי"
+   ]
+  },
+  {
+   "name": "Tarvisio – Florianca",
+   "he": "טרביזיו – פלוריאנקה",
+   "lat": 46.496,
+   "lon": 13.561,
+   "km": 4,
+   "also": [
+    "Tarvis",
+    "Priesnig",
+    "Duca d'Aosta"
+   ]
+  }
+ ]
+}

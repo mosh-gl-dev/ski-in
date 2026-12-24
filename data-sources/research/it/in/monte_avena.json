@@ -1,0 +1,91 @@
+{
+ "key": "monte_avena",
+ "id": "5456c390f666",
+ "title": "Monte Avena",
+ "he": "מונטה אוונה (פלטרה)",
+ "km": 8.3,
+ "also": [],
+ "villages": [],
+ "web": "https://comune.pedavena.bl.it/vivere-il-comune/cose-da-fare-e-vedere/monte-avena/",
+ "middle": [
+  46.04042,
+  11.82509
+ ],
+ "heights_m": [
+  1016.8,
+  1455.8
+ ],
+ "box": {
+  "south": 46.0304,
+  "north": 46.0504,
+  "west": 11.8147,
+  "east": 11.8354
+ },
+ "lifts": [
+  {
+   "name": "Monte Avena - Campon 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1223,
+   "from_m": 1222,
+   "to_m": 1447,
+   "a": [
+    46.03861,
+    11.83367
+   ],
+   "b": [
+    46.03044,
+    11.82309
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 450,
+   "from_m": 1413,
+   "to_m": 1456,
+   "a": [
+    46.03558,
+    11.81683
+   ],
+   "b": [
+    46.03157,
+    11.81609
+   ]
+  },
+  {
+   "name": "Monte Avena - Baby",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 194,
+   "from_m": 1217,
+   "to_m": 1252,
+   "a": [
+    46.03761,
+    11.83539
+   ],
+   "b": [
+    46.03638,
+    11.83362
+   ]
+  }
+ ],
+ "runs": [
+  "Baby (novice)",
+  "Facen (intermediate)",
+  "Ferazzi (intermediate)",
+  "Panoramica (easy)",
+  "Scoiattolo (easy)",
+  "Val Maor (intermediate)"
+ ]
+}

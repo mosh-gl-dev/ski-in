@@ -1,0 +1,315 @@
+{
+ "_about": "Valberg, Beuil-Les Launes and Roubion-Les Buisses: facades, churches and the mirror dome seen on photos; piste map of 2026/27. Sources: data-sources/research/fr/out/valberg.json",
+ "lifts": {
+  "Barzès": {
+   "he": "ברזס"
+  },
+  "Éguilles": {
+   "he": "אגיי",
+   "seats": 6,
+   "station": [
+    "stationHood",
+    "#4a3428"
+   ]
+  },
+  "Saint-Jean": {
+   "he": "סן-ז'אן"
+  },
+  "Pra Brûlé": {
+   "he": "פרה ברולה"
+  },
+  "Ragès": {
+   "he": "ראז'ס"
+  },
+  "Tête du Sapet": {
+   "he": "טט דו סאפה"
+  },
+  "Condamine": {
+   "he": "קונדאמין"
+  },
+  "Raton": {
+   "he": "ראטון"
+  },
+  "Pommier": {
+   "he": "פומייה"
+  },
+  "Dreccia": {
+   "he": "דרצ'ה"
+  },
+  "Tournerie": {
+   "he": "טורנרי"
+  },
+  "Croix du Sapet": {
+   "he": "קרואה דו סאפה"
+  },
+  "Clot de Maty": {
+   "he": "קלו דה מאטי"
+  },
+  "Combe Sainte-Marie": {
+   "he": "קומב סנט-מארי"
+  },
+  "Bellecombe": {
+   "he": "בלקומב"
+  },
+  "Olympique": {
+   "he": "אולימפיק"
+  },
+  "Launes": {
+   "he": "לון"
+  },
+  "Bosquet": {
+   "he": "בוסקה"
+  },
+  "Cinivières 1": {
+   "he": "סיניבייר 1"
+  },
+  "Cinivières 2": {
+   "he": "סיניבייר 2"
+  },
+  "Vasson": {
+   "he": "ואסון"
+  },
+  "Garibeuil 1": {
+   "he": "גאריביי 1"
+  },
+  "Garibeuil 2": {
+   "he": "גאריביי 2"
+  },
+  "Collet de Burles": {
+   "he": "קולה דה ברל"
+  },
+  "Buisses": {
+   "he": "לה ביס"
+  }
+ },
+ "walls": [
+  "#8a5636",
+  "#b0703a",
+  "#efe8da",
+  "#d8ccb4",
+  "#a3957e",
+  "#5a3a2c",
+  "#d8c08a"
+ ],
+ "roofs": [
+  "#9a9890",
+  "#6a6560",
+  "#b8bcbe",
+  "#9a5a44",
+  "#7a4a3c"
+ ],
+ "palettes": [
+  {
+   "name": "Valberg 1700",
+   "lat": 44.0942,
+   "lon": 6.931,
+   "km": 0.75,
+   "walls": [
+    "#8a5636",
+    "#b0703a",
+    "#efe8da",
+    "#e2d8c4",
+    "#5a3a2c",
+    "#a3957e"
+   ],
+   "roofs": [
+    "#9a9890",
+    "#6a6560",
+    "#b8bcbe",
+    "#8a5044"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Valberg centre",
+   "lat": 44.0958,
+   "lon": 6.9299,
+   "km": 0.12,
+   "walls": [
+    "#e6dece",
+    "#b0703a",
+    "#8b5a48",
+    "#a3957e",
+    "#efe8da"
+   ],
+   "roofs": [
+    "#b8bcbe",
+    "#9a9890",
+    "#8a8680"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Beuil",
+   "lat": 44.0936,
+   "lon": 6.99,
+   "km": 0.35,
+   "walls": [
+    "#c9b48e",
+    "#d8ccb4",
+    "#a3957e",
+    "#b89c78",
+    "#e2d2b4"
+   ],
+   "roofs": [
+    "#b8bcbe",
+    "#9a5a44",
+    "#8a8f92",
+    "#7a4a3c",
+    "#6a6560"
+   ],
+   "style": "render",
+   "flat": false
+  },
+  {
+   "name": "Roubion",
+   "lat": 44.0928,
+   "lon": 7.0505,
+   "km": 0.3,
+   "walls": [
+    "#b5a58a",
+    "#a3957e",
+    "#d0c0a0",
+    "#d8b060"
+   ],
+   "roofs": [
+    "#9a5a44",
+    "#8a8f92",
+    "#a3998a",
+    "#7a4a3c"
+   ],
+   "style": "render",
+   "flat": false
+  },
+  {
+   "name": "Les Buisses",
+   "lat": 44.0828,
+   "lon": 7.0408,
+   "km": 0.3,
+   "walls": [
+    "#8a5636",
+    "#a06a42",
+    "#e2d8c4"
+   ],
+   "roofs": [
+    "#9a9890",
+    "#8a8f92",
+    "#b8bcbe"
+   ],
+   "style": "timber",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "DOME de Valberg",
+   "he": "הכיפה של ואלברג · פלנטריום",
+   "kind": "landmark",
+   "lat": 44.09679,
+   "lon": 6.92888
+  },
+  {
+   "name": "Place Charles Ginésy",
+   "he": "כיכר שארל ז'ינזי",
+   "kind": "landmark",
+   "lat": 44.09557,
+   "lon": 6.93012
+  },
+  {
+   "name": "Église Notre-Dame-des-Neiges",
+   "he": "כנסיית נוטרדאם דה נז'",
+   "kind": "landmark",
+   "lat": 44.09495,
+   "lon": 6.93165
+  },
+  {
+   "name": "Croix du Sapet",
+   "he": "קרואה דו סאפה 1821",
+   "kind": "peak",
+   "lat": 44.08846,
+   "lon": 6.92911
+  },
+  {
+   "name": "Tête du Sapet",
+   "he": "טט דו סאפה 1852",
+   "kind": "peak",
+   "lat": 44.08306,
+   "lon": 6.93063
+  },
+  {
+   "name": "Dreccia",
+   "he": "דרצ'ה 2011",
+   "kind": "peak",
+   "lat": 44.06405,
+   "lon": 6.93835
+  },
+  {
+   "name": "Lac du Sénateur",
+   "he": "לאק דו סנאטר",
+   "kind": "landmark",
+   "lat": 44.08591,
+   "lon": 6.92496
+  },
+  {
+   "name": "Golf de Valberg",
+   "he": "הגולף של ואלברג",
+   "kind": "landmark",
+   "lat": 44.10358,
+   "lon": 6.93334
+  },
+  {
+   "name": "Les Launes",
+   "he": "לה לון",
+   "kind": "village",
+   "lat": 44.0895,
+   "lon": 6.9673
+  },
+  {
+   "name": "Tremplin des Launes",
+   "he": "מקפצת הסקי הישנה",
+   "kind": "landmark",
+   "lat": 44.08484,
+   "lon": 6.96993
+  },
+  {
+   "name": "Église Saint-Jean-Baptiste, Beuil",
+   "he": "כנסיית ביי",
+   "kind": "landmark",
+   "lat": 44.094,
+   "lon": 6.99056
+  },
+  {
+   "name": "Les Buisses",
+   "he": "לה ביס",
+   "kind": "village",
+   "lat": 44.08324,
+   "lon": 7.04185
+  },
+  {
+   "name": "Chapelle Saint-Sébastien, Roubion",
+   "he": "קפלת סן-סבסטיאן",
+   "kind": "landmark",
+   "lat": 44.0905,
+   "lon": 7.04544
+  },
+  {
+   "name": "Col de la Couillole",
+   "he": "קול דה לה קויול 1678",
+   "kind": "landmark",
+   "lat": 44.10023,
+   "lon": 7.02293
+  }
+ ],
+ "he": {
+  "Valberg": "ואלברג",
+  "Beuil": "ביי",
+  "Péone": "פאון",
+  "Roubion": "רוביון",
+  "Guillaumes": "גיום",
+  "Les Launes": "לה לון",
+  "Les Buisses": "לה ביס"
+ },
+ "crowds": []
+}

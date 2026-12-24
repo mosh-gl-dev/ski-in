@@ -1,0 +1,81 @@
+{
+ "_about": "Lus la Jarjatte: the four drags stand still since 2026. Sources: data-sources/research/fr/out/lus.json",
+ "lifts": {
+  "Aiguilles": {
+   "he": "אגווי",
+   "state": "closed"
+  },
+  "Champ Tondu 2": {
+   "he": "שאן טונדו 2",
+   "state": "closed"
+  },
+  "Champ Tondu 1": {
+   "he": "שאן טונדו 1",
+   "state": "closed"
+  },
+  "Vachères": {
+   "he": "ואשר",
+   "state": "closed"
+  }
+ },
+ "walls": [
+  "#5a4230",
+  "#e8e2d6",
+  "#b9ab96",
+  "#7a5c42",
+  "#d6cab4"
+ ],
+ "roofs": [
+  "#8b93a0",
+  "#6c737d",
+  "#a3715c",
+  "#9aa0a6"
+ ],
+ "places": [
+  {
+   "name": "La Jarjatte",
+   "he": "לה ז'ארז'אט",
+   "kind": "village",
+   "lat": 44.67525,
+   "lon": 5.75721
+  },
+  {
+   "name": "Tête de Vachères",
+   "he": "טט דה ואשר 2402",
+   "kind": "peak",
+   "lat": 44.67437,
+   "lon": 5.79909
+  },
+  {
+   "name": "L'Aiguille du Haut Bouffet",
+   "he": "אגווי די בופה 2164",
+   "kind": "peak",
+   "lat": 44.66786,
+   "lon": 5.79884
+  },
+  {
+   "name": "Roc de Garnesier",
+   "he": "רוק דה גרנזייה 2383",
+   "kind": "peak",
+   "lat": 44.66024,
+   "lon": 5.7919
+  },
+  {
+   "name": "Via Ferrata de la Berche",
+   "he": "ויה פראטה לה ברש",
+   "kind": "landmark",
+   "lat": 44.67455,
+   "lon": 5.75158
+  },
+  {
+   "name": "Accrobuëch",
+   "he": "פארק חבלים אקרובואש",
+   "kind": "landmark",
+   "lat": 44.68005,
+   "lon": 5.76749
+  }
+ ],
+ "he": {
+  "Lus-la-Croix-Haute": "לוס-לה-קרואה-הוט"
+ }
+}

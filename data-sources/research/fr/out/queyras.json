@@ -1,0 +1,154 @@
+{
+ "key": "queyras",
+ "status": "open",
+ "status_note": "Season 2026/27: 18 December 2026 to 21 March 2027 (Ceillac to 28 March 2027). Four separate alpine areas with one pass; Aiguilles, Ristolas and Les Tourres are play areas open in school holidays",
+ "official_km": 125,
+ "official_lifts": 29,
+ "map_errors": [
+  "Ponsole (44.7958,6.94857 and 44.79858,6.9421) and Raccord de l'étang (44.79331,6.95392) are blue on the official map of January 2026, red in the dossier",
+  "Pignée, drag lift at Aiguilles (44.77727,6.86317): the official map lists only the two carpets Devez 1 and 2 there; not proven that the drag is gone, so it was left as it is",
+  "A magic carpet without a name at Brunissard (44.79492,6.72237)"
+ ],
+ "signature": [
+  "Fort Queyras on its rock: 44.75548,6.78961, about 80 x 80 m of walls, round and square towers, about 20 m high (estimate), grey-beige stone, grey roofs",
+  "Saint-Véran, old village 44.70008,6.86762: rows of houses facing south, stone below, huge dark wooden lofts with balconies above, pale stone-slab roofs",
+  "Casse Déserte: 44.81314,6.74086, ochre rock needles in a scree slope (not seen on a photo in this work)",
+  "Observatory on Pic de Château Renard: 44.69864,6.90624, 2989 m (dome size and colour not seen)",
+  "La Maison Eiffel at Aiguilles: 44.78253,6.87106, metal house with a square tower of three floors in a round wood (colour not found)",
+  "Bell towers open under a low wooden roof at Ceillac 44.66846,6.77783 and Molines 44.73155,6.83892, about 18 m (estimate)"
+ ],
+ "facts": [
+  {
+   "about": "TSD6 Gilly",
+   "what": "Poma six-seater of 2006, no bubbles; stations in orange-brown wood with a rounded grey metal roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-du-gilly-poma-756.html"
+  },
+  {
+   "about": "Pré Girardin",
+   "what": "Poma six-seater of 2005, no bubbles; same orange-brown wooden stations with a grey roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-des-pres-girardin-poma-854.html"
+  },
+  {
+   "about": "Cassettes",
+   "what": "GMM fixed four-seater of 2011, small white station with blue letters",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsf4-des-cassettes-gmm-202.html"
+  },
+  {
+   "about": "Burge",
+   "what": "Poma fixed four-seater of 1988",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsf4-de-la-burge-poma-7674.html"
+  },
+  {
+   "about": "Revue",
+   "what": "Montaz-Mautino fixed three-seater of 1983",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsf3-de-la-revue-montaz-mautino-7407.html"
+  },
+  {
+   "about": "Grand Serre",
+   "what": "Poma drag of 1988, the top of the area, about 2830 m",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tkd-du-grand-serre-poma-7741.html"
+  },
+  {
+   "about": "pistes",
+   "what": "official map of January 2026: Ponsole and Raccord de l'étang are blue (red in the dossier); all others agree. 35 km Abriès, 30 km Ceillac, 20 km Arvieux, 40 km Molines / Saint-Véran",
+   "seen": "photo",
+   "url": "https://lequeyras.com/app/uploads/guillestrois-queyras/2026/01/plan-des-pistes-ski-alpin-domaine-du-Queyras.pdf"
+  },
+  {
+   "about": "season",
+   "what": "18 December 2026 to 21 March 2027 for Abriès, Molines / Saint-Véran and Arvieux; Ceillac to 28 March; play areas of Aiguilles, Ristolas and Ceillac Les Tourres in school holidays only",
+   "seen": "text",
+   "url": "https://www.envie-de-queyras.com/agenda/ouverture-stations-queyras-hiver-2026-2027/"
+  },
+  {
+   "about": "L'Alta Peyra, Saint-Véran",
+   "what": "hotel of several tall chalets at the upper edge of the village, orange-brown wood on a white base, gable roofs",
+   "seen": "photo",
+   "url": "https://provence-alpes-cotedazur.com/sejourner/hebergements/tous-les-hebergements/hotels/lalta-peyra-hotel-et-spa-saint-veran-fr-2877541/"
+  },
+  {
+   "about": "Le Grand Tétras, Saint-Véran",
+   "what": "dark brown wooden house, three rows of balconies, cream base",
+   "seen": "photo",
+   "url": "https://provence-alpes-cotedazur.com/sejourner/hebergements/tous-les-hebergements/hotels/le-grand-tetras-saint-veran-fr-2868517/"
+  },
+  {
+   "about": "L'Équipe, Molines",
+   "what": "white below, dark brown wood above, grey-green metal roof, large terrace on the slope",
+   "seen": "photo",
+   "url": "https://provence-alpes-cotedazur.com/sejourner/restaurants/tous-les-restaurants/lequipe-molines-en-queyras-fr-2890763/"
+  },
+  {
+   "about": "La Cascade, Ceillac",
+   "what": "long house with wooden balconies, cream gable end, wood above, terrace on stilts",
+   "seen": "photo",
+   "url": "https://provence-alpes-cotedazur.com/en/plan-your-stay/accommodation/all-accommodation/hotels/la-cascade-ceillac-en-2877456/"
+  },
+  {
+   "about": "Le Chalala, Ceillac",
+   "what": "wide red-brown timber gable on a stone and wood ground floor, terrace",
+   "seen": "photo",
+   "url": "https://provence-alpes-cotedazur.com/en/plan-your-stay/restaurants/all-restaurants/le-chalala-ceillac-en-2866718/"
+  },
+  {
+   "about": "La Fuste, Abriès",
+   "what": "restaurant of red-brown round logs, top of the Gilly chair",
+   "seen": "photo",
+   "url": "https://provence-alpes-cotedazur.com/en/plan-your-stay/restaurants/all-restaurants/restaurant-daltitude-la-fuste-abries-ristolas-en-6008503/"
+  },
+  {
+   "about": "Chez Pilou, Abriès",
+   "what": "cream two-floor house with a one-sided low roof and wooden balcony",
+   "seen": "photo",
+   "url": "https://provence-alpes-cotedazur.com/sejourner/restaurants/tous-les-restaurants/restaurant-chez-pilou-au-pied-des-pistes-abries-ristolas-fr-2880363/"
+  },
+  {
+   "about": "Le Martagon, Arvieux",
+   "what": "red-brown chalet with arches at the base, terrace on the piste near the top of the Revue chair",
+   "seen": "photo",
+   "url": "https://provence-alpes-cotedazur.com/en/plan-your-stay/restaurants/all-restaurants/le-martagon-arvieux-en-3965474"
+  },
+  {
+   "about": "Église de Saint-Véran",
+   "what": "beige stone, slim pale bell tower with two rows of arches",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Eglise_Saint-Véran,_Hautes-Alpes.jpg"
+  },
+  {
+   "about": "Église Saint-Sébastien, Ceillac",
+   "what": "cream render, bell tower open under a low wooden roof, grey stone roof, sundial",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Ceillac_-_Église_Saint-Sébastien_-_795.jpg"
+  },
+  {
+   "about": "Église d'Abriès",
+   "what": "stone tower with two rows of arches and a tall stone spire with corner pinnacles (position not found)",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Abriès_Eglise.jpg"
+  },
+  {
+   "about": "Abriès, the village",
+   "what": "cream, beige and pink rendered houses under wide gable roofs",
+   "seen": "photo",
+   "url": "https://provence-alpes-cotedazur.com/en/plan-your-stay/accommodation/all-accommodation/hotels/le-chalet-de-lanza-abries-ristolas-en-2858553/"
+  },
+  {
+   "about": "Fort Queyras",
+   "what": "castle of grey-beige stone on a rock above the road, round and square towers, low outer walls",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Chateau-Queyras_01.jpg"
+  },
+  {
+   "about": "La Maison Eiffel",
+   "what": "house of metal panels with a square tower, seen only on an old postcard (colour unknown)",
+   "seen": "photo",
+   "url": "https://provence-alpes-cotedazur.com/en/things-to-do/culture-and-heritage/places/la-maison-eiffel-aiguilles-en-2856502"
+  }
+ ]
+}

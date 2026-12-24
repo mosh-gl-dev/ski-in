@@ -25,6 +25,8 @@ class NavTest {
 
         private val austria: Planet? by lazy { asset("planets/at_20k.planet")?.let { Planet.parse("at_20k", it.readBytes()) } }
         private val caucasus: Planet? by lazy { asset("planets/caucasus_5k.planet")?.let { Planet.parse("caucasus_5k", it.readBytes()) } }
+        private val france: Planet? by lazy { asset("planets/fr_22k.planet")?.let { Planet.parse("fr_22k", it.readBytes()) } }
+        private val italy: Planet? by lazy { asset("planets/it_22k.planet")?.let { Planet.parse("it_22k", it.readBytes()) } }
         private val pack: ResortPack? by lazy {
             asset("resorts_europe.skibin")?.let { f ->
                 ResortPack { offset, length ->
@@ -96,7 +98,7 @@ class NavTest {
     @Test
     fun everySiteHasAWayBetweenAnyTwoOfItsPlaces() {
         val rnd = Random(5)
-        for (p in listOfNotNull(austria, caucasus)) {
+        for (p in listOfNotNull(austria, caucasus, france, italy)) {
             var bad = 0; var all = 0; var walkers = 0; var transfers = 0
             for (s in p.sites) {
                 val t0 = System.nanoTime()
@@ -109,6 +111,7 @@ class NavTest {
                     all++
                     if (r == null) {
                         bad++
+                        println("no way in ${s.name}")
                         continue
                     }
                     checkRoute(r)

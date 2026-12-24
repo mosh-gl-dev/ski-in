@@ -104,10 +104,7 @@
    "he": "מלון מרקו פולו",
    "kind": "landmark",
    "lat": 42.46128,
-   "lon": 44.48424,
-   "model": "hotelMarcoPolo",
-   "scale": 0.12,
-   "heading": 200
+   "lon": 44.48424
   },
   {
    "name": "Wissol",
@@ -116,7 +113,7 @@
    "lat": 42.46239,
    "lon": 44.48134,
    "model": "fuelStation",
-   "scale": 0.06,
+   "scale": 0.022,
    "heading": 20
   },
   {
@@ -189,7 +186,7 @@
    "lat": 42.47703,
    "lon": 44.50804,
    "model": "summitCross",
-   "scale": 0.05
+   "scale": 0.012
   },
   {
    "name": "Cross Hill",
@@ -198,7 +195,7 @@
    "lat": 42.46296,
    "lon": 44.49585,
    "model": "summitCross",
-   "scale": 0.045
+   "scale": 0.012
   },
   {
    "name": "Truso",
@@ -222,7 +219,7 @@
    "lon": 44.4529,
    "far": true,
    "model": "mosaicArc",
-   "scale": 0.11,
+   "scale": 0.072,
    "heading": 250
   },
   {
@@ -233,7 +230,7 @@
    "lon": 44.45369,
    "far": true,
    "model": "crossMonument",
-   "scale": 0.07
+   "scale": 0.008
   }
  ],
  "quarters": [
@@ -326,5 +323,6 @@
   "Bedoni": "בדוני",
   "Jaghmiani": "ג׳אגמיאני",
   "Lakatkhevi": "לקתחווי"
- }
+ },
+ "true_scale": true
 }

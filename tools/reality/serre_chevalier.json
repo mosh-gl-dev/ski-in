@@ -1,0 +1,639 @@
+{
+ "_about": "Serre Chevalier - Briançon: what was seen on photos and the aerial. Sources: data-sources/research/fr/out/serre_chevalier.json",
+ "lifts": {
+  "TCD10 Pontillas": {
+   "he": "פונטיאס",
+   "kind": "gondola",
+   "seats": 10,
+   "bubble": false,
+   "colour": "#22262b",
+   "station": [
+    "stationHood",
+    "#3a4045"
+   ]
+  },
+  "TCD10 Ratier": {
+   "he": "ראטייה",
+   "kind": "gondola",
+   "seats": 10,
+   "colour": "#b8232b",
+   "station": [
+    "stationHood",
+    "#2e2f31"
+   ]
+  },
+  "Prorel 1": {
+   "he": "פרורל 1",
+   "kind": "gondola",
+   "seats": 12,
+   "bubble": false,
+   "colour": "#eceeec",
+   "station": [
+    "stationShell",
+    "#dfe3e4"
+   ]
+  },
+  "Prorel 2": {
+   "he": "פרורל 2",
+   "kind": "gondola",
+   "seats": 12,
+   "bubble": false,
+   "colour": "#eceeec",
+   "station": [
+    "stationShell",
+    "#dfe3e4"
+   ]
+  },
+  "TCD4 Aravet": {
+   "he": "אראווה",
+   "kind": "gondola",
+   "seats": 4,
+   "bubble": false,
+   "colour": "#e6e4dc"
+  },
+  "Serre Chevalier": {
+   "he": "סר שבלייה",
+   "kind": "tram",
+   "seats": 40,
+   "colour": "#8e2a26",
+   "station": [
+    "stationBox",
+    "#75695b"
+   ]
+  },
+  "Casse du Bœuf": {
+   "he": "קאס דו בף",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#e9e6df"
+   ]
+  },
+  "TSD4 Orée du Bois": {
+   "he": "אורה דו בואה",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#e9e6df"
+   ]
+  },
+  "Prorel": {
+   "he": "פרורל",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#e6e9ea"
+   ]
+  },
+  "Bachas": {
+   "he": "בשאס",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#3b3d3e"
+   ]
+  },
+  "Vallons": {
+   "he": "ואלון",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#3b3d3e"
+   ]
+  },
+  "TSD6 Côte Chevalier": {
+   "he": "קוט שבלייה",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#3b3d3e"
+   ]
+  },
+  "Combes": {
+   "he": "קומב",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#3b3d3e"
+   ]
+  },
+  "Forêt": {
+   "he": "פורה",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#3b3d3e"
+   ]
+  },
+  "TSD6 Blétonet": {
+   "he": "בלטונה",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#3b3d3e"
+   ]
+  },
+  "Eychauda": {
+   "he": "אשודה"
+  },
+  "Clot Gauthier": {
+   "he": "קלו גוטייה",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#3b3d3e"
+   ]
+  },
+  "Grand Serre": {
+   "he": "גראן סר",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#3b3d3e"
+   ]
+  },
+  "Yret": {
+   "he": "אירה",
+   "bubble": false
+  },
+  "Aiguillette": {
+   "he": "אגווייט",
+   "bubble": false
+  },
+  "Aya": {
+   "he": "אייה",
+   "bubble": false
+  },
+  "Lauzières": {
+   "he": "לוזייר",
+   "bubble": false
+  },
+  "Cibouït": {
+   "he": "סיבואיט",
+   "bubble": false
+  },
+  "Rocher Blanc": {
+   "he": "רושה בלאן"
+  },
+  "Croix Nore": {
+   "he": "קרואה דה לה נור"
+  },
+  "Cucumelle": {
+   "he": "קוקומל",
+   "bubble": false
+  },
+  "TKD Crêtes": {
+   "he": "קרט",
+   "state": "removed"
+  },
+  "Bois des Coqs 1": {
+   "he": "בואה דה קוק 1"
+  },
+  "Bois des Coqs 2": {
+   "he": "בואה דה קוק 2"
+  },
+  "Stade": {
+   "he": "סטאד"
+  },
+  "Clot de l'Étoile": {
+   "he": "קלו דה ל'אטואל"
+  },
+  "TKD1 Barres": {
+   "he": "באר"
+  },
+  "TKD1 Champcella": {
+   "he": "שאנסלה"
+  },
+  "Serre Pelat": {
+   "he": "סר פלה"
+  },
+  "TKD1 Méa": {
+   "he": "מיאה"
+  },
+  "TKD1 Clot": {
+   "he": "קלו"
+  },
+  "Replat": {
+   "he": "רפלה"
+  },
+  "Grand Alpe": {
+   "he": "גראנד אלפ"
+  },
+  "TKE1Alpage": {
+   "he": "אלפאז'"
+  },
+  "Pré Jeanne": {
+   "he": "פרה דה ז'אן"
+  },
+  "TKE Mickey": {
+   "he": "מיקי"
+  }
+ },
+ "walls": [
+  "#7a563b",
+  "#e2dccd",
+  "#cfc3ab",
+  "#b3a58c",
+  "#e0c79a",
+  "#5e4433",
+  "#d9b183"
+ ],
+ "roofs": [
+  "#8f8b85",
+  "#a39e96",
+  "#77746f",
+  "#c2bfb7",
+  "#8a5344"
+ ],
+ "palettes": [
+  {
+   "name": "Briançon, lower town",
+   "lat": 44.8955,
+   "lon": 6.6345,
+   "km": 0.9,
+   "walls": [
+    "#e4d6b8",
+    "#ebe3d2",
+    "#d9c19a",
+    "#f0ece2",
+    "#cdb79a"
+   ],
+   "roofs": [
+    "#8c8d8d",
+    "#6f7174",
+    "#a6a29a",
+    "#8b5646"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Briançon, Cité Vauban",
+   "lat": 44.8993,
+   "lon": 6.6434,
+   "km": 0.24,
+   "walls": [
+    "#e0c79a",
+    "#d9b183",
+    "#cf9b76",
+    "#e8dcc0",
+    "#c9b48f",
+    "#d8a58a"
+   ],
+   "roofs": [
+    "#8f8f8d",
+    "#77787a",
+    "#a8a49c",
+    "#6b6562"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Chantemerle resort",
+   "lat": 44.934,
+   "lon": 6.5865,
+   "km": 0.5,
+   "walls": [
+    "#6f4d35",
+    "#8a6143",
+    "#e2dccd",
+    "#d6cdb9",
+    "#5b4232"
+   ],
+   "roofs": [
+    "#9a9790",
+    "#86827b",
+    "#6f6c69"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Chantemerle old village",
+   "lat": 44.9318,
+   "lon": 6.5895,
+   "km": 0.22,
+   "walls": [
+    "#cbbda1",
+    "#e2d8c4",
+    "#a99a82",
+    "#7a563b"
+   ],
+   "roofs": [
+    "#8f8b85",
+    "#77746f",
+    "#a39e96"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Saint-Chaffrey",
+   "lat": 44.9262,
+   "lon": 6.6085,
+   "km": 0.4,
+   "walls": [
+    "#d3bc98",
+    "#e2d8c4",
+    "#b9a88c",
+    "#7a563b"
+   ],
+   "roofs": [
+    "#8f8b85",
+    "#a39e96",
+    "#8a5344"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Villeneuve 1400, the resort",
+   "lat": 44.9432,
+   "lon": 6.5625,
+   "km": 0.55,
+   "walls": [
+    "#7a563b",
+    "#e8e2d4",
+    "#5e4433",
+    "#d8cdb8"
+   ],
+   "roofs": [
+    "#a5a29b",
+    "#8c8983",
+    "#c8c5bd"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Le Bez and Villeneuve village",
+   "lat": 44.9443,
+   "lon": 6.553,
+   "km": 0.28,
+   "walls": [
+    "#b5a68c",
+    "#d9ceb8",
+    "#9c8e78",
+    "#7a563b"
+   ],
+   "roofs": [
+    "#8e8a84",
+    "#a5a098",
+    "#7d4f42"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "La Salle",
+   "lat": 44.9452,
+   "lon": 6.5725,
+   "km": 0.35,
+   "walls": [
+    "#a99c86",
+    "#c9bda6",
+    "#dcd2bf",
+    "#8a7a66"
+   ],
+   "roofs": [
+    "#8a857f",
+    "#a29d95",
+    "#8a5344"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Le Monêtier-les-Bains",
+   "lat": 44.976,
+   "lon": 6.5085,
+   "km": 0.5,
+   "walls": [
+    "#cfc3ab",
+    "#e4dccb",
+    "#b3a58c",
+    "#7d5a3e",
+    "#d9c49c"
+   ],
+   "roofs": [
+    "#8f8b85",
+    "#a49f97",
+    "#77736f",
+    "#8a5344"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Hameau de Fréjus",
+   "lat": 44.9326,
+   "lon": 6.5374,
+   "km": 0.16,
+   "walls": [
+    "#6b472e",
+    "#83593a",
+    "#9b7a58"
+   ],
+   "roofs": [
+    "#9a948a",
+    "#837d75"
+   ],
+   "style": "timber"
+  }
+ ],
+ "places": [
+  {
+   "name": "Serre Chevalier",
+   "he": "סר שבלייה 2491",
+   "kind": "peak",
+   "lat": 44.91083,
+   "lon": 6.54974
+  },
+  {
+   "name": "Rocher de l'Yret",
+   "he": "רושה דה ל'אירה 2830",
+   "kind": "peak",
+   "lat": 44.93447,
+   "lon": 6.48976
+  },
+  {
+   "name": "La Cucumelle",
+   "he": "לה קוקומל 2698",
+   "kind": "peak",
+   "lat": 44.938,
+   "lon": 6.50887
+  },
+  {
+   "name": "Tête du Grand Pré",
+   "he": "טט דו גראן פרה",
+   "kind": "peak",
+   "lat": 44.9416,
+   "lon": 6.5186
+  },
+  {
+   "name": "Le Bivouac de la Casse",
+   "he": "לה ביבואק · מסעדה ומסיבות די-ג'יי בראש קאס דו בף",
+   "kind": "food",
+   "lat": 44.91889,
+   "lon": 6.54955
+  },
+  {
+   "name": "L'Alpage",
+   "he": "ל'אלפאז' · מסעדה על מסלול באר",
+   "kind": "food",
+   "lat": 44.92757,
+   "lon": 6.53902
+  },
+  {
+   "name": "L'Aravet 2000",
+   "he": "ל'אראווה 2000",
+   "kind": "food",
+   "lat": 44.9251,
+   "lon": 6.56074
+  },
+  {
+   "name": "Le Pi Maï",
+   "he": "לה פי מאי · בקתת עץ בכפר פרז'וס",
+   "kind": "food",
+   "lat": 44.93255,
+   "lon": 6.53695
+  },
+  {
+   "name": "Le Refuge du Grand Hôtel",
+   "he": "לה רפוז' · בקתה ומלון בסר ראטייה",
+   "kind": "food",
+   "lat": 44.92455,
+   "lon": 6.57176
+  },
+  {
+   "name": "Café Soleil",
+   "he": "קפה סוליי",
+   "kind": "food",
+   "lat": 44.924612,
+   "lon": 6.570404
+  },
+  {
+   "name": "Chalet de Serre Blanc",
+   "he": "צ'אלט סר בלאן · מרפסת שמש בפרורל",
+   "kind": "food",
+   "lat": 44.89891,
+   "lon": 6.58023
+  },
+  {
+   "name": "Le Flocon",
+   "he": "לה פלוקון",
+   "kind": "food",
+   "lat": 44.94983,
+   "lon": 6.50003
+  },
+  {
+   "name": "La Grotte",
+   "he": "לה גרוט · אפרה סקי בתחתית אראווה",
+   "kind": "food",
+   "lat": 44.94313,
+   "lon": 6.56427
+  },
+  {
+   "name": "Les Grands Bains du Monêtier",
+   "he": "לה גראן בן · המרחצאות החמים של מונטייה",
+   "kind": "landmark",
+   "lat": 44.97445,
+   "lon": 6.50605
+  },
+  {
+   "name": "Snowpark",
+   "he": "הסנואופארק של סר שבלייה",
+   "kind": "landmark",
+   "lat": 44.9176,
+   "lon": 6.551
+  },
+  {
+   "name": "Club Med Serre Chevalier",
+   "he": "קלאב מד סר שבלייה",
+   "kind": "landmark",
+   "lat": 44.94645,
+   "lon": 6.55028
+  },
+  {
+   "name": "Grand Hôtel & Spa",
+   "he": "גראנד הוטל שאנטמרל",
+   "kind": "landmark",
+   "lat": 44.93373,
+   "lon": 6.58758
+  },
+  {
+   "name": "Serre Ratier",
+   "he": "סר ראטייה · תחנת האמצע 1900",
+   "kind": "landmark",
+   "lat": 44.9247,
+   "lon": 6.5708
+  },
+  {
+   "name": "Plateau de Méa",
+   "he": "רמת מיאה · אזור המתחילים 2250",
+   "kind": "landmark",
+   "lat": 44.9219,
+   "lon": 6.5286
+  },
+  {
+   "name": "Pralong",
+   "he": "פרלון · תחנת האמצע של פרורל",
+   "kind": "landmark",
+   "lat": 44.89735,
+   "lon": 6.61501
+  },
+  {
+   "name": "Cité Vauban",
+   "he": "העיר העתיקה של בריאנסון · ביצורי וובאן",
+   "kind": "landmark",
+   "lat": 44.89895,
+   "lon": 6.6432
+  },
+  {
+   "name": "Collégiale Notre-Dame",
+   "he": "כנסיית נוטרדאם של בריאנסון",
+   "kind": "landmark",
+   "lat": 44.90023,
+   "lon": 6.64271
+  },
+  {
+   "name": "Fort du Château",
+   "he": "מצודת שאטו",
+   "kind": "landmark",
+   "lat": 44.89961,
+   "lon": 6.64534
+  },
+  {
+   "name": "Fort des Salettes",
+   "he": "מבצר סאלט",
+   "kind": "landmark",
+   "lat": 44.90483,
+   "lon": 6.65158
+  },
+  {
+   "name": "Pont d'Asfeld",
+   "he": "גשר אספלד · קשת אבן מעל הדוראנס",
+   "kind": "landmark",
+   "lat": 44.89879,
+   "lon": 6.64741
+  }
+ ],
+ "he": {
+  "Briançon": "בריאנסון",
+  "La Salle-les-Alpes": "לה סאל לז אלפ",
+  "Le Monêtier-les-Bains": "לה מונטייה לה בן",
+  "Puy-Saint-André": "פואי סן אנדרה",
+  "Puy-Saint-Pierre": "פואי סן פייר",
+  "Saint-Chaffrey": "סן שאפרה",
+  "Vallouise": "ואלואיז",
+  "Chantemerle": "שאנטמרל",
+  "Villeneuve": "וילנב",
+  "Le Bez": "לה בה",
+  "Fréjus": "פרז'וס"
+ },
+ "crowds": [
+  {
+   "lat": 44.91874,
+   "lon": 6.54949,
+   "heading": 10,
+   "w": 0.014,
+   "d": 0.008,
+   "n": 50,
+   "party": true
+  }
+ ]
+}

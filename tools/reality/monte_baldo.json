@@ -1,0 +1,255 @@
+{
+ "_about": "What was found by hand about this space, winter 2026/27. Sources: data-sources/research/it/out/monte_baldo.json",
+ "lifts": {
+  "Funivia Malcesine-Monte Baldo (secondo tratto)": {
+   "he": "רכבל מונטה בלדו – קטע עליון",
+   "colour": "#c9ced2",
+   "station": [
+    "stationShell",
+    "#e6e8ea"
+   ]
+  },
+  "Funivia Malcesine-Monte Baldo (tratto primo)": {
+   "he": "רכבל מונטה בלדו – קטע תחתון",
+   "colour": "#c9ced2",
+   "station": [
+    "stationShell",
+    "#e6e8ea"
+   ]
+  },
+  "Montagnola": {
+   "he": "מונטניולה"
+  },
+  "Bucaneve": {
+   "he": "בוקנבה"
+  },
+  "Prà Alpesina": {
+   "he": "פרה אלפזינה",
+   "bubble": false
+  },
+  "Ancora": {
+   "he": "אנקורה",
+   "state": "closed"
+  },
+  "Rosa del Sole": {
+   "he": "רוזה דל סולה"
+  },
+  "Momo": {
+   "he": "מומו"
+  },
+  "Pozza della Stella": {
+   "he": "פוצה דלה סטלה"
+  },
+  "La Colma": {
+   "he": "לה קולמה"
+  },
+  "Baby Paperino": {
+   "he": "בייבי פפרינו"
+  }
+ },
+ "walls": [
+  "#f0e2c0",
+  "#e6c27c",
+  "#d9a066",
+  "#f2ede2",
+  "#c98a5a",
+  "#e8d0a8"
+ ],
+ "roofs": [
+  "#b5694a",
+  "#a65a40",
+  "#c47c5a",
+  "#8f5a48"
+ ],
+ "palettes": [
+  {
+   "name": "Malcesine",
+   "lat": 45.7655,
+   "lon": 10.8105,
+   "km": 1.2,
+   "walls": [
+    "#f0e2c0",
+    "#e6c27c",
+    "#d9a066",
+    "#f2ede2",
+    "#c98a5a",
+    "#e8d0a8"
+   ],
+   "roofs": [
+    "#b5694a",
+    "#a65a40",
+    "#c47c5a",
+    "#8f5a48"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Summit of the cable car",
+   "lat": 45.7688,
+   "lon": 10.8646,
+   "km": 0.3,
+   "walls": [
+    "#f1f1ee",
+    "#e6e8ea",
+    "#cfc8ba"
+   ],
+   "roofs": [
+    "#e6e8ea",
+    "#5f6a68",
+    "#6a4a38"
+   ],
+   "style": "render"
+  }
+ ],
+ "places": [
+  {
+   "name": "Colma di Malcesine",
+   "he": "קולמה די מלצ'זינה 1751",
+   "kind": "peak",
+   "lat": 45.78124,
+   "lon": 10.86217
+  },
+  {
+   "name": "Postemon",
+   "he": "פוסטמון 1545",
+   "kind": "peak",
+   "lat": 45.77289,
+   "lon": 10.92673
+  },
+  {
+   "name": "Corno della Paura",
+   "he": "קורנו דלה פאורה 1518",
+   "kind": "peak",
+   "lat": 45.76468,
+   "lon": 10.93768
+  },
+  {
+   "name": "Colme di Vignola",
+   "he": "קולמה די ויניולה 1583",
+   "kind": "peak",
+   "lat": 45.76676,
+   "lon": 10.95422
+  },
+  {
+   "name": "Corna Piana",
+   "he": "קורנה פיאנה 1736",
+   "kind": "peak",
+   "lat": 45.79271,
+   "lon": 10.90019
+  },
+  {
+   "name": "Baita dei Forti",
+   "he": "באיטה דיי פורטי",
+   "kind": "food",
+   "lat": 45.76889,
+   "lon": 10.8644
+  },
+  {
+   "name": "La Capannina",
+   "he": "לה קפנינה",
+   "kind": "food",
+   "lat": 45.77218,
+   "lon": 10.86505
+  },
+  {
+   "name": "Malga Dossioli",
+   "he": "מלגה דוסיולי",
+   "kind": "food",
+   "lat": 45.75782,
+   "lon": 10.88041
+  },
+  {
+   "name": "Malga Prà Alpesina",
+   "he": "מלגה פרה אלפזינה",
+   "kind": "food",
+   "lat": 45.76343,
+   "lon": 10.87855
+  },
+  {
+   "name": "Baita Costa Pelada",
+   "he": "באיטה קוסטה פלאדה",
+   "kind": "food",
+   "lat": 45.785,
+   "lon": 10.92537
+  },
+  {
+   "name": "Baita Laghetto",
+   "he": "באיטה לאגטו",
+   "kind": "food",
+   "lat": 45.78208,
+   "lon": 10.93687
+  },
+  {
+   "name": "Castello Scaligero",
+   "he": "טירת סקליג'רו",
+   "kind": "landmark",
+   "lat": 45.76618,
+   "lon": 10.80863
+  },
+  {
+   "name": "Lago di Garda",
+   "he": "אגם גארדה",
+   "kind": "landmark",
+   "lat": 45.769,
+   "lon": 10.8075
+  },
+  {
+   "name": "Lago di Prà della Stua",
+   "he": "אגם פרה דלה סטואה",
+   "kind": "landmark",
+   "lat": 45.77347,
+   "lon": 10.89864
+  },
+  {
+   "name": "San Valentino",
+   "he": "סן ולנטינו",
+   "kind": "village",
+   "lat": 45.78278,
+   "lon": 10.90588
+  },
+  {
+   "name": "Polsa",
+   "he": "פולסה",
+   "kind": "village",
+   "lat": 45.78155,
+   "lon": 10.94144
+  }
+ ],
+ "he": {
+  "Malcesine": "מלצ'זינה",
+  "Polsa": "פולסה",
+  "San Valentino": "סן ולנטינו",
+  "San Giacomo": "סן ג'אקומו",
+  "Brentonico": "ברנטוניקו",
+  "Navene": "נבנה",
+  "Prada": "פראדה",
+  "Avio": "אביו",
+  "Ferrara di Monte Baldo": "פרארה די מונטה בלדו",
+  "Brenzone": "ברנצונה"
+ },
+ "parts": [
+  {
+   "name": "Polsa – San Valentino",
+   "he": "פולסה – סן ולנטינו",
+   "lat": 45.7775,
+   "lon": 10.933,
+   "km": 4.5,
+   "also": [
+    "Brentonico",
+    "Brentonico Ski"
+   ]
+  },
+  {
+   "name": "Malcesine – Prà Alpesina",
+   "he": "מלצ'זינה – פרה אלפזינה",
+   "lat": 45.766,
+   "lon": 10.86,
+   "km": 6,
+   "also": [
+    "Malcesine",
+    "Monte Baldo"
+   ]
+  }
+ ],
+ "crowds": []
+}

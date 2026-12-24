@@ -44,6 +44,11 @@ internal class PlanetSite(
     /** Its own streets: the first road of the planet that is one of them, and how many. */
     val road0: Int = 0,
     val roadN: Int = 0,
+    /** The ski areas a big site is made of (the Dolomites: Cortina, Val Gardena...), the biggest first. */
+    val parts: List<PlanetPart> = emptyList(),
+    /** Where most of its skiing is, and how far round it: where the camera goes. (The centre may be a field between two mountains.) */
+    val heart: FloatArray = centre,
+    val heartKm: Float = radiusKm,
 ) {
     /** Which way the real north is at [centre]. */
     val north: FloatArray = floatArrayOf(centre[1] * east[2] - centre[2] * east[1], centre[2] * east[0] - centre[0] * east[2], centre[0] * east[1] - centre[1] * east[0])
@@ -53,6 +58,11 @@ internal class PlanetSite(
 
 /** The name of a lift ("A1", "Silvrettabahn") or the number of a run, by the index of its line inside the site. */
 internal class PlanetLineName(val line: Int, val name: String, val ref: String, val nameHe: String)
+
+/** A ski area inside a big site, to look for and to fly to: at [p], seen whole in a view [wideKm] wide. */
+internal class PlanetPart(val name: String, val nameHe: String, val p: FloatArray, val hKm: Float, val wideKm: Float, val also: List<String>) {
+    val title: String get() = nameHe.ifEmpty { name }
+}
 
 /** A named place of a site: [kind] 0 peak, 1 hut or restaurant, 2 village, 3 landmark. */
 internal class PlanetPlace(val name: String, val nameHe: String, val kind: Int, val p: FloatArray, val hKm: Float)
@@ -107,7 +117,11 @@ internal class Planet(
     val highestKm: Float,
     /** Per point of the roads: how wide, as a share of a planet road (255 = all of it). Empty in an older bake. */
     val roadWide: ByteArray = ByteArray(0),
+    /** How much snow lies on it, a byte for every point of [roadPts] (empty: every road is cleared). */
+    val roadSnow: ByteArray = ByteArray(0),
     val town: PlanetTown? = null,
+    /** Where the bare rock is dolomite: up to 6 circles, direction and cosine of the radius (0, 0, 0, 1 = none). */
+    val pale: FloatArray = FloatArray(24) { if (it % 4 == 3) 1f else 0f },
     val houses: PlanetHouseData? = null,
 ) {
     val side = n + 1
@@ -135,6 +149,9 @@ internal class Planet(
         out[o + 3] = (m12 * m20 - m10 * m22) * k; out[o + 4] = (m00 * m22 - m02 * m20) * k; out[o + 5] = (m02 * m10 - m00 * m12) * k
         out[o + 6] = (m10 * m21 - m11 * m20) * k; out[o + 7] = (m01 * m20 - m00 * m21) * k; out[o + 8] = (m00 * m11 - m01 * m10) * k
     }
+
+    /** A novice run: the green of a French map (a run is stored with class blue and the kind says it is the easiest). */
+    fun greenRun(l: Int): Boolean = lineCls[l].toInt() == 0 && lineKind[l].toInt() == 1
 
     /**
      * Where a direction falls on the grid: returns the rhombus, and the column and row in
@@ -381,6 +398,16 @@ internal class Planet(
                 }
             }
 
+            fun parts(a: org.json.JSONArray?): List<PlanetPart> {
+                if (a == null) return emptyList()
+                return List(a.length()) { k ->
+                    val e = a.getJSONArray(k)
+                    fun f(i: Int) = e.getDouble(i).toFloat()
+                    val also = e.optJSONArray(7)
+                    PlanetPart(e.optString(0), e.optString(1), floatArrayOf(f(2), f(3), f(4)), f(5), f(6), List(also?.length() ?: 0) { also!!.optString(it) })
+                }
+            }
+
             fun crowds(a: org.json.JSONArray?): List<PlanetCrowd> {
                 if (a == null) return emptyList()
                 return List(a.length()) { k ->
@@ -443,6 +470,8 @@ internal class Planet(
                         crowds = crowds(o.optJSONArray("crowds")),
                         trueScale = o.optInt("ts") == 1,
                         wood = wood(o.optJSONArray("wood")), road0 = o.optInt("r0"), roadN = o.optInt("rn"),
+                        parts = parts(o.optJSONArray("parts")),
+                        heart = if (o.has("v")) vec(o, "v") else vec(o, "c"), heartKm = o.optDouble("vr", o.optDouble("r", 1.0)).toFloat(),
                     ),
                 )
             }
@@ -471,9 +500,42 @@ internal class Planet(
                 floats("line_pts"), ints("line_cnt"), cls, kind, seats, tint, floats("road_pts"), ints("road_cnt"), inst, instTint, vehicles, marks,
                 meta.optDouble("highest", 3000.0).toFloat() / 1000f,
                 roadWide = bin.optJSONObject("road_w")?.let { bytesOf("road_w", it.getInt("n")) } ?: ByteArray(0),
+                roadSnow = bin.optJSONObject("road_snow")?.let { bytesOf("road_snow", it.getInt("n")) } ?: ByteArray(0),
                 town = town(),
+                pale = FloatArray(24) { if (it % 4 == 3) 1f else 0f }.also { out ->
+                    val a = meta.optJSONArray("pale")
+                    for (k in 0 until min(6, a?.length() ?: 0)) for (i in 0..3) out[k * 4 + i] = a!!.getJSONArray(k).getDouble(i).toFloat()
+                },
                 houses = houses(),
             )
+        }
+    }
+}
+
+/**
+ * The slopes of the real mountains that are finer than the mesh (tools/relief.py): ten squares of [side] x [side],
+ * two bytes each, one square for every rhombus of the ground.
+ */
+internal class PlanetRelief(val side: Int, val slopes: ByteBuffer) {
+    companion object {
+        fun load(assets: AssetManager, name: String): PlanetRelief? = try {
+            assets.open("${Planet.DIR}/$name.relief").use { s ->
+                val head = ByteArray(8)
+                var at = 0
+                while (at < 8) at += s.read(head, at, 8 - at).also { if (it < 0) throw java.io.EOFException() }
+                val side = ByteBuffer.wrap(head).order(ByteOrder.LITTLE_ENDIAN).getInt(4)
+                val out = ByteBuffer.allocateDirect(side * side * 20)
+                // (in pieces: it never stands twice in the memory of the phone)
+                val b = ByteArray(1 shl 16)
+                while (out.hasRemaining()) {
+                    val k = s.read(b, 0, min(b.size, out.remaining()))
+                    if (k < 0) throw java.io.EOFException()
+                    out.put(b, 0, k)
+                }
+                PlanetRelief(side, out)
+            }
+        } catch (_: java.io.IOException) {
+            null
         }
     }
 }

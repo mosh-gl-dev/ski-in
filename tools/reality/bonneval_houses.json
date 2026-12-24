@@ -1,0 +1,26 @@
+{
+ "_about": "Buildings whose front was seen on photos (see data-sources/research/fr/out/bonneval.json)",
+ "houses": [
+  {
+   "name": "Bonneval-sur-Arc, Notre-Dame de l'Assomption",
+   "church": true,
+   "lat": 45.37168,
+   "lon": 7.04554,
+   "wall": "#a39a8a",
+   "roofc": "#8d857c",
+   "eaves": 7,
+   "pitch": 0.6,
+   "towers": [
+    {
+     "w": 5,
+     "h": 16,
+     "cap": "spire",
+     "caph": 11,
+     "capc": "#9a9388",
+     "lat": 45.37158,
+     "lon": 7.04561
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,463 @@
+{
+ "key": "paganella",
+ "id": "1a7ce7d05104",
+ "title": "Paganella – Monte Bondone (Trento)",
+ "he": "פגנלה – מונטה בונדונה (טרנטו)",
+ "km": 47.2,
+ "also": [
+  "Paganella",
+  "Area sciistica Andalo Fai della Paganella",
+  "Monte Bondone",
+  "Paganella (Andalo – Fai della Paganella)",
+  "פגנלה (אנדלו)",
+  "Andalo",
+  "Fai della Paganella",
+  "Molveno"
+ ],
+ "villages": [],
+ "web": "https://www.paganella.net/",
+ "middle": [
+  46.10083,
+  11.03385
+ ],
+ "heights_m": [
+  1024.5,
+  2123.6
+ ],
+ "box": {
+  "south": 46.0263,
+  "north": 46.1753,
+  "west": 10.9953,
+  "east": 11.0724
+ },
+ "lifts": [
+  {
+   "name": "Andalo - Doss Pelà",
+   "ref": "1",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 2344,
+   "from_m": 1030,
+   "to_m": 1779,
+   "a": [
+    46.16357,
+    11.0056
+   ],
+   "b": [
+    46.14556,
+    11.02134
+   ]
+  },
+  {
+   "name": "Rocce-Rosse",
+   "ref": "5",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 2172,
+   "from_m": 1184,
+   "to_m": 1993,
+   "a": [
+    46.04102,
+    11.03684
+   ],
+   "b": [
+    46.02681,
+    11.0561
+   ]
+  },
+  {
+   "name": "Meriz - La Selletta",
+   "ref": "16",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1905,
+   "from_m": 1415,
+   "to_m": 1982,
+   "a": [
+    46.16473,
+    11.05053
+   ],
+   "b": [
+    46.15006,
+    11.03782
+   ]
+  },
+  {
+   "name": "Prati di Gaggia - Paganella 2",
+   "ref": "9",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1755,
+   "from_m": 1333,
+   "to_m": 1771,
+   "a": [
+    46.14976,
+    10.99698
+   ],
+   "b": [
+    46.14073,
+    11.01563
+   ]
+  },
+  {
+   "name": "Pian Dosson - Selletta",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 1550,
+   "from_m": 1450,
+   "to_m": 1981,
+   "a": [
+    46.1542,
+    11.0169
+   ],
+   "b": [
+    46.14995,
+    11.03603
+   ]
+  },
+  {
+   "name": "Santel - Meriz",
+   "ref": "12",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1295,
+   "from_m": 1036,
+   "to_m": 1425,
+   "a": [
+    46.17533,
+    11.05261
+   ],
+   "b": [
+    46.16389,
+    11.0495
+   ]
+  },
+  {
+   "name": "Palon",
+   "ref": "4",
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 1227,
+   "from_m": 1656,
+   "to_m": 2087,
+   "a": [
+    46.03798,
+    11.05826
+   ],
+   "b": [
+    46.02697,
+    11.05872
+   ]
+  },
+  {
+   "name": "Albi de Mez - Cima Paganella",
+   "ref": "2",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1176,
+   "from_m": 1737,
+   "to_m": 2120,
+   "a": [
+    46.14787,
+    11.02355
+   ],
+   "b": [
+    46.14281,
+    11.03693
+   ]
+  },
+  {
+   "name": "Sant'Antonio",
+   "ref": "10",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1167,
+   "from_m": 1693,
+   "to_m": 1926,
+   "a": [
+    46.14241,
+    11.0102
+   ],
+   "b": [
+    46.13704,
+    11.0232
+   ]
+  },
+  {
+   "name": "Laghet - Prati di Gaggia",
+   "ref": "7",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 1101,
+   "from_m": 1030,
+   "to_m": 1332,
+   "a": [
+    46.15941,
+    11.00143
+   ],
+   "b": [
+    46.15011,
+    10.99659
+   ]
+  },
+  {
+   "name": "3-Tre",
+   "ref": "1",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 995,
+   "from_m": 1303,
+   "to_m": 1636,
+   "a": [
+    46.04998,
+    11.07237
+   ],
+   "b": [
+    46.04124,
+    11.06964
+   ]
+  },
+  {
+   "name": "Montesel",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 887,
+   "from_m": 1447,
+   "to_m": 1725,
+   "a": [
+    46.04678,
+    11.06772
+   ],
+   "b": [
+    46.03889,
+    11.06603
+   ]
+  },
+  {
+   "name": "Salare Conca",
+   "ref": "11",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 814,
+   "from_m": 1669,
+   "to_m": 1859,
+   "a": [
+    46.14502,
+    11.01532
+   ],
+   "b": [
+    46.13911,
+    11.02154
+   ]
+  },
+  {
+   "name": "La Selletta - Cima Paganella",
+   "ref": "15",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 570,
+   "from_m": 1973,
+   "to_m": 2124,
+   "a": [
+    46.14901,
+    11.03753
+   ],
+   "b": [
+    46.1439,
+    11.0377
+   ]
+  },
+  {
+   "name": "Meriz",
+   "ref": "13",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 511,
+   "from_m": 1421,
+   "to_m": 1520,
+   "a": [
+    46.16336,
+    11.05041
+   ],
+   "b": [
+    46.15877,
+    11.0503
+   ]
+  },
+  {
+   "name": "Baby Express",
+   "ref": "4",
+   "type": "gondola",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 423,
+   "from_m": 1028,
+   "to_m": 1141,
+   "a": [
+    46.16055,
+    11.00209
+   ],
+   "b": [
+    46.15676,
+    11.00252
+   ]
+  },
+  {
+   "name": "Teresat",
+   "ref": "8",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 247,
+   "from_m": 1332,
+   "to_m": 1388,
+   "a": [
+    46.14921,
+    10.99569
+   ],
+   "b": [
+    46.14718,
+    10.99698
+   ]
+  },
+  {
+   "name": "Rindole - Dos de Leva",
+   "ref": "17",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 169,
+   "from_m": 1054,
+   "to_m": 1098,
+   "a": [
+    46.16135,
+    11.0085
+   ],
+   "b": [
+    46.1602,
+    11.00993
+   ]
+  },
+  {
+   "name": "Laghet - Doss",
+   "ref": "6",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 148,
+   "from_m": 1024,
+   "to_m": 1065,
+   "a": [
+    46.16137,
+    11.00258
+   ],
+   "b": [
+    46.16075,
+    11.00427
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 40,
+   "from_m": 1333,
+   "to_m": 1338,
+   "a": [
+    46.1496,
+    10.99653
+   ],
+   "b": [
+    46.14928,
+    10.99676
+   ]
+  }
+ ],
+ "runs": [
+  "A La Rocca (intermediate)",
+  "A Palon (intermediate)",
+  "B Campo Scuola Rolly Marchi (easy)",
+  "B Canalon (intermediate)",
+  "C Canalon Variante Gare (intermediate)",
+  "C Dosso Larici (intermediate)",
+  "D Gran Pista (intermediate)",
+  "D Panoramica (intermediate)",
+  "E Diagonale Montesel (easy)",
+  "E Tre-Tre (selletta) (intermediate)",
+  "E Tre-Tre (selletta), Gallo Cedrone (intermediate)",
+  "F Cordela (easy)",
+  "F Traliccio (intermediate)",
+  "G Lavaman (intermediate)",
+  "G Olimpionica 3 (intermediate)",
+  "Gallo Cedrone (intermediate)",
+  "H Lavaman variante gare (intermediate)",
+  "H Olimpionica 2 (H) (advanced)",
+  "H Olimpionica 2 (advanced)",
+  "I Lavaman Variante (intermediate)",
+  "I Olimpionica 1 (intermediate)",
+  "J Sant'Antonio 2 (intermediate)",
+  "Jana Granda (N) (intermediate)",
+  "K (freeride)",
+  "L Cacciatori 1 (easy)",
+  "Lupetto (intermediate)",
+  "M 3-Tre Panoramica (easy)",
+  "M Cacciatori 2 (intermediate)",
+  "M Topolino (intermediate)",
+  "N (freeride)",
+  "N Boardercross Monte Bondone (intermediate)",
+  "O Skiweg conca d'argento (easy)",
+  "P Pinot (intermediate)",
+  "P Sant'Antonio 1 (easy)",
+  "Q Paganella 2 (intermediate)",
+  "R 3-Tre Vaneze (easy)",
+  "R Teresat (novice)",
+  "S Free Ride Palon Direttissima (expert)",
+  "S Gaggia (intermediate)",
+  "T Rindole (novice)",
+  "U Laghet (novice)",
+  "V Free Ride Gran Pista (expert)",
+  "V Nuvola Rossa (intermediate)",
+  "W Salare (easy)",
+  "X Skiweg lo Scoiattolo (easy)",
+  "Y Orsetto Bianco (novice)"
+ ]
+}

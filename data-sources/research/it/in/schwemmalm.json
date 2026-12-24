@@ -1,0 +1,153 @@
+{
+ "key": "schwemmalm",
+ "id": "34076ac8d6e2",
+ "title": "Schwemmalm",
+ "he": "שוואמאלם (אולטנטל)",
+ "km": 19.0,
+ "also": [],
+ "villages": [],
+ "web": "https://www.merano-suedtirol.it/de/schwemmalm.html",
+ "middle": [
+  46.53697,
+  10.9296
+ ],
+ "heights_m": [
+  1143.9,
+  2624.5
+ ],
+ "box": {
+  "south": 46.5281,
+  "north": 46.5458,
+  "west": 10.9037,
+  "east": 10.9555
+ },
+ "lifts": [
+  {
+   "name": "Schwemmalmbahn - Cabinovia Malga Guazza, Schwemmalmbahn, Cabinovia Malga Guazza",
+   "ref": "6",
+   "type": "gondola",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 2700,
+   "from_m": 1144,
+   "to_m": 2152,
+   "a": [
+    46.52813,
+    10.95549
+   ],
+   "b": [
+    46.5346,
+    10.92151
+   ]
+  },
+  {
+   "name": "Mutegg - Monte Muta, Mutegg, Monte Muta",
+   "ref": "5",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1515,
+   "from_m": 2106,
+   "to_m": 2624,
+   "a": [
+    46.53022,
+    10.91712
+   ],
+   "b": [
+    46.54075,
+    10.90458
+   ]
+  },
+  {
+   "name": "Schwemmeregg",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 997,
+   "from_m": 1864,
+   "to_m": 2199,
+   "a": [
+    46.54081,
+    10.93419
+   ],
+   "b": [
+    46.53698,
+    10.92242
+   ]
+  },
+  {
+   "name": "Breiteben",
+   "ref": "1",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 829,
+   "from_m": 1512,
+   "to_m": 1908,
+   "a": [
+    46.54582,
+    10.94113
+   ],
+   "b": [
+    46.542,
+    10.93185
+   ]
+  },
+  {
+   "name": "Ubungslift",
+   "ref": "3",
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 141,
+   "from_m": 1864,
+   "to_m": 1900,
+   "a": [
+    46.54093,
+    10.93416
+   ],
+   "b": [
+    46.54083,
+    10.93233
+   ]
+  },
+  {
+   "name": "Förderband",
+   "ref": "7",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 109,
+   "from_m": 2124,
+   "to_m": 2148,
+   "a": [
+    46.53357,
+    10.92302
+   ],
+   "b": [
+    46.53407,
+    10.92179
+   ]
+  }
+ ],
+ "runs": [
+  "1 Talabfahrt - Discesa, Talabfahrt, Discesa (intermediate)",
+  "2 Skiweg St.Moritz (easy)",
+  "3 Schwemmalm - Malga Guazza, Schwemmalm, Malga Guazza (intermediate)",
+  "4 Kircheler (intermediate)",
+  "5 Ubungspiste (easy)",
+  "6 Asmol (intermediate)",
+  "7 Dreimandler (intermediate)",
+  "8 Muteggpiste - Pista Monte Muta, Muteggpiste, Pista Monte Muta (advanced)",
+  "9 Skiweg Schwemmalm - Breiteben (easy)",
+  "9 Skiweg Schwemmalm - Breiteben, Pista da sci Malga Guazza - Breiteben (easy)",
+  "Skiweg Schwemmalm - Breiteben, Pista da sci Malga Guazza - Breiteben (easy)"
+ ]
+}

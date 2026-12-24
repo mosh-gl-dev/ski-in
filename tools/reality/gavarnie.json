@@ -1,0 +1,112 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/fr/out/gavarnie.json",
+ "lifts": {
+  "Pic des Tentes": {
+   "he": "פיק דה טנט",
+   "station": [
+    "stationHood",
+    "#eceef0"
+   ]
+  },
+  "Labas Blanc": {
+   "he": "לבה בלאן",
+   "station": [
+    "stationHood",
+    "#d9dcde"
+   ]
+  },
+  "Saint-André": {
+   "he": "סנט אנדרה"
+  },
+  "Mourgat": {
+   "he": "מורגה"
+  },
+  "Soutoulet": {
+   "he": "סוטולה"
+  },
+  "TKE Belvédére": {
+   "he": "בלוודר"
+  },
+  "Pahule": {
+   "he": "פאול"
+  },
+  "Éterlous": {
+   "he": "אטרלו"
+  }
+ },
+ "walls": [
+  "#b7b0a2",
+  "#a69e90",
+  "#cfc6b4",
+  "#8c8478",
+  "#e4ddcf"
+ ],
+ "roofs": [
+  "#4a4f58",
+  "#5c626c",
+  "#8a8478",
+  "#3e434b"
+ ],
+ "places": [
+  {
+   "name": "Les Espécières",
+   "he": "לז אספסייר 1850",
+   "kind": "village",
+   "lat": 42.72929,
+   "lon": -0.03066
+  },
+  {
+   "name": "Cirque de Gavarnie",
+   "he": "קירק גווארני – אתר מורשת עולמית",
+   "kind": "landmark",
+   "lat": 42.690496,
+   "lon": -0.005626
+  },
+  {
+   "name": "La Grande Cascade",
+   "he": "המפל הגדול",
+   "kind": "landmark",
+   "lat": 42.693401,
+   "lon": -0.004733
+  },
+  {
+   "name": "Le Taillon",
+   "he": "לה טאיון 3144",
+   "kind": "peak",
+   "lat": 42.69375,
+   "lon": -0.051287
+  },
+  {
+   "name": "Le Casque",
+   "he": "לה קסק 3003",
+   "kind": "peak",
+   "lat": 42.688346,
+   "lon": -0.026901
+  },
+  {
+   "name": "Pic de Tentes",
+   "he": "פיק דה טנט 2322",
+   "kind": "peak",
+   "lat": 42.716423,
+   "lon": -0.045032
+  },
+  {
+   "name": "Col de Tentes",
+   "he": "מעבר טנט 2208",
+   "kind": "landmark",
+   "lat": 42.713534,
+   "lon": -0.051286
+  },
+  {
+   "name": "Port de Boucharo",
+   "he": "מעבר בושארו – גבול ספרד",
+   "kind": "landmark",
+   "lat": 42.703832,
+   "lon": -0.064006
+  }
+ ],
+ "he": {
+  "Gavarnie": "גווארני",
+  "Gèdre": "ז'דר"
+ }
+}

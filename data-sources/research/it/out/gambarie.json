@@ -1,0 +1,81 @@
+{
+ "key": "gambarie",
+ "status": "open",
+ "status_note": "No notice of a closure was found, and no opening either: no snow on the slope on the webcam of 16 Dec 2026, no page about the season 2026/27 found (web search ran out). Open is an assumption from the running of the last winters",
+ "official_km": 6.5,
+ "official_lifts": 5,
+ "map_errors": [
+  "Telese is mapped as a platter: it is a 2-seat fixed chair since 2018 (skiresort.info; dovesciare.it counts 4 chairs and 1 drag). Its top station on the aerial is at about 38.15724,15.85846, 50 m before the mapped end 38.1568,15.85874",
+  "Nino Martino is mapped as a platter: it is a 2-seat fixed chair since 2018; bottom station at about 38.16687,15.86050",
+  "The drag Mareneve (500 m, beside the lower chair) is missing; its ends were not found, so it was not added"
+ ],
+ "signature": [
+  "Fountain of Piazza Mangeruca, 38.16696,15.83656: a stylised fir tree of steel and glass (2003) on a rough stone block, about 6-8 m (height judged from the photo), silver and green-blue",
+  "Hotel Centrale, 38.16705,15.83614, about 16 m: five floors, brown wood panels, stone ground floor, glass middle, the top floors stepped in",
+  "Lower chair starting in the village street, 38.16646,15.83698: red 2-seat chairs on grey-green T towers, the piste a strip between the houses",
+  "Beech and pine plateau above the Strait of Messina: the sea and the Aeolian islands in the west",
+  "Nardello, 38.1522,15.8616: clearing of the former US/NATO radio base above the top of the lifts"
+ ],
+ "facts": [
+  {
+   "about": "Gambarie - Monte Scirocco",
+   "what": "red 2-seat chairs, grey-green T towers",
+   "seen": "photo",
+   "url": "https://www.gambarie.it/wp-content/uploads/2024/08/NEVE-GAMBARIE-HOTEL-MIRAMONTI-5.jpeg"
+  },
+  {
+   "about": "Telese",
+   "what": "2-seat fixed chair, 2018",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/gambarie-daspromonte/ski-lifts/"
+  },
+  {
+   "about": "Nino Martino",
+   "what": "2-seat fixed chair, 2018",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/gambarie-daspromonte/ski-lifts/"
+  },
+  {
+   "about": "Gambarie",
+   "what": "4 chairs and 1 drag, 6.5 km",
+   "seen": "text",
+   "url": "https://www.dovesciare.it/localita/gambarie"
+  },
+  {
+   "about": "Telese",
+   "what": "white station roofs of a chair at the top; same at the bottom of Nino Martino",
+   "seen": "photo",
+   "url": "https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer"
+  },
+  {
+   "about": "Hotel Centrale",
+   "what": "five floors, brown wood panels, stone ground floor, glass middle, top floors stepped in, dark roof edge",
+   "seen": "photo",
+   "url": "https://www.gambarie.it/wp-content/uploads/2024/08/HOTEL-CENTRALE-slider-2-1024x576-1.jpg"
+  },
+  {
+   "about": "walls",
+   "what": "Hotel Miramonti: white render and red-brown wood cladding, red-brown roof, beside the chair line",
+   "seen": "photo",
+   "url": "https://www.gambarie.it/wp-content/uploads/2024/08/facciata-hotel-gambarie-miramonti-hotel-parco-nazionale-aspromonte-e1724854635301.jpg"
+  },
+  {
+   "about": "walls",
+   "what": "church Sacro Cuore: ochre-yellow front, stone base, square stone tower with a dark pyramid roof",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:La_chiesetta_del_sacro_cuore.JPG"
+  },
+  {
+   "about": "roofs",
+   "what": "red-brown tile roofs of the village",
+   "seen": "photo",
+   "url": "https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer"
+  },
+  {
+   "about": "Piazza Mangeruca",
+   "what": "fountain shaped as a fir tree in steel and glass on a stone block",
+   "seen": "photo",
+   "url": "https://www.gambarie.it/wp-content/uploads/2024/09/fontana-gambarie-min-1024x683.webp"
+  }
+ ]
+}

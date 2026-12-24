@@ -1,0 +1,47 @@
+{
+ "_about": "Churches seen on photos (sources: data-sources/research/fr/out/mont_saxonnex.json)",
+ "houses": [
+  {
+   "name": "Notre-Dame de l'Assomption, Mont-Saxonnex",
+   "church": true,
+   "lat": 46.05532,
+   "lon": 6.48374,
+   "wall": "#a9a59b",
+   "roofc": "#7f9299",
+   "eaves": 11,
+   "pitch": 0.8,
+   "towers": [
+    {
+     "w": 5,
+     "h": 22,
+     "cap": "onion",
+     "caph": 10,
+     "capc": "#4d5256",
+     "lat": 46.05524,
+     "lon": 6.48354
+    }
+   ]
+  },
+  {
+   "name": "Saint-Jean-Baptiste, Le Reposoir",
+   "church": true,
+   "lat": 46.01101,
+   "lon": 6.53478,
+   "wall": "#cfc3ae",
+   "roofc": "#b8ad97",
+   "eaves": 9,
+   "pitch": 0.8,
+   "towers": [
+    {
+     "w": 5,
+     "h": 16,
+     "cap": "pyramid",
+     "caph": 6,
+     "capc": "#7c675a",
+     "lat": 46.010995,
+     "lon": 6.53486
+    }
+   ]
+  }
+ ]
+}

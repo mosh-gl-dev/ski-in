@@ -1,0 +1,175 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/fr/out/pierre_saint_martin.json",
+ "lifts": {
+  "Family": {
+   "he": "פמילי",
+   "station": [
+    "stationBox",
+    "#a8703f"
+   ]
+  },
+  "Arlas": {
+   "he": "ארלאס",
+   "station": [
+    "stationHood",
+    "#e9ebec"
+   ]
+  },
+  "Braca": {
+   "he": "ברקה",
+   "state": "closed"
+  },
+  "Panoramique": {
+   "he": "פנורמיק"
+  },
+  "Sapins": {
+   "he": "ספאן"
+  },
+  "Contrebandiers": {
+   "he": "קונטרבנדייה"
+  },
+  "Pluviomètre": {
+   "he": "פלוביומטר"
+  },
+  "Massaré 1": {
+   "he": "מסארה 1"
+  },
+  "Massaré 2": {
+   "he": "מסארה 2"
+  },
+  "Telecorde La Combe": {
+   "he": "לה קומב"
+  },
+  "Oursons": {
+   "he": "אורסון"
+  },
+  "Marmottes": {
+   "he": "מרמוט"
+  },
+  "Piou Piou": {
+   "he": "פיו פיו"
+  }
+ },
+ "walls": [
+  "#b4692e",
+  "#9a5526",
+  "#8c7b66",
+  "#e8dfd0",
+  "#c98a52",
+  "#6b4a35"
+ ],
+ "roofs": [
+  "#46566e",
+  "#586a84",
+  "#5b6068",
+  "#7b8ba3"
+ ],
+ "palettes": [
+  {
+   "name": "Village de chalets",
+   "lat": 42.9768,
+   "lon": -0.7428,
+   "km": 0.3,
+   "walls": [
+    "#b4692e",
+    "#9a5526",
+    "#c98a52",
+    "#7d4a28",
+    "#8c7b66"
+   ],
+   "roofs": [
+    "#46566e",
+    "#586a84",
+    "#3f4a5c"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Front de neige",
+   "lat": 42.97725,
+   "lon": -0.7452,
+   "km": 0.13,
+   "walls": [
+    "#ece6da",
+    "#e6d8c2",
+    "#dfe0dd"
+   ],
+   "roofs": [
+    "#46566e",
+    "#4b4f55"
+   ],
+   "style": "balcony",
+   "flat": true
+  }
+ ],
+ "places": [
+  {
+   "name": "La Pierre Saint-Martin",
+   "he": "לה פייר סן מרטן 1650",
+   "kind": "village",
+   "lat": 42.977285,
+   "lon": -0.744583
+  },
+  {
+   "name": "Le Pas de l'Ours",
+   "he": "פא דה לורס",
+   "kind": "food",
+   "lat": 42.980885,
+   "lon": -0.734757
+  },
+  {
+   "name": "La Palombière",
+   "he": "לה פלומבייר",
+   "kind": "food",
+   "lat": 42.970358,
+   "lon": -0.721907
+  },
+  {
+   "name": "Refuge Jeandel",
+   "he": "בקתת ז'אנדל",
+   "kind": "food",
+   "lat": 42.978287,
+   "lon": -0.749266
+  },
+  {
+   "name": "Pic d'Anie",
+   "he": "פיק ד'אני 2504",
+   "kind": "peak",
+   "lat": 42.944293,
+   "lon": -0.720673
+  },
+  {
+   "name": "Pic d'Arlas",
+   "he": "פיק ד'ארלאס 2044",
+   "kind": "peak",
+   "lat": 42.967162,
+   "lon": -0.751676
+  },
+  {
+   "name": "Soum Couy",
+   "he": "סום קואי 2315",
+   "kind": "peak",
+   "lat": 42.956513,
+   "lon": -0.720391
+  },
+  {
+   "name": "Col de la Pierre Saint-Martin",
+   "he": "מעבר פייר סן מרטן – גבול ספרד",
+   "kind": "landmark",
+   "lat": 42.968951,
+   "lon": -0.768289
+  },
+  {
+   "name": "Gouffre de la Pierre-Saint-Martin",
+   "he": "תהום פייר סן מרטן",
+   "kind": "landmark",
+   "lat": 42.967963,
+   "lon": -0.769123
+  }
+ ],
+ "he": {
+  "Arette": "ארט",
+  "Lees-Athas": "לס-אטאס",
+  "La Pierre Saint-Martin": "לה פייר סן מרטן"
+ }
+}

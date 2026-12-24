@@ -1,0 +1,329 @@
+[  54.1s] fr: 97 sites, footprint 12169 km2 (discs), planet 15500 km2, radius 35.1 km, fill 79%
+[  54.2s] layout: as kept in planet_layout_fr.json, worst overlap 0.00 km
+[  73.7s] mesh: n 384, 1474562 vertices, 2949120 triangles, edge about 101 m
+[  93.6s] terrain: highest 3792 m, water 4.1%, snow and mountain 62.6%
+[ 111.0s] Les Trois Vallées: 166 of 174 lifts matched to OpenStreetMap, 118 with real pylons, 590 runs numbered
+[ 140.5s] Les Portes du Soleil: 197 of 197 lifts matched to OpenStreetMap, 132 with real pylons, 665 runs numbered
+[ 164.8s] Paradiski: 161 of 165 lifts matched to OpenStreetMap, 94 with real pylons, 696 runs numbered
+[ 182.2s] Megève – Saint-Gervais – Les Contamines (Evasion Mont Blanc): 113 of 114 lifts matched to OpenStreetMap, 76 with real pylons, 372 runs numbered
+[ 202.7s] Via Lattea (Sestriere – Sauze d'Oulx – Montgenèvre – Pragelato): 88 of 89 lifts matched to OpenStreetMap, 55 with real pylons, 421 runs numbered
+[ 208.0s] Tignes - Val d'Isère: 78 of 84 lifts matched to OpenStreetMap, 54 with real pylons, 313 runs numbered
+[ 210.9s] Pra Loup – Val d'Allos: 45 of 45 lifts matched to OpenStreetMap, 33 with real pylons, 267 runs numbered
+C:\Users\mosheg\AndroidStudioProjects\SkiIn\tools\build_planet.py:344: RuntimeWarning: invalid value encountered in scalar divide
+  k = max(1, int(round(step / max(1e-6, arc[-1] / (len(arc) - 1)))))
+[ 215.9s] Espace Diamant (Les Saisies): 85 of 85 lifts matched to OpenStreetMap, 61 with real pylons, 209 runs numbered
+[ 223.0s] Haute Maurienne Vanoise (Val Cenis – Aussois – La Norma – Valfréjus): 67 of 67 lifts matched to OpenStreetMap, 40 with real pylons, 230 runs numbered
+[ 228.1s] Le Grand Massif (Flaine): 69 of 70 lifts matched to OpenStreetMap, 50 with real pylons, 317 runs numbered
+[ 236.5s] Alpe d'Huez: 80 of 82 lifts matched to OpenStreetMap, 52 with real pylons, 250 runs numbered
+[ 240.5s] Aravis (La Clusaz – Manigod – Le Grand-Bornand): 77 of 77 lifts matched to OpenStreetMap, 54 with real pylons, 198 runs numbered
+[ 246.5s] Les Sybelles: 73 of 74 lifts matched to OpenStreetMap, 48 with real pylons, 201 runs numbered
+[ 251.3s] Serre Chevalier: 70 of 70 lifts matched to OpenStreetMap, 47 with real pylons, 305 runs numbered
+[ 260.4s] Chamonix Mont-Blanc: 70 of 73 lifts matched to OpenStreetMap, 54 with real pylons, 258 runs numbered
+[ 270.7s] La Rosière – La Thuile (Espace San Bernardo): 48 of 48 lifts matched to OpenStreetMap, 33 with real pylons, 193 runs numbered
+[ 275.7s] Les Deux Alpes – La Grave – La Meije: 53 of 56 lifts matched to OpenStreetMap, 39 with real pylons, 127 runs numbered
+[ 280.0s] Vars – Risoul (La Forêt Blanche): 38 of 38 lifts matched to OpenStreetMap, 32 with real pylons, 130 runs numbered
+[ 282.1s] Valloire – Valmeinier (Galibier-Thabor): 34 of 34 lifts matched to OpenStreetMap, 22 with real pylons, 146 runs numbered
+[ 284.5s] Valmorel – Saint-François-Longchamp (Le Grand Domaine): 56 of 56 lifts matched to OpenStreetMap, 35 with real pylons, 213 runs numbered
+[ 287.8s] Vercors – Quatre Montagnes (Villard-de-Lans – Autrans): 57 of 57 lifts matched to OpenStreetMap, 22 with real pylons, 155 runs numbered
+[ 293.9s] Neiges Catalanes (Font-Romeu – Les Angles – Cambre d'Aze): 71 of 71 lifts matched to OpenStreetMap, 43 with real pylons, 136 runs numbered
+[ 300.0s] Queyras: 36 of 36 lifts matched to OpenStreetMap, 29 with real pylons, 136 runs numbered
+[ 301.9s] Hautes Vosges (La Bresse – Gérardmer – Le Markstein): 66 of 66 lifts matched to OpenStreetMap, 43 with real pylons, 160 runs numbered
+[ 303.4s] Saint-Lary-Soulan: 27 of 27 lifts matched to OpenStreetMap, 20 with real pylons, 95 runs numbered
+[ 306.4s] Massif du Sancy (Super-Besse – Le Mont-Dore – Chastreix): 44 of 44 lifts matched to OpenStreetMap, 29 with real pylons, 121 runs numbered
+[ 309.0s] Les Orres – Crévoux: 26 of 26 lifts matched to OpenStreetMap, 20 with real pylons, 76 runs numbered
+[ 309.8s] Le Dévoluy: 23 of 23 lifts matched to OpenStreetMap, 11 with real pylons, 74 runs numbered
+[ 311.0s] Valberg – Beuil – Roubion: 31 of 31 lifts matched to OpenStreetMap, 11 with real pylons, 135 runs numbered
+[ 311.5s] Les Karellis – Albiez-Montrond: 21 of 21 lifts matched to OpenStreetMap, 11 with real pylons, 50 runs numbered
+[ 311.8s] Auron: 20 of 20 lifts matched to OpenStreetMap, 16 with real pylons, 64 runs numbered
+[ 313.5s] Les 7 Laux: 23 of 23 lifts matched to OpenStreetMap, 12 with real pylons, 95 runs numbered
+[ 314.6s] Peyragudes – Val Louron: 33 of 33 lifts matched to OpenStreetMap, 23 with real pylons, 80 runs numbered
+[ 316.3s] Champsaur (Ancelle – Saint-Léger – Chaillol – Laye): 40 of 40 lifts matched to OpenStreetMap, 26 with real pylons, 67 runs numbered
+[ 316.9s] Puy-Saint-Vincent – Vallouise: 19 of 19 lifts matched to OpenStreetMap, 16 with real pylons, 73 runs numbered
+[ 317.4s] Orcières Merlette – Serre Eyraud: 29 of 29 lifts matched to OpenStreetMap, 18 with real pylons, 62 runs numbered
+[ 318.4s] Grand Tourmalet (La Mongie – Barèges): 29 of 29 lifts matched to OpenStreetMap, 24 with real pylons, 71 runs numbered
+[ 319.1s] Isola 2000: 19 of 20 lifts matched to OpenStreetMap, 16 with real pylons, 59 runs numbered
+[ 319.8s] Le Sauze – Super Sauze: 19 of 19 lifts matched to OpenStreetMap, 16 with real pylons, 51 runs numbered
+[ 320.4s] Ax 3 Domaines: 24 of 24 lifts matched to OpenStreetMap, 16 with real pylons, 44 runs numbered
+[ 322.6s] Chamrousse: 20 of 20 lifts matched to OpenStreetMap, 11 with real pylons, 96 runs numbered
+[ 323.3s] Blanche Serre-Ponçon (Montclar – Chabanon): 20 of 20 lifts matched to OpenStreetMap, 8 with real pylons, 58 runs numbered
+[ 323.7s] Bauges (Les Aillons-Margériaz – Savoie Grand Revard): 21 of 21 lifts matched to OpenStreetMap, 8 with real pylons, 64 runs numbered
+[ 324.1s] Praz de Lys – Sommand: 23 of 25 lifts matched to OpenStreetMap, 15 with real pylons, 67 runs numbered
+[ 324.4s] Le Lioran: 19 of 19 lifts matched to OpenStreetMap, 9 with real pylons, 85 runs numbered
+[ 325.0s] Arêches-Beaufort: 15 of 15 lifts matched to OpenStreetMap, 13 with real pylons, 43 runs numbered
+[ 325.9s] Monts Jura (Crozet – Lélex – Mijoux – La Faucille): 18 of 18 lifts matched to OpenStreetMap, 11 with real pylons, 72 runs numbered
+[ 328.8s] Gourette – Artouste: 20 of 20 lifts matched to OpenStreetMap, 11 with real pylons, 63 runs numbered
+[ 329.6s] Les Rousses – La Serra: 21 of 21 lifts matched to OpenStreetMap, 11 with real pylons, 49 runs numbered
+[ 331.0s] L'Alpe du Grand Serre: 14 of 14 lifts matched to OpenStreetMap, 3 with real pylons, 41 runs numbered
+[ 331.5s] Thollon-les-Mémises – Bernex: 26 of 26 lifts matched to OpenStreetMap, 12 with real pylons, 77 runs numbered
+[ 334.3s] Métabief – Les Fourgs: 20 of 20 lifts matched to OpenStreetMap, 18 with real pylons, 49 runs numbered
+[ 334.5s] Piau-Engaly: 8 of 8 lifts matched to OpenStreetMap, 4 with real pylons, 53 runs numbered
+[ 334.8s] Luchon-Superbagnères: 14 of 14 lifts matched to OpenStreetMap, 11 with real pylons, 65 runs numbered
+[ 338.2s] Guzet-Neige: 14 of 14 lifts matched to OpenStreetMap, 13 with real pylons, 30 runs numbered
+[ 338.5s] Cauterets: 13 of 13 lifts matched to OpenStreetMap, 9 with real pylons, 51 runs numbered
+[ 339.9s] Sainte-Foy Tarentaise: 6 of 6 lifts matched to OpenStreetMap, 4 with real pylons, 49 runs numbered
+[ 340.2s] Porté-Puymorens: 9 of 9 lifts matched to OpenStreetMap, 8 with real pylons, 21 runs numbered
+[ 340.5s] La Pierre Saint-Martin: 13 of 13 lifts matched to OpenStreetMap, 6 with real pylons, 36 runs numbered
+[ 340.8s] Pralognan-la-Vanoise: 12 of 12 lifts matched to OpenStreetMap, 8 with real pylons, 33 runs numbered
+[ 341.8s] Hirmentaz - Les Habères: 19 of 19 lifts matched to OpenStreetMap, 15 with real pylons, 34 runs numbered
+[ 342.1s] Le Collet d'Allevard: 10 of 10 lifts matched to OpenStreetMap, 9 with real pylons, 38 runs numbered
+[ 342.4s] Luz-Ardiden: 8 of 8 lifts matched to OpenStreetMap, 7 with real pylons, 31 runs numbered
+[ 342.8s] Chartreuse (Saint-Pierre – Col de Marcieu – Les Entremonts): 29 of 29 lifts matched to OpenStreetMap, 12 with real pylons, 30 runs numbered
+[ 343.2s] Gréolières-Les-Neiges: 9 of 9 lifts matched to OpenStreetMap, 2 with real pylons, 28 runs numbered
+[ 343.3s] Ascou – Mijanès-Donezan: 12 of 12 lifts matched to OpenStreetMap, 1 with real pylons, 29 runs numbered
+[ 343.5s] Gavarnie-Gèdre: 8 of 8 lifts matched to OpenStreetMap, 4 with real pylons, 30 runs numbered
+[ 343.8s] Bonneval-sur-Arc: 11 of 11 lifts matched to OpenStreetMap, 9 with real pylons, 39 runs numbered
+[ 343.9s] Aubrac (Laguiole – Brameloup – Saint-Urcize): 19 of 19 lifts matched to OpenStreetMap, 0 with real pylons, 35 runs numbered
+[ 344.3s] Col de Rousset: 9 of 10 lifts matched to OpenStreetMap, 7 with real pylons, 30 runs numbered
+[ 344.4s] L'Audibergue: 7 of 7 lifts matched to OpenStreetMap, 3 with real pylons, 24 runs numbered
+[ 344.6s] Mont Ventoux: 10 of 10 lifts matched to OpenStreetMap, 9 with real pylons, 28 runs numbered
+[ 344.7s] Sainte-Anne la Condamine: 5 of 5 lifts matched to OpenStreetMap, 3 with real pylons, 19 runs numbered
+[ 344.9s] Font d'Urle Chaud Clapier: 11 of 11 lifts matched to OpenStreetMap, 1 with real pylons, 22 runs numbered
+[ 345.1s] Les Brasses: 11 of 11 lifts matched to OpenStreetMap, 3 with real pylons, 27 runs numbered
+[ 345.3s] Les Monts d'Olmes: 12 of 12 lifts matched to OpenStreetMap, 1 with real pylons, 19 runs numbered
+[ 345.4s] Le Semnoz: 9 of 9 lifts matched to OpenStreetMap, 2 with real pylons, 23 runs numbered
+[ 346.0s] Mont-Saxonnex – Romme – Le Reposoir: 13 of 13 lifts matched to OpenStreetMap, 5 with real pylons, 9 runs numbered
+[ 346.3s] Lac Blanc – Col des Bagenelles: 11 of 11 lifts matched to OpenStreetMap, 2 with real pylons, 24 runs numbered
+[ 346.6s] Gresse en Vercors: 10 of 10 lifts matched to OpenStreetMap, 5 with real pylons, 19 runs numbered
+[ 346.7s] La Colmiane: 6 of 6 lifts matched to OpenStreetMap, 3 with real pylons, 16 runs numbered
+[ 346.9s] Le Mourtis: 10 of 10 lifts matched to OpenStreetMap, 1 with real pylons, 26 runs numbered
+[ 347.0s] Plateau de Retord – Terre Ronde: 15 of 15 lifts matched to OpenStreetMap, 7 with real pylons, 24 runs numbered
+[ 347.2s] Réallon: 6 of 6 lifts matched to OpenStreetMap, 5 with real pylons, 15 runs numbered
+[ 347.3s] Ballon d'Alsace – La Planche des Belles Filles: 16 of 16 lifts matched to OpenStreetMap, 4 with real pylons, 10 runs numbered
+[ 347.6s] Chalmazel: 8 of 8 lifts matched to OpenStreetMap, 6 with real pylons, 12 runs numbered
+[ 347.7s] Passy Plaine-Joux: 7 of 7 lifts matched to OpenStreetMap, 4 with real pylons, 15 runs numbered
+[ 347.8s] Hautacam: 7 of 7 lifts matched to OpenStreetMap, 3 with real pylons, 23 runs numbered
+[ 348.0s] Prat Peyrot – Mont Aigoual: 12 of 12 lifts matched to OpenStreetMap, 12 with real pylons, 0 runs numbered
+[ 348.1s] Le Bleymard – Mont Lozère: 5 of 5 lifts matched to OpenStreetMap, 0 with real pylons, 10 runs numbered
+[ 348.2s] Corse (Val d'Ese – Ghisoni): 7 of 7 lifts matched to OpenStreetMap, 2 with real pylons, 5 runs numbered
+[ 348.3s] Le Champ du Feu: 10 of 10 lifts matched to OpenStreetMap, 9 with real pylons, 14 runs numbered
+[ 348.4s] Camurac: 5 of 5 lifts matched to OpenStreetMap, 0 with real pylons, 12 runs numbered
+[ 348.4s] Lus la Jarjatte: 4 of 4 lifts matched to OpenStreetMap, 0 with real pylons, 0 runs numbered
+[ 348.5s] Col d'Ornon: 4 of 4 lifts matched to OpenStreetMap, 0 with real pylons, 10 runs numbered
+[ 348.6s] Les Estables: 7 of 7 lifts matched to OpenStreetMap, 6 with real pylons, 10 runs numbered
+[ 348.7s] Mouthe: 4 of 4 lifts matched to OpenStreetMap, 2 with real pylons, 5 runs numbered
+[ 348.7s] lines: 19096, 223230 points
+[ 351.3s] landmarks: eiffelTower, arcDeTriomphe, moulinRouge, montSaintMichel
+[ 352.4s] Les Trois Vallées: 440 stretches of real road, 131.1 km
+[ 354.1s] Les Portes du Soleil: 365 stretches of real road, 142.6 km
+[ 355.4s] Paradiski: 478 stretches of real road, 163.9 km
+[ 357.1s] Megève – Saint-Gervais – Les Contamines (Evasion Mont Blanc): 491 stretches of real road, 100.5 km
+[ 357.6s] Via Lattea (Sestriere – Sauze d'Oulx – Montgenèvre – Pragelato): 195 stretches of real road, 74.0 km
+[ 357.8s] Tignes - Val d'Isère: 110 stretches of real road, 39.0 km
+[ 358.1s] Pra Loup – Val d'Allos: 108 stretches of real road, 55.0 km
+[ 358.8s] Espace Diamant (Les Saisies): 275 stretches of real road, 96.3 km
+[ 359.4s] Haute Maurienne Vanoise (Val Cenis – Aussois – La Norma – Valfréjus): 255 stretches of real road, 86.2 km
+[ 360.0s] Le Grand Massif (Flaine): 272 stretches of real road, 76.7 km
+[ 360.4s] Alpe d'Huez: 183 stretches of real road, 79.8 km
+[ 361.0s] Aravis (La Clusaz – Manigod – Le Grand-Bornand): 87 stretches of real road, 39.1 km
+[ 361.3s] Les Sybelles: 165 stretches of real road, 53.5 km
+[ 362.2s] Serre Chevalier: 307 stretches of real road, 61.6 km
+[ 363.1s] Chamonix Mont-Blanc: 454 stretches of real road, 84.3 km
+[ 363.4s] La Rosière – La Thuile (Espace San Bernardo): 177 stretches of real road, 64.5 km
+[ 363.7s] Les Deux Alpes – La Grave – La Meije: 127 stretches of real road, 45.3 km
+[ 363.9s] Vars – Risoul (La Forêt Blanche): 44 stretches of real road, 19.4 km
+[ 364.1s] Valloire – Valmeinier (Galibier-Thabor): 90 stretches of real road, 30.3 km
+[ 364.5s] Valmorel – Saint-François-Longchamp (Le Grand Domaine): 121 stretches of real road, 49.2 km
+[ 365.5s] Vercors – Quatre Montagnes (Villard-de-Lans – Autrans): 240 stretches of real road, 77.9 km
+[ 366.1s] Neiges Catalanes (Font-Romeu – Les Angles – Cambre d'Aze): 298 stretches of real road, 100.6 km
+[ 366.4s] Queyras: 124 stretches of real road, 49.0 km
+[ 367.7s] Hautes Vosges (La Bresse – Gérardmer – Le Markstein): 492 stretches of real road, 167.2 km
+[ 368.0s] Saint-Lary-Soulan: 113 stretches of real road, 39.3 km
+[ 368.2s] Massif du Sancy (Super-Besse – Le Mont-Dore – Chastreix): 101 stretches of real road, 36.4 km
+[ 368.3s] Les Orres – Crévoux: 40 stretches of real road, 13.9 km
+[ 368.5s] Le Dévoluy: 52 stretches of real road, 18.2 km
+[ 368.7s] Valberg – Beuil – Roubion: 59 stretches of real road, 38.6 km
+[ 368.8s] Les Karellis – Albiez-Montrond: 96 stretches of real road, 37.2 km
+[ 368.9s] Auron: 60 stretches of real road, 24.8 km
+[ 369.0s] Les 7 Laux: 35 stretches of real road, 17.9 km
+[ 369.1s] Peyragudes – Val Louron: 53 stretches of real road, 46.0 km
+[ 369.6s] Champsaur (Ancelle – Saint-Léger – Chaillol – Laye): 186 stretches of real road, 85.0 km
+[ 369.9s] Puy-Saint-Vincent – Vallouise: 89 stretches of real road, 33.1 km
+[ 370.0s] Orcières Merlette – Serre Eyraud: 31 stretches of real road, 12.8 km
+[ 370.1s] Grand Tourmalet (La Mongie – Barèges): 51 stretches of real road, 19.7 km
+[ 370.1s] Isola 2000: 26 stretches of real road, 12.5 km
+[ 370.2s] Le Sauze – Super Sauze: 15 stretches of real road, 10.9 km
+[ 370.4s] Ax 3 Domaines: 94 stretches of real road, 33.2 km
+[ 370.5s] Chamrousse: 47 stretches of real road, 19.9 km
+[ 370.6s] Blanche Serre-Ponçon (Montclar – Chabanon): 37 stretches of real road, 27.6 km
+[ 370.9s] Bauges (Les Aillons-Margériaz – Savoie Grand Revard): 104 stretches of real road, 58.1 km
+[ 371.1s] Praz de Lys – Sommand: 32 stretches of real road, 20.3 km
+[ 371.2s] Le Lioran: 41 stretches of real road, 13.0 km
+[ 371.3s] Arêches-Beaufort: 32 stretches of real road, 16.7 km
+[ 371.6s] Monts Jura (Crozet – Lélex – Mijoux – La Faucille): 97 stretches of real road, 55.0 km
+[ 371.7s] Gourette – Artouste: 39 stretches of real road, 15.9 km
+[ 372.0s] Les Rousses – La Serra: 75 stretches of real road, 36.7 km
+[ 372.1s] L'Alpe du Grand Serre: 38 stretches of real road, 11.5 km
+[ 372.4s] Thollon-les-Mémises – Bernex: 27 stretches of real road, 7.8 km
+[ 372.9s] Métabief – Les Fourgs: 167 stretches of real road, 43.7 km
+[ 372.9s] Piau-Engaly: 10 stretches of real road, 7.7 km
+[ 373.1s] Luchon-Superbagnères: 60 stretches of real road, 21.7 km
+[ 373.2s] Guzet-Neige: 8 stretches of real road, 14.3 km
+[ 373.3s] Cauterets: 28 stretches of real road, 11.3 km
+[ 373.4s] Sainte-Foy Tarentaise: 23 stretches of real road, 13.3 km
+[ 373.5s] Porté-Puymorens: 47 stretches of real road, 16.9 km
+[ 373.5s] La Pierre Saint-Martin: 26 stretches of real road, 11.2 km
+[ 373.6s] Pralognan-la-Vanoise: 23 stretches of real road, 6.9 km
+[ 373.9s] Hirmentaz - Les Habères: 73 stretches of real road, 23.7 km
+[ 373.9s] Le Collet d'Allevard: 15 stretches of real road, 12.4 km
+[ 374.0s] Luz-Ardiden: 5 stretches of real road, 6.0 km
+[ 374.5s] Chartreuse (Saint-Pierre – Col de Marcieu – Les Entremonts): 199 stretches of real road, 80.0 km
+[ 374.5s] Gréolières-Les-Neiges: 3 stretches of real road, 4.3 km
+[ 374.6s] Ascou – Mijanès-Donezan: 11 stretches of real road, 15.1 km
+[ 374.7s] Gavarnie-Gèdre: 22 stretches of real road, 11.4 km
+[ 374.7s] Bonneval-sur-Arc: 17 stretches of real road, 8.4 km
+[ 374.8s] Aubrac (Laguiole – Brameloup – Saint-Urcize): 24 stretches of real road, 48.8 km
+[ 374.9s] Col de Rousset: 16 stretches of real road, 15.9 km
+[ 374.9s] L'Audibergue: 14 stretches of real road, 12.4 km
+[ 375.0s] Mont Ventoux: 33 stretches of real road, 23.7 km
+[ 375.0s] Sainte-Anne la Condamine: 11 stretches of real road, 4.7 km
+[ 375.0s] Font d'Urle Chaud Clapier: 14 stretches of real road, 7.8 km
+[ 375.2s] Les Brasses: 32 stretches of real road, 12.1 km
+[ 375.2s] Les Monts d'Olmes: 3 stretches of real road, 5.4 km
+[ 375.2s] Le Semnoz: 21 stretches of real road, 16.6 km
+[ 375.4s] Mont-Saxonnex – Romme – Le Reposoir: 28 stretches of real road, 29.7 km
+[ 375.5s] Lac Blanc – Col des Bagenelles: 75 stretches of real road, 37.7 km
+[ 375.5s] Gresse en Vercors: 30 stretches of real road, 11.9 km
+[ 375.7s] La Colmiane: 53 stretches of real road, 16.6 km
+[ 375.7s] Le Mourtis: 9 stretches of real road, 11.3 km
+[ 375.9s] Plateau de Retord – Terre Ronde: 88 stretches of real road, 41.2 km
+[ 376.0s] Réallon: 18 stretches of real road, 8.2 km
+[ 376.1s] Ballon d'Alsace – La Planche des Belles Filles: 64 stretches of real road, 29.8 km
+[ 376.2s] Chalmazel: 13 stretches of real road, 7.4 km
+[ 376.2s] Passy Plaine-Joux: 13 stretches of real road, 5.4 km
+[ 376.2s] Hautacam: 1 stretches of real road, 5.7 km
+[ 376.3s] Prat Peyrot – Mont Aigoual: 24 stretches of real road, 10.5 km
+[ 376.3s] Le Bleymard – Mont Lozère: 14 stretches of real road, 6.8 km
+[ 376.3s] Corse (Val d'Ese – Ghisoni): 2 stretches of real road, 3.2 km
+[ 376.4s] Le Champ du Feu: 18 stretches of real road, 10.7 km
+[ 376.4s] Camurac: 1 stretches of real road, 2.7 km
+[ 376.5s] Lus la Jarjatte: 5 stretches of real road, 3.0 km
+[ 376.5s] Col d'Ornon: 22 stretches of real road, 9.3 km
+[ 376.6s] Les Estables: 28 stretches of real road, 12.3 km
+[ 376.7s] Mouthe: 30 stretches of real road, 7.7 km
+[ 425.0s] roads: 40424, 262543 points
+[ 431.6s] trois_vallees: 192 buildings in their real outline (187 with the facade of a photo), 48290 corners, 21870 triangles
+[ 446.0s] Les Trois Vallées: 12251 of 12251 houses placed, 0 trees, 78 snow guns, 3 avalanche barriers, 325 named places
+[ 450.1s] portes_du_soleil: 26 buildings in their real outline (29 with the facade of a photo), 51903 corners, 23521 triangles
+[ 468.1s] Les Portes du Soleil: 18674 of 18674 houses placed, 1 trees, 91 snow guns, 2 avalanche barriers, 546 named places
+[ 470.9s] paradiski: 33 buildings in their real outline (31 with the facade of a photo), 62575 corners, 28203 triangles
+[ 484.7s] Paradiski: 12849 of 12849 houses placed, 0 trees, 45 snow guns, 11 avalanche barriers, 277 named places
+[ 488.1s] evasion_mont_blanc: 24 buildings in their real outline (32 with the facade of a photo), 66525 corners, 29999 triangles
+[ 503.7s] Megève – Saint-Gervais – Les Contamines (Evasion Mont Blanc): 22847 of 22847 houses placed, 0 trees, 55 snow guns, 0 avalanche barriers, 317 named places
+[ 504.4s] via_lattea: 23 buildings in their real outline (20 with the facade of a photo), 70453 corners, 31789 triangles
+[ 509.7s] Via Lattea (Sestriere – Sauze d'Oulx – Montgenèvre – Pragelato): 4790 of 4790 houses placed, 1 trees, 24 snow guns, 2 avalanche barriers, 190 named places
+[ 510.5s] tignes_val_disere: 27 buildings in their real outline (31 with the facade of a photo), 77174 corners, 34774 triangles
+[ 514.5s] Tignes - Val d'Isère: 2173 of 2173 houses placed, 0 trees, 17 snow guns, 4 avalanche barriers, 103 named places
+[ 514.9s] pra_loup: 7 buildings in their real outline (7 with the facade of a photo), 78499 corners, 35371 triangles
+[ 516.5s] Pra Loup – Val d'Allos: 2383 of 2383 houses placed, 0 trees, 95 snow guns, 0 avalanche barriers, 51 named places
+[ 521.8s] Espace Diamant (Les Saisies): 8386 of 8386 houses placed, 1 trees, 9 snow guns, 0 avalanche barriers, 200 named places
+[ 522.6s] haute_maurienne: 10 buildings in their real outline (9 with the facade of a photo), 80073 corners, 36093 triangles
+[ 527.1s] Haute Maurienne Vanoise (Val Cenis – Aussois – La Norma – Valfréjus): 5712 of 5712 houses placed, 0 trees, 21 snow guns, 0 avalanche barriers, 146 named places
+[ 529.2s] grand_massif: 21 buildings in their real outline (17 with the facade of a photo), 94610 corners, 43796 triangles
+[ 541.1s] Le Grand Massif (Flaine): 10135 of 10135 houses placed, 0 trees, 95 snow guns, 7 avalanche barriers, 204 named places
+[ 542.6s] alpe_dhuez: 28 buildings in their real outline (24 with the facade of a photo), 100979 corners, 46653 triangles
+[ 550.7s] Alpe d'Huez: 5566 of 5566 houses placed, 1 trees, 23 snow guns, 0 avalanche barriers, 103 named places
+[ 561.2s] Aravis (La Clusaz – Manigod – Le Grand-Bornand): 7972 of 7972 houses placed, 1 trees, 1 snow guns, 2 avalanche barriers, 163 named places
+[ 562.0s] sybelles: 14 buildings in their real outline (13 with the facade of a photo), 108626 corners, 50794 triangles
+[ 565.9s] Les Sybelles: 3415 of 3415 houses placed, 0 trees, 55 snow guns, 0 avalanche barriers, 108 named places
+[ 568.6s] serre_chevalier: 18 buildings in their real outline (15 with the facade of a photo), 113382 corners, 52968 triangles
+[ 585.3s] Serre Chevalier: 10439 of 10439 houses placed, 1 trees, 115 snow guns, 1 avalanche barriers, 145 named places
+[ 589.5s] chamonix: 25 buildings in their real outline (30 with the facade of a photo), 124409 corners, 58691 triangles
+[ 607.4s] Chamonix Mont-Blanc: 14852 of 14852 houses placed, 0 trees, 13 snow guns, 2 avalanche barriers, 282 named places
+[ 608.6s] la_rosiere: 19 buildings in their real outline (15 with the facade of a photo), 134082 corners, 63794 triangles
+[ 614.6s] La Rosière – La Thuile (Espace San Bernardo): 4290 of 4290 houses placed, 1 trees, 30 snow guns, 0 avalanche barriers, 113 named places
+[ 615.5s] deux_alpes: 27 buildings in their real outline (24 with the facade of a photo), 139331 corners, 66147 triangles
+[ 619.3s] Les Deux Alpes – La Grave – La Meije: 2938 of 2938 houses placed, 0 trees, 22 snow guns, 0 avalanche barriers, 88 named places
+[ 619.7s] vars_risoul: 13 buildings in their real outline (13 with the facade of a photo), 141377 corners, 67067 triangles
+[ 622.0s] Vars – Risoul (La Forêt Blanche): 1384 of 1384 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 37 named places
+[ 625.2s] Valloire – Valmeinier (Galibier-Thabor): 2387 of 2387 houses placed, 0 trees, 127 snow guns, 0 avalanche barriers, 104 named places
+[ 626.0s] valmorel: 4 buildings in their real outline (3 with the facade of a photo), 144312 corners, 68600 triangles
+[ 629.3s] Valmorel – Saint-François-Longchamp (Le Grand Domaine): 2507 of 2507 houses placed, 0 trees, 97 snow guns, 2 avalanche barriers, 71 named places
+[ 631.0s] vercors: 12 buildings in their real outline (8 with the facade of a photo), 147368 corners, 69946 triangles
+[ 641.3s] Vercors – Quatre Montagnes (Villard-de-Lans – Autrans): 7216 of 7216 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 139 named places
+[ 650.3s] Neiges Catalanes (Font-Romeu – Les Angles – Cambre d'Aze): 9487 of 9487 houses placed, 1 trees, 0 snow guns, 0 avalanche barriers, 88 named places
+[ 657.6s] Queyras: 3842 of 3842 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 89 named places
+[ 677.6s] Hautes Vosges (La Bresse – Gérardmer – Le Markstein): 14568 of 14568 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 176 named places
+[ 680.9s] Saint-Lary-Soulan: 2451 of 2451 houses placed, 0 trees, 8 snow guns, 0 avalanche barriers, 60 named places
+[ 683.3s] Massif du Sancy (Super-Besse – Le Mont-Dore – Chastreix): 1977 of 1977 houses placed, 0 trees, 2 snow guns, 0 avalanche barriers, 62 named places
+[ 685.5s] Les Orres – Crévoux: 1164 of 1164 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 46 named places
+[ 686.7s] Le Dévoluy: 1045 of 1045 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 26 named places
+[ 690.2s] Valberg – Beuil – Roubion: 2393 of 2393 houses placed, 0 trees, 66 snow guns, 0 avalanche barriers, 54 named places
+[ 692.0s] Les Karellis – Albiez-Montrond: 1186 of 1186 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 31 named places
+[ 693.1s] Auron: 2115 of 2115 houses placed, 1 trees, 89 snow guns, 2 avalanche barriers, 39 named places
+[ 693.7s] Les 7 Laux: 436 of 436 houses placed, 0 trees, 1 snow guns, 0 avalanche barriers, 21 named places
+[ 695.0s] Peyragudes – Val Louron: 1585 of 1585 houses placed, 0 trees, 5 snow guns, 0 avalanche barriers, 43 named places
+[ 704.9s] Champsaur (Ancelle – Saint-Léger – Chaillol – Laye): 6886 of 6886 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 53 named places
+[ 707.1s] puy_saint_vincent: 5 buildings in their real outline (4 with the facade of a photo), 148094 corners, 70278 triangles
+[ 709.3s] Puy-Saint-Vincent – Vallouise: 2595 of 2595 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 38 named places
+[ 710.2s] Orcières Merlette – Serre Eyraud: 1216 of 1216 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 59 named places
+[ 710.8s] Grand Tourmalet (La Mongie – Barèges): 590 of 590 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 41 named places
+[ 711.1s] Isola 2000: 375 of 375 houses placed, 0 trees, 73 snow guns, 0 avalanche barriers, 14 named places
+[ 712.8s] Le Sauze – Super Sauze: 717 of 717 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 16 named places
+[ 715.8s] Ax 3 Domaines: 2563 of 2563 houses placed, 1 trees, 41 snow guns, 0 avalanche barriers, 48 named places
+[ 716.6s] Chamrousse: 517 of 517 houses placed, 0 trees, 1 snow guns, 0 avalanche barriers, 31 named places
+[ 719.2s] Blanche Serre-Ponçon (Montclar – Chabanon): 2056 of 2056 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 33 named places
+[ 724.2s] Bauges (Les Aillons-Margériaz – Savoie Grand Revard): 3287 of 3287 houses placed, 1 trees, 0 snow guns, 0 avalanche barriers, 63 named places
+[ 726.6s] Praz de Lys – Sommand: 908 of 908 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 39 named places
+[ 727.0s] Le Lioran: 563 of 563 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 25 named places
+[ 727.8s] Arêches-Beaufort: 1316 of 1316 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 46 named places
+[ 730.1s] Monts Jura (Crozet – Lélex – Mijoux – La Faucille): 3277 of 3277 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 66 named places
+[ 730.6s] Gourette – Artouste: 426 of 426 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 32 named places
+[ 731.7s] Les Rousses – La Serra: 1615 of 1615 houses placed, 1 trees, 0 snow guns, 0 avalanche barriers, 28 named places
+[ 732.2s] alpe_grand_serre: 6 buildings in their real outline (6 with the facade of a photo), 148932 corners, 70658 triangles
+[ 732.6s] L'Alpe du Grand Serre: 444 of 444 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 15 named places
+[ 734.2s] Thollon-les-Mémises – Bernex: 2666 of 2666 houses placed, 1 trees, 3 snow guns, 0 avalanche barriers, 62 named places
+[ 741.1s] Métabief – Les Fourgs: 4898 of 4898 houses placed, 0 trees, 1 snow guns, 0 avalanche barriers, 63 named places
+[ 741.4s] Piau-Engaly: 127 of 127 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 10 named places
+[ 744.1s] Luchon-Superbagnères: 3565 of 3565 houses placed, 0 trees, 0 snow guns, 1 avalanche barriers, 42 named places
+[ 745.5s] Guzet-Neige: 830 of 830 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 16 named places
+[ 746.6s] Cauterets: 1477 of 1477 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 48 named places
+[ 747.7s] sainte_foy: 6 buildings in their real outline (6 with the facade of a photo), 149550 corners, 70944 triangles
+[ 748.3s] Sainte-Foy Tarentaise: 1128 of 1128 houses placed, 1 trees, 0 snow guns, 0 avalanche barriers, 24 named places
+[ 748.8s] Porté-Puymorens: 382 of 382 houses placed, 0 trees, 0 snow guns, 3 avalanche barriers, 2 named places
+[ 749.0s] La Pierre Saint-Martin: 160 of 160 houses placed, 0 trees, 14 snow guns, 0 avalanche barriers, 9 named places
+[ 749.5s] Pralognan-la-Vanoise: 941 of 941 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 25 named places
+[ 751.9s] Hirmentaz - Les Habères: 1850 of 1850 houses placed, 1 trees, 7 snow guns, 0 avalanche barriers, 57 named places
+[ 752.6s] Le Collet d'Allevard: 174 of 174 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 9 named places
+[ 752.9s] Luz-Ardiden: 77 of 77 houses placed, 1 trees, 0 snow guns, 0 avalanche barriers, 4 named places
+[ 762.3s] Chartreuse (Saint-Pierre – Col de Marcieu – Les Entremonts): 6625 of 6625 houses placed, 1 trees, 0 snow guns, 0 avalanche barriers, 113 named places
+[ 762.6s] Gréolières-Les-Neiges: 108 of 108 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 4 named places
+[ 762.7s] Ascou – Mijanès-Donezan: 61 of 61 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 4 named places
+[ 763.0s] Gavarnie-Gèdre: 184 of 184 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 21 named places
+[ 763.4s] Bonneval-sur-Arc: 378 of 378 houses placed, 0 trees, 1 snow guns, 6 avalanche barriers, 18 named places
+[ 764.1s] Aubrac (Laguiole – Brameloup – Saint-Urcize): 576 of 576 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 7 named places
+[ 764.2s] col_de_rousset: 7 buildings in their real outline (7 with the facade of a photo), 150520 corners, 71386 triangles
+[ 764.3s] Col de Rousset: 29 of 29 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 9 named places
+[ 765.0s] L'Audibergue: 650 of 650 houses placed, 1 trees, 0 snow guns, 0 avalanche barriers, 6 named places
+[ 765.4s] Mont Ventoux: 240 of 240 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 4 named places
+[ 765.6s] Sainte-Anne la Condamine: 128 of 128 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 6 named places
+[ 765.8s] Font d'Urle Chaud Clapier: 88 of 88 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 4 named places
+[ 769.7s] Les Brasses: 1389 of 1389 houses placed, 0 trees, 3 snow guns, 0 avalanche barriers, 30 named places
+[ 770.0s] Les Monts d'Olmes: 170 of 170 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 4 named places
+[ 770.2s] Le Semnoz: 223 of 223 houses placed, 1 trees, 0 snow guns, 0 avalanche barriers, 6 named places
+[ 773.2s] Mont-Saxonnex – Romme – Le Reposoir: 2310 of 2310 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 24 named places
+[ 774.1s] Lac Blanc – Col des Bagenelles: 918 of 918 houses placed, 1 trees, 0 snow guns, 0 avalanche barriers, 15 named places
+[ 774.7s] Gresse en Vercors: 391 of 391 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 13 named places
+[ 776.8s] La Colmiane: 1727 of 1727 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 9 named places
+[ 777.1s] Le Mourtis: 259 of 259 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 7 named places
+[ 780.2s] Plateau de Retord – Terre Ronde: 2529 of 2529 houses placed, 1 trees, 0 snow guns, 0 avalanche barriers, 27 named places
+[ 780.7s] Réallon: 355 of 355 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 13 named places
+[ 782.7s] Ballon d'Alsace – La Planche des Belles Filles: 1648 of 1648 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 23 named places
+[ 783.0s] Chalmazel: 168 of 168 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 4 named places
+[ 783.5s] passy: 3 buildings in their real outline (3 with the facade of a photo), 150882 corners, 71554 triangles
+[ 783.8s] Passy Plaine-Joux: 492 of 492 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 11 named places
+[ 783.8s] Hautacam: 52 of 52 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 7 named places
+[ 784.0s] Prat Peyrot – Mont Aigoual: 26 of 26 houses placed, 0 trees, 1 snow guns, 0 avalanche barriers, 0 named places
+[ 784.1s] Le Bleymard – Mont Lozère: 66 of 66 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 1 named places
+[ 784.2s] Corse (Val d'Ese – Ghisoni): 55 of 55 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 3 named places
+[ 784.5s] Le Champ du Feu: 158 of 158 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 4 named places
+[ 784.7s] Camurac: 43 of 43 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 3 named places
+[ 784.9s] Lus la Jarjatte: 92 of 92 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 3 named places
+[ 785.1s] col_dornon: 1 buildings in their real outline (1 with the facade of a photo), 150976 corners, 71598 triangles
+[ 785.2s] Col d'Ornon: 135 of 135 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 8 named places
+[ 785.7s] Les Estables: 417 of 417 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 12 named places
+[ 786.4s] Mouthe: 797 of 797 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 3 named places
+[ 786.6s] plain houses: 276528 roofs in 13620 quarters
+[ 786.6s] woods: 97 sites, 6.0 MB
+[ 786.6s] things: aiguilleDuMidi 1, aiguillePercee 1, archDam 1, avalancheFence 48, barn 34, beeHut 1, beehives 15, boat 18, boathouse 7, broadleaf 1627, broadleaf2 813, buoyRed 9, bush 651, campfire 12, caron3200 1, caronTowers 1, churchComtois 24, churchSavoie 204, churchSlate 68, churchSouth 125, conifer 16, conifer2 1627, coniferSnowy 5, cow 316, cyclist 15, deer 41, deuxLacsTop 1, dragPylon 7439, dragStation 3194, ducks 23, faceNordTop 1, fisherman 15, flowerPatch 775, fountain 9, fox 12, glassRound 3, glassWalk 5, hare 12, hayBales 46, haystack 62, hikers 23, horse 31, ibex 62, lakeIsland 6, liftPylon 12055, marmot 46, pecletBase 1, pecletTop 1, pedalo 12, picDuMidi 1, picnicTable 18, pier 7, radarBall 1, roadSign 31, rock 186, roundTower 2, rowBoat 18, sailboat2 18, scarecrow 12, sheep 122, skiJump 2, skiRack 31, sledders 31, snowCannon 1329, snowFort 23, snowGroomer 31, solarFurnace 1, stBernard 23, stationBox 27, stationHood 1564, stationShell 57, stationTram 18, statueMount 1, streetLamp 62, swan 31, tent 18, tramPylon 261, ventouxTower 1, waterLilies 31, wayCross 62, windmillSmall 7
+[ 807.7s] relief: 67% of the planet has more of it than the mesh shows
+[ 807.7s] wrote fr_22k.json 1379874 bytes, fr_22k.bin 41571944 bytes

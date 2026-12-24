@@ -1,0 +1,1345 @@
+{
+ "_about": "What was found by hand about the Three Valleys. Sources: data-sources/research/fr/out/trois_vallees.json",
+ "lifts": {
+  "Télécabine d'Orelle": {
+   "he": "אורל",
+   "colour": "#2c2e33",
+   "station": [
+    "stationBox",
+    "#5c6166"
+   ]
+  },
+  "Télécabine d'Orelle-Caron": {
+   "he": "אורל · קארון",
+   "kind": "gondola",
+   "colour": "#2c2e33",
+   "station": [
+    "stationBox",
+    "#5c6166"
+   ]
+  },
+  "Pointe de la Masse": {
+   "he": "פואנט דה לה מאס",
+   "kind": "gondola",
+   "colour": "#2b2e36",
+   "station": [
+    "stationHood",
+    "#1c1e22"
+   ]
+  },
+  "Plattieres": {
+   "he": "פלאטייר",
+   "colour": "#3b3c40",
+   "station": [
+    "stationHood",
+    "#8a4f2c"
+   ]
+  },
+  "Funitel Péclet": {
+   "he": "פקלה",
+   "kind": "big",
+   "colour": "#1f2a55",
+   "station": [
+    "stationBox",
+    "#3e4a47"
+   ],
+   "pylon": "#eef1f3"
+  },
+  "Grand Fond": {
+   "he": "גראן פון",
+   "kind": "big",
+   "colour": "#e4e6e8",
+   "station": [
+    "stationBox",
+    "#e6e7e6"
+   ],
+   "pylon": "#aab1b6"
+  },
+  "Thorens": {
+   "he": "טורנס",
+   "kind": "big",
+   "colour": "#b8122c",
+   "station": [
+    "stationBox",
+    "#e4e6e6"
+   ]
+  },
+  "Funitel 3 Vallées": {
+   "he": "פוניטל שלושת העמקים",
+   "kind": "big",
+   "colour": "#b8122c",
+   "station": [
+    "stationBox",
+    "#5a4130"
+   ]
+  },
+  "Moraine": {
+   "he": "מורן",
+   "colour": "#3a3d48",
+   "station": [
+    "stationHood",
+    "#2a2c30"
+   ]
+  },
+  "Deux Lacs": {
+   "he": "דה לאק",
+   "colour": "#1f2024",
+   "station": [
+    "stationHood",
+    "#1d2024"
+   ]
+  },
+  "Caron": {
+   "he": "קארון",
+   "colour": "#3c4046",
+   "station": [
+    "stationHood",
+    "#a5622f"
+   ]
+  },
+  "Cairn": {
+   "he": "קרן",
+   "colour": "#3c4046",
+   "station": [
+    "stationHood",
+    "#a5622f"
+   ]
+  },
+  "Cime Caron": {
+   "he": "סים קארון",
+   "kind": "tram",
+   "colour": "#a3182a",
+   "station": [
+    "stationBox",
+    "#8b8f92"
+   ]
+  },
+  "Face Nord": {
+   "he": "פאס נור",
+   "kind": "gondola",
+   "seats": 10,
+   "colour": "#22293a",
+   "station": [
+    "stationBox",
+    "#3a3431"
+   ]
+  },
+  "Saulire": {
+   "he": "סוליר",
+   "kind": "tram",
+   "colour": "#15161a"
+  },
+  "Chenus": {
+   "he": "שנו",
+   "colour": "#1b1c1f",
+   "station": [
+    "stationHood",
+    "#a9672f"
+   ]
+  },
+  "Verdons": {
+   "he": "ורדון",
+   "colour": "#1d2026",
+   "station": [
+    "stationBox",
+    "#d9dbda"
+   ]
+  },
+  "Vizelle": {
+   "he": "ויזל",
+   "colour": "#d8d9da",
+   "station": [
+    "stationHood",
+    "#eceeee"
+   ]
+  },
+  "Praz": {
+   "he": "פרא",
+   "colour": "#26242e",
+   "station": [
+    "stationHood",
+    "#9a5f30"
+   ]
+  },
+  "Grangettes": {
+   "he": "גראנז'ט",
+   "seats": 10,
+   "colour": "#1f2433"
+  },
+  "Ariondaz": {
+   "he": "אריונדה",
+   "seats": 8,
+   "colour": "#3a3242",
+   "station": [
+    "stationHood",
+    "#a9672f"
+   ]
+  },
+  "Jardin Alpin": {
+   "he": "ז'רדן אלפן",
+   "colour": "#e6e7e6",
+   "station": [
+    "stationBox",
+    "#e4e6e6"
+   ]
+  },
+  "Petit Moriond": {
+   "he": "פטי מוריון",
+   "kind": "gondola",
+   "colour": "#4a5260"
+  },
+  "La Tania": {
+   "he": "לה טניה",
+   "seats": 8,
+   "colour": "#45474b"
+  },
+  "Saulire Express 1": {
+   "he": "סוליר אקספרס 1",
+   "colour": "#2c3a4e",
+   "station": [
+    "stationHood",
+    "#6d4a30"
+   ]
+  },
+  "Saulire Express 2": {
+   "he": "סוליר אקספרס 2",
+   "colour": "#2c3a4e",
+   "station": [
+    "stationHood",
+    "#6d4a30"
+   ]
+  },
+  "Tougnète 1": {
+   "he": "טונייט 1",
+   "seats": 6,
+   "colour": "#2e2b2e",
+   "station": [
+    "stationBox",
+    "#8a5a38"
+   ]
+  },
+  "Rhodos 1": {
+   "he": "רודוס 1"
+  },
+  "Rhodos 2": {
+   "he": "רודוס 2"
+  },
+  "Olympe 1": {
+   "he": "אולימפ 1",
+   "colour": "#2a2526"
+  },
+  "Olympe 2": {
+   "he": "אולימפ 2",
+   "colour": "#2a2526"
+  },
+  "Olympe 3": {
+   "he": "אולימפ 3",
+   "colour": "#2a2526"
+  },
+  "Pas du Lac 1": {
+   "he": "פא דו לאק 1",
+   "colour": "#eef0f0",
+   "station": [
+    "stationBox",
+    "#8a5f3c"
+   ]
+  },
+  "Pas du Lac 2": {
+   "he": "פא דו לאק 2",
+   "colour": "#eef0f0",
+   "station": [
+    "stationBox",
+    "#8a5f3c"
+   ]
+  },
+  "Mont Vallon": {
+   "he": "מון ואלון",
+   "colour": "#33363c",
+   "station": [
+    "stationBox",
+    "#8a5f3c"
+   ]
+  },
+  "Côte Brune": {
+   "he": "קוט ברון",
+   "colour": "#2a2c31",
+   "station": [
+    "stationHood",
+    "#1d1f23"
+   ]
+  },
+  "Chalets": {
+   "he": "שאלה",
+   "colour": "#b9bcc0"
+  },
+  "Roc 1": {
+   "he": "רוק 1",
+   "kind": "gondola",
+   "colour": "#3a3d44"
+  },
+  "Bruyères 1": {
+   "he": "ברוייר 1",
+   "colour": "#1f2126",
+   "station": [
+    "stationHood",
+    "#1c1e22"
+   ]
+  },
+  "Bruyères 2": {
+   "he": "ברוייר 2",
+   "colour": "#1f2126",
+   "station": [
+    "stationHood",
+    "#1c1e22"
+   ]
+  },
+  "Croisette": {
+   "he": "קרואזט",
+   "kind": "gondola",
+   "colour": "#e4e6e6"
+  },
+  "Preyerand": {
+   "he": "פריירן",
+   "kind": "tram",
+   "colour": "#5a5a3c"
+  },
+  "Saint Martin 1": {
+   "he": "סן מרטן 1",
+   "colour": "#1f1f22"
+  },
+  "Funiculaire des Tremplins de Courchevel": {
+   "he": "מקפצות הסקי של לה פרא"
+  },
+  "Brelin": {
+   "he": "ברלן"
+  },
+  "La Croisette": {
+   "he": "לה קרואזט"
+  },
+  "Legends": {
+   "he": "לג'נדס",
+   "colour": "#1f6fb5",
+   "station": [
+    "stationHood",
+    "#8a5a3c"
+   ]
+  },
+  "Forêt": {
+   "he": "פורה",
+   "colour": "#4a4d52",
+   "station": [
+    "stationHood",
+    "#9a5f30"
+   ]
+  },
+  "Saint Martin Express": {
+   "he": "סן מרטן אקספרס",
+   "colour": "#2a2b30",
+   "station": [
+    "stationHood",
+    "#3f4247"
+   ]
+  },
+  "Granges": {
+   "he": "גראנז'",
+   "colour": "#2c3038",
+   "station": [
+    "stationHood",
+    "#1f2124"
+   ]
+  },
+  "Mont de la Chambre": {
+   "he": "מון דה לה שאמבר",
+   "colour": "#2a2626",
+   "station": [
+    "stationHood",
+    "#e9ebea"
+   ]
+  },
+  "Roc 2": {
+   "he": "רוק 2",
+   "colour": "#3a4a5c",
+   "station": [
+    "stationHood",
+    "#1f2124"
+   ]
+  },
+  "Tougnète 2": {
+   "he": "טונייט 2",
+   "colour": "#4a4c50",
+   "station": [
+    "stationHood",
+    "#8a4a32"
+   ]
+  },
+  "Aiguille du Fruit": {
+   "he": "אגוי דו פרואי",
+   "station": [
+    "stationHood",
+    "#9a5f30"
+   ]
+  },
+  "Biollay": {
+   "he": "ביולה",
+   "station": [
+    "stationHood",
+    "#9a5f30"
+   ]
+  },
+  "Chapelets": {
+   "he": "שאפלה",
+   "station": [
+    "stationHood",
+    "#9a5f30"
+   ]
+  },
+  "Signal": {
+   "he": "סיניאל",
+   "station": [
+    "stationHood",
+    "#9a5f30"
+   ]
+  },
+  "Plantrey": {
+   "he": "פלאנטרה",
+   "station": [
+    "stationHood",
+    "#9a5f30"
+   ]
+  },
+  "Tovets": {
+   "he": "טובה",
+   "station": [
+    "stationHood",
+    "#a5532a"
+   ]
+  },
+  "Bouc Blanc": {
+   "he": "בוק בלאן",
+   "station": [
+    "stationHood",
+    "#9a5f30"
+   ]
+  },
+  "Roc Mugnier": {
+   "he": "רוק מונייה",
+   "station": [
+    "stationHood",
+    "#9a5f30"
+   ]
+  },
+  "Marmottes": {
+   "he": "מרמוט",
+   "station": [
+    "stationHood",
+    "#dcdedd"
+   ]
+  },
+  "Pralong": {
+   "he": "פראלון",
+   "station": [
+    "stationHood",
+    "#e9ebea"
+   ]
+  },
+  "Suisses": {
+   "he": "סוויס",
+   "station": [
+    "stationHood",
+    "#e9ebea"
+   ]
+  },
+  "Chanrossa": {
+   "he": "שאנרוסה",
+   "station": [
+    "stationHood",
+    "#e9ebea"
+   ]
+  },
+  "Dou des Lanches": {
+   "he": "דו דה לאנש",
+   "station": [
+    "stationHood",
+    "#e9ebea"
+   ]
+  },
+  "Adret": {
+   "he": "אדרה",
+   "station": [
+    "stationHood",
+    "#7d4c2c"
+   ]
+  },
+  "Altiport": {
+   "he": "אלטיפור",
+   "station": [
+    "stationHood",
+    "#a8623a"
+   ]
+  },
+  "Cherferie": {
+   "he": "שרפרי",
+   "station": [
+    "stationHood",
+    "#b0743a"
+   ]
+  },
+  "Dent de Burgin": {
+   "he": "דאן דה בורז'ן",
+   "station": [
+    "stationHood",
+    "#8a4326"
+   ]
+  },
+  "Loze": {
+   "he": "לוז",
+   "station": [
+    "stationHood",
+    "#8f5c34"
+   ]
+  },
+  "Olympic": {
+   "he": "אולימפיק",
+   "station": [
+    "stationHood",
+    "#b0652f"
+   ]
+  },
+  "Bouquetin": {
+   "he": "בוקטן",
+   "station": [
+    "stationHood",
+    "#7a4f30"
+   ]
+  },
+  "Combes": {
+   "he": "קומב",
+   "station": [
+    "stationHood",
+    "#a5622f"
+   ]
+  },
+  "Mures Rouges": {
+   "he": "מור רוז'",
+   "station": [
+    "stationHood",
+    "#e9ebea"
+   ]
+  },
+  "Plan des Mains": {
+   "he": "פלאן דה מן",
+   "station": [
+    "stationHood",
+    "#b5803f"
+   ]
+  },
+  "Roc de Tougne": {
+   "he": "רוק דה טון",
+   "station": [
+    "stationHood",
+    "#9a6a3c"
+   ]
+  },
+  "Becca": {
+   "he": "בקה",
+   "station": [
+    "stationHood",
+    "#e4e6e5"
+   ]
+  },
+  "Bettex": {
+   "he": "בטקס",
+   "station": [
+    "stationHood",
+    "#3f4247"
+   ]
+  },
+  "Doron": {
+   "he": "דורון",
+   "station": [
+    "stationHood",
+    "#e9ebea"
+   ]
+  },
+  "Menuires": {
+   "he": "מנואיר",
+   "station": [
+    "stationHood",
+    "#e9ebea"
+   ]
+  },
+  "Reberty": {
+   "he": "רברטי",
+   "station": [
+    "stationHood",
+    "#1f2124"
+   ]
+  },
+  "Sunny Express": {
+   "he": "סאני אקספרס",
+   "station": [
+    "stationHood",
+    "#4a5058"
+   ]
+  },
+  "Tortollet": {
+   "he": "טורטולה",
+   "station": [
+    "stationHood",
+    "#a3a6a8"
+   ]
+  },
+  "3 Vallées": {
+   "he": "שלושת העמקים",
+   "station": [
+    "stationHood",
+    "#8a6a4c"
+   ]
+  },
+  "Boismint": {
+   "he": "בואמן",
+   "station": [
+    "stationHood",
+    "#e9ebea"
+   ]
+  },
+  "Cascades": {
+   "he": "קסקאד",
+   "station": [
+    "stationHood",
+    "#7a5236"
+   ]
+  },
+  "Lac Blanc": {
+   "he": "לאק בלאן",
+   "station": [
+    "stationHood",
+    "#94653f"
+   ]
+  },
+  "Moutière": {
+   "he": "מוטייר",
+   "station": [
+    "stationHood",
+    "#e9ebea"
+   ]
+  },
+  "Pionniers": {
+   "he": "פיונייה",
+   "station": [
+    "stationHood",
+    "#8a5a38"
+   ]
+  },
+  "Plan de l'Eau": {
+   "he": "פלאן דה לו",
+   "station": [
+    "stationHood",
+    "#8a5a38"
+   ]
+  },
+  "Plein Sud": {
+   "he": "פלן סוד",
+   "station": [
+    "stationHood",
+    "#7a5236"
+   ]
+  },
+  "Portette": {
+   "he": "פורטט",
+   "station": [
+    "stationHood",
+    "#dcdedd"
+   ]
+  },
+  "Peyron": {
+   "he": "פרון",
+   "station": [
+    "stationHood",
+    "#45484c"
+   ]
+  },
+  "Rosaël": {
+   "he": "רוזאל",
+   "station": [
+    "stationHood",
+    "#55595e"
+   ]
+  },
+  "Golf": {
+   "he": "גולף",
+   "station": [
+    "stationHood",
+    "#a5672f"
+   ]
+  },
+  "Bouchet": {
+   "he": "בושה"
+  },
+  "Grandes Combes": {
+   "he": "גראנד קומב"
+  },
+  "Morel": {
+   "he": "מורל"
+  },
+  "Roc Merlet": {
+   "he": "רוק מרלה"
+  },
+  "Pyramides 1": {
+   "he": "פירמיד 1"
+  },
+  "Pyramides 2": {
+   "he": "פירמיד 2"
+  },
+  "Bellecôte": {
+   "he": "בלקוט"
+  },
+  "Loze A": {
+   "he": "לוז א"
+  },
+  "Loze B": {
+   "he": "לוז ב"
+  },
+  "Rocher de l'Ombre": {
+   "he": "רושה דה לומבר"
+  },
+  "Stade": {
+   "he": "סטאד"
+  },
+  "Sources": {
+   "he": "סורס"
+  },
+  "TKD Gros Murger": {
+   "he": "גרו מורז'ה"
+  },
+  "Belvédère": {
+   "he": "בלוודר"
+  },
+  "Teppes": {
+   "he": "טפ"
+  },
+  "Cospillot": {
+   "he": "קוספיו"
+  },
+  "Masse": {
+   "he": "מאס"
+  },
+  "Plateau 1": {
+   "he": "פלאטו 1"
+  },
+  "Plateau 2": {
+   "he": "פלאטו 2"
+  },
+  "Arpasson": {
+   "he": "ארפאסון"
+  },
+  "Stade Tania": {
+   "he": "סטאד טניה"
+  },
+  "Epicea": {
+   "he": "אפיסאה"
+  },
+  "Étoiles": {
+   "he": "אטואל"
+  },
+  "Inuits": {
+   "he": "אינואיט"
+  },
+  "Caves": {
+   "he": "קאב"
+  },
+  "Ferme": {
+   "he": "פרם"
+  },
+  "Petite Bosse": {
+   "he": "פטיט בוס"
+  },
+  "Aigle": {
+   "he": "אגל"
+  },
+  "Village": {
+   "he": "וילאז'"
+  },
+  "Jardin d'Enfants": {
+   "he": "ז'רדן ד'אנפאן"
+  },
+  "Côtes": {
+   "he": "קוט"
+  },
+  "Arolles": {
+   "he": "ארול"
+  },
+  "Roys": {
+   "he": "רואה"
+  },
+  "Mickey": {
+   "he": "מיקי"
+  }
+ },
+ "new_lifts": [
+  {
+   "name": "Châtelet",
+   "he": "שאטלה",
+   "kind": "chair",
+   "seats": 6,
+   "a": [
+    45.35719,
+    6.57989
+   ],
+   "b": [
+    45.3431,
+    6.57875
+   ]
+  },
+  {
+   "name": "Télébenne du Jardin d'Enfants",
+   "he": "ז'רדן ד'אנפאן",
+   "kind": "gondola",
+   "seats": 2,
+   "a": [
+    45.4193,
+    6.63403
+   ],
+   "b": [
+    45.41617,
+    6.63306
+   ],
+   "colour": "#e6e8ea"
+  }
+ ],
+ "walls": [
+  "#7a5a42",
+  "#8a4e2c",
+  "#a5622f",
+  "#5a3526",
+  "#b8ab98",
+  "#e2ddd3",
+  "#9a8f80",
+  "#c9b8a6"
+ ],
+ "roofs": [
+  "#8f9090",
+  "#7b7e82",
+  "#a09c92",
+  "#6a6c70",
+  "#77756f"
+ ],
+ "palettes": [
+  {
+   "name": "Brides-les-Bains",
+   "lat": 45.4527,
+   "lon": 6.5675,
+   "km": 0.8,
+   "walls": [
+    "#e9dcc0",
+    "#ecebea",
+    "#d8cbbb",
+    "#d9b98a",
+    "#c9c4bb"
+   ],
+   "roofs": [
+    "#6b6d70",
+    "#7f8285",
+    "#7a665e"
+   ],
+   "style": "render",
+   "flat": false
+  },
+  {
+   "name": "Saint-Martin-de-Belleville",
+   "lat": 45.3796,
+   "lon": 6.5045,
+   "km": 0.7,
+   "walls": [
+    "#b8ab98",
+    "#d8cbb5",
+    "#9a8f80",
+    "#a8703f",
+    "#7a5236"
+   ],
+   "roofs": [
+    "#8b8d8c",
+    "#6a6c70",
+    "#a09c92"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Méribel",
+   "lat": 45.399,
+   "lon": 6.569,
+   "km": 1.6,
+   "walls": [
+    "#9a6234",
+    "#7d4c2c",
+    "#b0743a",
+    "#8a3b30",
+    "#6b4a32"
+   ],
+   "roofs": [
+    "#77756f",
+    "#8b8983",
+    "#5f5d5a"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Méribel Village",
+   "lat": 45.4165,
+   "lon": 6.5651,
+   "km": 0.5,
+   "walls": [
+    "#a5562f",
+    "#8a4326",
+    "#b0743a",
+    "#e6ddcf"
+   ],
+   "roofs": [
+    "#77756f",
+    "#8b8983"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Méribel-Mottaret",
+   "lat": 45.373,
+   "lon": 6.578,
+   "km": 0.8,
+   "walls": [
+    "#6b4a32",
+    "#8a5a38",
+    "#7a4a30",
+    "#9a6a44"
+   ],
+   "roofs": [
+    "#6f6d69",
+    "#82807b"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Courchevel 1850",
+   "lat": 45.414,
+   "lon": 6.635,
+   "km": 1.2,
+   "walls": [
+    "#7a5a42",
+    "#4a2e22",
+    "#e4e1da",
+    "#a9814f",
+    "#c9b8a6",
+    "#5d4230"
+   ],
+   "roofs": [
+    "#8f9090",
+    "#a5a6a3",
+    "#7a7b7a"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Courchevel Moriond",
+   "lat": 45.4178,
+   "lon": 6.6525,
+   "km": 0.7,
+   "walls": [
+    "#8a4a30",
+    "#e2ddd3",
+    "#7a5236",
+    "#a97a4e"
+   ],
+   "roofs": [
+    "#8f9090",
+    "#7a7b7a",
+    "#a5a6a3"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Courchevel Village",
+   "lat": 45.4222,
+   "lon": 6.6435,
+   "km": 0.6,
+   "walls": [
+    "#7a5a42",
+    "#e2ddd3",
+    "#8a6544"
+   ],
+   "roofs": [
+    "#8f9090",
+    "#7a7b7a"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "La Tania",
+   "lat": 45.4308,
+   "lon": 6.5975,
+   "km": 0.6,
+   "walls": [
+    "#a5562f",
+    "#8a4f2c",
+    "#b0743a"
+   ],
+   "roofs": [
+    "#a09c92",
+    "#8b8983"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "La Tania centre",
+   "lat": 45.4318,
+   "lon": 6.5955,
+   "km": 0.16,
+   "walls": [
+    "#e6e2da",
+    "#8a4f36",
+    "#d9cfc0"
+   ],
+   "roofs": [
+    "#7d7468",
+    "#8b8983"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Val Thorens",
+   "lat": 45.2978,
+   "lon": 6.5815,
+   "km": 1.0,
+   "walls": [
+    "#8a4e2c",
+    "#6b3a26",
+    "#a5622f",
+    "#5a3526",
+    "#b9ab95",
+    "#c99a45"
+   ],
+   "roofs": [
+    "#7b7e82",
+    "#8f9296",
+    "#6a6c70"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Les Menuires Croisette",
+   "lat": 45.3233,
+   "lon": 6.5385,
+   "km": 0.35,
+   "walls": [
+    "#3d4552",
+    "#dcdcd8",
+    "#6b4a3a",
+    "#b9b5ab"
+   ],
+   "roofs": [
+    "#8b8e90",
+    "#75787b",
+    "#c9cccb"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Le Brelin",
+   "lat": 45.326,
+   "lon": 6.541,
+   "km": 0.13,
+   "walls": [
+    "#e9e9e6",
+    "#dcdcd8"
+   ],
+   "roofs": [
+    "#d4d6d5",
+    "#c4c7c7"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Preyerand",
+   "lat": 45.3276,
+   "lon": 6.5357,
+   "km": 0.15,
+   "walls": [
+    "#8f7b66",
+    "#a08b74",
+    "#6f5f52"
+   ],
+   "roofs": [
+    "#a3a8a5",
+    "#b4b0a6"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Reberty - Les Bruyères",
+   "lat": 45.3155,
+   "lon": 6.542,
+   "km": 0.5,
+   "walls": [
+    "#a5622f",
+    "#8a4f2c",
+    "#b5803f",
+    "#7a4a30"
+   ],
+   "roofs": [
+    "#8b8983",
+    "#77756f"
+   ],
+   "style": "timber",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "Val Thorens",
+   "he": "ואל טורנס 2300",
+   "kind": "village",
+   "lat": 45.29791,
+   "lon": 6.58227
+  },
+  {
+   "name": "Les Menuires",
+   "he": "לה מנואיר",
+   "kind": "village",
+   "lat": 45.32427,
+   "lon": 6.5389
+  },
+  {
+   "name": "Courchevel 1850",
+   "he": "קורשבל 1850",
+   "kind": "village",
+   "lat": 45.415,
+   "lon": 6.6346
+  },
+  {
+   "name": "Courchevel Moriond",
+   "he": "קורשבל מוריון 1650",
+   "kind": "village",
+   "lat": 45.41787,
+   "lon": 6.65264
+  },
+  {
+   "name": "Courchevel Le Praz",
+   "he": "קורשבל לה פרא 1300",
+   "kind": "village",
+   "lat": 45.43239,
+   "lon": 6.62467
+  },
+  {
+   "name": "La Tania",
+   "he": "לה טניה",
+   "kind": "village",
+   "lat": 45.4318,
+   "lon": 6.5957
+  },
+  {
+   "name": "Méribel",
+   "he": "מריבל",
+   "kind": "village",
+   "lat": 45.39685,
+   "lon": 6.56665
+  },
+  {
+   "name": "Méribel-Mottaret",
+   "he": "מריבל מוטארה",
+   "kind": "village",
+   "lat": 45.37321,
+   "lon": 6.58037
+  },
+  {
+   "name": "Cime Caron",
+   "he": "סים קארון 3200",
+   "kind": "peak",
+   "lat": 45.26387,
+   "lon": 6.56029
+  },
+  {
+   "name": "La Saulire",
+   "he": "סוליר 2740",
+   "kind": "peak",
+   "lat": 45.3834,
+   "lon": 6.6103
+  },
+  {
+   "name": "Col de la Loze",
+   "he": "קול דה לה לוז",
+   "kind": "landmark",
+   "lat": 45.40762,
+   "lon": 6.60265
+  },
+  {
+   "name": "La Folie Douce Val Thorens",
+   "he": "לה פולי דוס ואל טורנס",
+   "kind": "food",
+   "lat": 45.30492,
+   "lon": 6.58807
+  },
+  {
+   "name": "La Folie Douce Méribel",
+   "he": "לה פולי דוס מריבל",
+   "kind": "food",
+   "lat": 45.38901,
+   "lon": 6.58702
+  },
+  {
+   "name": "Le Rond Point",
+   "he": "לה רון פואן",
+   "kind": "food",
+   "lat": 45.39702,
+   "lon": 6.57494
+  },
+  {
+   "name": "360 Bar",
+   "he": "בר 360",
+   "kind": "food",
+   "lat": 45.28634,
+   "lon": 6.58406
+  },
+  {
+   "name": "Le Bouc Blanc restaurant",
+   "he": "מסעדת בוק בלאן",
+   "kind": "food",
+   "lat": 45.41775,
+   "lon": 6.60847
+  },
+  {
+   "name": "La Bouitte",
+   "he": "לה בואיט",
+   "kind": "food",
+   "lat": 45.36909,
+   "lon": 6.5133
+  },
+  {
+   "name": "Altiport de Courchevel",
+   "he": "שדה התעופה של קורשבל",
+   "kind": "landmark",
+   "lat": 45.39665,
+   "lon": 6.63364
+  },
+  {
+   "name": "Tremplins du Praz",
+   "he": "מקפצות הסקי האולימפיות",
+   "kind": "landmark",
+   "lat": 45.43131,
+   "lon": 6.61597
+  },
+  {
+   "name": "Aquamotion",
+   "he": "אקוומושן",
+   "kind": "landmark",
+   "lat": 45.41649,
+   "lon": 6.64702
+  },
+  {
+   "name": "Le Brelin",
+   "he": "לה ברלן",
+   "kind": "landmark",
+   "lat": 45.32655,
+   "lon": 6.54023
+  },
+  {
+   "name": "Clocher des Menuires",
+   "he": "מגדל הפעמון של לה מנואיר",
+   "kind": "landmark",
+   "lat": 45.32282,
+   "lon": 6.53727
+  },
+  {
+   "name": "Notre-Dame de la Vie",
+   "he": "נוטרדאם דה לה וי",
+   "kind": "landmark",
+   "lat": 45.37323,
+   "lon": 6.50674
+  },
+  {
+   "name": "Lac de Tuéda",
+   "he": "אגם טואדה",
+   "kind": "landmark",
+   "lat": 45.36225,
+   "lon": 6.58703
+  },
+  {
+   "name": "La Bee",
+   "he": "אומגה לה בי",
+   "kind": "landmark",
+   "lat": 45.28229,
+   "lon": 6.57368
+  }
+ ],
+ "he": {
+  "Brides-les-Bains": "בריד לה בן",
+  "La Perriere": "לה פרייר",
+  "Les Allues": "לז אלו",
+  "Orelle": "אורל",
+  "Saint-Martin-de-Belleville": "סן מרטן דה בלוויל",
+  "Bozel": "בוזל",
+  "Courchevel": "קורשבל",
+  "Méribel": "מריבל",
+  "Méribel-les-Allues": "מריבל",
+  "Méribel-Mottaret": "מריבל מוטארה",
+  "Méribel Village": "מריבל וילאז'",
+  "Val Thorens": "ואל טורנס",
+  "Les Menuires": "לה מנואיר",
+  "Les Ménuires": "לה מנואיר",
+  "La Tania": "לה טניה",
+  "Le Praz": "לה פרא",
+  "Saint-Bon-Tarentaise": "סן בון",
+  "Courchevel Moriond": "קורשבל מוריון",
+  "Courchevel Village": "קורשבל וילאז'",
+  "Reberty": "רברטי",
+  "Les Bruyères": "לה ברוייר"
+ },
+ "crowds": [
+  {
+   "lat": 45.3049,
+   "lon": 6.58785,
+   "heading": 90,
+   "w": 0.014,
+   "d": 0.007,
+   "n": 90,
+   "party": true
+  },
+  {
+   "lat": 45.38896,
+   "lon": 6.58676,
+   "heading": 90,
+   "w": 0.018,
+   "d": 0.008,
+   "n": 90,
+   "party": true
+  },
+  {
+   "lat": 45.39683,
+   "lon": 6.57486,
+   "heading": 0,
+   "w": 0.007,
+   "d": 0.01,
+   "n": 60,
+   "party": true
+  },
+  {
+   "lat": 45.28642,
+   "lon": 6.58389,
+   "heading": 140,
+   "w": 0.01,
+   "d": 0.008,
+   "n": 60,
+   "party": true
+  }
+ ]
+}

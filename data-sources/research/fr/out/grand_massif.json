@@ -1,0 +1,282 @@
+{
+ "key": "grand_massif",
+ "status": "open",
+ "status_note": "season 2026/27: 19/12/2026 to 11/04/2027 by the official site; Sixt-Salvagny to 07/03/2027; the piste map of December 2026 shows every sector open",
+ "official_km": 265,
+ "official_lifts": 62,
+ "map_errors": [
+  "Drag 'Bois' (46.00300,6.69137 - 45.99622,6.69305) is out of service since 2025 and is not on the piste map of December 2026 (https://www.remontees-mecaniques.net/bdd/reportage-1760.html)",
+  "Grandes Platières: the dossier says 2080 seats (that is the capacity per hour); the cabins take 16 (https://www.remontees-mecaniques.net/bdd/reportage-4332.html)",
+  "The carpet called 'Molliets' in the dossier (46.02128,6.67237 - 46.02162,6.67357) is officially 'Louveteau' (https://www.grand-massif.com/content/uploads/2026/12/Grand_Massif_Plan_2.pdf); the unnamed carpet at Les Carroz (46.02364,6.63949 - 46.02300,6.64038) stands on the aerial photo but has no name in the official list",
+  "The piste map also shows a rope tow 'Télécorde de l'Airon' near the Oasis, not in the dossier; its place was not found on the aerial photo",
+  "The stopped 4-seat chair 'Chariande 2' (46.04942,6.70118 - 46.03520,6.69681) is missing; stations and pylons still stand (https://www.remontees-mecaniques.net/bdd/reportage-2966.html)"
+ ],
+ "signature": [
+  "Le Boqueteau by Dubuffet, 46.00497,6.69397, about 8 m high: seven flat-crowned trees, white with thick black lines",
+  "Tête de femme by Picasso, 46.00452,6.69491, 12 m high: flat folded head 5 x 4 m, white with black lines, orange eyes, brown hair panel, on a black-white banded post",
+  "Trois Hexagones by Vasarely, 46.00541,6.69293, about 5 m high: three stacked cubes, red / blue / yellow / black enamel",
+  "White lattice towers of the Grandes Platières double-rope gondola (7 towers, up to some 45 m, between 46.00418,6.69648 and 45.98473,6.72214): the widest X-braced masts of the resort",
+  "The concrete slabs of Flaine Forum by Marcel Breuer (46.0052,6.6935): 8-10 floors, flat roofs, beige diamond-point panels, on three terraces joined by two inclined lifts",
+  "Désert de Platé (45.9818,6.7290): bare pale-grey limestone pavement behind the top station at 2480 m"
+ ],
+ "facts": [
+  {
+   "about": "season 2026/27",
+   "what": "opening period 19/12/2026 to 11/04/2027 (Grand Massif); Sixt-Salvagny 19/12/2026 to 07/03/2027",
+   "seen": "text",
+   "url": "https://www.grand-massif.com/en/domaine-skiable/le-grand-massif-samoens/"
+  },
+  {
+   "about": "piste map December 2026",
+   "what": "all lifts of the dossier are on it except the drag Bois; names of viewpoints, fun zones, night skiing, rail sledge at Les Carroz",
+   "seen": "photo",
+   "url": "https://www.grand-massif.com/content/uploads/2026/12/Grand_Massif_Plan_2.pdf"
+  },
+  {
+   "about": "Grandes Platières",
+   "what": "double mono-cable (DMC, two haul ropes), 33 Sigma Diamond cabins of 16 (10 seated), since summer 2012: silver frame, black glass, 'flaine'; white lattice towers of the cable car of 1967; top station a dark brown metal box with a big window 'flaine'",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-4332.html"
+  },
+  {
+   "about": "Aup de Véran",
+   "what": "8-seat Poma gondola, silver cabins with dark glass and 'flaine'; grey metal station box with black lettering",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6647.html"
+  },
+  {
+   "about": "Grand Massif Express",
+   "what": "8-seat Poma, white-silver cabins with a red Samoëns logo; bottom station a red-brown timber hall on stone; top station under a brown tin hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-263.html"
+  },
+  {
+   "about": "Vercland",
+   "what": "new in 2020 (Doppelmayr D-Line), 10 seats, anthracite / dark blue cabins, black tin hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-9120.html"
+  },
+  {
+   "about": "Morillon",
+   "what": "Poma 1985, 10 seats, white lower body, yellowish glass, 'Morillon Grand Massif' (photos of 2008)",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-1617.html"
+  },
+  {
+   "about": "Kédeuze",
+   "what": "8-seat Poma, black-grey cabins with silver doors and 'les Carroz', anthracite metal stations",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6215.html"
+  },
+  {
+   "about": "Télébenne de Flaine Supérieur",
+   "what": "open two-person baskets, white boxes; concrete bottom station beside Aldébaran",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6221.html"
+  },
+  {
+   "about": "Gron",
+   "what": "6-seat detachable since December 2025, built from the Mouscades chairlift of Saint-Lary; replaces the fixed 4-seat",
+   "seen": "text",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-9430.html"
+  },
+  {
+   "about": "Bois",
+   "what": "out of service since 2025 (steep drag of 1970), absent from the piste map of December 2026; whether the line was taken down was not found",
+   "seen": "text",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-1760.html"
+  },
+  {
+   "about": "Sairon",
+   "what": "6-seat detachable (Poma, replaced the 4-seat)",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-9005.html"
+  },
+  {
+   "about": "Oratoire cable gondola, Samoëns 1600",
+   "what": "2 x 10 seat shuttle gondola, taken away in 2016 (not in the dossier, correct)",
+   "seen": "text",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5876.html"
+  },
+  {
+   "about": "chairs of the domain",
+   "what": "none has a bubble on the photographs: grey chairs, black or coloured seats",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-42.html"
+  },
+  {
+   "about": "Demoiselles",
+   "what": "fixed 6-seat with white-red Doppelmayr stations",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6233.html"
+  },
+  {
+   "about": "Flaine Forum facades",
+   "what": "beige raw concrete, diamond-point panels on the long slab with the flags, black balconies on Aldébaran",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Flaine_Forum.jpg"
+  },
+  {
+   "about": "Cassiopée / Les Lindars",
+   "what": "diamond-point concrete facade, brown window frames",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Flaine_(51418811174).jpg"
+  },
+  {
+   "about": "Bételgeuse / Hôtel Le Flaine",
+   "what": "concrete slab with balconies at the west end of the square; both are listed monuments",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Forum_@_Flaine_(51419031115).jpg"
+  },
+  {
+   "about": "Le Centaure",
+   "what": "curved residence, white balcony bands, red-brown wood behind",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:CGH_Le_Centaure_Flaine.jpg"
+  },
+  {
+   "about": "Alhéna",
+   "what": "white-grey residence and hotel above the Front de Neige, opened December 2023",
+   "seen": "photo",
+   "url": "https://flaine.com/en/?p=8520"
+  },
+  {
+   "about": "Flaine Forêt facades",
+   "what": "white concrete, black balconies",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Flaine_Forêt_@_Flaine_(51418308838).jpg"
+  },
+  {
+   "about": "Hameau de Flaine",
+   "what": "small houses in red, yellow, ochre, blue, cream and white under grey sheet roofs",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Hameau_de_Flaine,_view_east,_2011.jpg"
+  },
+  {
+   "about": "Les Terrasses d'Eos, Montsoleil",
+   "what": "dark red timber residence on a light stone base",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Flaine_Montsoleil_by_the_D106,_2011.jpg"
+  },
+  {
+   "about": "Le Boqueteau",
+   "what": "white and black painted trees of Dubuffet on the Forum",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Dubuffet_@_Flaine_(51418050136).jpg"
+  },
+  {
+   "about": "Tête de femme",
+   "what": "Picasso, 12 x 5.2 x 4 m, white face with orange eyes on a black and white post",
+   "seen": "photo",
+   "url": "https://www.centrepompidou.fr/en/ressources/oeuvre/cxAXxqE"
+  },
+  {
+   "about": "Trois Hexagones",
+   "what": "Vasarely, enamelled cubes in red, blue, yellow and black, about 5 m",
+   "seen": "photo",
+   "url": "https://www.flaine.com/en/?p=8736"
+  },
+  {
+   "about": "Samoëns church",
+   "what": "light stone tower with clock and a low pyramid roof",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Eglise_de_Samoens.jpg"
+  },
+  {
+   "about": "Morillon church",
+   "what": "dark stone tower with an onion cap, ivy on the nave",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Morillon_-_église.JPG"
+  },
+  {
+   "about": "Sixt church",
+   "what": "grey rendered, two bulbs and a spire in dark shingle",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Église_Sainte-Madeleine_de_Sixt-Fer-à-Cheval_(juillet_2023).JPG"
+  },
+  {
+   "about": "Arâches church and mairie",
+   "what": "ochre tower with green tin pyramid; pale house with a dark wooden gable",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Arâches-la-Frasse_-_Église_d'Arâches-001.JPG"
+  },
+  {
+   "about": "Mairie de Morillon",
+   "what": "orange house with green shutters",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Morillon_-_Mairie.JPG"
+  },
+  {
+   "about": "L'Igloo",
+   "what": "red-brown timber chalet with a red awning",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Restaurant_refuge_L'Igloo,_Morillon,_2008.jpg"
+  },
+  {
+   "about": "Morillon Les Esserts",
+   "what": "orange-red and cream residences of 4-7 floors",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Morillon_les_Esserts_from_the_slopes,_2014.jpg"
+  },
+  {
+   "about": "Club Med",
+   "what": "stepped blocks in light wood, flat red-brown roofs (aerial photo), seen from the Damoiseaux chair",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-865.html"
+  },
+  {
+   "about": "Bois",
+   "what": "second source: 'Téleski du Bois : fermé toute la saison' (plan of November 2025); also absent from the official lift list of 16/12/2026",
+   "seen": "page",
+   "url": "https://www.grand-massif.com/content/uploads/2025/11/Plan-sobriete-1.pdf"
+  },
+  {
+   "about": "Chariande 2",
+   "what": "fixed 4-seat Gimar of 1988, stopped since 2021 after a landslide, chairs taken off in July 2022; stations and pylons stand on the aerial photo",
+   "seen": "page",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2966.html"
+  },
+  {
+   "about": "Chariande 2",
+   "what": "in the official lift list of 16/12/2026 and marked closed",
+   "seen": "page",
+   "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=grand-massif&lang=fr&isSoir=false"
+  },
+  {
+   "about": "Chariande 2",
+   "what": "reopening is only planned",
+   "seen": "page",
+   "url": "https://www.resilience-grand-massif.com/pages/chapitres/3_1_2.php"
+  },
+  {
+   "about": "official lift names",
+   "what": "Louveteau is the carpet at Les Molliets; Télécorde de l'Airon; Grands Vans; Les Esserts",
+   "seen": "page",
+   "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=grand-massif&lang=fr&isSoir=false"
+  },
+  {
+   "about": "Residences above Chariande, Samoëns 1600",
+   "what": "7 storeys; cream lower part and red-brown wood above on the east one, tan-brown wood on the west one",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6071.html"
+  },
+  {
+   "about": "Club Med",
+   "what": "tan wood above light lower storeys",
+   "seen": "photo",
+   "url": "https://www.voyages-d-affaires.com/wp-content/uploads/2017/12/Exterieur-club-med-samoens.jpg"
+  },
+  {
+   "about": "Terminal Neige Totem",
+   "what": "low concrete block with rows of windows on a grey stone base",
+   "seen": "photo",
+   "url": "https://www.yonder.fr/hotels/openings/a-flaine-l-ouverture-de-terminal-neige-totem-l-hotel-de-montagne-nouvelle-generation"
+  },
+  {
+   "about": "Bételgeuse / Hôtel Le Flaine",
+   "what": "storeys counted on the photo: 6 and 7",
+   "seen": "photo",
+   "url": "https://www.lightzoomlumiere.fr/realisation/bauhaus-de-flaine-avec-marcel-breuer-et-oeuvres-dart-a-ciel-ouvert/"
+  }
+ ]
+}

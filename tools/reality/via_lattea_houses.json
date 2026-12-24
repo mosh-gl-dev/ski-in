@@ -1,0 +1,332 @@
+{
+ "_about": "Houses of the Via Lattea whose front was seen on photos. Sources: data-sources/research/it/out/via_lattea.json",
+ "houses": [
+  {
+   "name": "Torre Bianca (Grand Hotel Duchi d'Aosta)",
+   "lat": 44.95582,
+   "lon": 6.87682,
+   "floors": 17,
+   "wall": "#e9e8e3",
+   "roof": "flat",
+   "roofc": "#b9b2a4",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Torre Rossa",
+   "lat": 44.95598,
+   "lon": 6.87904,
+   "floors": 13,
+   "wall": "#b3703f",
+   "roof": "flat",
+   "roofc": "#6a625c",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Villaggio degli Atleti",
+   "lat": 44.9555,
+   "lon": 6.87522,
+   "floors": 5,
+   "wall": "#e8e8e4",
+   "roof": "flat",
+   "roofc": "#55585c",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Villaggio Olimpico 1",
+   "lat": 44.955385,
+   "lon": 6.873811,
+   "floors": 3,
+   "wall": "#7fc4b4",
+   "roof": "flat",
+   "roofc": "#7a6a60",
+   "style": "glass",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Villaggio Olimpico 2",
+   "lat": 44.955042,
+   "lon": 6.874361,
+   "floors": 3,
+   "wall": "#7fc4b4",
+   "roof": "flat",
+   "roofc": "#7a6a60",
+   "style": "glass",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Villaggio Olimpico 3",
+   "lat": 44.954799,
+   "lon": 6.87499,
+   "floors": 3,
+   "wall": "#7fc4b4",
+   "roof": "flat",
+   "roofc": "#7a6a60",
+   "style": "glass",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Grand Hotel Principi di Piemonte",
+   "lat": 44.95035,
+   "lon": 6.8741,
+   "floors": 8,
+   "wall": "#cdb898",
+   "roof": "hip",
+   "roofc": "#4c4d50",
+   "style": "balcony",
+   "tower": "spire",
+   "bays": 0
+  },
+  {
+   "name": "Nest (formerly Shackleton Mountain Resort)",
+   "lat": 44.958198,
+   "lon": 6.875599,
+   "floors": 5,
+   "wall": "#9a8468",
+   "roof": "flat",
+   "roofc": "#6d7c86",
+   "style": "glass",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Grand Hotel Sestriere",
+   "lat": 44.958833,
+   "lon": 6.877,
+   "floors": 6,
+   "wall": "#5f4536",
+   "roof": "flat",
+   "roofc": "#7d7f80",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Grand Hotel La Torre",
+   "lat": 45.0288,
+   "lon": 6.8579,
+   "floors": 10,
+   "wall": "#e8ebea",
+   "roof": "flat",
+   "roofc": "#c8d0d2",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "White tower block of Sauze centre",
+   "lat": 45.0269,
+   "lon": 6.85984,
+   "floors": 10,
+   "wall": "#e9e6df",
+   "roof": "flat",
+   "roofc": "#d8dad8",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hotel Splendid",
+   "lat": 45.026724,
+   "lon": 6.86431,
+   "floors": 5,
+   "wall": "#e9e6df",
+   "roof": "gable",
+   "roofc": "#6c6560",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hotel K2",
+   "lat": 45.02705,
+   "lon": 6.857825,
+   "floors": 6,
+   "wall": "#e8e8e0",
+   "roof": "gable",
+   "roofc": "#6c6560",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "CGH Le Napoléon",
+   "lat": 44.93164,
+   "lon": 6.72505,
+   "floors": 5,
+   "wall": "#b98a55",
+   "roof": "gable",
+   "roofc": "#7d7f80",
+   "style": "balcony",
+   "tower": null,
+   "bays": 3
+  },
+  {
+   "name": "MMV Le Hameau des Airelles",
+   "lat": 44.9349,
+   "lon": 6.73011,
+   "floors": 5,
+   "wall": "#8a5a36",
+   "roof": "gable",
+   "roofc": "#5f5c58",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "CGH Le Chalet des Dolines",
+   "lat": 44.93468,
+   "lon": 6.72862,
+   "floors": 5,
+   "wall": "#b8874f",
+   "roof": "gable",
+   "roofc": "#7d7f80",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hôtel Valérie",
+   "lat": 44.931462,
+   "lon": 6.72305,
+   "floors": 4,
+   "wall": "#e0c896",
+   "roof": "gable",
+   "roofc": "#6b6f74",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "VTF Le Grand Hôtel",
+   "lat": 44.931568,
+   "lon": 6.71867,
+   "floors": 5,
+   "wall": "#ece4d6",
+   "roof": "hip",
+   "roofc": "#8f9aa5",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Chalet Saint-Bernard",
+   "lat": 44.931266,
+   "lon": 6.723427,
+   "floors": 4,
+   "wall": "#d3bda0",
+   "roof": "gable",
+   "roofc": "#6b6f74",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Les Terrasses du Chalvet",
+   "lat": 44.940417,
+   "lon": 6.720978,
+   "floors": 2,
+   "wall": "#a8662f",
+   "roof": "gable",
+   "roofc": "#6c6560",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "La Baita Colle Bercia",
+   "lat": 44.920441,
+   "lon": 6.779104,
+   "floors": 2,
+   "wall": "#3f2d22",
+   "roof": "gable",
+   "roofc": "#5b5552",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Club Med Pragelato",
+   "lat": 44.98903,
+   "lon": 6.918684,
+   "floors": 3,
+   "wall": "#e0c078",
+   "roof": "gable",
+   "roofc": "#6c6560",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "San Giovanni Battista, Sauze d'Oulx",
+   "church": true,
+   "lat": 45.026788,
+   "lon": 6.8566,
+   "wall": "#8d8a83",
+   "roofc": "#75726d",
+   "eaves": 8,
+   "pitch": 0.6,
+   "towers": [
+    {
+     "w": 5,
+     "h": 17,
+     "cap": "spire",
+     "caph": 10,
+     "capc": "#86837c",
+     "lat": 45.026823,
+     "lon": 6.856609
+    }
+   ]
+  },
+  {
+   "name": "Église Saint-Maurice, Montgenèvre",
+   "church": true,
+   "lat": 44.931203,
+   "lon": 6.722957,
+   "wall": "#a8835c",
+   "roofc": "#5b5552",
+   "eaves": 7,
+   "pitch": 0.8,
+   "towers": [
+    {
+     "w": 5,
+     "h": 16,
+     "cap": "spire",
+     "caph": 9,
+     "capc": "#a58a5c",
+     "lat": 44.931256,
+     "lon": 6.723032
+    }
+   ]
+  },
+  {
+   "name": "Santa Maria Assunta, Pragelato",
+   "church": true,
+   "lat": 45.015954,
+   "lon": 6.941011,
+   "wall": "#b8aa8a",
+   "roofc": "#a09c94",
+   "eaves": 9,
+   "pitch": 0.6,
+   "towers": [
+    {
+     "w": 4.5,
+     "h": 16,
+     "cap": "pyramid",
+     "caph": 1.5,
+     "capc": "#6a655e",
+     "lat": 45.015818,
+     "lon": 6.941123
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "key": "ala_di_stura",
+ "id": "6d7b2485b34c",
+ "title": "Ala di Stura",
+ "he": "אלה די סטורה",
+ "km": 5.3,
+ "also": [],
+ "villages": [],
+ "web": "https://www.aladisturaski.it/",
+ "middle": [
+  45.30398,
+  7.31078
+ ],
+ "heights_m": [
+  1000.1,
+  1888.5
+ ],
+ "box": {
+  "south": 45.2956,
+  "north": 45.3124,
+  "west": 7.3023,
+  "east": 7.3193
+ },
+ "lifts": [
+  {
+   "name": "Pian Belfè - Punta Karfen",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1152,
+   "from_m": 1406,
+   "to_m": 1885,
+   "a": [
+    45.30408,
+    7.31084
+   ],
+   "b": [
+    45.29556,
+    7.30247
+   ]
+  },
+  {
+   "name": "Ala - Pian Belfè",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1010,
+   "from_m": 1006,
+   "to_m": 1420,
+   "a": [
+    45.3124,
+    7.30967
+   ],
+   "b": [
+    45.30341,
+    7.31141
+   ]
+  },
+  {
+   "name": "Belfè 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 441,
+   "from_m": 1292,
+   "to_m": 1423,
+   "a": [
+    45.30411,
+    7.31712
+   ],
+   "b": [
+    45.30264,
+    7.31189
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 110,
+   "from_m": 1435,
+   "to_m": 1455,
+   "a": [
+    45.30258,
+    7.31093
+   ],
+   "b": [
+    45.3016,
+    7.31106
+   ]
+  }
+ ],
+ "runs": []
+}

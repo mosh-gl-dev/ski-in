@@ -1,0 +1,105 @@
+{
+ "key": "etna",
+ "status": "partly",
+ "status_note": "season 2026/27: not begun on 14 Dec 2026 for want of snow (0 of 5 lifts, 5 cm). Only the north side (Linguaglossa - Piano Provenzana) is a ski resort now; last winter 31 Jan - 12 Apr 2026. The ski resort of Nicolosi / Etna Sud is shut since 2017: there only the gondola runs, for walkers and snowcat trips",
+ "official_km": 10.3,
+ "official_lifts": 5,
+ "map_errors": [
+  "Etna Sud: the three drags and the 2-seat chair are shown as operating, the ski area is closed since 2017 (etnasci.it); written as closed. The chair may carry walkers in summer: not checked",
+  "Etna Nord also has a carpet (the bulletin counts 5 lifts, tickets for a 'tapis roulant'), missing in the dossier; its ends were not found",
+  "Dossier title / km mix both sides; official_km is of the north side only (6.3 km more on the closed south side)"
+ ],
+ "signature": [
+  "Black ground: lava flows of 2001-2002 around both bases, 37.7005,14.9985 and 37.7985,15.0370; at Piano Provenzana the flow stops at the edge of the car park, with bleached dead pines standing in it",
+  "Crateri Silvestri, 37.70129,15.00475 (2001 m) and 37.69763,15.00503 (1886 m): two round red-brown and black cinder cones with walkers on the rim, 400 m from the gondola",
+  "Rifugio Sapienza, 37.70062,14.99835: long brick-coloured house with a row of pointed dormers, black lava-stone pillars, orange signs and white letters RIFUGIO SAPIENZA",
+  "Gondola of 2021 from 37.70105,14.99897: dark-green towers and near-black cabins over bare black cinder",
+  "Smoking summit above everything, 37.755,14.995, about 3400 m, dark with white ribs of snow; from the pistes of the north side the sea is in view"
+ ],
+ "facts": [
+  {
+   "about": "Etna Sud",
+   "what": "ski resort not operating since 2017",
+   "seen": "text",
+   "url": "https://www.etnasci.it/localita/nicolosi-etna-sud/ski-area-etna-sud"
+  },
+  {
+   "about": "Seggiovia Monti Silvestri - Capannina",
+   "what": "part of the ski area of Etna Sud, shut since 2017; the bulletin of Dec 2026 counts only one lift (the gondola) there",
+   "seen": "text",
+   "url": "https://www.etnasci.it/localita/k2/bollettino-neve"
+  },
+  {
+   "about": "sciovia Piano dell'Omino - Piccolo Rifugio",
+   "what": "part of the ski area of Etna Sud, shut since 2017; the bulletin of Dec 2026 counts only one lift (the gondola) there",
+   "seen": "text",
+   "url": "https://www.etnasci.it/localita/k2/bollettino-neve"
+  },
+  {
+   "about": "sciovia Piano dell'Omino - Capannina",
+   "what": "part of the ski area of Etna Sud, shut since 2017; the bulletin of Dec 2026 counts only one lift (the gondola) there",
+   "seen": "text",
+   "url": "https://www.etnasci.it/localita/k2/bollettino-neve"
+  },
+  {
+   "about": "sciovia Piccolo Rifugio - Montagnola",
+   "what": "part of the ski area of Etna Sud, shut since 2017; the bulletin of Dec 2026 counts only one lift (the gondola) there",
+   "seen": "text",
+   "url": "https://www.etnasci.it/localita/k2/bollettino-neve"
+  },
+  {
+   "about": "Etna",
+   "what": "bulletin of 14 Dec 2026: 0 of 5 lifts, 5 cm; season 2025/26 from 31.1 to 12.4.2026; Etna Sud shut since 2017",
+   "seen": "text",
+   "url": "https://www.etnasci.it/localita/k2/bollettino-neve"
+  },
+  {
+   "about": "Pouchoz-Tanaurpi",
+   "what": "4-seat detachable chair with wind cover, rebuilt after the eruption of 2002",
+   "seen": "text",
+   "url": "https://www.etnasci.it/localita/etna-nord/ski-area-etna-nord"
+  },
+  {
+   "about": "Funivia Rifugio Sapienza - Montagnola",
+   "what": "near-black cabins, dark green towers (photo of Aug 2023)",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Smoke_ring_above_Mount_Etna.jpg"
+  },
+  {
+   "about": "Funivia Rifugio Sapienza - Montagnola",
+   "what": "Leitner, 2021, 6 seats",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/etna-south-nicolosi/ski-lifts/"
+  },
+  {
+   "about": "Rifugio Sapienza",
+   "what": "brick-coloured render, dormers, lava pillars, orange signs",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Mount_Etna_-_Rifugio_Sapienza.jpg"
+  },
+  {
+   "about": "Stazione Funivia dell'Etna",
+   "what": "white gabled hall behind the refuge",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Rifugio_Sapienza_-_panoramio.jpg"
+  },
+  {
+   "about": "Crateri Silvestri",
+   "what": "red-brown and black cones",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Sicily_Mount_Etna_04.jpg"
+  },
+  {
+   "about": "Piano Provenzana",
+   "what": "lava at the edge of the car park, dead pines, wooden fence",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Lava_a_Piano_Provenzana_02.jpg"
+  },
+  {
+   "about": "Etna",
+   "what": "summit 3403 m in September 2024; Piano Provenzana destroyed in 2002",
+   "seen": "text",
+   "url": "https://en.wikipedia.org/wiki/Mount_Etna"
+  }
+ ]
+}

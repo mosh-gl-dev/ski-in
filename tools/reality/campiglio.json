@@ -1,0 +1,826 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/it/out/campiglio.json",
+ "lifts": {
+  "Grostè 1 express": {
+   "he": "גרוסטה 1",
+   "colour": "#e6e8e7"
+  },
+  "Grostè 2 express": {
+   "he": "גרוסטה 2",
+   "colour": "#e6e8e7"
+  },
+  "Daolasa 1": {
+   "he": "דאולזה 1",
+   "colour": "#4b4e52",
+   "station": [
+    "stationHood",
+    "#8c3a2e"
+   ]
+  },
+  "Daolasa 2": {
+   "he": "דאולזה 2",
+   "colour": "#4b4e52"
+  },
+  "Fortini Express": {
+   "he": "פורטיני אקספרס",
+   "colour": "#3b4047",
+   "station": [
+    "stationBox",
+    "#cfd2d4"
+   ]
+  },
+  "Pinzolo Campiglio express I": {
+   "he": "פינצולו – קמפיליו אקספרס 1",
+   "colour": "#24262b",
+   "station": [
+    "stationHood",
+    "#e4e7ea"
+   ],
+   "seats": 8
+  },
+  "Pinzolo Campiglio express II": {
+   "he": "פינצולו – קמפיליו אקספרס 2",
+   "colour": "#24262b",
+   "station": [
+    "stationHood",
+    "#e4e7ea"
+   ],
+   "seats": 8
+  },
+  "Pinzolo Campiglio express III": {
+   "he": "פינצולו – קמפיליו אקספרס 3",
+   "colour": "#24262b",
+   "station": [
+    "stationHood",
+    "#e4e7ea"
+   ],
+   "seats": 8
+  },
+  "Tulot - Malga Cioca": {
+   "he": "טולוט – מלגה צ'וקה",
+   "colour": "#24272b",
+   "station": [
+    "stationHood",
+    "#e8eaea"
+   ]
+  },
+  "Rododendro express": {
+   "he": "רודודנדרו",
+   "colour": "#5d646b",
+   "station": [
+    "stationHood",
+    "#dfe3ea"
+   ]
+  },
+  "5 Laghi": {
+   "he": "צ'ינקווה לאגי",
+   "colour": "#23272c",
+   "station": [
+    "stationHood",
+    "#eef0f1"
+   ]
+  },
+  "Panciana": {
+   "he": "פנצ'אנה",
+   "colour": "#41464c"
+  },
+  "Pradalago": {
+   "he": "פרדלאגו"
+  },
+  "Patascoss": {
+   "he": "פטסקוס"
+  },
+  "Pinzolo - Prà Rodont": {
+   "he": "פינצולו – פרה רודונט",
+   "colour": "#e4e7e9"
+  },
+  "Prà Rodont - Doss del Sabion": {
+   "he": "דוס דל סביון",
+   "colour": "#1f2532"
+  },
+  "Genziana Express": {
+   "he": "ג'נציאנה",
+   "colour": "#5d646b",
+   "station": [
+    "stationHood",
+    "#e9edf2"
+   ]
+  },
+  "Folgarida": {
+   "he": "פולגרידה",
+   "colour": "#7d8388"
+  },
+  "Spinale Express": {
+   "he": "ספינאלה אקספרס",
+   "colour": "#e8ebee"
+  },
+  "Ometto": {
+   "he": "אומטו",
+   "colour": "#4a4f55",
+   "station": [
+    "stationBox",
+    "#6f6c64"
+   ]
+  },
+  "Belvedere": {
+   "he": "בלוודרה",
+   "colour": "#dfe3e5",
+   "station": [
+    "stationShell",
+    "#6b3a2c"
+   ]
+  },
+  "Orso Bruno": {
+   "he": "אורסו ברונו",
+   "colour": "#6a7178",
+   "station": [
+    "stationHood",
+    "#e6eaef"
+   ]
+  },
+  "Marilleva 900": {
+   "he": "מרילבה 900",
+   "colour": "#cfd0cd",
+   "station": [
+    "stationShell",
+    "#b9c0c5"
+   ]
+  },
+  "Grostè": {
+   "he": "גרוסטה",
+   "colour": "#5a6066",
+   "station": [
+    "stationHood",
+    "#e8ebee"
+   ]
+  },
+  "Puza dai Fò - Monte Grual": {
+   "he": "פוצה דאי פו – מונטה גרואל",
+   "colour": "#565d66",
+   "station": [
+    "stationHood",
+    "#dfe4ee"
+   ]
+  },
+  "Nube d'Oro": {
+   "he": "נובה ד'אורו",
+   "colour": "#3f444a",
+   "station": [
+    "stationBox",
+    "#77766b"
+   ]
+  },
+  "Malga Grual - Doss del Sabion": {
+   "he": "מלגה גרואל – דוס דל סביון",
+   "station": [
+    "stationHood",
+    "#2a479a"
+   ]
+  },
+  "Marilleva": {
+   "he": "מרילבה"
+  },
+  "Spolverino": {
+   "he": "ספולברינו",
+   "colour": "#6a7077",
+   "station": [
+    "stationHood",
+    "#e6eaee"
+   ]
+  },
+  "Malghette": {
+   "he": "מלגטה",
+   "colour": "#1d4fae",
+   "station": [
+    "stationHood",
+    "#eef1f4"
+   ]
+  },
+  "Doss della Pesa": {
+   "he": "דוס דלה פזה"
+  },
+  "Spinale II": {
+   "he": "ספינאלה 2"
+  },
+  "Malga Cioca - Zapel": {
+   "he": "מלגה צ'וקה – צאפל"
+  },
+  "Fossadei - Malga Cioca": {
+   "he": "פוסאדיי – מלגה צ'וקה",
+   "station": [
+    "stationHood",
+    "#eef0f3"
+   ],
+   "kind": "chair",
+   "bubble": false
+  },
+  "Mastellina": {
+   "he": "מסטלינה"
+  },
+  "Zeledria": {
+   "he": "צלדריה",
+   "station": [
+    "stationHood",
+    "#e8ecf0"
+   ]
+  },
+  "Nube d'Argento": {
+   "he": "נובה ד'ארג'נטו",
+   "colour": "#3a3e43",
+   "station": [
+    "stationBox",
+    "#5c6158"
+   ]
+  },
+  "Vigo": {
+   "he": "ויגו",
+   "colour": "#6a7077",
+   "station": [
+    "stationHood",
+    "#eef1f4"
+   ]
+  },
+  "Vagliana": {
+   "he": "ואליאנה"
+  },
+  "Brenzi": {
+   "he": "ברנצי",
+   "kind": "bubble",
+   "seats": 6,
+   "bubble": true
+  },
+  "Boch": {
+   "he": "בוק",
+   "colour": "#5d6369",
+   "station": [
+    "stationHood",
+    "#252c32"
+   ]
+  },
+  "Bassetta": {
+   "he": "בסטה",
+   "station": [
+    "stationBox",
+    "#77766b"
+   ],
+   "kind": "chair",
+   "bubble": false
+  },
+  "Sghirlat": {
+   "he": "סגירלאט"
+  },
+  "Miramonti": {
+   "he": "מירמונטי"
+  },
+  "Grual - Zapel": {
+   "he": "גרואל – צאפל"
+  },
+  "Larici": {
+   "he": "לאריצ'י"
+  },
+  "Pancugolo": {
+   "he": "פנקוגולו"
+  },
+  "Grual - Monte Grual": {
+   "he": "גרואל – מונטה גרואל"
+  },
+  "Bamby": {
+   "he": "במבי"
+  },
+  "Biancaneve": {
+   "he": "ביאנקנבה"
+  },
+  "Malghet Aut - 1": {
+   "he": "מלגט אאוט 1"
+  },
+  "Malghet Aut - 2": {
+   "he": "מלגט אאוט 2"
+  },
+  "Albaré": {
+   "he": "אלבארה",
+   "colour": "#8d9196",
+   "station": [
+    "stationHood",
+    "#2b4aa6"
+   ]
+  },
+  "Fiocco di neve": {
+   "he": "פיוקו די נבה"
+  }
+ },
+ "walls": [
+  "#efe6cb",
+  "#f1ede2",
+  "#e2cf9f",
+  "#c79a66",
+  "#9a6c48",
+  "#b9b3a7",
+  "#8b8377"
+ ],
+ "roofs": [
+  "#5a524c",
+  "#6f6660",
+  "#7c7268",
+  "#a85c44",
+  "#8a8580"
+ ],
+ "palettes": [
+  {
+   "name": "Madonna di Campiglio centre",
+   "lat": 46.23,
+   "lon": 10.8264,
+   "km": 0.45,
+   "walls": [
+    "#efe6cb",
+    "#e7d9b4",
+    "#f1ede2",
+    "#c98a4e",
+    "#6d3b2c",
+    "#e0c78e",
+    "#8a6246"
+   ],
+   "roofs": [
+    "#5a524c",
+    "#4a4541",
+    "#6f6660",
+    "#7c7268",
+    "#a8443a"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Madonna di Campiglio Palu",
+   "lat": 46.2235,
+   "lon": 10.826,
+   "km": 0.45,
+   "walls": [
+    "#f0ece2",
+    "#e9ddc2",
+    "#d9b98a",
+    "#a87850",
+    "#f3f0ea"
+   ],
+   "roofs": [
+    "#5d5650",
+    "#4d4742",
+    "#6e6660",
+    "#7a7068"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Campo Carlo Magno",
+   "lat": 46.2425,
+   "lon": 10.8385,
+   "km": 0.5,
+   "walls": [
+    "#8f6a4c",
+    "#e6dcc6",
+    "#b38f6a",
+    "#efeae0"
+   ],
+   "roofs": [
+    "#5d5650",
+    "#4d4742",
+    "#6e6660",
+    "#7a7068"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Folgarida Belvedere",
+   "lat": 46.299,
+   "lon": 10.8655,
+   "km": 0.45,
+   "walls": [
+    "#f2eee6",
+    "#c89a62",
+    "#e7c98f",
+    "#e9e3d6",
+    "#9a6a45"
+   ],
+   "roofs": [
+    "#5f5852",
+    "#7b6a5f",
+    "#8f6450",
+    "#66734a"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Folgarida",
+   "lat": 46.3042,
+   "lon": 10.8605,
+   "km": 0.35,
+   "walls": [
+    "#efe9dc",
+    "#e4cf9d",
+    "#a97c55",
+    "#d9d3c8"
+   ],
+   "roofs": [
+    "#6c6560",
+    "#58524d",
+    "#a8483e",
+    "#837a72"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Marilleva 1400",
+   "lat": 46.3023,
+   "lon": 10.8105,
+   "km": 0.45,
+   "walls": [
+    "#b3ada1",
+    "#a39c90",
+    "#c4beb2",
+    "#938b7f"
+   ],
+   "roofs": [
+    "#b5afa6",
+    "#9d978f",
+    "#c7c2ba"
+   ],
+   "style": "render",
+   "flat": true
+  },
+  {
+   "name": "Marilleva 900",
+   "lat": 46.3145,
+   "lon": 10.8135,
+   "km": 0.35,
+   "walls": [
+    "#b9a68d",
+    "#c9beac",
+    "#a58a6e",
+    "#ded7c9"
+   ],
+   "roofs": [
+    "#8b847c",
+    "#a29b92",
+    "#6f6963"
+   ],
+   "style": "render",
+   "flat": true
+  },
+  {
+   "name": "Pinzolo",
+   "lat": 46.159,
+   "lon": 10.7645,
+   "km": 0.7,
+   "walls": [
+    "#f0e8d6",
+    "#ead9ae",
+    "#e8c9a0",
+    "#f3f0e9",
+    "#d99a7c",
+    "#cfc6b6"
+   ],
+   "roofs": [
+    "#a85c44",
+    "#8f5643",
+    "#b56e52",
+    "#5f5a56",
+    "#7b736c"
+   ],
+   "style": "render",
+   "flat": false
+  },
+  {
+   "name": "Carisolo",
+   "lat": 46.1693,
+   "lon": 10.7605,
+   "km": 0.45,
+   "walls": [
+    "#efe7d5",
+    "#e6d3a8",
+    "#f2efe8",
+    "#c9bfae"
+   ],
+   "roofs": [
+    "#a85c44",
+    "#9a6049",
+    "#6a625c"
+   ],
+   "style": "render",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "Piazza Righi",
+   "he": "פיאצה ריגי (הכיכר)",
+   "kind": "landmark",
+   "lat": 46.23088,
+   "lon": 10.82655
+  },
+  {
+   "name": "Laghetto Conca Verde",
+   "he": "האגם של קמפיליו",
+   "kind": "landmark",
+   "lat": 46.22712,
+   "lon": 10.82755
+  },
+  {
+   "name": "Canalone Miramonti (3-Tre)",
+   "he": "קנאלונה מירמונטי – מסלול 3-טרה",
+   "kind": "landmark",
+   "lat": 46.232724,
+   "lon": 10.82499
+  },
+  {
+   "name": "Chalet Spinale",
+   "he": "שאלה ספינאלה",
+   "kind": "food",
+   "lat": 46.222635,
+   "lon": 10.848417
+  },
+  {
+   "name": "Super G",
+   "he": "סופר ג'י (אפרה סקי)",
+   "kind": "food",
+   "lat": 46.237924,
+   "lon": 10.817668
+  },
+  {
+   "name": "Ober1",
+   "he": "אובר 1 (אפרה סקי)",
+   "kind": "food",
+   "lat": 46.228681,
+   "lon": 10.829131
+  },
+  {
+   "name": "LAB Après-Ski",
+   "he": "לאב (אפרה סקי)",
+   "kind": "food",
+   "lat": 46.236875,
+   "lon": 10.836693
+  },
+  {
+   "name": "Rifugio Graffer",
+   "he": "בקתת גראפר",
+   "kind": "food",
+   "lat": 46.219633,
+   "lon": 10.88942
+  },
+  {
+   "name": "Rifugio Stoppani",
+   "he": "בקתת סטופאני – גרוסטה",
+   "kind": "food",
+   "lat": 46.214952,
+   "lon": 10.90066
+  },
+  {
+   "name": "Rifugio Boch",
+   "he": "בקתת בוק",
+   "kind": "food",
+   "lat": 46.226,
+   "lon": 10.875379
+  },
+  {
+   "name": "Malga Montagnoli",
+   "he": "מלגה מונטניולי",
+   "kind": "food",
+   "lat": 46.232767,
+   "lon": 10.846424
+  },
+  {
+   "name": "Lago Montagnoli",
+   "he": "אגם מונטניולי",
+   "kind": "landmark",
+   "lat": 46.232806,
+   "lon": 10.841473
+  },
+  {
+   "name": "Cascina Zeledria",
+   "he": "קשינה צלדריה",
+   "kind": "food",
+   "lat": 46.245321,
+   "lon": 10.835427
+  },
+  {
+   "name": "Rifugio Viviani Pradalago",
+   "he": "בקתת ויוויאני פרדלאגו",
+   "kind": "food",
+   "lat": 46.249438,
+   "lon": 10.814381
+  },
+  {
+   "name": "Lago delle Malghette",
+   "he": "אגם מלגטה",
+   "kind": "landmark",
+   "lat": 46.266827,
+   "lon": 10.819299
+  },
+  {
+   "name": "Lago di Nambino",
+   "he": "אגם נמבינו",
+   "kind": "landmark",
+   "lat": 46.242145,
+   "lon": 10.799832
+  },
+  {
+   "name": "Cima Brenta",
+   "he": "צ'ימה ברנטה 3151",
+   "kind": "peak",
+   "lat": 46.179665,
+   "lon": 10.900108
+  },
+  {
+   "name": "Pietra Grande",
+   "he": "פייטרה גרנדה 2935",
+   "kind": "peak",
+   "lat": 46.231334,
+   "lon": 10.896238
+  },
+  {
+   "name": "Rifugio Doss del Sabion",
+   "he": "בקתת דוס דל סביון ומצפה דולומייה",
+   "kind": "food",
+   "lat": 46.167116,
+   "lon": 10.806289
+  },
+  {
+   "name": "Chalet Malghet Aut",
+   "he": "שאלה מלגט אאוט",
+   "kind": "food",
+   "lat": 46.29048,
+   "lon": 10.851117
+  },
+  {
+   "name": "Rifugio Solander",
+   "he": "בקתת סולנדר",
+   "kind": "food",
+   "lat": 46.280799,
+   "lon": 10.832972
+  },
+  {
+   "name": "Rifugio Orso Bruno",
+   "he": "בקתת אורסו ברונו",
+   "kind": "food",
+   "lat": 46.275084,
+   "lon": 10.826146
+  },
+  {
+   "name": "Chalet Marilleva 1400",
+   "he": "שאלה מרילבה 1400",
+   "kind": "food",
+   "lat": 46.301802,
+   "lon": 10.812021
+  },
+  {
+   "name": "Chiesa di San Vigilio",
+   "he": "כנסיית סן ויג'יליו (ציור מחול המוות)",
+   "kind": "landmark",
+   "lat": 46.164912,
+   "lon": 10.76476
+  },
+  {
+   "name": "Cascate di Vallesinella",
+   "he": "מפלי ולסינלה",
+   "kind": "landmark",
+   "lat": 46.207812,
+   "lon": 10.84637
+  },
+  {
+   "name": "Lefay Resort",
+   "he": "לפאי ריזורט",
+   "kind": "landmark",
+   "lat": 46.16652,
+   "lon": 10.766781
+  }
+ ],
+ "he": {
+  "Madonna di Campiglio": "מדונה די קמפיליו",
+  "Folgarida": "פולגרידה",
+  "Marilleva 1400": "מרילבה 1400",
+  "Marilleva 900": "מרילבה 900",
+  "Pinzolo": "פינצולו",
+  "Carisolo": "קריזולו",
+  "Giustino": "ג'וסטינו",
+  "Mezzana": "מצאנה",
+  "Commezzadura": "קומצאדורה",
+  "Sant'Antonio di Mavignola": "סנט אנטוניו די מביניולה",
+  "Campo Carlo Magno": "קמפו קרלו מניו",
+  "Daolasa": "דאולזה",
+  "Mestriago": "מסטריאגו",
+  "Almazzago": "אלמצאגו",
+  "Mastellina": "מסטלינה",
+  "Deggiano": "דג'אנו",
+  "Palù": "פאלו",
+  "Patascoss": "פטסקוס",
+  "Roncio": "רונצ'ו",
+  "Piano": "פיאנו",
+  "Costa Rotian": "קוסטה רוטיאן",
+  "Dimaro": "דימארו"
+ },
+ "parts": [
+  {
+   "name": "Madonna di Campiglio",
+   "he": "מדונה די קמפיליו",
+   "lat": 46.23,
+   "lon": 10.828,
+   "km": 9,
+   "also": [
+    "Campiglio",
+    "קמפיליו",
+    "Grostè",
+    "Spinale",
+    "Pradalago"
+   ]
+  },
+  {
+   "name": "Folgarida",
+   "he": "פולגרידה",
+   "lat": 46.296,
+   "lon": 10.856,
+   "km": 5,
+   "also": [
+    "Dimaro Folgarida",
+    "Malghet Aut",
+    "Val di Sole"
+   ]
+  },
+  {
+   "name": "Marilleva",
+   "he": "מרילבה",
+   "lat": 46.296,
+   "lon": 10.813,
+   "km": 5,
+   "also": [
+    "Marilleva 1400",
+    "Marilleva 900",
+    "Mezzana",
+    "Val di Sole"
+   ]
+  },
+  {
+   "name": "Pinzolo – Doss del Sabion",
+   "he": "פינצולו – דוס דל סביון",
+   "lat": 46.169,
+   "lon": 10.79,
+   "km": 6,
+   "also": [
+    "Pinzolo",
+    "Val Rendena",
+    "Tulot",
+    "Carisolo"
+   ]
+  },
+  {
+   "name": "Daolasa – Val Mastellina",
+   "he": "דאולזה",
+   "lat": 46.301,
+   "lon": 10.836,
+   "km": 5,
+   "also": [
+    "Commezzadura",
+    "Solander"
+   ]
+  }
+ ],
+ "crowds": [
+  {
+   "lat": 46.22864,
+   "lon": 10.82884,
+   "heading": 90,
+   "w": 0.012,
+   "d": 0.009,
+   "n": 60,
+   "party": true
+  },
+  {
+   "lat": 46.2225,
+   "lon": 10.84821,
+   "heading": 45,
+   "w": 0.014,
+   "d": 0.009,
+   "n": 70,
+   "party": true
+  },
+  {
+   "lat": 46.23795,
+   "lon": 10.818,
+   "heading": 255,
+   "w": 0.018,
+   "d": 0.01,
+   "n": 80,
+   "party": true
+  },
+  {
+   "lat": 46.23679,
+   "lon": 10.83688,
+   "heading": 300,
+   "w": 0.01,
+   "d": 0.008,
+   "n": 45,
+   "party": true
+  }
+ ]
+}

@@ -1,0 +1,330 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/it/out/sterzing.json",
+ "lifts": {
+  "Rosskopf": {
+   "he": "רוסקופף",
+   "colour": "#1f4a96",
+   "station": [
+    "stationBox",
+    "#c9cac8"
+   ]
+  },
+  "Ratschings-Jaufen - Racines-Giovo, Ratschings-Jaufen, Racines-Giovo": {
+   "he": "ראטשינגס – יאופן",
+   "colour": "#dfe1e2",
+   "station": [
+    "stationBox",
+    "#86999f"
+   ]
+  },
+  "Wasserfalleralm": {
+   "he": "וסרפאלר אלם",
+   "colour": "#54585c",
+   "station": [
+    "stationHood",
+    "#e4e6e3"
+   ]
+  },
+  "Ladurns": {
+   "he": "לדורנס",
+   "colour": "#3a3c42"
+  },
+  "Wastenegg": {
+   "he": "וסטנק",
+   "colour": "#3b3d42",
+   "station": [
+    "stationHood",
+    "#1d1f27"
+   ]
+  },
+  "Stock": {
+   "he": "שטוק",
+   "station": [
+    "stationHood",
+    "#c5c8c8"
+   ]
+  },
+  "Saxner": {
+   "he": "זקסנר",
+   "colour": "#4a7f93"
+  },
+  "Rinneralm - Malga Rinner, Rinneralm, Malga Rinner": {
+   "he": "רינר אלם",
+   "colour": "#bcc4ca"
+  },
+  "Kalcher Alm - Malga Calice, Kalcher Alm, Malga Calice": {
+   "he": "קאלכר אלם",
+   "colour": "#1650bd"
+  },
+  "6CLD/8MGD Panorama": {
+   "he": "פנורמה",
+   "colour": "#24509e"
+  },
+  "Enzian": {
+   "he": "אנציאן",
+   "colour": "#3a3d42"
+  },
+  "Blosegg - Maso Blasegger, Blosegg, Maso Blasegger": {
+   "he": "בלוזג",
+   "state": "closed"
+  },
+  "Holzstube": {
+   "he": "הולצשטובה"
+  }
+ },
+ "walls": [
+  "#f3efe6",
+  "#eadfc6",
+  "#e2c998",
+  "#d9a98f",
+  "#a8754a",
+  "#70503a",
+  "#c6bba6"
+ ],
+ "roofs": [
+  "#7d756c",
+  "#8b5a48",
+  "#a2553d",
+  "#5b5956",
+  "#968d82"
+ ],
+ "palettes": [
+  {
+   "name": "Sterzing old town",
+   "lat": 46.8983,
+   "lon": 11.4316,
+   "km": 0.35,
+   "walls": [
+    "#e8dcc0",
+    "#d8b765",
+    "#d79a86",
+    "#8fa99a",
+    "#8d8f95",
+    "#c98554",
+    "#f0ece2",
+    "#b9c6cf"
+   ],
+   "roofs": [
+    "#6e655e",
+    "#8a5442",
+    "#7e776f",
+    "#a05a42"
+   ],
+   "style": "render",
+   "flat": false
+  },
+  {
+   "name": "Innerratschings Bichl",
+   "lat": 46.8652,
+   "lon": 11.3102,
+   "km": 0.45,
+   "walls": [
+    "#f3eee3",
+    "#efe0c0",
+    "#e6c98f",
+    "#9a6b45",
+    "#5b4637"
+   ],
+   "roofs": [
+    "#a44a35",
+    "#8b5d4c",
+    "#6c655d"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Ladurns",
+   "lat": 46.952,
+   "lon": 11.3885,
+   "km": 0.35,
+   "walls": [
+    "#efe9dc",
+    "#a37a52",
+    "#5a5a5c"
+   ],
+   "roofs": [
+    "#7b7a76",
+    "#9a5440",
+    "#605a54"
+   ],
+   "style": "balcony",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "Zwölferturm",
+   "he": "מגדל צוולפר – שטרצינג",
+   "kind": "landmark",
+   "lat": 46.89884,
+   "lon": 11.43133
+  },
+  {
+   "name": "Sterzing Christmas market",
+   "he": "כיכר העיר שטרצינג – שוק חג המולד",
+   "kind": "landmark",
+   "lat": 46.89905,
+   "lon": 11.43145
+  },
+  {
+   "name": "Sterzinger Haus",
+   "he": "שטרצינגר האוס",
+   "kind": "food",
+   "lat": 46.91685,
+   "lon": 11.39689
+  },
+  {
+   "name": "Furlhütte",
+   "he": "פורל הוטה",
+   "kind": "food",
+   "lat": 46.91895,
+   "lon": 11.40251
+  },
+  {
+   "name": "Enzianhütte Rosskopf",
+   "he": "אנציאן הוטה",
+   "kind": "food",
+   "lat": 46.91114,
+   "lon": 11.4107
+  },
+  {
+   "name": "Wunschglocke",
+   "he": "פעמון המשאלות ונדנדת הפנורמה",
+   "kind": "landmark",
+   "lat": 46.9126,
+   "lon": 11.3976
+  },
+  {
+   "name": "Rosskopf",
+   "he": "רוסקופף 2189",
+   "kind": "peak",
+   "lat": 46.91445,
+   "lon": 11.38407
+  },
+  {
+   "name": "Summit Mountain Club",
+   "he": "סאמיט מאונטן קלאב – אפרה סקי",
+   "kind": "food",
+   "lat": 46.84866,
+   "lon": 11.30565
+  },
+  {
+   "name": "Waldhütte",
+   "he": "ואלד הוטה",
+   "kind": "food",
+   "lat": 46.84856,
+   "lon": 11.30257
+  },
+  {
+   "name": "Saxnerhütte",
+   "he": "זקסנר הוטה",
+   "kind": "food",
+   "lat": 46.8469,
+   "lon": 11.28974
+  },
+  {
+   "name": "Rinneralm",
+   "he": "רינר אלם",
+   "kind": "food",
+   "lat": 46.84705,
+   "lon": 11.31132
+  },
+  {
+   "name": "Kalcheralm",
+   "he": "קאלכר אלם",
+   "kind": "food",
+   "lat": 46.84988,
+   "lon": 11.32245
+  },
+  {
+   "name": "Skihütte Schistodl",
+   "he": "שישטודל – אפרה סקי",
+   "kind": "food",
+   "lat": 46.86415,
+   "lon": 11.30825
+  },
+  {
+   "name": "Funpark Ratschings",
+   "he": "פאן פארק ראטשינגס",
+   "kind": "landmark",
+   "lat": 46.84564,
+   "lon": 11.30259
+  },
+  {
+   "name": "St. Andreas",
+   "he": "כנסיית סנט אנדראס",
+   "kind": "landmark",
+   "lat": 46.86517,
+   "lon": 11.31215
+  },
+  {
+   "name": "Edelweißhütte Ladurns",
+   "he": "אדלווייס הוטה",
+   "kind": "food",
+   "lat": 46.93426,
+   "lon": 11.36749
+  },
+  {
+   "name": "Ladurner Hütte",
+   "he": "לדורנר הוטה",
+   "kind": "food",
+   "lat": 46.94035,
+   "lon": 11.37381
+  },
+  {
+   "name": "Pfeiferhuisele",
+   "he": "פפייפר הויזלה – אפרה סקי",
+   "kind": "food",
+   "lat": 46.94115,
+   "lon": 11.3744
+  }
+ ],
+ "he": {
+  "Sterzing - Vipiteno": "שטרצינג (ויפיטנו)",
+  "Sterzing": "שטרצינג (ויפיטנו)",
+  "Ratschings - Racines": "ראטשינגס (ראצ'ינס)",
+  "Bichl - Colle": "ביכל (אינרראטשינגס)",
+  "Telfes - Telves": "טלפס",
+  "Gossensaß - Colle Isarco": "גוסנזאס (קולה איזארקו)",
+  "Pflersch": "פלרש",
+  "Innerratschings - Racines di Dentro": "אינרראטשינגס"
+ },
+ "parts": [
+  {
+   "name": "Ratschings-Jaufen",
+   "he": "ראטשינגס – יאופן",
+   "lat": 46.853,
+   "lon": 11.305,
+   "km": 5,
+   "also": [
+    "Racines",
+    "Giovo",
+    "Racines-Giovo"
+   ]
+  },
+  {
+   "name": "Rosskopf – Sterzing",
+   "he": "רוסקופף – שטרצינג",
+   "lat": 46.911,
+   "lon": 11.41,
+   "km": 5,
+   "also": [
+    "Monte Cavallo",
+    "Vipiteno",
+    "Sterzing"
+   ]
+  },
+  {
+   "name": "Ladurns",
+   "he": "לדורנס",
+   "lat": 46.944,
+   "lon": 11.377,
+   "km": 4,
+   "also": [
+    "Gossensass",
+    "Pflersch"
+   ]
+  }
+ ]
+}

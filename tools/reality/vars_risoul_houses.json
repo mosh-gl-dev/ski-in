@@ -1,0 +1,170 @@
+{
+ "_about": "Facades seen on photos; url of each in data-sources/research/fr/out/vars_risoul.json. Floors are counted or estimated from the photos.",
+ "houses": [
+  {
+   "name": "Résidence Les Mélèzes, Risoul (La Grotte du Yéti)",
+   "lat": 44.62135,
+   "lon": 6.6308,
+   "floors": 7,
+   "wall": "#4a342b",
+   "roof": "gable",
+   "roofc": "#85817b",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Front de neige west, Risoul 1850, the pink house",
+   "lat": 44.62165,
+   "lon": 6.63212,
+   "floors": 6,
+   "wall": "#d89c80",
+   "roof": "gable",
+   "roofc": "#8e8a83",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Front de neige west, Risoul 1850, the pink house behind",
+   "lat": 44.62197,
+   "lon": 6.6326,
+   "floors": 6,
+   "wall": "#d89c80",
+   "roof": "gable",
+   "roofc": "#8e8a83",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Front de neige, Risoul 1850, the dark house",
+   "lat": 44.6216,
+   "lon": 6.63339,
+   "floors": 6,
+   "wall": "#2f2520",
+   "roof": "gable",
+   "roofc": "#a19d95",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "The tower of Vars les Claux",
+   "lat": 44.57312,
+   "lon": 6.68005,
+   "floors": 11,
+   "wall": "#cdbd98",
+   "roof": "flat",
+   "roofc": "#b4ab98",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Le Pic de Chabrières, Vars les Claux",
+   "lat": 44.56979,
+   "lon": 6.68526,
+   "floors": 8,
+   "wall": "#5a3a33",
+   "roof": "flat",
+   "roofc": "#b3aa9c",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "The long white building above the Claux slope",
+   "lat": 44.5695,
+   "lon": 6.68103,
+   "floors": 8,
+   "wall": "#d8d4cb",
+   "roof": "flat",
+   "roofc": "#b8b2a6",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "L'Albane, Vars les Claux",
+   "lat": 44.5675,
+   "lon": 6.68243,
+   "floors": 5,
+   "wall": "#a9683a",
+   "roof": "gable",
+   "roofc": "#a09c94",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Résidence Arya - Living Stone, Vars les Claux",
+   "lat": 44.57314,
+   "lon": 6.68168,
+   "floors": 6,
+   "wall": "#e2ddd2",
+   "roof": "gable",
+   "roofc": "#a09c94",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hôtel Les Carlines, Vars",
+   "lat": 44.5758,
+   "lon": 6.68288,
+   "floors": 3,
+   "wall": "#dccfae",
+   "roof": "flat",
+   "roofc": "#b4b0a6",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Chal'Heureux",
+   "lat": 44.57315,
+   "lon": 6.66557,
+   "floors": 3,
+   "wall": "#8a5a36",
+   "roof": "gable",
+   "roofc": "#b9bdbd",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Le Barjo",
+   "lat": 44.56564,
+   "lon": 6.66795,
+   "floors": 3,
+   "wall": "#9c6236",
+   "roof": "gable",
+   "roofc": "#93a7b5",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Église Saint-Nicolas et Sainte-Luce, Risoul",
+   "church": true,
+   "lat": 44.6493,
+   "lon": 6.63956,
+   "wall": "#cfc4ae",
+   "roofc": "#7f7d7a",
+   "eaves": 7,
+   "pitch": 0.7,
+   "towers": [
+    {
+     "w": 5,
+     "h": 20,
+     "cap": "spire",
+     "caph": 14,
+     "capc": "#6e675c",
+     "lat": 44.64922,
+     "lon": 6.63965
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,407 @@
+{
+ "_about": "What was found by hand about Pra Loup - Val d'Allos (winter 2026/27). Sources: data-sources/research/fr/out/pra_loup.json",
+ "lifts": {
+  "TSD6 Peguieou": {
+   "he": "פגייאו",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#b9803f"
+   ]
+  },
+  "TSD6 Marin Pascal": {
+   "he": "מרן פסקל",
+   "bubble": false
+  },
+  "TSD6 La Chaup": {
+   "he": "לה שו",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#2e3033"
+   ]
+  },
+  "TCD6 Costebelle": {
+   "he": "קוסטבל"
+  },
+  "TSF3 Quartiers": {
+   "he": "קרטייה",
+   "bubble": false
+  },
+  "TSF4 Vescal": {
+   "he": "וסקל"
+  },
+  "TK Lac 1": {
+   "he": "לאק 1"
+  },
+  "TK Lac 2": {
+   "he": "לאק 2"
+  },
+  "TSD6 Bergeries": {
+   "he": "ברז'רי",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#b9803f"
+   ]
+  },
+  "TSF3 Pouret": {
+   "he": "פורה",
+   "bubble": false
+  },
+  "TSF4 Ubaguets": {
+   "he": "אובגה",
+   "bubble": false
+  },
+  "TSF3 Agneliers": {
+   "he": "אנייליה",
+   "bubble": false
+  },
+  "Gros Tapy": {
+   "he": "גרו טאפי",
+   "bubble": false,
+   "state": "closed"
+  },
+  "Clos Bertrand": {
+   "he": "קלו ברטראן"
+  },
+  "TMX Clappe": {
+   "he": "קלאפ",
+   "bubble": false,
+   "colour": "#33343a",
+   "station": [
+    "stationHood",
+    "#b9803f"
+   ]
+  },
+  "TK Crous 1": {
+   "he": "קרוס 1"
+  },
+  "TK Crous 2": {
+   "he": "קרוס 2"
+  },
+  "TSF4 Observatoire": {
+   "he": "אובסרבטואר",
+   "bubble": false
+  },
+  "Autapie 1": {
+   "he": "אוטפי 1"
+  },
+  "Autapie 2": {
+   "he": "אוטפי 2"
+  },
+  "Signal": {
+   "he": "סיניאל"
+  },
+  "TK Gimette": {
+   "he": "ז'ימט"
+  },
+  "TCD6 Molanès": {
+   "he": "מולנס",
+   "seats": 10,
+   "colour": "#33343a"
+  },
+  "TSF3 Aiguille": {
+   "he": "אגוי"
+  },
+  "Font Frede": {
+   "he": "פון פרד",
+   "bubble": false
+  },
+  "Tardée": {
+   "he": "טרדה"
+  },
+  "TK Courtil 1": {
+   "he": "קורטיל 1"
+  },
+  "TK Courtil 2": {
+   "he": "קורטיל 2"
+  },
+  "TSF2 Pont de l'Abrau": {
+   "he": "פון דה לאברו",
+   "bubble": false
+  },
+  "TK Stade": {
+   "he": "סטאד"
+  },
+  "TK Plaines": {
+   "he": "פלן"
+  },
+  "TK Sestrière": {
+   "he": "ססטרייר"
+  },
+  "Plateau 1": {
+   "he": "פלטו 1"
+  },
+  "Plateau 2": {
+   "he": "פלטו 2"
+  },
+  "Honoré Caire": {
+   "he": "אונורה קר",
+   "state": "closed"
+  },
+  "TK Bélière": {
+   "he": "בלייר"
+  },
+  "TK Baby Costebelle": {
+   "he": "בייבי קוסטבל"
+  }
+ },
+ "walls": [
+  "#a5713f",
+  "#7a5236",
+  "#e9e0cc",
+  "#f1eee6",
+  "#c9b58f",
+  "#8c6a4a"
+ ],
+ "roofs": [
+  "#8a8f94",
+  "#6f7479",
+  "#4c5157",
+  "#a9b0ac",
+  "#7d5a48"
+ ],
+ "palettes": [
+  {
+   "name": "Pra Loup 1600, the buildings of the 60s-70s",
+   "lat": 44.3696,
+   "lon": 6.603,
+   "km": 0.42,
+   "walls": [
+    "#efe9dc",
+    "#d9cdb4",
+    "#c2a377",
+    "#7a5236",
+    "#f4f2ec"
+   ],
+   "roofs": [
+    "#8f9295",
+    "#7d8184",
+    "#a3a6a6"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "La Foux d'Allos, the timber centre",
+   "lat": 44.2905,
+   "lon": 6.5697,
+   "km": 0.4,
+   "walls": [
+    "#8a5e3c",
+    "#74492c",
+    "#a5713f",
+    "#d8c7a6"
+   ],
+   "roofs": [
+    "#7d8286",
+    "#93989b",
+    "#5b6065"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Le Seignus, chalets and small residences",
+   "lat": 44.2405,
+   "lon": 6.616,
+   "km": 0.45,
+   "walls": [
+    "#c9925a",
+    "#e6d3ad",
+    "#f0ece2",
+    "#8c6a4a"
+   ],
+   "roofs": [
+    "#6f7a86",
+    "#8a8f94",
+    "#5b6065"
+   ],
+   "style": "balcony"
+  }
+ ],
+ "places": [
+  {
+   "name": "Pra Loup 1600",
+   "he": "פרה לו 1600",
+   "kind": "village",
+   "lat": 44.37015,
+   "lon": 6.6025
+  },
+  {
+   "name": "Molanès",
+   "he": "פרה לו מולנס 1500",
+   "kind": "village",
+   "lat": 44.35759,
+   "lon": 6.61425
+  },
+  {
+   "name": "La Foux d'Allos",
+   "he": "לה פו ד'אלוס 1800",
+   "kind": "village",
+   "lat": 44.29014,
+   "lon": 6.56909
+  },
+  {
+   "name": "Le Seignus d'Allos",
+   "he": "לה סניו ד'אלוס 1500",
+   "kind": "village",
+   "lat": 44.24054,
+   "lon": 6.61623
+  },
+  {
+   "name": "Grande Séolane",
+   "he": "גראנד סאולן 2909",
+   "kind": "peak",
+   "lat": 44.33744,
+   "lon": 6.54581
+  },
+  {
+   "name": "Les Trois Évêchés",
+   "he": "לה טרואה אבשה 2818",
+   "kind": "peak",
+   "lat": 44.28914,
+   "lon": 6.5341
+  },
+  {
+   "name": "Le Péguiéou",
+   "he": "לה פגייאו 2479",
+   "kind": "peak",
+   "lat": 44.34857,
+   "lon": 6.57759
+  },
+  {
+   "name": "Tête de la Sestrière",
+   "he": "טט דה לה ססטרייר 2575",
+   "kind": "peak",
+   "lat": 44.32337,
+   "lon": 6.54538
+  },
+  {
+   "name": "L'Observatoire",
+   "he": "ל'אובסרבטואר 2600",
+   "kind": "peak",
+   "lat": 44.28429,
+   "lon": 6.5365
+  },
+  {
+   "name": "L'Autapie",
+   "he": "ל'אוטפי 2426",
+   "kind": "peak",
+   "lat": 44.21546,
+   "lon": 6.59856
+  },
+  {
+   "name": "Col d'Allos",
+   "he": "מעבר אלוס 2250",
+   "kind": "landmark",
+   "lat": 44.29722,
+   "lon": 6.59383
+  },
+  {
+   "name": "Lac de Pra Loup",
+   "he": "אגם פרה לו – מאגר השלג",
+   "kind": "landmark",
+   "lat": 44.355,
+   "lon": 6.5716
+  },
+  {
+   "name": "Les Agneliers",
+   "he": "לז אנייליה – שער אספס לומייר",
+   "kind": "landmark",
+   "lat": 44.3326,
+   "lon": 6.58405
+  },
+  {
+   "name": "Praloops",
+   "he": "פראלופס – מזחלת על מסילה",
+   "kind": "landmark",
+   "lat": 44.36871,
+   "lon": 6.60041
+  },
+  {
+   "name": "Verdon Express",
+   "he": "ורדון אקספרס – מזחלת על מסילה",
+   "kind": "landmark",
+   "lat": 44.2962,
+   "lon": 6.56996
+  },
+  {
+   "name": "Notre-Dame-de-Valvert",
+   "he": "נוטרדאם דה ולוור",
+   "kind": "landmark",
+   "lat": 44.23804,
+   "lon": 6.62845
+  },
+  {
+   "name": "Costebelle (restaurant)",
+   "he": "מסעדת קוסטבל",
+   "kind": "food",
+   "lat": 44.36018,
+   "lon": 6.5863
+  },
+  {
+   "name": "Le Petit Chaperon Rouge",
+   "he": "לה פטי שפרון רוז' – כיפה אדומה",
+   "kind": "food",
+   "lat": 44.36177,
+   "lon": 6.60497
+  },
+  {
+   "name": "La Dalle en Pente",
+   "he": "לה דאל אן פאנט",
+   "kind": "food",
+   "lat": 44.35912,
+   "lon": 6.59402
+  },
+  {
+   "name": "La Cabane de Manu",
+   "he": "הבקתה של מאנו",
+   "kind": "food",
+   "lat": 44.35562,
+   "lon": 6.59502
+  },
+  {
+   "name": "Le Péguiéou (restaurant)",
+   "he": "מסעדת פגייאו 2365",
+   "kind": "food",
+   "lat": 44.35209,
+   "lon": 6.58281
+  },
+  {
+   "name": "Altiplano Altitude",
+   "he": "אלטיפלנו",
+   "kind": "food",
+   "lat": 44.2895,
+   "lon": 6.56157
+  },
+  {
+   "name": "Le Parapente",
+   "he": "לה פארפאנט",
+   "kind": "food",
+   "lat": 44.28962,
+   "lon": 6.56294
+  }
+ ],
+ "pistes": [
+  {
+   "name": "Crocus",
+   "lat": 44.28753,
+   "lon": 6.56052,
+   "colour": "blue"
+  },
+  {
+   "name": "Escargot",
+   "lat": 44.28821,
+   "lon": 6.56088,
+   "colour": "blue"
+  }
+ ],
+ "he": {
+  "Allos": "אלוס",
+  "Les Thuiles": "לה טוויל",
+  "Méolans-Revel": "מאולאן-רוול",
+  "Prads-Haute-Bléone": "פראד-אוט-בלאון"
+ },
+ "crowds": []
+}

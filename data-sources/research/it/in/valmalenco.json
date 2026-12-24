@@ -1,0 +1,263 @@
+{
+ "key": "valmalenco",
+ "id": "d5cdf023c960",
+ "title": "Valmalenco – Alpe Palù",
+ "he": "ולמלנקו",
+ "km": 23.3,
+ "also": [
+  "Valmalenco Bernina",
+  "Chiesa in Valmalenco",
+  "Bernina",
+  "Caspoggio"
+ ],
+ "villages": [],
+ "web": "https://www.sondrioevalmalenco.it/",
+ "middle": [
+  46.29104,
+  9.87027
+ ],
+ "heights_m": [
+  984.5,
+  2351.6
+ ],
+ "box": {
+  "south": 46.2734,
+  "north": 46.3087,
+  "west": 9.8407,
+  "east": 9.8999
+ },
+ "lifts": [
+  {
+   "name": "Pedrana - Barchi - Palù",
+   "ref": "C",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 2127,
+   "from_m": 1528,
+   "to_m": 2006,
+   "a": [
+    46.30014,
+    9.84099
+   ],
+   "b": [
+    46.29185,
+    9.8651
+   ]
+  },
+  {
+   "name": "Snow Eagle",
+   "ref": "A",
+   "type": "cable_car",
+   "seats": 160,
+   "bubble": null,
+   "status": "operating",
+   "m": 1653,
+   "from_m": 984,
+   "to_m": 2071,
+   "a": [
+    46.27336,
+    9.85495
+   ],
+   "b": [
+    46.28715,
+    9.86292
+   ]
+  },
+  {
+   "name": "Scerscen - Cima Motta",
+   "ref": "E",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1417,
+   "from_m": 1859,
+   "to_m": 2321,
+   "a": [
+    46.29646,
+    9.89936
+   ],
+   "b": [
+    46.28809,
+    9.88548
+   ]
+  },
+  {
+   "name": "Alpe Palú - Cima Motta",
+   "ref": "D",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1389,
+   "from_m": 1990,
+   "to_m": 2322,
+   "a": [
+    46.29424,
+    9.86869
+   ],
+   "b": [
+    46.28813,
+    9.88441
+   ]
+  },
+  {
+   "name": "Bocchel del Torno",
+   "ref": "H",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1288,
+   "from_m": 2020,
+   "to_m": 2350,
+   "a": [
+    46.2995,
+    9.89119
+   ],
+   "b": [
+    46.30834,
+    9.88038
+   ]
+  },
+  {
+   "name": "Baby Bernina",
+   "ref": "G",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 497,
+   "from_m": 1947,
+   "to_m": 2019,
+   "a": [
+    46.29419,
+    9.86162
+   ],
+   "b": [
+    46.29173,
+    9.867
+   ]
+  },
+  {
+   "name": "Ascensore inclinato",
+   "ref": "B",
+   "type": "funicular",
+   "seats": 500,
+   "bubble": null,
+   "status": "operating",
+   "m": 357,
+   "from_m": 2010,
+   "to_m": 2073,
+   "a": [
+    46.29059,
+    9.86428
+   ],
+   "b": [
+    46.28752,
+    9.86296
+   ]
+  },
+  {
+   "name": "Del Dosso",
+   "ref": "F",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 272,
+   "from_m": 2008,
+   "to_m": 2115,
+   "a": [
+    46.29097,
+    9.86596
+   ],
+   "b": [
+    46.28869,
+    9.86723
+   ]
+  },
+  {
+   "name": "Baby",
+   "ref": "G",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 92,
+   "from_m": 2010,
+   "to_m": 2020,
+   "a": [
+    46.29147,
+    9.866
+   ],
+   "b": [
+    46.29127,
+    9.86716
+   ]
+  },
+  {
+   "name": "Baby 2",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 86,
+   "from_m": 2008,
+   "to_m": 2014,
+   "a": [
+    46.29115,
+    9.86598
+   ],
+   "b": [
+    46.29099,
+    9.86707
+   ]
+  }
+ ],
+ "runs": [
+  "1 (advanced)",
+  "1 Bocchel del Torno (intermediate)",
+  "1 Nana Sasso Alto - Palù (advanced)",
+  "1 Raccordo Alpe (easy)",
+  "1 Raccordo Motta (easy)",
+  "1 Raccordo Plateau (easy)",
+  "1 Sasso Alto - Palù (easy)",
+  "2 Allenamenti (intermediate)",
+  "2 Dosso Dei Vetti (easy)",
+  "2 Dosso dei Vetti (easy)",
+  "2 Dosso dei Vetti (intermediate)",
+  "2 Raccordo Campolungo (intermediate)",
+  "2 Thoeni (advanced)",
+  "3 Barchi (easy)",
+  "3 Barchi (intermediate)",
+  "4 (intermediate)",
+  "4 Prati Pedrana (intermediate)",
+  "5 (easy)",
+  "5 Del Dosso (FIS) (advanced)",
+  "5 Del Dosso (easy)",
+  "5 Del Dosso Allenamenti (intermediate)",
+  "6 (novice)",
+  "6 Baby (novice)",
+  "6 Primavera (novice)",
+  "6 Primavera II (novice)",
+  "7 Plateau (intermediate)",
+  "8 Raccordo Thoeni (advanced)",
+  "Baby II (novice)",
+  "Barchi (easy)",
+  "Canalone (intermediate)",
+  "Plateau (intermediate)",
+  "Primavera (novice)",
+  "Raccordo (easy)",
+  "San Giuseppe (intermediate)",
+  "Skiweg (None)",
+  "Skiweg Ascensore (novice)",
+  "Skiweg Bocchel del Torno (intermediate)",
+  "Skiweg Motta (easy)",
+  "Skiweg Palù (novice)",
+  "Skiweg Prati Pedrana (intermediate)"
+ ]
+}

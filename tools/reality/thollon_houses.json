@@ -1,0 +1,106 @@
+{
+ "_about": "Facades seen on photos, places checked on the IGN aerial photo. Sources: data-sources/research/fr/out/thollon.json",
+ "houses": [
+  {
+   "name": "Thollon station, block SW",
+   "lat": 46.3902,
+   "lon": 6.71714,
+   "floors": 5,
+   "wall": "#ece6d8",
+   "roof": "gable",
+   "roofc": "#8a4b3a",
+   "style": "balcony"
+  },
+  {
+   "name": "Thollon station, block W",
+   "lat": 46.39044,
+   "lon": 6.7169,
+   "floors": 4,
+   "wall": "#4b3a30",
+   "roof": "gable",
+   "roofc": "#8a4b3a",
+   "style": "balcony"
+  },
+  {
+   "name": "Thollon station, block E 1",
+   "lat": 46.39031,
+   "lon": 6.71749,
+   "floors": 4,
+   "wall": "#4b3a30",
+   "roof": "gable",
+   "roofc": "#8a4b3a",
+   "style": "balcony"
+  },
+  {
+   "name": "Thollon station, block E 2",
+   "lat": 46.39039,
+   "lon": 6.71767,
+   "floors": 4,
+   "wall": "#4b3a30",
+   "roof": "gable",
+   "roofc": "#8a4b3a",
+   "style": "balcony"
+  },
+  {
+   "name": "Thollon station, block E 3",
+   "lat": 46.39039,
+   "lon": 6.71794,
+   "floors": 4,
+   "wall": "#4b3a30",
+   "roof": "gable",
+   "roofc": "#8a4b3a",
+   "style": "balcony"
+  },
+  {
+   "name": "Église Saint-Michel",
+   "church": true,
+   "lat": 46.3903,
+   "lon": 6.69799,
+   "wall": "#b9b7ac",
+   "roofc": "#454b54",
+   "eaves": 9,
+   "pitch": 1.0,
+   "towers": [
+    {
+     "w": 6,
+     "h": 20,
+     "cap": "double",
+     "caph": 12,
+     "capc": "#8f979c",
+     "lat": 46.39035,
+     "lon": 6.69815
+    }
+   ]
+  },
+  {
+   "name": "Église Saint-Ours",
+   "church": true,
+   "lat": 46.36029,
+   "lon": 6.67486,
+   "wall": "#d9c8b0",
+   "roofc": "#3f4a59",
+   "eaves": 12,
+   "pitch": 0.6,
+   "towers": [
+    {
+     "w": 5,
+     "h": 22,
+     "cap": "pyramid",
+     "caph": 2.5,
+     "capc": "#4a4e55",
+     "lat": 46.36035,
+     "lon": 6.67506
+    },
+    {
+     "w": 11,
+     "h": 18,
+     "cap": "pyramid",
+     "caph": 5,
+     "capc": "#3f4a59",
+     "lat": 46.36029,
+     "lon": 6.67486
+    }
+   ]
+  }
+ ]
+}

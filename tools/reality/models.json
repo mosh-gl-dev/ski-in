@@ -1,0 +1,721 @@
+{
+ "_about": "Models put in their places by hand: rocks and buildings that the map cannot show (lat, lon, scale = largest dimension in km, heading, up = metres over the ground or el = metres above the sea of the foot; label 1 = its name is written there; instead = no house of the map within so many km). Added to the props of tools/reality/<key>.json by tools/site_reality.py.",
+ "gudauri": [
+  {
+   "model": "churchGeorgian",
+   "name": "Gergeti Trinity Church",
+   "he": "כנסיית השילוש בגרגטי",
+   "lat": 42.66246,
+   "lon": 44.62035,
+   "scale": 0.036,
+   "heading": 90,
+   "label": 1,
+   "instead": 0.06
+  }
+ ],
+ "etna": [
+  {
+   "model": "etnaCrater",
+   "name": "Etna – Cratere Centrale",
+   "he": "לוע האטנה",
+   "lat": 37.7512,
+   "lon": 14.9935,
+   "scale": 1.0,
+   "el": 3125,
+   "heading": 0,
+   "label": 1
+  },
+  {
+   "model": "etnaCrater",
+   "name": "Cratere di Sud-Est",
+   "lat": 37.7463,
+   "lon": 15.0002,
+   "scale": 0.62,
+   "el": 3150,
+   "heading": 140
+  }
+ ],
+ "drei_zinnen": [
+  {
+   "model": "treCime",
+   "name": "Tre Cime di Lavaredo",
+   "lat": 46.61768,
+   "lon": 12.3019,
+   "scale": 1.666,
+   "el": 2124,
+   "heading": 180
+  }
+ ],
+ "dolomiti": [
+  {
+   "model": "rockTower",
+   "name": "Torre Principale",
+   "lat": 46.46168,
+   "lon": 11.62702,
+   "scale": 0.19,
+   "el": 2631,
+   "heading": 0
+  },
+  {
+   "model": "rockTower",
+   "name": "Torre Est",
+   "lat": 46.46153,
+   "lon": 11.62772,
+   "scale": 0.19,
+   "el": 2623,
+   "heading": 67
+  },
+  {
+   "model": "rockTower",
+   "name": "Torre Nord",
+   "lat": 46.46238,
+   "lon": 11.62698,
+   "scale": 0.19,
+   "el": 2620,
+   "heading": 134
+  },
+  {
+   "model": "rockTower",
+   "name": "Torre Stabeler",
+   "lat": 46.46096,
+   "lon": 11.62523,
+   "scale": 0.19,
+   "el": 2615,
+   "heading": 201
+  },
+  {
+   "model": "rockTower",
+   "name": "Torre Winkler",
+   "lat": 46.46089,
+   "lon": 11.62591,
+   "scale": 0.19,
+   "el": 2610,
+   "heading": 268
+  },
+  {
+   "model": "rockTower",
+   "name": "Torre Delago",
+   "lat": 46.46103,
+   "lon": 11.62472,
+   "scale": 0.19,
+   "el": 2600,
+   "heading": 335
+  },
+  {
+   "model": "rockTower",
+   "name": "Torre Grande",
+   "lat": 46.50908,
+   "lon": 12.05187,
+   "scale": 0.14,
+   "el": 2221,
+   "heading": 0
+  },
+  {
+   "model": "rockTower",
+   "name": "Torre Latina",
+   "lat": 46.50989,
+   "lon": 12.05081,
+   "scale": 0.085,
+   "el": 2215,
+   "heading": 83
+  },
+  {
+   "model": "rockTower",
+   "name": "Torre Romana",
+   "lat": 46.50958,
+   "lon": 12.05191,
+   "scale": 0.075,
+   "el": 2213,
+   "heading": 166
+  },
+  {
+   "model": "rockTower",
+   "name": "Torre Lusy",
+   "lat": 46.50978,
+   "lon": 12.05229,
+   "scale": 0.05,
+   "el": 2207,
+   "heading": 249
+  },
+  {
+   "model": "rockTower",
+   "name": "Torre Quarta Alta",
+   "lat": 46.51033,
+   "lon": 12.05119,
+   "scale": 0.055,
+   "el": 2185,
+   "heading": 332
+  },
+  {
+   "model": "rockTower",
+   "name": "Torre Inglese",
+   "lat": 46.51069,
+   "lon": 12.05092,
+   "scale": 0.05,
+   "el": 2190,
+   "heading": 55
+  },
+  {
+   "model": "skiJump",
+   "name": "Trampolino Italia",
+   "he": "טרמפולינו איטליה – מקפצת הסקי של 1956",
+   "lat": 46.51103,
+   "lon": 12.14635,
+   "scale": 0.1,
+   "heading": 53,
+   "label": 1,
+   "up": -9
+  }
+ ],
+ "courmayeur": [
+  {
+   "model": "skywayTop",
+   "name": "Skyway Monte Bianco – Punta Helbronner",
+   "he": "סקייוויי מונטה ביאנקו – פונטה הלברונר 3466",
+   "lat": 45.84587,
+   "lon": 6.93176,
+   "scale": 0.046,
+   "heading": 150,
+   "label": 1,
+   "instead": 0.03
+  }
+ ],
+ "reschen": [
+  {
+   "model": "lakeCampanile",
+   "name": "Campanile di Curon",
+   "he": "מגדל הפעמונים שבאגם רשיה",
+   "lat": 46.810715,
+   "lon": 10.53661,
+   "scale": 0.027,
+   "heading": 90,
+   "label": 1,
+   "instead": 0.02
+  },
+  {
+   "model": "marienberg",
+   "name": "Abtei Marienberg",
+   "he": "מנזר מריאנברג",
+   "lat": 46.70612,
+   "lon": 10.52062,
+   "scale": 0.092,
+   "heading": 155,
+   "label": 1,
+   "instead": 0.05
+  }
+ ],
+ "kronplatz": [
+  {
+   "model": "coronesMuseum",
+   "name": "Messner Mountain Museum Corones",
+   "he": "מוזיאון ההר קורונס (זאהה חדיד)",
+   "lat": 46.737287,
+   "lon": 11.954374,
+   "scale": 0.045,
+   "heading": 200,
+   "label": 1,
+   "instead": 0.03
+  }
+ ],
+ "matterhorn": [
+  {
+   "model": "gornergrat",
+   "name": "Kulmhotel Gornergrat",
+   "he": "המלון על הגורנרגראט 3100",
+   "lat": 45.98331,
+   "lon": 7.78463,
+   "scale": 0.052,
+   "heading": 225,
+   "label": 1,
+   "instead": 0.035
+  }
+ ],
+ "monterosa": [
+  {
+   "model": "margherita",
+   "name": "Capanna Regina Margherita",
+   "he": "בקתת מרגריטה 4554 – הבית הגבוה באירופה",
+   "lat": 45.927071,
+   "lon": 7.877016,
+   "scale": 0.034,
+   "heading": 180,
+   "label": 1,
+   "instead": 0.03
+  }
+ ],
+ "gran_sasso": [
+  {
+   "model": "campoImperatore",
+   "name": "Albergo di Campo Imperatore",
+   "he": "המלון של קמפו אימפראטורה 2130",
+   "lat": 42.442397,
+   "lon": 13.559007,
+   "scale": 0.056,
+   "heading": 180,
+   "label": 1,
+   "instead": 0.04
+  }
+ ],
+ "via_lattea": [
+  {
+   "model": "roundTower",
+   "name": "Torre Rossa",
+   "he": "המגדל האדום",
+   "lat": 44.95598,
+   "lon": 6.87904,
+   "scale": 0.036,
+   "heading": 0,
+   "colour": "#b3703f",
+   "instead": 0.015
+  },
+  {
+   "model": "skiJump",
+   "name": "Trampolini Olimpici di Pragelato",
+   "he": "מקפצות הסקי האולימפיות",
+   "lat": 45.00623,
+   "lon": 6.94091,
+   "scale": 0.12,
+   "heading": 297,
+   "label": 1,
+   "up": -12
+  },
+  {
+   "model": "skiJump",
+   "name": "Trampolino HS 106",
+   "lat": 45.00629,
+   "lon": 6.94028,
+   "scale": 0.1,
+   "heading": 297,
+   "up": -11
+  },
+  {
+   "model": "roundTower",
+   "name": "Torre Duchi d'Aosta",
+   "he": "המגדל הלבן של ססטרייר",
+   "lat": 44.955803,
+   "lon": 6.876848,
+   "scale": 0.054,
+   "heading": 0,
+   "label": 1,
+   "instead": 0.012
+  }
+ ],
+ "chamonix": [
+  {
+   "model": "aiguilleDuMidi",
+   "name": "Aiguille du Midi",
+   "he": "אגוי דו מידי 3842",
+   "lat": 45.87872,
+   "lon": 6.8874,
+   "scale": 0.19,
+   "heading": 340,
+   "label": 1,
+   "up": -60,
+   "instead": 0.08
+  }
+ ],
+ "tignes_val_disere": [
+  {
+   "model": "archDam",
+   "name": "Barrage du Chevril",
+   "he": "סכר שבריל",
+   "lat": 45.49525,
+   "lon": 6.9323,
+   "scale": 0.3,
+   "heading": 140,
+   "label": 1,
+   "instead": 0.05,
+   "el": 1608
+  },
+  {
+   "model": "aiguillePercee",
+   "name": "Aiguille Percée",
+   "he": "אגוי פרסה",
+   "lat": 45.48314,
+   "lon": 6.89351,
+   "scale": 0.06,
+   "heading": 0,
+   "label": 1
+  }
+ ],
+ "evasion_mont_blanc": [
+  {
+   "model": "statueMount",
+   "name": "Christ-Roi",
+   "he": "כריסט־רואה",
+   "lat": 45.902697,
+   "lon": 6.801804,
+   "scale": 0.025,
+   "heading": 180,
+   "label": 1
+  }
+ ],
+ "grand_tourmalet": [
+  {
+   "model": "picDuMidi",
+   "name": "Observatoire du Pic du Midi",
+   "he": "מצפה הכוכבים פיק דו מידי 2877",
+   "lat": 42.93676,
+   "lon": 0.1416,
+   "scale": 0.24,
+   "heading": 180,
+   "label": 1,
+   "up": -34,
+   "instead": 0.13
+  }
+ ],
+ "ventoux": [
+  {
+   "model": "ventouxTower",
+   "name": "Mont Ventoux",
+   "he": "מון ונטו 1910",
+   "lat": 44.173964,
+   "lon": 5.278398,
+   "scale": 0.065,
+   "heading": 180,
+   "label": 1,
+   "instead": 0.04
+  }
+ ],
+ "neiges_catalanes": [
+  {
+   "model": "solarFurnace",
+   "name": "Four solaire d'Odeillo",
+   "he": "תנור השמש באודיו",
+   "lat": 42.49372,
+   "lon": 2.02934,
+   "scale": 0.054,
+   "heading": 0,
+   "label": 1,
+   "instead": 0.05
+  }
+ ],
+ "hautes_vosges": [
+  {
+   "model": "radarBall",
+   "name": "Grand Ballon",
+   "he": "כדור הרדאר על הגראן באלון 1424",
+   "lat": 47.900836,
+   "lon": 7.098396,
+   "scale": 0.024,
+   "heading": 0,
+   "label": 1,
+   "instead": 0.02
+  }
+ ],
+ "val_di_fiemme": [
+  {
+   "model": "skiJump",
+   "name": "Trampolini Dal Ben",
+   "he": "מקפצות הסקי של פרדאצו (אולימפיאדת 2026)",
+   "lat": 46.32887,
+   "lon": 11.60612,
+   "scale": 0.12,
+   "heading": 260,
+   "label": 1,
+   "up": -11
+  },
+  {
+   "model": "skiJump",
+   "name": "Trampolino HS 109",
+   "lat": 46.32894,
+   "lon": 11.60567,
+   "scale": 0.11,
+   "heading": 257,
+   "up": -11
+  }
+ ],
+ "trois_vallees": [
+  {
+   "model": "caron3200",
+   "name": "Caron 3200",
+   "he": "קארון 3200 – המסעדה שעל הפסגה",
+   "lat": 45.26381,
+   "lon": 6.559785,
+   "scale": 0.0225,
+   "heading": 333,
+   "label": 1,
+   "instead": 0.02,
+   "up": -4.5
+  },
+  {
+   "model": "caronTowers",
+   "name": "Cime Caron",
+   "he": "סים קארון 3200",
+   "lat": 45.26376,
+   "lon": 6.5602,
+   "scale": 0.046,
+   "heading": 3,
+   "instead": 0.03,
+   "up": -1.5
+  },
+  {
+   "model": "glassWalk",
+   "lat": 45.263637,
+   "lon": 6.560376,
+   "scale": 0.0362,
+   "heading": 153,
+   "up": -6.56
+  },
+  {
+   "model": "glassWalk",
+   "lat": 45.263545,
+   "lon": 6.560536,
+   "scale": 0.0144,
+   "heading": 36,
+   "up": 0.1
+  },
+  {
+   "model": "glassWalk",
+   "lat": 45.26337,
+   "lon": 6.560474,
+   "scale": 0.0272,
+   "heading": 183,
+   "up": -3.81
+  },
+  {
+   "model": "glassWalk",
+   "lat": 45.263126,
+   "lon": 6.560546,
+   "scale": 0.0299,
+   "heading": 155,
+   "up": -4.64
+  },
+  {
+   "model": "glassWalk",
+   "lat": 45.263077,
+   "lon": 6.560302,
+   "scale": 0.0534,
+   "heading": 108,
+   "up": -11.82
+  },
+  {
+   "model": "glassRound",
+   "lat": 45.263492,
+   "lon": 6.560481,
+   "scale": 0.0153,
+   "heading": 0,
+   "up": -7.56
+  },
+  {
+   "model": "glassRound",
+   "lat": 45.263597,
+   "lon": 6.56059,
+   "scale": 0.0094,
+   "heading": 0,
+   "up": -2.92
+  },
+  {
+   "model": "glassRound",
+   "lat": 45.263004,
+   "lon": 6.560627,
+   "scale": 0.0094,
+   "heading": 0,
+   "up": -2.92
+  },
+  {
+   "model": "pecletBase",
+   "name": "Funitel Péclet",
+   "he": "פוניטל פקלה",
+   "lat": 45.295544,
+   "lon": 6.575771,
+   "scale": 0.0855,
+   "heading": 180,
+   "instead": 0.045,
+   "up": -2.5
+  },
+  {
+   "model": "pecletTop",
+   "name": "Péclet 2940",
+   "he": "פסגת פקלה",
+   "lat": 45.291701,
+   "lon": 6.614086,
+   "scale": 0.0525,
+   "heading": 277,
+   "instead": 0.03,
+   "up": -7.5
+  },
+  {
+   "model": "faceNordTop",
+   "name": "Face Nord",
+   "he": "פאס נור 3000",
+   "lat": 45.26614,
+   "lon": 6.59583,
+   "scale": 0.028,
+   "heading": 12,
+   "instead": 0.02,
+   "up": -4.5
+  },
+  {
+   "model": "deuxLacsTop",
+   "name": "Deux Lacs",
+   "he": "דו לאק",
+   "lat": 45.282095,
+   "lon": 6.573992,
+   "scale": 0.042,
+   "heading": 354,
+   "instead": 0.03
+  },
+  {
+   "model": "beeHut",
+   "name": "La Bee",
+   "he": "לה בי – האומגה",
+   "lat": 45.28229,
+   "lon": 6.5735,
+   "scale": 0.0145,
+   "heading": 20,
+   "label": 1,
+   "instead": 0.012,
+   "up": -3.5
+  }
+ ],
+ "asiago": [
+  {
+   "model": "leitenArch",
+   "name": "Sacrario Militare del Leiten",
+   "he": "אתר הזיכרון לייטן (אזיאגו)",
+   "lat": 45.87472,
+   "lon": 11.52103,
+   "scale": 0.084,
+   "heading": 270,
+   "label": 1,
+   "instead": 0.05
+  }
+ ],
+ "nevegal": [
+  {
+   "model": "nevegalFan",
+   "name": "Santuario Nostra Signora di Lourdes",
+   "he": "המקדש של נבגאל",
+   "lat": 46.09628,
+   "lon": 12.2745,
+   "scale": 0.066,
+   "heading": 180,
+   "label": 1,
+   "instead": 0.035
+  }
+ ],
+ "roccaraso": [
+  {
+   "model": "zurrone",
+   "name": "Sacrario ai Caduti senza Croce – Monte Zurrone",
+   "he": "אנדרטת מונטה זורונה",
+   "lat": 41.84168,
+   "lon": 14.06183,
+   "scale": 0.03,
+   "heading": 270,
+   "label": 1,
+   "instead": 0.015
+  }
+ ],
+ "campitello": [
+  {
+   "model": "glassPyramid",
+   "name": "Piramide di Campitello Matese",
+   "he": "פירמידת הזכוכית",
+   "lat": 41.46217,
+   "lon": 14.39125,
+   "scale": 0.026,
+   "heading": 0,
+   "label": 1,
+   "instead": 0.015
+  }
+ ],
+ "terminillo": [
+  {
+   "model": "roundHotelDark",
+   "name": "Albergo rotondo (Terminillo)",
+   "he": "המלון העגול",
+   "lat": 42.456,
+   "lon": 12.97475,
+   "scale": 0.028,
+   "heading": 0,
+   "instead": 0.016
+  }
+ ],
+ "majella": [
+  {
+   "model": "roundHotel",
+   "name": "Hotel Passo San Leonardo",
+   "he": "מלון פאסו סן לאונרדו",
+   "lat": 42.0726,
+   "lon": 14.02986,
+   "scale": 0.03,
+   "heading": 0,
+   "label": 1,
+   "instead": 0.016
+  }
+ ],
+ "paganella": [
+  {
+   "model": "tvMasts",
+   "name": "Cima Paganella",
+   "he": "תורני השידור של פגנלה",
+   "lat": 46.14406,
+   "lon": 11.03772,
+   "scale": 0.06,
+   "heading": 90,
+   "instead": 0.02
+  }
+ ],
+ "schnalstal": [
+  {
+   "model": "stepHotel",
+   "name": "Kurzras",
+   "he": "המלונות המדורגים של קורצראס",
+   "lat": 46.75792,
+   "lon": 10.78097,
+   "scale": 0.062,
+   "heading": 170,
+   "instead": 0.03
+  },
+  {
+   "model": "stepHotel",
+   "name": "Kurzras",
+   "he": "המלונות המדורגים של קורצראס",
+   "lat": 46.75765,
+   "lon": 10.78002,
+   "scale": 0.062,
+   "heading": 195,
+   "instead": 0.03
+  }
+ ],
+ "ortler": [
+  {
+   "model": "tibetHut",
+   "name": "Tibethütte – Rifugio Tibet",
+   "he": "הבקתה הטיבטית 2800",
+   "lat": 46.5275,
+   "lon": 10.4559,
+   "scale": 0.02,
+   "heading": 90,
+   "label": 1,
+   "instead": 0.012
+  }
+ ],
+ "madesimo": [
+  {
+   "model": "goldMadonna",
+   "name": "Nostra Signora d'Europa",
+   "he": "המדונה המוזהבת של מוטה",
+   "lat": 46.41773,
+   "lon": 9.3623,
+   "scale": 0.016,
+   "heading": 200,
+   "label": 1,
+   "instead": 0.008
+  }
+ ],
+ "macugnaga": [
+  {
+   "model": "goldMadonna",
+   "name": "Madonna delle Nevi",
+   "he": "המדונה המוזהבת של מונטה מורו",
+   "lat": 45.99849,
+   "lon": 7.98008,
+   "scale": 0.008,
+   "heading": 180,
+   "label": 1
+  }
+ ]
+}

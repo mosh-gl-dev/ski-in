@@ -1,0 +1,269 @@
+{
+ "_about": "What was found by hand about Alpe di Mera (Scopello) and Bielmonte (Oasi Zegna), winter 2026/27. Sources: data-sources/research/it/out/bielmonte.json",
+ "lifts": {
+  "Scopello - Mera": {
+   "he": "סקופלו – מרה"
+  },
+  "Seggiovia Biposto Bimella": {
+   "he": "בימלה"
+  },
+  "Dosso Grande": {
+   "he": "דוסו גרנדה"
+  },
+  "Camparient": {
+   "he": "קמפריינט"
+  },
+  "Buca di Forno": {
+   "he": "בוקה די פורנו"
+  },
+  "Moncerchio": {
+   "he": "מונטה צ'רקיו"
+  },
+  "Muschiera": {
+   "he": "מוסקיירה"
+  },
+  "Piazzale": {
+   "he": "פיאצאלה"
+  },
+  "Campo": {
+   "he": "קמפו"
+  },
+  "Massaro": {
+   "he": "מסארו"
+  },
+  "Montemarca": {
+   "he": "מונטה מרקה"
+  },
+  "Tappetino Piazzale": {
+   "he": "המסוע של הפיאצאלה"
+  },
+  "Tapis Roulant": {
+   "he": "המסוע של מרה"
+  }
+ },
+ "walls": [
+  "#efede6",
+  "#4a3327",
+  "#6b4a36",
+  "#8f877b",
+  "#d9c7a4",
+  "#b9ad98"
+ ],
+ "roofs": [
+  "#4b4b4e",
+  "#6f6a64",
+  "#8a8680",
+  "#7a4a3c"
+ ],
+ "palettes": [
+  {
+   "name": "Alpe di Mera",
+   "lat": 45.746,
+   "lon": 8.0875,
+   "km": 0.5,
+   "walls": [
+    "#efede6",
+    "#4a3327",
+    "#6b4a36",
+    "#8f877b"
+   ],
+   "roofs": [
+    "#4b4b4e",
+    "#6f6a64",
+    "#7a4a3c"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Scopello",
+   "lat": 45.7728,
+   "lon": 8.094,
+   "km": 0.6,
+   "walls": [
+    "#efede6",
+    "#d9c7a4",
+    "#8f877b",
+    "#e0c48a",
+    "#b9ad98"
+   ],
+   "roofs": [
+    "#6f6a64",
+    "#8a8680"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Bielmonte",
+   "lat": 45.6624,
+   "lon": 8.0885,
+   "km": 0.4,
+   "walls": [
+    "#4a3327",
+    "#6b4a36",
+    "#efede6",
+    "#8f877b"
+   ],
+   "roofs": [
+    "#4b4b4e",
+    "#6f6a64"
+   ],
+   "style": "timber"
+  }
+ ],
+ "places": [
+  {
+   "name": "Rifugio Camparient",
+   "he": "ריפוג'ו קמפריינט",
+   "kind": "food",
+   "lat": 45.7473,
+   "lon": 8.08821
+  },
+  {
+   "name": "La Capanna",
+   "he": "לה קפנה",
+   "kind": "food",
+   "lat": 45.74562,
+   "lon": 8.08722
+  },
+  {
+   "name": "Bar Piero",
+   "he": "בר פיירו",
+   "kind": "food",
+   "lat": 45.74662,
+   "lon": 8.08904
+  },
+  {
+   "name": "Bar Boschetto",
+   "he": "בר בוסקטו",
+   "kind": "food",
+   "lat": 45.74241,
+   "lon": 8.08854
+  },
+  {
+   "name": "Bar Campo",
+   "he": "בר קמפו",
+   "kind": "food",
+   "lat": 45.74216,
+   "lon": 8.08233
+  },
+  {
+   "name": "La Baita",
+   "he": "לה באיטה",
+   "kind": "food",
+   "lat": 45.74495,
+   "lon": 8.08582
+  },
+  {
+   "name": "Albergo Bucaneve",
+   "he": "בוקנווה",
+   "kind": "food",
+   "lat": 45.66206,
+   "lon": 8.0891
+  },
+  {
+   "name": "Bar-Ristorante Chalet",
+   "he": "שאלה ביאלמונטה",
+   "kind": "food",
+   "lat": 45.66205,
+   "lon": 8.0878
+  },
+  {
+   "name": "Locanda Bocchetto Sessera",
+   "he": "בוקטו ססרה",
+   "kind": "food",
+   "lat": 45.66386,
+   "lon": 8.06241
+  },
+  {
+   "name": "Santuario della Madonna della Neve",
+   "he": "מדונה דלה נווה",
+   "kind": "landmark",
+   "lat": 45.74638,
+   "lon": 8.08777
+  },
+  {
+   "name": "Santa Maria Assunta, Scopello",
+   "he": "כנסיית סקופלו",
+   "kind": "landmark",
+   "lat": 45.77274,
+   "lon": 8.09504
+  },
+  {
+   "name": "Palasport Bielmonte",
+   "he": "אולם הספורט ביאלמונטה",
+   "kind": "landmark",
+   "lat": 45.66223,
+   "lon": 8.08792
+  },
+  {
+   "name": "Monte Camparient",
+   "he": "קמפריינט 1739",
+   "kind": "peak",
+   "lat": 45.73839,
+   "lon": 8.08678
+  },
+  {
+   "name": "Monte Bimella",
+   "he": "בימלה 1722",
+   "kind": "peak",
+   "lat": 45.73683,
+   "lon": 8.0722
+  },
+  {
+   "name": "Monte Cerchio",
+   "he": "מונטה צ'רקיו 1621",
+   "kind": "peak",
+   "lat": 45.66662,
+   "lon": 8.08749
+  },
+  {
+   "name": "Monte Marca",
+   "he": "מונטה מרקה 1616",
+   "kind": "peak",
+   "lat": 45.66558,
+   "lon": 8.08158
+  },
+  {
+   "name": "Monte Massaro",
+   "he": "מונטה מסארו 1494",
+   "kind": "peak",
+   "lat": 45.67497,
+   "lon": 8.08494
+  }
+ ],
+ "he": {
+  "Scopello": "סקופלו",
+  "Pila": "פילה",
+  "Alpe di Mera": "אלפה די מרה",
+  "Bielmonte": "ביאלמונטה",
+  "Micciolo": "מיצ'ולו",
+  "Failungo Inferiore": "פאילונגו",
+  "Casa Pareti": "קאזה פרטי",
+  "Villa Bella": "וילה בלה",
+  "Rua": "רואה"
+ },
+ "parts": [
+  {
+   "name": "Alpe di Mera",
+   "he": "אלפה די מרה",
+   "lat": 45.75,
+   "lon": 8.085,
+   "km": 4,
+   "also": [
+    "Mera",
+    "Scopello"
+   ]
+  },
+  {
+   "name": "Bielmonte",
+   "he": "ביאלמונטה",
+   "lat": 45.668,
+   "lon": 8.082,
+   "km": 3,
+   "also": [
+    "Oasi Zegna",
+    "Bielmonte"
+   ]
+  }
+ ]
+}

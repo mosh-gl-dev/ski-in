@@ -1,0 +1,515 @@
+{
+ "_about": "What was found by hand about Bormio, Santa Caterina and Cima Piazzi (winter 2026/27). Sources: data-sources/research/it/out/bormio.json",
+ "lifts": {
+  "Bormio 2000 - Cima Bianca": {
+   "he": "בורמיו 2000–צ'ימה ביאנקה",
+   "colour": "#e9e9ea"
+  },
+  "Bormio - Bormio 2000": {
+   "he": "בורמיו–בורמיו 2000",
+   "colour": "#c8202c",
+   "station": [
+    "stationBox",
+    "#7c3b33"
+   ]
+  },
+  "Plaghera - Sobretta - Vallalpe": {
+   "he": "פלאגרה–סוברטה–ואל אלפה",
+   "colour": "#a9adb0"
+  },
+  "Vallalpe": {
+   "he": "ואל אלפה",
+   "colour": "#aab4c0"
+  },
+  "Bormio 2000 - Cimino": {
+   "he": "צ'ימינו",
+   "colour": "#d8d9d6"
+  },
+  "Valbella - Bormio 3000": {
+   "he": "ואלבלה–בורמיו 3000",
+   "colour": "#d9dde0"
+  },
+  "Nuova Paradiso": {
+   "he": "נואובה פרדיזו"
+  },
+  "Isolaccia - Pian della Mota": {
+   "he": "איזולאצ'ה–פיאן דלה מוטה",
+   "seats": 8,
+   "colour": "#e08a98"
+  },
+  "Santa Caterina - Plaghera": {
+   "he": "סנטה קתרינה–פלאגרה",
+   "colour": "#8f9398"
+  },
+  "Forte - Tadè": {
+   "he": "פורטה–טאדה"
+  },
+  "La Rossa - San Colombano": {
+   "he": "לה רוסה–סן קולומבאנו"
+  },
+  "Palancana": {
+   "he": "פאלנקאנה"
+  },
+  "Le Motte - Dossaccio": {
+   "he": "לה מוטה–דוסאצ'ו"
+  },
+  "(progetto) Ciuk-La Rocca": {
+   "he": "צ'וק–לה רוקה",
+   "state": "removed"
+  },
+  "Bormio 2000 - Pian dei Larici": {
+   "he": "פיאן דיי לאריצ'י"
+  },
+  "Ciuk - Laghetti": {
+   "he": "צ'וק–לאגטי"
+  },
+  "Plaghera di fuori": {
+   "he": "פלאגרה די פואורי"
+  },
+  "Tresero": {
+   "he": "טרזרו"
+  },
+  "Masucco": {
+   "he": "מאזוקו"
+  },
+  "Scoiattoli 1": {
+   "he": "סקויאטולי 1"
+  },
+  "Monte Masucco": {
+   "he": "מונטה מאזוקו"
+  },
+  "Baby 2000": {
+   "he": "דה ג'ונגל"
+  },
+  "Scoiattoli 2": {
+   "he": "סקויאטולי 2"
+  },
+  "Bambi": {
+   "he": "במבי"
+  },
+  "Marmotta": {
+   "he": "מרמוטה"
+  },
+  "Sunny Valley": {
+   "he": "סאני ואלי"
+  },
+  "Gipeto": {
+   "he": "ג'יפטו"
+  },
+  "Campo Scuola Santa Caterina": {
+   "he": "קמפו סקואולה"
+  },
+  "Leprotto": {
+   "he": "לפרוטו"
+  },
+  "Lepre Bianca": {
+   "he": "לפרה ביאנקה"
+  },
+  "Le Motte": {
+   "he": "לה מוטה"
+  }
+ },
+ "walls": [
+  "#e8e2d6",
+  "#d8c9a6",
+  "#cdbfa6",
+  "#cfa196",
+  "#d9b98a",
+  "#a89c88",
+  "#8f8a80",
+  "#6a4a38"
+ ],
+ "roofs": [
+  "#85827a",
+  "#6f7d76",
+  "#7c4a3c",
+  "#6b6058",
+  "#98938a"
+ ],
+ "palettes": [
+  {
+   "name": "Bormio",
+   "lat": 46.4655,
+   "lon": 10.3735,
+   "km": 1.0,
+   "walls": [
+    "#ece7dc",
+    "#e0d3b8",
+    "#d8c9a6",
+    "#e2c8b4",
+    "#cdbfa6",
+    "#e8e2da",
+    "#6a4a38"
+   ],
+   "roofs": [
+    "#85827a",
+    "#6b6058",
+    "#7c4a3c",
+    "#98938a"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Bormio old town – Via Roma, Piazza Cavour",
+   "lat": 46.4678,
+   "lon": 10.376,
+   "km": 0.32,
+   "walls": [
+    "#e8e2d0",
+    "#d8c9a6",
+    "#cdbfa6",
+    "#cfa196",
+    "#d9b98a",
+    "#8f8a80",
+    "#a89c88"
+   ],
+   "roofs": [
+    "#7c4a3c",
+    "#85827a",
+    "#6f7d76",
+    "#8a5a48"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Bormio 2000",
+   "lat": 46.4446,
+   "lon": 10.389,
+   "km": 0.3,
+   "walls": [
+    "#b39b4a",
+    "#d9d2c2",
+    "#6a4a38",
+    "#8f8a80"
+   ],
+   "roofs": [
+    "#6d625a",
+    "#857d74"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Ciuk",
+   "lat": 46.4545,
+   "lon": 10.3866,
+   "km": 0.3,
+   "walls": [
+    "#e8e2d6",
+    "#5f4332",
+    "#6a4a38",
+    "#d8ccb8"
+   ],
+   "roofs": [
+    "#6b6058",
+    "#85827a"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Santa Caterina Valfurva",
+   "lat": 46.4128,
+   "lon": 10.493,
+   "km": 0.9,
+   "walls": [
+    "#ece9e2",
+    "#e3dccb",
+    "#e3b1a8",
+    "#dcc9ae",
+    "#6b4030",
+    "#7c4a35",
+    "#9a958a"
+   ],
+   "roofs": [
+    "#5f5c58",
+    "#6f706c",
+    "#85827a"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Isolaccia",
+   "lat": 46.4888,
+   "lon": 10.2955,
+   "km": 0.7,
+   "walls": [
+    "#efece6",
+    "#e6dfd0",
+    "#e2c8a8",
+    "#d9b98a",
+    "#d6a890",
+    "#6a4a38"
+   ],
+   "roofs": [
+    "#85827a",
+    "#7c4a3c",
+    "#6b6058",
+    "#98938a"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Oga – Le Motte",
+   "lat": 46.4635,
+   "lon": 10.3475,
+   "km": 0.6,
+   "walls": [
+    "#efece6",
+    "#e6dfd0",
+    "#ddcfb4",
+    "#6a4a38"
+   ],
+   "roofs": [
+    "#85827a",
+    "#9c5f48",
+    "#6b6058"
+   ],
+   "style": "balcony"
+  }
+ ],
+ "places": [
+  {
+   "name": "Pista Stelvio",
+   "he": "פיסטת סטלביו – שערי הזינוק 2255",
+   "kind": "landmark",
+   "lat": 46.4386,
+   "lon": 10.3976
+  },
+  {
+   "name": "Stelvio Ski Centre",
+   "he": "סטלביו סקי סנטר – קו הסיום האולימפי",
+   "kind": "landmark",
+   "lat": 46.4617,
+   "lon": 10.3729
+  },
+  {
+   "name": "Heaven 3000",
+   "he": "הבן 3000 – מסעדה בפסגה",
+   "kind": "food",
+   "lat": 46.42051,
+   "lon": 10.41116
+  },
+  {
+   "name": "Cima Bianca",
+   "he": "צ'ימה ביאנקה 3012",
+   "kind": "peak",
+   "lat": 46.42055,
+   "lon": 10.41107
+  },
+  {
+   "name": "Chalet La Rocca",
+   "he": "שאלה לה רוקה – אפרה סקי",
+   "kind": "food",
+   "lat": 46.44284,
+   "lon": 10.39854
+  },
+  {
+   "name": "Chalet dei Rododendri",
+   "he": "שאלה דיי רודודנדרי",
+   "kind": "food",
+   "lat": 46.44211,
+   "lon": 10.39825
+  },
+  {
+   "name": "Bei Laghetti",
+   "he": "ביי לאגטי",
+   "kind": "food",
+   "lat": 46.44241,
+   "lon": 10.3936
+  },
+  {
+   "name": "Gallo Cedrone",
+   "he": "גאלו צ'דרונה – בורמיו 2000",
+   "kind": "food",
+   "lat": 46.44459,
+   "lon": 10.39007
+  },
+  {
+   "name": "Ciuk Après Ski",
+   "he": "צ'וק – אפרה סקי",
+   "kind": "food",
+   "lat": 46.45388,
+   "lon": 10.38787
+  },
+  {
+   "name": "Piazza Cavour – Kuerc",
+   "he": "פיאצה קאבור והקוארץ – הכיכר העתיקה",
+   "kind": "landmark",
+   "lat": 46.46763,
+   "lon": 10.3772
+  },
+  {
+   "name": "Torre Civica",
+   "he": "מגדל הפעמון של בורמיו",
+   "kind": "landmark",
+   "lat": 46.46805,
+   "lon": 10.37792
+  },
+  {
+   "name": "Collegiata dei Santi Gervasio e Protasio",
+   "he": "הקולג'אטה של בורמיו",
+   "kind": "landmark",
+   "lat": 46.46754,
+   "lon": 10.37789
+  },
+  {
+   "name": "Ponte di Combo",
+   "he": "גשר קומבו העתיק",
+   "kind": "landmark",
+   "lat": 46.46654,
+   "lon": 10.37943
+  },
+  {
+   "name": "Bormio Terme",
+   "he": "בורמיו טרמה – מרחצאות חמים",
+   "kind": "landmark",
+   "lat": 46.46997,
+   "lon": 10.36923
+  },
+  {
+   "name": "QC Terme Bagni Nuovi",
+   "he": "באני נואובי – גרנד הוטל וספא",
+   "kind": "landmark",
+   "lat": 46.48643,
+   "lon": 10.3608
+  },
+  {
+   "name": "QC Terme Bagni Vecchi",
+   "he": "באני וקי – מרחצאות רומיים",
+   "kind": "landmark",
+   "lat": 46.49225,
+   "lon": 10.36104
+  },
+  {
+   "name": "Forte Venini",
+   "he": "מבצר וניני – אוגה",
+   "kind": "landmark",
+   "lat": 46.4684,
+   "lon": 10.33928
+  },
+  {
+   "name": "Chiesa di San Colombano",
+   "he": "כנסיית סן קולומבאנו",
+   "kind": "landmark",
+   "lat": 46.45501,
+   "lon": 10.29554
+  },
+  {
+   "name": "Conca Bianca",
+   "he": "קונקה ביאנקה",
+   "kind": "food",
+   "lat": 46.47397,
+   "lon": 10.30071
+  },
+  {
+   "name": "Le Motte Ristorante",
+   "he": "לה מוטה – מסעדה",
+   "kind": "food",
+   "lat": 46.4762,
+   "lon": 10.35108
+  },
+  {
+   "name": "Sunny Valley Kelo Lodge",
+   "he": "סאני ואלי – לודג' מבולי עץ 2650",
+   "kind": "food",
+   "lat": 46.38704,
+   "lon": 10.48008
+  },
+  {
+   "name": "Rifugio Paradiso",
+   "he": "ריפוג'ו פרדיזו",
+   "kind": "food",
+   "lat": 46.40562,
+   "lon": 10.49018
+  },
+  {
+   "name": "Monte Sobretta",
+   "he": "מונטה סוברטה 3296",
+   "kind": "peak",
+   "lat": 46.39808,
+   "lon": 10.43771
+  },
+  {
+   "name": "Cima de' Piazzi",
+   "he": "צ'ימה פיאצי 3439",
+   "kind": "peak",
+   "lat": 46.41696,
+   "lon": 10.28509
+  },
+  {
+   "name": "Cima di Reit",
+   "he": "צ'ימה די רייט 3049",
+   "kind": "peak",
+   "lat": 46.49557,
+   "lon": 10.39411
+  }
+ ],
+ "parts": [
+  {
+   "name": "Bormio",
+   "he": "בורמיו",
+   "lat": 46.444,
+   "lon": 10.392,
+   "km": 7,
+   "also": [
+    "Bormio 2000",
+    "Bormio 3000",
+    "Cima Bianca",
+    "Stelvio",
+    "סטלביו",
+    "בורמיו 2000"
+   ]
+  },
+  {
+   "name": "Santa Caterina Valfurva",
+   "he": "סנטה קתרינה ואלפורבה",
+   "lat": 46.402,
+   "lon": 10.483,
+   "km": 6,
+   "also": [
+    "Santa Caterina",
+    "Valfurva",
+    "סנטה קתרינה"
+   ]
+  },
+  {
+   "name": "Cima Piazzi – San Colombano",
+   "he": "צ'ימה פיאצי – סן קולומבאנו",
+   "lat": 46.467,
+   "lon": 10.317,
+   "km": 7,
+   "also": [
+    "Isolaccia",
+    "Oga",
+    "Le Motte",
+    "Valdidentro",
+    "איזולאצ'ה",
+    "אוגה"
+   ]
+  }
+ ],
+ "he": {
+  "Bormio": "בורמיו",
+  "Santa Caterina Valfurva": "סנטה קתרינה",
+  "Isolaccia": "איזולאצ'ה",
+  "Oga": "אוגה",
+  "San Nicolò": "סן ניקולו",
+  "Sant'Antonio": "סנט אנטוניו",
+  "Premadio": "פרמאדיו",
+  "Pedenosso": "פדנוסו",
+  "Piatta": "פיאטה",
+  "Cepina": "צ'פינה",
+  "Uzza": "אוצה",
+  "Santa Lucia": "סנטה לוצ'יה"
+ },
+ "crowds": [
+  {
+   "lat": 46.44274,
+   "lon": 10.39824,
+   "heading": 60,
+   "w": 0.014,
+   "d": 0.01,
+   "n": 75,
+   "party": true
+  }
+ ]
+}

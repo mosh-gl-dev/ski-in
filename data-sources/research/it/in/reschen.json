@@ -1,0 +1,424 @@
+{
+ "key": "reschen",
+ "id": "c293da68fe21",
+ "title": "Reschensee (Schöneben – Haideralm – Watles)",
+ "he": "אגם רשן (שנבן – היידראלם – ואטלס)",
+ "km": 36.2,
+ "also": [
+  "Schöneben - Belpiano",
+  "Schöneben",
+  "Watles - Vatles",
+  "Watles",
+  "Vatles",
+  "Schöneben – Haideralm (Reschenpass)",
+  "שנבן – היידראלם (מעבר רשן)",
+  "Belpiano",
+  "Malga San Valentino",
+  "Reschen",
+  "Resia",
+  "St. Valentin",
+  "San Valentino alla Muta",
+  "Reschensee",
+  "Burgeis",
+  "Burgusio",
+  "Mals",
+  "Malles"
+ ],
+ "villages": [],
+ "web": "https://www.schoeneben.it/",
+ "middle": [
+  46.76259,
+  10.50391
+ ],
+ "heights_m": [
+  1457.1,
+  2553.7
+ ],
+ "box": {
+  "south": 46.7035,
+  "north": 46.8217,
+  "west": 10.476,
+  "east": 10.5318
+ },
+ "lifts": [
+  {
+   "name": "Haideralm – Schöneben",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 4319,
+   "from_m": 1470,
+   "to_m": 1888,
+   "a": [
+    46.76565,
+    10.5308
+   ],
+   "b": [
+    46.80128,
+    10.51078
+   ]
+  },
+  {
+   "name": "Reschen-Piz Schöneben / Cabinovia Piz-Belpiano, Reschen-Piz Schöneben, Cabinovia Piz-Belpiano",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 2274,
+   "from_m": 1504,
+   "to_m": 2117,
+   "a": [
+    46.8217,
+    10.50884
+   ],
+   "b": [
+    46.80497,
+    10.49172
+   ]
+  },
+  {
+   "name": "Bergbahn Haideralm, Funivia Malga San Valentino",
+   "ref": null,
+   "type": "gondola",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 2129,
+   "from_m": 1462,
+   "to_m": 2154,
+   "a": [
+    46.76528,
+    10.53185
+   ],
+   "b": [
+    46.76112,
+    10.5046
+   ]
+  },
+  {
+   "name": "Watles - Vatles, Watles, Vatles",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1373,
+   "from_m": 2130,
+   "to_m": 2495,
+   "a": [
+    46.70864,
+    10.49305
+   ],
+   "b": [
+    46.71974,
+    10.48522
+   ]
+  },
+  {
+   "name": "Jochbahn - Cabinovia Jochbahn",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1317,
+   "from_m": 2060,
+   "to_m": 2331,
+   "a": [
+    46.80725,
+    10.49471
+   ],
+   "b": [
+    46.79547,
+    10.49307
+   ]
+  },
+  {
+   "name": "Höllental",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 1317,
+   "from_m": 1889,
+   "to_m": 2304,
+   "a": [
+    46.80142,
+    10.51052
+   ],
+   "b": [
+    46.79552,
+    10.49553
+   ]
+  },
+  {
+   "name": "Rojensesselbahn - Seggiovia Rojen",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1300,
+   "from_m": 1942,
+   "to_m": 2381,
+   "a": [
+    46.80118,
+    10.47638
+   ],
+   "b": [
+    46.79401,
+    10.48985
+   ]
+  },
+  {
+   "name": "Prämajur-Höferalm",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 1257,
+   "from_m": 1725,
+   "to_m": 2143,
+   "a": [
+    46.70386,
+    10.5086
+   ],
+   "b": [
+    46.70768,
+    10.4931
+   ]
+  },
+  {
+   "name": "Zwölferkopfbahn – Seggiovia Zwölferkopf",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 1094,
+   "from_m": 1940,
+   "to_m": 2302,
+   "a": [
+    46.80098,
+    10.47621
+   ],
+   "b": [
+    46.79149,
+    10.47995
+   ]
+  },
+  {
+   "name": "Fraiten",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1016,
+   "from_m": 2108,
+   "to_m": 2338,
+   "a": [
+    46.8042,
+    10.48787
+   ],
+   "b": [
+    46.79547,
+    10.49178
+   ]
+  },
+  {
+   "name": "Tschunggai",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 321,
+   "from_m": 2107,
+   "to_m": 2163,
+   "a": [
+    46.70507,
+    10.49206
+   ],
+   "b": [
+    46.70716,
+    10.48916
+   ]
+  },
+  {
+   "name": "Valatschlift",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 226,
+   "from_m": 2135,
+   "to_m": 2181,
+   "a": [
+    46.76246,
+    10.50477
+   ],
+   "b": [
+    46.7623,
+    10.50182
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 126,
+   "from_m": 2138,
+   "to_m": 2164,
+   "a": [
+    46.80416,
+    10.49096
+   ],
+   "b": [
+    46.80307,
+    10.49145
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 84,
+   "from_m": 2120,
+   "to_m": 2132,
+   "a": [
+    46.80475,
+    10.49131
+   ],
+   "b": [
+    46.80415,
+    10.49196
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 60,
+   "from_m": 2130,
+   "to_m": 2142,
+   "a": [
+    46.80428,
+    10.49233
+   ],
+   "b": [
+    46.80392,
+    10.49291
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 55,
+   "from_m": 2111,
+   "to_m": 2112,
+   "a": [
+    46.70555,
+    10.49249
+   ],
+   "b": [
+    46.70519,
+    10.49301
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 54,
+   "from_m": 2152,
+   "to_m": 2161,
+   "a": [
+    46.76139,
+    10.50399
+   ],
+   "b": [
+    46.76168,
+    10.50343
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 50,
+   "from_m": 2132,
+   "to_m": 2136,
+   "a": [
+    46.80415,
+    10.49189
+   ],
+   "b": [
+    46.80439,
+    10.49133
+   ]
+  }
+ ],
+ "runs": [
+  "1 Talabfahrt Schöneben (easy)",
+  "1 Talabfahrt Schöneben (intermediate)",
+  "10 10:Talabfahrt Haideralm (easy)",
+  "10 10:Talabfahrt Haideralm (intermediate)",
+  "10 Talabfahrt Haideralm (intermediate)",
+  "11 Höllental (intermediate)",
+  "11 Hölltentl (intermediate)",
+  "12 Erlebnisabfahrt Haideralm (easy)",
+  "12: Erlebnisabfahrt Haideralm (easy)",
+  "13 (easy)",
+  "13 Valatschabfahrt (easy)",
+  "1: Talabfahrt Schöneben (intermediate)",
+  "2 2: Jochabfahrt (easy)",
+  "2 2: Jochabfahrt;Abzweig 1: Talabfahrt Schöneben (easy)",
+  "2 2: Jochabfahrt;Abzweig 1:Talabfahrt Schöneben (easy)",
+  "2 Schönebenabfahrt (easy)",
+  "2 Verbindung Bergbahn Schöneben Lift Fraiten (novice)",
+  "3 Jochabfahrt (easy)",
+  "4 4: Aussichtsabfahrt (easy)",
+  "4 Aussichtsabfahrt (easy)",
+  "5 Zehnerabfahrt (intermediate)",
+  "6 Rojenabfahrt (advanced)",
+  "7 Hütteltal (advanced)",
+  "9 Zwölferkopf II (advanced)",
+  "Freeride-Piste Sautal (freeride)",
+  "Gipfelabfahrt Watles (easy)",
+  "Hütteltal (easy)",
+  "Hütteltal (intermediate)",
+  "Snowpark (None)",
+  "Tschunggaipiste (easy)",
+  "Watles - Vatles, Watles, Vatles (easy)",
+  "Watles - Vatles, Watles, Vatles (intermediate)",
+  "Watles Abfahrt (intermediate)",
+  "Watles Piste (intermediate)",
+  "leichte Watles Piste (easy)"
+ ]
+}

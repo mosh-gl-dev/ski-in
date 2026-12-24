@@ -1,0 +1,41 @@
+{
+ "_about": "Facades seen on photos; the url of each in data-sources/research/fr/out/sainte_anne.json. Floors counted or estimated from the photos.",
+ "houses": [
+  {
+   "name": "Chalet Sainte-Anne",
+   "lat": 44.46741,
+   "lon": 6.7209,
+   "floors": 5,
+   "wall": "#f0ebe0",
+   "roof": "gable",
+   "roofc": "#4e5866",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "La Renardière",
+   "lat": 44.46766,
+   "lon": 6.72055,
+   "floors": 3,
+   "wall": "#b4683a",
+   "roof": "gable",
+   "roofc": "#b2b4ae",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "La Résinière",
+   "lat": 44.46353,
+   "lon": 6.71705,
+   "floors": 2,
+   "wall": "#5c4534",
+   "roof": "gable",
+   "roofc": "#a3a79f",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  }
+ ]
+}

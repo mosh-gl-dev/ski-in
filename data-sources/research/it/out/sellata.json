@@ -1,0 +1,48 @@
+{
+ "key": "sellata",
+ "status": "partly",
+ "status_note": "Being rebuilt: since August 2026 works are under way for a new chair from 1350 to 1500 m (joining the existing chair to the top) and a 480 m artificial ski slope, with 951 beeches to be felled. Whether the old lifts run in winter 2026/27 was not found (official site refuses automated readers, web search ran out)",
+ "official_km": 6.6,
+ "official_lifts": 6,
+ "map_errors": [
+  "A new chair from the pass (1350 m) to the foot of the existing chair (1500 m) is under construction since Aug 2026: not added. It follows the line of the drag Pierfaone2 (40.50671,15.76436 -> 40.50464,15.75903); whether that drag was already taken down was not found",
+  "The map holds two areas with one ski pass: Sellata-Pierfaone and Arioso (Nibbio, Falchetto, Aquilotto, in Sasso di Castalda)"
+ ],
+ "signature": [
+  "Pass of La Sellata, 40.5067,15.7642, 1370 m: car park, a building with a turquoise roof (40.50695,15.7638), a hotel with a large dark grey roof (40.5063,15.7647), a many-sided building (40.5058,15.7644) - from the aerial, heights and fronts not seen",
+  "Smooth beech-covered ridge of Pierfaone and Arioso, 1700 m, with short bare clearings on the top",
+  "Building site of 2026: new chair 1350-1500 m and artificial slope 480 x 20 m beside the pass"
+ ],
+ "facts": [
+  {
+   "about": "Seggiovia Pierfaone3",
+   "what": "2-seat chair, Graffer 2001",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/sellata/ski-lifts/"
+  },
+  {
+   "about": "La Sellata",
+   "what": "works started by Aug 2026: new chair 1350-1500 m, artificial slope 480 m, building with terrace; 951 trees (19 Aug 2026)",
+   "seen": "text",
+   "url": "https://www.neveitalia.it/appennini/news/basilicata-polemiche-per-la-realizzazione-della-pista-da-sci-sintetica-piu-lunga-d-italia-nel-comprensorio-sellata-pierfaone"
+  },
+  {
+   "about": "Monte Arioso",
+   "what": "Falchetto, Nibbio, Aquilotto drags, 2.6 km",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/arioso-sasso-di-castalda/ski-lifts/"
+  },
+  {
+   "about": "walls",
+   "what": "Abriola, the village of the district: cream and stone houses, terracotta roofs (no photo of the pass itself was found)",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Veduta_panoramica_di_Abriiola.jpg"
+  },
+  {
+   "about": "roofs",
+   "what": "turquoise, dark grey and red-brown roofs at the pass",
+   "seen": "photo",
+   "url": "https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer"
+  }
+ ]
+}

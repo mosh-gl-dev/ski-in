@@ -1,0 +1,241 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/it/out/san_domenico.json",
+ "lifts": {
+  "Funivia San Domenico - Ciamporino": {
+   "he": "סן דומניקו – צ'יאמפורינו",
+   "colour": "#26282c"
+  },
+  "CD4 Ciamporino - Dosso": {
+   "he": "דוסו",
+   "station": [
+    "stationHood",
+    "#3f464c"
+   ]
+  },
+  "SBK6 Bondolero": {
+   "he": "בונדולרו",
+   "colour": "#2a2d31",
+   "station": [
+    "stationBox",
+    "#c79a5f"
+   ]
+  },
+  "CF4 Ciamporino": {
+   "he": "צ'יאמפורינו"
+  },
+  "Monte Cazzola": {
+   "he": "מונטה קצולה"
+  },
+  "Seggiovia San Domenico - Casa Rossa": {
+   "he": "קאזה רוסה",
+   "state": "closed"
+  },
+  "Cazzola 2": {
+   "he": "קצולה 2"
+  },
+  "Cazzola 3": {
+   "he": "קצולה 3"
+  }
+ },
+ "walls": [
+  "#f0ebe1",
+  "#a8a095",
+  "#8c857b",
+  "#7a3b28",
+  "#5b3d2c",
+  "#d9cdb8",
+  "#3c2c26"
+ ],
+ "roofs": [
+  "#8f8d87",
+  "#77767a",
+  "#a39d92",
+  "#5e4f47",
+  "#b5603f"
+ ],
+ "palettes": [
+  {
+   "name": "San Domenico",
+   "lat": 46.2495,
+   "lon": 8.1915,
+   "km": 0.5,
+   "walls": [
+    "#f0ebe1",
+    "#a8a095",
+    "#8a5238",
+    "#5b3d2c",
+    "#d9cdb8"
+   ],
+   "roofs": [
+    "#8f8d87",
+    "#77767a",
+    "#5e4f47",
+    "#b5603f"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Alpe Ciamporino",
+   "lat": 46.2608,
+   "lon": 8.195,
+   "km": 0.35,
+   "walls": [
+    "#3c2c26",
+    "#a8a095",
+    "#5b3d2c"
+   ],
+   "roofs": [
+    "#8f8d87",
+    "#4b4a4c"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Alpe Devero",
+   "lat": 46.3148,
+   "lon": 8.2585,
+   "km": 0.6,
+   "walls": [
+    "#a39c90",
+    "#b9b2a5",
+    "#8c857b",
+    "#5b4332"
+   ],
+   "roofs": [
+    "#8f8d87",
+    "#a39d92",
+    "#77767a"
+   ],
+   "style": "timber",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "San Domenico",
+   "he": "סן דומניקו",
+   "kind": "village",
+   "lat": 46.24973,
+   "lon": 8.19253
+  },
+  {
+   "name": "Rifugio 2000",
+   "he": "ריפוג'ו 2000 – אפרה-סקי",
+   "kind": "food",
+   "lat": 46.26011,
+   "lon": 8.19425
+  },
+  {
+   "name": "Alpe Ciamporino",
+   "he": "אלפה צ'יאמפורינו",
+   "kind": "landmark",
+   "lat": 46.2606,
+   "lon": 8.1946
+  },
+  {
+   "name": "Bar Motta",
+   "he": "בר מוטה – הדוסו",
+   "kind": "food",
+   "lat": 46.26273,
+   "lon": 8.21782
+  },
+  {
+   "name": "Pizzo Diei",
+   "he": "פיצו דיאי 2905",
+   "kind": "peak",
+   "lat": 46.26472,
+   "lon": 8.23806
+  },
+  {
+   "name": "Cuccini",
+   "he": "מלון קוצ'יני",
+   "kind": "landmark",
+   "lat": 46.24881,
+   "lon": 8.19321
+  },
+  {
+   "name": "Alpe Devero",
+   "he": "אלפה דברו",
+   "kind": "village",
+   "lat": 46.31459,
+   "lon": 8.25954
+  },
+  {
+   "name": "La Lanca",
+   "he": "לה לנקה",
+   "kind": "food",
+   "lat": 46.31501,
+   "lon": 8.25748
+  },
+  {
+   "name": "Rifugio Castiglioni",
+   "he": "ריפוג'ו קסטיליוני",
+   "kind": "food",
+   "lat": 46.3205,
+   "lon": 8.261
+  },
+  {
+   "name": "Lago delle Streghe",
+   "he": "אגם המכשפות",
+   "kind": "landmark",
+   "lat": 46.327,
+   "lon": 8.27438
+  },
+  {
+   "name": "Monte Cazzola",
+   "he": "מונטה קצולה 2330",
+   "kind": "peak",
+   "lat": 46.29514,
+   "lon": 8.23739
+  },
+  {
+   "name": "Goglio",
+   "he": "גוליו",
+   "kind": "village",
+   "lat": 46.29444,
+   "lon": 8.26593
+  }
+ ],
+ "he": {
+  "San Domenico": "סן דומניקו",
+  "Alpe Devero": "אלפה דברו",
+  "Goglio": "גוליו"
+ },
+ "crowds": [
+  {
+   "lat": 46.2603,
+   "lon": 8.19445,
+   "heading": 215,
+   "w": 0.02,
+   "d": 0.01,
+   "n": 70,
+   "party": true
+  }
+ ],
+ "parts": [
+  {
+   "name": "San Domenico di Varzo",
+   "he": "סן דומניקו",
+   "lat": 46.259,
+   "lon": 8.202,
+   "km": 4,
+   "also": [
+    "Varzo",
+    "ורצו"
+   ]
+  },
+  {
+   "name": "Alpe Devero",
+   "he": "אלפה דברו",
+   "lat": 46.31,
+   "lon": 8.256,
+   "km": 3.5,
+   "also": [
+    "Devero",
+    "דברו"
+   ]
+  }
+ ]
+}

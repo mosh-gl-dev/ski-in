@@ -1,0 +1,212 @@
+{
+ "_about": "What was found by hand about Le Sauze - Super-Sauze. Sources: data-sources/research/fr/out/le_sauze.json",
+ "lifts": {
+  "Brec": {
+   "he": "ברק",
+   "seats": 6,
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#e6e8ea"
+   ]
+  },
+  "Sauze": {
+   "he": "סוז",
+   "seats": 4,
+   "bubble": false
+  },
+  "Alp": {
+   "he": "אלפ",
+   "seats": 2,
+   "bubble": false
+  },
+  "Brec II": {
+   "he": "ברק 2"
+  },
+  "Rente": {
+   "he": "רנט"
+  },
+  "Dôme": {
+   "he": "דום"
+  },
+  "Col de Fours": {
+   "he": "קול דה פור"
+  },
+  "Grand Quartier": {
+   "he": "גראן קרטייה"
+  },
+  "Les Vallons": {
+   "he": "ואלון"
+  },
+  "Bergères": {
+   "he": "ברז'ר"
+  },
+  "Amoureux": {
+   "he": "אמורה"
+  },
+  "Clots": {
+   "he": "קלו"
+  },
+  "3 Mélèzes": {
+   "he": "טרואה מלז"
+  },
+  "Savonnette 1": {
+   "he": "סבונט 1"
+  },
+  "Savonnette 2": {
+   "he": "סבונט 2"
+  },
+  "Petit Brec": {
+   "he": "פטי ברק"
+  }
+ },
+ "walls": [
+  "#e6dcc0",
+  "#d8cfb8",
+  "#9a5a34",
+  "#7a4a2e",
+  "#a89a86",
+  "#efe6d2"
+ ],
+ "roofs": [
+  "#8e8f8c",
+  "#7d7f80",
+  "#6d5548",
+  "#9c9a94"
+ ],
+ "palettes": [
+  {
+   "name": "Super-Sauze 1700",
+   "lat": 44.3578,
+   "lon": 6.6869,
+   "km": 0.3,
+   "walls": [
+    "#8c4a3a",
+    "#b8a888",
+    "#e8e6e0",
+    "#6e5a4c"
+   ],
+   "roofs": [
+    "#a3a39e",
+    "#8e8f8c",
+    "#b0aea6"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Le Sauze 1400",
+   "lat": 44.3724,
+   "lon": 6.682,
+   "km": 0.3,
+   "walls": [
+    "#e6dcc0",
+    "#9a5a34",
+    "#efe6d2",
+    "#7a4a2e"
+   ],
+   "roofs": [
+    "#8e8f8c",
+    "#6d5548",
+    "#7d7f80"
+   ],
+   "style": "balcony",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "Le Sauze 1400",
+   "he": "לה סוז 1400",
+   "kind": "village",
+   "lat": 44.3724,
+   "lon": 6.6816
+  },
+  {
+   "name": "Super-Sauze 1700",
+   "he": "סופר סוז 1700",
+   "kind": "village",
+   "lat": 44.3578,
+   "lon": 6.6866
+  },
+  {
+   "name": "La Cabane à Jo",
+   "he": "לה קבאן א ז'ו · מסעדת הרים",
+   "kind": "food",
+   "lat": 44.34496,
+   "lon": 6.6953
+  },
+  {
+   "name": "Le 2100",
+   "he": "לה 2100 · ביסטרו עם מרפסת",
+   "kind": "food",
+   "lat": 44.35353,
+   "lon": 6.71655
+  },
+  {
+   "name": "Les Deux Mazots",
+   "he": "לה דה מאזו · לה רנט",
+   "kind": "food",
+   "lat": 44.35475,
+   "lon": 6.69905
+  },
+  {
+   "name": "Sauze Super Line",
+   "he": "סוז סופר ליין · אומגה 2 ק\"מ",
+   "kind": "landmark",
+   "lat": 44.35734,
+   "lon": 6.68604
+  },
+  {
+   "name": "La Savonnette",
+   "he": "לה סבונט · מדרון הלימוד",
+   "kind": "landmark",
+   "lat": 44.3722,
+   "lon": 6.6812
+  },
+  {
+   "name": "Piscine du Sauze",
+   "he": "הבריכה המקורה",
+   "kind": "landmark",
+   "lat": 44.37125,
+   "lon": 6.67965
+  },
+  {
+   "name": "Chapeau de Gendarme",
+   "he": "שאפו דה ז'נדרם",
+   "kind": "peak",
+   "lat": 44.33738,
+   "lon": 6.66487
+  }
+ ],
+ "he": {
+  "Enchastrayes": "אנשסטרייה",
+  "Le Sauze": "לה סוז",
+  "Super-Sauze": "סופר סוז",
+  "le Super Sauze": "סופר סוז",
+  "La Rente": "לה רנט",
+  "la Rente": "לה רנט",
+  "Barcelonnette": "ברסלונט"
+ },
+ "crowds": [],
+ "pistes": [
+  {
+   "name": "Bologne",
+   "lat": 44.36876,
+   "lon": 6.67902,
+   "colour": "blue"
+  },
+  {
+   "name": "Bologne",
+   "lat": 44.36604,
+   "lon": 6.68171,
+   "colour": "blue"
+  },
+  {
+   "name": "La Ticky",
+   "lat": 44.35746,
+   "lon": 6.70833,
+   "colour": "red"
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/it/out/majella.json",
+ "lifts": {
+  "Seggiovia Palena": {
+   "he": "פאלנה",
+   "seats": 2,
+   "state": "closed"
+  },
+  "Seggiovia Le Piane-Guado di Coccia": {
+   "he": "לה פיאנה – גואדו די קוצ'ה",
+   "bubble": false,
+   "station": [
+    "stationBox",
+    "#2c3238"
+   ]
+  },
+  "Roccacannone": {
+   "he": "רוקקנונה",
+   "state": "closed"
+  },
+  "Sciovia Quartarana": {
+   "he": "קווארטראנה"
+  },
+  "Serra Campanile": {
+   "he": "סרה קמפנילה"
+  },
+  "San Leonardo": {
+   "he": "סן לאונרדו",
+   "state": "closed"
+  },
+  "Minibelt": {
+   "he": "מיניבלט"
+  }
+ },
+ "walls": [
+  "#e3cfa6",
+  "#d9a98a",
+  "#ece6d8",
+  "#c9b99c",
+  "#d6bd8c"
+ ],
+ "roofs": [
+  "#b5735a",
+  "#a5664b",
+  "#8f5a45"
+ ],
+ "palettes": [
+  {
+   "name": "Campo di Giove",
+   "lat": 42.011,
+   "lon": 14.042,
+   "km": 0.7,
+   "walls": [
+    "#e3cfa6",
+    "#d9a98a",
+    "#ece6d8",
+    "#c98f70",
+    "#c9b99c"
+   ],
+   "roofs": [
+    "#b5735a",
+    "#a5664b",
+    "#bf8468"
+   ],
+   "style": "render"
+  }
+ ],
+ "places": [
+  {
+   "name": "Rifugio Guado di Coccia",
+   "he": "ריפוג'ו גואדו די קוצ'ה 1674",
+   "kind": "food",
+   "lat": 42.00294,
+   "lon": 14.08453
+  },
+  {
+   "name": "Passo San Leonardo",
+   "he": "מעבר סן לאונרדו 1282",
+   "kind": "landmark",
+   "lat": 42.07367,
+   "lon": 14.03031
+  },
+  {
+   "name": "Hotel Passo San Leonardo",
+   "he": "המלון העגול של סן לאונרדו",
+   "kind": "landmark",
+   "lat": 42.07264,
+   "lon": 14.02984
+  },
+  {
+   "name": "Le Piane",
+   "he": "לה פיאנה (תחתית הרכבל)",
+   "kind": "landmark",
+   "lat": 41.996,
+   "lon": 14.0716
+  },
+  {
+   "name": "Monte Porrara",
+   "he": "מונטה פוררה 2137",
+   "kind": "peak",
+   "lat": 41.96568,
+   "lon": 14.09599
+  },
+  {
+   "name": "Tavola Rotonda",
+   "he": "טבולה רוטונדה 2403",
+   "kind": "peak",
+   "lat": 42.02997,
+   "lon": 14.08872
+  },
+  {
+   "name": "Monte Amaro",
+   "he": "מונטה אמארו 2793",
+   "kind": "peak",
+   "lat": 42.08633,
+   "lon": 14.08591
+  }
+ ],
+ "parts": [
+  {
+   "name": "Campo di Giove",
+   "he": "קמפו די ג'ובה",
+   "lat": 42.001,
+   "lon": 14.08,
+   "km": 4,
+   "also": [
+    "Guado di Coccia",
+    "Palena"
+   ]
+  },
+  {
+   "name": "Passo San Leonardo",
+   "he": "פאסו סן לאונרדו",
+   "lat": 42.0725,
+   "lon": 14.029,
+   "km": 3
+  }
+ ],
+ "he": {
+  "Campo di Giove": "קמפו די ג'ובה",
+  "Palena": "פאלנה",
+  "Le Piane": "לה פיאנה",
+  "Pacentro": "פצ'נטרו"
+ }
+}

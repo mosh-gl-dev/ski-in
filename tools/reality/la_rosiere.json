@@ -1,0 +1,627 @@
+{
+ "_about": "What was found by hand about La Rosière - La Thuile, Espace San Bernardo (winter 2026/27). Sources: data-sources/research/it/out/la_rosiere.json",
+ "lifts": {
+  "Roches Noires": {
+   "he": "רוש נואר",
+   "station": [
+    "stationBox",
+    "#8a4a35"
+   ]
+  },
+  "Argillien Express": {
+   "he": "ארז'יליאן אקספרס",
+   "station": [
+    "stationHood",
+    "#eef0f1"
+   ]
+  },
+  "Écudets": {
+   "he": "אקודה",
+   "station": [
+    "stationHood",
+    "#b8bcbe"
+   ]
+  },
+  "Plan du Repos": {
+   "he": "פלאן דו רפו",
+   "station": [
+    "stationHood",
+    "#5c5d58"
+   ]
+  },
+  "DMC Les Suches": {
+   "he": "לה סוש",
+   "kind": "big",
+   "seats": 25,
+   "colour": "#e6cf1f",
+   "station": [
+    "stationBox",
+    "#cfd2d4"
+   ]
+  },
+  "Eucherts": {
+   "he": "אושר",
+   "station": [
+    "stationBox",
+    "#8a4a35"
+   ]
+  },
+  "Moulins Express": {
+   "he": "מולן אקספרס",
+   "station": [
+    "stationHood",
+    "#6e6e6c"
+   ]
+  },
+  "Fourclaz Express": {
+   "he": "פורקלה אקספרס",
+   "colour": "#5a6570",
+   "station": [
+    "stationHood",
+    "#eef0f1"
+   ]
+  },
+  "Chalets Express": {
+   "he": "שאלה אקספרס",
+   "station": [
+    "stationBox",
+    "#d5d8d6"
+   ]
+  },
+  "Fort": {
+   "he": "פור",
+   "station": [
+    "stationHood",
+    "#565955"
+   ]
+  },
+  "Bosco Express": {
+   "he": "בוסקו אקספרס"
+  },
+  "Petit Bois": {
+   "he": "פטי בואה"
+  },
+  "Chaz Dura Express 1": {
+   "he": "שא דורה אקספרס 1",
+   "station": [
+    "stationBox",
+    "#c9ccca"
+   ]
+  },
+  "Chaz Dura Express 2": {
+   "he": "שא דורה אקספרס 2"
+  },
+  "Vedette 1": {
+   "he": "ודט 1",
+   "kind": "gondola",
+   "seats": 10,
+   "colour": "#55a63a",
+   "station": [
+    "stationBox",
+    "#2f353c"
+   ]
+  },
+  "Vedette 2": {
+   "he": "ודט 2",
+   "kind": "gondola",
+   "seats": 10,
+   "colour": "#55a63a",
+   "station": [
+    "stationBox",
+    "#2f353c"
+   ]
+  },
+  "Piccolo San Bernardo Express, Petit-Saint-Bernard Express": {
+   "he": "פיקולו סן ברנרדו אקספרס",
+   "colour": "#6b7178",
+   "station": [
+    "stationHood",
+    "#eef0f1"
+   ]
+  },
+  "Arnouvaz": {
+   "he": "ארנובה"
+  },
+  "Mont Valaisan Express": {
+   "he": "מון ואלזאן אקספרס",
+   "station": [
+    "stationHood",
+    "#6b6c69"
+   ]
+  },
+  "Belvédére": {
+   "he": "בלוודרה"
+  },
+  "Chardonnet": {
+   "he": "שארדונה",
+   "station": [
+    "stationHood",
+    "#57534f"
+   ]
+  },
+  "Maison Blanche": {
+   "he": "מזון בלאנש",
+   "station": [
+    "stationHood",
+    "#eceeef"
+   ]
+  },
+  "Dahu": {
+   "he": "דאהו"
+  },
+  "Bellecombe 1": {
+   "he": "בלקומב 1"
+  },
+  "Bellecombe 2": {
+   "he": "בלקומב 2"
+  },
+  "Poletta 1": {
+   "he": "פולטה 1"
+  },
+  "Poletta 2": {
+   "he": "פולטה 2"
+  },
+  "Gran Testa, Grande Tête": {
+   "he": "גראן טסטה"
+  },
+  "Lièvre Blanc 1": {
+   "he": "לייבר בלאן 1"
+  },
+  "Lièvre Blanc 2": {
+   "he": "לייבר בלאן 2"
+  },
+  "Piloni": {
+   "he": "פילוני"
+  },
+  "Clarines": {
+   "he": "קלארין"
+  },
+  "Sévolière": {
+   "he": "סבולייר"
+  },
+  "Manessier": {
+   "he": "מנסייה"
+  },
+  "Lutins": {
+   "he": "לוטן"
+  },
+  "Nastro Gallery": {
+   "he": "נסטרו גאלרי"
+  },
+  "Sifflote": {
+   "he": "סיפלוט"
+  },
+  "Baby Nastro 1": {
+   "he": "בייבי נסטרו 1"
+  },
+  "Baby Nastro 2": {
+   "he": "בייבי נסטרו 2"
+  },
+  "Panda": {
+   "he": "פנדה"
+  },
+  "Piou Piou": {
+   "he": "פיו פיו"
+  },
+  "Yéti": {
+   "he": "יטי"
+  },
+  "Titourson": {
+   "he": "טיטורסון"
+  }
+ },
+ "walls": [
+  "#7a4a2c",
+  "#8a5a36",
+  "#5a3a28",
+  "#efebe1",
+  "#8b887f",
+  "#e0963a",
+  "#4a2f26",
+  "#d8cbb4"
+ ],
+ "roofs": [
+  "#6c747b",
+  "#8a939a",
+  "#5c6066",
+  "#8f8d86",
+  "#a39a88"
+ ],
+ "palettes": [
+  {
+   "name": "La Rosière",
+   "lat": 45.628,
+   "lon": 6.849,
+   "km": 0.6,
+   "walls": [
+    "#7a4a2c",
+    "#8a5a36",
+    "#6b432b",
+    "#8b867c",
+    "#d9cdb6",
+    "#5a3a28"
+   ],
+   "roofs": [
+    "#6c747b",
+    "#8a939a",
+    "#5c6066",
+    "#9aa5ac"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Les Eucherts",
+   "lat": 45.626,
+   "lon": 6.8625,
+   "km": 0.45,
+   "walls": [
+    "#7a4a2c",
+    "#8f5c38",
+    "#6b432b",
+    "#7d7a73",
+    "#8b887f"
+   ],
+   "roofs": [
+    "#5c6066",
+    "#6c747b",
+    "#4e5257"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Villages of Montvalezan",
+   "lat": 45.6145,
+   "lon": 6.856,
+   "km": 1.6,
+   "walls": [
+    "#e6e1d5",
+    "#8b887f",
+    "#cdbb9a",
+    "#7a4a2c",
+    "#9a958a"
+   ],
+   "roofs": [
+    "#7a7f84",
+    "#8f8d86",
+    "#9aa5ac",
+    "#8a5040"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "La Thuile",
+   "lat": 45.7155,
+   "lon": 6.95,
+   "km": 1.3,
+   "walls": [
+    "#efebe1",
+    "#e8dcc2",
+    "#8b887f",
+    "#5a3a28",
+    "#e3c98f",
+    "#d9a878"
+   ],
+   "roofs": [
+    "#8f8d86",
+    "#a39a88",
+    "#7a7973",
+    "#a08a6e"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "La Thuile old village",
+   "lat": 45.7184,
+   "lon": 6.9479,
+   "km": 0.17,
+   "walls": [
+    "#e8dcc2",
+    "#efe6cf",
+    "#8d8a82",
+    "#d9b98c",
+    "#a9b79a",
+    "#5a3c2c"
+   ],
+   "roofs": [
+    "#8f8d86",
+    "#a39a88",
+    "#7a7973",
+    "#a08a6e"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Planibel",
+   "lat": 45.7127,
+   "lon": 6.9487,
+   "km": 0.16,
+   "walls": [
+    "#4a2f26",
+    "#3a2a24",
+    "#efebe1",
+    "#6b3a2c",
+    "#f2efe8"
+   ],
+   "roofs": [
+    "#a08a6e",
+    "#8f8d86",
+    "#8a6f58"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Les Suches",
+   "lat": 45.6985,
+   "lon": 6.9385,
+   "km": 0.6,
+   "walls": [
+    "#8b867a",
+    "#c6cacb",
+    "#7a3f30",
+    "#5d4636",
+    "#e6e1d5"
+   ],
+   "roofs": [
+    "#8f9189",
+    "#a39f95",
+    "#8a4a3a"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Colle del Piccolo San Bernardo",
+   "lat": 45.6793,
+   "lon": 6.883,
+   "km": 0.7,
+   "walls": [
+    "#efede6",
+    "#8b887f",
+    "#c9c4b8"
+   ],
+   "roofs": [
+    "#5f676e",
+    "#7a7973",
+    "#8f8d86"
+   ],
+   "style": "render"
+  }
+ ],
+ "he": {
+  "La Thuile": "לה טואיל",
+  "Séez": "סה",
+  "Montvalezan": "מון ואלזאן",
+  "La Rosière": "לה רוזייר",
+  "Le Châtelard": "לה שטלאר",
+  "Hauteville": "אוטוויל",
+  "La Combaz": "לה קומבה",
+  "Pont Serrand": "פון סראן",
+  "Grande Golette": "גראנד גולט",
+  "Petite Golette": "פטיט גולט",
+  "Frazione Entrèves": "אנטרב",
+  "Les Écudets": "לז אקודה",
+  "Les Moulins": "לה מולן",
+  "Le Solliet": "לה סולייה",
+  "Frazione Thovex": "טובה",
+  "Le Villaret": "לה וילארה",
+  "Le Pré du Four": "לה פרה דו פור"
+ },
+ "parts": [
+  {
+   "name": "La Rosière",
+   "he": "לה רוזייר",
+   "lat": 45.637,
+   "lon": 6.863,
+   "km": 7,
+   "also": [
+    "La Rosiere 1850",
+    "Les Eucherts",
+    "Montvalezan",
+    "Mont Valaisan",
+    "לה רוזייר 1850",
+    "לז אושר"
+   ]
+  },
+  {
+   "name": "La Thuile",
+   "he": "לה טואיל",
+   "lat": 45.6985,
+   "lon": 6.932,
+   "km": 7,
+   "also": [
+    "Les Suches",
+    "Chaz Dura",
+    "Planibel",
+    "לה תואיל",
+    "לה סוש"
+   ]
+  }
+ ],
+ "places": [
+  {
+   "name": "PARADiS",
+   "he": "פראדי – אפרה-סקי",
+   "kind": "food",
+   "lat": 45.63186,
+   "lon": 6.85751
+  },
+  {
+   "name": "Plan du Repos",
+   "he": "מסעדת פלאן דו רפו",
+   "kind": "food",
+   "lat": 45.63656,
+   "lon": 6.86235
+  },
+  {
+   "name": "Tout Poudre",
+   "he": "טו פודר",
+   "kind": "food",
+   "lat": 45.6305,
+   "lon": 6.86876
+  },
+  {
+   "name": "L'Antigel",
+   "he": "לאנטיז'ל",
+   "kind": "food",
+   "lat": 45.63361,
+   "lon": 6.85313
+  },
+  {
+   "name": "L'Ancolie",
+   "he": "לאנקולי",
+   "kind": "food",
+   "lat": 45.62651,
+   "lon": 6.86712
+  },
+  {
+   "name": "La Traversette",
+   "he": "לה טרברסט",
+   "kind": "food",
+   "lat": 45.64534,
+   "lon": 6.87642
+  },
+  {
+   "name": "Le Génépi",
+   "he": "לה ז'נפי",
+   "kind": "food",
+   "lat": 45.62673,
+   "lon": 6.85097
+  },
+  {
+   "name": "Le Comptoir",
+   "he": "לה קונטואר",
+   "kind": "food",
+   "lat": 45.62718,
+   "lon": 6.85
+  },
+  {
+   "name": "Moobar",
+   "he": "מו בר",
+   "kind": "food",
+   "lat": 45.6256,
+   "lon": 6.863
+  },
+  {
+   "name": "Baita Le Foyer",
+   "he": "באיטה לה פואייה",
+   "kind": "food",
+   "lat": 45.69339,
+   "lon": 6.92524
+  },
+  {
+   "name": "Lo Ratrak",
+   "he": "לו ראטרק",
+   "kind": "food",
+   "lat": 45.69906,
+   "lon": 6.93838
+  },
+  {
+   "name": "Off Shore",
+   "he": "אוף שור",
+   "kind": "food",
+   "lat": 45.68132,
+   "lon": 6.92362
+  },
+  {
+   "name": "Roxy Bar",
+   "he": "רוקסי בר",
+   "kind": "food",
+   "lat": 45.69906,
+   "lon": 6.90501
+  },
+  {
+   "name": "Lo Riondet",
+   "he": "לו ריונדה",
+   "kind": "food",
+   "lat": 45.70947,
+   "lon": 6.91379
+  },
+  {
+   "name": "Bar du Lac",
+   "he": "בר דו לאק",
+   "kind": "food",
+   "lat": 45.68315,
+   "lon": 6.88588
+  },
+  {
+   "name": "Lancebranlette",
+   "he": "לאנסברנלט",
+   "kind": "food",
+   "lat": 45.67882,
+   "lon": 6.88287
+  },
+  {
+   "name": "Konvers Music Cafe",
+   "he": "קונברס מיוזיק קפה",
+   "kind": "food",
+   "lat": 45.71276,
+   "lon": 6.95152
+  },
+  {
+   "name": "Fort de la Redoute Ruinée",
+   "he": "מבצר רדוט רואינה – תצפית",
+   "kind": "landmark",
+   "lat": 45.65712,
+   "lon": 6.8749
+  },
+  {
+   "name": "Hospice du Petit-Saint-Bernard",
+   "he": "האכסניה במעבר סן ברנרד הקטן",
+   "kind": "landmark",
+   "lat": 45.67155,
+   "lon": 6.87571
+  },
+  {
+   "name": "Giardino Botanico Chanousia",
+   "he": "הגן האלפיני שאנוזיה",
+   "kind": "landmark",
+   "lat": 45.6749,
+   "lon": 6.88019
+  },
+  {
+   "name": "Lago di Verney",
+   "he": "אגם ורנה",
+   "kind": "landmark",
+   "lat": 45.68825,
+   "lon": 6.88213
+  },
+  {
+   "name": "Table d'orientation Chaz Dura",
+   "he": "תצפית שא דורה אל המון בלאן",
+   "kind": "landmark",
+   "lat": 45.69216,
+   "lon": 6.91604
+  },
+  {
+   "name": "Église Saint-Michel du Châtelard",
+   "he": "כנסיית סן מישל על הגבעה",
+   "kind": "landmark",
+   "lat": 45.61469,
+   "lon": 6.86227
+  },
+  {
+   "name": "Planibel",
+   "he": "פלניבל",
+   "kind": "landmark",
+   "lat": 45.71185,
+   "lon": 6.94908
+  },
+  {
+   "name": "Mont Valaisan",
+   "he": "מון ואלזאן 2891",
+   "kind": "peak",
+   "lat": 45.66384,
+   "lon": 6.9022
+  }
+ ],
+ "crowds": [
+  {
+   "lat": 45.63169,
+   "lon": 6.8575,
+   "heading": 0,
+   "w": 0.013,
+   "d": 0.004,
+   "n": 60,
+   "party": true
+  }
+ ]
+}

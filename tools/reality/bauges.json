@@ -1,0 +1,328 @@
+{
+ "_about": "What was found by hand about the Bauges: Aillons-Margériaz and Savoie Grand Revard (winter 2026/27). Sources: data-sources/research/fr/out/bauges.json",
+ "lifts": {
+  "Le Roc de Balme": {
+   "he": "רוק דה באלם",
+   "station": [
+    "stationShell",
+    "#e6e8e6"
+   ]
+  },
+  "Ébats": {
+   "he": "אבאט"
+  },
+  "Télésiège de l’Orionde": {
+   "he": "אוריונד"
+  },
+  "Golet": {
+   "he": "גולה"
+  },
+  "Agneau": {
+   "he": "אניו"
+  },
+  "Biolles": {
+   "he": "ביול"
+  },
+  "Alpage": {
+   "he": "אלפאז'"
+  },
+  "Chamois": {
+   "he": "שמואה",
+   "state": "closed"
+  },
+  "Ambruniers": {
+   "he": "אמברונייה"
+  },
+  "Bergerie": {
+   "he": "ברז'רי"
+  },
+  "Téléski du Sire": {
+   "he": "סיר"
+  },
+  "Tesson": {
+   "he": "טסון"
+  },
+  "Téléski des Gorges": {
+   "he": "גורז'"
+  },
+  "Pré Boudart": {
+   "he": "פרה בודאר"
+  },
+  "Col des Ébats": {
+   "he": "קול דזאבאט"
+  },
+  "Téléski du Gust": {
+   "he": "גוסט",
+   "state": "closed"
+  },
+  "Youpi": {
+   "he": "יופי"
+  },
+  "Observatoire": {
+   "he": "מסוע המזחלות – המצפה"
+  },
+  "P'tiou": {
+   "he": "פטיו",
+   "kind": "carpet"
+  },
+  "Crémaillère": {
+   "he": "קרמאייר"
+  },
+  "Tapis Les Trives": {
+   "he": "לה טריב"
+  },
+  "Tapis couvert ESF": {
+   "he": "מסוע בית הספר לסקי"
+  }
+ },
+ "walls": [
+  "#b5713a",
+  "#8a5532",
+  "#e6dcc4",
+  "#efece4",
+  "#7a4a30",
+  "#a9a294"
+ ],
+ "roofs": [
+  "#7c8084",
+  "#63676c",
+  "#9aa5ab",
+  "#6f8076",
+  "#5b5f63"
+ ],
+ "palettes": [
+  {
+   "name": "La Féclaz, the centre",
+   "lat": 45.6444,
+   "lon": 5.9835,
+   "km": 0.45,
+   "walls": [
+    "#e6dcc4",
+    "#efece4",
+    "#b5713a",
+    "#8a5532",
+    "#a9a294"
+   ],
+   "roofs": [
+    "#7c8084",
+    "#63676c",
+    "#9aa5ab",
+    "#6f8076"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "La Féclaz, Les Chalets du Berger",
+   "lat": 45.6476,
+   "lon": 5.9826,
+   "km": 0.13,
+   "walls": [
+    "#b5713a",
+    "#a5622f",
+    "#8a5532"
+   ],
+   "roofs": [
+    "#63676c",
+    "#7c8084"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Margériaz 1400, the foot of the pistes",
+   "lat": 45.6427,
+   "lon": 6.0615,
+   "km": 0.25,
+   "walls": [
+    "#8a5532",
+    "#6f4a33",
+    "#e6dcc4"
+   ],
+   "roofs": [
+    "#9fb0b8",
+    "#7c8084",
+    "#63676c"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Aillon-le-Jeune and the Bauges farms",
+   "lat": 45.6185,
+   "lon": 6.0803,
+   "km": 1.2,
+   "walls": [
+    "#e6d3ae",
+    "#efe3cb",
+    "#d9d0bd",
+    "#8a5532"
+   ],
+   "roofs": [
+    "#6f6a66",
+    "#7c8084",
+    "#8a5f4f"
+   ],
+   "style": "render"
+  }
+ ],
+ "places": [
+  {
+   "name": "La Féclaz",
+   "he": "לה פקלאז 1320",
+   "kind": "village",
+   "lat": 45.6448,
+   "lon": 5.9833
+  },
+  {
+   "name": "Le Revard",
+   "he": "לה רבאר 1538",
+   "kind": "village",
+   "lat": 45.6817,
+   "lon": 5.97749
+  },
+  {
+   "name": "Margériaz 1400",
+   "he": "מרז'ריאז 1400",
+   "kind": "village",
+   "lat": 45.6427,
+   "lon": 6.0615
+  },
+  {
+   "name": "Aillon-le-Jeune",
+   "he": "איון לה ז'ן",
+   "kind": "village",
+   "lat": 45.6192,
+   "lon": 6.08026
+  },
+  {
+   "name": "Les Déserts",
+   "he": "לה דזר",
+   "kind": "village",
+   "lat": 45.62096,
+   "lon": 6.01139
+  },
+  {
+   "name": "Saint-François-de-Sales",
+   "he": "סן פרנסואה דה סאל",
+   "kind": "village",
+   "lat": 45.68166,
+   "lon": 6.05572
+  },
+  {
+   "name": "Mont Margériaz",
+   "he": "מון מרז'ריאז 1845",
+   "kind": "peak",
+   "lat": 45.63733,
+   "lon": 6.0354
+  },
+  {
+   "name": "Le Colombier",
+   "he": "לה קולומבייה 2045",
+   "kind": "peak",
+   "lat": 45.64448,
+   "lon": 6.11948
+  },
+  {
+   "name": "Dent de Rossanaz",
+   "he": "דאן דה רוסאנאז 1891",
+   "kind": "peak",
+   "lat": 45.65658,
+   "lon": 6.11618
+  },
+  {
+   "name": "L'Orionde",
+   "he": "ל'אוריונד 1525",
+   "kind": "peak",
+   "lat": 45.64696,
+   "lon": 5.96485
+  },
+  {
+   "name": "La Tour de l'Angle Est",
+   "he": "לה טור דה ל'אנגל אסט 1562",
+   "kind": "peak",
+   "lat": 45.68966,
+   "lon": 5.98956
+  },
+  {
+   "name": "Croix du Nivolet",
+   "he": "צלב ניבולה 1547",
+   "kind": "landmark",
+   "lat": 45.61356,
+   "lon": 5.96553
+  },
+  {
+   "name": "Belvédère du Revard",
+   "he": "מצפה רבאר – גשרי העץ מעל אגם בורז'ה",
+   "kind": "landmark",
+   "lat": 45.68198,
+   "lon": 5.97453
+  },
+  {
+   "name": "Belvédère de l'Orionde",
+   "he": "מצפה אוריונד",
+   "kind": "landmark",
+   "lat": 45.64693,
+   "lon": 5.96454
+  },
+  {
+   "name": "Stade de biathlon de La Féclaz",
+   "he": "אצטדיון הביאתלון של לה פקלאז",
+   "kind": "landmark",
+   "lat": 45.65003,
+   "lon": 5.9844
+  },
+  {
+   "name": "Chalet de l'Aurore",
+   "he": "שאלה דה ל'אורור",
+   "kind": "landmark",
+   "lat": 45.64102,
+   "lon": 5.98345
+  },
+  {
+   "name": "Les Quatre Vallées",
+   "he": "לה קאטר ואלה",
+   "kind": "food",
+   "lat": 45.68123,
+   "lon": 5.97469
+  },
+  {
+   "name": "La Bergerie",
+   "he": "לה ברז'רי",
+   "kind": "food",
+   "lat": 45.63215,
+   "lon": 6.0519
+  },
+  {
+   "name": "Chalet du Sire",
+   "he": "שאלה דו סיר 1413",
+   "kind": "food",
+   "lat": 45.63637,
+   "lon": 5.96352
+  },
+  {
+   "name": "Le Chalet du Loup",
+   "he": "לה שאלה דו לו",
+   "kind": "food",
+   "lat": 45.6534,
+   "lon": 5.97401
+  },
+  {
+   "name": "Restaurant 1400",
+   "he": "מסעדת 1400",
+   "kind": "food",
+   "lat": 45.64298,
+   "lon": 6.06128
+  }
+ ],
+ "he": {
+  "Aillon-le-Jeune": "איון לה ז'ן",
+  "Aillon-le-Vieux": "איון לה וייה",
+  "Le Noyer": "לה נואייה",
+  "Les Déserts": "לה דזר",
+  "Thoiry": "תוארי",
+  "Verel-Pragondran": "ורל-פראגונדראן",
+  "Pugny-Chatenod": "פוני-שאטנו",
+  "Saint-François-de-Sales": "סן פרנסואה דה סאל",
+  "Saint-Offenge-Dessous": "סן אופאנז' דסו",
+  "Trévignin": "טרביניאן"
+ },
+ "crowds": []
+}

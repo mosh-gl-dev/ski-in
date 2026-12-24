@@ -1,0 +1,278 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/monterosa.json). The aerial mosaic is shifted 5-35 m against the map, so every point lies inside the outline of OpenStreetMap. Castel Savoia is written as a church only because that form carries several towers.",
+ "houses": [
+  {
+   "name": "Castel Savoia",
+   "church": true,
+   "lat": 45.76403,
+   "lon": 7.82669,
+   "wall": "#b9b6ae",
+   "roofc": "#8e99a3",
+   "eaves": 11,
+   "pitch": 0.9,
+   "towers": [
+    {
+     "w": 8,
+     "h": 13,
+     "cap": "spire",
+     "caph": 7,
+     "capc": "#93a0ab",
+     "lat": 45.764144,
+     "lon": 7.826564
+    },
+    {
+     "w": 5,
+     "h": 13,
+     "cap": "spire",
+     "caph": 6,
+     "capc": "#93a0ab",
+     "lat": 45.764138,
+     "lon": 7.826819
+    },
+    {
+     "w": 5.5,
+     "h": 12,
+     "cap": "spire",
+     "caph": 6,
+     "capc": "#93a0ab",
+     "lat": 45.764177,
+     "lon": 7.826748
+    },
+    {
+     "w": 7,
+     "h": 20,
+     "cap": "spire",
+     "caph": 8,
+     "capc": "#93a0ab",
+     "lat": 45.763958,
+     "lon": 7.826574
+    },
+    {
+     "w": 7,
+     "h": 13,
+     "cap": "spire",
+     "caph": 7,
+     "capc": "#93a0ab",
+     "lat": 45.763981,
+     "lon": 7.826828
+    }
+   ]
+  },
+  {
+   "name": "San Giovanni Battista, Alagna",
+   "church": true,
+   "lat": 45.85416,
+   "lon": 7.93719,
+   "wall": "#dcc9a2",
+   "roofc": "#8e8f8a",
+   "eaves": 8,
+   "pitch": 0.45,
+   "towers": [
+    {
+     "w": 6,
+     "h": 27,
+     "cap": "spire",
+     "caph": 12,
+     "capc": "#77746c",
+     "lat": 45.85423,
+     "lon": 7.93707
+    }
+   ]
+  },
+  {
+   "name": "San Martino, Antagnod",
+   "church": true,
+   "lat": 45.81284,
+   "lon": 7.6886,
+   "wall": "#ecd79c",
+   "roofc": "#8e8f8a",
+   "eaves": 9,
+   "pitch": 0.5,
+   "towers": [
+    {
+     "w": 5.5,
+     "h": 22,
+     "cap": "onion",
+     "caph": 6,
+     "capc": "#55564f",
+     "lat": 45.812926,
+     "lon": 7.688696
+    }
+   ]
+  },
+  {
+   "name": "Antica chiesa di Sant'Anna, Champoluc",
+   "church": true,
+   "lat": 45.8316,
+   "lon": 7.72644,
+   "wall": "#e9c3a0",
+   "roofc": "#8e8f8a",
+   "eaves": 8,
+   "pitch": 0.5,
+   "towers": [
+    {
+     "w": 4.5,
+     "h": 18,
+     "cap": "onion",
+     "caph": 3,
+     "capc": "#77787a",
+     "lat": 45.8315,
+     "lon": 7.72637
+    }
+   ]
+  },
+  {
+   "name": "Santissima Trinità, Gressoney-La-Trinité",
+   "church": true,
+   "lat": 45.82725,
+   "lon": 7.82268,
+   "wall": "#ece4d0",
+   "roofc": "#8e8f8a",
+   "eaves": 8,
+   "pitch": 0.5,
+   "towers": [
+    {
+     "w": 5,
+     "h": 20,
+     "cap": "pyramid",
+     "caph": 6,
+     "capc": "#7f9488",
+     "lat": 45.827254,
+     "lon": 7.822581
+    }
+   ]
+  },
+  {
+   "name": "Hotel Monte Rosa, Alagna",
+   "lat": 45.85462,
+   "lon": 7.93689,
+   "floors": 5,
+   "wall": "#d8c4a0",
+   "roof": "gable",
+   "roofc": "#8a8b86",
+   "style": "render",
+   "tower": null,
+   "bays": 11
+  },
+  {
+   "name": "Municipio, Alagna",
+   "lat": 45.85335,
+   "lon": 7.93816,
+   "floors": 4,
+   "wall": "#ece4d2",
+   "roof": "gable",
+   "roofc": "#8e8f8a",
+   "style": "render",
+   "tower": null,
+   "bays": 4
+  },
+  {
+   "name": "Teatro dell'Unione Alagnese",
+   "lat": 45.85244,
+   "lon": 7.93683,
+   "floors": 3,
+   "wall": "#a8a294",
+   "roof": "gable",
+   "roofc": "#8e8f8a",
+   "style": "render",
+   "tower": null,
+   "bays": 4
+  },
+  {
+   "name": "Indren Hus, Alagna",
+   "lat": 45.85087,
+   "lon": 7.93753,
+   "floors": 5,
+   "wall": "#8f8d85",
+   "roof": "gable",
+   "roofc": "#7c7e7b",
+   "style": "balcony",
+   "tower": null,
+   "bays": 4
+  },
+  {
+   "name": "Rifugio Gabiet",
+   "lat": 45.85449,
+   "lon": 7.84964,
+   "floors": 4,
+   "wall": "#77736b",
+   "roof": "gable",
+   "roofc": "#7c7e7b",
+   "style": "render",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "Hotel Nordend, Staffal",
+   "lat": 45.85937,
+   "lon": 7.81283,
+   "floors": 4,
+   "wall": "#b5692f",
+   "roof": "gable",
+   "roofc": "#8e8f8a",
+   "style": "balcony",
+   "tower": null,
+   "bays": 4
+  },
+  {
+   "name": "Larch hotel at Le Crest (name not found)",
+   "lat": 45.83427,
+   "lon": 7.74273,
+   "floors": 4,
+   "wall": "#a8642c",
+   "roof": "gable",
+   "roofc": "#7c7e7b",
+   "style": "balcony",
+   "tower": null,
+   "bays": 5
+  },
+  {
+   "name": "Stadel Soussun",
+   "lat": 45.84901,
+   "lon": 7.74502,
+   "floors": 2,
+   "wall": "#4b3427",
+   "roof": "gable",
+   "roofc": "#8e8f8a",
+   "style": "timber",
+   "tower": null,
+   "bays": 5
+  },
+  {
+   "name": "Hotellerie de Mascognaz",
+   "lat": 45.82338,
+   "lon": 7.72923,
+   "floors": 3,
+   "wall": "#8a6a4c",
+   "roof": "gable",
+   "roofc": "#a3a29a",
+   "style": "timber",
+   "tower": null,
+   "bays": 4
+  },
+  {
+   "name": "Punta Jolanda restaurant",
+   "lat": 45.84013,
+   "lon": 7.83197,
+   "floors": 2,
+   "wall": "#dcc596",
+   "roof": "gable",
+   "roofc": "#8e8f8a",
+   "style": "balcony",
+   "tower": null,
+   "bays": 5
+  },
+  {
+   "name": "Weissmatten top station",
+   "lat": 45.74822,
+   "lon": 7.82514,
+   "floors": 1,
+   "wall": "#c79a58",
+   "roof": "hip",
+   "roofc": "#8a8b86",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  }
+ ]
+}

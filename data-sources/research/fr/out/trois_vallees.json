@@ -1,0 +1,1095 @@
+{
+ "key": "trois_vallees",
+ "status": "open",
+ "status_note": "Open for winter 2026/27: Val Thorens and Orelle 21 November 2026 to 2 May 2027, Courchevel 4 December to 18 April (Village, Moriond and La Tania from 5 December, Moriond and La Tania until 11 April), Méribel, Les Menuires and the links between the valleys 5 December to 18 April, Saint-Martin 12 December to 18 April, Brides-les-Bains 5 December to 9 April (les3vallees.com, live lifts page)",
+ "official_km": 600,
+ "official_lifts": 169,
+ "map_errors": [
+  "TSD6 Châtelet (Mottaret snow park) is missing: 45.35719,6.57989 to 45.34310,6.57875 (IGN BD TOPO); hit by an avalanche in 2025/26, runs again in 2026/27 (les3vallees.com); given in new_lifts",
+  "La Tania gondola: 52 new cabins of 8 seats for 2026/27, the map says 12 seats (les3vallees.com)",
+  "Petit Moriond (45.4141,6.6495) is tagged cable_car but is a 145 m gondola with one small cabin per side",
+  "Croisette (45.31938,6.5349) is tagged gondola: it is a \"télébenne\" with open standing cages",
+  "bubble=yes on the gondolas Pointe de la Masse, Télécabine d'Orelle-Caron and Roc 1 means nothing",
+  "Grand Fond, Thorens, Funitel Péclet and Funitel 3 Vallées are funitels, tagged as plain gondolas",
+  "Not on the map: the télébenne of the Jardin d'Enfants in Courchevel 1850 (45.4193,6.63403 to 45.41617,6.63306, given in new_lifts); the new beginner carpet at the foot of Roc 1 (2026) and the carpets Lac Bleu, Olaf, Balou and Némo; positions not found",
+  "The Club lift of Val Thorens (drag, 2016) is on the map without a name: the platter 45.29434,6.58634 to 45.29453,6.59071 (81 m of height, the report says about 80); private lift of the ski club, not on the official piste map 2026/27 (remontees-mecaniques.net)",
+  "Val Thorens piste 'Boulevard 2 Ours' (45.2937,6.5545) and 'Boulevard Boismint' (45.2935,6.5527): map has red, right is blue as far as the junction with Tétras (official map Val Thorens - Orelle 2026/27)",
+  "Val Thorens piste 'Dalles': the polygon at 45.2906,6.5918 is green on the map, right is blue, as its line (official map 2026/27)",
+  "Les Menuires piste 'Alpage 300': a short part at 45.3119,6.5578 is blue on the map, right is red all the way (official map 2026/27)",
+  "Val Thorens piste 'Adrien Théaux': red on the map and on the Val Thorens map 2026/27, but black on the 3 Vallées map 2026/27: the two official maps disagree",
+  "Val Thorens 'Skicross Jean-Fred Chapuis': red on the map, right is no colour, an orange fun zone (Ski & Challenge, official map 2026/27)",
+  "Val Thorens pistes missing on the map: 'Stade Chloé Trespeuch' (red, closed slalom stadium between Chalets and the skicross) and 'Espace débutant' (green) (official map 2026/27)",
+  "On the map but not on the official map Val Thorens - Orelle 2026/27: Trolles, Linotte, Altiport, Retour Sud, Fun Slope, Boardercross (Orelle), Plan-Bouchet, Tourbière, Lou, Access UCPA, the free-ride lines Bouchet-Lory, Caron-Lac du Lou and Le Lac de Lou par la Masse, and a short red without a name at 45.3005,6.5805",
+  "Val Thorens ice driving circuit (45.29629,6.57141, still in IGN BD TOPO): gone, the lower station of the Deux Lacs gondola of 2024 stands there; OpenStreetMap has it as demolished and it is not on the 2026/27 map. An announcement of the closing was not found",
+  "La Tyrolienne, the old zip line of 2011 from the top of Bouchet 45.25526,6.60073 to the Col de Thorens 45.26578,6.59430: on the map of 2023/24, not on the official maps of 2025/26 and 2026/27. The zip line of today is La Bee, 45.28229,6.57368 to 45.29691,6.58274",
+  "Seats: Ariondaz has 8 (the map says 6), Tougnète 1 has 6 (the map says 8), Grangettes has 10 (the map says nothing)",
+  "Olympe 2 and Olympe 3 are one lift on the official map (Olympe 2); Combes is one chair with a middle station (Combes 1/2); Loze is called Loze Express",
+  "Names used twice in the dossier (a chair or cable car and a small drag or carpet, so they share one Hebrew name): Altiport, Granges, Doron, Stade, Reberty, Preyerand"
+ ],
+ "signature": [
+  "Le Brelin: 45.3259,6.5410, about 260 m long white concrete \"ship\" across the slope above Les Menuires, stepped between 12 and 33 m, flat white roofs",
+  "Bell tower of Les Menuires: 45.32282,6.53727, about 60 m high (Belambra guide; its shadow agrees), open red-brown timber shaft, above it a golden-brown Baroque lattice spire in several stages, on an eight-sided grey-roofed hall",
+  "Olympic ski jumps of Le Praz: start about 45.43057,6.61392, landing about 45.4313,6.6160, two big and two small ramps, pale green-grey plastic slopes, inclined lift 270 m long with 105 m of height",
+  "Courchevel altiport: 45.39665,6.63364, short grey runway running north-east down the ridge from a wide apron",
+  "Cime Caron upper station: 45.26387,6.56029, 3175 m, open grey steel lattice on dark rock with a round steel walkway on legs beside it; size of the lattice not found",
+  "Notre-Dame de la Vie: 45.37323,6.50674, cream round-walled church with a slate roof of many faces and a domed lantern, stone bell tower of about 21 m (estimated from a photo) on its west side"
+ ],
+ "facts": [
+  {
+   "about": "Lifts of Val Thorens and Orelle 2026/27",
+   "what": "Official piste map: VT2 to VT5, VT13 to VT15, VT21 to VT27, VT31 to VT36, OR1 to OR5 and the carpets Castor and Pollux, Campagnols, Musaraigne, Marmottons. All of them are in the dossier, none is new or closed",
+   "seen": "photo",
+   "url": "https://www.valthorens.com/app/uploads/2026/10/plan-val-thorens-orelle-avec-legende-hiver-2026-2027.pdf"
+  },
+  {
+   "about": "Cime Caron",
+   "what": "Cabin of July 2026: dark red body with a bright red rim and front, large black windows, white hanger, words Cime Caron 3200m",
+   "seen": "photo",
+   "url": "https://www.valthorens.com/app/uploads/2026/08/260728-telepherique-caron-aurelien.droux-otvalthorens-3.webp"
+  },
+  {
+   "about": "Face Nord",
+   "what": "Dark blue-black cabins with a silver bottom and the words Val Thorens, white tube pylons; upper station a dark brown-grey box with a slanted wall on a concrete foot",
+   "seen": "photo",
+   "url": "https://www.valthorens.com/app/uploads/2025/10/telecabine-face-nord-1536x1024.webp"
+  },
+  {
+   "about": "Funitel Péclet, stations",
+   "what": "Lower station in the village: long dark green-grey metal box on stilts with white triangle windows, a red sign at the door; upper station: long white box on a white steel frame over the rock",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-32.html"
+  },
+  {
+   "about": "Grand Fond, stations",
+   "what": "Long white ribbed box with a red edge along the roof; a small forest of grey steel towers before the upper one",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-33.html"
+  },
+  {
+   "about": "Thorens, stations",
+   "what": "Lower station: white box on a leg with a band of black glass and the words Val Thorens; upper station: open grey steel portal and a small wooden hut. Black cabins on the photos of 2013, red ones on newer photos",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-4705.html"
+  },
+  {
+   "about": "Funitel 3 Vallées, stations",
+   "what": "Lower station a dark brown wooden chalet with a red sign, then wide grey steel portals; red cabins in groups of three",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/les-3-vallees-val-thorens-les-menuires-meribel-courchevel/ski-lifts/l1278/"
+  },
+  {
+   "about": "Moraine, stations",
+   "what": "Low dark lower station half in the snow under a flat black roof, upper station a dark slanted hood with a light edge",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6633.html"
+  },
+  {
+   "about": "Deux Lacs, stations",
+   "what": "Upper station a long black glass hood over a wall of grey glass, beside the cabin of La Bee; its roof is white on the aerial photo, about 40 m by 14 m",
+   "seen": "photo",
+   "url": "https://www.valthorens.com/app/uploads/2026/08/260319-shooting-bee-tyrolienne-aurelien.droux-otvalthorens-11.webp"
+  },
+  {
+   "about": "Club lift of Val Thorens",
+   "what": "Drag lift of the ski club, Doppelmayr 2016, about 80 m of height, in use, for slalom training",
+   "seen": "text",
+   "url": "https://www.remontees-mecaniques.net/bdd/station-val-thorens-2.html"
+  },
+  {
+   "about": "La Bee",
+   "what": "Double zip line of 1800 m from 2513 m to 2317 m in the village, up to 65 m above the ground. Start: yellow signs and brown wood under a half-round grey metal roof, steel platform",
+   "seen": "photo",
+   "url": "https://www.valthorens.com/activites/la-bee-double-tyrolienne/"
+  },
+  {
+   "about": "Caron 3200",
+   "what": "Building of 2025 by the cable car: cube of light grey metal panels, glass front of two floors, dark foot, roof terrace full of people; grey lattice towers and the glass tube of the walkway behind",
+   "seen": "photo",
+   "url": "https://www.valthorens.com/app/uploads/2025/10/batiment-exterieur-caron-3200.webp"
+  },
+  {
+   "about": "Portrait of Thomas Pesquet",
+   "what": "Picture of bricks by Tom Brikx at the top of Cime Caron, new for 2026/27; the exact spot was not found",
+   "seen": "text",
+   "url": "https://www.valthorens.com/dossier-de-presse-hiver-2026-2027-val-thorens-devoile-ses-nouveautes-et-son-esprit-davant-garde/"
+  },
+  {
+   "about": "VT Park",
+   "what": "White snow park beside the Plateau drag lifts, big white kickers in rows, a small dark wooden hut at the foot",
+   "seen": "photo",
+   "url": "https://www.valthorens.com/app/uploads/2023/09/snowpark-ciel-t.loubere-ot-val-thorens-14-01.webp"
+  },
+  {
+   "about": "Cosmojet",
+   "what": "Toboggan run from below the top of Funitel Péclet to the bottom of the bowl: groomed white lane between snow banks, red sledges; orange-brown wooden chalet with a big black sledge on the roof",
+   "seen": "photo",
+   "url": "https://www.valthorens.com/activites/luge-cosmojet/"
+  },
+  {
+   "about": "Chalet de la Moutière",
+   "what": "Golden-brown log chalet with a snowy roof and a big wooden deck behind a plank fence",
+   "seen": "photo",
+   "url": "https://cdn.iris-etourism.io/media/val_thorens/6661670/879fd057491c469b.webp"
+  },
+  {
+   "about": "Chalet Le Caribou",
+   "what": "White gable with the words Le Caribou, red ground floor, deck on wooden posts with flags",
+   "seen": "photo",
+   "url": "https://cdn.iris-etourism.io/media/val_thorens/6408763/4bd64b59d6aa87bb.webp"
+  },
+  {
+   "about": "Chalet des 2 Lacs",
+   "what": "Low chalet of brown wood and stone, many red deck chairs on the snow",
+   "seen": "photo",
+   "url": "https://cdn.iris-etourism.io/media/val_thorens/6661663/6230d896bc5a6b38.webp"
+  },
+  {
+   "about": "Chalet Chinal-Donat",
+   "what": "Plan Bouchet: cream walls, dark green roof edges, brown shutters, big wooden terrace above the Rosaël chair",
+   "seen": "photo",
+   "url": "https://cdn.iris-etourism.io/media/val_thorens/309197/2a52253fbd2cf443.webp"
+  },
+  {
+   "about": "Glaciers of Val Thorens",
+   "what": "IGN aerial photo of summer: Péclet (45.2883,6.6189), Thorens (45.2679,6.6079) and Bouchet (45.2593,6.6058) are small grey-blue strips of ice under the north walls, 8, 7 and 17 hectares; Chavière behind the ridge is still wide, about 185 hectares. No ice touches a lift any more",
+   "seen": "photo",
+   "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:4326&BBOX=45.2593,6.5955,45.2917,6.6415&WIDTH=1500&HEIGHT=1500&FORMAT=image/jpeg"
+  },
+  {
+   "about": "The bowl of Val Thorens after fresh snow",
+   "what": "November 2025: nearly all white, also the reservoir in front, which is a flat white basin with one dark strip; thin brown rock lines only on the steepest faces; village brown under white roofs",
+   "seen": "photo",
+   "url": "https://www.valthorens.com/app/uploads/2026/06/251127-soleil-grosse-neige-a-aurelien.droux-otvalthorens-6.webp"
+  },
+  {
+   "about": "Télécabine d'Orelle",
+   "what": "Doppelmayr 2021, dark glass cabins with a black bottom in a silver frame; station a glass and metal box",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8285.html"
+  },
+  {
+   "about": "Télécabine d'Orelle-Caron",
+   "what": "Same dark glass cabins as the lower section, silver frame",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8299.html"
+  },
+  {
+   "about": "Pointe de la Masse",
+   "what": "Gondola of 2021, black / dark grey cabins; low black hood below, upper station a grey stone box with a roof terrace",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-9086.html"
+  },
+  {
+   "about": "Plattieres",
+   "what": "White frame, black lower part with \"Méribel\"; stations with a wood-clad hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8832.html"
+  },
+  {
+   "about": "Plattieres",
+   "what": "For 2026/27 some cabins are painted by the artist Lucas Beaufort",
+   "seen": "text",
+   "url": "https://www.les3vallees.com/en/news/ski-area-news"
+  },
+  {
+   "about": "Funitel Péclet",
+   "what": "Navy blue cabins on white portal pylons",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/les-3-vallees-val-thorens-les-menuires-meribel-courchevel/ski-lifts/l1296/"
+  },
+  {
+   "about": "Funitel Péclet",
+   "what": "Navy blue cabins over the snow front, wide white portal pylon, in front of the village",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Jonction_des_pistes_de_ski_à_Val_Thorens_(hiver_2019).JPG"
+  },
+  {
+   "about": "Grand Fond",
+   "what": "Funitel, cabins white below and black at the top",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-33.html"
+  },
+  {
+   "about": "Thorens",
+   "what": "Funitel of the glacier, red cabins",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/les-3-vallees-val-thorens-les-menuires-meribel-courchevel/ski-lifts/l95631/"
+  },
+  {
+   "about": "Funitel 3 Vallées",
+   "what": "Funitel, red cabins",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/les-3-vallees-val-thorens-les-menuires-meribel-courchevel/ski-lifts/l1278/"
+  },
+  {
+   "about": "Moraine",
+   "what": "Dark cabins in a silver frame",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6633.html"
+  },
+  {
+   "about": "Deux Lacs",
+   "what": "Built 2024, black cabins",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/les-3-vallees-val-thorens-les-menuires-meribel-courchevel/ski-lifts/l106485/"
+  },
+  {
+   "about": "Caron",
+   "what": "Dark glass cabins in a silver frame; station clad with orange-brown wood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8589.html"
+  },
+  {
+   "about": "Cairn",
+   "what": "Dark glass cabins in a silver frame; station clad with orange-brown wood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2000.html"
+  },
+  {
+   "about": "Cime Caron",
+   "what": "Two new cabins (Calag Gangloff) since winter 2025/26: one red, one grey",
+   "seen": "text",
+   "url": "https://www.mon-sejour-en-montagne.com/actualites/val-thorens-modernisation-express-pour-le-telapherique-de-caron/"
+  },
+  {
+   "about": "Cime Caron",
+   "what": "Upper station is an open grey steel lattice on the rock, with a round steel viewing walkway beside it",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5643.html"
+  },
+  {
+   "about": "Face Nord",
+   "what": "New Doppelmayr 10-seat gondola of 2025, in place of the chairs Col and Glacier",
+   "seen": "text",
+   "url": "https://www.skiresort.com/en/ski-resort/les-3-vallees-val-thorens-les-menuires-meribel-courchevel/ski-lifts/l113561/"
+  },
+  {
+   "about": "Saulire",
+   "what": "Cable car renewed in 2024, black cabins with a white edge and the word Courchevel",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-9561.html"
+  },
+  {
+   "about": "Chenus",
+   "what": "New Poma gondola opened on 16 December 2025, black cabins; station of wood with a black hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-9453.html"
+  },
+  {
+   "about": "Verdons",
+   "what": "Cabins now black (the white ones on older photos are gone); light grey-white station box",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/les-3-vallees-val-thorens-les-menuires-meribel-courchevel/ski-lifts/l1136/"
+  },
+  {
+   "about": "Vizelle",
+   "what": "White-silver cabins with dark windows; white hood",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/les-3-vallees-val-thorens-les-menuires-meribel-courchevel/ski-lifts/l1177/"
+  },
+  {
+   "about": "Praz",
+   "what": "Black-violet cabins; wood-clad hood; dark brown tower next to the upper station",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-7423.html"
+  },
+  {
+   "about": "Grangettes",
+   "what": "Blue-black cabins of 10 seats",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6960.html"
+  },
+  {
+   "about": "Ariondaz",
+   "what": "Dark violet-grey cabins of 8 seats (2017), wood-clad hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6460.html"
+  },
+  {
+   "about": "Jardin Alpin",
+   "what": "White cabins with dark windows; lower station a white and glass box, upper one dark timber",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-3469.html"
+  },
+  {
+   "about": "Petit Moriond",
+   "what": "One small dark glass and silver cabin per side, 145 m long",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/les-3-vallees-val-thorens-les-menuires-meribel-courchevel/ski-lifts/l1124/"
+  },
+  {
+   "about": "La Tania",
+   "what": "52 new Poma cabins of 8 seats for 2026/27, anthracite grey (picture of the resort)",
+   "seen": "photo",
+   "url": "https://www.les3vallees.com/en/news/ski-area-news"
+  },
+  {
+   "about": "Saulire Express 1",
+   "what": "Dark blue-grey cabins; lower station in wood with a black hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5479.html"
+  },
+  {
+   "about": "Saulire Express 2",
+   "what": "Dark blue-grey cabins, same as the lower section",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5479.html"
+  },
+  {
+   "about": "Tougnète 1",
+   "what": "Dark cabins of 6 seats with silver (2008); timber station building",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-3378.html"
+  },
+  {
+   "about": "Rhodos 1",
+   "what": "Renewed in 2025 with 10-seat cabins; colour of the new cabins not found (the older ones were white)",
+   "seen": "text",
+   "url": "https://www.skiresort.com/en/ski-resort/les-3-vallees-val-thorens-les-menuires-meribel-courchevel/ski-lifts/l114452/"
+  },
+  {
+   "about": "Rhodos 2",
+   "what": "Renewed in 2025 with 10-seat cabins; colour of the new cabins not found (the older ones were white)",
+   "seen": "text",
+   "url": "https://www.skiresort.com/en/ski-resort/les-3-vallees-val-thorens-les-menuires-meribel-courchevel/ski-lifts/l114452/"
+  },
+  {
+   "about": "Olympe 1",
+   "what": "Cabins now black with a thin red line",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/les-3-vallees-val-thorens-les-menuires-meribel-courchevel/ski-lifts/l1217/"
+  },
+  {
+   "about": "Olympe 2",
+   "what": "Cabins now black with a thin red line",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/les-3-vallees-val-thorens-les-menuires-meribel-courchevel/ski-lifts/l1217/"
+  },
+  {
+   "about": "Olympe 3",
+   "what": "Cabins now black with a thin red line",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/les-3-vallees-val-thorens-les-menuires-meribel-courchevel/ski-lifts/l1217/"
+  },
+  {
+   "about": "Pas du Lac 1",
+   "what": "White cabins; timber lower station",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/les-3-vallees-val-thorens-les-menuires-meribel-courchevel/ski-lifts/l1247/"
+  },
+  {
+   "about": "Pas du Lac 2",
+   "what": "White cabins; timber lower station",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/les-3-vallees-val-thorens-les-menuires-meribel-courchevel/ski-lifts/l114559/"
+  },
+  {
+   "about": "Mont Vallon",
+   "what": "Dark cabins; timber lower station, white hood at the top",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-1084.html"
+  },
+  {
+   "about": "Côte Brune",
+   "what": "New Leitner 10-seat gondola of 2025, black-grey cabins and black hood",
+   "seen": "photo",
+   "url": "https://www.leitner.com/en/company/references/detail/gd10-cote-brune/"
+  },
+  {
+   "about": "Chalets",
+   "what": "Groups of four small white-grey cabins with dark windows",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/les-3-vallees-val-thorens-les-menuires-meribel-courchevel/ski-lifts/l1255/"
+  },
+  {
+   "about": "Roc 1",
+   "what": "Dark grey cabins",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2475.html"
+  },
+  {
+   "about": "Bruyères 1",
+   "what": "Black cabins, black hood on the stations",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/les-3-vallees-val-thorens-les-menuires-meribel-courchevel/ski-lifts/l106001/"
+  },
+  {
+   "about": "Bruyères 2",
+   "what": "Black cabins, black hood on the stations",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/les-3-vallees-val-thorens-les-menuires-meribel-courchevel/ski-lifts/l106002/"
+  },
+  {
+   "about": "Croisette",
+   "what": "Open standing cages, white-grey, in groups of five",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5954.html"
+  },
+  {
+   "about": "Preyerand",
+   "what": "Three small cabins in a row, brown-olive glass on a pale blue base",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2815.html"
+  },
+  {
+   "about": "Saint Martin 1",
+   "what": "Black cabins since 2019 (yellow-green before)",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/les-3-vallees-val-thorens-les-menuires-meribel-courchevel/ski-lifts/l106486/"
+  },
+  {
+   "about": "Legends",
+   "what": "Blue bubbles; wood-brown hood with a black roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-7036.html"
+  },
+  {
+   "about": "Forêt",
+   "what": "Smoke-grey bubbles; wood-brown station with a black roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5437.html"
+  },
+  {
+   "about": "Saint Martin Express",
+   "what": "Dark bubbles, dark grey hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6303.html"
+  },
+  {
+   "about": "Granges",
+   "what": "Dark bubbles; hood repainted black (white on older photos), the other station white with a black top",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/les-3-vallees-val-thorens-les-menuires-meribel-courchevel/ski-lifts/l1183/"
+  },
+  {
+   "about": "Mont de la Chambre",
+   "what": "Brown-black bubbles, white hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6298.html"
+  },
+  {
+   "about": "Roc 2",
+   "what": "Dark blue-grey bubbles; hood repainted black / dark grey (white on older photos)",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/les-3-vallees-val-thorens-les-menuires-meribel-courchevel/ski-lifts/l1201/"
+  },
+  {
+   "about": "Tougnète 2",
+   "what": "Smoke-grey bubbles; red-brown wood hood with a black roof",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/les-3-vallees-val-thorens-les-menuires-meribel-courchevel/ski-lifts/l1222/"
+  },
+  {
+   "about": "Aiguille du Fruit",
+   "what": "Station: wood-brown hood, black roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5305.html"
+  },
+  {
+   "about": "Biollay",
+   "what": "Station: wood-brown hood, black roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6545.html"
+  },
+  {
+   "about": "Chapelets",
+   "what": "Station: wood-brown hood, black roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-172.html"
+  },
+  {
+   "about": "Signal",
+   "what": "Station: wood-brown hood, black roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-171.html"
+  },
+  {
+   "about": "Plantrey",
+   "what": "Station: wood-brown hood, black roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6708.html"
+  },
+  {
+   "about": "Tovets",
+   "what": "Station: orange-brown wood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6.html"
+  },
+  {
+   "about": "Bouc Blanc",
+   "what": "Station: wood-brown hood, black roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6793.html"
+  },
+  {
+   "about": "Roc Mugnier",
+   "what": "Station: wood-brown hood, black roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-3526.html"
+  },
+  {
+   "about": "Marmottes",
+   "what": "Station: grey-white hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2097.html"
+  },
+  {
+   "about": "Pralong",
+   "what": "Station: white hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2141.html"
+  },
+  {
+   "about": "Suisses",
+   "what": "Station: white hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-1568.html"
+  },
+  {
+   "about": "Chanrossa",
+   "what": "Station: white hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-186.html"
+  },
+  {
+   "about": "Dou des Lanches",
+   "what": "Station: white hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-1564.html"
+  },
+  {
+   "about": "Adret",
+   "what": "Station: brown hood with a dark roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-1867.html"
+  },
+  {
+   "about": "Altiport",
+   "what": "Station: orange-brown wood hood",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/les-3-vallees-val-thorens-les-menuires-meribel-courchevel/ski-lifts/l1221/"
+  },
+  {
+   "about": "Cherferie",
+   "what": "Station: wood hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8939.html"
+  },
+  {
+   "about": "Dent de Burgin",
+   "what": "Station: red-brown hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-188.html"
+  },
+  {
+   "about": "Loze",
+   "what": "Station: wood with a dark green-grey roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5366.html"
+  },
+  {
+   "about": "Olympic",
+   "what": "Station: hood now clad with orange-brown wood, dark glass roof (white on older photos)",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/les-3-vallees-val-thorens-les-menuires-meribel-courchevel/ski-lifts/l1218/"
+  },
+  {
+   "about": "Bouquetin",
+   "what": "Station: wood and black",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8499.html"
+  },
+  {
+   "about": "Combes",
+   "what": "Station: wood-brown hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5742.html"
+  },
+  {
+   "about": "Mures Rouges",
+   "what": "Station: white hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-1070.html"
+  },
+  {
+   "about": "Plan des Mains",
+   "what": "Station: light timber",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-1069.html"
+  },
+  {
+   "about": "Roc de Tougne",
+   "what": "Station: wood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8599.html"
+  },
+  {
+   "about": "Becca",
+   "what": "Station: white with a black top",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-1519.html"
+  },
+  {
+   "about": "Bettex",
+   "what": "Station: anthracite hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6307.html"
+  },
+  {
+   "about": "Doron",
+   "what": "Station: white hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-170.html"
+  },
+  {
+   "about": "Menuires",
+   "what": "Station: white hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-173.html"
+  },
+  {
+   "about": "Reberty",
+   "what": "Station: hood now black (seen beside the Masse gondola)",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-9086.html"
+  },
+  {
+   "about": "Sunny Express",
+   "what": "Station: hood now dark blue-grey (white and red on older photos)",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/les-3-vallees-val-thorens-les-menuires-meribel-courchevel/ski-lifts/l1203/"
+  },
+  {
+   "about": "Tortollet",
+   "what": "Station: grey hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-4093.html"
+  },
+  {
+   "about": "3 Vallées",
+   "what": "Station: lower station in a timber and stone house, white arched tent at the top",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5559.html"
+  },
+  {
+   "about": "Boismint",
+   "what": "Station: white hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6140.html"
+  },
+  {
+   "about": "Cascades",
+   "what": "Station: lower station half buried, timber house at the top",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6408.html"
+  },
+  {
+   "about": "Lac Blanc",
+   "what": "Station: curved timber and glass",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6157.html"
+  },
+  {
+   "about": "Moutière",
+   "what": "Station: white hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2144.html"
+  },
+  {
+   "about": "Pionniers",
+   "what": "Station: wood and black",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5496.html"
+  },
+  {
+   "about": "Plan de l'Eau",
+   "what": "Station: wood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5477.html"
+  },
+  {
+   "about": "Plein Sud",
+   "what": "Station: timber house at the top",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2095.html"
+  },
+  {
+   "about": "Portette",
+   "what": "Station: white-grey hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5494.html"
+  },
+  {
+   "about": "Peyron",
+   "what": "Station: dark grey hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5607.html"
+  },
+  {
+   "about": "Rosaël",
+   "what": "Station: dark grey-silver hood below, timber house at the top",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-3584.html"
+  },
+  {
+   "about": "Golf",
+   "what": "Poma detachable four-seater of 2009 with the motor under ground, no bubble; orange-brown wood hood with a black roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-3248.html"
+  },
+  {
+   "about": "Bouchet",
+   "what": "Fixed four-seat chair up to 3,220 m, beige-grey steel",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-1900.html"
+  },
+  {
+   "about": "Châtelet (new_lifts)",
+   "what": "Poma detachable six-seater of 2006 in the Mottaret snow park, red-brown hood with an orange frame",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-786.html"
+  },
+  {
+   "about": "Châtelet (new_lifts)",
+   "what": "Damaged by an avalanche in winter 2025/26, back in service for 2026/27",
+   "seen": "text",
+   "url": "https://www.les3vallees.com/en/news/ski-area-news"
+  },
+  {
+   "about": "Châtelet (new_lifts)",
+   "what": "Both ends: 45.35719,6.57989 (2052 m) to 45.34310,6.57875 (2412 m), IGN BD TOPO, layer transport_par_cable",
+   "seen": "text",
+   "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:transport_par_cable&BBOX=45.34,6.57,45.36,6.585,urn:ogc:def:crs:EPSG::4326"
+  },
+  {
+   "about": "Les Airelles",
+   "what": "White render with painted ornaments, dark wood balconies and oriels, round corner tower",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Palace_Les_Airelles.JPG"
+  },
+  {
+   "about": "Cheval Blanc",
+   "what": "Yellow-ochre render with dark wood balconies",
+   "seen": "photo",
+   "url": "https://www.chevalblanc.com/fr/maison/courchevel/"
+  },
+  {
+   "about": "Barrière Les Neiges",
+   "what": "Brown timber chalet with stacked gables and balconies",
+   "seen": "photo",
+   "url": "https://www.yonder.fr/les-tops/hotels/plus-beaux-hotels-courchevel-luxe-charme"
+  },
+  {
+   "about": "Aman Le Mélézin",
+   "what": "Beige-grey render, grey-brown wood balconies, hipped roof",
+   "seen": "photo",
+   "url": "https://www.yonder.fr/les-tops/hotels/plus-beaux-hotels-courchevel-luxe-charme"
+  },
+  {
+   "about": "La Sivolière",
+   "what": "Very dark brown timber, 4-5 floors; building fixed by the address 444 route des Chenus",
+   "seen": "photo",
+   "url": "https://www.yonder.fr/les-tops/hotels/plus-beaux-hotels-courchevel-luxe-charme"
+  },
+  {
+   "about": "Le Strato",
+   "what": "Brown timber on the upper floors, cream render only at the base; building fixed by the address 661 rue de Bellecôte",
+   "seen": "photo",
+   "url": "https://www.hotelstrato.com/"
+  },
+  {
+   "about": "Le Chabichou",
+   "what": "White render, two gables, white wooden balconies; building fixed by the address 90 route des Chenus",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Le_Chabichou.jpg"
+  },
+  {
+   "about": "La Croisette Courchevel",
+   "what": "White-grey lift hall with glass fronts and round domes on the roof, the heart of the 1850 snow front",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Front_de_neige_et_télécabine_Chenus_de_Courchevel_(décembre_2019).JPG"
+  },
+  {
+   "about": "Tower at the Praz top station",
+   "what": "Tall block with red-brown balcony fronts between white edges, beside the upper station of the Praz gondola (43 m in BD TOPO)",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-7423.html"
+  },
+  {
+   "about": "Aquamotion",
+   "what": "Glass fronts under a long sweeping white roof edge; brown-green planted roof with grey oval shells (also on the aerial photo)",
+   "seen": "photo",
+   "url": "https://www.world-architects.com/en/projects/view/aquatic-centre-aquamotion"
+  },
+  {
+   "about": "Le Kaïla",
+   "what": "Light brown new wood; building fixed by the address 124 rue des Jeux Olympiques",
+   "seen": "photo",
+   "url": "https://www.lekaila.com/"
+  },
+  {
+   "about": "Le Coucou",
+   "what": "Dark wood, rows of balconies, red undersides of the gables",
+   "seen": "photo",
+   "url": "https://www.lecoucoumeribel.com/"
+  },
+  {
+   "about": "Altapura",
+   "what": "Dark brown timber with black solar panels, leaning ends",
+   "seen": "photo",
+   "url": "https://www.altapura.fr/"
+  },
+  {
+   "about": "Koh-I Nor",
+   "what": "Orange-brown timber with balconies",
+   "seen": "photo",
+   "url": "https://www.hotel-kohinor.com/"
+  },
+  {
+   "about": "Fitz Roy",
+   "what": "Dark red-brown timber with two gables",
+   "seen": "photo",
+   "url": "https://www.yonder.fr/les-tops/hotels/plus-beaux-hotels-luxe-val-thorens"
+  },
+  {
+   "about": "La Folie Douce Val Thorens",
+   "what": "Light-brown timber and stone chalets, dancing crowd on the terrace",
+   "seen": "photo",
+   "url": "https://www.valthorens.com/en/equipement/la-folie-douce-val-thorens/"
+  },
+  {
+   "about": "Le Brelin (north wing)",
+   "what": "White concrete \"ship\" on the slope, stepped, with a dark grey top; 33 m in BD TOPO",
+   "seen": "photo",
+   "url": "https://www.mon-sejour-en-montagne.com/histoires-et-anecdotes/le-brelin-aux-menuires-un-paquebot-des-alpes-entre-heritage-et-defis-ecologiques/"
+  },
+  {
+   "about": "Le Brelin (south wing)",
+   "what": "South part of the same white building, 25 m",
+   "seen": "photo",
+   "url": "https://www.mon-sejour-en-montagne.com/histoires-et-anecdotes/le-brelin-aux-menuires-un-paquebot-des-alpes-entre-heritage-et-defis-ecologiques/"
+  },
+  {
+   "about": "Les Dorons",
+   "what": "Dark blue-grey tower with white edges and a black top, 51 m: the tallest of the resort",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Les_Dorons_and_Cinéma_Les_Flocons,_Les_Menuires,_2022.jpg"
+  },
+  {
+   "about": "Preyerand slab, south",
+   "what": "Brown-grey honeycomb of balconies under a sloping flat roof, 34 m",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Preyerand,_Les_Menuires.jpg"
+  },
+  {
+   "about": "Preyerand slab, north",
+   "what": "Second slab of the same kind, 29 m",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Preyerand,_Les_Menuires.jpg"
+  },
+  {
+   "about": "La Tania, central block",
+   "what": "White tall stepped blocks with brown balconies; the middle one is the highest, 33 m",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:La_Tania-01_(2021).jpg"
+  },
+  {
+   "about": "Le Bouc Blanc",
+   "what": "Log and timber chalet with a steep dark roof and white parasols",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:La_Tania-02_(2021).jpg"
+  },
+  {
+   "about": "Mairie de Saint-Martin-de-Belleville",
+   "what": "Pink render, white shutters, long wooden balcony with flowers",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Mairie_de_Saint-Martin-de-Belleville_en_hiver_(décembre_2024).JPG"
+  },
+  {
+   "about": "Golf Hôtel Brides",
+   "what": "Cream render, white balconies, red half-timber on top",
+   "seen": "photo",
+   "url": "https://auvergnerhonealpes-tourisme.com/en/fiches/golf-hotel"
+  },
+  {
+   "about": "Thermes de Brides-les-Bains",
+   "what": "Grey stone panels over a concrete base, glass entrance, footbridge",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Thermes_de_Brides-les-Bains_à_midi_(juin_2025).JPG"
+  },
+  {
+   "about": "Notre-Dame de la Vie",
+   "what": "Cream render, dark slate roofs of many faces, dome with a lantern, separate stone bell tower with a slim spire (heights of the towers estimated from the photo)",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Sanctuaire_de_Notre-dame_de_la_vie.JPG"
+  },
+  {
+   "about": "Église Saint-Martin, Saint-Martin-de-Belleville",
+   "what": "Square bell tower of grey-brown stone with a clock, flared slate roof and a high dark spire (heights estimated; the nave is not well seen)",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Téléski_et_village_de_Saint-Martin-de-Belleville_(décembre_2024).JPG"
+  },
+  {
+   "about": "Église Saint-Martin, Les Allues",
+   "what": "White church with a dark roof, white clock tower and a slim rust-brown spire (heights estimated)",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Église_Saint-Martin_des_Allues_en_décembre_2019.JPG"
+  },
+  {
+   "about": "Clocher des Menuires",
+   "what": "Open red-brown timber shaft with a tall golden-brown Baroque lattice spire, standing on an eight-sided hall",
+   "seen": "photo",
+   "url": "https://www.cirkwi.com/en/point-interet/1328051-les-menuires-bell-tower"
+  },
+  {
+   "about": "Season 2026/27",
+   "what": "Whole area 5 December 2026 to 18 April 2027; Val Thorens and Orelle 21 November 2026 to 2 May 2027; 600 km of runs",
+   "seen": "text",
+   "url": "https://www.les3vallees.com/en/news/ski-area-news"
+  },
+  {
+   "about": "Number of lifts",
+   "what": "169 lifts, 337 runs and 600 km in the whole area, figures of the resort itself",
+   "seen": "text",
+   "url": "https://press.les3vallees.com/media/download/by-the-numbers.pdf"
+  },
+  {
+   "about": "Palette Méribel",
+   "what": "Brown and orange-brown timber chalets of 4-6 floors with rows of balconies",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Chalets_de_Méribel-Centre_en_décembre_2019.JPG"
+  },
+  {
+   "about": "Palette Méribel Village",
+   "what": "Red-brown timber blocks above older light houses",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Méribel_Village.jpg"
+  },
+  {
+   "about": "Palette Méribel-Mottaret",
+   "what": "Dark brown wood blocks stepped up the slope",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Méribel-Mottaret_from_the_piste_Martre.jpg"
+  },
+  {
+   "about": "Palette Val Thorens",
+   "what": "Red-brown and orange-brown timber blocks with many small gables, some ochre-yellow and beige ones higher up",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Jonction_des_pistes_de_ski_à_Val_Thorens_(hiver_2019).JPG"
+  },
+  {
+   "about": "Palette La Tania",
+   "what": "Orange-brown chalets in the wood, white tall blocks with brown balconies in the middle",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:OTTania_winter_(2).JPG"
+  },
+  {
+   "about": "Palette Courchevel 1850",
+   "what": "Mix of dark brown timber, white and beige render; light grey stone roofs on the aerial photo",
+   "seen": "photo",
+   "url": "https://www.yonder.fr/les-tops/hotels/plus-beaux-hotels-courchevel-luxe-charme"
+  },
+  {
+   "about": "Palette Courchevel Moriond",
+   "what": "Red-brown timber chalets on the snow front, tall white and red-brown balcony block",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6460.html"
+  },
+  {
+   "about": "Palette Courchevel Village",
+   "what": "White and brown blocks with balconies among chalets",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Courchevel-1550.jpg"
+  },
+  {
+   "about": "Palette Reberty - Les Bruyères",
+   "what": "Orange-brown wood chalets with cascades of gables",
+   "seen": "photo",
+   "url": "https://www.skiinfo.fr/news/?p=196"
+  },
+  {
+   "about": "Palette Les Menuires Croisette",
+   "what": "Dark blue-grey and white concrete blocks, brown balcony bands, flat roofs",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Les_Dorons_and_Cinéma_Les_Flocons,_Les_Menuires,_2022.jpg"
+  },
+  {
+   "about": "Palette Preyerand",
+   "what": "Brown-grey honeycomb slabs",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Preyerand,_Les_Menuires.jpg"
+  },
+  {
+   "about": "Palette Saint-Martin-de-Belleville",
+   "what": "Old stone and cream-rendered houses, new honey-coloured wood and stone chalets",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Téléski_et_village_de_Saint-Martin-de-Belleville_(décembre_2024).JPG"
+  },
+  {
+   "about": "Palette Brides-les-Bains",
+   "what": "Pale beige, white and ochre rendered houses, dark roofs",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Mairie_de_Brides-les-Bains_en_été_(juillet_2022).JPG"
+  },
+  {
+   "about": "Tremplins du Praz",
+   "what": "Two big jumps side by side with pale green-grey plastic landing slopes, stone terraces, timber judges tower, inclined lift on the side",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Hill_Pratz_Courchevel_1.JPG"
+  },
+  {
+   "about": "Tremplins du Praz",
+   "what": "Hills K125 (HS 132), K90 (HS 96), K60 and K25, built for the 1992 Olympics",
+   "seen": "text",
+   "url": "https://en.wikipedia.org/wiki/Tremplin_du_Praz"
+  },
+  {
+   "about": "Altiport de Courchevel",
+   "what": "One short runway sloping down the ridge, wide apron at the top end",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Altiport.jpg"
+  },
+  {
+   "about": "Clocher des Menuires",
+   "what": "Bell tower built for the year 2000 by Yves de Préval; the hall Espace Maurice Romanet was added a year later",
+   "seen": "text",
+   "url": "https://www.cirkwi.com/en/point-interet/1328051-les-menuires-bell-tower"
+  },
+  {
+   "about": "Crowds: La Folie Douce Val Thorens and Méribel, Le Rond Point, 360 Bar",
+   "what": "Terraces placed from the IGN aerial photo: decks, tables and parasols beside the buildings",
+   "seen": "photo",
+   "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:4326&BBOX=45.30438,6.58730,45.30546,6.58884&WIDTH=466&HEIGHT=466&FORMAT=image/jpeg"
+  },
+  {
+   "about": "La Saulire",
+   "what": "Upper station on the rock edge and an antenna tower on the snowy summit beside it",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:La_Saulire_et_ses_remontées_à_Courchevel_(décembre_2019).JPG"
+  },
+  {
+   "about": "Télébenne du Jardin d'Enfants (new_lifts)",
+   "what": "Poma lift of 1981 for the children's ski school in Courchevel 1850, 356 m, white open standing cages",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/les-3-vallees-val-thorens-les-menuires-meribel-courchevel/ski-lifts/l1173/"
+  },
+  {
+   "about": "Télébenne du Jardin d'Enfants (new_lifts)",
+   "what": "Both ends: 45.41930,6.63403 to 45.41617,6.63306, in service in IGN BD TOPO, cages on the cable on the IGN aerial photo; not in the official list of the resort because the ski school runs it",
+   "seen": "text",
+   "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:transport_par_cable&BBOX=45.415,6.63,45.42,6.636,urn:ogc:def:crs:EPSG::4326"
+  },
+  {
+   "about": "Clocher des Menuires",
+   "what": "The tower is 60 m high and has 23 bells; its shadow on the aerial photo, measured against Les Dorons (51 m), gives 60 to 65 m",
+   "seen": "text",
+   "url": "https://www.belambra.fr/guides/destinations/les-menuires/que-voir-les-menuires"
+  },
+  {
+   "about": "Season 2026/27 by valley",
+   "what": "Opening and closing dates of every valley and of the links between them",
+   "seen": "text",
+   "url": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+  }
+ ]
+}

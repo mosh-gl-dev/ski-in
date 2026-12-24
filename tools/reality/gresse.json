@@ -1,0 +1,136 @@
+{
+ "_about": "Gresse-en-Vercors: seen on photos, the official map and the IGN aerial. Sources: data-sources/research/fr/out/gresse.json",
+ "lifts": {
+  "Blanchon": {
+   "he": "בלנשון",
+   "kind": "chair",
+   "seats": 2,
+   "bubble": false
+  },
+  "Alleyrons": {
+   "he": "אליירון"
+  },
+  "Pré Levé": {
+   "he": "פרה לבה"
+  },
+  "Pierre Blanche": {
+   "he": "פייר בלאנש"
+  },
+  "Pras 2": {
+   "he": "פרא 2"
+  },
+  "Pras 1": {
+   "he": "פרא 1"
+  },
+  "Blavet": {
+   "he": "בלאווה"
+  },
+  "Bessards 1": {
+   "he": "בסאר 1"
+  },
+  "Bessards 2": {
+   "he": "בסאר 2"
+  },
+  "Jardin d'Enfants (Babar)": {
+   "he": "באבאר"
+  }
+ },
+ "new_lifts": [
+  {
+   "name": "L'Âge de Glace",
+   "he": "אז' דה גלאס",
+   "kind": "carpet",
+   "a": [
+    44.89231,
+    5.54736
+   ],
+   "b": [
+    44.89256,
+    5.54609
+   ]
+  }
+ ],
+ "walls": [
+  "#8b8378",
+  "#e6dccb",
+  "#cfc2ac",
+  "#a89c8a",
+  "#8a6244",
+  "#d9cdb8"
+ ],
+ "roofs": [
+  "#b06a4c",
+  "#9b5f48",
+  "#6f747c",
+  "#c9cdc8",
+  "#a9a39c"
+ ],
+ "places": [
+  {
+   "name": "Le Village",
+   "he": "כפר גרס",
+   "kind": "village",
+   "lat": 44.90192,
+   "lon": 5.56636
+  },
+  {
+   "name": "Les Dolomites",
+   "he": "לה דולומיט",
+   "kind": "village",
+   "lat": 44.90134,
+   "lon": 5.55481
+  },
+  {
+   "name": "Église Saint-Barthélemy",
+   "he": "כנסיית סן-ברתלמי",
+   "kind": "landmark",
+   "lat": 44.902286,
+   "lon": 5.56694
+  },
+  {
+   "name": "Le Sun Valley",
+   "he": "סאן ואלי",
+   "kind": "food",
+   "lat": 44.89376,
+   "lon": 5.54888
+  },
+  {
+   "name": "Le Chalet",
+   "he": "לה שאלה",
+   "kind": "food",
+   "lat": 44.9027,
+   "lon": 5.568309
+  },
+  {
+   "name": "Odyssée Verte",
+   "he": "אודיסה ורט",
+   "kind": "landmark",
+   "lat": 44.89141,
+   "lon": 5.55843
+  },
+  {
+   "name": "Le Grand Veymont",
+   "he": "גראן ויימון 2341",
+   "kind": "peak",
+   "lat": 44.869704,
+   "lon": 5.526604
+  },
+  {
+   "name": "Sommet de Pierre Blanche",
+   "he": "פייר בלאנש 2106",
+   "kind": "peak",
+   "lat": 44.88936,
+   "lon": 5.52415
+  },
+  {
+   "name": "Col de l'Allimas",
+   "he": "מעבר אלימה",
+   "kind": "landmark",
+   "lat": 44.88182,
+   "lon": 5.56696
+  }
+ ],
+ "he": {
+  "Gresse-en-Vercors": "גרס-אן-ורקור"
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "_about": "Facades seen on photos; url of each in data-sources/research/fr/out/reallon.json. Floors are counted or estimated from the photos.",
+ "houses": [
+  {
+   "name": "Le Chabrière",
+   "lat": 44.57674,
+   "lon": 6.36315,
+   "floors": 8,
+   "wall": "#6e4630",
+   "roof": "gable",
+   "roofc": "#9b9a92",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Les Aurans",
+   "lat": 44.57778,
+   "lon": 6.36215,
+   "floors": 7,
+   "wall": "#6e4630",
+   "roof": "gable",
+   "roofc": "#7c8078",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "La Gardette",
+   "lat": 44.57622,
+   "lon": 6.36349,
+   "floors": 6,
+   "wall": "#d8c3a8",
+   "roof": "gable",
+   "roofc": "#b3b0a4",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "La Comète",
+   "lat": 44.577,
+   "lon": 6.362,
+   "floors": 5,
+   "wall": "#d8c3a8",
+   "roof": "gable",
+   "roofc": "#b3b0a4",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Le Relais",
+   "lat": 44.57767,
+   "lon": 6.3628,
+   "floors": 5,
+   "wall": "#e0d6c4",
+   "roof": "gable",
+   "roofc": "#b3b0a4",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Chalet Joubelle",
+   "lat": 44.57858,
+   "lon": 6.36292,
+   "floors": 4,
+   "wall": "#8f4a2a",
+   "roof": "gable",
+   "roofc": "#a5a196",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Le Bacchus",
+   "lat": 44.5803,
+   "lon": 6.35308,
+   "floors": 2,
+   "wall": "#e3cf9f",
+   "roof": "gable",
+   "roofc": "#a5a196",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "_about": "Fronts seen on photos; points checked against IGN BD TOPO buildings and the aerial photo.",
+ "houses": [
+  {
+   "name": "Le Balcon de Villard, west block",
+   "lat": 45.046853,
+   "lon": 5.559009,
+   "floors": 9,
+   "wall": "#ece8de",
+   "roof": "flat",
+   "roofc": "#7b6a5c",
+   "style": "balcony"
+  },
+  {
+   "name": "Le Balcon de Villard, east block",
+   "lat": 45.046245,
+   "lon": 5.560631,
+   "floors": 9,
+   "wall": "#ece8de",
+   "roof": "flat",
+   "roofc": "#7b6a5c",
+   "style": "balcony"
+  },
+  {
+   "name": "Le Balcon de Villard, tower",
+   "lat": 45.0469,
+   "lon": 5.55778,
+   "floors": 15,
+   "wall": "#f0ede6",
+   "roof": "flat",
+   "roofc": "#8b9096",
+   "style": "balcony"
+  },
+  {
+   "name": "Les Glovettes, upper wing",
+   "lat": 45.051833,
+   "lon": 5.56145,
+   "floors": 7,
+   "wall": "#5c5347",
+   "roof": "flat",
+   "roofc": "#8a8d90",
+   "style": "balcony"
+  },
+  {
+   "name": "Les Glovettes, east wing",
+   "lat": 45.051015,
+   "lon": 5.565847,
+   "floors": 7,
+   "wall": "#5c5347",
+   "roof": "flat",
+   "roofc": "#8a8d90",
+   "style": "balcony"
+  },
+  {
+   "name": "Pré des Preys gondola station",
+   "lat": 45.044852,
+   "lon": 5.559668,
+   "floors": 2,
+   "wall": "#8c4a30",
+   "roof": "flat",
+   "roofc": "#5f646b",
+   "style": "timber"
+  },
+  {
+   "name": "Mairie de Corrençon",
+   "lat": 45.031647,
+   "lon": 5.526604,
+   "floors": 2,
+   "wall": "#cfc6b8",
+   "roof": "gable",
+   "roofc": "#6c737b",
+   "style": "render"
+  },
+  {
+   "name": "Mairie de Lans-en-Vercors",
+   "lat": 45.1281,
+   "lon": 5.588502,
+   "floors": 2,
+   "wall": "#efe6d0",
+   "roof": "gable",
+   "roofc": "#565b62",
+   "style": "render"
+  },
+  {
+   "name": "Église Saint-Bonnet, Villard-de-Lans",
+   "church": true,
+   "lat": 45.06964,
+   "lon": 5.550184,
+   "wall": "#c9b1a0",
+   "roofc": "#55585f",
+   "eaves": 10,
+   "pitch": 0.9,
+   "towers": [
+    {
+     "w": 5.5,
+     "h": 20,
+     "cap": "spire",
+     "caph": 12,
+     "capc": "#666b73",
+     "lat": 45.06955,
+     "lon": 5.55025
+    }
+   ]
+  },
+  {
+   "name": "Église Saint-Barthélemy, Lans-en-Vercors",
+   "church": true,
+   "lat": 45.127971,
+   "lon": 5.589388,
+   "wall": "#d6c9ae",
+   "roofc": "#4e535b",
+   "eaves": 8,
+   "pitch": 0.8,
+   "towers": [
+    {
+     "w": 5.5,
+     "h": 16,
+     "cap": "pyramid",
+     "caph": 11,
+     "capc": "#cdbf9f",
+     "lat": 45.12793,
+     "lon": 5.58953
+    }
+   ]
+  },
+  {
+   "name": "Église de Corrençon",
+   "church": true,
+   "lat": 45.031644,
+   "lon": 5.528037,
+   "wall": "#c6bba8",
+   "roofc": "#59606a",
+   "eaves": 8,
+   "pitch": 1.0,
+   "towers": [
+    {
+     "w": 4,
+     "h": 14,
+     "cap": "spire",
+     "caph": 9,
+     "capc": "#8093a0",
+     "lat": 45.03168,
+     "lon": 5.52806
+    }
+   ]
+  },
+  {
+   "name": "Église de Méaudre",
+   "church": true,
+   "lat": 45.126229,
+   "lon": 5.526814,
+   "wall": "#ddd2ba",
+   "roofc": "#4f5963",
+   "eaves": 7,
+   "pitch": 0.8,
+   "towers": [
+    {
+     "w": 5,
+     "h": 16,
+     "cap": "pyramid",
+     "caph": 10,
+     "capc": "#e0d8c4",
+     "lat": 45.1263,
+     "lon": 5.52705
+    }
+   ]
+  }
+ ]
+}

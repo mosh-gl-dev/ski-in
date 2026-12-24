@@ -1,0 +1,56 @@
+{
+ "_about": "Facades seen on photos, places checked on the IGN aerial photo. Sources: data-sources/research/fr/out/pralognan.json",
+ "houses": [
+  {
+   "name": "Hôtel Le Grand Bec",
+   "lat": 45.38293,
+   "lon": 6.71644,
+   "floors": 5,
+   "wall": "#e0cfa2",
+   "roof": "gable",
+   "roofc": "#6d7276",
+   "style": "balcony"
+  },
+  {
+   "name": "Refuge des Barmettes",
+   "lat": 45.38954,
+   "lon": 6.75284,
+   "floors": 2,
+   "wall": "#8f857a",
+   "roof": "gable",
+   "roofc": "#8e8c86",
+   "style": "timber"
+  },
+  {
+   "name": "Auberge des Fontanettes",
+   "lat": 45.38116,
+   "lon": 6.7347,
+   "floors": 2,
+   "wall": "#7a5238",
+   "roof": "gable",
+   "roofc": "#8d959a",
+   "style": "timber"
+  },
+  {
+   "name": "Église Saint-Jean-Baptiste",
+   "church": true,
+   "lat": 45.38245,
+   "lon": 6.72047,
+   "wall": "#c9b593",
+   "roofc": "#9cc7b2",
+   "eaves": 6,
+   "pitch": 0.8,
+   "towers": [
+    {
+     "w": 5,
+     "h": 16,
+     "cap": "spire",
+     "caph": 12,
+     "capc": "#3f6b4f",
+     "lat": 45.3825,
+     "lon": 6.72051
+    }
+   ]
+  }
+ ]
+}

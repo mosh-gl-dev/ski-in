@@ -1,0 +1,609 @@
+{
+ "_about": "What was found by hand about the Grand Massif (winter 2026/27). Sources: data-sources/research/fr/out/grand_massif.json",
+ "lifts": {
+  "Grandes Platières": {
+   "he": "גראנד פלטייר",
+   "kind": "big",
+   "seats": 16,
+   "colour": "#4a4c50",
+   "station": [
+    "stationBox",
+    "#3a322c"
+   ]
+  },
+  "Aup de Véran": {
+   "he": "או דה וראן",
+   "kind": "gondola",
+   "seats": 8,
+   "colour": "#a9adb0",
+   "station": [
+    "stationBox",
+    "#8f9296"
+   ]
+  },
+  "Grand Massif Express": {
+   "he": "גראן מאסיף אקספרס",
+   "kind": "gondola",
+   "seats": 8,
+   "colour": "#e8e6e0",
+   "station": [
+    "stationHood",
+    "#5c544a"
+   ]
+  },
+  "Vercland": {
+   "he": "ורקלאן",
+   "kind": "gondola",
+   "seats": 10,
+   "colour": "#2e3440",
+   "station": [
+    "stationHood",
+    "#2d3033"
+   ]
+  },
+  "Morillon": {
+   "he": "מוריון",
+   "kind": "gondola",
+   "seats": 10,
+   "colour": "#e3e4e0"
+  },
+  "Kédeuze": {
+   "he": "קדוז",
+   "kind": "gondola",
+   "seats": 8,
+   "colour": "#55565a",
+   "station": [
+    "stationHood",
+    "#4b4f54"
+   ]
+  },
+  "Télébenne de Flaine Supérieur": {
+   "he": "טלבן פליין",
+   "kind": "gondola",
+   "seats": 2,
+   "colour": "#ececea"
+  },
+  "Sairon": {
+   "he": "סרון"
+  },
+  "Coulouvrier": {
+   "he": "קולוברייה"
+  },
+  "Chariande Express": {
+   "he": "שריאנד אקספרס"
+  },
+  "Tête des Saix": {
+   "he": "טט דה סה"
+  },
+  "Tête des Verds": {
+   "he": "טט דה ור"
+  },
+  "Grand Vans": {
+   "he": "גראן ואן"
+  },
+  "Plein Soleil": {
+   "he": "פלן סוליי"
+  },
+  "Molliets": {
+   "he": "מולייה"
+  },
+  "Désert Blanc": {
+   "he": "דזר בלאן"
+  },
+  "Gron": {
+   "he": "גרון"
+  },
+  "Diamant Noir": {
+   "he": "דיאמאן נואר"
+  },
+  "Lindars Nord": {
+   "he": "לינדאר נור"
+  },
+  "Biollaires": {
+   "he": "ביולר"
+  },
+  "Esserts": {
+   "he": "אסר"
+  },
+  "Lac": {
+   "he": "לאק"
+  },
+  "Bergin": {
+   "he": "ברז'ן"
+  },
+  "Vernant": {
+   "he": "ורנאן"
+  },
+  "Corbalanche": {
+   "he": "קורבלאנש"
+  },
+  "Damoiseaux": {
+   "he": "דמואזו"
+  },
+  "Demoiselles": {
+   "he": "דמואזל"
+  },
+  "Gérats": {
+   "he": "ז'רה",
+   "bubble": false
+  },
+  "Gers": {
+   "he": "ז'ר"
+  },
+  "Lapiaz": {
+   "he": "לפיאז"
+  },
+  "Véret": {
+   "he": "ורה"
+  },
+  "Aujon": {
+   "he": "אוז'ון"
+  },
+  "Bois": {
+   "he": "בואה",
+   "state": "closed"
+  },
+  "Grand Grenier": {
+   "he": "גראן גרנייה"
+  },
+  "Vieille": {
+   "he": "ויי"
+  },
+  "Plan Moulin": {
+   "he": "פלאן מולן"
+  },
+  "Feulatiere": {
+   "he": "פולטייר"
+  },
+  "Crêtes": {
+   "he": "קרט"
+  },
+  "Ballacha": {
+   "he": "באלאשה"
+  },
+  "Stade": {
+   "he": "סטאד"
+  },
+  "Balme": {
+   "he": "באלם"
+  },
+  "Plateau": {
+   "he": "פלטו"
+  },
+  "Oasis": {
+   "he": "אואזיס"
+  },
+  "Cascades": {
+   "he": "קסקאד"
+  },
+  "Forêt": {
+   "he": "פורה"
+  },
+  "Soleil": {
+   "he": "סוליי"
+  },
+  "Télédébutants": {
+   "he": "מתחילים"
+  },
+  "Fontaines": {
+   "he": "פונטן"
+  },
+  "Pendants": {
+   "he": "פאנדאן"
+  },
+  "Château": {
+   "he": "שאטו"
+  },
+  "Babuches": {
+   "he": "באבוש"
+  }
+ },
+ "new_lifts": [
+  {
+   "name": "Chariande 2",
+   "he": "שריאנד 2",
+   "kind": "chair",
+   "seats": 4,
+   "state": "closed",
+   "a": [
+    46.04942,
+    6.70118
+   ],
+   "b": [
+    46.0352,
+    6.69681
+   ]
+  }
+ ],
+ "walls": [
+  "#efe8da",
+  "#e2d3b4",
+  "#cfc6b2",
+  "#a5713f",
+  "#7a4b2e",
+  "#8a8378",
+  "#d9a066",
+  "#f3efe6"
+ ],
+ "roofs": [
+  "#6f757b",
+  "#8d9499",
+  "#7b3b34",
+  "#5b4a42",
+  "#7c8fa0",
+  "#a09a90"
+ ],
+ "palettes": [
+  {
+   "name": "Flaine (Breuer, concrete)",
+   "lat": 46.0062,
+   "lon": 6.692,
+   "km": 0.62,
+   "walls": [
+    "#c9c0ae",
+    "#b9b1a2",
+    "#a8a194",
+    "#d1c9b8",
+    "#8f897e"
+   ],
+   "roofs": [
+    "#a9a69f",
+    "#8e8b85",
+    "#bdbab3"
+   ],
+   "style": "render",
+   "flat": true
+  },
+  {
+   "name": "Flaine Forêt (white concrete, black balconies)",
+   "lat": 46.0078,
+   "lon": 6.6895,
+   "km": 0.28,
+   "walls": [
+    "#e3e0d6",
+    "#d3cfc4",
+    "#c2bdb1"
+   ],
+   "roofs": [
+    "#a9a69f",
+    "#bdbab3"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Hameau de Flaine (painted wooden houses)",
+   "lat": 46.0076,
+   "lon": 6.6746,
+   "km": 0.33,
+   "walls": [
+    "#f1eee6",
+    "#e6cf8a",
+    "#c98a2e",
+    "#51697f",
+    "#8c2a26",
+    "#cdbfa2",
+    "#e9e1cd"
+   ],
+   "roofs": [
+    "#7d7a76",
+    "#8f8b86",
+    "#6c6966"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Flaine Montsoleil",
+   "lat": 46.009,
+   "lon": 6.6825,
+   "km": 0.12,
+   "walls": [
+    "#7a2f22",
+    "#9a4a30",
+    "#e4dfd3"
+   ],
+   "roofs": [
+    "#6e6b6a",
+    "#86827e"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Samoëns 1600",
+   "lat": 46.0545,
+   "lon": 6.7003,
+   "km": 0.45,
+   "walls": [
+    "#8a4f30",
+    "#b98d5a",
+    "#c9a06a",
+    "#6d4630"
+   ],
+   "roofs": [
+    "#77837f",
+    "#7a4a3c"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Club Med Samoëns",
+   "lat": 46.0559,
+   "lon": 6.7045,
+   "km": 0.16,
+   "walls": [
+    "#b98d5a",
+    "#c9a06a",
+    "#a77a4b"
+   ],
+   "roofs": [
+    "#7a4a3c",
+    "#8a5647"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Morillon Les Esserts",
+   "lat": 46.0664,
+   "lon": 6.671,
+   "km": 0.32,
+   "walls": [
+    "#b4552c",
+    "#8a4a2c",
+    "#e6ddc6",
+    "#a06a3e"
+   ],
+   "roofs": [
+    "#6f757b",
+    "#82898e"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Samoëns old village (stone, render, red and grey tin)",
+   "lat": 46.0836,
+   "lon": 6.7266,
+   "km": 0.3,
+   "walls": [
+    "#cfc6b2",
+    "#e7c98c",
+    "#efe8da",
+    "#8a5a3a",
+    "#b7ad9b"
+   ],
+   "roofs": [
+    "#6b7076",
+    "#7b3b34",
+    "#8c8a86",
+    "#5d6369"
+   ],
+   "style": "render"
+  }
+ ],
+ "places": [
+  {
+   "name": "Le Boqueteau (Dubuffet)",
+   "he": "הבוקטו של דובופה",
+   "kind": "landmark",
+   "lat": 46.00497,
+   "lon": 6.69397
+  },
+  {
+   "name": "Tête de femme (Picasso)",
+   "he": "ראש אישה של פיקאסו",
+   "kind": "landmark",
+   "lat": 46.00452,
+   "lon": 6.69491
+  },
+  {
+   "name": "Trois Hexagones (Vasarely)",
+   "he": "שלושה משושים של וזרלי",
+   "kind": "landmark",
+   "lat": 46.00541,
+   "lon": 6.69293
+  },
+  {
+   "name": "Chapelle œcuménique de Flaine",
+   "he": "הקפלה של ברויאר",
+   "kind": "landmark",
+   "lat": 46.00498,
+   "lon": 6.69305
+  },
+  {
+   "name": "Les Grandes Platières",
+   "he": "גראנד פלטייר 2480 – נוף למון בלאן",
+   "kind": "peak",
+   "lat": 45.98473,
+   "lon": 6.72214
+  },
+  {
+   "name": "Tête du Pré des Saix",
+   "he": "טט דה סה 2110 – נוף למון בלאן",
+   "kind": "peak",
+   "lat": 46.03123,
+   "lon": 6.69728
+  },
+  {
+   "name": "Grands Vans",
+   "he": "גראן ואן 2200 – נוף למון בלאן",
+   "kind": "peak",
+   "lat": 46.0189,
+   "lon": 6.7105
+  },
+  {
+   "name": "Désert de Platé",
+   "he": "מדבר הסלע פלטה",
+   "kind": "landmark",
+   "lat": 45.9818,
+   "lon": 6.729
+  },
+  {
+   "name": "Lac de Vernant",
+   "he": "אגם ורנאן",
+   "kind": "landmark",
+   "lat": 46.0234,
+   "lon": 6.70075
+  },
+  {
+   "name": "Lac de Gers",
+   "he": "אגם ז'ר",
+   "kind": "landmark",
+   "lat": 46.02684,
+   "lon": 6.72937
+  },
+  {
+   "name": "Cascade du Rouget",
+   "he": "מפל רוז'ה",
+   "kind": "landmark",
+   "lat": 46.02729,
+   "lon": 6.77194
+  },
+  {
+   "name": "Piste des Cascades, arrivée",
+   "he": "סוף מסלול קסקאד (14 ק\"מ)",
+   "kind": "landmark",
+   "lat": 46.0456,
+   "lon": 6.77018
+  },
+  {
+   "name": "Le Désert Blanc",
+   "he": "מסעדת דזר בלאן",
+   "kind": "food",
+   "lat": 45.98458,
+   "lon": 6.72245
+  },
+  {
+   "name": "Le Blanchot",
+   "he": "לה בלאנשו",
+   "kind": "food",
+   "lat": 46.00239,
+   "lon": 6.71633
+  },
+  {
+   "name": "La Pente à Jules",
+   "he": "לה פאנט א ז'ול",
+   "kind": "food",
+   "lat": 46.00159,
+   "lon": 6.69856
+  },
+  {
+   "name": "L'Igloo",
+   "he": "ל'איגלו",
+   "kind": "food",
+   "lat": 46.04795,
+   "lon": 6.66447
+  },
+  {
+   "name": "La Luge à Téran",
+   "he": "לה לוז' א טראן",
+   "kind": "food",
+   "lat": 46.04006,
+   "lon": 6.70265
+  },
+  {
+   "name": "Lou Caboëns",
+   "he": "לו קבואן",
+   "kind": "food",
+   "lat": 46.05609,
+   "lon": 6.70233
+  },
+  {
+   "name": "Croc blanc",
+   "he": "קרו בלאן",
+   "kind": "food",
+   "lat": 46.03,
+   "lon": 6.69383
+  },
+  {
+   "name": "Le K",
+   "he": "לה קא",
+   "kind": "food",
+   "lat": 46.02694,
+   "lon": 6.66613
+  },
+  {
+   "name": "La Cupesse",
+   "he": "לה קופס",
+   "kind": "food",
+   "lat": 46.01905,
+   "lon": 6.65102
+  },
+  {
+   "name": "Les Servages d'Armelle",
+   "he": "לה סרבאז' ד'ארמל",
+   "kind": "food",
+   "lat": 46.02087,
+   "lon": 6.64388
+  },
+  {
+   "name": "Club Med Grand Massif",
+   "he": "קלאב מד גראן מאסיף",
+   "kind": "landmark",
+   "lat": 46.0558,
+   "lon": 6.70343
+  },
+  {
+   "name": "Jardin alpin La Jaÿsinia",
+   "he": "הגן האלפיני ז'איסיניה",
+   "kind": "landmark",
+   "lat": 46.08543,
+   "lon": 6.72684
+  },
+  {
+   "name": "Halle de la Grenette et Gros Tilleul",
+   "he": "כיכר הטיליה ושוק גרנט",
+   "kind": "landmark",
+   "lat": 46.08322,
+   "lon": 6.72691
+  }
+ ],
+ "he": {
+  "Flaine": "פליין",
+  "Flaine Forum": "פליין פורום",
+  "Flaine Forêt": "פליין פורה",
+  "Flaine Front de Neige": "פליין פרון דה נז'",
+  "Le Hameau de Flaine": "אמו דה פליין",
+  "Hameau de Flaine": "אמו דה פליין",
+  "Flaine Montsoleil": "פליין מונסוליי",
+  "Les Carroz": "לה קארו",
+  "Les Carroz-d'Arâches": "לה קארו ד'אראש",
+  "Les Carroz d'Arâches": "לה קארו ד'אראש",
+  "Arâches": "אראש",
+  "Arâches-la-Frasse": "אראש לה פראס",
+  "Magland": "מאגלאן",
+  "Morillon": "מוריון",
+  "Les Esserts": "לז אסר",
+  "Passy": "פאסי",
+  "Samoëns": "סמואן",
+  "Samoëns 1600": "סמואן 1600",
+  "Vercland": "ורקלאן",
+  "Les Saix": "לה סה",
+  "Sixt-Fer-A-Cheval": "סיקסט פר א שבאל",
+  "Sixt-Fer-à-Cheval": "סיקסט פר א שבאל",
+  "Salvagny": "סלבאני",
+  "Les Molliets": "לה מולייה",
+  "Vernant": "ורנאן"
+ },
+ "pistes": [
+  {
+   "name": "Saphir",
+   "colour": "red"
+  },
+  {
+   "name": "Figaro",
+   "colour": "blue"
+  },
+  {
+   "name": "Plateau",
+   "colour": "red"
+  },
+  {
+   "name": "Marmotte",
+   "colour": "red"
+  },
+  {
+   "name": "Paccoty",
+   "colour": "black"
+  }
+ ]
+}

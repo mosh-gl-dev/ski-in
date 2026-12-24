@@ -1,0 +1,231 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/it/out/campo_felice.json",
+ "lifts": {
+  "Fonte Fredda": {
+   "he": "פונטה פרדה"
+  },
+  "Campo Felice": {
+   "he": "קמפו פליצ'ה"
+  },
+  "Le Fosse": {
+   "he": "לה פוסה",
+   "colour": "#33474d"
+  },
+  "Anfiteatro": {
+   "he": "אנפיטאטרו"
+  },
+  "Nibbio": {
+   "he": "ניביו",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#d9d8c8"
+   ]
+  },
+  "Brecciara": {
+   "he": "ברצ'ארה",
+   "bubble": false
+  },
+  "Monte Rotondo": {
+   "he": "מונטה רוטונדו"
+  },
+  "Cerchiare": {
+   "he": "צ'רקיארה",
+   "bubble": false
+  },
+  "Cisterna": {
+   "he": "צ'יסטרנה"
+  },
+  "Capanna Brinn": {
+   "he": "קפאנה ברין"
+  },
+  "Colle Destro": {
+   "he": "קולה דסטרו"
+  },
+  "Campetto Degli Alpini": {
+   "he": "קמפטו דלי אלפיני",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#e4e8ea"
+   ]
+  },
+  "Dolce Vita": {
+   "he": "דולצ'ה ויטה"
+  },
+  "Max Bortolotti": {
+   "he": "מקס ברטולוטי",
+   "bubble": false
+  },
+  "Scuola": {
+   "he": "סקואולה"
+  },
+  "Colle Sinistro": {
+   "he": "קולה סיניסטרו"
+  },
+  "Skilift Pista Dick": {
+   "he": "פיסטה דיק"
+  },
+  "Topolino": {
+   "he": "טופולינו"
+  },
+  "Minnie": {
+   "he": "מיני"
+  },
+  "Snow Park": {
+   "he": "סנואו פארק"
+  },
+  "Baby Campo Felice": {
+   "he": "בייבי קמפו פליצ'ה"
+  },
+  "Scuola Brecciara": {
+   "he": "סקואולה ברצ'ארה"
+  },
+  "Belvedere": {
+   "he": "בלוודרה"
+  },
+  "Snow Tubing": {
+   "he": "סנואו טיובינג"
+  },
+  "Kids": {
+   "he": "קידס"
+  }
+ },
+ "walls": [
+  "#e0cfa8",
+  "#cdbd9c",
+  "#b8a88a",
+  "#e8dfca",
+  "#d7b98a",
+  "#a89a80"
+ ],
+ "roofs": [
+  "#b57c5c",
+  "#a58468",
+  "#8c6650",
+  "#6b5a50"
+ ],
+ "palettes": [
+  {
+   "name": "Ovindoli old town",
+   "lat": 42.135,
+   "lon": 13.5137,
+   "km": 0.4,
+   "walls": [
+    "#b39b6c",
+    "#d9c8a0",
+    "#c9b78f",
+    "#e3d9c0"
+   ],
+   "roofs": [
+    "#b98a68",
+    "#a97a5c",
+    "#c0835f"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Rocca di Cambio",
+   "lat": 42.235,
+   "lon": 13.49,
+   "km": 0.4,
+   "walls": [
+    "#cdbfa4",
+    "#b9aa90",
+    "#e2d8c2"
+   ],
+   "roofs": [
+    "#a97f62",
+    "#93705a"
+   ],
+   "style": "render"
+  }
+ ],
+ "places": [
+  {
+   "name": "Monte Magnola",
+   "he": "מונטה מניולה 2220",
+   "kind": "peak",
+   "lat": 42.14184,
+   "lon": 13.45914
+  },
+  {
+   "name": "Monte Rotondo (peak)",
+   "he": "מונטה רוטונדו 2064",
+   "kind": "peak",
+   "lat": 42.19832,
+   "lon": 13.4827
+  },
+  {
+   "name": "Monte Freddo",
+   "he": "מונטה פרדו",
+   "kind": "peak",
+   "lat": 42.1369,
+   "lon": 13.48974
+  },
+  {
+   "name": "Campo Felice (altopiano)",
+   "he": "רמת קמפו פליצ'ה 1540",
+   "kind": "landmark",
+   "lat": 42.2123,
+   "lon": 13.4593
+  },
+  {
+   "name": "Rifugio Anfiteatro",
+   "he": "ריפוג'ו אנפיטאטרו 1820",
+   "kind": "food",
+   "lat": 42.14433,
+   "lon": 13.47904
+  },
+  {
+   "name": "Piazzale Magnola",
+   "he": "פיאצלה מניולה (תחתית אובינדולי)",
+   "kind": "landmark",
+   "lat": 42.145,
+   "lon": 13.4956
+  },
+  {
+   "name": "Magnola Palace Hotel",
+   "he": "מלון מניולה פאלאס",
+   "kind": "landmark",
+   "lat": 42.15413,
+   "lon": 13.50661
+  },
+  {
+   "name": "Park Hotel Ovindoli",
+   "he": "פארק הוטל אובינדולי",
+   "kind": "landmark",
+   "lat": 42.15067,
+   "lon": 13.50276
+  }
+ ],
+ "parts": [
+  {
+   "name": "Campo Felice",
+   "he": "קמפו פליצ'ה",
+   "lat": 42.207,
+   "lon": 13.462,
+   "km": 4,
+   "also": [
+    "Rocca di Cambio",
+    "רוקה די קמביו"
+   ]
+  },
+  {
+   "name": "Ovindoli – Monte Magnola",
+   "he": "אובינדולי – מונטה מניולה",
+   "lat": 42.144,
+   "lon": 13.481,
+   "km": 4,
+   "also": [
+    "Magnola"
+   ]
+  }
+ ],
+ "he": {
+  "Ovindoli": "אובינדולי",
+  "Rocca di Cambio": "רוקה די קמביו",
+  "Rocca di Mezzo": "רוקה די מצו",
+  "Lucoli": "לוקולי"
+ }
+}

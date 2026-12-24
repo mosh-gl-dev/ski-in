@@ -4,14 +4,24 @@ import json, math, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HAND = os.path.join(ROOT, 'tools', 'reality')
-RES = os.path.join(ROOT, 'data-sources', 'research', 'fr')
+RESEARCH = os.path.join(ROOT, 'data-sources', 'research')
 KINDS = {'chair', 'bubble', 'gondola', 'big', 'tram', 'double', 'drag', 'carpet', 'zip'}
 HEX = re.compile(r'^#[0-9a-fA-F]{6}$')
 HE = re.compile('[֐-׿]')
 
 
+def folder(key):
+    """The group this site was researched in: where its evidence is, else where its dossier is (Italy before France)."""
+    for what in ('out', 'in'):
+        for g in ('it', 'fr'):
+            if os.path.exists(os.path.join(RESEARCH, g, what, key + '.json')):
+                return os.path.join(RESEARCH, g)
+    return os.path.join(RESEARCH, 'it')
+
+
 def check(key):
     bad, note = [], []
+    RES = folder(key)
 
     def load(p, must=True):
         if not os.path.exists(p):
@@ -86,6 +96,10 @@ def check(key):
         if p.get('name') in seen:
             bad.append('%s: twice' % w)
         seen.add(p.get('name'))
+    for p in h.get('parts') or []:
+        w = 'part %s' % p.get('name'); spot(p, w); hebrew(p.get('he'), w)
+        if not 1 <= (p.get('km') or 0) <= 25:
+            bad.append('%s: km of the view 1..25' % w)
     for n, v in (h.get('he') or {}).items():
         hebrew(v, 'village ' + n)
     for c in h.get('crowds') or []:

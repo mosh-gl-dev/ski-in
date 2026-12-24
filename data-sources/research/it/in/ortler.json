@@ -1,0 +1,500 @@
+{
+ "key": "ortler",
+ "id": "ec6efba5133f",
+ "title": "Ortler (Sulden – Trafoi – Stelvio)",
+ "he": "אורטלר (זולדן – טרפוי – סטלביו)",
+ "km": 55.6,
+ "also": [
+  "Sulden",
+  "Trafoi",
+  "Passo Stelvio - Stilfserjoch",
+  "Sulden – Solda",
+  "זולדן (סולדה)",
+  "Solda",
+  "Ortler",
+  "Ortles",
+  "Madritsch",
+  "Passo dello Stelvio – Stilfserjoch",
+  "פאסו סטלביו",
+  "Stelvio",
+  "Stilfser Joch",
+  "Pirovano"
+ ],
+ "villages": [],
+ "web": "https://seilbahnensulden.it/",
+ "middle": [
+  46.53086,
+  10.53984
+ ],
+ "heights_m": [
+  1521.1,
+  3355.3
+ ],
+ "box": {
+  "south": 46.4866,
+  "north": 46.5751,
+  "west": 10.452,
+  "east": 10.6276
+ },
+ "lifts": [
+  {
+   "name": "Kleinboden",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1951,
+   "from_m": 1524,
+   "to_m": 2155,
+   "a": [
+    46.55274,
+    10.51062
+   ],
+   "b": [
+    46.56983,
+    10.505
+   ]
+  },
+  {
+   "name": "Madritsch - Madriccio, Madritsch, Madriccio",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1559,
+   "from_m": 2608,
+   "to_m": 2895,
+   "a": [
+    46.49101,
+    10.59949
+   ],
+   "b": [
+    46.49416,
+    10.6193
+   ]
+  },
+  {
+   "name": "Seilbahn Sulden - Funivia Solda I, Seilbahn Sulden, Funivia Solda",
+   "ref": null,
+   "type": "cable_car",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1405,
+   "from_m": 1905,
+   "to_m": 2193,
+   "a": [
+    46.51598,
+    10.59594
+   ],
+   "b": [
+    46.5034,
+    10.59732
+   ]
+  },
+  {
+   "name": "Kabinenbahn Rosim - Cabinovia Rosim, Kabinenbahn Rosim, Cabinovia Rosim",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": true,
+   "status": "operating",
+   "m": 1405,
+   "from_m": 1900,
+   "to_m": 2416,
+   "a": [
+    46.5159,
+    10.59515
+   ],
+   "b": [
+    46.52356,
+    10.60973
+   ]
+  },
+  {
+   "name": "Kanzel - Pulpito, Kanzel, Pulpito",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 1377,
+   "from_m": 1848,
+   "to_m": 2349,
+   "a": [
+    46.52458,
+    10.58962
+   ],
+   "b": [
+    46.52307,
+    10.60746
+   ]
+  },
+  {
+   "name": "Seilbahn Sulden - Funivia Solda II, Seilbahn Sulden, Funivia Solda",
+   "ref": null,
+   "type": "cable_car",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1377,
+   "from_m": 2193,
+   "to_m": 2608,
+   "a": [
+    46.5034,
+    10.59732
+   ],
+   "b": [
+    46.49106,
+    10.59867
+   ]
+  },
+  {
+   "name": "Passo Stelvio - Trincerone, Stilfser Joch - Trincerone",
+   "ref": "1",
+   "type": "cable_car",
+   "seats": 50,
+   "bubble": null,
+   "status": "operating",
+   "m": 1136,
+   "from_m": 3019,
+   "to_m": 2769,
+   "a": [
+    46.51799,
+    10.45835
+   ],
+   "b": [
+    46.52727,
+    10.45218
+   ]
+  },
+  {
+   "name": "Langenstein - Orso, Sessellift Langenstein, Seggiovia sull'Orso",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1015,
+   "from_m": 1843,
+   "to_m": 2332,
+   "a": [
+    46.52608,
+    10.58559
+   ],
+   "b": [
+    46.51927,
+    10.57677
+   ]
+  },
+  {
+   "name": "Geister II",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 987,
+   "from_m": 3175,
+   "to_m": 3355,
+   "a": [
+    46.5084,
+    10.46826
+   ],
+   "b": [
+    46.50025,
+    10.47332
+   ]
+  },
+  {
+   "name": "Schöntauf II - Beltovo II, Schöntauf II, Beltovo II",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 972,
+   "from_m": 2820,
+   "to_m": 3212,
+   "a": [
+    46.49716,
+    10.6139
+   ],
+   "b": [
+    46.50291,
+    10.62344
+   ]
+  },
+  {
+   "name": "Belvedere",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 835,
+   "from_m": 2044,
+   "to_m": 2382,
+   "a": [
+    46.56772,
+    10.50356
+   ],
+   "b": [
+    46.575,
+    10.501
+   ]
+  },
+  {
+   "name": "Schöntauf I - Beltovo I, Schöntauf I, Beltovo I",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 814,
+   "from_m": 2820,
+   "to_m": 3111,
+   "a": [
+    46.49709,
+    10.61472
+   ],
+   "b": [
+    46.49887,
+    10.62503
+   ]
+  },
+  {
+   "name": "Cristallo",
+   "ref": "6",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 810,
+   "from_m": 3169,
+   "to_m": 3318,
+   "a": [
+    46.49959,
+    10.46295
+   ],
+   "b": [
+    46.49497,
+    10.47111
+   ]
+  },
+  {
+   "name": "Trincerone - Livrio",
+   "ref": "2",
+   "type": "cable_car",
+   "seats": 70,
+   "bubble": null,
+   "status": "operating",
+   "m": 797,
+   "from_m": 3162,
+   "to_m": 3020,
+   "a": [
+    46.51289,
+    10.46588
+   ],
+   "b": [
+    46.51788,
+    10.45841
+   ]
+  },
+  {
+   "name": "Des Alpes",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 662,
+   "from_m": 2285,
+   "to_m": 2485,
+   "a": [
+    46.51857,
+    10.57842
+   ],
+   "b": [
+    46.51717,
+    10.57002
+   ]
+  },
+  {
+   "name": "Payer",
+   "ref": "5",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 646,
+   "from_m": 3186,
+   "to_m": 3352,
+   "a": [
+    46.49943,
+    10.46441
+   ],
+   "b": [
+    46.49997,
+    10.47281
+   ]
+  },
+  {
+   "name": "Schölmental",
+   "ref": null,
+   "type": "t-bar",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 556,
+   "from_m": 2146,
+   "to_m": 2295,
+   "a": [
+    46.57017,
+    10.50243
+   ],
+   "b": [
+    46.57142,
+    10.49539
+   ]
+  },
+  {
+   "name": "Geister I",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 529,
+   "from_m": 3152,
+   "to_m": 3188,
+   "a": [
+    46.51161,
+    10.46586
+   ],
+   "b": [
+    46.50714,
+    10.4682
+   ]
+  },
+  {
+   "name": "Sole",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 222,
+   "from_m": 1864,
+   "to_m": 1906,
+   "a": [
+    46.52637,
+    10.59119
+   ],
+   "b": [
+    46.52789,
+    10.59307
+   ]
+  },
+  {
+   "name": "Cevedale",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 181,
+   "from_m": 1896,
+   "to_m": 1917,
+   "a": [
+    46.51675,
+    10.59531
+   ],
+   "b": [
+    46.51616,
+    10.5975
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 113,
+   "from_m": 3153,
+   "to_m": 3163,
+   "a": [
+    46.51169,
+    10.46655
+   ],
+   "b": [
+    46.51265,
+    10.46606
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 55,
+   "from_m": 3153,
+   "to_m": 3169,
+   "a": [
+    46.51224,
+    10.46634
+   ],
+   "b": [
+    46.51271,
+    10.46656
+   ]
+  }
+ ],
+ "runs": [
+  "1 (easy)",
+  "1 Geister 1 (easy)",
+  "10 (intermediate)",
+  "12 Abfahrt Kanzel (easy)",
+  "12 Abfahrt Kanzel (novice)",
+  "12a Steilhang (intermediate)",
+  "12b Skiweg Seilbahn (easy)",
+  "13 Zayabfahrt (easy)",
+  "14 (easy)",
+  "15 (intermediate)",
+  "15a (easy)",
+  "15a (intermediate)",
+  "16 Rosim (advanced)",
+  "16 Rosim (intermediate)",
+  "1a (easy)",
+  "1b (intermediate)",
+  "2 (easy)",
+  "2 Geister 2 (easy)",
+  "3 (easy)",
+  "3 (intermediate)",
+  "3 Geister - Trincerone (easy)",
+  "4 (intermediate)",
+  "4 Livrio - Trincerone (easy)",
+  "5 (easy)",
+  "5 (freeride)",
+  "5 (intermediate)",
+  "5 Trincerone - Passo Stelvio (easy)",
+  "6 (advanced)",
+  "6 Payer Turistica (easy)",
+  "7 (advanced)",
+  "7 (intermediate)",
+  "7 Payer Agonistica (intermediate)",
+  "8 (advanced)",
+  "8 (intermediate)",
+  "8 Cristallo (easy)",
+  "9 (advanced)",
+  "9 (easy)",
+  "Eberhöfer-Schöpf-Brücke (None)",
+  "Madritsch (advanced)"
+ ]
+}

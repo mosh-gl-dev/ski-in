@@ -1,0 +1,71 @@
+{
+ "_about": "Facades seen on photos; sources in data-sources/research/it/out/sterzing.json",
+ "houses": [
+  {
+   "name": "Berghotel Ratschings",
+   "lat": 46.86535,
+   "lon": 11.3103,
+   "floors": 4,
+   "wall": "#e9dfcb",
+   "roof": "gable",
+   "roofc": "#6b5f55",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Rosskopf valley station",
+   "lat": 46.9043,
+   "lon": 11.42945,
+   "floors": 3,
+   "wall": "#cfcfcb",
+   "roof": "flat",
+   "roofc": "#d9d9d6",
+   "style": "glass",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "St. Andreas in Bichl",
+   "church": true,
+   "lat": 46.86516,
+   "lon": 11.31218,
+   "wall": "#eee5d2",
+   "roofc": "#6a5a4e",
+   "eaves": 8,
+   "pitch": 1.1,
+   "towers": [
+    {
+     "w": 4,
+     "h": 17,
+     "cap": "spire",
+     "caph": 14,
+     "capc": "#9a4a3e",
+     "lat": 46.86519,
+     "lon": 11.31207
+    }
+   ]
+  },
+  {
+   "name": "Heilig-Geist-Kirche Sterzing",
+   "church": true,
+   "lat": 46.8993,
+   "lon": 11.43155,
+   "wall": "#f1ede4",
+   "roofc": "#9c4f38",
+   "eaves": 9,
+   "pitch": 1.1,
+   "towers": [
+    {
+     "w": 4,
+     "h": 22,
+     "cap": "spire",
+     "caph": 8,
+     "capc": "#e6e2d8",
+     "lat": 46.89922,
+     "lon": 11.43128
+    }
+   ]
+  }
+ ]
+}

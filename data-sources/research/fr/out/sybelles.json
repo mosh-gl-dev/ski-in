@@ -1,0 +1,226 @@
+{
+ "key": "sybelles",
+ "status": "open",
+ "status_note": "season 2026/27: 12/12/2026 to 09/04/2027; the link to Saint-Colomban-des-Villards, shut in 2025/26, is planned to reopen on 19/12/2026 (to 27/03/2027)",
+ "official_km": 310,
+ "official_lifts": 77,
+ "map_errors": [
+  "Carpet 'Grande Ourse' (lift 41, 45.23922,6.26851 - 45.23921,6.26747) is missing (https://www.le-corbier.com/wp-content/uploads/2026/12/Vdef-bis_PDP-26-27.pdf.pdf)",
+  "Envers has 3 seats, not 4 (45.24458,6.25832; https://www.remontees-mecaniques.net/bdd/reportage-2246.html)",
+  "Piste Combe du Coin (45.2807,6.2275) is blue, not red; piste La Pierre (45.2909,6.2334) is blue, not green (https://www.le-corbier.com/wp-content/uploads/2026/12/Vdef-bis_PDP-26-27.pdf.pdf)",
+  "The refs of the lifts are those of an old map; since 2026/27 they are numbered 1-76 over the whole space"
+ ],
+ "signature": [
+  "Le Tripode of Le Corbier (45.23967,6.26818): three red-brown steel/wood legs with white outer faces meeting in a white cone about 18-20 m up (estimated from a photo), cables between them, over a round glass pavilion about 13 m wide with a red-brown ring and the sign CORBIER TOURISME",
+  "Four towers of Le Corbier in a row, 55-57 m high, flat roofs, brown wooden balconies: Vostok (45.23900,6.26948), Soyouz (45.23887,6.27043), a third (45.23879,6.27144), Lunik Orion (45.23799,6.27227)",
+  "The bent line of white and cream blocks of La Toussuire, some 350 m long and 17-20 m high (45.2554,6.2580 to 45.2543,6.2605), under a plateau full of small chalets",
+  "Aiguilles d'Arves (3514 m): three rock needles on the south-eastern horizon, outside the space; terrain",
+  "White signs #SYBELLES and a heart on the Ouillon (45.2396,6.2151), drawn on the official map; not seen on a photo"
+ ],
+ "facts": [
+  {
+   "about": "season",
+   "what": "Les Sybelles 12/12/2026 to 09/04/2027; Saint-Colomban-des-Villards planned from 19/12/2026 to 27/03/2027",
+   "seen": "text",
+   "url": "https://guide-ski.fr/saint-colomban-des-villards-retour-sybelles/"
+  },
+  {
+   "about": "Saint-Colomban-des-Villards",
+   "what": "winter 2025/26 without the link (only the village drags ran, free of charge); Ormet, Charmette chairs inspected and repaired in 2026 for a reopening on 19/12/2026, still subject to the inspection",
+   "seen": "text",
+   "url": "https://guide-ski.fr/saint-colomban-des-villards-retour-sybelles/"
+  },
+  {
+   "about": "piste map 2026/27",
+   "what": "lift numbers 1-76, all lifts of the six resorts drawn as running, Saint-Colomban included; colours of the pistes read from it",
+   "seen": "photo",
+   "url": "https://www.le-corbier.com/wp-content/uploads/2026/12/Vdef-bis_PDP-26-27.pdf.pdf"
+  },
+  {
+   "about": "Combe du Coin",
+   "what": "blue on the official map 2026/27, red on the map of the dossier",
+   "seen": "photo",
+   "url": "https://www.le-corbier.com/wp-content/uploads/2026/12/Vdef-bis_PDP-26-27.pdf.pdf"
+  },
+  {
+   "about": "La Pierre",
+   "what": "blue on the official map 2026/27, green on the map of the dossier",
+   "seen": "photo",
+   "url": "https://www.le-corbier.com/wp-content/uploads/2026/12/Vdef-bis_PDP-26-27.pdf.pdf"
+  },
+  {
+   "about": "official numbers",
+   "what": "310 km, 77 lifts (2025/26)",
+   "seen": "text",
+   "url": "https://www.alti-mag.com/domaines-skiables/les-sybelles"
+  },
+  {
+   "about": "Grande Ourse",
+   "what": "carpet 41 on the official map 2026/27, missing in the dossier; long covered carpet seen on the IGN aerial photo west of the Tripode",
+   "seen": "photo",
+   "url": "https://www.le-corbier.com/wp-content/uploads/2026/12/Vdef-bis_PDP-26-27.pdf.pdf"
+  },
+  {
+   "about": "Côte du Bois",
+   "what": "10-seat Doppelmayr D-Line of 2022; cabins of dark glass with black lower panels and silver frames, white Sybelles lettering; station a dark anthracite glass box",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8253.html"
+  },
+  {
+   "about": "Plan du Moulin Express",
+   "what": "white Leitner hood with a dark dome, 2010",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-4013.html"
+  },
+  {
+   "about": "Sybelles Express",
+   "what": "6 seats, 2005; white Leitner hood with a dark glass dome",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-180.html"
+  },
+  {
+   "about": "Eau d'Olle Express",
+   "what": "white Leitner hood with a dark dome, 2003",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-58.html"
+  },
+  {
+   "about": "Choseaux",
+   "what": "white Leitner hood with a dark striped dome, 2004",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-57.html"
+  },
+  {
+   "about": "Rouet",
+   "what": "white Leitner hood with a dark striped dome, 2004",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-60.html"
+  },
+  {
+   "about": "Tête de Bellard",
+   "what": "station clad in orange-brown wood with red lettering",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-1677.html"
+  },
+  {
+   "about": "Pierre du Turc",
+   "what": "station clad in wood with a dark rounded roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-72.html"
+  },
+  {
+   "about": "Médaille d'Or",
+   "what": "station clad in wood with a rounded roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-59.html"
+  },
+  {
+   "about": "Ravières",
+   "what": "6-seat Doppelmayr, station clad in wood, 'La Toussuire' in red",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6976.html"
+  },
+  {
+   "about": "Voie Lactée",
+   "what": "black Leitner hood with a red line, 2016",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6938.html"
+  },
+  {
+   "about": "Charvin Express",
+   "what": "black Leitner hood with a red line, 2016",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6935.html"
+  },
+  {
+   "about": "Gaston Express",
+   "what": "black Bartholet station in a thick red frame, 2021",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-7974.html"
+  },
+  {
+   "about": "Mont Corbier",
+   "what": "black Bartholet station in a thick red frame, 2018",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-7607.html"
+  },
+  {
+   "about": "Deux Croix",
+   "what": "4-seat chair of 2019 replaced one of the two drags; the other drag still stands beside it (lifts 20 and 21 of the map)",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-7362.html"
+  },
+  {
+   "about": "Envers",
+   "what": "3-seat fixed chair of 1984 (the map says 4)",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2246.html"
+  },
+  {
+   "about": "Charmette",
+   "what": "4-seat fixed chair, Poma 1998",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-280.html"
+  },
+  {
+   "about": "Lauze",
+   "what": "4-seat fixed chair, Leitner 1999 (the drag Lauze is at Les Bottières)",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-1987.html"
+  },
+  {
+   "about": "Ormet",
+   "what": "4-seat fixed chair, Poma 1988",
+   "seen": "text",
+   "url": "https://www.remontees-mecaniques.net/bdd/station-61.html"
+  },
+  {
+   "about": "Le Tripode",
+   "what": "round glass and wood tourist office under three red-brown legs (white on the outer side) that meet in a white cone; seen on 'Le Tripode, Le Corbier, 2023.jpg'",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/Category:Le_Corbier"
+  },
+  {
+   "about": "Vostok, Soyouz, third tower, Lunik Orion",
+   "what": "tall flat-roofed towers with brown wooden balconies; 19-21 floors by OpenStreetMap, 55-57 m by IGN",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/Category:Le_Corbier"
+  },
+  {
+   "about": "Galaxie",
+   "what": "long stepped block with red-brown timber posts and balconies above the terraces of the front de neige",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/Category:Le_Corbier"
+  },
+  {
+   "about": "La Toussuire blocks and white towers",
+   "what": "long line of white and cream blocks (Rue des Fondeurs) and three white square towers behind them",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/Category:La_Toussuire"
+  },
+  {
+   "about": "Hôtel Les Airelles",
+   "what": "large chalet with gables in orange-brown wood next to the Ravières chair (photo of 2009)",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-198.html"
+  },
+  {
+   "about": "Maison du Tourisme, Saint-Sorlin-d'Arves",
+   "what": "wide wooden chalet front with a balcony, grey tin roof",
+   "seen": "photo",
+   "url": "https://www.saintsorlindarves.com/"
+  },
+  {
+   "about": "Église Saint-Saturnin",
+   "what": "grey-beige stone and render, steep grey metal roof, small stone belfry with a low pyramid cap; metal lace and hearts on the walls",
+   "seen": "photo",
+   "url": "https://www.saintsorlindarves.com/activites/culturelles/eglise-baroque-saint-saturnin"
+  },
+  {
+   "about": "restaurants",
+   "what": "Le Buddha Ski beside Vadrouille and Mont Corbier, La Grenouillère at La Chal and others",
+   "seen": "text",
+   "url": "https://www.sybelles.ski/en/magazine/6-good-restaurants-to-taste-in-les-sybelles"
+  }
+ ]
+}

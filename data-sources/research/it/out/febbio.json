@@ -1,0 +1,45 @@
+{
+ "key": "febbio",
+ "status": "partly",
+ "status_note": "season 2026/27: no official opening day found (aggregators guess 26 Dec 2026). The 3-seat chair to 1500 m opened again in June 2026 with the renewed refuge at its top, the carpet of 2024 works; the old 2-seat chair to 2000 m has stood still for years",
+ "official_km": null,
+ "official_lifts": null,
+ "map_errors": [
+  "Carcamogena - Cusna 2000 is drawn as running: it stands but has not run for years",
+  "official_km / official_lifts: no official figure found (left empty)",
+  "The web address of the dossier (infofebbio.com) no longer belongs to the resort: it sends visitors to an unrelated site. Remove the link",
+  "The hamlet at the foot of the lifts is Rescadore; OpenStreetMap puts the name Pianvallese at 44.28671,10.42913, the press uses it for the school slope"
+ ],
+ "signature": [
+  "The dead chair to 2000 m, top 44.2822,10.40126 (2059 m): green pylons, pulleys and a small cabin left on a paved platform on the bare ridge",
+  "Monte Cusna, 44.28781,10.39158: the broad bare grass mountain above the beech line, light scree on its face",
+  "Apartment block of Rescadore, 44.29818,10.42876: long angled block, cream, brown balconies, dark red roof, about 5 floors",
+  "School meadow, 44.2972,10.4273, 1150 m: open white field with the carpet, between the wood and the blocks"
+ ],
+ "facts": [
+  {
+   "about": "Carcamogena - Cusna 2000",
+   "what": "still for years, stands on the mountain; green pylon, bare pulleys",
+   "seen": "photo",
+   "url": "https://www.ildolomiti.it/altra-montagna/attualita/2026/la-seggiovia-fantasma-che-e-impossibile-non-fermarsi-a-guardare-limpianto-fermo-da-anni-domina-ancora-il-versante-della-montagna"
+  },
+  {
+   "about": "Fortino-Mardonde",
+   "what": "3-seat chair; summer opening and renewed refuge Alpe 1500, June 2026",
+   "seen": "text",
+   "url": "https://www.ilrestodelcarlino.it/reggio-emilia/cronaca/la-stagione-estiva-e-pronta-e3a99405"
+  },
+  {
+   "about": "Campo Scuola",
+   "what": "new carpet opened January 2024",
+   "seen": "photo",
+   "url": "https://www.reggionline.com/neve-copiosa-appennino-nel-weekend-si-tornato-sciare-febbio-foto/"
+  },
+  {
+   "about": "Apartment block Rescadore",
+   "what": "cream end wall, brown balconies, dark red roof",
+   "seen": "photo",
+   "url": "https://www.reggionline.com/wp-content/media/piste-da-sci-febbio/sci-febbio-4.jpeg"
+  }
+ ]
+}

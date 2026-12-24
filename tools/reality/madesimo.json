@@ -1,0 +1,237 @@
+{
+ "_about": "What was found by hand about this space, winter 2026/27. Sources: data-sources/research/it/out/madesimo.json",
+ "lifts": {
+  "Lago Azzurro": {
+   "he": "לאגו אצורו"
+  },
+  "Val di Lei": {
+   "he": "ואל די ליי",
+   "state": "closed"
+  },
+  "Larici": {
+   "he": "לריצ'י",
+   "colour": "#e8e0c2",
+   "seats": 8
+  },
+  "Serenissima": {
+   "he": "סרניסימה"
+  },
+  "Sky Express": {
+   "he": "סקיי אקספרס",
+   "seats": 100
+  },
+  "Montalto": {
+   "he": "מונטלטו"
+  },
+  "Colmenetta Est": {
+   "he": "קולמנטה"
+  },
+  "Motta": {
+   "he": "מוטה"
+  },
+  "Cima Sole": {
+   "he": "צ'ימה סולה"
+  },
+  "Arlecchino": {
+   "he": "ארלקינו",
+   "bubble": false
+  },
+  "Palù": {
+   "he": "פאלו"
+  },
+  "Baby Park Larici": {
+   "he": "בייבי פארק לריצ'י"
+  }
+ },
+ "walls": [
+  "#ece8e0",
+  "#ddd6c8",
+  "#8a4a3c",
+  "#5d4538",
+  "#9b9a94",
+  "#b98a5a"
+ ],
+ "roofs": [
+  "#8c8d8b",
+  "#a3a29c",
+  "#6f6f6c",
+  "#7a6a60"
+ ],
+ "palettes": [
+  {
+   "name": "Madesimo",
+   "lat": 46.437,
+   "lon": 9.3585,
+   "km": 0.9,
+   "walls": [
+    "#ece8e0",
+    "#ddd6c8",
+    "#8a4a3c",
+    "#5d4538",
+    "#9b9a94"
+   ],
+   "roofs": [
+    "#8c8d8b",
+    "#a3a29c",
+    "#6f6f6c"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Alpe Groppera huts",
+   "lat": 46.4309,
+   "lon": 9.3783,
+   "km": 0.35,
+   "walls": [
+    "#7a5a42",
+    "#8b857a",
+    "#5d4538"
+   ],
+   "roofs": [
+    "#8c8d8b",
+    "#6f6f6c",
+    "#a3a29c"
+   ],
+   "style": "timber"
+  }
+ ],
+ "places": [
+  {
+   "name": "Ristoro Larici",
+   "he": "ריסטורו לריצ'י",
+   "kind": "food",
+   "lat": 46.43066,
+   "lon": 9.37389
+  },
+  {
+   "name": "Acquarela",
+   "he": "אקוורלה",
+   "kind": "food",
+   "lat": 46.43124,
+   "lon": 9.37159
+  },
+  {
+   "name": "Baita del Sole",
+   "he": "באיטה דל סולה",
+   "kind": "food",
+   "lat": 46.42734,
+   "lon": 9.37001
+  },
+  {
+   "name": "Ristorante Suretta",
+   "he": "סורטה",
+   "kind": "food",
+   "lat": 46.42321,
+   "lon": 9.35567
+  },
+  {
+   "name": "Al Motta",
+   "he": "אל מוטה",
+   "kind": "food",
+   "lat": 46.42158,
+   "lon": 9.35283
+  },
+  {
+   "name": "Nostra Signora d'Europa",
+   "he": "פסל גבירתנו של אירופה",
+   "kind": "landmark",
+   "lat": 46.41773,
+   "lon": 9.3623
+  },
+  {
+   "name": "Lago Azzurro lake",
+   "he": "אגם אצורו",
+   "kind": "landmark",
+   "lat": 46.42442,
+   "lon": 9.36949
+  },
+  {
+   "name": "Lago di Madesimo",
+   "he": "אגם מדזימו",
+   "kind": "landmark",
+   "lat": 46.43253,
+   "lon": 9.35467
+  },
+  {
+   "name": "Cascata del Groppera",
+   "he": "מפל גרופרה",
+   "kind": "landmark",
+   "lat": 46.43371,
+   "lon": 9.36112
+  },
+  {
+   "name": "Chiesa dei Santi Pietro e Paolo",
+   "he": "כנסיית פטרוס ופאולוס",
+   "kind": "landmark",
+   "lat": 46.43491,
+   "lon": 9.35722
+  },
+  {
+   "name": "Pizzo Groppera",
+   "he": "פיצו גרופרה 2948",
+   "kind": "peak",
+   "lat": 46.41417,
+   "lon": 9.39979
+  },
+  {
+   "name": "La Colmenetta",
+   "he": "לה קולמנטה 2345",
+   "kind": "peak",
+   "lat": 46.42015,
+   "lon": 9.3818
+  }
+ ],
+ "he": {
+  "Madesimo": "מדזימו",
+  "Campodolcino": "קמפודולצ'ינו",
+  "Motta di Sotto": "מוטה די סוטו",
+  "Pianazzo": "פיאנצו",
+  "Fraciscio": "פרצ'ישו",
+  "Starleggia": "סטרלג'ה",
+  "Splughetta": "ספלוגטה",
+  "Scalcoggia": "סקלקוג'ה",
+  "Corti": "קורטי",
+  "Tini": "טיני",
+  "Pietra": "פייטרה",
+  "Acero": "אצ'רו",
+  "Mottala": "מוטלה"
+ },
+ "parts": [
+  {
+   "name": "Madesimo – Larici",
+   "he": "מדזימו – לריצ'י",
+   "lat": 46.434,
+   "lon": 9.369,
+   "km": 2,
+   "also": [
+    "Montalto",
+    "Cima Sole",
+    "Arlecchino"
+   ]
+  },
+  {
+   "name": "Motta – Colmenetta",
+   "he": "מוטה – קולמנטה",
+   "lat": 46.42,
+   "lon": 9.366,
+   "km": 2,
+   "also": [
+    "Alpe Motta",
+    "Serenissima",
+    "Sky Express",
+    "Campodolcino"
+   ]
+  },
+  {
+   "name": "Groppera – Val di Lei",
+   "he": "גרופרה – ואל די ליי",
+   "lat": 46.418,
+   "lon": 9.406,
+   "km": 2,
+   "also": [
+    "Canalone",
+    "Pizzo Groppera"
+   ]
+  }
+ ]
+}

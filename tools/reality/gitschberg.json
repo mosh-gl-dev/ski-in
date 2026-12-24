@@ -1,0 +1,259 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/it/out/gitschberg.json",
+ "lifts": {
+  "Schilling": {
+   "he": "שילינג",
+   "colour": "#3a3e44",
+   "station": [
+    "stationHood",
+    "#3b4046"
+   ]
+  },
+  "Gaisjoch": {
+   "he": "גאייסיוך",
+   "colour": "#3a3e44",
+   "station": [
+    "stationHood",
+    "#3b4046"
+   ]
+  },
+  "Jochtalbahn": {
+   "he": "יוכטאל",
+   "colour": "#23262b",
+   "station": [
+    "stationHood",
+    "#2b438f"
+   ]
+  },
+  "Nesselbahn": {
+   "he": "נסל",
+   "colour": "#5f656b",
+   "station": [
+    "stationHood",
+    "#e3c22a"
+   ]
+  },
+  "Bergbahn": {
+   "he": "ברגבאן",
+   "colour": "#4c5157",
+   "station": [
+    "stationHood",
+    "#f0cc22"
+   ]
+  },
+  "Hinterberg": {
+   "he": "הינטרברג",
+   "station": [
+    "stationHood",
+    "#2c4a96"
+   ]
+  },
+  "Ski Express I": {
+   "he": "סקי אקספרס 1",
+   "colour": "#1f2638",
+   "station": [
+    "stationHood",
+    "#2c2d33"
+   ]
+  },
+  "Ski Express II": {
+   "he": "סקי אקספרס 2",
+   "colour": "#1f2638",
+   "station": [
+    "stationHood",
+    "#2c2d33"
+   ]
+  },
+  "Gitschberg - Monte Cuzzo, Gitschberg, Monte Cuzzo": {
+   "he": "גיטש",
+   "station": [
+    "stationHood",
+    "#33363c"
+   ]
+  },
+  "Steinermandl": {
+   "he": "שטיינרמנדל",
+   "colour": "#3c3e43"
+  },
+  "Tasa": {
+   "he": "טאזה"
+  },
+  "Brunner": {
+   "he": "ברונר",
+   "kind": "drag",
+   "seats": 1
+  },
+  "Pobist": {
+   "he": "פוביסט"
+  }
+ },
+ "walls": [
+  "#f2eee5",
+  "#eadfc8",
+  "#e0c79c",
+  "#b08a60",
+  "#8a6543",
+  "#3b3836",
+  "#5c4635"
+ ],
+ "roofs": [
+  "#6f6860",
+  "#84796d",
+  "#8f5747",
+  "#55524f",
+  "#9a9186"
+ ],
+ "palettes": [
+  {
+   "name": "Meransen",
+   "lat": 46.8155,
+   "lon": 11.6635,
+   "km": 0.7,
+   "walls": [
+    "#f3efe6",
+    "#ecdfc2",
+    "#e2c48e",
+    "#a87f55",
+    "#7b5a3d"
+   ],
+   "roofs": [
+    "#6d665f",
+    "#7f7469",
+    "#8c5a4a",
+    "#5a5856"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Vals",
+   "lat": 46.8445,
+   "lon": 11.627,
+   "km": 0.5,
+   "walls": [
+    "#f2ede2",
+    "#e9dcc2",
+    "#c79f6d",
+    "#8f6a48"
+   ],
+   "roofs": [
+    "#8f7f70",
+    "#a3654f",
+    "#78736c",
+    "#5f5c58"
+   ],
+   "style": "balcony",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "Gitschhütte",
+   "he": "גיטש הוטה",
+   "kind": "food",
+   "lat": 46.85109,
+   "lon": 11.68527
+  },
+  {
+   "name": "Nesselhütte",
+   "he": "נסל הוטה",
+   "kind": "food",
+   "lat": 46.84685,
+   "lon": 11.68375
+  },
+  {
+   "name": "Pichlerhütte",
+   "he": "פיכלר הוטה",
+   "kind": "food",
+   "lat": 46.84433,
+   "lon": 11.67871
+  },
+  {
+   "name": "Bergrestaurant Jochtal",
+   "he": "מסעדת יוכטאל",
+   "kind": "food",
+   "lat": 46.84367,
+   "lon": 11.60099
+  },
+  {
+   "name": "Anratterhütte",
+   "he": "אנרטר הוטה",
+   "kind": "food",
+   "lat": 46.83697,
+   "lon": 11.60745
+  },
+  {
+   "name": "Nockalm",
+   "he": "נוק אלם",
+   "kind": "food",
+   "lat": 46.84804,
+   "lon": 11.6052
+  },
+  {
+   "name": "Pfandl",
+   "he": "פפנדל – אפרה סקי",
+   "kind": "food",
+   "lat": 46.82196,
+   "lon": 11.66492
+  },
+  {
+   "name": "Stoanamandl",
+   "he": "מצפה שטואנאמנדל 2118",
+   "kind": "landmark",
+   "lat": 46.8334,
+   "lon": 11.5989
+  },
+  {
+   "name": "Gimmy's Fun Ride",
+   "he": "גימיז פאן רייד",
+   "kind": "landmark",
+   "lat": 46.83979,
+   "lon": 11.59136
+  },
+  {
+   "name": "Meransen church",
+   "he": "כנסיית מראנזן",
+   "kind": "landmark",
+   "lat": 46.8135,
+   "lon": 11.6621
+  },
+  {
+   "name": "Mühlbacher Klause",
+   "he": "מבצר מילבאכר קלאוזה",
+   "kind": "landmark",
+   "lat": 46.81184,
+   "lon": 11.68437
+  }
+ ],
+ "he": {
+  "Meransen - Maranza": "מראנזן (מראנצה)",
+  "Vals": "ואלס",
+  "Mühlbach - Rio di Pusteria": "מילבאך (ריו די פוסטריה)",
+  "Spinges - Spinga": "שפינגס"
+ },
+ "parts": [
+  {
+   "name": "Gitschberg – Meransen",
+   "he": "גיטשברג – מראנזן",
+   "lat": 46.835,
+   "lon": 11.673,
+   "km": 5,
+   "also": [
+    "Maranza",
+    "Meransen",
+    "Mühlbach"
+   ]
+  },
+  {
+   "name": "Jochtal – Vals",
+   "he": "יוכטאל – ואלס",
+   "lat": 46.846,
+   "lon": 11.61,
+   "km": 4,
+   "also": [
+    "Valles",
+    "Vals"
+   ]
+  }
+ ]
+}

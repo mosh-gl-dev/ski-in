@@ -1,0 +1,430 @@
+{
+ "_about": "What was found by hand about Courmayeur (winter 2026/27). Sources: data-sources/research/it/out/courmayeur.json",
+ "lifts": {
+  "Courmayeur": {
+   "he": "קורמאיור",
+   "kind": "tram",
+   "seats": 120,
+   "colour": "#1f2228"
+  },
+  "Checrouit": {
+   "he": "שקרואי",
+   "kind": "gondola",
+   "seats": 10,
+   "colour": "#34353b",
+   "station": [
+    "stationHood",
+    "#857f6e"
+   ]
+  },
+  "Maison Vieille": {
+   "he": "מזון ויי",
+   "kind": "gondola",
+   "seats": 10,
+   "colour": "#34353b",
+   "station": [
+    "stationHood",
+    "#857f6e"
+   ]
+  },
+  "Dolonne": {
+   "he": "דולון",
+   "kind": "gondola",
+   "seats": 8,
+   "colour": "#c9cf6a"
+  },
+  "Youla": {
+   "he": "יולה",
+   "kind": "tram",
+   "seats": 25,
+   "colour": "#3b3834"
+  },
+  "Arp": {
+   "he": "ארפ",
+   "kind": "tram",
+   "seats": 15,
+   "colour": "#b4b5ae"
+  },
+  "Val Veny": {
+   "he": "ואל וני",
+   "kind": "tram",
+   "seats": 76,
+   "colour": "#8a8b88",
+   "station": [
+    "stationBox",
+    "#c6cacb"
+   ]
+  },
+  "Pra Neyron": {
+   "he": "פרה נרון",
+   "seats": 6,
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#2f5fa8"
+   ]
+  },
+  "Bertolini": {
+   "he": "ברטוליני",
+   "seats": 4,
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#5d6670"
+   ]
+  },
+  "Aretù": {
+   "he": "ארטו",
+   "seats": 4,
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#6b4038"
+   ]
+  },
+  "Zerotta": {
+   "he": "זרוטה",
+   "seats": 4,
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#5a5d60"
+   ]
+  },
+  "Plan de la Gabba": {
+   "he": "פלאן דה לה גאבה",
+   "seats": 4,
+   "bubble": false
+  },
+  "Peindeint": {
+   "he": "פנדן",
+   "seats": 2,
+   "bubble": false
+  },
+  "Dzeleuna": {
+   "he": "דזלונה",
+   "seats": 3,
+   "bubble": false
+  },
+  "Le Greye": {
+   "he": "לה גריי"
+  },
+  "Chiecco": {
+   "he": "קייקו"
+  },
+  "Tizaly": {
+   "he": "צאלי"
+  },
+  "Prato": {
+   "he": "פראטו"
+  }
+ },
+ "walls": [
+  "#efe9dc",
+  "#e3d3b4",
+  "#d9c9a8",
+  "#8b887f",
+  "#6f6c65",
+  "#6a4330",
+  "#4a3128",
+  "#c98f52"
+ ],
+ "roofs": [
+  "#8f8d86",
+  "#7a7973",
+  "#a39f95",
+  "#6a6863",
+  "#9b8f84"
+ ],
+ "palettes": [
+  {
+   "name": "Courmayeur",
+   "lat": 45.7895,
+   "lon": 6.972,
+   "km": 0.75,
+   "walls": [
+    "#efe9dc",
+    "#e8dcc2",
+    "#e3cf9f",
+    "#f2efe8",
+    "#8b887f",
+    "#6a4330",
+    "#c9855a"
+   ],
+   "roofs": [
+    "#8f8d86",
+    "#7a7973",
+    "#a39f95",
+    "#6a6863"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Courmayeur via Roma",
+   "lat": 45.7911,
+   "lon": 6.9728,
+   "km": 0.16,
+   "walls": [
+    "#efe6cf",
+    "#e6d3a8",
+    "#f1eee6",
+    "#d9a878",
+    "#8d8a82",
+    "#7d7a72"
+   ],
+   "roofs": [
+    "#8f8d86",
+    "#7a7973",
+    "#a39f95"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Dolonne old village",
+   "lat": 45.7902,
+   "lon": 6.9645,
+   "km": 0.22,
+   "walls": [
+    "#8f8b81",
+    "#7c7970",
+    "#a19c90",
+    "#ece8de",
+    "#5a3c2c"
+   ],
+   "roofs": [
+    "#8f8d86",
+    "#7a7973",
+    "#a39f95"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Plan Checrouit",
+   "lat": 45.7908,
+   "lon": 6.945,
+   "km": 0.35,
+   "walls": [
+    "#4a3328",
+    "#3d3a38",
+    "#8b867a",
+    "#d2b58a",
+    "#5d4636"
+   ],
+   "roofs": [
+    "#8f9189",
+    "#a39f95",
+    "#75766f"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Entrèves",
+   "lat": 45.8156,
+   "lon": 6.962,
+   "km": 0.35,
+   "walls": [
+    "#8f8b81",
+    "#7c7970",
+    "#efebe1",
+    "#e2d6bd",
+    "#5d4030"
+   ],
+   "roofs": [
+    "#8f8d86",
+    "#7a7973",
+    "#a39f95"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "La Palud",
+   "lat": 45.8185,
+   "lon": 6.9645,
+   "km": 0.2,
+   "walls": [
+    "#efebe1",
+    "#8b887f",
+    "#dcc9a5",
+    "#5d4030"
+   ],
+   "roofs": [
+    "#8f8d86",
+    "#7a7973",
+    "#a39f95"
+   ],
+   "style": "balcony"
+  }
+ ],
+ "he": {
+  "Courmayeur": "קורמאיור",
+  "Dolonne": "דולון",
+  "Entrèves": "אנטרב",
+  "La Palud": "לה פאלוד",
+  "La Saxe": "לה סאקס",
+  "Plan Chécrouit": "פלאן שקרואי",
+  "La Villette": "לה וילט",
+  "Larzey": "לארזי",
+  "Villair Desot": "וילר",
+  "Entrelevie": "אנטרלווי"
+ },
+ "places": [
+  {
+   "name": "Super G",
+   "he": "סופר ג'י – אפרה-סקי",
+   "kind": "food",
+   "lat": 45.7906,
+   "lon": 6.94466
+  },
+  {
+   "name": "Christiania",
+   "he": "כריסטיאניה",
+   "kind": "food",
+   "lat": 45.79073,
+   "lon": 6.9449
+  },
+  {
+   "name": "Rifugio Maison Vieille",
+   "he": "בקתת מזון ויי",
+   "kind": "food",
+   "lat": 45.79078,
+   "lon": 6.93099
+  },
+  {
+   "name": "Le Randonneur – Chez Ollier",
+   "he": "שה אולייה",
+   "kind": "food",
+   "lat": 45.79343,
+   "lon": 6.93722
+  },
+  {
+   "name": "La Chaumière",
+   "he": "לה שומייר",
+   "kind": "food",
+   "lat": 45.79127,
+   "lon": 6.94273
+  },
+  {
+   "name": "Bar du Soleil",
+   "he": "בר דו סוליי",
+   "kind": "food",
+   "lat": 45.79007,
+   "lon": 6.94345
+  },
+  {
+   "name": "Chez Croux",
+   "he": "שה קרו",
+   "kind": "food",
+   "lat": 45.78341,
+   "lon": 6.92255
+  },
+  {
+   "name": "Courba Dzeleuna",
+   "he": "קורבה דזלונה",
+   "kind": "food",
+   "lat": 45.7984,
+   "lon": 6.93809
+  },
+  {
+   "name": "La Zerotta",
+   "he": "לה זרוטה",
+   "kind": "food",
+   "lat": 45.80055,
+   "lon": 6.92414
+  },
+  {
+   "name": "La Grolla",
+   "he": "לה גרולה",
+   "kind": "food",
+   "lat": 45.80375,
+   "lon": 6.93473
+  },
+  {
+   "name": "Pré de Pascal",
+   "he": "פרה דה פסקל",
+   "kind": "food",
+   "lat": 45.806,
+   "lon": 6.94739
+  },
+  {
+   "name": "Rifugio Monte Bianco",
+   "he": "בקתת מונטה ביאנקו",
+   "kind": "food",
+   "lat": 45.80058,
+   "lon": 6.93089
+  },
+  {
+   "name": "Piscina Alpina Checrouit",
+   "he": "הבריכה האלפינית שקרואי",
+   "kind": "landmark",
+   "lat": 45.78928,
+   "lon": 6.94443
+  },
+  {
+   "name": "Lago Chécrouit",
+   "he": "אגם שקרואי",
+   "kind": "landmark",
+   "lat": 45.78355,
+   "lon": 6.91914
+  },
+  {
+   "name": "Cresta d'Arp",
+   "he": "קרסטה ד'ארפ 2755 – ירידת פרירייד",
+   "kind": "landmark",
+   "lat": 45.77067,
+   "lon": 6.91559
+  },
+  {
+   "name": "Skyway Monte Bianco – Pontal d'Entrèves",
+   "he": "סקייוויי מונטה ביאנקו – התחנה התחתונה",
+   "kind": "landmark",
+   "lat": 45.81588,
+   "lon": 6.95607
+  },
+  {
+   "name": "Notre-Dame de la Guérison",
+   "he": "כנסיית נוטרדאם דה גריזון",
+   "kind": "landmark",
+   "lat": 45.81351,
+   "lon": 6.94789
+  },
+  {
+   "name": "San Pantaleone",
+   "he": "כנסיית סן פנטלאונה",
+   "kind": "landmark",
+   "lat": 45.79154,
+   "lon": 6.9728
+  },
+  {
+   "name": "Società delle Guide Alpine",
+   "he": "בית המדריכים ומוזיאון האלפיניזם",
+   "kind": "landmark",
+   "lat": 45.79187,
+   "lon": 6.97255
+  },
+  {
+   "name": "Courmayeur Forum Sport Center",
+   "he": "מרכז הספורט והחלקה על הקרח",
+   "kind": "landmark",
+   "lat": 45.79362,
+   "lon": 6.96438
+  },
+  {
+   "name": "Mont Chétif",
+   "he": "מון שטיף 2343",
+   "kind": "peak",
+   "lat": 45.79965,
+   "lon": 6.94882
+  }
+ ],
+ "crowds": [
+  {
+   "lat": 45.79066,
+   "lon": 6.94436,
+   "heading": 255,
+   "w": 0.006,
+   "d": 0.013,
+   "n": 80,
+   "party": true
+  }
+ ]
+}

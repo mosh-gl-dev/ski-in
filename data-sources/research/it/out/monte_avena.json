@@ -1,0 +1,67 @@
+{
+ "key": "monte_avena",
+ "status": "open",
+ "status_note": "Whether the lifts run in the winter 2026/27 was NOT found: no page of an operator could be reached. skiresort.info lists the area as working (general season late December - mid March, only some days of the week, 5.3 km, 3 lifts); the municipality of Pedavena describes it as a ski area (page of 7 Nov 2024)",
+ "official_km": 5.3,
+ "official_lifts": 3,
+ "map_errors": [
+  "The unnamed platter 46.03558,11.81683 - 46.03157,11.81609 (450 m) is not in the list of skiresort.info (Campon I, Baby, one 27 m carpet); its pylons and cabins still stand on the aerial photo; whether it runs was not found",
+  "The slopes are reached by road from Passo Croce d'Aune (46.0618,11.8301), 3 km north; the base with the car park lies at 46.0387,11.8344, 1220 m"
+ ],
+ "signature": [
+  "Base at 46.03872,11.83444, 1220 m: one long low house with brown roof and white parasols on its terrace, small green reservoir (about 38 m wide) at 46.0393,11.8330",
+  "Top meadow Campon d'Avena, 46.0338,11.8169, 1420 m: open bald back of grass with a farm of long low sheds (orange and grey roofs) right beside the old platter",
+  "Long grey rocky ridge on the horizon behind the wood, seen from the top meadow",
+  "Santa Maria, Croce d'Aune, 46.06257,11.82959: small chapel of rough pale stone with a steep dark roof and a free bell tower of steel bars with a cross, about 9 m"
+ ],
+ "facts": [
+  {
+   "about": "Monte Avena - Campon 1",
+   "what": "button lift, 1230 m",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/monte-avena/ski-lifts/"
+  },
+  {
+   "about": "Monte Avena - Baby",
+   "what": "button lift, 195 m",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/monte-avena/ski-lifts/"
+  },
+  {
+   "about": "season",
+   "what": "late December - mid March, limited days; 5.3 km, 3 lifts",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/monte-avena/"
+  },
+  {
+   "about": "ski area",
+   "what": "downhill runs and a cross-country loop, 21 km together",
+   "seen": "text",
+   "url": "https://comune.pedavena.bl.it/vivere-il-comune/cose-da-fare-e-vedere/monte-avena/"
+  },
+  {
+   "about": "Santa Maria, Croce d'Aune",
+   "what": "rough stone walls, dark roof, steel bell tower",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/Category:Croce_d'Aune"
+  },
+  {
+   "about": "Pedavena",
+   "what": "cream and pale yellow houses with brown tile roofs",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:PedavenaCentro.JPG"
+  },
+  {
+   "about": "base, reservoir, farm",
+   "what": "seen from above",
+   "seen": "photo",
+   "url": "https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer"
+  },
+  {
+   "about": "horizon from the top meadow",
+   "what": "rocky grey ridge above dark wood",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/Category:Monte_Avena"
+  }
+ ]
+}

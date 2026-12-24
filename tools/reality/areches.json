@@ -1,0 +1,281 @@
+{
+ "_about": "What was found by hand about Arêches-Beaufort (winter 2026/27). Sources: data-sources/research/fr/out/areches.json",
+ "lifts": {
+  "Le Bois": {
+   "he": "לה בואה",
+   "colour": "#201f24",
+   "station": [
+    "stationHood",
+    "#3b3a3b"
+   ]
+  },
+  "TSD4 - Grand Mont": {
+   "he": "גראן מון",
+   "station": [
+    "stationHood",
+    "#3d464b"
+   ]
+  },
+  "TSF4 - Les Bonnets Rouges": {
+   "he": "לה בונה רוז'"
+  },
+  "TSD4 - Piapolay": {
+   "he": "פיאפולה",
+   "station": [
+    "stationHood",
+    "#b5812e"
+   ]
+  },
+  "TSF4 - Combettes": {
+   "he": "קומבט"
+  },
+  "TKE - Forclaz": {
+   "he": "פורקלאז",
+   "state": "removed"
+  },
+  "TKD - Grangettes": {
+   "he": "גראנז'ט"
+  },
+  "Grande Combe": {
+   "he": "גראנד קומב"
+  },
+  "TKD - Rognoux": {
+   "he": "רוניו"
+  },
+  "TKE - Tronchet": {
+   "he": "טרונשה"
+  },
+  "TKD - Cuvy": {
+   "he": "קובי"
+  },
+  "TKE - Pauses": {
+   "he": "פוז"
+  },
+  "TKD - Lutins": {
+   "he": "לוטן"
+  },
+  "Jardin d'Enfants": {
+   "he": "גן הילדים"
+  }
+ },
+ "new_lifts": [
+  {
+   "name": "Forclaz",
+   "he": "פורקלאז",
+   "kind": "drag",
+   "seats": 1,
+   "a": [
+    45.64658,
+    6.56039
+   ],
+   "b": [
+    45.64028,
+    6.55097
+   ]
+  }
+ ],
+ "walls": [
+  "#7a4a2c",
+  "#8f5a34",
+  "#5c3a28",
+  "#b5763c",
+  "#e8e2d5",
+  "#d8c8b4",
+  "#6a6259"
+ ],
+ "roofs": [
+  "#85888a",
+  "#6f7377",
+  "#a3a8aa",
+  "#5f6266",
+  "#8a5548"
+ ],
+ "palettes": [
+  {
+   "name": "Arêches, the old centre around the church",
+   "lat": 45.6864,
+   "lon": 6.5682,
+   "km": 0.22,
+   "walls": [
+    "#e8e2d5",
+    "#d8c8b4",
+    "#d9b9a5",
+    "#8f5a34",
+    "#7a4a2c",
+    "#5c3a28"
+   ],
+   "roofs": [
+    "#85888a",
+    "#6f7377",
+    "#a3a8aa",
+    "#5f6266",
+    "#8a5548"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Arêches, the chalets on the slope and the hamlets",
+   "lat": 45.6882,
+   "lon": 6.5655,
+   "km": 0.8,
+   "walls": [
+    "#7a4a2c",
+    "#8f5a34",
+    "#5c3a28",
+    "#a8733f",
+    "#e8e2d5"
+   ],
+   "roofs": [
+    "#85888a",
+    "#a3a8aa",
+    "#6f7377",
+    "#7d5f4c"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Le Planay, the dark wooden residences",
+   "lat": 45.6722,
+   "lon": 6.541,
+   "km": 0.3,
+   "walls": [
+    "#6b3f2c",
+    "#7a4a2c",
+    "#8c4a30",
+    "#b5763c"
+   ],
+   "roofs": [
+    "#8d8f90",
+    "#6f7377",
+    "#a3a8aa"
+   ],
+   "style": "balcony"
+  }
+ ],
+ "places": [
+  {
+   "name": "Arêches",
+   "he": "ארש 1080",
+   "kind": "village",
+   "lat": 45.6864,
+   "lon": 6.568
+  },
+  {
+   "name": "Le Planay",
+   "he": "לה פלאנה 1200",
+   "kind": "village",
+   "lat": 45.6721,
+   "lon": 6.5405
+  },
+  {
+   "name": "Boudin",
+   "he": "בודן – כפר החווילות",
+   "kind": "village",
+   "lat": 45.6901,
+   "lon": 6.5975
+  },
+  {
+   "name": "Le Grand Mont",
+   "he": "לה גראן מון 2686",
+   "kind": "peak",
+   "lat": 45.63156,
+   "lon": 6.53675
+  },
+  {
+   "name": "Pointe de la Grande Journée",
+   "he": "פואנט דה לה גראנד ז'ורנה 2460",
+   "kind": "peak",
+   "lat": 45.66757,
+   "lon": 6.50093
+  },
+  {
+   "name": "Mont Mirantin",
+   "he": "מון מיראנטן 2463",
+   "kind": "peak",
+   "lat": 45.6842,
+   "lon": 6.49905
+  },
+  {
+   "name": "La Légette du Grand Mont",
+   "he": "לה לז'ט דו גראן מון 2366",
+   "kind": "peak",
+   "lat": 45.64654,
+   "lon": 6.52781
+  },
+  {
+   "name": "Pointe du Dard",
+   "he": "פואנט דו דאר 2489",
+   "kind": "peak",
+   "lat": 45.63503,
+   "lon": 6.52403
+  },
+  {
+   "name": "La Tête du Cuvy",
+   "he": "לה טט דו קובי 1991",
+   "kind": "peak",
+   "lat": 45.6583,
+   "lon": 6.56371
+  },
+  {
+   "name": "Le Cuvy",
+   "he": "רמת לה קובי 1710 – פינת המשחקים",
+   "kind": "landmark",
+   "lat": 45.6686,
+   "lon": 6.5664
+  },
+  {
+   "name": "Col de la Forclaz",
+   "he": "קול דה לה פורקלאז 2320",
+   "kind": "landmark",
+   "lat": 45.64028,
+   "lon": 6.55097
+  },
+  {
+   "name": "Barrage de Saint-Guérin",
+   "he": "סכר סן גרן",
+   "kind": "landmark",
+   "lat": 45.65041,
+   "lon": 6.57925
+  },
+  {
+   "name": "Église Saint-Jean-Baptiste",
+   "he": "כנסיית ארש – המגדל המעוטר",
+   "kind": "landmark",
+   "lat": 45.68611,
+   "lon": 6.56857
+  },
+  {
+   "name": "Refuge les Arolles",
+   "he": "בקתת לזארול 1910",
+   "kind": "food",
+   "lat": 45.6571,
+   "lon": 6.53354
+  },
+  {
+   "name": "L'Alpage",
+   "he": "ל'אלפאז'",
+   "kind": "food",
+   "lat": 45.6493,
+   "lon": 6.56491
+  },
+  {
+   "name": "Le Panoramique",
+   "he": "לה פאנורמיק 1710",
+   "kind": "food",
+   "lat": 45.66906,
+   "lon": 6.56586
+  },
+  {
+   "name": "Le Telemark",
+   "he": "לה טלמארק",
+   "kind": "food",
+   "lat": 45.67198,
+   "lon": 6.54101
+  }
+ ],
+ "he": {
+  "Beaufort": "בופור",
+  "La Bâthie": "לה באטי"
+ },
+ "crowds": []
+}

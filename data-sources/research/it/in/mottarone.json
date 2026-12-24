@@ -1,0 +1,202 @@
+{
+ "key": "mottarone",
+ "id": "05a22559f8f5",
+ "title": "Mottarone",
+ "he": "מוטרונה",
+ "km": 11.0,
+ "also": [],
+ "villages": [],
+ "web": "https://www.mottarone.it/ski-park/",
+ "middle": [
+  45.88599,
+  8.449
+ ],
+ "heights_m": [
+  1198,
+  1489.1
+ ],
+ "box": {
+  "south": 45.879,
+  "north": 45.893,
+  "west": 8.4402,
+  "east": 8.4578
+ },
+ "lifts": [
+  {
+   "name": "La Rossa",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 516,
+   "from_m": 1298,
+   "to_m": 1435,
+   "a": [
+    45.88804,
+    8.45077
+   ],
+   "b": [
+    45.88468,
+    8.44619
+   ]
+  },
+  {
+   "name": "Selva Spessa 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 423,
+   "from_m": 1370,
+   "to_m": 1488,
+   "a": [
+    45.88305,
+    8.44894
+   ],
+   "b": [
+    45.88136,
+    8.45383
+   ]
+  },
+  {
+   "name": "Selva Spessa 1",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 422,
+   "from_m": 1369,
+   "to_m": 1488,
+   "a": [
+    45.88308,
+    8.44896
+   ],
+   "b": [
+    45.8814,
+    8.45384
+   ]
+  },
+  {
+   "name": "Cima Mottarone",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 249,
+   "from_m": 1383,
+   "to_m": 1488,
+   "a": [
+    45.8822,
+    8.45703
+   ],
+   "b": [
+    45.88156,
+    8.45396
+   ]
+  },
+  {
+   "name": "Baby",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 238,
+   "from_m": 1439,
+   "to_m": 1488,
+   "a": [
+    45.88016,
+    8.4512
+   ],
+   "b": [
+    45.88131,
+    8.45379
+   ]
+  },
+  {
+   "name": "Tapis roulant Campo Scuola 1",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 94,
+   "from_m": 1439,
+   "to_m": 1453,
+   "a": [
+    45.88011,
+    8.45121
+   ],
+   "b": [
+    45.88057,
+    8.45223
+   ]
+  },
+  {
+   "name": "Tapis Roulant Area Bob",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 47,
+   "from_m": 1439,
+   "to_m": 1445,
+   "a": [
+    45.88009,
+    8.45134
+   ],
+   "b": [
+    45.88025,
+    8.4519
+   ]
+  },
+  {
+   "name": "Campo Scuola 2",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 36,
+   "from_m": 1439,
+   "to_m": 1441,
+   "a": [
+    45.8801,
+    8.45122
+   ],
+   "b": [
+    45.88027,
+    8.45162
+   ]
+  }
+ ],
+ "runs": [
+  "Allenamenti (intermediate)",
+  "Alpe Corti (freeride)",
+  "Baby 1 (easy)",
+  "Baby 2 (easy)",
+  "Baita Omegna (freeride)",
+  "Bosco (K) (intermediate)",
+  "Bosco 1 (K1) (intermediate)",
+  "Bosco 2 (K2) (intermediate)",
+  "Campetti Milanesi (easy)",
+  "Campo Scuola (novice)",
+  "La Rossa (advanced)",
+  "Raccordo Rossa/Selva (easy)",
+  "Sasso Rana (freeride)",
+  "Scoiattoli (intermediate)",
+  "Selva Spessa (intermediate)",
+  "Selva Spessa Bis (intermediate)",
+  "Trampolino (freeride)",
+  "Tri Asan (intermediate)",
+  "Variante Alpe Corti (freeride)",
+  "Variante Baita (freeride)",
+  "Variante Campetti Milanesi (easy)",
+  "Variante Rossa (intermediate)"
+ ]
+}

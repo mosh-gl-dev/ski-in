@@ -1,0 +1,77 @@
+{
+ "key": "col_de_rousset",
+ "status": "open",
+ "status_note": "season 2026/27: 19 December 2026 to 14 March 2027 (official page)",
+ "official_km": 28,
+ "official_lifts": 10,
+ "map_errors": [
+  "Chair Rousset Express: 4 seats, detachable, Poma 1991, the map has no number of seats (https://remontees-mecaniques.net/bdd/reportage-tsd4-rousset-express-poma-6209.html)",
+  "Missing: the beginners' carpet on the lawn in front of the village, 44.84002,5.40630 > 44.83938,5.40609 (IGN aerial; a 'tapis' is drawn there on the official map https://www.snow-forecast.com/pistemaps/ColDeRousset_pistemap_full.jpg)",
+  "Chemin de Beure is blue on the piste signpost of 2026 (https://www.lesstationsdeladrome.fr/wp-content/uploads/2022/09/villecourt-colderousset-2026-833-1-scaled.jpg) and Chemin de Beure, Boulevard and Vallon are blue on the map cut-out of the official page (https://www.lesstationsdeladrome.fr/wp-content/uploads/2022/09/Image-plan.png); the dossier has them green. An older complete map still shows them green.",
+  "The drag on the meadow is called Ourson on the map of the official page (formerly Petite Ourse), the dossier says Jardin Enfant.",
+  "The carpet Skieurs (35 m) of the dossier cannot be seen on the aerial; perhaps the old place of the carpet."
+ ],
+ "signature": [
+  "Two 1970s residences of pale concrete with brown wooden balconies and grey-blue sheet roofs: a stepped block (44.84015,5.40581, about 6 floors, 18 m) and a tower (44.84006,5.40666, about 8 floors, 25 m)",
+  "The long low hall of rough stone and dark brown boards with a big dark tiled roof, 65 m long, 44.83943,5.40651: crepe bar, ski hire, ticket office",
+  "Luge on rails: a metal track looping down the forest to 44.83783,5.40587, yellow sledges",
+  "The village lies in a narrow wooded notch at the mouth of the road tunnel to Die; a bare, cut limestone wall runs along its west side",
+  "Above the chair the open, almost treeless plateau of the Montagne de Beure, broken off southwards by a white limestone cliff over the Diois"
+ ],
+ "facts": [
+  {
+   "about": "Rousset Express",
+   "what": "detachable 4-seat chair Poma 1991, no bubble, grey open-sided Omega station, white half-round ticket hut beside it",
+   "seen": "photo",
+   "url": "https://remontees-mecaniques.net/bdd/reportage-tsd4-rousset-express-poma-6209.html"
+  },
+  {
+   "about": "residences, stone hall, Carnotzet building, old stone house",
+   "what": "walls, balconies, roofs, number of floors",
+   "seen": "photo",
+   "url": "https://remontees-mecaniques.net/bdd/reportage-tsd4-rousset-express-poma-6209.html"
+  },
+  {
+   "about": "Les Runes",
+   "what": "stone piers, dark brown boarded upper floor, dark tiled roof, terrace on the slope",
+   "seen": "photo",
+   "url": "https://en.vercors-drome.com/prepare-your-stay/or-eat-in-the-Vercors/121678_the-runes/"
+  },
+  {
+   "about": "Le Carnotzet",
+   "what": "hotel restaurant in the station, 44.83947,5.40557",
+   "seen": "text",
+   "url": "https://www.drome-cestmanature.com/?p=35394"
+  },
+  {
+   "about": "season, 26 pistes, rail luge, carpet",
+   "what": "open 19 December 2026 to 14 March 2027",
+   "seen": "text",
+   "url": "https://www.lesstationsdeladrome.fr/stations/col-du-rousset/"
+  },
+  {
+   "about": "km and lifts",
+   "what": "28 km, 10 lifts",
+   "seen": "text",
+   "url": "https://www.skiinfo.fr/alpes-du-nord/col-de-rousset/station-de-ski"
+  },
+  {
+   "about": "Chemin de Beure",
+   "what": "blue on the signpost",
+   "seen": "photo",
+   "url": "https://www.lesstationsdeladrome.fr/wp-content/uploads/2022/09/villecourt-colderousset-2026-833-1-scaled.jpg"
+  },
+  {
+   "about": "Boulevard, Vallon",
+   "what": "blue on the map of the official page",
+   "seen": "photo",
+   "url": "https://www.lesstationsdeladrome.fr/wp-content/uploads/2022/09/Image-plan.png"
+  },
+  {
+   "about": "old drag But Sapiau (1964)",
+   "what": "its lower station stood abandoned; not in the dossier",
+   "seen": "text",
+   "url": "https://remontees-mecaniques.net/bdd/reportage-tsd4-rousset-express-poma-6209.html"
+  }
+ ]
+}

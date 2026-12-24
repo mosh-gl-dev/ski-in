@@ -1,0 +1,28 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/gran_sasso.json)",
+ "houses": [
+  {
+   "name": "Albergo Campo Imperatore",
+   "lat": 42.44243,
+   "lon": 13.55902,
+   "floors": 5,
+   "wall": "#a4402f",
+   "roof": "flat",
+   "roofc": "#5d5450",
+   "style": "render",
+   "bays": 0
+  },
+  {
+   "name": "Osservatorio di Campo Imperatore",
+   "lat": 42.4442,
+   "lon": 13.55792,
+   "floors": 2,
+   "wall": "#a89c88",
+   "roof": "flat",
+   "roofc": "#d8d8d4",
+   "style": "render",
+   "tower": "dome",
+   "bays": 0
+  }
+ ]
+}

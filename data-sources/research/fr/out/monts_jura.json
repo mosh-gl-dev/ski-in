@@ -1,0 +1,135 @@
+{
+ "key": "monts_jura",
+ "status": "open",
+ "status_note": "season 2026/27: 19 December 2026 - 29 March 2027 (Val Mijoux chair until 7 March); tender of September 2026 for new Catheline and Fierney gondolas, the old ones still run this winter",
+ "official_km": 36,
+ "official_lifts": 19,
+ "map_errors": [
+  "Les Egravines (46.3647,6.0041) is red on the map, blue in the official bulletin",
+  "Mont-Rond chairs carry no bubble (photos), the map says bubble=yes",
+  "Laurende and Baby Laurende (46.318,5.897) are a separate small hill of Les Moussières / Bellecombe, not in the Monts Jura bulletin; whether they run in 2026/27 was not found",
+  "Menthières (TK Naz, TK Rendu, carpet Montoiseau), the third sector of the resort, is not in this dossier"
+ ],
+ "signature": [
+  "TV tower on the Petit Mont-Rond: 46.35738,6.01667, 79 m high, white-grey round shaft with a wider cylinder drum under the aerials, built 1961-62, seen from Geneva and from both sides of the ridge",
+  "Long bare ridge over Lélex and Crozet with white limestone cliffs at 46.30-46.31,5.985 (terrain, not a model)",
+  "Wood-clad barrel stations TELECOMBI DU MONT-ROND at 46.36695,6.01579 and 46.35792,6.01731: honey wood sides, dark rounded roof",
+  "Blue glass slanted front of the Catheline bottom station in Lélex: 46.30431,5.94379, dark blue panes, white ribbed metal flanks"
+ ],
+ "facts": [
+  {
+   "about": "Fierney",
+   "what": "Poma 1988, 12 seats (Sigma cabin): white lower half with green CROZET-LELEX, dark glass above; stations with brown wood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-3452.html"
+  },
+  {
+   "about": "Catheline",
+   "what": "Poma 1982, 6 seats (Diamond cabins) white frames, dark glass, Monts Jura logo; top station dark blue-grey tin on red posts",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-412.html"
+  },
+  {
+   "about": "Catheline",
+   "what": "old gondola open 19 Dec 2026 - 29 Mar 2027",
+   "seen": "text",
+   "url": "https://skipass.paysdegex-montsjura.com/en/detail-des-ouvertures-hiver"
+  },
+  {
+   "about": "Catheline, Fierney",
+   "what": "tender published 3 September 2026 for replacing both gondolas (title in a search result; the notice itself did not open)",
+   "seen": "text",
+   "url": "https://www.marchesonline.com/appels-offres/avis/travaux-de-remplacement-des-telecabines-de-la-cathel/ao-4303862-2"
+  },
+  {
+   "about": "Loges",
+   "what": "Poma Multix 2005, 6 seats, no bubble, black seats; station black rounded hood with orange-brown wood sides",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-415.html"
+  },
+  {
+   "about": "Bergers",
+   "what": "Doppelmayr 2018 combined lift, chairs of 6 and cabins of 10, no bubbles; white rounded hood with blue stripe",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-9303.html"
+  },
+  {
+   "about": "Mont-Rond",
+   "what": "Doppelmayr 2006 combined lift, chairs of 6 without bubble and cabins of 8 (CWA Omega III, light grey frame, dark glass); stations clad in honey-coloured wood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-1011.html"
+  },
+  {
+   "about": "Valmijoux",
+   "what": "Leitner 1998, 4 seats detachable; white station hood with dark blue band",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-411.html"
+  },
+  {
+   "about": "Les Egravines",
+   "what": "blue in the official bulletin of the resort",
+   "seen": "text",
+   "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=monts-jura&lang=fr"
+  },
+  {
+   "about": "All lifts",
+   "what": "list of lifts and colours of pistes 2026/27",
+   "seen": "text",
+   "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=monts-jura&lang=fr"
+  },
+  {
+   "about": "Monts Jura",
+   "what": "36 km, 19 lifts",
+   "seen": "text",
+   "url": "https://www.paysdegex-montsjura.com/ski-alpin/"
+  },
+  {
+   "about": "Antenne du Petit Mont-Rond",
+   "what": "79 m high, built 1961-62",
+   "seen": "text",
+   "url": "https://www.paysdegex-montsjura.com/en/the-history-of-the-petit-montrond-antenna-col-de-la-faucille/"
+  },
+  {
+   "about": "La Petite Chaumière",
+   "what": "wide low gable, cream ground floor, orange-brown boarding, balcony, red roof",
+   "seen": "photo",
+   "url": "https://www.paysdegex-montsjura.com/en/hotels/hotel-la-petite-chaumiere/"
+  },
+  {
+   "about": "Hôtel du Centre",
+   "what": "white 5-storey block, dark red shutters, red roof with broad eaves",
+   "seen": "photo",
+   "url": "https://www.paysdegex-montsjura.com/en/hotels/hotel-du-centre/"
+  },
+  {
+   "about": "Le Yéti",
+   "what": "dark boarding over a pale ground floor, grey roof, terrace",
+   "seen": "photo",
+   "url": "https://www.paysdegex-montsjura.com/en/restaurants/restaurant-altitude-bar-the-yeti/"
+  },
+  {
+   "about": "Chalet Pointu",
+   "what": "steep orange-red A-shaped roof over a low timber bar",
+   "seen": "photo",
+   "url": "https://www.paysdegex-montsjura.com/en/restaurants/snack-mountain-bar-le-chalet-pointu/"
+  },
+  {
+   "about": "Résidence Les Monts Jura",
+   "what": "rows of small chalets in dark slate-grey cladding, grey roofs",
+   "seen": "photo",
+   "url": "https://www.paysdegex-montsjura.com/en/group-accommodation/vacanceole-residence-les-monts-jura/"
+  },
+  {
+   "about": "Église Saint-Michel, Lélex",
+   "what": "white church, tower over the front with slate-grey needle spire",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-412.html"
+  },
+  {
+   "about": "Église de Mijoux, Mairie de Mijoux",
+   "what": "cream church, brown-red roof, short tower with dark dome; pink town hall of two storeys",
+   "seen": "photo",
+   "url": "https://fr.wikipedia.org/wiki/Mijoux"
+  }
+ ]
+}

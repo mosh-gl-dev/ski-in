@@ -1,0 +1,17 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/nevegal.json).",
+ "houses": [
+  {
+   "name": "Hotel Slalom, Nevegal",
+   "lat": 46.09298,
+   "lon": 12.28134,
+   "floors": 4,
+   "wall": "#ead9a0",
+   "roof": "gable",
+   "roofc": "#5f5d5b",
+   "style": "balcony",
+   "tower": null,
+   "bays": 4
+  }
+ ]
+}

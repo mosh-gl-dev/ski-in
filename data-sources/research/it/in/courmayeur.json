@@ -1,0 +1,492 @@
+{
+ "key": "courmayeur",
+ "id": "7e614a8b5474",
+ "title": "Courmayeur",
+ "he": "קורמאיור",
+ "km": 42.6,
+ "also": [
+  "Mont Blanc",
+  "Monte Bianco",
+  "Checrouit",
+  "Val Veny",
+  "Dolonne"
+ ],
+ "villages": [
+  "Courmayeur"
+ ],
+ "web": "https://www.courmayeur-montblanc.com/",
+ "middle": [
+  45.79221,
+  6.94079
+ ],
+ "heights_m": [
+  1195.8,
+  2749.3
+ ],
+ "box": {
+  "south": 45.7707,
+  "north": 45.8137,
+  "west": 6.911,
+  "east": 6.9706
+ },
+ "lifts": [
+  {
+   "name": "Courmayeur",
+   "ref": null,
+   "type": "cable_car",
+   "seats": 120,
+   "bubble": null,
+   "status": "operating",
+   "m": 1883,
+   "from_m": 1212,
+   "to_m": 1689,
+   "a": [
+    45.78523,
+    6.97061
+   ],
+   "b": [
+    45.79144,
+    6.94804
+   ]
+  },
+  {
+   "name": "Checrouit",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 1767,
+   "from_m": 1705,
+   "to_m": 2254,
+   "a": [
+    45.79043,
+    6.94346
+   ],
+   "b": [
+    45.78267,
+    6.9236
+   ]
+  },
+  {
+   "name": "Youla",
+   "ref": "C",
+   "type": "cable_car",
+   "seats": 25,
+   "bubble": null,
+   "status": "operating",
+   "m": 1401,
+   "from_m": 2260,
+   "to_m": 2617,
+   "a": [
+    45.78274,
+    6.92272
+   ],
+   "b": [
+    45.77317,
+    6.91102
+   ]
+  },
+  {
+   "name": "Bertolini",
+   "ref": "M",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1397,
+   "from_m": 1768,
+   "to_m": 2275,
+   "a": [
+    45.79413,
+    6.92649
+   ],
+   "b": [
+    45.78215,
+    6.92116
+   ]
+  },
+  {
+   "name": "Aretù",
+   "ref": "O",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1369,
+   "from_m": 1895,
+   "to_m": 2272,
+   "a": [
+    45.78949,
+    6.93576
+   ],
+   "b": [
+    45.78231,
+    6.92144
+   ]
+  },
+  {
+   "name": "Dolonne",
+   "ref": null,
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 1295,
+   "from_m": 1204,
+   "to_m": 1704,
+   "a": [
+    45.79259,
+    6.96383
+   ],
+   "b": [
+    45.79165,
+    6.9472
+   ]
+  },
+  {
+   "name": "Zerotta",
+   "ref": "L",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1192,
+   "from_m": 1512,
+   "to_m": 2070,
+   "a": [
+    45.8004,
+    6.92442
+   ],
+   "b": [
+    45.7988,
+    6.93961
+   ]
+  },
+  {
+   "name": "Peindeint",
+   "ref": "K",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 1167,
+   "from_m": 1664,
+   "to_m": 2028,
+   "a": [
+    45.8016,
+    6.9318
+   ],
+   "b": [
+    45.8028,
+    6.94674
+   ]
+  },
+  {
+   "name": "Pra Neyron",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1103,
+   "from_m": 1689,
+   "to_m": 2032,
+   "a": [
+    45.79093,
+    6.94621
+   ],
+   "b": [
+    45.79397,
+    6.93268
+   ]
+  },
+  {
+   "name": "Val Veny",
+   "ref": "B",
+   "type": "cable_car",
+   "seats": 76,
+   "bubble": null,
+   "status": "operating",
+   "m": 1086,
+   "from_m": 1293,
+   "to_m": 1910,
+   "a": [
+    45.81374,
+    6.95726
+   ],
+   "b": [
+    45.80628,
+    6.94824
+   ]
+  },
+  {
+   "name": "Le Greye",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 971,
+   "from_m": 2008,
+   "to_m": 2297,
+   "a": [
+    45.78559,
+    6.93307
+   ],
+   "b": [
+    45.78167,
+    6.92189
+   ]
+  },
+  {
+   "name": "Plan de la Gabba",
+   "ref": "N",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 866,
+   "from_m": 2028,
+   "to_m": 2307,
+   "a": [
+    45.78603,
+    6.91445
+   ],
+   "b": [
+    45.77873,
+    6.91827
+   ]
+  },
+  {
+   "name": "Maison Vieille",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 765,
+   "from_m": 1708,
+   "to_m": 1958,
+   "a": [
+    45.79054,
+    6.94315
+   ],
+   "b": [
+    45.79092,
+    6.93331
+   ]
+  },
+  {
+   "name": "Dzeleuna",
+   "ref": "I",
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": false,
+   "status": "operating",
+   "m": 610,
+   "from_m": 1884,
+   "to_m": 2072,
+   "a": [
+    45.79307,
+    6.93904
+   ],
+   "b": [
+    45.79852,
+    6.93988
+   ]
+  },
+  {
+   "name": "Arp",
+   "ref": null,
+   "type": "cable_car",
+   "seats": 15,
+   "bubble": null,
+   "status": "operating",
+   "m": 448,
+   "from_m": 2617,
+   "to_m": 2746,
+   "a": [
+    45.77314,
+    6.91108
+   ],
+   "b": [
+    45.77067,
+    6.91564
+   ]
+  },
+  {
+   "name": "Chiecco",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 284,
+   "from_m": 1680,
+   "to_m": 1753,
+   "a": [
+    45.78918,
+    6.94512
+   ],
+   "b": [
+    45.78799,
+    6.94189
+   ]
+  },
+  {
+   "name": "Tizaly",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 233,
+   "from_m": 1955,
+   "to_m": 1994,
+   "a": [
+    45.7912,
+    6.93016
+   ],
+   "b": [
+    45.78956,
+    6.92829
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 83,
+   "from_m": 1250,
+   "to_m": 1262,
+   "a": [
+    45.78879,
+    6.96039
+   ],
+   "b": [
+    45.78881,
+    6.95931
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 83,
+   "from_m": 1238,
+   "to_m": 1250,
+   "a": [
+    45.78888,
+    6.96148
+   ],
+   "b": [
+    45.78882,
+    6.96042
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 69,
+   "from_m": 1229,
+   "to_m": 1238,
+   "a": [
+    45.78899,
+    6.96239
+   ],
+   "b": [
+    45.78878,
+    6.96155
+   ]
+  },
+  {
+   "name": "Prato",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 65,
+   "from_m": 1899,
+   "to_m": 1904,
+   "a": [
+    45.80579,
+    6.94631
+   ],
+   "b": [
+    45.80576,
+    6.94715
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 55,
+   "from_m": 1701,
+   "to_m": 1708,
+   "a": [
+    45.79122,
+    6.94535
+   ],
+   "b": [
+    45.79129,
+    6.94464
+   ]
+  }
+ ],
+ "runs": [
+  "1 Gigante (intermediate)",
+  "10 Tzaly (easy)",
+  "11 Le Greye (intermediate)",
+  "12 Lavechon (intermediate)",
+  "13 Checrouit (intermediate)",
+  "14 Federica Brignone (ex Aretù) (intermediate)",
+  "15 Maison Vieille (easy)",
+  "16 Stadio Slalom (intermediate)",
+  "16b Stadio Slalom (intermediate)",
+  "17 Chiecco (easy)",
+  "18 Internazionale (intermediate)",
+  "19 Comba Moretta (intermediate)",
+  "2 Val Veny (easy)",
+  "20 Lazey (intermediate)",
+  "21 Youla (intermediate)",
+  "21/20 Raccordo (intermediate)",
+  "22 Courba (easy)",
+  "23 Des Eves (advanced)",
+  "24 Rocce Bianche (advanced)",
+  "25 Dolonne (intermediate)",
+  "27 Lassy (intermediate)",
+  "28 Variante Verde (easy)",
+  "29 Pista del Cervo (intermediate)",
+  "3 Chetif (easy)",
+  "30 Raccordo Piste Plan Checrouit (easy)",
+  "31 Canalino (intermediate)",
+  "4 Campetto Prato (easy)",
+  "5 Pista dell'orso (advanced)",
+  "6 Pra Neyron (easy)",
+  "7 Dzeleuna (intermediate)",
+  "8 Diretta (advanced)",
+  "8 Diretta (easy)",
+  "9 Diagonale Peindent (easy)",
+  "Arp nera (advanced)",
+  "Arp rossa (intermediate)",
+  "Chiecco (easy)",
+  "Raccordo Piste Plan Checrouit (easy)",
+  "Rocce Bianche (advanced)"
+ ]
+}

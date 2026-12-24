@@ -1,0 +1,66 @@
+{
+ "_about": "Buildings whose front was seen on photos (see data-sources/research/fr/out/valloire.json)",
+ "houses": [
+  {
+   "name": "Valmeinier 1800, residence on the snow front",
+   "lat": 45.17493,
+   "lon": 6.49443,
+   "floors": 5,
+   "wall": "#cda27c",
+   "roof": "gable",
+   "roofc": "#a39a8d",
+   "style": "balcony"
+  },
+  {
+   "name": "Valmeinier 1800, residence on the snow front, west part",
+   "lat": 45.17496,
+   "lon": 6.49411,
+   "floors": 4,
+   "wall": "#d2a984",
+   "roof": "gable",
+   "roofc": "#a39a8d",
+   "style": "balcony"
+  },
+  {
+   "name": "Valmeinier 1800, residence on the snow front, north part",
+   "lat": 45.17517,
+   "lon": 6.49423,
+   "floors": 5,
+   "wall": "#c99c74",
+   "roof": "gable",
+   "roofc": "#a39a8d",
+   "style": "balcony"
+  },
+  {
+   "name": "Valmeinier 1800, residence above the Jeux chair",
+   "lat": 45.17306,
+   "lon": 6.49645,
+   "floors": 7,
+   "wall": "#b99a7c",
+   "roof": "gable",
+   "roofc": "#8f877b",
+   "style": "balcony"
+  },
+  {
+   "name": "Valloire, Notre-Dame-de-l'Assomption",
+   "church": true,
+   "lat": 45.16533,
+   "lon": 6.42937,
+   "wall": "#d9b25f",
+   "roofc": "#8d8378",
+   "eaves": 11,
+   "pitch": 0.8,
+   "towers": [
+    {
+     "w": 6,
+     "h": 24,
+     "cap": "spire",
+     "caph": 9,
+     "capc": "#5b5f64",
+     "lat": 45.16547,
+     "lon": 6.42935
+    }
+   ]
+  }
+ ]
+}

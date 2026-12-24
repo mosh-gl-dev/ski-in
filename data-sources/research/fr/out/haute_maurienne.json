@@ -1,0 +1,267 @@
+{
+ "key": "haute_maurienne",
+ "status": "open",
+ "status_note": "Season 2026/27: Val Cenis 12 December 2026 to 16 April 2027, Aussois 12 December to 9 April, Valfréjus and La Norma 19 December to 9 April. Four separate ski areas: Val Cenis 125 km, Valfréjus 70 km, La Norma about 65 km, Aussois about 55 km",
+ "official_km": 315,
+ "official_lifts": null,
+ "map_errors": [
+  "Ramasse (45.28448,6.88267 - 45.26814,6.89868) is a combined lift since 2026: 6-seat chairs and 18 cabins on one rope (alti-mag.com). The file has no kind for it; the kind of the map (mixed_lift) is left as it is",
+  "The aerial photo is older than the Grand Coin chair of 2026 (45.27134,6.84876 - 45.26097,6.86028) and than the Vanoise Expérience footbridge and 23 m tower at the Replat des Canons (about 45.2713,6.8473)"
+ ],
+ "signature": [
+  "Forts de l'Esseillon: Fort Victor-Emmanuel 45.2119,6.7360, five or six long ochre stone barracks in steps down the edge of the Arc gorge (about 250 m long, parts up to 28 m high), grey lauze roofs; Fort Marie-Christine 45.2215,6.7348, hexagon of 44 m with a courtyard; Redoute Marie-Thérèse 45.20836,6.73561, horseshoe of 38 x 47 m, 9 m high, in a square dry moat",
+  "Monolithe de Sardières 45.24780,6.76827: single thin needle of ochre-yellow rock standing in the forest, 93 m high",
+  "Vanoise Expérience, Replat des Canons, about 45.2713,6.8473, 2042 m: footbridge of 126 m among the trees ending in a lookout tower of 23 m (2026)",
+  "La Canopée des Cimes 45.26017,6.93286, about 2800 m: round platform of 7.5 m on masts and cables over the edge",
+  "Lac du Mont-Cenis 45.23696,6.92602: large reservoir, 2 km south of the top of the pistes, and the dam 45.22435,6.95352",
+  "Notre-Dame du Charmaix 45.17802,6.65789: pilgrimage chapel built against the rock on a stone bridge over a gorge, below Valfréjus (about 18 m high)"
+ ],
+ "facts": [
+  {
+   "about": "Vieux Moulin",
+   "what": "Leitner gondola of 2018 (10 seats): black cabins with dark glass; bottom station with a glossy blue hood beside a brown-red clad hall, top station with a black hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tcd10-du-vieux-moulin-leitner-6837.html"
+  },
+  {
+   "about": "Val Cenis le Haut",
+   "what": "silver-grey cabins with a light blue and dark foot and the pink 'val cenis' logo; station clad in dark brown boards, light tin roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tcd6-10-de-val-cenis-le-haut-doppelmayr-145.html"
+  },
+  {
+   "about": "Arrondaz",
+   "what": "dark glass cabins with black frame, silver-grey foot and the name Valfréjus; stations clad in red-brown wood under a round dark roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tcd8-d-arrondaz-doppelmayr-3117.html"
+  },
+  {
+   "about": "Mélézet",
+   "what": "Doppelmayr gondola, 10 seats, dark grey cabins with dark glass and the pink La Norma logo; black glass-and-metal stations",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tcd10-du-melezet-doppelmayr-8263.html"
+  },
+  {
+   "about": "Ramasse",
+   "what": "2026: the six-seat chairlift of 2003 is turned into a combined lift, 18 cabins between the chairs",
+   "seen": "text",
+   "url": "https://www.alti-mag.com/en/travel-guide/whats-new-french-alps-ski-resorts-2026-2027"
+  },
+  {
+   "about": "Ramasse",
+   "what": "listed as out of service since 2026 in its old form (TSD6); bottom and top station of light wood with a glass gable (before the conversion)",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-de-la-ramasse-doppelmayr-4.html"
+  },
+  {
+   "about": "TSD6 Grand Coin",
+   "what": "new for 2026/27: six-seat detachable chair built partly from the Combe de l'Ours chair of Saint-Pierre-de-Chartreuse (2006-2023), in place of two drag lifts (Grand Coin and Lac)",
+   "seen": "text",
+   "url": "https://www.alti-mag.com/en/travel-guide/whats-new-french-alps-ski-resorts-2026-2027"
+  },
+  {
+   "about": "Grand Jeu",
+   "what": "no bubbles; light wood station with a round tin roof and the Aussois sign; chairs with red seats",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-du-grand-jeu-doppelmayr-6908.html"
+  },
+  {
+   "about": "Armoise",
+   "what": "no bubbles; red-brown wooden stations, dark roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-de-l-armoise-doppelmayr-351.html"
+  },
+  {
+   "about": "Turra",
+   "what": "no bubbles; light wooden lens-shaped stations with glass gable",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-de-la-turra-doppelmayr-2312.html"
+  },
+  {
+   "about": "Arcellins",
+   "what": "Leitner of 2016, black hoods",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-des-arcellins-leitner-6088.html"
+  },
+  {
+   "about": "Arcelle",
+   "what": "no bubbles; dark brown boards with pink letters, grey tin roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-de-l-arcelle-doppelmayr-1046.html"
+  },
+  {
+   "about": "Colomba",
+   "what": "no bubbles; dark stations with a green tin roof and pink letters",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-de-la-colomba-doppelmayr-3668.html"
+  },
+  {
+   "about": "Solert",
+   "what": "Poma six-seater, no bubbles",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-du-solert-poma-2.html"
+  },
+  {
+   "about": "Punta Bagna",
+   "what": "no bubbles; red-brown wooden stations",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-de-punta-bagna-doppelmayr-5903.html"
+  },
+  {
+   "about": "Envers du Col",
+   "what": "fixed six-seater with red seats, no hoods",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsf6-de-l-envers-du-col-poma-5913.html"
+  },
+  {
+   "about": "Roches Blanches",
+   "what": "rebuilt with second-hand Poma stations, dark hoods with black glass",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd4-des-roches-blanches-poma-9043.html"
+  },
+  {
+   "about": "Girarde",
+   "what": "bottom station inside an open timber hall with a gable roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd4-de-la-girarde-montaz-mautino-78.html"
+  },
+  {
+   "about": "Termignon, residence by the Girarde chair",
+   "what": "red-brown wooden front with balconies, 5 levels",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd4-de-la-girarde-montaz-mautino-78.html"
+  },
+  {
+   "about": "Repose",
+   "what": "dark grey hood with light wooden side boards and the La Norma signs",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd4-de-la-repose-poma-6061.html"
+  },
+  {
+   "about": "Valfréjus, residence with the blue roof by the Charmasson chair",
+   "what": "cream front, blue tin roof",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsf4-du-charmasson-skirail-6995.html"
+  },
+  {
+   "about": "Valfréjus",
+   "what": "tall chalet blocks, cream below and dark wood above, dark roofs",
+   "seen": "photo",
+   "url": "https://www.flickr.com/photos/76187282@N00/4243500879"
+  },
+  {
+   "about": "La Norma",
+   "what": "brown wooden chalet blocks round the green",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tcd10-du-melezet-doppelmayr-8263.html"
+  },
+  {
+   "about": "Aussois, ski pass and ski school chalet",
+   "what": "cream walls on a stone foot, open timber gable",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-du-grand-jeu-doppelmayr-6908.html"
+  },
+  {
+   "about": "Le Montana, Aussois",
+   "what": "brown wooden mountain restaurant beside the top of the Grand Jeu chair",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-du-grand-jeu-doppelmayr-6908.html"
+  },
+  {
+   "about": "Fort Victor-Emmanuel",
+   "what": "terraces of long ochre stone barracks with grey lauze roofs on the edge of the gorge",
+   "seen": "photo",
+   "url": "https://www.flickr.com/photos/37902992@N06/11320444825"
+  },
+  {
+   "about": "Fort Marie-Christine",
+   "what": "polygonal stone fort with a low roof, on a wooded knoll",
+   "seen": "photo",
+   "url": "https://www.flickr.com/photos/89308797@N00/2102961671"
+  },
+  {
+   "about": "Lanslebourg, the old church (Espace baroque)",
+   "what": "cream hall with brown lauze roof, stone tower with a tall stone spire",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/w/index.php?curid=16639405"
+  },
+  {
+   "about": "Lanslebourg",
+   "what": "main street: rendered houses in cream, grey and pink with wooden balconies; lauze roofs in the old quarter",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/w/index.php?curid=128696029"
+  },
+  {
+   "about": "Aussois, Notre-Dame de l'Assomption",
+   "what": "pale tower with a sharp spire over the grey roofs (the spire is covered with zinc: Mérimée)",
+   "seen": "photo",
+   "url": "https://www.flickr.com/photos/8364507@N06/46764688194"
+  },
+  {
+   "about": "La Canopée des Cimes",
+   "what": "round platform of 7.5 m on masts and cables at the top of the Met chair, about 2800 m",
+   "seen": "text",
+   "url": "https://www.valcenis.com/en/equipement/la-canopee-des-cimes-val-cenis/"
+  },
+  {
+   "about": "Vanoise Expérience",
+   "what": "footbridge of 126 m and a lookout tower of 23 m at the top of the Roches Blanches chair, opens 19 December 2026",
+   "seen": "text",
+   "url": "https://www.iloveski.org/fr/2026/10/23/val-cenis-vanoise-experience-passerelle/"
+  },
+  {
+   "about": "L'Escargot",
+   "what": "green piste of 10 km, 'the longest green run in Europe'",
+   "seen": "text",
+   "url": "https://www.valcenis.com/en/ski-et-glisse/le-domaine-alpin-de-val-cenis/"
+  },
+  {
+   "about": "La Ranôva",
+   "what": "mountain restaurant, position from its page and checked on the aerial",
+   "seen": "text",
+   "url": "https://www.valcenis.com/en/restauration/chalet-la-ranova-val-cenis-hiver/"
+  },
+  {
+   "about": "Chalet La Féma",
+   "what": "mountain restaurant, position from its page and checked on the aerial",
+   "seen": "text",
+   "url": "https://www.valcenis.com/en/restauration/chalet-la-fema-val-cenis/"
+  },
+  {
+   "about": "Augustin's Alpage",
+   "what": "mountain restaurant, position from its page and checked on the aerial",
+   "seen": "text",
+   "url": "https://www.valcenis.com/en/restauration/augustins-alpage-val-cenis-2/"
+  },
+  {
+   "about": "Rock'Fuge",
+   "what": "mountain restaurant, position from its page and checked on the aerial",
+   "seen": "text",
+   "url": "https://www.valcenis.com/en/restauration/rockfuge-val-cenis/"
+  },
+  {
+   "about": "Peyra Levrousa",
+   "what": "mountain restaurant, position from its page and checked on the aerial",
+   "seen": "text",
+   "url": "https://www.aussois.com/en/restauration/restaurant-daltitude-peyra-levrousa-aussois-hiver-2/"
+  },
+  {
+   "about": "Punta Bagna, le restaurant",
+   "what": "mountain restaurant, position from its page and checked on the aerial",
+   "seen": "text",
+   "url": "https://www.valfrejus.com/en/restauration/punta-bagna-restaurant-daltitude-valfrejus/"
+  },
+  {
+   "about": "L'Éterlou",
+   "what": "mountain restaurant, position from its page and checked on the aerial",
+   "seen": "text",
+   "url": "https://auvergnerhonealpes-tourisme.com/en/fiches/restaurant-daltitude-leterlou"
+  },
+  {
+   "about": "Monolithe de Sardières",
+   "what": "thin needle of ochre-yellow cargneule, 93 m high, in the forest of Plan Bois",
+   "seen": "text",
+   "url": "https://www.valcenis.com/en/patrimoine-naturel/le-monolithe-de-sardieres-val-cenis/"
+  }
+ ]
+}

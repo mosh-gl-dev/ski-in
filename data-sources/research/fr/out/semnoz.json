@@ -1,0 +1,74 @@
+{
+ "key": "semnoz",
+ "status": "open",
+ "status_note": "Season 2026/27 due to start on Saturday 19 December 2026 (closed on 16 December), planned to 28 March 2027. A ski stadium above Annecy with almost no beds at the slopes.",
+ "official_km": 23.2,
+ "official_lifts": 12,
+ "map_errors": [
+  "Covered beginners' carpet on the Bauges side is missing (aerial photo, 45.78073,6.10773 to 45.78117,6.10743)",
+  "The blue run Marmotte (from the top of the Panoramique to the Bauges car park) is missing",
+  "Official count is 12 lifts with carpets and rope tows, the map has 9"
+ ],
+ "signature": [
+  "Bare rounded summit meadow of the Crêt de Châtillon, 1699 m, 45.79844,6.1039, with the whole Mont Blanc chain in view",
+  "Belvédère: 6-seat chairs mixed with royal blue 10-seat cabins lettered SEMNOZ, from a low grey metal box 45.80278,6.09723 to 45.79691,6.10421",
+  "Oval dark green snow-making pond with a pale rim beside the top road, 45.79595,6.10152",
+  "Le 1407: A-frame chalet with a ribbed grey metal roof on a concrete terrace, 45.78208,6.10824, height about 7 m"
+ ],
+ "facts": [
+  {
+   "about": "Belvédère",
+   "what": "Poma 2018, 6-seat chairs and 10-seat cabins in royal blue with SEMNOZ in white; grey metal base station",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tscd6-10-du-belvedere-poma-7457.html"
+  },
+  {
+   "about": "Panoramique",
+   "what": "fixed 4-seat chair, Poma 2007, grey chairs, no bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsf4-panoramique-poma-3698.html"
+  },
+  {
+   "about": "Tapis Bauges",
+   "what": "covered carpet in the beginners' and sledging zone",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/station-le-semnoz-184.html"
+  },
+  {
+   "about": "Piste colours",
+   "what": "all colours of the dossier agree with the official map",
+   "seen": "photo",
+   "url": "https://www.semnoz.fr/plan-des-pistes-alpin-et-nordique-sans-couv/"
+  },
+  {
+   "about": "Season 2026/27",
+   "what": "opening planned on Saturday 19 December",
+   "seen": "text",
+   "url": "https://www.semnoz.fr/horaires/"
+  },
+  {
+   "about": "Season 2026/27",
+   "what": "23.2 km, 12 lifts, to 28 March 2027",
+   "seen": "text",
+   "url": "https://www.skiinfo.fr/alpes-du-nord/le-semnoz/station-de-ski"
+  },
+  {
+   "about": "Le 1407",
+   "what": "dark wood A-frame, ribbed grey metal roof",
+   "seen": "photo",
+   "url": "https://www.semnoz.fr/snack-chez-jp/"
+  },
+  {
+   "about": "Les Rochers Blancs",
+   "what": "hotel of 16 rooms with a panoramic terrace facing Mont Blanc",
+   "seen": "text",
+   "url": "https://www.semnoz.fr/les-rochers-blancs/"
+  },
+  {
+   "about": "Le Châtillon",
+   "what": "bar-restaurant at the foot of the slopes, Annecy side",
+   "seen": "photo",
+   "url": "https://www.semnoz.fr/le-chatillon/"
+  }
+ ]
+}

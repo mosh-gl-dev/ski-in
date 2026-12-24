@@ -1,0 +1,1446 @@
+{
+ "key": "dolomiti~fassa",
+ "id": "a6ffd91ce3b7",
+ "title": "fassa",
+ "he": "הדולומיטים (סלה רונדה – ואל גרדנה – קורטינה)",
+ "km": 653.1,
+ "also": [
+  "Sella Ronda (Val Gardena – Alta Badia – Val di Fassa – Arabba)",
+  "Alta Badia",
+  "Val Gardena",
+  "Val di Fassa",
+  "Belvedere - Col Rodella - Passo Pordoi",
+  "Arabba",
+  "Buffaure - Ciampac",
+  "Marmolada",
+  "Seiser Alm - Mont de Sëuc - Alpe di Siusi",
+  "Seiser Alm",
+  "Alpe di Siusi",
+  "Mont de Sëuc",
+  "Vigo di Fassa - Ciampedie",
+  "Carezza",
+  "Cortina d'Ampezzo",
+  "Cortina Tofane",
+  "Lagazuoi - 5 Torri",
+  "Cristallo - Faloria",
+  "Misurina",
+  "San Vito di Cadore",
+  "Ski Civetta",
+  "Alpe di Siusi – Seiser Alm",
+  "אלפה די סיוזי (סייזר אלם)",
+  "Ortisei",
+  "St. Ulrich",
+  "Siusi",
+  "Seis",
+  "Castelrotto",
+  "Kastelruth",
+  "Compatsch",
+  "Ski Civetta (Alleghe – Selva di Cadore – Val di Zoldo)",
+  "סקי צ'יבטה (אלגה – ואל די זולדו)",
+  "Alleghe",
+  "Selva di Cadore",
+  "Zoldo",
+  "Val di Zoldo",
+  "Pecol",
+  "Palafavera",
+  "Pescul",
+  "קארצה",
+  "Karersee",
+  "Welschnofen",
+  "Nova Levante",
+  "Passo Costalunga",
+  "Karerpass",
+  "Rosengarten",
+  "Cortina – Faloria – Cristallo",
+  "קורטינה ד'אמפצו – פלוריה-כריסטלו",
+  "Faloria",
+  "Cristallo",
+  "Rio Gere",
+  "Vigo di Fassa – Ciampedie (Catinaccio)",
+  "ויגו די פאסה – צ'מפדיה",
+  "Catinaccio",
+  "Pera di Fassa",
+  "Cadore"
+ ],
+ "villages": [
+  "Abtei-Badia",
+  "Corvara",
+  "San Ćiascian",
+  "Santa Cristina",
+  "Sëlva",
+  "Urtijëi",
+  "Canazei",
+  "Vigo di Fassa",
+  "Seis am Schlern",
+  "Auronzo di Cadore",
+  "Cortina d'Ampezzo",
+  "Zoldo Alto"
+ ],
+ "web": "https://www.altabadia.org/",
+ "middle": [
+  46.45942,
+  11.7169
+ ],
+ "heights_m": [
+  974.9,
+  3236.9
+ ],
+ "box": {
+  "south": 46.3957,
+  "north": 46.5317,
+  "west": 11.5458,
+  "east": 11.8443
+ },
+ "lifts": [
+  {
+   "name": "Tiers am Rosengarten - Frommeralm",
+   "ref": "400",
+   "type": "cable_car",
+   "seats": 60,
+   "bubble": null,
+   "status": "operating",
+   "m": 3599,
+   "from_m": 1750,
+   "to_m": 1129,
+   "a": [
+    46.44538,
+    11.58942
+   ],
+   "b": [
+    46.47078,
+    11.56039
+   ]
+  },
+  {
+   "name": "Welschnofen Laurin 1 - Nova Levante Laurino 1, Welschnofen Laurin 1, Nova Levante Laurino 1",
+   "ref": "401",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 3555,
+   "from_m": 1744,
+   "to_m": 1183,
+   "a": [
+    46.4442,
+    11.58883
+   ],
+   "b": [
+    46.43229,
+    11.54584
+   ]
+  },
+  {
+   "name": "Pradel - Rodella",
+   "ref": "155",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 2457,
+   "from_m": 1725,
+   "to_m": 2227,
+   "a": [
+    46.49237,
+    11.78104
+   ],
+   "b": [
+    46.50229,
+    11.7524
+   ]
+  },
+  {
+   "name": "Col Rodella",
+   "ref": null,
+   "type": "gondola",
+   "seats": 30,
+   "bubble": null,
+   "status": "operating",
+   "m": 2404,
+   "from_m": 1412,
+   "to_m": 2397,
+   "a": [
+    46.47449,
+    11.7467
+   ],
+   "b": [
+    46.49586,
+    11.75129
+   ]
+  },
+  {
+   "name": "Fodom (Vauz - Pordoi)",
+   "ref": "126",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 2248,
+   "from_m": 1854,
+   "to_m": 2230,
+   "a": [
+    46.48815,
+    11.84434
+   ],
+   "b": [
+    46.48799,
+    11.81501
+   ]
+  },
+  {
+   "name": "Tschein",
+   "ref": "404",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 2168,
+   "from_m": 1576,
+   "to_m": 1976,
+   "a": [
+    46.42198,
+    11.58684
+   ],
+   "b": [
+    46.43976,
+    11.59838
+   ]
+  },
+  {
+   "name": "FUF Alba - Col dei Rossi",
+   "ref": "130",
+   "type": "cable_car",
+   "seats": 100,
+   "bubble": null,
+   "status": "operating",
+   "m": 2105,
+   "from_m": 1494,
+   "to_m": 2370,
+   "a": [
+    46.45765,
+    11.78895
+   ],
+   "b": [
+    46.47429,
+    11.80197
+   ]
+  },
+  {
+   "name": "Paolina",
+   "ref": "411",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1933,
+   "from_m": 1633,
+   "to_m": 2128,
+   "a": [
+    46.40795,
+    11.59189
+   ],
+   "b": [
+    46.41568,
+    11.61445
+   ]
+  },
+  {
+   "name": "Pian Frataces - Gherdecia",
+   "ref": "105",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 1930,
+   "from_m": 1729,
+   "to_m": 2204,
+   "a": [
+    46.49065,
+    11.78294
+   ],
+   "b": [
+    46.48223,
+    11.80495
+   ]
+  },
+  {
+   "name": "Pozza - Buffaure",
+   "ref": "201",
+   "type": "gondola",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1890,
+   "from_m": 1344,
+   "to_m": 2065,
+   "a": [
+    46.42782,
+    11.69835
+   ],
+   "b": [
+    46.4307,
+    11.72262
+   ]
+  },
+  {
+   "name": "Orsa Maggiore",
+   "ref": "137",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1869,
+   "from_m": 2111,
+   "to_m": 2422,
+   "a": [
+    46.43931,
+    11.73504
+   ],
+   "b": [
+    46.43748,
+    11.75926
+   ]
+  },
+  {
+   "name": "Alba – Ciampac",
+   "ref": "131",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 1789,
+   "from_m": 1492,
+   "to_m": 2145,
+   "a": [
+    46.45794,
+    11.78869
+   ],
+   "b": [
+    46.4466,
+    11.77219
+   ]
+  },
+  {
+   "name": "Vajolet II",
+   "ref": "218",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1486,
+   "from_m": 1573,
+   "to_m": 1805,
+   "a": [
+    46.44325,
+    11.68151
+   ],
+   "b": [
+    46.43865,
+    11.66332
+   ]
+  },
+  {
+   "name": "Vigo - Catinaccio",
+   "ref": "211",
+   "type": "cable_car",
+   "seats": 100,
+   "bubble": null,
+   "status": "operating",
+   "m": 1411,
+   "from_m": 1423,
+   "to_m": 1986,
+   "a": [
+    46.42127,
+    11.6712
+   ],
+   "b": [
+    46.43326,
+    11.66529
+   ]
+  },
+  {
+   "name": "Furcela de Saslonch - Langkofelschartenbahn - Forcella del Sassolungo, Langkofelschartenbahn, Cabinovia Forcella del Sassolungo, Cablecar Furcela de Saslonch",
+   "ref": null,
+   "type": "gondola",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 1406,
+   "from_m": 2185,
+   "to_m": 2686,
+   "a": [
+    46.50889,
+    11.75593
+   ],
+   "b": [
+    46.51449,
+    11.73948
+   ]
+  },
+  {
+   "name": "Franzin",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": true,
+   "status": "operating",
+   "m": 1338,
+   "from_m": 1581,
+   "to_m": 1781,
+   "a": [
+    46.42253,
+    11.58756
+   ],
+   "b": [
+    46.41489,
+    11.60101
+   ]
+  },
+  {
+   "name": "Sass Pordoi",
+   "ref": "103",
+   "type": "cable_car",
+   "seats": 70,
+   "bubble": null,
+   "status": "operating",
+   "m": 1304,
+   "from_m": 2242,
+   "to_m": 2947,
+   "a": [
+    46.48873,
+    11.81059
+   ],
+   "b": [
+    46.50028,
+    11.80775
+   ]
+  },
+  {
+   "name": "Canazei - Pecol",
+   "ref": "101",
+   "type": "gondola",
+   "seats": 12,
+   "bubble": null,
+   "status": "operating",
+   "m": 1275,
+   "from_m": 1447,
+   "to_m": 1927,
+   "a": [
+    46.47436,
+    11.77479
+   ],
+   "b": [
+    46.48117,
+    11.78817
+   ]
+  },
+  {
+   "name": "Kristiania",
+   "ref": "106",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 1273,
+   "from_m": 2062,
+   "to_m": 2376,
+   "a": [
+    46.48519,
+    11.79555
+   ],
+   "b": [
+    46.47471,
+    11.8022
+   ]
+  },
+  {
+   "name": "Lezuo",
+   "ref": "124",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 1264,
+   "from_m": 2075,
+   "to_m": 2415,
+   "a": [
+    46.48661,
+    11.8251
+   ],
+   "b": [
+    46.47876,
+    11.81319
+   ]
+  },
+  {
+   "name": "Città dei Sassi",
+   "ref": "49",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1259,
+   "from_m": 2024,
+   "to_m": 2247,
+   "a": [
+    46.52337,
+    11.76468
+   ],
+   "b": [
+    46.51584,
+    11.7524
+   ]
+  },
+  {
+   "name": "Pecol - Col dei Rossi",
+   "ref": "102",
+   "type": "cable_car",
+   "seats": 80,
+   "bubble": null,
+   "status": "operating",
+   "m": 1236,
+   "from_m": 1923,
+   "to_m": 2374,
+   "a": [
+    46.48093,
+    11.78843
+   ],
+   "b": [
+    46.47469,
+    11.80176
+   ]
+  },
+  {
+   "name": "Hubertus",
+   "ref": "412",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 1226,
+   "from_m": 1637,
+   "to_m": 1761,
+   "a": [
+    46.40756,
+    11.59245
+   ],
+   "b": [
+    46.40317,
+    11.6071
+   ]
+  },
+  {
+   "name": "Toè",
+   "ref": "104",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 1198,
+   "from_m": 1930,
+   "to_m": 2267,
+   "a": [
+    46.48036,
+    11.78959
+   ],
+   "b": [
+    46.47732,
+    11.80457
+   ]
+  },
+  {
+   "name": "Sasso Levante",
+   "ref": "55",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1129,
+   "from_m": 2172,
+   "to_m": 2373,
+   "a": [
+    46.51016,
+    11.75717
+   ],
+   "b": [
+    46.50575,
+    11.7439
+   ]
+  },
+  {
+   "name": "Col de Valvacin",
+   "ref": "206",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 1120,
+   "from_m": 2060,
+   "to_m": 2358,
+   "a": [
+    46.42896,
+    11.72278
+   ],
+   "b": [
+    46.434,
+    11.73541
+   ]
+  },
+  {
+   "name": "Pra di Tori",
+   "ref": "414",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1082,
+   "from_m": 1755,
+   "to_m": 2048,
+   "a": [
+    46.40365,
+    11.60882
+   ],
+   "b": [
+    46.39565,
+    11.60083
+   ]
+  },
+  {
+   "name": "Vajolet I",
+   "ref": "217",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1068,
+   "from_m": 1318,
+   "to_m": 1578,
+   "a": [
+    46.43834,
+    11.69362
+   ],
+   "b": [
+    46.4429,
+    11.68138
+   ]
+  },
+  {
+   "name": "Norei - 5 Dita",
+   "ref": "153",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1015,
+   "from_m": 2125,
+   "to_m": 2378,
+   "a": [
+    46.50212,
+    11.75762
+   ],
+   "b": [
+    46.50461,
+    11.74488
+   ]
+  },
+  {
+   "name": "Gran Paradiso",
+   "ref": "50",
+   "type": "chair_lift",
+   "seats": 8,
+   "bubble": true,
+   "status": "operating",
+   "m": 1006,
+   "from_m": 2025,
+   "to_m": 2253,
+   "a": [
+    46.52488,
+    11.75897
+   ],
+   "b": [
+    46.51743,
+    11.75155
+   ]
+  },
+  {
+   "name": "Sella Brunech",
+   "ref": "132",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 992,
+   "from_m": 2141,
+   "to_m": 2316,
+   "a": [
+    46.44527,
+    11.77226
+   ],
+   "b": [
+    46.43891,
+    11.76321
+   ]
+  },
+  {
+   "name": "Sass Becè",
+   "ref": "107",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 942,
+   "from_m": 2148,
+   "to_m": 2423,
+   "a": [
+    46.48229,
+    11.80143
+   ],
+   "b": [
+    46.47827,
+    11.81225
+   ]
+  },
+  {
+   "name": "Aloch",
+   "ref": "205",
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 933,
+   "from_m": 1332,
+   "to_m": 1640,
+   "a": [
+    46.42898,
+    11.6944
+   ],
+   "b": [
+    46.42071,
+    11.69626
+   ]
+  },
+  {
+   "name": "König Laurin II - Re Laurino II, König Laurin II, Re Laurino II",
+   "ref": "403",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": false,
+   "status": "operating",
+   "m": 922,
+   "from_m": 1999,
+   "to_m": 2322,
+   "a": [
+    46.44133,
+    11.60008
+   ],
+   "b": [
+    46.44233,
+    11.61202
+   ]
+  },
+  {
+   "name": "König Laurin I - Re Laurino I, König Laurin I, Re Laurino I",
+   "ref": "402",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": false,
+   "status": "operating",
+   "m": 875,
+   "from_m": 1750,
+   "to_m": 1999,
+   "a": [
+    46.44403,
+    11.58936
+   ],
+   "b": [
+    46.44133,
+    11.60008
+   ]
+  },
+  {
+   "name": "Roseal - Giumela",
+   "ref": "136",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 863,
+   "from_m": 2187,
+   "to_m": 2435,
+   "a": [
+    46.44019,
+    11.76931
+   ],
+   "b": [
+    46.43634,
+    11.75954
+   ]
+  },
+  {
+   "name": "Pian Peccei - Pramartin",
+   "ref": "223",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 845,
+   "from_m": 1802,
+   "to_m": 2095,
+   "a": [
+    46.43886,
+    11.66264
+   ],
+   "b": [
+    46.43332,
+    11.6551
+   ]
+  },
+  {
+   "name": "Pudra",
+   "ref": "56",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 709,
+   "from_m": 1801,
+   "to_m": 1937,
+   "a": [
+    46.53168,
+    11.77442
+   ],
+   "b": [
+    46.52611,
+    11.77891
+   ]
+  },
+  {
+   "name": "Saletei (Maria)",
+   "ref": "125",
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": false,
+   "status": "operating",
+   "m": 708,
+   "from_m": 2088,
+   "to_m": 2234,
+   "a": [
+    46.48673,
+    11.82378
+   ],
+   "b": [
+    46.48778,
+    11.81466
+   ]
+  },
+  {
+   "name": "Salei",
+   "ref": "151",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 692,
+   "from_m": 2124,
+   "to_m": 2396,
+   "a": [
+    46.50159,
+    11.75779
+   ],
+   "b": [
+    46.49698,
+    11.75171
+   ]
+  },
+  {
+   "name": "Golf I",
+   "ref": "410",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 681,
+   "from_m": 1633,
+   "to_m": 1724,
+   "a": [
+    46.40844,
+    11.59143
+   ],
+   "b": [
+    46.41341,
+    11.5966
+   ]
+  },
+  {
+   "name": "Pala del Gheiger",
+   "ref": "207",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 661,
+   "from_m": 2110,
+   "to_m": 2329,
+   "a": [
+    46.43983,
+    11.73399
+   ],
+   "b": [
+    46.43392,
+    11.73324
+   ]
+  },
+  {
+   "name": "Belvedere",
+   "ref": "108",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 611,
+   "from_m": 2148,
+   "to_m": 2273,
+   "a": [
+    46.48217,
+    11.80131
+   ],
+   "b": [
+    46.4784,
+    11.80711
+   ]
+  },
+  {
+   "name": "Sasso di Rocca",
+   "ref": "134",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 560,
+   "from_m": 2188,
+   "to_m": 2310,
+   "a": [
+    46.43946,
+    11.76927
+   ],
+   "b": [
+    46.43445,
+    11.76988
+   ]
+  },
+  {
+   "name": "Sole",
+   "ref": "48",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 558,
+   "from_m": 1973,
+   "to_m": 2061,
+   "a": [
+    46.52289,
+    11.76884
+   ],
+   "b": [
+    46.52568,
+    11.76279
+   ]
+  },
+  {
+   "name": "Buffaure",
+   "ref": "202",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 530,
+   "from_m": 1935,
+   "to_m": 2119,
+   "a": [
+    46.43174,
+    11.71725
+   ],
+   "b": [
+    46.43223,
+    11.72412
+   ]
+  },
+  {
+   "name": "Rodella des Alpes",
+   "ref": "152",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 528,
+   "from_m": 2224,
+   "to_m": 2396,
+   "a": [
+    46.50171,
+    11.75273
+   ],
+   "b": [
+    46.49703,
+    11.75154
+   ]
+  },
+  {
+   "name": "Piz Seteur 2",
+   "ref": "46",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 521,
+   "from_m": 1995,
+   "to_m": 2100,
+   "a": [
+    46.52756,
+    11.76028
+   ],
+   "b": [
+    46.52293,
+    11.76121
+   ]
+  },
+  {
+   "name": "Ciavazes - Grohmann",
+   "ref": "154",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 518,
+   "from_m": 2208,
+   "to_m": 2322,
+   "a": [
+    46.50424,
+    11.75379
+   ],
+   "b": [
+    46.50529,
+    11.7472
+   ]
+  },
+  {
+   "name": "Le Pope",
+   "ref": "416",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 503,
+   "from_m": 1755,
+   "to_m": 1823,
+   "a": [
+    46.40329,
+    11.60895
+   ],
+   "b": [
+    46.39967,
+    11.60503
+   ]
+  },
+  {
+   "name": "Delle Baite",
+   "ref": "133",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 459,
+   "from_m": 2150,
+   "to_m": 2205,
+   "a": [
+    46.4461,
+    11.77019
+   ],
+   "b": [
+    46.44278,
+    11.76665
+   ]
+  },
+  {
+   "name": "Pian Peccei - Ciampedie",
+   "ref": "215",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 448,
+   "from_m": 1802,
+   "to_m": 1994,
+   "a": [
+    46.43816,
+    11.66346
+   ],
+   "b": [
+    46.43416,
+    11.66416
+   ]
+  },
+  {
+   "name": "Gonzaga",
+   "ref": "123",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 434,
+   "from_m": 2112,
+   "to_m": 2194,
+   "a": [
+    46.48532,
+    11.80059
+   ],
+   "b": [
+    46.48244,
+    11.8044
+   ]
+  },
+  {
+   "name": "Camp Scuola Ciampediè",
+   "ref": "212",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 380,
+   "from_m": 1949,
+   "to_m": 1997,
+   "a": [
+    46.43662,
+    11.66907
+   ],
+   "b": [
+    46.43375,
+    11.66639
+   ]
+  },
+  {
+   "name": "Golf II",
+   "ref": "417",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 240,
+   "from_m": 1633,
+   "to_m": 1656,
+   "a": [
+    46.40844,
+    11.59143
+   ],
+   "b": [
+    46.41015,
+    11.59334
+   ]
+  },
+  {
+   "name": "Gabia",
+   "ref": "156",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 185,
+   "from_m": 2289,
+   "to_m": 2329,
+   "a": [
+    46.50117,
+    11.74512
+   ],
+   "b": [
+    46.50105,
+    11.74753
+   ]
+  },
+  {
+   "name": "Avisio",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 163,
+   "from_m": 1440,
+   "to_m": 1473,
+   "a": [
+    46.47449,
+    11.76926
+   ],
+   "b": [
+    46.47341,
+    11.76784
+   ]
+  },
+  {
+   "name": "Nani Lift",
+   "ref": "401",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 148,
+   "from_m": 1753,
+   "to_m": 1775,
+   "a": [
+    46.44467,
+    11.58933
+   ],
+   "b": [
+    46.44527,
+    11.59105
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 122,
+   "from_m": 2043,
+   "to_m": 2060,
+   "a": [
+    46.42968,
+    11.7213
+   ],
+   "b": [
+    46.429,
+    11.72254
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 63,
+   "from_m": 2050,
+   "to_m": 2059,
+   "a": [
+    46.42962,
+    11.72254
+   ],
+   "b": [
+    46.42907,
+    11.72271
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 42,
+   "from_m": 1440,
+   "to_m": 1448,
+   "a": [
+    46.47443,
+    11.76927
+   ],
+   "b": [
+    46.47414,
+    11.76891
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 32,
+   "from_m": 1754,
+   "to_m": 1756,
+   "a": [
+    46.40309,
+    11.6094
+   ],
+   "b": [
+    46.40335,
+    11.60961
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 28,
+   "from_m": 1759,
+   "to_m": 1762,
+   "a": [
+    46.40354,
+    11.60772
+   ],
+   "b": [
+    46.40354,
+    11.60735
+   ]
+  }
+ ],
+ "runs": [
+  "1 Boè (intermediate)",
+  "1 Coldai (easy)",
+  "1 Collegamento Carpazza (intermediate)",
+  "1 Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, Coldai (intermediate)",
+  "1 Gebirgsjäger - Grande Guerra CW, Gebirgsjäger-Skitour im Uhrzeigersinn, First World War ski tour clockwise, Grande Guerra in senso orario, Coldai (intermediate)",
+  "1 Salere (intermediate)",
+  "1 Sass Becé (intermediate)",
+  "1 Sellaronda Arancione, Sellaronda orange, Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, Boé (intermediate)",
+  "1 Sellaronda Arancione, Sellaronda orange, Salere (intermediate)",
+  "1 Sellaronda Arancione, Sellaronda orange, Sass Becè (intermediate)",
+  "1 Sellaronda Arancione, Sellaronda orange, Sellaronda Verde, Sellaronda grün, Boé (easy)",
+  "1 Sellaronda Verde, Sellaronda grün, Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, Boé (intermediate)",
+  "1 Sellaronda Verde, Sellaronda grün, Gebirgsjäger - Grande Guerra CW, Gebirgsjäger-Skitour im Uhrzeigersinn, First World War ski tour clockwise, Grande Guerra in senso orario, Boè (intermediate)",
+  "1 Sellaronda Verde, Sellaronda grün, Sass Becè (intermediate)",
+  "1 Spitzbühl 1 (intermediate)",
+  "1 Super8, Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, Armentarola (intermediate)",
+  "1 Super8, Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, Gebirgsjäger - Grande Guerra CW, Gebirgsjäger-Skitour im Uhrzeigersinn, First World War ski tour clockwise, Grande Guerra in senso orario, Armentarola (intermediate)",
+  "1 Thöni (easy)",
+  "1 Thöni (intermediate)",
+  "1 Vallon (advanced)",
+  "1 Vallon, Collegamento Boè - Vallon (easy)",
+  "10 Belamont 1 (easy)",
+  "10 Biok - Saraghes (easy)",
+  "10 Ciampac (advanced)",
+  "10 Fermeda 2 (intermediate)",
+  "10 Laurin - Paradiso (easy)",
+  "10 Potor (easy)",
+  "10 Super8, Gebirgsjäger - Grande Guerra CW, Gebirgsjäger-Skitour im Uhrzeigersinn, First World War ski tour clockwise, Grande Guerra in senso orario, Potor (easy)",
+  "10A Ciampai - n.10 (easy)",
+  "11 3-Tre (advanced)",
+  "11 3-Tre (intermediate)",
+  "11 3-Tre variante Agonistica (intermediate)",
+  "11 Belamont 2 (intermediate)",
+  "11 Bis Mortic (intermediate)",
+  "11 Cinque Torri (intermediate)",
+  "11 Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, Piz Sorega B (easy)",
+  "11 Gebirgsjäger - Grande Guerra CW, Gebirgsjäger-Skitour im Uhrzeigersinn, First World War ski tour clockwise, Grande Guerra in senso orario, Piz Sorega B (easy)",
+  "11 Gherdënia Ronda Express - Gardena Ronda Express, Gardena Ronda Express (None)",
+  "11 Piz Sorega B (easy)",
+  "11 Rodella 3 / Tre (intermediate)",
+  "11 Sella Brunech (intermediate)",
+  "11 Sellaronda Arancione, Sellaronda orange, Portados (intermediate)",
+  "11 Sellaronda Verde, Sellaronda grün, 3-Tre (intermediate)",
+  "12 Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, Fernazza (easy)",
+  "12 Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, Gebirgsjäger - Grande Guerra CW, Gebirgsjäger-Skitour im Uhrzeigersinn, First World War ski tour clockwise, Grande Guerra in senso orario, Fernazza (easy)",
+  "12 Gebirgsjäger - Grande Guerra CW, Gebirgsjäger-Skitour im Uhrzeigersinn, First World War ski tour clockwise, Grande Guerra in senso orario, Fernazza (easy)",
+  "12 Orsa Maggiore (intermediate)",
+  "12 Piz Sorega A (intermediate)",
+  "12 Potor (intermediate)",
+  "12 Rodella (intermediate)",
+  "12 Scoiattoli (intermediate)",
+  "13 Biok (easy)",
+  "13 Cinque Dita (intermediate)",
+  "13 Civetta (intermediate)",
+  "13 Panorama 13 (intermediate)",
+  "13 Sellaronda Verde, Sellaronda grün, Cinque Dita (intermediate)",
+  "13 Variante Ornella (advanced)",
+  "13a Sasso di Rocca 1 (intermediate)",
+  "13b Sasso di Rocca 2 (intermediate)",
+  "14 Azzurra (easy)",
+  "14 Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, La Brancia 14 (easy)",
+  "14 Gebirgsjäger - Grande Guerra CW, Gebirgsjäger-Skitour im Uhrzeigersinn, First World War ski tour clockwise, Grande Guerra in senso orario, La Brancia 14 (easy)",
+  "14 La Brancia 14 (easy)",
+  "14 Lino Lacedelli (intermediate)",
+  "14 Panorama 14 (easy)",
+  "14 Salei (intermediate)",
+  "14 Sellaronda Arancione, Sellaronda orange, Raccordo Salere - Alpenrose (intermediate)",
+  "14a Roseal (intermediate)",
+  "14b Variante Roseal (advanced)",
+  "14c Roseal 2 (intermediate)",
+  "15 Delle Baite (easy)",
+  "15 Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, Gebirgsjäger - Grande Guerra CW, Gebirgsjäger-Skitour im Uhrzeigersinn, First World War ski tour clockwise, Grande Guerra in senso orario (easy)",
+  "15 Gebirgsjäger - Grande Guerra CW, Gebirgsjäger-Skitour im Uhrzeigersinn, First World War ski tour clockwise, Grande Guerra in senso orario (easy)",
+  "15 Grohmann (intermediate)",
+  "15 Panorama - Laurin (intermediate)",
+  "15 Roa Bianca (easy)",
+  "15 Roby - Bamby (easy)",
+  "15A La Brancia 15 (easy)",
+  "16 Panorama - Paradiso (easy)",
+  "16A Bamby 1 (intermediate)",
+  "16B Bamby 2 (intermediate)",
+  "17 Altin (intermediate)",
+  "17 Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, Gran Risa (advanced)",
+  "17 Paradiso (easy)",
+  "18 Campo Scuola Mariaz (novice)",
+  "18 Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, Pre dai Corf (easy)",
+  "18 Streda Rezia, Rezia-Straße, Via Rezia (None)",
+  "19 Coston del Falco (easy)",
+  "19 Punta d'Oro 1 (intermediate)",
+  "19 Roby (easy)",
+  "1A Crep de Mont - Boè (easy)",
+  "1a Buffaure Panorama (intermediate)",
+  "1a Rientro Buffaure (intermediate)",
+  "1b Variante Marmotte (intermediate)",
+  "1b Vulcano (advanced)",
+  "2 Belvedere (easy)",
+  "2 Boè - Crep de Mont (intermediate)",
+  "2 Crep de Mont (easy)",
+  "2 Gebirgsjäger - Grande Guerra CW, Gebirgsjäger-Skitour im Uhrzeigersinn, First World War ski tour clockwise, Grande Guerra in senso orario, Rientro (intermediate)",
+  "2 Lagazuoi (intermediate)",
+  "2 Rientro (advanced)",
+  "2 Rientro (intermediate)",
+  "2 Spitzbühl 2 (intermediate)",
+  "2 Super8, Gebirgsjäger - Grande Guerra CW, Gebirgsjäger-Skitour im Uhrzeigersinn, First World War ski tour clockwise, Grande Guerra in senso orario, Collegamento Lagazuoi - Col Gallina (easy)",
+  "2 Super8, Gebirgsjäger - Grande Guerra CW, Gebirgsjäger-Skitour im Uhrzeigersinn, First World War ski tour clockwise, Grande Guerra in senso orario, Lagazuoi (intermediate)",
+  "2 Tomba (advanced)",
+  "2 Vernel (intermediate)",
+  "20 (easy)",
+  "20 Braia Fraida - Roby (easy)",
+  "20 König Laurin (easy)",
+  "20 König Laurin - 20 Re Laurino, 20 König Laurin, 20 Re Laurino (advanced)",
+  "20 König Laurin - 20 Re Laurino, 20 König Laurin, 20 Re Laurino (intermediate)",
+  "20 Punta d'Oro 2 (intermediate)",
+  "21 Burz (advanced)",
+  "21 Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, 21: Salere (intermediate)",
+  "21 Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, Salere (intermediate)",
+  "21 Incisa (easy)",
+  "21 Laurin II (advanced)",
+  "21 Laurin II (intermediate)",
+  "21 Olympia (easy)",
+  "21 Olympia Pocol (easy)",
+  "21A Seggiovia Pralongià (intermediate)",
+  "21B Pralongiá  - Punta Trieste (easy)",
+  "21B Seggiovia Pralongiá (easy)",
+  "22 Avoie (easy)",
+  "22 Boe - Campolongo (intermediate)",
+  "22 Frommer (easy)",
+  "22 Frommer (intermediate)",
+  "22 Le Ciaune (easy)",
+  "22 Prati (easy)",
+  "22 Sellaronda Arancione, Sellaronda orange, Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, Boe - Campolongo (intermediate)",
+  "22 Sellaronda Verde, Sellaronda grün, Gebirgsjäger - Grande Guerra CW, Gebirgsjäger-Skitour im Uhrzeigersinn, First World War ski tour clockwise, Grande Guerra in senso orario, Avoie (easy)",
+  "22 Variante Frommer (intermediate)",
+  "22A Costoratta (intermediate)",
+  "22A Sellaronda Arancione, Sellaronda orange, Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, Costoratta (intermediate)",
+  "23 Fertazza (intermediate)",
+  "23 Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, La Fraina (intermediate)",
+  "23 Gebirgsjäger - Grande Guerra CW, Gebirgsjäger-Skitour im Uhrzeigersinn, First World War ski tour clockwise, Grande Guerra in senso orario, Fertazza (intermediate)",
+  "23 Monte Coronelle (easy)",
+  "23 Monte Coronelle (intermediate)",
+  "23 Rosà (easy)",
+  "23 Variante Avoie (easy)",
+  "23 Variante Monte Coronelle (easy)",
+  "24 Bamby (easy)",
+  "24 Col Fioret (easy)",
+  "24 Laurin I (easy)",
+  "24 Laurin I (novice)",
+  "24 Savinè (intermediate)",
+  "24 Sellaronda Arancione, Sellaronda orange, Gebirgsjäger - Grande Guerra CCW, Gebirgsjäger-Skitour entgegen dem Uhrzeigersinn, First World War ski tour counterclockwise, Grande Guerra in senso antiorario, Savinè (intermediate)",
+  "24 Sellaronda Arancione, Sellaronda orange, Savinè (intermediate)"
+ ],
+ "fragment_of": "Dolomiti (Sella Ronda – Val Gardena – Alta Badia – Cortina – Civetta)"
+}

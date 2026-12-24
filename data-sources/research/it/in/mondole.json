@@ -1,0 +1,902 @@
+{
+ "key": "mondole",
+ "id": "c7b5a26cb1b6",
+ "title": "Mondolè – Lurisia – San Giacomo di Roburent",
+ "he": "מונדולה – לוריזיה – סן ג'קומו",
+ "km": 137.7,
+ "also": [
+  "Artesina – Frabosa Soprana – Prato Nevoso",
+  "Lurisia Monte Pigna",
+  "Sangiacomo Cardini",
+  "Saint Grée di Viola",
+  "Garessio 2000",
+  "Mondolè Ski (Prato Nevoso – Artesina – Frabosa Soprana)",
+  "מונדולה סקי (פראטו נבוזו – ארטזינה)",
+  "Mondolè",
+  "Mondole Ski",
+  "Frabosa Sottana"
+ ],
+ "villages": [
+  "Frabosa Sottana"
+ ],
+ "web": "https://www.artesina.it/",
+ "middle": [
+  44.24357,
+  7.82558
+ ],
+ "heights_m": [
+  787.6,
+  2091.3
+ ],
+ "box": {
+  "south": 44.2003,
+  "north": 44.2868,
+  "west": 7.6936,
+  "east": 7.9575
+ },
+ "lifts": [
+  {
+   "name": "Monte Pigna",
+   "ref": null,
+   "type": "gondola",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 2098,
+   "from_m": 830,
+   "to_m": 1504,
+   "a": [
+    44.28525,
+    7.70189
+   ],
+   "b": [
+    44.26677,
+    7.70697
+   ]
+  },
+  {
+   "name": "F5 Monte Moro",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 1,
+   "bubble": false,
+   "status": "operating",
+   "m": 2022,
+   "from_m": 882,
+   "to_m": 1672,
+   "a": [
+    44.28445,
+    7.80685
+   ],
+   "b": [
+    44.26949,
+    7.79248
+   ]
+  },
+  {
+   "name": "Monte Alpet",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1786,
+   "from_m": 974,
+   "to_m": 1606,
+   "a": [
+    44.27282,
+    7.89332
+   ],
+   "b": [
+    44.26134,
+    7.87766
+   ]
+  },
+  {
+   "name": "Mondolè",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 1452,
+   "from_m": 1549,
+   "to_m": 1961,
+   "a": [
+    44.24028,
+    7.75038
+   ],
+   "b": [
+    44.22911,
+    7.741
+   ]
+  },
+  {
+   "name": "Telecabina “La Rossa”",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 1423,
+   "from_m": 1550,
+   "to_m": 1921,
+   "a": [
+    44.24424,
+    7.78549
+   ],
+   "b": [
+    44.23167,
+    7.78222
+   ]
+  },
+  {
+   "name": "La Turra",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1412,
+   "from_m": 1746,
+   "to_m": 2079,
+   "a": [
+    44.24395,
+    7.74041
+   ],
+   "b": [
+    44.23151,
+    7.73699
+   ]
+  },
+  {
+   "name": "Rocche Giardina",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1395,
+   "from_m": 1585,
+   "to_m": 1934,
+   "a": [
+    44.2396,
+    7.75526
+   ],
+   "b": [
+    44.22887,
+    7.76429
+   ]
+  },
+  {
+   "name": "Rastello",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1367,
+   "from_m": 804,
+   "to_m": 1421,
+   "a": [
+    44.2673,
+    7.73641
+   ],
+   "b": [
+    44.25622,
+    7.74379
+   ]
+  },
+  {
+   "name": "Malanotte",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1301,
+   "from_m": 1361,
+   "to_m": 1735,
+   "a": [
+    44.26645,
+    7.80678
+   ],
+   "b": [
+    44.25881,
+    7.79443
+   ]
+  },
+  {
+   "name": "Pian del Bal",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1297,
+   "from_m": 1053,
+   "to_m": 1589,
+   "a": [
+    44.27496,
+    7.95476
+   ],
+   "b": [
+    44.2634,
+    7.95272
+   ]
+  },
+  {
+   "name": "Burrino",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1235,
+   "from_m": 978,
+   "to_m": 1361,
+   "a": [
+    44.27674,
+    7.81379
+   ],
+   "b": [
+    44.26676,
+    7.80704
+   ]
+  },
+  {
+   "name": "Mirafiori",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1204,
+   "from_m": 1310,
+   "to_m": 1673,
+   "a": [
+    44.2467,
+    7.75637
+   ],
+   "b": [
+    44.23639,
+    7.75184
+   ]
+  },
+  {
+   "name": "Borrello",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1177,
+   "from_m": 1416,
+   "to_m": 1752,
+   "a": [
+    44.2564,
+    7.74443
+   ],
+   "b": [
+    44.24614,
+    7.74084
+   ]
+  },
+  {
+   "name": "Trucca Turra",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 1129,
+   "from_m": 1310,
+   "to_m": 1753,
+   "a": [
+    44.24665,
+    7.75562
+   ],
+   "b": [
+    44.2462,
+    7.74148
+   ]
+  },
+  {
+   "name": "Prel",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1115,
+   "from_m": 1734,
+   "to_m": 1673,
+   "a": [
+    44.25846,
+    7.79412
+   ],
+   "b": [
+    44.24855,
+    7.79213
+   ]
+  },
+  {
+   "name": "Blu",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 8,
+   "bubble": true,
+   "status": "operating",
+   "m": 1055,
+   "from_m": 1465,
+   "to_m": 1688,
+   "a": [
+    44.25435,
+    7.78185
+   ],
+   "b": [
+    44.24802,
+    7.79169
+   ]
+  },
+  {
+   "name": "Colletto",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 918,
+   "from_m": 1380,
+   "to_m": 1625,
+   "a": [
+    44.24657,
+    7.75863
+   ],
+   "b": [
+    44.24195,
+    7.76816
+   ]
+  },
+  {
+   "name": "Caudano",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 890,
+   "from_m": 1550,
+   "to_m": 1814,
+   "a": [
+    44.24416,
+    7.78588
+   ],
+   "b": [
+    44.24086,
+    7.79604
+   ]
+  },
+  {
+   "name": "Genzianella",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 861,
+   "from_m": 1508,
+   "to_m": 1754,
+   "a": [
+    44.26602,
+    7.70702
+   ],
+   "b": [
+    44.259,
+    7.70249
+   ]
+  },
+  {
+   "name": "F6 Paskireaux Doppia",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 833,
+   "from_m": 888,
+   "to_m": 1072,
+   "a": [
+    44.28416,
+    7.80672
+   ],
+   "b": [
+    44.27798,
+    7.80081
+   ]
+  },
+  {
+   "name": "Pianea",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 676,
+   "from_m": 1359,
+   "to_m": 1569,
+   "a": [
+    44.27002,
+    7.87675
+   ],
+   "b": [
+    44.26396,
+    7.87615
+   ]
+  },
+  {
+   "name": "Vallone",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 632,
+   "from_m": 1546,
+   "to_m": 1738,
+   "a": [
+    44.26223,
+    7.94959
+   ],
+   "b": [
+    44.25687,
+    7.95217
+   ]
+  },
+  {
+   "name": "Betulla",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 623,
+   "from_m": 1258,
+   "to_m": 1509,
+   "a": [
+    44.27233,
+    7.70573
+   ],
+   "b": [
+    44.26683,
+    7.70726
+   ]
+  },
+  {
+   "name": "Cima Durand",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 591,
+   "from_m": 1932,
+   "to_m": 2076,
+   "a": [
+    44.22801,
+    7.74141
+   ],
+   "b": [
+    44.23105,
+    7.73532
+   ]
+  },
+  {
+   "name": "Alpet",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 589,
+   "from_m": 1170,
+   "to_m": 1377,
+   "a": [
+    44.27366,
+    7.88123
+   ],
+   "b": [
+    44.26917,
+    7.87732
+   ]
+  },
+  {
+   "name": "Cronista",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 528,
+   "from_m": 1493,
+   "to_m": 1606,
+   "a": [
+    44.26376,
+    7.87237
+   ],
+   "b": [
+    44.26089,
+    7.87765
+   ]
+  },
+  {
+   "name": "Margherita",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 338,
+   "from_m": 1457,
+   "to_m": 1509,
+   "a": [
+    44.26836,
+    7.71083
+   ],
+   "b": [
+    44.26672,
+    7.70726
+   ]
+  },
+  {
+   "name": "Campetto Baby",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 217,
+   "from_m": 899,
+   "to_m": 937,
+   "a": [
+    44.28392,
+    7.80611
+   ],
+   "b": [
+    44.2824,
+    7.8044
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 163,
+   "from_m": 2074,
+   "to_m": 2091,
+   "a": [
+    44.23125,
+    7.73545
+   ],
+   "b": [
+    44.23115,
+    7.73341
+   ]
+  },
+  {
+   "name": "Mongrosso Baby",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 124,
+   "from_m": 967,
+   "to_m": 989,
+   "a": [
+    44.27716,
+    7.81486
+   ],
+   "b": [
+    44.27609,
+    7.81439
+   ]
+  },
+  {
+   "name": "Costabella",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": true,
+   "status": "operating",
+   "m": 122,
+   "from_m": 1389,
+   "to_m": 1412,
+   "a": [
+    44.24713,
+    7.7598
+   ],
+   "b": [
+    44.24639,
+    7.76094
+   ]
+  },
+  {
+   "name": "Arlecchino",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 106,
+   "from_m": 1469,
+   "to_m": 1481,
+   "a": [
+    44.25458,
+    7.78182
+   ],
+   "b": [
+    44.25417,
+    7.78302
+   ]
+  },
+  {
+   "name": "Arlecchino 2",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 104,
+   "from_m": 1481,
+   "to_m": 1495,
+   "a": [
+    44.25411,
+    7.78322
+   ],
+   "b": [
+    44.25387,
+    7.78448
+   ]
+  },
+  {
+   "name": "Baby 2",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 96,
+   "from_m": 1596,
+   "to_m": 1612,
+   "a": [
+    44.26285,
+    7.95267
+   ],
+   "b": [
+    44.262,
+    7.95244
+   ]
+  },
+  {
+   "name": "Pratolandia 1",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 82,
+   "from_m": 1461,
+   "to_m": 1470,
+   "a": [
+    44.25551,
+    7.78044
+   ],
+   "b": [
+    44.25558,
+    7.78147
+   ]
+  },
+  {
+   "name": "Campo Scuola",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 71,
+   "from_m": 1510,
+   "to_m": 1504,
+   "a": [
+    44.26668,
+    7.70748
+   ],
+   "b": [
+    44.26609,
+    7.70781
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 69,
+   "from_m": 788,
+   "to_m": 795,
+   "a": [
+    44.26856,
+    7.73746
+   ],
+   "b": [
+    44.26795,
+    7.73731
+   ]
+  },
+  {
+   "name": "Baby 1",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 67,
+   "from_m": 1067,
+   "to_m": 1080,
+   "a": [
+    44.27475,
+    7.95644
+   ],
+   "b": [
+    44.2742,
+    7.95679
+   ]
+  },
+  {
+   "name": "Alpet kids",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 62,
+   "from_m": 1596,
+   "to_m": 1603,
+   "a": [
+    44.26206,
+    7.87723
+   ],
+   "b": [
+    44.26152,
+    7.87747
+   ]
+  },
+  {
+   "name": "Giocomondo",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 34,
+   "from_m": 1375,
+   "to_m": 1379,
+   "a": [
+    44.24746,
+    7.75878
+   ],
+   "b": [
+    44.24732,
+    7.75915
+   ]
+  }
+ ],
+ "runs": [
+  "1 Prel (easy)",
+  "10 Alpet (intermediate)",
+  "10 Alpet, 10 Alpet (intermediate)",
+  "11 Alpet bis (easy)",
+  "13 Costa Losera (intermediate)",
+  "14 9 Variante Sape (easy)",
+  "14 Gavo (intermediate)",
+  "15 Rocche Giardina (intermediate)",
+  "16 Colletto (easy)",
+  "17 Primavera (easy)",
+  "17bis Colletto delle Fate (easy)",
+  "18 Gaviot (easy)",
+  "19 21 Poglolia Fis (intermediate)",
+  "19 Mirafiori (intermediate)",
+  "1b 1bis Plateau (easy)",
+  "1bis Plateau (easy)",
+  "2 Arfel (easy)",
+  "2 Arfel (intermediate)",
+  "20 Poglolia (intermediate)",
+  "21 Poglolia Fis (easy)",
+  "22 Libera Fis (advanced)",
+  "23 Canalone (intermediate)",
+  "24 Maudagna (intermediate)",
+  "25 Cima Durand Nord (intermediate)",
+  "26 Cima Durand Sud (intermediate)",
+  "27 Turra Panoramica (easy)",
+  "27 Turra Panoramica (intermediate)",
+  "28 Turra Standard (easy)",
+  "29 Turra Ellero (intermediate)",
+  "3 Caudano (easy)",
+  "3 Caudano (intermediate)",
+  "30 Selletta (intermediate)",
+  "31 Borrello (advanced)",
+  "31 Borrello (intermediate)",
+  "3b Tre bis (advanced)",
+  "3bis (advanced)",
+  "3ter Training (intermediate)",
+  "4 Genzianella (easy)",
+  "4 Lungaserra (intermediate)",
+  "5 Azzurra (easy)",
+  "5b Gorghi (easy)",
+  "6 (easy)",
+  "6 6 (intermediate)",
+  "6 7 Seirasso (advanced)",
+  "6 7bis (advanced)",
+  "6 Artesinera (intermediate)",
+  "6b (easy)",
+  "6b 6bis Balma (easy)",
+  "6ter Ontano (easy)",
+  "7 Seirasso (advanced)",
+  "9 Variante Sape (easy)",
+  "A15 (easy)",
+  "A19 (intermediate)",
+  "A21bis (easy)",
+  "A23 Rastello (intermediate)",
+  "A25 (intermediate)",
+  "Abetaia (easy)",
+  "Alpet kids (novice)",
+  "Arlecchino (easy)",
+  "Bric (freeride)",
+  "Butau (advanced)",
+  "Canalone (easy)",
+  "Caudano (easy)",
+  "Ciandre' - Frabosa (easy)",
+  "Collegamento Moro-Malanotte (intermediate)",
+  "Cronista (easy)",
+  "Diretta (freeride)",
+  "Due Muri (advanced)",
+  "Durelli (advanced)",
+  "Elettrica (intermediate)",
+  "F9 Lanza Villa (intermediate)",
+  "Fo Gros (intermediate)",
+  "Gialeto (advanced)",
+  "Giassetti A (freeride)",
+  "Giassetti B (freeride)",
+  "Jimi Hendrix (None)",
+  "Lac du Lec (easy)",
+  "Larici (freeride)",
+  "Liset (intermediate)",
+  "Lungaserra (intermediate)",
+  "Margherita Assili (novice)",
+  "Margherita Ellero (novice)",
+  "Monte Moro (intermediate)",
+  "Mozzi (advanced)",
+  "Mussiglione A (freeride)",
+  "Mussiglione B (freeride)",
+  "Panoramica (easy)",
+  "Pian Brun (intermediate)",
+  "Pianea (intermediate)",
+  "Pineta (intermediate)",
+  "Praietto (freeride)",
+  "Primo Sole (freeride)",
+  "Raccordo Due Muri (easy)",
+  "Raccordo Mozzi (easy)",
+  "Raccordo Zig Zag (intermediate)",
+  "Rocce Bianche (freeride)",
+  "Slalom (intermediate)",
+  "Speciale (advanced)",
+  "Variante Liset (intermediate)",
+  "Zig Zag (intermediate)",
+  "f7 (intermediate)"
+ ]
+}

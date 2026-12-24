@@ -1,0 +1,503 @@
+{
+ "key": "sibillini",
+ "id": "fd8bf9b7994c",
+ "title": "Monti Sibillini (Frontignano – Bolognola – Sarnano)",
+ "he": "מונטי סיביליני (פרונטיניאנו – בולוניולה – סרנאנו)",
+ "km": 37.8,
+ "also": [
+  "Area Sciistica Ussita Frontignano",
+  "Monte Prata",
+  "Bolognola",
+  "Sarnano - Sassotetto",
+  "Frontignano (Ussita)",
+  "Ussita",
+  "Monti Sibillini",
+  "Ussita - Frontignano"
+ ],
+ "villages": [],
+ "web": "https://www.frontignano360.it/",
+ "middle": [
+  42.94013,
+  13.20343
+ ],
+ "heights_m": [
+  1257.1,
+  1965.2
+ ],
+ "box": {
+  "south": 42.8684,
+  "north": 43.0118,
+  "west": 13.1583,
+  "east": 13.2486
+ },
+ "lifts": [
+  {
+   "name": "Lo Schiancio - Saliere",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1073,
+   "from_m": 1348,
+   "to_m": 1554,
+   "a": [
+    42.91892,
+    13.16033
+   ],
+   "b": [
+    42.91374,
+    13.17142
+   ]
+  },
+  {
+   "name": "Pian dell'Arco-Belvedere",
+   "ref": "84",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 913,
+   "from_m": 1428,
+   "to_m": 1648,
+   "a": [
+    42.91742,
+    13.16542
+   ],
+   "b": [
+    42.91291,
+    13.17476
+   ]
+  },
+  {
+   "name": "Santa Maria delle Nevi",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 863,
+   "from_m": 1287,
+   "to_m": 1580,
+   "a": [
+    43.0094,
+    13.23998
+   ],
+   "b": [
+    43.00618,
+    13.23033
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 860,
+   "from_m": 1558,
+   "to_m": 1784,
+   "a": [
+    42.87121,
+    13.19369
+   ],
+   "b": [
+    42.87353,
+    13.20375
+   ]
+  },
+  {
+   "name": "Castelmanardo",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 698,
+   "from_m": 1307,
+   "to_m": 1527,
+   "a": [
+    42.98613,
+    13.24763
+   ],
+   "b": [
+    42.98019,
+    13.24487
+   ]
+  },
+  {
+   "name": "Sassotetto I",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 691,
+   "from_m": 1336,
+   "to_m": 1552,
+   "a": [
+    43.00573,
+    13.24201
+   ],
+   "b": [
+    43.00451,
+    13.23369
+   ]
+  },
+  {
+   "name": "Sassotetto II",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 691,
+   "from_m": 1336,
+   "to_m": 1552,
+   "a": [
+    43.00578,
+    13.24199
+   ],
+   "b": [
+    43.00455,
+    13.23367
+   ]
+  },
+  {
+   "name": "Sciovia Monte Prata",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 656,
+   "from_m": 1651,
+   "to_m": 1781,
+   "a": [
+    42.87017,
+    13.1965
+   ],
+   "b": [
+    42.8731,
+    13.20348
+   ]
+  },
+  {
+   "name": "Liseb",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 622,
+   "from_m": 1403,
+   "to_m": 1587,
+   "a": [
+    43.01144,
+    13.23228
+   ],
+   "b": [
+    43.00624,
+    13.2295
+   ]
+  },
+  {
+   "name": "Pintura I",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 532,
+   "from_m": 1259,
+   "to_m": 1338,
+   "a": [
+    42.98847,
+    13.24823
+   ],
+   "b": [
+    42.98844,
+    13.2417
+   ]
+  },
+  {
+   "name": "Maddalena 2",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 521,
+   "from_m": 1407,
+   "to_m": 1562,
+   "a": [
+    43.01129,
+    13.23198
+   ],
+   "b": [
+    43.00693,
+    13.22966
+   ]
+  },
+  {
+   "name": "Sciovia Jacci di Bicco",
+   "ref": "84",
+   "type": "platter",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 512,
+   "from_m": 1804,
+   "to_m": 1965,
+   "a": [
+    42.91418,
+    13.18513
+   ],
+   "b": [
+    42.91356,
+    13.19134
+   ]
+  },
+  {
+   "name": "Porta di Berro",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 481,
+   "from_m": 1528,
+   "to_m": 1640,
+   "a": [
+    42.98059,
+    13.24541
+   ],
+   "b": [
+    42.97657,
+    13.2476
+   ]
+  },
+  {
+   "name": "Pintura II",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 447,
+   "from_m": 1259,
+   "to_m": 1368,
+   "a": [
+    42.98833,
+    13.2485
+   ],
+   "b": [
+    42.98611,
+    13.24392
+   ]
+  },
+  {
+   "name": "Maddalena 5",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 336,
+   "from_m": 1431,
+   "to_m": 1523,
+   "a": [
+    43.01099,
+    13.23043
+   ],
+   "b": [
+    43.00814,
+    13.22908
+   ]
+  },
+  {
+   "name": "Manovia Maddalena Baby",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 121,
+   "from_m": 1434,
+   "to_m": 1450,
+   "a": [
+    43.0113,
+    13.22981
+   ],
+   "b": [
+    43.01036,
+    13.22908
+   ]
+  },
+  {
+   "name": "Campo Scuola",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 111,
+   "from_m": 1435,
+   "to_m": 1450,
+   "a": [
+    43.01122,
+    13.22982
+   ],
+   "b": [
+    43.01032,
+    13.22923
+   ]
+  },
+  {
+   "name": "Tapisruoulant Camposcuola",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 102,
+   "from_m": 1544,
+   "to_m": 1560,
+   "a": [
+    42.91355,
+    13.17021
+   ],
+   "b": [
+    42.91315,
+    13.17134
+   ]
+  },
+  {
+   "name": "Campo Scuola",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 97,
+   "from_m": 1333,
+   "to_m": 1325,
+   "a": [
+    42.98902,
+    13.24176
+   ],
+   "b": [
+    42.9888,
+    13.2429
+   ]
+  },
+  {
+   "name": "Manovia Sassotetto Bambino",
+   "ref": null,
+   "type": "rope_tow",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 64,
+   "from_m": 1339,
+   "to_m": 1347,
+   "a": [
+    43.00607,
+    13.2416
+   ],
+   "b": [
+    43.00587,
+    13.24086
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 50,
+   "from_m": 1649,
+   "to_m": 1658,
+   "a": [
+    42.86993,
+    13.19614
+   ],
+   "b": [
+    42.86955,
+    13.19647
+   ]
+  }
+ ],
+ "runs": [
+  "1 - Marchigiana (easy)",
+  "10 - Direttissima (advanced)",
+  "11 - Fargno (easy)",
+  "2 - Snowpark (easy)",
+  "3 - Intemerdia (easy)",
+  "3 - Intermedia (intermediate)",
+  "4 - Camoscio (easy)",
+  "4 - Camoscio (intermediate)",
+  "5 - Faggio (intermediate)",
+  "6 - Castelmanardo (advanced)",
+  "6 - Castelmanardo (intermediate)",
+  "7 - Sbancamento (advanced)",
+  "8 Porta di Berro Rossa (intermediate)",
+  "9 - Porte di Berro Nera (advanced)",
+  "9 - Porte di Berro Nera (intermediate)",
+  "Area Sciabile \"Sotto Rifugio Saliere\" (novice)",
+  "Area Sciaible Rifugio Saliere (novice)",
+  "B1 - Starna (intermediate)",
+  "Camposcuola (easy)",
+  "Camposcuola (novice)",
+  "Canalone (intermediate)",
+  "Castelluccio (intermediate)",
+  "Collegamento (easy)",
+  "Collegamento Biglietteria (None)",
+  "Collegamento Ginepro Lo Schiancio (novice)",
+  "Collegamento Parcheggio (advanced)",
+  "Collegamento Parcheggio (easy)",
+  "Collegamento T2 Canalone - Saliere (easy)",
+  "Direttissima del Belvedere (advanced)",
+  "Direttissima del Belvedere - Nera (advanced)",
+  "Ginepro \"Nord\" (easy)",
+  "Ginepro (easy)",
+  "Innamorati (novice)",
+  "J1  Jacci di Bicco (advanced)",
+  "J2 - Jacci di Bicco 2 (advanced)",
+  "J2 - Pista Jacci di Bicco 2 (advanced)",
+  "J2 Jacci di Bicco (advanced)",
+  "Jacci di Bicco (advanced)",
+  "La Starna (intermediate)",
+  "La Starna Variante (easy)",
+  "Malghe del Cornaccione (novice)",
+  "Monte Prata (easy)",
+  "P1  - Panoramica del Cornaccione (advanced)",
+  "P1 - Panoramica del Cornaccione (None)",
+  "P1 - Panoramica del Cornaccione (advanced)",
+  "Panoramica del Cornaccione Coturnice (advanced)",
+  "Panoramica del Cornaccione bassa (advanced)",
+  "Panoramica del Cornaccione intermedia (novice)",
+  "Pian dell'Arco (easy)",
+  "Pista Collegamento (advanced)",
+  "Pista Rientro Pian dell'Arco Lo Schiancio (easy)",
+  "Pista Saliere (easy)",
+  "Rientro Saliere (easy)",
+  "Saliere (easy)",
+  "Stadio dello Slalom (easy)",
+  "Starna (intermediate)",
+  "Starna Variante (intermediate)",
+  "T1 - Skiweg Coturnice-Canalone (advanced)",
+  "T1 Skiweg Canalone (advanced)",
+  "T2 Skiweg Canalone - Saliere (easy)",
+  "T2 Skiweg Canalone-Saliere (easy)",
+  "T3  Skiweg Collegamento Saliere-Intermedia (intermediate)",
+  "T5 Skiweg Collegamento Selvapiana (easy)",
+  "T6 Skiweg Ginepro-Lo Schiancio (novice)",
+  "TUNNEL pista di collegamento (easy)",
+  "Valle dell'Angelo (advanced)",
+  "j2 - Jacci di Bicco 2 (advanced)"
+ ]
+}

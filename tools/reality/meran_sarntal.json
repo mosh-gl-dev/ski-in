@@ -1,0 +1,400 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/it/out/meran_sarntal.json",
+ "lifts": {
+  "Bergbahn Meran 2000 - Funivia Merano 2000, Bergbahn Meran 2000, Funivia Merano 2000": {
+   "he": "מראן 2000",
+   "seats": 120,
+   "colour": "#b3222e",
+   "station": [
+    "stationBox",
+    "#b3273f"
+   ]
+  },
+  "Rittnerhornbahn - Funivia del Corno del Renon, Rittnerhornbahn, Funivia del Corno del Renon": {
+   "he": "ריטנר הורן",
+   "seats": 8,
+   "colour": "#dcdbd7"
+  },
+  "Vigiljoch - San Vigilio, Vigiljoch, San Vigilio": {
+   "he": "ויגיליוך",
+   "seats": 40,
+   "colour": "#b9bcbd"
+  },
+  "Kesselberg - Costa Valcanova, Kesselberg, Costa Valcanova": {
+   "he": "קסלברג",
+   "seats": 3,
+   "bubble": false
+  },
+  "Reinswald": {
+   "he": "ריינסוואלד",
+   "seats": 6,
+   "colour": "#d5d6d6"
+  },
+  "Umlaufbahn Falzeben - Cabinovia Falzeben, Umlaufbahn Falzeben, Cabinovia Falzeben": {
+   "he": "פאלצבן",
+   "seats": 8,
+   "colour": "#d9991c"
+  },
+  "Rittnerhorn - Corno del Renon": {
+   "he": "אוברהורן"
+  },
+  "St. Oswald - S. Osvaldo, St. Oswald, S. Osvaldo": {
+   "he": "סנט אוסוואלד",
+   "colour": "#c3c9cd"
+  },
+  "Sattele": {
+   "he": "זאטלה",
+   "colour": "#b9bdc0"
+  },
+  "Mittager": {
+   "he": "מיטאגר",
+   "bubble": false
+  },
+  "Pfnatsch": {
+   "he": "פפנאטש"
+  },
+  "Wallpach": {
+   "he": "ואלפאך",
+   "colour": "#35547f"
+  },
+  "Naifjoch - Passo di Nova I, Naifjoch, Passo di Nova": {
+   "he": "נאיפיוך 1",
+   "colour": "#2b2d31"
+  },
+  "Naifjoch - Passo di Nova II, Naifjoch, Passo di Nova": {
+   "he": "נאיפיוך 2",
+   "colour": "#2b2d31"
+  },
+  "Pennleger": {
+   "he": "פנלגר"
+  },
+  "Seehof": {
+   "he": "זהוף",
+   "state": "closed"
+  },
+  "Jocher - Giogo, Jocher, Giogo": {
+   "he": "יוכר",
+   "state": "closed"
+  },
+  "Alpin Bob": {
+   "he": "אלפין בוב"
+  },
+  "Anger": {
+   "he": "אנגר"
+  }
+ },
+ "walls": [
+  "#f1ece2",
+  "#e6dcc8",
+  "#d8c3a0",
+  "#a98259",
+  "#7d5b40",
+  "#5a4332",
+  "#cbbfae"
+ ],
+ "roofs": [
+  "#857c72",
+  "#6f6861",
+  "#96584a",
+  "#a5674f",
+  "#57524e"
+ ],
+ "palettes": [
+  {
+   "name": "Reinswald",
+   "lat": 46.6886,
+   "lon": 11.4175,
+   "km": 0.45,
+   "walls": [
+    "#f3efe7",
+    "#efe6d6",
+    "#8a6040",
+    "#6b4a34"
+   ],
+   "roofs": [
+    "#7d766e",
+    "#8f8880",
+    "#93594a",
+    "#6d4a40"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Hafling",
+   "lat": 46.6555,
+   "lon": 11.2205,
+   "km": 0.8,
+   "walls": [
+    "#f1ece2",
+    "#e4d6bd",
+    "#8f6a4a",
+    "#6a4c37"
+   ],
+   "roofs": [
+    "#7f776d",
+    "#95604f",
+    "#6b645d"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Lana",
+   "lat": 46.6155,
+   "lon": 11.1455,
+   "km": 0.8,
+   "walls": [
+    "#efe9dc",
+    "#e9d9b4",
+    "#d9a86c",
+    "#dcd5c8",
+    "#c98f6b"
+   ],
+   "roofs": [
+    "#a3604c",
+    "#b0705a",
+    "#8a5243"
+   ],
+   "style": "render",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "Piffinger Köpfl",
+   "he": "פיפינגר קפפל – תחנת מראן 2000",
+   "kind": "landmark",
+   "lat": 46.67788,
+   "lon": 11.25412
+  },
+  {
+   "name": "Großer Ifinger",
+   "he": "איפינגר 2581",
+   "kind": "peak",
+   "lat": 46.6923,
+   "lon": 11.25668
+  },
+  {
+   "name": "Alpin Bob Meran 2000",
+   "he": "אלפין בוב – מזחלת הרים",
+   "kind": "landmark",
+   "lat": 46.67454,
+   "lon": 11.25199
+  },
+  {
+   "name": "Waidmannalm",
+   "he": "ויידמאנאלם",
+   "kind": "food",
+   "lat": 46.68549,
+   "lon": 11.27396
+  },
+  {
+   "name": "Kirchsteiger Alm",
+   "he": "קירכשטייגר אלם",
+   "kind": "food",
+   "lat": 46.68616,
+   "lon": 11.28243
+  },
+  {
+   "name": "Meraner Hütte",
+   "he": "מראנר הוטה",
+   "kind": "food",
+   "lat": 46.68327,
+   "lon": 11.28195
+  },
+  {
+   "name": "Rotwandhütte",
+   "he": "רוטוואנד הוטה",
+   "kind": "food",
+   "lat": 46.67447,
+   "lon": 11.25723
+  },
+  {
+   "name": "Kuhleitenhütte",
+   "he": "קוליטן הוטה 2362",
+   "kind": "food",
+   "lat": 46.6917,
+   "lon": 11.26847
+  },
+  {
+   "name": "Kesselberghütte",
+   "he": "קסלברג הוטה",
+   "kind": "food",
+   "lat": 46.69061,
+   "lon": 11.30329
+  },
+  {
+   "name": "Mittagerhütte",
+   "he": "מיטאגר הוטה",
+   "kind": "food",
+   "lat": 46.68106,
+   "lon": 11.2962
+  },
+  {
+   "name": "St. Oswald",
+   "he": "קפלת סנט אוסוואלד",
+   "kind": "landmark",
+   "lat": 46.69187,
+   "lon": 11.27216
+  },
+  {
+   "name": "St. Kathrein in der Scharte",
+   "he": "כנסיית סנט קתרין – הפלינג",
+   "kind": "landmark",
+   "lat": 46.64795,
+   "lon": 11.20872
+  },
+  {
+   "name": "Schloss Trauttmansdorff",
+   "he": "גני טראוטמנסדורף",
+   "kind": "landmark",
+   "lat": 46.66109,
+   "lon": 11.18717
+  },
+  {
+   "name": "St. Vigil",
+   "he": "כנסיית סנט ויגיל – ויגיליוך",
+   "kind": "landmark",
+   "lat": 46.63649,
+   "lon": 11.09296
+  },
+  {
+   "name": "vigilius mountain resort",
+   "he": "מלון ויגיליוס",
+   "kind": "landmark",
+   "lat": 46.6269,
+   "lon": 11.11675
+  },
+  {
+   "name": "Gasthof Jocher",
+   "he": "גסטהוף יוכר",
+   "kind": "food",
+   "lat": 46.63576,
+   "lon": 11.09276
+  },
+  {
+   "name": "Runder Tisch",
+   "he": "השולחן העגול – תצפית לדולומיטים",
+   "kind": "landmark",
+   "lat": 46.59354,
+   "lon": 11.45523
+  },
+  {
+   "name": "Rittner Horn Haus",
+   "he": "ריטנר הורן האוס 2260",
+   "kind": "food",
+   "lat": 46.61468,
+   "lon": 11.46142
+  },
+  {
+   "name": "Unterhorn",
+   "he": "אונטרהורן האוס",
+   "kind": "food",
+   "lat": 46.6039,
+   "lon": 11.45817
+  },
+  {
+   "name": "Feltuner Hütte",
+   "he": "פלטונר הוטה",
+   "kind": "food",
+   "lat": 46.60484,
+   "lon": 11.45671
+  },
+  {
+   "name": "Pichlberg",
+   "he": "פיכלברג",
+   "kind": "food",
+   "lat": 46.69502,
+   "lon": 11.44111
+  },
+  {
+   "name": "Pfnatschalm",
+   "he": "פפנאטש אלם",
+   "kind": "food",
+   "lat": 46.69957,
+   "lon": 11.44169
+  },
+  {
+   "name": "Getrum Alm",
+   "he": "גטרום אלם",
+   "kind": "food",
+   "lat": 46.69307,
+   "lon": 11.47356
+  },
+  {
+   "name": "Sunnolm",
+   "he": "זונולם",
+   "kind": "food",
+   "lat": 46.68837,
+   "lon": 11.43389
+  }
+ ],
+ "he": {
+  "Falzeben": "פאלצבן",
+  "Hafling Oberdorf - Avelengo di Sopra": "הפלינג",
+  "Reinswald - San Martino": "ריינסוואלד",
+  "Unterreinswald - Boscoriva": "אונטרריינסוואלד",
+  "Hinterreinswald - San Martino di Dentro": "הינטרריינסוואלד",
+  "Pemmern - Tre Vie": "פמרן",
+  "Lana": "לאנה",
+  "Tscherms - Cermes": "צ'רמס",
+  "Pawigl - Pavicolo": "פאוויגל",
+  "Aschbach - Riolagundo": "אשבאך",
+  "Sinigo - Sinich": "זיניך",
+  "St. Georgen - San Giorgio": "סנט גאורגן"
+ },
+ "parts": [
+  {
+   "name": "Meran 2000",
+   "he": "מראן 2000",
+   "lat": 46.682,
+   "lon": 11.272,
+   "km": 7,
+   "also": [
+    "Merano 2000",
+    "Hafling",
+    "Avelengo",
+    "Falzeben",
+    "הפלינג"
+   ]
+  },
+  {
+   "name": "Reinswald",
+   "he": "ריינסוואלד – זארנטל",
+   "lat": 46.695,
+   "lon": 11.436,
+   "km": 5,
+   "also": [
+    "San Martino in Sarentino",
+    "Sarntal",
+    "Val Sarentino"
+   ]
+  },
+  {
+   "name": "Rittner Horn",
+   "he": "ריטנר הורן",
+   "lat": 46.596,
+   "lon": 11.455,
+   "km": 6,
+   "also": [
+    "Corno del Renon",
+    "Renon",
+    "Ritten",
+    "רנון"
+   ]
+  },
+  {
+   "name": "Vigiljoch – Lana",
+   "he": "ויגיליוך – לאנה",
+   "lat": 46.629,
+   "lon": 11.117,
+   "km": 5,
+   "also": [
+    "San Vigilio",
+    "Monte San Vigilio",
+    "Lana"
+   ]
+  }
+ ]
+}

@@ -37,11 +37,18 @@ GAP = 0.6           # km of valley between two sites
 CORE = 1.0          # km round the pistes where the ground is the real one; it ends, smoothly, at RIM
 RIM = 3.0
 GROUND = os.path.join(ROOT, 'data-sources', 'ground')      # tools/fetch_ground.py
-MIN_KM = {'fr': 5.0}     # sites with fewer km of pistes are not on the planet (France: the owner's decision, 2026-12-16)
+MIN_KM = {'fr': 5.0, 'it': 5.0}     # sites with fewer km of pistes are not on the planet (the owner's decision, 2026-12-16)
 MIN_KM_ELSE = 1.0
 # km: in these groups the land between the parts of a site is real too, where they are less than twice this apart
 # (Chamonix is five ski areas along one valley: the valley itself belongs to it)
-FILL = {'fr': 4.5}
+FILL = {'fr': 4.5, 'it': 4.5, 'caucasus': 4.5, 'at': 3.5}
+ISLANDS = {'corse'}                                      # a site that stands in a sea
+MAPPED = {'fr'}         # planets arranged like the map of their country (planet_layout.py); the others only keep who is north and east of the middle
+WINTER = {'fr'}         # planets where what lies high is deep in winter: frozen lakes, buried streams, white streets, no trees over the tree line
+GREEN = {'fr'}          # countries whose easiest pistes are green, not blue
+NEEDS_LIFT = {'it'}      # a place whose last lift is gone is not a ski site any more (Monesi, Panarotta, Pian del Frais)
+
+PALE = {'dolomiti', 'drei_zinnen', 'val_di_fiemme', 'kronplatz', 'nevegal', 'plose'}
 
 LANDMARKS = {
     'at': ['ferrisWheel', 'hohensalzburg', 'onionChurch', 'goldenRoof'],
@@ -93,11 +100,61 @@ STEEPLE = {'corse': 'churchSouth', 'vosges': 'churchSlate', 'jura': 'churchComto
            'southern alps': 'churchSouth', 'prealps': 'churchSouth', 'savoie': 'churchSavoie'}
 
 
-def steeple(s, m2):
-    """(model, size in km) of a church that covers so many square metres."""
-    if not s.real.france:
+# ... and of Italy, with what is over the border of its spaces. Here every house is asked by itself: one space can be half Ladin and half Venetian
+ITALIAN = [
+    ('zermatt', lambda la, lo: la > 45.965 and 7.5 < lo < 7.95, ['#f4efe4', '#ffffff', '#e9dfcb', '#f0e4cc'], 0.62, 0.85, ['#54565a', '#63666a', '#4b4038', '#5a4a3e'], 0.50),
+    ('savoy', lambda la, lo: lo < 6.884 and la > 45.5, ['#f0e9dc', '#ffffff', '#e7dcc8', '#cfc4b2', '#bdb2a2'], 0.42, 0.72, ['#6b6d6f', '#55575a', '#7c7b78', '#4e4038'], 0.42),
+    ('etna', lambda la, lo: la < 39.0, ['#e8c9a0', '#e9b98c', '#f0dfc4', '#d99a72', '#4c4846', '#f3e9da'], 0.02, 0.06, ['#b0644a', '#a5573c', '#8f5a48'], 0.32),
+    ('southern apennines', lambda la, lo: la < 42.75, ['#e6d3b0', '#d9c2a0', '#efe3cd', '#c9b79a', '#e9c79c', '#f1ece2', '#b9aa94'], 0.04, 0.14, ['#a35e44', '#93543f', '#8a5f4c', '#b0745a'], 0.36),
+    ('apennines', lambda la, lo: la < 44.62 and lo > 9.0, ['#d9c8a8', '#e8d6b4', '#b7aa97', '#a69b8a', '#efe4d0', '#e3bd92', '#cfa981'], 0.05, 0.16, ['#8f553f', '#a0644c', '#7c7468', '#6f6a62'], 0.42),
+    ('friuli', lambda la, lo: lo > 12.62, ['#f3ecdd', '#ffffff', '#efe0bf', '#e6cfa6', '#d8d0c2', '#f0d9c0'], 0.14, 0.40, ['#8a4c3a', '#7a4234', '#5a4a42', '#6b5a50'], 0.72),
+    ('ampezzo', lambda la, lo: lo > 11.97 and la < 46.635 or lo > 11.8 and la < 46.505, ['#f6f1e6', '#ffffff', '#efe5d2', '#f2e2c4', '#e8dac2'], 0.40, 0.74, ['#4d4643', '#5b524c', '#6a5a4c', '#54585c'], 0.44),
+    ('south tyrol', lambda la, lo: lo > 10.44 and la > 46.49 or 11.1 < lo < 11.63 and la > 46.33, ['#f7f2e8', '#ffffff', '#f5ead2', '#f0e0c0', '#f3e6cf', '#ece5d8'], 0.20, 0.80, ['#5a4438', '#6d4a3a', '#7c4e3c', '#4d4642', '#58504a'], 0.46),
+    ('trentino', lambda la, lo: lo > 10.54 and la > 45.55, ['#f3e8d2', '#f8f3e8', '#ecd6ac', '#e8c99c', '#f1dcc0', '#dcc9a8', '#e9d9c4'], 0.18, 0.62, ['#7d4a38', '#8a5644', '#6a4a3c', '#5a4c44', '#94604a'], 0.46),
+    ('livigno', lambda la, lo: la > 46.44 and lo < 10.30, ['#f3ece0', '#ffffff', '#e9dcc6', '#d9ccb6'], 0.52, 0.80, ['#5d5a58', '#6f6c69', '#54483e', '#77777a'], 0.44),
+    ('lombardy', lambda la, lo: lo > 8.95 and la > 45.5, ['#efe2c8', '#f6efe2', '#d9ccb6', '#bdb3a4', '#e9c9a0', '#e2d4ba', '#f0dcc0'], 0.16, 0.50, ['#77797b', '#6a6c6e', '#7b5242', '#86614f', '#5c5450'], 0.48),
+    ('walser', lambda la, lo: lo > 7.72 and la > 45.6, ['#cfc6b8', '#a79f92', '#efe6d6', '#b8ae9e', '#e2d4bc'], 0.42, 0.66, ['#8b8d8c', '#7a7d7e', '#6c6f70', '#95958f'], 0.46),
+    ('aosta', lambda la, lo: la > 45.46, ['#b8ae9e', '#a79f92', '#d8cfc0', '#efe6d6', '#c9bda8', '#97908a'], 0.26, 0.58, ['#85888a', '#74777a', '#93948f', '#666a6c'], 0.44),
+    ('piedmont', lambda la, lo: True, ['#e6d6b8', '#d9c3a0', '#bdb09c', '#a89d8c', '#efe4d0', '#e0b98e', '#cdbfa8'], 0.16, 0.42, ['#7f8283', '#6f7274', '#74503f', '#8a6350', '#5f5a56'], 0.50)]
+STEEPLE.update({'zermatt': 'churchSlate', 'savoy': 'churchSavoie', 'etna': 'churchApennine', 'southern apennines': 'churchApennine', 'apennines': 'churchApennine', 'friuli': 'churchSavoie',
+                'ampezzo': 'churchCampanile', 'south tyrol': 'churchTirol', 'trentino': 'churchCampanile', 'livigno': 'churchCampanile', 'lombardy': 'churchCampanile', 'walser': 'churchSouth',
+                'aosta': 'churchSouth', 'piedmont': 'churchSouth'})
+
+
+# ... and from Turkey over the Caucasus to Iran, with the Levant (the first that fits)
+CAUCASIAN = [
+    ('levant', lambda la, lo: la < 35.2 and lo < 37, ['#ead9b8', '#dfcda8', '#f1e6cf', '#d3bf98', '#e6d2ae', '#f3ede0'], 0.02, 0.10, ['#8d8880', '#a5a096', '#b0654a', '#9c9488'], 0.10),
+    ('iran', lambda la, lo: lo > 48.6 and la < 39, ['#e3d3b2', '#d8c19a', '#efe6d3', '#c79d78', '#b98a66', '#dcd6ca'], 0.03, 0.12, ['#8f9296', '#7c5a48', '#a3a6a8', '#6f7f8a'], 0.16),
+    ('armenia', lambda la, lo: 43.4 < lo < 46.6 and 38.7 < la < 41.2, ['#d6a98c', '#c48f74', '#e6cdb4', '#e9dfcf', '#b8a598', '#d9b79c'], 0.04, 0.16, ['#8a5040', '#9a9da0', '#6f7478', '#a5604a'], 0.34),
+    ('azerbaijan', lambda la, lo: lo > 46.6 and la < 42, ['#e8dcc2', '#dccba8', '#f2ece0', '#cdb894', '#e4cfae'], 0.06, 0.22, ['#7c3f33', '#8d929a', '#5a6d5f', '#a04f3e'], 0.40),
+    ('sochi', lambda la, lo: lo < 41 and la > 43.3, ['#efe4cf', '#f6f1e6', '#e3cfa8', '#d9b88c', '#ead6b8', '#c9a580'], 0.14, 0.46, ['#7a3b30', '#4f5a52', '#5a5e64', '#8a4a3a', '#6d4434'], 0.62),
+    ('north caucasus', lambda la, lo: la > 43.12, ['#e6dac2', '#c98f6c', '#f1ebde', '#d8c4a2', '#b98262', '#e9e2d4'], 0.20, 0.34, ['#7a2f2a', '#3f6a52', '#8d939a', '#3f5f88', '#8a5540'], 0.52),
+    ('georgia', lambda la, lo: lo > 41.5 and la > 41.1, ['#e4d6bd', '#cdbb9c', '#f0e7d6', '#b5a58c', '#d9bd98', '#c48d6e'], 0.12, 0.40, ['#8a3f34', '#7c6a5a', '#8d9298', '#9c5b43', '#5f6a66'], 0.46),
+    ('troodos', lambda la, lo: lo > 32 and la < 35.5, ['#d8c6a4', '#b9a98e', '#efe4cf', '#c8b390'], 0.10, 0.22, ['#a5573f', '#96503b', '#b06a50'], 0.50),
+    ('turkey', lambda la, lo: True, ['#f0e2c4', '#f4ecdc', '#e8c79c', '#e3b48c', '#efd9b4', '#dcd3c2', '#e9cfae'], 0.07, 0.30, ['#a8553f', '#9a4a36', '#b0654c', '#8f9498', '#7e4636'], 0.44)]
+STEEPLE.update({'levant': 'churchSouth', 'iran': 'mosque', 'armenia': 'churchArmenian', 'azerbaijan': 'mosque', 'sochi': 'churchRussian', 'north caucasus': 'churchRussian', 'georgia': 'churchGeorgian',
+                'troodos': 'churchApennine', 'turkey': 'mosque'})
+TOWERS = {'churchTirol': 0.034, 'churchCampanile': 0.030, 'mosque': 0.029, 'churchGeorgian': 0.0195, 'churchArmenian': 0.0195, 'churchRussian': 0.0205}     # km, at 109 m2 of floor (the rest 0.0217)
+
+
+def look_of(s, x=0.0, y=0.0):
+    """How a house at (x, y) km of a site looks: the row of its mountains, None where that is not known (Austria has its own way)."""
+    if not s.real.fine:
+        return None
+    if s.group in ('it', 'caucasus'):
+        la, lo = s.lat0 + y / 111.2, s.lon0 + x / (math.cos(math.radians(s.lat0)) * 111.32)
+        return next(q for q in (ITALIAN if s.group == 'it' else CAUCASIAN) if q[1](la, lo))
+    return next(q for q in FRENCH if q[1](s.lat0, s.lon0))
+
+
+def steeple(s, b, tags=None):
+    """(model, size in km) of a house of prayer of the map: (x, y, square metres...)."""
+    look, m2 = look_of(s, b[0], b[1]), b[2]
+    if not look:
         return 'churchSpire', 0.052
-    return STEEPLE[next(q for q in FRENCH if q[1](s.lat0, s.lon0))[0]], 0.0217 * min(1.9, max(1.0, math.sqrt(m2 / 109.0)))
+    faith = (tags or {}).get('religion')
+    model = 'mosque' if faith == 'muslim' else 'churchSouth' if faith == 'christian' and STEEPLE[look[0]] == 'mosque' else STEEPLE[look[0]]
+    return model, TOWERS.get(model, 0.0217) * min(1.9, max(1.0, math.sqrt(m2 / (240.0 if model == 'mosque' else 109.0))))
 
 
 STONE = ['#a79f92', '#b8ae9e', '#978f84', '#c4b9a6', '#8d877e']
@@ -221,11 +278,13 @@ def load_sites(group):
     dest_title = {x['id']: (x['title'], x.get('he')) for x in rg['dests']}
     out = []
     for r in rg['sites']:
-        if group not in r['groups'] or r['km'] < MIN_KM.get(group, MIN_KM_ELSE) or r['id'] not in sf:
+        if group not in r['groups'] or r['km'] < MIN_KM.get(group, MIN_KM_ELSE) or r['id'] not in sf or (group in NEEDS_LIFT and not r['lifts']):
             continue
         s = Site()
         s.id, s.title, s.he, s.km, s.lifts, s.dest = r['id'], r['title'], r.get('he') or '', r['km'], r['lifts'], r.get('dest')
         s.area0 = r['areas'][0] if r['areas'] else ''
+        s.parts = r.get('parts') or []
+        s.group = group
         fl = [feats[i] for i in sf[r['id']]]
         lon = np.concatenate([np.array(f[4])[:, 0] for f in fl]); lat = np.concatenate([np.array(f[4])[:, 1] for f in fl])
         s.lon0, s.lat0 = float((lon.min() + lon.max()) / 2), float((lat.min() + lat.max()) / 2)
@@ -242,11 +301,67 @@ def load_sites(group):
                 if not (f[8] & 2):
                     cls = 5                          # a connection
             ends = ((round(float(p[0, 0]), 5), round(float(p[0, 1]), 5)), (round(float(p[-1, 0]), 5), round(float(p[-1, 1]), 5)))
-            s.lines.append((cls, bool(f[8] & 1), xy, z, f[7] if f[0] == 'l' else '', ends))
-        s.real = sr.Reality(s) if sr.known(s.id) else None
+            s.lines.append((cls, bool(f[8] & 1), xy, z, f[7] if f[0] == 'l' else 'novice' if f[7] == 'novice' and cls == 0 and group in GREEN else '', ends))
+        s.lines = skied(s.lines)
+        s.real = sr.Reality(s) if sr.known(s.id, s.parts) else None
+        for k, colour in s.real.recolour(s.lines) if s.real else []:
+            s.lines[k] = ({'green': 0, 'blue': 0, 'red': 1, 'black': 2}[colour],) + s.lines[k][1:4] + ('novice' if colour == 'green' and group in GREEN else '', s.lines[k][5])
         s.land = land_of(s, FILL[group]) if group in FILL else None
         out.append(s)
     return ginfo, dest_title, out
+
+
+def skied(lines):
+    """The lines without those nobody skis: a tour (the Sellaronda, the Gebirgsjaeger) is drawn on the map as one
+    ungraded line from valley to valley, along the cables of its lifts and on top of its pistes."""
+    geo = [shapely.LineString(q[2]) if len(q[2]) > 1 and np.ptp(q[2], axis=0).max() > 0 else None for q in lines]
+    over = shapely.union_all([g.buffer(0.045) for g, q in zip(geo, lines) if g is not None and q[0] == 4] or [shapely.Point(0, 0)])
+    on = shapely.union_all([g.buffer(0.03) for g, q in zip(geo, lines) if g is not None and q[0] < 3 and not q[1]] or [shapely.Point(0, 0)])
+    out = []
+    for g, q in zip(geo, lines):
+        if g is not None and q[0] in (3, 5) and not q[1] and g.length > 0.25 and max(g.intersection(over).length, g.intersection(on).length) > 0.85 * g.length:
+            continue
+        out.append(q)
+    return out
+
+
+def guessed_pylons(arc, ground, high, step, tram):
+    """Where the map knows no pylons of a lift: (their places on the line, the height of the cable along it, m). The cable is
+    as tight as a string laid over the ground; a pylon is as high as one is built, and over a gorge there is none."""
+    y = ground + high
+    hull = [0]
+    for j in range(1, len(arc)):
+        while len(hull) > 1 and (y[hull[-1]] - y[hull[-2]]) * (arc[j] - arc[hull[-2]]) <= (y[j] - y[hull[-2]]) * (arc[hull[-1]] - arc[hull[-2]]):
+            hull.pop()
+        hull.append(j)
+    rope = np.interp(arc, arc[hull], y[hull])
+    if tram:                                             # (an aerial tramway has very few towers: where its rope would touch the mountain)
+        q = []
+        for j in hull[1:-1]:
+            if arc[j] > 0.15 and arc[-1] - arc[j] > 0.15 and (not q or arc[j] - arc[q[-1]] > 0.4):
+                q.append(j)
+    else:
+        k = max(1, int(round(step / max(1e-6, arc[-1] / (len(arc) - 1)))))
+        every = list(range(k, len(arc) - k // 2, k))
+        q = [j for j in every if rope[j] - ground[j] < 90.0]
+        if 2 * len(q) < len(every):                      # (a hollow slope from end to end: the lift goes down into it)
+            q = every
+    top = [y[0]] + [ground[j] + min(rope[j] - ground[j], max(high, 38.0)) for j in q] + [y[-1]]
+    if tram:
+        top = [rope[0]] + [rope[j] for j in q] + [rope[-1]]
+    return q, np.maximum(np.interp(arc, arc[[0] + q + [len(arc) - 1]], top), ground + 0.35 * high)
+
+
+def heart(s):
+    """Where most of the skiing of a site is: (x, y, km around it that hold four fifths of the pistes of that mountain). The
+    middle of the circle round a space of several mountains is often a field between them."""
+    P = [densify(q[2], q[3], 0.1)[0] for q in s.lines if q[0] != 4]
+    P = np.concatenate(P or [densify(q[2], q[3], 0.1)[0] for q in s.lines])
+    Q = P[::max(1, len(P) // 1500)]
+    near = np.array([np.exp(-((Q - q) ** 2).sum(1) / 2.5 ** 2).sum() for q in Q])
+    m = Q[int(np.argmax(near))]                          # (the thick of it, always on a piste)
+    d = np.hypot(*(P - m).T)
+    return float(m[0]), float(m[1]), float(np.quantile(d[d < 8.0], 0.8))
 
 
 def land_of(s, gap):
@@ -299,9 +414,44 @@ def flowing(xy, sigma=0.022, step=0.008):
     return np.stack([np.convolve(q[:, c], w, 'valid') for c in (0, 1)], axis=1)
 
 
+def tree_line(s):
+    """Metres above the sea where the last wood ends on the mountains of this site (the satellite takes shadows and dark rock for trees)."""
+    return 2200.0 if s.lat0 > 45.15 else 2400.0
+
+
+def treeless(s, x, y):
+    """Where somebody looked and there is not one tree ("no_trees" of the hand file: lat, lon, km): 0 inside, 1 outside."""
+    k = np.ones(np.shape(x))
+    for q in (s.real.hand.get('no_trees') or []) if s.real else []:
+        a, b = s.real.xy(q['lon'], q['lat'])
+        k = np.minimum(k, smooth01((np.hypot(x - a, y - b) - q['km']) / 0.3))
+    return k
+
+
 def smooth01(x):
     x = np.clip(x, 0.0, 1.0)
     return x * x * (3.0 - 2.0 * x)
+
+
+def raised(s, H):
+    """The summits at their own height again: a satellite that measures every 30 m loses the top of a needle (148 m of the
+    Matterhorn, 250 m of the Tre Cime), and the cells of the site lose some more."""
+    if not s.real:
+        return H
+    up = np.zeros_like(H)
+    k = int(math.ceil(0.35 / CELL))
+    for x, y, el, famous in s.real.peaks():
+        ix, iy = int(round((x - s.x0) / CELL)), int(round((y - s.y0) / CELL))
+        if not (k <= ix < H.shape[1] - k and k <= iy < H.shape[0] - k):
+            continue
+        box = (slice(iy - k, iy + k + 1), slice(ix - k, ix + k + 1))
+        miss = el - H[iy, ix]
+        # (a summit that is lower than what stands right beside it, or much too high, is drawn in the wrong place)
+        if miss < 4 or miss > (330 if famous else 90) or H[box].max() > el + 12:
+            continue
+        yy, xx = np.mgrid[-k:k + 1, -k:k + 1] * CELL
+        up[box] = np.maximum(up[box], miss * np.exp(-0.5 * (xx ** 2 + yy ** 2) / 0.085 ** 2))
+    return H + up
 
 
 def real_ground(s, nx, ny, d):
@@ -321,7 +471,7 @@ def real_ground(s, nx, ny, d):
     def cells(a, blur=0.5):
         # (the mean over the cell, so that nothing between two samples is lost)
         return ndimage.map_coordinates(ndimage.gaussian_filter(a.astype(np.float64), k * blur), at, order=1, mode='nearest')
-    H = cells(h, 0.35)
+    H = raised(s, cells(h, 0.35))
     s.zmin = float(np.percentile(H[d < 0.9], 0.5)) - 6.0          # the floor of the valley is the zero of the site
     s.zmax = float(H[d < 0.3].max())
     s.H = np.maximum(0.0, H - s.zmin)
@@ -329,6 +479,12 @@ def real_ground(s, nx, ny, d):
     s.Bare = cells(g['bare'] / 255.0)
     s.Ice = cells(cover == 70)
     s.Wat = cells(cover == 80, 0.4)
+    s.Frozen = None
+    if s.group in WINTER:
+        s.Forest *= 1.0 - smooth01((H - tree_line(s)) / 80.0)
+        s.Forest *= treeless(s, s.x0 + X * CELL, s.y0 + Y * CELL)
+        hard = smooth01((H - 1250.0) / 150.0)                     # (up there a lake is a white plain from December to May)
+        s.Frozen = s.Wat * hard; s.Wat = s.Wat * (1.0 - hard)
     steep = (np.hypot(gx, gy) > 0.8).astype(np.float64)           # steeper than 39 degrees
     if s.real:
         # and the cliffs somebody drew on the map
@@ -403,7 +559,7 @@ def build_raster(s):
         H[d > FLANK - 0.2] = 0.0
         s.H = H
         s.W = smooth01(H / 60.0)
-        s.Forest = s.Bare = s.Ice = s.Wat = s.Cliff = None
+        s.Forest = s.Bare = s.Ice = s.Wat = s.Cliff = s.Frozen = None
         if s.real:
             s.Forest, nf = s.real.forest_mask(s.x0, s.y0, nx, ny, CELL)
             s.Forest = ndimage.gaussian_filter(s.Forest, 0.8)
@@ -538,6 +694,39 @@ def layout(sites, R, rng):
 
 
 # ------------------------------------------------------------------------------------------ terrain
+def unjam(sites, c, R):
+    """A small site that was pushed into a bay of a big one cannot get out again: it is lifted out and set down on the nearest
+    free land of the globe."""
+    n = 6000
+    k = np.arange(n) + 0.5                               # (points spread evenly over the sphere)
+    z = 1 - 2 * k / n; a = math.pi * (1 + math.sqrt(5)) * k
+    spots = np.stack([np.sqrt(1 - z * z) * np.cos(a), np.sqrt(1 - z * z) * np.sin(a), z], axis=1)
+    D = [np.array(s.discs, float) for s in sites]
+
+    def body(i, at):
+        e, nn = frames(at)
+        return np.stack([exp_map(at, e, nn, np.full(len(at), x), np.full(len(at), y), R) for x, y, _ in D[i]], axis=1)
+    for _ in range(12):
+        U = [body(i, c[i][None])[0] for i in range(len(sites))]
+
+        def over(P, r, skip):
+            return max((float((r[:, None] + D[j][None, :, 2] - R * np.arccos(np.clip(P @ U[j].T, -1, 1))).max()), j) for j in range(len(sites)) if j != skip)
+        worst, j, i = max(over(U[i], D[i][:, 2], i) + (i,) for i in range(len(sites)))
+        if worst < 0.3:
+            break
+        i, j = sorted((i, j), key=lambda q: sites[q].foot)
+        near = np.argsort(-(spots @ c[i]), kind='stable')
+        P = body(i, spots[near])
+        new = next((q for q in range(n) if over(P[q], D[i][:, 2], i)[0] < -0.2), None)
+        if new is None:
+            log('unjam: no free land for %s' % sites[i].title)
+            break
+        log('unjam: %s stood %.1f km inside %s, moved %.0f km' % (sites[i].title, worst, sites[j].title, R * math.acos(float(np.clip(spots[near[new]] @ c[i], -1, 1)))))
+        c = c.copy()
+        c[i] = spots[near[new]]
+    return c
+
+
 class Planet:
     def __init__(self, sites, c, R, seed):
         self.sites, self.c, self.R, self.seed = sites, c, R, seed
@@ -550,8 +739,8 @@ class Planet:
         inside), and the cover: fr forest (-1 not known), bare, ice, wat, cliff, sa snow on everything."""
         K = len(P)
         o = dict(idx=np.full(K, -1), dp=np.full(K, 9.0), clear=np.full(K, 9.0), w=np.zeros(K), fr=np.full(K, -1.0), sa=np.zeros(K),
-                 h=np.zeros(K), bare=np.zeros(K), ice=np.zeros(K), wat=np.zeros(K), cliff=np.zeros(K))
-        tot = np.zeros(K)
+                 h=np.zeros(K), bare=np.zeros(K), ice=np.zeros(K), wat=np.zeros(K), cliff=np.zeros(K), frozen=np.zeros(K))
+        tot = np.zeros(K); wood_k = np.zeros(K); wood_s = np.zeros(K)
         edge = fbm(P * self.R / 0.9, self.seed + 64, 3)       # (the snow of a site ends in tongues, not in a circle)
         for i, s in enumerate(self.sites):
             reach = s.reach + RIM + 0.5
@@ -578,18 +767,21 @@ class Planet:
                 rid = 1.0 - np.abs(2.0 * fbm(P[mi] * self.R / 1.25, self.seed + 91, 3) - 1.0)
                 hh = hh * (1.0 + np.clip((dd - 0.2) / 0.45, 0, 1) * (0.62 * rid - 0.3))
             # where two sites meet, each counts the more the nearer its pistes are
-            k = w ** 3 / (1.01 - w)
+            k = w ** 3 / (1.01 - w) * np.exp(-np.clip(cl, -4.0, 4.0) / 0.4)      # (and inside the body of one of them its own ground wins: no mountain over the neighbour's village)
             tot[mi] += k
             o['h'][mi] += k * hh
-            for key, grid in (('bare', s.Bare), ('ice', s.Ice), ('wat', s.Wat), ('cliff', s.Cliff)):
+            for key, grid in (('bare', s.Bare), ('ice', s.Ice), ('wat', s.Wat), ('cliff', s.Cliff), ('frozen', s.Frozen)):
                 if grid is not None:
                     o[key][mi] += k * sample(grid, s, x, y, 0.0)
             if s.Forest is not None:
+                # (as the rest: the wood of a neighbour does not grow over the bald top of this one)
                 known = w > 0.25
-                o['fr'][mi[known]] = np.maximum(o['fr'][mi[known]], sample(s.Forest, s, x[known], y[known], 0.0))
+                wood_k[mi[known]] += k[known]
+                wood_s[mi[known]] += k[known] * sample(s.Forest, s, x[known], y[known], 0.0)
             o['sa'][mi] = np.maximum(o['sa'][mi], s.snow_all * smooth01((w + 0.9 * (edge[mi] - 0.5) - 0.3) / 0.3) if s.ground else s.snow_all * np.clip((1.1 - cl) / 0.5, 0, 1))
-        for key in ('h', 'bare', 'ice', 'wat', 'cliff'):
+        for key in ('h', 'bare', 'ice', 'wat', 'cliff', 'frozen'):
             o[key] /= np.maximum(tot, 1e-12)
+        o['fr'] = np.where(wood_k > 0, wood_s / np.maximum(wood_k, 1e-12), o['fr'])
         return o
 
     def fields(self, P):
@@ -597,6 +789,10 @@ class Planet:
         hs, w, clear = o['h'], o['w'], o['clear']
         q = P * self.R
         lake_n = fbm(q / 4.2, self.seed + 11, 3)
+        for i, s in enumerate(self.sites):
+            if sr.KEYS.get(s.id) in ISLANDS:             # (its sea: most of the water of this planet lies round it)
+                d = np.arccos(np.clip(P @ self.c[i], -1, 1)) * self.R
+                lake_n = lake_n - 0.2 * np.clip((s.reach + 9.0 - d) / 7.0, 0, 1)
         hill = fbm(q / 3.2, self.seed + 23, 4)
         forest = fbm(q / 2.4, self.seed + 37, 3)
         flower = fbm(q / 1.1, self.seed + 51, 2)
@@ -618,7 +814,7 @@ class Planet:
         h = low * (1.0 - w) + hs * w
         depth = np.clip((self.thr - lake_n) / 0.035, 0, 1)
         return dict(h=h, hs=np.where(w > 0.3, hs, 0.0), on=w > 0.3, w=w, low=low, idx=o['idx'], dp=o['dp'], clear=clear, lake=lake, shore=shore, forest=forest,
-                    flower=flower, lake_n=lake_n, depth=depth, ws=ws, forest_real=o['fr'], snow_all=o['sa'], bare=o['bare'], ice=o['ice'], cliff=o['cliff'])
+                    flower=flower, lake_n=lake_n, depth=depth, ws=ws, forest_real=o['fr'], snow_all=o['sa'], bare=o['bare'], ice=o['ice'], cliff=o['cliff'], frozen=o['frozen'])
 
 
 def colours(F, sites):
@@ -638,23 +834,29 @@ def colours(F, sites):
     # a mountain: forest at its foot, alp, rock, and snow wherever there is a piste or it is high
     t = np.clip(F['hs'] / 700.0, 0, 1)[:, None]
     # wooded up to a made-up tree line - or, where the real mountain is known, where its forest really is
-    wooded = np.where(F['forest_real'] >= 0, np.clip(F['forest_real'] * 1.5, 0, 1), 1 - np.clip(t[:, 0] * 2.2, 0, 1))[:, None]
+    wooded = np.where(F['forest_real'] >= 0, np.clip((F['forest_real'] - 0.2) / 0.47, 0, 1), 1 - np.clip(t[:, 0] * 2.2, 0, 1))[:, None]
     side = wood * wooded + alp * (1 - wooded)
     side = side * (1 - np.clip((t - 0.55) * 2.5, 0, 1)) + rock * np.clip((t - 0.55) * 2.5, 0, 1)
     # snow is not painted here: the phone draws its ragged edge from this field (snow above one half)
     sn = np.maximum(np.clip(1.0 - (F['dp'] - 0.1) / 0.5, 0, 1), np.clip((rel - 0.2) / 0.5, 0, 1) * (F['hs'] > 250))
     sn = np.where(on_site & ~F['lake'] & ~np.array([s.ground for s in sites] + [False])[F['idx']], sn, 0.0)
     # a real resort in winter is white all over: the valley, the meadows, the village. Only its forest stays dark
-    woods = np.clip(np.maximum(F['forest_real'], 0.0) * 1.5, 0, 1)
+    grown = np.clip((F['w'] - 0.35) / 0.15, 0, 1)                         # (further out nobody plants its trees: no floor of a wood there either)
+    woods = grown * np.clip((F['forest_real'] - 0.2) / 0.47, 0, 1)        # (a few trees between the houses are not a forest)
     sn = np.where(~F['lake'], np.maximum(sn, 0.95 * F['snow_all'] * (1.0 - 0.25 * woods) * (1.0 - 0.45 * np.clip(F['cliff'] * 1.3, 0, 1))), sn)
     # the real cover: rock, and the ice of the glaciers; a cliff is rock whatever grows on it
     ground = np.array([s.ground for s in sites] + [False])[F['idx']]
     stone = np.clip(np.maximum(F['bare'] * 1.2, F['cliff'] * 1.6), 0, 1)[:, None]
     # (what shows through thin snow is dead grass and dark spruce, not a summer meadow)
     winter = (F['snow_all'] > 0.3)[:, None]
-    real = np.where(winter, np.array([64, 86, 70.0]), wood) * wooded + np.where(winter, np.array([196, 194, 182.0]), alp) * (1 - wooded)
+    wooded = np.where(winter, wooded * grown[:, None], wooded)
+    real = np.where(winter, np.array([48, 78, 58.0]), wood) * wooded + np.where(winter, np.array([196, 194, 182.0]), alp) * (1 - wooded)
     real = real * (1 - stone) + rock * stone
     real = real * (1 - F['ice'][:, None]) + np.array([206, 226, 240.0]) * F['ice'][:, None]
+    # a frozen lake: blue ice where the wind swept the snow away
+    ice = np.clip(F['frozen'] * 1.6 - 0.3, 0, 1)
+    real = real * (1 - ice[:, None]) + np.array([178, 208, 228.0]) * ice[:, None]
+    sn = np.where(ice > 0, np.minimum(sn, 0.95 - 0.40 * ice), sn)
     side = np.where(ground[:, None], real, side)
     mix = np.clip((F['w'] - 0.15) / 0.3, 0, 1)[:, None]
     col = np.where(on_site[:, None] | ground[:, None], side * mix + col * (1 - mix), col)
@@ -924,6 +1126,25 @@ def drape(pl, surf, i, lines, tags, step, out):
         yield t, p, U[q], ok[q], h[q]
 
 
+def parts_of(pl, surf, i, s):
+    """The ski areas inside a space, to look for and to fly to: [name, Hebrew, x, y, z, height km, width of the view km, other names].
+    Those written down by hand (tools/reality, "parts") first, then the sites the space was merged from."""
+    out, at = [], []
+    hand = (s.real.hand.get('parts') or []) if s.real else []
+    for k, q in enumerate(hand + [q for q in s.parts if q['title']]):
+        nm, he, also = q.get('name') or q['title'], q.get('he') or '', list(q.get('also') or [])
+        x = (q['lon'] - s.lon0) * math.cos(math.radians(s.lat0)) * 111.32; y = (q['lat'] - s.lat0) * 111.2
+        # (the same area in both lists - the same name, or nearly the same place: one row, with all of its names)
+        same = next((o for o, (a, b) in zip(out, at) if nm == o[0] or (he and he == o[1]) or (k >= len(hand) and math.hypot(x - a, y - b) < 1.2)), None)
+        if same is not None:
+            same[7] += [w for w in [nm, he] + also if w and w not in same[7] and w != same[0] and w != same[1]]
+            continue
+        u = exp_map(pl.c[i][None, :], pl.e[i][None, :], pl.n[i][None, :], np.array([x]), np.array([y]), pl.R); u /= np.linalg.norm(u, axis=1)[:, None]
+        out.append([nm, he] + [round(float(v), 5) for v in u[0]] + [round(float(surf.height(u)[0]) / 1000.0, 4), q['km'], also])
+        at.append((x, y))
+    return out if len(out) > 1 else []
+
+
 def runs_of(ok, least):
     """(first, end) of every run of True at least this long."""
     out = []
@@ -944,6 +1165,7 @@ def main():
     ap.add_argument('group')
     ap.add_argument('--area', type=float, default=0.0, help='surface of the planet, km2 (0 = 3 x footprint, 10,000..25,000)')
     ap.add_argument('--name', default='')
+    ap.add_argument('--only', default='', help='keys of tools/reality/keys.json: a quick trial planet with these sites alone, each in its place')
     a = ap.parse_args()
     sys.stdout.reconfigure(encoding='utf-8')
     os.makedirs(OUT, exist_ok=True)
@@ -952,6 +1174,8 @@ def main():
     rng = np.random.default_rng(seed)
 
     ginfo, dest_title, sites = load_sites(a.group)
+    if a.only:
+        sites = [s for s in sites if sr.KEYS.get(s.id) in a.only.split(',')]
     for s in sites:
         build_raster(s)
     foot = sum(s.foot for s in sites)
@@ -960,16 +1184,28 @@ def main():
     log('%s: %d sites, footprint %.0f km2 (discs), planet %.0f km2, radius %.1f km, fill %.0f%%' % (a.group, len(sites), foot, area, R, 100 * foot / area))
     # the sites are arranged by their pistes alone; the towns of a real resort are laid down the valley
     # afterwards, so that adding a village does not move the rest of the globe
-    whole = [(s, s.discs, s.reach, s.foot) for s in sites if s.towns]
+    mapped = a.group in MAPPED
+    whole = [(s, s.discs, s.reach, s.foot) for s in sites if s.towns and not mapped]
     for s, discs, _, _ in whole:
         s.discs = discs[:len(discs) - len(s.towns)]
         s.reach = max(math.hypot(x, y) + r for x, y, r in s.discs)
         s.foot = sum(math.pi * r * r for _, _, r in s.discs)
-    c, worst, iters = layout(sites, R, rng)
+    if mapped:
+        # (every body with its towns: here the place of each of them is the place it has on the map)
+        import planet_layout
+        c, east, worst = planet_layout.kept(a.group, sites, R, log)
+        iters = 0
+    else:
+        c, worst, iters = layout(sites, R, rng)
+        if worst > 0.3:
+            c = unjam(sites, c, R)
     for s, discs, reach, foot_ in whole:
         s.discs, s.reach, s.foot = discs, reach, foot_
     pl = Planet(sites, c, R, seed)
-    make_room(pl)
+    if mapped:
+        pl.e, pl.n = east, np.cross(c, east)
+    else:
+        make_room(pl)
 
     # the ground of a real mountain needs a fine mesh: about 115 m; 48 x 48 of them are a patch of the phone
     n = int(min(384, max(192, 48 * math.ceil(R * 1.107 / 0.115 / 48))))
@@ -1037,7 +1273,7 @@ def main():
             p, _ = densify(xy, z, 0.045)
             if poly:
                 continue                                # (an area piste is already white ground)
-            if cls != 4 and s.real and s.real.france:
+            if cls != 4 and s.real and s.real.fine:
                 p = flowing(xy)
             if cls == 4 and (info.get(k) or {}).get('removed'):
                 continue                                # (taken down since the map was drawn)
@@ -1060,7 +1296,7 @@ def main():
                 arc = np.concatenate([[0.0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))])
                 ground = hh
                 d3 = U[-1] - U[0]
-                real_py = li['pylons'] if len(li['pylons']) >= 2 or (len(li['pylons']) == 1 and arc[-1] < 0.7) else None
+                real_py = li['pylons'] if len(li['pylons']) >= 2 or (len(li['pylons']) == 1 and (arc[-1] < 0.7 or kind in (sr.TRAM, sr.DOUBLE))) else None
                 if real_py is not None:
                     # the cable runs straight from one real pylon to the next: long spans over the valleys
                     sup = np.concatenate([[0.0], real_py, [arc[-1]]])
@@ -1068,26 +1304,24 @@ def main():
                     sup_h = np.interp(sup, arc, ground) + Hc
                     hh = np.maximum(np.interp(arc, sup, sup_h), ground + 0.35 * Hc)
                 else:
-                    span = np.linspace(hh[0], hh[-1], len(hh))
-                    hh = np.maximum(hh, span) + Hc
-                    step = max(1, int(round((0.2 if kind == sr.DRAG else 0.3) / 0.045)))
-                    q_py = list(range(step, len(U) - step // 2, step))
-                    if kind in (sr.TRAM, sr.DOUBLE):
-                        q_py = q_py[len(q_py) // 2:len(q_py) // 2 + 1]         # an aerial tramway has very few towers
+                    q_py, hh = guessed_pylons(arc, ground, Hc, 0.2 if kind == sr.DRAG else 0.3, kind in (sr.TRAM, sr.DOUBLE))
                 Wl = U * (R + hh[:, None] / 1000.0)
                 keep = np.union1d(simplify3(Wl, 0.006), np.array(q_py, dtype=int)) if q_py else simplify3(Wl, 0.006)
                 if kind != sr.ZIP:
                     for q in q_py:
-                        hardware.append((PYLON.get(kind, 'liftPylon'), U[q], ground[q], d3, (hh[q] - ground[q]) / 1000.0, 0))
+                        hardware.append((PYLON.get(kind, 'liftPylon'), U[q], ground[q], d3, (hh[q] - ground[q]) / 1000.0, li.get('mast') or 0))
                     st = STATION.get(kind, ('liftStation', 0.085))
                     if true:
                         st = (st[0], {sr.GONDOLA: 0.045, sr.BIG: 0.05, sr.TRAM: 0.04, sr.DOUBLE: 0.045, sr.DRAG: 0.014}.get(kind, 0.036))
                     for q in (0, len(U) - 1):
                         # the station as it really looks: its own building, or the family it was built in
                         own = s.real.station(p[q]) if s.real else None
+                        if s.real and s.real.modelled(p[q]):
+                            continue                    # (the top of the Aiguille du Midi is a model of its own)
                         if li.get('station') and s.id not in sr.REAL:
                             s.real.paint.append((p[q][0], p[q][1], li['station'][1]))     # (its building takes the colour it really has)
                         if true and own is None and kind in (sr.GONDOLA, sr.BIG, sr.TRAM, sr.DOUBLE) and s.real.near_building(p[q], 0.035, 220.0):
+                            s.real.halls.append((p[q][0], p[q][1]))
                             continue                    # (its own building stands there, with the real outline)
                         mdl, size, paint = st[0], st[1], 0
                         if own is not None:
@@ -1096,7 +1330,7 @@ def main():
                             mdl, size, paint = own['model'], own.get('scale', size), sr.rgba(own.get('colour'))
                         elif li.get('station') and (kind in (sr.CHAIR, sr.BUBBLE, sr.CLOSED) or s.id not in sr.REAL):
                             mdl, paint = li['station'][0], sr.rgba(li['station'][1])
-                        elif kind in (sr.CHAIR, sr.BUBBLE, sr.CLOSED) and s.real.key != 'gudauri':
+                        elif kind in (sr.CHAIR, sr.BUBBLE, sr.CLOSED) and (not s.real or s.real.key != 'gudauri'):
                             # nobody looked at this one: an old slow chair turns round a bare wheel beside a hut,
                             # a newer one under a hood of grey or white tin
                             if kind == sr.CHAIR and 0 < seats <= 3:
@@ -1111,6 +1345,7 @@ def main():
             else:
                 Wl = U * (R + (hh[:, None] + 3.0) / 1000.0)
                 keep = simplify3(Wl, 0.002)
+                kind = 1 if typ == 'novice' else 0          # (a green piste)
                 if run_txt.get(k):
                     run_names.append([n_lines - line0, run_txt[k]])
             line_pts.append(Wl[keep].astype(np.float32)); line_cnt.append(len(keep)); line_cls.append(cls)
@@ -1119,13 +1354,15 @@ def main():
         if s.real:
             water = s.real.rivers()
             for (g, _name, small), p, U, ok, hh in drape(pl, surf, i, [q[0] for q in water], water, 0.045, 1.3):
+                if s.group in WINTER:
+                    ok = ok & (hh + s.zmin < (1300.0 if small else 1750.0))
                 for a0, b0 in runs_of(ok, 6):
                     Wl = U[a0:b0] * (R + (hh[a0:b0, None] + 2.0) / 1000.0)
                     keep = simplify3(Wl, 0.004)
                     line_pts.append(Wl[keep].astype(np.float32)); line_cnt.append(len(keep)); line_cls.append(8)
                     line_kind.append(small); line_tint.append(0); line_seats.append(0)
                     n_lines += 1
-        if s.real and s.real.france:
+        if s.real and s.real.fine:
             rails = s.real.trains()
             for g, p, U, ok, hh in drape(pl, surf, i, rails, rails, 0.045, 1.3) if rails else []:
                 for a0, b0 in runs_of(ok, 4):
@@ -1138,11 +1375,15 @@ def main():
         base = exp_map(c[i], pl.e[i], pl.n[i], np.array(s.base_xy[0]), np.array(s.base_xy[1]), R)
         bases.append(base)
         dt = dest_title.get(s.dest) if s.dest else None
+        parts = parts_of(pl, surf, i, s)
+        hx, hy, hr = heart(s)
+        mid = exp_map(c[i], pl.e[i], pl.n[i], np.array(hx), np.array(hy), R)
         labels.append({'id': s.id, 'area': s.area0, 't': s.title, 'h': s.he, 'km': s.km, 'lifts': s.lifts, 'top': round(s.top),
-                       'p': [round(float(v), 5) for v in top], 'c': [round(float(v), 5) for v in c[i]], 'r': round(s.reach, 2),
+                       'p': [round(float(v), 5) for v in top], 'c': [round(float(v), 5) for v in c[i]], 'r': round(s.reach, 2), 'v': [round(float(v), 5) for v in mid], 'vr': round(hr, 2),
                        # where the site is on the real earth and which way east is here: a GPS position becomes a place on the planet
                        'll': [round(s.lat0, 6), round(s.lon0, 6)], 'e': [round(float(v), 6) for v in pl.e[i]],
                        'dest': s.dest, 'dt': dt[0] if dt else None, 'dh': dt[1] if dt else None, 'l0': line0, 'ln': n_lines - line0,
+                       **({'parts': parts} if parts else {}),
                        **({'ts': 1} if true else {}), 'liftn': lift_names, 'runn': run_names})
     put('line_pts', np.concatenate(line_pts)); put('line_cnt', np.array(line_cnt, dtype=np.uint32)); put('line_cls', np.array(line_cls, dtype=np.uint8))
     put('line_kind', np.array(line_kind, dtype=np.uint8)); put('line_seats', np.array(line_seats, dtype=np.uint8)); put('line_tint', np.array(line_tint, dtype=np.uint32))
@@ -1178,6 +1419,7 @@ def main():
 
     # the real roads of the sites that are known: the highway through the resort, the village street
     real_roads = []
+    white = {}                      # (how much snow lies on a road, by its number among the real ones)
     road_xy = {}
     street_xy = {}
     bases = bases.copy()
@@ -1198,6 +1440,10 @@ def main():
                     h = np.maximum(hh[a0:b0], 1.0)
                     keep = simplify3(P * (R + h[:, None] / 1000.0), 0.0008 if fine else 0.0016)
                     real_roads.append((P[keep], h[keep] + 1.0, np.zeros(len(keep), bool), wide))
+                    if s.group in WINTER:
+                        # the streets of a high village stay white; the road up to it is cleared
+                        alt = h[keep] + s.zmin
+                        white[len(real_roads) - 1] = np.clip((alt - 1350.0) / 350.0, 0, 1) * (1.0 if wide < 0.135 else 0.45)
                     if wide >= 0.13:
                         road_xy[i].append(p[a0:b0])
                     street_xy.setdefault(i, []).append(p[a0:b0])
@@ -1230,6 +1476,7 @@ def main():
     for s in sites:
         if hasattr(s, 'r0'):
             s.r0 += len(roads)
+    first_real = len(roads)
     roads += real_roads
     rp, rc = [], []
     rw = []
@@ -1245,6 +1492,8 @@ def main():
         rw.append(np.round(w * 255).astype(np.uint8))
     if rp:
         put('road_w', np.concatenate(rw))
+        if white:
+            put('road_snow', np.concatenate([np.round(255 * white.get(k - first_real, np.zeros(len(q[0])))).astype(np.uint8) for k, q in enumerate(roads)]))
         put('road_pts', np.concatenate(rp)); put('road_cnt', np.array(rc, dtype=np.uint32))
     road_tree = cKDTree(np.concatenate([q[0] for q in roads])) if roads else None
     log('roads: %d, %d points' % (len(roads), sum(len(q[0]) for q in roads)))
@@ -1331,8 +1580,7 @@ def main():
         """Every building of a place in its real outline and height, with the facade it has where a photo showed it."""
         real = s.real
         rs = np.random.default_rng(real.seed + 5)
-        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'reality', real.key + '_houses.json')
-        known = json.load(open(path, encoding='utf-8'))['houses'] if os.path.exists(path) else []
+        known = real.faces
         fx = np.array([real.xy(q['lon'], q['lat']) for q in known]).reshape(-1, 2)
         st = np.concatenate(streets) if streets else np.zeros((0, 2))
         stree = cKDTree(st) if len(st) else None
@@ -1383,8 +1631,10 @@ def main():
                 tower, bays = q.get('tower'), q.get('bays', 0)
                 more = dict(upper=tm.rgb(q['upper']) if q.get('upper') else None, split=q.get('split', 1), shutters=q.get('shutters'),
                             pitch=q.get('pitch'), gablec=tm.rgb(q['gablec']) if q.get('gablec') else None)
-                if real.france and real.btags[k].get('ign:h'):
-                    fl = max(1, int(round(float(real.btags[k]['ign:h']) / tm.FLOOR_M)))      # (measured: better than floors counted on a photo)
+                if real.fine and real.btags[k].get('ign:h'):
+                    high = float(real.btags[k]['ign:h']) / tm.FLOOR_M      # (measured: better than floors counted on a photo)
+                    # (but not where the house was built anew since, or is measured from the bottom of the slope it steps down)
+                    fl = max(1, int(round(high))) if not q.get('floors') or 0.65 < high / q['floors'] < 1.4 else q['floors']
             elif area > 1500 or kind == 'station':
                 roof = 'flat' if area > 1500 else 'gable'; style = tm.RENDER; wall = (0.80, 0.80, 0.78)
             if kind == 'church' and not (q and 'church' in q):
@@ -1438,7 +1688,7 @@ def main():
         for k in range(len(B)):
             if B[k][4] == 'church' and ok[k] and k not in used:
                 one = (real.hand.get('tints') or {}).get('churchSpire')
-                mdl, size = steeple(s, B[k][2])
+                mdl, size = steeple(s, B[k], real.btags[k])
                 place(mdl, i, [B[k][0]], [B[k][1]], B[k][3], size, sr.rgba(one) if one else None)
         return n
 
@@ -1459,23 +1709,35 @@ def main():
         if not ok.any():
             return 0
         crowd = np.array([len(v) for v in cKDTree(np.stack([bx, by], axis=1)).query_ball_point(np.stack([bx, by], axis=1), 0.2)])
-        west = s.lon0 < 10.12 and not real.france       # Vorarlberg: shingles and bare wood instead of white walls with balconies
+        west = s.lon0 < 10.12 and not real.fine       # Vorarlberg: shingles and bare wood instead of white walls with balconies
         walls = [tm.rgb(h) for h in real.hand.get('walls') or ['#f6eedd', '#ffffff', '#f7e7c2', '#f1dcbc', '#f3dfa4', '#f4ece0', '#ebc9a9', '#e7dfc9']]
         roofs = [tm.rgb(h) for h in ('#4a3a30', '#3f3a38', '#5a4a3e', '#4b4b4e', '#6a4a36', '#7a4632')]
         # the old middle of some towns: plastered fronts in their own colours, no balconies
         pals = [real.xy(q['lon'], q['lat']) + (float(q['km']), [tm.rgb(h) for h in q['walls']], q.get('style')) for q in real.hand.get('palettes') or []]
-        look = next(q for q in FRENCH if q[1](s.lat0, s.lon0)) if real.france else None
+        look = look_of(s)
         if look:
-            walls = [tm.rgb(h) for h in real.hand.get('walls') or look[2]]
-            roofs = [tm.rgb(h) for h in real.hand.get('roofs') or look[5]]
+            paints = {}
             pals = [p + (q.get('roofs'), q.get('flat')) for p, q in zip(pals, real.hand.get('palettes') or [])]
         paint = np.array([(a, b) for a, b, _ in real.paint]).reshape(-1, 2)
+        halls = np.array(real.halls).reshape(-1, 2)
+        churches = [real.xy(q['lon'], q['lat']) + (q,) for q in real.faces if q.get('church')]
         woods = [(0.36, 0.23, 0.14), (0.28, 0.18, 0.11), (0.47, 0.31, 0.19), (0.33, 0.26, 0.21)]
         rows = []
         for k in np.nonzero(ok)[0]:
             x, y, area, heading, kind, name, levels = B[k]
+            if look:
+                look = look_of(s, x, y)
+                own_walls, own_roofs = real.colours_at(x, y)
+                key = look[0], id(own_walls), id(own_roofs)
+                if key not in paints:
+                    paints[key] = [tm.rgb(h) for h in own_walls or look[2]], [tm.rgb(h) for h in own_roofs or look[5]]
+                walls, roofs = paints[key]
             g = real.outlines[k]; t = real.btags[k]
             poly = shapely.geometry.Polygon((g - (x, y)) * 1000.0)
+            if look and len(halls) and kind == 'house' and area > 150:
+                d = np.hypot(halls[:, 0] - x, halls[:, 1] - y)
+                if d.min() < 0.05 and poly.distance(shapely.geometry.Point((halls[int(np.argmin(d))] - (x, y)) * 1000.0)) < 4.0:
+                    kind = 'station'                    # (a gondola ends inside it)
             if not poly.is_valid:
                 poly = poly.buffer(0)
                 if poly.geom_type != 'Polygon':
@@ -1511,7 +1773,7 @@ def main():
                 else:
                     style = tm.BALCONY if rs.random() < (max(0.5, look[4]) if big else look[4]) else tm.RENDER
                     wall = walls[int(rs.integers(0, len(walls)))]
-                    if mat == 'stone' and rs.random() < 0.6 and not real.hand.get('walls'):
+                    if mat == 'stone' and rs.random() < 0.6 and not own_walls:
                         wall = tm.rgb(STONE[int(rs.integers(0, 5))])
                     elif big and (mat == 'concrete' or rs.random() < 0.35):
                         wall = tm.rgb(CONCRETE[int(rs.integers(0, 5))])
@@ -1521,6 +1783,8 @@ def main():
                     tall = max(2.4, tall)
             if kind == 'station' or area > 1500 and kind != 'hotel' or t.get('roof:shape') == 'flat' or t.get('building') in ('roof', 'garages', 'industrial', 'retail'):
                 pitch = 0.0; style = tm.RENDER; wall = (0.80, 0.80, 0.78)
+                if look and (kind == 'station' or t.get('building') in ('roof', 'garages', 'garage', 'parking', 'industrial', 'warehouse') or t.get('amenity') == 'parking'):
+                    style = tm.BOARDS; wall = tm.rgb(('#a9b0b5', '#8d959b', '#c4c8ca', '#77716a')[int(rs.integers(0, 4))])     # (ribbed metal, nobody lives there)
             if village and kind != 'shed' and pitch and not look:
                 for px, py, pkm, pw, pst in pals:
                     if math.hypot(x - px, y - py) < pkm:
@@ -1536,10 +1800,15 @@ def main():
                             roofc = tm.rgb(pr[int(rs.integers(0, len(pr)))])
                         if pflat and area > 120:
                             pitch = 0.0
+            if look and kind == 'chapel':
+                style = tm.RENDER; wall = tm.rgb('#ece6da')
+                near = min(churches, key=lambda q: math.hypot(q[0] - x, q[1] - y), default=None)
+                if near and math.hypot(near[0] - x, near[1] - y) < 0.03:
+                    wall, roofc = tm.rgb(near[2]['wall']), tm.rgb(near[2].get('roofc') or '#55585c')      # (a wing of the church of a photo)
             if len(paint) and area > 150:
                 d = np.hypot(paint[:, 0] - x, paint[:, 1] - y); q = int(np.argmin(d))
                 if d[q] < (0.045 if kind == 'station' else 0.03):
-                    wall = tm.rgb(real.paint[q][2]); pitch = 0.0; style = tm.RENDER
+                    wall = tm.rgb(real.paint[q][2]); pitch = 0.0; style = tm.BOARDS if look and kind == 'station' else tm.RENDER
             for key in ('building:colour', 'roof:colour'):
                 v = t.get(key) or ''
                 if len(v) == 7 and v[0] == '#':
@@ -1603,6 +1872,9 @@ def main():
         t = t[:ny * 2, :nx * 2].reshape(ny, 2, nx, 2).mean((1, 3))
         Y, X = np.mgrid[0:ny, 0:nx]
         x = (float(g['x0']) + (X + 0.5) * 2 * step - step / 2).ravel(); y = (float(g['y0']) + (Y + 0.5) * 2 * step - step / 2).ravel()
+        if s.group in WINTER:
+            z = g['h'].astype(np.float64)[:ny * 2, :nx * 2].reshape(ny, 2, nx, 2).mean((1, 3))
+            t = t * (z < tree_line(s) + 50.0) * treeless(s, x, y).reshape(ny, nx)
         v = t.ravel() * (sample(s.W, s, x, y, 0.0) > 0.4) * np.clip((sample(s.Dp, s, x, y, 9.0) - 0.015) / 0.03, 0, 1)
         on = np.nonzero(v > 30)[0]
         v[on] *= mine(pl, i, x[on], y[on])
@@ -1642,23 +1914,21 @@ def main():
         # the houses: the real ones, the important ones first, as many as the toy scale has room for
         B = real.buildings()
         placed = []
+        n_all = 0
         true = bool(hand.get('true_scale'))
         if true:
             if s.id in sr.REAL:
                 n_all = town(i, s, B, street_xy.get(i) or [], keep_out, clear_of)
             elif B:
-                path = os.path.join(sr.HAND, real.key + '_houses.json')
-                seen_on_photo = town(i, s, B, street_xy.get(i) or [], keep_out, clear_of, True) if os.path.exists(path) else ()
+                seen_on_photo = town(i, s, B, street_xy.get(i) or [], keep_out, clear_of, True) if real.faces else ()
                 n_all = plain_houses(i, s, B, seen_on_photo)
-                ch = [b for k, b in enumerate(B) if b[4] == 'church' and k not in seen_on_photo and clear_of(np.array([b[0]]), np.array([b[1]]))[0] < 0.95 and mine(pl, i, np.array([b[0]]), np.array([b[1]]))[0]]
-                for b in ch:
-                    mdl, size = steeple(s, b[2])
+                ch = [(b, real.btags[k]) for k, b in enumerate(B) if b[4] == 'church' and k not in seen_on_photo and clear_of(np.array([b[0]]), np.array([b[1]]))[0] < 0.95 and mine(pl, i, np.array([b[0]]), np.array([b[1]]))[0]]
+                for b, tags in ch:
+                    mdl, size = steeple(s, b, tags)
                     place(mdl, i, [b[0]], [b[1]], b[3], size, palette[int(rs.integers(0, 3))] if mdl == 'churchSpire' else None)
             B = []
         if s.ground:
             wood(i, s)
-        else:
-            n_all = 0
         # a building that has its own model by hand (a known hotel) is not drawn a second time as a plain house
         # a quarter with a look of its own: {lat, lon, km, model} - every big house inside it is that model
         quarters = [real.xy(q['lon'], q['lat']) + (q.get('km', 0.3), q['model']) for q in hand.get('quarters') or []]
@@ -1732,6 +2002,8 @@ def main():
         if rtree is not None and not true:
             ok &= rtree.query(np.stack([tx, ty], axis=1))[0] > 0.1
         ok &= free(tx, ty)
+        if s.group in WINTER:
+            ok &= sample(s.H, s, tx, ty, 0.0) + s.zmin < tree_line(s)
         for q in placed:
             ok &= np.hypot(tx - q[0], ty - q[1]) > 0.6 * q[2] + 0.03
         if true and not s.ground:
@@ -1810,7 +2082,14 @@ def main():
             hand_at.append((x, y))
         for q in hand.get('props') or []:
             x, y = real.xy(q['lon'], q['lat'])
-            place(q['model'], i, [x], [y], math.radians(q.get('heading', 0.0)), q['scale'], sr.rgba(q['colour']) if q.get('colour') else None, q.get('up', 0.0))
+            up = q.get('up', 0.0)
+            if 'el' in q:                               # (a rock of the mountain: its foot is so many metres above the sea)
+                u = exp_map(c[i], pl.e[i], pl.n[i], np.array([x]), np.array([y]), R); u /= np.linalg.norm(u, axis=1)[:, None]
+                up = q['el'] - s.zmin - float(surf.height(u)[0])
+            place(q['model'], i, [x], [y], math.radians(q.get('heading', 0.0)), q['scale'], sr.rgba(q['colour']) if q.get('colour') else None, up)
+            if q.get('label'):
+                label(q['name'], q.get('he'), 3, x, y, 1000.0 * q['scale'])
+                seen.add(q['name'].lower())
         for q in hand.get('crowds') or []:
             # a crowd: middle, the way it looks, half width and half depth (km), how many, 1 = a party
             x, y = real.xy(q['lon'], q['lat'])
@@ -1842,7 +2121,7 @@ def main():
             seen.add(name.lower())
         site_places[i] = out
         log('%s: %d of %d houses placed, %d trees, %d snow guns, %d avalanche barriers, %d named places' % (
-            real.name, len(placed), n_all, len(tx), len(guns), len(fences), len(out)))
+            real.name, n_all if true else len(placed), n_all if true else len(real.buildings()), len(tx), len(guns), len(fences), len(out)))
         return true or len(placed) >= 10
 
     # a village under every site: chalets around the bottom station, a church under the bigger ones
@@ -1967,15 +2246,22 @@ def main():
             traffic.append({'r': ri, 'k': kind, 'u': round(float(rng.random()), 4), 'v': round(float(speed), 4), 'd': 1 if rng.random() < 0.5 else -1,
                             'tint': int(rng.integers(0, 6))})
 
+    # the pale mountains: round these sites the bare rock is dolomite, not granite (x, y, z, cosine of how far)
+    pale = [[round(float(v), 5) for v in c[i]] + [round(math.cos((s.reach + RIM) / R), 5)] for i, s in enumerate(sites) if sr.KEYS.get(s.id) in PALE]
+
     meta = {'v': 1, 'group': a.group, 'name': name, 'he': ginfo['he'], 'en': ginfo['en'], 'area': round(area), 'R': round(R, 4), 'n': n,
             'check': [round(float(v), 6) for v in V[len(V) // 3]], 'footprint': round(foot), 'overlap_left': round(worst, 3),
             'layout_iterations': iters, 'water': round(float(F['lake'].mean()), 4), 'mountain': round(float(F['on'].mean()), 4),
             'highest': round(float(F['h'].max())), 'sites': [dict(l, places=site_places.get(k, []), **({'crowds': site_crowds[k]} if k in site_crowds else {}), **({'wood': wood_at[k]} if k in wood_at else {}),
-                                        **({'r0': sites[k].r0, 'rn': sites[k].rn} if getattr(sites[k], 'rn', 0) else {})) for k, l in enumerate(labels)], 'traffic': traffic, **({'town': town_r} if town_r else {}), **({'quarters': quarters_out} if quarters_out else {}), 'landmarks': marks, 'things': counts, 'bin': index}
+                                        **({'r0': sites[k].r0, 'rn': sites[k].rn} if getattr(sites[k], 'rn', 0) else {})) for k, l in enumerate(labels)], 'traffic': traffic, **({'town': town_r} if town_r else {}), **({'quarters': quarters_out} if quarters_out else {}), 'landmarks': marks, **({'pale': pale} if pale else {}), 'things': counts, 'bin': index}
     with open(os.path.join(OUT, name + '.bin'), 'wb') as fh:
         for b in blobs:
             fh.write(b)
     json.dump(meta, open(os.path.join(OUT, name + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    if any(s.ground for s in sites):
+        import relief
+        share = relief.bake(sys.modules[__name__], pl, n, os.path.join(ROOT, 'app', 'src', 'main', 'assets', 'planets', name + '.relief'))
+        log('relief: %.0f%% of the planet has more of it than the mesh shows' % (100 * share))
     log('wrote %s.json %d bytes, %s.bin %d bytes' % (name, os.path.getsize(os.path.join(OUT, name + '.json')), name, os.path.getsize(os.path.join(OUT, name + '.bin'))))
 
 

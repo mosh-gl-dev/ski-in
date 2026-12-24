@@ -1,0 +1,167 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/pila.json). The aerial mosaic is shifted 5-35 m against the map, so every point lies inside the outline of OpenStreetMap.",
+ "houses": [
+  {
+   "name": "Chiesa di Sant'Orso, Cogne",
+   "church": true,
+   "lat": 45.60962,
+   "lon": 7.35591,
+   "wall": "#cfc6b2",
+   "roofc": "#85877f",
+   "eaves": 9,
+   "pitch": 0.5,
+   "towers": [
+    {
+     "w": 5.5,
+     "h": 26,
+     "cap": "onion",
+     "caph": 6,
+     "capc": "#6f7472",
+     "lat": 45.60957,
+     "lon": 7.35592
+    }
+   ]
+  },
+  {
+   "name": "Collegiata di Sant'Orso, Aosta",
+   "church": true,
+   "lat": 45.7394,
+   "lon": 7.32546,
+   "wall": "#b8b1a2",
+   "roofc": "#8a8c86",
+   "eaves": 12,
+   "pitch": 0.5,
+   "towers": [
+    {
+     "w": 8,
+     "h": 39,
+     "cap": "pyramid",
+     "caph": 5,
+     "capc": "#8a8a82",
+     "lat": 45.73932,
+     "lon": 7.32498
+    }
+   ]
+  },
+  {
+   "name": "La Stella di Pila",
+   "lat": 45.65371,
+   "lon": 7.3117,
+   "floors": 3,
+   "wall": "#4a4640",
+   "roof": "hip",
+   "roofc": "#3c3a36",
+   "style": "glass",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hotel Bellevue, Cogne",
+   "lat": 45.60666,
+   "lon": 7.35549,
+   "floors": 5,
+   "wall": "#eeece6",
+   "roof": "gable",
+   "roofc": "#8e8f8a",
+   "style": "balcony",
+   "tower": null,
+   "bays": 7
+  },
+  {
+   "name": "Hotel Sant'Orso, Cogne",
+   "lat": 45.60832,
+   "lon": 7.35471,
+   "floors": 6,
+   "wall": "#e0a640",
+   "roof": "gable",
+   "roofc": "#7c7e7b",
+   "style": "balcony",
+   "tower": null,
+   "bays": 4
+  },
+  {
+   "name": "Hotel Miramonti, Cogne",
+   "lat": 45.60924,
+   "lon": 7.35398,
+   "floors": 4,
+   "wall": "#ece6da",
+   "roof": "gable",
+   "roofc": "#6f716e",
+   "style": "render",
+   "tower": null,
+   "bays": 5
+  },
+  {
+   "name": "Hotel du Soleil, Cogne",
+   "lat": 45.60958,
+   "lon": 7.35352,
+   "floors": 4,
+   "wall": "#ecd2c6",
+   "roof": "gable",
+   "roofc": "#7c7e7b",
+   "style": "balcony",
+   "tower": null,
+   "bays": 4
+  },
+  {
+   "name": "Residence Château Royal, Cogne",
+   "lat": 45.61009,
+   "lon": 7.35556,
+   "floors": 6,
+   "wall": "#cdb79a",
+   "roof": "gable",
+   "roofc": "#8e8f8a",
+   "style": "render",
+   "tower": null,
+   "bays": 3
+  },
+  {
+   "name": "La Maison Mont Blanc, Cogne",
+   "lat": 45.60688,
+   "lon": 7.35603,
+   "floors": 3,
+   "wall": "#948f84",
+   "roof": "gable",
+   "roofc": "#8e8f8a",
+   "style": "balcony",
+   "tower": null,
+   "bays": 4
+  },
+  {
+   "name": "Grande Gorraz, Pila",
+   "lat": 45.68209,
+   "lon": 7.31045,
+   "floors": 6,
+   "wall": "#5d4a3c",
+   "roof": "flat",
+   "roofc": "#8d8577",
+   "style": "balcony",
+   "tower": null,
+   "bays": 12
+  },
+  {
+   "name": "Restaurant at the Chamolé chair, Pila",
+   "lat": 45.69016,
+   "lon": 7.31126,
+   "floors": 2,
+   "wall": "#efece6",
+   "roof": "gable",
+   "roofc": "#7d3a34",
+   "style": "balcony",
+   "tower": null,
+   "bays": 5
+  },
+  {
+   "name": "Municipio di Aosta",
+   "lat": 45.73754,
+   "lon": 7.3203,
+   "floors": 4,
+   "wall": "#e6d29e",
+   "roof": "gable",
+   "roofc": "#8a8c86",
+   "style": "render",
+   "tower": null,
+   "bays": 21
+  }
+ ]
+}

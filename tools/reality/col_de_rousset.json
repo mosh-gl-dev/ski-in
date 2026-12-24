@@ -1,0 +1,169 @@
+{
+ "_about": "Col de Rousset: seen on photos, the official map and the IGN aerial. Sources: data-sources/research/fr/out/col_de_rousset.json",
+ "lifts": {
+  "Rousset Express": {
+   "he": "רוסה אקספרס",
+   "kind": "chair",
+   "seats": 4,
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#b9bdc0"
+   ]
+  },
+  "Écondus": {
+   "he": "אקונדו"
+  },
+  "Échelette": {
+   "he": "אשלט"
+  },
+  "Berger": {
+   "he": "ברז'ה"
+  },
+  "Abreuvoir": {
+   "he": "אברוואר"
+  },
+  "Vallon": {
+   "he": "ואלון"
+  },
+  "Bergerie": {
+   "he": "ברז'רי"
+  },
+  "Jardin Enfant": {
+   "he": "ז'ארדן אנפאן"
+  },
+  "Skieurs": {
+   "he": "סקיאר"
+  }
+ },
+ "new_lifts": [
+  {
+   "name": "Tapis",
+   "he": "טאפי",
+   "kind": "carpet",
+   "a": [
+    44.84002,
+    5.4063
+   ],
+   "b": [
+    44.83938,
+    5.40609
+   ]
+  }
+ ],
+ "pistes": [
+  {
+   "name": "Chemin de Beure",
+   "lat": 44.83937,
+   "lon": 5.41076,
+   "colour": "blue"
+  },
+  {
+   "name": "Boulevard",
+   "lat": 44.84246,
+   "lon": 5.41175,
+   "colour": "blue"
+  },
+  {
+   "name": "Vallon",
+   "lat": 44.83595,
+   "lon": 5.40708,
+   "colour": "blue"
+  },
+  {
+   "name": "Vallon",
+   "lat": 44.83207,
+   "lon": 5.40596,
+   "colour": "blue"
+  }
+ ],
+ "walls": [
+  "#cfc3a6",
+  "#9c9080",
+  "#5a3423",
+  "#e6e0d4",
+  "#b5a58c",
+  "#7a4a30"
+ ],
+ "roofs": [
+  "#8e9bb0",
+  "#6f8398",
+  "#77726a",
+  "#5f6670"
+ ],
+ "palettes": [
+  {
+   "name": "Col de Rousset station",
+   "lat": 44.8396,
+   "lon": 5.4061,
+   "km": 0.25,
+   "walls": [
+    "#cfc3a6",
+    "#9c9080",
+    "#5a3423",
+    "#e6e0d4"
+   ],
+   "roofs": [
+    "#8e9bb0",
+    "#6f8398",
+    "#77726a"
+   ],
+   "style": "balcony"
+  }
+ ],
+ "places": [
+  {
+   "name": "Les Runes",
+   "he": "לה רון",
+   "kind": "food",
+   "lat": 44.83943,
+   "lon": 5.40651
+  },
+  {
+   "name": "Le Carnotzet",
+   "he": "לה קרנוצה",
+   "kind": "food",
+   "lat": 44.83945,
+   "lon": 5.4056
+  },
+  {
+   "name": "Luge sur rail",
+   "he": "מזחלת הרים על פסים",
+   "kind": "landmark",
+   "lat": 44.83783,
+   "lon": 5.40587
+  },
+  {
+   "name": "Snow park de l'Abreuvoir",
+   "he": "סנופארק אברוואר",
+   "kind": "landmark",
+   "lat": 44.83802,
+   "lon": 5.42327
+  },
+  {
+   "name": "Montagne de Beure",
+   "he": "מונטאן דה בר",
+   "kind": "landmark",
+   "lat": 44.83929,
+   "lon": 5.42448
+  },
+  {
+   "name": "But Sapiau",
+   "he": "בו ספיו 1619",
+   "kind": "peak",
+   "lat": 44.82597,
+   "lon": 5.4175
+  },
+  {
+   "name": "Col de Rousset (col)",
+   "he": "מעבר רוסה 1367",
+   "kind": "landmark",
+   "lat": 44.83749,
+   "lon": 5.40181
+  }
+ ],
+ "he": {
+  "Chamaloc": "שאמאלוק",
+  "St.-Agnan-en-Vercors": "סן-אניאן-אן-ורקור"
+ }
+}

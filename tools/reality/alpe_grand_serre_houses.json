@@ -1,0 +1,65 @@
+{
+ "_about": "Fronts seen on photos; points checked against IGN BD TOPO buildings and the aerial.",
+ "houses": [
+  {
+   "name": "Les Mélèzes",
+   "lat": 45.02454,
+   "lon": 5.861068,
+   "floors": 4,
+   "wall": "#33261f",
+   "roof": "gable",
+   "roofc": "#9aa3ae",
+   "style": "balcony"
+  },
+  {
+   "name": "La Bergerie",
+   "lat": 45.022527,
+   "lon": 5.861749,
+   "floors": 3,
+   "wall": "#f0ede6",
+   "roof": "gable",
+   "roofc": "#7e8894",
+   "style": "balcony"
+  },
+  {
+   "name": "L'Éterlou",
+   "lat": 45.023865,
+   "lon": 5.862071,
+   "floors": 1,
+   "wall": "#a5683a",
+   "roof": "gable",
+   "roofc": "#5f6874",
+   "style": "timber"
+  },
+  {
+   "name": "Residence of Le Coco Bel Oeil",
+   "lat": 45.0238,
+   "lon": 5.86147,
+   "floors": 4,
+   "wall": "#efeae0",
+   "roof": "gable",
+   "roofc": "#a9b4c0",
+   "style": "balcony"
+  },
+  {
+   "name": "Ma Chaumière",
+   "lat": 45.027536,
+   "lon": 5.846887,
+   "floors": 2,
+   "wall": "#cdbfa8",
+   "roof": "gable",
+   "roofc": "#5b626b",
+   "style": "balcony"
+  },
+  {
+   "name": "Mairie de La Morte",
+   "lat": 45.02922,
+   "lon": 5.856591,
+   "floors": 1,
+   "wall": "#ddd5ca",
+   "roof": "gable",
+   "roofc": "#7b7f84",
+   "style": "render"
+  }
+ ]
+}

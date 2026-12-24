@@ -1,0 +1,181 @@
+{
+ "key": "champorcher",
+ "id": "f0902c6d8346",
+ "title": "Champorcher",
+ "he": "שמפורשה",
+ "km": 15.1,
+ "also": [],
+ "villages": [],
+ "web": "http://www.monterosa-ski.com/",
+ "middle": [
+  45.61101,
+  7.58587
+ ],
+ "heights_m": [
+  1443.5,
+  2492.8
+ ],
+ "box": {
+  "south": 45.6008,
+  "north": 45.6212,
+  "west": 7.5658,
+  "east": 7.606
+ },
+ "lifts": [
+  {
+   "name": "Cimetta Rossa",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 2088,
+   "from_m": 1899,
+   "to_m": 2489,
+   "a": [
+    45.61222,
+    7.58948
+   ],
+   "b": [
+    45.60323,
+    7.56596
+   ]
+  },
+  {
+   "name": "Chardonney - Laris",
+   "ref": null,
+   "type": "gondola",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1571,
+   "from_m": 1444,
+   "to_m": 1892,
+   "a": [
+    45.621,
+    7.60588
+   ],
+   "b": [
+    45.61215,
+    7.59016
+   ]
+  },
+  {
+   "name": "Laris",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 1058,
+   "from_m": 1893,
+   "to_m": 2168,
+   "a": [
+    45.61144,
+    7.59063
+   ],
+   "b": [
+    45.60626,
+    7.57925
+   ]
+  },
+  {
+   "name": "Madeleine",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 526,
+   "from_m": 1811,
+   "to_m": 2055,
+   "a": [
+    45.61445,
+    7.58024
+   ],
+   "b": [
+    45.61009,
+    7.58283
+   ]
+  },
+  {
+   "name": "Baby Laris",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 282,
+   "from_m": 1891,
+   "to_m": 1931,
+   "a": [
+    45.61184,
+    7.59037
+   ],
+   "b": [
+    45.61006,
+    7.5878
+   ]
+  },
+  {
+   "name": "Tapis Roulant",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 96,
+   "from_m": 1896,
+   "to_m": 1908,
+   "a": [
+    45.61244,
+    7.58988
+   ],
+   "b": [
+    45.61328,
+    7.58959
+   ]
+  },
+  {
+   "name": "Snow Park",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 70,
+   "from_m": 1927,
+   "to_m": 1932,
+   "a": [
+    45.61117,
+    7.58756
+   ],
+   "b": [
+    45.61138,
+    7.58672
+   ]
+  }
+ ],
+ "runs": [
+  "Baby Laris (easy)",
+  "Bosco (intermediate)",
+  "Bosco Variante 1 (intermediate)",
+  "Bosco Variante 3 (advanced)",
+  "Bosco Variante 3 (intermediate)",
+  "Campo scuola (novice)",
+  "Cimetta Rossa DX (intermediate)",
+  "Cimetta Rossa Panoramica (intermediate)",
+  "Cimetta Rossa SX (intermediate)",
+  "Cimetta Rossa Variante 1 (intermediate)",
+  "Competizione Variante 2 (intermediate)",
+  "Competizione Variante 3 (intermediate)",
+  "Competizione variante 1 (intermediate)",
+  "Debuttanti (intermediate)",
+  "Gran Comba (intermediate)",
+  "Gran Comba Variante 2 (advanced)",
+  "L5 (advanced)",
+  "Principianti (novice)",
+  "Rientro (advanced)",
+  "Snowpark (intermediate)"
+ ]
+}

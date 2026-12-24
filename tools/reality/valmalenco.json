@@ -1,0 +1,229 @@
+{
+ "_about": "What was found by hand about this space, winter 2026/27. Sources: data-sources/research/it/out/valmalenco.json",
+ "lifts": {
+  "Pedrana - Barchi - Palù": {
+   "he": "פדרנה–ברקי–פאלו",
+   "station": [
+    "stationHood",
+    "#26282f"
+   ]
+  },
+  "Snow Eagle": {
+   "he": "סנואו איגל",
+   "colour": "#c4353a",
+   "seats": 160
+  },
+  "Scerscen - Cima Motta": {
+   "he": "שרשן–צ'ימה מוטה"
+  },
+  "Alpe Palú - Cima Motta": {
+   "he": "אלפה פאלו–צ'ימה מוטה"
+  },
+  "Bocchel del Torno": {
+   "he": "בוקל דל טורנו"
+  },
+  "Baby Bernina": {
+   "he": "בייבי ברנינה"
+  },
+  "Ascensore inclinato": {
+   "he": "המעלית המשופעת",
+   "seats": 40
+  },
+  "Del Dosso": {
+   "he": "דל דוסו"
+  },
+  "Baby": {
+   "he": "בייבי"
+  },
+  "Baby 2": {
+   "he": "בייבי 2"
+  }
+ },
+ "walls": [
+  "#efe6d2",
+  "#e9e4d8",
+  "#b5743c",
+  "#8b857a",
+  "#a99f8d",
+  "#7a5236"
+ ],
+ "roofs": [
+  "#8d8a83",
+  "#a09c92",
+  "#77756f",
+  "#8f9498"
+ ],
+ "palettes": [
+  {
+   "name": "Chiesa in Valmalenco",
+   "lat": 46.2668,
+   "lon": 9.8497,
+   "km": 1.2,
+   "walls": [
+    "#efe6d2",
+    "#e9e4d8",
+    "#b5743c",
+    "#8b857a",
+    "#a99f8d"
+   ],
+   "roofs": [
+    "#8d8a83",
+    "#a09c92",
+    "#77756f"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Alpe Palù",
+   "lat": 46.2915,
+   "lon": 9.866,
+   "km": 0.9,
+   "walls": [
+    "#b5803f",
+    "#8b857a",
+    "#7a5236"
+   ],
+   "roofs": [
+    "#8f9498",
+    "#8d8a83",
+    "#77756f"
+   ],
+   "style": "timber"
+  }
+ ],
+ "places": [
+  {
+   "name": "Rifugio Lago Palù",
+   "he": "ריפוג'ו לאגו פאלו",
+   "kind": "food",
+   "lat": 46.30388,
+   "lon": 9.86881
+  },
+  {
+   "name": "Rifugio Motta",
+   "he": "ריפוג'ו מוטה",
+   "kind": "food",
+   "lat": 46.28914,
+   "lon": 9.8748
+  },
+  {
+   "name": "Agriturismo Malga Rundai",
+   "he": "מלגה רונדאי",
+   "kind": "food",
+   "lat": 46.29269,
+   "lon": 9.87123
+  },
+  {
+   "name": "Snowedding",
+   "he": "סנואודינג",
+   "kind": "food",
+   "lat": 46.29985,
+   "lon": 9.86588
+  },
+  {
+   "name": "Rifugio Barchi",
+   "he": "ריפוג'ו ברקי",
+   "kind": "food",
+   "lat": 46.3005,
+   "lon": 9.85261
+  },
+  {
+   "name": "La Güsa",
+   "he": "לה גוזה",
+   "kind": "food",
+   "lat": 46.29957,
+   "lon": 9.85276
+  },
+  {
+   "name": "Lago Palù",
+   "he": "אגם פאלו",
+   "kind": "landmark",
+   "lat": 46.30006,
+   "lon": 9.86911
+  },
+  {
+   "name": "Santuario Madonna delle Grazie",
+   "he": "כנסיית מדונה דלה גרציה",
+   "kind": "landmark",
+   "lat": 46.27303,
+   "lon": 9.84463
+  },
+  {
+   "name": "Santuario Madonna degli Alpini",
+   "he": "כנסיית מדונה של האלפיני",
+   "kind": "landmark",
+   "lat": 46.2642,
+   "lon": 9.84833
+  },
+  {
+   "name": "Bagnada",
+   "he": "מוזיאון המכרה בניאדה",
+   "kind": "landmark",
+   "lat": 46.28116,
+   "lon": 9.89546
+  },
+  {
+   "name": "Sasso Alto",
+   "he": "סאסו אלטו 2336",
+   "kind": "peak",
+   "lat": 46.28772,
+   "lon": 9.88449
+  },
+  {
+   "name": "Monte Roggione",
+   "he": "מונטה רוג'ונה 2361",
+   "kind": "peak",
+   "lat": 46.29845,
+   "lon": 9.88302
+  }
+ ],
+ "he": {
+  "Chiesa in Valmalenco": "קייזה אין ולמלנקו",
+  "Lanzada": "לנצאדה",
+  "Caspoggio": "קספוג'ו",
+  "Primolo": "פרימולו",
+  "San Giuseppe": "סן ג'וזפה",
+  "Barchi": "ברקי",
+  "Franscia": "פרנשה",
+  "Prati Pedrana": "פראטי פדרנה",
+  "Vetto": "וטו",
+  "Tornadri": "טורנדרי",
+  "Vassalini": "וסליני",
+  "Ponte": "פונטה",
+  "Valrosera": "ולרוזרה"
+ },
+ "parts": [
+  {
+   "name": "Alpe Palù",
+   "he": "אלפה פאלו",
+   "lat": 46.2915,
+   "lon": 9.866,
+   "km": 2,
+   "also": [
+    "Snow Eagle",
+    "Chiesa in Valmalenco"
+   ]
+  },
+  {
+   "name": "Cima Motta – Scerscen",
+   "he": "צ'ימה מוטה – שרשן",
+   "lat": 46.2935,
+   "lon": 9.889,
+   "km": 2,
+   "also": [
+    "Sasso Alto",
+    "Bocchel del Torno"
+   ]
+  },
+  {
+   "name": "San Giuseppe – Barchi",
+   "he": "סן ג'וזפה – ברקי",
+   "lat": 46.2995,
+   "lon": 9.846,
+   "km": 2,
+   "also": [
+    "Pedrana"
+   ]
+  }
+ ]
+}

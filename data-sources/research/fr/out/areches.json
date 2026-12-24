@@ -1,0 +1,102 @@
+{
+ "key": "areches",
+ "status": "open",
+ "status_note": "season 2026/27: 19/12/2026 to 04/04/2027, pre-opening 12-13/12/2026",
+ "official_km": 50,
+ "official_lifts": 14,
+ "map_errors": [
+  "TKE - Forclaz is drawn as a closed loop, both ends at 45.64658,6.56039; the real top is at the Col de la Forclaz, 45.64028,6.55097, length 1.02 km (https://www.remontees-mecaniques.net/bdd/reportage-2957.html)"
+ ],
+ "signature": [
+  "Tower of the church of Arêches (45.68608,6.56851): white square shaft, dark slate belfry stage, lantern and needle spire, about 35-38 m in all (estimated)",
+  "Le Grand Mont (45.63156,6.53675, 2686 m): broad rocky head over the whole area; terrain",
+  "Arch dam of Saint-Guérin (45.65041,6.57925): thin curved concrete wall, 250 m along the top, 70 m high above its foundation, crest at 1559 m, lake behind it; colour not seen",
+  "Big stepped field of brown chalets above Arêches (45.6882,6.5655)"
+ ],
+ "facts": [
+  {
+   "about": "season",
+   "what": "19/12/2026 to 04/04/2027, pre-opening on 12-13/12/2026 if there is snow",
+   "seen": "text",
+   "url": "https://www.areches-beaufort.com/pratique/etat-des-pistes-en-hiver/"
+  },
+  {
+   "about": "official numbers",
+   "what": "50 km; 14 lifts: 4 chairs, 1 gondola, 8 drags, 1 covered carpet - exactly the lifts of the map (the map has one more small carpet)",
+   "seen": "text",
+   "url": "https://www.areches-beaufort.com/pratique/etat-des-pistes-en-hiver/"
+  },
+  {
+   "about": "Le Bois",
+   "what": "10-seat Poma gondola of 2020; near-black cabins with a red star; long dark grey stations with white letters LE BOIS, wood below, dark glass above",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8487.html"
+  },
+  {
+   "about": "TSD4 - Grand Mont",
+   "what": "station in grey corrugated metal with a black glass hood; brown wooden hut",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-56.html"
+  },
+  {
+   "about": "TSD4 - Piapolay",
+   "what": "station: ochre wooden band below, dark grey metal above",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2473.html"
+  },
+  {
+   "about": "TSF4 - Les Bonnets Rouges, TSF4 - Combettes",
+   "what": "4-seat fixed chairs, grey steel, small dark wooden huts",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2958.html"
+  },
+  {
+   "about": "TKE - Forclaz",
+   "what": "the drag runs; only its line on the map is wrong: drawn as a loop up and down with both ends at the bottom. It is taken off and drawn again as new lift Forclaz from 45.64658,6.56039 to 45.64028,6.55097 (the far point of the same loop)",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2957.html"
+  },
+  {
+   "about": "Grande Combe",
+   "what": "one double drag on the official plan; its twin Légette is gone",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/cache/reportages/8487/photos/Bois1.jpg"
+  },
+  {
+   "about": "pistes",
+   "what": "official plan: the colours of the map agree where they could be compared",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/cache/reportages/8487/photos/Bois1.jpg"
+  },
+  {
+   "about": "Église Saint-Jean-Baptiste",
+   "what": "white tower with a clock, above it a dark slate-grey belfry stage, then a narrow lantern and a thin spire; nave roof of grey sheet metal",
+   "seen": "photo",
+   "url": "https://www.fondation-facim.fr/en/fiche/eglise-saint-jean-baptiste-areches"
+  },
+  {
+   "about": "Residence of Le Planay",
+   "what": "four dark red-brown wooden blocks with ochre balconies and wide snowy roofs beside the bottom of Piapolay",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2473.html"
+  },
+  {
+   "about": "Arêches",
+   "what": "brown wooden chalets on white ground floors, stepped up the slope",
+   "seen": "photo",
+   "url": "https://www.areches-beaufort.com/decouvrir/nos-villages/"
+  },
+  {
+   "about": "Barrage de Saint-Guérin",
+   "what": "arch dam 1957-1961, 70 m high, 250 m along the crest, crest at 1559 m",
+   "seen": "text",
+   "url": "https://barrages-cfbr.eu/IMG/pdf/monobar_saint-gu_rin.pdf"
+  },
+  {
+   "about": "Beaufort",
+   "what": "four-floor rendered houses, cream and pale pink with blue, green and brown shutters",
+   "seen": "photo",
+   "url": "https://www.areches-beaufort.com/decouvrir/nos-villages/"
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "_about": "What was found by hand about this space (winter 2026/27). Sources: data-sources/research/it/out/palumbo.json",
+ "lifts": {},
+ "walls": [
+  "#e8e2d6",
+  "#6b4630",
+  "#8e3b2c",
+  "#a39a8c"
+ ],
+ "roofs": [
+  "#a8553f",
+  "#8a4a3a",
+  "#4f6b52",
+  "#4a4642"
+ ],
+ "he": {
+  "Villaggio Palumbo": "וילאג'ו פלומבו",
+  "Palumbo": "פלומבו"
+ },
+ "places": [
+  {
+   "name": "Villaggio Palumbo",
+   "he": "וילאג'ו פלומבו",
+   "kind": "village",
+   "lat": 39.19284,
+   "lon": 16.65249
+  },
+  {
+   "name": "Lago Ampollino",
+   "he": "אגם אמפולינו",
+   "kind": "landmark",
+   "lat": 39.19717,
+   "lon": 16.61905
+  },
+  {
+   "name": "Hotel Lo Sciatore",
+   "he": "הוטל לו שאטורה",
+   "kind": "landmark",
+   "lat": 39.19376,
+   "lon": 16.65265
+  },
+  {
+   "name": "Hotel Il Brigante",
+   "he": "הוטל איל בריגנטה",
+   "kind": "landmark",
+   "lat": 39.19747,
+   "lon": 16.65818
+  },
+  {
+   "name": "Io Sono Il Lago",
+   "he": "איו סונו איל לאגו",
+   "kind": "food",
+   "lat": 39.19597,
+   "lon": 16.65416
+  },
+  {
+   "name": "Trepido Soprano",
+   "he": "טרפידו",
+   "kind": "village",
+   "lat": 39.19458,
+   "lon": 16.68077
+  }
+ ]
+}

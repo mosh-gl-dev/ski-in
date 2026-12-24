@@ -1,0 +1,337 @@
+{
+ "key": "matterhorn~cervinia",
+ "status": "open",
+ "status_note": "season 2026/27: Breuil-Cervinia 24 Oct 2026 - 2 May 2027; Valtournenche 28 Nov - 25 Apr; Torgnon and Chamois weekends from 28 Nov 2026, daily 19 Dec - 29 Mar 2027",
+ "official_km": null,
+ "official_lifts": null,
+ "map_errors": [
+  "Three lifts (cable car B, gondola A, chair N) and a carpet all carry the name Plan Maison on the map, so one entry colours them all (45.9343,7.6337 / 45.9417,7.6565)",
+  "Funivia Buisson - Chamois: the map says 40 seats, skiresort.com 30 (45.8326,7.6011)",
+  "Lago Goillet: the map has no bubble; the chair of 2024 has one (45.9228,7.6730)",
+  "Torgnon: the carpet \"F\" and the carpet \"Tapis Roulant\" are one lift drawn twice (45.8100,7.5538)",
+  "The villages of the dossier name only Zermatt; Breuil-Cervinia, Valtournenche, Chamois and Torgnon are missing there",
+  "Aerial mosaic (Esri) and the outlines of OpenStreetMap differ by 10-60 m in the valley of Breuil; the houses follow the outlines"
+ ],
+ "signature": [
+  "Matterhorn south face, 45.97643,7.6586, 4478 m: grey-brown rock pyramid with a shoulder on both sides, seen from every street of Breuil",
+  "Testa Grigia / Plateau Rosa, 45.9344,7.7077, 3480 m: white box of the cable car station on a brown cliff edge over the glacier",
+  "Cielo Alto quarter, 45.9298,7.6345, 2100-2200 m: 1970s giants in the larch wood - a brown crescent with an arch, a wedge, a round terracotta tower about 7 floors high",
+  "Giomein, 45.9363,7.6353, about 2060 m: snaking red-brown residences of 5-7 floors with grey roofs",
+  "Plan Maison, 45.9413,7.6550, 2545 m: white hotel and the open concrete frame of the cable car station on a green-brown knoll",
+  "Ruin of the Furggen station, 45.95682,7.68107, 3492 m, on the ridge east of the Matterhorn (position from the map, look not seen on a photo)"
+ ],
+ "facts": [
+  {
+   "about": "Cime Bianche Laghi",
+   "what": "white cabins with black glass, grey-white open hall of the station; 12 seats, 1988",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l88472/"
+  },
+  {
+   "about": "Plan Maison",
+   "what": "three lifts of one name: cable car B (65, 1999) pale silver-blue cabins; gondola A (6, 1986) white / silver cabins; chair N (4, bubble, 1998) white back, clear smoked bubble. One colour covers all three",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l88469/"
+  },
+  {
+   "about": "Plan Maison",
+   "what": "gondola: white cabins, beige station hall",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l88471/"
+  },
+  {
+   "about": "Plan Maison",
+   "what": "gondola: silver cabins in 2022",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Cable_car_for_Plan_Maison.jpg"
+  },
+  {
+   "about": "Funivia del Plateau Rosa, Plateau Rosa cableway",
+   "what": "black cabins of 125, white box of the top station on the cliff, 2011",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l88470/"
+  },
+  {
+   "about": "Bec Carré",
+   "what": "six seats, dark smoked bubble, white station hood with the name in blue, 2006",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l88480/"
+  },
+  {
+   "about": "Salette",
+   "what": "white cabins, white box of the top station on pylons; 12 seats, 1997",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l96578/"
+  },
+  {
+   "about": "Pancheron",
+   "what": "smoked clear bubble over beige seats, 2009",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l88482/"
+  },
+  {
+   "about": "Cretaz",
+   "what": "dark smoked bubble; white station hood with black glass, 2006",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l88481/"
+  },
+  {
+   "about": "Lago Goillet",
+   "what": "new 2024: six seats, smoked clear bubble, dark grey seats, taupe station hood with black glass; replaced a fixed three-seater",
+   "seen": "photo",
+   "url": "https://remontees-mecaniques.net/bdd/reportage-tsd6b-lago-goillet-leitner-9048.html"
+  },
+  {
+   "about": "Gran Sometta",
+   "what": "new 2022: six seats, taupe-grey bubble, dark grey seats, taupe station hood with black glass; replaced a drag lift",
+   "seen": "photo",
+   "url": "https://www.cervinia.it/en/cosa-fare/valtournenche-il-punto-di-accesso-ideale-al-cervino-ski-paradise-grazie-alla-nuova-seggiovia-gran-sometta"
+  },
+  {
+   "about": "Cieloalto",
+   "what": "open two-seater of 1972 with red seats, blue-green pylons",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l88476/"
+  },
+  {
+   "about": "Motta",
+   "what": "open four-seater, white cap with the name on a blue band, yellow wheel",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l88487/"
+  },
+  {
+   "about": "Campetto",
+   "what": "open four-seater, yellow wheel",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l88485/"
+  },
+  {
+   "about": "Du Col",
+   "what": "open four-seater, yellow wheel",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l88486/"
+  },
+  {
+   "about": "Becca d'Aran",
+   "what": "open three-seater, green pylons",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/ski-lifts/l88484/"
+  },
+  {
+   "about": "Collet",
+   "what": "open four-seater (detachable, 2009), white-black station hood",
+   "seen": "photo",
+   "url": "https://remontees-mecaniques.net/bdd/reportage-tsd4-chantourne-collet-leitner-9403.html"
+  },
+  {
+   "about": "Col Fenêtre",
+   "what": "open two-seater with blue seats, green pylons, red wheel; still runs, a six-seater with a bubble is planned for 2027",
+   "seen": "photo",
+   "url": "https://remontees-mecaniques.net/bdd/reportage-tsf2-col-fenetre-leitner-9426.html"
+  },
+  {
+   "about": "Mongnod - Chantorné",
+   "what": "8 seats, Leitner 1999; colour of the cabins not found",
+   "seen": "text",
+   "url": "https://www.skiresort.com/en/ski-resort/torgnon/ski-lifts/"
+  },
+  {
+   "about": "Funivia Buisson - Chamois",
+   "what": "30 seats (Doppelmayr 2003); the map says 40. Colour of the cabin not found",
+   "seen": "text",
+   "url": "https://www.skiresort.com/en/ski-resort/chamois/ski-lifts/"
+  },
+  {
+   "about": "Falinére, Lago Lod - Teppa, Corgnolaz - Lago Lod",
+   "what": "all two-seaters (2005, 1988, 1985)",
+   "seen": "text",
+   "url": "https://www.skiresort.com/en/ski-resort/chamois/ski-lifts/"
+  },
+  {
+   "about": "season 2026/27",
+   "what": "Breuil-Cervinia 24 Oct 2026 - 2 May 2027, Valtournenche 28 Nov - 25 Apr, Torgnon and Chamois weekends from 28 Nov, daily 19 Dec - 29 Mar",
+   "seen": "text",
+   "url": "https://cervinia.it/en/impianti"
+  },
+  {
+   "about": "Cervino The One",
+   "what": "3S ropeway Breuil - Plan Maison - Plateau Rosa, works about three years, opening planned winter 2029/30; it will replace the gondola. Not in the model",
+   "seen": "text",
+   "url": "https://www.ilnordest.it/economia/imprese/con-la-funivia-cervino-the-one-leitner-ridisegna-la-mobilita-alpina-t2sdvlak"
+  },
+  {
+   "about": "crowd Super G",
+   "what": "packed terrace before the gable of the hut with DJ, orange deck chairs, the Pancheron chairlift beside it",
+   "seen": "photo",
+   "url": "https://www.cervinia.it/en/ospitalita-servizi/super-g"
+  },
+  {
+   "about": "crowd Love Cervinia",
+   "what": "packed wooden terrace on the south side of the hut, DJ, view to the Matterhorn",
+   "seen": "photo",
+   "url": "https://www.cervinia.it/en/ospitalita-servizi/love-cervinia"
+  },
+  {
+   "about": "Chiesa Maria Regina Vallis Augustanae",
+   "what": "white church, gable front to the square, white square tower with clock and sundial, green pointed roof",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Church_Maria_Regina_Vallis_Augustanae_(Breuil-Cervinia).jpg"
+  },
+  {
+   "about": "Chiesa di Sant'Antonio Abate, Valtournenche",
+   "what": "pinkish front with pediment and porch, white stone tower with twin windows and a green-grey spire",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/Category:Sant%27Antonio_Abate_(Valtournenche)"
+  },
+  {
+   "about": "Hotel Breuil",
+   "what": "white concrete grid, brown panels, flat roof, six floors beside the ice rink",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Breuil-Cervinia_2022-08-04.jpg"
+  },
+  {
+   "about": "Hotel Chateau des Dames",
+   "what": "white render, wooden top floor, stone slab roof",
+   "seen": "photo",
+   "url": "https://www.hotelbreuil.com/en/hotel"
+  },
+  {
+   "about": "Hotel Meynet",
+   "what": "ochre yellow with black-brown balconies and flowers",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Breuil-Cervinia_2.jpg"
+  },
+  {
+   "about": "Hotel Marmore",
+   "what": "brown wood and white, green metal mansard, seven floors",
+   "seen": "photo",
+   "url": "https://www.hotelmarmore.com"
+  },
+  {
+   "about": "Hotel Lyskamm",
+   "what": "cream front with round balconies, glass ground floor, wooden gable",
+   "seen": "photo",
+   "url": "https://www.hotellyskamm.com"
+  },
+  {
+   "about": "Hostellerie des Guides",
+   "what": "red-brown panels, green copper roof, flag poles",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Hostellerie-caf%C3%A9_des_guides_Breuil.JPG"
+  },
+  {
+   "about": "Hotel Europa",
+   "what": "long pale building with a flat roof, balconies, glass ground floor (night photo: the exact colour is unsure)",
+   "seen": "photo",
+   "url": "https://www.themlegacy.com/fileadmin/files/Bilder/Hotel_Europa/DSC08799-HDR-Pano.jpg"
+  },
+  {
+   "about": "Hotel Miravidi",
+   "what": "orange-brown wood over a stone base",
+   "seen": "photo",
+   "url": "https://www.hotelmiravidi.com"
+  },
+  {
+   "about": "Hotel Furggen",
+   "what": "wood and stone, row of gables over the slope",
+   "seen": "photo",
+   "url": "https://www.hotelfurggen.com"
+  },
+  {
+   "about": "Saint Hubertus Resort",
+   "what": "white render, stone base, wooden top, grey slab roofs",
+   "seen": "photo",
+   "url": "https://www.sainthubertusresort.it"
+  },
+  {
+   "about": "Grand Hotel Cervino",
+   "what": "grey-brown upright boards, dark roof in three stepped blocks over a low base with a grass roof (daylight photo)",
+   "seen": "photo",
+   "url": "https://cervinia-api.devtherocks.it/wp-content/uploads/2023/02/Grand-Hotel-Cervino-2.jpg"
+  },
+  {
+   "about": "Valtur Cristallo",
+   "what": "white long block with brown window frames, flat roof",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Cielo_Alto_3.jpg"
+  },
+  {
+   "about": "White terraced residence under the Cristallo",
+   "what": "white bands of terraces, crescent plan",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Cielo_Alto_3.jpg"
+  },
+  {
+   "about": "Cielo Alto – Condominio Circus",
+   "what": "crescent of brown wood and concrete stepping down, under an arch",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Cielo_Alto.jpg"
+  },
+  {
+   "about": "Cielo Alto – Condominio Grand'Ourse",
+   "what": "wedge like a ship, brown and grey",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Cielo_Alto_3.jpg"
+  },
+  {
+   "about": "Cielo Alto – I Dadi",
+   "what": "dark brown blocks with concrete towers",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Cielo_Alto.jpg"
+  },
+  {
+   "about": "Cielo Alto – red round tower, spiral residence",
+   "what": "round terracotta tower and a round brown one beside it, highest of the quarter",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Cielo_Alto_3.jpg"
+  },
+  {
+   "about": "Giomein red residences",
+   "what": "jagged red-brown fronts, 5-7 floors, grey roofs",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Breuil-Cervinia_2050_m_-_panoramio.jpg"
+  },
+  {
+   "about": "Stazione di valle telecabina Breuil – Plan Maison",
+   "what": "beige hall with a red-brown roof, white hall of the cable car beside it",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Breuil-Cervinia_12.jpg"
+  },
+  {
+   "about": "palette Breuil-Cervinia centre",
+   "what": "white concrete, ochre, orange-brown and black-brown wood, grey slab roofs",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Breuil-Cervinia_-_panoramio_(1).jpg"
+  },
+  {
+   "about": "palette Crétaz – Giomein",
+   "what": "chalets in white, wood and pale yellow",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Giomein.jpg"
+  },
+  {
+   "about": "palette Valtournenche Paquier",
+   "what": "white, yellow, stone and brown wood",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Valtournenche,_Singlin_-_panoramio.jpg"
+  },
+  {
+   "about": "palette Chamois",
+   "what": "green-grey stone, white render, brown wood, pale slab roofs",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/Category:Chamois_(Italy)"
+  },
+  {
+   "about": "Col Fenêtre",
+   "what": "the six-seater with a bubble is still \"planned, 2027\"; the two-seater of 1989 is on the timetable of 2026/27",
+   "seen": "text",
+   "url": "https://www.skiresort.com/en/ski-resort/torgnon/ski-lifts/l124881/"
+  },
+  {
+   "about": "Falinére, Lago Lod - Teppa",
+   "what": "listed as open in winter on the tourist page of the region of Aosta (page without a date); the official list of Cervino S.p.A. names only Lago Lod",
+   "seen": "text",
+   "url": "https://balteus.lovevda.it/en/database/5/ski-lifts/chamois/lod-lake-teppa-falinere-chiarlifts/9018830"
+  }
+ ]
+}

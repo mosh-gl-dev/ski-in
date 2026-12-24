@@ -1,0 +1,178 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/fr/out/guzet.json",
+ "lifts": {
+  "Freychet, Freishet": {
+   "he": "פריישה"
+  },
+  "Picou": {
+   "he": "פיקו",
+   "station": [
+    "stationHood",
+    "#e6e8ea"
+   ]
+  },
+  "Muscadet": {
+   "he": "מוסקדה",
+   "station": [
+    "stationHood",
+    "#dfe3e6"
+   ]
+  },
+  "Col d'Escot, Còl d'Escòt": {
+   "he": "קול ד'אסקו"
+  },
+  "Souleillous 1, Solelhons 1": {
+   "he": "סוליו 1"
+  },
+  "Souleillous 2, Solelhons 2": {
+   "he": "סוליו 2"
+  },
+  "Vallon Blanc, Vath Blanca": {
+   "he": "ואלון בלאן"
+  },
+  "Roc 1, Ròc 1": {
+   "he": "רוק 1"
+  },
+  "Roc 2, Ròc 2": {
+   "he": "רוק 2"
+  },
+  "Col de la Trappe, Còl de la Trapa": {
+   "he": "קול דה לה טראפ"
+  },
+  "Écureuil, Esquiròl": {
+   "he": "אקורוי"
+  },
+  "Baby Prat 1": {
+   "he": "בייבי פרה 1"
+  },
+  "Baby Prat 2": {
+   "he": "בייבי פרה 2"
+  },
+  "Éterlou": {
+   "he": "אטרלו"
+  }
+ },
+ "pistes": [
+  {
+   "name": "Liaison Prat",
+   "lat": 42.78321,
+   "lon": 1.30359,
+   "colour": "blue"
+  }
+ ],
+ "walls": [
+  "#7a4b2c",
+  "#a5662f",
+  "#5b3a28",
+  "#8b7a66",
+  "#c08a4e",
+  "#4a2f27"
+ ],
+ "roofs": [
+  "#4d545f",
+  "#5f6774",
+  "#7b8796",
+  "#3f454e"
+ ],
+ "palettes": [
+  {
+   "name": "Prat Mataou chalets",
+   "lat": 42.7872,
+   "lon": 1.2985,
+   "km": 0.35,
+   "walls": [
+    "#7a4b2c",
+    "#5b3a28",
+    "#a5662f",
+    "#8b5a36"
+   ],
+   "roofs": [
+    "#4d545f",
+    "#7b8796",
+    "#5f6774"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Guzet 1400",
+   "lat": 42.7795,
+   "lon": 1.3011,
+   "km": 0.17,
+   "walls": [
+    "#b8752f",
+    "#5a3a2c",
+    "#8b7a66",
+    "#6b3f30"
+   ],
+   "roofs": [
+    "#4d545f",
+    "#5a616c"
+   ],
+   "style": "timber"
+  }
+ ],
+ "places": [
+  {
+   "name": "Guzet 1400",
+   "he": "גוזה 1400",
+   "kind": "village",
+   "lat": 42.779236,
+   "lon": 1.301247
+  },
+  {
+   "name": "Prat Mataou",
+   "he": "פרה מטאו 1500",
+   "kind": "village",
+   "lat": 42.78785,
+   "lon": 1.2988
+  },
+  {
+   "name": "Le Chalet de Beauregard",
+   "he": "שאלה דה בורגאר",
+   "kind": "food",
+   "lat": 42.768113,
+   "lon": 1.308409
+  },
+  {
+   "name": "Le Refuge",
+   "he": "לה רפוז'",
+   "kind": "food",
+   "lat": 42.77935,
+   "lon": 1.30108
+  },
+  {
+   "name": "Col de Latrape",
+   "he": "מעבר לטראפ 1111",
+   "kind": "landmark",
+   "lat": 42.795403,
+   "lon": 1.315282
+  },
+  {
+   "name": "Pic de Freychet",
+   "he": "פיק דה פריישה 2100",
+   "kind": "peak",
+   "lat": 42.757665,
+   "lon": 1.313877
+  },
+  {
+   "name": "Picou de la Mire",
+   "he": "פיקו דה לה מיר",
+   "kind": "peak",
+   "lat": 42.77126,
+   "lon": 1.302335
+  },
+  {
+   "name": "Cap de Guzet",
+   "he": "קאפ דה גוזה",
+   "kind": "peak",
+   "lat": 42.776232,
+   "lon": 1.313049
+  }
+ ],
+ "he": {
+  "Aulus-les-Bains": "אולוס-לה-באן",
+  "Ustou": "אוסטו",
+  "Guzet-Neige": "גוזה-נז'",
+  "Guzet": "גוזה"
+ }
+}

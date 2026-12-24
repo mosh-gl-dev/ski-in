@@ -1,0 +1,73 @@
+Starting a Gradle Daemon, 1 stopped Daemon could not be reused, use --status for details
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:dataBindingMergeDependencyArtifactsDebug UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:dataBindingGenBaseClassesDebug UP-TO-DATE
+> Task :app:generateDebugBuildConfig
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :gesturetest:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :gesturetest:preBuild UP-TO-DATE
+> Task :gesturetest:preDebugBuild UP-TO-DATE
+> Task :gesturetest:checkDebugAarMetadata UP-TO-DATE
+> Task :gesturetest:generateDebugResValues UP-TO-DATE
+> Task :gesturetest:mapDebugSourceSetPaths UP-TO-DATE
+> Task :gesturetest:generateDebugResources UP-TO-DATE
+> Task :gesturetest:mergeDebugResources UP-TO-DATE
+> Task :gesturetest:packageDebugResources UP-TO-DATE
+> Task :gesturetest:parseDebugLocalResources UP-TO-DATE
+> Task :gesturetest:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :gesturetest:extractDeepLinksDebug UP-TO-DATE
+> Task :gesturetest:processDebugMainManifest UP-TO-DATE
+> Task :gesturetest:processDebugManifest UP-TO-DATE
+> Task :gesturetest:processDebugManifestForPackage UP-TO-DATE
+> Task :gesturetest:processDebugResources UP-TO-DATE
+> Task :gesturetest:compileDebugKotlin UP-TO-DATE
+> Task :gesturetest:javaPreCompileDebug UP-TO-DATE
+> Task :gesturetest:compileDebugJavaWithJavac NO-SOURCE
+> Task :gesturetest:bundleDebugClassesToRuntimeJar UP-TO-DATE
+> Task :gesturetest:bundleDebugClassesToCompileJar UP-TO-DATE
+> Task :gesturetest:compileDebugUnitTestKotlin NO-SOURCE
+> Task :gesturetest:preDebugUnitTestBuild UP-TO-DATE
+> Task :gesturetest:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :gesturetest:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :gesturetest:processDebugJavaRes UP-TO-DATE
+> Task :gesturetest:processDebugUnitTestJavaRes NO-SOURCE
+> Task :gesturetest:testDebugUnitTest NO-SOURCE
+> Task :app:kspDebugKotlin
+> Task :app:compileDebugKotlin
+> Task :app:compileDebugJavaWithJavac
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:kspDebugUnitTestKotlin
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:compileDebugUnitTestJavaWithJavac UP-TO-DATE
+> Task :app:processDebugUnitTestJavaRes UP-TO-DATE
+> Task :app:testDebugUnitTest
+
+[Incubating] Problems report is available at: file:///C:/Users/mosheg/AndroidStudioProjects/SkiIn/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 6s
+48 actionable tasks: 9 executed, 39 up-to-date

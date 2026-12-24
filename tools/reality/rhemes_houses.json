@@ -1,0 +1,26 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/rhemes.json). Every point lies inside the outline of OpenStreetMap.",
+ "houses": [
+  {
+   "name": "Chiesa della Visitazione, Bruil",
+   "church": true,
+   "lat": 45.56972,
+   "lon": 7.11778,
+   "wall": "#f0ede4",
+   "roofc": "#8b8985",
+   "eaves": 8,
+   "pitch": 0.7,
+   "towers": [
+    {
+     "w": 5,
+     "h": 25,
+     "cap": "spire",
+     "caph": 10,
+     "capc": "#9b9c9c",
+     "lat": 45.56971,
+     "lon": 7.11789
+    }
+   ]
+  }
+ ]
+}

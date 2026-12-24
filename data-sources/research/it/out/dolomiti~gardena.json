@@ -1,0 +1,495 @@
+{
+ "key": "dolomiti~gardena",
+ "status": "open",
+ "status_note": "winter 2026/27: 4 December 2026 - 4 April 2027, the Sellaronda lifts from 2-3 December (Cisles from 6, Monte Piz from 12, the new Steger Dellai and Strega from 18, Rasciesa and Furdenan from 19, the Sochers chair from 22 December); official table read on 16 December 2026. The whole space runs, nothing is closed for good. New this winter: the 8-seat Steger Dellai. Planned, not built yet: Furnes-Seceda as a 3S (2027), Ruacia-Sochers-Bruno and Costabella gondolas (2027), Sochers-Ciampinoi (2027), Piz Sella 1 (2028), a new way up to Monte Pana.",
+ "official_km": 181,
+ "official_lifts": 80,
+ "map_errors": [
+  "Sochers - Ciampinoi (46.54331,11.74181): the map says bubble=yes; the hoods were taken off in summer 2023 - https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l764/ . The official lift table still says 'Chairlift 6 with canopy' (https://www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-lifts/), so this rests on one dated note",
+  "Comici II (46.52933,11.74789): the map says bubble=yes; photos and skiresort.info show a plain 6-seat chair - https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l775/",
+  "Puflatsch - Bullaccia (46.54484,11.62404): mixed lift without seats in the dossier; really chairs of 6 with a bubble and cabins of 8 on one rope - https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l1619/",
+  "Names: the map's own name of nine lifts is only the first of the names the dossier joins with commas (way 'Seiseralmbahn', dossier 'Seiseralmbahn, Alpe di Siusi Cable Car, ...'), so a lookup by name misses them; their numbers (83, 2, 1, 11, 4, 63, 71, 78, 59) are therefore keys of the hand file too",
+  "Rasciesa funicular: cut by the map into 27 pieces (tunnel / bridge / passing loop); it is one line of 2.4 km from 46.5780,11.67216 to 46.59791,11.67938",
+  "Aerial photo against the map: the Esri tiles (zoom 19) fit the outlines of the map within about 3 m. The 10-40 m shift seen earlier came from the picture request of look_air.py (a square picture of a box that is not square in degrees is stretched by the server away from its middle); the middle itself is right"
+ ],
+ "signature": [
+  "Sassolungo (46.52494,11.73531): a free-standing wall of pale grey and yellowish rock, 3181 m, some 1000 m above the pistes of Monte Pana, Ciampinoi and Comici; the mark of the valley",
+  "Seceda (46.60059,11.72578), 2519 m: a slanting green or white meadow cut off in one straight edge, with the needles of the Fermede (2873 m) and Odle behind",
+  "Seiser Alm: wide open rolling alp with hundreds of small dark wooden hay huts, before the Schlern and the twin horn of the Santner (46.52496,11.57166, 2414 m)",
+  "Castel Gardena / Fischburg (46.55576,11.73352): castle (estimated 60 x 35 m) at the edge of the wood beside the Saslong; light plaster, 6 square and round towers (the highest estimated at 22-25 m) with steep brown-red pyramid and cone roofs",
+  "Cir peaks (46.55852,11.80619), 2592 m: a comb of thin towers over Passo Gardena and the Dantercepies top station",
+  "Gardena Ronda Express, lower hall (46.55727,11.73146): leaning dark red slab about 12 m high with white and red letters over a low glass hall of dark metal",
+  "Dantercepies valley station (46.55596,11.76783): white concrete wing about 8 m high on one foot",
+  "Apreski at Plan de Gralba and the Saslong finish (46.55701,11.73034): bow-shaped grandstand of the World Cup along the car park"
+ ],
+ "facts": [
+  {
+   "about": "Seiseralmbahn, Alpe di Siusi Cable Car, Cabinovia Alpe di Siusi (no. 83)",
+   "what": "light blue cabins of 16, lettering Alpe di Siusi; grey metal station with blue trim",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l1618/"
+  },
+  {
+   "about": "Ortisei - Furnes, St. Ulrich - Furnes (no. 2)",
+   "what": "brown / bronze cabins with tinted glass and the red Val Gardena sign, teal-green pylons",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l743/"
+  },
+  {
+   "about": "Col Raiser",
+   "what": "white cabins with dark glass",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l732/"
+  },
+  {
+   "about": "Dantercëpies I",
+   "what": "black glass cabins with orange posts; black station hood with an orange line",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l113054/"
+  },
+  {
+   "about": "Dantercëpies II",
+   "what": "same black and orange cabins as section I",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l99520/"
+  },
+  {
+   "about": "Furnes - Seceda",
+   "what": "bronze / gold cabins lettered SECEDA",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l744/"
+  },
+  {
+   "about": "Saslong",
+   "what": "dark red cabins lettered SASLONG",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l728/"
+  },
+  {
+   "about": "Ciampinoi",
+   "what": "red frames with black glass, red snake logo of Selva",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l752/"
+  },
+  {
+   "about": "Mont Sëuc, St. Ulrich - Seiser Alm, Ortisei - Alpe di Siusi (no. 1)",
+   "what": "bright red egg-shaped cabins lettered Mont Seuc",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l1634/"
+  },
+  {
+   "about": "Piz Sella",
+   "what": "black and dark grey cabins lettered pizsella; redesigned in 2023",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l777/"
+  },
+  {
+   "about": "Piz Seteur 1",
+   "what": "blue and black cabins lettered Sassolungo; wood-clad wedge of a bottom station",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l105089/"
+  },
+  {
+   "about": "Gherdënia Ronda Express - Gardena Ronda Express, Gardena Ronda Express (no. 11)",
+   "what": "white and silver train with dark red, in a tunnel; leaning dark red tower over the glass entrance at Ruacia",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l727/"
+  },
+  {
+   "about": "Standseilbahn Raschötz - Funicolare Rasciesa, Standseilbahn Raschötz, Funicolare Rasciesa (no. 4)",
+   "what": "bright red car lettered Resciesa / Raschoetz",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l740/"
+  },
+  {
+   "about": "Puflatsch - Bullaccia, Puflatsch, Bullaccia (no. 63)",
+   "what": "telemix: silver-grey cabins of 8 with many-coloured lettering, chairs of 6 with red backs and a clear bubble",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l1619/"
+  },
+  {
+   "about": "Florian",
+   "what": "smoky brown bubbles, chairs with dark red backs",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l1614/"
+  },
+  {
+   "about": "Goldknopf, Punta d'Oro (no. 71)",
+   "what": "clear, slightly smoky bubble, dark red backs (chairs renewed for 2023/24)",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l1627/"
+  },
+  {
+   "about": "Floralpina",
+   "what": "clear bubble with a faint brown tint, white and blue hood station",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l1633/"
+  },
+  {
+   "about": "Monte Seura",
+   "what": "clear bubble, dark blue seats, white domed station over a blue band",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l734/"
+  },
+  {
+   "about": "Panorama",
+   "what": "clear bubble, dark red backs",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l1624/"
+  },
+  {
+   "about": "Paradiso",
+   "what": "clear bubble, dark red backs",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l1626/"
+  },
+  {
+   "about": "Steger Dellai",
+   "what": "text: new in 2026: 8 seats, bubble, seat heating; the maker's picture shows black chairs with blue seats",
+   "seen": "text",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l114448/"
+  },
+  {
+   "about": "Spitzbühl",
+   "what": "text: 6 seats with bubble and heating since 2022",
+   "seen": "text",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l111274/"
+  },
+  {
+   "about": "Monte Piz",
+   "what": "clear bubble, dark blue seats, white domed station over a blue band, lettered Monte Piz",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l1632/"
+  },
+  {
+   "about": "Sochers - Ciampinoi",
+   "what": "text: the weather hoods were removed in summer 2023; photo: white station with a red band",
+   "seen": "text",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l764/"
+  },
+  {
+   "about": "Sotsaslong",
+   "what": "clear bubble, dark red seats; dark hood of the station with a red line",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l768/"
+  },
+  {
+   "about": "Mezdì",
+   "what": "no bubble, dark red seats, dark grey ribbed hall of the station",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l106014/"
+  },
+  {
+   "about": "Comici I",
+   "what": "deep blue bubbles lettered Sassolungo; station with a dark grey hood lettered SASSOLUNGO over a white edge",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l107792/"
+  },
+  {
+   "about": "Comici II",
+   "what": "no bubble on any photo and none in the text; blue seats",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l775/"
+  },
+  {
+   "about": "Cir",
+   "what": "black hood of the station with an orange line; no bubble",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l746/"
+  },
+  {
+   "about": "Costabella",
+   "what": "black hood of the station with a red line; no bubble",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l769/"
+  },
+  {
+   "about": "Val Setus",
+   "what": "white rounded station with a green band, no bubble",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/ski-lifts/l745/"
+  },
+  {
+   "about": "Piz Setëur",
+   "what": "hut with a DJ set on its sunny terrace (2-5 pm, Winter Finals); long timber building on the south-east slope",
+   "seen": "text",
+   "url": "https://www.valgardena.it/en/winter-holidays-dolomites/events-highlights/winter-finals-val-gardena/"
+  },
+  {
+   "about": "Apreski Snowbar (Bacher's)",
+   "what": "after-ski bar at the Saslong valley station, DJ set 4-8 pm",
+   "seen": "text",
+   "url": "https://www.valgardena.it/en/winter-holidays-dolomites/events-highlights/winter-finals-val-gardena/"
+  },
+  {
+   "about": "Snowpark Seiser Alm",
+   "what": "lies on the Laurin piste, 1.5 km long",
+   "seen": "text",
+   "url": "https://www.suedtirol.info/en/en/experiences-and-events/plp-experiences/experiences-south-tyrol/pdp-experience.smgpoi97f51612ce7d4d989b6c399004abae80.laurin.alpe-di-siusi-seiseralm"
+  },
+  {
+   "about": "Pfarrkirche St. Ulrich (Ortisei)",
+   "what": "cream-yellow baroque church with white pilasters, dark roof, one tower at the east end with a red-brown onion",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Parish_church_St._Ulrich_-_Urtij%C3%ABi.jpg"
+  },
+  {
+   "about": "St. Antonius (Ortisei)",
+   "what": "white church in the middle of the pedestrian street, very steep dark roof, red painted edges, red onion",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Saint_Anthony%E2%80%99s_Church_in_the_pedestrian_centre_of_Ortisei_-_2026-09-22_-_DSC00179.jpg"
+  },
+  {
+   "about": "Pfarrkirche Santa Cristina",
+   "what": "cream church, red and green roofs, a very thin tall grey needle of a spire",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Dlieja_cun_curtina_de_Santa_Cristina_te_Gherd%C3%ABina.jpg"
+  },
+  {
+   "about": "Maria Hilf (Selva)",
+   "what": "the old slim tower with a brown spire beside the wide tent-like dark roof of the new church",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Curtina_de_S%C3%ABlva.jpg"
+  },
+  {
+   "about": "St. Valentin (Seis)",
+   "what": "small stone-coloured church alone in a meadow, shingle roof, dark onion",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Sankt_Valentin_Kastelruth.jpg"
+  },
+  {
+   "about": "Cavallino Bianco",
+   "what": "facade: pink-brown front with white carved balconies and gable",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Restructuring_of_Hotel_Adler_Urtijei.JPG"
+  },
+  {
+   "about": "Classic Hotel am Stetteneck",
+   "what": "facade: ochre front with two white bay windows under green caps",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Bay_windows_on_the_fa%C3%A7ade_of_Hotel_Stetteneck_in_Ortisei_-_2026-09-22_-_DSC00174.jpg"
+  },
+  {
+   "about": "Cësa di Ladins (Museum Gherdëina)",
+   "what": "facade: pale rendered wall with a painted whale",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Museum_Gherdeina_Cesa_di_Ladins_Urtijei.jpg"
+  },
+  {
+   "about": "Smart Hotel Saslong",
+   "what": "facade: cube behind red-brown wooden slats",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Smart_Hotel_Saslong_-_Santa_Cristina_Valgardena.jpg"
+  },
+  {
+   "about": "Sporthotel Monte Pana",
+   "what": "facade: long curved front in dark wood over a white ground floor",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Hotel_Monte_Pana.jpg"
+  },
+  {
+   "about": "Granvara Relais",
+   "what": "facade: orange-brown timber and glass above the road to Selva",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Hotel_Granvara_Relais_in_Wolkenstein%2C_Gr%C3%B6den%2C_S%C3%BCdtirol.jpg"
+  },
+  {
+   "about": "Boutique Hotel Nives",
+   "what": "facade: white with wide wooden balconies",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/test-result/accommodations/"
+  },
+  {
+   "about": "Savoy Dolomites",
+   "what": "facade: white with rows of brown balconies",
+   "seen": "photo",
+   "url": "https://www.skiresort.com/en/ski-resort/val-gardena-groeden/test-result/accommodations/"
+  },
+  {
+   "about": "Hotel Corona (Krone)",
+   "what": "facade: yellow, dark balconies, corner turret with an orange tile spire",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Selva_di_Val_Gardena_-_Hotel_Corona_-_panoramio.jpg"
+  },
+  {
+   "about": "Dantercëpies valley station canopy",
+   "what": "facade: white concrete wing on one foot, like a mushroom",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Dantercepies_bottom_station_S%C3%ABlva.jpg"
+  },
+  {
+   "about": "Dantercëpies Mountain Lounge",
+   "what": "facade: white shell with a round shoulder and a glass front on a stone base",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Top_station_Dantercepies.JPG"
+  },
+  {
+   "about": "Rifugio Emilio Comici",
+   "what": "facade: white with bright blue shutters, dark low roof",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Rifugio_Emilio_Comici.jpg"
+  },
+  {
+   "about": "Almhotel Col Raiser",
+   "what": "facade: a row of low gabled timber huts behind a big terrace",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Alpenhotel_Col_Raiser_cun_la_Fermedes.jpg"
+  },
+  {
+   "about": "Rifugio Frara",
+   "what": "facade: white below, brown boards above, yellow shutters, metal roof",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Berghaus_-_Rifugio_Frara....Passo_Gardena_-_Gr%C3%B6dnerjoch_-_panoramio.jpg"
+  },
+  {
+   "about": "Hotel Cir",
+   "what": "facade: beige block with brown corners alone in the snow under the Cir peaks",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Passo_Gardena_%28_Hotel_Cir_%29_-_panoramio.jpg"
+  },
+  {
+   "about": "Seiser Alm Bahn, valley station",
+   "what": "facade: grey rendered base, light blue glass and metal on top",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Seis_am_Schlern%2C_Seis_-_Seiser_Alm_Bahn.jpg"
+  },
+  {
+   "about": "Seiser Alm Bahn, top station",
+   "what": "facade: hall of light grey corrugated metal with blue edges",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Bergstadion_Seiser_Alm_-_panoramio.jpg"
+  },
+  {
+   "about": "Alpina Dolomites",
+   "what": "facade: long bent grey block with glass balconies",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Alpina_Dolomites_auf_der_Seiser_Alm_2022-10-13.jpg"
+  },
+  {
+   "about": "Alpina Chalet",
+   "what": "facade: round white restaurant with a crown of wooden fins",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:39040_Compatsch%2C_Bozen%2C_Italy_-_panoramio.jpg"
+  },
+  {
+   "about": "Seiser Alm Plaza",
+   "what": "facade: wood above white shop fronts",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Seiser_Alm_Plaza_-_Hotel_%281%29.jpg"
+  },
+  {
+   "about": "Sensoria Dolomites",
+   "what": "facade: white gable, wooden balconies, low wooden hall in front",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Sensoria_Dolomites_in_Seis_am_Schlern_2022-10-12.jpg"
+  },
+  {
+   "about": "Steger Dellai (season)",
+   "what": "new 8-seat detachable chair with bubble for 2026/27 in place of a 2-seater of 1994; opens on 18 December 2026 by the official lift table",
+   "seen": "text",
+   "url": "https://www.dolomitisuperski.com/dam/jcr:52b21ac8-b9c7-4948-b827-aae9247a1590/Dolomiti_Superski_Press_Release_Winter_2026_27_News_Prices.pdf"
+  },
+  {
+   "about": "Piste map",
+   "what": "181 km of slopes, 80 lifts (map of 2025/26)",
+   "seen": "text",
+   "url": "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf"
+  },
+  {
+   "about": "Season",
+   "what": "dates of every lift, 2026/27",
+   "seen": "text",
+   "url": "https://www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-lifts/"
+  },
+  {
+   "about": "Planned lifts",
+   "what": "nine projects, none of them standing yet",
+   "seen": "text",
+   "url": "https://www.skiresort.com/en/ski-lifts/planned/val-gardena-groeden/"
+  },
+  {
+   "about": "Ortisei (palette)",
+   "what": "white and cream houses with wooden balconies, red-brown and dark roofs",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Ortisei_view_-_June_2016.jpg"
+  },
+  {
+   "about": "Ortisei centre (palette)",
+   "what": "yellow, pale blue, pink and white fronts along the pedestrian street",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Saint_Anthony%E2%80%99s_Church_in_the_pedestrian_centre_of_Ortisei_-_2026-09-22_-_DSC00179.jpg"
+  },
+  {
+   "about": "Santa Cristina (palette)",
+   "what": "cream and pink-grey rendered houses round the church, wooden ones on the slope",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Fassada_dla_dlieja_de_Santa_Cristina_te_Gherd%C3%ABina.jpg"
+  },
+  {
+   "about": "Selva (palette)",
+   "what": "white houses with dark wooden upper floors and balconies",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Wolkenstein_Friedhof_Sella.jpg"
+  },
+  {
+   "about": "Passo Gardena (palette)",
+   "what": "white, beige and wooden houses on the pass",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Passo_Gardena_-_panoramio_%281%29.jpg"
+  },
+  {
+   "about": "Compatsch (palette)",
+   "what": "hotels and shops in wood and white under grey and brown roofs",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Seiser_Alm%2C_Compatsch_-_panoramio.jpg"
+  },
+  {
+   "about": "Seiser Alm huts (palette)",
+   "what": "dark wooden huts and barns standing alone in the meadow",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Seiser_Alm%2C_Compatsch_-_panoramio.jpg"
+  },
+  {
+   "about": "Seis am Schlern (palette)",
+   "what": "white houses with brown balconies and wide brown roofs",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Dolomiten_-_Seis_-_Appartements_Mair-Kreil_mit_Santnerspitze_-_01.03.2008_-_panoramio.jpg"
+  },
+  {
+   "about": "Castel Gardena (Fischburg)",
+   "what": "light plaster castle beside the piste, pyramid roofs of brown-red shingles",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Castel_Gardena_-_Fischburg.jpg"
+  },
+  {
+   "about": "Steger Dellai (opening)",
+   "what": "No. 61, chairlift 8 with canopy, 18.12 - 04.04.2027",
+   "seen": "text",
+   "url": "https://www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-lifts/"
+  },
+  {
+   "about": "Piz Setëur (front and open-air bar)",
+   "what": "facade: old brown timber balconies over a white ground floor; open wooden bar with the crowd on the snow at the south-west end, loudspeakers and a balcony above it",
+   "seen": "photo",
+   "url": "https://www.pizseteur.it/it/apres-ski.asp"
+  },
+  {
+   "about": "Bacher's Apres Ski Snowbar",
+   "what": "at the finish of the Saslong, DJs and live bands, open 4.12.2026 - 4.4.2027, 15:00-20:30",
+   "seen": "text",
+   "url": "https://www.valgardena.it/en/addresses/detail/base/poi/selva-val-gardena/snowbar/7AD9E80A4DA218AF71351C6C105D573D/"
+  },
+  {
+   "about": "Gardenissima",
+   "what": "about 6 km from the top of the Seceda (2518 m) to the Col Raiser valley station; next race 3 April 2027",
+   "seen": "text",
+   "url": "https://www.valgardena.it/en/winter-holidays-dolomites/events-highlights/suedtirol-gardenissima/"
+  },
+  {
+   "about": "Ladin spelling",
+   "what": "ch = k (Sochers, Saslonch), j = zh (Juac), c before e, i = ch",
+   "seen": "text",
+   "url": "https://en.wikipedia.org/wiki/Ladin_language"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/etna.json); points on the aerial photo.",
+ "houses": [
+  {
+   "name": "Rifugio Sapienza",
+   "lat": 37.70062,
+   "lon": 14.99835,
+   "floors": 4,
+   "wall": "#b0714f",
+   "roof": "gable",
+   "roofc": "#5a3f36",
+   "style": "render",
+   "tower": null,
+   "bays": 8
+  },
+  {
+   "name": "Stazione Funivia dell'Etna",
+   "lat": 37.70095,
+   "lon": 14.99925,
+   "floors": 2,
+   "wall": "#e9e8e4",
+   "roof": "gable",
+   "roofc": "#8d9a97",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  }
+ ]
+}

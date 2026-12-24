@@ -1,0 +1,122 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/abetone_cimone.json); points inside the outlines of OpenStreetMap / on the aerial.",
+ "houses": [
+  {
+   "name": "Chiesa di San Leopoldo",
+   "church": true,
+   "lat": 44.14184,
+   "lon": 10.6683,
+   "wall": "#a9a09b",
+   "roofc": "#8a6a60",
+   "eaves": 8,
+   "pitch": 0.35,
+   "towers": [
+    {
+     "w": 4,
+     "h": 17,
+     "cap": "spire",
+     "caph": 5,
+     "capc": "#8fb5b8",
+     "lat": 44.14187,
+     "lon": 10.66816
+    }
+   ]
+  },
+  {
+   "name": "Albergo Passo del Lupo",
+   "lat": 44.21472,
+   "lon": 10.71951,
+   "floors": 4,
+   "wall": "#e8dcc0",
+   "roof": "gable",
+   "roofc": "#6b4a3e",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "La Tana del Lupo",
+   "lat": 44.21657,
+   "lon": 10.692,
+   "floors": 2,
+   "wall": "#8f897c",
+   "roof": "gable",
+   "roofc": "#77746e",
+   "style": "glass",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hotel Roma, Sestola",
+   "lat": 44.22968,
+   "lon": 10.76928,
+   "floors": 3,
+   "wall": "#b5402f",
+   "roof": "hip",
+   "roofc": "#8f8980",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hotel San Marco, Sestola",
+   "lat": 44.22749,
+   "lon": 10.77183,
+   "floors": 3,
+   "wall": "#ece4d2",
+   "roof": "hip",
+   "roofc": "#8f8980",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hotel Tirolo, Sestola",
+   "lat": 44.22657,
+   "lon": 10.77199,
+   "floors": 4,
+   "wall": "#857c6e",
+   "roof": "gable",
+   "roofc": "#77746e",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Hotel Miramonti, Sestola",
+   "lat": 44.2243,
+   "lon": 10.77397,
+   "floors": 3,
+   "wall": "#f0ece4",
+   "roof": "gable",
+   "roofc": "#8f8980",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Palazzo dei Capitani della Montagna",
+   "lat": 44.10013,
+   "lon": 10.7558,
+   "floors": 3,
+   "wall": "#d9b880",
+   "roof": "gable",
+   "roofc": "#a55e44",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "La Grande Baita",
+   "lat": 44.1219,
+   "lon": 10.7771,
+   "floors": 3,
+   "wall": "#f0ece4",
+   "roof": "gable",
+   "roofc": "#c4c6c4",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  }
+ ]
+}

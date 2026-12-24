@@ -1,0 +1,195 @@
+{
+ "_about": "Bonneval-sur-Arc: what was seen on photos, on the aerial and in the news. Sources: data-sources/research/fr/out/bonneval.json",
+ "lifts": {
+  "3000": {
+   "he": "רכבל 3000",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#eceeee"
+   ]
+  },
+  "Andagne": {
+   "he": "אנדאן",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#dfe4e6"
+   ]
+  },
+  "Vallonnet": {
+   "he": "ואלונה",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#e3e6e7"
+   ]
+  },
+  "Mulinet": {
+   "he": "מולינה"
+  },
+  "Lacs 1": {
+   "he": "לאק 1"
+  },
+  "Lacs 2": {
+   "he": "לאק 2"
+  },
+  "Barme": {
+   "he": "בארם"
+  },
+  "Chalençon": {
+   "he": "שאלנסון"
+  },
+  "Pierre Fendue": {
+   "he": "פייר פנדו"
+  },
+  "Pré du Vas": {
+   "he": "פרה דו וא"
+  },
+  "Piou-piou": {
+   "he": "פיו פיו"
+  }
+ },
+ "walls": [
+  "#8f877a",
+  "#a39a8a",
+  "#7d766b",
+  "#b5aa97",
+  "#8a5f42"
+ ],
+ "roofs": [
+  "#8d857c",
+  "#a0978d",
+  "#7c7670",
+  "#989088"
+ ],
+ "palettes": [
+  {
+   "name": "Bonneval-sur-Arc, the old village",
+   "lat": 45.3719,
+   "lon": 7.0468,
+   "km": 0.3,
+   "walls": [
+    "#8f877a",
+    "#a39a8a",
+    "#7d766b",
+    "#b5aa97",
+    "#978c7a"
+   ],
+   "roofs": [
+    "#8d857c",
+    "#a0978d",
+    "#7c7670",
+    "#968a7c"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Tralenta",
+   "lat": 45.3747,
+   "lon": 7.0555,
+   "km": 0.4,
+   "walls": [
+    "#9a9182",
+    "#b5aa97",
+    "#857d71",
+    "#8a5f42"
+   ],
+   "roofs": [
+    "#989088",
+    "#a8a198",
+    "#837d77"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "L'Écot",
+   "lat": 45.38019,
+   "lon": 7.08791,
+   "km": 0.3,
+   "walls": [
+    "#8f877a",
+    "#a08f74",
+    "#7d766b",
+    "#aa9c84"
+   ],
+   "roofs": [
+    "#8d857c",
+    "#97897a",
+    "#7c7670"
+   ],
+   "style": "timber"
+  }
+ ],
+ "places": [
+  {
+   "name": "Bonneval-sur-Arc",
+   "he": "בונבל סור ארק 1800 · כפר האבן",
+   "kind": "village",
+   "lat": 45.37206,
+   "lon": 7.04703
+  },
+  {
+   "name": "Tralenta",
+   "he": "טרלנטה",
+   "kind": "village",
+   "lat": 45.37529,
+   "lon": 7.0561
+  },
+  {
+   "name": "L'Écot",
+   "he": "ל'אקו · כפרון האבן מעל העמק",
+   "kind": "village",
+   "lat": 45.38019,
+   "lon": 7.08791
+  },
+  {
+   "name": "Église Notre-Dame de l'Assomption",
+   "he": "כנסיית הכפר · מגדל האבן",
+   "kind": "landmark",
+   "lat": 45.37169,
+   "lon": 7.04554
+  },
+  {
+   "name": "Bureau d'Information Touristique",
+   "he": "לשכת התיירות",
+   "kind": "landmark",
+   "lat": 45.37412,
+   "lon": 7.05293
+  },
+  {
+   "name": "Le Criou",
+   "he": "לה קריו · מסעדה בגובה 2100",
+   "kind": "food",
+   "lat": 45.36968,
+   "lon": 7.06639
+  },
+  {
+   "name": "Pointe d'Andagne",
+   "he": "פואנט ד'אנדאן",
+   "kind": "peak",
+   "lat": 45.34795,
+   "lon": 7.06028
+  },
+  {
+   "name": "Ouille du Midi",
+   "he": "אויי דו מידי",
+   "kind": "peak",
+   "lat": 45.36122,
+   "lon": 7.09345
+  },
+  {
+   "name": "L'Albaron",
+   "he": "ל'אלברון",
+   "kind": "peak",
+   "lat": 45.33353,
+   "lon": 7.10192
+  }
+ ],
+ "he": {
+  "Bonneval-sur-Arc": "בונבל סור ארק",
+  "Bessans": "בסאן",
+  "Tralenta": "טרלנטה",
+  "L'Écot": "ל'אקו"
+ }
+}

@@ -1,0 +1,187 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/it/out/macugnaga.json",
+ "lifts": {
+  "Funivia Alpe Bill-Passo Moro": {
+   "he": "פאסו מורו",
+   "seats": 50,
+   "colour": "#b3201f"
+  },
+  "Funivia Macugnaga-Alpe Bill": {
+   "he": "אלפה ביל"
+  },
+  "Seggiovia Pecetto - Alpe Burki": {
+   "he": "פצ'טו – בורקי"
+  },
+  "Seggiovia Alpe Burki - Belvedere": {
+   "he": "בורקי – בלוודרה"
+  },
+  "Ruppenstein": {
+   "he": "רופנשטיין"
+  },
+  "Burki 3°": {
+   "he": "בורקי 3"
+  },
+  "San Pietro": {
+   "he": "סן פייטרו"
+  }
+ },
+ "walls": [
+  "#eee9df",
+  "#a9a196",
+  "#5a3a2a",
+  "#6f4c36",
+  "#8a5f42",
+  "#e2c878",
+  "#8d8a84"
+ ],
+ "roofs": [
+  "#8b8a86",
+  "#75757a",
+  "#a09c94",
+  "#6b4a3e",
+  "#8f5a44"
+ ],
+ "palettes": [
+  {
+   "name": "Staffa",
+   "lat": 45.9682,
+   "lon": 7.9672,
+   "km": 0.45,
+   "walls": [
+    "#eee9df",
+    "#e2c878",
+    "#6a4632",
+    "#523526",
+    "#a9a196"
+   ],
+   "roofs": [
+    "#8b8a86",
+    "#75757a",
+    "#6b4a3e"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Dorf / Chiesa Vecchia",
+   "lat": 45.9711,
+   "lon": 7.9642,
+   "km": 0.2,
+   "walls": [
+    "#4d3225",
+    "#5f3f2d",
+    "#a39b8f",
+    "#8f887d"
+   ],
+   "roofs": [
+    "#8b8a86",
+    "#a09c94"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Pecetto",
+   "lat": 45.9722,
+   "lon": 7.9545,
+   "km": 0.35,
+   "walls": [
+    "#5a3a2a",
+    "#eee9df",
+    "#a9a196",
+    "#6f4c36"
+   ],
+   "roofs": [
+    "#8b8a86",
+    "#75757a",
+    "#a09c94"
+   ],
+   "style": "timber",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "Staffa",
+   "he": "סטאפה – כיכר העיירה",
+   "kind": "village",
+   "lat": 45.96789,
+   "lon": 7.96815
+  },
+  {
+   "name": "Dorf",
+   "he": "דורף – הכפר הוואלזרי",
+   "kind": "village",
+   "lat": 45.97117,
+   "lon": 7.96403
+  },
+  {
+   "name": "Chiesa Vecchia",
+   "he": "הכנסייה הישנה",
+   "kind": "landmark",
+   "lat": 45.9709,
+   "lon": 7.96398
+  },
+  {
+   "name": "Pecetto",
+   "he": "פצ'טו",
+   "kind": "village",
+   "lat": 45.972,
+   "lon": 7.9545
+  },
+  {
+   "name": "Alpe Burki",
+   "he": "אלפה בורקי",
+   "kind": "food",
+   "lat": 45.96912,
+   "lon": 7.93354
+  },
+  {
+   "name": "Rifugio CAI Saronno",
+   "he": "ריפוג'ו סארונו",
+   "kind": "food",
+   "lat": 45.96644,
+   "lon": 7.92474
+  },
+  {
+   "name": "Rifugio Oberto Maroli",
+   "he": "ריפוג'ו אוברטו מארולי",
+   "kind": "food",
+   "lat": 45.99651,
+   "lon": 7.97883
+  },
+  {
+   "name": "Lago Smeraldo",
+   "he": "לאגו סמראלדו",
+   "kind": "landmark",
+   "lat": 45.9979,
+   "lon": 7.97744
+  },
+  {
+   "name": "Madonna delle Nevi",
+   "he": "מדונת השלגים המוזהבת",
+   "kind": "landmark",
+   "lat": 45.99849,
+   "lon": 7.98008
+  },
+  {
+   "name": "Belvedere",
+   "he": "בלוודרה – מרפסת הקרחון",
+   "kind": "landmark",
+   "lat": 45.9657,
+   "lon": 7.9217
+  },
+  {
+   "name": "Monte Moro",
+   "he": "מונטה מורו",
+   "kind": "peak",
+   "lat": 45.99919,
+   "lon": 7.97499
+  }
+ ],
+ "he": {
+  "Staffa": "סטאפה",
+  "Pecetto": "פצ'טו",
+  "Dorf": "דורף"
+ }
+}

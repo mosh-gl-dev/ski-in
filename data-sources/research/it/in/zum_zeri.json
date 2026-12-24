@@ -1,0 +1,88 @@
+{
+ "key": "zum_zeri",
+ "id": "853394dc2396",
+ "title": "Zum Zeri",
+ "he": "צום צרי",
+ "km": 6.1,
+ "also": [
+  "Area Scistica Zum Zeri",
+  "Zeri",
+  "Passo dei Due Santi"
+ ],
+ "villages": [],
+ "web": "https://www.zumzeri.net/",
+ "middle": [
+  44.38562,
+  9.74858
+ ],
+ "heights_m": [
+  1340.7,
+  1573
+ ],
+ "box": {
+  "south": 44.3821,
+  "north": 44.3891,
+  "west": 9.7432,
+  "east": 9.7539
+ },
+ "lifts": [
+  {
+   "name": "Fabei",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 840,
+   "from_m": 1352,
+   "to_m": 1567,
+   "a": [
+    44.38768,
+    9.75385
+   ],
+   "b": [
+    44.38579,
+    9.74363
+   ]
+  },
+  {
+   "name": "Cippo 15",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 643,
+   "from_m": 1405,
+   "to_m": 1547,
+   "a": [
+    44.38808,
+    9.75125
+   ],
+   "b": [
+    44.38727,
+    9.74324
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 74,
+   "from_m": 1379,
+   "to_m": 1415,
+   "a": [
+    44.38872,
+    9.75171
+   ],
+   "b": [
+    44.38876,
+    9.75078
+   ]
+  }
+ ],
+ "runs": []
+}

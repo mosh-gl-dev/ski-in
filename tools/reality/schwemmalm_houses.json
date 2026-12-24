@@ -1,0 +1,17 @@
+{
+ "_about": "Facades seen on photos; sources in data-sources/research/it/out/schwemmalm.json",
+ "houses": [
+  {
+   "name": "Valley station Kuppelwies (sea.wies)",
+   "lat": 46.52826,
+   "lon": 10.9558,
+   "floors": 2,
+   "wall": "#6b5143",
+   "roof": "flat",
+   "roofc": "#c2bba9",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  }
+ ]
+}

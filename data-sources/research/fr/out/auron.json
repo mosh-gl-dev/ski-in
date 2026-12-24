@@ -1,0 +1,122 @@
+{
+ "key": "auron",
+ "status": "open",
+ "status_note": "season 2026/27: the piste map of 2026/27 is out and the winter programme runs from December; the 90 years of the cable car are kept on 30 January 2027",
+ "official_km": 135,
+ "official_lifts": 20,
+ "map_errors": [
+  "Drag lift Colombier (44.21564,6.92983 - 44.2076,6.92829): its bottom machine still stands on the IGN photo, but it is neither on the official map of 2026/27 nor in the count of 3 drag lifts (Riou, Éterlou, Ubac): https://hiver.auron.com/wp-content/uploads/2026/11/auron-plan-pistes-2026-2027-v10.png",
+  "Las Donnas: the map says 60 places; new cabins of 52 in 2025/26 (skiresort.com)",
+  "Haute Plane has 6 seats (map: none), Poma detachable of 2015"
+ ],
+ "signature": [
+  "Las Donnas cable car over the snow front: 44.2202,6.92601 to 44.20858,6.91363, 614 m of rise, dark cabins edged in red over a straight cut in the larch forest",
+  "Chapelle Saint-Érige: 44.22555,6.93284, romanesque stone tower about 13 m with a grey pyramid spire of 7 m, shingle roof (heights estimated)",
+  "Pinatelle: pairs of 12-seat cabins, white with brown windows, from the chalet station in Saint-Étienne (44.25648,6.92209) up the forest",
+  "Église Saint-Étienne: 44.25557,6.92614, stone tower about 26 m with a 13 m stone spire, ochre baroque front (heights estimated)"
+ ],
+ "facts": [
+  {
+   "about": "Las Donnas",
+   "what": "present cabins: dark body and windows, red edges, NICE logo; earlier cabins red and white",
+   "seen": "photo",
+   "url": "https://www.explorenicecotedazur.com/?p=79889"
+  },
+  {
+   "about": "Las Donnas",
+   "what": "new in 2025/26, 52 persons",
+   "seen": "text",
+   "url": "https://www.skiresort.com/en/ski-resort/auron-saint-etienne-de-tinee/innovations/"
+  },
+  {
+   "about": "Las Donnas, first car",
+   "what": "opened 30 January 1937; the line was rebuilt in the late 1970s",
+   "seen": "text",
+   "url": "https://cotedazurfrance.fr/offres/telepherique-de-las-donnas-auron-saint-etienne-de-tinee-fr-5457485/"
+  },
+  {
+   "about": "Pinatelle",
+   "what": "pulsed gondola, cabins in pairs: white lower body, brown tinted windows, grey roof (photo of 2010)",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tcp2x12-de-la-pinatelle-poma-2984.html"
+  },
+  {
+   "about": "Haute Plane",
+   "what": "detachable six-seater, no bubbles, stations clad in wood with a dark glass roof, named Daniel Jonville",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-de-haute-plane-poma-6429.html"
+  },
+  {
+   "about": "Colombier",
+   "what": "not on the piste map of 2026/27: stands on the aerial photo but is not offered to skiers",
+   "seen": "photo",
+   "url": "https://hiver.auron.com/wp-content/uploads/2026/11/auron-plan-pistes-2026-2027-v10.png"
+  },
+  {
+   "about": "lifts of the station",
+   "what": "list with makers and years: Dôme and Butières 2005, Blainon 2003, Abris 2002, Nabines 2004",
+   "seen": "text",
+   "url": "https://www.remontees-mecaniques.net/bdd/station-147.html"
+  },
+  {
+   "about": "piste colours",
+   "what": "all pistes of the map agree with the official map; green only at the Chastellarès (Nabines) and the Gaudissart rope tow",
+   "seen": "photo",
+   "url": "https://hiver.auron.com/wp-content/uploads/2026/11/auron-plan-pistes-2026-2027-v10.png"
+  },
+  {
+   "about": "size",
+   "what": "135 km; 3 cable cars and gondola, 9 chairs, 3 drags, 1 rope tow, 3 carpets",
+   "seen": "text",
+   "url": "https://hiver.auron.com/domaine-skiable/"
+  },
+  {
+   "about": "Hôtel Le Blainon",
+   "what": "white four-storey block with balconies and flat roof, wooden ground floor",
+   "seen": "photo",
+   "url": "https://hiver.auron.com/partenaires/hotel-le-blainon/"
+  },
+  {
+   "about": "Hôtel Le Chalet d'Auron",
+   "what": "low timber chalet, wide snow-covered roofs",
+   "seen": "photo",
+   "url": "https://hiver.auron.com/partenaires/hotel-le-chalet-dauron/"
+  },
+  {
+   "about": "Hôtel L'Écureuil",
+   "what": "big log chalet with steep gable",
+   "seen": "photo",
+   "url": "https://hiver.auron.com/partenaires/hotel-lecureuil/"
+  },
+  {
+   "about": "La Buttière",
+   "what": "cream render, brown shutters, grey metal gable roof, large terrace",
+   "seen": "photo",
+   "url": "https://hiver.auron.com/partenaires/la-buttiere/"
+  },
+  {
+   "about": "La Cabane",
+   "what": "timber hut with an old gondola cabin on the terrace",
+   "seen": "photo",
+   "url": "https://hiver.auron.com/partenaires/la-cabane/"
+  },
+  {
+   "about": "Église Saint-Étienne",
+   "what": "ochre and white front, stone tower with stone spire",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Tour_de_l%27%C3%A9glise_Saint-%C3%89tienne,_Saint-%C3%89tienne-de-Tin%C3%A9e,_France.jpg"
+  },
+  {
+   "about": "Chapelle Saint-Érige",
+   "what": "stone tower with grey pyramid spire",
+   "seen": "photo",
+   "url": "https://hiver.auron.com/patrimoine/"
+  },
+  {
+   "about": "Auron, palette",
+   "what": "white and cream blocks, brown timber, dark brown residences with white balconies, grey roofs",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:General_view_of_Auron_village.JPG"
+  }
+ ]
+}

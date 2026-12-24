@@ -1,0 +1,481 @@
+{
+ "key": "ahrntal",
+ "id": "64a3cee56a37",
+ "title": "Skiworld Ahrntal (Speikboden – Klausberg – Rein)",
+ "he": "ארנטל (שפייקבודן – קלאוסברג)",
+ "km": 61.5,
+ "also": [
+  "Speikboden",
+  "Klausberg - Monte Chiusetta",
+  "Klausberg",
+  "Monte Chiusetta",
+  "Rein in Taufers - Riva di Tures",
+  "Rein in Taufers",
+  "Riva di Tures",
+  "שפייקבודן",
+  "Monte Spico",
+  "Sand in Taufers",
+  "Campo Tures",
+  "Ahrntal",
+  "Valle Aurina",
+  "Klausberg (Ahrntal)",
+  "קלאוסברג",
+  "Steinhaus",
+  "Cadipietra"
+ ],
+ "villages": [],
+ "web": "https://www.skiworldahrntal.it/",
+ "middle": [
+  46.95448,
+  11.96374
+ ],
+ "heights_m": [
+  938,
+  2476.9
+ ],
+ "box": {
+  "south": 46.915,
+  "north": 46.9939,
+  "west": 11.8608,
+  "east": 12.0667
+ },
+ "lifts": [
+  {
+   "name": "Speikboden - Monte Spico, Speikboden, Monte Spico",
+   "ref": "1",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": false,
+   "status": "operating",
+   "m": 2681,
+   "from_m": 942,
+   "to_m": 1959,
+   "a": [
+    46.93264,
+    11.93748
+   ],
+   "b": [
+    46.92572,
+    11.90372
+   ]
+  },
+  {
+   "name": "Klaussee 2",
+   "ref": "8",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": false,
+   "status": "operating",
+   "m": 1560,
+   "from_m": 1889,
+   "to_m": 2473,
+   "a": [
+    46.97178,
+    11.98955
+   ],
+   "b": [
+    46.96372,
+    12.00635
+   ]
+  },
+  {
+   "name": "Sonnen",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 1357,
+   "from_m": 1428,
+   "to_m": 2020,
+   "a": [
+    46.98951,
+    11.98442
+   ],
+   "b": [
+    46.97924,
+    11.99405
+   ]
+  },
+  {
+   "name": "Bernhard Glück",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1222,
+   "from_m": 1821,
+   "to_m": 2184,
+   "a": [
+    46.92878,
+    11.91081
+   ],
+   "b": [
+    46.91845,
+    11.90537
+   ]
+  },
+  {
+   "name": "Klaussee 1",
+   "ref": "2",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1187,
+   "from_m": 1569,
+   "to_m": 1895,
+   "a": [
+    46.98157,
+    11.98394
+   ],
+   "b": [
+    46.97187,
+    11.99043
+   ]
+  },
+  {
+   "name": "Seenock",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 8,
+   "bubble": true,
+   "status": "operating",
+   "m": 1183,
+   "from_m": 1958,
+   "to_m": 2250,
+   "a": [
+    46.92615,
+    11.90398
+   ],
+   "b": [
+    46.92271,
+    11.88926
+   ]
+  },
+  {
+   "name": "K-Express",
+   "ref": "1",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": false,
+   "status": "operating",
+   "m": 1104,
+   "from_m": 1046,
+   "to_m": 1596,
+   "a": [
+    46.99362,
+    11.97831
+   ],
+   "b": [
+    46.98494,
+    11.98534
+   ]
+  },
+  {
+   "name": "Panorama",
+   "ref": "4",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": false,
+   "status": "operating",
+   "m": 930,
+   "from_m": 1558,
+   "to_m": 2013,
+   "a": [
+    46.98274,
+    11.98248
+   ],
+   "b": [
+    46.97549,
+    11.9764
+   ]
+  },
+  {
+   "name": "Sonnklar",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 812,
+   "from_m": 2004,
+   "to_m": 2398,
+   "a": [
+    46.92256,
+    11.90508
+   ],
+   "b": [
+    46.91546,
+    11.90268
+   ]
+  },
+  {
+   "name": "Pichler",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 696,
+   "from_m": 1581,
+   "to_m": 1833,
+   "a": [
+    46.95043,
+    12.06639
+   ],
+   "b": [
+    46.95468,
+    12.05966
+   ]
+  },
+  {
+   "name": "Alm-Express",
+   "ref": null,
+   "type": "gondola",
+   "seats": 8,
+   "bubble": false,
+   "status": "operating",
+   "m": 665,
+   "from_m": 1856,
+   "to_m": 2005,
+   "a": [
+    46.92829,
+    11.90749
+   ],
+   "b": [
+    46.92273,
+    11.90429
+   ]
+  },
+  {
+   "name": "Almboden",
+   "ref": "5",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 634,
+   "from_m": 1558,
+   "to_m": 1670,
+   "a": [
+    46.98253,
+    11.98281
+   ],
+   "b": [
+    46.97705,
+    11.98503
+   ]
+  },
+  {
+   "name": "Steinhaus",
+   "ref": "6",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 349,
+   "from_m": 1035,
+   "to_m": 1193,
+   "a": [
+    46.99269,
+    11.97202
+   ],
+   "b": [
+    46.98982,
+    11.97387
+   ]
+  },
+  {
+   "name": "Brugger",
+   "ref": "7",
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 334,
+   "from_m": 1036,
+   "to_m": 1101,
+   "a": [
+    46.99379,
+    11.97262
+   ],
+   "b": [
+    46.99137,
+    11.97521
+   ]
+  },
+  {
+   "name": "Alpinwellt Family Skilift Weißenbach",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 310,
+   "from_m": 1368,
+   "to_m": 1418,
+   "a": [
+    46.94612,
+    11.86094
+   ],
+   "b": [
+    46.94385,
+    11.8633
+   ]
+  },
+  {
+   "name": "Berger",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 221,
+   "from_m": 1614,
+   "to_m": 1694,
+   "a": [
+    46.949,
+    12.06113
+   ],
+   "b": [
+    46.95037,
+    12.05902
+   ]
+  },
+  {
+   "name": "Family Fun Park",
+   "ref": "7",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 202,
+   "from_m": 938,
+   "to_m": 977,
+   "a": [
+    46.93194,
+    11.9389
+   ],
+   "b": [
+    46.93145,
+    11.93634
+   ]
+  },
+  {
+   "name": "Tottomandl",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 199,
+   "from_m": 1970,
+   "to_m": 2005,
+   "a": [
+    46.92438,
+    11.90527
+   ],
+   "b": [
+    46.92267,
+    11.90449
+   ]
+  },
+  {
+   "name": "Snow Tubing Area",
+   "ref": "8",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 180,
+   "from_m": 938,
+   "to_m": 1011,
+   "a": [
+    46.93065,
+    11.93821
+   ],
+   "b": [
+    46.93019,
+    11.93595
+   ]
+  },
+  {
+   "name": null,
+   "ref": "9",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 79,
+   "from_m": 1035,
+   "to_m": 1049,
+   "a": [
+    46.99323,
+    11.97223
+   ],
+   "b": [
+    46.99308,
+    11.97325
+   ]
+  }
+ ],
+ "runs": [
+  "1 Talabfahrt (easy)",
+  "10 Talabfahrt Weißenbach, Weissenbach | Rio Bianco (easy)",
+  "1a (intermediate)",
+  "1a, 1 Toboggan run to the valley, Slope to the valley (intermediate)",
+  "1b (easy)",
+  "1c [1c] Weissnbachl (Talabfahrt) (intermediate)",
+  "2 Klaussee I (K1) (intermediate)",
+  "2a Alm-Express (easy)",
+  "2a Hexenschuss (K1) (advanced)",
+  "2b Alm-Express (easy)",
+  "2c Smiley (easy)",
+  "3 Sonnen 1 (intermediate)",
+  "3 Sonnenlift (intermediate)",
+  "3a Lärchen (intermediate)",
+  "3a Seenock sun (intermediate)",
+  "3b Baurschaft (Sonnen) (advanced)",
+  "3b Seenock sun (advanced)",
+  "3c Seenock (intermediate)",
+  "3c Skiweg Moaregg (Sonnen) (intermediate)",
+  "3d S-Line (Sonnen) (easy)",
+  "3e Kristall (Sonnen) (easy)",
+  "3f Sonnen 2 (advanced)",
+  "4 Panorama 2 (intermediate)",
+  "4a Family 2 (Panorama) (easy)",
+  "4a Glück (intermediate)",
+  "4b Family 3 (Panorama) (easy)",
+  "4b Glück (intermediate)",
+  "4c Panorama 1 (advanced)",
+  "4d Family 1 (Panorama) (easy)",
+  "4e Kernaweg (Panorama) (easy)",
+  "5 Almboden (easy)",
+  "5 [5b] Abendleite (Almboden) (easy)",
+  "5a Dino Funline (Almboden) (easy)",
+  "5a Sonnklar (advanced)",
+  "5a [5b] Abendleite (Almboden) (easy)",
+  "5b Gamslaiten (advanced)",
+  "6 Steinhaus (advanced)",
+  "6a Tottomandl (easy)",
+  "6b Tottomandl (easy)",
+  "7 Brugger (easy)",
+  "7 Family Fun Park (easy)",
+  "8 Klaussee II (K2) (intermediate)",
+  "8 Klaussee II (intermediate)",
+  "8 Snow Tubing Area (easy)",
+  "8a Dureck (K2) (intermediate)",
+  "8a, 8 Dureck (K2), Klaussee II (K2) (intermediate)",
+  "8d Sattelhorn (K2) (advanced)",
+  "8e Gamsboden (K2) (advanced)",
+  "9 Talabfahrt Luttach, Luttach | Lutago (easy)",
+  "9 Talabfahrt Luttach, Luttach | Lutago, 9 (easy)",
+  "9a (easy)",
+  "Family Fun Park (easy)",
+  "Michl (intermediate)",
+  "[1b] Enzenberg (Talabfahrt) (advanced)",
+  "[5b] Abendleite (Almboden) (easy)"
+ ]
+}

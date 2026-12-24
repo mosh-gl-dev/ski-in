@@ -1,0 +1,17 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/schia.json); points inside the outlines of OpenStreetMap / on the aerial.",
+ "houses": [
+  {
+   "name": "Rifugio Noè",
+   "lat": 44.47598,
+   "lon": 10.17788,
+   "floors": 2,
+   "wall": "#d0894a",
+   "roof": "gable",
+   "roofc": "#6f6a64",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  }
+ ]
+}

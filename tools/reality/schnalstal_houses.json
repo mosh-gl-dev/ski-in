@@ -1,0 +1,74 @@
+{
+ "_about": "Facades seen on photos; sources in data-sources/research/it/out/schnalstal.json",
+ "houses": [
+  {
+   "name": "Glacier Hotel Grawand",
+   "lat": 46.76994,
+   "lon": 10.79743,
+   "floors": 5,
+   "wall": "#5f412f",
+   "roof": "gable",
+   "roofc": "#8c9196",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Blu Hotel Senales north",
+   "lat": 46.75793,
+   "lon": 10.781,
+   "floors": 7,
+   "wall": "#6b5443",
+   "roof": "flat",
+   "roofc": "#8f877d",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Blu Hotel Senales west",
+   "lat": 46.75766,
+   "lon": 10.77998,
+   "floors": 6,
+   "wall": "#6b5443",
+   "roof": "flat",
+   "roofc": "#857a70",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Kurzhof",
+   "lat": 46.75693,
+   "lon": 10.78194,
+   "floors": 4,
+   "wall": "#6e4a35",
+   "roof": "gable",
+   "roofc": "#8a8178",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Kurzras chapel",
+   "church": true,
+   "lat": 46.75669,
+   "lon": 10.78247,
+   "wall": "#f3efe8",
+   "roofc": "#7d7872",
+   "eaves": 4,
+   "pitch": 1.1,
+   "towers": [
+    {
+     "w": 2.6,
+     "h": 9,
+     "cap": "spire",
+     "caph": 5,
+     "capc": "#78726b",
+     "lat": 46.7567,
+     "lon": 10.78245
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,376 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/dolomiti~gardena.json)",
+ "houses": [
+  {
+   "name": "Pfarrkirche St. Ulrich (Ortisei)",
+   "church": true,
+   "lat": 46.57518,
+   "lon": 11.67192,
+   "wall": "#f0e2bd",
+   "roofc": "#5f564e",
+   "eaves": 14,
+   "pitch": 0.7,
+   "towers": [
+    {
+     "w": 6.5,
+     "h": 29,
+     "cap": "onion",
+     "caph": 14,
+     "capc": "#9c3b30",
+     "lat": 46.575122,
+     "lon": 11.672171
+    }
+   ]
+  },
+  {
+   "name": "St. Antonius (Ortisei)",
+   "church": true,
+   "lat": 46.57369,
+   "lon": 11.67363,
+   "wall": "#f4efe6",
+   "roofc": "#5b534c",
+   "eaves": 6,
+   "pitch": 1.6,
+   "towers": [
+    {
+     "w": 4,
+     "h": 15,
+     "cap": "onion",
+     "caph": 7,
+     "capc": "#8e3a32",
+     "lat": 46.573714,
+     "lon": 11.673725
+    }
+   ]
+  },
+  {
+   "name": "Pfarrkirche Santa Cristina",
+   "church": true,
+   "lat": 46.55904,
+   "lon": 11.71536,
+   "wall": "#ece0c2",
+   "roofc": "#8f5a4c",
+   "eaves": 9,
+   "pitch": 1.2,
+   "towers": [
+    {
+     "w": 5.5,
+     "h": 23,
+     "cap": "spire",
+     "caph": 26,
+     "gablets": true,
+     "capc": "#7f8c90",
+     "lat": 46.559114,
+     "lon": 11.715485
+    }
+   ]
+  },
+  {
+   "name": "Maria Hilf (Selva)",
+   "church": true,
+   "lat": 46.55529,
+   "lon": 11.75985,
+   "wall": "#eee8da",
+   "roofc": "#6e4336",
+   "eaves": 5,
+   "pitch": 0.8,
+   "towers": [
+    {
+     "w": 4.5,
+     "h": 19,
+     "cap": "spire",
+     "caph": 13,
+     "gablets": true,
+     "capc": "#5d4337",
+     "lat": 46.55523,
+     "lon": 11.760058
+    }
+   ]
+  },
+  {
+   "name": "St. Valentin (Seis)",
+   "church": true,
+   "lat": 46.54974,
+   "lon": 11.56289,
+   "wall": "#d8cdb6",
+   "roofc": "#6f665c",
+   "eaves": 5,
+   "pitch": 1.0,
+   "towers": [
+    {
+     "w": 5,
+     "h": 18,
+     "cap": "onion",
+     "caph": 8,
+     "capc": "#54403a",
+     "lat": 46.549776,
+     "lon": 11.562921
+    }
+   ]
+  },
+  {
+   "name": "Cavallino Bianco",
+   "lat": 46.574386,
+   "lon": 11.671148,
+   "floors": 6,
+   "wall": "#c98f7c",
+   "roof": "gable",
+   "roofc": "#8a5344",
+   "style": "balcony",
+   "tower": null,
+   "bays": 5
+  },
+  {
+   "name": "Classic Hotel am Stetteneck",
+   "lat": 46.574493,
+   "lon": 11.67074,
+   "floors": 6,
+   "wall": "#e2ac5e",
+   "roof": "hip",
+   "roofc": "#4a4a4d",
+   "style": "render",
+   "tower": null,
+   "bays": 5
+  },
+  {
+   "name": "Cësa di Ladins (Museum Gherdëina)",
+   "lat": 46.573925,
+   "lon": 11.674645,
+   "floors": 3,
+   "wall": "#e9e2d4",
+   "roof": "gable",
+   "roofc": "#83584a",
+   "style": "render",
+   "tower": null,
+   "bays": 5
+  },
+  {
+   "name": "Smart Hotel Saslong",
+   "lat": 46.5609,
+   "lon": 11.70819,
+   "floors": 4,
+   "wall": "#8a4f33",
+   "roof": "gable",
+   "roofc": "#8f8a80",
+   "style": "timber",
+   "tower": null,
+   "bays": 8
+  },
+  {
+   "name": "Sporthotel Monte Pana",
+   "lat": 46.551075,
+   "lon": 11.718523,
+   "floors": 4,
+   "wall": "#4f3d30",
+   "roof": "gable",
+   "roofc": "#5a524b",
+   "style": "timber",
+   "tower": null,
+   "bays": 12
+  },
+  {
+   "name": "Granvara Relais",
+   "lat": 46.556783,
+   "lon": 11.738567,
+   "floors": 5,
+   "wall": "#9a5f35",
+   "roof": "gable",
+   "roofc": "#6b5d52",
+   "style": "timber",
+   "tower": null,
+   "bays": 8
+  },
+  {
+   "name": "Boutique Hotel Nives",
+   "lat": 46.55589,
+   "lon": 11.756954,
+   "floors": 5,
+   "wall": "#f4efe6",
+   "roof": "gable",
+   "roofc": "#6a5a4c",
+   "style": "balcony",
+   "tower": null,
+   "bays": 5
+  },
+  {
+   "name": "Savoy Dolomites",
+   "lat": 46.549634,
+   "lon": 11.7641,
+   "floors": 5,
+   "wall": "#f6f2ea",
+   "roof": "gable",
+   "roofc": "#8a6a52",
+   "style": "balcony",
+   "tower": null,
+   "bays": 7
+  },
+  {
+   "name": "Hotel Corona (Krone)",
+   "lat": 46.552904,
+   "lon": 11.763242,
+   "floors": 4,
+   "wall": "#e9d08a",
+   "roof": "gable",
+   "roofc": "#b0654a",
+   "style": "balcony",
+   "tower": "spire",
+   "bays": 6
+  },
+  {
+   "name": "Dantercëpies valley station canopy",
+   "lat": 46.555963,
+   "lon": 11.767829,
+   "floors": 1,
+   "wall": "#e9e6df",
+   "roof": "flat",
+   "roofc": "#ddd9cf",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Dantercëpies Mountain Lounge",
+   "lat": 46.553616,
+   "lon": 11.799786,
+   "floors": 2,
+   "wall": "#e4dfd3",
+   "roof": "flat",
+   "roofc": "#cfcac0",
+   "style": "glass",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "Rifugio Emilio Comici",
+   "lat": 46.528671,
+   "lon": 11.748056,
+   "floors": 2,
+   "wall": "#f4f2ee",
+   "roof": "gable",
+   "roofc": "#5c4a3d",
+   "style": "render",
+   "tower": null,
+   "bays": 5
+  },
+  {
+   "name": "Almhotel Col Raiser",
+   "lat": 46.585002,
+   "lon": 11.74526,
+   "floors": 2,
+   "wall": "#a8703f",
+   "roof": "gable",
+   "roofc": "#8a7a68",
+   "style": "timber",
+   "tower": null,
+   "bays": 8
+  },
+  {
+   "name": "Rifugio Frara",
+   "lat": 46.549688,
+   "lon": 11.80886,
+   "floors": 4,
+   "wall": "#f1eee6",
+   "roof": "gable",
+   "roofc": "#8d9296",
+   "style": "balcony",
+   "tower": null,
+   "bays": 4
+  },
+  {
+   "name": "Hotel Cir",
+   "lat": 46.550555,
+   "lon": 11.807953,
+   "floors": 4,
+   "wall": "#d8c8a0",
+   "roof": "hip",
+   "roofc": "#665c50",
+   "style": "render",
+   "tower": null,
+   "bays": 8
+  },
+  {
+   "name": "Seiser Alm Bahn, valley station",
+   "lat": 46.540229,
+   "lon": 11.563993,
+   "floors": 3,
+   "wall": "#6d6c72",
+   "roof": "flat",
+   "roofc": "#8f9aa2",
+   "style": "glass",
+   "tower": null,
+   "bays": 10
+  },
+  {
+   "name": "Seiser Alm Bahn, top station",
+   "lat": 46.542393,
+   "lon": 11.616932,
+   "floors": 2,
+   "wall": "#c4c9cc",
+   "roof": "gable",
+   "roofc": "#b3bfc6",
+   "style": "glass",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Alpina Dolomites",
+   "lat": 46.542817,
+   "lon": 11.615524,
+   "floors": 4,
+   "wall": "#b9b4ab",
+   "roof": "flat",
+   "roofc": "#8c8a82",
+   "style": "glass",
+   "tower": null,
+   "bays": 16
+  },
+  {
+   "name": "Alpina Chalet",
+   "lat": 46.543077,
+   "lon": 11.617147,
+   "floors": 2,
+   "wall": "#e9e6df",
+   "roof": "flat",
+   "roofc": "#6d665f",
+   "style": "glass",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Seiser Alm Plaza",
+   "lat": 46.540666,
+   "lon": 11.618493,
+   "floors": 3,
+   "wall": "#b07a4e",
+   "roof": "gable",
+   "roofc": "#7d756b",
+   "style": "timber",
+   "tower": null,
+   "bays": 14
+  },
+  {
+   "name": "Sensoria Dolomites",
+   "lat": 46.541002,
+   "lon": 11.562562,
+   "floors": 4,
+   "wall": "#e6e4df",
+   "roof": "gable",
+   "roofc": "#8f9496",
+   "style": "timber",
+   "tower": null,
+   "bays": 8
+  },
+  {
+   "name": "Piz Setëur",
+   "lat": 46.52617,
+   "lon": 11.76303,
+   "floors": 3,
+   "wall": "#7a5236",
+   "roof": "gable",
+   "roofc": "#6b5a4c",
+   "style": "timber",
+   "tower": null,
+   "bays": 10
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/paganella.json).",
+ "houses": [
+  {
+   "name": "Church of Santi Vito, Modesto e Crescenzia, Andalo",
+   "church": true,
+   "lat": 46.16565,
+   "lon": 11.00556,
+   "wall": "#e8d29c",
+   "roofc": "#6f8580",
+   "eaves": 10,
+   "pitch": 0.5,
+   "towers": [
+    {
+     "w": 5,
+     "h": 26,
+     "cap": "spire",
+     "caph": 10,
+     "capc": "#8d9aa3",
+     "lat": 46.16573,
+     "lon": 11.00548
+    }
+   ]
+  },
+  {
+   "name": "Grand Hotel Piz Galin, Andalo",
+   "lat": 46.1647,
+   "lon": 11.00261,
+   "floors": 6,
+   "wall": "#e0c025",
+   "roof": "gable",
+   "roofc": "#4f443d",
+   "style": "balcony",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "Park Hotel Sport, Andalo",
+   "lat": 46.16553,
+   "lon": 11.00245,
+   "floors": 5,
+   "wall": "#f4f0e6",
+   "roof": "gable",
+   "roofc": "#7a6a5c",
+   "style": "balcony",
+   "tower": null,
+   "bays": 5
+  },
+  {
+   "name": "Hotel Eden Mountain Lifestyle, Andalo",
+   "lat": 46.16682,
+   "lon": 11.00698,
+   "floors": 4,
+   "wall": "#efe6d8",
+   "roof": "gable",
+   "roofc": "#5a5048",
+   "style": "balcony",
+   "tower": null,
+   "bays": 4
+  },
+  {
+   "name": "Hotel Serena, Andalo",
+   "lat": 46.1659,
+   "lon": 10.99985,
+   "floors": 5,
+   "wall": "#f2eee6",
+   "roof": "gable",
+   "roofc": "#5a4a40",
+   "style": "timber",
+   "tower": null,
+   "bays": 3
+  },
+  {
+   "name": "Hotel Norge, Monte Bondone",
+   "lat": 46.04877,
+   "lon": 11.0668,
+   "floors": 5,
+   "wall": "#f0ddd0",
+   "roof": "gable",
+   "roofc": "#c9cdd0",
+   "style": "balcony",
+   "tower": null,
+   "bays": 5
+  },
+  {
+   "name": "Sport Hotel Panorama, Fai della Paganella",
+   "lat": 46.17571,
+   "lon": 11.06395,
+   "floors": 5,
+   "wall": "#e3b45a",
+   "roof": "gable",
+   "roofc": "#7d4a38",
+   "style": "balcony",
+   "tower": "spire",
+   "bays": 6
+  },
+  {
+   "name": "Rifugio La Roda",
+   "lat": 46.14245,
+   "lon": 11.03693,
+   "floors": 2,
+   "wall": "#a79f92",
+   "roof": "gable",
+   "roofc": "#4a4d50",
+   "style": "render",
+   "tower": null,
+   "bays": 4
+  },
+  {
+   "name": "Rifugio Dosso Larici",
+   "lat": 46.15272,
+   "lon": 11.04335,
+   "floors": 4,
+   "wall": "#b3a689",
+   "roof": "hip",
+   "roofc": "#5c5a58",
+   "style": "render",
+   "tower": null,
+   "bays": 3
+  },
+  {
+   "name": "Rifugio Dosson",
+   "lat": 46.1535,
+   "lon": 11.01597,
+   "floors": 2,
+   "wall": "#8a5d3b",
+   "roof": "flat",
+   "roofc": "#43474b",
+   "style": "timber",
+   "tower": null,
+   "bays": 5
+  }
+ ]
+}

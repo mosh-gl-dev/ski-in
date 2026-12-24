@@ -1,0 +1,221 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/fr/out/aravis.json); points checked against the IGN buildings",
+ "houses": [
+  {
+   "name": "Hôtel Christiania, La Clusaz",
+   "lat": 45.90542,
+   "lon": 6.42499,
+   "floors": 5,
+   "wall": "#5a3d2a",
+   "roof": "gable",
+   "roofc": "#746d64",
+   "style": "balcony",
+   "tower": null,
+   "bays": 7
+  },
+  {
+   "name": "Hôtel Carlina, La Clusaz",
+   "lat": 45.9072,
+   "lon": 6.42723,
+   "floors": 6,
+   "wall": "#a35a38",
+   "roof": "gable",
+   "roofc": "#746d64",
+   "style": "balcony",
+   "tower": null,
+   "bays": 8
+  },
+  {
+   "name": "Le Hameau des Alpes (reblochon museum), La Clusaz",
+   "lat": 45.89666,
+   "lon": 6.42459,
+   "floors": 2,
+   "wall": "#7d5a40",
+   "roof": "gable",
+   "roofc": "#8b8378",
+   "style": "timber",
+   "tower": null,
+   "bays": 4
+  },
+  {
+   "name": "Hôtel La Croix Saint-Maurice, Le Grand-Bornand",
+   "lat": 45.9424,
+   "lon": 6.42731,
+   "floors": 5,
+   "wall": "#c08245",
+   "roof": "gable",
+   "roofc": "#746d64",
+   "style": "balcony",
+   "tower": null,
+   "bays": 5
+  },
+  {
+   "name": "Hôtel Les Ecureuils, Le Grand-Bornand",
+   "lat": 45.94354,
+   "lon": 6.43358,
+   "floors": 4,
+   "wall": "#dcd8d0",
+   "roof": "gable",
+   "roofc": "#746d64",
+   "style": "balcony",
+   "tower": null,
+   "bays": 5
+  },
+  {
+   "name": "Les Fermes de Pierre et Anna, Le Bouchet",
+   "lat": 45.9352,
+   "lon": 6.48521,
+   "floors": 3,
+   "wall": "#8a6a4a",
+   "roof": "gable",
+   "roofc": "#8b8378",
+   "style": "timber",
+   "tower": null,
+   "bays": 4
+  },
+  {
+   "name": "Hôtel Les Cimes, Le Chinaillon",
+   "lat": 45.97301,
+   "lon": 6.45205,
+   "floors": 4,
+   "wall": "#a4582f",
+   "roof": "gable",
+   "roofc": "#746d64",
+   "style": "balcony",
+   "tower": null,
+   "bays": 5
+  },
+  {
+   "name": "Hôtel La Crémaillère, Le Chinaillon",
+   "lat": 45.97426,
+   "lon": 6.45686,
+   "floors": 4,
+   "wall": "#cdb27e",
+   "roof": "gable",
+   "roofc": "#857d73",
+   "style": "balcony",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "Hôtel Les Rosières, Croix Fry",
+   "lat": 45.87779,
+   "lon": 6.40599,
+   "floors": 4,
+   "wall": "#7a4326",
+   "roof": "gable",
+   "roofc": "#55595e",
+   "style": "balcony",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "Hôtel Les Sapins, Croix Fry",
+   "lat": 45.87654,
+   "lon": 6.40227,
+   "floors": 5,
+   "wall": "#a0703f",
+   "roof": "gable",
+   "roofc": "#5a6660",
+   "style": "balcony",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "Hôtel La Vieille Ferme, Merdassier",
+   "lat": 45.85809,
+   "lon": 6.41547,
+   "floors": 3,
+   "wall": "#7a3a24",
+   "roof": "gable",
+   "roofc": "#4a4f54",
+   "style": "balcony",
+   "tower": null,
+   "bays": 4
+  },
+  {
+   "name": "Église Sainte-Foy, La Clusaz",
+   "church": true,
+   "lat": 45.90491,
+   "lon": 6.42392,
+   "wall": "#e2dccd",
+   "roofc": "#857d73",
+   "eaves": 6,
+   "pitch": 0.45,
+   "towers": [
+    {
+     "w": 7,
+     "h": 22,
+     "cap": "double",
+     "caph": 15,
+     "capc": "#4b5257",
+     "lat": 45.90486,
+     "lon": 6.42406
+    }
+   ]
+  },
+  {
+   "name": "Église Notre-Dame-de-l'Assomption, Le Grand-Bornand",
+   "church": true,
+   "lat": 45.94218,
+   "lon": 6.42794,
+   "wall": "#aaa08d",
+   "roofc": "#4a525c",
+   "eaves": 11,
+   "pitch": 1.0,
+   "towers": [
+    {
+     "w": 7,
+     "h": 24,
+     "cap": "double",
+     "caph": 14,
+     "capc": "#7d6a5a",
+     "lat": 45.94231,
+     "lon": 6.42816
+    }
+   ]
+  },
+  {
+   "name": "Chapelle du Vieux Chinaillon",
+   "church": true,
+   "lat": 45.97152,
+   "lon": 6.44772,
+   "wall": "#cfc4ae",
+   "roofc": "#857d73",
+   "eaves": 4,
+   "pitch": 0.8,
+   "towers": [
+    {
+     "w": 2.2,
+     "h": 10,
+     "cap": "pyramid",
+     "caph": 2.5,
+     "capc": "#b9bcc0",
+     "lat": 45.97152,
+     "lon": 6.44772
+    }
+   ]
+  },
+  {
+   "name": "Chapelle Sainte-Anne, Col des Aravis",
+   "church": true,
+   "lat": 45.8725,
+   "lon": 6.465,
+   "wall": "#b8ac95",
+   "roofc": "#8c8072",
+   "eaves": 3.5,
+   "pitch": 0.9,
+   "towers": [
+    {
+     "w": 2,
+     "h": 7.5,
+     "cap": "onion",
+     "caph": 2.5,
+     "capc": "#7a6a58",
+     "lat": 45.8725,
+     "lon": 6.465
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,431 @@
+{
+ "_about": "What was found by hand about Bardonecchia (Colomion, Les Arnauds, Melezet, Jafferau), winter 2026/27. Sources: data-sources/research/it/out/bardonecchia.json",
+ "lifts": {
+  "Bardonecchia - Fregiusia": {
+   "he": "פרג'וסיה",
+   "colour": "#b3202c",
+   "station": [
+    "stationHood",
+    "#e4e6df"
+   ]
+  },
+  "6 Gigante": {
+   "he": "ג'יגנטה 6",
+   "colour": "#1d1f22",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#e4e6df"
+   ]
+  },
+  "Seba": {
+   "he": "סבה"
+  },
+  "Colomion": {
+   "he": "קולומיון"
+  },
+  "Melezet - Chesal": {
+   "he": "מלזה – שזאל",
+   "station": [
+    "stationHood",
+    "#dfe1dd"
+   ]
+  },
+  "Chesal - Sellette 4": {
+   "he": "שזאל – סלט 4",
+   "bubble": true,
+   "colour": "#c3cbd3",
+   "station": [
+    "stationShell",
+    "#23272f"
+   ]
+  },
+  "Clos": {
+   "he": "קלו"
+  },
+  "Bosco": {
+   "he": "בוסקו"
+  },
+  "Pra Reymond": {
+   "he": "פרה ריימון"
+  },
+  "Ban": {
+   "he": "באן"
+  },
+  "Les Arnauds": {
+   "he": "לז ארנו"
+  },
+  "Challier": {
+   "he": "שאלייה"
+  },
+  "Smith 4": {
+   "he": "סמית 4",
+   "station": [
+    "stationHood",
+    "#e4e6df"
+   ]
+  },
+  "Vallon Cros": {
+   "he": "ואלון קרו"
+  },
+  "Pian del Sole": {
+   "he": "פיאן דל סולה"
+  },
+  "Baby Gavard": {
+   "he": "בייבי גאבאר"
+  },
+  "Baby 2": {
+   "he": "בייבי 2"
+  },
+  "Baby 1": {
+   "he": "בייבי 1"
+  },
+  "Baby 3": {
+   "he": "בייבי 3"
+  },
+  "Baby": {
+   "he": "בייבי ז'אפרו"
+  }
+ },
+ "walls": [
+  "#f0e6c8",
+  "#efe8da",
+  "#e9c98f",
+  "#8f877b",
+  "#6b4630",
+  "#b8ab96",
+  "#d9a77c",
+  "#a39c92"
+ ],
+ "roofs": [
+  "#7b756c",
+  "#8f9193",
+  "#8c4a38",
+  "#5c5049",
+  "#a09a90"
+ ],
+ "palettes": [
+  {
+   "name": "Borgo Vecchio",
+   "lat": 45.0805,
+   "lon": 6.6965,
+   "km": 0.35,
+   "walls": [
+    "#efe8da",
+    "#b8ab96",
+    "#8f877b",
+    "#e9c98f",
+    "#6b4630"
+   ],
+   "roofs": [
+    "#7b756c",
+    "#8f9193",
+    "#8c4a38"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Bardonecchia centre",
+   "lat": 45.0775,
+   "lon": 6.706,
+   "km": 0.7,
+   "walls": [
+    "#f0e6c8",
+    "#efe8da",
+    "#e9c98f",
+    "#d9a77c",
+    "#a39c92",
+    "#6b4630"
+   ],
+   "roofs": [
+    "#5c5049",
+    "#8f9193",
+    "#8c4a38",
+    "#7b756c"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Campo Smith",
+   "lat": 45.0705,
+   "lon": 6.6955,
+   "km": 0.2,
+   "walls": [
+    "#a6a39c",
+    "#c9c5bc",
+    "#6b4630"
+   ],
+   "roofs": [
+    "#b5b2aa",
+    "#8f9193"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Melezet",
+   "lat": 45.0605,
+   "lon": 6.6842,
+   "km": 0.35,
+   "walls": [
+    "#efe8da",
+    "#8f877b",
+    "#6b4630",
+    "#b8ab96"
+   ],
+   "roofs": [
+    "#8f8a82",
+    "#a09a90",
+    "#8c4a38"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Les Arnauds",
+   "lat": 45.0667,
+   "lon": 6.6899,
+   "km": 0.3,
+   "walls": [
+    "#efe8da",
+    "#8f877b",
+    "#b8ab96",
+    "#6b4630"
+   ],
+   "roofs": [
+    "#8f8a82",
+    "#a09a90"
+   ],
+   "style": "timber"
+  }
+ ],
+ "places": [
+  {
+   "name": "Harald's",
+   "he": "האראלדס – אפרה סקי",
+   "kind": "food",
+   "lat": 45.06985,
+   "lon": 6.6967
+  },
+  {
+   "name": "Cafè Igloo",
+   "he": "קפה איגלו",
+   "kind": "food",
+   "lat": 45.07086,
+   "lon": 6.69571
+  },
+  {
+   "name": "Bar Smith",
+   "he": "בר סמית",
+   "kind": "food",
+   "lat": 45.07103,
+   "lon": 6.69664
+  },
+  {
+   "name": "Pian del Sole",
+   "he": "פיאן דל סולה",
+   "kind": "food",
+   "lat": 45.06531,
+   "lon": 6.70157
+  },
+  {
+   "name": "La Grangia",
+   "he": "לה גרנג'ה",
+   "kind": "food",
+   "lat": 45.06474,
+   "lon": 6.70259
+  },
+  {
+   "name": "Chesal 1805",
+   "he": "שזאל 1805",
+   "kind": "food",
+   "lat": 45.04674,
+   "lon": 6.69154
+  },
+  {
+   "name": "Bar Punta Colomion",
+   "he": "פונטה קולומיון",
+   "kind": "food",
+   "lat": 45.05213,
+   "lon": 6.7106
+  },
+  {
+   "name": "Waikiki",
+   "he": "וואיקיקי",
+   "kind": "food",
+   "lat": 45.05721,
+   "lon": 6.68213
+  },
+  {
+   "name": "La Capannina",
+   "he": "לה קפנינה",
+   "kind": "food",
+   "lat": 45.08736,
+   "lon": 6.75041
+  },
+  {
+   "name": "Fondoo",
+   "he": "פונדו",
+   "kind": "food",
+   "lat": 45.07243,
+   "lon": 6.69896
+  },
+  {
+   "name": "Palazzo delle Feste",
+   "he": "פאלצו דלה פסטה",
+   "kind": "landmark",
+   "lat": 45.0764,
+   "lon": 6.6965
+  },
+  {
+   "name": "Villaggio Olimpico",
+   "he": "הכפר האולימפי",
+   "kind": "landmark",
+   "lat": 45.07327,
+   "lon": 6.70076
+  },
+  {
+   "name": "Forte Bramafam",
+   "he": "מבצר ברמאפאם",
+   "kind": "landmark",
+   "lat": 45.07131,
+   "lon": 6.71025
+  },
+  {
+   "name": "Sant'Ippolito",
+   "he": "כנסיית סנט איפוליטו",
+   "kind": "landmark",
+   "lat": 45.0802,
+   "lon": 6.69695
+  },
+  {
+   "name": "Sant'Antonio Abate, Melezet",
+   "he": "כנסיית מלזה",
+   "kind": "landmark",
+   "lat": 45.06095,
+   "lon": 6.68433
+  },
+  {
+   "name": "Stazione di Bardonecchia",
+   "he": "תחנת הרכבת ברדונקיה",
+   "kind": "landmark",
+   "lat": 45.07646,
+   "lon": 6.7098
+  },
+  {
+   "name": "Traforo del Frejus",
+   "he": "מנהרת פרז'וס",
+   "kind": "landmark",
+   "lat": 45.08187,
+   "lon": 6.71107
+  },
+  {
+   "name": "Savoia Mountain Resort",
+   "he": "סבויה – פרג'וסיה 1930",
+   "kind": "landmark",
+   "lat": 45.08516,
+   "lon": 6.73496
+  },
+  {
+   "name": "Forte Jafferau",
+   "he": "מבצר ז'אפרו",
+   "kind": "landmark",
+   "lat": 45.08435,
+   "lon": 6.76833
+  },
+  {
+   "name": "Monte Jafferau",
+   "he": "ז'אפרו 2815",
+   "kind": "peak",
+   "lat": 45.08438,
+   "lon": 6.76815
+  },
+  {
+   "name": "Punta Colomion",
+   "he": "קולומיון 2054",
+   "kind": "peak",
+   "lat": 45.05218,
+   "lon": 6.70958
+  },
+  {
+   "name": "La Selletta",
+   "he": "לה סלטה 2265",
+   "kind": "peak",
+   "lat": 45.04135,
+   "lon": 6.70853
+  },
+  {
+   "name": "Punta della Mulattiera",
+   "he": "מולאטיירה 2467",
+   "kind": "peak",
+   "lat": 45.03238,
+   "lon": 6.7051
+  },
+  {
+   "name": "Testa del Ban",
+   "he": "טסטה דל באן 2652",
+   "kind": "peak",
+   "lat": 45.09448,
+   "lon": 6.76203
+  }
+ ],
+ "he": {
+  "Bardonecchia": "ברדונקיה",
+  "Les Arnauds": "לז ארנו",
+  "Melezet": "מלזה",
+  "Millaures": "מילאור",
+  "Mej": "מיי",
+  "Rochas": "רושא",
+  "Les Issard": "לז איסאר",
+  "Grange Bersac": "גראנז' ברסאק",
+  "Broue": "ברו"
+ },
+ "parts": [
+  {
+   "name": "Campo Smith – Colomion",
+   "he": "קמפו סמית – קולומיון",
+   "lat": 45.062,
+   "lon": 6.703,
+   "km": 3,
+   "also": [
+    "Colomion",
+    "Campo Smith",
+    "קולומיון"
+   ]
+  },
+  {
+   "name": "Melezet – Les Arnauds",
+   "he": "מלזה – לז ארנו",
+   "lat": 45.047,
+   "lon": 6.693,
+   "km": 3.5,
+   "also": [
+    "Melezet",
+    "Les Arnauds",
+    "מלזט"
+   ]
+  },
+  {
+   "name": "Jafferau",
+   "he": "ז'אפרו",
+   "lat": 45.086,
+   "lon": 6.745,
+   "km": 4,
+   "also": [
+    "Jafferau",
+    "יאפרו",
+    "Fregiusia"
+   ]
+  }
+ ],
+ "crowds": [
+  {
+   "lat": 45.06995,
+   "lon": 6.69655,
+   "heading": 200,
+   "w": 0.02,
+   "d": 0.02,
+   "n": 80,
+   "party": true
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "_about": "What was found by hand about Zum Zeri (winter 2026/27). Sources: data-sources/research/it/out/zum_zeri.json",
+ "lifts": {
+  "Fabei": {
+   "he": "פאביי",
+   "seats": 2,
+   "bubble": false
+  },
+  "Cippo 15": {
+   "he": "צ'יפו 15"
+  }
+ },
+ "walls": [
+  "#8c8880",
+  "#5a4535",
+  "#a39a8a",
+  "#d8d2c4"
+ ],
+ "roofs": [
+  "#5c6064",
+  "#6b5a50",
+  "#7c7f80"
+ ],
+ "palettes": [
+  {
+   "name": "Passo dei Due Santi",
+   "lat": 44.3883,
+   "lon": 9.7535,
+   "km": 0.35,
+   "walls": [
+    "#8c8880",
+    "#5a4535",
+    "#a39a8a"
+   ],
+   "roofs": [
+    "#5c6064",
+    "#6b5a50",
+    "#7c7f80"
+   ],
+   "style": "timber"
+  }
+ ],
+ "he": {},
+ "places": [
+  {
+   "name": "Passo dei Due Santi",
+   "he": "פאסו דיי דואה סנטי",
+   "kind": "landmark",
+   "lat": 44.388593,
+   "lon": 9.752791
+  },
+  {
+   "name": "Cappella votiva",
+   "he": "הקפלה של שני הקדושים",
+   "kind": "landmark",
+   "lat": 44.38908,
+   "lon": 9.75273
+  },
+  {
+   "name": "Zum Zeri",
+   "he": "צום צרי",
+   "kind": "food",
+   "lat": 44.3886,
+   "lon": 9.7521
+  }
+ ]
+}

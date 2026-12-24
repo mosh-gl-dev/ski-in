@@ -1,0 +1,380 @@
+{
+ "_about": "What was found by hand about the Queyras (Abriès, Ceillac, Arvieux, Molines / Saint-Véran). Sources: data-sources/research/fr/out/queyras.json",
+ "lifts": {
+  "Cassettes": {
+   "he": "קאסט",
+   "bubble": false,
+   "station": [
+    "stationBox",
+    "#e6e6e2"
+   ]
+  },
+  "Pré Girardin": {
+   "he": "פרה ז'ירארדן",
+   "seats": 6,
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#b5783a"
+   ]
+  },
+  "TSD6 Gilly": {
+   "he": "ז'ילי",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#b5783a"
+   ]
+  },
+  "Burge": {
+   "he": "בורז'",
+   "bubble": false
+  },
+  "Revue": {
+   "he": "רוו",
+   "bubble": false
+  },
+  "Grand Serre": {
+   "he": "גראן סר"
+  },
+  "Sainte-Anne": {
+   "he": "סנט אן"
+  },
+  "Praloupet": {
+   "he": "פראלופה"
+  },
+  "TKD1 Ruibon": {
+   "he": "רואיבון"
+  },
+  "TKD1 Colette": {
+   "he": "קולט"
+  },
+  "TKE1 Brune A6": {
+   "he": "ברון"
+  },
+  "TKD1 Aiguiller": {
+   "he": "אגווייה"
+  },
+  "TKD1 Tempanel": {
+   "he": "טמפנל"
+  },
+  "Beauregard 1": {
+   "he": "בורגאר 1"
+  },
+  "Beauregard 2": {
+   "he": "בורגאר 2"
+  },
+  "Catinat": {
+   "he": "קטינה"
+  },
+  "Clot": {
+   "he": "קלו"
+  },
+  "Amoureux": {
+   "he": "אמורה"
+  },
+  "Sainte-Marie-Madeleine": {
+   "he": "סנט מארי מדלן"
+  },
+  "Mélézet": {
+   "he": "מלזה"
+  },
+  "Bouticari 1": {
+   "he": "בוטיקרי 1"
+  },
+  "Bouticari 2": {
+   "he": "בוטיקרי 2"
+  }
+ },
+ "pistes": [
+  {
+   "name": "Ponsole",
+   "lat": 44.7958,
+   "lon": 6.94857,
+   "colour": "blue"
+  },
+  {
+   "name": "Ponsole",
+   "lat": 44.79858,
+   "lon": 6.9421,
+   "colour": "blue"
+  },
+  {
+   "name": "Raccord de l'étang",
+   "lat": 44.79331,
+   "lon": 6.95392,
+   "colour": "blue"
+  }
+ ],
+ "walls": [
+  "#8a5f3c",
+  "#6e4a30",
+  "#d9cfbd",
+  "#b3a691",
+  "#a8693c",
+  "#e2d9c8",
+  "#d8b9a0"
+ ],
+ "roofs": [
+  "#b5b2aa",
+  "#9b9893",
+  "#8a8782",
+  "#8f6a5a",
+  "#77787a"
+ ],
+ "palettes": [
+  {
+   "name": "Saint-Véran, the old village",
+   "lat": 44.7003,
+   "lon": 6.868,
+   "km": 0.6,
+   "walls": [
+    "#6e4a30",
+    "#8a5f3c",
+    "#b3a691",
+    "#d9cfbd"
+   ],
+   "roofs": [
+    "#b5b2aa",
+    "#a3a099",
+    "#c2bfb6"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Ceillac, the village",
+   "lat": 44.6679,
+   "lon": 6.7772,
+   "km": 0.4,
+   "walls": [
+    "#e2d9c8",
+    "#d9c2a4",
+    "#b3a691",
+    "#8a5f3c"
+   ],
+   "roofs": [
+    "#b5b2aa",
+    "#9b9893",
+    "#8f6a5a"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Abriès, the village",
+   "lat": 44.794,
+   "lon": 6.9277,
+   "km": 0.35,
+   "walls": [
+    "#e2d9c8",
+    "#d8b9a0",
+    "#c9b79c",
+    "#d4a59a"
+   ],
+   "roofs": [
+    "#b5b2aa",
+    "#9b9893",
+    "#8f6a5a"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Clot la Chalp, foot of the Molines slopes",
+   "lat": 44.7213,
+   "lon": 6.847,
+   "km": 0.25,
+   "walls": [
+    "#5e3f2c",
+    "#e8e3d8",
+    "#8a5f3c"
+   ],
+   "roofs": [
+    "#a9aca0",
+    "#9b9893"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Pied du Mélezet, foot of the Ceillac slopes",
+   "lat": 44.6502,
+   "lon": 6.7931,
+   "km": 0.25,
+   "walls": [
+    "#e6d9b8",
+    "#7c4f33",
+    "#8a5f3c"
+   ],
+   "roofs": [
+    "#8a8782",
+    "#b5b2aa"
+   ],
+   "style": "balcony"
+  }
+ ],
+ "places": [
+  {
+   "name": "Saint-Véran",
+   "he": "סן ורן · הכפר הגבוה בצרפת 2042",
+   "kind": "village",
+   "lat": 44.70008,
+   "lon": 6.86762
+  },
+  {
+   "name": "Clot la Chalp",
+   "he": "קלו לה שאלפ · תחתית מולין",
+   "kind": "village",
+   "lat": 44.72106,
+   "lon": 6.84717
+  },
+  {
+   "name": "Pied du Mélezet",
+   "he": "פייה דו מלזה · תחתית סאייאק",
+   "kind": "village",
+   "lat": 44.65051,
+   "lon": 6.79299
+  },
+  {
+   "name": "La Chalp (Arvieux)",
+   "he": "לה שאלפ · תחתית ארביו",
+   "kind": "village",
+   "lat": 44.77939,
+   "lon": 6.73689
+  },
+  {
+   "name": "Brunissard",
+   "he": "ברוניסאר",
+   "kind": "village",
+   "lat": 44.79323,
+   "lon": 6.73023
+  },
+  {
+   "name": "La Fuste",
+   "he": "לה פוסט · מסעדת בולי עץ בראש ז'ילי",
+   "kind": "food",
+   "lat": 44.79373,
+   "lon": 6.94587
+  },
+  {
+   "name": "Chez Pilou",
+   "he": "שה פילו · מסעדה בתחתית אבריאס",
+   "kind": "food",
+   "lat": 44.79073,
+   "lon": 6.92892
+  },
+  {
+   "name": "Le Martagon",
+   "he": "לה מרטגון · מסעדה על המסלול",
+   "kind": "food",
+   "lat": 44.78249,
+   "lon": 6.74535
+  },
+  {
+   "name": "L'Équipe",
+   "he": "לקיפ · מלון ומרפסת מול המסלולים",
+   "kind": "food",
+   "lat": 44.72206,
+   "lon": 6.8475
+  },
+  {
+   "name": "La Cascade",
+   "he": "לה קסקאד · מלון ומסעדה בתחתית המסלולים",
+   "kind": "food",
+   "lat": 44.6502,
+   "lon": 6.79318
+  },
+  {
+   "name": "Le Chalala",
+   "he": "לה שאלאלה · מסעדה על המסלול",
+   "kind": "food",
+   "lat": 44.6474,
+   "lon": 6.79875
+  },
+  {
+   "name": "Fort Queyras",
+   "he": "מבצר קיירה · שאטו קיירה",
+   "kind": "landmark",
+   "lat": 44.75548,
+   "lon": 6.78961
+  },
+  {
+   "name": "La Maison Eiffel",
+   "he": "בית אייפל · בית המתכת באגווי",
+   "kind": "landmark",
+   "lat": 44.78253,
+   "lon": 6.87106
+  },
+  {
+   "name": "Église de Saint-Véran",
+   "he": "כנסיית סן ורן",
+   "kind": "landmark",
+   "lat": 44.70041,
+   "lon": 6.8678
+  },
+  {
+   "name": "Église Saint-Sébastien",
+   "he": "כנסיית סן סבסטיאן · סאייאק",
+   "kind": "landmark",
+   "lat": 44.66846,
+   "lon": 6.77789
+  },
+  {
+   "name": "Chapelle Sainte-Anne",
+   "he": "קפלת סנט אן",
+   "kind": "landmark",
+   "lat": 44.61923,
+   "lon": 6.81206
+  },
+  {
+   "name": "Lac Sainte-Anne",
+   "he": "אגם סנט אן",
+   "kind": "landmark",
+   "lat": 44.61678,
+   "lon": 6.81169
+  },
+  {
+   "name": "Lac Miroir",
+   "he": "אגם המראה",
+   "kind": "landmark",
+   "lat": 44.63427,
+   "lon": 6.7919
+  },
+  {
+   "name": "Casse Déserte",
+   "he": "קאס דזרט · צריחי הסלע של איזואר",
+   "kind": "landmark",
+   "lat": 44.81314,
+   "lon": 6.74086
+  },
+  {
+   "name": "Col d'Izoard",
+   "he": "מעבר איזואר 2360",
+   "kind": "landmark",
+   "lat": 44.81973,
+   "lon": 6.73497
+  },
+  {
+   "name": "Pic de Château Renard",
+   "he": "פיק דה שאטו רנאר 2989 · מצפה כוכבים",
+   "kind": "peak",
+   "lat": 44.69864,
+   "lon": 6.90624
+  },
+  {
+   "name": "Sommet Bucher",
+   "he": "פסגת בושה",
+   "kind": "peak",
+   "lat": 44.73851,
+   "lon": 6.81417
+  }
+ ],
+ "he": {
+  "Molines-En-Queyras": "מולין אן קיירה",
+  "Saint-Véran": "סן ורן",
+  "Abriès": "אבריאס",
+  "Aiguilles": "אגווי",
+  "Ristolas": "ריסטולא",
+  "Ceillac": "סאייאק",
+  "Arvieux": "ארביו",
+  "Cervières": "סרבייר",
+  "Château-Ville-Vieille": "שאטו ויל וייי"
+ }
+}

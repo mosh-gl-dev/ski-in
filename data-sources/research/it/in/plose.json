@@ -1,0 +1,253 @@
+{
+ "key": "plose",
+ "id": "24e8147c8616",
+ "title": "Plose – Villnöss (Brixen – Bressanone)",
+ "he": "פלוזה – וילנס (בריקסן)",
+ "km": 24.2,
+ "also": [
+  "Brixen Plose - Plose di Bressanone",
+  "Brixen Plose",
+  "Plose di Bressanone",
+  "Villnöß",
+  "Plose (Brixen – Bressanone)",
+  "פלוזה (בריקסן)",
+  "Brixen",
+  "Bressanone",
+  "St. Andrä",
+  "Sant'Andrea"
+ ],
+ "villages": [],
+ "web": "https://www.plose.org/",
+ "middle": [
+  46.66604,
+  11.71394
+ ],
+ "heights_m": [
+  1038.2,
+  2503.1
+ ],
+ "box": {
+  "south": 46.6316,
+  "north": 46.7004,
+  "west": 11.6804,
+  "east": 11.7475
+ },
+ "lifts": [
+  {
+   "name": "Pfannspitz - Monte Fana, Pfannspitz, Monte Fana",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 1655,
+   "from_m": 1913,
+   "to_m": 2467,
+   "a": [
+    46.67768,
+    11.73791
+   ],
+   "b": [
+    46.69128,
+    11.74666
+   ]
+  },
+  {
+   "name": "Schönbodenbahn",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1459,
+   "from_m": 2014,
+   "to_m": 2306,
+   "a": [
+    46.68398,
+    11.70944
+   ],
+   "b": [
+    46.69065,
+    11.72589
+   ]
+  },
+  {
+   "name": "Plosebahn I",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 1411,
+   "from_m": 1054,
+   "to_m": 1611,
+   "a": [
+    46.69814,
+    11.68296
+   ],
+   "b": [
+    46.69221,
+    11.69929
+   ]
+  },
+  {
+   "name": "Plosebahn II",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 1097,
+   "from_m": 1611,
+   "to_m": 2034,
+   "a": [
+    46.69221,
+    11.69929
+   ],
+   "b": [
+    46.68581,
+    11.71022
+   ]
+  },
+  {
+   "name": "Rossalm",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 1063,
+   "from_m": 2184,
+   "to_m": 2502,
+   "a": [
+    46.68857,
+    11.73446
+   ],
+   "b": [
+    46.69237,
+    11.74723
+   ]
+  },
+  {
+   "name": "Filler",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1051,
+   "from_m": 1244,
+   "to_m": 1487,
+   "a": [
+    46.64108,
+    11.71347
+   ],
+   "b": [
+    46.63165,
+    11.714
+   ]
+  },
+  {
+   "name": "Palmschoß - Plancios, Palmschoß, Plancios",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 928,
+   "from_m": 1698,
+   "to_m": 2053,
+   "a": [
+    46.67589,
+    11.71291
+   ],
+   "b": [
+    46.6842,
+    11.71191
+   ]
+  },
+  {
+   "name": "Rifugio Cai",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": false,
+   "status": "operating",
+   "m": 693,
+   "from_m": 2184,
+   "to_m": 2454,
+   "a": [
+    46.68869,
+    11.73429
+   ],
+   "b": [
+    46.69489,
+    11.7335
+   ]
+  },
+  {
+   "name": "Randötsch",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 238,
+   "from_m": 1038,
+   "to_m": 1079,
+   "a": [
+    46.70044,
+    11.68039
+   ],
+   "b": [
+    46.69928,
+    11.68302
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 177,
+   "from_m": 1290,
+   "to_m": 1320,
+   "a": [
+    46.63892,
+    11.71724
+   ],
+   "b": [
+    46.63741,
+    11.71652
+   ]
+  }
+ ],
+ "runs": [
+  "1 01 Trametsch (advanced)",
+  "2 Plose 2 (intermediate)",
+  "2 Plose 3 (easy)",
+  "4 Palmschoss (intermediate)",
+  "4 Palmschoss - Plancios, Palmschoss, Plancios (intermediate)",
+  "6 Trainingspiste - CAI (advanced)",
+  "7 Plose Ost - Plose Est, Plose Ost, Plose Est (intermediate)",
+  "8 Bärenloch (advanced)",
+  "8 Querfahrt - Attraversamento, Querfahrt, Attraversamento (easy)",
+  "9 Trainingspiste (easy)",
+  "Brixner Höhenweg 30 (None)",
+  "Erler (easy)",
+  "Familienabfahrt (easy)",
+  "Pfannspitz - Monte Fana, Pfannspitz, Monte Fana (intermediate)",
+  "Pfannspitz Gablervariante - Variante di Monte Fana Monte Forca, Pfannspitz Gablervariante, Variante di Monte Fana Monte Forca (easy)",
+  "Pfannspitz_1 (intermediate)",
+  "Plose Schoenboden (easy)",
+  "Rossalm (easy)",
+  "Rossalm 2 (intermediate)",
+  "RudiRun, Rossalmweg (easy)",
+  "Schönboden - Giogo Bello, Schönboden, Giogo Bello (easy)",
+  "Schönboden - Giogo Bello, Schönboden, Giogo Bello, Erler (easy)",
+  "Schönjöchel (easy)",
+  "Trametschzufahrt (advanced)"
+ ]
+}

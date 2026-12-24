@@ -1,0 +1,522 @@
+{
+ "key": "carnia",
+ "id": "1181eaf7ddef",
+ "title": "Carnia (Sappada – Sauris – Forni di Sopra)",
+ "he": "קרניה (ספאדה – סאוריס – פורני די סופרה)",
+ "km": 31.2,
+ "also": [
+  "Sappada",
+  "Sauris",
+  "Forni di Sopra",
+  "Fantasy Snow Park",
+  "ספאדה",
+  "Plodn",
+  "Sappada 2000",
+  "Sella Ciampigotto - Casera Razzo"
+ ],
+ "villages": [
+  "Granvilla",
+  "Forni di Sopra"
+ ],
+ "web": "https://www.turismofvg.it/en/mountain365/ski-area-sappada?LangSetCMS=en",
+ "middle": [
+  46.50289,
+  12.64092
+ ],
+ "heights_m": [
+  880.5,
+  2068.1
+ ],
+ "box": {
+  "south": 46.4181,
+  "north": 46.5877,
+  "west": 12.5594,
+  "east": 12.7224
+ },
+ "lifts": [
+  {
+   "name": "Seggiovia Varmost 1",
+   "ref": "101",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1628,
+   "from_m": 921,
+   "to_m": 1453,
+   "a": [
+    46.42607,
+    12.56907
+   ],
+   "b": [
+    46.4404,
+    12.56484
+   ]
+  },
+  {
+   "name": "Seggiovia Varmost 3",
+   "ref": "103",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1338,
+   "from_m": 1666,
+   "to_m": 2068,
+   "a": [
+    46.44775,
+    12.55992
+   ],
+   "b": [
+    46.45936,
+    12.56449
+   ]
+  },
+  {
+   "name": "Seggiovia Monte Siera",
+   "ref": "101",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1139,
+   "from_m": 1275,
+   "to_m": 1617,
+   "a": [
+    46.56619,
+    12.71938
+   ],
+   "b": [
+    46.55596,
+    12.7199
+   ]
+  },
+  {
+   "name": "Seggiovia Varmost 2",
+   "ref": "102",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1123,
+   "from_m": 1454,
+   "to_m": 1759,
+   "a": [
+    46.44048,
+    12.56417
+   ],
+   "b": [
+    46.45054,
+    12.56303
+   ]
+  },
+  {
+   "name": "Seggiovia Hochbolt",
+   "ref": "104",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1117,
+   "from_m": 1647,
+   "to_m": 1850,
+   "a": [
+    46.5775,
+    12.69765
+   ],
+   "b": [
+    46.58747,
+    12.69596
+   ]
+  },
+  {
+   "name": "Seggiovia Pian dei Nidi",
+   "ref": "105",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1105,
+   "from_m": 1220,
+   "to_m": 1452,
+   "a": [
+    46.56739,
+    12.70089
+   ],
+   "b": [
+    46.55869,
+    12.70783
+   ]
+  },
+  {
+   "name": "Seggiovia Miravalle",
+   "ref": "103",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 853,
+   "from_m": 1247,
+   "to_m": 1650,
+   "a": [
+    46.57003,
+    12.6996
+   ],
+   "b": [
+    46.57753,
+    12.69734
+   ]
+  },
+  {
+   "name": "Seggiovia Eiben Col dei Mughi",
+   "ref": "106",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 737,
+   "from_m": 1196,
+   "to_m": 1396,
+   "a": [
+    46.56035,
+    12.68403
+   ],
+   "b": [
+    46.55394,
+    12.68647
+   ]
+  },
+  {
+   "name": "Sciovia Richelan",
+   "ref": "101",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 670,
+   "from_m": 1238,
+   "to_m": 1400,
+   "a": [
+    46.46216,
+    12.67551
+   ],
+   "b": [
+    46.4668,
+    12.68109
+   ]
+  },
+  {
+   "name": "Sciovia Sauris di Sotto",
+   "ref": "103",
+   "type": "t-bar",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 624,
+   "from_m": 1201,
+   "to_m": 1320,
+   "a": [
+    46.46643,
+    12.70927
+   ],
+   "b": [
+    46.47173,
+    12.71191
+   ]
+  },
+  {
+   "name": "Seggiovia Cimacuta",
+   "ref": "105",
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 610,
+   "from_m": 884,
+   "to_m": 1059,
+   "a": [
+    46.42172,
+    12.57604
+   ],
+   "b": [
+    46.41813,
+    12.57003
+   ]
+  },
+  {
+   "name": "Sciovia Campetto 1",
+   "ref": "107",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 346,
+   "from_m": 1198,
+   "to_m": 1235,
+   "a": [
+    46.56168,
+    12.68448
+   ],
+   "b": [
+    46.56458,
+    12.68609
+   ]
+  },
+  {
+   "name": "Sciovia Campetto 2",
+   "ref": "108",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 346,
+   "from_m": 1198,
+   "to_m": 1235,
+   "a": [
+    46.56166,
+    12.68455
+   ],
+   "b": [
+    46.56457,
+    12.68614
+   ]
+  },
+  {
+   "name": "Sciovia Creta Forata",
+   "ref": "102",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 269,
+   "from_m": 1606,
+   "to_m": 1652,
+   "a": [
+    46.55618,
+    12.72118
+   ],
+   "b": [
+    46.55378,
+    12.72164
+   ]
+  },
+  {
+   "name": "Sciovia Davost",
+   "ref": "107",
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 260,
+   "from_m": 883,
+   "to_m": 936,
+   "a": [
+    46.42018,
+    12.57814
+   ],
+   "b": [
+    46.41923,
+    12.57504
+   ]
+  },
+  {
+   "name": "Tappeto Campo Scuola",
+   "ref": "104",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 152,
+   "from_m": 884,
+   "to_m": 901,
+   "a": [
+    46.42185,
+    12.57592
+   ],
+   "b": [
+    46.42112,
+    12.57425
+   ]
+  },
+  {
+   "name": "Tappeto Taisa",
+   "ref": "109",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 101,
+   "from_m": 1288,
+   "to_m": 1303,
+   "a": [
+    46.56784,
+    12.72147
+   ],
+   "b": [
+    46.56718,
+    12.72238
+   ]
+  },
+  {
+   "name": "Tappeto Davost",
+   "ref": "106",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 101,
+   "from_m": 882,
+   "to_m": 896,
+   "a": [
+    46.42111,
+    12.57732
+   ],
+   "b": [
+    46.42034,
+    12.57662
+   ]
+  },
+  {
+   "name": "Tappeto Fantasy Snow Park",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 93,
+   "from_m": 880,
+   "to_m": 894,
+   "a": [
+    46.419,
+    12.57901
+   ],
+   "b": [
+    46.4187,
+    12.57788
+   ]
+  },
+  {
+   "name": "Tappeto Fantasy Snow Park",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 86,
+   "from_m": 882,
+   "to_m": 894,
+   "a": [
+    46.41957,
+    12.57864
+   ],
+   "b": [
+    46.41932,
+    12.57758
+   ]
+  },
+  {
+   "name": "Tappeto Sauris di Sopra",
+   "ref": "102",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 83,
+   "from_m": 1400,
+   "to_m": 1408,
+   "a": [
+    46.46685,
+    12.68029
+   ],
+   "b": [
+    46.46759,
+    12.68038
+   ]
+  },
+  {
+   "name": "Tappeto Primi Passi",
+   "ref": "108",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 57,
+   "from_m": 885,
+   "to_m": 888,
+   "a": [
+    46.42203,
+    12.5758
+   ],
+   "b": [
+    46.42206,
+    12.57506
+   ]
+  },
+  {
+   "name": "Tappeto Sauris di Sotto",
+   "ref": "104",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 53,
+   "from_m": 1201,
+   "to_m": 1207,
+   "a": [
+    46.46641,
+    12.70901
+   ],
+   "b": [
+    46.46681,
+    12.70864
+   ]
+  }
+ ],
+ "runs": [
+  "1 Monte Siera Nazionale (easy)",
+  "1 Monte Siera Nazionale (intermediate)",
+  "1 Richelan (intermediate)",
+  "1 Varmost 1 (intermediate)",
+  "1, 2 Monte Siera Nazionale, Monte Siera Turistica (easy)",
+  "10 Campetto 1 (easy)",
+  "10 Davost (easy)",
+  "10, 12 Davost, Cimacuta Bis (easy)",
+  "11 Campetto 2 (easy)",
+  "11 Cimacuta (intermediate)",
+  "12 Cimacuta Bis (intermediate)",
+  "13 Campo Scuola Davost (easy)",
+  "14 Primi Passi (novice)",
+  "2 Monte Siera Turistica (easy)",
+  "2 Varmost 2 (intermediate)",
+  "2 Zheile (advanced)",
+  "2, 4 Varmost 2, Fienili (intermediate)",
+  "2a Skiweg Turistica - Monte Siera (easy)",
+  "2a Variante Varmost 2 (advanced)",
+  "2a, 7 Skiweg Turistica - Monte Siera, Pian dei Nidi (easy)",
+  "2c Skiweg Turistica (easy)",
+  "3 Campo Scuola Sauris di Sopra (novice)",
+  "3 Creta Forata (easy)",
+  "3 Varmost 3 (intermediate)",
+  "3, 2, 4 Varmost 3, Varmost 2, Fienili (intermediate)",
+  "3, 6 Varmost 3, Plan Dai Pos (intermediate)",
+  "3a Skiweg Alto Varmost 3 - Varmost 2 (intermediate)",
+  "4 Fienili (intermediate)",
+  "4 Miravalle (advanced)",
+  "4 Miravalle (intermediate)",
+  "4 Sauris di Sotto (easy)",
+  "5 Campo Scuola Sauris di Sotto (novice)",
+  "5 Hochbolt (Bosco alto) (intermediate)",
+  "5 Senas (intermediate)",
+  "6 Longkieren (Rientro) (intermediate)",
+  "6 Plan Dai Pos (intermediate)",
+  "6, 3 Plan Dai Pos (intermediate)",
+  "7 Pian dei Nidi (intermediate)",
+  "7a Skiweg Pian dei Nidi (intermediate)",
+  "8 Eiben Col dei Mughi Nazionale (intermediate)",
+  "8a Skiweg Col dei Mughi (advanced)",
+  "9 Davost Sud (easy)",
+  "9 Eiben Col dei Mughi Turistica (intermediate)",
+  "9, 10 Davost Sud, Davost (easy)",
+  "Taisa (novice)"
+ ]
+}

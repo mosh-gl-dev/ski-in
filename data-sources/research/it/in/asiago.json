@@ -1,0 +1,580 @@
+{
+ "key": "asiago",
+ "id": "3f7ecc6d6110",
+ "title": "Altopiano di Asiago (Verena – Melette – Valbella)",
+ "he": "רמת אזיאגו (ורנה – מלטה – ולבלה)",
+ "km": 44.4,
+ "also": [
+  "Verena 2000",
+  "Val Formica",
+  "leMelette",
+  "Monte Valbella (Asiago)",
+  "Biancoia",
+  "Kaberlaba",
+  "Le Melette (Gallio – Asiago)",
+  "Melette",
+  "Gallio",
+  "Asiago",
+  "Valbella",
+  "Monte Verena",
+  "Roana"
+ ],
+ "villages": [],
+ "web": "https://www.skiverena.com/",
+ "middle": [
+  45.89744,
+  11.5172
+ ],
+ "heights_m": [
+  995.1,
+  2002.5
+ ],
+ "box": {
+  "south": 45.822,
+  "north": 45.9728,
+  "west": 11.3971,
+  "east": 11.6373
+ },
+ "lifts": [
+  {
+   "name": "Forte Verena",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1452,
+   "from_m": 1658,
+   "to_m": 1997,
+   "a": [
+    45.91837,
+    11.40548
+   ],
+   "b": [
+    45.93021,
+    11.41332
+   ]
+  },
+  {
+   "name": "Busa Fonda - Meletta",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1105,
+   "from_m": 1422,
+   "to_m": 1645,
+   "a": [
+    45.91867,
+    11.56241
+   ],
+   "b": [
+    45.92528,
+    11.57307
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1035,
+   "from_m": 1174,
+   "to_m": 995,
+   "a": [
+    45.84494,
+    11.49989
+   ],
+   "b": [
+    45.85419,
+    11.49855
+   ]
+  },
+  {
+   "name": "Ronchetto - Meletta di Gallio",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": false,
+   "status": "operating",
+   "m": 920,
+   "from_m": 1449,
+   "to_m": 1671,
+   "a": [
+    45.93066,
+    11.58021
+   ],
+   "b": [
+    45.92674,
+    11.56975
+   ]
+  },
+  {
+   "name": "Bosco degli Urogalli",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 871,
+   "from_m": 1657,
+   "to_m": 1854,
+   "a": [
+    45.91852,
+    11.40477
+   ],
+   "b": [
+    45.92603,
+    11.40791
+   ]
+  },
+  {
+   "name": "Direttissima Ovest",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 851,
+   "from_m": 998,
+   "to_m": 1142,
+   "a": [
+    45.85417,
+    11.49774
+   ],
+   "b": [
+    45.84652,
+    11.49739
+   ]
+  },
+  {
+   "name": "Casa Rossa",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 760,
+   "from_m": 1014,
+   "to_m": 1152,
+   "a": [
+    45.85269,
+    11.49601
+   ],
+   "b": [
+    45.84591,
+    11.49718
+   ]
+  },
+  {
+   "name": "Direttissima Est",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 757,
+   "from_m": 998,
+   "to_m": 1128,
+   "a": [
+    45.85418,
+    11.49925
+   ],
+   "b": [
+    45.84742,
+    11.49812
+   ]
+  },
+  {
+   "name": "Busa Fonda - Monte Ongara",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 689,
+   "from_m": 1423,
+   "to_m": 1608,
+   "a": [
+    45.91871,
+    11.56203
+   ],
+   "b": [
+    45.91267,
+    11.56016
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 633,
+   "from_m": 1644,
+   "to_m": 1763,
+   "a": [
+    45.97246,
+    11.4045
+   ],
+   "b": [
+    45.97,
+    11.39713
+   ]
+  },
+  {
+   "name": "Biancoia Est",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 600,
+   "from_m": 1105,
+   "to_m": 1232,
+   "a": [
+    45.82733,
+    11.63169
+   ],
+   "b": [
+    45.82358,
+    11.63726
+   ]
+  },
+  {
+   "name": "Biancoia Centro",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 566,
+   "from_m": 1100,
+   "to_m": 1203,
+   "a": [
+    45.82696,
+    11.63008
+   ],
+   "b": [
+    45.82262,
+    11.63388
+   ]
+  },
+  {
+   "name": "Meletta Davanti",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 543,
+   "from_m": 1631,
+   "to_m": 1731,
+   "a": [
+    45.92328,
+    11.57574
+   ],
+   "b": [
+    45.91928,
+    11.57977
+   ]
+  },
+  {
+   "name": "Biancoia Ovest",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 528,
+   "from_m": 1099,
+   "to_m": 1190,
+   "a": [
+    45.82665,
+    11.6293
+   ],
+   "b": [
+    45.82204,
+    11.63087
+   ]
+  },
+  {
+   "name": "Cima Aquila",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 488,
+   "from_m": 1659,
+   "to_m": 1804,
+   "a": [
+    45.91767,
+    11.40549
+   ],
+   "b": [
+    45.91876,
+    11.41159
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 359,
+   "from_m": 1640,
+   "to_m": 1701,
+   "a": [
+    45.97184,
+    11.40625
+   ],
+   "b": [
+    45.96862,
+    11.40608
+   ]
+  },
+  {
+   "name": "Verenetta Baby",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 222,
+   "from_m": 1640,
+   "to_m": 1691,
+   "a": [
+    45.91639,
+    11.4041
+   ],
+   "b": [
+    45.91557,
+    11.40671
+   ]
+  },
+  {
+   "name": "Sciovia Baby",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 195,
+   "from_m": 1118,
+   "to_m": 1139,
+   "a": [
+    45.87187,
+    11.56455
+   ],
+   "b": [
+    45.87141,
+    11.56697
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 145,
+   "from_m": 1118,
+   "to_m": 1137,
+   "a": [
+    45.87178,
+    11.56459
+   ],
+   "b": [
+    45.87145,
+    11.56641
+   ]
+  },
+  {
+   "name": "Kaberlaba Baby",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 144,
+   "from_m": 996,
+   "to_m": 1007,
+   "a": [
+    45.85443,
+    11.49769
+   ],
+   "b": [
+    45.85319,
+    11.49718
+   ]
+  },
+  {
+   "name": "Kaberlaba Snow Bob",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 108,
+   "from_m": 1000,
+   "to_m": 1017,
+   "a": [
+    45.85401,
+    11.49703
+   ],
+   "b": [
+    45.85323,
+    11.49619
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 100,
+   "from_m": 1646,
+   "to_m": 1660,
+   "a": [
+    45.97283,
+    11.4042
+   ],
+   "b": [
+    45.9728,
+    11.40291
+   ]
+  },
+  {
+   "name": "Tapis Roulant",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 98,
+   "from_m": 1641,
+   "to_m": 1658,
+   "a": [
+    45.91594,
+    11.40402
+   ],
+   "b": [
+    45.9156,
+    11.40518
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 93,
+   "from_m": 1633,
+   "to_m": 1640,
+   "a": [
+    45.9238,
+    11.57515
+   ],
+   "b": [
+    45.92444,
+    11.57437
+   ]
+  },
+  {
+   "name": "Orthal",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 85,
+   "from_m": 998,
+   "to_m": 1012,
+   "a": [
+    45.8542,
+    11.49963
+   ],
+   "b": [
+    45.85344,
+    11.49969
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 47,
+   "from_m": 1426,
+   "to_m": 1428,
+   "a": [
+    45.91935,
+    11.56199
+   ],
+   "b": [
+    45.91977,
+    11.56187
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 14,
+   "from_m": 1449,
+   "to_m": 1449,
+   "a": [
+    45.93065,
+    11.58018
+   ],
+   "b": [
+    45.93065,
+    11.58018
+   ]
+  }
+ ],
+ "runs": [
+  "1 Meletta di mezzo (intermediate)",
+  "10 Ongara (easy)",
+  "11 Meletta di dietro (intermediate)",
+  "11 Meletta di dietro, Raccordo Lemerle - Meletta di Mezzo (intermediate)",
+  "12 Lemerle - Bosco 3 pali (intermediate)",
+  "15 Primi passi (novice)",
+  "2 Meletta Davanti (intermediate)",
+  "5 Valon (intermediate)",
+  "7 Nera 3 Pali (advanced)",
+  "8 Slauper - Bosco 3 pali (intermediate)",
+  "9 Variante Slauper - Bosco 3 Pali (intermediate)",
+  "Albi Caprioli (advanced)",
+  "Baby (easy)",
+  "Campo Scuola Sisley (novice)",
+  "Canalon (advanced)",
+  "Carbonara (advanced)",
+  "Civello (easy)",
+  "Crinal dei Caprioli (easy)",
+  "Dente del Diavolo (advanced)",
+  "Direttissima Centrale Vipera (advanced)",
+  "Direttissima Centrale Vipera (intermediate)",
+  "La Chiesetta (advanced)",
+  "Panoramica (easy)",
+  "Panoramica (intermediate)",
+  "Raccordo Lemerle - Meletta di Mezzo (intermediate)"
+ ]
+}

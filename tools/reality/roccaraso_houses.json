@@ -1,0 +1,69 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/roccaraso.json)",
+ "houses": [
+  {
+   "name": "Hotel Paradiso Aremogna",
+   "lat": 41.8237,
+   "lon": 14.03345,
+   "floors": 10,
+   "wall": "#d8c795",
+   "roof": "flat",
+   "roofc": "#dcdcd8",
+   "style": "render",
+   "bays": 0
+  },
+  {
+   "name": "Rifugio Il Prato",
+   "lat": 41.85407,
+   "lon": 14.00094,
+   "floors": 3,
+   "wall": "#dc9a6c",
+   "roof": "gable",
+   "roofc": "#b98a7c",
+   "style": "render",
+   "bays": 0
+  },
+  {
+   "name": "Santa Maria Assunta (Roccaraso)",
+   "church": true,
+   "lat": 41.84577,
+   "lon": 14.08219,
+   "wall": "#eeece6",
+   "roofc": "#62707c",
+   "eaves": 9,
+   "pitch": 0.7,
+   "towers": [
+    {
+     "w": 5,
+     "h": 22,
+     "cap": "spire",
+     "caph": 9,
+     "capc": "#7d858c",
+     "lat": 41.84582,
+     "lon": 14.08226
+    }
+   ]
+  },
+  {
+   "name": "Santi Pietro e Paolo (Pescasseroli)",
+   "church": true,
+   "lat": 41.81154,
+   "lon": 13.78975,
+   "wall": "#c9c1b2",
+   "roofc": "#b09372",
+   "eaves": 9,
+   "pitch": 0.35,
+   "towers": [
+    {
+     "w": 6,
+     "h": 20,
+     "cap": "flat",
+     "caph": 1,
+     "capc": "#a39a8a",
+     "lat": 41.81148,
+     "lon": 13.78949
+    }
+   ]
+  }
+ ]
+}

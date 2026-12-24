@@ -1,0 +1,966 @@
+{
+ "key": "matterhorn~zermatt",
+ "id": "b53357bcd01f",
+ "title": "zermatt",
+ "he": "מטרהורן (צרמט – צ'רביניה – ולטורננש)",
+ "km": 254.4,
+ "also": [
+  "Zermatt - Breuil-Cervinia",
+  "Breuil-Cervinia Ski Paradise",
+  "Valtournenche",
+  "Chamois",
+  "Torgnon",
+  "Zermatt – Cervinia (Matterhorn Ski Paradise)",
+  "צרמט – צ'רביניה",
+  "Zermatt",
+  "Cervinia",
+  "Breuil-Cervinia",
+  "Matterhorn Ski Paradise",
+  "Matterhorn glacier paradise",
+  "Klein Matterhorn",
+  "Gornergrat",
+  "Rothorn",
+  "Cervino",
+  "צרמט",
+  "צ'רביניה",
+  "מטרהורן",
+  "Zermatt – Cervinia (Matterhorn)",
+  "Matterhorn",
+  "Breuil",
+  "Plateau Rosa",
+  "La Magdeleine"
+ ],
+ "villages": [
+  "Zermatt"
+ ],
+ "web": "https://www.matterhornparadise.ch",
+ "middle": [
+  45.98636,
+  7.74334
+ ],
+ "heights_m": [
+  1119.8,
+  3891.6
+ ],
+ "box": {
+  "south": 45.9236,
+  "north": 46.0363,
+  "west": 7.6844,
+  "east": 7.8112
+ },
+ "lifts": [
+  {
+   "name": "Trockener Steg - Klein Matterhorn Glacier Ride",
+   "ref": null,
+   "type": "gondola",
+   "seats": 28,
+   "bubble": null,
+   "status": "operating",
+   "m": 3738,
+   "from_m": 3821,
+   "to_m": 2921,
+   "a": [
+    45.93842,
+    7.7292
+   ],
+   "b": [
+    45.97155,
+    7.72137
+   ]
+  },
+  {
+   "name": "Trockener Steg - Matterhorn glacier paradise",
+   "ref": null,
+   "type": "cable_car",
+   "seats": 100,
+   "bubble": null,
+   "status": "operating",
+   "m": 3568,
+   "from_m": 2927,
+   "to_m": 3815,
+   "a": [
+    45.97093,
+    7.72235
+   ],
+   "b": [
+    45.93927,
+    7.7295
+   ]
+  },
+  {
+   "name": "Furi - Trockener Steg",
+   "ref": null,
+   "type": "cable_car",
+   "seats": 125,
+   "bubble": null,
+   "status": "operating",
+   "m": 3362,
+   "from_m": 1863,
+   "to_m": 2923,
+   "a": [
+    46.00123,
+    7.73205
+   ],
+   "b": [
+    45.97181,
+    7.72224
+   ]
+  },
+  {
+   "name": "Furggsattel Gletscherbahn",
+   "ref": "V",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 2540,
+   "from_m": 2908,
+   "to_m": 3360,
+   "a": [
+    45.97016,
+    7.72156
+   ],
+   "b": [
+    45.95073,
+    7.70432
+   ]
+  },
+  {
+   "name": "Gant - Hohtälli",
+   "ref": "G",
+   "type": "cable_car",
+   "seats": 125,
+   "bubble": null,
+   "status": "operating",
+   "m": 2496,
+   "from_m": 2209,
+   "to_m": 3272,
+   "a": [
+    46.00901,
+    7.78752
+   ],
+   "b": [
+    45.98901,
+    7.8021
+   ]
+  },
+  {
+   "name": "Matterhorn Express 2",
+   "ref": null,
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 2083,
+   "from_m": 1859,
+   "to_m": 2586,
+   "a": [
+    46.00167,
+    7.73212
+   ],
+   "b": [
+    45.99214,
+    7.70894
+   ]
+  },
+  {
+   "name": "Hirli",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 2007,
+   "from_m": 2065,
+   "to_m": 2769,
+   "a": [
+    46.00716,
+    7.69745
+   ],
+   "b": [
+    45.98917,
+    7.69909
+   ]
+  },
+  {
+   "name": "Patrullarve",
+   "ref": "D",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1967,
+   "from_m": 1990,
+   "to_m": 2616,
+   "a": [
+    46.02613,
+    7.7681
+   ],
+   "b": [
+    46.0167,
+    7.78963
+   ]
+  },
+  {
+   "name": "Matterhorn Express 4",
+   "ref": null,
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 1963,
+   "from_m": 2436,
+   "to_m": 2928,
+   "a": [
+    45.98749,
+    7.71061
+   ],
+   "b": [
+    45.97161,
+    7.72163
+   ]
+  },
+  {
+   "name": "Riffelberg-Express",
+   "ref": "Q",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 1934,
+   "from_m": 1861,
+   "to_m": 2574,
+   "a": [
+    46.00134,
+    7.7323
+   ],
+   "b": [
+    45.99309,
+    7.7543
+   ]
+  },
+  {
+   "name": "Kumme",
+   "ref": null,
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 1831,
+   "from_m": 2658,
+   "to_m": 3095,
+   "a": [
+    46.03627,
+    7.78937
+   ],
+   "b": [
+    46.02103,
+    7.79828
+   ]
+  },
+  {
+   "name": "Gifthittli",
+   "ref": "M",
+   "type": "chair_lift",
+   "seats": 8,
+   "bubble": true,
+   "status": "operating",
+   "m": 1805,
+   "from_m": 2557,
+   "to_m": 2930,
+   "a": [
+    45.99412,
+    7.75484
+   ],
+   "b": [
+    45.98614,
+    7.77515
+   ]
+  },
+  {
+   "name": "Matterhorn Glacier Ride II",
+   "ref": null,
+   "type": "gondola",
+   "seats": 28,
+   "bubble": null,
+   "status": "operating",
+   "m": 1712,
+   "from_m": 3466,
+   "to_m": 3826,
+   "a": [
+    45.93481,
+    7.70758
+   ],
+   "b": [
+    45.93822,
+    7.72914
+   ]
+  },
+  {
+   "name": "Zermatt - Furi",
+   "ref": null,
+   "type": "cable_car",
+   "seats": 100,
+   "bubble": null,
+   "status": "operating",
+   "m": 1699,
+   "from_m": 1638,
+   "to_m": 1863,
+   "a": [
+    46.01474,
+    7.74299
+   ],
+   "b": [
+    46.00147,
+    7.73215
+   ]
+  },
+  {
+   "name": "Matterhorn Express 1",
+   "ref": null,
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 1658,
+   "from_m": 1633,
+   "to_m": 1859,
+   "a": [
+    46.01464,
+    7.74266
+   ],
+   "b": [
+    46.00167,
+    7.73212
+   ]
+  },
+  {
+   "name": "Plateau Breithorn",
+   "ref": "X7",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1546,
+   "from_m": 3812,
+   "to_m": 3892,
+   "a": [
+    45.93738,
+    7.72964
+   ],
+   "b": [
+    45.924,
+    7.735
+   ]
+  },
+  {
+   "name": "Plateau Rosa 1",
+   "ref": "X4",
+   "type": "t-bar",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1485,
+   "from_m": 3412,
+   "to_m": 3737,
+   "a": [
+    45.93641,
+    7.7163
+   ],
+   "b": [
+    45.92364,
+    7.72186
+   ]
+  },
+  {
+   "name": "Plateau Rosa 2",
+   "ref": "X5",
+   "type": "t-bar",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1467,
+   "from_m": 3412,
+   "to_m": 3729,
+   "a": [
+    45.9363,
+    7.71595
+   ],
+   "b": [
+    45.92359,
+    7.72095
+   ]
+  },
+  {
+   "name": "Zermatt–Sunnegga funicular",
+   "ref": "A1",
+   "type": "funicular",
+   "seats": 200,
+   "bubble": null,
+   "status": "operating",
+   "m": 1410,
+   "from_m": 1636,
+   "to_m": 2288,
+   "a": [
+    46.02208,
+    7.75317
+   ],
+   "b": [
+    46.01729,
+    7.77006
+   ]
+  },
+  {
+   "name": "Kumme",
+   "ref": null,
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 1261,
+   "from_m": 2130,
+   "to_m": 2658,
+   "a": [
+    46.03561,
+    7.77308
+   ],
+   "b": [
+    46.03627,
+    7.78937
+   ]
+  },
+  {
+   "name": "Furgg - Sandiger Boden",
+   "ref": "U1",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1250,
+   "from_m": 2427,
+   "to_m": 2785,
+   "a": [
+    45.98796,
+    7.71403
+   ],
+   "b": [
+    45.9775,
+    7.7199
+   ]
+  },
+  {
+   "name": "Sunnegga-Blauherd",
+   "ref": "A2",
+   "type": "mixed_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1186,
+   "from_m": 2288,
+   "to_m": 2560,
+   "a": [
+    46.01738,
+    7.76991
+   ],
+   "b": [
+    46.01707,
+    7.78525
+   ]
+  },
+  {
+   "name": "Bontadini",
+   "ref": "P",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1096,
+   "from_m": 3041,
+   "to_m": 3326,
+   "a": [
+    45.94795,
+    7.69502
+   ],
+   "b": [
+    45.94488,
+    7.70848
+   ]
+  },
+  {
+   "name": "Blauherd - Rothorn",
+   "ref": "A3",
+   "type": "cable_car",
+   "seats": 150,
+   "bubble": null,
+   "status": "operating",
+   "m": 1027,
+   "from_m": 2568,
+   "to_m": 3093,
+   "a": [
+    46.01705,
+    7.78571
+   ],
+   "b": [
+    46.02149,
+    7.79735
+   ]
+  },
+  {
+   "name": "Findelbahn (Eja-Breitenboden)",
+   "ref": "C2",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 929,
+   "from_m": 2035,
+   "to_m": 2429,
+   "a": [
+    46.00987,
+    7.76949
+   ],
+   "b": [
+    46.00183,
+    7.77266
+   ]
+  },
+  {
+   "name": "Fornet",
+   "ref": "O",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 907,
+   "from_m": 2866,
+   "to_m": 3047,
+   "a": [
+    45.94469,
+    7.6844
+   ],
+   "b": [
+    45.94764,
+    7.69533
+   ]
+  },
+  {
+   "name": "Hublot-Express (Gant - Blauherd)",
+   "ref": "F",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 898,
+   "from_m": 2221,
+   "to_m": 2599,
+   "a": [
+    46.00853,
+    7.78828
+   ],
+   "b": [
+    46.0166,
+    7.78832
+   ]
+  },
+  {
+   "name": "Findelbahn (Eja-Sunnegga)",
+   "ref": "C1",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 788,
+   "from_m": 2035,
+   "to_m": 2296,
+   "a": [
+    46.00987,
+    7.76949
+   ],
+   "b": [
+    46.01688,
+    7.77092
+   ]
+  },
+  {
+   "name": "Rote Nase",
+   "ref": "H",
+   "type": "cable_car",
+   "seats": 60,
+   "bubble": null,
+   "status": "operating",
+   "m": 707,
+   "from_m": 3271,
+   "to_m": 3251,
+   "a": [
+    45.98871,
+    7.80247
+   ],
+   "b": [
+    45.98684,
+    7.81121
+   ]
+  },
+  {
+   "name": "Plateau Rosa 3",
+   "ref": "X3",
+   "type": "t-bar",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 655,
+   "from_m": 3413,
+   "to_m": 3509,
+   "a": [
+    45.93637,
+    7.71563
+   ],
+   "b": [
+    45.93068,
+    7.71778
+   ]
+  },
+  {
+   "name": "Matterhorn Express 3",
+   "ref": null,
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 535,
+   "from_m": 2436,
+   "to_m": 2586,
+   "a": [
+    45.98749,
+    7.71061
+   ],
+   "b": [
+    45.99214,
+    7.70894
+   ]
+  },
+  {
+   "name": "Eisfluh",
+   "ref": "B",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 354,
+   "from_m": 2188,
+   "to_m": 2261,
+   "a": [
+    46.01742,
+    7.76394
+   ],
+   "b": [
+    46.01641,
+    7.76829
+   ]
+  },
+  {
+   "name": "Testa Grigia",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 85,
+   "from_m": 3448,
+   "to_m": 3453,
+   "a": [
+    45.93386,
+    7.70899
+   ],
+   "b": [
+    45.93434,
+    7.70813
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 72,
+   "from_m": 2567,
+   "to_m": 2575,
+   "a": [
+    45.99282,
+    7.75329
+   ],
+   "b": [
+    45.99243,
+    7.75402
+   ]
+  },
+  {
+   "name": "Zauberteppich Trockener Steg, Trockener Steg Magic Carpet",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 61,
+   "from_m": 2923,
+   "to_m": 2928,
+   "a": [
+    45.9703,
+    7.72304
+   ],
+   "b": [
+    45.97082,
+    7.72285
+   ]
+  },
+  {
+   "name": "Leisee-Shuttle",
+   "ref": null,
+   "type": "funicular",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 60,
+   "from_m": 2282,
+   "to_m": 2245,
+   "a": [
+    46.01676,
+    7.77082
+   ],
+   "b": [
+    46.01626,
+    7.77111
+   ]
+  },
+  {
+   "name": "Leisee-Shuttle",
+   "ref": null,
+   "type": "funicular",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 60,
+   "from_m": 2281,
+   "to_m": 2244,
+   "a": [
+    46.01675,
+    7.77077
+   ],
+   "b": [
+    46.01624,
+    7.77107
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 35,
+   "from_m": 1884,
+   "to_m": 1891,
+   "a": [
+    46.0019,
+    7.72855
+   ],
+   "b": [
+    46.00163,
+    7.72832
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 28,
+   "from_m": 2578,
+   "to_m": 2580,
+   "a": [
+    45.99151,
+    7.70985
+   ],
+   "b": [
+    45.99164,
+    7.70954
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 28,
+   "from_m": 2573,
+   "to_m": 2576,
+   "a": [
+    45.99225,
+    7.7537
+   ],
+   "b": [
+    45.99206,
+    7.75394
+   ]
+  }
+ ],
+ "runs": [
+  "1 Chantorné-Mongnod (easy)",
+  "1 Chantorné-Mongnod (intermediate)",
+  "1 Gran Pista di Valtournenche (intermediate)",
+  "1 Reine Bianche (intermediate)",
+  "1 Untere National (intermediate)",
+  "10 Alpe Giomein 2 (easy)",
+  "10 Du Col (easy)",
+  "10 Pista Beuc Teup (intermediate)",
+  "11 Gran Roc-Pre de Veau (intermediate)",
+  "11 Gran Sometta (easy)",
+  "11 Rotweng (intermediate)",
+  "12 Gran Lago (intermediate)",
+  "12 Muro Europa (advanced)",
+  "12 Schneehuhn (intermediate)",
+  "13 Downhill (advanced)",
+  "13 Ventina-Cieloalto (intermediate)",
+  "14 Baby Cretaz (novice)",
+  "14 Kumme (intermediate)",
+  "14 Tunnel (easy)",
+  "15 E. Noussan (easy)",
+  "15 E. Noussan (intermediate)",
+  "15 Tufternkumme (intermediate)",
+  "15a Sigari (advanced)",
+  "15b Tufternkumme (advanced)",
+  "16 Chamois (freeride)",
+  "16 Cieloalto-Cervinia (intermediate)",
+  "16 Gran Collet (easy)",
+  "16 Gran Collet (intermediate)",
+  "17 Cieloalto-Cervinia (intermediate)",
+  "17 Marmotte (freeride)",
+  "19 Fluhalp (intermediate)",
+  "1a Chateau (intermediate)",
+  "1b Chantorné-Mongnod (intermediate)",
+  "1b Trecar (advanced)",
+  "2 Campetto (easy)",
+  "2 Chantorné (easy)",
+  "2 Cretaz (easy)",
+  "2 Ried (intermediate)",
+  "21 Cieloalto 1 (advanced)",
+  "22 Cieloalto 2 (advanced)",
+  "24 Pancheron (intermediate)",
+  "24bis Variante Pancheron (advanced)",
+  "25 Berter (advanced)",
+  "26 Grünsee (intermediate)",
+  "26 Rocce Nere 1 (easy)",
+  "27 Balmbrunnen (intermediate)",
+  "28 White Hare (intermediate)",
+  "29 Kelle (intermediate)",
+  "29 Rocce Bianche (intermediate)",
+  "29a Kelle (advanced)",
+  "29bis Alpe Giomein 1 (intermediate)",
+  "2a Ried (intermediate)",
+  "3 Crot (easy)",
+  "3 Plan Torrette-Pre de Veau (intermediate)",
+  "3 Tronc (easy)",
+  "3 Untere National (intermediate)",
+  "3.0 Plan Torrette-Pre de Veau (intermediate)",
+  "3.00 Pirovano - Cervinia (intermediate)",
+  "3.00 Pirovano-Cervinia (intermediate)",
+  "32 Grieschumme (freeride)",
+  "33 Bardoney (intermediate)",
+  "33 Triftji (freeride)",
+  "33, 13 Bardoney, Ventina-Cieloalto (intermediate)",
+  "34 Raccordo Cieloalto-Bardoney (intermediate)",
+  "34 Stockhorn (freeride)",
+  "35 Gifthittli (intermediate)",
+  "35 Ventina - Colle Cime Bianche (intermediate)",
+  "36 Gornergrat (easy)",
+  "36 Gran Sometta 1 (intermediate)",
+  "37 / 11 Gran Sometta 3 / Gran Sometta 3 (intermediate)",
+  "37 Gran Sometta 3 (intermediate)",
+  "37 Riffelhorn (easy)",
+  "37/38 Gran Sometta 3/Gran Sometta 2 (intermediate)",
+  "38 Gran Sometta 2 (intermediate)",
+  "38 Rotenboden (easy)",
+  "39 Gaspard (intermediate)",
+  "39 Riffelalp (intermediate)",
+  "3bis Falliniere (intermediate)",
+  "4 Brunnjeschbord (intermediate)",
+  "4 Collet (intermediate)",
+  "4 Motta (easy)",
+  "4 Plan Torrette (easy)",
+  "40 Riffelboden (intermediate)",
+  "41 Landtunnel (intermediate)",
+  "42 Schweigmatten (intermediate)",
+  "43 Moos (easy)",
+  "43 Moos (freeride)",
+  "43 Skiroute Moos (intermediate)",
+  "44 Hohtälli (intermediate)",
+  "45 Iglupiste (easy)",
+  "46 Bontadini (intermediate)",
+  "46 Bontadini 2 (intermediate)",
+  "46, 6 Bontadini, Plateau Rosa - Bontadini (intermediate)",
+  "47 Fornet 2 (intermediate)",
+  "49 Bielti (freeride)",
+  "4b bis - Variante (advanced)",
+  "5 Eisfluh (easy)",
+  "5 Larici (advanced)",
+  "5 Larici (easy)",
+  "5 Larici (intermediate)",
+  "5 Plan Maison - Cervinia (easy)",
+  "5 Plan Maison-Cervinia (easy)",
+  "5 S. Canestrini (intermediate)",
+  "50 Blatten (intermediate)",
+  "50 skitour: Haute Route Chamonix-Zermatt, Blatten (intermediate)",
+  "50 skitour: Haute Route Chamonix-Zermatt, Zen Steckenstrasse (intermediate)",
+  "51 Weisse Perle (intermediate)",
+  "51 Weisse Perle Traverse (intermediate)",
+  "52 Stafelalp (easy)",
+  "52 Stafelalp (intermediate)",
+  "52 skitour: Haute Route Chamonix-Zermatt, Stafelalp (intermediate)",
+  "53 Oberer Tiefbach (intermediate)",
+  "54 Hörnli (advanced)",
+  "54 Hörnli (intermediate)",
+  "55 Hirli (intermediate)",
+  "56 Kuhbodmen (easy)",
+  "57 Aroleid (intermediate)",
+  "58 Hermetje (freeride)",
+  "59 Pista Nera del Cervino (advanced)",
+  "59 Tiefbach (freeride)",
+  "5a Canestrini bis (intermediate)",
+  "5bis Vallone 5bis (advanced)",
+  "6 Canalino (intermediate)",
+  "6 Easy Run (easy)",
+  "6 Fontin (intermediate)",
+  "6 Plateau Rosa - Bontadini (currently both ways) (intermediate)",
+  "6 Plateau Rosa - Bontadini (intermediate)",
+  "6.0 Fornet 1 (intermediate)",
+  "6.00 Plan Maison 1 (easy)",
+  "60 Momatt (freeride)",
+  "61 Skiweg (intermediate)",
+  "62 Furgg - Furi (advanced)",
+  "62 Gran Roc (advanced)",
+  "63 Sandiger Boden (intermediate)",
+  "64 Garten (intermediate)",
+  "65 Rennstrecke (intermediate)",
+  "66 Theodulsee (intermediate)",
+  "67 Garten Buckelpiste (freeride)",
+  "68 Tumigu (freeride)",
+  "69 Matterhorn (intermediate)",
+  "6a Easy Run via Paradies (intermediate)",
+  "6b bis - Variante (advanced)",
+  "6bis Theodulo - Plan Maison (intermediate)",
+  "7 Piergiorgio Grange (intermediate)",
+  "7 Rientro 1 (easy)",
+  "7 Standard (easy)",
+  "7 Ventina Ghiacciaio (intermediate)",
+  "7.0 Ventina Goillet (intermediate)",
+  "7.00 Ventina Bardoney 1 (intermediate)",
+  "70 Schusspiste (intermediate)"
+ ],
+ "fragment_of": "Matterhorn (Zermatt – Cervinia – Valtournenche – Torgnon)"
+}

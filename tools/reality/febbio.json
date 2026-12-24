@@ -1,0 +1,87 @@
+{
+ "_about": "What was found by hand about Febbio (winter 2026/27). Sources: data-sources/research/it/out/febbio.json",
+ "lifts": {
+  "Fortino-Mardonde": {
+   "he": "אלפה 1500",
+   "seats": 3,
+   "bubble": false
+  },
+  "Carcamogena - Cusna 2000": {
+   "he": "קוזנה 2000",
+   "seats": 2,
+   "bubble": false,
+   "state": "closed"
+  },
+  "Campo Scuola": {
+   "he": "קמפו סקואולה"
+  }
+ },
+ "walls": [
+  "#e6d6b4",
+  "#eadfc8",
+  "#a08a62",
+  "#5b4433",
+  "#8f8a80"
+ ],
+ "roofs": [
+  "#9c3f38",
+  "#b06a50",
+  "#7a5a50",
+  "#8a8780"
+ ],
+ "palettes": [
+  {
+   "name": "Rescadore",
+   "lat": 44.298,
+   "lon": 10.4284,
+   "km": 0.4,
+   "walls": [
+    "#e6d6b4",
+    "#eadfc8",
+    "#a08a62",
+    "#5b4433"
+   ],
+   "roofs": [
+    "#9c3f38",
+    "#b06a50",
+    "#7a5a50"
+   ],
+   "style": "balcony"
+  }
+ ],
+ "he": {
+  "Febbio": "פביו",
+  "Rescadore": "רסקאדורה",
+  "Pianvallese": "פיאנואלזה"
+ },
+ "places": [
+  {
+   "name": "Monte Cusna",
+   "he": "מונטה קוזנה",
+   "kind": "peak",
+   "lat": 44.28781,
+   "lon": 10.39158
+  },
+  {
+   "name": "Rescadore",
+   "he": "רסקאדורה",
+   "kind": "village",
+   "lat": 44.29719,
+   "lon": 10.42794
+  },
+  {
+   "name": "Febbio",
+   "he": "פביו",
+   "kind": "village",
+   "lat": 44.30597,
+   "lon": 10.43319
+  },
+  {
+   "name": "Alpe di Cusna Bistrot",
+   "he": "אלפה די קוזנה",
+   "kind": "food",
+   "lat": 44.29668,
+   "lon": 10.42786
+  }
+ ]
+}

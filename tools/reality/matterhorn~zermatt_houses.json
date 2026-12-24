@@ -1,0 +1,394 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/matterhorn~zermatt.json). The aerial mosaic is shifted 10-40 m against the map, so every point was put inside the outline of the building on OpenStreetMap. The two domes of Gornergrat use the format of a church because that is the one that takes a tower with a round cap.",
+ "houses": [
+  {
+   "name": "Pfarrkirche St. Mauritius",
+   "church": true,
+   "lat": 46.01949,
+   "lon": 7.7465,
+   "wall": "#ded2b6",
+   "roofc": "#77726f",
+   "eaves": 8,
+   "pitch": 1.0,
+   "towers": [
+    {
+     "w": 6,
+     "h": 22,
+     "cap": "spire",
+     "caph": 19,
+     "capc": "#64786d",
+     "lat": 46.01955,
+     "lon": 7.74673
+    }
+   ]
+  },
+  {
+   "name": "Kapelle Zur Heiligen Familie, Winkelmatten",
+   "church": true,
+   "lat": 46.01308,
+   "lon": 7.74527,
+   "wall": "#f2f0ea",
+   "roofc": "#8d8a82",
+   "eaves": 6,
+   "pitch": 0.5,
+   "towers": [
+    {
+     "w": 2,
+     "h": 10,
+     "cap": "pyramid",
+     "caph": 2,
+     "capc": "#8d8a82",
+     "lat": 46.01308,
+     "lon": 7.74534
+    }
+   ]
+  },
+  {
+   "name": "Observatorium Gornergrat, north dome",
+   "church": true,
+   "lat": 45.98356,
+   "lon": 7.78349,
+   "wall": "#8f8371",
+   "roofc": "#cfd3d7",
+   "eaves": 10,
+   "pitch": 0.3,
+   "towers": [
+    {
+     "w": 9,
+     "h": 14,
+     "cap": "onion",
+     "caph": 7,
+     "capc": "#d5d9dd",
+     "lat": 45.98356,
+     "lon": 7.78349
+    }
+   ]
+  },
+  {
+   "name": "Observatorium Gornergrat, south dome",
+   "church": true,
+   "lat": 45.983225,
+   "lon": 7.78347,
+   "wall": "#8f8371",
+   "roofc": "#cfd3d7",
+   "eaves": 10,
+   "pitch": 0.3,
+   "towers": [
+    {
+     "w": 9,
+     "h": 14,
+     "cap": "onion",
+     "caph": 7,
+     "capc": "#d5d9dd",
+     "lat": 45.983225,
+     "lon": 7.78347
+    }
+   ]
+  },
+  {
+   "name": "Kulmhotel Gornergrat",
+   "lat": 45.98338,
+   "lon": 7.7836,
+   "floors": 4,
+   "wall": "#8f8371",
+   "roof": "hip",
+   "roofc": "#5b4238",
+   "style": "render",
+   "tower": null,
+   "bays": 9
+  },
+  {
+   "name": "Mont Cervin Palace",
+   "lat": 46.02113,
+   "lon": 7.74706,
+   "floors": 7,
+   "wall": "#f1ead8",
+   "roof": "hip",
+   "roofc": "#4f535b",
+   "style": "balcony",
+   "tower": null,
+   "bays": 14,
+   "shutters": "brown"
+  },
+  {
+   "name": "Grand Hotel Zermatterhof",
+   "lat": 46.02004,
+   "lon": 7.74683,
+   "floors": 6,
+   "wall": "#ecdfc2",
+   "roof": "hip",
+   "roofc": "#6e7c6c",
+   "style": "balcony",
+   "tower": null,
+   "bays": 12
+  },
+  {
+   "name": "Monte Rosa",
+   "lat": 46.02016,
+   "lon": 7.74621,
+   "floors": 6,
+   "wall": "#f1efe9",
+   "roof": "hip",
+   "roofc": "#4b4f58",
+   "style": "render",
+   "tower": null,
+   "bays": 8,
+   "shutters": "red"
+  },
+  {
+   "name": "Gemeindehaus Zermatt",
+   "lat": 46.01934,
+   "lon": 7.74614,
+   "floors": 4,
+   "wall": "#f2efe8",
+   "roof": "gable",
+   "roofc": "#8a8b86",
+   "style": "render",
+   "tower": null,
+   "bays": 5,
+   "shutters": "red"
+  },
+  {
+   "name": "The Omnia",
+   "lat": 46.02052,
+   "lon": 7.74536,
+   "floors": 5,
+   "wall": "#6d5540",
+   "roof": "gable",
+   "roofc": "#7b7d7c",
+   "style": "glass",
+   "tower": null,
+   "bays": 8
+  },
+  {
+   "name": "Parkhotel Beau Site",
+   "lat": 46.02052,
+   "lon": 7.75073,
+   "floors": 7,
+   "wall": "#efe6d2",
+   "roof": "hip",
+   "roofc": "#565a60",
+   "style": "balcony",
+   "tower": null,
+   "bays": 8
+  },
+  {
+   "name": "Hotel Alex",
+   "lat": 46.02368,
+   "lon": 7.74712,
+   "floors": 7,
+   "wall": "#5d3c29",
+   "roof": "gable",
+   "roofc": "#565b63",
+   "style": "balcony",
+   "tower": null,
+   "bays": 8
+  },
+  {
+   "name": "Backstage Hotel",
+   "lat": 46.02194,
+   "lon": 7.74783,
+   "floors": 4,
+   "wall": "#8d6a49",
+   "roof": "gable",
+   "roofc": "#83857f",
+   "style": "glass",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "Hotel Firefly",
+   "lat": 46.01702,
+   "lon": 7.74561,
+   "floors": 6,
+   "wall": "#a96c40",
+   "roof": "gable",
+   "roofc": "#7b7d7b",
+   "style": "balcony",
+   "tower": null,
+   "bays": 4
+  },
+  {
+   "name": "Alpenlodge",
+   "lat": 46.02686,
+   "lon": 7.75565,
+   "floors": 4,
+   "wall": "#a5643b",
+   "roof": "gable",
+   "roofc": "#8a8b86",
+   "style": "balcony",
+   "tower": null,
+   "bays": 3
+  },
+  {
+   "name": "Bahnhof Zermatt, front house",
+   "lat": 46.02411,
+   "lon": 7.74821,
+   "floors": 5,
+   "wall": "#b06a37",
+   "roof": "gable",
+   "roofc": "#7f7a72",
+   "style": "balcony",
+   "tower": null,
+   "bays": 5
+  },
+  {
+   "name": "Cervo, main house",
+   "lat": 46.02193,
+   "lon": 7.75428,
+   "floors": 3,
+   "wall": "#7a5136",
+   "roof": "gable",
+   "roofc": "#8b8d8a",
+   "style": "timber",
+   "tower": null,
+   "bays": 5
+  },
+  {
+   "name": "Cervo, chalet",
+   "lat": 46.0216,
+   "lon": 7.75441,
+   "floors": 4,
+   "wall": "#6b452e",
+   "roof": "gable",
+   "roofc": "#8b8d8a",
+   "style": "timber",
+   "tower": null,
+   "bays": 3
+  },
+  {
+   "name": "Hotel Sonnmatten, Winkelmatten",
+   "lat": 46.01303,
+   "lon": 7.7449,
+   "floors": 4,
+   "wall": "#a5683d",
+   "roof": "gable",
+   "roofc": "#8d8d86",
+   "style": "timber",
+   "tower": null,
+   "bays": 4
+  },
+  {
+   "name": "Hennu Stall",
+   "lat": 46.00871,
+   "lon": 7.73749,
+   "floors": 2,
+   "wall": "#6a3f25",
+   "roof": "gable",
+   "roofc": "#94938b",
+   "style": "timber",
+   "tower": null,
+   "bays": 3
+  },
+  {
+   "name": "Restaurant Farmerhaus, Furi",
+   "lat": 46.00188,
+   "lon": 7.73106,
+   "floors": 2,
+   "wall": "#6a4229",
+   "roof": "gable",
+   "roofc": "#9c9b93",
+   "style": "timber",
+   "tower": null,
+   "bays": 3
+  },
+  {
+   "name": "Riffelalp Resort, white house",
+   "lat": 46.00207,
+   "lon": 7.75115,
+   "floors": 5,
+   "wall": "#eee4cf",
+   "roof": "hip",
+   "roofc": "#4d4a49",
+   "style": "render",
+   "tower": null,
+   "bays": 5,
+   "shutters": "brown"
+  },
+  {
+   "name": "Riffelalp Resort, main house",
+   "lat": 46.0016,
+   "lon": 7.7512,
+   "floors": 4,
+   "wall": "#55372a",
+   "roof": "gable",
+   "roofc": "#a9a89f",
+   "style": "balcony",
+   "tower": null,
+   "bays": 12
+  },
+  {
+   "name": "Riffelalp, south house",
+   "lat": 46.00033,
+   "lon": 7.75057,
+   "floors": 4,
+   "wall": "#e3d6b8",
+   "roof": "gable",
+   "roofc": "#55565a",
+   "style": "balcony",
+   "tower": null,
+   "bays": 9
+  },
+  {
+   "name": "Buffet & Bar Riffelberg",
+   "lat": 45.99264,
+   "lon": 7.7543,
+   "floors": 2,
+   "wall": "#6f4c34",
+   "roof": "gable",
+   "roofc": "#b5b3a8",
+   "style": "timber",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "Hotel Schwarzsee",
+   "lat": 45.99105,
+   "lon": 7.71024,
+   "floors": 4,
+   "wall": "#b09d7d",
+   "roof": "gable",
+   "roofc": "#85827b",
+   "style": "render",
+   "tower": null,
+   "bays": 7,
+   "shutters": "red"
+  },
+  {
+   "name": "Trockener Steg, station and restaurant",
+   "lat": 45.97137,
+   "lon": 7.72201,
+   "floors": 3,
+   "wall": "#c3bba6",
+   "roof": "flat",
+   "roofc": "#8f8f8c",
+   "style": "glass",
+   "tower": null,
+   "bays": 20
+  },
+  {
+   "name": "Matterhorn Glacier Paradise, restaurant",
+   "lat": 45.93748,
+   "lon": 7.7292,
+   "floors": 2,
+   "wall": "#2b3a44",
+   "roof": "flat",
+   "roofc": "#c9cccd",
+   "style": "glass",
+   "tower": null,
+   "bays": 8
+  },
+  {
+   "name": "Panoramarestaurant Rothorn",
+   "lat": 46.02101,
+   "lon": 7.79778,
+   "floors": 2,
+   "wall": "#8a7a67",
+   "roof": "gable",
+   "roofc": "#8f8c84",
+   "style": "timber",
+   "tower": null,
+   "bays": 5
+  }
+ ]
+}

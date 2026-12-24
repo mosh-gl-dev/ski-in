@@ -1,0 +1,97 @@
+{
+ "key": "crevacol",
+ "id": "ddf971e636c7",
+ "title": "Crévacol",
+ "he": "קרבקול (גראן סן ברנאר)",
+ "km": 24.5,
+ "also": [],
+ "villages": [],
+ "web": "https://www.crevacol.it",
+ "middle": [
+  45.82991,
+  7.15076
+ ],
+ "heights_m": [
+  1647,
+  2450.1
+ ],
+ "box": {
+  "south": 45.8201,
+  "north": 45.8397,
+  "west": 7.1338,
+  "east": 7.1677
+ },
+ "lifts": [
+  {
+   "name": "Testa Bassa",
+   "ref": "3",
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": false,
+   "status": "operating",
+   "m": 1339,
+   "from_m": 1969,
+   "to_m": 2450,
+   "a": [
+    45.82767,
+    7.15763
+   ],
+   "b": [
+    45.83932,
+    7.15332
+   ]
+  },
+  {
+   "name": "Saint-Rhémy",
+   "ref": "2",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 1102,
+   "from_m": 1648,
+   "to_m": 2009,
+   "a": [
+    45.82028,
+    7.14821
+   ],
+   "b": [
+    45.82876,
+    7.15554
+   ]
+  },
+  {
+   "name": "Baby La Rosière",
+   "ref": "1",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 117,
+   "from_m": 1647,
+   "to_m": 1663,
+   "a": [
+    45.82014,
+    7.14966
+   ],
+   "b": [
+    45.82114,
+    7.15011
+   ]
+  }
+ ],
+ "runs": [
+  "1 Merdeux (advanced)",
+  "10 Arpettaz (intermediate)",
+  "11 Toussac (intermediate)",
+  "2 Marmotte (easy)",
+  "3 Testa Bassa 1 (intermediate)",
+  "3b Combette (easy)",
+  "4 Testa Bassa 2 (intermediate)",
+  "5 Piccolo Alpino (intermediate)",
+  "6 Berio Blanc (intermediate)",
+  "7 Saint-Rhémy (intermediate)",
+  "8 Rientro (easy)",
+  "9 Competizione (intermediate)"
+ ]
+}

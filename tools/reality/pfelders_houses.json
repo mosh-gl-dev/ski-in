@@ -1,0 +1,26 @@
+{
+ "_about": "Facades seen on photos; sources in data-sources/research/it/out/pfelders.json",
+ "houses": [
+  {
+   "name": "Maria Hilf, Pfelders",
+   "church": true,
+   "lat": 46.79539,
+   "lon": 11.08984,
+   "wall": "#e9e6e0",
+   "roofc": "#85817b",
+   "eaves": 6.5,
+   "pitch": 1.2,
+   "towers": [
+    {
+     "w": 3,
+     "h": 12.5,
+     "cap": "spire",
+     "caph": 8.5,
+     "capc": "#4e4a48",
+     "lat": 46.79541,
+     "lon": 11.08995
+    }
+   ]
+  }
+ ]
+}

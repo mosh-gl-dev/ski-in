@@ -1,0 +1,487 @@
+{
+ "key": "pila",
+ "id": "1aab9a4c2be5",
+ "title": "Pila – Cogne",
+ "he": "פילה – קון (אאוסטה)",
+ "km": 62.0,
+ "also": [
+  "Pila ski",
+  "Cogne",
+  "Pila",
+  "פילה (אאוסטה)",
+  "Aosta",
+  "Gressan"
+ ],
+ "villages": [
+  "Aosta",
+  "Cogne"
+ ],
+ "web": "https://www.pila.it/",
+ "middle": [
+  45.66,
+  7.33003
+ ],
+ "heights_m": [
+  565.9,
+  2730.5
+ ],
+ "box": {
+  "south": 45.5881,
+  "north": 45.7319,
+  "west": 7.2872,
+  "east": 7.3729
+ },
+ "lifts": [
+  {
+   "name": "Aosta / Aoste - Les Fleurs",
+   "ref": null,
+   "type": "gondola",
+   "seats": 8,
+   "bubble": false,
+   "status": "operating",
+   "m": 3298,
+   "from_m": 570,
+   "to_m": 1357,
+   "a": [
+    45.73192,
+    7.31926
+   ],
+   "b": [
+    45.70279,
+    7.31154
+   ]
+  },
+  {
+   "name": "Leissé",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 2036,
+   "from_m": 1869,
+   "to_m": 2362,
+   "a": [
+    45.68039,
+    7.31064
+   ],
+   "b": [
+    45.66226,
+    7.30719
+   ]
+  },
+  {
+   "name": "Chamolé",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1946,
+   "from_m": 1765,
+   "to_m": 2311,
+   "a": [
+    45.68995,
+    7.3115
+   ],
+   "b": [
+    45.67568,
+    7.32597
+   ]
+  },
+  {
+   "name": "Gorraz - Grand Grimod",
+   "ref": null,
+   "type": "cable_car",
+   "seats": 80,
+   "bubble": null,
+   "status": "operating",
+   "m": 1809,
+   "from_m": 1858,
+   "to_m": 2230,
+   "a": [
+    45.68214,
+    7.31101
+   ],
+   "b": [
+    45.66773,
+    7.30024
+   ]
+  },
+  {
+   "name": "Gorraz - Couis",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": false,
+   "status": "operating",
+   "m": 1620,
+   "from_m": 1872,
+   "to_m": 2161,
+   "a": [
+    45.68116,
+    7.31161
+   ],
+   "b": [
+    45.66661,
+    7.3117
+   ]
+  },
+  {
+   "name": "Couis 2",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": false,
+   "status": "operating",
+   "m": 1569,
+   "from_m": 2151,
+   "to_m": 2604,
+   "a": [
+    45.67066,
+    7.29441
+   ],
+   "b": [
+    45.65747,
+    7.3015
+   ]
+  },
+  {
+   "name": "Couis - Platta de Grévon",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": false,
+   "status": "operating",
+   "m": 1429,
+   "from_m": 2161,
+   "to_m": 2723,
+   "a": [
+    45.66661,
+    7.3117
+   ],
+   "b": [
+    45.65378,
+    7.31177
+   ]
+  },
+  {
+   "name": "Grimondet",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 1249,
+   "from_m": 1975,
+   "to_m": 2345,
+   "a": [
+    45.67681,
+    7.2979
+   ],
+   "b": [
+    45.66841,
+    7.28727
+   ]
+  },
+  {
+   "name": "La Nouva",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 1224,
+   "from_m": 1953,
+   "to_m": 2256,
+   "a": [
+    45.67762,
+    7.31161
+   ],
+   "b": [
+    45.66893,
+    7.32125
+   ]
+  },
+  {
+   "name": "Plan Praz - Pila",
+   "ref": null,
+   "type": "gondola",
+   "seats": 8,
+   "bubble": false,
+   "status": "operating",
+   "m": 1058,
+   "from_m": 1533,
+   "to_m": 1791,
+   "a": [
+    45.69795,
+    7.31134
+   ],
+   "b": [
+    45.68844,
+    7.31096
+   ]
+  },
+  {
+   "name": "Montseuc",
+   "ref": null,
+   "type": "gondola",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1027,
+   "from_m": 1587,
+   "to_m": 2054,
+   "a": [
+    45.60533,
+    7.35799
+   ],
+   "b": [
+    45.59638,
+    7.36116
+   ]
+  },
+  {
+   "name": "Grand Crot",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 855,
+   "from_m": 1945,
+   "to_m": 2277,
+   "a": [
+    45.59588,
+    7.36735
+   ],
+   "b": [
+    45.58819,
+    7.36732
+   ]
+  },
+  {
+   "name": "Pila-Gorraz",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": false,
+   "status": "operating",
+   "m": 737,
+   "from_m": 1796,
+   "to_m": 1872,
+   "a": [
+    45.68777,
+    7.31097
+   ],
+   "b": [
+    45.68116,
+    7.31161
+   ]
+  },
+  {
+   "name": "Grimod",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 701,
+   "from_m": 2117,
+   "to_m": 2256,
+   "a": [
+    45.67176,
+    7.29633
+   ],
+   "b": [
+    45.66613,
+    7.30037
+   ]
+  },
+  {
+   "name": "Sylvenoire",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 552,
+   "from_m": 1588,
+   "to_m": 1731,
+   "a": [
+    45.60549,
+    7.35806
+   ],
+   "b": [
+    45.60178,
+    7.36275
+   ]
+  },
+  {
+   "name": "Les Fleurs - Plan Praz",
+   "ref": null,
+   "type": "gondola",
+   "seats": 8,
+   "bubble": false,
+   "status": "operating",
+   "m": 539,
+   "from_m": 1357,
+   "to_m": 1533,
+   "a": [
+    45.70279,
+    7.31154
+   ],
+   "b": [
+    45.69795,
+    7.31134
+   ]
+  },
+  {
+   "name": "Baby Gorraz",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 170,
+   "from_m": 1829,
+   "to_m": 1862,
+   "a": [
+    45.68414,
+    7.31062
+   ],
+   "b": [
+    45.68272,
+    7.31141
+   ]
+  },
+  {
+   "name": "Baby Pila 1",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 107,
+   "from_m": 1766,
+   "to_m": 1782,
+   "a": [
+    45.68979,
+    7.30908
+   ],
+   "b": [
+    45.68901,
+    7.30988
+   ]
+  },
+  {
+   "name": "Tapis roulant",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 73,
+   "from_m": 1539,
+   "to_m": 1547,
+   "a": [
+    45.6075,
+    7.35447
+   ],
+   "b": [
+    45.60712,
+    7.35523
+   ]
+  },
+  {
+   "name": "Baby Pila 2",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 61,
+   "from_m": 1783,
+   "to_m": 1790,
+   "a": [
+    45.68895,
+    7.30973
+   ],
+   "b": [
+    45.68857,
+    7.3103
+   ]
+  }
+ ],
+ "runs": [
+  "1 Chamolé (intermediate)",
+  "10 Bellevue (advanced)",
+  "11 Resselin (advanced)",
+  "12 Du Lac (Luciano Poli) (intermediate)",
+  "13 Leissé (intermediate)",
+  "14 Prè Noir (intermediate)",
+  "15 Grimod (easy)",
+  "16 Couis 2 (intermediate)",
+  "17 Grimondet (intermediate)",
+  "17 Raccordo Couis-Grimondet (intermediate)",
+  "18 Variante Grimondet (intermediate)",
+  "19 Lo Goil (intermediate)",
+  "19a Variante Lo Goli (intermediate)",
+  "2 Du Bois (Renato Rosa) (intermediate)",
+  "20 Baby Pila (novice)",
+  "21 Half Pipe (intermediate)",
+  "22 Alpage (intermediate)",
+  "23 Pista Gare Basso (intermediate)",
+  "24 Pista Gare Alto (intermediate)",
+  "25 Snowpark (intermediate)",
+  "26 Plan Praz (intermediate)",
+  "27 Platta de Grevon (advanced)",
+  "3 Gorraz (intermediate)",
+  "4 Plan Perdu (intermediate)",
+  "5 La Châtelaine (easy)",
+  "5b La Chatelaine (easy)",
+  "6 La Nouva (intermediate)",
+  "7 Plan de l'Eyvie (intermediate)",
+  "8 Tsa Creuisa (advanced)",
+  "8 Tsa Creusia (advanced)",
+  "9 Couis 1 (intermediate)",
+  "9a (advanced)",
+  "9b (advanced)",
+  "Bellevue (advanced)",
+  "Couis 2 (intermediate)",
+  "Du Lac (Luciano Poli) (intermediate)",
+  "Gorraz (intermediate)",
+  "Grimod (easy)",
+  "Grimod (intermediate)",
+  "Grimondet (intermediate)",
+  "Pista 1 (easy)",
+  "Pista 1 (intermediate)",
+  "Pista 1b (advanced)",
+  "Pista 2 (easy)",
+  "Pista 2 (intermediate)",
+  "Pista 3 (intermediate)",
+  "Pista 4 (intermediate)",
+  "Platta de Grevon (advanced)",
+  "Platta de Grevon (intermediate)",
+  "Prè Noir (intermediate)",
+  "R (easy)",
+  "R Gorraz-Plan Perdu (intermediate)",
+  "R La Châtelaine (easy)",
+  "R Plan Perdu-Gorraz (intermediate)",
+  "R Raccordo (intermediate)",
+  "R Raccordo Couis 1 (intermediate)",
+  "R Raccordo Gorraz-Grimod (intermediate)",
+  "R Raccordo Grimod-Prè Noir (intermediate)",
+  "Raccordo (advanced)",
+  "Raccordo (intermediate)",
+  "Raccordo Couis 1 (intermediate)",
+  "Raccordo Couis-Grimondet (intermediate)",
+  "Raccordo Grimod-Prè Noir (intermediate)",
+  "Raccordo Pré Noir-Leissé (intermediate)",
+  "Resselin (advanced)",
+  "Rientro Villaggio (easy)",
+  "Variante Cousin 1 (intermediate)",
+  "Variante Du Lac (intermediate)",
+  "Variante Leissé (intermediate)"
+ ]
+}

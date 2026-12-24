@@ -1,0 +1,813 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/it/out/dolomiti~badia.json",
+ "lifts": {
+  "Boè": {
+   "he": "בואה",
+   "colour": "#e3b71a",
+   "station": [
+    "stationShell",
+    "#8f9499"
+   ]
+  },
+  "Funifor Arabba - Portavescovo": {
+   "he": "פורטה וסקובו",
+   "colour": "#1b5cb8",
+   "kind": "tram",
+   "seats": 80
+  },
+  "Padon": {
+   "he": "פאדון",
+   "bubble": true
+  },
+  "La Crusc 1": {
+   "he": "לה קרוש 1",
+   "colour": "#1d1d1f",
+   "seats": 10
+  },
+  "La Crusc 2": {
+   "he": "לה קרוש 2",
+   "colour": "#1d1d1f",
+   "seats": 10,
+   "station": [
+    "stationHood",
+    "#2b3038"
+   ]
+  },
+  "Masarei": {
+   "he": "מזאריי"
+  },
+  "Piz la Ila": {
+   "he": "פיץ לה אילה",
+   "colour": "#e8c21c",
+   "seats": 15,
+   "station": [
+    "stationBox",
+    "#3f86c4"
+   ]
+  },
+  "Piz Sorega": {
+   "he": "פיץ סורגה",
+   "colour": "#e8c21c",
+   "station": [
+    "stationBox",
+    "#2a6fc0"
+   ]
+  },
+  "Vizza": {
+   "he": "ויצה"
+  },
+  "Frara": {
+   "he": "פרארה",
+   "colour": "#c8231c",
+   "seats": 8
+  },
+  "Plans": {
+   "he": "פלאנס",
+   "colour": "#c8231c",
+   "seats": 8,
+   "station": [
+    "stationShell",
+    "#e6e8ea"
+   ]
+  },
+  "Malga Ciapela-Coston d’Antermoja": {
+   "he": "מלגה צ'אפלה",
+   "colour": "#1f3f9a",
+   "kind": "tram",
+   "seats": 70
+  },
+  "Coston d’Antermoja - Serauta": {
+   "he": "סראוטה",
+   "colour": "#1f3f9a",
+   "kind": "tram",
+   "seats": 70
+  },
+  "Serauta - Punta Rocca": {
+   "he": "פונטה רוקה",
+   "colour": "#1f3f9a",
+   "kind": "tram",
+   "seats": 70,
+   "station": [
+    "stationBox",
+    "#8f959b"
+   ]
+  },
+  "Carpazza": {
+   "he": "קרפאצה",
+   "bubble": true,
+   "seats": 6,
+   "station": [
+    "stationHood",
+    "#4a5560"
+   ]
+  },
+  "Colfosco": {
+   "he": "קולפוסקו",
+   "colour": "#8f969c"
+  },
+  "Col Pradat": {
+   "he": "קול פראדאט",
+   "colour": "#8f969c"
+  },
+  "Portados": {
+   "he": "פורטדוס",
+   "colour": "#4b5055"
+  },
+  "Sponata": {
+   "he": "ספונטה"
+  },
+  "Borest": {
+   "he": "בורסט",
+   "colour": "#d8511f"
+  },
+  "Gardenaccia": {
+   "he": "גרדנאצ'ה"
+  },
+  "Arlara": {
+   "he": "ארלרה",
+   "bubble": false,
+   "kind": "chair"
+  },
+  "Braia Fraida": {
+   "he": "בראיה פריידה"
+  },
+  "Incisa": {
+   "he": "אינצ'יזה"
+  },
+  "Crep de Mont": {
+   "he": "קרפ דה מונט"
+  },
+  "Pralongià": {
+   "he": "פרלונג'ה"
+  },
+  "Pralongià I": {
+   "he": "פרלונג'ה 1"
+  },
+  "Pralongià II": {
+   "he": "פרלונג'ה 2"
+  },
+  "Forcelles": {
+   "he": "פורצ'לס"
+  },
+  "Vallon": {
+   "he": "ואלון"
+  },
+  "Sass de la Vegla": {
+   "he": "סאס דה לה וגלה"
+  },
+  "Pradüc": {
+   "he": "פראדוץ'",
+   "bubble": true,
+   "station": [
+    "stationHood",
+    "#23262b"
+   ]
+  },
+  "Col Alto": {
+   "he": "קול אלטו",
+   "colour": "#e6c417"
+  },
+  "Mesola": {
+   "he": "מזולה"
+  },
+  "Cherz I": {
+   "he": "קרץ 1"
+  },
+  "Cherz II": {
+   "he": "קרץ 2"
+  },
+  "Alpenrose (Vauz - La Viza)": {
+   "he": "אלפנרוזה",
+   "bubble": true,
+   "station": [
+    "stationHood",
+    "#2b3230"
+   ]
+  },
+  "Biok": {
+   "he": "ביוק",
+   "bubble": false,
+   "kind": "chair"
+  },
+  "Campolongo - Bec de Roces": {
+   "he": "קמפולונגו"
+  },
+  "Capanna Nera": {
+   "he": "קפאנה נרה"
+  },
+  "Le Pale": {
+   "he": "לה פאלה"
+  },
+  "Arabba - Monte Burz": {
+   "he": "מונטה בורץ"
+  },
+  "Campo Scuola": {
+   "he": "קמפו סקואולה"
+  },
+  "Sodlisia": {
+   "he": "סודליזיה",
+   "bubble": true,
+   "seats": 8,
+   "station": [
+    "stationHood",
+    "#2a2b2c"
+   ]
+  },
+  "Prè dai Corf": {
+   "he": "פרה דאי קורף"
+  },
+  "Antercrëp": {
+   "he": "אנטרקרפ"
+  },
+  "La Fraina": {
+   "he": "לה פריינה"
+  },
+  "Bamby": {
+   "he": "במבי"
+  },
+  "Costoratta": {
+   "he": "קוסטוראטה",
+   "colour": "#1f2022",
+   "bubble": true,
+   "seats": 8
+  },
+  "Stella Alpina": {
+   "he": "סטלה אלפינה"
+  },
+  "La Brancia": {
+   "he": "לה בראנצ'ה"
+  },
+  "Ciampai": {
+   "he": "צ'אמפאי"
+  },
+  "Armentarola": {
+   "he": "ארמנטרולה"
+  },
+  "Costes da l'Ega": {
+   "he": "קוסטס דה לאגה"
+  },
+  "Roby": {
+   "he": "רובי"
+  },
+  "Arabba Fly": {
+   "he": "אראבה פליי"
+  },
+  "Pezzei": {
+   "he": "פצאי"
+  },
+  "La Para": {
+   "he": "לה פארה"
+  },
+  "Prè Ciablun": {
+   "he": "פרה צ'אבלון"
+  },
+  "Baby La Crusc": {
+   "he": "בייבי לה קרוש"
+  },
+  "Abrusé": {
+   "he": "אברוזה"
+  },
+  "Doninz": {
+   "he": "דונינץ"
+  },
+  "La Rüa": {
+   "he": "לה רואה"
+  },
+  "Colz": {
+   "he": "קולץ"
+  },
+  "Col d'Altin": {
+   "he": "קול ד'אלטין"
+  },
+  "Ferata Gran Risa": {
+   "he": "גראן ריזה"
+  }
+ },
+ "new_lifts": [
+  {
+   "name": "Codes",
+   "he": "קודס",
+   "kind": "drag",
+   "a": [
+    46.55949,
+    11.9236
+   ],
+   "b": [
+    46.55695,
+    11.92254
+   ]
+  }
+ ],
+ "walls": [
+  "#f0ece4",
+  "#ece6da",
+  "#e8dcc6",
+  "#eddca8",
+  "#94603a",
+  "#7a5c44",
+  "#8b6a3f"
+ ],
+ "roofs": [
+  "#8a857c",
+  "#6b6e70",
+  "#7a4a35",
+  "#7d6a5a",
+  "#4a4744"
+ ],
+ "palettes": [
+  {
+   "name": "Piz La Ila - Biok huts",
+   "lat": 46.554,
+   "lon": 11.909,
+   "km": 1.5,
+   "walls": [
+    "#8a6244",
+    "#7a5637",
+    "#6b4c35",
+    "#4a3728"
+   ],
+   "roofs": [
+    "#8d877d",
+    "#6b6258",
+    "#4c3c36"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Pralongià huts",
+   "lat": 46.5345,
+   "lon": 11.909,
+   "km": 1.0,
+   "walls": [
+    "#c39a66",
+    "#9a744e",
+    "#7a5637"
+   ],
+   "roofs": [
+    "#8f8575",
+    "#707871"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Corvara",
+   "lat": 46.551,
+   "lon": 11.8745,
+   "km": 0.9,
+   "walls": [
+    "#f0ece4",
+    "#ece6da",
+    "#eee9df",
+    "#c9b08a",
+    "#94603a"
+   ],
+   "roofs": [
+    "#7a4a35",
+    "#7b4f3c",
+    "#6b5446",
+    "#59595b",
+    "#8a857c"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Colfosco",
+   "lat": 46.5535,
+   "lon": 11.852,
+   "km": 0.9,
+   "walls": [
+    "#efece4",
+    "#ebe4d4",
+    "#e3d6bf",
+    "#9b7c5c"
+   ],
+   "roofs": [
+    "#6b6e70",
+    "#7d7365",
+    "#8a7a68",
+    "#6b5648"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "La Villa",
+   "lat": 46.5825,
+   "lon": 11.901,
+   "km": 0.9,
+   "walls": [
+    "#f0ece4",
+    "#e8dcc6",
+    "#eddca8",
+    "#7a5c44"
+   ],
+   "roofs": [
+    "#7c5a42",
+    "#7b6a58",
+    "#8a857c",
+    "#4a4744"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "San Cassiano",
+   "lat": 46.57,
+   "lon": 11.934,
+   "km": 0.8,
+   "walls": [
+    "#f0ece4",
+    "#ece6da",
+    "#7a5c44",
+    "#94603a"
+   ],
+   "roofs": [
+    "#6b6e70",
+    "#4a4744",
+    "#7c5a42"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Badia / Pedraces",
+   "lat": 46.609,
+   "lon": 11.8945,
+   "km": 0.9,
+   "walls": [
+    "#f0ece4",
+    "#ece6da",
+    "#e8dcc6",
+    "#8b6a3f"
+   ],
+   "roofs": [
+    "#8a857c",
+    "#7a4a35",
+    "#6b6e70"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Arabba",
+   "lat": 46.4965,
+   "lon": 11.8725,
+   "km": 0.8,
+   "walls": [
+    "#f0ece4",
+    "#efe9dc",
+    "#e2c79a",
+    "#94603a"
+   ],
+   "roofs": [
+    "#6d6a5e",
+    "#59595b",
+    "#4a4744",
+    "#7a5a48"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Passo Campolongo",
+   "lat": 46.5175,
+   "lon": 11.8735,
+   "km": 0.7,
+   "walls": [
+    "#94603a",
+    "#e6e0d4",
+    "#8a6244"
+   ],
+   "roofs": [
+    "#8f9282",
+    "#6b6e70"
+   ],
+   "style": "balcony",
+   "flat": false
+  },
+  {
+   "name": "Malga Ciapela",
+   "lat": 46.4277,
+   "lon": 11.9125,
+   "km": 0.7,
+   "walls": [
+    "#eeeae2",
+    "#ece7dc",
+    "#7a5c44"
+   ],
+   "roofs": [
+    "#4f4a45",
+    "#59595b",
+    "#7d7a75"
+   ],
+   "style": "balcony",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "Club Moritzino",
+   "he": "קלאב מוריצינו",
+   "kind": "food",
+   "lat": 46.56519,
+   "lon": 11.90666
+  },
+  {
+   "name": "Las Vegas Lodge",
+   "he": "לאס וגאס לודג'",
+   "kind": "food",
+   "lat": 46.55438,
+   "lon": 11.92153
+  },
+  {
+   "name": "L'Murin",
+   "he": "ל'מורין",
+   "kind": "food",
+   "lat": 46.54688,
+   "lon": 11.87709
+  },
+  {
+   "name": "Ütia de Bioch",
+   "he": "בקתת ביוק",
+   "kind": "food",
+   "lat": 46.54709,
+   "lon": 11.90965
+  },
+  {
+   "name": "Rifugio Pralongià",
+   "he": "בקתת פרלונג'ה",
+   "kind": "food",
+   "lat": 46.53369,
+   "lon": 11.91655
+  },
+  {
+   "name": "Piz Arlara",
+   "he": "פיץ ארלרה",
+   "kind": "food",
+   "lat": 46.54916,
+   "lon": 11.89883
+  },
+  {
+   "name": "Piz Boè Alpine Lounge",
+   "he": "פיץ בואה אלפיין לאונג'",
+   "kind": "food",
+   "lat": 46.52664,
+   "lon": 11.86236
+  },
+  {
+   "name": "Rifugio Franz Kostner",
+   "he": "בקתת פרנץ קוסטנר",
+   "kind": "food",
+   "lat": 46.51863,
+   "lon": 11.8485
+  },
+  {
+   "name": "Jimmy Hut",
+   "he": "בקתת ג'ימי",
+   "kind": "food",
+   "lat": 46.55647,
+   "lon": 11.81052
+  },
+  {
+   "name": "Rifugio Luigi Gorza",
+   "he": "בקתת גורצה",
+   "kind": "food",
+   "lat": 46.47306,
+   "lon": 11.86805
+  },
+  {
+   "name": "Rifugio Padon",
+   "he": "בקתת פאדון",
+   "kind": "food",
+   "lat": 46.46307,
+   "lon": 11.89309
+  },
+  {
+   "name": "Rifugio Capanna Bill",
+   "he": "קפאנה ביל",
+   "kind": "food",
+   "lat": 46.45134,
+   "lon": 11.90368
+  },
+  {
+   "name": "Bar Peter",
+   "he": "בר פטר",
+   "kind": "food",
+   "lat": 46.49745,
+   "lon": 11.87402
+  },
+  {
+   "name": "La Crusc / Santa Croce",
+   "he": "כנסיית לה קרוש (סנטה קרוצ'ה)",
+   "kind": "landmark",
+   "lat": 46.6143,
+   "lon": 11.93822
+  },
+  {
+   "name": "Ciastel Colz",
+   "he": "טירת קולץ",
+   "kind": "landmark",
+   "lat": 46.5807,
+   "lon": 11.8975
+  },
+  {
+   "name": "Gran Risa",
+   "he": "גראן ריזה – זינוק מסלול גביע העולם",
+   "kind": "landmark",
+   "lat": 46.56547,
+   "lon": 11.90625
+  },
+  {
+   "name": "Museum Ladin Ursus ladinicus",
+   "he": "מוזיאון דוב המערות",
+   "kind": "landmark",
+   "lat": 46.57074,
+   "lon": 11.93227
+  },
+  {
+   "name": "Museo Marmolada Grande Guerra",
+   "he": "מוזיאון מלחמת העולם הראשונה",
+   "kind": "landmark",
+   "lat": 46.43763,
+   "lon": 11.87937
+  },
+  {
+   "name": "Lago di Fedaia",
+   "he": "אגם פדאיה",
+   "kind": "landmark",
+   "lat": 46.45904,
+   "lon": 11.87137
+  },
+  {
+   "name": "Passo Campolongo",
+   "he": "מעבר קמפולונגו",
+   "kind": "landmark",
+   "lat": 46.51386,
+   "lon": 11.87237
+  },
+  {
+   "name": "Punta Penia",
+   "he": "מרמולדה 3343",
+   "kind": "peak",
+   "lat": 46.43455,
+   "lon": 11.85135
+  },
+  {
+   "name": "Sassongher",
+   "he": "סאסונגר 2665",
+   "kind": "peak",
+   "lat": 46.56794,
+   "lon": 11.8643
+  },
+  {
+   "name": "Piz Boè",
+   "he": "פיץ בואה 3152",
+   "kind": "peak",
+   "lat": 46.50892,
+   "lon": 11.8283
+  },
+  {
+   "name": "Conturines",
+   "he": "קונטורינס 3064",
+   "kind": "peak",
+   "lat": 46.5757,
+   "lon": 11.97777
+  },
+  {
+   "name": "Col di Lana",
+   "he": "קול די לאנה 2452",
+   "kind": "peak",
+   "lat": 46.49666,
+   "lon": 11.95935
+  }
+ ],
+ "he": {
+  "Corvara - Corvara in Badia": "קורברה",
+  "Corvara": "קורברה",
+  "Calfosch - Kolfuschg - Colfosco": "קולפוסקו",
+  "La Ila - Stern - La Villa": "לה וילה",
+  "San Ćiascian - St. Kassian - San Cassiano": "סן קסיאנו",
+  "San Ćiascian": "סן קסיאנו",
+  "Badia - Abtei": "בדיה",
+  "Abtei-Badia": "בדיה",
+  "Arabba": "אראבה",
+  "Malga Ciapela": "מלגה צ'אפלה",
+  "Livinallongo del Col di Lana": "ליווינאלונגו",
+  "Pieve": "פייבה",
+  "Sottoguda": "סוטוגודה",
+  "Rocca Pietore": "רוקה פייטורה",
+  "Armentarola": "ארמנטרולה",
+  "Pescosta": "פסקוסטה",
+  "La Crusc": "לה קרוש"
+ },
+ "crowds": [
+  {
+   "lat": 46.55415,
+   "lon": 11.92144,
+   "heading": 20,
+   "w": 0.011,
+   "d": 0.007,
+   "n": 80,
+   "party": true
+  },
+  {
+   "lat": 46.56522,
+   "lon": 11.90643,
+   "heading": 90,
+   "w": 0.012,
+   "d": 0.006,
+   "n": 45,
+   "party": true
+  }
+ ],
+ "parts": [
+  {
+   "name": "Alta Badia – Corvara & Colfosco",
+   "he": "אלטה בדיה – קורברה וקולפוסקו",
+   "lat": 46.5496,
+   "lon": 11.874,
+   "km": 7,
+   "also": [
+    "Alta Badia",
+    "Corvara",
+    "Colfosco",
+    "Kolfuschg",
+    "אלטה בדיה",
+    "קורברה",
+    "קולפוסקו",
+    "אלטה באדיה"
+   ]
+  },
+  {
+   "name": "Arabba – Porta Vescovo",
+   "he": "אראבה – פורטה וסקובו",
+   "lat": 46.49718,
+   "lon": 11.87409,
+   "km": 7,
+   "also": [
+    "Arabba",
+    "Livinallongo",
+    "Fodom",
+    "אראבה",
+    "ארבה"
+   ]
+  },
+  {
+   "name": "La Villa",
+   "he": "לה וילה",
+   "lat": 46.58175,
+   "lon": 11.89703,
+   "km": 5,
+   "also": [
+    "Stern",
+    "La Ila",
+    "Gran Risa",
+    "גראן ריזה"
+   ]
+  },
+  {
+   "name": "San Cassiano",
+   "he": "סן קסיאנו",
+   "lat": 46.57114,
+   "lon": 11.93209,
+   "km": 5,
+   "also": [
+    "St. Kassian",
+    "San Ciascian",
+    "Armentarola",
+    "ארמנטרולה"
+   ]
+  },
+  {
+   "name": "Marmolada – Malga Ciapela",
+   "he": "מרמולדה – מלגה צ'אפלה",
+   "lat": 46.435,
+   "lon": 11.89,
+   "km": 6,
+   "also": [
+    "Marmolada",
+    "Punta Rocca",
+    "מרמולדה",
+    "פונטה רוקה"
+   ]
+  },
+  {
+   "name": "Badia – La Crusc",
+   "he": "בדיה – לה קרוש",
+   "lat": 46.611,
+   "lon": 11.915,
+   "km": 5,
+   "also": [
+    "Abtei",
+    "Pedraces",
+    "Santa Croce",
+    "Heiligkreuz",
+    "פדראצ'ס",
+    "באדיה"
+   ]
+  }
+ ]
+}

@@ -99,12 +99,14 @@ internal class PlanetForest(private val planet: Planet, private val models: Plan
         val site = planet.sites[q.site]; val w = site.wood!!
         buf.clear()
         var n = 0
-        // the clumps of every second row and column come first, then those between them, then the rest
+        // one clump of every four (which one is left to chance, or the far woods would stand in rows) comes
+        // first, then the one across from it, then the rest
         for (pass in 0..2) {
             for (j in q.cj * SIDE until min(w.ny, (q.cj + 1) * SIDE)) for (i in q.ci * SIDE until min(w.nx, (q.ci + 1) * SIDE)) {
-                if ((if ((i or j) and 1 == 0) 0 else if ((i and j) and 1 == 1) 1 else 2) != pass || w.at(i, j) < DEEP || n >= MAX) continue
+                val turn = ((i and 1) or (j and 1 shl 1)) xor (hash(i shr 1, j shr 1, q.site + 3) and 3)
+                if ((if (turn == 0) 0 else if (turn == 3) 1 else 2) != pass || w.at(i, j) < DEEP || n >= MAX) continue
                 val h = hash(i, j, q.site)
-                plant(w.x0 + (i + 0.5f + ((h and 15) - 7.5f) * 0.03f) * w.cell, w.y0 + (j + 0.5f + ((h ushr 4 and 15) - 7.5f) * 0.03f) * w.cell, site, 0.047f, h)
+                plant(w.x0 + (i + 0.5f + ((h and 15) - 7.5f) * 0.046f) * w.cell, w.y0 + (j + 0.5f + ((h ushr 4 and 15) - 7.5f) * 0.046f) * w.cell, site, 0.047f, h)
                 n++
             }
             if (pass == 0) coarse[slot] = n else if (pass == 1) half[slot] = n

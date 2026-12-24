@@ -1,0 +1,110 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/alpe_cimbra.json).",
+ "houses": [
+  {
+   "name": "Parish church, Chiesa di Lavarone",
+   "church": true,
+   "lat": 45.9413,
+   "lon": 11.25113,
+   "wall": "#f3efe6",
+   "roofc": "#77736d",
+   "eaves": 9,
+   "pitch": 0.7,
+   "towers": [
+    {
+     "w": 4.5,
+     "h": 24,
+     "cap": "onion",
+     "caph": 9,
+     "capc": "#a5432f",
+     "lat": 45.9414,
+     "lon": 11.25123
+    }
+   ]
+  },
+  {
+   "name": "Hotel Luna Bianca, Folgaria",
+   "lat": 45.91719,
+   "lon": 11.16658,
+   "floors": 6,
+   "wall": "#ecd3c4",
+   "roof": "gable",
+   "roofc": "#8b8780",
+   "style": "balcony",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "Hotel Vittoria, Folgaria",
+   "lat": 45.91389,
+   "lon": 11.17753,
+   "floors": 6,
+   "wall": "#f0c419",
+   "roof": "hip",
+   "roofc": "#77736d",
+   "style": "render",
+   "tower": null,
+   "bays": 4
+  },
+  {
+   "name": "Grand Hotel Biancaneve, Costa",
+   "lat": 45.92018,
+   "lon": 11.18903,
+   "floors": 7,
+   "wall": "#f2eee4",
+   "roof": "gable",
+   "roofc": "#6a6661",
+   "style": "balcony",
+   "tower": null,
+   "bays": 8
+  },
+  {
+   "name": "Golf Hotel, Costa",
+   "lat": 45.91853,
+   "lon": 11.19197,
+   "floors": 5,
+   "wall": "#efe3c8",
+   "roof": "gable",
+   "roofc": "#b5744f",
+   "style": "balcony",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "Park Hotel Miramonti, Folgaria",
+   "lat": 45.91223,
+   "lon": 11.18024,
+   "floors": 6,
+   "wall": "#f4f1ea",
+   "roof": "gable",
+   "roofc": "#77736d",
+   "style": "balcony",
+   "tower": null,
+   "bays": 5
+  },
+  {
+   "name": "Kube, Fondo Grande",
+   "lat": 45.89293,
+   "lon": 11.19138,
+   "floors": 2,
+   "wall": "#5f4a39",
+   "roof": "flat",
+   "roofc": "#8b8780",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Ristorante Rivetta",
+   "lat": 45.9596,
+   "lon": 11.31308,
+   "floors": 2,
+   "wall": "#d08a4c",
+   "roof": "gable",
+   "roofc": "#8b8780",
+   "style": "render",
+   "tower": null,
+   "bays": 4
+  }
+ ]
+}

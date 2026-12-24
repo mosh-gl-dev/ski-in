@@ -1,0 +1,170 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/fr/out/sybelles.json); every point checked on the IGN aerial photo and against the IGN building outline",
+ "houses": [
+  {
+   "name": "Vostok, Le Corbier",
+   "lat": 45.239,
+   "lon": 6.26948,
+   "floors": 20,
+   "wall": "#7a4a36",
+   "roof": "flat",
+   "roofc": "#a09a90",
+   "style": "balcony",
+   "tower": null,
+   "bays": 8
+  },
+  {
+   "name": "Soyouz, Le Corbier",
+   "lat": 45.23887,
+   "lon": 6.27043,
+   "floors": 20,
+   "wall": "#6c5245",
+   "roof": "flat",
+   "roofc": "#8f8a82",
+   "style": "balcony",
+   "tower": null,
+   "bays": 8
+  },
+  {
+   "name": "Third tower of Le Corbier",
+   "lat": 45.23879,
+   "lon": 6.27144,
+   "floors": 20,
+   "wall": "#7a4a36",
+   "roof": "flat",
+   "roofc": "#b5b0a6",
+   "style": "balcony",
+   "tower": null,
+   "bays": 8
+  },
+  {
+   "name": "Lunik Orion, Le Corbier",
+   "lat": 45.23799,
+   "lon": 6.27227,
+   "floors": 21,
+   "wall": "#6c4a3c",
+   "roof": "flat",
+   "roofc": "#a09a90",
+   "style": "balcony",
+   "tower": null,
+   "bays": 8
+  },
+  {
+   "name": "Galaxie, the long gallery of Le Corbier",
+   "lat": 45.24031,
+   "lon": 6.26857,
+   "floors": 6,
+   "wall": "#8b4a2f",
+   "roof": "flat",
+   "roofc": "#a29d94",
+   "style": "balcony",
+   "tower": null,
+   "bays": 22
+  },
+  {
+   "name": "Long block of the front de neige (north-west), La Toussuire",
+   "lat": 45.25535,
+   "lon": 6.25796,
+   "floors": 5,
+   "wall": "#e0ded6",
+   "roof": "flat",
+   "roofc": "#a8a49b",
+   "style": "balcony",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "Long block of the front de neige (south-east), La Toussuire",
+   "lat": 45.25437,
+   "lon": 6.25997,
+   "floors": 6,
+   "wall": "#dcc39a",
+   "roof": "flat",
+   "roofc": "#a8a49b",
+   "style": "balcony",
+   "tower": null,
+   "bays": 10
+  },
+  {
+   "name": "White tower 1, La Toussuire",
+   "lat": 45.25352,
+   "lon": 6.25747,
+   "floors": 8,
+   "wall": "#e6e4de",
+   "roof": "flat",
+   "roofc": "#bdb9b0",
+   "style": "balcony",
+   "tower": null,
+   "bays": 4
+  },
+  {
+   "name": "White tower 2, La Toussuire",
+   "lat": 45.2535,
+   "lon": 6.25837,
+   "floors": 8,
+   "wall": "#e6e4de",
+   "roof": "flat",
+   "roofc": "#bdb9b0",
+   "style": "balcony",
+   "tower": null,
+   "bays": 4
+  },
+  {
+   "name": "Résidence du Goléon, La Toussuire",
+   "lat": 45.25301,
+   "lon": 6.25764,
+   "floors": 8,
+   "wall": "#e6e4de",
+   "roof": "flat",
+   "roofc": "#bdb9b0",
+   "style": "balcony",
+   "tower": null,
+   "bays": 4
+  },
+  {
+   "name": "Hôtel Les Airelles, La Toussuire",
+   "lat": 45.25565,
+   "lon": 6.25662,
+   "floors": 5,
+   "wall": "#a8652f",
+   "roof": "gable",
+   "roofc": "#8f959b",
+   "style": "balcony",
+   "tower": null,
+   "bays": 6
+  },
+  {
+   "name": "Maison du Tourisme, Saint-Sorlin-d'Arves",
+   "lat": 45.22131,
+   "lon": 6.2297,
+   "floors": 3,
+   "wall": "#a5683f",
+   "roof": "gable",
+   "roofc": "#8f959b",
+   "style": "timber",
+   "tower": null,
+   "bays": 4
+  },
+  {
+   "name": "Église Saint-Saturnin, Saint-Sorlin-d'Arves",
+   "church": true,
+   "lat": 45.22054,
+   "lon": 6.2379,
+   "wall": "#b3a588",
+   "roofc": "#a9aeb2",
+   "eaves": 6,
+   "pitch": 0.95,
+   "towers": [
+    {
+     "w": 4,
+     "h": 13,
+     "cap": "pyramid",
+     "caph": 5,
+     "capc": "#9aa0a4",
+     "lat": 45.22059,
+     "lon": 6.23791
+    }
+   ]
+  }
+ ]
+}

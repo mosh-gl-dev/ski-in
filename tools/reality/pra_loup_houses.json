@@ -1,0 +1,71 @@
+{
+ "_about": "Facades seen on photos. Sources: data-sources/research/fr/out/pra_loup.json",
+ "houses": [
+  {
+   "name": "Hôtel Marmotel",
+   "lat": 44.3699,
+   "lon": 6.59964,
+   "floors": 4,
+   "wall": "#5f4836",
+   "roof": "gable",
+   "roofc": "#56606b",
+   "style": "timber",
+   "bays": 0
+  },
+  {
+   "name": "Hôtel Les Bergers",
+   "lat": 44.37024,
+   "lon": 6.60543,
+   "floors": 5,
+   "wall": "#e9dcba",
+   "roof": "gable",
+   "roofc": "#8b9396",
+   "style": "balcony",
+   "bays": 0
+  },
+  {
+   "name": "Voile des Neiges",
+   "lat": 44.37096,
+   "lon": 6.60104,
+   "floors": 12,
+   "wall": "#e8e5dc",
+   "roof": "gable",
+   "roofc": "#8f9295",
+   "style": "balcony",
+   "bays": 0
+  },
+  {
+   "name": "Le Chamois (Le Coq Noir)",
+   "lat": 44.36945,
+   "lon": 6.60063,
+   "floors": 5,
+   "wall": "#f1ecdd",
+   "roof": "flat",
+   "roofc": "#8f9295",
+   "style": "balcony",
+   "bays": 0
+  },
+  {
+   "name": "La Foux, Le Centre (clock tower)",
+   "lat": 44.28974,
+   "lon": 6.56926,
+   "floors": 3,
+   "wall": "#8a5e3c",
+   "roof": "gable",
+   "roofc": "#84807a",
+   "style": "timber",
+   "bays": 0
+  },
+  {
+   "name": "Costebelle, restaurant on the pistes",
+   "lat": 44.36018,
+   "lon": 6.5863,
+   "floors": 2,
+   "wall": "#33302d",
+   "roof": "gable",
+   "roofc": "#6b7074",
+   "style": "timber",
+   "bays": 0
+  }
+ ]
+}

@@ -1,0 +1,264 @@
+{
+ "_about": "Les Karellis and Albiez-Montrond: what was seen on photos, on the aerial and in the news. Sources: data-sources/research/fr/out/karellis.json",
+ "lifts": {
+  "Chaudannes": {
+   "he": "שודאן",
+   "kind": "chair",
+   "seats": 4,
+   "station": [
+    "stationHood",
+    "#e4e6e6"
+   ]
+  },
+  "Crêt de l'Âne": {
+   "he": "קרה דה ל'אן"
+  },
+  "Vinouve": {
+   "he": "וינוב",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#b8793c"
+   ]
+  },
+  "Grand Loup": {
+   "he": "גראן לו"
+  },
+  "Arpons": {
+   "he": "ארפון",
+   "station": [
+    "stationHood",
+    "#e6e8e8"
+   ]
+  },
+  "Tête d'Albiez 1": {
+   "he": "טט ד'אלבייה 1"
+  },
+  "Tête d'Albiez 2": {
+   "he": "טט ד'אלבייה 2"
+  },
+  "Plan du Four": {
+   "he": "פלאן דו פור",
+   "station": [
+    "stationHood",
+    "#33373a"
+   ]
+  },
+  "Loup": {
+   "he": "לו"
+  },
+  "Aplanes": {
+   "he": "אפלאן"
+  },
+  "Fontagnoux": {
+   "he": "פונטאניו",
+   "kind": "chair",
+   "seats": 4,
+   "station": [
+    "stationHood",
+    "#e6e8e8"
+   ]
+  },
+  "Plagne": {
+   "he": "פלאן"
+  },
+  "Casse Massion": {
+   "he": "קאס מאסיון"
+  },
+  "Échaux": {
+   "he": "אשו",
+   "seats": 4,
+   "station": [
+    "stationHood",
+    "#e6e8e8"
+   ]
+  },
+  "Albanne": {
+   "he": "אלבאן"
+  },
+  "Châtel": {
+   "he": "שאטל"
+  },
+  "Polytre": {
+   "he": "פוליטר"
+  },
+  "Loix": {
+   "he": "לואה"
+  },
+  "Granges": {
+   "he": "גראנז'",
+   "kind": "chair",
+   "seats": 2
+  },
+  "Jardin d'Enfants": {
+   "he": "גן הילדים"
+  }
+ },
+ "walls": [
+  "#8f4a2d",
+  "#e2d6c0",
+  "#7a3f28",
+  "#a9693c",
+  "#b9a88c",
+  "#8a5f42"
+ ],
+ "roofs": [
+  "#7b7f83",
+  "#93979a",
+  "#9a5f4a",
+  "#6b6560"
+ ],
+ "palettes": [
+  {
+   "name": "Les Karellis",
+   "lat": 45.2284,
+   "lon": 6.404,
+   "km": 0.4,
+   "walls": [
+    "#7a3f28",
+    "#8f4a2d",
+    "#a55a35",
+    "#5f3323",
+    "#b9b5ab"
+   ],
+   "roofs": [
+    "#9a5f4a",
+    "#8f948c",
+    "#a9a59a",
+    "#7c7f7e"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Albiez-Montrond",
+   "lat": 45.219,
+   "lon": 6.342,
+   "km": 0.6,
+   "walls": [
+    "#e2d6c0",
+    "#d9b3a0",
+    "#8a5f42",
+    "#b9a88c",
+    "#6f4a34"
+   ],
+   "roofs": [
+    "#7b7f83",
+    "#93979a",
+    "#6b6560"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Le Mollard",
+   "lat": 45.2081,
+   "lon": 6.335,
+   "km": 0.5,
+   "walls": [
+    "#a9693c",
+    "#8a5433",
+    "#c2854f",
+    "#d8ccb6"
+   ],
+   "roofs": [
+    "#6f747a",
+    "#8b9094",
+    "#5f6468"
+   ],
+   "style": "timber"
+  }
+ ],
+ "places": [
+  {
+   "name": "Les Karellis",
+   "he": "לה קרליס 1600",
+   "kind": "village",
+   "lat": 45.22813,
+   "lon": 6.40418
+  },
+  {
+   "name": "Office de Tourisme des Karellis",
+   "he": "לשכת התיירות · הבניין המעוגל",
+   "kind": "landmark",
+   "lat": 45.22801,
+   "lon": 6.40512
+  },
+  {
+   "name": "Albiez-Montrond",
+   "he": "אלבייה מונרון",
+   "kind": "village",
+   "lat": 45.2185,
+   "lon": 6.342
+  },
+  {
+   "name": "Le Mollard",
+   "he": "לה מולאר",
+   "kind": "village",
+   "lat": 45.20814,
+   "lon": 6.33571
+  },
+  {
+   "name": "Col du Mollard",
+   "he": "קול דו מולאר",
+   "kind": "landmark",
+   "lat": 45.21042,
+   "lon": 6.33709
+  },
+  {
+   "name": "Albanne",
+   "he": "אלבאן",
+   "kind": "village",
+   "lat": 45.20731,
+   "lon": 6.41983
+  },
+  {
+   "name": "Pointe des Chaudannes",
+   "he": "פואנט דה שודאן 2520",
+   "kind": "peak",
+   "lat": 45.20574,
+   "lon": 6.38569
+  },
+  {
+   "name": "Tête d'Albiez le Vieux",
+   "he": "טט ד'אלבייה לה וייה",
+   "kind": "peak",
+   "lat": 45.21321,
+   "lon": 6.38395
+  },
+  {
+   "name": "Casse Massion, le sommet",
+   "he": "פסגת קאס מאסיון",
+   "kind": "peak",
+   "lat": 45.22008,
+   "lon": 6.37946
+  },
+  {
+   "name": "Pointe d'Emy",
+   "he": "פואנט ד'אמי",
+   "kind": "peak",
+   "lat": 45.19269,
+   "lon": 6.3683
+  },
+  {
+   "name": "Col d'Albanne",
+   "he": "קול ד'אלבאן",
+   "kind": "landmark",
+   "lat": 45.19716,
+   "lon": 6.37701
+  },
+  {
+   "name": "Lac de Pramol",
+   "he": "אגם פראמול",
+   "kind": "landmark",
+   "lat": 45.21573,
+   "lon": 6.41569
+  }
+ ],
+ "he": {
+  "Les Karellis": "לה קרליס",
+  "Albiez-Montrond": "אלבייה מונרון",
+  "Albanne": "אלבאן",
+  "Montricher-Albanne": "מונרישה אלבאן",
+  "Le Mollard": "לה מולאר"
+ }
+}

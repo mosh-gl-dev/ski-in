@@ -1,11 +1,901 @@
 {
- "_about": "Places no lift reaches that belong to a space all the same: the ground, houses and roads round them are real too (lat, lon, km = radius). Read by tools/site_reality.py besides the towns of <key>.json.",
- "chamonix": [{"name": "Mont Blanc", "lat": 45.8326, "lon": 6.8652, "km": 1.2}],
- "serre_chevalier": [{"name": "Briançon, cité Vauban", "lat": 44.8996, "lon": 6.6460, "km": 0.8}],
- "deux_alpes": [{"name": "La Meije", "lat": 45.0047, "lon": 6.3086, "km": 1.0}],
- "gavarnie": [{"name": "Cirque de Gavarnie", "lat": 42.6975, "lon": -0.0080, "km": 1.5}],
- "hautes_vosges": [{"name": "Gérardmer", "lat": 48.0700, "lon": 6.8700, "km": 1.0}, {"name": "Lac de Gérardmer", "lat": 48.0655, "lon": 6.8530, "km": 0.9}],
- "neiges_catalanes": [{"name": "Mont-Louis", "lat": 42.5095, "lon": 2.1205, "km": 0.5}],
- "sancy": [{"name": "Le Mont-Dore", "lat": 45.5760, "lon": 2.8090, "km": 0.6}],
- "grand_massif": [{"name": "Samoëns", "lat": 46.0835, "lon": 6.7265, "km": 0.7}]
+ "_about": "Places no lift reaches that belong to a space all the same: the ground, houses and roads round them are real too (lat, lon, km = radius). \"peak\" = a famous mountain and its height in metres (positions from OpenStreetMap): it stands whole beside the space. Read by tools/site_reality.py besides the towns of <key>.json.",
+ "chamonix": [
+  {
+   "name": "Mont Blanc",
+   "lat": 45.8326,
+   "lon": 6.8652,
+   "km": 1.2
+  },
+  {
+   "name": "Aiguille Verte",
+   "lat": 45.93459,
+   "lon": 6.97002,
+   "km": 0.7,
+   "peak": 4121
+  },
+  {
+   "name": "Dent du Géant",
+   "lat": 45.8619,
+   "lon": 6.9519,
+   "km": 0.5,
+   "peak": 4013
+  },
+  {
+   "name": "Grandes Jorasses",
+   "lat": 45.86816,
+   "lon": 6.98898,
+   "km": 0.8,
+   "peak": 4208
+  },
+  {
+   "name": "Aiguille d'Argentière",
+   "lat": 45.95972,
+   "lon": 7.02021,
+   "km": 0.7,
+   "peak": 3901
+  }
+ ],
+ "serre_chevalier": [
+  {
+   "name": "Briançon, cité Vauban",
+   "lat": 44.8996,
+   "lon": 6.646,
+   "km": 0.8
+  }
+ ],
+ "deux_alpes": [
+  {
+   "name": "La Meije",
+   "lat": 45.0047,
+   "lon": 6.3086,
+   "km": 1.0
+  }
+ ],
+ "gavarnie": [
+  {
+   "name": "Cirque de Gavarnie",
+   "lat": 42.6975,
+   "lon": -0.008,
+   "km": 1.5
+  }
+ ],
+ "hautes_vosges": [
+  {
+   "name": "Gérardmer",
+   "lat": 48.07,
+   "lon": 6.87,
+   "km": 1.0
+  },
+  {
+   "name": "Lac de Gérardmer",
+   "lat": 48.0655,
+   "lon": 6.853,
+   "km": 0.9
+  }
+ ],
+ "neiges_catalanes": [
+  {
+   "name": "Mont-Louis",
+   "lat": 42.5095,
+   "lon": 2.1205,
+   "km": 0.5
+  }
+ ],
+ "sancy": [
+  {
+   "name": "Le Mont-Dore",
+   "lat": 45.576,
+   "lon": 2.809,
+   "km": 0.6
+  }
+ ],
+ "grand_massif": [
+  {
+   "name": "Samoëns",
+   "lat": 46.0835,
+   "lon": 6.7265,
+   "km": 0.7
+  }
+ ],
+ "matterhorn": [
+  {
+   "name": "Matterhorn",
+   "lat": 45.97643,
+   "lon": 7.6586,
+   "km": 1.2,
+   "peak": 4478
+  },
+  {
+   "name": "Breithorn",
+   "lat": 45.94101,
+   "lon": 7.74773,
+   "km": 0.7,
+   "peak": 4164
+  }
+ ],
+ "monterosa": [
+  {
+   "name": "Dufourspitze",
+   "lat": 45.93692,
+   "lon": 7.86676,
+   "km": 0.9,
+   "peak": 4634
+  },
+  {
+   "name": "Lyskamm",
+   "lat": 45.92248,
+   "lon": 7.83559,
+   "km": 0.8,
+   "peak": 4527
+  }
+ ],
+ "courmayeur": [
+  {
+   "name": "Monte Bianco",
+   "lat": 45.83271,
+   "lon": 6.86517,
+   "km": 1.0,
+   "peak": 4807
+  },
+  {
+   "name": "Grandes Jorasses",
+   "lat": 45.86816,
+   "lon": 6.98898,
+   "km": 0.8,
+   "peak": 4208
+  },
+  {
+   "name": "Dente del Gigante",
+   "lat": 45.8619,
+   "lon": 6.9519,
+   "km": 0.5,
+   "peak": 4013
+  },
+  {
+   "name": "Aiguille Noire de Peuterey",
+   "lat": 45.81518,
+   "lon": 6.8934,
+   "km": 0.6,
+   "peak": 3772
+  }
+ ],
+ "dolomiti": [
+  {
+   "name": "Civetta",
+   "lat": 46.38013,
+   "lon": 12.05335,
+   "km": 0.8,
+   "peak": 3220
+  },
+  {
+   "name": "Pelmo",
+   "lat": 46.41998,
+   "lon": 12.13473,
+   "km": 0.9,
+   "peak": 3172
+  },
+  {
+   "name": "Antelao",
+   "lat": 46.45189,
+   "lon": 12.2618,
+   "km": 0.8,
+   "peak": 3264
+  },
+  {
+   "name": "Latemar",
+   "lat": 46.38107,
+   "lon": 11.57504,
+   "km": 0.8,
+   "peak": 2842
+  },
+  {
+   "name": "Sass Rigais",
+   "lat": 46.60929,
+   "lon": 11.76682,
+   "km": 0.8,
+   "peak": 3025
+  },
+  {
+   "name": "Cunturines",
+   "lat": 46.5757,
+   "lon": 11.97777,
+   "km": 0.6,
+   "peak": 3064
+  },
+  {
+   "name": "Schlern",
+   "lat": 46.51183,
+   "lon": 11.57489,
+   "km": 0.6,
+   "peak": 2568
+  }
+ ],
+ "val_di_fiemme": [
+  {
+   "name": "Cimon della Pala",
+   "lat": 46.28491,
+   "lon": 11.82397,
+   "km": 0.8,
+   "peak": 3184
+  },
+  {
+   "name": "Pala di San Martino",
+   "lat": 46.25375,
+   "lon": 11.85032,
+   "km": 0.8,
+   "peak": 2982
+  }
+ ],
+ "campiglio": [
+  {
+   "name": "Cima Brenta",
+   "lat": 46.17966,
+   "lon": 10.90011,
+   "km": 0.8,
+   "peak": 3151
+  },
+  {
+   "name": "Cima Tosa",
+   "lat": 46.15652,
+   "lon": 10.87113,
+   "km": 0.7,
+   "peak": 3136
+  }
+ ],
+ "tonale": [
+  {
+   "name": "Presanella",
+   "lat": 46.21993,
+   "lon": 10.66412,
+   "km": 0.8,
+   "peak": 3557
+  }
+ ],
+ "bormio": [
+  {
+   "name": "Cima de' Piazzi",
+   "lat": 46.41696,
+   "lon": 10.28509,
+   "km": 0.7,
+   "peak": 3439
+  }
+ ],
+ "ortler": [
+  {
+   "name": "Ortler",
+   "lat": 46.5091,
+   "lon": 10.54493,
+   "km": 1.0,
+   "peak": 3905
+  },
+  {
+   "name": "Königspitze",
+   "lat": 46.4787,
+   "lon": 10.56849,
+   "km": 0.8,
+   "peak": 3851
+  },
+  {
+   "name": "Monte Cevedale",
+   "lat": 46.44365,
+   "lon": 10.61659,
+   "km": 0.7,
+   "peak": 3769
+  }
+ ],
+ "schnalstal": [
+  {
+   "name": "Weißkugel",
+   "lat": 46.79783,
+   "lon": 10.72607,
+   "km": 0.7,
+   "peak": 3738
+  },
+  {
+   "name": "Similaun",
+   "lat": 46.76368,
+   "lon": 10.88065,
+   "km": 0.6,
+   "peak": 3597
+  }
+ ],
+ "kanin": [
+  {
+   "name": "Monte Canin",
+   "lat": 46.36015,
+   "lon": 13.43903,
+   "km": 0.6,
+   "peak": 2587
+  },
+  {
+   "name": "Jôf di Montasio",
+   "lat": 46.43573,
+   "lon": 13.43392,
+   "km": 0.7,
+   "peak": 2754
+  }
+ ],
+ "majella": [
+  {
+   "name": "Monte Amaro",
+   "lat": 42.0864,
+   "lon": 14.0858,
+   "km": 0.8,
+   "peak": 2793
+  }
+ ],
+ "valmalenco": [
+  {
+   "name": "Pizzo Bernina",
+   "lat": 46.38243,
+   "lon": 9.90805,
+   "km": 0.8,
+   "peak": 4049
+  },
+  {
+   "name": "Monte Disgrazia",
+   "lat": 46.26954,
+   "lon": 9.74962,
+   "km": 0.7,
+   "peak": 3678
+  }
+ ],
+ "puy_saint_vincent": [
+  {
+   "name": "Mont Pelvoux",
+   "lat": 44.89728,
+   "lon": 6.39595,
+   "km": 0.8,
+   "peak": 3943
+  },
+  {
+   "name": "Ailefroide",
+   "lat": 44.8847,
+   "lon": 6.35595,
+   "km": 0.7,
+   "peak": 3953
+  },
+  {
+   "name": "Barre des Écrins",
+   "lat": 44.92216,
+   "lon": 6.35955,
+   "km": 1.0,
+   "peak": 4102
+  }
+ ],
+ "tignes_val_disere": [
+  {
+   "name": "Grande Casse",
+   "lat": 45.40514,
+   "lon": 6.82756,
+   "km": 0.9,
+   "peak": 3855
+  },
+  {
+   "name": "Grande Motte",
+   "lat": 45.41079,
+   "lon": 6.86988,
+   "km": 0.8,
+   "peak": 3653
+  }
+ ],
+ "paradiski": [
+  {
+   "name": "Mont Pourri",
+   "lat": 45.52812,
+   "lon": 6.8601,
+   "km": 0.8,
+   "peak": 3779
+  }
+ ],
+ "pralognan": [
+  {
+   "name": "Grand Bec",
+   "lat": 45.42339,
+   "lon": 6.75272,
+   "km": 0.6,
+   "peak": 3399
+  }
+ ],
+ "areches": [
+  {
+   "name": "Pierra Menta",
+   "lat": 45.63801,
+   "lon": 6.65138,
+   "km": 0.6,
+   "peak": 2714
+  }
+ ],
+ "cauterets": [
+  {
+   "name": "Vignemale",
+   "lat": 42.77394,
+   "lon": -0.14734,
+   "km": 1.0,
+   "peak": 3298
+  }
+ ],
+ "devoluy": [
+  {
+   "name": "Pic de Bure",
+   "lat": 44.62666,
+   "lon": 5.93508,
+   "km": 0.9,
+   "peak": 2709
+  }
+ ],
+ "pitztal": [
+  {
+   "name": "Wildspitze",
+   "lat": 46.88524,
+   "lon": 10.86728,
+   "km": 1.0,
+   "peak": 3768
+  }
+ ],
+ "d4641fa6bcc1": [
+  {
+   "name": "Hochkönig",
+   "lat": 47.42033,
+   "lon": 13.06245,
+   "km": 1.1,
+   "peak": 2941
+  }
+ ],
+ "stubai": [
+  {
+   "name": "Zuckerhütl",
+   "lat": 46.96431,
+   "lon": 11.1538,
+   "km": 0.8,
+   "peak": 3508
+  }
+ ],
+ "10591c192f6f": [
+  {
+   "name": "Grimming",
+   "lat": 47.52069,
+   "lon": 14.01711,
+   "km": 1.0,
+   "peak": 2351
+  }
+ ],
+ "skiwelt": [
+  {
+   "name": "Ellmauer Halt",
+   "lat": 47.56164,
+   "lon": 12.30253,
+   "km": 1.3,
+   "peak": 2342
+  },
+  {
+   "name": "Treffauer",
+   "lat": 47.55535,
+   "lon": 12.29148,
+   "km": 0.7,
+   "peak": 2304
+  },
+  {
+   "name": "Ackerlspitze",
+   "lat": 47.55913,
+   "lon": 12.34719,
+   "km": 0.7,
+   "peak": 2329
+  }
+ ],
+ "8093300ea347": [
+  {
+   "name": "Serles",
+   "lat": 47.12396,
+   "lon": 11.38135,
+   "km": 0.7,
+   "peak": 2717
+  }
+ ],
+ "drei_zinnen": [
+  {
+   "name": "Tre Cime di Lavaredo",
+   "lat": 46.61944,
+   "lon": 12.30254,
+   "km": 1.0,
+   "peak": 2999
+  },
+  {
+   "name": "Croda dei Toni",
+   "lat": 46.61912,
+   "lon": 12.35988,
+   "km": 0.6,
+   "peak": 3094
+  },
+  {
+   "name": "Rocca dei Baranci",
+   "lat": 46.68875,
+   "lon": 12.27781,
+   "km": 0.6,
+   "peak": 2966
+  }
+ ],
+ "pila": [
+  {
+   "name": "Grivola",
+   "lat": 45.596,
+   "lon": 7.25744,
+   "km": 0.7,
+   "peak": 3969
+  }
+ ],
+ "aravis": [
+  {
+   "name": "Pointe Percée",
+   "lat": 45.95576,
+   "lon": 6.55595,
+   "km": 0.7,
+   "peak": 2750
+  }
+ ],
+ "gourette": [
+  {
+   "name": "Pic du Midi d'Ossau",
+   "lat": 42.843,
+   "lon": -0.43806,
+   "km": 0.9,
+   "peak": 2884
+  }
+ ],
+ "gresse": [
+  {
+   "name": "Mont Aiguille",
+   "lat": 44.84179,
+   "lon": 5.55222,
+   "km": 0.7,
+   "peak": 2087
+  }
+ ],
+ "chartreuse": [
+  {
+   "name": "Chamechaude",
+   "lat": 45.28768,
+   "lon": 5.78815,
+   "km": 0.7,
+   "peak": 2082
+  }
+ ],
+ "valloire": [
+  {
+   "name": "Aiguilles d'Arves",
+   "lat": 45.12306,
+   "lon": 6.33444,
+   "km": 0.9,
+   "peak": 3514
+  }
+ ],
+ "6eec964375fe": [
+  {
+   "name": "Großglockner",
+   "lat": 47.07455,
+   "lon": 12.69388,
+   "km": 1.3,
+   "peak": 3798
+  }
+ ],
+ "3cb44cd361ea": [
+  {
+   "name": "Bischofsmütze",
+   "lat": 47.49387,
+   "lon": 13.51113,
+   "km": 0.7,
+   "peak": 2458
+  }
+ ],
+ "e42feb23be32": [
+  {
+   "name": "Zimba",
+   "lat": 47.09136,
+   "lon": 9.7889,
+   "km": 0.7,
+   "peak": 2643
+  },
+  {
+   "name": "Drusenfluh",
+   "lat": 47.02905,
+   "lon": 9.80166,
+   "km": 0.7,
+   "peak": 2827
+  },
+  {
+   "name": "Großer Turm",
+   "lat": 47.02465,
+   "lon": 9.80987,
+   "km": 0.7,
+   "peak": 2830
+  },
+  {
+   "name": "Sulzfluh",
+   "lat": 47.01267,
+   "lon": 9.83969,
+   "km": 0.7,
+   "peak": 2818
+  }
+ ],
+ "portes_du_soleil": [
+  {
+   "name": "Dents du Midi",
+   "lat": 46.1611,
+   "lon": 6.9233,
+   "km": 1.1,
+   "peak": 3257
+  }
+ ],
+ "6489d3f8e72b": [
+  {
+   "name": "Schneeberg",
+   "lat": 47.7669,
+   "lon": 15.8044,
+   "km": 1.0,
+   "peak": 2076
+  }
+ ],
+ "18e8f522e2c5": [
+  {
+   "name": "Zugspitze",
+   "lat": 47.42121,
+   "lon": 10.9863,
+   "km": 1.0,
+   "peak": 2962
+  },
+  {
+   "name": "Sonnenspitze",
+   "lat": 47.36825,
+   "lon": 10.92191,
+   "km": 0.7,
+   "peak": 2411
+  }
+ ],
+ "reschen": [
+  {
+   "name": "Graun – Curon",
+   "lat": 46.808,
+   "lon": 10.544,
+   "km": 1.0
+  }
+ ],
+ "909d5fa1f3eb": [
+  {
+   "name": "Elbrus (west)",
+   "lat": 43.35241,
+   "lon": 42.43784,
+   "km": 1.1,
+   "peak": 5642
+  },
+  {
+   "name": "Elbrus (east)",
+   "lat": 43.34679,
+   "lon": 42.4539,
+   "km": 0.9,
+   "peak": 5621
+  },
+  {
+   "name": "Donguz-Orun",
+   "lat": 43.19481,
+   "lon": 42.51455,
+   "km": 0.8,
+   "peak": 4454
+  },
+  {
+   "name": "Terskol",
+   "lat": 43.2572,
+   "lon": 42.514,
+   "km": 0.5
+  }
+ ],
+ "gudauri": [
+  {
+   "name": "Kazbek",
+   "lat": 42.69694,
+   "lon": 44.51811,
+   "km": 1.1,
+   "peak": 5054
+  },
+  {
+   "name": "Gergeti Trinity Church",
+   "lat": 42.66236,
+   "lon": 44.62031,
+   "km": 0.4
+  },
+  {
+   "name": "Stepantsminda",
+   "lat": 42.6575,
+   "lon": 44.6405,
+   "km": 0.6
+  }
+ ],
+ "66a87a292b88": [
+  {
+   "name": "Tetnuldi",
+   "lat": 43.03067,
+   "lon": 42.99329,
+   "km": 0.9,
+   "peak": 4858
+  },
+  {
+   "name": "Ushba (south)",
+   "lat": 43.12429,
+   "lon": 42.65856,
+   "km": 0.6,
+   "peak": 4710
+  },
+  {
+   "name": "Ushba (north)",
+   "lat": 43.12768,
+   "lon": 42.66481,
+   "km": 0.6,
+   "peak": 4697
+  },
+  {
+   "name": "Mestia",
+   "lat": 43.0455,
+   "lon": 42.7275,
+   "km": 0.8
+  }
+ ],
+ "3f3d685178a3": [
+  {
+   "name": "Dombay-Ulgen",
+   "lat": 43.2439,
+   "lon": 41.72577,
+   "km": 0.8,
+   "peak": 4046
+  },
+  {
+   "name": "Belalakaya",
+   "lat": 43.26485,
+   "lon": 41.58245,
+   "km": 0.6,
+   "peak": 3861
+  }
+ ],
+ "6d311008118e": [
+  {
+   "name": "Shahdag",
+   "lat": 41.27067,
+   "lon": 48.00972,
+   "km": 0.9,
+   "peak": 4243
+  }
+ ],
+ "45b8ade0781e": [
+  {
+   "name": "Qurnat as Sawda",
+   "lat": 34.30128,
+   "lon": 36.11513,
+   "km": 0.8,
+   "peak": 3088
+  }
+ ],
+ "033ab94c9e44": [
+  {
+   "name": "Majdal Shams",
+   "lat": 33.2697,
+   "lon": 35.7706,
+   "km": 0.9
+  },
+  {
+   "name": "Neve Ativ",
+   "lat": 33.2625,
+   "lon": 35.7411,
+   "km": 0.4
+  },
+  {
+   "name": "Nimrod Fortress",
+   "lat": 33.2527,
+   "lon": 35.7146,
+   "km": 0.4
+  },
+  {
+   "name": "Birkat Ram",
+   "lat": 33.2325,
+   "lon": 35.7665,
+   "km": 0.6
+  }
+ ],
+ "4e8e449f21d9": [
+  {
+   "name": "Erciyes",
+   "lat": 38.53195,
+   "lon": 35.44895,
+   "km": 1.0,
+   "peak": 3917
+  }
+ ],
+ "e0afb9cb68cb": [
+  {
+   "name": "Davraz",
+   "lat": 37.75458,
+   "lon": 30.72514,
+   "km": 0.7,
+   "peak": 2637
+  }
+ ],
+ "5ba6c51fb3aa": [
+  {
+   "name": "Uludağ",
+   "lat": 40.07053,
+   "lon": 29.22201,
+   "km": 0.6,
+   "peak": 2543
+  }
+ ],
+ "kaprun": [
+  {
+   "name": "Großes Wiesbachhorn",
+   "lat": 47.1567,
+   "lon": 12.75495,
+   "km": 0.7,
+   "peak": 3564
+  }
+ ],
+ "krippenstein": [
+  {
+   "name": "Hoher Dachstein",
+   "lat": 47.47519,
+   "lon": 13.60567,
+   "km": 0.7,
+   "peak": 2995
+  }
+ ],
+ "hintertux": [
+  {
+   "name": "Olperer",
+   "lat": 47.05331,
+   "lon": 11.65872,
+   "km": 0.7,
+   "peak": 3476
+  }
+ ],
+ "e134e01100f5": [
+  {
+   "name": "Schesaplana",
+   "lat": 47.05385,
+   "lon": 9.70736,
+   "km": 0.7,
+   "peak": 2965
+  }
+ ],
+ "arlberg": [
+  {
+   "name": "Patteriol",
+   "lat": 47.04411,
+   "lon": 10.18762,
+   "km": 0.7,
+   "peak": 3056
+  }
+ ],
+ "aff0f1bf1c24": [
+  {
+   "name": "Schlicker Seespitze",
+   "lat": 47.14529,
+   "lon": 11.27297,
+   "km": 0.7,
+   "peak": 2808
+  }
+ ],
+ "zillertalarena": [
+  {
+   "name": "Wildgerlosspitze",
+   "lat": 47.14405,
+   "lon": 12.09811,
+   "km": 0.7,
+   "peak": 3280
+  }
+ ],
+ "cb4d0da1c50a": [
+  {
+   "name": "Widderstein",
+   "lat": 47.28477,
+   "lon": 10.12932,
+   "km": 0.7,
+   "peak": 2533
+  }
+ ]
 }

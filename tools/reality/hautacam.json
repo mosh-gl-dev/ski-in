@@ -1,0 +1,105 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/fr/out/hautacam.json",
+ "lifts": {
+  "Isaby": {
+   "he": "איזבי"
+  },
+  "Cardouet": {
+   "he": "קרדואה"
+  },
+  "Tramassel": {
+   "he": "טרמסל"
+  },
+  "Trois Seigneurs": {
+   "he": "טרואה סניור",
+   "state": "closed"
+  },
+  "Naouit 1": {
+   "he": "נאווי 1",
+   "state": "closed"
+  },
+  "Naouit 2": {
+   "he": "נאווי 2",
+   "state": "closed"
+  },
+  "Espace Ludique": {
+   "he": "מסוע המתחילים"
+  }
+ },
+ "new_lifts": [
+  {
+   "name": "Isaby",
+   "he": "איזבי",
+   "kind": "drag",
+   "a": [
+    42.97191,
+    -0.00758
+   ],
+   "b": [
+    42.97118,
+    -0.0032
+   ]
+  }
+ ],
+ "walls": [
+  "#b98a5a",
+  "#cfc4b0",
+  "#8f6a48",
+  "#d9d2c4",
+  "#7b756c"
+ ],
+ "roofs": [
+  "#3f444d",
+  "#4c525c",
+  "#5a6069"
+ ],
+ "places": [
+  {
+   "name": "Hautacam 1520",
+   "he": "אוטאקאם 1520",
+   "kind": "village",
+   "lat": 42.972077,
+   "lon": -0.007272
+  },
+  {
+   "name": "Mountain Luge",
+   "he": "מאונטיין לוז'",
+   "kind": "landmark",
+   "lat": 42.971821,
+   "lon": -0.006085
+  },
+  {
+   "name": "Le Tramassel",
+   "he": "לה טרמסל",
+   "kind": "food",
+   "lat": 42.972716,
+   "lon": -0.00346
+  },
+  {
+   "name": "Col de Tramassel",
+   "he": "מעבר טרמסל 1615 – טור דה פראנס",
+   "kind": "landmark",
+   "lat": 42.971106,
+   "lon": -0.003019
+  },
+  {
+   "name": "Pic de Naouit",
+   "he": "פיק דה נאווי",
+   "kind": "peak",
+   "lat": 42.968747,
+   "lon": 0.013497
+  },
+  {
+   "name": "Lac d'Isaby",
+   "he": "אגם איזבי",
+   "kind": "landmark",
+   "lat": 42.951443,
+   "lon": 0.024582
+  }
+ ],
+ "he": {
+  "Beaucens": "בוסאן",
+  "Gazost": "גאזוסט",
+  "Hautacam": "אוטאקאם"
+ }
+}

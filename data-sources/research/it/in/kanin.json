@@ -1,0 +1,130 @@
+{
+ "key": "kanin",
+ "id": "f837e6bc2ecf",
+ "title": "Kanin – Sella Nevea",
+ "he": "קאנין – סלה נבאה",
+ "km": 18.5,
+ "also": [
+  "Sella Nevea - Kanin",
+  "Sella Nevea - Canin",
+  "Bovec",
+  "Canin",
+  "Chiusaforte"
+ ],
+ "villages": [],
+ "web": "https://www.kanin.si/",
+ "middle": [
+  46.36446,
+  13.48449
+ ],
+ "heights_m": [
+  979.5,
+  2296.2
+ ],
+ "box": {
+  "south": 46.3406,
+  "north": 46.3883,
+  "west": 13.4606,
+  "east": 13.5084
+ },
+ "lifts": [
+  {
+   "name": "Telecabina Canin",
+   "ref": "101",
+   "type": "gondola",
+   "seats": 16,
+   "bubble": null,
+   "status": "operating",
+   "m": 1876,
+   "from_m": 1107,
+   "to_m": 1855,
+   "a": [
+    46.38812,
+    13.47044
+   ],
+   "b": [
+    46.37245,
+    13.46144
+   ]
+  },
+  {
+   "name": "Funifor Prevala",
+   "ref": "102",
+   "type": "cable_car",
+   "seats": 100,
+   "bubble": null,
+   "status": "operating",
+   "m": 1514,
+   "from_m": 1839,
+   "to_m": 2137,
+   "a": [
+    46.37153,
+    13.46168
+   ],
+   "b": [
+    46.36914,
+    13.48108
+   ]
+  },
+  {
+   "name": "EM34 Nuova Gilberti",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 367,
+   "from_m": 1786,
+   "to_m": 1856,
+   "a": [
+    46.37308,
+    13.46658
+   ],
+   "b": [
+    46.3724,
+    13.46191
+   ]
+  },
+  {
+   "name": "Tappeto Campo Scuola",
+   "ref": "104",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 182,
+   "from_m": 1150,
+   "to_m": 1186,
+   "a": [
+    46.38772,
+    13.4741
+   ],
+   "b": [
+    46.38712,
+    13.4763
+   ]
+  }
+ ],
+ "runs": [
+  "10 Campo Scuola 1 (novice)",
+  "11 Campo Scuola 2 (novice)",
+  "12 Prevala (intermediate)",
+  "13 Rifugio CAI 1 (easy)",
+  "14 Rifugio CAI 2 (easy)",
+  "15 Campo Scuola (novice)",
+  "15 Gilberti (easy)",
+  "2 Skripi II (intermediate)",
+  "5 Podi (easy)",
+  "8 Canin Agonistica (advanced)",
+  "9 Canin Turistica (intermediate)",
+  "9a Variante Turistica Alta (advanced)",
+  "9b Variante Turistica Bassa (intermediate)",
+  "Prevala (intermediate)",
+  "Sedlo (easy)",
+  "Skripi (intermediate)",
+  "Skripi II (intermediate)",
+  "Veliki Graben (easy)",
+  "a Skiweg Canin A. - Canin T. - Parcheggio (easy)",
+  "b Skiweg Gilberti - Canin (intermediate)"
+ ]
+}

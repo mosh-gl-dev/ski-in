@@ -1,0 +1,17 @@
+{
+ "_about": "Facades seen on photos; sources in data-sources/research/it/out/domobianca.json",
+ "houses": [
+  {
+   "name": "Lusebar",
+   "lat": 46.10253,
+   "lon": 8.25611,
+   "floors": 2,
+   "wall": "#ebe8e1",
+   "roof": "gable",
+   "roofc": "#8e8c87",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "key": "terminillo",
+ "id": "468ede703729",
+ "title": "Terminillo – Campo Stella",
+ "he": "טרמינילו",
+ "km": 17.6,
+ "also": [
+  "Terminillo",
+  "Campo Stella",
+  "טרמינילו",
+  "Monte Terminillo",
+  "Rieti"
+ ],
+ "villages": [],
+ "web": "https://www.terminillo.eu/",
+ "middle": [
+  42.48833,
+  12.97801
+ ],
+ "heights_m": [
+  1140.5,
+  1848.7
+ ],
+ "box": {
+  "south": 42.4585,
+  "north": 42.5182,
+  "west": 12.9702,
+  "east": 12.9858
+ },
+ "lifts": [
+  {
+   "name": "Foglia",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1499,
+   "from_m": 1140,
+   "to_m": 1503,
+   "a": [
+    42.51816,
+    12.98023
+   ],
+   "b": [
+    42.50493,
+    12.98358
+   ]
+  },
+  {
+   "name": "Rubbio",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 995,
+   "from_m": 1443,
+   "to_m": 1722,
+   "a": [
+    42.50293,
+    12.98043
+   ],
+   "b": [
+    42.49414,
+    12.98257
+   ]
+  },
+  {
+   "name": "Terminilluccio",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 689,
+   "from_m": 1582,
+   "to_m": 1847,
+   "a": [
+    42.46287,
+    12.9767
+   ],
+   "b": [
+    42.4603,
+    12.98433
+   ]
+  },
+  {
+   "name": "Cardito Sud",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 470,
+   "from_m": 1571,
+   "to_m": 1743,
+   "a": [
+    42.46331,
+    12.97586
+   ],
+   "b": [
+    42.46677,
+    12.97913
+   ]
+  },
+  {
+   "name": "Carbonaie",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 406,
+   "from_m": 1512,
+   "to_m": 1652,
+   "a": [
+    42.46167,
+    12.97042
+   ],
+   "b": [
+    42.45918,
+    12.97402
+   ]
+  },
+  {
+   "name": "Tappeto Togo",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 161,
+   "from_m": 1626,
+   "to_m": 1669,
+   "a": [
+    42.45929,
+    12.977
+   ],
+   "b": [
+    42.45927,
+    12.97896
+   ]
+  }
+ ],
+ "runs": [
+  "Bianchetti (advanced)",
+  "Campo Scuola (easy)",
+  "Carbonaie (easy)",
+  "Carbonaie diretta (intermediate)",
+  "Cardito Sud (easy)",
+  "Cardito Sud Diretta (intermediate)",
+  "Cinzano (intermediate)",
+  "Colle Organo (intermediate)",
+  "Giusti (intermediate)",
+  "Hotel 1 (easy)",
+  "Hotel 2 (easy)",
+  "Ramazzotti (intermediate)",
+  "Rubbio (easy)",
+  "Rubbio (intermediate)",
+  "Sassetelli (advanced)",
+  "Tilia (advanced)",
+  "Togo (intermediate)",
+  "Togo (novice)"
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "key": "schia",
+ "id": "6136a789820d",
+ "title": "Schia – Monte Caio",
+ "he": "סקיה – מונטה קאיו",
+ "km": 12.4,
+ "also": [
+  "Area Sciistica Schia Monte Caio"
+ ],
+ "villages": [],
+ "web": "https://www.schiamontecaio.it",
+ "middle": [
+  44.47022,
+  10.16702
+ ],
+ "heights_m": [
+  1182.5,
+  1494.9
+ ],
+ "box": {
+  "south": 44.4639,
+  "north": 44.4766,
+  "west": 10.1551,
+  "east": 10.179
+ },
+ "lifts": [
+  {
+   "name": "Prato Grosso",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1379,
+   "from_m": 1199,
+   "to_m": 1473,
+   "a": [
+    44.47479,
+    10.16757
+   ],
+   "b": [
+    44.46388,
+    10.15934
+   ]
+  },
+  {
+   "name": "Pian delle Guide",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 864,
+   "from_m": 1220,
+   "to_m": 1418,
+   "a": [
+    44.4738,
+    10.17143
+   ],
+   "b": [
+    44.46613,
+    10.17312
+   ]
+  },
+  {
+   "name": "Campo Scuola",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 322,
+   "from_m": 1231,
+   "to_m": 1273,
+   "a": [
+    44.47597,
+    10.17897
+   ],
+   "b": [
+    44.474,
+    10.17599
+   ]
+  },
+  {
+   "name": "Campo Scuola",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 90,
+   "from_m": 1245,
+   "to_m": 1257,
+   "a": [
+    44.47572,
+    10.17757
+   ],
+   "b": [
+    44.4752,
+    10.1767
+   ]
+  }
+ ],
+ "runs": [
+  "3 Bock (advanced)",
+  "Campo Scuola (novice)",
+  "Castagna (intermediate)",
+  "Le Marne (intermediate)",
+  "Maltempo (intermediate)",
+  "Pilano (intermediate)",
+  "Pista Parmossimo (advanced)",
+  "Prato Grosso (intermediate)",
+  "Prato dei Pomi (intermediate)",
+  "Raccordo Canneto Costagrande (easy)",
+  "Raccordo Partenze Impianti (easy)",
+  "Raccordo San Matteo (intermediate)",
+  "Variante Bock (intermediate)"
+ ]
+}

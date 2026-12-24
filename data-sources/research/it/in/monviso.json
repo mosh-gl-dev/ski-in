@@ -1,0 +1,357 @@
+{
+ "key": "monviso",
+ "id": "e0eda73c9626",
+ "title": "Monviso (Crissolo – Pontechianale – Sampeyre – Pian Munè)",
+ "he": "מונוויזו (קריסולו – פונטקיאנלה – סמפיירה)",
+ "km": 46.5,
+ "also": [
+  "Crissolo - Monviso Ski",
+  "Pontechianale",
+  "Rucaski",
+  "Pian Munè",
+  "Sampeyre"
+ ],
+ "villages": [],
+ "web": "https://www.comune.crissolo.cn.it/pagine/7/Sport-e-escursionismo",
+ "middle": [
+  44.65541,
+  7.13485
+ ],
+ "heights_m": [
+  947.3,
+  2664.7
+ ],
+ "box": {
+  "south": 44.5542,
+  "north": 44.7566,
+  "west": 7.0275,
+  "east": 7.2422
+ },
+ "lifts": [
+  {
+   "name": "Seggiovia Maddalena-Serviero",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 1840,
+   "from_m": 1613,
+   "to_m": 2329,
+   "a": [
+    44.62329,
+    7.02878
+   ],
+   "b": [
+    44.63683,
+    7.04211
+   ]
+  },
+  {
+   "name": "Varisella",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1673,
+   "from_m": 1456,
+   "to_m": 1850,
+   "a": [
+    44.56444,
+    7.17023
+   ],
+   "b": [
+    44.55424,
+    7.15474
+   ]
+  },
+  {
+   "name": "Sant' Anna",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1638,
+   "from_m": 991,
+   "to_m": 1464,
+   "a": [
+    44.57614,
+    7.18066
+   ],
+   "b": [
+    44.56333,
+    7.17051
+   ]
+  },
+  {
+   "name": "Granero Lungo",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1447,
+   "from_m": 1848,
+   "to_m": 2198,
+   "a": [
+    44.69323,
+    7.14248
+   ],
+   "b": [
+    44.68702,
+    7.12641
+   ]
+  },
+  {
+   "name": "Seggiovia Monviso",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1402,
+   "from_m": 1330,
+   "to_m": 1861,
+   "a": [
+    44.69788,
+    7.15793
+   ],
+   "b": [
+    44.69326,
+    7.14144
+   ]
+  },
+  {
+   "name": "Barmassa",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1171,
+   "from_m": 1483,
+   "to_m": 1789,
+   "a": [
+    44.75251,
+    7.21627
+   ],
+   "b": [
+    44.74304,
+    7.22006
+   ]
+  },
+  {
+   "name": "Sciovia Savarex",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1135,
+   "from_m": 2274,
+   "to_m": 2665,
+   "a": [
+    44.63933,
+    7.03705
+   ],
+   "b": [
+    44.64263,
+    7.05061
+   ]
+  },
+  {
+   "name": "Seggiovia Pian Croesio",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1053,
+   "from_m": 1531,
+   "to_m": 1890,
+   "a": [
+    44.6435,
+    7.24217
+   ],
+   "b": [
+    44.63882,
+    7.23063
+   ]
+  },
+  {
+   "name": "Pian Munè",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 915,
+   "from_m": 1827,
+   "to_m": 2095,
+   "a": [
+    44.63448,
+    7.23215
+   ],
+   "b": [
+    44.6315,
+    7.22139
+   ]
+  },
+  {
+   "name": "Sciovia Conce",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 634,
+   "from_m": 2314,
+   "to_m": 2522,
+   "a": [
+    44.63694,
+    7.04119
+   ],
+   "b": [
+    44.6403,
+    7.04766
+   ]
+  },
+  {
+   "name": "Ghincia Pastour",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 551,
+   "from_m": 2172,
+   "to_m": 2308,
+   "a": [
+    44.68607,
+    7.12677
+   ],
+   "b": [
+    44.68875,
+    7.12092
+   ]
+  },
+  {
+   "name": "Paola 2",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 460,
+   "from_m": 947,
+   "to_m": 1037,
+   "a": [
+    44.57671,
+    7.1887
+   ],
+   "b": [
+    44.5726,
+    7.18807
+   ]
+  },
+  {
+   "name": "Campo Scuola",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 270,
+   "from_m": 1508,
+   "to_m": 1567,
+   "a": [
+    44.75349,
+    7.21735
+   ],
+   "b": [
+    44.7532,
+    7.22073
+   ]
+  },
+  {
+   "name": "Sciovia Pineta",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 258,
+   "from_m": 1599,
+   "to_m": 1661,
+   "a": [
+    44.6205,
+    7.0281
+   ],
+   "b": [
+    44.61819,
+    7.02775
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 172,
+   "from_m": 1718,
+   "to_m": 1743,
+   "a": [
+    44.70029,
+    7.11489
+   ],
+   "b": [
+    44.70031,
+    7.11272
+   ]
+  },
+  {
+   "name": "Baby",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 116,
+   "from_m": 1529,
+   "to_m": 1547,
+   "a": [
+    44.75654,
+    7.21818
+   ],
+   "b": [
+    44.75612,
+    7.21953
+   ]
+  }
+ ],
+ "runs": [
+  "1 (easy)",
+  "1 (intermediate)",
+  "10 (freeride)",
+  "2 (easy)",
+  "2 (intermediate)",
+  "3 (advanced)",
+  "3 (easy)",
+  "4 (easy)",
+  "5 (intermediate)",
+  "6 (advanced)",
+  "6 (easy)",
+  "7 (intermediate)",
+  "8 (freeride)",
+  "8 (intermediate)",
+  "9 (freeride)",
+  "Pian Munè (intermediate)",
+  "S1 (easy)",
+  "S2 (easy)",
+  "S3 (easy)"
+ ]
+}

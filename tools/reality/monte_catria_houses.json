@@ -1,0 +1,17 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/monte_catria.json); points on the aerial photo.",
+ "houses": [
+  {
+   "name": "Baita del Catria 1400",
+   "lat": 43.47942,
+   "lon": 12.69378,
+   "floors": 2,
+   "wall": "#e8cf6a",
+   "roof": "gable",
+   "roofc": "#4a4644",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  }
+ ]
+}

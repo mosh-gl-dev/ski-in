@@ -1,0 +1,150 @@
+{
+ "key": "blanche",
+ "status": "open",
+ "status_note": "Season 2026/27. Montclar: opening weekend 12-13/12/2026 if the snow allowed, every day from 19/12/2026; the Ubaye side only at weekends and in school holidays. On 16/12/2026 the bulletin showed no open piste. Chabanon: 19/12/2026 to 21/03/2027. The two ski areas are not linked by lift or piste.",
+ "official_km": 90,
+ "official_lifts": 19,
+ "map_errors": [
+  "Ubarguet (44.342,6.29143 - 44.33634,6.29174) is not drawn on the piste map of Chabanon and not among its 9 drags in 2026/27; only a free-ride zone of that name is left. https://www.selonnetchabanon-tourisme.fr/article-infos-pistes.563543.40147.html",
+  "Cabane (44.34706,6.29341) is no longer a drag: a moving carpet since 2024/25 (the old drag ran 1969-2024)",
+  "The Lacs chair has 3 seats (Poma 1986); the dossier has none",
+  "Pistes Le Jas du Sanglier and Chabane Vieille are red on the map, black in the official list of Chabanon",
+  "Missing: drag Les Maisonnettes at Montclar (Poma 1990, 1350-1418 m), drawn on the 2026/27 map beside the Graves. remontees-mecaniques.net puts it at 44.41007,6.35209 - 44.40936,6.35468, the aerial photo does not show both ends clearly, and the bulletin of 16/12/2026 does not list it: not added",
+  "New green piste La Resquillade, 4.5 km from 1820 m to the village: on the 2026/27 map, works end December 2027"
+ ],
+ "signature": [
+  "Tour Lesdiguières, Selonnet (44.37091,6.30997): round free-standing bell tower of pale worn render with two ledges, a bell opening and a tapering cone of rough grey-brown stone; about 20 m (estimated)",
+  "Fort de Dormillouse (44.40942,6.38636, about 2500 m): stone fort on the summit above the pistes; not seen on a photo from near",
+  "Bottom station of the Belvédère (44.40983,6.3518): dark ribbed glass hood on a belly of orange-brown timber, about 22 m long, 6 m high (estimated)",
+  "Montclar resort (44.4113,6.3509): blackish brown shingled blocks with steep sides and flat grey tops, 3 to 6 floors",
+  "Chabanon, stepped residence (44.34745,6.29315): a row of dark brown towers of about 7 floors side by side, each with its own slope of roof"
+ ],
+ "facts": [
+  {
+   "about": "season Montclar",
+   "what": "opening weekend 12-13/12/2026 according to snow, daily from 19/12/2026; Ubaye side weekends and holidays",
+   "seen": "page",
+   "url": "https://www.montclar.com/infos-neige/ouverture-domaine-skiable/"
+  },
+  {
+   "about": "Montclar",
+   "what": "bulletin of 16/12/2026: 8 lifts (Belvédère, Combe, Barrière, Graves, Lacs, Brèche, Dormillouse, Loup)",
+   "seen": "page",
+   "url": "https://app.infonet-online.fr/pdf/montclar.pdf"
+  },
+  {
+   "about": "Montclar",
+   "what": "50 km, 1300-2450 m",
+   "seen": "page",
+   "url": "https://remontees-mecaniques.net/bdd/station-montclar-950.html"
+  },
+  {
+   "about": "Montclar, pistes",
+   "what": "colours read from the official piste map 2026/27; they agree with the dossier",
+   "seen": "map",
+   "url": "https://www.montclar.com/wp-content/uploads/2026/12/plan_ski_2026.pdf"
+  },
+  {
+   "about": "season Chabanon",
+   "what": "19/12/2026 to 21/03/2027; 40 km, 31 pistes, 9 drags, 1 fixed chair of 2, 1 moving carpet new in 2024/25",
+   "seen": "page",
+   "url": "https://www.selonnetchabanon-tourisme.fr/article-decouvrir-le-domaine.563543.51278.html"
+  },
+  {
+   "about": "Ubarguet",
+   "what": "not among the lifts of the official list and not drawn on the piste map",
+   "seen": "page",
+   "url": "https://www.selonnetchabanon-tourisme.fr/article-infos-pistes.563543.40147.html"
+  },
+  {
+   "about": "Cabane",
+   "what": "moving carpet 'Tapis de Cabane'",
+   "seen": "page",
+   "url": "https://www.selonnetchabanon-tourisme.fr/article-infos-pistes.563543.40147.html"
+  },
+  {
+   "about": "Cabane",
+   "what": "the old drag of 1969 is out of service since 2024",
+   "seen": "page",
+   "url": "https://remontees-mecaniques.net/bdd/reportage-tkf-de-la-cabane-poma-4823.html"
+  },
+  {
+   "about": "Le Jas du Sanglier, Chabane Vieille",
+   "what": "black in the official list and on the piste map",
+   "seen": "page",
+   "url": "https://www.selonnetchabanon-tourisme.fr/article-infos-pistes.563543.40147.html"
+  },
+  {
+   "about": "Chabanon, piste map",
+   "what": "lifts and pistes",
+   "seen": "map",
+   "url": "https://www.selonnetchabanon-tourisme.fr/images/professionnel/563543/BAT_270918_SATOS_PLAN_PISTE_CHABANON.jpg"
+  },
+  {
+   "about": "Belvédère",
+   "what": "Poma 2012, 6 seats, no bubble; dark ribbed glass over a belly of orange-brown timber",
+   "seen": "photo",
+   "url": "https://remontees-mecaniques.net/bdd/reportage-tsd6-du-belvedere-poma-7541.html"
+  },
+  {
+   "about": "Télésiège des Lacs",
+   "what": "Poma 1986, 3 seats, no bubble",
+   "seen": "photo",
+   "url": "https://remontees-mecaniques.net/bdd/reportage-tsf3-des-lacs-poma-5641.html"
+  },
+  {
+   "about": "Brèche",
+   "what": "Poma 1986, 3 seats, no bubble",
+   "seen": "photo",
+   "url": "https://remontees-mecaniques.net/bdd/reportage-tsf3-de-la-breche-poma-5609.html"
+  },
+  {
+   "about": "Monges",
+   "what": "CCM Finotello 2017, 2 seats, no bubble; white metal drive house on posts and a timber cabin; replaced Chabane-Vieille",
+   "seen": "photo",
+   "url": "https://remontees-mecaniques.net/bdd/reportage-tsf2-des-monges-ccm-finotello-7244.html"
+  },
+  {
+   "about": "Les Maisonnettes",
+   "what": "drag of Poma 1990, listed as running, both ends",
+   "seen": "page",
+   "url": "https://remontees-mecaniques.net/bdd/station-montclar-950.html"
+  },
+  {
+   "about": "Montclar, walls",
+   "what": "blackish brown shingled blocks with steep sides, small timber huts",
+   "seen": "photo",
+   "url": "https://remontees-mecaniques.net/bdd/reportage-tkf-des-graves-poma-7358.html"
+  },
+  {
+   "about": "Montclar, dark block by the Belvédère station",
+   "what": "dark brown steep walls, grey roof",
+   "seen": "photo",
+   "url": "https://remontees-mecaniques.net/bdd/station-montclar-950.html"
+  },
+  {
+   "about": "Montclar, Le Perce Neige",
+   "what": "dark brown house with windows in the steep roof, by the Graves drag",
+   "seen": "photo",
+   "url": "https://remontees-mecaniques.net/bdd/reportage-tkf-des-graves-poma-7358.html"
+  },
+  {
+   "about": "Chabanon, stepped residence by the Cabane lift",
+   "what": "dark brown cladding, cream loggias with dark timber balconies, about 7 floors",
+   "seen": "photo",
+   "url": "https://remontees-mecaniques.net/bdd/reportage-tkf-de-la-cabane-poma-4823.html"
+  },
+  {
+   "about": "Chabanon, Le Refuge du Grimpeur",
+   "what": "cream wall, dark balconies, brown roof",
+   "seen": "photo",
+   "url": "https://remontees-mecaniques.net/bdd/reportage-tkf-de-la-cabane-poma-4823.html"
+  },
+  {
+   "about": "Tour Lesdiguières",
+   "what": "round tower of pale render with a cone of rough stone; the house beside it pale with a grey tile roof",
+   "seen": "photo",
+   "url": "https://www.selonnetchabanon-tourisme.fr/images/photo/563543/realisation152161.jpg"
+  }
+ ]
+}

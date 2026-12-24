@@ -1,0 +1,399 @@
+{
+ "key": "tarvisio",
+ "id": "7b6fe547a8f4",
+ "title": "Tarvisio",
+ "he": "טרביזיו",
+ "km": 26.6,
+ "also": [
+  "Tarvis",
+  "Fun Park dell'Angelo (parco giochi)",
+  "Monte Lussari",
+  "Camporosso",
+  "Di Prampero",
+  "Tarvisiano"
+ ],
+ "villages": [],
+ "web": "https://www.turismofvg.it/en/mountain365/tarvisio",
+ "middle": [
+  46.49124,
+  13.54997
+ ],
+ "heights_m": [
+  746.5,
+  1773.9
+ ],
+ "box": {
+  "south": 46.4759,
+  "north": 46.5066,
+  "west": 13.5205,
+  "east": 13.5794
+ },
+ "lifts": [
+  {
+   "name": "Telecabina Monte Lussari",
+   "ref": "101",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 2947,
+   "from_m": 808,
+   "to_m": 1750,
+   "a": [
+    46.50649,
+    13.53464
+   ],
+   "b": [
+    46.48186,
+    13.52078
+   ]
+  },
+  {
+   "name": "Seggiovia Priesnig",
+   "ref": "103",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1702,
+   "from_m": 798,
+   "to_m": 1436,
+   "a": [
+    46.50431,
+    13.56156
+   ],
+   "b": [
+    46.48923,
+    13.55783
+   ]
+  },
+  {
+   "name": "Seggiovia Florianca",
+   "ref": "111",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1484,
+   "from_m": 1320,
+   "to_m": 1647,
+   "a": [
+    46.49119,
+    13.56453
+   ],
+   "b": [
+    46.4854,
+    13.54709
+   ]
+  },
+  {
+   "name": "Seggiovia Hütte",
+   "ref": "112",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 1198,
+   "from_m": 1556,
+   "to_m": 1652,
+   "a": [
+    46.47755,
+    13.53737
+   ],
+   "b": [
+    46.48616,
+    13.54674
+   ]
+  },
+  {
+   "name": "Seggiovia Prasnig",
+   "ref": "113",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 789,
+   "from_m": 1554,
+   "to_m": 1773,
+   "a": [
+    46.47706,
+    13.53635
+   ],
+   "b": [
+    46.47788,
+    13.52613
+   ]
+  },
+  {
+   "name": "Seggiovia Nuova Tarvisio",
+   "ref": "109",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 591,
+   "from_m": 783,
+   "to_m": 977,
+   "a": [
+    46.50295,
+    13.56764
+   ],
+   "b": [
+    46.49826,
+    13.56401
+   ]
+  },
+  {
+   "name": "Seggiovia Tschopfen",
+   "ref": "107",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 535,
+   "from_m": 766,
+   "to_m": 850,
+   "a": [
+    46.50479,
+    13.56765
+   ],
+   "b": [
+    46.50143,
+    13.56267
+   ]
+  },
+  {
+   "name": "Skilift Campo Scuola",
+   "ref": "106",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 466,
+   "from_m": 765,
+   "to_m": 834,
+   "a": [
+    46.50494,
+    13.5677
+   ],
+   "b": [
+    46.50201,
+    13.56336
+   ]
+  },
+  {
+   "name": "Seggiovia Duca d'Aosta",
+   "ref": "110",
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": false,
+   "status": "operating",
+   "m": 416,
+   "from_m": 749,
+   "to_m": 831,
+   "a": [
+    46.50378,
+    13.57082
+   ],
+   "b": [
+    46.50054,
+    13.56813
+   ]
+  },
+  {
+   "name": "Seggiovia dell'Angelo",
+   "ref": "102",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 375,
+   "from_m": 788,
+   "to_m": 940,
+   "a": [
+    46.50584,
+    13.55236
+   ],
+   "b": [
+    46.50284,
+    13.55013
+   ]
+  },
+  {
+   "name": "Tappeto Valle 1",
+   "ref": "104",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 255,
+   "from_m": 798,
+   "to_m": 827,
+   "a": [
+    46.50423,
+    13.56037
+   ],
+   "b": [
+    46.50366,
+    13.55714
+   ]
+  },
+  {
+   "name": "Tappeto Campo Scuola",
+   "ref": "108",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 106,
+   "from_m": 765,
+   "to_m": 776,
+   "a": [
+    46.50434,
+    13.5683
+   ],
+   "b": [
+    46.50364,
+    13.56737
+   ]
+  },
+  {
+   "name": "Tappeto Valle 2",
+   "ref": "105",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 102,
+   "from_m": 800,
+   "to_m": 816,
+   "a": [
+    46.504,
+    13.56127
+   ],
+   "b": [
+    46.5032,
+    13.56193
+   ]
+  },
+  {
+   "name": "Tappeto Parco Giochi 1",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 100,
+   "from_m": 796,
+   "to_m": 808,
+   "a": [
+    46.50596,
+    13.55566
+   ],
+   "b": [
+    46.5052,
+    13.55636
+   ]
+  },
+  {
+   "name": "Tappeto Campo Scuola Evoland",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 63,
+   "from_m": 798,
+   "to_m": 804,
+   "a": [
+    46.50429,
+    13.56046
+   ],
+   "b": [
+    46.50416,
+    13.55967
+   ]
+  },
+  {
+   "name": "Tappeto Parco Giochi 2",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 59,
+   "from_m": 809,
+   "to_m": 815,
+   "a": [
+    46.50509,
+    13.55625
+   ],
+   "b": [
+    46.50465,
+    13.55666
+   ]
+  },
+  {
+   "name": "Tappeto Campo Scuola",
+   "ref": "108",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 37,
+   "from_m": 766,
+   "to_m": 770,
+   "a": [
+    46.50418,
+    13.56835
+   ],
+   "b": [
+    46.50389,
+    13.56811
+   ]
+  }
+ ],
+ "runs": [
+  "1 Di Prampero (advanced)",
+  "1 Di Prampero, Di Prampero alta (advanced)",
+  "1 Di Prampero, Di Prampero bassa (advanced)",
+  "1, 14 Di Prampero, Misconca (advanced)",
+  "1, a Di Prampero, Skiweg Tarvisio - Di Prampero (easy)",
+  "10 Duca d'Aosta (easy)",
+  "11 Florianca (intermediate)",
+  "12 Foresta (easy)",
+  "13 Malga (intermediate)",
+  "14 Misconca (advanced)",
+  "1a Variante F.I.S. (advanced)",
+  "2 Rio Argento (easy)",
+  "2, 3 Rio Argento, Dell'Angelo (easy)",
+  "2, 3a Rio Argento, Variante dell'Angelo (easy)",
+  "3 Dell'Angelo (intermediate)",
+  "3a Variante dell'Angelo (easy)",
+  "3a Variante dell'Angelo, Variante Dell'Angelo (easy)",
+  "4 \"B\" (advanced)",
+  "4 \"B\" (easy)",
+  "4a Variante \"B\" (advanced)",
+  "5 Campo Scuola (novice)",
+  "6 Campo Scuola Duca d'Aosta (easy)",
+  "6, 9 Campo Scuola Duca d'Aosta, \"A\" (easy)",
+  "6, f Campo Scuola Duca d'Aosta, Skiweg Campo Scuola (easy)",
+  "6, f, 9 Campo Scuola Duca d'Aosta, Skiweg Campo Scuola, \"A\" (easy)",
+  "7 \"D\" (intermediate)",
+  "7, 8 \"D\", \"C\" (intermediate)",
+  "7, 8, 8a \"D\", \"C\", \"C2\" (intermediate)",
+  "8 \"C\" (advanced)",
+  "8, 8a \"C\", \"C2\" (advanced)",
+  "8a \"C2\" (advanced)",
+  "9 \"A\" (intermediate)",
+  "Campo Scuola Evoland (novice)",
+  "a Skiweg Tarvisio - Di Prampero (easy)",
+  "b1 Skiweg Di Prampero - Tarvisio 1 (advanced)",
+  "b2 Skiweg Di Prampero - Tarvisio 2 (easy)",
+  "c Skiweg dell'Angelo - \"B\" (easy)",
+  "d Skiweg \"B\" - dell'Angelo (advanced)",
+  "e Skiweg \"B\" (easy)",
+  "f Skiweg Campo Scuola (easy)",
+  "f, e Skiweg Campo Scuola, Skiweg \"B\" (easy)"
+ ]
+}

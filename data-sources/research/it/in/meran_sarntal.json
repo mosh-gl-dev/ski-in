@@ -1,0 +1,494 @@
+{
+ "key": "meran_sarntal",
+ "id": "120700dd0534",
+ "title": "Meran – Sarntal – Ritten (Meran 2000 – Reinswald – Rittner Horn)",
+ "he": "מראן – זארנטל – ריטן (מראן 2000)",
+ "km": 49.3,
+ "also": [
+  "Meran 2000",
+  "San Vigilio",
+  "Reinswald",
+  "Rittner Horn - Corno del Renon",
+  "מראן 2000",
+  "Merano 2000",
+  "Meran",
+  "Merano",
+  "Hafling",
+  "Avelengo",
+  "Falzeben",
+  "Vigiljoch – San Vigilio (Lana)",
+  "Lana",
+  "Monte San Vigilio"
+ ],
+ "villages": [],
+ "web": "https://www.meran2000.com/",
+ "middle": [
+  46.64024,
+  11.27947
+ ],
+ "heights_m": [
+  329.1,
+  2440.3
+ ],
+ "box": {
+  "south": 46.5757,
+  "north": 46.7048,
+  "west": 11.092,
+  "east": 11.4669
+ },
+ "lifts": [
+  {
+   "name": "Bergbahn Meran 2000 - Funivia Merano 2000, Bergbahn Meran 2000, Funivia Merano 2000",
+   "ref": "A",
+   "type": "cable_car",
+   "seats": 120,
+   "bubble": true,
+   "status": "operating",
+   "m": 3412,
+   "from_m": 645,
+   "to_m": 1889,
+   "a": [
+    46.67108,
+    11.21011
+   ],
+   "b": [
+    46.6778,
+    11.25369
+   ]
+  },
+  {
+   "name": "Rittnerhornbahn - Funivia del Corno del Renon, Rittnerhornbahn, Funivia del Corno del Renon",
+   "ref": null,
+   "type": "gondola",
+   "seats": 8,
+   "bubble": true,
+   "status": "operating",
+   "m": 2194,
+   "from_m": 1532,
+   "to_m": 2068,
+   "a": [
+    46.5766,
+    11.44591
+   ],
+   "b": [
+    46.59578,
+    11.45252
+   ]
+  },
+  {
+   "name": "Vigiljoch - San Vigilio, Vigiljoch, San Vigilio",
+   "ref": null,
+   "type": "cable_car",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1875,
+   "from_m": 329,
+   "to_m": 1486,
+   "a": [
+    46.6206,
+    11.13983
+   ],
+   "b": [
+    46.62773,
+    11.11761
+   ]
+  },
+  {
+   "name": "Kesselberg - Costa Valcanova, Kesselberg, Costa Valcanova",
+   "ref": "G",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1767,
+   "from_m": 1915,
+   "to_m": 2295,
+   "a": [
+    46.6865,
+    11.28077
+   ],
+   "b": [
+    46.69106,
+    11.30293
+   ]
+  },
+  {
+   "name": "Reinswald",
+   "ref": null,
+   "type": "gondola",
+   "seats": 6,
+   "bubble": null,
+   "status": "operating",
+   "m": 1738,
+   "from_m": 1572,
+   "to_m": 2129,
+   "a": [
+    46.68819,
+    11.42058
+   ],
+   "b": [
+    46.69542,
+    11.44076
+   ]
+  },
+  {
+   "name": "Umlaufbahn Falzeben - Cabinovia Falzeben, Umlaufbahn Falzeben, Cabinovia Falzeben",
+   "ref": "B",
+   "type": "gondola",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 1628,
+   "from_m": 1619,
+   "to_m": 1901,
+   "a": [
+    46.66607,
+    11.24149
+   ],
+   "b": [
+    46.6773,
+    11.25516
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 1508,
+   "from_m": 1497,
+   "to_m": 1816,
+   "a": [
+    46.62841,
+    11.1173
+   ],
+   "b": [
+    46.63593,
+    11.10089
+   ]
+  },
+  {
+   "name": "Rittnerhorn - Corno del Renon",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1472,
+   "from_m": 2009,
+   "to_m": 2259,
+   "a": [
+    46.60225,
+    11.45611
+   ],
+   "b": [
+    46.61502,
+    11.46108
+   ]
+  },
+  {
+   "name": "St. Oswald - S. Osvaldo, St. Oswald, S. Osvaldo",
+   "ref": "E",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1365,
+   "from_m": 1844,
+   "to_m": 2194,
+   "a": [
+    46.68094,
+    11.27602
+   ],
+   "b": [
+    46.69292,
+    11.27221
+   ]
+  },
+  {
+   "name": "Sattele",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1173,
+   "from_m": 2064,
+   "to_m": 2439,
+   "a": [
+    46.69904,
+    11.4407
+   ],
+   "b": [
+    46.70051,
+    11.45591
+   ]
+  },
+  {
+   "name": "Mittager",
+   "ref": "F",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1150,
+   "from_m": 1913,
+   "to_m": 2289,
+   "a": [
+    46.68619,
+    11.28076
+   ],
+   "b": [
+    46.68269,
+    11.29493
+   ]
+  },
+  {
+   "name": "Pfnatsch",
+   "ref": null,
+   "type": "t-bar",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1091,
+   "from_m": 2083,
+   "to_m": 2355,
+   "a": [
+    46.6999,
+    11.44082
+   ],
+   "b": [
+    46.70467,
+    11.4533
+   ]
+  },
+  {
+   "name": "Wallpach",
+   "ref": "C",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 892,
+   "from_m": 1671,
+   "to_m": 1905,
+   "a": [
+    46.67128,
+    11.24758
+   ],
+   "b": [
+    46.67744,
+    11.25507
+   ]
+  },
+  {
+   "name": "Naifjoch - Passo di Nova I, Naifjoch, Passo di Nova",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 781,
+   "from_m": 1871,
+   "to_m": 2032,
+   "a": [
+    46.67755,
+    11.25707
+   ],
+   "b": [
+    46.68271,
+    11.26401
+   ]
+  },
+  {
+   "name": "Naifjoch - Passo di Nova II, Naifjoch, Passo di Nova",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 722,
+   "from_m": 2032,
+   "to_m": 2008,
+   "a": [
+    46.68271,
+    11.26401
+   ],
+   "b": [
+    46.68545,
+    11.27258
+   ]
+  },
+  {
+   "name": "Pennleger",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 701,
+   "from_m": 1840,
+   "to_m": 2023,
+   "a": [
+    46.60162,
+    11.46684
+   ],
+   "b": [
+    46.60256,
+    11.45778
+   ]
+  },
+  {
+   "name": "Seehof",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 601,
+   "from_m": 1746,
+   "to_m": 1834,
+   "a": [
+    46.64299,
+    11.09716
+   ],
+   "b": [
+    46.63762,
+    11.09786
+   ]
+  },
+  {
+   "name": "Jocher - Giogo, Jocher, Giogo",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 551,
+   "from_m": 1737,
+   "to_m": 1835,
+   "a": [
+    46.63445,
+    11.09203
+   ],
+   "b": [
+    46.63749,
+    11.09771
+   ]
+  },
+  {
+   "name": "Alpin Bob",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 308,
+   "from_m": 1766,
+   "to_m": 1888,
+   "a": [
+    46.67454,
+    11.25199
+   ],
+   "b": [
+    46.67667,
+    11.25457
+   ]
+  },
+  {
+   "name": "Anger",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 230,
+   "from_m": 1562,
+   "to_m": 1615,
+   "a": [
+    46.68882,
+    11.41951
+   ],
+   "b": [
+    46.6903,
+    11.42162
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 131,
+   "from_m": 1910,
+   "to_m": 1900,
+   "a": [
+    46.67785,
+    11.25532
+   ],
+   "b": [
+    46.67865,
+    11.25659
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 41,
+   "from_m": 1889,
+   "to_m": 1896,
+   "a": [
+    46.59083,
+    11.45053
+   ],
+   "b": [
+    46.59115,
+    11.45027
+   ]
+  }
+ ],
+ "runs": [
+  "1 (easy)",
+  "1b (easy)",
+  "Falzeben 1 (easy)",
+  "Falzeben 2 (advanced)",
+  "Joch (advanced)",
+  "Kesselberg 1 - Costa Valcanova 1, Kesselberg 1, Costa Valcanova 1 (easy)",
+  "Kesselberg 2 - Costa Valcanova 2, Kesselberg 2, Costa Valcanova 2 (easy)",
+  "Larchpichl (easy)",
+  "Larchpichl - 4 (easy)",
+  "Mittager 1 - Catino 1, Mittager 1, Catino 1 (advanced)",
+  "Mittager 2 - Catino 2, Mittager 2, Catino 2 (intermediate)",
+  "Morgenrast (intermediate)",
+  "Oberhorn 1 (easy)",
+  "Oberhorn 2 (easy)",
+  "Oswald 1 - Osvaldo 1 (intermediate)",
+  "Oswald 2 (intermediate)",
+  "Oswald 2 - - Osvaldo 2 (intermediate)",
+  "Pemmern - Tre Vie, Pemmern, Tre Vie (easy)",
+  "Pendio ripido (advanced)",
+  "Pennleger (intermediate)",
+  "Pfnatsch (intermediate)",
+  "Pichlberg (intermediate)",
+  "Plankenhorn (intermediate)",
+  "Rittner Horn (None)",
+  "Schoneben (intermediate)",
+  "Schwarzsee 1 - Lago Nero 1, Schwarzsee 1, Lago Nero 1 (intermediate)",
+  "Schwarzsee 2 - Lago Nero 2, Schwarzsee 2, Lago Nero 2 (advanced)",
+  "Schön (easy)",
+  "Skiweg Pemmern (easy)",
+  "Skiweg Unterhorn (easy)",
+  "Steilhang Pennleger - Scarpata Pennleger, Steilhang Pennleger, Scarpata Pennleger (advanced)",
+  "Villanders Berg-Schwarzsee (easy)",
+  "Wallpach (intermediate)"
+ ]
+}

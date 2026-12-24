@@ -1,0 +1,422 @@
+{
+ "_about": "What was found by hand about Ski Civetta: Alleghe, Zoldo, Selva di Cadore (winter 2026/27). Sources: data-sources/research/it/out/dolomiti~civetta.json",
+ "lifts": {
+  "Col dei Baldi": {
+   "he": "קול דיי באלדי",
+   "kind": "gondola",
+   "seats": 8,
+   "colour": "#cf1f2b",
+   "station": [
+    "stationHood",
+    "#1f2023"
+   ]
+  },
+  "Piani di Pezzè": {
+   "he": "פיאני די פצה",
+   "kind": "gondola",
+   "seats": 6,
+   "colour": "#8f9499"
+  },
+  "Seggiovia Pescul - Fertazza": {
+   "he": "פסקול – פרטאצה",
+   "kind": "bubble",
+   "seats": 4,
+   "colour": "#8d9296",
+   "station": [
+    "stationBox",
+    "#4a4643"
+   ]
+  },
+  "Col de la Grava": {
+   "he": "קול דה לה גראבה",
+   "kind": "bubble",
+   "seats": 4,
+   "colour": "#c8cdce",
+   "station": [
+    "stationHood",
+    "#e4e2de"
+   ]
+  },
+  "Palma": {
+   "he": "פלמה",
+   "kind": "drag"
+  },
+  "Pioda": {
+   "he": "פיודה",
+   "kind": "chair",
+   "seats": 2
+  },
+  "Pian del Crep": {
+   "he": "פיאן דל קרפ",
+   "kind": "gondola",
+   "seats": 10,
+   "colour": "#1d1f23",
+   "station": [
+    "stationHood",
+    "#23262b"
+   ]
+  },
+  "Col Fioret": {
+   "he": "קול פיורט",
+   "kind": "chair",
+   "seats": 4,
+   "station": [
+    "stationHood",
+    "#e6ebf0"
+   ]
+  },
+  "Valgranda": {
+   "he": "ואלגרנדה",
+   "kind": "chair",
+   "seats": 2
+  },
+  "Delle Coste": {
+   "he": "דלה קוסטה",
+   "kind": "chair",
+   "seats": 4
+  },
+  "Seggiovia Fertazza": {
+   "he": "פרטאצה",
+   "kind": "chair",
+   "seats": 4,
+   "station": [
+    "stationHood",
+    "#ece9df"
+   ]
+  },
+  "Skilift Lastie": {
+   "he": "לסטיה",
+   "kind": "drag"
+  },
+  "Belamont": {
+   "he": "בלאמונט",
+   "kind": "drag"
+  },
+  "Palafavera": {
+   "he": "פלאפאוורה",
+   "kind": "drag"
+  },
+  "Pelmo": {
+   "he": "פלמו",
+   "kind": "chair",
+   "seats": 4
+  },
+  "Cristelin": {
+   "he": "קריסטלין",
+   "kind": "chair",
+   "seats": 2
+  },
+  "Casot di Pecol": {
+   "he": "קאזוט די פקול",
+   "kind": "drag"
+  },
+  "Skilift Rio Canedo": {
+   "he": "ריו קאנדו",
+   "kind": "drag"
+  },
+  "Mariaz": {
+   "he": "מריאץ",
+   "kind": "drag"
+  },
+  "Santa Fosca": {
+   "he": "סנטה פוסקה",
+   "kind": "drag"
+  },
+  "Campo Scuola Palma": {
+   "he": "קמפו סקואולה פלמה",
+   "kind": "drag",
+   "state": "closed"
+  },
+  "Baby": {
+   "he": "בייבי",
+   "kind": "chair",
+   "seats": 4
+  },
+  "Pelmetto": {
+   "he": "פלמטו",
+   "kind": "drag"
+  },
+  "Campetto": {
+   "he": "קמפטו",
+   "kind": "drag"
+  }
+ },
+ "walls": [
+  "#f0ede6",
+  "#efe6cc",
+  "#e6dcc6",
+  "#8a5a3a",
+  "#5b4032",
+  "#a5683a",
+  "#b9b2a6"
+ ],
+ "roofs": [
+  "#4a4038",
+  "#5a4a40",
+  "#7b7f83",
+  "#8a8f93",
+  "#7a5244"
+ ],
+ "palettes": [
+  {
+   "name": "Alleghe",
+   "lat": 46.4067,
+   "lon": 12.0205,
+   "km": 0.5,
+   "walls": [
+    "#f0ede6",
+    "#efe6cc",
+    "#eadfd6",
+    "#5b4032",
+    "#8a5a3a",
+    "#b9b2a6"
+   ],
+   "roofs": [
+    "#4a4038",
+    "#5a4a40",
+    "#7b7f83",
+    "#a0684a"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Pecol and Mareson",
+   "lat": 46.3915,
+   "lon": 12.105,
+   "km": 0.9,
+   "walls": [
+    "#f0ede6",
+    "#efe6cc",
+    "#e6dcc6",
+    "#8a5a3a"
+   ],
+   "roofs": [
+    "#4a4038",
+    "#7b7f83",
+    "#5a4a40"
+   ],
+   "style": "balcony"
+  }
+ ],
+ "places": [
+  {
+   "name": "Monte Civetta",
+   "he": "מונטה צ'יבטה 3220",
+   "kind": "peak",
+   "lat": 46.38013,
+   "lon": 12.05335
+  },
+  {
+   "name": "Monte Pelmo",
+   "he": "מונטה פלמו 3168",
+   "kind": "peak",
+   "lat": 46.41998,
+   "lon": 12.13473
+  },
+  {
+   "name": "Cima Fertazza",
+   "he": "צ'ימה פרטאצה 2101",
+   "kind": "peak",
+   "lat": 46.42394,
+   "lon": 12.04378
+  },
+  {
+   "name": "Lago di Alleghe",
+   "he": "אגם אלגה",
+   "kind": "landmark",
+   "lat": 46.40496,
+   "lon": 12.01558
+  },
+  {
+   "name": "Lago di Coldai",
+   "he": "אגם קולדאי",
+   "kind": "landmark",
+   "lat": 46.39866,
+   "lon": 12.06138
+  },
+  {
+   "name": "Rifugio Coldai",
+   "he": "בקתת קולדאי",
+   "kind": "landmark",
+   "lat": 46.39939,
+   "lon": 12.06884
+  },
+  {
+   "name": "Rifugio Tissi",
+   "he": "בקתת טיסי",
+   "kind": "landmark",
+   "lat": 46.38811,
+   "lon": 12.03329
+  },
+  {
+   "name": "Cervo del Fertazza",
+   "he": "האייל הענק של פרטאצה",
+   "kind": "landmark",
+   "lat": 46.42313,
+   "lon": 12.04641
+  },
+  {
+   "name": "Passo Staulanza",
+   "he": "פאסו סטאולנצה",
+   "kind": "landmark",
+   "lat": 46.42099,
+   "lon": 12.10449
+  },
+  {
+   "name": "San Biagio, Alleghe",
+   "he": "כנסיית סן ביאג'ו",
+   "kind": "landmark",
+   "lat": 46.40621,
+   "lon": 12.02006
+  },
+  {
+   "name": "Rifugio Col dei Baldi",
+   "he": "בקתת קול דיי באלדי",
+   "kind": "food",
+   "lat": 46.41497,
+   "lon": 12.06831
+  },
+  {
+   "name": "Grande Baita Civetta",
+   "he": "גרנדה באיטה צ'יבטה",
+   "kind": "food",
+   "lat": 46.41228,
+   "lon": 12.04533
+  },
+  {
+   "name": "Baita Scoiattolo",
+   "he": "באיטה סקויאטולו",
+   "kind": "food",
+   "lat": 46.41187,
+   "lon": 12.0454
+  },
+  {
+   "name": "Ristoro Fontanabona",
+   "he": "פונטנבונה",
+   "kind": "food",
+   "lat": 46.41038,
+   "lon": 12.04829
+  },
+  {
+   "name": "Ristoro Belvedere – Cima Fertazza",
+   "he": "בלוודרה – צ'ימה פרטאצה",
+   "kind": "food",
+   "lat": 46.42334,
+   "lon": 12.04574
+  },
+  {
+   "name": "Ristoro Fertazza",
+   "he": "ריסטורו פרטאצה",
+   "kind": "food",
+   "lat": 46.42866,
+   "lon": 12.05213
+  },
+  {
+   "name": "Ristoro La Ciasela",
+   "he": "לה צ'אזלה",
+   "kind": "food",
+   "lat": 46.42297,
+   "lon": 12.05146
+  },
+  {
+   "name": "Su'n Paradis",
+   "he": "סון פרדיס",
+   "kind": "food",
+   "lat": 46.37084,
+   "lon": 12.09127
+  },
+  {
+   "name": "Ristoro da Bepi – Pian del Crep",
+   "he": "דה בפי – פיאן דל קרפ",
+   "kind": "food",
+   "lat": 46.38072,
+   "lon": 12.09394
+  },
+  {
+   "name": "Baita Civetta al Casot",
+   "he": "באיטה צ'יבטה אל קאזוט",
+   "kind": "food",
+   "lat": 46.3828,
+   "lon": 12.08625
+  },
+  {
+   "name": "Rifugio Palafavera",
+   "he": "בקתת פלאפאוורה",
+   "kind": "food",
+   "lat": 46.4026,
+   "lon": 12.10055
+  }
+ ],
+ "parts": [
+  {
+   "name": "Alleghe – Piani di Pezzè",
+   "he": "אלגה – פיאני די פצה",
+   "lat": 46.413,
+   "lon": 12.045,
+   "km": 5,
+   "also": [
+    "Alleghe",
+    "Col dei Baldi",
+    "Piani di Pezzè",
+    "אלגה",
+    "קול דיי באלדי"
+   ]
+  },
+  {
+   "name": "Val di Zoldo – Pecol",
+   "he": "ואל די צולדו – פקול",
+   "lat": 46.388,
+   "lon": 12.098,
+   "km": 5,
+   "also": [
+    "Zoldo",
+    "Zoldo Alto",
+    "Pecol",
+    "Palafavera",
+    "Pian del Crep",
+    "צולדו",
+    "פקול",
+    "פלאפאוורה"
+   ]
+  },
+  {
+   "name": "Selva di Cadore – Fertazza",
+   "he": "סלבה די קדורה – פרטאצה",
+   "lat": 46.433,
+   "lon": 12.06,
+   "km": 5,
+   "also": [
+    "Selva di Cadore",
+    "Pescul",
+    "Santa Fosca",
+    "Fertazza",
+    "Val Fiorentina",
+    "פסקול",
+    "סלבה די קדורה"
+   ]
+  }
+ ],
+ "he": {
+  "Alleghe": "אלגה",
+  "Masarè": "מזארה",
+  "Caprile": "קפרילה",
+  "Pecol": "פקול",
+  "Mareson": "מארזון",
+  "Pianaz": "פיאנאץ",
+  "Pescul": "פסקול",
+  "Santa Fosca": "סנטה פוסקה",
+  "Selva di Cadore": "סלבה די קדורה",
+  "Palafavera": "פלאפאוורה",
+  "Zoldo Alto": "צולדו אלטו",
+  "Colle Santa Lucia": "קולה סנטה לוצ'יה",
+  "Coi": "קוי",
+  "Fusine": "פוזינה",
+  "Dont": "דונט",
+  "L'Andria": "ל'אנדריה",
+  "Santa Maria delle Grazie": "סנטה מריה דלה גרציה",
+  "Soramaè": "סוראמאה",
+  "Brusadaz": "ברוזאדאץ",
+  "Fernazza": "פרנאצה",
+  "Coldemies": "קולדמייס"
+ }
+}

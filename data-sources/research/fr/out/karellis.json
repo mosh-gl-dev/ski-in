@@ -1,0 +1,104 @@
+{
+ "key": "karellis",
+ "status": "open",
+ "status_note": "Two separate resorts. Season 2026/27: Les Karellis 19 December to 10 April, Albiez-Montrond 19 December to 21 March",
+ "official_km": 60,
+ "official_lifts": 16,
+ "map_errors": [
+  "Échaux is a fixed four-seater, the map says 3 seats",
+  "Fontagnoux and Chaudannes are four-seaters, Granges a two-seater: the map has no seats for them",
+  "The Tétras drag of 2025 (384 m, 1612 to 1690 m, west part of the Karellis snow front) is missing; its ends could not be located on the aerial",
+  "Les Karellis and Albiez-Montrond have separate lift passes and no linking lift on the map; the official 60 km and 16 lifts are of Les Karellis alone"
+ ],
+ "signature": [
+  "Les Karellis, curved gallery building 45.22778,6.40513: horseshoe of 39 x 67 m, 6 m high, brown wood under a pale green-grey tin roof, round hall of 45 x 50 m and 10 m high at its north side (45.22829,6.40536)",
+  "Les Karellis, stepped wooden blocks 45.22865,6.40431: 103 x 59 m, 24 m high, dark red-brown boards, red-brown and grey flat roofs, forest right behind",
+  "Aiguilles d'Arves 45.12856,6.33777: three grey rock needles south of the area, 7.7 km outside the box, the view of every photo from Albiez"
+ ],
+ "facts": [
+  {
+   "about": "Vinouve",
+   "what": "Doppelmayr detachable six-seater of 2006, no bubbles seen; stations in orange-brown wood with a round glass gable",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd6-de-vinouve-doppelmayr-2873.html"
+  },
+  {
+   "about": "Plan du Four",
+   "what": "detachable four-seater, angular dark grey hoods",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsd4-du-plan-du-four-gmm-52.html"
+  },
+  {
+   "about": "Fontagnoux",
+   "what": "fixed four-seater, white cabin with the name of the lift at the bottom",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsf4-des-fontagnoux-gmm-2820.html"
+  },
+  {
+   "about": "Arpons",
+   "what": "fixed four-seater, white cabin",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsf4-des-arpons-gmm-2821.html"
+  },
+  {
+   "about": "Chaudannes",
+   "what": "fixed four-seater, white frame with curved dark glass",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsf4-des-chaudannes-montaz-mautino-6745.html"
+  },
+  {
+   "about": "Échaux",
+   "what": "fixed four-seater (the map says three seats), white cabin with letters",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsf4-des-echaux-gmm-994.html"
+  },
+  {
+   "about": "Granges",
+   "what": "fixed two-seater of 1985 from the car parks to the snow front; the wooden blocks of the resort behind it",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tsf2-des-granges-montaz-mautino-53.html"
+  },
+  {
+   "about": "Tétras",
+   "what": "new drag lift of 2025 at the west part of the snow front, 384 m, 1612 to 1690 m; takes the place of the two Prés drags",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tke-du-tetras-gmm-9595.html"
+  },
+  {
+   "about": "Les Karellis",
+   "what": "resort of 1975: big blocks clad in dark and red-brown wood with many windows, flat roofs, up to 7-8 floors; one block in light grey render",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-tke-du-tetras-gmm-9595.html"
+  },
+  {
+   "about": "Albiez-Montrond",
+   "what": "village square: red and brown wooden houses, cream renders, old wooden sheds, grey tin roofs",
+   "seen": "photo",
+   "url": "https://www.flickr.com/photos/53006341@N02/5469565964"
+  },
+  {
+   "about": "Albiez-Montrond, pink house",
+   "what": "pink render under a grey roof",
+   "seen": "photo",
+   "url": "https://www.flickr.com/photos/53006341@N02/5468973855"
+  },
+  {
+   "about": "Aiguilles d'Arves",
+   "what": "three rock needles that close the view to the south of the area",
+   "seen": "photo",
+   "url": "https://www.flickr.com/photos/96282742@N07/14843321888"
+  },
+  {
+   "about": "Season, Les Karellis",
+   "what": "19 December 2026 to 10 April 2027, 60 km, 16 lifts, 31 pistes (6 green, 7 blue, 14 red, 4 black)",
+   "seen": "text",
+   "url": "https://guide-ski.fr/?p=12501"
+  },
+  {
+   "about": "Season, Albiez-Montrond",
+   "what": "19 December 2026 to 21 March 2027; 8 lifts, 26 pistes",
+   "seen": "text",
+   "url": "https://www.skiinfo.fr/alpes-du-nord/albiez-montrond/station-de-ski.html"
+  }
+ ]
+}

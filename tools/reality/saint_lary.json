@@ -1,0 +1,338 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/fr/out/saint_lary.json",
+ "lifts": {
+  "Vignec - Saint-Lary 1700": {
+   "he": "ויניאק - סן לארי 1700",
+   "seats": 8,
+   "colour": "#b4b7ba",
+   "station": [
+    "stationHood",
+    "#8f5a2e"
+   ]
+  },
+  "Pic Lumière": {
+   "he": "פיק לומייר",
+   "colour": "#3f6f9f",
+   "station": [
+    "stationBox",
+    "#e9e7e1"
+   ]
+  },
+  "Bouleaux": {
+   "he": "בולו",
+   "station": [
+    "stationHood",
+    "#c4c8cc"
+   ]
+  },
+  "Espiaube": {
+   "he": "אספיוב",
+   "colour": "#1d1f23",
+   "station": [
+    "stationHood",
+    "#23262c"
+   ]
+  },
+  "Foret": {
+   "he": "פורה",
+   "station": [
+    "stationHood",
+    "#23262c"
+   ]
+  },
+  "Tourette": {
+   "he": "טורט",
+   "station": [
+    "stationHood",
+    "#23262c"
+   ]
+  },
+  "Saboures": {
+   "he": "סאבור",
+   "station": [
+    "stationHood",
+    "#98683a"
+   ]
+  },
+  "Soumaye": {
+   "he": "סומאי",
+   "station": [
+    "stationHood",
+    "#4d5236"
+   ]
+  },
+  "Soum de Matte": {
+   "he": "סום דה מאט"
+  },
+  "Aulon": {
+   "he": "אולון"
+  },
+  "Lac": {
+   "he": "לאק"
+  },
+  "Lita": {
+   "he": "ליטה"
+  },
+  "Adet": {
+   "he": "אדט"
+  },
+  "Glacier": {
+   "he": "גלסייה"
+  },
+  "Arrouyes": {
+   "he": "ארוי"
+  },
+  "Corneblanque": {
+   "he": "קורנבלנק"
+  },
+  "Isards": {
+   "he": "איזאר"
+  },
+  "Garlitz": {
+   "he": "גרליץ"
+  },
+  "Col": {
+   "he": "קול"
+  },
+  "Gentianes": {
+   "he": "ז'נסיאן"
+  },
+  "Baby Merlans": {
+   "he": "בייבי מרלאן"
+  },
+  "Ludette": {
+   "he": "לודט"
+  },
+  "Kid Park": {
+   "he": "קיד פארק"
+  },
+  "École": {
+   "he": "אקול"
+  }
+ },
+ "pistes": [
+  {
+   "name": "Ludette",
+   "lat": 42.81267,
+   "lon": 0.28884,
+   "colour": "green"
+  },
+  {
+   "name": "Combe Saboures",
+   "lat": 42.83266,
+   "lon": 0.23619,
+   "colour": "blue"
+  },
+  {
+   "name": "Balcon Mouscades 1",
+   "lat": 42.83263,
+   "lon": 0.23671,
+   "colour": "blue"
+  }
+ ],
+ "walls": [
+  "#e6dfd0",
+  "#b3a48b",
+  "#9b9080",
+  "#d6ccb8",
+  "#f0ece2",
+  "#8a6343",
+  "#6b4a33"
+ ],
+ "roofs": [
+  "#50555e",
+  "#3f444c",
+  "#6d7178",
+  "#7d7a74"
+ ],
+ "palettes": [
+  {
+   "name": "Pla d'Adet",
+   "lat": 42.8132,
+   "lon": 0.2935,
+   "km": 0.45,
+   "walls": [
+    "#8f8a82",
+    "#e8e6e0",
+    "#3d4149",
+    "#cfc6b6",
+    "#7a5238"
+   ],
+   "roofs": [
+    "#6b6761",
+    "#57606e",
+    "#8a8680"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Espiaube",
+   "lat": 42.8256,
+   "lon": 0.2584,
+   "km": 0.25,
+   "walls": [
+    "#b98a52",
+    "#c9c6be",
+    "#8a6343"
+   ],
+   "roofs": [
+    "#2f3540",
+    "#9aa0a6"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Soulan",
+   "lat": 42.8302,
+   "lon": 0.2943,
+   "km": 0.35,
+   "walls": [
+    "#9b8f7c",
+    "#857a69",
+    "#b3a48b"
+   ],
+   "roofs": [
+    "#4a4f59",
+    "#5a5f68"
+   ],
+   "style": "render"
+  }
+ ],
+ "places": [
+  {
+   "name": "Pla d'Adet",
+   "he": "פלה ד'אדט 1700",
+   "kind": "village",
+   "lat": 42.81339,
+   "lon": 0.29658
+  },
+  {
+   "name": "Espiaube",
+   "he": "אספיוב 1600",
+   "kind": "village",
+   "lat": 42.82569,
+   "lon": 0.25866
+  },
+  {
+   "name": "La Cabane",
+   "he": "לה קבאן 1600",
+   "kind": "village",
+   "lat": 42.81529,
+   "lon": 0.29166
+  },
+  {
+   "name": "Les 3 Guides 2400",
+   "he": "לה טרואה גיד",
+   "kind": "food",
+   "lat": 42.831481,
+   "lon": 0.246533
+  },
+  {
+   "name": "Les Merlans",
+   "he": "לה מרלאן",
+   "kind": "food",
+   "lat": 42.828519,
+   "lon": 0.220784
+  },
+  {
+   "name": "Refuge de l'Oule",
+   "he": "רפוז' דה ל'אול",
+   "kind": "food",
+   "lat": 42.824433,
+   "lon": 0.207396
+  },
+  {
+   "name": "Lac de l'Oule",
+   "he": "אגם ל'אול",
+   "kind": "landmark",
+   "lat": 42.83327,
+   "lon": 0.20012
+  },
+  {
+   "name": "Col de Portet",
+   "he": "קול דה פורטה 2215",
+   "kind": "landmark",
+   "lat": 42.8332,
+   "lon": 0.2368
+  },
+  {
+   "name": "Snowpark Saint-Lary",
+   "he": "סנואופארק סן לארי",
+   "kind": "landmark",
+   "lat": 42.83383,
+   "lon": 0.2346
+  },
+  {
+   "name": "Téléphérique du Pic Lumière",
+   "he": "הרכבל הישן פיק לומייר",
+   "kind": "landmark",
+   "lat": 42.816674,
+   "lon": 0.320188
+  },
+  {
+   "name": "Thermes de Saint-Lary",
+   "he": "המרחצאות של סן לארי",
+   "kind": "landmark",
+   "lat": 42.819497,
+   "lon": 0.320703
+  },
+  {
+   "name": "Chapelle Sainte-Marie",
+   "he": "קפלת סנט מארי",
+   "kind": "landmark",
+   "lat": 42.81967,
+   "lon": 0.32312
+  },
+  {
+   "name": "Église Saint-Bertrand",
+   "he": "כנסיית סן ברטראן",
+   "kind": "landmark",
+   "lat": 42.816865,
+   "lon": 0.321674
+  },
+  {
+   "name": "Soum de Matte",
+   "he": "סום דה מאט 2377",
+   "kind": "peak",
+   "lat": 42.81364,
+   "lon": 0.25809
+  },
+  {
+   "name": "Pic d'Arrouye",
+   "he": "פיק ד'ארוי 2566",
+   "kind": "peak",
+   "lat": 42.81199,
+   "lon": 0.2476
+  },
+  {
+   "name": "L'Arbizon",
+   "he": "ל'ארביזון 2831",
+   "kind": "peak",
+   "lat": 42.87607,
+   "lon": 0.27254
+  }
+ ],
+ "he": {
+  "Aragnouet": "ארניואה",
+  "Aulon": "אולון",
+  "Cadeilhan-Trachère": "קדיאן-טראשר",
+  "Saint-Lary-Soulan": "סן לארי סולאן",
+  "Vielle-Aure": "ויאל-אור",
+  "Vignec": "ויניאק",
+  "Pla d'Adet": "פלה ד'אדט",
+  "Espiaube": "אספיוב",
+  "Soulan": "סולאן"
+ },
+ "crowds": [
+  {
+   "lat": 42.83172,
+   "lon": 0.24648,
+   "heading": 160,
+   "w": 0.011,
+   "d": 0.008,
+   "n": 45,
+   "party": true
+  }
+ ]
+}

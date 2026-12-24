@@ -1,0 +1,140 @@
+[   8.1s] caucasus: 40 sites, footprint 3139 km2 (discs), planet 7000 km2, radius 23.6 km, fill 45%
+[  10.2s] layout: 40 sites, 1811 iterations, worst overlap left 0.03 km
+[  10.2s] 4e8e449f21d9: turned 0 degrees, room to the neighbours 4.29 -> 4.29 km (Keltepe (Karabük))
+[  10.2s] gudauri: turned 0 degrees, room to the neighbours 0.63 -> 0.63 km (Elbrus – Cheget)
+[  10.3s] 6d311008118e: turned 0 degrees, room to the neighbours 0.76 -> 0.76 km (Gudauri)
+[  10.4s] 66a87a292b88: turned 0 degrees, room to the neighbours 0.60 -> 0.60 km (Elbrus – Cheget)
+[  10.4s] 5ba6c51fb3aa: turned 0 degrees, room to the neighbours 1.34 -> 1.34 km (Kartepe)
+[  10.4s] 3f3d685178a3: turned 0 degrees, room to the neighbours 0.68 -> 0.68 km (Svaneti – Mestia (Tetnuldi – Hatsvali))
+[  10.5s] 909d5fa1f3eb: turned 0 degrees, room to the neighbours 0.60 -> 0.60 km (Svaneti – Mestia (Tetnuldi – Hatsvali))
+[  10.5s] e0afb9cb68cb: turned 0 degrees, room to the neighbours 2.79 -> 2.79 km (Denizli – Bozdağ)
+[  10.5s] 033ab94c9e44: turned 0 degrees, room to the neighbours 9.00 -> 9.00 km ()
+[  10.5s] 45b8ade0781e: turned 0 degrees, room to the neighbours 5.23 -> 5.23 km (Erciyes)
+[  17.2s] mesh: n 240, 576002 vertices, 1152000 triangles, edge about 109 m
+[  24.7s] terrain: highest 3717 m, water 4.2%, snow and mountain 39.2%
+[  27.5s] Krasnaya Polyana (Rosa Khutor – Gazprom – Alpika): 67 of 67 lifts matched to OpenStreetMap, 46 with real pylons, 199 runs numbered
+[  28.7s] Palandöken – Konaklı (Erzurum): 18 of 18 lifts matched to OpenStreetMap, 16 with real pylons, 16 runs numbered
+[  29.0s] Erciyes: 16 of 16 lifts matched to OpenStreetMap, 12 with real pylons, 35 runs numbered
+[  29.2s] gudauri: 17 of 17 lifts matched to OpenStreetMap, 10 with real pylons, 39 runs numbered
+[  29.9s] Bakuriani (Kokhta – Mitarbi – Didveli): 15 of 16 lifts matched to OpenStreetMap, 6 with real pylons, 35 runs numbered
+[  30.5s] Mzaar Kfardebian – Qanat Bakish – Zaarour: 28 of 28 lifts matched to OpenStreetMap, 22 with real pylons, 0 runs numbered
+[  30.7s] Shahdag: 13 of 13 lifts matched to OpenStreetMap, 7 with real pylons, 12 runs numbered
+[  30.9s] Arkhyz: 11 of 11 lifts matched to OpenStreetMap, 9 with real pylons, 36 runs numbered
+[  31.0s] Kartalkaya: 13 of 13 lifts matched to OpenStreetMap, 3 with real pylons, 16 runs numbered
+[  31.1s] Svaneti – Mestia (Tetnuldi – Hatsvali): 9 of 9 lifts matched to OpenStreetMap, 8 with real pylons, 13 runs numbered
+[  31.5s] Tsaghkadzor: 5 of 5 lifts matched to OpenStreetMap, 5 with real pylons, 25 runs numbered
+[  31.7s] Dizin – Darbandsar – Shemshak (Alborz): 27 of 27 lifts matched to OpenStreetMap, 16 with real pylons, 0 runs numbered
+[  31.9s] Uludağ: 26 of 26 lifts matched to OpenStreetMap, 16 with real pylons, 24 runs numbered
+[  32.1s] Dombay: 13 of 13 lifts matched to OpenStreetMap, 8 with real pylons, 19 runs numbered
+[  32.3s] Elbrus – Cheget: 13 of 13 lifts matched to OpenStreetMap, 10 with real pylons, 0 runs numbered
+[  32.5s] Sarıkamış: 4 of 4 lifts matched to OpenStreetMap, 4 with real pylons, 8 runs numbered
+[  32.5s] Davraz (Isparta): 7 of 7 lifts matched to OpenStreetMap, 5 with real pylons, 12 runs numbered
+[  32.6s] Tufandag (Gabala): 5 of 5 lifts matched to OpenStreetMap, 5 with real pylons, 0 runs numbered
+[  32.6s] Mount Hermon: 10 of 10 lifts matched to OpenStreetMap, 5 with real pylons, 20 runs numbered
+[  33.1s] Ilgaz (Yıldıztepe – Yurduntepe): 6 of 6 lifts matched to OpenStreetMap, 6 with real pylons, 0 runs numbered
+[  33.2s] Ergan Dağı (Erzincan): 5 of 5 lifts matched to OpenStreetMap, 4 with real pylons, 5 runs numbered
+[  33.2s] Kartepe: 5 of 5 lifts matched to OpenStreetMap, 1 with real pylons, 0 runs numbered
+[  33.3s] Myler Mountain Resort: 3 of 3 lifts matched to OpenStreetMap, 0 with real pylons, 1 runs numbered
+[  33.3s] Denizli – Bozdağ: 4 of 4 lifts matched to OpenStreetMap, 1 with real pylons, 1 runs numbered
+[  33.4s] Goderdzi: 3 of 3 lifts matched to OpenStreetMap, 2 with real pylons, 5 runs numbered
+[  33.4s] The Cedars: 6 of 6 lifts matched to OpenStreetMap, 5 with real pylons, 0 runs numbered
+[  33.5s] Troodos: 4 of 4 lifts matched to OpenStreetMap, 1 with real pylons, 9 runs numbered
+[  33.5s] Saklıkent (Antalya): 2 of 2 lifts matched to OpenStreetMap, 1 with real pylons, 0 runs numbered
+[  33.6s] Laklouk: 5 of 5 lifts matched to OpenStreetMap, 4 with real pylons, 0 runs numbered
+[  33.6s] Shirbad (Mashhad): 1 of 1 lifts matched to OpenStreetMap, 1 with real pylons, 0 runs numbered
+[  33.6s] Çambaşı (Ordu): 2 of 2 lifts matched to OpenStreetMap, 2 with real pylons, 0 runs numbered
+[  33.7s] Bingöl Hesarek: 1 of 1 lifts matched to OpenStreetMap, 0 with real pylons, 0 runs numbered
+[  33.7s] Jermuk: 1 of 1 lifts matched to OpenStreetMap, 1 with real pylons, 0 runs numbered
+[  33.9s] Tochal: 7 of 7 lifts matched to OpenStreetMap, 5 with real pylons, 0 runs numbered
+[  34.5s] Keltepe (Karabük): 2 of 2 lifts matched to OpenStreetMap, 1 with real pylons, 0 runs numbered
+[  34.5s] Pooladkaf (Shiraz): 2 of 2 lifts matched to OpenStreetMap, 1 with real pylons, 0 runs numbered
+[  34.5s] Fereydunshahr Ski Resort: 2 of 2 lifts matched to OpenStreetMap, 1 with real pylons, 0 runs numbered
+[  34.5s] Khor Ski Resort: 1 of 1 lifts matched to OpenStreetMap, 0 with real pylons, 0 runs numbered
+[  34.5s] Alvares Ski Complex: 1 of 1 lifts matched to OpenStreetMap, 1 with real pylons, 0 runs numbered
+[  34.6s] Papaei Ski Resort: 2 of 2 lifts matched to OpenStreetMap, 0 with real pylons, 0 runs numbered
+[  34.6s] lines: 1444, 26566 points
+[  35.6s] landmarks: hagiaSophia, gergetiChurch, maidenTower, pyramids, domeOfRock, ararat
+[  35.9s] Krasnaya Polyana (Rosa Khutor – Gazprom – Alpika): 106 stretches of real road, 37.8 km
+[  36.0s] Palandöken – Konaklı (Erzurum): 16 stretches of real road, 28.9 km
+[  36.0s] Erciyes: 20 stretches of real road, 19.5 km
+[  36.4s] gudauri: 102 stretches of real road, 59.8 km
+[  36.5s] Bakuriani (Kokhta – Mitarbi – Didveli): 27 stretches of real road, 28.1 km
+[  36.8s] Mzaar Kfardebian – Qanat Bakish – Zaarour: 52 stretches of real road, 44.4 km
+[  36.9s] Shahdag: 8 stretches of real road, 12.3 km
+[  36.9s] Arkhyz: 9 stretches of real road, 5.7 km
+[  36.9s] Kartalkaya: 1 stretches of real road, 3.5 km
+[  37.1s] Svaneti – Mestia (Tetnuldi – Hatsvali): 43 stretches of real road, 31.2 km
+[  37.1s] Tsaghkadzor: 11 stretches of real road, 4.5 km
+[  37.2s] Dizin – Darbandsar – Shemshak (Alborz): 41 stretches of real road, 30.4 km
+[  37.7s] Uludağ: 145 stretches of real road, 52.2 km
+[  37.7s] Dombay: 10 stretches of real road, 4.0 km
+[  37.7s] Elbrus – Cheget: 9 stretches of real road, 7.0 km
+[  37.8s] Sarıkamış: 8 stretches of real road, 9.3 km
+[  38.0s] Tufandag (Gabala): 32 stretches of real road, 14.8 km
+[  38.3s] Mount Hermon: 90 stretches of real road, 45.6 km
+[  38.4s] Ilgaz (Yıldıztepe – Yurduntepe): 2 stretches of real road, 8.2 km
+[  38.5s] Ergan Dağı (Erzincan): 11 stretches of real road, 23.4 km
+[  38.6s] Kartepe: 9 stretches of real road, 12.9 km
+[  38.6s] Myler Mountain Resort: 4 stretches of real road, 3.0 km
+[  38.6s] Denizli – Bozdağ: 2 stretches of real road, 2.4 km
+[  38.7s] Goderdzi: 7 stretches of real road, 13.1 km
+[  38.7s] The Cedars: 5 stretches of real road, 5.2 km
+[  38.8s] Troodos: 19 stretches of real road, 11.3 km
+[  38.8s] Saklıkent (Antalya): 2 stretches of real road, 4.8 km
+[  39.0s] Laklouk: 6 stretches of real road, 10.9 km
+[  39.0s] Çambaşı (Ordu): 23 stretches of real road, 12.8 km
+[  39.1s] Bingöl Hesarek: 4 stretches of real road, 6.7 km
+[  39.1s] Jermuk: 15 stretches of real road, 7.5 km
+[  39.4s] Tochal: 92 stretches of real road, 24.3 km
+[  39.4s] Pooladkaf (Shiraz): 1 stretches of real road, 4.1 km
+[  39.4s] Fereydunshahr Ski Resort: 1 stretches of real road, 3.8 km
+[  39.5s] Khor Ski Resort: 3 stretches of real road, 5.2 km
+[  39.5s] Alvares Ski Complex: 1 stretches of real road, 2.0 km
+[  39.5s] Papaei Ski Resort: 4 stretches of real road, 9.5 km
+[  64.7s] roads: 7074, 51756 points
+[  66.3s] Krasnaya Polyana (Rosa Khutor – Gazprom – Alpika): 1895 of 1895 houses placed, 0 trees, 10 snow guns, 6 avalanche barriers, 162 named places
+[  66.4s] Palandöken – Konaklı (Erzurum): 247 of 247 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 4 named places
+[  66.5s] Erciyes: 108 of 108 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 9 named places
+[  71.4s] gudauri: 2994 buildings in their real outline (0 with the facade of a photo), 259143 corners, 122557 triangles
+[  71.6s] gudauri: 2994 of 2994 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 86 named places
+[  72.4s] Bakuriani (Kokhta – Mitarbi – Didveli): 1833 of 1833 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 9 named places
+[  73.6s] Mzaar Kfardebian – Qanat Bakish – Zaarour: 1852 of 1852 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 10 named places
+[  73.7s] Shahdag: 195 of 195 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 9 named places
+[  73.9s] Arkhyz: 191 of 191 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 32 named places
+[  73.9s] Kartalkaya: 33 of 33 houses placed, 1 trees, 0 snow guns, 0 avalanche barriers, 1 named places
+[  75.0s] Svaneti – Mestia (Tetnuldi – Hatsvali): 1935 of 1935 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 52 named places
+[  75.3s] Tsaghkadzor: 409 of 409 houses placed, 1 trees, 0 snow guns, 0 avalanche barriers, 5 named places
+[  75.4s] Dizin – Darbandsar – Shemshak (Alborz): 101 of 101 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 12 named places
+[  75.8s] Uludağ: 458 of 458 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 28 named places
+[  76.0s] Dombay: 404 of 404 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 43 named places
+[  76.3s] Elbrus – Cheget: 629 of 629 houses placed, 0 trees, 0 snow guns, 1 avalanche barriers, 85 named places
+[  76.3s] Sarıkamış: 45 of 45 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 4 named places
+[  76.3s] Davraz (Isparta): 19 of 19 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 4 named places
+[  76.4s] Tufandag (Gabala): 111 of 111 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 13 named places
+[  78.9s] Mount Hermon: 3262 of 3262 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 17 named places
+[  79.0s] Ilgaz (Yıldıztepe – Yurduntepe): 40 of 40 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 0 named places
+[  79.0s] Ergan Dağı (Erzincan): 3 of 3 houses placed, 1 trees, 0 snow guns, 0 avalanche barriers, 4 named places
+[  79.1s] Kartepe: 27 of 27 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 1 named places
+[  79.1s] Myler Mountain Resort: 10 of 10 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 1 named places
+[  79.1s] Denizli – Bozdağ: 8 of 8 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 1 named places
+[  79.2s] Goderdzi: 296 of 296 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 4 named places
+[  79.3s] The Cedars: 110 of 110 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 1 named places
+[  79.4s] Troodos: 144 of 144 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 9 named places
+[  79.4s] Saklıkent (Antalya): 16 of 16 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 1 named places
+[  79.6s] Laklouk: 390 of 390 houses placed, 1 trees, 0 snow guns, 0 avalanche barriers, 2 named places
+[  79.6s] Shirbad (Mashhad): 1 of 1 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 0 named places
+[  79.8s] Çambaşı (Ordu): 413 of 413 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 5 named places
+[  79.8s] Bingöl Hesarek: 9 of 9 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 0 named places
+[  80.0s] Jermuk: 302 of 302 houses placed, 1 trees, 0 snow guns, 0 avalanche barriers, 7 named places
+[  80.9s] Tochal: 1758 of 1758 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 50 named places
+[  80.9s] Keltepe (Karabük): 4 of 4 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 1 named places
+[  80.9s] Pooladkaf (Shiraz): 6 of 6 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 0 named places
+[  80.9s] Fereydunshahr Ski Resort: 3 of 3 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 0 named places
+[  80.9s] Khor Ski Resort: 3 of 3 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 1 named places
+[  80.9s] Alvares Ski Complex: 6 of 6 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 1 named places
+[  80.9s] Papaei Ski Resort: 2 of 2 houses placed, 0 trees, 0 snow guns, 0 avalanche barriers, 0 named places
+[  80.9s] plain houses: 17278 roofs in 969 quarters
+[  80.9s] woods: 37 sites, 1.3 MB
+[  81.0s] things: avalancheFence 7, barn 15, beehives 7, boat 8, boathouse 3, broadleaf 735, broadleaf2 367, buoyRed 4, bush 294, campfire 5, churchArmenian 4, churchGeorgian 11, churchSouth 3, conifer 4, conifer2 735, coniferSnowy 1, cow 130, crossMonument 1, cyclist 7, deer 20, dragPylon 324, dragStation 292, ducks 10, fisherman 7, flowerPatch 350, fountain 4, fox 5, fuelStation 1, hare 5, hayBales 21, haystack 28, hikers 10, horse 12, ibex 28, lakeIsland 2, liftPylon 2104, liftStation 14, marmot 21, mosaicArc 1, mosque 71, pedalo 5, picnicTable 8, pier 3, roadSign 14, rock 84, rowBoat 8, sailboat2 8, scarecrow 5, sheep 54, skiRack 14, sledders 14, snowCannon 10, snowFort 10, snowGroomer 14, stBernard 10, stationHood 276, stationShell 58, streetLamp 28, summitCross 2, swan 14, tent 8, tramPylon 53, waterLilies 14, wayCross 28, windmillSmall 3
+[  95.1s] relief: 44% of the planet has more of it than the mesh shows
+[  95.1s] wrote caucasus_5k.json 242497 bytes, caucasus_5k.bin 16504048 bytes

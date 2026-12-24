@@ -1,46 +1,48 @@
 # USA – Utah & Northern Rockies / ארה"ב – יוטה וצפון הרוקי
 # id	km	lifts	lat	lon	title	also-known-as (merged areas)	passes	villages	groups
-2b281c9d71ed	451	81	40.638	-111.520	Park City Mountain Resort – Deer Valley Resort			Park City; Snyderville	us_rockies
-4a25bce00745	353	62	45.269	-111.426	Big Sky Resort	Yellowstone Club		Big Sky	us_rockies
-e79ac1c7457e	182	14	41.381	-111.761	Powder Mountain Ski Resort				us_rockies
-ca85392d6f68	177	25	40.572	-111.641	Snowbird – Alta Ski Area			Alta; Granite	us_rockies
-3c6e4465254f	96	17	43.596	-110.846	Jackson Hole Mountain Resort			Teton Village	us_rockies
-ceacfef1bc37	95	17	40.604	-111.593	Solitude Mountain Resort – Brighton Resort			Alta	us_rockies
-ea299db4f847	91	13	41.199	-111.863	Snowbasin Resort				us_rockies
-2c614feef1cc	90	12	43.662	-114.394	Sun Valley - Bald Mountain			Ketchum	us_rockies
-a5c436041f60	85	16	48.496	-114.345	Whitefish Mountain Resort				us_rockies
-44ec73786038	77	10	48.380	-116.623	Schweitzer Mountain Resort				us_rockies
-404fd1990d73	76	11	43.768	-116.090	Bogus Basin Mountain Recreation Area				us_rockies
-f3e1145779f8	72	6	43.783	-110.946	Grand Targhee Resort				us_rockies
-6fc9d3500724	63	7	44.683	-116.144	Tamarack Resort				us_rockies
-f002b341d59d	50	6	46.752	-112.326	Great Divide Ski Area			Marysville	us_rockies
-11d7dfb65689	50	6	45.002	-116.144	Brundage Mountain				us_rockies
-b17846d0c51f	48	8	46.264	-113.248	Discovery Ski Area				us_rockies
-c0006732ccce	46	7	47.497	-116.129	Silver Mountain Resort			Kellogg; Wardner	us_rockies
-084c0c6786bb	45	7	41.095	-111.831	Wasatch Peaks Ranch				us_rockies
-4be0736b6bf0	43	12	45.817	-110.916	Bridger Bowl			Bridger	us_rockies
-100ca065e370	43	6	47.022	-114.004	Montana Snowbowl				us_rockies
-f7eaf8603fb8	39	8	45.697	-113.959	Lost Trail				us_rockies
+e81cfedca2e5	261	44	40.654	-111.552	Park City Mountain	Park City Mountain Resort		Park City; Snyderville	us_rockies
+090284fae9ac	249	45	45.282	-111.422	Big Sky Resort			Big Sky	us_rockies
+c079b63ae9d2	190	37	40.616	-111.478	Deer Valley	Deer Valley Resort		Park City	us_rockies
+e79ac1c7457e	182	14	41.381	-111.761	Powder Mountain	Powder Mountain Ski Resort; Pow Mow; Eden			us_rockies
+ca85392d6f68	177	25	40.572	-111.641	Alta – Snowbird	Snowbird – Alta Ski Area; Alta; Snowbird; AltaBird; Little Cottonwood Canyon		Alta; Granite	us_rockies
+26df9c3368dd	104	17	45.238	-111.435	Yellowstone Club			Big Sky	us_rockies
+3c6e4465254f	96	17	43.596	-110.846	Jackson Hole	Jackson Hole Mountain Resort; Teton Village; JHMR		Teton Village	us_rockies
+ceacfef1bc37	95	17	40.604	-111.593	Solitude – Brighton	Solitude Mountain Resort – Brighton Resort; Solitude; Brighton; SolBright; Big Cottonwood Canyon		Alta	us_rockies
+ea299db4f847	91	13	41.199	-111.863	Snowbasin	Snowbasin Resort; Snow Basin; Ogden; Huntsville			us_rockies
+2c614feef1cc	90	12	43.662	-114.394	Sun Valley - Bald Mountain	Sun Valley; Baldy; Ketchum		Ketchum	us_rockies
+a5c436041f60	85	16	48.496	-114.345	Whitefish Mountain	Whitefish Mountain Resort; Big Mountain; Whitefish			us_rockies
+44ec73786038	77	10	48.380	-116.623	Schweitzer	Schweitzer Mountain Resort; Schweitzer Mountain; Sandpoint			us_rockies
+404fd1990d73	76	11	43.768	-116.090	Bogus Basin	Bogus Basin Mountain Recreation Area; Boise			us_rockies
+f3e1145779f8	72	6	43.783	-110.946	Grand Targhee	Grand Targhee Resort; Targhee; Alta Wyoming; Driggs			us_rockies
+6fc9d3500724	63	7	44.683	-116.144	Tamarack Resort	Tamarack; Donnelly			us_rockies
+f002b341d59d	50	6	46.752	-112.326	Great Divide	Great Divide Ski Area; Helena		Marysville	us_rockies
+11d7dfb65689	50	6	45.002	-116.144	Brundage Mountain	Brundage; McCall			us_rockies
+b17846d0c51f	48	8	46.264	-113.248	Discovery	Discovery Ski Area; Discovery Basin; Philipsburg; Anaconda			us_rockies
+c0006732ccce	46	7	47.497	-116.129	Silver Mountain	Silver Mountain Resort; Kellogg		Kellogg; Wardner	us_rockies
+084c0c6786bb	45	7	41.095	-111.831	Wasatch Peaks Ranch	Wasatch Peaks; private club			us_rockies
+4be0736b6bf0	43	12	45.817	-110.916	Bridger Bowl	Bozeman		Bridger	us_rockies
+100ca065e370	43	6	47.022	-114.004	Montana Snowbowl	Missoula; Snowbowl			us_rockies
+f7eaf8603fb8	39	8	45.697	-113.959	Lost Trail Powder Mountain	Lost Trail			us_rockies
 0e8386781aa3	38	7	45.189	-109.352	Red Lodge Mountain				us_rockies
-7a5c8d769640	38	13	37.690	-112.846	Brian Head Resort			Brian Head	us_rockies
+7a5c8d769640	38	13	37.690	-112.846	Brian Head	Brian Head Resort		Brian Head	us_rockies
 3e4fdad8f0fe	37	5	47.450	-115.716	Lookout Pass				us_rockies
-0dca163a9e41	34	10	40.379	-111.588	Sundance Resort				us_rockies
+0dca163a9e41	34	10	40.379	-111.588	Sundance	Sundance Resort; Sundance Mountain Resort; Provo			us_rockies
 7abcc900010b	29	6	41.971	-111.551	Beaver Mountain				us_rockies
 d0001eb6ac7c	26	4	43.640	-111.623	Kelly Canyon Ski Resort				us_rockies
 596382505150	26	4	46.836	-110.708	Showdown				us_rockies
 98e276236e44	24	3	42.774	-112.153	Pebble Creek				us_rockies
 028a76f46324	23	5	38.323	-112.377	Eagle Point				us_rockies
-70fb17518b26	23	6	41.302	-111.868	Nordic Valley Resort (Wolf Mountain)				us_rockies
+70fb17518b26	23	6	41.302	-111.868	Nordic Valley	Nordic Valley Resort (Wolf Mountain); Wolf Mountain; Wolf Creek Utah; Eden			us_rockies
 02f3da9f8de1	23	3	43.488	-114.841	Soldier Mountain Ski Area				us_rockies
 efe068030e72	22	4	48.022	-114.373	Blacktail Mountain Ski Area				us_rockies
 f1eba56e7009	21	3	42.314	-113.613	Pomerelle Mountain Resort				us_rockies
-f820127dd857	20	9	43.466	-110.758	Snow King Mountain			Jackson	us_rockies
+f820127dd857	20	9	43.466	-110.758	Snow King	Snow King Mountain; Jackson; Town Hill		Jackson	us_rockies
 7f179601aa09	19	3	44.605	-107.514	Antelope Butte				us_rockies
 ccfb03e8eb5f	19	5	41.338	-106.179	Snowy Range				us_rockies
 5871b4fdb861	18	2	42.096	-110.824	Pine Creek Ski Area				us_rockies
 45b8adab76a3	16	1	48.606	-115.642	Turner Mountain				us_rockies
 cd5b74475ad7	15	3	47.931	-112.812	Teton Pass Ski Resort				us_rockies
-00a6ae1f0f4f	13	5	43.684	-114.345	Sun Valley - Dollar Mountain			Sun Valley	us_rockies
+00a6ae1f0f4f	13	5	43.684	-114.345	Sun Valley - Dollar Mountain	Sun Valley; Dollar		Sun Valley	us_rockies
 8bad9ba2d3ba	13	3	42.973	-109.752	White Pine Resort				us_rockies
 52bb0fcf58d1	12	1	45.436	-113.136	Maverick Mountain Ski Area				us_rockies
 134a75a7bce1	12	3	42.186	-114.288	Magic Mountain Resort				us_rockies
@@ -58,7 +60,7 @@ e48ecb0fe84f	6	3	44.490	-109.944	Sleeping Giant Winter Sports Area				us_rockies
 f098064a7cdd	4	1	46.073	-116.458	Cottonwood Butte Ski Hill				us_rockies
 e4bfc7b20b9e	4	1	41.163	-111.727	Mountain Green				us_rockies
 c77497b5b5d0	3	1	44.928	-116.161	Little Ski Hill				us_rockies
-b3348db1ee2c	3	4	40.752	-111.584	Woodward			Summit Park	us_rockies
+b3348db1ee2c	3	4	40.752	-111.584	Woodward Park City	Woodward; Gorgoza Park		Summit Park	us_rockies
 295378fa186f	3	1	45.604	-110.923	Bear Canyon				us_rockies
 37bc3dcd943f	3	2	47.066	-116.657	Palouse Divide Nordic Ski Area				us_rockies
 d8178c6e4e9c	3	2	43.495	-114.365	Rotarun Ski Area				us_rockies

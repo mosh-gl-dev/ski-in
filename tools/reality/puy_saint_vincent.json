@@ -1,0 +1,219 @@
+{
+ "_about": "Puy-Saint-Vincent - Vallouise: what was seen on photos and the aerial. Sources: data-sources/research/fr/out/puy_saint_vincent.json",
+ "lifts": {
+  "Les Prés": {
+   "he": "לה פרה",
+   "station": [
+    "stationHood",
+    "#b5783a"
+   ]
+  },
+  "Crête des Bans": {
+   "he": "קרט דה באן",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#a8592c"
+   ]
+  },
+  "Bergerie": {
+   "he": "ברז'רי",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#e8eaec"
+   ]
+  },
+  "Escapade": {
+   "he": "אסקאפאד"
+  },
+  "Pendine": {
+   "he": "פאנדין"
+  },
+  "TSF Lauzes": {
+   "he": "לוז"
+  },
+  "TSF Bruyères": {
+   "he": "ברוייר"
+  },
+  "Rocher Noir": {
+   "he": "רושה נואר"
+  },
+  "Préron": {
+   "he": "פררון"
+  },
+  "Crête": {
+   "he": "קרט"
+  },
+  "Ajourdines": {
+   "he": "אז'ורדין"
+  },
+  "Puy": {
+   "he": "פואי"
+  },
+  "Château d'Eau": {
+   "he": "שאטו ד'או"
+  },
+  "Freyssinnet": {
+   "he": "פרסינה"
+  },
+  "Alp": {
+   "he": "אלפ"
+  },
+  "Exercice 1400": {
+   "he": "מדרון התרגול 1400"
+  }
+ },
+ "walls": [
+  "#e6e4de",
+  "#8a5a36",
+  "#b5763c",
+  "#c2a27e",
+  "#d9ccb4",
+  "#a39a86"
+ ],
+ "roofs": [
+  "#c9c5bb",
+  "#9a968e",
+  "#5f6670",
+  "#8a4a3a"
+ ],
+ "palettes": [
+  {
+   "name": "Puy-Saint-Vincent 1600, La Voile",
+   "lat": 44.819,
+   "lon": 6.4868,
+   "km": 0.2,
+   "walls": [
+    "#e6e4de",
+    "#dcd9d1",
+    "#efede8"
+   ],
+   "roofs": [
+    "#c9c4ba",
+    "#bdb8ae"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Puy-Saint-Vincent 1700, the chalets",
+   "lat": 44.8182,
+   "lon": 6.4808,
+   "km": 0.28,
+   "walls": [
+    "#8a5a36",
+    "#9c6a40",
+    "#6f482d",
+    "#b5763c"
+   ],
+   "roofs": [
+    "#c9c5bb",
+    "#a9a59c",
+    "#8f8b84"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Puy-Saint-Vincent 1400, Les Prés",
+   "lat": 44.8262,
+   "lon": 6.499,
+   "km": 0.35,
+   "walls": [
+    "#b5763c",
+    "#d9ccb4",
+    "#8a5a36",
+    "#e6dfd0"
+   ],
+   "roofs": [
+    "#a8a59d",
+    "#c4c1b9",
+    "#5f6670"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Vallouise",
+   "lat": 44.846,
+   "lon": 6.4882,
+   "km": 0.4,
+   "walls": [
+    "#d9ccb4",
+    "#c9b794",
+    "#a39a86",
+    "#e6dfd0",
+    "#8a6a4c"
+   ],
+   "roofs": [
+    "#a3a098",
+    "#8a867f",
+    "#c4c1b9",
+    "#8a4a3a"
+   ],
+   "style": "render"
+  }
+ ],
+ "places": [
+  {
+   "name": "La Voile, Station 1600",
+   "he": "לה וואל · הבניין הלבן הענק של תחנת 1600",
+   "kind": "landmark",
+   "lat": 44.8189,
+   "lon": 6.4864
+  },
+  {
+   "name": "Puy-Saint-Vincent 1400",
+   "he": "תחנת 1400 · לה פרה",
+   "kind": "village",
+   "lat": 44.82741,
+   "lon": 6.49788
+  },
+  {
+   "name": "Puy-Saint-Vincent 1700",
+   "he": "תחנת 1700 · הצ'אלטים",
+   "kind": "village",
+   "lat": 44.81848,
+   "lon": 6.4824
+  },
+  {
+   "name": "Les Bartavelles",
+   "he": "לה ברטאוול · מסעדה בגובה 2000",
+   "kind": "food",
+   "lat": 44.80858,
+   "lon": 6.47421
+  },
+  {
+   "name": "Crête de la Pendine",
+   "he": "רכס פאנדין 2749",
+   "kind": "peak",
+   "lat": 44.80194,
+   "lon": 6.45342
+  },
+  {
+   "name": "Église Saint-Étienne",
+   "he": "כנסיית סנט אטיין בוואלואיז",
+   "kind": "landmark",
+   "lat": 44.8463,
+   "lon": 6.48763
+  },
+  {
+   "name": "Chapelle Saint-Vincent",
+   "he": "קפלת סן ונסן",
+   "kind": "landmark",
+   "lat": 44.82789,
+   "lon": 6.48311
+  },
+  {
+   "name": "Puy Aillaud",
+   "he": "פואי איו · כפר הררי מעל ואלואיז",
+   "kind": "village",
+   "lat": 44.85508,
+   "lon": 6.48062
+  }
+ ],
+ "he": {
+  "Puy-Saint-Vincent": "פואי סן ונסן",
+  "Vallouise": "ואלואיז",
+  "Pelvoux": "פלבו"
+ }
+}

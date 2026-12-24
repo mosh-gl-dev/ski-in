@@ -1,0 +1,76 @@
+{
+ "_about": "Lifts the map does not have, found by the research (map_errors in data-sources/research/<group>/out). a and b: lat, lon of the bottom and the top.",
+ "chamonix": [
+  {
+   "name": "Les Chosalets",
+   "he": "לה שוזאלה",
+   "kind": "drag",
+   "a": [
+    45.97498,
+    6.92393
+   ],
+   "b": [
+    45.974,
+    6.9275
+   ]
+  },
+  {
+   "name": "Grand Tourchet",
+   "he": "גראן טורשה",
+   "kind": "drag",
+   "a": [
+    45.89231,
+    6.80055
+   ],
+   "b": [
+    45.88951,
+    6.80395
+   ]
+  },
+  {
+   "name": "Petit Tourchet",
+   "he": "פטי טורשה",
+   "kind": "drag",
+   "a": [
+    45.89283,
+    6.80097
+   ],
+   "b": [
+    45.89181,
+    6.80221
+   ]
+  }
+ ],
+ "courmayeur": [
+  {
+   "name": "Skyway Monte Bianco 1",
+   "he": "סקייוויי מונטה ביאנקו",
+   "kind": "tram",
+   "seats": 80,
+   "colour": "#b9bcba",
+   "a": [
+    45.81592,
+    6.95616
+   ],
+   "b": [
+    45.82902,
+    6.94998
+   ]
+  },
+  {
+   "name": "Skyway Monte Bianco 2",
+   "he": "סקייוויי מונטה ביאנקו",
+   "kind": "tram",
+   "seats": 75,
+   "colour": "#b9bcba",
+   "a": [
+    45.82926,
+    6.94979
+   ],
+   "b": [
+    45.84579,
+    6.93191
+   ]
+  }
+ ]
+}

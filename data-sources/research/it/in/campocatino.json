@@ -1,0 +1,226 @@
+{
+ "key": "campocatino",
+ "id": "c766fce6b462",
+ "title": "Campocatino – Campo Staffi",
+ "he": "קמפוקטינו – קמפו סטפי",
+ "km": 18.5,
+ "also": [
+  "Campocatino",
+  "Campo Staffi"
+ ],
+ "villages": [],
+ "web": "https://www.familyparkcampocatino.it/",
+ "middle": [
+  41.88058,
+  13.33884
+ ],
+ "heights_m": [
+  1490.2,
+  1940.2
+ ],
+ "box": {
+  "south": 41.8325,
+  "north": 41.9287,
+  "west": 13.3261,
+  "east": 13.3516
+ },
+ "lifts": [
+  {
+   "name": "Seggiovia Ceraso",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 626,
+   "from_m": 1692,
+   "to_m": 1854,
+   "a": [
+    41.92819,
+    13.32955
+   ],
+   "b": [
+    41.92261,
+    13.33037
+   ]
+  },
+  {
+   "name": "Orsa Minore",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 563,
+   "from_m": 1785,
+   "to_m": 1892,
+   "a": [
+    41.83588,
+    13.3391
+   ],
+   "b": [
+    41.83333,
+    13.34496
+   ]
+  },
+  {
+   "name": "Orsa Maggiore",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 515,
+   "from_m": 1815,
+   "to_m": 1936,
+   "a": [
+    41.83657,
+    13.34473
+   ],
+   "b": [
+    41.8326,
+    13.34793
+   ]
+  },
+  {
+   "name": "Pegaso",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 476,
+   "from_m": 1618,
+   "to_m": 1829,
+   "a": [
+    41.83444,
+    13.32853
+   ],
+   "b": [
+    41.83496,
+    13.33422
+   ]
+  },
+  {
+   "name": "Seggiovia Anticotento",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 441,
+   "from_m": 1930,
+   "to_m": 1748,
+   "a": [
+    41.91688,
+    13.3348
+   ],
+   "b": [
+    41.91967,
+    13.33858
+   ]
+  },
+  {
+   "name": "Sagittario",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 346,
+   "from_m": 1829,
+   "to_m": 1783,
+   "a": [
+    41.83474,
+    13.33443
+   ],
+   "b": [
+    41.83634,
+    13.33801
+   ]
+  },
+  {
+   "name": "Sagittario",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 345,
+   "from_m": 1829,
+   "to_m": 1783,
+   "a": [
+    41.83471,
+    13.33447
+   ],
+   "b": [
+    41.8363,
+    13.33804
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 150,
+   "from_m": 1762,
+   "to_m": 1792,
+   "a": [
+    41.92356,
+    13.33617
+   ],
+   "b": [
+    41.92323,
+    13.33441
+   ]
+  },
+  {
+   "name": "Tapis roulant",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 127,
+   "from_m": 1763,
+   "to_m": 1773,
+   "a": [
+    41.92207,
+    13.33796
+   ],
+   "b": [
+    41.92128,
+    13.33684
+   ]
+  }
+ ],
+ "runs": [
+  "Agonistica (advanced)",
+  "Bettina (intermediate)",
+  "Canalino (intermediate)",
+  "Ceraso (easy)",
+  "Direttissima (advanced)",
+  "Genziana (easy)",
+  "Lampo (advanced)",
+  "Le Orse (intermediate)",
+  "Minnie (easy)",
+  "Nord Ovest 1 (intermediate)",
+  "Nord Ovest 2 (intermediate)",
+  "Olympia (advanced)",
+  "Panoramica (intermediate)",
+  "Pluto (novice)",
+  "Primavera (advanced)",
+  "Primavera 2 (advanced)",
+  "Scoiattolo (easy)",
+  "Topolino (easy)",
+  "Turistica (intermediate)",
+  "Valle Manuela 1 (easy)",
+  "Valle Manuela 1 (novice)",
+  "Valle Manuela 2 (easy)",
+  "Variante Agonistica (intermediate)",
+  "Vermicano (advanced)"
+ ]
+}

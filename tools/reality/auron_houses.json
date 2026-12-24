@@ -1,0 +1,87 @@
+{
+ "_about": "Auron and Saint-Étienne-de-Tinée: cabins, stations and facades seen on photos; the official piste map of 2026/27. Sources: data-sources/research/fr/out/auron.json",
+ "houses": [
+  {
+   "name": "Hôtel Le Blainon",
+   "lat": 44.22476,
+   "lon": 6.93133,
+   "floors": 4,
+   "wall": "#efeae0",
+   "roof": "flat",
+   "roofc": "#e0ddd6",
+   "style": "balcony"
+  },
+  {
+   "name": "Hôtel Le Chalet d'Auron",
+   "lat": 44.22726,
+   "lon": 6.93562,
+   "floors": 3,
+   "wall": "#9a6a42",
+   "roof": "gable",
+   "roofc": "#7d7872",
+   "style": "timber"
+  },
+  {
+   "name": "Hôtel L'Écureuil",
+   "lat": 44.22648,
+   "lon": 6.93066,
+   "floors": 4,
+   "wall": "#a8703c",
+   "roof": "gable",
+   "roofc": "#4a3c36",
+   "style": "timber"
+  },
+  {
+   "name": "La Buttière",
+   "lat": 44.23709,
+   "lon": 6.88392,
+   "floors": 2,
+   "wall": "#eadcc0",
+   "roof": "gable",
+   "roofc": "#9a9790",
+   "style": "render"
+  },
+  {
+   "name": "Église Saint-Étienne",
+   "church": true,
+   "lat": 44.25572,
+   "lon": 6.92605,
+   "wall": "#e0ae52",
+   "roofc": "#6b6660",
+   "eaves": 11,
+   "pitch": 0.6,
+   "towers": [
+    {
+     "w": 6,
+     "h": 26,
+     "cap": "spire",
+     "caph": 13,
+     "capc": "#8c7a68",
+     "lat": 44.25557,
+     "lon": 6.92614
+    }
+   ]
+  },
+  {
+   "name": "Chapelle Saint-Érige",
+   "church": true,
+   "lat": 44.22548,
+   "lon": 6.93278,
+   "wall": "#a8916e",
+   "roofc": "#9a9690",
+   "eaves": 4,
+   "pitch": 0.9,
+   "towers": [
+    {
+     "w": 3.5,
+     "h": 13,
+     "cap": "spire",
+     "caph": 7,
+     "capc": "#8f8a82",
+     "lat": 44.22555,
+     "lon": 6.93284
+    }
+   ]
+  }
+ ]
+}

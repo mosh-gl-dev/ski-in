@@ -1,0 +1,29 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/sibillini.json); points on the aerial photo.",
+ "houses": [
+  {
+   "name": "Rifugio Saliere",
+   "lat": 42.91402,
+   "lon": 13.17169,
+   "floors": 2,
+   "wall": "#e3c9ab",
+   "roof": "gable",
+   "roofc": "#4b5058",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "La Baita Solaria",
+   "lat": 43.01188,
+   "lon": 13.23227,
+   "floors": 2,
+   "wall": "#ecdfae",
+   "roof": "gable",
+   "roofc": "#8a8780",
+   "style": "timber",
+   "tower": null,
+   "bays": 6
+  }
+ ]
+}

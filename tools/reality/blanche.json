@@ -1,0 +1,249 @@
+{
+ "_about": "What was found by hand about Blanche Serre-Ponçon (Montclar, Chabanon; winter 2026/27). Sources: data-sources/research/fr/out/blanche.json",
+ "lifts": {
+  "Belvédère": {
+   "he": "בלוודר",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#9c5f2e"
+   ]
+  },
+  "Télésiège des Lacs": {
+   "he": "לאק",
+   "seats": 3,
+   "bubble": false
+  },
+  "Dormillouse": {
+   "he": "דורמיוז"
+  },
+  "Les Gagniayes": {
+   "he": "לה גאנייאי"
+  },
+  "Brèche": {
+   "he": "ברש",
+   "bubble": false
+  },
+  "Monges": {
+   "he": "מונז'",
+   "bubble": false
+  },
+  "Combes": {
+   "he": "קומב שבאנון"
+  },
+  "Combe": {
+   "he": "קומב"
+  },
+  "Clots": {
+   "he": "קלו"
+  },
+  "Fontfroide": {
+   "he": "פונפרואד"
+  },
+  "Tête Grosse": {
+   "he": "טט גרוס"
+  },
+  "Loup": {
+   "he": "לו"
+  },
+  "Ubarguet": {
+   "he": "אובארגה",
+   "state": "closed"
+  },
+  "Valanchasses": {
+   "he": "ולאנשאס"
+  },
+  "Pra Milan": {
+   "he": "פרה מילאן"
+  },
+  "Bassin": {
+   "he": "באסן"
+  },
+  "Barrière": {
+   "he": "בארייר"
+  },
+  "Les Marmottons": {
+   "he": "לה מרמוטון"
+  },
+  "Graves": {
+   "he": "גראב"
+  },
+  "Cabane": {
+   "he": "קבאן",
+   "kind": "carpet"
+  }
+ },
+ "walls": [
+  "#3b2a24",
+  "#2e2724",
+  "#6b4a33",
+  "#e6dcc4",
+  "#cdc3ad",
+  "#a9612f"
+ ],
+ "roofs": [
+  "#75726d",
+  "#5a5a5b",
+  "#8b8378",
+  "#6f4f48"
+ ],
+ "palettes": [
+  {
+   "name": "Montclar - Col Saint-Jean",
+   "lat": 44.4113,
+   "lon": 6.3509,
+   "km": 0.35,
+   "walls": [
+    "#2e2724",
+    "#3b2a24",
+    "#6b4a33"
+   ],
+   "roofs": [
+    "#75726d",
+    "#5a5a5b"
+   ],
+   "style": "timber",
+   "flat": true
+  },
+  {
+   "name": "Chabanon",
+   "lat": 44.3472,
+   "lon": 6.2945,
+   "km": 0.35,
+   "walls": [
+    "#3b2a24",
+    "#4a332b",
+    "#e6dcc4"
+   ],
+   "roofs": [
+    "#8b8378",
+    "#75726d",
+    "#6f4f48"
+   ],
+   "style": "balcony",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "Montclar - Col Saint-Jean",
+   "he": "מונקלאר – קול סן ז'אן 1330",
+   "kind": "village",
+   "lat": 44.4116,
+   "lon": 6.351
+  },
+  {
+   "name": "Chabanon",
+   "he": "שבאנון 1612",
+   "kind": "village",
+   "lat": 44.34638,
+   "lon": 6.29499
+  },
+  {
+   "name": "Les Clots",
+   "he": "לה קלו 1525",
+   "kind": "village",
+   "lat": 44.35118,
+   "lon": 6.30763
+  },
+  {
+   "name": "Sommet de Dormillouse",
+   "he": "דורמיוז 2505",
+   "kind": "peak",
+   "lat": 44.4095,
+   "lon": 6.38649
+  },
+  {
+   "name": "Fort de Dormillouse",
+   "he": "מבצר דורמיוז",
+   "kind": "landmark",
+   "lat": 44.40942,
+   "lon": 6.38636
+  },
+  {
+   "name": "Tête Grosse",
+   "he": "טט גרוס 2032",
+   "kind": "peak",
+   "lat": 44.33115,
+   "lon": 6.27344
+  },
+  {
+   "name": "Lac du Milieu",
+   "he": "לאק דו מילייה",
+   "kind": "landmark",
+   "lat": 44.40242,
+   "lon": 6.40264
+  },
+  {
+   "name": "Lac de Saint-Léger",
+   "he": "אגם סן לז'ה",
+   "kind": "landmark",
+   "lat": 44.41997,
+   "lon": 6.33511
+  },
+  {
+   "name": "La cabane du lac",
+   "he": "לה קבאן דו לאק",
+   "kind": "food",
+   "lat": 44.40176,
+   "lon": 6.40901
+  },
+  {
+   "name": "Les Clapeiries",
+   "he": "לה קלאפרי",
+   "kind": "food",
+   "lat": 44.40687,
+   "lon": 6.3627
+  },
+  {
+   "name": "Le 360",
+   "he": "לה 360",
+   "kind": "food",
+   "lat": 44.33735,
+   "lon": 6.28133
+  },
+  {
+   "name": "Le Refuge du Grimpeur",
+   "he": "לה רפוז' דו גרימפר",
+   "kind": "food",
+   "lat": 44.34718,
+   "lon": 6.29378
+  },
+  {
+   "name": "Tour Lesdiguières",
+   "he": "מגדל לדיגייר",
+   "kind": "landmark",
+   "lat": 44.37091,
+   "lon": 6.30997
+  },
+  {
+   "name": "L'Art en Pistes",
+   "he": "אמנות על המסלולים – שביל פסלים",
+   "kind": "landmark",
+   "lat": 44.35112,
+   "lon": 6.30711
+  }
+ ],
+ "pistes": [
+  {
+   "name": "Chabane vieille rouge",
+   "lat": 44.34258,
+   "lon": 6.28251,
+   "colour": "black"
+  },
+  {
+   "name": "Le Jas du Sanglier",
+   "lat": 44.34004,
+   "lon": 6.29759,
+   "colour": "black"
+  }
+ ],
+ "he": {
+  "Le Lauzet-Ubaye": "לה לוזה-אובאי",
+  "Montclar": "מונקלאר",
+  "Seyne": "סן",
+  "Auzet": "אוזה",
+  "Selonnet": "סלונה"
+ },
+ "crowds": []
+}

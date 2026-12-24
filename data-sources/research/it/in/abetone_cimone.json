@@ -1,0 +1,1166 @@
+{
+ "key": "abetone_cimone",
+ "id": "0cf91d9e9f55",
+ "title": "Abetone – Monte Cimone – Corno alle Scale",
+ "he": "אבטונה – מונטה צ'ימונה – קורנו אלה סקאלה",
+ "km": 106.2,
+ "also": [
+  "Area Sciistica Abetone",
+  "Cimone",
+  "Area sciistica Monte Cimone",
+  "Corno alle Scale",
+  "Doganaccia",
+  "Area Sciistica Sant'Annapelago",
+  "Area Sciistica Piane di Mocogno",
+  "Pista slittini e bob",
+  "Abetone",
+  "אבטונה",
+  "Val di Luce",
+  "Abetone Cutigliano",
+  "Monte Cimone (Sestola)",
+  "מונטה צ'ימונה",
+  "Sestola",
+  "Passo del Lupo",
+  "Le Polle",
+  "Montecreto",
+  "Riolunato",
+  "Sant'Annapelago",
+  "Piane di Mocogno",
+  "Lizzano in Belvedere",
+  "Vidiciatico",
+  "Monte Cimone"
+ ],
+ "villages": [],
+ "web": "https://multipassabetone.it/",
+ "middle": [
+  44.19348,
+  10.67793
+ ],
+ "heights_m": [
+  736.2,
+  1940.8
+ ],
+ "box": {
+  "south": 44.0996,
+  "north": 44.2873,
+  "west": 10.5255,
+  "east": 10.8303
+ },
+ "lifts": [
+  {
+   "name": "Cutigliano-Doganaccia",
+   "ref": null,
+   "type": "cable_car",
+   "seats": 45,
+   "bubble": null,
+   "status": "operating",
+   "m": 2893,
+   "from_m": 736,
+   "to_m": 1507,
+   "a": [
+    44.09964,
+    10.75804
+   ],
+   "b": [
+    44.12184,
+    10.77684
+   ]
+  },
+  {
+   "name": "Casa Cantoniera - Monte Gomito",
+   "ref": "18",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": false,
+   "status": "operating",
+   "m": 2036,
+   "from_m": 1350,
+   "to_m": 1889,
+   "a": [
+    44.14354,
+    10.6567
+   ],
+   "b": [
+    44.12783,
+    10.64364
+   ]
+  },
+  {
+   "name": "Le Regine - Selletta",
+   "ref": "5",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1787,
+   "from_m": 1277,
+   "to_m": 1707,
+   "a": [
+    44.13249,
+    10.68398
+   ],
+   "b": [
+    44.13135,
+    10.66167
+   ]
+  },
+  {
+   "name": "Ca' del Cucco - Pulicchio",
+   "ref": "20",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1738,
+   "from_m": 1258,
+   "to_m": 1676,
+   "a": [
+    44.15327,
+    10.6495
+   ],
+   "b": [
+    44.1397,
+    10.63875
+   ]
+  },
+  {
+   "name": "Polle - Valcava",
+   "ref": "18",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 1604,
+   "from_m": 1311,
+   "to_m": 1720,
+   "a": [
+    44.21614,
+    10.692
+   ],
+   "b": [
+    44.20359,
+    10.70186
+   ]
+  },
+  {
+   "name": "Cimoncino (1° Tronco)",
+   "ref": "6",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1576,
+   "from_m": 1408,
+   "to_m": 1752,
+   "a": [
+    44.1983,
+    10.7312
+   ],
+   "b": [
+    44.1931,
+    10.71283
+   ]
+  },
+  {
+   "name": "Poggio Scorzatello",
+   "ref": "LM 06",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1438,
+   "from_m": 1097,
+   "to_m": 1383,
+   "a": [
+    44.18947,
+    10.5504
+   ],
+   "b": [
+    44.18046,
+    10.53749
+   ]
+  },
+  {
+   "name": "Abetone - Selletta (Buca della Terra)",
+   "ref": "10",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 1359,
+   "from_m": 1403,
+   "to_m": 1703,
+   "a": [
+    44.14304,
+    10.66579
+   ],
+   "b": [
+    44.13125,
+    10.66135
+   ]
+  },
+  {
+   "name": "Del Cimone",
+   "ref": "14",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1340,
+   "from_m": 1506,
+   "to_m": 1858,
+   "a": [
+    44.21214,
+    10.71216
+   ],
+   "b": [
+    44.20092,
+    10.70606
+   ]
+  },
+  {
+   "name": "Tre Potenze",
+   "ref": "22",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1187,
+   "from_m": 1516,
+   "to_m": 1887,
+   "a": [
+    44.12839,
+    10.63053
+   ],
+   "b": [
+    44.11777,
+    10.62935
+   ]
+  },
+  {
+   "name": "Villa Imperatori - Selletta",
+   "ref": "14",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 1163,
+   "from_m": 1394,
+   "to_m": 1690,
+   "a": [
+    44.14163,
+    10.66117
+   ],
+   "b": [
+    44.1312,
+    10.66032
+   ]
+  },
+  {
+   "name": "Lupo",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1145,
+   "from_m": 1314,
+   "to_m": 1603,
+   "a": [
+    44.27959,
+    10.6516
+   ],
+   "b": [
+    44.27297,
+    10.64061
+   ]
+  },
+  {
+   "name": "Ronchicciolo - Zeno 3",
+   "ref": "19",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1115,
+   "from_m": 1373,
+   "to_m": 1630,
+   "a": [
+    44.14306,
+    10.65582
+   ],
+   "b": [
+    44.1359,
+    10.64606
+   ]
+  },
+  {
+   "name": "Pian di Pattane - Rocce",
+   "ref": "2",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1062,
+   "from_m": 1421,
+   "to_m": 1733,
+   "a": [
+    44.13162,
+    10.81183
+   ],
+   "b": [
+    44.12618,
+    10.82274
+   ]
+  },
+  {
+   "name": "Passo d'Annibale",
+   "ref": "24",
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 980,
+   "from_m": 1516,
+   "to_m": 1796,
+   "a": [
+    44.12854,
+    10.63046
+   ],
+   "b": [
+    44.12072,
+    10.62481
+   ]
+  },
+  {
+   "name": "Val di Luce - Monte Gomito",
+   "ref": "23",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 971,
+   "from_m": 1521,
+   "to_m": 1881,
+   "a": [
+    44.12832,
+    10.63118
+   ],
+   "b": [
+    44.12747,
+    10.64327
+   ]
+  },
+  {
+   "name": "Rocce - Corno alle Scale",
+   "ref": "3",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 911,
+   "from_m": 1732,
+   "to_m": 1940,
+   "a": [
+    44.12638,
+    10.8228
+   ],
+   "b": [
+    44.12007,
+    10.83004
+   ]
+  },
+  {
+   "name": "Direttissima",
+   "ref": "6",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 903,
+   "from_m": 1470,
+   "to_m": 1690,
+   "a": [
+    44.12947,
+    10.81175
+   ],
+   "b": [
+    44.12138,
+    10.81107
+   ]
+  },
+  {
+   "name": "Cavone - Rocce",
+   "ref": "1",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 799,
+   "from_m": 1434,
+   "to_m": 1731,
+   "a": [
+    44.13338,
+    10.81951
+   ],
+   "b": [
+    44.12681,
+    10.82353
+   ]
+  },
+  {
+   "name": "Faggio di Maria",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 780,
+   "from_m": 1440,
+   "to_m": 1672,
+   "a": [
+    44.12399,
+    10.77204
+   ],
+   "b": [
+    44.12837,
+    10.77967
+   ]
+  },
+  {
+   "name": "Duca",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 707,
+   "from_m": 1238,
+   "to_m": 1377,
+   "a": [
+    44.28675,
+    10.65146
+   ],
+   "b": [
+    44.28141,
+    10.65567
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 683,
+   "from_m": 1377,
+   "to_m": 1238,
+   "a": [
+    44.28141,
+    10.65567
+   ],
+   "b": [
+    44.28675,
+    10.65146
+   ]
+  },
+  {
+   "name": "Monte Gomito",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 667,
+   "from_m": 1639,
+   "to_m": 1850,
+   "a": [
+    44.13155,
+    10.65588
+   ],
+   "b": [
+    44.1272,
+    10.65014
+   ]
+  },
+  {
+   "name": "Campo Scuola",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 662,
+   "from_m": 1434,
+   "to_m": 1539,
+   "a": [
+    44.12208,
+    10.76894
+   ],
+   "b": [
+    44.12325,
+    10.77706
+   ]
+  },
+  {
+   "name": "Lamaccione",
+   "ref": "12",
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": false,
+   "status": "operating",
+   "m": 604,
+   "from_m": 1499,
+   "to_m": 1674,
+   "a": [
+    44.21279,
+    10.7129
+   ],
+   "b": [
+    44.20825,
+    10.71705
+   ]
+  },
+  {
+   "name": "Ariete",
+   "ref": "19",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 595,
+   "from_m": 1312,
+   "to_m": 1444,
+   "a": [
+    44.21583,
+    10.69094
+   ],
+   "b": [
+    44.21082,
+    10.69356
+   ]
+  },
+  {
+   "name": "Lago della Ninfa",
+   "ref": "9",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 481,
+   "from_m": 1501,
+   "to_m": 1656,
+   "a": [
+    44.20902,
+    10.72381
+   ],
+   "b": [
+    44.20855,
+    10.71782
+   ]
+  },
+  {
+   "name": "Faggio Bianco - Campo Scuola",
+   "ref": "16",
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 406,
+   "from_m": 1458,
+   "to_m": 1536,
+   "a": [
+    44.21689,
+    10.71395
+   ],
+   "b": [
+    44.21479,
+    10.71811
+   ]
+  },
+  {
+   "name": "Pian della Sprella",
+   "ref": "26",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 396,
+   "from_m": 1463,
+   "to_m": 1561,
+   "a": [
+    44.13316,
+    10.63106
+   ],
+   "b": [
+    44.12975,
+    10.63247
+   ]
+  },
+  {
+   "name": "Abetina",
+   "ref": "28",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 334,
+   "from_m": 1492,
+   "to_m": 1569,
+   "a": [
+    44.13074,
+    10.63069
+   ],
+   "b": [
+    44.12836,
+    10.63322
+   ]
+  },
+  {
+   "name": "Colombaccio",
+   "ref": "10",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 280,
+   "from_m": 1564,
+   "to_m": 1634,
+   "a": [
+    44.21406,
+    10.7194
+   ],
+   "b": [
+    44.21159,
+    10.72008
+   ]
+  },
+  {
+   "name": "Lagacciola",
+   "ref": "LS 118",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 247,
+   "from_m": 1351,
+   "to_m": 1374,
+   "a": [
+    44.18203,
+    10.53482
+   ],
+   "b": [
+    44.1809,
+    10.53747
+   ]
+  },
+  {
+   "name": "Tappeto di risalita coperto",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 214,
+   "from_m": 1354,
+   "to_m": 1387,
+   "a": [
+    44.18155,
+    10.53484
+   ],
+   "b": [
+    44.18051,
+    10.5371
+   ]
+  },
+  {
+   "name": "Jolly",
+   "ref": "27",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 200,
+   "from_m": 1466,
+   "to_m": 1484,
+   "a": [
+    44.13327,
+    10.63091
+   ],
+   "b": [
+    44.13151,
+    10.63039
+   ]
+  },
+  {
+   "name": "Poggio",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 191,
+   "from_m": 1310,
+   "to_m": 1346,
+   "a": [
+    44.28654,
+    10.66284
+   ],
+   "b": [
+    44.28485,
+    10.66327
+   ]
+  },
+  {
+   "name": "Campo Tennis",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 189,
+   "from_m": 1361,
+   "to_m": 1376,
+   "a": [
+    44.1452,
+    10.66766
+   ],
+   "b": [
+    44.14379,
+    10.66635
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 150,
+   "from_m": 1479,
+   "to_m": 1498,
+   "a": [
+    44.12974,
+    10.81259
+   ],
+   "b": [
+    44.12857,
+    10.81351
+   ]
+  },
+  {
+   "name": "Campo Scuola Abetone",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 148,
+   "from_m": 1364,
+   "to_m": 1377,
+   "a": [
+    44.14531,
+    10.66739
+   ],
+   "b": [
+    44.14435,
+    10.66612
+   ]
+  },
+  {
+   "name": "Campo Scuola Ovovia",
+   "ref": "13",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 120,
+   "from_m": 1343,
+   "to_m": 1352,
+   "a": [
+    44.14396,
+    10.65602
+   ],
+   "b": [
+    44.14412,
+    10.65454
+   ]
+  },
+  {
+   "name": "La Capanna 2",
+   "ref": "4",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 111,
+   "from_m": 1435,
+   "to_m": 1441,
+   "a": [
+    44.19966,
+    10.72992
+   ],
+   "b": [
+    44.19892,
+    10.72899
+   ]
+  },
+  {
+   "name": "Pollicino - Campo Scuola (coperto)",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 110,
+   "from_m": 1305,
+   "to_m": 1323,
+   "a": [
+    44.21568,
+    10.69024
+   ],
+   "b": [
+    44.21471,
+    10.69003
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 109,
+   "from_m": 1369,
+   "to_m": 1382,
+   "a": [
+    44.14544,
+    10.66692
+   ],
+   "b": [
+    44.14506,
+    10.66566
+   ]
+  },
+  {
+   "name": "Tappeto Lago Ninfa",
+   "ref": "27",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 102,
+   "from_m": 1501,
+   "to_m": 1516,
+   "a": [
+    44.20879,
+    10.72359
+   ],
+   "b": [
+    44.20802,
+    10.72289
+   ]
+  },
+  {
+   "name": "Dei Maestri",
+   "ref": "11",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 98,
+   "from_m": 1542,
+   "to_m": 1563,
+   "a": [
+    44.214,
+    10.71825
+   ],
+   "b": [
+    44.21319,
+    10.71875
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 91,
+   "from_m": 1386,
+   "to_m": 1404,
+   "a": [
+    44.19864,
+    10.73229
+   ],
+   "b": [
+    44.19923,
+    10.7315
+   ]
+  },
+  {
+   "name": "Tappeto mobile Maestri",
+   "ref": "5",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 81,
+   "from_m": 1522,
+   "to_m": 1530,
+   "a": [
+    44.12738,
+    10.81401
+   ],
+   "b": [
+    44.12667,
+    10.81423
+   ]
+  },
+  {
+   "name": "Campo Scuola",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 80,
+   "from_m": 1323,
+   "to_m": 1334,
+   "a": [
+    44.28648,
+    10.6648
+   ],
+   "b": [
+    44.28577,
+    10.66463
+   ]
+  },
+  {
+   "name": "La Capanna 1",
+   "ref": "5",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 75,
+   "from_m": 1417,
+   "to_m": 1422,
+   "a": [
+    44.1995,
+    10.73091
+   ],
+   "b": [
+    44.19911,
+    10.73015
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 43,
+   "from_m": 1499,
+   "to_m": 1498,
+   "a": [
+    44.20925,
+    10.72433
+   ],
+   "b": [
+    44.20964,
+    10.72426
+   ]
+  },
+  {
+   "name": "Tappeto Campo Scuola",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 40,
+   "from_m": 1503,
+   "to_m": 1507,
+   "a": [
+    44.12256,
+    10.77466
+   ],
+   "b": [
+    44.12266,
+    10.77514
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 40,
+   "from_m": 1327,
+   "to_m": 1329,
+   "a": [
+    44.28651,
+    10.66732
+   ],
+   "b": [
+    44.28616,
+    10.66743
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 28,
+   "from_m": 1676,
+   "to_m": 1663,
+   "a": [
+    44.131,
+    10.65996
+   ],
+   "b": [
+    44.13086,
+    10.65967
+   ]
+  }
+ ],
+ "runs": [
+  "10 Direttissima Paletta (advanced)",
+  "10 Foresto (intermediate)",
+  "11 Nord Beccadella (intermediate)",
+  "11 Riva (easy)",
+  "11 Riva (intermediate)",
+  "12 Stucchi (intermediate)",
+  "12 Sud Beccadella (intermediate)",
+  "12a Pista del Lago (intermediate)",
+  "13 Belladonna (intermediate)",
+  "13 Monte Gomito 1 (easy)",
+  "14 Monte Gomito 2 (easy)",
+  "14 Monte Gomito 2 (intermediate)",
+  "15 Zeno 1 (advanced)",
+  "16 Faggio (intermediate)",
+  "16 Zeno 2 (intermediate)",
+  "17 Sette Fontane (intermediate)",
+  "17 Variante Zeno 3-Zeno2 (intermediate)",
+  "18 Zeno 3 (intermediate)",
+  "19 Razzo (advanced)",
+  "19 Stadio Slalom (intermediate)",
+  "19 Stadio da Slalom (intermediate)",
+  "19, 19a Stadio da Slalom, Campo Scuola Ovovia (novice)",
+  "19a Campo Scuola Ovovia (novice)",
+  "19b Zeno 4 (intermediate)",
+  "20 Raccordo Pulicchio-Zeno3 (intermediate)",
+  "21 Luciano Seghi (easy)",
+  "21 Luciano Seghi (intermediate)",
+  "22 Campo Scuola Lago (novice)",
+  "22 Pulicchio (intermediate)",
+  "23 Coppi 1 (easy)",
+  "23 Stadio Slalom R. Pelloni (advanced)",
+  "24 Coppi 2 (intermediate)",
+  "25 Baggiolara II (advanced)",
+  "25 Raccordo Pulicchio-Zeno3 (intermediate)",
+  "25 Raccordo Zeno 3-Pulicchio (intermediate)",
+  "26 Campo Scuola Maestri (novice)",
+  "26 Farinati (intermediate)",
+  "26a Otto (advanced)",
+  "27 Baggiolara (intermediate)",
+  "28 Campo scuola Ninfa (novice)",
+  "28 Passo d'Annibale (intermediate)",
+  "28 Passo di Annibale (easy)",
+  "28a Bucaneve (advanced)",
+  "29 Tre Potenze (intermediate)",
+  "29, 28 Tre Potenze, Passo d'Annibale (intermediate)",
+  "29a Raccordo Tre Potenze - Passo d'Annibale (intermediate)",
+  "30 Roccione (intermediate)",
+  "32 Celina Seghi (easy)",
+  "32 Celina Seghi (intermediate)",
+  "32, 29, 28 Celina Seghi, Tre Potenze, Passo d'Annibale (intermediate)",
+  "33 Abetina (easy)",
+  "34 Jolly (novice)",
+  "35 Sprella (novice)",
+  "4 (intermediate)",
+  "4 Delle Marmotte (intermediate)",
+  "5 Delle Aquile (intermediate)",
+  "5ex Direttissima (extreme)",
+  "5ex Raccordo Riva-Stucchi, Direttissima (easy)",
+  "6 Chierroni (easy)",
+  "6 Delle Pernici (advanced)",
+  "6 Delle Pernici (intermediate)",
+  "6ex Fivizzani (freeride)",
+  "7 Lago della Ninfa (intermediate)",
+  "7 Selletta (easy)",
+  "7 Selletta (intermediate)",
+  "7, 6 Selletta, Chierroni (easy)",
+  "8 Campo Scuola Giulio Ferrari (novice)",
+  "8 Catinaccio (intermediate)",
+  "9 Campo Scuola Abetone (novice)",
+  "9 Nord Funivia (intermediate)",
+  "Alberto Tomba (intermediate)",
+  "Alberto Tomba 1 (intermediate)",
+  "Alberto Tomba 2 (intermediate)",
+  "B Raccordo Passo del Lupo - Cimoncino (easy)",
+  "Baggiolara (intermediate)",
+  "Betulla - Campo Scuola (easy)",
+  "C Raccordo Passo del Lupo - Polle (easy)",
+  "Campo Scuola (easy)",
+  "Campo Scuola 1 (novice)",
+  "Campo Scuola 2 (novice)",
+  "Campo Scuola Polle (novice)",
+  "Campo Scuola Uno (easy)",
+  "Campo scuola (easy)",
+  "Collegamento (intermediate)",
+  "Colombaccio (easy)",
+  "Corno alle Scale (None)",
+  "Cupolino (intermediate)",
+  "Del Lago (intermediate)",
+  "Delle Aquile (intermediate)",
+  "Direttissima (expert)",
+  "Direttissima (intermediate)",
+  "Duca (intermediate)",
+  "Due (intermediate)",
+  "F Raccordo Polle - Passo del Lupo (easy)",
+  "Faggio di Maria (advanced)",
+  "Foresto (freeride)",
+  "Ghiacci Est (intermediate)",
+  "Ghiacci nera (intermediate)",
+  "Giacchi Rossa (intermediate)",
+  "I Campetti (easy)",
+  "Lupo (advanced)",
+  "Panoramica (easy)",
+  "Piane di Mocogno (advanced)",
+  "Pista Allenamenti (advanced)",
+  "Pista Blu (easy)",
+  "Pista Cavone (intermediate)",
+  "Pista Scoiattolo (easy)",
+  "Pista Sole (advanced)",
+  "Poggio 1 (easy)",
+  "Poggio 2 (easy)",
+  "Polla 1 (intermediate)",
+  "Raccordo (novice)",
+  "Raccordo Duca-Lupo (None)",
+  "Raccordo Riva-Stucchi (easy)",
+  "Scorzatello (intermediate)",
+  "Scorzatello Blu (easy)",
+  "Sette Fontane (advanced)",
+  "Snow Park (easy)",
+  "Stadio dello Slalom (advanced)",
+  "Sud Beccadella (intermediate)",
+  "Taglio Skilift Gomito-Stucchi (intermediate)",
+  "Taglio Sprella - Abetina (easy)",
+  "Tre (easy)",
+  "collaterale Nord Funivia (intermediate)",
+  "collegamento (easy)"
+ ]
+}

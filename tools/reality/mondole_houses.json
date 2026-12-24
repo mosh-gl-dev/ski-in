@@ -1,0 +1,101 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/mondole.json). Every point lies inside the outline of OpenStreetMap.",
+ "houses": [
+  {
+   "name": "Mondolè I, Artesina",
+   "lat": 44.24709,
+   "lon": 7.76116,
+   "floors": 8,
+   "wall": "#efe9de",
+   "roof": "gable",
+   "roofc": "#a3322c",
+   "style": "balcony",
+   "tower": null,
+   "bays": 10
+  },
+  {
+   "name": "Marguareis, Artesina",
+   "lat": 44.2478,
+   "lon": 7.75987,
+   "floors": 8,
+   "wall": "#f1efea",
+   "roof": "gable",
+   "roofc": "#77787a",
+   "style": "balcony",
+   "tower": null,
+   "bays": 8
+  },
+  {
+   "name": "Betulle I, Artesina",
+   "lat": 44.24778,
+   "lon": 7.75166,
+   "floors": 9,
+   "wall": "#ebe7dc",
+   "roof": "flat",
+   "roofc": "#4c332a",
+   "style": "balcony",
+   "tower": null,
+   "bays": 12
+  },
+  {
+   "name": "Betulle II, Artesina",
+   "lat": 44.2477,
+   "lon": 7.75241,
+   "floors": 9,
+   "wall": "#ebe7dc",
+   "roof": "flat",
+   "roofc": "#4c332a",
+   "style": "balcony",
+   "tower": null,
+   "bays": 12
+  },
+  {
+   "name": "Betulle III, Artesina",
+   "lat": 44.2477,
+   "lon": 7.753,
+   "floors": 9,
+   "wall": "#ebe7dc",
+   "roof": "flat",
+   "roofc": "#4c332a",
+   "style": "balcony",
+   "tower": null,
+   "bays": 12
+  },
+  {
+   "name": "Bucaneve I, Artesina",
+   "lat": 44.24718,
+   "lon": 7.75631,
+   "floors": 9,
+   "wall": "#efece5",
+   "roof": "flat",
+   "roofc": "#5a3a2e",
+   "style": "balcony",
+   "tower": null,
+   "bays": 8
+  },
+  {
+   "name": "Pineta Residence, Prato Nevoso",
+   "lat": 44.25698,
+   "lon": 7.77931,
+   "floors": 6,
+   "wall": "#eae6d8",
+   "roof": "gable",
+   "roofc": "#6b5a3e",
+   "style": "balcony",
+   "tower": null,
+   "bays": 8
+  },
+  {
+   "name": "Chalet Il Rosso",
+   "lat": 44.23251,
+   "lon": 7.78142,
+   "floors": 1,
+   "wall": "#4e4a46",
+   "roof": "gable",
+   "roofc": "#4a4a4c",
+   "style": "glass",
+   "tower": null,
+   "bays": 0
+  }
+ ]
+}

@@ -1,0 +1,726 @@
+{
+ "key": "paradiski",
+ "status": "open",
+ "status_note": "Season 2026/27: Les Arcs - Peisey-Vallandry 12 December 2026 to 24 April 2027, La Plagne from 12 December 2026 (upper area to 24 April, Montalbert, Champagny and Montchavin to 17 April), Vanoise Express 12 December 2026 to 17 April 2027",
+ "official_km": 425,
+ "official_lifts": 127,
+ "map_errors": [
+  "Lonzagne (45.54921,6.75403 to 45.55088,6.76284): the open baskets for 4 were taken down in spring 2026; the ten-seat Télévillage gondola opened there on 12 December 2026 (peisey-info.com; skiresort.info: 775 m, 1297-1604 m). Kept on the old line; its exact ends were not found",
+  "Lanchettes (45.57063,6.83267) is tagged as having a bubble; it is an open fixed four-seat chair",
+  "Glaciers 1, Glaciers 2 and Varet are gondolas tagged bubble=yes, which means nothing for them",
+  "Cabriolet (45.5718,6.82854) is tagged as a cable car for 32; it is a pulsed gondola with groups of two cabins of 16. Télébus 36 = three cabins of 12, Télébuffette 20 = two cabins of 10",
+  "'Roche de Mio' (37 m, 45.49502,6.70109) and 'Glaciers' (13 m, 45.49092,6.74839) are only the passages inside the middle stations; 'Funiculaire 1' (45.60441,6.77982 and 45.61418,6.77427) are pieces of the Arcs Express track",
+  "Two different chairs are called Arpette: eight seats at La Plagne (45.51255,6.69909), six seats at Les Arcs (45.57467,6.79598). Montalbert, Belle Plagne, Vallandry and Mélèzes are also names of drags or carpets",
+  "Clocheret (45.58047,6.79833): number of seats missing in the map, it has four",
+  "Indiens, covered carpet at Plagne Centre (45.505085,6.676724 to 45.504378,6.677004), is missing in the map (timetable of La Plagne 2026/27)",
+  "Azure, a lift at Villaroger on the official list of Les Arcs, is missing in the map or is the rope tow called Tétras (45.59144,6.85941); its place was not found",
+  "Piste colours against the official lists of Les Arcs 2026/27: Jardin Millerette is green (map: blue); Les Coqs at Arc 1800 is red (map: Coqs blue); Grands Mélèzes is red and Fond Blanc black throughout (map: partly blue)",
+  "Piste colours against the official map of La Plagne: Bovet is red (map: blue), Coqs at Aime 2000 is black"
+ ],
+ "signature": [
+  "Aime 2000, Le Paquebot des Neiges: 45.510505,6.665732, 53 m high, about 200 m long, three stepped pyramids of dark brown wooden balconies, flat roofs",
+  "Vanoise Express: station at 45.549279,6.739398 with two square grey concrete towers (height not found, roughly 25-30 m by the photo) above a low dark red-brown hall with a curved white roof; other end 45.551097,6.763398; two-deck white cabins 380 m above the gorge, no pylon",
+  "Upper cable car station of the Aiguille Rouge: 45.55166,6.84748, about 3205 m, open tower of dark steel lattice, viewing footbridge, red cabins with a white triangle lattice; height of the tower not found",
+  "Plagne Bellecôte: 45.51374,6.697368, wall of joined blocks of 9-11 floors, about 30 m high, dark brown with light concrete towers, flat roofs",
+  "Arc 1600: La Cascade 45.595601,6.793579 and La Cachette 45.594863,6.792171, leaning sawtooth fronts of red-brown wood and white concrete; beside them La Coupole 45.596274,6.793807, a round timber dome about 17 m across",
+  "Arc 1950: 45.5726,6.8278, dense village of houses of about 5 floors in ochre yellow, terracotta red, peach and cream under pitched grey roofs, around one square"
+ ],
+ "facts": [
+  {
+   "about": "Vanoise Express 1 / Vanoise Express 2",
+   "what": "Poma 2003, two independent cable cars with two-deck cabins of 200, white-silver with two dark window bands; no pylon, 1824 m, 380 m above the Ponturin gorge",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-155.html"
+  },
+  {
+   "about": "Vanoise Express station, La Plagne side",
+   "what": "two square grey concrete towers, over a low hall with a curved white roof and dark red-brown walls",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Vanoise_express_La_Plagne_station.jpg"
+  },
+  {
+   "about": "Roche de Mio 1 / Roche de Mio 2 / Roche de Mio",
+   "what": "Poma 2025, ten-seat black cabins; stations dark grey with black glass and a bright red rim. \"Roche de Mio\" without a number is only the passage of the middle station",
+   "seen": "photo",
+   "url": "https://www.mon-sejour-en-montagne.com/?p=29840"
+  },
+  {
+   "about": "Glaciers 1 / Glaciers 2 / Glaciers",
+   "what": "Poma 2023, ten-seat black cabins with the white La Plagne logo; station hoods black and red",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8802.html"
+  },
+  {
+   "about": "Champagny",
+   "what": "gondola of 1986 with new black cabins in the same livery as Montalbert; brown wooden stations",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5369.html"
+  },
+  {
+   "about": "Funiplagne Grande Rochette",
+   "what": "Doppelmayr funitel of 2000, silver-grey cabins with dark glass and coloured bottoms, red hangers; white hall station",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-154.html"
+  },
+  {
+   "about": "Funiplagne Grande Rochette",
+   "what": "funitel cabins with red hangers above Plagne Centre",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Plagne_Centre,_April_2017.jpg"
+  },
+  {
+   "about": "Montalbert",
+   "what": "Poma 2015, ten-seat black-anthracite cabins; lower station clad in orange-brown wood under a black hood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5765.html"
+  },
+  {
+   "about": "Télémétro",
+   "what": "cable car of 1971, boxy dark blue-grey cabins for 24 with silver panels",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5017.html"
+  },
+  {
+   "about": "Villaroger",
+   "what": "Poma 2025, ten-seat anthracite cabins; station light grey with a black glass top. Replaces the Replat and Plan des Violettes chairs",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-9549.html"
+  },
+  {
+   "about": "Vallandry",
+   "what": "Poma 2021, ten-seat dark blue-black cabins; station light grey with a black glass top",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8482.html"
+  },
+  {
+   "about": "Transarc I / Transarc II",
+   "what": "Poma 2024, ten-seat anthracite-black cabins; stations fully covered, in the grey of Les Arcs",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-9309.html"
+  },
+  {
+   "about": "Varet",
+   "what": "Poma 1999, eight-seat cabins white-silver below with brown-tinted glass; station a big white tin box with a grid of black glass",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-3269.html"
+  },
+  {
+   "about": "Villards",
+   "what": "Leitner 2014, eight-seat light silver-grey cabins; station silver with dark blue-black glass",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5779.html"
+  },
+  {
+   "about": "Dahu",
+   "what": "Bartholet cable car of 2015, 15 places; station with a curved roof on wooden beams. Colour of the cabin not seen clearly",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5789.html"
+  },
+  {
+   "about": "Cabriolet",
+   "what": "pulsed gondola of 2003, groups of two cabins of 16 with dark glass fronts; lower station a wooden barn. Not a cable car as the map says",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8489.html"
+  },
+  {
+   "about": "Les Coches",
+   "what": "Poma 1977, small six-seat cabins in pale cream-olive with dark glass; brown wooden barns as stations",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-3824.html"
+  },
+  {
+   "about": "Lac Noir",
+   "what": "Poma 1991, twelve-seat cabins, white below with a blue stripe, dark frame and tinted glass; station a grey tin tunnel and brown wood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-3828.html"
+  },
+  {
+   "about": "Télébuffette",
+   "what": "Leitner 2008, pulsed, groups of two cabins of 10 (the 20 of the map); stations orange-brown with dark glass; cabins look dark, not certain",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2906.html"
+  },
+  {
+   "about": "Télébus",
+   "what": "pulsed gondola, groups of three white cabins of 12 (the 36 of the map) with the red La Plagne logo",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5481.html"
+  },
+  {
+   "about": "Belle Plagne",
+   "what": "Poma 1975, six-seat white cabins with dark glass; only the lower section still runs, as transport between the villages",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-481.html"
+  },
+  {
+   "about": "Aiguille Rouge",
+   "what": "cable car for 70, red cabins with a white triangle lattice; upper station an open tower of dark steel lattice",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Arrivée_Téléphérique_Aiguille_Rouge_aux_Arcs_en_été_(août_2024).JPG"
+  },
+  {
+   "about": "Aiguille Rouge, lower station",
+   "what": "black metal box on the rock",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Départ_Téléphérique_Aiguille_Rouge_aux_Arcs_(hiver_2023).JPG"
+  },
+  {
+   "about": "Funiculaire Les Arcs' Express",
+   "what": "trains of 2019 by Poma, white with large dark green glass; older photos show white-green and blue ones",
+   "seen": "photo",
+   "url": "https://poma.net/en/work/arcs-express-fuicular-poma"
+  },
+  {
+   "about": "Pré-Saint-Esprit",
+   "what": "Doppelmayr 2017, six seats, bright blue bubbles",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8374.html"
+  },
+  {
+   "about": "Arcabulle",
+   "what": "Poma 2006, six seats, smoky brown-grey bubbles; station white and black glass with a red arch",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-413.html"
+  },
+  {
+   "about": "Carella",
+   "what": "six seats, no bubble, station clad in ochre wood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-902.html"
+  },
+  {
+   "about": "Plan Bois",
+   "what": "six seats, no bubble, station clad in orange wood",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-801.html"
+  },
+  {
+   "about": "Lanchettes",
+   "what": "Poma 1988, fixed four-seat chair with open Arceau seats, no bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6281.html"
+  },
+  {
+   "about": "Clocheret",
+   "what": "fixed four-seat chair by Poma",
+   "seen": "text",
+   "url": "https://www.remontees-mecaniques.net/bdd/tsf4-du-clocheret-poma-4846.html"
+  },
+  {
+   "about": "Lonzagne (now Télévillage)",
+   "what": "in place of the open baskets the Poma Télévillage, ten seats, opened 12 December 2026",
+   "seen": "text",
+   "url": "https://peisey-info.com/paradiski-et-peisey-vallandry-les-nouveautes-de-lhiver-2026-2027"
+  },
+  {
+   "about": "Lonzagne (now Télévillage)",
+   "what": "length 775 m, 1297 to 1604 m",
+   "seen": "text",
+   "url": "https://skiresort.info/ski-resort/les-arcspeisey-vallandry-paradiski/ski-lifts/l113600"
+  },
+  {
+   "about": "Lonzagne, the old one",
+   "what": "open red baskets of 1983, taken down in spring 2026",
+   "seen": "text",
+   "url": "https://www.mon-sejour-en-montagne.com/actualites/fini-les-trajets-a-se-cailler-par-16-c-en-hiver-un-des-derniers-telepulses-de-france-disparait/"
+  },
+  {
+   "about": "Arpette (La Plagne)",
+   "what": "eight seats; station white, black glass, red line; no bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-1045.html"
+  },
+  {
+   "about": "Colosses",
+   "what": "Poma 2014, eight seats; station white, black glass, red line; no bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5342.html"
+  },
+  {
+   "about": "Inversens",
+   "what": "station dark grey; no bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6749.html"
+  },
+  {
+   "about": "Lovatière",
+   "what": "2021, station dark brown-grey with red; no bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8594.html"
+  },
+  {
+   "about": "Bécoin",
+   "what": "station dark grey with red; no bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-5312.html"
+  },
+  {
+   "about": "Bergerie",
+   "what": "station white, black glass, red line; no bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-3632.html"
+  },
+  {
+   "about": "La Roche",
+   "what": "station white, black glass, red line; no bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-1012.html"
+  },
+  {
+   "about": "Blanchets",
+   "what": "station clad in wood; no bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2415.html"
+  },
+  {
+   "about": "Colorado",
+   "what": "station white and red; no bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2295.html"
+  },
+  {
+   "about": "Verdons Sud",
+   "what": "station black; no bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-4485.html"
+  },
+  {
+   "about": "Borseliers",
+   "what": "station white ribbed tin; no bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-1391.html"
+  },
+  {
+   "about": "Rossa",
+   "what": "station white ribbed tin; no bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-1450.html"
+  },
+  {
+   "about": "Bijolin",
+   "what": "station dark grey; no bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2490.html"
+  },
+  {
+   "about": "Crozats",
+   "what": "top station in a wooden hall with a barrel roof; no bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-6442.html"
+  },
+  {
+   "about": "Montchavin",
+   "what": "station white and red; no bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2953.html"
+  },
+  {
+   "about": "Pierres Blanches",
+   "what": "station white and dark; no bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2480.html"
+  },
+  {
+   "about": "Chalet de Bellecôte",
+   "what": "Poma 2023, station black and red; no bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8793.html"
+  },
+  {
+   "about": "Vagère",
+   "what": "station white with yellow-orange-red stripes; no bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-37.html"
+  },
+  {
+   "about": "Marmottes",
+   "what": "station white with yellow-orange-red stripes; no bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-1907.html"
+  },
+  {
+   "about": "Bois de l'Ours",
+   "what": "station white with yellow-orange-red stripes; no bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2914.html"
+  },
+  {
+   "about": "Arpette (Les Arcs)",
+   "what": "station white with a red rim; no bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-3359.html"
+  },
+  {
+   "about": "Cachette",
+   "what": "station white and black; no bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-38.html"
+  },
+  {
+   "about": "Mont-Blanc",
+   "what": "station silver-grey; no bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-8327.html"
+  },
+  {
+   "about": "Derby",
+   "what": "station white with dark blue-black glass; no bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-1769.html"
+  },
+  {
+   "about": "Grizzly",
+   "what": "station white with dark blue-black glass; no bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-105.html"
+  },
+  {
+   "about": "Peisey",
+   "what": "station white and blue; no bubble",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-3789.html"
+  },
+  {
+   "about": "Arc 1950",
+   "what": "village painted ochre yellow, terracotta red, peach and cream, with dark wood above stone; pitched grey roofs",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/Category:Arc_1950"
+  },
+  {
+   "about": "Plagne Centre",
+   "what": "slabs and towers in brown-red wood with cream bands, flat roofs",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Plagne_Centre,_April_2017.jpg"
+  },
+  {
+   "about": "Plagne Bellecôte",
+   "what": "one long wall of 9-11 floor blocks, dark brown between light concrete towers, flat roofs",
+   "seen": "photo",
+   "url": "https://en.la-plagne.com/plagne-bellecote"
+  },
+  {
+   "about": "Plagne Soleil",
+   "what": "chalet blocks in red-brown wood",
+   "seen": "photo",
+   "url": "https://en.la-plagne.com/plagne-soleil"
+  },
+  {
+   "about": "Aime 2000",
+   "what": "stepped pyramid of dark brown wooden balconies",
+   "seen": "photo",
+   "url": "https://www.skipass.com/news/plagne-architecture-60ans.html"
+  },
+  {
+   "about": "Belle Plagne",
+   "what": "chalet style, orange-brown and red-brown wood with cream render, pitched grey roofs",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/Category:Belle_Plagne"
+  },
+  {
+   "about": "Plagne Villages, Plagne 1800, Montalbert, Les Coches, Montchavin",
+   "what": "rows of chalets in brown wood; stone and wood in the old hamlet of Montchavin",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/Category:La_Plagne"
+  },
+  {
+   "about": "Arc 1600 / Arc 1800",
+   "what": "leaning fronts of red-brown wood, light pine and white concrete, flat roofs that follow the slope",
+   "seen": "photo",
+   "url": "https://www.dezeen.com/?p=1362722"
+  },
+  {
+   "about": "Arc 2000",
+   "what": "deep red and wine-coloured fronts, some curved roofs",
+   "seen": "photo",
+   "url": "https://www.lesarcs.com/fr/tous-les-hebergements/club-belambra-laiguille-rouge"
+  },
+  {
+   "about": "Peisey-Nancroix",
+   "what": "white and grey render, stone-slab and grey tin roofs",
+   "seen": "photo",
+   "url": "https://peisey-info.com/les-eglises-et-chapelles-de-peisey-nancroix/"
+  },
+  {
+   "about": "Bourg-Saint-Maurice",
+   "what": "fronts in pink, cream and ochre render, red-orange tile and grey roofs",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/Category:Bourg-Saint-Maurice"
+  },
+  {
+   "about": "La Folie Douce Les Arcs, terrace",
+   "what": "open-air dancing terrace with the DJ stand in its middle",
+   "seen": "photo",
+   "url": "https://www.lesarcs.com/fr/sejourner/tous-les-commerces-et-restaurants/la-folie-douce-des-arcs"
+  },
+  {
+   "about": "La Bergerie, terrace",
+   "what": "apres-ski from 14:00 with a DJ and a saxophone",
+   "seen": "text",
+   "url": "https://skisolutions.com/blog/best-la-plagne-apres-ski-and-nightlife"
+  },
+  {
+   "about": "La Coupole (Arc 1600)",
+   "what": "round timber dome by the architect Faucheux, 1969; about 17 m across on the aerial photo",
+   "seen": "text",
+   "url": "https://patrimoine.auvergnerhonealpes.fr/dossier/pdf/8ca5d5d7-63f9-4f10-b43d-e91884a07c57/salle-de-spectacle-dite-la-coupole-actuellement-syndicat-d-initiative.pdf"
+  },
+  {
+   "about": "Passerelle de l'Aiguille Rouge",
+   "what": "viewing footbridge beside the upper cable car station",
+   "seen": "photo",
+   "url": "https://www.lesarcs.com/en/la-passerelle-de-laiguille-rouge"
+  },
+  {
+   "about": "Le Paquebot des Neiges",
+   "what": "stepped pyramid of brown wooden balconies, 53 m high by IGN",
+   "seen": "photo",
+   "url": "https://www.skipass.com/news/plagne-architecture-60ans.html"
+  },
+  {
+   "about": "Club Med La Plagne 2100",
+   "what": "white front with dark red and black panels, flat roof",
+   "seen": "photo",
+   "url": "https://en.la-plagne.com/accommodation/vacation-villages-clubs/village-de-vacances-club-med-plagne-2100"
+  },
+  {
+   "about": "Hôtel Terra Nova",
+   "what": "dark wine-brown front on a curved white base",
+   "seen": "photo",
+   "url": "https://en.la-plagne.com/accommodation/hotel-and-guest-room/hotel-terra-nova-belambra"
+  },
+  {
+   "about": "Plagne Centre tower",
+   "what": "15-floor tower in brown-red wood, flat roof",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Plagne_Centre,_April_2017.jpg"
+  },
+  {
+   "about": "Le Vancouver",
+   "what": "orange-brown wood above a stone base, pitched roofs",
+   "seen": "photo",
+   "url": "https://en.la-plagne.com/accommodation/hotel-and-guest-room/le-vancouver-hotel"
+  },
+  {
+   "about": "Les Lodges des Alpages",
+   "what": "red-brown wood, green-grey pitched roofs",
+   "seen": "photo",
+   "url": "https://en.la-plagne.com/accommodation/residences/madame-vacances-les-lodges-des-alpages"
+  },
+  {
+   "about": "Hôtel Carlina",
+   "what": "light brown wood above a stone base, stone-slab roof",
+   "seen": "photo",
+   "url": "https://en.la-plagne.com/accommodation/hotel-and-guest-room/hotel-carlina"
+  },
+  {
+   "about": "L'Éden des Cimes",
+   "what": "red-brown wood and cream render",
+   "seen": "photo",
+   "url": "https://en.la-plagne.com/accommodation/hotel-and-guest-room/l-eden-des-cimes-vacances-bleues-belle-plagne-2100"
+  },
+  {
+   "about": "Plagne Bellecôte block 1",
+   "what": "dark brown balconies between light concrete towers, flat roof",
+   "seen": "photo",
+   "url": "https://en.la-plagne.com/plagne-bellecote"
+  },
+  {
+   "about": "Plagne Bellecôte block 2",
+   "what": "dark brown balconies between light concrete towers, flat roof",
+   "seen": "photo",
+   "url": "https://en.la-plagne.com/plagne-bellecote"
+  },
+  {
+   "about": "Plagne Bellecôte block 3",
+   "what": "dark brown balconies between light concrete towers, flat roof",
+   "seen": "photo",
+   "url": "https://en.la-plagne.com/plagne-bellecote"
+  },
+  {
+   "about": "Les Sittelles",
+   "what": "dark brown wood, red-brown balconies, cream base",
+   "seen": "photo",
+   "url": "https://en.la-plagne.com/accommodation/hotel-and-guest-room/sunweb-hotel-les-sittelles"
+  },
+  {
+   "about": "Hôtel Les Glières",
+   "what": "dark red-brown wood, some white render, stone below",
+   "seen": "photo",
+   "url": "https://en.la-plagne.com/accommodation/hotel-and-guest-room/hotel-les-glieres"
+  },
+  {
+   "about": "VVF Le Balcon du Mont-Blanc",
+   "what": "orange wood and white render",
+   "seen": "photo",
+   "url": "https://en.la-plagne.com/accommodation/vacation-villages-clubs/vvf-villages-holiday-village-le-balcon-du-mont-blanc"
+  },
+  {
+   "about": "Résidence Bellecôte, Montchavin",
+   "what": "light orange wood and stone, stone-slab roof",
+   "seen": "photo",
+   "url": "https://en.la-plagne.com/accommodation/specially-adapted-accomodation/bellecote-4-star-hotel-residence"
+  },
+  {
+   "about": "La Bergerie",
+   "what": "light orange timber house with a wide deck",
+   "seen": "photo",
+   "url": "https://en.la-plagne.com/objet_touristique/3659"
+  },
+  {
+   "about": "L'Arpette",
+   "what": "grey-brown wooden chalet",
+   "seen": "photo",
+   "url": "https://en.la-plagne.com/objet_touristique/1068"
+  },
+  {
+   "about": "Hôtel du Golf",
+   "what": "stepped red-brown front, flat roof",
+   "seen": "photo",
+   "url": "https://www.lesarcs.com/fr/tous-les-hebergements/belambra-club-5b-lhotel-du-golf"
+  },
+  {
+   "about": "Belambra L'Aiguille Rouge",
+   "what": "wine-red front under a curved roof",
+   "seen": "photo",
+   "url": "https://www.lesarcs.com/fr/tous-les-hebergements/club-belambra-laiguille-rouge"
+  },
+  {
+   "about": "Club Med Les Arcs Panorama",
+   "what": "white-cream front with dark wood at the top",
+   "seen": "photo",
+   "url": "https://www.lesarcs.com/fr/tous-les-hebergements/club-med-arcs-panorama"
+  },
+  {
+   "about": "Hôtel La Cachette",
+   "what": "leaning front of dark brown balconies with white end walls",
+   "seen": "photo",
+   "url": "https://www.lesarcs.com/fr/tous-les-hebergements/hotel-la-cachette"
+  },
+  {
+   "about": "La Cascade",
+   "what": "dark red-brown front with thin white bands above the snow front",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Front_de_neige_à_Arc_1600_en_hiver_(mars_2023).JPG"
+  },
+  {
+   "about": "Versant Sud",
+   "what": "low terraces with orange-brown wood and white bands, flat roof",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Sud_d'Arc_1600_en_été_(juillet_2021).JPG"
+  },
+  {
+   "about": "Edenarc",
+   "what": "orange wood, pitched roofs",
+   "seen": "photo",
+   "url": "https://www.lesarcs.com/fr/tous-les-hebergements/residense-odalys-prestige-edenarc-5"
+  },
+  {
+   "about": "L'Aiguille Grive Chalets-Hôtel",
+   "what": "light vertical wooden boards on a dark base, low roof",
+   "seen": "photo",
+   "url": "https://www.lesarcs.com/fr/tous-les-hebergements/laiguille-grive-chalets-hotel-hotel"
+  },
+  {
+   "about": "Les Alpages du Chantel",
+   "what": "dark orange wood, pitched roofs",
+   "seen": "photo",
+   "url": "https://www.lesarcs.com/fr/tous-les-hebergements/residence-pierre-vacances-premium-les-alpages-du-chantel"
+  },
+  {
+   "about": "Le Belmont",
+   "what": "peach-beige end walls with brown balconies, flat roof",
+   "seen": "photo",
+   "url": "https://www.lesarcs.com/fr/tous-les-hebergements/residence-pierre-vacances-le-belmont"
+  },
+  {
+   "about": "Villages Clubs du Soleil",
+   "what": "red-brown front, flat roof",
+   "seen": "photo",
+   "url": "https://www.lesarcs.com/fr/tous-les-hebergements/villages-clubs-du-soleil"
+  },
+  {
+   "about": "La Folie Douce Les Arcs",
+   "what": "timber and glass under one curved grey roof",
+   "seen": "photo",
+   "url": "https://www.lesarcs.com/fr/sejourner/tous-les-commerces-et-restaurants/la-folie-douce-des-arcs"
+  },
+  {
+   "about": "Les Chalets de l'Arc",
+   "what": "stone and dark wood, stone-slab roof",
+   "seen": "photo",
+   "url": "https://www.lesarcs.com/fr/sejourner/tous-les-commerces-et-restaurants/les-chalets-de-larc"
+  },
+  {
+   "about": "Le Perce-Neige, Arc 1950",
+   "what": "peach-coloured house on the main square, pitched roof",
+   "seen": "photo",
+   "url": "https://www.lesarcs.com/fr/sejourner/tous-les-commerces-et-restaurants/le-perce-neige"
+  },
+  {
+   "about": "Église Saint-Sigismond, Champagny",
+   "what": "ochre-pink walls, slate roof and pointed cap on a square tower; heights judged from the photo and IGN",
+   "seen": "photo",
+   "url": "https://en.la-plagne.com/objet_touristique/1823"
+  },
+  {
+   "about": "Église de la Sainte-Trinité, Peisey",
+   "what": "white church, slender square tower of grey stone with a low pointed cap; heights judged from the photo",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Escalier_de_l'église_de_la_Nativité_de_Peisey_(août_2022).JPG"
+  },
+  {
+   "about": "Notre-Dame des Vernettes",
+   "what": "octagonal white chapel with a grey roof and a little lantern, stone pilgrim house beside it",
+   "seen": "photo",
+   "url": "https://peisey-info.com/les-eglises-et-chapelles-de-peisey-nancroix/"
+  },
+  {
+   "about": "Season 2026/27",
+   "what": "Les Arcs - Peisey-Vallandry 12 December 2026 to 24 April 2027, link between the two sides to 17 April 2027",
+   "seen": "text",
+   "url": "https://peisey-info.com/paradiski-et-peisey-vallandry-les-nouveautes-de-lhiver-2026-2027"
+  },
+  {
+   "about": "Season 2026/27",
+   "what": "La Plagne from 12 December 2026, upper area to 24 April 2027, Montalbert, Champagny and Montchavin to 17 April",
+   "seen": "text",
+   "url": "https://guide-ski.fr/?p=1230"
+  },
+  {
+   "about": "Aiguille Rouge piste",
+   "what": "the piste is now rated black, because the Varet glacier melts away",
+   "seen": "text",
+   "url": "https://www.mon-sejour-en-montagne.com/experience/l-aiguille-rouge-aux-arcs-une-piste-qui-va-devenir-de-plus-en-plus-selective/"
+  },
+  {
+   "about": "Lonzagne (now Télévillage)",
+   "what": "anthracite-black ten-seat cabin with white lettering on the line",
+   "seen": "photo",
+   "url": "https://peisey-info.com/wp-content/uploads/2026/10/televillage-Peisey-1-scaled.jpeg"
+  },
+  {
+   "about": "Lonzagne, the old one",
+   "what": "second source: listed as out of service 1983-2026",
+   "seen": "text",
+   "url": "https://www.remontees-mecaniques.net/bdd/domaine-paradiski-6.html"
+  },
+  {
+   "about": "Season 2026/27, La Plagne lifts",
+   "what": "official timetable of winter 2026/27: every lift of the dossier on the La Plagne side runs, Belle Plagne as link between the villages; 76 entries with both sides of the Vanoise Express",
+   "seen": "text",
+   "url": "https://assets.ctfassets.net/4a1jxa5u6hbl/2kBeGTXPffLTHzmpZAjCyt/280fa22471f2ed9a48095bfa3b5959e0/Horaires_RM_-_Web_h26-27_vdef.pdf"
+  },
+  {
+   "about": "Season 2026/27, Les Arcs lifts",
+   "what": "official live list, 16 December 2026: 52 lifts with the Télévillage, every chair and gondola of the dossier among them",
+   "seen": "text",
+   "url": "https://www.lesarcs.com/fr/guide-pratique-les-arcs/domaines-et-remontees-mecaniques"
+  },
+  {
+   "about": "Indiens",
+   "what": "covered magic carpet at Plagne Centre between the Colorado chair and the funitel; on the piste map, in the timetable of 2026/27 and on the aerial photo",
+   "seen": "photo",
+   "url": "https://en.la-plagne.com/sites/default/files/brochures/pdf/PlanPistesLaPlagne2026.pdf"
+  }
+ ]
+}

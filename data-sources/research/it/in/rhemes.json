@@ -1,0 +1,131 @@
+{
+ "key": "rhemes",
+ "id": "bcf9686c4d53",
+ "title": "Rhêmes – Valgrisenche",
+ "he": "רם – ולגריזנש",
+ "km": 8.7,
+ "also": [
+  "Rhemes - Notre Dame",
+  "Valgrisenche Ski",
+  "Valgrisenche"
+ ],
+ "villages": [],
+ "web": "https://rhemesvacanze.it/",
+ "middle": [
+  45.60595,
+  7.10203
+ ],
+ "heights_m": [
+  1615,
+  2095.8
+ ],
+ "box": {
+  "south": 45.5746,
+  "north": 45.6373,
+  "west": 7.0674,
+  "east": 7.1366
+ },
+ "lifts": [
+  {
+   "name": "Chanavey",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1018,
+   "from_m": 1687,
+   "to_m": 2093,
+   "a": [
+    45.57865,
+    7.12396
+   ],
+   "b": [
+    45.57613,
+    7.13652
+   ]
+  },
+  {
+   "name": "Chez Carral-Benevy",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 454,
+   "from_m": 1622,
+   "to_m": 1798,
+   "a": [
+    45.63721,
+    7.06867
+   ],
+   "b": [
+    45.63452,
+    7.07304
+   ]
+  },
+  {
+   "name": "Tappeto 2",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 106,
+   "from_m": 1627,
+   "to_m": 1650,
+   "a": [
+    45.63589,
+    7.06754
+   ],
+   "b": [
+    45.63521,
+    7.06848
+   ]
+  },
+  {
+   "name": "Tapis",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 96,
+   "from_m": 1688,
+   "to_m": 1707,
+   "a": [
+    45.57847,
+    7.12378
+   ],
+   "b": [
+    45.57831,
+    7.12499
+   ]
+  },
+  {
+   "name": "Tappeto 1",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 86,
+   "from_m": 1615,
+   "to_m": 1624,
+   "a": [
+    45.63678,
+    7.06756
+   ],
+   "b": [
+    45.63602,
+    7.06742
+   ]
+  }
+ ],
+ "runs": [
+  "Benevy (advanced)",
+  "Grand Devenduyes (intermediate)",
+  "Plan desert (easy)",
+  "Toss (advanced)"
+ ]
+}

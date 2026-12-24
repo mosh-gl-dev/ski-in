@@ -1,0 +1,108 @@
+{
+ "key": "les_rousses",
+ "status": "open",
+ "status_note": "season 2026/27 planned 5 December 2026 - 21 March 2027; closed for lack of snow on 16 December, the beginners' area of La Serra opens on 19 December; the French (Tuffes, Serra) and Swiss (Dôle) sides both stand on the 2026/27 piste map",
+ "official_km": 33,
+ "official_lifts": 16,
+ "map_errors": [
+  "Franco-Suisse is red down to the Dappes car park on the official map 2026/27; the map has its lower part (46.4381,6.0864) blue",
+  "Dévers des Tuffes is red on the official map; the map has an upper part (46.4514,6.0615) blue, may be the blue link from Nathalie Bouvier",
+  "Téléphérique de service (46.42567,6.10038) is a private cable car to the radar of La Dôle, not a ski lift",
+  "drag lifts Neige (46.4432,6.0864), Liaison (46.4452,6.0834), Combe des Dappes are not on the official piste map 2026/27; nothing found about them",
+  "the lift 'Dappes' is called Dappes-Dôle by the resort",
+  "Le Noirmont (third massif, TSF3 des Plans and drags) is not in the dossier and is not sold in 2026/27"
+ ],
+ "signature": [
+  "White radome of the air-traffic / weather radar on the top of La Dôle: 46.42572,6.09994, about 20 m across on the aerial, a big white ball over a round base at 1677 m, seen from the whole space; height not found",
+  "Two ski jumps and the biathlon stadium of Les Tuffes: 46.4500,6.0685 to 46.4499,6.0708, green landing slope",
+  "Fort des Rousses: 46.4793,6.0549, huge 19th-century fort with ditches and long barracks above the village",
+  "Church of Les Rousses: 46.486369,6.061524, square stone tower with a dark metal dome (7 m wide, about 18 m + dome 8 m, judged on the photo); 3.3 km north of the space, so it is not in the houses file",
+  "Hôtel Arbez at La Cure: 46.46435,6.07299, white house with red shutters standing across the French-Swiss border"
+ ],
+ "facts": [
+  {
+   "about": "Dappes",
+   "what": "Garaventa 2006, detachable 4 seats, no bubble; long white rounded hood with dark glass, white garage beside it",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-1455.html"
+  },
+  {
+   "about": "Jouvenceaux",
+   "what": "Poma 2020, detachable 6 seats, black long hood, red seats",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-7903.html"
+  },
+  {
+   "about": "Dappes - Tuffes",
+   "what": "CCM Finotello 2020, fixed 4 seats, grey metal box on a concrete pillar",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-7895.html"
+  },
+  {
+   "about": "Balancier",
+   "what": "GMM 2004, fixed 4 seats, small white station",
+   "seen": "photo",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-3637.html"
+  },
+  {
+   "about": "La Serra",
+   "what": "fixed 4 seats since January 2007; small white hood with the word Serra (webcam of 16 December 2026)",
+   "seen": "photo",
+   "url": "http://www.trinum.com/ibox/ftpcam/les-rousses_la-serra.jpg"
+  },
+  {
+   "about": "Darbella",
+   "what": "Montagner 1968; the twin Nord line was taken out of service in 2024",
+   "seen": "text",
+   "url": "https://www.remontees-mecaniques.net/bdd/reportage-2374.html"
+  },
+  {
+   "about": "All lifts, Franco-Suisse",
+   "what": "official piste map 2026/27 of the massif Dôle-Tuffes",
+   "seen": "text",
+   "url": "https://fr.calameo.com/read/0009349293d9bab4986f9"
+  },
+  {
+   "about": "La Serra, Serra, Dahut, Marmots",
+   "what": "official piste map 2026/27 of the massif Serra",
+   "seen": "text",
+   "url": "https://fr.calameo.com/read/0009349294da4e57da6ab"
+  },
+  {
+   "about": "Les Rousses",
+   "what": "16 lifts, 31 pistes, season dates",
+   "seen": "text",
+   "url": "https://www.jurasurleman.com/domaine-skiable/plans-ouvertures-des-pistes/"
+  },
+  {
+   "about": "Le Poyet, Cuvaloup",
+   "what": "restaurants on the pistes",
+   "seen": "text",
+   "url": "https://www.jurasurleman.com/services-commerces/restauration/"
+  },
+  {
+   "about": "Radar de la Dôle",
+   "what": "white ball on the summit, round base",
+   "seen": "photo",
+   "url": "https://imaggeo.egu.eu/view/17866"
+  },
+  {
+   "about": "Hôtel Arbez Franco-Suisse",
+   "what": "white walls, red shutters, red-brown tiles, painted panel on the front",
+   "seen": "photo",
+   "url": "https://atlasobscura.com/places/hotel-arbez"
+  },
+  {
+   "about": "Chalet des Tuffes",
+   "what": "white ground floor, dark grey cladding above, low sloping roof",
+   "seen": "photo",
+   "url": "https://www.jura-tourism.com/restaurant/bistrot-du-chalet-des-tuffes-2/"
+  },
+  {
+   "about": "Église Saint-Pierre, Les Rousses",
+   "what": "pale stone, square tower with a metal dome, long tiled roof",
+   "seen": "photo",
+   "url": "https://pop.culture.gouv.fr/notice/merimee/IA39000567"
+  }
+ ]
+}

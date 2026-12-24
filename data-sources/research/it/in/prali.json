@@ -1,0 +1,111 @@
+{
+ "key": "prali",
+ "id": "2e85664719ec",
+ "title": "Prali",
+ "he": "פראלי",
+ "km": 11.6,
+ "also": [],
+ "villages": [],
+ "web": null,
+ "middle": [
+  44.87859,
+  7.05686
+ ],
+ "heights_m": [
+  1451.9,
+  2488
+ ],
+ "box": {
+  "south": 44.8694,
+  "north": 44.8878,
+  "west": 7.0432,
+  "east": 7.0705
+ },
+ "lifts": [
+  {
+   "name": "Pian dell'Alpet",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1772,
+   "from_m": 1477,
+   "to_m": 2234,
+   "a": [
+    44.883,
+    7.04324
+   ],
+   "b": [
+    44.87401,
+    7.06178
+   ]
+  },
+  {
+   "name": "Ciatlet",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 890,
+   "from_m": 2077,
+   "to_m": 2391,
+   "a": [
+    44.87658,
+    7.05829
+   ],
+   "b": [
+    44.87305,
+    7.06841
+   ]
+  },
+  {
+   "name": "Bric Rond",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 815,
+   "from_m": 2216,
+   "to_m": 2488,
+   "a": [
+    44.87331,
+    7.06149
+   ],
+   "b": [
+    44.8697,
+    7.07047
+   ]
+  },
+  {
+   "name": "Baby Ghigo",
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 163,
+   "from_m": 1453,
+   "to_m": 1493,
+   "a": [
+    44.88741,
+    7.04863
+   ],
+   "b": [
+    44.88594,
+    7.04866
+   ]
+  }
+ ],
+ "runs": [
+  "Bacias (advanced)",
+  "Bric Rond (intermediate)",
+  "Ciatlet (easy)",
+  "Oro (advanced)",
+  "Pista Baby (novice)",
+  "Pra Rond (advanced)",
+  "Rossa Gran Saret (advanced)"
+ ]
+}

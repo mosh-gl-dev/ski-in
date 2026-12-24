@@ -1,0 +1,449 @@
+{
+ "key": "sterzing",
+ "id": "9a6aa8f40f17",
+ "title": "Sterzing (Ratschings – Rosskopf – Ladurns)",
+ "he": "שטרצינג (ראטשינגס – רוסקופף – לדורנס)",
+ "km": 51.4,
+ "also": [
+  "Ratschings-Jaufen",
+  "Rosskopf",
+  "Ladurns",
+  "Ratschings – Jaufen (Racines – Giovo)",
+  "ראטשינגס",
+  "Racines",
+  "Giovo",
+  "Sterzing",
+  "Vipiteno",
+  "Rosskopf – Monte Cavallo (Sterzing)",
+  "Monte Cavallo"
+ ],
+ "villages": [
+  "Sterzing"
+ ],
+ "web": "https://www.ratschings-jaufen.it/",
+ "middle": [
+  46.89678,
+  11.35625
+ ],
+ "heights_m": [
+  958.3,
+  2143
+ ],
+ "box": {
+  "south": 46.8402,
+  "north": 46.9533,
+  "west": 11.2828,
+  "east": 11.4296
+ },
+ "lifts": [
+  {
+   "name": "Rosskopf",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 2581,
+   "from_m": 961,
+   "to_m": 1854,
+   "a": [
+    46.9042,
+    11.42965
+   ],
+   "b": [
+    46.91271,
+    11.39808
+   ]
+  },
+  {
+   "name": "Ratschings-Jaufen - Racines-Giovo, Ratschings-Jaufen, Racines-Giovo",
+   "ref": null,
+   "type": "gondola",
+   "seats": 8,
+   "bubble": false,
+   "status": "operating",
+   "m": 1836,
+   "from_m": 1290,
+   "to_m": 1836,
+   "a": [
+    46.86408,
+    11.30899
+   ],
+   "b": [
+    46.84782,
+    11.305
+   ]
+  },
+  {
+   "name": "Wasserfalleralm",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1746,
+   "from_m": 1455,
+   "to_m": 1904,
+   "a": [
+    46.86097,
+    11.30184
+   ],
+   "b": [
+    46.84589,
+    11.29554
+   ]
+  },
+  {
+   "name": "Ladurns",
+   "ref": "A",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 1564,
+   "from_m": 1138,
+   "to_m": 1710,
+   "a": [
+    46.95114,
+    11.38805
+   ],
+   "b": [
+    46.94059,
+    11.37446
+   ]
+  },
+  {
+   "name": "Wastenegg",
+   "ref": "B",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 1449,
+   "from_m": 1512,
+   "to_m": 2022,
+   "a": [
+    46.9472,
+    11.37537
+   ],
+   "b": [
+    46.93594,
+    11.36581
+   ]
+  },
+  {
+   "name": "Stock",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1334,
+   "from_m": 1536,
+   "to_m": 1966,
+   "a": [
+    46.91115,
+    11.41016
+   ],
+   "b": [
+    46.9178,
+    11.39558
+   ]
+  },
+  {
+   "name": "Saxner",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 1225,
+   "from_m": 1802,
+   "to_m": 2143,
+   "a": [
+    46.84997,
+    11.2949
+   ],
+   "b": [
+    46.8416,
+    11.28444
+   ]
+  },
+  {
+   "name": "Rinneralm - Malga Rinner, Rinneralm, Malga Rinner",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 1101,
+   "from_m": 1827,
+   "to_m": 2104,
+   "a": [
+    46.84891,
+    11.30707
+   ],
+   "b": [
+    46.84037,
+    11.31438
+   ]
+  },
+  {
+   "name": "Kalcher Alm - Malga Calice, Kalcher Alm, Malga Calice",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 907,
+   "from_m": 1830,
+   "to_m": 2018,
+   "a": [
+    46.85068,
+    11.32143
+   ],
+   "b": [
+    46.84255,
+    11.32215
+   ]
+  },
+  {
+   "name": "6CLD/8MGD Panorama",
+   "ref": null,
+   "type": "mixed_lift",
+   "seats": null,
+   "bubble": true,
+   "status": "operating",
+   "m": 803,
+   "from_m": 1842,
+   "to_m": 2117,
+   "a": [
+    46.91365,
+    11.39776
+   ],
+   "b": [
+    46.91497,
+    11.38738
+   ]
+  },
+  {
+   "name": "Enzian",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 8,
+   "bubble": true,
+   "status": "operating",
+   "m": 798,
+   "from_m": 1826,
+   "to_m": 2066,
+   "a": [
+    46.84792,
+    11.30329
+   ],
+   "b": [
+    46.84081,
+    11.30188
+   ]
+  },
+  {
+   "name": "Blosegg - Maso Blasegger, Blosegg, Maso Blasegger",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 601,
+   "from_m": 1294,
+   "to_m": 1458,
+   "a": [
+    46.86443,
+    11.3074
+   ],
+   "b": [
+    46.86,
+    11.30286
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 273,
+   "from_m": 1294,
+   "to_m": 1348,
+   "a": [
+    46.86393,
+    11.3096
+   ],
+   "b": [
+    46.86149,
+    11.30923
+   ]
+  },
+  {
+   "name": "Holzstube",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 200,
+   "from_m": 1490,
+   "to_m": 1549,
+   "a": [
+    46.94554,
+    11.38239
+   ],
+   "b": [
+    46.94379,
+    11.38178
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 56,
+   "from_m": 1803,
+   "to_m": 1815,
+   "a": [
+    46.84998,
+    11.3059
+   ],
+   "b": [
+    46.84949,
+    11.30575
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 50,
+   "from_m": 1814,
+   "to_m": 1822,
+   "a": [
+    46.84951,
+    11.30582
+   ],
+   "b": [
+    46.84943,
+    11.30647
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 49,
+   "from_m": 1816,
+   "to_m": 1821,
+   "a": [
+    46.84916,
+    11.30552
+   ],
+   "b": [
+    46.84904,
+    11.30614
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 28,
+   "from_m": 1844,
+   "to_m": 1847,
+   "a": [
+    46.91348,
+    11.39773
+   ],
+   "b": [
+    46.91323,
+    11.39775
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 14,
+   "from_m": 1818,
+   "to_m": 1819,
+   "a": [
+    46.84924,
+    11.30604
+   ],
+   "b": [
+    46.8492,
+    11.30622
+   ]
+  }
+ ],
+ "runs": [
+  "1 (easy)",
+  "1 (intermediate)",
+  "1 Ramingeralm (intermediate)",
+  "10 Talabfahrt - Discesa valle, Talabfahrt, Discesa valle (intermediate)",
+  "11 Enzian I (intermediate)",
+  "12 Enzian II (intermediate)",
+  "12b Enzian I (easy)",
+  "16 Saxner II (intermediate)",
+  "16 Saxner II, Saxner I (intermediate)",
+  "2 (easy)",
+  "2 Rinneralm I (intermediate)",
+  "2 Sonne (easy)",
+  "2a Rinneralm Profi (advanced)",
+  "2b Piste 2b (intermediate)",
+  "2c Piste 2C (intermediate)",
+  "3 (intermediate)",
+  "3 Rinneralm II (intermediate)",
+  "3 Training (advanced)",
+  "4 (advanced)",
+  "4 International I (intermediate)",
+  "5 (intermediate)",
+  "5 International II (intermediate)",
+  "5 Verbindung Ratschungs Jaufen (easy)",
+  "6 (easy)",
+  "6 Slalom (easy)",
+  "6 Verbindung Jaufen-Ratschings (easy)",
+  "7 (intermediate)",
+  "7 Gringesboden (intermediate)",
+  "7 Kalcher Alm I (intermediate)",
+  "8 (intermediate)",
+  "8 Favorit (intermediate)",
+  "8a Favorit Varianten - Variante, Favorit Varianten, Favorit Variante (easy)",
+  "8b Favorit Varianten - Variante, Favorit Varianten, Favorit Variante (easy)",
+  "8c Favorit Varianten - Variante, Favorit Varianten, Favorit Variante (easy)",
+  "9 Anfängergelände - Campo principianti, Anfängergelände, Campo principianti (easy)",
+  "9 Kalcher Alm III (easy)",
+  "Aberhamwiese (novice)",
+  "Blosegg (intermediate)",
+  "Rosskopf, Monte Cavallo (None)",
+  "Saxner I (intermediate)",
+  "Saxner II (intermediate)",
+  "Talabfahrt (intermediate)",
+  "Verbindung Wasserfalleralm-Enzian (easy)",
+  "Verbindung Wasserfalleralm-Enzian - Collegamento Malga Cascata-Enzian, Verbindung Wasserfalleralm-Enzian, Collegamento Malga Cascata-Enzian (easy)",
+  "Waldabfahrt (intermediate)",
+  "Wasserfalleralm - Malga Cascata, Wasserfalleralm, Malga Cascata (intermediate)"
+ ]
+}

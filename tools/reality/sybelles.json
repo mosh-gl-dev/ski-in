@@ -1,0 +1,585 @@
+{
+ "_about": "What was found by hand about Les Sybelles (winter 2026/27). Sources: data-sources/research/fr/out/sybelles.json",
+ "lifts": {
+  "Côte du Bois": {
+   "he": "קוט דו בואה",
+   "colour": "#1f2227",
+   "station": [
+    "stationBox",
+    "#262c34"
+   ]
+  },
+  "Plan du Moulin Express": {
+   "he": "פלאן דו מולאן אקספרס",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#e9e9e6"
+   ]
+  },
+  "Sybelles Express": {
+   "he": "סיבל אקספרס",
+   "seats": 6,
+   "station": [
+    "stationHood",
+    "#e9e9e6"
+   ]
+  },
+  "Eau d'Olle Express": {
+   "he": "או ד'אול אקספרס",
+   "station": [
+    "stationHood",
+    "#e9e9e6"
+   ]
+  },
+  "Choseaux": {
+   "he": "שוזו",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#e9e9e6"
+   ]
+  },
+  "Rouet": {
+   "he": "רואה",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#e9e9e6"
+   ]
+  },
+  "Tête de Bellard": {
+   "he": "טט דה בלאר",
+   "station": [
+    "stationHood",
+    "#b06a2e"
+   ]
+  },
+  "Mont Corbier": {
+   "he": "מון קורבייה",
+   "station": [
+    "stationHood",
+    "#2b2f37"
+   ]
+  },
+  "Charvin Express": {
+   "he": "שארבן אקספרס",
+   "station": [
+    "stationHood",
+    "#1e1f23"
+   ]
+  },
+  "Trois Lacs": {
+   "he": "טרואה לאק"
+  },
+  "Soleil": {
+   "he": "סוליי"
+  },
+  "Grand Truc": {
+   "he": "גראן טרוק"
+  },
+  "Pierre du Turc": {
+   "he": "פייר דו טורק",
+   "station": [
+    "stationHood",
+    "#b06a2e"
+   ]
+  },
+  "Voie Lactée": {
+   "he": "וואה לקטה",
+   "station": [
+    "stationHood",
+    "#1e1f23"
+   ]
+  },
+  "Gaston Express": {
+   "he": "גסטון אקספרס",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#2b2f37"
+   ]
+  },
+  "Ravières": {
+   "he": "רבייר",
+   "station": [
+    "stationHood",
+    "#b06a2e"
+   ]
+  },
+  "Médaille d'Or": {
+   "he": "מדאיי ד'אור",
+   "station": [
+    "stationHood",
+    "#b06a2e"
+   ]
+  },
+  "Ormet": {
+   "he": "אורמה",
+   "seats": 4
+  },
+  "Chaput": {
+   "he": "שאפו"
+  },
+  "Lauze": {
+   "he": "לוז",
+   "seats": 4
+  },
+  "Blanchards": {
+   "he": "בלאנשאר"
+  },
+  "Charmette": {
+   "he": "שארמט"
+  },
+  "Liaison": {
+   "he": "לייזון"
+  },
+  "Petit Perron": {
+   "he": "פטי פרון"
+  },
+  "Col de Bellard": {
+   "he": "קול דה בלאר"
+  },
+  "Ourson": {
+   "he": "אורסון"
+  },
+  "Deux Croix": {
+   "he": "דה קרואה"
+  },
+  "Envers": {
+   "he": "אנוור",
+   "seats": 3
+  },
+  "Chalets de la Balme": {
+   "he": "שאלה דה לה באלם"
+  },
+  "Marmottes": {
+   "he": "מרמוט"
+  },
+  "Bancs": {
+   "he": "באן"
+  },
+  "Cuinat": {
+   "he": "קווינה"
+  },
+  "Vadrouille": {
+   "he": "ואדרוי"
+  },
+  "Roche Noire": {
+   "he": "רוש נואר"
+  },
+  "Rogemont": {
+   "he": "רוז'מון"
+  },
+  "Choucas": {
+   "he": "שוקה"
+  },
+  "Musique": {
+   "he": "מוזיק"
+  },
+  "Praz de Charvin": {
+   "he": "פרה דה שארבן"
+  },
+  "Petite Verdette": {
+   "he": "פטיט ורדט"
+  },
+  "Alpages": {
+   "he": "אלפאז'"
+  },
+  "Chamois 1": {
+   "he": "שאמואה 1"
+  },
+  "Chamois 2": {
+   "he": "שאמואה 2"
+  },
+  "Nieblais 0": {
+   "he": "ניאבלה"
+  },
+  "Nieblais 1": {
+   "he": "ניאבלה 1"
+  },
+  "Nieblais 2": {
+   "he": "ניאבלה 2"
+  },
+  "Nieblais 3": {
+   "he": "ניאבלה 3"
+  },
+  "Plan de la Combe": {
+   "he": "פלאן דה לה קומב"
+  },
+  "Épinette": {
+   "he": "אפינט"
+  },
+  "Baïko": {
+   "he": "באיקו"
+  },
+  "Cabri": {
+   "he": "קאברי"
+  },
+  "Baby de la Chal": {
+   "he": "בייבי דה לה שאל"
+  },
+  "Mollard": {
+   "he": "מולאר"
+  },
+  "Bobby": {
+   "he": "בובי"
+  },
+  "Berger": {
+   "he": "ברז'ה"
+  },
+  "Grands Lutins": {
+   "he": "גראן לוטן"
+  },
+  "Petits Lutins": {
+   "he": "פטי לוטן"
+  },
+  "Petite Ourse": {
+   "he": "פטיט אורס"
+  },
+  "Tapis du Croé": {
+   "he": "קרואה"
+  },
+  "Limaçon": {
+   "he": "לימסון"
+  }
+ },
+ "new_lifts": [
+  {
+   "name": "Grande Ourse",
+   "he": "גראן אורס",
+   "kind": "carpet",
+   "a": [
+    45.23922,
+    6.26851
+   ],
+   "b": [
+    45.23921,
+    6.26747
+   ]
+  }
+ ],
+ "pistes": [
+  {
+   "name": "Combe du Coin",
+   "lat": 45.2807,
+   "lon": 6.2275,
+   "colour": "blue"
+  },
+  {
+   "name": "La Pierre",
+   "lat": 45.2909,
+   "lon": 6.2334,
+   "colour": "blue"
+  }
+ ],
+ "walls": [
+  "#a98a68",
+  "#744535",
+  "#8a6546",
+  "#c9b898",
+  "#e2dccd",
+  "#93856f",
+  "#b7794a"
+ ],
+ "roofs": [
+  "#8f959b",
+  "#6b7076",
+  "#5b6772",
+  "#a9aeb2",
+  "#8a5a45"
+ ],
+ "palettes": [
+  {
+   "name": "Le Corbier, the space-age towers",
+   "lat": 45.2398,
+   "lon": 6.2697,
+   "km": 0.36,
+   "walls": [
+    "#7a4a36",
+    "#6c5245",
+    "#8a5a3e",
+    "#5b3f33"
+   ],
+   "roofs": [
+    "#a09a90",
+    "#8f8a82"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "La Toussuire, the long white blocks of the front de neige",
+   "lat": 45.2545,
+   "lon": 6.2589,
+   "km": 0.22,
+   "walls": [
+    "#e3e1da",
+    "#d6d3ca",
+    "#dcc39a",
+    "#c8c4ba"
+   ],
+   "roofs": [
+    "#a8a49b",
+    "#8d8a84"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "La Toussuire, the chalets of the plateau",
+   "lat": 45.2568,
+   "lon": 6.2625,
+   "km": 0.35,
+   "walls": [
+    "#8a6546",
+    "#e6e0d2",
+    "#a9794e",
+    "#6b4a35"
+   ],
+   "roofs": [
+    "#8f959b",
+    "#6b7076",
+    "#a9aeb2"
+   ],
+   "style": "timber"
+  },
+  {
+   "name": "Saint-Sorlin-d'Arves, the village street",
+   "lat": 45.2213,
+   "lon": 6.231,
+   "km": 0.75,
+   "walls": [
+    "#c7b393",
+    "#a98a68",
+    "#b0a48c",
+    "#744535",
+    "#e2dccd"
+   ],
+   "roofs": [
+    "#8f959b",
+    "#a9aeb2",
+    "#6b7076",
+    "#8a5a45"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Saint-Jean-d'Arves, La Chal (wooden residences)",
+   "lat": 45.2143,
+   "lon": 6.264,
+   "km": 0.3,
+   "walls": [
+    "#a9713d",
+    "#c08a52",
+    "#8a5a3a",
+    "#d9cbb0"
+   ],
+   "roofs": [
+    "#6b7076",
+    "#8f959b"
+   ],
+   "style": "timber"
+  }
+ ],
+ "places": [
+  {
+   "name": "La Toussuire",
+   "he": "לה טוסואר 1800",
+   "kind": "village",
+   "lat": 45.25443,
+   "lon": 6.259
+  },
+  {
+   "name": "Le Corbier",
+   "he": "לה קורבייה 1550",
+   "kind": "village",
+   "lat": 45.24016,
+   "lon": 6.26823
+  },
+  {
+   "name": "Saint-Sorlin-d'Arves",
+   "he": "סן סורלן ד'ארב 1600",
+   "kind": "village",
+   "lat": 45.22139,
+   "lon": 6.22905
+  },
+  {
+   "name": "Saint-Jean-d'Arves (La Chal)",
+   "he": "סן ז'אן ד'ארב – לה שאל 1550",
+   "kind": "village",
+   "lat": 45.21437,
+   "lon": 6.264
+  },
+  {
+   "name": "Les Bottières",
+   "he": "לה בוטייר 1300",
+   "kind": "village",
+   "lat": 45.26573,
+   "lon": 6.29639
+  },
+  {
+   "name": "Saint-Colomban-des-Villards",
+   "he": "סן קולומבן דה וילאר 1100",
+   "kind": "village",
+   "lat": 45.2938,
+   "lon": 6.22594
+  },
+  {
+   "name": "Pointe de l'Ouillon",
+   "he": "ל'אויון 2431 – לב הסיבל",
+   "kind": "peak",
+   "lat": 45.23957,
+   "lon": 6.21509
+  },
+  {
+   "name": "Les Trois Lacs (Les Perrons)",
+   "he": "שלושת האגמים 2620",
+   "kind": "peak",
+   "lat": 45.20905,
+   "lon": 6.18215
+  },
+  {
+   "name": "Pointe du Corbier",
+   "he": "פואנט דו קורבייה 2265",
+   "kind": "peak",
+   "lat": 45.23435,
+   "lon": 6.24365
+  },
+  {
+   "name": "Tête de Bellard",
+   "he": "טט דה בלאר 2225",
+   "kind": "peak",
+   "lat": 45.25608,
+   "lon": 6.23114
+  },
+  {
+   "name": "Le Grand Truc",
+   "he": "לה גראן טרוק 2209",
+   "kind": "peak",
+   "lat": 45.27413,
+   "lon": 6.25665
+  },
+  {
+   "name": "Le Tripode",
+   "he": "הטריפוד של לה קורבייה",
+   "kind": "landmark",
+   "lat": 45.23967,
+   "lon": 6.26818
+  },
+  {
+   "name": "Tours du Corbier (Vostok, Soyouz, Lunik Orion)",
+   "he": "מגדלי החלל: ווסטוק, סויוז, לוניק",
+   "kind": "landmark",
+   "lat": 45.23887,
+   "lon": 6.27043
+  },
+  {
+   "name": "Église Saint-Saturnin",
+   "he": "כנסיית סן סטורנן",
+   "kind": "landmark",
+   "lat": 45.22054,
+   "lon": 6.2379
+  },
+  {
+   "name": "Col de la Croix de Fer",
+   "he": "קול דה לה קרואה דה פר 2067",
+   "kind": "landmark",
+   "lat": 45.22768,
+   "lon": 6.2034
+  },
+  {
+   "name": "Col du Glandon",
+   "he": "קול דו גלנדון 1924",
+   "kind": "landmark",
+   "lat": 45.23878,
+   "lon": 6.17758
+  },
+  {
+   "name": "Lac Guichard",
+   "he": "אגם גישאר",
+   "kind": "landmark",
+   "lat": 45.22299,
+   "lon": 6.20496
+  },
+  {
+   "name": "Snowpark des Sybelles",
+   "he": "הסנופארק של סיבל",
+   "kind": "landmark",
+   "lat": 45.2392,
+   "lon": 6.22886
+  },
+  {
+   "name": "Snowpy Mountain",
+   "he": "סנופי מאונטן",
+   "kind": "landmark",
+   "lat": 45.24771,
+   "lon": 6.22217
+  },
+  {
+   "name": "Chapelle Notre-Dame-du-Ski",
+   "he": "קפלת גבירתנו של הסקי",
+   "kind": "landmark",
+   "lat": 45.25397,
+   "lon": 6.26402
+  },
+  {
+   "name": "Les Carlines",
+   "he": "לה קרלין",
+   "kind": "food",
+   "lat": 45.25568,
+   "lon": 6.23141
+  },
+  {
+   "name": "Le Foehn",
+   "he": "לה פן",
+   "kind": "food",
+   "lat": 45.26385,
+   "lon": 6.2407
+  },
+  {
+   "name": "Chalet 2000",
+   "he": "שאלה 2000",
+   "kind": "food",
+   "lat": 45.23653,
+   "lon": 6.25036
+  },
+  {
+   "name": "Le Coq de Bruyère - Chez Bill",
+   "he": "לה קוק דה ברוייר – שה ביל",
+   "kind": "food",
+   "lat": 45.23506,
+   "lon": 6.25933
+  },
+  {
+   "name": "Buddha Ski",
+   "he": "בודהה סקי",
+   "kind": "food",
+   "lat": 45.23217,
+   "lon": 6.26472
+  },
+  {
+   "name": "Le Tétras",
+   "he": "לה טטרה",
+   "kind": "food",
+   "lat": 45.20357,
+   "lon": 6.20117
+  },
+  {
+   "name": "La Grenouillère",
+   "he": "לה גרנויאר",
+   "kind": "food",
+   "lat": 45.21401,
+   "lon": 6.2646
+  }
+ ],
+ "he": {
+  "Fontcouverte-la-Toussuire": "פונקוברט-לה-טוסואר",
+  "Saint-Colomban-Des-Villards": "סן קולומבן דה וילאר",
+  "Saint-Jean-d'Arves": "סן ז'אן ד'ארב",
+  "Saint-Pancrace": "סן פנקראס",
+  "Saint-Sorlin-d'Arves": "סן סורלן ד'ארב",
+  "Villarembert": "וילרמבר"
+ },
+ "crowds": []
+}

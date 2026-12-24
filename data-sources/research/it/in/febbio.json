@@ -1,0 +1,117 @@
+{
+ "key": "febbio",
+ "id": "422e3b0561d0",
+ "title": "Febbio – Rescadore",
+ "he": "פביו (מונטה צ'וזנה)",
+ "km": 11.6,
+ "also": [
+  "Area Sciisitica Febbio - Rescadore",
+  "Febbio 2000",
+  "Villa Minozzo"
+ ],
+ "villages": [],
+ "web": "https://www.infofebbio.com/",
+ "middle": [
+  44.28984,
+  10.41466
+ ],
+ "heights_m": [
+  1148,
+  2065
+ ],
+ "box": {
+  "south": 44.2815,
+  "north": 44.2982,
+  "west": 10.4012,
+  "east": 10.4281
+ },
+ "lifts": [
+  {
+   "name": "Fortino-Mardonde",
+   "ref": "LM35",
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": false,
+   "status": "operating",
+   "m": 1352,
+   "from_m": 1174,
+   "to_m": 1524,
+   "a": [
+    44.29656,
+    10.42696
+   ],
+   "b": [
+    44.28851,
+    10.41426
+   ]
+  },
+  {
+   "name": "Carcamogena - Cusna 2000",
+   "ref": "LM18",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 1294,
+   "from_m": 1496,
+   "to_m": 2059,
+   "a": [
+    44.28915,
+    10.41427
+   ],
+   "b": [
+    44.2822,
+    10.40126
+   ]
+  },
+  {
+   "name": "Campo Scuola",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 112,
+   "from_m": 1149,
+   "to_m": 1170,
+   "a": [
+    44.29757,
+    10.42774
+   ],
+   "b": [
+    44.29678,
+    10.42689
+   ]
+  }
+ ],
+ "runs": [
+  "Campo Scuola (novice)",
+  "Campo Scuola Febbio (novice)",
+  "Collegamento 2 (intermediate)",
+  "Collegamento 3 (intermediate)",
+  "Collegamento Laghetto (easy)",
+  "Collegamento Rescadore Mardonde (freeride)",
+  "Collegamento San Lorenzo (easy)",
+  "Fuoripista Mardonde (freeride)",
+  "Lama Golese (intermediate)",
+  "Lama Golese Vecchia (freeride)",
+  "Mardonde Alta (intermediate)",
+  "Muro 2000 (advanced)",
+  "Muro Rescadore (intermediate)",
+  "Muro Rescadore - Piazzale San Lorenzo (intermediate)",
+  "Pista 2000 (advanced)",
+  "Pista La 2000 (advanced)",
+  "Pista La Esse (advanced)",
+  "Pista Lama Golese (easy)",
+  "Pista Lama Golese Alta (intermediate)",
+  "Pista Mardonde (intermediate)",
+  "Pista Rescadore (easy)",
+  "Rescadore - Partenza (easy)",
+  "Rescadore Free (freeride)",
+  "Variante 1 Lama Golese (intermediate)",
+  "Variante 2 Lama Golese (intermediate)",
+  "Variante 3 Lama Golese (intermediate)",
+  "Variante Mardonde (intermediate)",
+  "Variante Rescadore (easy)"
+ ]
+}

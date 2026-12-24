@@ -1,0 +1,272 @@
+{
+ "key": "drei_zinnen",
+ "status": "open",
+ "status_note": "3 Zinnen Dolomites (Helm, Stiergarten, Rotwand): 28 November 2026 - 4 April 2027, Kreuzbergpass from 21 November, Waldheim from 22 November, Val Comelico (Padola) 19 December 2026 - 14 March 2027, all by the timetable of the operator. Bulletin of 16 December 2026: Helmissimo and the other lifts of Helm, Stiergarten and Rotwand open, Padola still shut until its season. Auronzo Monte Agudo: start on 8 December if the weather allows and full start 20 December (Il Gazzettino); skiinfo projects 26 December 2026 - 21 March 2027. Not linked by lifts: Kreuzbergpass, Padola and Auronzo are separate slopes of the same ski pass.",
+ "official_km": 115,
+ "map_errors": [
+  "Helmissimo (Vierschach - Helm) was rebuilt in 2026 with 3052 m of length on the same line and with the same station areas as the old lift (environmental study); satellite pictures of September and December 2026 show buildings at both ends of the line of the map, 46.73164,12.32978 and 46.71727,12.36201, so the line stays. https://s1.directupload.eu/images/user/250515/smyefpy9.pdf",
+  "Waldheim II is drawn as a platter; since 2025 it is a moving carpet of 200 m. https://www.skiresort.info/ski-resort/3-zinnen-dolomites-helm-stiergarten-rotwand-kreuzbergpass/ski-lifts/l114775/",
+  "Kreuzberg has 720 as number of seats: that is the number of people an hour. It is a J-bar, rebuilt in 2025 with 602 m. https://www.skiresort.info/ski-resort/3-zinnen-dolomites-helm-stiergarten-rotwand-kreuzbergpass/ski-lifts/l114739/",
+  "Seats missing on the map: Rotwand 6, Signaue 8, Malon - Monte Agudo 2.",
+  "The nameless platter 46.68526,12.36691 - 46.68283,12.37165 at Moos is probably the Heinrich Harrer drag of 2023 (not certain).",
+  "Planned only, not to be drawn: Stiergarten - Sillianer Huette, Valgrande - Popera, Valgrande - Col d'la Tenda.",
+  "tools/look_air.py squeezes the photo north - south outside France (a square asked in degrees); points here were checked with imageSR=3857."
+ ],
+ "signature": [
+  "San Lucano in Auronzo, 46.54558,12.45800: white eight-sided drum with a copper-orange dome (#b8663e), about 25 m across and about 25 m high (estimated), beside a free white bell tower of about 45 m (estimated) at 46.54550,12.45750",
+  "Parish church of Sexten, 46.70277,12.35055: pale pink tower of about 46 m (worked out from the shadow, estimated) with a small copper dome, standing alone above the dark roofs on the edge of the meadow",
+  "Turquoise lake of Santa Caterina at Auronzo, 46.54404,12.45041 (#2f9d96), with the village in a long line on its north bank",
+  "Rock wall of the Sexten Dolomites (\"sundial\"): Rotwand 2965, Elfer 3090, Dreischuster 3152, pale grey towers straight above the green valley of Moos (terrain)",
+  "Drei Zinnen / Tre Cime, 46.61944,12.30254, 2999 m: three square towers side by side, about 2 km west of the box (terrain, needs sharp heights)",
+  "Round stepped hotel Rainer at Moos, 46.68571,12.36927: long curved front in cream and pale shingle with rows of balconies, flat roofs, about 18 m high (estimated)",
+  "Valley station Vierschach with the railway platform and a long footbridge over river and car park, 46.7323,12.3286, about 80 m long"
+ ],
+ "facts": [
+  {
+   "about": "Vierschach-Helm - Versciaco-Helmissimo, Vierschach-Helm, Versciaco-Helmissimo",
+   "what": "new Leitner 10-seater of 2026: black cabins, white lettering HELMISSIMO and a red sign (picture of the operator)",
+   "seen": "photo",
+   "url": "https://www.dreizinnen.com/en/the-cable-cars/weekly-program-events/helmissimo"
+  },
+  {
+   "about": "Helmjet Sexten",
+   "what": "black cabins in a bright red frame; grey metal hood HELMJET SEXTEN",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/3-zinnen-dolomites-helm-stiergarten-rotwand-kreuzbergpass/ski-lifts/l107188/"
+  },
+  {
+   "about": "Col d'la Tenda",
+   "what": "4-seat Doppelmayr chair; round white hood with a blue strip at the top, grey hood below; skiresort says it has a bubble, the colour of it is not seen on the photos",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/padola-ski-area-comelico/ski-lifts/l91199/"
+  },
+  {
+   "about": "Drei Zinnen, Tre Cime",
+   "what": "black cabins in an orange-red frame; dark grey hood at the top, blue one in the valley",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/3-zinnen-dolomites-helm-stiergarten-rotwand-kreuzbergpass/ski-lifts/l96392/"
+  },
+  {
+   "about": "Rotwand - Croda Rossa, Rotwand, Croda Rossa",
+   "what": "silver-grey 6-seat cabins of 1993 with dark windows; long station with a white and red roof",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/3-zinnen-dolomites-helm-stiergarten-rotwand-kreuzbergpass/ski-lifts/l93025/"
+  },
+  {
+   "about": "Hasenköpfl",
+   "what": "dark bubbles over red seats; station of dark glass with a red frame",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/3-zinnen-dolomites-helm-stiergarten-rotwand-kreuzbergpass/ski-lifts/l106704/"
+  },
+  {
+   "about": "Taiarezze - Malón",
+   "what": "4-seat Doppelmayr of 2007 with bubble; no colour photo found",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/auronzo-di-cadore-monte-agudo/ski-lifts/l433/"
+  },
+  {
+   "about": "Porzen",
+   "what": "new Leitner 6-seater of 2024 with bubble and seat heating: dark bubble, red seats, grey hood (picture of the maker)",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/3-zinnen-dolomites-helm-stiergarten-rotwand-kreuzbergpass/ski-lifts/l112906/"
+  },
+  {
+   "about": "Mittelstation",
+   "what": "dark bubbles over red seats; grey and dark hood",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/3-zinnen-dolomites-helm-stiergarten-rotwand-kreuzbergpass/ski-lifts/l105865/"
+  },
+  {
+   "about": "Signaue",
+   "what": "dark 8-seat cabins in a red frame; white-grey hood with a red side",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/3-zinnen-dolomites-helm-stiergarten-rotwand-kreuzbergpass/ski-lifts/l93024/"
+  },
+  {
+   "about": "Stiergarten - Orto del Toro, Stiergarten, Orto del Toro",
+   "what": "black cabins in an orange-red frame; valley station with a royal blue hood, the others grey",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/3-zinnen-dolomites-helm-stiergarten-rotwand-kreuzbergpass/ski-lifts/l96393/"
+  },
+  {
+   "about": "Malón - Monte Agudo",
+   "what": "2-seat fixed chair of Graffer, 2004; no colour photo found",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/auronzo-di-cadore-monte-agudo/ski-lifts/l435/"
+  },
+  {
+   "about": "Raut",
+   "what": "2-seat open grey chairs with a red bar, 1998",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/3-zinnen-dolomites-helm-stiergarten-rotwand-kreuzbergpass/ski-lifts/l93017/"
+  },
+  {
+   "about": "Übungslift",
+   "what": "open grey 4-seat chairs of 1997; round white hood with blue and yellow",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/3-zinnen-dolomites-helm-stiergarten-rotwand-kreuzbergpass/ski-lifts/l93019/"
+  },
+  {
+   "about": "Kreuzberg",
+   "what": "J-bar rebuilt in 2025: 602 m, 1656 - 1807 m; takes the place of Kreuzberg I and II",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/3-zinnen-dolomites-helm-stiergarten-rotwand-kreuzbergpass/ski-lifts/l114739/"
+  },
+  {
+   "about": "12 - Hahnspiel - Gallo Cedrone, Hahnspiel, Gallo Cedrone",
+   "what": "J-bar of 1983, skiresort calls it Hawaii",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/3-zinnen-dolomites-helm-stiergarten-rotwand-kreuzbergpass/ski-lifts/l93018/"
+  },
+  {
+   "about": "Waldheim I",
+   "what": "old platter beside the new carpet",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/3-zinnen-dolomites-helm-stiergarten-rotwand-kreuzbergpass/ski-lifts/l114775/"
+  },
+  {
+   "about": "Waldheim II",
+   "what": "since 2025 a moving carpet of 200 m stands here in place of the platter",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/3-zinnen-dolomites-helm-stiergarten-rotwand-kreuzbergpass/ski-lifts/l114775/"
+  },
+  {
+   "about": "Bruggerleite",
+   "what": "platter built in 2020",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/3-zinnen-dolomites-helm-stiergarten-rotwand-kreuzbergpass/ski-lifts/l108458/"
+  },
+  {
+   "about": "Campo Scuola",
+   "what": "beginners drag Cenerentola: green pylon, yellow wheel",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/padola-ski-area-comelico/ski-lifts/l91198/"
+  },
+  {
+   "about": "Ansiei",
+   "what": "J-bar of 1983",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/auronzo-di-cadore-monte-agudo/ski-lifts/l436/"
+  },
+  {
+   "about": "Max Alm, Punka valley station",
+   "what": "dark timber and glass front, big terrace, DJs and live bands after skiing",
+   "seen": "photo",
+   "url": "https://www.skiresort.info/ski-resort/3-zinnen-dolomites-helm-stiergarten-rotwand-kreuzbergpass/test-result/apres-ski/"
+  },
+  {
+   "about": "Sport & Kurhotel Bad Moos",
+   "what": "honey-orange wooden balconies, a broad wooden gable, dark roof, five floors",
+   "seen": "photo",
+   "url": "https://www.badmoos.it/"
+  },
+  {
+   "about": "Family Resort Rainer",
+   "what": "round stepped building with cream panels and pale shingled balconies, beside a white and grey block with brown wooden balconies",
+   "seen": "photo",
+   "url": "https://www.familyresort-rainer.com/"
+  },
+  {
+   "about": "Berghotel Sexten",
+   "what": "brown wooden balconies under a gable",
+   "seen": "photo",
+   "url": "https://www.berghotel.com"
+  },
+  {
+   "about": "Hotel Mooserhof",
+   "what": "white with flower balconies, timber gable, red-brown roof, four floors",
+   "seen": "photo",
+   "url": "https://www.mooserhof.com/"
+  },
+  {
+   "about": "Post Alpina",
+   "what": "group of small chalets in dark red and brown wood",
+   "seen": "photo",
+   "url": "https://www.posthotel.it"
+  },
+  {
+   "about": "Parish church of Sexten",
+   "what": "pale pink plaster, grey shingle roof, high square tower ending in a small copper dome",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Sexten_2021-10-28.jpg"
+  },
+  {
+   "about": "Padola, San Luca",
+   "what": "pale church with rounded chapels, free tower with arches and a thin grey-green spire",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Padola.JPG"
+  },
+  {
+   "about": "Padola, San Luca",
+   "what": "back of the church from near",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Padola-08-CTH.jpg"
+  },
+  {
+   "about": "Auronzo, San Lucano",
+   "what": "white church with a great eight-sided copper-orange dome and a free white tower; place checked on the aerial photo, name from OpenStreetMap",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Auronzo_cadore_dolomiti_belluno_autunno.jpg"
+  },
+  {
+   "about": "Auronzo di Cadore",
+   "what": "long village over the turquoise lake: white houses of 3-4 floors, red and dark metal roofs, some old stone-slab and shingle roofs",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Auronzo_cadore_dolomiti_belluno_autunno.jpg"
+  },
+  {
+   "about": "Sexten",
+   "what": "white and wooden houses under dark grey roofs, larch trees round the church",
+   "seen": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Sexten_2021-10-28.jpg"
+  },
+  {
+   "about": "Season",
+   "what": "Helmjet and Helmissimo in the timetable 28 November 2026 - 4 April 2027; 115 km of runs on five mountains",
+   "seen": "text",
+   "url": "https://www.bahndampf.de/erlebnisbahnen/italien/helm"
+  },
+  {
+   "about": "Helmissimo",
+   "what": "Leitner, 97 cabins of 10, 3052 m, 1132 - 2047 m; the old 6-seat line was taken down in 2026",
+   "seen": "text",
+   "url": "https://www.skiresort.info/ski-resort/3-zinnen-dolomites-helm-stiergarten-rotwand-kreuzbergpass/ski-lifts/l112907/"
+  },
+  {
+   "about": "Vierschach-Helm - Versciaco-Helmissimo, Vierschach-Helm, Versciaco-Helmissimo",
+   "what": "second source: festive opening announced for 27 November 2026; 97 cabins of 10, 19 pylons, takes the place of the old 6-seater",
+   "seen": "text",
+   "url": "https://www.unsertirol24.com/2026/11/24/neue-bahn-und-neue-perspektiven-das-skigebiet-3-zinnen-dolomites-ruestet-sich-fuer-die-zukunft/"
+  },
+  {
+   "about": "Vierschach-Helm - Versciaco-Helmissimo, Vierschach-Helm, Versciaco-Helmissimo",
+   "what": "environmental study: same line and same station areas as the old lift",
+   "seen": "text",
+   "url": "https://s1.directupload.eu/images/user/250515/smyefpy9.pdf"
+  },
+  {
+   "about": "Vierschach-Helm - Versciaco-Helmissimo, Vierschach-Helm, Versciaco-Helmissimo",
+   "what": "bulletin of 16 December 2026: Helmissimo (10 seats) open",
+   "seen": "text",
+   "url": "https://www.dovesciare.it/bollettinoneve/tre-cime-dolomiti"
+  },
+  {
+   "about": "Col d'la Tenda",
+   "what": "bulletin of 16 December 2026: shut, the season of Padola starts on 19 December; so no state is given",
+   "seen": "text",
+   "url": "https://www.dovesciare.it/bollettinoneve/tre-cime-dolomiti"
+  },
+  {
+   "about": "Season",
+   "what": "timetable of the operator for every lift, winter 2026/27, with Val Comelico 19 December 2026 - 14 March 2027",
+   "seen": "text",
+   "url": "https://www.dreizinnen.com/en/the-cable-cars/info-service/operating-times-cable-cars"
+  },
+  {
+   "about": "Auronzo di Cadore",
+   "what": "Monte Agudo: start on 8 December 2026 if the weather allows, full start 20 December",
+   "seen": "text",
+   "url": "https://www.ilgazzettino.it/nordest/belluno/impianti_sci_agudo_quando_aprono-9890944.html"
+  }
+ ]
+}

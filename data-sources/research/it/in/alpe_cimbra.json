@@ -1,0 +1,1019 @@
+{
+ "key": "alpe_cimbra",
+ "id": "b8b8036f1716",
+ "title": "Alpe Cimbra (Folgaria – Lavarone)",
+ "he": "אלפה צ'ימברה (פולגריה – לברונה)",
+ "km": 58.7,
+ "also": [
+  "Folgaria",
+  "Area sciistica Folgaria",
+  "Ski Center Lavarone",
+  "פולגריה",
+  "Alpe Cimbra",
+  "Fiorentini",
+  "Passo Coe",
+  "Serrada",
+  "Fondo Grande",
+  "Lavarone",
+  "Bertoldi",
+  "Luserna"
+ ],
+ "villages": [
+  "Folgaria"
+ ],
+ "web": "https://www.alpecimbra.it/de/skigebiet-alpe-cimbra/lavarone-folgaria-skigebiet/46-0.html",
+ "middle": [
+  45.91687,
+  11.24358
+ ],
+ "heights_m": [
+  1165.4,
+  1812.1
+ ],
+ "box": {
+  "south": 45.874,
+  "north": 45.9598,
+  "west": 11.1574,
+  "east": 11.3298
+ },
+ "lifts": [
+  {
+   "name": "Francolini - Sommo Alto",
+   "ref": null,
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 2706,
+   "from_m": 1176,
+   "to_m": 1639,
+   "a": [
+    45.9072,
+    11.18114
+   ],
+   "b": [
+    45.88718,
+    11.20097
+   ]
+  },
+  {
+   "name": "Val delle Lanze - Costa d'Agra",
+   "ref": "18",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1724,
+   "from_m": 1573,
+   "to_m": 1811,
+   "a": [
+    45.88141,
+    11.26363
+   ],
+   "b": [
+    45.87804,
+    11.24192
+   ]
+  },
+  {
+   "name": "Coston - Monte Coston",
+   "ref": "20",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1634,
+   "from_m": 1439,
+   "to_m": 1733,
+   "a": [
+    45.89909,
+    11.25803
+   ],
+   "b": [
+    45.88447,
+    11.25616
+   ]
+  },
+  {
+   "name": "Serrada - Dosso Martinella",
+   "ref": "8",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1432,
+   "from_m": 1271,
+   "to_m": 1608,
+   "a": [
+    45.89092,
+    11.15773
+   ],
+   "b": [
+    45.88819,
+    11.17579
+   ]
+  },
+  {
+   "name": "Laghetto - Virgo Maria",
+   "ref": "10",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 1207,
+   "from_m": 1181,
+   "to_m": 1552,
+   "a": [
+    45.95357,
+    11.30234
+   ],
+   "b": [
+    45.95461,
+    11.31787
+   ]
+  },
+  {
+   "name": "Costa - Moreta",
+   "ref": "1",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1158,
+   "from_m": 1245,
+   "to_m": 1452,
+   "a": [
+    45.91803,
+    11.19438
+   ],
+   "b": [
+    45.90965,
+    11.20324
+   ]
+  },
+  {
+   "name": "Malga Piovernetta - Monte Pioverna",
+   "ref": "17",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 984,
+   "from_m": 1572,
+   "to_m": 1779,
+   "a": [
+    45.87499,
+    11.2268
+   ],
+   "b": [
+    45.88126,
+    11.23576
+   ]
+  },
+  {
+   "name": "Fondo Piccolo - Plaut",
+   "ref": "14",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 979,
+   "from_m": 1480,
+   "to_m": 1708,
+   "a": [
+    45.881,
+    11.2002
+   ],
+   "b": [
+    45.88105,
+    11.21284
+   ]
+  },
+  {
+   "name": "Fondo Grande - Sommo Alto",
+   "ref": "6",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 923,
+   "from_m": 1336,
+   "to_m": 1647,
+   "a": [
+    45.89227,
+    11.19138
+   ],
+   "b": [
+    45.88696,
+    11.20054
+   ]
+  },
+  {
+   "name": "Fondo Grande - Dosso Martinella",
+   "ref": "7",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 920,
+   "from_m": 1329,
+   "to_m": 1621,
+   "a": [
+    45.89307,
+    11.18758
+   ],
+   "b": [
+    45.88731,
+    11.17907
+   ]
+  },
+  {
+   "name": "Malga Ortesino - Sommo Alto",
+   "ref": "3",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 914,
+   "from_m": 1340,
+   "to_m": 1588,
+   "a": [
+    45.90051,
+    11.20653
+   ],
+   "b": [
+    45.89392,
+    11.19951
+   ]
+  },
+  {
+   "name": "Virgo Maria - Vezzena",
+   "ref": "14",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 853,
+   "from_m": 1420,
+   "to_m": 1552,
+   "a": [
+    45.95532,
+    11.32884
+   ],
+   "b": [
+    45.95461,
+    11.31787
+   ]
+  },
+  {
+   "name": "Tablat",
+   "ref": "4",
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": false,
+   "status": "operating",
+   "m": 846,
+   "from_m": 1191,
+   "to_m": 1378,
+   "a": [
+    45.94975,
+    11.26465
+   ],
+   "b": [
+    45.9506,
+    11.27551
+   ]
+  },
+  {
+   "name": "Malga Piovernetta - Termental",
+   "ref": "16",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 839,
+   "from_m": 1572,
+   "to_m": 1679,
+   "a": [
+    45.87501,
+    11.22623
+   ],
+   "b": [
+    45.88038,
+    11.21864
+   ]
+  },
+  {
+   "name": "Laghetto - Ust",
+   "ref": "7",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 789,
+   "from_m": 1191,
+   "to_m": 1384,
+   "a": [
+    45.95758,
+    11.29378
+   ],
+   "b": [
+    45.95429,
+    11.28476
+   ]
+  },
+  {
+   "name": "Fondo Piccolo - Cargaore",
+   "ref": "11",
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 637,
+   "from_m": 1480,
+   "to_m": 1634,
+   "a": [
+    45.88065,
+    11.20087
+   ],
+   "b": [
+    45.87585,
+    11.20535
+   ]
+  },
+  {
+   "name": "Baby Coston",
+   "ref": "20a",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 605,
+   "from_m": 1439,
+   "to_m": 1563,
+   "a": [
+    45.89957,
+    11.25691
+   ],
+   "b": [
+    45.89448,
+    11.25421
+   ]
+  },
+  {
+   "name": "Rivetta",
+   "ref": "11",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 605,
+   "from_m": 1360,
+   "to_m": 1520,
+   "a": [
+    45.95941,
+    11.31302
+   ],
+   "b": [
+    45.95456,
+    11.31657
+   ]
+  },
+  {
+   "name": "Passo Coe - Plaut",
+   "ref": "15",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 552,
+   "from_m": 1615,
+   "to_m": 1705,
+   "a": [
+    45.87717,
+    11.218
+   ],
+   "b": [
+    45.88108,
+    11.21364
+   ]
+  },
+  {
+   "name": "Fondo Piccolo - Cengio Rosso",
+   "ref": "12",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 501,
+   "from_m": 1549,
+   "to_m": 1661,
+   "a": [
+    45.87794,
+    11.20403
+   ],
+   "b": [
+    45.8744,
+    11.20803
+   ]
+  },
+  {
+   "name": "Fiorentini",
+   "ref": "22",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 498,
+   "from_m": 1453,
+   "to_m": 1560,
+   "a": [
+    45.89654,
+    11.26347
+   ],
+   "b": [
+    45.89288,
+    11.25976
+   ]
+  },
+  {
+   "name": "Fondo Piccolo - Cima Spill",
+   "ref": "9",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 480,
+   "from_m": 1470,
+   "to_m": 1634,
+   "a": [
+    45.88218,
+    11.19556
+   ],
+   "b": [
+    45.87802,
+    11.19392
+   ]
+  },
+  {
+   "name": "Fondo Piccolo - Trugalait",
+   "ref": "10",
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": null,
+   "status": "operating",
+   "m": 439,
+   "from_m": 1479,
+   "to_m": 1616,
+   "a": [
+    45.88121,
+    11.19842
+   ],
+   "b": [
+    45.87749,
+    11.2003
+   ]
+  },
+  {
+   "name": "Ust",
+   "ref": "6",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 394,
+   "from_m": 1329,
+   "to_m": 1384,
+   "a": [
+    45.95266,
+    11.28023
+   ],
+   "b": [
+    45.95429,
+    11.28476
+   ]
+  },
+  {
+   "name": "Sonneck",
+   "ref": "5",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 375,
+   "from_m": 1329,
+   "to_m": 1375,
+   "a": [
+    45.95204,
+    11.28037
+   ],
+   "b": [
+    45.95046,
+    11.27609
+   ]
+  },
+  {
+   "name": "Tre Sassi - Monte Coston",
+   "ref": "19",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 314,
+   "from_m": 1616,
+   "to_m": 1734,
+   "a": [
+    45.88161,
+    11.25739
+   ],
+   "b": [
+    45.88426,
+    11.256
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 309,
+   "from_m": 1245,
+   "to_m": 1277,
+   "a": [
+    45.91812,
+    11.19454
+   ],
+   "b": [
+    45.91708,
+    11.19824
+   ]
+  },
+  {
+   "name": "Baby Fondo Grande",
+   "ref": "5",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 271,
+   "from_m": 1339,
+   "to_m": 1385,
+   "a": [
+    45.89227,
+    11.19164
+   ],
+   "b": [
+    45.89087,
+    11.19449
+   ]
+  },
+  {
+   "name": "Collegamento Ortesino - Moreta",
+   "ref": "3a",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 248,
+   "from_m": 1458,
+   "to_m": 1485,
+   "a": [
+    45.90048,
+    11.1982
+   ],
+   "b": [
+    45.90243,
+    11.19979
+   ]
+  },
+  {
+   "name": "Costa - Dosso della Madonna",
+   "ref": "2",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 188,
+   "from_m": 1240,
+   "to_m": 1303,
+   "a": [
+    45.91799,
+    11.19288
+   ],
+   "b": [
+    45.91631,
+    11.19312
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 178,
+   "from_m": 1476,
+   "to_m": 1494,
+   "a": [
+    45.88132,
+    11.19932
+   ],
+   "b": [
+    45.88212,
+    11.20131
+   ]
+  },
+  {
+   "name": "Slittinovia",
+   "ref": "3",
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 176,
+   "from_m": 1183,
+   "to_m": 1165,
+   "a": [
+    45.95007,
+    11.261
+   ],
+   "b": [
+    45.94853,
+    11.2605
+   ]
+  },
+  {
+   "name": "Baby Fondo Piccolo",
+   "ref": "13",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 158,
+   "from_m": 1477,
+   "to_m": 1496,
+   "a": [
+    45.88107,
+    11.19973
+   ],
+   "b": [
+    45.8815,
+    11.20167
+   ]
+  },
+  {
+   "name": "Baby Passo Coe",
+   "ref": "15a",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 152,
+   "from_m": 1612,
+   "to_m": 1633,
+   "a": [
+    45.87648,
+    11.21946
+   ],
+   "b": [
+    45.87737,
+    11.22094
+   ]
+  },
+  {
+   "name": "Basson",
+   "ref": "13",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 149,
+   "from_m": 1422,
+   "to_m": 1446,
+   "a": [
+    45.95499,
+    11.32817
+   ],
+   "b": [
+    45.95527,
+    11.32629
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 146,
+   "from_m": 1606,
+   "to_m": 1619,
+   "a": [
+    45.88783,
+    11.17742
+   ],
+   "b": [
+    45.88703,
+    11.17891
+   ]
+  },
+  {
+   "name": "Baby Costa",
+   "ref": "1a",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 143,
+   "from_m": 1246,
+   "to_m": 1259,
+   "a": [
+    45.91801,
+    11.19478
+   ],
+   "b": [
+    45.91753,
+    11.1965
+   ]
+  },
+  {
+   "name": "Baby",
+   "ref": "12",
+   "type": "drag_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 123,
+   "from_m": 1361,
+   "to_m": 1389,
+   "a": [
+    45.95949,
+    11.3133
+   ],
+   "b": [
+    45.95874,
+    11.31447
+   ]
+  },
+  {
+   "name": "Villaggio",
+   "ref": "9",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 114,
+   "from_m": 1188,
+   "to_m": 1205,
+   "a": [
+    45.95636,
+    11.29799
+   ],
+   "b": [
+    45.95587,
+    11.29928
+   ]
+  },
+  {
+   "name": "Baby Serrada",
+   "ref": "8a",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 106,
+   "from_m": 1273,
+   "to_m": 1282,
+   "a": [
+    45.89032,
+    11.15753
+   ],
+   "b": [
+    45.88937,
+    11.15775
+   ]
+  },
+  {
+   "name": "Campo Scuola Fondo Grande",
+   "ref": "5a",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 80,
+   "from_m": 1344,
+   "to_m": 1352,
+   "a": [
+    45.89249,
+    11.19254
+   ],
+   "b": [
+    45.89203,
+    11.19333
+   ]
+  },
+  {
+   "name": "Lago",
+   "ref": "8",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 70,
+   "from_m": 1186,
+   "to_m": 1195,
+   "a": [
+    45.95681,
+    11.2954
+   ],
+   "b": [
+    45.95664,
+    11.29454
+   ]
+  },
+  {
+   "name": "Cisk",
+   "ref": "2",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 64,
+   "from_m": 1182,
+   "to_m": 1192,
+   "a": [
+    45.94997,
+    11.26198
+   ],
+   "b": [
+    45.9496,
+    11.26261
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 61,
+   "from_m": 1477,
+   "to_m": 1482,
+   "a": [
+    45.88084,
+    11.19957
+   ],
+   "b": [
+    45.88052,
+    11.20021
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 50,
+   "from_m": 1477,
+   "to_m": 1480,
+   "a": [
+    45.88093,
+    11.1998
+   ],
+   "b": [
+    45.88074,
+    11.20038
+   ]
+  },
+  {
+   "name": "Penner",
+   "ref": "1",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 43,
+   "from_m": 1182,
+   "to_m": 1186,
+   "a": [
+    45.95018,
+    11.26157
+   ],
+   "b": [
+    45.9504,
+    11.26111
+   ]
+  },
+  {
+   "name": "Vesan",
+   "ref": "15",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 35,
+   "from_m": 1420,
+   "to_m": 1420,
+   "a": [
+    45.95517,
+    11.32973
+   ],
+   "b": [
+    45.95506,
+    11.3293
+   ]
+  },
+  {
+   "name": "Lait",
+   "ref": "13",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 23,
+   "from_m": 1365,
+   "to_m": 1367,
+   "a": [
+    45.95977,
+    11.31456
+   ],
+   "b": [
+    45.95967,
+    11.31482
+   ]
+  }
+ ],
+ "runs": [
+  "1 (easy)",
+  "1 Maso Spilzi (easy)",
+  "10 Martinella Nord (advanced)",
+  "10 Ust (intermediate)",
+  "11 Le Cogole (easy)",
+  "11 Pra Grant (intermediate)",
+  "12 Serrada (easy)",
+  "12 Skiweg Laghetto (easy)",
+  "13 Skiweg Vivaio (easy)",
+  "13 Slalom Toll (intermediate)",
+  "14 Skiweg Ninfea (easy)",
+  "14a Collegamento Martinella-Fondo Piccolo (easy)",
+  "14b Collegamento Fondo Piccolo-Fondo Grande (easy)",
+  "15 Cima Spill (intermediate)",
+  "15 Skiweg Nannufaro (easy)",
+  "16 Avez del Prinzep (advanced)",
+  "16 Trugalait (intermediate)",
+  "17 Cargaore (easy)",
+  "17 Torion (easy)",
+  "18 Cengio Rosso (intermediate)",
+  "18 Rivetta (intermediate)",
+  "19 Fratelle (easy)",
+  "19 Passo Coe (easy)",
+  "1b Collegamento Mora-Costa (easy)",
+  "1c Collegamento Mora-Ortesino (easy)",
+  "2 Dosso della Madonna 1 (easy)",
+  "20 Lait primi passi 1-2 (novice)",
+  "21 Baby (easy)",
+  "21 Rainer (intermediate)",
+  "22 Variante Rainer (advanced)",
+  "22 Vezzena (easy)",
+  "23 Plaut (easy)",
+  "23 Vesan Primi Passi (novice)",
+  "23b Plaut - Bus de la Nef (easy)",
+  "23c Leite (intermediate)",
+  "23d Baby Coe (easy)",
+  "24 Termental (easy)",
+  "25 Pioverna (easy)",
+  "25 Pioverna (intermediate)",
+  "25b Skiweg Costa D'Agra (easy)",
+  "26 Rives Rosso (intermediate)",
+  "27 Tre Sassi (advanced)",
+  "27b Variante Tre Sassi (easy)",
+  "28 Dosso del gallo (intermediate)",
+  "29 Fiorentini (intermediate)",
+  "3 Dosso della Madonna 2 (intermediate)",
+  "3, 2 Dosso della Madonna 2, Dosso della Madonna 1 (easy)",
+  "30 Larici (intermediate)",
+  "4 Ortesino (intermediate)",
+  "5 Stella d'Italia (easy)",
+  "5 Tablat (intermediate)",
+  "5b Stella d'Italia facile (easy)",
+  "6 Francolini (intermediate)",
+  "6 Le Stock (easy)",
+  "7 Baby Fondo Grande (easy)",
+  "7 Bertoldi (easy)",
+  "8 Salizzona (intermediate)",
+  "8 Sonneck (easy)",
+  "9 Panoramica (easy)",
+  "9 Prack (easy)",
+  "9b Collegamento Fondo Grande-Fondo Piccolo (easy)",
+  "Baby Costa (novice)",
+  "Campo Scuola Fondo Grande (novice)",
+  "Collegamento (easy)"
+ ]
+}

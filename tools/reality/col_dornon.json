@@ -1,0 +1,110 @@
+{
+ "_about": "Col d'Ornon, the smallest ski hill of Oisans: what was seen on photos and the IGN aerial. Sources: data-sources/research/fr/out/col_dornon.json",
+ "lifts": {
+  "Bois-Barlet": {
+   "he": "בואה-בארלה"
+  },
+  "Côtes du Col": {
+   "he": "קוט דו קול"
+  },
+  "Clos de la Mure": {
+   "he": "קלו דה לה מור"
+  },
+  "Baby": {
+   "he": "בייבי"
+  }
+ },
+ "walls": [
+  "#a8612f",
+  "#8a5a38",
+  "#e2d8c4",
+  "#c2a98a",
+  "#9a8f80"
+ ],
+ "roofs": [
+  "#5a6664",
+  "#70767a",
+  "#9fb0ba",
+  "#4f545a"
+ ],
+ "palettes": [
+  {
+   "name": "Station du Col d'Ornon",
+   "lat": 45.0172,
+   "lon": 5.9722,
+   "km": 0.25,
+   "walls": [
+    "#a8612f",
+    "#8a5a38",
+    "#e2d8c4"
+   ],
+   "roofs": [
+    "#5a6664",
+    "#70767a",
+    "#4f545a"
+   ],
+   "style": "timber",
+   "flat": false
+  },
+  {
+   "name": "Ornon",
+   "lat": 45.0481,
+   "lon": 5.9775,
+   "km": 0.3,
+   "walls": [
+    "#c2a98a",
+    "#9a8f80",
+    "#a39a8c"
+   ],
+   "roofs": [
+    "#70767a",
+    "#8094a3",
+    "#9fb0ba"
+   ],
+   "style": "render",
+   "flat": false
+  }
+ ],
+ "places": [
+  {
+   "name": "Le Plan du Col",
+   "he": "פלאן דו קול · חזית השלג",
+   "kind": "landmark",
+   "lat": 45.017,
+   "lon": 5.97085
+  },
+  {
+   "name": "Col d'Ornon (pass)",
+   "he": "קול ד'אורנון · כ-1370 מ׳",
+   "kind": "landmark",
+   "lat": 45.00828,
+   "lon": 5.96744
+  },
+  {
+   "name": "Le Rivier",
+   "he": "לה ריבייה",
+   "kind": "village",
+   "lat": 45.029667,
+   "lon": 5.973538
+  },
+  {
+   "name": "Église d'Ornon",
+   "he": "כנסיית אורנון",
+   "kind": "landmark",
+   "lat": 45.04802,
+   "lon": 5.9779
+  },
+  {
+   "name": "Grand Renaud",
+   "he": "גראן רנו · כ-2770 מ׳",
+   "kind": "peak",
+   "lat": 45.000238,
+   "lon": 6.010844
+  }
+ ],
+ "he": {
+  "Chantelouve": "שאנטלוב",
+  "Ornon": "אורנון"
+ },
+ "crowds": []
+}

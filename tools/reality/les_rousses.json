@@ -1,0 +1,264 @@
+{
+ "_about": "What was found by hand about Les Rousses / Jura sur Léman. Sources: data-sources/research/fr/out/les_rousses.json",
+ "lifts": {
+  "Dappes": {
+   "he": "דאפ - לה דול",
+   "kind": "chair",
+   "seats": 4,
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#eceeef"
+   ]
+  },
+  "Jouvenceaux": {
+   "he": "ז'ובנסו",
+   "kind": "chair",
+   "seats": 6,
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#2c2c30"
+   ]
+  },
+  "Dappes - Tuffes": {
+   "he": "דאפ - טוף",
+   "kind": "chair",
+   "seats": 4,
+   "bubble": false,
+   "station": [
+    "stationBox",
+    "#63686f"
+   ]
+  },
+  "La Serra": {
+   "he": "לה סרה",
+   "kind": "chair",
+   "seats": 4,
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#eef0f1"
+   ]
+  },
+  "Balancier": {
+   "he": "בלנסייה",
+   "kind": "chair",
+   "seats": 4,
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#eef0f1"
+   ]
+  },
+  "Téléphérique de service": {
+   "he": "שירות לה דול",
+   "kind": "tram"
+  },
+  "Darbella": {
+   "he": "דרבלה"
+  },
+  "Serra": {
+   "he": "סרה"
+  },
+  "Jouvencelles": {
+   "he": "ז'ובנסל"
+  },
+  "Leseneys": {
+   "he": "לזנה"
+  },
+  "Beauregard": {
+   "he": "בורגאר"
+  },
+  "Tuffes": {
+   "he": "טוף"
+  },
+  "Dahut": {
+   "he": "דאו"
+  },
+  "Reculet": {
+   "he": "רקולה"
+  },
+  "Tapis Jouv": {
+   "he": "ז'וב"
+  },
+  "Baby Balancier": {
+   "he": "בייבי בלנסייה"
+  },
+  "Liaison": {
+   "he": "ליאזון"
+  },
+  "Neige": {
+   "he": "נז'"
+  },
+  "Marmots": {
+   "he": "מרמו"
+  },
+  "Combe des Dappes": {
+   "he": "קומב דה דאפ"
+  },
+  "Piou Piou": {
+   "he": "פיו פיו"
+  }
+ },
+ "walls": [
+  "#efece4",
+  "#e6ddcb",
+  "#d8cfbf",
+  "#f2f0ea",
+  "#8a5f3f",
+  "#6b4a35",
+  "#5a5f66"
+ ],
+ "roofs": [
+  "#a8503f",
+  "#8a4a3c",
+  "#7a5a4a",
+  "#8f99a6",
+  "#b9c0c8",
+  "#5f656d"
+ ],
+ "palettes": [
+  {
+   "name": "Les Rousses village",
+   "lat": 46.483,
+   "lon": 6.0605,
+   "km": 0.75,
+   "walls": [
+    "#efece4",
+    "#e6ddcb",
+    "#d8cfbf",
+    "#8a5f3f"
+   ],
+   "roofs": [
+    "#a8503f",
+    "#7a5a4a",
+    "#8f99a6",
+    "#b9c0c8"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Les Jouvencelles",
+   "lat": 46.455,
+   "lon": 6.0537,
+   "km": 0.3,
+   "walls": [
+    "#efece4",
+    "#e6ddcb",
+    "#d8cfbf"
+   ],
+   "roofs": [
+    "#a8463a",
+    "#b5553f"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "La Cure",
+   "lat": 46.4643,
+   "lon": 6.0729,
+   "km": 0.25,
+   "walls": [
+    "#f2f0ea",
+    "#e6e0d4"
+   ],
+   "roofs": [
+    "#a05440",
+    "#c07a50",
+    "#7a5a4a"
+   ],
+   "style": "render"
+  }
+ ],
+ "places": [
+  {
+   "name": "La Dôle",
+   "he": "לה דול 1678",
+   "kind": "peak",
+   "lat": 46.425649,
+   "lon": 6.099555
+  },
+  {
+   "name": "Radar de la Dôle",
+   "he": "כיפת המכ\"ם של לה דול",
+   "kind": "landmark",
+   "lat": 46.42572,
+   "lon": 6.09994
+  },
+  {
+   "name": "Cuvaloup de Crans",
+   "he": "קובאלו דה קראן",
+   "kind": "food",
+   "lat": 46.441174,
+   "lon": 6.093136
+  },
+  {
+   "name": "Le Poyet",
+   "he": "לה פואייה",
+   "kind": "food",
+   "lat": 46.445726,
+   "lon": 6.066908
+  },
+  {
+   "name": "Chalet des Tuffes",
+   "he": "שאלה דה טוף",
+   "kind": "food",
+   "lat": 46.450362,
+   "lon": 6.075606
+  },
+  {
+   "name": "Hôtel Arbez Franco-Suisse",
+   "he": "אוטל ארבז - על הגבול",
+   "kind": "landmark",
+   "lat": 46.464353,
+   "lon": 6.07299
+  },
+  {
+   "name": "Stade Nordique des Tuffes",
+   "he": "מקפצות הסקי והביאתלון טוף",
+   "kind": "landmark",
+   "lat": 46.449879,
+   "lon": 6.070768
+  },
+  {
+   "name": "Fort des Rousses",
+   "he": "מבצר לה רוס",
+   "kind": "landmark",
+   "lat": 46.47934,
+   "lon": 6.054867
+  },
+  {
+   "name": "Espace des Mondes Polaires",
+   "he": "מוזיאון הקטבים",
+   "kind": "landmark",
+   "lat": 46.461178,
+   "lon": 6.028941
+  }
+ ],
+ "he": {
+  "Les Rousses": "לה רוס",
+  "Prémanon": "פרמנון",
+  "Lamoura": "לאמורה",
+  "Bois-d'Amont": "בואה ד'אמון",
+  "La Cure": "לה קיר",
+  "Saint-Cergue": "סן סרג",
+  "Bellefontaine": "בלפונטן",
+  "Chapelle-des-Bois": "שאפל דה בואה",
+  "Arzier-Le Muids": "ארזייה לה מואי",
+  "Chéserex": "שזרה",
+  "Gingins": "ז'נז'ן",
+  "La Rippe": "לה ריפ",
+  "Lajoux": "לאז'ו",
+  "Les Jouvencelles": "לה ז'ובנסל",
+  "Les Dappes": "לה דאפ"
+ },
+ "pistes": [
+  {
+   "name": "Franco-Suisse",
+   "lat": 46.43811,
+   "lon": 6.08639,
+   "colour": "red"
+  }
+ ]
+}

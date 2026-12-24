@@ -1,0 +1,819 @@
+{
+ "key": "livigno",
+ "id": "d0c2062c00b0",
+ "title": "Livigno",
+ "he": "ליביניו",
+ "km": 81.0,
+ "also": [
+  "Carosello 3000",
+  "Mottolino"
+ ],
+ "villages": [
+  "Livigno"
+ ],
+ "web": "https://www.skipasslivigno.com/",
+ "middle": [
+  46.52851,
+  10.12294
+ ],
+ "heights_m": [
+  1809.4,
+  2792.1
+ ],
+ "box": {
+  "south": 46.508,
+  "north": 46.549,
+  "west": 10.0725,
+  "east": 10.1734
+ },
+ "lifts": [
+  {
+   "name": "Mottolino Gondola (3)",
+   "ref": "3",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 1882,
+   "from_m": 1828,
+   "to_m": 2391,
+   "a": [
+    46.53776,
+    10.14258
+   ],
+   "b": [
+    46.52807,
+    10.16273
+   ]
+  },
+  {
+   "name": "Carosello 3000 II (12)",
+   "ref": "12",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 1720,
+   "from_m": 2225,
+   "to_m": 2750,
+   "a": [
+    46.51947,
+    10.11009
+   ],
+   "b": [
+    46.51691,
+    10.08796
+   ]
+  },
+  {
+   "name": "Monte Sponda (5)",
+   "ref": "5",
+   "type": "chair_lift",
+   "seats": 8,
+   "bubble": true,
+   "status": "operating",
+   "m": 1579,
+   "from_m": 2111,
+   "to_m": 2564,
+   "a": [
+    46.53008,
+    10.15135
+   ],
+   "b": [
+    46.51711,
+    10.15967
+   ]
+  },
+  {
+   "name": "Valandrea - Vetta (28)",
+   "ref": "28",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1473,
+   "from_m": 2354,
+   "to_m": 2610,
+   "a": [
+    46.54304,
+    10.11634
+   ],
+   "b": [
+    46.53718,
+    10.09909
+   ]
+  },
+  {
+   "name": "Valfin Monte della Neve (4)",
+   "ref": "4",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 1428,
+   "from_m": 2223,
+   "to_m": 2705,
+   "a": [
+    46.52243,
+    10.14555
+   ],
+   "b": [
+    46.51035,
+    10.15181
+   ]
+  },
+  {
+   "name": "Alta Vista (16)",
+   "ref": "16",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1272,
+   "from_m": 2321,
+   "to_m": 2791,
+   "a": [
+    46.52312,
+    10.10656
+   ],
+   "b": [
+    46.52644,
+    10.09066
+   ]
+  },
+  {
+   "name": "Blesaccia I (15)",
+   "ref": "15",
+   "type": "chair_lift",
+   "seats": 3,
+   "bubble": false,
+   "status": "operating",
+   "m": 1266,
+   "from_m": 2190,
+   "to_m": 2610,
+   "a": [
+    46.52048,
+    10.11176
+   ],
+   "b": [
+    46.52087,
+    10.09524
+   ]
+  },
+  {
+   "name": "Fontane Vetta (19)",
+   "ref": "19",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1253,
+   "from_m": 2351,
+   "to_m": 2692,
+   "a": [
+    46.53436,
+    10.10898
+   ],
+   "b": [
+    46.52985,
+    10.09398
+   ]
+  },
+  {
+   "name": "Teola Pianoni Bassi (1)",
+   "ref": "1",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1182,
+   "from_m": 1912,
+   "to_m": 2356,
+   "a": [
+    46.52886,
+    10.13804
+   ],
+   "b": [
+    46.52222,
+    10.15008
+   ]
+  },
+  {
+   "name": "Yepi Lift (7)",
+   "ref": "7",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": false,
+   "status": "operating",
+   "m": 1093,
+   "from_m": 2215,
+   "to_m": 2390,
+   "a": [
+    46.53786,
+    10.16561
+   ],
+   "b": [
+    46.52821,
+    10.16295
+   ]
+  },
+  {
+   "name": "Federia (14)",
+   "ref": "14",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 1091,
+   "from_m": 2454,
+   "to_m": 2746,
+   "a": [
+    46.51202,
+    10.07281
+   ],
+   "b": [
+    46.51151,
+    10.08703
+   ]
+  },
+  {
+   "name": "Trepalle (8)",
+   "ref": "8",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": true,
+   "status": "operating",
+   "m": 1008,
+   "from_m": 2122,
+   "to_m": 2440,
+   "a": [
+    46.52882,
+    10.17316
+   ],
+   "b": [
+    46.52478,
+    10.16138
+   ]
+  },
+  {
+   "name": "Carosello 3000 I (11)",
+   "ref": "11",
+   "type": "gondola",
+   "seats": 10,
+   "bubble": null,
+   "status": "operating",
+   "m": 958,
+   "from_m": 1879,
+   "to_m": 2225,
+   "a": [
+    46.52071,
+    10.12246
+   ],
+   "b": [
+    46.51947,
+    10.11009
+   ]
+  },
+  {
+   "name": "Tagliede - Costaccia (27)",
+   "ref": "27",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 912,
+   "from_m": 2010,
+   "to_m": 2353,
+   "a": [
+    46.54579,
+    10.12879
+   ],
+   "b": [
+    46.54305,
+    10.11757
+   ]
+  },
+  {
+   "name": "Planon Skilift (2)",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 883,
+   "from_m": 2348,
+   "to_m": 2559,
+   "a": [
+    46.52319,
+    10.15143
+   ],
+   "b": [
+    46.51725,
+    10.15906
+   ]
+  },
+  {
+   "name": "Cassana (30)",
+   "ref": "30",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 849,
+   "from_m": 1811,
+   "to_m": 2042,
+   "a": [
+    46.54814,
+    10.13773
+   ],
+   "b": [
+    46.54693,
+    10.12678
+   ]
+  },
+  {
+   "name": "Botarel (29a)",
+   "ref": "29a",
+   "type": "chair_lift",
+   "seats": 6,
+   "bubble": true,
+   "status": "operating",
+   "m": 791,
+   "from_m": 1815,
+   "to_m": 2038,
+   "a": [
+    46.5447,
+    10.13756
+   ],
+   "b": [
+    46.54641,
+    10.12753
+   ]
+  },
+  {
+   "name": "Livigno-Tagliede (25)",
+   "ref": "25",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 654,
+   "from_m": 1819,
+   "to_m": 2010,
+   "a": [
+    46.54343,
+    10.1366
+   ],
+   "b": [
+    46.54579,
+    10.12879
+   ]
+  },
+  {
+   "name": "Pian della Volpe (22)",
+   "ref": "22",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 469,
+   "from_m": 1819,
+   "to_m": 1966,
+   "a": [
+    46.53728,
+    10.13353
+   ],
+   "b": [
+    46.5388,
+    10.12782
+   ]
+  },
+  {
+   "name": "San Rocco (17b)",
+   "ref": "17b",
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 411,
+   "from_m": 1880,
+   "to_m": 1935,
+   "a": [
+    46.52463,
+    10.12546
+   ],
+   "b": [
+    46.52521,
+    10.12016
+   ]
+  },
+  {
+   "name": "Doss (18)",
+   "ref": "18",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 397,
+   "from_m": 1879,
+   "to_m": 1961,
+   "a": [
+    46.52776,
+    10.12468
+   ],
+   "b": [
+    46.52778,
+    10.1195
+   ]
+  },
+  {
+   "name": "Campo Scuola (23)",
+   "ref": "23",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": false,
+   "status": "operating",
+   "m": 387,
+   "from_m": 1816,
+   "to_m": 1915,
+   "a": [
+    46.54191,
+    10.13603
+   ],
+   "b": [
+    46.54332,
+    10.13141
+   ]
+  },
+  {
+   "name": "Amerikan (10)",
+   "ref": "10",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 378,
+   "from_m": 1868,
+   "to_m": 1971,
+   "a": [
+    46.51668,
+    10.12148
+   ],
+   "b": [
+    46.5175,
+    10.11669
+   ]
+  },
+  {
+   "name": "San Rocco (17a)",
+   "ref": "17a",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 366,
+   "from_m": 1880,
+   "to_m": 1928,
+   "a": [
+    46.52457,
+    10.12544
+   ],
+   "b": [
+    46.5251,
+    10.12072
+   ]
+  },
+  {
+   "name": "Easy Lift (6)",
+   "ref": "6",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 310,
+   "from_m": 2392,
+   "to_m": 2440,
+   "a": [
+    46.52773,
+    10.16206
+   ],
+   "b": [
+    46.52509,
+    10.16077
+   ]
+  },
+  {
+   "name": "Valandrea (29b)",
+   "ref": "29b",
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 305,
+   "from_m": 1815,
+   "to_m": 1895,
+   "a": [
+    46.54461,
+    10.13754
+   ],
+   "b": [
+    46.54527,
+    10.13367
+   ]
+  },
+  {
+   "name": "Palipert (9)",
+   "ref": "9",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 300,
+   "from_m": 1867,
+   "to_m": 1964,
+   "a": [
+    46.51391,
+    10.11987
+   ],
+   "b": [
+    46.51461,
+    10.11609
+   ]
+  },
+  {
+   "name": "Mini Lift Scuola (24)",
+   "ref": "24",
+   "type": "platter",
+   "seats": 1,
+   "bubble": null,
+   "status": "operating",
+   "m": 273,
+   "from_m": 1816,
+   "to_m": 1884,
+   "a": [
+    46.54212,
+    10.13615
+   ],
+   "b": [
+    46.5431,
+    10.13289
+   ]
+  },
+  {
+   "name": "Baby Lac Salin (13)",
+   "ref": "13",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 247,
+   "from_m": 2698,
+   "to_m": 2744,
+   "a": [
+    46.51402,
+    10.0874
+   ],
+   "b": [
+    46.51619,
+    10.08676
+   ]
+  },
+  {
+   "name": "Sciovia del Sole (21)",
+   "ref": "21",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 244,
+   "from_m": 1820,
+   "to_m": 1876,
+   "a": [
+    46.53672,
+    10.13318
+   ],
+   "b": [
+    46.53747,
+    10.13018
+   ]
+  },
+  {
+   "name": "Ski School Area (20)",
+   "ref": "20",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 231,
+   "from_m": 1822,
+   "to_m": 1878,
+   "a": [
+    46.53602,
+    10.13275
+   ],
+   "b": [
+    46.53682,
+    10.12997
+   ]
+  },
+  {
+   "name": "Tappeto Cassana",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 77,
+   "from_m": 1812,
+   "to_m": 1834,
+   "a": [
+    46.54802,
+    10.13768
+   ],
+   "b": [
+    46.54788,
+    10.13669
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 49,
+   "from_m": 1811,
+   "to_m": 1817,
+   "a": [
+    46.54339,
+    10.13778
+   ],
+   "b": [
+    46.54355,
+    10.13718
+   ]
+  },
+  {
+   "name": "TAPPETO VALANDREA",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 48,
+   "from_m": 1816,
+   "to_m": 1821,
+   "a": [
+    46.54491,
+    10.13767
+   ],
+   "b": [
+    46.54506,
+    10.13709
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 41,
+   "from_m": 2747,
+   "to_m": 2741,
+   "a": [
+    46.51646,
+    10.08711
+   ],
+   "b": [
+    46.51616,
+    10.08741
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 41,
+   "from_m": 1814,
+   "to_m": 1821,
+   "a": [
+    46.54239,
+    10.13636
+   ],
+   "b": [
+    46.54254,
+    10.13587
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 30,
+   "from_m": 2214,
+   "to_m": 2218,
+   "a": [
+    46.53773,
+    10.16637
+   ],
+   "b": [
+    46.53747,
+    10.16624
+   ]
+  }
+ ],
+ "runs": [
+  "10 Trepalle 2 (intermediate)",
+  "15 Sponda (intermediate)",
+  "16 Sponda FIS (intermediate)",
+  "17 Marmotta (intermediate)",
+  "18 Pernice (intermediate)",
+  "19 Autostrada (intermediate)",
+  "2 Pemonte 2 (intermediate)",
+  "20 Delle Cime (easy)",
+  "21 Rondinella (intermediate)",
+  "22 Nera (advanced)",
+  "23 Scoiattolo (advanced)",
+  "24 Paradisin (advanced)",
+  "25 Planon (intermediate)",
+  "26 Giorgio Rocca (advanced)",
+  "27 Ski Wegg (easy)",
+  "3 Mottolino (intermediate)",
+  "5 Degli Amant (easy)",
+  "5 Degli Amanti (easy)",
+  "7 Passo d'Eira (easy)",
+  "8 Ermellini (easy)",
+  "Amerikan Nord (easy)",
+  "Amerikan Sud (easy)",
+  "Aquila (intermediate)",
+  "Autostrada (intermediate)",
+  "Baby (easy)",
+  "Bambi (intermediate)",
+  "Bella Vista (easy)",
+  "Blesaccia (intermediate)",
+  "Campo Scuola (easy)",
+  "Canalino (intermediate)",
+  "Cassana 1 (easy)",
+  "Cassana 2 (easy)",
+  "Centrale (intermediate)",
+  "Cervo (intermediate)",
+  "Crocifisso (intermediate)",
+  "Cuna Bella (intermediate)",
+  "Del Sole (easy)",
+  "Diagonale (intermediate)",
+  "Diagonale Bellavista (easy)",
+  "Diagonale Rin (intermediate)",
+  "Doss 1 (easy)",
+  "Doss Sud (easy)",
+  "Federia (intermediate)",
+  "Femminile (intermediate)",
+  "Freeride Cross (intermediate)",
+  "Genziana (intermediate)",
+  "Gessi Alti (intermediate)",
+  "Gessi Bassi (intermediate)",
+  "Giorgio Rocca (advanced)",
+  "Giorgio Rocca Parte Alta (None)",
+  "Giorgio Rocca Parte Bassa (advanced)",
+  "Gipeto (intermediate)",
+  "KL (easy)",
+  "La Croce (intermediate)",
+  "Lac Salin (intermediate)",
+  "Larici (advanced)",
+  "Lepre (intermediate)",
+  "Li Zeta (intermediate)",
+  "Magu (intermediate)",
+  "Mini Lift (easy)",
+  "Natale (intermediate)",
+  "Nera (intermediate)",
+  "Palipert (easy)",
+  "Paramountains (easy)",
+  "Pian Della Vlope 1 (easy)",
+  "Pian Della Volpe 2 (easy)",
+  "Polvere (intermediate)",
+  "Rin (intermediate)",
+  "San Rocco (easy)",
+  "San Rocco Nord (easy)",
+  "Scoiattolo (advanced)",
+  "Ski Cross (intermediate)",
+  "Ski School Area 1 (easy)",
+  "Ski School Area 2 (easy)",
+  "Slalom (intermediate)",
+  "Stambecco (None)",
+  "Stambecco (intermediate)",
+  "Trepalle (intermediate)",
+  "Valandrea (easy)",
+  "Valandrea 2 (easy)",
+  "Volpe (intermediate)",
+  "Zuelli (advanced)",
+  "femminile alta (intermediate)"
+ ]
+}

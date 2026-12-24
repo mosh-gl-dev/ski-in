@@ -1,0 +1,27 @@
+{
+ "_about": "Facades seen on photos (sources: data-sources/research/it/out/terminillo.json)",
+ "houses": [
+  {
+   "name": "Round hotel of Pian de' Valli",
+   "lat": 42.456,
+   "lon": 12.97475,
+   "floors": 6,
+   "wall": "#d9d4c8",
+   "roof": "hip",
+   "roofc": "#4a403a",
+   "style": "render",
+   "bays": 0
+  },
+  {
+   "name": "Tempio Votivo di San Francesco",
+   "lat": 42.45564,
+   "lon": 12.97377,
+   "church": true,
+   "wall": "#9c9282",
+   "roofc": "#b9583c",
+   "eaves": 15,
+   "pitch": 45,
+   "towers": []
+  }
+ ]
+}

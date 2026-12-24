@@ -1,0 +1,414 @@
+{
+ "key": "limone",
+ "id": "da130b56d608",
+ "title": "Limone Piemonte (Riserva Bianca)",
+ "he": "לימונה פיימונטה",
+ "km": 42.5,
+ "also": [
+  "Riserva Bianca",
+  "Limone",
+  "Limonetto",
+  "Quota 1400"
+ ],
+ "villages": [],
+ "web": "https://www.riservabianca.it/",
+ "middle": [
+  44.17514,
+  7.57643
+ ],
+ "heights_m": [
+  1052.3,
+  2055.9
+ ],
+ "box": {
+  "south": 44.152,
+  "north": 44.1983,
+  "west": 7.549,
+  "east": 7.6039
+ },
+ "lifts": [
+  {
+   "name": "Severino Bottero",
+   "ref": "L2",
+   "type": "gondola",
+   "seats": 8,
+   "bubble": null,
+   "status": "operating",
+   "m": 2601,
+   "from_m": 1065,
+   "to_m": 1678,
+   "a": [
+    44.19749,
+    7.58302
+   ],
+   "b": [
+    44.17563,
+    7.59455
+   ]
+  },
+  {
+   "name": "Pian del Leone Pancani",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 2206,
+   "from_m": 1546,
+   "to_m": 2054,
+   "a": [
+    44.17412,
+    7.58526
+   ],
+   "b": [
+    44.15585,
+    7.59597
+   ]
+  },
+  {
+   "name": "Cabanaira",
+   "ref": "T6",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1659,
+   "from_m": 1378,
+   "to_m": 1970,
+   "a": [
+    44.16583,
+    7.57206
+   ],
+   "b": [
+    44.15947,
+    7.59084
+   ]
+  },
+  {
+   "name": "Limonetto - Pernante",
+   "ref": "L1",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1524,
+   "from_m": 1363,
+   "to_m": 1743,
+   "a": [
+    44.16571,
+    7.55206
+   ],
+   "b": [
+    44.15206,
+    7.5535
+   ]
+  },
+  {
+   "name": "Alpetta",
+   "ref": "S5",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1260,
+   "from_m": 1591,
+   "to_m": 2022,
+   "a": [
+    44.17843,
+    7.5941
+   ],
+   "b": [
+    44.16931,
+    7.60343
+   ]
+  },
+  {
+   "name": "Belvedere",
+   "ref": "S7",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1176,
+   "from_m": 1347,
+   "to_m": 1705,
+   "a": [
+    44.17954,
+    7.57964
+   ],
+   "b": [
+    44.17483,
+    7.59282
+   ]
+  },
+  {
+   "name": "Pian del Sole",
+   "ref": "S3",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1118,
+   "from_m": 1523,
+   "to_m": 1763,
+   "a": [
+    44.1806,
+    7.58798
+   ],
+   "b": [
+    44.17281,
+    7.59682
+   ]
+  },
+  {
+   "name": "Panice",
+   "ref": "T1",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1073,
+   "from_m": 1327,
+   "to_m": 1615,
+   "a": [
+    44.17966,
+    7.57749
+   ],
+   "b": [
+    44.17176,
+    7.5843
+   ]
+  },
+  {
+   "name": "Colle di Tenda",
+   "ref": "T9",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 1033,
+   "from_m": 1404,
+   "to_m": 1837,
+   "a": [
+    44.16533,
+    7.56919
+   ],
+   "b": [
+    44.15855,
+    7.56035
+   ]
+  },
+  {
+   "name": "Morel Limonetto",
+   "ref": "L7",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 654,
+   "from_m": 1349,
+   "to_m": 1582,
+   "a": [
+    44.16684,
+    7.55364
+   ],
+   "b": [
+    44.16626,
+    7.56179
+   ]
+  },
+  {
+   "name": "Morel 1400",
+   "ref": "T10",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 561,
+   "from_m": 1401,
+   "to_m": 1582,
+   "a": [
+    44.16574,
+    7.56878
+   ],
+   "b": [
+    44.16626,
+    7.56179
+   ]
+  },
+  {
+   "name": "San Secondo",
+   "ref": "M1",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 529,
+   "from_m": 1070,
+   "to_m": 1171,
+   "a": [
+    44.19828,
+    7.58515
+   ],
+   "b": [
+    44.19382,
+    7.58742
+   ]
+  },
+  {
+   "name": "Gegia",
+   "ref": "M2",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 369,
+   "from_m": 1069,
+   "to_m": 1134,
+   "a": [
+    44.19828,
+    7.58531
+   ],
+   "b": [
+    44.19516,
+    7.58691
+   ]
+  },
+  {
+   "name": "Carosello",
+   "ref": "T7",
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 283,
+   "from_m": 1379,
+   "to_m": 1454,
+   "a": [
+    44.16611,
+    7.5715
+   ],
+   "b": [
+    44.16367,
+    7.57049
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 97,
+   "from_m": 1672,
+   "to_m": 1684,
+   "a": [
+    44.17585,
+    7.59395
+   ],
+   "b": [
+    44.17513,
+    7.59463
+   ]
+  },
+  {
+   "name": "Campo Principe",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 92,
+   "from_m": 1052,
+   "to_m": 1062,
+   "a": [
+    44.19832,
+    7.58211
+   ],
+   "b": [
+    44.19769,
+    7.58285
+   ]
+  },
+  {
+   "name": "Tapis Roulant 1400",
+   "ref": "L12",
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 50,
+   "from_m": 1407,
+   "to_m": 1414,
+   "a": [
+    44.16515,
+    7.56964
+   ],
+   "b": [
+    44.16477,
+    7.56995
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 28,
+   "from_m": 1077,
+   "to_m": 1081,
+   "a": [
+    44.19776,
+    7.58637
+   ],
+   "b": [
+    44.19761,
+    7.58664
+   ]
+  }
+ ],
+ "runs": [
+  "10 Seggiovia Sole (intermediate)",
+  "11 Fun Slope (intermediate)",
+  "13 Pian del Sole (intermediate)",
+  "15 Alpetta (advanced)",
+  "15a Alpetta Olimpica (advanced)",
+  "16 Olimpica Giacomo Marro (advanced)",
+  "17 Laghetti (intermediate)",
+  "18 Belvedere (intermediate)",
+  "18a Raccordo Sole Belvedere (intermediate)",
+  "19 Lagone (intermediate)",
+  "19a Lagone Belvedere (intermediate)",
+  "20 Panice (intermediate)",
+  "21 Pancani - Pian del leone (intermediate)",
+  "24 (intermediate)",
+  "26 Cabanaira (advanced)",
+  "27 (intermediate)",
+  "27 Cabanaira Cresta (advanced)",
+  "28 Carosello (easy)",
+  "32 Gorba (easy)",
+  "32 Gorba (intermediate)",
+  "33 Giorgio Armand (advanced)",
+  "35 (intermediate)",
+  "35a Strada Forti (easy)",
+  "36 Pernante Limonetto (intermediate)",
+  "36 Pernante Limonetto, Pernante centrale (intermediate)",
+  "7 Gegia (easy)",
+  "Alpetta - Pian del Sole (easy)",
+  "Cabanaira (advanced)",
+  "Eugenio Segre (intermediate)",
+  "Guido Machetto (advanced)",
+  "Marmotte diretta (advanced)",
+  "Morel (intermediate)",
+  "Morel diretta (advanced)",
+  "Pancani agonistica (intermediate)",
+  "Pernante Alta (intermediate)",
+  "Pernante agonistica (advanced)",
+  "Pernante centrale (intermediate)",
+  "Plateau (intermediate)",
+  "Vallone dei Pastori (intermediate)"
+ ]
+}

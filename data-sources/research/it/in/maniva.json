@@ -1,0 +1,179 @@
+{
+ "key": "maniva",
+ "id": "6966b665cc5f",
+ "title": "Maniva",
+ "he": "מניבה",
+ "km": 12.0,
+ "also": [],
+ "villages": [],
+ "web": "https://www.manivaski.it/",
+ "middle": [
+  45.83226,
+  10.39789
+ ],
+ "heights_m": [
+  1470.8,
+  2083.4
+ ],
+ "box": {
+  "south": 45.823,
+  "north": 45.8415,
+  "west": 10.3768,
+  "east": 10.419
+ },
+ "lifts": [
+  {
+   "name": "Fienili Barard",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 1226,
+   "from_m": 1477,
+   "to_m": 1853,
+   "a": [
+    45.83309,
+    10.41862
+   ],
+   "b": [
+    45.83002,
+    10.40345
+   ]
+  },
+  {
+   "name": "Persole - Dasdana",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": null,
+   "status": "operating",
+   "m": 1218,
+   "from_m": 1723,
+   "to_m": 2083,
+   "a": [
+    45.83883,
+    10.39229
+   ],
+   "b": [
+    45.8412,
+    10.37696
+   ]
+  },
+  {
+   "name": "Zocchi",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 916,
+   "from_m": 1508,
+   "to_m": 1853,
+   "a": [
+    45.83979,
+    10.40526
+   ],
+   "b": [
+    45.83456,
+    10.39617
+   ]
+  },
+  {
+   "name": "Persech",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": 4,
+   "bubble": null,
+   "status": "operating",
+   "m": 793,
+   "from_m": 1514,
+   "to_m": 1784,
+   "a": [
+    45.82829,
+    10.41692
+   ],
+   "b": [
+    45.82807,
+    10.40671
+   ]
+  },
+  {
+   "name": "Campo Scuolo Baby",
+   "ref": null,
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 135,
+   "from_m": 1639,
+   "to_m": 1648,
+   "a": [
+    45.82415,
+    10.4109
+   ],
+   "b": [
+    45.82299,
+    10.41144
+   ]
+  },
+  {
+   "name": null,
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 105,
+   "from_m": 1518,
+   "to_m": 1534,
+   "a": [
+    45.82792,
+    10.41642
+   ],
+   "b": [
+    45.82778,
+    10.41508
+   ]
+  },
+  {
+   "name": "Bonardi",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 87,
+   "from_m": 1749,
+   "to_m": 1766,
+   "a": [
+    45.83064,
+    10.39963
+   ],
+   "b": [
+    45.83009,
+    10.40043
+   ]
+  },
+  {
+   "name": "Fienili Barard",
+   "ref": null,
+   "type": "chair_lift",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 20,
+   "from_m": 1472,
+   "to_m": 1477,
+   "a": [
+    45.83314,
+    10.41887
+   ],
+   "b": [
+    45.83309,
+    10.41862
+   ]
+  }
+ ],
+ "runs": []
+}

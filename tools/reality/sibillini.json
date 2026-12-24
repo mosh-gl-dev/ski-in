@@ -1,0 +1,288 @@
+{
+ "_about": "What was found by hand about this space (winter 2026/27). Sources: data-sources/research/it/out/sibillini.json",
+ "lifts": {
+  "Lo Schiancio - Saliere": {
+   "he": "סקיאנצ'ו – סליירה",
+   "seats": 4,
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#e6e7e6"
+   ]
+  },
+  "Pian dell'Arco-Belvedere": {
+   "he": "בלוודרה",
+   "seats": 4,
+   "bubble": false
+  },
+  "Santa Maria delle Nevi": {
+   "he": "סנטה מריה דלה נבי",
+   "seats": 2,
+   "bubble": false
+  },
+  "Liseb": {
+   "he": "ליזב",
+   "seats": 3,
+   "bubble": false
+  },
+  "Castelmanardo": {
+   "he": "קסטלמנארדו"
+  },
+  "Pintura I": {
+   "he": "פינטורה 1"
+  },
+  "Pintura II": {
+   "he": "פינטורה 2"
+  },
+  "Porta di Berro": {
+   "he": "פורטה די ברו"
+  },
+  "Sassotetto I": {
+   "he": "ססוטטו 1"
+  },
+  "Sassotetto II": {
+   "he": "ססוטטו 2"
+  },
+  "Maddalena 2": {
+   "he": "מדלנה 2"
+  },
+  "Maddalena 5": {
+   "he": "מדלנה 5"
+  },
+  "Sciovia Monte Prata": {
+   "he": "מונטה פראטה"
+  },
+  "Sciovia Jacci di Bicco": {
+   "he": "יאצ'י די ביקו",
+   "state": "closed"
+  }
+ },
+ "walls": [
+  "#e3c9ab",
+  "#ecdfae",
+  "#d9c79a",
+  "#e6cdb6",
+  "#7a5038",
+  "#b9ad9c"
+ ],
+ "roofs": [
+  "#4b5058",
+  "#5a4c48",
+  "#a5503f",
+  "#b8694a",
+  "#7a6a5e"
+ ],
+ "palettes": [
+  {
+   "name": "Frontignano",
+   "lat": 42.9192,
+   "lon": 13.1562,
+   "km": 0.6,
+   "walls": [
+    "#e3c9ab",
+    "#e6cdb6",
+    "#d9c79a",
+    "#b9ad9c",
+    "#7a5038"
+   ],
+   "roofs": [
+    "#a5503f",
+    "#b8694a",
+    "#8a4a40",
+    "#5f5450"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Pintura di Bolognola",
+   "lat": 42.9898,
+   "lon": 13.2415,
+   "km": 0.4,
+   "walls": [
+    "#d9c79a",
+    "#ecdfae",
+    "#e6cdb6",
+    "#7a5038"
+   ],
+   "roofs": [
+    "#a5503f",
+    "#5a4c48",
+    "#4b5058",
+    "#7a6a5e"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Sassotetto",
+   "lat": 43.0065,
+   "lon": 13.242,
+   "km": 0.4,
+   "walls": [
+    "#ecdfae",
+    "#e6cdb6",
+    "#7a5038"
+   ],
+   "roofs": [
+    "#8a4a40",
+    "#5a5556",
+    "#b8694a"
+   ],
+   "style": "render"
+  }
+ ],
+ "he": {
+  "Frontignano di Ussita": "פרונטיניאנו",
+  "Pintura": "פינטורה",
+  "Sassotetto": "ססוטטו",
+  "Ussita": "אוסיטה",
+  "Bolognola": "בולוניולה",
+  "Castelluccio": "קסטלוצ'ו"
+ },
+ "places": [
+  {
+   "name": "Rifugio Saliere",
+   "he": "סליירה – לאונג' 1550",
+   "kind": "food",
+   "lat": 42.91402,
+   "lon": 13.17169
+  },
+  {
+   "name": "ZChalet",
+   "he": "זד שאלה – מסיבות אפרה סקי",
+   "kind": "food",
+   "lat": 42.98833,
+   "lon": 13.24225
+  },
+  {
+   "name": "La Baita Solaria",
+   "he": "באיטה סולריה",
+   "kind": "food",
+   "lat": 43.0118,
+   "lon": 13.23229
+  },
+  {
+   "name": "Rifugio Fonte Lardina",
+   "he": "רפוג'ו פונטה לרדינה",
+   "kind": "food",
+   "lat": 43.00836,
+   "lon": 13.24096
+  },
+  {
+   "name": "Rifugio Cristo delle Nevi",
+   "he": "רפוג'ו כריסטו דלה נבי",
+   "kind": "landmark",
+   "lat": 42.91429,
+   "lon": 13.18567
+  },
+  {
+   "name": "Monte Bove Nord",
+   "he": "מונטה בובה 2112",
+   "kind": "peak",
+   "lat": 42.93527,
+   "lon": 13.191
+  },
+  {
+   "name": "Monte Bicco",
+   "he": "מונטה ביקו 2052",
+   "kind": "peak",
+   "lat": 42.91749,
+   "lon": 13.1889
+  },
+  {
+   "name": "Monte Cornaccione",
+   "he": "מונטה קורנצ'ונה 1769",
+   "kind": "peak",
+   "lat": 42.91118,
+   "lon": 13.17889
+  },
+  {
+   "name": "Monte Castel Manardo",
+   "he": "מונטה קסטל מנארדו 1917",
+   "kind": "peak",
+   "lat": 42.96923,
+   "lon": 13.24754
+  },
+  {
+   "name": "Pizzo Tre Vescovi",
+   "he": "פיצו טרה וסקובי 2092",
+   "kind": "peak",
+   "lat": 42.95131,
+   "lon": 13.21638
+  },
+  {
+   "name": "Rifugio del Fargno",
+   "he": "רפוג'ו פרניו",
+   "kind": "landmark",
+   "lat": 42.95294,
+   "lon": 13.20783
+  },
+  {
+   "name": "Pian Perduto",
+   "he": "פיאן פרדוטו – מישור הפריחה",
+   "kind": "landmark",
+   "lat": 42.8442,
+   "lon": 13.19955
+  }
+ ],
+ "parts": [
+  {
+   "name": "Frontignano di Ussita",
+   "he": "פרונטיניאנו",
+   "lat": 42.9155,
+   "lon": 13.172,
+   "km": 3,
+   "also": [
+    "Frontignano 360",
+    "Ussita",
+    "אוסיטה"
+   ]
+  },
+  {
+   "name": "Bolognola – Pintura",
+   "he": "בולוניולה – פינטורה",
+   "lat": 42.984,
+   "lon": 13.244,
+   "km": 3,
+   "also": [
+    "Bolognola Ski",
+    "Pintura",
+    "בולוניולה"
+   ]
+  },
+  {
+   "name": "Sarnano – Sassotetto",
+   "he": "סרנאנו – ססוטטו",
+   "lat": 43.0075,
+   "lon": 13.236,
+   "km": 3,
+   "also": [
+    "Sassotetto",
+    "Santa Maria Maddalena",
+    "Sarnano Neve",
+    "סרנאנו"
+   ]
+  },
+  {
+   "name": "Monte Prata",
+   "he": "מונטה פראטה",
+   "lat": 42.8718,
+   "lon": 13.199,
+   "km": 3,
+   "also": [
+    "Castelsantangelo sul Nera",
+    "קסטלסנטאנג'לו"
+   ]
+  }
+ ],
+ "crowds": [
+  {
+   "lat": 42.98828,
+   "lon": 13.24203,
+   "heading": 60,
+   "w": 0.01,
+   "d": 0.007,
+   "n": 45,
+   "party": true
+  }
+ ]
+}

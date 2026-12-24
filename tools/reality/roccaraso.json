@@ -1,0 +1,410 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/it/out/roccaraso.json",
+ "lifts": {
+  "Vallone–Monte Pratello": {
+   "he": "ואלונה – מונטה פראטלו",
+   "seats": 10
+  },
+  "Scanno-Colle Rotondo": {
+   "he": "סקאנו – קולה רוטונדו",
+   "state": "closed"
+  },
+  "Valle delle Gravare": {
+   "he": "ואלה דלה גרווארה",
+   "colour": "#2e2a38"
+  },
+  "Valle delle Gravare - Toppe del Tesoro": {
+   "he": "גרווארה – טופה דל טזורו",
+   "colour": "#2e2a38"
+  },
+  "Cabinovia Aremogna": {
+   "he": "ארמוניה",
+   "seats": 6,
+   "colour": "#7c4a4a"
+  },
+  "Orsa Maggiore": {
+   "he": "אורסה מאג'ורה"
+  },
+  "Seggiovia Pino Solitario": {
+   "he": "פינו סוליטריו"
+  },
+  "Valle Verde 2": {
+   "he": "ואלה ורדה 2"
+  },
+  "Heidi": {
+   "he": "היידי"
+  },
+  "Cabinovia Pallottieri": {
+   "he": "פאלוטיירי",
+   "colour": "#50545a",
+   "station": [
+    "stationHood",
+    "#3a3d42"
+   ]
+  },
+  "Seggiovia Prato-Monte Pratello": {
+   "he": "פראטו – מונטה פראטלו"
+  },
+  "Vallefura": {
+   "he": "ואלפורה"
+  },
+  "Seggiovia Pizzalto": {
+   "he": "פיצאלטו",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#dfe5e8"
+   ]
+  },
+  "Monte Rotondo": {
+   "he": "מונטה רוטונדו",
+   "state": "closed"
+  },
+  "Cabinovia Vallone": {
+   "he": "פונטנילה – ואלונה",
+   "colour": "#2e2a38"
+  },
+  "Stazzo - Monte Ceraso": {
+   "he": "סטאצו – מונטה צ'רזו"
+  },
+  "Macchione": {
+   "he": "מקיונה"
+  },
+  "Del Pratelletto": {
+   "he": "פרטלטו"
+  },
+  "Pantano": {
+   "he": "פנטאנו"
+  },
+  "Valle Verde 1": {
+   "he": "ואלה ורדה 1"
+  },
+  "Lago d'Avoli - Orso": {
+   "he": "לאגו ד'אבולי – אורסו"
+  },
+  "Baby Orsetto": {
+   "he": "בייבי אורסטו"
+  },
+  "Paradiso 1": {
+   "he": "פרדיזו 1"
+  },
+  "Paradiso 2": {
+   "he": "פרדיזו 2"
+  },
+  "Lo Stazzo": {
+   "he": "לו סטאצו"
+  },
+  "Sciovia Crete Rosse 1": {
+   "he": "קרטה רוסה 1"
+  },
+  "Crete Rosse 2": {
+   "he": "קרטה רוסה 2"
+  },
+  "Seggiovia Crete Rosse": {
+   "he": "קרטה רוסה"
+  },
+  "Valle delle Gravare di Sotto": {
+   "he": "גרווארה די סוטו"
+  },
+  "Vallefura Gelata": {
+   "he": "ואלה ג'לאטה"
+  },
+  "Valloncello": {
+   "he": "ואלונצ'לו"
+  },
+  "Passo Godi": {
+   "he": "פאסו גודי"
+  },
+  "Monte Calvario": {
+   "he": "מונטה קלבריו"
+  },
+  "Cucciolo": {
+   "he": "קוצ'ולו"
+  },
+  "Campo Scuola": {
+   "he": "קמפו סקואולה",
+   "state": "closed"
+  },
+  "Orsetta": {
+   "he": "אורסטה"
+  },
+  "Raccordo": {
+   "he": "רקורדו"
+  }
+ },
+ "new_lifts": [
+  {
+   "name": "Campo Scuola Pescasseroli",
+   "he": "קמפו סקואולה פסקסרולי",
+   "kind": "carpet",
+   "a": [
+    41.8154,
+    13.76273
+   ],
+   "b": [
+    41.81568,
+    13.76034
+   ]
+  }
+ ],
+ "walls": [
+  "#e8e3d6",
+  "#e3cf9d",
+  "#d9a77a",
+  "#d8cdb8",
+  "#c9b89a",
+  "#b9ab95",
+  "#f0ece2",
+  "#cf8f74"
+ ],
+ "roofs": [
+  "#a5664b",
+  "#8f5a45",
+  "#9a7f68",
+  "#6f7377",
+  "#b5765a"
+ ],
+ "palettes": [
+  {
+   "name": "Roccaraso centre",
+   "lat": 41.8466,
+   "lon": 14.0805,
+   "km": 0.6,
+   "walls": [
+    "#e6d08f",
+    "#dca67c",
+    "#f0ece2",
+    "#cf8f74",
+    "#e9dcc0",
+    "#d9cdb8"
+   ],
+   "roofs": [
+    "#a5664b",
+    "#8f5a45",
+    "#6f7377"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Aremogna",
+   "lat": 41.8235,
+   "lon": 14.0325,
+   "km": 0.6,
+   "walls": [
+    "#d8cfb4",
+    "#e6e2d8",
+    "#b98e72"
+   ],
+   "roofs": [
+    "#7a4a3c",
+    "#54616a",
+    "#5f6468"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Pescocostanzo",
+   "lat": 41.8872,
+   "lon": 14.0655,
+   "km": 0.6,
+   "walls": [
+    "#d9cdb6",
+    "#e0d3b4",
+    "#c8bca6",
+    "#e9e3d6"
+   ],
+   "roofs": [
+    "#9a7f68",
+    "#8d7059",
+    "#a98a70"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Pescasseroli",
+   "lat": 41.8095,
+   "lon": 13.7895,
+   "km": 0.8,
+   "walls": [
+    "#e8dcc2",
+    "#dcc49a",
+    "#c9bfae",
+    "#efe9dc"
+   ],
+   "roofs": [
+    "#b5765a",
+    "#a98a6c",
+    "#9a6a50"
+   ],
+   "style": "render"
+  },
+  {
+   "name": "Scanno",
+   "lat": 41.9035,
+   "lon": 13.88,
+   "km": 0.6,
+   "walls": [
+    "#cfc6b4",
+    "#bdb3a0",
+    "#e2d9c6"
+   ],
+   "roofs": [
+    "#a58468",
+    "#93705a"
+   ],
+   "style": "render"
+  }
+ ],
+ "places": [
+  {
+   "name": "Aremogna",
+   "he": "ארמוניה",
+   "kind": "village",
+   "lat": 41.824,
+   "lon": 14.029
+  },
+  {
+   "name": "Sacrario ai Caduti senza Croce",
+   "he": "אנדרטת מונטה צורונה",
+   "kind": "landmark",
+   "lat": 41.8417,
+   "lon": 14.06183
+  },
+  {
+   "name": "Hotel Pizzalto",
+   "he": "מלון פיצאלטו",
+   "kind": "landmark",
+   "lat": 41.83409,
+   "lon": 14.03916
+  },
+  {
+   "name": "Hotel Paradiso Aremogna",
+   "he": "מלון פרדיזו ארמוניה",
+   "kind": "landmark",
+   "lat": 41.8237,
+   "lon": 14.03345
+  },
+  {
+   "name": "Rifugio Il Prato",
+   "he": "ריפוג'ו איל פראטו",
+   "kind": "food",
+   "lat": 41.85407,
+   "lon": 14.00094
+  },
+  {
+   "name": "Toppe del Tesoro",
+   "he": "טופה דל טזורו 2141",
+   "kind": "peak",
+   "lat": 41.81807,
+   "lon": 14.01162
+  },
+  {
+   "name": "Monte Greco",
+   "he": "מונטה גרקו 2285",
+   "kind": "peak",
+   "lat": 41.7983,
+   "lon": 13.9944
+  },
+  {
+   "name": "Monte Pratello",
+   "he": "מונטה פראטלו 2056",
+   "kind": "peak",
+   "lat": 41.83885,
+   "lon": 14.00246
+  },
+  {
+   "name": "Monte Zurrone",
+   "he": "מונטה צורונה",
+   "kind": "peak",
+   "lat": 41.84176,
+   "lon": 14.06181
+  },
+  {
+   "name": "Fontanile",
+   "he": "פונטנילה (תחתית מונטה פראטלו)",
+   "kind": "landmark",
+   "lat": 41.8531,
+   "lon": 14.0256
+  },
+  {
+   "name": "Lago di Scanno",
+   "he": "אגם סקאנו",
+   "kind": "landmark",
+   "lat": 41.92111,
+   "lon": 13.86355
+  },
+  {
+   "name": "Passo Godi (pass)",
+   "he": "מעבר גודי 1630",
+   "kind": "landmark",
+   "lat": 41.83495,
+   "lon": 13.93155
+  },
+  {
+   "name": "Santi Pietro e Paolo",
+   "he": "כנסיית פייטרו ופאולו, פסקסרולי",
+   "kind": "landmark",
+   "lat": 41.81154,
+   "lon": 13.78975
+  }
+ ],
+ "parts": [
+  {
+   "name": "Roccaraso – Aremogna",
+   "he": "רוקאראסו – ארמוניה",
+   "lat": 41.824,
+   "lon": 14.027,
+   "km": 5,
+   "also": [
+    "Pizzalto",
+    "פיצאלטו",
+    "ארמוניה"
+   ]
+  },
+  {
+   "name": "Rivisondoli – Monte Pratello",
+   "he": "ריביסונדולי – מונטה פראטלו",
+   "lat": 41.845,
+   "lon": 14.013,
+   "km": 4
+  },
+  {
+   "name": "Pescasseroli",
+   "he": "פסקסרולי",
+   "lat": 41.812,
+   "lon": 13.757,
+   "km": 5
+  },
+  {
+   "name": "Pescocostanzo – Vallefura",
+   "he": "פסקוקוסטנצו – ואלפורה",
+   "lat": 41.8875,
+   "lon": 14.056,
+   "km": 3
+  },
+  {
+   "name": "Passo Godi",
+   "he": "פאסו גודי",
+   "lat": 41.836,
+   "lon": 13.928,
+   "km": 3
+  },
+  {
+   "name": "Scanno – Monte Rotondo",
+   "he": "סקאנו – מונטה רוטונדו",
+   "lat": 41.89,
+   "lon": 13.872,
+   "km": 5
+  }
+ ],
+ "he": {
+  "Roccaraso": "רוקאראסו",
+  "Rivisondoli": "ריביסונדולי",
+  "Pescocostanzo": "פסקוקוסטנצו",
+  "Scanno": "סקאנו",
+  "Pescasseroli": "פסקסרולי",
+  "Aremogna": "ארמוניה",
+  "Castel di Sangro": "קסטל די סנגרו",
+  "Villalago": "וילאלאגו"
+ }
+}

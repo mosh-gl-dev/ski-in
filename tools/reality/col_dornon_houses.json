@@ -1,0 +1,36 @@
+{
+ "_about": "Col d'Ornon: the chalet at the foot of the slopes and the village church, seen on photos; points and roofs from the IGN aerial. Sources: data-sources/research/fr/out/col_dornon.json",
+ "houses": [
+  {
+   "name": "Chalet at the foot of the slopes",
+   "lat": 45.017194,
+   "lon": 5.97127,
+   "floors": 3,
+   "wall": "#a8612f",
+   "roof": "gable",
+   "roofc": "#5a6664",
+   "style": "timber"
+  },
+  {
+   "name": "Église d'Ornon",
+   "church": true,
+   "lat": 45.04802,
+   "lon": 5.9779,
+   "wall": "#c2a98a",
+   "roofc": "#9fb0ba",
+   "eaves": 6,
+   "pitch": 0.8,
+   "towers": [
+    {
+     "w": 4.5,
+     "h": 15,
+     "cap": "spire",
+     "caph": 8,
+     "capc": "#77706e",
+     "lat": 45.04813,
+     "lon": 5.97793
+    }
+   ]
+  }
+ ]
+}

@@ -81,6 +81,7 @@ def apply_overrides(sites, stubs, areas, feats, ov):
                 ns['he'] = p['he']
             sites.append(ns)
             by_title[norm(ns['title'])].append(ns)
+            by_id.setdefault(site_id(ns), ns)      # (the id of the part itself, as the output lists it)
             if o['site'] in by_id and (by_id[o['site']] is s or ns['km'] > by_id[o['site']]['km']):
                 by_id[o['site']] = ns          # the old id now means the biggest part
     merged = {}                          # old id -> the space it became a part of
@@ -94,6 +95,8 @@ def apply_overrides(sites, stubs, areas, feats, ov):
         ar = [a for x in ss for a in x['areas']]
         ns = rebuild(idx, ar, areas, feats) if idx else dict(ss[0])
         ns['title'] = o['title']
+        if o.get('space'):
+            ns['parts'] = [q for x in ss for q in (x.get('parts') or [part_of(x)])]
         ns['space'] = bool(o.get('space'))    # a space of several resorts: every one of them keeps its names
         al = []
         for x in ss:
@@ -108,6 +111,7 @@ def apply_overrides(sites, stubs, areas, feats, ov):
             (stubs if x.get('stub') else sites).remove(x)
         sites.append(ns)
         by_title[norm(ns['title'])].append(ns)
+        by_id.setdefault(site_id(ns), ns)
         for k in old_ids:
             by_id[k] = ns
             if o.get('space'):
@@ -117,6 +121,9 @@ def apply_overrides(sites, stubs, areas, feats, ov):
             continue                 # the parts were named by the split
         if o['site'] in merged:      # a part of a space: its names stay searchable, the space keeps its own
             ns = merged[o['site']]
+            for q in ns.get('parts') or []:
+                if q['id'] == o['site']:
+                    q['title'], q['he'] = o.get('title') or q['title'], o.get('he') or q['he']
             for a in [o.get('title'), o.get('he')] + o.get('alias', []):
                 if a and norm(a) != norm(ns['title']) and a not in ns['alias']:
                     ns['alias'].append(a)
@@ -198,6 +205,16 @@ def auto_satellites(sites, stubs, dests):
     return n
 
 
+PART_NAMES = {}          # (the Hebrew names of the ski areas inside merged spaces: "part_names" of the overrides)
+
+
+def part_of(s):
+    """A ski area inside a space: what it is called, and where to look to see it (km = how wide it is)."""
+    w = (s['bb'][2] - s['bb'][0]) * 111.3 * math.cos(math.radians(s['lat'])); h = (s['bb'][3] - s['bb'][1]) * 111.2
+    return {'id': site_id(s), 'title': s['title'], 'he': s.get('he') or PART_NAMES.get(s['title'], ''), 'lat': round(s['lat'], 5), 'lon': round(s['lon'], 5), 'km': round(min(14.0, max(2.5, max(w, h))), 1),
+            'runs': s['km'], 'also': [a for a in s['alias'] if a][:8]}
+
+
 def site_id(s):
     return hashlib.sha1('|'.join(sorted(s['areas'])).encode()).hexdigest()[:12]
 
@@ -240,6 +257,7 @@ def main():
     cfg = json.load(open(os.path.join(TOOLS, 'resort_groups.json'), encoding='utf-8'))['groups']
     ovp = os.path.join(TOOLS, 'resort_groups_overrides.json')
     ov = json.load(open(ovp, encoding='utf-8')) if os.path.exists(ovp) else {}
+    PART_NAMES.update(ov.get('part_names') or {})
     areas, feats, sites, stubs = load_sites(keep_feats=True)
     dests = apply_overrides(sites, stubs, areas, feats, ov)
     n_auto = auto_satellites(sites, stubs, dests)
@@ -295,7 +313,8 @@ def main():
         recs.append({'id': sid, 'title': s['title'], 'he': s.get('he'), 'alias': s['alias'], 'passes': s['passes'],
                      'locs': s['locs'], 'groups': gs, 'cc': [c for c, v in s['cc'] if v >= SHARE] or [c for c, v in s['cc'][:1]],
                      'km': s['km'], 'lifts': s['lifts'], 'minEl': s['minEl'], 'maxEl': s['maxEl'],
-                     'lat': round(s['lat'], 5), 'lon': round(s['lon'], 5), 'tier': tier, 'areas': s['areas'], 'web': s.get('web'), 'dest': dest_of.get(id(s)), 'space': bool(s.get('space'))})
+                     'lat': round(s['lat'], 5), 'lon': round(s['lon'], 5), 'tier': tier, 'areas': s['areas'], 'web': s.get('web'), 'dest': dest_of.get(id(s)), 'space': bool(s.get('space')),
+                     **({'parts': sorted(s['parts'], key=lambda q: -q['runs'])} if len(s.get('parts') or []) > 1 else {})})
     # which lifts and runs make each site (for tools/build_planet.py)
     import pickle
     pickle.dump({s['_id']: s['_feats'] for s, gs in out if s.get('_feats') and s.get('_id')},

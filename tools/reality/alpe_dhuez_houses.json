@@ -1,0 +1,360 @@
+{
+ "_about": "Alpe d'Huez: buildings seen on photos, points inside IGN building outlines, heights from IGN BD TOPO; tower heights estimated from photos. Sources: data-sources/research/fr/out/alpe_dhuez.json",
+ "houses": [
+  {
+   "name": "Royal Ours Blanc",
+   "lat": 45.09042,
+   "lon": 6.06776,
+   "floors": 9,
+   "wall": "#b5532f",
+   "roof": "flat",
+   "roofc": "#a79c92",
+   "style": "balcony"
+  },
+  {
+   "name": "Résidence L'Ours Blanc",
+   "lat": 45.090723,
+   "lon": 6.067479,
+   "floors": 8,
+   "wall": "#8c4a32",
+   "roof": "flat",
+   "roofc": "#a79c92",
+   "style": "balcony"
+  },
+  {
+   "name": "Daria-I Nor",
+   "lat": 45.088619,
+   "lon": 6.068965,
+   "floors": 6,
+   "wall": "#b9783f",
+   "roof": "gable",
+   "roofc": "#565b66",
+   "style": "balcony"
+  },
+  {
+   "name": "Au Chamois d'Or",
+   "lat": 45.097276,
+   "lon": 6.070812,
+   "floors": 5,
+   "wall": "#9a5a34",
+   "roof": "gable",
+   "roofc": "#a79c92",
+   "style": "balcony"
+  },
+  {
+   "name": "Grandes Rousses",
+   "lat": 45.093139,
+   "lon": 6.066318,
+   "floors": 5,
+   "wall": "#b98a55",
+   "roof": "gable",
+   "roofc": "#7d7a78",
+   "style": "balcony"
+  },
+  {
+   "name": "Grandes Rousses (aile nord)",
+   "lat": 45.093529,
+   "lon": 6.066178,
+   "floors": 7,
+   "wall": "#b98a55",
+   "roof": "gable",
+   "roofc": "#7d7a78",
+   "style": "balcony"
+  },
+  {
+   "name": "Hôtel Pic Blanc",
+   "lat": 45.087929,
+   "lon": 6.076323,
+   "floors": 7,
+   "wall": "#a3482f",
+   "roof": "gable",
+   "roofc": "#66727f",
+   "style": "balcony"
+  },
+  {
+   "name": "Résidence Les Bergers",
+   "lat": 45.088071,
+   "lon": 6.077663,
+   "floors": 7,
+   "wall": "#5f463c",
+   "roof": "gable",
+   "roofc": "#6b5548",
+   "style": "balcony"
+  },
+  {
+   "name": "Le Cristal de l'Alpe",
+   "lat": 45.093142,
+   "lon": 6.069196,
+   "floors": 5,
+   "wall": "#b08a58",
+   "roof": "gable",
+   "roofc": "#7d7a78",
+   "style": "balcony"
+  },
+  {
+   "name": "Village Club Les Bergers",
+   "lat": 45.089274,
+   "lon": 6.079407,
+   "floors": 9,
+   "wall": "#c08158",
+   "roof": "flat",
+   "roofc": "#8b8580",
+   "style": "render"
+  },
+  {
+   "name": "Le Dôme",
+   "lat": 45.09557,
+   "lon": 6.0689,
+   "floors": 6,
+   "wall": "#cfc3b4",
+   "roof": "flat",
+   "roofc": "#6f7276",
+   "style": "balcony"
+  },
+  {
+   "name": "Eliova Le Chaix",
+   "lat": 45.094351,
+   "lon": 6.070572,
+   "floors": 6,
+   "wall": "#eee3c4",
+   "roof": "flat",
+   "roofc": "#8e9194",
+   "style": "balcony"
+  },
+  {
+   "name": "Résidence L'Alpenrose",
+   "lat": 45.087282,
+   "lon": 6.078204,
+   "floors": 4,
+   "wall": "#a9713d",
+   "roof": "gable",
+   "roofc": "#7b8792",
+   "style": "balcony"
+  },
+  {
+   "name": "Résidence Phoenix",
+   "lat": 45.090087,
+   "lon": 6.0802,
+   "floors": 6,
+   "wall": "#8d8378",
+   "roof": "gable",
+   "roofc": "#4f5357",
+   "style": "timber"
+  },
+  {
+   "name": "VTF Le Balcon de l'Alpe",
+   "lat": 45.088045,
+   "lon": 6.072613,
+   "floors": 4,
+   "wall": "#d2c098",
+   "roof": "flat",
+   "roofc": "#8b8580",
+   "style": "render"
+  },
+  {
+   "name": "L'Éclose",
+   "lat": 45.088379,
+   "lon": 6.071368,
+   "floors": 6,
+   "wall": "#a07650",
+   "roof": "gable",
+   "roofc": "#969da0",
+   "style": "balcony"
+  },
+  {
+   "name": "La Folie Douce",
+   "lat": 45.103926,
+   "lon": 6.096299,
+   "floors": 2,
+   "wall": "#9c6a3a",
+   "roof": "gable",
+   "roofc": "#7f858a",
+   "style": "timber"
+  },
+  {
+   "name": "La Cabane",
+   "lat": 45.09789,
+   "lon": 6.08842,
+   "floors": 1,
+   "wall": "#a8743f",
+   "roof": "gable",
+   "roofc": "#7d7a78",
+   "style": "timber"
+  },
+  {
+   "name": "La Bergerie",
+   "lat": 45.096937,
+   "lon": 6.037069,
+   "floors": 2,
+   "wall": "#5f4330",
+   "roof": "gable",
+   "roofc": "#8f9a98",
+   "style": "timber"
+  },
+  {
+   "name": "Chalet du Lac Besson",
+   "lat": 45.115322,
+   "lon": 6.087209,
+   "floors": 2,
+   "wall": "#5f4330",
+   "roof": "gable",
+   "roofc": "#7d7a78",
+   "style": "timber"
+  },
+  {
+   "name": "Chez Passoud",
+   "lat": 45.138052,
+   "lon": 6.094116,
+   "floors": 2,
+   "wall": "#8f8778",
+   "roof": "gable",
+   "roofc": "#4a6a5a",
+   "style": "timber"
+  },
+  {
+   "name": "L'Île d'Oz",
+   "lat": 45.136607,
+   "lon": 6.088745,
+   "floors": 1,
+   "wall": "#9c6a3a",
+   "roof": "gable",
+   "roofc": "#80807f",
+   "style": "timber"
+  },
+  {
+   "name": "Le V de Vaujany",
+   "lat": 45.157883,
+   "lon": 6.077072,
+   "floors": 4,
+   "wall": "#efeae0",
+   "roof": "gable",
+   "roofc": "#9a9da6",
+   "style": "balcony"
+  },
+  {
+   "name": "Les Valmonts de Vaujany",
+   "lat": 45.159477,
+   "lon": 6.080256,
+   "floors": 4,
+   "wall": "#e9e4da",
+   "roof": "gable",
+   "roofc": "#7d7a78",
+   "style": "balcony"
+  },
+  {
+   "name": "Les Balcons de Vaujany",
+   "lat": 45.158094,
+   "lon": 6.079435,
+   "floors": 4,
+   "wall": "#c0702f",
+   "roof": "gable",
+   "roofc": "#5d656d",
+   "style": "balcony"
+  },
+  {
+   "name": "Le Chalet des Neiges",
+   "lat": 45.128,
+   "lon": 6.071933,
+   "floors": 5,
+   "wall": "#6a3a2c",
+   "roof": "gable",
+   "roofc": "#4f6660",
+   "style": "balcony"
+  },
+  {
+   "name": "Notre-Dame des Neiges",
+   "church": true,
+   "lat": 45.08962,
+   "lon": 6.06875,
+   "wall": "#8b7d70",
+   "roofc": "#4b5058",
+   "eaves": 3,
+   "pitch": 0.5,
+   "towers": [
+    {
+     "w": 9,
+     "h": 22,
+     "cap": "flat",
+     "caph": 0,
+     "capc": "#eef0ef",
+     "wall": "#eef0ef",
+     "lat": 45.089622,
+     "lon": 6.068767
+    },
+    {
+     "w": 3,
+     "h": 25,
+     "cap": "flat",
+     "caph": 0,
+     "capc": "#5a544e",
+     "wall": "#5a544e",
+     "lat": 45.089622,
+     "lon": 6.068702
+    }
+   ]
+  },
+  {
+   "name": "Saint-Ferréol",
+   "church": true,
+   "lat": 45.07742,
+   "lon": 6.05328,
+   "wall": "#c8a878",
+   "roofc": "#3d4450",
+   "eaves": 5,
+   "pitch": 0.9,
+   "towers": [
+    {
+     "w": 4.5,
+     "h": 13,
+     "cap": "spire",
+     "caph": 9,
+     "capc": "#cdb184",
+     "lat": 45.07746,
+     "lon": 6.05327
+    }
+   ]
+  },
+  {
+   "name": "Sainte-Anne, Huez",
+   "church": true,
+   "lat": 45.08091,
+   "lon": 6.05759,
+   "wall": "#e6e0d0",
+   "roofc": "#8f9a98",
+   "eaves": 6,
+   "pitch": 0.8,
+   "towers": [
+    {
+     "w": 4.5,
+     "h": 15,
+     "cap": "spire",
+     "caph": 8,
+     "capc": "#918b7c",
+     "lat": 45.081,
+     "lon": 6.05763
+    }
+   ]
+  },
+  {
+   "name": "Église de Vaujany",
+   "church": true,
+   "lat": 45.15755,
+   "lon": 6.07421,
+   "wall": "#d8cfbc",
+   "roofc": "#b9b4aa",
+   "eaves": 5,
+   "pitch": 0.7,
+   "towers": [
+    {
+     "w": 5,
+     "h": 13,
+     "cap": "spire",
+     "caph": 9,
+     "capc": "#a59a88",
+     "lat": 45.15763,
+     "lon": 6.07428
+    }
+   ]
+  }
+ ]
+}

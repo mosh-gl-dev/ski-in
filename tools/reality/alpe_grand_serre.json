@@ -1,0 +1,162 @@
+{
+ "_about": "L'Alpe du Grand Serre: what was seen on photos and the IGN aerial. Sources: data-sources/research/fr/out/alpe_grand_serre.json",
+ "lifts": {
+  "Blache": {
+   "he": "לה בלאש",
+   "kind": "chair",
+   "seats": 4,
+   "station": [
+    "stationHood",
+    "#eef0f2"
+   ]
+  },
+  "Serriou": {
+   "he": "סריו",
+   "kind": "chair",
+   "seats": 4,
+   "station": [
+    "stationHood",
+    "#eef0f2"
+   ]
+  },
+  "Portes Sud": {
+   "he": "פורט סוד",
+   "kind": "chair",
+   "seats": 4,
+   "station": [
+    "stationHood",
+    "#eef0f2"
+   ]
+  },
+  "Parché": {
+   "he": "פארשה"
+  },
+  "Perollier": {
+   "he": "פרולייה"
+  },
+  "Ollière": {
+   "he": "אולייר"
+  },
+  "Cochettes 1": {
+   "he": "קושט 1"
+  },
+  "Cochettes 2": {
+   "he": "קושט 2"
+  },
+  "Cloutons": {
+   "he": "קלוטון"
+  },
+  "Pâtres": {
+   "he": "פאטר"
+  },
+  "Rinnes": {
+   "he": "רין"
+  },
+  "Baby Blache": {
+   "he": "בייבי בלאש"
+  },
+  "Bambins 1": {
+   "he": "במבן 1"
+  },
+  "Bambins 2": {
+   "he": "במבן 2"
+  }
+ },
+ "walls": [
+  "#efece4",
+  "#3a2a22",
+  "#8a5a38",
+  "#b5713c",
+  "#d9d0c0",
+  "#6b4632"
+ ],
+ "roofs": [
+  "#8b9bb0",
+  "#6d7683",
+  "#9a9fa6",
+  "#4c5058"
+ ],
+ "palettes": [
+  {
+   "name": "La Blache",
+   "lat": 45.0236,
+   "lon": 5.8617,
+   "km": 0.35,
+   "walls": [
+    "#efece4",
+    "#3a2a22",
+    "#6b4632",
+    "#8a5a38"
+   ],
+   "roofs": [
+    "#8b9bb0",
+    "#9a9fa6",
+    "#6d7683"
+   ],
+   "style": "balcony"
+  }
+ ],
+ "places": [
+  {
+   "name": "La Blache",
+   "he": "לה בלאש",
+   "kind": "village",
+   "lat": 45.02305,
+   "lon": 5.86205
+  },
+  {
+   "name": "Le Désert",
+   "he": "לה דזר",
+   "kind": "village",
+   "lat": 45.0266563,
+   "lon": 5.8427935
+  },
+  {
+   "name": "La Flambée",
+   "he": "לה פלמבה",
+   "kind": "food",
+   "lat": 45.002915,
+   "lon": 5.849263
+  },
+  {
+   "name": "La Bergerie",
+   "he": "לה ברז'רי",
+   "kind": "food",
+   "lat": 45.022527,
+   "lon": 5.861749
+  },
+  {
+   "name": "L'Éterlou",
+   "he": "ל'אטרלו",
+   "kind": "food",
+   "lat": 45.023865,
+   "lon": 5.862071
+  },
+  {
+   "name": "Les Mélèzes",
+   "he": "לה מלז",
+   "kind": "food",
+   "lat": 45.02454,
+   "lon": 5.861068
+  },
+  {
+   "name": "Ma Chaumière",
+   "he": "מא שומייר",
+   "kind": "food",
+   "lat": 45.027536,
+   "lon": 5.846887
+  },
+  {
+   "name": "Le Grand Serre",
+   "he": "לה גראן סר 2141",
+   "kind": "peak",
+   "lat": 45.0052913,
+   "lon": 5.8262932
+  }
+ ],
+ "he": {
+  "La Morte": "לה מורט",
+  "Lavaldens": "לבאלדן",
+  "Villard-St.-Christophe": "וילאר-סן-כריסטוף"
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "key": "pratospilla",
+ "id": "a278e5e116b8",
+ "title": "Pratospilla",
+ "he": "פרטוספילה",
+ "km": 5.6,
+ "also": [
+  "Area Sciistica Pratospilla"
+ ],
+ "villages": [],
+ "web": "https://www.pratospilla.pr.it",
+ "middle": [
+  44.35558,
+  10.10212
+ ],
+ "heights_m": [
+  1355.5,
+  1682.2
+ ],
+ "box": {
+  "south": 44.3503,
+  "north": 44.3609,
+  "west": 10.0938,
+  "east": 10.1104
+ },
+ "lifts": [
+  {
+   "name": "Rio Spilla",
+   "ref": "LM 14",
+   "type": "chair_lift",
+   "seats": 2,
+   "bubble": false,
+   "status": "operating",
+   "m": 1367,
+   "from_m": 1376,
+   "to_m": 1647,
+   "a": [
+    44.36044,
+    10.1104
+   ],
+   "b": [
+    44.35026,
+    10.10079
+   ]
+  },
+  {
+   "name": "Biancani",
+   "ref": "LS 117",
+   "type": "platter",
+   "seats": null,
+   "bubble": null,
+   "status": "abandoned",
+   "m": 709,
+   "from_m": 1524,
+   "to_m": 1682,
+   "a": [
+    44.35588,
+    10.10054
+   ],
+   "b": [
+    44.35151,
+    10.09407
+   ]
+  },
+  {
+   "name": "Baby",
+   "ref": null,
+   "type": "magic_carpet",
+   "seats": null,
+   "bubble": null,
+   "status": "operating",
+   "m": 168,
+   "from_m": 1369,
+   "to_m": 1397,
+   "a": [
+    44.36041,
+    10.10728
+   ],
+   "b": [
+    44.35907,
+    10.10631
+   ]
+  }
+ ],
+ "runs": [
+  "Baby (easy)",
+  "Collegamento (easy)",
+  "Monte Bocco (advanced)",
+  "Pista Biancani (intermediate)",
+  "Pista Cinghiale (intermediate)",
+  "Pista Rio Spilla (intermediate)",
+  "Pista Torricella (intermediate)",
+  "Variante Faggio 1 (easy)",
+  "Variante Faggio 2 (easy)"
+ ]
+}

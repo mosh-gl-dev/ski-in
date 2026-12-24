@@ -1,0 +1,165 @@
+{
+ "_about": "What was found by hand about this space. Sources: data-sources/research/it/out/terminillo.json",
+ "lifts": {
+  "Foglia": {
+   "he": "מריו פוליה"
+  },
+  "Rubbio": {
+   "he": "רוביו"
+  },
+  "Terminilluccio": {
+   "he": "טרמינילוצ'ו"
+  },
+  "Cardito Sud": {
+   "he": "קרדיטו סוד"
+  },
+  "Carbonaie": {
+   "he": "קרבונאיה",
+   "colour": "#7a2f2c"
+  },
+  "Tappeto Togo": {
+   "he": "מסוע טוגו"
+  }
+ },
+ "new_lifts": [
+  {
+   "name": "Funivia Terminilluccio",
+   "he": "הפוניביה ההיסטורית של טרמינילוצ'ו",
+   "kind": "tram",
+   "seats": 34,
+   "a": [
+    42.45851,
+    12.9767
+   ],
+   "b": [
+    42.46,
+    12.98516
+   ],
+   "colour": "#a03340"
+  }
+ ],
+ "walls": [
+  "#d9d4c8",
+  "#e6dfd0",
+  "#7a4632",
+  "#9c9282",
+  "#c9b48f"
+ ],
+ "roofs": [
+  "#4a403a",
+  "#6a4a3c",
+  "#b9583c",
+  "#5d5f62"
+ ],
+ "palettes": [
+  {
+   "name": "Pian de' Valli",
+   "lat": 42.4572,
+   "lon": 12.9757,
+   "km": 0.8,
+   "walls": [
+    "#d9d4c8",
+    "#e6dfd0",
+    "#7a4632",
+    "#9c9282"
+   ],
+   "roofs": [
+    "#4a403a",
+    "#6a4a3c",
+    "#b9583c",
+    "#5d5f62"
+   ],
+   "style": "balcony"
+  }
+ ],
+ "places": [
+  {
+   "name": "Monte Terminillo",
+   "he": "מונטה טרמינילו 2216",
+   "kind": "peak",
+   "lat": 42.4733,
+   "lon": 12.99736
+  },
+  {
+   "name": "Monte Terminilluccio",
+   "he": "מונטה טרמינילוצ'ו 1864",
+   "kind": "peak",
+   "lat": 42.45959,
+   "lon": 12.98536
+  },
+  {
+   "name": "Rifugio Massimo Rinaldi",
+   "he": "ריפוג'ו רינלדי 2108",
+   "kind": "food",
+   "lat": 42.46733,
+   "lon": 12.98995
+  },
+  {
+   "name": "Rifugio Angelo Sebastiani",
+   "he": "ריפוג'ו סבסטיאני 1820",
+   "kind": "food",
+   "lat": 42.46973,
+   "lon": 13.01016
+  },
+  {
+   "name": "Tempio Votivo di San Francesco",
+   "he": "כנסיית סן פרנצ'סקו",
+   "kind": "landmark",
+   "lat": 42.45564,
+   "lon": 12.97377
+  },
+  {
+   "name": "Pian de' Valli",
+   "he": "פיאן דה ואלי 1620",
+   "kind": "village",
+   "lat": 42.4579,
+   "lon": 12.9765
+  },
+  {
+   "name": "Campoforogna",
+   "he": "קמפופורוניה",
+   "kind": "village",
+   "lat": 42.45294,
+   "lon": 12.98756
+  },
+  {
+   "name": "Campo Stella",
+   "he": "קמפו סטלה",
+   "kind": "village",
+   "lat": 42.51791,
+   "lon": 12.98127
+  }
+ ],
+ "parts": [
+  {
+   "name": "Terminillo",
+   "he": "טרמינילו",
+   "lat": 42.461,
+   "lon": 12.978,
+   "km": 3,
+   "also": [
+    "Pian de' Valli",
+    "Pian de Valli",
+    "פיאן דה ואלי"
+   ]
+  },
+  {
+   "name": "Campo Stella",
+   "he": "קמפו סטלה",
+   "lat": 42.506,
+   "lon": 12.982,
+   "km": 3,
+   "also": [
+    "Leonessa",
+    "לאונסה"
+   ]
+  }
+ ],
+ "he": {
+  "Pian de' Valli": "פיאן דה ואלי",
+  "Campoforogna": "קמפופורוניה",
+  "Leonessa": "לאונסה",
+  "Campo Stella": "קמפו סטלה",
+  "Rieti": "ריאטי"
+ }
+}

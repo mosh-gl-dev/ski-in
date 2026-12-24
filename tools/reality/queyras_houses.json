@@ -1,0 +1,176 @@
+{
+ "_about": "Facades seen on photos; url of each in data-sources/research/fr/out/queyras.json. Floors are counted or estimated from the photos.",
+ "houses": [
+  {
+   "name": "L'Alta Peyra, Saint-Véran, upper house",
+   "lat": 44.70132,
+   "lon": 6.8686,
+   "floors": 4,
+   "wall": "#a8693c",
+   "roof": "gable",
+   "roofc": "#a3a099",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "L'Alta Peyra, Saint-Véran, lower house",
+   "lat": 44.70102,
+   "lon": 6.8687,
+   "floors": 4,
+   "wall": "#a8693c",
+   "roof": "gable",
+   "roofc": "#a3a099",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Le Grand Tétras, Saint-Véran",
+   "lat": 44.70342,
+   "lon": 6.86263,
+   "floors": 4,
+   "wall": "#5a3626",
+   "roof": "gable",
+   "roofc": "#b5b2aa",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "L'Équipe, Molines",
+   "lat": 44.72206,
+   "lon": 6.8475,
+   "floors": 4,
+   "wall": "#5e3f2c",
+   "roof": "gable",
+   "roofc": "#a9aca0",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "La Cascade, Ceillac",
+   "lat": 44.6502,
+   "lon": 6.79318,
+   "floors": 4,
+   "wall": "#7c4f33",
+   "roof": "gable",
+   "roofc": "#8a8782",
+   "style": "balcony",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Le Chalala, Ceillac",
+   "lat": 44.6474,
+   "lon": 6.79875,
+   "floors": 2,
+   "wall": "#9c5a32",
+   "roof": "gable",
+   "roofc": "#b5b2aa",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "La Fuste, Abriès",
+   "lat": 44.79373,
+   "lon": 6.94587,
+   "floors": 2,
+   "wall": "#7d3f28",
+   "roof": "gable",
+   "roofc": "#77787a",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Chez Pilou, Abriès",
+   "lat": 44.79073,
+   "lon": 6.92892,
+   "floors": 2,
+   "wall": "#e4dfd2",
+   "roof": "gable",
+   "roofc": "#8f6a5a",
+   "style": "render",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Le Martagon, Arvieux",
+   "lat": 44.78249,
+   "lon": 6.74535,
+   "floors": 2,
+   "wall": "#8f5230",
+   "roof": "gable",
+   "roofc": "#b5b2aa",
+   "style": "timber",
+   "tower": null,
+   "bays": 0
+  },
+  {
+   "name": "Église de Saint-Véran",
+   "church": true,
+   "lat": 44.70036,
+   "lon": 6.8679,
+   "wall": "#b5a88f",
+   "roofc": "#a9a59b",
+   "eaves": 7,
+   "pitch": 0.5,
+   "towers": [
+    {
+     "w": 4.5,
+     "h": 19,
+     "cap": "pyramid",
+     "caph": 3,
+     "capc": "#d8d5cd",
+     "lat": 44.70035,
+     "lon": 6.86776
+    }
+   ]
+  },
+  {
+   "name": "Église Saint-Sébastien, Ceillac",
+   "church": true,
+   "lat": 44.66846,
+   "lon": 6.77789,
+   "wall": "#e0cfb4",
+   "roofc": "#9b9893",
+   "eaves": 7,
+   "pitch": 0.6,
+   "towers": [
+    {
+     "w": 5,
+     "h": 16,
+     "cap": "pyramid",
+     "caph": 3,
+     "capc": "#8a8378",
+     "lat": 44.66846,
+     "lon": 6.77783
+    }
+   ]
+  },
+  {
+   "name": "Église Saint-Romain, Molines",
+   "church": true,
+   "lat": 44.73163,
+   "lon": 6.83868,
+   "wall": "#b5a88f",
+   "roofc": "#a9a59b",
+   "eaves": 6,
+   "pitch": 0.6,
+   "towers": [
+    {
+     "w": 6,
+     "h": 15,
+     "cap": "pyramid",
+     "caph": 3,
+     "capc": "#8a8378",
+     "lat": 44.73155,
+     "lon": 6.83892
+    }
+   ]
+  }
+ ]
+}

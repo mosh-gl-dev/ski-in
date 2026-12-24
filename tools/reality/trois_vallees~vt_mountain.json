@@ -1,0 +1,370 @@
+{
+ "_about": "The ski mountain of Val Thorens and Orelle, winter 2026/27: restaurants, summits, glaciers, lakes. Positions from valthorens.com, OpenStreetMap and IGN BD TOPO; heights from the official piste map, else OpenStreetMap. Sources: data-sources/research/fr/out/trois_vallees.json",
+ "places": [
+  {
+   "name": "Les Chalets du Thorens",
+   "he": "לה שאלה דו טורנס",
+   "kind": "food",
+   "lat": 45.2862,
+   "lon": 6.5841
+  },
+  {
+   "name": "Chalet de la Marine",
+   "he": "שאלה דה לה מארין",
+   "kind": "food",
+   "lat": 45.28957,
+   "lon": 6.58937
+  },
+  {
+   "name": "Chalet des 2 Lacs",
+   "he": "שאלה דה דה לאק",
+   "kind": "food",
+   "lat": 45.28697,
+   "lon": 6.57495
+  },
+  {
+   "name": "Chalet de la Moutière",
+   "he": "שאלה דה לה מוטייר",
+   "kind": "food",
+   "lat": 45.28087,
+   "lon": 6.57322
+  },
+  {
+   "name": "Chalet Le Caribou",
+   "he": "שאלה לה קאריבו",
+   "kind": "food",
+   "lat": 45.27572,
+   "lon": 6.59767
+  },
+  {
+   "name": "Les Aiguilles de Péclet",
+   "he": "מסעדת לז אגוי דה פקלה",
+   "kind": "food",
+   "lat": 45.29135,
+   "lon": 6.61443
+  },
+  {
+   "name": "Chalet de Caron",
+   "he": "שאלה דה קארון",
+   "kind": "food",
+   "lat": 45.2953,
+   "lon": 6.56477
+  },
+  {
+   "name": "Chalet des 2 Ours",
+   "he": "שאלה דה דז אורס",
+   "kind": "food",
+   "lat": 45.29427,
+   "lon": 6.55224
+  },
+  {
+   "name": "Chez Pépé Nicolas",
+   "he": "שה פפה ניקולא",
+   "kind": "food",
+   "lat": 45.30457,
+   "lon": 6.54791
+  },
+  {
+   "name": "Refuge du Lac du Lou",
+   "he": "בקתת אגם לו",
+   "kind": "food",
+   "lat": 45.29352,
+   "lon": 6.53078
+  },
+  {
+   "name": "Village Igloo",
+   "he": "כפר האיגלו",
+   "kind": "food",
+   "lat": 45.2896,
+   "lon": 6.58411
+  },
+  {
+   "name": "Caron 3200",
+   "he": "מסעדת קארון 3200",
+   "kind": "food",
+   "lat": 45.26383,
+   "lon": 6.55975
+  },
+  {
+   "name": "Chalet Chinal-Donat",
+   "he": "שאלה שינאל דונה",
+   "kind": "food",
+   "lat": 45.24702,
+   "lon": 6.56978
+  },
+  {
+   "name": "L'Alpage",
+   "he": "לאלפאז'",
+   "kind": "food",
+   "lat": 45.31023,
+   "lon": 6.56857
+  },
+  {
+   "name": "Aiguille de Péclet",
+   "he": "אגוי דה פקלה 3561",
+   "kind": "peak",
+   "lat": 45.28142,
+   "lon": 6.62442
+  },
+  {
+   "name": "Aiguille de Polset",
+   "he": "אגוי דה פולסה 3531",
+   "kind": "peak",
+   "lat": 45.27597,
+   "lon": 6.63453
+  },
+  {
+   "name": "Roc des Saints-Pères",
+   "he": "רוק דה סן פר 3472",
+   "kind": "peak",
+   "lat": 45.27899,
+   "lon": 6.6163
+  },
+  {
+   "name": "Pointe du Bouchet",
+   "he": "פואנט דו בושה 3420",
+   "kind": "peak",
+   "lat": 45.25427,
+   "lon": 6.60388
+  },
+  {
+   "name": "Pointe Rénod",
+   "he": "פואנט רנו 3380",
+   "kind": "peak",
+   "lat": 45.24651,
+   "lon": 6.60561
+  },
+  {
+   "name": "Pointe de Thorens",
+   "he": "פואנט דה טורנס 3266",
+   "kind": "peak",
+   "lat": 45.26509,
+   "lon": 6.60955
+  },
+  {
+   "name": "Aiguille du Bouchet",
+   "he": "אגוי דו בושה 3254",
+   "kind": "peak",
+   "lat": 45.25931,
+   "lon": 6.61039
+  },
+  {
+   "name": "Sommet des 3 Vallées",
+   "he": "פסגת שלושת העמקים 3230",
+   "kind": "peak",
+   "lat": 45.25558,
+   "lon": 6.59994
+  },
+  {
+   "name": "Mont du Borgne",
+   "he": "מון דו בורן 3153",
+   "kind": "peak",
+   "lat": 45.30405,
+   "lon": 6.61328
+  },
+  {
+   "name": "Mont Bréquin",
+   "he": "מון ברקן 3131",
+   "kind": "peak",
+   "lat": 45.252,
+   "lon": 6.53354
+  },
+  {
+   "name": "Pointe de Rosaël",
+   "he": "פואנט דה רוזאל 3069",
+   "kind": "peak",
+   "lat": 45.26513,
+   "lon": 6.57776
+  },
+  {
+   "name": "Mont de Péclet",
+   "he": "מון דה פקלה 3012",
+   "kind": "peak",
+   "lat": 45.31176,
+   "lon": 6.59475
+  },
+  {
+   "name": "Col de Thorens",
+   "he": "קול דה טורנס 3002",
+   "kind": "landmark",
+   "lat": 45.266,
+   "lon": 6.5955
+  },
+  {
+   "name": "Col de Rosaël",
+   "he": "קול דה רוזאל 3000",
+   "kind": "landmark",
+   "lat": 45.26615,
+   "lon": 6.5759
+  },
+  {
+   "name": "Passerelle panoramique Cime Caron",
+   "he": "מרפסת התצפית של סים קארון",
+   "kind": "landmark",
+   "lat": 45.26352,
+   "lon": 6.56047
+  },
+  {
+   "name": "Boismint belvédère",
+   "he": "תצפית בואמן",
+   "kind": "landmark",
+   "lat": 45.2823,
+   "lon": 6.54953
+  },
+  {
+   "name": "VT Park",
+   "he": "פארק השלג של ואל טורנס",
+   "kind": "landmark",
+   "lat": 45.27776,
+   "lon": 6.57624
+  },
+  {
+   "name": "Cosmojet",
+   "he": "מסלול המזחלות קוסמוז'ט",
+   "kind": "landmark",
+   "lat": 45.2881,
+   "lon": 6.60869
+  },
+  {
+   "name": "Glacier de Péclet",
+   "he": "קרחון פקלה",
+   "kind": "landmark",
+   "lat": 45.28833,
+   "lon": 6.61893
+  },
+  {
+   "name": "Glacier de Thorens",
+   "he": "קרחון טורנס",
+   "kind": "landmark",
+   "lat": 45.26791,
+   "lon": 6.60791
+  },
+  {
+   "name": "Glacier du Bouchet",
+   "he": "קרחון בושה",
+   "kind": "landmark",
+   "lat": 45.25931,
+   "lon": 6.60577
+  },
+  {
+   "name": "Glacier de Chavière",
+   "he": "קרחון שאבייר",
+   "kind": "landmark",
+   "lat": 45.27301,
+   "lon": 6.62247
+  },
+  {
+   "name": "Lac de Thorens",
+   "he": "אגם טורנס",
+   "kind": "landmark",
+   "lat": 45.28875,
+   "lon": 6.57756
+  },
+  {
+   "name": "Lac de la Moutière",
+   "he": "אגם מוטייר",
+   "kind": "landmark",
+   "lat": 45.28313,
+   "lon": 6.56989
+  },
+  {
+   "name": "Lac du Montaulever",
+   "he": "אגם מונטולבה",
+   "kind": "landmark",
+   "lat": 45.30804,
+   "lon": 6.57701
+  },
+  {
+   "name": "Lac Blanc de Péclet",
+   "he": "האגם הלבן",
+   "kind": "landmark",
+   "lat": 45.29622,
+   "lon": 6.60973
+  },
+  {
+   "name": "Lac du Lou",
+   "he": "אגם לו",
+   "kind": "landmark",
+   "lat": 45.29081,
+   "lon": 6.52941
+  },
+  {
+   "name": "Croix d'Antide",
+   "he": "הצלב של אנטיד",
+   "kind": "landmark",
+   "lat": 45.25268,
+   "lon": 6.57338
+  }
+ ],
+ "he": {
+  "Plan Bouchet": "פלאן בושה",
+  "Plan-Bouchet": "פלאן בושה"
+ },
+ "pistes": [
+  {
+   "name": "Boulevard 2 Ours",
+   "lat": 45.2937,
+   "lon": 6.5545,
+   "colour": "blue"
+  },
+  {
+   "name": "Boulevard Boismint",
+   "lat": 45.2935,
+   "lon": 6.5527,
+   "colour": "blue"
+  },
+  {
+   "name": "Alpage 300",
+   "colour": "red"
+  },
+  {
+   "name": "Dalles",
+   "colour": "blue"
+  },
+  {
+   "name": "Allée",
+   "colour": "red"
+  },
+  {
+   "name": "Preyerand",
+   "colour": "blue"
+  }
+ ],
+ "new_lifts": [
+  {
+   "name": "La Bee",
+   "he": "לה בי – אומגה",
+   "kind": "zip",
+   "seats": 1,
+   "a": [
+    45.28229,
+    6.57368
+   ],
+   "b": [
+    45.29691,
+    6.58274
+   ],
+   "pylons": [
+    [
+     45.28334,
+     6.57407
+    ],
+    [
+     45.28601,
+     6.57507
+    ],
+    [
+     45.29055,
+     6.57621
+    ]
+   ]
+  }
+ ],
+ "no_trees": [
+  {
+   "lat": 45.287,
+   "lon": 6.578,
+   "km": 4.3
+  }
+ ]
+}

@@ -1,0 +1,276 @@
+{
+ "_about": "What was found by hand about Les Orres - Crévoux. Sources: data-sources/research/fr/out/les_orres.json",
+ "lifts": {
+  "Pousterle": {
+   "he": "פוסטרל",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#5a6066"
+   ]
+  },
+  "Pic Vert": {
+   "he": "פיק ור",
+   "station": [
+    "stationBox",
+    "#c3c7ca"
+   ]
+  },
+  "Prélongis": {
+   "he": "פרלונז'י",
+   "station": [
+    "stationHood",
+    "#5a6066"
+   ]
+  },
+  "Crêtes": {
+   "he": "קרט",
+   "bubble": false
+  },
+  "Fontaines": {
+   "he": "פונטן",
+   "bubble": false,
+   "station": [
+    "stationHood",
+    "#5a6066"
+   ]
+  },
+  "Prébois": {
+   "he": "פרבואה",
+   "bubble": false,
+   "station": [
+    "stationBox",
+    "#d3d6d8"
+   ]
+  },
+  "Champ Lacas": {
+   "he": "שאן לאקא",
+   "bubble": false
+  },
+  "Pramouton": {
+   "he": "פראמוטון"
+  },
+  "Portette": {
+   "he": "פורטט"
+  },
+  "Stade": {
+   "he": "סטאד"
+  },
+  "Génépi": {
+   "he": "ז'נפי"
+  },
+  "Riou Sec": {
+   "he": "ריו סק"
+  },
+  "Prévieux": {
+   "he": "פרווייה"
+  },
+  "Galopins 2": {
+   "he": "גאלופן"
+  },
+  "Galopins 1": {
+   "he": "גאלופן 1",
+   "kind": "carpet"
+  },
+  "Préclaux": {
+   "he": "פרקלו"
+  },
+  "Bois Méan": {
+   "he": "בואה מיאן"
+  },
+  "Bouche Clauze": {
+   "he": "בוש קלוז"
+  },
+  "Pic du Ratel": {
+   "he": "פיק דו ראטל"
+  },
+  "Pré de l'Étoile": {
+   "he": "פרה דה לטואל"
+  },
+  "Pravesqua": {
+   "he": "פראווסקה"
+  },
+  "Viviers": {
+   "he": "ויוויה"
+  }
+ },
+ "walls": [
+  "#8a5a38",
+  "#b98552",
+  "#d8d0c2",
+  "#5a4032",
+  "#c9b798",
+  "#a79f92",
+  "#e3ded4"
+ ],
+ "roofs": [
+  "#a39b94",
+  "#8b8580",
+  "#b8b3aa",
+  "#77777a"
+ ],
+ "palettes": [
+  {
+   "name": "Les Orres 1650, the snow front",
+   "lat": 44.4933,
+   "lon": 6.5567,
+   "km": 0.22,
+   "walls": [
+    "#4f362a",
+    "#3f2d25",
+    "#e2dccf",
+    "#6b4836"
+   ],
+   "roofs": [
+    "#b39a9a",
+    "#c3c4c6",
+    "#a89692"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Les Orres 1650, the towers in the wood",
+   "lat": 44.4951,
+   "lon": 6.5575,
+   "km": 0.13,
+   "walls": [
+    "#c9b48e",
+    "#6b4836",
+    "#d8ccb2"
+   ],
+   "roofs": [
+    "#d6d5d1",
+    "#b8b6b1"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Les Orres 1800, Bois Méan",
+   "lat": 44.4843,
+   "lon": 6.5535,
+   "km": 0.35,
+   "walls": [
+    "#e3ded4",
+    "#b98552",
+    "#a8713f",
+    "#d0c6b4"
+   ],
+   "roofs": [
+    "#8f8985",
+    "#9c9691",
+    "#7f7a77"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Crévoux, the village",
+   "lat": 44.5477,
+   "lon": 6.6078,
+   "km": 0.2,
+   "walls": [
+    "#b5aa98",
+    "#d8d0c2",
+    "#8a6344",
+    "#a0958a"
+   ],
+   "roofs": [
+    "#b5b1a8",
+    "#a6a29a",
+    "#a88a78"
+   ],
+   "style": "timber"
+  }
+ ],
+ "places": [
+  {
+   "name": "Les Orres 1650",
+   "he": "לז אור 1650",
+   "kind": "village",
+   "lat": 44.49328,
+   "lon": 6.55666
+  },
+  {
+   "name": "Les Orres 1800",
+   "he": "לז אור 1800 · בואה מיאן",
+   "kind": "village",
+   "lat": 44.48326,
+   "lon": 6.55294
+  },
+  {
+   "name": "Le Zénith",
+   "he": "לה זניט · מסעדת פסגה 2550",
+   "kind": "food",
+   "lat": 44.46804,
+   "lon": 6.57161
+  },
+  {
+   "name": "Le Refuge Étoilé",
+   "he": "לה רפוז' אטואלה · מסעדה בחזית 1800",
+   "kind": "food",
+   "lat": 44.48346,
+   "lon": 6.55608
+  },
+  {
+   "name": "L'Orée des Pistes",
+   "he": "ל'אורה דה פיסט · מסעדה בכיכר 1650",
+   "kind": "food",
+   "lat": 44.49337,
+   "lon": 6.55669
+  },
+  {
+   "name": "Orrian Express",
+   "he": "אוריאן אקספרס · מזחלת הרים על מסילה",
+   "kind": "landmark",
+   "lat": 44.49225,
+   "lon": 6.55989
+  },
+  {
+   "name": "Snowpark Les Orres",
+   "he": "סנופארק לז אור",
+   "kind": "landmark",
+   "lat": 44.4841,
+   "lon": 6.5609
+  },
+  {
+   "name": "Pic de Boussolenc",
+   "he": "פיק דה בוסולנק 2832",
+   "kind": "peak",
+   "lat": 44.48659,
+   "lon": 6.58881
+  },
+  {
+   "name": "L'Aupillon",
+   "he": "לופיון 2916",
+   "kind": "peak",
+   "lat": 44.44883,
+   "lon": 6.57779
+  },
+  {
+   "name": "Lac de Sainte-Marguerite",
+   "he": "אגם סנט מרגריט",
+   "kind": "landmark",
+   "lat": 44.45336,
+   "lon": 6.55851
+  },
+  {
+   "name": "Église Sainte-Marie-Madeleine",
+   "he": "כנסיית הכפר לז אור",
+   "kind": "landmark",
+   "lat": 44.51425,
+   "lon": 6.54855
+  },
+  {
+   "name": "Église Saint-Marcellin",
+   "he": "כנסיית קרבו",
+   "kind": "landmark",
+   "lat": 44.54771,
+   "lon": 6.60805
+  }
+ ],
+ "he": {
+  "Les Orres": "לז אור",
+  "Crévoux": "קרבו"
+ }
+}

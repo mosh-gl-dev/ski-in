@@ -1,0 +1,391 @@
+{
+ "_about": "Facades seen on photographs; points checked on the IGN aerial photo and BD TOPO outlines. Sources: data-sources/research/fr/out/trois_vallees.json",
+ "houses": [
+  {
+   "name": "Les Airelles",
+   "lat": 45.41011,
+   "lon": 6.63412,
+   "floors": 6,
+   "wall": "#e4e1da",
+   "roof": "gable",
+   "roofc": "#8a8c8a",
+   "style": "balcony",
+   "tower": null
+  },
+  {
+   "name": "Cheval Blanc",
+   "lat": 45.40953,
+   "lon": 6.63361,
+   "floors": 5,
+   "wall": "#d39a35",
+   "roof": "gable",
+   "roofc": "#8f9296",
+   "style": "balcony",
+   "tower": null
+  },
+  {
+   "name": "Barrière Les Neiges",
+   "lat": 45.41223,
+   "lon": 6.63677,
+   "floors": 6,
+   "wall": "#7a5a42",
+   "roof": "gable",
+   "roofc": "#8f9296",
+   "style": "timber",
+   "tower": null
+  },
+  {
+   "name": "Aman Le Mélézin",
+   "lat": 45.41291,
+   "lon": 6.6361,
+   "floors": 6,
+   "wall": "#b3a598",
+   "roof": "hip",
+   "roofc": "#7f807e",
+   "style": "balcony",
+   "tower": null
+  },
+  {
+   "name": "La Sivolière",
+   "lat": 45.41683,
+   "lon": 6.62782,
+   "floors": 5,
+   "wall": "#4a2e22",
+   "roof": "gable",
+   "roofc": "#9a9c9a",
+   "style": "timber",
+   "tower": null
+  },
+  {
+   "name": "Le Strato",
+   "lat": 45.41051,
+   "lon": 6.63846,
+   "floors": 6,
+   "wall": "#6f4a35",
+   "roof": "gable",
+   "roofc": "#a5a6a3",
+   "style": "timber",
+   "tower": null
+  },
+  {
+   "name": "Le Chabichou",
+   "lat": 45.41614,
+   "lon": 6.63024,
+   "floors": 5,
+   "wall": "#f0efec",
+   "roof": "gable",
+   "roofc": "#84878a",
+   "style": "balcony",
+   "tower": null
+  },
+  {
+   "name": "La Croisette Courchevel",
+   "lat": 45.41501,
+   "lon": 6.63328,
+   "floors": 4,
+   "wall": "#e2e2de",
+   "roof": "flat",
+   "roofc": "#b9bab5",
+   "style": "glass",
+   "tower": null
+  },
+  {
+   "name": "Tower at the Praz top station",
+   "lat": 45.41623,
+   "lon": 6.63554,
+   "floors": 13,
+   "wall": "#6b4638",
+   "roof": "flat",
+   "roofc": "#7f7c76",
+   "style": "balcony",
+   "tower": null
+  },
+  {
+   "name": "Aquamotion",
+   "lat": 45.41649,
+   "lon": 6.64702,
+   "floors": 2,
+   "wall": "#dfe5e6",
+   "roof": "flat",
+   "roofc": "#7a6250",
+   "style": "glass",
+   "tower": null
+  },
+  {
+   "name": "Le Kaïla",
+   "lat": 45.39456,
+   "lon": 6.56722,
+   "floors": 6,
+   "wall": "#a98358",
+   "roof": "gable",
+   "roofc": "#63656a",
+   "style": "timber",
+   "tower": null
+  },
+  {
+   "name": "Le Coucou",
+   "lat": 45.39539,
+   "lon": 6.57367,
+   "floors": 7,
+   "wall": "#4a3a30",
+   "roof": "gable",
+   "roofc": "#5b5e63",
+   "style": "timber",
+   "tower": null
+  },
+  {
+   "name": "Altapura",
+   "lat": 45.29729,
+   "lon": 6.57443,
+   "floors": 7,
+   "wall": "#8d8478",
+   "split": 1,
+   "upper": "#66524a",
+   "roof": "gable",
+   "roofc": "#75787b",
+   "style": "timber",
+   "tower": null
+  },
+  {
+   "name": "Koh-I Nor",
+   "lat": 45.29925,
+   "lon": 6.58532,
+   "floors": 6,
+   "wall": "#8a4e2c",
+   "roof": "gable",
+   "roofc": "#75787b",
+   "style": "timber",
+   "tower": null
+  },
+  {
+   "name": "Fitz Roy",
+   "lat": 45.29835,
+   "lon": 6.58304,
+   "floors": 6,
+   "wall": "#574d45",
+   "roof": "gable",
+   "roofc": "#75787b",
+   "style": "timber",
+   "tower": null
+  },
+  {
+   "name": "La Folie Douce Val Thorens",
+   "lat": 45.30492,
+   "lon": 6.58807,
+   "floors": 2,
+   "wall": "#8a5a38",
+   "roof": "gable",
+   "roofc": "#5f6266",
+   "style": "timber",
+   "tower": null
+  },
+  {
+   "name": "Le Brelin (north wing)",
+   "lat": 45.32655,
+   "lon": 6.54023,
+   "floors": 12,
+   "wall": "#e9e9e6",
+   "roof": "flat",
+   "roofc": "#d4d6d5",
+   "style": "balcony",
+   "tower": null
+  },
+  {
+   "name": "Le Brelin (south wing)",
+   "lat": 45.32544,
+   "lon": 6.54164,
+   "floors": 9,
+   "wall": "#e9e9e6",
+   "roof": "flat",
+   "roofc": "#d4d6d5",
+   "style": "balcony",
+   "tower": null
+  },
+  {
+   "name": "Les Dorons",
+   "lat": 45.32211,
+   "lon": 6.5393,
+   "floors": 18,
+   "wall": "#3d4552",
+   "roof": "flat",
+   "roofc": "#c9cccb",
+   "style": "balcony",
+   "tower": null
+  },
+  {
+   "name": "Preyerand slab, south",
+   "lat": 45.32718,
+   "lon": 6.53634,
+   "floors": 12,
+   "wall": "#8f7b66",
+   "roof": "flat",
+   "roofc": "#a3a8a5",
+   "style": "balcony",
+   "tower": null
+  },
+  {
+   "name": "Preyerand slab, north",
+   "lat": 45.3277,
+   "lon": 6.53568,
+   "floors": 10,
+   "wall": "#8f7b66",
+   "roof": "flat",
+   "roofc": "#a3a8a5",
+   "style": "balcony",
+   "tower": null
+  },
+  {
+   "name": "La Tania, central block",
+   "lat": 45.43194,
+   "lon": 6.5955,
+   "floors": 11,
+   "wall": "#e6e2da",
+   "roof": "gable",
+   "roofc": "#7d7468",
+   "style": "balcony",
+   "tower": null
+  },
+  {
+   "name": "Le Bouc Blanc",
+   "lat": 45.41775,
+   "lon": 6.60847,
+   "floors": 2,
+   "wall": "#a9683a",
+   "roof": "gable",
+   "roofc": "#6b6a68",
+   "style": "timber",
+   "tower": null
+  },
+  {
+   "name": "Mairie de Saint-Martin-de-Belleville",
+   "lat": 45.37994,
+   "lon": 6.50481,
+   "floors": 3,
+   "wall": "#cf8f7a",
+   "roof": "gable",
+   "roofc": "#8b8d8c",
+   "style": "render",
+   "tower": null
+  },
+  {
+   "name": "Golf Hôtel Brides",
+   "lat": 45.45292,
+   "lon": 6.56419,
+   "floors": 7,
+   "wall": "#e9dcc0",
+   "roof": "hip",
+   "roofc": "#6d6f72",
+   "style": "balcony",
+   "tower": null
+  },
+  {
+   "name": "Thermes de Brides-les-Bains",
+   "lat": 45.45301,
+   "lon": 6.56813,
+   "floors": 3,
+   "wall": "#6f767c",
+   "roof": "flat",
+   "roofc": "#6e6560",
+   "style": "render",
+   "tower": null
+  },
+  {
+   "name": "Notre-Dame de la Vie",
+   "church": true,
+   "lat": 45.37323,
+   "lon": 6.50674,
+   "wall": "#c9bfae",
+   "roofc": "#565a60",
+   "eaves": 8,
+   "pitch": 0.9,
+   "towers": [
+    {
+     "w": 5,
+     "h": 15,
+     "cap": "spire",
+     "caph": 6,
+     "capc": "#4a4e55",
+     "wall": "#7d7468",
+     "lat": 45.37327,
+     "lon": 6.50655
+    },
+    {
+     "w": 6,
+     "h": 15,
+     "cap": "onion",
+     "caph": 5,
+     "capc": "#7a6f74",
+     "wall": "#c9bfae",
+     "lat": 45.37326,
+     "lon": 6.50674
+    }
+   ]
+  },
+  {
+   "name": "Église Saint-Martin, Saint-Martin-de-Belleville",
+   "church": true,
+   "lat": 45.37964,
+   "lon": 6.50424,
+   "wall": "#8f8577",
+   "roofc": "#6a6c70",
+   "eaves": 8,
+   "pitch": 0.8,
+   "towers": [
+    {
+     "w": 7,
+     "h": 21,
+     "cap": "spire",
+     "caph": 15,
+     "capc": "#3f4348",
+     "wall": "#8f8577",
+     "lat": 45.37966,
+     "lon": 6.50441
+    }
+   ]
+  },
+  {
+   "name": "Église Saint-Martin, Les Allues",
+   "church": true,
+   "lat": 45.4315,
+   "lon": 6.55674,
+   "wall": "#e6e2d6",
+   "roofc": "#4b4b4d",
+   "eaves": 9,
+   "pitch": 0.8,
+   "towers": [
+    {
+     "w": 5,
+     "h": 19,
+     "cap": "spire",
+     "caph": 12,
+     "capc": "#7a4a30",
+     "wall": "#e6e2d6",
+     "lat": 45.43155,
+     "lon": 6.55688
+    }
+   ]
+  },
+  {
+   "name": "Clocher des Menuires",
+   "church": true,
+   "lat": 45.32282,
+   "lon": 6.53731,
+   "wall": "#8a4a34",
+   "roofc": "#8b8e90",
+   "eaves": 6,
+   "pitch": 0.3,
+   "towers": [
+    {
+     "w": 7,
+     "h": 34,
+     "cap": "spire",
+     "caph": 26,
+     "capc": "#a8845a",
+     "wall": "#8a4a34",
+     "lat": 45.32282,
+     "lon": 6.53727
+    }
+   ]
+  }
+ ]
+}

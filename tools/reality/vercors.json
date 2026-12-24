@@ -1,0 +1,399 @@
+{
+ "_about": "Vercors - Quatre Montagnes: what was seen on photos and the IGN aerial. Sources: data-sources/research/fr/out/vercors.json",
+ "lifts": {
+  "Grand Canyon": {
+   "he": "גראן קניון",
+   "seats": 6,
+   "station": [
+    "stationHood",
+    "#a98b62"
+   ]
+  },
+  "Côte 2000": {
+   "he": "קוט 2000",
+   "seats": 10,
+   "colour": "#39435c",
+   "station": [
+    "stationHood",
+    "#b5562e"
+   ]
+  },
+  "Crêtes": {
+   "he": "קרט",
+   "station": [
+    "stationShell",
+    "#e6e8ea"
+   ]
+  },
+  "Glovettes": {
+   "he": "גלובט",
+   "seats": 4
+  },
+  "Belvédère": {
+   "he": "בלוודר",
+   "seats": 4,
+   "station": [
+    "stationHood",
+    "#eceef0"
+   ]
+  },
+  "Clos de la Balme": {
+   "he": "קלו דה לה באלם",
+   "colour": "#2f3b5e",
+   "station": [
+    "stationHood",
+    "#b07a45"
+   ]
+  },
+  "Sures": {
+   "he": "סור",
+   "state": "closed"
+  },
+  "Virets": {
+   "he": "וירה"
+  },
+  "Forêt": {
+   "he": "פורה",
+   "seats": 4,
+   "station": [
+    "stationHood",
+    "#dcdcd4"
+   ]
+  },
+  "Grand Buisson": {
+   "he": "גראן ביסון",
+   "seats": 4,
+   "station": [
+    "stationHood",
+    "#eceef0"
+   ]
+  },
+  "Roche Rousse": {
+   "he": "רוש רוס"
+  },
+  "Pré des Preys": {
+   "he": "פרה דה פריי",
+   "seats": 6,
+   "colour": "#1f5a40",
+   "station": [
+    "stationBox",
+    "#8c4a30"
+   ]
+  },
+  "Combe des Virets": {
+   "he": "קומב דה וירה"
+  },
+  "Gonçon": {
+   "he": "גונסון",
+   "seats": 4
+  },
+  "Arolles": {
+   "he": "ארול"
+  },
+  "Trois Buissons": {
+   "he": "טרואה ביסון"
+  },
+  "Refuge": {
+   "he": "רפוז'",
+   "seats": 4,
+   "station": [
+    "stationHood",
+    "#eceef0"
+   ]
+  },
+  "Quoi": {
+   "he": "קואה",
+   "seats": 4,
+   "station": [
+    "stationHood",
+    "#2f5f5c"
+   ]
+  },
+  "Ourson": {
+   "he": "אורסון"
+  },
+  "Village": {
+   "he": "וילאז'"
+  },
+  "Martagons": {
+   "he": "מרטגון"
+  },
+  "Jaux 2": {
+   "he": "ז'ו 2"
+  },
+  "Mortier": {
+   "he": "מורטייה"
+  },
+  "Sierre": {
+   "he": "סייר"
+  },
+  "Ravat": {
+   "he": "ראווה"
+  },
+  "Bachassons": {
+   "he": "בשאסון"
+  },
+  "Font": {
+   "he": "פון"
+  },
+  "Cimes": {
+   "he": "סים"
+  },
+  "Falaise 1": {
+   "he": "פאלז 1"
+  },
+  "Falaise 2": {
+   "he": "פאלז 2"
+  },
+  "Grande Brèche 1": {
+   "he": "גראנד ברש 1"
+  },
+  "Grande Brèche 2": {
+   "he": "גראנד ברש 2"
+  },
+  "Ribambelle": {
+   "he": "ריבאמבל"
+  },
+  "Grand Jassinet 3": {
+   "he": "גראן ז'סינה 3"
+  },
+  "Grand Jassinet 3 bis": {
+   "he": "גראן ז'סינה 3 ביס"
+  },
+  "Chatelard 1": {
+   "he": "שאטלאר 1"
+  },
+  "Chatelard 2": {
+   "he": "שאטלאר 2"
+  }
+ },
+ "walls": [
+  "#e9e1d0",
+  "#d8cdb8",
+  "#c9bfae",
+  "#b9ab95",
+  "#efece4",
+  "#a5673f",
+  "#8c4a30",
+  "#dcb886"
+ ],
+ "roofs": [
+  "#5d636b",
+  "#767c84",
+  "#8f99a5",
+  "#4b4f56",
+  "#8a4a3c"
+ ],
+ "palettes": [
+  {
+   "name": "Côte 2000",
+   "lat": 45.0465,
+   "lon": 5.5593,
+   "km": 0.3,
+   "walls": [
+    "#ece8de",
+    "#e2d8c6",
+    "#8c5a3c"
+   ],
+   "roofs": [
+    "#6e747b",
+    "#8b9096"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Les Glovettes",
+   "lat": 45.0514,
+   "lon": 5.5638,
+   "km": 0.32,
+   "walls": [
+    "#5c5347",
+    "#6f6558",
+    "#857a6a"
+   ],
+   "roofs": [
+    "#8a8d90",
+    "#9a9da0"
+   ],
+   "style": "balcony",
+   "flat": true
+  },
+  {
+   "name": "Clos de la Balme",
+   "lat": 45.0203,
+   "lon": 5.5308,
+   "km": 0.18,
+   "walls": [
+    "#e8e2d4",
+    "#d9cfbd",
+    "#8a5a38"
+   ],
+   "roofs": [
+    "#6e757d",
+    "#858c94"
+   ],
+   "style": "balcony"
+  },
+  {
+   "name": "Villard-de-Lans centre",
+   "lat": 45.07,
+   "lon": 5.5505,
+   "km": 0.3,
+   "walls": [
+    "#e6dcc8",
+    "#d6c8b0",
+    "#c9b1a0",
+    "#efeae0",
+    "#cfc6b8"
+   ],
+   "roofs": [
+    "#5d636b",
+    "#767c84",
+    "#8f99a5",
+    "#7d4a40"
+   ],
+   "style": "render"
+  }
+ ],
+ "places": [
+  {
+   "name": "Altitude 2000",
+   "he": "אלטיטוד 2000",
+   "kind": "food",
+   "lat": 45.029831,
+   "lon": 5.569714
+  },
+  {
+   "name": "Le Pré des Preys",
+   "he": "פרה דה פריי",
+   "kind": "food",
+   "lat": 45.039134,
+   "lon": 5.570163
+  },
+  {
+   "name": "Crêperie La Falaise",
+   "he": "קרפרי לה פאלז",
+   "kind": "food",
+   "lat": 45.012377,
+   "lon": 5.53924
+  },
+  {
+   "name": "Auberge de la Poya",
+   "he": "אוברז' דה לה פויה",
+   "kind": "food",
+   "lat": 45.230173,
+   "lon": 5.581461
+  },
+  {
+   "name": "Lac des Prés",
+   "he": "לאק דה פרה",
+   "kind": "landmark",
+   "lat": 45.038143,
+   "lon": 5.572567
+  },
+  {
+   "name": "Colline des Bains",
+   "he": "קולין דה בן (מזחלות)",
+   "kind": "landmark",
+   "lat": 45.06602,
+   "lon": 5.550166
+  },
+  {
+   "name": "Patinoire André Ravix",
+   "he": "היכל הקרח",
+   "kind": "landmark",
+   "lat": 45.072681,
+   "lon": 5.550827
+  },
+  {
+   "name": "Église Saint-Bonnet",
+   "he": "כנסיית סן בונה",
+   "kind": "landmark",
+   "lat": 45.06964,
+   "lon": 5.550184
+  },
+  {
+   "name": "Golf de Corrençon",
+   "he": "גולף קורנסון",
+   "kind": "landmark",
+   "lat": 45.019926,
+   "lon": 5.512545
+  },
+  {
+   "name": "Tremplins d'Autrans",
+   "he": "מקפצות הסקי של אוטרן (אולימפיאדת 1968)",
+   "kind": "landmark",
+   "lat": 45.169884,
+   "lon": 5.546541
+  },
+  {
+   "name": "Tremplin olympique de Saint-Nizier",
+   "he": "המקפצה האולימפית 1968",
+   "kind": "landmark",
+   "lat": 45.16452,
+   "lon": 5.633536
+  },
+  {
+   "name": "Les Trois Pucelles",
+   "he": "טרואה פוסל",
+   "kind": "landmark",
+   "lat": 45.162716,
+   "lon": 5.641537
+  },
+  {
+   "name": "Grande Moucherolle",
+   "he": "גראנד מושרול 2285",
+   "kind": "peak",
+   "lat": 45.004944,
+   "lon": 5.564011
+  },
+  {
+   "name": "Petite Moucherolle",
+   "he": "פטיט מושרול 2156",
+   "kind": "peak",
+   "lat": 45.003361,
+   "lon": 5.558717
+  },
+  {
+   "name": "Arêtes du Gerbier",
+   "he": "ז'רבייה 2109",
+   "kind": "peak",
+   "lat": 45.023813,
+   "lon": 5.587116
+  },
+  {
+   "name": "Pic Saint-Michel",
+   "he": "פיק סן מישל 1966",
+   "kind": "peak",
+   "lat": 45.090205,
+   "lon": 5.619959
+  },
+  {
+   "name": "Le Moucherotte",
+   "he": "מושרוט 1901",
+   "kind": "peak",
+   "lat": 45.147806,
+   "lon": 5.639468
+  },
+  {
+   "name": "Méaudre",
+   "he": "מאודר",
+   "kind": "village",
+   "lat": 45.1263,
+   "lon": 5.5283
+  }
+ ],
+ "he": {
+  "Corrençon-en-Vercors": "קורנסון-אן-ורקור",
+  "Villard-de-Lans": "וילאר-דה-לאנס",
+  "Claix": "קלה",
+  "Lans-en-Vercors": "לאנס-אן-ורקור",
+  "Autrans": "אוטרן",
+  "Rencurel": "רנקורל",
+  "Engins": "אנז'ן",
+  "Veurey-Voroize": "וורה-וורואז",
+  "Méaudre": "מאודר",
+  "Saint-Nizier-du-Moucherotte": "סן-ניזייה-דו-מושרוט"
+ }
+}

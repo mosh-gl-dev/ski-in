@@ -1,0 +1,103 @@
+{
+ "_about": "What was found by hand about Ala di Stura, winter 2026/27. Sources: data-sources/research/it/out/ala_di_stura.json",
+ "lifts": {
+  "Pian Belfè - Punta Karfen": {
+   "he": "פיאן בלפה – פונטה קארפן",
+   "kind": "double",
+   "seats": 2
+  },
+  "Ala - Pian Belfè": {
+   "he": "אלה – פיאן בלפה"
+  },
+  "Belfè 1": {
+   "he": "בלפה 1"
+  }
+ },
+ "walls": [
+  "#9c9485",
+  "#e6dcc6",
+  "#d9c08a",
+  "#efede6",
+  "#7a5a40"
+ ],
+ "roofs": [
+  "#8b8985",
+  "#77736d",
+  "#8a5a44"
+ ],
+ "palettes": [],
+ "places": [
+  {
+   "name": "Grand Hotel, Ala di Stura",
+   "he": "גרנד הוטל",
+   "kind": "landmark",
+   "lat": 45.31594,
+   "lon": 7.30621
+  },
+  {
+   "name": "San Nicola Vescovo",
+   "he": "כנסיית סן ניקולה",
+   "kind": "landmark",
+   "lat": 45.31558,
+   "lon": 7.30496
+  },
+  {
+   "name": "Albergo Ala",
+   "he": "אלברגו אלה",
+   "kind": "food",
+   "lat": 45.31545,
+   "lon": 7.3007
+  },
+  {
+   "name": "Bar Maronero",
+   "he": "בר מרונרו",
+   "kind": "food",
+   "lat": 45.31538,
+   "lon": 7.30463
+  },
+  {
+   "name": "La Montanara",
+   "he": "לה מונטנארה",
+   "kind": "food",
+   "lat": 45.31331,
+   "lon": 7.29556
+  },
+  {
+   "name": "Rifugio Pian Belfè",
+   "he": "ריפוג'ו פיאן בלפה",
+   "kind": "food",
+   "lat": 45.30313,
+   "lon": 7.3114
+  },
+  {
+   "name": "Punta Lusignetto",
+   "he": "לוזינייטו 1952",
+   "kind": "peak",
+   "lat": 45.29381,
+   "lon": 7.30466
+  },
+  {
+   "name": "Punta Courbassera",
+   "he": "קורבסרה 1506",
+   "kind": "peak",
+   "lat": 45.32067,
+   "lon": 7.32077
+  },
+  {
+   "name": "Rocca di Nona",
+   "he": "רוקה די נונה 1397",
+   "kind": "peak",
+   "lat": 45.30693,
+   "lon": 7.30478
+  }
+ ],
+ "he": {
+  "Ala di Stura": "אלה די סטורה",
+  "Canova": "קנובה",
+  "Cresto": "קרסטו",
+  "La Croce": "לה קרוצ'ה",
+  "Masone": "מזונה",
+  "Pertusetto": "פרטוזטו",
+  "Pian del Tetto": "פיאן דל טטו"
+ }
+}
