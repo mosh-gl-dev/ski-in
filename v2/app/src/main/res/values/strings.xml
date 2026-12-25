@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">סקי-אין</string>
+    <string name="tab_record">הקלטה</string>
+    <string name="tab_map">מפת ההר</string>
+
+    <string name="rec_title">בדיקת הקלטה</string>
+    <string name="rec_start">התחל הקלטה</string>
+    <string name="rec_stop">עצור</string>
+    <string name="rec_on">מקליט מאז %1$s</string>
+    <string name="rec_off">ההקלטה כבויה</string>
+    <string name="rec_need_location">בלי הרשאת מיקום מדויק אי אפשר להקליט.</string>
+    <string name="rec_last_fix">מיקום אחרון: לפני %1$s, דיוק %2$s מ׳</string>
+    <string name="rec_no_fix">עדיין אין מיקום מהלוויינים</string>
+    <string name="rec_sats">לוויינים בשימוש: %1$d מתוך %2$d</string>
+    <string name="rec_baro">לחץ אוויר: %1$s hPa</string>
+    <string name="rec_no_baro">אין חיישן לחץ בטלפון הזה</string>
+    <string name="rec_file">קובץ: %1$s</string>
+    <string name="rec_target">יעד: מיקום שמיש בכל 5 שניות, ב-90%% מהזמן</string>
+    <string name="rec_summary_off">מסך כבוי: %1$d דקות, %2$d%% מהחלונות עם מיקום שמיש</string>
+    <string name="rec_summary_on">מסך דולק: %1$d דקות, %2$d%% מהחלונות עם מיקום שמיש</string>
+    <string name="rec_summary_doze">מתוכן בשינה עמוקה: %1$d דקות, %2$d%%</string>
+
+    <string name="warn_power_save">חיסכון בסוללה פועל. במצב הזה אנדרואיד עלול לכבות את ה-GPS כשהמסך כבוי.</string>
+    <string name="warn_power_save_btn">הגדרות סוללה</string>
+    <string name="warn_battery_opt">האפליקציה לא פטורה מחיסכון בסוללה. בלי הפטור ההקלטה עלולה להיעצר.</string>
+    <string name="warn_battery_opt_btn">תן פטור</string>
+    <string name="warn_location_off">שירותי המיקום בטלפון כבויים.</string>
+    <string name="warn_location_off_btn">הפעל</string>
+
+    <string name="col_time">שעה</string>
+    <string name="col_points">נקודות</string>
+    <string name="col_usable">שמישות</string>
+    <string name="col_windows">חלונות</string>
+    <string name="col_state">מצב</string>
+    <string name="state_screen_off">מסך כבוי</string>
+    <string name="state_screen_on">מסך דולק</string>
+    <string name="state_doze">שינה עמוקה</string>
+    <string name="state_saver">חיסכון</string>
+
+    <string name="notif_channel">הקלטה</string>
+    <string name="notif_title">סקי-אין מקליט</string>
+    <string name="notif_text">ההקלטה פועלת גם כשהמסך כבוי</string>
+
+    <string name="map_loading">טוען מפה…</string>
+    <string name="map_source_built_in">המפה שבאפליקציה</string>
+    <string name="map_source_edited">מפה ערוכה מהקובץ, נטענה %1$s</string>
+    <string name="map_error">הקובץ הערוך לא נטען, מוצגת המפה האחרונה התקינה:</string>
+    <string name="map_counts">%1$d מסלולים · %2$d רכבלים · %3$d מקומות · גרסה %4$d</string>
+    <string name="map_fit">כל האתר</string>
+    <string name="map_me">אני</string>
+</resources>

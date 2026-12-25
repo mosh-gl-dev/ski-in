@@ -1,0 +1,8 @@
+.gradle/
+build/
+**/build/
+local.properties
+.kotlin/
+*.apk
+maps-edit/
+rec-pull/
