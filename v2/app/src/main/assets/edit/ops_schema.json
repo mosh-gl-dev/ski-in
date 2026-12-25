@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "skiin:sitedoc-ops/1",
+  "title": "Ski-In map edit: the AI response",
+  "description": "Root = the response the model returns through output_config.format (send ops.model_schema(), which drops $schema and $id). Every property is required and there are only two unions (ask, op), so it stays within the structured-output limits of the 5.5 models (24 optional, 16 union parameters per request). Empty values mean 'not given': side 'none', to '', offset.dir 'none', amount 'none'. Ranges, per-kind props and spatial limits are in rules.json. The stored batch envelope is batch_schema.json (never sent to the model).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ops", "reply_he", "ask", "focus"],
+  "properties": {
+    "ops": {"type": "array", "description": "Empty when ask is set.", "items": {"$ref": "#/$defs/op"}},
+    "reply_he": {"type": "string", "description": "One short Hebrew sentence for the user."},
+    "ask": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/ask"}]},
+    "focus": {"type": "array", "description": "Object ids (or tmp names of this reply) to highlight.", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "ask": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["question_he", "options"],
+      "properties": {
+        "question_he": {"type": "string"},
+        "options": {"type": "array", "description": "Candidate object ids.", "items": {"type": "string"}}
+      }
+    },
+    "kv": {
+      "type": "object",
+      "description": "One prop. Numbers and booleans are written as strings ('10', 'true').",
+      "additionalProperties": false,
+      "required": ["k", "v"],
+      "properties": {
+        "k": {"type": "string", "enum": ["name", "he", "ref", "lift_kind", "seats", "colour", "state", "station.model", "station.colour", "grade", "place_kind", "model", "heading", "scale_m", "n", "w_m", "d_m", "party", "text"]},
+        "v": {"type": "string"}
+      }
+    },
+    "props": {"type": "array", "items": {"$ref": "#/$defs/kv"}},
+    "offset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dir", "amount", "m"],
+      "properties": {
+        "dir": {"type": "string", "description": "north|south|east|west|uphill|downhill|screen_left|screen_right|toward:<id>|away:<id>, or 'none'."},
+        "amount": {"type": "string", "enum": ["none", "bit", "some", "lot", "m"], "description": "bit/some/lot scale with the camera span; 'm' uses the metres in m."},
+        "m": {"type": "number", "description": "Metres when amount is 'm', else 0."}
+      }
+    },
+    "anchor": {
+      "type": "object",
+      "description": "A point on the map, relative to an object or to the user's context. Resolved to site metres by code.",
+      "additionalProperties": false,
+      "required": ["ref", "where", "t", "side", "to", "offset"],
+      "properties": {
+        "ref": {"type": "string", "description": "Object id, a tmp name of this reply, 'finger', 'me' or 'focus_point'."},
+        "where": {"type": "string", "enum": ["point", "bottom", "top", "along", "beside", "between"]},
+        "t": {"type": "number", "description": "0..1 from the bottom, for along and between; else 0.5."},
+        "side": {"type": "string", "enum": ["left", "right", "none"]},
+        "to": {"type": "string", "description": "The second object for between, else ''."},
+        "offset": {"$ref": "#/$defs/offset"}
+      }
+    },
+    "op": {
+      "anyOf": [
+        {"$ref": "#/$defs/op_set"}, {"$ref": "#/$defs/op_add"}, {"$ref": "#/$defs/op_move"},
+        {"$ref": "#/$defs/op_nudge"}, {"$ref": "#/$defs/op_reshape_lift"}, {"$ref": "#/$defs/op_delete"},
+        {"$ref": "#/$defs/op_restore"}, {"$ref": "#/$defs/op_revert"}, {"$ref": "#/$defs/op_note"},
+        {"$ref": "#/$defs/op_terrain"}, {"$ref": "#/$defs/op_clear_trees"}
+      ]
+    },
+    "op_set": {
+      "type": "object", "additionalProperties": false, "required": ["op", "id", "props", "because"],
+      "properties": {"op": {"const": "set"}, "id": {"type": "string"}, "props": {"$ref": "#/$defs/props"}, "because": {"type": "string"}}
+    },
+    "op_add": {
+      "type": "object", "additionalProperties": false, "required": ["op", "tmp", "kind", "props", "at", "because"],
+      "properties": {"op": {"const": "add"}, "tmp": {"type": "string", "description": "A name like n1, usable later in this reply."},
+                     "kind": {"type": "string", "enum": ["place", "prop", "lift", "run"]}, "props": {"$ref": "#/$defs/props"},
+                     "at": {"$ref": "#/$defs/anchor"}, "because": {"type": "string"}}
+    },
+    "op_move": {
+      "type": "object", "additionalProperties": false, "required": ["op", "id", "to", "because"],
+      "properties": {"op": {"const": "move"}, "id": {"type": "string"}, "to": {"$ref": "#/$defs/anchor"}, "because": {"type": "string"}}
+    },
+    "op_nudge": {
+      "type": "object", "additionalProperties": false, "required": ["op", "id", "dir", "amount", "m", "because"],
+      "properties": {"op": {"const": "nudge"}, "id": {"type": "string"}, "dir": {"type": "string"},
+                     "amount": {"type": "string", "enum": ["bit", "some", "lot", "m"]}, "m": {"type": "number"}, "because": {"type": "string"}}
+    },
+    "op_reshape_lift": {
+      "type": "object", "additionalProperties": false, "required": ["op", "id", "end", "to", "because"],
+      "properties": {"op": {"const": "reshape_lift"}, "id": {"type": "string"}, "end": {"type": "string", "enum": ["bottom", "top"]},
+                     "to": {"$ref": "#/$defs/anchor"}, "because": {"type": "string"}}
+    },
+    "op_delete": {
+      "type": "object", "additionalProperties": false, "required": ["op", "id", "because"],
+      "properties": {"op": {"const": "delete"}, "id": {"type": "string"}, "because": {"type": "string"}}
+    },
+    "op_restore": {
+      "type": "object", "additionalProperties": false, "required": ["op", "id", "because"],
+      "properties": {"op": {"const": "restore"}, "id": {"type": "string"}, "because": {"type": "string"}}
+    },
+    "op_revert": {
+      "type": "object", "additionalProperties": false, "required": ["op", "batch", "because"],
+      "properties": {"op": {"const": "revert"}, "batch": {"type": "string", "description": "'prev' for the last edit, or a batch id."}, "because": {"type": "string"}}
+    },
+    "op_note": {
+      "type": "object", "additionalProperties": false, "required": ["op", "tmp", "at", "text", "because"],
+      "properties": {"op": {"const": "note"}, "tmp": {"type": "string"}, "at": {"$ref": "#/$defs/anchor"}, "text": {"type": "string"}, "because": {"type": "string"}}
+    },
+    "op_terrain": {
+      "type": "object", "additionalProperties": false, "required": ["op", "mode", "at", "radius_m", "delta_m", "because"],
+      "properties": {"op": {"const": "terrain"}, "mode": {"type": "string", "enum": ["raise", "lower", "smooth"]}, "at": {"$ref": "#/$defs/anchor"},
+                     "radius_m": {"type": "number"}, "delta_m": {"type": "number"}, "because": {"type": "string"}}
+    },
+    "op_clear_trees": {
+      "type": "object", "additionalProperties": false, "required": ["op", "at", "radius_m", "because"],
+      "properties": {"op": {"const": "clear_trees"}, "at": {"$ref": "#/$defs/anchor"}, "radius_m": {"type": "number"}, "because": {"type": "string"}}
+    }
+  }
+}

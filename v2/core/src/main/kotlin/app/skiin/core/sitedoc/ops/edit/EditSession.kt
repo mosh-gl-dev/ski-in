@@ -1,0 +1,237 @@
+package app.skiin.core.sitedoc.ops.edit
+
+import app.skiin.core.sitedoc.ops.DocCtx
+import app.skiin.core.sitedoc.ops.DocError
+import app.skiin.core.sitedoc.ops.DocHeights
+import app.skiin.core.sitedoc.ops.DocOps
+import app.skiin.core.sitedoc.ops.FoldReport
+import app.skiin.core.sitedoc.ops.JMap
+import app.skiin.core.sitedoc.ops.renderText
+import java.io.File
+import java.util.concurrent.atomic.AtomicLong
+
+/** The doc to draw: base + personal layer, folded. [json] = Render.renderText (what MapStore parses). */
+class FoldedDoc(
+    val json: String,
+    val effective: JMap,
+    /** Applied / reverted / rejected batches and orphans (ops on objects gone from the doc). */
+    val report: FoldReport,
+    /** Lines of the personal file that were skipped. */
+    val broken: List<BrokenLine>,
+    /** The personal file's content hash this fold was made from. */
+    val layerHash: String,
+) {
+    /**
+     * Hebrew notes for the user about skipped lines, whole batches the fold refused (made on another doc rev that no
+     * longer takes them) and orphans, empty when all is well.
+     */
+    val warningsHe: List<String>
+        get() = listOfNotNull(
+            broken.size.takeIf { it > 0 }?.let { EditTexts.brokenLines(it) },
+            report.rejected.count { it.layer == "personal" }.takeIf { it > 0 }?.let { EditTexts.rejected(it) },
+            report.orphans.size.takeIf { it > 0 }?.let { EditTexts.orphans(it) },
+        )
+}
+
+/** accept() / reject() / undo(). */
+sealed class EditStep {
+    abstract val messageHe: String
+
+    /** Stored; [doc] is the new folded doc. [summaryHe] = what changed (for undo: what came back). */
+    class Done(val doc: FoldedDoc, val summaryHe: List<String>, override val messageHe: String) : EditStep()
+
+    /** Nothing stored ([errors] when validation failed, e.g. the layer changed under a pending proposal). */
+    class NotDone(override val messageHe: String, val errors: List<DocError> = emptyList()) : EditStep()
+}
+
+/**
+ * One site's AI edit flow on the phone: say -> request -> validated proposal (diff classes + a Hebrew summary) ->
+ * accept (append to the personal layer, fold, Render.renderText) or reject; undo (a revert batch); the current
+ * folded doc.
+ *
+ * Inputs from the app: [ops] (rules.json, models, ops_schema.json, batch_schema.json from assets/edit), the base doc
+ * tree ([base], assets/maps/<site>.doc.json), its heights grid (assets/maps/<site>.heights.json, HeightsGrid), the
+ * personal file and the client.
+ *
+ * Threading: meant for ONE UI caller. Every method is blocking and must run off the main thread; [say] waits for
+ * the network (at most 3 s + 60 s in all, a watchdog deadline). State changes are synchronized on this object, and
+ * the network wait holds no lock, so [current], [accept], [undo] or [cancel] from another thread are safe and never
+ * wait for the network; the answer of [say] is validated against the layer as it is when the answer arrives. A
+ * newer [say] or a [cancel] supersedes a running one: its call is closed and it returns [EditResult.Cancelled]
+ * without touching the pending proposal.
+ *
+ * [say] never throws: a context value that is not finite is treated as unknown ([EditContext.finite]), and anything
+ * unexpected in building the request or checking the answer is an [EditResult.Invalid] with a Hebrew text.
+ */
+class EditSession(
+    val site: String,
+    private val ops: DocOps,
+    private val base: JMap,
+    private val heights: DocHeights?,
+    val layer: PersonalLayer,
+    private val client: EditClient = EditClient(),
+    private val newBatchId: () -> String = defaultBatchIds(),
+    private val clock: () -> Long = System::currentTimeMillis,
+) {
+    constructor(site: String, ops: DocOps, base: JMap, heights: DocHeights?, dir: File, client: EditClient = EditClient()) :
+        this(site, ops, base, heights, PersonalLayer(File(dir, EditConst.personalFileName(site)), site), client)
+
+    val baseRev: Long = (base["rev"] as? Number)?.toLong() ?: 1L
+
+    private var folded: FoldedDoc? = null
+    private var lastFocus: List<String> = emptyList()
+    private var pendingProposal: EditProposal? = null
+    private var pendingHash: String? = null
+    /** Bumped by every [say] and [cancel]: an answer of an older generation is dropped. Lock-free, see [cancel]. */
+    private val gen = java.util.concurrent.atomic.AtomicLong()
+    private val inflight = java.util.concurrent.atomic.AtomicReference<EditClient.Call?>()
+
+    /** The proposal waiting for accept() / reject(), if any. */
+    val pending: EditProposal? @Synchronized get() = pendingProposal
+
+    /** Base + personal layer, folded (cached by the layer's content; a pushed or changed file is folded again). */
+    @Synchronized
+    fun current(): FoldedDoc {
+        val h = layer.contentHash()
+        folded?.let { if (it.layerHash == h) return it }
+        val ctx = DocCtx(EditConst.SPAN_M_DEFAULT, heights = heights)   // replay uses res: the context does not matter
+        val (eff, rep) = layer.fold(ops, base, ctx)
+        return FoldedDoc(renderText(eff), eff, rep, layer.broken(), h).also { folded = it }
+    }
+
+    /** Hebrew label of an object of the current doc (for ask options). */
+    @Synchronized
+    fun labelOf(id: String): String {
+        @Suppress("UNCHECKED_CAST")
+        val o = (current().effective["objects"] as? Map<String, Map<String, Any?>>)?.get(id)
+        return EditSummary.label(o, id)
+    }
+
+    /**
+     * Sends [text] with [context] and returns the validated outcome. An [EditResult.Applied] becomes the pending
+     * proposal (any older one is dropped); anything else clears it, except [EditResult.Cancelled].
+     *
+     * The text is sent as stored: lone surrogates replaced, stripped as Python strips ([EditClean.say]). The request
+     * carries this phone's focus point (`context.focus_point`, the point of the last turn's focus or null), and the
+     * answer is validated with that same point.
+     */
+    fun say(text: String, context: EditContext): EditResult {
+        val say = EditClean.say(text)
+        if (say.isEmpty()) return EditResult.Noop(EditTexts.EMPTY_SAY)
+        val c = context.finite()
+        val call = EditClient.Call()
+        val my: Long
+        val req: EditRequest
+        synchronized(this) {
+            my = gen.incrementAndGet()
+            inflight.getAndSet(call)?.cancel()                 // a newer request supersedes the running one
+            pendingProposal = null
+            try {
+                val fp = EditContext.focusPoint(ops, current().effective, heights, lastFocus)
+                req = EditRequest(site, baseRev, say, c, newBatchId(), layer.batches(), focusPoint = fp, sendFocusPoint = true)
+            } catch (e: Exception) {
+                inflight.compareAndSet(call, null)
+                return EditResult.Invalid(listOf(DocError("PHONE", null, e.toString())))
+            }
+        }
+        val raw = try { client.send(req, call) } catch (e: Exception) {
+            EditClient.Raw.Failed(EditClient.failure(e, false))
+        }                                                      // no lock held while waiting
+        synchronized(this) {
+            inflight.compareAndSet(call, null)
+            if (my != gen.get() || call.cancelled) return EditResult.Cancelled
+            val r = try {
+                when (raw) {
+                    is EditClient.Raw.Failed -> raw.result
+                    is EditClient.Raw.Answer -> {
+                        val personal = layer.batches()
+                        val eff = current().effective
+                        val ctx = c.docCtxAt(ops, eff, heights, req.focusPoint)
+                        when (val v = EditClient.validate(raw.json, req, ops, base, ctx, clock(), personal)) {
+                            // ask options: only ids of this doc, so the card never offers an object that is not there
+                            is EditResult.Ask -> v.copy(options = v.options.filter { DocOps.objects(eff).containsKey(it) })
+                            else -> v
+                        }
+                    }
+                }
+            } catch (e: Exception) {
+                EditResult.Invalid(listOf(DocError("PHONE", null, e.toString())))
+            }
+            // the harness takes the focus of its last turn as the next focus_point; the phone sends its own, and keeps
+            // the same rule: an answer that applied (whatever happens to it later), else none
+            if (raw is EditClient.Raw.Answer) lastFocus = if (r is EditResult.Applied) r.proposal.focus else emptyList()
+            if (r is EditResult.Applied) {
+                pendingProposal = r.proposal
+                pendingHash = layer.contentHash()
+            }
+            return r
+        }
+    }
+
+    /**
+     * Cancels a running [say] (any thread, the main thread too: no lock, no I/O here): it returns
+     * [EditResult.Cancelled] at once and its connection is closed on the worker side.
+     */
+    fun cancel() {
+        gen.incrementAndGet()
+        inflight.getAndSet(null)?.cancel()
+    }
+
+    /**
+     * Stores the pending proposal. When the personal layer is as it was at validation, the batch the phone resolved
+     * then is appended; when it changed (an undo, a pushed file), the answer's batch is proposed again on the layer
+     * as it is now, with the context it was validated with.
+     */
+    @Synchronized
+    fun accept(): EditStep {
+        val p = pendingProposal ?: return EditStep.NotDone(EditTexts.NO_PENDING)
+        pendingProposal = null
+        val layerNow = layer.batches()
+        val prop = if (layer.contentHash() == pendingHash) p.proposal else ops.propose(base, emptyList(), layerNow, p.raw, p.ctx)
+        if (!prop.ok) return EditStep.NotDone(EditTexts.INVALID, prop.errors)
+        try {
+            layer.append(prop.batch!!)
+        } catch (e: Exception) {
+            return EditStep.NotDone(EditTexts.SAVE_FAILED, listOf(DocError("IO", null, e.toString())))
+        }
+        val summary = EditSummary.lines(ops, prop.prev, prop.effective!!, prop.diff!!, prop.batch)
+        return EditStep.Done(current(), summary, EditTexts.ACCEPTED)
+    }
+
+    /** Drops the pending proposal; nothing is stored. */
+    @Synchronized
+    fun reject(): EditStep {
+        val had = pendingProposal != null
+        pendingProposal = null
+        return if (had) EditStep.Done(current(), emptyList(), EditTexts.REJECTED) else EditStep.NotDone(EditTexts.NO_PENDING)
+    }
+
+    /**
+     * Undo the last stored edit the user can see (PersonalLayer.undoLast: batches the fold refused or that change
+     * nothing are skipped): appends a revert batch (never deletes a line). Clears a pending proposal.
+     */
+    @Synchronized
+    fun undo(): EditStep {
+        pendingProposal = null
+        val ctx = DocCtx(EditConst.SPAN_M_DEFAULT, heights = heights)
+        val meta = linkedMapOf<String, Any?>("device" to EditConst.DEVICE, "seq" to (layer.batches().size + 1).toLong(),
+            "t" to clock(), "via" to "undo")
+        val p = try {
+            layer.undoLast(ops, base, ctx, newBatchId(), meta)
+        } catch (e: Exception) {
+            return EditStep.NotDone(EditTexts.SAVE_FAILED, listOf(DocError("IO", null, e.toString())))
+        } ?: return EditStep.NotDone(EditTexts.NOTHING_TO_UNDO)
+        if (!p.ok) return EditStep.NotDone(EditTexts.NOTHING_TO_UNDO, p.errors)
+        // lastFocus stays: the harness rule is "the focus of the last turn", and an undo is no turn
+        val summary = EditSummary.lines(ops, p.prev, p.effective!!, p.diff!!, p.batch)
+        return EditStep.Done(current(), summary, EditTexts.UNDONE)
+    }
+
+    companion object {
+        /** `p-<ms base36>-<n>`: unique per phone (a batch id mints u: ids and names revert targets, used once). */
+        fun defaultBatchIds(): () -> String {
+            val n = AtomicLong()
+            return { "p-${java.lang.Long.toString(System.currentTimeMillis(), 36)}-${n.incrementAndGet()}" }
+        }
+    }
+}

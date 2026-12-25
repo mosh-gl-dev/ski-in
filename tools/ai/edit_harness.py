@@ -439,6 +439,9 @@ class Session:
         return self.state[site]
 
     def edit(self, req):
+        """req: {site, base_rev, context, say} + optional batch (the batch id to use, so the phone and the server
+        mint the same u: ids), personal (the phone's L3 batches: they replace the server's history of the site)
+        and model / case."""
         site = req.get('site') or '3e67d6a45d39'
         st = self.site(site)
         if req.get('base_rev') not in (None, st['base'].get('rev', 1)):
@@ -446,6 +449,9 @@ class Session:
         say = (req.get('say') or '').strip()
         if not say:
             return 400, {'ok': False, 'error': 'say is empty'}
+        personal = req.get('personal')
+        if isinstance(personal, list):                         # the phone's own L3 layer: it accepts, rejects and
+            st['hist'] = [b for b in personal if isinstance(b, dict)]   # undoes on its side, so it is the truth
         model = MODELS.get(req.get('model') or '', req.get('model') or self.model)
         bid = req.get('batch') or 'srv-%d-%d' % (int(time.time()), len(st['hist']) + 1)
         res = run_turn(self.responder, model, site, st['base'], st['hist'], st['turns'], req.get('context') or {},

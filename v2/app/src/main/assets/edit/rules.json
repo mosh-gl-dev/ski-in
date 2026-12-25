@@ -1,0 +1,118 @@
+{
+  "rules": "sitedoc-rules/1",
+  "note": "Shared by tools/sitedoc/ops.py and the Kotlin DocOps. Everything the JSON schema cannot say (ranges, per-kind whitelists, spatial limits) lives here. Enum values compare case-insensitively and are stored in the spelling given here.",
+
+  "ops_by_kind": {
+    "lift":  ["set", "reshape_lift", "delete", "restore"],
+    "run":   ["set", "delete", "restore"],
+    "seg":   ["set", "delete", "restore"],
+    "place": ["set", "move", "nudge", "delete", "restore"],
+    "prop":  ["set", "move", "nudge", "delete", "restore"],
+    "crowd": ["set", "move", "delete", "restore"],
+    "note":  ["set", "move", "nudge", "delete", "restore"]
+  },
+  "read_only_kinds": ["river", "street", "building", "house", "town", "forest", "terrain"],
+  "add_kinds": ["place", "prop"],
+  "add_not_yet": ["lift", "run"],
+  "not_yet_ops": {"terrain": "phone", "clear_trees": "phone"},
+  "point_kinds": ["place", "prop", "crowd", "note"],
+  "line_kinds": ["lift", "run", "seg"],
+
+  "props_by_kind": {
+    "lift":  ["name", "he", "ref", "lift_kind", "seats", "colour", "state", "station.model", "station.colour"],
+    "run":   ["name", "he", "ref", "grade", "state"],
+    "seg":   ["name", "he", "grade", "state"],
+    "place": ["name", "he", "place_kind", "model", "heading", "scale_m"],
+    "prop":  ["model", "scale_m", "heading"],
+    "crowd": ["n", "w_m", "d_m", "heading", "party"],
+    "note":  ["text"]
+  },
+  "top_level_props": ["name", "he", "ref", "text"],
+  "prop_types": {
+    "name": "text", "he": "text", "ref": "text", "text": "text",
+    "lift_kind": "enum", "seats": "int", "colour": "colour", "state": "enum",
+    "station.model": "enum", "station.colour": "colour",
+    "grade": "enum", "place_kind": "enum", "model": "enum",
+    "heading": "number", "scale_m": "number", "n": "int", "w_m": "number", "d_m": "number", "party": "bool"
+  },
+  "text_max": {"name": 60, "he": 60, "ref": 6, "text": 200},
+  "ranges": {
+    "seats": [1, 200],
+    "heading": [0, 360],
+    "scale_m": [1, 60],
+    "n": [1, 300],
+    "w_m": [2, 100],
+    "d_m": [2, 100],
+    "t": [0, 1],
+    "offset_m": [0, 500],
+    "terrain_radius_m": [150, 800],
+    "terrain_delta_m": [-50, 50],
+    "clear_trees_radius_m": [20, 800]
+  },
+  "enums": {
+    "lift_kind": ["chair", "bubble", "gondola", "big", "tram", "double", "drag", "carpet", "zip"],
+    "state.lift": ["open", "closed", "removed"],
+    "state.run": ["open", "closed"],
+    "state.seg": ["open", "closed"],
+    "grade.run": ["green", "blue", "red", "black", "other"],
+    "grade.seg": ["green", "blue", "red", "black", "other", "link"],
+    "station.model": ["stationBox", "stationHood", "stationShell", "liftStation", "stationGondola", "stationTram", "dragStation"],
+    "place_kind": ["peak", "food", "village", "landmark"],
+    "where": ["point", "bottom", "top", "along", "beside", "between"],
+    "side": ["left", "right"],
+    "dir": ["north", "south", "east", "west", "uphill", "downhill", "screen_left", "screen_right"],
+    "dir_prefix": ["toward:", "away:"],
+    "amount": ["bit", "some", "lot"],
+    "terrain_mode": ["raise", "lower", "smooth"],
+    "end": ["bottom", "top"]
+  },
+  "lift_kind_line_kind": {"chair": 1, "bubble": 2, "gondola": 3, "big": 4, "tram": 5, "double": 6, "drag": 7, "carpet": 8, "zip": 9, "closed": 10},
+  "grade_line_cls": {"blue": 0, "green": 0, "red": 1, "black": 2, "other": 3, "link": 5},
+  "models_file": "app/src/main/assets/planets/models.bin",
+  "models_note": "prop/place 'model' must be a name in models.bin; ops.py reads the list from that file (the Kotlin side from Models).",
+  "palette": {
+    "red": "#d32f2f", "yellow": "#f4c20d", "orange": "#ef6c00", "green": "#2e7d32", "blue": "#1e63c6",
+    "navy": "#1a2a5e", "teal": "#00897b", "purple": "#7b1fa2", "pink": "#e91e63", "brown": "#6d4c41",
+    "black": "#17181b", "white": "#f2f2f0", "grey": "#69727b", "gray": "#69727b", "silver": "#b0b6bb",
+    "gold": "#c9a227"
+  },
+
+  "spatial": {
+    "site_edge_km": 1.0,
+    "move_max_m": 300,
+    "lift_end_move_max_m": 150,
+    "offset_max_m": 500,
+    "lift_len_change_max": 0.30,
+    "lift_ends_min_m": 80,
+    "amount_bit": {"k": 0.03, "min_m": 5, "max_m": 40},
+    "amount_some": 3,
+    "amount_lot": 8,
+    "amount_max_m": 300,
+    "span_m_default": 600,
+    "slope_step_m": 50,
+    "slope_min": 0.01,
+    "beside_default": "bit",
+    "pylons_after_reshape": "regen"
+  },
+  "batch": {"max_ops": 10, "max_revert": 1, "revert_alone": true, "replay_orphan_codes": ["UNKNOWN_ID", "STATE"]},
+
+  "diff_class": {
+    "PROPS_LIVE": ["name", "he", "ref", "colour", "station.colour", "text"],
+    "PROPS_REBUILD": ["lift_kind", "seats", "state", "grade", "station.model", "place_kind", "model", "heading", "scale_m", "n", "w_m", "d_m", "party"],
+    "GEOM": ["at", "line", "sections", "segs"]
+  },
+
+  "errors": {
+    "SCHEMA": "the response does not match ops_schema.json, the batch does not match batch_schema.json, or text has a lone surrogate",
+    "UNKNOWN_ID": "no such object (after aliases), tmp not declared earlier in the batch, revert target missing, or a finger/me/focus_point the context does not have",
+    "KIND_OP": "the object's kind does not take this op (or this anchor)",
+    "PROP": "a prop the kind does not have, or a value of the wrong type or not in the enum",
+    "RANGE": "a number or text length out of range, a lift end too close or its length changed too much",
+    "OUTSIDE_SITE": "a resolved point is outside site r + 1 km",
+    "TOO_FAR": "a move beyond the limit; the harness turns it into an ask",
+    "AMBIGUOUS": "an unstable id not among the finger candidates, or no clear uphill on flat ground",
+    "NOT_YET": "valid, but not applied in this profile (terrain and clear_trees on the phone, adding lifts or runs)",
+    "STATE": "the op does not fit the object's state (restore of a live object, an edit of or an anchor on a deleted one, a revert of a batch reverted already)",
+    "BATCH": "batch limits: more than 10 ops, more than one revert, a revert with other ops, an op on an id deleted earlier in the batch, a tmp name that looks like an id/alias/context word or is used twice, a batch id used already, ask with ops"
+  }
+}

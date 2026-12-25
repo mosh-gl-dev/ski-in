@@ -1,0 +1,111 @@
+package app.skiin.map.edit
+
+import android.content.Context
+import app.skiin.core.sitedoc.SiteDocParser
+import app.skiin.core.sitedoc.ops.DocHeights
+import app.skiin.core.sitedoc.ops.DocJson
+import app.skiin.core.sitedoc.ops.DocOps
+import app.skiin.core.sitedoc.ops.DocRules
+import app.skiin.core.sitedoc.ops.HeightsGrid
+import app.skiin.core.sitedoc.ops.JMap
+import java.io.File
+import java.io.IOException
+import java.security.MessageDigest
+
+/** Where the AI edit reads and writes. An interface, so the model runs in a PC unit test with plain files. */
+interface EditFiles {
+    /** The text of an app asset, or null when the app ships none. */
+    fun asset(path: String): String?
+
+    /** The edited map file MapStore reads instead of the asset when it exists. */
+    fun editedDoc(site: String): File
+
+    /** Folder of the personal layers. */
+    val personalDir: File
+}
+
+/** The phone: app assets, <external files>/maps (as MapStore), filesDir/edits. Call off the main thread. */
+class AndroidEditFiles(context: Context) : EditFiles {
+    private val app = context.applicationContext
+
+    override fun asset(path: String): String? = try {
+        app.assets.open(path).use { it.readBytes().toString(Charsets.UTF_8) }
+    } catch (_: IOException) {
+        null
+    }
+
+    // MapStore: File(app.getExternalFilesDir(null) ?: app.filesDir, "maps")
+    override fun editedDoc(site: String): File =
+        File(File(app.getExternalFilesDir(null) ?: app.filesDir, EditConst.MAPS_DIR), EditConst.docFileName(site))
+
+    override val personalDir: File get() = File(app.filesDir, EditConst.PERSONAL_DIR)
+}
+
+/** The edit engine, or why there is none. */
+sealed class EngineSetup {
+    class Ready(val ops: DocOps) : EngineSetup()
+    class Off(val reasonHe: String, val detail: String = "") : EngineSetup()
+}
+
+/** The base doc the map shows: its tree and a content hash ("a:" asset or "f:<sha1>" of the edited file). */
+class BaseDoc(val tree: JMap, val hash: String)
+
+/** Reading the rules, the base doc and the heights. Blocking: call off the main thread. */
+object EditSetup {
+
+    /** DocOps from assets/edit. rules.json is required; the schemas and model names are used when present. */
+    fun engine(files: EditFiles): EngineSetup {
+        val rulesText = files.asset(EditConst.ASSET_RULES) ?: return EngineSetup.Off(EditTexts.NO_RULES)
+        return try {
+            val rules = DocRules.parse(rulesText)
+            val names = files.asset(EditConst.ASSET_MODELS)?.let { modelNames(it) } ?: emptyList()
+            val opsSchema = files.asset(EditConst.ASSET_OPS_SCHEMA)?.let { DocJson.parseObj(it) }
+            val batchSchema = files.asset(EditConst.ASSET_BATCH_SCHEMA)?.let { DocJson.parseObj(it) }
+            EngineSetup.Ready(DocOps(rules, names, opsSchema, batchSchema))
+        } catch (e: Exception) {
+            EngineSetup.Off(EditTexts.BAD_RULES, e.toString())
+        }
+    }
+
+    /** models.json: {"names": [...]}, a list, or an object whose keys are the names. */
+    fun modelNames(text: String): List<String> = when (val j = DocJson.parse(text)) {
+        is Map<*, *> -> (j["names"] as? List<*>)?.filterIsInstance<String>() ?: j.keys.filterIsInstance<String>()
+        is List<*> -> j.filterIsInstance<String>()
+        else -> emptyList()
+    }
+
+    /** What [base] would read now, as a hash only (cheap enough to poll, as MapStore polls its stamp). */
+    fun baseHash(files: EditFiles, site: String): String {
+        val f = files.editedDoc(site)
+        return if (f.isFile) try { "f:" + sha1(f.readBytes()) } catch (_: IOException) { "a:" } else "a:"
+    }
+
+    /**
+     * The doc MapStore shows: the edited file when it exists and SiteDocParser reads it, else [lastGood] (MapStore
+     * keeps the last good doc on screen), else the asset. Null when there is no asset either.
+     */
+    fun base(files: EditFiles, site: String, lastGood: BaseDoc?): BaseDoc? {
+        val f = files.editedDoc(site)
+        if (f.isFile) {
+            try {
+                val bytes = f.readBytes()
+                val text = bytes.toString(Charsets.UTF_8)
+                SiteDocParser.parse(text)                      // the same gate as MapStore.load
+                return BaseDoc(DocJson.parseObj(text), "f:" + sha1(bytes))
+            } catch (_: Exception) {
+                if (lastGood != null) return lastGood
+            }
+        }
+        val text = files.asset(EditConst.assetDoc(site)) ?: return null
+        return try { BaseDoc(DocJson.parseObj(text), "a:") } catch (_: Exception) { null }
+    }
+
+    /** The site's heights grid, or null (then folding treats the ground as unknown, as context.py without heights). */
+    fun heights(files: EditFiles, site: String): DocHeights? =
+        files.asset(EditConst.assetHeights(site))?.let { try { HeightsGrid.parse(it) } catch (_: Exception) { null } }
+
+    fun personalFile(files: EditFiles, site: String) = File(files.personalDir, EditConst.personalFileName(site))
+
+    private fun sha1(b: ByteArray): String =
+        MessageDigest.getInstance("SHA-1").digest(b).joinToString("") { "%02x".format(it) }
+}

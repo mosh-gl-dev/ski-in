@@ -1,0 +1,392 @@
+package app.skiin.map.edit
+
+import app.skiin.core.sitedoc.SiteDocParser
+import app.skiin.core.sitedoc.ops.DocJson
+import app.skiin.core.sitedoc.ops.JMap
+import app.skiin.core.sitedoc.ops.Pt
+import app.skiin.core.sitedoc.ops.edit.EditClient
+import app.skiin.core.sitedoc.ops.edit.EditTexts as CoreTexts
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
+import org.junit.Before
+import org.junit.Test
+import java.io.File
+import java.net.InetAddress
+import java.net.ServerSocket
+import java.net.Socket
+import java.nio.file.Files
+import java.util.Collections
+import java.util.concurrent.Executors
+
+/**
+ * The microphone's model on the PC: the app's own assets (rules, schemas, the Ischgl doc), a tiny fake edit server
+ * (java.net only: com.sun.net.httpserver is not on an Android unit test's compile class path), a temp folder as the
+ * phone's files.
+ */
+@Suppress("UNCHECKED_CAST")
+class EditMicModelTest {
+    private val site = "3e67d6a45d39"
+    private val assets = File("src/main/assets")
+    private lateinit var dir: File
+    private lateinit var server: MiniServer
+    private val main = Executors.newSingleThreadExecutor().asCoroutineDispatcher()
+    private val scope = CoroutineScope(SupervisorJob() + main)
+    private val docs: MutableList<String> = Collections.synchronizedList(ArrayList())
+
+    private inner class Files0(private val noRules: Boolean = false) : EditFiles {
+        override fun asset(path: String): String? {
+            if (noRules && path == EditConst.ASSET_RULES) return null
+            val f = File(assets, path)
+            return if (f.isFile) f.readText(Charsets.UTF_8) else null
+        }
+        override fun editedDoc(site: String) = File(File(dir, "ext/maps"), "$site.doc.json")
+        override val personalDir: File get() = File(dir, "files/edits")
+    }
+
+    @Before
+    fun setUp() {
+        assumeTrue("app assets", File(assets, EditConst.ASSET_RULES).isFile && File(assets, EditConst.assetDoc(site)).isFile)
+        dir = Files.createTempDirectory("editmic").toFile()
+        server = MiniServer()
+    }
+
+    @After
+    fun tearDown() {
+        if (::server.isInitialized) server.close()
+        scope.cancel()
+        main.close()
+        if (::dir.isInitialized) dir.deleteRecursively()
+    }
+
+    private fun model(files: EditFiles = Files0(), url: String = server.url): EditMicModel =
+        EditMicModel(site, files, EditClient(url, 1_000, 5_000), scope, clock = { 0L }).apply {
+            focus = { Pt(-1308.4, 1259.6) }
+            me = { Pt(-1200.0, 1100.0) }
+            onDoc = { docs.add(it) }
+        }
+
+    private fun onMain(block: () -> Unit) = runBlocking { withContext(main) { block() } }
+    private fun init(m: EditMicModel): Boolean = runBlocking { withContext(main) { m.init() } }
+    private fun watch(m: EditMicModel) = runBlocking { withContext(main) { m.watchOnce() } }
+
+    /** Waits until [ok] holds for the model's ui (the work runs on the fake main thread and on IO). */
+    private fun waitUi(m: EditMicModel, what: String, ok: (MicUi) -> Boolean): MicUi {
+        val t0 = System.currentTimeMillis()
+        while (true) {
+            val u = runBlocking { withContext(main) { m.ui } }
+            if (ok(u)) return u
+            if (System.currentTimeMillis() - t0 > 15_000) throw AssertionError("waiting for $what, ui = $u")
+            Thread.sleep(20)
+        }
+    }
+
+    private fun answer(kind: String, ops: List<Any?> = emptyList(), reply: String = "", ask: JMap? = null, focus: List<String> = emptyList()) =
+        DocJson.stringify(linkedMapOf("ok" to true, "kind" to kind, "model" to "claude-haiku-5-5", "reply_he" to reply, "ask" to ask,
+            "focus" to focus, "batch" to if (kind == "applied") linkedMapOf("v" to 1L, "batch" to "x", "ops" to ops, "res" to emptyList<Any?>()) else null,
+            "errors" to emptyList<Any?>()))
+
+    private fun closeB3() = answer("applied", listOf(linkedMapOf("op" to "set", "id" to "lift:B3",
+        "props" to listOf(linkedMapOf("k" to "state", "v" to "closed")), "because" to "")), "B3 נסגר.", focus = listOf("lift:b3"))
+
+    private fun b3Open(json: String) = SiteDocParser.parse(json).lifts.first { it.id == "lift:b3" }.open
+
+    @Test
+    fun withoutRulesTheMicIsOffWithTheReason() {
+        val m = model(Files0(noRules = true))
+        assertFalse(init(m))
+        assertEquals(MicUi.Off(EditTexts.NO_RULES), m.ui)
+        onMain { m.say("משהו") }                              // nothing is sent, the reason is shown
+        assertEquals(EditTexts.NO_RULES, (m.ui as MicUi.Message).hintHe)
+        onMain { m.dismiss() }
+        assertEquals(MicUi.Off(EditTexts.NO_RULES), m.ui)
+        assertEquals(0, server.requests.size)
+        assertTrue(docs.isEmpty())
+    }
+
+    @Test
+    fun sayAcceptUndoAndTheDocSurvivesARestart() {
+        val m = model()
+        assertTrue(init(m))
+        assertEquals(MicUi.Idle, m.ui)
+        assertTrue("no personal edits: the map's own doc stays", docs.isEmpty())
+
+        server.next = 200 to closeB3()
+        onMain { m.say("הרכבל הזה סגור") }
+        val p = waitUi(m, "a proposal") { it is MicUi.Proposal } as MicUi.Proposal
+        assertEquals("B3 נסגר.", p.replyHe)
+        assertEquals(listOf("B3 Idjochbahn תיסגר"), p.summaryHe)
+        // only site metres and ids went out
+        val sent = DocJson.parseObj(server.requests.last())
+        val ctx = sent["context"] as Map<String, Any?>
+        assertEquals(listOf(-1308L, 1260L), ctx["finger"])
+        assertEquals(listOf(-1200L, 1100L), ctx["me"])
+        assertFalse(server.requests.last().contains("lat"))
+
+        onMain { m.accept() }
+        val saved = waitUi(m, "saved") { it is MicUi.Saved } as MicUi.Saved
+        assertEquals(CoreTexts.ACCEPTED, saved.messageHe)
+        assertTrue(m.undoOpen)
+        assertEquals(1, docs.size)
+        assertFalse(b3Open(docs.last()))
+        val file = File(dir, "files/edits/$site.ops.jsonl")
+        assertTrue(file.isFile)
+
+        onMain { m.undo() }
+        val undone = waitUi(m, "undone") { it is MicUi.Message } as MicUi.Message
+        assertEquals(CoreTexts.UNDONE, undone.textHe)
+        assertFalse(m.undoOpen)
+        assertEquals(2, docs.size)
+        assertTrue(b3Open(docs.last()))
+
+        // close it again and keep it: a new model (an app restart) hands the folded doc over once at start
+        server.next = 200 to closeB3()
+        onMain { m.say("הרכבל הזה סגור") }
+        waitUi(m, "a proposal") { it is MicUi.Proposal }
+        onMain { m.accept() }
+        waitUi(m, "saved") { it is MicUi.Saved }
+        docs.clear()
+        val again = model()
+        assertTrue(init(again))
+        assertEquals(1, docs.size)
+        assertFalse(b3Open(docs.last()))
+        watch(again)
+        assertEquals("nothing changed: not handed over again", 1, docs.size)
+
+        // a pushed personal file (same time, new content) is seen by content
+        val lines = file.readLines(Charsets.UTF_8).filter { it.isNotBlank() }
+        file.writeText(lines.first() + "\n", Charsets.UTF_8)
+        watch(again)
+        assertEquals(2, docs.size)
+        assertFalse(b3Open(docs.last()))
+    }
+
+    @Test
+    fun aChangedBaseFileIsFoldedAgain() {
+        val m = model()
+        assertTrue(init(m))
+        server.next = 200 to closeB3()
+        onMain { m.say("הרכבל הזה סגור") }
+        waitUi(m, "a proposal") { it is MicUi.Proposal }
+        onMain { m.accept() }
+        waitUi(m, "saved") { it is MicUi.Saved }
+        assertEquals(1, docs.size)
+
+        // the PC pushes an edited map: same doc with other spacing, so another hash
+        val f = Files0().editedDoc(site)
+        f.parentFile!!.mkdirs()
+        f.writeText(File(assets, EditConst.assetDoc(site)).readText(Charsets.UTF_8) + "\n", Charsets.UTF_8)
+        watch(m)
+        assertEquals(2, docs.size)
+        assertFalse("the personal edit is folded over the new base", b3Open(docs.last()))
+
+        // a broken pushed file: the last good base stays (as MapStore keeps the last good doc), nothing new is drawn
+        f.writeText("{ not json", Charsets.UTF_8)
+        watch(m)
+        assertEquals(2, docs.size)
+    }
+
+    @Test
+    fun anAskKeepsTheBoxOpenAndAPickSendsTheSameWordsWithTheObjectSelected() {
+        val m = model()
+        assertTrue(init(m))
+        server.next = 200 to answer("ask", reply = "", ask = linkedMapOf("question_he" to "איזה רכבל?", "options" to listOf("lift:b3", "lift:a1")))
+        onMain { m.say("תסגור את הרכבל") }
+        val t = waitUi(m, "an ask") { it is MicUi.Typing } as MicUi.Typing
+        assertEquals("איזה רכבל?", t.askHe)
+        assertEquals(listOf("lift:b3", "lift:a1"), t.options.map { it.id })
+        assertTrue(t.options[0].label.startsWith("B3"))
+
+        server.next = 200 to closeB3()
+        onMain { m.pick(t.options[0]) }
+        waitUi(m, "a proposal") { it is MicUi.Proposal }
+        val sent = DocJson.parseObj(server.requests.last())
+        // the same words with the object named (distinct words: a dry harness would send the same question back)
+        assertEquals(EditTexts.pickSay("תסגור את הרכבל", t.options[0].label), sent["say"])
+        assertTrue((sent["say"] as String).startsWith("תסגור את הרכבל — B3"))
+        assertEquals("lift:b3", (sent["context"] as Map<String, Any?>)["selected"])
+    }
+
+    @Test
+    fun wordsSaidWhileLoadingAreSentWhenReady() {
+        val m = model()
+        server.next = 200 to closeB3()
+        onMain { m.say("הרכבל הזה סגור") }                    // e.g. a speech result delivered right after a recreation
+        assertEquals(MicUi.Thinking("הרכבל הזה סגור"), m.ui)
+        assertTrue(init(m))
+        waitUi(m, "a proposal") { it is MicUi.Proposal }
+        assertEquals(1, server.requests.size)
+    }
+
+    @Test
+    fun cancelFreesTheMicAtOnce() {
+        val m = model()
+        assertTrue(init(m))
+        server.delayMs = 4_000
+        server.next = 200 to closeB3()
+        onMain { m.say("הרכבל הזה סגור") }
+        waitUi(m, "thinking") { it is MicUi.Thinking }
+        Thread.sleep(200)
+        onMain { m.cancel() }
+        server.delayMs = 0
+        server.next = 200 to answer("noop", reply = "כלום.")
+        val t0 = System.currentTimeMillis()
+        onMain { m.say("כלום") }
+        val r = waitUi(m, "noop") { it is MicUi.Message } as MicUi.Message
+        assertEquals("כלום.", r.textHe)
+        assertTrue("the new request waited ${System.currentTimeMillis() - t0} ms for the cancelled one", System.currentTimeMillis() - t0 < 2_500)
+    }
+
+    @Test
+    fun aQuickCancelAfterAcceptKeepsTheAccept() {
+        val m = model()
+        assertTrue(init(m))
+        server.next = 200 to closeB3()
+        onMain { m.say("הרכבל הזה סגור") }
+        waitUi(m, "a proposal") { it is MicUi.Proposal }
+        onMain { m.accept(); m.reject() }                     // a double tap: the reject comes too late
+        waitUi(m, "saved") { it is MicUi.Saved }
+        assertEquals(1, File(dir, "files/edits/$site.ops.jsonl").readLines().count { it.isNotBlank() })
+    }
+
+    @Test
+    fun backClosesCardsOnly() {
+        val m = model()
+        assertTrue(init(m))
+        assertFalse(m.backCloses)
+        onMain { m.openText() }
+        assertTrue(m.backCloses)
+        onMain { m.dismiss() }
+        assertEquals(MicUi.Idle, m.ui)
+        assertFalse(m.backCloses)
+    }
+
+    @Test
+    fun editFoldGivesTheMapLoaderThePersonalEdits() {
+        val m = model()
+        assertTrue(init(m))
+        val text = File(assets, EditConst.assetDoc(site)).readText(Charsets.UTF_8)
+        assertEquals("no personal edits: nothing to fold", null, EditFold.apply(Files0(), site, text))
+        server.next = 200 to closeB3()
+        onMain { m.say("הרכבל הזה סגור") }
+        waitUi(m, "a proposal") { it is MicUi.Proposal }
+        onMain { m.accept() }
+        waitUi(m, "saved") { it is MicUi.Saved }
+        val folded = EditFold.apply(Files0(), site, text)!!
+        assertFalse(b3Open(folded))
+        assertEquals(docs.last(), folded)
+    }
+
+    @Test
+    fun failuresAreShownInHebrew() {
+        val m = model()
+        assertTrue(init(m))
+        server.next = 200 to answer("refused", reply = "")
+        onMain { m.say("תמחק את הנהר") }
+        assertEquals(CoreTexts.REFUSED, (waitUi(m, "refused") { it is MicUi.Message } as MicUi.Message).textHe)
+
+        server.next = 200 to answer("applied", listOf(linkedMapOf("op" to "set", "id" to "lift:b3",
+            "props" to listOf(linkedMapOf("k" to "colour", "v" to "כחול")), "because" to "")))
+        onMain { m.say("כחול") }
+        val inv = waitUi(m, "invalid") { it is MicUi.Message && it.textHe == CoreTexts.INVALID } as MicUi.Message
+        assertTrue(inv.hintHe!!.contains("PROP"))
+
+        server.next = 409 to """{"ok": false}"""
+        onMain { m.say("שוב") }
+        val rev = waitUi(m, "409") { it is MicUi.Message && it.textHe == CoreTexts.REV_MISMATCH } as MicUi.Message
+        assertEquals(EditTexts.REV_HINT, rev.hintHe)
+
+        val port = server.port
+        server.close()
+        val off = model(url = "http://127.0.0.1:$port")
+        assertTrue(init(off))
+        onMain { off.say("הרכבל הזה סגור") }
+        val u = waitUi(off, "unreachable") { it is MicUi.Message } as MicUi.Message
+        assertEquals(EditTexts.UNREACH_TITLE, u.textHe)
+        assertTrue(u.retry)
+        assertNotNull(u.hintHe)
+    }
+
+    @Test
+    fun aCancelledRequestNeverComesBack() {
+        val m = model()
+        assertTrue(init(m))
+        server.delayMs = 800
+        server.next = 200 to closeB3()
+        onMain { m.say("הרכבל הזה סגור") }
+        waitUi(m, "thinking") { it is MicUi.Thinking }
+        onMain { m.cancel() }
+        assertEquals(MicUi.Idle, m.ui)
+        // the next request waits for the cancelled one and gets its own answer
+        server.next = 200 to answer("noop", reply = "אין מה לשנות.")
+        onMain { m.say("כלום") }
+        val r = waitUi(m, "noop") { it is MicUi.Message } as MicUi.Message
+        assertEquals("אין מה לשנות.", r.textHe)
+        Thread.sleep(300)
+        assertEquals(r, m.ui)
+        onMain { m.accept() }                                 // nothing pending: nothing stored
+        Thread.sleep(200)
+        assertFalse(File(dir, "files/edits/$site.ops.jsonl").exists())
+    }
+
+    /** HTTP/1.1 enough for EditClient: one request per connection, Content-Length bodies. */
+    private class MiniServer : AutoCloseable {
+        private val sock = ServerSocket(0, 50, InetAddress.getByName("127.0.0.1"))
+        val port: Int = sock.localPort
+        val url = "http://127.0.0.1:$port"
+        @Volatile var next: Pair<Int, String> = 200 to "{}"
+        @Volatile var delayMs = 0L
+        val requests: MutableList<String> = Collections.synchronizedList(ArrayList())
+        private val thread = Thread {
+            while (!sock.isClosed) {
+                val c = try { sock.accept() } catch (_: Exception) { break }
+                Thread { serve(c) }.start()
+            }
+        }.apply { isDaemon = true; start() }
+
+        private fun serve(c: Socket): Unit = c.use {
+            val input = c.getInputStream()
+            val head = StringBuilder()
+            while (!head.endsWith("\r\n\r\n")) {
+                val b = input.read()
+                if (b < 0) return@use
+                head.append(b.toChar())
+            }
+            val lines = head.lines()
+            val path = lines[0].split(" ")[1]
+            val n = lines.firstOrNull { it.lowercase().startsWith("content-length:") }?.substringAfter(':')?.trim()?.toInt() ?: 0
+            val body = ByteArray(n)
+            var got = 0
+            while (got < n) {
+                val r = input.read(body, got, n - got)
+                if (r < 0) break
+                got += r
+            }
+            val (code, text) = if (path == "/health") 200 to """{"ok": true, "dry": true, "model": "m"}""" else {
+                requests.add(body.toString(Charsets.UTF_8))
+                next
+            }
+            if (delayMs > 0) Thread.sleep(delayMs)
+            val out = text.toByteArray(Charsets.UTF_8)
+            c.getOutputStream().apply {
+                write("HTTP/1.1 $code X\r\nContent-Type: application/json; charset=utf-8\r\nContent-Length: ${out.size}\r\nConnection: close\r\n\r\n".toByteArray())
+                write(out)
+                flush()
+            }
+            Unit
+        }
+
+        override fun close() {
+            sock.close()
+        }
+    }
+}

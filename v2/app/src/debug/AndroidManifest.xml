@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds only: the floating-mic AI edit talks to the PC harness (tools/ai/edit_harness.py serve)
+     through `adb reverse tcp:8787 tcp:8787`, i.e. plain HTTP to 127.0.0.1. Release builds get neither line. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application android:networkSecurityConfig="@xml/network_security_config" />
+</manifest>

@@ -1,0 +1,67 @@
+package app.skiin.core.sitedoc.ops.edit
+
+/**
+ * Constants of the AI map edit (one place, so a later server swap changes one line). The screen side
+ * (app.skiin.map.edit) uses these too until they move to its own config.
+ */
+object EditConst {
+    /**
+     * Where the phone reaches the edit service. Dev transport A: the PC harness
+     * (`python -I -X utf8 tools/ai/edit_harness.py serve --port 8787 [--dry]`) through `adb reverse tcp:8787 tcp:8787`.
+     * Swap this for the real server later; nothing else holds the address.
+     */
+    const val BASE_URL = "http://127.0.0.1:8787"
+
+    const val EDIT_PATH = "/edit"
+    const val HEALTH_PATH = "/health"
+
+    const val CONNECT_TIMEOUT_MS = 3_000
+    /** One turn can take two model calls (a validator retry) with adaptive thinking. */
+    const val READ_TIMEOUT_MS = 60_000
+    /**
+     * GET /health: a short read timeout (the harness is single-threaded: while a turn runs, health waits for it,
+     * and a health check must not hang for a minute).
+     */
+    const val HEALTH_TIMEOUT_MS = 3_000
+    /**
+     * The read timeout counts per read(), so a server or a half-dead tunnel that sends a byte now and then could hold
+     * a call for ever. Every call also has a total deadline (connect + read timeout by default): a watchdog closes the
+     * connection when it passes.
+     */
+    fun totalTimeoutMs(connectMs: Int, readMs: Int): Long = connectMs.toLong() + readMs
+
+    /** The biggest answer body read (bytes). A real answer is a few kB; anything bigger is refused unread. */
+    const val MAX_ANSWER_BYTES = 1 shl 20
+    /** The longest text of the server shown to the user (reply_he, question_he), in code points. */
+    const val REPLY_MAX = 300
+    /** At most this many ask options are shown (only ids of the doc). */
+    const val ASK_OPTIONS_MAX = 6
+    /** A context point further than this from the site origin (metres) is no point (treated as unknown). */
+    const val COORD_MAX_M = 1_000_000.0
+
+    /** batch_schema.json properties (additionalProperties: false): only these keys of a personal line leave the phone. */
+    val BATCH_KEYS = listOf("v", "batch", "site", "base_rev", "device", "seq", "t", "via", "req", "because", "ops", "res")
+    /** batch_schema.json \$defs.res properties. */
+    val RES_KEYS = listOf("id", "u", "at_m", "target")
+
+    /** context.py's default camera span when the screen gives none (rules.json spatial.span_m_default). */
+    const val SPAN_M_DEFAULT = 600.0
+
+    /** The validation profile of the phone (rules.json not_yet_ops: terrain / clear_trees are NOT_YET here). */
+    const val PROFILE = "phone"
+
+    /** Who made a batch (batch_schema device); the phone has no stable device id in the doc yet. */
+    const val DEVICE = "phone"
+
+    /** batch_schema req: the user's words kept with a batch, cut as the harness cuts them. */
+    const val REQ_MAX = 500
+
+    /** context.py: finger candidates within this distance of a line (points use the same radius). */
+    const val CAND_LINE_M = 80.0
+    const val CAND_MAX = 6
+    const val CAND_EXTRA_LIFTS = 4
+    val CAND_KINDS = listOf("lift", "run", "seg", "place", "prop", "crowd", "note")
+
+    /** File name of a site's personal layer inside the folder the app gives. */
+    fun personalFileName(site: String) = "$site.personal.jsonl"
+}

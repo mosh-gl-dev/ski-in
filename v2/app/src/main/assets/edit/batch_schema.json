@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "skiin:sitedoc-batch/1",
+  "title": "Ski-In map edit: the stored batch envelope",
+  "description": "Stored, synced and replayed. ops are kept as received (the dense form of ops_schema.json, or the sparse hand form of docs/MAPDOC-PLAN.md); res[i] is what the phone resolved for ops[i], so a replay never re-resolves.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "v",
+    "batch",
+    "site",
+    "base_rev",
+    "ops"
+  ],
+  "properties": {
+    "v": {
+      "const": 1
+    },
+    "batch": {
+      "type": "string"
+    },
+    "site": {
+      "type": "string"
+    },
+    "base_rev": {
+      "type": "integer"
+    },
+    "device": {
+      "type": "string"
+    },
+    "seq": {
+      "type": "integer"
+    },
+    "t": {
+      "type": "integer"
+    },
+    "via": {
+      "type": "string"
+    },
+    "req": {
+      "type": "string"
+    },
+    "because": {
+      "type": "string"
+    },
+    "ops": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "res": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "null"
+          },
+          {
+            "$ref": "#/$defs/res"
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "res": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Canonical id after aliases and tmp names."
+        },
+        "u": {
+          "type": "string",
+          "description": "The u: id minted for a tmp name."
+        },
+        "at_m": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "description": "Resolved point [e, n], site metres."
+        },
+        "target": {
+          "type": "string",
+          "description": "The batch a revert undoes."
+        }
+      }
+    }
+  }
+}

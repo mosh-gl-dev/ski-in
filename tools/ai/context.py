@@ -2,7 +2,8 @@
 
 A fixture is what the phone would send, in site metres:
     {"heading_deg": 0, "span_m": 600, "center": [e, n], "finger": [e, n], "me": [e, n],
-     "selected": "lift:b3", "riding": null, "visible": [ids] (optional, else computed), "profile": "phone"}
+     "selected": "lift:b3", "riding": null, "visible": [ids] (optional, else computed), "profile": "phone",
+     "focus_point": [e, n] | null (optional: the phone's focus point; else the focus of the last turn)}
 "finger_ll" / "me_ll" / "center_ll" ([lat, lon]) are converted to site metres here and the GPS is dropped:
 positions only ever leave as site metres and ids.
 
@@ -143,11 +144,17 @@ def build(site, doc, fixture, turns=(), H='load'):
     turns = list(turns)[-MAX_TURNS:]
     focus = (turns[-1].get('focus') or []) if turns else []
     focus_point = None
-    for f in focus:
-        o = doc['objects'].get(f)
-        if o is not None and alive(o):
-            focus_point = [ops.rnd(v) for v in ops.obj_point(o, H)]
-            break
+    if 'focus_point' in fx:                                   # the phone's own focus point (or null) wins: it knows
+        fp = fx['focus_point']                                # about its undos, rejects and restarts, the turns do not
+        if isinstance(fp, list) and len(fp) >= 2 and all(isinstance(v, (int, float)) and not isinstance(v, bool)
+                                                         and math.isfinite(v) for v in fp[:2]):
+            focus_point = [ops.rnd(float(v)) for v in fp[:2]]
+    else:
+        for f in focus:
+            o = doc['objects'].get(f)
+            if o is not None and alive(o):
+                focus_point = [ops.rnd(v) for v in ops.obj_point(o, H)]
+                break
     first = [fx.get('selected'), fx.get('riding')] + [c[1] for c in fc]
     vis = visible_ids(doc, fx, H, first)
     L = ['CONTEXT (this turn)',
