@@ -15,7 +15,7 @@ a{color:#5CC6FA;text-decoration:none}a:hover{color:#CFEBFF}
 button{font-family:inherit;cursor:pointer}
 </style>
 </helmet>
-<div dir="rtl" style="width: 390px; height: 1359px; box-sizing: border-box; position: relative; overflow: hidden; background: #0A1120; color: #EAF0FA; font-family: Heebo, 'Noto Sans Hebrew', Arial, sans-serif; padding: 52px 16px 24px; display: flex; flex-direction: column; gap: 12px">
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #0A1120; color: #EAF0FA; font-family: Heebo, 'Noto Sans Hebrew', Arial, sans-serif; padding: 52px 16px 0; display: flex; flex-direction: column; gap: 8px">
 
   <!-- top bar -->
   <div style="display: flex; align-items: center; gap: 12px; height: 44px; flex: none">
@@ -26,20 +26,20 @@ button{font-family:inherit;cursor:pointer}
   </div>
 
   <!-- from / to -->
-  <div style="flex: none; height: 114px; box-sizing: border-box; border-radius: 18px; border: 1px solid #1E2A45; background: #121B2E; padding: 4px 14px 3px 8px; display: flex; align-items: center; gap: 8px">
+  <div style="flex: none; height: 92px; box-sizing: border-box; border-radius: 18px; border: 1px solid #1E2A45; background: #121B2E; padding: 0 14px 0 8px; display: flex; align-items: center; gap: 8px">
     <div style="width: 22px; flex: none; display: flex; flex-direction: column; gap: 1px; font-size: 13px; font-weight: 700; color: #93A3BF">
-      <div style="height: 52px; display: flex; align-items: center">מ</div>
-      <div style="height: 52px; display: flex; align-items: center">אל</div>
+      <div style="height: 44px; display: flex; align-items: center">מ</div>
+      <div style="height: 44px; display: flex; align-items: center">אל</div>
     </div>
     <div style="flex: 1; min-width: 0; display: flex; flex-direction: {{ fieldsDir }}">
-      <button aria-label="המיקום שלי, שינוי נקודה" style="height: 52px; padding: 0; border: 0; background: transparent; color: #EAF0FA; display: flex; align-items: center; gap: 10px; text-align: right; font-size: 16px; font-weight: 700">
+      <button aria-label="המיקום שלי, שינוי נקודה" style="height: 44px; padding: 0; border: 0; background: transparent; color: #EAF0FA; display: flex; align-items: center; gap: 10px; text-align: right; font-size: 16px; font-weight: 700">
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9" fill="#5CC6FA" fill-opacity=".3"/><circle cx="12" cy="12" r="4.500" fill="#5CC6FA" stroke="#FFFFFF" stroke-width="1.500"/></svg>
-        <div>המיקום שלי</div>
+        <span>המיקום שלי</span>
       </button>
       <div style="height: 1px; background: #1E2A45"></div>
-      <button aria-label="מסעדת Pardorama, שינוי נקודה" style="height: 52px; padding: 0; border: 0; background: transparent; color: #EAF0FA; display: flex; align-items: center; gap: 10px; text-align: right; font-size: 16px; font-weight: 700">
+      <button aria-label="מסעדת Pardorama, שינוי נקודה" style="height: 44px; padding: 0; border: 0; background: transparent; color: #EAF0FA; display: flex; align-items: center; gap: 10px; text-align: right; font-size: 16px; font-weight: 700">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFB84D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 21s-6.500-5.600-6.500-11a6.500 6.500 0 0 1 13 0c0 5.400-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/></svg>
-        <div>מסעדת Pardorama</div>
+        <span>מסעדת Pardorama</span>
       </button>
     </div>
     <button onClick="{{ swap }}" aria-label="החלף בין המוצא ליעד" style="width: 48px; height: 48px; flex: none; border-radius: 50%; padding: 0; border: 1px solid #2C3B5E; background: #1A2640; color: #5CC6FA; display: flex; align-items: center; justify-content: center">
@@ -48,191 +48,243 @@ button{font-family:inherit;cursor:pointer}
   </div>
 
   <!-- quick destinations -->
-  <div style="flex: none; display: flex; flex-direction: column; gap: 8px">
-    <div style="display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px">
-      <button style="height: 44px; border-radius: 22px; padding: 0; border: 1px solid #2C3B5E; background: #121B2E; color: #EAF0FA; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13.5px; font-weight: 500; white-space: nowrap">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5CC6FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6"/><path d="M16 4.600a3.500 3.500 0 0 1 0 6.800M18 14.300c2.100.8 3.500 2.700 3.500 5.700"/></svg>
-        <div>חבר מהקבוצה</div>
-      </button>
-      <button aria-pressed="true" style="height: 44px; border-radius: 22px; padding: 0; border: 1px solid #5CC6FA; background: #123A5B; color: #CFEBFF; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13.5px; font-weight: 700; white-space: nowrap">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 3c-2 1.500-3 4-3 7h3zM17 10v11"/></svg>
-        <div>מסעדה</div>
-      </button>
-      <button style="height: 44px; border-radius: 22px; padding: 0; border: 1px solid #2C3B5E; background: #121B2E; color: #EAF0FA; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13.5px; font-weight: 500; white-space: nowrap">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFB84D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l18-3M12 4.500V9"/><rect x="6" y="9" width="12" height="10" rx="2.500"/><path d="M6 14h12"/></svg>
-        <div>רכבל</div>
-      </button>
-    </div>
-    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
-      <button style="height: 44px; border-radius: 22px; padding: 0; border: 1px solid #2C3B5E; background: #121B2E; color: #EAF0FA; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13.5px; font-weight: 500; white-space: nowrap">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5CC6FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.500" cy="5" r="2"/><path d="M7.500 9v12M4.500 13l3-4 3 4"/><circle cx="16.500" cy="5" r="2"/><path d="M14 9h5l1 7h-7zM15.300 16v5M17.700 16v5"/></svg>
-        <div>שירותים</div>
-      </button>
-      <button style="height: 44px; border-radius: 22px; padding: 0; border: 1px solid #2C3B5E; background: #121B2E; color: #EAF0FA; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13.5px; font-weight: 500; white-space: nowrap">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5CC6FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="2"/></svg>
-        <div>חזרה למלון</div>
-      </button>
-    </div>
+  <div role="group" aria-label="יעדים מהירים" style="flex: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
+    <button style="height: 48px; border-radius: 16px; padding: 0; border: 1px solid #2C3B5E; background: #121B2E; color: #EAF0FA; font-weight: 500; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12.5px; white-space: nowrap">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5CC6FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6"/><path d="M16 4.600a3.500 3.500 0 0 1 0 6.800M18 14.300c2.100.8 3.500 2.700 3.500 5.700"/></svg>
+      <span style="line-height: 16px">חבר</span>
+    </button>
+    <button aria-pressed="true" style="height: 48px; border-radius: 16px; padding: 0; border: 1px solid #5CC6FA; background: #123A5B; color: #CFEBFF; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12.5px; white-space: nowrap">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 3c-2 1.500-3 4-3 7h3zM17 10v11"/></svg>
+      <span style="line-height: 16px">מסעדה</span>
+    </button>
+    <button style="height: 48px; border-radius: 16px; padding: 0; border: 1px solid #2C3B5E; background: #121B2E; color: #EAF0FA; font-weight: 500; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12.5px; white-space: nowrap">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFB84D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l18-3M12 4.500V9"/><rect x="6" y="9" width="12" height="10" rx="2.500"/><path d="M6 14h12"/></svg>
+      <span style="line-height: 16px">רכבל</span>
+    </button>
+    <button style="height: 48px; border-radius: 16px; padding: 0; border: 1px solid #2C3B5E; background: #121B2E; color: #EAF0FA; font-weight: 500; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12.5px; white-space: nowrap">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5CC6FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.500" cy="5" r="2"/><path d="M7.500 9v12M4.500 13l3-4 3 4"/><circle cx="16.500" cy="5" r="2"/><path d="M14 9h5l1 7h-7zM15.300 16v5M17.700 16v5"/></svg>
+      <span style="line-height: 16px">שירותים</span>
+    </button>
+    <button style="height: 48px; border-radius: 16px; padding: 0; border: 1px solid #2C3B5E; background: #121B2E; color: #EAF0FA; font-weight: 500; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12.5px; white-space: nowrap">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5CC6FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="2"/></svg>
+      <span style="line-height: 16px">למלון</span>
+    </button>
   </div>
 
   <!-- level preference -->
-  <div role="group" aria-label="רמת המסלולים" style="flex: none; height: 52px; box-sizing: border-box; border-radius: 26px; border: 1px solid #1E2A45; background: #121B2E; padding: 3px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px">
+  <div role="group" aria-label="רמת המסלולים" style="flex: none; height: 50px; box-sizing: border-box; border-radius: 25px; border: 1px solid #1E2A45; background: #121B2E; padding: 2px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px">
     <button onClick="{{ pickBlue }}" aria-pressed="{{ seg.blue.on }}" style="height: 44px; border: 0; border-radius: 22px; padding: 0; background: {{ seg.blue.bg }}; color: {{ seg.blue.fg }}; font-size: 14px; font-weight: {{ seg.blue.w }}; display: flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap">
-      <div style="width: 10px; height: 10px; border-radius: 50%; background: #226EDB"></div>
-      <div>רק כחולים</div>
+      <span style="width: 10px; height: 10px; border-radius: 50%; box-sizing: border-box; background: #226EDB"></span>
+      <span>רק כחולים</span>
     </button>
     <button onClick="{{ pickRed }}" aria-pressed="{{ seg.red.on }}" style="height: 44px; border: 0; border-radius: 22px; padding: 0; background: {{ seg.red.bg }}; color: {{ seg.red.fg }}; font-size: 14px; font-weight: {{ seg.red.w }}; display: flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap">
-      <div style="width: 10px; height: 10px; border-radius: 50%; background: #DC2F38"></div>
-      <div>עד אדום</div>
+      <span style="width: 10px; height: 10px; border-radius: 50%; box-sizing: border-box; background: #DC2F38"></span>
+      <span>עד אדום</span>
     </button>
     <button onClick="{{ pickAll }}" aria-pressed="{{ seg.all.on }}" style="height: 44px; border: 0; border-radius: 22px; padding: 0; background: {{ seg.all.bg }}; color: {{ seg.all.fg }}; font-size: 14px; font-weight: {{ seg.all.w }}; display: flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap">
-      <div style="width: 10px; height: 10px; border-radius: 50%; box-sizing: border-box; background: #0A0A0A; border: 1px solid #EAF0FA"></div>
-      <div>הכול</div>
+      <span style="width: 10px; height: 10px; border-radius: 50%; box-sizing: border-box; background: #0A0A0A; border: 1.5px solid #EAF0FA"></span>
+      <span>הכול</span>
     </button>
   </div>
 
-  <!-- route A: the easiest, recommended; the same route the guidance screen shows -->
-  <button onClick="{{ pickA }}" aria-pressed="{{ a.on }}" style="flex: none; border: 2px solid {{ a.bd }}; background: {{ a.bg }}; opacity: {{ a.op }}; border-radius: 18px; padding: 12px; color: #EAF0FA; display: flex; flex-direction: column; align-items: stretch; gap: 8px; text-align: right">
-    <div style="display: flex; align-items: center; justify-content: space-between; height: 30px">
-      <div style="display: flex; align-items: center; gap: 8px">
-        <div style="font-size: 17px; font-weight: 800">הכי קל</div>
-        <div style="height: 22px; padding: 0 9px; border-radius: 11px; background: #123A5B; color: #CFEBFF; font-size: 12px; font-weight: 700; line-height: 22px">מומלץ</div>
+  <!-- route A: the easiest, recommended; the same route the guidance screen shows. The selected route is open: its legs and its profile sit inside its card -->
+  <div style="position: relative; flex: none; box-sizing: border-box; border: 2px solid {{ a.bd }}; background: {{ a.bg }}; border-radius: 18px; padding: 8px 10px; color: #EAF0FA; display: flex; flex-direction: column; gap: 6px">
+    <button onClick="{{ pickA }}" aria-pressed="{{ a.on }}" aria-disabled="{{ a.off }}" aria-label="בחר במסלול הכי קל" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; padding: 0; background: transparent; border-radius: 16px"></button>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <div style="display: flex; align-items: center; justify-content: space-between; height: 26px">
+        <div style="display: flex; align-items: center; gap: 8px">
+          <div style="font-size: 17px; font-weight: 800; white-space: nowrap">הכי קל</div>
+          <sc-if value="{{ notBlueOnly }}" hint-placeholder-val="{{ true }}"><div style="height: 24px; flex: none; padding: 0 9px; border-radius: 12px; background: #123A5B; color: #CFEBFF; font-weight: 700; font-size: 12.5px; display: flex; align-items: center; gap: 5px; white-space: nowrap"><div>מומלץ</div></div></sc-if>
+          <sc-if value="{{ blueOnly }}" hint-placeholder-val="{{ false }}"><div style="height: 24px; flex: none; padding: 0 9px; border-radius: 12px; background: #3A2D12; color: #FFC24A; font-weight: 500; font-size: 12.5px; display: flex; align-items: center; gap: 5px; white-space: nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></svg><div>אין דרך שכולה כחולה</div></div></sc-if>
+          <sc-if value="{{ a.busyChip }}" hint-placeholder-val="{{ false }}"><div style="height: 24px; flex: none; padding: 0 9px; border-radius: 12px; background: #3A2D12; color: #FFC24A; font-weight: 500; font-size: 12.5px; display: flex; align-items: center; gap: 5px; white-space: nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></svg><div>רכבל C1 עמוס</div></div></sc-if>
+        </div>
+        <div style="font-size: 22px; font-weight: 900; line-height: 26px; white-space: nowrap; color: {{ a.mc }}">{{ a.mins }} דק׳</div>
       </div>
-      <div style="font-size: 24px; font-weight: 900; line-height: 30px">37 דק׳</div>
-    </div>
-    <div style="display: flex; align-items: center; gap: 12px; height: 22px; font-size: 14px; font-weight: 500; line-height: 22px; white-space: nowrap">
-      <div>הגעה ב־11:42</div>
-      <div style="display: flex; align-items: center; gap: 4px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FAB02E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg><div>2 רכבלים</div></div>
-      <div style="display: flex; align-items: center; gap: 5px"><div style="width: 12px; height: 12px; border-radius: 50%; box-sizing: border-box; background: #DC2F38; border: 1.5px solid #FFFFFF"></div><div>עד אדום</div></div>
-    </div>
-    <div role="img" aria-label="קטעי המסלול לפי הסדר: מסלול כחול 4 למטה, רכבל B2 למעלה, מסלול אדום 11 למטה, מסלול כחול 7 למטה, רכבל C1 למעלה, מסלול כחול 22 למטה" style="display: flex; gap: 3px; height: 82px">
-      <sc-for list="{{ legsA }}" as="s" hint-placeholder-count="6">
-        <div style="width: 52px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 2px">
-          <div style="height: 62px; display: flex; flex-direction: {{ s.dir }}; align-items: center; justify-content: center; gap: 2px">
-            <div dir="ltr" style="width: 40px; height: 40px; box-sizing: border-box; border-radius: {{ s.rad }}; background: {{ s.c }}; border: 2px solid {{ s.edge }}; color: {{ s.fg }}; font-size: {{ s.fs }}; font-weight: 900; display: flex; align-items: center; justify-content: center">{{ s.code }}</div>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{ s.ac }}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ s.arrow }}"/></svg>
-          </div>
-          <div style="font-size: 12.5px; font-weight: 700; line-height: 18px; white-space: nowrap; display: flex; gap: 3px">
-            <div>{{ s.len }}</div>
-            <sc-if value="{{ s.ski }}" hint-placeholder-val="{{ true }}"><div>ק״מ</div></sc-if>
-            <sc-if value="{{ s.lift }}" hint-placeholder-val="{{ false }}"><div>דק׳</div></sc-if>
-          </div>
-        </div>
-      </sc-for>
-    </div>
-    <div style="display: flex; gap: 6px; height: 28px">
-      <div style="height: 28px; padding: 0 10px; border-radius: 14px; background: #3A2D12; color: #FFC24A; font-size: 12.5px; font-weight: 500; display: flex; align-items: center; gap: 6px; white-space: nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></svg>
-        <sc-if value="{{ notBlueOnly }}" hint-placeholder-val="{{ true }}"><div>מסלול 11 אדום, 1.4 ק״מ</div></sc-if>
-        <sc-if value="{{ blueOnly }}" hint-placeholder-val="{{ false }}"><div>אין דרך שכולה כחולה · רק מסלול 11 אדום</div></sc-if>
+      <div style="display: flex; align-items: center; gap: 12px; height: 20px; font-size: 13.5px; font-weight: 500; line-height: 20px; white-space: nowrap">
+        <div>הגעה ב־{{ a.eta }}</div>
+        <div style="display: flex; align-items: center; gap: 4px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FAB02E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg><div>2 רכבלים</div></div>
+        <div style="display: flex; align-items: center; gap: 5px"><div style="width: 12px; height: 12px; border-radius: 50%; box-sizing: border-box; background: #DC2F38; border: 1.5px solid #FFFFFF"></div><div>הכי קשה: אדום</div></div>
       </div>
-      <sc-if value="{{ notBlueOnly }}" hint-placeholder-val="{{ true }}"><div style="height: 28px; padding: 0 10px; border-radius: 14px; background: #3A2D12; color: #FFC24A; font-size: 12.5px; font-weight: 500; display: flex; align-items: center; gap: 6px; white-space: nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></svg><div>רכבל C1 עמוס עכשיו</div></div></sc-if>
     </div>
-  </button>
-
-  <!-- route B: fastest -->
-  <button onClick="{{ pickB }}" aria-pressed="{{ b.on }}" aria-disabled="{{ b.off }}" style="flex: none; border: 2px solid {{ b.bd }}; background: {{ b.bg }}; opacity: {{ b.op }}; border-radius: 18px; padding: 12px; color: #EAF0FA; display: flex; flex-direction: column; align-items: stretch; gap: 8px; text-align: right">
-    <div style="display: flex; align-items: center; justify-content: space-between; height: 30px">
-      <div style="font-size: 17px; font-weight: 800">הכי מהיר</div>
-      <div style="font-size: 24px; font-weight: 900; line-height: 30px">29 דק׳</div>
-    </div>
-    <div style="display: flex; align-items: center; gap: 12px; height: 22px; font-size: 14px; font-weight: 500; line-height: 22px; white-space: nowrap">
-      <div>הגעה ב־11:34</div>
-      <div style="display: flex; align-items: center; gap: 4px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FAB02E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg><div>2 רכבלים</div></div>
-      <div style="display: flex; align-items: center; gap: 5px"><div style="width: 12px; height: 12px; border-radius: 50%; box-sizing: border-box; background: #DC2F38; border: 1.5px solid #FFFFFF"></div><div>עד אדום</div></div>
-    </div>
-    <div role="img" aria-label="קטעי המסלול לפי הסדר: מסלול אדום 5 למטה, רכבל A3 למעלה, רכבל D1 למעלה, מסלול אדום 21 למטה" style="display: flex; gap: 3px; height: 82px">
-      <sc-for list="{{ legsB }}" as="s" hint-placeholder-count="4">
-        <div style="width: 52px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 2px">
-          <div style="height: 62px; display: flex; flex-direction: {{ s.dir }}; align-items: center; justify-content: center; gap: 2px">
-            <div dir="ltr" style="width: 40px; height: 40px; box-sizing: border-box; border-radius: {{ s.rad }}; background: {{ s.c }}; border: 2px solid {{ s.edge }}; color: {{ s.fg }}; font-size: {{ s.fs }}; font-weight: 900; display: flex; align-items: center; justify-content: center">{{ s.code }}</div>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{ s.ac }}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ s.arrow }}"/></svg>
+    <sc-if value="{{ a.open }}" hint-placeholder-val="{{ true }}">
+      <!-- every leg in order: round sign and arrow down = piste, square sign and arrow up = lift; minutes, and the level in a word -->
+      <div role="list" aria-label="קטעי המסלול לפי הסדר" style="display: flex; gap: 3px; height: 91px">
+        <sc-for list="{{ legsA }}" as="s" hint-placeholder-count="6">
+          <div role="listitem" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center">
+            <div style="height: 58px; display: flex; flex-direction: {{ s.dir }}; align-items: center; justify-content: center; gap: 1px">
+              <div dir="ltr" style="width: 38px; height: 38px; box-sizing: border-box; border-radius: {{ s.rad }}; background: {{ s.c }}; border: {{ s.bw }} solid {{ s.edge }}; color: {{ s.fg }}; font-size: {{ s.fs }}; font-weight: 900; display: flex; align-items: center; justify-content: center">{{ s.code }}</div>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="{{ s.ac }}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ s.arrow }}"/></svg>
+            </div>
+            <div style="font-size: 13.5px; font-weight: 800; line-height: 17px; white-space: nowrap">{{ s.min }} דק׳</div>
+            <div style="height: 16px; font-size: 12.5px; font-weight: 700; line-height: 16px; white-space: nowrap; color: {{ s.wc }}; display: flex; gap: 3px">
+              <sc-if value="{{ s.blue }}" hint-placeholder-val="{{ true }}"><div>כחול</div></sc-if>
+              <sc-if value="{{ s.red }}" hint-placeholder-val="{{ false }}"><div>אדום</div></sc-if>
+              <sc-if value="{{ s.black }}" hint-placeholder-val="{{ false }}"><div>שחור</div></sc-if>
+              <sc-if value="{{ s.plain }}" hint-placeholder-val="{{ false }}"><div>רכבל</div></sc-if>
+              <sc-if value="{{ s.busy }}" hint-placeholder-val="{{ false }}"><div dir="ltr">+{{ s.q }}</div><div>תור</div></sc-if>
+            </div>
           </div>
-          <div style="font-size: 12.5px; font-weight: 700; line-height: 18px; white-space: nowrap; display: flex; gap: 3px">
-            <div>{{ s.len }}</div>
-            <sc-if value="{{ s.ski }}" hint-placeholder-val="{{ true }}"><div>ק״מ</div></sc-if>
-            <sc-if value="{{ s.lift }}" hint-placeholder-val="{{ false }}"><div>דק׳</div></sc-if>
-          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; height: 24px"><div style="height: 24px; flex: none; padding: 0 9px; border-radius: 12px; background: #3A2D12; color: #FFC24A; font-weight: 500; font-size: 12.5px; display: flex; align-items: center; gap: 5px; white-space: nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></svg><div>רכבל C1 עמוס · תור של כ־8 דק׳, כלול בזמן</div></div></div>
+      <!-- ups and downs of this route, one column under each leg, in the colours of the legs -->
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <svg width="334" height="60" viewBox="0 0 334 60" role="img" aria-label="פרופיל הגובה של המסלול, מימין לשמאל: איפה יורדים ואיפה עולים" style="display: block" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="{{ profA.area }}" fill="#233253"/>
+          <path d="{{ profA.guides }}" stroke="#2C3B5E" stroke-width="1" stroke-dasharray="2 4"/>
+          <path d="{{ profA.s1.d }}" stroke="{{ profA.s1.k }}" stroke-width="{{ profA.s1.kw }}"/><path d="{{ profA.s1.d }}" stroke="{{ profA.s1.c }}" stroke-width="4.5"/>
+          <path d="{{ profA.s2.d }}" stroke="{{ profA.s2.k }}" stroke-width="{{ profA.s2.kw }}"/><path d="{{ profA.s2.d }}" stroke="{{ profA.s2.c }}" stroke-width="4.5"/>
+          <path d="{{ profA.s3.d }}" stroke="{{ profA.s3.k }}" stroke-width="{{ profA.s3.kw }}"/><path d="{{ profA.s3.d }}" stroke="{{ profA.s3.c }}" stroke-width="4.5"/>
+          <path d="{{ profA.s4.d }}" stroke="{{ profA.s4.k }}" stroke-width="{{ profA.s4.kw }}"/><path d="{{ profA.s4.d }}" stroke="{{ profA.s4.c }}" stroke-width="4.5"/>
+          <path d="{{ profA.s5.d }}" stroke="{{ profA.s5.k }}" stroke-width="{{ profA.s5.kw }}"/><path d="{{ profA.s5.d }}" stroke="{{ profA.s5.c }}" stroke-width="4.5"/>
+          <path d="{{ profA.s6.d }}" stroke="{{ profA.s6.k }}" stroke-width="{{ profA.s6.kw }}"/><path d="{{ profA.s6.d }}" stroke="{{ profA.s6.c }}" stroke-width="4.5"/>
+          <path d="{{ profA.joints }}" fill="#FFFFFF" stroke="#0A1120" stroke-width="1.5"/>
+          <circle cx="328" cy="{{ profA.sy }}" r="5" fill="#5CC6FA" stroke="#FFFFFF" stroke-width="2"/>
+          <circle cx="6" cy="{{ profA.ey }}" r="5" fill="#FFB84D" stroke="#0A1120" stroke-width="1.5"/>
+        </svg>
+        <div style="display: flex; justify-content: space-between; height: 16px; font-size: 12.5px; line-height: 16px; color: #93A3BF; white-space: nowrap">
+          <div>עכשיו · 2,320 מ׳</div>
+          <div>שיא {{ profA.peak }} מ׳</div>
+          <div>היעד · 2,620 מ׳</div>
         </div>
-      </sc-for>
-    </div>
-    <div style="display: flex; gap: 6px; height: 28px">
-      <div style="height: 28px; padding: 0 10px; border-radius: 14px; background: #3A2D12; color: #FFC24A; font-size: 12.5px; font-weight: 500; display: flex; align-items: center; gap: 6px; white-space: nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><div>רכבל D1 נסגר ב-[שעה]</div></div>
-      <sc-if value="{{ b.over }}" hint-placeholder-val="{{ false }}">
-        <div style="height: 28px; padding: 0 10px; border-radius: 14px; background: #3D1B22; color: #FF6B6B; font-size: 12.5px; font-weight: 700; display: flex; align-items: center; white-space: nowrap">מעל הרמה שבחרת</div>
-      </sc-if>
-    </div>
-  </button>
-
-  <!-- route C: fewest lifts -->
-  <button onClick="{{ pickC }}" aria-pressed="{{ c.on }}" aria-disabled="{{ c.off }}" style="flex: none; border: 2px solid {{ c.bd }}; background: {{ c.bg }}; opacity: {{ c.op }}; border-radius: 18px; padding: 12px; color: #EAF0FA; display: flex; flex-direction: column; align-items: stretch; gap: 8px; text-align: right">
-    <div style="display: flex; align-items: center; justify-content: space-between; height: 30px">
-      <div style="font-size: 17px; font-weight: 800">הכי פחות רכבלים</div>
-      <div style="font-size: 24px; font-weight: 900; line-height: 30px">44 דק׳</div>
-    </div>
-    <div style="display: flex; align-items: center; gap: 12px; height: 22px; font-size: 14px; font-weight: 500; line-height: 22px; white-space: nowrap">
-      <div>הגעה ב־11:49</div>
-      <div style="display: flex; align-items: center; gap: 4px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FAB02E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg><div>רכבל אחד</div></div>
-      <div style="display: flex; align-items: center; gap: 5px"><div style="width: 12px; height: 12px; border-radius: 50%; box-sizing: border-box; background: #0A0A0A; border: 1.5px solid #EAF0FA"></div><div>שחור</div></div>
-    </div>
-    <div role="img" aria-label="קטעי המסלול לפי הסדר: מסלול כחול 4 למטה, מסלול שחור 16 למטה, רכבל E4 למעלה, מסלול כחול 23 למטה" style="display: flex; gap: 3px; height: 82px">
-      <sc-for list="{{ legsC }}" as="s" hint-placeholder-count="4">
-        <div style="width: 52px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 2px">
-          <div style="height: 62px; display: flex; flex-direction: {{ s.dir }}; align-items: center; justify-content: center; gap: 2px">
-            <div dir="ltr" style="width: 40px; height: 40px; box-sizing: border-box; border-radius: {{ s.rad }}; background: {{ s.c }}; border: 2px solid {{ s.edge }}; color: {{ s.fg }}; font-size: {{ s.fs }}; font-weight: 900; display: flex; align-items: center; justify-content: center">{{ s.code }}</div>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{ s.ac }}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ s.arrow }}"/></svg>
-          </div>
-          <div style="font-size: 12.5px; font-weight: 700; line-height: 18px; white-space: nowrap; display: flex; gap: 3px">
-            <div>{{ s.len }}</div>
-            <sc-if value="{{ s.ski }}" hint-placeholder-val="{{ true }}"><div>ק״מ</div></sc-if>
-            <sc-if value="{{ s.lift }}" hint-placeholder-val="{{ false }}"><div>דק׳</div></sc-if>
-          </div>
-        </div>
-      </sc-for>
-    </div>
-    <div style="display: flex; gap: 6px; height: 28px">
-      <div style="height: 28px; padding: 0 10px; border-radius: 14px; background: #3A2D12; color: #FFC24A; font-size: 12.5px; font-weight: 500; display: flex; align-items: center; gap: 6px; white-space: nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></svg><div>כולל מסלול שחור 16</div></div>
-      <sc-if value="{{ c.over }}" hint-placeholder-val="{{ true }}">
-        <div style="height: 28px; padding: 0 10px; border-radius: 14px; background: #3D1B22; color: #FF6B6B; font-size: 12.5px; font-weight: 700; display: flex; align-items: center; white-space: nowrap">מעל הרמה שבחרת</div>
-      </sc-if>
-    </div>
-  </button>
-
-  <!-- ups and downs of the selected route, in the colours of its legs -->
-  <div style="flex: none; border-radius: 18px; border: 1px solid #1E2A45; background: #121B2E; padding: 10px 16px; display: flex; flex-direction: column; gap: 8px">
-    <div style="display: flex; align-items: center; justify-content: space-between; height: 18px; font-size: 13px; line-height: 18px">
-      <div style="font-weight: 700">איפה יורדים ואיפה עולים</div>
-      <div style="color: #93A3BF">שיא {{ prof.peak }} מ׳</div>
-    </div>
-    <svg width="326" height="72" viewBox="0 0 326 72" role="img" aria-label="פרופיל הגובה של המסלול שבחרת, מימין לשמאל, בצבעי הקטעים" style="display: block" fill="none" stroke-linecap="round" stroke-linejoin="round">
-      <path d="{{ prof.area }}" fill="#1A2640"/>
-      <path d="{{ prof.guides }}" stroke="#2C3B5E" stroke-width="1" stroke-dasharray="2 4"/>
-      <path d="{{ prof.s1.d }}" stroke="{{ prof.s1.k }}" stroke-width="{{ prof.s1.kw }}"/><path d="{{ prof.s1.d }}" stroke="{{ prof.s1.c }}" stroke-width="5"/>
-      <path d="{{ prof.s2.d }}" stroke="{{ prof.s2.k }}" stroke-width="{{ prof.s2.kw }}"/><path d="{{ prof.s2.d }}" stroke="{{ prof.s2.c }}" stroke-width="5"/>
-      <path d="{{ prof.s3.d }}" stroke="{{ prof.s3.k }}" stroke-width="{{ prof.s3.kw }}"/><path d="{{ prof.s3.d }}" stroke="{{ prof.s3.c }}" stroke-width="5"/>
-      <path d="{{ prof.s4.d }}" stroke="{{ prof.s4.k }}" stroke-width="{{ prof.s4.kw }}"/><path d="{{ prof.s4.d }}" stroke="{{ prof.s4.c }}" stroke-width="5"/>
-      <path d="{{ prof.s5.d }}" stroke="{{ prof.s5.k }}" stroke-width="{{ prof.s5.kw }}"/><path d="{{ prof.s5.d }}" stroke="{{ prof.s5.c }}" stroke-width="5"/>
-      <path d="{{ prof.s6.d }}" stroke="{{ prof.s6.k }}" stroke-width="{{ prof.s6.kw }}"/><path d="{{ prof.s6.d }}" stroke="{{ prof.s6.c }}" stroke-width="5"/>
-      <path d="{{ prof.joints }}" fill="#FFFFFF" stroke="#0A1120" stroke-width="1.5"/>
-      <circle cx="320" cy="{{ prof.sy }}" r="5.5" fill="#5CC6FA" stroke="#FFFFFF" stroke-width="2"/>
-      <circle cx="6" cy="{{ prof.ey }}" r="5.5" fill="#FFB84D" stroke="#0A1120" stroke-width="1.5"/>
-    </svg>
-    <div style="display: flex; justify-content: space-between; height: 16px; font-size: 12.5px; line-height: 16px; color: #93A3BF">
-      <div>עכשיו · 2,320 מ׳</div>
-      <div>היעד · 2,620 מ׳</div>
-    </div>
+      </div>
+    </sc-if>
   </div>
 
-  <!-- what happens next -->
-  <div style="flex: none; font-size: 13px; line-height: 19px; color: #93A3BF; text-align: center">כל המסלול על מפת ההר, והודעה קולית לפני כל קטע</div>
+  <!-- route B: fastest -->
+  <div style="position: relative; flex: none; box-sizing: border-box; border: 2px solid {{ b.bd }}; background: {{ b.bg }}; border-radius: 18px; padding: 8px 10px; color: #EAF0FA; display: flex; flex-direction: column; gap: 6px">
+    <button onClick="{{ pickB }}" aria-pressed="{{ b.on }}" aria-disabled="{{ b.off }}" aria-label="בחר במסלול הכי מהיר" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; padding: 0; background: transparent; border-radius: 16px"></button>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <div style="display: flex; align-items: center; justify-content: space-between; height: 26px">
+        <div style="display: flex; align-items: center; gap: 8px">
+          <div style="font-size: 17px; font-weight: 800; white-space: nowrap">הכי מהיר</div>
+          <sc-if value="{{ b.fits }}" hint-placeholder-val="{{ true }}"><div style="height: 24px; flex: none; padding: 0 9px; border-radius: 12px; background: #3A2D12; color: #FFC24A; font-weight: 500; font-size: 12.5px; display: flex; align-items: center; gap: 5px; white-space: nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><div>רכבל D1 נסגר ב־[שעה]</div></div></sc-if>
+          <sc-if value="{{ b.over }}" hint-placeholder-val="{{ false }}"><div style="height: 24px; flex: none; padding: 0 9px; border-radius: 12px; background: #3D1B22; color: #FF6B6B; font-weight: 700; font-size: 12.5px; display: flex; align-items: center; gap: 5px; white-space: nowrap"><div>מעל הרמה שבחרת</div></div></sc-if>
+        </div>
+        <div style="font-size: 22px; font-weight: 900; line-height: 26px; white-space: nowrap; color: {{ b.mc }}">{{ b.mins }} דק׳</div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px; height: 20px; font-size: 13.5px; font-weight: 500; line-height: 20px; white-space: nowrap">
+        <div>הגעה ב־{{ b.eta }}</div>
+        <div style="display: flex; align-items: center; gap: 4px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FAB02E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg><div>2 רכבלים</div></div>
+        <div style="display: flex; align-items: center; gap: 5px"><div style="width: 12px; height: 12px; border-radius: 50%; box-sizing: border-box; background: #DC2F38; border: 1.5px solid #FFFFFF"></div><div>הכי קשה: אדום</div></div>
+      </div>
+    </div>
+    <sc-if value="{{ b.open }}" hint-placeholder-val="{{ false }}">
+      <!-- every leg in order: round sign and arrow down = piste, square sign and arrow up = lift; minutes, and the level in a word -->
+      <div role="list" aria-label="קטעי המסלול לפי הסדר" style="display: flex; gap: 3px; height: 91px">
+        <sc-for list="{{ legsB }}" as="s" hint-placeholder-count="4">
+          <div role="listitem" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center">
+            <div style="height: 58px; display: flex; flex-direction: {{ s.dir }}; align-items: center; justify-content: center; gap: 1px">
+              <div dir="ltr" style="width: 38px; height: 38px; box-sizing: border-box; border-radius: {{ s.rad }}; background: {{ s.c }}; border: {{ s.bw }} solid {{ s.edge }}; color: {{ s.fg }}; font-size: {{ s.fs }}; font-weight: 900; display: flex; align-items: center; justify-content: center">{{ s.code }}</div>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="{{ s.ac }}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ s.arrow }}"/></svg>
+            </div>
+            <div style="font-size: 13.5px; font-weight: 800; line-height: 17px; white-space: nowrap">{{ s.min }} דק׳</div>
+            <div style="height: 16px; font-size: 12.5px; font-weight: 700; line-height: 16px; white-space: nowrap; color: {{ s.wc }}; display: flex; gap: 3px">
+              <sc-if value="{{ s.blue }}" hint-placeholder-val="{{ true }}"><div>כחול</div></sc-if>
+              <sc-if value="{{ s.red }}" hint-placeholder-val="{{ false }}"><div>אדום</div></sc-if>
+              <sc-if value="{{ s.black }}" hint-placeholder-val="{{ false }}"><div>שחור</div></sc-if>
+              <sc-if value="{{ s.plain }}" hint-placeholder-val="{{ false }}"><div>רכבל</div></sc-if>
+              <sc-if value="{{ s.busy }}" hint-placeholder-val="{{ false }}"><div dir="ltr">+{{ s.q }}</div><div>תור</div></sc-if>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <!-- ups and downs of this route, one column under each leg, in the colours of the legs -->
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <svg width="334" height="60" viewBox="0 0 334 60" role="img" aria-label="פרופיל הגובה של המסלול, מימין לשמאל: איפה יורדים ואיפה עולים" style="display: block" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="{{ profB.area }}" fill="#233253"/>
+          <path d="{{ profB.guides }}" stroke="#2C3B5E" stroke-width="1" stroke-dasharray="2 4"/>
+          <path d="{{ profB.s1.d }}" stroke="{{ profB.s1.k }}" stroke-width="{{ profB.s1.kw }}"/><path d="{{ profB.s1.d }}" stroke="{{ profB.s1.c }}" stroke-width="4.5"/>
+          <path d="{{ profB.s2.d }}" stroke="{{ profB.s2.k }}" stroke-width="{{ profB.s2.kw }}"/><path d="{{ profB.s2.d }}" stroke="{{ profB.s2.c }}" stroke-width="4.5"/>
+          <path d="{{ profB.s3.d }}" stroke="{{ profB.s3.k }}" stroke-width="{{ profB.s3.kw }}"/><path d="{{ profB.s3.d }}" stroke="{{ profB.s3.c }}" stroke-width="4.5"/>
+          <path d="{{ profB.s4.d }}" stroke="{{ profB.s4.k }}" stroke-width="{{ profB.s4.kw }}"/><path d="{{ profB.s4.d }}" stroke="{{ profB.s4.c }}" stroke-width="4.5"/>
+          <path d="{{ profB.s5.d }}" stroke="{{ profB.s5.k }}" stroke-width="{{ profB.s5.kw }}"/><path d="{{ profB.s5.d }}" stroke="{{ profB.s5.c }}" stroke-width="4.5"/>
+          <path d="{{ profB.s6.d }}" stroke="{{ profB.s6.k }}" stroke-width="{{ profB.s6.kw }}"/><path d="{{ profB.s6.d }}" stroke="{{ profB.s6.c }}" stroke-width="4.5"/>
+          <path d="{{ profB.joints }}" fill="#FFFFFF" stroke="#0A1120" stroke-width="1.5"/>
+          <circle cx="328" cy="{{ profB.sy }}" r="5" fill="#5CC6FA" stroke="#FFFFFF" stroke-width="2"/>
+          <circle cx="6" cy="{{ profB.ey }}" r="5" fill="#FFB84D" stroke="#0A1120" stroke-width="1.5"/>
+        </svg>
+        <div style="display: flex; justify-content: space-between; height: 16px; font-size: 12.5px; line-height: 16px; color: #93A3BF; white-space: nowrap">
+          <div>עכשיו · 2,320 מ׳</div>
+          <div>שיא {{ profB.peak }} מ׳</div>
+          <div>היעד · 2,620 מ׳</div>
+        </div>
+      </div>
+    </sc-if>
+  </div>
 
-  <!-- start -->
-  <a href="NavGo.dc.html" style="flex: none; height: 64px; box-sizing: border-box; border-radius: 20px; background: #5CC6FA; color: #032338; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 22px; font-weight: 900">
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 17-7-4-7 4z"/></svg>
-    <div>התחל ניווט</div>
-  </a>
+  <!-- route C: fewest lifts -->
+  <div style="position: relative; flex: none; box-sizing: border-box; border: 2px solid {{ c.bd }}; background: {{ c.bg }}; border-radius: 18px; padding: 8px 10px; color: #EAF0FA; display: flex; flex-direction: column; gap: 6px">
+    <button onClick="{{ pickC }}" aria-pressed="{{ c.on }}" aria-disabled="{{ c.off }}" aria-label="בחר במסלול עם הכי פחות רכבלים" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; padding: 0; background: transparent; border-radius: 16px"></button>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <div style="display: flex; align-items: center; justify-content: space-between; height: 26px">
+        <div style="display: flex; align-items: center; gap: 8px">
+          <div style="font-size: 17px; font-weight: 800; white-space: nowrap">הכי פחות רכבלים</div>
+          <sc-if value="{{ c.fits }}" hint-placeholder-val="{{ false }}"><div style="height: 24px; flex: none; padding: 0 9px; border-radius: 12px; background: #3A2D12; color: #FFC24A; font-weight: 500; font-size: 12.5px; display: flex; align-items: center; gap: 5px; white-space: nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></svg><div>מסלול 16 שחור</div></div></sc-if>
+          <sc-if value="{{ c.over }}" hint-placeholder-val="{{ true }}"><div style="height: 24px; flex: none; padding: 0 9px; border-radius: 12px; background: #3D1B22; color: #FF6B6B; font-weight: 700; font-size: 12.5px; display: flex; align-items: center; gap: 5px; white-space: nowrap"><div>מעל הרמה שבחרת</div></div></sc-if>
+        </div>
+        <div style="font-size: 22px; font-weight: 900; line-height: 26px; white-space: nowrap; color: {{ c.mc }}">{{ c.mins }} דק׳</div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px; height: 20px; font-size: 13.5px; font-weight: 500; line-height: 20px; white-space: nowrap">
+        <div>הגעה ב־{{ c.eta }}</div>
+        <div style="display: flex; align-items: center; gap: 4px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FAB02E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg><div>רכבל אחד</div></div>
+        <div style="display: flex; align-items: center; gap: 5px"><div style="width: 12px; height: 12px; border-radius: 50%; box-sizing: border-box; background: #0A0A0A; border: 2px solid #EAF0FA"></div><div>הכי קשה: שחור</div></div>
+      </div>
+    </div>
+    <sc-if value="{{ c.open }}" hint-placeholder-val="{{ false }}">
+      <!-- every leg in order: round sign and arrow down = piste, square sign and arrow up = lift; minutes, and the level in a word -->
+      <div role="list" aria-label="קטעי המסלול לפי הסדר" style="display: flex; gap: 3px; height: 91px">
+        <sc-for list="{{ legsC }}" as="s" hint-placeholder-count="4">
+          <div role="listitem" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center">
+            <div style="height: 58px; display: flex; flex-direction: {{ s.dir }}; align-items: center; justify-content: center; gap: 1px">
+              <div dir="ltr" style="width: 38px; height: 38px; box-sizing: border-box; border-radius: {{ s.rad }}; background: {{ s.c }}; border: {{ s.bw }} solid {{ s.edge }}; color: {{ s.fg }}; font-size: {{ s.fs }}; font-weight: 900; display: flex; align-items: center; justify-content: center">{{ s.code }}</div>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="{{ s.ac }}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ s.arrow }}"/></svg>
+            </div>
+            <div style="font-size: 13.5px; font-weight: 800; line-height: 17px; white-space: nowrap">{{ s.min }} דק׳</div>
+            <div style="height: 16px; font-size: 12.5px; font-weight: 700; line-height: 16px; white-space: nowrap; color: {{ s.wc }}; display: flex; gap: 3px">
+              <sc-if value="{{ s.blue }}" hint-placeholder-val="{{ true }}"><div>כחול</div></sc-if>
+              <sc-if value="{{ s.red }}" hint-placeholder-val="{{ false }}"><div>אדום</div></sc-if>
+              <sc-if value="{{ s.black }}" hint-placeholder-val="{{ false }}"><div>שחור</div></sc-if>
+              <sc-if value="{{ s.plain }}" hint-placeholder-val="{{ false }}"><div>רכבל</div></sc-if>
+              <sc-if value="{{ s.busy }}" hint-placeholder-val="{{ false }}"><div dir="ltr">+{{ s.q }}</div><div>תור</div></sc-if>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <!-- ups and downs of this route, one column under each leg, in the colours of the legs -->
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <svg width="334" height="60" viewBox="0 0 334 60" role="img" aria-label="פרופיל הגובה של המסלול, מימין לשמאל: איפה יורדים ואיפה עולים" style="display: block" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="{{ profC.area }}" fill="#233253"/>
+          <path d="{{ profC.guides }}" stroke="#2C3B5E" stroke-width="1" stroke-dasharray="2 4"/>
+          <path d="{{ profC.s1.d }}" stroke="{{ profC.s1.k }}" stroke-width="{{ profC.s1.kw }}"/><path d="{{ profC.s1.d }}" stroke="{{ profC.s1.c }}" stroke-width="4.5"/>
+          <path d="{{ profC.s2.d }}" stroke="{{ profC.s2.k }}" stroke-width="{{ profC.s2.kw }}"/><path d="{{ profC.s2.d }}" stroke="{{ profC.s2.c }}" stroke-width="4.5"/>
+          <path d="{{ profC.s3.d }}" stroke="{{ profC.s3.k }}" stroke-width="{{ profC.s3.kw }}"/><path d="{{ profC.s3.d }}" stroke="{{ profC.s3.c }}" stroke-width="4.5"/>
+          <path d="{{ profC.s4.d }}" stroke="{{ profC.s4.k }}" stroke-width="{{ profC.s4.kw }}"/><path d="{{ profC.s4.d }}" stroke="{{ profC.s4.c }}" stroke-width="4.5"/>
+          <path d="{{ profC.s5.d }}" stroke="{{ profC.s5.k }}" stroke-width="{{ profC.s5.kw }}"/><path d="{{ profC.s5.d }}" stroke="{{ profC.s5.c }}" stroke-width="4.5"/>
+          <path d="{{ profC.s6.d }}" stroke="{{ profC.s6.k }}" stroke-width="{{ profC.s6.kw }}"/><path d="{{ profC.s6.d }}" stroke="{{ profC.s6.c }}" stroke-width="4.5"/>
+          <path d="{{ profC.joints }}" fill="#FFFFFF" stroke="#0A1120" stroke-width="1.5"/>
+          <circle cx="328" cy="{{ profC.sy }}" r="5" fill="#5CC6FA" stroke="#FFFFFF" stroke-width="2"/>
+          <circle cx="6" cy="{{ profC.ey }}" r="5" fill="#FFB84D" stroke="#0A1120" stroke-width="1.5"/>
+        </svg>
+        <div style="display: flex; justify-content: space-between; height: 16px; font-size: 12.5px; line-height: 16px; color: #93A3BF; white-space: nowrap">
+          <div>עכשיו · 2,320 מ׳</div>
+          <div>שיא {{ profC.peak }} מ׳</div>
+          <div>היעד · 2,620 מ׳</div>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+
+  <!-- start: always on screen -->
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 88px; box-sizing: border-box; background: #0C1424; border-top: 1px solid #1E2A45; padding: 11px 16px 16px; display: flex; flex-direction: column">
+    <a href="NavGo.dc.html" style="flex: none; height: 60px; box-sizing: border-box; border-radius: 20px; background: #5CC6FA; color: #032338; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 22px; font-weight: 900">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 17-7-4-7 4z"/></svg>
+      <div>התחל ניווט</div>
+    </a>
+  </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1359}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() {
     var self = this;
@@ -249,56 +301,72 @@ class Component extends DCLogic {
       return { on: on ? 'true' : 'false', bg: on ? '#123A5B' : 'transparent', fg: on ? '#CFEBFF' : '#93A3BF', w: on ? 800 : 500 };
     }
     function setLevel(key) { return function () { self.setState({ level: key }); }; }
-    function card(key) {
-      var on = sel === key;
-      return { on: on ? 'true' : 'false', off: over[key] ? 'true' : 'false', over: over[key], bd: on ? '#5CC6FA' : '#1E2A45', bg: on ? '#1A2640' : '#121B2E', op: over[key] ? '0.65' : '1' };
-    }
     function pick(key) { return function () { if (!over[key]) self.setState({ sel: key }); }; }
 
     var COL = { blue: '#226EDB', red: '#DC2F38', black: '#0A0A0A', lift: '#FAB02E' };
     var DOWN = 'M12 4v15M6 13l6 6 6-6', UP = 'M12 20V5M6 11l6-6 6 6';
+    var PACE = 4;        // minutes of skiing per km, the same on every piste and on the guidance screen
+    var START = 11 * 60 + 5; // the clock now: 11:05
     function r1(v) { return Math.round(v * 10) / 10; }
     function fmt(a) { var s = String(a); return s.length > 3 ? s.slice(0, s.length - 3) + ',' + s.slice(s.length - 3) : s; }
-    // each leg: [kind, piste number or lift code, km or ride minutes, altitude at its end]; every route starts at 2,320 m and ends at 2,620 m
+    function clock(m) { var mm = m % 60; return Math.floor(m / 60) + ':' + (mm < 10 ? '0' : '') + mm; }
+    // each leg: [kind, piste number or lift code, km skied or minutes on the lift, altitude at its end, queue minutes]
+    // every route starts at 2,320 m and ends at 2,620 m
     var routes = {
-      a: [['blue', '4', '1.9', 2040], ['lift', 'B2', '7', 2560], ['red', '11', '1.4', 2290], ['blue', '7', '2.1', 2010], ['lift', 'C1', '9', 2750], ['blue', '22', '0.8', 2620]],
-      b: [['red', '5', '2.2', 1980], ['lift', 'A3', '6', 2400], ['lift', 'D1', '8', 2850], ['red', '21', '1.6', 2620]],
-      c: [['blue', '4', '1.9', 2040], ['black', '16', '2.4', 1780], ['lift', 'E4', '14', 2850], ['blue', '23', '3.1', 2620]]
+      a: [['blue', '4', 1.9, 2140], ['lift', 'B2', 7, 2560], ['red', '11', 1.4, 2290], ['blue', '7', 2.1, 1960], ['lift', 'C1', 9, 2750, 8], ['blue', '22', 0.8, 2620]],
+      b: [['red', '5', 2.2, 1980], ['lift', 'A3', 6, 2400], ['lift', 'D1', 8, 2850], ['red', '21', 1.6, 2620]],
+      c: [['blue', '4', 1.9, 2140], ['black', '16', 2.4, 1780], ['lift', 'E4', 14, 2850], ['blue', '23', 3.1, 2620]]
     };
+    function mins(l) { return l[0] === 'lift' ? l[2] : Math.round(l[2] * PACE); }
     function legs(key) {
       return routes[key].map(function (l) {
-        var lift = l[0] === 'lift';
+        var lift = l[0] === 'lift', q = l[4] || 0;
         return {
-          code: l[1], len: l[2], ski: !lift, lift: lift, c: COL[l[0]],
+          code: l[1], min: mins(l), q: q, c: COL[l[0]],
+          blue: l[0] === 'blue', red: l[0] === 'red', black: l[0] === 'black', plain: lift && !q, busy: lift && q > 0,
           fg: lift ? '#3B2500' : '#FFFFFF', edge: lift ? '#FAB02E' : l[0] === 'black' ? '#EAF0FA' : '#FFFFFF',
-          rad: lift ? '10px' : '50%', fs: l[1].length > 1 ? '17px' : '21px',
+          bw: l[0] === 'black' ? '3px' : '2px',
+          rad: lift ? '10px' : '50%', fs: l[1].length > 1 ? '16px' : '20px',
+          wc: q > 0 ? '#FFC24A' : '#CFEBFF',
           // a lift carries its arrow above the sign, a piste carries it below
           dir: lift ? 'column-reverse' : 'column', arrow: lift ? UP : DOWN, ac: lift ? '#FAB02E' : '#EAF0FA'
         };
       });
     }
-    // profile runs right-to-left like the rest of the screen: start at x=320, destination at x=6, one equal column per leg
+    // the total is the sum of what the legs show: skiing, riding and queues; arrival = now + total
+    function card(key) {
+      var on = sel === key, total = 0;
+      routes[key].forEach(function (l) { total += mins(l) + (l[4] || 0); });
+      return {
+        on: on ? 'true' : 'false', off: over[key] ? 'true' : 'false', over: over[key], fits: !over[key], open: on,
+        busyChip: !on && key === 'a',
+        bd: on ? '#5CC6FA' : '#1E2A45', bg: on ? '#1A2640' : '#121B2E', mc: over[key] ? '#93A3BF' : '#EAF0FA',
+        mins: total, eta: clock(START + total)
+      };
+    }
+    // profile runs right-to-left like the rest of the screen, one column per leg so it lines up with the signs above it
     function profile(key) {
       var L = routes[key], N = L.length, alts = [2320].concat(L.map(function (l) { return l[3]; }));
-      function X(b) { return r1(320 - b * 314 / N); }
-      function Y(a) { return r1(62 - (a - 1750) / 1100 * 54); }
+      var cw = (334 - 3 * (N - 1)) / N;
+      function X(b) { return b === 0 ? 328 : b === N ? 6 : r1(335.5 - b * (cw + 3)); }
+      function Y(a) { return r1(52 - (a - 1750) / 1100 * 44); }
       var out = { guides: '', joints: '', sy: Y(alts[0]), ey: Y(alts[N]), peak: fmt(Math.max.apply(null, alts)) };
-      var area = 'M' + X(0) + ',72 L' + X(0) + ',' + Y(alts[0]);
+      var area = 'M' + X(0) + ',60 L' + X(0) + ',' + Y(alts[0]);
       for (var j = 0; j < 6; j++) {
         var q = L[j], ps = { d: 'M0 0', k: 'none', kw: 0, c: 'none' };
         if (q) {
           var x0 = X(j), y0 = Y(alts[j]), x1 = X(j + 1), y1 = Y(alts[j + 1]), lift = q[0] === 'lift';
           var s = lift ? ' L' + x1 + ',' + y1 : ' C' + r1(x0 + (x1 - x0) * 0.42) + ',' + y0 + ' ' + r1(x1 - (x1 - x0) * 0.42) + ',' + y1 + ' ' + x1 + ',' + y1;
-          ps = { d: 'M' + x0 + ',' + y0 + s, k: lift ? 'none' : '#FFFFFF', kw: lift ? 0 : 8, c: COL[q[0]] };
+          ps = { d: 'M' + x0 + ',' + y0 + s, k: lift ? 'none' : '#FFFFFF', kw: lift ? 0 : 7.5, c: COL[q[0]] };
           area += s;
           if (j > 0) {
-            out.guides += 'M' + x0 + ',' + (y0 + 9) + ' V72 ';
-            out.joints += 'M' + r1(x0 - 4.5) + ',' + y0 + ' a4.5,4.5 0 1,0 9,0 a4.5,4.5 0 1,0 -9,0 ';
+            out.guides += 'M' + x0 + ',' + (y0 + 8) + ' V60 ';
+            out.joints += 'M' + r1(x0 - 4) + ',' + y0 + ' a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 ';
           }
         }
         out['s' + (j + 1)] = ps;
       }
-      out.area = area + ' L' + X(N) + ',72 Z';
+      out.area = area + ' L' + X(N) + ',60 Z';
       return out;
     }
 
@@ -309,7 +377,7 @@ class Component extends DCLogic {
       a: card('a'), b: card('b'), c: card('c'),
       pickA: pick('a'), pickB: pick('b'), pickC: pick('c'),
       legsA: legs('a'), legsB: legs('b'), legsC: legs('c'),
-      prof: profile(sel),
+      profA: profile('a'), profB: profile('b'), profC: profile('c'),
       fieldsDir: st.swapped ? 'column-reverse' : 'column',
       swap: function () { self.setState({ swapped: !st.swapped }); }
     };
