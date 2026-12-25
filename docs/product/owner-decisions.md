@@ -71,3 +71,7 @@ approved design and spec.
 - Typical use: look once before setting off and again at each stop (lift queue, on the lift), then put the phone away.
 - Approved by owner: a short voice prompt in the earphone before each junction or change of leg (for example "at the end of the piste, lift B2"); it can be switched off.
 - The voice prompt plays through the earphone when one is connected, otherwise through the phone speaker (owner).
+
+## Recording reliability (owner, 2026-12-25)
+- Finding from the real Ischgl recordings (15-17 Dec, one phone, power saving on), measured: GPS is fine with the screen off while the phone is awake (about 95% of points accurate), but in deep sleep (deviceIdle, about 5 of 7.75 hours of each ski day) accurate points drop to about 1-3 per minute.
+- Owner decision: we will verify this on real phones and do whatever is needed so recording keeps receiving positions; server pushes will be used to help (the server notices a phone in a resort that stopped sending good positions and sends a high-priority push that wakes the app to restore positioning).
