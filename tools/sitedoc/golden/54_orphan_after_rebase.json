@@ -1,0 +1,64 @@
+{
+ "about": "Doc rev 2 dropped Alpenhaus (gone tombstone). The old batch replays by id: its Alpenhaus op is an orphan, its B3 op still applies.",
+ "ctx": {
+  "heading_deg": 0,
+  "profile": "phone",
+  "span_m": 600
+ },
+ "doc_patch": {
+  "gone": [
+   "place:alpenhaus"
+  ],
+  "rev": 2
+ },
+ "expect": {
+  "diff": {
+   "PROPS_LIVE": [
+    "lift:b3"
+   ]
+  },
+  "fold_only": true,
+  "objects": {
+   "lift:b3": {
+    "props.colour": "#d32f2f"
+   }
+  },
+  "ok": true,
+  "orphans": [
+   {
+    "batch": "g-old",
+    "op": 0
+   }
+  ]
+ },
+ "history": [
+  {
+   "base_rev": 1,
+   "batch": "g-old",
+   "device": "golden",
+   "ops": [
+    {
+     "id": "place:alpenhaus",
+     "op": "set",
+     "props": {
+      "name": "A"
+     }
+    },
+    {
+     "id": "lift:b3",
+     "op": "set",
+     "props": {
+      "colour": "red"
+     }
+    }
+   ],
+   "seq": 1,
+   "site": "3e67d6a45d39",
+   "t": 1798000000000,
+   "v": 1,
+   "via": "hand"
+  }
+ ],
+ "name": "orphan_after_rebase",
+ "site": "3e67d6a45d39"
+}

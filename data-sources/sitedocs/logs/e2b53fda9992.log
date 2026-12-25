@@ -1,0 +1,16 @@
+e2b53fda9992 in it_22k (header 97580610dd8f): 323 lines, l0 6393
+objects {'lift': 75, 'place': 244, 'prop': 1, 'run': 76, 'seg': 106} aliases 252 pack {}
+ids minted 0, reused by geometry 0
+site e2b53fda9992, planet it_22k (header 97580610dd8f), l0 6393, ln 323
+lines by class: advanced 15, easy 94, ground_lift 23, intermediate 48, lift 52, link 42, other 1, river 48
+lift lines 75, run/link lines 200, rivers 48
+objects by kind: lift 75, place 244, prop 1, run 76, seg 106 | children 169 | aliases 252 | unstable 0
+runn lines 94 in 76 runs, unnamed pieces 106
+places 244, props 1, crowds 0, instance rows bound 1
+worst line distance 0.70 m, frame error 0.34 m
+hand lifts not matched: none
+hand places not baked: Becco di Filadonna
+e2b53fda9992.doc.json   171205 bytes raw,  42558 gzip
+e2b53fda9992.bind.json   13729 bytes raw,   4131 gzip
+e2b53fda9992.ids.json    69017 bytes raw,  13923 gzip
+OK

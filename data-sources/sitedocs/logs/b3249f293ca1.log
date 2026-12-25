@@ -1,0 +1,16 @@
+b3249f293ca1 in fr_22k (header 74316d1704b5): 512 lines, l0 4982
+objects {'crowd': 2, 'lift': 81, 'place': 103, 'prop': 2, 'run': 178, 'seg': 144} aliases 106 pack {}
+ids minted 0, reused by geometry 0
+site b3249f293ca1, planet fr_22k (header 74316d1704b5), l0 4982, ln 512
+lines by class: advanced 36, easy 227, ground_lift 18, intermediate 85, lift 66, link 57, other 20, river 3
+lift lines 84, run/link lines 425, rivers 3
+objects by kind: crowd 2, lift 81, place 103, prop 2, run 178, seg 144 | children 365 | aliases 106 | unstable 0
+runn lines 281 in 178 runs, unnamed pieces 144
+places 103, props 2, crowds 2, instance rows bound 2
+worst line distance 0.69 m, frame error 0.26 m
+hand lifts not matched: none
+hand places not baked: Aiguille de la Grande Sassière, Mont Pourri, Tsanteleina
+b3249f293ca1.doc.json   241939 bytes raw,  64165 gzip
+b3249f293ca1.bind.json   13959 bytes raw,   4612 gzip
+b3249f293ca1.ids.json    90169 bytes raw,  18171 gzip
+OK

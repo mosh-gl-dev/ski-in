@@ -1,0 +1,25 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"lift:aichelberglift":{"keys":["name:aichelberglift","osm:way/91667736"],"kind":"lift","sig":[229,50,-258,92]},
+"lift:aichelberglift/sec.1":{"keys":["osm:way/91667736"],"kind":"sec","sig":[229,50,-258,92]},
+"lift:steinwandlift":{"keys":["name:steinwandlift","osm:way/91667735"],"kind":"lift","sig":[155,-236,341,-3]},
+"lift:steinwandlift/sec.1":{"keys":["osm:way/91667735"],"kind":"sec","sig":[155,-236,341,-3]},
+"place:osm-n43758069":{"keys":["name:karlstift","osm:node/43758069"],"kind":"place","sig":[157,-429]},
+"place:osm-w120078286":{"keys":["name:karlstifter hütte","osm:way/120078286"],"kind":"place","sig":[246,105]},
+"place:osm-w225893393":{"keys":["name:gmünder hütte","osm:way/225893393"],"kind":"place","sig":[-232,-491]},
+"place:osm-w809562488":{"keys":["name:stierhübelteich buffet","osm:way/809562488"],"kind":"place","sig":[1012,-1342]},
+"seg:osm-w260768564":{"keys":["osm:way/260768564"],"kind":"seg","sig":[-259,109,-174,276]},
+"seg:osm-w91668169":{"keys":["osm:way/91668169"],"kind":"seg","sig":[-258,92,-321,418]},
+"seg:osm-w91668170":{"keys":["osm:way/91668170"],"kind":"seg","sig":[-314,227,-8,253]},
+"seg:osm-w91668171":{"keys":["osm:way/91668171"],"kind":"seg","sig":[-258,92,262,29]},
+"seg:osm-w91786823":{"keys":["osm:way/91786823"],"kind":"seg","sig":[-258,92,253,39]},
+"seg:osm-w92138685":{"keys":["osm:way/92138685"],"kind":"seg","sig":[-174,276,-83,250]},
+"seg:osm-w93388732":{"keys":["osm:way/260768618","osm:way/93388732"],"kind":"seg","sig":[-303,426,264,49]},
+"seg:osm-w93463316":{"keys":["osm:way/93463316"],"kind":"seg","sig":[159,-241,344,-11]},
+"seg:osm-w93463318":{"keys":["osm:way/93463318"],"kind":"seg","sig":[283,-115,344,-11]},
+"seg:osm-w93463322":{"keys":["osm:way/93463322"],"kind":"seg","sig":[216,-198,267,28]}
+},
+"site":"6d057016c408"
+}

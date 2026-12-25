@@ -1,0 +1,16 @@
+04c4fdecf5ac in it_22k (header 97580610dd8f): 24 lines, l0 12224
+objects {'lift': 8, 'place': 3, 'run': 7, 'seg': 7} aliases 0 pack {}
+ids minted 0, reused by geometry 0
+site 04c4fdecf5ac, planet it_22k (header 97580610dd8f), l0 12224, ln 24
+lines by class: easy 8, ground_lift 2, intermediate 5, lift 6, other 1, river 2
+lift lines 8, run/link lines 14, rivers 2
+objects by kind: lift 8, place 3, run 7, seg 7 | children 15 | aliases 0 | unstable 0
+runn lines 7 in 7 runs, unnamed pieces 7
+places 3, props 0, crowds 0, instance rows bound 0
+worst line distance 0.66 m, frame error 0.41 m
+hand lifts not matched: none
+hand places not baked: Il rifugio nel bosco
+04c4fdecf5ac.doc.json    10246 bytes raw,   3035 gzip
+04c4fdecf5ac.bind.json    1039 bytes raw,    517 gzip
+04c4fdecf5ac.ids.json     4020 bytes raw,    940 gzip
+OK

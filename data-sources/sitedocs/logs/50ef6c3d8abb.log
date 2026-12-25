@@ -1,0 +1,17 @@
+50ef6c3d8abb in fr_22k (header 74316d1704b5): 460 lines, l0 5981
+objects {'lift': 83, 'place': 182, 'run': 149, 'seg': 123} aliases 164 pack {}
+ids minted 0, reused by geometry 0
+hand lifts not in the bake: Goléron
+site 50ef6c3d8abb, planet fr_22k (header 74316d1704b5), l0 5981, ln 460
+lines by class: advanced 11, easy 226, ground_lift 9, intermediate 71, lift 76, other 12, river 55
+lift lines 85, run/link lines 320, rivers 55
+objects by kind: lift 83, place 182, run 149, seg 123 | children 282 | aliases 164 | unstable 0
+runn lines 197 in 149 runs, unnamed pieces 123
+places 182, props 0, crowds 0, instance rows bound 0
+worst line distance 0.68 m, frame error 0.29 m
+hand lifts not matched: Goléron
+hand places not baked: none
+50ef6c3d8abb.doc.json   219542 bytes raw,  57827 gzip
+50ef6c3d8abb.bind.json   14746 bytes raw,   4542 gzip
+50ef6c3d8abb.ids.json    82766 bytes raw,  16621 gzip
+OK

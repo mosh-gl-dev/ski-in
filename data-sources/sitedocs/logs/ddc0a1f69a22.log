@@ -1,0 +1,17 @@
+ddc0a1f69a22 in at_20k (header a190224745dc): 224 lines, l0 13802
+objects {'lift': 38, 'place': 134, 'run': 49, 'seg': 30} aliases 174 pack {}
+ids minted 0, reused by geometry 0
+places without a source: Stuhlalm, Wörnhof
+site ddc0a1f69a22, planet at_20k (header a190224745dc), l0 13802, ln 224
+lines by class: advanced 4, easy 42, ground_lift 8, intermediate 61, lift 30, other 1, river 78
+lift lines 38, run/link lines 108, rivers 78
+objects by kind: lift 38, place 134, run 49, seg 30 | children 116 | aliases 174 | unstable 2
+runn lines 78 in 49 runs, unnamed pieces 30
+places 134, props 0, crowds 0, instance rows bound 0
+worst line distance 0.69 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+ddc0a1f69a22.doc.json    86556 bytes raw,  21506 gzip
+ddc0a1f69a22.bind.json    6988 bytes raw,   2258 gzip
+ddc0a1f69a22.ids.json    38316 bytes raw,   7750 gzip
+OK

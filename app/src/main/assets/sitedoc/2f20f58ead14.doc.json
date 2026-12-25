@@ -1,0 +1,41 @@
+{
+"aliases":{
+"lift:champ-tondu":"lift:champ-tondu-1",
+"lift:vacheres":"lift:1",
+"place:les-molieres":"place:osm-n2098003497"
+},
+"base":{"planet":"fr_22k","src":["planet:fr_22k","openskimap:data-sources/sitedocs/src/2f20f58ead14.skimap.json","osm:data-sources/osm/sites/2f20f58ead14.pkl","hand:tools/reality/lus.json"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[44.671945,5.77072],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.8,"unit":"m"},
+"key":"lus",
+"objects":{
+"lift:1":{"he":"ואשר","kind":"lift","name":"Vachères","props":{"state":"closed"},"r":1,"ref":"1","sections":[{"id":"lift:1/sec.1","line":[[-1002,318],[-707,133]],"pylons":"baked","src":["osm:way/213210777","skimap:ecf495cf0f5db5b3f786e86cbcdf1273b747821d"]}],"src":["hand:reality/lus.json#lifts.Vachères","osm:way/213210777","skimap:ecf495cf0f5db5b3f786e86cbcdf1273b747821d"]},
+"lift:aiguilles":{"he":"אגווי","kind":"lift","name":"Aiguilles","props":{"state":"closed"},"r":1,"sections":[{"id":"lift:aiguilles/sec.1","line":[[-274,-248],[34,-249],[342,-249],[386,-250],[650,-250],[1002,-251]],"pylons":"baked","src":["osm:way/213210779","skimap:c27f3e4ed4067b8eaae836cf496a2886b68e6e94"]}],"src":["hand:reality/lus.json#lifts.Aiguilles","osm:way/213210779","skimap:c27f3e4ed4067b8eaae836cf496a2886b68e6e94"]},
+"lift:champ-tondu-1":{"he":"שאן טונדו 1","kind":"lift","name":"Champ Tondu 1","props":{"state":"closed"},"r":1,"sections":[{"id":"lift:champ-tondu-1/sec.1","line":[[-715,173],[-427,104],[-222,54]],"pylons":"baked","src":["osm:way/213210778","skimap:221048896e522703d59aaeca74c98c72e5e7efc2"]}],"src":["hand:reality/lus.json#lifts.Champ Tondu 1","osm:way/213210778","skimap:221048896e522703d59aaeca74c98c72e5e7efc2"]},
+"lift:champ-tondu-2":{"he":"שאן טונדו 2","kind":"lift","name":"Champ Tondu 2","props":{"state":"closed"},"r":1,"sections":[{"id":"lift:champ-tondu-2/sec.1","line":[[-235,24],[69,-8],[373,-40],[504,-55]],"pylons":"baked","src":["osm:way/213210776","skimap:74a39ccd3a43cbf4960a9380f5c1326a48a6cb69"]}],"src":["hand:reality/lus.json#lifts.Champ Tondu 2","osm:way/213210776","skimap:74a39ccd3a43cbf4960a9380f5c1326a48a6cb69"]},
+"place:accrobuech":{"at":[-255,902],"he":"פארק חבלים אקרובואש","kind":"place","name":"Accrobuëch","props":{"place_kind":"landmark"},"r":1,"src":["hand:reality/lus.json#places.accrobuech"]},
+"place:l-aiguille-du-haut-bouffet":{"at":[2226,-454],"he":"אגווי די בופה 2164","kind":"place","name":"L'Aiguille du Haut Bouffet","props":{"place_kind":"peak"},"r":1,"src":["hand:reality/lus.json#places.l-aiguille-du-haut-bouffet"]},
+"place:la-jarjatte":{"at":[-1069,368],"he":"לה ז'ארז'אט","kind":"place","name":"La Jarjatte","props":{"place_kind":"village"},"r":1,"src":["hand:reality/lus.json#places.la-jarjatte"]},
+"place:osm-n2098003497":{"at":[-1519,-2],"kind":"place","name":"Les Molières","props":{"place_kind":"village"},"r":1,"src":["osm:node/2098003497"]},
+"place:roc-de-garnesier":{"at":[1677,-1301],"he":"רוק דה גרנזייה 2383","kind":"place","name":"Roc de Garnesier","props":{"place_kind":"peak"},"r":1,"src":["hand:reality/lus.json#places.roc-de-garnesier"]},
+"place:tete-de-vacheres":{"at":[2246,270],"he":"טט דה ואשר 2402","kind":"place","name":"Tête de Vachères","props":{"place_kind":"peak"},"r":1,"src":["hand:reality/lus.json#places.tete-de-vacheres"]},
+"place:via-ferrata-de-la-berche":{"at":[-1515,290],"he":"ויה פראטה לה ברש","kind":"place","name":"Via Ferrata de la Berche","props":{"place_kind":"landmark"},"r":1,"src":["hand:reality/lus.json#places.via-ferrata-de-la-berche"]},
+"seg:osm-w1027511021":{"kind":"seg","line":[[-234,33],[-235,24]],"props":{"grade":"other","state":"open"},"r":1,"src":["osm:way/1027511021","skimap:59943cd62fa0133fa0959dde8c4bfa933b32dbdd"]},
+"seg:osm-w1027511022":{"kind":"seg","line":[[-707,133],[-707,140],[-717,159],[-715,173]],"props":{"grade":"other","state":"open"},"r":1,"src":["osm:way/1027511022","osm:way/1027511023","skimap:33bde3cbc8867fac8af50310deb60756de50a105"]},
+"seg:osm-w1302491842":{"kind":"seg","line":[[-718,200],[-761,184]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/1302491842","skimap:a2f498b8b2315d5582f1d3b23704637dce41e431"]},
+"seg:osm-w213210773":{"kind":"seg","line":[[1002,-251],[974,-277],[946,-289],[915,-294],[852,-298],[783,-314],[744,-313],[682,-300],[642,-296],[602,-299],[500,-313],[310,-306],[222,-305]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/213210773","skimap:342c2eb2132712126a42db189e82c1d2a729d8aa"]},
+"seg:osm-w213210774":{"kind":"seg","line":[[504,-55],[480,-74],[459,-81],[400,-80],[367,-94],[346,-99],[268,-96],[144,-125],[113,-129],[89,-128],[20,-113],[-92,-70],[-183,-43],[-223,-18],[-260,23]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/213210774","skimap:0daf96dd8de526196860bc88b8706aecf2dae5c6"]},
+"seg:osm-w213210775":{"kind":"seg","line":[[-222,54],[-238,38],[-257,28],[-280,24],[-303,25],[-428,47],[-596,96],[-656,118],[-690,137],[-761,188],[-834,261],[-880,291],[-909,304],[-939,313],[-1002,318]],"props":{"grade":"green","state":"open"},"r":1,"src":["osm:way/213210775","skimap:b88683c442edc37cb593ba46cae9319f8178c7c6"]},
+"seg:osm-w213210780":{"kind":"seg","line":[[-180,-48],[-215,-52],[-249,-64]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/213210780","skimap:e48f0146bdf9dd59b3d22fc05b40add6ba4e605a"]},
+"seg:osm-w213210781":{"kind":"seg","line":[[-191,79],[-213,69],[-226,73],[-273,140],[-289,156],[-302,164],[-339,172],[-425,176]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/213210781","osm:way/213210787","skimap:496e97d8b073517c122e179c5024e5d51115d6b0"]},
+"seg:osm-w213210782":{"kind":"seg","line":[[504,-55],[499,-30],[485,-21],[425,-19],[401,-15],[288,20],[249,29],[131,38],[-20,28],[-44,29],[-75,34],[-135,54],[-242,104],[-264,110],[-335,117],[-373,127],[-399,143],[-442,186],[-469,199],[-483,200],[-520,195],[-543,195],[-618,215],[-657,214],[-680,211],[-700,203],[-713,190],[-715,173]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/213210782","skimap:e574c20bcbea5d92281dd5303d54560223d83640"]},
+"seg:osm-w213210783":{"kind":"seg","line":[[1002,-251],[991,-232],[974,-218],[909,-190],[825,-144],[773,-126],[725,-122],[677,-123],[647,-129],[625,-137],[578,-165],[548,-173],[494,-181],[441,-173],[421,-174],[403,-185],[378,-221],[356,-240],[240,-293],[211,-301],[125,-297],[38,-307],[-169,-290],[-216,-283],[-238,-276],[-257,-265],[-274,-248]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/213210783","skimap:53abd422c725198500573b14778c481fcb4073d7"]},
+"seg:osm-w213210784":{"kind":"seg","line":[[-621,220],[-674,237],[-705,240],[-798,224]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/213210784","skimap:82e69fd7c9a05f955edb5118e4604341eb88d35c"]},
+"seg:osm-w213210785":{"kind":"seg","line":[[994,-226],[961,-243],[944,-256],[931,-274],[922,-294]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/213210785","skimap:f29de61ba03573fb01ea6b95f6dd75d7837cfebe"]},
+"seg:osm-w213210786":{"kind":"seg","line":[[-234,33],[-243,5],[-252,-64],[-269,-123],[-274,-248]],"props":{"grade":"green","state":"open"},"r":1,"src":["osm:way/213210786","skimap:8d829c1b81b46c9ef11c7815064f9f386899ea72"]}
+},
+"rev":1,
+"site":"2f20f58ead14",
+"site_aliases":[],
+"title":{"en":"Lus la Jarjatte","he":"לוס לה ז'ארז'אט"}
+}

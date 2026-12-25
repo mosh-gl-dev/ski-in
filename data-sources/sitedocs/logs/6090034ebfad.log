@@ -1,0 +1,16 @@
+6090034ebfad in it_22k (header 97580610dd8f): 136 lines, l0 8270
+objects {'crowd': 1, 'lift': 20, 'place': 44, 'run': 40, 'seg': 29} aliases 21 pack {}
+ids minted 0, reused by geometry 0
+site 6090034ebfad, planet it_22k (header 97580610dd8f), l0 8270, ln 136
+lines by class: advanced 6, easy 28, ground_lift 17, intermediate 46, lift 17, link 2, river 20
+lift lines 34, run/link lines 82, rivers 20
+objects by kind: crowd 1, lift 20, place 44, run 40, seg 29 | children 73 | aliases 21 | unstable 0
+runn lines 53 in 40 runs, unnamed pieces 29
+places 44, props 0, crowds 1, instance rows bound 0
+worst line distance 0.69 m, frame error 0.47 m
+hand lifts not matched: none
+hand places not baked: none
+6090034ebfad.doc.json    57953 bytes raw,  16056 gzip
+6090034ebfad.bind.json    3766 bytes raw,   1491 gzip
+6090034ebfad.ids.json    19880 bytes raw,   4156 gzip
+OK

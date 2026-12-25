@@ -1,0 +1,17 @@
+3596c86f861c in fr_22k (header 74316d1704b5): 1174 lines, l0 0
+objects {'crowd': 4, 'lift': 172, 'place': 325, 'prop': 15, 'run': 365, 'seg': 411} aliases 322 pack {}
+ids minted 0, reused by geometry 0
+hand lifts not in the bake: Combes, Olympe 3, Saulire Express 1, Saulire Express 2
+site 3596c86f861c, planet fr_22k (header 74316d1704b5), l0 0, ln 1174
+lines by class: advanced 64, easy 597, ground_lift 50, intermediate 194, lift 140, link 23, other 16, river 90
+lift lines 190, run/link lines 894, rivers 90
+objects by kind: crowd 4, lift 172, place 325, prop 15, run 365, seg 411 | children 657 | aliases 322 | unstable 0
+runn lines 483 in 365 runs, unnamed pieces 411
+places 325, props 15, crowds 4, instance rows bound 15
+worst line distance 0.70 m, frame error 0.24 m
+hand lifts not matched: Combes, Olympe 3, Saulire Express 1, Saulire Express 2
+hand places not baked: none
+3596c86f861c.doc.json   558597 bytes raw, 151030 gzip
+3596c86f861c.bind.json   35663 bytes raw,  10879 gzip
+3596c86f861c.ids.json   199411 bytes raw,  41035 gzip
+OK

@@ -1,0 +1,16 @@
+f2ff69acfc4b in fr_22k (header 74316d1704b5): 62 lines, l0 17604
+objects {'lift': 11, 'place': 10, 'run': 26, 'seg': 17} aliases 3 pack {}
+ids minted 0, reused by geometry 0
+site f2ff69acfc4b, planet fr_22k (header 74316d1704b5), l0 17604, ln 62
+lines by class: advanced 5, easy 34, ground_lift 1, intermediate 9, lift 10, other 3
+lift lines 11, run/link lines 51, rivers 0
+objects by kind: lift 11, place 10, run 26, seg 17 | children 45 | aliases 3 | unstable 5
+runn lines 34 in 26 runs, unnamed pieces 17
+places 10, props 0, crowds 0, instance rows bound 0
+worst line distance 0.70 m, frame error 0.18 m
+hand lifts not matched: none
+hand places not baked: L'Albaron
+f2ff69acfc4b.doc.json    27179 bytes raw,   7501 gzip
+f2ff69acfc4b.bind.json    1912 bytes raw,    866 gzip
+f2ff69acfc4b.ids.json    10324 bytes raw,   2230 gzip
+OK

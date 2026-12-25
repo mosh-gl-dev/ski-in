@@ -1,0 +1,16 @@
+ddf971e636c7 in it_22k (header 97580610dd8f): 41 lines, l0 11082
+objects {'lift': 3, 'place': 34, 'run': 11, 'seg': 8} aliases 31 pack {}
+ids minted 0, reused by geometry 0
+site ddf971e636c7, planet it_22k (header 97580610dd8f), l0 11082, ln 41
+lines by class: advanced 4, easy 15, ground_lift 1, intermediate 11, lift 2, river 8
+lift lines 3, run/link lines 30, rivers 8
+objects by kind: lift 3, place 34, run 11, seg 8 | children 25 | aliases 31 | unstable 0
+runn lines 22 in 11 runs, unnamed pieces 8
+places 34, props 0, crowds 0, instance rows bound 0
+worst line distance 0.70 m, frame error 0.59 m
+hand lifts not matched: none
+hand places not baked: none
+ddf971e636c7.doc.json    22740 bytes raw,   6688 gzip
+ddf971e636c7.bind.json    1765 bytes raw,    718 gzip
+ddf971e636c7.ids.json     8870 bytes raw,   1926 gzip
+OK

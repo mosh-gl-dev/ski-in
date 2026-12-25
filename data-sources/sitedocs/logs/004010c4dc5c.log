@@ -1,0 +1,16 @@
+004010c4dc5c in at_20k (header a190224745dc): 164 lines, l0 15754
+objects {'lift': 23, 'place': 67, 'run': 26, 'seg': 36} aliases 88 pack {}
+ids minted 0, reused by geometry 0
+site 004010c4dc5c, planet at_20k (header a190224745dc), l0 15754, ln 164
+lines by class: advanced 7, easy 36, ground_lift 5, intermediate 13, lift 18, link 8, other 5, river 72
+lift lines 23, run/link lines 69, rivers 72
+objects by kind: lift 23, place 67, run 26, seg 36 | children 56 | aliases 88 | unstable 0
+runn lines 33 in 26 runs, unnamed pieces 36
+places 67, props 0, crowds 0, instance rows bound 0
+worst line distance 0.68 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+004010c4dc5c.doc.json    50683 bytes raw,  13095 gzip
+004010c4dc5c.bind.json    4542 bytes raw,   1587 gzip
+004010c4dc5c.ids.json    21744 bytes raw,   4599 gzip
+OK

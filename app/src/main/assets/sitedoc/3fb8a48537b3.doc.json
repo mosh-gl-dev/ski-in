@@ -1,0 +1,31 @@
+{
+"aliases":{
+"place:baghaberd":"place:osm-w1147430394",
+"place:baghaberd-restaurant":"place:osm-w1137528654",
+"place:forte-jermuk":"place:osm-n2987427971",
+"place:jermuk":"place:osm-w281730944",
+"place:kofemolka":"place:osm-n4877372160",
+"place:restaurant-canyon":"place:osm-n4362859989",
+"place:wild-garden":"place:osm-n11330934232"
+},
+"base":{"planet":"caucasus_5k","src":["planet:caucasus_5k","openskimap:data-sources/sitedocs/src/3fb8a48537b3.skimap.json","osm:data-sources/osm/sites/3fb8a48537b3.pkl"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[39.831705,45.67902],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.27,"unit":"m"},
+"key":"jermuk",
+"objects":{
+"lift:osm-w362292499":{"kind":"lift","props":{"lift_kind":"chair","seats":2,"state":"open"},"prov":{"seats":"openskimap.occupancy"},"r":1,"sections":[{"id":"lift:osm-w362292499/sec.1","line":[[-444,-84],[-360,-58],[-233,-24],[-191,-13],[-65,23],[61,58],[145,83],[356,142],[440,167]],"pylons":"baked","src":["osm:way/362292499","skimap:5e591e70c010ad2de8b9bb35a22bf7d73c33b1b7"]}],"src":["osm:way/362292499","skimap:5e591e70c010ad2de8b9bb35a22bf7d73c33b1b7"]},
+"place:osm-n11330934232":{"at":[-1117,888],"kind":"place","name":"Wild Garden","props":{"place_kind":"food"},"r":1,"src":["osm:node/11330934232"]},
+"place:osm-n2987427971":{"at":[386,1568],"kind":"place","name":"Forte Jermuk","props":{"place_kind":"food"},"r":1,"src":["osm:node/2987427971"]},
+"place:osm-n4362859989":{"at":[-154,679],"kind":"place","name":"Restaurant Canyon","props":{"place_kind":"food"},"r":1,"src":["osm:node/4362859989"]},
+"place:osm-n4877372160":{"at":[-1137,541],"kind":"place","name":"Кофемолка","props":{"place_kind":"food"},"r":1,"src":["osm:node/4877372160"]},
+"place:osm-w1137528654":{"at":[-371,1170],"kind":"place","name":"Baghaberd Restaurant","props":{"place_kind":"food"},"r":1,"src":["osm:way/1137528654"]},
+"place:osm-w1147430394":{"at":[-340,1270],"kind":"place","name":"Baghaberd","props":{"place_kind":"food"},"r":1,"src":["osm:way/1147430394"]},
+"place:osm-w281730944":{"at":[-382,1114],"kind":"place","name":"Jermuk","props":{"place_kind":"food"},"r":1,"src":["osm:way/281730944"]},
+"seg:osm-w393312735":{"kind":"seg","line":[[440,167],[417,187],[381,201],[334,211],[202,242],[162,247],[98,252],[50,253],[-61,254],[-178,280],[-217,287],[-247,284],[-265,274],[-283,250],[-333,133],[-377,56],[-401,15],[-438,-65]],"props":{"grade":"other","state":"open"},"r":1,"src":["osm:way/393312735","skimap:b6489191099b39b827a6ead3eae42c4a6e9a6998"]},
+"seg:osm-w393312736":{"kind":"seg","line":[[440,167],[432,128],[428,88],[433,9],[440,-46],[439,-77],[433,-100],[416,-135],[403,-152],[393,-159],[382,-160],[370,-154],[325,-113],[306,-100],[284,-93],[255,-94],[107,-152],[10,-208],[-38,-237],[-80,-258],[-140,-280],[-178,-284],[-199,-278],[-217,-265],[-293,-184],[-339,-129],[-384,-67],[-396,-60],[-409,-58],[-438,-65]],"props":{"grade":"other","state":"open"},"r":1,"src":["osm:way/393312736","skimap:ef0b8b0f6c1db5ecc743d261ad9e138d2de94ae4"]}
+},
+"rev":1,
+"site":"3fb8a48537b3",
+"site_aliases":[],
+"title":{"en":"Jermuk","he":"ג'רמוק (ארמניה)"}
+}

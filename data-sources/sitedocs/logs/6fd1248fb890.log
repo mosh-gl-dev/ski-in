@@ -1,0 +1,16 @@
+6fd1248fb890 in fr_22k (header 74316d1704b5): 37 lines, l0 18955
+objects {'lift': 4, 'place': 8, 'run': 8, 'seg': 10} aliases 5 pack {}
+ids minted 0, reused by geometry 0
+site 6fd1248fb890, planet fr_22k (header 74316d1704b5), l0 18955, ln 37
+lines by class: advanced 3, easy 8, intermediate 8, lift 4, other 1, river 13
+lift lines 4, run/link lines 20, rivers 13
+objects by kind: lift 4, place 8, run 8, seg 10 | children 14 | aliases 5 | unstable 0
+runn lines 10 in 8 runs, unnamed pieces 10
+places 8, props 0, crowds 0, instance rows bound 0
+worst line distance 0.65 m, frame error 0.26 m
+hand lifts not matched: none
+hand places not baked: Grand Renaud, Église d'Ornon
+6fd1248fb890.doc.json    11844 bytes raw,   3183 gzip
+6fd1248fb890.bind.json    1176 bytes raw,    560 gzip
+6fd1248fb890.ids.json     4692 bytes raw,   1085 gzip
+OK

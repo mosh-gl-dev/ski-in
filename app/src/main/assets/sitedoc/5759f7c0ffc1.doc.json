@@ -1,0 +1,30 @@
+{
+"aliases":{
+"place:cafe-goderdzi":"place:osm-n3084286520",
+"place:chalet-goderdzi":"place:osm-n5426542880",
+"place:goderdzi":"place:osm-n6217319797",
+"place:goderdzi-lounge":"place:osm-w1467972898"
+},
+"base":{"planet":"caucasus_5k","src":["planet:caucasus_5k","openskimap:data-sources/sitedocs/src/5759f7c0ffc1.skimap.json","osm:data-sources/osm/sites/5759f7c0ffc1.pkl"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[41.62224,42.50234],"proj":"eqr:111320:111200 (=Planet.place)","r_km":2.73,"unit":"m"},
+"key":"goderdzi",
+"objects":{
+"lift:chanchakhi":{"kind":"lift","name":"Chanchakhi","props":{"lift_kind":"bubble","seats":6,"state":"open"},"prov":{"seats":"openskimap.occupancy"},"r":1,"sections":[{"id":"lift:chanchakhi/sec.1","line":[[-192,-72],[-140,-144],[-35,-288],[44,-396],[122,-504],[148,-540],[201,-611],[331,-791],[436,-935],[541,-1079],[593,-1151],[619,-1187],[723,-1331],[776,-1403],[906,-1583],[959,-1655]],"pylons":"baked","src":["osm:way/480282229","skimap:23edaad8e598ede1501ceb512218429eaff29037"]}],"src":["osm:way/480282229","skimap:23edaad8e598ede1501ceb512218429eaff29037"]},
+"lift:osm-w563019429":{"kind":"lift","props":{"lift_kind":"carpet","state":"open"},"r":1,"sections":[{"id":"lift:osm-w563019429/sec.1","line":[[-885,1570],[-871,1436]],"pylons":"baked","src":["osm:way/563019429","skimap:061efdfbdb538a3caf51548cfc9b951ee78c3b60"]}],"src":["osm:way/563019429","skimap:061efdfbdb538a3caf51548cfc9b951ee78c3b60"]},
+"lift:zanka":{"kind":"lift","name":"Zanka","props":{"lift_kind":"gondola","seats":8,"state":"open"},"prov":{"seats":"openskimap.occupancy"},"r":1,"sections":[{"id":"lift:zanka/sec.1","line":[[-960,1626],[-916,1548],[-753,1229],[-657,1027],[-599,906],[-519,746],[-419,546],[-340,386],[-279,266],[-198,107],[-158,27]],"pylons":"baked","src":["osm:way/480281068","skimap:bfb448c1a62589c952b87e52b8267b16bdeb457a"]}],"src":["osm:way/480281068","skimap:bfb448c1a62589c952b87e52b8267b16bdeb457a"]},
+"place:osm-n3084286520":{"at":[663,1134],"kind":"place","name":"Cafe Goderdzi","props":{"place_kind":"food"},"r":1,"src":["osm:node/3084286520"]},
+"place:osm-n5426542880":{"at":[-885,1736],"kind":"place","name":"Chalet Goderdzi","props":{"place_kind":"food"},"r":1,"src":["osm:node/5426542880"]},
+"place:osm-n6217319797":{"at":[-924,1772],"kind":"place","name":"Goderdzi","props":{"place_kind":"village"},"r":1,"src":["osm:node/6217319797"]},
+"place:osm-w1467972898":{"at":[-935,1628],"kind":"place","name":"Goderdzi Lounge","props":{"place_kind":"food"},"r":1,"src":["osm:way/1467972898"]},
+"run:yaila-1":{"kind":"run","name":"Yaila 1","props":{"grade":"red","state":"open"},"prov":{"grade":"bake.line_cls","name":"bake.runn"},"r":1,"segs":[{"id":"run:yaila-1/s01","line":[[969,-1665],[923,-1654],[895,-1643],[838,-1600],[805,-1568],[731,-1446],[688,-1371],[625,-1261],[572,-1163]],"src":["osm:way/1121920280","skimap:b8a1c20948897cf9128f57bc1bbf4059242814a4"]},{"id":"run:yaila-1/s02","line":[[1056,-1545],[943,-1470],[887,-1440],[847,-1414],[648,-1242],[593,-1185],[573,-1152],[549,-1060],[528,-1017],[497,-971],[431,-892],[401,-845],[354,-762],[282,-657],[227,-588],[169,-522],[126,-476],[97,-438],[65,-392],[0,-282],[-65,-201],[-84,-176],[-155,-70],[-185,-32]],"src":["osm:way/1121920279","skimap:f7d0030eeb04e3ad86feedde4039990f157ac42d"]}],"src":["osm:way/1121920279","osm:way/1121920280","skimap:b8a1c20948897cf9128f57bc1bbf4059242814a4","skimap:f7d0030eeb04e3ad86feedde4039990f157ac42d"]},
+"run:yaila-2":{"kind":"run","name":"Yaila 2","props":{"grade":"blue","state":"open"},"prov":{"grade":"bake.line_cls","name":"bake.runn"},"r":1,"segs":[{"id":"run:yaila-2/s01","line":[[-5,63],[-189,200],[-363,350]],"src":["osm:way/1232374508","skimap:44f52d345a148a8cdbc2da97861384d265bde8fe"]},{"id":"run:yaila-2/s02","line":[[969,-1665],[1010,-1640],[1032,-1618],[1050,-1584],[1056,-1545],[1058,-1490],[1053,-1450],[1036,-1397],[991,-1286],[979,-1240],[976,-1209],[981,-1162],[993,-1099],[1022,-950],[1032,-895],[1033,-848],[1028,-825],[1019,-803],[887,-558],[861,-528],[829,-507],[799,-501],[738,-506],[718,-499],[706,-490],[640,-401],[594,-346],[511,-249],[479,-213],[433,-168],[326,-72],[288,-44],[260,-30],[185,-2],[84,21],[12,52],[-18,57],[-71,47],[-123,26],[-157,6],[-198,-37],[-216,-42],[-231,-33],[-244,-8],[-247,23],[-246,79]],"src":["osm:way/1121920278","skimap:b3f8c8ecedbd719bf98ce65bcb67cba269b1972f"]}],"src":["osm:way/1121920278","osm:way/1232374508","skimap:44f52d345a148a8cdbc2da97861384d265bde8fe","skimap:b3f8c8ecedbd719bf98ce65bcb67cba269b1972f"]},
+"run:zanka-1":{"kind":"run","name":"Zanka 1","props":{"grade":"blue","state":"open"},"prov":{"grade":"bake.line_cls","name":"bake.runn"},"r":1,"segs":[{"id":"run:zanka-1/s01","line":[[-166,1],[-216,52],[-269,101],[-299,137],[-309,166],[-316,229],[-328,275],[-351,325],[-377,365],[-424,419],[-474,470],[-515,519],[-538,541],[-643,613],[-730,669],[-775,702],[-799,723],[-822,755],[-887,865],[-988,998],[-1032,1074],[-1047,1110],[-1056,1149],[-1058,1180],[-1055,1236],[-1046,1282],[-987,1489],[-986,1520],[-1003,1597],[-1003,1627],[-994,1646],[-971,1665]],"src":["osm:way/1121922354","osm:way/1121922358","skimap:1493570425211cb6c0f7194454143ca8519c0643"]}],"src":["osm:way/1121922354","osm:way/1121922358","skimap:1493570425211cb6c0f7194454143ca8519c0643"]},
+"seg:osm-w1121922356":{"kind":"seg","line":[[-76,-188],[-191,-107],[-208,-82],[-213,-53]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/1121922356","skimap:03f6c456e252d90fff1fb6f21f1b3b4cec22ef01"]},
+"seg:osm-w1478512364":{"kind":"seg","line":[[-867,1425],[-863,1463],[-870,1542],[-875,1581],[-887,1618]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/1478512364","skimap:2dfa8905ae915850bbabbb22804d95fdf019c350"]}
+},
+"rev":1,
+"site":"5759f7c0ffc1",
+"site_aliases":[],
+"title":{"en":"Goderdzi","he":"גודרדזי"}
+}

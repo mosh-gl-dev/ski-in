@@ -1,0 +1,18 @@
+{
+"aliases":{},
+"base":{"planet":"caucasus_5k","src":["planet:caucasus_5k","openskimap:data-sources/sitedocs/src/22af63bfa243.skimap.json","osm:data-sources/osm/sites/22af63bfa243.pkl"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[32.946965,50.04933],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.24,"unit":"m"},
+"key":"fereydunshahr_ski_resort",
+"objects":{
+"lift:osm-w482236033":{"kind":"lift","name":"تلسکی","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:osm-w482236033/sec.1","line":[[136,329],[92,251],[71,213],[47,175],[3,98],[-20,60],[-41,20],[-84,-57],[-107,-95],[-129,-134],[-151,-172],[-194,-250],[-215,-289],[-236,-329]],"pylons":"baked","src":["osm:way/482236033","skimap:c83d88eaa16b0c37817ec73eb792faa6e7739877"]}],"src":["osm:way/482236033","skimap:c83d88eaa16b0c37817ec73eb792faa6e7739877"]},
+"lift:osm-w633247487":{"kind":"lift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:osm-w633247487/sec.1","line":[[304,267],[248,183]],"pylons":"baked","src":["osm:way/633247487","skimap:d316ae1fdec17294f3c7cbfa8f474b527e33764e"]}],"src":["osm:way/633247487","skimap:d316ae1fdec17294f3c7cbfa8f474b527e33764e"]},
+"seg:osm-w633247488":{"kind":"seg","line":[[-239,-311],[-257,-275],[-285,-219],[-295,-189],[-299,-158],[-299,-135],[-296,-120],[-287,-100],[-263,-68],[-205,-15],[-180,15],[-119,108],[-75,192],[-58,217],[-33,230],[29,239],[56,250],[78,270],[120,327]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/633247488","skimap:ed29674511319ace742eb5a6a842788748464dc2"]},
+"seg:osm-w633247493":{"kind":"seg","line":[[144,37],[155,83],[163,121],[166,160],[165,192],[160,310]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/633247493","skimap:22a54de23a8b319579983f5f66c4e11bc7e3328a"]},
+"seg:osm-w633247494":{"kind":"seg","line":[[-220,-319],[-205,-291],[-146,-187],[-127,-163],[-75,-115],[-56,-90],[-44,-61],[-20,22],[-3,58],[30,112],[90,215],[148,319]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/633247494","skimap:b29042772536a17ec2c5bddaa6cfdd0c970b2912"]}
+},
+"rev":1,
+"site":"22af63bfa243",
+"site_aliases":[],
+"title":{"en":"Fereydunshahr Ski Resort","he":"פרידונשהר"}
+}

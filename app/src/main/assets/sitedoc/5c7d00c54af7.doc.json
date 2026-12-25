@@ -1,0 +1,20 @@
+{
+"aliases":{
+"place:almgasthof-spitzer":"place:osm-w274888501"
+},
+"base":{"planet":"at_20k","src":["planet:at_20k","openskimap:data-sources/sitedocs/src/5c7d00c54af7.skimap.json","osm:data-sources/osm/sites/5c7d00c54af7.pkl"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[47.278235,14.981945],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.01,"unit":"m"},
+"key":"preggrabenhoehe",
+"objects":{
+"place:osm-w274888501":{"at":[225,-77],"kind":"place","name":"Almgasthof Spitzer","props":{"place_kind":"food"},"r":1,"src":["osm:way/274888501"]},
+"seg:osm-w1202405289":{"kind":"seg","line":[[-127,-112],[-149,-73],[-193,4],[-206,46],[-190,83],[-105,107],[-60,112],[-16,108],[27,97],[70,84]],"name":"Ehemalige Blaue Piste","props":{"grade":"other","state":"open"},"r":1,"src":["osm:way/1202405289","skimap:d84ffa1cf35ec7dc804c1d9a5581065ac77d1b02"]},
+"seg:osm-w1202405290":{"kind":"seg","line":[[-136,-96],[-128,-53],[-109,-15],[-81,18],[-49,48],[-14,72],[26,84],[70,84]],"name":"Ehemalige Rote Piste","props":{"grade":"other","state":"open"},"r":1,"src":["osm:way/1202405290","skimap:b781e3fef26b7597b15f98e6284f24d900691c3a"]},
+"seg:osm-w1202405292":{"kind":"seg","line":[[206,-42],[174,-32],[119,14],[95,41],[81,74]],"name":"Ehemalige Blaue Piste","props":{"grade":"other","state":"open"},"r":1,"src":["osm:way/1202405292","skimap:a25c5fdb85537e4a3af7f70ce292ff78a03f251c"]},
+"seg:osm-w1202405293":{"kind":"seg","line":[[-108,-93],[-31,-86],[2,-67],[30,-40],[51,-8],[87,61]],"name":"Ehemalige Schwarze Piste","props":{"grade":"other","state":"open"},"r":1,"src":["osm:way/1202405293","skimap:76a2aa1cfc761099efea34fc1d3a522fb820754d"]}
+},
+"rev":1,
+"site":"5c7d00c54af7",
+"site_aliases":[],
+"title":{"en":"Preggrabenhöhe","he":""}
+}

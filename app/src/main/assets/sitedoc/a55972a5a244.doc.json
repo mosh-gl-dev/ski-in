@@ -1,0 +1,36 @@
+{
+"aliases":{
+"place:ascherdorf":"place:osm-n1913812739",
+"place:banken":"place:osm-n13469145872",
+"place:grub":"place:osm-n280682809",
+"place:hinterthiersee":"place:osm-n240056969",
+"place:schattberg":"place:osm-n1913765984",
+"place:schattberg-1108":"place:osm-n1913765984",
+"place:wieshof":"place:osm-n824850898"
+},
+"base":{"planet":"at_20k","src":["planet:at_20k","openskimap:data-sources/sitedocs/src/a55972a5a244.skimap.json","osm:data-sources/osm/sites/a55972a5a244.pkl"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[47.58039,12.065635],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.16,"unit":"m"},
+"key":"hinterthiersee",
+"objects":{
+"lift:haltjochlift":{"kind":"lift","name":"Haltjochlift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:haltjochlift/sec.1","line":[[52,334],[38,156],[24,-22],[9,-200],[-1,-334]],"pylons":"baked","src":["osm:way/452368842","skimap:2befbcb86b41be049e905611c8a1734ba9b38295"]}],"src":["osm:way/452368842","skimap:2befbcb86b41be049e905611c8a1734ba9b38295"]},
+"lift:ubungslift":{"kind":"lift","name":"Übungslift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:ubungslift/sec.1","line":[[79,321],[120,183]],"pylons":"baked","src":["osm:way/452369440","skimap:bbf51b30f0700eca8779117f64f99a8b7892facd"]}],"src":["osm:way/452369440","skimap:bbf51b30f0700eca8779117f64f99a8b7892facd"]},
+"place:osm-n13469145872":{"at":[736,194],"kind":"place","name":"Bänken","props":{"place_kind":"village"},"r":1,"src":["osm:node/13469145872"]},
+"place:osm-n1913765984":{"at":[-82,-358],"kind":"place","name":"Schattberg 1108","props":{"place_kind":"peak"},"r":1,"src":["osm:node/1913765984"]},
+"place:osm-n1913812739":{"at":[-1122,1141],"kind":"place","name":"Ascherdorf","props":{"place_kind":"village"},"r":1,"src":["osm:node/1913812739"]},
+"place:osm-n240056969":{"at":[79,396],"kind":"place","name":"Hinterthiersee","props":{"place_kind":"village"},"r":1,"src":["osm:node/240056969"]},
+"place:osm-n280682809":{"at":[-844,230],"kind":"place","name":"Grub","props":{"place_kind":"village"},"r":1,"src":["osm:node/280682809"]},
+"place:osm-n824850898":{"at":[-366,-151],"kind":"place","name":"Wieshof","props":{"place_kind":"food"},"r":1,"src":["osm:node/824850898"]},
+"run:wieshof":{"kind":"run","name":"Wieshof","props":{"grade":"blue","state":"open"},"prov":{"grade":"bake.line_cls","name":"bake.runn"},"r":1,"segs":[{"id":"run:wieshof/s01","line":[[-254,49],[-244,83],[-173,122],[-136,138],[-107,159],[-79,187]],"src":["osm:relation/19975143","osm:way/1073279317","skimap:9aba232f257059423292cfccc6d9b1cebdc6746a"]}],"src":["osm:relation/19975143","osm:way/1073279317","skimap:9aba232f257059423292cfccc6d9b1cebdc6746a"]},
+"seg:osm-w1073279314":{"kind":"seg","line":[[3,-286],[48,-213],[75,-132],[77,-89],[75,-47],[63,38],[63,80],[71,123],[74,165],[76,208],[72,250],[63,292],[52,334]],"props":{"grade":"black","state":"open"},"r":1,"src":["osm:way/1073279314","skimap:ce88a132d86ac64639ab2ea6b13948229be5c4e7"]},
+"seg:osm-w1073279315":{"kind":"seg","line":[[3,-286],[-35,-264],[-164,-235],[-204,-217],[-279,-172],[-308,-145],[-280,-117],[-242,-95],[-207,-68],[-182,-33],[-152,49],[-108,126],[-51,193],[-25,228],[-6,267],[52,334]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/1073279315","skimap:a542e96b2ab2352737e379bdc1f78b367d41dbcc"]},
+"seg:osm-w1073279320":{"kind":"seg","line":[[-79,187],[-49,196]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/1073279320","skimap:773d3e2aed65857c9144b112e62ea0eead6cde76"]},
+"seg:osm-w1073279321":{"kind":"seg","line":[[77,-97],[115,-74],[203,-68],[238,-41],[264,-6],[277,35],[283,78],[301,119],[304,161],[273,193],[232,208],[189,218],[146,224],[104,237],[69,264]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/1073279321","skimap:310f0a2bdd94d852ff4e1b647574cf6fb78e2eb7"]},
+"seg:osm-w1073279322":{"kind":"seg","line":[[120,183],[94,212],[77,247],[70,284],[79,321]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/1073279322","skimap:4077f798645119a3508578051a82ecf0f8d43915"]},
+"seg:osm-w424512610":{"kind":"seg","line":[[-229,-87],[-187,-78],[-146,-63],[-104,-56],[-65,-38],[14,-4],[-2,23],[-45,29],[-127,55],[-169,59],[-254,49]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/424512610","skimap:181e1f5b0aa3c7e37235f8b21735f96bbd54192b"]}
+},
+"rev":1,
+"site":"a55972a5a244",
+"site_aliases":[],
+"title":{"en":"Hinterthiersee – Tirolina","he":""}
+}

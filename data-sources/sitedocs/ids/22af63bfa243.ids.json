@@ -1,0 +1,14 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"lift:osm-w482236033":{"keys":["name:تلسکی","osm:way/482236033"],"kind":"lift","sig":[136,329,-236,-329]},
+"lift:osm-w482236033/sec.1":{"keys":["osm:way/482236033"],"kind":"sec","sig":[136,329,-236,-329]},
+"lift:osm-w633247487":{"keys":["osm:way/633247487"],"kind":"lift","sig":[304,267,248,183]},
+"lift:osm-w633247487/sec.1":{"keys":["osm:way/633247487"],"kind":"sec","sig":[304,267,248,183]},
+"seg:osm-w633247488":{"keys":["osm:way/633247488"],"kind":"seg","sig":[-239,-311,120,327]},
+"seg:osm-w633247493":{"keys":["osm:way/633247493"],"kind":"seg","sig":[144,37,160,310]},
+"seg:osm-w633247494":{"keys":["osm:way/633247494"],"kind":"seg","sig":[-220,-319,148,319]}
+},
+"site":"22af63bfa243"
+}

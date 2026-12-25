@@ -1,0 +1,107 @@
+{
+ "about": "A second undo reverts the batch before (not the first undo).",
+ "batch": {
+  "base_rev": 1,
+  "batch": "g-u2",
+  "device": "golden",
+  "ops": [
+   {
+    "batch": "prev",
+    "op": "revert"
+   }
+  ],
+  "seq": 4,
+  "site": "3e67d6a45d39",
+  "t": 1798000000000,
+  "v": 1,
+  "via": "hand"
+ },
+ "ctx": {
+  "heading_deg": 0,
+  "profile": "phone",
+  "span_m": 600
+ },
+ "expect": {
+  "diff": {
+   "PROPS_LIVE": [
+    "lift:b2"
+   ]
+  },
+  "objects": {
+   "lift:b2": {
+    "props.colour": "#69727b"
+   },
+   "lift:b3": {
+    "props.colour": "#69727b"
+   }
+  },
+  "ok": true,
+  "res": [
+   {
+    "target": "g-h0"
+   }
+  ],
+  "reverted": [
+   "g-h0",
+   "g-h1"
+  ]
+ },
+ "history": [
+  {
+   "base_rev": 1,
+   "batch": "g-h0",
+   "device": "golden",
+   "ops": [
+    {
+     "id": "lift:b2",
+     "op": "set",
+     "props": {
+      "colour": "green"
+     }
+    }
+   ],
+   "seq": 1,
+   "site": "3e67d6a45d39",
+   "t": 1798000000000,
+   "v": 1,
+   "via": "hand"
+  },
+  {
+   "base_rev": 1,
+   "batch": "g-h1",
+   "device": "golden",
+   "ops": [
+    {
+     "id": "lift:b3",
+     "op": "set",
+     "props": {
+      "colour": "red"
+     }
+    }
+   ],
+   "seq": 2,
+   "site": "3e67d6a45d39",
+   "t": 1798000000000,
+   "v": 1,
+   "via": "hand"
+  },
+  {
+   "base_rev": 1,
+   "batch": "g-u1",
+   "device": "golden",
+   "ops": [
+    {
+     "batch": "prev",
+     "op": "revert"
+    }
+   ],
+   "seq": 3,
+   "site": "3e67d6a45d39",
+   "t": 1798000000000,
+   "v": 1,
+   "via": "hand"
+  }
+ ],
+ "name": "revert_twice",
+ "site": "3e67d6a45d39"
+}

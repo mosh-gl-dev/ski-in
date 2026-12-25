@@ -1,0 +1,16 @@
+{
+"aliases":{},
+"base":{"planet":"caucasus_5k","src":["planet:caucasus_5k","openskimap:data-sources/sitedocs/src/b589add5c7ff.skimap.json","osm:data-sources/osm/sites/b589add5c7ff.pkl"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[38.88184,40.287385],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.46,"unit":"m"},
+"key":"bingoel_hesarek",
+"objects":{
+"lift:osm-w951915601":{"kind":"lift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:osm-w951915601/sec.1","line":[[123,562],[94,342],[63,122],[34,-98],[7,-319],[-28,-583]],"pylons":"baked","src":["osm:way/951915601","skimap:73d9d042388ddd7d1e3f585c40cab597b3445b47"]}],"src":["osm:way/951915601","skimap:73d9d042388ddd7d1e3f585c40cab597b3445b47"]},
+"seg:osm-w1358511677":{"kind":"seg","line":[[-7,-584],[22,-572],[41,-559],[56,-542],[69,-522],[90,-480],[117,-422],[133,-386],[144,-348],[153,-293],[156,-246],[153,-150],[143,-72],[124,46],[120,85],[124,165],[132,363],[143,482],[152,577]],"props":{"grade":"other","state":"open"},"r":1,"src":["osm:way/1358511677","skimap:a387231082bbe34b40aa23895e2e6b4f429e5af2"]},
+"seg:osm-w1358511678":{"kind":"seg","line":[[-49,-579],[-70,-537],[-125,-395],[-140,-358],[-152,-296],[-152,-241],[-137,-155],[-124,-60],[-112,19],[-104,50],[-95,72],[-78,98],[2,188],[25,219],[40,247],[54,301],[72,411],[96,537],[105,584]],"props":{"grade":"other","state":"open"},"r":1,"src":["osm:way/1358511678","skimap:bf0ec178a58ec8cad9bbf322d9df53aa8e977e8e"]}
+},
+"rev":1,
+"site":"b589add5c7ff",
+"site_aliases":[],
+"title":{"en":"Bingöl Hesarek","he":"הסארק (בינגל)"}
+}

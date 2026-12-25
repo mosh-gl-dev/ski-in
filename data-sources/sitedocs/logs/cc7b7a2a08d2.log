@@ -1,0 +1,17 @@
+cc7b7a2a08d2 in at_20k (header a190224745dc): 435 lines, l0 12251
+objects {'lift': 40, 'place': 145, 'run': 53, 'seg': 112} aliases 198 pack {}
+ids minted 0, reused by geometry 0
+places without a source: Eberleiten
+site cc7b7a2a08d2, planet at_20k (header a190224745dc), l0 12251, ln 435
+lines by class: advanced 13, easy 87, ground_lift 3, intermediate 79, lift 37, link 1, other 2, river 213
+lift lines 40, run/link lines 182, rivers 213
+objects by kind: lift 40, place 145, run 53, seg 112 | children 110 | aliases 198 | unstable 1
+runn lines 70 in 53 runs, unnamed pieces 112
+places 145, props 0, crowds 0, instance rows bound 0
+worst line distance 0.68 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+cc7b7a2a08d2.doc.json   112984 bytes raw,  29658 gzip
+cc7b7a2a08d2.bind.json   10118 bytes raw,   3173 gzip
+cc7b7a2a08d2.ids.json    47074 bytes raw,   9804 gzip
+OK

@@ -1,0 +1,16 @@
+daf8f4d29a2b in fr_22k (header 74316d1704b5): 150 lines, l0 16204
+objects {'lift': 25, 'place': 65, 'run': 43, 'seg': 27} aliases 73 pack {}
+ids minted 0, reused by geometry 0
+site daf8f4d29a2b, planet fr_22k (header 74316d1704b5), l0 16204, ln 150
+lines by class: advanced 6, easy 56, ground_lift 1, intermediate 34, lift 25, link 4, other 2, river 22
+lift lines 26, run/link lines 102, rivers 22
+objects by kind: lift 25, place 65, run 43, seg 27 | children 101 | aliases 73 | unstable 0
+runn lines 75 in 43 runs, unnamed pieces 27
+places 65, props 0, crowds 0, instance rows bound 0
+worst line distance 0.67 m, frame error 0.33 m
+hand lifts not matched: none
+hand places not baked: none
+daf8f4d29a2b.doc.json    68605 bytes raw,  16527 gzip
+daf8f4d29a2b.bind.json    4884 bytes raw,   1717 gzip
+daf8f4d29a2b.ids.json    30156 bytes raw,   5867 gzip
+OK

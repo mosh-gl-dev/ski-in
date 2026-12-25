@@ -1,0 +1,16 @@
+98ccae3a1862 in fr_22k (header 74316d1704b5): 42 lines, l0 18714
+objects {'lift': 7, 'place': 9, 'run': 13, 'seg': 6} aliases 8 pack {}
+ids minted 0, reused by geometry 0
+site 98ccae3a1862, planet fr_22k (header 74316d1704b5), l0 18714, ln 42
+lines by class: easy 18, ground_lift 1, intermediate 8, lift 7, other 2, river 6
+lift lines 8, run/link lines 28, rivers 6
+objects by kind: lift 7, place 9, run 13, seg 6 | children 30 | aliases 8 | unstable 0
+runn lines 22 in 13 runs, unnamed pieces 6
+places 9, props 0, crowds 0, instance rows bound 0
+worst line distance 0.66 m, frame error 0.30 m
+hand lifts not matched: none
+hand places not baked: Lac d'Isaby
+98ccae3a1862.doc.json    15663 bytes raw,   4354 gzip
+98ccae3a1862.bind.json    1281 bytes raw,    629 gzip
+98ccae3a1862.ids.json     6446 bytes raw,   1410 gzip
+OK

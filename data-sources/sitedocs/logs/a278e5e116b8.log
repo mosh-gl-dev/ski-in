@@ -1,0 +1,17 @@
+a278e5e116b8 in it_22k (header 97580610dd8f): 35 lines, l0 12293
+objects {'lift': 2, 'place': 5, 'run': 8, 'seg': 3} aliases 4 pack {}
+ids minted 0, reused by geometry 0
+hand lifts not in the bake: Biancani
+site a278e5e116b8, planet it_22k (header 97580610dd8f), l0 12293, ln 35
+lines by class: advanced 1, easy 5, ground_lift 1, intermediate 5, lift 1, river 22
+lift lines 2, run/link lines 11, rivers 22
+objects by kind: lift 2, place 5, run 8, seg 3 | children 10 | aliases 4 | unstable 0
+runn lines 8 in 8 runs, unnamed pieces 3
+places 5, props 0, crowds 0, instance rows bound 0
+worst line distance 0.69 m, frame error 0.48 m
+hand lifts not matched: Biancani
+hand places not baked: none
+a278e5e116b8.doc.json     7494 bytes raw,   2427 gzip
+a278e5e116b8.bind.json     877 bytes raw,    492 gzip
+a278e5e116b8.ids.json     2677 bytes raw,    742 gzip
+OK

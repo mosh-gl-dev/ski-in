@@ -1,0 +1,42 @@
+{
+"aliases":{
+"place:alpengasthof-dunhofenhutte":"place:osm-n3010941154",
+"place:nassfeldriegel":"place:osm-n2530040651",
+"place:nassfeldriegel-2238":"place:osm-n2530040651",
+"place:thermiktreff":"place:osm-w36514245"
+},
+"base":{"planet":"at_20k","src":["planet:at_20k","openskimap:data-sources/sitedocs/src/39c606bbda9a.skimap.json","osm:data-sources/osm/sites/39c606bbda9a.pkl"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[46.77617,13.15175],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.48,"unit":"m"},
+"key":"embergeralm",
+"objects":{
+"lift:nassfeldlift":{"kind":"lift","name":"Nassfeldlift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:nassfeldlift/sec.1","line":[[-391,118],[-395,161],[-399,205],[-407,292],[-426,509],[-439,639]],"pylons":"baked","src":["osm:way/373174018","skimap:b187a24ad75ba21fb8f3f7fe08d23ec7c4a49cbf"]}],"src":["osm:way/373174018","skimap:b187a24ad75ba21fb8f3f7fe08d23ec7c4a49cbf"]},
+"lift:ochsenalmlift":{"kind":"lift","name":"Ochsenalmlift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:ochsenalmlift/sec.1","line":[[125,-639],[134,-556],[145,-473],[156,-390],[177,-224]],"pylons":"baked","src":["osm:way/373174019","skimap:893858515f9f3d747d681f081324151fff1f4926"]}],"src":["osm:way/373174019","skimap:893858515f9f3d747d681f081324151fff1f4926"]},
+"lift:seeleit-n-lift":{"kind":"lift","name":"Seeleit'n Lift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:seeleit-n-lift/sec.1","line":[[20,-179],[-42,-119],[-135,-30],[-260,87],[-322,147],[-384,207]],"pylons":"baked","src":["osm:way/373174017","skimap:8f0170a10b1af2cc8fcac601432e50b7d19eac17"]}],"src":["osm:way/373174017","skimap:8f0170a10b1af2cc8fcac601432e50b7d19eac17"]},
+"lift:ubungslift":{"kind":"lift","name":"Übungslift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:ubungslift/sec.1","line":[[187,-182],[64,-170]],"pylons":"baked","src":["osm:way/373174020","skimap:6159c7fee82e71377abd715cf5b9ef47325fdaaf"]}],"src":["osm:way/373174020","skimap:6159c7fee82e71377abd715cf5b9ef47325fdaaf"]},
+"lift:ubungslift-drag":{"kind":"lift","name":"Übungslift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:ubungslift-drag/sec.1","line":[[89,-273],[-11,-214]],"pylons":"baked","src":["osm:way/373174021","skimap:17009db071513376490e2b9da8abc47b01fd0873"]}],"src":["osm:way/373174021","skimap:17009db071513376490e2b9da8abc47b01fd0873"]},
+"place:osm-n2530040651":{"at":[-380,933],"kind":"place","name":"Naßfeldriegel 2238","props":{"place_kind":"peak"},"r":1,"src":["osm:node/2530040651"]},
+"place:osm-n3010941154":{"at":[447,-44],"kind":"place","name":"Alpengasthof Dünhofenhütte","props":{"place_kind":"food"},"r":1,"src":["osm:node/3010941154"]},
+"place:osm-w36514245":{"at":[-113,-406],"kind":"place","name":"Thermiktreff","props":{"place_kind":"food"},"r":1,"src":["osm:way/36514245"]},
+"run:b6":{"kind":"run","name":"B6","props":{"grade":"red","state":"open"},"prov":{"grade":"bake.line_cls","name":"bake.runn"},"r":1,"segs":[{"id":"run:b6/s01","line":[[434,101],[438,62],[411,36],[349,-11],[293,-66]],"src":["osm:way/1013512827","skimap:accede3b6dfd5c7a178782cade57be0ba4b538f9"]}],"src":["osm:way/1013512827","skimap:accede3b6dfd5c7a178782cade57be0ba4b538f9"]},
+"seg:osm-w1054820315":{"kind":"seg","line":[[172,-262],[208,-283],[230,-318],[243,-359],[246,-444],[232,-528],[220,-570],[200,-607],[167,-633],[125,-639]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/1054820315","skimap:1bcee9b1b80f0225b7e202bd4a3c220372d99cd9"]},
+"seg:osm-w1054820316":{"kind":"seg","line":[[172,-262],[189,-224],[187,-182]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/1054820316","skimap:4d1e96d3dc3ff4d4185b7962657f3229fe63b04e"]},
+"seg:osm-w1054820317":{"kind":"seg","line":[[64,-170],[104,-185],[147,-190],[187,-182]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/1054820317","skimap:ea20f19e3f7ec71aa44fdc85e1b896e70296fab3"]},
+"seg:osm-w1054820318":{"kind":"seg","line":[[64,-170],[38,-182],[20,-179]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/1054820318","skimap:288d2ad872fa228f7bef828479a1e2a56b60b209"]},
+"seg:osm-w1054820319":{"kind":"seg","line":[[-11,-214],[30,-218],[64,-240],[89,-273]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/1054820319","skimap:64139e7e24d96d9b71d020a3d9e545ab94451ac9"]},
+"seg:osm-w1054820320":{"kind":"seg","line":[[-11,-214],[17,-186]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/1054820320","skimap:4166f7fce3d2740c6241e5d996444bb79b8dacd3"]},
+"seg:osm-w1054820321":{"kind":"seg","line":[[23,-187],[21,-209],[41,-221]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/1054820321","skimap:34942f6a251e99aefdb728f05a256d426fa1e379"]},
+"seg:osm-w1054820322":{"kind":"seg","line":[[-436,607],[-411,572],[-395,533],[-386,491],[-377,406],[-370,278],[-363,193],[-370,152],[-391,118]],"props":{"grade":"black","state":"open"},"r":1,"src":["osm:way/1054820322","osm:way/1054820325","skimap:2d1d3828e3415e9f65eed6f74c12a12bc0821e1a"]},
+"seg:osm-w1054820323":{"kind":"seg","line":[[-362,186],[-323,170],[-288,147],[-198,55],[-62,-47],[-2,-108],[23,-143],[33,-184]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/1054820323","skimap:f1f5e4ae18c8732bf2c2882365bc7fcce24a44f7"]},
+"seg:osm-w1054820324":{"kind":"seg","line":[[-368,171],[-350,131],[-294,61],[-191,-24],[-95,-118],[-24,-173],[17,-186]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/1054820324","skimap:47d280277faf31d114e2a3eba50aaae765bd3fb8"]},
+"seg:osm-w1054820326":{"kind":"seg","line":[[-436,607],[-396,588],[-316,550],[-120,447],[-40,410],[1,392],[75,344],[111,318],[145,290],[173,256],[203,224],[311,148],[350,126],[434,101]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/1054820326","skimap:14d37c2ae792c2540c8a98f32af22726e401fbae"]},
+"seg:osm-w1054820329":{"kind":"seg","line":[[148,288],[111,273],[75,251],[47,224],[9,205],[-26,183],[-68,181],[-107,166],[-142,144],[-166,111],[-198,85],[-229,56],[-245,20]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/1054820329","skimap:eeb8253368b73b966496bc28d9ce41e3bb4cd1e6"]},
+"seg:osm-w1054820330":{"kind":"seg","line":[[81,-260],[148,-308],[214,-358],[244,-387]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/1054820330","skimap:a5933c28f48c5220941929acde674d8e706a64e1"]},
+"seg:osm-w1054820331":{"kind":"seg","line":[[172,-262],[129,-263],[89,-273]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/1054820331","skimap:360f80ebf8a65c4c3e38f4f1e3e060da55d9f10f"]},
+"seg:osm-w62264109":{"kind":"seg","line":[[293,-66],[226,-114],[201,-145],[187,-182]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/1054820328","osm:way/62264109","skimap:f7b7e6c446bf5020640395ff8215807f54b53230"]}
+},
+"rev":1,
+"site":"39c606bbda9a",
+"site_aliases":[],
+"title":{"en":"Embergeralm","he":""}
+}

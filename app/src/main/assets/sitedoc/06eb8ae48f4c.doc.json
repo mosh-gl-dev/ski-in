@@ -1,0 +1,27 @@
+{
+"aliases":{
+"place:edlau":"place:osm-n2351319909",
+"place:friedental":"place:osm-n2351315372",
+"place:harmanschlag":"place:osm-n240075733"
+},
+"base":{"planet":"at_20k","src":["planet:at_20k","openskimap:data-sources/sitedocs/src/06eb8ae48f4c.skimap.json","osm:data-sources/osm/sites/06eb8ae48f4c.pkl"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[48.65351,14.784055],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.06,"unit":"m"},
+"key":"arralifte_harmanschlag",
+"objects":{
+"lift:fantasticlift":{"kind":"lift","name":"Fantasticlift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:fantasticlift/sec.1","line":[[241,22],[67,83]],"pylons":"baked","src":["osm:way/146957533","skimap:8950fe5e59130391183324d382a10a72152fda23"]}],"src":["osm:way/146957533","skimap:8950fe5e59130391183324d382a10a72152fda23"]},
+"lift:panoramalift":{"kind":"lift","name":"Panoramalift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:panoramalift/sec.1","line":[[171,-49],[-36,-39],[-242,-30]],"pylons":"baked","src":["osm:way/146957534","skimap:4abe1a3f5e9682f8756fa2badbeafaab317006db"]}],"src":["osm:way/146957534","skimap:4abe1a3f5e9682f8756fa2badbeafaab317006db"]},
+"place:osm-n2351315372":{"at":[-551,-57],"kind":"place","name":"Friedental","props":{"place_kind":"village"},"r":1,"src":["osm:node/2351315372"]},
+"place:osm-n2351319909":{"at":[-613,-869],"kind":"place","name":"Edlau","props":{"place_kind":"village"},"r":1,"src":["osm:node/2351319909"]},
+"place:osm-n240075733":{"at":[258,-84],"kind":"place","name":"Harmanschlag","props":{"place_kind":"village"},"r":1,"src":["osm:node/240075733"]},
+"seg:osm-w863994214":{"kind":"seg","line":[[-190,-40],[-159,-69],[-120,-79],[50,-83],[91,-74],[167,-49]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/863994214","skimap:424f3e6ff2e82616d045dfaaf5e9bb54dc11d35c"]},
+"seg:osm-w863994215":{"kind":"seg","line":[[-184,-28],[-146,-13],[-23,-17],[141,-21],[167,-49]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/863994215","skimap:9b772f6377b4f25824f3fe7c39e338f692235ca0"]},
+"seg:osm-w863994216":{"kind":"seg","line":[[92,78],[131,71],[170,57],[209,42],[241,22]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/863994216","skimap:2217d88e38deb5ddf83668499a5041d993543881"]},
+"seg:osm-w863994217":{"kind":"seg","line":[[-210,71],[-176,45],[-133,40],[-89,39],[-51,50],[-19,74],[24,78],[92,48]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/863994217","skimap:2ec2ae9ac4cc349b07a35f44f0512449661f5c23"]},
+"seg:osm-w863994218":{"kind":"seg","line":[[88,69],[113,42],[198,18],[241,22]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/863994218","skimap:1a03aa599265a6e6b1cf0cf80d35a34c3f456b08"]}
+},
+"rev":1,
+"site":"06eb8ae48f4c",
+"site_aliases":[],
+"title":{"en":"Arralifte Harmanschlag","he":""}
+}

@@ -1,0 +1,27 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"lift:chanchakhi":{"keys":["name:chanchakhi","osm:way/480282229"],"kind":"lift","sig":[-192,-72,959,-1655]},
+"lift:chanchakhi/sec.1":{"keys":["osm:way/480282229"],"kind":"sec","sig":[-192,-72,959,-1655]},
+"lift:osm-w563019429":{"keys":["osm:way/563019429"],"kind":"lift","sig":[-885,1570,-871,1436]},
+"lift:osm-w563019429/sec.1":{"keys":["osm:way/563019429"],"kind":"sec","sig":[-885,1570,-871,1436]},
+"lift:zanka":{"keys":["name:zanka","osm:way/480281068"],"kind":"lift","sig":[-960,1626,-158,27]},
+"lift:zanka/sec.1":{"keys":["osm:way/480281068"],"kind":"sec","sig":[-960,1626,-158,27]},
+"place:osm-n3084286520":{"keys":["name:cafe goderdzi","osm:node/3084286520"],"kind":"place","sig":[663,1134]},
+"place:osm-n5426542880":{"keys":["name:chalet goderdzi","osm:node/5426542880"],"kind":"place","sig":[-885,1736]},
+"place:osm-n6217319797":{"keys":["name:goderdzi","osm:node/6217319797"],"kind":"place","sig":[-924,1772]},
+"place:osm-w1467972898":{"keys":["name:goderdzi lounge","osm:way/1467972898"],"kind":"place","sig":[-935,1628]},
+"run:yaila-1":{"keys":["osm:way/1121920279","osm:way/1121920280","runn:yaila 1"],"kind":"run"},
+"run:yaila-1/s01":{"keys":["osm:way/1121920280"],"kind":"runseg","sig":[969,-1665,572,-1163]},
+"run:yaila-1/s02":{"keys":["osm:way/1121920279"],"kind":"runseg","sig":[1056,-1545,-185,-32]},
+"run:yaila-2":{"keys":["osm:way/1121920278","osm:way/1232374508","runn:yaila 2"],"kind":"run"},
+"run:yaila-2/s01":{"keys":["osm:way/1232374508"],"kind":"runseg","sig":[-5,63,-363,350]},
+"run:yaila-2/s02":{"keys":["osm:way/1121920278"],"kind":"runseg","sig":[969,-1665,-246,79]},
+"run:zanka-1":{"keys":["osm:way/1121922354","osm:way/1121922358","runn:zanka 1"],"kind":"run"},
+"run:zanka-1/s01":{"keys":["osm:way/1121922354","osm:way/1121922358"],"kind":"runseg","sig":[-166,1,-971,1665]},
+"seg:osm-w1121922356":{"keys":["osm:way/1121922356"],"kind":"seg","sig":[-76,-188,-213,-53]},
+"seg:osm-w1478512364":{"keys":["osm:way/1478512364"],"kind":"seg","sig":[-867,1425,-887,1618]}
+},
+"site":"5759f7c0ffc1"
+}

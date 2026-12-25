@@ -1,0 +1,33 @@
+{
+"aliases":{
+"place:buchans":"place:osm-n3343916918",
+"place:moggers":"place:osm-n240129455",
+"place:moggers-weienried":"place:osm-n258859781",
+"place:oberschwenden":"place:osm-n7031459283",
+"place:restaurant-waldgluck":"place:osm-n4349445598",
+"place:sellengehr":"place:osm-n3343916919",
+"place:unterschwenden":"place:osm-n7031459306"
+},
+"base":{"planet":"at_20k","src":["planet:at_20k","openskimap:data-sources/sitedocs/src/588a509eeda9.skimap.json","osm:data-sources/osm/sites/588a509eeda9.pkl"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[47.569085,9.824865],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.18,"unit":"m"},
+"key":"scheidegg",
+"objects":{
+"lift:luggi-leitner-lift":{"kind":"lift","name":"Luggi Leitner Lift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:luggi-leitner-lift/sec.1","line":[[-253,204],[-222,172],[-163,108],[-74,11],[-44,-22],[-15,-54],[75,-151],[223,-313],[253,-345]],"pylons":"baked","src":["osm:way/240617671","skimap:660d4fd75e45a0ce1a244e10f549b6b16c2d4f46"]}],"src":["osm:way/240617671","skimap:660d4fd75e45a0ce1a244e10f549b6b16c2d4f46"]},
+"lift:osm-w1435839020":{"kind":"lift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:osm-w1435839020/sec.1","line":[[46,342],[55,286]],"pylons":"baked","src":["osm:way/1435839020","skimap:7b0f88e9ea1a1228de5aa681a7819ca1aead327f"]}],"src":["osm:way/1435839020","skimap:7b0f88e9ea1a1228de5aa681a7819ca1aead327f"]},
+"place:osm-n240129455":{"at":[-616,-787],"kind":"place","name":"Möggers","props":{"place_kind":"village"},"r":1,"src":["osm:node/240129455"]},
+"place:osm-n258859781":{"at":[-401,399],"kind":"place","name":"Möggers-Weienried","props":{"place_kind":"village"},"r":1,"src":["osm:node/258859781"]},
+"place:osm-n3343916918":{"at":[-269,1284],"kind":"place","name":"Buchans","props":{"place_kind":"village"},"r":1,"src":["osm:node/3343916918"]},
+"place:osm-n3343916919":{"at":[-1101,891],"kind":"place","name":"Sellengehr","props":{"place_kind":"village"},"r":1,"src":["osm:node/3343916919"]},
+"place:osm-n4349445598":{"at":[206,-567],"kind":"place","name":"Restaurant Waldglück","props":{"place_kind":"food"},"r":1,"src":["osm:node/4349445598"]},
+"place:osm-n7031459283":{"at":[199,-603],"kind":"place","name":"Oberschwenden","props":{"place_kind":"village"},"r":1,"src":["osm:node/7031459283"]},
+"place:osm-n7031459306":{"at":[222,-103],"kind":"place","name":"Unterschwenden","props":{"place_kind":"village"},"r":1,"src":["osm:node/7031459306"]},
+"seg:osm-w1435839017":{"kind":"seg","line":[[218,-307],[233,-280],[206,-245],[136,-194],[58,-90],[-30,6],[-58,39],[-109,109],[-138,141],[-170,170],[-206,195],[-246,196]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/1435839017","skimap:7e60d243cf0ef91ffe3bc9b0581d799c428008cf"]},
+"seg:osm-w1435839018":{"kind":"seg","line":[[172,-222],[130,-218],[93,-202],[36,-139],[10,-106],[-1,-24]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/1435839018","skimap:8ae9a7e871343e047de69c0c9c928b902b96c35d"]},
+"seg:osm-w1435839019":{"kind":"seg","line":[[112,-163],[105,-122],[112,-80],[137,1],[144,42],[144,85],[139,127],[128,167],[112,207],[89,241],[54,266],[37,304],[30,345]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/1435839019","skimap:d40d2958fe8b5610b50b8ad95bb638ac46f46ac1"]}
+},
+"rev":1,
+"site":"588a509eeda9",
+"site_aliases":[],
+"title":{"en":"Scheidegg","he":""}
+}

@@ -1,0 +1,30 @@
+{
+"aliases":{
+"place:tyrol":"place:osm-w543645991"
+},
+"base":{"planet":"caucasus_5k","src":["planet:caucasus_5k","openskimap:data-sources/sitedocs/src/45b8ade0781e.skimap.json","osm:data-sources/osm/sites/45b8ade0781e.pkl"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[34.256155,36.07766],"proj":"eqr:111320:111200 (=Planet.place)","r_km":7.87,"unit":"m"},
+"key":"the_cedars",
+"objects":{
+"lift:osm-w293579767":{"kind":"lift","props":{"lift_kind":"chair","seats":2,"state":"open"},"prov":{"seats":"openskimap.occupancy"},"r":1,"sections":[{"id":"lift:osm-w293579767/sec.1","line":[[-185,-220],[-118,-161],[-49,-104],[19,-47],[87,11],[156,68],[261,150],[328,208],[397,266],[498,353],[601,439],[670,494],[738,552],[807,609],[916,687]],"pylons":"baked","src":["osm:way/293579767","skimap:be34910c17f2fcfec5eb200f711ec1c502e1aaaa"]}],"src":["osm:way/293579767","skimap:be34910c17f2fcfec5eb200f711ec1c502e1aaaa"]},
+"lift:osm-w293579769":{"kind":"lift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:osm-w293579769/sec.1","line":[[-273,-266],[-55,-282],[164,-298],[383,-313],[470,-320]],"pylons":"baked","src":["osm:way/293579769","skimap:81fabab7a3463aae3954b270685127ef545f46d6"]}],"src":["osm:way/293579769","skimap:81fabab7a3463aae3954b270685127ef545f46d6"]},
+"lift:osm-w293579773":{"kind":"lift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:osm-w293579773/sec.1","line":[[-826,-709],[-737,-711],[-648,-713],[-559,-715],[-469,-717],[-380,-716],[-291,-716],[-202,-716],[-113,-716],[-23,-716],[21,-716]],"pylons":"baked","src":["osm:way/293579773","skimap:dd61930976d3bca8832d534d45700c7fd4dce6e6"]}],"src":["osm:way/293579773","skimap:dd61930976d3bca8832d534d45700c7fd4dce6e6"]},
+"lift:osm-w293579775":{"kind":"lift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:osm-w293579775/sec.1","line":[[-843,-681],[-809,-654],[-741,-598],[-639,-516],[-570,-461],[-467,-380],[-364,-298],[-296,-244],[-228,-189],[-194,-161]],"pylons":"baked","src":["osm:way/293579775","skimap:e892b24a6ff2f41094b2f1e6c2794203d45b94d3"]}],"src":["osm:way/293579775","skimap:e892b24a6ff2f41094b2f1e6c2794203d45b94d3"]},
+"lift:osm-w94559991":{"kind":"lift","props":{"lift_kind":"chair","state":"open"},"r":1,"sections":[{"id":"lift:osm-w94559991/sec.1","line":[[-859,-670],[-822,-646],[-717,-561],[-647,-505],[-576,-449],[-471,-364],[-365,-281],[-295,-225],[-224,-169],[-189,-141]],"pylons":"baked","src":["osm:way/94559991","skimap:2cc71167e5e4d89a5e523899ed5d6e55835d1f91"]}],"src":["osm:way/94559991","skimap:2cc71167e5e4d89a5e523899ed5d6e55835d1f91"]},
+"lift:osm-w94560212":{"kind":"lift","props":{"lift_kind":"chair","state":"open"},"r":1,"sections":[{"id":"lift:osm-w94560212/sec.1","line":[[-832,-727],[-742,-723],[-652,-723],[-563,-725],[-473,-726],[-384,-726],[-294,-726],[-204,-726],[-115,-728],[-25,-728],[20,-725],[64,-721]],"pylons":"baked","src":["osm:way/94560212","skimap:73469a27e7652db7a69fc364a25a0965e16e4665"]}],"src":["osm:way/94560212","skimap:73469a27e7652db7a69fc364a25a0965e16e4665"]},
+"place:osm-w543645991":{"at":[-935,-765],"kind":"place","name":"Tyrol","props":{"place_kind":"food"},"r":1,"src":["osm:way/543645991"]},
+"seg:osm-w293579764":{"kind":"seg","line":[[481,-325],[470,-379],[461,-466],[453,-496],[437,-523],[421,-540],[396,-559],[368,-571],[337,-576],[306,-577],[212,-562],[71,-535],[-37,-507],[-106,-488]],"props":{"grade":"black","state":"open"},"r":1,"src":["osm:way/293579764","skimap:0946fd274e386fa92f646d0dca729e504f28c7d1"]},
+"seg:osm-w293579765":{"kind":"seg","line":[[480,-315],[470,-296],[460,-286],[434,-274],[403,-270],[284,-269],[236,-265],[159,-246],[78,-216],[47,-209],[-48,-205],[-87,-210],[-171,-230],[-193,-229],[-213,-223]],"props":{"grade":"black","state":"open"},"r":1,"src":["osm:way/293579765","skimap:3950ecd871379b93886a1bb771a04278cfb4977c"]},
+"seg:osm-w293579766":{"kind":"seg","line":[[908,706],[889,717],[867,722],[853,721],[832,714],[814,701],[774,662],[718,618],[622,547],[360,352],[180,195],[-13,70],[-76,21],[-123,-21],[-160,-62],[-174,-89],[-179,-127]],"props":{"grade":"black","state":"open"},"r":1,"src":["osm:way/293579766","skimap:f7d6b5a892de9602aa7c424efabf7337282db41d"]},
+"seg:osm-w293579768":{"kind":"seg","line":[[-179,-127],[-191,-181],[-205,-208],[-228,-229],[-288,-267],[-317,-293],[-329,-313],[-361,-384],[-374,-404],[-390,-421],[-423,-442],[-510,-480],[-544,-500],[-579,-532],[-644,-611],[-675,-636],[-710,-653],[-838,-697]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/293579768","skimap:56d0945a59fde18e3f9575dd6a0fb1b0842c6e8a"]},
+"seg:osm-w293579770":{"kind":"seg","line":[[-179,-127],[-235,-134],[-266,-141],[-360,-183],[-386,-201],[-480,-276],[-639,-396]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/293579770","skimap:13b82b0ea98fc0c458469085ef17ebbc5734be40"]},
+"seg:osm-w293579771":{"kind":"seg","line":[[-106,-488],[-193,-494],[-296,-502],[-406,-518],[-517,-523],[-586,-539]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/293579771","skimap:1fed0bdef75a671beee8f5d3b32832b9df7d162e"]},
+"seg:osm-w293579772":{"kind":"seg","line":[[-639,-396],[-717,-435],[-782,-478],[-839,-520],[-883,-564],[-901,-589],[-908,-616],[-899,-643],[-876,-673]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/293579772","skimap:3b55d2ae588775469ed42e6942051edc78eb6b4f"]},
+"seg:osm-w293579774":{"kind":"seg","line":[[30,-720],[8,-679],[-44,-630],[-78,-613],[-155,-592],[-194,-590],[-289,-597],[-472,-616],[-551,-623],[-655,-626]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/293579774","skimap:06c9ede11cf84b98a1a45d5caa06ba27bfceec54"]}
+},
+"rev":1,
+"site":"45b8ade0781e",
+"site_aliases":[],
+"title":{"en":"The Cedars","he":"הארזים"}
+}

@@ -1,0 +1,16 @@
+099f4044b044 in at_20k (header a190224745dc): 7 lines, l0 20939
+objects {'lift': 2, 'place': 3, 'run': 3, 'seg': 1} aliases 4 pack {}
+ids minted 0, reused by geometry 0
+site 099f4044b044, planet at_20k (header a190224745dc), l0 20939, ln 7
+lines by class: easy 3, ground_lift 1, intermediate 2, lift 1
+lift lines 2, run/link lines 5, rivers 0
+objects by kind: lift 2, place 3, run 3, seg 1 | children 6 | aliases 4 | unstable 0
+runn lines 4 in 3 runs, unnamed pieces 1
+places 3, props 0, crowds 0, instance rows bound 0
+worst line distance 0.68 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+099f4044b044.doc.json     3606 bytes raw,   1224 gzip
+099f4044b044.bind.json     582 bytes raw,    365 gzip
+099f4044b044.ids.json     1541 bytes raw,    482 gzip
+OK

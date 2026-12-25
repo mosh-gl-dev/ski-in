@@ -1,0 +1,19 @@
+{
+"aliases":{
+"place:sorgun-yaylas":"place:osm-n1911015065"
+},
+"base":{"planet":"caucasus_5k","src":["planet:caucasus_5k","openskimap:data-sources/sitedocs/src/b2190e9c677d.skimap.json","osm:data-sources/osm/sites/b2190e9c677d.pkl"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[41.06378,32.46393],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.25,"unit":"m"},
+"key":"keltepe",
+"objects":{
+"lift:osm-w724758850":{"kind":"lift","props":{"lift_kind":"chair","seats":4,"state":"open"},"prov":{"seats":"openskimap.occupancy"},"r":1,"sections":[{"id":"lift:osm-w724758850/sec.1","line":[[213,-439],[149,-379],[52,-289],[19,-259],[-45,-198],[-174,-78],[-271,13],[-367,103],[-400,134]],"pylons":"baked","src":["osm:way/724758850","skimap:521a5ec50717f19ab86ed330eab3207033d502c7"]}],"src":["osm:way/724758850","skimap:521a5ec50717f19ab86ed330eab3207033d502c7"]},
+"lift:osm-w724758851":{"kind":"lift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:osm-w724758851/sec.1","line":[[119,439],[-73,347],[-112,329],[-266,255],[-420,181]],"pylons":"baked","src":["osm:way/724758851","skimap:6e62a27113fdfa88ab6044248d2ba0af37718987"]}],"src":["osm:way/724758851","skimap:6e62a27113fdfa88ab6044248d2ba0af37718987"]},
+"place:osm-n1911015065":{"at":[-422,-1252],"kind":"place","name":"Sorgun Yaylası","props":{"place_kind":"village"},"r":1,"src":["osm:node/1911015065"]},
+"seg:osm-w725899284":{"kind":"seg","line":[[-380,138],[-253,149],[-182,158],[-129,176],[-36,221],[-14,228],[18,231],[56,225],[85,214],[155,162],[190,144],[221,136],[252,133],[332,130],[378,121],[403,109],[408,94],[400,79],[334,41],[318,25],[312,12],[311,-2],[313,-16],[340,-61],[345,-75],[344,-104],[332,-133],[298,-196],[285,-242],[265,-319],[231,-380],[217,-417]],"props":{"grade":"other","state":"open"},"r":1,"src":["osm:way/725899284","skimap:bbb0f900b9ca2caa82a37a08af0f02fb879909ac"]}
+},
+"rev":1,
+"site":"b2190e9c677d",
+"site_aliases":[],
+"title":{"en":"Keltepe (Karabük)","he":"קלטפה (קרביק)"}
+}

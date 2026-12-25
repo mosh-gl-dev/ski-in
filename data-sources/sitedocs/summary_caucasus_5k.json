@@ -1,0 +1,1825 @@
+{
+ "header_sha1": "cb7fade5135c28f678842dc6968d7e7d5db11579",
+ "planet": "caucasus_5k",
+ "sites": [
+  {
+   "aliases": 201,
+   "baked_only": 55,
+   "bound": 273,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "krasnaya_polyana",
+   "ln": 328,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 66,
+    "place": 162,
+    "run": 104,
+    "seg": 51
+   },
+   "ok": true,
+   "secs": 0.7,
+   "site": "bed7ff13ec27",
+   "sizes": {
+    "bind.json": [
+     9987,
+     3151
+    ],
+    "doc.json": [
+     167728,
+     46166
+    ],
+    "ids.json": [
+     65625,
+     13691
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Krasnaya Polyana (Rosa Khutor – Gazprom – Alpika)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 4,
+   "baked_only": 0,
+   "bound": 62,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "palandoeken",
+   "ln": 62,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 18,
+    "place": 4,
+    "run": 15,
+    "seg": 28
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "42b8e642dac2",
+   "sizes": {
+    "bind.json": [
+     1927,
+     714
+    ],
+    "doc.json": [
+     29596,
+     9300
+    ],
+    "ids.json": [
+     9414,
+     1955
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Palandöken – Konaklı (Erzurum)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 13,
+   "baked_only": 3,
+   "bound": 57,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "erciyes",
+   "ln": 60,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 16,
+    "place": 9,
+    "run": 32,
+    "seg": 6
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "4e8e449f21d9",
+   "sizes": {
+    "bind.json": [
+     1756,
+     741
+    ],
+    "doc.json": [
+     31798,
+     9069
+    ],
+    "ids.json": [
+     10658,
+     2197
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Erciyes",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 42,
+   "baked_only": 48,
+   "bound": 62,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.27,
+   "key": "gudauri",
+   "ln": 110,
+   "make_report": {
+    "places without a source": 32
+   },
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 16,
+    "place": 86,
+    "prop": 1,
+    "run": 22,
+    "seg": 8
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "fd890b34b239",
+   "sizes": {
+    "bind.json": [
+     4027,
+     1618
+    ],
+    "doc.json": [
+     45510,
+     12054
+    ],
+    "ids.json": [
+     18501,
+     3949
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand",
+    "hand"
+   ],
+   "title": "Gudauri",
+   "unbound": 0,
+   "unmatched_lifts": [
+    "khada"
+   ],
+   "unmatched_places": [],
+   "worst_m": 0.66
+  },
+  {
+   "aliases": 10,
+   "baked_only": 8,
+   "bound": 75,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "bakuriani",
+   "ln": 83,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 16,
+    "place": 9,
+    "run": 27,
+    "seg": 24
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "96e7afe25ff2",
+   "sizes": {
+    "bind.json": [
+     2293,
+     842
+    ],
+    "doc.json": [
+     34164,
+     9785
+    ],
+    "ids.json": [
+     12384,
+     2553
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Bakuriani (Kokhta – Mitarbi – Didveli)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.65
+  },
+  {
+   "aliases": 11,
+   "baked_only": 2,
+   "bound": 73,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "mzaar_kfardebian",
+   "ln": 75,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 28,
+    "place": 10,
+    "seg": 45
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "df7940ddf5cb",
+   "sizes": {
+    "bind.json": [
+     2484,
+     853
+    ],
+    "doc.json": [
+     30981,
+     9706
+    ],
+    "ids.json": [
+     11185,
+     2304
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Mzaar Kfardebian – Qanat Bakish – Zaarour",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 9,
+   "baked_only": 4,
+   "bound": 44,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "shahdag",
+   "ln": 48,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 13,
+    "place": 9,
+    "run": 10,
+    "seg": 19
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "6d311008118e",
+   "sizes": {
+    "bind.json": [
+     1673,
+     649
+    ],
+    "doc.json": [
+     22098,
+     6735
+    ],
+    "ids.json": [
+     7490,
+     1535
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Shahdag",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 32,
+   "baked_only": 6,
+   "bound": 34,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "arkhyz",
+   "ln": 40,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 11,
+    "place": 32,
+    "run": 17,
+    "seg": 3
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "29a4596b132f",
+   "sizes": {
+    "bind.json": [
+     1895,
+     797
+    ],
+    "doc.json": [
+     25279,
+     7625
+    ],
+    "ids.json": [
+     9391,
+     2346
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Arkhyz",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 2,
+   "baked_only": 0,
+   "bound": 40,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "kartalkaya",
+   "ln": 40,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 13,
+    "place": 1,
+    "run": 16,
+    "seg": 11
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "713239e1984e",
+   "sizes": {
+    "bind.json": [
+     1380,
+     592
+    ],
+    "doc.json": [
+     18552,
+     5538
+    ],
+    "ids.json": [
+     6709,
+     1398
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Kartalkaya",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 59,
+   "baked_only": 17,
+   "bound": 39,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "svaneti",
+   "ln": 56,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 9,
+    "place": 52,
+    "run": 9,
+    "seg": 17
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "66a87a292b88",
+   "sizes": {
+    "bind.json": [
+     2754,
+     1017
+    ],
+    "doc.json": [
+     27811,
+     7851
+    ],
+    "ids.json": [
+     11211,
+     2512
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Svaneti – Mestia (Tetnuldi – Hatsvali)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 6,
+   "baked_only": 6,
+   "bound": 22,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "tsaghkadzor",
+   "ln": 28,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 5,
+    "place": 5,
+    "run": 12,
+    "seg": 4
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "caa75143bd38",
+   "sizes": {
+    "bind.json": [
+     1005,
+     491
+    ],
+    "doc.json": [
+     12469,
+     3850
+    ],
+    "ids.json": [
+     4187,
+     984
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Tsaghkadzor",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 14,
+   "baked_only": 7,
+   "bound": 47,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "dizin",
+   "ln": 54,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 27,
+    "place": 12,
+    "seg": 20
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "185c78b7ed1d",
+   "sizes": {
+    "bind.json": [
+     2053,
+     739
+    ],
+    "doc.json": [
+     25431,
+     7624
+    ],
+    "ids.json": [
+     9304,
+     1890
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Dizin – Darbandsar – Shemshak (Alborz)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 31,
+   "baked_only": 8,
+   "bound": 50,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "uludag",
+   "ln": 58,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 26,
+    "place": 28,
+    "run": 18,
+    "seg": 4
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "5ba6c51fb3aa",
+   "sizes": {
+    "bind.json": [
+     2493,
+     977
+    ],
+    "doc.json": [
+     31622,
+     8373
+    ],
+    "ids.json": [
+     13247,
+     2871
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Uludağ",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 44,
+   "baked_only": 8,
+   "bound": 36,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "dombay",
+   "ln": 44,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 13,
+    "place": 43,
+    "run": 12,
+    "seg": 7
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "3f3d685178a3",
+   "sizes": {
+    "bind.json": [
+     2415,
+     953
+    ],
+    "doc.json": [
+     24862,
+     6994
+    ],
+    "ids.json": [
+     11219,
+     2727
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Dombay",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.66
+  },
+  {
+   "aliases": 85,
+   "baked_only": 13,
+   "bound": 33,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "elbrus",
+   "ln": 46,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 13,
+    "place": 85,
+    "seg": 20
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "909d5fa1f3eb",
+   "sizes": {
+    "bind.json": [
+     3624,
+     1169
+    ],
+    "doc.json": [
+     30830,
+     8137
+    ],
+    "ids.json": [
+     14535,
+     3362
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Elbrus – Cheget",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.65
+  },
+  {
+   "aliases": 5,
+   "baked_only": 0,
+   "bound": 13,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "sarikamis",
+   "ln": 13,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 4,
+    "place": 4,
+    "run": 8,
+    "seg": 1
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "bd89556f641b",
+   "sizes": {
+    "bind.json": [
+     811,
+     404
+    ],
+    "doc.json": [
+     8658,
+     2755
+    ],
+    "ids.json": [
+     2962,
+     677
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Sarıkamış",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.63
+  },
+  {
+   "aliases": 4,
+   "baked_only": 0,
+   "bound": 25,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "davraz",
+   "ln": 25,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 7,
+    "place": 4,
+    "run": 10,
+    "seg": 6
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "e0afb9cb68cb",
+   "sizes": {
+    "bind.json": [
+     1017,
+     455
+    ],
+    "doc.json": [
+     12775,
+     3954
+    ],
+    "ids.json": [
+     4377,
+     935
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Davraz (Isparta)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 13,
+   "baked_only": 3,
+   "bound": 15,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "tufandag",
+   "ln": 18,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 5,
+    "place": 13,
+    "seg": 10
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "6fbde359b163",
+   "sizes": {
+    "bind.json": [
+     1116,
+     488
+    ],
+    "doc.json": [
+     10820,
+     3703
+    ],
+    "ids.json": [
+     3605,
+     916
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Tufandag (Gabala)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 15,
+   "baked_only": 14,
+   "bound": 32,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "mount_hermon",
+   "ln": 46,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 10,
+    "place": 17,
+    "run": 16,
+    "seg": 2
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "033ab94c9e44",
+   "sizes": {
+    "bind.json": [
+     1382,
+     610
+    ],
+    "doc.json": [
+     18169,
+     5061
+    ],
+    "ids.json": [
+     7554,
+     1677
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Mount Hermon",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.63
+  },
+  {
+   "aliases": 0,
+   "baked_only": 1,
+   "bound": 21,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "ilgaz",
+   "ln": 22,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 6,
+    "seg": 15
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "475399c50b04",
+   "sizes": {
+    "bind.json": [
+     1001,
+     426
+    ],
+    "doc.json": [
+     8532,
+     2911
+    ],
+    "ids.json": [
+     2942,
+     634
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Ilgaz (Yıldıztepe – Yurduntepe)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.66
+  },
+  {
+   "aliases": 4,
+   "baked_only": 0,
+   "bound": 13,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "ergan_dagi",
+   "ln": 13,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 5,
+    "place": 4,
+    "run": 3,
+    "seg": 3
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "3ad75bc6095c",
+   "sizes": {
+    "bind.json": [
+     766,
+     403
+    ],
+    "doc.json": [
+     7815,
+     2713
+    ],
+    "ids.json": [
+     2598,
+     679
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Ergan Dağı (Erzincan)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 2,
+   "baked_only": 0,
+   "bound": 19,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "kartepe",
+   "ln": 19,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 5,
+    "place": 1,
+    "seg": 14
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "0656f5495606",
+   "sizes": {
+    "bind.json": [
+     892,
+     382
+    ],
+    "doc.json": [
+     7118,
+     2410
+    ],
+    "ids.json": [
+     2444,
+     572
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Kartepe",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 2,
+   "baked_only": 1,
+   "bound": 8,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "myler_mountain_resort",
+   "ln": 9,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 3,
+    "place": 1,
+    "seg": 5
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "82e8ad6ad4cb",
+   "sizes": {
+    "bind.json": [
+     611,
+     357
+    ],
+    "doc.json": [
+     4816,
+     1968
+    ],
+    "ids.json": [
+     1240,
+     388
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Myler Mountain Resort",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.65
+  },
+  {
+   "aliases": 2,
+   "baked_only": 0,
+   "bound": 9,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "denizli",
+   "ln": 9,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 4,
+    "place": 1,
+    "seg": 5
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "52a39b8d1b48",
+   "sizes": {
+    "bind.json": [
+     604,
+     351
+    ],
+    "doc.json": [
+     5329,
+     2122
+    ],
+    "ids.json": [
+     1446,
+     439
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Denizli – Bozdağ",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.63
+  },
+  {
+   "aliases": 4,
+   "baked_only": 1,
+   "bound": 10,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "goderdzi",
+   "ln": 11,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 3,
+    "place": 4,
+    "run": 3,
+    "seg": 2
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "5759f7c0ffc1",
+   "sizes": {
+    "bind.json": [
+     660,
+     398
+    ],
+    "doc.json": [
+     5815,
+     2056
+    ],
+    "ids.json": [
+     2070,
+     585
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Goderdzi",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.66
+  },
+  {
+   "aliases": 1,
+   "baked_only": 0,
+   "bound": 14,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "the_cedars",
+   "ln": 14,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 6,
+    "place": 1,
+    "seg": 8
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "45b8ade0781e",
+   "sizes": {
+    "bind.json": [
+     755,
+     360
+    ],
+    "doc.json": [
+     5747,
+     1941
+    ],
+    "ids.json": [
+     2078,
+     480
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "The Cedars",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.64
+  },
+  {
+   "aliases": 10,
+   "baked_only": 7,
+   "bound": 24,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "troodos",
+   "ln": 31,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 4,
+    "place": 9,
+    "run": 5,
+    "seg": 11
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "b82ba41c36b2",
+   "sizes": {
+    "bind.json": [
+     1199,
+     547
+    ],
+    "doc.json": [
+     10294,
+     3012
+    ],
+    "ids.json": [
+     4643,
+     1062
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Troodos",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 1,
+   "baked_only": 3,
+   "bound": 7,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "saklikent",
+   "ln": 10,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 2,
+    "place": 1,
+    "seg": 5
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "c5d0a5c57ae4",
+   "sizes": {
+    "bind.json": [
+     588,
+     348
+    ],
+    "doc.json": [
+     2975,
+     1252
+    ],
+    "ids.json": [
+     1091,
+     391
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Saklıkent (Antalya)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.62
+  },
+  {
+   "aliases": 2,
+   "baked_only": 0,
+   "bound": 11,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "laklouk",
+   "ln": 11,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 5,
+    "place": 2,
+    "seg": 6
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "0032fa0c96b0",
+   "sizes": {
+    "bind.json": [
+     703,
+     347
+    ],
+    "doc.json": [
+     4455,
+     1500
+    ],
+    "ids.json": [
+     1785,
+     434
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Laklouk",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 0,
+   "baked_only": 0,
+   "bound": 8,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "shirbad",
+   "ln": 8,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 1,
+    "seg": 7
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "20d3e035bea1",
+   "sizes": {
+    "bind.json": [
+     565,
+     310
+    ],
+    "doc.json": [
+     2894,
+     1184
+    ],
+    "ids.json": [
+     905,
+     283
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Shirbad (Mashhad)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.66
+  },
+  {
+   "aliases": 5,
+   "baked_only": 0,
+   "bound": 4,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "cambasi",
+   "ln": 4,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 2,
+    "place": 5,
+    "seg": 2
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "6bb92110bd52",
+   "sizes": {
+    "bind.json": [
+     606,
+     332
+    ],
+    "doc.json": [
+     3242,
+     1273
+    ],
+    "ids.json": [
+     1237,
+     402
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Çambaşı (Ordu)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.64
+  },
+  {
+   "aliases": 0,
+   "baked_only": 0,
+   "bound": 3,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "bingoel_hesarek",
+   "ln": 3,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 1,
+    "seg": 2
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "b589add5c7ff",
+   "sizes": {
+    "bind.json": [
+     437,
+     291
+    ],
+    "doc.json": [
+     1583,
+     801
+    ],
+    "ids.json": [
+     447,
+     212
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Bingöl Hesarek",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.64
+  },
+  {
+   "aliases": 7,
+   "baked_only": 1,
+   "bound": 3,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "jermuk",
+   "ln": 4,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 1,
+    "place": 7,
+    "seg": 2
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "3fb8a48537b3",
+   "sizes": {
+    "bind.json": [
+     635,
+     374
+    ],
+    "doc.json": [
+     3124,
+     1219
+    ],
+    "ids.json": [
+     1225,
+     437
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Jermuk",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.66
+  },
+  {
+   "aliases": 19,
+   "baked_only": 10,
+   "bound": 9,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "tochal",
+   "ln": 19,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 7,
+    "place": 50,
+    "seg": 2
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "1137a941f120",
+   "sizes": {
+    "bind.json": [
+     2049,
+     775
+    ],
+    "doc.json": [
+     13983,
+     3685
+    ],
+    "ids.json": [
+     7906,
+     1947
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Tochal",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.61
+  },
+  {
+   "aliases": 1,
+   "baked_only": 0,
+   "bound": 3,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "keltepe",
+   "ln": 3,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 2,
+    "place": 1,
+    "seg": 1
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "b2190e9c677d",
+   "sizes": {
+    "bind.json": [
+     463,
+     305
+    ],
+    "doc.json": [
+     1999,
+     947
+    ],
+    "ids.json": [
+     662,
+     280
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Keltepe (Karabük)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.59
+  },
+  {
+   "aliases": 0,
+   "baked_only": 0,
+   "bound": 3,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "pooladkaf",
+   "ln": 3,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 2,
+    "seg": 1
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "145e9dd400ed",
+   "sizes": {
+    "bind.json": [
+     436,
+     292
+    ],
+    "doc.json": [
+     1965,
+     938
+    ],
+    "ids.json": [
+     547,
+     227
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Pooladkaf (Shiraz)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.61
+  },
+  {
+   "aliases": 0,
+   "baked_only": 0,
+   "bound": 5,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "fereydunshahr_ski_resort",
+   "ln": 5,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 2,
+    "seg": 3
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "22af63bfa243",
+   "sizes": {
+    "bind.json": [
+     488,
+     303
+    ],
+    "doc.json": [
+     2204,
+     973
+    ],
+    "ids.json": [
+     744,
+     285
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Fereydunshahr Ski Resort",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 1,
+   "baked_only": 3,
+   "bound": 2,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "khor_ski_resort",
+   "ln": 5,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 1,
+    "place": 1,
+    "seg": 1
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "24c298f6bdab",
+   "sizes": {
+    "bind.json": [
+     451,
+     311
+    ],
+    "doc.json": [
+     1649,
+     854
+    ],
+    "ids.json": [
+     459,
+     244
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Khor Ski Resort",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.64
+  },
+  {
+   "aliases": 1,
+   "baked_only": 2,
+   "bound": 2,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "alvares_ski_complex",
+   "ln": 4,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 1,
+    "place": 1,
+    "seg": 1
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "b9dc0484472f",
+   "sizes": {
+    "bind.json": [
+     448,
+     306
+    ],
+    "doc.json": [
+     1604,
+     832
+    ],
+    "ids.json": [
+     469,
+     244
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Alvares Ski Complex",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 0,
+   "baked_only": 1,
+   "bound": 4,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "papaei_ski_resort",
+   "ln": 5,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 2,
+    "seg": 2
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "f01f081ed8b6",
+   "sizes": {
+    "bind.json": [
+     473,
+     304
+    ],
+    "doc.json": [
+     1628,
+     721
+    ],
+    "ids.json": [
+     629,
+     237
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Papaei Ski Resort",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.49
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+033ab94c9e44 in caucasus_5k (header cb7fade5135c): 46 lines, l0 1188
+objects {'lift': 10, 'place': 17, 'run': 16, 'seg': 2} aliases 15 pack {}
+ids minted 0, reused by geometry 0
+site 033ab94c9e44, planet caucasus_5k (header cb7fade5135c), l0 1188, ln 46
+lines by class: advanced 2, easy 3, ground_lift 1, intermediate 16, lift 9, other 1, river 14
+lift lines 10, run/link lines 22, rivers 14
+objects by kind: lift 10, place 17, run 16, seg 2 | children 30 | aliases 15 | unstable 0
+runn lines 20 in 16 runs, unnamed pieces 2
+places 17, props 0, crowds 0, instance rows bound 0
+worst line distance 0.63 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+033ab94c9e44.doc.json    18169 bytes raw,   5061 gzip
+033ab94c9e44.bind.json    1382 bytes raw,    610 gzip
+033ab94c9e44.ids.json     7554 bytes raw,   1677 gzip
+OK

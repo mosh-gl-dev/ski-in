@@ -1,0 +1,16 @@
+42b8e642dac2 in caucasus_5k (header cb7fade5135c): 62 lines, l0 328
+objects {'lift': 18, 'place': 4, 'run': 15, 'seg': 28} aliases 4 pack {}
+ids minted 0, reused by geometry 0
+site 42b8e642dac2, planet caucasus_5k (header cb7fade5135c), l0 328, ln 62
+lines by class: advanced 16, easy 13, intermediate 12, lift 18, other 3
+lift lines 18, run/link lines 44, rivers 0
+objects by kind: lift 18, place 4, run 15, seg 28 | children 34 | aliases 4 | unstable 0
+runn lines 16 in 15 runs, unnamed pieces 28
+places 4, props 0, crowds 0, instance rows bound 0
+worst line distance 0.70 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+42b8e642dac2.doc.json    29596 bytes raw,   9300 gzip
+42b8e642dac2.bind.json    1927 bytes raw,    714 gzip
+42b8e642dac2.ids.json     9414 bytes raw,   1955 gzip
+OK

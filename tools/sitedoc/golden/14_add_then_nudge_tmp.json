@@ -1,0 +1,54 @@
+{
+ "about": "A tmp name used by a later op of the same batch.",
+ "batch": {
+  "base_rev": 1,
+  "batch": "g-tmp",
+  "device": "golden",
+  "ops": [
+   {
+    "at": {
+     "ref": "place:idalp"
+    },
+    "kind": "place",
+    "op": "add",
+    "props": {
+     "place_kind": "food"
+    },
+    "tmp": "h"
+   },
+   {
+    "amount": "bit",
+    "dir": "east",
+    "id": "h",
+    "op": "nudge"
+   }
+  ],
+  "seq": 1,
+  "site": "3e67d6a45d39",
+  "t": 1798000000000,
+  "v": 1,
+  "via": "hand"
+ },
+ "ctx": {
+  "heading_deg": 0,
+  "profile": "phone",
+  "span_m": 600
+ },
+ "expect": {
+  "at_m": {
+   "tmp:h": [
+    -1857,
+    1672
+   ]
+  },
+  "diff": {
+   "NEW": [
+    "tmp:h"
+   ]
+  },
+  "ok": true,
+  "tol_m": 1
+ },
+ "name": "add_then_nudge_tmp",
+ "site": "3e67d6a45d39"
+}

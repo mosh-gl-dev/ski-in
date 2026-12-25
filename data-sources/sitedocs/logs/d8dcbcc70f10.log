@@ -1,0 +1,17 @@
+d8dcbcc70f10 in at_20k (header a190224745dc): 1476 lines, l0 1692
+objects {'lift': 189, 'place': 556, 'run': 225, 'seg': 219} aliases 590 pack {}
+ids minted 0, reused by geometry 0
+places without a source: Untere Nurpensalm
+site d8dcbcc70f10, planet at_20k (header a190224745dc), l0 1692, ln 1476
+lines by class: advanced 70, easy 363, ground_lift 29, intermediate 316, lift 160, link 32, other 2, river 504
+lift lines 189, run/link lines 783, rivers 504
+objects by kind: lift 189, place 556, run 225, seg 219 | children 753 | aliases 590 | unstable 1
+runn lines 564 in 225 runs, unnamed pieces 219
+places 556, props 0, crowds 0, instance rows bound 0
+worst line distance 0.70 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+d8dcbcc70f10.doc.json   496196 bytes raw, 127559 gzip
+d8dcbcc70f10.bind.json   36497 bytes raw,  11005 gzip
+d8dcbcc70f10.ids.json   212402 bytes raw,  41691 gzip
+OK

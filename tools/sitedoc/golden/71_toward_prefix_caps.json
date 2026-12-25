@@ -1,0 +1,36 @@
+{
+ "about": "'Toward:' with a capital still parses; the id keeps its spelling.",
+ "batch": {
+  "base_rev": 1,
+  "batch": "g-toward-caps",
+  "device": "golden",
+  "ops": [
+   {
+    "amount": "bit",
+    "dir": "Toward:place:idalp",
+    "id": "place:alpenhaus",
+    "op": "nudge"
+   }
+  ],
+  "seq": 1,
+  "site": "3e67d6a45d39",
+  "t": 1798000000000,
+  "v": 1,
+  "via": "hand"
+ },
+ "ctx": {
+  "heading_deg": 0,
+  "profile": "phone",
+  "span_m": 600
+ },
+ "expect": {
+  "diff": {
+   "GEOM": [
+    "place:alpenhaus"
+   ]
+  },
+  "ok": true
+ },
+ "name": "toward_prefix_caps",
+ "site": "3e67d6a45d39"
+}

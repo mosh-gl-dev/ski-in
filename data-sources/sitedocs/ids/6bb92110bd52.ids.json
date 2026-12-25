@@ -1,0 +1,18 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"lift:osm-w1090705151":{"keys":["osm:way/1090705151"],"kind":"lift","sig":[-744,-7,186,592]},
+"lift:osm-w1090705151/sec.1":{"keys":["osm:way/1090705151"],"kind":"sec","sig":[-744,-7,186,592]},
+"lift:osm-w1090705152":{"keys":["osm:way/1090705152"],"kind":"lift","sig":[742,-494,235,556]},
+"lift:osm-w1090705152/sec.1":{"keys":["osm:way/1090705152"],"kind":"sec","sig":[742,-494,235,556]},
+"place:osm-n10567730224":{"keys":["name:musakırık","osm:node/10567730224"],"kind":"place","sig":[2156,-302]},
+"place:osm-n12441888410":{"keys":["name:alper ocakbaşı","osm:node/12441888410"],"kind":"place","sig":[2175,-335]},
+"place:osm-n12441888413":{"keys":["name:kalyoncuoğlu şen kasap","osm:node/12441888413"],"kind":"place","sig":[2215,-375]},
+"place:osm-n12441888414":{"keys":["name:tatar kıraathanesi","osm:node/12441888414"],"kind":"place","sig":[2207,-367]},
+"place:osm-n12441888415":{"keys":["name:volkan ocakbaşı","osm:node/12441888415"],"kind":"place","sig":[2200,-360]},
+"seg:osm-w1090705153":{"keys":["osm:way/1090705153"],"kind":"seg","sig":[-733,-16,204,594]},
+"seg:osm-w1090705154":{"keys":["osm:way/1090705154"],"kind":"seg","sig":[-235,81,744,-524]}
+},
+"site":"6bb92110bd52"
+}

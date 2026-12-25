@@ -1,0 +1,16 @@
+1a4968854e32 in it_22k (header 97580610dd8f): 102 lines, l0 10980
+objects {'crowd': 1, 'lift': 11, 'place': 14, 'run': 25, 'seg': 20} aliases 4 pack {}
+ids minted 0, reused by geometry 0
+site 1a4968854e32, planet it_22k (header 97580610dd8f), l0 10980, ln 102
+lines by class: advanced 10, easy 22, ground_lift 3, intermediate 23, lift 9, link 1, river 34
+lift lines 12, run/link lines 56, rivers 34
+objects by kind: crowd 1, lift 11, place 14, run 25, seg 20 | children 48 | aliases 4 | unstable 0
+runn lines 36 in 25 runs, unnamed pieces 20
+places 14, props 0, crowds 1, instance rows bound 0
+worst line distance 0.66 m, frame error 0.41 m
+hand lifts not matched: none
+hand places not baked: Lago delle Streghe
+1a4968854e32.doc.json    32294 bytes raw,   8768 gzip
+1a4968854e32.bind.json    2344 bytes raw,    950 gzip
+1a4968854e32.ids.json    12209 bytes raw,   2490 gzip
+OK

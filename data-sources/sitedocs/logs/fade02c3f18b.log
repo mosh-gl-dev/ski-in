@@ -1,0 +1,16 @@
+fade02c3f18b in fr_22k (header 74316d1704b5): 317 lines, l0 9601
+objects {'crowd': 1, 'lift': 47, 'place': 113, 'run': 88, 'seg': 92} aliases 99 pack {}
+ids minted 0, reused by geometry 0
+site fade02c3f18b, planet fr_22k (header 74316d1704b5), l0 9601, ln 317
+lines by class: advanced 31, easy 123, ground_lift 13, intermediate 70, lift 35, link 3, other 25, river 17
+lift lines 48, run/link lines 252, rivers 17
+objects by kind: crowd 1, lift 47, place 113, run 88, seg 92 | children 208 | aliases 99 | unstable 0
+runn lines 160 in 88 runs, unnamed pieces 92
+places 113, props 0, crowds 1, instance rows bound 0
+worst line distance 0.70 m, frame error 0.46 m
+hand lifts not matched: none
+hand places not baked: none
+fade02c3f18b.doc.json   148850 bytes raw,  40361 gzip
+fade02c3f18b.bind.json    9409 bytes raw,   3099 gzip
+fade02c3f18b.ids.json    55369 bytes raw,  11181 gzip
+OK

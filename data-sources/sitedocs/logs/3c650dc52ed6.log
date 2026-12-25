@@ -1,0 +1,16 @@
+3c650dc52ed6 in at_20k (header a190224745dc): 64 lines, l0 19348
+objects {'lift': 6, 'place': 12, 'run': 14, 'seg': 5} aliases 15 pack {}
+ids minted 0, reused by geometry 0
+site 3c650dc52ed6, planet at_20k (header a190224745dc), l0 19348, ln 64
+lines by class: easy 25, intermediate 8, lift 6, river 25
+lift lines 6, run/link lines 33, rivers 25
+objects by kind: lift 6, place 12, run 14, seg 5 | children 34 | aliases 15 | unstable 0
+runn lines 28 in 14 runs, unnamed pieces 5
+places 12, props 0, crowds 0, instance rows bound 0
+worst line distance 0.68 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+3c650dc52ed6.doc.json    17665 bytes raw,   4877 gzip
+3c650dc52ed6.bind.json    1281 bytes raw,    609 gzip
+3c650dc52ed6.ids.json     7169 bytes raw,   1512 gzip
+OK

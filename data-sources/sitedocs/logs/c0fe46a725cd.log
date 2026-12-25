@@ -1,0 +1,16 @@
+c0fe46a725cd in fr_22k (header 74316d1704b5): 82 lines, l0 18203
+objects {'lift': 9, 'place': 15, 'run': 20, 'seg': 13} aliases 17 pack {}
+ids minted 0, reused by geometry 0
+site c0fe46a725cd, planet fr_22k (header 74316d1704b5), l0 18203, ln 82
+lines by class: advanced 1, easy 21, intermediate 15, lift 11, river 34
+lift lines 11, run/link lines 37, rivers 34
+objects by kind: lift 9, place 15, run 20, seg 13 | children 35 | aliases 17 | unstable 0
+runn lines 24 in 20 runs, unnamed pieces 13
+places 15, props 0, crowds 0, instance rows bound 0
+worst line distance 0.67 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+c0fe46a725cd.doc.json    23099 bytes raw,   6074 gzip
+c0fe46a725cd.bind.json    1920 bytes raw,    843 gzip
+c0fe46a725cd.ids.json    10010 bytes raw,   2147 gzip
+OK

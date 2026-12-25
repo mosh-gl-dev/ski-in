@@ -1,0 +1,16 @@
+59eacb622b30 in fr_22k (header 74316d1704b5): 53 lines, l0 17989
+objects {'lift': 12, 'place': 31, 'run': 20, 'seg': 6} aliases 29 pack {}
+ids minted 0, reused by geometry 0
+site 59eacb622b30, planet fr_22k (header 74316d1704b5), l0 17989, ln 53
+lines by class: advanced 2, easy 12, ground_lift 2, intermediate 16, lift 10, other 3, river 8
+lift lines 12, run/link lines 33, rivers 8
+objects by kind: lift 12, place 31, run 20, seg 6 | children 39 | aliases 29 | unstable 0
+runn lines 27 in 20 runs, unnamed pieces 6
+places 31, props 0, crowds 0, instance rows bound 0
+worst line distance 0.66 m, frame error 0.30 m
+hand lifts not matched: none
+hand places not baked: Le self de Plaine-Joux, Plaine-Joux
+59eacb622b30.doc.json    26809 bytes raw,   6905 gzip
+59eacb622b30.bind.json    2226 bytes raw,    860 gzip
+59eacb622b30.ids.json    11281 bytes raw,   2318 gzip
+OK

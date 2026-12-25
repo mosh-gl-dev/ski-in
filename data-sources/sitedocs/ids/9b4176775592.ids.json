@@ -1,0 +1,30 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"lift:baby":{"keys":["name:baby","osm:way/257313149"],"kind":"lift","sig":[-605,311,-601,409]},
+"lift:baby/sec.1":{"keys":["osm:way/257313149"],"kind":"sec","sig":[-605,311,-601,409]},
+"lift:bamby-kid":{"keys":["name:bamby kid","osm:way/257313152"],"kind":"lift","sig":[-422,394,-394,349]},
+"lift:bamby-kid/sec.1":{"keys":["osm:way/257313152"],"kind":"sec","sig":[-422,394,-394,349]},
+"lift:noirmont-1":{"keys":["name:noirmont 1","osm:way/132128649"],"kind":"lift","sig":[-532,290,480,-455]},
+"lift:noirmont-1/sec.1":{"keys":["osm:way/132128649"],"kind":"sec","sig":[-532,290,480,-455]},
+"lift:noirmont-2":{"keys":["name:noirmont 2","osm:way/257313156"],"kind":"lift","sig":[-525,297,123,-180]},
+"lift:noirmont-2/sec.1":{"keys":["osm:way/257313156"],"kind":"sec","sig":[-525,297,123,-180]},
+"place:osm-n2150481388":{"keys":["name:taverne du grand tétras","osm:node/2150481388"],"kind":"place","sig":[-1829,704]},
+"place:osm-n291415743":{"keys":["name:mouthe","osm:node/291415743"],"kind":"place","sig":[-1760,831]},
+"place:osm-w132006982":{"keys":["name:chalet de la source","osm:way/132006982"],"kind":"place","sig":[-573,302]},
+"run:familiale":{"keys":["osm:way/257313161","runn:familiale"],"kind":"run"},
+"run:familiale/s01":{"keys":["osm:way/257313161"],"kind":"runseg","sig":[485,-444,-493,326]},
+"run:jardin-d-enfants":{"keys":["osm:way/257313154","runn:jardin d'enfants"],"kind":"run"},
+"run:jardin-d-enfants/s01":{"keys":["osm:way/257313154"],"kind":"runseg","sig":[-394,349,-422,394]},
+"run:la-grangette":{"keys":["osm:way/257313159","runn:la grangette"],"kind":"run"},
+"run:la-grangette/s01":{"keys":["osm:way/257313159"],"kind":"runseg","sig":[485,-444,-525,297]},
+"run:la-source":{"keys":["osm:way/257313150","runn:la source"],"kind":"run"},
+"run:la-source/s01":{"keys":["osm:way/257313150"],"kind":"runseg","sig":[-601,409,-605,311]},
+"run:pre-bouillet":{"keys":["osm:way/257313157","runn:pré bouillet"],"kind":"run"},
+"run:pre-bouillet/s01":{"keys":["osm:way/257313157"],"kind":"runseg","sig":[485,-444,-524,304]},
+"seg:osm-w1039147515":{"keys":["osm:way/1039147515"],"kind":"seg","sig":[-527,303,-532,290]},
+"seg:osm-w257313157":{"keys":["osm:way/257313157","osm:way/257313159","osm:way/257313161"],"kind":"seg","sig":[480,-455,485,-444]}
+},
+"site":"9b4176775592"
+}

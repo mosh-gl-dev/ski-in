@@ -1,0 +1,16 @@
+270a08c9126c in it_22k (header 97580610dd8f): 32 lines, l0 12157
+objects {'lift': 10, 'place': 9, 'prop': 1, 'run': 8, 'seg': 1} aliases 2 pack {}
+ids minted 0, reused by geometry 0
+site 270a08c9126c, planet it_22k (header 97580610dd8f), l0 12157, ln 32
+lines by class: advanced 1, easy 8, ground_lift 11, intermediate 1, lift 8, river 3
+lift lines 19, run/link lines 10, rivers 3
+objects by kind: lift 10, place 9, prop 1, run 8, seg 1 | children 19 | aliases 2 | unstable 0
+runn lines 9 in 8 runs, unnamed pieces 1
+places 9, props 1, crowds 0, instance rows bound 1
+worst line distance 0.65 m, frame error 0.42 m
+hand lifts not matched: none
+hand places not baked: Monte Porrara
+270a08c9126c.doc.json    13394 bytes raw,   3984 gzip
+270a08c9126c.bind.json    1218 bytes raw,    623 gzip
+270a08c9126c.ids.json     4987 bytes raw,   1172 gzip
+OK

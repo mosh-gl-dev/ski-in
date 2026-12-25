@@ -1,0 +1,16 @@
+3ea0755b566f in fr_22k (header 74316d1704b5): 413 lines, l0 8282
+objects {'lift': 74, 'place': 108, 'run': 139, 'seg': 112} aliases 118 pack {}
+ids minted 0, reused by geometry 0
+site 3ea0755b566f, planet fr_22k (header 74316d1704b5), l0 8282, ln 413
+lines by class: advanced 19, easy 164, ground_lift 14, intermediate 59, lift 60, link 60, other 6, river 31
+lift lines 74, run/link lines 308, rivers 31
+objects by kind: lift 74, place 108, run 139, seg 112 | children 270 | aliases 118 | unstable 0
+runn lines 196 in 139 runs, unnamed pieces 112
+places 108, props 0, crowds 0, instance rows bound 0
+worst line distance 0.68 m, frame error 0.39 m
+hand lifts not matched: none
+hand places not baked: none
+3ea0755b566f.doc.json   185272 bytes raw,  48699 gzip
+3ea0755b566f.bind.json   11889 bytes raw,   3828 gzip
+3ea0755b566f.ids.json    69712 bytes raw,  13951 gzip
+OK

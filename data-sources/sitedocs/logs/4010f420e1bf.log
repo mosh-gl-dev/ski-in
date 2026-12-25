@@ -1,0 +1,16 @@
+4010f420e1bf in fr_22k (header 74316d1704b5): 153 lines, l0 14904
+objects {'lift': 20, 'place': 20, 'run': 49, 'seg': 25} aliases 8 pack {}
+ids minted 0, reused by geometry 0
+site 4010f420e1bf, planet fr_22k (header 74316d1704b5), l0 14904, ln 153
+lines by class: advanced 11, easy 69, ground_lift 2, intermediate 41, lift 18, river 12
+lift lines 20, run/link lines 121, rivers 12
+objects by kind: lift 20, place 20, run 49, seg 25 | children 116 | aliases 8 | unstable 0
+runn lines 96 in 49 runs, unnamed pieces 25
+places 20, props 0, crowds 0, instance rows bound 0
+worst line distance 0.69 m, frame error 0.43 m
+hand lifts not matched: none
+hand places not baked: Lac Luitel
+4010f420e1bf.doc.json    60929 bytes raw,  16213 gzip
+4010f420e1bf.bind.json    3502 bytes raw,   1373 gzip
+4010f420e1bf.ids.json    24383 bytes raw,   4762 gzip
+OK

@@ -1,0 +1,16 @@
+28453d86027a in at_20k (header a190224745dc): 50 lines, l0 19834
+objects {'lift': 5, 'place': 11, 'run': 4, 'seg': 19} aliases 13 pack {}
+ids minted 0, reused by geometry 0
+site 28453d86027a, planet at_20k (header a190224745dc), l0 19834, ln 50
+lines by class: advanced 1, easy 19, intermediate 6, lift 5, link 1, river 18
+lift lines 5, run/link lines 27, rivers 18
+objects by kind: lift 5, place 11, run 4, seg 19 | children 13 | aliases 13 | unstable 0
+runn lines 8 in 4 runs, unnamed pieces 19
+places 11, props 0, crowds 0, instance rows bound 0
+worst line distance 0.67 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+28453d86027a.doc.json    12854 bytes raw,   3892 gzip
+28453d86027a.bind.json    1421 bytes raw,    612 gzip
+28453d86027a.ids.json     5281 bytes raw,   1232 gzip
+OK

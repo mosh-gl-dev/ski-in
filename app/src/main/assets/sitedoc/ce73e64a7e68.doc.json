@@ -1,0 +1,31 @@
+{
+"aliases":{
+"place:berggasthof-pension-lausegger":"place:osm-w295697941",
+"place:bodenbauer-podnar":"place:osm-n891515821",
+"place:bodental-poden":"place:osm-n240049517",
+"place:restaurant-familienhof-sereinig":"place:osm-n10951272919"
+},
+"base":{"planet":"at_20k","src":["planet:at_20k","openskimap:data-sources/sitedocs/src/ce73e64a7e68.skimap.json","osm:data-sources/osm/sites/ce73e64a7e68.pkl"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[46.475635,14.23298],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.13,"unit":"m"},
+"key":"bodental",
+"objects":{
+"lift:babylift":{"kind":"lift","name":"Babylift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:babylift/sec.1","line":[[-84,303],[-87,263],[-94,105]],"pylons":"baked","src":["osm:way/661150169","skimap:94d386da734ea742e68db8bd5cd2891bfcca5fa1"]}],"src":["osm:way/661150169","skimap:94d386da734ea742e68db8bd5cd2891bfcca5fa1"]},
+"lift:kurvenlift":{"kind":"lift","name":"Kurvenlift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:kurvenlift/sec.1","line":[[47,257],[12,176],[-39,54],[7,-70],[58,-192],[92,-274],[110,-314]],"pylons":"baked","src":["osm:way/1054820302","skimap:206ccd7273e835a9233e8ee1b327f29e6a7728b6"]}],"src":["osm:way/1054820302","skimap:206ccd7273e835a9233e8ee1b327f29e6a7728b6"]},
+"lift:schlepplift":{"kind":"lift","name":"Schlepplift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:schlepplift/sec.1","line":[[-94,305],[-95,263],[-100,137],[-104,11],[-108,-115],[-110,-199],[-110,-241]],"pylons":"baked","src":["osm:way/126228640","skimap:ec240741702e1d135930abe9bb2ce72294894466"]}],"src":["osm:way/126228640","skimap:ec240741702e1d135930abe9bb2ce72294894466"]},
+"place:osm-n10951272919":{"at":[-71,393],"kind":"place","name":"Restaurant Familienhof Sereinig","props":{"place_kind":"food"},"r":1,"src":["osm:node/10951272919"]},
+"place:osm-n240049517":{"at":[-333,339],"kind":"place","name":"Bodental/Poden","props":{"place_kind":"village"},"r":1,"src":["osm:node/240049517"]},
+"place:osm-n891515821":{"at":[-1384,-827],"kind":"place","name":"Bodenbauer/Podnar","props":{"place_kind":"food"},"r":1,"src":["osm:node/891515821"]},
+"place:osm-w295697941":{"at":[-226,1191],"kind":"place","name":"Berggasthof-Pension Lausegger","props":{"place_kind":"food"},"r":1,"src":["osm:way/295697941"]},
+"seg:osm-w1054820303":{"kind":"seg","line":[[90,-267],[50,-251],[20,-222],[-1,-185],[-21,-146],[-35,-106],[-55,-22],[-62,21],[-62,63],[-54,105],[-19,184],[21,261],[43,250]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/1054820303","skimap:be117e241621a08a9e977e4d4311c487cecd6391"]},
+"seg:osm-w1054820304":{"kind":"seg","line":[[-94,119],[-76,154],[-63,230],[-62,269],[-67,307],[-94,296]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/1054820304","skimap:afe54ed3a5bf146036cd0c7c0b27d800ade363ee"]},
+"seg:osm-w1054820305":{"kind":"seg","line":[[-91,300],[-85,294]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/1054820305","skimap:283b90ee8ebcb221c13ff025977eb3e5f45829d5"]},
+"seg:osm-w1054820306":{"kind":"seg","line":[[-110,-185],[-76,-164],[-52,-127],[-39,-86],[-54,-47],[-73,-8],[-80,35],[-72,121],[-71,163],[-39,192],[-4,217]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/1054820306","osm:way/1054820307","skimap:52bd05621fd8a442990a64fb9fb6d01926d64d3f"]},
+"seg:osm-w1054820308":{"kind":"seg","line":[[-65,44],[-74,97]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/1054820308","skimap:d5df5dbf3b6a08f7913a495c4a9d1c068f50d51f"]},
+"seg:osm-w1054820309":{"kind":"seg","line":[[-81,44],[-58,96]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/1054820309","skimap:8b6cd6cac0f9e57b059a494804e9e2c79a9dd279"]}
+},
+"rev":1,
+"site":"ce73e64a7e68",
+"site_aliases":[],
+"title":{"en":"Bodental","he":""}
+}

@@ -1,0 +1,17 @@
+c7b5a26cb1b6 in it_22k (header 97580610dd8f): 397 lines, l0 4723
+objects {'crowd': 1, 'lift': 40, 'place': 151, 'run': 90, 'seg': 93} aliases 152 pack {}
+ids minted 0, reused by geometry 0
+hand lifts not in the bake: Arlecchino
+site c7b5a26cb1b6, planet it_22k (header 97580610dd8f), l0 4723, ln 397
+lines by class: advanced 23, easy 79, ground_lift 12, intermediate 92, lift 28, other 18, river 145
+lift lines 40, run/link lines 212, rivers 145
+objects by kind: crowd 1, lift 40, place 151, run 90, seg 93 | children 159 | aliases 152 | unstable 0
+runn lines 119 in 90 runs, unnamed pieces 93
+places 151, props 0, crowds 1, instance rows bound 0
+worst line distance 0.69 m, frame error 0.42 m
+hand lifts not matched: Arlecchino
+hand places not baked: none
+c7b5a26cb1b6.doc.json   146142 bytes raw,  39387 gzip
+c7b5a26cb1b6.bind.json   10824 bytes raw,   3584 gzip
+c7b5a26cb1b6.ids.json    54231 bytes raw,  11291 gzip
+OK

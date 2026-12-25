@@ -1,0 +1,20 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"lift:compedal":{"keys":["name:compedal","osm:way/160289801"],"kind":"lift","sig":[601,-3,-601,131]},
+"lift:compedal/sec.1":{"keys":["osm:way/160289801"],"kind":"sec","sig":[601,-3,-601,131]},
+"lift:osm-w890945701":{"keys":["osm:way/890945701"],"kind":"lift","sig":[583,-10,379,10]},
+"lift:osm-w890945701/sec.1":{"keys":["osm:way/890945701"],"kind":"sec","sig":[583,-10,379,10]},
+"place:osm-n1726564778":{"keys":["name:skihütte compedal","osm:node/1726564778"],"kind":"place","sig":[-1228,540]},
+"place:osm-n240077263":{"keys":["name:herol","osm:node/240077263"],"kind":"place","sig":[-1175,-1505]},
+"place:osm-n240079176":{"keys":["name:oberthal","osm:node/240079176"],"kind":"place","sig":[1438,-413]},
+"place:osm-n240091709":{"keys":["name:bichl","osm:node/240091709"],"kind":"place","sig":[-145,-279]},
+"place:osm-n3191465568":{"keys":["name:assling","osm:node/3191465568"],"kind":"place","sig":[776,-835]},
+"place:osm-n6236268069":{"keys":["name:kosten","osm:node/6236268069"],"kind":"place","sig":[-1603,-1094]},
+"place:osm-w149751063":{"keys":["name:bärenwirt assling - \"bärenstadl\"","osm:way/149751063"],"kind":"place","sig":[573,18]},
+"place:osm-w149754448":{"keys":["name:bärenwirt assling","osm:way/149754448"],"kind":"place","sig":[590,38]},
+"seg:osm-w417841861":{"keys":["osm:way/417841861"],"kind":"seg","sig":[-564,127,601,-3]}
+},
+"site":"02cb7c8efa9e"
+}

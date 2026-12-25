@@ -1,0 +1,28 @@
+{
+"aliases":{
+"place:centro-servizi-tre-caciare":"place:osm-n726562104"
+},
+"base":{"planet":"it_22k","src":["planet:it_22k","openskimap:data-sources/sitedocs/src/010bebb03b47.skimap.json","osm:data-sources/osm/sites/010bebb03b47.pkl","hand:tools/reality/monte_piselli.json"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[42.79022,13.58001],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.93,"unit":"m"},
+"key":"monte_piselli",
+"objects":{
+"lift:tappeto-san-giacomo":{"he":"סן ג'אקומו","kind":"lift","name":"Tappeto San Giacomo","props":{"lift_kind":"carpet","state":"open"},"r":1,"sections":[{"id":"lift:tappeto-san-giacomo/sec.1","line":[[-507,1059],[-499,968]],"pylons":"baked"}]},
+"lift:tre-caciare":{"he":"טרה קצ'ארה","kind":"lift","name":"Tre Caciare","props":{"seats":2,"state":"closed"},"prov":{"lift_kind":"hand","seats":"hand"},"r":1,"sections":[{"id":"lift:tre-caciare/sec.1","line":[[146,-325],[202,-443],[221,-483],[239,-522],[258,-562],[295,-641],[314,-681],[332,-721],[369,-800],[406,-879],[425,-919],[443,-958],[462,-998],[499,-1077]],"pylons":"baked","src":["osm:way/58635202","skimap:9a4e48ca7556125833918c4bcaea93e25d98228b"]}],"src":["hand:reality/monte_piselli.json#lifts.Tre Caciare","osm:way/58635202","skimap:9a4e48ca7556125833918c4bcaea93e25d98228b"]},
+"place:campo-scuola-san-giacomo":{"at":[-475,1016],"he":"מדרון הלימוד סן ג'אקומו","kind":"place","name":"Campo Scuola San Giacomo","props":{"place_kind":"landmark"},"r":1,"src":["hand:reality/monte_piselli.json#places.campo-scuola-san-giacomo"]},
+"place:hotel-remigio-i":{"at":[-683,1132],"he":"הוטל רמיג'ו","kind":"place","name":"Hotel Remigio I","props":{"place_kind":"landmark"},"r":1,"src":["hand:reality/monte_piselli.json#places.hotel-remigio-i"]},
+"place:monte-piselli":{"at":[424,-1162],"he":"מונטה פיזלי 1676","kind":"place","name":"Monte Piselli","props":{"place_kind":"peak"},"r":1,"src":["hand:reality/monte_piselli.json#places.monte-piselli"]},
+"place:osm-n726562104":{"at":[90,-272],"kind":"place","name":"Centro Servizi Tre Caciare","props":{"place_kind":"food"},"r":1,"src":["osm:node/726562104"]},
+"seg:osm-w306394385":{"kind":"seg","line":[[-172,544],[-257,697],[-273,750],[-290,844],[-300,874],[-312,894],[-339,921],[-416,963],[-460,997],[-490,1022],[-539,1063]],"props":{"grade":"other","state":"open"},"r":1,"src":["osm:way/306394385","skimap:69cd9b5cd0222dec03a521bb1b449d25fd7c510e"]},
+"seg:osm-w306394386":{"kind":"seg","line":[[159,-327],[142,-292],[118,-260],[24,-163],[0,-131],[-43,-55],[-59,-10],[-79,75],[-100,225]],"props":{"grade":"other","state":"open"},"r":1,"src":["osm:way/306394386","skimap:e37714defcba688d92a7e1d62457f1dcc2df47bd"]},
+"seg:osm-w306394389":{"kind":"seg","line":[[150,-301],[134,-232],[117,-187],[113,-164],[115,-133],[132,-66],[131,-51],[124,-29],[87,32],[45,117],[14,163],[-28,212],[-61,246],[-86,265],[-127,288]],"props":{"grade":"other","state":"open"},"r":1,"src":["osm:way/306394389","skimap:9c2a6f7f329848b3af655964129b0cd23a773c28"]},
+"seg:osm-w306394390":{"kind":"seg","line":[[511,-1082],[516,-1059],[516,-1035],[505,-989],[463,-860],[415,-759],[399,-715],[397,-684],[403,-605],[396,-575],[385,-546],[364,-511],[328,-459],[307,-435],[262,-390],[237,-370],[205,-347],[177,-333],[146,-325]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/306394390","skimap:0bbe80f72c60c1f0c5699f0015b61a95dc6c1633"]},
+"seg:osm-w306394392":{"kind":"seg","line":[[499,-1077],[470,-1070],[438,-1048],[392,-1005],[350,-967],[329,-944],[317,-924],[308,-894],[307,-863],[313,-833],[331,-791],[333,-777],[329,-754],[308,-704],[253,-597],[223,-541],[191,-468],[159,-386],[150,-356],[146,-325]],"props":{"grade":"black","state":"open"},"r":1,"src":["osm:way/306394392","skimap:8fc9b52237656db81660fe8cda0fbb1d60d0b5ae"]},
+"seg:osm-w306394393":{"kind":"seg","line":[[499,-1077],[523,-1068],[531,-1057],[536,-1044],[538,-1005],[533,-949],[524,-886],[497,-803],[477,-709],[462,-673],[431,-608],[415,-555],[410,-507],[413,-484],[426,-431],[424,-402],[417,-390],[406,-380],[364,-362],[317,-351],[254,-339],[207,-331],[159,-327]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/306394393","skimap:5993921df8e28b4886b6e1e27abaed453eadf7aa"]},
+"seg:osm-w306394394":{"kind":"seg","line":[[-100,225],[-153,349],[-164,387],[-168,426],[-170,521],[-161,608],[-162,631],[-176,699],[-202,773],[-223,898],[-223,921],[-219,935],[-177,996],[-175,1009],[-179,1021],[-188,1031],[-207,1042],[-260,1056],[-323,1063],[-433,1056],[-456,1060],[-505,1082]],"props":{"grade":"other","state":"open"},"r":1,"src":["osm:way/306394394","skimap:edf3dc5172043107520185d0e48e86589f5368fd"]}
+},
+"rev":1,
+"site":"010bebb03b47",
+"site_aliases":[],
+"title":{"en":"Monte Piselli","he":"מונטה פיזלי"}
+}

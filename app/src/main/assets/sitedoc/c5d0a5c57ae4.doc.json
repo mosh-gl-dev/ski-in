@@ -1,0 +1,23 @@
+{
+"aliases":{
+"place:taurus-caffee-tea-hause":"place:osm-n7596302845"
+},
+"base":{"planet":"caucasus_5k","src":["planet:caucasus_5k","openskimap:data-sources/sitedocs/src/c5d0a5c57ae4.skimap.json","osm:data-sources/osm/sites/c5d0a5c57ae4.pkl"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[36.8318,30.3297],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.76,"unit":"m"},
+"key":"saklikent",
+"objects":{
+"lift:karakaya-telesiej":{"kind":"lift","name":"Karakaya Telesiej","props":{"lift_kind":"chair","state":"open"},"r":1,"sections":[{"id":"lift:karakaya-telesiej/sec.1","line":[[363,674],[314,-160],[309,-247],[306,-291],[303,-335],[294,-467],[291,-511],[286,-598],[280,-686]],"pylons":"baked","src":["osm:way/294034799","skimap:8b1242155eb39a5846c4b389e0ba5fdd3fe57fb8"]}],"src":["osm:way/294034799","skimap:8b1242155eb39a5846c4b389e0ba5fdd3fe57fb8"]},
+"lift:sakl-bel-teleski":{"kind":"lift","name":"Saklıbel Teleski","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:sakl-bel-teleski/sec.1","line":[[354,691],[145,643],[-65,597],[-148,578],[-274,549],[-357,530]],"pylons":"baked","src":["osm:way/294034800","skimap:8ad9812dd1caf727552ede4ff22bbff1b39dce5f"]}],"src":["osm:way/294034800","skimap:8ad9812dd1caf727552ede4ff22bbff1b39dce5f"]},
+"place:osm-n7596302845":{"at":[375,707],"kind":"place","name":"Taurus Caffee & Tea Hause","props":{"place_kind":"food"},"r":1,"src":["osm:node/7596302845"]},
+"seg:osm-w294034803":{"kind":"seg","line":[[-363,524],[-357,452],[-345,406],[-322,357],[-294,330],[-252,310],[-152,282],[-73,282],[-26,287],[79,324],[153,353],[181,367],[204,388],[261,455],[283,488],[301,531],[338,637],[355,682]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/294034803","skimap:23ee85cfa695ed13f979c9fea9cce59803333445"]},
+"seg:osm-w294034804":{"kind":"seg","line":[[273,-691],[257,-637],[251,-590],[249,-534],[247,-423],[250,-367],[269,-265],[272,-234],[272,-146],[267,5],[268,164],[294,314],[314,424],[336,549],[349,628],[357,675]],"props":{"grade":"black","state":"open"},"r":1,"src":["osm:way/294034804","skimap:d0e6d9b51191504eab7eebe5a420bac073d16752"]},
+"seg:osm-w294034805":{"kind":"seg","line":[[-307,103],[-273,184],[-256,210],[-233,230],[-151,278]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/294034805","skimap:7fb0b56044c3c2744169ac6ac1df212e981ca132"]},
+"seg:osm-w294034806":{"kind":"seg","line":[[-138,-27],[-52,169],[-41,206],[-25,284]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/294034806","skimap:703e71d540fd275157eb3c7944d8954218053b59"]},
+"seg:osm-w294034807":{"kind":"seg","line":[[-356,522],[-321,490],[-294,477],[-240,467],[-154,454],[-99,454],[-36,464],[34,476],[78,491],[168,542],[312,654],[349,684]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/294034807","skimap:5db6a6bcfac8ad6223bbd45168f2208c568a8a1b"]}
+},
+"rev":1,
+"site":"c5d0a5c57ae4",
+"site_aliases":[],
+"title":{"en":"Saklıkent (Antalya)","he":"סקליקנט (אנטליה)"}
+}

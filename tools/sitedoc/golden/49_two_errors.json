@@ -1,0 +1,50 @@
+{
+ "about": "Every failing op is reported; nothing applies.",
+ "batch": {
+  "base_rev": 1,
+  "batch": "g-two",
+  "device": "golden",
+  "ops": [
+   {
+    "id": "lift:nope",
+    "op": "set",
+    "props": {
+     "colour": "red"
+    }
+   },
+   {
+    "id": "lift:b3",
+    "op": "set",
+    "props": {
+     "seats": 0
+    }
+   },
+   {
+    "id": "lift:b2",
+    "op": "set",
+    "props": {
+     "colour": "red"
+    }
+   }
+  ],
+  "seq": 1,
+  "site": "3e67d6a45d39",
+  "t": 1798000000000,
+  "v": 1,
+  "via": "hand"
+ },
+ "ctx": {
+  "heading_deg": 0,
+  "profile": "phone",
+  "span_m": 600
+ },
+ "expect": {
+  "errors": [
+   "UNKNOWN_ID",
+   "RANGE"
+  ],
+  "ok": false
+ },
+ "name": "two_errors",
+ "site": "3e67d6a45d39"
+}

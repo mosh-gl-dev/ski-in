@@ -1,0 +1,17 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"lift:schilift-obdach":{"keys":["name:schilift obdach","osm:way/98309540"],"kind":"lift","sig":[352,400,-363,-401]},
+"lift:schilift-obdach/sec.1":{"keys":["osm:way/98309540"],"kind":"sec","sig":[352,400,-363,-401]},
+"place:osm-n1075002285":{"keys":["name:gh zeillinger poco-loco","osm:node/1075002285"],"kind":"place","sig":[375,1066]},
+"place:osm-n1094784684":{"keys":["name:groggerhof + holzlage","osm:node/1094784684"],"kind":"place","sig":[378,1169]},
+"place:osm-n13015594423":{"keys":["name:la vie","osm:node/13015594423"],"kind":"place","sig":[468,1004]},
+"place:osm-n240037857":{"keys":["name:rötsch","osm:node/240037857"],"kind":"place","sig":[-749,920]},
+"place:osm-n240065017":{"keys":["name:obdach","osm:node/240065017"],"kind":"place","sig":[411,1071]},
+"place:osm-n411072837":{"keys":["name:gasthof grillitsch \"rösslwirt\"","osm:node/411072837"],"kind":"place","sig":[456,1016]},
+"place:osm-w471873443":{"keys":["name:gasthaus pauliwirt","osm:way/471873443"],"kind":"place","sig":[-826,1011]},
+"seg:osm-w198641945":{"keys":["osm:way/198641945"],"kind":"seg","sig":[-310,-342,352,400]}
+},
+"site":"44b862d62fe6"
+}

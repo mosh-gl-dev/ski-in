@@ -1,0 +1,30 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"lift:osm-w177476516":{"keys":["osm:way/177476516"],"kind":"lift","sig":[249,481,219,-236]},
+"lift:osm-w177476516/sec.1":{"keys":["osm:way/177476516"],"kind":"sec","sig":[249,481,219,-236]},
+"lift:osm-w177477503":{"keys":["osm:way/177477503"],"kind":"lift","sig":[263,484,234,-239]},
+"lift:osm-w177477503/sec.1":{"keys":["osm:way/177477503"],"kind":"sec","sig":[263,484,234,-239]},
+"lift:osm-w297093166":{"keys":["osm:way/297093166"],"kind":"lift","sig":[-260,-194,-359,-526]},
+"lift:osm-w297093166/sec.1":{"keys":["osm:way/297093166"],"kind":"sec","sig":[-260,-194,-359,-526]},
+"lift:osm-w323359913":{"keys":["osm:way/323359913"],"kind":"lift","sig":[226,437,139,357]},
+"lift:osm-w323359913/sec.1":{"keys":["osm:way/323359913"],"kind":"sec","sig":[226,437,139,357]},
+"place:hotel-il-brigante":{"keys":["hand:hotel il brigante"],"kind":"place","sig":[1161,1266]},
+"place:hotel-lo-sciatore":{"keys":["hand:hotel lo sciatore"],"kind":"place","sig":[684,854]},
+"place:io-sono-il-lago":{"keys":["hand:io sono il lago"],"kind":"place","sig":[814,1100]},
+"place:osm-n1206762456":{"keys":["name:caprara","osm:node/1206762456"],"kind":"place","sig":[1392,891]},
+"place:villaggio-palumbo":{"keys":["hand:villaggio palumbo"],"kind":"place","sig":[670,752]},
+"seg:osm-w297093139":{"keys":["osm:way/297093139"],"kind":"seg","sig":[-365,-522,-381,50]},
+"seg:osm-w297093141":{"keys":["osm:way/297093141","osm:way/297093144"],"kind":"seg","sig":[243,-200,-14,182]},
+"seg:osm-w297093147":{"keys":["osm:way/297093147"],"kind":"seg","sig":[-348,-514,244,-270]},
+"seg:osm-w297093150":{"keys":["osm:way/297093150"],"kind":"seg","sig":[-163,-409,244,220]},
+"seg:osm-w297093154":{"keys":["osm:way/297093154"],"kind":"seg","sig":[83,113,117,350]},
+"seg:osm-w297093155":{"keys":["osm:way/297093155"],"kind":"seg","sig":[247,-231,275,526]},
+"seg:osm-w297093160":{"keys":["osm:way/297093160"],"kind":"seg","sig":[219,-248,238,471]},
+"seg:osm-w297093168":{"keys":["osm:way/297093168"],"kind":"seg","sig":[171,-424,-32,-294]},
+"seg:osm-w297093171":{"keys":["osm:way/297093171"],"kind":"seg","sig":[244,220,346,358]},
+"seg:osm-w297093173":{"keys":["osm:way/297093173"],"kind":"seg","sig":[-356,-475,-236,-166]}
+},
+"site":"fe090f211c05"
+}

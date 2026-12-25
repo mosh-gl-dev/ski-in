@@ -1,0 +1,26 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"lift:babylift":{"keys":["name:babylift","osm:way/147758829"],"kind":"lift","sig":[28,-104,-225,-94]},
+"lift:babylift/sec.1":{"keys":["osm:way/147758829"],"kind":"sec","sig":[28,-104,-225,-94]},
+"lift:hauslift":{"keys":["name:hauslift","osm:way/147758832"],"kind":"lift","sig":[231,14,-161,47]},
+"lift:hauslift/sec.1":{"keys":["osm:way/147758832"],"kind":"sec","sig":[231,14,-161,47]},
+"lift:kaiserlift":{"keys":["name:kaiserlift","osm:way/209435265"],"kind":"lift","sig":[-24,-132,-267,-166]},
+"lift:kaiserlift/sec.1":{"keys":["osm:way/209435265"],"kind":"sec","sig":[-24,-132,-267,-166]},
+"lift:waldlift":{"keys":["name:waldlift","osm:way/147758831"],"kind":"lift","sig":[229,2,-188,-48]},
+"lift:waldlift/sec.1":{"keys":["osm:way/147758831"],"kind":"sec","sig":[229,2,-188,-48]},
+"place:osm-n240069691":{"keys":["name:rohrach","osm:node/240069691"],"kind":"place","sig":[-1002,-1073]},
+"place:osm-n240075508":{"keys":["name:kirchschlag bei linz","osm:node/240075508"],"kind":"place","sig":[-333,-347]},
+"place:osm-n240105844":{"keys":["name:strich","osm:node/240105844"],"kind":"place","sig":[1285,377]},
+"place:osm-n268773089":{"keys":["name:breitenstein 956","osm:node/268773089"],"kind":"place","sig":[-495,-92]},
+"place:osm-w143016978":{"keys":["name:maurerwirt","osm:way/143016978"],"kind":"place","sig":[-377,-372]},
+"place:osm-w148051155":{"keys":["name:hotel alpenblick","osm:way/148051155"],"kind":"place","sig":[-1042,-1028]},
+"place:osm-w179148501":{"keys":["name:waldhäusl","osm:way/179148501"],"kind":"place","sig":[-768,-83]},
+"seg:osm-w1453120418":{"keys":["osm:way/1453120418"],"kind":"seg","sig":[-168,-45,163,105]},
+"seg:osm-w1453120419":{"keys":["osm:way/1453120419"],"kind":"seg","sig":[236,9,224,2]},
+"seg:osm-w252747335":{"keys":["osm:way/252747335"],"kind":"seg","sig":[-196,-95,22,-104]},
+"seg:osm-w252747336":{"keys":["osm:way/252747336"],"kind":"seg","sig":[-132,45,225,14]}
+},
+"site":"fbebfabd0ad7"
+}

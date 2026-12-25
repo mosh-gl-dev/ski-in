@@ -1,0 +1,16 @@
+3867d5b952b2 in fr_22k (header 74316d1704b5): 199 lines, l0 12513
+objects {'crowd': 1, 'lift': 26, 'place': 41, 'run': 61, 'seg': 60} aliases 31 pack {}
+ids minted 0, reused by geometry 0
+site 3867d5b952b2, planet fr_22k (header 74316d1704b5), l0 12513, ln 199
+lines by class: advanced 15, easy 72, ground_lift 4, intermediate 28, lift 23, link 33, other 6, river 18
+lift lines 27, run/link lines 154, rivers 18
+objects by kind: crowd 1, lift 26, place 41, run 61, seg 60 | children 121 | aliases 31 | unstable 0
+runn lines 94 in 61 runs, unnamed pieces 60
+places 41, props 0, crowds 1, instance rows bound 0
+worst line distance 0.68 m, frame error 0.33 m
+hand lifts not matched: none
+hand places not baked: L'Arbizon
+3867d5b952b2.doc.json    83493 bytes raw,  22454 gzip
+3867d5b952b2.bind.json    5399 bytes raw,   1894 gzip
+3867d5b952b2.ids.json    31719 bytes raw,   6426 gzip
+OK

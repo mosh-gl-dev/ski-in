@@ -1,0 +1,17 @@
+{
+"aliases":{},
+"base":{"planet":"caucasus_5k","src":["planet:caucasus_5k","openskimap:data-sources/sitedocs/src/f01f081ed8b6.skimap.json","osm:data-sources/osm/sites/f01f081ed8b6.pkl"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[36.514655,48.36679],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.07,"unit":"m"},
+"key":"papaei_ski_resort",
+"objects":{
+"lift:osm-w633462142":{"kind":"lift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:osm-w633462142/sec.1","line":[[-80,252],[-20,83],[38,-87],[94,-257]],"pylons":"baked","src":["osm:way/633462142","skimap:ffaf2b0c236f6628ad4cd251245d9f9833e7689f"]}],"src":["osm:way/633462142","skimap:ffaf2b0c236f6628ad4cd251245d9f9833e7689f"]},
+"lift:osm-w633462143":{"kind":"lift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:osm-w633462143/sec.1","line":[[-85,248],[-15,39],[56,-169],[84,-253]],"pylons":"baked","src":["osm:way/633462143","skimap:3c776153f6d0f67f84863413b222327ee7025d59"]}],"src":["osm:way/633462143","skimap:3c776153f6d0f67f84863413b222327ee7025d59"]},
+"seg:osm-w633614436":{"kind":"seg","line":[[96,-222],[76,-121],[52,-28],[0,138],[-45,257]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/633614436","skimap:681066854d1b695493039adfb12ab9ecda937c08"]},
+"seg:osm-w633614441":{"kind":"seg","line":[[63,-234],[40,-183],[-4,-80],[-52,80],[-96,225]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/633614441","skimap:82bdedb08338e611b71f831ba33c178aaa84adec"]}
+},
+"rev":1,
+"site":"f01f081ed8b6",
+"site_aliases":[],
+"title":{"en":"Papaei Ski Resort","he":"פפאיי (זנג'אן)"}
+}

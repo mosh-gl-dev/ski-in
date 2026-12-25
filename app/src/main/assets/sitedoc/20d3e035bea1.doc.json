@@ -1,0 +1,21 @@
+{
+"aliases":{},
+"base":{"planet":"caucasus_5k","src":["planet:caucasus_5k","openskimap:data-sources/sitedocs/src/20d3e035bea1.skimap.json","osm:data-sources/osm/sites/20d3e035bea1.pkl"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[36.290945,59.061335],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.45,"unit":"m"},
+"key":"shirbad",
+"objects":{
+"lift:osm-w628597924":{"kind":"lift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:osm-w628597924/sec.1","line":[[292,417],[260,386],[197,324],[133,262],[73,196],[13,130],[-19,98],[-49,66],[-144,-28],[-206,-92],[-237,-124],[-300,-187]],"pylons":"baked","src":["osm:way/628597924","skimap:564048601a589eb2dcc16df7d5c0b37ee0d64108"]}],"src":["osm:way/628597924","skimap:564048601a589eb2dcc16df7d5c0b37ee0d64108"]},
+"seg:osm-w628597903":{"kind":"seg","line":[[-162,-490],[-144,-500],[-131,-502],[-118,-500],[-105,-493],[-78,-467],[-26,-398],[-9,-371],[0,-342],[1,-319],[-2,-272]],"props":{"grade":"black","state":"open"},"r":1,"src":["osm:way/628597903","skimap:254bf63613dfde7b1e23a41532fe6968f86be931"]},
+"seg:osm-w628597904":{"kind":"seg","line":[[-276,-365],[-215,-347],[-178,-333]],"props":{"grade":"black","state":"open"},"r":1,"src":["osm:way/628597904","skimap:b5b9b6c4a35a064bfca96cab25d46cd1035dffb1"]},
+"seg:osm-w628597905":{"kind":"seg","line":[[-178,-333],[-112,-317],[-92,-306],[-62,-283]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/628597905","skimap:3d696c916b12a3e11c3b19816ba6c38abf2009d1"]},
+"seg:osm-w628597906":{"kind":"seg","line":[[-350,-243],[-339,-272],[-319,-306],[-296,-339],[-276,-362],[-228,-403],[-180,-465],[-170,-474],[-159,-479],[-148,-477],[-135,-464],[-128,-443],[-118,-397],[-101,-362],[-86,-345],[-39,-302],[-16,-271]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/628597906","skimap:8d2fffb21533883751e3e4a59607ecf43aa92a35"]},
+"seg:osm-w628597907":{"kind":"seg","line":[[20,121],[48,149],[66,163],[93,178],[130,193],[173,208],[192,221],[212,244],[243,290],[290,372],[297,386],[308,414],[315,476],[327,512]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/628597907","skimap:02e2b30cb8a23f030158d228705db49f983f2d85"]},
+"seg:osm-w628597908":{"kind":"seg","line":[[20,121],[52,118],[83,117],[155,119],[178,121],[208,129],[229,138],[248,152],[270,174],[292,207],[312,249],[340,323],[345,354],[347,378],[349,457],[344,512]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/628597908","skimap:db89e41462cc95fad2bd49d88134fdb60d0729f1"]},
+"seg:osm-w628597909":{"kind":"seg","line":[[-339,-234],[-313,-215],[-289,-195],[-232,-129],[-210,-107],[-124,-36],[-69,10],[-15,68],[20,121]],"props":{"grade":"black","state":"open"},"r":1,"src":["osm:way/628597909","skimap:df53c30db84217192916ca74ce98a2da5a3e22d9"]}
+},
+"rev":1,
+"site":"20d3e035bea1",
+"site_aliases":[],
+"title":{"en":"Shirbad (Mashhad)","he":"שירבאד (משהד)"}
+}

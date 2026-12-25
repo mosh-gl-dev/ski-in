@@ -1,0 +1,17 @@
+7a308f33897d in fr_22k (header 74316d1704b5): 396 lines, l0 7886
+objects {'crowd': 1, 'lift': 76, 'place': 132, 'run': 123, 'seg': 82} aliases 116 pack {}
+ids minted 0, reused by geometry 0
+hand lifts not in the bake: Baby Chou
+site 7a308f33897d, planet fr_22k (header 74316d1704b5), l0 7886, ln 396
+lines by class: advanced 17, easy 183, ground_lift 7, intermediate 63, lift 69, link 11, other 3, river 43
+lift lines 76, run/link lines 277, rivers 43
+objects by kind: crowd 1, lift 76, place 132, run 123, seg 82 | children 271 | aliases 116 | unstable 0
+runn lines 195 in 123 runs, unnamed pieces 82
+places 132, props 0, crowds 1, instance rows bound 0
+worst line distance 0.70 m, frame error 0.29 m
+hand lifts not matched: Baby Chou
+hand places not baked: none
+7a308f33897d.doc.json   183086 bytes raw,  47930 gzip
+7a308f33897d.bind.json   11699 bytes raw,   3802 gzip
+7a308f33897d.ids.json    70554 bytes raw,  13890 gzip
+OK

@@ -1,0 +1,35 @@
+{
+ "about": "seats 1-200.",
+ "batch": {
+  "base_rev": 1,
+  "batch": "g-seats",
+  "device": "golden",
+  "ops": [
+   {
+    "id": "lift:b3",
+    "op": "set",
+    "props": {
+     "seats": 500
+    }
+   }
+  ],
+  "seq": 1,
+  "site": "3e67d6a45d39",
+  "t": 1798000000000,
+  "v": 1,
+  "via": "hand"
+ },
+ "ctx": {
+  "heading_deg": 0,
+  "profile": "phone",
+  "span_m": 600
+ },
+ "expect": {
+  "errors": [
+   "RANGE"
+  ],
+  "ok": false
+ },
+ "name": "seats_range",
+ "site": "3e67d6a45d39"
+}

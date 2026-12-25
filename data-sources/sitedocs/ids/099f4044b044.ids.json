@@ -1,0 +1,22 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"lift:osm-w393869821":{"keys":["osm:way/393869821"],"kind":"lift","sig":[-101,282,-30,269]},
+"lift:osm-w393869821/sec.1":{"keys":["osm:way/393869821"],"kind":"sec","sig":[-101,282,-30,269]},
+"lift:skilift-eberschwang":{"keys":["name:skilift eberschwang","osm:way/254467396"],"kind":"lift","sig":[-107,262,59,-282]},
+"lift:skilift-eberschwang/sec.1":{"keys":["osm:way/254467396"],"kind":"sec","sig":[-107,262,59,-282]},
+"place:osm-n1791745394":{"keys":["name:lederer kopf 760","osm:node/1791745394"],"kind":"place","sig":[74,-456]},
+"place:osm-n939212130":{"keys":["name:albertsham","osm:node/939212130"],"kind":"place","sig":[-1128,865]},
+"place:osm-n940277791":{"keys":["name:fleischhacken","osm:node/940277791"],"kind":"place","sig":[-1086,-394]},
+"run:lifthang":{"keys":["osm:way/393863926","osm:way/393863937","runn:lifthang"],"kind":"run"},
+"run:lifthang/s01":{"keys":["osm:way/393863926"],"kind":"runseg","sig":[59,-282,-107,262]},
+"run:lifthang/s02":{"keys":["osm:way/393863937"],"kind":"runseg","sig":[59,-282,-107,262]},
+"run:steilhang":{"keys":["osm:way/393863940","runn:steilhang"],"kind":"run"},
+"run:steilhang/s01":{"keys":["osm:way/393863940"],"kind":"runseg","sig":[65,-248,-39,112]},
+"run:ubungshang":{"keys":["osm:way/1256041396","runn:übungshang"],"kind":"run"},
+"run:ubungshang/s01":{"keys":["osm:way/1256041396"],"kind":"runseg","sig":[-30,269,-101,282]},
+"seg:osm-w1256041397":{"keys":["osm:way/1256041397"],"kind":"seg","sig":[-35,253,-107,262]}
+},
+"site":"099f4044b044"
+}

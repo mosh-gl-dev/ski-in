@@ -1,0 +1,16 @@
+cfd017cc873a in fr_22k (header 74316d1704b5): 48 lines, l0 17235
+objects {'lift': 8, 'place': 4, 'run': 29, 'seg': 7} aliases 8 pack {}
+ids minted 0, reused by geometry 0
+site cfd017cc873a, planet fr_22k (header 74316d1704b5), l0 17235, ln 48
+lines by class: advanced 5, easy 10, ground_lift 1, intermediate 22, lift 7, other 1, river 2
+lift lines 8, run/link lines 38, rivers 2
+objects by kind: lift 8, place 4, run 29, seg 7 | children 39 | aliases 8 | unstable 0
+runn lines 31 in 29 runs, unnamed pieces 7
+places 4, props 0, crowds 0, instance rows bound 0
+worst line distance 0.67 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+cfd017cc873a.doc.json    23683 bytes raw,   6710 gzip
+cfd017cc873a.bind.json    1461 bytes raw,    676 gzip
+cfd017cc873a.ids.json     8421 bytes raw,   1838 gzip
+OK

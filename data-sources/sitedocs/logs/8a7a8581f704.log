@@ -1,0 +1,16 @@
+8a7a8581f704 in it_22k (header 97580610dd8f): 64 lines, l0 11483
+objects {'lift': 5, 'place': 27, 'run': 11, 'seg': 16} aliases 27 pack {}
+ids minted 0, reused by geometry 0
+site 8a7a8581f704, planet it_22k (header 97580610dd8f), l0 11483, ln 64
+lines by class: advanced 2, easy 4, ground_lift 1, intermediate 21, lift 4, river 32
+lift lines 5, run/link lines 27, rivers 32
+objects by kind: lift 5, place 27, run 11, seg 16 | children 16 | aliases 27 | unstable 0
+runn lines 11 in 11 runs, unnamed pieces 16
+places 27, props 0, crowds 0, instance rows bound 0
+worst line distance 0.65 m, frame error 0.42 m
+hand lifts not matched: none
+hand places not baked: none
+8a7a8581f704.doc.json    20153 bytes raw,   5718 gzip
+8a7a8581f704.bind.json    1978 bytes raw,    821 gzip
+8a7a8581f704.ids.json     7568 bytes raw,   1815 gzip
+OK

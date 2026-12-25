@@ -1,0 +1,23 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"lift:sonnberglift-i":{"keys":["name:sonnberglift i","osm:way/116585989"],"kind":"lift","sig":[75,-623,-24,190]},
+"lift:sonnberglift-i/sec.1":{"keys":["osm:way/116585989"],"kind":"sec","sig":[75,-623,-24,190]},
+"lift:sonnberglift-ii":{"keys":["name:sonnberglift ii","osm:way/116585909"],"kind":"lift","sig":[55,90,135,527]},
+"lift:sonnberglift-ii/sec.1":{"keys":["osm:way/116585909"],"kind":"sec","sig":[55,90,135,527]},
+"lift:sonnberglift-iii":{"keys":["name:sonnberglift iii","osm:way/116585935"],"kind":"lift","sig":[-160,136,-158,623]},
+"lift:sonnberglift-iii/sec.1":{"keys":["osm:way/116585935"],"kind":"sec","sig":[-160,136,-158,623]},
+"place:osm-n1313994293":{"keys":["name:fink","osm:node/1313994293"],"kind":"place","sig":[141,-813]},
+"place:osm-n1313995122":{"keys":["name:gasthof pension leitner","osm:node/1313995122"],"kind":"place","sig":[109,-774]},
+"place:osm-n240124764":{"keys":["name:wald am schoberpaß","osm:node/240124764"],"kind":"place","sig":[230,-901]},
+"seg:osm-w1078668508":{"keys":["osm:way/1078668508"],"kind":"seg","sig":[-158,603,-160,136]},
+"seg:osm-w1078668509":{"keys":["osm:way/1078668509"],"kind":"seg","sig":[-23,177,75,-623]},
+"seg:osm-w1078668510":{"keys":["osm:way/1078668510","osm:way/1078668512"],"kind":"seg","sig":[131,506,55,96]},
+"seg:osm-w1078668511":{"keys":["osm:way/1078668511"],"kind":"seg","sig":[-23,177,-144,135]},
+"seg:osm-w1078668513":{"keys":["osm:way/1078668513"],"kind":"seg","sig":[19,273,-57,150]},
+"seg:osm-w1078668514":{"keys":["osm:way/1078668514","osm:way/1078668515"],"kind":"seg","sig":[-158,603,-144,135]},
+"seg:osm-w1078668516":{"keys":["osm:way/1078668516"],"kind":"seg","sig":[40,380,23,-509]}
+},
+"site":"d5292be13d28"
+}

@@ -1,0 +1,16 @@
+22af63bfa243 in caucasus_5k (header cb7fade5135c): 5 lines, l0 1427
+objects {'lift': 2, 'seg': 3} aliases 0 pack {}
+ids minted 0, reused by geometry 0
+site 22af63bfa243, planet caucasus_5k (header cb7fade5135c), l0 1427, ln 5
+lines by class: easy 2, intermediate 1, lift 2
+lift lines 2, run/link lines 3, rivers 0
+objects by kind: lift 2, seg 3 | children 2 | aliases 0 | unstable 0
+runn lines 0 in 0 runs, unnamed pieces 3
+places 0, props 0, crowds 0, instance rows bound 0
+worst line distance 0.69 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+22af63bfa243.doc.json     2204 bytes raw,    973 gzip
+22af63bfa243.bind.json     488 bytes raw,    303 gzip
+22af63bfa243.ids.json      744 bytes raw,    285 gzip
+OK

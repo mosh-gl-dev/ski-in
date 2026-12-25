@@ -1,0 +1,25 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"lift:oberfeldlift-i":{"keys":["name:oberfeldlift i","osm:way/691679628"],"kind":"lift","sig":[154,239,203,109]},
+"lift:oberfeldlift-i/sec.1":{"keys":["osm:way/691679628"],"kind":"sec","sig":[154,239,203,109]},
+"lift:oberfeldlift-ii":{"keys":["name:oberfeldlift ii","osm:way/691679627"],"kind":"lift","sig":[211,122,354,-172]},
+"lift:oberfeldlift-ii/sec.1":{"keys":["osm:way/691679627"],"kind":"sec","sig":[211,122,354,-172]},
+"lift:stoamandllift":{"keys":["name:stoamandllift","osm:way/338675300"],"kind":"lift","sig":[-209,316,-329,-361]},
+"lift:stoamandllift/sec.1":{"keys":["osm:way/338675300"],"kind":"sec","sig":[-209,316,-329,-361]},
+"place:osm-n1223847268":{"keys":["name:blockau","osm:node/1223847268"],"kind":"place","sig":[179,1361]},
+"place:osm-n240097506":{"keys":["name:vorderhornbach","osm:node/240097506"],"kind":"place","sig":[-1732,-736]},
+"place:osm-n240106877":{"keys":["name:stanzach","osm:node/240106877"],"kind":"place","sig":[-47,674]},
+"place:osm-n4383599245":{"keys":["name:gasthaus post","osm:node/4383599245"],"kind":"place","sig":[-132,716]},
+"place:osm-n6693544392":{"keys":["name:bistro almwies'ngaudi","osm:node/6693544392"],"kind":"place","sig":[-1412,-1031]},
+"place:osm-n8307874408":{"keys":["name:cafe badino","osm:node/8307874408"],"kind":"place","sig":[-1395,-1032]},
+"place:osm-w104115974":{"keys":["name:gasthof rose","osm:way/104115974"],"kind":"place","sig":[-1695,-804]},
+"place:osm-w106080758":{"keys":["name:cafe restaurant jamdo","osm:way/106080758"],"kind":"place","sig":[87,455]},
+"place:osm-w422862297":{"keys":["name:neue krone","osm:way/422862297"],"kind":"place","sig":[-37,749]},
+"seg:osm-w1426292171":{"keys":["osm:way/1426292171"],"kind":"seg","sig":[-240,201,-210,321]},
+"seg:osm-w691679625":{"keys":["osm:way/691679625"],"kind":"seg","sig":[-320,-309,-209,316]},
+"seg:osm-w691679631":{"keys":["osm:way/691679631"],"kind":"seg","sig":[-323,-239,210,127]}
+},
+"site":"0dec3224137b"
+}

@@ -1,0 +1,25 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"lift:haltjochlift":{"keys":["name:haltjochlift","osm:way/452368842"],"kind":"lift","sig":[52,334,-1,-334]},
+"lift:haltjochlift/sec.1":{"keys":["osm:way/452368842"],"kind":"sec","sig":[52,334,-1,-334]},
+"lift:ubungslift":{"keys":["name:übungslift","osm:way/452369440"],"kind":"lift","sig":[79,321,120,183]},
+"lift:ubungslift/sec.1":{"keys":["osm:way/452369440"],"kind":"sec","sig":[79,321,120,183]},
+"place:osm-n13469145872":{"keys":["name:bänken","osm:node/13469145872"],"kind":"place","sig":[736,194]},
+"place:osm-n1913765984":{"keys":["name:schattberg 1108","osm:node/1913765984"],"kind":"place","sig":[-82,-358]},
+"place:osm-n1913812739":{"keys":["name:ascherdorf","osm:node/1913812739"],"kind":"place","sig":[-1122,1141]},
+"place:osm-n240056969":{"keys":["name:hinterthiersee","osm:node/240056969"],"kind":"place","sig":[79,396]},
+"place:osm-n280682809":{"keys":["name:grub","osm:node/280682809"],"kind":"place","sig":[-844,230]},
+"place:osm-n824850898":{"keys":["name:wieshof","osm:node/824850898"],"kind":"place","sig":[-366,-151]},
+"run:wieshof":{"keys":["osm:relation/19975143","osm:way/1073279317","runn:wieshof"],"kind":"run"},
+"run:wieshof/s01":{"keys":["osm:relation/19975143","osm:way/1073279317"],"kind":"runseg","sig":[-254,49,-79,187]},
+"seg:osm-w1073279314":{"keys":["osm:way/1073279314"],"kind":"seg","sig":[3,-286,52,334]},
+"seg:osm-w1073279315":{"keys":["osm:way/1073279315"],"kind":"seg","sig":[3,-286,52,334]},
+"seg:osm-w1073279320":{"keys":["osm:way/1073279320"],"kind":"seg","sig":[-79,187,-49,196]},
+"seg:osm-w1073279321":{"keys":["osm:way/1073279321"],"kind":"seg","sig":[77,-97,69,264]},
+"seg:osm-w1073279322":{"keys":["osm:way/1073279322"],"kind":"seg","sig":[120,183,79,321]},
+"seg:osm-w424512610":{"keys":["osm:way/424512610"],"kind":"seg","sig":[-229,-87,-254,49]}
+},
+"site":"a55972a5a244"
+}

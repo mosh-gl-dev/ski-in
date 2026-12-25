@@ -1,0 +1,16 @@
+7fe4bf76c2ed in fr_22k (header 74316d1704b5): 27 lines, l0 17898
+objects {'lift': 5, 'place': 7, 'run': 15, 'seg': 2} aliases 2 pack {}
+ids minted 0, reused by geometry 0
+site 7fe4bf76c2ed, planet fr_22k (header 74316d1704b5), l0 17898, ln 27
+lines by class: advanced 1, easy 17, intermediate 2, lift 5, other 1, river 1
+lift lines 5, run/link lines 21, rivers 1
+objects by kind: lift 5, place 7, run 15, seg 2 | children 24 | aliases 2 | unstable 0
+runn lines 19 in 15 runs, unnamed pieces 2
+places 7, props 0, crowds 0, instance rows bound 0
+worst line distance 0.69 m, frame error 0.38 m
+hand lifts not matched: none
+hand places not baked: Fort de Tournoux
+7fe4bf76c2ed.doc.json    14597 bytes raw,   4424 gzip
+7fe4bf76c2ed.bind.json     991 bytes raw,    516 gzip
+7fe4bf76c2ed.ids.json     4768 bytes raw,   1075 gzip
+OK

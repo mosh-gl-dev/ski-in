@@ -1,0 +1,42 @@
+{
+ "about": "Recolour B3 with a palette name.",
+ "batch": {
+  "base_rev": 1,
+  "batch": "g-set-colour",
+  "device": "golden",
+  "ops": [
+   {
+    "id": "lift:b3",
+    "op": "set",
+    "props": {
+     "colour": "red"
+    }
+   }
+  ],
+  "seq": 1,
+  "site": "3e67d6a45d39",
+  "t": 1798000000000,
+  "v": 1,
+  "via": "hand"
+ },
+ "ctx": {
+  "heading_deg": 0,
+  "profile": "phone",
+  "span_m": 600
+ },
+ "expect": {
+  "diff": {
+   "PROPS_LIVE": [
+    "lift:b3"
+   ]
+  },
+  "objects": {
+   "lift:b3": {
+    "props.colour": "#d32f2f"
+   }
+  },
+  "ok": true
+ },
+ "name": "set_b3_colour",
+ "site": "3e67d6a45d39"
+}

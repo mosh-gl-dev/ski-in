@@ -1,0 +1,16 @@
+f088f212c5d8 in fr_22k (header 74316d1704b5): 234 lines, l0 10261
+objects {'crowd': 1, 'lift': 38, 'place': 37, 'run': 99, 'seg': 66} aliases 24 pack {}
+ids minted 0, reused by geometry 0
+site f088f212c5d8, planet fr_22k (header 74316d1704b5), l0 10261, ln 234
+lines by class: advanced 13, easy 130, ground_lift 5, intermediate 43, lift 33, link 3, other 6, river 1
+lift lines 38, run/link lines 195, rivers 1
+objects by kind: crowd 1, lift 38, place 37, run 99, seg 66 | children 167 | aliases 24 | unstable 0
+runn lines 129 in 99 runs, unnamed pieces 66
+places 37, props 0, crowds 1, instance rows bound 0
+worst line distance 0.68 m, frame error 0.22 m
+hand lifts not matched: none
+hand places not baked: Col de Vars, Église Saint-Nicolas et Sainte-Luce
+f088f212c5d8.doc.json   118879 bytes raw,  33004 gzip
+f088f212c5d8.bind.json    6751 bytes raw,   2320 gzip
+f088f212c5d8.ids.json    40822 bytes raw,   8243 gzip
+OK

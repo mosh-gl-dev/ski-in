@@ -1,0 +1,16 @@
+ca613268b8cb in at_20k (header a190224745dc): 91 lines, l0 15918
+objects {'lift': 9, 'place': 17, 'run': 11, 'seg': 43} aliases 25 pack {}
+ids minted 0, reused by geometry 0
+site ca613268b8cb, planet at_20k (header a190224745dc), l0 15918, ln 91
+lines by class: advanced 19, easy 15, intermediate 27, lift 9, other 1, river 20
+lift lines 9, run/link lines 62, rivers 20
+objects by kind: lift 9, place 17, run 11, seg 43 | children 28 | aliases 25 | unstable 0
+runn lines 19 in 11 runs, unnamed pieces 43
+places 17, props 0, crowds 0, instance rows bound 0
+worst line distance 0.70 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+ca613268b8cb.doc.json    29280 bytes raw,   8688 gzip
+ca613268b8cb.bind.json    2447 bytes raw,    868 gzip
+ca613268b8cb.ids.json    10640 bytes raw,   2329 gzip
+OK

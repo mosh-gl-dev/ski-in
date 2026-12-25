@@ -1,0 +1,42 @@
+{
+ "about": "A viewer pack editId resolves to its place.",
+ "batch": {
+  "base_rev": 1,
+  "batch": "g-alias-pack",
+  "device": "golden",
+  "ops": [
+   {
+    "id": "osm-077a8346175347e63898",
+    "op": "set",
+    "props": {
+     "he": "בדיקה"
+    }
+   }
+  ],
+  "seq": 1,
+  "site": "3e67d6a45d39",
+  "t": 1798000000000,
+  "v": 1,
+  "via": "hand"
+ },
+ "ctx": {
+  "heading_deg": 0,
+  "profile": "phone",
+  "span_m": 600
+ },
+ "expect": {
+  "diff": {
+   "PROPS_LIVE": [
+    "place:osm-n5012660508"
+   ]
+  },
+  "ok": true,
+  "res": [
+   {
+    "id": "place:osm-n5012660508"
+   }
+  ]
+ },
+ "name": "alias_pack_editid",
+ "site": "3e67d6a45d39"
+}

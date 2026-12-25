@@ -1,0 +1,16 @@
+cfa1e693c513 in at_20k (header a190224745dc): 27 lines, l0 20737
+objects {'lift': 4, 'place': 4, 'run': 4, 'seg': 6} aliases 4 pack {}
+ids minted 0, reused by geometry 0
+site cfa1e693c513, planet at_20k (header a190224745dc), l0 20737, ln 27
+lines by class: advanced 1, easy 3, ground_lift 2, intermediate 5, lift 2, other 1, river 13
+lift lines 4, run/link lines 10, rivers 13
+objects by kind: lift 4, place 4, run 4, seg 6 | children 8 | aliases 4 | unstable 0
+runn lines 4 in 4 runs, unnamed pieces 6
+places 4, props 0, crowds 0, instance rows bound 0
+worst line distance 0.68 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+cfa1e693c513.doc.json     5894 bytes raw,   1837 gzip
+cfa1e693c513.bind.json     845 bytes raw,    454 gzip
+cfa1e693c513.ids.json     2539 bytes raw,    658 gzip
+OK

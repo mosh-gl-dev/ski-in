@@ -1,0 +1,16 @@
+02ce1f1cd5fe in fr_22k (header 74316d1704b5): 34 lines, l0 18680
+objects {'lift': 7, 'place': 11, 'run': 11, 'seg': 5} aliases 7 pack {}
+ids minted 0, reused by geometry 0
+site 02ce1f1cd5fe, planet fr_22k (header 74316d1704b5), l0 18680, ln 34
+lines by class: advanced 1, easy 12, ground_lift 2, intermediate 4, lift 5, other 3, river 7
+lift lines 7, run/link lines 20, rivers 7
+objects by kind: lift 7, place 11, run 11, seg 5 | children 22 | aliases 7 | unstable 0
+runn lines 15 in 11 runs, unnamed pieces 5
+places 11, props 0, crowds 0, instance rows bound 0
+worst line distance 0.62 m, frame error 0.29 m
+hand lifts not matched: none
+hand places not baked: Notre-Dame-de-Toute-Grâce, Plateau d'Assy
+02ce1f1cd5fe.doc.json    14163 bytes raw,   4151 gzip
+02ce1f1cd5fe.bind.json    1193 bytes raw,    587 gzip
+02ce1f1cd5fe.ids.json     5569 bytes raw,   1289 gzip
+OK

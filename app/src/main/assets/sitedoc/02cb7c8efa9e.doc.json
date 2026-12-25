@@ -1,0 +1,33 @@
+{
+"aliases":{
+"place:assling":"place:osm-n3191465568",
+"place:barenwirt-assling":"place:osm-w149754448",
+"place:barenwirt-assling-barenstadl":"place:osm-w149751063",
+"place:bichl":"place:osm-n240091709",
+"place:herol":"place:osm-n240077263",
+"place:kosten":"place:osm-n6236268069",
+"place:oberthal":"place:osm-n240079176",
+"place:skihutte-compedal":"place:osm-n1726564778"
+},
+"base":{"planet":"at_20k","src":["planet:at_20k","openskimap:data-sources/sitedocs/src/02cb7c8efa9e.skimap.json","osm:data-sources/osm/sites/02cb7c8efa9e.pkl"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[46.79367,12.629745],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.4,"unit":"m"},
+"key":"skilift_compedal",
+"objects":{
+"lift:compedal":{"kind":"lift","name":"Compedal","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:compedal/sec.1","line":[[601,-3],[423,16],[245,36],[67,56],[-111,76],[-289,96],[-467,116],[-601,131]],"pylons":"baked","src":["osm:way/160289801","skimap:0dff0da6d54ef5fcaed026576c2bfef9d4734a94"]}],"src":["osm:way/160289801","skimap:0dff0da6d54ef5fcaed026576c2bfef9d4734a94"]},
+"lift:osm-w890945701":{"kind":"lift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:osm-w890945701/sec.1","line":[[583,-10],[379,10]],"pylons":"baked","src":["osm:way/890945701","skimap:82f333751fe9eb396ccb2a4f74e0935dd956e4da"]}],"src":["osm:way/890945701","skimap:82f333751fe9eb396ccb2a4f74e0935dd956e4da"]},
+"place:osm-n1726564778":{"at":[-1228,540],"kind":"place","name":"Skihütte Compedal","props":{"place_kind":"food"},"r":1,"src":["osm:node/1726564778"]},
+"place:osm-n240077263":{"at":[-1175,-1505],"kind":"place","name":"Herol","props":{"place_kind":"village"},"r":1,"src":["osm:node/240077263"]},
+"place:osm-n240079176":{"at":[1438,-413],"kind":"place","name":"Oberthal","props":{"place_kind":"village"},"r":1,"src":["osm:node/240079176"]},
+"place:osm-n240091709":{"at":[-145,-279],"kind":"place","name":"Bichl","props":{"place_kind":"village"},"r":1,"src":["osm:node/240091709"]},
+"place:osm-n3191465568":{"at":[776,-835],"kind":"place","name":"Assling","props":{"place_kind":"village"},"r":1,"src":["osm:node/3191465568"]},
+"place:osm-n6236268069":{"at":[-1603,-1094],"kind":"place","name":"Kosten","props":{"place_kind":"village"},"r":1,"src":["osm:node/6236268069"]},
+"place:osm-w149751063":{"at":[573,18],"kind":"place","name":"Bärenwirt Assling - \"Bärenstadl\"","props":{"place_kind":"food"},"r":1,"src":["osm:way/149751063"]},
+"place:osm-w149754448":{"at":[590,38],"kind":"place","name":"Bärenwirt Assling","props":{"place_kind":"food"},"r":1,"src":["osm:way/149754448"]},
+"seg:osm-w417841861":{"kind":"seg","line":[[-564,127],[-561,82],[-542,45],[-506,23],[-462,15],[-419,22],[-375,20],[-331,12],[-295,-13],[-256,-92],[-223,-122],[-183,-125],[-96,-107],[-52,-102],[81,-94],[258,-86],[347,-82],[389,-70],[473,-41],[601,-3]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/417841861","skimap:3bcc28ab2e6b61e2939a6754b94ab03162a7dc44"]}
+},
+"rev":1,
+"site":"02cb7c8efa9e",
+"site_aliases":[],
+"title":{"en":"Skilift Compedal","he":""}
+}

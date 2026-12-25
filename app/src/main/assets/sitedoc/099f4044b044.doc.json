@@ -1,0 +1,27 @@
+{
+"aliases":{
+"place:albertsham":"place:osm-n939212130",
+"place:fleischhacken":"place:osm-n940277791",
+"place:lederer-kopf":"place:osm-n1791745394",
+"place:lederer-kopf-760":"place:osm-n1791745394"
+},
+"base":{"planet":"at_20k","src":["planet:at_20k","openskimap:data-sources/sitedocs/src/099f4044b044.skimap.json","osm:data-sources/osm/sites/099f4044b044.pkl"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[48.141555,13.6016],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.06,"unit":"m"},
+"key":"skilift_eberschwang",
+"objects":{
+"lift:osm-w393869821":{"kind":"lift","props":{"lift_kind":"carpet","state":"open"},"r":1,"sections":[{"id":"lift:osm-w393869821/sec.1","line":[[-101,282],[-30,269]],"pylons":"baked","src":["osm:way/393869821","skimap:51b387d83563e8b365db123209533bef14af9757"]}],"src":["osm:way/393869821","skimap:51b387d83563e8b365db123209533bef14af9757"]},
+"lift:skilift-eberschwang":{"kind":"lift","name":"Skilift Eberschwang","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:skilift-eberschwang/sec.1","line":[[-107,262],[-81,178],[-56,94],[-4,-73],[21,-156],[47,-240],[59,-282]],"pylons":"baked","src":["osm:way/254467396","skimap:503d2795e29da0be00fbc389d13baca5ac7aef3f"]}],"src":["osm:way/254467396","skimap:503d2795e29da0be00fbc389d13baca5ac7aef3f"]},
+"place:osm-n1791745394":{"at":[74,-456],"kind":"place","name":"Lederer Kopf 760","props":{"place_kind":"peak"},"r":1,"src":["osm:node/1791745394"]},
+"place:osm-n939212130":{"at":[-1128,865],"kind":"place","name":"Albertsham","props":{"place_kind":"village"},"r":1,"src":["osm:node/939212130"]},
+"place:osm-n940277791":{"at":[-1086,-394],"kind":"place","name":"Fleischhacken","props":{"place_kind":"village"},"r":1,"src":["osm:node/940277791"]},
+"run:lifthang":{"kind":"run","name":"Lifthang","props":{"grade":"blue","state":"open"},"prov":{"grade":"bake.line_cls","name":"bake.runn"},"r":1,"segs":[{"id":"run:lifthang/s01","line":[[59,-282],[88,-250],[101,-209],[106,-167],[100,-124],[90,-82],[66,0],[46,128],[28,167],[3,202],[-26,233],[-65,251],[-107,262]],"src":["osm:way/393863926","skimap:44bc8ffcab219cef8cf60c84db8ab87da893077f"]},{"grade":"red","id":"run:lifthang/s02","line":[[59,-282],[62,-238],[6,-68],[-26,62],[-63,191],[-76,234],[-107,262]],"src":["osm:way/393863937","skimap:f89a1b1348b8e7a7ea36f0c5fde004a224efa5ea"]}],"src":["osm:way/393863926","osm:way/393863937","skimap:44bc8ffcab219cef8cf60c84db8ab87da893077f","skimap:f89a1b1348b8e7a7ea36f0c5fde004a224efa5ea"]},
+"run:steilhang":{"kind":"run","name":"Steilhang","props":{"grade":"red","state":"open"},"prov":{"grade":"bake.line_cls","name":"bake.runn"},"r":1,"segs":[{"id":"run:steilhang/s01","line":[[65,-248],[72,-208],[66,-168],[56,-129],[54,-89],[67,-9],[42,21],[11,48],[-39,112]],"src":["osm:way/393863940","skimap:f009bb1f15a96c66dff5e544c78c6bbc05ca2593"]}],"src":["osm:way/393863940","skimap:f009bb1f15a96c66dff5e544c78c6bbc05ca2593"]},
+"run:ubungshang":{"kind":"run","name":"Übungshang","props":{"grade":"blue","state":"open"},"prov":{"grade":"bake.line_cls","name":"bake.runn"},"r":1,"segs":[{"id":"run:ubungshang/s01","line":[[-30,269],[-49,255],[-83,261],[-101,282]],"src":["osm:way/1256041396","skimap:47e052001cb80914374e46df2e6abdf27e011db8"]}],"src":["osm:way/1256041396","skimap:47e052001cb80914374e46df2e6abdf27e011db8"]},
+"seg:osm-w1256041397":{"kind":"seg","line":[[-35,253],[-107,262]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/1256041397","skimap:f2ab4c7a6dccad3d03ae36285d48a1dc464fe7a1"]}
+},
+"rev":1,
+"site":"099f4044b044",
+"site_aliases":[],
+"title":{"en":"Skilift Eberschwang","he":""}
+}

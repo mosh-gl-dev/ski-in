@@ -1,0 +1,3596 @@
+{
+ "header_sha1": "97580610dd8fca3d17b4b660e0c45e9387e7d739",
+ "planet": "it_22k",
+ "sites": [
+  {
+   "aliases": 1380,
+   "baked_only": 441,
+   "bound": 1693,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.31,
+   "key": "dolomiti",
+   "ln": 2134,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "crowd": 8,
+    "lift": 321,
+    "place": 1209,
+    "prop": 14,
+    "run": 323,
+    "seg": 469
+   },
+   "ok": true,
+   "secs": 10.6,
+   "site": "49dc5593e400",
+   "sizes": {
+    "bind.json": [
+     67733,
+     20738
+    ],
+    "doc.json": [
+     986784,
+     252745
+    ],
+    "ids.json": [
+     395069,
+     82056
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand",
+    "hand",
+    "hand",
+    "hand",
+    "hand",
+    "hand",
+    "hand",
+    "hand"
+   ],
+   "title": "Dolomiti (Sella Ronda – Val Gardena – Alta Badia – Cortina – Kronplatz)",
+   "unbound": 0,
+   "unmatched_lifts": [
+    "Hexe, Strega",
+    "Kronplatz I - Plan de Corones I, Kronplatz I, Plan de Corones I",
+    "Kronplatz II"
+   ],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 736,
+   "baked_only": 166,
+   "bound": 733,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.35,
+   "key": "matterhorn",
+   "ln": 899,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "crowd": 3,
+    "lift": 124,
+    "place": 653,
+    "prop": 3,
+    "run": 204,
+    "seg": 193
+   },
+   "ok": true,
+   "secs": 2.3,
+   "site": "a80f8e93df40",
+   "sizes": {
+    "bind.json": [
+     32981,
+     10073
+    ],
+    "doc.json": [
+     466432,
+     121831
+    ],
+    "ids.json": [
+     182747,
+     37978
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand",
+    "hand",
+    "hand",
+    "hand",
+    "hand"
+   ],
+   "title": "Matterhorn – Monte Rosa (Zermatt – Cervinia – Monterosa Ski)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 246,
+   "baked_only": 120,
+   "bound": 615,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.31,
+   "key": "via_lattea",
+   "ln": 735,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "crowd": 1,
+    "lift": 87,
+    "place": 190,
+    "prop": 4,
+    "run": 249,
+    "seg": 179
+   },
+   "ok": true,
+   "secs": 1.2,
+   "site": "14b19251268d",
+   "sizes": {
+    "bind.json": [
+     18962,
+     5984
+    ],
+    "doc.json": [
+     306353,
+     81273
+    ],
+    "ids.json": [
+     113846,
+     22922
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand",
+    "hand"
+   ],
+   "title": "Via Lattea (Sestriere – Sauze d'Oulx – Montgenèvre – Pragelato)",
+   "unbound": 0,
+   "unmatched_lifts": [
+    "Col Saurel (fermé)"
+   ],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 230,
+   "baked_only": 158,
+   "bound": 446,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.49,
+   "key": "val_di_fiemme",
+   "ln": 604,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "crowd": 3,
+    "lift": 82,
+    "place": 218,
+    "prop": 2,
+    "run": 185,
+    "seg": 114
+   },
+   "ok": true,
+   "secs": 1.0,
+   "site": "b2daca58b1e8",
+   "sizes": {
+    "bind.json": [
+     16269,
+     5331
+    ],
+    "doc.json": [
+     258448,
+     67636
+    ],
+    "ids.json": [
+     92975,
+     19196
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand",
+    "hand",
+    "hand"
+   ],
+   "title": "Val di Fiemme – San Pellegrino – San Martino di Castrozza",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 99,
+   "baked_only": 51,
+   "bound": 300,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.43,
+   "key": "la_rosiere",
+   "ln": 351,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "crowd": 1,
+    "lift": 47,
+    "place": 113,
+    "run": 88,
+    "seg": 92
+   },
+   "ok": true,
+   "secs": 0.5,
+   "site": "fade02c3f18b",
+   "sizes": {
+    "bind.json": [
+     9545,
+     3176
+    ],
+    "doc.json": [
+     148669,
+     40297
+    ],
+    "ids.json": [
+     55369,
+     11181
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "La Rosière – La Thuile (Espace San Bernardo)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 152,
+   "baked_only": 145,
+   "bound": 252,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.42,
+   "key": "mondole",
+   "ln": 397,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "crowd": 1,
+    "lift": 40,
+    "place": 151,
+    "run": 90,
+    "seg": 93
+   },
+   "ok": true,
+   "secs": 0.6,
+   "site": "c7b5a26cb1b6",
+   "sizes": {
+    "bind.json": [
+     10824,
+     3584
+    ],
+    "doc.json": [
+     146142,
+     39387
+    ],
+    "ids.json": [
+     54231,
+     11291
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Mondolè – Lurisia – San Giacomo di Roburent",
+   "unbound": 0,
+   "unmatched_lifts": [
+    "Arlecchino"
+   ],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 148,
+   "baked_only": 79,
+   "bound": 279,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.5,
+   "key": "bormio",
+   "ln": 358,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "crowd": 1,
+    "lift": 52,
+    "place": 146,
+    "prop": 1,
+    "run": 104,
+    "seg": 85
+   },
+   "ok": true,
+   "secs": 0.6,
+   "site": "0591fc23171c",
+   "sizes": {
+    "bind.json": [
+     10783,
+     3663
+    ],
+    "doc.json": [
+     163557,
+     43349
+    ],
+    "ids.json": [
+     62863,
+     12876
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand",
+    "hand",
+    "hand"
+   ],
+   "title": "Bormio – Stelvio – Sulden (Santa Caterina – Trafoi)",
+   "unbound": 0,
+   "unmatched_lifts": [
+    "(progetto) Ciuk-La Rocca"
+   ],
+   "unmatched_places": [
+    "Düsseldorfer Hütte"
+   ],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 169,
+   "baked_only": 40,
+   "bound": 280,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.34,
+   "key": "campiglio",
+   "ln": 320,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "crowd": 4,
+    "lift": 59,
+    "place": 137,
+    "run": 107,
+    "seg": 72
+   },
+   "ok": true,
+   "secs": 0.5,
+   "site": "6c8fcb0d98c2",
+   "sizes": {
+    "bind.json": [
+     9446,
+     3099
+    ],
+    "doc.json": [
+     159884,
+     41600
+    ],
+    "ids.json": [
+     56898,
+     11532
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Madonna di Campiglio – Folgarida-Marilleva – Pinzolo",
+   "unbound": 0,
+   "unmatched_lifts": [
+    "Malghet Aut - 1"
+   ],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 160,
+   "baked_only": 334,
+   "bound": 261,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.31,
+   "key": "abetone_cimone",
+   "ln": 595,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 55,
+    "place": 144,
+    "run": 102,
+    "seg": 54
+   },
+   "ok": true,
+   "secs": 0.6,
+   "site": "0cf91d9e9f55",
+   "sizes": {
+    "bind.json": [
+     10874,
+     3775
+    ],
+    "doc.json": [
+     147515,
+     38008
+    ],
+    "ids.json": [
+     56819,
+     11575
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Abetone – Monte Cimone – Corno alle Scale",
+   "unbound": 0,
+   "unmatched_lifts": [
+    "Direttissima"
+   ],
+   "unmatched_places": [
+    "Rocca di Sestola"
+   ],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 252,
+   "baked_only": 48,
+   "bound": 275,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.34,
+   "key": "alpe_cimbra",
+   "ln": 323,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 75,
+    "place": 244,
+    "prop": 1,
+    "run": 76,
+    "seg": 106
+   },
+   "ok": true,
+   "secs": 0.6,
+   "site": "e2b53fda9992",
+   "sizes": {
+    "bind.json": [
+     13729,
+     4131
+    ],
+    "doc.json": [
+     171205,
+     42558
+    ],
+    "ids.json": [
+     69017,
+     13923
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand",
+    "hand",
+    "hand"
+   ],
+   "title": "Alpe Cimbra – Asiago (Folgaria – Lavarone – Verena – Melette)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [
+    "Becco di Filadonna"
+   ],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 86,
+   "baked_only": 69,
+   "bound": 242,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.37,
+   "key": "drei_zinnen",
+   "ln": 311,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "crowd": 1,
+    "lift": 30,
+    "place": 86,
+    "prop": 1,
+    "run": 62,
+    "seg": 121
+   },
+   "ok": true,
+   "secs": 0.4,
+   "site": "1c8964bdc3ed",
+   "sizes": {
+    "bind.json": [
+     8840,
+     2966
+    ],
+    "doc.json": [
+     115842,
+     30514
+    ],
+    "ids.json": [
+     45101,
+     9120
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand",
+    "hand"
+   ],
+   "title": "3 Zinnen Dolomites – Auronzo",
+   "unbound": 0,
+   "unmatched_lifts": [
+    "Drei Zinnen, Tre Cime"
+   ],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 51,
+   "baked_only": 8,
+   "bound": 199,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.38,
+   "key": "roccaraso",
+   "ln": 207,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 48,
+    "place": 54,
+    "prop": 1,
+    "run": 78,
+    "seg": 61
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "a61cb09c07d3",
+   "sizes": {
+    "bind.json": [
+     7052,
+     2273
+    ],
+    "doc.json": [
+     106041,
+     27691
+    ],
+    "ids.json": [
+     39328,
+     7587
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand",
+    "hand"
+   ],
+   "title": "Roccaraso – Alto Sangro – Scanno – Pescasseroli",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [
+    "Lago di Scanno"
+   ],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 143,
+   "baked_only": 105,
+   "bound": 182,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.39,
+   "key": "presolana",
+   "ln": 287,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 35,
+    "place": 128,
+    "run": 78,
+    "seg": 56
+   },
+   "ok": true,
+   "secs": 0.5,
+   "site": "5c96ab9f4ff1",
+   "sizes": {
+    "bind.json": [
+     8428,
+     2763
+    ],
+    "doc.json": [
+     119376,
+     30569
+    ],
+    "ids.json": [
+     48326,
+     9561
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Presolana – Val Camonica (Monte Pora – Colere – Borno – Montecampione)",
+   "unbound": 0,
+   "unmatched_lifts": [
+    "Campo Scuola Vareno",
+    "Duadello"
+   ],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 86,
+   "baked_only": 29,
+   "bound": 188,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.34,
+   "key": "livigno",
+   "ln": 217,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "crowd": 1,
+    "lift": 37,
+    "place": 79,
+    "run": 75,
+    "seg": 57
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "d0c2062c00b0",
+   "sizes": {
+    "bind.json": [
+     6593,
+     2225
+    ],
+    "doc.json": [
+     96895,
+     25046
+    ],
+    "ids.json": [
+     36907,
+     7432
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Livigno",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.64
+  },
+  {
+   "aliases": 100,
+   "baked_only": 41,
+   "bound": 162,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.24,
+   "key": "tonale",
+   "ln": 203,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "crowd": 4,
+    "lift": 33,
+    "place": 89,
+    "run": 57,
+    "seg": 54
+   },
+   "ok": true,
+   "secs": 0.4,
+   "site": "e33e663b0152",
+   "sizes": {
+    "bind.json": [
+     6384,
+     2187
+    ],
+    "doc.json": [
+     95333,
+     25480
+    ],
+    "ids.json": [
+     34407,
+     7189
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Pontedilegno – Tonale – Pejo",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 263,
+   "baked_only": 46,
+   "bound": 132,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.35,
+   "key": "pila",
+   "ln": 178,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 20,
+    "place": 284,
+    "run": 56,
+    "seg": 25
+   },
+   "ok": true,
+   "secs": 0.4,
+   "site": "1aab9a4c2be5",
+   "sizes": {
+    "bind.json": [
+     11098,
+     3323
+    ],
+    "doc.json": [
+     117470,
+     28430
+    ],
+    "ids.json": [
+     51356,
+     10771
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Pila – Cogne",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 84,
+   "baked_only": 43,
+   "bound": 108,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.5,
+   "key": "ahrntal",
+   "ln": 151,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "crowd": 1,
+    "lift": 20,
+    "place": 87,
+    "run": 46,
+    "seg": 17
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "64a3cee56a37",
+   "sizes": {
+    "bind.json": [
+     4754,
+     1767
+    ],
+    "doc.json": [
+     73227,
+     20116
+    ],
+    "ids.json": [
+     26068,
+     5540
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Skiworld Ahrntal (Speikboden – Klausberg – Rein)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 21,
+   "baked_only": 34,
+   "bound": 102,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.47,
+   "key": "bardonecchia",
+   "ln": 136,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "crowd": 1,
+    "lift": 20,
+    "place": 44,
+    "run": 40,
+    "seg": 29
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "6090034ebfad",
+   "sizes": {
+    "bind.json": [
+     3766,
+     1491
+    ],
+    "doc.json": [
+     57953,
+     16056
+    ],
+    "ids.json": [
+     19880,
+     4156
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Bardonecchia – Jafferau",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 93,
+   "baked_only": 65,
+   "bound": 82,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.46,
+   "key": "sterzing",
+   "ln": 147,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 19,
+    "place": 99,
+    "run": 39,
+    "seg": 15
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "9a6aa8f40f17",
+   "sizes": {
+    "bind.json": [
+     5080,
+     1871
+    ],
+    "doc.json": [
+     64006,
+     16993
+    ],
+    "ids.json": [
+     24376,
+     5282
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Sterzing (Ratschings – Rosskopf – Ladurns)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 217,
+   "baked_only": 137,
+   "bound": 129,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.41,
+   "key": "orobie",
+   "ln": 266,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 41,
+    "place": 189,
+    "run": 42,
+    "seg": 32
+   },
+   "ok": true,
+   "secs": 0.6,
+   "site": "19a26b53475a",
+   "sizes": {
+    "bind.json": [
+     8870,
+     3011
+    ],
+    "doc.json": [
+     101659,
+     25150
+    ],
+    "ids.json": [
+     44859,
+     9476
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Orobie (Piani di Bobbio – Foppolo – Carona)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 165,
+   "baked_only": 40,
+   "bound": 93,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.38,
+   "key": "meran_sarntal",
+   "ln": 133,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 22,
+    "place": 156,
+    "run": 23,
+    "seg": 45
+   },
+   "ok": true,
+   "secs": 0.5,
+   "site": "120700dd0534",
+   "sizes": {
+    "bind.json": [
+     7172,
+     2478
+    ],
+    "doc.json": [
+     78519,
+     21061
+    ],
+    "ids.json": [
+     31847,
+     7437
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Meran – Sarntal – Ritten (Meran 2000 – Reinswald – Rittner Horn)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 88,
+   "baked_only": 44,
+   "bound": 94,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.32,
+   "key": "aprica",
+   "ln": 138,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 16,
+    "place": 83,
+    "run": 39,
+    "seg": 14
+   },
+   "ok": true,
+   "secs": 0.9,
+   "site": "176380195dff",
+   "sizes": {
+    "bind.json": [
+     4191,
+     1589
+    ],
+    "doc.json": [
+     66275,
+     16923
+    ],
+    "ids.json": [
+     28288,
+     5548
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Aprica – Teglio",
+   "unbound": 0,
+   "unmatched_lifts": [
+    "Combolina"
+   ],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 67,
+   "baked_only": 24,
+   "bound": 105,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.35,
+   "key": "paganella",
+   "ln": 129,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "crowd": 1,
+    "lift": 20,
+    "place": 69,
+    "prop": 1,
+    "run": 43,
+    "seg": 32
+   },
+   "ok": true,
+   "secs": 0.4,
+   "site": "1a7ce7d05104",
+   "sizes": {
+    "bind.json": [
+     4418,
+     1604
+    ],
+    "doc.json": [
+     63819,
+     17391
+    ],
+    "ids.json": [
+     22911,
+     5013
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand",
+    "hand"
+   ],
+   "title": "Paganella – Monte Bondone (Trento)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 95,
+   "baked_only": 57,
+   "bound": 64,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.4,
+   "key": "monviso",
+   "ln": 121,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 16,
+    "place": 110,
+    "run": 14,
+    "seg": 33
+   },
+   "ok": true,
+   "secs": 0.4,
+   "site": "e0eda73c9626",
+   "sizes": {
+    "bind.json": [
+     5199,
+     1694
+    ],
+    "doc.json": [
+     52560,
+     14061
+    ],
+    "ids.json": [
+     21128,
+     4553
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Monviso (Crissolo – Pontechianale – Sampeyre – Pian Munè)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 30,
+   "baked_only": 3,
+   "bound": 106,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.29,
+   "key": "campo_felice",
+   "ln": 109,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 27,
+    "place": 34,
+    "run": 38,
+    "seg": 27
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "035f45cc6f98",
+   "sizes": {
+    "bind.json": [
+     3480,
+     1257
+    ],
+    "doc.json": [
+     55171,
+     14589
+    ],
+    "ids.json": [
+     19721,
+     3785
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Campo Felice – Ovindoli",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 75,
+   "baked_only": 15,
+   "bound": 119,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.43,
+   "key": "courmayeur",
+   "ln": 134,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "crowd": 1,
+    "lift": 24,
+    "place": 79,
+    "prop": 1,
+    "run": 33,
+    "seg": 35
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "7e614a8b5474",
+   "sizes": {
+    "bind.json": [
+     4846,
+     1761
+    ],
+    "doc.json": [
+     64919,
+     17112
+    ],
+    "ids.json": [
+     25207,
+     5449
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand",
+    "hand"
+   ],
+   "title": "Courmayeur",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 44,
+   "baked_only": 13,
+   "bound": 82,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.44,
+   "key": "limone",
+   "ln": 95,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 18,
+    "place": 32,
+    "run": 35,
+    "seg": 19
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "da130b56d608",
+   "sizes": {
+    "bind.json": [
+     2832,
+     1152
+    ],
+    "doc.json": [
+     46451,
+     12940
+    ],
+    "ids.json": [
+     15652,
+     3338
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Limone Piemonte (Riserva Bianca)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 22,
+   "baked_only": 19,
+   "bound": 118,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.36,
+   "key": "sibillini",
+   "ln": 137,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "crowd": 1,
+    "lift": 21,
+    "place": 27,
+    "run": 30,
+    "seg": 60
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "fd8bf9b7994c",
+   "sizes": {
+    "bind.json": [
+     4278,
+     1478
+    ],
+    "doc.json": [
+     50795,
+     13533
+    ],
+    "ids.json": [
+     20371,
+     4150
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Monti Sibillini (Frontignano – Bolognola – Sarnano)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [
+    "Pian Perduto"
+   ],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 47,
+   "baked_only": 24,
+   "bound": 97,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.39,
+   "key": "reschen",
+   "ln": 121,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 18,
+    "place": 62,
+    "prop": 2,
+    "run": 21,
+    "seg": 29
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "c293da68fe21",
+   "sizes": {
+    "bind.json": [
+     4128,
+     1566
+    ],
+    "doc.json": [
+     52331,
+     14263
+    ],
+    "ids.json": [
+     20864,
+     4531
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand",
+    "hand"
+   ],
+   "title": "Reschensee (Schöneben – Haideralm – Watles)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.65
+  },
+  {
+   "aliases": 30,
+   "baked_only": 85,
+   "bound": 81,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.3,
+   "key": "bielmonte",
+   "ln": 166,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 13,
+    "place": 46,
+    "run": 30,
+    "seg": 25
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "2fc9c30dd5e5",
+   "sizes": {
+    "bind.json": [
+     3733,
+     1393
+    ],
+    "doc.json": [
+     44748,
+     11857
+    ],
+    "ids.json": [
+     17538,
+     3600
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Alpe di Mera – Bielmonte (Oasi Zegna)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 47,
+   "baked_only": 66,
+   "bound": 83,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.34,
+   "key": "madesimo",
+   "ln": 149,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 11,
+    "place": 40,
+    "prop": 1,
+    "run": 49,
+    "seg": 5
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "45eacfaaf652",
+   "sizes": {
+    "bind.json": [
+     2898,
+     1220
+    ],
+    "doc.json": [
+     49460,
+     12233
+    ],
+    "ids.json": [
+     20559,
+     3860
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand",
+    "hand"
+   ],
+   "title": "Madesimo – Campodolcino (Valchiavenna)",
+   "unbound": 0,
+   "unmatched_lifts": [
+    "Val di Lei"
+   ],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 27,
+   "baked_only": 46,
+   "bound": 64,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.46,
+   "key": "gitschberg",
+   "ln": 110,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 14,
+    "place": 30,
+    "run": 25,
+    "seg": 13
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "1788de32ef8c",
+   "sizes": {
+    "bind.json": [
+     2385,
+     1017
+    ],
+    "doc.json": [
+     36180,
+     10141
+    ],
+    "ids.json": [
+     12471,
+     2729
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Gitschberg Jochtal",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 21,
+   "baked_only": 12,
+   "bound": 63,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.33,
+   "key": "schnalstal",
+   "ln": 75,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 11,
+    "place": 15,
+    "prop": 2,
+    "run": 22,
+    "seg": 21
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "b88c83a81ca5",
+   "sizes": {
+    "bind.json": [
+     2102,
+     883
+    ],
+    "doc.json": [
+     32489,
+     9206
+    ],
+    "ids.json": [
+     11398,
+     2399
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand",
+    "hand"
+   ],
+   "title": "Schnalstal – Val Senales",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 66,
+   "baked_only": 97,
+   "bound": 99,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.39,
+   "key": "carnia",
+   "ln": 196,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 21,
+    "place": 60,
+    "run": 44,
+    "seg": 18
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "1181eaf7ddef",
+   "sizes": {
+    "bind.json": [
+     4172,
+     1520
+    ],
+    "doc.json": [
+     60646,
+     14937
+    ],
+    "ids.json": [
+     25241,
+     4899
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Carnia (Sappada – Sauris – Forni di Sopra)",
+   "unbound": 0,
+   "unmatched_lifts": [
+    "Seggiovia Hochbolt",
+    "Seggiovia Miravalle"
+   ],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 46,
+   "baked_only": 16,
+   "bound": 61,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.37,
+   "key": "monte_baldo",
+   "ln": 77,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 18,
+    "place": 53,
+    "run": 22,
+    "seg": 14
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "3c7587860e01",
+   "sizes": {
+    "bind.json": [
+     3038,
+     1176
+    ],
+    "doc.json": [
+     38719,
+     10376
+    ],
+    "ids.json": [
+     15110,
+     3375
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Monte Baldo (Polsa – San Valentino – Malcesine)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.66
+  },
+  {
+   "aliases": 49,
+   "baked_only": 48,
+   "bound": 99,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.34,
+   "key": "tarvisio",
+   "ln": 147,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 16,
+    "place": 43,
+    "run": 36,
+    "seg": 30
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "7b6fe547a8f4",
+   "sizes": {
+    "bind.json": [
+     3557,
+     1333
+    ],
+    "doc.json": [
+     52638,
+     12803
+    ],
+    "ids.json": [
+     23187,
+     4388
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Tarvisio",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 36,
+   "baked_only": 41,
+   "bound": 83,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "zoncolan",
+   "ln": 124,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 16,
+    "place": 20,
+    "run": 34,
+    "seg": 25
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "7b4da33dccbd",
+   "sizes": {
+    "bind.json": [
+     2598,
+     988
+    ],
+    "doc.json": [
+     37208,
+     9875
+    ],
+    "ids.json": [
+     14186,
+     2877
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Zoncolan",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.65
+  },
+  {
+   "aliases": 4,
+   "baked_only": 34,
+   "bound": 68,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.41,
+   "key": "san_domenico",
+   "ln": 102,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "crowd": 1,
+    "lift": 11,
+    "place": 14,
+    "run": 25,
+    "seg": 20
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "1a4968854e32",
+   "sizes": {
+    "bind.json": [
+     2344,
+     950
+    ],
+    "doc.json": [
+     32294,
+     8768
+    ],
+    "ids.json": [
+     12209,
+     2490
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "San Domenico – Alpe Devero",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [
+    "Lago delle Streghe"
+   ],
+   "worst_m": 0.66
+  },
+  {
+   "aliases": 31,
+   "baked_only": 8,
+   "bound": 33,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.59,
+   "key": "crevacol",
+   "ln": 41,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 3,
+    "place": 34,
+    "run": 11,
+    "seg": 8
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "ddf971e636c7",
+   "sizes": {
+    "bind.json": [
+     1765,
+     718
+    ],
+    "doc.json": [
+     22740,
+     6688
+    ],
+    "ids.json": [
+     8870,
+     1926
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Crévacol",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 87,
+   "baked_only": 21,
+   "bound": 61,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.27,
+   "key": "valmalenco",
+   "ln": 82,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 10,
+    "place": 85,
+    "run": 17,
+    "seg": 9
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "d5cdf023c960",
+   "sizes": {
+    "bind.json": [
+     3601,
+     1323
+    ],
+    "doc.json": [
+     44230,
+     11380
+    ],
+    "ids.json": [
+     19784,
+     4126
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Valmalenco – Alpe Palù",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 16,
+   "baked_only": 4,
+   "bound": 32,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.36,
+   "key": "schwemmalm",
+   "ln": 36,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 6,
+    "place": 13,
+    "run": 9,
+    "seg": 15
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "34076ac8d6e2",
+   "sizes": {
+    "bind.json": [
+     1332,
+     604
+    ],
+    "doc.json": [
+     17669,
+     5474
+    ],
+    "ids.json": [
+     5624,
+     1361
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Schwemmalm",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.64
+  },
+  {
+   "aliases": 19,
+   "baked_only": 3,
+   "bound": 41,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.39,
+   "key": "campocatino",
+   "ln": 44,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 8,
+    "place": 24,
+    "run": 22,
+    "seg": 7
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "c766fce6b462",
+   "sizes": {
+    "bind.json": [
+     1987,
+     849
+    ],
+    "doc.json": [
+     24240,
+     6483
+    ],
+    "ids.json": [
+     9530,
+     2027
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Campocatino – Campo Staffi",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.66
+  },
+  {
+   "aliases": 20,
+   "baked_only": 13,
+   "bound": 37,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "kanin",
+   "ln": 50,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 4,
+    "place": 17,
+    "run": 14,
+    "seg": 17
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "f837e6bc2ecf",
+   "sizes": {
+    "bind.json": [
+     1604,
+     656
+    ],
+    "doc.json": [
+     20159,
+     6085
+    ],
+    "ids.json": [
+     7209,
+     1739
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Kanin – Sella Nevea",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.66
+  },
+  {
+   "aliases": 3,
+   "baked_only": 1,
+   "bound": 38,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.25,
+   "key": "terminillo",
+   "ln": 39,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 7,
+    "place": 11,
+    "prop": 1,
+    "run": 16,
+    "seg": 8
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "468ede703729",
+   "sizes": {
+    "bind.json": [
+     1537,
+     709
+    ],
+    "doc.json": [
+     19877,
+     5798
+    ],
+    "ids.json": [
+     7225,
+     1617
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand",
+    "hand"
+   ],
+   "title": "Terminillo – Campo Stella",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 33,
+   "baked_only": 4,
+   "bound": 78,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "piancavallo",
+   "ln": 82,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 14,
+    "place": 16,
+    "run": 32,
+    "seg": 12
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "1fcfb8a9285e",
+   "sizes": {
+    "bind.json": [
+     1976,
+     790
+    ],
+    "doc.json": [
+     34038,
+     8135
+    ],
+    "ids.json": [
+     15036,
+     2721
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Piancavallo",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 1,
+   "baked_only": 5,
+   "bound": 22,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.3,
+   "key": "argentera",
+   "ln": 27,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 4,
+    "place": 5,
+    "seg": 18
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "3b4f32d3365a",
+   "sizes": {
+    "bind.json": [
+     1072,
+     479
+    ],
+    "doc.json": [
+     10357,
+     3710
+    ],
+    "ids.json": [
+     3049,
+     727
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Argentera",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 27,
+   "baked_only": 32,
+   "bound": 32,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.42,
+   "key": "cerreto",
+   "ln": 64,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 5,
+    "place": 27,
+    "run": 11,
+    "seg": 16
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "8a7a8581f704",
+   "sizes": {
+    "bind.json": [
+     1978,
+     821
+    ],
+    "doc.json": [
+     20153,
+     5718
+    ],
+    "ids.json": [
+     7568,
+     1815
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Cerreto Laghi – Ventasso",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.65
+  },
+  {
+   "aliases": 14,
+   "baked_only": 9,
+   "bound": 41,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.36,
+   "key": "champorcher",
+   "ln": 50,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 7,
+    "place": 22,
+    "run": 14,
+    "seg": 18
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "f0902c6d8346",
+   "sizes": {
+    "bind.json": [
+     2003,
+     800
+    ],
+    "doc.json": [
+     21857,
+     6147
+    ],
+    "ids.json": [
+     8363,
+     1841
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Champorcher",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.65
+  },
+  {
+   "aliases": 14,
+   "baked_only": 2,
+   "bound": 27,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.28,
+   "key": "etna",
+   "ln": 29,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 9,
+    "place": 16,
+    "prop": 2,
+    "run": 1,
+    "seg": 17
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "586fb47d0c0d",
+   "sizes": {
+    "bind.json": [
+     1709,
+     713
+    ],
+    "doc.json": [
+     16692,
+     5100
+    ],
+    "ids.json": [
+     6021,
+     1425
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand",
+    "hand"
+   ],
+   "title": "Etna (Nicolosi – Linguaglossa)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [
+    "Rifugio Citelli"
+   ],
+   "worst_m": 0.63
+  },
+  {
+   "aliases": 9,
+   "baked_only": 11,
+   "bound": 32,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.31,
+   "key": "gran_sasso",
+   "ln": 43,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 12,
+    "place": 19,
+    "prop": 1,
+    "seg": 20
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "af063d28fa9f",
+   "sizes": {
+    "bind.json": [
+     1901,
+     807
+    ],
+    "doc.json": [
+     18933,
+     5679
+    ],
+    "ids.json": [
+     6754,
+     1598
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand",
+    "hand"
+   ],
+   "title": "Gran Sasso (Campo Imperatore – Prati di Tivo – Prato Selva)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.63
+  },
+  {
+   "aliases": 2,
+   "baked_only": 2,
+   "bound": 18,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.23,
+   "key": "schia",
+   "ln": 20,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 4,
+    "place": 6,
+    "run": 11,
+    "seg": 3
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "6136a789820d",
+   "sizes": {
+    "bind.json": [
+     959,
+     511
+    ],
+    "doc.json": [
+     10872,
+     3488
+    ],
+    "ids.json": [
+     3740,
+     950
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Schia – Monte Caio",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.65
+  },
+  {
+   "aliases": 3,
+   "baked_only": 8,
+   "bound": 21,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.32,
+   "key": "maniva",
+   "ln": 29,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 7,
+    "place": 11,
+    "seg": 13
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "6966b665cc5f",
+   "sizes": {
+    "bind.json": [
+     1205,
+     547
+    ],
+    "doc.json": [
+     11608,
+     3791
+    ],
+    "ids.json": [
+     4029,
+     997
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Maniva",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.64
+  },
+  {
+   "aliases": 1,
+   "baked_only": 1,
+   "bound": 22,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.2,
+   "key": "campitello",
+   "ln": 23,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 6,
+    "place": 7,
+    "prop": 1,
+    "seg": 16
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "47c3ff7f8530",
+   "sizes": {
+    "bind.json": [
+     1218,
+     560
+    ],
+    "doc.json": [
+     11006,
+     3612
+    ],
+    "ids.json": [
+     3640,
+     896
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand",
+    "hand"
+   ],
+   "title": "Campitello Matese",
+   "unbound": 0,
+   "unmatched_lifts": [
+    "Lavarelle"
+   ],
+   "unmatched_places": [
+    "La Gallinola"
+   ],
+   "worst_m": 0.62
+  },
+  {
+   "aliases": 12,
+   "baked_only": 16,
+   "bound": 30,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.35,
+   "key": "febbio",
+   "ln": 46,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 3,
+    "place": 11,
+    "run": 19,
+    "seg": 6
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "422e3b0561d0",
+   "sizes": {
+    "bind.json": [
+     1471,
+     649
+    ],
+    "doc.json": [
+     16507,
+     4690
+    ],
+    "ids.json": [
+     6280,
+     1455
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Febbio – Rescadore",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.65
+  },
+  {
+   "aliases": 7,
+   "baked_only": 2,
+   "bound": 16,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.38,
+   "key": "prali",
+   "ln": 18,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "crowd": 1,
+    "lift": 4,
+    "place": 14,
+    "run": 6,
+    "seg": 6
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "2e85664719ec",
+   "sizes": {
+    "bind.json": [
+     1151,
+     565
+    ],
+    "doc.json": [
+     11809,
+     3831
+    ],
+    "ids.json": [
+     4037,
+     1039
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Prali",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 9,
+   "baked_only": 8,
+   "bound": 37,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.41,
+   "key": "domobianca",
+   "ln": 45,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "crowd": 1,
+    "lift": 8,
+    "place": 14,
+    "run": 13,
+    "seg": 9
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "22f9a086ee82",
+   "sizes": {
+    "bind.json": [
+     1529,
+     689
+    ],
+    "doc.json": [
+     17675,
+     4837
+    ],
+    "ids.json": [
+     7166,
+     1566
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Domobianca",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 4,
+   "baked_only": 6,
+   "bound": 23,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.38,
+   "key": "nevegal",
+   "ln": 29,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 6,
+    "place": 13,
+    "prop": 1,
+    "run": 6,
+    "seg": 8
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "6311cb56b2dc",
+   "sizes": {
+    "bind.json": [
+     1379,
+     668
+    ],
+    "doc.json": [
+     13180,
+     4041
+    ],
+    "ids.json": [
+     5138,
+     1262
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand",
+    "hand"
+   ],
+   "title": "Alpe del Nevegàl",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.66
+  },
+  {
+   "aliases": 13,
+   "baked_only": 13,
+   "bound": 37,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "mottarone",
+   "ln": 50,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 8,
+    "place": 10,
+    "run": 21,
+    "seg": 7
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "05a22559f8f5",
+   "sizes": {
+    "bind.json": [
+     1593,
+     719
+    ],
+    "doc.json": [
+     17351,
+     4589
+    ],
+    "ids.json": [
+     7456,
+     1699
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Mottarone",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.64
+  },
+  {
+   "aliases": 9,
+   "baked_only": 50,
+   "bound": 17,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.41,
+   "key": "brocon",
+   "ln": 67,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 5,
+    "place": 9,
+    "run": 10,
+    "seg": 1
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "2310afb58467",
+   "sizes": {
+    "bind.json": [
+     996,
+     552
+    ],
+    "doc.json": [
+     11090,
+     3335
+    ],
+    "ids.json": [
+     3503,
+     833
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Lagorai – Passo Brocon",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 5,
+   "baked_only": 5,
+   "bound": 21,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.43,
+   "key": "monte_catria",
+   "ln": 26,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 3,
+    "place": 7,
+    "run": 11,
+    "seg": 5
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "b0232581c651",
+   "sizes": {
+    "bind.json": [
+     950,
+     508
+    ],
+    "doc.json": [
+     12228,
+     3806
+    ],
+    "ids.json": [
+     3974,
+     963
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Monte Catria",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [
+    "Croce del Monte Catria",
+    "Monte Catria"
+   ],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 35,
+   "baked_only": 21,
+   "bound": 17,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "vigezzo",
+   "ln": 38,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 4,
+    "place": 33,
+    "run": 11
+   },
+   "ok": true,
+   "secs": 0.6,
+   "site": "d69dcc499556",
+   "sizes": {
+    "bind.json": [
+     1687,
+     750
+    ],
+    "doc.json": [
+     16065,
+     4496
+    ],
+    "ids.json": [
+     6914,
+     1666
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Piana di Vigezzo",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 2,
+   "baked_only": 10,
+   "bound": 19,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.39,
+   "key": "pfelders",
+   "ln": 29,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 4,
+    "place": 9,
+    "seg": 15
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "9f8e6c1c07a1",
+   "sizes": {
+    "bind.json": [
+     1098,
+     523
+    ],
+    "doc.json": [
+     9343,
+     3208
+    ],
+    "ids.json": [
+     3169,
+     791
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Pfelders",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 21,
+   "baked_only": 8,
+   "bound": 23,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.31,
+   "key": "rhemes",
+   "ln": 31,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 5,
+    "place": 33,
+    "run": 4,
+    "seg": 14
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "bcf9686c4d53",
+   "sizes": {
+    "bind.json": [
+     1921,
+     768
+    ],
+    "doc.json": [
+     16663,
+     4672
+    ],
+    "ids.json": [
+     6663,
+     1586
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Rhêmes – Valgrisenche",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.65
+  },
+  {
+   "aliases": 3,
+   "baked_only": 23,
+   "bound": 14,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.42,
+   "key": "monte_avena",
+   "ln": 37,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 3,
+    "place": 8,
+    "run": 5,
+    "seg": 4
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "5456c390f666",
+   "sizes": {
+    "bind.json": [
+     930,
+     507
+    ],
+    "doc.json": [
+     8277,
+     2670
+    ],
+    "ids.json": [
+     2922,
+     749
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Monte Avena",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.64
+  },
+  {
+   "aliases": 2,
+   "baked_only": 12,
+   "bound": 20,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.42,
+   "key": "majella",
+   "ln": 32,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 10,
+    "place": 9,
+    "prop": 1,
+    "run": 8,
+    "seg": 1
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "270a08c9126c",
+   "sizes": {
+    "bind.json": [
+     1218,
+     623
+    ],
+    "doc.json": [
+     13394,
+     3984
+    ],
+    "ids.json": [
+     4987,
+     1172
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand",
+    "hand"
+   ],
+   "title": "Majella (Campo di Giove – Passo San Leonardo)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [
+    "Monte Porrara"
+   ],
+   "worst_m": 0.65
+  },
+  {
+   "aliases": 1,
+   "baked_only": 2,
+   "bound": 14,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.4,
+   "key": "palumbo",
+   "ln": 16,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 4,
+    "place": 5,
+    "seg": 10
+   },
+   "ok": true,
+   "secs": 0.7,
+   "site": "fe090f211c05",
+   "sizes": {
+    "bind.json": [
+     881,
+     435
+    ],
+    "doc.json": [
+     6796,
+     2427
+    ],
+    "ids.json": [
+     2254,
+     605
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Villaggio Palumbo",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [
+    "Lago Ampollino",
+    "Trepido Soprano"
+   ],
+   "worst_m": 0.62
+  },
+  {
+   "aliases": 1,
+   "baked_only": 10,
+   "bound": 9,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.19,
+   "key": "gambarie",
+   "ln": 19,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 4,
+    "place": 8,
+    "run": 5
+   },
+   "ok": true,
+   "secs": 0.4,
+   "site": "0ae4a1dcae9a",
+   "sizes": {
+    "bind.json": [
+     837,
+     453
+    ],
+    "doc.json": [
+     7855,
+     2488
+    ],
+    "ids.json": [
+     2616,
+     679
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Gambarie",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 0,
+   "baked_only": 2,
+   "bound": 22,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.41,
+   "key": "sellata",
+   "ln": 24,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 8,
+    "place": 3,
+    "run": 7,
+    "seg": 7
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "04c4fdecf5ac",
+   "sizes": {
+    "bind.json": [
+     1039,
+     517
+    ],
+    "doc.json": [
+     10246,
+     3035
+    ],
+    "ids.json": [
+     4020,
+     940
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Sellata - Arioso",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [
+    "Il rifugio nel bosco"
+   ],
+   "worst_m": 0.66
+  },
+  {
+   "aliases": 2,
+   "baked_only": 14,
+   "bound": 13,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.24,
+   "key": "zum_zeri",
+   "ln": 27,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 3,
+    "place": 4,
+    "seg": 10
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "853394dc2396",
+   "sizes": {
+    "bind.json": [
+     828,
+     444
+    ],
+    "doc.json": [
+     5713,
+     2072
+    ],
+    "ids.json": [
+     1944,
+     547
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Zum Zeri",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.61
+  },
+  {
+   "aliases": 1,
+   "baked_only": 9,
+   "bound": 9,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.37,
+   "key": "monte_piselli",
+   "ln": 18,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 2,
+    "place": 4,
+    "seg": 7
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "010bebb03b47",
+   "sizes": {
+    "bind.json": [
+     740,
+     412
+    ],
+    "doc.json": [
+     4767,
+     1866
+    ],
+    "ids.json": [
+     1559,
+     485
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Monte Piselli",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [
+    "Monte Girella"
+   ],
+   "worst_m": 0.53
+  },
+  {
+   "aliases": 4,
+   "baked_only": 22,
+   "bound": 13,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.48,
+   "key": "pratospilla",
+   "ln": 35,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 2,
+    "place": 5,
+    "run": 8,
+    "seg": 3
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "a278e5e116b8",
+   "sizes": {
+    "bind.json": [
+     877,
+     492
+    ],
+    "doc.json": [
+     7494,
+     2427
+    ],
+    "ids.json": [
+     2677,
+     742
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Pratospilla",
+   "unbound": 0,
+   "unmatched_lifts": [
+    "Biancani"
+   ],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 7,
+   "baked_only": 18,
+   "bound": 15,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.4,
+   "key": "ala_di_stura",
+   "ln": 33,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 4,
+    "place": 15,
+    "seg": 11
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "6d7b2485b34c",
+   "sizes": {
+    "bind.json": [
+     1231,
+     582
+    ],
+    "doc.json": [
+     8923,
+     2840
+    ],
+    "ids.json": [
+     3369,
+     885
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Ala di Stura",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.62
+  },
+  {
+   "aliases": 4,
+   "baked_only": 10,
+   "bound": 15,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.33,
+   "key": "val_aveto",
+   "ln": 25,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 5,
+    "place": 9,
+    "run": 1,
+    "seg": 9
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "56ad3eaf141a",
+   "sizes": {
+    "bind.json": [
+     1127,
+     561
+    ],
+    "doc.json": [
+     9182,
+     2930
+    ],
+    "ids.json": [
+     3641,
+     951
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Val d'Aveto",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 2,
+   "baked_only": 6,
+   "bound": 20,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.33,
+   "key": "sirino",
+   "ln": 26,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 6,
+    "place": 6,
+    "run": 6,
+    "seg": 6
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "65bded920fdf",
+   "sizes": {
+    "bind.json": [
+     1015,
+     506
+    ],
+    "doc.json": [
+     9227,
+     2714
+    ],
+    "ids.json": [
+     3750,
+     880
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Sirino Sci",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.62
+  }
+ ]
+}

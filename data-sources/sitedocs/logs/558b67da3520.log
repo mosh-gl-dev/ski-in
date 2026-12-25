@@ -1,0 +1,17 @@
+558b67da3520 in at_20k (header a190224745dc): 793 lines, l0 8966
+objects {'lift': 100, 'place': 701, 'run': 146, 'seg': 177} aliases 724 pack {}
+ids minted 0, reused by geometry 5
+places without a source: best PIDE Haus
+site 558b67da3520, planet at_20k (header a190224745dc), l0 8966, ln 793
+lines by class: advanced 25, easy 163, ground_lift 18, intermediate 137, lift 84, link 15, other 54, river 297
+lift lines 102, run/link lines 394, rivers 297
+objects by kind: lift 100, place 701, run 146, seg 177 | children 319 | aliases 724 | unstable 32
+runn lines 217 in 146 runs, unnamed pieces 177
+places 701, props 0, crowds 0, instance rows bound 0
+worst line distance 0.68 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+558b67da3520.doc.json   327638 bytes raw,  77901 gzip
+558b67da3520.bind.json   32868 bytes raw,   9734 gzip
+558b67da3520.ids.json   154673 bytes raw,  31885 gzip
+OK

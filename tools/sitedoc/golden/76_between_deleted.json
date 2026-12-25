@@ -1,0 +1,57 @@
+{
+ "about": "'between' to a deleted object is a STATE error, like any anchor on it.",
+ "batch": {
+  "base_rev": 1,
+  "batch": "g-bd1",
+  "device": "golden",
+  "ops": [
+   {
+    "at": {
+     "ref": "place:idalp",
+     "to": "place:alpenhaus",
+     "where": "between"
+    },
+    "kind": "place",
+    "op": "add",
+    "props": {},
+    "tmp": "n1"
+   }
+  ],
+  "seq": 1,
+  "site": "3e67d6a45d39",
+  "t": 1798000000000,
+  "v": 1,
+  "via": "hand"
+ },
+ "ctx": {
+  "heading_deg": 0,
+  "profile": "phone",
+  "span_m": 600
+ },
+ "expect": {
+  "errors": [
+   "STATE"
+  ],
+  "ok": false
+ },
+ "history": [
+  {
+   "base_rev": 1,
+   "batch": "g-bd0",
+   "device": "golden",
+   "ops": [
+    {
+     "id": "place:alpenhaus",
+     "op": "delete"
+    }
+   ],
+   "seq": 1,
+   "site": "3e67d6a45d39",
+   "t": 1798000000000,
+   "v": 1,
+   "via": "hand"
+  }
+ ],
+ "name": "between_deleted",
+ "site": "3e67d6a45d39"
+}

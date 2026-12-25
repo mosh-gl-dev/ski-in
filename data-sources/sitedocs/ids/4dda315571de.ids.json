@@ -1,0 +1,28 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"lift:osm-w614227882":{"keys":["osm:way/614227882"],"kind":"lift","sig":[908,495,906,479]},
+"lift:osm-w614227882/sec.1":{"keys":["osm:way/614227882"],"kind":"sec","sig":[908,495,906,479]},
+"lift:platzermuldenlift":{"keys":["name:platzermuldenlift","osm:way/161274846"],"kind":"lift","sig":[802,575,233,276]},
+"lift:platzermuldenlift/sec.1":{"keys":["osm:way/161274846"],"kind":"sec","sig":[802,575,233,276]},
+"place:osm-n1709598854":{"keys":["name:alpengasthof isopp","osm:node/1709598854"],"kind":"place","sig":[849,568]},
+"place:osm-n185435235":{"keys":["name:flattnitz","osm:node/185435235"],"kind":"place","sig":[1388,699]},
+"place:osm-n1913824122":{"keys":["name:jausenstation christa","osm:node/1913824122"],"kind":"place","sig":[1074,1600]},
+"place:osm-w121997572":{"keys":["name:jausenstation christl","osm:way/121997572"],"kind":"place","sig":[1054,1752]},
+"place:osm-w176853522":{"keys":["name:hirnbodenhütte","osm:way/176853522"],"kind":"place","sig":[-1144,448]},
+"place:osm-w289104406":{"keys":["name:deckerhütte","osm:way/289104406"],"kind":"place","sig":[-1902,494]},
+"place:osm-w289104407":{"keys":["name:wintertalerhütte","osm:way/289104407"],"kind":"place","sig":[-1919,466]},
+"place:osm-w577961722":{"keys":["name:fürstenhütte","osm:way/577961722"],"kind":"place","sig":[-1138,652]},
+"place:osm-w577961729":{"keys":["name:hirnkopfhütte","osm:way/577961729"],"kind":"place","sig":[12,-589]},
+"run:kanonenrohr":{"keys":["osm:way/476005214","runn:kanonenrohr"],"kind":"run"},
+"run:kanonenrohr/s01":{"keys":["osm:way/476005214"],"kind":"runseg","sig":[-1,-582,369,320]},
+"seg:osm-w417870553":{"keys":["osm:way/417870553"],"kind":"seg","sig":[-1,-582,1036,204]},
+"seg:osm-w417870556":{"keys":["osm:way/417870556"],"kind":"seg","sig":[21,-582,1042,207]},
+"seg:osm-w417870560":{"keys":["osm:way/417870560"],"kind":"seg","sig":[340,323,787,569]},
+"seg:osm-w417870562":{"keys":["osm:way/417870562"],"kind":"seg","sig":[335,300,809,575]},
+"seg:osm-w417870564":{"keys":["osm:way/417870564"],"kind":"seg","sig":[-177,237,-1036,563]},
+"seg:osm-w417870566":{"keys":["osm:way/417870566"],"kind":"seg","sig":[-289,307,-1045,577]}
+},
+"site":"4dda315571de"
+}

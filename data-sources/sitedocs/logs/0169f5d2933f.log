@@ -1,0 +1,16 @@
+0169f5d2933f in fr_22k (header 74316d1704b5): 135 lines, l0 15997
+objects {'lift': 21, 'place': 29, 'run': 28, 'seg': 53} aliases 21 pack {}
+ids minted 0, reused by geometry 0
+site 0169f5d2933f, planet fr_22k (header 74316d1704b5), l0 15997, ln 135
+lines by class: advanced 3, easy 59, ground_lift 6, intermediate 15, lift 19, other 24, river 9
+lift lines 25, run/link lines 101, rivers 9
+objects by kind: lift 21, place 29, run 28, seg 53 | children 69 | aliases 21 | unstable 0
+runn lines 48 in 28 runs, unnamed pieces 53
+places 29, props 0, crowds 0, instance rows bound 0
+worst line distance 0.69 m, frame error 0.22 m
+hand lifts not matched: none
+hand places not baked: Fort des Rousses
+0169f5d2933f.doc.json    52248 bytes raw,  13906 gzip
+0169f5d2933f.bind.json    3966 bytes raw,   1386 gzip
+0169f5d2933f.ids.json    21064 bytes raw,   4153 gzip
+OK

@@ -1,0 +1,17 @@
+49dc5593e400 in it_22k (header 97580610dd8f): 2134 lines, l0 0
+objects {'crowd': 8, 'lift': 321, 'place': 1209, 'prop': 14, 'run': 323, 'seg': 469} aliases 1380 pack {}
+ids minted 0, reused by geometry 2
+hand lifts not in the bake: 1, 11, 2, 4, 59, 63, 71, 83, Hexe, Strega, Kronplatz I - Plan de Corones I, Kronplatz I, Plan de Corones I, Kronplatz II
+site 49dc5593e400, planet it_22k (header 97580610dd8f), l0 0, ln 2134
+lines by class: advanced 92, easy 635, ground_lift 103, intermediate 436, lift 280, link 166, other 17, river 405
+lift lines 383, run/link lines 1346, rivers 405
+objects by kind: crowd 8, lift 321, place 1209, prop 14, run 323, seg 469 | children 1224 | aliases 1380 | unstable 11
+runn lines 877 in 323 runs, unnamed pieces 469
+places 1209, props 14, crowds 8, instance rows bound 14
+worst line distance 0.70 m, frame error 0.31 m
+hand lifts not matched: Hexe, Strega, Kronplatz I - Plan de Corones I, Kronplatz I, Plan de Corones I, Kronplatz II
+hand places not baked: none
+49dc5593e400.doc.json   986784 bytes raw, 252745 gzip
+49dc5593e400.bind.json   67733 bytes raw,  20738 gzip
+49dc5593e400.ids.json   395069 bytes raw,  82056 gzip
+OK

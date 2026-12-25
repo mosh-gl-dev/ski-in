@@ -1,0 +1,16 @@
+a80f8e93df40 in it_22k (header 97580610dd8f): 899 lines, l0 2134
+objects {'crowd': 3, 'lift': 124, 'place': 653, 'prop': 3, 'run': 204, 'seg': 193} aliases 736 pack {}
+ids minted 0, reused by geometry 0
+site a80f8e93df40, planet it_22k (header 97580610dd8f), l0 2134, ln 899
+lines by class: advanced 46, easy 182, ground_lift 75, intermediate 308, lift 94, link 42, other 19, river 133
+lift lines 169, run/link lines 597, rivers 133
+objects by kind: crowd 3, lift 124, place 653, prop 3, run 204, seg 193 | children 540 | aliases 736 | unstable 0
+runn lines 404 in 204 runs, unnamed pieces 193
+places 653, props 3, crowds 3, instance rows bound 3
+worst line distance 0.70 m, frame error 0.35 m
+hand lifts not matched: none
+hand places not baked: none
+a80f8e93df40.doc.json   466432 bytes raw, 121831 gzip
+a80f8e93df40.bind.json   32981 bytes raw,  10073 gzip
+a80f8e93df40.ids.json   182747 bytes raw,  37978 gzip
+OK

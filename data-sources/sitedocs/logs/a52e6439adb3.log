@@ -1,0 +1,16 @@
+a52e6439adb3 in fr_22k (header 74316d1704b5): 149 lines, l0 13569
+objects {'lift': 23, 'place': 17, 'run': 48, 'seg': 20} aliases 4 pack {}
+ids minted 0, reused by geometry 0
+site a52e6439adb3, planet fr_22k (header 74316d1704b5), l0 13569, ln 149
+lines by class: advanced 23, easy 63, ground_lift 1, intermediate 25, lift 22, link 2, other 2, river 11
+lift lines 23, run/link lines 115, rivers 11
+objects by kind: lift 23, place 17, run 48, seg 20 | children 118 | aliases 4 | unstable 0
+runn lines 95 in 48 runs, unnamed pieces 20
+places 17, props 0, crowds 0, instance rows bound 0
+worst line distance 0.68 m, frame error 0.35 m
+hand lifts not matched: none
+hand places not baked: none
+a52e6439adb3.doc.json    62575 bytes raw,  17614 gzip
+a52e6439adb3.bind.json    3055 bytes raw,   1283 gzip
+a52e6439adb3.ids.json    22208 bytes raw,   4525 gzip
+OK

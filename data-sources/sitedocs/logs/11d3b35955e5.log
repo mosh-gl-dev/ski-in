@@ -1,0 +1,17 @@
+11d3b35955e5 in fr_22k (header 74316d1704b5): 80 lines, l0 18123
+objects {'lift': 13, 'place': 27, 'run': 8, 'seg': 31} aliases 21 pack {}
+ids minted 0, reused by geometry 0
+hand lifts not in the bake: Masure
+site 11d3b35955e5, planet fr_22k (header 74316d1704b5), l0 18123, ln 80
+lines by class: easy 15, intermediate 14, lift 13, other 10, river 28
+lift lines 13, run/link lines 39, rivers 28
+objects by kind: lift 13, place 27, run 8, seg 31 | children 21 | aliases 21 | unstable 0
+runn lines 8 in 8 runs, unnamed pieces 31
+places 27, props 0, crowds 0, instance rows bound 0
+worst line distance 0.66 m, frame error 0.20 m
+hand lifts not matched: Masure
+hand places not baked: Pointe Blanche
+11d3b35955e5.doc.json    25573 bytes raw,   7070 gzip
+11d3b35955e5.bind.json    2547 bytes raw,   1001 gzip
+11d3b35955e5.ids.json    10440 bytes raw,   2324 gzip
+OK

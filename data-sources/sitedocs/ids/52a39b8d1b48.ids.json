@@ -1,0 +1,21 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"lift:m1":{"keys":["name:m1","osm:way/657939821"],"kind":"lift","sig":[-132,646,-671,199]},
+"lift:m1/sec.1":{"keys":["osm:way/657939821"],"kind":"sec","sig":[-132,646,-671,199]},
+"lift:m2-telesiyej":{"keys":["name:m2  telesiyej","osm:way/657939817"],"kind":"lift","sig":[-71,696,-276,-901]},
+"lift:m2-telesiyej/sec.1":{"keys":["osm:way/657939817"],"kind":"sec","sig":[-71,696,-276,-901]},
+"lift:m3-telesiyej":{"keys":["name:m3 telesiyej","osm:way/657939818"],"kind":"lift","sig":[48,713,800,-430]},
+"lift:m3-telesiyej/sec.1":{"keys":["osm:way/657939818"],"kind":"sec","sig":[48,713,800,-430]},
+"lift:yuruyen-bant":{"keys":["name:yürüyen bant","osm:way/657944720"],"kind":"lift","sig":[-177,689,-279,680]},
+"lift:yuruyen-bant/sec.1":{"keys":["osm:way/657944720"],"kind":"sec","sig":[-177,689,-279,680]},
+"place:osm-n7013615006":{"keys":["name:bozdağ 2419","osm:node/7013615006"],"kind":"place","sig":[915,-837]},
+"seg:osm-w1136667064":{"keys":["osm:way/1136667064"],"kind":"seg","sig":[800,-430,-15,742]},
+"seg:osm-w657944731":{"keys":["osm:way/657944731"],"kind":"seg","sig":[-300,-879,-64,732]},
+"seg:osm-w657944732":{"keys":["osm:way/657944732"],"kind":"seg","sig":[-243,-888,-64,732]},
+"seg:osm-w657944733":{"keys":["osm:way/657944733"],"kind":"seg","sig":[755,-444,243,196]},
+"seg:osm-w657944734":{"keys":["osm:way/657944734"],"kind":"seg","sig":[-677,175,-245,586]}
+},
+"site":"52a39b8d1b48"
+}

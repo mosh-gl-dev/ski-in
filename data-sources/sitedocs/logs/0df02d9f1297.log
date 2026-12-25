@@ -1,0 +1,16 @@
+0df02d9f1297 in fr_22k (header 74316d1704b5): 118 lines, l0 16354
+objects {'lift': 20, 'place': 65, 'run': 38, 'seg': 35} aliases 63 pack {}
+ids minted 0, reused by geometry 0
+site 0df02d9f1297, planet fr_22k (header 74316d1704b5), l0 16354, ln 118
+lines by class: advanced 1, easy 50, ground_lift 3, intermediate 14, lift 20, link 17, other 2, river 11
+lift lines 23, run/link lines 84, rivers 11
+objects by kind: lift 20, place 65, run 38, seg 35 | children 69 | aliases 63 | unstable 0
+runn lines 49 in 38 runs, unnamed pieces 35
+places 65, props 0, crowds 0, instance rows bound 0
+worst line distance 0.64 m, frame error 0.27 m
+hand lifts not matched: none
+hand places not baked: La Boissaude
+0df02d9f1297.doc.json    56937 bytes raw,  14411 gzip
+0df02d9f1297.bind.json    4607 bytes raw,   1573 gzip
+0df02d9f1297.ids.json    24215 bytes raw,   4930 gzip
+OK

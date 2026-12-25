@@ -1,0 +1,16 @@
+fd8bf9b7994c in it_22k (header 97580610dd8f): 137 lines, l0 9678
+objects {'crowd': 1, 'lift': 21, 'place': 27, 'run': 30, 'seg': 60} aliases 22 pack {}
+ids minted 0, reused by geometry 0
+site fd8bf9b7994c, planet it_22k (header 97580610dd8f), l0 9678, ln 137
+lines by class: advanced 23, easy 49, ground_lift 3, intermediate 21, lift 18, other 4, river 19
+lift lines 21, run/link lines 97, rivers 19
+objects by kind: crowd 1, lift 21, place 27, run 30, seg 60 | children 58 | aliases 22 | unstable 0
+runn lines 37 in 30 runs, unnamed pieces 60
+places 27, props 0, crowds 1, instance rows bound 0
+worst line distance 0.67 m, frame error 0.36 m
+hand lifts not matched: none
+hand places not baked: Pian Perduto
+fd8bf9b7994c.doc.json    50795 bytes raw,  13533 gzip
+fd8bf9b7994c.bind.json    4278 bytes raw,   1478 gzip
+fd8bf9b7994c.ids.json    20371 bytes raw,   4150 gzip
+OK

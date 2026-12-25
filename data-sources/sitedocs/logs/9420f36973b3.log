@@ -1,0 +1,16 @@
+9420f36973b3 in at_20k (header a190224745dc): 21 lines, l0 20695
+objects {'lift': 3, 'place': 6, 'run': 4, 'seg': 6} aliases 7 pack {}
+ids minted 0, reused by geometry 0
+site 9420f36973b3, planet at_20k (header a190224745dc), l0 20695, ln 21
+lines by class: easy 2, ground_lift 1, intermediate 3, lift 2, link 5, river 8
+lift lines 3, run/link lines 10, rivers 8
+objects by kind: lift 3, place 6, run 4, seg 6 | children 7 | aliases 7 | unstable 0
+runn lines 4 in 4 runs, unnamed pieces 6
+places 6, props 0, crowds 0, instance rows bound 0
+worst line distance 0.65 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+9420f36973b3.doc.json     6105 bytes raw,   1924 gzip
+9420f36973b3.bind.json     849 bytes raw,    444 gzip
+9420f36973b3.ids.json     2516 bytes raw,    660 gzip
+OK

@@ -1,0 +1,43 @@
+{
+ "about": "B7 (237 m) 100 m longer is more than 30%.",
+ "batch": {
+  "base_rev": 1,
+  "batch": "g-reshape-len",
+  "device": "golden",
+  "ops": [
+   {
+    "end": "top",
+    "id": "lift:b7",
+    "op": "reshape_lift",
+    "to": {
+     "offset": {
+      "amount": {
+       "m": 100
+      },
+      "dir": "east"
+     },
+     "ref": "lift:b7",
+     "where": "top"
+    }
+   }
+  ],
+  "seq": 1,
+  "site": "3e67d6a45d39",
+  "t": 1798000000000,
+  "v": 1,
+  "via": "hand"
+ },
+ "ctx": {
+  "heading_deg": 0,
+  "profile": "phone",
+  "span_m": 600
+ },
+ "expect": {
+  "errors": [
+   "RANGE"
+  ],
+  "ok": false
+ },
+ "name": "reshape_length_change",
+ "site": "3e67d6a45d39"
+}

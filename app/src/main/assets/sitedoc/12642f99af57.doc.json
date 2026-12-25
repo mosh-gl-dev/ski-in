@@ -1,0 +1,30 @@
+{
+"aliases":{
+"place:anzenbergalm":"place:osm-n3071793335",
+"place:bergrestaurant-anzenbergalm":"place:osm-w144223642",
+"place:latschenalm-krispl-gaissau":"place:osm-w303862105",
+"place:lechner-hutte":"place:osm-w208261958",
+"place:moosegghutte":"place:osm-w144223635",
+"place:schirmbar-ambrella":"place:osm-w392129239"
+},
+"base":{"planet":"at_20k","src":["planet:at_20k","openskimap:data-sources/sitedocs/src/12642f99af57.skimap.json","osm:data-sources/osm/sites/12642f99af57.pkl"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[47.71702,13.24815],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.27,"unit":"m"},
+"key":"gaissau_hintersee",
+"objects":{
+"place:osm-n3071793335":{"at":[442,-248],"kind":"place","name":"Anzenbergalm","props":{"place_kind":"village"},"r":1,"src":["osm:node/3071793335"]},
+"place:osm-w144223635":{"at":[1393,-201],"kind":"place","name":"Moosegghütte","props":{"place_kind":"food"},"r":1,"src":["osm:way/144223635"]},
+"place:osm-w144223642":{"at":[424,-117],"kind":"place","name":"Bergrestaurant Anzenbergalm","props":{"place_kind":"food"},"r":1,"src":["osm:way/144223642"]},
+"place:osm-w208261958":{"at":[-1519,192],"kind":"place","name":"Lechner Hütte","props":{"place_kind":"food"},"r":1,"src":["osm:way/208261958"]},
+"place:osm-w303862105":{"at":[-763,654],"kind":"place","name":"Latschenalm Krispl-Gaißau","props":{"place_kind":"food"},"r":1,"src":["osm:way/303862105"]},
+"place:osm-w392129239":{"at":[-1092,-156],"kind":"place","name":"Schirmbar AmBrella","props":{"place_kind":"food"},"r":1,"src":["osm:way/392129239"]},
+"run:11":{"kind":"run","name":"Anzenbergalm","props":{"grade":"red","state":"open"},"prov":{"grade":"bake.line_cls","ref":"bake.runn"},"r":1,"ref":"11","segs":[{"id":"run:11/s01","line":[[427,-34],[448,-23]],"src":["osm:way/392129241","skimap:62d257a41354f9e33257de8ab21c61617a358f01"]}],"src":["osm:way/392129241","skimap:62d257a41354f9e33257de8ab21c61617a358f01"]},
+"run:8":{"kind":"run","name":"Latschenalmlift-Süd","props":{"grade":"blue","state":"open"},"prov":{"grade":"bake.line_cls","ref":"bake.runn"},"r":1,"ref":"8","segs":[{"id":"run:8/s01","line":[[-361,-271],[-382,-239],[-369,-199],[-347,-164],[-326,-128],[-320,-88],[-335,-49],[-354,-12],[-344,27],[-362,61],[-392,91],[-418,123],[-442,157],[-448,198]],"src":["osm:way/30883791","osm:way/392127212","skimap:d00a5ca24e9fbcd677246a56018286e0ceeed2e5"]}],"src":["osm:way/30883791","osm:way/392127212","skimap:d00a5ca24e9fbcd677246a56018286e0ceeed2e5"]},
+"run:samiwald":{"kind":"run","name":"Samiwald","props":{"grade":"red","state":"open"},"prov":{"grade":"bake.line_cls","name":"bake.runn"},"r":1,"segs":[{"id":"run:samiwald/s01","line":[[295,271],[281,259],[239,260],[203,240],[163,227],[125,210],[127,189],[167,181],[200,165],[240,160],[267,128],[332,76],[370,57],[410,45]],"src":["osm:way/965764084","osm:way/965764087","skimap:ad2fea24d6d6cacb52fa47904462d9c34fcc50ce"]}],"src":["osm:way/965764084","osm:way/965764087","skimap:ad2fea24d6d6cacb52fa47904462d9c34fcc50ce"]},
+"seg:osm-w392136949":{"kind":"seg","line":[[185,-242],[194,-202],[223,-173],[263,-160],[302,-173]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/392136949","skimap:634b9d61e03aa061cc6a2ad7c09798740dc934b0"]}
+},
+"rev":1,
+"site":"12642f99af57",
+"site_aliases":[],
+"title":{"en":"Gaißau -Hintersee","he":""}
+}

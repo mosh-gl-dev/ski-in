@@ -1,0 +1,16 @@
+0032fa0c96b0 in caucasus_5k (header cb7fade5135c): 11 lines, l0 1372
+objects {'lift': 5, 'place': 2, 'seg': 6} aliases 2 pack {}
+ids minted 0, reused by geometry 0
+site 0032fa0c96b0, planet caucasus_5k (header cb7fade5135c), l0 1372, ln 11
+lines by class: easy 3, intermediate 3, lift 5
+lift lines 5, run/link lines 6, rivers 0
+objects by kind: lift 5, place 2, seg 6 | children 5 | aliases 2 | unstable 0
+runn lines 0 in 0 runs, unnamed pieces 6
+places 2, props 0, crowds 0, instance rows bound 0
+worst line distance 0.69 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+0032fa0c96b0.doc.json     4455 bytes raw,   1500 gzip
+0032fa0c96b0.bind.json     703 bytes raw,    347 gzip
+0032fa0c96b0.ids.json     1785 bytes raw,    434 gzip
+OK

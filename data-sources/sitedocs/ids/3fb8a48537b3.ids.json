@@ -1,0 +1,18 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"lift:osm-w362292499":{"keys":["osm:way/362292499"],"kind":"lift","sig":[-444,-84,440,167]},
+"lift:osm-w362292499/sec.1":{"keys":["osm:way/362292499"],"kind":"sec","sig":[-444,-84,440,167]},
+"place:osm-n11330934232":{"keys":["name:wild garden","osm:node/11330934232"],"kind":"place","sig":[-1117,888]},
+"place:osm-n2987427971":{"keys":["name:forte jermuk","osm:node/2987427971"],"kind":"place","sig":[386,1568]},
+"place:osm-n4362859989":{"keys":["name:restaurant canyon","osm:node/4362859989"],"kind":"place","sig":[-154,679]},
+"place:osm-n4877372160":{"keys":["name:кофемолка","osm:node/4877372160"],"kind":"place","sig":[-1137,541]},
+"place:osm-w1137528654":{"keys":["name:baghaberd restaurant","osm:way/1137528654"],"kind":"place","sig":[-371,1170]},
+"place:osm-w1147430394":{"keys":["name:baghaberd","osm:way/1147430394"],"kind":"place","sig":[-340,1270]},
+"place:osm-w281730944":{"keys":["name:jermuk","osm:way/281730944"],"kind":"place","sig":[-382,1114]},
+"seg:osm-w393312735":{"keys":["osm:way/393312735"],"kind":"seg","sig":[440,167,-438,-65]},
+"seg:osm-w393312736":{"keys":["osm:way/393312736"],"kind":"seg","sig":[440,167,-438,-65]}
+},
+"site":"3fb8a48537b3"
+}

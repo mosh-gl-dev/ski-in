@@ -1,0 +1,40 @@
+{
+"aliases":{
+"place:affetschlag":"place:osm-n795411561",
+"place:oberstern":"place:osm-n240121481",
+"place:silberhartschlag":"place:osm-n795411521",
+"place:sternstein":"place:osm-n268780483",
+"place:sternstein-1125":"place:osm-n268780483",
+"place:sternsteinhof":"place:osm-w126573754",
+"place:waldschenke-am-sternstein":"place:osm-w98627484"
+},
+"base":{"planet":"at_20k","src":["planet:at_20k","openskimap:data-sources/sitedocs/src/9420f36973b3.skimap.json","osm:data-sources/osm/sites/9420f36973b3.pkl"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[48.55663,14.277135],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.51,"unit":"m"},
+"key":"sternsteinlifte",
+"objects":{
+"lift:osm-w211097050":{"kind":"lift","props":{"lift_kind":"carpet","state":"open"},"r":1,"sections":[{"id":"lift:osm-w211097050/sec.1","line":[[585,-275],[572,-233],[532,-109]],"pylons":"baked","src":["osm:way/211097050","skimap:d74ac630d6706d8896523d4de87dcdd1a4406d65"]}],"src":["osm:way/211097050","skimap:d74ac630d6706d8896523d4de87dcdd1a4406d65"]},
+"lift:osm-w30093024":{"kind":"lift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:osm-w30093024/sec.1","line":[[-110,284],[-194,292],[-361,309],[-403,313],[-486,322],[-570,329]],"pylons":"baked","src":["osm:way/30093024","skimap:6bcf2746d1f5f8636514cd4f52f19d2768071a11"]}],"src":["osm:way/30093024","skimap:6bcf2746d1f5f8636514cd4f52f19d2768071a11"]},
+"lift:sternstein-express":{"kind":"lift","name":"Sternstein Express","props":{"lift_kind":"gondola","seats":6,"state":"open"},"prov":{"seats":"openskimap.occupancy"},"r":1,"sections":[{"id":"lift:sternstein-express/sec.1","line":[[561,-346],[483,-301],[366,-235],[210,-148],[54,-59],[-102,29],[-258,116],[-453,226],[-570,293]],"pylons":"baked","src":["osm:way/91226821","skimap:d538dab99bb101d4aafda57f1d20f68b826b197d"]}],"src":["osm:way/91226821","skimap:d538dab99bb101d4aafda57f1d20f68b826b197d"]},
+"place:osm-n240121481":{"at":[262,-1742],"kind":"place","name":"Oberstern","props":{"place_kind":"village"},"r":1,"src":["osm:node/240121481"]},
+"place:osm-n268780483":{"at":[-718,371],"kind":"place","name":"Sternstein 1125","props":{"place_kind":"peak"},"r":1,"src":["osm:node/268780483"]},
+"place:osm-n795411521":{"at":[1194,374],"kind":"place","name":"Silberhartschlag","props":{"place_kind":"village"},"r":1,"src":["osm:node/795411521"]},
+"place:osm-n795411561":{"at":[871,1123],"kind":"place","name":"Affetschlag","props":{"place_kind":"village"},"r":1,"src":["osm:node/795411561"]},
+"place:osm-w126573754":{"at":[623,-304],"kind":"place","name":"Sternsteinhof","props":{"place_kind":"food"},"r":1,"src":["osm:way/126573754"]},
+"place:osm-w98627484":{"at":[-389,-1072],"kind":"place","name":"Waldschenke am Sternstein","props":{"place_kind":"food"},"r":1,"src":["osm:way/98627484"]},
+"run:1":{"kind":"run","name":"Standardabfahrt","props":{"grade":"red","state":"open"},"prov":{"grade":"bake.line_cls","ref":"bake.runn"},"r":1,"ref":"1","segs":[{"id":"run:1/s01","line":[[-589,305],[-599,279],[-570,245],[-507,181],[-471,155],[-430,138],[-386,131],[-252,127],[-163,119],[-75,103],[12,81],[94,45],[134,26],[212,-17],[286,-67],[360,-118],[505,-223],[540,-250],[565,-287],[594,-321]],"src":["osm:way/57130539","skimap:36efe8af70e0f9d94f41d2d7a50a573f08c111ef"]}],"src":["osm:way/57130539","skimap:36efe8af70e0f9d94f41d2d7a50a573f08c111ef"]},
+"run:2":{"kind":"run","name":"Schlepplifthang","props":{"grade":"red","state":"open"},"prov":{"grade":"bake.line_cls","ref":"bake.runn"},"r":1,"ref":"2","segs":[{"id":"run:2/s01","line":[[-512,324],[-478,336],[-437,337],[-396,337],[-313,329],[-190,313],[-150,304],[-122,285]],"src":["osm:way/211097053","skimap:ff3ba0975b408cedc2515b93d8d18e3712ee1704"]}],"src":["osm:way/211097053","skimap:ff3ba0975b408cedc2515b93d8d18e3712ee1704"]},
+"run:4":{"kind":"run","name":"Slalomhang","props":{"grade":"red","state":"open"},"prov":{"grade":"bake.line_cls","ref":"bake.runn"},"r":1,"ref":"4","segs":[{"id":"run:4/s01","line":[[-253,127],[-135,67],[55,-44],[131,-87],[362,-216],[516,-300],[598,-333]],"src":["osm:way/57130541","skimap:dd546acf45135c622dd6418aaa21c20f21f21b97"]}],"src":["osm:way/57130541","skimap:dd546acf45135c622dd6418aaa21c20f21f21b97"]},
+"run:kinderland":{"kind":"run","name":"Kinderland","props":{"grade":"blue","state":"open"},"prov":{"grade":"bake.line_cls","name":"bake.runn"},"r":1,"segs":[{"id":"run:kinderland/s01","line":[[532,-109],[553,-138],[582,-205],[590,-241],[585,-275]],"src":["osm:way/211097052","skimap:ed9aeda0d6f34941af99afe390457b42c89ab345"]}],"src":["osm:way/211097052","skimap:ed9aeda0d6f34941af99afe390457b42c89ab345"]},
+"seg:osm-w1138331754":{"kind":"seg","line":[[-508,335],[-499,353]],"props":{"grade":"link","state":"open"},"r":1,"src":["osm:way/1138331754","skimap:01170251450a854f3acbdf7421ae67d980f0dd21"]},
+"seg:osm-w1138331755":{"kind":"seg","line":[[-123,299],[-70,329]],"props":{"grade":"link","state":"open"},"r":1,"src":["osm:way/1138331755","skimap:1ae406366c8537cd592318ca813f213bcd8969f8"]},
+"seg:osm-w1138331756":{"kind":"seg","line":[[587,-285],[585,-275]],"props":{"grade":"link","state":"open"},"r":1,"src":["osm:way/1138331756","skimap:ce97d871ed1808ce6251f3ceb8dad34c0495603d"]},
+"seg:osm-w1236115976":{"kind":"seg","line":[[590,-271],[590,-285]],"props":{"grade":"link","state":"open"},"r":1,"src":["osm:way/1236115976","skimap:687aa464c70aea3dae0f69b4eca20e7211dab562"]},
+"seg:osm-w1236115977":{"kind":"seg","line":[[590,-285],[585,-285]],"props":{"grade":"link","state":"open"},"r":1,"src":["osm:way/1236115977","skimap:4505abdc5311014d665a17d0aefece529fc3f46c"]},
+"seg:osm-w57130533":{"kind":"seg","line":[[-589,305],[-577,339],[-534,351],[-400,359],[-221,351],[-176,344],[-87,332],[-45,319],[39,287],[82,275],[213,244],[255,230],[292,206],[321,172],[345,134],[407,70],[466,3],[493,-33],[512,-74],[570,-243],[585,-285],[596,-329],[585,-358]],"name":"Familienabfahrt","props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/57130533","skimap:989dfe4ab7e2d1b30c07d10b33552302a08ac6e6"]}
+},
+"rev":1,
+"site":"9420f36973b3",
+"site_aliases":[],
+"title":{"en":"Sternsteinlifte","he":""}
+}

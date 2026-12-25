@@ -1,0 +1,16 @@
+ca846821f17a in fr_22k (header 74316d1704b5): 495 lines, l0 7391
+objects {'crowd': 1, 'lift': 78, 'place': 103, 'run': 134, 'seg': 138} aliases 76 pack {}
+ids minted 0, reused by geometry 0
+site ca846821f17a, planet fr_22k (header 74316d1704b5), l0 7391, ln 495
+lines by class: advanced 41, easy 212, ground_lift 17, intermediate 67, lift 65, link 44, other 22, river 27
+lift lines 82, run/link lines 386, rivers 27
+objects by kind: crowd 1, lift 78, place 103, run 134, seg 138 | children 330 | aliases 76 | unstable 0
+runn lines 248 in 134 runs, unnamed pieces 138
+places 103, props 0, crowds 1, instance rows bound 0
+worst line distance 0.71 m, frame error 0.30 m
+hand lifts not matched: none
+hand places not baked: none
+ca846821f17a.doc.json   206120 bytes raw,  54120 gzip
+ca846821f17a.bind.json   12864 bytes raw,   4164 gzip
+ca846821f17a.ids.json    80998 bytes raw,  15954 gzip
+OK

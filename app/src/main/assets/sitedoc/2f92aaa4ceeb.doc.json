@@ -1,0 +1,40 @@
+{
+"aliases":{
+"lift:taferl":"lift:taferl-1",
+"place:hochleckenhaus":"place:osm-w87676412",
+"place:liftstuberl-fritz-mittendorfer":"place:osm-w116344353",
+"place:nadelspitze":"place:osm-n8905105672",
+"place:nadelspitze-1140":"place:osm-n8905105672",
+"place:taferlklaus-stube":"place:osm-w164974904",
+"place:taferlklause":"place:osm-n696786234"
+},
+"base":{"planet":"at_20k","src":["planet:at_20k","openskimap:data-sources/sitedocs/src/2f92aaa4ceeb.skimap.json","osm:data-sources/osm/sites/2f92aaa4ceeb.pkl"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[47.840265,13.617975],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.34,"unit":"m"},
+"key":"hochlecken",
+"objects":{
+"lift:grenzecklift":{"kind":"lift","name":"Grenzecklift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:grenzecklift/sec.1","line":[[-298,102],[-296,60],[-292,-22],[-285,-146],[-281,-229],[-277,-312],[-274,-353]],"pylons":"baked","src":["osm:way/55448440","skimap:e47eab36bb44e8f3a91ac4fafd1f9468e7c9b110"]}],"src":["osm:way/55448440","skimap:e47eab36bb44e8f3a91ac4fafd1f9468e7c9b110"]},
+"lift:raiffeisen-sumsiland":{"kind":"lift","name":"Raiffeisen Sumsiland","props":{"lift_kind":"carpet","state":"open"},"r":1,"sections":[{"id":"lift:raiffeisen-sumsiland/sec.1","line":[[-105,202],[-159,138],[-185,106]],"pylons":"baked","src":["osm:way/654881208","skimap:64b916814088ab14f62936fc59a87ffd5a148542"]}],"src":["osm:way/654881208","skimap:64b916814088ab14f62936fc59a87ffd5a148542"]},
+"lift:raiffeisen-sumsiland-taferlklause":{"kind":"lift","name":"Raiffeisen Sumsiland","props":{"lift_kind":"carpet","state":"open"},"r":1,"sections":[{"id":"lift:raiffeisen-sumsiland-taferlklause/sec.1","line":[[-74,280],[-142,214]],"pylons":"baked","src":["osm:way/839597804","skimap:36bc9d388b172081faf1121da351232f41503283"]}],"src":["osm:way/839597804","skimap:36bc9d388b172081faf1121da351232f41503283"]},
+"lift:taferl-1":{"kind":"lift","name":"Taferl 1","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:taferl-1/sec.1","line":[[382,151],[251,136],[163,127],[120,124],[32,114],[-99,100],[-143,95],[-187,91]],"pylons":"baked","src":["osm:way/55448434","skimap:68dc5f4b196a00f81296bb43d4b5280c34e862f7"]}],"src":["osm:way/55448434","skimap:68dc5f4b196a00f81296bb43d4b5280c34e862f7"]},
+"lift:taferl-2":{"kind":"lift","name":"Taferl 2","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:taferl-2/sec.1","line":[[382,157],[249,143],[160,133],[115,129],[26,119],[-63,109],[-152,99]],"pylons":"baked","src":["osm:way/55448428","skimap:6b80a255fb684bbd3f2ac84b1fbd6d4f79611733"]}],"src":["osm:way/55448428","skimap:6b80a255fb684bbd3f2ac84b1fbd6d4f79611733"]},
+"place:osm-n696786234":{"at":[739,421],"kind":"place","name":"Taferlklause","props":{"place_kind":"village"},"r":1,"src":["osm:node/696786234"]},
+"place:osm-n8905105672":{"at":[-596,-418],"kind":"place","name":"Nadelspitze 1140","props":{"place_kind":"peak"},"r":1,"src":["osm:node/8905105672"]},
+"place:osm-w116344353":{"at":[-85,221],"kind":"place","name":"Liftstüberl - Fritz Mittendorfer","props":{"place_kind":"food"},"r":1,"src":["osm:way/116344353"]},
+"place:osm-w164974904":{"at":[564,325],"kind":"place","name":"Taferlklaus-Stube","props":{"place_kind":"food"},"r":1,"src":["osm:way/164974904"]},
+"place:osm-w87676412":{"at":[-935,-1255],"kind":"place","name":"Hochleckenhaus","props":{"place_kind":"food"},"r":1,"src":["osm:way/87676412"]},
+"run:1":{"kind":"run","name":"Taferlhang","props":{"grade":"blue","state":"open"},"prov":{"grade":"bake.line_cls","ref":"bake.runn"},"r":1,"ref":"1","segs":[{"id":"run:1/s01","line":[[-94,106],[-85,132],[-71,156]],"src":["osm:way/782388687","skimap:3423373950b40bc71e195fc132e71de1820a3a9f"]},{"id":"run:1/s02","line":[[-160,97],[-128,126],[-92,150],[-49,158],[81,168],[169,176],[255,187],[386,174],[375,156]],"src":["osm:way/250120664","osm:way/782388686","skimap:40c884bf8c701323752fb572847705e2f875af75"]},{"id":"run:1/s03","line":[[-74,188],[-71,156]],"src":["osm:way/1232435178","skimap:53f2edb4f8620caabbd1a471fc5245ad7a5f15c8"]}],"src":["osm:way/1232435178","osm:way/250120664","osm:way/782388686","osm:way/782388687","skimap:3423373950b40bc71e195fc132e71de1820a3a9f","skimap:40c884bf8c701323752fb572847705e2f875af75","skimap:53f2edb4f8620caabbd1a471fc5245ad7a5f15c8"]},
+"run:2":{"kind":"run","name":"Familienabfahrt","props":{"grade":"red","state":"open"},"prov":{"grade":"bake.line_cls","ref":"bake.runn"},"r":1,"ref":"2","segs":[{"id":"run:2/s01","line":[[-277,-311],[-204,-258],[-170,-230],[-72,-139],[-37,-124],[-42,-168],[-17,-198],[116,-176],[160,-177],[204,-182],[248,-193],[292,-199],[381,-191],[466,-215],[505,-201],[518,-161],[494,-124],[411,-18],[399,24],[421,156],[397,165]],"src":["osm:way/449843062","skimap:27ffdc136569bc0eeaf7af4da599943ed641933c"]}],"src":["osm:way/449843062","skimap:27ffdc136569bc0eeaf7af4da599943ed641933c"]},
+"run:3":{"kind":"run","name":"Steilhang","props":{"grade":"black","state":"open"},"prov":{"grade":"bake.line_cls","ref":"bake.runn"},"r":1,"ref":"3","segs":[{"id":"run:3/s01","line":[[-277,-311],[-320,-319],[-363,-321],[-385,-287],[-397,-245],[-433,-165],[-454,-127],[-502,-53],[-514,-11],[-518,32],[-499,68],[-458,83],[-414,88],[-373,99],[-329,101],[-298,97]],"src":["osm:way/654881207","skimap:c83edcae0d51a32387d4e4bc423ae7e0f8c8372c"]}],"src":["osm:way/654881207","skimap:c83edcae0d51a32387d4e4bc423ae7e0f8c8372c"]},
+"run:4":{"kind":"run","name":"Raiffeisen Sumsiland","props":{"grade":"blue","state":"open"},"prov":{"grade":"bake.line_cls","ref":"bake.runn"},"r":1,"ref":"4","segs":[{"id":"run:4/s01","line":[[-126,216],[-114,203]],"src":["osm:way/1232435176","skimap:0f97a7bdc5bb3be5911cca65a8d32db4b89f2383"]},{"id":"run:4/s02","line":[[-138,217],[-110,228],[-86,251],[-77,277]],"src":["osm:way/839597793","skimap:6c34894a01dbd4df481e4d9295ebc7f71846544f"]},{"id":"run:4/s03","line":[[-194,97],[-182,129],[-160,158],[-135,185],[-105,202]],"src":["osm:way/250120663","skimap:923ce5d8b08acb87ec46968c31cba7f492301a0c"]}],"src":["osm:way/1232435176","osm:way/250120663","osm:way/839597793","skimap:0f97a7bdc5bb3be5911cca65a8d32db4b89f2383","skimap:6c34894a01dbd4df481e4d9295ebc7f71846544f","skimap:923ce5d8b08acb87ec46968c31cba7f492301a0c"]},
+"seg:osm-w1078594687":{"kind":"seg","line":[[380,154],[376,149]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/1078594687","skimap:6cf824d13f2e5420072778ec1e075f909597069f"]},
+"seg:osm-w1232435175":{"kind":"seg","line":[[-295,104],[-285,106]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/1232435175","skimap:a3a66f8630ca45b80a5d24ec7d9fa0700325f293"]},
+"seg:osm-w449843061":{"kind":"seg","line":[[-161,94],[-196,97],[-276,98],[-264,120],[-190,149],[-154,166]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/449843061","osm:way/782388689","skimap:5a05291e37ade872df0dcf7e3a243918a44c7ffe"]},
+"seg:osm-w782388681":{"kind":"seg","line":[[-114,224],[-89,213],[-74,188]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/782388681","skimap:1bbbbe65e1abe056d57591c29bc159e795aa8ea8"]},
+"seg:osm-w782388685":{"kind":"seg","line":[[-75,258],[7,283],[90,304],[164,342],[250,339],[334,350],[344,316],[314,286],[292,253],[322,224],[361,205],[390,174]],"name":"Taferlhang Schiweg","props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/782388685","skimap:52847d5f2a9d2b8d55f5ed868580cd7b3b3c5ef0"]}
+},
+"rev":1,
+"site":"2f92aaa4ceeb",
+"site_aliases":[],
+"title":{"en":"Hochlecken","he":""}
+}

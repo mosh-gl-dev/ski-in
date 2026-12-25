@@ -1,0 +1,28 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"lift:elektrolift":{"keys":["name:elektrolift","osm:way/776513373"],"kind":"lift","sig":[316,196,-477,-167]},
+"lift:elektrolift/sec.1":{"keys":["osm:way/776513373"],"kind":"sec","sig":[316,196,-477,-167]},
+"lift:kuglerlift":{"keys":["name:kuglerlift","osm:way/30047136"],"kind":"lift","sig":[463,35,-419,-193]},
+"lift:kuglerlift/sec.1":{"keys":["osm:way/30047136"],"kind":"sec","sig":[463,35,-419,-193]},
+"place:osm-n240024816":{"keys":["name:steinkreuz","osm:node/240024816"],"kind":"place","sig":[415,-1311]},
+"place:osm-n240049464":{"keys":["name:tafelberg","osm:node/240049464"],"kind":"place","sig":[533,-19]},
+"place:osm-n240069153":{"keys":["name:eben","osm:node/240069153"],"kind":"place","sig":[-601,1417]},
+"place:osm-n240082312":{"keys":["name:sandl","osm:node/240082312"],"kind":"place","sig":[1066,-76]},
+"place:osm-n240126924":{"keys":["name:größgstötten","osm:node/240126924"],"kind":"place","sig":[1036,-1072]},
+"place:osm-n268781625":{"keys":["name:viehberg 1112","osm:node/268781625"],"kind":"place","sig":[-494,-84]},
+"place:osm-n4914937520":{"keys":["name:kirchenwirt","osm:node/4914937520"],"kind":"place","sig":[1034,-88]},
+"place:osm-n4914948432":{"keys":["name:gasthof fleischbauer","osm:node/4914948432"],"kind":"place","sig":[1177,-153]},
+"place:osm-n4914965725":{"keys":["name:gasthof - café \"zum toni\"","osm:node/4914965725"],"kind":"place","sig":[894,-65]},
+"place:osm-n4922270655":{"keys":["name:melis lounge","osm:node/4922270655"],"kind":"place","sig":[1021,33]},
+"place:osm-w187984520":{"keys":["name:luka-wirt","osm:way/187984520"],"kind":"place","sig":[-1072,1381]},
+"run:kalbling":{"keys":["osm:way/252433268","runn:kalbling"],"kind":"run"},
+"run:kalbling/s01":{"keys":["osm:way/252433268"],"kind":"runseg","sig":[-388,-175,477,38]},
+"run:kuhspitz":{"keys":["osm:way/252433270","runn:kuhspitz"],"kind":"run"},
+"run:kuhspitz/s01":{"keys":["osm:way/252433270"],"kind":"runseg","sig":[-379,-167,477,38]},
+"run:stierberg":{"keys":["osm:way/252433266","runn:stierberg"],"kind":"run"},
+"run:stierberg/s01":{"keys":["osm:way/252433266"],"kind":"runseg","sig":[-391,-144,418,66]}
+},
+"site":"6e2025baf511"
+}

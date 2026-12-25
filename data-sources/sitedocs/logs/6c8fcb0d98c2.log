@@ -1,0 +1,17 @@
+6c8fcb0d98c2 in it_22k (header 97580610dd8f): 320 lines, l0 5478
+objects {'crowd': 4, 'lift': 59, 'place': 137, 'run': 107, 'seg': 72} aliases 169 pack {}
+ids minted 0, reused by geometry 0
+hand lifts not in the bake: Malghet Aut - 1
+site 6c8fcb0d98c2, planet it_22k (header 97580610dd8f), l0 5478, ln 320
+lines by class: advanced 25, easy 125, ground_lift 18, intermediate 61, lift 54, link 5, other 4, river 28
+lift lines 72, run/link lines 220, rivers 28
+objects by kind: crowd 4, lift 59, place 137, run 107, seg 72 | children 208 | aliases 169 | unstable 0
+runn lines 148 in 107 runs, unnamed pieces 72
+places 137, props 0, crowds 4, instance rows bound 0
+worst line distance 0.67 m, frame error 0.34 m
+hand lifts not matched: Malghet Aut - 1
+hand places not baked: none
+6c8fcb0d98c2.doc.json   159884 bytes raw,  41600 gzip
+6c8fcb0d98c2.bind.json    9446 bytes raw,   3099 gzip
+6c8fcb0d98c2.ids.json    56898 bytes raw,  11532 gzip
+OK

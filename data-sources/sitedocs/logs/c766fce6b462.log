@@ -1,0 +1,16 @@
+c766fce6b462 in it_22k (header 97580610dd8f): 44 lines, l0 11241
+objects {'lift': 8, 'place': 24, 'run': 22, 'seg': 7} aliases 19 pack {}
+ids minted 0, reused by geometry 0
+site c766fce6b462, planet it_22k (header 97580610dd8f), l0 11241, ln 44
+lines by class: advanced 10, easy 12, ground_lift 2, intermediate 8, lift 7, other 2, river 3
+lift lines 9, run/link lines 32, rivers 3
+objects by kind: lift 8, place 24, run 22, seg 7 | children 34 | aliases 19 | unstable 0
+runn lines 25 in 22 runs, unnamed pieces 7
+places 24, props 0, crowds 0, instance rows bound 0
+worst line distance 0.66 m, frame error 0.39 m
+hand lifts not matched: none
+hand places not baked: none
+c766fce6b462.doc.json    24240 bytes raw,   6483 gzip
+c766fce6b462.bind.json    1987 bytes raw,    849 gzip
+c766fce6b462.ids.json     9530 bytes raw,   2027 gzip
+OK

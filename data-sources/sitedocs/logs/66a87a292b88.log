@@ -1,0 +1,16 @@
+66a87a292b88 in caucasus_5k (header cb7fade5135c): 56 lines, l0 846
+objects {'lift': 9, 'place': 52, 'run': 9, 'seg': 17} aliases 59 pack {}
+ids minted 0, reused by geometry 0
+site 66a87a292b88, planet caucasus_5k (header cb7fade5135c), l0 846, ln 56
+lines by class: advanced 4, easy 9, intermediate 6, lift 9, other 11, river 17
+lift lines 9, run/link lines 30, rivers 17
+objects by kind: lift 9, place 52, run 9, seg 17 | children 22 | aliases 59 | unstable 0
+runn lines 13 in 9 runs, unnamed pieces 17
+places 52, props 0, crowds 0, instance rows bound 0
+worst line distance 0.70 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+66a87a292b88.doc.json    27811 bytes raw,   7851 gzip
+66a87a292b88.bind.json    2754 bytes raw,   1017 gzip
+66a87a292b88.ids.json    11211 bytes raw,   2512 gzip
+OK

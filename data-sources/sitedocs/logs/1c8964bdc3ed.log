@@ -1,0 +1,17 @@
+1c8964bdc3ed in it_22k (header 97580610dd8f): 311 lines, l0 6716
+objects {'crowd': 1, 'lift': 30, 'place': 86, 'prop': 1, 'run': 62, 'seg': 121} aliases 86 pack {}
+ids minted 0, reused by geometry 0
+hand lifts not in the bake: Drei Zinnen, Tre Cime
+site 1c8964bdc3ed, planet it_22k (header 97580610dd8f), l0 6716, ln 311
+lines by class: advanced 17, easy 109, ground_lift 21, intermediate 49, lift 24, link 34, other 2, river 55
+lift lines 45, run/link lines 211, rivers 55
+objects by kind: crowd 1, lift 30, place 86, prop 1, run 62, seg 121 | children 121 | aliases 86 | unstable 3
+runn lines 90 in 62 runs, unnamed pieces 121
+places 86, props 1, crowds 1, instance rows bound 1
+worst line distance 0.70 m, frame error 0.37 m
+hand lifts not matched: Drei Zinnen, Tre Cime
+hand places not baked: none
+1c8964bdc3ed.doc.json   115842 bytes raw,  30514 gzip
+1c8964bdc3ed.bind.json    8840 bytes raw,   2966 gzip
+1c8964bdc3ed.ids.json    45101 bytes raw,   9120 gzip
+OK

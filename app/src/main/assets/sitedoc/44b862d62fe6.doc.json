@@ -1,0 +1,30 @@
+{
+"aliases":{
+"place:gasthaus-pauliwirt":"place:osm-w471873443",
+"place:gasthof-grillitsch-rosslwirt":"place:osm-n411072837",
+"place:gh-zeillinger-poco-loco":"place:osm-n1075002285",
+"place:groggerhof-holzlage":"place:osm-n1094784684",
+"place:la-vie":"place:osm-n13015594423",
+"place:obdach":"place:osm-n240065017",
+"place:rotsch":"place:osm-n240037857"
+},
+"base":{"planet":"at_20k","src":["planet:at_20k","openskimap:data-sources/sitedocs/src/44b862d62fe6.skimap.json","osm:data-sources/osm/sites/44b862d62fe6.pkl"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[47.058705,14.689955],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.35,"unit":"m"},
+"key":"schilift_obdach",
+"objects":{
+"lift:schilift-obdach":{"kind":"lift","name":"Schilift Obdach","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:schilift-obdach/sec.1","line":[[352,400],[292,333],[263,300],[233,266],[-5,0],[-95,-101],[-124,-134],[-154,-167],[-214,-234],[-303,-334],[-363,-401]],"pylons":"baked","src":["osm:way/98309540","skimap:27d5b4dad707f35ec7c5f74ae8e3f3d45ef43e25"]}],"src":["osm:way/98309540","skimap:27d5b4dad707f35ec7c5f74ae8e3f3d45ef43e25"]},
+"place:osm-n1075002285":{"at":[375,1066],"kind":"place","name":"GH Zeillinger Poco-Loco","props":{"place_kind":"food"},"r":1,"src":["osm:node/1075002285"]},
+"place:osm-n1094784684":{"at":[378,1169],"kind":"place","name":"Groggerhof + Holzlage","props":{"place_kind":"food"},"r":1,"src":["osm:node/1094784684"]},
+"place:osm-n13015594423":{"at":[468,1004],"kind":"place","name":"La Vie","props":{"place_kind":"food"},"r":1,"src":["osm:node/13015594423"]},
+"place:osm-n240037857":{"at":[-749,920],"kind":"place","name":"Rötsch","props":{"place_kind":"village"},"r":1,"src":["osm:node/240037857"]},
+"place:osm-n240065017":{"at":[411,1071],"kind":"place","name":"Obdach","props":{"place_kind":"village"},"r":1,"src":["osm:node/240065017"]},
+"place:osm-n411072837":{"at":[456,1016],"kind":"place","name":"Gasthof Grillitsch \"Rösslwirt\"","props":{"place_kind":"food"},"r":1,"src":["osm:node/411072837"]},
+"place:osm-w471873443":{"at":[-826,1011],"kind":"place","name":"Gasthaus Pauliwirt","props":{"place_kind":"food"},"r":1,"src":["osm:way/471873443"]},
+"seg:osm-w198641945":{"kind":"seg","line":[[-310,-342],[-296,-300],[-203,-205],[-175,-170],[-125,-96],[-72,-25],[83,136],[173,234],[234,299],[264,332],[297,361],[339,377],[352,400]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/198641945","skimap:3d5d062d8342128e0763d6f82f0fc5f9fc49e588"]}
+},
+"rev":1,
+"site":"44b862d62fe6",
+"site_aliases":[],
+"title":{"en":"Schilift Obdach","he":""}
+}

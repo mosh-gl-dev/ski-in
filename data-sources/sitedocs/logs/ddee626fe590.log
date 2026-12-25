@@ -1,0 +1,16 @@
+ddee626fe590 in fr_22k (header 74316d1704b5): 101 lines, l0 17057
+objects {'lift': 19, 'place': 53, 'run': 27, 'seg': 24} aliases 47 pack {}
+ids minted 0, reused by geometry 0
+site ddee626fe590, planet fr_22k (header 74316d1704b5), l0 17057, ln 101
+lines by class: advanced 2, easy 35, intermediate 20, lift 19, river 25
+lift lines 19, run/link lines 57, rivers 25
+objects by kind: lift 19, place 53, run 27, seg 24 | children 52 | aliases 47 | unstable 0
+runn lines 33 in 27 runs, unnamed pieces 24
+places 53, props 0, crowds 0, instance rows bound 0
+worst line distance 0.68 m, frame error 0.22 m
+hand lifts not matched: none
+hand places not baked: Église Notre-Dame-de-l'Assomption
+ddee626fe590.doc.json    41644 bytes raw,  10431 gzip
+ddee626fe590.bind.json    3670 bytes raw,   1255 gzip
+ddee626fe590.ids.json    17735 bytes raw,   3582 gzip
+OK

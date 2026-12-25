@@ -1,0 +1,27 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"lift:bichllift":{"keys":["name:bichllift","osm:way/655454126"],"kind":"lift","sig":[191,-204,-289,-2]},
+"lift:bichllift/sec.1":{"keys":["osm:way/655454126"],"kind":"sec","sig":[191,-204,-289,-2]},
+"lift:pragratenlift":{"keys":["name:prägratenlift","osm:way/683411075"],"kind":"lift","sig":[289,-221,-5,229]},
+"lift:pragratenlift/sec.1":{"keys":["osm:way/683411075"],"kind":"sec","sig":[289,-221,-5,229]},
+"place:osm-n13442091720":{"keys":["name:gries café","osm:node/13442091720"],"kind":"place","sig":[37,-394]},
+"place:osm-n1717633494":{"keys":["name:gries","osm:node/1717633494"],"kind":"place","sig":[88,-443]},
+"place:osm-n2028127931":{"keys":["name:feldner","osm:node/2028127931"],"kind":"place","sig":[-1448,-132]},
+"place:osm-n2028156710":{"keys":["name:oberbichl","osm:node/2028156710"],"kind":"place","sig":[-384,280]},
+"place:osm-n240039472":{"keys":["name:prägraten","osm:node/240039472"],"kind":"place","sig":[1281,-155]},
+"place:osm-n240047176":{"keys":["name:bichl","osm:node/240047176"],"kind":"place","sig":[-368,103]},
+"place:osm-n240099078":{"keys":["name:wallhorn","osm:node/240099078"],"kind":"place","sig":[1690,-37]},
+"place:osm-w125145070":{"keys":["name:ferienhaus tirol","osm:way/125145070"],"kind":"place","sig":[575,-197]},
+"place:osm-w77517270":{"keys":["name:gasthaus großvenediger","osm:way/77517270"],"kind":"place","sig":[1119,-189]},
+"place:osm-w77860317":{"keys":["name:pizzeria petro","osm:way/77860317"],"kind":"place","sig":[385,-216]},
+"place:osm-w78025092":{"keys":["name:neueck","osm:way/78025092"],"kind":"place","sig":[616,-125]},
+"seg:osm-w772462544":{"keys":["osm:way/772462544"],"kind":"seg","sig":[-5,229,289,-221]},
+"seg:osm-w772462545":{"keys":["osm:way/772462545"],"kind":"seg","sig":[-289,-2,76,28]},
+"seg:osm-w772462546":{"keys":["osm:way/772462546"],"kind":"seg","sig":[213,-171,191,-204]},
+"seg:osm-w772462547":{"keys":["osm:way/772462547"],"kind":"seg","sig":[-241,-8,213,-171]},
+"seg:osm-w772462548":{"keys":["osm:way/772462548"],"kind":"seg","sig":[-212,42,106,-16]}
+},
+"site":"3ece823c298b"
+}

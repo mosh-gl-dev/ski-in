@@ -1,0 +1,16 @@
+a61cb09c07d3 in it_22k (header 97580610dd8f): 207 lines, l0 7027
+objects {'lift': 48, 'place': 54, 'prop': 1, 'run': 78, 'seg': 61} aliases 51 pack {}
+ids minted 0, reused by geometry 0
+site a61cb09c07d3, planet it_22k (header 97580610dd8f), l0 7027, ln 207
+lines by class: advanced 26, easy 79, ground_lift 11, intermediate 44, lift 39, other 2, river 6
+lift lines 50, run/link lines 151, rivers 6
+objects by kind: lift 48, place 54, prop 1, run 78, seg 61 | children 138 | aliases 51 | unstable 0
+runn lines 90 in 78 runs, unnamed pieces 61
+places 54, props 1, crowds 0, instance rows bound 1
+worst line distance 0.68 m, frame error 0.38 m
+hand lifts not matched: none
+hand places not baked: Lago di Scanno
+a61cb09c07d3.doc.json   106041 bytes raw,  27691 gzip
+a61cb09c07d3.bind.json    7052 bytes raw,   2273 gzip
+a61cb09c07d3.ids.json    39328 bytes raw,   7587 gzip
+OK

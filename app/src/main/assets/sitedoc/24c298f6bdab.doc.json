@@ -1,0 +1,18 @@
+{
+"aliases":{
+"place:khur":"place:osm-n4415686643"
+},
+"base":{"planet":"caucasus_5k","src":["planet:caucasus_5k","openskimap:data-sources/sitedocs/src/24c298f6bdab.skimap.json","osm:data-sources/osm/sites/24c298f6bdab.pkl"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[35.911605,51.169665],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.62,"unit":"m"},
+"key":"khor_ski_resort",
+"objects":{
+"lift:osm-w495428968":{"kind":"lift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:osm-w495428968/sec.1","line":[[-746,342],[-547,245],[-345,152],[-185,76],[-144,59],[57,-34],[257,-129],[460,-219],[582,-272],[664,-307],[745,-342]],"pylons":"baked","src":["osm:way/495428968","skimap:fcf9167f4bba2aee46242031d261d071be1c0e86"]}],"src":["osm:way/495428968","skimap:fcf9167f4bba2aee46242031d261d071be1c0e86"]},
+"place:osm-n4415686643":{"at":[-1097,291],"kind":"place","name":"Khur","props":{"place_kind":"village"},"r":1,"src":["osm:node/4415686643"]},
+"seg:osm-w632833446":{"kind":"seg","line":[[746,-331],[712,-287],[694,-273],[680,-267],[665,-264],[610,-260],[564,-250],[511,-231],[446,-201],[412,-181],[387,-161],[329,-86],[300,-62],[287,-57],[266,-59],[208,-82],[155,-96],[131,-97],[109,-92],[49,-59],[-19,-40],[-41,-31],[-60,-18],[-91,16],[-109,29],[-205,65],[-281,108],[-389,159],[-426,168],[-479,160],[-518,162],[-548,170],[-599,192],[-619,204],[-637,219],[-704,299],[-733,325]],"props":{"grade":"other","state":"open"},"r":1,"src":["osm:way/632833446","skimap:0c61b8e348724b16a89fefa3f0ccf77800bc5a7a"]}
+},
+"rev":1,
+"site":"24c298f6bdab",
+"site_aliases":[],
+"title":{"en":"Khor Ski Resort","he":"חור (אלבורז)"}
+}

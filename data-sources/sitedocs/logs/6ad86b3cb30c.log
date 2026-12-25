@@ -1,0 +1,16 @@
+6ad86b3cb30c in fr_22k (header 74316d1704b5): 343 lines, l0 9918
+objects {'crowd': 1, 'lift': 55, 'place': 88, 'run': 95, 'seg': 140} aliases 73 pack {}
+ids minted 0, reused by geometry 0
+site 6ad86b3cb30c, planet fr_22k (header 74316d1704b5), l0 9918, ln 343
+lines by class: advanced 16, easy 184, ground_lift 11, intermediate 34, lift 45, link 18, other 12, river 23
+lift lines 56, run/link lines 264, rivers 23
+objects by kind: crowd 1, lift 55, place 88, run 95, seg 140 | children 180 | aliases 73 | unstable 0
+runn lines 124 in 95 runs, unnamed pieces 140
+places 88, props 0, crowds 1, instance rows bound 0
+worst line distance 0.69 m, frame error 0.27 m
+hand lifts not matched: none
+hand places not baked: none
+6ad86b3cb30c.doc.json   159822 bytes raw,  41793 gzip
+6ad86b3cb30c.bind.json   10533 bytes raw,   3304 gzip
+6ad86b3cb30c.ids.json    62708 bytes raw,  12085 gzip
+OK

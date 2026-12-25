@@ -1,0 +1,33 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"lift:aibllift":{"keys":["name:aibllift","osm:way/30845592"],"kind":"lift","sig":[312,357,-318,-263]},
+"lift:aibllift/sec.1":{"keys":["osm:way/30845592"],"kind":"sec","sig":[312,357,-318,-263]},
+"lift:familienlift":{"keys":["name:familienlift","osm:way/30845593"],"kind":"lift","sig":[307,361,-74,-16]},
+"lift:familienlift/sec.1":{"keys":["osm:way/30845593"],"kind":"sec","sig":[307,361,-74,-16]},
+"lift:osm-w1181501501":{"keys":["osm:way/1181501501"],"kind":"lift","sig":[251,377,193,323]},
+"lift:osm-w1181501501/sec.1":{"keys":["osm:way/1181501501"],"kind":"sec","sig":[251,377,193,323]},
+"lift:osm-w889292935":{"keys":["osm:way/889292935"],"kind":"lift","sig":[201,316,142,272]},
+"lift:osm-w889292935/sec.1":{"keys":["osm:way/889292935"],"kind":"sec","sig":[201,316,142,272]},
+"place:osm-n868652299":{"keys":["name:teichalm","osm:node/868652299"],"kind":"place","sig":[647,555]},
+"place:osm-n8852779005":{"keys":["name:almgasthof teichwirt","osm:node/8852779005"],"kind":"place","sig":[448,581]},
+"place:osm-w127606337":{"keys":["name:latschenhütte","osm:way/127606337"],"kind":"place","sig":[742,109]},
+"place:osm-w223070737":{"keys":["name:angerwirt","osm:way/223070737"],"kind":"place","sig":[1600,-478]},
+"run:express":{"keys":["osm:way/1181501499","osm:way/1181501500","runn:express"],"kind":"run"},
+"run:express/s01":{"keys":["osm:way/1181501499","osm:way/1181501500"],"kind":"runseg","sig":[-314,-258,-50,-18]},
+"run:standard":{"keys":["osm:way/30845599","runn:standard"],"kind":"run"},
+"run:standard/s01":{"keys":["osm:way/30845599"],"kind":"runseg","sig":[-318,-263,-50,-18]},
+"run:wiese-aibl":{"keys":["osm:way/30845602","runn:wiese aibl"],"kind":"run"},
+"run:wiese-aibl/s01":{"keys":["osm:way/30845602"],"kind":"runseg","sig":[-20,-260,180,-38]},
+"run:wiese-ost":{"keys":["osm:way/30845603","runn:wiese ost"],"kind":"run"},
+"run:wiese-ost/s01":{"keys":["osm:way/30845603"],"kind":"runseg","sig":[213,-253,278,204]},
+"seg:osm-w1001822053":{"keys":["osm:way/1001822053"],"kind":"seg","sig":[310,349,301,363]},
+"seg:osm-w30845594":{"keys":["osm:way/30845594"],"kind":"seg","sig":[-318,-263,213,-253]},
+"seg:osm-w30845597":{"keys":["osm:way/30845597"],"kind":"seg","sig":[-172,-310,-50,-18]},
+"seg:osm-w30845598":{"keys":["osm:way/30845598"],"kind":"seg","sig":[-50,-18,312,357]},
+"seg:osm-w30845601":{"keys":["osm:way/30845601"],"kind":"seg","sig":[-74,-16,307,361]},
+"seg:osm-w30845604":{"keys":["osm:way/30845604"],"kind":"seg","sig":[180,-38,312,357]}
+},
+"site":"cfa1e693c513"
+}

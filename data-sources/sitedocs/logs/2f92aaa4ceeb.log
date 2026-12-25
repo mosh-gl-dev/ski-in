@@ -1,0 +1,16 @@
+2f92aaa4ceeb in at_20k (header a190224745dc): 24 lines, l0 20764
+objects {'lift': 5, 'place': 5, 'run': 4, 'seg': 5} aliases 7 pack {}
+ids minted 0, reused by geometry 0
+site 2f92aaa4ceeb, planet at_20k (header a190224745dc), l0 20764, ln 24
+lines by class: advanced 1, easy 10, ground_lift 2, intermediate 2, lift 3, river 6
+lift lines 5, run/link lines 13, rivers 6
+objects by kind: lift 5, place 5, run 4, seg 5 | children 13 | aliases 7 | unstable 0
+runn lines 8 in 4 runs, unnamed pieces 5
+places 5, props 0, crowds 0, instance rows bound 0
+worst line distance 0.59 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+2f92aaa4ceeb.doc.json     7484 bytes raw,   2269 gzip
+2f92aaa4ceeb.bind.json     856 bytes raw,    466 gzip
+2f92aaa4ceeb.ids.json     3264 bytes raw,    830 gzip
+OK

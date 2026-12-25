@@ -1,0 +1,53 @@
+{
+ "about": "No edit of a deleted object (restore it first).",
+ "batch": {
+  "base_rev": 1,
+  "batch": "g-dd2",
+  "device": "golden",
+  "ops": [
+   {
+    "id": "lift:b10",
+    "op": "set",
+    "props": {
+     "name": "Y"
+    }
+   }
+  ],
+  "seq": 2,
+  "site": "3e67d6a45d39",
+  "t": 1798000000000,
+  "v": 1,
+  "via": "hand"
+ },
+ "ctx": {
+  "heading_deg": 0,
+  "profile": "phone",
+  "span_m": 600
+ },
+ "expect": {
+  "errors": [
+   "STATE"
+  ],
+  "ok": false
+ },
+ "history": [
+  {
+   "base_rev": 1,
+   "batch": "g-dd1",
+   "device": "golden",
+   "ops": [
+    {
+     "id": "lift:b10",
+     "op": "delete"
+    }
+   ],
+   "seq": 1,
+   "site": "3e67d6a45d39",
+   "t": 1798000000000,
+   "v": 1,
+   "via": "hand"
+  }
+ ],
+ "name": "set_on_deleted",
+ "site": "3e67d6a45d39"
+}

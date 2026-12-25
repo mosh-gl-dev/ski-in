@@ -1,0 +1,16 @@
+cff2c8e54489 in at_20k (header a190224745dc): 581 lines, l0 6978
+objects {'lift': 81, 'place': 153, 'run': 141, 'seg': 42} aliases 233 pack {}
+ids minted 0, reused by geometry 0
+site cff2c8e54489, planet at_20k (header a190224745dc), l0 6978, ln 581
+lines by class: advanced 48, easy 223, ground_lift 8, intermediate 108, lift 74, link 10, other 2, river 108
+lift lines 82, run/link lines 391, rivers 108
+objects by kind: lift 81, place 153, run 141, seg 42 | children 431 | aliases 233 | unstable 0
+runn lines 349 in 141 runs, unnamed pieces 42
+places 153, props 0, crowds 0, instance rows bound 0
+worst line distance 0.70 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+cff2c8e54489.doc.json   218504 bytes raw,  59275 gzip
+cff2c8e54489.bind.json   11868 bytes raw,   3959 gzip
+cff2c8e54489.ids.json    87425 bytes raw,  17329 gzip
+OK

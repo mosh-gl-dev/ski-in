@@ -1,0 +1,29 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"lift:1a":{"keys":["name:aulift","osm:way/267672189","ref:1a"],"kind":"lift","sig":[139,348,176,-223]},
+"lift:1a/sec.1":{"keys":["osm:way/267672189"],"kind":"sec","sig":[139,348,176,-223]},
+"lift:1c":{"keys":["name:auberglift","osm:way/267664514","ref:1c"],"kind":"lift","sig":[-166,92,-35,-348]},
+"lift:1c/sec.1":{"keys":["osm:way/267664514"],"kind":"sec","sig":[-166,92,-35,-348]},
+"lift:babylift":{"keys":["name:babylift","osm:way/267704399"],"kind":"lift","sig":[18,332,-51,235]},
+"lift:babylift/sec.1":{"keys":["osm:way/267704399"],"kind":"sec","sig":[18,332,-51,235]},
+"place:osm-n1717685494":{"keys":["name:gasthaus kases","osm:node/1717685494"],"kind":"place","sig":[-473,726]},
+"place:osm-n240108970":{"keys":["name:oberland","osm:node/240108970"],"kind":"place","sig":[-522,661]},
+"place:osm-n4218671689":{"keys":["name:auberg 932","osm:node/4218671689"],"kind":"place","sig":[141,-589]},
+"place:osm-n6422842167":{"keys":["name:jutta's einkehrstüberl","osm:node/6422842167"],"kind":"place","sig":[321,1230]},
+"place:osm-w267672194":{"keys":["name:amstettner hütte","osm:way/267672194"],"kind":"place","sig":[1276,-1063]},
+"run:auwiese":{"keys":["osm:way/267673297","runn:auwiese"],"kind":"run"},
+"run:auwiese/s01":{"keys":["osm:way/267673297"],"kind":"runseg","sig":[174,-188,139,348]},
+"run:esv-hang":{"keys":["osm:way/1137654301","osm:way/267694867","runn:esv hang"],"kind":"run"},
+"run:esv-hang/s01":{"keys":["osm:way/267694867"],"kind":"runseg","sig":[-14,-310,-166,92]},
+"run:esv-hang/s02":{"keys":["osm:way/1137654301"],"kind":"runseg","sig":[-41,-327,33,-285]},
+"run:fis-piste-anna":{"keys":["osm:way/1137654303","runn:fis piste anna"],"kind":"run"},
+"run:fis-piste-anna/s01":{"keys":["osm:way/1137654303"],"kind":"runseg","sig":[33,-285,57,-158]},
+"run:max-hang":{"keys":["osm:way/267694868","runn:max hang"],"kind":"run"},
+"run:max-hang/s01":{"keys":["osm:way/267694868"],"kind":"runseg","sig":[-41,-327,-166,92]},
+"seg:osm-w1137654300":{"keys":["osm:way/1137654300"],"kind":"seg","sig":[174,-188,-129,68]},
+"seg:osm-w267694866":{"keys":["osm:way/267694866"],"kind":"seg","sig":[34,-27,125,338]}
+},
+"site":"0aa99e933059"
+}

@@ -1,0 +1,16 @@
+71f803e8f00c in at_20k (header a190224745dc): 85 lines, l0 17976
+objects {'lift': 11, 'place': 27, 'run': 14, 'seg': 13} aliases 45 pack {}
+ids minted 0, reused by geometry 0
+site 71f803e8f00c, planet at_20k (header a190224745dc), l0 17976, ln 85
+lines by class: advanced 1, easy 13, intermediate 21, lift 13, link 7, other 2, river 28
+lift lines 13, run/link lines 44, rivers 28
+objects by kind: lift 11, place 27, run 14, seg 13 | children 44 | aliases 45 | unstable 0
+runn lines 31 in 14 runs, unnamed pieces 13
+places 27, props 0, crowds 0, instance rows bound 0
+worst line distance 0.66 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+71f803e8f00c.doc.json    28061 bytes raw,   8009 gzip
+71f803e8f00c.bind.json    2009 bytes raw,    824 gzip
+71f803e8f00c.ids.json    11020 bytes raw,   2448 gzip
+OK

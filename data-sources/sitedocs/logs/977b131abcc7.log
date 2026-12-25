@@ -1,0 +1,16 @@
+977b131abcc7 in at_20k (header a190224745dc): 65 lines, l0 18636
+objects {'lift': 7, 'place': 23, 'run': 12, 'seg': 11} aliases 24 pack {}
+ids minted 0, reused by geometry 0
+site 977b131abcc7, planet at_20k (header a190224745dc), l0 18636, ln 65
+lines by class: advanced 11, easy 16, intermediate 13, lift 7, river 18
+lift lines 7, run/link lines 40, rivers 18
+objects by kind: lift 7, place 23, run 12, seg 11 | children 36 | aliases 24 | unstable 0
+runn lines 29 in 12 runs, unnamed pieces 11
+places 23, props 0, crowds 0, instance rows bound 0
+worst line distance 0.68 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+977b131abcc7.doc.json    21545 bytes raw,   6117 gzip
+977b131abcc7.bind.json    1748 bytes raw,    751 gzip
+977b131abcc7.ids.json     8969 bytes raw,   1993 gzip
+OK

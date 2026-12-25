@@ -1,0 +1,16 @@
+fe090f211c05 in it_22k (header 97580610dd8f): 16 lines, l0 12189
+objects {'lift': 4, 'place': 5, 'seg': 10} aliases 1 pack {}
+ids minted 0, reused by geometry 0
+site fe090f211c05, planet it_22k (header 97580610dd8f), l0 12189, ln 16
+lines by class: easy 5, ground_lift 1, intermediate 5, lift 3, river 2
+lift lines 4, run/link lines 10, rivers 2
+objects by kind: lift 4, place 5, seg 10 | children 4 | aliases 1 | unstable 0
+runn lines 0 in 0 runs, unnamed pieces 10
+places 5, props 0, crowds 0, instance rows bound 0
+worst line distance 0.62 m, frame error 0.40 m
+hand lifts not matched: none
+hand places not baked: Lago Ampollino, Trepido Soprano
+fe090f211c05.doc.json     6796 bytes raw,   2427 gzip
+fe090f211c05.bind.json     881 bytes raw,    435 gzip
+fe090f211c05.ids.json     2254 bytes raw,    605 gzip
+OK

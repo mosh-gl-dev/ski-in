@@ -1,0 +1,16 @@
+dd5f134bc24f in at_20k (header a190224745dc): 74 lines, l0 18562
+objects {'lift': 14, 'place': 41, 'run': 9, 'seg': 18} aliases 46 pack {}
+ids minted 0, reused by geometry 0
+site dd5f134bc24f, planet at_20k (header a190224745dc), l0 18562, ln 74
+lines by class: advanced 1, easy 23, ground_lift 2, intermediate 13, lift 12, river 23
+lift lines 14, run/link lines 37, rivers 23
+objects by kind: lift 14, place 41, run 9, seg 18 | children 33 | aliases 46 | unstable 0
+runn lines 19 in 9 runs, unnamed pieces 18
+places 41, props 0, crowds 0, instance rows bound 0
+worst line distance 0.66 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+dd5f134bc24f.doc.json    28905 bytes raw,   8030 gzip
+dd5f134bc24f.bind.json    2600 bytes raw,    975 gzip
+dd5f134bc24f.ids.json    12091 bytes raw,   2668 gzip
+OK

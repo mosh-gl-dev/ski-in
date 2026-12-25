@@ -1,0 +1,16 @@
+43fd957deb81 in fr_22k (header 74316d1704b5): 530 lines, l0 9071
+objects {'crowd': 1, 'lift': 72, 'place': 282, 'prop': 1, 'run': 121, 'seg': 75} aliases 274 pack {}
+ids minted 0, reused by geometry 0
+site 43fd957deb81, planet fr_22k (header 74316d1704b5), l0 9071, ln 530
+lines by class: advanced 36, easy 131, ground_lift 107, intermediate 125, lift 70, link 6, other 7, river 48
+lift lines 177, run/link lines 305, rivers 48
+objects by kind: crowd 1, lift 72, place 282, prop 1, run 121, seg 75 | children 303 | aliases 274 | unstable 0
+runn lines 230 in 121 runs, unnamed pieces 75
+places 282, props 1, crowds 1, instance rows bound 1
+worst line distance 0.69 m, frame error 0.38 m
+hand lifts not matched: none
+hand places not baked: none
+43fd957deb81.doc.json   220412 bytes raw,  56777 gzip
+43fd957deb81.bind.json   16623 bytes raw,   5395 gzip
+43fd957deb81.ids.json    90668 bytes raw,  18619 gzip
+OK

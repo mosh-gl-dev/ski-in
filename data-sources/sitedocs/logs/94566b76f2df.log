@@ -1,0 +1,17 @@
+94566b76f2df in fr_22k (header 74316d1704b5): 157 lines, l0 15192
+objects {'lift': 21, 'place': 52, 'run': 53, 'seg': 24} aliases 40 pack {}
+ids minted 0, reused by geometry 0
+hand lifts not in the bake: Chamois
+site 94566b76f2df, planet fr_22k (header 74316d1704b5), l0 15192, ln 157
+lines by class: advanced 7, easy 60, ground_lift 6, intermediate 15, lift 15, link 1, other 5, river 48
+lift lines 21, run/link lines 88, rivers 48
+objects by kind: lift 21, place 52, run 53, seg 24 | children 85 | aliases 40 | unstable 0
+runn lines 64 in 53 runs, unnamed pieces 24
+places 52, props 0, crowds 0, instance rows bound 0
+worst line distance 0.67 m, frame error 0.26 m
+hand lifts not matched: Chamois
+hand places not baked: Croix du Nivolet, Dent de Rossanaz, Le Colombier, Saint-François-de-Sales
+94566b76f2df.doc.json    59697 bytes raw,  15676 gzip
+94566b76f2df.bind.json    4448 bytes raw,   1697 gzip
+94566b76f2df.ids.json    23582 bytes raw,   4973 gzip
+OK

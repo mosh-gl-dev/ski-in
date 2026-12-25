@@ -1,0 +1,16 @@
+2310afb58467 in it_22k (header 97580610dd8f): 67 lines, l0 11929
+objects {'lift': 5, 'place': 9, 'run': 10, 'seg': 1} aliases 9 pack {}
+ids minted 0, reused by geometry 0
+site 2310afb58467, planet it_22k (header 97580610dd8f), l0 11929, ln 67
+lines by class: advanced 1, easy 4, ground_lift 2, intermediate 7, lift 3, river 50
+lift lines 5, run/link lines 12, rivers 50
+objects by kind: lift 5, place 9, run 10, seg 1 | children 16 | aliases 9 | unstable 0
+runn lines 11 in 10 runs, unnamed pieces 1
+places 9, props 0, crowds 0, instance rows bound 0
+worst line distance 0.68 m, frame error 0.41 m
+hand lifts not matched: none
+hand places not baked: none
+2310afb58467.doc.json    11090 bytes raw,   3335 gzip
+2310afb58467.bind.json     996 bytes raw,    552 gzip
+2310afb58467.ids.json     3503 bytes raw,    833 gzip
+OK

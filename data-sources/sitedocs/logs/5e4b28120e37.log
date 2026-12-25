@@ -1,0 +1,16 @@
+5e4b28120e37 in at_20k (header a190224745dc): 300 lines, l0 11274
+objects {'lift': 35, 'place': 115, 'run': 70, 'seg': 60} aliases 145 pack {}
+ids minted 0, reused by geometry 0
+site 5e4b28120e37, planet at_20k (header a190224745dc), l0 11274, ln 300
+lines by class: advanced 15, easy 95, ground_lift 3, intermediate 59, lift 32, link 3, other 2, river 91
+lift lines 35, run/link lines 174, rivers 91
+objects by kind: lift 35, place 115, run 70, seg 60 | children 149 | aliases 145 | unstable 0
+runn lines 114 in 70 runs, unnamed pieces 60
+places 115, props 0, crowds 0, instance rows bound 0
+worst line distance 0.67 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+5e4b28120e37.doc.json   106654 bytes raw,  28247 gzip
+5e4b28120e37.bind.json    7779 bytes raw,   2567 gzip
+5e4b28120e37.ids.json    43289 bytes raw,   8789 gzip
+OK

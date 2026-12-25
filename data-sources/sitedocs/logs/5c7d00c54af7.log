@@ -1,0 +1,16 @@
+5c7d00c54af7 in at_20k (header a190224745dc): 17 lines, l0 21110
+objects {'place': 1, 'seg': 4} aliases 1 pack {}
+ids minted 0, reused by geometry 0
+site 5c7d00c54af7, planet at_20k (header a190224745dc), l0 21110, ln 17
+lines by class: other 4, river 13
+lift lines 0, run/link lines 4, rivers 13
+objects by kind: place 1, seg 4 | children 0 | aliases 1 | unstable 0
+runn lines 0 in 0 runs, unnamed pieces 4
+places 1, props 0, crowds 0, instance rows bound 0
+worst line distance 0.62 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+5c7d00c54af7.doc.json     1732 bytes raw,    766 gzip
+5c7d00c54af7.bind.json     529 bytes raw,    331 gzip
+5c7d00c54af7.ids.json      547 bytes raw,    247 gzip
+OK

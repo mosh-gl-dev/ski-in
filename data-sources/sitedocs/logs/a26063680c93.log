@@ -1,0 +1,17 @@
+a26063680c93 in at_20k (header a190224745dc): 204 lines, l0 13194
+objects {'lift': 31, 'place': 79, 'run': 47, 'seg': 47} aliases 87 pack {}
+ids minted 0, reused by geometry 0
+places without a source: Strub
+site a26063680c93, planet at_20k (header a190224745dc), l0 13194, ln 204
+lines by class: advanced 8, easy 63, ground_lift 2, intermediate 38, lift 29, link 2, other 10, river 52
+lift lines 31, run/link lines 121, rivers 52
+objects by kind: lift 31, place 79, run 47, seg 47 | children 105 | aliases 87 | unstable 1
+runn lines 74 in 47 runs, unnamed pieces 47
+places 79, props 0, crowds 0, instance rows bound 0
+worst line distance 0.68 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+a26063680c93.doc.json    77544 bytes raw,  20482 gzip
+a26063680c93.bind.json    5826 bytes raw,   1982 gzip
+a26063680c93.ids.json    31761 bytes raw,   6491 gzip
+OK

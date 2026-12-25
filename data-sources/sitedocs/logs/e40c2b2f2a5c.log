@@ -1,0 +1,17 @@
+e40c2b2f2a5c in fr_22k (header 74316d1704b5): 376 lines, l0 8695
+objects {'crowd': 1, 'lift': 69, 'place': 145, 'run': 113, 'seg': 106} aliases 145 pack {}
+ids minted 0, reused by geometry 0
+hand lifts not in the bake: TKD Crêtes
+site e40c2b2f2a5c, planet fr_22k (header 74316d1704b5), l0 8695, ln 376
+lines by class: advanced 21, easy 189, ground_lift 26, intermediate 57, lift 54, link 1, other 8, river 20
+lift lines 80, run/link lines 276, rivers 20
+objects by kind: crowd 1, lift 69, place 145, run 113, seg 106 | children 239 | aliases 145 | unstable 0
+runn lines 170 in 113 runs, unnamed pieces 106
+places 145, props 0, crowds 1, instance rows bound 0
+worst line distance 0.69 m, frame error 0.31 m
+hand lifts not matched: TKD Crêtes
+hand places not baked: none
+e40c2b2f2a5c.doc.json   184245 bytes raw,  49349 gzip
+e40c2b2f2a5c.bind.json   12163 bytes raw,   3982 gzip
+e40c2b2f2a5c.ids.json    69362 bytes raw,  14262 gzip
+OK

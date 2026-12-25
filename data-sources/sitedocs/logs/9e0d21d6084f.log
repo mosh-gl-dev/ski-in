@@ -1,0 +1,16 @@
+9e0d21d6084f in at_20k (header a190224745dc): 1062 lines, l0 4375
+objects {'lift': 140, 'place': 527, 'run': 221, 'seg': 148} aliases 629 pack {}
+ids minted 0, reused by geometry 4
+site 9e0d21d6084f, planet at_20k (header a190224745dc), l0 4375, ln 1062
+lines by class: advanced 42, easy 324, ground_lift 12, intermediate 244, lift 131, link 41, other 3, river 265
+lift lines 143, run/link lines 654, rivers 265
+objects by kind: lift 140, place 527, run 221, seg 148 | children 649 | aliases 629 | unstable 10
+runn lines 506 in 221 runs, unnamed pieces 148
+places 527, props 0, crowds 0, instance rows bound 0
+worst line distance 0.69 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+9e0d21d6084f.doc.json   438410 bytes raw, 112227 gzip
+9e0d21d6084f.bind.json   29561 bytes raw,   9215 gzip
+9e0d21d6084f.ids.json   187009 bytes raw,  36930 gzip
+OK

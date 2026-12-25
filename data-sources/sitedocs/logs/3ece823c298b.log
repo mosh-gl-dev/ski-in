@@ -1,0 +1,16 @@
+3ece823c298b in at_20k (header a190224745dc): 26 lines, l0 20913
+objects {'lift': 2, 'place': 11, 'seg': 5} aliases 11 pack {}
+ids minted 0, reused by geometry 0
+site 3ece823c298b, planet at_20k (header a190224745dc), l0 20913, ln 26
+lines by class: advanced 1, easy 2, intermediate 2, lift 2, river 19
+lift lines 2, run/link lines 5, rivers 19
+objects by kind: lift 2, place 11, seg 5 | children 2 | aliases 11 | unstable 0
+runn lines 0 in 0 runs, unnamed pieces 5
+places 11, props 0, crowds 0, instance rows bound 0
+worst line distance 0.57 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+3ece823c298b.doc.json     4498 bytes raw,   1437 gzip
+3ece823c298b.bind.json     883 bytes raw,    450 gzip
+3ece823c298b.ids.json     2101 bytes raw,    607 gzip
+OK

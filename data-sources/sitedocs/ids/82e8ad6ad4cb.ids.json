@@ -1,0 +1,19 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"lift:osm-w1164904848":{"keys":["osm:way/1164904848"],"kind":"lift","sig":[-1634,277,400,-61]},
+"lift:osm-w1164904848/sec.1":{"keys":["osm:way/1164904848"],"kind":"sec","sig":[-1634,277,400,-61]},
+"lift:osm-w1225293093":{"keys":["osm:way/1225293093"],"kind":"lift","sig":[-816,264,1704,187]},
+"lift:osm-w1225293093/sec.1":{"keys":["osm:way/1225293093"],"kind":"sec","sig":[-816,264,1704,187]},
+"lift:osm-w1527643503":{"keys":["osm:way/1527643503"],"kind":"lift","sig":[-1423,472,-816,264]},
+"lift:osm-w1527643503/sec.1":{"keys":["osm:way/1527643503"],"kind":"sec","sig":[-1423,472,-816,264]},
+"place:osm-n7967092101":{"keys":["name:bujakanisar 2806","osm:node/7967092101"],"kind":"place","sig":[1971,322]},
+"seg:osm-w1177070866":{"keys":["osm:way/1177070866"],"kind":"seg","sig":[1752,192,139,-54]},
+"seg:osm-w1177070867":{"keys":["osm:way/1177070867"],"kind":"seg","sig":[-61,-223,-1017,205]},
+"seg:osm-w1488777797":{"keys":["osm:way/1488777797"],"kind":"seg","sig":[458,-63,-1641,227]},
+"seg:osm-w560564622":{"keys":["osm:way/560564622"],"kind":"seg","sig":[-61,-223,139,-54]},
+"seg:osm-w560564625":{"keys":["osm:way/560564625"],"kind":"seg","sig":[525,285,184,58]}
+},
+"site":"82e8ad6ad4cb"
+}

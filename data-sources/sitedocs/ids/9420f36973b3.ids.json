@@ -1,0 +1,33 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"lift:osm-w211097050":{"keys":["osm:way/211097050"],"kind":"lift","sig":[585,-275,532,-109]},
+"lift:osm-w211097050/sec.1":{"keys":["osm:way/211097050"],"kind":"sec","sig":[585,-275,532,-109]},
+"lift:osm-w30093024":{"keys":["osm:way/30093024"],"kind":"lift","sig":[-110,284,-570,329]},
+"lift:osm-w30093024/sec.1":{"keys":["osm:way/30093024"],"kind":"sec","sig":[-110,284,-570,329]},
+"lift:sternstein-express":{"keys":["name:sternstein express","osm:way/91226821"],"kind":"lift","sig":[561,-346,-570,293]},
+"lift:sternstein-express/sec.1":{"keys":["osm:way/91226821"],"kind":"sec","sig":[561,-346,-570,293]},
+"place:osm-n240121481":{"keys":["name:oberstern","osm:node/240121481"],"kind":"place","sig":[262,-1742]},
+"place:osm-n268780483":{"keys":["name:sternstein 1125","osm:node/268780483"],"kind":"place","sig":[-718,371]},
+"place:osm-n795411521":{"keys":["name:silberhartschlag","osm:node/795411521"],"kind":"place","sig":[1194,374]},
+"place:osm-n795411561":{"keys":["name:affetschlag","osm:node/795411561"],"kind":"place","sig":[871,1123]},
+"place:osm-w126573754":{"keys":["name:sternsteinhof","osm:way/126573754"],"kind":"place","sig":[623,-304]},
+"place:osm-w98627484":{"keys":["name:waldschenke am sternstein","osm:way/98627484"],"kind":"place","sig":[-389,-1072]},
+"run:1":{"keys":["osm:way/57130539","runn:1"],"kind":"run"},
+"run:1/s01":{"keys":["osm:way/57130539"],"kind":"runseg","sig":[-589,305,594,-321]},
+"run:2":{"keys":["osm:way/211097053","runn:2"],"kind":"run"},
+"run:2/s01":{"keys":["osm:way/211097053"],"kind":"runseg","sig":[-512,324,-122,285]},
+"run:4":{"keys":["osm:way/57130541","runn:4"],"kind":"run"},
+"run:4/s01":{"keys":["osm:way/57130541"],"kind":"runseg","sig":[-253,127,598,-333]},
+"run:kinderland":{"keys":["osm:way/211097052","runn:kinderland"],"kind":"run"},
+"run:kinderland/s01":{"keys":["osm:way/211097052"],"kind":"runseg","sig":[532,-109,585,-275]},
+"seg:osm-w1138331754":{"keys":["osm:way/1138331754"],"kind":"seg","sig":[-508,335,-499,353]},
+"seg:osm-w1138331755":{"keys":["osm:way/1138331755"],"kind":"seg","sig":[-123,299,-70,329]},
+"seg:osm-w1138331756":{"keys":["osm:way/1138331756"],"kind":"seg","sig":[587,-285,585,-275]},
+"seg:osm-w1236115976":{"keys":["osm:way/1236115976"],"kind":"seg","sig":[590,-271,590,-285]},
+"seg:osm-w1236115977":{"keys":["osm:way/1236115977"],"kind":"seg","sig":[590,-285,585,-285]},
+"seg:osm-w57130533":{"keys":["osm:way/57130533"],"kind":"seg","sig":[-589,305,585,-358]}
+},
+"site":"9420f36973b3"
+}

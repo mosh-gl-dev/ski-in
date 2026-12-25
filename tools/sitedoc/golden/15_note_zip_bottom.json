@@ -1,0 +1,51 @@
+{
+ "about": "A note at the bottom of the zip line (its line runs top to bottom, so the bottom is the last point).",
+ "batch": {
+  "base_rev": 1,
+  "batch": "g-note",
+  "device": "golden",
+  "ops": [
+   {
+    "at": {
+     "ref": "lift:zip-1",
+     "where": "bottom"
+    },
+    "op": "note",
+    "text": "ticket office"
+   }
+  ],
+  "seq": 1,
+  "site": "3e67d6a45d39",
+  "t": 1798000000000,
+  "v": 1,
+  "via": "hand"
+ },
+ "ctx": {
+  "heading_deg": 0,
+  "profile": "phone",
+  "span_m": 600
+ },
+ "expect": {
+  "at_m": {
+   "tmp:note0": [
+    -3659,
+    5021
+   ]
+  },
+  "diff": {
+   "NEW": [
+    "tmp:note0"
+   ]
+  },
+  "objects": {
+   "tmp:note0": {
+    "kind": "note",
+    "text": "ticket office"
+   }
+  },
+  "ok": true,
+  "tol_m": 0
+ },
+ "name": "note_zip_bottom",
+ "site": "3e67d6a45d39"
+}

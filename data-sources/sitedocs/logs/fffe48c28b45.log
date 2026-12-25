@@ -1,0 +1,16 @@
+fffe48c28b45 in fr_22k (header 74316d1704b5): 224 lines, l0 10495
+objects {'lift': 34, 'place': 65, 'run': 93, 'seg': 40} aliases 89 pack {}
+ids minted 0, reused by geometry 0
+site fffe48c28b45, planet fr_22k (header 74316d1704b5), l0 10495, ln 224
+lines by class: advanced 13, easy 109, ground_lift 4, intermediate 51, lift 30, link 7, other 4, river 6
+lift lines 34, run/link lines 184, rivers 6
+objects by kind: lift 34, place 65, run 93, seg 40 | children 178 | aliases 89 | unstable 0
+runn lines 144 in 93 runs, unnamed pieces 40
+places 65, props 0, crowds 0, instance rows bound 0
+worst line distance 0.68 m, frame error 0.38 m
+hand lifts not matched: none
+hand places not baked: Fort du Télégraphe, Mont Thabor
+fffe48c28b45.doc.json   124121 bytes raw,  34330 gzip
+fffe48c28b45.bind.json    6406 bytes raw,   2318 gzip
+fffe48c28b45.ids.json    44448 bytes raw,   8954 gzip
+OK

@@ -1,0 +1,79 @@
+{
+ "about": "A crowd delete under an older personal batch: that op is an orphan, the rest of the batch applies.",
+ "crowd": [
+  {
+   "base_rev": 1,
+   "batch": "g-c-del",
+   "device": "server",
+   "ops": [
+    {
+     "id": "place:alpenhaus",
+     "op": "delete"
+    }
+   ],
+   "seq": 1,
+   "site": "3e67d6a45d39",
+   "t": 1798000000000,
+   "v": 1,
+   "via": "crowd"
+  }
+ ],
+ "ctx": {
+  "heading_deg": 0,
+  "profile": "phone",
+  "span_m": 600
+ },
+ "expect": {
+  "diff": {
+   "PROPS_LIVE": [
+    "lift:b2"
+   ]
+  },
+  "fold_only": true,
+  "objects": {
+   "lift:b2": {
+    "props.colour": "#d32f2f"
+   },
+   "place:alpenhaus": {
+    "deleted": true
+   }
+  },
+  "ok": true,
+  "orphans": [
+   {
+    "batch": "g-p-old",
+    "op": 0
+   }
+  ]
+ },
+ "history": [
+  {
+   "base_rev": 1,
+   "batch": "g-p-old",
+   "device": "golden",
+   "ops": [
+    {
+     "id": "place:alpenhaus",
+     "op": "set",
+     "props": {
+      "name": "Mine"
+     }
+    },
+    {
+     "id": "lift:b2",
+     "op": "set",
+     "props": {
+      "colour": "red"
+     }
+    }
+   ],
+   "seq": 1,
+   "site": "3e67d6a45d39",
+   "t": 1798000000000,
+   "v": 1,
+   "via": "hand"
+  }
+ ],
+ "name": "crowd_delete_under_personal",
+ "site": "3e67d6a45d39"
+}

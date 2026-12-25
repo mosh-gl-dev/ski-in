@@ -1,0 +1,17 @@
+d60d30054ade in fr_22k (header 74316d1704b5): 131 lines, l0 13064
+objects {'lift': 21, 'place': 25, 'run': 60, 'seg': 34} aliases 13 pack {}
+ids minted 0, reused by geometry 0
+hand lifts not in the bake: Chourum, Roche
+site d60d30054ade, planet fr_22k (header 74316d1704b5), l0 13064, ln 131
+lines by class: advanced 8, easy 68, ground_lift 6, intermediate 24, lift 18, other 7
+lift lines 24, run/link lines 107, rivers 0
+objects by kind: lift 21, place 25, run 60, seg 34 | children 94 | aliases 13 | unstable 0
+runn lines 73 in 60 runs, unnamed pieces 34
+places 25, props 0, crowds 0, instance rows bound 0
+worst line distance 0.67 m, frame error 0.30 m
+hand lifts not matched: Chourum, Roche
+hand places not baked: none
+d60d30054ade.doc.json    63002 bytes raw,  17248 gzip
+d60d30054ade.bind.json    3842 bytes raw,   1422 gzip
+d60d30054ade.ids.json    22469 bytes raw,   4491 gzip
+OK

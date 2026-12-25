@@ -1,0 +1,16 @@
+ce73e64a7e68 in at_20k (header a190224745dc): 18 lines, l0 20967
+objects {'lift': 3, 'place': 4, 'seg': 6} aliases 4 pack {}
+ids minted 0, reused by geometry 0
+site ce73e64a7e68, planet at_20k (header a190224745dc), l0 20967, ln 18
+lines by class: easy 6, lift 3, river 9
+lift lines 3, run/link lines 6, rivers 9
+objects by kind: lift 3, place 4, seg 6 | children 3 | aliases 4 | unstable 0
+runn lines 0 in 0 runs, unnamed pieces 6
+places 4, props 0, crowds 0, instance rows bound 0
+worst line distance 0.63 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+ce73e64a7e68.doc.json     3851 bytes raw,   1314 gzip
+ce73e64a7e68.bind.json     724 bytes raw,    393 gzip
+ce73e64a7e68.ids.json     1720 bytes raw,    514 gzip
+OK

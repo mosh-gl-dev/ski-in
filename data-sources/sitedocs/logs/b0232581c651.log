@@ -1,0 +1,16 @@
+b0232581c651 in it_22k (header 97580610dd8f): 26 lines, l0 11996
+objects {'lift': 3, 'place': 7, 'run': 11, 'seg': 5} aliases 5 pack {}
+ids minted 0, reused by geometry 0
+site b0232581c651, planet it_22k (header 97580610dd8f), l0 11996, ln 26
+lines by class: advanced 3, easy 8, intermediate 7, lift 3, river 5
+lift lines 3, run/link lines 18, rivers 5
+objects by kind: lift 3, place 7, run 11, seg 5 | children 16 | aliases 5 | unstable 0
+runn lines 13 in 11 runs, unnamed pieces 5
+places 7, props 0, crowds 0, instance rows bound 0
+worst line distance 0.67 m, frame error 0.43 m
+hand lifts not matched: none
+hand places not baked: Croce del Monte Catria, Monte Catria
+b0232581c651.doc.json    12228 bytes raw,   3806 gzip
+b0232581c651.bind.json     950 bytes raw,    508 gzip
+b0232581c651.ids.json     3974 bytes raw,    963 gzip
+OK

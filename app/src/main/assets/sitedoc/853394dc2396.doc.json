@@ -1,0 +1,33 @@
+{
+"aliases":{
+"place:fabei":"place:osm-n622125792",
+"place:fabei-1590":"place:osm-n622125792"
+},
+"base":{"planet":"it_22k","src":["planet:it_22k","openskimap:data-sources/sitedocs/src/853394dc2396.skimap.json","osm:data-sources/osm/sites/853394dc2396.pkl","hand:tools/reality/zum_zeri.json"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[44.385615,9.74858],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.33,"unit":"m"},
+"key":"zum_zeri",
+"objects":{
+"lift:cippo-15":{"he":"צ'יפו 15","kind":"lift","name":"Cippo 15","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:cippo-15/sec.1","line":[[213,274],[0,244],[-212,214],[-425,184]],"pylons":"baked","src":["osm:way/49049395","skimap:e0a97ef3f55dc1d5dc9f10369d12638364a4ed1e"]}],"src":["hand:reality/zum_zeri.json#lifts.Cippo 15","osm:way/49049395","skimap:e0a97ef3f55dc1d5dc9f10369d12638364a4ed1e"]},
+"lift:fabei":{"he":"פאביי","kind":"lift","name":"Fabei","props":{"lift_kind":"chair","seats":2,"state":"open"},"prov":{"lift_kind":"hand","seats":"hand"},"r":1,"sections":[{"id":"lift:fabei/sec.1","line":[[419,230],[291,197],[248,186],[205,174],[77,141],[-9,119],[-137,85],[-265,53],[-394,19]],"pylons":"baked","src":["osm:way/49049396","skimap:fee85c6b937b5dfa79ffed25c1e6cb27c16601e8"]}],"src":["hand:reality/zum_zeri.json#lifts.Fabei","osm:way/49049396","skimap:fee85c6b937b5dfa79ffed25c1e6cb27c16601e8"]},
+"lift:osm-w325060822":{"kind":"lift","props":{"lift_kind":"carpet","state":"open"},"r":1,"sections":[{"id":"lift:osm-w325060822/sec.1","line":[[249,345],[175,350]],"pylons":"baked","src":["osm:way/325060822","skimap:5c686ce0ccd4d2098001297a66edbbc035bc3d43"]}],"src":["osm:way/325060822","skimap:5c686ce0ccd4d2098001297a66edbbc035bc3d43"]},
+"place:cappella-votiva":{"at":[330,385],"he":"הקפלה של שני הקדושים","kind":"place","name":"Cappella votiva","props":{"place_kind":"landmark"},"r":1,"src":["hand:reality/zum_zeri.json#places.cappella-votiva"]},
+"place:osm-n622125792":{"at":[-407,-18],"kind":"place","name":"Fabei 1590","props":{"place_kind":"peak"},"r":1,"src":["osm:node/622125792"]},
+"place:passo-dei-due-santi":{"at":[335,331],"he":"פאסו דיי דואה סנטי","kind":"place","name":"Passo dei Due Santi","props":{"place_kind":"landmark"},"r":1,"src":["hand:reality/zum_zeri.json#places.passo-dei-due-santi"]},
+"place:zum-zeri":{"at":[280,332],"he":"צום צרי","kind":"place","name":"Zum Zeri","props":{"place_kind":"food"},"r":1,"src":["hand:reality/zum_zeri.json#places.zum-zeri"]},
+"seg:osm-w283650351":{"kind":"seg","line":[[-404,185],[-395,207],[-379,234],[-356,266],[-340,283],[-314,299],[-243,331],[-214,333],[-158,309],[-120,304],[-84,316],[-6,370],[15,379],[38,384],[85,389],[117,389],[219,373],[274,370]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/283650351","skimap:525aa9525aab25fca27f816914c465932545fc41"]},
+"seg:osm-w49049390":{"kind":"seg","line":[[-395,9],[-382,-36],[-378,-85],[-356,-118],[-342,-159],[-334,-171],[-312,-192],[-257,-237],[-206,-316],[-185,-340],[-142,-374],[-130,-380],[-119,-380],[-111,-375],[-105,-364],[-97,-319],[-86,-290],[-60,-241],[-35,-210],[-12,-189],[57,-135],[145,-99],[201,-70],[225,-51],[244,-26],[255,-5],[261,17],[262,48],[258,71],[240,114],[202,163]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/49049390","skimap:e8b52261c00447cf7c71c8226822173e640ac7f7"]},
+"seg:osm-w49049391":{"kind":"seg","line":[[-375,-56],[-357,-71],[-337,-82],[-285,-94],[-210,-118],[-171,-121],[-85,-115],[-63,-109],[3,-67],[37,-48],[141,-8],[186,6],[206,17],[217,27],[229,46],[231,75],[226,98],[208,140],[202,163]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/49049391","osm:way/49049667","skimap:be058e715ca3b53da377bffdb82dbf5f93427fe1"]},
+"seg:osm-w49049392":{"kind":"seg","line":[[-395,9],[-408,60],[-410,98],[-403,126],[-394,137],[-383,142],[-362,143],[-301,130],[-269,131],[-48,153],[157,182]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/49049392","skimap:c92407c0d824d46d06f584ee6fd146c0348d6f8f"]},
+"seg:osm-w49049394":{"kind":"seg","line":[[-404,185],[-376,150]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/49049394","skimap:0eb5a56c81da457cb03a488d87607aba62fcc7cc"]},
+"seg:osm-w49049661":{"kind":"seg","line":[[-247,133],[-211,162],[-184,178],[-147,190],[-101,198],[-46,203],[55,208],[82,201],[111,176]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/49049661","skimap:01a28b6c9f24295102dc16bfe83f369531825104"]},
+"seg:osm-w49049664":{"kind":"seg","line":[[75,213],[159,237],[203,258],[206,255],[203,239],[194,220],[175,193],[176,186],[205,190],[265,225],[303,234],[349,228],[407,202]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/49049664","osm:way/957148713","skimap:a61188e50286f6ff229dcdc51220855c004a5699"]},
+"seg:osm-w49049669":{"kind":"seg","line":[[40,28],[115,5],[137,3],[149,5],[158,13],[165,24],[184,99],[199,122],[217,133],[261,148],[311,169],[378,189],[425,216]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/49049669","osm:way/49049670","skimap:6328042f80cf6aa23512acba2b5670fe09d1e9bc"]},
+"seg:osm-w49050073":{"kind":"seg","line":[[-83,313],[-20,319],[131,320],[169,313],[203,295]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/49050073","skimap:0af41a0e9df3b17fd9b9faec3eccdd5772b9bee5"]},
+"seg:osm-w49050074":{"kind":"seg","line":[[-395,9],[-365,-11],[-336,-48],[-314,-69],[-294,-79],[-265,-77],[-213,-60],[-129,-33],[63,42],[174,118],[189,135],[202,163]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/49050074","skimap:e73babb34f1d8e2c837698cafd44dfc97a1f742a"]}
+},
+"rev":1,
+"site":"853394dc2396",
+"site_aliases":[],
+"title":{"en":"Zum Zeri","he":"צום צרי"}
+}

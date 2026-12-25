@@ -1,0 +1,16 @@
+5456c390f666 in it_22k (header 97580610dd8f): 37 lines, l0 12120
+objects {'lift': 3, 'place': 8, 'run': 5, 'seg': 4} aliases 3 pack {}
+ids minted 0, reused by geometry 0
+site 5456c390f666, planet it_22k (header 97580610dd8f), l0 12120, ln 37
+lines by class: easy 8, intermediate 3, lift 3, river 23
+lift lines 3, run/link lines 11, rivers 23
+objects by kind: lift 3, place 8, run 5, seg 4 | children 10 | aliases 3 | unstable 0
+runn lines 7 in 5 runs, unnamed pieces 4
+places 8, props 0, crowds 0, instance rows bound 0
+worst line distance 0.64 m, frame error 0.42 m
+hand lifts not matched: none
+hand places not baked: none
+5456c390f666.doc.json     8277 bytes raw,   2670 gzip
+5456c390f666.bind.json     930 bytes raw,    507 gzip
+5456c390f666.ids.json     2922 bytes raw,    749 gzip
+OK

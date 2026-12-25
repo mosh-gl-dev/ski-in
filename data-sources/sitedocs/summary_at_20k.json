@@ -1,0 +1,5262 @@
+{
+ "header_sha1": "a190224745dc6058f9937546cde116eefd8e0148",
+ "planet": "at_20k",
+ "sites": [
+  {
+   "aliases": 861,
+   "baked_only": 767,
+   "bound": 925,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "27423b30e5a2",
+   "ln": 1692,
+   "make_report": {
+    "places without a source": 4
+   },
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 157,
+    "place": 641,
+    "run": 280,
+    "seg": 223
+   },
+   "ok": true,
+   "secs": 3.3,
+   "site": "27423b30e5a2",
+   "sizes": {
+    "bind.json": [
+     37871,
+     11863
+    ],
+    "doc.json": [
+     507110,
+     133525
+    ],
+    "ids.json": [
+     204253,
+     42285
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "SkiWelt – Kitzbühel – St. Johann",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 590,
+   "baked_only": 504,
+   "bound": 972,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "d8dcbcc70f10",
+   "ln": 1476,
+   "make_report": {
+    "places without a source": 1
+   },
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 189,
+    "place": 556,
+    "run": 225,
+    "seg": 219
+   },
+   "ok": true,
+   "secs": 2.7,
+   "site": "d8dcbcc70f10",
+   "sizes": {
+    "bind.json": [
+     36497,
+     11005
+    ],
+    "doc.json": [
+     496196,
+     127559
+    ],
+    "ids.json": [
+     212402,
+     41691
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Zillertal (Arena – Mayrhofen – Hochzillertal – Hintertux)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 544,
+   "baked_only": 320,
+   "bound": 887,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "d9ddfcb4f8cc",
+   "ln": 1207,
+   "make_report": {
+    "places without a source": 1
+   },
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 144,
+    "place": 371,
+    "run": 371,
+    "seg": 180
+   },
+   "ok": true,
+   "secs": 2.4,
+   "site": "d9ddfcb4f8cc",
+   "sizes": {
+    "bind.json": [
+     31622,
+     9016
+    ],
+    "doc.json": [
+     462438,
+     111659
+    ],
+    "ids.json": [
+     201988,
+     35879
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Saalbach – Zell am See – Kaprun",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 629,
+   "baked_only": 265,
+   "bound": 797,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "9e0d21d6084f",
+   "ln": 1062,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 140,
+    "place": 527,
+    "run": 221,
+    "seg": 148
+   },
+   "ok": true,
+   "secs": 2.1,
+   "site": "9e0d21d6084f",
+   "sizes": {
+    "bind.json": [
+     29561,
+     9215
+    ],
+    "doc.json": [
+     438410,
+     112227
+    ],
+    "ids.json": [
+     187009,
+     36930
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Snow Space Salzburg – Gastein – Großarl",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 239,
+   "baked_only": 178,
+   "bound": 635,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "arlberg",
+   "ln": 813,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 92,
+    "place": 191,
+    "run": 220,
+    "seg": 87
+   },
+   "ok": true,
+   "secs": 1.1,
+   "site": "28e352089780",
+   "sizes": {
+    "bind.json": [
+     15962,
+     5323
+    ],
+    "doc.json": [
+     302155,
+     79836
+    ],
+    "ids.json": [
+     115077,
+     22864
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Ski Arlberg",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 309,
+   "baked_only": 197,
+   "bound": 531,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "e9ce45fe1404",
+   "ln": 728,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 82,
+    "place": 260,
+    "run": 181,
+    "seg": 103
+   },
+   "ok": true,
+   "secs": 1.1,
+   "site": "e9ce45fe1404",
+   "sizes": {
+    "bind.json": [
+     17290,
+     5531
+    ],
+    "doc.json": [
+     277589,
+     71115
+    ],
+    "ids.json": [
+     116469,
+     22617
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Serfaus-Fiss-Ladis – See – Kappl – Venet",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 233,
+   "baked_only": 108,
+   "bound": 473,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "cff2c8e54489",
+   "ln": 581,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 81,
+    "place": 153,
+    "run": 141,
+    "seg": 42
+   },
+   "ok": true,
+   "secs": 0.7,
+   "site": "cff2c8e54489",
+   "sizes": {
+    "bind.json": [
+     11868,
+     3959
+    ],
+    "doc.json": [
+     218504,
+     59275
+    ],
+    "ids.json": [
+     87425,
+     17329
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Sölden – Gurgl – Pitztal",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 230,
+   "baked_only": 227,
+   "bound": 481,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "3b3d243581c7",
+   "ln": 708,
+   "make_report": {
+    "places without a source": 2
+   },
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 68,
+    "place": 162,
+    "run": 144,
+    "seg": 106
+   },
+   "ok": true,
+   "secs": 0.9,
+   "site": "3b3d243581c7",
+   "sizes": {
+    "bind.json": [
+     13382,
+     4436
+    ],
+    "doc.json": [
+     222072,
+     60637
+    ],
+    "ids.json": [
+     87386,
+     17645
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Montafon (Silvretta – Golm – Gargellen – Kristberg)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 323,
+   "baked_only": 218,
+   "bound": 481,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "c4f3523df666",
+   "ln": 699,
+   "make_report": {
+    "places without a source": 3
+   },
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 81,
+    "place": 275,
+    "run": 104,
+    "seg": 182
+   },
+   "ok": true,
+   "secs": 0.9,
+   "site": "c4f3523df666",
+   "sizes": {
+    "bind.json": [
+     18760,
+     5688
+    ],
+    "doc.json": [
+     246436,
+     64783
+    ],
+    "ids.json": [
+     100850,
+     20315
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Schladming – Dachstein",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 724,
+   "baked_only": 297,
+   "bound": 496,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "558b67da3520",
+   "ln": 793,
+   "make_report": {
+    "places without a source": 1
+   },
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 100,
+    "place": 701,
+    "run": 146,
+    "seg": 177
+   },
+   "ok": true,
+   "secs": 1.6,
+   "site": "558b67da3520",
+   "sizes": {
+    "bind.json": [
+     32868,
+     9734
+    ],
+    "doc.json": [
+     327638,
+     77901
+    ],
+    "ids.json": [
+     154673,
+     31885
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Innsbruck – Stubai (Olympia SkiWorld)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 227,
+   "baked_only": 15,
+   "bound": 335,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.33,
+   "key": "ischgl",
+   "ln": 350,
+   "make_report": {
+    "pack lifts without a doc lift": 1
+   },
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "crowd": 3,
+    "lift": 45,
+    "place": 79,
+    "prop": 11,
+    "run": 85,
+    "seg": 74
+   },
+   "ok": true,
+   "secs": 0.5,
+   "site": "3e67d6a45d39",
+   "sizes": {
+    "bind.json": [
+     7989,
+     2715
+    ],
+    "doc.json": [
+     156222,
+     42620
+    ],
+    "ids.json": [
+     56460,
+     11288
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand",
+    "pack"
+   ],
+   "title": "Ischgl – Samnaun (Silvretta Arena)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 191,
+   "baked_only": 96,
+   "bound": 285,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "kleinwalsertal",
+   "ln": 381,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 42,
+    "place": 147,
+    "run": 98,
+    "seg": 81
+   },
+   "ok": true,
+   "secs": 0.6,
+   "site": "6c355d58c0b2",
+   "sizes": {
+    "bind.json": [
+     10134,
+     3217
+    ],
+    "doc.json": [
+     142054,
+     37192
+    ],
+    "ids.json": [
+     58496,
+     11834
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Kleinwalsertal – Fellhorn – Ifen – Diedamskopf",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 128,
+   "baked_only": 106,
+   "bound": 248,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "bad_kleinkirchheim",
+   "ln": 354,
+   "make_report": {
+    "places without a source": 1
+   },
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 45,
+    "place": 97,
+    "run": 75,
+    "seg": 89
+   },
+   "ok": true,
+   "secs": 0.4,
+   "site": "15ef98129689",
+   "sizes": {
+    "bind.json": [
+     8685,
+     2824
+    ],
+    "doc.json": [
+     120027,
+     32362
+    ],
+    "ids.json": [
+     47546,
+     9625
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Bad Kleinkirchheim – Turracher Höhe",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 103,
+   "baked_only": 138,
+   "bound": 292,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "damuels",
+   "ln": 430,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 38,
+    "place": 91,
+    "run": 59,
+    "seg": 89
+   },
+   "ok": true,
+   "secs": 0.4,
+   "site": "c40f8bfdaa1b",
+   "sizes": {
+    "bind.json": [
+     8403,
+     2881
+    ],
+    "doc.json": [
+     118916,
+     32749
+    ],
+    "ids.json": [
+     48522,
+     10069
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Damüls – Mellau – Faschina – Sonntag",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 145,
+   "baked_only": 91,
+   "bound": 209,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "katschberg",
+   "ln": 300,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 35,
+    "place": 115,
+    "run": 70,
+    "seg": 60
+   },
+   "ok": true,
+   "secs": 0.4,
+   "site": "5e4b28120e37",
+   "sizes": {
+    "bind.json": [
+     7779,
+     2567
+    ],
+    "doc.json": [
+     106654,
+     28247
+    ],
+    "ids.json": [
+     43289,
+     8789
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Katschberg – Speiereck – Fanningberg (Lungau)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 149,
+   "baked_only": 84,
+   "bound": 185,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "hochkoenig",
+   "ln": 269,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 35,
+    "place": 138,
+    "run": 41,
+    "seg": 31
+   },
+   "ok": true,
+   "secs": 0.4,
+   "site": "821564f944e0",
+   "sizes": {
+    "bind.json": [
+     7205,
+     2491
+    ],
+    "doc.json": [
+     107729,
+     29150
+    ],
+    "ids.json": [
+     45251,
+     9199
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Hochkönig – Arthurhaus",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 169,
+   "baked_only": 162,
+   "bound": 246,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "tiroler_zugspitz_arena",
+   "ln": 408,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 42,
+    "place": 143,
+    "run": 80,
+    "seg": 66
+   },
+   "ok": true,
+   "secs": 0.5,
+   "site": "1e72aceb2e07",
+   "sizes": {
+    "bind.json": [
+     9659,
+     3167
+    ],
+    "doc.json": [
+     125426,
+     32289
+    ],
+    "ids.json": [
+     52903,
+     10683
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Tiroler Zugspitz Arena – Reutte",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 198,
+   "baked_only": 213,
+   "bound": 222,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "ski_juwel_alpbachtal",
+   "ln": 435,
+   "make_report": {
+    "places without a source": 1
+   },
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 40,
+    "place": 145,
+    "run": 53,
+    "seg": 112
+   },
+   "ok": true,
+   "secs": 0.4,
+   "site": "cc7b7a2a08d2",
+   "sizes": {
+    "bind.json": [
+     10118,
+     3173
+    ],
+    "doc.json": [
+     112984,
+     29658
+    ],
+    "ids.json": [
+     47074,
+     9804
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Ski Juwel Alpbachtal – Wildschönau",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 89,
+   "baked_only": 14,
+   "bound": 281,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "obertauern",
+   "ln": 295,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 27,
+    "place": 52,
+    "run": 87,
+    "seg": 32
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "bd0f3cf3f37c",
+   "sizes": {
+    "bind.json": [
+     5116,
+     1854
+    ],
+    "doc.json": [
+     109752,
+     26634
+    ],
+    "ids.json": [
+     47217,
+     8626
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Obertauern",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 79,
+   "baked_only": 29,
+   "bound": 184,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "nassfeld",
+   "ln": 213,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 28,
+    "place": 41,
+    "run": 44,
+    "seg": 67
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "b59e914ca9aa",
+   "sizes": {
+    "bind.json": [
+     4780,
+     1542
+    ],
+    "doc.json": [
+     77611,
+     20632
+    ],
+    "ids.json": [
+     29383,
+     5891
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Nassfeld",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 87,
+   "baked_only": 52,
+   "bound": 152,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "steinplatte",
+   "ln": 204,
+   "make_report": {
+    "places without a source": 1
+   },
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 31,
+    "place": 79,
+    "run": 47,
+    "seg": 47
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "a26063680c93",
+   "sizes": {
+    "bind.json": [
+     5826,
+     1982
+    ],
+    "doc.json": [
+     77544,
+     20482
+    ],
+    "ids.json": [
+     31761,
+     6491
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Steinplatte – Winklmoosalm – Lofer",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 105,
+   "baked_only": 27,
+   "bound": 169,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "wildkogel_arena",
+   "ln": 196,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 21,
+    "place": 62,
+    "run": 31,
+    "seg": 54
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "714034573339",
+   "sizes": {
+    "bind.json": [
+     4743,
+     1596
+    ],
+    "doc.json": [
+     72682,
+     19438
+    ],
+    "ids.json": [
+     29351,
+     5860
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Wildkogel-Arena",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 50,
+   "baked_only": 94,
+   "bound": 114,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "brandnertal",
+   "ln": 208,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 16,
+    "place": 47,
+    "run": 32,
+    "seg": 38
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "3a462f3815c0",
+   "sizes": {
+    "bind.json": [
+     4062,
+     1472
+    ],
+    "doc.json": [
+     55297,
+     15543
+    ],
+    "ids.json": [
+     21199,
+     4474
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Brandnertal – Gurtis – Nenzing",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 174,
+   "baked_only": 78,
+   "bound": 146,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "dachstein_west",
+   "ln": 224,
+   "make_report": {
+    "places without a source": 2
+   },
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 38,
+    "place": 134,
+    "run": 49,
+    "seg": 30
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "ddc0a1f69a22",
+   "sizes": {
+    "bind.json": [
+     6988,
+     2258
+    ],
+    "doc.json": [
+     86556,
+     21506
+    ],
+    "ids.json": [
+     38316,
+     7750
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Dachstein West – Abtenau – Postalm",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 55,
+   "baked_only": 49,
+   "bound": 169,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "kuehtai",
+   "ln": 218,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 26,
+    "place": 49,
+    "run": 44,
+    "seg": 48
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "12f570b0b30a",
+   "sizes": {
+    "bind.json": [
+     4969,
+     1740
+    ],
+    "doc.json": [
+     71133,
+     18579
+    ],
+    "ids.json": [
+     29837,
+     5877
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Kühtai – Hochoetz",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 61,
+   "baked_only": 31,
+   "bound": 174,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "hinterstoder",
+   "ln": 205,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 38,
+    "place": 32,
+    "run": 34,
+    "seg": 56
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "aefe948135ca",
+   "sizes": {
+    "bind.json": [
+     4487,
+     1488
+    ],
+    "doc.json": [
+     67649,
+     17766
+    ],
+    "ids.json": [
+     28311,
+     5487
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Hinterstoder – Wurzeralm",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.66
+  },
+  {
+   "aliases": 61,
+   "baked_only": 54,
+   "bound": 113,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "grossglockner_resort_kal",
+   "ln": 167,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 16,
+    "place": 56,
+    "run": 31,
+    "seg": 36
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "6eec964375fe",
+   "sizes": {
+    "bind.json": [
+     4078,
+     1428
+    ],
+    "doc.json": [
+     54801,
+     14698
+    ],
+    "ids.json": [
+     22902,
+     4619
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Großglockner Resort Kals – Matrei",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 125,
+   "baked_only": 137,
+   "bound": 133,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "semmering",
+   "ln": 270,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 30,
+    "place": 95,
+    "run": 42,
+    "seg": 49
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "8e730b54356c",
+   "sizes": {
+    "bind.json": [
+     6490,
+     2159
+    ],
+    "doc.json": [
+     71001,
+     17971
+    ],
+    "ids.json": [
+     30982,
+     6519
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Semmering – Stuhleck – Wechsel",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 56,
+   "baked_only": 24,
+   "bound": 131,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "nauders",
+   "ln": 155,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 21,
+    "place": 35,
+    "run": 37,
+    "seg": 21
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "97de9f42b95d",
+   "sizes": {
+    "bind.json": [
+     3315,
+     1279
+    ],
+    "doc.json": [
+     54698,
+     14411
+    ],
+    "ids.json": [
+     22686,
+     4444
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Nauders",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 39,
+   "baked_only": 44,
+   "bound": 89,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "planneralm",
+   "ln": 133,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 14,
+    "place": 25,
+    "run": 34,
+    "seg": 32
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "580aff80fc28",
+   "sizes": {
+    "bind.json": [
+     3011,
+     1103
+    ],
+    "doc.json": [
+     41440,
+     11136
+    ],
+    "ids.json": [
+     15869,
+     3258
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Planneralm – Riesneralm",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 67,
+   "baked_only": 109,
+   "bound": 109,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "gerlitzen_alpe",
+   "ln": 218,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 20,
+    "place": 37,
+    "run": 38,
+    "seg": 46
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "8f43edf60492",
+   "sizes": {
+    "bind.json": [
+     4155,
+     1445
+    ],
+    "doc.json": [
+     48784,
+     12510
+    ],
+    "ids.json": [
+     19696,
+     3986
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Gerlitzen Alpe",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 88,
+   "baked_only": 95,
+   "bound": 133,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "tauplitz",
+   "ln": 228,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 19,
+    "place": 52,
+    "run": 29,
+    "seg": 58
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "d7b8c5eac45d",
+   "sizes": {
+    "bind.json": [
+     4582,
+     1565
+    ],
+    "doc.json": [
+     56228,
+     14791
+    ],
+    "ids.json": [
+     23826,
+     4943
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Tauplitz – Wörschachwald",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 26,
+   "baked_only": 50,
+   "bound": 84,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "kreischberg",
+   "ln": 134,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 11,
+    "place": 22,
+    "run": 33,
+    "seg": 22
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "03a23c5e61d8",
+   "sizes": {
+    "bind.json": [
+     2620,
+     1026
+    ],
+    "doc.json": [
+     36328,
+     9723
+    ],
+    "ids.json": [
+     14393,
+     2971
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Kreischberg",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 88,
+   "baked_only": 72,
+   "bound": 92,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "otscher",
+   "ln": 164,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 23,
+    "place": 67,
+    "run": 26,
+    "seg": 36
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "004010c4dc5c",
+   "sizes": {
+    "bind.json": [
+     4542,
+     1587
+    ],
+    "doc.json": [
+     50683,
+     13095
+    ],
+    "ids.json": [
+     21744,
+     4599
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Ötscher – Annaberg",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 25,
+   "baked_only": 20,
+   "bound": 71,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "hochzeiger",
+   "ln": 91,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 9,
+    "place": 17,
+    "run": 11,
+    "seg": 43
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "ca613268b8cb",
+   "sizes": {
+    "bind.json": [
+     2447,
+     868
+    ],
+    "doc.json": [
+     29280,
+     8688
+    ],
+    "ids.json": [
+     10640,
+     2329
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Hochzeiger",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 56,
+   "baked_only": 84,
+   "bound": 115,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "bregenzerwald",
+   "ln": 199,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 23,
+    "place": 49,
+    "run": 15,
+    "seg": 72
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "b66d0d66285f",
+   "sizes": {
+    "bind.json": [
+     5046,
+     1659
+    ],
+    "doc.json": [
+     48373,
+     12868
+    ],
+    "ids.json": [
+     20895,
+     4410
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Bregenzerwald (Schetteregg – Niedere – Hochhäderich)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 15,
+   "baked_only": 26,
+   "bound": 79,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "galtuer",
+   "ln": 105,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 10,
+    "place": 15,
+    "run": 25,
+    "seg": 30
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "be40e489e361",
+   "sizes": {
+    "bind.json": [
+     2352,
+     902
+    ],
+    "doc.json": [
+     32276,
+     9083
+    ],
+    "ids.json": [
+     12521,
+     2573
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Galtür – Bielerhöhe",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 103,
+   "baked_only": 69,
+   "bound": 86,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "achensee",
+   "ln": 155,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 21,
+    "place": 83,
+    "run": 22,
+    "seg": 26
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "a93ee1b08809",
+   "sizes": {
+    "bind.json": [
+     4551,
+     1535
+    ],
+    "doc.json": [
+     51372,
+     13290
+    ],
+    "ids.json": [
+     22621,
+     4787
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Achensee (Christlum – Rofan – Karwendel)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 75,
+   "baked_only": 236,
+   "bound": 106,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "boedele",
+   "ln": 342,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 21,
+    "place": 70,
+    "run": 12,
+    "seg": 63
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "37f44d4aa135",
+   "sizes": {
+    "bind.json": [
+     5744,
+     2031
+    ],
+    "doc.json": [
+     48526,
+     12675
+    ],
+    "ids.json": [
+     21627,
+     4531
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Bödele – Schuttannen – Ebnit",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 12,
+   "baked_only": 10,
+   "bound": 92,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "kaunertaler_gletscher",
+   "ln": 102,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 9,
+    "place": 7,
+    "run": 26,
+    "seg": 17
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "9392d7ac1af4",
+   "sizes": {
+    "bind.json": [
+     1805,
+     773
+    ],
+    "doc.json": [
+     31717,
+     8432
+    ],
+    "ids.json": [
+     12579,
+     2294
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Kaunertaler Gletscher",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 41,
+   "baked_only": 117,
+   "bound": 85,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "koralpe",
+   "ln": 202,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 19,
+    "place": 30,
+    "run": 25,
+    "seg": 34
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "911c30922475",
+   "sizes": {
+    "bind.json": [
+     3583,
+     1345
+    ],
+    "doc.json": [
+     37514,
+     9849
+    ],
+    "ids.json": [
+     16034,
+     3343
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Koralpe – Weinebene",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 102,
+   "baked_only": 84,
+   "bound": 57,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "lienz",
+   "ln": 141,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 9,
+    "place": 92,
+    "run": 21,
+    "seg": 12
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "1684df93e460",
+   "sizes": {
+    "bind.json": [
+     4117,
+     1475
+    ],
+    "doc.json": [
+     41560,
+     10700
+    ],
+    "ids.json": [
+     18860,
+     4206
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Lienz (Zettersfeld – Hochstein)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 67,
+   "baked_only": 85,
+   "bound": 55,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "sillian",
+   "ln": 140,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 9,
+    "place": 66,
+    "run": 9,
+    "seg": 21
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "63f4c48a0363",
+   "sizes": {
+    "bind.json": [
+     3467,
+     1210
+    ],
+    "doc.json": [
+     33990,
+     9200
+    ],
+    "ids.json": [
+     14620,
+     3164
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Sillian – Kartitsch",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.66
+  },
+  {
+   "aliases": 47,
+   "baked_only": 94,
+   "bound": 66,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "aflenz",
+   "ln": 160,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 14,
+    "place": 39,
+    "run": 3,
+    "seg": 45
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "15bec34994f5",
+   "sizes": {
+    "bind.json": [
+     3492,
+     1264
+    ],
+    "doc.json": [
+     32228,
+     8964
+    ],
+    "ids.json": [
+     13588,
+     3005
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Aflenz – Seeberg – Turnau",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 30,
+   "baked_only": 233,
+   "bound": 69,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "laterns",
+   "ln": 302,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 10,
+    "place": 18,
+    "run": 12,
+    "seg": 37
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "c975a2ef3480",
+   "sizes": {
+    "bind.json": [
+     3206,
+     1318
+    ],
+    "doc.json": [
+     27469,
+     8093
+    ],
+    "ids.json": [
+     10757,
+     2367
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Laterns – Übersaxen",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 91,
+   "baked_only": 64,
+   "bound": 55,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "tannheimer_tal",
+   "ln": 119,
+   "make_report": {
+    "places without a source": 1
+   },
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 15,
+    "place": 84,
+    "run": 7,
+    "seg": 21
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "4c4159ef9ed2",
+   "sizes": {
+    "bind.json": [
+     3994,
+     1430
+    ],
+    "doc.json": [
+     37650,
+     10056
+    ],
+    "ids.json": [
+     17226,
+     3855
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Tannheimer Tal",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.64
+  },
+  {
+   "aliases": 45,
+   "baked_only": 28,
+   "bound": 57,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "grossglockner_heiligenbl",
+   "ln": 85,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 11,
+    "place": 27,
+    "run": 14,
+    "seg": 13
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "71f803e8f00c",
+   "sizes": {
+    "bind.json": [
+     2009,
+     824
+    ],
+    "doc.json": [
+     28061,
+     8009
+    ],
+    "ids.json": [
+     11020,
+     2448
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Großglockner Heiligenblut",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.66
+  },
+  {
+   "aliases": 35,
+   "baked_only": 19,
+   "bound": 69,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "lachtal",
+   "ln": 88,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 10,
+    "place": 13,
+    "run": 22,
+    "seg": 26
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "9ed528d8df78",
+   "sizes": {
+    "bind.json": [
+     1992,
+     779
+    ],
+    "doc.json": [
+     27443,
+     7461
+    ],
+    "ids.json": [
+     10944,
+     2269
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Lachtal",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 16,
+   "baked_only": 10,
+   "bound": 43,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "goldeck",
+   "ln": 53,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 8,
+    "place": 14,
+    "run": 11,
+    "seg": 19
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "ee5c7a99d5b7",
+   "sizes": {
+    "bind.json": [
+     1711,
+     696
+    ],
+    "doc.json": [
+     20581,
+     6138
+    ],
+    "ids.json": [
+     7702,
+     1699
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Goldeck",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 25,
+   "baked_only": 16,
+   "bound": 55,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "moelltaler_gletscher",
+   "ln": 71,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 9,
+    "place": 7,
+    "run": 17,
+    "seg": 21
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "0aa7ab925a8b",
+   "sizes": {
+    "bind.json": [
+     1650,
+     665
+    ],
+    "doc.json": [
+     23413,
+     6704
+    ],
+    "ids.json": [
+     8558,
+     1821
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Mölltaler Gletscher",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.66
+  },
+  {
+   "aliases": 79,
+   "baked_only": 38,
+   "bound": 102,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "seefeld",
+   "ln": 140,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 45,
+    "place": 74,
+    "run": 12,
+    "seg": 32
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "bf0b0b3c8cc3",
+   "sizes": {
+    "bind.json": [
+     4946,
+     1659
+    ],
+    "doc.json": [
+     51697,
+     12652
+    ],
+    "ids.json": [
+     24646,
+     4896
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Seefeld",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 22,
+   "baked_only": 11,
+   "bound": 42,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "innerkrems",
+   "ln": 53,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 11,
+    "place": 17,
+    "run": 12,
+    "seg": 18
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "abc2aeb7c4e1",
+   "sizes": {
+    "bind.json": [
+     1957,
+     822
+    ],
+    "doc.json": [
+     22370,
+     6583
+    ],
+    "ids.json": [
+     8500,
+     1881
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Innerkrems",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 32,
+   "baked_only": 18,
+   "bound": 78,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "kasberg_gruenau",
+   "ln": 96,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 11,
+    "place": 10,
+    "run": 19,
+    "seg": 28
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "6f3dfb775905",
+   "sizes": {
+    "bind.json": [
+     1933,
+     750
+    ],
+    "doc.json": [
+     29170,
+     8076
+    ],
+    "ids.json": [
+     11477,
+     2369
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Kasberg Grünau - Almtal",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 46,
+   "baked_only": 23,
+   "bound": 51,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "rauris",
+   "ln": 74,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 14,
+    "place": 41,
+    "run": 9,
+    "seg": 18
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "dd5f134bc24f",
+   "sizes": {
+    "bind.json": [
+     2600,
+     975
+    ],
+    "doc.json": [
+     28905,
+     8030
+    ],
+    "ids.json": [
+     12091,
+     2668
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Rauris – Embach",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.66
+  },
+  {
+   "aliases": 24,
+   "baked_only": 18,
+   "bound": 47,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "st_jakob_im_defereggenta",
+   "ln": 65,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 7,
+    "place": 23,
+    "run": 12,
+    "seg": 11
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "977b131abcc7",
+   "sizes": {
+    "bind.json": [
+     1748,
+     751
+    ],
+    "doc.json": [
+     21545,
+     6117
+    ],
+    "ids.json": [
+     8969,
+     1993
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "St. Jakob im Defereggental (Brunnalm)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 31,
+   "baked_only": 26,
+   "bound": 47,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "loser_altaussee",
+   "ln": 73,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 9,
+    "place": 26,
+    "run": 16,
+    "seg": 19
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "679f531749ac",
+   "sizes": {
+    "bind.json": [
+     2159,
+     850
+    ],
+    "doc.json": [
+     23530,
+     6506
+    ],
+    "ids.json": [
+     9352,
+     2089
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Loser-Altaussee",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.63
+  },
+  {
+   "aliases": 45,
+   "baked_only": 49,
+   "bound": 62,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "mariazell",
+   "ln": 111,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 10,
+    "place": 43,
+    "run": 12,
+    "seg": 19
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "c02d9d1fe668",
+   "sizes": {
+    "bind.json": [
+     2744,
+     1081
+    ],
+    "doc.json": [
+     31122,
+     8390
+    ],
+    "ids.json": [
+     13612,
+     2896
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Mariazell – Gemeindealpe",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 42,
+   "baked_only": 15,
+   "bound": 38,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "werfenweng",
+   "ln": 53,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 8,
+    "place": 38,
+    "run": 13,
+    "seg": 5
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "e16bb8b4042d",
+   "sizes": {
+    "bind.json": [
+     2074,
+     834
+    ],
+    "doc.json": [
+     23962,
+     6579
+    ],
+    "ids.json": [
+     9888,
+     2167
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Werfenweng",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.62
+  },
+  {
+   "aliases": 34,
+   "baked_only": 4,
+   "bound": 58,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "hochkar",
+   "ln": 62,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 9,
+    "place": 13,
+    "run": 24,
+    "seg": 15
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "95c388ac0a49",
+   "sizes": {
+    "bind.json": [
+     1667,
+     680
+    ],
+    "doc.json": [
+     24958,
+     6723
+    ],
+    "ids.json": [
+     9458,
+     2001
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Hochkar",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.64
+  },
+  {
+   "aliases": 10,
+   "baked_only": 25,
+   "bound": 43,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "praebichl",
+   "ln": 68,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 8,
+    "place": 9,
+    "run": 12,
+    "seg": 15
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "16aca05f4148",
+   "sizes": {
+    "bind.json": [
+     1499,
+     689
+    ],
+    "doc.json": [
+     17839,
+     5254
+    ],
+    "ids.json": [
+     6961,
+     1573
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Präbichl",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 13,
+   "baked_only": 30,
+   "bound": 38,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "hochficht_boehmerwald",
+   "ln": 68,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 9,
+    "place": 8,
+    "run": 14,
+    "seg": 11
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "3df6f79f3b31",
+   "sizes": {
+    "bind.json": [
+     1458,
+     675
+    ],
+    "doc.json": [
+     18216,
+     5160
+    ],
+    "ids.json": [
+     6767,
+     1509
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Hochficht-Böhmerwald",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.65
+  },
+  {
+   "aliases": 28,
+   "baked_only": 30,
+   "bound": 42,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "bergeralm",
+   "ln": 72,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 7,
+    "place": 26,
+    "run": 10,
+    "seg": 17
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "5ca955ef2ebf",
+   "sizes": {
+    "bind.json": [
+     2036,
+     865
+    ],
+    "doc.json": [
+     20738,
+     6013
+    ],
+    "ids.json": [
+     8691,
+     2058
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Bergeralm",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 8,
+   "baked_only": 40,
+   "bound": 42,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "gaberl",
+   "ln": 82,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 8,
+    "place": 7,
+    "run": 13,
+    "seg": 18
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "69c4099bfec0",
+   "sizes": {
+    "bind.json": [
+     1595,
+     662
+    ],
+    "doc.json": [
+     17633,
+     4969
+    ],
+    "ids.json": [
+     6755,
+     1370
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Gaberl – Salzstiegl",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.66
+  },
+  {
+   "aliases": 29,
+   "baked_only": 23,
+   "bound": 35,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "hochkoessen",
+   "ln": 58,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 9,
+    "place": 19,
+    "run": 14,
+    "seg": 8
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "5d3ba8804fbe",
+   "sizes": {
+    "bind.json": [
+     1558,
+     676
+    ],
+    "doc.json": [
+     18587,
+     5131
+    ],
+    "ids.json": [
+     7405,
+     1626
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Hochkössen - Unterberghorn",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 15,
+   "baked_only": 25,
+   "bound": 39,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "klippitztoerl",
+   "ln": 64,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 6,
+    "place": 12,
+    "run": 14,
+    "seg": 5
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "3c650dc52ed6",
+   "sizes": {
+    "bind.json": [
+     1281,
+     609
+    ],
+    "doc.json": [
+     17665,
+     4877
+    ],
+    "ids.json": [
+     7169,
+     1512
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Klippitztörl",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 21,
+   "baked_only": 21,
+   "bound": 39,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "rossfeld",
+   "ln": 60,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 7,
+    "place": 18,
+    "run": 6,
+    "seg": 22
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "0cce0cada10f",
+   "sizes": {
+    "bind.json": [
+     1787,
+     739
+    ],
+    "doc.json": [
+     18360,
+     5279
+    ],
+    "ids.json": [
+     7400,
+     1686
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Rossfeld – Zinken (Dürrnberg)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 21,
+   "baked_only": 40,
+   "bound": 42,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "veitsch",
+   "ln": 82,
+   "make_report": {
+    "places without a source": 1
+   },
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 10,
+    "place": 14,
+    "run": 25
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "c00b8943e1bc",
+   "sizes": {
+    "bind.json": [
+     1547,
+     704
+    ],
+    "doc.json": [
+     21460,
+     5590
+    ],
+    "ids.json": [
+     8678,
+     1808
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Veitsch – Niederalpl",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.66
+  },
+  {
+   "aliases": 18,
+   "baked_only": 24,
+   "bound": 40,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "unterberg",
+   "ln": 64,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 8,
+    "place": 5,
+    "run": 10,
+    "seg": 19
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "a74b6791a004",
+   "sizes": {
+    "bind.json": [
+     1378,
+     582
+    ],
+    "doc.json": [
+     15907,
+     4744
+    ],
+    "ids.json": [
+     6044,
+     1343
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Unterberg – Rohr im Gebirge",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.66
+  },
+  {
+   "aliases": 10,
+   "baked_only": 15,
+   "bound": 41,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "weisssee_gletscherwelt",
+   "ln": 56,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 9,
+    "place": 7,
+    "run": 1,
+    "seg": 31
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "18bbce17e9dd",
+   "sizes": {
+    "bind.json": [
+     1672,
+     652
+    ],
+    "doc.json": [
+     15528,
+     4789
+    ],
+    "ids.json": [
+     6008,
+     1365
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Weißsee Gletscherwelt",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 19,
+   "baked_only": 22,
+   "bound": 37,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "grebenzen",
+   "ln": 59,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 7,
+    "place": 16,
+    "run": 9,
+    "seg": 19
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "73edfbcb3c3f",
+   "sizes": {
+    "bind.json": [
+     1693,
+     687
+    ],
+    "doc.json": [
+     16608,
+     4746
+    ],
+    "ids.json": [
+     6691,
+     1500
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Grebenzen",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.66
+  },
+  {
+   "aliases": 26,
+   "baked_only": 37,
+   "bound": 30,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "hochrindl",
+   "ln": 67,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 7,
+    "place": 16,
+    "run": 1,
+    "seg": 22
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "49ed81be8220",
+   "sizes": {
+    "bind.json": [
+     1631,
+     645
+    ],
+    "doc.json": [
+     13638,
+     4025
+    ],
+    "ids.json": [
+     5489,
+     1257
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Hochrindl",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 15,
+   "baked_only": 6,
+   "bound": 28,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "ankogel_mallnitz",
+   "ln": 34,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 6,
+    "place": 7,
+    "run": 11,
+    "seg": 1
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "a85aac006d5b",
+   "sizes": {
+    "bind.json": [
+     909,
+     477
+    ],
+    "doc.json": [
+     12733,
+     3660
+    ],
+    "ids.json": [
+     5155,
+     1153
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Ankogel Mallnitz",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.66
+  },
+  {
+   "aliases": 13,
+   "baked_only": 18,
+   "bound": 32,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "golzentipp_obertilliach",
+   "ln": 50,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 5,
+    "place": 11,
+    "run": 4,
+    "seg": 19
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "28453d86027a",
+   "sizes": {
+    "bind.json": [
+     1421,
+     612
+    ],
+    "doc.json": [
+     12854,
+     3892
+    ],
+    "ids.json": [
+     5281,
+     1232
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Golzentipp/Obertilliach",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 51,
+   "baked_only": 15,
+   "bound": 38,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "feuerkogel",
+   "ln": 53,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 9,
+    "place": 35,
+    "run": 7,
+    "seg": 19
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "61d982123589",
+   "sizes": {
+    "bind.json": [
+     2151,
+     816
+    ],
+    "doc.json": [
+     20716,
+     5504
+    ],
+    "ids.json": [
+     9183,
+     2157
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Feuerkogel",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 22,
+   "baked_only": 13,
+   "bound": 30,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "dreilaendereck",
+   "ln": 43,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 7,
+    "place": 15,
+    "run": 8,
+    "seg": 13
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "ddf4963c1de2",
+   "sizes": {
+    "bind.json": [
+     1428,
+     622
+    ],
+    "doc.json": [
+     14302,
+     4113
+    ],
+    "ids.json": [
+     5921,
+     1418
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Dreiländereck - Arnoldstein",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 10,
+   "baked_only": 18,
+   "bound": 20,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "petzen",
+   "ln": 38,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 5,
+    "place": 10,
+    "run": 1,
+    "seg": 14
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "8c1959d8c087",
+   "sizes": {
+    "bind.json": [
+     1213,
+     538
+    ],
+    "doc.json": [
+     9904,
+     3222
+    ],
+    "ids.json": [
+     3909,
+     973
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Petzen",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 37,
+   "baked_only": 45,
+   "bound": 19,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "lechtal",
+   "ln": 64,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 6,
+    "place": 36,
+    "run": 1,
+    "seg": 12
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "87c8e3cc5a3e",
+   "sizes": {
+    "bind.json": [
+     2003,
+     805
+    ],
+    "doc.json": [
+     15156,
+     4212
+    ],
+    "ids.json": [
+     6748,
+     1654
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Lechtal (Jöchelspitze – Holzgau)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 7,
+   "baked_only": 7,
+   "bound": 25,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "rieseralm",
+   "ln": 32,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 5,
+    "place": 6,
+    "run": 10,
+    "seg": 8
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "f90388e0a551",
+   "sizes": {
+    "bind.json": [
+     1002,
+     468
+    ],
+    "doc.json": [
+     10197,
+     2879
+    ],
+    "ids.json": [
+     4084,
+     905
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Rieseralm",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.63
+  },
+  {
+   "aliases": 9,
+   "baked_only": 31,
+   "bound": 9,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "flattnitz",
+   "ln": 40,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 2,
+    "place": 9,
+    "run": 1,
+    "seg": 6
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "4dda315571de",
+   "sizes": {
+    "bind.json": [
+     926,
+     481
+    ],
+    "doc.json": [
+     5636,
+     1943
+    ],
+    "ids.json": [
+     2211,
+     631
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Flattnitz",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.65
+  },
+  {
+   "aliases": 37,
+   "baked_only": 18,
+   "bound": 20,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "hohentauern",
+   "ln": 38,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 5,
+    "place": 25,
+    "run": 9
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "d5c095ab5fab",
+   "sizes": {
+    "bind.json": [
+     1318,
+     560
+    ],
+    "doc.json": [
+     13335,
+     3498
+    ],
+    "ids.json": [
+     5886,
+     1346
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Hohentauern",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.64
+  },
+  {
+   "aliases": 49,
+   "baked_only": 42,
+   "bound": 24,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "weissensee",
+   "ln": 66,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 9,
+    "place": 37,
+    "run": 7,
+    "seg": 8
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "5e464c2c43ba",
+   "sizes": {
+    "bind.json": [
+     2002,
+     801
+    ],
+    "doc.json": [
+     17446,
+     4693
+    ],
+    "ids.json": [
+     7937,
+     1947
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Weissensee – Gitschtal",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.66
+  },
+  {
+   "aliases": 4,
+   "baked_only": 16,
+   "bound": 21,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "koenigsberg",
+   "ln": 37,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 5,
+    "place": 4,
+    "seg": 16
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "26afa1fc27bb",
+   "sizes": {
+    "bind.json": [
+     1047,
+     454
+    ],
+    "doc.json": [
+     7267,
+     2309
+    ],
+    "ids.json": [
+     2944,
+     678
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Königsberg - Hollenstein",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 21,
+   "baked_only": 22,
+   "bound": 20,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "hoch_imst",
+   "ln": 42,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 4,
+    "place": 20,
+    "run": 4,
+    "seg": 6
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "9c8e17e8c928",
+   "sizes": {
+    "bind.json": [
+     1300,
+     615
+    ],
+    "doc.json": [
+     11514,
+     3497
+    ],
+    "ids.json": [
+     4976,
+     1266
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Hoch-Imst",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.62
+  },
+  {
+   "aliases": 24,
+   "baked_only": 113,
+   "bound": 18,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "st_jakob_im_walde",
+   "ln": 131,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 7,
+    "place": 22,
+    "seg": 11
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "1b2a538b7b39",
+   "sizes": {
+    "bind.json": [
+     1809,
+     810
+    ],
+    "doc.json": [
+     11382,
+     3363
+    ],
+    "ids.json": [
+     5110,
+     1277
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "St. Jakob im Walde – Strallegg – Hauereck",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 9,
+   "baked_only": 17,
+   "bound": 16,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "puchberg_am_schneeberg",
+   "ln": 33,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 2,
+    "place": 9,
+    "run": 5,
+    "seg": 7
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "6489d3f8e72b",
+   "sizes": {
+    "bind.json": [
+     1009,
+     500
+    ],
+    "doc.json": [
+     8111,
+     2575
+    ],
+    "ids.json": [
+     3230,
+     850
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Puchberg am Schneeberg (Puchis Welt)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.64
+  },
+  {
+   "aliases": 16,
+   "baked_only": 33,
+   "bound": 18,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "simonhoehe",
+   "ln": 51,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 8,
+    "place": 14,
+    "run": 6,
+    "seg": 2
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "05238450206e",
+   "sizes": {
+    "bind.json": [
+     1223,
+     592
+    ],
+    "doc.json": [
+     10459,
+     2893
+    ],
+    "ids.json": [
+     4703,
+     1093
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Simonhöhe",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 6,
+   "baked_only": 27,
+   "bound": 15,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "gaaler_lifte",
+   "ln": 42,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 3,
+    "place": 6,
+    "run": 6,
+    "seg": 1
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "259d4ea15302",
+   "sizes": {
+    "bind.json": [
+     802,
+     463
+    ],
+    "doc.json": [
+     7153,
+     2249
+    ],
+    "ids.json": [
+     2901,
+     745
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Gaaler Lifte",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 16,
+   "baked_only": 21,
+   "bound": 15,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "zahmer_kaiser",
+   "ln": 36,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 1,
+    "place": 16,
+    "seg": 14
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "a77be16aed30",
+   "sizes": {
+    "bind.json": [
+     1256,
+     540
+    ],
+    "doc.json": [
+     7560,
+     2289
+    ],
+    "ids.json": [
+     3341,
+     873
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Zahmer Kaiser",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.65
+  },
+  {
+   "aliases": 4,
+   "baked_only": 3,
+   "bound": 21,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "embergeralm",
+   "ln": 24,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 5,
+    "place": 3,
+    "run": 1,
+    "seg": 15
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "39c606bbda9a",
+   "sizes": {
+    "bind.json": [
+     1007,
+     451
+    ],
+    "doc.json": [
+     6957,
+     2122
+    ],
+    "ids.json": [
+     3056,
+     724
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Embergeralm",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.64
+  },
+  {
+   "aliases": 25,
+   "baked_only": 13,
+   "bound": 9,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "vorhegg",
+   "ln": 22,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 3,
+    "place": 25,
+    "run": 3
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "d45a72ab8a38",
+   "sizes": {
+    "bind.json": [
+     1221,
+     556
+    ],
+    "doc.json": [
+     9196,
+     2670
+    ],
+    "ids.json": [
+     4424,
+     1177
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Vorhegg",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.65
+  },
+  {
+   "aliases": 4,
+   "baked_only": 7,
+   "bound": 12,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "aichelberglifte_karlstif",
+   "ln": 19,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 2,
+    "place": 4,
+    "seg": 10
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "6d057016c408",
+   "sizes": {
+    "bind.json": [
+     792,
+     420
+    ],
+    "doc.json": [
+     4577,
+     1605
+    ],
+    "ids.json": [
+     1836,
+     538
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Aichelberglifte Karlstift",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 7,
+   "baked_only": 8,
+   "bound": 13,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "sternsteinlifte",
+   "ln": 21,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 3,
+    "place": 6,
+    "run": 4,
+    "seg": 6
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "9420f36973b3",
+   "sizes": {
+    "bind.json": [
+     849,
+     444
+    ],
+    "doc.json": [
+     6105,
+     1924
+    ],
+    "ids.json": [
+     2516,
+     660
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Sternsteinlifte",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.65
+  },
+  {
+   "aliases": 20,
+   "baked_only": 11,
+   "bound": 10,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "goldegger_buchberg",
+   "ln": 21,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 3,
+    "place": 18,
+    "run": 4
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "815471118516",
+   "sizes": {
+    "bind.json": [
+     1041,
+     502
+    ],
+    "doc.json": [
+     8137,
+     2335
+    ],
+    "ids.json": [
+     3693,
+     976
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Goldegger Buchberg",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 4,
+   "baked_only": 13,
+   "bound": 14,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "teichalm_lifte",
+   "ln": 27,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 4,
+    "place": 4,
+    "run": 4,
+    "seg": 6
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "cfa1e693c513",
+   "sizes": {
+    "bind.json": [
+     845,
+     454
+    ],
+    "doc.json": [
+     5894,
+     1837
+    ],
+    "ids.json": [
+     2539,
+     658
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Teichalm Lifte",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 7,
+   "baked_only": 6,
+   "bound": 18,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "hochlecken",
+   "ln": 24,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 5,
+    "place": 5,
+    "run": 4,
+    "seg": 5
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "2f92aaa4ceeb",
+   "sizes": {
+    "bind.json": [
+     856,
+     466
+    ],
+    "doc.json": [
+     7484,
+     2269
+    ],
+    "ids.json": [
+     3264,
+     830
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Hochlecken",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.59
+  },
+  {
+   "aliases": 6,
+   "baked_only": 25,
+   "bound": 9,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "hagenberg",
+   "ln": 34,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 2,
+    "place": 6,
+    "seg": 7
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "e1411dbd6533",
+   "sizes": {
+    "bind.json": [
+     832,
+     440
+    ],
+    "doc.json": [
+     4197,
+     1447
+    ],
+    "ids.json": [
+     1796,
+     522
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Hagenberg",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.59
+  },
+  {
+   "aliases": 4,
+   "baked_only": 12,
+   "bound": 10,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "sonnberglifte_wald_am_sc",
+   "ln": 22,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 3,
+    "place": 3,
+    "seg": 7
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "d5292be13d28",
+   "sizes": {
+    "bind.json": [
+     751,
+     386
+    ],
+    "doc.json": [
+     4242,
+     1474
+    ],
+    "ids.json": [
+     1738,
+     472
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Sonnberglifte Wald am Schoberpass",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.57
+  },
+  {
+   "aliases": 3,
+   "baked_only": 5,
+   "bound": 16,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "kaiserau",
+   "ln": 21,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 5,
+    "place": 3,
+    "seg": 11
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "fff28bdf7555",
+   "sizes": {
+    "bind.json": [
+     874,
+     429
+    ],
+    "doc.json": [
+     5883,
+     1877
+    ],
+    "ids.json": [
+     2461,
+     628
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Kaiserau",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.66
+  },
+  {
+   "aliases": 7,
+   "baked_only": 15,
+   "bound": 9,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "hinterthiersee",
+   "ln": 24,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 2,
+    "place": 6,
+    "run": 1,
+    "seg": 6
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "a55972a5a244",
+   "sizes": {
+    "bind.json": [
+     794,
+     433
+    ],
+    "doc.json": [
+     4452,
+     1539
+    ],
+    "ids.json": [
+     1871,
+     555
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Hinterthiersee – Tirolina",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.61
+  },
+  {
+   "aliases": 12,
+   "baked_only": 6,
+   "bound": 5,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "viehberg",
+   "ln": 11,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 2,
+    "place": 11,
+    "run": 3
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "6e2025baf511",
+   "sizes": {
+    "bind.json": [
+     774,
+     420
+    ],
+    "doc.json": [
+     4762,
+     1485
+    ],
+    "ids.json": [
+     2186,
+     659
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Viehberg",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.65
+  },
+  {
+   "aliases": 8,
+   "baked_only": 3,
+   "bound": 10,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "forsteralm",
+   "ln": 13,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 3,
+    "place": 5,
+    "run": 4,
+    "seg": 2
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "0aa99e933059",
+   "sizes": {
+    "bind.json": [
+     695,
+     412
+    ],
+    "doc.json": [
+     4998,
+     1575
+    ],
+    "ids.json": [
+     2189,
+     649
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Forsteralm",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.57
+  },
+  {
+   "aliases": 11,
+   "baked_only": 19,
+   "bound": 7,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "skilifte_praegraten_am_g",
+   "ln": 26,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 2,
+    "place": 11,
+    "seg": 5
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "3ece823c298b",
+   "sizes": {
+    "bind.json": [
+     883,
+     450
+    ],
+    "doc.json": [
+     4498,
+     1437
+    ],
+    "ids.json": [
+     2101,
+     607
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Skilifte Prägraten am Großvenediger",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.57
+  },
+  {
+   "aliases": 4,
+   "baked_only": 0,
+   "bound": 7,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "skilift_eberschwang",
+   "ln": 7,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 2,
+    "place": 3,
+    "run": 3,
+    "seg": 1
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "099f4044b044",
+   "sizes": {
+    "bind.json": [
+     582,
+     365
+    ],
+    "doc.json": [
+     3606,
+     1224
+    ],
+    "ids.json": [
+     1541,
+     482
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Skilift Eberschwang",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 7,
+   "baked_only": 16,
+   "bound": 5,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "scheidegg",
+   "ln": 21,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 2,
+    "place": 7,
+    "seg": 3
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "588a509eeda9",
+   "sizes": {
+    "bind.json": [
+     732,
+     406
+    ],
+    "doc.json": [
+     3414,
+     1190
+    ],
+    "ids.json": [
+     1541,
+     489
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Scheidegg",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.59
+  },
+  {
+   "aliases": 4,
+   "baked_only": 9,
+   "bound": 9,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "bodental",
+   "ln": 18,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 3,
+    "place": 4,
+    "seg": 6
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "ce73e64a7e68",
+   "sizes": {
+    "bind.json": [
+     724,
+     393
+    ],
+    "doc.json": [
+     3851,
+     1314
+    ],
+    "ids.json": [
+     1720,
+     514
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Bodental",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.63
+  },
+  {
+   "aliases": 17,
+   "baked_only": 11,
+   "bound": 6,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "niederthai",
+   "ln": 17,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 2,
+    "place": 16,
+    "seg": 4
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "fab97c010fae",
+   "sizes": {
+    "bind.json": [
+     980,
+     474
+    ],
+    "doc.json": [
+     5331,
+     1605
+    ],
+    "ids.json": [
+     2598,
+     735
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Niederthai",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.61
+  },
+  {
+   "aliases": 10,
+   "baked_only": 20,
+   "bound": 6,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "skilifte_stanzach",
+   "ln": 26,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 3,
+    "place": 9,
+    "seg": 3
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "0dec3224137b",
+   "sizes": {
+    "bind.json": [
+     816,
+     450
+    ],
+    "doc.json": [
+     4192,
+     1366
+    ],
+    "ids.json": [
+     1983,
+     596
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Skilifte Stanzach",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.58
+  },
+  {
+   "aliases": 3,
+   "baked_only": 6,
+   "bound": 7,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "arralifte_harmanschlag",
+   "ln": 13,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 2,
+    "place": 3,
+    "seg": 5
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "06eb8ae48f4c",
+   "sizes": {
+    "bind.json": [
+     638,
+     363
+    ],
+    "doc.json": [
+     2855,
+     1022
+    ],
+    "ids.json": [
+     1243,
+     387
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Arralifte Harmanschlag",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.53
+  },
+  {
+   "aliases": 6,
+   "baked_only": 16,
+   "bound": 4,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "gaissau_hintersee",
+   "ln": 20,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "place": 6,
+    "run": 3,
+    "seg": 1
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "12642f99af57",
+   "sizes": {
+    "bind.json": [
+     634,
+     389
+    ],
+    "doc.json": [
+     3321,
+     1163
+    ],
+    "ids.json": [
+     1392,
+     489
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Gaißau -Hintersee",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 8,
+   "baked_only": 9,
+   "bound": 3,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "gruenberglift_navis",
+   "ln": 12,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 1,
+    "place": 8,
+    "seg": 2
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "1496e0a4f6be",
+   "sizes": {
+    "bind.json": [
+     682,
+     389
+    ],
+    "doc.json": [
+     2959,
+     1047
+    ],
+    "ids.json": [
+     1357,
+     465
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Grünberglift Navis",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.54
+  },
+  {
+   "aliases": 8,
+   "baked_only": 18,
+   "bound": 3,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "skilift_compedal",
+   "ln": 21,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 2,
+    "place": 8,
+    "seg": 1
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "02cb7c8efa9e",
+   "sizes": {
+    "bind.json": [
+     694,
+     404
+    ],
+    "doc.json": [
+     3101,
+     1080
+    ],
+    "ids.json": [
+     1421,
+     470
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Skilift Compedal",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.52
+  },
+  {
+   "aliases": 8,
+   "baked_only": 8,
+   "bound": 8,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "kirchschlag",
+   "ln": 16,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 4,
+    "place": 7,
+    "seg": 4
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "fbebfabd0ad7",
+   "sizes": {
+    "bind.json": [
+     758,
+     414
+    ],
+    "doc.json": [
+     4264,
+     1386
+    ],
+    "ids.json": [
+     1976,
+     576
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Kirchschlag",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.64
+  },
+  {
+   "aliases": 1,
+   "baked_only": 13,
+   "bound": 4,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "preggrabenhoehe",
+   "ln": 17,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "place": 1,
+    "seg": 4
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "5c7d00c54af7",
+   "sizes": {
+    "bind.json": [
+     529,
+     331
+    ],
+    "doc.json": [
+     1732,
+     766
+    ],
+    "ids.json": [
+     547,
+     247
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Preggrabenhöhe",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.62
+  },
+  {
+   "aliases": 7,
+   "baked_only": 24,
+   "bound": 2,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "schilift_obdach",
+   "ln": 26,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 1,
+    "place": 7,
+    "seg": 1
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "44b862d62fe6",
+   "sizes": {
+    "bind.json": [
+     666,
+     402
+    ],
+    "doc.json": [
+     2603,
+     1010
+    ],
+    "ids.json": [
+     1173,
+     453
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Schilift Obdach",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.61
+  }
+ ]
+}

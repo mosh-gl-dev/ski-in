@@ -1,0 +1,43 @@
+{
+"aliases":{
+"place:bichl":"place:osm-n240047176",
+"place:feldner":"place:osm-n2028127931",
+"place:ferienhaus-tirol":"place:osm-w125145070",
+"place:gasthaus-grossvenediger":"place:osm-w77517270",
+"place:gries":"place:osm-n1717633494",
+"place:gries-cafe":"place:osm-n13442091720",
+"place:neueck":"place:osm-w78025092",
+"place:oberbichl":"place:osm-n2028156710",
+"place:pizzeria-petro":"place:osm-w77860317",
+"place:pragraten":"place:osm-n240039472",
+"place:wallhorn":"place:osm-n240099078"
+},
+"base":{"planet":"at_20k","src":["planet:at_20k","openskimap:data-sources/sitedocs/src/3ece823c298b.skimap.json","osm:data-sources/osm/sites/3ece823c298b.pkl"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[47.0183,12.3668],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.16,"unit":"m"},
+"key":"skilifte_praegraten_am_g",
+"objects":{
+"lift:bichllift":{"kind":"lift","name":"Bichllift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:bichllift/sec.1","line":[[191,-204],[-9,-120],[-209,-36],[-289,-2]],"pylons":"baked","src":["osm:way/655454126","skimap:88d91d801574693e29968606de6e5eb1b038979a"]}],"src":["osm:way/655454126","skimap:88d91d801574693e29968606de6e5eb1b038979a"]},
+"lift:pragratenlift":{"kind":"lift","name":"Prägratenlift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:pragratenlift/sec.1","line":[[289,-221],[191,-71],[93,79],[-5,229]],"pylons":"baked","src":["osm:way/683411075","skimap:0356dc17ef56542d34479e34af81c1423d99a5d9"]}],"src":["osm:way/683411075","skimap:0356dc17ef56542d34479e34af81c1423d99a5d9"]},
+"place:osm-n13442091720":{"at":[37,-394],"kind":"place","name":"Gries Café","props":{"place_kind":"food"},"r":1,"src":["osm:node/13442091720"]},
+"place:osm-n1717633494":{"at":[88,-443],"kind":"place","name":"Gries","props":{"place_kind":"village"},"r":1,"src":["osm:node/1717633494"]},
+"place:osm-n2028127931":{"at":[-1448,-132],"kind":"place","name":"Feldner","props":{"place_kind":"village"},"r":1,"src":["osm:node/2028127931"]},
+"place:osm-n2028156710":{"at":[-384,280],"kind":"place","name":"Oberbichl","props":{"place_kind":"village"},"r":1,"src":["osm:node/2028156710"]},
+"place:osm-n240039472":{"at":[1281,-155],"kind":"place","name":"Prägraten","props":{"place_kind":"village"},"r":1,"src":["osm:node/240039472"]},
+"place:osm-n240047176":{"at":[-368,103],"kind":"place","name":"Bichl","props":{"place_kind":"village"},"r":1,"src":["osm:node/240047176"]},
+"place:osm-n240099078":{"at":[1690,-37],"kind":"place","name":"Wallhorn","props":{"place_kind":"village"},"r":1,"src":["osm:node/240099078"]},
+"place:osm-w125145070":{"at":[575,-197],"kind":"place","name":"Ferienhaus Tirol","props":{"place_kind":"food"},"r":1,"src":["osm:way/125145070"]},
+"place:osm-w77517270":{"at":[1119,-189],"kind":"place","name":"Gasthaus Großvenediger","props":{"place_kind":"food"},"r":1,"src":["osm:way/77517270"]},
+"place:osm-w77860317":{"at":[385,-216],"kind":"place","name":"Pizzeria Petro","props":{"place_kind":"food"},"r":1,"src":["osm:way/77860317"]},
+"place:osm-w78025092":{"at":[616,-125],"kind":"place","name":"Neueck","props":{"place_kind":"food"},"r":1,"src":["osm:way/78025092"]},
+"seg:osm-w772462544":{"kind":"seg","line":[[-5,229],[-21,194],[-7,151],[221,-183],[249,-217],[289,-221]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/772462544","skimap:c43c2b9b020b3de818c4c2163f98204a1ecbab1c"]},
+"seg:osm-w772462545":{"kind":"seg","line":[[-289,-2],[-245,-7],[-222,26],[-200,65],[-174,99],[-152,134],[-108,140],[-66,129],[0,72],[76,28]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/772462545","skimap:19c3d0298d4cd726bcc165cf4b9c906b6431be86"]},
+"seg:osm-w772462546":{"kind":"seg","line":[[213,-171],[212,-195],[191,-204]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/772462546","skimap:bf56c5fd742f2d5eabe2c85c810f6fa9714df26c"]},
+"seg:osm-w772462547":{"kind":"seg","line":[[-241,-8],[-199,-24],[-157,-40],[-116,-56],[-29,-78],[15,-78],[59,-84],[97,-107],[132,-134],[171,-155],[213,-171]],"props":{"grade":"black","state":"open"},"r":1,"src":["osm:way/772462547","skimap:5f16eba04895dff029a759298f50b22805ff5047"]},
+"seg:osm-w772462548":{"kind":"seg","line":[[-212,42],[-130,51],[-89,50],[-48,44],[-8,36],[30,19],[106,-16]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/772462548","skimap:0a3a931bacba4fb40374bb22c974146f3f458d71"]}
+},
+"rev":1,
+"site":"3ece823c298b",
+"site_aliases":[],
+"title":{"en":"Skilifte Prägraten am Großvenediger","he":""}
+}

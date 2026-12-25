@@ -1,0 +1,17 @@
+d9ddfcb4f8cc in at_20k (header a190224745dc): 1207 lines, l0 3168
+objects {'lift': 144, 'place': 371, 'run': 371, 'seg': 180} aliases 544 pack {}
+ids minted 0, reused by geometry 0
+places without a source: Cafe Zur Pinzgauerin
+site d9ddfcb4f8cc, planet at_20k (header a190224745dc), l0 3168, ln 1207
+lines by class: advanced 50, easy 434, ground_lift 10, intermediate 186, lift 134, link 45, other 28, river 320
+lift lines 144, run/link lines 743, rivers 320
+objects by kind: lift 144, place 371, run 371, seg 180 | children 707 | aliases 544 | unstable 1
+runn lines 563 in 371 runs, unnamed pieces 180
+places 371, props 0, crowds 0, instance rows bound 0
+worst line distance 0.69 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+d9ddfcb4f8cc.doc.json   462438 bytes raw, 111659 gzip
+d9ddfcb4f8cc.bind.json   31622 bytes raw,   9016 gzip
+d9ddfcb4f8cc.ids.json   201988 bytes raw,  35879 gzip
+OK

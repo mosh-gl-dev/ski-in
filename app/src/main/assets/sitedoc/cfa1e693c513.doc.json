@@ -1,0 +1,36 @@
+{
+"aliases":{
+"place:almgasthof-teichwirt":"place:osm-n8852779005",
+"place:angerwirt":"place:osm-w223070737",
+"place:latschenhutte":"place:osm-w127606337",
+"place:teichalm":"place:osm-n868652299"
+},
+"base":{"planet":"at_20k","src":["planet:at_20k","openskimap:data-sources/sitedocs/src/cfa1e693c513.skimap.json","osm:data-sources/osm/sites/cfa1e693c513.pkl"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[47.34694,15.455605],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.32,"unit":"m"},
+"key":"teichalm_lifte",
+"objects":{
+"lift:aibllift":{"kind":"lift","name":"Aibllift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:aibllift/sec.1","line":[[312,357],[280,326],[186,233],[91,140],[-4,47],[-35,17],[-67,-15],[-191,-140],[-318,-263]],"pylons":"baked","src":["osm:way/30845592","skimap:86b362781333213f5cc3db2af0ab339da450d8d8"]}],"src":["osm:way/30845592","skimap:86b362781333213f5cc3db2af0ab339da450d8d8"]},
+"lift:familienlift":{"kind":"lift","name":"Familienlift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:familienlift/sec.1","line":[[307,361],[276,330],[180,236],[117,173],[85,141],[21,79],[-42,16],[-74,-16]],"pylons":"baked","src":["osm:way/30845593","skimap:cbdc743fd87972e8162650905f52b9a3ac6b8a8d"]}],"src":["osm:way/30845593","skimap:cbdc743fd87972e8162650905f52b9a3ac6b8a8d"]},
+"lift:osm-w1181501501":{"kind":"lift","props":{"lift_kind":"carpet","state":"open"},"r":1,"sections":[{"id":"lift:osm-w1181501501/sec.1","line":[[251,377],[193,323]],"pylons":"baked","src":["osm:way/1181501501","skimap:bc0edaced68659d42a1bae6697b3da457b4252f7"]}],"src":["osm:way/1181501501","skimap:bc0edaced68659d42a1bae6697b3da457b4252f7"]},
+"lift:osm-w889292935":{"kind":"lift","props":{"lift_kind":"carpet","state":"open"},"r":1,"sections":[{"id":"lift:osm-w889292935/sec.1","line":[[201,316],[142,272]],"pylons":"baked","src":["osm:way/889292935","skimap:3243e9fe2fb8eac11845f95b5e4bd11896e6a8dd"]}],"src":["osm:way/889292935","skimap:3243e9fe2fb8eac11845f95b5e4bd11896e6a8dd"]},
+"place:osm-n868652299":{"at":[647,555],"kind":"place","name":"Teichalm","props":{"place_kind":"village"},"r":1,"src":["osm:node/868652299"]},
+"place:osm-n8852779005":{"at":[448,581],"kind":"place","name":"Almgasthof Teichwirt","props":{"place_kind":"food"},"r":1,"src":["osm:node/8852779005"]},
+"place:osm-w127606337":{"at":[742,109],"kind":"place","name":"Latschenhütte","props":{"place_kind":"food"},"r":1,"src":["osm:way/127606337"]},
+"place:osm-w223070737":{"at":[1600,-478],"kind":"place","name":"Angerwirt","props":{"place_kind":"food"},"r":1,"src":["osm:way/223070737"]},
+"run:express":{"kind":"run","name":"Express","props":{"grade":"black","state":"open"},"prov":{"grade":"bake.line_cls","name":"bake.runn"},"r":1,"segs":[{"id":"run:express/s01","line":[[-314,-258],[-275,-249],[-243,-225],[-133,-107],[-50,-18]],"src":["osm:way/1181501499","osm:way/1181501500","skimap:b75a2de20cbd095921d0960774249a139a722ad3"]}],"src":["osm:way/1181501499","osm:way/1181501500","skimap:b75a2de20cbd095921d0960774249a139a722ad3"]},
+"run:standard":{"kind":"run","name":"Standard","props":{"grade":"red","state":"open"},"prov":{"grade":"bake.line_cls","name":"bake.runn"},"r":1,"segs":[{"id":"run:standard/s01","line":[[-318,-263],[-236,-290],[-195,-303],[-154,-304],[-113,-291],[-31,-264],[-18,-228],[-15,-142],[-50,-18]],"src":["osm:way/30845599","skimap:85a3b2ba293bfcdd5a84db1a4d8ff1b657a7db3a"]}],"src":["osm:way/30845599","skimap:85a3b2ba293bfcdd5a84db1a4d8ff1b657a7db3a"]},
+"run:wiese-aibl":{"kind":"run","name":"Wiese Aibl","props":{"grade":"red","state":"open"},"prov":{"grade":"bake.line_cls","name":"bake.runn"},"r":1,"segs":[{"id":"run:wiese-aibl/s01","line":[[-20,-260],[92,-190],[118,-155],[180,-38]],"src":["osm:way/30845602","skimap:2dcaa24d5838a2c99fdd0e426c352f46db72f2f3"]}],"src":["osm:way/30845602","skimap:2dcaa24d5838a2c99fdd0e426c352f46db72f2f3"]},
+"run:wiese-ost":{"kind":"run","name":"Wiese Ost","props":{"grade":"red","state":"open"},"prov":{"grade":"bake.line_cls","name":"bake.runn"},"r":1,"segs":[{"id":"run:wiese-ost/s01","line":[[213,-253],[199,-212],[194,-168],[188,-124],[189,-81],[276,74],[286,115],[282,159],[278,204]],"src":["osm:way/30845603","skimap:da7349de44715a358b6e5b6ede1b4c89c43d6b81"]}],"src":["osm:way/30845603","skimap:da7349de44715a358b6e5b6ede1b4c89c43d6b81"]},
+"seg:osm-w1001822053":{"kind":"seg","line":[[310,349],[301,363]],"props":{"grade":"other","state":"open"},"r":1,"src":["osm:way/1001822053","skimap:29a5434b8e29d019bcd68757f49e59b7c6f7a841"]},
+"seg:osm-w30845594":{"kind":"seg","line":[[-318,-263],[-240,-296],[-202,-315],[-164,-334],[-124,-348],[-40,-362],[44,-375],[80,-359],[146,-306],[213,-253]],"name":"Verbindung Wiese-Ost","props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/30845594","skimap:96c1e551be70f0c7ca161b7dbd0de8f2e8e72fe3"]},
+"seg:osm-w30845597":{"kind":"seg","line":[[-172,-310],[-166,-270],[-154,-190],[-85,-90],[-50,-18]],"name":"Waldeckumfahrung","props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/30845597","skimap:c0c29b45ec096d4da49b66b117a838c29962c14f"]},
+"seg:osm-w30845598":{"kind":"seg","line":[[-50,-18],[-8,-4],[145,155],[268,282],[293,317],[312,357]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/30845598","skimap:35efb03e1b985f5b54c8ab29be7fa84aad55e93d"]},
+"seg:osm-w30845601":{"kind":"seg","line":[[-74,-16],[-23,102],[104,215],[232,328],[266,352],[307,361]],"name":"Familienabfahrt","props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/30845601","skimap:b72f0efe85f3ec8a614ceca47dc469759c053812"]},
+"seg:osm-w30845604":{"kind":"seg","line":[[180,-38],[211,40],[227,78],[259,156],[274,194],[312,357]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/30845604","skimap:db093149a2234792c5a3fe318c8a94e9a74856e1"]}
+},
+"rev":1,
+"site":"cfa1e693c513",
+"site_aliases":[],
+"title":{"en":"Teichalm Lifte","he":""}
+}

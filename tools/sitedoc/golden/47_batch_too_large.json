@@ -1,0 +1,105 @@
+{
+ "about": "At most 10 ops.",
+ "batch": {
+  "base_rev": 1,
+  "batch": "g-big",
+  "device": "golden",
+  "ops": [
+   {
+    "id": "lift:b3",
+    "op": "set",
+    "props": {
+     "seats": 1
+    }
+   },
+   {
+    "id": "lift:b3",
+    "op": "set",
+    "props": {
+     "seats": 2
+    }
+   },
+   {
+    "id": "lift:b3",
+    "op": "set",
+    "props": {
+     "seats": 3
+    }
+   },
+   {
+    "id": "lift:b3",
+    "op": "set",
+    "props": {
+     "seats": 4
+    }
+   },
+   {
+    "id": "lift:b3",
+    "op": "set",
+    "props": {
+     "seats": 5
+    }
+   },
+   {
+    "id": "lift:b3",
+    "op": "set",
+    "props": {
+     "seats": 6
+    }
+   },
+   {
+    "id": "lift:b3",
+    "op": "set",
+    "props": {
+     "seats": 7
+    }
+   },
+   {
+    "id": "lift:b3",
+    "op": "set",
+    "props": {
+     "seats": 8
+    }
+   },
+   {
+    "id": "lift:b3",
+    "op": "set",
+    "props": {
+     "seats": 9
+    }
+   },
+   {
+    "id": "lift:b3",
+    "op": "set",
+    "props": {
+     "seats": 10
+    }
+   },
+   {
+    "id": "lift:b3",
+    "op": "set",
+    "props": {
+     "seats": 11
+    }
+   }
+  ],
+  "seq": 1,
+  "site": "3e67d6a45d39",
+  "t": 1798000000000,
+  "v": 1,
+  "via": "hand"
+ },
+ "ctx": {
+  "heading_deg": 0,
+  "profile": "phone",
+  "span_m": 600
+ },
+ "expect": {
+  "errors": [
+   "BATCH"
+  ],
+  "ok": false
+ },
+ "name": "batch_too_large",
+ "site": "3e67d6a45d39"
+}

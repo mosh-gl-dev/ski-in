@@ -1,0 +1,28 @@
+{
+"aliases":{
+"place:alper-ocakbas":"place:osm-n12441888410",
+"place:kalyoncuoglu-sen-kasap":"place:osm-n12441888413",
+"place:musak-r-k":"place:osm-n10567730224",
+"place:tatar-k-raathanesi":"place:osm-n12441888414",
+"place:volkan-ocakbas":"place:osm-n12441888415"
+},
+"base":{"planet":"caucasus_5k","src":["planet:caucasus_5k","openskimap:data-sources/sitedocs/src/6bb92110bd52.skimap.json","osm:data-sources/osm/sites/6bb92110bd52.pkl"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[40.62977,37.937345],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.66,"unit":"m"},
+"key":"cambasi",
+"objects":{
+"lift:osm-w1090705151":{"kind":"lift","props":{"lift_kind":"chair","state":"open"},"r":1,"sections":[{"id":"lift:osm-w1090705151/sec.1","line":[[-744,-7],[-595,90],[-447,185],[-260,305],[-112,401],[37,496],[186,592]],"pylons":"baked","src":["osm:way/1090705151","skimap:a79ba6197eaab15e0886e97bf7d03275f3eb8f63"]}],"src":["osm:way/1090705151","skimap:a79ba6197eaab15e0886e97bf7d03275f3eb8f63"]},
+"lift:osm-w1090705152":{"kind":"lift","props":{"lift_kind":"chair","state":"open"},"r":1,"sections":[{"id":"lift:osm-w1090705152/sec.1","line":[[742,-494],[664,-332],[586,-171],[566,-130],[488,31],[469,71],[391,233],[313,395],[235,556]],"pylons":"baked","src":["osm:way/1090705152","skimap:02346f4e66085caa0f8ec5fc77a0a63f0f4d8777"]}],"src":["osm:way/1090705152","skimap:02346f4e66085caa0f8ec5fc77a0a63f0f4d8777"]},
+"place:osm-n10567730224":{"at":[2156,-302],"kind":"place","name":"Musakırık","props":{"place_kind":"village"},"r":1,"src":["osm:node/10567730224"]},
+"place:osm-n12441888410":{"at":[2175,-335],"kind":"place","name":"Alper Ocakbaşı","props":{"place_kind":"food"},"r":1,"src":["osm:node/12441888410"]},
+"place:osm-n12441888413":{"at":[2215,-375],"kind":"place","name":"Kalyoncuoğlu Şen Kasap","props":{"place_kind":"food"},"r":1,"src":["osm:node/12441888413"]},
+"place:osm-n12441888414":{"at":[2207,-367],"kind":"place","name":"Tatar Kıraathanesi","props":{"place_kind":"food"},"r":1,"src":["osm:node/12441888414"]},
+"place:osm-n12441888415":{"at":[2200,-360],"kind":"place","name":"Volkan Ocakbaşı","props":{"place_kind":"food"},"r":1,"src":["osm:node/12441888415"]},
+"seg:osm-w1090705153":{"kind":"seg","line":[[-733,-16],[-669,-59],[-655,-63],[-641,-64],[-615,-52],[-553,-2],[-510,18],[-480,24],[-408,24],[-361,29],[-308,44],[-258,64],[-246,77],[-249,92],[-263,106],[-301,134],[-335,155],[-373,180],[-380,191],[-382,203],[-375,221],[-346,245],[-276,284],[-213,319],[-176,333],[-24,381],[35,406],[70,424],[115,456],[170,489],[197,516],[208,536],[212,550],[211,572],[204,594]],"props":{"grade":"other","state":"open"},"r":1,"src":["osm:way/1090705153","skimap:696ea926eb02c59f825c5c9c1ca7c0b2e5d83156"]},
+"seg:osm-w1090705154":{"kind":"seg","line":[[-235,81],[-221,44],[-202,-24],[-190,-44],[-168,-66],[-59,-132],[5,-164],[90,-208],[125,-240],[171,-294],[194,-315],[283,-368],[564,-565],[592,-579],[614,-586],[637,-589],[668,-586],[690,-578],[709,-566],[726,-550],[744,-524]],"props":{"grade":"other","state":"open"},"r":1,"src":["osm:way/1090705154","skimap:eea391338b20c04e0dc9aec01ddab82f552ad190"]}
+},
+"rev":1,
+"site":"6bb92110bd52",
+"site_aliases":[],
+"title":{"en":"Çambaşı (Ordu)","he":"צ'מבשי (אורדו)"}
+}

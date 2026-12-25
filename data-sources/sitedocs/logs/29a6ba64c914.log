@@ -1,0 +1,17 @@
+29a6ba64c914 in fr_22k (header 74316d1704b5): 320 lines, l0 11066
+objects {'lift': 57, 'place': 139, 'run': 90, 'seg': 48} aliases 127 pack {}
+ids minted 0, reused by geometry 0
+hand lifts not in the bake: Sures
+site 29a6ba64c914, planet fr_22k (header 74316d1704b5), l0 11066, ln 320
+lines by class: advanced 17, easy 130, ground_lift 9, intermediate 42, lift 48, other 14, river 60
+lift lines 57, run/link lines 203, rivers 60
+objects by kind: lift 57, place 139, run 90, seg 48 | children 212 | aliases 127 | unstable 0
+runn lines 155 in 90 runs, unnamed pieces 48
+places 139, props 0, crowds 0, instance rows bound 0
+worst line distance 0.69 m, frame error 0.29 m
+hand lifts not matched: Sures
+hand places not baked: none
+29a6ba64c914.doc.json   144076 bytes raw,  37435 gzip
+29a6ba64c914.bind.json    9685 bytes raw,   3297 gzip
+29a6ba64c914.ids.json    59679 bytes raw,  11923 gzip
+OK

@@ -1,0 +1,16 @@
+be40e489e361 in at_20k (header a190224745dc): 105 lines, l0 16208
+objects {'lift': 10, 'place': 15, 'run': 25, 'seg': 30} aliases 15 pack {}
+ids minted 0, reused by geometry 0
+site be40e489e361, planet at_20k (header a190224745dc), l0 16208, ln 105
+lines by class: advanced 10, easy 21, ground_lift 1, intermediate 35, lift 9, link 2, other 1, river 26
+lift lines 10, run/link lines 69, rivers 26
+objects by kind: lift 10, place 15, run 25, seg 30 | children 49 | aliases 15 | unstable 0
+runn lines 39 in 25 runs, unnamed pieces 30
+places 15, props 0, crowds 0, instance rows bound 0
+worst line distance 0.67 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+be40e489e361.doc.json    32276 bytes raw,   9083 gzip
+be40e489e361.bind.json    2352 bytes raw,    902 gzip
+be40e489e361.ids.json    12521 bytes raw,   2573 gzip
+OK

@@ -1,0 +1,16 @@
+debd499b8b98 in fr_22k (header 74316d1704b5): 156 lines, l0 13195
+objects {'lift': 31, 'place': 50, 'run': 75, 'seg': 5} aliases 55 pack {}
+ids minted 0, reused by geometry 0
+site debd499b8b98, planet fr_22k (header 74316d1704b5), l0 13195, ln 156
+lines by class: advanced 8, easy 54, ground_lift 5, intermediate 55, lift 26, link 5, other 1, river 2
+lift lines 31, run/link lines 123, rivers 2
+objects by kind: lift 31, place 50, run 75, seg 5 | children 149 | aliases 55 | unstable 0
+runn lines 118 in 75 runs, unnamed pieces 5
+places 50, props 0, crowds 0, instance rows bound 0
+worst line distance 0.70 m, frame error 0.36 m
+hand lifts not matched: none
+hand places not baked: none
+debd499b8b98.doc.json    81283 bytes raw,  21370 gzip
+debd499b8b98.bind.json    4437 bytes raw,   1752 gzip
+debd499b8b98.ids.json    31061 bytes raw,   6164 gzip
+OK

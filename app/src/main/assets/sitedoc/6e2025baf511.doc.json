@@ -1,0 +1,42 @@
+{
+"aliases":{
+"place:eben":"place:osm-n240069153",
+"place:gasthof-cafe-zum-toni":"place:osm-n4914965725",
+"place:gasthof-fleischbauer":"place:osm-n4914948432",
+"place:grossgstotten":"place:osm-n240126924",
+"place:kirchenwirt":"place:osm-n4914937520",
+"place:luka-wirt":"place:osm-w187984520",
+"place:melis-lounge":"place:osm-n4922270655",
+"place:sandl":"place:osm-n240082312",
+"place:steinkreuz":"place:osm-n240024816",
+"place:tafelberg":"place:osm-n240049464",
+"place:viehberg":"place:osm-n268781625",
+"place:viehberg-1112":"place:osm-n268781625"
+},
+"base":{"planet":"at_20k","src":["planet:at_20k","openskimap:data-sources/sitedocs/src/6e2025baf511.skimap.json","osm:data-sources/osm/sites/6e2025baf511.pkl"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[48.561045,14.62993],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.35,"unit":"m"},
+"key":"viehberg",
+"objects":{
+"lift:elektrolift":{"kind":"lift","name":"Elektrolift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:elektrolift/sec.1","line":[[316,196],[118,105],[-81,15],[-199,-40],[-279,-76],[-477,-167]],"pylons":"baked","src":["osm:way/776513373","skimap:182164e33780e1eebeba0e5c822b2399fc0386af"]}],"src":["osm:way/776513373","skimap:182164e33780e1eebeba0e5c822b2399fc0386af"]},
+"lift:kuglerlift":{"kind":"lift","name":"Kuglerlift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:kuglerlift/sec.1","line":[[463,35],[253,-20],[43,-74],[-167,-128],[-419,-193]],"pylons":"baked","src":["osm:way/30047136","skimap:49c0391797f4fa613205db4bec11bc676286d9a8"]}],"src":["osm:way/30047136","skimap:49c0391797f4fa613205db4bec11bc676286d9a8"]},
+"place:osm-n240024816":{"at":[415,-1311],"kind":"place","name":"Steinkreuz","props":{"place_kind":"village"},"r":1,"src":["osm:node/240024816"]},
+"place:osm-n240049464":{"at":[533,-19],"kind":"place","name":"Tafelberg","props":{"place_kind":"village"},"r":1,"src":["osm:node/240049464"]},
+"place:osm-n240069153":{"at":[-601,1417],"kind":"place","name":"Eben","props":{"place_kind":"village"},"r":1,"src":["osm:node/240069153"]},
+"place:osm-n240082312":{"at":[1066,-76],"kind":"place","name":"Sandl","props":{"place_kind":"village"},"r":1,"src":["osm:node/240082312"]},
+"place:osm-n240126924":{"at":[1036,-1072],"kind":"place","name":"Größgstötten","props":{"place_kind":"village"},"r":1,"src":["osm:node/240126924"]},
+"place:osm-n268781625":{"at":[-494,-84],"kind":"place","name":"Viehberg 1112","props":{"place_kind":"peak"},"r":1,"src":["osm:node/268781625"]},
+"place:osm-n4914937520":{"at":[1034,-88],"kind":"place","name":"Kirchenwirt","props":{"place_kind":"food"},"r":1,"src":["osm:node/4914937520"]},
+"place:osm-n4914948432":{"at":[1177,-153],"kind":"place","name":"Gasthof Fleischbauer","props":{"place_kind":"food"},"r":1,"src":["osm:node/4914948432"]},
+"place:osm-n4914965725":{"at":[894,-65],"kind":"place","name":"Gasthof - Café \"Zum Toni\"","props":{"place_kind":"food"},"r":1,"src":["osm:node/4914965725"]},
+"place:osm-n4922270655":{"at":[1021,33],"kind":"place","name":"Melis Lounge","props":{"place_kind":"food"},"r":1,"src":["osm:node/4922270655"]},
+"place:osm-w187984520":{"at":[-1072,1381],"kind":"place","name":"Luka-Wirt","props":{"place_kind":"food"},"r":1,"src":["osm:way/187984520"]},
+"run:kalbling":{"kind":"run","name":"Kalbling","props":{"grade":"blue","state":"open"},"prov":{"grade":"bake.line_cls","name":"bake.runn"},"r":1,"segs":[{"id":"run:kalbling/s01","line":[[-388,-175],[-344,-177],[-304,-193],[-260,-195],[-176,-166],[-46,-139],[42,-127],[130,-129],[174,-126],[216,-112],[289,-63],[324,-35],[362,-12],[401,8],[443,23],[477,38]],"src":["osm:way/252433268","skimap:34ee3f9c09983d87ddd436de2cdf4a21464d459e"]}],"src":["osm:way/252433268","skimap:34ee3f9c09983d87ddd436de2cdf4a21464d459e"]},
+"run:kuhspitz":{"kind":"run","name":"Kuhspitz","props":{"grade":"blue","state":"open"},"prov":{"grade":"bake.line_cls","name":"bake.runn"},"r":1,"segs":[{"id":"run:kuhspitz/s01","line":[[-379,-167],[-294,-153],[-129,-109],[-46,-86],[279,26],[354,65],[397,66],[438,57],[477,38]],"src":["osm:way/252433270","skimap:f540d64d741c18c36c36273a7ee8b137a996f58f"]}],"src":["osm:way/252433270","skimap:f540d64d741c18c36c36273a7ee8b137a996f58f"]},
+"run:stierberg":{"kind":"run","name":"Stierberg","props":{"grade":"blue","state":"open"},"prov":{"grade":"bake.line_cls","name":"bake.runn"},"r":1,"segs":[{"id":"run:stierberg/s01","line":[[-391,-144],[-311,-114],[-149,-56],[56,6],[98,16],[137,33],[212,75],[253,89],[295,98],[336,93],[418,66]],"src":["osm:way/252433266","skimap:00da80e706a0b408b9f4e956cfb9d57dee044aee"]}],"src":["osm:way/252433266","skimap:00da80e706a0b408b9f4e956cfb9d57dee044aee"]}
+},
+"rev":1,
+"site":"6e2025baf511",
+"site_aliases":[],
+"title":{"en":"Viehberg","he":""}
+}

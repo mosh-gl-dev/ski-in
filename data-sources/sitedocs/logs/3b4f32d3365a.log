@@ -1,0 +1,16 @@
+3b4f32d3365a in it_22k (header 97580610dd8f): 27 lines, l0 11456
+objects {'lift': 4, 'place': 5, 'seg': 18} aliases 1 pack {}
+ids minted 0, reused by geometry 0
+site 3b4f32d3365a, planet it_22k (header 97580610dd8f), l0 11456, ln 27
+lines by class: advanced 5, easy 1, intermediate 11, lift 4, other 1, river 5
+lift lines 4, run/link lines 18, rivers 5
+objects by kind: lift 4, place 5, seg 18 | children 4 | aliases 1 | unstable 0
+runn lines 0 in 0 runs, unnamed pieces 18
+places 5, props 0, crowds 0, instance rows bound 0
+worst line distance 0.67 m, frame error 0.30 m
+hand lifts not matched: none
+hand places not baked: none
+3b4f32d3365a.doc.json    10357 bytes raw,   3710 gzip
+3b4f32d3365a.bind.json    1072 bytes raw,    479 gzip
+3b4f32d3365a.ids.json     3049 bytes raw,    727 gzip
+OK

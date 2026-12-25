@@ -1,0 +1,34 @@
+{
+"aliases":{
+"place:caprara":"place:osm-n1206762456"
+},
+"base":{"planet":"it_22k","src":["planet:it_22k","openskimap:data-sources/sitedocs/src/fe090f211c05.skimap.json","osm:data-sources/osm/sites/fe090f211c05.pkl","hand:tools/reality/palumbo.json"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[39.18608,16.644725],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.48,"unit":"m"},
+"key":"palumbo",
+"objects":{
+"lift:osm-w177476516":{"kind":"lift","props":{"lift_kind":"chair","state":"open"},"r":1,"sections":[{"id":"lift:osm-w177476516/sec.1","line":[[249,481],[247,437],[244,347],[242,302],[239,257],[234,123],[232,78],[230,33],[226,-57],[222,-146],[219,-236]],"pylons":"baked","src":["osm:way/177476516","skimap:49d4d3046ba5c1fe0a9987a0bf896af56dca985c"]}],"src":["osm:way/177476516","skimap:49d4d3046ba5c1fe0a9987a0bf896af56dca985c"]},
+"lift:osm-w177477503":{"kind":"lift","props":{"lift_kind":"chair","state":"open"},"r":1,"sections":[{"id":"lift:osm-w177477503/sec.1","line":[[263,484],[261,441],[258,356],[256,314],[254,271],[249,143],[247,101],[246,58],[244,16],[241,-69],[237,-154],[234,-239]],"pylons":"baked","src":["osm:way/177477503","skimap:f9216c77c013a4f88a798bf9e9f0f4107d078db0"]}],"src":["osm:way/177477503","skimap:f9216c77c013a4f88a798bf9e9f0f4107d078db0"]},
+"lift:osm-w297093166":{"kind":"lift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:osm-w297093166/sec.1","line":[[-260,-194],[-322,-401],[-359,-526]],"pylons":"baked","src":["osm:way/297093166","skimap:c5dc78ee9f412dba4336abdf61321a86285f3806"]}],"src":["osm:way/297093166","skimap:c5dc78ee9f412dba4336abdf61321a86285f3806"]},
+"lift:osm-w323359913":{"kind":"lift","props":{"lift_kind":"carpet","state":"open"},"r":1,"sections":[{"id":"lift:osm-w323359913/sec.1","line":[[226,437],[168,384],[139,357]],"pylons":"baked","src":["osm:way/323359913","skimap:ba4c68743fbede893daf85f5e80efda023dbbe38"]}],"src":["osm:way/323359913","skimap:ba4c68743fbede893daf85f5e80efda023dbbe38"]},
+"place:hotel-il-brigante":{"at":[1161,1266],"he":"הוטל איל בריגנטה","kind":"place","name":"Hotel Il Brigante","props":{"place_kind":"landmark"},"r":1,"src":["hand:reality/palumbo.json#places.hotel-il-brigante"]},
+"place:hotel-lo-sciatore":{"at":[684,854],"he":"הוטל לו שאטורה","kind":"place","name":"Hotel Lo Sciatore","props":{"place_kind":"landmark"},"r":1,"src":["hand:reality/palumbo.json#places.hotel-lo-sciatore"]},
+"place:io-sono-il-lago":{"at":[814,1100],"he":"איו סונו איל לאגו","kind":"place","name":"Io Sono Il Lago","props":{"place_kind":"food"},"r":1,"src":["hand:reality/palumbo.json#places.io-sono-il-lago"]},
+"place:osm-n1206762456":{"at":[1392,891],"kind":"place","name":"Caprara","props":{"place_kind":"village"},"r":1,"src":["osm:node/1206762456"]},
+"place:villaggio-palumbo":{"at":[670,752],"he":"וילאג'ו פלומבו","kind":"place","name":"Villaggio Palumbo","props":{"place_kind":"village"},"r":1,"src":["hand:reality/palumbo.json#places.villaggio-palumbo"]},
+"seg:osm-w297093139":{"kind":"seg","line":[[-365,-522],[-367,-491],[-371,-468],[-409,-347],[-434,-247],[-449,-170],[-453,-131],[-450,-68],[-439,-22],[-419,11],[-381,50]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/297093139","skimap:3285ca3dcab73a449bafc905d05f4b63998cb18f"]},
+"seg:osm-w297093141":{"kind":"seg","line":[[243,-200],[210,-168],[187,-114],[172,-102],[144,-99],[105,-106],[83,-113],[48,-128],[26,-132],[11,-130],[-2,-125],[-18,-110],[-27,-90],[-29,-59],[-24,-28],[-10,17],[-6,39],[-19,106],[-14,151],[-14,182]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/297093141","osm:way/297093144","skimap:d0de9a68e73e6996a3d1726fc541e42dd351541d"]},
+"seg:osm-w297093147":{"kind":"seg","line":[[-348,-514],[-315,-492],[-258,-464],[-208,-426],[-181,-414],[-150,-415],[-84,-438],[-29,-443],[83,-443],[122,-440],[168,-430],[199,-427],[236,-422],[256,-411],[271,-395],[281,-374],[284,-352],[278,-324],[244,-270]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/297093147","skimap:bc1fc74bc1f3cce65854b88d309013ebf9e9d8b7"]},
+"seg:osm-w297093150":{"kind":"seg","line":[[-163,-409],[-107,-383],[-97,-373],[-85,-354],[-79,-332],[-74,-264],[-52,-181],[-34,-103],[-21,-66],[21,19],[44,69],[63,93],[94,118],[129,136],[181,155],[201,166],[217,182],[244,220]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/297093150","skimap:3ad8198470b9cf8ae039725ac8f69fd439211177"]},
+"seg:osm-w297093154":{"kind":"seg","line":[[83,113],[54,106],[17,90],[9,93],[14,107],[43,142],[66,163],[116,202],[149,236],[161,255],[167,284],[168,311],[161,310],[139,289],[127,286],[122,298],[117,350]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/297093154","skimap:9962059bef0f7e0b9eec16274814c169e7d42a30"]},
+"seg:osm-w297093155":{"kind":"seg","line":[[247,-231],[243,-176],[247,-153],[255,-131],[271,-104],[295,-72],[356,-9],[371,14],[369,33],[337,71],[328,91],[327,122],[336,160],[348,180],[370,200],[432,233],[441,242],[445,253],[442,265],[434,276],[384,312],[372,322],[358,340],[352,354],[350,376],[354,399],[370,434],[380,463],[381,477],[373,497],[358,513],[338,522],[275,526]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/297093155","skimap:e69eda124c1c5fdda198a038579af71541c88622"]},
+"seg:osm-w297093160":{"kind":"seg","line":[[219,-248],[62,-278],[-1,-289],[-32,-290],[-77,-279],[-152,-235],[-210,-212],[-221,-204],[-229,-193],[-232,-173],[-225,-152],[-195,-109],[-190,-88],[-198,-59],[-223,-10],[-242,14],[-260,27],[-282,32],[-351,34],[-368,43],[-374,61],[-373,75],[-364,96],[-315,167],[-295,190],[-276,202],[-246,207],[-207,211],[-152,231],[-138,230],[-124,225],[-78,196],[-49,185],[-34,184],[-12,188],[22,207],[66,241],[91,270],[103,299],[123,367],[139,394],[198,445],[238,471]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/297093160","skimap:71c34de875c11e4f116808ea9c4979363a1399c4"]},
+"seg:osm-w297093168":{"kind":"seg","line":[[171,-424],[153,-401],[135,-388],[85,-364],[14,-332],[-11,-315],[-32,-294]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/297093168","skimap:e57bbff2f596685fa525d8320abd363d6cb36410"]},
+"seg:osm-w297093171":{"kind":"seg","line":[[244,220],[263,264],[279,291],[346,358]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/297093171","skimap:eae397edaf2e3724b3c5c5e838f85d78a45f4c87"]},
+"seg:osm-w297093173":{"kind":"seg","line":[[-356,-475],[-371,-430],[-378,-384],[-377,-304],[-366,-259],[-335,-195],[-321,-176],[-304,-161],[-284,-153],[-270,-152],[-256,-156],[-236,-166]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/297093173","skimap:f453fad8ccf76f4a4faf1dad51ece4cbd4975e57"]}
+},
+"rev":1,
+"site":"fe090f211c05",
+"site_aliases":[],
+"title":{"en":"Villaggio Palumbo","he":"וילאג'ו פלומבו (סילה)"}
+}

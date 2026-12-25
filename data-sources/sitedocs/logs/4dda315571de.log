@@ -1,0 +1,16 @@
+4dda315571de in at_20k (header a190224745dc): 40 lines, l0 20114
+objects {'lift': 2, 'place': 9, 'run': 1, 'seg': 6} aliases 9 pack {}
+ids minted 0, reused by geometry 0
+site 4dda315571de, planet at_20k (header a190224745dc), l0 20114, ln 40
+lines by class: advanced 2, easy 3, ground_lift 1, intermediate 2, lift 1, river 31
+lift lines 2, run/link lines 7, rivers 31
+objects by kind: lift 2, place 9, run 1, seg 6 | children 3 | aliases 9 | unstable 0
+runn lines 1 in 1 runs, unnamed pieces 6
+places 9, props 0, crowds 0, instance rows bound 0
+worst line distance 0.65 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+4dda315571de.doc.json     5636 bytes raw,   1943 gzip
+4dda315571de.bind.json     926 bytes raw,    481 gzip
+4dda315571de.ids.json     2211 bytes raw,    631 gzip
+OK

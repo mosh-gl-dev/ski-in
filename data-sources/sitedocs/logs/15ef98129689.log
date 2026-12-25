@@ -1,0 +1,17 @@
+15ef98129689 in at_20k (header a190224745dc): 354 lines, l0 10490
+objects {'lift': 45, 'place': 97, 'run': 75, 'seg': 89} aliases 128 pack {}
+ids minted 0, reused by geometry 0
+places without a source: Wildbachhütte
+site 15ef98129689, planet at_20k (header a190224745dc), l0 10490, ln 354
+lines by class: advanced 9, easy 80, ground_lift 6, intermediate 104, lift 39, link 5, other 5, river 106
+lift lines 45, run/link lines 203, rivers 106
+objects by kind: lift 45, place 97, run 75, seg 89 | children 159 | aliases 128 | unstable 1
+runn lines 114 in 75 runs, unnamed pieces 89
+places 97, props 0, crowds 0, instance rows bound 0
+worst line distance 0.67 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+15ef98129689.doc.json   120027 bytes raw,  32362 gzip
+15ef98129689.bind.json    8685 bytes raw,   2824 gzip
+15ef98129689.ids.json    47546 bytes raw,   9625 gzip
+OK

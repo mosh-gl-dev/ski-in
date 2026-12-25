@@ -1,0 +1,40 @@
+{
+ "about": "A piece without a stable id is editable only when it was under the finger.",
+ "batch": {
+  "base_rev": 1,
+  "batch": "g-unstable",
+  "device": "golden",
+  "ops": [
+   {
+    "id": "seg:osm-w1054180978",
+    "op": "set",
+    "props": {
+     "grade": "red"
+    }
+   }
+  ],
+  "seq": 1,
+  "site": "3e67d6a45d39",
+  "t": 1798000000000,
+  "v": 1,
+  "via": "hand"
+ },
+ "ctx": {
+  "heading_deg": 0,
+  "profile": "phone",
+  "span_m": 600
+ },
+ "doc_patch": {
+  "unstable": [
+   "seg:osm-w1054180978"
+  ]
+ },
+ "expect": {
+  "errors": [
+   "AMBIGUOUS"
+  ],
+  "ok": false
+ },
+ "name": "unstable_seg",
+ "site": "3e67d6a45d39"
+}

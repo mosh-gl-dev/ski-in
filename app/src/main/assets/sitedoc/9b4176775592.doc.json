@@ -1,0 +1,32 @@
+{
+"aliases":{
+"lift:noirmont":"lift:noirmont-1",
+"place:chalet-de-la-source":"place:osm-w132006982",
+"place:mouthe":"place:osm-n291415743",
+"place:taverne-du-grand-tetras":"place:osm-n2150481388"
+},
+"base":{"planet":"fr_22k","src":["planet:fr_22k","openskimap:data-sources/sitedocs/src/9b4176775592.skimap.json","osm:data-sources/osm/sites/9b4176775592.pkl"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[46.70413,6.216295],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.54,"unit":"m"},
+"key":"mouthe",
+"objects":{
+"lift:baby":{"kind":"lift","name":"Baby","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:baby/sec.1","line":[[-605,311],[-603,377],[-601,409]],"pylons":"baked","src":["osm:way/257313149","skimap:a9efc91f050b4c5702b9fcdffbc9308151d8d7fb"]}],"src":["osm:way/257313149","skimap:a9efc91f050b4c5702b9fcdffbc9308151d8d7fb"]},
+"lift:bamby-kid":{"kind":"lift","name":"Bamby Kid","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:bamby-kid/sec.1","line":[[-422,394],[-394,349]],"pylons":"baked","src":["osm:way/257313152","skimap:64d26ab5d3996368147862acdf2dfdff018d8cc0"]}],"src":["osm:way/257313152","skimap:64d26ab5d3996368147862acdf2dfdff018d8cc0"]},
+"lift:noirmont-1":{"kind":"lift","name":"Noirmont 1","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:noirmont-1/sec.1","line":[[-532,290],[-460,237],[-388,184],[-315,131],[-279,104],[-243,77],[-207,51],[-171,24],[-134,-2],[-62,-56],[-26,-82],[10,-109],[46,-135],[118,-189],[191,-242],[263,-295],[371,-375],[444,-428],[480,-455]],"pylons":"baked","src":["osm:way/132128649","skimap:6911f8696f0a537b396b7fd9521c1d17f1ccdc2b"]}],"src":["osm:way/132128649","skimap:6911f8696f0a537b396b7fd9521c1d17f1ccdc2b"]},
+"lift:noirmont-2":{"kind":"lift","name":"Noirmont 2","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:noirmont-2/sec.1","line":[[-525,297],[-453,244],[-382,191],[-309,138],[-273,111],[-238,85],[-202,58],[-166,32],[-129,5],[-58,-48],[-22,-74],[15,-101],[51,-127],[123,-180]],"pylons":"baked","src":["osm:way/257313156","skimap:b528f0a340d5d4cfec18dafef3929e5e426e0e94"]}],"src":["osm:way/257313156","skimap:b528f0a340d5d4cfec18dafef3929e5e426e0e94"]},
+"place:osm-n2150481388":{"at":[-1829,704],"kind":"place","name":"Taverne du Grand Tétras","props":{"place_kind":"food"},"r":1,"src":["osm:node/2150481388"]},
+"place:osm-n291415743":{"at":[-1760,831],"kind":"place","name":"Mouthe","props":{"place_kind":"village"},"r":1,"src":["osm:node/291415743"]},
+"place:osm-w132006982":{"at":[-573,302],"kind":"place","name":"Chalet de la Source","props":{"place_kind":"food"},"r":1,"src":["osm:way/132006982"]},
+"run:familiale":{"kind":"run","name":"Familiale","props":{"grade":"green","state":"open"},"prov":{"grade":"bake.line_cls","name":"bake.runn"},"r":1,"segs":[{"id":"run:familiale/s01","line":[[485,-444],[516,-421],[531,-395],[555,-295],[586,-214],[588,-200],[580,-160],[582,-147],[588,-135],[621,-94],[624,-77],[614,-61],[583,-43],[526,-22],[443,5],[412,5],[280,-22],[250,-19],[232,-7],[223,4],[219,17],[217,32],[222,54],[235,82],[272,134],[322,181],[335,200],[342,221],[341,234],[336,246],[326,256],[242,299],[182,337],[160,345],[145,347],[100,344],[14,351],[-34,348],[-144,328],[-219,302],[-265,289],[-288,286],[-310,289],[-323,295],[-341,309],[-354,326],[-359,337],[-356,356],[-333,404],[-328,425],[-333,441],[-348,448],[-375,441],[-415,416],[-449,382],[-493,326]],"src":["osm:way/257313161","skimap:b05f1d5d30bf3406ca65760b771e21acd6d84546"]}],"src":["osm:way/257313161","skimap:b05f1d5d30bf3406ca65760b771e21acd6d84546"]},
+"run:jardin-d-enfants":{"kind":"run","name":"Jardin d'enfants","props":{"grade":"green","state":"open"},"prov":{"grade":"bake.line_cls","name":"bake.runn"},"r":1,"segs":[{"id":"run:jardin-d-enfants/s01","line":[[-394,349],[-416,367],[-422,380],[-422,394]],"src":["osm:way/257313154","skimap:693660f9e8c6c65ad65094fd859b172b0142a425"]}],"src":["osm:way/257313154","skimap:693660f9e8c6c65ad65094fd859b172b0142a425"]},
+"run:la-grangette":{"kind":"run","name":"La Grangette","props":{"grade":"blue","state":"open"},"prov":{"grade":"bake.line_cls","name":"bake.runn"},"r":1,"segs":[{"id":"run:la-grangette/s01","line":[[485,-444],[492,-422],[493,-408],[490,-395],[482,-383],[460,-362],[394,-320],[384,-310],[372,-290],[366,-260],[369,-182],[352,-113],[347,-51],[343,-39],[335,-31],[316,-26],[262,-26],[230,-21],[68,17],[48,24],[38,31],[32,43],[28,64],[23,142],[16,162],[6,172],[-20,185],[-141,226],[-180,235],[-258,246],[-296,257],[-324,272],[-378,317],[-412,337],[-434,342],[-463,338],[-498,320],[-525,297]],"src":["osm:way/257313159","skimap:ecfb7a1fad14018915fcbe28ff8df1a3d560f9d6"]}],"src":["osm:way/257313159","skimap:ecfb7a1fad14018915fcbe28ff8df1a3d560f9d6"]},
+"run:la-source":{"kind":"run","name":"La Source","props":{"grade":"green","state":"open"},"prov":{"grade":"bake.line_cls","name":"bake.runn"},"r":1,"segs":[{"id":"run:la-source/s01","line":[[-601,409],[-621,390],[-627,373],[-623,354],[-605,311]],"src":["osm:way/257313150","skimap:3c949f21c3c832eb84b3ca27663c8fb1782ca85d"]}],"src":["osm:way/257313150","skimap:3c949f21c3c832eb84b3ca27663c8fb1782ca85d"]},
+"run:pre-bouillet":{"kind":"run","name":"Pré Bouillet","props":{"grade":"red","state":"open"},"prov":{"grade":"bake.line_cls","name":"bake.runn"},"r":1,"segs":[{"id":"run:pre-bouillet/s01","line":[[485,-444],[462,-411],[440,-389],[414,-372],[343,-336],[309,-316],[284,-296],[249,-257],[177,-209],[141,-178],[102,-128],[46,-14],[24,16],[12,24],[-10,32],[-134,58],[-184,82],[-219,114],[-259,172],[-325,252],[-354,279],[-387,301],[-415,313],[-446,317],[-477,314],[-524,304]],"src":["osm:way/257313157","skimap:4277720afc243f6b68e31d6cc2754805bf0667e4"]}],"src":["osm:way/257313157","skimap:4277720afc243f6b68e31d6cc2754805bf0667e4"]},
+"seg:osm-w1039147515":{"kind":"seg","line":[[-527,303],[-533,297],[-532,290]],"props":{"grade":"other","state":"open"},"r":1,"src":["osm:way/1039147515","skimap:44759a4aa232ac89051feaee33dac7ee5d0687a1"]},
+"seg:osm-w257313157":{"kind":"seg","line":[[480,-455],[485,-444]],"name":"Pré Bouillet, La Grangette, Familiale","props":{"grade":"green","state":"open"},"r":1,"src":["osm:way/257313157","osm:way/257313159","osm:way/257313161","skimap:d1f99be970aab914c3628ade2674237347f75742"]}
+},
+"rev":1,
+"site":"9b4176775592",
+"site_aliases":[],
+"title":{"en":"Mouthe","he":"מוט"}
+}

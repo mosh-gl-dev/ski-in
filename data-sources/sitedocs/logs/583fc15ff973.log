@@ -1,0 +1,16 @@
+583fc15ff973 in fr_22k (header 74316d1704b5): 47 lines, l0 18376
+objects {'lift': 10, 'place': 7, 'run': 18, 'seg': 10} aliases 10 pack {}
+ids minted 0, reused by geometry 0
+site 583fc15ff973, planet fr_22k (header 74316d1704b5), l0 18376, ln 47
+lines by class: advanced 2, easy 26, ground_lift 1, intermediate 8, lift 9, river 1
+lift lines 10, run/link lines 36, rivers 1
+objects by kind: lift 10, place 7, run 18, seg 10 | children 36 | aliases 10 | unstable 0
+runn lines 26 in 18 runs, unnamed pieces 10
+places 7, props 0, crowds 0, instance rows bound 0
+worst line distance 0.69 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+583fc15ff973.doc.json    19138 bytes raw,   5162 gzip
+583fc15ff973.bind.json    1518 bytes raw,    658 gzip
+583fc15ff973.ids.json     7878 bytes raw,   1588 gzip
+OK

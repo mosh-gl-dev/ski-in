@@ -1,0 +1,42 @@
+{
+ "about": "'lift:B3' is an alias of lift:b3.",
+ "batch": {
+  "base_rev": 1,
+  "batch": "g-alias",
+  "device": "golden",
+  "ops": [
+   {
+    "id": "lift:B3",
+    "op": "set",
+    "props": {
+     "colour": "blue"
+    }
+   }
+  ],
+  "seq": 1,
+  "site": "3e67d6a45d39",
+  "t": 1798000000000,
+  "v": 1,
+  "via": "hand"
+ },
+ "ctx": {
+  "heading_deg": 0,
+  "profile": "phone",
+  "span_m": 600
+ },
+ "expect": {
+  "diff": {
+   "PROPS_LIVE": [
+    "lift:b3"
+   ]
+  },
+  "ok": true,
+  "res": [
+   {
+    "id": "lift:b3"
+   }
+  ]
+ },
+ "name": "alias_ref_case",
+ "site": "3e67d6a45d39"
+}

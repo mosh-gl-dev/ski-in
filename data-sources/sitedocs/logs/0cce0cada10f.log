@@ -1,0 +1,16 @@
+0cce0cada10f in at_20k (header a190224745dc): 60 lines, l0 19412
+objects {'lift': 7, 'place': 18, 'run': 6, 'seg': 22} aliases 21 pack {}
+ids minted 0, reused by geometry 0
+site 0cce0cada10f, planet at_20k (header a190224745dc), l0 19412, ln 60
+lines by class: advanced 1, easy 23, intermediate 8, lift 7, river 21
+lift lines 7, run/link lines 32, rivers 21
+objects by kind: lift 7, place 18, run 6, seg 22 | children 17 | aliases 21 | unstable 0
+runn lines 10 in 6 runs, unnamed pieces 22
+places 18, props 0, crowds 0, instance rows bound 0
+worst line distance 0.69 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+0cce0cada10f.doc.json    18360 bytes raw,   5279 gzip
+0cce0cada10f.bind.json    1787 bytes raw,    739 gzip
+0cce0cada10f.ids.json     7400 bytes raw,   1686 gzip
+OK

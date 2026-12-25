@@ -1,0 +1,17 @@
+8b4761b8e40e in fr_22k (header 74316d1704b5): 749 lines, l0 3613
+objects {'crowd': 1, 'lift': 112, 'place': 317, 'prop': 1, 'run': 253, 'seg': 158} aliases 309 pack {}
+ids minted 0, reused by geometry 0
+hand lifts not in the bake: Plaine Joux
+site 8b4761b8e40e, planet fr_22k (header 74316d1704b5), l0 3613, ln 749
+lines by class: advanced 54, easy 252, ground_lift 32, intermediate 181, lift 104, link 5, other 36, river 85
+lift lines 136, run/link lines 528, rivers 85
+objects by kind: crowd 1, lift 112, place 317, prop 1, run 253, seg 158 | children 483 | aliases 309 | unstable 0
+runn lines 370 in 253 runs, unnamed pieces 158
+places 317, props 1, crowds 1, instance rows bound 1
+worst line distance 0.70 m, frame error 0.36 m
+hand lifts not matched: Plaine Joux
+hand places not baked: none
+8b4761b8e40e.doc.json   350796 bytes raw,  92284 gzip
+8b4761b8e40e.bind.json   23855 bytes raw,   7265 gzip
+8b4761b8e40e.ids.json   136910 bytes raw,  27263 gzip
+OK

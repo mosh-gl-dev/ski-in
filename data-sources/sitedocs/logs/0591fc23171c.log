@@ -1,0 +1,17 @@
+0591fc23171c in it_22k (header 97580610dd8f): 358 lines, l0 5120
+objects {'crowd': 1, 'lift': 52, 'place': 146, 'prop': 1, 'run': 104, 'seg': 85} aliases 148 pack {}
+ids minted 0, reused by geometry 0
+hand lifts not in the bake: (progetto) Ciuk-La Rocca
+site 0591fc23171c, planet it_22k (header 97580610dd8f), l0 5120, ln 358
+lines by class: advanced 16, easy 89, ground_lift 11, intermediate 117, lift 41, link 2, other 3, river 79
+lift lines 52, run/link lines 227, rivers 79
+objects by kind: crowd 1, lift 52, place 146, prop 1, run 104, seg 85 | children 194 | aliases 148 | unstable 0
+runn lines 142 in 104 runs, unnamed pieces 85
+places 146, props 1, crowds 1, instance rows bound 1
+worst line distance 0.70 m, frame error 0.50 m
+hand lifts not matched: (progetto) Ciuk-La Rocca
+hand places not baked: Düsseldorfer Hütte
+0591fc23171c.doc.json   163557 bytes raw,  43349 gzip
+0591fc23171c.bind.json   10783 bytes raw,   3663 gzip
+0591fc23171c.ids.json    62863 bytes raw,  12876 gzip
+OK

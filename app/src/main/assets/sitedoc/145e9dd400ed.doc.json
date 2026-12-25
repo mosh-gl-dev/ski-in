@@ -1,0 +1,16 @@
+{
+"aliases":{},
+"base":{"planet":"caucasus_5k","src":["planet:caucasus_5k","openskimap:data-sources/sitedocs/src/145e9dd400ed.skimap.json","osm:data-sources/osm/sites/145e9dd400ed.pkl"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[30.37199,51.90196],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.75,"unit":"m"},
+"key":"pooladkaf",
+"objects":{
+"lift:osm-w482307322":{"kind":"lift","props":{"lift_kind":"gondola","seats":4,"state":"open"},"prov":{"seats":"openskimap.occupancy"},"r":1,"sections":[{"id":"lift:osm-w482307322/sec.1","line":[[907,394],[824,360],[741,328],[616,278],[450,212],[408,196],[159,97],[76,65],[35,48],[-173,-34],[-422,-133],[-464,-149],[-630,-215],[-671,-231],[-713,-248],[-754,-264],[-837,-297]],"pylons":"baked","src":["osm:way/482307322","skimap:76f4887f47fdc5b02728c1a24fd343db6ccd4df7"]}],"src":["osm:way/482307322","skimap:76f4887f47fdc5b02728c1a24fd343db6ccd4df7"]},
+"lift:osm-w631865504":{"kind":"lift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:osm-w631865504/sec.1","line":[[731,346],[595,181],[459,15],[321,-149],[182,-311]],"pylons":"baked","src":["osm:way/631865504","skimap:eb07e4405048bbddfbac008a04eac8cc43a43a28"]}],"src":["osm:way/631865504","skimap:eb07e4405048bbddfbac008a04eac8cc43a43a28"]},
+"seg:osm-w631865506":{"kind":"seg","line":[[-907,-349],[-873,-383],[-848,-399],[-802,-411],[-763,-413],[-718,-403],[-674,-386],[-654,-373],[-618,-343],[-591,-330],[-561,-328],[-499,-338],[-471,-335],[-449,-317],[-406,-260],[-380,-231],[-362,-216],[-341,-206],[-304,-193],[-273,-186],[-225,-182],[-187,-175],[-107,-139],[-14,-94],[94,-42],[167,-11],[297,27],[407,49],[460,64],[492,85],[596,172],[711,283],[781,349],[807,366],[856,392],[906,418]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/631865506","skimap:0543b218044cd01748e3daacfcaeb22f79198c41"]}
+},
+"rev":1,
+"site":"145e9dd400ed",
+"site_aliases":[],
+"title":{"en":"Pooladkaf (Shiraz)","he":"פולאדכף (שיראז)"}
+}

@@ -1,0 +1,16 @@
+8f09e7e21e8d in fr_22k (header 74316d1704b5): 157 lines, l0 15486
+objects {'lift': 19, 'place': 25, 'run': 51, 'seg': 14} aliases 28 pack {}
+ids minted 0, reused by geometry 0
+site 8f09e7e21e8d, planet fr_22k (header 74316d1704b5), l0 15486, ln 157
+lines by class: advanced 9, easy 60, ground_lift 12, intermediate 23, lift 16, other 7, river 30
+lift lines 28, run/link lines 99, rivers 30
+objects by kind: lift 19, place 25, run 51, seg 14 | children 104 | aliases 28 | unstable 0
+runn lines 85 in 51 runs, unnamed pieces 14
+places 25, props 0, crowds 0, instance rows bound 0
+worst line distance 0.68 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+8f09e7e21e8d.doc.json    53341 bytes raw,  14348 gzip
+8f09e7e21e8d.bind.json    3294 bytes raw,   1303 gzip
+8f09e7e21e8d.ids.json    22316 bytes raw,   4602 gzip
+OK

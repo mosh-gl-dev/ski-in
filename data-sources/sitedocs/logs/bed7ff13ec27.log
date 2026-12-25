@@ -1,0 +1,16 @@
+bed7ff13ec27 in caucasus_5k (header cb7fade5135c): 328 lines, l0 0
+objects {'lift': 66, 'place': 162, 'run': 104, 'seg': 51} aliases 201 pack {}
+ids minted 0, reused by geometry 0
+site bed7ff13ec27, planet caucasus_5k (header cb7fade5135c), l0 0, ln 328
+lines by class: advanced 16, easy 116, ground_lift 25, intermediate 58, lift 59, other 16, river 38
+lift lines 84, run/link lines 206, rivers 38
+objects by kind: lift 66, place 162, run 104, seg 51 | children 222 | aliases 201 | unstable 0
+runn lines 155 in 104 runs, unnamed pieces 51
+places 162, props 0, crowds 0, instance rows bound 0
+worst line distance 0.68 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+bed7ff13ec27.doc.json   167728 bytes raw,  46166 gzip
+bed7ff13ec27.bind.json    9987 bytes raw,   3151 gzip
+bed7ff13ec27.ids.json    65625 bytes raw,  13691 gzip
+OK

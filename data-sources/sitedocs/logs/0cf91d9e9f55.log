@@ -1,0 +1,17 @@
+0cf91d9e9f55 in it_22k (header 97580610dd8f): 595 lines, l0 5798
+objects {'lift': 55, 'place': 144, 'run': 102, 'seg': 54} aliases 160 pack {}
+ids minted 0, reused by geometry 0
+hand lifts not in the bake: Direttissima
+site 0cf91d9e9f55, planet it_22k (header 97580610dd8f), l0 5798, ln 595
+lines by class: advanced 16, easy 82, ground_lift 17, intermediate 98, lift 39, link 1, other 8, river 334
+lift lines 56, run/link lines 205, rivers 334
+objects by kind: lift 55, place 144, run 102, seg 54 | children 207 | aliases 160 | unstable 0
+runn lines 151 in 102 runs, unnamed pieces 54
+places 144, props 0, crowds 0, instance rows bound 0
+worst line distance 0.69 m, frame error 0.31 m
+hand lifts not matched: Direttissima
+hand places not baked: Rocca di Sestola
+0cf91d9e9f55.doc.json   147515 bytes raw,  38008 gzip
+0cf91d9e9f55.bind.json   10874 bytes raw,   3775 gzip
+0cf91d9e9f55.ids.json    56819 bytes raw,  11575 gzip
+OK

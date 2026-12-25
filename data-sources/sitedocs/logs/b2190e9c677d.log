@@ -1,0 +1,16 @@
+b2190e9c677d in caucasus_5k (header cb7fade5135c): 3 lines, l0 1421
+objects {'lift': 2, 'place': 1, 'seg': 1} aliases 1 pack {}
+ids minted 0, reused by geometry 0
+site b2190e9c677d, planet caucasus_5k (header cb7fade5135c), l0 1421, ln 3
+lines by class: lift 2, other 1
+lift lines 2, run/link lines 1, rivers 0
+objects by kind: lift 2, place 1, seg 1 | children 2 | aliases 1 | unstable 0
+runn lines 0 in 0 runs, unnamed pieces 1
+places 1, props 0, crowds 0, instance rows bound 0
+worst line distance 0.59 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+b2190e9c677d.doc.json     1999 bytes raw,    947 gzip
+b2190e9c677d.bind.json     463 bytes raw,    305 gzip
+b2190e9c677d.ids.json      662 bytes raw,    280 gzip
+OK

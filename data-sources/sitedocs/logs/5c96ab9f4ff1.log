@@ -1,0 +1,17 @@
+5c96ab9f4ff1 in it_22k (header 97580610dd8f): 287 lines, l0 7234
+objects {'lift': 35, 'place': 128, 'run': 78, 'seg': 56} aliases 143 pack {}
+ids minted 0, reused by geometry 0
+hand lifts not in the bake: Campo Scuola Vareno, Duadello
+site 5c96ab9f4ff1, planet it_22k (header 97580610dd8f), l0 7234, ln 287
+lines by class: advanced 16, easy 47, ground_lift 10, intermediate 76, lift 28, other 8, river 102
+lift lines 38, run/link lines 147, rivers 102
+objects by kind: lift 35, place 128, run 78, seg 56 | children 126 | aliases 143 | unstable 0
+runn lines 91 in 78 runs, unnamed pieces 56
+places 128, props 0, crowds 0, instance rows bound 0
+worst line distance 0.68 m, frame error 0.39 m
+hand lifts not matched: Campo Scuola Vareno, Duadello
+hand places not baked: none
+5c96ab9f4ff1.doc.json   119376 bytes raw,  30569 gzip
+5c96ab9f4ff1.bind.json    8428 bytes raw,   2763 gzip
+5c96ab9f4ff1.ids.json    48326 bytes raw,   9561 gzip
+OK

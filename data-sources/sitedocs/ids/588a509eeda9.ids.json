@@ -1,0 +1,21 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"lift:luggi-leitner-lift":{"keys":["name:luggi leitner lift","osm:way/240617671"],"kind":"lift","sig":[-253,204,253,-345]},
+"lift:luggi-leitner-lift/sec.1":{"keys":["osm:way/240617671"],"kind":"sec","sig":[-253,204,253,-345]},
+"lift:osm-w1435839020":{"keys":["osm:way/1435839020"],"kind":"lift","sig":[46,342,55,286]},
+"lift:osm-w1435839020/sec.1":{"keys":["osm:way/1435839020"],"kind":"sec","sig":[46,342,55,286]},
+"place:osm-n240129455":{"keys":["name:möggers","osm:node/240129455"],"kind":"place","sig":[-616,-787]},
+"place:osm-n258859781":{"keys":["name:möggers-weienried","osm:node/258859781"],"kind":"place","sig":[-401,399]},
+"place:osm-n3343916918":{"keys":["name:buchans","osm:node/3343916918"],"kind":"place","sig":[-269,1284]},
+"place:osm-n3343916919":{"keys":["name:sellengehr","osm:node/3343916919"],"kind":"place","sig":[-1101,891]},
+"place:osm-n4349445598":{"keys":["name:restaurant waldglück","osm:node/4349445598"],"kind":"place","sig":[206,-567]},
+"place:osm-n7031459283":{"keys":["name:oberschwenden","osm:node/7031459283"],"kind":"place","sig":[199,-603]},
+"place:osm-n7031459306":{"keys":["name:unterschwenden","osm:node/7031459306"],"kind":"place","sig":[222,-103]},
+"seg:osm-w1435839017":{"keys":["osm:way/1435839017"],"kind":"seg","sig":[218,-307,-246,196]},
+"seg:osm-w1435839018":{"keys":["osm:way/1435839018"],"kind":"seg","sig":[172,-222,-1,-24]},
+"seg:osm-w1435839019":{"keys":["osm:way/1435839019"],"kind":"seg","sig":[112,-163,30,345]}
+},
+"site":"588a509eeda9"
+}

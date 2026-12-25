@@ -1,0 +1,16 @@
+f779413fc0d0 in fr_22k (header 74316d1704b5): 55 lines, l0 16828
+objects {'lift': 6, 'place': 24, 'run': 24, 'seg': 10} aliases 16 pack {}
+ids minted 0, reused by geometry 0
+site f779413fc0d0, planet fr_22k (header 74316d1704b5), l0 16828, ln 55
+lines by class: advanced 4, easy 14, ground_lift 2, intermediate 15, lift 4, link 5, river 11
+lift lines 6, run/link lines 38, rivers 11
+objects by kind: lift 6, place 24, run 24, seg 10 | children 34 | aliases 16 | unstable 0
+runn lines 28 in 24 runs, unnamed pieces 10
+places 24, props 0, crowds 0, instance rows bound 0
+worst line distance 0.70 m, frame error 0.33 m
+hand lifts not matched: none
+hand places not baked: none
+f779413fc0d0.doc.json    28255 bytes raw,   8118 gzip
+f779413fc0d0.bind.json    2085 bytes raw,    884 gzip
+f779413fc0d0.ids.json    10461 bytes raw,   2313 gzip
+OK

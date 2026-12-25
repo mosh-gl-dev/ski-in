@@ -1,0 +1,36 @@
+{
+"aliases":{
+"place:nagelschmiede-geschl":"place:osm-w119137539",
+"place:sportalm-kaiserau":"place:osm-w463127191",
+"place:wagenbankalm":"place:osm-w380391156"
+},
+"base":{"planet":"at_20k","src":["planet:at_20k","openskimap:data-sources/sitedocs/src/fff28bdf7555.skimap.json","osm:data-sources/osm/sites/fff28bdf7555.pkl"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[47.52653,14.490385],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.33,"unit":"m"},
+"key":"kaiserau",
+"objects":{
+"lift:babylift":{"kind":"lift","name":"Babylift","props":{"lift_kind":"carpet","state":"open"},"r":1,"sections":[{"id":"lift:babylift/sec.1","line":[[-315,347],[-304,339]],"pylons":"baked","src":["osm:way/262897782","skimap:8bd2aaca5f46f0a1684f81cb163668a5001a6043"]}],"src":["osm:way/262897782","skimap:8bd2aaca5f46f0a1684f81cb163668a5001a6043"]},
+"lift:brunntallift":{"kind":"lift","name":"Brunntallift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:brunntallift/sec.1","line":[[-425,10],[-340,-8],[-255,-25],[127,-105],[213,-123],[383,-157],[425,-167]],"pylons":"baked","src":["osm:way/169883525","skimap:c5e3d115e2ef82d6760e25732291895f2ed6ec0b"]}],"src":["osm:way/169883525","skimap:c5e3d115e2ef82d6760e25732291895f2ed6ec0b"]},
+"lift:osm-w1031367857":{"kind":"lift","props":{"lift_kind":"carpet","state":"open"},"r":1,"sections":[{"id":"lift:osm-w1031367857/sec.1","line":[[-304,356],[-279,340]],"pylons":"baked","src":["osm:way/1031367857","skimap:8a5b6ef952c8bb7b8dc79fc1c226d7d62b146ed8"]}],"src":["osm:way/1031367857","skimap:8a5b6ef952c8bb7b8dc79fc1c226d7d62b146ed8"]},
+"lift:schlosslift":{"kind":"lift","name":"Schlosslift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:schlosslift/sec.1","line":[[-381,291],[-341,273],[-259,236],[-138,180],[-57,143],[-16,125]],"pylons":"baked","src":["osm:way/169883529","skimap:5aed1619ac8fd3c3b2b3e7bffc26a01fda6a51c0"]}],"src":["osm:way/169883529","skimap:5aed1619ac8fd3c3b2b3e7bffc26a01fda6a51c0"]},
+"lift:sportalmlift":{"kind":"lift","name":"Sportalmlift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:sportalmlift/sec.1","line":[[-378,299],[-341,283],[-231,231],[-194,214]],"pylons":"baked","src":["osm:way/169883531","skimap:d86d7e66373da3a964ac21c5fc9cb069224e57a3"]}],"src":["osm:way/169883531","skimap:d86d7e66373da3a964ac21c5fc9cb069224e57a3"]},
+"place:osm-w119137539":{"at":[-1774,502],"kind":"place","name":"Nagelschmiede (geschl.)","props":{"place_kind":"food"},"r":1,"src":["osm:way/119137539"]},
+"place:osm-w380391156":{"at":[1418,-576],"kind":"place","name":"Wagenbänkalm","props":{"place_kind":"food"},"r":1,"src":["osm:way/380391156"]},
+"place:osm-w463127191":{"at":[-436,337],"kind":"place","name":"Sportalm Kaiserau","props":{"place_kind":"food"},"r":1,"src":["osm:way/463127191"]},
+"seg:osm-w1031367855":{"kind":"seg","line":[[-287,336],[-310,351]],"name":"Babyliftabfahrt","props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/1031367855","skimap:4aa78528825eb5d5d706272c87bedbfeefbefd36"]},
+"seg:osm-w1031367856":{"kind":"seg","line":[[-279,340],[-308,336]],"name":"Babyliftabfahrt","props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/1031367856","skimap:b8e8ffa76a429dc02d5cc9b4356694de233047d6"]},
+"seg:osm-w1138418166":{"kind":"seg","line":[[381,-157],[377,-143]],"props":{"grade":"link","state":"open"},"r":1,"src":["osm:way/1138418166","skimap:5e0864c0e8a5ea42d415a5c7d6802cb805648659"]},
+"seg:osm-w1138418167":{"kind":"seg","line":[[-384,276],[-382,308],[-318,341]],"props":{"grade":"link","state":"open"},"r":1,"src":["osm:way/1138418167","osm:way/1138418168","skimap:ba1cd00c3dc89053359108f90d53a28df94e2e30"]},
+"seg:osm-w396519927":{"kind":"seg","line":[[-304,339],[-304,356]],"name":"Babyliftabfahrt","props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/396519927","skimap:e396f6427860644930a9abbd77b4bf9b7ae11dbd"]},
+"seg:osm-w396519928":{"kind":"seg","line":[[377,-143],[344,-118],[307,-116],[230,-89],[190,-94],[157,-64],[115,-62],[72,-74],[34,-57],[7,-22],[-35,-12],[-78,-24],[-116,-4],[-149,18],[-193,18],[-236,7],[-280,3],[-354,47],[-396,42],[-425,10]],"name":"Brunntalabfahrt","props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/396519928","skimap:6bee36afb1123c5846ef0ee24beca7b3df9a4877"]},
+"seg:osm-w396519929":{"kind":"seg","line":[[-66,147],[-67,113],[-109,105],[-173,154],[-215,153],[-269,216],[-311,212],[-384,250],[-381,291]],"name":"Schlossliftabfahrt","props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/396519929","skimap:086c0aa23e42e3d02ae9e9dc3f66374b96e83dba"]},
+"seg:osm-w396519930":{"kind":"seg","line":[[-248,239],[-242,267],[-281,277],[-309,301],[-346,312],[-378,299]],"name":"Sportalmabfahrt","props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/396519930","skimap:677313f7b41fe83ae8ba836903e8f0cb40cb82c9"]},
+"seg:osm-w396520075":{"kind":"seg","line":[[-123,103],[-164,89],[-207,80],[-294,71],[-378,52]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/396520075","skimap:37e1d138cca7109f27cccb93285ae253c30d4769"]},
+"seg:osm-w396520076":{"kind":"seg","line":[[-128,17],[-183,113],[-190,149]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/396520076","skimap:9d2c42f737f837ca9365581446b31fa07b3d92cd"]},
+"seg:osm-w404739866":{"kind":"seg","line":[[381,-157],[362,-120],[336,-85],[305,-55],[268,24],[249,33],[244,-9],[222,-47],[212,-133],[207,-177],[191,-217],[165,-250],[92,-299],[52,-313],[10,-326],[-29,-346],[-71,-354],[-113,-343],[-147,-316],[-171,-280],[-186,-239],[-192,-196],[-189,-152],[-190,-109],[-207,-69],[-242,-43],[-278,-19],[-306,14]],"name":"Brunntal-Familienabfahrt","props":{"grade":"blue","state":"open"},"r":1,"src":["osm:relation/6067985","osm:way/404739866","skimap:76a4e197719b27fd95acdde58421053c3b1849b1"]}
+},
+"rev":1,
+"site":"fff28bdf7555",
+"site_aliases":[],
+"title":{"en":"Kaiserau","he":""}
+}

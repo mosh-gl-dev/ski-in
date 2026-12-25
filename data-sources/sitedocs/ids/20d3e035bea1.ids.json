@@ -1,0 +1,16 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"lift:osm-w628597924":{"keys":["osm:way/628597924"],"kind":"lift","sig":[292,417,-300,-187]},
+"lift:osm-w628597924/sec.1":{"keys":["osm:way/628597924"],"kind":"sec","sig":[292,417,-300,-187]},
+"seg:osm-w628597903":{"keys":["osm:way/628597903"],"kind":"seg","sig":[-162,-490,-2,-272]},
+"seg:osm-w628597904":{"keys":["osm:way/628597904"],"kind":"seg","sig":[-276,-365,-178,-333]},
+"seg:osm-w628597905":{"keys":["osm:way/628597905"],"kind":"seg","sig":[-178,-333,-62,-283]},
+"seg:osm-w628597906":{"keys":["osm:way/628597906"],"kind":"seg","sig":[-350,-243,-16,-271]},
+"seg:osm-w628597907":{"keys":["osm:way/628597907"],"kind":"seg","sig":[20,121,327,512]},
+"seg:osm-w628597908":{"keys":["osm:way/628597908"],"kind":"seg","sig":[20,121,344,512]},
+"seg:osm-w628597909":{"keys":["osm:way/628597909"],"kind":"seg","sig":[-339,-234,20,121]}
+},
+"site":"20d3e035bea1"
+}

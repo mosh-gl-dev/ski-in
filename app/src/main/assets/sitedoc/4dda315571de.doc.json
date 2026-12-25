@@ -1,0 +1,41 @@
+{
+"aliases":{
+"place:alpengasthof-isopp":"place:osm-n1709598854",
+"place:deckerhutte":"place:osm-w289104406",
+"place:flattnitz":"place:osm-n185435235",
+"place:furstenhutte":"place:osm-w577961722",
+"place:hirnbodenhutte":"place:osm-w176853522",
+"place:hirnkopfhutte":"place:osm-w577961729",
+"place:jausenstation-christa":"place:osm-n1913824122",
+"place:jausenstation-christl":"place:osm-w121997572",
+"place:wintertalerhutte":"place:osm-w289104407"
+},
+"base":{"planet":"at_20k","src":["planet:at_20k","openskimap:data-sources/sitedocs/src/4dda315571de.skimap.json","osm:data-sources/osm/sites/4dda315571de.pkl"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[46.939075,14.01098],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.92,"unit":"m"},
+"key":"flattnitz",
+"objects":{
+"lift:osm-w614227882":{"kind":"lift","props":{"lift_kind":"carpet","state":"open"},"r":1,"sections":[{"id":"lift:osm-w614227882/sec.1","line":[[908,495],[906,479]],"pylons":"baked","src":["osm:way/614227882","skimap:47f541a4db7651b993b8d534aaaf25cd55dc4266"]}],"src":["osm:way/614227882","skimap:47f541a4db7651b993b8d534aaaf25cd55dc4266"]},
+"lift:platzermuldenlift":{"kind":"lift","name":"Platzermuldenlift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:platzermuldenlift/sec.1","line":[[802,575],[612,476],[422,376],[233,276]],"pylons":"baked","src":["osm:way/161274846","skimap:61ed4f4a0522af910cac0de0d8dc57b27e1ce993"]}],"src":["osm:way/161274846","skimap:61ed4f4a0522af910cac0de0d8dc57b27e1ce993"]},
+"place:osm-n1709598854":{"at":[849,568],"kind":"place","name":"Alpengasthof Isopp","props":{"place_kind":"food"},"r":1,"src":["osm:node/1709598854"]},
+"place:osm-n185435235":{"at":[1388,699],"kind":"place","name":"Flattnitz","props":{"place_kind":"village"},"r":1,"src":["osm:node/185435235"]},
+"place:osm-n1913824122":{"at":[1074,1600],"kind":"place","name":"Jausenstation Christa","props":{"place_kind":"food"},"r":1,"src":["osm:node/1913824122"]},
+"place:osm-w121997572":{"at":[1054,1752],"kind":"place","name":"Jausenstation Christl","props":{"place_kind":"food"},"r":1,"src":["osm:way/121997572"]},
+"place:osm-w176853522":{"at":[-1144,448],"kind":"place","name":"Hirnbodenhütte","props":{"place_kind":"food"},"r":1,"src":["osm:way/176853522"]},
+"place:osm-w289104406":{"at":[-1902,494],"kind":"place","name":"Deckerhütte","props":{"place_kind":"food"},"r":1,"src":["osm:way/289104406"]},
+"place:osm-w289104407":{"at":[-1919,466],"kind":"place","name":"Wintertalerhütte","props":{"place_kind":"food"},"r":1,"src":["osm:way/289104407"]},
+"place:osm-w577961722":{"at":[-1138,652],"kind":"place","name":"Fürstenhütte","props":{"place_kind":"food"},"r":1,"src":["osm:way/577961722"]},
+"place:osm-w577961729":{"at":[12,-589],"kind":"place","name":"Hirnkopfhütte","props":{"place_kind":"food"},"r":1,"src":["osm:way/577961729"]},
+"run:kanonenrohr":{"kind":"run","name":"Kanonenrohr","props":{"grade":"black","state":"open"},"prov":{"grade":"bake.line_cls","name":"bake.runn"},"r":1,"segs":[{"id":"run:kanonenrohr/s01","line":[[-1,-582],[-19,-541],[-6,-502],[0,-458],[-20,-372],[-22,-329],[-36,-287],[-56,-156],[-50,-113],[-49,-73],[-71,-36],[-43,-2],[94,110],[159,170],[314,255],[348,282],[369,320]],"src":["osm:way/476005214","skimap:bbdf0ba593b92894112809a2c12abc59b49635a9"]}],"src":["osm:way/476005214","skimap:bbdf0ba593b92894112809a2c12abc59b49635a9"]},
+"seg:osm-w417870553":{"kind":"seg","line":[[-1,-582],[-7,-543],[3,-500],[-15,-412],[13,-386],[52,-404],[123,-459],[167,-467],[207,-454],[245,-430],[328,-398],[363,-369],[383,-331],[383,-286],[401,-247],[428,-211],[518,-111],[596,-65],[675,-23],[713,2],[753,21],[797,28],[886,31],[926,50],[962,78],[1028,137],[1048,177],[1036,204]],"props":{"grade":"black","state":"open"},"r":1,"src":["osm:way/417870553","skimap:a568cd6ef8957fbf2db44bc64a67bb5ad036440a"]},
+"seg:osm-w417870556":{"kind":"seg","line":[[21,-582],[-22,-575],[-64,-561],[-108,-556],[-142,-534],[-169,-499],[-213,-422],[-236,-384],[-267,-353],[-341,-304],[-382,-295],[-424,-282],[-464,-263],[-474,-225],[-443,-196],[-405,-172],[-318,-159],[-280,-138],[-267,-97],[-257,-54],[-252,35],[-245,123],[-233,166],[-214,206],[-181,235],[-130,171],[-88,163],[-48,181],[-18,214],[13,246],[54,263],[95,276],[140,275],[229,276],[273,275],[314,286],[352,310],[393,315],[465,367],[504,389],[584,427],[625,438],[668,428],[705,404],[818,332],[933,265],[969,240],[1009,224],[1042,207]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/417870556","skimap:04895c069daa655511f30322aa4bb578ca073b5f"]},
+"seg:osm-w417870560":{"kind":"seg","line":[[340,323],[379,345],[461,378],[750,493],[811,557],[787,569]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/417870560","skimap:58fd7637fca47cd892021e6de4d5e8ac9a0178ab"]},
+"seg:osm-w417870562":{"kind":"seg","line":[[335,300],[346,342],[458,412],[607,508],[647,526],[771,573],[809,575]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/417870562","skimap:82b9efef81ab8c896515cf14c0c98e2deb1c00c6"]},
+"seg:osm-w417870564":{"kind":"seg","line":[[-177,237],[-192,271],[-316,317],[-565,407],[-689,452],[-772,481],[-976,566],[-1018,576],[-1036,563]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/417870564","skimap:14d22701e7d290fe12a69c4cb8fd1eb8c32bd737"]},
+"seg:osm-w417870566":{"kind":"seg","line":[[-289,307],[-376,306],[-418,312],[-539,364],[-659,415],[-700,432],[-781,463],[-986,539],[-1028,551],[-1045,577]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/417870566","skimap:824c58ec727874eaac7b966e2f0910f47ce10827"]}
+},
+"rev":1,
+"site":"4dda315571de",
+"site_aliases":[],
+"title":{"en":"Flattnitz","he":""}
+}

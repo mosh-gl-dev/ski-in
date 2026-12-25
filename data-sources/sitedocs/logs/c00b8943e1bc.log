@@ -1,0 +1,17 @@
+c00b8943e1bc in at_20k (header a190224745dc): 82 lines, l0 19472
+objects {'lift': 10, 'place': 14, 'run': 25} aliases 21 pack {}
+ids minted 0, reused by geometry 0
+places without a source: Rotsohlalm
+site c00b8943e1bc, planet at_20k (header a190224745dc), l0 19472, ln 82
+lines by class: advanced 4, easy 15, ground_lift 1, intermediate 12, lift 9, other 1, river 40
+lift lines 10, run/link lines 32, rivers 40
+objects by kind: lift 10, place 14, run 25 | children 42 | aliases 21 | unstable 1
+runn lines 32 in 25 runs, unnamed pieces 0
+places 14, props 0, crowds 0, instance rows bound 0
+worst line distance 0.66 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+c00b8943e1bc.doc.json    21460 bytes raw,   5590 gzip
+c00b8943e1bc.bind.json    1547 bytes raw,    704 gzip
+c00b8943e1bc.ids.json     8678 bytes raw,   1808 gzip
+OK

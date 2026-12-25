@@ -1,0 +1,17 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"lift:karakaya-telesiej":{"keys":["name:karakaya telesiej","osm:way/294034799"],"kind":"lift","sig":[363,674,280,-686]},
+"lift:karakaya-telesiej/sec.1":{"keys":["osm:way/294034799"],"kind":"sec","sig":[363,674,280,-686]},
+"lift:sakl-bel-teleski":{"keys":["name:saklıbel teleski","osm:way/294034800"],"kind":"lift","sig":[354,691,-357,530]},
+"lift:sakl-bel-teleski/sec.1":{"keys":["osm:way/294034800"],"kind":"sec","sig":[354,691,-357,530]},
+"place:osm-n7596302845":{"keys":["name:taurus caffee & tea hause","osm:node/7596302845"],"kind":"place","sig":[375,707]},
+"seg:osm-w294034803":{"keys":["osm:way/294034803"],"kind":"seg","sig":[-363,524,355,682]},
+"seg:osm-w294034804":{"keys":["osm:way/294034804"],"kind":"seg","sig":[273,-691,357,675]},
+"seg:osm-w294034805":{"keys":["osm:way/294034805"],"kind":"seg","sig":[-307,103,-151,278]},
+"seg:osm-w294034806":{"keys":["osm:way/294034806"],"kind":"seg","sig":[-138,-27,-25,284]},
+"seg:osm-w294034807":{"keys":["osm:way/294034807"],"kind":"seg","sig":[-356,522,349,684]}
+},
+"site":"c5d0a5c57ae4"
+}

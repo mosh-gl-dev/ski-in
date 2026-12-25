@@ -1,0 +1,89 @@
+{
+ "about": "Undo of an add removes the overlay object; a later op on it becomes an orphan.",
+ "batch": {
+  "base_rev": 1,
+  "batch": "g-undo-add",
+  "device": "golden",
+  "ops": [
+   {
+    "batch": "g-a1",
+    "op": "revert"
+   }
+  ],
+  "seq": 3,
+  "site": "3e67d6a45d39",
+  "t": 1798000000000,
+  "v": 1,
+  "via": "hand"
+ },
+ "ctx": {
+  "heading_deg": 0,
+  "profile": "phone",
+  "span_m": 600
+ },
+ "expect": {
+  "diff": {
+   "HIDE": [
+    "u:6b663678-ca5e-35e0-848f-5652c0f73301"
+   ]
+  },
+  "objects": {
+   "u:6b663678-ca5e-35e0-848f-5652c0f73301": "#absent"
+  },
+  "ok": true,
+  "orphans": [
+   {
+    "batch": "g-a2",
+    "op": 0
+   }
+  ],
+  "reverted": [
+   "g-a1"
+  ]
+ },
+ "history": [
+  {
+   "base_rev": 1,
+   "batch": "g-a1",
+   "device": "golden",
+   "ops": [
+    {
+     "at": {
+      "ref": "place:idalp"
+     },
+     "kind": "place",
+     "op": "add",
+     "props": {
+      "place_kind": "food"
+     },
+     "tmp": "n1"
+    }
+   ],
+   "seq": 1,
+   "site": "3e67d6a45d39",
+   "t": 1798000000000,
+   "v": 1,
+   "via": "hand"
+  },
+  {
+   "base_rev": 1,
+   "batch": "g-a2",
+   "device": "golden",
+   "ops": [
+    {
+     "amount": "bit",
+     "dir": "east",
+     "id": "u:6b663678-ca5e-35e0-848f-5652c0f73301",
+     "op": "nudge"
+    }
+   ],
+   "seq": 2,
+   "site": "3e67d6a45d39",
+   "t": 1798000000000,
+   "v": 1,
+   "via": "hand"
+  }
+ ],
+ "name": "revert_add",
+ "site": "3e67d6a45d39"
+}

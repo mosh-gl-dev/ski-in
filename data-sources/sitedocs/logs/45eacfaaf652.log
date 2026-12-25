@@ -1,0 +1,17 @@
+45eacfaaf652 in it_22k (header 97580610dd8f): 149 lines, l0 10102
+objects {'lift': 11, 'place': 40, 'prop': 1, 'run': 49, 'seg': 5} aliases 47 pack {}
+ids minted 0, reused by geometry 0
+hand lifts not in the bake: Val di Lei
+site 45eacfaaf652, planet it_22k (header 97580610dd8f), l0 10102, ln 149
+lines by class: advanced 4, easy 38, ground_lift 5, intermediate 26, lift 8, other 2, river 66
+lift lines 13, run/link lines 70, rivers 66
+objects by kind: lift 11, place 40, prop 1, run 49, seg 5 | children 78 | aliases 47 | unstable 0
+runn lines 65 in 49 runs, unnamed pieces 5
+places 40, props 1, crowds 0, instance rows bound 1
+worst line distance 0.67 m, frame error 0.34 m
+hand lifts not matched: Val di Lei
+hand places not baked: none
+45eacfaaf652.doc.json    49460 bytes raw,  12233 gzip
+45eacfaaf652.bind.json    2898 bytes raw,   1220 gzip
+45eacfaaf652.ids.json    20559 bytes raw,   3860 gzip
+OK

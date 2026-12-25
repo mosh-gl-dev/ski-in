@@ -1,0 +1,44 @@
+{
+ "about": "some = 3 x bit = 54 m at a 600 m span.",
+ "batch": {
+  "base_rev": 1,
+  "batch": "g-nudge",
+  "device": "golden",
+  "ops": [
+   {
+    "amount": "some",
+    "dir": "north",
+    "id": "place:alpenhaus",
+    "op": "nudge"
+   }
+  ],
+  "seq": 1,
+  "site": "3e67d6a45d39",
+  "t": 1798000000000,
+  "v": 1,
+  "via": "hand"
+ },
+ "ctx": {
+  "heading_deg": 0,
+  "profile": "phone",
+  "span_m": 600
+ },
+ "expect": {
+  "diff": {
+   "GEOM": [
+    "place:alpenhaus"
+   ]
+  },
+  "objects": {
+   "place:alpenhaus": {
+    "at": [
+     -2043,
+     1667
+    ]
+   }
+  },
+  "ok": true
+ },
+ "name": "nudge_north_some",
+ "site": "3e67d6a45d39"
+}

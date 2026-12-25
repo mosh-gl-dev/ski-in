@@ -1,0 +1,37 @@
+{
+"aliases":{
+"place:breitenstein":"place:osm-n268773089",
+"place:breitenstein-956":"place:osm-n268773089",
+"place:hotel-alpenblick":"place:osm-w148051155",
+"place:kirchschlag-bei-linz":"place:osm-n240075508",
+"place:maurerwirt":"place:osm-w143016978",
+"place:rohrach":"place:osm-n240069691",
+"place:strich":"place:osm-n240105844",
+"place:waldhausl":"place:osm-w179148501"
+},
+"base":{"planet":"at_20k","src":["planet:at_20k","openskimap:data-sources/sitedocs/src/fbebfabd0ad7.skimap.json","osm:data-sources/osm/sites/fbebfabd0ad7.pkl"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[48.416215,14.28095],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.07,"unit":"m"},
+"key":"kirchschlag",
+"objects":{
+"lift:babylift":{"kind":"lift","name":"Babylift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:babylift/sec.1","line":[[28,-104],[-14,-102],[-99,-100],[-183,-96],[-225,-94]],"pylons":"baked","src":["osm:way/147758829","skimap:fa8c9e8cdcb15a1701469241971ea4483af44360"]}],"src":["osm:way/147758829","skimap:fa8c9e8cdcb15a1701469241971ea4483af44360"]},
+"lift:hauslift":{"kind":"lift","name":"Hauslift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:hauslift/sec.1","line":[[231,14],[144,21],[57,28],[-30,36],[-118,43],[-161,47]],"pylons":"baked","src":["osm:way/147758832","skimap:2c2498ae91ecb755acf8baaf32cb60c6e25600eb"]}],"src":["osm:way/147758832","skimap:2c2498ae91ecb755acf8baaf32cb60c6e25600eb"]},
+"lift:kaiserlift":{"kind":"lift","name":"Kaiserlift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:kaiserlift/sec.1","line":[[-24,-132],[-105,-144],[-186,-155],[-267,-166]],"pylons":"baked","src":["osm:way/209435265","skimap:fda62a9893cf26885449cc0dd046c7808b7de161"]}],"src":["osm:way/209435265","skimap:fda62a9893cf26885449cc0dd046c7808b7de161"]},
+"lift:waldlift":{"kind":"lift","name":"Waldlift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:waldlift/sec.1","line":[[229,2],[146,-8],[62,-18],[-21,-28],[-105,-38],[-188,-48]],"pylons":"baked","src":["osm:way/147758831","skimap:9af50982f92bb7058a4e509ed38838683091e650"]}],"src":["osm:way/147758831","skimap:9af50982f92bb7058a4e509ed38838683091e650"]},
+"place:osm-n240069691":{"at":[-1002,-1073],"kind":"place","name":"Rohrach","props":{"place_kind":"village"},"r":1,"src":["osm:node/240069691"]},
+"place:osm-n240075508":{"at":[-333,-347],"kind":"place","name":"Kirchschlag bei Linz","props":{"place_kind":"village"},"r":1,"src":["osm:node/240075508"]},
+"place:osm-n240105844":{"at":[1285,377],"kind":"place","name":"Strich","props":{"place_kind":"village"},"r":1,"src":["osm:node/240105844"]},
+"place:osm-n268773089":{"at":[-495,-92],"kind":"place","name":"Breitenstein 956","props":{"place_kind":"peak"},"r":1,"src":["osm:node/268773089"]},
+"place:osm-w143016978":{"at":[-377,-372],"kind":"place","name":"Maurerwirt","props":{"place_kind":"food"},"r":1,"src":["osm:way/143016978"]},
+"place:osm-w148051155":{"at":[-1042,-1028],"kind":"place","name":"Hotel Alpenblick","props":{"place_kind":"food"},"r":1,"src":["osm:way/148051155"]},
+"place:osm-w179148501":{"at":[-768,-83],"kind":"place","name":"Waldhäusl","props":{"place_kind":"food"},"r":1,"src":["osm:way/179148501"]},
+"seg:osm-w1453120418":{"kind":"seg","line":[[-168,-45],[-130,-23],[-96,2],[-10,1],[12,36],[41,65],[83,74],[123,89],[163,105]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/1453120418","skimap:f5db46ee435a95ed221b2324d566feea0e6d8a01"]},
+"seg:osm-w1453120419":{"kind":"seg","line":[[236,9],[224,2]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/1453120419","skimap:678e346a1522dcfa12fad3a80551f84c51444dcf"]},
+"seg:osm-w252747335":{"kind":"seg","line":[[-196,-95],[-161,-70],[-33,-64],[9,-65],[22,-104]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/252747335","skimap:fb8ecc9a6b0891312bf1a343a5ac0f45168738e0"]},
+"seg:osm-w252747336":{"kind":"seg","line":[[-132,45],[-98,69],[-18,95],[43,152],[81,165],[121,154],[179,97],[215,75],[248,49],[262,15],[225,14]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/252747336","skimap:a6685a1a0dfb9dc20e96659188e49e25c71923ee"]}
+},
+"rev":1,
+"site":"fbebfabd0ad7",
+"site_aliases":[],
+"title":{"en":"Kirchschlag","he":""}
+}

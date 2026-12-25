@@ -1,0 +1,16 @@
+9b9844341ed6 in fr_22k (header 74316d1704b5): 135 lines, l0 14284
+objects {'lift': 29, 'place': 39, 'run': 46, 'seg': 34} aliases 27 pack {}
+ids minted 0, reused by geometry 0
+site 9b9844341ed6, planet fr_22k (header 74316d1704b5), l0 14284, ln 135
+lines by class: advanced 11, easy 38, ground_lift 4, intermediate 27, lift 25, link 20, river 10
+lift lines 29, run/link lines 96, rivers 10
+objects by kind: lift 29, place 39, run 46, seg 34 | children 91 | aliases 27 | unstable 0
+runn lines 62 in 46 runs, unnamed pieces 34
+places 39, props 0, crowds 0, instance rows bound 0
+worst line distance 0.70 m, frame error 0.34 m
+hand lifts not matched: none
+hand places not baked: Auberge La Jabiore, Prapic
+9b9844341ed6.doc.json    64969 bytes raw,  17673 gzip
+9b9844341ed6.bind.json    4193 bytes raw,   1552 gzip
+9b9844341ed6.ids.json    24813 bytes raw,   5007 gzip
+OK

@@ -1,0 +1,23 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"lift:babylift":{"keys":["name:babylift","osm:way/661150169"],"kind":"lift","sig":[-84,303,-94,105]},
+"lift:babylift/sec.1":{"keys":["osm:way/661150169"],"kind":"sec","sig":[-84,303,-94,105]},
+"lift:kurvenlift":{"keys":["name:kurvenlift","osm:way/1054820302"],"kind":"lift","sig":[47,257,110,-314]},
+"lift:kurvenlift/sec.1":{"keys":["osm:way/1054820302"],"kind":"sec","sig":[47,257,110,-314]},
+"lift:schlepplift":{"keys":["name:schlepplift","osm:way/126228640"],"kind":"lift","sig":[-94,305,-110,-241]},
+"lift:schlepplift/sec.1":{"keys":["osm:way/126228640"],"kind":"sec","sig":[-94,305,-110,-241]},
+"place:osm-n10951272919":{"keys":["name:restaurant familienhof sereinig","osm:node/10951272919"],"kind":"place","sig":[-71,393]},
+"place:osm-n240049517":{"keys":["name:bodental/poden","osm:node/240049517"],"kind":"place","sig":[-333,339]},
+"place:osm-n891515821":{"keys":["name:bodenbauer/podnar","osm:node/891515821"],"kind":"place","sig":[-1384,-827]},
+"place:osm-w295697941":{"keys":["name:berggasthof-pension lausegger","osm:way/295697941"],"kind":"place","sig":[-226,1191]},
+"seg:osm-w1054820303":{"keys":["osm:way/1054820303"],"kind":"seg","sig":[90,-267,43,250]},
+"seg:osm-w1054820304":{"keys":["osm:way/1054820304"],"kind":"seg","sig":[-94,119,-94,296]},
+"seg:osm-w1054820305":{"keys":["osm:way/1054820305"],"kind":"seg","sig":[-91,300,-85,294]},
+"seg:osm-w1054820306":{"keys":["osm:way/1054820306","osm:way/1054820307"],"kind":"seg","sig":[-110,-185,-4,217]},
+"seg:osm-w1054820308":{"keys":["osm:way/1054820308"],"kind":"seg","sig":[-65,44,-74,97]},
+"seg:osm-w1054820309":{"keys":["osm:way/1054820309"],"kind":"seg","sig":[-81,44,-58,96]}
+},
+"site":"ce73e64a7e68"
+}

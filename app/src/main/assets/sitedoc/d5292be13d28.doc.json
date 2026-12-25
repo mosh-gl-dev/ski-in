@@ -1,0 +1,31 @@
+{
+"aliases":{
+"lift:sonnberglift":"lift:sonnberglift-i",
+"place:fink":"place:osm-n1313994293",
+"place:gasthof-pension-leitner":"place:osm-n1313995122",
+"place:wald-am-schoberpass":"place:osm-n240124764"
+},
+"base":{"planet":"at_20k","src":["planet:at_20k","openskimap:data-sources/sitedocs/src/d5292be13d28.skimap.json","osm:data-sources/osm/sites/d5292be13d28.pkl"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[47.45754,14.671755],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.45,"unit":"m"},
+"key":"sonnberglifte_wald_am_sc",
+"objects":{
+"lift:sonnberglift-i":{"kind":"lift","name":"Sonnberglift I","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:sonnberglift-i/sec.1","line":[[75,-623],[70,-580],[60,-494],[54,-451],[44,-366],[39,-323],[23,-195],[1,-24],[-9,62],[-20,147],[-24,190]],"pylons":"baked","src":["osm:way/116585989","skimap:bf69f67b7c3d1fda6fbd2fd0fc265895b6559bd0"]}],"src":["osm:way/116585989","skimap:bf69f67b7c3d1fda6fbd2fd0fc265895b6559bd0"]},
+"lift:sonnberglift-ii":{"kind":"lift","name":"Sonnberglift II","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:sonnberglift-ii/sec.1","line":[[55,90],[71,178],[87,265],[119,440],[135,527]],"pylons":"baked","src":["osm:way/116585909","skimap:600beb77d401e5d0d22fedb3c81594032db609a2"]}],"src":["osm:way/116585909","skimap:600beb77d401e5d0d22fedb3c81594032db609a2"]},
+"lift:sonnberglift-iii":{"kind":"lift","name":"Sonnberglift III","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:sonnberglift-iii/sec.1","line":[[-160,136],[-161,180],[-160,269],[-160,357],[-159,446],[-159,534],[-158,623]],"pylons":"baked","src":["osm:way/116585935","skimap:a60df106caf3613b3530608a21635b586deba085"]}],"src":["osm:way/116585935","skimap:a60df106caf3613b3530608a21635b586deba085"]},
+"place:osm-n1313994293":{"at":[141,-813],"kind":"place","name":"Fink","props":{"place_kind":"food"},"r":1,"src":["osm:node/1313994293"]},
+"place:osm-n1313995122":{"at":[109,-774],"kind":"place","name":"Gasthof Pension Leitner","props":{"place_kind":"food"},"r":1,"src":["osm:node/1313995122"]},
+"place:osm-n240124764":{"at":[230,-901],"kind":"place","name":"Wald am Schoberpaß","props":{"place_kind":"village"},"r":1,"src":["osm:node/240124764"]},
+"seg:osm-w1078668508":{"kind":"seg","line":[[-158,603],[-149,560],[-146,338],[-145,249],[-144,160],[-160,136]],"props":{"grade":"black","state":"open"},"r":1,"src":["osm:way/1078668508","skimap:7be2f89057abc415011e5ed26fd14d43cfbabc85"]},
+"seg:osm-w1078668509":{"kind":"seg","line":[[-23,177],[-3,139],[3,95],[3,52],[-28,-30],[-38,-73],[-41,-117],[-8,-245],[-2,-288],[0,-376],[16,-463],[30,-550],[46,-590],[75,-623]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/1078668509","skimap:10e9bed2fb027646db1d4ca5baeab3197d01891e"]},
+"seg:osm-w1078668510":{"kind":"seg","line":[[131,506],[94,483],[67,448],[50,409],[36,367],[21,281],[-1,151],[16,114],[55,96]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/1078668510","osm:way/1078668512","skimap:4f4d2d723046c00f3b6186ad3b7e69aefce9cac9"]},
+"seg:osm-w1078668511":{"kind":"seg","line":[[-23,177],[-58,150],[-100,138],[-144,135]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/1078668511","skimap:789fe5a6aa1f653173bbcb5f39fe1c5c00b26ae0"]},
+"seg:osm-w1078668513":{"kind":"seg","line":[[19,273],[-26,216],[-57,150]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/1078668513","skimap:bae483599fc44b2a0861a86c4ea6c937d1ccaa60"]},
+"seg:osm-w1078668514":{"kind":"seg","line":[[-158,603],[-81,564],[-38,559],[6,563],[40,537],[74,511],[84,478],[45,458],[14,428],[-12,393],[-32,355],[-61,272],[-102,196],[-144,135]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/1078668514","osm:way/1078668515","skimap:a3f5196f7a106b3f9e32567f4d3d31f90c73486a"]},
+"seg:osm-w1078668516":{"kind":"seg","line":[[40,380],[41,336],[54,294],[90,212],[107,172],[133,86],[152,-1],[160,-89],[153,-132],[119,-214],[104,-256],[69,-385],[33,-466],[23,-509]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/1078668516","skimap:4028bebfb4c154b0136174bd2cfbfda9b0a20ece"]}
+},
+"rev":1,
+"site":"d5292be13d28",
+"site_aliases":[],
+"title":{"en":"Sonnberglifte Wald am Schoberpass","he":""}
+}

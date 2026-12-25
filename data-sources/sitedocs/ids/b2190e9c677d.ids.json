@@ -1,0 +1,13 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"lift:osm-w724758850":{"keys":["osm:way/724758850"],"kind":"lift","sig":[213,-439,-400,134]},
+"lift:osm-w724758850/sec.1":{"keys":["osm:way/724758850"],"kind":"sec","sig":[213,-439,-400,134]},
+"lift:osm-w724758851":{"keys":["osm:way/724758851"],"kind":"lift","sig":[119,439,-420,181]},
+"lift:osm-w724758851/sec.1":{"keys":["osm:way/724758851"],"kind":"sec","sig":[119,439,-420,181]},
+"place:osm-n1911015065":{"keys":["name:sorgun yaylası","osm:node/1911015065"],"kind":"place","sig":[-422,-1252]},
+"seg:osm-w725899284":{"keys":["osm:way/725899284"],"kind":"seg","sig":[-380,138,217,-417]}
+},
+"site":"b2190e9c677d"
+}

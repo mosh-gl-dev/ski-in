@@ -1,0 +1,17 @@
+747cf313a008 in fr_22k (header 74316d1704b5): 96 lines, l0 15643
+objects {'lift': 15, 'place': 46, 'run': 38, 'seg': 27} aliases 42 pack {}
+ids minted 0, reused by geometry 0
+hand lifts not in the bake: TKE - Forclaz
+site 747cf313a008, planet fr_22k (header 74316d1704b5), l0 15643, ln 96
+lines by class: advanced 5, easy 40, ground_lift 2, intermediate 20, lift 13, other 5, river 11
+lift lines 15, run/link lines 70, rivers 11
+objects by kind: lift 15, place 46, run 38, seg 27 | children 58 | aliases 42 | unstable 0
+runn lines 43 in 38 runs, unnamed pieces 27
+places 46, props 0, crowds 0, instance rows bound 0
+worst line distance 0.66 m, frame error 0.36 m
+hand lifts not matched: TKE - Forclaz
+hand places not baked: Mont Mirantin, Pointe de la Grande Journée
+747cf313a008.doc.json    49534 bytes raw,  13405 gzip
+747cf313a008.bind.json    3741 bytes raw,   1335 gzip
+747cf313a008.ids.json    18549 bytes raw,   3865 gzip
+OK

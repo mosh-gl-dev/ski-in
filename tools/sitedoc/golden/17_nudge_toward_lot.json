@@ -1,0 +1,43 @@
+{
+ "about": "'A lot closer to Idalp': lot = 8 x bit = 144 m toward it.",
+ "batch": {
+  "base_rev": 1,
+  "batch": "g-toward",
+  "device": "golden",
+  "ops": [
+   {
+    "amount": "lot",
+    "dir": "toward:place:idalp",
+    "id": "place:alpenhaus",
+    "op": "nudge"
+   }
+  ],
+  "seq": 1,
+  "site": "3e67d6a45d39",
+  "t": 1798000000000,
+  "v": 1,
+  "via": "hand"
+ },
+ "ctx": {
+  "heading_deg": 0,
+  "profile": "phone",
+  "span_m": 600
+ },
+ "expect": {
+  "at_m": {
+   "place:alpenhaus": [
+    -1907,
+    1661
+   ]
+  },
+  "diff": {
+   "GEOM": [
+    "place:alpenhaus"
+   ]
+  },
+  "ok": true,
+  "tol_m": 1
+ },
+ "name": "nudge_toward_lot",
+ "site": "3e67d6a45d39"
+}

@@ -1,0 +1,18 @@
+fd890b34b239 in caucasus_5k (header cb7fade5135c): 110 lines, l0 450
+objects {'lift': 16, 'place': 86, 'prop': 1, 'run': 22, 'seg': 8} aliases 42 pack {}
+ids minted 0, reused by geometry 1
+hand lifts not in the bake: khada
+places without a source: Kazbegi Good Food, Khevi, Gergeti Summer Café, Cozy Corner, Bethlemi Hut 3650, Stepantsminda, Café Mari, Khareba Restaurant, Beba Bar, Kazbegya, Dootsi, Panorama Kazbegi, Lunch Time, My Object, Darchi, Park Inn, Ethno Cafe, Punjab, Green Corner, Mkinvartsveri, Makato, Samani, Capra, Alpenhaus, Green Sheep, Qondari, The Toast Wine Bar, Maisi, Gaiboteni, Tkarsheti, Goristsikhe, Toti
+site fd890b34b239, planet caucasus_5k (header cb7fade5135c), l0 450, ln 110
+lines by class: advanced 1, easy 34, ground_lift 2, intermediate 6, lift 14, other 5, river 48
+lift lines 16, run/link lines 46, rivers 48
+objects by kind: lift 16, place 86, prop 1, run 22, seg 8 | children 54 | aliases 42 | unstable 32
+runn lines 38 in 22 runs, unnamed pieces 8
+places 86, props 1, crowds 0, instance rows bound 6
+worst line distance 0.66 m, frame error 0.27 m
+hand lifts not matched: khada
+hand places not baked: none
+fd890b34b239.doc.json    45510 bytes raw,  12054 gzip
+fd890b34b239.bind.json    4027 bytes raw,   1618 gzip
+fd890b34b239.ids.json    18501 bytes raw,   3949 gzip
+OK

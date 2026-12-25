@@ -1,0 +1,16 @@
+9399e2de7bda in fr_22k (header 74316d1704b5): 113 lines, l0 14419
+objects {'lift': 29, 'place': 41, 'prop': 1, 'run': 42, 'seg': 11} aliases 47 pack {}
+ids minted 0, reused by geometry 0
+site 9399e2de7bda, planet fr_22k (header 74316d1704b5), l0 14419, ln 113
+lines by class: advanced 4, easy 59, ground_lift 3, intermediate 16, lift 26, other 1, river 4
+lift lines 29, run/link lines 80, rivers 4
+objects by kind: lift 29, place 41, prop 1, run 42, seg 11 | children 98 | aliases 47 | unstable 0
+runn lines 69 in 42 runs, unnamed pieces 11
+places 41, props 1, crowds 0, instance rows bound 1
+worst line distance 0.69 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+9399e2de7bda.doc.json    59700 bytes raw,  16368 gzip
+9399e2de7bda.bind.json    3527 bytes raw,   1384 gzip
+9399e2de7bda.ids.json    22861 bytes raw,   4826 gzip
+OK

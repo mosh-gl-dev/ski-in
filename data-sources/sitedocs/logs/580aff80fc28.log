@@ -1,0 +1,16 @@
+580aff80fc28 in at_20k (header a190224745dc): 133 lines, l0 15041
+objects {'lift': 14, 'place': 25, 'run': 34, 'seg': 32} aliases 39 pack {}
+ids minted 0, reused by geometry 0
+site 580aff80fc28, planet at_20k (header a190224745dc), l0 15041, ln 133
+lines by class: advanced 8, easy 35, ground_lift 5, intermediate 29, lift 9, link 1, other 2, river 44
+lift lines 14, run/link lines 75, rivers 44
+objects by kind: lift 14, place 25, run 34, seg 32 | children 57 | aliases 39 | unstable 0
+runn lines 43 in 34 runs, unnamed pieces 32
+places 25, props 0, crowds 0, instance rows bound 0
+worst line distance 0.69 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+580aff80fc28.doc.json    41440 bytes raw,  11136 gzip
+580aff80fc28.bind.json    3011 bytes raw,   1103 gzip
+580aff80fc28.ids.json    15869 bytes raw,   3258 gzip
+OK

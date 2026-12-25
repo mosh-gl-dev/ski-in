@@ -1,0 +1,36 @@
+{
+"aliases":{
+"place:cafe-wolfsberger":"place:osm-n6710912797",
+"place:gaal":"place:osm-n240099488",
+"place:gaalerhof":"place:osm-n1927901063",
+"place:ingering-ii":"place:osm-n240123450",
+"place:landgasthaus-kaiser":"place:osm-n1827020641",
+"place:schattenberg":"place:osm-n240095706"
+},
+"base":{"planet":"at_20k","src":["planet:at_20k","openskimap:data-sources/sitedocs/src/259d4ea15302.skimap.json","osm:data-sources/osm/sites/259d4ea15302.pkl"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[47.261595,14.68378],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.56,"unit":"m"},
+"key":"gaaler_lifte",
+"objects":{
+"lift:holzlberg":{"kind":"lift","name":"Hölzlberg","props":{"lift_kind":"chair","seats":2,"state":"open"},"prov":{"seats":"openskimap.occupancy"},"r":1,"sections":[{"id":"lift:holzlberg/sec.1","line":[[347,499],[316,466],[254,400],[193,334],[101,236],[40,170],[9,137],[-83,39],[-145,-27],[-175,-60],[-267,-159],[-359,-257],[-420,-323]],"pylons":"baked","src":["osm:way/144458452","skimap:8e94e3d3fb795eb3d2e44b70342f2b2be146fd2e"]}],"src":["osm:way/144458452","skimap:8e94e3d3fb795eb3d2e44b70342f2b2be146fd2e"]},
+"lift:mirtlerlift":{"kind":"lift","name":"Mirtlerlift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:mirtlerlift/sec.1","line":[[353,494],[327,460],[274,392],[221,323],[-45,-18]],"pylons":"baked","src":["osm:way/144458456","skimap:95ec7e6917c77936a5b1b410dac3a2279b932d99"]}],"src":["osm:way/144458456","skimap:95ec7e6917c77936a5b1b410dac3a2279b932d99"]},
+"lift:osm-w736891148":{"kind":"lift","props":{"lift_kind":"carpet","state":"open"},"r":1,"sections":[{"id":"lift:osm-w736891148/sec.1","line":[[475,443],[435,405]],"pylons":"baked","src":["osm:way/736891148","skimap:cef1dd76d3d1801cfb1aa84da8e60051db84dcdc"]}],"src":["osm:way/736891148","skimap:cef1dd76d3d1801cfb1aa84da8e60051db84dcdc"]},
+"place:osm-n1827020641":{"at":[542,789],"kind":"place","name":"Landgasthaus Kaiser","props":{"place_kind":"food"},"r":1,"src":["osm:node/1827020641"]},
+"place:osm-n1927901063":{"at":[371,496],"kind":"place","name":"Gaalerhof","props":{"place_kind":"food"},"r":1,"src":["osm:node/1927901063"]},
+"place:osm-n240095706":{"at":[1681,-57],"kind":"place","name":"Schattenberg","props":{"place_kind":"village"},"r":1,"src":["osm:node/240095706"]},
+"place:osm-n240099488":{"at":[-1079,1290],"kind":"place","name":"Gaal","props":{"place_kind":"village"},"r":1,"src":["osm:node/240099488"]},
+"place:osm-n240123450":{"at":[542,810],"kind":"place","name":"Ingering II","props":{"place_kind":"village"},"r":1,"src":["osm:node/240123450"]},
+"place:osm-n6710912797":{"at":[1478,1056],"kind":"place","name":"Café Wolfsberger","props":{"place_kind":"food"},"r":1,"src":["osm:node/6710912797"]},
+"run:1":{"kind":"run","name":"Mirtler","props":{"grade":"blue","state":"open"},"prov":{"grade":"bake.line_cls","ref":"bake.runn"},"r":1,"ref":"1","segs":[{"id":"run:1/s01","line":[[358,489],[347,499]],"src":["osm:way/1201185849","skimap:1cec62a601a9ebd4fa2660a028c3d907e537185a"]},{"id":"run:1/s02","line":[[-8,-130],[29,-108],[58,-79],[62,-37],[83,-2],[137,65],[218,164],[350,384],[374,418],[385,458],[358,489]],"src":["osm:way/1463926309","skimap:2c63d0e5c5d87ff28bddbf39d003b5982d571c64"]},{"id":"run:1/s03","line":[[-21,13],[6,-22],[25,-20],[37,22],[62,58],[145,162],[223,270],[321,417],[345,454],[353,494]],"src":["osm:way/1201185848","skimap:48dfb97788cb79865562b320dc8e7b4ee22249f7"]},{"id":"run:1/s04","line":[[20,-41],[54,-32],[63,-4],[67,65]],"src":["osm:way/1463926310","osm:way/1463926311","skimap:f2a6f41c496e5dd8ac1ee20bb2e29c31fd7c185d"]}],"src":["osm:way/1201185848","osm:way/1201185849","osm:way/1463926309","osm:way/1463926310","osm:way/1463926311","skimap:1cec62a601a9ebd4fa2660a028c3d907e537185a","skimap:2c63d0e5c5d87ff28bddbf39d003b5982d571c64","skimap:48dfb97788cb79865562b320dc8e7b4ee22249f7","skimap:f2a6f41c496e5dd8ac1ee20bb2e29c31fd7c185d"]},
+"run:2":{"kind":"run","name":"FIS","props":{"grade":"red","state":"open"},"prov":{"grade":"bake.line_cls","ref":"bake.runn"},"r":1,"ref":"2","segs":[{"id":"run:2/s01","line":[[-414,-316],[-411,-301],[-391,-333],[-381,-420],[-361,-458],[-330,-489],[-290,-504],[-254,-483],[-226,-449],[-132,-301],[-78,-233],[-5,-124],[12,-84],[20,-41]],"src":["osm:way/1201185846","skimap:9231fa22e1e33e2b64c80cb9dfa47c12e0df5862"]}],"src":["osm:way/1201185846","skimap:9231fa22e1e33e2b64c80cb9dfa47c12e0df5862"]},
+"run:3":{"kind":"run","name":"Riedl","props":{"grade":"red","state":"open"},"prov":{"grade":"bake.line_cls","ref":"bake.runn"},"r":1,"ref":"3","segs":[{"id":"run:3/s01","line":[[-421,-303],[-389,-273],[-302,-174],[-276,-139],[-262,-97],[-261,-53],[-250,-11],[-217,17],[-177,33],[-134,29],[-96,7],[-58,22],[-30,55]],"src":["osm:way/1201185847","skimap:54821cd1aa253980cfcde09ca934dc0cef90407a"]}],"src":["osm:way/1201185847","skimap:54821cd1aa253980cfcde09ca934dc0cef90407a"]},
+"run:4":{"kind":"run","name":"Schlurt","props":{"grade":"red","state":"open"},"prov":{"grade":"bake.line_cls","ref":"bake.runn"},"r":1,"ref":"4","segs":[{"id":"run:4/s01","line":[[-399,9],[-390,52],[-390,95],[-380,182],[-360,218],[-303,285],[-266,306],[-223,312],[-138,292],[-54,268],[29,242],[115,226]],"src":["osm:way/1201185852","skimap:2168d04551eaadc03d00e941f61c3b1030337907"]}],"src":["osm:way/1201185852","skimap:2168d04551eaadc03d00e941f61c3b1030337907"]},
+"run:5":{"kind":"run","name":"Rennpiste","props":{"grade":"red","state":"open"},"prov":{"grade":"bake.line_cls","ref":"bake.runn"},"r":1,"ref":"5","segs":[{"id":"run:5/s01","line":[[-21,13],[-30,55],[25,121],[81,186],[137,251],[252,379],[284,403],[323,420]],"src":["osm:way/1201185850","skimap:4ac33c890621ad5dbb4c6a21bf21f47428f4148e"]}],"src":["osm:way/1201185850","skimap:4ac33c890621ad5dbb4c6a21bf21f47428f4148e"]},
+"run:autobahn":{"kind":"run","name":"Autobahn","props":{"grade":"blue","state":"open"},"prov":{"grade":"bake.line_cls","name":"bake.runn"},"r":1,"segs":[{"id":"run:autobahn/s01","line":[[-331,-489],[-315,-462],[-318,-419],[-312,-376],[-300,-291],[-291,-248],[-260,-169],[-255,-126],[-275,-90],[-317,-92],[-446,-110]],"src":["osm:way/1201185851","skimap:0a5449ef7508a642d70a950f3ec3ec4a90eaa09b"]},{"grade":"red","id":"run:autobahn/s02","line":[[-98,7],[-73,-22],[-50,-53],[-44,-90],[-50,-128],[-64,-164],[-52,-195]],"src":["osm:way/1453947873","skimap:a12568b64362f103b9b59b2860bcbd5ef0785b94"]},{"id":"run:autobahn/s03","line":[[-399,9],[-287,77],[-245,84],[-203,73],[-161,64],[-124,42],[-98,7]],"src":["osm:way/1381702952","skimap:b93fc3969f268103e7dbbe02fe4d7bb816670461"]}],"src":["osm:way/1201185851","osm:way/1381702952","osm:way/1453947873","skimap:0a5449ef7508a642d70a950f3ec3ec4a90eaa09b","skimap:a12568b64362f103b9b59b2860bcbd5ef0785b94","skimap:b93fc3969f268103e7dbbe02fe4d7bb816670461"]},
+"seg:osm-w1381702953":{"kind":"seg","line":[[-446,-110],[-480,-98],[-496,-62],[-481,-46],[-456,-74],[-456,-41],[-432,-12],[-399,9]],"name":"Funtastic Slope (Skiautobahn)","props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/1381702953","skimap:212fcb96b4450ddf3120aa28fb739b4f88f182d2"]}
+},
+"rev":1,
+"site":"259d4ea15302",
+"site_aliases":[],
+"title":{"en":"Gaaler Lifte","he":""}
+}

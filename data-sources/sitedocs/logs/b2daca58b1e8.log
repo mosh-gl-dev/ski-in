@@ -1,0 +1,16 @@
+b2daca58b1e8 in it_22k (header 97580610dd8f): 604 lines, l0 3768
+objects {'crowd': 3, 'lift': 82, 'place': 218, 'prop': 2, 'run': 185, 'seg': 114} aliases 230 pack {}
+ids minted 0, reused by geometry 0
+site b2daca58b1e8, planet it_22k (header 97580610dd8f), l0 3768, ln 604
+lines by class: advanced 28, easy 184, ground_lift 9, intermediate 139, lift 74, link 10, other 2, river 158
+lift lines 83, run/link lines 363, rivers 158
+objects by kind: crowd 3, lift 82, place 218, prop 2, run 185, seg 114 | children 332 | aliases 230 | unstable 0
+runn lines 249 in 185 runs, unnamed pieces 114
+places 218, props 2, crowds 3, instance rows bound 2
+worst line distance 0.70 m, frame error 0.49 m
+hand lifts not matched: none
+hand places not baked: none
+b2daca58b1e8.doc.json   258448 bytes raw,  67636 gzip
+b2daca58b1e8.bind.json   16269 bytes raw,   5331 gzip
+b2daca58b1e8.ids.json    92975 bytes raw,  19196 gzip
+OK

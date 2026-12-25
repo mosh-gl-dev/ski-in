@@ -1,0 +1,17 @@
+6dc5981c34d4 in fr_22k (header 74316d1704b5): 1295 lines, l0 1174
+objects {'crowd': 1, 'lift': 190, 'place': 546, 'run': 315, 'seg': 374} aliases 550 pack {}
+ids minted 0, reused by geometry 0
+hand lifts not in the bake: Atray, La Pointe
+site 6dc5981c34d4, planet fr_22k (header 74316d1704b5), l0 1174, ln 1295
+lines by class: advanced 48, easy 581, ground_lift 19, intermediate 234, lift 185, link 73, other 24, river 131
+lift lines 204, run/link lines 960, rivers 131
+objects by kind: crowd 1, lift 190, place 546, run 315, seg 374 | children 781 | aliases 550 | unstable 1
+runn lines 586 in 315 runs, unnamed pieces 374
+places 546, props 0, crowds 1, instance rows bound 0
+worst line distance 0.70 m, frame error 0.33 m
+hand lifts not matched: Atray, La Pointe
+hand places not baked: none
+6dc5981c34d4.doc.json   582594 bytes raw, 151518 gzip
+6dc5981c34d4.bind.json   41422 bytes raw,  12504 gzip
+6dc5981c34d4.ids.json   243065 bytes raw,  48623 gzip
+OK

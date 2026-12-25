@@ -1,0 +1,17 @@
+3e67d6a45d39 in at_20k (header a190224745dc): 350 lines, l0 9759
+objects {'crowd': 3, 'lift': 45, 'place': 79, 'prop': 11, 'run': 85, 'seg': 74} aliases 227 pack {'poi': 30, 'lift': 46, 'poi by name': 9}
+ids minted 0, reused by geometry 0
+pack lifts without a doc lift: ~t=tbar~n=G1 Übungslift Mathon
+site 3e67d6a45d39, planet at_20k (header a190224745dc), l0 9759, ln 350
+lines by class: advanced 40, easy 96, ground_lift 4, intermediate 133, lift 45, link 6, other 11, river 15
+lift lines 49, run/link lines 286, rivers 15
+objects by kind: crowd 3, lift 45, place 79, prop 11, run 85, seg 74 | children 261 | aliases 227 | unstable 0
+runn lines 212 in 85 runs, unnamed pieces 74
+places 79, props 11, crowds 3, instance rows bound 14
+worst line distance 0.69 m, frame error 0.33 m
+hand lifts not matched: none
+hand places not baked: none
+3e67d6a45d39.doc.json   156222 bytes raw,  42620 gzip
+3e67d6a45d39.bind.json    7989 bytes raw,   2715 gzip
+3e67d6a45d39.ids.json    56460 bytes raw,  11288 gzip
+OK

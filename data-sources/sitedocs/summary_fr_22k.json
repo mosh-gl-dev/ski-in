@@ -1,0 +1,4656 @@
+{
+ "header_sha1": "74316d1704b5f75e98bc74ffab4ff7b2a2f54c05",
+ "planet": "fr_22k",
+ "sites": [
+  {
+   "aliases": 322,
+   "baked_only": 106,
+   "bound": 1068,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.24,
+   "key": "trois_vallees",
+   "ln": 1174,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "crowd": 4,
+    "lift": 172,
+    "place": 325,
+    "prop": 15,
+    "run": 365,
+    "seg": 411
+   },
+   "ok": true,
+   "secs": 2.5,
+   "site": "3596c86f861c",
+   "sizes": {
+    "bind.json": [
+     35663,
+     10879
+    ],
+    "doc.json": [
+     558597,
+     151030
+    ],
+    "ids.json": [
+     199411,
+     41035
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand",
+    "hand",
+    "hand",
+    "hand",
+    "hand"
+   ],
+   "title": "Les Trois Vallées",
+   "unbound": 0,
+   "unmatched_lifts": [
+    "Combes",
+    "Olympe 3",
+    "Saulire Express 1",
+    "Saulire Express 2"
+   ],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 550,
+   "baked_only": 140,
+   "bound": 1155,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.33,
+   "key": "portes_du_soleil",
+   "ln": 1295,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "crowd": 1,
+    "lift": 190,
+    "place": 546,
+    "run": 315,
+    "seg": 374
+   },
+   "ok": true,
+   "secs": 3.3,
+   "site": "6dc5981c34d4",
+   "sizes": {
+    "bind.json": [
+     41422,
+     12504
+    ],
+    "doc.json": [
+     582594,
+     151518
+    ],
+    "ids.json": [
+     243065,
+     48623
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Les Portes du Soleil",
+   "unbound": 0,
+   "unmatched_lifts": [
+    "Atray",
+    "La Pointe"
+   ],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 310,
+   "baked_only": 109,
+   "bound": 1035,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.33,
+   "key": "paradiski",
+   "ln": 1144,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "crowd": 2,
+    "lift": 164,
+    "place": 277,
+    "run": 268,
+    "seg": 343
+   },
+   "ok": true,
+   "secs": 2.1,
+   "site": "073ea448ef66",
+   "sizes": {
+    "bind.json": [
+     29979,
+     9471
+    ],
+    "doc.json": [
+     475824,
+     128733
+    ],
+    "ids.json": [
+     188514,
+     38588
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Paradiski",
+   "unbound": 0,
+   "unmatched_lifts": [
+    "Lonzagne"
+   ],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 309,
+   "baked_only": 108,
+   "bound": 641,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.36,
+   "key": "evasion_mont_blanc",
+   "ln": 749,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "crowd": 1,
+    "lift": 112,
+    "place": 317,
+    "prop": 1,
+    "run": 253,
+    "seg": 158
+   },
+   "ok": true,
+   "secs": 1.5,
+   "site": "8b4761b8e40e",
+   "sizes": {
+    "bind.json": [
+     23855,
+     7265
+    ],
+    "doc.json": [
+     350796,
+     92284
+    ],
+    "ids.json": [
+     136910,
+     27263
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand",
+    "hand"
+   ],
+   "title": "Megève – Saint-Gervais – Les Contamines (Evasion Mont Blanc)",
+   "unbound": 0,
+   "unmatched_lifts": [
+    "Plaine Joux"
+   ],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 246,
+   "baked_only": 5,
+   "bound": 615,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.35,
+   "key": "via_lattea",
+   "ln": 620,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "crowd": 1,
+    "lift": 87,
+    "place": 190,
+    "prop": 4,
+    "run": 249,
+    "seg": 179
+   },
+   "ok": true,
+   "secs": 1.1,
+   "site": "14b19251268d",
+   "sizes": {
+    "bind.json": [
+     18502,
+     5733
+    ],
+    "doc.json": [
+     306742,
+     81429
+    ],
+    "ids.json": [
+     113846,
+     22922
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand",
+    "hand"
+   ],
+   "title": "Via Lattea (Sestriere – Sauze d'Oulx – Montgenèvre – Pragelato)",
+   "unbound": 0,
+   "unmatched_lifts": [
+    "Col Saurel (fermé)"
+   ],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 106,
+   "baked_only": 3,
+   "bound": 509,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.26,
+   "key": "tignes_val_disere",
+   "ln": 512,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "crowd": 2,
+    "lift": 81,
+    "place": 103,
+    "prop": 2,
+    "run": 178,
+    "seg": 144
+   },
+   "ok": true,
+   "secs": 0.7,
+   "site": "b3249f293ca1",
+   "sizes": {
+    "bind.json": [
+     13959,
+     4612
+    ],
+    "doc.json": [
+     241939,
+     64165
+    ],
+    "ids.json": [
+     90169,
+     18171
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand",
+    "hand"
+   ],
+   "title": "Tignes - Val d'Isère",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [
+    "Aiguille de la Grande Sassière",
+    "Mont Pourri",
+    "Tsanteleina"
+   ],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 65,
+   "baked_only": 5,
+   "bound": 482,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.29,
+   "key": "pra_loup",
+   "ln": 487,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 45,
+    "place": 51,
+    "run": 176,
+    "seg": 196
+   },
+   "ok": true,
+   "secs": 0.6,
+   "site": "2cfb6898776a",
+   "sizes": {
+    "bind.json": [
+     13407,
+     3915
+    ],
+    "doc.json": [
+     205465,
+     55813
+    ],
+    "ids.json": [
+     74635,
+     14592
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Pra Loup – Val d'Allos",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 164,
+   "baked_only": 55,
+   "bound": 405,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.29,
+   "key": "espace_diamant",
+   "ln": 460,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 83,
+    "place": 182,
+    "run": 149,
+    "seg": 123
+   },
+   "ok": true,
+   "secs": 0.7,
+   "site": "50ef6c3d8abb",
+   "sizes": {
+    "bind.json": [
+     14746,
+     4542
+    ],
+    "doc.json": [
+     219542,
+     57827
+    ],
+    "ids.json": [
+     82766,
+     16621
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Espace Diamant (Les Saisies)",
+   "unbound": 0,
+   "unmatched_lifts": [
+    "Goléron"
+   ],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 127,
+   "baked_only": 55,
+   "bound": 395,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.24,
+   "key": "haute_maurienne",
+   "ln": 450,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 67,
+    "place": 148,
+    "run": 143,
+    "seg": 104
+   },
+   "ok": true,
+   "secs": 0.7,
+   "site": "046d8b4ba8e4",
+   "sizes": {
+    "bind.json": [
+     12837,
+     4311
+    ],
+    "doc.json": [
+     208118,
+     56460
+    ],
+    "ids.json": [
+     80585,
+     16707
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Haute Maurienne Vanoise (Val Cenis – Aussois – La Norma – Valfréjus)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 187,
+   "baked_only": 94,
+   "bound": 406,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.25,
+   "key": "grand_massif",
+   "ln": 500,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 70,
+    "place": 204,
+    "run": 145,
+    "seg": 118
+   },
+   "ok": true,
+   "secs": 0.8,
+   "site": "30a3c67abb78",
+   "sizes": {
+    "bind.json": [
+     15199,
+     4945
+    ],
+    "doc.json": [
+     213404,
+     55644
+    ],
+    "ids.json": [
+     84598,
+     17364
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Le Grand Massif (Flaine)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 76,
+   "baked_only": 27,
+   "bound": 468,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.3,
+   "key": "alpe_dhuez",
+   "ln": 495,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "crowd": 1,
+    "lift": 78,
+    "place": 103,
+    "run": 134,
+    "seg": 138
+   },
+   "ok": true,
+   "secs": 0.7,
+   "site": "ca846821f17a",
+   "sizes": {
+    "bind.json": [
+     12864,
+     4164
+    ],
+    "doc.json": [
+     206120,
+     54120
+    ],
+    "ids.json": [
+     80998,
+     15954
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Alpe d'Huez",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.71
+  },
+  {
+   "aliases": 116,
+   "baked_only": 43,
+   "bound": 353,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.29,
+   "key": "aravis",
+   "ln": 396,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "crowd": 1,
+    "lift": 76,
+    "place": 132,
+    "run": 123,
+    "seg": 82
+   },
+   "ok": true,
+   "secs": 0.7,
+   "site": "7a308f33897d",
+   "sizes": {
+    "bind.json": [
+     11699,
+     3802
+    ],
+    "doc.json": [
+     183086,
+     47930
+    ],
+    "ids.json": [
+     70554,
+     13890
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Aravis (La Clusaz – Manigod – Le Grand-Bornand)",
+   "unbound": 0,
+   "unmatched_lifts": [
+    "Baby Chou"
+   ],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 118,
+   "baked_only": 31,
+   "bound": 382,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.39,
+   "key": "sybelles",
+   "ln": 413,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 74,
+    "place": 108,
+    "run": 139,
+    "seg": 112
+   },
+   "ok": true,
+   "secs": 0.7,
+   "site": "3ea0755b566f",
+   "sizes": {
+    "bind.json": [
+     11889,
+     3828
+    ],
+    "doc.json": [
+     185272,
+     48699
+    ],
+    "ids.json": [
+     69712,
+     13951
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Les Sybelles",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 145,
+   "baked_only": 31,
+   "bound": 345,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.31,
+   "key": "serre_chevalier",
+   "ln": 376,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "crowd": 1,
+    "lift": 69,
+    "place": 145,
+    "run": 113,
+    "seg": 106
+   },
+   "ok": true,
+   "secs": 0.8,
+   "site": "e40c2b2f2a5c",
+   "sizes": {
+    "bind.json": [
+     12163,
+     3982
+    ],
+    "doc.json": [
+     184245,
+     49349
+    ],
+    "ids.json": [
+     69362,
+     14262
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Serre Chevalier",
+   "unbound": 0,
+   "unmatched_lifts": [
+    "TKD Crêtes"
+   ],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 274,
+   "baked_only": 152,
+   "bound": 378,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.38,
+   "key": "chamonix",
+   "ln": 530,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "crowd": 1,
+    "lift": 72,
+    "place": 282,
+    "prop": 1,
+    "run": 121,
+    "seg": 75
+   },
+   "ok": true,
+   "secs": 0.9,
+   "site": "43fd957deb81",
+   "sizes": {
+    "bind.json": [
+     16623,
+     5395
+    ],
+    "doc.json": [
+     220412,
+     56777
+    ],
+    "ids.json": [
+     90668,
+     18619
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand",
+    "hand"
+   ],
+   "title": "Chamonix Mont-Blanc",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 99,
+   "baked_only": 17,
+   "bound": 300,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.46,
+   "key": "la_rosiere",
+   "ln": 317,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "crowd": 1,
+    "lift": 47,
+    "place": 113,
+    "run": 88,
+    "seg": 92
+   },
+   "ok": true,
+   "secs": 0.5,
+   "site": "fade02c3f18b",
+   "sizes": {
+    "bind.json": [
+     9409,
+     3099
+    ],
+    "doc.json": [
+     148850,
+     40361
+    ],
+    "ids.json": [
+     55369,
+     11181
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "La Rosière – La Thuile (Espace San Bernardo)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 73,
+   "baked_only": 23,
+   "bound": 320,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.27,
+   "key": "deux_alpes",
+   "ln": 343,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "crowd": 1,
+    "lift": 55,
+    "place": 88,
+    "run": 95,
+    "seg": 140
+   },
+   "ok": true,
+   "secs": 0.5,
+   "site": "6ad86b3cb30c",
+   "sizes": {
+    "bind.json": [
+     10533,
+     3304
+    ],
+    "doc.json": [
+     159822,
+     41793
+    ],
+    "ids.json": [
+     62708,
+     12085
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Les Deux Alpes – La Grave – La Meije",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 24,
+   "baked_only": 1,
+   "bound": 233,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.22,
+   "key": "vars_risoul",
+   "ln": 234,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "crowd": 1,
+    "lift": 38,
+    "place": 37,
+    "run": 99,
+    "seg": 66
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "f088f212c5d8",
+   "sizes": {
+    "bind.json": [
+     6751,
+     2320
+    ],
+    "doc.json": [
+     118879,
+     33004
+    ],
+    "ids.json": [
+     40822,
+     8243
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Vars – Risoul (La Forêt Blanche)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [
+    "Col de Vars",
+    "Église Saint-Nicolas et Sainte-Luce"
+   ],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 89,
+   "baked_only": 6,
+   "bound": 218,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.38,
+   "key": "valloire",
+   "ln": 224,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 34,
+    "place": 65,
+    "run": 93,
+    "seg": 40
+   },
+   "ok": true,
+   "secs": 0.4,
+   "site": "fffe48c28b45",
+   "sizes": {
+    "bind.json": [
+     6406,
+     2318
+    ],
+    "doc.json": [
+     124121,
+     34330
+    ],
+    "ids.json": [
+     44448,
+     8954
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Valloire – Valmeinier (Galibier-Thabor)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [
+    "Fort du Télégraphe",
+    "Mont Thabor"
+   ],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 82,
+   "baked_only": 33,
+   "bound": 314,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.33,
+   "key": "valmorel",
+   "ln": 347,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 56,
+    "place": 71,
+    "run": 103,
+    "seg": 100
+   },
+   "ok": true,
+   "secs": 0.5,
+   "site": "03cbc87cbdc0",
+   "sizes": {
+    "bind.json": [
+     9448,
+     3116
+    ],
+    "doc.json": [
+     147212,
+     39259
+    ],
+    "ids.json": [
+     55961,
+     11183
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Valmorel – Saint-François-Longchamp (Le Grand Domaine)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 127,
+   "baked_only": 60,
+   "bound": 260,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.29,
+   "key": "vercors",
+   "ln": 320,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 57,
+    "place": 139,
+    "run": 90,
+    "seg": 48
+   },
+   "ok": true,
+   "secs": 0.6,
+   "site": "29a6ba64c914",
+   "sizes": {
+    "bind.json": [
+     9685,
+     3297
+    ],
+    "doc.json": [
+     144076,
+     37435
+    ],
+    "ids.json": [
+     59679,
+     11923
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Vercors – Quatre Montagnes (Villard-de-Lans – Autrans)",
+   "unbound": 0,
+   "unmatched_lifts": [
+    "Sures"
+   ],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 97,
+   "baked_only": 18,
+   "bound": 323,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "neiges_catalanes",
+   "ln": 341,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 71,
+    "place": 87,
+    "prop": 1,
+    "run": 112,
+    "seg": 119
+   },
+   "ok": true,
+   "secs": 0.6,
+   "site": "87ef64bf0bb9",
+   "sizes": {
+    "bind.json": [
+     10983,
+     3448
+    ],
+    "doc.json": [
+     147621,
+     38821
+    ],
+    "ids.json": [
+     59795,
+     11915
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand",
+    "hand"
+   ],
+   "title": "Neiges Catalanes (Font-Romeu – Les Angles – Cambre d'Aze)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 86,
+   "baked_only": 14,
+   "bound": 193,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.29,
+   "key": "queyras",
+   "ln": 207,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 36,
+    "place": 85,
+    "run": 80,
+    "seg": 30
+   },
+   "ok": true,
+   "secs": 0.4,
+   "site": "e1d85a6a8dbb",
+   "sizes": {
+    "bind.json": [
+     6496,
+     2370
+    ],
+    "doc.json": [
+     105891,
+     28621
+    ],
+    "ids.json": [
+     41365,
+     8414
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Queyras",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 191,
+   "baked_only": 278,
+   "bound": 301,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "hautes_vosges",
+   "ln": 579,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 66,
+    "place": 176,
+    "prop": 1,
+    "run": 126,
+    "seg": 75
+   },
+   "ok": true,
+   "secs": 0.8,
+   "site": "d4db595e0940",
+   "sizes": {
+    "bind.json": [
+     13234,
+     4218
+    ],
+    "doc.json": [
+     156697,
+     37700
+    ],
+    "ids.json": [
+     71316,
+     13878
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Hautes Vosges (La Bresse – Gérardmer – Le Markstein)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 31,
+   "baked_only": 18,
+   "bound": 181,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.33,
+   "key": "saint_lary",
+   "ln": 199,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "crowd": 1,
+    "lift": 26,
+    "place": 41,
+    "run": 61,
+    "seg": 60
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "3867d5b952b2",
+   "sizes": {
+    "bind.json": [
+     5399,
+     1894
+    ],
+    "doc.json": [
+     83493,
+     22454
+    ],
+    "ids.json": [
+     31719,
+     6426
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Saint-Lary-Soulan",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [
+    "L'Arbizon"
+   ],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 71,
+   "baked_only": 25,
+   "bound": 191,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "sancy",
+   "ln": 216,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 44,
+    "place": 62,
+    "run": 86,
+    "seg": 31
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "c73309593d4c",
+   "sizes": {
+    "bind.json": [
+     6160,
+     2118
+    ],
+    "doc.json": [
+     92488,
+     23442
+    ],
+    "ids.json": [
+     38753,
+     7630
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Massif du Sancy (Super-Besse – Le Mont-Dore – Chastreix)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 25,
+   "baked_only": 3,
+   "bound": 133,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.25,
+   "key": "les_orres",
+   "ln": 136,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 26,
+    "place": 35,
+    "run": 57,
+    "seg": 31
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "735fd21cddb3",
+   "sizes": {
+    "bind.json": [
+     4205,
+     1596
+    ],
+    "doc.json": [
+     73511,
+     20378
+    ],
+    "ids.json": [
+     25226,
+     5122
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Les Orres – Crévoux",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 13,
+   "baked_only": 3,
+   "bound": 128,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.3,
+   "key": "devoluy",
+   "ln": 131,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 21,
+    "place": 25,
+    "run": 60,
+    "seg": 34
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "d60d30054ade",
+   "sizes": {
+    "bind.json": [
+     3842,
+     1422
+    ],
+    "doc.json": [
+     63002,
+     17248
+    ],
+    "ids.json": [
+     22469,
+     4491
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Le Dévoluy",
+   "unbound": 0,
+   "unmatched_lifts": [
+    "Chourum",
+    "Roche"
+   ],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 55,
+   "baked_only": 2,
+   "bound": 154,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.36,
+   "key": "valberg",
+   "ln": 156,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 31,
+    "place": 50,
+    "run": 75,
+    "seg": 5
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "debd499b8b98",
+   "sizes": {
+    "bind.json": [
+     4437,
+     1752
+    ],
+    "doc.json": [
+     81283,
+     21370
+    ],
+    "ids.json": [
+     31061,
+     6164
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Valberg – Beuil – Roubion",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 17,
+   "baked_only": 20,
+   "bound": 103,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.34,
+   "key": "karellis",
+   "ln": 123,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 21,
+    "place": 28,
+    "run": 41,
+    "seg": 32
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "a01d864577df",
+   "sizes": {
+    "bind.json": [
+     3482,
+     1299
+    ],
+    "doc.json": [
+     55707,
+     15779
+    ],
+    "ids.json": [
+     19328,
+     4002
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Les Karellis – Albiez-Montrond",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 15,
+   "baked_only": 5,
+   "bound": 90,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.22,
+   "key": "auron",
+   "ln": 95,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 20,
+    "place": 23,
+    "run": 41,
+    "seg": 6
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "1f430723e01e",
+   "sizes": {
+    "bind.json": [
+     2565,
+     1082
+    ],
+    "doc.json": [
+     51605,
+     14817
+    ],
+    "ids.json": [
+     17174,
+     3636
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Auron",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 4,
+   "baked_only": 11,
+   "bound": 138,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.35,
+   "key": "sept_laux",
+   "ln": 149,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 23,
+    "place": 17,
+    "run": 48,
+    "seg": 20
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "a52e6439adb3",
+   "sizes": {
+    "bind.json": [
+     3055,
+     1283
+    ],
+    "doc.json": [
+     62575,
+     17614
+    ],
+    "ids.json": [
+     22208,
+     4525
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Les 7 Laux",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 54,
+   "baked_only": 22,
+   "bound": 149,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "peyragudes",
+   "ln": 171,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 33,
+    "place": 43,
+    "run": 66,
+    "seg": 37
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "40fc0f16d614",
+   "sizes": {
+    "bind.json": [
+     5093,
+     1772
+    ],
+    "doc.json": [
+     72378,
+     18900
+    ],
+    "ids.json": [
+     29062,
+     5831
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Peyragudes – Val Louron",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.66
+  },
+  {
+   "aliases": 42,
+   "baked_only": 78,
+   "bound": 167,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.26,
+   "key": "champsaur",
+   "ln": 245,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 39,
+    "place": 56,
+    "run": 52,
+    "seg": 63
+   },
+   "ok": true,
+   "secs": 0.4,
+   "site": "1bd1176716f3",
+   "sizes": {
+    "bind.json": [
+     5988,
+     2093
+    ],
+    "doc.json": [
+     80987,
+     21094
+    ],
+    "ids.json": [
+     33262,
+     6493
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Champsaur (Ancelle – Saint-Léger – Chaillol – Laye)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 32,
+   "baked_only": 23,
+   "bound": 127,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.26,
+   "key": "puy_saint_vincent",
+   "ln": 150,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 19,
+    "place": 38,
+    "run": 54,
+    "seg": 36
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "2fecd80515a2",
+   "sizes": {
+    "bind.json": [
+     4312,
+     1576
+    ],
+    "doc.json": [
+     65339,
+     17469
+    ],
+    "ids.json": [
+     24508,
+     4914
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Puy-Saint-Vincent – Vallouise",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.65
+  },
+  {
+   "aliases": 27,
+   "baked_only": 10,
+   "bound": 125,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.34,
+   "key": "orcieres",
+   "ln": 135,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 29,
+    "place": 39,
+    "run": 46,
+    "seg": 34
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "9b9844341ed6",
+   "sizes": {
+    "bind.json": [
+     4193,
+     1552
+    ],
+    "doc.json": [
+     64969,
+     17673
+    ],
+    "ids.json": [
+     24813,
+     5007
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Orcières Merlette – Serre Eyraud",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [
+    "Auberge La Jabiore",
+    "Prapic"
+   ],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 47,
+   "baked_only": 4,
+   "bound": 109,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "grand_tourmalet",
+   "ln": 113,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 29,
+    "place": 41,
+    "prop": 1,
+    "run": 42,
+    "seg": 11
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "9399e2de7bda",
+   "sizes": {
+    "bind.json": [
+     3527,
+     1384
+    ],
+    "doc.json": [
+     59700,
+     16368
+    ],
+    "ids.json": [
+     22861,
+     4826
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Grand Tourmalet (La Mongie – Barèges)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 5,
+   "baked_only": 0,
+   "bound": 88,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.38,
+   "key": "isola",
+   "ln": 88,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 20,
+    "place": 17,
+    "run": 45,
+    "seg": 10
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "4559a5d7b186",
+   "sizes": {
+    "bind.json": [
+     2580,
+     1068
+    ],
+    "doc.json": [
+     48108,
+     13714
+    ],
+    "ids.json": [
+     16049,
+     3347
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Isola 2000",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 7,
+   "baked_only": 6,
+   "bound": 138,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.25,
+   "key": "le_sauze",
+   "ln": 144,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 19,
+    "place": 15,
+    "run": 43,
+    "seg": 68
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "695fa1e660d7",
+   "sizes": {
+    "bind.json": [
+     4200,
+     1348
+    ],
+    "doc.json": [
+     56908,
+     15630
+    ],
+    "ids.json": [
+     21115,
+     4203
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Le Sauze – Super Sauze",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 52,
+   "baked_only": 40,
+   "bound": 100,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "ax",
+   "ln": 140,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 24,
+    "place": 48,
+    "run": 31,
+    "seg": 34
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "83fa4638eb2d",
+   "sizes": {
+    "bind.json": [
+     3975,
+     1410
+    ],
+    "doc.json": [
+     54523,
+     14921
+    ],
+    "ids.json": [
+     20922,
+     4297
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Ax 3 Domaines",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 8,
+   "baked_only": 12,
+   "bound": 141,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.43,
+   "key": "chamrousse",
+   "ln": 153,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 20,
+    "place": 20,
+    "run": 49,
+    "seg": 25
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "4010f420e1bf",
+   "sizes": {
+    "bind.json": [
+     3502,
+     1373
+    ],
+    "doc.json": [
+     60929,
+     16213
+    ],
+    "ids.json": [
+     24383,
+     4762
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Chamrousse",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [
+    "Lac Luitel"
+   ],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 15,
+   "baked_only": 30,
+   "bound": 105,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.33,
+   "key": "blanche",
+   "ln": 135,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 20,
+    "place": 27,
+    "run": 45,
+    "seg": 27
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "1c0ec02f81dc",
+   "sizes": {
+    "bind.json": [
+     3558,
+     1361
+    ],
+    "doc.json": [
+     54737,
+     14915
+    ],
+    "ids.json": [
+     20398,
+     4054
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Blanche Serre-Ponçon (Montclar – Chabanon)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 40,
+   "baked_only": 48,
+   "bound": 109,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.26,
+   "key": "bauges",
+   "ln": 157,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 21,
+    "place": 52,
+    "run": 53,
+    "seg": 24
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "94566b76f2df",
+   "sizes": {
+    "bind.json": [
+     4448,
+     1697
+    ],
+    "doc.json": [
+     59697,
+     15676
+    ],
+    "ids.json": [
+     23582,
+     4973
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Bauges (Les Aillons-Margériaz – Savoie Grand Revard)",
+   "unbound": 0,
+   "unmatched_lifts": [
+    "Chamois"
+   ],
+   "unmatched_places": [
+    "Croix du Nivolet",
+    "Dent de Rossanaz",
+    "Le Colombier",
+    "Saint-François-de-Sales"
+   ],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 29,
+   "baked_only": 14,
+   "bound": 123,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.19,
+   "key": "praz_de_lys",
+   "ln": 137,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 24,
+    "place": 39,
+    "run": 50,
+    "seg": 32
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "94dbf2cb06d1",
+   "sizes": {
+    "bind.json": [
+     4226,
+     1477
+    ],
+    "doc.json": [
+     59368,
+     15411
+    ],
+    "ids.json": [
+     23392,
+     4590
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Praz de Lys – Sommand",
+   "unbound": 0,
+   "unmatched_lifts": [
+    "Brésy"
+   ],
+   "unmatched_places": [
+    "Chartreuse de Mélan"
+   ],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 28,
+   "baked_only": 39,
+   "bound": 118,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "lioran",
+   "ln": 157,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 19,
+    "place": 25,
+    "run": 51,
+    "seg": 14
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "8f09e7e21e8d",
+   "sizes": {
+    "bind.json": [
+     3294,
+     1303
+    ],
+    "doc.json": [
+     53341,
+     14348
+    ],
+    "ids.json": [
+     22316,
+     4602
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Le Lioran",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 42,
+   "baked_only": 11,
+   "bound": 85,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.36,
+   "key": "areches",
+   "ln": 96,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 15,
+    "place": 46,
+    "run": 38,
+    "seg": 27
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "747cf313a008",
+   "sizes": {
+    "bind.json": [
+     3741,
+     1335
+    ],
+    "doc.json": [
+     49534,
+     13405
+    ],
+    "ids.json": [
+     18549,
+     3865
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Arêches-Beaufort",
+   "unbound": 0,
+   "unmatched_lifts": [
+    "TKE - Forclaz"
+   ],
+   "unmatched_places": [
+    "Mont Mirantin",
+    "Pointe de la Grande Journée"
+   ],
+   "worst_m": 0.66
+  },
+  {
+   "aliases": 50,
+   "baked_only": 13,
+   "bound": 123,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.28,
+   "key": "monts_jura",
+   "ln": 136,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 18,
+    "place": 62,
+    "run": 41,
+    "seg": 35
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "4c244f71b3fa",
+   "sizes": {
+    "bind.json": [
+     4548,
+     1612
+    ],
+    "doc.json": [
+     62175,
+     15885
+    ],
+    "ids.json": [
+     25470,
+     5011
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Monts Jura (Crozet – Lélex – Mijoux – La Faucille)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 11,
+   "baked_only": 14,
+   "bound": 108,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.3,
+   "key": "gourette",
+   "ln": 122,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 20,
+    "place": 20,
+    "run": 47,
+    "seg": 25
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "63f68834af1a",
+   "sizes": {
+    "bind.json": [
+     3207,
+     1267
+    ],
+    "doc.json": [
+     53100,
+     14012
+    ],
+    "ids.json": [
+     20316,
+     4148
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Gourette – Artouste",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 21,
+   "baked_only": 13,
+   "bound": 122,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.22,
+   "key": "les_rousses",
+   "ln": 135,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 21,
+    "place": 29,
+    "run": 28,
+    "seg": 53
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "0169f5d2933f",
+   "sizes": {
+    "bind.json": [
+     3966,
+     1386
+    ],
+    "doc.json": [
+     52248,
+     13906
+    ],
+    "ids.json": [
+     21064,
+     4153
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Les Rousses – La Serra",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [
+    "Fort des Rousses"
+   ],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 11,
+   "baked_only": 6,
+   "bound": 66,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.23,
+   "key": "alpe_grand_serre",
+   "ln": 72,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 14,
+    "place": 15,
+    "run": 32,
+    "seg": 11
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "4b3b0aaece76",
+   "sizes": {
+    "bind.json": [
+     2024,
+     875
+    ],
+    "doc.json": [
+     33549,
+     9241
+    ],
+    "ids.json": [
+     11752,
+     2443
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "L'Alpe du Grand Serre",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 73,
+   "baked_only": 22,
+   "bound": 128,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.33,
+   "key": "thollon",
+   "ln": 150,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 25,
+    "place": 65,
+    "run": 43,
+    "seg": 27
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "daf8f4d29a2b",
+   "sizes": {
+    "bind.json": [
+     4884,
+     1717
+    ],
+    "doc.json": [
+     68605,
+     16527
+    ],
+    "ids.json": [
+     30156,
+     5867
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Thollon-les-Mémises – Bernex",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 63,
+   "baked_only": 14,
+   "bound": 104,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.27,
+   "key": "metabief",
+   "ln": 118,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 20,
+    "place": 65,
+    "run": 38,
+    "seg": 35
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "0df02d9f1297",
+   "sizes": {
+    "bind.json": [
+     4607,
+     1573
+    ],
+    "doc.json": [
+     56937,
+     14411
+    ],
+    "ids.json": [
+     24215,
+     4930
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Métabief – Les Fourgs",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [
+    "La Boissaude"
+   ],
+   "worst_m": 0.64
+  },
+  {
+   "aliases": 12,
+   "baked_only": 1,
+   "bound": 73,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "piau",
+   "ln": 74,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 8,
+    "place": 10,
+    "run": 40,
+    "seg": 12
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "023d64ef6004",
+   "sizes": {
+    "bind.json": [
+     2044,
+     856
+    ],
+    "doc.json": [
+     33755,
+     9049
+    ],
+    "ids.json": [
+     13296,
+     2683
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Piau-Engaly",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 42,
+   "baked_only": 16,
+   "bound": 86,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "luchon",
+   "ln": 102,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 14,
+    "place": 42,
+    "run": 38,
+    "seg": 8
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "61e9740bdc4f",
+   "sizes": {
+    "bind.json": [
+     3102,
+     1227
+    ],
+    "doc.json": [
+     45673,
+     11863
+    ],
+    "ids.json": [
+     19448,
+     3987
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Luchon-Superbagnères",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 14,
+   "baked_only": 13,
+   "bound": 53,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.29,
+   "key": "guzet",
+   "ln": 66,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 14,
+    "place": 12,
+    "run": 27,
+    "seg": 9
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "9a4f1b4391fe",
+   "sizes": {
+    "bind.json": [
+     1864,
+     833
+    ],
+    "doc.json": [
+     29412,
+     8363
+    ],
+    "ids.json": [
+     10325,
+     2222
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Guzet-Neige",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 50,
+   "baked_only": 13,
+   "bound": 101,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "cauterets",
+   "ln": 114,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 13,
+    "place": 48,
+    "run": 24,
+    "seg": 39
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "28041e999f4e",
+   "sizes": {
+    "bind.json": [
+     3698,
+     1307
+    ],
+    "doc.json": [
+     45617,
+     11974
+    ],
+    "ids.json": [
+     19650,
+     4072
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Cauterets",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.66
+  },
+  {
+   "aliases": 16,
+   "baked_only": 11,
+   "bound": 44,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.33,
+   "key": "sainte_foy",
+   "ln": 55,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 6,
+    "place": 24,
+    "run": 24,
+    "seg": 10
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "f779413fc0d0",
+   "sizes": {
+    "bind.json": [
+     2085,
+     884
+    ],
+    "doc.json": [
+     28255,
+     8118
+    ],
+    "ids.json": [
+     10461,
+     2313
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Sainte-Foy Tarentaise",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 4,
+   "baked_only": 4,
+   "bound": 40,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "porte_puymorens",
+   "ln": 44,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 9,
+    "place": 2,
+    "run": 19,
+    "seg": 10
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "a76c89ed7f70",
+   "sizes": {
+    "bind.json": [
+     1479,
+     664
+    ],
+    "doc.json": [
+     20023,
+     5973
+    ],
+    "ids.json": [
+     7015,
+     1499
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Porté-Puymorens",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.63
+  },
+  {
+   "aliases": 6,
+   "baked_only": 0,
+   "bound": 75,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.32,
+   "key": "pierre_saint_martin",
+   "ln": 75,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 13,
+    "place": 12,
+    "run": 25,
+    "seg": 26
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "11d23b3f7b8a",
+   "sizes": {
+    "bind.json": [
+     2303,
+     938
+    ],
+    "doc.json": [
+     33243,
+     9127
+    ],
+    "ids.json": [
+     12918,
+     2670
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "La Pierre Saint-Martin",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.64
+  },
+  {
+   "aliases": 10,
+   "baked_only": 2,
+   "bound": 53,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.33,
+   "key": "pralognan",
+   "ln": 55,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 12,
+    "place": 16,
+    "run": 26,
+    "seg": 8
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "dcb9720ba1af",
+   "sizes": {
+    "bind.json": [
+     1912,
+     835
+    ],
+    "doc.json": [
+     29153,
+     8015
+    ],
+    "ids.json": [
+     11913,
+     2493
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Pralognan-la-Vanoise",
+   "unbound": 0,
+   "unmatched_lifts": [
+    "Creux Noir"
+   ],
+   "unmatched_places": [
+    "Aiguille de la Vanoise"
+   ],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 47,
+   "baked_only": 25,
+   "bound": 76,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.22,
+   "key": "hirmentaz",
+   "ln": 101,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 19,
+    "place": 53,
+    "run": 27,
+    "seg": 24
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "ddee626fe590",
+   "sizes": {
+    "bind.json": [
+     3670,
+     1255
+    ],
+    "doc.json": [
+     41644,
+     10431
+    ],
+    "ids.json": [
+     17735,
+     3582
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Hirmentaz - Les Habères",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [
+    "Église Notre-Dame-de-l'Assomption"
+   ],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 4,
+   "baked_only": 15,
+   "bound": 62,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.39,
+   "key": "collet_allevard",
+   "ln": 77,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 11,
+    "place": 12,
+    "run": 29,
+    "seg": 13
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "be0e041a2f3b",
+   "sizes": {
+    "bind.json": [
+     1922,
+     826
+    ],
+    "doc.json": [
+     29693,
+     8015
+    ],
+    "ids.json": [
+     11283,
+     2252
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Le Collet d'Allevard",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.66
+  },
+  {
+   "aliases": 8,
+   "baked_only": 2,
+   "bound": 46,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "luz_ardiden",
+   "ln": 48,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 8,
+    "place": 4,
+    "run": 29,
+    "seg": 7
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "cfd017cc873a",
+   "sizes": {
+    "bind.json": [
+     1461,
+     676
+    ],
+    "doc.json": [
+     23683,
+     6710
+    ],
+    "ids.json": [
+     8421,
+     1838
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Luz-Ardiden",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 93,
+   "baked_only": 94,
+   "bound": 88,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.33,
+   "key": "chartreuse",
+   "ln": 182,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 29,
+    "place": 106,
+    "run": 24,
+    "seg": 29
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "150d5f9be7e8",
+   "sizes": {
+    "bind.json": [
+     5629,
+     1948
+    ],
+    "doc.json": [
+     57080,
+     13727
+    ],
+    "ids.json": [
+     25332,
+     5303
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Chartreuse (Saint-Pierre – Col de Marcieu – Les Entremonts)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 5,
+   "baked_only": 0,
+   "bound": 48,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "greolieres",
+   "ln": 48,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 9,
+    "place": 4,
+    "run": 25,
+    "seg": 11
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "020a1538fce6",
+   "sizes": {
+    "bind.json": [
+     1473,
+     650
+    ],
+    "doc.json": [
+     21205,
+     5936
+    ],
+    "ids.json": [
+     8091,
+     1706
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Gréolières-Les-Neiges",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 6,
+   "baked_only": 0,
+   "bound": 49,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "ascou",
+   "ln": 49,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 12,
+    "place": 4,
+    "run": 29,
+    "seg": 8
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "6b244a1f6708",
+   "sizes": {
+    "bind.json": [
+     1548,
+     691
+    ],
+    "doc.json": [
+     22955,
+     6221
+    ],
+    "ids.json": [
+     8728,
+     1786
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Ascou – Mijanès-Donezan",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 22,
+   "baked_only": 4,
+   "bound": 38,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.42,
+   "key": "gavarnie",
+   "ln": 42,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 8,
+    "place": 28,
+    "run": 25,
+    "seg": 1
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "6e9515b9ce97",
+   "sizes": {
+    "bind.json": [
+     1888,
+     855
+    ],
+    "doc.json": [
+     25307,
+     6986
+    ],
+    "ids.json": [
+     9575,
+     2166
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Gavarnie-Gèdre",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.66
+  },
+  {
+   "aliases": 3,
+   "baked_only": 0,
+   "bound": 62,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.18,
+   "key": "bonneval",
+   "ln": 62,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 11,
+    "place": 10,
+    "run": 26,
+    "seg": 17
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "f2ff69acfc4b",
+   "sizes": {
+    "bind.json": [
+     1912,
+     866
+    ],
+    "doc.json": [
+     27179,
+     7501
+    ],
+    "ids.json": [
+     10324,
+     2230
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Bonneval-sur-Arc",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [
+    "L'Albaron"
+   ],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 12,
+   "baked_only": 24,
+   "bound": 64,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "aubrac",
+   "ln": 88,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 19,
+    "place": 7,
+    "run": 31,
+    "seg": 13
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "3e2be003619a",
+   "sizes": {
+    "bind.json": [
+     2154,
+     865
+    ],
+    "doc.json": [
+     28479,
+     7014
+    ],
+    "ids.json": [
+     11861,
+     2377
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Aubrac (Laguiole – Brameloup – Saint-Urcize)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.66
+  },
+  {
+   "aliases": 2,
+   "baked_only": 3,
+   "bound": 44,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.26,
+   "key": "col_de_rousset",
+   "ln": 47,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 10,
+    "place": 9,
+    "run": 22,
+    "seg": 4
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "02ad68e7f5b3",
+   "sizes": {
+    "bind.json": [
+     1422,
+     694
+    ],
+    "doc.json": [
+     21012,
+     5840
+    ],
+    "ids.json": [
+     8107,
+     1795
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Col de Rousset",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 7,
+   "baked_only": 5,
+   "bound": 33,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "audibergue",
+   "ln": 38,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 7,
+    "place": 6,
+    "run": 19,
+    "seg": 2
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "d6b29a1ad28a",
+   "sizes": {
+    "bind.json": [
+     1055,
+     533
+    ],
+    "doc.json": [
+     15810,
+     4550
+    ],
+    "ids.json": [
+     5804,
+     1268
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "L'Audibergue",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 0,
+   "baked_only": 9,
+   "bound": 50,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.44,
+   "key": "ventoux",
+   "ln": 59,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 10,
+    "place": 9,
+    "prop": 1,
+    "run": 16,
+    "seg": 12
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "86bd4c4e604e",
+   "sizes": {
+    "bind.json": [
+     1621,
+     737
+    ],
+    "doc.json": [
+     21705,
+     5896
+    ],
+    "ids.json": [
+     8786,
+     1858
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand",
+    "hand"
+   ],
+   "title": "Mont Ventoux",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 2,
+   "baked_only": 1,
+   "bound": 26,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.38,
+   "key": "sainte_anne",
+   "ln": 27,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 5,
+    "place": 7,
+    "run": 15,
+    "seg": 2
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "7fe4bf76c2ed",
+   "sizes": {
+    "bind.json": [
+     991,
+     516
+    ],
+    "doc.json": [
+     14597,
+     4424
+    ],
+    "ids.json": [
+     4768,
+     1075
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Sainte-Anne la Condamine",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [
+    "Fort de Tournoux"
+   ],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 2,
+   "baked_only": 5,
+   "bound": 59,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.34,
+   "key": "font_durle",
+   "ln": 64,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 11,
+    "place": 10,
+    "run": 12,
+    "seg": 26
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "db8e874d1e1e",
+   "sizes": {
+    "bind.json": [
+     1857,
+     753
+    ],
+    "doc.json": [
+     22039,
+     6063
+    ],
+    "ids.json": [
+     8901,
+     1872
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Font d'Urle Chaud Clapier",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.64
+  },
+  {
+   "aliases": 29,
+   "baked_only": 8,
+   "bound": 45,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.3,
+   "key": "brasses",
+   "ln": 53,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 12,
+    "place": 31,
+    "run": 20,
+    "seg": 6
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "59eacb622b30",
+   "sizes": {
+    "bind.json": [
+     2226,
+     860
+    ],
+    "doc.json": [
+     26809,
+     6905
+    ],
+    "ids.json": [
+     11281,
+     2318
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Les Brasses",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [
+    "Le self de Plaine-Joux",
+    "Plaine-Joux"
+   ],
+   "worst_m": 0.66
+  },
+  {
+   "aliases": 9,
+   "baked_only": 2,
+   "bound": 43,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "monts_dolmes",
+   "ln": 45,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 12,
+    "place": 4,
+    "run": 13,
+    "seg": 13
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "86e0730a99c0",
+   "sizes": {
+    "bind.json": [
+     1402,
+     614
+    ],
+    "doc.json": [
+     18104,
+     5138
+    ],
+    "ids.json": [
+     7264,
+     1481
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Les Monts d'Olmes",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.65
+  },
+  {
+   "aliases": 1,
+   "baked_only": 0,
+   "bound": 36,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.31,
+   "key": "semnoz",
+   "ln": 36,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 10,
+    "place": 7,
+    "run": 20,
+    "seg": 3
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "7ad15d551a92",
+   "sizes": {
+    "bind.json": [
+     1249,
+     599
+    ],
+    "doc.json": [
+     18310,
+     5126
+    ],
+    "ids.json": [
+     6761,
+     1518
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Le Semnoz",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 21,
+   "baked_only": 28,
+   "bound": 52,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.2,
+   "key": "mont_saxonnex",
+   "ln": 80,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 13,
+    "place": 27,
+    "run": 8,
+    "seg": 31
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "11d3b35955e5",
+   "sizes": {
+    "bind.json": [
+     2547,
+     1001
+    ],
+    "doc.json": [
+     25573,
+     7070
+    ],
+    "ids.json": [
+     10440,
+     2324
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Mont-Saxonnex – Romme – Le Reposoir",
+   "unbound": 0,
+   "unmatched_lifts": [
+    "Masure"
+   ],
+   "unmatched_places": [
+    "Pointe Blanche"
+   ],
+   "worst_m": 0.66
+  },
+  {
+   "aliases": 17,
+   "baked_only": 34,
+   "bound": 48,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "lac_blanc",
+   "ln": 82,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 9,
+    "place": 15,
+    "run": 20,
+    "seg": 13
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "c0fe46a725cd",
+   "sizes": {
+    "bind.json": [
+     1920,
+     843
+    ],
+    "doc.json": [
+     23099,
+     6074
+    ],
+    "ids.json": [
+     10010,
+     2147
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Lac Blanc – Col des Bagenelles",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 11,
+   "baked_only": 18,
+   "bound": 31,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.35,
+   "key": "gresse",
+   "ln": 49,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 11,
+    "place": 18,
+    "run": 16,
+    "seg": 1
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "ad572a0f30bb",
+   "sizes": {
+    "bind.json": [
+     1565,
+     763
+    ],
+    "doc.json": [
+     18713,
+     5251
+    ],
+    "ids.json": [
+     7316,
+     1660
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Gresse en Vercors",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 4,
+   "baked_only": 17,
+   "bound": 25,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.32,
+   "key": "colmiane",
+   "ln": 42,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 6,
+    "place": 13,
+    "run": 15,
+    "seg": 3
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "4f5669dfbaad",
+   "sizes": {
+    "bind.json": [
+     1328,
+     655
+    ],
+    "doc.json": [
+     15447,
+     4360
+    ],
+    "ids.json": [
+     5740,
+     1317
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "La Colmiane",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.65
+  },
+  {
+   "aliases": 10,
+   "baked_only": 1,
+   "bound": 46,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "mourtis",
+   "ln": 47,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 10,
+    "place": 7,
+    "run": 18,
+    "seg": 10
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "583fc15ff973",
+   "sizes": {
+    "bind.json": [
+     1518,
+     658
+    ],
+    "doc.json": [
+     19138,
+     5162
+    ],
+    "ids.json": [
+     7878,
+     1588
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Le Mourtis",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.69
+  },
+  {
+   "aliases": 31,
+   "baked_only": 9,
+   "bound": 51,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "retord",
+   "ln": 60,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 15,
+    "place": 27,
+    "run": 20,
+    "seg": 12
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "89a11306d352",
+   "sizes": {
+    "bind.json": [
+     2184,
+     847
+    ],
+    "doc.json": [
+     25690,
+     6639
+    ],
+    "ids.json": [
+     11275,
+     2446
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Plateau de Retord – Terre Ronde",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 6,
+   "baked_only": 1,
+   "bound": 27,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.35,
+   "key": "reallon",
+   "ln": 28,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 6,
+    "place": 12,
+    "run": 14,
+    "seg": 6
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "b2625a0e6d8d",
+   "sizes": {
+    "bind.json": [
+     1295,
+     641
+    ],
+    "doc.json": [
+     16425,
+     4861
+    ],
+    "ids.json": [
+     6184,
+     1435
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Réallon",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 28,
+   "baked_only": 75,
+   "bound": 52,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "ballon_alsace",
+   "ln": 127,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 16,
+    "place": 23,
+    "run": 9,
+    "seg": 26
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "76c49920ae2d",
+   "sizes": {
+    "bind.json": [
+     2558,
+     964
+    ],
+    "doc.json": [
+     23237,
+     6213
+    ],
+    "ids.json": [
+     10499,
+     2240
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Ballon d'Alsace – La Planche des Belles Filles",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 5,
+   "baked_only": 10,
+   "bound": 32,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "chalmazel",
+   "ln": 42,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 8,
+    "place": 4,
+    "run": 12,
+    "seg": 12
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "a7e1e7368868",
+   "sizes": {
+    "bind.json": [
+     1282,
+     577
+    ],
+    "doc.json": [
+     13628,
+     3945
+    ],
+    "ids.json": [
+     5496,
+     1190
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Chalmazel",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.64
+  },
+  {
+   "aliases": 7,
+   "baked_only": 7,
+   "bound": 27,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.29,
+   "key": "passy",
+   "ln": 34,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 7,
+    "place": 11,
+    "run": 11,
+    "seg": 5
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "02ce1f1cd5fe",
+   "sizes": {
+    "bind.json": [
+     1193,
+     587
+    ],
+    "doc.json": [
+     14163,
+     4151
+    ],
+    "ids.json": [
+     5569,
+     1289
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Passy Plaine-Joux",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [
+    "Notre-Dame-de-Toute-Grâce",
+    "Plateau d'Assy"
+   ],
+   "worst_m": 0.62
+  },
+  {
+   "aliases": 8,
+   "baked_only": 6,
+   "bound": 36,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.3,
+   "key": "hautacam",
+   "ln": 42,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 7,
+    "place": 9,
+    "run": 13,
+    "seg": 6
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "98ccae3a1862",
+   "sizes": {
+    "bind.json": [
+     1281,
+     629
+    ],
+    "doc.json": [
+     15663,
+     4354
+    ],
+    "ids.json": [
+     6446,
+     1410
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Hautacam",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [
+    "Lac d'Isaby"
+   ],
+   "worst_m": 0.66
+  },
+  {
+   "aliases": 4,
+   "baked_only": 12,
+   "bound": 45,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "aigoual",
+   "ln": 57,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 12,
+    "seg": 33
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "e407190c6c97",
+   "sizes": {
+    "bind.json": [
+     1625,
+     582
+    ],
+    "doc.json": [
+     14447,
+     4139
+    ],
+    "ids.json": [
+     5786,
+     1075
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Prat Peyrot – Mont Aigoual",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 2,
+   "baked_only": 6,
+   "bound": 22,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "mont_lozere",
+   "ln": 28,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 5,
+    "place": 1,
+    "run": 8,
+    "seg": 7
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "e89fb27ca08d",
+   "sizes": {
+    "bind.json": [
+     898,
+     470
+    ],
+    "doc.json": [
+     8530,
+     2574
+    ],
+    "ids.json": [
+     3450,
+     812
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Le Bleymard – Mont Lozère",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  },
+  {
+   "aliases": 3,
+   "baked_only": 14,
+   "bound": 23,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "corse",
+   "ln": 37,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 7,
+    "place": 3,
+    "run": 5,
+    "seg": 11
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "127d0f678f76",
+   "sizes": {
+    "bind.json": [
+     1045,
+     505
+    ],
+    "doc.json": [
+     10038,
+     3097
+    ],
+    "ids.json": [
+     4098,
+     932
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Corse (Val d'Ese – Ghisoni)",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.64
+  },
+  {
+   "aliases": 4,
+   "baked_only": 12,
+   "bound": 26,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "champ_du_feu",
+   "ln": 38,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 10,
+    "place": 4,
+    "run": 14,
+    "seg": 2
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "36ada4a27a10",
+   "sizes": {
+    "bind.json": [
+     1093,
+     543
+    ],
+    "doc.json": [
+     12621,
+     3330
+    ],
+    "ids.json": [
+     5145,
+     1099
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Le Champ du Feu",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.7
+  },
+  {
+   "aliases": 6,
+   "baked_only": 0,
+   "bound": 18,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "camurac",
+   "ln": 18,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 5,
+    "place": 3,
+    "run": 11,
+    "seg": 1
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "68bf27b5e8e0",
+   "sizes": {
+    "bind.json": [
+     838,
+     457
+    ],
+    "doc.json": [
+     8672,
+     2424
+    ],
+    "ids.json": [
+     3583,
+     855
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Camurac",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.62
+  },
+  {
+   "aliases": 3,
+   "baked_only": 4,
+   "bound": 17,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.39,
+   "key": "lus",
+   "ln": 21,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 4,
+    "place": 7,
+    "seg": 13
+   },
+   "ok": true,
+   "secs": 0.1,
+   "site": "2f20f58ead14",
+   "sizes": {
+    "bind.json": [
+     1012,
+     492
+    ],
+    "doc.json": [
+     7405,
+     2462
+    ],
+    "ids.json": [
+     2818,
+     744
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Lus la Jarjatte",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.58
+  },
+  {
+   "aliases": 5,
+   "baked_only": 13,
+   "bound": 24,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.26,
+   "key": "col_dornon",
+   "ln": 37,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 4,
+    "place": 8,
+    "run": 8,
+    "seg": 10
+   },
+   "ok": true,
+   "secs": 0.2,
+   "site": "6fd1248fb890",
+   "sizes": {
+    "bind.json": [
+     1176,
+     560
+    ],
+    "doc.json": [
+     11844,
+     3183
+    ],
+    "ids.json": [
+     4692,
+     1085
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm",
+    "hand"
+   ],
+   "title": "Col d'Ornon",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [
+    "Grand Renaud",
+    "Église d'Ornon"
+   ],
+   "worst_m": 0.65
+  },
+  {
+   "aliases": 14,
+   "baked_only": 2,
+   "bound": 24,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "estables",
+   "ln": 26,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 7,
+    "place": 12,
+    "run": 9,
+    "seg": 7
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "6fba0af0b7ab",
+   "sizes": {
+    "bind.json": [
+     1264,
+     580
+    ],
+    "doc.json": [
+     11687,
+     3202
+    ],
+    "ids.json": [
+     5199,
+     1206
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Les Estables",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.67
+  },
+  {
+   "aliases": 4,
+   "baked_only": 5,
+   "bound": 11,
+   "check_code": 0,
+   "fails": [],
+   "frame_m": 0.0,
+   "key": "mouthe",
+   "ln": 16,
+   "make_report": {},
+   "multi": 0,
+   "n_fail": 0,
+   "objects": {
+    "lift": 4,
+    "place": 3,
+    "run": 5,
+    "seg": 2
+   },
+   "ok": true,
+   "secs": 0.3,
+   "site": "9b4176775592",
+   "sizes": {
+    "bind.json": [
+     713,
+     431
+    ],
+    "doc.json": [
+     6381,
+     2148
+    ],
+    "ids.json": [
+     2328,
+     637
+    ]
+   },
+   "src": [
+    "planet",
+    "openskimap",
+    "osm"
+   ],
+   "title": "Mouthe",
+   "unbound": 0,
+   "unmatched_lifts": [],
+   "unmatched_places": [],
+   "worst_m": 0.68
+  }
+ ]
+}

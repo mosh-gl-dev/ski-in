@@ -1,0 +1,17 @@
+4c4159ef9ed2 in at_20k (header a190224745dc): 119 lines, l0 17857
+objects {'lift': 15, 'place': 84, 'run': 7, 'seg': 21} aliases 91 pack {}
+ids minted 0, reused by geometry 0
+places without a source: Edenalpe Nesselwängle
+site 4c4159ef9ed2, planet at_20k (header a190224745dc), l0 17857, ln 119
+lines by class: advanced 2, easy 18, intermediate 19, lift 15, link 1, river 64
+lift lines 15, run/link lines 40, rivers 64
+objects by kind: lift 15, place 84, run 7, seg 21 | children 34 | aliases 91 | unstable 1
+runn lines 19 in 7 runs, unnamed pieces 21
+places 84, props 0, crowds 0, instance rows bound 0
+worst line distance 0.64 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+4c4159ef9ed2.doc.json    37650 bytes raw,  10056 gzip
+4c4159ef9ed2.bind.json    3994 bytes raw,   1430 gzip
+4c4159ef9ed2.ids.json    17226 bytes raw,   3855 gzip
+OK

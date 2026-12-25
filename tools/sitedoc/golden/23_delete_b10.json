@@ -1,0 +1,39 @@
+{
+ "about": "Delete the Viderböden carpet: a reversible tombstone that hides it.",
+ "batch": {
+  "base_rev": 1,
+  "batch": "g-del",
+  "device": "golden",
+  "ops": [
+   {
+    "id": "lift:b10",
+    "op": "delete"
+   }
+  ],
+  "seq": 1,
+  "site": "3e67d6a45d39",
+  "t": 1798000000000,
+  "v": 1,
+  "via": "hand"
+ },
+ "ctx": {
+  "heading_deg": 0,
+  "profile": "phone",
+  "span_m": 600
+ },
+ "expect": {
+  "diff": {
+   "HIDE": [
+    "lift:b10"
+   ]
+  },
+  "objects": {
+   "lift:b10": {
+    "deleted": true
+   }
+  },
+  "ok": true
+ },
+ "name": "delete_b10",
+ "site": "3e67d6a45d39"
+}

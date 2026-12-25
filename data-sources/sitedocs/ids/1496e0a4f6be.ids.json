@@ -1,0 +1,19 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"lift:grunberglift-navis":{"keys":["name:grünberglift navis","osm:way/576925079"],"kind":"lift","sig":[150,-300,-161,300]},
+"lift:grunberglift-navis/sec.1":{"keys":["osm:way/576925079"],"kind":"sec","sig":[150,-300,-161,300]},
+"place:osm-n11491300861":{"keys":["name:kirchenwirt","osm:node/11491300861"],"kind":"place","sig":[-528,-856]},
+"place:osm-n1645475823":{"keys":["name:navis","osm:node/1645475823"],"kind":"place","sig":[-536,-780]},
+"place:osm-n1645475833":{"keys":["name:kholstatt","osm:node/1645475833"],"kind":"place","sig":[-957,-924]},
+"place:osm-n1645475851":{"keys":["name:poltn","osm:node/1645475851"],"kind":"place","sig":[-1279,-1023]},
+"place:osm-n5215009777":{"keys":["name:häuserer","osm:node/5215009777"],"kind":"place","sig":[-560,-528]},
+"place:osm-n5215009778":{"keys":["name:schranzer","osm:node/5215009778"],"kind":"place","sig":[-1349,-741]},
+"place:osm-n7787612457":{"keys":["name:gasthof eppensteiner","osm:node/7787612457"],"kind":"place","sig":[-1178,-679]},
+"place:osm-n911617597":{"keys":["name:oberweg","osm:node/911617597"],"kind":"place","sig":[-1557,-744]},
+"seg:osm-w1251287792":{"keys":["osm:way/1251287792"],"kind":"seg","sig":[-116,251,145,-291]},
+"seg:osm-w862870474":{"keys":["osm:way/862870474"],"kind":"seg","sig":[-139,259,145,-291]}
+},
+"site":"1496e0a4f6be"
+}

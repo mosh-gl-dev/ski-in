@@ -1,0 +1,17 @@
+27423b30e5a2 in at_20k (header a190224745dc): 1692 lines, l0 0
+objects {'lift': 157, 'place': 641, 'run': 280, 'seg': 223} aliases 861 pack {}
+ids minted 0, reused by geometry 0
+places without a source: Gasthaus Aunerhof, Gasthof Egerbach, Unterwindau, Stockleiten
+site 27423b30e5a2, planet at_20k (header a190224745dc), l0 0, ln 1692
+lines by class: advanced 68, easy 416, ground_lift 25, intermediate 256, lift 133, link 18, other 9, river 767
+lift lines 158, run/link lines 767, rivers 767
+objects by kind: lift 157, place 641, run 280, seg 223 | children 702 | aliases 861 | unstable 4
+runn lines 544 in 280 runs, unnamed pieces 223
+places 641, props 0, crowds 0, instance rows bound 0
+worst line distance 0.70 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+27423b30e5a2.doc.json   507110 bytes raw, 133525 gzip
+27423b30e5a2.bind.json   37871 bytes raw,  11863 gzip
+27423b30e5a2.ids.json   204253 bytes raw,  42285 gzip
+OK

@@ -1,0 +1,33 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"lift:gambarie-monte-scirocco":{"keys":["name:gambarie - monte scirocco","osm:way/228392569"],"kind":"lift","sig":[-1597,459,-509,-203]},
+"lift:gambarie-monte-scirocco/sec.1":{"keys":["osm:way/228392569"],"kind":"sec","sig":[-1597,459,-509,-203]},
+"lift:monte-scirocco-nardello":{"keys":["name:monte scirocco - nardello","osm:way/228392816"],"kind":"lift","sig":[-506,-224,298,-572]},
+"lift:monte-scirocco-nardello/sec.1":{"keys":["osm:way/228392816"],"kind":"sec","sig":[-506,-224,298,-572]},
+"lift:nino-martino":{"keys":["name:nino martino","osm:way/228392815"],"kind":"lift","sig":[469,525,1569,234]},
+"lift:nino-martino/sec.1":{"keys":["osm:way/228392815"],"kind":"sec","sig":[469,525,1569,234]},
+"lift:telese":{"keys":["name:telese","osm:way/228392817"],"kind":"lift","sig":[397,564,308,-615]},
+"lift:telese/sec.1":{"keys":["osm:way/228392817"],"kind":"sec","sig":[397,564,308,-615]},
+"place:gambarie":{"keys":["hand:gambarie"],"kind":"place","sig":[-1607,563]},
+"place:lago-rumia":{"keys":["hand:lago rumia"],"kind":"place","sig":[-682,2006]},
+"place:monte-basilico":{"keys":["hand:monte basilico"],"kind":"place","sig":[-832,-947]},
+"place:monte-scirocco":{"keys":["hand:monte scirocco"],"kind":"place","sig":[-509,-203]},
+"place:osm-w595029165":{"keys":["name:chiosco tre aie","osm:way/595029165"],"kind":"place","sig":[-1944,-591]},
+"place:piazza-mangeruca":{"keys":["hand:piazza mangeruca"],"kind":"place","sig":[-1633,514]},
+"place:rifugio-nardello":{"keys":["hand:rifugio nardello"],"kind":"place","sig":[238,-739]},
+"place:rifugio-nino-martino":{"keys":["hand:rifugio nino martino"],"kind":"place","sig":[1569,1131]},
+"run:pista-azzurra":{"keys":["osm:way/297053305","runn:pista azzurra"],"kind":"run"},
+"run:pista-azzurra/s01":{"keys":["osm:way/297053305"],"kind":"runseg","sig":[298,-572,-522,-208]},
+"run:pista-nino-martino":{"keys":["osm:way/297053306","runn:pista nino martino"],"kind":"run"},
+"run:pista-nino-martino/s01":{"keys":["osm:way/297053306"],"kind":"runseg","sig":[1596,225,463,533]},
+"run:pista-nord":{"keys":["osm:way/297053307","runn:pista nord"],"kind":"run"},
+"run:pista-nord/s01":{"keys":["osm:way/297053307"],"kind":"runseg","sig":[-410,-310,-1330,276]},
+"run:pista-sud":{"keys":["osm:way/297053308","runn:pista sud"],"kind":"run"},
+"run:pista-sud/s01":{"keys":["osm:way/297053308"],"kind":"runseg","sig":[-509,-203,-1590,462]},
+"run:pista-telese":{"keys":["osm:way/297053309","runn:pista telese"],"kind":"run"},
+"run:pista-telese/s01":{"keys":["osm:way/297053309"],"kind":"runseg","sig":[305,-575,413,567]}
+},
+"site":"0ae4a1dcae9a"
+}

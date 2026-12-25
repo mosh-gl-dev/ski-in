@@ -1,0 +1,17 @@
+c4f3523df666 in at_20k (header a190224745dc): 699 lines, l0 8267
+objects {'lift': 81, 'place': 275, 'run': 104, 'seg': 182} aliases 323 pack {}
+ids minted 0, reused by geometry 0
+places without a source: Restaurant Obertraun, Oberhaus, Leiten
+site c4f3523df666, planet at_20k (header a190224745dc), l0 8267, ln 699
+lines by class: advanced 21, easy 209, ground_lift 9, intermediate 130, lift 73, link 15, other 24, river 218
+lift lines 82, run/link lines 399, rivers 218
+objects by kind: lift 81, place 275, run 104, seg 182 | children 299 | aliases 323 | unstable 3
+runn lines 217 in 104 runs, unnamed pieces 182
+places 275, props 0, crowds 0, instance rows bound 0
+worst line distance 0.69 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+c4f3523df666.doc.json   246436 bytes raw,  64783 gzip
+c4f3523df666.bind.json   18760 bytes raw,   5688 gzip
+c4f3523df666.ids.json   100850 bytes raw,  20315 gzip
+OK

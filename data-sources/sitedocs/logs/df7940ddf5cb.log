@@ -1,0 +1,16 @@
+df7940ddf5cb in caucasus_5k (header cb7fade5135c): 75 lines, l0 643
+objects {'lift': 28, 'place': 10, 'seg': 45} aliases 11 pack {}
+ids minted 0, reused by geometry 0
+site df7940ddf5cb, planet caucasus_5k (header cb7fade5135c), l0 643, ln 75
+lines by class: easy 28, ground_lift 2, intermediate 16, lift 26, other 1, river 2
+lift lines 28, run/link lines 45, rivers 2
+objects by kind: lift 28, place 10, seg 45 | children 28 | aliases 11 | unstable 0
+runn lines 0 in 0 runs, unnamed pieces 45
+places 10, props 0, crowds 0, instance rows bound 0
+worst line distance 0.67 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+df7940ddf5cb.doc.json    30981 bytes raw,   9706 gzip
+df7940ddf5cb.bind.json    2484 bytes raw,    853 gzip
+df7940ddf5cb.ids.json    11185 bytes raw,   2304 gzip
+OK

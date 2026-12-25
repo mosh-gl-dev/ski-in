@@ -1,0 +1,20 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"place:osm-n3071793335":{"keys":["name:anzenbergalm","osm:node/3071793335"],"kind":"place","sig":[442,-248]},
+"place:osm-w144223635":{"keys":["name:moosegghütte","osm:way/144223635"],"kind":"place","sig":[1393,-201]},
+"place:osm-w144223642":{"keys":["name:bergrestaurant anzenbergalm","osm:way/144223642"],"kind":"place","sig":[424,-117]},
+"place:osm-w208261958":{"keys":["name:lechner hütte","osm:way/208261958"],"kind":"place","sig":[-1519,192]},
+"place:osm-w303862105":{"keys":["name:latschenalm krispl-gaißau","osm:way/303862105"],"kind":"place","sig":[-763,654]},
+"place:osm-w392129239":{"keys":["name:schirmbar ambrella","osm:way/392129239"],"kind":"place","sig":[-1092,-156]},
+"run:11":{"keys":["osm:way/392129241","runn:11"],"kind":"run"},
+"run:11/s01":{"keys":["osm:way/392129241"],"kind":"runseg","sig":[427,-34,448,-23]},
+"run:8":{"keys":["osm:way/30883791","osm:way/392127212","runn:8"],"kind":"run"},
+"run:8/s01":{"keys":["osm:way/30883791","osm:way/392127212"],"kind":"runseg","sig":[-361,-271,-448,198]},
+"run:samiwald":{"keys":["osm:way/965764084","osm:way/965764087","runn:samiwald"],"kind":"run"},
+"run:samiwald/s01":{"keys":["osm:way/965764084","osm:way/965764087"],"kind":"runseg","sig":[295,271,410,45]},
+"seg:osm-w392136949":{"keys":["osm:way/392136949"],"kind":"seg","sig":[185,-242,302,-173]}
+},
+"site":"12642f99af57"
+}

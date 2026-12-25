@@ -1,0 +1,17 @@
+1181eaf7ddef in it_22k (header 97580610dd8f): 196 lines, l0 10436
+objects {'lift': 21, 'place': 60, 'run': 44, 'seg': 18} aliases 66 pack {}
+ids minted 0, reused by geometry 0
+hand lifts not in the bake: Seggiovia Hochbolt, Seggiovia Miravalle
+site 1181eaf7ddef, planet it_22k (header 97580610dd8f), l0 10436, ln 196
+lines by class: advanced 6, easy 30, ground_lift 8, intermediate 42, lift 13, river 97
+lift lines 21, run/link lines 78, rivers 97
+objects by kind: lift 21, place 60, run 44, seg 18 | children 81 | aliases 66 | unstable 0
+runn lines 60 in 44 runs, unnamed pieces 18
+places 60, props 0, crowds 0, instance rows bound 0
+worst line distance 0.70 m, frame error 0.39 m
+hand lifts not matched: Seggiovia Hochbolt, Seggiovia Miravalle
+hand places not baked: none
+1181eaf7ddef.doc.json    60646 bytes raw,  14937 gzip
+1181eaf7ddef.bind.json    4172 bytes raw,   1520 gzip
+1181eaf7ddef.ids.json    25241 bytes raw,   4899 gzip
+OK

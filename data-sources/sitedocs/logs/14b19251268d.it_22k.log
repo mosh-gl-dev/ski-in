@@ -1,0 +1,17 @@
+14b19251268d in it_22k (header 97580610dd8f): 735 lines, l0 3033
+objects {'crowd': 1, 'lift': 87, 'place': 190, 'prop': 4, 'run': 249, 'seg': 179} aliases 246 pack {}
+ids minted 0, reused by geometry 0
+hand lifts not in the bake: Col Saurel (fermé)
+site 14b19251268d, planet it_22k (header 97580610dd8f), l0 3033, ln 735
+lines by class: advanced 54, easy 234, ground_lift 18, intermediate 220, lift 70, other 19, river 120
+lift lines 88, run/link lines 527, rivers 120
+objects by kind: crowd 1, lift 87, place 190, prop 4, run 249, seg 179 | children 436 | aliases 246 | unstable 0
+runn lines 348 in 249 runs, unnamed pieces 179
+places 190, props 4, crowds 1, instance rows bound 4
+worst line distance 0.69 m, frame error 0.31 m
+hand lifts not matched: Col Saurel (fermé)
+hand places not baked: none
+14b19251268d.it_22k.doc.json  306353 bytes raw,  81273 gzip
+14b19251268d.it_22k.bind.json   18962 bytes raw,   5984 gzip
+14b19251268d.ids.json   113846 bytes raw,  22922 gzip
+OK

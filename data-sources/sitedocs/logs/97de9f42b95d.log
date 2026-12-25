@@ -1,0 +1,16 @@
+97de9f42b95d in at_20k (header a190224745dc): 155 lines, l0 14886
+objects {'lift': 21, 'place': 35, 'run': 37, 'seg': 21} aliases 56 pack {}
+ids minted 0, reused by geometry 0
+site 97de9f42b95d, planet at_20k (header a190224745dc), l0 14886, ln 155
+lines by class: advanced 11, easy 31, ground_lift 9, intermediate 55, lift 12, link 9, other 4, river 24
+lift lines 21, run/link lines 110, rivers 24
+objects by kind: lift 21, place 35, run 37, seg 21 | children 110 | aliases 56 | unstable 0
+runn lines 89 in 37 runs, unnamed pieces 21
+places 35, props 0, crowds 0, instance rows bound 0
+worst line distance 0.69 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+97de9f42b95d.doc.json    54698 bytes raw,  14411 gzip
+97de9f42b95d.bind.json    3315 bytes raw,   1279 gzip
+97de9f42b95d.ids.json    22686 bytes raw,   4444 gzip
+OK

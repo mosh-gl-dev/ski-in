@@ -1,0 +1,17 @@
+dcb9720ba1af in fr_22k (header 74316d1704b5): 55 lines, l0 17002
+objects {'lift': 12, 'place': 16, 'run': 26, 'seg': 8} aliases 10 pack {}
+ids minted 0, reused by geometry 0
+hand lifts not in the bake: Creux Noir
+site dcb9720ba1af, planet fr_22k (header 74316d1704b5), l0 17002, ln 55
+lines by class: advanced 8, easy 24, intermediate 9, lift 12, river 2
+lift lines 12, run/link lines 41, rivers 2
+objects by kind: lift 12, place 16, run 26, seg 8 | children 45 | aliases 10 | unstable 0
+runn lines 33 in 26 runs, unnamed pieces 8
+places 16, props 0, crowds 0, instance rows bound 0
+worst line distance 0.68 m, frame error 0.33 m
+hand lifts not matched: Creux Noir
+hand places not baked: Aiguille de la Vanoise
+dcb9720ba1af.doc.json    29153 bytes raw,   8015 gzip
+dcb9720ba1af.bind.json    1912 bytes raw,    835 gzip
+dcb9720ba1af.ids.json    11913 bytes raw,   2493 gzip
+OK

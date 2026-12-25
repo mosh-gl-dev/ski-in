@@ -1,0 +1,39 @@
+{
+ "about": "No op on an id deleted earlier in the batch.",
+ "batch": {
+  "base_rev": 1,
+  "batch": "g-setdel",
+  "device": "golden",
+  "ops": [
+   {
+    "id": "lift:b10",
+    "op": "delete"
+   },
+   {
+    "id": "lift:b10",
+    "op": "set",
+    "props": {
+     "name": "Y"
+    }
+   }
+  ],
+  "seq": 1,
+  "site": "3e67d6a45d39",
+  "t": 1798000000000,
+  "v": 1,
+  "via": "hand"
+ },
+ "ctx": {
+  "heading_deg": 0,
+  "profile": "phone",
+  "span_m": 600
+ },
+ "expect": {
+  "errors": [
+   "BATCH"
+  ],
+  "ok": false
+ },
+ "name": "set_after_delete",
+ "site": "3e67d6a45d39"
+}

@@ -1,0 +1,22 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"lift:tappeto-san-giacomo":{"keys":["name:tappeto san giacomo"],"kind":"lift","sig":[-507,1059,-499,968]},
+"lift:tappeto-san-giacomo/sec.1":{"keys":["rel-geom:-507,1059,-499,968"],"kind":"sec","sig":[-507,1059,-499,968]},
+"lift:tre-caciare":{"keys":["name:tre caciare","osm:way/58635202"],"kind":"lift","sig":[146,-325,499,-1077]},
+"lift:tre-caciare/sec.1":{"keys":["osm:way/58635202"],"kind":"sec","sig":[146,-325,499,-1077]},
+"place:campo-scuola-san-giacomo":{"keys":["hand:campo scuola san giacomo"],"kind":"place","sig":[-475,1016]},
+"place:hotel-remigio-i":{"keys":["hand:hotel remigio i"],"kind":"place","sig":[-683,1132]},
+"place:monte-piselli":{"keys":["hand:monte piselli"],"kind":"place","sig":[424,-1162]},
+"place:osm-n726562104":{"keys":["name:centro servizi tre caciare","osm:node/726562104"],"kind":"place","sig":[90,-272]},
+"seg:osm-w306394385":{"keys":["osm:way/306394385"],"kind":"seg","sig":[-172,544,-539,1063]},
+"seg:osm-w306394386":{"keys":["osm:way/306394386"],"kind":"seg","sig":[159,-327,-100,225]},
+"seg:osm-w306394389":{"keys":["osm:way/306394389"],"kind":"seg","sig":[150,-301,-127,288]},
+"seg:osm-w306394390":{"keys":["osm:way/306394390"],"kind":"seg","sig":[511,-1082,146,-325]},
+"seg:osm-w306394392":{"keys":["osm:way/306394392"],"kind":"seg","sig":[499,-1077,146,-325]},
+"seg:osm-w306394393":{"keys":["osm:way/306394393"],"kind":"seg","sig":[499,-1077,159,-327]},
+"seg:osm-w306394394":{"keys":["osm:way/306394394"],"kind":"seg","sig":[-100,225,-505,1082]}
+},
+"site":"010bebb03b47"
+}

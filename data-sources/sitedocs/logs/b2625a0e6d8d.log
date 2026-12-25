@@ -1,0 +1,16 @@
+b2625a0e6d8d in fr_22k (header 74316d1704b5): 28 lines, l0 18483
+objects {'lift': 6, 'place': 12, 'run': 14, 'seg': 6} aliases 6 pack {}
+ids minted 0, reused by geometry 0
+site b2625a0e6d8d, planet fr_22k (header 74316d1704b5), l0 18483, ln 28
+lines by class: advanced 1, easy 10, ground_lift 1, intermediate 5, lift 5, link 5, river 1
+lift lines 6, run/link lines 21, rivers 1
+objects by kind: lift 6, place 12, run 14, seg 6 | children 21 | aliases 6 | unstable 0
+runn lines 15 in 14 runs, unnamed pieces 6
+places 12, props 0, crowds 0, instance rows bound 0
+worst line distance 0.67 m, frame error 0.35 m
+hand lifts not matched: none
+hand places not baked: none
+b2625a0e6d8d.doc.json    16425 bytes raw,   4861 gzip
+b2625a0e6d8d.bind.json    1295 bytes raw,    641 gzip
+b2625a0e6d8d.ids.json     6184 bytes raw,   1435 gzip
+OK

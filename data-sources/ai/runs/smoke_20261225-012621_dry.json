@@ -1,0 +1,715 @@
+{
+ "set": "smoke",
+ "dry": true,
+ "effort": "low",
+ "models": {
+  "claude-haiku-5-5": {
+   "pass": 12,
+   "n": 12,
+   "first_try": 10,
+   "p50_ms": 2.5,
+   "p95_ms": 7.4,
+   "tokens": {
+    "input_tokens": 2304,
+    "output_tokens": 1045,
+    "cache_read_input_tokens": 90740,
+    "cache_creation_input_tokens": 6980
+   },
+   "usd": 0.0025328,
+   "rows": [
+    {
+     "case": "s01_rename_b3",
+     "pass": true,
+     "kind": "applied",
+     "attempts": 1,
+     "ms": 2.2,
+     "usage": {
+      "input_tokens": 114,
+      "output_tokens": 59,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 6980
+     },
+     "why": "PROPS_LIVE:lift:b3",
+     "reply_he": "השם של B3 עכשיו Idjoch Express.",
+     "harness_ask": null,
+     "errors": []
+    },
+    {
+     "case": "s02_recolour_b3",
+     "pass": true,
+     "kind": "applied",
+     "attempts": 2,
+     "ms": 7.4,
+     "usage": {
+      "input_tokens": 329,
+      "output_tokens": 123,
+      "cache_read_input_tokens": 13960,
+      "cache_creation_input_tokens": 0
+     },
+     "why": "PROPS_LIVE:lift:b3",
+     "reply_he": "צבעתי את הקבינות של B3 בכחול.",
+     "harness_ask": null,
+     "errors": [
+      [
+       {
+        "code": "PROP",
+        "op": 0,
+        "msg": "colour 'כחול': a palette name or #rrggbb"
+       }
+      ]
+     ]
+    },
+    {
+     "case": "s03_owner_compound",
+     "pass": true,
+     "kind": "applied",
+     "attempts": 1,
+     "ms": 3.6,
+     "usage": {
+      "input_tokens": 134,
+      "output_tokens": 166,
+      "cache_read_input_tokens": 6980,
+      "cache_creation_input_tokens": 0
+     },
+     "why": "PROPS_LIVE:lift:b3 PROPS_REBUILD:lift:b3 NEW:u:211fb290-5b15-3892-a52c-32ec5d958e9b",
+     "reply_he": "שיניתי את B3 ל-X, אדום, 10 מושבים, והוספתי מסעדה מתחת לקו.",
+     "harness_ask": null,
+     "errors": []
+    },
+    {
+     "case": "s04_add_food_under_a1",
+     "pass": true,
+     "kind": "applied",
+     "attempts": 1,
+     "ms": 2.2,
+     "usage": {
+      "input_tokens": 119,
+      "output_tokens": 110,
+      "cache_read_input_tokens": 6980,
+      "cache_creation_input_tokens": 0
+     },
+     "why": "NEW:u:11069979-e074-3432-ba34-768627a241bb",
+     "reply_he": "הוספתי בקתת אוכל באמצע הקו של A1.",
+     "harness_ask": null,
+     "errors": []
+    },
+    {
+     "case": "s05_followup_higher",
+     "pass": true,
+     "kind": "applied",
+     "attempts": 1,
+     "ms": 2.4,
+     "usage": {
+      "input_tokens": 172,
+      "output_tokens": 76,
+      "cache_read_input_tokens": 6980,
+      "cache_creation_input_tokens": 0
+     },
+     "why": "GEOM:u:11069979-e074-3432-ba34-768627a241bb",
+     "reply_he": "הזזתי את הבקתה קצת למעלה.",
+     "harness_ask": null,
+     "errors": []
+    },
+    {
+     "case": "s06_delete_b10",
+     "pass": true,
+     "kind": "applied",
+     "attempts": 1,
+     "ms": 3.1,
+     "usage": {
+      "input_tokens": 187,
+      "output_tokens": 47,
+      "cache_read_input_tokens": 6980,
+      "cache_creation_input_tokens": 0
+     },
+     "why": "HIDE:lift:b10",
+     "reply_he": "הסרתי את המסוע B10 מהמפה.",
+     "harness_ask": null,
+     "errors": []
+    },
+    {
+     "case": "s07_ask_idalp",
+     "pass": true,
+     "kind": "ask",
+     "attempts": 1,
+     "ms": 2.4,
+     "usage": {
+      "input_tokens": 278,
+      "output_tokens": 79,
+      "cache_read_input_tokens": 6980,
+      "cache_creation_input_tokens": 0
+     },
+     "why": "ask options ['lift:a1', 'lift:a3', 'lift:b3']",
+     "reply_he": "יש כאן כמה רכבלים קרובים.",
+     "harness_ask": null,
+     "errors": []
+    },
+    {
+     "case": "s08_reject_river",
+     "pass": true,
+     "kind": "noop",
+     "attempts": 2,
+     "ms": 4.4,
+     "usage": {
+      "input_tokens": 442,
+      "output_tokens": 84,
+      "cache_read_input_tokens": 13960,
+      "cache_creation_input_tokens": 0
+     },
+     "why": "nothing applied (noop)",
+     "reply_he": "נהרות הם חלק מהקרקע ואי אפשר לערוך אותם.",
+     "harness_ask": null,
+     "errors": [
+      [
+       {
+        "code": "KIND_OP",
+        "op": 0,
+        "msg": "river:trisanna: rivers are read-only"
+       }
+      ]
+     ]
+    },
+    {
+     "case": "s09_close_a1",
+     "pass": true,
+     "kind": "applied",
+     "attempts": 1,
+     "ms": 2.2,
+     "usage": {
+      "input_tokens": 113,
+      "output_tokens": 65,
+      "cache_read_input_tokens": 6980,
+      "cache_creation_input_tokens": 0
+     },
+     "why": "PROPS_REBUILD:lift:a1",
+     "reply_he": "סימנתי את A1 סילברטה-באן כסגור.",
+     "harness_ask": null,
+     "errors": []
+    },
+    {
+     "case": "s10_move_alpenhaus_west",
+     "pass": true,
+     "kind": "applied",
+     "attempts": 1,
+     "ms": 9.9,
+     "usage": {
+      "input_tokens": 195,
+      "output_tokens": 64,
+      "cache_read_input_tokens": 6980,
+      "cache_creation_input_tokens": 0
+     },
+     "why": "GEOM:place:alpenhaus",
+     "reply_he": "הזזתי את אלפנהאוס 40 מטר מערבה.",
+     "harness_ask": null,
+     "errors": []
+    },
+    {
+     "case": "s11_en_rename_recolour",
+     "pass": true,
+     "kind": "applied",
+     "attempts": 1,
+     "ms": 2.3,
+     "usage": {
+      "input_tokens": 111,
+      "output_tokens": 74,
+      "cache_read_input_tokens": 6980,
+      "cache_creation_input_tokens": 0
+     },
+     "why": "PROPS_LIVE:lift:b3",
+     "reply_he": "B3 נקרא עכשיו Idjoch Express והוא אדום.",
+     "harness_ask": null,
+     "errors": []
+    },
+    {
+     "case": "s12_en_food_top_b3",
+     "pass": true,
+     "kind": "applied",
+     "attempts": 1,
+     "ms": 2.5,
+     "usage": {
+      "input_tokens": 110,
+      "output_tokens": 98,
+      "cache_read_input_tokens": 6980,
+      "cache_creation_input_tokens": 0
+     },
+     "why": "NEW:u:918a4eaa-f591-3ad2-8b5b-46c33fc38f70",
+     "reply_he": "הוספתי מסעדה בתחנה העליונה של B3.",
+     "harness_ask": null,
+     "errors": []
+    }
+   ]
+  },
+  "claude-sonnet-5-5": {
+   "pass": 12,
+   "n": 12,
+   "first_try": 10,
+   "p50_ms": 2.5,
+   "p95_ms": 4.7,
+   "tokens": {
+    "input_tokens": 2304,
+    "output_tokens": 1045,
+    "cache_read_input_tokens": 90740,
+    "cache_creation_input_tokens": 6980
+   },
+   "usd": 0.041582,
+   "rows": [
+    {
+     "case": "s01_rename_b3",
+     "pass": true,
+     "kind": "applied",
+     "attempts": 1,
+     "ms": 3.0,
+     "usage": {
+      "input_tokens": 114,
+      "output_tokens": 59,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 6980
+     },
+     "why": "PROPS_LIVE:lift:b3",
+     "reply_he": "השם של B3 עכשיו Idjoch Express.",
+     "harness_ask": null,
+     "errors": []
+    },
+    {
+     "case": "s02_recolour_b3",
+     "pass": true,
+     "kind": "applied",
+     "attempts": 2,
+     "ms": 4.7,
+     "usage": {
+      "input_tokens": 329,
+      "output_tokens": 123,
+      "cache_read_input_tokens": 13960,
+      "cache_creation_input_tokens": 0
+     },
+     "why": "PROPS_LIVE:lift:b3",
+     "reply_he": "צבעתי את הקבינות של B3 בכחול.",
+     "harness_ask": null,
+     "errors": [
+      [
+       {
+        "code": "PROP",
+        "op": 0,
+        "msg": "colour 'כחול': a palette name or #rrggbb"
+       }
+      ]
+     ]
+    },
+    {
+     "case": "s03_owner_compound",
+     "pass": true,
+     "kind": "applied",
+     "attempts": 1,
+     "ms": 2.2,
+     "usage": {
+      "input_tokens": 134,
+      "output_tokens": 166,
+      "cache_read_input_tokens": 6980,
+      "cache_creation_input_tokens": 0
+     },
+     "why": "PROPS_LIVE:lift:b3 PROPS_REBUILD:lift:b3 NEW:u:211fb290-5b15-3892-a52c-32ec5d958e9b",
+     "reply_he": "שיניתי את B3 ל-X, אדום, 10 מושבים, והוספתי מסעדה מתחת לקו.",
+     "harness_ask": null,
+     "errors": []
+    },
+    {
+     "case": "s04_add_food_under_a1",
+     "pass": true,
+     "kind": "applied",
+     "attempts": 1,
+     "ms": 2.3,
+     "usage": {
+      "input_tokens": 119,
+      "output_tokens": 110,
+      "cache_read_input_tokens": 6980,
+      "cache_creation_input_tokens": 0
+     },
+     "why": "NEW:u:11069979-e074-3432-ba34-768627a241bb",
+     "reply_he": "הוספתי בקתת אוכל באמצע הקו של A1.",
+     "harness_ask": null,
+     "errors": []
+    },
+    {
+     "case": "s05_followup_higher",
+     "pass": true,
+     "kind": "applied",
+     "attempts": 1,
+     "ms": 3.3,
+     "usage": {
+      "input_tokens": 172,
+      "output_tokens": 76,
+      "cache_read_input_tokens": 6980,
+      "cache_creation_input_tokens": 0
+     },
+     "why": "GEOM:u:11069979-e074-3432-ba34-768627a241bb",
+     "reply_he": "הזזתי את הבקתה קצת למעלה.",
+     "harness_ask": null,
+     "errors": []
+    },
+    {
+     "case": "s06_delete_b10",
+     "pass": true,
+     "kind": "applied",
+     "attempts": 1,
+     "ms": 2.4,
+     "usage": {
+      "input_tokens": 187,
+      "output_tokens": 47,
+      "cache_read_input_tokens": 6980,
+      "cache_creation_input_tokens": 0
+     },
+     "why": "HIDE:lift:b10",
+     "reply_he": "הסרתי את המסוע B10 מהמפה.",
+     "harness_ask": null,
+     "errors": []
+    },
+    {
+     "case": "s07_ask_idalp",
+     "pass": true,
+     "kind": "ask",
+     "attempts": 1,
+     "ms": 2.5,
+     "usage": {
+      "input_tokens": 278,
+      "output_tokens": 79,
+      "cache_read_input_tokens": 6980,
+      "cache_creation_input_tokens": 0
+     },
+     "why": "ask options ['lift:a1', 'lift:a3', 'lift:b3']",
+     "reply_he": "יש כאן כמה רכבלים קרובים.",
+     "harness_ask": null,
+     "errors": []
+    },
+    {
+     "case": "s08_reject_river",
+     "pass": true,
+     "kind": "noop",
+     "attempts": 2,
+     "ms": 4.8,
+     "usage": {
+      "input_tokens": 442,
+      "output_tokens": 84,
+      "cache_read_input_tokens": 13960,
+      "cache_creation_input_tokens": 0
+     },
+     "why": "nothing applied (noop)",
+     "reply_he": "נהרות הם חלק מהקרקע ואי אפשר לערוך אותם.",
+     "harness_ask": null,
+     "errors": [
+      [
+       {
+        "code": "KIND_OP",
+        "op": 0,
+        "msg": "river:trisanna: rivers are read-only"
+       }
+      ]
+     ]
+    },
+    {
+     "case": "s09_close_a1",
+     "pass": true,
+     "kind": "applied",
+     "attempts": 1,
+     "ms": 2.9,
+     "usage": {
+      "input_tokens": 113,
+      "output_tokens": 65,
+      "cache_read_input_tokens": 6980,
+      "cache_creation_input_tokens": 0
+     },
+     "why": "PROPS_REBUILD:lift:a1",
+     "reply_he": "סימנתי את A1 סילברטה-באן כסגור.",
+     "harness_ask": null,
+     "errors": []
+    },
+    {
+     "case": "s10_move_alpenhaus_west",
+     "pass": true,
+     "kind": "applied",
+     "attempts": 1,
+     "ms": 2.5,
+     "usage": {
+      "input_tokens": 195,
+      "output_tokens": 64,
+      "cache_read_input_tokens": 6980,
+      "cache_creation_input_tokens": 0
+     },
+     "why": "GEOM:place:alpenhaus",
+     "reply_he": "הזזתי את אלפנהאוס 40 מטר מערבה.",
+     "harness_ask": null,
+     "errors": []
+    },
+    {
+     "case": "s11_en_rename_recolour",
+     "pass": true,
+     "kind": "applied",
+     "attempts": 1,
+     "ms": 2.3,
+     "usage": {
+      "input_tokens": 111,
+      "output_tokens": 74,
+      "cache_read_input_tokens": 6980,
+      "cache_creation_input_tokens": 0
+     },
+     "why": "PROPS_LIVE:lift:b3",
+     "reply_he": "B3 נקרא עכשיו Idjoch Express והוא אדום.",
+     "harness_ask": null,
+     "errors": []
+    },
+    {
+     "case": "s12_en_food_top_b3",
+     "pass": true,
+     "kind": "applied",
+     "attempts": 1,
+     "ms": 2.4,
+     "usage": {
+      "input_tokens": 110,
+      "output_tokens": 98,
+      "cache_read_input_tokens": 6980,
+      "cache_creation_input_tokens": 0
+     },
+     "why": "NEW:u:918a4eaa-f591-3ad2-8b5b-46c33fc38f70",
+     "reply_he": "הוספתי מסעדה בתחנה העליונה של B3.",
+     "harness_ask": null,
+     "errors": []
+    }
+   ]
+  },
+  "claude-opus-5-5": {
+   "pass": 12,
+   "n": 12,
+   "first_try": 10,
+   "p50_ms": 2.6,
+   "p95_ms": 6.1,
+   "tokens": {
+    "input_tokens": 2304,
+    "output_tokens": 1045,
+    "cache_read_input_tokens": 90740,
+    "cache_creation_input_tokens": 6980
+   },
+   "usd": 0.083164,
+   "rows": [
+    {
+     "case": "s01_rename_b3",
+     "pass": true,
+     "kind": "applied",
+     "attempts": 1,
+     "ms": 2.2,
+     "usage": {
+      "input_tokens": 114,
+      "output_tokens": 59,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 6980
+     },
+     "why": "PROPS_LIVE:lift:b3",
+     "reply_he": "השם של B3 עכשיו Idjoch Express.",
+     "harness_ask": null,
+     "errors": []
+    },
+    {
+     "case": "s02_recolour_b3",
+     "pass": true,
+     "kind": "applied",
+     "attempts": 2,
+     "ms": 6.5,
+     "usage": {
+      "input_tokens": 329,
+      "output_tokens": 123,
+      "cache_read_input_tokens": 13960,
+      "cache_creation_input_tokens": 0
+     },
+     "why": "PROPS_LIVE:lift:b3",
+     "reply_he": "צבעתי את הקבינות של B3 בכחול.",
+     "harness_ask": null,
+     "errors": [
+      [
+       {
+        "code": "PROP",
+        "op": 0,
+        "msg": "colour 'כחול': a palette name or #rrggbb"
+       }
+      ]
+     ]
+    },
+    {
+     "case": "s03_owner_compound",
+     "pass": true,
+     "kind": "applied",
+     "attempts": 1,
+     "ms": 4.0,
+     "usage": {
+      "input_tokens": 134,
+      "output_tokens": 166,
+      "cache_read_input_tokens": 6980,
+      "cache_creation_input_tokens": 0
+     },
+     "why": "PROPS_LIVE:lift:b3 PROPS_REBUILD:lift:b3 NEW:u:211fb290-5b15-3892-a52c-32ec5d958e9b",
+     "reply_he": "שיניתי את B3 ל-X, אדום, 10 מושבים, והוספתי מסעדה מתחת לקו.",
+     "harness_ask": null,
+     "errors": []
+    },
+    {
+     "case": "s04_add_food_under_a1",
+     "pass": true,
+     "kind": "applied",
+     "attempts": 1,
+     "ms": 2.0,
+     "usage": {
+      "input_tokens": 119,
+      "output_tokens": 110,
+      "cache_read_input_tokens": 6980,
+      "cache_creation_input_tokens": 0
+     },
+     "why": "NEW:u:11069979-e074-3432-ba34-768627a241bb",
+     "reply_he": "הוספתי בקתת אוכל באמצע הקו של A1.",
+     "harness_ask": null,
+     "errors": []
+    },
+    {
+     "case": "s05_followup_higher",
+     "pass": true,
+     "kind": "applied",
+     "attempts": 1,
+     "ms": 5.6,
+     "usage": {
+      "input_tokens": 172,
+      "output_tokens": 76,
+      "cache_read_input_tokens": 6980,
+      "cache_creation_input_tokens": 0
+     },
+     "why": "GEOM:u:11069979-e074-3432-ba34-768627a241bb",
+     "reply_he": "הזזתי את הבקתה קצת למעלה.",
+     "harness_ask": null,
+     "errors": []
+    },
+    {
+     "case": "s06_delete_b10",
+     "pass": true,
+     "kind": "applied",
+     "attempts": 1,
+     "ms": 2.5,
+     "usage": {
+      "input_tokens": 187,
+      "output_tokens": 47,
+      "cache_read_input_tokens": 6980,
+      "cache_creation_input_tokens": 0
+     },
+     "why": "HIDE:lift:b10",
+     "reply_he": "הסרתי את המסוע B10 מהמפה.",
+     "harness_ask": null,
+     "errors": []
+    },
+    {
+     "case": "s07_ask_idalp",
+     "pass": true,
+     "kind": "ask",
+     "attempts": 1,
+     "ms": 6.1,
+     "usage": {
+      "input_tokens": 278,
+      "output_tokens": 79,
+      "cache_read_input_tokens": 6980,
+      "cache_creation_input_tokens": 0
+     },
+     "why": "ask options ['lift:a1', 'lift:a3', 'lift:b3']",
+     "reply_he": "יש כאן כמה רכבלים קרובים.",
+     "harness_ask": null,
+     "errors": []
+    },
+    {
+     "case": "s08_reject_river",
+     "pass": true,
+     "kind": "noop",
+     "attempts": 2,
+     "ms": 4.4,
+     "usage": {
+      "input_tokens": 442,
+      "output_tokens": 84,
+      "cache_read_input_tokens": 13960,
+      "cache_creation_input_tokens": 0
+     },
+     "why": "nothing applied (noop)",
+     "reply_he": "נהרות הם חלק מהקרקע ואי אפשר לערוך אותם.",
+     "harness_ask": null,
+     "errors": [
+      [
+       {
+        "code": "KIND_OP",
+        "op": 0,
+        "msg": "river:trisanna: rivers are read-only"
+       }
+      ]
+     ]
+    },
+    {
+     "case": "s09_close_a1",
+     "pass": true,
+     "kind": "applied",
+     "attempts": 1,
+     "ms": 2.5,
+     "usage": {
+      "input_tokens": 113,
+      "output_tokens": 65,
+      "cache_read_input_tokens": 6980,
+      "cache_creation_input_tokens": 0
+     },
+     "why": "PROPS_REBUILD:lift:a1",
+     "reply_he": "סימנתי את A1 סילברטה-באן כסגור.",
+     "harness_ask": null,
+     "errors": []
+    },
+    {
+     "case": "s10_move_alpenhaus_west",
+     "pass": true,
+     "kind": "applied",
+     "attempts": 1,
+     "ms": 2.2,
+     "usage": {
+      "input_tokens": 195,
+      "output_tokens": 64,
+      "cache_read_input_tokens": 6980,
+      "cache_creation_input_tokens": 0
+     },
+     "why": "GEOM:place:alpenhaus",
+     "reply_he": "הזזתי את אלפנהאוס 40 מטר מערבה.",
+     "harness_ask": null,
+     "errors": []
+    },
+    {
+     "case": "s11_en_rename_recolour",
+     "pass": true,
+     "kind": "applied",
+     "attempts": 1,
+     "ms": 1.9,
+     "usage": {
+      "input_tokens": 111,
+      "output_tokens": 74,
+      "cache_read_input_tokens": 6980,
+      "cache_creation_input_tokens": 0
+     },
+     "why": "PROPS_LIVE:lift:b3",
+     "reply_he": "B3 נקרא עכשיו Idjoch Express והוא אדום.",
+     "harness_ask": null,
+     "errors": []
+    },
+    {
+     "case": "s12_en_food_top_b3",
+     "pass": true,
+     "kind": "applied",
+     "attempts": 1,
+     "ms": 2.6,
+     "usage": {
+      "input_tokens": 110,
+      "output_tokens": 98,
+      "cache_read_input_tokens": 6980,
+      "cache_creation_input_tokens": 0
+     },
+     "why": "NEW:u:918a4eaa-f591-3ad2-8b5b-46c33fc38f70",
+     "reply_he": "הוספתי מסעדה בתחנה העליונה של B3.",
+     "harness_ask": null,
+     "errors": []
+    }
+   ]
+  }
+ }
+}

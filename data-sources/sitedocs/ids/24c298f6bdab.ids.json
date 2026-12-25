@@ -1,0 +1,11 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"lift:osm-w495428968":{"keys":["osm:way/495428968"],"kind":"lift","sig":[-746,342,745,-342]},
+"lift:osm-w495428968/sec.1":{"keys":["osm:way/495428968"],"kind":"sec","sig":[-746,342,745,-342]},
+"place:osm-n4415686643":{"keys":["name:khur","osm:node/4415686643"],"kind":"place","sig":[-1097,291]},
+"seg:osm-w632833446":{"keys":["osm:way/632833446"],"kind":"seg","sig":[746,-331,-733,325]}
+},
+"site":"24c298f6bdab"
+}

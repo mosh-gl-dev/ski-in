@@ -1,0 +1,39 @@
+{
+ "about": "The same op is valid in the harness profile.",
+ "batch": {
+  "base_rev": 1,
+  "batch": "g-terrain-h",
+  "device": "golden",
+  "ops": [
+   {
+    "at": {
+     "ref": "place:snowpark"
+    },
+    "delta_m": 6,
+    "mode": "raise",
+    "op": "terrain",
+    "radius_m": 200
+   }
+  ],
+  "seq": 1,
+  "site": "3e67d6a45d39",
+  "t": 1798000000000,
+  "v": 1,
+  "via": "hand"
+ },
+ "ctx": {
+  "heading_deg": 0,
+  "profile": "harness",
+  "span_m": 600
+ },
+ "expect": {
+  "diff": {
+   "TERRAIN": [
+    "terrain:g-terrain-h/0"
+   ]
+  },
+  "ok": true
+ },
+ "name": "terrain_harness",
+ "site": "3e67d6a45d39"
+}

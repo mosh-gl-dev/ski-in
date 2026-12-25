@@ -1,0 +1,16 @@
+d5c095ab5fab in at_20k (header a190224745dc): 38 lines, l0 20154
+objects {'lift': 5, 'place': 25, 'run': 9} aliases 37 pack {}
+ids minted 0, reused by geometry 0
+site d5c095ab5fab, planet at_20k (header a190224745dc), l0 20154, ln 38
+lines by class: advanced 1, easy 5, intermediate 9, lift 5, river 18
+lift lines 5, run/link lines 15, rivers 18
+objects by kind: lift 5, place 25, run 9 | children 20 | aliases 37 | unstable 0
+runn lines 15 in 9 runs, unnamed pieces 0
+places 25, props 0, crowds 0, instance rows bound 0
+worst line distance 0.64 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+d5c095ab5fab.doc.json    13335 bytes raw,   3498 gzip
+d5c095ab5fab.bind.json    1318 bytes raw,    560 gzip
+d5c095ab5fab.ids.json     5886 bytes raw,   1346 gzip
+OK

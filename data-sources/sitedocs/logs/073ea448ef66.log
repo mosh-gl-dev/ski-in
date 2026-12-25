@@ -1,0 +1,17 @@
+073ea448ef66 in fr_22k (header 74316d1704b5): 1144 lines, l0 2469
+objects {'crowd': 2, 'lift': 164, 'place': 277, 'run': 268, 'seg': 343} aliases 310 pack {}
+ids minted 0, reused by geometry 0
+hand lifts not in the bake: Lonzagne
+site 073ea448ef66, planet fr_22k (header 74316d1704b5), l0 2469, ln 1144
+lines by class: advanced 80, easy 573, ground_lift 60, intermediate 150, lift 128, link 32, other 35, river 86
+lift lines 188, run/link lines 870, rivers 86
+objects by kind: crowd 2, lift 164, place 277, run 268, seg 343 | children 692 | aliases 310 | unstable 0
+runn lines 527 in 268 runs, unnamed pieces 343
+places 277, props 0, crowds 2, instance rows bound 0
+worst line distance 0.69 m, frame error 0.33 m
+hand lifts not matched: Lonzagne
+hand places not baked: none
+073ea448ef66.doc.json   475824 bytes raw, 128733 gzip
+073ea448ef66.bind.json   29979 bytes raw,   9471 gzip
+073ea448ef66.ids.json   188514 bytes raw,  38588 gzip
+OK

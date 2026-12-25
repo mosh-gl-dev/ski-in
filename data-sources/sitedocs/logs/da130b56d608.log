@@ -1,0 +1,16 @@
+da130b56d608 in it_22k (header 97580610dd8f): 95 lines, l0 9583
+objects {'lift': 18, 'place': 32, 'run': 35, 'seg': 19} aliases 44 pack {}
+ids minted 0, reused by geometry 0
+site da130b56d608, planet it_22k (header 97580610dd8f), l0 9583, ln 95
+lines by class: advanced 12, easy 14, ground_lift 8, intermediate 37, lift 14, link 1, river 9
+lift lines 22, run/link lines 64, rivers 9
+objects by kind: lift 18, place 32, run 35, seg 19 | children 63 | aliases 44 | unstable 0
+runn lines 45 in 35 runs, unnamed pieces 19
+places 32, props 0, crowds 0, instance rows bound 0
+worst line distance 0.70 m, frame error 0.44 m
+hand lifts not matched: none
+hand places not baked: none
+da130b56d608.doc.json    46451 bytes raw,  12940 gzip
+da130b56d608.bind.json    2832 bytes raw,   1152 gzip
+da130b56d608.ids.json    15652 bytes raw,   3338 gzip
+OK

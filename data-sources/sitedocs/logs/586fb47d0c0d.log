@@ -1,0 +1,16 @@
+586fb47d0c0d in it_22k (header 97580610dd8f): 29 lines, l0 11597
+objects {'lift': 9, 'place': 16, 'prop': 2, 'run': 1, 'seg': 17} aliases 14 pack {}
+ids minted 0, reused by geometry 0
+site 586fb47d0c0d, planet it_22k (header 97580610dd8f), l0 11597, ln 29
+lines by class: easy 4, intermediate 14, lift 9, river 2
+lift lines 9, run/link lines 18, rivers 2
+objects by kind: lift 9, place 16, prop 2, run 1, seg 17 | children 10 | aliases 14 | unstable 0
+runn lines 1 in 1 runs, unnamed pieces 17
+places 16, props 2, crowds 0, instance rows bound 2
+worst line distance 0.63 m, frame error 0.28 m
+hand lifts not matched: none
+hand places not baked: Rifugio Citelli
+586fb47d0c0d.doc.json    16692 bytes raw,   5100 gzip
+586fb47d0c0d.bind.json    1709 bytes raw,    713 gzip
+586fb47d0c0d.ids.json     6021 bytes raw,   1425 gzip
+OK

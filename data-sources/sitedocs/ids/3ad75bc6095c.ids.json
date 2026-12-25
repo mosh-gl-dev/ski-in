@@ -1,0 +1,32 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"lift:osm-w1408508588":{"keys":["osm:way/1408508588"],"kind":"lift","sig":[-37,1595,-274,457]},
+"lift:osm-w1408508588/sec.1":{"keys":["osm:way/1408508588"],"kind":"sec","sig":[-37,1595,-274,457]},
+"lift:osm-w1408508591":{"keys":["osm:way/1408508591"],"kind":"lift","sig":[-250,-760,-310,-1693]},
+"lift:osm-w1408508591/sec.1":{"keys":["osm:way/1408508591"],"kind":"sec","sig":[-250,-760,-310,-1693]},
+"lift:osm-w219959781":{"keys":["osm:way/219959781"],"kind":"lift","sig":[-527,-944,-120,-3294]},
+"lift:osm-w219959781/sec.1":{"keys":["osm:way/219959781"],"kind":"sec","sig":[-527,-944,-120,-3294]},
+"lift:osm-w219959782":{"keys":["osm:way/219959782"],"kind":"lift","sig":[-30,1625,-410,-974]},
+"lift:osm-w219959782/sec.1":{"keys":["osm:way/219959782"],"kind":"sec","sig":[-30,1625,-410,-974]},
+"lift:osm-w220264335":{"keys":["osm:way/220264335"],"kind":"lift","sig":[742,3301,33,1726]},
+"lift:osm-w220264335/sec.1":{"keys":["osm:way/220264335"],"kind":"sec","sig":[742,3301,33,1726]},
+"place:osm-n2293935919":{"keys":["name:zirve'de","osm:node/2293935919"],"kind":"place","sig":[-40,1764]},
+"place:osm-n2316693132":{"keys":["name:türkmenoğlu","osm:node/2316693132"],"kind":"place","sig":[-178,4277]},
+"place:osm-n8955294262":{"keys":["name:yaylabaşı","osm:node/8955294262"],"kind":"place","sig":[1999,2829]},
+"place:osm-w1408508589":{"keys":["name:cafe2400","osm:way/1408508589"],"kind":"place","sig":[-457,-1005]},
+"run:ard-cl-pisti":{"keys":["osm:way/1408508590","osm:way/643794484","runn:ardıçlı pisti"],"kind":"run"},
+"run:ard-cl-pisti/s01":{"keys":["osm:way/1408508590"],"kind":"runseg","sig":[-334,-866,-120,-3300]},
+"run:ard-cl-pisti/s02":{"keys":["osm:way/643794484"],"kind":"runseg","sig":[-520,-915,-55,1567]},
+"run:koy-yolu-pisti":{"keys":["osm:way/1408508593","osm:way/1408508594","runn:köy yolu pisti"],"kind":"run"},
+"run:koy-yolu-pisti/s01":{"keys":["osm:way/1408508593"],"kind":"runseg","sig":[-235,1010,-169,1276]},
+"run:koy-yolu-pisti/s02":{"keys":["osm:way/1408508594"],"kind":"runseg","sig":[-328,1222,-133,1367]},
+"run:ogle-tas-pisti":{"keys":["osm:way/1408508595","runn:öğle taşı pisti"],"kind":"run"},
+"run:ogle-tas-pisti/s01":{"keys":["osm:way/1408508595"],"kind":"runseg","sig":[-337,1367,-464,1122]},
+"seg:osm-w1408508592":{"keys":["osm:way/1408508592"],"kind":"seg","sig":[-120,-3300,-107,-3271]},
+"seg:osm-w1408508596":{"keys":["osm:way/1408508596"],"kind":"seg","sig":[-236,155,-266,601]},
+"seg:osm-w1408508598":{"keys":["osm:way/1408508598"],"kind":"seg","sig":[-293,-326,-520,-915]}
+},
+"site":"3ad75bc6095c"
+}

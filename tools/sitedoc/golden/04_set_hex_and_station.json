@@ -1,0 +1,50 @@
+{
+ "about": "Hex colour (stored lower-case) and a station model given with other capitals.",
+ "batch": {
+  "base_rev": 1,
+  "batch": "g-set-hex",
+  "device": "golden",
+  "ops": [
+   {
+    "id": "lift:b3",
+    "op": "set",
+    "props": {
+     "colour": "#AA0011",
+     "lift_kind": "Gondola",
+     "station.model": "STATIONSHELL"
+    }
+   }
+  ],
+  "seq": 1,
+  "site": "3e67d6a45d39",
+  "t": 1798000000000,
+  "v": 1,
+  "via": "hand"
+ },
+ "ctx": {
+  "heading_deg": 0,
+  "profile": "phone",
+  "span_m": 600
+ },
+ "expect": {
+  "diff": {
+   "PROPS_LIVE": [
+    "lift:b3"
+   ],
+   "PROPS_REBUILD": [
+    "lift:b3"
+   ]
+  },
+  "objects": {
+   "lift:b3": {
+    "props.colour": "#aa0011",
+    "props.lift_kind": "gondola",
+    "props.station.colour": "#f2f2f0",
+    "props.station.model": "stationShell"
+   }
+  },
+  "ok": true
+ },
+ "name": "set_hex_and_station",
+ "site": "3e67d6a45d39"
+}

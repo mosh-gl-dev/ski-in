@@ -1,0 +1,17 @@
+3b3d243581c7 in at_20k (header a190224745dc): 708 lines, l0 7559
+objects {'lift': 68, 'place': 162, 'run': 144, 'seg': 106} aliases 230 pack {}
+ids minted 0, reused by geometry 0
+places without a source: Gweil, Untermarias
+site 3b3d243581c7, planet at_20k (header a190224745dc), l0 7559, ln 708
+lines by class: advanced 43, easy 223, ground_lift 7, intermediate 117, lift 61, link 10, other 20, river 227
+lift lines 68, run/link lines 413, rivers 227
+objects by kind: lift 68, place 162, run 144, seg 106 | children 375 | aliases 230 | unstable 3
+runn lines 307 in 144 runs, unnamed pieces 106
+places 162, props 0, crowds 0, instance rows bound 0
+worst line distance 0.70 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+3b3d243581c7.doc.json   222072 bytes raw,  60637 gzip
+3b3d243581c7.bind.json   13382 bytes raw,   4436 gzip
+3b3d243581c7.ids.json    87386 bytes raw,  17645 gzip
+OK

@@ -1,0 +1,31 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"lift:mataulift":{"keys":["name:mataulift","osm:way/83646819"],"kind":"lift","sig":[207,242,445,216]},
+"lift:mataulift/sec.1":{"keys":["osm:way/83646819"],"kind":"sec","sig":[207,242,445,216]},
+"lift:wolfsegglift":{"keys":["name:wolfsegglift","osm:way/154962816"],"kind":"lift","sig":[-145,-21,-445,-249]},
+"lift:wolfsegglift/sec.1":{"keys":["osm:way/154962816"],"kind":"sec","sig":[-145,-21,-445,-249]},
+"place:osm-n1227996728":{"keys":["name:trofana kellerbar","osm:node/1227996728"],"kind":"place","sig":[582,111]},
+"place:osm-n14015794469":{"keys":["name:café grüner","osm:node/14015794469"],"kind":"place","sig":[576,-30]},
+"place:osm-n1589983932":{"keys":["name:lehen","osm:node/1589983932"],"kind":"place","sig":[274,-279]},
+"place:osm-n1589983937":{"keys":["name:überfeld","osm:node/1589983937"],"kind":"place","sig":[434,-160]},
+"place:osm-n1589983945":{"keys":["name:ennebach","osm:node/1589983945"],"kind":"place","sig":[538,189]},
+"place:osm-n1589983966":{"keys":["name:tölderboden","osm:node/1589983966"],"kind":"place","sig":[-103,68]},
+"place:osm-n1589983969":{"keys":["name:sennhof","osm:node/1589983969"],"kind":"place","sig":[378,499]},
+"place:osm-n1589984037":{"keys":["name:höfle","osm:node/1589984037"],"kind":"place","sig":[-758,509]},
+"place:osm-n1674079790":{"keys":["name:wolfsegg 1680","osm:node/1674079790"],"kind":"place","sig":[-641,-280]},
+"place:osm-n1843133771":{"keys":["name:gasthof stuibenfall","osm:node/1843133771"],"kind":"place","sig":[-682,260]},
+"place:osm-n1941789463":{"keys":["name:bichl","osm:node/1941789463"],"kind":"place","sig":[-932,807]},
+"place:osm-n240118541":{"keys":["name:niederthai","osm:node/240118541"],"kind":"place","sig":[472,327]},
+"place:osm-n4749693327":{"keys":["name:gasthof leiter´s hoamatl","osm:node/4749693327"],"kind":"place","sig":[-665,419]},
+"place:osm-n7935295878":{"keys":["name:apart-café tyrol","osm:node/7935295878"],"kind":"place","sig":[257,290]},
+"place:osm-w291648553":{"keys":["name:waldcafe stuböbele","osm:way/291648553"],"kind":"place","sig":[-1491,583]},
+"place:osm-w70122050":{"keys":["name:wiesle alm","osm:way/70122050"],"kind":"place","sig":[-255,-1245]},
+"seg:osm-w1079696881":{"keys":["osm:way/1079696881"],"kind":"seg","sig":[-414,-225,-145,-21]},
+"seg:osm-w1079696882":{"keys":["osm:way/1079696882"],"kind":"seg","sig":[405,220,207,242]},
+"seg:osm-w1079696883":{"keys":["osm:way/1079696883"],"kind":"seg","sig":[405,220,270,223]},
+"seg:osm-w254653732":{"keys":["osm:way/254653732"],"kind":"seg","sig":[-145,-19,270,223]}
+},
+"site":"fab97c010fae"
+}

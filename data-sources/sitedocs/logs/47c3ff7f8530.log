@@ -1,0 +1,17 @@
+47c3ff7f8530 in it_22k (header 97580610dd8f): 23 lines, l0 11718
+objects {'lift': 6, 'place': 7, 'prop': 1, 'seg': 16} aliases 1 pack {}
+ids minted 0, reused by geometry 0
+hand lifts not in the bake: Lavarelle
+site 47c3ff7f8530, planet it_22k (header 97580610dd8f), l0 11718, ln 23
+lines by class: advanced 2, easy 4, ground_lift 1, intermediate 10, lift 5, river 1
+lift lines 6, run/link lines 16, rivers 1
+objects by kind: lift 6, place 7, prop 1, seg 16 | children 6 | aliases 1 | unstable 0
+runn lines 0 in 0 runs, unnamed pieces 16
+places 7, props 1, crowds 0, instance rows bound 1
+worst line distance 0.62 m, frame error 0.20 m
+hand lifts not matched: Lavarelle
+hand places not baked: La Gallinola
+47c3ff7f8530.doc.json    11006 bytes raw,   3612 gzip
+47c3ff7f8530.bind.json    1218 bytes raw,    560 gzip
+47c3ff7f8530.ids.json     3640 bytes raw,    896 gzip
+OK

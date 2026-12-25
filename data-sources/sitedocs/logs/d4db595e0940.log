@@ -1,0 +1,16 @@
+d4db595e0940 in fr_22k (header 74316d1704b5): 579 lines, l0 11934
+objects {'lift': 66, 'place': 176, 'prop': 1, 'run': 126, 'seg': 75} aliases 191 pack {}
+ids minted 0, reused by geometry 0
+site d4db595e0940, planet fr_22k (header 74316d1704b5), l0 11934, ln 579
+lines by class: advanced 25, easy 113, ground_lift 3, intermediate 42, lift 63, other 55, river 278
+lift lines 66, run/link lines 235, rivers 278
+objects by kind: lift 66, place 176, prop 1, run 126, seg 75 | children 226 | aliases 191 | unstable 0
+runn lines 160 in 126 runs, unnamed pieces 75
+places 176, props 1, crowds 0, instance rows bound 1
+worst line distance 0.69 m, frame error 0.00 m
+hand lifts not matched: none
+hand places not baked: none
+d4db595e0940.doc.json   156697 bytes raw,  37700 gzip
+d4db595e0940.bind.json   13234 bytes raw,   4218 gzip
+d4db595e0940.ids.json    71316 bytes raw,  13878 gzip
+OK

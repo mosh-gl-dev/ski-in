@@ -1,0 +1,31 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"lift:babylift":{"keys":["name:babylift","osm:way/262897782"],"kind":"lift","sig":[-315,347,-304,339]},
+"lift:babylift/sec.1":{"keys":["osm:way/262897782"],"kind":"sec","sig":[-315,347,-304,339]},
+"lift:brunntallift":{"keys":["name:brunntallift","osm:way/169883525"],"kind":"lift","sig":[-425,10,425,-167]},
+"lift:brunntallift/sec.1":{"keys":["osm:way/169883525"],"kind":"sec","sig":[-425,10,425,-167]},
+"lift:osm-w1031367857":{"keys":["osm:way/1031367857"],"kind":"lift","sig":[-304,356,-279,340]},
+"lift:osm-w1031367857/sec.1":{"keys":["osm:way/1031367857"],"kind":"sec","sig":[-304,356,-279,340]},
+"lift:schlosslift":{"keys":["name:schlosslift","osm:way/169883529"],"kind":"lift","sig":[-381,291,-16,125]},
+"lift:schlosslift/sec.1":{"keys":["osm:way/169883529"],"kind":"sec","sig":[-381,291,-16,125]},
+"lift:sportalmlift":{"keys":["name:sportalmlift","osm:way/169883531"],"kind":"lift","sig":[-378,299,-194,214]},
+"lift:sportalmlift/sec.1":{"keys":["osm:way/169883531"],"kind":"sec","sig":[-378,299,-194,214]},
+"place:osm-w119137539":{"keys":["name:nagelschmiede (geschl.)","osm:way/119137539"],"kind":"place","sig":[-1774,502]},
+"place:osm-w380391156":{"keys":["name:wagenbänkalm","osm:way/380391156"],"kind":"place","sig":[1418,-576]},
+"place:osm-w463127191":{"keys":["name:sportalm kaiserau","osm:way/463127191"],"kind":"place","sig":[-436,337]},
+"seg:osm-w1031367855":{"keys":["osm:way/1031367855"],"kind":"seg","sig":[-287,336,-310,351]},
+"seg:osm-w1031367856":{"keys":["osm:way/1031367856"],"kind":"seg","sig":[-279,340,-308,336]},
+"seg:osm-w1138418166":{"keys":["osm:way/1138418166"],"kind":"seg","sig":[381,-157,377,-143]},
+"seg:osm-w1138418167":{"keys":["osm:way/1138418167","osm:way/1138418168"],"kind":"seg","sig":[-384,276,-318,341]},
+"seg:osm-w396519927":{"keys":["osm:way/396519927"],"kind":"seg","sig":[-304,339,-304,356]},
+"seg:osm-w396519928":{"keys":["osm:way/396519928"],"kind":"seg","sig":[377,-143,-425,10]},
+"seg:osm-w396519929":{"keys":["osm:way/396519929"],"kind":"seg","sig":[-66,147,-381,291]},
+"seg:osm-w396519930":{"keys":["osm:way/396519930"],"kind":"seg","sig":[-248,239,-378,299]},
+"seg:osm-w396520075":{"keys":["osm:way/396520075"],"kind":"seg","sig":[-123,103,-378,52]},
+"seg:osm-w396520076":{"keys":["osm:way/396520076"],"kind":"seg","sig":[-128,17,-190,149]},
+"seg:osm-w404739866":{"keys":["osm:way/404739866"],"kind":"seg","sig":[381,-157,-306,14]}
+},
+"site":"fff28bdf7555"
+}

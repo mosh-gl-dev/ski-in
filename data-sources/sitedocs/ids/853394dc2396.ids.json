@@ -1,0 +1,27 @@
+{
+"format":"sitedoc-ids/1",
+"gen":2,
+"ids":{
+"lift:cippo-15":{"keys":["name:cippo 15","osm:way/49049395"],"kind":"lift","sig":[213,274,-425,184]},
+"lift:cippo-15/sec.1":{"keys":["osm:way/49049395"],"kind":"sec","sig":[213,274,-425,184]},
+"lift:fabei":{"keys":["name:fabei","osm:way/49049396"],"kind":"lift","sig":[419,230,-394,19]},
+"lift:fabei/sec.1":{"keys":["osm:way/49049396"],"kind":"sec","sig":[419,230,-394,19]},
+"lift:osm-w325060822":{"keys":["osm:way/325060822"],"kind":"lift","sig":[249,345,175,350]},
+"lift:osm-w325060822/sec.1":{"keys":["osm:way/325060822"],"kind":"sec","sig":[249,345,175,350]},
+"place:cappella-votiva":{"keys":["hand:cappella votiva"],"kind":"place","sig":[330,385]},
+"place:osm-n622125792":{"keys":["name:fabei 1590","osm:node/622125792"],"kind":"place","sig":[-407,-18]},
+"place:passo-dei-due-santi":{"keys":["hand:passo dei due santi"],"kind":"place","sig":[335,331]},
+"place:zum-zeri":{"keys":["hand:zum zeri"],"kind":"place","sig":[280,332]},
+"seg:osm-w283650351":{"keys":["osm:way/283650351"],"kind":"seg","sig":[-404,185,274,370]},
+"seg:osm-w49049390":{"keys":["osm:way/49049390"],"kind":"seg","sig":[-395,9,202,163]},
+"seg:osm-w49049391":{"keys":["osm:way/49049391","osm:way/49049667"],"kind":"seg","sig":[-375,-56,202,163]},
+"seg:osm-w49049392":{"keys":["osm:way/49049392"],"kind":"seg","sig":[-395,9,157,182]},
+"seg:osm-w49049394":{"keys":["osm:way/49049394"],"kind":"seg","sig":[-404,185,-376,150]},
+"seg:osm-w49049661":{"keys":["osm:way/49049661"],"kind":"seg","sig":[-247,133,111,176]},
+"seg:osm-w49049664":{"keys":["osm:way/49049664","osm:way/957148713"],"kind":"seg","sig":[75,213,407,202]},
+"seg:osm-w49049669":{"keys":["osm:way/49049669","osm:way/49049670"],"kind":"seg","sig":[40,28,425,216]},
+"seg:osm-w49050073":{"keys":["osm:way/49050073"],"kind":"seg","sig":[-83,313,203,295]},
+"seg:osm-w49050074":{"keys":["osm:way/49050074"],"kind":"seg","sig":[-395,9,202,163]}
+},
+"site":"853394dc2396"
+}

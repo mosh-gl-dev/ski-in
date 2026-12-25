@@ -1,0 +1,36 @@
+{
+"aliases":{
+"lift:auberglift":"lift:1c",
+"lift:aulift":"lift:1a",
+"place:amstettner-hutte":"place:osm-w267672194",
+"place:auberg":"place:osm-n4218671689",
+"place:auberg-932":"place:osm-n4218671689",
+"place:gasthaus-kases":"place:osm-n1717685494",
+"place:jutta-s-einkehrstuberl":"place:osm-n6422842167",
+"place:oberland":"place:osm-n240108970"
+},
+"base":{"planet":"at_20k","src":["planet:at_20k","openskimap:data-sources/sitedocs/src/0aa99e933059.skimap.json","osm:data-sources/osm/sites/0aa99e933059.pkl"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[47.89596,14.75361],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.17,"unit":"m"},
+"key":"forsteralm",
+"objects":{
+"lift:1a":{"kind":"lift","name":"Aulift","props":{"lift_kind":"drag","state":"open"},"r":1,"ref":"1a","sections":[{"id":"lift:1a/sec.1","line":[[139,348],[153,129],[167,-91],[176,-223]],"pylons":"baked","src":["osm:way/267672189","skimap:ed53cee601ff2c664b82b4914bed6757cea57d15"]}],"src":["osm:way/267672189","skimap:ed53cee601ff2c664b82b4914bed6757cea57d15"]},
+"lift:1c":{"kind":"lift","name":"Auberglift","props":{"lift_kind":"drag","state":"open"},"r":1,"ref":"1c","sections":[{"id":"lift:1c/sec.1","line":[[-166,92],[-106,-108],[-35,-348]],"pylons":"baked","src":["osm:way/267664514","skimap:658d5697599dc7d706492082d3c6f6e2e609e8d4"]}],"src":["osm:way/267664514","skimap:658d5697599dc7d706492082d3c6f6e2e609e8d4"]},
+"lift:babylift":{"kind":"lift","name":"Babylift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:babylift/sec.1","line":[[18,332],[-51,235]],"pylons":"baked","src":["osm:way/267704399","skimap:490fa4a9ffc93326e2c99b0697c554a22db192d4"]}],"src":["osm:way/267704399","skimap:490fa4a9ffc93326e2c99b0697c554a22db192d4"]},
+"place:osm-n1717685494":{"at":[-473,726],"kind":"place","name":"Gasthaus Kases","props":{"place_kind":"food"},"r":1,"src":["osm:node/1717685494"]},
+"place:osm-n240108970":{"at":[-522,661],"kind":"place","name":"Oberland","props":{"place_kind":"village"},"r":1,"src":["osm:node/240108970"]},
+"place:osm-n4218671689":{"at":[141,-589],"kind":"place","name":"Auberg 932","props":{"place_kind":"peak"},"r":1,"src":["osm:node/4218671689"]},
+"place:osm-n6422842167":{"at":[321,1230],"kind":"place","name":"Jutta's Einkehrstüberl","props":{"place_kind":"food"},"r":1,"src":["osm:node/6422842167"]},
+"place:osm-w267672194":{"at":[1276,-1063],"kind":"place","name":"Amstettner Hütte","props":{"place_kind":"food"},"r":1,"src":["osm:way/267672194"]},
+"run:auwiese":{"kind":"run","name":"Auwiese","props":{"grade":"blue","state":"open"},"prov":{"grade":"bake.line_cls","name":"bake.runn"},"r":1,"segs":[{"id":"run:auwiese/s01","line":[[174,-188],[151,-155],[143,-113],[134,-28],[121,142],[119,185],[124,313],[139,348]],"src":["osm:way/267673297","skimap:8751fd2be57b5df0f0dedf61f99656fd92f58732"]}],"src":["osm:way/267673297","skimap:8751fd2be57b5df0f0dedf61f99656fd92f58732"]},
+"run:esv-hang":{"kind":"run","name":"ESV Hang","props":{"grade":"red","state":"open"},"prov":{"grade":"bake.line_cls","name":"bake.runn"},"r":1,"segs":[{"id":"run:esv-hang/s01","line":[[-14,-310],[-21,-267],[-39,-227],[-69,-144],[-102,-16],[-129,68],[-166,92]],"src":["osm:way/267694867","skimap:0f7b11f226630363f604307d92280835a51f0177"]},{"grade":"blue","id":"run:esv-hang/s02","line":[[-41,-327],[33,-285]],"src":["osm:way/1137654301","skimap:b019dffa683a5de0bdb5cbac863f30242b395df1"]}],"src":["osm:way/1137654301","osm:way/267694867","skimap:0f7b11f226630363f604307d92280835a51f0177","skimap:b019dffa683a5de0bdb5cbac863f30242b395df1"]},
+"run:fis-piste-anna":{"kind":"run","name":"FIS Piste Anna","props":{"grade":"blue","state":"open"},"prov":{"grade":"bake.line_cls","name":"bake.runn"},"r":1,"segs":[{"id":"run:fis-piste-anna/s01","line":[[33,-285],[57,-158]],"src":["osm:way/1137654303","skimap:8a7894b058fb511941edae1c25279c87f8877b52"]}],"src":["osm:way/1137654303","skimap:8a7894b058fb511941edae1c25279c87f8877b52"]},
+"run:max-hang":{"kind":"run","name":"Max Hang","props":{"grade":"red","state":"open"},"prov":{"grade":"bake.line_cls","name":"bake.runn"},"r":1,"segs":[{"id":"run:max-hang/s01","line":[[-41,-327],[-68,-297],[-78,-257],[-99,-177],[-154,-22],[-173,57],[-166,92]],"src":["osm:way/267694868","skimap:2111d3a77fd6418ab0b1211478b388b0c515d68c"]}],"src":["osm:way/267694868","skimap:2111d3a77fd6418ab0b1211478b388b0c515d68c"]},
+"seg:osm-w1137654300":{"kind":"seg","line":[[174,-188],[134,-182],[93,-181],[60,-162],[48,-123],[36,-43],[13,-14],[-58,27],[-129,68]],"name":"Schi Schul Schlauch","props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/1137654300","skimap:30f2a214c3b03efaed46c2bf04afe15fc6bc3246"]},
+"seg:osm-w267694866":{"kind":"seg","line":[[34,-27],[24,59],[25,102],[31,145],[44,186],[76,267],[125,338]],"name":"Schi Schul Schlauch","props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/267694866","skimap:f2da553dd1ea759f9fa7c1e07b1df1fbf3910f07"]}
+},
+"rev":1,
+"site":"0aa99e933059",
+"site_aliases":[],
+"title":{"en":"Forsteralm","he":""}
+}

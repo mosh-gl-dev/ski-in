@@ -1,0 +1,17 @@
+94dbf2cb06d1 in fr_22k (header 74316d1704b5): 137 lines, l0 15349
+objects {'lift': 24, 'place': 39, 'run': 50, 'seg': 32} aliases 29 pack {}
+ids minted 0, reused by geometry 0
+hand lifts not in the bake: Brésy
+site 94dbf2cb06d1, planet fr_22k (header 74316d1704b5), l0 15349, ln 137
+lines by class: advanced 9, easy 60, ground_lift 3, intermediate 24, lift 21, link 4, other 2, river 14
+lift lines 24, run/link lines 99, rivers 14
+objects by kind: lift 24, place 39, run 50, seg 32 | children 91 | aliases 29 | unstable 0
+runn lines 67 in 50 runs, unnamed pieces 32
+places 39, props 0, crowds 0, instance rows bound 0
+worst line distance 0.69 m, frame error 0.19 m
+hand lifts not matched: Brésy
+hand places not baked: Chartreuse de Mélan
+94dbf2cb06d1.doc.json    59368 bytes raw,  15411 gzip
+94dbf2cb06d1.bind.json    4226 bytes raw,   1477 gzip
+94dbf2cb06d1.ids.json    23392 bytes raw,   4590 gzip
+OK

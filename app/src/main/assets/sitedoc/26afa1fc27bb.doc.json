@@ -1,0 +1,43 @@
+{
+"aliases":{
+"place:gasthaus-kloaboch":"place:osm-n2144433003",
+"place:gasthof-jagersberger":"place:osm-n627947009",
+"place:sattel":"place:osm-n240119309",
+"place:thomasberg":"place:osm-n240040968"
+},
+"base":{"planet":"at_20k","src":["planet:at_20k","openskimap:data-sources/sitedocs/src/26afa1fc27bb.skimap.json","osm:data-sources/osm/sites/26afa1fc27bb.pkl"]},
+"doc":"sitedoc/1",
+"frame":{"origin_ll":[47.785765,14.798755],"proj":"eqr:111320:111200 (=Planet.place)","r_km":1.61,"unit":"m"},
+"key":"koenigsberg",
+"objects":{
+"lift:1er-lift":{"kind":"lift","name":"1er Lift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:1er-lift/sec.1","line":[[-138,686],[-114,649],[-13,505],[114,327],[165,255],[214,182],[315,39],[342,4]],"pylons":"baked","src":["osm:way/49435712","skimap:9ec437b4902f52763f7d5e1ae976b10aaf69e284"]}],"src":["osm:way/49435712","skimap:9ec437b4902f52763f7d5e1ae976b10aaf69e284"]},
+"lift:2er-lift":{"kind":"lift","name":"2er Lift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:2er-lift/sec.1","line":[[91,28],[120,-3],[148,-34],[487,-416]],"pylons":"baked","src":["osm:way/49435714","skimap:46788419c56298784e195381b2b2b46e31c2bed5"]}],"src":["osm:way/49435714","skimap:46788419c56298784e195381b2b2b46e31c2bed5"]},
+"lift:3er-lift":{"kind":"lift","name":"3er Lift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:3er-lift/sec.1","line":[[-498,6],[-477,-124],[-455,-253],[-426,-426],[-412,-513],[-391,-642],[-383,-685]],"pylons":"baked","src":["osm:way/49435713","skimap:73bf5eaf1c3376c9bba696194949d66051bf2f5d"]}],"src":["osm:way/49435713","skimap:73bf5eaf1c3376c9bba696194949d66051bf2f5d"]},
+"lift:4er-lift":{"kind":"lift","name":"4er Lift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:4er-lift/sec.1","line":[[-365,636],[-369,594],[-378,510],[-383,469],[-387,427],[-392,385],[-402,302],[-411,218],[-425,93]],"pylons":"baked","src":["osm:way/49435710","skimap:bd38fcb0a365384637d4b0bffb91a8c6423fbe98"]}],"src":["osm:way/49435710","skimap:bd38fcb0a365384637d4b0bffb91a8c6423fbe98"]},
+"lift:5er-lift":{"kind":"lift","name":"5er Lift","props":{"lift_kind":"drag","state":"open"},"r":1,"sections":[{"id":"lift:5er-lift/sec.1","line":[[-359,636],[-362,593],[-366,507],[-369,464],[-371,421]],"pylons":"baked","src":["osm:way/49435711","skimap:2f383726a2a2335d566a746d4f591f3cf8f12483"]}],"src":["osm:way/49435711","skimap:2f383726a2a2335d566a746d4f591f3cf8f12483"]},
+"place:osm-n2144433003":{"at":[-397,720],"kind":"place","name":"Gasthaus Kloaboch","props":{"place_kind":"food"},"r":1,"src":["osm:node/2144433003"]},
+"place:osm-n240040968":{"at":[847,1574],"kind":"place","name":"Thomasberg","props":{"place_kind":"village"},"r":1,"src":["osm:node/240040968"]},
+"place:osm-n240119309":{"at":[-734,515],"kind":"place","name":"Sattel","props":{"place_kind":"village"},"r":1,"src":["osm:node/240119309"]},
+"place:osm-n627947009":{"at":[-212,693],"kind":"place","name":"Gasthof Jagersberger","props":{"place_kind":"food"},"r":1,"src":["osm:node/627947009"]},
+"seg:osm-w183583002":{"kind":"seg","line":[[-247,-344],[-213,-317],[-187,-282],[-146,-268],[-71,-223],[-10,-162],[17,-128],[47,-97],[75,-14],[96,24]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/183583002","osm:way/204433391","skimap:4f3e670c71e0f9c64e67e27a59776358a9acad8e"]},
+"seg:osm-w204433386":{"kind":"seg","line":[[-391,-642],[-348,-648],[-309,-640],[-272,-618],[-240,-539],[-233,-498],[-243,-369],[-266,-243],[-304,-76],[-335,-51],[-373,-31],[-414,-20],[-498,-1]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/204433386","skimap:c7dcb737977ae17b39191d01ead1cadfef947d3e"]},
+"seg:osm-w204433396":{"kind":"seg","line":[[574,-351],[514,-286],[392,-158],[330,-95],[296,-67],[220,-22],[180,-4],[96,24]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/204433396","skimap:bd6eb538113f8eadd087086ba236de593a1f555d"]},
+"seg:osm-w204433397":{"kind":"seg","line":[[329,21],[334,64],[319,101],[294,136],[242,206],[230,245],[232,332],[218,370],[135,471],[71,529],[-26,615],[-97,665],[-135,681]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/204433397","skimap:1fc92c4062dda64ba82f74b6759f6605198cd63d"]},
+"seg:osm-w204433398":{"kind":"seg","line":[[481,-410],[518,-385],[558,-366],[589,-334],[619,-301],[606,-260],[572,-177],[504,-61],[477,-25],[442,1],[402,20],[364,44],[336,78]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/204433398","skimap:c8e618208e8ef3f862ebead222ee47ef20335550"]},
+"seg:osm-w205080513":{"kind":"seg","line":[[-421,143],[-398,114],[-414,83],[-449,62],[-481,37],[-498,-1]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/205080513","skimap:971bb026eb0c832a6fca1af95918b6de4fe53ada"]},
+"seg:osm-w205080514":{"kind":"seg","line":[[-237,56],[-280,66],[-324,63],[-410,88],[-464,157],[-497,187]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/205080514","skimap:8e3f39089450be48e3b721bd3e311e8282d0440f"]},
+"seg:osm-w205080515":{"kind":"seg","line":[[238,12],[200,-11],[65,-11],[21,-6],[-110,24],[-152,40],[-195,51],[-239,56],[-283,47],[-325,31],[-364,9],[-408,2],[-453,1],[-498,-1]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/205080515","skimap:36528b40c8af83fc3751eb6db9e602eaeca13f27"]},
+"seg:osm-w205080517":{"kind":"seg","line":[[-421,143],[-456,168],[-495,187],[-530,212],[-588,277],[-610,315],[-619,357],[-603,397],[-561,474],[-511,545],[-482,578],[-377,657]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/205080517","skimap:c8c95204cd5d2c21bd8de0d30fe6e5802d73469a"]},
+"seg:osm-w205080519":{"kind":"seg","line":[[-341,653],[-359,636]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/205080519","skimap:b2abab28a19a435827561ea2dab96327029dad81"]},
+"seg:osm-w205080521":{"kind":"seg","line":[[365,-131],[372,34]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/205080521","skimap:6d01f75eb7cbfab1400b50d4b4feb6623fed4a24"]},
+"seg:osm-w205080522":{"kind":"seg","line":[[-15,607],[-145,628],[-231,638],[-318,648]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/205080522","skimap:e467589459c17e30fb0cba3671a809c5301dd244"]},
+"seg:osm-w205080523":{"kind":"seg","line":[[-317,440],[-279,454],[-253,483],[-205,547],[-157,611],[-115,679]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/205080523","skimap:c594b8302e6f80672f524b4d355f48c890e01742"]},
+"seg:osm-w205080524":{"kind":"seg","line":[[-443,163],[-428,287],[-416,453],[-401,534],[-377,657]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/205080524","skimap:32f0443038050f71f506734b4aed8e12f7777561"]},
+"seg:osm-w205080527":{"kind":"seg","line":[[-421,143],[-381,156],[-368,195],[-361,236],[-347,318],[-317,440]],"props":{"grade":"red","state":"open"},"r":1,"src":["osm:way/205080527","skimap:12f63e3ac4b0a578374fcd2a31a4ee6a3e107adc"]},
+"seg:osm-w205080528":{"kind":"seg","line":[[-371,431],[-331,437],[-312,465],[-288,585],[-293,621],[-322,649],[-361,658],[-365,636]],"props":{"grade":"blue","state":"open"},"r":1,"src":["osm:way/205080528","skimap:9a9e93279f782070808aaf3e7b0fe0532a14c3b5"]}
+},
+"rev":1,
+"site":"26afa1fc27bb",
+"site_aliases":[],
+"title":{"en":"Königsberg - Hollenstein","he":""}
+}

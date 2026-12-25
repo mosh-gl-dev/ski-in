@@ -1,0 +1,37 @@
+{
+ "about": "delta_m at most 50 (checked before NOT_YET).",
+ "batch": {
+  "base_rev": 1,
+  "batch": "g-terrain-r",
+  "device": "golden",
+  "ops": [
+   {
+    "at": {
+     "ref": "place:snowpark"
+    },
+    "delta_m": 80,
+    "mode": "raise",
+    "op": "terrain",
+    "radius_m": 200
+   }
+  ],
+  "seq": 1,
+  "site": "3e67d6a45d39",
+  "t": 1798000000000,
+  "v": 1,
+  "via": "hand"
+ },
+ "ctx": {
+  "heading_deg": 0,
+  "profile": "harness",
+  "span_m": 600
+ },
+ "expect": {
+  "errors": [
+   "RANGE"
+  ],
+  "ok": false
+ },
+ "name": "terrain_range",
+ "site": "3e67d6a45d39"
+}
