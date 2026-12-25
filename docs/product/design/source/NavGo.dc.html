@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>ניווט בזמן גלישה</title>
+<title>ניווט — כל המסלול במבט אחד</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -13,149 +13,463 @@
 body{margin:0}
 a{color:#5CC6FA;text-decoration:none}a:hover{color:#CFEBFF}
 button{font-family:inherit;cursor:pointer}
+@keyframes skiinPulse{from{transform:scale(1);opacity:.55}to{transform:scale(2.6);opacity:0}}
+@media (prefers-reduced-motion: reduce){.pulse{animation:none!important}}
 </style>
 </helmet>
-<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #0A1120; color: #EAF0FA; font-family: Heebo, 'Noto Sans Hebrew', Arial, sans-serif; padding: 52px 16px 24px; display: flex; flex-direction: column; gap: 12px">
+<div dir="rtl" style="width: 390px; height: 1275px; box-sizing: border-box; position: relative; overflow: hidden; background: #0A1120; color: #EAF0FA; font-family: Heebo, 'Noto Sans Hebrew', Arial, sans-serif; display: flex; flex-direction: column">
 
-  <!-- the next instruction: the one thing to read -->
-  <div style="flex: none; height: 255px; box-sizing: border-box; border-radius: 26px; border: 1px solid #2C3B5E; background: #1A2640; padding: 16px; display: flex; flex-direction: column; gap: 12px">
-    <div style="display: flex; align-items: center; gap: 16px; height: 112px">
-      <div style="width: 112px; height: 112px; flex: none; border-radius: 26px; background: #5CC6FA; color: #032338; display: flex; align-items: center; justify-content: center">
-        <svg width="88" height="88" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="בהתפצלות: ימינה">
-          <path d="M24 30C24 20 13 19 11 8" stroke-width="5" stroke-opacity=".3"/>
-          <path d="M24 44V30C24 20 35 19 37 9" stroke-width="5.500"/>
-          <path d="M30 13l7-6 5 8" stroke-width="5.500"/>
-        </svg>
-      </div>
-      <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
-        <div style="font-size: 17px; font-weight: 700; line-height: 24px; color: #CFEBFF">בעוד</div>
-        <div style="font-size: 56px; font-weight: 900; line-height: 60px; letter-spacing: -1px; white-space: nowrap">300 מ׳</div>
-      </div>
-    </div>
-    <div style="display: flex; align-items: center; gap: 12px; height: 44px">
-      <div style="width: 44px; height: 44px; flex: none; border-radius: 50%; box-sizing: border-box; background: #226EDB; border: 2px solid #FFFFFF; color: #FFFFFF; font-size: 24px; font-weight: 900; display: flex; align-items: center; justify-content: center" role="img" aria-label="מסלול כחול">2</div>
-      <div style="font-size: 28px; font-weight: 900; line-height: 44px; white-space: nowrap">ימינה למסלול 2</div>
-    </div>
-    <div style="height: 1px; background: #2C3B5E"></div>
-    <div style="display: flex; align-items: center; gap: 10px; height: 28px">
-      <div style="width: 28px; height: 28px; flex: none; border-radius: 50%; background: #FAB02E; color: #3B2500; display: flex; align-items: center; justify-content: center">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l18-3M12 4.500V9"/><rect x="6" y="9" width="12" height="10" rx="2.500"/></svg>
-      </div>
-      <div style="font-size: 16px; font-weight: 500; color: #CFEBFF; white-space: nowrap">ואז: רכבל Idjochbahn</div>
-    </div>
-  </div>
-
-  <!-- the way ahead -->
-  <div style="flex: none; height: 241px; border-radius: 18px; overflow: hidden; position: relative; background: #C3D2EC">
-    <svg width="358" height="241" viewBox="0 0 358 241" role="img" aria-label="המסלול לפניך: בהתפצלות ממשיכים ימינה במסלול הכחול 2 עד תחנת הרכבל; המסלול האדום 1 פונה שמאלה" style="display: block">
+  <!-- the whole route on the mountain -->
+  <div style="flex: none; position: relative; width: 390px; height: 440px; overflow: hidden">
+    <svg width="390" height="440" viewBox="0 0 390 440" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block">
       <defs>
-        <linearGradient id="ngSnow" x1="60" y1="0" x2="300" y2="241" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C3D2EC"/></linearGradient>
+        <linearGradient id="ngSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F1B36"/><stop offset=".55" stop-color="#16284C"/><stop offset="1" stop-color="#1C3A66"/></linearGradient>
+        <linearGradient id="ngSnow" x1="120" y1="130" x2="260" y2="500" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C3D2EC"/></linearGradient>
       </defs>
-      <rect width="358" height="241" fill="url(#ngSnow)"/>
-      <path d="M-10,60 L60,10 L110,44 L150,96 L120,170 L40,241 L-10,241 Z" fill="#3E5E9A" fill-opacity=".14"/>
-      <path d="M226,145 L296,66 L358,40 L358,241 L270,241 Z" fill="#3E5E9A" fill-opacity=".1"/>
-      <path d="M178,0 L226,120 L262,0 Z" fill="#3E5E9A" fill-opacity=".16"/>
-      <g fill="#27426F">
-        <path d="M212,62 l-7,16 h14 z"/><path d="M228,50 l-7,16 h14 z"/><path d="M222,84 l-7,16 h14 z"/><path d="M200,30 l-7,16 h14 z"/><path d="M240,22 l-7,16 h14 z"/>
-        <path d="M150,150 l-7,16 h14 z"/><path d="M168,168 l-7,16 h14 z"/><path d="M134,176 l-7,16 h14 z"/><path d="M176,132 l-7,16 h14 z"/>
-        <path d="M300,128 l-7,16 h14 z"/><path d="M318,112 l-7,16 h14 z"/><path d="M330,146 l-7,16 h14 z"/><path d="M296,170 l-7,16 h14 z"/>
-        <path d="M40,86 l-7,16 h14 z"/><path d="M58,104 l-7,16 h14 z"/><path d="M28,122 l-7,16 h14 z"/>
+      <rect width="390" height="440" fill="url(#ngSky)"/>
+      <g transform="translate(0 -20)">
+        <g fill="#FFFFFF" fill-opacity=".55"><circle cx="34" cy="38" r="1.1"/><circle cx="24" cy="150" r="1"/><circle cx="356" cy="140" r="1.1"/><circle cx="196" cy="136" r=".9"/><circle cx="118" cy="142" r=".8"/><circle cx="330" cy="36" r=".9"/><circle cx="72" cy="158" r="1"/></g>
+        <!-- far ridge -->
+        <path d="M-10,300 L30,190 L70,228 L110,205 L205,160 L250,200 L330,150 L400,195 L400,300 Z" fill="#27426F"/>
+        <!-- main massif -->
+        <path d="M-10,500 L-10,280 L55,215 L95,238 L150,150 L190,200 L215,182 L262,128 L300,180 L335,202 L400,170 L400,500 Z" fill="url(#ngSnow)"/>
+        <!-- shaded faces -->
+        <path d="M150,150 L190,200 L182,262 L204,330 L160,400 L126,310 L140,236 Z" fill="#3E5E9A" fill-opacity=".18"/>
+        <path d="M262,128 L300,180 L335,202 L350,290 L318,370 L296,270 L278,196 Z" fill="#3E5E9A" fill-opacity=".16"/>
+        <path d="M55,215 L95,238 L82,300 L42,360 L-10,390 L-10,280 Z" fill="#3E5E9A" fill-opacity=".13"/>
+        <path d="M-10,446 C70,430 150,458 236,444 C300,434 350,450 400,440 L400,500 L-10,500 Z" fill="#3E5E9A" fill-opacity=".2"/>
+        <!-- trees -->
+        <g fill="#27426F">
+          <path d="M252,434 l-6,14 h12 z"/><path d="M270,440 l-6,14 h12 z"/><path d="M356,414 l-6,14 h12 z"/><path d="M372,430 l-6,14 h12 z"/><path d="M300,436 l-6,14 h12 z"/>
+          <path d="M100,374 l-6,14 h12 z"/><path d="M84,386 l-6,14 h12 z"/><path d="M116,388 l-6,14 h12 z"/>
+          <path d="M258,318 l-6,14 h12 z"/><path d="M272,332 l-6,14 h12 z"/><path d="M60,414 l-6,14 h12 z"/><path d="M76,426 l-6,14 h12 z"/><path d="M24,404 l-6,14 h12 z"/>
+        </g>
+        <!-- the rest of the resort, quiet -->
+        <g fill="none" stroke-width="3.5" stroke-linecap="round" stroke-opacity=".34">
+          <path d="M152,160 C142,214 190,250 214,290" stroke="#DC2F38"/>
+          <path d="M106,236 C128,296 108,376 172,430" stroke="#226EDB"/>
+          <path d="M338,392 C300,420 226,430 172,430" stroke="#226EDB"/>
+          <path d="M48,338 C40,380 60,420 96,452" stroke="#DC2F38"/>
+          <path d="M322,236 C352,280 366,330 338,392" stroke="#226EDB"/>
+          <path d="M268,150 C236,196 252,246 214,290" stroke="#DC2F38"/>
+          <path d="M214,290 C196,330 216,384 172,430" stroke="#226EDB"/>
+          <path d="M106,236 C84,262 58,288 48,338" stroke="#226EDB"/>
+          <path d="M214,290 L152,160M338,392 L268,150M172,430 L106,236" stroke="#FAB02E" stroke-width="2"/>
+        </g>
       </g>
-      <!-- the piste we do not take -->
-      <path d="M226,145 C218,110 160,100 130,64 C118,48 96,40 70,34" fill="none" stroke="#DC2F38" stroke-width="7" stroke-linecap="round" stroke-opacity=".5"/>
-      <!-- lift ahead -->
-      <path d="M322,36 L250,-10" fill="none" stroke="#FAB02E" stroke-width="3" stroke-linecap="round"/>
-      <rect x="282" y="9" width="10" height="11" rx="2.500" fill="#FAB02E" stroke="#3B2500" stroke-width="1"/>
-      <!-- our route -->
-      <path d="M232,241 C232,205 222,175 226,145 C232,112 276,100 296,66 C304,50 314,42 322,36" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M232,241 C232,205 222,175 226,145 C232,112 276,100 296,66 C304,50 314,42 322,36" fill="none" stroke="#226EDB" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="322" cy="36" r="8" fill="#FAB02E" stroke="#FFFFFF" stroke-width="2.500"/>
-      <!-- piste numbers -->
-      <g font-family="Heebo, Arial, sans-serif" font-size="13" font-weight="900" text-anchor="middle" fill="#FFFFFF">
-        <circle cx="178" cy="100" r="12" fill="#DC2F38" stroke="#FFFFFF" stroke-width="2"/><text x="178" y="104.500">1</text>
-        <circle cx="262" cy="101" r="12" fill="#226EDB" stroke="#FFFFFF" stroke-width="2"/><text x="262" y="105.500">2</text>
-      </g>
-      <!-- me, heading up the screen -->
-      <circle cx="231" cy="206" r="22" fill="#5CC6FA" fill-opacity=".35"/>
-      <circle cx="231" cy="206" r="13" fill="#5CC6FA" stroke="#FFFFFF" stroke-width="3"/>
-      <path d="M231,199 l5,10 l-5,-2.500 l-5,2.500 z" fill="#032338"/>
     </svg>
-    <!-- off-route state, drawn quiet -->
-    <div style="position: absolute; left: 10px; bottom: 10px; height: 32px; padding: 0 12px; border-radius: 16px; background: rgba(12,20,36,.93); border: 1px solid rgba(255,255,255,.14); color: #93A3BF; font-size: 12.5px; font-weight: 500; display: flex; align-items: center; gap: 6px; white-space: nowrap">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.700-5.600L20 8.500M20 4v4.500h-4.500M20 12a8 8 0 0 1-13.700 5.600L4 15.500M4 20v-4.500h4.500"/></svg>
-      <div>סטית מהמסלול? מחשב מחדש</div>
-    </div>
-  </div>
+    <!-- the route, one slot per leg: pistes curve down with a white edge, lifts run straight up with a dark edge -->
+    <svg width="390" height="440" viewBox="0 0 390 440" role="img" aria-label="כל המסלול על ההר, הקטעים ממוספרים לפי הסדר" style="position: absolute; left: 0; top: 0; display: block" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="{{ map.s1.d }}" stroke="{{ map.s1.k }}" stroke-width="{{ map.s1.kw }}"/><path d="{{ map.s1.d }}" stroke="{{ map.s1.c }}" stroke-width="{{ map.s1.w }}"/><path d="{{ map.s1.v }}" stroke="{{ map.s1.vc }}" stroke-width="2.4"/>
+      <path d="{{ map.s2.d }}" stroke="{{ map.s2.k }}" stroke-width="{{ map.s2.kw }}"/><path d="{{ map.s2.d }}" stroke="{{ map.s2.c }}" stroke-width="{{ map.s2.w }}"/><path d="{{ map.s2.v }}" stroke="{{ map.s2.vc }}" stroke-width="2.4"/>
+      <path d="{{ map.s3.d }}" stroke="{{ map.s3.k }}" stroke-width="{{ map.s3.kw }}"/><path d="{{ map.s3.d }}" stroke="{{ map.s3.c }}" stroke-width="{{ map.s3.w }}"/><path d="{{ map.s3.v }}" stroke="{{ map.s3.vc }}" stroke-width="2.4"/>
+      <path d="{{ map.s4.d }}" stroke="{{ map.s4.k }}" stroke-width="{{ map.s4.kw }}"/><path d="{{ map.s4.d }}" stroke="{{ map.s4.c }}" stroke-width="{{ map.s4.w }}"/><path d="{{ map.s4.v }}" stroke="{{ map.s4.vc }}" stroke-width="2.4"/>
+      <path d="{{ map.s5.d }}" stroke="{{ map.s5.k }}" stroke-width="{{ map.s5.kw }}"/><path d="{{ map.s5.d }}" stroke="{{ map.s5.c }}" stroke-width="{{ map.s5.w }}"/><path d="{{ map.s5.v }}" stroke="{{ map.s5.vc }}" stroke-width="2.4"/>
+      <path d="{{ map.s6.d }}" stroke="{{ map.s6.k }}" stroke-width="{{ map.s6.kw }}"/><path d="{{ map.s6.d }}" stroke="{{ map.s6.c }}" stroke-width="{{ map.s6.w }}"/><path d="{{ map.s6.v }}" stroke="{{ map.s6.vc }}" stroke-width="2.4"/>
+      <path d="{{ map.s7.d }}" stroke="{{ map.s7.k }}" stroke-width="{{ map.s7.kw }}"/><path d="{{ map.s7.d }}" stroke="{{ map.s7.c }}" stroke-width="{{ map.s7.w }}"/><path d="{{ map.s7.v }}" stroke="{{ map.s7.vc }}" stroke-width="2.4"/>
+    </svg>
+    <!-- where one leg hands over to the next: square = lift station, round = piste junction -->
+    <sc-for list="{{ map.stops }}" as="p" hint-placeholder-count="5">
+      <div style="position: absolute; left: {{ p.x }}; top: {{ p.y }}; width: 14px; height: 14px; box-sizing: border-box; border-radius: {{ p.r }}; background: {{ p.bg }}; border: 2px solid {{ p.bd }}"></div>
+    </sc-for>
+    <!-- leg signs: round = piste number, square = lift code; the small dark disc is the leg's place in the order -->
+    <sc-for list="{{ map.marks }}" as="k" hint-placeholder-count="6">
+      <sc-if value="{{ k.ski }}" hint-placeholder-val="{{ true }}">
+        <div style="position: absolute; left: {{ k.x }}; top: {{ k.y }}; width: 38px; height: 38px; box-sizing: border-box; border-radius: 50%; background: {{ k.c }}; border: 2.5px solid #FFFFFF; color: #FFFFFF; font-size: {{ k.fs }}; font-weight: 900; display: flex; align-items: center; justify-content: center">{{ k.code }}</div>
+      </sc-if>
+      <sc-if value="{{ k.lift }}" hint-placeholder-val="{{ false }}">
+        <div dir="ltr" style="position: absolute; left: {{ k.x }}; top: {{ k.y }}; width: 38px; height: 38px; box-sizing: border-box; border-radius: 10px; background: #FAB02E; border: 2px solid #3B2500; color: #3B2500; font-size: {{ k.fs }}; font-weight: 900; display: flex; align-items: center; justify-content: center">{{ k.code }}</div>
+      </sc-if>
+      <div style="position: absolute; left: {{ k.nx }}; top: {{ k.ny }}; width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; background: #0A1120; border: 1.5px solid #FFFFFF; color: #FFFFFF; font-size: 14px; font-weight: 900; display: flex; align-items: center; justify-content: center">{{ k.n }}</div>
+    </sc-for>
 
-  <!-- who is waiting -->
-  <div style="flex: none; height: 44px; display: flex">
-    <a href="Group.dc.html" style="height: 44px; box-sizing: border-box; border-radius: 22px; border: 1px solid #2C3B5E; background: #121B2E; color: #EAF0FA; padding: 0 5px 0 14px; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; white-space: nowrap">
-      <svg width="34" height="34" viewBox="0 0 38 38" aria-hidden="true" style="flex: none">
+    <!-- me -->
+    <div role="img" aria-label="המיקום שלך" style="position: absolute; left: {{ map.me.x }}; top: {{ map.me.y }}; width: 44px; height: 44px">
+      <div style="position: absolute; inset: 0; border-radius: 50%; background: #5CC6FA; opacity: .35"></div>
+      <div class="pulse" style="position: absolute; inset: 12px; border-radius: 50%; background: #5CC6FA; animation: skiinPulse 1.8s ease-out infinite"></div>
+      <div style="position: absolute; inset: 10px; border-radius: 50%; background: #5CC6FA; border: 3px solid #FFFFFF; box-sizing: border-box"></div>
+    </div>
+    <div style="position: absolute; left: {{ map.me.lx }}; top: {{ map.me.ly }}; width: 80px; display: flex; justify-content: center">
+      <div style="height: 26px; padding: 0 10px; border-radius: 13px; background: rgba(12,20,36,.93); border: 1px solid rgba(255,255,255,.14); font-size: 13.5px; font-weight: 800; line-height: 24px; white-space: nowrap">אתה כאן</div>
+    </div>
+
+    <!-- destination, with the friend who waits there -->
+    <div style="position: absolute; left: 4px; top: 296px; width: 88px; display: flex; flex-direction: column; align-items: center; gap: 3px">
+      <svg width="46" height="46" viewBox="0 0 38 38" role="img" aria-label="דנה מחכה ביעד" style="border-radius: 50%; background: #FFFFFF; flex: none">
         <circle cx="19" cy="19" r="17" fill="#DC2F38"/>
         <circle cx="19" cy="18" r="10" fill="#F3CDAE"/>
-        <path d="M8.500 17a10.500 10.500 0 0 1 21 0z" fill="#FFB84D"/>
-        <rect x="10" y="15.500" width="18" height="6" rx="3" fill="#0A1120"/>
-        <rect x="12" y="17" width="14" height="3" rx="1.500" fill="#5CC6FA"/>
+        <path d="M8.5 17a10.5 10.5 0 0 1 21 0z" fill="#FFB84D"/>
+        <rect x="10" y="15.5" width="18" height="6" rx="3" fill="#0A1120"/>
+        <rect x="12" y="17" width="14" height="3" rx="1.5" fill="#5CC6FA"/>
       </svg>
-      <div>דנה מחכה ביעד</div>
-      <div style="font-weight: 400; color: #93A3BF">מסעדת Pardorama</div>
-    </a>
+      <div style="height: 26px; padding: 0 9px 0 10px; border-radius: 13px; background: #FFB84D; color: #3B2500; font-size: 13.5px; font-weight: 900; white-space: nowrap; display: flex; align-items: center; gap: 4px">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.400-6.500 11-6.500 11z"/></svg>
+        <div>היעד</div>
+      </div>
+    </div>
+
+    <!-- top bar: back to the map, where to and when, voice -->
+    <div style="position: absolute; left: 12px; right: 12px; top: 52px; height: 56px; display: flex; align-items: center; gap: 8px">
+      <a href="MapNav.dc.html" aria-label="חזרה למפה" style="width: 56px; height: 56px; flex: none; border-radius: 50%; box-sizing: border-box; background: rgba(12,20,36,.93); border: 1px solid rgba(255,255,255,.14); color: #EAF0FA; display: flex; align-items: center; justify-content: center">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <div style="flex: 1; min-width: 0; height: 56px; box-sizing: border-box; border-radius: 28px; background: rgba(12,20,36,.93); border: 1px solid rgba(255,255,255,.14); display: flex; flex-direction: column; align-items: center; justify-content: center">
+        <div style="font-size: 13px; font-weight: 500; color: #93A3BF; line-height: 17px; white-space: nowrap">אל מסעדת Pardorama</div>
+        <div style="font-size: 20px; font-weight: 900; line-height: 25px; white-space: nowrap">הגעה ב־{{ sum.eta }}</div>
+      </div>
+      <sc-if value="{{ voiceOn }}" hint-placeholder-val="{{ true }}">
+        <button onClick="{{ toggleVoice }}" aria-pressed="true" aria-label="הודעות קוליות פועלות. הקשה משתיקה" style="width: 56px; height: 56px; flex: none; border-radius: 50%; padding: 0; background: #123A5B; border: 1px solid #5CC6FA; color: #CFEBFF; display: flex; align-items: center; justify-content: center">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+        </button>
+      </sc-if>
+      <sc-if value="{{ voiceOff }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ toggleVoice }}" aria-pressed="false" aria-label="הודעות קוליות מושתקות. הקשה מפעילה" style="width: 56px; height: 56px; flex: none; border-radius: 50%; padding: 0; background: rgba(12,20,36,.93); border: 1px solid rgba(255,255,255,.14); color: #93A3BF; display: flex; align-items: center; justify-content: center">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></svg>
+        </button>
+      </sc-if>
+    </div>
   </div>
 
-  <!-- progress -->
-  <div style="flex: none; height: 116px; box-sizing: border-box; border-radius: 18px; border: 1px solid #1E2A45; background: #121B2E; padding: 16px; display: flex; flex-direction: column; gap: 16px">
-    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; height: 50px">
-      <div style="display: flex; flex-direction: column"><div dir="ltr" style="font-size: 28px; font-weight: 900; line-height: 32px; text-align: right">11:42</div><div style="font-size: 12.5px; line-height: 18px; color: #93A3BF; white-space: nowrap">הגעה משוערת</div></div>
-      <div style="display: flex; flex-direction: column"><div style="font-size: 28px; font-weight: 900; line-height: 32px">5.3</div><div style="font-size: 12.5px; line-height: 18px; color: #93A3BF; white-space: nowrap">ק״מ נותרו</div></div>
-      <div style="display: flex; flex-direction: column"><div style="font-size: 28px; font-weight: 900; line-height: 32px">420</div><div style="font-size: 12.5px; line-height: 18px; color: #93A3BF; white-space: nowrap">מ׳ ירידה נותרו</div></div>
-    </div>
-    <div role="img" aria-label="קטעי המסלול: שניים הושלמו, אתה בקטע השלישי מתוך שישה" style="display: flex; align-items: center; gap: 3px; height: 16px">
-      <sc-for list="{{ legs }}" as="s" hint-placeholder-count="6"><div style="flex-grow: {{ s.w }}; flex-basis: 0; min-width: 14px; height: {{ s.h }}; box-sizing: border-box; border-radius: 8px; background: {{ s.c }}; border: {{ s.b }}"></div></sc-for>
-    </div>
-  </div>
+  <div style="flex: none; padding: 12px 16px 0; display: flex; flex-direction: column; gap: 12px">
 
-  <!-- actions -->
-  <div style="flex: none; height: 64px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
-    <sc-if value="{{ voiceOn }}" hint-placeholder-val="{{ true }}">
-      <button onClick="{{ toggleVoice }}" aria-pressed="true" style="height: 64px; border-radius: 20px; padding: 0; border: 1px solid #5CC6FA; background: #123A5B; color: #CFEBFF; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 18px; font-weight: 800">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11"/></svg>
-        <div>הנחיות בקול</div>
-      </button>
+    <!-- off the route: the whole screen now shows a new whole route -->
+    <sc-if value="{{ off }}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="height: 64px; box-sizing: border-box; border-radius: 18px; background: #3A2D12; border: 1px solid #FFC24A; color: #FFC24A; padding: 0 14px; display: flex; align-items: center; gap: 12px">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5"/></svg>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+          <div style="font-size: 19px; font-weight: 900; line-height: 24px">יצאת מהמסלול</div>
+          <div style="font-size: 14px; font-weight: 500; line-height: 20px; color: #EAF0FA; white-space: nowrap">זה המסלול החדש, מהמקום שבו אתה עכשיו</div>
+        </div>
+      </div>
     </sc-if>
-    <sc-if value="{{ voiceOff }}" hint-placeholder-val="{{ false }}">
-      <button onClick="{{ toggleVoice }}" aria-pressed="false" style="height: 64px; border-radius: 20px; padding: 0; border: 1px solid #2C3B5E; background: #121B2E; color: #93A3BF; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 18px; font-weight: 800">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/></svg>
-        <div>מושתק</div>
-      </button>
+
+    <!-- now / then: the two things to read -->
+    <div style="border-radius: 26px; border: 1px solid #2C3B5E; background: #1A2640; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; align-items: center; gap: 16px">
+        <sc-if value="{{ cur.lift }}" hint-placeholder-val="{{ true }}">
+          <div role="img" aria-label="רכבל, למעלה" style="width: 96px; height: 96px; flex: none; border-radius: 24px; background: #FAB02E; color: #3B2500; display: flex; flex-direction: column; align-items: center; justify-content: center">
+            <svg width="40" height="34" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 22V4M5 12l9-9 9 9"/></svg>
+            <div dir="ltr" style="font-size: 34px; font-weight: 900; line-height: 38px">{{ cur.code }}</div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ cur.ski }}" hint-placeholder-val="{{ false }}">
+          <div role="img" aria-label="מסלול גלישה, למטה" style="width: 96px; height: 96px; flex: none; box-sizing: border-box; border-radius: 50%; background: {{ cur.c }}; border: 4px solid #FFFFFF; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center">
+            <div style="font-size: 34px; font-weight: 900; line-height: 36px">{{ cur.code }}</div>
+            <svg width="36" height="30" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v18M5 12l9 9 9-9"/></svg>
+          </div>
+        </sc-if>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+          <div style="font-size: 15px; font-weight: 700; line-height: 22px; color: #CFEBFF; white-space: nowrap">עכשיו · קטע {{ cur.n }} מתוך {{ cur.total }}</div>
+          <sc-if value="{{ cur.lift }}" hint-placeholder-val="{{ true }}">
+            <div style="font-size: 38px; font-weight: 900; line-height: 44px; letter-spacing: -0.5px; white-space: nowrap">עולים ברכבל</div>
+            <div style="font-size: 18px; font-weight: 700; line-height: 26px; white-space: nowrap">{{ cur.len }} דק׳ · עד {{ cur.alt }} מ׳</div>
+          </sc-if>
+          <sc-if value="{{ cur.ski }}" hint-placeholder-val="{{ false }}">
+            <div style="font-size: 35px; font-weight: 900; line-height: 44px; letter-spacing: -0.5px; white-space: nowrap">גולשים למטה</div>
+            <div style="font-size: 18px; font-weight: 700; line-height: 26px; white-space: nowrap">{{ cur.len }} ק״מ · עד {{ cur.alt }} מ׳</div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="height: 1px; background: #2C3B5E"></div>
+      <div style="display: flex; align-items: center; gap: 16px">
+        <sc-if value="{{ nxt.ski }}" hint-placeholder-val="{{ true }}">
+          <div style="width: 96px; flex: none; display: flex; align-items: center; justify-content: center; gap: 4px">
+            <div role="img" aria-label="מסלול גלישה, למטה" style="width: 60px; height: 60px; flex: none; border-radius: 50%; box-sizing: border-box; background: {{ nxt.c }}; border: 3px solid #FFFFFF; color: #FFFFFF; font-size: 28px; font-weight: 900; display: flex; align-items: center; justify-content: center">{{ nxt.code }}</div>
+            <svg width="26" height="30" viewBox="0 0 22 26" fill="none" stroke="#EAF0FA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3v19M3.5 15l7.5 8 7.5-8"/></svg>
+          </div>
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+            <div style="font-size: 30px; font-weight: 900; line-height: 36px; white-space: nowrap">ואז: מסלול {{ nxt.code }}</div>
+            <div style="font-size: 16px; font-weight: 500; line-height: 24px; color: #CFEBFF; white-space: nowrap; display: flex; gap: 5px">
+              <sc-if value="{{ nxt.blue }}" hint-placeholder-val="{{ false }}"><div>כחול</div></sc-if>
+              <sc-if value="{{ nxt.red }}" hint-placeholder-val="{{ true }}"><div>אדום</div></sc-if>
+              <sc-if value="{{ nxt.black }}" hint-placeholder-val="{{ false }}"><div>שחור</div></sc-if>
+              <div>· {{ nxt.len }} ק״מ למטה</div>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ nxt.lift }}" hint-placeholder-val="{{ false }}">
+          <div style="width: 96px; flex: none; display: flex; align-items: center; justify-content: center; gap: 4px">
+            <div role="img" aria-label="רכבל, למעלה" dir="ltr" style="width: 60px; height: 60px; flex: none; border-radius: 16px; background: #FAB02E; color: #3B2500; font-size: 26px; font-weight: 900; display: flex; align-items: center; justify-content: center">{{ nxt.code }}</div>
+            <svg width="26" height="30" viewBox="0 0 22 26" fill="none" stroke="#FAB02E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 23V4M3.5 11l7.5-8 7.5 8"/></svg>
+          </div>
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+            <div style="font-size: 30px; font-weight: 900; line-height: 36px; white-space: nowrap">ואז: רכבל {{ nxt.code }}</div>
+            <div style="font-size: 16px; font-weight: 500; line-height: 24px; color: #CFEBFF; white-space: nowrap">{{ nxt.len }} דק׳ למעלה · עד {{ nxt.alt }} מ׳</div>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+
+    <!-- every leg in order, and the ups and downs right under it -->
+    <div style="border-radius: 18px; border: 1px solid #1E2A45; background: #121B2E; overflow: hidden; display: flex; flex-direction: column">
+      <div role="list" aria-label="כל קטעי המסלול לפי הסדר" style="padding: 8px 2px 0; display: flex; gap: 4px">
+        <sc-for list="{{ legs }}" as="it" hint-placeholder-count="6">
+          <div role="listitem" aria-label="{{ it.label }}" style="position: relative; flex: 1; min-width: 0; height: 128px; box-sizing: border-box; padding: 6px 0; border-radius: 16px; border: 2px solid {{ it.ring }}; background: {{ it.bg }}; display: flex; flex-direction: column; align-items: center; justify-content: space-between">
+            <div style="width: 24px; height: 24px; border-radius: 50%; box-sizing: border-box; background: #0A1120; border: 1.5px solid {{ it.nc }}; color: {{ it.nc }}; font-size: 14px; font-weight: 900; display: flex; align-items: center; justify-content: center">{{ it.n }}</div>
+            <div style="height: 62px; display: flex; flex-direction: {{ it.dir }}; align-items: center; justify-content: center; gap: 2px">
+              <div dir="ltr" style="width: 40px; height: 40px; box-sizing: border-box; border-radius: {{ it.rad }}; background: {{ it.c }}; border: 2px solid {{ it.edge }}; color: {{ it.fg }}; font-size: {{ it.fs }}; font-weight: 900; display: flex; align-items: center; justify-content: center">{{ it.code }}</div>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{ it.ac }}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ it.arrow }}"/></svg>
+            </div>
+            <div style="font-size: 13px; font-weight: 700; line-height: 18px; color: {{ it.tc }}; white-space: nowrap; display: flex; gap: 3px">
+              <div>{{ it.len }}</div>
+              <sc-if value="{{ it.ski }}" hint-placeholder-val="{{ true }}"><div>ק״מ</div></sc-if>
+              <sc-if value="{{ it.lift }}" hint-placeholder-val="{{ false }}"><div>דק׳</div></sc-if>
+            </div>
+            <sc-if value="{{ it.warn }}" hint-placeholder-val="{{ false }}">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; left: calc(50% - 31px); top: 5px"><path d="M12 3L1.5 21h21z" fill="#FFC24A" stroke="#121B2E" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 10v5M12 17.8v.2" fill="none" stroke="#3B2500" stroke-width="2.4" stroke-linecap="round"/></svg>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <div style="position: relative; height: 112px">
+        <svg width="356" height="112" viewBox="0 0 356 112" role="img" aria-label="פרופיל הגובה של כל המסלול, מימין לשמאל: איפה יורדים ואיפה עולים" style="display: block" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="{{ prof.area }}" fill="#1A2640"/>
+          <path d="{{ prof.guides }}" stroke="#2C3B5E" stroke-width="1" stroke-dasharray="2 4"/>
+          <path d="{{ prof.s1.d }}" stroke="{{ prof.s1.k }}" stroke-width="{{ prof.s1.kw }}"/><path d="{{ prof.s1.d }}" stroke="{{ prof.s1.c }}" stroke-width="{{ prof.s1.w }}"/>
+          <path d="{{ prof.s2.d }}" stroke="{{ prof.s2.k }}" stroke-width="{{ prof.s2.kw }}"/><path d="{{ prof.s2.d }}" stroke="{{ prof.s2.c }}" stroke-width="{{ prof.s2.w }}"/>
+          <path d="{{ prof.s3.d }}" stroke="{{ prof.s3.k }}" stroke-width="{{ prof.s3.kw }}"/><path d="{{ prof.s3.d }}" stroke="{{ prof.s3.c }}" stroke-width="{{ prof.s3.w }}"/>
+          <path d="{{ prof.s4.d }}" stroke="{{ prof.s4.k }}" stroke-width="{{ prof.s4.kw }}"/><path d="{{ prof.s4.d }}" stroke="{{ prof.s4.c }}" stroke-width="{{ prof.s4.w }}"/>
+          <path d="{{ prof.s5.d }}" stroke="{{ prof.s5.k }}" stroke-width="{{ prof.s5.kw }}"/><path d="{{ prof.s5.d }}" stroke="{{ prof.s5.c }}" stroke-width="{{ prof.s5.w }}"/>
+          <path d="{{ prof.s6.d }}" stroke="{{ prof.s6.k }}" stroke-width="{{ prof.s6.kw }}"/><path d="{{ prof.s6.d }}" stroke="{{ prof.s6.c }}" stroke-width="{{ prof.s6.w }}"/>
+          <path d="{{ prof.s7.d }}" stroke="{{ prof.s7.k }}" stroke-width="{{ prof.s7.kw }}"/><path d="{{ prof.s7.d }}" stroke="{{ prof.s7.c }}" stroke-width="{{ prof.s7.w }}"/>
+          <path d="{{ prof.joints }}" fill="#FFFFFF" stroke="#0A1120" stroke-width="1.5"/>
+          <circle cx="{{ prof.ex }}" cy="{{ prof.ey }}" r="6" fill="#FFB84D" stroke="#0A1120" stroke-width="1.5"/>
+          <circle cx="{{ prof.mx }}" cy="{{ prof.my }}" r="11" fill="#5CC6FA" fill-opacity=".35"/>
+          <circle cx="{{ prof.mx }}" cy="{{ prof.my }}" r="6" fill="#5CC6FA" stroke="#FFFFFF" stroke-width="2"/>
+        </svg>
+        <sc-for list="{{ prof.labels }}" as="t" hint-placeholder-count="5">
+          <div dir="ltr" style="position: absolute; left: {{ t.x }}; top: {{ t.y }}; width: 48px; height: 16px; font-size: 12.5px; font-weight: 700; line-height: 16px; color: #93A3BF; text-align: center">{{ t.v }}</div>
+        </sc-for>
+      </div>
+    </div>
+
+    <!-- a warning on one leg -->
+    <sc-if value="{{ warn.on }}" hint-placeholder-val="{{ true }}">
+      <a href="NavPlan.dc.html" style="height: 64px; box-sizing: border-box; border-radius: 18px; background: #3A2D12; color: #FFC24A; padding: 0 14px 0 10px; display: flex; align-items: center; gap: 12px">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 4L2.5 20h19zM12 10v4.5M12 17.5v.1"/></svg>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+          <div style="font-size: 16px; font-weight: 800; line-height: 22px; white-space: nowrap">קטע {{ warn.n }} · רכבל C1 עמוס</div>
+          <div style="font-size: 13.5px; font-weight: 500; line-height: 19px; color: #EAF0FA; white-space: nowrap">תור של כ־8 דק׳, כבר בחישוב</div>
+        </div>
+        <div style="height: 44px; flex: none; box-sizing: border-box; padding: 0 12px; border-radius: 22px; border: 1.5px solid #FFC24A; font-size: 14px; font-weight: 800; display: flex; align-items: center; white-space: nowrap">מסלול אחר</div>
+      </a>
     </sc-if>
-    <a href="MapNav.dc.html" style="height: 64px; box-sizing: border-box; border-radius: 20px; border: 1px solid #2C3B5E; background: #121B2E; color: #EAF0FA; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 18px; font-weight: 800">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      <div>סיום</div>
+
+    <!-- the whole route in four numbers -->
+    <div style="height: 78px; box-sizing: border-box; border-radius: 18px; border: 1px solid #1E2A45; background: #121B2E; padding: 0 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; align-items: center">
+      <div style="display: flex; flex-direction: column">
+        <div dir="ltr" style="font-size: 26px; font-weight: 900; line-height: 30px; text-align: right">{{ sum.eta }}</div>
+        <div style="font-size: 12.5px; line-height: 18px; color: #93A3BF; white-space: nowrap">שעת הגעה</div>
+      </div>
+      <div style="display: flex; flex-direction: column">
+        <div style="display: flex; align-items: baseline; gap: 4px; height: 30px"><div style="font-size: 26px; font-weight: 900; line-height: 30px">{{ sum.mins }}</div><div style="font-size: 14px; font-weight: 700">דק׳</div></div>
+        <div style="font-size: 12.5px; line-height: 18px; color: #93A3BF; white-space: nowrap">עד היעד</div>
+      </div>
+      <div style="display: flex; flex-direction: column">
+        <div style="display: flex; align-items: center; gap: 6px; height: 30px">
+          <div style="font-size: 26px; font-weight: 900; line-height: 30px">{{ sum.lifts }}</div>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FAB02E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg>
+        </div>
+        <div style="font-size: 12.5px; line-height: 18px; color: #93A3BF; white-space: nowrap">רכבלים</div>
+      </div>
+      <div style="display: flex; flex-direction: column">
+        <div style="display: flex; align-items: center; gap: 6px; height: 30px">
+          <div style="width: 18px; height: 18px; flex: none; border-radius: 50%; box-sizing: border-box; background: {{ sum.hardC }}; border: 2px solid #FFFFFF"></div>
+          <sc-if value="{{ sum.hardRed }}" hint-placeholder-val="{{ true }}"><div style="font-size: 22px; font-weight: 900; line-height: 30px">אדום</div></sc-if>
+          <sc-if value="{{ sum.hardBlue }}" hint-placeholder-val="{{ false }}"><div style="font-size: 22px; font-weight: 900; line-height: 30px">כחול</div></sc-if>
+        </div>
+        <div style="font-size: 12.5px; line-height: 18px; color: #93A3BF; white-space: nowrap">הכי קשה</div>
+      </div>
+    </div>
+
+    <!-- who is waiting -->
+    <sc-if value="{{ onRoute }}" hint-placeholder-val="{{ true }}">
+      <a href="Group.dc.html" style="height: 56px; box-sizing: border-box; border-radius: 18px; border: 1px solid #1E2A45; background: #121B2E; color: #EAF0FA; padding: 0 10px 0 12px; display: flex; align-items: center; gap: 10px">
+        <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true" style="flex: none">
+          <circle cx="19" cy="19" r="17" fill="#DC2F38"/>
+          <circle cx="19" cy="18" r="10" fill="#F3CDAE"/>
+          <path d="M8.5 17a10.5 10.5 0 0 1 21 0z" fill="#FFB84D"/>
+          <rect x="10" y="15.5" width="18" height="6" rx="3" fill="#0A1120"/>
+          <rect x="12" y="17" width="14" height="3" rx="1.5" fill="#5CC6FA"/>
+        </svg>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+          <div style="font-size: 15px; font-weight: 700; line-height: 21px; white-space: nowrap">דנה מחכה ביעד</div>
+          <div style="font-size: 12.5px; line-height: 18px; color: #93A3BF; white-space: nowrap">מסעדת Pardorama · 2,620 מ׳</div>
+        </div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#93A3BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M15 6l-6 6 6 6"/></svg>
+      </a>
+    </sc-if>
+
+    <!-- end -->
+    <a href="MapNav.dc.html" style="height: 64px; box-sizing: border-box; border-radius: 20px; border: 1px solid #2C3B5E; background: #121B2E; color: #EAF0FA; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 20px; font-weight: 800">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      <div>סיום הניווט</div>
     </a>
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1275}}'>
 class Component extends DCLogic {
   renderVals() {
     var self = this;
-    var muted = !!(this.state && this.state.muted);
-    var COL = { blue: '#226EDB', red: '#DC2F38', lift: '#FAB02E' }, DONE = '#33466B';
-    // the "easiest" route from the planning screen: [kind, km]; the skier is on the third leg
-    var route = [['lift', 2.1], ['red', 0.4], ['blue', 1.9], ['blue', 1.4], ['lift', 2.2], ['blue', 1.4]];
-    var current = 2;
-    var legs = route.map(function (l, i) {
+    var st = this.state || {};
+    var muted = !!st.muted, off = !!st.off;
+    var SLOTS = 7;
+    var COL = { blue: '#226EDB', red: '#DC2F38', black: '#0A0A0A', lift: '#FAB02E' };
+    var NAME = { blue: 'מסלול כחול', red: 'מסלול אדום', black: 'מסלול שחור', lift: 'רכבל' };
+    var DONE = '#8496B8', DONE_DARK = '#5F749E';
+    var DOWN = 'M12 4v15M6 13l6 6 6-6', UP = 'M12 20V5M6 11l6-6 6 6', CHECK = 'M5 12.5l4.5 4.5L19 7.5';
+    function r1(v) { return Math.round(v * 10) / 10; }
+    function fmt(a) { var s = String(a); return s.length > 3 ? s.slice(0, s.length - 3) + ',' + s.slice(s.length - 3) : s; }
+
+    // stations on the mountain, in map pixels (390 x 440)
+    var S = [322, 216], V1 = [338, 372], P1 = [268, 130], M = [214, 270], V2 = [172, 410], P2 = [106, 216], D = [48, 318];
+    function sub(g, t0) { // the part of a cubic from t0 to its end
+      function mix(a, b) { return [a[0] + (b[0] - a[0]) * t0, a[1] + (b[1] - a[1]) * t0]; }
+      var ab = mix(g[0], g[1]), bc = mix(g[1], g[2]), cd = mix(g[2], g[3]), abc = mix(ab, bc), bcd = mix(bc, cd);
+      return [mix(abc, bcd), bcd, cd, g[3]];
+    }
+    // each leg: kind, sign (piste number or lift code), km or minutes, altitude at its end, geometry, where its order disc sits
+    var planned = {
+      startAlt: 2320, current: 1, eta: '11:42', mins: 37, lifts: 2, hard: 'red',
+      legs: [
+        { kind: 'blue', code: '4', len: '1.9', alt: 2040, g: [S, [352, 260], [366, 310], V1], o: [1, -1] },
+        { kind: 'lift', code: 'B2', len: '7', alt: 2560, g: [V1, P1], o: [1, -1] },
+        { kind: 'red', code: '11', len: '1.4', alt: 2290, g: [P1, [236, 176], [252, 226], M], o: [-1, -1] },
+        { kind: 'blue', code: '7', len: '2.1', alt: 2010, g: [M, [196, 310], [216, 364], V2], o: [1, -1] },
+        { kind: 'lift', code: 'C1', len: '9', alt: 2750, g: [V2, P2], o: [-1, -1], warn: true },
+        { kind: 'blue', code: '22', len: '0.8', alt: 2620, g: [P2, [84, 242], [58, 268], D], o: [-1, -1] }
+      ]
+    };
+    // the skier passed lift B2 and kept going down piste 14: a new whole route from where he is now
+    var rerouted = {
+      startAlt: 2030, current: 0, eta: '11:47', mins: 29, lifts: 1, hard: 'blue',
+      legs: [
+        { kind: 'blue', code: '14', len: '1.1', alt: 2010, g: sub([V1, [300, 400], [226, 410], V2], 0.3), o: [1, -1] },
+        { kind: 'lift', code: 'C1', len: '9', alt: 2750, g: [V2, P2], o: [-1, -1], warn: true },
+        { kind: 'blue', code: '22', len: '0.8', alt: 2620, g: [P2, [84, 242], [58, 268], D], o: [-1, -1] }
+      ]
+    };
+    var R = off ? rerouted : planned, cur = R.current, N = R.legs.length;
+
+    // ---- the map
+    function at(g, t) {
+      if (g.length === 2) return [g[0][0] + (g[1][0] - g[0][0]) * t, g[0][1] + (g[1][1] - g[0][1]) * t];
+      var u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t;
+      return [a * g[0][0] + b * g[1][0] + c * g[2][0] + d * g[3][0], a * g[0][1] + b * g[1][1] + c * g[2][1] + d * g[3][1]];
+    }
+    function pathOf(g) {
+      function p(q) { return r1(q[0]) + ',' + r1(q[1]); }
+      return g.length === 2 ? 'M' + p(g[0]) + ' L' + p(g[1]) : 'M' + p(g[0]) + ' C' + p(g[1]) + ' ' + p(g[2]) + ' ' + p(g[3]);
+    }
+    function chevron(g, t) { // a small arrowhead pointing the way of travel
+      var p = at(g, t), a = at(g, t - 0.02), b = at(g, t + 0.02);
+      var dx = b[0] - a[0], dy = b[1] - a[1], n = Math.sqrt(dx * dx + dy * dy) || 1;
+      dx /= n; dy /= n;
+      function q(lx, ly) { return r1(p[0] + lx * dy + ly * dx) + ',' + r1(p[1] - lx * dx + ly * dy); }
+      return 'M' + q(-4, -2.5) + ' L' + q(0, 2.5) + ' L' + q(4, -2.5);
+    }
+    var map = { marks: [], stops: [] };
+    for (var i = 0; i < SLOTS; i++) {
+      var l = R.legs[i], slot = { d: 'M0 0', k: 'none', kw: 0, c: 'none', w: 0, v: 'M0 0', vc: 'none' };
+      if (l) {
+        var lift = l.kind === 'lift', done = i < cur, mid = at(l.g, 0.5);
+        slot = {
+          d: pathOf(l.g),
+          k: done ? '#FFFFFF' : lift ? '#3B2500' : '#FFFFFF', kw: done ? 10 : lift ? 10 : 13,
+          c: done ? DONE : COL[l.kind], w: done ? 6 : lift ? 6 : 8,
+          v: chevron(l.g, 0.2) + ' ' + chevron(l.g, 0.82), vc: lift && !done ? '#3B2500' : '#FFFFFF'
+        };
+        map.marks.push({
+          n: i + 1, code: l.code, ski: !lift, lift: lift, c: done ? DONE : COL[l.kind],
+          fs: l.code.length > 1 ? '16px' : '20px',
+          x: r1(mid[0] - 19) + 'px', y: r1(mid[1] - 19) + 'px',
+          nx: r1(mid[0] + l.o[0] * 19 - 12) + 'px', ny: r1(mid[1] + l.o[1] * 19 - 12) + 'px'
+        });
+        if (i > 0) {
+          var prevLift = R.legs[i - 1].kind === 'lift', station = lift || prevLift;
+          map.stops.push({ x: r1(l.g[0][0] - 7) + 'px', y: r1(l.g[0][1] - 7) + 'px', r: station ? '4px' : '50%', bg: station ? '#FAB02E' : '#FFFFFF', bd: station ? '#3B2500' : '#0A1120' });
+        }
+      }
+      map['s' + (i + 1)] = slot;
+    }
+    var me = R.legs[cur].g[0];
+    var below = me[1] + 52 < 436;
+    map.me = { x: r1(me[0] - 22) + 'px', y: r1(me[1] - 22) + 'px', lx: r1(Math.min(306, Math.max(4, me[0] - 40))) + 'px', ly: r1(below ? me[1] + 24 : me[1] - 52) + 'px' };
+
+    // ---- leg strip, right to left
+    var legs = R.legs.map(function (l, i) {
+      var lift = l.kind === 'lift', done = i < cur, isCur = i === cur;
       return {
-        w: l[1],
-        c: i < current ? DONE : COL[l[0]],
-        h: i === current ? '16px' : '8px',
-        b: i === current ? '2px solid #FFFFFF' : '0'
+        n: i + 1, code: l.code, len: l.len, ski: !lift, lift: lift,
+        c: done ? DONE_DARK : COL[l.kind],
+        fg: done ? '#EAF0FA' : lift ? '#3B2500' : '#FFFFFF',
+        edge: done ? '#93A3BF' : lift ? '#FAB02E' : '#FFFFFF',
+        rad: lift ? '10px' : '50%',
+        fs: l.code.length > 1 ? '17px' : '21px',
+        // a lift carries its arrow above the sign, a piste carries it below
+        dir: lift ? 'column-reverse' : 'column',
+        arrow: done ? CHECK : lift ? UP : DOWN,
+        ac: done ? '#93A3BF' : lift ? '#FAB02E' : '#EAF0FA',
+        nc: done ? '#93A3BF' : '#EAF0FA', tc: done ? '#93A3BF' : '#EAF0FA',
+        bg: isCur ? '#233253' : 'transparent', ring: isCur ? '#5CC6FA' : 'transparent',
+        warn: !!l.warn && !done,
+        label: 'קטע ' + (i + 1) + ': ' + NAME[l.kind] + ' ' + l.code + (lift ? ', למעלה, ' + l.len + ' דקות' : ', למטה, ' + l.len + ' ק״מ') + (done ? ', הושלם' : isCur ? ', הקטע הנוכחי' : '') + (l.warn ? ', עמוס עכשיו' : '')
       };
     });
+
+    // ---- altitude profile, one column per leg so it lines up with the strip above
+    var cw = (352 - 4 * (N - 1)) / N;
+    function X(b) { return b === 0 ? 346 : b === N ? 10 : r1(356 - b * (cw + 4)); }
+    function Y(a) { return r1(88 - (a - 1950) / 850 * 60); }
+    var alts = [R.startAlt].concat(R.legs.map(function (l) { return l.alt; }));
+    var prof = { labels: [], guides: '', joints: '' }, area = 'M' + X(0) + ',112 L' + X(0) + ',' + Y(alts[0]);
+    for (var j = 0; j < SLOTS; j++) {
+      var q = R.legs[j], ps = { d: 'M0 0', k: 'none', kw: 0, c: 'none', w: 0 };
+      if (q) {
+        var x0 = X(j), y0 = Y(alts[j]), x1 = X(j + 1), y1 = Y(alts[j + 1]), isLift = q.kind === 'lift', dn = j < cur;
+        var seg = isLift ? ' L' + x1 + ',' + y1 : ' C' + r1(x0 + (x1 - x0) * 0.42) + ',' + y0 + ' ' + r1(x1 - (x1 - x0) * 0.42) + ',' + y1 + ' ' + x1 + ',' + y1;
+        ps = { d: 'M' + x0 + ',' + y0 + seg, k: isLift || dn ? 'none' : '#FFFFFF', kw: isLift || dn ? 0 : 8, c: dn ? DONE_DARK : COL[q.kind], w: 5 };
+        area += seg;
+        if (j > 0) {
+          prof.guides += 'M' + x0 + ',' + (y0 + 9) + ' V112 ';
+          prof.joints += 'M' + r1(x0 - 4.5) + ',' + y0 + ' a4.5,4.5 0 1,0 9,0 a4.5,4.5 0 1,0 -9,0 ';
+        }
+      }
+      prof['s' + (j + 1)] = ps;
+    }
+    prof.area = area + ' L' + X(N) + ',112 Z';
+    if (!prof.guides) prof.guides = 'M0 0';
+    if (!prof.joints) prof.joints = 'M0 0';
+    // altitude numbers only where the direction changes, and at both ends
+    for (var b = 0; b <= N; b++) {
+      var prev = b > 0 ? alts[b - 1] : null, next = b < N ? alts[b + 1] : null, a = alts[b];
+      var turn = prev === null || next === null || (prev < a) !== (a < next);
+      if (!turn) continue;
+      var high = prev === null ? next < a : next === null ? prev < a : prev < a;
+      prof.labels.push({ v: fmt(a), x: r1(Math.min(304, Math.max(4, X(b) - 24))) + 'px', y: r1(high ? Y(a) - 25 : Y(a) + 10) + 'px' });
+    }
+    prof.mx = X(cur); prof.my = Y(alts[cur]);
+    prof.ex = X(N); prof.ey = Y(alts[N]);
+
+    // ---- now and then
+    function big(i) {
+      var l = R.legs[i];
+      if (!l) return { ski: false, lift: false };
+      return {
+        n: i + 1, total: N, code: l.code, len: l.len, alt: fmt(l.alt), c: COL[l.kind],
+        lift: l.kind === 'lift', ski: l.kind !== 'lift', blue: l.kind === 'blue', red: l.kind === 'red', black: l.kind === 'black'
+      };
+    }
+    var warnAt = -1;
+    R.legs.forEach(function (l, i) { if (l.warn && i >= cur) warnAt = i; });
+
     return {
-      legs: legs,
-      voiceOn: !muted,
-      voiceOff: muted,
+      map: map, legs: legs, prof: prof, cur: big(cur), nxt: big(cur + 1),
+      off: off, onRoute: !off,
+      warn: { on: warnAt >= 0, n: warnAt + 1 },
+      sum: { eta: R.eta, mins: R.mins, lifts: R.lifts, hardC: COL[R.hard], hardRed: R.hard === 'red', hardBlue: R.hard === 'blue' },
+      voiceOn: !muted, voiceOff: muted,
       toggleVoice: function () { self.setState({ muted: !muted }); }
     };
   }

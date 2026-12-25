@@ -12,6 +12,25 @@ Ski-In (סקי-אין) היא אפליקציה לגולשי סקי: היא מק�
 | [design/](design/README.md) | עיצוב כל המסכים, כתמונות |
 | [owner-decisions.md](owner-decisions.md) | רשימת ההחלטות של בעל המוצר, המקור לכל האפיון (באנגלית) |
 
+## אפיון מפורט
+
+לכל מסך: מטרה, כניסה ויציאה, רכיבים ולחיצות, מצבים ותנאים, כללים, נתונים ושרת, בדיקות קבלה ושאלות פתוחות. בכל מקום שבו עוד לא התקבלה החלטה נבחרה ברירת מחדל שמסומנת "לאישור".
+
+| קובץ | נושא |
+| --- | --- |
+| [01-identity.md](spec/01-identity.md) | זהות: סמל ומסך עלייה |
+| [02-onboarding.md](spec/02-onboarding.md) | כניסה ראשונה: מה האפליקציה עושה, פרטיות, הרשאות |
+| [03-home.md](spec/03-home.md) | בית: מסך ראשי, עוד, הגדרות |
+| [04-map-navigation.md](spec/04-map-navigation.md) | מפה וניווט |
+| [05-group-avatar.md](spec/05-group-avatar.md) | קבוצה ודמות |
+| [06-history-stats.md](spec/06-history-stats.md) | הגלישות שלי: חופשות, יום, סטטיסטיקות |
+| [07-sites-planner.md](spec/07-sites-planner.md) | אתרים ותכנון טיול |
+| [08-partner.md](spec/08-partner.md) | תוכנית השותפים |
+| [10-rules-constants.md](spec/10-rules-constants.md) | כללים חוצי מסכים, מילון מונחים וקבועים |
+| [11-more-screens.md](spec/11-more-screens.md) | מסכים ויכולות נוספים: גלובוס, הורדות, חשבון, ווקי-טוקי ועוד |
+| [12-server-admin.md](spec/12-server-admin.md) | שרת וניהול |
+| [90-review-findings.md](spec/90-review-findings.md) | ממצאי הביקורת על האפיון (היסטורי) |
+
 ## מצב המסמכים
 
 המסמכים הם טיוטה בעבודה. העיצוב עוד לא אושר סופית מסך אחר מסך, והאפיון ישתנה יחד איתו.
