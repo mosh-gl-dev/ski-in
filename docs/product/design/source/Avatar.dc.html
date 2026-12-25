@@ -8,7 +8,7 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 a{color:#5CC6FA;text-decoration:none}a:hover{color:#CFEBFF}
@@ -20,106 +20,106 @@ button{font-family:inherit;cursor:pointer}
   <!-- top bar -->
   <div style="display: flex; align-items: center; gap: 12px; height: 44px; flex: none">
     <a href="More.dc.html" aria-label="חזרה" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #2C3B5E; background: #121B2E; color: #EAF0FA; display: flex; align-items: center; justify-content: center; flex: none; box-sizing: border-box">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
     </a>
     <div style="font-size: 20px; font-weight: 800">הדמות שלי</div>
   </div>
 
   <!-- live preview: the 3D figure, projected in renderVals() -->
+  
+
+  <!-- who I am + age -->
   <div style="position: relative; height: 320px; border-radius: 26px; overflow: hidden; border: 1px solid #1E2A45; background: #121B2E; flex: none; box-sizing: border-box">
     <svg width="356" height="318" viewBox="0 0 358 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="תצוגה תלת־ממדית של הדמות שלך" style="display: block">
       <defs>
-        <linearGradient id="avSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F1B36"/><stop offset=".55" stop-color="#16284C"/><stop offset="1" stop-color="#1C3A66"/></linearGradient>
-        <linearGradient id="avSnow" x1="0" y1="170" x2="0" y2="320" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C3D2EC"/></linearGradient>
+        <linearGradient id="avSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F1B36"></stop><stop offset=".55" stop-color="#16284C"></stop><stop offset="1" stop-color="#1C3A66"></stop></linearGradient>
+        <linearGradient id="avSnow" x1="0" y1="170" x2="0" y2="320" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#C3D2EC"></stop></linearGradient>
       </defs>
-      <rect width="358" height="320" fill="url(#avSky)"/>
-      <g fill="#FFFFFF" fill-opacity=".55"><circle cx="30" cy="92" r="1.1"/><circle cx="66" cy="128" r=".9"/><circle cx="150" cy="22" r=".9"/><circle cx="196" cy="58" r="1.2"/><circle cx="262" cy="92" r=".8"/><circle cx="338" cy="70" r=".9"/></g>
+      <rect width="358" height="320" fill="url(#avSky)"></rect>
+      <g fill="#FFFFFF" fill-opacity=".55"><circle cx="30" cy="92" r="1.1"></circle><circle cx="66" cy="128" r=".9"></circle><circle cx="150" cy="22" r=".9"></circle><circle cx="196" cy="58" r="1.2"></circle><circle cx="262" cy="92" r=".8"></circle><circle cx="338" cy="70" r=".9"></circle></g>
       <!-- the mountain behind -->
-      <path d="M-10,214 L44,150 L78,172 L112,138 L150,190 Z" fill="#27426F"/>
-      <path d="M196,214 L286,96 L312,128 L330,112 L372,170 L372,224 Z" fill="#27426F"/>
-      <path d="M286,96 L312,128 L305,132 L297,123 L288,135 L278,125 L268,134 L262,128 Z" fill="#EAF0FA" fill-opacity=".72"/>
+      <path d="M-10,214 L44,150 L78,172 L112,138 L150,190 Z" fill="#27426F"></path>
+      <path d="M196,214 L286,96 L312,128 L330,112 L372,170 L372,224 Z" fill="#27426F"></path>
+      <path d="M286,96 L312,128 L305,132 L297,123 L288,135 L278,125 L268,134 L262,128 Z" fill="#EAF0FA" fill-opacity=".72"></path>
       <!-- the tilted snow slope -->
-      <path d="M0,172 C92,166 206,196 358,212 L358,320 L0,320 Z" fill="url(#avSnow)"/>
-      <path d="M0,262 C110,250 236,280 358,292 L358,320 L0,320 Z" fill="#3E5E9A" fill-opacity=".1"/>
+      <path d="M0,172 C92,166 206,196 358,212 L358,320 L0,320 Z" fill="url(#avSnow)"></path>
+      <path d="M0,262 C110,250 236,280 358,292 L358,320 L0,320 Z" fill="#3E5E9A" fill-opacity=".1"></path>
 
       <!-- the skier -->
       <g>
         <!-- shadows and ski tracks on the snow -->
-        <path d="{{ g.track }}" fill="none" stroke="#8FA8D4" stroke-opacity=".34" stroke-width="6" stroke-linecap="round"/>
-        <path d="{{ g.cast }}" fill="#1D3F8A" fill-opacity=".13"/>
-        <path d="{{ g.shade }}" fill="#1D3F8A" fill-opacity=".16"/>
-        <path d="{{ g.core }}" fill="#0B2350" fill-opacity=".2"/>
+        <path d="{{ g.track }}" fill="none" stroke="#8FA8D4" stroke-opacity=".34" stroke-width="6" stroke-linecap="round"></path>
+        <path d="{{ g.cast }}" fill="#1D3F8A" fill-opacity=".13"></path>
+        <path d="{{ g.shade }}" fill="#1D3F8A" fill-opacity=".16"></path>
+        <path d="{{ g.core }}" fill="#0B2350" fill-opacity=".2"></path>
         <!-- far pole, skis, bindings -->
-        <path d="{{ g.poleF.a }}" fill="#C3D2EC"/><path d="{{ g.poleF.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"/>
-        <path d="{{ g.baskF.a }}" fill="{{ c.skis }}"/><path d="{{ g.baskF.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"/>
-        <path d="{{ g.skiF.a }}" fill="{{ c.skis }}"/><path d="{{ g.skiF.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"/>
-        <path d="{{ g.tipF.a }}" fill="{{ c.skis }}"/><path d="{{ g.tipF.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"/>
-        <path d="{{ g.skiN.a }}" fill="{{ c.skis }}"/><path d="{{ g.skiN.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"/>
-        <path d="{{ g.tipN.a }}" fill="{{ c.skis }}"/><path d="{{ g.tipN.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"/>
-        <path d="{{ g.bindF.a }}" fill="#1B2233"/><path d="{{ g.bindF.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"/>
-        <path d="{{ g.bindN.a }}" fill="#1B2233"/><path d="{{ g.bindN.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"/>
+        <path d="{{ g.poleF.a }}" fill="#C3D2EC"></path><path d="{{ g.poleF.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"></path>
+        <path d="{{ g.baskF.a }}" fill="{{ c.skis }}"></path><path d="{{ g.baskF.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"></path>
+        <path d="{{ g.skiF.a }}" fill="{{ c.skis }}"></path><path d="{{ g.skiF.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"></path>
+        <path d="{{ g.tipF.a }}" fill="{{ c.skis }}"></path><path d="{{ g.tipF.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"></path>
+        <path d="{{ g.skiN.a }}" fill="{{ c.skis }}"></path><path d="{{ g.skiN.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"></path>
+        <path d="{{ g.tipN.a }}" fill="{{ c.skis }}"></path><path d="{{ g.tipN.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"></path>
+        <path d="{{ g.bindF.a }}" fill="#1B2233"></path><path d="{{ g.bindF.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"></path>
+        <path d="{{ g.bindN.a }}" fill="#1B2233"></path><path d="{{ g.bindN.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"></path>
         <!-- far hand, when it is behind the body (side and back views) -->
-        <path d="{{ g.gripFb.a }}" fill="#1B2233"/><path d="{{ g.gripFb.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"/>
-        <path d="{{ g.mitFb.a }}" fill="{{ c.gloves }}"/><path d="{{ g.mitFb.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"/><path d="{{ g.mitFb.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"/>
-        <path d="{{ g.farmFb.a }}" fill="{{ c.jacket }}"/><path d="{{ g.farmFb.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"/><path d="{{ g.farmFb.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"/>
+        <path d="{{ g.gripFb.a }}" fill="#1B2233"></path><path d="{{ g.gripFb.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"></path>
+        <path d="{{ g.mitFb.a }}" fill="{{ c.gloves }}"></path><path d="{{ g.mitFb.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"></path><path d="{{ g.mitFb.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"></path>
+        <path d="{{ g.farmFb.a }}" fill="{{ c.jacket }}"></path><path d="{{ g.farmFb.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"></path><path d="{{ g.farmFb.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"></path>
         <!-- boots and legs -->
-        <path d="{{ g.bootF.a }}" fill="#33466B"/><path d="{{ g.bootF.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"/><path d="{{ g.bootF.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"/>
-        <path d="{{ g.shinF.a }}" fill="{{ c.pants }}"/><path d="{{ g.shinF.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"/><path d="{{ g.shinF.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"/>
-        <path d="{{ g.thighF.a }}" fill="{{ c.pants }}"/><path d="{{ g.thighF.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"/><path d="{{ g.thighF.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"/>
-        <path d="{{ g.bootN.a }}" fill="#33466B"/><path d="{{ g.bootN.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"/><path d="{{ g.bootN.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"/>
-        <path d="{{ g.shinN.a }}" fill="{{ c.pants }}"/><path d="{{ g.shinN.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"/><path d="{{ g.shinN.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"/>
-        <path d="{{ g.thighN.a }}" fill="{{ c.pants }}"/><path d="{{ g.thighN.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"/><path d="{{ g.thighN.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"/>
-        <path d="{{ g.pelvis.a }}" fill="{{ c.pants }}"/><path d="{{ g.pelvis.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"/><path d="{{ g.pelvis.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"/>
+        <path d="{{ g.bootF.a }}" fill="#33466B"></path><path d="{{ g.bootF.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"></path><path d="{{ g.bootF.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"></path>
+        <path d="{{ g.shinF.a }}" fill="{{ c.pants }}"></path><path d="{{ g.shinF.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"></path><path d="{{ g.shinF.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"></path>
+        <path d="{{ g.thighF.a }}" fill="{{ c.pants }}"></path><path d="{{ g.thighF.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"></path><path d="{{ g.thighF.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"></path>
+        <path d="{{ g.bootN.a }}" fill="#33466B"></path><path d="{{ g.bootN.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"></path><path d="{{ g.bootN.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"></path>
+        <path d="{{ g.shinN.a }}" fill="{{ c.pants }}"></path><path d="{{ g.shinN.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"></path><path d="{{ g.shinN.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"></path>
+        <path d="{{ g.thighN.a }}" fill="{{ c.pants }}"></path><path d="{{ g.thighN.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"></path><path d="{{ g.thighN.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"></path>
+        <path d="{{ g.pelvis.a }}" fill="{{ c.pants }}"></path><path d="{{ g.pelvis.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"></path><path d="{{ g.pelvis.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"></path>
         <!-- jacket, arms, gloves, near pole -->
-        <path d="{{ g.uarmF.a }}" fill="{{ c.jacket }}"/><path d="{{ g.uarmF.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"/><path d="{{ g.uarmF.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"/>
-        <path d="{{ g.torso.a }}" fill="{{ c.jacket }}"/><path d="{{ g.torso.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"/><path d="{{ g.torso.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"/>
-        <path d="{{ g.zip }}" fill="none" stroke="#0A1630" stroke-opacity=".4" stroke-width="1.8" stroke-linecap="round"/>
-        <path d="{{ g.uarmN.a }}" fill="{{ c.jacket }}"/><path d="{{ g.uarmN.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"/><path d="{{ g.uarmN.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"/>
-        <path d="{{ g.farmF.a }}" fill="{{ c.jacket }}"/><path d="{{ g.farmF.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"/><path d="{{ g.farmF.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"/>
-        <path d="{{ g.gripF.a }}" fill="#1B2233"/><path d="{{ g.gripF.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"/>
-        <path d="{{ g.mitF.a }}" fill="{{ c.gloves }}"/><path d="{{ g.mitF.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"/><path d="{{ g.mitF.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"/>
-        <path d="{{ g.gripNb.a }}" fill="#1B2233"/><path d="{{ g.gripNb.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"/>
-        <path d="{{ g.mitNb.a }}" fill="{{ c.gloves }}"/><path d="{{ g.mitNb.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"/><path d="{{ g.mitNb.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"/>
-        <path d="{{ g.farmN.a }}" fill="{{ c.jacket }}"/><path d="{{ g.farmN.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"/><path d="{{ g.farmN.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"/>
-        <path d="{{ g.poleN.a }}" fill="#C3D2EC"/><path d="{{ g.poleN.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"/>
-        <path d="{{ g.baskN.a }}" fill="{{ c.skis }}"/><path d="{{ g.baskN.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"/>
-        <path d="{{ g.gripN.a }}" fill="#1B2233"/><path d="{{ g.gripN.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"/>
-        <path d="{{ g.mitN.a }}" fill="{{ c.gloves }}"/><path d="{{ g.mitN.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"/><path d="{{ g.mitN.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"/>
+        <path d="{{ g.uarmF.a }}" fill="{{ c.jacket }}"></path><path d="{{ g.uarmF.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"></path><path d="{{ g.uarmF.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"></path>
+        <path d="{{ g.torso.a }}" fill="{{ c.jacket }}"></path><path d="{{ g.torso.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"></path><path d="{{ g.torso.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"></path>
+        <path d="{{ g.zip }}" fill="none" stroke="#0A1630" stroke-opacity=".4" stroke-width="1.8" stroke-linecap="round"></path>
+        <path d="{{ g.uarmN.a }}" fill="{{ c.jacket }}"></path><path d="{{ g.uarmN.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"></path><path d="{{ g.uarmN.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"></path>
+        <path d="{{ g.farmF.a }}" fill="{{ c.jacket }}"></path><path d="{{ g.farmF.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"></path><path d="{{ g.farmF.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"></path>
+        <path d="{{ g.gripF.a }}" fill="#1B2233"></path><path d="{{ g.gripF.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"></path>
+        <path d="{{ g.mitF.a }}" fill="{{ c.gloves }}"></path><path d="{{ g.mitF.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"></path><path d="{{ g.mitF.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"></path>
+        <path d="{{ g.gripNb.a }}" fill="#1B2233"></path><path d="{{ g.gripNb.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"></path>
+        <path d="{{ g.mitNb.a }}" fill="{{ c.gloves }}"></path><path d="{{ g.mitNb.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"></path><path d="{{ g.mitNb.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"></path>
+        <path d="{{ g.farmN.a }}" fill="{{ c.jacket }}"></path><path d="{{ g.farmN.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"></path><path d="{{ g.farmN.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"></path>
+        <path d="{{ g.poleN.a }}" fill="#C3D2EC"></path><path d="{{ g.poleN.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"></path>
+        <path d="{{ g.baskN.a }}" fill="{{ c.skis }}"></path><path d="{{ g.baskN.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"></path>
+        <path d="{{ g.gripN.a }}" fill="#1B2233"></path><path d="{{ g.gripN.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"></path>
+        <path d="{{ g.mitN.a }}" fill="{{ c.gloves }}"></path><path d="{{ g.mitN.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"></path><path d="{{ g.mitN.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"></path>
         <!-- hair under the helmet -->
         <g display="{{ hair }}">
-        <path d="{{ g.hairF.a }}" fill="#6B4428"/><path d="{{ g.hairF.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"/><path d="{{ g.hairF.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"/>
-        <path d="{{ g.hairN.a }}" fill="#6B4428"/><path d="{{ g.hairN.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"/><path d="{{ g.hairN.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"/>
+        <path d="{{ g.hairF.a }}" fill="#6B4428"></path><path d="{{ g.hairF.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"></path><path d="{{ g.hairF.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"></path>
+        <path d="{{ g.hairN.a }}" fill="#6B4428"></path><path d="{{ g.hairN.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"></path><path d="{{ g.hairN.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"></path>
         </g>
         <!-- head: helmet, face, goggle strap, frame and lens -->
-        <path d="{{ g.helmet.a }}" fill="{{ c.helmet }}"/>
-        <path d="{{ g.helmet.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"/>
-        <path d="{{ g.helmet.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"/>
-        <path d="{{ g.face.a }}" fill="{{ c.skin }}"/>
-        <path d="{{ g.chkF.a }}" fill="#FF948F" fill-opacity=".6"/><path d="{{ g.chkN.a }}" fill="#FF948F" fill-opacity=".6"/>
-        <path d="{{ g.mouth.a }}" fill="none" stroke="{{ c.mouth }}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="{{ g.strap.a }}" fill="{{ c.frame }}"/>
-        <path d="{{ g.frame.a }}" fill="{{ c.frame }}"/>
-        <path d="{{ g.lens.a }}" fill="{{ c.lens }}"/>
-        <path d="{{ g.lens.lo }}" fill="#0A1630" fill-opacity=".2"/>
-        <path d="{{ g.lens.hi }}" fill="#FFFFFF" fill-opacity=".85"/><path d="{{ g.lens.dot }}" fill="#FFFFFF" fill-opacity=".85"/>
-        <path d="{{ g.helmet.hi }}" fill="#FFFFFF" fill-opacity=".4"/>
+        <path d="{{ g.helmet.a }}" fill="{{ c.helmet }}"></path>
+        <path d="{{ g.helmet.b }}" fill="#0A1630" fill-opacity=".3" fill-rule="evenodd"></path>
+        <path d="{{ g.helmet.h }}" fill="#FFFFFF" fill-opacity=".17" fill-rule="evenodd"></path>
+        <path d="{{ g.face.a }}" fill="{{ c.skin }}"></path>
+        <path d="{{ g.chkF.a }}" fill="#FF948F" fill-opacity=".6"></path><path d="{{ g.chkN.a }}" fill="#FF948F" fill-opacity=".6"></path>
+        <path d="{{ g.mouth.a }}" fill="none" stroke="{{ c.mouth }}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="{{ g.strap.a }}" fill="{{ c.frame }}"></path>
+        <path d="{{ g.frame.a }}" fill="{{ c.frame }}"></path>
+        <path d="{{ g.lens.a }}" fill="{{ c.lens }}"></path>
+        <path d="{{ g.lens.lo }}" fill="#0A1630" fill-opacity=".2"></path>
+        <path d="{{ g.lens.hi }}" fill="#FFFFFF" fill-opacity=".85"></path><path d="{{ g.lens.dot }}" fill="#FFFFFF" fill-opacity=".85"></path>
+        <path d="{{ g.helmet.hi }}" fill="#FFFFFF" fill-opacity=".4"></path>
       </g>
     </svg>
     <button onClick="{{ surprise }}" style="position: absolute; top: 12px; left: 12px; height: 44px; border-radius: 22px; border: 1px solid #2C3B5E; background: #121B2E; color: #EAF0FA; display: flex; align-items: center; gap: 8px; padding: 0 14px; font-size: 14px; font-weight: 700">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFB84D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16v4M17 18h4"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFB84D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16v4M17 18h4"></path></svg>
       <div>הפתע אותי</div>
     </button>
     <button onClick="{{ turn }}" style="position: absolute; top: 12px; right: 8px; height: 44px; border: 0; background: transparent; padding: 0 6px; display: flex; align-items: center; gap: 6px; color: #CFEBFF; font-size: 12.5px; font-weight: 500">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 9.6c.4.6.6 1.2.6 1.9 0 2.5-4 4.5-9 4.5s-9-2-9-4.5S7 7 12 7"/><path d="M9.5 4.2 12.3 7l-2.8 2.8"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 9.6c.4.6.6 1.2.6 1.9 0 2.5-4 4.5-9 4.5s-9-2-9-4.5S7 7 12 7"></path><path d="M9.5 4.2 12.3 7l-2.8 2.8"></path></svg>
       <div>גרור כדי לסובב</div>
     </button>
     <button onClick="{{ turn }}" aria-label="סובב את הדמות" style="position: absolute; bottom: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #2C3B5E; background: #121B2E; color: #EAF0FA; display: flex; align-items: center; justify-content: center; padding: 0">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4v4.5H15"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"></path><path d="M19.5 4v4.5H15"></path></svg>
     </button>
-  </div>
-
-  <!-- who I am + age -->
-  <div style="display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; flex: none">
+  </div><div style="display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; flex: none">
     <div style="display: flex; flex-direction: column; gap: 6px">
       <div style="font-size: 13.5px; font-weight: 700; height: 20px">מי אני</div>
       <div role="group" aria-label="מי אני" style="height: 50px; box-sizing: border-box; border-radius: 25px; border: 1px solid #1E2A45; background: #121B2E; padding: 2px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px">

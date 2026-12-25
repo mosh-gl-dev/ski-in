@@ -55,6 +55,8 @@ button{font-family:inherit;cursor:pointer}
       <path d="M268,210 C245,270 262,320 216,368" stroke="#EAF0FA" stroke-width="7"/>
       <path d="M268,210 C245,270 262,320 216,368" stroke="#0A0A0A"/>
       <path d="M160,255 C200,330 230,370 215,440 C205,490 250,505 290,530" stroke="#226EDB"/>
+      <!-- the level is never carried by colour alone: red has a white centre line, black a white edge, blue is plain -->
+      <path d="M290,530 C275,585 210,600 150,620M160,255 C130,320 95,370 100,440 C104,480 75,500 60,530" stroke="#FFFFFF" stroke-width="1.5"/>
     </g>
     <!-- lifts with cabins -->
     <g fill="none" stroke="#FAB02E" stroke-width="2.5" stroke-linecap="round">
@@ -70,17 +72,17 @@ button{font-family:inherit;cursor:pointer}
     </g>
     <!-- piste numbers -->
     <g font-family="Heebo, Arial, sans-serif" font-size="11.500" font-weight="800" text-anchor="middle" fill="#FFFFFF">
-      <circle cx="117" cy="346" r="10" fill="#DC2F38" stroke="#FFFFFF" stroke-width="1.5"/><text x="117" y="350">1</text>
+      <circle cx="117" cy="346" r="13" fill="none" stroke="#DC2F38" stroke-width="1.5"/><circle cx="117" cy="346" r="10" fill="#DC2F38" stroke="#FFFFFF" stroke-width="1.5"/><text x="117" y="350">1</text>
       <circle cx="192" cy="315" r="10" fill="#226EDB" stroke="#FFFFFF" stroke-width="1.5"/><text x="192" y="319">2</text>
       <circle cx="253" cy="278" r="10" fill="#0A0A0A" stroke="#EAF0FA" stroke-width="1.5"/><text x="253" y="282">3</text>
       <circle cx="326" cy="330" r="10" fill="#226EDB" stroke="#FFFFFF" stroke-width="1.5"/><text x="326" y="334">4</text>
-      <circle cx="195" cy="605" r="10" fill="#DC2F38" stroke="#FFFFFF" stroke-width="1.5"/><text x="195" y="609">5</text>
-      <circle cx="43" cy="437" r="10" fill="#226EDB" stroke="#FFFFFF" stroke-width="1.5"/><text x="43" y="441">7</text>
+      <circle cx="195" cy="605" r="13" fill="none" stroke="#DC2F38" stroke-width="1.5"/><circle cx="195" cy="605" r="10" fill="#DC2F38" stroke="#FFFFFF" stroke-width="1.5"/><text x="195" y="609">14</text>
+      <circle cx="43" cy="437" r="10" fill="#226EDB" stroke="#FFFFFF" stroke-width="1.5"/><text x="43" y="441">22</text>
     </g>
   </svg>
 
   <!-- my position -->
-  <div role="img" aria-label="המיקום שלך" style="position: absolute; left: 193px; top: 418px; width: 44px; height: 44px">
+  <div role="img" aria-label="המיקום שלך" style="position: absolute; left: 314px; top: 368px; width: 44px; height: 44px">
     <div style="position: absolute; inset: 0; border-radius: 50%; background: #5CC6FA; opacity: .3"></div>
     <div class="pulse" style="position: absolute; inset: 13px; border-radius: 50%; background: #5CC6FA; animation: skiinPulse 1.8s ease-out infinite"></div>
     <div style="position: absolute; inset: 11px; border-radius: 50%; background: #5CC6FA; border: 3px solid #FFFFFF; box-sizing: border-box"></div>
@@ -96,20 +98,20 @@ button{font-family:inherit;cursor:pointer}
         <rect x="10" y="15.5" width="18" height="6" rx="3" fill="#0A1120"/>
         <rect x="12" y="17" width="14" height="3" rx="1.5" fill="{{ p.lens }}"/>
       </svg>
-      <div style="height: 20px; padding: 0 8px; border-radius: 10px; background: rgba(12,20,36,.93); border: 1px solid rgba(255,255,255,.14); font-size: 12px; font-weight: 700; line-height: 18px; white-space: nowrap">{{ p.name }}</div>
+      <div style="height: 20px; padding: 0 8px; border-radius: 10px; background: #0C1424; border: 1px solid #2C3B5E; font-size: 12px; font-weight: 700; line-height: 18px; white-space: nowrap">{{ p.name }}</div>
     </div>
   </sc-for>
 
   <!-- top bar -->
   <div style="position: absolute; left: 12px; right: 12px; top: 52px; height: 56px; display: flex; align-items: center; gap: 8px">
-    <a href="Main.dc.html" aria-label="חזרה" style="width: 56px; height: 56px; flex: none; border-radius: 50%; box-sizing: border-box; background: rgba(12,20,36,.93); border: 1px solid rgba(255,255,255,.14); color: #EAF0FA; display: flex; align-items: center; justify-content: center">
+    <a href="Main.dc.html" aria-label="חזרה" style="width: 56px; height: 56px; flex: none; border-radius: 50%; box-sizing: border-box; background: #0C1424; border: 1px solid #2C3B5E; color: #EAF0FA; display: flex; align-items: center; justify-content: center">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
-    <div style="flex: 1; min-width: 0; height: 56px; box-sizing: border-box; border-radius: 28px; background: rgba(12,20,36,.93); border: 1px solid rgba(255,255,255,.14); display: flex; flex-direction: column; align-items: center; justify-content: center">
+    <div style="flex: 1; min-width: 0; height: 56px; box-sizing: border-box; border-radius: 28px; background: #0C1424; border: 1px solid #2C3B5E; display: flex; flex-direction: column; align-items: center; justify-content: center">
       <div style="font-size: 12.5px; font-weight: 500; color: #93A3BF; line-height: 17px">אישגל</div>
-      <div style="font-size: 18px; font-weight: 800; line-height: 23px; white-space: nowrap">מסלול 2 כחול · 2,340 מ׳</div>
+      <div style="font-size: 18px; font-weight: 800; line-height: 23px; white-space: nowrap">מסלול 4 כחול · 2,320 מ׳</div>
     </div>
-    <button aria-label="שכבות המפה" style="width: 56px; height: 56px; flex: none; border-radius: 50%; padding: 0; background: rgba(12,20,36,.93); border: 1px solid rgba(255,255,255,.14); color: #EAF0FA; display: flex; align-items: center; justify-content: center">
+    <button aria-label="שכבות המפה" style="width: 56px; height: 56px; flex: none; border-radius: 50%; padding: 0; background: #0C1424; border: 1px solid #2C3B5E; color: #EAF0FA; display: flex; align-items: center; justify-content: center">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg>
     </button>
   </div>
@@ -117,7 +119,7 @@ button{font-family:inherit;cursor:pointer}
   <!-- group visibility: always on screen, one tap to hide -->
   <div style="position: absolute; right: 12px; top: 120px; height: 48px; display: flex">
     <sc-if value="{{ visible }}" hint-placeholder-val="{{ true }}">
-      <button onClick="{{ toggleHide }}" aria-pressed="false" style="height: 48px; border-radius: 24px; padding: 0 14px; background: rgba(12,20,36,.93); border: 1px solid rgba(255,255,255,.14); color: #EAF0FA; display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 700; white-space: nowrap">
+      <button onClick="{{ toggleHide }}" aria-pressed="false" style="height: 48px; border-radius: 24px; padding: 0 14px; background: #0C1424; border: 1px solid #2C3B5E; color: #EAF0FA; display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 700; white-space: nowrap">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
         <div>הקבוצה רואה אותך</div>
         <div style="width: 1px; height: 20px; background: #2C3B5E"></div>
@@ -134,36 +136,56 @@ button{font-family:inherit;cursor:pointer}
     </sc-if>
   </div>
 
+  <!-- legend: every level in a word next to its line style -->
+  <div role="group" aria-label="מקרא המפה" style="position: absolute; left: 12px; top: 120px; box-sizing: border-box; border-radius: 18px; background: #0C1424; border: 1px solid #2C3B5E; padding: 8px 12px; display: flex; flex-direction: column; gap: 2px; font-size: 12.5px; font-weight: 700; white-space: nowrap">
+    <div style="height: 20px; display: flex; align-items: center; gap: 8px">
+      <svg width="28" height="12" viewBox="0 0 28 12" fill="none" stroke-linecap="round" aria-hidden="true" style="flex: none"><path d="M4 6h20" stroke="#226EDB" stroke-width="5"/></svg>
+      <div>כחול</div>
+    </div>
+    <div style="height: 20px; display: flex; align-items: center; gap: 8px">
+      <svg width="28" height="12" viewBox="0 0 28 12" fill="none" stroke-linecap="round" aria-hidden="true" style="flex: none"><path d="M4 6h20" stroke="#DC2F38" stroke-width="5"/><path d="M4 6h20" stroke="#FFFFFF" stroke-width="1.5"/></svg>
+      <div>אדום</div>
+    </div>
+    <div style="height: 20px; display: flex; align-items: center; gap: 8px">
+      <svg width="28" height="12" viewBox="0 0 28 12" fill="none" stroke-linecap="round" aria-hidden="true" style="flex: none"><path d="M4 6h20" stroke="#EAF0FA" stroke-width="7"/><path d="M4 6h20" stroke="#0A0A0A" stroke-width="5"/></svg>
+      <div>שחור</div>
+    </div>
+    <div style="height: 20px; display: flex; align-items: center; gap: 8px">
+      <svg width="28" height="12" viewBox="0 0 28 12" fill="none" stroke-linecap="round" aria-hidden="true" style="flex: none"><path d="M3 6h22" stroke="#FAB02E" stroke-width="2.5"/><rect x="10" y="2" width="8" height="8" rx="2" fill="#FAB02E" stroke="#3B2500" stroke-width="1"/></svg>
+      <div>רכבל</div>
+    </div>
+  </div>
+
   <!-- right-side stack -->
   <div style="position: absolute; right: 12px; bottom: 176px; display: flex; flex-direction: column; gap: 8px">
-    <a href="Group.dc.html" aria-label="הקבוצה שלי" style="width: 56px; height: 56px; border-radius: 50%; box-sizing: border-box; background: rgba(12,20,36,.93); border: 1px solid rgba(255,255,255,.14); color: #EAF0FA; display: flex; align-items: center; justify-content: center">
+    <a href="Group.dc.html" aria-label="הקבוצה שלי" style="width: 56px; height: 56px; border-radius: 50%; box-sizing: border-box; background: #0C1424; border: 1px solid #2C3B5E; color: #EAF0FA; display: flex; align-items: center; justify-content: center">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6"/><path d="M16 4.600a3.500 3.500 0 0 1 0 6.800M18 14.300c2.100.8 3.500 2.700 3.500 5.700"/></svg>
     </a>
-    <button aria-label="מרכז את המפה עליי" style="width: 56px; height: 56px; border-radius: 50%; padding: 0; background: rgba(12,20,36,.93); border: 1px solid rgba(255,255,255,.14); color: #5CC6FA; display: flex; align-items: center; justify-content: center">
+    <button aria-label="מרכז את המפה עליי" style="width: 56px; height: 56px; border-radius: 50%; padding: 0; background: #0C1424; border: 1px solid #2C3B5E; color: #5CC6FA; display: flex; align-items: center; justify-content: center">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.500"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
     </button>
   </div>
 
   <!-- voice: ask the map or fix it -->
-  <button aria-label="דבר אל המפה: שאלה או תיקון בקול" style="position: absolute; left: 12px; bottom: 176px; width: 64px; height: 64px; border-radius: 50%; padding: 0; background: rgba(12,20,36,.93); border: 1px solid rgba(255,255,255,.14); color: #5CC6FA; display: flex; align-items: center; justify-content: center">
+  <button aria-label="דבר אל המפה: שאלה או תיקון בקול" style="position: absolute; left: 12px; bottom: 176px; width: 64px; height: 64px; border-radius: 50%; padding: 0; background: #0C1424; border: 1px solid #2C3B5E; color: #5CC6FA; display: flex; align-items: center; justify-content: center">
     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
   </button>
 
   <!-- quick destinations -->
   <div style="position: absolute; left: 12px; right: 12px; bottom: 100px; height: 64px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
-    <a href="NavPlan.dc.html" style="border-radius: 18px; box-sizing: border-box; background: rgba(12,20,36,.93); border: 1px solid rgba(255,255,255,.14); color: #EAF0FA; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12.5px; font-weight: 700; white-space: nowrap">
+    <a href="NavPlan.dc.html" style="border-radius: 18px; box-sizing: border-box; background: #0C1424; border: 1px solid #2C3B5E; color: #EAF0FA; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12.5px; font-weight: 700; white-space: nowrap">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5CC6FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6"/><path d="M16 4.600a3.500 3.500 0 0 1 0 6.800M18 14.300c2.100.8 3.500 2.700 3.500 5.700"/></svg>
       <div>לחברים</div>
     </a>
-    <a href="NavPlan.dc.html" style="border-radius: 18px; box-sizing: border-box; background: rgba(12,20,36,.93); border: 1px solid rgba(255,255,255,.14); color: #EAF0FA; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12.5px; font-weight: 700; white-space: nowrap">
+    <a href="NavPlan.dc.html" style="border-radius: 18px; box-sizing: border-box; background: #0C1424; border: 1px solid #2C3B5E; color: #EAF0FA; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12.5px; font-weight: 700; white-space: nowrap">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5CC6FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 3c-2 1.500-3 4-3 7h3zM17 10v11"/></svg>
       <div>למסעדה</div>
     </a>
-    <a href="NavPlan.dc.html" style="border-radius: 18px; box-sizing: border-box; background: rgba(12,20,36,.93); border: 1px solid rgba(255,255,255,.14); color: #EAF0FA; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12.5px; font-weight: 700; white-space: nowrap">
+    <a href="NavPlan.dc.html" style="border-radius: 18px; box-sizing: border-box; background: #0C1424; border: 1px solid #2C3B5E; color: #EAF0FA; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12.5px; font-weight: 700; white-space: nowrap">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFB84D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l18-3M12 4.500V9"/><rect x="6" y="9" width="12" height="10" rx="2.500"/><path d="M6 14h12"/></svg>
       <div>לרכבל הקרוב</div>
     </a>
-    <a href="NavPlan.dc.html" style="border-radius: 18px; box-sizing: border-box; background: rgba(12,20,36,.93); border: 1px solid rgba(255,255,255,.14); color: #EAF0FA; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12.5px; font-weight: 700; white-space: nowrap">
+    <a href="NavPlan.dc.html" style="border-radius: 18px; box-sizing: border-box; background: #0C1424; border: 1px solid #2C3B5E; color: #EAF0FA; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12.5px; font-weight: 700; white-space: nowrap">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5CC6FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="2"/></svg>
       <div>חזרה למלון</div>
     </a>
@@ -176,7 +198,7 @@ button{font-family:inherit;cursor:pointer}
       <div>לאן גולשים?</div>
     </div>
     <div style="width: 44px; height: 44px; border-radius: 50%; background: #032338; color: #5CC6FA; display: flex; align-items: center; justify-content: center">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      <!-- 2.4: the same heavier arrow as on the home screen button --><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
     </div>
   </a>
 </div>
@@ -188,8 +210,8 @@ class Component extends DCLogic {
     var hidden = !!(this.state && this.state.hidden);
     // avatar centre (x, y) on the map -> box 64 wide, avatar 44 tall
     var crew = [
-      { name: 'דנה', x: 336, y: 402, jacket: '#DC2F38', helmet: '#FFB84D', skin: '#F3CDAE', lens: '#5CC6FA' },
-      { name: 'יואב', x: 100, y: 440, jacket: '#2E9E6B', helmet: '#233253', skin: '#B97F57', lens: '#FF6B6B' },
+      { name: 'דנה', x: 66, y: 369, jacket: '#DC2F38', helmet: '#FFB84D', skin: '#F3CDAE', lens: '#5CC6FA' },
+      { name: 'יואב', x: 90, y: 486, jacket: '#2E9E6B', helmet: '#233253', skin: '#B97F57', lens: '#FF6B6B' },
       { name: 'נועה', x: 237, y: 588, jacket: '#8B5CF6', helmet: '#F6A6C8', skin: '#F3CDAE', lens: '#4ADE80' }
     ].map(function (p) { p.left = (p.x - 32) + 'px'; p.top = (p.y - 22) + 'px'; return p; });
     return {

@@ -111,7 +111,7 @@ button{font-family:inherit;cursor:pointer}
         <rect x="12" y="17" width="14" height="3" rx="1.5" fill="#5CC6FA"/>
       </svg>
       <div style="height: 26px; padding: 0 9px 0 10px; border-radius: 13px; background: #FFB84D; color: #3B2500; font-size: 13.5px; font-weight: 900; white-space: nowrap; display: flex; align-items: center; gap: 4px">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.400-6.500 11-6.500 11z"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.400-6.500 11-6.500 11z"/></svg>
         <div>היעד</div>
       </div>
     </div>
@@ -149,7 +149,7 @@ button{font-family:inherit;cursor:pointer}
     <!-- off the route: lies on the map, so the legs below stay where they were -->
     <sc-if value="{{ off }}" hint-placeholder-val="{{ false }}">
       <div role="status" style="position: absolute; left: 12px; right: 12px; top: 116px; height: 56px; box-sizing: border-box; border-radius: 18px; background: #3A2D12; border: 1px solid #FFC24A; color: #FFC24A; padding: 0 14px; display: flex; align-items: center; gap: 12px">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5"/></svg>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5"/></svg>
         <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
           <div style="font-size: 18px; font-weight: 900; line-height: 23px">יצאת מהמסלול</div>
           <div style="font-size: 13.5px; font-weight: 500; line-height: 19px; color: #EAF0FA; white-space: nowrap">זה המסלול החדש, מהמקום שבו אתה עכשיו</div>
@@ -160,7 +160,7 @@ button{font-family:inherit;cursor:pointer}
 
   <div style="flex: none; padding: 12px 16px 0; display: flex; flex-direction: column; gap: 12px">
 
-    <!-- now / then: the two things to read -->
+    <!-- now / then: the two things to read. Icon strokes are 2 everywhere except the up/down direction arrows, which are heavier (3 to 4.4) on purpose: they are read at a glance, with goggles on -->
     <div style="border-radius: 26px; border: 1px solid #2C3B5E; background: #1A2640; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px">
       <div style="display: flex; align-items: center; gap: 14px">
         <sc-if value="{{ cur.lift }}" hint-placeholder-val="{{ true }}">
@@ -235,7 +235,7 @@ button{font-family:inherit;cursor:pointer}
             <div style="position: relative; width: 24px; height: 24px; flex: none">
               <div style="width: 24px; height: 24px; border-radius: 50%; box-sizing: border-box; background: #0A1120; border: 1.5px solid {{ it.nc }}; color: {{ it.nc }}; font-size: 14px; font-weight: 900; display: flex; align-items: center; justify-content: center">{{ it.n }}</div>
               <sc-if value="{{ it.busy }}" hint-placeholder-val="{{ false }}">
-                <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; left: -16px; top: 5px"><path d="M12 3L1.5 21h21z" fill="#FFC24A" stroke="#121B2E" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 10v5M12 17.8v.2" fill="none" stroke="#3B2500" stroke-width="2.4" stroke-linecap="round"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; left: -16px; top: 5px"><path d="M12 3L1.5 21h21z" fill="#FFC24A" stroke="#121B2E" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 10v5M12 17.8v.2" fill="none" stroke="#3B2500" stroke-width="2" stroke-linecap="round"/></svg>
               </sc-if>
             </div>
             <div style="height: 62px; display: flex; flex-direction: {{ it.dir }}; align-items: center; justify-content: center; gap: 2px">
@@ -336,7 +336,7 @@ button{font-family:inherit;cursor:pointer}
 
     <!-- end -->
     <a href="MapNav.dc.html" style="height: 64px; box-sizing: border-box; border-radius: 20px; border: 1px solid #2C3B5E; background: #121B2E; color: #EAF0FA; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 20px; font-weight: 800">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       <div>סיום הניווט</div>
     </a>
   </div>
