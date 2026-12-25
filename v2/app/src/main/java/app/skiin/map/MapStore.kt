@@ -1,9 +1,21 @@
 package app.skiin.map
 
 import android.content.Context
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import app.skiin.core.Rules
+import app.skiin.core.sitedoc.Heights
 import app.skiin.core.sitedoc.SiteDoc
 import app.skiin.core.sitedoc.SiteDocError
 import app.skiin.core.sitedoc.SiteDocParser
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 import java.io.File
 
 /** A loaded map and where it came from. */
@@ -29,6 +41,16 @@ class MapStore(context: Context) {
     fun builtIn(site: String): SiteDoc =
         SiteDocParser.parse(app.assets.open("maps/$site.doc.json").use { it.readBytes().toString(Charsets.UTF_8) })
 
+    /**
+     * The site's height grid from the app's assets, or null when the app ships none or it cannot be read: the
+     * map is then drawn flat and navigation does not know up from down.
+     */
+    fun heights(site: String): Heights? = try {
+        Heights.parse(app.assets.open("maps/$site.heights.json").use { it.readBytes().toString(Charsets.UTF_8) })
+    } catch (_: Exception) {
+        null
+    }
+
     /** [lastGood] is kept on screen when the edited file cannot be used. */
     fun load(site: String, lastGood: SiteDoc?): LoadedMap {
         dir.mkdirs()
@@ -44,9 +66,67 @@ class MapStore(context: Context) {
         }
     }
 
-    /** Changes when the edited file appears, changes or goes away. */
+    /**
+     * Changes when the edited file appears, changes or goes away. It is a checksum of the content and
+     * not the file time: a pushed file keeps the time it had on the PC, so two edits saved within the
+     * same second would look the same.
+     */
     fun stamp(site: String): Long {
         val f = editedFile(site)
-        return if (f.isFile) f.lastModified() xor (f.length() shl 20) else 0L
+        if (!f.isFile) return 0L
+        return try {
+            val crc = java.util.zip.CRC32()
+            crc.update(f.readBytes())
+            (crc.value shl 1) or 1L
+        } catch (_: Exception) {
+            f.lastModified() or 1L
+        }
+    }
+}
+
+/**
+ * The map that is open: the document as [MapStore] last gave it, its heights and which view shows it. It lives
+ * in the shell, so the map screen, the plan screen and the day screen all work on the same document object, and
+ * coming back to the map does not read or build anything again.
+ */
+class MapModel {
+    var loaded by mutableStateOf<LoadedMap?>(null)
+        internal set
+    /** Null until they are read, and for a site that has none. */
+    var heights by mutableStateOf<Heights?>(null)
+        internal set
+    /** True for the 3D view, false for the view from above. */
+    var view3d by mutableStateOf(true)
+    internal var stamp = Long.MIN_VALUE
+    internal var heightsRead = false
+
+    companion object {
+        /** The one site shipped for now. The site catalogue replaces this constant. */
+        const val SITE = "3e67d6a45d39"
+    }
+}
+
+/**
+ * Keeps [model] equal to what [MapStore] has, for as long as the calling screen is shown: reads the map once,
+ * and again whenever the edited file changes. This is the phone's side of the quick edit loop.
+ */
+@Composable
+fun KeepMapLoaded(model: MapModel) {
+    val context = LocalContext.current
+    val store = remember { MapStore(context) }
+    LaunchedEffect(model) {
+        if (!model.heightsRead) {
+            model.heights = withContext(Dispatchers.IO) { store.heights(MapModel.SITE) }
+            model.heightsRead = true
+        }
+        while (true) {
+            val stamp = withContext(Dispatchers.IO) { store.stamp(MapModel.SITE) }
+            if (stamp != model.stamp) {
+                val last = model.loaded?.doc
+                model.loaded = withContext(Dispatchers.IO) { store.load(MapModel.SITE, last) }
+                model.stamp = stamp
+            }
+            delay(Rules.MAP_RELOAD_CHECK_MS)
+        }
     }
 }

@@ -129,7 +129,7 @@ fun RecordScreen() {
             }
         }
         if (status.running) item {
-            Card {
+            Panel {
                 val f = status.lastFix
                 Text(
                     if (f == null) stringResource(R.string.rec_no_fix)
@@ -149,7 +149,7 @@ fun RecordScreen() {
         }
         val done = status.minutes.drop(1) // the running minute is not judged
         if (done.isNotEmpty()) item {
-            Card {
+            Panel {
                 Text(stringResource(R.string.rec_target), color = Ink.Dim, fontSize = 13.sp)
                 val off = done.filter { it.screenOffSec >= 50 }
                 val on = done.filter { it.screenOffSec <= 10 }
@@ -203,7 +203,7 @@ private fun Summary(text: String, percent: Int) {
 }
 
 @Composable
-private fun Card(content: @Composable () -> Unit) {
+private fun Panel(content: @Composable () -> Unit) {
     Column(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Ink.Surface).padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -213,7 +213,7 @@ private fun Card(content: @Composable () -> Unit) {
 @Composable
 private fun Warning(text: String, action: String, onClick: () -> Unit) {
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Color(0xFF3A2A12)).padding(start = 14.dp, end = 14.dp, top = 12.dp),
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Ink.AmberSoft).padding(start = 14.dp, end = 14.dp, top = 12.dp),
     ) {
         Text(text, color = Ink.Amber, fontSize = 15.sp)
         TextButton(onClick = onClick) { Text(action, color = Ink.Primary, fontSize = 15.sp, fontWeight = FontWeight.Bold) }
@@ -225,9 +225,10 @@ private fun androidx.compose.foundation.layout.RowScope.Cell(text: String, weigh
     Text(text, Modifier.weight(weight).padding(vertical = 3.dp), color = color, fontSize = 13.sp, textAlign = TextAlign.Start, maxLines = 1)
 }
 
+@Composable
 private fun age(ms: Long): String {
-    val s = (ms / 1000).coerceAtLeast(0)
-    return if (s < 60) "$s שנ׳" else "${s / 60} דק׳"
+    val s = (ms / 1000).coerceAtLeast(0).toInt()
+    return if (s < 60) stringResource(R.string.age_seconds, s) else stringResource(R.string.age_minutes, s / 60)
 }
 
 private fun hasFineLocation(c: Context) =

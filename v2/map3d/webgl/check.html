@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<!--
+  PC check of the 3D map without a phone: compiles and links the real GLSL ES 3.00 shaders in WebGL2 and draws
+  frames from the real buffers, matrices and draw lists. It mirrors the GL calls of MapRenderer.kt; everything
+  else (shaders, meshes, uniforms, level of detail) comes from the Kotlin code through scene.js.
+  How to run it: see README.md in this folder.
+  ?view=N draws view N; ?log shows only the compile and link results as text.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  canvas { position: absolute; left: 0; top: 0; }
+  pre { color: #ddd; font: 14px monospace; margin: 8px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas><canvas id="over"></canvas><pre id="log"></pre>
+<script src="scene.js"></script>
+<script>
+const S = window.MAP3D, q = new URLSearchParams(location.search);
+const logEl = document.getElementById('log');
+const say = s => { logEl.textContent += s + '\n'; };
+const bytes = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
+const f32 = b => new Float32Array(bytes(b).buffer), u32 = b => new Uint32Array(bytes(b).buffer), u16 = b => new Uint16Array(bytes(b).buffer);
+const view = S.views[+(q.get('view') || 0)];
+const cv = document.getElementById('gl');
+cv.width = view.width; cv.height = view.height;
+const gl = cv.getContext('webgl2', {antialias: true, depth: true, alpha: false, preserveDrawingBuffer: true});
+let failed = 0;
+function program(name) {
+  const [vs, fs] = S.shaders[name], p = gl.createProgram();
+  for (const [type, src, what] of [[gl.VERTEX_SHADER, vs, 'vertex'], [gl.FRAGMENT_SHADER, fs, 'fragment']]) {
+    const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    const ok = gl.getShaderParameter(s, gl.COMPILE_STATUS);
+    say(`${name} ${what}: ${ok ? 'compiled' : 'COMPILE FAILED ' + gl.getShaderInfoLog(s)}`);
+    if (!ok) failed++;
+    gl.attachShader(p, s);
+  }
+  gl.linkProgram(p);
+  const ok = gl.getProgramParameter(p, gl.LINK_STATUS);
+  say(`${name}: ${ok ? 'linked' : 'LINK FAILED ' + gl.getProgramInfoLog(p)}`);
+  if (!ok) failed++;
+  const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS), names = [];
+  for (let i = 0; i < n; i++) names.push(gl.getActiveUniform(p, i).name);
+  say(`  uniforms in use: ${names.join(', ')}`);
+  return p;
+}
+if (!gl) { say('NO WEBGL2'); failed++; }
+else {
+  say('renderer: ' + gl.getParameter(gl.VERSION) + ' / ' + gl.getParameter(gl.SHADING_LANGUAGE_VERSION) + ', samples ' + gl.getParameter(gl.SAMPLES));
+  const P = {}; for (const name in S.shaders) P[name] = program(name);
+  say(failed ? `RESULT: ${failed} FAILURES` : 'RESULT: all programs compiled and linked');
+  if (!q.has('log') && !failed) { logEl.style.display = 'none'; draw(P); }
+}
+function buffer(target, data) { const b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, data, gl.STATIC_DRAW); return b; }
+function attribs(stride, sizes) {
+  let off = 0;
+  sizes.forEach((n, i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, stride * 4, off); off += n * 4; });
+}
+function draw(P) {
+  const T = S.terrain, U = (p, n) => gl.getUniformLocation(p, n);
+  gl.viewport(0, 0, view.width, view.height);
+  gl.clearColor(S.clear[0], S.clear[1], S.clear[2], 1);
+  gl.depthMask(true);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.disable(gl.CULL_FACE);
+  // sky
+  gl.disable(gl.DEPTH_TEST); gl.depthMask(false); gl.disable(gl.BLEND);
+  gl.useProgram(P.sky); gl.uniform2f(U(P.sky, 'uViewport'), view.width, view.height);
+  gl.bindVertexArray(gl.createVertexArray()); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  // terrain
+  const tv = gl.createVertexArray(); gl.bindVertexArray(tv);
+  buffer(gl.ARRAY_BUFFER, bytes(T.grid)); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.UNSIGNED_BYTE, false, 4, 0);
+  buffer(gl.ARRAY_BUFFER, f32(T.z)); gl.enableVertexAttribArray(1);
+  buffer(gl.ELEMENT_ARRAY_BUFFER, u16(T.idx));
+  const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, T.texW, T.texH, 0, gl.RGBA, gl.FLOAT, f32(T.tex));
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true);
+  let p = P.terrain; gl.useProgram(p);
+  gl.uniformMatrix4fv(U(p, 'uVP'), false, view.vp); gl.uniform3fv(U(p, 'uEye'), view.eye); gl.uniform3fv(U(p, 'uSun'), view.sun);
+  gl.uniform4fv(U(p, 'uRegion'), T.region); gl.uniform4fv(U(p, 'uEdge'), T.edge); gl.uniform4fv(U(p, 'uFade'), view.fade);
+  gl.uniform2fv(U(p, 'uHeights'), T.heights); gl.uniform1i(U(p, 'uGround'), 0);
+  for (const [c, l, x0, y0, skirt] of view.draws) {
+    gl.uniform4f(U(p, 'uChunk'), x0, y0, T.step, skirt);
+    gl.vertexAttribPointer(1, 1, gl.FLOAT, false, 4, c * T.vertsPerChunk * 4);
+    gl.drawElements(gl.TRIANGLES, T.levelCount[l], gl.UNSIGNED_SHORT, T.levelOffset[l] * 2);
+  }
+  const lineUniforms = (p, last) => {
+    gl.useProgram(p); gl.uniformMatrix4fv(U(p, 'uVP'), false, view.vp); gl.uniform3fv(U(p, 'uEye'), view.eye);
+    gl.uniform4f(U(p, 'uView'), view.view[0], view.view[1], view.view[2], last);
+  };
+  // ribbons
+  if (!q.has('noribbons')) {
+    gl.bindVertexArray(gl.createVertexArray());
+    buffer(gl.ARRAY_BUFFER, f32(S.ribbons.v)); attribs(S.ribbons.floats, [3, 3, 4, 4]);
+    const ri = u32(S.ribbons.idx[view.ribbonLevel]); buffer(gl.ELEMENT_ARRAY_BUFFER, ri);
+    gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    lineUniforms(P.ribbon, 0); gl.drawElements(gl.TRIANGLES, ri.length, gl.UNSIGNED_INT, 0);
+  }
+  // stations
+  gl.bindVertexArray(gl.createVertexArray());
+  const sv = f32(S.stations.v); buffer(gl.ARRAY_BUFFER, sv); attribs(S.stations.floats, [3, 3, 3, 3]);
+  gl.depthMask(true); gl.disable(gl.BLEND);
+  lineUniforms(P.solid, S.stationGrow); gl.uniform3fv(U(P.solid, 'uSun'), view.sun);
+  gl.drawArrays(gl.TRIANGLES, 0, sv.length / S.stations.floats);
+  // cables
+  gl.bindVertexArray(gl.createVertexArray());
+  buffer(gl.ARRAY_BUFFER, f32(S.cables.v)); attribs(S.cables.floats, [3, 3, 3, 3]);
+  const ci = u32(S.cables.idx); buffer(gl.ELEMENT_ARRAY_BUFFER, ci);
+  gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  lineUniforms(P.cable, 0); gl.uniform2f(U(P.cable, 'uViewport'), view.width, view.height);
+  gl.drawElements(gl.TRIANGLES, ci.length, gl.UNSIGNED_INT, 0);
+  gl.depthMask(true);
+  const err = gl.getError(); if (err) { logEl.style.display = ''; say('GL ERROR ' + err); }
+  // the label layer, roughly as Map3D.kt draws it
+  const ov = document.getElementById('over'); ov.width = view.width; ov.height = view.height;
+  const c = ov.getContext('2d'), d = S.density;
+  if (!q.has('nolabels')) for (const l of view.labels) {
+    c.textAlign = 'center'; c.shadowColor = '#0A1120'; c.shadowBlur = 3 * d;
+    if (l.k === 'RUN') {
+      c.shadowBlur = 0; c.font = `bold ${11 * d}px sans-serif`;
+      const r = Math.max(9 * d, c.measureText(l.t).width / 2 + 4 * d);
+      c.fillStyle = '#fff'; c.beginPath(); c.arc(l.x, l.y, r + 1.5 * d, 0, 7); c.fill();
+      c.fillStyle = l.c; c.beginPath(); c.arc(l.x, l.y, r, 0, 7); c.fill();
+      c.fillStyle = '#fff'; c.fillText(l.t, l.x, l.y + 11 * d * 0.36);
+    } else {
+      const major = l.k === 'VILLAGE' || l.k === 'PEAK';
+      c.font = l.k === 'LIFT' ? `bold ${11.5 * d}px sans-serif` : major ? `bold ${14 * d}px sans-serif` : `${12 * d}px sans-serif`;
+      c.fillStyle = '#0A1120'; c.beginPath(); c.arc(l.x, l.y, 4.2 * d, 0, 7); c.fill();
+      c.fillStyle = l.c; c.beginPath(); c.arc(l.x, l.y, 3 * d, 0, 7); c.fill();
+      c.fillStyle = l.k === 'LIFT' ? '#FAB02E' : '#EAF0FA'; c.fillText(l.t, l.x, l.y - 8 * d);
+    }
+  }
+  document.title = 'drawn ' + view.name;
+}
+</script>
+</body>
+</html>

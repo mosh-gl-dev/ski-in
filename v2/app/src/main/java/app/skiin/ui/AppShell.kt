@@ -1,0 +1,168 @@
+package app.skiin.ui
+
+import android.provider.Settings
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import app.skiin.Prefs
+import app.skiin.R
+import app.skiin.core.Rules
+import app.skiin.onboard.PermissionsRoute
+import app.skiin.onboard.PrivacyScreen
+import app.skiin.onboard.SplashScreen
+import app.skiin.onboard.WelcomeScreen
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+/** Where a cold start leads (spec 01, "מסך עלייה"), from what is saved on the phone. No position is read for it. */
+object Boot {
+    /**
+     * The screens to start with, the last one on top. A first run that was cut short opens at the last step
+     * the user reached, with the steps before it under it, so that back works as if they had just walked there.
+     * The permission step is never reached without the saved consent of the privacy step.
+     */
+    fun route(onboardDone: Boolean, step: Int, privacyAccepted: Boolean): List<Dest> = when {
+        onboardDone -> listOf(Dest.Tabs)
+        step >= 3 && privacyAccepted -> listOf(Dest.Welcome, Dest.Privacy, Dest.Permissions)
+        step >= 2 -> listOf(Dest.Welcome, Dest.Privacy)
+        else -> listOf(Dest.Welcome)
+    }
+
+    /** "היה באתר לאחרונה": the home screen is the one of a resort inside this window. */
+    fun recentlyInResort(lastInResortMs: Long, nowMs: Long): Boolean =
+        lastInResortMs > 0 && nowMs - lastInResortMs < Rules.RECENT_RESORT_MS
+}
+
+/**
+ * The shell of the app: the splash screen while the saved state loads, then whatever [ShellState] says.
+ * It is the only place that knows which screen follows which.
+ */
+@Composable
+fun AppShell(state: ShellState, prefs: Prefs) {
+    if (!state.booted) {
+        Splash(state, prefs)
+        return
+    }
+    BackHandler(enabled = state.depth > 1 || (state.top == Dest.Tabs && state.tab != Tab.Home)) {
+        if (!state.back()) state.tab = Tab.Home
+    }
+    val soon: (Int) -> () -> Unit = { title -> { state.go(Dest.Soon(title)) } }
+    // every screen of the stack keeps its scroll position while another covers it, and loses it when it is closed
+    val holder = rememberSaveableStateHolder()
+    val seen = remember { HashSet<String>() }
+    val key = EntryKeys.of(state.depth, state.top)
+    SideEffect {
+        for (gone in EntryKeys.dead(seen, key)) {
+            holder.removeState(gone)
+            seen.remove(gone)
+        }
+        seen.add(key)
+    }
+    holder.SaveableStateProvider(key) {
+        when (val dest = state.top) {
+            null, Dest.Welcome -> WelcomeScreen(onNext = {
+                if (prefs.onboardStep < 2) prefs.onboardStep = 2
+                state.go(Dest.Privacy)
+            })
+            Dest.Privacy -> PrivacyScreen(
+                firstRun = true,
+                onBack = { state.back() },
+                onAccept = {
+                    if (prefs.privacyAcceptedMs == 0L) { // a second tap after coming back leaves the first consent as it is
+                        prefs.privacyAcceptedMs = System.currentTimeMillis()
+                        prefs.privacyTermsVersion = Rules.TERMS_VERSION
+                    }
+                    if (prefs.onboardStep < 3) prefs.onboardStep = 3
+                    state.go(Dest.Permissions)
+                },
+                onTerms = soon(R.string.privacy_terms),
+            )
+            Dest.Permissions -> PermissionsRoute(
+                prefs, firstRun = true, onBack = { state.back() },
+                onDone = {
+                    // the fourth step, "איפה אתה גולש בעיקר", is not built yet: the first run ends here
+                    prefs.onboardStep = Rules.ONBOARDING_STEPS
+                    prefs.onboardDone = true
+                    prefs.onboardDoneMs = System.currentTimeMillis()
+                    state.tab = Tab.Home
+                    state.start(Dest.Tabs)
+                },
+            )
+            Dest.Tabs -> TabsHost(state, prefs)
+            Dest.Settings -> SettingsRoute(state, prefs)
+            Dest.PrivacyAgain -> PrivacyScreen(firstRun = false, onBack = { state.back() }, onAccept = {}, onTerms = soon(R.string.privacy_terms))
+            Dest.PermissionsAgain -> PermissionsRoute(prefs, firstRun = false, onBack = { state.back() }, onDone = { state.back() })
+            Dest.DevRecord -> DevFrame(stringResource(R.string.rec_title), { state.back() }) { RecordScreen() }
+            Dest.DevMap -> DevFrame(stringResource(R.string.tab_map), { state.back() }) { MountainMapRoute(state) }
+            Dest.DevDay -> DayRoute(state)
+            Dest.NavPlan -> NavPlanRoute(state)
+            is Dest.NavPick -> NavPickRoute(state, dest.start)
+            is Dest.Soon -> SoonScreen(stringResource(dest.title)) { state.back() }
+        }
+    }
+}
+
+/**
+ * Shows the splash screen while the saved settings are read, then routes. A load shorter than
+ * [Rules.SPLASH_PROGRESS_AFTER_MS] shows no progress bar, and nothing is delayed on purpose.
+ */
+@Composable
+private fun Splash(state: ShellState, prefs: Prefs) {
+    val context = LocalContext.current
+    var progress by remember { mutableStateOf<Float?>(null) }
+    var failed by remember { mutableStateOf(false) }
+    var attempt by remember { mutableIntStateOf(0) }
+    val motion = remember {
+        try { Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) != 0f } catch (_: Throwable) { true }
+    }
+    LaunchedEffect(attempt) {
+        failed = false
+        val bar = launch {
+            delay(Rules.SPLASH_PROGRESS_AFTER_MS)
+            progress = 0f
+        }
+        try {
+            val route = withContext(Dispatchers.IO) { Boot.route(prefs.onboardDone, prefs.onboardStep, prefs.privacyAcceptedMs > 0) }
+            bar.cancel()
+            state.tab = Tab.Home
+            state.start(*route.toTypedArray())
+            state.booted = true
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Throwable) {
+            bar.cancel()
+            failed = true
+        }
+    }
+    SplashScreen(progress, failed, motion, onRetry = { attempt++ })
+}
+
+/** A development screen inside the shell: a top bar with back, and the old screen under it as it is. */
+@Composable
+private fun DevFrame(title: String, onBack: () -> Unit, content: @Composable () -> Unit) {
+    val bars = LocalBars.current
+    Column(Modifier.fillMaxSize().background(Ink.Bg).padding(top = bars.top + 8.dp, bottom = bars.bottom)) {
+        TopBar(title, onBack, Modifier.padding(horizontal = 16.dp))
+        Box(Modifier.weight(1f).fillMaxWidth()) { content() }
+    }
+}

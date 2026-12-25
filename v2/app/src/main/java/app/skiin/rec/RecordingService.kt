@@ -99,7 +99,7 @@ class RecordingService : Service() {
         running = true
         startedMs = System.currentTimeMillis()
         deviceId = Prefs(this).deviceId
-        val dir = File(getExternalFilesDir(null) ?: filesDir, "rec")
+        val dir = recDir(this)
         writer = RecWriter(dir) { t -> RecFormat.header(deviceId, t, BuildConfig.VERSION_NAME + " " + BuildConfig.BUILD_TIME) }
 
         val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
@@ -120,7 +120,7 @@ class RecordingService : Service() {
         }
         try {
             // coarse positions are kept too; they are never "usable" but they tell where the phone roughly was
-            lm.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, NETWORK_MS, 0f, netListener, Looper.getMainLooper())
+            lm.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, Rules.NETWORK_FIX_MS, 0f, netListener, Looper.getMainLooper())
         } catch (t: Throwable) {
             event("NETWORK_REQUEST_FAILED", t.toString())
         }
@@ -344,8 +344,10 @@ class RecordingService : Service() {
     companion object {
         private const val CHANNEL = "recording"
         private const val NOTIF_ID = 1
-        private const val NETWORK_MS = 30_000L
         const val ACTION_STOP = "app.skiin.rec.STOP"
+
+        /** Where the day files are written: one text file per local day. */
+        fun recDir(context: Context): File = File(context.getExternalFilesDir(null) ?: context.filesDir, "rec")
 
         fun start(context: Context) {
             context.startForegroundService(Intent(context, RecordingService::class.java))
