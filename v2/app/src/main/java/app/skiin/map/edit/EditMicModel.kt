@@ -115,8 +115,6 @@ class EditMicModel(
     @Volatile private var seenBaseHash: String? = null
     /** (base hash, layer hash) of the last doc handed to [onDoc]; null = none handed yet. */
     @Volatile private var emitted: Pair<String, String>? = null
-    /** Clock times at which the folded doc is handed over again even when it did not change. */
-    private val reemitAt = ArrayList<Long>()
     /** True once the rules, the doc and the layer are read. */
     private var ready = false
     /** Why the edit is off (the disabled button comes back after the reason was shown). */
@@ -176,11 +174,7 @@ class EditMicModel(
         }
         ready = true
         if (ui == MicUi.Loading) ui = MicUi.Idle
-        if (emitIfChanged(force = false)) {
-            val now = clock()
-            reemitAt.clear()
-            EditConst.START_REEMIT_MS.forEach { reemitAt.add(now + it) }
-        }
+        emitIfChanged(force = false)
         pendingSay?.let { (w, sel) ->
             pendingSay = null
             say(w, sel)
@@ -214,12 +208,10 @@ class EditMicModel(
                 sayToken++
                 ui = MicUi.Message(EditTexts.BASE_CHANGED, tone = MicTone.Warn, retry = true)
             }
-            reemitAt.add(clock() + EditConst.REEMIT_MS)
         }
-        val now = clock()
-        val force = reemitAt.any { now >= it }
-        if (force) reemitAt.removeAll { now >= it }
-        emitIfChanged(force)
+        // MapStore.load folds the personal layer itself (EditFold.apply), so its own reloads keep the edits:
+        // the doc is handed over only when the base or the layer really changed.
+        emitIfChanged(force = false)
     }
 
     private fun off(reasonHe: String) {

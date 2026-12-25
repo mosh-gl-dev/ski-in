@@ -12,7 +12,7 @@ object EditConst {
 
     // ---------------------------------------------------------------- files
 
-    /** Assets of the edit rules (the other session ships them). Only rules.json is required. */
+    /** Assets of the edit rules (v2/app/src/main/assets/edit). Only rules.json is required. */
     const val ASSET_RULES = "edit/rules.json"
     const val ASSET_OPS_SCHEMA = "edit/ops_schema.json"
     const val ASSET_BATCH_SCHEMA = "edit/batch_schema.json"
@@ -35,16 +35,6 @@ object EditConst {
     const val UNDO_WINDOW_MS = 10_000L
     /** How often the base doc and the personal file are checked for a change (by content). */
     const val WATCH_MS = 1_500L
-    /**
-     * After the base doc changed, the folded doc is handed over a second time this long later: MapStore reloads the
-     * pushed file on its own (every 0.7 s) and could otherwise draw it without the personal edits.
-     */
-    const val REEMIT_MS = 2_000L
-    /**
-     * After start, when the personal layer has edits, the folded doc is handed over again at these delays: on a
-     * cold start MapStore's own first load (KeepMapLoaded) may land after EditMic's and draw the plain doc.
-     */
-    val START_REEMIT_MS = listOf(2_500L, 7_000L)
     /** A recognizer that comes back cancelled sooner than this never listened (shown as [EditTexts.SPEECH_DEAD]). */
     const val SPEECH_DEAD_MS = 1_200L
     /** Speech recognition language (RecognizerIntent.EXTRA_LANGUAGE). */

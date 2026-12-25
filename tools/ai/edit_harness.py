@@ -67,7 +67,7 @@ OPS (dense form: every field present; unused = 'none', '' or 0)
 - At most 10 ops. Put the user's words for each op in its 'because'.
 
 REPLY
-- reply_he: one short Hebrew sentence saying what changed (or why nothing changed). focus: the ids (or tmp names) you touched.
+- reply_he: one short Hebrew sentence saying what WILL change, in future tense ("אשנה את השם של B3 ל-Idjoch Express."), because the user sees it on a card and approves it before anything is applied; or why nothing will change. focus: the ids (or tmp names) you touched.
 - If a VALIDATOR message comes back with error codes, fix the ops and answer again with the same schema, or ask."""
 
 
