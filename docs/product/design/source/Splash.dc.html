@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>מסך טעינה</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#5CC6FA;text-decoration:none}a:hover{color:#CFEBFF}
+button{font-family:inherit;cursor:pointer}
+@keyframes skiinLift{0%{transform:translate(4.6px,19px);opacity:0}14%{opacity:1}86%{opacity:1}100%{transform:translate(-4.6px,-19px);opacity:0}}
+@media (prefers-reduced-motion: reduce){.pulse{animation:none!important}}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #0A1120; color: #EAF0FA; font-family: Heebo, 'Noto Sans Hebrew', Arial, sans-serif; padding: 216px 24px 72px; display: flex; flex-direction: column; align-items: center; gap: 32px">
+
+  <!-- night sky ground -->
+  <svg width="390" height="844" viewBox="0 0 390 844" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block">
+    <defs>
+      <linearGradient id="spSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F1B36"/><stop offset=".55" stop-color="#16284C"/><stop offset="1" stop-color="#1C3A66"/></linearGradient>
+    </defs>
+    <rect width="390" height="844" fill="url(#spSky)"/>
+    <g fill="#FFFFFF" fill-opacity=".55">
+      <circle cx="48" cy="86" r="1.2"/><circle cx="112" cy="58" r=".9"/><circle cx="170" cy="118" r="1"/><circle cx="236" cy="72" r="1.3"/><circle cx="302" cy="104" r=".9"/><circle cx="348" cy="64" r="1.1"/>
+      <circle cx="30" cy="212" r=".9"/><circle cx="70" cy="150" r="1"/><circle cx="330" cy="176" r="1.2"/><circle cx="362" cy="268" r=".9"/><circle cx="24" cy="330" r="1"/><circle cx="356" cy="392" r=".8"/><circle cx="44" cy="448" r=".8"/>
+    </g>
+  </svg>
+
+  <!-- the mark -->
+  <div style="position: relative; width: 208px; height: 208px; box-sizing: border-box; border-radius: 50%; overflow: hidden; flex: none; border: 1px solid #2C3B5E">
+    <svg width="206" height="206" viewBox="18 18 72 72" role="img" aria-label="סקי-אין: הר מושלג עם מסלולים ורכבל" style="display: block">
+      <defs>
+        <linearGradient id="spIcSky" gradientUnits="userSpaceOnUse" x1="0" y1="18" x2="0" y2="80"><stop offset="0" stop-color="#0D1833"/><stop offset=".6" stop-color="#183058"/><stop offset="1" stop-color="#24508A"/></linearGradient>
+        <linearGradient id="spIcSnow" gradientUnits="userSpaceOnUse" x1="42" y1="35" x2="62" y2="92"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9D6EE"/></linearGradient>
+      </defs>
+      <rect width="108" height="108" fill="url(#spIcSky)"/>
+      <g fill="#FFFFFF" fill-opacity=".6"><circle cx="72" cy="28" r=".8"/><circle cx="82" cy="38" r=".7"/><circle cx="30" cy="30" r=".7"/><circle cx="62" cy="25" r=".6"/></g>
+      <path d="M4,78 L30,52 L37,59 L42,54 L62,78 Z M64,78 L84,59 L106,78 Z" fill="#2B4A7C"/>
+      <path d="M0,78 L22,78 L49,35 L58,47 L66,39 L88,78 L108,78 L108,108 L0,108 Z" fill="url(#spIcSnow)"/>
+      <path d="M49,35 L58,47 L55,60 L62,78 L40,78 L46,56 Z" fill="#3E5E9A" fill-opacity=".22"/>
+      <path d="M47.2,44 C44.5,50 40,53 38.5,60 C37.2,66 34.2,70 33.5,75.8" fill="none" stroke="#DC2F38" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M66,45 C66,52.5 72.5,56 71.5,63.5 C70.7,69 74.8,71.5 76,75.8" fill="none" stroke="#226EDB" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M59.5,77 L50.2,38.8" fill="none" stroke="#FAB02E" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="50.2" cy="38.8" r="1.8" fill="#FAB02E"/><circle cx="59.5" cy="77" r="1.8" fill="#FAB02E"/>
+      <!-- the cabin: rests mid-line, travels up the lift when motion is allowed -->
+      <circle class="pulse" cx="54.85" cy="57.9" r="2.3" fill="#FFB84D" stroke="#3B2500" stroke-width=".7" style="animation: skiinLift 2.8s ease-in-out infinite"/>
+    </svg>
+  </div>
+
+  <!-- wordmark and promise -->
+  <div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px">
+    <div style="font-size: 40px; font-weight: 900; line-height: 44px; letter-spacing: -0.4px">סקי-אין</div>
+    <div style="font-size: 16px; font-weight: 500; line-height: 24px; color: #CFEBFF">כל ההר, כל היום, בכיס שלך</div>
+  </div>
+
+  <div style="flex: 1"></div>
+
+  <!-- progress -->
+  <div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px">
+    <div role="progressbar" aria-label="טוען את ההר" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" style="width: 168px; height: 4px; border-radius: 2px; background: #2C3B5E; overflow: hidden; display: flex">
+      <div style="width: 60%; height: 4px; border-radius: 2px; background: #5CC6FA"></div>
+    </div>
+    <div style="font-size: 13px; line-height: 20px; color: #EAF0FA">טוען את ההר</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

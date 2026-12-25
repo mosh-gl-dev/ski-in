@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>מסך ראשי — בתוך אתר סקי</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#5CC6FA;text-decoration:none}a:hover{color:#CFEBFF}
+button{font-family:inherit;cursor:pointer}
+@keyframes skiinPulse{from{transform:scale(1);opacity:.55}to{transform:scale(2.6);opacity:0}}
+@media (prefers-reduced-motion: reduce){.pulse{animation:none!important}}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #0A1120; color: #EAF0FA; font-family: Heebo, 'Noto Sans Hebrew', Arial, sans-serif; padding: 52px 16px 0; display: flex; flex-direction: column; gap: 12px">
+
+  <!-- header -->
+  <div style="display: flex; align-items: center; justify-content: space-between; height: 44px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <svg width="34" height="34" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#123A5B"/><path d="M5.5,22 L12.5,9.5 L15.6,14.6 L18,11.4 L24.5,22 Z" fill="#EAF0FA"/><path d="M12.6,12.2 C11.4,15 14.6,16.6 13.2,19 C12.7,20 12.9,21 13.6,22" fill="none" stroke="#5CC6FA" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <div style="font-size: 22px; font-weight: 900; letter-spacing: -0.2px">סקי-אין</div>
+    </div>
+    <button aria-label="הדמות שלי" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #2C3B5E; background: #121B2E; color: #EAF0FA; display: flex; align-items: center; justify-content: center; padding: 0">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+    </button>
+  </div>
+
+  <!-- my group: always first when I am in one -->
+  <button style="height: 60px; border-radius: 18px; border: 1px solid #2C3B5E; background: #1A2640; color: #EAF0FA; display: flex; align-items: center; gap: 12px; padding: 0 12px; text-align: right">
+    <div dir="ltr" style="display: flex; flex: none">
+      <sc-for list="{{ crew }}" as="p" hint-placeholder-count="4">
+        <svg width="38" height="38" viewBox="0 0 38 38" role="img" aria-label="{{ p.name }}" style="margin-inline-start: {{ p.shift }}; border-radius: 50%; background: #0A1120; flex: none">
+          <circle cx="19" cy="19" r="17" fill="{{ p.jacket }}"/>
+          <circle cx="19" cy="18" r="10" fill="{{ p.skin }}"/>
+          <path d="M8.5 17a10.5 10.5 0 0 1 21 0z" fill="{{ p.helmet }}"/>
+          <rect x="10" y="15.5" width="18" height="6" rx="3" fill="#0A1120"/>
+          <rect x="12" y="17" width="14" height="3" rx="1.5" fill="{{ p.lens }}"/>
+        </svg>
+      </sc-for>
+    </div>
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0">
+      <div style="font-size: 15px; font-weight: 700">הקבוצה שלי · 4 על ההר</div>
+      <div style="font-size: 12.5px; color: #93A3BF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">דנה ברכבל · יואב ונועה במסעדה</div>
+    </div>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#93A3BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+  </button>
+
+  <!-- recording status -->
+  <div style="display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-radius: 20px; background: #12352A; color: #B9F5CF; font-size: 13.5px; font-weight: 500">
+    <div style="position: relative; width: 10px; height: 10px; flex: none">
+      <div class="pulse" style="position: absolute; inset: 0; border-radius: 50%; background: #4ADE80; animation: skiinPulse 1.8s ease-out infinite"></div>
+      <div style="position: absolute; inset: 0; border-radius: 50%; background: #4ADE80"></div>
+    </div>
+    <div style="flex: 1">מקליט את יום הגלישה · אפשר לנעול ולשים בכיס</div>
+  </div>
+
+  <!-- hero: to the mountain map -->
+  <div style="border-radius: 26px; overflow: hidden; background: #121B2E; border: 1px solid #1E2A45; display: flex; flex-direction: column">
+    <svg width="358" height="120" viewBox="0 0 360 148" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display: block">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F1B36"/><stop offset=".55" stop-color="#16284C"/><stop offset="1" stop-color="#1C3A66"/></linearGradient>
+        <radialGradient id="glow" cx="118" cy="80" r="150" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3E78C8" stop-opacity=".4"/><stop offset="1" stop-color="#3E78C8" stop-opacity="0"/></radialGradient>
+        <linearGradient id="snow" x1="60" y1="30" x2="150" y2="148" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C3D2EC"/></linearGradient>
+      </defs>
+      <rect width="360" height="148" fill="url(#sky)"/>
+      <ellipse cx="120" cy="74" rx="150" ry="110" fill="url(#glow)"/>
+      <path d="M-10,148 L48,92 L78,112 L118,70 L168,118 L205,96 L262,148 Z" fill="#27426F"/>
+      <path d="M-6,148 L92,30 L122,60 L150,40 L236,148 Z" fill="url(#snow)"/>
+      <path d="M92,30 L122,60 L112,96 L134,148 L60,148 L84,86 Z" fill="#3E5E9A" fill-opacity=".24"/>
+      <path d="M150,40 L236,148 L176,148 L160,100 Z" fill="#3E5E9A" fill-opacity=".2"/>
+      <path d="M95,40 C82,62 60,74 52,98 C46,116 30,126 22,146" fill="none" stroke="#DC2F38" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M150,48 C150,70 176,82 170,104 C166,122 184,132 190,148" fill="none" stroke="#226EDB" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M52,98 C76,104 98,110 118,146" fill="none" stroke="#226EDB" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M138,146 L98,36" fill="none" stroke="#FAB02E" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="96" cy="34" r="3" fill="#FAB02E"/><circle cx="138" cy="146" r="3" fill="#FAB02E"/>
+      <g fill="#FFFFFF" fill-opacity=".55"><circle cx="250" cy="14" r="1.1"/><circle cx="214" cy="22" r=".9"/><circle cx="334" cy="18" r="1.2"/><circle cx="300" cy="10" r=".8"/><circle cx="282" cy="40" r=".9"/></g>
+      <!-- me on the piste -->
+      <circle cx="170" cy="104" r="9" fill="#5CC6FA" fill-opacity=".3"/><circle cx="170" cy="104" r="4.5" fill="#5CC6FA" stroke="#FFFFFF" stroke-width="1.5"/>
+    </svg>
+    <div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <div style="font-size: 12.5px; font-weight: 500; color: #FFB84D">אתה נמצא עכשיו באתר</div>
+          <div style="font-size: 28px; font-weight: 900; line-height: 1.1">אישגל</div>
+        </div>
+      </div>
+      <button style="height: 64px; border-radius: 20px; border: 0; background: #5CC6FA; color: #032338; display: flex; align-items: center; justify-content: space-between; padding: 0 20px 0 10px; font-size: 22px; font-weight: 900">
+        <div style="display: flex; align-items: center; gap: 12px">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20 L9.5 8 L13 13.5 L15.5 10 L21 20 Z"/><path d="M9.6 11.5c-.8 2 1.6 3 .7 5"/></svg>
+          <div>למפת ההר</div>
+        </div>
+        <div style="width: 44px; height: 44px; border-radius: 50%; background: #032338; color: #5CC6FA; display: flex; align-items: center; justify-content: center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- globe: all ski regions -->
+  <button style="height: 76px; border-radius: 18px; border: 1px solid #1E2A45; background: #121B2E; color: #EAF0FA; display: flex; align-items: center; gap: 14px; padding: 0 14px; text-align: right">
+    <div style="width: 48px; height: 48px; border-radius: 50%; background: #123A5B; color: #5CC6FA; display: flex; align-items: center; justify-content: center; flex: none">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-2.7 2.6-4 5.6-4 9s1.3 6.4 4 9c2.7-2.6 4-5.6 4-9s-1.3-6.4-4-9"/></svg>
+    </div>
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+      <div style="font-size: 17px; font-weight: 700">הגלובוס</div>
+      <div style="font-size: 13px; color: #93A3BF">כל אתרי הסקי בעולם · בחירת אזור וצפייה במפות</div>
+    </div>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#93A3BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+  </button>
+
+  <!-- today -->
+  <div style="border-radius: 18px; border: 1px solid #1E2A45; background: #121B2E; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <div style="font-size: 15px; font-weight: 700">היום על ההר</div>
+      <a href="Day.dc.html" style="font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 4px; min-height: 24px">ציר הזמן של היום
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      </a>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <div style="display: flex; flex-direction: column"><div style="font-size: 26px; font-weight: 900; line-height: 1.1">9</div><div style="font-size: 12.5px; color: #93A3BF">ירידות</div></div>
+      <div style="display: flex; flex-direction: column"><div style="font-size: 26px; font-weight: 900; line-height: 1.1">31.4</div><div style="font-size: 12.5px; color: #93A3BF">ק״מ גלישה</div></div>
+      <div style="display: flex; flex-direction: column"><div style="font-size: 26px; font-weight: 900; line-height: 1.1">6,120</div><div style="font-size: 12.5px; color: #93A3BF">מ׳ ירידה</div></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <div dir="ltr" role="img" aria-label="ציר הזמן של היום: רכבלים, ירידות ומנוחה" style="display: flex; gap: 2px; height: 12px; border-radius: 6px; overflow: hidden">
+        <sc-for list="{{ segs }}" as="s" hint-placeholder-count="12"><div style="flex-grow: {{ s.w }}; flex-basis: 0; background: {{ s.c }}"></div></sc-for>
+      </div>
+      <div dir="ltr" style="display: flex; justify-content: space-between; font-size: 11.5px; color: #93A3BF"><div>08:50</div><div>11:00</div><div>13:00</div><div>עכשיו</div></div>
+    </div>
+  </div>
+
+  <!-- bottom navigation -->
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 80px; background: #0C1424; border-top: 1px solid #1E2A45; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0 4px 12px; box-sizing: border-box">
+    <a href="Main.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #5CC6FA; font-size: 11.5px; font-weight: 700">
+      <div style="width: 52px; height: 30px; border-radius: 15px; background: #123A5B; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20 L9.5 8 L13 13.5 L15.5 10 L21 20 Z"/></svg></div>
+      <div>בית</div>
+    </a>
+    <a href="History.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #93A3BF; font-size: 11.5px; font-weight: 500">
+      <div style="width: 52px; height: 30px; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v4h4M12 7.5V12l3 2"/></svg></div>
+      <div>חופשות</div>
+    </a>
+    <a href="Stats.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #93A3BF; font-size: 11.5px; font-weight: 500">
+      <div style="width: 52px; height: 30px; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg></div>
+      <div>סטטיסטיקות</div>
+    </a>
+    <a href="Partner.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #FFB84D; font-size: 11.5px; font-weight: 700">
+      <div style="width: 52px; height: 30px; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.3 6L12 16.4 6.6 19.4l1.3-6L3.4 9.3l6-.7z"/></svg></div>
+      <div>שותפים</div>
+    </a>
+    <a href="More.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #93A3BF; font-size: 11.5px; font-weight: 500">
+      <div style="width: 52px; height: 30px; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></div>
+      <div>עוד</div>
+    </a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var L = '#FFB84D', R = '#5CC6FA', P = '#33466B';
+    var raw = [[L,9],[R,7],[L,8],[R,10],[P,6],[L,10],[R,12],[L,7],[R,6],[P,22],[L,9],[R,11],[L,8],[R,9],[L,6]];
+    var crew = [
+      { name: 'אני', jacket: '#226EDB', helmet: '#EAF0FA', skin: '#E8B58F', lens: '#FFB84D', shift: '0px' },
+      { name: 'דנה', jacket: '#DC2F38', helmet: '#FFB84D', skin: '#F3CDAE', lens: '#5CC6FA', shift: '-10px' },
+      { name: 'יואב', jacket: '#2E9E6B', helmet: '#233253', skin: '#B97F57', lens: '#FF6B6B', shift: '-10px' },
+      { name: 'נועה', jacket: '#8B5CF6', helmet: '#F6A6C8', skin: '#F3CDAE', lens: '#4ADE80', shift: '-10px' }
+    ];
+    return { crew: crew, segs: raw.map(function (s) { return { c: s[0], w: s[1] }; }) };
+  }
+}
+</script>
+</body>
+</html>

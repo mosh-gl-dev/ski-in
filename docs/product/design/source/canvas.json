@@ -1,0 +1,322 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-25T12:00:00Z"
+ },
+ "title": "Ski-In — עיצוב האפליקציה",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Icon.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1200,
+   "h": 760,
+   "title": "1.1 · סמל האפליקציה"
+  },
+  "Splash.dc.html": {
+   "x": 1280,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "1.2 · מסך עלייה",
+   "radius": 28
+  },
+  "Welcome.dc.html": {
+   "x": 0,
+   "y": 1224,
+   "w": 390,
+   "h": 844,
+   "title": "2.1 · מה האפליקציה עושה",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "Privacy.dc.html": {
+   "x": 470,
+   "y": 1224,
+   "w": 390,
+   "h": 1160,
+   "title": "2.2 · מתי מקליטים ומתי לא",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "Permissions.dc.html": {
+   "x": 940,
+   "y": 1224,
+   "w": 390,
+   "h": 960,
+   "title": "2.3 · הרשאות",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "Main.dc.html": {
+   "x": 0,
+   "y": 2764,
+   "w": 390,
+   "h": 844,
+   "title": "3.1 · מסך ראשי — בתוך אתר סקי",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "HomeAway.dc.html": {
+   "x": 470,
+   "y": 2764,
+   "w": 390,
+   "h": 844,
+   "title": "3.2 · מסך ראשי — לא באתר",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "More.dc.html": {
+   "x": 940,
+   "y": 2764,
+   "w": 390,
+   "h": 844,
+   "title": "3.3 · עוד",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "Settings.dc.html": {
+   "x": 1410,
+   "y": 2764,
+   "w": 390,
+   "h": 1828,
+   "title": "3.4 · הגדרות",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "MapNav.dc.html": {
+   "x": 0,
+   "y": 4972,
+   "w": 390,
+   "h": 844,
+   "title": "4.1 · מפת ההר",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "NavPlan.dc.html": {
+   "x": 470,
+   "y": 4972,
+   "w": 390,
+   "h": 1120,
+   "title": "4.2 · תכנון מסלול",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "NavGo.dc.html": {
+   "x": 940,
+   "y": 4972,
+   "w": 390,
+   "h": 844,
+   "title": "4.3 · הנחיה בזמן גלישה",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "Group.dc.html": {
+   "x": 0,
+   "y": 6472,
+   "w": 390,
+   "h": 1000,
+   "title": "5.1 · הקבוצה שלי",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "Avatar.dc.html": {
+   "x": 470,
+   "y": 6472,
+   "w": 390,
+   "h": 1200,
+   "title": "5.2 · הדמות שלי",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "History.dc.html": {
+   "x": 0,
+   "y": 8032,
+   "w": 390,
+   "h": 844,
+   "title": "6.1 · החופשות שלי",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "Trip.dc.html": {
+   "x": 470,
+   "y": 8032,
+   "w": 390,
+   "h": 1580,
+   "title": "6.2 · עמוד חופשה",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "Day.dc.html": {
+   "x": 940,
+   "y": 8032,
+   "w": 390,
+   "h": 1300,
+   "title": "6.3 · ציר זמן של יום",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "Stats.dc.html": {
+   "x": 1410,
+   "y": 8032,
+   "w": 390,
+   "h": 1848,
+   "title": "6.4 · סטטיסטיקות",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "Sites.dc.html": {
+   "x": 0,
+   "y": 10260,
+   "w": 390,
+   "h": 844,
+   "title": "7.1 · רשימת אתרים",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "Site.dc.html": {
+   "x": 470,
+   "y": 10260,
+   "w": 390,
+   "h": 1860,
+   "title": "7.2 · מידע על אתר",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "Planner.dc.html": {
+   "x": 940,
+   "y": 10260,
+   "w": 390,
+   "h": 1760,
+   "title": "7.3 · תכנון טיול",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "Contribute.dc.html": {
+   "x": 1410,
+   "y": 10260,
+   "w": 390,
+   "h": 1000,
+   "title": "7.4 · הוספת מידע",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "Partner.dc.html": {
+   "x": 0,
+   "y": 12500,
+   "w": 390,
+   "h": 1500,
+   "title": "8.1 · הצגת התוכנית",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "PartnerSignup.dc.html": {
+   "x": 470,
+   "y": 12500,
+   "w": 390,
+   "h": 1000,
+   "title": "8.2 · הרשמה",
+   "radius": 28,
+   "is_interactive": true
+  },
+  "PartnerHome.dc.html": {
+   "x": 940,
+   "y": 12500,
+   "w": 390,
+   "h": 1372,
+   "title": "8.3 · לוח השותף",
+   "radius": 28,
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Icon.dc.html",
+  "Splash.dc.html",
+  "Welcome.dc.html",
+  "Privacy.dc.html",
+  "Permissions.dc.html",
+  "HomeAway.dc.html",
+  "More.dc.html",
+  "Settings.dc.html",
+  "MapNav.dc.html",
+  "NavPlan.dc.html",
+  "NavGo.dc.html",
+  "Group.dc.html",
+  "Avatar.dc.html",
+  "History.dc.html",
+  "Trip.dc.html",
+  "Day.dc.html",
+  "Stats.dc.html",
+  "Sites.dc.html",
+  "Site.dc.html",
+  "Planner.dc.html",
+  "Contribute.dc.html",
+  "Partner.dc.html",
+  "PartnerSignup.dc.html",
+  "PartnerHome.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -260,
+   "text": "1 · זהות",
+   "kind": "title1",
+   "maxW": 1800
+  },
+  "t2": {
+   "x": 0,
+   "y": 964,
+   "text": "2 · כניסה ראשונה",
+   "kind": "title1",
+   "maxW": 1800
+  },
+  "t3": {
+   "x": 0,
+   "y": 2504,
+   "text": "3 · בית",
+   "kind": "title1",
+   "maxW": 1800
+  },
+  "t4": {
+   "x": 0,
+   "y": 4712,
+   "text": "4 · מפה וניווט",
+   "kind": "title1",
+   "maxW": 1800
+  },
+  "t5": {
+   "x": 0,
+   "y": 6212,
+   "text": "5 · קבוצה ודמות",
+   "kind": "title1",
+   "maxW": 1800
+  },
+  "t6": {
+   "x": 0,
+   "y": 7772,
+   "text": "6 · הגלישות שלי",
+   "kind": "title1",
+   "maxW": 1800
+  },
+  "t7": {
+   "x": 0,
+   "y": 10000,
+   "text": "7 · אתרים ותכנון טיול",
+   "kind": "title1",
+   "maxW": 1800
+  },
+  "t8": {
+   "x": 0,
+   "y": 12240,
+   "text": "8 · תוכנית השותפים",
+   "kind": "title1",
+   "maxW": 1800
+  }
+ },
+ "designSystems": []
+}

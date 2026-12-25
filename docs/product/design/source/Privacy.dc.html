@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>פרטיות — מתי מקליטים ומתי לא</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#5CC6FA;text-decoration:none}a:hover{color:#CFEBFF}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 1160px; box-sizing: border-box; position: relative; overflow: hidden; background: #0A1120; color: #EAF0FA; font-family: Heebo, 'Noto Sans Hebrew', Arial, sans-serif; padding: 52px 16px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px">
+
+  <div style="display: flex; flex-direction: column; gap: 16px">
+
+    <!-- top bar -->
+    <div style="display: flex; align-items: center; gap: 12px; height: 44px">
+      <a href="Welcome.dc.html" aria-label="חזרה" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #2C3B5E; background: #121B2E; color: #EAF0FA; display: flex; align-items: center; justify-content: center; flex: none; box-sizing: border-box">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <div style="font-size: 20px; font-weight: 800">מתי אנחנו מקליטים, ומתי לא</div>
+    </div>
+
+    <!-- the promise -->
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <div style="font-size: 13px; font-weight: 700; color: #5CC6FA">ההבטחה שלנו</div>
+      <div style="font-size: 28px; font-weight: 900; line-height: 1.2; letter-spacing: -0.3px">אנחנו לא עוקבים אחריך מחוץ לאתרי סקי</div>
+    </div>
+
+    <!-- diagram: the 100 km ring -->
+    <div style="border-radius: 18px; overflow: hidden; border: 1px solid #1E2A45; background: #121B2E; display: flex; flex-direction: column">
+      <div role="img" aria-label="תרשים: אתר סקי במרכז וסביבו טבעת של 100 ק״מ. בתוך הטבעת האפליקציה מקליטה, מחוץ לה היא ישנה" style="position: relative; height: 190px">
+        <svg width="100%" height="190" viewBox="0 0 356 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display: block">
+          <defs>
+            <linearGradient id="prvSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F1B36"/><stop offset=".55" stop-color="#16284C"/><stop offset="1" stop-color="#1C3A66"/></linearGradient>
+          </defs>
+          <rect width="356" height="190" fill="url(#prvSky)"/>
+          <g fill="#FFFFFF" fill-opacity=".5"><circle cx="24" cy="26" r="1.2"/><circle cx="70" cy="150" r="1"/><circle cx="88" cy="40" r="1"/><circle cx="30" cy="166" r="1.1"/><circle cx="318" cy="30" r="1.2"/><circle cx="276" cy="158" r="1"/><circle cx="336" cy="150" r="1.1"/><circle cx="270" cy="22" r="1"/></g>
+          <circle cx="178" cy="100" r="74" fill="#12352A" stroke="#4ADE80" stroke-width="2"/>
+          <path d="M178 40 V74" fill="none" stroke="#4ADE80" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 6"/>
+          <g transform="translate(154,76) scale(1.6)">
+            <circle cx="15" cy="15" r="15" fill="#123A5B"/>
+            <path d="M5.5,22 L12.5,9.5 L15.6,14.6 L18,11.4 L24.5,22 Z" fill="#EAF0FA"/>
+            <path d="M12.6,12.2 C11.4,15 14.6,16.6 13.2,19 C12.7,20 12.9,21 13.6,22" fill="none" stroke="#5CC6FA" stroke-width="1.8" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <!-- ring label -->
+        <div style="position: absolute; left: 0; right: 0; top: 14px; display: flex; justify-content: center">
+          <div style="height: 26px; padding: 0 12px; border-radius: 13px; background: #0A1120; border: 1px solid #4ADE80; color: #EAF0FA; font-size: 13px; font-weight: 800; display: flex; align-items: center; box-sizing: border-box">100 ק״מ</div>
+        </div>
+        <!-- inside the ring -->
+        <div style="position: absolute; left: 0; right: 0; top: 130px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 700; color: #B9F5CF">
+          <div style="width: 8px; height: 8px; border-radius: 50%; background: #4ADE80"></div>
+          <div>כאן מקליטה</div>
+        </div>
+        <!-- outside the ring, both sides -->
+        <div style="position: absolute; right: 0; top: 74px; width: 104px; display: flex; flex-direction: column; align-items: center; gap: 4px; color: #CFEBFF; font-size: 13px; font-weight: 700">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.500 10.5z"/></svg>
+          <div>כאן ישנה</div>
+        </div>
+        <div style="position: absolute; left: 0; top: 74px; width: 104px; display: flex; flex-direction: column; align-items: center; gap: 4px; color: #CFEBFF; font-size: 13px; font-weight: 700">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.500 10.5z"/></svg>
+          <div>כאן ישנה</div>
+        </div>
+      </div>
+      <div style="padding: 10px 16px 12px; font-size: 13px; line-height: 1.5; color: #93A3BF; text-align: center">הטבעת כוללת גם את המלון ואת העמק שמסביב לאתר.</div>
+    </div>
+
+    <!-- the four steps -->
+    <div style="border-radius: 18px; border: 1px solid #1E2A45; background: #121B2E; padding: 16px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; align-items: flex-start; gap: 12px">
+        <div style="width: 28px; height: 28px; border-radius: 50%; background: #1A2640; font-size: 13.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex: none">1</div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px">
+            <div style="font-size: 14.5px; font-weight: 700; min-width: 0">יותר מ-100 ק״מ מכל אתר</div>
+            <div style="height: 24px; padding: 0 10px; border-radius: 12px; background: #233253; color: #EAF0FA; font-size: 12px; font-weight: 700; display: flex; align-items: center; white-space: nowrap; flex: none">ישנה</div>
+          </div>
+          <div style="font-size: 13.5px; line-height: 1.5; color: #93A3BF">לא בודקת מיקום ולא שומרת שום דבר.</div>
+        </div>
+      </div>
+      <div style="display: flex; align-items: flex-start; gap: 12px">
+        <div style="width: 28px; height: 28px; border-radius: 50%; background: #1A2640; font-size: 13.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex: none">2</div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px">
+            <div style="font-size: 14.5px; font-weight: 700; min-width: 0">בטווח 100 ק״מ מאתר</div>
+            <div style="height: 24px; padding: 0 10px; border-radius: 12px; background: #123A5B; color: #CFEBFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; white-space: nowrap; flex: none">בודקת הגעה בלבד</div>
+          </div>
+          <div style="font-size: 13.5px; line-height: 1.5; color: #93A3BF">בדיקה קלה ברקע, רק כדי לשים לב שהגעת לאתר. שום מסלול לא נשמר.</div>
+        </div>
+      </div>
+      <div style="display: flex; align-items: flex-start; gap: 12px">
+        <div style="width: 28px; height: 28px; border-radius: 50%; background: #12352A; color: #B9F5CF; font-size: 13.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex: none">3</div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px">
+            <div style="font-size: 14.5px; font-weight: 700; min-width: 0">הגעת לאתר ופתחת פעם אחת</div>
+            <div style="height: 24px; padding: 0 10px; border-radius: 12px; background: #12352A; color: #B9F5CF; font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 6px; white-space: nowrap; flex: none">
+              <div style="width: 7px; height: 7px; border-radius: 50%; background: #4ADE80"></div>
+              <div>מקליטה</div>
+            </div>
+          </div>
+          <div style="font-size: 13.5px; line-height: 1.5; color: #93A3BF">ההקלטה מתחילה לבד וממשיכה גם כשהמסך כבוי והטלפון בכיס, כל עוד אתה בטווח 100 ק״מ מהאתר. אין צורך לפתוח את האפליקציה שוב.</div>
+        </div>
+      </div>
+      <div style="display: flex; align-items: flex-start; gap: 12px">
+        <div style="width: 28px; height: 28px; border-radius: 50%; background: #1A2640; font-size: 13.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex: none">4</div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px">
+            <div style="font-size: 14.5px; font-weight: 700; min-width: 0">התרחקת יותר מ-100 ק״מ</div>
+            <div style="height: 24px; padding: 0 10px; border-radius: 12px; background: #233253; color: #EAF0FA; font-size: 12px; font-weight: 700; display: flex; align-items: center; white-space: nowrap; flex: none">נעצרת לבד</div>
+          </div>
+          <div style="font-size: 13.5px; line-height: 1.5; color: #93A3BF">ההקלטה נעצרת בלי שתצטרך לעשות דבר.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- assurances -->
+    <div style="display: flex; flex-direction: column; gap: 10px; padding: 0 4px">
+      <div style="display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.5">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.4c2.1.8 3.5 2.8 3.5 5.6"/></svg>
+        <div style="flex: 1; min-width: 0">הקבוצה רואה אותך רק כשאתה באתר סקי.</div>
+      </div>
+      <div style="display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.5">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
+        <div style="flex: 1; min-width: 0">אפשר לעצור את ההקלטה בכל רגע.</div>
+      </div>
+      <div style="display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.5">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M3 3l18 18"/><path d="M10.6 6.200A9.8 9.8 0 0 1 12 6c5 0 8.5 4.500 9.500 6-.4.7-1.200 1.800-2.400 2.900M6.200 7.600C4.300 9 3 10.900 2.500 12c1 1.500 4.500 6 9.500 6 1.400 0 2.700-.3 3.800-.9"/><path d="M9.900 10a3 3 0 0 0 4.100 4.100"/></svg>
+        <div style="flex: 1; min-width: 0">לחיצה אחת על ״הסתר אותי עכשיו״ מסתירה אותך מהקבוצה.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- terms + progress + next -->
+  <div style="display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <a href="Settings.dc.html" style="min-height: 44px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px">תנאי השימוש ומדיניות הפרטיות</a>
+      <div role="img" aria-label="שלב 2 מתוך 3" style="display: flex; justify-content: center; gap: 8px; height: 8px">
+        <div style="width: 8px; height: 8px; border-radius: 4px; background: #2C3B5E"></div>
+        <div style="width: 24px; height: 8px; border-radius: 4px; background: #5CC6FA"></div>
+        <div style="width: 8px; height: 8px; border-radius: 4px; background: #2C3B5E"></div>
+      </div>
+    </div>
+    <a href="Permissions.dc.html" style="height: 60px; border-radius: 20px; background: #5CC6FA; color: #032338; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 19px; font-weight: 900">
+      <div>הבנתי, ממשיכים</div>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1160}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
