@@ -6,10 +6,10 @@ in the repo root and is not changed by anything here. How this project is put to
 
 | Folder | What |
 |---|---|
-| `core` | Plain Kotlin, no Android: the rules and constants (`Rules.kt`), the recording line format and its quality count, the reader of site map documents and of their height grid (`sitedoc`), the reader of a recorded day (`day`), route planning (`nav`), edit operations on a map document (`sitedoc/ops`). Tested on the PC. |
+| `core` | Plain Kotlin, no Android: the rules and constants (`Rules.kt`), the recording line format and its quality count, the reader of site map documents and of their height grid (`sitedoc`), the reader of a recorded day (`day`), route planning and guidance along a route (`nav`), the site catalogue and the automatic recording state machine (`sites`), holidays and statistics (`trips`), edit operations on a map document (`sitedoc/ops`). Tested on the PC. |
 | `map3d` | The 3D mountain map: an Android library that draws a site document on its height grid with OpenGL ES 3.0. Its maths is tested on the PC. See [`map3d/README.md`](map3d/README.md). |
-| `app` | The Android app (Compose): the recording service and the screens. One package per subject (`rec`, `map`, `nav`, `onboard`, `home`, `settings`, `dev`); `ui` holds the theme, the shared parts and the wiring between them. |
-| `tools` | PC scripts: the quick map edit loop and copying recordings off a phone. |
+| `app` | The Android app (Compose): the recording service and the screens. One package per subject (`rec`, `sites`, `map`, `map/edit`, `nav`, `history`, `stats`, `data`, `onboard`, `home`, `settings`, `dev`); `ui` holds the theme, the shared parts and the wiring between them. |
+| `tools` | PC scripts: the quick map edit loop, copying recordings off a phone, and building the site catalogue asset (`build_site_catalog.py`). |
 
 ## Build and install
 
@@ -47,11 +47,34 @@ and back, show the whole site, and open route planning ("ניווט"). The heigh
 
 Route planning (also the "ניווט בהר" tile of More): pick a destination from the list of lifts and places, and
 a start if the recording has no position yet. The open card shows the whole way leg by leg; "הצג על המפה"
-draws it on both map views. Guidance while skiing is not built yet. A map file saved through the quick edit
+draws it on both map views. "התחל ניווט" opens guidance: the whole way on one screen, the current leg lit, a
+new way worked out when the skier leaves it, and a short Hebrew voice prompt before every change of leg (in the
+earphone if one is connected, else on the speaker; switch in Settings). It needs a running recording for the
+position. More > "פיתוח" > "הדמיית ניווט" runs a simulated skier along a way at 20x, also with a wrong turn.
+A map file saved through the quick edit
 loop replaces the document in the 3D view, in the view from above and in the route network alike.
 
 More > "פיתוח" > "יום מוקלט" lists the day files this app recorded and shows what the day reader finds in the
 one that is opened: the day's numbers, then every lift ride and every counted descent in order.
+
+## Holidays and statistics
+
+The bottom tabs "חופשות" and "סטטיסטיקות" read the Room database, which is built only from the day files and is
+rebuilt from them in the background. More > "פיתוח" > "ייבוא הקלטה מקובץ" takes a recording of the first app
+(`.csv` or `.csv.gz`) and adds its days as day files, skipping days that already have one.
+
+## Automatic recording
+
+Recording starts and stops by itself by the distance to the nearest site in `app/src/main/assets/sites`
+(3,452 sites). A light check runs on Android alarms every 15 minutes within 100 km of a site and every 6 hours
+farther away; nothing outside the 100 km range is written to disk. The catalogue is rebuilt with
+`python -I -X utf8 tools\build_site_catalog.py` from the first app's site files.
+
+## Editing the map by voice
+
+On the map, the microphone button takes a spoken request (a long press opens a keyboard). Until the server
+exists, the request goes to `tools/ai/edit_harness.py serve` on the PC through `adb reverse tcp:8787 tcp:8787`.
+The suggested changes appear on a card and are kept on the phone only after "אישור".
 
 ## Recording test
 
