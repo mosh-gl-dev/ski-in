@@ -77,7 +77,7 @@ class EditClientTest {
         // the server's res said lift:a1; the phone resolves the ops itself
         assertEquals("lift:b3", ((p.batch["res"] as List<*>)[0] as Map<*, *>)["id"])
         assertEquals(listOf("lift:b3"), p.diff["PROPS_REBUILD"])
-        assertEquals(listOf("B3 Idjochbahn תיסגר"), p.summaryHe)
+        assertEquals(listOf("B3 Idjochbahn ייסגר"), p.summaryHe)
         assertEquals("B3 נסגר.", r.messageHe)
         assertEquals("ai:claude-haiku-5-5", p.batch["via"])
 
@@ -162,6 +162,6 @@ class EditClientTest {
         val done = s.accept()
         assertTrue("$done", done is EditStep.Done)
         assertEquals(listOf("t-2"), s.layer.batches().map { it["batch"] })
-        assertEquals(listOf("A1 Silvrettabahn תיסגר"), (done as EditStep.Done).summaryHe)
+        assertEquals(listOf("A1 Silvrettabahn ייסגר"), (done as EditStep.Done).summaryHe)
     }
 }

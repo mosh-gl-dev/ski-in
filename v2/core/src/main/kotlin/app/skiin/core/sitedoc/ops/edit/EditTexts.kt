@@ -38,7 +38,7 @@ object EditTexts {
     // ---------------------------------------------------------------- the summary of a proposal
 
     /** Grammatical gender of the noun a kind is spoken of with (the verb agrees with it). */
-    fun feminine(kind: String?): Boolean = kind == "lift" || kind == "note"
+    fun feminine(kind: String?): Boolean = kind == "note"          // רכבל, מסלול, מקום: masculine; הערה: feminine
 
     val KIND_NOUN = mapOf(
         "lift" to "רכבל", "run" to "מסלול", "seg" to "קטע מסלול", "place" to "מקום", "prop" to "אובייקט",

@@ -108,7 +108,7 @@ class EditHarnessE2ETest {
 
         ids.add("smoke-s01_rename_b3")
         val p1 = applied(s, "s01_rename_b3")
-        assertEquals(listOf("B3 Idjochbahn תיקרא \"Idjoch Express\""), p1.summaryHe)
+        assertEquals(listOf("B3 Idjochbahn ייקרא \"Idjoch Express\""), p1.summaryHe)
         accept(s)
 
         ids.add("smoke-s02_recolour_b3")                        // the harness retried after a Hebrew colour word
@@ -117,11 +117,11 @@ class EditHarnessE2ETest {
         accept(s)
 
         ids.add("smoke-s09_close_a1")
-        assertEquals(listOf("A1 Silvrettabahn תיסגר"), applied(s, "s09_close_a1").summaryHe)
+        assertEquals(listOf("A1 Silvrettabahn ייסגר"), applied(s, "s09_close_a1").summaryHe)
         accept(s)
 
         ids.add("smoke-s06_delete_b10")
-        assertTrue(applied(s, "s06_delete_b10").summaryHe.single().endsWith("תימחק מהמפה"))
+        assertTrue(applied(s, "s06_delete_b10").summaryHe.single().endsWith("יימחק מהמפה"))
         accept(s)
 
         ids.add("smoke-s04_add_food_under_a1")

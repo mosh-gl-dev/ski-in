@@ -8,7 +8,7 @@ import kotlin.math.hypot
 
 /**
  * A short Hebrew account of what a proposal changes, from the documents before and after (not from the ops): one
- * line per changed object, named as the brief names it (`B3 Idjochbahn`), e.g. "B3 Idjochbahn תיסגר".
+ * line per changed object, named as the brief names it (`B3 Idjochbahn`), e.g. "B3 Idjochbahn ייסגר".
  * Objects come in the order the batch touched them, then any other changed id in diff order.
  */
 object EditSummary {

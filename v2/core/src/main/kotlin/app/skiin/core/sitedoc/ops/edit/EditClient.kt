@@ -43,7 +43,7 @@ class EditProposal(
     val batch: JMap,
     /** Ids by change class (DocOps.CLASSES). */
     val diff: Map<String, List<String>>,
-    /** One Hebrew line per change, e.g. "B3 Idjochbahn תיסגר". */
+    /** One Hebrew line per change, e.g. "B3 Idjochbahn ייסגר". */
     val summaryHe: List<String>,
     /** Ids to highlight (tmp names of the answer resolved to their u: ids). */
     val focus: List<String>,

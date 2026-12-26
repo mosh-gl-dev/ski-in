@@ -73,10 +73,10 @@ class EditMicShots {
         shoot(
             "8-proposal", MicUi.Proposal(
                 "תקרא לרכבל הזה Idjoch Express ותצבע אותו כחול", "שיניתי את השם והצבע של B3.",
-                listOf("B3 Idjochbahn תיקרא \"Idjoch Express\"", "B3 Idjochbahn: צבע כחול"),
+                listOf("B3 Idjochbahn ייקרא \"Idjoch Express\"", "B3 Idjochbahn: צבע כחול"),
             ),
         )
-        shoot("9-saved", MicUi.Saved("השינוי נשמר במפה שלך.", listOf("B3 Idjochbahn תיסגר"), emptyList()), undoOpen = true)
+        shoot("9-saved", MicUi.Saved("השינוי נשמר במפה שלך.", listOf("B3 Idjochbahn ייסגר"), emptyList()), undoOpen = true)
         shoot("10-idle-undo", MicUi.Idle, undoOpen = true)
         shoot(
             "11-unreachable",

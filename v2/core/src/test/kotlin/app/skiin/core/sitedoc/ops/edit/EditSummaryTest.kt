@@ -23,17 +23,17 @@ class EditSummaryTest {
 
     @Test
     fun closeOpenAndRemove() {
-        assertEquals(listOf("B3 Idjochbahn תיסגר"), summary(batch("p-1", setOp("lift:B3", "state" to "closed"))))
-        assertEquals(listOf("A1 Silvrettabahn תוסר"), summary(batch("p-1", setOp("lift:a1", "state" to "removed"))))
+        assertEquals(listOf("B3 Idjochbahn ייסגר"), summary(batch("p-1", setOp("lift:B3", "state" to "closed"))))
+        assertEquals(listOf("A1 Silvrettabahn יוסר"), summary(batch("p-1", setOp("lift:a1", "state" to "removed"))))
         val closed = ops.propose(base, emptyList(), emptyList(), batch("p-1", setOp("lift:b3", "state" to "closed")), ctx).batch!!
-        assertEquals(listOf("B3 Idjochbahn תיפתח"), summary(batch("p-2", setOp("lift:b3", "state" to "open")), listOf(closed)))
+        assertEquals(listOf("B3 Idjochbahn ייפתח"), summary(batch("p-2", setOp("lift:b3", "state" to "open")), listOf(closed)))
         assertEquals(listOf("1 Idalp - Mittelstation Silvrettabahn A1 ייסגר"), summary(batch("p-1", setOp("run:1", "state" to "closed"))))
     }
 
     @Test
     fun renameColourSeatsInOpOrder() {
         val s = summary(batch("p-1", setOp("lift:b3", "name" to "X", "colour" to "red", "seats" to 10L)))
-        assertEquals(listOf("B3 Idjochbahn תיקרא \"X\"", "B3 X: צבע אדום", "B3 X: 10 מקומות"), s)
+        assertEquals(listOf("B3 Idjochbahn ייקרא \"X\"", "B3 X: צבע אדום", "B3 X: 10 מקומות"), s)
         assertEquals(listOf("B3 Idjochbahn: צבע כחול"), summary(batch("p-1", setOp("lift:b3", "colour" to "blue"))))
         assertEquals(listOf("B3 Idjochbahn: צבע #123456"), summary(batch("p-1", setOp("lift:b3", "colour" to "#123456"))))
     }
@@ -43,10 +43,10 @@ class EditSummaryTest {
         val del = batch("p-1", linkedMapOf("op" to "delete", "id" to "lift:b10"))
         val sDel = summary(del)
         assertEquals(1, sDel.size)
-        assertTrue(sDel[0], sDel[0].endsWith("תימחק מהמפה") && sDel[0].startsWith("B10"))
+        assertTrue(sDel[0], sDel[0].endsWith("יימחק מהמפה") && sDel[0].startsWith("B10"))
         val stored = ops.propose(base, emptyList(), emptyList(), del, ctx).batch!!
         val sRes = summary(batch("p-2", linkedMapOf("op" to "restore", "id" to "lift:b10")), listOf(stored))
-        assertTrue(sRes[0], sRes[0].endsWith("תחזור למפה"))
+        assertTrue(sRes[0], sRes[0].endsWith("יחזור למפה"))
 
         val nudge = batch("p-1", linkedMapOf("op" to "nudge", "id" to "place:alpenhaus", "dir" to "west", "amount" to linkedMapOf("m" to 40L)))
         assertEquals(listOf("Alpenhaus יזוז 40 מ' מערבה"), summary(nudge))

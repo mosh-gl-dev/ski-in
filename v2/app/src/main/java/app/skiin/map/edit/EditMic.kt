@@ -104,6 +104,7 @@ fun EditMic(
     val lifecycle = LocalLifecycleOwner.current
     LaunchedEffect(model, lifecycle) { lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { model.run() } }
     BackHandler(enabled = model.backCloses) { model.dismiss() }
+    EditDebugHook(model)                                       // debug builds only: drive it from the PC over adb
 
     var launchedAt by rememberSaveable { mutableLongStateOf(0L) }
     val speech = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->

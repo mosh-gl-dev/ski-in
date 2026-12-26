@@ -124,7 +124,7 @@ class EditMicModelTest {
         onMain { m.say("הרכבל הזה סגור") }
         val p = waitUi(m, "a proposal") { it is MicUi.Proposal } as MicUi.Proposal
         assertEquals("B3 נסגר.", p.replyHe)
-        assertEquals(listOf("B3 Idjochbahn תיסגר"), p.summaryHe)
+        assertEquals(listOf("B3 Idjochbahn ייסגר"), p.summaryHe)
         // only site metres and ids went out
         val sent = DocJson.parseObj(server.requests.last())
         val ctx = sent["context"] as Map<String, Any?>
