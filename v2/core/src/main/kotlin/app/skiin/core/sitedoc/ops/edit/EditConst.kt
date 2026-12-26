@@ -18,6 +18,8 @@ object EditConst {
     const val SERVER_SUBMIT_PATH = "/v1/edit/submit"
     /** Spec 10 ("מרחק למשקל 2 בתשובה"): within this many metres of a run's entry or a lift's bottom station, a report weighs 2. */
     const val WEIGHT2_M = 50.0
+    /** Spec 10, rule 18: only the last 30 minutes of the measured track count toward weight 2. */
+    const val WEIGHT_WINDOW_MS = 30 * 60_000L
     const val HEALTH_PATH = "/health"
 
     const val CONNECT_TIMEOUT_MS = 3_000

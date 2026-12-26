@@ -1,6 +1,6 @@
 package app.skiin.core.sitedoc.ops.edit
 
-import kotlin.math.hypot
+import app.skiin.core.day.TrackPart
 import app.skiin.core.sitedoc.ops.DocCtx
 import app.skiin.core.sitedoc.ops.DocError
 import app.skiin.core.sitedoc.ops.DocHeights
@@ -202,7 +202,11 @@ class EditSession(
      * as it is now, with the context it was validated with.
      */
     @Synchronized
-    fun accept(): EditStep {
+    /**
+     * [track]: today's clean track on this site (never sent; only the weight is), see [EditWeight]. Empty = only
+     * where the phone was when the request was sent counts.
+     */
+    fun accept(track: List<TrackPart> = emptyList()): EditStep {
         val p = pendingProposal ?: return EditStep.NotDone(EditTexts.NO_PENDING)
         pendingProposal = null
         val layerNow = layer.batches()
@@ -214,7 +218,7 @@ class EditSession(
             return EditStep.NotDone(EditTexts.SAVE_FAILED, listOf(DocError("IO", null, e.toString())))
         }
         val summary = EditSummary.lines(ops, prop.prev, prop.effective!!, prop.diff!!, prop.batch)
-        val submit = p.serverBatch?.let { EditStep.Submit(it, weightOf(p.ctx.me, prop.effective!!, prop.diff!!)) }
+        val submit = p.serverBatch?.let { EditStep.Submit(it, EditWeight.of(touchedOf(prop.effective!!, prop.diff!!), p.ctx.me, track, clock())) }
         return EditStep.Done(current(), summary, EditTexts.ACCEPTED, submit)
     }
 
@@ -248,24 +252,21 @@ class EditSession(
     }
 
     /**
-     * Spec 10, rule 18: a report weighs 2 when the skier was at the place — within [EditConst.WEIGHT2_M] of a touched
-     * run's entry (the first point of its first section), a lift's bottom station, or a point object — else 1. Here
-     * "was at" is where the phone is when the request is sent (EditContext.me); null me = 1.
+     * Spec 10, rule 18 ([EditWeight]): each touched object with its anchor — a run's entry (the first point of its
+     * first section), a lift's bottom station, or a point object's place.
      */
-    private fun weightOf(me: Pt?, effective: Map<String, Any?>, diff: Map<String, List<String>>): Int {
-        if (me == null || !me.e.isFinite() || !me.n.isFinite()) return 1
-        @Suppress("UNCHECKED_CAST") val objs = effective["objects"] as? Map<String, Any?> ?: return 1
-        for (id in diff.values.flatten().toSet()) {
-            @Suppress("UNCHECKED_CAST") val o = objs[id] as? Map<String, Any?> ?: continue
+    private fun touchedOf(effective: Map<String, Any?>, diff: Map<String, List<String>>): List<EditWeight.Touched> {
+        @Suppress("UNCHECKED_CAST") val objs = effective["objects"] as? Map<String, Any?> ?: return emptyList()
+        return diff.values.flatten().toSet().mapNotNull { id ->
+            @Suppress("UNCHECKED_CAST") val o = objs[id] as? Map<String, Any?> ?: return@mapNotNull null
             val at = try {
                 when (o["kind"]) {
                     "run", "seg" -> ops.runPolys(o).firstOrNull()?.firstOrNull()
                     else -> ops.objPoint(o, heights, 0.0)                 // lift: t=0 of the uphill line = bottom station
                 }
-            } catch (_: Exception) { null } ?: continue
-            if (hypot(at.e - me.e, at.n - me.n) <= EditConst.WEIGHT2_M) return 2
+            } catch (_: Exception) { null }
+            EditWeight.Touched(id, at)
         }
-        return 1
     }
 
     companion object {

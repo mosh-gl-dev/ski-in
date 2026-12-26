@@ -93,6 +93,8 @@ fun EditMic(
     onDoc: (foldedDocJson: String) -> Unit,
     modifier: Modifier = Modifier,
     view: () -> EditView? = { null },
+    /** Today's clean track on this site (DayReader's DayStory.track); it raises a report's weight, and never leaves the phone. */
+    track: () -> List<app.skiin.core.day.TrackPart> = { emptyList() },
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -103,6 +105,7 @@ fun EditMic(
     SideEffect {
         model.focus = focus
         model.me = me
+        model.track = track
         model.view = view
         model.onDoc = onDoc
     }

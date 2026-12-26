@@ -114,6 +114,8 @@ class EditMicModel(
     /** Set by the composable on every composition (the latest lambdas of the screen). */
     var focus: () -> Pt? = { null }
     var me: () -> Pt? = { null }
+    /** Today's clean track on this site, for the weight of a report (spec 10, rule 18). Read off the UI thread; never sent. */
+    var track: () -> List<app.skiin.core.day.TrackPart> = { emptyList() }
     var view: () -> EditView? = { null }
     var onDoc: (String) -> Unit = {}
 
@@ -451,7 +453,7 @@ class EditMicModel(
         stepJob = scope.launch {
             lock.withLock {
                 val s = session ?: return@withLock
-                val step = try { withContext(io) { s.accept() } } catch (e: Exception) {
+                val step = try { withContext(io) { s.accept(runCatching { track() }.getOrDefault(emptyList())) } } catch (e: Exception) {
                     ui = MicUi.Message(EditTexts.FAILED, e.javaClass.simpleName, MicTone.Bad)
                     return@withLock
                 }
