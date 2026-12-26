@@ -64,6 +64,8 @@ object EditConst {
     val PHOTO_TYPES = setOf("image/jpeg", "image/png", "image/webp")
     /** Base64 characters at most (the server's limit; its body limit is 1.1 MB). */
     const val PHOTO_MAX_CHARS = 700_000
+    /** The Ski-In server's body limit (v2/server web.py MAX_BODY), less a margin for the HTTP framing. */
+    const val BODY_MAX = 1_090_000
     const val REQ_MAX = 300           // the Ski-In server takes 2-300 characters (v2/server README)
 
     /** context.py: finger candidates within this distance of a line (points use the same radius). */

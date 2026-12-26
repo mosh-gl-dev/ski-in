@@ -17,6 +17,15 @@ class EditPhotoTest {
     }
 
     @Test
+    fun saysWhetherItWasTakenNowOrPicked() {
+        val cam = EditRequest("s", 1, "x", ctx, "b1", photo = EditPhoto("image/jpeg", "QUJD")).json()
+        assertEquals("camera", (cam["context"] as Map<*, *>)["photo"])
+        val gal = EditRequest("s", 1, "x", ctx, "b1", photo = EditPhoto("image/jpeg", "QUJD", fromGallery = true)).json()
+        assertEquals("gallery", (gal["context"] as Map<*, *>)["photo"])
+        assertFalse((EditRequest("s", 1, "x", ctx, "b1").json()["context"] as Map<*, *>).containsKey("photo"))
+    }
+
+    @Test
     fun neverPrintsTheBytes() {
         val p = EditPhoto("image/jpeg", "SECRETBYTES")
         assertFalse(p.toString().contains("SECRET"))

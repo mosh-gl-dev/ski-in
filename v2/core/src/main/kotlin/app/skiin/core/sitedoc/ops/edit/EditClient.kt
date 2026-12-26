@@ -141,6 +141,7 @@ data class EditRequest(
 ) {
     fun json(): JMap {
         val ctx = context.requestJson()
+        photo?.let { ctx["photo"] = if (it.fromGallery) "gallery" else "camera" }
         if (sendFocusPoint) ctx["focus_point"] = focusPoint?.let { arrayListOf<Any?>(DocOps.rnd(it.e), DocOps.rnd(it.n)) }
         val m = linkedMapOf<String, Any?>(
             "site" to site, "base_rev" to baseRev, "context" to ctx, "say" to say,

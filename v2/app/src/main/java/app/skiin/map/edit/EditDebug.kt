@@ -42,7 +42,7 @@ internal fun EditDebugHook(model: EditMicModel) {
                     }
                     "photo" -> i.getStringExtra("file")?.let { path ->
                         val cr = c.applicationContext.contentResolver
-                        model.photo { EditPhotoPrep.fromUri(cr, android.net.Uri.fromFile(java.io.File(path))) }
+                        model.photo { EditPhotoPrep.fromUri(cr, android.net.Uri.fromFile(java.io.File(path)), fromGallery = i.getBooleanExtra("gallery", false)) }
                     }
                     "sendphoto" -> model.sendPhoto(
                         i.getStringExtra("say64")?.let { String(Base64.decode(it, Base64.DEFAULT), Charsets.UTF_8) } ?: "",

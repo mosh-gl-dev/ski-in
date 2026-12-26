@@ -4,6 +4,7 @@ import kotlin.math.hypot
 import app.skiin.core.sitedoc.ops.DocCtx
 import app.skiin.core.sitedoc.ops.DocError
 import app.skiin.core.sitedoc.ops.DocHeights
+import app.skiin.core.sitedoc.ops.DocJson
 import app.skiin.core.sitedoc.ops.DocOps
 import app.skiin.core.sitedoc.ops.FoldReport
 import app.skiin.core.sitedoc.ops.JMap
@@ -142,6 +143,11 @@ class EditSession(
                 val fp = EditContext.focusPoint(ops, current().effective, heights, lastFocus)
                 req = EditRequest(site, baseRev, say, c, newBatchId(), layer.batches(), focusPoint = fp, sendFocusPoint = true,
                     photo = photo)
+                // the photo and a long personal layer together could pass the server's body limit (413): say so here
+                if (photo != null && DocJson.stringify(req.json()).toByteArray(Charsets.UTF_8).size > EditConst.BODY_MAX) {
+                    inflight.compareAndSet(call, null)
+                    return EditResult.Noop(EditTexts.TOO_BIG)
+                }
             } catch (e: Exception) {
                 inflight.compareAndSet(call, null)
                 return EditResult.Invalid(listOf(DocError("PHONE", null, e.toString())))

@@ -219,7 +219,8 @@ class EditMicModel(
             lock.unlock()
         }
         if (baseChanged) {
-            if (ui is MicUi.Proposal || ui is MicUi.Thinking) {
+            // a photo being prepared does not depend on the doc: it goes on to its card
+            if (ui is MicUi.Proposal || (ui is MicUi.Thinking && photoJob?.isActive != true)) {
                 sayToken++
                 ui = MicUi.Message(EditTexts.BASE_CHANGED, tone = MicTone.Warn, retry = true)
             }

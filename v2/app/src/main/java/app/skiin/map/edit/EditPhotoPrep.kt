@@ -24,8 +24,12 @@ class PreparedPhoto(val photo: EditPhoto, val thumb: ImageBitmap?)
  * (its GPS position, time, camera) is not copied, so it never leaves the phone. Blocking: call it off the main thread.
  */
 internal object EditPhotoPrep {
-    fun fromUri(cr: ContentResolver, uri: Uri): PreparedPhoto? = try {
-        prepare(cr, uri)
+    fun fromUri(cr: ContentResolver, uri: Uri, fromGallery: Boolean): PreparedPhoto? =
+        fromStreams(fromGallery) { cr.openInputStream(uri) }
+
+    /** The same from any source that can be opened more than once ([open] = a fresh stream each time, or null). */
+    fun fromStreams(fromGallery: Boolean = false, open: () -> java.io.InputStream?): PreparedPhoto? = try {
+        prepare(fromGallery, open)
     } catch (e: Exception) {
         Log.w("EditMic", "photo: ${e.javaClass.simpleName}")
         null
@@ -34,31 +38,47 @@ internal object EditPhotoPrep {
         null
     }
 
-    private fun prepare(cr: ContentResolver, uri: Uri): PreparedPhoto? {
+    private fun prepare(fromGallery: Boolean, open: () -> java.io.InputStream?): PreparedPhoto? {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        cr.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) } ?: return null
+        // a bounds-only decode always returns null: the sizes it fills in tell whether the file is an image
+        (open() ?: return null).use { BitmapFactory.decodeStream(it, null, bounds) }
         val long = max(bounds.outWidth, bounds.outHeight)
-        if (long <= 0) return null
+        if (long <= 0) {
+            Log.w("EditMic", "photo: not an image (${bounds.outMimeType})")
+            return null
+        }
         var sample = 1
         while (long / (sample * 2) >= EditConst.PHOTO_LONG_EDGE) sample *= 2
-        val decoded = cr.openInputStream(uri)?.use {
+        val decoded = open()?.use {
             BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = sample })
-        } ?: return null
+        } ?: run {
+            Log.w("EditMic", "photo: ${bounds.outMimeType} ${bounds.outWidth}x${bounds.outHeight} did not decode")
+            return null
+        }
         val orientation = runCatching {
-            cr.openInputStream(uri)?.use { ExifInterface(it).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL) }
+            open()?.use { ExifInterface(it).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL) }
         }.getOrNull() ?: ExifInterface.ORIENTATION_NORMAL
-        var bmp = upright(scaled(decoded, EditConst.PHOTO_LONG_EDGE), orientation)
+        var bmp = opaque(upright(scaled(decoded, EditConst.PHOTO_LONG_EDGE), orientation))
         var quality = EditConst.PHOTO_QUALITY
         while (true) {
             val b64 = jpeg64(bmp, quality)
             if (b64.length <= EditConst.PHOTO_MAX_CHARS) {
                 val thumb = scaled(bmp, EditConst.THUMB_EDGE).asImageBitmap()
-                return PreparedPhoto(EditPhoto("image/jpeg", b64), thumb)
+                return PreparedPhoto(EditPhoto("image/jpeg", b64, fromGallery), thumb)
             }
             if (quality > EditConst.PHOTO_QUALITY_MIN) quality -= 12
             else bmp = scaled(bmp, (max(bmp.width, bmp.height) * 0.8).roundToInt())
             if (max(bmp.width, bmp.height) < EditConst.THUMB_EDGE) return null
         }
+    }
+
+    /** JPEG has no alpha: a transparent PNG / WebP goes on white, not on black. */
+    private fun opaque(b: Bitmap): Bitmap {
+        if (!b.hasAlpha()) return b
+        val o = Bitmap.createBitmap(b.width, b.height, Bitmap.Config.ARGB_8888)
+        o.eraseColor(android.graphics.Color.WHITE)
+        android.graphics.Canvas(o).drawBitmap(b, 0f, 0f, null)
+        return o
     }
 
     private fun jpeg64(b: Bitmap, quality: Int): String {

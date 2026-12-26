@@ -58,6 +58,7 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -143,7 +144,7 @@ fun EditMic(
     val shot = remember(context) { File(File(context.cacheDir, EditConst.PHOTO_DIR), EditConst.PHOTO_FILE) }
     val resolver = context.applicationContext.contentResolver
     val gallery = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri != null) model.photo { EditPhotoPrep.fromUri(resolver, uri) }
+        if (uri != null) model.photo { EditPhotoPrep.fromUri(resolver, uri, fromGallery = true) }
     }
     val pickPhoto = {
         try {
@@ -153,13 +154,30 @@ fun EditMic(
         }
     }
     val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
-        if (ok) model.photo {
-            try { EditPhotoPrep.fromUri(resolver, android.net.Uri.fromFile(shot)) } finally { shot.delete() }
-        } else shot.delete()
+        when {
+            // read once and delete at once (a camera app that ignored the output file leaves it empty: a clear failure)
+            ok && shot.length() > 0 -> model.photo {
+                try { EditPhotoPrep.fromUri(resolver, android.net.Uri.fromFile(shot), fromGallery = false) } finally { shot.delete() }
+            }
+            ok -> {
+                shot.delete()
+                model.photo { null }
+            }
+            else -> shot.delete()
+        }
+    }
+    // a shot left by a process death (camera open when Android killed the app) is never read: cleared on a fresh start
+    var cleared by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        if (!cleared) {
+            cleared = true
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { shot.parentFile?.listFiles()?.forEach { it.delete() } }
+        }
     }
     val takePhoto = {
         try {
             shot.parentFile?.mkdirs()
+            shot.delete()                                      // never an older shot as this one
             camera.launch(FileProvider.getUriForFile(context, context.packageName + EditConst.PHOTO_AUTHORITY_SUFFIX, shot))
         } catch (_: ActivityNotFoundException) {
             pickPhoto()                                        // no camera app: the gallery instead
