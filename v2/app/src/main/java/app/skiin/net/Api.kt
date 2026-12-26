@@ -103,8 +103,11 @@ object Api {
      * The group's event line: [onEvent] gets each event until the server ends the line, the group is gone or the
      * connection drops (then it throws [Fail] with [OFFLINE]). [stop] is asked between events.
      */
-    fun stream(ctx: Context, path: String, stop: () -> Boolean, onEvent: (String, JSONObject) -> Unit) {
-        val c = open(ctx, "GET", path, token(ctx), readMs = 25_000)
+    fun stream(
+        ctx: Context, path: String, stop: () -> Boolean, opened: (close: () -> Unit) -> Unit = {}, onEvent: (String, JSONObject) -> Unit,
+    ) {
+        val c = open(ctx, "GET", path, token(ctx), readMs = 50_000)   // the server pings every 20 s
+        opened { c.disconnect() }                                      // a blocked read ends at once, not at the next ping
         try {
             val code = c.responseCode
             if (code != 200) throw fail(c, code)

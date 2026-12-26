@@ -215,7 +215,7 @@ private fun HomeRoute(state: ShellState, prefs: Prefs, tabs: @Composable () -> U
     val resort = if (here) place.here else place.last
     // the group strip is live while home is open (spec 12, "מצב הקבוצה")
     val grp by GroupRepo.state.collectAsStateWithLifecycle()
-    LaunchedEffect(Unit) { GroupRepo.listen(context) }
+    app.skiin.group.HoldGroupLine()
     val data = homeData(prefs).let { if (resort.isEmpty()) it else it.copy(resort = resort) }.let { d ->
         val g = grp.group ?: return@let d
         val hidden = prefs.hideMe

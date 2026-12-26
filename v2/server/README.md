@@ -82,7 +82,7 @@ server keeps the last point of each member only, never a speed, and deletes it a
 | `voice` | `{id, from, t, ms}`: a new message; fetch it with `GET /v1/group/voice` |
 | `bye` | the account is no longer in this group; the line ends |
 
-A comment line `: ping` comes every 10 seconds. A dropped line is opened again by the phone; `snapshot` brings it
+A comment line `: ping` comes every 20 seconds (the phone gives up on a silent line after 50). A dropped line is opened again by the phone; `snapshot` brings it
 up to date.
 
 ### Walkie-talkie

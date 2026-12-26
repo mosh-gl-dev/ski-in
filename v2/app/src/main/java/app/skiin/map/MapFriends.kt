@@ -82,12 +82,5 @@ object FriendMarks {
  */
 @Composable
 fun KeepGroupLive() {
-    val context = LocalContext.current
-    val lifecycle = LocalLifecycleOwner.current.lifecycle
-    LaunchedEffect(lifecycle) {
-        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
-            // read on every return to the screen: a group joined meanwhile counts
-            if (Prefs(context).groupId.isNotEmpty()) GroupRepo.listen(context)
-        }
-    }
+    app.skiin.group.HoldGroupLine()
 }

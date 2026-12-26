@@ -13,7 +13,8 @@ from .hub import frame
 from .store import Err
 
 MAX_BODY = 1_100_000
-PING_S = 10                 # a ping on the event line; a member who left is cut off within this
+PING_S = 20                 # a ping on the event line (keeps it open through the network); a phone in a pocket holds
+                            # it open all day at a site, so not more often than this. A member who left is told at once
 
 
 class App:

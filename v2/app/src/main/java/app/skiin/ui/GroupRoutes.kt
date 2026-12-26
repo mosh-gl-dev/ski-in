@@ -16,7 +16,9 @@ import app.skiin.R
 import app.skiin.group.GroupActions
 import app.skiin.group.GroupRepo
 import app.skiin.group.GroupScreen
+import app.skiin.group.GroupLine
 import app.skiin.group.GroupView
+import app.skiin.group.HoldGroupLine
 import app.skiin.group.JoinAsk
 import app.skiin.group.MyNameAsk
 import app.skiin.group.MyPlace
@@ -42,11 +44,10 @@ fun GroupRoute(state: ShellState) {
     var askName by remember { mutableStateOf<(() -> Unit)?>(null) }
     var joining by remember { mutableStateOf<Triple<GroupView, Boolean, String?>?>(null) }
     var joinCode by remember { mutableStateOf("") }
-    var listenKey by remember { mutableLongStateOf(0L) }
     val generic = stringResource(R.string.grp_error)
     val offlineText = stringResource(R.string.grp_offline_first)
 
-    LaunchedEffect(listenKey) { GroupRepo.listen(context) }
+    HoldGroupLine(always = true)
     LaunchedEffect(Unit) {
         while (true) {
             delay(15_000)
@@ -77,7 +78,7 @@ fun GroupRoute(state: ShellState) {
         act = GroupActions(
             back = { state.back() },
             needName = { then -> if (ui.myName.isNotEmpty()) then() else askName = then },
-            create = { name -> run { GroupRepo.create(context, name); listenKey++ } },
+            create = { name -> run { GroupRepo.create(context, name); GroupLine.restart(context) } },
             haveCode = { code ->
                 run {
                     joinCode = code
@@ -100,7 +101,7 @@ fun GroupRoute(state: ShellState) {
             leave = { run { GroupRepo.leave(context) } },
             rename = { name -> run { GroupRepo.rename(context, name) } },
             remove = { id -> run { GroupRepo.remove(context, id) } },
-            retry = { listenKey++ },
+            retry = { GroupLine.restart(context) },
             removedSeen = { GroupRepo.seenRemoved() },
             showOnMap = { m ->
                 state.map.focusFriend = m.id
@@ -126,7 +127,7 @@ fun GroupRoute(state: ShellState) {
             joining = null
             run {
                 GroupRepo.join(context, joinCode)
-                listenKey++                              // a new group: a new event line
+                GroupLine.restart(context)               // a new group: a new event line
             }
         }, notNow = { joining = null })
     }

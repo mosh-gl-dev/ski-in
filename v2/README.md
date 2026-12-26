@@ -86,8 +86,9 @@ build calls `http://127.0.0.1:8080`, so on a test phone run the server on the PC
     adb -s <serial> reverse tcp:8080 tcp:8080
 
 Tap a friend whose position is shown for "הראה במפה" and "נווט אל". The walkie-talkie card is at the bottom of the
-screen: hold to talk, slide down to cancel. The positions and messages are sent only while a screen that needs
-them is open; with the screen off they wait for the next version.
+screen: hold to talk, slide down to cancel. The group line is open while a screen that shows the group is on
+screen, and while the recording runs at a site with the walkie-talkie on (so a message plays with the phone in a
+pocket). It closes 3 s after the last of them lets go.
 
 ## Recording test
 

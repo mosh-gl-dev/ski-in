@@ -36,9 +36,12 @@ object LiveSender {
     fun onFix(ctx: Context, f: Fix) {
         if (!f.usable) return
         trend.add(f.timeMs, f.alt, f.speed)
-        val site = Sites.catalog(ctx).siteAt(f.lat, f.lon) ?: return
-        val now = System.currentTimeMillis()
         val app = ctx.applicationContext
+        val site = Sites.catalog(ctx).siteAt(f.lat, f.lon)
+        // at a site the recording keeps the group line open, for the walkie-talkie with the screen off
+        GroupLine.recording(app, site != null)
+        if (site == null) return
+        val now = System.currentTimeMillis()
         if (now - presenceAt >= PRESENCE_EVERY_MS && submit { presence(app, site.id) }) presenceAt = now
         val p = Prefs(app)
         if (p.groupId.isEmpty() || p.hideMe) return

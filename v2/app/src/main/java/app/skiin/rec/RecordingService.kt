@@ -100,6 +100,7 @@ class RecordingService : Service() {
     }
 
     override fun onDestroy() {
+        app.skiin.group.GroupLine.recording(this, false)
         end("DESTROY")
         if (live === this) live = null
         super.onDestroy()

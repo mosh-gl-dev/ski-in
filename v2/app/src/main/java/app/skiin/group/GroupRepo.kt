@@ -7,6 +7,8 @@ import app.skiin.net.ints
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -130,8 +132,23 @@ object GroupRepo {
                     continue
                 }
                 val job = coroutineContext[Job]
-                io {
-                    Api.stream(ctx, "/v1/group/stream", stop = { job?.isActive != true }) { ev, d -> onEvent(ctx, ev, d) }
+                val close = java.util.concurrent.atomic.AtomicReference<() -> Unit>()
+                coroutineScope {
+                    // cancelled: the connection goes at once, instead of when the blocked read sees the next ping
+                    val watcher = launch {
+                        try {
+                            awaitCancellation()
+                        } finally {
+                            close.get()?.invoke()
+                        }
+                    }
+                    try {
+                        io {
+                            Api.stream(ctx, "/v1/group/stream", stop = { job?.isActive != true }, opened = { close.set(it) }) { ev, d -> onEvent(ctx, ev, d) }
+                        }
+                    } finally {
+                        watcher.cancel()
+                    }
                 }
                 wait = 2_000L
             } catch (e: CancellationException) {

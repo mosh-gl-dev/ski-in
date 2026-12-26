@@ -92,21 +92,23 @@ object Walkie {
     private fun lastFile(ctx: Context) = File(ctx.cacheDir, "walkie/last")
 
     /**
-     * Follows the group while the calling screen lives: the floor of others, a new message (fetched, and played when
-     * it may be), a change of group. Picks up a message that failed before the app was closed.
+     * Starts following the group, once per run of the app: the floor of others, a new message (fetched, and played
+     * when it may be), a change of group. Picks up a message that failed before the app was closed. The messages come
+     * only while someone holds the group line ([GroupLine]): a screen, or the recording at a site.
      */
-    suspend fun attach(context: Context) {
+    fun attach(context: Context) {
         val ctx = context.applicationContext
-        if (app == null) {
+        scope.launch {
+            if (app != null) return@launch
             app = ctx
             followingSince = System.currentTimeMillis()
             phone = WalkiePhone(ctx)
             recorder = WalkieRecorder(ctx)
             player = WalkiePlayer(ctx) { publish() }
             loadLast(ctx)
+            if (flow.value.talk == Talk.Idle && pendingFile(ctx).exists()) flow.value = flow.value.copy(talk = Talk.Failed)
+            GroupRepo.state.collect { onGroup(ctx, it) }
         }
-        if (flow.value.talk == Talk.Idle && pendingFile(ctx).exists()) flow.value = flow.value.copy(talk = Talk.Failed)
-        GroupRepo.state.collect { onGroup(ctx, it) }
     }
 
     // ---- the button
