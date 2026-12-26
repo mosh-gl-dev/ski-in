@@ -5,6 +5,7 @@ import android.util.Log
 import app.skiin.Prefs
 import app.skiin.core.rec.Fix
 import app.skiin.net.Api
+import app.skiin.site.SiteChannel
 import app.skiin.sites.Sites
 import org.json.JSONObject
 import java.security.SecureRandom
@@ -40,6 +41,7 @@ object LiveSender {
         val site = Sites.catalog(ctx).siteAt(f.lat, f.lon)
         // at a site the recording keeps the group line open, for the walkie-talkie with the screen off
         GroupLine.recording(app, site != null)
+        SiteChannel.onFix(app, f, site?.id)   // the site channel: states, questions, map updates
         if (site == null) return
         val now = System.currentTimeMillis()
         if (now - presenceAt >= PRESENCE_EVERY_MS && submit { presence(app, site.id) }) presenceAt = now

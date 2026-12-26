@@ -9,6 +9,8 @@ import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from . import admin as admin_mod
+from .mapfacts import MapFacts
+from .mapqueue import MapQueue
 from .hub import frame
 from .store import Err
 
@@ -20,6 +22,11 @@ PING_S = 20                 # a ping on the event line (keeps it open through th
 class App:
     def __init__(self, store, hub, edit, admin, log=print):
         self.st, self.hub, self.edit, self.admin, self.log = store, hub, edit, admin, log
+        self.mf = MapFacts(store, log)                 # segments, questions, run and lift states (spec 12)
+        self.mq = MapQueue(store, self.mf, admin, log)  # map versions, publishing, the admin queue (spec 12)
+        if edit is not None and hasattr(edit, 'shared'):   # map edits in words work on the published map
+            edit.shared.source = lambda site: self.mq.v.current(site)[1]
+            self.mq.on_map_change.append(edit.shared.forget)
         self.routes = []
         self.started = time.time()
         self.stats = {'req': 0, 'err': 0}
@@ -49,11 +56,16 @@ class App:
         r('GET', r'/v1/counts', self.counts, auth=None)
         r('POST', r'/v1/edit', self.do_edit)
         r('POST', r'/v1/edit/submit', self.submit_edit)
+        r('POST', r'/v1/segments', self.segment, auth='anon')
+        r('POST', r'/v1/answers', self.answer, auth='anon')
+        r('GET', r'/v1/site/(?P<site>[0-9a-f]{12})/state', self.site_state, auth='quiet')
+        r('GET', r'/v1/site/(?P<site>[0-9a-f]{12})/stream', self.site_stream, auth='quiet')
         r('GET', r'/admin', self.admin_page, auth=None)
         r('POST', r'/admin/login', self.admin_login, auth=None)
         r('GET', r'/admin/logout', self.admin_logout, auth=None)
         r('GET', r'/admin/api/live', self.admin_live, auth='admin')
         r('GET', r'/admin/api/site/(?P<site>[0-9a-f]{12})', self.admin_site, auth='admin')
+        self.mq.install(self)                          # /v1/site/<site>/map and the queue pages
 
     def route(self, method, pattern, fn, auth='account'):
         self.routes.append((method, re.compile(pattern + '$'), fn, auth))
@@ -207,6 +219,46 @@ class App:
         pid = self.st.add_proposal(aid, site, say, batch, b.get('weight'))
         return 200, {'ok': True, 'proposal': pid, 'status': 'review'}
 
+    # ------------------------------------------------------------------ map facts (anonymous) and the site channel
+
+    def segment(self, rq):
+        return 200, self.mf.add_segment(rq.json(), len(rq.body))
+
+    def answer(self, rq):
+        return 200, self.mf.answer(rq.json())
+
+    def site_state(self, rq, site):
+        return 200, self.mf.state(site)
+
+    def site_stream(self, rq, site):
+        """The site channel: "state" first, then again on every change; ": ping" every 20 s. No account."""
+        self.mf.site(site)                              # 404 no_site before the line opens
+        lis = self.mf.hub.listen(site, None)            # listening before the first state: no change falls between
+        h = rq.handler
+        try:
+            first = self.mf.state(site)
+            h.send_response(200)
+            h.send_header('Content-Type', 'text/event-stream; charset=utf-8')
+            h.send_header('Cache-Control', 'no-cache')
+            h.send_header('X-Accel-Buffering', 'no')
+            h.end_headers()
+            h.wfile.write(frame('state', first))
+            h.wfile.flush()
+            while not lis.closed:
+                try:
+                    ev, data = lis.q.get(timeout=PING_S)
+                except Exception:
+                    h.wfile.write(b': ping\n\n')
+                    h.wfile.flush()
+                    continue
+                h.wfile.write(frame(ev, data))
+                h.wfile.flush()
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError, OSError):
+            pass
+        finally:
+            self.mf.hub.drop(site, lis)
+        return None
+
     # ------------------------------------------------------------------ admin
 
     def admin_page(self, rq):
@@ -321,7 +373,11 @@ def make_handler(app):
 
         def _go(self, method):
             app.stats['req'] += 1
-            self.anon = False
+            # decided before the body is read, so that a refused anonymous call (too big, a bad length) is still
+            # logged without its address (spec 12, "יומני מערכת")
+            path = urllib.parse.urlsplit(self.path).path.rstrip('/') or '/'
+            self.anon = any(m == method and auth in ('anon', 'quiet') and rx.match(path)
+                            for m, rx, fn, auth in app.routes)
             try:
                 rq = Request(self, method)
                 for m, rx, fn, auth in app.routes:
@@ -330,8 +386,10 @@ def make_handler(app):
                         continue
                     if auth == 'anon':
                         self.anon = True
-                        if rq.bearer() or rq.headers.get('Cookie'):
+                        if rq.bearer() or rq.headers.get('Authorization') or rq.headers.get('Cookie'):
                             raise Err(400, 'not_anonymous')    # spec 12: an anonymous call never carries an id
+                    elif auth == 'quiet':
+                        self.anon = True                       # public site data: logged like an anonymous call
                     elif auth == 'account':
                         rq.aid = app.st.account_of(rq.bearer())
                         if not rq.aid:

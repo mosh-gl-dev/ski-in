@@ -40,6 +40,11 @@ import app.skiin.map3d.Map3DController
 import app.skiin.map3d.MapRoute
 import app.skiin.map3d.MePosition
 import app.skiin.rec.RecState
+import app.skiin.site.HoldSiteChannel
+import app.skiin.site.SiteChannel
+import app.skiin.site.SiteMapLines
+import app.skiin.site.SiteQuestionCard
+import app.skiin.site.SiteRefs
 import app.skiin.ui.Ink
 import app.skiin.ui.PillButton
 import app.skiin.ui.Txt
@@ -65,6 +70,8 @@ class MapActions(
 @Composable
 fun MapScreen(model: MapModel, route: MapRoute?, routeTitle: String?, act: MapActions) {
     KeepMapLoaded(model)
+    // the site channel: the state of runs and lifts, questions, map updates (app.skiin.site)
+    HoldSiteChannel(MapModel.SITE)
     val map = model.loaded
     if (map == null) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -98,6 +105,11 @@ fun MapScreen(model: MapModel, route: MapRoute?, routeTitle: String?, act: MapAc
     val friends = remember(group, doc, now, marked, noName) {
         FriendMarks.of(group, doc, now, marked, noName) { context.getString(R.string.friends_age, it) }
     }
+    // runs and lifts that are not open are drawn as closed on both views (spec 04, spec 12)
+    val siteUi by SiteChannel.ui.collectAsStateWithLifecycle()
+    LaunchedEffect(doc, model.heights) { SiteChannel.useDoc(doc, model.heights) }
+    val closed = remember(doc, siteUi.state, now / 60_000L) { SiteChannel.closedIds(doc) }
+    val shownDoc = remember(doc, closed) { SiteRefs.withClosed(doc, closed) }
 
     // a route that was just planned is what the map opens on; afterwards the user moves the map freely
     LaunchedEffect(route, model.view3d, top.size) {
@@ -127,12 +139,22 @@ fun MapScreen(model: MapModel, route: MapRoute?, routeTitle: String?, act: MapAc
         marked = focus
         model.focusFriend = null
     }
+    // the question card opens the map on its run or lift, once per question (spec 11)
+    val card = siteUi.card
+    LaunchedEffect(card?.id, model.view3d, top.size) {
+        val at = card?.let { SiteRefs.focus(doc, it) } ?: return@LaunchedEffect
+        if (model.view3d) camera.centreOn(at[0], at[1], FriendRules.VIEW_M)
+        else if (top.size.width > 0) {
+            val m = FriendRules.TOP_MARGIN_M
+            top.show(at[0] - m, at[1] - m, at[0] + m, at[1] + m)
+        }
+    }
     // a request the map could not honour while it was open is not kept for the next time it opens
     DisposableEffect(model) { onDispose { model.focusFriend = null } }
 
     Box(Modifier.fillMaxSize().background(Ink.Snow)) {
-        if (model.view3d) Map3D(doc, model.heights ?: flat, me, Modifier.fillMaxSize(), camera, route, friends)
-        else TopMap(doc, top, me, route, Modifier.fillMaxSize(), friends)
+        if (model.view3d) Map3D(shownDoc, model.heights ?: flat, me, Modifier.fillMaxSize(), camera, route, friends)
+        else TopMap(shownDoc, top, me, route, Modifier.fillMaxSize(), friends)
 
         Column(
             Modifier.align(Alignment.TopCenter).fillMaxWidth().padding(12.dp)
@@ -146,6 +168,7 @@ fun MapScreen(model: MapModel, route: MapRoute?, routeTitle: String?, act: MapAc
                 13f, color = if (map.editedAtMs == 0L) Ink.Dim else Ink.Good,
             )
             if (model.view3d && model.heights == null) Txt(stringResource(R.string.map_no_heights), 13f, color = Ink.Warn)
+            SiteMapLines(MapModel.SITE, now)
             if (map.error != null) {
                 Txt(stringResource(R.string.map_error), 13f, color = Ink.Bad, weight = 700)
                 Txt(map.error, 13f, color = Ink.Bad)
@@ -156,6 +179,7 @@ fun MapScreen(model: MapModel, route: MapRoute?, routeTitle: String?, act: MapAc
             Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
+            SiteQuestionCard(MapModel.SITE)
             if (route != null && routeTitle != null) {
                 Row(
                     Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Ink.Surface.copy(alpha = 0.92f))
@@ -187,7 +211,16 @@ fun MapScreen(model: MapModel, route: MapRoute?, routeTitle: String?, act: MapAc
                 camera.look()?.takeIf { model.view3d }?.let { Pt(it.e, it.n) }
                     ?: me?.let { Pt(it.e, it.n) } ?: doc.bounds.let { b -> Pt((b[0] + b[2]) / 2.0, (b[1] + b[3]) / 2.0) }
             },
-            me = { me?.let { Pt(it.e, it.n) } },
+            // spec 10, rule 18: "where I stand" only from a recording that runs now, a fix of the last 30 minutes and
+            // within the usable accuracy; anything older or vaguer is not a place to weigh a report by
+            me = {
+                val s = RecState.status.value
+                s.lastFix?.takeIf { f ->
+                    s.running && System.currentTimeMillis() - f.timeMs <= app.skiin.core.sitedoc.ops.edit.EditConst.WEIGHT_WINDOW_MS &&
+                        (f.hAcc ?: Float.MAX_VALUE) <= Rules.USABLE_ACCURACY_M
+                }?.let { f -> Pt(doc.east(f.lon), doc.north(f.lat)) }
+            },
+            track = { app.skiin.segments.AnonSegments.todayTrack() },
             onDoc = { json ->
                 scope.launch {
                     val next = withContext(Dispatchers.Default) { MapStore(context).folded(json, model.loaded) }

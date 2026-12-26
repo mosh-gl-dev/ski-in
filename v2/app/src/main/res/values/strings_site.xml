@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The site channel: questions to the skier, the state of runs and lifts, map updates (spec 11 "שאלה מהשרת", spec 12).
+     The questions and their answers are the server's own texts; these are only the parts around them. -->
+<resources>
+    <!-- rule 8: the channel has the name of its switch in "התראות" -->
+    <string name="site_note_channel">שאלות על מצב מסלול</string>
+    <string name="site_questions_switch">שאלות על מצב מסלול</string>
+    <string name="site_questions_switch_sub">לפעמים המפה שואלת אם מסלול או רכבל סגורים. עד שתי שאלות ביום, ואף אחד לא יודע מי ענה</string>
+    <string name="site_card_close">סגור בלי לענות</string>
+    <string name="site_thanks">תודה, זה עוזר לכל מי שעל ההר</string>
+    <!-- spec 12, "כשהשרת לא זמין": the state of runs and lifts older than 15 minutes -->
+    <string name="site_status_age">מצב המסלולים עודכן לפני %1$d דק׳</string>
+    <!-- spec 12, "מתי שינוי מתפרסם": shown once after an update -->
+    <plurals name="site_map_updated">
+        <item quantity="one">המפה עודכנה: שינוי אחד</item>
+        <item quantity="two">המפה עודכנה: %1$d שינויים</item>
+        <item quantity="many">המפה עודכנה: %1$d שינויים</item>
+        <item quantity="other">המפה עודכנה: %1$d שינויים</item>
+    </plurals>
+    <string name="site_map_updated_plain">המפה עודכנה</string>
+</resources>

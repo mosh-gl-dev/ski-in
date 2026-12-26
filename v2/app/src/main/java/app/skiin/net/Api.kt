@@ -150,6 +150,8 @@ object Api {
             throw Fail(0, OFFLINE)
         }
         c.requestMethod = method
+        // Android's default names the phone model and build: no call says more than the app's name
+        c.setRequestProperty("User-Agent", "SkiIn")
         c.connectTimeout = CONNECT_MS
         c.readTimeout = readMs
         c.useCaches = false

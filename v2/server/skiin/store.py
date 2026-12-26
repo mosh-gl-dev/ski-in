@@ -9,6 +9,7 @@ import secrets
 import sqlite3
 import threading
 import time
+import traceback
 
 GROUP_MAX = 12                   # spec 10, rule 3
 INVITE_DAYS = 7
@@ -52,8 +53,12 @@ CREATE TABLE IF NOT EXISTS proposals(
 CREATE TABLE IF NOT EXISTS seen_items(id TEXT PRIMARY KEY, t INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS wrong_codes(account TEXT PRIMARY KEY, n INTEGER NOT NULL, until INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS admin_log(t INTEGER NOT NULL, ip TEXT, what TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS partner_points(account TEXT NOT NULL, item TEXT NOT NULL, site TEXT NOT NULL,
+  points INTEGER NOT NULL, status TEXT NOT NULL, t INTEGER NOT NULL, PRIMARY KEY(account, item));
 """
 # hour = -1 in presence_day holds the number of different skiers of the whole day.
+# partner_points: 30 per published change to each proposer (spec 12), written by skiin/mapqueue.py with status
+# 'todo' until the partner programme exists (TODO: points, the push). Deleted with the account.
 
 
 class Err(Exception):
@@ -87,6 +92,7 @@ class Store:
         self.lock = threading.RLock()
         self.cat = catalog
         self.clock = clock
+        self.sweep_hooks = []          # more steps of the minute sweep (skiin/mapfacts.py: the map rules)
 
     def q(self, sql, *a):
         with self.lock:
@@ -143,6 +149,7 @@ class Store:
             self.leave(aid)
         with self.tx():
             for sql in ('DELETE FROM proposals WHERE account=?', 'DELETE FROM wrong_codes WHERE account=?',
+                        'DELETE FROM partner_points WHERE account=?',
                         'DELETE FROM accounts WHERE id=?'):
                 self.db.execute(sql, (aid,))
         return g
@@ -448,6 +455,11 @@ class Store:
         self.q('DELETE FROM floor WHERE until<?', now)
         self.q('DELETE FROM seen_items WHERE t<?', now - 30 * 86_400_000)
         self.q('DELETE FROM admin_log WHERE t<?', now - 7 * 86_400_000)
+        for hook in self.sweep_hooks:
+            try:
+                hook()
+            except Exception:                              # noqa: BLE001 - one failing step must not stop the rest
+                traceback.print_exc()
         return gone
 
     # ------------------------------------------------------------------ the admin's live view (no identifiers)

@@ -97,7 +97,10 @@ fun NavPlanRoute(state: ShellState) {
     val from = nav.from?.end ?: me
     val to = nav.to?.end
     val level = nav.level
-    val planned by produceState<Pair<Long, Plan?>?>(null, site, from, to, level) {
+    // spec 04: the options change within 60 s of a run or lift closing (the site channel brings the closure)
+    val siteUi by app.skiin.site.SiteChannel.ui.collectAsStateWithLifecycle()
+    val closed = remember(site, siteUi) { site?.planner?.closures() ?: emptySet() }
+    val planned by produceState<Pair<Long, Plan?>?>(null, site, from, to, level, closed) {
         value = null
         value = now to if (site == null || from == null || to == null) null else withContext(Dispatchers.Default) { site.planner.plan(from, to, level, now) }
     }

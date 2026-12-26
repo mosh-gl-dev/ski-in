@@ -14,6 +14,7 @@ import app.skiin.core.nav.SiteNet
 import app.skiin.core.nav.asGround
 import app.skiin.core.sitedoc.Heights
 import app.skiin.core.sitedoc.SiteDoc
+import app.skiin.site.SiteChannel
 
 /** What a line of the destination list is. The list is grouped by it, in this order. */
 enum class TargetKind { LIFT, FOOD, TOILETS, VILLAGE, PEAK, OTHER }
@@ -44,7 +45,8 @@ class NavSite(val doc: SiteDoc, val planner: NavPlanner, val targets: List<NavTa
     companion object {
         /** Builds the network of [doc]. Some tenths of a second for a big site: call it off the main thread. */
         fun build(doc: SiteDoc, heights: Heights?): NavSite {
-            val planner = NavPlanner(SiteNet(doc, heights?.asGround()))
+            // runs and lifts the site channel says are not open are never part of a route (spec 04, spec 12)
+            val planner = NavPlanner(SiteNet(doc, heights?.asGround())) { SiteChannel.closedIds(doc) }
             // lifts by their codes (A1, A2, B1 ...), those without a code after them; places by name inside their kind
             val out = ArrayList<NavTarget>()
             for (l in doc.lifts) {

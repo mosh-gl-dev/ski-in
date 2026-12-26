@@ -14,6 +14,7 @@ import app.skiin.core.sitedoc.SiteDoc
 import app.skiin.core.sitedoc.SiteDocError
 import app.skiin.core.sitedoc.SiteDocParser
 import app.skiin.map.edit.EditFold
+import app.skiin.site.MapUpdates
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -32,6 +33,7 @@ class LoadedMap(
  * Where maps come from. The app ships a map per site; a file with the same name in the phone's
  * `maps` folder replaces it, and is read again whenever it changes. That is the quick edit loop:
  * change the JSON on the PC, push the file, see the map change with the app still open.
+ * Between the two, a map update from the server (app.skiin.site.MapUpdates) replaces the shipped map.
  */
 class MapStore(context: Context) {
     private val app = context.applicationContext
@@ -39,8 +41,21 @@ class MapStore(context: Context) {
 
     fun editedFile(site: String): File = File(dir, "$site.doc.json")
 
-    fun builtIn(site: String): SiteDoc =
-        SiteDocParser.parse(app.assets.open("maps/$site.doc.json").use { it.readBytes().toString(Charsets.UTF_8) })
+    /**
+     * The map as the server publishes it: the last map update kept on the phone (app.skiin.site.MapUpdates), else
+     * the one shipped in the app. Without the phone's own edits; its `rev` is the server's map version.
+     */
+    fun builtIn(site: String): SiteDoc {
+        // a kept update that this build cannot read (a newer format, a damaged file) never leaves the site without a
+        // map: the shipped one is the last resort
+        MapUpdates.shownText(app, site)?.let { t -> runCatching { return SiteDocParser.parse(t) } }
+        return SiteDocParser.parse(shipped(site))
+    }
+
+    private fun shipped(site: String): String =
+        app.assets.open("maps/$site.doc.json").use { it.readBytes().toString(Charsets.UTF_8) }
+
+    private fun published(site: String): String = MapUpdates.shownText(app, site) ?: shipped(site)
 
     /**
      * The site's height grid from the app's assets, or null when the app ships none or it cannot be read: the
@@ -61,8 +76,7 @@ class MapStore(context: Context) {
         val f = editedFile(site)
         val stamp = if (f.isFile) f.lastModified() else 0L
         return try {
-            val text = if (f.isFile) f.readText(Charsets.UTF_8)
-            else app.assets.open("maps/$site.doc.json").use { it.readBytes().toString(Charsets.UTF_8) }
+            val text = if (f.isFile) f.readText(Charsets.UTF_8) else published(site)
             LoadedMap(SiteDocParser.parse(EditFold.apply(app, site, text) ?: text), stamp, null)
         } catch (e: SiteDocError) {
             LoadedMap(lastGood ?: builtIn(site), stamp, e.message)
@@ -85,7 +99,9 @@ class MapStore(context: Context) {
      */
     fun stamp(site: String): Long {
         val f = editedFile(site)
-        if (!f.isFile) return 0L
+        // a map update kept on the phone changes the stamp too (its version, read from memory)
+        val v = MapUpdates.storedVersion(app, site).toLong()
+        if (!f.isFile) return if (v == 0L) 0L else (v shl 1) or 1L
         return try {
             val crc = java.util.zip.CRC32()
             crc.update(f.readBytes())

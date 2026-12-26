@@ -57,6 +57,8 @@ data class SettingsValues(
     val language: String = "he",
     /** "הנחיות קול בניווט". */
     val navVoice: Boolean = true,
+    /** "שאלות על מצב מסלול" (spec 12, rule 18). */
+    val siteQuestions: Boolean = true,
 )
 
 /** The three things the recording row can say. */
@@ -173,6 +175,11 @@ fun SettingsScreen(v: SettingsValues, f: SettingsFacts, act: SettingsActions) {
             SwitchRow(
                 stringResource(R.string.settings_nav_voice), v.navVoice, { act.change(v.copy(navVoice = it)) },
                 sub = stringResource(R.string.settings_nav_voice_sub),
+            )
+            RowLine()
+            SwitchRow(
+                stringResource(R.string.site_questions_switch), v.siteQuestions, { act.change(v.copy(siteQuestions = it)) },
+                sub = stringResource(R.string.site_questions_switch_sub),
             )
             RowLine()
             LinkRow(stringResource(R.string.set_units), act.units, value = stringResource(R.string.set_units_metric))

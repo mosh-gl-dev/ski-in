@@ -1,7 +1,8 @@
 # The Ski-In 2 server
 
-Groups and live positions, the walkie-talkie, the anonymous "skiers here now" counter, map editing in words, and
-the owner's live view. Built from [spec 12](../../docs/product/spec/12-server-admin.md). The first app's server in
+Groups and live positions, the walkie-talkie, the anonymous "skiers here now" counter, map editing in words,
+anonymous segments with the run and lift state rules and questions to skiers, map versions with publishing and the
+admin's map changes queue, and the owner's live view. Built from [spec 12](../../docs/product/spec/12-server-admin.md). The first app's server in
 `../../server` is a different program and keeps running for the first app.
 
 Python 3.12 standard library only; the edit service adds the `anthropic` package. One SQLite file, one process,
@@ -114,6 +115,204 @@ token of spec 12 (after the Play Integrity check) is not built yet.
 Each account has its own conversation, so "קצת יותר למעלה" follows that account's last turn. The phone turns speech
 into text itself, so no recording reaches the server.
 
+### Map facts: segments, questions, answers, the state of runs and lifts
+
+Built from spec 12, "איך השרת מחליט על שינוי במפה" (`skiin/mapfacts.py`, the map geometry in `skiin/sitegeo.py`).
+
+**Refs.** A run is `piste:<id>` and a lift `lift:<id>`, where `<id>` is the site doc's own id, as the contract
+says and as the app sends it (`core/segments/SegmentCutter.kt`, `SegRef`): the doc's `run:12a` is `piste:run:12a`,
+`lift:b3` is `lift:lift:b3`, an element an edit added (`u:<uuid>`) is `piste:u:<uuid>` / `lift:u:<uuid>`; `off` is a
+way that is not on the map. The server also reads the short spelling (`piste:12a`, `lift:b3`) and the bare doc id
+(`run:12a`) as the same element, and always answers in the full spelling: compare `status` keys, question refs and
+`lift_leads` with it. Unnamed run pieces (`seg:...`) are `piste:seg:...`: stored, never asked about.
+
+| Call | Body | Answer |
+|---|---|---|
+| `POST /v1/segments` (anonymous: no token, no cookie, else `400 not_anonymous`) | `{id: 16 hex characters, random, site, ref, kind: "run" or "lift", map_version, date: "YYYY-MM-DD" (site day), part: "am" (before 11:00), "mid" (11:00-14:00) or "pm", line: [[lat, lon, alt], ...] (2 points or more)}`, at most 20 KB | `{ok}`; `{ok, dup: true}` for an id already received (recorded once); `400 bad_segment` (a field, kind and ref that do not match, a date more than 15 days old or after tomorrow, over 20 KB); `400 outside_site` when a point is outside the site area (outline + 2 km); `429 quota_full` "המכסה היומית מלאה" |
+| `POST /v1/answers` (anonymous) | `{question, answer: a key of the question, weight: 1 or 2}` | `{ok}`; `409 closed` "השאלה נסגרה" after the question closed (also after a decision); `400 bad_answer` for an unknown question, key or weight. `unknown` is accepted and never counts. New-run and colour answers always count 2 (only skiers of the way or run itself see them). Until the daily token exists a question keeps at most 1,000 answers; more are answered `{ok}` and not kept |
+| `GET /v1/site/<site>/state` (public) | | `{site, version, status, questions, t}`, below. `404 no_site` |
+| `GET /v1/site/<site>/stream` (public) | | `text/event-stream`: `state` with the object of `/state` first, then `state` again after every change of a status or of the open questions; `: ping` every 20 s |
+
+The two public calls are logged like anonymous ones (no address, the hour only), since a phone holds the site
+channel all day at the site. They do not refuse a token; they just do not read it. Whether a call is anonymous is
+decided from its route before the body is read, so a refused anonymous call (`413 too_big`) is logged the same way.
+
+`status` lists only the runs and lifts that are not open: `{ref: {state: "closed_today" | "closed", until: ms or
+null, by: "rules" | "admin"}}`. "closed_today" ends at the site's midnight; "closed" has no end; an admin's state
+has the end the admin gave it.
+
+`questions` are the open ones: `{id, kind: "closed" | "new_run" | "color", ref ("off" for new_run), line:
+[[lat, lon], ...] (new_run only), text_he, answers: [{key, he}], closes: ms, condition: {window_min: 30, ran_on,
+near_m: 300, entry_m: 50, lift_leads: [lift refs], weight2, weight1}}`. The texts are the four of spec 10, rule 18;
+a text with a Latin name starts with U+200F.
+
+| kind | answers (key: he) | condition |
+|---|---|---|
+| `closed`, run | `yes`: כן, `no`: לא, `unknown`: לא יודע | `ran_on: false`, `lift_leads`: the lifts whose top station is within 300 m of the run's entry point, `weight2: "entry_50"`, `weight1: "near_300"` (the leading lifts also give 1) |
+| `closed`, lift | as above | `ran_on: false`, `lift_leads: []`, `weight2: "station_50"`, `weight1: "near_300"` (from the bottom station) |
+| `new_run` | `yes`: כן, מסלול מסומן, `no`: לא, מחוץ למסלולים, `unknown` | `ran_on: true`, `weight2: "ran_on"`, `weight1: null` |
+| `color` | `blue`: כחול, `red`: אדום, `black`: שחור, `unknown` | `ran_on: true`, `weight2: "ran_on"`, `weight1: null` |
+
+`version` is the published map version (`skiin/mapversions.py`): the highest `v` in `map_versions`, or 1 (the doc the
+app ships) while nothing was published; 0 for a site without a map.
+
+**What the rules do** (constants at the top of `mapfacts.py`, each with its spec line):
+
+- A decision needs total weight 5 and 70% of it for one answer. A closure "yes" makes the element "closed_today";
+  "no" changes nothing and the element is not asked about again that day. Three segments dated today on an element
+  the rules closed open it again at once. An admin's state is never changed by the rules until its end, and a
+  locked element is never changed or asked about.
+- Closure suspicion, every 15 minutes from 11:00 to 15:00 site time: an active run (median of the last 14 active
+  days >= 10 segments a day; an active day has >= 50 different presence ids) with no segment today, at a site with
+  >= 30 different presence ids today, whose leading lifts got >= 10 segments today together; for a lift, the same
+  without the leading lifts. Asked the first time it holds on a day.
+- A question is open 60 minutes, or until decided. At most 5 are open per site; closure questions go first. An
+  undecided closure question is asked once more 60 minutes after it closed (not when that falls after the site's
+  midnight); undecided again, it becomes an `unresolved` queue item and is not asked a third time.
+- Once a day after the site's midnight: 7 consecutive active days without a segment (a segment on a day that was
+  not active also ends the streak) on an element that was active on the last day it had one (runs: also >= 30 segments on the other runs of the same lifts, and no "open" answer in
+  those days) make it "closed"; 21 such days (runs: >= 100 on the other runs) make a `remove_run` / `remove_lift`
+  item, but not while one is `waiting`, `ready`, `approved` or `published`, nor for 90 days after a `rejected` one. Off-map segments of the last 30 days are grouped by "same way" (80% of each line within 25 m of the other);
+  a group with >= 20 segments and >= 3 days of >= 4 becomes a `new_run` item with the suggested colour by slope.
+- New-run and colour items are asked once per active day (the question opens at a 15-minute check when the site
+  has >= 50 different ids today) for 14 days; the weight adds up over the days. After 14 days without a decision
+  they stop, with the note `not_enough_answers`.
+- Three different accounts proposing the same colour for a run within 30 days (an account with 3 rejected
+  proposals in 30 days is not counted) make a `color` item and its question. After a `published` colour item only
+  proposals made after it count; for 90 days after a `rejected` one it comes back only with 6 accounts proposing
+  after the rejection, tagged `returns`.
+- New-run groups that match a `published` new-run item are not proposed again.
+- Each step of the sweep runs on its own: a failure (a broken site doc, for one) is logged and the other steps and
+  sites go on; a site doc that cannot be read counts as no map. The docs are read once and kept:
+  `app.mf.geos.drop(site)` makes the next read load the site's doc again (part 2 calls it after publishing).
+
+**Tables** (in the same SQLite file, created by `mapfacts.py`):
+
+| Table | Holds | Kept |
+|---|---|---|
+| `segments` | `id` (the phone's random id), `site`, `ref`, `kind`, `map_version`, `day`, `part`, `line` (JSON `[[lat, lon, alt]]`). Nothing else: no account, device, time per point, duration or time of arrival. `WITHOUT ROWID`, so not even the storage order is kept | 24 months |
+| `seg_day` | `site, ref, day, n`: segments per ref and day | always |
+| `seg_quota` | `site, day, n`: segments received per site and day (the cap until the daily token) | 3 days |
+| `answers` | `question, rid` (random), `answer`, `weight`, `t` (rounded to the hour). No account | 12 months |
+| `questions` | `id, site, kind, ref, cand` (its queue item, new_run and color), `day, round` (closure: 1 or 2), `prio` (0 closure, 1 other), `created, not_before, opened, closes`, `status` (`waiting`, `open`, `decided`, `expired`, `dropped`), `outcome` (the deciding key), `text_he, cond, line` | 12 months |
+| `ref_state` | `site, ref, state` (`closed_today`, `closed`, or `open` for an admin's "open"), `until` (ms or null), `by` (`rules` / `admin`), `since`, `seen, seen_day` (segments today since the closure). No row = open | while it holds |
+| `ref_state_log` | `site, ref, state, by, t, why` (`answers`, `segments`, `no_segments_7`, `expired`), `evidence` (JSON) for every change the rules make | 24 months |
+| `map_locks` | `site, ref, until`: written by part 2 ("נעל ל-90 ימים"); the rules skip a locked element | until `until` |
+| `mf_marks` | `k, v`: what the sweeper already did (daily step per site, 15-minute slot, proposals read) | |
+
+**`map_queue`: the admin queue that part 2 reads and decides.** One row per item:
+
+| Column | Meaning |
+|---|---|
+| `id` | random |
+| `site` | the site |
+| `kind` | `new_run`, `remove_run`, `remove_lift`, `color`, `unresolved` |
+| `ref` | the element (`off` for new_run) |
+| `status` | written by the rules: `waiting` (ממתין: evidence or answers missing), `ready` (מוכן לאישור), `offpiste` (a new run answered "no": "גלישת שטח", locked 90 days from `decided`), `unresolved` (חשד שלא הוכרע). Part 2 adds `approved`, `published`, `rejected`; the rules read `rejected` with `decided` for the 90-day lock of new runs, colours and removals, `published` (with `decided`) so as not to propose the same change again, and do not open a second item on an element whose item is `waiting`, `ready` or `approved` |
+| `tag` | `unresolved`, or `returns` (חוזר אחרי דחייה: twice the threshold of new evidence came after a "no" or a rejection: 40 segments for a new run, 6 accounts for a colour; it never publishes by itself) |
+| `created`, `updated`, `decided` | ms; `decided` is set by the rules for `offpiste`, and by part 2 on its decisions |
+| `ask_until` | a day: questions are still asked before it (new_run and color); null when asking ended |
+| `note` | `not_enough_answers` (אין מספיק תשובות) after 14 days without a decision |
+| `line` | new_run: the way, JSON `[[lat, lon], ...]` |
+| `color` | new_run: the colour suggested by the slope (up to 25% blue, up to 40% red, above black); color: the proposed colour, then the answered colour once `ready` |
+| `evidence` | JSON. new_run: `{segments, days, busy_days, per_day: {day: n}, suggested_color, answers: {key: weight}, weight, segments_after_decision?}`. remove_*: `{active_days_without, last_segment_day, median_before, other_runs_7?, other_runs_21?}`. color: `{proposals: [proposal ids], accounts, proposed, answers, weight, accounts_after_decision?}`. unresolved: `{questions: [{id, weights, total}]}`. No account ids |
+
+The state changes the rules publish by themselves ("מצב זמני") are not queue rows: they are in `ref_state_log`,
+and the admin can override them by writing a `ref_state` row with `by = 'admin'` and an end time.
+
+Not built in part 1: a voice report "סגור עכשיו" counted as an answer, and the daily anonymous token (TODO in
+`mapfacts.py`; until then a per-site cap of 100,000 segments a day).
+
+### Map versions and the map call
+
+`skiin/mapversions.py`. Version 1 of a site is the doc the app ships (`v2/app/src/main/assets/maps/<site>.doc.json`,
+else the doc `tools/sitedoc` reads). Every published change makes the next version; the doc of every version is kept
+(zlib, without a time limit), so the whole doc of the current version is always at hand and an undo is always possible.
+
+| Call | Answer |
+|---|---|
+| `GET /v1/site/<site>/map?version=N` (public, logged like an anonymous call) | `{site, version, same: true}` when N is the current version; `{site, version, changes: [{v, batch, base_rev, ops, res}], count}` with the changes after N; `{site, version, full: <the whole doc>}` when N is unknown (missing, not a number, < 1, > current), when more than 50 changes came after it (`MAP_CHANGES_MAX`), when a change after N is not an edit op (a new run, an undo), or when N is 1 and the doc the app ships now is not the one this server's version 1 was (sha1 kept in the v 1 row; an app release changed it after the first publish). `404 no_site`, `404 no_map`. Packed with gzip above 4 KB when the request says `Accept-Encoding: gzip` |
+
+A change is a stored batch of the map-edit flow (`tools/sitedoc/batch_schema.json`): `ops` as `tools/sitedoc/ops.py`
+and `core/sitedoc/ops/DocOps.kt` take them (`set`, `delete`, `move`, `reshape_lift`, `add`, `restore`), and `res` with
+the resolved point (`at_m`) and the minted `u:` id. **Apply them as crowd batches**: `DocOps.fold(doc, crowd =
+changes, ...)`, i.e. `applyBatch(live = false)`, which reads `res` and so gives exactly the server's next version
+(the tests fold a published change with `tools/sitedoc` and compare). A new run cannot be written with the edit ops
+(`rules.json`: `add_not_yet` lift, run), so it is written into the doc directly as a `u:` run with one piece and
+`src: ["queue:<item>"]`; an undo rebuilds the doc from version 1 without the change. Both are answered with `full`.
+The phone keeps the version number next to its doc (the doc's own `rev` is not changed).
+
+The site channel sends `state` again after every publish, with the new `version`: that is how a phone at the site
+learns it within seconds (spec 12: within 5 minutes after "פרסם עכשיו").
+
+### Publishing and the queue
+
+`skiin/mapqueue.py`, constants at its top with their spec lines. Proposals of the edit flow (`proposals`) become
+queue items, one per "same change" (spec 12, "אותו שינוי"):
+
+| Item kind | From an op | Size |
+|---|---|---|
+| `name` | `set` of `name`, `he` or `ref`; the same after dropping spaces, capitals and punctuation ("Idalp Bahn" = "idalp-bahn" = "IDALP BAHN", not "Idalpbahn 2") | small |
+| `move` | `move` / `nudge` of a place, prop or note; targets within 15 m | small |
+| `line` | `reshape_lift`, the same end within 15 m | small up to 30 m, else large |
+| `remove_run`, `remove_lift`, `remove` | `delete` (a lift's `state: removed` too); joins part 1's removal item of the same element | large |
+| `restore`, `state`, `props`, `add` | `restore`; `set` of `state`; any other prop; `add` of a place or prop within 15 m | large |
+
+Colours (`set` of `grade`) stay with part 1 (its `color` item and question). Notes, `terrain`, `clear_trees` and
+`revert` are not changes of the map for everyone and make no item. Nor does a `set` of the value the published map
+already has, or an op on an object the published map has deleted (except `restore`). After an item of the same change
+was published, rejected or undone, only the proposals made after that decision count and are named on the next item
+(a rejected proposal never earns the points of a later item).
+
+- Enough evidence: 3 different accounts in 30 days; for a `line` also 1 account and 10 lift segments of the last 14
+  days that are "the same way" as the moved lift **and nearer to it than to the lift on the map** (a move under 25 m
+  leaves the old line "the same way" too). An account counts once per change; an account with 3 rejected proposals
+  within 30 days is not counted for the 30 days after the third.
+- A small item with enough evidence is `ready` and its 48-hour clock starts (`queue_extra.ready_at`). At the end of
+  the 48 hours the rules approve it (`approved`, by `rules`, `decided` = the end of the 48 hours); it is published at
+  the next 03:00 site time. No clock for an item tagged `returns`, on a locked element, or once the admin cancelled its
+  approval; an item the rules approved is not published while its element is locked. Lift segments for a line count
+  from today and the 13 days before.
+- 03:00 is site time with the offset in force at that hour (the nights the summer time starts and ends included).
+- A nightly publish that fails (the change no longer applies, e.g. its lift was removed) is not tried again: the item
+  goes back to its state before the approval, without a clock, with the note `publish_failed` ("הפרסום נכשל"), and one
+  `publish_failed` row is logged. A failed nightly undo leaves the change published and can be asked for again.
+- Publishing a removal deletes the element's state (`ref_state`) and drops open questions about it.
+- A large item is `ready` with 3 accounts (part 1 makes its own items ready) and is published only by the admin.
+- After a rejection the same change makes no item for 90 days, unless 6 accounts propose it after the rejection: then
+  a new item tagged `returns`, ready, without a clock. "פתח מחדש" ends the lock.
+- Approved items (by the admin or by the clock) are published at the first 03:00 site time after their approval, one
+  version each; "פרסם עכשיו" publishes at once. A publish sets the proposals to `published`, writes a `partner_points`
+  row (30, `todo`) for every proposer, drops the rules' copy of the map (`mf.geos`) and sends the new state on the
+  site channel. The rules read the published doc from then on (a published new run is a run, a removed one is gone).
+- An undo ("בטל שינוי") rebuilds the doc without the change at once, or at the next 03:00; the item goes to `rejected`
+  (so the 90-day lock holds) and shows "בוטל אחרי פרסום". A later change that no longer applies without it is left
+  out too, named in the version's evidence, marked `undone_by` the same version (a later rebuild does not bring it
+  back) and its item is closed the same way.
+- Decided proposals are deleted 24 months after the decision (spec 12, "הצעת עריכת מפה"), once a day.
+
+| Admin call (`/admin`, signed in) | Body | What |
+|---|---|---|
+| `GET /admin/queue` | | the queue page (Hebrew, RTL): tabs ממתינים / פורסמו / נדחו with counts, filters by site and kind, the item with its before/after map, segments, answers, proposals and "למה זה כאן", the actions |
+| `GET /admin/api/queue?tab=&site=&kind=` | | `{counts, items: [{id, kind, kind_he, site, site_he, element, summary, age_h, status, tag, tag_class, locked_until, updated}], sites, filters, reasons}`; ready before waiting, oldest first |
+| `GET /admin/api/queue/<id>` | | the item: `why`, `evidence`, `proposals: [{who: "גולש א׳", say, date}]`, `answers: [{text, answers: [{he, count, weight}], total, pct}]`, `segments: [{d, p}]` (site metres, date only, random order), `per_day`, `geo` (outline, runs, lifts, `before`, `after`), `others` on the same element, `can` (the actions now), `log` |
+| `POST /admin/api/queue/<id>/approve` | `{now, fix: {name, color, line}, shown}` | `400 need_color` (a new run), `bad_name` (1-40), `bad_color`, `line_outside` "הקו יוצא מגבול האתר"; `409 publish_failed` when the change no longer applies (the item stays as it was) |
+| `POST .../unapprove` | | back to `ready` (or `waiting`), no clock again |
+| `POST .../reject` | `{reason: not_marked, not_enough, duplicate, wrong or other, text (other: 3-200)}` | `400 need_reason` "בחרו סיבה" |
+| `POST .../reopen`, `.../undo {now}`, `.../ask` | | `ask`: the question of the kind (new run, colour, or the closure question of the run or lift for a removal, a permanent state or an undecided suspicion), opened at once when fewer than 5 are open; `409 asked`; `409 no_question` for a kind with no question (name, line, point) or an item no longer pending |
+| `POST /admin/api/lock` | `{site, ref}` | 90 days; the second call frees it; `400 bad_ref` |
+| `POST /admin/api/state` | `{site, ref, state: open, closed_today or closed, until (ms) or until_local ("YYYY-MM-DDTHH:MM", site time), item?}` | an admin's state until its end (from now up to 30 days; closed today: up to the site's midnight). From an `unresolved` item it closes the item |
+
+No admin answer carries an account id or a display name; the letters "גולש א׳" are given anew in every item.
+
+| Table | Holds | Kept |
+|---|---|---|
+| `map_versions` | `site, v, t, kind` (`base`, `ops`, `insert`, `undo`), `item, by` (`base`, `rules`, `admin`), `change` (the batch or the inserted object), `doc` (zlib; v 1 keeps the shipped doc as it was at the first publish, and an undo rebuilds from it), `sha1` (of the shipped doc, v 1), `undoes, undone_by, evidence` | without a limit (spec 12) |
+| `queue_extra` | per item: the change key, `size`, the `op` and `res` to publish, `ready_at` (the clock), `no_clock`, `prev_status`, `by`, `reason`, `fix`, `version`, `undo_at`, `undone` | with the item |
+| `queue_log` | `t, site, item, action` (`create`, `ready`, `approve`, `publish`, `unapprove`, `reject`, `reopen`, `undo`, `undo_at_night`, `ask`, `lock`, `unlock`, `state`, `publish_failed`), `by`, `detail`, `evidence` (as it was, with what the admin was shown) | never deleted |
+| `prop_decisions` | `proposal, status` (`rejected`, `published`), `t`: for the "3 rejections in 30 days" rule (one rejection of an item counts once per account, however many times it proposed the change) | while the proposal exists (24 months after the decision) |
+| `partner_points` (in `store.py`) | `account, item, site, points, status` (`todo`), `t` | deleted with the account |
+
 ### Admin
 
 `/admin` in a desktop browser: password and a one-time code from an authenticator app. 5 failures block sign-in for
@@ -123,6 +322,6 @@ speeds, and the points come in a new random order on every refresh.
 
 ## Not built yet
 
-Sending pushes (FCM), the daily anonymous token, anonymous segments and the map decision rules, questions to
-skiers, the map update channel and country packs, weather, site pages and content, the planner, the partner
-programme, backup, share pages, leaderboards, the group summary, the map changes queue in the admin view.
+Sending pushes (FCM), the daily anonymous token, country packs, weather, site pages and content, the planner, the
+partner programme (published changes leave `todo` rows), backup, share pages, leaderboards, the group summary, the
+"דיווח בטקסט" queue item (no text-report call exists yet).

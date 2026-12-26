@@ -245,6 +245,7 @@ fun SettingsRoute(state: ShellState, prefs: Prefs) {
                 // only Hebrew texts exist so far, so Hebrew is what is shown until the user picks
                 prefs.language.ifEmpty { "he" },
                 prefs.navVoice,
+                prefs.siteQuestions,
             ),
         )
     }
@@ -263,6 +264,7 @@ fun SettingsRoute(state: ShellState, prefs: Prefs) {
         prefs.autoBackup = v.autoBackup
         prefs.language = v.language
         prefs.navVoice = v.navVoice
+        prefs.siteQuestions = v.siteQuestions
         // "דגימה מלאה בכל מקום" changes what the recording does at once
         RecPlace.tick(context, "SETTINGS")
     }

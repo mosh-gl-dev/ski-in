@@ -79,5 +79,14 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/edit_photo_paths" />
         </provider>
+
+        <!-- the answer buttons of a site question (spec 12): they work also after the process was gone -->
+        <receiver
+            android:name=".site.SiteNotes$Receiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="app.skiin.site.ANSWER" />
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>

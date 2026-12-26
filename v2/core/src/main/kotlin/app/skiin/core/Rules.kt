@@ -660,4 +660,67 @@ object Rules {
 
     /** Not in the spec: while recording, the place (site, range) is worked out from a usable position this often. */
     const val REC_PLACE_EVERY_MS = 10_000L
+
+    // ---- anonymous segments (spec 12 "איך מיקומים נשמרים בלי קשר לאדם", spec 10 rule 19 and the constants table,
+    // spec 13 "מה נשלח לשרת"). Code: core/segments, app/segments.
+
+    /** "אורך מינימלי של מקטע אנונימי על מסלול": 50 % of the run's length, by the measured part alone. */
+    const val SEG_RUN_MIN_SHARE = 0.5
+
+    /**
+     * Not in the spec: "the run's length" of that rule. A run of the map is often many pieces (variants, joins), so
+     * it is the longest way down through its own pieces, chained where their ends are this close, metres.
+     */
+    const val SEG_RUN_ENDS_MEET_M = 30.0
+
+    /** Spec 12 "מקטע מחוץ למפה": a continuous part of a descent at least this long... metres. */
+    const val SEG_OFF_MAP_MIN_M = 300.0
+
+    /** ...whose every position is farther than this from any marked run, metres. */
+    const val SEG_OFF_MAP_RUN_M = 40.0
+
+    /** "משבצת למקטע אנונימי מחוץ למפה": 200 x 200 m; one off-map segment a day per cell it starts in. */
+    const val SEG_CELL_M = 200.0
+
+    /** "משקל מרבי של מקטע אנונימי": 20 KB; counted as 20,000 bytes of the request body, so either reading of KB holds. */
+    const val SEG_MAX_BODY_BYTES = 20_000
+
+    /** "המתנת מקטע אנונימי בטלפון": 14 days, then dropped unsent and without a message (rule 9). */
+    const val SEG_MAX_AGE_MS = 14 * 24 * 3_600_000L
+
+    /** Rule 9: the first retry of the send queue after 30 s, each next one after twice as long, up to 15 minutes. */
+    const val SEG_RETRY_FIRST_MS = 30_000L
+    const val SEG_RETRY_MAX_MS = 15 * 60_000L
+
+    /** Spec 12 "חלק היום": before 11:00 "am", 11:00 to 14:00 "mid", from 14:00 "pm", hours of the site's clock. */
+    const val SEG_MID_FROM_HOUR = 11
+    const val SEG_PM_FROM_HOUR = 14
+
+    /** Not in the spec: a lift segment shorter than this (two positions at a station) proves nothing; metres. */
+    const val SEG_LIFT_MIN_M = 50.0
+
+    /**
+     * Not in the spec: a descent or a ride counts as ended (rule 19: "sent at the end of the descent or the ride")
+     * when something else followed it and at least this much recording came after its end.
+     */
+    const val SEG_SETTLE_MS = 60_000L
+
+    /** Not in the spec: the day is read for segments at most this often after a change of what the skier does... */
+    const val SEG_READ_GAP_MS = 60_000L
+
+    /** ...and at least this often while recording at a site, when nothing changed. */
+    const val SEG_READ_EVERY_MS = 10 * 60_000L
+
+    /**
+     * Not in the spec: after "quota_full" (the server's daily cap per site while the daily anonymous token of
+     * spec 12 is not built) a segment waits this long; spec 12 has it sent with the next day's token.
+     */
+    const val SEG_QUOTA_WAIT_MS = 6 * 3_600_000L
+
+    /**
+     * Not in the spec: the heights POST /v1/segments takes (v2/server/skiin/mapfacts.py refuses a point outside
+     * them as "bad_segment"); a segment's heights are kept inside, metres.
+     */
+    const val SEG_ALT_MIN_M = -500.0
+    const val SEG_ALT_MAX_M = 9_000.0
 }

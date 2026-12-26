@@ -93,6 +93,11 @@ class Prefs(context: Context) {
         get() = flag("improveMap", true)
         set(v) = put("improveMap", v)
 
+    /** "שאלות על מצב מסלול" (spec 10, rule 8 and rule 18): off, no question of the server is shown at all. */
+    var siteQuestions: Boolean
+        get() = flag("siteQuestions", true)
+        set(v) = put("siteQuestions", v)
+
     /** "גיבוי אוטומטי". */
     var autoBackup: Boolean
         get() = flag("autoBackup", true)

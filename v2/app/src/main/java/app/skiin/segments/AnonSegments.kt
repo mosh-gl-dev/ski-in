@@ -1,0 +1,255 @@
+package app.skiin.segments
+
+import android.content.Context
+import android.util.Log
+import app.skiin.Prefs
+import app.skiin.core.Rules
+import app.skiin.core.day.RecReader
+import app.skiin.core.rec.Fix
+import app.skiin.core.segments.DayQuota
+import app.skiin.core.segments.Segmenter
+import app.skiin.core.segments.SiteDay
+import app.skiin.core.sitedoc.Heights
+import app.skiin.core.trips.DayBuilder
+import app.skiin.core.trips.SiteMap
+import app.skiin.core.trips.SiteRef
+import app.skiin.data.RecFiles
+import app.skiin.group.Trend
+import app.skiin.map.MapModel
+import app.skiin.map.MapStore
+import app.skiin.net.Api
+import app.skiin.rec.RecordingService
+import app.skiin.sites.Sites
+import org.json.JSONObject
+import java.io.File
+import java.time.LocalDate
+import java.time.ZoneId
+import java.util.concurrent.Executors
+import java.util.concurrent.ScheduledFuture
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
+
+/**
+ * The anonymous segments of the recording (spec 12 "איך מיקומים נשמרים בלי קשר לאדם", spec 10 rule 19): cuts
+ * them out of the day as each descent and lift ride ends, queues them on disk and sends them to
+ * `POST /v1/segments` without the account and without any id of the phone, on any network.
+ *
+ * The recording calls [onFix] with every position it writes (on the main thread: it only looks at the clock and
+ * at what the skier is doing) and [onStop] when it ends. The day is read on a thread of its own, from the
+ * recording files, by the same day reader as "היום על ההר", and only when something may have ended: a minute
+ * after what the skier does changed (skiing, riding, standing), and every 10 minutes at the most otherwise.
+ * Nothing is cut, queued or sent while "עזור לשפר את המפה" is off, and turning it off empties the queue.
+ *
+ * TODO(decision 73): the daily anonymous token of spec 12 (Play Integrity) is not built: no token goes with a
+ * segment; the server caps each site's day instead, and a segment it refuses as "quota_full" waits and goes later.
+ */
+object AnonSegments {
+    /**
+     * The site's clock. Only Ischgl has a map for now, and HistoryHub keeps the same constant: the site catalogue
+     * replaces both.
+     */
+    private const val SITE_ZONE = "Europe/Vienna"
+
+    private val pool = Executors.newSingleThreadScheduledExecutor { r -> Thread(r, "skiin-segments").apply { isDaemon = true } }
+    private val busy = AtomicBoolean(false)
+    private var retry: ScheduledFuture<*>? = null
+
+    // the main thread only
+    private val trend = Trend()
+    private var doing = ""
+    private var changedAt = 0L
+    private var changed = false
+    private var readAt = 0L
+    private var wasOn = true
+    private var offSavedAt = 0L
+
+    /**
+     * The time of the last position written while "עזור לשפר את המפה" was off (the fix's own clock, as the day's
+     * points). Nothing that started by then is ever cut: turning the switch on again does not send what was skied
+     * while it was off. Kept in [OFF_FILE] too, so that a restart of the app does not forget it.
+     */
+    @Volatile
+    private var offAt = 0L
+
+    private const val OFF_FILE = "off.txt"
+
+    /**
+     * Today's track at the site, as the last cut read it (empty before the first cut of the day). Kept for the map's
+     * voice editing, which shows the AI where this phone skied without reading the day again on the UI thread.
+     * Read only while "עזור לשפר את המפה" is on: with the switch off nothing reads the day, and the list stays empty.
+     */
+    fun todayTrack(): List<app.skiin.core.day.TrackPart> {
+        val t = lastTrack
+        return if (t.first == LocalDate.now(ZoneId.of(SITE_ZONE))) t.second else emptyList()
+    }
+
+    @Volatile
+    private var lastTrack: Pair<LocalDate?, List<app.skiin.core.day.TrackPart>> = null to emptyList()
+
+    /** A position the recording wrote. Cheap: the work, when there is any, goes to the thread of the segments. */
+    fun onFix(ctx: Context, f: Fix) {
+        if (!f.usable) return
+        val now = System.currentTimeMillis()
+        trend.add(f.timeMs, f.alt, f.speed)
+        val d = trend.doing()
+        if (d != doing) {
+            doing = d; changedAt = now; changed = true
+        }
+        val app = ctx.applicationContext
+        // (looked at on every position, not only when a read is due: a descent skied while the switch was off must
+        // be known as such even when it is turned on again a minute later)
+        if (!Prefs(app).improveMap) {
+            offAt = maxOf(offAt, f.timeMs)
+            if (wasOn || now - offSavedAt >= Rules.SEG_READ_GAP_MS) {
+                offSavedAt = now
+                val mark = offAt
+                pool.execute { saveOff(app, mark) }
+            }
+            wasOn = false
+            return
+        }
+        if (!wasOn) {
+            wasOn = true
+            val mark = offAt
+            pool.execute { saveOff(app, mark) }
+        }
+        val due = (changed && now - changedAt >= Rules.SEG_SETTLE_MS && now - readAt >= Rules.SEG_READ_GAP_MS) ||
+            now - readAt >= Rules.SEG_READ_EVERY_MS
+        if (!due) return
+        // (only at the site whose map the phone has: elsewhere there is nothing to match a descent to)
+        if (Sites.catalog(app).siteAt(f.lat, f.lon)?.id != MapModel.SITE) {
+            readAt = now
+            return
+        }
+        if (!busy.compareAndSet(false, true)) return
+        readAt = now
+        changed = false
+        pool.execute {
+            try {
+                work(app, finishedOnly = true)
+            } finally {
+                busy.set(false)
+            }
+        }
+    }
+
+    /** The recording ended: its last descent or ride ended with it. */
+    fun onStop(ctx: Context) {
+        val app = ctx.applicationContext
+        // (after the recording's last lines reached the file)
+        pool.schedule({ work(app, finishedOnly = false) }, Rules.FLUSH_MS + 1_000L, TimeUnit.MILLISECONDS)
+    }
+
+    /** Tries the queue now (for the start of the app, or when the network came back); cuts nothing. */
+    fun resend(ctx: Context) {
+        val app = ctx.applicationContext
+        pool.execute { if (Prefs(app).improveMap) send(app) else queue(app).clear() }
+    }
+
+    private fun dir(ctx: Context) = File(ctx.filesDir, "segments")
+
+    private fun queue(ctx: Context) = SegmentQueue(File(dir(ctx), "queue"))
+
+    /** The switch is off: what waits goes, and the time is kept (the thread of the segments only). */
+    private fun saveOff(ctx: Context, mark: Long) {
+        queue(ctx).clear()
+        val f = File(dir(ctx), OFF_FILE)
+        val was = runCatching { f.readText(Charsets.UTF_8).trim().toLong() }.getOrDefault(0L)
+        if (mark > was) writeAtomic(f, mark.toString())
+    }
+
+    private fun offMark(ctx: Context): Long =
+        maxOf(offAt, runCatching { File(dir(ctx), OFF_FILE).readText(Charsets.UTF_8).trim().toLong() }.getOrDefault(0L))
+
+    /** A file is either its old text or its new one, never half of it (a quota cut short would send a run twice). */
+    private fun writeAtomic(f: File, text: String) {
+        f.parentFile?.mkdirs()
+        val tmp = File(f.parentFile, f.name + ".tmp")
+        tmp.writeText(text, Charsets.UTF_8)
+        if (!tmp.renameTo(f)) {
+            f.delete()
+            tmp.renameTo(f)
+        }
+    }
+
+    private fun work(ctx: Context, finishedOnly: Boolean) {
+        val q = queue(ctx)
+        if (!Prefs(ctx).improveMap) {
+            q.clear()
+            return
+        }
+        try {
+            cut(ctx, q, finishedOnly)
+        } catch (t: Throwable) {
+            // not logged with its text: a message of the reader may quote a line of a recording
+            Log.e("SkiIn", "segments: the day could not be cut (" + t.javaClass.simpleName + ")")
+        }
+        send(ctx)
+    }
+
+    /** Reads the site's day so far and queues the segments the day's quota still allows. */
+    private fun cut(ctx: Context, q: SegmentQueue, finishedOnly: Boolean) {
+        val maps = MapStore(ctx)
+        // the map the server knows: the one shipped in the app (rev 1 for now), without this phone's own edits
+        val doc = maps.builtIn(MapModel.SITE)
+        val outline = Sites.catalog(ctx).site(doc.site.ifEmpty { MapModel.SITE }) ?: return
+        val heights = maps.heights(MapModel.SITE) ?: Heights.flat()
+        val zone = ZoneId.of(SITE_ZONE)
+        val date = LocalDate.now(zone)
+        val files = RecFiles(RecordingService.recDir(ctx))
+        val rec = RecReader.read(SiteDay.lines(date, zone, ZoneId.systemDefault(), files::lines))
+        val here = SiteMap(SiteRef(doc.site, doc.titleHe, doc.titleEn, "", doc.originLat, doc.originLon, SITE_ZONE, doc.radiusKm), doc, heights)
+        if (DayBuilder.siteOf(rec, listOf(here)) == null) return
+        // spec 12: only from inside the site's own outline, without the 2 km around it (not the village, not the hotel)
+        val seg = Segmenter(doc, heights, { lat, lon -> outline.borderDistM(lat, lon) == 0.0 }, zone)
+        val story = seg.read(rec, date)
+        lastTrack = date to story.track
+        val quotaFile = File(dir(ctx), "day.txt")
+        val quota = (runCatching { DayQuota.decode(quotaFile.readText(Charsets.UTF_8)) }.getOrNull() ?: DayQuota(doc.site, date)).forDay(doc.site, date)
+        val doneBefore = quota.doneMs
+        val out = seg.next(story, date, quota, finishedOnly, maxOf(1, doc.rev), offMark(ctx))
+        if (out.isEmpty() && quota.doneMs == doneBefore) return
+        // the quota first: when the app dies in between, a segment is lost rather than sent twice under two ids
+        writeAtomic(quotaFile, quota.encode())
+        val now = System.currentTimeMillis()
+        for (o in out) q.add(o.id, o.body, now)
+    }
+
+    /** Sends what is due, and comes back when the next try is. */
+    private fun send(ctx: Context) {
+        val q = queue(ctx)
+        q.send(System.currentTimeMillis()) { item ->
+            if (!Prefs(ctx).improveMap) SendResult.OFFLINE else post(ctx, item)
+        }
+        retry?.cancel(false)
+        retry = null
+        val next = q.nextDueMs() ?: return
+        val wait = maxOf(1_000L, next - System.currentTimeMillis())
+        retry = pool.schedule({ if (Prefs(ctx).improveMap) send(ctx) else q.clear() }, wait, TimeUnit.MILLISECONDS)
+    }
+
+    private fun post(ctx: Context, item: SegmentQueue.Item): SendResult {
+        // a body that is no JSON cannot become one later
+        val body = try { JSONObject(item.body) } catch (_: Exception) { return SendResult.REFUSED }
+        return try {
+            val r = Api.anonymous(ctx, "POST", "/v1/segments", body)
+            // {ok} or {ok, dup}: either way it is there. Anything else that came back with 200 (a hotel's login
+            // page, a proxy) is not the server: the segment waits for it.
+            if (r.optBoolean("ok", false)) SendResult.SENT else SendResult.OFFLINE
+        } catch (f: Api.Fail) {
+            when {
+                // the server's own refusals of this segment (bad_segment, outside_site), and a body too big
+                f.status == 400 || f.status == 413 || f.status == 422 -> {
+                    Log.w("SkiIn", "segments: refused ${f.status} ${f.code}")
+                    SendResult.REFUSED
+                }
+                f.status == 429 && f.code == "quota_full" -> SendResult.QUOTA
+                // no answer, the server failing, a server without this call yet: the segment waits (14 days at most)
+                else -> SendResult.OFFLINE
+            }
+        } catch (_: Exception) {
+            // an answer of 200 that is no JSON: not the server either
+            SendResult.OFFLINE
+        }
+    }
+}

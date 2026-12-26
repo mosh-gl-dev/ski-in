@@ -102,6 +102,7 @@ class RecordingService : Service() {
     override fun onDestroy() {
         app.skiin.group.GroupLine.recording(this, false)
         end("DESTROY")
+        app.skiin.segments.AnonSegments.onStop(this)
         if (live === this) live = null
         super.onDestroy()
     }
@@ -283,6 +284,7 @@ class RecordingService : Service() {
         minutes.onFix(f.copy(timeMs = System.currentTimeMillis()))
         // my position to my group and the anonymous presence beacon, each by its own rules (group/LiveSender.kt)
         LiveSender.onFix(this, f)
+        app.skiin.segments.AnonSegments.onFix(this, f)
         if (f.provider == LocationManager.GPS_PROVIDER || lastFix == null) lastFix = f
     }
 

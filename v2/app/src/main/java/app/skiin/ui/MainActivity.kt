@@ -24,7 +24,7 @@ import app.skiin.map3d.Map3dDebug
 /** The one activity. It draws behind the system bars and hands the screen to [AppShell]. */
 class MainActivity : ComponentActivity() {
     private val shell: ShellState by viewModels()
-    /** Counts the debug intents that asked for the map, so each one opens it once. */
+    /** Counts the debug intents and the site-question taps that asked for the map, so each one opens it once. */
     private var debugMapAsked by mutableIntStateOf(0)
     /** Counts the taps on "הודעה קולית מ[שם]" (spec 10, rule 8), so that each one opens the group screen once. */
     private var groupAsked by mutableIntStateOf(0)
@@ -35,6 +35,7 @@ class MainActivity : ComponentActivity() {
         val prefs = Prefs(this)
         debugIntent(intent)
         if (savedInstanceState == null && WalkieNotes.opensGroup(intent)) groupAsked++
+        if (savedInstanceState == null && app.skiin.site.SiteNotes.opensQuestion(intent)) debugMapAsked++   // the card waits on the map
         setContent {
             SkiInTheme {
                 // a debug intent that asked for the map: opened as soon as the splash screen has routed
@@ -62,6 +63,7 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         debugIntent(intent)
         if (WalkieNotes.opensGroup(intent)) groupAsked++
+        if (app.skiin.site.SiteNotes.opensQuestion(intent)) debugMapAsked++
     }
 
     /**

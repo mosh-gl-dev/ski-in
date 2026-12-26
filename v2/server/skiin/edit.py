@@ -8,6 +8,7 @@ The phone turns speech into text itself (Android's recogniser), so no recording 
 "the recording is deleted within 60 seconds" is met by never receiving one."""
 import os
 import sys
+import copy
 import threading
 import time
 
@@ -26,13 +27,21 @@ class _Shared:
     def __init__(self):
         self.lock = threading.Lock()
         self.docs = {}
+        # the published map of a site (map versions, spec 12), or None for the shipped doc; set by the app
+        self.source = None
 
     def get(self, site):
         with self.lock:
             if site not in self.docs:
-                base = eh.ops.load_doc(site)
+                pub = self.source(site) if self.source else None
+                base = copy.deepcopy(pub) if pub is not None else eh.ops.load_doc(site)
                 self.docs[site] = (base, eh.brief_mod.build_brief(site, base))
             return self.docs[site]
+
+    def forget(self, site):
+        """A new map version was published: the next new conversation reads it."""
+        with self.lock:
+            self.docs.pop(site, None)
 
 
 class _AccountSession(eh.Session):

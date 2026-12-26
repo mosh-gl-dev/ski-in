@@ -62,8 +62,13 @@ class Replan(
 /**
  * Plans whole routes inside one site: the options of the plan screen, and a single new route when the
  * skier left the old one. Everything is computed on the phone from the [SiteNet] and what the server last said.
+ *
+ * [closedNow] gives the ids of the runs and lifts whose state is not "open" right now (the site channel, spec 12):
+ * every plan and every new route leaves them out (spec 04, "רכבל או מסלול גלישה שמצבו אינו 'פתוח' ... אינם נכללים
+ * בחישוב"; spec 10, "מצב מסלול או רכבל"), on top of [NavConditions.closed] of the call. It is asked on every plan, so
+ * a closure that arrives during guidance counts from the next new route on. Called from any thread.
  */
-class NavPlanner(val net: SiteNet) {
+class NavPlanner(val net: SiteNet, private val closedNow: () -> Set<String> = { emptySet() }) {
     private val router = Router(net)
 
     fun endAt(e: Float, n: Float, name: String = ""): NavEnd = NavEnd(name, null, e, n)
@@ -81,7 +86,8 @@ class NavPlanner(val net: SiteNet) {
     fun nodeOf(end: NavEnd): Int =
         end.liftId?.let { net.liftBottom(it) } ?: net.nearest(end.e, end.n, Rules.NAV_POINT_SNAP_M)
 
-    fun plan(from: NavEnd, to: NavEnd, level: Level, nowMs: Long, cond: NavConditions = NavConditions()): Plan {
+    fun plan(from: NavEnd, to: NavEnd, level: Level, nowMs: Long, cond0: NavConditions = NavConditions()): Plan {
+        val cond = withClosures(cond0)
         val start = nodeOf(from)
         if (start < 0) return Plan(emptyList(), NoRoute.START_OFF_MAP)
         val targets = targetsOf(to) ?: return Plan(emptyList(), NoRoute.DESTINATION_OFF_MAP)
@@ -111,7 +117,8 @@ class NavPlanner(val net: SiteNet) {
     }
 
     /** A whole new route from where the skier is now, of the kind and level that were chosen. */
-    fun replan(from: NavEnd, to: NavEnd, level: Level, kind: OptionKind, nowMs: Long, cond: NavConditions = NavConditions()): Replan {
+    fun replan(from: NavEnd, to: NavEnd, level: Level, kind: OptionKind, nowMs: Long, cond0: NavConditions = NavConditions()): Replan {
+        val cond = withClosures(cond0)
         val start = nodeOf(from)
         val targets = targetsOf(to)
         if (start < 0 || targets == null) return Replan(null, null)
@@ -123,6 +130,16 @@ class NavPlanner(val net: SiteNet) {
         if (inside != null) return Replan(inside, null)
         return Replan(null, easiest(from, to, start, targets, nowMs, cond))
     }
+
+    /** [cond] with the runs and lifts that are closed now added to its own closures. */
+    private fun withClosures(cond: NavConditions): NavConditions {
+        val now = try { closedNow() } catch (_: Exception) { emptySet() }
+        if (now.isEmpty()) return cond
+        return NavConditions(cond.closed + now, cond.queues, cond.closesAtMs)
+    }
+
+    /** The ids of the runs and lifts left out of planning now: those of [closedNow]. */
+    fun closures(): Set<String> = try { closedNow() } catch (_: Exception) { emptySet() }
 
     /** Nodes that can be reached from an end with everything open: for "which lifts can I get to" lists. */
     fun reachableFrom(end: NavEnd): BooleanArray? = nodeOf(end).takeIf { it >= 0 }?.let { router.reachable(it) }
