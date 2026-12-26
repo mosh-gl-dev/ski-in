@@ -47,6 +47,16 @@ class _AccountSession(eh.Session):
         return self.state[site]
 
 
+PHOTO_SAY = '(תמונה)'                  # the words of a request that is only a photo
+PHOTO_MAX = 700_000                   # base64 characters; the phone caps the photo there
+PHOTO_TYPES = ('image/jpeg', 'image/png', 'image/webp')
+
+
+def _photo_ok(p):
+    return (isinstance(p, dict) and p.get('media_type') in PHOTO_TYPES and isinstance(p.get('data'), str)
+            and 0 < len(p['data']) <= PHOTO_MAX)
+
+
 class EditService:
     def __init__(self, mode=None, model=None, effort='low', clock=None):
         """mode: 'api' (needs the anthropic package and ANTHROPIC_API_KEY), 'dry' (recorded answers, for tests),
@@ -84,15 +94,21 @@ class EditService:
         """req as the PC harness takes it: {site, base_rev, context, say, batch?, personal?}. Returns (status, body)."""
         if not self.on:
             return 503, {'ok': False, 'error': 'edit_off', 'he': 'עריכת המפה לא זמינה כרגע. נסה שוב מאוחר יותר'}
+        photo = req.get('photo')
+        if photo is not None and not _photo_ok(photo):
+            return 400, {'ok': False, 'error': 'bad_photo', 'he': 'התמונה לא תקינה או גדולה מדי'}
         say = ' '.join(str(req.get('say') or '').split())
-        if not SAY_MIN <= len(say) <= SAY_MAX:
+        if not (0 if photo is not None else SAY_MIN) <= len(say) <= SAY_MAX:
             return 400, {'ok': False, 'error': 'bad_say', 'he': 'הבקשה קצרה או ארוכה מדי. אפשר עד 300 תווים'}
+        if photo is not None and not say:
+            say = PHOTO_SAY
         site = str(req.get('site') or '')
         try:
             self.shared.get(site)
         except (OSError, ValueError, KeyError):
             return 404, {'ok': False, 'error': 'no_map', 'he': 'למפה של האתר הזה עוד אין עריכה'}
-        body = {k: req[k] for k in ('base_rev', 'context', 'batch', 'personal') if k in req}
+        # the photo goes to the model with this one turn and is kept nowhere: not in pending, proposals or logs
+        body = {k: req[k] for k in ('base_rev', 'context', 'batch', 'personal', 'photo') if k in req}
         body.update(site=site, say=say)
         body.pop('model', None)                                 # the server picks the model, not the phone
         s = self._session(aid)

@@ -420,6 +420,34 @@ class Edit(Base):
         self.assertEqual(self.call('POST', '/v1/edit', {'site': '000000000000', 'say': 'שלום לכם'}, ta)[1]['error'],
                          'no_map')
 
+    def test_photo_rules(self):
+        _, ta = self.new()
+        bad = {'site': ISCHGL, 'say': '', 'photo': {'media_type': 'image/gif', 'data': 'AAAA'}}
+        self.assertEqual(self.call('POST', '/v1/edit', bad, ta)[1]['error'], 'bad_photo')
+        bad['photo'] = {'media_type': 'image/jpeg', 'data': 'A' * 700_001}
+        self.assertEqual(self.call('POST', '/v1/edit', bad, ta)[1]['error'], 'bad_photo')
+        self.assertEqual(self.call('POST', '/v1/edit', {'site': ISCHGL, 'say': ''}, ta)[1]['error'], 'bad_say')
+        # a photo alone is a request; it reaches the session and is kept nowhere
+        seen = {}
+        svc = self.app.edit
+        real = svc._session
+        def spy(aid):
+            sess = real(aid)
+            class Wrap:
+                lock = sess.lock
+                def edit(self_, body):
+                    seen.update(body)
+                    return sess.edit(body)
+            return Wrap()
+        svc._session = spy
+        try:
+            s, r = self.call('POST', '/v1/edit', {'site': ISCHGL, 'say': '',
+                                                  'photo': {'media_type': 'image/jpeg', 'data': '/9j/AAAA'}}, ta)
+        finally:
+            svc._session = real
+        self.assertEqual((seen.get('say'), seen.get('photo', {}).get('data')), ('(תמונה)', '/9j/AAAA'))
+        self.assertNotIn('/9j/AAAA', repr(svc.pending))
+
     def test_pending_expires(self):
         _, ta = self.new()
         req = {'site': ISCHGL, 'say': 'תשנה את השם של B3 ל-Idjoch Express',
