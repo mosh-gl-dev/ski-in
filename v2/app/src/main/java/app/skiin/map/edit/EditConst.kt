@@ -37,6 +37,11 @@ object EditConst {
     const val WATCH_MS = 1_500L
     /** A recognizer that comes back cancelled sooner than this never listened (shown as [EditTexts.SPEECH_DEAD]). */
     const val SPEECH_DEAD_MS = 1_200L
+    /**
+     * Width of the view in metres per metre of camera distance (a horizontal field of view of about 53 degrees):
+     * [EditView.fromCamera] turns the 3D camera's distance into the span the model uses for "a bit / a lot".
+     */
+    const val SPAN_PER_DISTANCE = 1.0
     /** Speech recognition language (RecognizerIntent.EXTRA_LANGUAGE). */
     const val SPEECH_LANG = "he-IL"
 

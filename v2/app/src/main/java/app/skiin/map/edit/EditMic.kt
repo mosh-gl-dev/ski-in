@@ -88,6 +88,7 @@ fun EditMic(
     me: () -> Pt?,
     onDoc: (foldedDocJson: String) -> Unit,
     modifier: Modifier = Modifier,
+    view: () -> EditView? = { null },
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -98,6 +99,7 @@ fun EditMic(
     SideEffect {
         model.focus = focus
         model.me = me
+        model.view = view
         model.onDoc = onDoc
     }
     // the file watch runs only while the screen is STARTED (no polling in the background), and checks at once on return

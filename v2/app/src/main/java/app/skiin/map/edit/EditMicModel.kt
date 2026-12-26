@@ -105,6 +105,7 @@ class EditMicModel(
     /** Set by the composable on every composition (the latest lambdas of the screen). */
     var focus: () -> Pt? = { null }
     var me: () -> Pt? = { null }
+    var view: () -> EditView? = { null }
     var onDoc: (String) -> Unit = {}
 
     private val lock = Mutex()
@@ -327,7 +328,9 @@ class EditMicModel(
         }
         lastSay = words
         lastSelected = selected
-        val ctx = EditContext(focus = point(focus), me = point(me), selected = selected)
+        val v = runCatching { view() }.getOrNull()?.takeIf { it.spanM.isFinite() && it.spanM > 0 && it.headingDeg.isFinite() }
+        val ctx = if (v == null) EditContext(focus = point(focus), me = point(me), selected = selected)
+        else EditContext(focus = point(focus), me = point(me), spanM = v.spanM, headingDeg = v.headingDeg, selected = selected)
         val token = ++sayToken
         sayJob?.cancel()
         ui = MicUi.Thinking(words)
