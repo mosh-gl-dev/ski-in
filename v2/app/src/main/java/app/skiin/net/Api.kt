@@ -22,7 +22,9 @@ object Api {
 
     const val OFFLINE = "offline"
     private const val CONNECT_MS = 10_000
-    private const val READ_MS = 15_000
+    const val READ_MS = 15_000
+    /** For POST /v1/edit: Sonnet or Opus with a validator retry can take this long. */
+    const val EDIT_READ_MS = 60_000
 
     private fun sp(ctx: Context) = ctx.applicationContext.getSharedPreferences("skiin.net", Context.MODE_PRIVATE)
 
@@ -47,14 +49,14 @@ object Api {
         return r.getString("token")
     }
 
-    /** A call with the account. */
-    fun call(ctx: Context, method: String, path: String, body: JSONObject? = null): JSONObject {
+    /** A call with the account. [readMs]: how long to wait for the answer (a map edit by a big model takes longer). */
+    fun call(ctx: Context, method: String, path: String, body: JSONObject? = null, readMs: Int = READ_MS): JSONObject {
         try {
-            return send(ctx, method, path, body, token(ctx))
+            return send(ctx, method, path, body, token(ctx), readMs)
         } catch (f: Fail) {
             if (f.status != 401 || f.code != "no_account") throw f
             sp(ctx).edit().remove("for").remove("token").remove("account").apply()   // the server forgot it
-            return send(ctx, method, path, body, token(ctx))
+            return send(ctx, method, path, body, token(ctx), readMs)
         }
     }
 
@@ -116,8 +118,8 @@ object Api {
         }
     }
 
-    private fun send(ctx: Context, method: String, path: String, body: JSONObject?, token: String?): JSONObject {
-        val c = open(ctx, method, path, token)
+    private fun send(ctx: Context, method: String, path: String, body: JSONObject?, token: String?, readMs: Int = READ_MS): JSONObject {
+        val c = open(ctx, method, path, token, readMs)
         val bytes = body?.toString()?.toByteArray(Charsets.UTF_8)
         if (bytes != null) {
             c.setRequestProperty("Content-Type", "application/json; charset=utf-8")

@@ -194,7 +194,7 @@ class App:
         b = rq.json()
         p = self.edit.take(rq.aid, str(b.get('batch') or ''))
         if not p:
-            return 410, {'ok': False, 'error': 'expired'}
+            return 410, {'ok': False, 'error': 'expired', 'he': 'עברו יותר מ-10 דקות. אמור את הבקשה שוב'}
         aid, site, say, batch, _ = p
         pid = self.st.add_proposal(aid, site, say, batch, b.get('weight'))
         return 200, {'ok': True, 'proposal': pid, 'status': 'review'}
