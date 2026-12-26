@@ -46,7 +46,8 @@ object Rows {
         return SkiDay(
             LocalDate.parse(r.date),
             if (r.siteKey.isEmpty()) SiteRef.NONE else SiteRef(r.siteKey, r.siteHe, r.siteEn, r.country, r.siteLat, r.siteLon, r.zone),
-            Sum(if (r.skiDay) 1 else 0, r.runs, r.lifts, r.skiM, r.descentM, r.liftM, r.estimatedM, r.netSkiMs, r.blueM, r.redM, r.blackM, r.topAltM),
+            Sum(if (r.skiDay) 1 else 0, r.runs, r.lifts, r.skiM, r.descentM, r.liftM, r.estimatedM, r.netSkiMs, r.blueM, r.redM, r.blackM, r.topAltM,
+                unknownRuns = all.count { it.type == LegType.DESCENT && it.routeUnknown }),
             all.sortedBy { it.startMs }, r.lastPointMs,
         )
     }

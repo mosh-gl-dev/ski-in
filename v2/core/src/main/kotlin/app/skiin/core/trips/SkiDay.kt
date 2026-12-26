@@ -93,11 +93,13 @@ data class Sum(
     val blackM: Double = 0.0,
     /** "הנקודה הגבוהה", metres above the sea; null while no day knows it. */
     val topAltM: Double? = null,
+    /** Descents whose route is not known: counted in "ירידות", not in "על המגלשיים" (spec 10, decision 59). */
+    val unknownRuns: Int = 0,
 ) {
     operator fun plus(o: Sum) = Sum(
         days + o.days, runs + o.runs, lifts + o.lifts, skiM + o.skiM, descentM + o.descentM, liftM + o.liftM,
         estimatedM + o.estimatedM, netSkiMs + o.netSkiMs, blueM + o.blueM, redM + o.redM, blackM + o.blackM,
-        listOfNotNull(topAltM, o.topAltM).maxOrNull(),
+        listOfNotNull(topAltM, o.topAltM).maxOrNull(), unknownRuns + o.unknownRuns,
     )
 }
 

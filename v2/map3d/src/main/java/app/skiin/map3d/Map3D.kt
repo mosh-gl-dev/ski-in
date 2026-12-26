@@ -41,6 +41,9 @@ import kotlinx.coroutines.delay
 import app.skiin.core.sitedoc.SiteDoc
 
 /** Lets a screen move the camera of a [Map3D] it shows: a "whole site" button, a "where am I" button. */
+/** See [Map3DController.look]. */
+data class Look(val e: Double, val n: Double, val distanceM: Double, val headingDeg: Double)
+
 class Map3DController {
     /** What was asked before the view existed; done when it arrives. Only the last request is kept. */
     private var pending: ((Map3DView) -> Unit)? = null
@@ -62,6 +65,13 @@ class Map3DController {
 
     /** Look at a point of the site (site metres), from [distanceM] metres or from where the camera is now. */
     fun centreOn(e: Double, n: Double, distanceM: Double? = null) = on { it.centreOn(e, n, distanceM) }
+
+    /**
+     * Where the camera looks now: the point in the middle of the screen in site metres (east, north), how far the
+     * camera is from it in metres, and its compass heading in degrees. Null before the view exists. Read on the
+     * main thread, where the gestures move the camera.
+     */
+    fun look(): Look? = view?.camera?.let { Look(it.targetX, it.targetY, it.distance, Math.toDegrees(it.yaw)) }
 
     /** Look at the whole of [route], from far enough to see it and never nearer than [minDistanceM]. */
     fun show(route: MapRoute, minDistanceM: Double) {

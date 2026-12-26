@@ -1,5 +1,6 @@
 package app.skiin.stats
 
+import app.skiin.history.UnknownRunsLine
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -154,7 +155,7 @@ private fun Hero(s: Stats, words: Words) {
         s.range == StatsRange.LAST_TRIP -> words.two(words.skiDays(s.sum.days), words.runs(s.sum.runs))
         else -> words.two(words.skiDays(s.sum.days), words.trips(s.trips))
     }
-    Card(Modifier.fillMaxWidth().height(240.dp), radius = 26.dp) {
+    Card(Modifier.fillMaxWidth().heightIn(min = 240.dp), radius = 26.dp) {
         StatsArt(Modifier.fillMaxWidth().height(84.dp))
         Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Txt(caption, 14f, color = Ink.Dim, weight = 500, line = 20f, maxLines = 1)
@@ -163,6 +164,7 @@ private fun Hero(s: Stats, words: Words) {
                 Txt(stringResource(R.string.unit_km), 24f, Modifier.alignByBaseline(), color = Ink.Primary, weight = 800, maxLines = 1)
             }
             Txt(sub, 14f, weight = 500, line = 21f, maxLines = 1)
+            if (s.sum.unknownRuns > 0) UnknownRunsLine(s.sum.unknownRuns)
         }
     }
 }

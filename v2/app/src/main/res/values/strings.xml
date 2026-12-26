@@ -16,7 +16,7 @@
     <string name="rec_baro">לחץ אוויר: %1$s hPa</string>
     <string name="rec_no_baro">אין חיישן לחץ בטלפון הזה</string>
     <string name="rec_file">קובץ: %1$s</string>
-    <string name="rec_target">יעד: מיקום שמיש בכל 5 שניות, ב-90%% מהזמן</string>
+    <string name="rec_target" formatted="false">יעד: מיקום שמיש בכל 5 שניות, ב-90% מהזמן</string>
     <string name="rec_summary_off">מסך כבוי: %1$d דקות, %2$d%% מהחלונות עם מיקום שמיש</string>
     <string name="rec_summary_on">מסך דולק: %1$d דקות, %2$d%% מהחלונות עם מיקום שמיש</string>
     <string name="rec_summary_doze">מתוכן בשינה עמוקה: %1$d דקות, %2$d%%</string>
@@ -438,6 +438,10 @@
     <string name="unit_m">מ׳</string>
     <string name="unit_kmh">קמ״ש</string>
     <string name="unit_hours">שעות</string>
+    <plurals name="unknown_runs_line">
+        <item quantity="one">ירידה אחת בלי מסלול ידוע לא נכנסת לק״מ</item>
+        <item quantity="other">%1$d ירידות בלי מסלול ידוע לא נכנסות לק״מ</item>
+    </plurals>
     <string name="est_line">מתוכם %1$s ק״מ משוערים לפי המפה</string>
     <string name="est_title">חלקים משוערים</string>
     <string name="est_text">כשאין אות מיקום, סקי-אין משלים את הדרך לפי קו הרכבל או המסלול, רק כשיש דרך אחת אפשרית. חלקים כאלה מסומנים בקו מקווקו.</string>

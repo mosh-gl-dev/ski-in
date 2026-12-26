@@ -139,8 +139,11 @@ fun MapScreen(model: MapModel, route: MapRoute?, routeTitle: String?, act: MapAc
         val scope = rememberCoroutineScope()
         EditMic(
             MapModel.SITE,
-            // until the camera reports where it looks, an edit "here" means where I stand, else the middle of the site
-            focus = { me?.let { Pt(it.e, it.n) } ?: doc.bounds.let { b -> Pt((b[0] + b[2]) / 2.0, (b[1] + b[3]) / 2.0) } },
+            // "here" is the middle of the screen in 3D; in the view from above, where I stand, else the middle of the site
+            focus = {
+                camera.look()?.takeIf { model.view3d }?.let { Pt(it.e, it.n) }
+                    ?: me?.let { Pt(it.e, it.n) } ?: doc.bounds.let { b -> Pt((b[0] + b[2]) / 2.0, (b[1] + b[3]) / 2.0) }
+            },
             me = { me?.let { Pt(it.e, it.n) } },
             onDoc = { json ->
                 scope.launch {

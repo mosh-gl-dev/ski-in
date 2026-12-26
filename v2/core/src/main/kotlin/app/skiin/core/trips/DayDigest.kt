@@ -60,6 +60,7 @@ object DayDigest {
             blueM = t.skiMByGrade[Grade.BLUE] ?: 0.0, redM = t.skiMByGrade[Grade.RED] ?: 0.0, blackM = t.skiMByGrade[Grade.BLACK] ?: 0.0,
             // the heights of a site are metres above the base it is drawn on, not above the sea: no day knows its top yet
             topAltM = null,
+            unknownRuns = legs.count { it.type == LegType.DESCENT && it.routeUnknown },
         )
         return SkiDay(date, site, sum, legs, story.points.lastOrNull()?.raw?.timeMs ?: 0L)
     }

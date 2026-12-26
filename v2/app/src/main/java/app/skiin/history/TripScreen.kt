@@ -23,6 +23,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
@@ -143,6 +144,7 @@ private fun Tiles(t: Trip, words: Words) {
             if (pair.size == 1) Box(Modifier.weight(1f))
         }
         if (s.estimatedM >= Rules.ESTIMATED_SHOWN_FROM_M) EstimatedLine(words.estimatedKm(s.estimatedM)) { explain = true }
+        if (s.unknownRuns > 0) UnknownRunsLine(s.unknownRuns)
     }
     if (explain) EstimatedDialog { explain = false }
 }
@@ -156,6 +158,15 @@ fun EstimatedLine(km: String, onClick: () -> Unit) {
     ) {
         LineIcon(Icons.Info, 16.dp, Ink.Dim)
         Txt(stringResource(R.string.est_line, km), 12.5f, color = Ink.Dim, line = 18f)
+    }
+}
+
+/** Why "על המגלשיים" is small when the phone lost its position on many descents. */
+@Composable
+fun UnknownRunsLine(count: Int) {
+    Row(Modifier.heightIn(min = 28.dp).padding(horizontal = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+        LineIcon(Icons.Info, 16.dp, Ink.Dim)
+        Txt(pluralStringResource(R.plurals.unknown_runs_line, count, count), 12.5f, color = Ink.Dim, line = 18f)
     }
 }
 
