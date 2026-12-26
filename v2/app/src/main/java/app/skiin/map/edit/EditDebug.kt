@@ -19,6 +19,9 @@ import app.skiin.BuildConfig
  *     adb shell am broadcast -a app.skiin.EDIT_DEBUG --es cmd say --es say64 <base64 of the UTF-8 words>
  *     adb shell am broadcast -a app.skiin.EDIT_DEBUG --es cmd accept      (also: reject, undo, cancel, dismiss)
  *     adb shell am broadcast -a app.skiin.EDIT_DEBUG --es cmd transport --es to harness   (or server; next app start)
+ *     adb shell am broadcast -a app.skiin.EDIT_DEBUG --es cmd photo --es file <path the app can read>
+ *         e.g. adb push board.jpg /sdcard/Android/data/app.skiin.next/files/board.jpg, then that path: the photo card
+ *     adb shell am broadcast -a app.skiin.EDIT_DEBUG --es cmd sendphoto [--es say64 <base64 words>]
  *
  * Only while the map screen with EditMic is shown. Each command is logged under the tag "EditDebug".
  */
@@ -37,6 +40,13 @@ internal fun EditDebugHook(model: EditMicModel) {
                             ?: i.getStringExtra("say")
                         if (!words.isNullOrBlank()) model.say(words)
                     }
+                    "photo" -> i.getStringExtra("file")?.let { path ->
+                        val cr = c.applicationContext.contentResolver
+                        model.photo { EditPhotoPrep.fromUri(cr, android.net.Uri.fromFile(java.io.File(path))) }
+                    }
+                    "sendphoto" -> model.sendPhoto(
+                        i.getStringExtra("say64")?.let { String(Base64.decode(it, Base64.DEFAULT), Charsets.UTF_8) } ?: "",
+                    )
                     "accept" -> model.accept()
                     "reject" -> model.reject()
                     "undo" -> model.undo()

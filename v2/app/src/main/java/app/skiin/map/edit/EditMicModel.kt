@@ -3,12 +3,14 @@ package app.skiin.map.edit
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.ImageBitmap
 import app.skiin.core.sitedoc.SiteDocParser
 import app.skiin.core.sitedoc.ops.DocHeights
 import app.skiin.core.sitedoc.ops.DocOps
 import app.skiin.core.sitedoc.ops.Pt
 import app.skiin.core.sitedoc.ops.edit.EditClient
 import app.skiin.core.sitedoc.ops.edit.EditContext
+import app.skiin.core.sitedoc.ops.edit.EditPhoto
 import app.skiin.core.sitedoc.ops.edit.EditResult
 import app.skiin.core.sitedoc.ops.edit.EditSession
 import app.skiin.core.sitedoc.ops.edit.EditStep
@@ -49,6 +51,9 @@ sealed class MicUi {
         val noteHe: String? = null,
         val askedSay: String? = null,
     ) : MicUi()
+
+    /** A photo is ready to send ([EditMicModel.photoThumb] shows it): words may be added, or it goes as it is. */
+    data class Photo(val noteHe: String? = null) : MicUi()
 
     /** Waiting for the server ("חושב…" with cancel). */
     data class Thinking(val say: String) : MicUi()
@@ -102,6 +107,10 @@ class EditMicModel(
     var voice: Boolean by mutableStateOf(true)
         private set
 
+    /** The small picture of the photo on the photo card (null: none, or it could not be drawn). */
+    var photoThumb: ImageBitmap? by mutableStateOf(null)
+        private set
+
     /** Set by the composable on every composition (the latest lambdas of the screen). */
     var focus: () -> Pt? = { null }
     var me: () -> Pt? = { null }
@@ -121,7 +130,12 @@ class EditMicModel(
     /** Why the edit is off (the disabled button comes back after the reason was shown). */
     private var offReason: String? = null
     /** Words that came while still loading (e.g. a speech result delivered right after a recreation). */
-    private var pendingSay: Pair<String, String?>? = null
+    private var pendingSay: Triple<String, String?, EditPhoto?>? = null
+    /** The photo of the photo card, before it is sent. */
+    private var attached: EditPhoto? = null
+    /** The photo of the last request (sent again by retry and by a pick of an answer to its question). */
+    private var lastPhoto: EditPhoto? = null
+    private var photoJob: Job? = null
     private var sayJob: Job? = null
     /** Bumped by every request and by [cancel]: only the answer of the current token is shown. */
     private var sayToken = 0L
@@ -176,9 +190,9 @@ class EditMicModel(
         ready = true
         if (ui == MicUi.Loading) ui = MicUi.Idle
         emitIfChanged(force = false)
-        pendingSay?.let { (w, sel) ->
+        pendingSay?.let { (w, sel, p) ->
             pendingSay = null
-            say(w, sel)
+            say(w, sel, p)
         }
         return true
     }
@@ -291,13 +305,63 @@ class EditMicModel(
             r != null -> ui = MicUi.Off(r)
             ui is MicUi.Proposal -> reject()
             ui is MicUi.Thinking -> cancel()
+            ui is MicUi.Photo -> {
+                dropPhoto()
+                ui = MicUi.Idle
+            }
             ui != MicUi.Loading -> ui = MicUi.Idle
         }
     }
 
     /** True while system back should close what the microphone shows (a card, the text box, "חושב…"). */
     val backCloses: Boolean
-        get() = ui.let { it is MicUi.Typing || it is MicUi.Proposal || it is MicUi.Saved || it is MicUi.Message || it is MicUi.Thinking }
+        get() = ui.let {
+            it is MicUi.Typing || it is MicUi.Proposal || it is MicUi.Saved || it is MicUi.Message || it is MicUi.Thinking ||
+                it is MicUi.Photo
+        }
+
+    // ---------------------------------------------------------------- the photo
+
+    /**
+     * A photo was taken or picked: [prepare] turns it into what is sent (it reads and re-encodes the file; it runs on
+     * [io] and returns null when the photo cannot be read). Shows "מכין את התמונה…", then the photo card.
+     */
+    fun photo(prepare: () -> PreparedPhoto?) {
+        if (offReason != null) {
+            explainOff()
+            return
+        }
+        val token = ++sayToken
+        photoJob?.cancel()
+        ui = MicUi.Thinking(EditTexts.PHOTO_READING)
+        photoJob = scope.launch {
+            val p = try { withContext(io) { prepare() } } catch (e: CancellationException) { throw e } catch (_: Exception) { null }
+            if (token != sayToken) return@launch               // cancelled meanwhile
+            if (p == null) {
+                ui = MicUi.Message(EditTexts.PHOTO_BAD, tone = MicTone.Warn)
+                return@launch
+            }
+            attached = p.photo
+            photoThumb = p.thumb
+            ui = MicUi.Photo()
+        }
+    }
+
+    /** Sends the photo of the photo card with [words] (may be empty: the photo is the request). */
+    fun sendPhoto(words: String) {
+        val p = attached ?: return
+        say(words, null, p)
+    }
+
+    /** Neither a camera app nor a photo picker on this phone. */
+    fun noPhotoApp() {
+        ui = MicUi.Message(EditTexts.NO_PHOTO_APP, tone = MicTone.Warn)
+    }
+
+    private fun dropPhoto() {
+        attached = null
+        photoThumb = null
+    }
 
     /** Shows the reason the microphone is off. */
     fun explainOff() {
@@ -310,24 +374,26 @@ class EditMicModel(
      * site, so the question is in the context of the next turn. [selected] = the object the user picked.
      * Words that come while the rules are still loading are kept and sent when they are ready.
      */
-    fun say(text: String, selected: String? = null) {
+    fun say(text: String, selected: String? = null, photo: EditPhoto? = null) {
         val words = text.trim()
         if (offReason != null) {
             explainOff()
             return
         }
-        if (words.isEmpty()) {
+        if (words.isEmpty() && photo == null) {
             notHeard()
             return
         }
+        dropPhoto()
         val s = session
         if (!ready || s == null) {
-            pendingSay = words to selected
+            pendingSay = Triple(words, selected, photo)
             ui = MicUi.Thinking(words)
             return
         }
         lastSay = words
         lastSelected = selected
+        lastPhoto = photo
         val v = runCatching { view() }.getOrNull()?.takeIf { it.spanM.isFinite() && it.spanM > 0 && it.headingDeg.isFinite() }
         val ctx = if (v == null) EditContext(focus = point(focus), me = point(me), selected = selected)
         else EditContext(focus = point(focus), me = point(me), spanM = v.spanM, headingDeg = v.headingDeg, selected = selected)
@@ -336,7 +402,7 @@ class EditMicModel(
         ui = MicUi.Thinking(words)
         sayJob = scope.launch {
             val next = try {
-                withContext(io) { show(s, words, s.say(words, ctx)) }
+                withContext(io) { show(s, EditTexts.quote(words, photo != null), words, s.say(words, ctx, photo)) }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -359,18 +425,20 @@ class EditMicModel(
      */
     fun pick(o: MicOption) {
         val asked = (ui as? MicUi.Typing)?.askedSay
-        say(EditTexts.pickSay(asked, o.label), selected = o.id)
+        say(EditTexts.pickSay(asked, o.label), selected = o.id, photo = lastPhoto)
     }
 
-    /** Sends the last words again (after a transport failure). */
+    /** Sends the last words (and photo) again (after a transport failure). */
     fun retry() {
-        lastSay?.let { say(it, lastSelected) }
+        lastSay?.let { say(it, lastSelected, lastPhoto) }
     }
 
     /** Leaves "חושב…" at once: the request is cancelled (its connection closed) and its answer never shown. */
     fun cancel() {
         sayToken++
         pendingSay = null
+        photoJob?.cancel()
+        photoJob = null
         sayJob?.cancel()
         sayJob = null
         session?.cancel()
@@ -450,8 +518,8 @@ class EditMicModel(
     // ---------------------------------------------------------------- results in words
 
     /** An outcome of EditSession.say as what to show (null: nothing). Runs on [io] (labels read the doc). */
-    private fun show(s: EditSession, say: String, r: EditResult): MicUi? = when (r) {
-        is EditResult.Applied -> MicUi.Proposal(say, r.messageHe, r.proposal.summaryHe)
+    private fun show(s: EditSession, shown: String, say: String, r: EditResult): MicUi? = when (r) {
+        is EditResult.Applied -> MicUi.Proposal(shown, r.messageHe, r.proposal.summaryHe)
         is EditResult.Ask -> MicUi.Typing(
             askHe = r.messageHe, options = r.options.map { MicOption(it, s.labelOf(it)) }, askedSay = say,
         )

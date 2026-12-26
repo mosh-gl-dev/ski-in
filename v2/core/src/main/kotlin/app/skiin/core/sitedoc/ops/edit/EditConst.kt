@@ -59,6 +59,11 @@ object EditConst {
     const val DEVICE = "phone"
 
     /** batch_schema req: the user's words kept with a batch, cut as the harness cuts them. */
+    /** The request text of a photo sent without words (the server uses the same). */
+    const val PHOTO_SAY = "(תמונה)"
+    val PHOTO_TYPES = setOf("image/jpeg", "image/png", "image/webp")
+    /** Base64 characters at most (the server's limit; its body limit is 1.1 MB). */
+    const val PHOTO_MAX_CHARS = 700_000
     const val REQ_MAX = 300           // the Ski-In server takes 2-300 characters (v2/server README)
 
     /** context.py: finger candidates within this distance of a line (points use the same radius). */

@@ -1,6 +1,7 @@
 package app.skiin.map.edit
 
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -39,8 +41,10 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -72,6 +76,9 @@ internal class MicActions(
     val onDismiss: () -> Unit = {},
     val onRetry: () -> Unit = {},
     val onOff: () -> Unit = {},
+    val onCamera: () -> Unit = {},
+    val onGallery: () -> Unit = {},
+    val onSendPhoto: (String) -> Unit = {},
 )
 
 /** Icons the design canvas has none of (ui.Icons belongs to the screen session): the same 24-box line style. */
@@ -82,6 +89,14 @@ internal object MicIcons {
             "M7 10h.01M10.3 10h.01M13.7 10h.01M17 10h.01M8 14.2h8",
     )
     val Close = IconDef("M6.5 6.5l11 11M17.5 6.5l-11 11")
+    val Camera = IconDef(
+        "M4.5 7.5h3l1.6-2.2h5.8l1.6 2.2h3A1.5 1.5 0 0 1 21 9v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18V9a1.5 1.5 0 0 1 1.5-1.5z" +
+            "M12 10a3.4 3.4 0 1 0 0 6.8a3.4 3.4 0 1 0 0-6.8z",
+    )
+    val Gallery = IconDef(
+        "M5 4.5h14A1.5 1.5 0 0 1 20.5 6v12a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18V6A1.5 1.5 0 0 1 5 4.5z" +
+            "M3.5 16l4.5-4.5 3.5 3.5 2.5-2.5 6.5 6.5M15.5 8.5h.01",
+    )
 }
 
 /**
@@ -92,13 +107,14 @@ internal object MicIcons {
 @Composable
 internal fun EditMicContent(
     ui: MicUi, undoOpen: Boolean, voice: Boolean, act: MicActions, modifier: Modifier = Modifier,
-    bottomInset: Dp = 0.dp, draft: String = "",
+    bottomInset: Dp = 0.dp, draft: String = "", photoThumb: ImageBitmap? = null,
 ) {
     Box(modifier.fillMaxSize()) {
         val sheet = Modifier.align(Alignment.BottomCenter).fillMaxWidth()
             .padding(start = EditConst.SHEET_MARGIN_DP.dp, end = EditConst.SHEET_MARGIN_DP.dp, bottom = EditConst.SHEET_MARGIN_DP.dp + bottomInset)
         when (ui) {
             is MicUi.Typing -> TypingCard(ui, voice, act, sheet, draft)
+            is MicUi.Photo -> PhotoCard(ui, photoThumb, act, sheet, draft)
             is MicUi.Proposal -> ProposalCard(ui, act, sheet)
             is MicUi.Saved -> SavedCard(ui, undoOpen, act, sheet)
             is MicUi.Message -> MessageCard(ui, act, sheet)
@@ -117,6 +133,7 @@ internal fun EditMicContent(
                     else -> {
                         if (undoOpen) SmallPill(EditTexts.UNDO_LAST, Ink.AmberSoft, Ink.Amber, act.onUndo)
                         if (voice) RoundChip(MicIcons.Keyboard, EditTexts.KEYBOARD_DESC, act.onKeyboard)
+                        RoundChip(MicIcons.Camera, EditTexts.CAMERA_DESC, act.onCamera)
                         MicButton(enabled = true, voice = voice, onTap = act.onMic, onLong = act.onKeyboard)
                     }
                 }
@@ -283,6 +300,48 @@ private fun TypingCard(ui: MicUi.Typing, voice: Boolean, act: MicActions, modifi
     }
     // open with the keyboard up, except when the card shows a question with answers to tap
     LaunchedEffect(ui) { if (ui.options.isEmpty()) runCatching { focus.requestFocus() } }
+}
+
+/** The photo before it is sent: its picture, optional words, send; or take another / pick one from the gallery. */
+@Composable
+private fun PhotoCard(ui: MicUi.Photo, thumb: ImageBitmap?, act: MicActions, modifier: Modifier, draft: String) {
+    var text by rememberSaveable(ui) { mutableStateOf(draft) }
+    val send = { act.onSendPhoto(text) }
+    SheetCard(modifier, act.onDismiss) {
+        Title(EditTexts.PHOTO_TITLE)
+        ui.noteHe?.let { Txt(it, 13.5f, color = Ink.Warn, line = 19f) }
+        if (thumb != null) {
+            Image(
+                thumb, null,
+                Modifier.fillMaxWidth().height(EditConst.PHOTO_CARD_DP.dp).clip(RoundedCornerShape(14.dp)).background(Ink.Bg),
+                contentScale = ContentScale.Fit,
+            )
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                Modifier.weight(1f).heightIn(min = 46.dp).clip(RoundedCornerShape(14.dp)).background(Ink.Bg)
+                    .border(1.dp, Ink.LineHi, RoundedCornerShape(14.dp)).padding(horizontal = 12.dp, vertical = 10.dp),
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                if (text.isEmpty()) Txt(EditTexts.PHOTO_HINT, 15f, color = Ink.Dim, maxLines = 1)
+                BasicTextField(
+                    text, { text = it }, Modifier.fillMaxWidth(),
+                    textStyle = inkStyle(15f, color = Ink.Text), cursorBrush = SolidColor(Ink.Primary), maxLines = 3,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
+                    keyboardActions = KeyboardActions(onSend = { send() }),
+                )
+            }
+            RoundChip(MicIcons.Gallery, EditTexts.GALLERY_DESC, act.onGallery, bg = Ink.Chip)
+            RoundChip(MicIcons.Camera, EditTexts.RETAKE_DESC, act.onCamera, bg = Ink.Chip)
+            Box(
+                Modifier.size(EditConst.TOUCH_DP.dp).clip(CircleShape).background(Ink.Primary)
+                    .clickable(role = Role.Button, onClick = send)
+                    .semantics { contentDescription = EditTexts.SEND },
+                contentAlignment = Alignment.Center,
+            ) { LineIcon(Icons.Forward, 22.dp, Ink.OnPrimary) }
+        }
+        Txt(EditTexts.PHOTO_PRIVACY, 12.5f, color = Ink.Dim, line = 17f)
+    }
 }
 
 @Composable

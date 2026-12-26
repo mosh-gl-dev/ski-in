@@ -124,7 +124,7 @@ def visible_ids(doc, fx, H, first):
 
 def turn_line(n, t):
     ops_s = '; '.join(t.get('ops_summary') or []) or 'no ops'
-    s = '%d. user: "%s" -> %s' % (n, t.get('say', ''), t.get('outcome', ''))
+    s = '%d. user: "%s"%s -> %s' % (n, t.get('say', ''), ' + a photo' if t.get('photo') else '', t.get('outcome', ''))
     s += ' | ops: %s' % ops_s
     if t.get('created'):
         s += ' | created: %s' % ', '.join(t['created'])

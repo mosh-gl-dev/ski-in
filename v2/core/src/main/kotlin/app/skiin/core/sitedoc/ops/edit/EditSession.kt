@@ -119,15 +119,16 @@ class EditSession(
     }
 
     /**
-     * Sends [text] with [context] and returns the validated outcome. An [EditResult.Applied] becomes the pending
+     * Sends [text] with [context] (and [photo], if any: the text may then be empty and goes as [EditConst.PHOTO_SAY])
+     * and returns the validated outcome. An [EditResult.Applied] becomes the pending
      * proposal (any older one is dropped); anything else clears it, except [EditResult.Cancelled].
      *
      * The text is sent as stored: lone surrogates replaced, stripped as Python strips ([EditClean.say]). The request
      * carries this phone's focus point (`context.focus_point`, the point of the last turn's focus or null), and the
      * answer is validated with that same point.
      */
-    fun say(text: String, context: EditContext): EditResult {
-        val say = EditClean.say(text)
+    fun say(text: String, context: EditContext, photo: EditPhoto? = null): EditResult {
+        val say = EditClean.say(text).ifEmpty { if (photo != null) EditConst.PHOTO_SAY else "" }
         if (say.isEmpty()) return EditResult.Noop(EditTexts.EMPTY_SAY)
         val c = context.finite()
         val call = EditClient.Call()
@@ -139,7 +140,8 @@ class EditSession(
             pendingProposal = null
             try {
                 val fp = EditContext.focusPoint(ops, current().effective, heights, lastFocus)
-                req = EditRequest(site, baseRev, say, c, newBatchId(), layer.batches(), focusPoint = fp, sendFocusPoint = true)
+                req = EditRequest(site, baseRev, say, c, newBatchId(), layer.batches(), focusPoint = fp, sendFocusPoint = true,
+                    photo = photo)
             } catch (e: Exception) {
                 inflight.compareAndSet(call, null)
                 return EditResult.Invalid(listOf(DocError("PHONE", null, e.toString())))

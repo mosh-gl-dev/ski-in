@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asImageBitmap
 import app.cash.paparazzi.DeviceConfig
 import app.cash.paparazzi.Paparazzi
 import app.cash.paparazzi.Snapshot
@@ -46,11 +47,14 @@ class EditMicShots {
         snapshotHandler = toShots(),
     )
 
-    private fun shoot(name: String, ui: MicUi, undoOpen: Boolean = false, voice: Boolean = true, draft: String = "") =
+    private fun shoot(
+        name: String, ui: MicUi, undoOpen: Boolean = false, voice: Boolean = true, draft: String = "",
+        thumb: androidx.compose.ui.graphics.ImageBitmap? = null,
+    ) =
         paparazzi.snapshot("editmic-$name") {
             SkiInTheme {
                 Box(Modifier.fillMaxSize().background(Ink.Snow)) {
-                    EditMicContent(ui, undoOpen, voice, MicActions(), draft = draft)
+                    EditMicContent(ui, undoOpen, voice, MicActions(), draft = draft, photoThumb = thumb)
                 }
             }
         }
@@ -83,6 +87,14 @@ class EditMicShots {
             MicUi.Message(EditTexts.UNREACH_TITLE, EditTexts.unreachHint(Unreach.NO_SERVER), MicTone.Bad, retry = true),
         )
         shoot("13-off-reason", MicUi.Message(EditTexts.OFF_SHORT, EditTexts.NO_RULES, MicTone.Warn))
+        val board = File("../../data-sources/ai/photos/board_b3_closed.jpg").takeIf { it.isFile }?.let { f ->
+            android.graphics.BitmapFactory.decodeFile(f.path)?.let {
+                android.graphics.Bitmap.createScaledBitmap(it, 480, 360, true)
+            }
+        }
+        shoot("14-photo", MicUi.Photo(), thumb = board?.asImageBitmap())
+        shoot("15-photo-words", MicUi.Photo(), draft = "רק B3", thumb = board?.asImageBitmap())
+        shoot("16-photo-proposal", MicUi.Proposal(EditTexts.PHOTO_SAY_SHOWN, "לפי הלוח, אסמן את B3 אידיוך כסגור.", listOf("B3 Idjochbahn ייסגר")))
         shoot("12-invalid", MicUi.Message("השינוי שהוצע לא עבר את הבדיקה בטלפון ולא הוחל.", EditTexts.codes(listOf("PROP")), MicTone.Warn))
     }
 }

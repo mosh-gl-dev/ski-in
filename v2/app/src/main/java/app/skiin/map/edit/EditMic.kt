@@ -43,6 +43,7 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.os.SystemClock
 import android.speech.RecognizerIntent
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -67,11 +68,13 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
+import androidx.core.content.FileProvider
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import app.skiin.core.sitedoc.ops.Pt
 import app.skiin.core.sitedoc.ops.edit.EditClient
+import java.io.File
 import kotlin.math.max
 import kotlin.math.roundToInt
 
@@ -135,6 +138,38 @@ fun EditMic(
         }
     }
 
+    // a photo: the phone's camera app writes into our cache through FileProvider (no CAMERA permission), or the
+    // system photo picker (no storage permission); either way the file is read, re-encoded and the shot deleted
+    val shot = remember(context) { File(File(context.cacheDir, EditConst.PHOTO_DIR), EditConst.PHOTO_FILE) }
+    val resolver = context.applicationContext.contentResolver
+    val gallery = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) model.photo { EditPhotoPrep.fromUri(resolver, uri) }
+    }
+    val pickPhoto = {
+        try {
+            gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+        } catch (_: ActivityNotFoundException) {
+            model.noPhotoApp()
+        }
+    }
+    val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
+        if (ok) model.photo {
+            try { EditPhotoPrep.fromUri(resolver, android.net.Uri.fromFile(shot)) } finally { shot.delete() }
+        } else shot.delete()
+    }
+    val takePhoto = {
+        try {
+            shot.parentFile?.mkdirs()
+            camera.launch(FileProvider.getUriForFile(context, context.packageName + EditConst.PHOTO_AUTHORITY_SUFFIX, shot))
+        } catch (_: ActivityNotFoundException) {
+            pickPhoto()                                        // no camera app: the gallery instead
+        } catch (_: IllegalArgumentException) {
+            pickPhoto()                                        // no FileProvider for this build
+        } catch (_: SecurityException) {
+            pickPhoto()
+        }
+    }
+
     // how much of this box the system bars, the cutout or the keyboard cover at the bottom (insets are not consumed
     // above us, and the box may or may not reach the bottom of the window); the sides are padded by the same insets
     val density = LocalDensity.current
@@ -149,7 +184,9 @@ fun EditMic(
             onMic = listen, onKeyboard = model::openText, onSend = { model.say(it) }, onPick = model::pick,
             onAccept = model::accept, onReject = model::reject, onUndo = model::undo, onCancel = model::cancel,
             onDismiss = model::dismiss, onRetry = model::retry, onOff = model::explainOff,
+            onCamera = takePhoto, onGallery = pickPhoto, onSendPhoto = model::sendPhoto,
         ),
+        photoThumb = model.photoThumb,
         modifier = modifier
             .onGloballyPositioned { c -> belowPx = max(0, view.rootView.height - c.boundsInWindow().bottom.roundToInt()) }
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)),

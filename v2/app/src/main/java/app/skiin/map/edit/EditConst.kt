@@ -32,6 +32,20 @@ object EditConst {
     // ---------------------------------------------------------------- behaviour
 
     /** How long "בטל שינוי אחרון" is offered after an accept. */
+    /** The photo sent with an edit: long edge in px, JPEG quality (lowered down to the minimum to fit the limit). */
+    const val PHOTO_LONG_EDGE = 1600
+    const val PHOTO_QUALITY = 82
+    const val PHOTO_QUALITY_MIN = 58
+    const val PHOTO_MAX_CHARS = app.skiin.core.sitedoc.ops.edit.EditConst.PHOTO_MAX_CHARS
+    /** The small picture on the photo card. */
+    const val THUMB_EDGE = 480
+    const val PHOTO_CARD_DP = 150
+    /** The camera writes here (cacheDir/edit_photo/shot.jpg, shared through FileProvider); deleted once read. */
+    const val PHOTO_DIR = "edit_photo"
+    const val PHOTO_FILE = "shot.jpg"
+    /** FileProvider authority = applicationId + this (AndroidManifest.xml, res/xml/edit_photo_paths.xml). */
+    const val PHOTO_AUTHORITY_SUFFIX = ".editphoto"
+
     const val UNDO_WINDOW_MS = 10_000L
     /** How often the base doc and the personal file are checked for a change (by content). */
     const val WATCH_MS = 1_500L

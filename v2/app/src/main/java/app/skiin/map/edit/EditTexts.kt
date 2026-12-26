@@ -11,6 +11,16 @@ object EditTexts {
     // the button and its helpers
     const val MIC_DESC = "עריכת המפה בקול"
     const val KEYBOARD_DESC = "להקליד במקום לדבר"
+    const val CAMERA_DESC = "לצלם שלט או לוח רכבלים"
+    const val GALLERY_DESC = "לבחור תמונה מהגלריה"
+    const val RETAKE_DESC = "לצלם שוב"
+    const val PHOTO_TITLE = "מה בתמונה צריך לשנות במפה?"
+    const val PHOTO_HINT = "אפשר להוסיף מילים (לא חובה)"
+    const val PHOTO_PRIVACY = "התמונה נשלחת רק לפענוח ולא נשמרת. המיקום שבתמונה נמחק לפני השליחה."
+    const val PHOTO_READING = "מכין את התמונה…"
+    const val PHOTO_BAD = "לא הצלחתי לקרוא את התמונה. אפשר לצלם שוב או לבחור אחרת."
+    const val PHOTO_SAY_SHOWN = "תמונה"
+    const val NO_PHOTO_APP = "אין בטלפון מצלמה או גלריה שאפשר לפתוח מכאן."
     const val SPEECH_PROMPT = "מה לשנות במפה?"
     const val TYPE_HINT = "למשל: הרכבל הזה סגור"
     const val NO_RECOGNIZER = "אין בטלפון זיהוי דיבור. אפשר להקליד."
@@ -61,5 +71,12 @@ object EditTexts {
     fun codes(list: List<String>) = "קודי בדיקה: " + list.distinct().joinToString(", ")
 
     /** What a tapped answer to the model's question sends: the same words and the object picked (with its id selected). */
+    /** How a request is quoted on its card: the words, or "תמונה" / "תמונה: <words>" when it carried a photo. */
+    fun quote(words: String, photo: Boolean) = when {
+        !photo -> words
+        words.isBlank() || words == app.skiin.core.sitedoc.ops.edit.EditConst.PHOTO_SAY -> PHOTO_SAY_SHOWN
+        else -> "$PHOTO_SAY_SHOWN: $words"
+    }
+
     fun pickSay(asked: String?, label: String) = if (asked.isNullOrBlank()) label else "$asked — $label"
 }

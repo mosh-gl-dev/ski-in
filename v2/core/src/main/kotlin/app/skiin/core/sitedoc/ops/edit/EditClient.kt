@@ -137,6 +137,7 @@ data class EditRequest(
     val model: String? = null,
     val focusPoint: Pt? = null,
     val sendFocusPoint: Boolean = false,
+    val photo: EditPhoto? = null,
 ) {
     fun json(): JMap {
         val ctx = context.requestJson()
@@ -146,6 +147,7 @@ data class EditRequest(
             "batch" to batchId, "personal" to ArrayList<Any?>(personal.map { wireBatch(it) }),
         )
         model?.let { m["model"] = it }
+        photo?.let { m["photo"] = it.json() }
         return m
     }
 

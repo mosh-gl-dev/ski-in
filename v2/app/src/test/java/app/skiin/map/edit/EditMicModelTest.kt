@@ -100,6 +100,73 @@ class EditMicModelTest {
 
     private fun b3Open(json: String) = SiteDocParser.parse(json).lifts.first { it.id == "lift:b3" }.open
 
+    private val tinyPhoto = app.skiin.core.sitedoc.ops.edit.EditPhoto("image/jpeg", "QUJD")
+
+    @Test
+    fun aPhotoWithoutWordsGoesAsThePhotoAndIsQuotedAsAPhoto() {
+        val m = model()
+        assertTrue(init(m))
+        onMain { m.photo { PreparedPhoto(tinyPhoto, null) } }
+        waitUi(m, "the photo card") { it is MicUi.Photo }
+        assertTrue(m.backCloses)
+        server.next = 200 to closeB3()
+        onMain { m.sendPhoto("  ") }
+        val p = waitUi(m, "a proposal") { it is MicUi.Proposal } as MicUi.Proposal
+        assertEquals(EditTexts.PHOTO_SAY_SHOWN, p.say)
+        val sent = DocJson.parseObj(server.requests.last())
+        assertEquals(app.skiin.core.sitedoc.ops.edit.EditConst.PHOTO_SAY, sent["say"])
+        assertEquals(mapOf("media_type" to "image/jpeg", "data" to "QUJD"), sent["photo"])
+        assertEquals(null, runBlocking { withContext(main) { m.photoThumb } })
+        onMain { m.accept() }
+        waitUi(m, "saved") { it is MicUi.Saved }
+        assertFalse(b3Open(docs.last()))
+    }
+
+    @Test
+    fun aPhotoWithWordsAndARetrySendsThePhotoAgain() {
+        val m = model()
+        assertTrue(init(m))
+        onMain { m.photo { PreparedPhoto(tinyPhoto, null) } }
+        waitUi(m, "the photo card") { it is MicUi.Photo }
+        server.next = 503 to DocJson.stringify(linkedMapOf("ok" to false, "error" to "edit_off", "he" to "לא זמין"))
+        onMain { m.sendPhoto("הרכבל הזה סגור") }
+        val msg = waitUi(m, "the failure") { it is MicUi.Message } as MicUi.Message
+        assertTrue(msg.retry)
+        server.next = 200 to closeB3()
+        onMain { m.retry() }
+        val p = waitUi(m, "a proposal") { it is MicUi.Proposal } as MicUi.Proposal
+        assertEquals("${EditTexts.PHOTO_SAY_SHOWN}: הרכבל הזה סגור", p.say)
+        val sent = DocJson.parseObj(server.requests.last())
+        assertEquals("הרכבל הזה סגור", sent["say"])
+        assertNotNull(sent["photo"])
+        // the next request in words carries no photo
+        server.next = 200 to closeB3()
+        onMain { m.reject(); m.say("הרכבל הזה סגור") }
+        waitUi(m, "a proposal") { it is MicUi.Proposal }
+        assertFalse(DocJson.parseObj(server.requests.last()).containsKey("photo"))
+    }
+
+    @Test
+    fun anUnreadablePhotoSaysSoAndACancelledOneShowsNothing() {
+        val m = model()
+        assertTrue(init(m))
+        onMain { m.photo { null } }
+        assertEquals(EditTexts.PHOTO_BAD, (waitUi(m, "the message") { it is MicUi.Message } as MicUi.Message).textHe)
+        val gate = java.util.concurrent.CountDownLatch(1)
+        onMain { m.photo { gate.await(); PreparedPhoto(tinyPhoto, null) } }
+        waitUi(m, "reading") { it is MicUi.Thinking }
+        onMain { m.cancel() }
+        gate.countDown()
+        Thread.sleep(200)
+        assertEquals(MicUi.Idle, runBlocking { withContext(main) { m.ui } })
+        onMain { m.photo { PreparedPhoto(tinyPhoto, null) } }
+        waitUi(m, "the photo card") { it is MicUi.Photo }
+        onMain { m.dismiss() }
+        assertEquals(MicUi.Idle, runBlocking { withContext(main) { m.ui } })
+        onMain { m.sendPhoto("x") }                             // dropped with the card: nothing is sent
+        assertEquals(0, server.requests.size)
+    }
+
     @Test
     fun withoutRulesTheMicIsOffWithTheReason() {
         val m = model(Files0(noRules = true))

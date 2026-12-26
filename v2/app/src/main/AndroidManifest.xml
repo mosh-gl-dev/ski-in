@@ -68,5 +68,16 @@
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
         </receiver>
+
+        <!-- the AI map edit from a photo: the camera app writes the shot into cacheDir/edit_photo (map/edit/EditMic.kt) -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.editphoto"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/edit_photo_paths" />
+        </provider>
     </application>
 </manifest>

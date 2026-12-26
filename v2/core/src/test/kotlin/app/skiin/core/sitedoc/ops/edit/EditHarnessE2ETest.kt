@@ -214,4 +214,30 @@ class EditHarnessE2ETest {
         val r = s.say("תסגור את B3", EditContext(focus = Pt(-1308.0, 1259.0)))
         assertEquals(Unreach.NO_SERVER, (r as EditResult.Unreachable).why)
     }
+
+    /** Stage 12 from a photo: a real JPEG with no words goes as "(תמונה)"; the harness takes it, the phone validates. */
+    @Test
+    fun photoWithoutWordsEndToEnd() {
+        val jpg = Fixtures.file("data-sources/ai/photos/board_b3_closed.jpg")
+        assumeNotNull(jpg)
+        val photo = EditPhoto("image/jpeg", java.util.Base64.getEncoder().encodeToString(jpg!!.readBytes()))
+        val s = EditSession(site, ops, base, heights, PersonalLayer(File(dir, EditConst.personalFileName(site)), site),
+            EditClient("http://127.0.0.1:$port"))
+        val r = s.say("  ", EditContext(focus = Pt(-1900.0, 1600.0), me = Pt(-1985.0, 1530.0), spanM = 1500.0), photo)
+        assertTrue("$r ${(r as? EditResult.Invalid)?.errors}", r is EditResult.Applied)
+        assertEquals(listOf("B3 Idjochbahn ייסגר"), (r as EditResult.Applied).proposal.summaryHe)
+        val doc = accept(s)
+        assertNotNull(SiteDocParser.parse(doc.json))
+        val b3 = (DocOps.objects(doc.effective)["lift:b3"] as Map<String, Any?>)["props"] as Map<String, Any?>
+        assertEquals("closed", b3["state"])
+        assertEquals(EditConst.PHOTO_SAY, (PersonalLayer(File(dir, EditConst.personalFileName(site)), site).batches().last()["req"]))
+    }
+
+    /** No words and no photo is still nothing to send. */
+    @Test
+    fun emptyWithoutPhotoIsNoop() {
+        val s = EditSession(site, ops, base, heights, PersonalLayer(File(dir, EditConst.personalFileName(site)), site),
+            EditClient("http://127.0.0.1:$port"))
+        assertTrue(s.say(" ", EditContext()) is EditResult.Noop)
+    }
 }

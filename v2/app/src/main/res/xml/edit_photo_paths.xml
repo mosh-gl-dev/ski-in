@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The AI map edit (map/edit/EditMic.kt): the camera app writes the photo to cacheDir/edit_photo/shot.jpg through
+     FileProvider; the app reads it, re-encodes it without EXIF and deletes it. Nothing else is shared. -->
+<paths>
+    <cache-path name="edit_photo" path="edit_photo/" />
+</paths>
