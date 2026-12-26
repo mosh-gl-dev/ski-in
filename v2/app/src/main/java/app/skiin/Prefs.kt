@@ -103,6 +103,18 @@ class Prefs(context: Context) {
         get() = sp.getString("language", "") ?: ""
         set(v) = sp.edit().putString("language", v).apply()
 
+    // ---- the group (05-group-avatar)
+
+    /** The id of my group on the server, empty when I am in none. The recording sends my position only when set. */
+    var groupId: String
+        get() = sp.getString("groupId", "") ?: ""
+        set(v) = sp.edit().putString("groupId", v).apply()
+
+    /** The last group view the server sent, as JSON, so the group screen opens without signal. */
+    var groupCache: String
+        get() = sp.getString("groupCache", "") ?: ""
+        set(v) = sp.edit().putString("groupCache", v).apply()
+
     // ---- navigation (04-map-navigation)
 
     /** "הנחיות קול בניווט". */

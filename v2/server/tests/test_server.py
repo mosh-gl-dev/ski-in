@@ -162,7 +162,7 @@ class AccountsAndGroups(Base):
 
     def test_admin_passes_to_oldest(self):
         a, ta = self.new()
-        _, g = self.call('POST', '/v1/groups', {'name': 'G'}, ta)
+        _, g = self.call('POST', '/v1/groups', {'name': 'GG'}, ta)
         b, tb = self.new()
         self.clock.t += 1000
         self.call('POST', '/v1/join', {'code': g['invite']['code']}, tb)
@@ -182,7 +182,7 @@ class AccountsAndGroups(Base):
 
     def test_invite_expires_and_is_replaced(self):
         _, ta = self.new()
-        _, g = self.call('POST', '/v1/groups', {'name': 'G'}, ta)
+        _, g = self.call('POST', '/v1/groups', {'name': 'GG'}, ta)
         old = g['invite']['code']
         new = self.call('POST', '/v1/group/invite', token=ta)[1]['code']
         self.assertEqual(self.call('POST', '/v1/join', {'code': old}, self.new()[1])[1]['error'], 'not_found')
@@ -195,7 +195,7 @@ class AccountsAndGroups(Base):
 
     def test_five_wrong_codes_block(self):
         _, ta = self.new()
-        _, g = self.call('POST', '/v1/groups', {'name': 'G'}, ta)
+        _, g = self.call('POST', '/v1/groups', {'name': 'GG'}, ta)
         _, tb = self.new()
         for _ in range(5):
             self.call('POST', '/v1/join', {'code': 'ZZZZZZ'}, tb)
@@ -221,7 +221,7 @@ class Live(Base):
     def group_of_two(self):
         a, ta = self.new('Anna')
         b, tb = self.new('Ben')
-        _, g = self.call('POST', '/v1/groups', {'name': 'G'}, ta)
+        _, g = self.call('POST', '/v1/groups', {'name': 'GG'}, ta)
         self.call('POST', '/v1/join', {'code': g['invite']['code']}, tb)
         return a, ta, b, tb
 
@@ -308,7 +308,7 @@ class Walkie(Base):
     def test_floor_and_message(self):
         a, ta = self.new('Anna')
         b, tb = self.new('Ben')
-        _, g = self.call('POST', '/v1/groups', {'name': 'G'}, ta)
+        _, g = self.call('POST', '/v1/groups', {'name': 'GG'}, ta)
         self.call('POST', '/v1/join', {'code': g['invite']['code']}, tb)
         st = Stream(self.port, tb)
         try:
@@ -336,7 +336,7 @@ class Walkie(Base):
 
     def test_too_long(self):
         _, ta = self.new()
-        self.call('POST', '/v1/groups', {'name': 'G'}, ta)
+        self.call('POST', '/v1/groups', {'name': 'GG'}, ta)
         self.call('POST', '/v1/group/floor', token=ta)
         self.assertEqual(self.call('POST', '/v1/group/voice', b'x', ta, {'X-Duration-Ms': '45000'})[1]['error'],
                          'bad_length')

@@ -1,5 +1,9 @@
 package app.skiin.ui
 
+import app.skiin.group.GroupRepo
+import app.skiin.group.ON_MOUNTAIN_MS
+import app.skiin.group.faceOf
+import app.skiin.home.GroupLine
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -114,7 +118,7 @@ fun TabsHost(state: ShellState, prefs: Prefs) {
             MoreScreen(
                 partner = homeData(prefs).partner,
                 act = MoreActions(
-                    group = soon(R.string.more_group), avatar = soon(R.string.more_avatar), sites = soon(R.string.more_sites),
+                    group = { state.go(Dest.Group) }, avatar = soon(R.string.more_avatar), sites = soon(R.string.more_sites),
                     planner = soon(R.string.more_planner), editMap = { state.go(Dest.DevMap) }, navigate = { state.go(if (NavGuidance.active) Dest.NavGo else Dest.NavPlan) },
                     transfer = soon(R.string.more_transfer), settings = { state.go(Dest.Settings) },
                     partner = { state.tab = Tab.Partners },
@@ -203,13 +207,23 @@ private fun HomeRoute(state: ShellState, prefs: Prefs, tabs: @Composable () -> U
         )
     }
     val act = HomeActions(
-        avatar = soon(R.string.more_avatar), group = soon(R.string.more_group), map = { state.go(Dest.DevMap) },
+        avatar = soon(R.string.more_avatar), group = { state.go(Dest.Group) }, map = { state.go(Dest.DevMap) },
         globe = soon(R.string.home_globe), timeline = soon(R.string.today_timeline), holiday = soon(R.string.away_last_holiday),
         planner = soon(R.string.more_planner), sites = soon(R.string.more_sites),
     )
     val here = place.atSite(now)
     val resort = if (here) place.here else place.last
-    val data = homeData(prefs).let { if (resort.isEmpty()) it else it.copy(resort = resort) }
+    // the group strip is live while home is open (spec 12, "מצב הקבוצה")
+    val grp by GroupRepo.state.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) { GroupRepo.listen(context) }
+    val data = homeData(prefs).let { if (resort.isEmpty()) it else it.copy(resort = resort) }.let { d ->
+        val g = grp.group ?: return@let d
+        val hidden = prefs.hideMe
+        val fresh = g.members.count { m -> m.id != grp.me && !m.hidden && grp.points[m.id]?.let { now - it.t < ON_MOUNTAIN_MS } == true }
+        // me first, then the others
+        val faces = g.members.sortedBy { if (it.id == grp.me) 0 else 1 }.map { faceOf(it) }
+        d.copy(group = GroupLine(faces, fresh + if (!hidden && here && status.running) 1 else 0, g.name, hidden))
+    }
     if (inResort) HomeResortScreen(data, strip, here = here || pretend, act = act, tabs = tabs)
     else HomeAwayScreen(data, strip, act, tabs)
 }

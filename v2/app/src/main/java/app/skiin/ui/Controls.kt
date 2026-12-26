@@ -191,3 +191,26 @@ fun ChoiceChip(text: String, selected: Boolean, onClick: () -> Unit, modifier: M
         contentAlignment = Alignment.Center,
     ) { Txt(text, 13.5f, color = if (selected) Ink.PrimaryText else Ink.Text, weight = 700, maxLines = 1) }
 }
+
+/** A one-line text field of the design: [hint] shows while it is empty. */
+@Composable
+fun TextInput(
+    value: String, onChange: (String) -> Unit, hint: String, modifier: Modifier = Modifier, maxLength: Int = 40,
+    ltr: Boolean = false,
+) {
+    val shape = RoundedCornerShape(14.dp)
+    androidx.compose.foundation.text.BasicTextField(
+        value, { onChange(it.replace("\n", "").take(maxLength)) },
+        modifier.fillMaxWidth().heightIn(min = 52.dp).clip(shape).background(Ink.Bg).border(1.dp, Ink.LineHi, shape)
+            .padding(horizontal = 14.dp, vertical = 14.dp),
+        singleLine = true,
+        textStyle = inkStyle(16f, 500, align = if (ltr) TextAlign.Left else TextAlign.Start),
+        cursorBrush = androidx.compose.ui.graphics.SolidColor(Ink.Primary),
+        decorationBox = { inner ->
+            Box {
+                if (value.isEmpty()) Txt(hint, 15f, color = Ink.Dim, maxLines = 1)
+                inner()
+            }
+        },
+    )
+}

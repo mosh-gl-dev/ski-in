@@ -39,6 +39,8 @@ sealed interface Dest {
     data class DayLine(val date: String) : Dest
     /** The import of a recording file of the first app, under More > "פיתוח". */
     data object DevImport : Dest
+    /** "הקבוצה שלי". */
+    data object Group : Dest
     /** A screen of the spec that is not built yet; [title] is its name (a string resource). */
     data class Soon(val title: Int) : Dest
 }

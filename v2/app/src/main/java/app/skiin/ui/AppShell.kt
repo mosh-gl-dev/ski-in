@@ -132,6 +132,7 @@ fun AppShell(state: ShellState, prefs: Prefs) {
             is Dest.Trip -> TripRoute(state, dest.id)
             is Dest.DayLine -> DayLineRoute(state, prefs, dest.date)
             Dest.DevImport -> ImportRoute(state)
+            Dest.Group -> GroupRoute(state)
             is Dest.Soon -> SoonScreen(stringResource(dest.title)) { state.back() }
         }
     }

@@ -1,0 +1,170 @@
+package app.skiin.net
+
+import android.content.Context
+import app.skiin.BuildConfig
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.BufferedReader
+import java.io.IOException
+import java.io.InputStreamReader
+import java.net.HttpURLConnection
+import java.net.URL
+
+/**
+ * The Ski-In 2 server (v2/server/README.md, "The contract"). Blocking calls: run them off the main thread.
+ *
+ * The account is made on the first call that needs it and is kept in the app's private storage, together with the
+ * server it belongs to, so pointing the app at another server starts a new account there.
+ */
+object Api {
+    /** A refusal of the server ([status] and its [code]), or [OFFLINE] (status 0) when it did not answer. */
+    class Fail(val status: Int, val code: String, val he: String = "") : Exception("$status $code")
+
+    const val OFFLINE = "offline"
+    private const val CONNECT_MS = 10_000
+    private const val READ_MS = 15_000
+
+    private fun sp(ctx: Context) = ctx.applicationContext.getSharedPreferences("skiin.net", Context.MODE_PRIVATE)
+
+    /** The server address. Debug builds talk to the PC through `adb reverse tcp:8080 tcp:8080` until it is set. */
+    fun base(ctx: Context): String =
+        sp(ctx).getString("base", null)?.takeIf { it.isNotBlank() } ?: if (BuildConfig.DEBUG) "http://127.0.0.1:8080" else ""
+
+    fun setBase(ctx: Context, url: String) {
+        sp(ctx).edit().putString("base", url.trim().trimEnd('/')).apply()
+    }
+
+    /** This app's account id on the current server, or null before the first call made one. */
+    fun account(ctx: Context): String? = sp(ctx).takeIf { it.getString("for", null) == base(ctx) }?.getString("account", null)
+
+    @Synchronized
+    private fun token(ctx: Context): String {
+        val p = sp(ctx)
+        val b = base(ctx)
+        if (p.getString("for", null) == b) p.getString("token", null)?.let { return it }
+        val r = send(ctx, "POST", "/v1/account", JSONObject().put("lang", "he").put("app", BuildConfig.VERSION_NAME), null)
+        p.edit().putString("for", b).putString("account", r.getString("account")).putString("token", r.getString("token")).apply()
+        return r.getString("token")
+    }
+
+    /** A call with the account. */
+    fun call(ctx: Context, method: String, path: String, body: JSONObject? = null): JSONObject {
+        try {
+            return send(ctx, method, path, body, token(ctx))
+        } catch (f: Fail) {
+            if (f.status != 401 || f.code != "no_account") throw f
+            sp(ctx).edit().remove("for").remove("token").remove("account").apply()   // the server forgot it
+            return send(ctx, method, path, body, token(ctx))
+        }
+    }
+
+    /** A call without the account and without any id (spec 12: presence, segments, answers). */
+    fun anonymous(ctx: Context, method: String, path: String, body: JSONObject? = null): JSONObject =
+        send(ctx, method, path, body, null)
+
+    /** Raw bytes up (the walkie-talkie). */
+    fun upload(ctx: Context, path: String, bytes: ByteArray, mime: String, headers: Map<String, String>): JSONObject {
+        val c = open(ctx, "POST", path, token(ctx))
+        c.setRequestProperty("Content-Type", mime)
+        for ((k, v) in headers) c.setRequestProperty(k, v)
+        c.doOutput = true
+        return finish(c) { c.outputStream.use { it.write(bytes) } }
+    }
+
+    /** Raw bytes down, with the answer's headers; null on 204. */
+    fun download(ctx: Context, path: String): Pair<ByteArray, Map<String, String>>? {
+        val c = open(ctx, "GET", path, token(ctx))
+        try {
+            val code = c.responseCode
+            if (code == 204) return null
+            if (code !in 200..299) throw fail(c, code)
+            val h = c.headerFields.filterKeys { it != null }.mapValues { it.value.firstOrNull() ?: "" }
+            return c.inputStream.use { it.readBytes() } to h
+        } catch (e: IOException) {
+            throw Fail(0, OFFLINE)
+        } finally {
+            c.disconnect()
+        }
+    }
+
+    /**
+     * The group's event line: [onEvent] gets each event until the server ends the line, the group is gone or the
+     * connection drops (then it throws [Fail] with [OFFLINE]). [stop] is asked between events.
+     */
+    fun stream(ctx: Context, path: String, stop: () -> Boolean, onEvent: (String, JSONObject) -> Unit) {
+        val c = open(ctx, "GET", path, token(ctx), readMs = 25_000)
+        try {
+            val code = c.responseCode
+            if (code != 200) throw fail(c, code)
+            BufferedReader(InputStreamReader(c.inputStream, Charsets.UTF_8)).use { r ->
+                var ev = ""
+                while (!stop()) {
+                    val line = r.readLine() ?: return
+                    when {
+                        line.startsWith("event: ") -> ev = line.substring(7)
+                        line.startsWith("data: ") -> {
+                            onEvent(ev, JSONObject(line.substring(6)))
+                            if (ev == "bye") return
+                        }
+                    }
+                }
+            }
+        } catch (e: IOException) {
+            throw Fail(0, OFFLINE)
+        } finally {
+            c.disconnect()
+        }
+    }
+
+    private fun send(ctx: Context, method: String, path: String, body: JSONObject?, token: String?): JSONObject {
+        val c = open(ctx, method, path, token)
+        val bytes = body?.toString()?.toByteArray(Charsets.UTF_8)
+        if (bytes != null) {
+            c.setRequestProperty("Content-Type", "application/json; charset=utf-8")
+            c.doOutput = true
+        }
+        return finish(c) { if (bytes != null) c.outputStream.use { it.write(bytes) } }
+    }
+
+    private fun open(ctx: Context, method: String, path: String, token: String?, readMs: Int = READ_MS): HttpURLConnection {
+        val b = base(ctx)
+        if (b.isEmpty()) throw Fail(0, OFFLINE)
+        val c = try {
+            URL(b + path).openConnection() as HttpURLConnection
+        } catch (e: IOException) {
+            throw Fail(0, OFFLINE)
+        }
+        c.requestMethod = method
+        c.connectTimeout = CONNECT_MS
+        c.readTimeout = readMs
+        c.useCaches = false
+        if (token != null) c.setRequestProperty("Authorization", "Bearer $token")
+        return c
+    }
+
+    private inline fun finish(c: HttpURLConnection, write: () -> Unit): JSONObject {
+        try {
+            write()
+            val code = c.responseCode
+            if (code !in 200..299) throw fail(c, code)
+            val text = c.inputStream.use { it.readBytes().toString(Charsets.UTF_8) }
+            return if (text.isBlank()) JSONObject() else JSONObject(text)
+        } catch (e: IOException) {
+            throw Fail(0, OFFLINE)
+        } finally {
+            c.disconnect()
+        }
+    }
+
+    private fun fail(c: HttpURLConnection, code: Int): Fail {
+        val j = try {
+            JSONObject(c.errorStream?.use { it.readBytes().toString(Charsets.UTF_8) } ?: "{}")
+        } catch (e: Exception) {
+            JSONObject()
+        }
+        return Fail(code, j.optString("error", "http_$code"), j.optString("he", ""))
+    }
+}
+
+/** The ints of a JSON array, or null. */
+fun JSONArray?.ints(): List<Int>? = this?.let { a -> (0 until a.length()).map { a.optInt(it) } }

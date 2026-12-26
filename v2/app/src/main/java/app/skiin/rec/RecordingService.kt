@@ -31,6 +31,7 @@ import app.skiin.core.rec.Fix
 import app.skiin.core.rec.MinuteLog
 import app.skiin.core.rec.RecFormat
 import app.skiin.core.sites.Site
+import app.skiin.group.LiveSender
 import app.skiin.sites.Sites
 import java.io.File
 
@@ -279,6 +280,8 @@ class RecordingService : Service() {
         // the phone's clock at arrival orders the file; the fix keeps its own time inside the line
         writer?.line(System.currentTimeMillis(), RecFormat.point(deviceId, f))
         minutes.onFix(f.copy(timeMs = System.currentTimeMillis()))
+        // my position to my group and the anonymous presence beacon, each by its own rules (group/LiveSender.kt)
+        LiveSender.onFix(this, f)
         if (f.provider == LocationManager.GPS_PROVIDER || lastFix == null) lastFix = f
     }
 

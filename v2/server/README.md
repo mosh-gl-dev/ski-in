@@ -49,7 +49,7 @@ Group view: `{id, name, admin, members: [{id, name, avatar, hidden}], invite: {c
 
 | Call | Body | Answer |
 |---|---|---|
-| `POST /v1/groups` | `{name (1-30)}` | group view. `409 in_group` when already in one |
+| `POST /v1/groups` | `{name (2-24)}` | group view. `409 in_group` when already in one |
 | `GET /v1/group` | | `{group, removed_from}`. `removed_from` (the group's name) is given once after a removal |
 | `POST /v1/group/invite` | | `{code, expires}`: a new 6-character code for 7 days; the old one stops working |
 | `GET /v1/invite/<code>` | | the group view without the invite, plus `full` and `leaves` (the name of the group the account would leave) |

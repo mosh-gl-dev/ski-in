@@ -14,7 +14,7 @@ GROUP_MAX = 12                   # spec 10, rule 3
 INVITE_DAYS = 7
 INVITE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'   # 6 characters, nothing that reads as another
 NAME_MIN, NAME_MAX = 2, 16
-GROUP_NAME_MAX = 30
+GROUP_NAME_MIN, GROUP_NAME_MAX = 2, 24
 AVATAR_VALUES = 9
 VOICE_MAX_MS = 30_000
 VOICE_KEEP_MS = 24 * 3600_000
@@ -163,7 +163,7 @@ class Store:
         return {'code': code, 'expires': exp}
 
     def create_group(self, aid, name):
-        name = clean_name(name, 1, GROUP_NAME_MAX)
+        name = clean_name(name, GROUP_NAME_MIN, GROUP_NAME_MAX)
         if self.group_of(aid):
             raise Err(409, 'in_group')
         gid = secrets.token_hex(6)
@@ -255,7 +255,7 @@ class Store:
 
     def rename(self, aid, name):
         gid = self._need_admin(aid)
-        self.q('UPDATE groups SET name=? WHERE id=?', clean_name(name, 1, GROUP_NAME_MAX), gid)
+        self.q('UPDATE groups SET name=? WHERE id=?', clean_name(name, GROUP_NAME_MIN, GROUP_NAME_MAX), gid)
         return gid
 
     def remove(self, aid, who):

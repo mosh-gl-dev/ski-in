@@ -1,0 +1,122 @@
+package app.skiin.ui
+
+import android.content.Intent
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.skiin.R
+import app.skiin.group.GroupActions
+import app.skiin.group.GroupRepo
+import app.skiin.group.GroupScreen
+import app.skiin.group.GroupView
+import app.skiin.group.JoinAsk
+import app.skiin.group.MyNameAsk
+import app.skiin.group.MyPlace
+import app.skiin.net.Api
+import app.skiin.rec.PlaceState
+import app.skiin.rec.RecState
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+/** "הקבוצה שלי" with the server behind it. The event line is open only while this screen is. */
+@Composable
+fun GroupRoute(state: ShellState) {
+    val context = LocalContext.current
+    val ui by GroupRepo.state.collectAsStateWithLifecycle()
+    val rec by RecState.status.collectAsStateWithLifecycle()
+    val place by PlaceState.status.collectAsStateWithLifecycle()
+    val scope = rememberCoroutineScope()
+    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    var busy by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf<String?>(null) }
+    var askName by remember { mutableStateOf<(() -> Unit)?>(null) }
+    var joining by remember { mutableStateOf<Triple<GroupView, Boolean, String?>?>(null) }
+    var joinCode by remember { mutableStateOf("") }
+    var listenKey by remember { mutableLongStateOf(0L) }
+    val generic = stringResource(R.string.grp_error)
+    val offlineText = stringResource(R.string.grp_offline_first)
+
+    LaunchedEffect(listenKey) { GroupRepo.listen(context) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(15_000)
+            now = System.currentTimeMillis()
+        }
+    }
+
+    fun run(block: suspend () -> Unit) {
+        scope.launch {
+            busy = true
+            error = null
+            try {
+                block()
+            } catch (f: Api.Fail) {
+                error = f.he.ifEmpty { if (f.status == 0) offlineText else generic }
+            } finally {
+                busy = false
+            }
+        }
+    }
+
+    val fix = rec.lastFix
+    val me = MyPlace(fix?.lat, fix?.lon, place.atSite(now), rec.running)
+    val inviteTitle = ui.group?.name ?: ""
+    GroupScreen(
+        ui, me, now, busy = busy, error = error,
+        act = GroupActions(
+            back = { state.back() },
+            needName = { then -> if (ui.myName.isNotEmpty()) then() else askName = then },
+            create = { name -> run { GroupRepo.create(context, name); listenKey++ } },
+            haveCode = { code ->
+                run {
+                    joinCode = code
+                    joining = GroupRepo.preview(context, code)
+                }
+            },
+            invite = {
+                run {
+                    val code = try {
+                        GroupRepo.invite(context)
+                    } catch (f: Api.Fail) {
+                        if (f.status == 0) ui.group?.invite ?: throw f else throw f
+                    }
+                    val text = context.getString(R.string.grp_invite_text, inviteTitle, code)
+                    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
+                    context.startActivity(Intent.createChooser(send, context.getString(R.string.grp_invite)))
+                }
+            },
+            setHidden = { on -> run { GroupRepo.setHidden(context, on) } },
+            leave = { run { GroupRepo.leave(context) } },
+            rename = { name -> run { GroupRepo.rename(context, name) } },
+            remove = { id -> run { GroupRepo.remove(context, id) } },
+            retry = { listenKey++ },
+            removedSeen = { GroupRepo.seenRemoved() },
+        ),
+    )
+    askName?.let { then ->
+        MyNameAsk(ok = { name ->
+            askName = null
+            run {
+                GroupRepo.setName(context, name)
+                then()
+            }
+        }, cancel = { askName = null })
+    }
+    joining?.let { (g, full, leaves) ->
+        JoinAsk(g, full, leaves, join = {
+            joining = null
+            run {
+                GroupRepo.join(context, joinCode)
+                listenKey++                              // a new group: a new event line
+            }
+        }, notNow = { joining = null })
+    }
+}

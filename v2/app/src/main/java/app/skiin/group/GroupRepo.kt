@@ -1,0 +1,215 @@
+package app.skiin.group
+
+import android.content.Context
+import app.skiin.Prefs
+import app.skiin.net.Api
+import app.skiin.net.ints
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.withContext
+import org.json.JSONObject
+import kotlin.coroutines.coroutineContext
+
+data class Member(val id: String, val name: String, val avatar: List<Int>?, val hidden: Boolean)
+
+data class GroupView(val id: String, val name: String, val admin: String, val members: List<Member>, val invite: String?) {
+    companion object {
+        fun of(j: JSONObject): GroupView {
+            val ms = j.optJSONArray("members")
+            return GroupView(
+                j.getString("id"), j.optString("name"), j.optString("admin"),
+                (0 until (ms?.length() ?: 0)).map { i ->
+                    val m = ms!!.getJSONObject(i)
+                    Member(m.getString("id"), m.optString("name").takeUnless { m.isNull("name") } ?: "", m.optJSONArray("avatar").ints(),
+                        m.optBoolean("hidden"))
+                },
+                j.optJSONObject("invite")?.optString("code")?.takeIf { it.isNotEmpty() },
+            )
+        }
+    }
+}
+
+/** A friend's last point. [doing] is lift, ski, stand, walk, eat or unknown; never a speed. */
+data class Point(val member: String, val lat: Double, val lon: Double, val alt: Double?, val t: Long, val doing: String, val site: String) {
+    companion object {
+        fun of(j: JSONObject) = Point(
+            j.getString("member"), j.getDouble("lat"), j.getDouble("lon"),
+            if (j.isNull("alt")) null else j.optDouble("alt"), j.getLong("t"), j.optString("doing", "unknown"), j.optString("site"),
+        )
+    }
+}
+
+data class Voice(val id: String, val from: String, val t: Long, val ms: Int)
+
+/** What the group screens show. [loaded] is false until the server answered once or a saved copy was read. */
+data class GroupUi(
+    val loaded: Boolean = false,
+    val me: String? = null,
+    val myName: String = "",
+    val group: GroupView? = null,
+    val points: Map<String, Point> = emptyMap(),
+    val offline: Boolean = false,
+    val removedFrom: String? = null,
+    val voice: Voice? = null,
+    val speaker: String? = null,
+)
+
+/**
+ * The one holder of the group: the screens read [state], the recording reads [Prefs.groupId] and [Prefs.hideMe].
+ * The last group view is kept on the phone, so the screen opens with it at once and without signal.
+ */
+object GroupRepo {
+    private val flow = MutableStateFlow(GroupUi())
+    val state: StateFlow<GroupUi> get() = flow
+
+    private fun keep(ctx: Context, g: GroupView?, raw: JSONObject?) {
+        val p = Prefs(ctx)
+        p.groupId = g?.id ?: ""
+        p.groupCache = raw?.toString() ?: ""
+    }
+
+    /** The saved copy, before any answer. */
+    fun warm(ctx: Context) {
+        if (flow.value.loaded) return
+        val p = Prefs(ctx)
+        val g = p.groupCache.takeIf { it.isNotEmpty() }?.let { runCatching { GroupView.of(JSONObject(it)) }.getOrNull() }
+        flow.update { it.copy(loaded = g != null || p.groupId.isEmpty() && Api.account(ctx) != null, group = g, me = Api.account(ctx)) }
+    }
+
+    /** Asks the server for me and my group. */
+    suspend fun refresh(ctx: Context) = io {
+        val me = Api.call(ctx, "GET", "/v1/me")
+        val gj = me.optJSONObject("group")
+        val g = gj?.let { GroupView.of(it) }
+        keep(ctx, g, gj)
+        val removed = if (g == null) Api.call(ctx, "GET", "/v1/group").optString("removed_from").takeIf { it.isNotEmpty() && it != "null" } else null
+        // the switch on the phone is the truth for hiding; the server follows it
+        val hide = Prefs(ctx).hideMe
+        if (me.optBoolean("hidden") != hide) Api.call(ctx, "POST", "/v1/hide", JSONObject().put("on", hide))
+        flow.update {
+            it.copy(loaded = true, me = me.getString("account"), myName = me.optString("name").takeUnless { me.isNull("name") } ?: "",
+                group = g, offline = false, removedFrom = removed ?: it.removedFrom, points = if (g == null) emptyMap() else it.points)
+        }
+    }
+
+    /**
+     * Keeps the event line open while the calling screen lives: the whole picture first, then every change.
+     * Without signal it marks the state offline and tries again after 2, 4, 8 ... 30 seconds.
+     */
+    suspend fun listen(ctx: Context) {
+        warm(ctx)
+        var wait = 2_000L
+        while (coroutineContext.isActive) {
+            try {
+                refresh(ctx)
+                if (flow.value.group == null) {
+                    delay(15_000)                                   // a join from another phone shows up anyway
+                    continue
+                }
+                val job = coroutineContext[Job]
+                io {
+                    Api.stream(ctx, "/v1/group/stream", stop = { job?.isActive != true }) { ev, d -> onEvent(ctx, ev, d) }
+                }
+                wait = 2_000L
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                if (e !is Api.Fail || e.status == 0) flow.update { it.copy(offline = true, loaded = true) }
+                delay(wait)
+                wait = (wait * 2).coerceAtMost(30_000L)
+            }
+        }
+    }
+
+    private fun onEvent(ctx: Context, ev: String, d: JSONObject) {
+        when (ev) {
+            "snapshot" -> {
+                val g = GroupView.of(d.getJSONObject("group"))
+                keep(ctx, g, d.getJSONObject("group"))
+                val pts = d.optJSONArray("points")
+                val v = d.optJSONObject("voice")
+                flow.update {
+                    it.copy(group = g, offline = false,
+                        points = (0 until (pts?.length() ?: 0)).map { i -> Point.of(pts!!.getJSONObject(i)) }.associateBy { p -> p.member },
+                        voice = v?.let { x -> Voice(x.getString("id"), x.getString("from"), x.getLong("t"), x.getInt("ms")) })
+                }
+            }
+            "pos" -> Point.of(d).let { p -> flow.update { it.copy(points = it.points + (p.member to p)) } }
+            "gone" -> d.getString("member").let { m -> flow.update { it.copy(points = it.points - m) } }
+            "members" -> {
+                val g = GroupView.of(d)
+                keep(ctx, g, d)
+                flow.update { s -> s.copy(group = g, points = s.points.filterKeys { k -> g.members.any { it.id == k && !it.hidden } }) }
+            }
+            "floor" -> flow.update { it.copy(speaker = d.optString("speaker")) }
+            "voice" -> flow.update { it.copy(speaker = null, voice = Voice(d.getString("id"), d.getString("from"), d.getLong("t"), d.getInt("ms"))) }
+            "bye" -> {
+                keep(ctx, null, null)
+                flow.update { it.copy(group = null, points = emptyMap()) }
+            }
+        }
+    }
+
+    // ---- actions. Each throws Api.Fail; the screen shows its Hebrew text.
+
+    suspend fun setName(ctx: Context, name: String) = io {
+        Api.call(ctx, "PUT", "/v1/me", JSONObject().put("name", name))
+        flow.update { it.copy(myName = name) }
+    }
+
+    suspend fun create(ctx: Context, name: String) = io {
+        val g = Api.call(ctx, "POST", "/v1/groups", JSONObject().put("name", name))
+        keep(ctx, GroupView.of(g), g)
+        flow.update { it.copy(group = GroupView.of(g), removedFrom = null) }
+    }
+
+    /** The confirmation of an invite: the group, whether it is full, and the group the join would leave. */
+    suspend fun preview(ctx: Context, code: String): Triple<GroupView, Boolean, String?> = io {
+        val j = Api.call(ctx, "GET", "/v1/invite/" + codeOf(code))
+        Triple(GroupView.of(j), j.optBoolean("full"), j.optString("leaves").takeIf { !j.isNull("leaves") && it.isNotEmpty() })
+    }
+
+    suspend fun join(ctx: Context, code: String) = io {
+        val g = Api.call(ctx, "POST", "/v1/join", JSONObject().put("code", codeOf(code)))
+        keep(ctx, GroupView.of(g), g)
+        flow.update { it.copy(group = GroupView.of(g), removedFrom = null, points = emptyMap()) }
+    }
+
+    suspend fun leave(ctx: Context) = io {
+        Prefs(ctx).groupId = ""                                    // the phone stops sending at once
+        Api.call(ctx, "POST", "/v1/group/leave")
+        keep(ctx, null, null)
+        flow.update { it.copy(group = null, points = emptyMap()) }
+    }
+
+    suspend fun rename(ctx: Context, name: String) = io { Api.call(ctx, "POST", "/v1/group/rename", JSONObject().put("name", name)) }
+
+    suspend fun remove(ctx: Context, member: String) = io { Api.call(ctx, "POST", "/v1/group/remove", JSONObject().put("account", member)) }
+
+    /** A fresh invite code (the old one stops working). */
+    suspend fun invite(ctx: Context): String = io { Api.call(ctx, "POST", "/v1/group/invite").getString("code") }
+
+    /** "הסתר אותי": the phone stops at once; the server is told now or with the next refresh. */
+    suspend fun setHidden(ctx: Context, on: Boolean) {
+        Prefs(ctx).hideMe = on
+        flow.update { s -> s.copy(group = s.group?.let { g -> g.copy(members = g.members.map { if (it.id == s.me) it.copy(hidden = on) else it }) }) }
+        try {
+            io { Api.call(ctx, "POST", "/v1/hide", JSONObject().put("on", on)) }
+        } catch (f: Api.Fail) {
+            if (f.status != 0) throw f
+        }
+    }
+
+    fun seenRemoved() = flow.update { it.copy(removedFrom = null) }
+
+    /** The six characters at the end of an invite link, or the code itself. */
+    fun codeOf(s: String): String = s.trim().filter { it.isLetterOrDigit() }.takeLast(6).uppercase()
+
+    private suspend fun <T> io(block: suspend () -> T): T = withContext(Dispatchers.IO) { block() }
+}
