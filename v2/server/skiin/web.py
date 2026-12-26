@@ -1,0 +1,399 @@
+"""The HTTP side: routing, sign-in by token, the anonymous rule, the event line, the admin pages.
+
+Plain http.server with a thread per request. TLS is the job of the host in front (Fly.io terminates it)."""
+import json
+import re
+import threading
+import time
+import urllib.parse
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+from . import admin as admin_mod
+from .hub import frame
+from .store import Err
+
+MAX_BODY = 1_100_000
+PING_S = 10                 # a ping on the event line; a member who left is cut off within this
+
+
+class App:
+    def __init__(self, store, hub, edit, admin, log=print):
+        self.st, self.hub, self.edit, self.admin, self.log = store, hub, edit, admin, log
+        self.routes = []
+        self.started = time.time()
+        self.stats = {'req': 0, 'err': 0}
+        r = self.route
+        r('GET', r'/health', self.health, auth=None)
+        r('POST', r'/v1/account', self.account, auth=None)
+        r('GET', r'/v1/me', self.get_me)
+        r('PUT', r'/v1/me', self.put_me)
+        r('DELETE', r'/v1/me', self.del_me)
+        r('POST', r'/v1/push-token', self.push_token)
+        r('POST', r'/v1/groups', self.new_group)
+        r('GET', r'/v1/group', self.get_group)
+        r('POST', r'/v1/group/invite', self.invite)
+        r('POST', r'/v1/group/leave', self.leave)
+        r('POST', r'/v1/group/rename', self.rename)
+        r('POST', r'/v1/group/remove', self.remove)
+        r('GET', r'/v1/group/stream', self.stream)
+        r('POST', r'/v1/group/floor', self.floor)
+        r('POST', r'/v1/group/voice', self.put_voice)
+        r('GET', r'/v1/group/voice', self.get_voice)
+        r('GET', r'/v1/invite/(?P<code>[A-Za-z0-9]{6})', self.preview)
+        r('POST', r'/v1/join', self.join)
+        r('POST', r'/v1/live', self.live)
+        r('POST', r'/v1/hide', self.hide)
+        r('POST', r'/v1/presence', self.presence, auth='anon')
+        r('GET', r'/v1/counts', self.counts, auth=None)
+        r('POST', r'/v1/edit', self.do_edit)
+        r('POST', r'/v1/edit/submit', self.submit_edit)
+        r('GET', r'/admin', self.admin_page, auth=None)
+        r('POST', r'/admin/login', self.admin_login, auth=None)
+        r('GET', r'/admin/logout', self.admin_logout, auth=None)
+        r('GET', r'/admin/api/live', self.admin_live, auth='admin')
+        r('GET', r'/admin/api/site/(?P<site>[0-9a-f]{12})', self.admin_site, auth='admin')
+
+    def route(self, method, pattern, fn, auth='account'):
+        self.routes.append((method, re.compile(pattern + '$'), fn, auth))
+
+    # ------------------------------------------------------------------ handlers: return (status, body[, headers])
+
+    def health(self, rq):
+        return 200, {'ok': True, 'edit': self.edit.mode, 'listeners': self.hub.listeners(),
+                     'up_s': int(time.time() - self.started)}
+
+    def account(self, rq):
+        b = rq.json()
+        aid, token = self.st.create_account(b.get('lang', 'he'), b.get('app', ''))
+        return 200, {'account': aid, 'token': token}
+
+    def get_me(self, rq):
+        me = self.st.me(rq.aid)
+        if me['group']:
+            me['group'] = self.st.group_view(me['group'])
+        return 200, me
+
+    def put_me(self, rq):
+        b = rq.json()
+        self.st.set_profile(rq.aid, b.get('name'), b.get('avatar'), b.get('walkie'))
+        g = self.st.group_of(rq.aid)
+        if g:
+            self.hub.send(g, 'members', self.st.group_view(g))
+        return 200, {'ok': True}
+
+    def del_me(self, rq):
+        g = self.st.delete_account(rq.aid)
+        if g:
+            self._group_changed(g, gone=rq.aid)
+        return 200, {'ok': True}
+
+    def push_token(self, rq):
+        b = rq.json()
+        self.st.set_push(rq.aid, b.get('token', ''), b.get('kinds'))
+        return 200, {'ok': True}
+
+    def new_group(self, rq):
+        g = self.st.create_group(rq.aid, rq.json().get('name'))
+        return 200, self.st.group_view(g)
+
+    def get_group(self, rq):
+        me = self.st.me(rq.aid)
+        out = {'group': self.st.group_view(me['group']) if me['group'] else None, 'removed_from': me['removed_from']}
+        if me['removed_from']:
+            self.st.seen_removed(rq.aid)                       # "רואה בפתיחה הבאה": shown once
+        return 200, out
+
+    def invite(self, rq):
+        return 200, self.st.invite(rq.aid)
+
+    def preview(self, rq, code):
+        return 200, self.st.preview(rq.aid, code)
+
+    def join(self, rq):
+        gid, left = self.st.join(rq.aid, rq.json().get('code'))
+        if left:
+            self._group_changed(left, gone=rq.aid)
+        self._group_changed(gid)
+        return 200, self.st.group_view(gid)
+
+    def leave(self, rq):
+        gid = self.st.leave(rq.aid)
+        self._group_changed(gid, gone=rq.aid)
+        return 200, {'ok': True}
+
+    def rename(self, rq):
+        self._group_changed(self.st.rename(rq.aid, rq.json().get('name')))
+        return 200, {'ok': True}
+
+    def remove(self, rq):
+        who = str(rq.json().get('account') or '')
+        self._group_changed(self.st.remove(rq.aid, who), gone=who)
+        return 200, {'ok': True}
+
+    def _group_changed(self, gid, gone=None):
+        if gone:
+            self.hub.kick(gid, gone)
+            self.hub.send(gid, 'gone', {'member': gone})
+        v = self.st.group_view(gid)
+        if v:
+            self.hub.send(gid, 'members', v)
+        else:
+            self.hub.kick_all(gid)
+
+    def live(self, rq):
+        b = rq.json()
+        gid, p = self.st.put_live(rq.aid, b.get('lat'), b.get('lon'), b.get('alt'), b.get('t', self.st.clock()),
+                                  b.get('doing'), b.get('site'))
+        self.hub.send(gid, 'pos', p, skip=rq.aid)
+        return 200, {'ok': True, 'site': p['site']}
+
+    def hide(self, rq):
+        on = bool(rq.json().get('on'))
+        g = self.st.set_hidden(rq.aid, on)
+        if g:
+            if on:
+                self.hub.send(g, 'gone', {'member': rq.aid})
+            self.hub.send(g, 'members', self.st.group_view(g))
+        return 200, {'ok': True, 'hidden': on}
+
+    def floor(self, rq):
+        gid, out = self.st.take_floor(rq.aid)
+        if out['granted']:
+            self.hub.send(gid, 'floor', {'speaker': rq.aid, 'until': out['until']}, skip=rq.aid)
+        return 200, out
+
+    def put_voice(self, rq):
+        gid, v = self.st.put_voice(rq.aid, rq.body, rq.headers.get('X-Duration-Ms'),
+                                   rq.headers.get('Content-Type'))
+        self.hub.send(gid, 'voice', v, skip=rq.aid)
+        return 200, {'ok': True, 'id': v['id']}
+
+    def get_voice(self, rq):
+        v = self.st.get_voice(rq.aid)
+        if not v:
+            return 204, b''
+        return 200, bytes(v['data']), {'Content-Type': v['mime'], 'X-Voice-Id': v['id'], 'X-From': v['from'],
+                                       'X-T': str(v['t']), 'X-Duration-Ms': str(v['ms'])}
+
+    def presence(self, rq):
+        b = rq.json()
+        self.st.presence(b.get('site'), b.get('pid'))
+        return 200, {'ok': True}
+
+    def counts(self, rq):
+        ids = [x for x in (rq.query.get('site') or '').split(',') if x][:200]
+        cc = (rq.query.get('country') or '').upper()
+        if cc:
+            ids += [s.id for s in self.st.cat.sites if cc in s.cc]
+        return 200, {'counts': self.st.counts(ids)}
+
+    def do_edit(self, rq):
+        return self.edit.edit(rq.aid, rq.json())
+
+    def submit_edit(self, rq):
+        b = rq.json()
+        p = self.edit.take(rq.aid, str(b.get('batch') or ''))
+        if not p:
+            return 410, {'ok': False, 'error': 'expired'}
+        aid, site, say, batch, _ = p
+        pid = self.st.add_proposal(aid, site, say, batch, b.get('weight'))
+        return 200, {'ok': True, 'proposal': pid, 'status': 'review'}
+
+    # ------------------------------------------------------------------ admin
+
+    def admin_page(self, rq):
+        if self.admin.check(rq.cookie('adm')):
+            return 200, admin_mod.LIVE_HTML.encode('utf-8'), {'Content-Type': 'text/html; charset=utf-8'}
+        return 200, admin_mod.LOGIN_HTML.replace('%ERR%', '').encode('utf-8'), {'Content-Type': 'text/html; charset=utf-8'}
+
+    def admin_login(self, rq):
+        f = urllib.parse.parse_qs(rq.body.decode('utf-8', 'replace'))
+        c, err = self.admin.login((f.get('pw') or [''])[0], (f.get('code') or [''])[0])
+        self.st.admin_log(rq.ip, 'login ok' if c else 'login failed')
+        if not c:
+            return 401, admin_mod.LOGIN_HTML.replace('%ERR%', err).encode('utf-8'), {'Content-Type': 'text/html; charset=utf-8'}
+        return 303, b'', {'Location': '/admin',
+                          'Set-Cookie': 'adm=%s; Path=/admin; HttpOnly; Secure; SameSite=Strict' % c}
+
+    def admin_logout(self, rq):
+        self.admin.logout(rq.cookie('adm'))
+        return 303, b'', {'Location': '/admin', 'Set-Cookie': 'adm=; Path=/admin; Max-Age=0'}
+
+    def admin_live(self, rq):
+        return 200, self.st.admin_live()
+
+    def admin_site(self, rq, site):
+        return 200, self.st.admin_points(site)
+
+    # ------------------------------------------------------------------ the event line
+
+    def stream(self, rq):
+        """Opens with the whole picture, then pos / gone / members / floor / voice, and bye when the member is out."""
+        gid = self.st.group_of(rq.aid)
+        if not gid:
+            raise Err(409, 'no_group')
+        lis = self.hub.listen(gid, rq.aid)
+        h = rq.handler
+        try:
+            h.send_response(200)
+            h.send_header('Content-Type', 'text/event-stream; charset=utf-8')
+            h.send_header('Cache-Control', 'no-cache')
+            h.send_header('X-Accel-Buffering', 'no')
+            h.end_headers()
+            h.wfile.write(frame('snapshot', {'group': self.st.group_view(gid), 'points': self.st.group_points(gid),
+                                             'voice': _voice_head(self.st.get_voice(rq.aid))}))
+            h.wfile.flush()
+            while not lis.closed:
+                try:
+                    ev, data = lis.q.get(timeout=PING_S)
+                except Exception:
+                    if self.st.group_of(rq.aid) != gid:
+                        ev, data = 'bye', {}
+                    else:
+                        h.wfile.write(b': ping\n\n')
+                        h.wfile.flush()
+                        continue
+                h.wfile.write(frame(ev, data))
+                h.wfile.flush()
+                if ev == 'bye':
+                    break
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError, OSError):
+            pass
+        finally:
+            self.hub.drop(gid, lis)
+        return None
+
+
+def _voice_head(v):
+    return None if not v else {k: v[k] for k in ('id', 'from', 't', 'ms')}
+
+
+class Request:
+    def __init__(self, handler, method):
+        self.handler, self.method = handler, method
+        u = urllib.parse.urlsplit(handler.path)
+        self.path = u.path.rstrip('/') or '/'
+        self.query = {k: v[0] for k, v in urllib.parse.parse_qs(u.query).items()}
+        self.headers = handler.headers
+        n = int(handler.headers.get('Content-Length') or 0)
+        if n > MAX_BODY:
+            raise Err(413, 'too_big')
+        self.body = handler.rfile.read(n) if n else b''
+        self.ip = handler.headers.get('Fly-Client-IP') or handler.client_address[0]
+        self.aid = None
+
+    def json(self):
+        if not self.body:
+            return {}
+        try:
+            v = json.loads(self.body.decode('utf-8'))
+        except (UnicodeDecodeError, ValueError):
+            raise Err(400, 'bad_json')
+        if not isinstance(v, dict):
+            raise Err(400, 'bad_json')
+        return v
+
+    def bearer(self):
+        a = self.headers.get('Authorization') or ''
+        return a[7:].strip() if a.startswith('Bearer ') else None
+
+    def cookie(self, name):
+        for part in (self.headers.get('Cookie') or '').split(';'):
+            k, _, v = part.strip().partition('=')
+            if k == name:
+                return v
+        return None
+
+
+def make_handler(app):
+    class Handler(BaseHTTPRequestHandler):
+        server_version = 'SkiIn/2'
+        sys_version = ''
+        anon = False
+
+        def _go(self, method):
+            app.stats['req'] += 1
+            self.anon = False
+            try:
+                rq = Request(self, method)
+                for m, rx, fn, auth in app.routes:
+                    mt = rx.match(rq.path)
+                    if not mt or m != method:
+                        continue
+                    if auth == 'anon':
+                        self.anon = True
+                        if rq.bearer() or rq.headers.get('Cookie'):
+                            raise Err(400, 'not_anonymous')    # spec 12: an anonymous call never carries an id
+                    elif auth == 'account':
+                        rq.aid = app.st.account_of(rq.bearer())
+                        if not rq.aid:
+                            raise Err(401, 'no_account')
+                    elif auth == 'admin' and not app.admin.check(rq.cookie('adm')):
+                        raise Err(401, 'no_admin')
+                    out = fn(rq, **mt.groupdict())
+                    if out is not None:
+                        self._send(*out)
+                    return
+                raise Err(404, 'no_route')
+            except Err as e:
+                if e.status >= 500:
+                    app.stats['err'] += 1
+                self._send(e.status, {'ok': False, 'error': e.code, 'he': e.he})
+            except Exception as e:                             # keep serving; report the failure
+                app.stats['err'] += 1
+                app.log('error %s %s: %s: %s' % (method, self.path.split('?')[0], type(e).__name__, e))
+                try:
+                    self._send(500, {'ok': False, 'error': 'server'})
+                except OSError:
+                    pass
+
+        def _send(self, status, body, headers=None):
+            if isinstance(body, (dict, list)):
+                body = json.dumps(body, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+                headers = dict(headers or {}, **{'Content-Type': 'application/json; charset=utf-8'})
+            self.send_response(status)
+            for k, v in (headers or {}).items():
+                self.send_header(k, v)
+            self.send_header('Content-Length', str(len(body)))
+            self.end_headers()
+            if body and self.command != 'HEAD':
+                self.wfile.write(body)
+
+        def do_GET(self):
+            self._go('GET')
+
+        def do_POST(self):
+            self._go('POST')
+
+        def do_PUT(self):
+            self._go('PUT')
+
+        def do_DELETE(self):
+            self._go('DELETE')
+
+        def log_message(self, fmt, *args):
+            # Spec 12, "יומני מערכת": anonymous calls are logged without the address and with the hour only.
+            if self.anon:
+                app.log('%s anon %s' % (time.strftime('%Y-%m-%d %H:00'), self.path.split('?')[0]))
+            else:
+                app.log('%s %s %s' % (time.strftime('%Y-%m-%d %H:%M:%S'), self.client_address[0], fmt % args))
+
+    return Handler
+
+
+def serve(app, host, port):
+    srv = ThreadingHTTPServer((host, port), make_handler(app))
+    srv.daemon_threads = True
+
+    def sweeper():
+        while True:
+            time.sleep(60)
+            try:
+                for gid, members in app.st.sweep().items():
+                    for m in members:
+                        app.hub.send(gid, 'gone', {'member': m})
+            except Exception as e:
+                app.log('sweep: %s' % e)
+
+    threading.Thread(target=sweeper, daemon=True).start()
+    return srv
