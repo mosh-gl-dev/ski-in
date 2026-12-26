@@ -331,6 +331,29 @@ class EditMicModelTest {
         m.hashCode()
     }
 
+    /** "B3 is open" where the map already shows it open changes nothing on the map, yet it is a report: weighed, sent. */
+    @Test
+    fun aReportOfTheStateTheMapAlreadyShowsIsStillSent() {
+        val submitting = EditClient(server.url, 1_000, 5_000, submitPath = "/v1/edit/submit")
+        val now = System.currentTimeMillis()
+        val rode = app.skiin.core.day.TrackPart(app.skiin.core.day.PartKind.MEASURED, "lift:b3", arrayOf(null, null),
+            longArrayOf(now - 600_000, now - 300_000), doubleArrayOf(0.0, 0.0), doubleArrayOf(0.0, 0.0), doubleArrayOf(0.0, 0.0), 100.0)
+        val m = EditMicModel(site, Files0(), submitting, scope).apply { me = { null }; track = { listOf(rode) }; onDoc = { docs.add(it) } }
+        assertTrue(init(m))
+        server.next = 200 to answer("applied", listOf(linkedMapOf("op" to "set", "id" to "lift:b3",
+            "props" to listOf(linkedMapOf("k" to "state", "v" to "open")), "because" to "")), "B3 פתוח.", focus = listOf("lift:b3"))
+        onMain { m.say("הרכבל הזה פתוח") }
+        waitUi(m, "a proposal") { it is MicUi.Proposal }
+        val before = server.requests.size
+        server.next = 200 to """{"ok": true, "proposal": null, "status": "counted"}"""
+        onMain { m.accept() }
+        val saved = waitUi(m, "counted") { it is MicUi.Saved && it.noteHe != null } as MicUi.Saved
+        assertEquals(app.skiin.core.sitedoc.ops.edit.EditTexts.REPORT_COUNTED, saved.noteHe)
+        val sub = DocJson.parseObj(server.requests.drop(before).single())
+        assertEquals(2L, (sub["weight"] as Number).toLong())
+        assertEquals(mapOf("lift:b3" to 2L), sub["reports"])
+    }
+
     @Test
     fun anAskKeepsTheBoxOpenAndAPickSendsTheSameWordsWithTheObjectSelected() {
         val m = model()

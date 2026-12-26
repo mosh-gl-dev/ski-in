@@ -74,28 +74,58 @@ object EditWeight {
     }
 }
 
-/** Spec 12 ("שלוש רמות של שינוי"), as v2/server/skiin/mapfacts.py splits a submitted batch. */
+/** Spec 12 ("שלוש רמות של שינוי"), as v2/server/skiin/mapfacts.py (_split_reports/_without_report) splits a batch. */
 object EditReport {
     private val STATES = setOf("open", "closed")
 
+    /** The batch's state reports, as the server will see them, and whether nothing else is in it. */
+    class Reports(
+        /** Object id (the resolved one, lowercase) -> "open" | "closed". */
+        val states: Map<String, String>,
+        /** True when every op is a state report and nothing else: the server stores no proposal. */
+        val pure: Boolean,
+    )
+
     /**
-     * True when every op of the batch is a state report: a `set` of only `state` open/closed on a run or lift of the
-     * map (`run:` / `lift:` ids). The server counts those as answers, not proposals; a `seg:` piece stays a proposal.
+     * A report is a `set` (any case) of state open/closed (any case) on a run or lift of the map. The object is the
+     * one the phone resolved (`res[i].id`) else the op's id, lowercased; it must be a run, or a lift that is not
+     * "removed", in [doc] (the doc before the batch), and not deleted or gone (the server's sitegeo.Geo). A `seg:`
+     * piece, a place, or a lift's "removed" stay in the proposal.
      */
-    fun stateOnly(batch: Map<String, Any?>?): Boolean {
-        val ops = batch?.get("ops") as? List<*> ?: return false
-        if (ops.isEmpty()) return false
-        return ops.all { op ->
-            val o = op as? Map<*, *> ?: return@all false
-            val id = o["id"] as? String ?: return@all false
-            if (o["op"] != "set" || !(id.startsWith("run:") || id.startsWith("lift:"))) return@all false
-            val props: Map<String, Any?> = when (val p = o["props"]) {
-                is List<*> -> p.mapNotNull { kv -> (kv as? Map<*, *>)?.let { (it["k"] as? String)?.lowercase() to it["v"] } }
-                    .filter { it.first != null }.associate { it.first!! to it.second }
-                is Map<*, *> -> p.entries.associate { (it.key as? String ?: "").lowercase() to it.value }
-                else -> return@all false
-            }
-            props.keys == setOf("state") && (props["state"] as? String)?.trim()?.lowercase() in STATES
+    fun of(batch: Map<String, Any?>?, doc: Map<String, Any?>): Reports {
+        val ops = batch?.get("ops") as? List<*> ?: return Reports(emptyMap(), false)
+        val res = batch["res"] as? List<*> ?: emptyList<Any?>()
+        val objs = doc["objects"] as? Map<*, *> ?: emptyMap<Any?, Any?>()
+        val states = LinkedHashMap<String, String>()
+        var pure = ops.isNotEmpty()
+        for ((i, op) in ops.withIndex()) {
+            val o = op as? Map<*, *>
+            val props = o?.let { flat(it["props"]) }
+            val state = (props?.get("state") as? String)?.trim()?.lowercase()
+            val id = ((res.getOrNull(i) as? Map<*, *>)?.get("id") as? String ?: o?.get("id") as? String)?.trim()?.lowercase()
+            val target = id?.let { objs[it] as? Map<*, *> }
+            val isReport = o != null && (o["op"] as? String)?.lowercase() == "set" && state in STATES && target != null &&
+                isRunOrLift(target)
+            if (isReport) states[id!!] = state!!
+            if (!isReport || props!!.keys != setOf("state")) pure = false
         }
+        return Reports(states, pure && states.isNotEmpty())
+    }
+
+    private fun isRunOrLift(o: Map<*, *>): Boolean {
+        if (truthy(o["deleted"]) || truthy(o["gone"])) return false
+        return when (o["kind"]) {
+            "run" -> true
+            "lift" -> ((o["props"] as? Map<*, *>)?.get("state") as? String) != "removed"
+            else -> false
+        }
+    }
+
+    private fun truthy(v: Any?) = v == true || (v is Number && v.toDouble() != 0.0) || (v is String && v.isNotEmpty())
+
+    private fun flat(p: Any?): Map<String, Any?>? = when (p) {
+        is List<*> -> p.mapNotNull { kv -> (kv as? Map<*, *>)?.let { m -> (m["k"] as? String)?.lowercase()?.let { it to m["v"] } } }.toMap()
+        is Map<*, *> -> p.entries.associate { (it.key as? String ?: "").lowercase() to it.value }
+        else -> null
     }
 }

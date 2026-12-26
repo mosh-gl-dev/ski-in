@@ -253,9 +253,12 @@ class EditClient(
      * After "אישור": hands the accepted proposal to the server's review queue ([submitPath]) with its [weight] (2 = the
      * skier was at the place, 1 = not: spec 10, rule 18). null when this client has nowhere to submit.
      */
-    fun submit(serverBatch: String, weight: Int, call: Call = Call()): Raw? {
+    fun submit(serverBatch: String, weight: Int, call: Call = Call(), reports: Map<String, Int> = emptyMap()): Raw? {
         val path = submitPath ?: return null
-        val body = DocJson.stringify(linkedMapOf<String, Any?>("batch" to serverBatch, "weight" to if (weight == 2) 2L else 1L))
+        val m = linkedMapOf<String, Any?>("batch" to serverBatch, "weight" to if (weight == 2) 2L else 1L)
+        // each state report's own weight (spec 10 rule 18); 0 = the skier was not near that one
+        if (reports.isNotEmpty()) m["reports"] = LinkedHashMap<String, Any?>().apply { for ((k, v) in reports) put(k, v.coerceIn(0, 2).toLong()) }
+        val body = DocJson.stringify(m)
         return call("POST", path, body, call, readTimeoutMs)
     }
 

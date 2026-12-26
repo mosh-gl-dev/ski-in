@@ -53,9 +53,11 @@ sealed class EditStep {
 
     /**
      * [serverBatch] = the server's batch id from the answer; [weight] 2 when the skier was at the place, else 1
-     * ([EditWeight]); [report] = only state reports (EditReport): the server counts them as answers, no proposal.
+     * ([EditWeight]; with state reports in the batch, the lowest of theirs, at least 1); [reports] = each state
+     * report's own weight 0-2 by object id (EditReport), 0 = not near: the server should not count that one;
+     * [report] = only state reports: the server counts them as answers and stores no proposal.
      */
-    data class Submit(val serverBatch: String, val weight: Int, val report: Boolean = false)
+    data class Submit(val serverBatch: String, val weight: Int, val report: Boolean = false, val reports: Map<String, Int> = emptyMap())
 
     /** Nothing stored ([errors] when validation failed, e.g. the layer changed under a pending proposal). */
     class NotDone(override val messageHe: String, val errors: List<DocError> = emptyList()) : EditStep()
@@ -228,12 +230,20 @@ class EditSession(
         }
         val summary = EditSummary.lines(ops, prop.prev, prop.effective!!, prop.diff!!, prop.batch)
         val effective = prop.effective!!
-        val w = EditWeight.of(touchedOf(effective, prop.diff!!), p.ctx.me, track, clock()) { liftTopOf(effective, it) }
-        val report = EditReport.stateOnly(prop.batch)
-        // spec 10, rules 18 + 21: a state report counts as an answer only from someone who was near; from far away it
-        // stays on this phone's map and is not sent. A lasting change is a proposal from anywhere (weight 1 at least).
-        val far = report && w == 0
-        val submit = p.serverBatch?.takeUnless { far }?.let { EditStep.Submit(it, maxOf(1, w), report) }
+        val now = clock()
+        val liftTop = { id: String -> liftTopOf(effective, id) }
+        // the touched objects: what the diff shows plus what the ops resolved to (a state the map already shows
+        // changes nothing, yet it is still a report about that object)
+        val touched = touchedOf(effective, prop.diff!!.values.flatten().toSet() + resIds(prop.batch))
+        val w = EditWeight.of(touched, p.ctx.me, track, now, liftTop)
+        // spec 10, rules 18 + 21: each state report is an answer weighed on its own; from someone who was not near it
+        // (0) it stays on this phone's map. A lasting change is a proposal from anywhere (weight 1 at least).
+        val reports = EditReport.of(prop.batch, prop.prev)
+        val byId = touched.associateBy { it.id }
+        val wr = reports.states.keys.associateWith { id -> byId[id]?.let { EditWeight.of(listOf(it), p.ctx.me, track, now, liftTop) } ?: 0 }
+        val far = reports.pure && wr.values.all { it == 0 }
+        val weight = if (wr.isEmpty()) maxOf(1, w) else maxOf(1, wr.values.min())
+        val submit = p.serverBatch?.takeUnless { far }?.let { EditStep.Submit(it, weight, reports.pure, wr) }
         return EditStep.Done(current(), summary, EditTexts.ACCEPTED, submit, if (far && p.serverBatch != null) EditTexts.REPORT_FAR else null)
     }
 
@@ -270,20 +280,24 @@ class EditSession(
      * Spec 10, rule 18 ([EditWeight]): each touched object with its anchor — a run's entry (the first point of its
      * first section), a lift's bottom station, or a point object's place.
      */
-    private fun touchedOf(effective: Map<String, Any?>, diff: Map<String, List<String>>): List<EditWeight.Touched> {
+    private fun resIds(batch: Map<String, Any?>?): Set<String> =
+        (batch?.get("res") as? List<*>).orEmpty().mapNotNull { ((it as? Map<*, *>)?.get("id") as? String)?.lowercase() }.toSet()
+
+    private fun touchedOf(effective: Map<String, Any?>, ids: Set<String>): List<EditWeight.Touched> {
         @Suppress("UNCHECKED_CAST") val objs = effective["objects"] as? Map<String, Any?> ?: return emptyList()
-        return diff.values.flatten().toSet().mapNotNull { id ->
+        return ids.mapNotNull { id ->
             @Suppress("UNCHECKED_CAST") val o = objs[id] as? Map<String, Any?> ?: return@mapNotNull null
             try {
                 when (o["kind"]) {
                     "run", "seg" -> {
                         val polys = ops.runPolys(o)
-                        EditWeight.Touched(id, polys.firstOrNull()?.firstOrNull(), polys, isRun = true)
+                        // the entry is the run's highest point (the server's sitegeo: max height over its samples)
+                        val entry = (if (heights != null) try { ops.objPoint(o, heights, 1.0) } catch (_: Exception) { null } else null)
+                            ?: polys.firstOrNull()?.firstOrNull()
+                        EditWeight.Touched(id, entry, polys, isRun = true)
                     }
-                    "lift" -> {
-                        val bottom = ops.objPoint(o, heights, 0.0)          // t=0 of the uphill line = bottom station
-                        EditWeight.Touched(id, bottom, listOf(listOf(bottom, ops.objPoint(o, heights, 1.0))))
-                    }
+                    // spec 10 ("עבר קרוב"): 300 m from the run, or from the lift's bottom station; t=0 of the uphill line
+                    "lift" -> EditWeight.Touched(id, ops.objPoint(o, heights, 0.0))
                     else -> EditWeight.Touched(id, ops.objPoint(o, heights, 0.0))
                 }
             } catch (_: Exception) {

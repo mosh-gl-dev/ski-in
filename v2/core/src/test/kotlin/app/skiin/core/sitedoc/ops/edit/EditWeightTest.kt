@@ -76,15 +76,36 @@ class EditWeightTest {
         assertEquals(0, EditWeight.of(listOf(b3), null, ride, now) { tops[it] })
     }
 
-    @Test fun onlyRunAndLiftStatesAreReports() {
+    @Test fun onlyRunAndLiftStatesAreReportsAsTheServerSplitsThem() {
+        val doc = mapOf("objects" to mapOf(
+            "lift:b3" to mapOf("kind" to "lift", "props" to mapOf("state" to "open")),
+            "lift:c5" to mapOf("kind" to "lift", "props" to mapOf("state" to "removed")),
+            "run:7" to mapOf("kind" to "run"),
+            "run:8" to mapOf("kind" to "run", "deleted" to true),
+            "seg:7/2" to mapOf("kind" to "seg"),
+            "place:x" to mapOf("kind" to "hut"),
+        ))
         fun set(id: String, vararg kv: Pair<String, String>) =
             mapOf("op" to "set", "id" to id, "props" to kv.map { mapOf("k" to it.first, "v" to it.second) })
-        assertEquals(true, EditReport.stateOnly(mapOf("ops" to listOf(set("lift:b3", "state" to "closed"), set("run:7", "state" to "open")))))
-        assertEquals(false, EditReport.stateOnly(mapOf("ops" to listOf(set("seg:7/2", "state" to "closed")))))
-        assertEquals(false, EditReport.stateOnly(mapOf("ops" to listOf(set("lift:b3", "state" to "removed")))))
-        assertEquals(false, EditReport.stateOnly(mapOf("ops" to listOf(set("lift:b3", "state" to "closed", "name" to "X")))))
-        assertEquals(false, EditReport.stateOnly(mapOf("ops" to listOf(set("lift:b3", "state" to "closed"), mapOf("op" to "delete", "id" to "place:x")))))
-        assertEquals(false, EditReport.stateOnly(mapOf("ops" to emptyList<Any>())))
-        assertEquals(true, EditReport.stateOnly(mapOf("ops" to listOf(mapOf("op" to "set", "id" to "run:7", "props" to mapOf("state" to "Closed"))))))
+        fun of(vararg ops: Map<String, Any?>, res: List<Any?> = emptyList()) = EditReport.of(mapOf("ops" to ops.toList(), "res" to res), doc)
+
+        val two = of(set("lift:b3", "state" to "closed"), set("run:7", "state" to "open"))
+        assertEquals(mapOf("lift:b3" to "closed", "run:7" to "open"), two.states)
+        assertEquals(true, two.pure)
+        assertEquals(false, of(set("seg:7/2", "state" to "closed")).pure)
+        assertEquals(emptyMap<String, String>(), of(set("lift:c5", "state" to "open")).states)      // removed: a proposal
+        assertEquals(emptyMap<String, String>(), of(set("run:8", "state" to "open")).states)        // deleted
+        assertEquals(emptyMap<String, String>(), of(set("lift:b3", "state" to "removed")).states)
+        // state + another prop: the state is a report, the rest a proposal
+        val mixed = of(set("lift:b3", "state" to "closed", "name" to "X"))
+        assertEquals(mapOf("lift:b3" to "closed"), mixed.states)
+        assertEquals(false, mixed.pure)
+        assertEquals(false, of(set("lift:b3", "state" to "closed"), mapOf("op" to "delete", "id" to "place:x")).pure)
+        assertEquals(false, of().pure)
+        // the resolved id wins, any case, props as a dict
+        val alias = of(mapOf("op" to "SET", "id" to "osm-123", "props" to mapOf("State" to "Closed")), res = listOf(mapOf("id" to "lift:b3")))
+        assertEquals(mapOf("lift:b3" to "closed"), alias.states)
+        assertEquals(true, alias.pure)
+        assertEquals(mapOf("run:7" to "open"), of(set("RUN:7", "state" to "open")).states)
     }
 }

@@ -470,7 +470,7 @@ class EditMicModel(
                         step.submit?.let { sub ->
                             // the server's review queue: best effort, off the UI path; the edit is already the user's own
                             scope.launch {
-                                val r = withContext(io) { runCatching { client.submit(sub.serverBatch, sub.weight) }.getOrNull() }
+                                val r = withContext(io) { runCatching { client.submit(sub.serverBatch, sub.weight, reports = sub.reports) }.getOrNull() }
                                 val status = ((r as? app.skiin.core.sitedoc.ops.edit.EditClient.Raw.Answer)?.json?.get("status") as? String)
                                 runCatching { android.util.Log.i("EditMic", "submit ${sub.serverBatch} w=${sub.weight} report=${sub.report}: ${r?.javaClass?.simpleName} $status") }
                                 val note = when (status) {

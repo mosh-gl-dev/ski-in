@@ -89,9 +89,16 @@ object EditSetup {
         val f = files.editedDoc(site)
         if (f.isFile) return try { "f:" + sha1(f.readBytes()) } catch (_: IOException) { "a:" }
         val u = files.publishedDoc(site)
-        if (u != null && u.isFile) return try { "u:" + sha1(u.readBytes()) } catch (_: IOException) { "a:" }
+        if (u != null && u.isFile) {
+            // polled every WATCH_MS: hash the published map again only when its size or time changed
+            val key = Triple(u.path, u.length(), u.lastModified())
+            hashCache?.let { (k, h) -> if (k == key) return h }
+            return try { ("u:" + sha1(u.readBytes())).also { hashCache = key to it } } catch (_: IOException) { "a:" }
+        }
         return "a:"
     }
+
+    @Volatile private var hashCache: Pair<Triple<String, Long, Long>, String>? = null
 
     /**
      * The doc MapStore shows: the edited file when it exists and SiteDocParser reads it, else [lastGood] (MapStore
