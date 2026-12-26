@@ -427,7 +427,10 @@ class EditMicModel(
      * (Distinct words, so a dry harness that answers by the sentence does not send the same question back.)
      */
     fun pick(o: MicOption) {
-        val asked = (ui as? MicUi.Typing)?.askedSay
+        // the asked words + " — " + the label must fit the server's 300: the words give way, the label never does
+        val room = app.skiin.core.sitedoc.ops.edit.EditConst.REQ_MAX -
+            app.skiin.core.sitedoc.ops.edit.EditClean.serverLength(EditTexts.pickSay("x", o.label)) + 1
+        val asked = (ui as? MicUi.Typing)?.askedSay?.let { app.skiin.core.sitedoc.ops.edit.EditClean.cut(it.trim(), maxOf(0, room)).trim() }
         say(EditTexts.pickSay(asked, o.label), selected = o.id, photo = lastPhoto)
     }
 

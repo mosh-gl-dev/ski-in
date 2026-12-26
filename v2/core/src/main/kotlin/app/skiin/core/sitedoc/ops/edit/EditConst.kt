@@ -69,6 +69,9 @@ object EditConst {
     /** The Ski-In server's body limit (v2/server web.py MAX_BODY), less a margin for the HTTP framing. */
     const val BODY_MAX = 1_090_000
     const val REQ_MAX = 300           // the Ski-In server takes 2-300 characters (v2/server README)
+    const val REQ_MIN = 2
+    /** Spec 10 rule 21 / spec 11: typed words are 5-300 characters; under 5 "שלח" stays off (an answer to a question excepted). */
+    const val TYPED_MIN = 5
 
     /** context.py: finger candidates within this distance of a line (points use the same radius). */
     const val CAND_LINE_M = 80.0

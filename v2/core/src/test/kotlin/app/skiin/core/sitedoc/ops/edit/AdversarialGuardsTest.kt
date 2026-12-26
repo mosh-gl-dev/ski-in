@@ -143,7 +143,7 @@ class AdversarialGuardsTest {
             riding = "lift:a1", visible = listOf("lift:b3", "place:alpenhaus")))
         for (c in ctxs) { s.say("תסגור את B3", c); s.accept() }
         s.undo()
-        s.say("x", ctx)
+        s.say("xy", ctx)
         assertTrue(bodies.size >= 5)
         val bad = Regex("(?i)\"[a-z_]*(lat|lon|lng|_ll|origin|gps|wgs)[a-z_]*\"\\s*:")
         for (b in bodies) {
@@ -189,13 +189,13 @@ class AdversarialGuardsTest {
         next = applied(listOf(setDense("lift:b3", "state", "closed")))
         val file = File(dir, "crash.jsonl")
         val s = session(file)
-        s.say("x", ctx); s.accept()
+        s.say("xy", ctx); s.accept()
         val good = file.readBytes()
         File(file.path + ".tmp").writeText(String(good) + "{\"v\":1,\"batch\":\"half")   // the crash left half a tmp
         val s2 = session(file, { "z-1" })
         assertEquals(1, s2.layer.batches().size)
         assertTrue(s2.current().warningsHe.isEmpty())
-        s2.say("x", ctx); assertTrue(s2.accept() is EditStep.Done)
+        s2.say("xy", ctx); assertTrue(s2.accept() is EditStep.Done)
         assertEquals(2, PersonalLayer(file, site).batches().size)
         assertTrue(!File(file.path + ".tmp").exists())
     }

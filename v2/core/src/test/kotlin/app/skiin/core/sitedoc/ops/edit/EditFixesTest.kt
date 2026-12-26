@@ -61,6 +61,41 @@ class EditFixesTest {
     private fun session() = EditSession(site, ops, base, heights, PersonalLayer(File(dir, "p.jsonl"), site), EditClient(url),
         run { var n = 0; { "f-${++n}" } })
 
+    /** The server takes 2-300 code points after collapsing whitespace: outside that the phone says so and sends nothing. */
+    @Test
+    fun sayOutsideTheServersLengthIsRefusedOnThePhone() {
+        handler = { reply(it, """{"kind":"noop","reply_he":"ok"}""") }
+        val s = session()
+        assertEquals(EditTexts.TOO_LONG, (s.say("א".repeat(301), ctx) as EditResult.Noop).messageHe)
+        assertEquals(EditTexts.TOO_SHORT, (s.say(" א ", ctx) as EditResult.Noop).messageHe)
+        assertTrue(bodies.isEmpty())
+        // 300 letters in pairs (surrogates) and runs of spaces are still within what the server takes
+        val emoji = "\uD83C\uDFBF"
+        assertEquals(300, EditClean.serverLength(emoji.repeat(150) + "   \n\t " + "ב".repeat(149)))
+        s.say(emoji.repeat(150) + "   \n\t " + "ב".repeat(149), ctx)                 // sent: the server's own noop comes back
+        assertEquals(1, bodies.size)
+        assertEquals(3, EditClean.serverLength("א\u00A0\u2003ב"))
+    }
+
+    /** Python's isspace, not Java's \\s: U+001C-1F, U+0085 and U+000B are whitespace to the server. */
+    @Test
+    fun serverLengthIsPythonsJoinSplit() {
+        assertEquals(3, EditClean.serverLength("a\u001F\u001Fb"))
+        assertEquals(3, EditClean.serverLength("\u0085a\u000B\u000Bb\u3000"))
+        assertEquals(0, EditClean.serverLength(" \t\n "))
+        assertEquals(5, EditClean.serverLength("ab  cd"))
+    }
+
+    /** The text box: an over-long insert in the middle is refused, the end is never silently cut. */
+    @Test
+    fun fitNeverDropsWhatWasWritten() {
+        val full = "א".repeat(299) + "B"
+        assertEquals(full, EditClean.fit(full, "x" + full))                 // insert at the start: refused
+        assertEquals(full, EditClean.fit(full.dropLast(1), full + "zz"))   // typing at the end: cut to fit
+        assertEquals("abc", EditClean.fit("ab", "abc"))
+        assertEquals("ac", EditClean.fit("abc", "ac"))                    // deleting is always fine
+    }
+
     @Test
     fun cancelEndsAWaitingSayAtOnce() {
         handler = { Thread.sleep(5_000); reply(it, """{"kind":"noop","reply_he":"late"}""") }

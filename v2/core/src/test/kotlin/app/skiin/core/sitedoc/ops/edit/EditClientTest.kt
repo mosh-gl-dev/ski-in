@@ -113,10 +113,10 @@ class EditClientTest {
         assertEquals("KIND_OP", (r2 as EditResult.Invalid).errors.first().code)          // rivers are read-only
 
         next = 200 to answer("applied", listOf(linkedMapOf("op" to "set", "id" to "lift:b3")))          // not the dense schema
-        assertEquals("SCHEMA", (s.say("x", ctx) as EditResult.Invalid).errors.first().code)
+        assertEquals("SCHEMA", (s.say("xy", ctx) as EditResult.Invalid).errors.first().code)
 
         next = 200 to answer("weird")
-        assertTrue(s.say("x", ctx) is EditResult.Invalid)
+        assertTrue(s.say("xy", ctx) is EditResult.Invalid)
         assertEquals(0, s.layer.batches().size)
         assertTrue(s.accept() is EditStep.NotDone)
     }
@@ -127,13 +127,13 @@ class EditClientTest {
         next = 200 to answer("ask", ask = linkedMapOf("question_he" to "איזה רכבל?", "options" to listOf("lift:b3", "lift:a1")))
         assertEquals(EditResult.Ask("איזה רכבל?", listOf("lift:b3", "lift:a1")), s.say("הרכבל הזה", ctx))
         next = 200 to answer("refused")
-        assertEquals(EditTexts.REFUSED, s.say("x", ctx).messageHe)
+        assertEquals(EditTexts.REFUSED, s.say("xy", ctx).messageHe)
         next = 409 to """{"ok": false, "error": "base_rev 2, doc rev 1"}"""
-        val r = s.say("x", ctx)
+        val r = s.say("xy", ctx)
         assertEquals(409, (r as EditResult.HttpError).code)
         assertEquals(EditTexts.REV_MISMATCH, r.messageHe)
         next = 200 to "not json"
-        assertEquals(EditResult.HttpError(200, "not json"), s.say("x", ctx))
+        assertEquals(EditResult.HttpError(200, "not json"), s.say("xy", ctx))
         assertEquals(EditResult.Noop(EditTexts.EMPTY_SAY), s.say("   ", ctx))
         assertEquals(Health.Up(true, "m"), EditClient(url).health())
     }
@@ -153,10 +153,10 @@ class EditClientTest {
     fun acceptAfterTheLayerMovedIsProposedAgain() {
         val s = session()
         next = 200 to answer("applied", listOf(setDense("lift:b3", "state", "closed")))
-        assertTrue(s.say("x", ctx) is EditResult.Applied)
+        assertTrue(s.say("xy", ctx) is EditResult.Applied)
         assertTrue(s.accept() is EditStep.Done)
         next = 200 to answer("applied", listOf(setDense("lift:a1", "state", "closed")))
-        assertTrue(s.say("y", ctx) is EditResult.Applied)
+        assertTrue(s.say("yz", ctx) is EditResult.Applied)
         // the file changes under the pending proposal (a push from the PC): accept validates again
         s.layer.file.writeText("")
         val done = s.accept()

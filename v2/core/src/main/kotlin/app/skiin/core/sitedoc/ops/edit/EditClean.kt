@@ -33,6 +33,36 @@ object EditClean {
      */
     fun say(text: String): String = DocOps.pyStrip(fixSurrogates(text))
 
+    /**
+     * The length the Ski-In server measures (v2/server/skiin/edit.py: `' '.join(say.split())`, Python len): code
+     * points after every run of whitespace became one space.
+     */
+    fun serverLength(say: String): Int {
+        // no regex: Android's ICU rejects (?U), and \\s differs from Python's isspace on both platforms
+        var n = 0
+        var words = 0
+        var inWord = false
+        var i = 0
+        while (i < say.length) {
+            val cp = say.codePointAt(i)
+            i += Character.charCount(cp)
+            if (DocOps.pyIsSpace(cp)) { inWord = false; continue }
+            if (!inWord) { if (words > 0) n++; words++; inWord = true }
+            n++
+        }
+        return n
+    }
+
+    /**
+     * A text field's new value within [max] code points: an over-long insert in the middle is refused (the old value
+     * stays), while typing or pasting at the end is cut to fit. Never drops what the user already wrote.
+     */
+    fun fit(old: String, new: String, max: Int = EditConst.REQ_MAX): String = when {
+        new.codePointCount(0, new.length) <= max -> new
+        new.startsWith(old) -> cut(new, max)
+        else -> old
+    }
+
     /** The first [n] code points (Python s[:n]; String.take counts UTF-16 units and can split a pair). */
     fun cut(s: String, n: Int): String {
         if (s.length <= n) return s

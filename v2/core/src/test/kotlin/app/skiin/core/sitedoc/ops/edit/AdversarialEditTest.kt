@@ -210,7 +210,9 @@ class AdversarialEditTest {
     @Test
     fun f5_emojiAtTheReqCutStillApplies() {
         handler = { reply(it, 200, answer("applied", listOf(setDense("lift:b3", "state", "closed")))) }
-        val say = "א".repeat(499) + "😀 תסגור את B3"
+        // now: the server takes up to 300 code points, so the emoji sits on the last one (UTF-16 units 300-301)
+        val say = "תסגור את B3 " + "א".repeat(287) + "😀"
+        assertEquals(EditConst.REQ_MAX, EditClean.serverLength(say))
         val r = session().say(say, ctx)
         assertTrue("$r ${(r as? EditResult.Invalid)?.errors}", r is EditResult.Applied)
     }

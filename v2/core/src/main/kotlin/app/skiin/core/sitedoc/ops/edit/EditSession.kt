@@ -131,6 +131,10 @@ class EditSession(
     fun say(text: String, context: EditContext, photo: EditPhoto? = null): EditResult {
         val say = EditClean.say(text).ifEmpty { if (photo != null) EditConst.PHOTO_SAY else "" }
         if (say.isEmpty()) return EditResult.Noop(EditTexts.EMPTY_SAY)
+        // the server refuses outside 2-300 (400 bad_say): say so here, in words, and send nothing
+        val len = EditClean.serverLength(say)
+        if (len > EditConst.REQ_MAX) return EditResult.Noop(EditTexts.TOO_LONG)
+        if (photo == null && len < EditConst.REQ_MIN) return EditResult.Noop(EditTexts.TOO_SHORT)
         val c = context.finite()
         val call = EditClient.Call()
         val my: Long

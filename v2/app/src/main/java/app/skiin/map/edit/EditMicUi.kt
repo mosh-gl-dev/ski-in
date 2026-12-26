@@ -265,7 +265,10 @@ private fun Lines(lines: List<String>, color: Color = Ink.Text) {
 private fun TypingCard(ui: MicUi.Typing, voice: Boolean, act: MicActions, modifier: Modifier, draft: String) {
     var text by rememberSaveable(ui) { mutableStateOf(draft) }   // survives a rotation
     val focus = remember { FocusRequester() }
-    val send = { if (text.isNotBlank()) act.onSend(text) }
+    // spec 11: under 5 characters "שלח" is off; a short answer to the model's question is fine ("B3")
+    val ready = text.isNotBlank() && (ui.askHe != null || app.skiin.core.sitedoc.ops.edit.EditClean.serverLength(text) >=
+        app.skiin.core.sitedoc.ops.edit.EditConst.TYPED_MIN)
+    val send = { if (ready) act.onSend(text) }
     SheetCard(modifier, act.onDismiss) {
         Title(ui.askHe ?: EditTexts.SPEECH_PROMPT)
         ui.noteHe?.let { Txt(it, 13.5f, color = Ink.Warn, line = 19f) }
@@ -283,7 +286,7 @@ private fun TypingCard(ui: MicUi.Typing, voice: Boolean, act: MicActions, modifi
             ) {
                 if (text.isEmpty()) Txt(EditTexts.TYPE_HINT, 15f, color = Ink.Dim, maxLines = 1)
                 BasicTextField(
-                    text, { text = it }, Modifier.fillMaxWidth().focusRequester(focus),
+                    text, { text = app.skiin.core.sitedoc.ops.edit.EditClean.fit(text, it) }, Modifier.fillMaxWidth().focusRequester(focus),
                     textStyle = inkStyle(15f, color = Ink.Text), cursorBrush = SolidColor(Ink.Primary), maxLines = 3,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
                     keyboardActions = KeyboardActions(onSend = { send() }),
@@ -291,11 +294,11 @@ private fun TypingCard(ui: MicUi.Typing, voice: Boolean, act: MicActions, modifi
             }
             if (voice) RoundChip(MicIcons.Mic, EditTexts.MIC_DESC, act.onMic, bg = Ink.Chip)
             Box(
-                Modifier.size(EditConst.TOUCH_DP.dp).clip(CircleShape).background(if (text.isBlank()) Ink.Chip else Ink.Primary)
-                    .clickable(enabled = text.isNotBlank(), role = Role.Button, onClick = send)
+                Modifier.size(EditConst.TOUCH_DP.dp).clip(CircleShape).background(if (!ready) Ink.Chip else Ink.Primary)
+                    .clickable(enabled = ready, role = Role.Button, onClick = send)
                     .semantics { contentDescription = EditTexts.SEND },
                 contentAlignment = Alignment.Center,
-            ) { LineIcon(Icons.Forward, 22.dp, if (text.isBlank()) Ink.Dim else Ink.OnPrimary) }
+            ) { LineIcon(Icons.Forward, 22.dp, if (!ready) Ink.Dim else Ink.OnPrimary) }
         }
     }
     // open with the keyboard up, except when the card shows a question with answers to tap
@@ -325,7 +328,7 @@ private fun PhotoCard(ui: MicUi.Photo, thumb: ImageBitmap?, act: MicActions, mod
             ) {
                 if (text.isEmpty()) Txt(EditTexts.PHOTO_HINT, 15f, color = Ink.Dim, maxLines = 1)
                 BasicTextField(
-                    text, { text = it }, Modifier.fillMaxWidth(),
+                    text, { text = app.skiin.core.sitedoc.ops.edit.EditClean.fit(text, it) }, Modifier.fillMaxWidth(),
                     textStyle = inkStyle(15f, color = Ink.Text), cursorBrush = SolidColor(Ink.Primary), maxLines = 3,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
                     keyboardActions = KeyboardActions(onSend = { send() }),
