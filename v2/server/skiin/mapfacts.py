@@ -441,21 +441,38 @@ class MapFacts:
 
     # ------------------------------------------------------------------ (5) state reports of the edit flow
 
-    def take_reports(self, aid, site, batch, weight):
+    def take_reports(self, aid, site, batch, weight, ctx=None):
         """Store.proposal_hooks, run by POST /v1/edit/submit before a proposal is stored. Spec 12 ("שלוש רמות של
         שינוי"): open and closed are temporary states, never a permanent change, so a `set` of state open / closed on
         a run or lift of the map is a state report: it is counted as an answer (report()) and taken out of the batch.
         Returns the rest of the batch to store as a proposal, or None when nothing is left (no proposal row: the
         report earns no partner points and never becomes a queue item). A state on anything else (a run piece, a
-        place) and a lift's "removed" stay in the proposal. Never raises: the proposal must not be lost."""
+        place) and a lift's "removed" stay in the proposal. Never raises: the proposal must not be lost.
+        [ctx]: in, ctx['reports'] = {doc id: weight} as the phone checked each report on its own (rule 18: 2, 1, or
+        0 for someone who was not near, whose report is not counted); a report without its own weight takes the
+        batch's [weight]. Out, ctx['counted'] = how many reports were counted as an answer."""
         try:
             rest, reports = self._split_reports(site, batch)
         except Exception as e:                                # noqa: BLE001
             self.log('mapfacts reports: %s: %s' % (type(e).__name__, e))
             return batch
-        w = 2 if weight == 2 and not isinstance(weight, bool) else 1     # spec 10, rule 18, as the phone checked it
+        own = {}
+        for k, v in ((ctx or {}).get('reports') or {}).items() if isinstance((ctx or {}).get('reports'), dict) else ():
+            ref = sitegeo.canon_ref(str(k).lower())
+            if ref is not None:
+                own[ref] = v
+        counted = 0
         for ref, state in reports.items():
-            self._guard('report %s' % ref, self.report, site, ref, state, w, aid)
+            got = own.get(ref, weight)
+            if isinstance(got, bool) or not isinstance(got, (int, float)) or got <= 0:
+                if ref in own:
+                    continue                                 # 0 (or nonsense) for this report: far away, not counted
+                got = 1
+            w = 2 if got == 2 else 1                         # spec 10, rule 18, as the phone checked it
+            if self._guard('report %s' % ref, self.report, site, ref, state, w, aid) == 'answer':
+                counted += 1
+        if ctx is not None:
+            ctx['counted'] = counted
         return rest
 
     def _split_reports(self, site, batch):

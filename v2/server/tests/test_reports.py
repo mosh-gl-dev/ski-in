@@ -299,6 +299,41 @@ class Reports(tm.MF):
             self.assertIsNotNone(self.submit(self.accs[0], b))
         self.assertEqual(self.app.st.q('SELECT COUNT(*) FROM questions')[0][0], 0)
 
+    # ---- each report with its own weight (the phone's "reports": {doc id: 0, 1 or 2})
+
+    def test_each_report_has_its_own_weight_and_zero_is_not_counted(self):
+        """A near report (2) and a far one (0) in one batch: the far one is not counted, and does not borrow the
+        near one's weight; the batch's weight (the lowest, at least 1) does not count for a report with its own."""
+        batch = {'batch': secrets.token_hex(4),
+                 'ops': [{'op': 'set', 'id': LIFT, 'props': [{'k': 'state', 'v': 'closed'}]},
+                         {'op': 'set', 'id': RUN, 'props': [{'k': 'state', 'v': 'closed'}]}],
+                 'res': [{'id': LIFT}, {'id': RUN}]}
+        ctx = {'reports': {'LIFT:A1': 2, RUN: 0}}
+        self.assertIsNone(self.app.st.add_proposal(self.accs[0], ISCHGL, 'x', batch, 1, ctx))
+        self.assertEqual(ctx['counted'], 1)
+        (qid, _, _), = self.questions(LIFT_REF)
+        self.assertEqual(self.answers(qid), [('yes', 2)])
+        self.assertEqual(self.questions(RUN_REF), [])
+
+    def test_a_far_report_beside_a_change_is_not_counted(self):
+        """"Run 14 is closed and it is black", said 3 km away: the colour is a proposal, the state is not counted."""
+        ctx = {'reports': {RUN: 0}}
+        pid = self.app.st.add_proposal(self.accs[0], ISCHGL, 'x', state_batch(RUN, 'closed', grade='black'), 1, ctx)
+        self.assertIsNotNone(pid)
+        self.assertEqual((ctx['counted'], self.questions(RUN_REF)), (0, []))
+
+    def test_status_counted_or_noted(self):
+        _, tok = self.new()
+        req = {'site': ISCHGL, 'say': 'תסמן שהסילברטה-באן סגורה',
+               'context': {'heading_deg': 0, 'span_m': 1200, 'center': [-1200, 1200]}}
+        s, r = self.call('POST', '/v1/edit', req, tok)
+        s, p = self.call('POST', '/v1/edit/submit', {'batch': r['batch']['batch'], 'weight': 1, 'reports': {LIFT: 1}}, tok)
+        self.assertEqual((s, p['proposal'], p['status']), (200, None, 'counted'))
+        # the same account again on the same question: not counted, and the phone is not told it was
+        s, r = self.call('POST', '/v1/edit', req, tok)
+        s, p = self.call('POST', '/v1/edit/submit', {'batch': r['batch']['batch'], 'weight': 1, 'reports': {LIFT: 1}}, tok)
+        self.assertEqual((s, p['proposal'], p['status']), (200, None, 'noted'))
+
 
 class PushKinds(tm.MF):
     def test_kinds_alone_keep_the_address(self):

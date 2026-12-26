@@ -110,7 +110,7 @@ token of spec 12 (after the Play Integrity check) is not built yet.
 | Call | Body | Answer |
 |---|---|---|
 | `POST /v1/edit` | as `tools/ai/edit_harness.py serve` takes it: `{site, base_rev, context, say (2-300), batch?, personal?}` | the harness's answer without the token counts: `{ok, kind, reply_he, ask, focus, batch, diff, errors, attempts, ms}`. `503 edit_off`, `404 no_map` |
-| `POST /v1/edit/submit` | `{batch: <batch.batch of the answer>, weight: 2 or 1}` | `{ok, proposal, status: "review"}`; when the batch held only state reports (below) `proposal` is `null` and `status` is `"counted"`. `410 expired` after 10 minutes, for another account, or the second time |
+| `POST /v1/edit/submit` | `{batch: <batch.batch of the answer>, weight: 2 or 1, reports?: {doc id: 0, 1 or 2}}`: `reports` is the weight of each state report on its own (rule 18; 0 = not near, not counted), `weight` the lowest, at least 1, for the rest | `{ok, proposal, status}`: `"review"` while a proposal row was stored; when the batch held only state reports (below) `proposal` is `null` and `status` is `"counted"` if at least one report was counted as an answer, else `"noted"` (a question already answered by this account, the element locked or set by the admin, already in that state, every report 0). `410 expired` after 10 minutes, for another account, or the second time |
 
 Each account has its own conversation, so "קצת יותר למעלה" follows that account's last turn. The phone turns speech
 into text itself, so no recording reaches the server.

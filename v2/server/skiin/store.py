@@ -417,10 +417,10 @@ class Store:
 
     # ------------------------------------------------------------------ edit proposals
 
-    def add_proposal(self, aid, site, say, batch, weight):
+    def add_proposal(self, aid, site, say, batch, weight, ctx=None):
         """The proposal id, or None when the hooks left nothing to propose (the batch was only state reports)."""
         for hook in self.proposal_hooks:
-            batch = hook(aid, site, batch, weight)
+            batch = hook(aid, site, batch, weight, ctx)
             if batch is None:
                 return None
         pid = secrets.token_hex(8)

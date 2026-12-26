@@ -217,9 +217,12 @@ class App:
         if not p:
             return 410, {'ok': False, 'error': 'expired', 'he': 'עברו יותר מ-10 דקות. אמור את הבקשה שוב'}
         aid, site, say, batch, _ = p
-        pid = self.st.add_proposal(aid, site, say, batch, b.get('weight'))
-        # a batch of state reports only ("סגור עכשיו" / "פתוח עכשיו") was counted as answers: nothing waits for review
-        return 200, {'ok': True, 'proposal': pid, 'status': 'review' if pid else 'counted'}
+        ctx = {'reports': b.get('reports') if isinstance(b.get('reports'), dict) else {}}
+        pid = self.st.add_proposal(aid, site, say, batch, b.get('weight'), ctx)
+        # state reports ("סגור עכשיו" / "פתוח עכשיו") are answers: "counted" when at least one was counted, "noted"
+        # when none was (a question already decided, the element locked, already in that state, a report from far)
+        status = 'review' if pid else 'counted' if ctx.get('counted') else 'noted'
+        return 200, {'ok': True, 'proposal': pid, 'status': status}
 
     # ------------------------------------------------------------------ map facts (anonymous) and the site channel
 

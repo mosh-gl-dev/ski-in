@@ -4,12 +4,14 @@ import android.content.Context
 import android.util.Log
 import app.skiin.Prefs
 import app.skiin.core.Rules
+import app.skiin.core.day.DayStory
 import app.skiin.core.day.RecReader
 import app.skiin.core.rec.Fix
 import app.skiin.core.segments.DayQuota
 import app.skiin.core.segments.Segmenter
 import app.skiin.core.segments.SiteDay
 import app.skiin.core.sitedoc.Heights
+import app.skiin.core.sitedoc.SiteDoc
 import app.skiin.core.trips.DayBuilder
 import app.skiin.core.trips.SiteMap
 import app.skiin.core.trips.SiteRef
@@ -76,7 +78,7 @@ object AnonSegments {
     /**
      * Today's track at the site, as the last cut read it (empty before the first cut of the day). Kept for the map's
      * voice editing, which shows the AI where this phone skied without reading the day again on the UI thread.
-     * Read only while "עזור לשפר את המפה" is on: with the switch off nothing reads the day, and the list stays empty.
+     * Read whether "עזור לשפר את המפה" is on or off: the switch decides only what is sent.
      */
     fun todayTrack(): List<app.skiin.core.day.TrackPart> {
         val t = lastTrack
@@ -98,7 +100,8 @@ object AnonSegments {
         val app = ctx.applicationContext
         // (looked at on every position, not only when a read is due: a descent skied while the switch was off must
         // be known as such even when it is turned on again a minute later)
-        if (!Prefs(app).improveMap) {
+        val on = Prefs(app).improveMap
+        if (!on) {
             offAt = maxOf(offAt, f.timeMs)
             if (wasOn || now - offSavedAt >= Rules.SEG_READ_GAP_MS) {
                 offSavedAt = now
@@ -106,9 +109,7 @@ object AnonSegments {
                 pool.execute { saveOff(app, mark) }
             }
             wasOn = false
-            return
-        }
-        if (!wasOn) {
+        } else if (!wasOn) {
             wasOn = true
             val mark = offAt
             pool.execute { saveOff(app, mark) }
@@ -126,7 +127,9 @@ object AnonSegments {
         changed = false
         pool.execute {
             try {
-                work(app, finishedOnly = true)
+                // with the switch off the day is still read on the phone, for the weight of a report made by voice
+                // (rule 18: "rode or skied it"): nothing is cut, queued or sent
+                if (on) work(app, finishedOnly = true) else readTrack(app)
             } finally {
                 busy.set(false)
             }
@@ -187,27 +190,48 @@ object AnonSegments {
         send(ctx)
     }
 
-    /** Reads the site's day so far and queues the segments the day's quota still allows. */
-    private fun cut(ctx: Context, q: SegmentQueue, finishedOnly: Boolean) {
+    private class Today(val doc: SiteDoc, val seg: Segmenter, val story: DayStory, val date: LocalDate)
+
+    /**
+     * Reads the site's day so far (the thread of the segments only), and keeps its track for [todayTrack]. Null when
+     * today has nothing at the site. Read on the phone only: nothing of it leaves the phone unless [cut] queues it.
+     */
+    private fun readToday(ctx: Context): Today? {
         val maps = MapStore(ctx)
         // the map the server knows: the one shipped in the app (rev 1 for now), without this phone's own edits
         val doc = maps.builtIn(MapModel.SITE)
-        val outline = Sites.catalog(ctx).site(doc.site.ifEmpty { MapModel.SITE }) ?: return
+        val outline = Sites.catalog(ctx).site(doc.site.ifEmpty { MapModel.SITE }) ?: return null
         val heights = maps.heights(MapModel.SITE) ?: Heights.flat()
         val zone = ZoneId.of(SITE_ZONE)
         val date = LocalDate.now(zone)
         val files = RecFiles(RecordingService.recDir(ctx))
         val rec = RecReader.read(SiteDay.lines(date, zone, ZoneId.systemDefault(), files::lines))
         val here = SiteMap(SiteRef(doc.site, doc.titleHe, doc.titleEn, "", doc.originLat, doc.originLon, SITE_ZONE, doc.radiusKm), doc, heights)
-        if (DayBuilder.siteOf(rec, listOf(here)) == null) return
+        if (DayBuilder.siteOf(rec, listOf(here)) == null) return null
         // spec 12: only from inside the site's own outline, without the 2 km around it (not the village, not the hotel)
         val seg = Segmenter(doc, heights, { lat, lon -> outline.borderDistM(lat, lon) == 0.0 }, zone)
         val story = seg.read(rec, date)
         lastTrack = date to story.track
+        return Today(doc, seg, story, date)
+    }
+
+    private fun readTrack(ctx: Context) {
+        try {
+            readToday(ctx)
+        } catch (t: Throwable) {
+            Log.e("SkiIn", "segments: the day could not be read (" + t.javaClass.simpleName + ")")
+        }
+    }
+
+    /** Reads the site's day so far and queues the segments the day's quota still allows. */
+    private fun cut(ctx: Context, q: SegmentQueue, finishedOnly: Boolean) {
+        val t = readToday(ctx) ?: return
+        val doc = t.doc
+        val date = t.date
         val quotaFile = File(dir(ctx), "day.txt")
         val quota = (runCatching { DayQuota.decode(quotaFile.readText(Charsets.UTF_8)) }.getOrNull() ?: DayQuota(doc.site, date)).forDay(doc.site, date)
         val doneBefore = quota.doneMs
-        val out = seg.next(story, date, quota, finishedOnly, maxOf(1, doc.rev), offMark(ctx))
+        val out = t.seg.next(t.story, date, quota, finishedOnly, maxOf(1, doc.rev), offMark(ctx))
         if (out.isEmpty() && quota.doneMs == doneBefore) return
         // the quota first: when the app dies in between, a segment is lost rather than sent twice under two ids
         writeAtomic(quotaFile, quota.encode())
