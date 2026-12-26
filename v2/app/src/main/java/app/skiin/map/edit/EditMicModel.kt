@@ -476,6 +476,7 @@ class EditMicModel(
                                 val note = when (status) {
                                     "counted" -> app.skiin.core.sitedoc.ops.edit.EditTexts.REPORT_COUNTED
                                     "review" -> app.skiin.core.sitedoc.ops.edit.EditTexts.PROPOSAL_SENT
+                                    "noted" -> app.skiin.core.sitedoc.ops.edit.EditTexts.REPORT_NOTED
                                     else -> null
                                 }
                                 // only on the card of this very accept, if it is still up

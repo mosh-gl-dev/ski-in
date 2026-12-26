@@ -32,6 +32,8 @@ object EditTexts {
     const val REPORT_FAR = "הדיווח נשמר רק אצלך: הוא נספר רק ממי שהיה ליד המקום בחצי השעה האחרונה."
     /** v2/server /v1/edit/submit status "counted": a state report, counted as an answer. */
     const val REPORT_COUNTED = "הדיווח נספר. תודה"
+    /** status "noted": the server kept the report but it changed nothing (already known, decided, or not near). */
+    const val REPORT_NOTED = "הדיווח התקבל. אין צורך בשינוי במפה כרגע."
     /** status "review": a proposal waits for the decision. */
     const val PROPOSAL_SENT = "ההצעה נשלחה לבדיקה."
     const val REJECTED = "השינוי בוטל ולא נשמר."

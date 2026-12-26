@@ -352,6 +352,16 @@ class EditMicModelTest {
         val sub = DocJson.parseObj(server.requests.drop(before).single())
         assertEquals(2L, (sub["weight"] as Number).toLong())
         assertEquals(mapOf("lift:b3" to 2L), sub["reports"])
+
+        // the same again: the server already has it ("noted"), and the card says so
+        server.next = 200 to answer("applied", listOf(linkedMapOf("op" to "set", "id" to "lift:b3",
+            "props" to listOf(linkedMapOf("k" to "state", "v" to "open")), "because" to "")), "B3 פתוח.", focus = listOf("lift:b3"))
+        onMain { m.dismiss(); m.say("הרכבל הזה פתוח") }
+        waitUi(m, "a proposal") { it is MicUi.Proposal }
+        server.next = 200 to """{"ok": true, "proposal": null, "status": "noted"}"""
+        onMain { m.accept() }
+        val noted = waitUi(m, "noted") { it is MicUi.Saved && it.noteHe != null } as MicUi.Saved
+        assertEquals(app.skiin.core.sitedoc.ops.edit.EditTexts.REPORT_NOTED, noted.noteHe)
     }
 
     @Test
