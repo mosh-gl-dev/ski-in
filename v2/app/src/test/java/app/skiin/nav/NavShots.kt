@@ -188,6 +188,27 @@ class NavShots {
         }
     }
 
+    /** Guidance to a friend who moved: the strip "היעד זז, המסלול עודכן", and the row of the friend waiting there. */
+    @Test
+    fun guidanceToAFriend() {
+        val site = Ischgl.site
+        val huts = site.targets.filter { it.onMap && it.kind == TargetKind.FOOD }
+        val dana = app.skiin.core.nav.NavEnd("Dana", "Dana", huts[0].end.e, huts[0].end.n)
+        val other = huts.first { app.skiin.core.nav.SiteNet.dist(it.end.e, it.end.n, dana.e, dana.n) > 600f }
+        val route = site.planner.plan(site.target("lift:a1")!!.end, dana, Level.ANY, Ischgl.NOW).options.first().route
+        var now = Ischgl.NOW
+        val session = GuideSession(
+            app.skiin.core.nav.NavGuide(site.planner, route, Level.ANY, app.skiin.core.nav.OptionKind.EASIEST, toFriend = true), { now }, FakeSpeaker(),
+        )
+        session.start()
+        now += 5_000
+        session.onFriend(other.end.e, other.end.n)
+        check(session.ui.snap.notice == GuideNotice.DEST_MOVED)
+        val ui = GuideUi(session.ui.snap, session.ui.nowMs, VoiceMode.SPEAKER, null, null, false)
+        shoot("go-15-friend-moved", GO + 300) { NavGoScreen(ui, Ischgl.doc, NavGoActions(), waiting = Waiting("dana", "Dana", 0)) }
+        shoot("go-16-friends-waiting", GO + 300) { NavGoScreen(ui, Ischgl.doc, NavGoActions(), waiting = Waiting("noa", "נועה", 2)) }
+    }
+
     @Test
     fun planning() {
         val site = Ischgl.site

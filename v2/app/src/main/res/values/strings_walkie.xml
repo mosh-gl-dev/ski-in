@@ -32,4 +32,11 @@
     <string name="walkie_unheard">לא נשמעה</string>
     <string name="walkie_play">השמע את ההודעה האחרונה</string>
     <string name="walkie_stop">עצור</string>
+    <!-- The notification of a new voice message (spec 10, rule 8) and its channel, shared with the group's other notifications. -->
+    <string name="walkie_note_channel">הודעות קבוצה וווקי-טוקי</string>
+    <string name="walkie_note_from">הודעה קולית מ%1$s</string>
+    <!-- A name in Latin letters: the RLM keeps the line right-to-left, and Hebrew puts a maqaf after the prefix letter. -->
+    <string name="walkie_note_from_latin">‏הודעה קולית מ-%1$s</string>
+    <!-- No name known, and the lock screen's version that hides the name. -->
+    <string name="walkie_note_group">הודעה קולית מהקבוצה</string>
 </resources>

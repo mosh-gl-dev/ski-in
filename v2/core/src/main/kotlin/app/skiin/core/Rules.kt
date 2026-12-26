@@ -63,8 +63,21 @@ object Rules {
     const val NAV_OFF_ROUTE_M = 40f
     const val NAV_OFF_ROUTE_MS = 10_000L
 
-    /** "מרחק הגעה ליעד", metres. */
+    /** "מרחק הגעה ליעד", metres. Arriving at a friend is this far from their point now (spec 04, "הגעה"). */
     const val NAV_ARRIVE_M = 30f
+
+    /** "חישוב מחדש כשחבר שמנווטים אליו זז": metres from the point the route leads to. */
+    const val NAV_FRIEND_MOVED_M = 200f
+
+    /**
+     * Not in the spec: the shortest time between two new routes because the friend moved. A friend skiing away
+     * passes 200 m every 20 to 40 seconds; without this the route and the strip "היעד זז" would change all the
+     * time. A move inside this time is taken when it ends.
+     */
+    const val NAV_FRIEND_RETARGET_GAP_MS = 60_000L
+
+    /** "מרחק מחכה ביעד": a friend this close to the destination, metres, is at it. */
+    const val NAV_FRIEND_WAITING_M = 100.0
 
     /** "הנחיית קול ראשונה / שנייה לפני התפצלות או סוף קטע גלישה", metres along the run. */
     const val NAV_PROMPT_FIRST_M = 300f

@@ -13,6 +13,8 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
@@ -44,8 +46,12 @@ data class WalkieUi(
  * message and its playing. One holder for the whole app, so a send that is retrying or a message that is playing
  * goes on when the group screen is left. Everything runs on the main thread; the server calls go to the IO pool.
  *
- * A new message is noticed through [GroupRepo.state], which the server's event line feeds only while the group
- * screen is open: so a message plays by itself only on that screen.
+ * A new message is noticed through [GroupRepo.state], which the server's event line ([GroupLine]) feeds while a
+ * screen that shows the group is open, or while the recording runs at a site.
+ *
+ * Rule 14 with the guidance voice goes through [VoiceTurns]: a message waits for a prompt being spoken to end, and
+ * while "לחץ ודבר" is held guidance is not spoken. Rule 8: a message of someone else that comes while the app is not on
+ * the screen is told by the notification of [WalkieNotes].
  */
 object Walkie {
     private val flow = MutableStateFlow(WalkieUi())
@@ -81,6 +87,15 @@ object Walkie {
     private var followingSince = Long.MAX_VALUE
     /** Whether what [player] plays came in by itself just now (see [play]). */
     private var playingIncoming = false
+    /** The id of the message [player] plays, and who sent it ("[שם] מדבר" names the one heard, not the newest). */
+    private var playingId: String? = null
+    private var playingFrom: String? = null
+    /** A message that waits for a guidance prompt to end (rule 14), whether it came by itself or is a replay, and its sender. */
+    private var queued: Job? = null
+    private var queuedIncoming = false
+    private var queuedFrom: String? = null
+    /** A message that came while another one played by itself: it plays when that one ends (rule 14, one after the other). */
+    private var next: LastVoice? = null
     private var expiry: Job? = null
     private var noteJob: Job? = null
 
@@ -104,9 +119,11 @@ object Walkie {
             followingSince = System.currentTimeMillis()
             phone = WalkiePhone(ctx)
             recorder = WalkieRecorder(ctx)
-            player = WalkiePlayer(ctx) { publish() }
+            player = WalkiePlayer(ctx) { completed -> ended(ctx, completed) }
             loadLast(ctx)
             if (flow.value.talk == Talk.Idle && pendingFile(ctx).exists()) flow.value = flow.value.copy(talk = Talk.Failed)
+            // "לחץ ודבר" is held from the floor request to the end of the recording: guidance keeps quiet (rule 14)
+            launch { flow.map { it.talk == Talk.Asking || it.talk == Talk.Recording }.distinctUntilChanged().collect { VoiceTurns.hold(it) } }
             GroupRepo.state.collect { onGroup(ctx, it) }
         }
     }
@@ -124,6 +141,10 @@ object Walkie {
             return
         }
         if (player.playing) player.stop()                       // a replay from the strip gives way
+        if (queued?.isActive == true && !queuedIncoming) {
+            unqueue()
+            publish()                                           // the strip's button stops showing "playing"
+        }
         held = true
         slide = 0f
         val downAt = SystemClock.elapsedRealtime()
@@ -272,7 +293,12 @@ object Walkie {
 
     /** The settings switch went off: a message that is playing stops (spec 05: "הודעות לא מושמעות"). */
     fun switchedOff() {
-        if (app != null && player.playing) player.stop()
+        val ctx = app ?: return
+        next = null
+        if (player.playing) player.stop()
+        unqueue()
+        WalkieNotes.hide(ctx)
+        publish()
     }
 
     /** "מחק": the message that did not go is thrown away. */
@@ -340,6 +366,9 @@ object Walkie {
         if (!file.renameTo(last)) runCatching { file.copyTo(last, overwrite = true) }.also { file.delete() }
         handledVoice = group.voice?.id
         val me = group.me ?: ""
+        // the strip now holds my message: a notification about the one before points at nothing
+        WalkieNotes.hide(ctx)
+        next = null
         keepLast(ctx, LastVoice(id, me, group.myName, System.currentTimeMillis(), ms.toInt(), mine = true, heard = true))
         sp(ctx).edit().remove("pendingMs").apply()
         flow.value = flow.value.copy(talk = Talk.Idle)
@@ -355,9 +384,86 @@ object Walkie {
             player.stop()
             return
         }
+        // waiting for a guidance prompt: a second tap on a replay gives it up; a new message plays in a moment anyway
+        if (queued?.isActive == true) {
+            if (!queuedIncoming) {
+                unqueue()
+                publish()
+            }
+            return
+        }
         val l = flow.value.last ?: return
         if (!Prefs(ctx).walkie || flow.value.talk == Talk.Recording) return
-        play(ctx, l, incoming = false)
+        next = null                                             // played now by hand: not again after
+        playWhenFree(ctx, l, incoming = false)
+    }
+
+    /**
+     * Plays [l] now, or, while a guidance prompt is being spoken, as soon as it ends (rule 14), so that our request for
+     * the sound never cuts a prompt short. What may have changed while it waited is looked at again before it plays.
+     */
+    private fun playWhenFree(ctx: Context, l: LastVoice, incoming: Boolean) {
+        unqueue()
+        if (VoiceTurns.walkieWait() <= 0) {
+            play(ctx, l, incoming)
+            return
+        }
+        queuedIncoming = incoming
+        queuedFrom = l.from
+        queued = scope.launch {
+            while (true) {
+                val wait = VoiceTurns.walkieWait()
+                if (wait <= 0) break
+                delay(wait.coerceAtMost(WalkieRules.AFTER_PROMPT_POLL_MS))
+            }
+            queued = null
+            val now = flow.value
+            if (now.last?.id != l.id || !Prefs(ctx).walkie || now.talk == Talk.Asking || now.talk == Talk.Recording) {
+                publish()
+                return@launch
+            }
+            if (incoming) {
+                when {
+                    // a replay paused for the prompt gives way to the new message (player.play stops it)
+                    now.last?.heard == true || player.playing && playingIncoming -> {}
+                    phone.silent -> phone.buzz(Buzz.Arrived)            // went silent while it waited
+                    phone.inCall -> {}
+                    else -> play(ctx, l, incoming = true)
+                }
+            } else play(ctx, l, incoming = false)
+            publish()
+        }
+        publish()
+    }
+
+    private fun unqueue() {
+        queued?.cancel()
+        queued = null
+    }
+
+    /**
+     * The player stopped. A message that came by itself and was heard to its end needs its notification no more (rule
+     * 8), and one that came meanwhile plays now (rule 14). A message stopped by hand or by a call takes nothing after it.
+     */
+    private fun ended(ctx: Context, completed: Boolean) {
+        VoiceTurns.walkie(false)
+        val wasIncoming = playingIncoming
+        if (completed && wasIncoming) playingId?.let { WalkieNotes.hide(ctx, it) }
+        playingId = null
+        playingFrom = null
+        val n = next
+        next = null
+        if (completed && wasIncoming && n != null) {
+            val s = flow.value
+            if (s.last?.id == n.id && s.last?.heard == false && Prefs(ctx).walkie && s.talk != Talk.Asking && s.talk != Talk.Recording) {
+                when {
+                    phone.silent -> phone.buzz(Buzz.Arrived)                 // went silent meanwhile: one vibration
+                    phone.inCall -> {}
+                    else -> playWhenFree(ctx, n, incoming = true)
+                }
+            }
+        }
+        publish()
     }
 
     /**
@@ -365,8 +471,15 @@ object Walkie {
      * from the strip is not: a press stops it and records, so that the answer to it is not held up.
      */
     private fun play(ctx: Context, l: LastVoice, incoming: Boolean) {
+        // what plays now ends first, so that [ended] reads what it was and not what comes
+        if (player.playing) player.stop()
         playingIncoming = incoming
         if (!player.play(lastFile(ctx))) return
+        playingId = l.id
+        playingFrom = l.from
+        VoiceTurns.walkie(true)
+        // heard from the strip: the notification has done its work (rule 8)
+        if (!incoming) WalkieNotes.hide(ctx, l.id)
         if (!l.heard) {
             sp(ctx).edit().putString("heard", l.id).apply()
             flow.value = flow.value.copy(last = l.copy(heard = true))
@@ -436,18 +549,33 @@ object Walkie {
                     mine = from == me, heard = from == me || id == sp(ctx).getString("heard", null),
                 )
                 handledVoice = v.id
+                // a new message in the strip: the notification of the one before goes, whatever happens to this one,
+                // and so does a message that waited for the one being heard (its file is this one's now)
+                WalkieNotes.hide(ctx)
+                next = null
                 keepLast(ctx, l)
                 if (l.heard) return@launch
                 val s = flow.value
-                when {
-                    !WalkieRules.autoplay(System.currentTimeMillis() - l.t) -> {}      // stays "לא נשמעה"
-                    l.t < followingSince -> {}                                         // came while the app was closed
-                    !Prefs(ctx).walkie -> {}                                           // switched off during the fetch
+                val walkieOn = Prefs(ctx).walkie                                       // may have gone off during the fetch
+                val inCall = phone.inCall
+                val arrival = WalkieRules.arrival(
+                    ageMs = System.currentTimeMillis() - l.t,                          // over 2 min: stays "לא נשמעה"
+                    cameWhileClosed = l.t < followingSince,
+                    walkieOn = walkieOn,
+                    talking = s.talk == Talk.Asking || s.talk == Talk.Recording,
                     // a replay from the strip gives way to the new message (player.play stops it)
-                    s.talk == Talk.Asking || s.talk == Talk.Recording || player.playing && playingIncoming -> {}
-                    phone.silent -> phone.buzz(Buzz.Arrived)
-                    phone.inCall -> {}
-                    else -> play(ctx, l, incoming = true)
+                    hearingIncoming = player.playing && playingIncoming,
+                    silent = phone.silent,
+                    inCall = inCall,
+                )
+                if (WalkieRules.notifies(l.mine, walkieOn, WalkieNotes.appOnScreen(ctx))) {
+                    WalkieNotes.show(ctx, l, alert = WalkieRules.notificationAlerts(arrival, inCall))
+                }
+                when (arrival) {
+                    WalkieRules.Arrival.Play -> playWhenFree(ctx, l, incoming = true)
+                    WalkieRules.Arrival.Next -> next = l
+                    WalkieRules.Arrival.Buzz -> phone.buzz(Buzz.Arrived)
+                    WalkieRules.Arrival.Keep -> {}
                 }
             } finally {
                 fetching = false
@@ -479,7 +607,10 @@ object Walkie {
     }
 
     private fun dropLast(ctx: Context) {
+        next = null
         if (player.playing) player.stop()
+        unqueue()
+        WalkieNotes.hide(ctx)
         lastFile(ctx).delete()
         sp(ctx).edit().remove("id").remove("from").remove("name").remove("t").remove("ms").remove("mine").remove("group").apply()
         flow.value = flow.value.copy(last = null)
@@ -500,14 +631,22 @@ object Walkie {
         val now = SystemClock.elapsedRealtime()
         val last = flow.value.last
         val playing = app != null && player.playing
+        // a replay waiting for a guidance prompt shows as playing, so that its button stops it
+        val shownPlaying = playing || queued?.isActive == true && !queuedIncoming
         val floorBy = speakerId?.takeIf { it != group.me && WalkieRules.floorHeld(now - speakerSeenAt) }
+        // a message that came by itself and waits for a guidance prompt counts as heard now: the button stays blocked
+        val incomingFrom = when {
+            playing && playingIncoming -> playingFrom
+            queued?.isActive == true && queuedIncoming -> queuedFrom
+            else -> null
+        }
         val speaking = when {
-            playing && playingIncoming && last != null && !last.mine -> nameOf(last.from)
+            incomingFrom != null && incomingFrom != group.me -> nameOf(incomingFrom)
             floorBy != null -> nameOf(floorBy)
             refusedName != null && now < refusedUntil -> refusedName
             else -> null
         }
-        flow.value = flow.value.copy(speaking = speaking, playing = playing, last = last?.let { it.copy(name = nameOf(it.from)) })
+        flow.value = flow.value.copy(speaking = speaking, playing = shownPlaying, last = last?.let { it.copy(name = nameOf(it.from)) })
         val ends = listOfNotNull(floorBy?.let { speakerSeenAt + WalkieRules.FLOOR_MS }, refusedUntil.takeIf { it > now }).minOrNull()
         expiry?.cancel()
         if (ends != null) expiry = scope.launch {

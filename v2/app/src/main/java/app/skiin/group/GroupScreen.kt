@@ -372,8 +372,12 @@ fun metres(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
     return 2 * r * atan2(sqrt(a), sqrt(1 - a))
 }
 
+/**
+ * The colours of a figure. Never the light blue of the skier's own marker on the map (Ink.Primary): a friend's dot
+ * is in the colour of their jacket, and must never look like me (seen on a phone, 2026-12-26).
+ */
 private val PALETTE = listOf(
-    Color(0xFF5CC6FA), Color(0xFFDC2F38), Color(0xFF2E9E6B), Color(0xFF8B5CF6), Color(0xFFFFB84D), Color(0xFFF6A6C8),
+    Color(0xFFDC2F38), Color(0xFF2E9E6B), Color(0xFF8B5CF6), Color(0xFFFFB84D), Color(0xFFF6A6C8),
     Color(0xFF226EDB), Color(0xFFE6EAF2), Color(0xFF10141E), Color(0xFF4ADE80), Color(0xFFFF6B6B), Color(0xFF93A3BF),
 )
 private val SKINS = listOf(Color(0xFFF3CDAE), Color(0xFFE8B58F), Color(0xFFB97F57), Color(0xFF7A4E2D))

@@ -1,8 +1,13 @@
 package app.skiin.nav
 
 import app.skiin.core.Rules
+import app.skiin.core.nav.GuideFix
 import app.skiin.core.nav.GuideNotice
 import app.skiin.core.nav.Level
+import app.skiin.core.nav.NavEnd
+import app.skiin.core.nav.NavGuide
+import app.skiin.core.nav.NavRoute
+import app.skiin.core.nav.OptionKind
 import app.skiin.core.nav.PromptKind
 import app.skiin.core.nav.VoicePrompt
 import app.skiin.core.rec.Fix
@@ -280,5 +285,63 @@ class GuideSessionTest {
         // a destination picked from the full list marks no chip
         model.pickTo(food)
         assertNull(model.quick)
+    }
+
+    @Test
+    fun guidanceToAFriendFollowsThemWhenTheyMoveFarAndArrivesWhereTheyAreNow() {
+        val site = Ischgl.site
+        val start = site.target("lift:a1")!!.end
+        val huts = site.targets.filter { it.onMap && it.kind == TargetKind.FOOD }
+        // Dana stands at the first restaurant
+        val dana = NavEnd("Dana", "Dana", huts[0].end.e, huts[0].end.n)
+        // a second restaurant more than 200 m from the first, that a way leads to
+        val other = huts.first { app.skiin.core.nav.SiteNet.dist(it.end.e, it.end.n, dana.e, dana.n) > 600f }
+        val route = site.planner.plan(start, dana, Level.ANY, Ischgl.NOW).options.first().route
+        var now = Ischgl.NOW
+        val speaker = FakeSpeaker()
+        val routes = ArrayList<NavRoute>()
+        val session = GuideSession(
+            NavGuide(site.planner, route, Level.ANY, OptionKind.EASIEST, toFriend = true), { now }, speaker, onRoute = { routes.add(it) },
+        )
+        session.start()
+        // a few metres: nothing changes
+        now += 5_000
+        session.onFriend(dana.e + 20f, dana.n)
+        assertTrue(routes.isEmpty())
+        assertNull(session.ui.snap.notice)
+        // she went to the other restaurant: a new route there, shown and not said
+        now += 5_000
+        session.onFriend(other.end.e, other.end.n)
+        assertEquals(1, routes.size)
+        assertEquals(GuideNotice.DEST_MOVED, session.ui.snap.notice)
+        assertEquals(other.end.e, session.ui.snap.route.to.e, 0.01f)
+        assertEquals("Dana", session.ui.snap.route.to.nameHe)
+        assertEquals(listOf(PromptKind.START), speaker.said.map { it.kind })
+        // standing 20 m from her is arriving, wherever the route is
+        now += 5_000
+        session.onFix(GuideFix(now, other.end.e + 20f, other.end.n, 5f))
+        assertTrue(session.ui.snap.arrived)
+        assertEquals(PromptKind.ARRIVED, speaker.said.last().kind)
+    }
+
+    @Test
+    fun theFriendWhoComesToWhereIStandIsSaidAsAnArrival() {
+        val site = Ischgl.site
+        val start = site.target("lift:a1")!!.end
+        val hut = site.targets.first { it.onMap && it.kind == TargetKind.FOOD }
+        val route = site.planner.plan(start, NavEnd("Dana", "Dana", hut.end.e, hut.end.n), Level.ANY, Ischgl.NOW).options.first().route
+        var now = Ischgl.NOW
+        val speaker = FakeSpeaker()
+        val session = GuideSession(NavGuide(site.planner, route, Level.ANY, OptionKind.EASIEST, toFriend = true), { now }, speaker)
+        session.start()
+        now += 1_000
+        session.onFix(GuideFix(now, start.e, start.n, 5f))
+        assertFalse(session.ui.snap.arrived)
+        // I wait at the lift and no position of mine comes; she skis down to 25 m from me
+        now += 3_000
+        session.onFriend(start.e, start.n + 25f)
+        assertTrue(session.ui.snap.arrived)
+        assertEquals(PromptKind.ARRIVED, speaker.said.last().kind)
+        assertEquals(1, speaker.said.count { it.kind == PromptKind.ARRIVED })
     }
 }

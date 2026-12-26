@@ -146,22 +146,32 @@ class LabelLayout {
             val o = k * 4
             if (left - gap < taken[o + 2] && right + gap > taken[o] && top - gap < taken[o + 3] && bottom + gap > taken[o + 1]) return false
         }
+        reserve(left, top, right, bottom)
+        return true
+    }
+
+    /** Takes the rectangle whatever stands there already: for what always wins, as a friend's marker. */
+    fun reserve(left: Float, top: Float, right: Float, bottom: Float) {
         if (count * 4 == taken.size) taken = taken.copyOf(taken.size * 2)
         val o = count * 4
         taken[o] = left; taken[o + 1] = top; taken[o + 2] = right; taken[o + 3] = bottom
         count++
-        return true
     }
 
     /**
      * Lays out [labels] (most important first) for the view of [cam]: a label is shown when its kind shows at
      * this zoom, its line is long enough on the screen to carry it, no ridge hides its point, and no label
-     * before it stands where it would. [widths] are the text widths in pixels, [density] pixels per dp.
+     * before it stands where it would. The markers of [friends] are there before any label, so no label is ever
+     * written under a friend. [widths] are the text widths in pixels, [density] pixels per dp.
      * Returns how many are shown; [shown] and [at] say which and where.
      */
-    fun lay(cam: MapCamera, labels: List<MapLabel>, widths: FloatArray, density: Float): Int {
+    fun lay(cam: MapCamera, labels: List<MapLabel>, widths: FloatArray, density: Float, friends: FriendPlates? = null): Int {
         reset()
         shownCount = 0
+        if (friends != null) for (k in 0 until friends.count) {
+            val o = k * 4
+            reserve(friends.rects[o], friends.rects[o + 1], friends.rects[o + 2], friends.rects[o + 3])
+        }
         val gap = Map3dRules.LABEL_GAP_DP * density
         for (k in labels.indices) {
             val l = labels[k]

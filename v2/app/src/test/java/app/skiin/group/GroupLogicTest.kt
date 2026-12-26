@@ -1,6 +1,7 @@
 package app.skiin.group
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Test
 
 class GroupLogicTest {
@@ -46,5 +47,15 @@ class GroupLogicTest {
     fun sameFaceEverywhere() {
         val m = Member("93aca652f3ab7264", "x", null, false)
         assertEquals(faceOf(m), faceOf(m.copy(name = "y")))
+    }
+
+    @Test
+    fun noFriendLooksLikeMyOwnMarker() {
+        // a friend's dot on the map is their jacket; the light blue is my own marker's
+        for (v in 0 until 64) {
+            val chosen = faceOf(Member("x", "x", List(9) { v }, false))
+            assertNotEquals(app.skiin.ui.Ink.Primary, chosen.jacket)
+        }
+        for (k in 0 until 2_000) assertNotEquals(app.skiin.ui.Ink.Primary, faceOf(Member("id$k", "x", null, false)).jacket)
     }
 }

@@ -38,6 +38,21 @@ object WalkieRules {
     /** "שמירת הודעה קולית במכשיר ובשרת": only the group's last message, for 24 hours. */
     const val KEEP_MS = 24 * 3_600_000L
 
+    /**
+     * "השמעת הודעה קולית שהמתינה להנחיה": a voice message that arrived while a guidance prompt was spoken starts at
+     * most this long after the prompt's end (rule 14: "ממתינה ומושמעת מיד בסיומה").
+     */
+    const val AFTER_PROMPT_MAX_MS = 2_000L
+
+    /**
+     * The pause actually kept between a prompt's end and the message that waited for it, inside [AFTER_PROMPT_MAX_MS]:
+     * the speech engine and Android's sound settle, and the two voices do not run into each other.
+     */
+    const val AFTER_PROMPT_GAP_MS = 400L
+
+    /** How often a waiting message looks whether the prompt ended; with the gap it stays inside [AFTER_PROMPT_MAX_MS]. */
+    const val AFTER_PROMPT_POLL_MS = 250L
+
     /** What letting go of the button does with what was recorded. */
     enum class Release { Send, TooShort, Cancelled }
 
@@ -70,6 +85,56 @@ object WalkieRules {
 
     /** Whether a message that just arrived plays by itself (the phone's own conditions come on top). */
     fun autoplay(ageMs: Long): Boolean = ageMs <= AUTOPLAY_MAX_AGE_MS
+
+    /** What happens on this phone with a new message of someone else, once it is down (spec 05 and rule 14). */
+    enum class Arrival {
+        /** Played by itself now (or as soon as a guidance prompt ends). */
+        Play,
+        /** Silent, vibrate or "נא לא להפריע": no sound, one vibration, kept for the strip. */
+        Buzz,
+        /** Kept for the strip only, marked "לא נשמעה", with no sound and no vibration of the app's own. */
+        Keep,
+        /**
+         * Another message that came by itself is being heard: this one plays by itself when that one ends (rule 14:
+         * "שתי הודעות קוליות שמגיעות יחד מושמעות זו אחרי זו לפי סדר ההגעה").
+         */
+        Next,
+    }
+
+    /**
+     * [ageMs]: since it was sent. [cameWhileClosed]: sent before this run of the app began. [talking]: "לחץ ודבר" is
+     * held. [hearingIncoming]: another message that came by itself is playing. In a call nothing is played and there
+     * is no vibration either (rule 14: "בזמן שיחת טלפון האפליקציה אינה משמיעה דבר").
+     */
+    fun arrival(
+        ageMs: Long, cameWhileClosed: Boolean, walkieOn: Boolean, talking: Boolean, hearingIncoming: Boolean,
+        silent: Boolean, inCall: Boolean,
+    ): Arrival = when {
+        !autoplay(ageMs) || cameWhileClosed || !walkieOn || talking -> Arrival.Keep
+        silent -> Arrival.Buzz
+        inCall -> Arrival.Keep
+        hearingIncoming -> Arrival.Next
+        else -> Arrival.Play
+    }
+
+    /**
+     * Rule 8, "הודעה קולית מהקבוצה": sent when a message of someone else comes and the app is not on the screen, at
+     * any hour (the quiet hours do not hold it back), and only with the walkie-talkie switched on.
+     */
+    fun notifies(mine: Boolean, walkieOn: Boolean, appOnScreen: Boolean): Boolean = !mine && walkieOn && !appOnScreen
+
+    /**
+     * Whether the notification makes a sound or vibrates of its own: not when the message is heard by itself (its own
+     * sound is the news, also when it waits for the message being heard), not after the app's one vibration on a
+     * silent phone (rule 14: "רטט אחד"), and not during a call (rule 14: "בזמן שיחת טלפון האפליקציה אינה משמיעה דבר").
+     */
+    fun notificationAlerts(arrival: Arrival, inCall: Boolean): Boolean = arrival == Arrival.Keep && !inCall
+
+    /**
+     * Whether [name] begins with a Hebrew letter, so that the "מ" of "הודעה קולית מ[שם]" is joined to it directly;
+     * before a name in other letters Hebrew writes a maqaf ("מ-Dana").
+     */
+    fun hebrewStart(name: String): Boolean = name.trimStart().firstOrNull { it.isLetterOrDigit() }?.let { it in 'א'..'ת' } ?: false
 
     /** Whether a floor seen [sinceMs] ago is still held, as far as the phone can tell. */
     fun floorHeld(sinceMs: Long): Boolean = sinceMs in 0 until FLOOR_MS

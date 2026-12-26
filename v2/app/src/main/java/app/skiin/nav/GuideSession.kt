@@ -92,6 +92,16 @@ class GuideSession(
         refresh()
     }
 
+    /**
+     * The friend guidance leads to is at ([e], [n]) now, site metres: the destination follows them when they moved
+     * far enough (spec 04, "היעד הוא חבר שזז"). Not called while they share no position: the way goes on to the last
+     * point seen. When they came to where I stand, I arrived, and that is said.
+     */
+    fun onFriend(e: Float, n: Float) {
+        speak(guide.onFriend(clock(), e, n))
+        refresh()
+    }
+
     /** The clock moved. False when guidance is over and should be closed. */
     fun tick(): Boolean {
         refresh()

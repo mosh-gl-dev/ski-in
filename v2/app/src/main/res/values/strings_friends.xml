@@ -16,4 +16,15 @@
     <string name="nav_friend_none">אין עוד חברים בקבוצה.</string>
     <!-- spec 05 and spec 10, decision 17: the friend guidance leads to hid himself -->
     <string name="nav_friend_stopped">%1$s הפסיק לשתף מיקום</string>
+
+    <!-- guidance to a friend (spec 04, "היעד הוא חבר שזז"): shown 30 seconds over the map after the new route -->
+    <string name="nav_dest_moved">היעד זז, המסלול עודכן</string>
+    <string name="nav_dest_moved_sub">זה המסלול החדש, אל המקום שבו %1$s עכשיו</string>
+    <!-- the row of the guidance screen (spec 04): a friend waits at the destination; tapping it opens "הקבוצה שלי" -->
+    <string name="nav_waiting">%1$s מחכה ביעד</string>
+    <string name="nav_waiting_more">%1$s ועוד %2$d מחכים ביעד</string>
+    <!-- under it: the destination's name and its height, "מסעדת Pardorama · 2,320 מ׳"; the right-to-left mark
+         after the name keeps a Latin name and the number from running together left to right -->
+    <string name="nav_waiting_at">%1$s&#x200F; · %2$s מ׳</string>
+    <string name="nav_waiting_open">פתח את הקבוצה שלי</string>
 </resources>

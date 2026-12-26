@@ -48,14 +48,34 @@ class FriendPaints(dp: Float) {
     }
     /** The dark plate the name stands on, as the names of the places: readable on snow and on rock alike. */
     val plate = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = MapColors.BG }
+
+    /** Width in pixels of the text on a friend's plate: the name or the line under it, whichever is wider. */
+    fun textWidth(f: Friend): Float = maxOf(name.measureText(f.name), f.note?.let { note.measureText(it) } ?: 0f)
+
+    private var widthsFor: List<Friend>? = null
+    private var widths = FloatArray(0)
+
+    /**
+     * [textWidth] of every friend of [friends], in its order; measured once per list, so the layers drawn on every
+     * frame (the markers, and the names kept out of their way) do not measure text again.
+     */
+    fun widths(friends: List<Friend>): FloatArray {
+        if (widthsFor !== friends) {
+            widths = FloatArray(friends.size) { textWidth(friends[it]) }
+            widthsFor = friends
+        }
+        return widths
+    }
 }
 
 /**
  * One friend at the screen point [at]: a dot in the colour of their jacket inside a white ring and a dark edge,
  * so a white or a black jacket reads on snow too, and their name on a plate above it. No halo and no pulse: those
  * are the skier's own marker. [alpha] is what is left of it (a ridge in front); a dim friend is fainter still.
+ * [textW] is [FriendPaints.textWidth] of [f], when the caller has it already. The plate is the rectangle
+ * [FriendPlates] keeps free of place names.
  */
-fun DrawScope.drawFriend(at: Offset, f: Friend, paints: FriendPaints, density: Float, alpha: Float = 1f) {
+fun DrawScope.drawFriend(at: Offset, f: Friend, paints: FriendPaints, density: Float, alpha: Float = 1f, textW: Float = paints.textWidth(f)) {
     val a = alpha * if (f.dim) Map3dRules.FRIEND_DIM_ALPHA else 1f
     if (f.marked) {
         drawCircle(
@@ -68,14 +88,11 @@ fun DrawScope.drawFriend(at: Offset, f: Friend, paints: FriendPaints, density: F
     drawCircle(Color(f.colour).copy(alpha = a), Map3dRules.FRIEND_DOT_DP * density, at)
 
     val canvas = drawContext.canvas.nativeCanvas
-    val padX = Map3dRules.LABEL_PLATE_PAD_X_DP * density
     val padY = Map3dRules.LABEL_PLATE_PAD_Y_DP * density
     val nameH = paints.name.textSize
-    val noteH = if (f.note != null) paints.note.textSize + padY else 0f
-    val w = maxOf(paints.name.measureText(f.name), f.note?.let { paints.note.measureText(it) } ?: 0f)
-    val bottom = at.y - (if (f.marked) Map3dRules.FRIEND_MARK_DP else Map3dRules.FRIEND_EDGE_DP) * density - Map3dRules.LABEL_STEM_DP * density
-    val top = bottom - nameH - noteH - 2 * padY
-    val half = w / 2 + padX
+    val bottom = FriendPlate.bottom(at.y, f.marked, density)
+    val top = bottom - FriendPlate.height(FriendPlate.textHeight(f.note != null, density), density)
+    val half = FriendPlate.half(textW, density)
     val r = (nameH + 2 * padY) / 2
     paints.plate.alpha = (Map3dRules.LABEL_PLATE_ALPHA * a * 255).toInt()
     paints.name.alpha = (a * 255).toInt()
@@ -89,10 +106,12 @@ fun DrawScope.drawFriend(at: Offset, f: Friend, paints: FriendPaints, density: F
 /** Every friend over the 3D picture, standing on the ground at their point; faint where a ridge hides them. */
 internal fun DrawScope.drawFriends(cam: MapCamera, ordered: List<Friend>, paints: FriendPaints, density: Float) {
     val p = DoubleArray(3)
-    for (f in ordered) {
+    val widths = paints.widths(ordered)
+    for (k in ordered.indices) {
+        val f = ordered[k]
         val z = cam.groundHeight(f.e, f.n) + Map3dRules.FRIEND_HEIGHT_M
         if (!cam.project(f.e, f.n, z, p)) continue
         val alpha = if (cam.sees(f.e, f.n, z)) 1f else Map3dRules.FRIEND_HIDDEN_ALPHA
-        drawFriend(Offset(p[0].toFloat(), p[1].toFloat()), f, paints, density, alpha)
+        drawFriend(Offset(p[0].toFloat(), p[1].toFloat()), f, paints, density, alpha, widths[k])
     }
 }

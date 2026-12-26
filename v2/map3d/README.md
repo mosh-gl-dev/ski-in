@@ -16,6 +16,10 @@ on the map: a dot in the colour of their jacket in a white ring and a dark edge,
 the age of an old point under the name, faint when `dim`, an amber ring round the `marked` one. The view from
 above draws them with the same `drawFriend`, so the two views agree. Like the skier, they are a 2D layer
 projected on every frame; a handful of markers cost nothing next to the terrain.
+Friends win over the names: `FriendPlates` keeps the room of every friend's marker (dot and plate, the same
+rectangle `drawFriend` draws) before `LabelLayout` lays the names out, so a place name, lift name or run number
+that would stand under a friend is left out, as one under a more important name. The view from above skips its
+names the same way.
 
 Gestures: one finger moves, two fingers zoom and turn, two fingers sliding up or down together tilt (between
 straight down and 75 degrees; "whole site" forgets the tilt). The skier's marker pulses; `MePosition(approximate =
@@ -35,6 +39,7 @@ true)` draws it hollow and still, `MePosition(pulse = false)` solid and still (s
 | `MapCamera.kt` | Camera, picking, projection and the gestures that hold the ground under the fingers. |
 | `TwoFingers.kt` | Tells a two-finger tilt from a pinch or a turn. |
 | `Labels.kt` | Names and run numbers, and which of them get room. |
+| `FriendPlates.kt` | The room a friend's marker takes on the screen, kept free of names. |
 | `Shaders.kt`, `Uniforms.kt` | The GLSL ES 3.00 programs and the values they are given. |
 | `MapRenderer.kt`, `Map3DView.kt`, `Map3D.kt` | The only Android code: GL calls, touch, the composable and its 2D label layer. |
 | `Friends.kt` | The friends of the group over the picture: what the map is told about one, the order they are drawn in (tested on the PC), and their marker, drawn with Android text. |

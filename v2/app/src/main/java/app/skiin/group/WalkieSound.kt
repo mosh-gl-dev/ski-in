@@ -119,9 +119,9 @@ class WalkieRecorder(private val context: Context) {
  * Plays one message file on the media volume, so it comes out of an earphone when one is connected and out of the
  * speaker otherwise. Other apps' music is asked to duck while it plays. A short loss of the sound (the guidance
  * voice, rule 14) pauses the message and it goes on from the same point; a lasting loss (a call, another player)
- * stops it. [onEnd] is called on the main thread when it stopped for any reason.
+ * stops it. [onEnd] is called on the main thread when it stopped for any reason, with true when it played to its end.
  */
-class WalkiePlayer(context: Context, private val onEnd: () -> Unit) {
+class WalkiePlayer(context: Context, private val onEnd: (completed: Boolean) -> Unit) {
     private val audio = context.applicationContext.getSystemService(Context.AUDIO_SERVICE) as AudioManager
     private val main = Handler(Looper.getMainLooper())
     private val attrs = AudioAttributes.Builder()
@@ -130,6 +130,8 @@ class WalkiePlayer(context: Context, private val onEnd: () -> Unit) {
         .build()
     private val focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
         .setAudioAttributes(attrs)
+        // the listener below pauses for the guidance voice: Android is not to duck the message by itself instead
+        .setWillPauseWhenDucked(true)
         .setOnAudioFocusChangeListener({ change ->
             when (change) {
                 AudioManager.AUDIOFOCUS_LOSS -> stop()
@@ -157,7 +159,7 @@ class WalkiePlayer(context: Context, private val onEnd: () -> Unit) {
         return try {
             p.setAudioAttributes(attrs)
             p.setDataSource(file.absolutePath)
-            p.setOnCompletionListener { stop() }
+            p.setOnCompletionListener { stop(completed = true) }
             p.setOnErrorListener { _, _, _ -> stop(); true }
             p.prepare()
             p.start()
@@ -171,13 +173,15 @@ class WalkiePlayer(context: Context, private val onEnd: () -> Unit) {
         }
     }
 
-    fun stop() {
+    fun stop() = stop(completed = false)
+
+    private fun stop(completed: Boolean) {
         val p = player ?: return
         player = null
         paused = false
         try { p.stop() } catch (_: Throwable) {}
         p.release()
         audio.abandonAudioFocusRequest(focus)
-        onEnd()
+        onEnd(completed)
     }
 }

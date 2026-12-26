@@ -48,6 +48,7 @@ import app.skiin.ui.LocalBars
 import app.skiin.ui.PrimaryButton
 import app.skiin.ui.Tag
 import app.skiin.ui.Txt
+import java.util.Locale
 import kotlin.math.roundToInt
 
 /** What the guidance screen can ask for. */
@@ -63,6 +64,8 @@ class NavGoActions(
     val harder: () -> Unit = {},
     /** "סיום הניווט", after the question was answered. */
     val end: () -> Unit = {},
+    /** The row "[שם] מחכה ביעד": "הקבוצה שלי", over guidance, which goes on. */
+    val group: () -> Unit = {},
 )
 
 /**
@@ -70,21 +73,29 @@ class NavGoActions(
  * the skier is on and the one after it, then every leg in order with the current one framed, the profile, and
  * the sums of what is left. Nothing here is a turn instruction, a distance to a turn or a speed.
  * [doc] gives the rest of the site for the map's background. [friendNote] is "[שם] הפסיק לשתף מיקום" while the
- * friend the way leads to shares no position (spec 05); the way goes on to their last point.
+ * friend the way leads to shares no position (spec 05); the way goes on to their last point. [waiting] is the
+ * friend who waits at the destination, for the row "[שם] מחכה ביעד" (spec 04).
  */
 @Composable
-fun NavGoScreen(ui: GuideUi, doc: SiteDoc?, act: NavGoActions, friendNote: String? = null) {
+fun NavGoScreen(ui: GuideUi, doc: SiteDoc?, act: NavGoActions, friendNote: String? = null, waiting: Waiting? = null) {
     var askEnd by rememberSaveable { mutableStateOf(false) }
     val bars = LocalBars.current
     val snap = ui.snap
     Column(Modifier.fillMaxSize().background(Ink.Bg).verticalScroll(rememberScrollState())) {
         Box(Modifier.fillMaxWidth().height(MAP_HEIGHT + bars.top)) {
-            // the strip "יצאת מהמסלול" covers more of the map: the route is framed under it
-            val covered = if (snap.notice == GuideNotice.OFF_ROUTE) BAR_HEIGHT + 8.dp else 0.dp
+            // a strip ("יצאת מהמסלול", "היעד זז") covers more of the map: the route is framed under it
+            val covered = if (snap.notice != null) BAR_HEIGHT + 8.dp else 0.dp
             RouteMap(snap, doc, bars.top + BAR_HEIGHT + 8.dp + covered, Modifier.fillMaxSize())
             Column(Modifier.padding(start = 12.dp, end = 12.dp, top = bars.top + 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 TopRow(ui, act)
-                if (snap.notice == GuideNotice.OFF_ROUTE) OffRouteStrip()
+                when (snap.notice) {
+                    GuideNotice.OFF_ROUTE -> NoticeStrip(stringResource(R.string.nav_off_route), stringResource(R.string.nav_off_route_sub))
+                    // a right-to-left mark first: the friend's name may be in Latin letters
+                    GuideNotice.DEST_MOVED -> NoticeStrip(
+                        stringResource(R.string.nav_dest_moved), "‏" + stringResource(R.string.nav_dest_moved_sub, snap.route.to.nameHe ?: snap.route.to.name),
+                    )
+                    null -> Unit
+                }
             }
         }
         Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = bars.bottom + 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -104,6 +115,7 @@ fun NavGoScreen(ui: GuideUi, doc: SiteDoc?, act: NavGoActions, friendNote: Strin
             }
             if (snap.warningLeg >= 0 && !snap.blocked) WarningRow(snap, act.other)
             if (!snap.arrived) Sums(snap)
+            if (waiting != null) WaitingRow(waiting, snap, act.group)
             if (ui.simulated) Tag(stringResource(R.string.nav_sim_tag), Ink.AmberSoft, Ink.Warn)
             EndButton { askEnd = true }
         }
@@ -183,19 +195,49 @@ private fun VoiceControl(mode: VoiceMode, onClick: () -> Unit) {
     }
 }
 
-/** "יצאת מהמסלול": shown over the map for half a minute after a new route replaced the old one. */
+/**
+ * "יצאת מהמסלול" or "היעד זז, המסלול עודכן": shown over the map for half a minute after a new route replaced the
+ * old one. It does not move the rest of the screen.
+ */
 @Composable
-private fun OffRouteStrip() {
+private fun NoticeStrip(title: String, sub: String) {
     val shape = RoundedCornerShape(18.dp)
     Row(
-        Modifier.fillMaxWidth().height(56.dp).clip(shape).background(Ink.AmberSoft).border(1.dp, Ink.Warn, shape).padding(horizontal = 14.dp),
+        Modifier.fillMaxWidth().height(56.dp).clip(shape).background(Ink.AmberSoft).border(1.dp, Ink.Warn, shape).padding(horizontal = 14.dp)
+            .semantics(mergeDescendants = true) {},
         horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically,
     ) {
         LineIcon(Icons.Reroute, 26.dp, Ink.Warn)
         Column(Modifier.weight(1f)) {
-            Txt(stringResource(R.string.nav_off_route), 18f, color = Ink.Warn, weight = 900, line = 23f, maxLines = 1)
-            Txt(stringResource(R.string.nav_off_route_sub), 13.5f, weight = 500, line = 19f, maxLines = 1)
+            Txt(title, 18f, color = Ink.Warn, weight = 900, line = 23f, maxLines = 1)
+            Txt(sub, 13.5f, weight = 500, line = 19f, maxLines = 1)
         }
+    }
+}
+
+/**
+ * "דנה מחכה ביעד" · the destination's name and height (spec 04): a friend who shares their point stands at the
+ * destination, or is it. A tap opens "הקבוצה שלי" over guidance.
+ */
+@Composable
+private fun WaitingRow(w: Waiting, snap: GuideSnap, onClick: () -> Unit) {
+    val title = "‏" + if (w.more > 0) stringResource(R.string.nav_waiting_more, w.name, w.more) else stringResource(R.string.nav_waiting, w.name)
+    val place = snap.route.to.nameHe ?: snap.route.to.name
+    val h = snap.route.endH
+    val sub = "‏" + if (h.isNaN()) place else stringResource(R.string.nav_waiting_at, place, String.format(Locale.US, "%,d", h.roundToInt()))
+    val open = stringResource(R.string.nav_waiting_open)
+    val shape = RoundedCornerShape(20.dp)
+    Row(
+        Modifier.fillMaxWidth().height(64.dp).clip(shape).background(Ink.Surface).border(1.dp, Ink.LineHi, shape)
+            .clickable(role = Role.Button, onClickLabel = open, onClick = onClick).padding(start = 14.dp, end = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(40.dp).clip(CircleShape).background(Ink.GoodSoft), contentAlignment = Alignment.Center) { LineIcon(Icons.Person, 22.dp, Ink.GoodText) }
+        Column(Modifier.weight(1f)) {
+            Txt(title, 16f, weight = 800, line = 22f, maxLines = 1)
+            Txt(sub, 13.5f, color = Ink.Dim, weight = 500, line = 19f, maxLines = 1)
+        }
+        LineIcon(Icons.Chevron, 20.dp, Ink.Dim)
     }
 }
 

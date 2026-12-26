@@ -103,6 +103,48 @@ class NavFriendsTest {
         assertFalse(FriendTargets.stoppedSharing("dana", GroupUi()))
     }
 
+    /** The group with Dana, Yoav and Noa at these points, site metres, each with what they are doing and its age. */
+    private fun around(vararg at: Pair<String, Triple<Pair<Double, Double>, String, Long>>, hidden: Set<String> = emptySet()): GroupUi {
+        val members = listOf("me" to "משה", "dana" to "Dana", "yoav" to "יואב", "noa" to "").map { (id, name) -> Member(id, name, null, id in hidden) }
+        return GroupUi(
+            loaded = true, me = "me", group = GroupView("g", "החבר׳ה", "me", members, null),
+            points = at.toMap().mapValues { (id, w) -> point(doc, id, w.first.first, w.first.second, now - w.third).copy(doing = w.second) },
+        )
+    }
+
+    @Test
+    fun aFriendWaitsAtTheDestinationWhenTheyStandWithinAHundredMetresOfIt() {
+        val e = hut[0].end.e.toDouble()
+        val n = hut[0].end.n.toDouble()
+        fun waiting(ui: GroupUi, friend: String? = null) = FriendTargets.waiting(ui, doc, e, n, friend, now, "חבר")
+        // 60 m away and standing: waiting; skiing past or riding over: not
+        assertEquals(Waiting("dana", "Dana", 0), waiting(around("dana" to Triple(e + 60 to n, "stand", 0L))))
+        assertEquals("Dana", waiting(around("dana" to Triple(e to n + 30, "eat", 0L)))?.name)
+        assertNull(waiting(around("dana" to Triple(e + 60 to n, "ski", 0L))))
+        assertNull(waiting(around("dana" to Triple(e + 60 to n, "lift", 0L))))
+        // 140 m away is not at the destination
+        assertNull(waiting(around("dana" to Triple(e + 140 to n, "stand", 0L))))
+        // a friend who hides is never named, and a point of 20 minutes ago says nothing of now
+        assertNull(waiting(around("dana" to Triple(e + 10 to n, "stand", 0L), hidden = setOf("dana"))))
+        assertNull(waiting(around("dana" to Triple(e + 10 to n, "stand", 20 * 60_000L))))
+        // I am not my own friend
+        assertNull(waiting(around("me" to Triple(e to n, "stand", 0L))))
+        // two wait: the nearer is named, with how many more; one without a name has the word for a friend
+        val two = waiting(around("noa" to Triple(e + 10 to n, "stand", 0L), "yoav" to Triple(e + 80 to n, "stand", 0L), "dana" to Triple(e + 500 to n, "stand", 0L)))
+        assertEquals(Waiting("noa", "חבר", 1), two)
+        // the friend the way leads to is the destination wherever they stand
+        assertEquals("Dana", waiting(around("dana" to Triple(e + 400 to n, "stand", 0L)), friend = "dana")?.name)
+        assertNull(waiting(around("dana" to Triple(e + 400 to n, "ski", 0L)), friend = "dana"))
+        assertNull(waiting(around("dana" to Triple(e + 400 to n, "lift", 0L)), friend = "dana"))
+        // a phone standing still often says "unknown", and without reception her point grows old: she still waits
+        assertEquals("Dana", waiting(around("dana" to Triple(e + 400 to n, "unknown", 0L)), friend = "dana")?.name)
+        assertEquals("Dana", waiting(around("dana" to Triple(e + 400 to n, "stand", 40 * 60_000L)), friend = "dana")?.name)
+        // hidden, she is not named even as the destination
+        assertNull(waiting(around("dana" to Triple(e + 400 to n, "stand", 0L), hidden = setOf("dana")), friend = "dana"))
+        // no group, or not knowing who I am: nobody
+        assertNull(FriendTargets.waiting(GroupUi(), doc, e, n, null, now, "חבר"))
+    }
+
     /** [f] standing at [t]. */
     private fun at(f: FriendDest, t: NavTarget): FriendDest {
         val p = point(doc, f.id, t.end.e.toDouble(), t.end.n.toDouble(), now)

@@ -109,6 +109,7 @@ fun Map3D(
     val layout = remember { LabelLayout() }
     val friendPaints = remember(density) { FriendPaints(density) }
     val ordered = remember(friends) { Friend.drawOrder(friends) }
+    val plates = remember { FriendPlates() }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
 
     DisposableEffect(lifecycle, view) {
@@ -150,12 +151,16 @@ fun Map3D(
         )
         // names and the skier: 2D over the picture, at the points the camera projects them to. These layers take
         // no touches, they all reach the map under them. The names have a layer of their own, so the pulse of
-        // the skier does not lay them out again on every frame.
+        // the skier does not lay them out again on every frame. The friends' markers win over the names: their room
+        // is kept before the names are laid out, and a friend who moves lays the names out again.
         Canvas(Modifier.fillMaxSize().graphicsLayer()) {
             tick // read, so every camera move redraws the layer
             val v = view ?: return@Canvas
             if (!v.camera.hasGround) return@Canvas
-            if (Map3dDebug.off and 32 == 0) drawLabels(v, paints, layout, density)
+            if (Map3dDebug.off and 32 == 0) {
+                if (ordered.isEmpty()) plates.clear() else plates.place(v.camera, ordered, friendPaints.widths(ordered), density)
+                drawLabels(v, paints, layout, density, plates)
+            }
         }
         if (route != null) {
             Canvas(Modifier.fillMaxSize()) {
@@ -236,10 +241,10 @@ private class LabelPaints(private val dp: Float) {
 
 /**
  * The names over the picture. The list is sorted most important first, and a name is drawn only where no name
- * before it stands, so nothing is ever written over something else; what shows at all depends on the kind of
- * the name and on how big the ground under it is on the screen.
+ * before it stands and no marker of [friends] is, so nothing is ever written over something else; what shows at
+ * all depends on the kind of the name and on how big the ground under it is on the screen.
  */
-private fun DrawScope.drawLabels(v: Map3DView, paints: LabelPaints, layout: LabelLayout, density: Float) {
+private fun DrawScope.drawLabels(v: Map3DView, paints: LabelPaints, layout: LabelLayout, density: Float, friends: FriendPlates) {
     val cam = v.camera
     val labels = v.labels
     if (paints.widthsFor !== labels) {
@@ -249,7 +254,7 @@ private fun DrawScope.drawLabels(v: Map3DView, paints: LabelPaints, layout: Labe
     val canvas = drawContext.canvas.nativeCanvas
     val padY = Map3dRules.LABEL_PLATE_PAD_Y_DP * density
     val dot = Map3dRules.LABEL_DOT_DP * density
-    val n = layout.lay(cam, labels, paints.widths, density)
+    val n = layout.lay(cam, labels, paints.widths, density, friends)
     for (i in 0 until n) {
         val k = layout.shown[i]
         val l = labels[k]

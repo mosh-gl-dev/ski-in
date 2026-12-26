@@ -73,6 +73,19 @@ class MapFriendsTest {
     }
 
     @Test
+    fun noFriendIsDrawnInTheColourOfMyOwnMarker() {
+        val members = (0 until 300).map { Member("m$it", "x", null, false) }
+        val mid = mid(doc)
+        val ui = GroupUi(
+            loaded = true, me = "me", group = GroupView("g", "g", "me", members, null),
+            points = members.associate { it.id to point(doc, it.id, mid.first, mid.second, now) },
+        )
+        val fs = FriendMarks.of(ui, doc, now, null, "חבר") { "" }
+        assertEquals(300, fs.size)
+        assertTrue(fs.none { it.colour == app.skiin.map3d.MapColors.PRIMARY })
+    }
+
+    @Test
     fun aFriendWithNoNameIsStillShown() {
         val ui = group().let { it.copy(points = it.points + ("noa" to it.points.getValue("dana").copy(member = "noa"))) }
         val noa = FriendMarks.of(ui, doc, now, null, "חבר") { "" }.first { it.id == "noa" }

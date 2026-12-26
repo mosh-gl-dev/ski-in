@@ -18,6 +18,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 import app.skiin.Prefs
+import app.skiin.group.WalkieNotes
 import app.skiin.map3d.Map3dDebug
 
 /** The one activity. It draws behind the system bars and hands the screen to [AppShell]. */
@@ -25,17 +26,29 @@ class MainActivity : ComponentActivity() {
     private val shell: ShellState by viewModels()
     /** Counts the debug intents that asked for the map, so each one opens it once. */
     private var debugMapAsked by mutableIntStateOf(0)
+    /** Counts the taps on "הודעה קולית מ[שם]" (spec 10, rule 8), so that each one opens the group screen once. */
+    private var groupAsked by mutableIntStateOf(0)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge(SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT))
         super.onCreate(savedInstanceState)
         val prefs = Prefs(this)
         debugIntent(intent)
+        if (savedInstanceState == null && WalkieNotes.opensGroup(intent)) groupAsked++
         setContent {
             SkiInTheme {
                 // a debug intent that asked for the map: opened as soon as the splash screen has routed
                 LaunchedEffect(debugMapAsked, shell.booted) {
                     if (debugMapAsked > 0 && shell.booted && shell.top != Dest.DevMap) shell.go(Dest.DevMap)
+                }
+                // the walkie-talkie notification: home, then the group screen (rule 10: back from it goes home)
+                LaunchedEffect(groupAsked, shell.booted) {
+                    if (groupAsked > 0 && shell.booted && prefs.onboardDone) {
+                        groupAsked = 0
+                        shell.tab = Tab.Home
+                        // guidance keeps its screen under the group screen, as it would come back over it anyway
+                        shell.start(*listOfNotNull(Dest.Tabs, Dest.NavGo.takeIf { app.skiin.nav.NavGuidance.active }, Dest.Group).toTypedArray())
+                    }
                 }
                 val insets = WindowInsets.systemBars.asPaddingValues()
                 CompositionLocalProvider(LocalBars provides Bars(insets.calculateTopPadding(), insets.calculateBottomPadding())) {
@@ -48,6 +61,7 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         debugIntent(intent)
+        if (WalkieNotes.opensGroup(intent)) groupAsked++
     }
 
     /**

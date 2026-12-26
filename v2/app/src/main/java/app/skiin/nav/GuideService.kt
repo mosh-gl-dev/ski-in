@@ -23,6 +23,8 @@ import app.skiin.core.nav.NavRoute
 import app.skiin.core.nav.OptionKind
 import app.skiin.core.nav.RouteSim
 import app.skiin.core.sitedoc.SiteDoc
+import app.skiin.group.GroupLine
+import app.skiin.group.GroupRepo
 import app.skiin.ui.MainActivity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -31,6 +33,9 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /** How the simulated skier behaves; null in [GuideStart.sim] means the real position. */
@@ -115,6 +120,9 @@ class GuideService : Service() {
     private var routeShown: NavRoute? = null
     private lateinit var words: NavWords
     private var dest = ""
+    /** Who this service is to the group line while it leads to a friend ([follow]). */
+    private val lineHolder = Any()
+    private var holdingLine = false
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -160,7 +168,8 @@ class GuideService : Service() {
         lateinit var session: GuideSession
         val speaker = NavVoice(this, words, { prefs.navVoice }) { if (scope === mine) session.voiceChanged() }
         voice = speaker
-        val guide = NavGuide(start.planner, start.route, start.level, start.kind)
+        val friend = start.friend
+        val guide = NavGuide(start.planner, start.route, start.level, start.kind, toFriend = friend != null)
         val feed: GuideFeed =
             if (start.sim == null) RecFeed(start.doc)
             else SimFeed(RouteSim(start.route, detour = start.sim == SimKind.WRONG_TURN), System.currentTimeMillis()) {
@@ -173,6 +182,7 @@ class GuideService : Service() {
         NavGuidance.session = session
         session.start()
         mine.launch { feed.fixes.collect { session.onFix(it) } }
+        if (friend != null) follow(mine, session, friend, start.doc)
         mine.launch {
             while (true) {
                 delay(Rules.NAV_TICK_MS)
@@ -181,6 +191,26 @@ class GuideService : Service() {
                     break
                 }
             }
+        }
+    }
+
+    /**
+     * Guidance leads to [friend]: their live point comes from the group ([GroupRepo.state]) and is handed to the
+     * session whenever it changes. The group line is held for as long as this guidance lives, so the point keeps
+     * coming with the screen off and the phone in a pocket (spec 04: "מהשרת: מיקום חי של החבר שהוא היעד"); the
+     * guidance screen and the recording at a site may hold it too, and it is one line however many hold it.
+     * While the friend hides or has no point nothing is handed in, and the way goes on to the last point seen.
+     */
+    private fun follow(scope: CoroutineScope, session: GuideSession, friend: FriendDest, doc: SiteDoc) {
+        if (Prefs(this).groupId.isNotEmpty()) {
+            GroupLine.hold(this, lineHolder)
+            holdingLine = true
+        }
+        val noName = getString(R.string.friends_no_name)
+        scope.launch {
+            GroupRepo.state.map { FriendTargets.current(friend.id, it, noName) }.filterNotNull()
+                .distinctUntilChanged { a, b -> a.lat == b.lat && a.lon == b.lon }
+                .collect { f -> session.onFriend(doc.east(f.lon).toFloat(), doc.north(f.lat).toFloat()) }
         }
     }
 
@@ -199,6 +229,10 @@ class GuideService : Service() {
         scope = null
         voice?.close()
         voice = null
+        if (holdingLine) {
+            GroupLine.drop(lineHolder)
+            holdingLine = false
+        }
         NavGuidance.session = null
         shown = ""; legShown = -1; routeShown = null
     }
@@ -243,7 +277,7 @@ class GuideService : Service() {
 
     private companion object {
         const val CHANNEL = "guidance"
-        const val NOTIF_ID = 2
+        const val NOTIF_ID = 20                                // RecNotes uses 1 to 6
         const val ACTION_STOP = "app.skiin.nav.STOP"
     }
 }

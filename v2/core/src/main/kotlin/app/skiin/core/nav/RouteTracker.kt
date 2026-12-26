@@ -33,8 +33,10 @@ class Remaining(val minutes: Int, val skiMeters: Float, val lifts: Int, val hard
  * the rides the live tracking opens and closes, and the altitude; it holds no speed and gives none.
  * Legs only move forward. After [NavEvent.OffRoute] or [NavEvent.Arrived] it is finished.
  * Not safe for use from several threads: call it from the one thread that handles positions.
+ * [arriveAtEnd]: arriving is reaching the end of the route; false when the destination moves (a friend), and then
+ * whoever follows it says when the skier arrived ([arrive]).
  */
-class RouteTracker(val route: NavRoute) {
+class RouteTracker(val route: NavRoute, private val arriveAtEnd: Boolean = true) {
     private val legs = route.legs
 
     /** Index of the current leg, from 0. */
@@ -89,7 +91,7 @@ class RouteTracker(val route: NavRoute) {
         val standing = standing(tMs, e, n)
 
         val last = legs.lastOrNull()
-        if (current >= legs.size - 1) {
+        if (arriveAtEnd && current >= legs.size - 1) {
             val endE = last?.points?.let { it[it.size - 2].toFloat() } ?: route.to.e
             val endN = last?.points?.let { it[it.size - 1].toFloat() } ?: route.to.n
             if (min(SiteNet.dist(e, n, route.to.e, route.to.n), SiteNet.dist(e, n, endE, endN)) <= Rules.NAV_ARRIVE_M) {
@@ -174,6 +176,24 @@ class RouteTracker(val route: NavRoute) {
         if (dCur > (if (cur.isLift) Rules.NAV_OFF_ROUTE_M else RUN_SNAP) || cur.path.length <= 0f) return
         fraction = max(fraction, (alongCur / cur.path.length).coerceIn(0f, 1f))
         if (cur.isLift && SiteNet.dist(e, n, cur.points[0].toFloat(), cur.points[1].toFloat()) > Rules.NAV_STATION_M) rideStarted = true
+    }
+
+    /**
+     * The skier arrived, wherever on the route they are: the destination is a friend and a usable position is near
+     * their point now (spec 04, "ליעד שהוא חבר: 30 מ׳ ממיקומו הנוכחי"). Said once, like arriving at the end.
+     * Also after [NavEvent.OffRoute]: a skier who left the route and found no new one still arrives when they reach
+     * the friend.
+     */
+    fun arrive(tMs: Long): List<NavEvent> {
+        val ev = ArrayList<NavEvent>()
+        if (arrived) return ev
+        offRoute = false
+        arrived = true
+        fraction = 1f
+        estimated = false; searching = false
+        say(tMs, VoicePrompt(PromptKind.ARRIVED, destination = route.to), ev)
+        ev.add(NavEvent.Arrived)
+        return ev
     }
 
     /** The live tracking opened ([opened]) or ended a ride on a lift. */

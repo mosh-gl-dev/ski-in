@@ -30,6 +30,9 @@ import app.skiin.core.sitedoc.Grade
 import app.skiin.core.sitedoc.SiteDoc
 import app.skiin.map3d.Friend
 import app.skiin.map3d.FriendPaints
+import app.skiin.map3d.FriendPlate
+import app.skiin.map3d.FriendPlates
+import app.skiin.map3d.Map3dRules
 import app.skiin.map3d.MapRoute
 import app.skiin.map3d.MePosition
 import app.skiin.map3d.drawFriend
@@ -84,7 +87,8 @@ class TopMapState {
 
 /**
  * The mountain map drawn straight from the site's JSON document, seen from above: runs by grade, lifts, names
- * when there is room, the navigation [route], the [friends] of the group (drawn as on the 3D map) and the skier.
+ * when there is room, the navigation [route], the [friends] of the group (drawn as on the 3D map; no name is written
+ * under a friend's marker) and the skier.
  * Drag to move, pinch to zoom.
  */
 @Composable
@@ -112,6 +116,10 @@ fun TopMap(
             setShadowLayer(3f * density, 0f, 0f, Ink.Bg.toArgb())
         }
     }
+    // the width of every name, measured once per document: a name is kept out of a friend's way on every frame
+    val liftWidths = remember(doc, liftLabel) { FloatArray(doc.lifts.size) { liftLabel.measureText(doc.lifts[it].ref ?: "") } }
+    val placeWidths = remember(doc, label) { FloatArray(doc.places.size) { label.measureText(doc.places[it].he ?: doc.places[it].name) } }
+    val plates = remember { FriendPlates() }
     Canvas(
         modifier
             .onSizeChanged { state.size = it }
@@ -165,22 +173,35 @@ fun TopMap(
         }
         fun screen(e: Float, n: Float) = Offset(mid.x + (e - centre.x) * s, mid.y + (-n - centre.y) * s)
         val canvas = drawContext.canvas.nativeCanvas
+        // the friends win over the names, as on the 3D map: a name that would come near a friend's marker is left out
+        plates.clear()
+        val friendWidths = friendPaints.widths(ordered)
+        for (k in ordered.indices) {
+            val f = ordered[k]
+            val p = screen(f.e.toFloat(), f.n.toFloat())
+            plates.add(p.x, p.y, friendWidths[k], FriendPlate.textHeight(f.note != null, density), f.marked, density)
+        }
+        val gap = Map3dRules.LABEL_GAP_DP * density
         // names appear when there is room for them
-        if (s > Rules.MAP_TOP_LIFT_NAMES_FROM) for (l in doc.lifts) {
+        if (s > Rules.MAP_TOP_LIFT_NAMES_FROM) for ((k, l) in doc.lifts.withIndex()) {
             val ref = l.ref ?: continue
             val line = l.lines.firstOrNull() ?: continue
             val p = screen(line.xy[0].toFloat(), line.xy[1].toFloat())
             if (p.x < 0 || p.y < 0 || p.x > this.size.width || p.y > this.size.height) continue
+            val base = p.y - 5f * density
+            if (plates.hits(p.x - 4f * density, base - liftLabel.textSize, p.x + 6f * density + liftWidths[k], p.y + 4f * density, gap)) continue
             drawCircle(Ink.Lift, 4f * density, p)
-            canvas.drawText(ref, p.x + 6f * density, p.y - 5f * density, liftLabel)
+            canvas.drawText(ref, p.x + 6f * density, base, liftLabel)
         }
-        for (pl in doc.places) {
+        for ((k, pl) in doc.places.withIndex()) {
             val major = pl.kind == "village" || pl.kind == "peak"
             if (s < (if (major) Rules.MAP_TOP_MAJOR_NAMES_FROM else Rules.MAP_TOP_MINOR_NAMES_FROM)) continue
             val p = screen(pl.e.toFloat(), pl.n.toFloat())
             if (p.x < 0 || p.y < 0 || p.x > this.size.width || p.y > this.size.height) continue
+            val base = p.y + 4f * density
+            if (plates.hits(p.x - 3f * density, base - label.textSize, p.x + 6f * density + placeWidths[k], base + label.descent(), gap)) continue
             drawCircle(if (pl.kind == "food") Ink.Amber else Ink.Text, 3f * density, p)
-            canvas.drawText(pl.he ?: pl.name, p.x + 6f * density, p.y + 4f * density, label)
+            canvas.drawText(pl.he ?: pl.name, p.x + 6f * density, base, label)
         }
         if (route != null) {
             val p = screen(route.endE.toFloat(), route.endN.toFloat())
@@ -188,7 +209,10 @@ fun TopMap(
             drawCircle(Ink.Amber, 6.5f * density, p)
             drawCircle(Ink.SnowLight, 3f * density, p)
         }
-        for (f in ordered) drawFriend(screen(f.e.toFloat(), f.n.toFloat()), f, friendPaints, density)
+        for (k in ordered.indices) {
+            val f = ordered[k]
+            drawFriend(screen(f.e.toFloat(), f.n.toFloat()), f, friendPaints, density, textW = friendWidths[k])
+        }
         if (me != null) {
             val p = screen(me.e.toFloat(), me.n.toFloat())
             drawCircle(Ink.Primary.copy(alpha = 0.25f), 16f * density, p)

@@ -21,6 +21,7 @@ import android.util.Log
 import androidx.core.content.ContextCompat
 import app.skiin.core.Rules
 import app.skiin.core.nav.VoicePrompt
+import app.skiin.group.VoiceTurns
 import java.util.Locale
 
 /**
@@ -32,6 +33,9 @@ import java.util.Locale
  * disturb", during a call, or when the phone has no Hebrew voice. A prompt is said at its moment or not at all:
  * one that could not begin within [Rules.NAV_PROMPT_LATE_MS] is dropped, and one that a call interrupts is not
  * finished afterwards. [onChange] is called on the main thread whenever [mode] or [block] may have changed.
+ * With the walkie-talkie (rule 14, through [VoiceTurns]): while "לחץ ודבר" is held a prompt is shown only and never
+ * said, not even afterwards, and one being spoken when the hold begins stops; a voice message waits for a prompt
+ * being spoken, which is why every start and end of a prompt is told to [VoiceTurns].
  * Everything here runs on the main thread; the speech engine's own callbacks are posted to it.
  */
 class NavVoice(
@@ -69,7 +73,12 @@ class NavVoice(
     private val ringer = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) = onChange()
     }
-    private val giveBack = Runnable { audio.abandonAudioFocusRequest(focus) }
+    private val giveBack = Runnable {
+        audio.abandonAudioFocusRequest(focus)
+        VoiceTurns.guidanceEnded()
+    }
+    /** "לחץ ודבר" began to be held: the prompt being spoken would go into the recording, so it stops. */
+    private val holdStarted: () -> Unit = { main.post { cut() } }
 
     init {
         try {
@@ -81,6 +90,7 @@ class NavVoice(
         audio.registerAudioDeviceCallback(devices, main)
         val modes = IntentFilter(AudioManager.RINGER_MODE_CHANGED_ACTION).apply { addAction(NotificationManager.ACTION_INTERRUPTION_FILTER_CHANGED) }
         ContextCompat.registerReceiver(app, ringer, modes, ContextCompat.RECEIVER_NOT_EXPORTED)
+        VoiceTurns.onHold(holdStarted)
     }
 
     private fun ready(status: Int) {
@@ -141,7 +151,7 @@ class NavVoice(
 
     /** Speaks one prompt now, in place of one that is still being spoken. A prompt whose time is during a call is never said. */
     override fun say(prompt: VoicePrompt) {
-        if (closed || mode == VoiceMode.OFF || inCall) return
+        if (closed || mode == VoiceMode.OFF || inCall || !VoiceTurns.guidanceMaySpeak()) return
         val text = words.prompt(prompt)
         if (hebrew == null) {
             waiting = text
@@ -151,14 +161,16 @@ class NavVoice(
 
     private fun speak(text: String) {
         val t = tts ?: return
-        if (mode == VoiceMode.OFF || inCall) return
+        if (mode == VoiceMode.OFF || inCall || !VoiceTurns.guidanceMaySpeak()) return
         // whoever does not let the sound go (a call that is ringing or going on) is not spoken over
         if (audio.requestAudioFocus(focus) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) return
         val id = "nav-" + (++spoken)
         if (t.speak(text, TextToSpeech.QUEUE_FLUSH, Bundle(), id) != TextToSpeech.SUCCESS) {
             audio.abandonAudioFocusRequest(focus)
+            VoiceTurns.guidanceEnded()                                 // a prompt this one replaced was cut by the flush
             return
         }
+        VoiceTurns.guidanceStarted()
         // should the engine never report the end, the music still gets its sound back
         main.removeCallbacks(giveBack)
         main.postDelayed(giveBack, Rules.NAV_PROMPT_MAX_MS * 2)
@@ -170,6 +182,7 @@ class NavVoice(
             if (id == "nav-$spoken") {
                 main.removeCallbacks(giveBack)
                 audio.abandonAudioFocusRequest(focus)
+                VoiceTurns.guidanceEnded()
             }
         }
     }
@@ -180,18 +193,21 @@ class NavVoice(
         try { tts?.stop() } catch (_: Throwable) {}
         main.removeCallbacks(giveBack)
         audio.abandonAudioFocusRequest(focus)
+        VoiceTurns.guidanceEnded()
     }
 
     /** Guidance is over. A prompt being spoken (the arrival one) is cut. */
     fun close() {
         if (closed) return
         closed = true
+        VoiceTurns.offHold(holdStarted)
         main.removeCallbacks(giveBack)
         try { audio.unregisterAudioDeviceCallback(devices) } catch (_: Throwable) {}
         try { app.unregisterReceiver(ringer) } catch (_: Throwable) {}
         try { tts?.stop(); tts?.shutdown() } catch (_: Throwable) {}
         tts = null
         audio.abandonAudioFocusRequest(focus)
+        VoiceTurns.guidanceEnded()
     }
 
     private companion object {

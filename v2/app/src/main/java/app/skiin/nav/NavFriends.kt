@@ -1,16 +1,20 @@
 package app.skiin.nav
 
+import app.skiin.core.Rules
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.skiin.R
 import app.skiin.core.nav.Level
 import app.skiin.core.nav.NavEnd
+import app.skiin.core.sitedoc.SiteDoc
 import app.skiin.group.GroupUi
 import app.skiin.group.Member
 import app.skiin.group.Point
 import app.skiin.group.metres
 import app.skiin.map.FriendMarks
+import app.skiin.map.FriendRules
+import kotlin.math.hypot
 import app.skiin.ui.Ink
 import app.skiin.ui.InfoRow
 import app.skiin.ui.LinkRow
@@ -39,12 +43,52 @@ enum class FriendState { PICK, NO_WAY, OFF_MOUNTAIN, HIDDEN }
  */
 class FriendLine(val id: String, val name: String, val state: FriendState, val dest: FriendDest?, val minutes: Int?, val ageMinutes: Int?)
 
+/**
+ * "[שם] מחכה ביעד" of the guidance screen (spec 04): the friend nearest the destination who waits there, [more]
+ * others who wait there too, and the friend's id.
+ */
+data class Waiting(val id: String, val name: String, val more: Int)
+
 /** Friends as destinations. Plain logic: no Android, tested on the PC. */
 object FriendTargets {
     /** The id of a friend's target, after this. A friend is never one of the site's own targets. */
     const val ID_PREFIX = "friend:"
-    /** Spec 04: when a friend who is the destination moves more than this, metres, the destination follows them. */
-    const val MOVED_M = 200.0
+    /** Spec 04 and 10: when a friend who is the destination moves more than this, metres, the destination follows them. */
+    const val MOVED_M = Rules.NAV_FRIEND_MOVED_M.toDouble()
+    /** Spec 10, "מרחק מחכה ביעד": a friend this close to the destination, metres, is at it. */
+    const val WAITING_M = Rules.NAV_FRIEND_WAITING_M
+    /**
+     * Not in the spec: what a friend's point says they are doing that counts as waiting (standing, at a restaurant).
+     * A friend skiing past the destination or riding a lift over it does not wait there.
+     */
+    private val STILL = setOf("stand", "eat")
+    /** What says the friend guidance leads to is on the move, so not waiting: skiing, riding a lift. */
+    private val MOVING = setOf("ski", "lift")
+
+    /**
+     * Who waits at the destination of guidance (spec 04: "מוצג רק לחבר גלוי שנמצא עד 100 מ׳ מהיעד או שהוא היעד"):
+     * friends who share their point, not older than "סף עמעום דמות חבר" (a point of 20 minutes ago says nothing
+     * of now), at the site of [doc], within [WAITING_M] of ([destE], [destN]), site metres, and standing still.
+     * [friendId] is the friend guidance leads to, when it does: they are the destination wherever they stand and
+     * however old their point is (spec 04: without reception they stay at their last point), and wait unless their
+     * point says they ski or ride a lift (a phone standing still often reports "unknown").
+     * Null when nobody waits; a friend who hides is never named.
+     */
+    fun waiting(ui: GroupUi, doc: SiteDoc, destE: Double, destN: Double, friendId: String?, nowMs: Long, noName: String): Waiting? {
+        val members = ui.group?.members ?: return null
+        if (ui.me == null) return null
+        val near = members.mapNotNull { m ->
+            if (m.id == ui.me || m.hidden) return@mapNotNull null
+            val p = ui.points[m.id] ?: return@mapNotNull null
+            val still = if (m.id == friendId) p.doing !in MOVING else nowMs - p.t <= FriendRules.DIM_MS && p.doing in STILL
+            if (!still) return@mapNotNull null
+            val at = FriendMarks.at(p, doc) ?: return@mapNotNull null
+            val d = if (m.id == friendId) 0.0 else hypot(at.e - destE, at.n - destN)
+            if (d > WAITING_M) null else Triple(m, d, m.name.ifEmpty { noName })
+        }.sortedWith(compareBy({ it.second }, { it.third }))
+        val first = near.firstOrNull() ?: return null
+        return Waiting(first.first.id, first.third, near.size - 1)
+    }
 
     /**
      * [f] as a destination on [site]: their last point, which the planner snaps to the nearest run or station like

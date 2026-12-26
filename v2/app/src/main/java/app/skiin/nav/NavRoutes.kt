@@ -278,8 +278,18 @@ fun NavGoRoute(state: ShellState) {
         Box(Modifier.fillMaxSize().background(Ink.Bg))
         return
     }
+    val doc = state.map.loaded?.doc
+    val noName = stringResource(R.string.friends_no_name)
+    // "[שם] מחכה ביעד" (spec 04): at the friend's point now when the way leads to one, else at the destination.
+    // The group's points carry the real time, also in the simulation.
+    val snap = now.snap
+    val waiting = if (doc == null) null else {
+        val e = if (snap.friendE.isNaN()) snap.route.to.e else snap.friendE
+        val n = if (snap.friendN.isNaN()) snap.route.to.n else snap.friendN
+        FriendTargets.waiting(group, doc, e.toDouble(), n.toDouble(), friend?.id, System.currentTimeMillis(), noName)
+    }
     NavGoScreen(
-        now, state.map.loaded?.doc,
+        now, doc,
         NavGoActions(
             back = { state.back() },
             voice = { NavGuidance.toggleVoice(prefs) },
@@ -292,8 +302,11 @@ fun NavGoRoute(state: ShellState) {
             },
             harder = { NavGuidance.acceptHarder() },
             end = { NavGuidance.stop(context) },
+            // over guidance: back from the group screen returns here, and guidance goes on (spec 05)
+            group = { state.go(Dest.Group) },
         ),
         friendNote,
+        waiting,
     )
 }
 
