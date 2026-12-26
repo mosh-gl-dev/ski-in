@@ -6,25 +6,25 @@ import app.skiin.core.sitedoc.ops.Pt
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** Spec 10, rule 18: weight 2 from the last 30 minutes of the measured track. */
+/** Spec 10, rule 18: weight 2 / 1 / 0 from the last 30 minutes of the measured track. */
 class EditWeightTest {
     private val now = 1_800_000_000_000L
     private val min = 60_000L
-    private val b3 = EditWeight.Touched("lift:b3", Pt(1000.0, 2000.0))
-    private val run7 = EditWeight.Touched("run:7", Pt(5000.0, 5000.0))
+    private val b3 = EditWeight.Touched("lift:b3", Pt(1000.0, 2000.0), listOf(listOf(Pt(1000.0, 2000.0), Pt(1000.0, 3000.0))))
+    private val run7 = EditWeight.Touched("run:7", Pt(5000.0, 5000.0), listOf(listOf(Pt(5000.0, 5000.0), Pt(5000.0, 3000.0))), isRun = true)
 
     private fun part(kind: PartKind, at: Long, e: Double, n: Double, lift: String? = null, run: String? = null) =
         TrackPart(kind, lift, arrayOf(run, run), longArrayOf(at, at + min), doubleArrayOf(e, e + 5), doubleArrayOf(n, n + 5),
             doubleArrayOf(Double.NaN, Double.NaN), 7.0)
 
-    @Test fun nothingKnownIsOne() {
-        assertEquals(1, EditWeight.of(listOf(b3), null, emptyList(), now))
-        assertEquals(1, EditWeight.of(emptyList(), Pt(1000.0, 2000.0), emptyList(), now))
+    @Test fun nothingKnownIsZero() {
+        assertEquals(0, EditWeight.of(listOf(b3), null, emptyList(), now))
+        assertEquals(0, EditWeight.of(emptyList(), Pt(1000.0, 2000.0), emptyList(), now))
     }
 
     @Test fun phoneAtTheBottomStationIsTwo() {
         assertEquals(2, EditWeight.of(listOf(b3), Pt(1030.0, 2030.0), emptyList(), now))
-        assertEquals(1, EditWeight.of(listOf(b3), Pt(1100.0, 2000.0), emptyList(), now))
+        assertEquals(1, EditWeight.of(listOf(b3), Pt(1100.0, 2000.0), emptyList(), now))   // 100 m: near, not at
     }
 
     @Test fun passedTheStationTenMinutesAgoIsTwo() {
@@ -35,26 +35,56 @@ class EditWeightTest {
     @Test fun rodeTheLiftOrSkiedTheRunIsTwoWherever() {
         assertEquals(2, EditWeight.of(listOf(b3), null, listOf(part(PartKind.MEASURED, now - 20 * min, 0.0, 0.0, lift = "lift:b3")), now))
         assertEquals(2, EditWeight.of(listOf(b3, run7), null, listOf(part(PartKind.MEASURED, now - 5 * min, 0.0, 0.0, run = "run:7")), now))
-        assertEquals(1, EditWeight.of(listOf(b3), null, listOf(part(PartKind.MEASURED, now - 5 * min, 0.0, 0.0, run = "run:7")), now))
+        assertEquals(0, EditWeight.of(listOf(b3), null, listOf(part(PartKind.MEASURED, now - 5 * min, 0.0, 0.0, run = "run:7")), now))
     }
 
     @Test fun estimatedOrGapPartsNeverCount() {
         for (k in listOf(PartKind.ESTIMATED, PartKind.GAP)) {
-            assertEquals(k.name, 1, EditWeight.of(listOf(b3), null, listOf(part(k, now - 5 * min, 1000.0, 2000.0, lift = "lift:b3")), now))
+            assertEquals(k.name, 0, EditWeight.of(listOf(b3), null, listOf(part(k, now - 5 * min, 1000.0, 2000.0, lift = "lift:b3")), now))
         }
     }
 
     @Test fun olderThanHalfAnHourDoesNotCount() {
-        assertEquals(1, EditWeight.of(listOf(b3), null, listOf(part(PartKind.MEASURED, now - 45 * min, 1000.0, 2000.0, lift = "lift:b3")), now))
+        assertEquals(0, EditWeight.of(listOf(b3), null, listOf(part(PartKind.MEASURED, now - 45 * min, 1000.0, 2000.0, lift = "lift:b3")), now))
         // a part that starts before the window: only its vertices inside it count (the second one is 29 min ago, far away)
         val p = TrackPart(PartKind.MEASURED, null, arrayOf(null, null), longArrayOf(now - 40 * min, now - 29 * min),
             doubleArrayOf(1000.0, 9000.0), doubleArrayOf(2000.0, 9000.0), doubleArrayOf(0.0, 0.0), 1.0)
-        assertEquals(1, EditWeight.of(listOf(b3), null, listOf(p), now))
+        assertEquals(0, EditWeight.of(listOf(b3), null, listOf(p), now))
     }
 
     @Test fun theFutureAndAnUnplacedObjectDoNotCount() {
-        assertEquals(1, EditWeight.of(listOf(b3), null, listOf(part(PartKind.MEASURED, now + 5 * min, 1000.0, 2000.0)), now))
+        assertEquals(0, EditWeight.of(listOf(b3), null, listOf(part(PartKind.MEASURED, now + 5 * min, 1000.0, 2000.0)), now))
         val noPlace = EditWeight.Touched("place:x", null)
-        assertEquals(1, EditWeight.of(listOf(noPlace), Pt(0.0, 0.0), listOf(part(PartKind.MEASURED, now - min, 0.0, 0.0)), now))
+        assertEquals(0, EditWeight.of(listOf(noPlace), Pt(0.0, 0.0), listOf(part(PartKind.MEASURED, now - min, 0.0, 0.0)), now))
+    }
+
+    @Test fun within300MetresOfTheLineIsOne() {
+        // halfway up the lift line, 250 m to the side: far from the bottom station, near the lift
+        assertEquals(1, EditWeight.of(listOf(b3), Pt(1250.0, 2500.0), emptyList(), now))
+        assertEquals(0, EditWeight.of(listOf(b3), Pt(1350.0, 2500.0), emptyList(), now))
+        val t = listOf(part(PartKind.MEASURED, now - 20 * min, 4800.0, 4000.0))           // 200 m beside run 7
+        assertEquals(1, EditWeight.of(listOf(run7), null, t, now))
+        assertEquals(0, EditWeight.of(listOf(run7), null, listOf(part(PartKind.ESTIMATED, now - 20 * min, 4800.0, 4000.0)), now))
+    }
+
+    @Test fun rodeALiftLeadingToTheRunIsOne() {
+        val ride = listOf(part(PartKind.MEASURED, now - 15 * min, 0.0, 0.0, lift = "lift:c1"))
+        val tops = mapOf("lift:c1" to Pt(5100.0, 5150.0), "lift:far" to Pt(0.0, 0.0))
+        assertEquals(1, EditWeight.of(listOf(run7), null, ride, now) { tops[it] })
+        assertEquals(0, EditWeight.of(listOf(run7), null, ride, now) { null })
+        // a lift does not "lead to" another lift
+        assertEquals(0, EditWeight.of(listOf(b3), null, ride, now) { tops[it] })
+    }
+
+    @Test fun onlyRunAndLiftStatesAreReports() {
+        fun set(id: String, vararg kv: Pair<String, String>) =
+            mapOf("op" to "set", "id" to id, "props" to kv.map { mapOf("k" to it.first, "v" to it.second) })
+        assertEquals(true, EditReport.stateOnly(mapOf("ops" to listOf(set("lift:b3", "state" to "closed"), set("run:7", "state" to "open")))))
+        assertEquals(false, EditReport.stateOnly(mapOf("ops" to listOf(set("seg:7/2", "state" to "closed")))))
+        assertEquals(false, EditReport.stateOnly(mapOf("ops" to listOf(set("lift:b3", "state" to "removed")))))
+        assertEquals(false, EditReport.stateOnly(mapOf("ops" to listOf(set("lift:b3", "state" to "closed", "name" to "X")))))
+        assertEquals(false, EditReport.stateOnly(mapOf("ops" to listOf(set("lift:b3", "state" to "closed"), mapOf("op" to "delete", "id" to "place:x")))))
+        assertEquals(false, EditReport.stateOnly(mapOf("ops" to emptyList<Any>())))
+        assertEquals(true, EditReport.stateOnly(mapOf("ops" to listOf(mapOf("op" to "set", "id" to "run:7", "props" to mapOf("state" to "Closed"))))))
     }
 }

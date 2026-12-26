@@ -47,10 +47,15 @@ sealed class EditStep {
         override val messageHe: String,
         /** After an accept: what to hand to the server's review queue (EditClient.submit), off the UI path. */
         val submit: Submit? = null,
+        /** Why nothing goes to the server although it answered (a state report from far away), else null. */
+        val notSentHe: String? = null,
     ) : EditStep()
 
-    /** [serverBatch] = the server's batch id from the answer; [weight] 2 when the skier was at the place, else 1. */
-    data class Submit(val serverBatch: String, val weight: Int)
+    /**
+     * [serverBatch] = the server's batch id from the answer; [weight] 2 when the skier was at the place, else 1
+     * ([EditWeight]); [report] = only state reports (EditReport): the server counts them as answers, no proposal.
+     */
+    data class Submit(val serverBatch: String, val weight: Int, val report: Boolean = false)
 
     /** Nothing stored ([errors] when validation failed, e.g. the layer changed under a pending proposal). */
     class NotDone(override val messageHe: String, val errors: List<DocError> = emptyList()) : EditStep()
@@ -222,8 +227,14 @@ class EditSession(
             return EditStep.NotDone(EditTexts.SAVE_FAILED, listOf(DocError("IO", null, e.toString())))
         }
         val summary = EditSummary.lines(ops, prop.prev, prop.effective!!, prop.diff!!, prop.batch)
-        val submit = p.serverBatch?.let { EditStep.Submit(it, EditWeight.of(touchedOf(prop.effective!!, prop.diff!!), p.ctx.me, track, clock())) }
-        return EditStep.Done(current(), summary, EditTexts.ACCEPTED, submit)
+        val effective = prop.effective!!
+        val w = EditWeight.of(touchedOf(effective, prop.diff!!), p.ctx.me, track, clock()) { liftTopOf(effective, it) }
+        val report = EditReport.stateOnly(prop.batch)
+        // spec 10, rules 18 + 21: a state report counts as an answer only from someone who was near; from far away it
+        // stays on this phone's map and is not sent. A lasting change is a proposal from anywhere (weight 1 at least).
+        val far = report && w == 0
+        val submit = p.serverBatch?.takeUnless { far }?.let { EditStep.Submit(it, maxOf(1, w), report) }
+        return EditStep.Done(current(), summary, EditTexts.ACCEPTED, submit, if (far && p.serverBatch != null) EditTexts.REPORT_FAR else null)
     }
 
     /** Drops the pending proposal; nothing is stored. */
@@ -263,14 +274,29 @@ class EditSession(
         @Suppress("UNCHECKED_CAST") val objs = effective["objects"] as? Map<String, Any?> ?: return emptyList()
         return diff.values.flatten().toSet().mapNotNull { id ->
             @Suppress("UNCHECKED_CAST") val o = objs[id] as? Map<String, Any?> ?: return@mapNotNull null
-            val at = try {
+            try {
                 when (o["kind"]) {
-                    "run", "seg" -> ops.runPolys(o).firstOrNull()?.firstOrNull()
-                    else -> ops.objPoint(o, heights, 0.0)                 // lift: t=0 of the uphill line = bottom station
+                    "run", "seg" -> {
+                        val polys = ops.runPolys(o)
+                        EditWeight.Touched(id, polys.firstOrNull()?.firstOrNull(), polys, isRun = true)
+                    }
+                    "lift" -> {
+                        val bottom = ops.objPoint(o, heights, 0.0)          // t=0 of the uphill line = bottom station
+                        EditWeight.Touched(id, bottom, listOf(listOf(bottom, ops.objPoint(o, heights, 1.0))))
+                    }
+                    else -> EditWeight.Touched(id, ops.objPoint(o, heights, 0.0))
                 }
-            } catch (_: Exception) { null }
-            EditWeight.Touched(id, at)
+            } catch (_: Exception) {
+                EditWeight.Touched(id, null)
+            }
         }
+    }
+
+    /** A lift's top station (t=1 of its uphill line), for "rode a lift leading to the run". */
+    private fun liftTopOf(effective: Map<String, Any?>, id: String): Pt? {
+        @Suppress("UNCHECKED_CAST") val o = (effective["objects"] as? Map<String, Any?>)?.get(id) as? Map<String, Any?> ?: return null
+        if (o["kind"] != "lift") return null
+        return try { ops.objPoint(o, heights, 1.0) } catch (_: Exception) { null }
     }
 
     companion object {

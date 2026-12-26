@@ -369,6 +369,7 @@ private fun SavedCard(ui: MicUi.Saved, undoOpen: Boolean, act: MicActions, modif
         Title(ui.messageHe, Ink.Good)
         Lines(ui.summaryHe)
         Lines(ui.warningsHe, Ink.Warn)
+        ui.noteHe?.let { Txt(it, 13.5f, color = Ink.Dim, line = 19f) }
         Row(Modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (undoOpen) PillButton(EditTexts.UNDO_LAST, Ink.AmberSoft, Ink.Amber, act.onUndo, Modifier.weight(1f), height = EditConst.TOUCH_DP.dp)
             PillButton(EditTexts.CLOSE, Ink.Chip, Ink.Text, act.onDismiss, Modifier.weight(1f), height = EditConst.TOUCH_DP.dp)

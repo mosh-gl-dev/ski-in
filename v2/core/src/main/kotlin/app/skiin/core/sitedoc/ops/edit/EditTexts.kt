@@ -28,6 +28,12 @@ object EditTexts {
     const val ASK_DEFAULT = "למה התכוונת?"
     const val NO_PENDING = "אין הצעה שמחכה לאישור."
     const val ACCEPTED = "השינוי נשמר במפה שלך."
+    /** Spec 10 rules 18/21: a state report from far away stays on the phone. */
+    const val REPORT_FAR = "הדיווח נשמר רק אצלך: הוא נספר רק ממי שהיה ליד המקום בחצי השעה האחרונה."
+    /** v2/server /v1/edit/submit status "counted": a state report, counted as an answer. */
+    const val REPORT_COUNTED = "הדיווח נספר. תודה"
+    /** status "review": a proposal waits for the decision. */
+    const val PROPOSAL_SENT = "ההצעה נשלחה לבדיקה."
     const val REJECTED = "השינוי בוטל ולא נשמר."
     const val NOTHING_TO_UNDO = "אין מה לבטל."
     const val UNDONE = "בוטל השינוי האחרון."

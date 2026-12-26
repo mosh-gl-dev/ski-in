@@ -288,6 +288,49 @@ class EditMicModelTest {
         assertTrue(EditSetup.base(files, site, null)!!.hash.startsWith("f:"))
     }
 
+    /**
+     * Spec 10 rules 18 + 21 with the server's 0a66793: "B3 closed" is a state report. From someone who rode B3 in
+     * the last half hour it is sent with weight 2 and the card says it was counted; from far away it stays on the
+     * phone and nothing is sent.
+     */
+    @Test
+    fun aStateReportIsCountedOnlyFromSomeoneNear() {
+        val submitting = EditClient(server.url, 1_000, 5_000, submitPath = "/v1/edit/submit")
+        val now = System.currentTimeMillis()
+        val rode = app.skiin.core.day.TrackPart(app.skiin.core.day.PartKind.MEASURED, "lift:b3", arrayOf(null, null),
+            longArrayOf(now - 600_000, now - 300_000), doubleArrayOf(0.0, 0.0), doubleArrayOf(0.0, 0.0), doubleArrayOf(0.0, 0.0), 100.0)
+
+        val m = model().apply { me = { null } }
+        val near = EditMicModel(site, Files0(), submitting, scope).apply { me = { null }; track = { listOf(rode) }; onDoc = { docs.add(it) } }
+        assertTrue(init(near))
+        server.next = 200 to closeB3()
+        onMain { near.say("הרכבל הזה סגור") }
+        waitUi(near, "a proposal") { it is MicUi.Proposal }
+        val before = server.requests.size
+        server.next = 200 to """{"ok": true, "proposal": null, "status": "counted"}"""
+        onMain { near.accept() }
+        val counted = waitUi(near, "counted") { it is MicUi.Saved && it.noteHe != null } as MicUi.Saved
+        assertEquals(app.skiin.core.sitedoc.ops.edit.EditTexts.REPORT_COUNTED, counted.noteHe)
+        val sub = DocJson.parseObj(server.requests.drop(before).single())
+        assertEquals(2L, (sub["weight"] as Number).toLong())
+
+        // the same words from far away: saved on the phone, not sent
+        File(dir, "files/edits").deleteRecursively()
+        val far = EditMicModel(site, Files0(), submitting, scope).apply { me = { Pt(1e6, 1e6) }; onDoc = { docs.add(it) } }
+        assertTrue(init(far))
+        server.next = 200 to closeB3()
+        onMain { far.say("הרכבל הזה סגור") }
+        waitUi(far, "a proposal") { it is MicUi.Proposal }
+        val before2 = server.requests.size
+        onMain { far.accept() }
+        val kept = waitUi(far, "saved") { it is MicUi.Saved } as MicUi.Saved
+        assertEquals(app.skiin.core.sitedoc.ops.edit.EditTexts.REPORT_FAR, kept.noteHe)
+        Thread.sleep(300)
+        assertEquals(before2, server.requests.size)
+        assertFalse(b3Open(docs.last()))
+        m.hashCode()
+    }
+
     @Test
     fun anAskKeepsTheBoxOpenAndAPickSendsTheSameWordsWithTheObjectSelected() {
         val m = model()

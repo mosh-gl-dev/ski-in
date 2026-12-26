@@ -62,7 +62,8 @@ sealed class MicUi {
     data class Proposal(val say: String, val replyHe: String, val summaryHe: List<String>) : MicUi()
 
     /** Stored; [summaryHe] = what changed. Undo is offered while [EditMicModel.undoOpen]. */
-    data class Saved(val messageHe: String, val summaryHe: List<String>, val warningsHe: List<String>) : MicUi()
+    /** [noteHe]: what became of it on the server ("הדיווח נספר. תודה"), or why it stayed on the phone; null while unknown. */
+    data class Saved(val messageHe: String, val summaryHe: List<String>, val warningsHe: List<String>, val noteHe: String? = null) : MicUi()
 
     /** A reason or a result in words. [retry] = the same words can be sent again. */
     data class Message(
@@ -463,13 +464,22 @@ class EditMicModel(
                 when (step) {
                     is EditStep.Done -> {
                         val shown = emit(step.doc, base?.hash ?: "")
-                        if (shown) ui = MicUi.Saved(step.messageHe, step.summaryHe, step.doc.warningsHe)
+                        val saved = MicUi.Saved(step.messageHe, step.summaryHe, step.doc.warningsHe, step.notSentHe)
+                        if (shown) ui = saved
                         openUndo()
                         step.submit?.let { sub ->
                             // the server's review queue: best effort, off the UI path; the edit is already the user's own
-                            scope.launch(io) {
-                                val r = runCatching { client.submit(sub.serverBatch, sub.weight) }.getOrNull()
-                                android.util.Log.i("EditMic", "submit ${sub.serverBatch} w=${sub.weight}: ${r?.javaClass?.simpleName}")
+                            scope.launch {
+                                val r = withContext(io) { runCatching { client.submit(sub.serverBatch, sub.weight) }.getOrNull() }
+                                val status = ((r as? app.skiin.core.sitedoc.ops.edit.EditClient.Raw.Answer)?.json?.get("status") as? String)
+                                runCatching { android.util.Log.i("EditMic", "submit ${sub.serverBatch} w=${sub.weight} report=${sub.report}: ${r?.javaClass?.simpleName} $status") }
+                                val note = when (status) {
+                                    "counted" -> app.skiin.core.sitedoc.ops.edit.EditTexts.REPORT_COUNTED
+                                    "review" -> app.skiin.core.sitedoc.ops.edit.EditTexts.PROPOSAL_SENT
+                                    else -> null
+                                }
+                                // only on the card of this very accept, if it is still up
+                                if (note != null && ui === saved) ui = saved.copy(noteHe = note)
                             }
                         }
                     }
