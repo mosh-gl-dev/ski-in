@@ -103,7 +103,8 @@ class App:
 
     def push_token(self, rq):
         b = rq.json()
-        self.st.set_push(rq.aid, b.get('token', ''), b.get('kinds'))
+        # without "token" only the kinds change (the notification switches), and the stored address stays
+        self.st.set_push(rq.aid, b['token'] if 'token' in b else None, b.get('kinds'))
         return 200, {'ok': True}
 
     def new_group(self, rq):
@@ -217,7 +218,8 @@ class App:
             return 410, {'ok': False, 'error': 'expired', 'he': 'עברו יותר מ-10 דקות. אמור את הבקשה שוב'}
         aid, site, say, batch, _ = p
         pid = self.st.add_proposal(aid, site, say, batch, b.get('weight'))
-        return 200, {'ok': True, 'proposal': pid, 'status': 'review'}
+        # a batch of state reports only ("סגור עכשיו" / "פתוח עכשיו") was counted as answers: nothing waits for review
+        return 200, {'ok': True, 'proposal': pid, 'status': 'review' if pid else 'counted'}
 
     # ------------------------------------------------------------------ map facts (anonymous) and the site channel
 

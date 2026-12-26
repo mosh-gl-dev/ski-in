@@ -45,6 +45,11 @@ import app.skiin.rec.PlaceState
 import app.skiin.rec.RecPlace
 import app.skiin.rec.RecState
 import app.skiin.rec.RecordingService
+import app.skiin.settings.NoteActions
+import app.skiin.settings.NoteChannels
+import app.skiin.settings.NoteFacts
+import app.skiin.settings.NoteSwitch
+import app.skiin.settings.NotificationsScreen
 import app.skiin.settings.RecRow
 import app.skiin.settings.SettingsActions
 import app.skiin.settings.SettingsFacts
@@ -245,7 +250,6 @@ fun SettingsRoute(state: ShellState, prefs: Prefs) {
                 // only Hebrew texts exist so far, so Hebrew is what is shown until the user picks
                 prefs.language.ifEmpty { "he" },
                 prefs.navVoice,
-                prefs.siteQuestions,
             ),
         )
     }
@@ -264,7 +268,6 @@ fun SettingsRoute(state: ShellState, prefs: Prefs) {
         prefs.autoBackup = v.autoBackup
         prefs.language = v.language
         prefs.navVoice = v.navVoice
-        prefs.siteQuestions = v.siteQuestions
         // "דגימה מלאה בכל מקום" changes what the recording does at once
         RecPlace.tick(context, "SETTINGS")
     }
@@ -300,11 +303,42 @@ fun SettingsRoute(state: ShellState, prefs: Prefs) {
                 open(context, Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + context.packageName)))
             },
             checklist = { state.go(Dest.PermissionsAgain) },
-            units = soon(R.string.set_units), notifications = soon(R.string.set_notifications), maps = soon(R.string.set_maps),
+            units = soon(R.string.set_units), notifications = { state.go(Dest.Notifications) }, maps = soon(R.string.set_maps),
             account = soon(R.string.set_account), restore = soon(R.string.set_restore), export = soon(R.string.set_export),
             import = soon(R.string.set_import), sync = soon(R.string.set_sync),
             partner = soon(R.string.set_partners), about = soon(R.string.set_about_row),
             privacy = { state.go(Dest.PrivacyAgain) },
+        ),
+    )
+}
+
+/**
+ * "התראות" with the saved switches behind it. What Android allows (the permission, blocked channels) is read again
+ * on every return, since the user comes back here from the system settings.
+ */
+@Composable
+fun NotificationsRoute(state: ShellState, prefs: Prefs) {
+    val context = LocalContext.current
+    // every channel exists before its screen can be opened, also those that never posted yet
+    remember { NoteChannels.ensureAll(context) }
+    var on by remember { mutableStateOf(NoteSwitch.entries.associateWith { prefs.note(it) }) }
+    var facts by remember { mutableStateOf(NoteFacts(NoteChannels.permission(context), NoteChannels.blocked(context))) }
+    LifecycleResumeEffect(Unit) {
+        facts = NoteFacts(NoteChannels.permission(context), NoteChannels.blocked(context))
+        onPauseOrDispose { }
+    }
+    NotificationsScreen(
+        { on[it] ?: NoteSwitch.DEFAULT_ON }, facts,
+        NoteActions(
+            back = { state.back() },
+            change = { s, v ->
+                prefs.setNote(s, v)
+                on = on + (s to v)
+                // spec 11: which switches are off is kept in the account (sent without the push address)
+                app.skiin.settings.NoteSync.changed(context)
+            },
+            openChannel = { open(context, NoteChannels.channelScreen(context, it)) },
+            openSettings = { open(context, NoteChannels.appScreen(context)) },
         ),
     )
 }

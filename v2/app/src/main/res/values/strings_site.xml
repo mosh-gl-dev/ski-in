@@ -4,8 +4,6 @@
 <resources>
     <!-- rule 8: the channel has the name of its switch in "התראות" -->
     <string name="site_note_channel">שאלות על מצב מסלול</string>
-    <string name="site_questions_switch">שאלות על מצב מסלול</string>
-    <string name="site_questions_switch_sub">לפעמים המפה שואלת אם מסלול או רכבל סגורים. עד שתי שאלות ביום, ואף אחד לא יודע מי ענה</string>
     <string name="site_card_close">סגור בלי לענות</string>
     <string name="site_thanks">תודה, זה עוזר לכל מי שעל ההר</string>
     <!-- spec 12, "כשהשרת לא זמין": the state of runs and lifts older than 15 minutes -->

@@ -1,6 +1,7 @@
 package app.skiin
 
 import android.content.Context
+import app.skiin.settings.NoteSwitch
 import java.util.UUID
 
 /**
@@ -95,8 +96,15 @@ class Prefs(context: Context) {
 
     /** "שאלות על מצב מסלול" (spec 10, rule 8 and rule 18): off, no question of the server is shown at all. */
     var siteQuestions: Boolean
-        get() = flag("siteQuestions", true)
-        set(v) = put("siteQuestions", v)
+        get() = note(NoteSwitch.Questions)
+        set(v) = setNote(NoteSwitch.Questions, v)
+
+    // ---- "התראות" (spec 11; spec 10, rule 8)
+
+    /** One switch of the notifications screen. A notification with a switch is posted only while it is on. */
+    fun note(s: NoteSwitch): Boolean = flag(s.key, NoteSwitch.DEFAULT_ON)
+
+    fun setNote(s: NoteSwitch, on: Boolean) = put(s.key, on)
 
     /** "גיבוי אוטומטי". */
     var autoBackup: Boolean

@@ -12,10 +12,11 @@ import app.skiin.core.sitedoc.SiteDocParser
 import java.io.File
 import java.util.Locale
 
-/** The texts of strings.xml for a test without a phone: looked up by resource id, filled as Android fills them. */
+/** The texts of the strings files for a test without a phone: looked up by resource id, filled as Android fills them. */
 object TestStrings {
-    private val byName: Map<String, String> = Regex("<string name=\"([^\"]+)\">(.*?)</string>")
-        .findAll(File("src/main/res/values/strings.xml").readText()).associate { it.groupValues[1] to it.groupValues[2] }
+    private val byName: Map<String, String> = File("src/main/res/values").listFiles { f -> f.name.startsWith("strings") && f.name.endsWith(".xml") }!!
+        .flatMap { Regex("<string name=\"([^\"]+)\">(.*?)</string>").findAll(it.readText()).toList() }
+        .associate { it.groupValues[1] to it.groupValues[2] }
     private val names: Map<Int, String> = R.string::class.java.fields.associate { it.getInt(null) to it.name }
 
     fun text(id: Int, args: Array<out Any>): String = String.format(Locale.US, byName.getValue(names.getValue(id)), *args)

@@ -42,7 +42,7 @@ JSON both ways. An account call carries `Authorization: Bearer <token>`. A refus
 | `GET /v1/me` | | `{account, name, avatar, hidden, walkie, group: <group view> or null, removed_from}` |
 | `PUT /v1/me` | any of `{name (2-16), avatar (9 numbers 0-63), walkie}` | `{ok}`; the group sees the change |
 | `DELETE /v1/me` | | `{ok}`. The live point, the voice message, the group membership and the proposals go at once |
-| `POST /v1/push-token` | `{token, kinds}` | `{ok}` (sending pushes is not built yet) |
+| `POST /v1/push-token` | `{token, kinds}`; without `token` only `kinds` (the notification switches that are on) change and the stored address stays | `{ok}` (sending pushes is not built yet) |
 
 ### Group (one group per account, 12 members at most)
 
@@ -110,10 +110,42 @@ token of spec 12 (after the Play Integrity check) is not built yet.
 | Call | Body | Answer |
 |---|---|---|
 | `POST /v1/edit` | as `tools/ai/edit_harness.py serve` takes it: `{site, base_rev, context, say (2-300), batch?, personal?}` | the harness's answer without the token counts: `{ok, kind, reply_he, ask, focus, batch, diff, errors, attempts, ms}`. `503 edit_off`, `404 no_map` |
-| `POST /v1/edit/submit` | `{batch: <batch.batch of the answer>, weight: 2 or 1}` | `{ok, proposal, status: "review"}`; `410 expired` after 10 minutes, for another account, or the second time |
+| `POST /v1/edit/submit` | `{batch: <batch.batch of the answer>, weight: 2 or 1}` | `{ok, proposal, status: "review"}`; when the batch held only state reports (below) `proposal` is `null` and `status` is `"counted"`. `410 expired` after 10 minutes, for another account, or the second time |
 
 Each account has its own conversation, so "קצת יותר למעלה" follows that account's last turn. The phone turns speech
 into text itself, so no recording reaches the server.
+
+**State reports ("סגור עכשיו", "פתוח עכשיו").** Spec 12 has open and closed as temporary states only (a permanent
+removal is a `delete`, or a lift's `state: removed`), so in a submitted batch every `set` of `state` to `open` or
+`closed` (any case, props as a dict or as `[{k, v}]`) on a run or lift of the site's map is a report, not a proposal.
+The phone sends nothing new: the op the model writes (`{op: "set", id: "lift:a1", props: [{k: "state", v:
+"closed"}]}`, the object resolved by `res[i].id` or else the op's `id`) and the submit's `weight`, which the phone
+reckons by spec 10, rule 18 (`core/.../edit/EditWeight.kt`: 2 when the last 30 measured minutes rode the lift, skied
+the run or passed within 50 m of its anchor, else 1; anything but the number 2 counts 1). On submit
+(`Store.proposal_hooks`, `MapFacts.take_reports`):
+
+- the report is one answer to the element's closure question of the site day: `closed` is `yes`, `open` is `no`. With
+  a question open or waiting it joins it (a waiting one is asked at once); with none it makes one, with the report as
+  its first answer, opened at once (no waiting for 11:00), within the 5-open rule: without a free place it waits like
+  any question and keeps its answers. A second question on the same day is round 2 (undecided, it becomes the
+  `unresolved` item). After two undecided rounds a report asks nothing more that day (spec 12: no third question;
+  the admin has the item). Reports alone can decide a question, open or waiting (weight 5, 70%).
+- one report per account per question (a second, even the opposite, is ignored);
+- nothing is asked when there is nothing to decide: `closed` on an element already closed, `open` on one already
+  open; nor on a locked element or one with an admin's state;
+- a "no" decision on an element the rules closed opens it again (as three segments would), and a waiting closure
+  question on such an element is kept when it holds a "no" (it is what an `open` report is for); a "yes" decision
+  never turns `closed` into `closed_today`; the second round of an undecided "open" question is asked too (the "no"
+  of the first round keeps it), so it can end as `unresolved`;
+- the report leaves the batch; the rest (a rename in the same sentence, a state on a run piece or a place, a lift's
+  `removed`) is stored as the proposal. A batch of reports only stores no proposal row, so a report never becomes a
+  queue item and earns no partner points (spec 10, rule 21).
+
+The answer row is the anonymous one of `POST /v1/answers` (random `rid`, the hour). To count one report per account
+the server keeps `report_marks(question, k)`, `k` an HMAC of the question and the account (never the account) with a
+key that lives only in the server process, so the database alone cannot test an account id against a mark. The row
+has no answer, weight or time and is deleted by the sweeper as soon as the question is no longer open or waiting. A
+restart forgets the key: an account may then report once more on a question that was open across the restart.
 
 ### Map facts: segments, questions, answers, the state of runs and lifts
 
@@ -158,8 +190,9 @@ app ships) while nothing was published; 0 for a site without a map.
 
 **What the rules do** (constants at the top of `mapfacts.py`, each with its spec line):
 
-- A decision needs total weight 5 and 70% of it for one answer. A closure "yes" makes the element "closed_today";
-  "no" changes nothing and the element is not asked about again that day. Three segments dated today on an element
+- A decision needs total weight 5 and 70% of it for one answer. A closure "yes" makes the element "closed_today"
+  (an element already "closed" stays so); "no" changes nothing and the element is not asked about again that day by
+  the suspicion check, except that on an element the rules closed it opens it again (state reports, below). Three segments dated today on an element
   the rules closed open it again at once. An admin's state is never changed by the rules until its end, and a
   locked element is never changed or asked about.
 - Closure suspicion, every 15 minutes from 11:00 to 15:00 site time: an active run (median of the last 14 active
@@ -199,6 +232,7 @@ app ships) while nothing was published; 0 for a site without a map.
 | `ref_state_log` | `site, ref, state, by, t, why` (`answers`, `segments`, `no_segments_7`, `expired`), `evidence` (JSON) for every change the rules make | 24 months |
 | `map_locks` | `site, ref, until`: written by part 2 ("נעל ל-90 ימים"); the rules skip a locked element | until `until` |
 | `mf_marks` | `k, v`: what the sweeper already did (daily step per site, 15-minute slot, proposals read) | |
+| `report_marks` | `question, k`: an HMAC (key in memory only) of the question and the account of a state report, for "one report per account per question". No answer, weight or time | while the question is open or waiting |
 
 **`map_queue`: the admin queue that part 2 reads and decides.** One row per item:
 
@@ -220,8 +254,10 @@ app ships) while nothing was published; 0 for a site without a map.
 The state changes the rules publish by themselves ("מצב זמני") are not queue rows: they are in `ref_state_log`,
 and the admin can override them by writing a `ref_state` row with `by = 'admin'` and an end time.
 
-Not built in part 1: a voice report "סגור עכשיו" counted as an answer, and the daily anonymous token (TODO in
-`mapfacts.py`; until then a per-site cap of 100,000 segments a day).
+A state report of the edit flow ("סגור עכשיו") is an answer: see "State reports" under map editing.
+
+Not built in part 1: the daily anonymous token (TODO in `mapfacts.py`; until then a per-site cap of 100,000 segments
+a day).
 
 ### Map versions and the map call
 
@@ -256,7 +292,7 @@ queue items, one per "same change" (spec 12, "אותו שינוי"):
 | `move` | `move` / `nudge` of a place, prop or note; targets within 15 m | small |
 | `line` | `reshape_lift`, the same end within 15 m | small up to 30 m, else large |
 | `remove_run`, `remove_lift`, `remove` | `delete` (a lift's `state: removed` too); joins part 1's removal item of the same element | large |
-| `restore`, `state`, `props`, `add` | `restore`; `set` of `state`; any other prop; `add` of a place or prop within 15 m | large |
+| `restore`, `state`, `props`, `add` | `restore`; `set` of `state` (only where it is not a state report: open / closed of a run or lift never reaches the proposals); any other prop; `add` of a place or prop within 15 m | large |
 
 Colours (`set` of `grade`) stay with part 1 (its `color` item and question). Notes, `terrain`, `clear_trees` and
 `revert` are not changes of the map for everyone and make no item. Nor does a `set` of the value the published map

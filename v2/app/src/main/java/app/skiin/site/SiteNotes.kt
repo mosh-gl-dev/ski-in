@@ -1,7 +1,6 @@
 package app.skiin.site
 
 import android.Manifest
-import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
@@ -12,7 +11,10 @@ import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
+import app.skiin.Prefs
 import app.skiin.R
+import app.skiin.settings.NoteChannels
+import app.skiin.settings.NoteSwitch
 import app.skiin.ui.MainActivity
 import java.util.Calendar
 
@@ -39,7 +41,7 @@ object SiteNotes {
 
     private const val TAG = "site-question"
     private const val ID = 1
-    private const val CHANNEL = "site_questions"
+    private val CHANNEL = NoteSwitch.Questions.channel
     /** Android shows three buttons at most: a fourth answer ("לא יודע" of the colour question) is on the card only. */
     private const val MAX_BUTTONS = 3
 
@@ -84,12 +86,11 @@ object SiteNotes {
     }
 
     fun show(c: Context, q: Question, weight: Int): Boolean {
-        if (!allowed(c)) return false
+        // the switch is also SiteChannel's first gate (it shows no card either); this keeps the notification honest alone
+        if (!Prefs(c).note(NoteSwitch.Questions) || !allowed(c)) return false
         return try {
             register(c)
-            manager(c).createNotificationChannel(
-                NotificationChannel(CHANNEL, c.getString(R.string.site_note_channel), NotificationManager.IMPORTANCE_DEFAULT),
-            )
+            NoteChannels.ensure(c, NoteSwitch.Questions)
             val open = PendingIntent.getActivity(
                 c, REQUEST_OPEN,
                 Intent(c, MainActivity::class.java).setAction(ACTION_OPEN).putExtra(EXTRA_OPEN, OPEN_MAP_QUESTION)

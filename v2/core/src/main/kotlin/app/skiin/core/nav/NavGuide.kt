@@ -18,6 +18,12 @@ enum class GuideNotice {
     OFF_ROUTE,
     /** "היעד זז, המסלול עודכן": the friend the route leads to moved more than [Rules.NAV_FRIEND_MOVED_M] (spec 04). */
     DEST_MOVED,
+    /**
+     * "המסלול השתנה · רכבל [קוד] סגור. זה המסלול החדש" (or "מסלול [קוד] סגור" for a run): a lift or run ahead closed,
+     * or is reached only after its lift stops, and a whole new route replaced the old one (spec 04).
+     * [GuideSnap.closedSign] and [GuideSnap.closedLift] say which.
+     */
+    CLOSED,
 }
 
 /**
@@ -52,6 +58,9 @@ class GuideSnap(
     /** When the destination is a friend: their point now, site metres (it moves less than a new route needs); NaN otherwise. */
     val friendE: Float = Float.NaN,
     val friendN: Float = Float.NaN,
+    /** When [notice] is [GuideNotice.CLOSED]: the sign of what closed, and whether it is a lift (else a run). */
+    val closedSign: String = "",
+    val closedLift: Boolean = true,
 ) {
     val hasPosition: Boolean get() = !meE.isNaN()
 }
@@ -66,6 +75,13 @@ class GuideSnap(
  * when it is more than [Rules.NAV_FRIEND_MOVED_M] from the point the route leads to, a whole new route is planned to
  * it, at most once in [Rules.NAV_FRIEND_RETARGET_GAP_MS], and "היעד זז, המסלול עודכן" is shown. Arriving is a usable
  * position within [Rules.NAV_ARRIVE_M] of their point now, not the end of the route.
+ *
+ * Closures (spec 04, "רכבל או מסלול גלישה בהמשך שנסגר"): a run or lift ahead that the planner's closures (the site
+ * channel) or [NavConditions.closed] say is shut, or a lift ahead that would be reached after
+ * [NavConditions.closesAtMs], replaces the route with a whole new one from where the skier is, at the same level and
+ * of the same kind, once it has stayed so for [Rules.NAV_CLOSED_SETTLE_MS] ([ClosureWatch]). What is behind the
+ * skier, the run they are skiing and the lift they ride do not count. The planning is split in three
+ * ([closureAhead], [planClosure], [closed]) so that it can run off the thread of guidance; [onClosures] does all three.
  */
 class NavGuide(
     private val planner: NavPlanner,
@@ -126,6 +142,22 @@ class NavGuide(
     /** When the opening prompt of the current route ("מתחילים", "יצאת מהמסלול. מסלול חדש") was said. */
     private var openedMs = Long.MIN_VALUE
 
+    private val watch = ClosureWatch()
+    /** The closure that last replaced the route (or put up the question of [blocked]): its sign and whether it is a lift. */
+    private var closedSign = ""
+    private var closedLift = true
+    private var closedSaidMs = Long.MIN_VALUE
+    /**
+     * While the question of [blocked] is up for a closure seen on a lift: that lift, until the skier is away from its
+     * line. The line is no place to plan from (it would snap to a run passing under it, or to nothing and lose the
+     * offer of the harder way), so no new try is made while on it.
+     */
+    private var blockedRide: Leg? = null
+
+    /** How many times the route was replaced because a run or lift ahead closed. */
+    var closureReroutes = 0
+        private set
+
     /** Guidance is over: "הגעת" was shown for [Rules.NAV_ARRIVED_SHOW_MS]. */
     fun ended(nowMs: Long): Boolean = arrivedAtMs >= 0 && nowMs - arrivedAtMs >= Rules.NAV_ARRIVED_SHOW_MS
 
@@ -150,7 +182,9 @@ class NavGuide(
         }
         if (blocked) {
             // still no way: look again once the skier has moved on
-            if (SiteNet.dist(fix.e, fix.n, triedE, triedN) >= Rules.RUN_SNAP_M.toFloat()) return replan(fix.tMs, fix.e, fix.n, blockedBy)
+            if (!stillOnBlockedRide(fix.e, fix.n) && SiteNet.dist(fix.e, fix.n, triedE, triedN) >= Rules.RUN_SNAP_M.toFloat()) {
+                return replan(fix.tMs, fix.e, fix.n, blockedBy)
+            }
             followFriend(fix.tMs)
             return emptyList()
         }
@@ -260,16 +294,146 @@ class NavGuide(
         return take(tMs, next, blockedBy)
     }
 
+    /**
+     * Looks at the closures ahead (cheap: call it every tick and whenever the site's state changes). Null while
+     * nothing ahead has stayed closed for [Rules.NAV_CLOSED_SETTLE_MS], or while the route is over or blocked; else
+     * what to plan, for [planClosure].
+     */
+    fun closureAhead(tMs: Long): ClosureAsk? {
+        if (tracker.arrived || blocked || route.legs.isEmpty()) return null
+        val shut = shutAhead(tMs)
+        val settled = watch.settled(tMs, shut.keys)
+        if (settled.isEmpty()) return null
+        val legs = route.legs
+        val j = (firstAhead() until legs.size).first { legs[it].id in settled }
+        val to = destination()
+        val keep = if (tracker.riding) legs[tracker.current] else null
+        val from = if (keep != null) {
+            // on the lift there is no other way: the new one starts where it ends
+            val p = keep.points
+            NavEnd(route.from.name, route.from.nameHe, p[p.size - 2].toFloat(), p[p.size - 1].toFloat())
+        } else {
+            val (e, n) = here()
+            NavEnd(route.from.name, route.from.nameHe, e, n)
+        }
+        return ClosureAsk(route, legs[j], from, to, level, kind, keep, tMs, settled)
+    }
+
+    /**
+     * Plans the new route of [ask]. Touches nothing of this guidance, so it may run on any thread. A lift the skier
+     * rides stays the first leg of the new route, so the tracker does not take them for gone off it.
+     */
+    fun planClosure(ask: ClosureAsk): Replan {
+        val left = if (ask.shut.isEmpty()) cond else NavConditions(cond.closed + ask.shut, cond.queues, cond.closesAtMs)
+        val found = planner.replan(ask.from, ask.to, ask.level, ask.kind, ask.tMs, left)
+        val keep = ask.keep ?: return found
+        fun kept(r: NavRoute?) = r?.let { NavRoute(NavEnd(ask.from.name, ask.from.nameHe, keep.points[0].toFloat(), keep.points[1].toFloat()), it.to, listOf(keep) + it.legs, it.finish) }
+        return Replan(kept(found.route), kept(found.aboveLevel))
+    }
+
+    /**
+     * The planning of [ask] came back with [found]: the new route is taken and "רכבל [קוד] סגור. מסלול חדש" said.
+     * Dropped when the route was replaced meanwhile, or when what closed has opened again (a flap during the
+     * planning); a closure still there is asked again at the next look. With no way inside the level the question
+     * of [blocked] is put up, as after leaving the route; nothing harder is taken unasked.
+     */
+    fun closed(tMs: Long, ask: ClosureAsk, found: Replan): List<VoicePrompt> {
+        if (ask.route !== route || blocked || tracker.arrived) return emptyList()
+        if (ask.leg.id !in shutAhead(tMs)) return emptyList()
+        // planned to keep the lift under the skier, who got off it meanwhile (or planned from here, and they got on
+        // one): stale, asked again at the next look
+        val riddenNow = if (tracker.riding) route.legs[tracker.current] else null
+        if (ask.keep !== riddenNow) return emptyList()
+        watch.clear()
+        closedSign = ask.leg.sign
+        closedLift = ask.leg.isLift
+        triedE = ask.from.e; triedN = ask.from.n
+        if (toFriend) { aimE = ask.to.e; aimN = ask.to.n }
+        val next = found.route
+        if (next == null) {
+            blocked = true
+            harder = found.aboveLevel
+            blockedBy = GuideNotice.CLOSED
+            blockedRide = ask.keep
+            return emptyList()
+        }
+        return take(tMs, next, GuideNotice.CLOSED)
+    }
+
+    /** [closureAhead], [planClosure] and [closed] in one go, on this thread. */
+    fun onClosures(tMs: Long): List<VoicePrompt> {
+        val ask = closureAhead(tMs) ?: return emptyList()
+        return closed(tMs, ask, planClosure(ask))
+    }
+
+    /**
+     * The first leg a closure can still matter for: the current lift while its ride has not begun (the skier waits
+     * at it), else the leg after the current one. The run being skied is not turned away from: the skier is on it.
+     */
+    private fun firstAhead(): Int {
+        val t = tracker
+        val cur = route.legs.getOrNull(t.current) ?: return route.legs.size
+        return if (cur.isLift && !t.riding) t.current else t.current + 1
+    }
+
+    /**
+     * The legs ahead that are shut now, by id, with the leg: closed by the site channel or by the call's conditions,
+     * or a lift that the skier would reach later than [NavConditions.closesAtMs].
+     */
+    private fun shutAhead(tMs: Long): Map<String, Leg> {
+        val legs = route.legs
+        val first = firstAhead()
+        if (first >= legs.size) return emptyMap()
+        val closedNow = planner.closures()
+        val out = LinkedHashMap<String, Leg>()
+        for (j in first until legs.size) {
+            val l = legs[j]
+            val shut = l.id in closedNow || l.id in cond.closed ||
+                (l.isLift && cond.closesAtMs[l.id]?.let { tMs + tracker.minutesTo(j) * 60_000L > it } == true)
+            if (shut) out.putIfAbsent(l.id, l)
+        }
+        return out
+    }
+
+    /**
+     * [blockedRide] may still be under the skier at ([e], [n]): they are near its line. Past its top that ends once
+     * they are [Rules.NAV_OFF_ROUTE_M] from the top station, and the next try (planned from the top) waits for
+     * [Rules.RUN_SNAP_M] from there anyway.
+     */
+    private fun stillOnBlockedRide(e: Float, n: Float): Boolean {
+        val lift = blockedRide ?: return false
+        if (lift.path.near(e, n, FloatArray(1)) > Rules.NAV_OFF_ROUTE_M) blockedRide = null
+        return blockedRide != null
+    }
+
+    /** Where the skier is for a new route: the last usable position, else the last one at all, else the route's start. */
+    private fun here(): Pair<Float, Float> = when {
+        !usableE.isNaN() -> usableE to usableN
+        !meE.isNaN() -> meE to meN
+        else -> route.from.e to route.from.n
+    }
+
     private fun take(tMs: Long, next: NavRoute, why: GuideNotice): List<VoicePrompt> {
         route = next
+        val old = tracker
         tracker = RouteTracker(next, arriveAtEnd = !toFriend)
-        blocked = false; harder = null
+        // a new route that keeps the lift being ridden (a closure seen on it) goes on with the ride
+        tracker.goOnRiding(old)
+        blocked = false; harder = null; blockedRide = null
         notice = why
         noticeUntilMs = tMs + Rules.NAV_NOTICE_MS
         if (why == GuideNotice.DEST_MOVED) {
             // shown, not said: the prompts of spec 04 are those of its table and nothing else
             retargets++
             return emptyList()
+        }
+        if (why == GuideNotice.CLOSED) {
+            closureReroutes++
+            // spec 04: a prompt of the same kind is not said again within 60 s; the strip is shown for both
+            if (closedSaidMs != Long.MIN_VALUE && tMs - closedSaidMs < Rules.NAV_PROMPT_REPEAT_MS) return emptyList()
+            closedSaidMs = tMs
+            openedMs = tMs
+            return listOf(VoicePrompt.closedNew(next, closedSign, closedLift))
         }
         replans++
         // two departures within the repeat time are spoken of once; the strip is shown for both
@@ -309,6 +473,7 @@ class NavGuide(
             route, t.current, t.fraction, t.remaining(), t.arrivalMs(nowMs), notice, t.estimated, searching, t.arrived,
             blocked, harder, if (t.arrived) -1 else t.warningLeg(), meE, meN, LegWindow.go(route.legs.size, t.current),
             if (toFriend) friendE else Float.NaN, if (toFriend) friendN else Float.NaN,
+            closedSign, closedLift,
         )
     }
 

@@ -7,5 +7,6 @@ class SkiInApp : Application() {
         super.onCreate()
         // anonymous segments left from an earlier run go out now, not at the next recording (rule 9)
         runCatching { app.skiin.segments.AnonSegments.resend(this) }
+        runCatching { app.skiin.settings.NoteSync.resend(this) }
     }
 }

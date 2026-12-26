@@ -17,6 +17,8 @@ sealed interface Dest {
     /** The five tabs; which one is [ShellState.tab]. */
     data object Tabs : Dest
     data object Settings : Dest
+    /** "התראות", a sub-screen of the settings (spec 11). */
+    data object Notifications : Dest
     /** The privacy screen opened again from the settings. */
     data object PrivacyAgain : Dest
     /** The permission cards opened from a warning or from the settings, until the checklist screen exists. */

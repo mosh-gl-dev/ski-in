@@ -93,6 +93,9 @@ class Store:
         self.cat = catalog
         self.clock = clock
         self.sweep_hooks = []          # more steps of the minute sweep (skiin/mapfacts.py: the map rules)
+        # steps before a proposal is stored: (account, site, batch, weight) -> the batch left to store, or None for
+        # nothing (skiin/mapfacts.py takes out "סגור עכשיו" / "פתוח עכשיו": they are answers, not proposals)
+        self.proposal_hooks = []
 
     def q(self, sql, *a):
         with self.lock:
@@ -138,8 +141,12 @@ class Store:
             self.q('UPDATE accounts SET walkie=? WHERE id=?', 1 if walkie else 0, aid)
 
     def set_push(self, aid, token, kinds):
-        self.q('UPDATE accounts SET push=?, push_kinds=? WHERE id=?', str(token)[:4096],
-               json.dumps([str(k)[:24] for k in (kinds or [])][:16]), aid)
+        """token None: only the kinds change, the stored push address stays."""
+        k = json.dumps([str(x)[:24] for x in (kinds or [])][:16])
+        if token is None:
+            self.q('UPDATE accounts SET push_kinds=? WHERE id=?', k, aid)
+        else:
+            self.q('UPDATE accounts SET push=?, push_kinds=? WHERE id=?', str(token)[:4096], k, aid)
 
     def delete_account(self, aid):
         """Spec 12, "מחיקה": the live point and the voice message at once, and everything linked to the account.
@@ -411,6 +418,11 @@ class Store:
     # ------------------------------------------------------------------ edit proposals
 
     def add_proposal(self, aid, site, say, batch, weight):
+        """The proposal id, or None when the hooks left nothing to propose (the batch was only state reports)."""
+        for hook in self.proposal_hooks:
+            batch = hook(aid, site, batch, weight)
+            if batch is None:
+                return None
         pid = secrets.token_hex(8)
         self.q('INSERT INTO proposals VALUES(?,?,?,?,?,?,?,?)', pid, aid, site, say, json.dumps(batch, ensure_ascii=False),
                2 if weight == 2 else 1, self.clock(), 'review')

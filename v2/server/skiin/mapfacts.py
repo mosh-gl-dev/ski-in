@@ -6,7 +6,10 @@ Privacy (spec 12, "הנתונים שהשרת שומר"): a segment row holds its
 version, the date, the part of the day and the line with heights. Nothing else: no account, no device, no time
 per point, no duration, and no time of arrival. The table has no rowid (WITHOUT ROWID, keyed by the random id), so
 not even the storage order tells which segments came one after the other. An answer row holds the question, the
-answer, the weight and the hour. No table links either of them to an account, a device or an address.
+answer, the weight and the hour. No table links either of them to an account, a device or an address. A state
+report of the edit flow ("סגור עכשיו", take_reports) comes with an account, but its answer row is the same anonymous
+row; only an HMAC of the question and the account (its key in memory only) is kept, to count one report per
+account, and only while the question is open or waiting (report_marks).
 
 Time: every rule reads the store's clock (build(..., clock=...)), so the tests move it. The sweeper of web.serve
 calls Store.sweep once a minute, and Store.sweep calls tick() here: question windows, state expiry, the 15-minute
@@ -17,6 +20,8 @@ The daily anonymous token (Play Integrity, architecture decision 73) is not buil
 segment and answer calls carry it and the 200-segments-a-day quota of spec 10 applies per token. Until then a
 per-site daily cap stops a flood (SITE_DAY_CAP)."""
 import datetime
+import hashlib
+import hmac
 import json
 import re
 import secrets
@@ -74,6 +79,9 @@ PROPOSAL_DAYS = 30               # spec 12: proposals count within 30 days
 BAD_PROPOSER_REJECTED = 3        # spec 12: an account with 3 rejected proposals in 30 days is not counted
 SLOPE_BLUE_PCT, SLOPE_RED_PCT = 25, 40   # spec 12: up to 25% blue, up to 40% red, above black
 COLOURS = ('blue', 'red', 'black')
+# spec 12, "דיווח 'סגור עכשיו' או 'פתוח עכשיו'": a confirmed state report of the edit flow is an answer to the
+# closure question, "כן" (closed) or "לא" (open) as the question's own rule reads them
+REPORT_ANSWER = {'closed': 'yes', 'open': 'no'}
 
 DAY_MS = 86_400_000
 MIN_MS = 60_000
@@ -125,7 +133,12 @@ CREATE INDEX IF NOT EXISTS map_queue_site ON map_queue(site, kind, status);
 CREATE TABLE IF NOT EXISTS map_locks(site TEXT NOT NULL, ref TEXT NOT NULL, until INTEGER NOT NULL,
   PRIMARY KEY(site, ref));
 CREATE TABLE IF NOT EXISTS mf_marks(k TEXT PRIMARY KEY, v TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS report_marks(question TEXT NOT NULL, k TEXT NOT NULL, PRIMARY KEY(question, k))
+  WITHOUT ROWID;
 """
+# report_marks: one row per state report while its question is open or waiting, so an account reports once per
+# question. k is an HMAC of the question and the account (MapFacts.mark_key), never the account; no answer, weight or time is in the row,
+# and the row goes as soon as the question is no longer open or waiting (the sweeper, every minute).
 
 _ID = re.compile(r'^[0-9a-f]{16}$')
 _DAY = re.compile(r'^\d{4}-\d{2}-\d{2}$')
@@ -165,9 +178,15 @@ class MapFacts:
         self.geos = sitegeo.Geos()
         self.versions = None                           # skiin/mapversions.Versions, set by skiin/mapqueue.py
         self.lock = threading.RLock()                  # one decision at a time: answers, segments, the sweeper
+        # the key of the report_marks hash lives only in this process: the database alone cannot test an account
+        # against a mark (a restart forgets it, so an account may report once more on a question open across it)
+        self.mark_key = secrets.token_bytes(32)
         hooks = getattr(store, 'sweep_hooks', None)
         if hooks is not None:
             hooks.append(self.tick)
+        hooks = getattr(store, 'proposal_hooks', None)
+        if hooks is not None:
+            hooks.append(self.take_reports)          # "סגור עכשיו" / "פתוח עכשיו" of the edit flow are answers
 
     # ------------------------------------------------------------------ small helpers
 
@@ -380,10 +399,11 @@ class MapFacts:
         return {'ok': True}
 
     def _decide(self, qid):
-        """Applies a decision when the answers reach one. True when the question closed."""
+        """Applies a decision when the answers reach one. True when the question closed. A waiting question has
+        answers only from state reports (take_reports), and reports alone can decide it."""
         site, kind, ref, cand, status = self.st.one('SELECT site, kind, ref, cand, status FROM questions WHERE id=?',
                                                     qid)
-        if status != 'open':
+        if status not in ('open', 'waiting'):
             return False
         if cand:                                             # new run and colour: the weight adds up over the days
             rows = self.st.q('SELECT a.answer, a.weight FROM answers a JOIN questions q ON q.id=a.question '
@@ -399,11 +419,17 @@ class MapFacts:
         self.st.q("UPDATE questions SET status='decided', outcome=?, closes=? WHERE id=?", best, now, qid)
         ev = {'question': qid, 'weights': w, 'total': total}
         if kind == 'closed':
+            st = self.st.one('SELECT state, by FROM ref_state WHERE site=? AND ref=?', site, ref)
             if best == 'yes':                                # "כן" counts as closed: closed today, until midnight
                 s = self.st.cat.by_id[site]
-                if not self.locked(site, ref):
+                # "closed" (no end, the 7-day rule) is not shortened to today by a closure answer
+                if not self.locked(site, ref) and not (st and st[0] == 'closed'):
                     self._set_state(site, ref, 'closed_today', self.next_midnight(s, now), 'answers', ev)
-            # "לא" counts as open: nothing changes, and the run is not asked about again today
+            elif best == 'no' and st and st[1] == 'rules' and not self.locked(site, ref):
+                # "לא" counts as open: on an element the rules closed (asked because of a "פתוח עכשיו" report, or
+                # by the admin) it opens it again, as three segments would
+                self._set_state(site, ref, 'open', None, 'answers', ev)
+            # otherwise "לא" changes nothing, and the run is not asked about again today
         elif kind == 'new_run':
             if best == 'yes':
                 self._queue_update(cand, status='ready', ask_until=None)
@@ -412,6 +438,107 @@ class MapFacts:
         elif kind == 'color':
             self._queue_update(cand, status='ready', ask_until=None, color=best)
         return True
+
+    # ------------------------------------------------------------------ (5) state reports of the edit flow
+
+    def take_reports(self, aid, site, batch, weight):
+        """Store.proposal_hooks, run by POST /v1/edit/submit before a proposal is stored. Spec 12 ("שלוש רמות של
+        שינוי"): open and closed are temporary states, never a permanent change, so a `set` of state open / closed on
+        a run or lift of the map is a state report: it is counted as an answer (report()) and taken out of the batch.
+        Returns the rest of the batch to store as a proposal, or None when nothing is left (no proposal row: the
+        report earns no partner points and never becomes a queue item). A state on anything else (a run piece, a
+        place) and a lift's "removed" stay in the proposal. Never raises: the proposal must not be lost."""
+        try:
+            rest, reports = self._split_reports(site, batch)
+        except Exception as e:                                # noqa: BLE001
+            self.log('mapfacts reports: %s: %s' % (type(e).__name__, e))
+            return batch
+        w = 2 if weight == 2 and not isinstance(weight, bool) else 1     # spec 10, rule 18, as the phone checked it
+        for ref, state in reports.items():
+            self._guard('report %s' % ref, self.report, site, ref, state, w, aid)
+        return rest
+
+    def _split_reports(self, site, batch):
+        """(the batch without its state reports or None when nothing is left, {ref: 'closed' | 'open'})."""
+        geo = self.geo(site) if site in self.st.cat.by_id else None
+        ops = batch.get('ops') if isinstance(batch, dict) else None
+        if geo is None or not isinstance(ops, list):
+            return batch, {}
+        res = batch.get('res') if isinstance(batch.get('res'), list) else []
+        keep_ops, keep_res, reports = [], [], {}
+        for i, op in enumerate(ops):
+            left, rep = _without_report(op, res[i] if i < len(res) else None, geo)
+            if rep:
+                reports[rep[0]] = rep[1]                     # the same element twice in one batch: the last one
+            if left is not None:
+                keep_ops.append(left)
+                if i < len(res):
+                    keep_res.append(res[i])
+        if not reports:
+            return batch, {}
+        if not keep_ops:
+            return None, reports
+        rest = dict(batch, ops=keep_ops)
+        if 'res' in batch:
+            rest['res'] = keep_res
+        return rest, reports
+
+    def report(self, site, ref, state, w, aid):
+        """Spec 12, "דיווח 'סגור עכשיו' או 'פתוח עכשיו'": one answer of weight [w] to the closure question of the
+        element today; with none open or waiting, a new one is made with the report as its first answer and opened at
+        once (not waiting for 11:00; the 5-open rule still holds). One report per account per question. The answer row
+        is like any anonymous answer (random rid, the hour only); [aid] only makes the dedupe HMAC. Returns what
+        happened: 'answer', 'dup', 'moot' (nothing to ask: the element is in that state already), 'unresolved' (asked
+        twice today without a decision: no third question), 'locked', 'admin'."""
+        s = self.st.cat.by_id[site]
+        key = REPORT_ANSWER[state]
+        with self.lock:
+            now = self.now()
+            if self.locked(site, ref):
+                return 'locked'                              # spec 12: a locked element is not changed by the rules
+            st = self.st.one('SELECT state, until, by FROM ref_state WHERE site=? AND ref=?', site, ref)
+            closed = bool(st and st[0] != 'open' and (st[1] is None or st[1] > now))
+            if st and st[2] == 'admin' and (st[1] is None or st[1] > now):
+                return 'admin'                               # the rules never undo the admin
+            today = self.local(s, now)[0]
+            # a question whose 60 minutes ended takes no answer: finish it as the sweeper would (its second round,
+            # if one comes, is the waiting question found below)
+            for (old,) in self.st.q("SELECT id FROM questions WHERE site=? AND kind='closed' AND ref=? AND "
+                                    "status='open' AND closes<=?", site, ref, now):
+                self._finish(old)
+            q = self.st.one("SELECT id, status FROM questions WHERE site=? AND kind='closed' AND ref=? AND day=? AND "
+                            "status IN ('open','waiting') ORDER BY status='open' DESC, created LIMIT 1",
+                            site, ref, today)
+            if q is None:
+                if (key == 'yes') == closed:
+                    return 'moot'                            # "closed" on a closed element, "open" on an open one
+                last = self.st.one("SELECT status, round FROM questions WHERE site=? AND kind='closed' AND ref=? AND "
+                                   'day=? ORDER BY created DESC, rowid DESC LIMIT 1', site, ref, today)
+                if last and last[0] == 'expired' and last[1] >= 2:
+                    # spec 12: asked twice without a decision, it is "חשד שלא הוכרע" in the admin queue, and no
+                    # third question is sent that day
+                    return 'unresolved'
+                # a second question on the same day is round 2: undecided, it goes to the admin queue, not round 3
+                rnd = 2 if last else 1
+                text, cond = self._question_payload_closed(self.geo(site), ref)
+                qid = self._new_question(site, 'closed', ref, text, cond, rnd=rnd)
+            else:
+                qid = q[0]
+                # a waiting question (a second round later today, or no free place) is asked now
+                self.st.q("UPDATE questions SET not_before=? WHERE id=? AND status='waiting' AND not_before>?",
+                          now, qid, now)
+            mark = hmac.new(self.mark_key, ('%s/%s' % (qid, aid)).encode('utf-8'), hashlib.sha256).hexdigest()[:32]
+            if self.st.one('SELECT 1 FROM report_marks WHERE question=? AND k=?', qid, mark):
+                return 'dup'                                 # every report write holds self.lock: no race here
+            self.st.q('INSERT INTO report_marks VALUES(?,?)', qid, mark)
+            if self.st.one('SELECT COUNT(*) FROM answers WHERE question=?', qid)[0] < ANSWERS_PER_QUESTION_MAX:
+                self.st.q('INSERT INTO answers VALUES(?,?,?,?,?)', qid, secrets.token_hex(8), key, w,
+                          now - now % HOUR_MS)
+            decided = self._decide(qid)
+            opened = self._open_waiting(site)                # the report's question too, when a place is free
+            if decided or opened:
+                self.changed(site)
+            return 'answer'
 
     # ------------------------------------------------------------------ questions
 
@@ -434,8 +561,7 @@ class MapFacts:
                                         'AND not_before<=? ORDER BY prio, created, id', site, now):
             if n >= OPEN_MAX:
                 break
-            if kind == 'closed' and (self.locked(site, ref) or self.st.one(
-                    'SELECT 1 FROM ref_state WHERE site=? AND ref=?', site, ref)):
+            if kind == 'closed' and self._moot(site, ref, qid):
                 self.st.q("UPDATE questions SET status='dropped' WHERE id=?", qid)   # no longer open, or locked
                 continue
             self.st.q("UPDATE questions SET status='open', opened=?, closes=? WHERE id=?", now,
@@ -443,6 +569,22 @@ class MapFacts:
             n += 1
             opened = True
         return opened
+
+    def _moot(self, site, ref, qid):
+        """A closure question with nothing left to ask: the element is locked, has an admin's state, or the rules
+        closed it and no "פתוח עכשיו" report (an answer "no" already on the question) says it opened again."""
+        if self.locked(site, ref):
+            return True
+        st = self.st.one('SELECT by, until FROM ref_state WHERE site=? AND ref=?', site, ref)
+        if not st or st[1] is not None and st[1] <= self.now():
+            return False                                     # no state, or one that ended (the sweeper removes it)
+        if st[0] != 'rules':
+            return True
+        # a "no" on this question or an earlier closure question of the element that day: the second round of an
+        # undecided "פתוח עכשיו" question is asked too, so it can end as "חשד שלא הוכרע"
+        return not self.st.one("SELECT 1 FROM answers a JOIN questions q ON q.id=a.question JOIN questions q0 "
+                               "ON q0.id=? WHERE q.site=q0.site AND q.kind='closed' AND q.ref=q0.ref AND "
+                               "q.day=q0.day AND a.answer='no'", qid)
 
     def _finish(self, qid):
         """A question whose 60 minutes passed without a decision."""
@@ -547,6 +689,9 @@ class MapFacts:
         for (site,) in self.st.q("SELECT DISTINCT site FROM questions WHERE status='waiting' AND not_before<=?", now):
             if self._guard('open %s' % site, self._open_waiting, site):
                 changed.add(site)
+        # the dedupe marks of state reports live only while their question can still take an answer
+        self.st.q("DELETE FROM report_marks WHERE question NOT IN (SELECT id FROM questions WHERE status IN "
+                  "('open','waiting'))")
         for site in changed:
             self.changed(site)
 
@@ -841,6 +986,34 @@ def _slope_colour(members):
         return None
     m = sum(slopes) / len(slopes)
     return 'blue' if m <= SLOPE_BLUE_PCT else 'red' if m <= SLOPE_RED_PCT else 'black'
+
+
+def _without_report(op, res, geo):
+    """(the op without a state report or None when nothing is left of it, (ref, 'closed' | 'open') or None).
+    A report is a `set` of state open / closed (any case) on a run or lift the site's map has; the object is the
+    one the phone resolved (res.id) or the op's id. The other props of the same op stay, in the shape they came in
+    (a dict or a list of {k, v})."""
+    if not isinstance(op, dict) or str(op.get('op', '')).lower() != 'set':
+        return op, None
+    props = op.get('props')
+    if isinstance(props, list):
+        flat = {str(kv.get('k', '')).lower(): kv.get('v') for kv in props if isinstance(kv, dict)}
+    elif isinstance(props, dict):
+        flat = {str(k).lower(): v for k, v in props.items()}
+    else:
+        return op, None
+    state = str(flat.get('state') or '').strip().lower()
+    if state not in REPORT_ANSWER:
+        return op, None
+    rid = res.get('id') if isinstance(res, dict) else None
+    ref = sitegeo.canon_ref(rid or op.get('id'))
+    if ref not in geo.runs and ref not in geo.lifts:
+        return op, None
+    if isinstance(props, list):
+        left = [kv for kv in props if not (isinstance(kv, dict) and str(kv.get('k', '')).lower() == 'state')]
+    else:
+        left = {k: v for k, v in props.items() if str(k).lower() != 'state'}
+    return (dict(op, props=left) if left else None), (ref, state)
 
 
 def _colour_changes(batch, geo):

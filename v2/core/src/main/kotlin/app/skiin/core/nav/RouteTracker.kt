@@ -275,6 +275,35 @@ class RouteTracker(val route: NavRoute, private val arriveAtEnd: Boolean = true)
 
     fun arrivalMs(nowMs: Long): Long = nowMs + remaining().minutes * 60_000L
 
+    /** The ride of the current leg, a lift, has begun: the skier is on it and can no longer take another way. */
+    val riding: Boolean get() = !finished && legs.isNotEmpty() && legs[current].isLift && rideStarted
+
+    /**
+     * This route keeps the lift that [old] was riding as its first leg, the very same leg (a closure ahead, seen on
+     * the lift): the ride goes on where it was. Without this the lift would wait for a position to count as begun
+     * again, which in a gondola may not come for minutes, and meanwhile it would count as still ahead (its closing
+     * would turn the skier away from the lift they sit on) and its wait would be counted again.
+     */
+    internal fun goOnRiding(old: RouteTracker) {
+        if (current != 0 || legs.isEmpty() || !old.riding || old.legs[old.current] !== legs[0]) return
+        rideStarted = true
+        rideOpen = old.rideOpen
+        fraction = old.fraction
+        estimated = old.estimated
+    }
+
+    /**
+     * Whole minutes from now until leg [j] begins, counted like [remaining]: the rest of the current leg, its wait
+     * while the ride has not begun, and every leg in between. 0 for the current leg and any leg before it.
+     */
+    fun minutesTo(j: Int): Int {
+        if (j <= current || legs.isEmpty()) return 0
+        val cur = legs[current]
+        var minutes = (cur.minutes * (1f - fraction)).roundToInt() + if (cur.isLift && !rideStarted) cur.waitMinutes else 0
+        for (k in current + 1 until min(j, legs.size)) minutes += legs[k].minutes + legs[k].waitMinutes
+        return minutes
+    }
+
     /** The leg the warning row is about: the earliest leg not yet done that closes soon or is busy; -1 when none. */
     fun warningLeg(): Int = (current until legs.size).firstOrNull {
         legs[it].closingAtMs != null || (legs[it].busy && !(it == current && rideStarted))

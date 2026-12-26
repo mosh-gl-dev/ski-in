@@ -43,7 +43,10 @@ class NavWords(private val text: (Int, Array<out Any>) -> String) {
     fun prompt(p: VoicePrompt, clock: (Long) -> String = ::clock): String = when (p.kind) {
         PromptKind.START -> opening(R.string.nav_say_start, R.string.nav_say_start_last, p)
         PromptKind.OFF_ROUTE_NEW -> opening(R.string.nav_say_off, R.string.nav_say_off_last, p)
-        PromptKind.CLOSED_NEW -> s(R.string.nav_say_closed, p.closedSign, p.first?.let { leg(it) } ?: s(R.string.nav_say_destination), then(p.second))
+        PromptKind.CLOSED_NEW -> s(
+            if (p.closedLift) R.string.nav_say_closed else R.string.nav_say_closed_run,
+            p.closedSign, p.first?.let { leg(it) } ?: s(R.string.nav_say_destination), then(p.second),
+        ).replace("  ", " ") // a run without a sign: "מסלול סגור"
         PromptKind.RUN_END_LIFT ->
             if (p.queueMinutes > 0) s(R.string.nav_say_run_end_lift_queue, p.second!!.sign, p.queueMinutes)
             else s(R.string.nav_say_run_end_lift, p.second!!.sign)

@@ -120,6 +120,7 @@ fun AppShell(state: ShellState, prefs: Prefs) {
             )
             Dest.Tabs -> TabsHost(state, prefs)
             Dest.Settings -> SettingsRoute(state, prefs)
+            Dest.Notifications -> NotificationsRoute(state, prefs)
             Dest.PrivacyAgain -> PrivacyScreen(firstRun = false, onBack = { state.back() }, onAccept = {}, onTerms = soon(R.string.privacy_terms))
             Dest.PermissionsAgain -> PermissionsRoute(prefs, firstRun = false, onBack = { state.back() }, onDone = { state.back() })
             Dest.DevRecord -> DevFrame(stringResource(R.string.rec_title), { state.back() }) { RecordScreen() }

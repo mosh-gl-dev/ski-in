@@ -2,7 +2,6 @@ package app.skiin.group
 
 import android.Manifest
 import android.app.ActivityManager
-import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
@@ -12,7 +11,10 @@ import android.os.Build
 import android.os.PowerManager
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
+import app.skiin.Prefs
 import app.skiin.R
+import app.skiin.settings.NoteChannels
+import app.skiin.settings.NoteSwitch
 import app.skiin.ui.MainActivity
 
 /**
@@ -33,19 +35,17 @@ object WalkieNotes {
     /** A tag of its own: the ids of RecNotes and GuideService stay out of the way. */
     private const val TAG = "walkie"
     private const val ID = 1
-    private const val CHANNEL = "group"
+    private val CHANNEL = NoteSwitch.Group.channel
 
     /** The message id the shown notification is about; null when none is shown by this run of the app. */
     private var shownFor: String? = null
 
     private fun manager(c: Context) = c.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
+    /** Android's permission, and the switch "הודעות קבוצה וווקי-טוקי" of the notifications screen (rule 8). */
     private fun allowed(c: Context): Boolean =
-        Build.VERSION.SDK_INT < 33 || ContextCompat.checkSelfPermission(c, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
-
-    private fun channel(c: Context) {
-        manager(c).createNotificationChannel(NotificationChannel(CHANNEL, c.getString(R.string.walkie_note_channel), NotificationManager.IMPORTANCE_DEFAULT))
-    }
+        (Build.VERSION.SDK_INT < 33 || ContextCompat.checkSelfPermission(c, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) &&
+            Prefs(c).note(NoteSwitch.Group)
 
     private fun openGroup(c: Context): PendingIntent = PendingIntent.getActivity(
         c, REQUEST_OPEN_GROUP,
@@ -68,7 +68,7 @@ object WalkieNotes {
     fun show(c: Context, l: LastVoice, alert: Boolean) {
         if (!allowed(c)) return
         try {
-            channel(c)
+            NoteChannels.ensure(c, NoteSwitch.Group)
             val open = openGroup(c)
             // on a lock screen that hides private content: the line without the name
             val public = NotificationCompat.Builder(c, CHANNEL)

@@ -5,6 +5,7 @@ import app.skiin.core.nav.GuideFix
 import app.skiin.core.nav.GuideSnap
 import app.skiin.core.nav.NavGuide
 import app.skiin.core.nav.NavRoute
+import app.skiin.core.nav.Replan
 import app.skiin.core.nav.SiteNet
 import app.skiin.core.nav.VoicePrompt
 
@@ -57,6 +58,10 @@ class GuideUi(
  * One guidance from "התחל ניווט" to the end: joins a [NavGuide] to the clock it lives in and to the voice.
  * It is handed positions and ticks and keeps [ui] current. No Android in it and no threads, so a test can feed
  * it positions; the service calls it from the main thread only.
+ *
+ * A run or lift ahead that closes is looked for at every tick and whenever the site's state changes
+ * ([closuresChanged]); the new route it calls for is planned through [plan], which the service runs on a worker
+ * thread and hands back on the main thread (a test runs it at once). One planning at a time.
  */
 class GuideSession(
     val guide: NavGuide,
@@ -66,6 +71,11 @@ class GuideSession(
     /** Told when a new route replaced the old one. */
     private val onRoute: (NavRoute) -> Unit = {},
     private val publish: (GuideUi) -> Unit = {},
+    /**
+     * Runs the planning `work` (any thread) and then hands its result to `done` on the thread of this session; null
+     * when the planning failed, which only lets the next look ask again.
+     */
+    private val plan: (work: () -> Replan, done: (Replan?) -> Unit) -> Unit = { work, done -> done(work()) },
 ) {
     lateinit var ui: GuideUi
         private set
@@ -75,6 +85,8 @@ class GuideSession(
     private var movedE = Float.NaN
     private var movedN = Float.NaN
     private var route = guide.route
+    /** A new route for a closure is being planned. */
+    private var planning = false
 
     /** Guidance is over: arrived and shown for its time, or nobody moved for [Rules.NAV_IDLE_END_MS]. */
     val ended: Boolean get() = guide.ended(clock()) || clock() - movedMs >= Rules.NAV_IDLE_END_MS
@@ -104,8 +116,30 @@ class GuideSession(
 
     /** The clock moved. False when guidance is over and should be closed. */
     fun tick(): Boolean {
+        checkClosures()
         refresh()
         return !ended
+    }
+
+    /** The site channel brought a new state: a closure ahead is looked for now, not at the next tick. */
+    fun closuresChanged() {
+        checkClosures()
+    }
+
+    /** True while a new route for a closure is being planned (for the tests). */
+    val replanning: Boolean get() = planning
+
+    private fun checkClosures() {
+        if (planning) return
+        val ask = guide.closureAhead(clock()) ?: return
+        planning = true
+        plan({ guide.planClosure(ask) }) { found ->
+            planning = false
+            if (found != null) {
+                speak(guide.closed(clock(), ask, found))
+                refresh()
+            }
+        }
     }
 
     /** "המשך ברמה גבוהה יותר". */

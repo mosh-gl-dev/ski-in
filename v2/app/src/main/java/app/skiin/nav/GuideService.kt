@@ -25,7 +25,9 @@ import app.skiin.core.nav.RouteSim
 import app.skiin.core.sitedoc.SiteDoc
 import app.skiin.group.GroupLine
 import app.skiin.group.GroupRepo
+import app.skiin.site.SiteChannel
 import app.skiin.ui.MainActivity
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -37,6 +39,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /** How the simulated skier behaves; null in [GuideStart.sim] means the real position. */
 enum class SimKind { PLAIN, WRONG_TURN }
@@ -123,6 +126,9 @@ class GuideService : Service() {
     /** Who this service is to the group line while it leads to a friend ([follow]). */
     private val lineHolder = Any()
     private var holdingLine = false
+    /** Who this service is to the site channel while guidance lives ([watchSite]). */
+    private val siteHolder = Any()
+    private var holdingSite = false
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -175,13 +181,33 @@ class GuideService : Service() {
             else SimFeed(RouteSim(start.route, detour = start.sim == SimKind.WRONG_TURN), System.currentTimeMillis()) {
                 NavGuidance.ui.value?.snap?.let { it.notice != null || it.blocked } == true
             }
-        session = GuideSession(guide, feed::nowMs, speaker, start.sim != null, onRoute = feed::follow) { ui ->
-            NavGuidance.set(ui)
-            show(ui)
-        }
+        session = GuideSession(
+            guide, feed::nowMs, speaker, start.sim != null, onRoute = feed::follow,
+            publish = { ui ->
+                NavGuidance.set(ui)
+                show(ui)
+            },
+            // a whole new route for a closure is planned on a worker thread and taken on this one; a guidance that
+            // ended meanwhile (its scope cancelled) never takes it. A planning that fails costs that one new route,
+            // not the guidance (an exception here would end the app with no handler on this scope)
+            plan = { work, done ->
+                mine.launch {
+                    val found = try {
+                        withContext(Dispatchers.Default) { work() }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        Log.w("SkiIn", "closure replan: ${e.javaClass.simpleName}")
+                        null
+                    }
+                    done(found)
+                }
+            },
+        )
         NavGuidance.session = session
         session.start()
         mine.launch { feed.fixes.collect { session.onFix(it) } }
+        watchSite(mine, session, start.doc)
         if (friend != null) follow(mine, session, friend, start.doc)
         mine.launch {
             while (true) {
@@ -214,6 +240,21 @@ class GuideService : Service() {
         }
     }
 
+    /**
+     * The site channel is held for as long as this guidance lives, with the screen off too, so a run or lift that
+     * closes ahead reaches it (spec 04, "רכבל או מסלול גלישה בהמשך שנסגר"); the map and the recording at the site
+     * may hold it as well, and it is one line however many hold it. Every new state is looked at at once; the
+     * session's tick looks again every second, which is what lets a closure settle. A simulated skier is on the
+     * real site too, so the line is held for the simulation as well: a closure set in the admin shows on it.
+     */
+    private fun watchSite(scope: CoroutineScope, session: GuideSession, doc: SiteDoc) {
+        SiteChannel.hold(this, siteHolder, doc.site)
+        holdingSite = true
+        scope.launch {
+            SiteChannel.ui.map { it.state }.distinctUntilChanged().collect { session.closuresChanged() }
+        }
+    }
+
     /** Keeps the lock-screen line current: at once when the leg or the route changes, the arrival time no more than once a minute. */
     private fun show(ui: GuideUi) {
         val text = words.status(ui.snap, clock(ui.snap.arrivalMs))
@@ -232,6 +273,10 @@ class GuideService : Service() {
         if (holdingLine) {
             GroupLine.drop(lineHolder)
             holdingLine = false
+        }
+        if (holdingSite) {
+            SiteChannel.drop(siteHolder)
+            holdingSite = false
         }
         NavGuidance.session = null
         shown = ""; legShown = -1; routeShown = null

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The settings sub-screens (spec 11, "מסכי המשנה של ההגדרות"). The names of three switches are the names of their
+     channels and live with them: note_channel_state, walkie_note_channel, site_note_channel. -->
+<resources>
+    <!-- "התראות": the row without a switch -->
+    <string name="notes_fixed">ההתראה הקבועה של ההקלטה</string>
+    <string name="notes_fixed_sub">חובה כל עוד מקליטים</string>
+    <!-- "התראות": the switches, in the words of the spec's table; each name is also its Android channel's -->
+    <string name="notes_rec_sub">ההקלטה הסתיימה, תזכורת אחרי עצירה</string>
+    <string name="notes_group_sub">הודעה קולית, חבר הצטרף או עזב</string>
+    <string name="notes_maps">מפות</string>
+    <string name="notes_maps_sub">הורדת מפה הסתיימה</string>
+    <string name="notes_partners">עדכוני תוכנית השותפים</string>
+    <string name="notes_partners_sub">תרומה אושרה או נדחתה, מצב ההרשמה</string>
+    <string name="notes_off_in_phone">כבוי בהגדרות המכשיר</string>
+    <string name="notes_blocked">ההתראות חסומות במכשיר</string>
+    <string name="notes_open_settings">פתח הגדרות</string>
+    <!-- not in the spec: the channel of the recording's notifications that have no switch (arrival, stopped,
+         blocked), apart from "מצב ההקלטה" so that blocking that switch's channel cannot hide them -->
+    <string name="note_channel_rec_alerts">הקלטה: הגעה, עצירה וחסימה</string>
+</resources>

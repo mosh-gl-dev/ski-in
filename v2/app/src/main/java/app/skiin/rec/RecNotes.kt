@@ -7,8 +7,11 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import app.skiin.Prefs
 import app.skiin.R
 import app.skiin.core.Rules
+import app.skiin.settings.NoteChannels
+import app.skiin.settings.NoteSwitch
 import app.skiin.ui.MainActivity
 
 /**
@@ -24,17 +27,26 @@ object RecNotes {
     private const val ID_REMINDER = 5
     private const val ID_BLOCKED = 6
 
-    /** The quiet channel of the permanent notification, and the channel "מצב ההקלטה" of all the others. */
+    /**
+     * The quiet channel of the permanent notification; the channel of the switch "מצב ההקלטה" ("ההקלטה הסתיימה" and
+     * the reminder); and one for those without a switch (arrival, stopped, blocked), so that blocking the switch's
+     * channel in the system settings cannot hide them (spec 11: they "אינן ניתנות לכיבוי מכאן").
+     */
     private const val CH_RECORDING = "recording"
-    private const val CH_STATE = "rec_state"
+    private val CH_STATE = NoteSwitch.Rec.channel
+    private const val CH_ALERTS = "rec_alerts"
 
     private fun manager(c: Context) = c.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
     private fun channels(c: Context) {
         val nm = manager(c)
         nm.createNotificationChannel(NotificationChannel(CH_RECORDING, c.getString(R.string.notif_channel), NotificationManager.IMPORTANCE_LOW))
-        nm.createNotificationChannel(NotificationChannel(CH_STATE, c.getString(R.string.note_channel_state), NotificationManager.IMPORTANCE_DEFAULT))
+        nm.createNotificationChannel(NotificationChannel(CH_ALERTS, c.getString(R.string.note_channel_rec_alerts), NotificationManager.IMPORTANCE_DEFAULT))
+        NoteChannels.ensure(c, NoteSwitch.Rec)
     }
+
+    /** The switch "מצב ההקלטה" of the notifications screen (rule 8): off, its two notifications are not posted. */
+    private fun switchOn(c: Context) = Prefs(c).note(NoteSwitch.Rec)
 
     private fun openApp(c: Context): PendingIntent = PendingIntent.getActivity(
         c, 0, Intent(c, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
@@ -50,9 +62,9 @@ object RecNotes {
     private fun resumeAction(c: Context) =
         Notification.Action.Builder(null, c.getString(R.string.resume), service(c, 2, RecordingService.ACTION_RESUME, foreground = true)).build()
 
-    private fun state(c: Context, text: String): Notification.Builder {
+    private fun state(c: Context, text: String, channel: String = CH_ALERTS): Notification.Builder {
         channels(c)
-        return Notification.Builder(c, CH_STATE)
+        return Notification.Builder(c, channel)
             .setSmallIcon(R.drawable.ic_stat_rec)
             .setContentTitle(text)
             .setStyle(Notification.BigTextStyle().setBigContentTitle(text))
@@ -107,7 +119,9 @@ object RecNotes {
     fun hideArrived(c: Context) = hide(c, ID_ARRIVED)
 
     /** "התרחקת מ[שם האתר]. ההקלטה נעצרה, וימי הגלישה נשמרו". */
-    fun ended(c: Context, site: String) = show(c, ID_ENDED, state(c, c.getString(R.string.note_ended, site)).build())
+    fun ended(c: Context, site: String) {
+        if (switchOn(c)) show(c, ID_ENDED, state(c, c.getString(R.string.note_ended, site), CH_STATE).build())
+    }
 
     /** "ההקלטה נעצרה" with "המשך", for [Rules.STOPPED_NOTE_MS]: only after "עצור" of the permanent notification. */
     fun stopped(c: Context) = show(
@@ -116,7 +130,9 @@ object RecNotes {
     )
 
     /** "ההקלטה עדיין עצורה. להמשיך להקליט היום?" with "המשך". */
-    fun reminder(c: Context) = show(c, ID_REMINDER, state(c, c.getString(R.string.note_reminder)).addAction(resumeAction(c)).build())
+    fun reminder(c: Context) {
+        if (switchOn(c)) show(c, ID_REMINDER, state(c, c.getString(R.string.note_reminder), CH_STATE).addAction(resumeAction(c)).build())
+    }
 
     fun hideStopped(c: Context) {
         hide(c, ID_STOPPED)

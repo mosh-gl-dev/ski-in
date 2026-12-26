@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Guidance while skiing: a run or lift ahead closed and a new route replaced the old one (spec 04). -->
+<resources>
+    <!-- The strip over the route map, 30 seconds -->
+    <string name="nav_closed">המסלול השתנה</string>
+    <string name="nav_closed_lift_sub">רכבל %1$s סגור. זה המסלול החדש</string>
+    <string name="nav_closed_run_sub">מסלול %1$s סגור. זה המסלול החדש</string>
+    <!-- The voice prompt when what closed is a run; the lift's is nav_say_closed (spec 04, the prompt table) -->
+    <string name="nav_say_closed_run">מסלול %1$s סגור. מסלול חדש: %2$s. ואז %3$s</string>
+</resources>

@@ -83,7 +83,7 @@ fun NavGoScreen(ui: GuideUi, doc: SiteDoc?, act: NavGoActions, friendNote: Strin
     val snap = ui.snap
     Column(Modifier.fillMaxSize().background(Ink.Bg).verticalScroll(rememberScrollState())) {
         Box(Modifier.fillMaxWidth().height(MAP_HEIGHT + bars.top)) {
-            // a strip ("יצאת מהמסלול", "היעד זז") covers more of the map: the route is framed under it
+            // a strip ("יצאת מהמסלול", "היעד זז", "המסלול השתנה") covers more of the map: the route is framed under it
             val covered = if (snap.notice != null) BAR_HEIGHT + 8.dp else 0.dp
             RouteMap(snap, doc, bars.top + BAR_HEIGHT + 8.dp + covered, Modifier.fillMaxSize())
             Column(Modifier.padding(start = 12.dp, end = 12.dp, top = bars.top + 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -93,6 +93,11 @@ fun NavGoScreen(ui: GuideUi, doc: SiteDoc?, act: NavGoActions, friendNote: Strin
                     // a right-to-left mark first: the friend's name may be in Latin letters
                     GuideNotice.DEST_MOVED -> NoticeStrip(
                         stringResource(R.string.nav_dest_moved), "‏" + stringResource(R.string.nav_dest_moved_sub, snap.route.to.nameHe ?: snap.route.to.name),
+                    )
+                    // "רכבל B2 סגור. זה המסלול החדש"; a run without a sign reads "מסלול סגור"
+                    GuideNotice.CLOSED -> NoticeStrip(
+                        stringResource(R.string.nav_closed),
+                        stringResource(if (snap.closedLift) R.string.nav_closed_lift_sub else R.string.nav_closed_run_sub, snap.closedSign).replace("  ", " "),
                     )
                     null -> Unit
                 }

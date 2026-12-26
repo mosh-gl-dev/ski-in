@@ -20,7 +20,7 @@ enum class PromptKind {
     LIFT_BUSY,
     /** "רכבל [first] נסגר ב-[clockMs]" */
     LIFT_CLOSING,
-    /** "רכבל [closedSign] סגור. מסלול חדש: [first]. ואז [second]" */
+    /** "רכבל [closedSign] סגור. מסלול חדש: [first]. ואז [second]"; for a run "מסלול [closedSign] סגור. ..." */
     CLOSED_NEW,
     /** "הגעת. [destination]" */
     ARRIVED,
@@ -41,12 +41,14 @@ class VoicePrompt(
     val closedSign: String = "",
     /** 1 or 2 for the two prompts before the end of a ski leg, else 0. */
     val stage: Int = 0,
+    /** CLOSED_NEW: what closed is a lift ("רכבל [closedSign] סגור"); false for a run ("מסלול [closedSign] סגור"). */
+    val closedLift: Boolean = true,
 ) {
     companion object {
         fun start(route: NavRoute): VoicePrompt = opening(PromptKind.START, route)
         fun offRouteNew(route: NavRoute): VoicePrompt = opening(PromptKind.OFF_ROUTE_NEW, route)
-        fun closedNew(route: NavRoute, closedSign: String): VoicePrompt =
-            VoicePrompt(PromptKind.CLOSED_NEW, route.legs.getOrNull(0), route.legs.getOrNull(1), route.to, closedSign = closedSign)
+        fun closedNew(route: NavRoute, closedSign: String, closedLift: Boolean = true): VoicePrompt =
+            VoicePrompt(PromptKind.CLOSED_NEW, route.legs.getOrNull(0), route.legs.getOrNull(1), route.to, closedSign = closedSign, closedLift = closedLift)
 
         /** A warning that appeared on a leg not yet done; closing comes before busy. Null when the leg has none. */
         fun warning(leg: Leg): VoicePrompt? = when {

@@ -191,6 +191,12 @@ object Rules {
     const val NAV_PROMPT_LATE_MS = 3_000L
     /** A position this old is no longer where the skier is: it moves the marker and nothing else. */
     const val NAV_FIX_MAX_AGE_MS = 10_000L
+    /**
+     * Not in the spec (04, "רכבל או מסלול גלישה בהמשך שנסגר" gives no delay): a run or lift ahead must stay closed this
+     * long, on the guidance clock, before it replaces the route, so a state that flaps (or yesterday's kept state that a
+     * fresh one replaces a moment later) never re-plans on its own.
+     */
+    const val NAV_CLOSED_SETTLE_MS = 15_000L
 
     // ---- reading a recorded day (core/day). Spec 13-position-cleanup, "טבלת הקבועים של הניקוי", and the
     // run rules of 10-rules-constants. Speeds are thresholds of the computation only and are never shown.
