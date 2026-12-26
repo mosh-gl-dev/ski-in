@@ -115,7 +115,7 @@ fun TabsHost(state: ShellState, prefs: Prefs) {
                 partner = homeData(prefs).partner,
                 act = MoreActions(
                     group = soon(R.string.more_group), avatar = soon(R.string.more_avatar), sites = soon(R.string.more_sites),
-                    planner = soon(R.string.more_planner), editMap = soon(R.string.more_edit), navigate = { state.go(if (NavGuidance.active) Dest.NavGo else Dest.NavPlan) },
+                    planner = soon(R.string.more_planner), editMap = { state.go(Dest.DevMap) }, navigate = { state.go(if (NavGuidance.active) Dest.NavGo else Dest.NavPlan) },
                     transfer = soon(R.string.more_transfer), settings = { state.go(Dest.Settings) },
                     partner = { state.tab = Tab.Partners },
                     devRecord = { state.go(Dest.DevRecord) }, devMap = { state.go(Dest.DevMap) }, devDay = { state.go(Dest.DevDay) },

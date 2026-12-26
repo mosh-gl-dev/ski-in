@@ -4,6 +4,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
 import app.skiin.core.sitedoc.ops.Pt
 import app.skiin.map.edit.EditMic
+import app.skiin.map.edit.EditView
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -151,6 +152,8 @@ fun MapScreen(model: MapModel, route: MapRoute?, routeTitle: String?, act: MapAc
                     if (next != null) model.loaded = next
                 }
             },
+            // "קצת / הרבה" follow the zoom and "שמאלה / ימינה" the camera; the view from above has neither
+            view = { camera.look()?.takeIf { model.view3d }?.let { EditView.fromCamera(it.distanceM, it.headingDeg) } },
         )
     }
 }
