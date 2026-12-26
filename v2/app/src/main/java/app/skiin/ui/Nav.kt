@@ -43,6 +43,8 @@ sealed interface Dest {
     data object DevImport : Dest
     /** "הקבוצה שלי". */
     data object Group : Dest
+    /** "הגלובוס" (spec 11): every ski site of the world. */
+    data object Globe : Dest
     /** A screen of the spec that is not built yet; [title] is its name (a string resource). */
     data class Soon(val title: Int) : Dest
 }

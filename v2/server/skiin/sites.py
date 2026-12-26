@@ -84,7 +84,8 @@ class Catalog:
         if d[:4] != b'SKSC':
             raise ValueError('not a site catalogue: %s' % path)
         ver, n, unit = struct.unpack_from('>BiH', d, 4)
-        if ver != 1:
+        # version 2 adds 8 bytes per site after the outline (km, lifts, low, top), which the server does not need
+        if ver not in (1, 2):
             raise ValueError('unknown catalogue version %d' % ver)
         o, sites = 11, []
         for _ in range(n):
@@ -108,6 +109,8 @@ class Catalog:
                 pts = struct.unpack_from('>%dh' % (2 * m), d, o)
                 o += 4 * m
                 polys.append([(pts[2 * k] * unit, pts[2 * k + 1] * unit) for k in range(m)])
+            if ver >= 2:
+                o += 8
             sites.append(Site(sid, en, he, cc, la / 1e5, lo / 1e5, polys))
         return Catalog(sites)
 

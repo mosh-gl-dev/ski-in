@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "הגלובוס" (spec 11): every ski site of the world, the sites I skied at, and the card of one site. -->
+<resources>
+    <string name="globe_title">הגלובוס</string>
+    <!-- the search field over the globe; the spec's separate "רשימת אתרים" screen does not exist yet -->
+    <string name="globe_search_hint">חיפוש אתר</string>
+    <string name="globe_search_clear">ניקוי החיפוש</string>
+    <string name="globe_search_none">לא נמצא אתר בשם הזה</string>
+    <!-- the chip: only the sites with at least one ski day of mine -->
+    <string name="globe_mine">האתרים שלי</string>
+    <string name="globe_failed">הגלובוס לא נפתח במכשיר הזה</string>
+    <string name="globe_failed_hint">אפשר עדיין לחפש אתר בשורת החיפוש ולפתוח את הכרטיס שלו</string>
+    <!-- the failure's button: opens the search, the screen's "רשימת אתרים" -->
+    <string name="globe_failed_search">חיפוש אתר</string>
+    <string name="globe_close">סגירה</string>
+
+    <!-- the site card -->
+    <string name="globe_here">אתה כאן</string>
+    <string name="globe_km">%1$s ק״מ מסלולים</string>
+    <string name="globe_top">פסגה %1$s מ׳</string>
+    <plurals name="globe_lifts">
+        <item quantity="one">מעלית אחת</item>
+        <item quantity="two">%1$d מעליות</item>
+        <item quantity="many">%1$d מעליות</item>
+        <item quantity="other">%1$d מעליות</item>
+    </plurals>
+    <!-- spec 11: counts ski days (a day with at least one descent) at this site, of every holiday -->
+    <plurals name="globe_days">
+        <item quantity="one">גלשת כאן יום אחד</item>
+        <item quantity="two">גלשת כאן יומיים</item>
+        <item quantity="many">גלשת כאן %1$d ימים</item>
+        <item quantity="other">גלשת כאן %1$d ימים</item>
+    </plurals>
+    <string name="globe_open_map">פתח את המפה</string>
+    <string name="globe_map_on_phone">המפה במכשיר</string>
+    <string name="globe_map_not_ready">המפה של האתר הזה עוד לא מוכנה</string>
+    <string name="globe_site_info">מידע על האתר</string>
+
+    <!-- the card of a group mark that does not come apart even at the closest look -->
+    <plurals name="globe_group_title">
+        <item quantity="one">אתר אחד כאן</item>
+        <item quantity="two">%1$d אתרים כאן</item>
+        <item quantity="many">%1$d אתרים כאן</item>
+        <item quantity="other">%1$d אתרים כאן</item>
+    </plurals>
+</resources>

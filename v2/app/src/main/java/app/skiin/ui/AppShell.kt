@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import app.skiin.Prefs
 import app.skiin.R
 import app.skiin.core.Rules
+import app.skiin.globe.GlobeRoute
 import app.skiin.nav.GuideWatch
 import app.skiin.nav.NavGoRoute
 import app.skiin.nav.NavPickRoute
@@ -134,6 +135,7 @@ fun AppShell(state: ShellState, prefs: Prefs) {
             is Dest.DayLine -> DayLineRoute(state, prefs, dest.date)
             Dest.DevImport -> ImportRoute(state)
             Dest.Group -> GroupRoute(state)
+            Dest.Globe -> GlobeRoute(state)
             is Dest.Soon -> SoonScreen(stringResource(dest.title)) { state.back() }
         }
     }

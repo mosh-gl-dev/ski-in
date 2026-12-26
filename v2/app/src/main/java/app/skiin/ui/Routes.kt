@@ -213,7 +213,7 @@ private fun HomeRoute(state: ShellState, prefs: Prefs, tabs: @Composable () -> U
     }
     val act = HomeActions(
         avatar = soon(R.string.more_avatar), group = { state.go(Dest.Group) }, map = { state.go(Dest.DevMap) },
-        globe = soon(R.string.home_globe), timeline = soon(R.string.today_timeline), holiday = soon(R.string.away_last_holiday),
+        globe = { state.go(Dest.Globe) }, timeline = soon(R.string.today_timeline), holiday = soon(R.string.away_last_holiday),
         planner = soon(R.string.more_planner), sites = soon(R.string.more_sites),
     )
     val here = place.atSite(now)

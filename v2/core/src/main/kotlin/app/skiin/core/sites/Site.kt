@@ -8,6 +8,8 @@ import kotlin.math.sqrt
 /**
  * One ski site of the catalogue: its names, its centre ("נקודת המרכז") and its outline ("גבול האתר").
  * [outline] holds one array per polygon: east, north, east, north... in metres from the centre.
+ * The size fields are what the globe's site card shows ("ק״מ מסלולים", "גובה הפסגה") and how its markers
+ * rank; they are 0 when the catalogue does not know them (a version 1 file, or a site with no data).
  */
 class Site(
     val id: String,
@@ -19,6 +21,14 @@ class Site(
     val lat: Double,
     val lon: Double,
     val outline: List<DoubleArray>,
+    /** Kilometres of piste. */
+    val km: Double = 0.0,
+    /** Number of lifts. */
+    val lifts: Int = 0,
+    /** The lowest point of the site, metres above sea level. */
+    val low: Int = 0,
+    /** The highest point of the site ("גובה הפסגה"), metres above sea level. */
+    val top: Int = 0,
 ) {
     /** The farthest outline point from the centre, metres. */
     val reachM: Double = outline.maxOfOrNull { p -> (0 until p.size / 2).maxOfOrNull { hypot(p[it * 2], p[it * 2 + 1]) } ?: 0.0 } ?: 0.0

@@ -71,7 +71,8 @@ class SiteCatalog(val sites: List<Site>) {
             val magic = ByteArray(4)
             d.readFully(magic)
             require(String(magic, Charsets.US_ASCII) == "SKSC") { "not a site catalogue" }
-            require(d.readUnsignedByte() == 1) { "unknown catalogue version" }
+            val version = d.readUnsignedByte()
+            require(version in 1..2) { "unknown catalogue version" }
             val n = d.readInt()
             require(n in 0..100_000) { "bad site count" }
             val unit = d.readUnsignedShort().toDouble()
@@ -93,7 +94,16 @@ class SiteCatalog(val sites: List<Site>) {
                     val pn = d.readUnsignedByte()
                     DoubleArray(pn * 2) { d.readShort() * unit }
                 }
-                list.add(Site(id, en, he, cc, lat, lon, outline))
+                // version 2 adds the size of the site after the outline; version 1 files leave it at 0
+                if (version >= 2) {
+                    val km = d.readUnsignedShort() / 10.0
+                    val lifts = d.readUnsignedShort()
+                    val low = d.readShort().toInt()
+                    val top = d.readShort().toInt()
+                    list.add(Site(id, en, he, cc, lat, lon, outline, km, lifts, low, top))
+                } else {
+                    list.add(Site(id, en, he, cc, lat, lon, outline))
+                }
             }
             SiteCatalog(list)
         }

@@ -11,7 +11,7 @@ box. The app adds the margin itself ("שטח האתר": the outline and 2 km), s
 
 The file, all numbers big-endian (java.io.DataInputStream), read by core/sites/SiteCatalog.kt:
 
-    "SKSC"  u8 version (1)  i32 number of sites  u16 UNIT_M
+    "SKSC"  u8 version (2)  i32 number of sites  u16 UNIT_M
     per site:
       6 bytes   id (the 12 hex digits of the first app's site id)
       u16 + UTF-8   name in English (or the local name)
@@ -21,6 +21,12 @@ The file, all numbers big-endian (java.io.DataInputStream), read by core/sites/S
       u8        number of outline polygons
       per polygon:  u8 number of points, then per point  i16 east  i16 north,
                     in UNIT_M metres from the centre (flat ground around the centre, EARTH_R_M)
+      u16       piste km times 10, clamped to 65535 ("ק״מ מסלולים" of the globe's site card)
+      u16       number of lifts
+      i16 i16   lowest and highest point of the site, metres ("גובה הפסגה" is the highest)
+    A field the first app's catalogue does not have is written as 0.
+
+Version 1 had no fields after the outline; SiteCatalog.kt still reads it (they stay 0 there).
 """
 import gzip
 import json
@@ -44,6 +50,8 @@ MIN_LIFTS = 2
 SIMPLIFY_M = 150.0
 # Outline coordinates are whole multiples of this, metres.
 UNIT_M = 50
+# The version of the file this script writes.
+VERSION = 2
 # The same radius as Geo.EARTH_R_M in core/sites/Geo.kt.
 EARTH_R_M = 6_371_000.0
 M_PER_DEG = EARTH_R_M * math.pi / 180.0
@@ -185,8 +193,13 @@ def main():
                 buf.append(struct.pack('>hh', x, y))
             n_pts += len(p)
         n_poly += len(polys)
+        km10 = min(65535, max(0, int(round(s.get('k', 0.0) * 10))))
+        lifts = min(65535, max(0, int(s.get('n', 0))))
+        low = max(-32768, min(32767, int(round(s.get('lo', 0)))))
+        top = max(-32768, min(32767, int(round(s.get('hi', 0)))))
+        buf.append(struct.pack('>HHhh', km10, lifts, low, top))
         kept += 1
-    raw = b'SKSC' + struct.pack('>BiH', 1, kept, UNIT_M) + b''.join(buf)
+    raw = b'SKSC' + struct.pack('>BiH', VERSION, kept, UNIT_M) + b''.join(buf)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, 'wb') as fh:
         fh.write(raw)

@@ -122,6 +122,84 @@ class SiteCatalogTest {
     }
 
     @Test
+    fun theAssetKnowsHowBigEverySiteIs() {
+        val s = Places.ischgl
+        assertTrue("${s.km}", s.km > 150.0)
+        assertTrue("${s.lifts}", s.lifts > 30)
+        assertTrue("${s.top}", s.top in 2800..3100)
+        assertTrue("${s.low}", s.low in 1000..1800)
+        // every kept site has piste or lifts (tools/build_site_catalog.py, MIN_KM and MIN_LIFTS)
+        assertTrue(cat.sites.all { it.km >= 1.0 || it.lifts >= 2 })
+    }
+
+    /** A file of one site, written as the tool writes it, with the size fields only from version 2 on. */
+    private fun synthetic(version: Int): ByteArray {
+        val out = java.io.ByteArrayOutputStream()
+        java.io.DataOutputStream(out).use { d ->
+            d.write("SKSC".toByteArray(Charsets.US_ASCII))
+            d.writeByte(version)
+            d.writeInt(1)
+            d.writeShort(50)
+            d.write(byteArrayOf(0x3e, 0x67, 0xd6.toByte(), 0xa4.toByte(), 0x5d, 0x39))
+            for (t in listOf("Testberg", "הר הבדיקה")) {
+                val b = t.toByteArray(Charsets.UTF_8)
+                d.writeShort(b.size)
+                d.write(b)
+            }
+            d.writeByte(2)
+            d.write("ATCH".toByteArray(Charsets.US_ASCII))
+            d.writeInt(4_697_417)
+            d.writeInt(1_032_660)
+            d.writeByte(1)
+            d.writeByte(3)
+            for (v in intArrayOf(-20, -20, 20, -20, 0, 30)) d.writeShort(v)
+            if (version >= 2) {
+                d.writeShort(2395) // 239.5 km
+                d.writeShort(45)
+                d.writeShort(-5) // below sea level, as two Dutch indoor slopes of the data are
+                d.writeShort(2872)
+            }
+        }
+        return out.toByteArray()
+    }
+
+    @Test
+    fun aVersionTwoFileCarriesTheSizeOfEverySite() {
+        val s = SiteCatalog.read(synthetic(2).inputStream()).sites.single()
+        assertEquals("3e67d6a45d39", s.id)
+        assertEquals("הר הבדיקה", s.he)
+        assertEquals(listOf("AT", "CH"), s.countries)
+        assertEquals(46.97417, s.lat, 1e-9)
+        assertEquals(1500.0, s.outline.single()[5], 0.0)
+        assertEquals(239.5, s.km, 1e-9)
+        assertEquals(45, s.lifts)
+        assertEquals(-5, s.low)
+        assertEquals(2872, s.top)
+    }
+
+    @Test
+    fun aVersionOneFileIsStillReadWithoutSizes() {
+        val s = SiteCatalog.read(synthetic(1).inputStream()).sites.single()
+        assertEquals("Testberg", s.en)
+        assertEquals(10.3266, s.lon, 1e-9)
+        assertEquals(-1000.0, s.outline.single()[0], 0.0)
+        assertEquals(0.0, s.km, 0.0)
+        assertEquals(0, s.lifts)
+        assertEquals(0, s.low)
+        assertEquals(0, s.top)
+    }
+
+    @Test
+    fun aFileOfAnUnknownVersionIsRefused() {
+        val bytes = synthetic(2).also { it[4] = 3 }
+        try {
+            SiteCatalog.read(bytes.inputStream())
+            throw AssertionError("read a catalogue of version 3")
+        } catch (_: IllegalArgumentException) {
+        }
+    }
+
+    @Test
     fun aDamagedFileIsRefused() {
         try {
             SiteCatalog.read("nope".toByteArray().inputStream())
