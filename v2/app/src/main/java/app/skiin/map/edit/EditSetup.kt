@@ -2,12 +2,14 @@ package app.skiin.map.edit
 
 import android.content.Context
 import app.skiin.core.sitedoc.SiteDocParser
+import app.skiin.site.MapUpdates
 import app.skiin.core.sitedoc.ops.DocHeights
 import app.skiin.core.sitedoc.ops.DocJson
 import app.skiin.core.sitedoc.ops.DocOps
 import app.skiin.core.sitedoc.ops.DocRules
 import app.skiin.core.sitedoc.ops.HeightsGrid
 import app.skiin.core.sitedoc.ops.JMap
+import app.skiin.core.sitedoc.ops.renderText
 import java.io.File
 import java.io.IOException
 import java.security.MessageDigest
@@ -22,6 +24,12 @@ interface EditFiles {
 
     /** Folder of the personal layers. */
     val personalDir: File
+
+    /**
+     * The map version the server published and the phone kept (app.skiin.site.MapUpdates), which MapStore shows
+     * instead of the asset; null where there is none.
+     */
+    fun publishedDoc(site: String): File? = null
 }
 
 /** The phone: app assets, <external files>/maps (as MapStore), filesDir/edits. Call off the main thread. */
@@ -39,6 +47,8 @@ class AndroidEditFiles(context: Context) : EditFiles {
         File(File(app.getExternalFilesDir(null) ?: app.filesDir, EditConst.MAPS_DIR), EditConst.docFileName(site))
 
     override val personalDir: File get() = File(app.filesDir, EditConst.PERSONAL_DIR)
+
+    override fun publishedDoc(site: String): File = MapUpdates.file(app, site)
 }
 
 /** The edit engine, or why there is none. */
@@ -77,12 +87,16 @@ object EditSetup {
     /** What [base] would read now, as a hash only (cheap enough to poll, as MapStore polls its stamp). */
     fun baseHash(files: EditFiles, site: String): String {
         val f = files.editedDoc(site)
-        return if (f.isFile) try { "f:" + sha1(f.readBytes()) } catch (_: IOException) { "a:" } else "a:"
+        if (f.isFile) return try { "f:" + sha1(f.readBytes()) } catch (_: IOException) { "a:" }
+        val u = files.publishedDoc(site)
+        if (u != null && u.isFile) return try { "u:" + sha1(u.readBytes()) } catch (_: IOException) { "a:" }
+        return "a:"
     }
 
     /**
      * The doc MapStore shows: the edited file when it exists and SiteDocParser reads it, else [lastGood] (MapStore
-     * keeps the last good doc on screen), else the asset. Null when there is no asset either.
+     * keeps the last good doc on screen); else the published map update when it reads (MapStore.published: a newer
+     * version than the asset, the one the server's edit works on); else the asset. Null when there is no asset either.
      */
     fun base(files: EditFiles, site: String, lastGood: BaseDoc?): BaseDoc? {
         val f = files.editedDoc(site)
@@ -94,6 +108,16 @@ object EditSetup {
                 return BaseDoc(DocJson.parseObj(text), "f:" + sha1(bytes))
             } catch (_: Exception) {
                 if (lastGood != null) return lastGood
+            }
+        }
+        files.publishedDoc(site)?.takeIf { it.isFile }?.let { u ->
+            try {
+                val bytes = u.readBytes()
+                val raw = DocJson.parseObj(bytes.toString(Charsets.UTF_8))
+                SiteDocParser.parse(renderText(raw))           // the gate of MapUpdates.shownText + MapStore.builtIn
+                return BaseDoc(raw, "u:" + sha1(bytes))
+            } catch (_: Exception) {
+                // as MapStore.builtIn: an update this build cannot read leaves the shipped map
             }
         }
         val text = files.asset(EditConst.assetDoc(site)) ?: return null

@@ -51,6 +51,7 @@ class EditMicModelTest {
         }
         override fun editedDoc(site: String) = File(File(dir, "ext/maps"), "$site.doc.json")
         override val personalDir: File get() = File(dir, "files/edits")
+        override fun publishedDoc(site: String) = File(File(dir, "files/site-maps"), "$site.doc.json")
     }
 
     @Before
@@ -260,6 +261,31 @@ class EditMicModelTest {
         f.writeText("{ not json", Charsets.UTF_8)
         watch(m)
         assertEquals(2, docs.size)
+    }
+
+    /** A map update from the server (MapUpdates) is the base the edit works on, as MapStore draws it; the asset is the last resort. */
+    @Test
+    fun thePublishedMapIsTheBaseBeforeTheAsset() {
+        val files = Files0()
+        val u = files.publishedDoc(site)
+        u.parentFile!!.mkdirs()
+        val doc = DocJson.parseObj(File(assets, EditConst.assetDoc(site)).readText(Charsets.UTF_8)).toMutableMap()
+        doc["rev"] = 7
+        u.writeText(DocJson.stringify(doc), Charsets.UTF_8)
+        assertTrue(EditSetup.baseHash(files, site).startsWith("u:"))
+        val b = EditSetup.base(files, site, null)!!
+        assertEquals(7L, (b.tree["rev"] as Number).toLong())
+        assertTrue(b.hash.startsWith("u:"))
+
+        // an update this build cannot read: the shipped map
+        u.writeText("{ not json", Charsets.UTF_8)
+        assertEquals("a:", EditSetup.base(files, site, null)!!.hash)
+
+        // a file pushed from the PC still wins over both
+        val f = files.editedDoc(site)
+        f.parentFile!!.mkdirs()
+        f.writeText(File(assets, EditConst.assetDoc(site)).readText(Charsets.UTF_8), Charsets.UTF_8)
+        assertTrue(EditSetup.base(files, site, null)!!.hash.startsWith("f:"))
     }
 
     @Test
