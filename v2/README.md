@@ -72,9 +72,22 @@ farther away; nothing outside the 100 km range is written to disk. The catalogue
 
 ## Editing the map by voice
 
-On the map, the microphone button takes a spoken request (a long press opens a keyboard). Until the server
-exists, the request goes to `tools/ai/edit_harness.py serve` on the PC through `adb reverse tcp:8787 tcp:8787`.
-The suggested changes appear on a card and are kept on the phone only after "אישור".
+On the map, the microphone button takes a spoken request (a long press opens a keyboard). The request goes to
+the server (`POST /v1/edit`, see below). The suggested changes appear on a card and are kept on the phone only
+after "אישור".
+
+## The group, friends on the map, the walkie-talkie
+
+More > "הקבוצה שלי". Everything here talks to the server in `server/` (`server/README.md` has the API). A debug
+build calls `http://127.0.0.1:8080`, so on a test phone run the server on the PC and forward the port:
+
+    cd v2\server
+    python -I -X utf8 server.py --host 127.0.0.1 --port 8080 --data <a folder outside git> --edit dry
+    adb -s <serial> reverse tcp:8080 tcp:8080
+
+Tap a friend whose position is shown for "הראה במפה" and "נווט אל". The walkie-talkie card is at the bottom of the
+screen: hold to talk, slide down to cancel. The positions and messages are sent only while a screen that needs
+them is open; with the screen off they wait for the next version.
 
 ## Recording test
 
