@@ -26,6 +26,9 @@ object EditTransports {
         return if (useHarness(ctx)) EditClient(EditConst.BASE_URL)
         else EditClient(
             baseUrl = Api.base(ctx),
+            // the client's own deadline must cover Api's connect (10 s) + the edit read (Api.EDIT_READ_MS)
+            connectTimeoutMs = 10_000,
+            readTimeoutMs = Api.EDIT_READ_MS,
             transport = ApiTransport(ctx),
             editPath = CoreConst.SERVER_EDIT_PATH,
             submitPath = CoreConst.SERVER_SUBMIT_PATH,
@@ -44,12 +47,13 @@ object EditTransports {
 /** One exchange through [Api.call]: the account's token, Api's base URL; Api's refusals become [EditResult]s. */
 private class ApiTransport(private val ctx: Context) : EditTransport {
     override fun exchange(method: String, path: String, body: String?, readMs: Int): EditClient.Raw = try {
-        val j = Api.call(ctx, method, path, body?.let { JSONObject(it) })
+        // the model can take a while: /v1/edit gets Api's longer read timeout
+        val j = Api.call(ctx, method, path, body?.let { JSONObject(it) }, if (path == CoreConst.SERVER_EDIT_PATH) Api.EDIT_READ_MS else Api.READ_MS)
         EditClient.Raw.Answer(DocJson.parseObj(j.toString()))
     } catch (f: Api.Fail) {
         EditClient.Raw.Failed(
             if (f.status == 0) EditResult.Unreachable(Unreach.NO_SERVER, f.code)
-            else EditResult.HttpError(f.status, f.he.ifBlank { f.code })
+            else EditResult.HttpError(f.status, f.code, f.he)
         )
     } catch (e: SecurityException) {
         EditClient.Raw.Failed(EditResult.Unreachable(Unreach.NO_PERMISSION, e.toString()))

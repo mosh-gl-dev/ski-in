@@ -99,9 +99,9 @@ sealed class EditResult {
     }
 
     /** A non-200 answer, or a 200 whose body is not the expected JSON. */
-    data class HttpError(val code: Int, val body: String) : EditResult() {
+    data class HttpError(val code: Int, val body: String, /** The server's own Hebrew reason, when it sent one. */ val he: String = "") : EditResult() {
         override val messageHe: String
-            get() = when (code) {
+            get() = if (he.isNotBlank()) EditClean.display(he) else when (code) {
                 200 -> EditTexts.BAD_RESPONSE
                 409 -> EditTexts.REV_MISMATCH
                 else -> EditTexts.httpError(code)
