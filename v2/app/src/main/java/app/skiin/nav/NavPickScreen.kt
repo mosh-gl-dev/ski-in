@@ -42,6 +42,7 @@ fun NavPickScreen(title: String, targets: List<NavTarget>, withMe: Boolean, onBa
                     when (kind) {
                         TargetKind.LIFT -> R.string.nav_pick_lifts
                         TargetKind.FOOD -> R.string.nav_pick_food
+                        TargetKind.TOILETS -> R.string.nav_quick_toilets
                         TargetKind.VILLAGE -> R.string.nav_pick_villages
                         TargetKind.PEAK -> R.string.nav_pick_peaks
                         TargetKind.OTHER -> R.string.nav_pick_other

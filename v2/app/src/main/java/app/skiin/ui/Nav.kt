@@ -7,6 +7,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import app.skiin.map.MapModel
 import app.skiin.nav.NavModel
+import app.skiin.nav.Quick
 
 /** Every place the shell can show. A screen never names another screen; it reports a tap and the shell decides. */
 sealed interface Dest {
@@ -26,8 +27,18 @@ sealed interface Dest {
     data object DevDay : Dest
     /** "תכנון מסלול". */
     data object NavPlan : Dest
-    /** The list a start ([start] true) or a destination is picked from. */
-    data class NavPick(val start: Boolean) : Dest
+    /** The list a start ([start] true) or a destination is picked from; with [quick], the list of that quick destination. */
+    data class NavPick(val start: Boolean, val quick: Quick? = null) : Dest
+    /** "הנחיה בזמן גלישה": the running guidance. */
+    data object NavGo : Dest
+    /** "הדמיית ניווט", under More > "פיתוח". */
+    data object NavSim : Dest
+    /** "עמוד חופשה": the holiday whose first ski day is [id] ("2026-12-15"). */
+    data class Trip(val id: String) : Dest
+    /** "ציר זמן של יום": the day [date] ("2026-12-16"). */
+    data class DayLine(val date: String) : Dest
+    /** The import of a recording file of the first app, under More > "פיתוח". */
+    data object DevImport : Dest
     /** A screen of the spec that is not built yet; [title] is its name (a string resource). */
     data class Soon(val title: Int) : Dest
 }

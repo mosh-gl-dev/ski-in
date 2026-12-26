@@ -1,5 +1,12 @@
 package app.skiin.map
 
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalContext
+import app.skiin.core.sitedoc.ops.Pt
+import app.skiin.map.edit.EditMic
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -127,5 +134,20 @@ fun MapScreen(model: MapModel, route: MapRoute?, routeTitle: String?, act: MapAc
                 )
             }
         }
+        // last child: the voice edit covers the map and lets touches through wherever it draws nothing
+        val context = LocalContext.current
+        val scope = rememberCoroutineScope()
+        EditMic(
+            MapModel.SITE,
+            // until the camera reports where it looks, an edit "here" means where I stand, else the middle of the site
+            focus = { me?.let { Pt(it.e, it.n) } ?: doc.bounds.let { b -> Pt((b[0] + b[2]) / 2.0, (b[1] + b[3]) / 2.0) } },
+            me = { me?.let { Pt(it.e, it.n) } },
+            onDoc = { json ->
+                scope.launch {
+                    val next = withContext(Dispatchers.Default) { MapStore(context).folded(json, model.loaded) }
+                    if (next != null) model.loaded = next
+                }
+            },
+        )
     }
 }

@@ -7,9 +7,20 @@
     <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <!-- guidance while skiing speaks with the screen off (nav.GuideService) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <!-- the recording comes back by itself after the phone was restarted (spec 10, rule 6) -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- the voice of guidance: lets the app see the text-to-speech engine of the phone -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
 
     <application
         android:name=".SkiInApp"
@@ -31,6 +42,26 @@
         <service
             android:name=".rec.RecordingService"
             android:exported="false"
-            android:foregroundServiceType="location" />
+            android:foregroundServiceType="location|shortService" />
+
+        <!-- guidance along a planned way: the voice and the lock-screen line, with the screen off -->
+        <service
+            android:name=".nav.GuideService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
+        <!-- the alarms of the recording: the light check, the reminder after a stop by hand -->
+        <receiver
+            android:name=".rec.RecReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".rec.BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>

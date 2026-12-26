@@ -16,6 +16,7 @@ class TerrainLod(private val mesh: TerrainMesh) {
     var count = 0; private set
     var triangles = 0; private set
     private val planes = FloatArray(24)
+    private val near = FloatArray(mesh.chunkCount)
 
     fun select(f: FrameState) {
         extractPlanes(f.vp)
@@ -40,8 +41,16 @@ class TerrainLod(private val mesh: TerrainMesh) {
             val above = max(f.eye[2] - (z0 + z1) / 2f, 0f)
             val squeeze = sqrt(max(above / dist, Map3dRules.LOD_SQUEEZE_MIN))
             while (l < mesh.levels - 1 && mesh.strideOf(l) * mesh.ground.step * pxPerMetre * squeeze < Map3dRules.LOD_MIN_TRIANGLE_PX) l++
-            chunk[count] = c
-            level[count] = l
+            // kept in order, nearest first: what is drawn first hides what is behind it, and the GPU skips the
+            // pixels of the hidden ground (and of the deep skirts) before it has to colour them
+            var at = count
+            while (at > 0 && near[at - 1] > dist) {
+                near[at] = near[at - 1]; chunk[at] = chunk[at - 1]; level[at] = level[at - 1]
+                at--
+            }
+            near[at] = dist
+            chunk[at] = c
+            level[at] = l
             count++
             triangles += mesh.trianglesAt(l)
         }

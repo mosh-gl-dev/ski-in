@@ -22,6 +22,11 @@ class MapLabel(
     val priority: Int,
     /** ARGB of the marker (the grade of a run, amber for food and lifts). */
     val colour: Int,
+    /**
+     * Metres of what the label names (the length of a run or of a lift); 0 for a place. A run number or a lift
+     * name shows only once its line is long enough on the screen to carry it ([Map3dRules.LABEL_MIN_LINE_DP]).
+     */
+    val extentM: Double = 0.0,
 )
 
 /** The labels of a site document: places, lifts (at the bottom station) and run numbers (half way down). */
@@ -61,13 +66,20 @@ object Labels {
             val text = listOfNotNull(l.ref, l.he ?: l.name).joinToString(" ")
             if (text.isBlank()) continue
             // a document built in code may hold a lift or a run without a line; the parser never lets one through
-            val line = l.lines.firstOrNull() ?: continue
-            val x = line.xy[0].toDouble()
-            val y = line.xy[1].toDouble()
+            if (l.lines.isEmpty()) continue
+            // at the bottom station: the lowest end of its sections, whichever way the line was drawn
+            var x = 0.0
+            var y = 0.0
+            var lowest = Float.MAX_VALUE
+            for (line in l.lines) for (end in intArrayOf(0, line.xy.size - 2)) {
+                val h = ground.heightAt(line.xy[end].toDouble(), line.xy[end + 1].toDouble())
+                if (h < lowest) { lowest = h; x = line.xy[end].toDouble(); y = line.xy[end + 1].toDouble() }
+            }
             out.add(
                 MapLabel(
                     text, LabelKind.LIFT, x, y, ground.heightAt(x, y) + Map3dRules.STATION_HEIGHT_M + Map3dRules.LABEL_PLACE_OVER_M,
                     Map3dRules.LABEL_LIFT_MPP, Map3dRules.LABEL_RANK_LIFT, if (l.open) MapColors.LIFT else MapColors.DIM,
+                    l.lines.sumOf { Polyline.length(Polyline.clean(it)) },
                 ),
             )
         }
@@ -80,11 +92,13 @@ object Labels {
                     ref, LabelKind.RUN, mid[0], mid[1], ground.heightAt(mid[0], mid[1]) + Map3dRules.LABEL_RUN_OVER_M,
                     Map3dRules.LABEL_RUN_MPP, Map3dRules.LABEL_RANK_RUN,
                     when (r.grade) {
+                        Grade.GREEN -> MapColors.PISTE_GREEN
                         Grade.BLUE -> MapColors.PISTE_BLUE
                         Grade.RED -> MapColors.PISTE_RED
                         Grade.BLACK -> MapColors.PISTE_BLACK_CORE
                         else -> MapColors.DIM
                     },
+                    Polyline.length(pts),
                 ),
             )
         }
@@ -116,6 +130,11 @@ object Labels {
 class LabelLayout {
     private var taken = FloatArray(4 * 64)
     private var count = 0
+    /** After [lay]: which labels are shown (index into the list), and where the point of each is on the screen (x, y). */
+    var shown = IntArray(64); private set
+    var at = FloatArray(128); private set
+    var shownCount = 0; private set
+    private val p = DoubleArray(3)
 
     fun reset() {
         count = 0
@@ -132,5 +151,60 @@ class LabelLayout {
         taken[o] = left; taken[o + 1] = top; taken[o + 2] = right; taken[o + 3] = bottom
         count++
         return true
+    }
+
+    /**
+     * Lays out [labels] (most important first) for the view of [cam]: a label is shown when its kind shows at
+     * this zoom, its line is long enough on the screen to carry it, no ridge hides its point, and no label
+     * before it stands where it would. [widths] are the text widths in pixels, [density] pixels per dp.
+     * Returns how many are shown; [shown] and [at] say which and where.
+     */
+    fun lay(cam: MapCamera, labels: List<MapLabel>, widths: FloatArray, density: Float): Int {
+        reset()
+        shownCount = 0
+        val gap = Map3dRules.LABEL_GAP_DP * density
+        for (k in labels.indices) {
+            val l = labels[k]
+            if (!cam.project(l.x, l.y, l.z, p)) continue
+            val mpp = cam.metresPerPixel(p[2])
+            if (mpp > l.maxMetresPerPixel) continue
+            if (l.extentM > 0.0 && l.extentM < mpp * Map3dRules.LABEL_MIN_LINE_DP * density) continue
+            val x = p[0].toFloat()
+            val y = p[1].toFloat()
+            if (x < 0f || y < 0f || x > cam.width || y > cam.height) continue
+            if (!cam.sees(l.x, l.y, l.z)) continue
+            val w = widths[k]
+            val free = if (l.kind == LabelKind.RUN) {
+                val r = discRadius(w, density)
+                take(x - r, y - r, x + r, y + r, gap)
+            } else {
+                val dot = Map3dRules.LABEL_DOT_DP * density
+                val bottom = y - dot - Map3dRules.LABEL_STEM_DP * density
+                val half = w / 2 + Map3dRules.LABEL_PLATE_PAD_X_DP * density
+                take(x - half, bottom - plateHeight(l.kind, density), x + half, y + dot, gap)
+            }
+            if (!free) continue
+            if (shownCount == shown.size) { shown = shown.copyOf(shownCount * 2); at = at.copyOf(shownCount * 4) }
+            shown[shownCount] = k
+            at[shownCount * 2] = x; at[shownCount * 2 + 1] = y
+            shownCount++
+        }
+        return shownCount
+    }
+
+    companion object {
+        /** Text size of a kind of label, sp. */
+        fun textSp(kind: LabelKind): Float = when (kind) {
+            LabelKind.VILLAGE, LabelKind.PEAK -> Map3dRules.LABEL_MAJOR_SP
+            LabelKind.LIFT -> Map3dRules.LABEL_LIFT_SP
+            LabelKind.RUN -> Map3dRules.LABEL_RUN_SP
+            else -> Map3dRules.LABEL_MINOR_SP
+        }
+
+        /** Height in pixels of the plate a name of [kind] stands on. */
+        fun plateHeight(kind: LabelKind, density: Float): Float = (textSp(kind) + 2 * Map3dRules.LABEL_PLATE_PAD_Y_DP) * density
+
+        /** Radius in pixels of the disc of a run number whose text is [w] pixels wide. */
+        fun discRadius(w: Float, density: Float): Float = maxOf(Map3dRules.LABEL_DISC_DP * density, w / 2 + 4f * density)
     }
 }

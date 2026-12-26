@@ -24,6 +24,11 @@ import androidx.compose.ui.unit.dp
 import app.skiin.Prefs
 import app.skiin.R
 import app.skiin.core.Rules
+import app.skiin.nav.GuideWatch
+import app.skiin.nav.NavGoRoute
+import app.skiin.nav.NavPickRoute
+import app.skiin.nav.NavPlanRoute
+import app.skiin.nav.NavSimRoute
 import app.skiin.onboard.PermissionsRoute
 import app.skiin.onboard.PrivacyScreen
 import app.skiin.onboard.SplashScreen
@@ -53,6 +58,9 @@ object Boot {
         lastInResortMs > 0 && nowMs - lastInResortMs < Rules.RECENT_RESORT_MS
 }
 
+/** The screens of the first run: while one of them is on top the recording is not told that the app is open. */
+private val firstRun = setOf(Dest.Welcome, Dest.Privacy, Dest.Permissions)
+
 /**
  * The shell of the app: the splash screen while the saved state loads, then whatever [ShellState] says.
  * It is the only place that knows which screen follows which.
@@ -66,6 +74,8 @@ fun AppShell(state: ShellState, prefs: Prefs) {
     BackHandler(enabled = state.depth > 1 || (state.top == Dest.Tabs && state.tab != Tab.Home)) {
         if (!state.back()) state.tab = Tab.Home
     }
+    OpenWatch(onboardDone = state.top != null && state.top !in firstRun && prefs.onboardDone)
+    GuideWatch(state)
     val soon: (Int) -> () -> Unit = { title -> { state.go(Dest.Soon(title)) } }
     // every screen of the stack keeps its scroll position while another covers it, and loses it when it is closed
     val holder = rememberSaveableStateHolder()
@@ -116,7 +126,12 @@ fun AppShell(state: ShellState, prefs: Prefs) {
             Dest.DevMap -> DevFrame(stringResource(R.string.tab_map), { state.back() }) { MountainMapRoute(state) }
             Dest.DevDay -> DayRoute(state)
             Dest.NavPlan -> NavPlanRoute(state)
-            is Dest.NavPick -> NavPickRoute(state, dest.start)
+            is Dest.NavPick -> NavPickRoute(state, dest.start, dest.quick)
+            Dest.NavGo -> NavGoRoute(state)
+            Dest.NavSim -> NavSimRoute(state)
+            is Dest.Trip -> TripRoute(state, dest.id)
+            is Dest.DayLine -> DayLineRoute(state, prefs, dest.date)
+            Dest.DevImport -> ImportRoute(state)
             is Dest.Soon -> SoonScreen(stringResource(dest.title)) { state.back() }
         }
     }

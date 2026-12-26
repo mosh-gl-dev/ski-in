@@ -13,6 +13,7 @@ import app.skiin.core.sitedoc.Heights
 import app.skiin.core.sitedoc.SiteDoc
 import app.skiin.core.sitedoc.SiteDocError
 import app.skiin.core.sitedoc.SiteDocParser
+import app.skiin.map.edit.EditFold
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -51,19 +52,30 @@ class MapStore(context: Context) {
         null
     }
 
-    /** [lastGood] is kept on screen when the edited file cannot be used. */
+    /**
+     * [lastGood] is kept on screen when the edited file cannot be used. The person's own voice edits
+     * (app.skiin.map.edit) are laid over whichever map is read, so a reload never drops them.
+     */
     fun load(site: String, lastGood: SiteDoc?): LoadedMap {
         dir.mkdirs()
         val f = editedFile(site)
-        if (!f.isFile) return LoadedMap(builtIn(site), 0, null)
-        val stamp = f.lastModified()
+        val stamp = if (f.isFile) f.lastModified() else 0L
         return try {
-            LoadedMap(SiteDocParser.parse(f.readText(Charsets.UTF_8)), stamp, null)
+            val text = if (f.isFile) f.readText(Charsets.UTF_8)
+            else app.assets.open("maps/$site.doc.json").use { it.readBytes().toString(Charsets.UTF_8) }
+            LoadedMap(SiteDocParser.parse(EditFold.apply(app, site, text) ?: text), stamp, null)
         } catch (e: SiteDocError) {
             LoadedMap(lastGood ?: builtIn(site), stamp, e.message)
         } catch (e: Exception) {
             LoadedMap(lastGood ?: builtIn(site), stamp, e.toString())
         }
+    }
+
+    /** A map that the voice edit just produced. Null when it cannot be used: the shown map then stays. */
+    fun folded(json: String, shown: LoadedMap?): LoadedMap? = try {
+        LoadedMap(SiteDocParser.parse(json), shown?.editedAtMs ?: 0L, null)
+    } catch (_: Exception) {
+        null
     }
 
     /**

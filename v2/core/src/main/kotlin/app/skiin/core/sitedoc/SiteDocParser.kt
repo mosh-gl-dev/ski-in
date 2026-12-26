@@ -17,6 +17,8 @@ class SiteDocError(message: String) : Exception(message)
  * hand-edited file is reported with the id it sits in, and tolerant about everything else.
  */
 object SiteDocParser {
+    /** props.state of a lift that no longer exists. */
+    private const val STATE_REMOVED = "removed"
     private val idRe = Regex("^(lift|run|seg|place|prop|crowd|u):[a-z0-9-]+(/[a-z0-9.-]+)?$")
 
     fun parse(text: String): SiteDoc {
@@ -43,8 +45,11 @@ object SiteDocParser {
         for ((id, el) in objects) {
             if (!idRe.matches(id)) throw SiteDocError("מזהה לא חוקי: $id")
             val ob = el as? JsonObject ?: throw SiteDocError("$id: חייב להיות אובייקט")
-            if (ob["gone"].bool() == true) continue
+            // an object an edit took away stays in the file under its id, marked; it is not part of the map
+            if (ob["gone"].flag() || ob["deleted"].flag()) continue
             val props = ob["props"] as? JsonObject ?: JsonObject(emptyMap())
+            // a lift that was taken down is not drawn at all; a closed one still is, as closed
+            if (ob.str("kind") == "lift" && props.str("state") == STATE_REMOVED) continue
             val open = (props.str("state") ?: "open") == "open"
             when (val kind = ob.str("kind")) {
                 "run" -> runs.add(
@@ -83,12 +88,13 @@ object SiteDocParser {
     }
 
     private fun grade(id: String, props: JsonObject): Grade = when (val g = props.str("grade")) {
+        "green" -> Grade.GREEN
         "blue" -> Grade.BLUE
         "red" -> Grade.RED
         "black" -> Grade.BLACK
         "link" -> Grade.LINK
         "other", null -> Grade.OTHER
-        else -> throw SiteDocError("$id: דרגה לא מוכרת \"$g\" (blue, red, black, link, other)")
+        else -> throw SiteDocError("$id: דרגה לא מוכרת \"$g\" (green, blue, red, black, link, other)")
     }
 
     private fun children(id: String, ob: JsonObject, field: String): List<Line> {
@@ -124,5 +130,9 @@ object SiteDocParser {
     private fun JsonObject.str(k: String): String? = (this[k] as? JsonPrimitive)?.takeIf { it.isString }?.content
     private fun JsonElement?.dbl(): Double? = (this as? JsonPrimitive)?.takeIf { !it.isString }?.doubleOrNull
     private fun JsonElement?.int(): Int? = (this as? JsonPrimitive)?.takeIf { !it.isString }?.intOrNull
-    private fun JsonElement?.bool(): Boolean? = (this as? JsonPrimitive)?.takeIf { !it.isString }?.booleanOrNull
+    /** A mark on an object: true, or a number that is not zero (the edit operations read the marks the same way). */
+    private fun JsonElement?.flag(): Boolean {
+        val p = (this as? JsonPrimitive)?.takeIf { !it.isString } ?: return false
+        return p.booleanOrNull ?: (p.doubleOrNull?.let { it != 0.0 } ?: false)
+    }
 }

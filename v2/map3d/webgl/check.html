@@ -66,48 +66,78 @@ function draw(P) {
   gl.depthMask(true);
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   gl.disable(gl.CULL_FACE);
+  const fogUniforms = p => { gl.uniform3fv(U(p, 'uEye'), view.eye); gl.uniform4fv(U(p, 'uFog'), view.fog); };
   // sky
   gl.disable(gl.DEPTH_TEST); gl.depthMask(false); gl.disable(gl.BLEND);
-  gl.useProgram(P.sky); gl.uniform2f(U(P.sky, 'uViewport'), view.width, view.height);
+  gl.useProgram(P.sky);
+  gl.uniform3fv(U(P.sky, 'uRight'), view.right); gl.uniform3fv(U(P.sky, 'uUp'), view.up); gl.uniform3fv(U(P.sky, 'uForward'), view.forward);
+  gl.uniform2fv(U(P.sky, 'uTan'), view.tan);
   gl.bindVertexArray(gl.createVertexArray()); gl.drawArrays(gl.TRIANGLES, 0, 3);
   // terrain
   const tv = gl.createVertexArray(); gl.bindVertexArray(tv);
   buffer(gl.ARRAY_BUFFER, bytes(T.grid)); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.UNSIGNED_BYTE, false, 4, 0);
   buffer(gl.ARRAY_BUFFER, f32(T.z)); gl.enableVertexAttribArray(1);
   buffer(gl.ELEMENT_ARRAY_BUFFER, u16(T.idx));
+  gl.activeTexture(gl.TEXTURE1);
+  const noise = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, noise);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, S.noise.side, S.noise.side, 0, gl.RGBA, gl.UNSIGNED_BYTE, bytes(S.noise.rgba));
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+  gl.activeTexture(gl.TEXTURE0);
   const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, T.texW, T.texH, 0, gl.RGBA, gl.FLOAT, f32(T.tex));
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true);
   let p = P.terrain; gl.useProgram(p);
-  gl.uniformMatrix4fv(U(p, 'uVP'), false, view.vp); gl.uniform3fv(U(p, 'uEye'), view.eye); gl.uniform3fv(U(p, 'uSun'), view.sun);
-  gl.uniform4fv(U(p, 'uRegion'), T.region); gl.uniform4fv(U(p, 'uEdge'), T.edge); gl.uniform4fv(U(p, 'uFade'), view.fade);
-  gl.uniform2fv(U(p, 'uHeights'), T.heights); gl.uniform1i(U(p, 'uGround'), 0);
+  gl.uniformMatrix4fv(U(p, 'uVP'), false, view.vp); fogUniforms(p); gl.uniform3fv(U(p, 'uSun'), view.sun);
+  gl.uniform4fv(U(p, 'uRegion'), T.region); gl.uniform4fv(U(p, 'uEdge'), T.edge); gl.uniform4fv(U(p, 'uDetail'), view.detail);
+  gl.uniform2fv(U(p, 'uHeights'), T.heights); gl.uniform1i(U(p, 'uGround'), 0); gl.uniform1i(U(p, 'uNoise'), 1);
   for (const [c, l, x0, y0, skirt] of view.draws) {
     gl.uniform4f(U(p, 'uChunk'), x0, y0, T.step, skirt);
     gl.vertexAttribPointer(1, 1, gl.FLOAT, false, 4, c * T.vertsPerChunk * 4);
     gl.drawElements(gl.TRIANGLES, T.levelCount[l], gl.UNSIGNED_SHORT, T.levelOffset[l] * 2);
   }
   const lineUniforms = (p, last) => {
-    gl.useProgram(p); gl.uniformMatrix4fv(U(p, 'uVP'), false, view.vp); gl.uniform3fv(U(p, 'uEye'), view.eye);
+    gl.useProgram(p); gl.uniformMatrix4fv(U(p, 'uVP'), false, view.vp); fogUniforms(p);
     gl.uniform4f(U(p, 'uView'), view.view[0], view.view[1], view.view[2], last);
   };
   // ribbons
   if (!q.has('noribbons')) {
     gl.bindVertexArray(gl.createVertexArray());
-    buffer(gl.ARRAY_BUFFER, f32(S.ribbons.v)); attribs(S.ribbons.floats, [3, 3, 4, 4]);
+    buffer(gl.ARRAY_BUFFER, f32(S.ribbons.v)); attribs(S.ribbons.floats, [3, 3, 4, 4, 2]);
     const ri = u32(S.ribbons.idx[view.ribbonLevel]); buffer(gl.ELEMENT_ARRAY_BUFFER, ri);
     gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-    lineUniforms(P.ribbon, 0); gl.drawElements(gl.TRIANGLES, ri.length, gl.UNSIGNED_INT, 0);
+    gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(S.offset[0], S.offset[1]);
+    lineUniforms(P.ribbon, view.lighten); gl.uniform3fv(U(P.ribbon, 'uSun'), view.sun);
+    gl.drawElements(gl.TRIANGLES, ri.length, gl.UNSIGNED_INT, 0);
+    gl.disable(gl.POLYGON_OFFSET_FILL);
   }
-  // stations
+  // the lifts, after the runs: stations
   gl.bindVertexArray(gl.createVertexArray());
   const sv = f32(S.stations.v); buffer(gl.ARRAY_BUFFER, sv); attribs(S.stations.floats, [3, 3, 3, 3]);
   gl.depthMask(true); gl.disable(gl.BLEND);
   lineUniforms(P.solid, S.stationGrow); gl.uniform3fv(U(P.solid, 'uSun'), view.sun);
   gl.drawArrays(gl.TRIANGLES, 0, sv.length / S.stations.floats);
-  // cables
+  // what rides them
+  const riders = f32(view.riders);
+  if (riders.length && !q.has('norides')) {
+    gl.bindVertexArray(gl.createVertexArray());
+    buffer(gl.ARRAY_BUFFER, f32(S.rides.v)); attribs(S.rides.floats, [3, 3, 3]);
+    buffer(gl.ARRAY_BUFFER, riders);
+    gl.enableVertexAttribArray(3); gl.vertexAttribDivisor(3, 1); gl.enableVertexAttribArray(4); gl.vertexAttribDivisor(4, 1);
+    p = P.ride; gl.useProgram(p);
+    gl.uniformMatrix4fv(U(p, 'uVP'), false, view.vp); fogUniforms(p); gl.uniform3fv(U(p, 'uSun'), view.sun);
+    const stride = S.rides.instanceFloats * 4;
+    S.rides.modelFirst.forEach((first, m) => {
+      const n = view.rideCount[m]; if (!n) return;
+      gl.vertexAttribPointer(3, 4, gl.FLOAT, false, stride, view.rideFirst[m] * stride);
+      gl.vertexAttribPointer(4, 2, gl.FLOAT, false, stride, view.rideFirst[m] * stride + 16);
+      gl.drawArraysInstanced(gl.TRIANGLES, first, S.rides.modelCount[m], n);
+    });
+  }
+  // cables and pylons
   gl.bindVertexArray(gl.createVertexArray());
   buffer(gl.ARRAY_BUFFER, f32(S.cables.v)); attribs(S.cables.floats, [3, 3, 3, 3]);
   const ci = u32(S.cables.idx); buffer(gl.ELEMENT_ARRAY_BUFFER, ci);
@@ -128,11 +158,14 @@ function draw(P) {
       c.fillStyle = l.c; c.beginPath(); c.arc(l.x, l.y, r, 0, 7); c.fill();
       c.fillStyle = '#fff'; c.fillText(l.t, l.x, l.y + 11 * d * 0.36);
     } else {
-      const major = l.k === 'VILLAGE' || l.k === 'PEAK';
-      c.font = l.k === 'LIFT' ? `bold ${11.5 * d}px sans-serif` : major ? `bold ${14 * d}px sans-serif` : `${12 * d}px sans-serif`;
+      const major = l.k === 'VILLAGE' || l.k === 'PEAK', sp = l.k === 'LIFT' ? 11.5 : major ? 14 : 12;
+      c.shadowBlur = 0;
+      c.font = `${l.k === 'LIFT' || major ? 'bold ' : ''}${sp * d}px sans-serif`;
+      const w = c.measureText(l.t).width + 14 * d, h = (sp + 6) * d, bottom = l.y - 6 * d;
       c.fillStyle = '#0A1120'; c.beginPath(); c.arc(l.x, l.y, 4.2 * d, 0, 7); c.fill();
       c.fillStyle = l.c; c.beginPath(); c.arc(l.x, l.y, 3 * d, 0, 7); c.fill();
-      c.fillStyle = l.k === 'LIFT' ? '#FAB02E' : '#EAF0FA'; c.fillText(l.t, l.x, l.y - 8 * d);
+      c.fillStyle = 'rgba(10,17,32,0.78)'; c.beginPath(); c.roundRect(l.x - w / 2, bottom - h, w, h, h / 2); c.fill();
+      c.fillStyle = l.k === 'LIFT' ? '#FAB02E' : l.k === 'FOOD' ? '#FFB84D' : '#EAF0FA'; c.fillText(l.t, l.x, bottom - 3 * d - sp * d * 0.2);
     }
   }
   document.title = 'drawn ' + view.name;

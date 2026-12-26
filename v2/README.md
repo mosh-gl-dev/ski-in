@@ -58,3 +58,17 @@ one that is opened: the day's numbers, then every lift ride and every counted de
 Open the app, "התחל הקלטה", lock the screen, put the phone in a pocket and move outdoors for 30 minutes.
 The screen then shows, per minute and summed, in how many 5-second windows a usable position arrived, split by
 screen on, screen off and deep doze. The day's file is copied to the PC with `.\tools\rec-pull.ps1 -Serial <id>`.
+
+## Recording that starts and stops by itself
+
+The site catalogue (`app/src/main/assets/sites/sites.bin`: id, names, centre, countries and outline of every site)
+is built on the PC from the first app's catalogue and is never edited by hand:
+
+```
+python -I -X utf8 v2\tools\build_site_catalog.py      # from the repo root; prints the size of the asset
+```
+
+`core/sites` answers "far, in range, at a site" from it and holds the state machine of the recording (spec 10,
+rule 6); `app/rec/RecPlace` runs it on the phone: a light check by alarm every 15 minutes inside the 100 km range
+and every 6 hours outside it, the service started and ended by the state, and the recording back after a restart
+of the phone. No position of a check is saved, and what is saved between two moments holds site ids and times only.

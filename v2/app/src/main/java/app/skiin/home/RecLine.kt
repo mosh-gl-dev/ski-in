@@ -1,5 +1,7 @@
 package app.skiin.home
 
+import app.skiin.core.sites.RecMode
+
 /** What the status strip of a home screen says about the recording (spec 03, "מצבים ותנאים"). */
 enum class RecLine {
     /** Recording now: green, with "עצור". */
@@ -8,6 +10,8 @@ enum class RecLine {
     Stopped,
     /** Far from the resorts and asleep: calm, no button. */
     Far,
+    /** Inside the recording range, before arriving: calm, "בודקת רק אם הגעת לאתר". */
+    Checking,
     /** The phone's location switch is off: a warning that opens Android's location settings. */
     LocationOff,
     /** A permission is missing: a warning that opens the permission checks. */
@@ -16,16 +20,19 @@ enum class RecLine {
 
     companion object {
         /**
-         * Chooses the line. Warnings are shown only on the home screen of a resort, because far from the
-         * resorts nothing is recorded anyway. Until arrival at a resort is detected, "in a resort and not
-         * recording" is shown as stopped, with "המשך" to start.
+         * Chooses the line from the state of the recording ([mode]) and from whether it is running now
+         * ([recording]). Warnings are shown only inside the recording range, because far from the resorts
+         * nothing is recorded anyway. [pretend] is the development switch "כאילו אני באתר": outside a stay it
+         * offers "המשך", which records by hand wherever the phone is.
          */
-        fun of(recording: Boolean, stoppedByUser: Boolean, inResort: Boolean, locationOn: Boolean, missing: Int): RecLine = when {
+        fun of(recording: Boolean, mode: RecMode, pretend: Boolean, locationOn: Boolean, missing: Int): RecLine = when {
             recording -> Recording
-            inResort && !locationOn -> LocationOff
-            inResort && missing > 0 -> PermissionMissing
-            stoppedByUser || inResort -> Stopped
-            else -> Far
+            mode == RecMode.Stopped -> Stopped
+            mode == RecMode.Sleeping && !pretend -> Far
+            !locationOn -> LocationOff
+            missing > 0 -> PermissionMissing
+            pretend && (mode == RecMode.Sleeping || mode == RecMode.Checking) -> Stopped
+            else -> Checking
         }
     }
 }

@@ -199,6 +199,20 @@ class ScreenShots {
         }
         shoot("HomeAway") { HomeAwayScreen(HomePreview.designed.copy(group = null), far, HomeActions(), tabsHome) }
         shoot("HomeAway-empty") { HomeAwayScreen(HomePreview.empty, far, HomeActions(), tabsHome) }
+        // inside the recording range, before arriving at a resort
+        shoot("HomeAway-checking") {
+            HomeAwayScreen(
+                HomePreview.empty,
+                StripState(
+                    StripTone.Calm,
+                    buildAnnotatedString {
+                        withStyle(SpanStyle(color = Ink.Text, fontWeight = FontWeight.Bold)) { append("לא מקליט") }
+                        append(" · בודקת רק אם הגעת לאתר")
+                    },
+                ),
+                HomeActions(), tabsHome,
+            )
+        }
     }
 
     @Test
@@ -289,6 +303,10 @@ class ScreenShots {
         shoot("DevDay-files") { DayScreen(DayView(listOf("2026-12-18.csv", "2026-12-17.csv"), null, false, null, null), {}, {}) }
         shoot("DevDay-none") { DayScreen(DayView(emptyList(), null, false, null, null), {}, {}) }
     }
+
+    /** "הגלישות שלי": the holidays, a holiday, a day's time line, the statistics and the import. See [HistoryShots]. */
+    @Test
+    fun history() = HistoryShots.all { name, height, content -> shoot(name, height, content) }
 
     private companion object {
         /** The height of one picture, dp. At 2x it is 844 pixels, which Paparazzi leaves unshrunk. */

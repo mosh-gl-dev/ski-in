@@ -102,6 +102,21 @@ class MapCamera {
         settle()
     }
 
+    /**
+     * A whole view at once, for scripted views: look at ([e], [n]) from [dist] metres (0: the whole site), tilted
+     * [tiltDeg] degrees from straight down (not a number: what the zoom asks for), heading [headingDeg] by compass.
+     */
+    fun look(e: Double, n: Double, dist: Double, tiltDeg: Double, headingDeg: Double) {
+        targetX = e
+        targetY = n
+        distance = (if (dist > 0.0) dist else maxDistance).coerceIn(Map3dRules.MIN_DISTANCE_M, maxDistance)
+        yaw = wrap(Math.toRadians(headingDeg))
+        tiltBias = if (tiltDeg.isNaN()) 0.0 else Math.toRadians(tiltDeg).coerceIn(TILT_MIN, TILT_MAX) - zoomTilt()
+        anchor = null
+        clampTarget()
+        settle()
+    }
+
     /** Fingers went down or their number changed; ([x], [y]) is their centre in pixels. */
     fun beginGesture(x: Float, y: Float) {
         anchor = pick(x, y)
@@ -310,6 +325,8 @@ class MapCamera {
         FloatArray(16) { viewProj[it].toFloat() },
         floatArrayOf(eye[0].toFloat(), eye[1].toFloat(), eye[2].toFloat()),
         yaw.toFloat(), distance.toFloat(), width, height, (2 * tanHalf / height).toFloat(),
+        tilt.toFloat(), FloatArray(3) { right[it].toFloat() }, FloatArray(3) { up[it].toFloat() }, FloatArray(3) { fwd[it].toFloat() },
+        (tanHalf * width / height).toFloat(), tanHalf.toFloat(),
     )
 
     /** The combined matrix applied to a point: clip x, y, z, w into [out]. For tests of the shaders' arithmetic. */

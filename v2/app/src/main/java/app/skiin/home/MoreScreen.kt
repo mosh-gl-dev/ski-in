@@ -42,6 +42,8 @@ class MoreActions(
     val devRecord: () -> Unit = {},
     val devMap: () -> Unit = {},
     val devDay: () -> Unit = {},
+    val devImport: () -> Unit = {},
+    val devNavSim: () -> Unit = {},
 )
 
 /** The development switches under "פיתוח". They exist only until the real things do. */
@@ -97,6 +99,10 @@ fun MoreScreen(partner: Boolean, act: MoreActions, dev: DevSwitches, tabs: @Comp
             LinkRow(stringResource(R.string.dev_map), act.devMap)
             RowLine()
             LinkRow(stringResource(R.string.dev_day), act.devDay)
+            RowLine()
+            LinkRow(stringResource(R.string.dev_import), act.devImport)
+            RowLine()
+            LinkRow(stringResource(R.string.nav_sim_title), act.devNavSim)
             RowLine()
             SwitchRow(stringResource(R.string.dev_in_resort), dev.inResort, dev.onInResort, sub = stringResource(R.string.dev_in_resort_sub))
             RowLine()

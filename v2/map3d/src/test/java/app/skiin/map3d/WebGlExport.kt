@@ -58,41 +58,44 @@ class WebGlExport {
         Uniforms.region(mesh, v4); sb.append("region: ${arr(v4)}, ")
         Uniforms.edge(ground, v4); sb.append("edge: ${arr(v4)}, ")
         Uniforms.heights(ground, v4); sb.append("heights: ${arr(v4.copyOf(2))}},\n")
+        val noise = Noise()
+        sb.append("noise: {side: ${noise.side}, rgba: \"${Base64.getEncoder().encodeToString(noise.rgba)}\"},\n")
         sb.append("ribbons: {v: \"${b64(lines.ribbons.vertices)}\", floats: ${Ribbons.FLOATS}, idx: [${lines.ribbons.indices.joinToString(",") { "\"${b64(it)}\"" }}]},\n")
+        sb.append("offset: [${Map3dRules.RIBBON_OFFSET_FACTOR}, ${Map3dRules.RIBBON_OFFSET_UNITS}],\n")
         sb.append("cables: {v: \"${b64(lines.lifts.cables)}\", floats: ${Lifts.CABLE_FLOATS}, idx: \"${b64(lines.lifts.cableIndices)}\"},\n")
         sb.append("stations: {v: \"${b64(lines.lifts.stations)}\", floats: ${Lifts.STATION_FLOATS}},\n")
+        val rides = lines.rides
+        sb.append("rides: {v: \"${b64(rides.modelVertices)}\", floats: ${RideModels.FLOATS}, instanceFloats: ${Rides.INSTANCE_FLOATS}, ")
+        sb.append("modelFirst: ${rides.modelFirst.toList()}, modelCount: ${rides.modelCount.toList()}},\n")
         sb.append("density: $density, stationGrow: ${Uniforms.STATION_GROW},\n")
-        sb.append("clear: ${arr(MapColors.SKY_TOP)},\nviews: [\n")
+        sb.append("clear: ${arr(MapColors.HAZE_LOW)},\nviews: [\n")
 
-        val b = doc.bounds
-        val cx = (b[0] + b[2]) / 2.0
-        val cy = (b[1] + b[3]) / 2.0
-        // name, look at e, n, distance (0 = whole site), turn in radians
+        // name, look at e, n, distance (0 = whole site), tilt from straight down (NaN: by the zoom), compass heading
+        val nan = Double.NaN
         val views = if (real != null) listOf(
-            arrayOf("1-whole-site", cx, cy, 0.0, 0.0),
-            arrayOf("2-idalp-mid", -1900.0, 1600.0, 5200.0, 0.0),
-            arrayOf("3-idalp-close-south", -1900.0, 1600.0, 1500.0, 3.3),
-            arrayOf("4-closest", -2071.0, 1593.0, 250.0, 2.2),
-            arrayOf("5-samnaun-side", 2500.0, -2500.0, 3000.0, -1.2),
-            arrayOf("6-village-up", -600.0, 4300.0, 2200.0, 2.9),
-        ) else listOf(arrayOf("1-whole-site", cx, cy, 0.0, 0.0), arrayOf("2-close", 600.0, -100.0, 900.0, 1.0))
-        val p = DoubleArray(3)
+            arrayOf("1-whole-site", 0.0, 0.0, 0.0, nan, 0.0),
+            arrayOf("2-mid", -1500.0, 1200.0, 7000.0, nan, 0.0),
+            arrayOf("3-idalp-close", -1900.0, 1600.0, 1500.0, 66.0, 200.0),
+            arrayOf("4-along-a-lift", -1250.0, 1450.0, 600.0, 72.0, 95.0),
+            arrayOf("5-low-by-a-ridge", -700.0, 300.0, 2200.0, 75.0, 300.0),
+            arrayOf("6-samnaun-side", 2300.0, -200.0, 3600.0, 62.0, 150.0),
+        ) else listOf(arrayOf("1-whole-site", 0.0, 0.0, 0.0, nan, 0.0), arrayOf("2-close", -550.0, -300.0, 900.0, 60.0, 40.0))
         val layout = LabelLayout()
         for (view in views) {
             cam.fit()
-            val dist = view[3] as Double
-            if (dist > 0) cam.lookAt(view[1] as Double, view[2] as Double, dist)
-            cam.beginGesture(540f, 1170f)
-            cam.gesture(540f, 1170f, 1f, (view[4] as Double).toFloat())
-            cam.endGesture()
+            if ((view[3] as Double) > 0) cam.look(view[1] as Double, view[2] as Double, view[3] as Double, view[4] as Double, view[5] as Double)
             val f = cam.frame()
             lod.select(f)
             sb.append("{name: ${js(view[0] as String)}, vp: ${arr(f.vp)}, eye: ${arr(f.eye)}, width: ${f.width}, height: ${f.height}, ")
+            sb.append("right: ${arr(f.right)}, up: ${arr(f.up)}, forward: ${arr(f.forward)}, tan: [${f.tanX}, ${f.tanY}], ")
             Uniforms.sun(f.yaw, v4); sb.append("sun: ${arr(v4.copyOf(3))}, ")
-            Uniforms.fade(f, v4); sb.append("fade: ${arr(v4)}, ")
-            Uniforms.view(density, f, 0f, v4); sb.append("view: ${arr(v4)}, ")
-            sb.append("ribbonLevel: ${lines.ribbons.levelFor(f.distance * f.metresPerPixelAtOne)}, triangles: ${lod.triangles}, ")
+            Uniforms.fog(f, v4); sb.append("fog: ${arr(v4)}, ")
+            Uniforms.detail(f, v4); sb.append("detail: ${arr(v4)}, ")
+            Uniforms.view(density, f, 0f, v4); sb.append("view: ${arr(v4)}, lighten: ${Uniforms.lighten(f)}, ")
+            sb.append("ribbonLevel: ${lines.ribbons.levelFor(f.metresPerPixel)}, triangles: ${lod.triangles}, ")
             sb.append("tilt: ${Math.toDegrees(cam.tilt)}, distance: ${cam.distance}, ")
+            val riders = rides.place(f, 20f)
+            sb.append("riders: \"${b64(rides.instances.copyOf(riders * Rides.INSTANCE_FLOATS))}\", rideFirst: ${rides.first.toList()}, rideCount: ${rides.count.toList()}, ")
             sb.append("draws: [")
             for (k in 0 until lod.count) {
                 val c = lod.chunk[k]
@@ -100,17 +103,14 @@ class WebGlExport {
             }
             sb.append("], labels: [")
             // the label layer as Map3D.kt lays it out, with the text width guessed (no Android Paint on the PC)
-            layout.reset()
-            for (l in lines.labels) {
-                if (!cam.project(l.x, l.y, l.z, p) || cam.metresPerPixel(p[2]) > l.maxMetresPerPixel) continue
-                val x = p[0].toFloat(); val y = p[1].toFloat()
-                if (x < 0 || y < 0 || x > 1080 || y > 2340 || !cam.sees(l.x, l.y, l.z)) continue
-                val w = l.text.length * 7.2f * density
-                val ok = if (l.kind == LabelKind.RUN) layout.take(x - 12 * density, y - 12 * density, x + 12 * density, y + 12 * density, 6 * density)
-                else layout.take(x - w / 2, y - 22 * density, x + w / 2, y + 3 * density, 6 * density)
-                if (ok) sb.append("{t: ${js(l.text)}, k: ${js(l.kind.name)}, x: $x, y: $y, c: ${js("#%06X".format(l.colour and 0xFFFFFF))}},")
+            val widths = FloatArray(lines.labels.size) { lines.labels[it].text.length * 0.6f * LabelLayout.textSp(lines.labels[it].kind) * density }
+            val shown = layout.lay(cam, lines.labels, widths, density)
+            for (i in 0 until shown) {
+                val l = lines.labels[layout.shown[i]]
+                sb.append("{t: ${js(l.text)}, k: ${js(l.kind.name)}, x: ${layout.at[i * 2]}, y: ${layout.at[i * 2 + 1]}, c: ${js("#%06X".format(l.colour and 0xFFFFFF))}},")
             }
             sb.append("]},\n")
+            Fixtures.report("webgl view ${view[0]}: %d terrain triangles in %d chunks, %d riders, %d names, tilt %.0f, %.2f m per pixel".format(lod.triangles, lod.count, riders, shown, Math.toDegrees(cam.tilt), cam.metresPerPixel()))
         }
         sb.append("]};\n")
         File(dir).mkdirs()

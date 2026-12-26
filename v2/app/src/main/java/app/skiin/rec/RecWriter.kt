@@ -38,20 +38,47 @@ class RecWriter(private val dir: File, private val header: (Long) -> String) {
         handler.postDelayed(flusher, Rules.FLUSH_MS)
     }
 
+    /** Lines waiting for [release] or [drop]; null when lines go straight to the file. Touched on the writer thread only. */
+    private var held: ArrayList<Pair<Long, String>>? = null
+
     fun line(timeMs: Long, text: String) {
         handler.post {
-            try {
-                val w = writerFor(timeMs)
-                w.write(text)
-                w.write("\n")
-                dirty = true
-            } catch (t: Throwable) {
-                Log.e("SkiIn", "recording write failed", t)
-            }
+            val h = held
+            if (h != null) h.add(timeMs to text) else write(timeMs, text)
         }
     }
 
-    /** Writes what is buffered and ends the thread. Lines handed in before the call are kept. */
+    /** From now on lines are kept in memory and not written, until [release] or [drop]. */
+    fun hold() {
+        handler.post { if (held == null) held = ArrayList() }
+    }
+
+    /** Writes the lines that were held, in their order, and goes back to writing straight to the file. */
+    fun release() {
+        handler.post {
+            val h = held ?: return@post
+            held = null
+            for ((t, s) in h) write(t, s)
+        }
+    }
+
+    /** Throws the held lines away and goes back to writing straight to the file. */
+    fun drop() {
+        handler.post { held = null }
+    }
+
+    private fun write(timeMs: Long, text: String) {
+        try {
+            val w = writerFor(timeMs)
+            w.write(text)
+            w.write("\n")
+            dirty = true
+        } catch (t: Throwable) {
+            Log.e("SkiIn", "recording write failed", t)
+        }
+    }
+
+    /** Writes what is buffered and ends the thread. Lines handed in before the call are kept; lines still held are not. */
     fun close() {
         handler.post {
             handler.removeCallbacks(flusher)

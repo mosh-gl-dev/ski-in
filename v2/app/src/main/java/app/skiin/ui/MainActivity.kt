@@ -1,5 +1,7 @@
 package app.skiin.ui
 
+import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -11,23 +13,73 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
 import app.skiin.Prefs
+import app.skiin.map3d.Map3dDebug
 
 /** The one activity. It draws behind the system bars and hands the screen to [AppShell]. */
 class MainActivity : ComponentActivity() {
     private val shell: ShellState by viewModels()
+    /** Counts the debug intents that asked for the map, so each one opens it once. */
+    private var debugMapAsked by mutableIntStateOf(0)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge(SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT))
         super.onCreate(savedInstanceState)
         val prefs = Prefs(this)
+        debugIntent(intent)
         setContent {
             SkiInTheme {
+                // a debug intent that asked for the map: opened as soon as the splash screen has routed
+                LaunchedEffect(debugMapAsked, shell.booted) {
+                    if (debugMapAsked > 0 && shell.booted && shell.top != Dest.DevMap) shell.go(Dest.DevMap)
+                }
                 val insets = WindowInsets.systemBars.asPaddingValues()
                 CompositionLocalProvider(LocalBars provides Bars(insets.calculateTopPadding(), insets.calculateBottomPadding())) {
                     AppShell(shell, prefs)
                 }
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        debugIntent(intent)
+    }
+
+    /**
+     * Debug builds only, for scripted views of the 3D map over adb:
+     * `am start --activity-single-top -n <package>/app.skiin.ui.MainActivity --ez map3d true --ef e -1900 --ef n 1600
+     * --ef dist 3000 --ef tilt 60 --ef heading 180 --ez fps true`. e, n are site metres; tilt is degrees from
+     * straight down; heading is the compass direction of view. Without e and n only the map is opened.
+     */
+    private fun debugIntent(intent: Intent?) {
+        if (intent == null || applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE == 0) return
+        if (!intent.getBooleanExtra(EXTRA_MAP3D, false)) return
+        Map3dDebug.fps = intent.getBooleanExtra(EXTRA_FPS, false)
+        Map3dDebug.off = intent.getIntExtra(EXTRA_OFF, 0)
+        if (intent.hasExtra(EXTRA_E) && intent.hasExtra(EXTRA_N)) {
+            Map3dDebug.look = Map3dDebug.Look(
+                intent.getFloatExtra(EXTRA_E, 0f).toDouble(), intent.getFloatExtra(EXTRA_N, 0f).toDouble(),
+                intent.getFloatExtra(EXTRA_DIST, 0f).toDouble(), intent.getFloatExtra(EXTRA_TILT, Float.NaN).toDouble(),
+                intent.getFloatExtra(EXTRA_HEADING, 0f).toDouble(),
+            )
+        }
+        debugMapAsked++
+    }
+
+    private companion object {
+        const val EXTRA_MAP3D = "map3d"
+        const val EXTRA_FPS = "fps"
+        /** `--ei off <mask>`: layers of the 3D map to leave out, see [Map3dDebug.off]. */
+        const val EXTRA_OFF = "off"
+        const val EXTRA_E = "e"
+        const val EXTRA_N = "n"
+        const val EXTRA_DIST = "dist"
+        const val EXTRA_TILT = "tilt"
+        const val EXTRA_HEADING = "heading"
     }
 }

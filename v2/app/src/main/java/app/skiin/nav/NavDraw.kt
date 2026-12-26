@@ -13,6 +13,7 @@ object NavDraw {
     /** The colour of a ski leg of [grade]; a lift leg has no grade. */
     fun colour(grade: Grade?): Color = when (grade) {
         null -> Ink.Lift
+        Grade.GREEN -> Ink.Good
         Grade.BLUE -> Ink.PisteBlue
         Grade.RED -> Ink.PisteRed
         Grade.BLACK -> Ink.PisteBlackCore

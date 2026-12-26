@@ -130,6 +130,55 @@ object Rules {
     /** A position counts for another leg than the current one only when it is this much nearer to it, metres. */
     const val NAV_CLEARLY_NEARER_M = 5f
 
+    // ---- guidance while skiing (core/nav/NavGuide, app/nav)
+
+    /** "משך הפס 'יצאת מהמסלול' ושאר ההודעות על שינוי במסלול הניווט". */
+    const val NAV_NOTICE_MS = 30_000L
+
+    /** "משך מסך 'הגעת'": after it guidance ends by itself. */
+    const val NAV_ARRIVED_SHOW_MS = 10_000L
+
+    /** "אורך מרבי של הנחיית קול". Other apps' music gets its sound back twice this long after a prompt began, should the speech engine never say it ended. */
+    const val NAV_PROMPT_MAX_MS = 5_000L
+
+    /** "מחיקת מסלול פעיל בלי תנועה": guidance ends by itself after this long without moving. */
+    const val NAV_IDLE_END_MS = 3 * 3_600_000L
+
+    /** Not in the spec: the lock-screen line of guidance shows a new arrival time at most this often. */
+    const val NAV_NOTIFICATION_ETA_MS = 60_000L
+
+    /** Not in the spec: guidance looks at the clock this often when no position arrives (notices end, "הגעת" ends). */
+    const val NAV_TICK_MS = 1_000L
+
+    // Not in the spec: the navigation simulation of More > "פיתוח" (core/nav/RouteSim).
+
+    /** The simulated skier lives this many times faster than the clock on the wall. */
+    const val NAV_SIM_SPEEDUP = 20
+
+    /** Seconds the simulated skier stands at the bottom station before a lift moves. */
+    const val NAV_SIM_QUEUE_S = 60
+
+    /** The simulated positions are this far off the line, metres (one standard deviation), with this claimed accuracy. */
+    const val NAV_SIM_NOISE_M = 2f
+    const val NAV_SIM_ACCURACY_M = 5f
+
+    /** The simulated wrong turn: on the first ski leg at least this long, this share of the way down, sideways at this pace, at most this long. */
+    const val NAV_SIM_DETOUR_MIN_LEG_M = 600f
+    const val NAV_SIM_DETOUR_AT = 0.4f
+    const val NAV_SIM_DETOUR_MPS = 3f
+    const val NAV_SIM_DETOUR_MAX_S = 40
+    /** "התחל ניווט" and "סיום הניווט": the heights of the two buttons, in logical pixels (spec 10, navigation). */
+    const val NAV_START_BUTTON_DP = 60
+    const val NAV_END_BUTTON_DP = 56
+    /** The quick destination lists show at most this many places, the nearest in minutes first. */
+    const val NAV_QUICK_SHOWN = 30
+    /** The guidance screen waits this long for guidance that was just asked for before it closes again. */
+    const val NAV_START_WAIT_MS = 3_000L
+    /** A voice prompt that could not begin this long after its moment is not said at all (the opening one is due "בתוך 3 שניות"). */
+    const val NAV_PROMPT_LATE_MS = 3_000L
+    /** A position this old is no longer where the skier is: it moves the marker and nothing else. */
+    const val NAV_FIX_MAX_AGE_MS = 10_000L
+
     // ---- reading a recorded day (core/day). Spec 13-position-cleanup, "טבלת הקבועים של הניקוי", and the
     // run rules of 10-rules-constants. Speeds are thresholds of the computation only and are never shown.
 
@@ -485,4 +534,117 @@ object Rules {
 
     /** Not in the spec: how often an open screen reads the phone's state again (location switch, battery exemption). */
     const val PHONE_STATE_REFRESH_MS = 2_000L
+
+    // ---- "הגלישות שלי": holidays, statistics and the day's time line (core/trips, app.skiin.history, stats, data).
+    // Spec 06-history-stats and the constants table of 10-rules-constants.
+
+    /** "ימים בלי ירידה שמותרים בתוך חופשה": calendar days with no descent between two ski days of one holiday. */
+    const val TRIP_MAX_IDLE_DAYS = 3
+
+    /** "ימים בלי ירידה שסוגרים חופשה": whole calendar days with no descent after the last ski day. */
+    const val TRIP_CLOSE_AFTER_DAYS = 4
+
+    /** "מרחק מרבי בין אתרים באותה חופשה", km from the site of the first day. */
+    const val TRIP_MAX_SITE_KM = 100.0
+
+    /** "תחילת עונה": the month a season starts in, on its first day (1 July). */
+    const val SEASON_START_MONTH = 7
+
+    /** "סף הצגת שלדים בקריאה מהטלפון": a load from the phone that takes longer shows grey skeletons. */
+    const val SKELETON_AFTER_MS = 300L
+
+    /** The height of Everest, metres: the strip "ירדת יותר מ-N פעמים את גובה האוורסט". */
+    const val EVEREST_M = 8_849
+
+    /** The line "מתוכם X ק״מ משוערים לפי המפה" is shown from this many estimated metres. */
+    const val ESTIMATED_SHOWN_FROM_M = 100.0
+
+    /** A rest this long that starts inside the lunch window is "הפסקת צהריים"; the window is minutes of the site's day (11:30 to 14:30). */
+    const val LUNCH_MIN_MS = 30 * 60_000L
+    const val LUNCH_FROM_MIN = 11 * 60 + 30
+    const val LUNCH_TO_MIN = 14 * 60 + 30
+
+    /** The day's time line: the first descents that are always shown, and the shortest row of others that folds. */
+    const val TIMELINE_OPEN_RUNS = 2
+    const val TIMELINE_FOLD_MIN_ROWS = 4
+
+    /** The two middle hours under the day's strip are rounded to this many minutes. */
+    const val STRIP_HOUR_ROUND_MIN = 5
+
+    /** Day names ("היום הראשון") and counts ("שלושה ימים") are written in words up to this number. */
+    const val WORDS_UP_TO = 10
+
+    /** "לפי עונה" shows this many of the last seasons; more scroll sideways. */
+    const val SEASONS_SHOWN = 5
+
+    /**
+     * The version of the cleanup rules a stored day was computed with. Raising it makes every stored day be
+     * computed again from its raw recording on the next start.
+     */
+    const val DAY_RULES_VERSION = 1
+
+    /** Not in the spec: a recording day belongs to a site when its positions are within the site's radius plus this, km. */
+    const val DAY_SITE_MARGIN_KM = 5.0
+
+    /** Not in the spec: how many usable positions of a day are looked at to find its site. */
+    const val DAY_SITE_SAMPLE = 200
+
+    // ---- recording that starts and stops by itself (core/sites, app.skiin.rec). Spec 10-rules-constants:
+    // the glossary, the constants table and rule 6. The range itself is RECORDING_RANGE_KM above.
+
+    /** "שולי שטח האתר": the area of a site is its outline and this much around it, km. */
+    const val SITE_MARGIN_KM = 2
+
+    /** "תוקף באתר": the last good position says "at the site" for this long when the recording is not active. */
+    const val AT_SITE_VALID_MS = 10 * 60_000L
+
+    /** "בדיקת הגעה בתוך טווח ההקלטה": the light check in the background, inside the range. */
+    const val CHECK_IN_RANGE_MS = 15 * 60_000L
+
+    /** "בדיקה גסה מחוץ לטווח ההקלטה": the only check far from the ski sites. The privacy screen shows its hours. */
+    const val CHECK_FAR_MS = 6 * 3_600_000L
+
+    /** "גיל בדיקה גסה שמונע בדיקה נוספת בפתיחת האפליקציה", far from the ski sites. */
+    const val OPEN_CHECK_AFTER_MS = 30 * 60_000L
+
+    /** "השהיה לפני עצירה עצמית מחוץ לטווח": this long outside the anchor's range, without a break. */
+    const val SELF_STOP_AFTER_MS = 10 * 60_000L
+
+    /** "אזורי גידור גאוגרפי רשומים בו-זמנית": the nearest sites that are watched at one time. */
+    const val GEOFENCE_MAX = 100
+
+    /** "חזרת שירות ההקלטה אחרי אתחול": the recording is back this soon after the first unlock. */
+    const val BOOT_RESTART_MS = 60_000L
+
+    /** "משך הצגת ההתראה ההקלטה נעצרה". */
+    const val STOPPED_NOTE_MS = 10 * 60_000L
+
+    /** "שעת התזכורת אחרי עצירה ידנית": 08:00, minutes of the day. */
+    const val STOP_REMINDER_MIN = 8 * 60
+
+    /** "שעות שקט להתראות": 22:00 to 07:00 of the phone's clock, minutes of the day. */
+    const val QUIET_FROM_MIN = 22 * 60
+    const val QUIET_TO_MIN = 7 * 60
+
+    /** Owner decision (privacy screen, step 3): after an arrival the recording starts at the first opening of the app. False starts it at the arrival itself. */
+    const val REC_START_NEEDS_OPEN = true
+
+    /** Not in the spec: a check's position this accurate or better can tell that the phone is in the area of a site, metres. */
+    const val CHECK_SITE_ACCURACY_M = 500f
+
+    /** Not in the spec: a check's position this accurate or better can tell inside or outside the recording range, metres. */
+    const val CHECK_RANGE_ACCURACY_M = 25_000f
+
+    /** Not in the spec: a position moving faster than this (144 km/h: a plane, not a skier or a car) cannot tell a site, m/s. Internal, never shown. */
+    const val SITE_MAX_SPEED_MPS = 40f
+
+    /** Not in the spec: a check uses a position the phone already has when it is this fresh, and gives up waiting for one after the timeout. */
+    const val CHECK_FIX_MAX_AGE_MS = 2 * 60_000L
+    const val CHECK_FIX_TIMEOUT_MS = 20_000L
+
+    /** Not in the spec: inside the range, opening the app runs a check when the last one is older than this. */
+    const val OPEN_CHECK_GAP_MS = 60_000L
+
+    /** Not in the spec: while recording, the place (site, range) is worked out from a usable position this often. */
+    const val REC_PLACE_EVERY_MS = 10_000L
 }

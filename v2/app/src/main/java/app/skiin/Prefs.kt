@@ -103,6 +103,23 @@ class Prefs(context: Context) {
         get() = sp.getString("language", "") ?: ""
         set(v) = sp.edit().putString("language", v).apply()
 
+    // ---- navigation (04-map-navigation)
+
+    /** "הנחיות קול בניווט". */
+    var navVoice: Boolean
+        get() = flag("navVoice", true)
+        set(v) = put("navVoice", v)
+
+    /** The level last chosen on the plan screen, by its name; empty until one was chosen. */
+    var navLevel: String
+        get() = sp.getString("navLevel", "") ?: ""
+        set(v) = sp.edit().putString("navLevel", v).apply()
+
+    /** The place of the map that was marked as the hotel, by its id; empty until one was marked. */
+    var navHotel: String
+        get() = sp.getString("navHotel", "") ?: ""
+        set(v) = sp.edit().putString("navHotel", v).apply()
+
     // ---- recording and place
 
     /** The user stopped the recording by hand; it does not start again by itself. */

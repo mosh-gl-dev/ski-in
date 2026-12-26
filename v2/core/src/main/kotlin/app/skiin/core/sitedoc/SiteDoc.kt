@@ -51,7 +51,8 @@ class Line(val id: String, val xy: IntArray) {
     val size: Int get() = xy.size / 2
 }
 
-enum class Grade { BLUE, RED, BLACK, LINK, OTHER }
+/** How hard a run is. [GREEN] is the easiest (sites that grade in four colours); [LINK] a connector, [OTHER] ungraded. */
+enum class Grade { GREEN, BLUE, RED, BLACK, LINK, OTHER }
 
 class Run(
     val id: String,

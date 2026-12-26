@@ -30,11 +30,15 @@ import app.skiin.home.HomeData
 import app.skiin.home.HomePreview
 import app.skiin.home.HomeResortScreen
 import app.skiin.home.MoreActions
+import app.skiin.nav.NavGuidance
 import app.skiin.home.MoreScreen
 import app.skiin.home.RecLine
 import app.skiin.onboard.Perm
 import app.skiin.onboard.PermAndroid
+import app.skiin.core.sites.RecMode
 import app.skiin.rec.PhoneState
+import app.skiin.rec.PlaceState
+import app.skiin.rec.RecPlace
 import app.skiin.rec.RecState
 import app.skiin.rec.RecordingService
 import app.skiin.settings.RecRow
@@ -75,7 +79,20 @@ private fun rememberLive(): Live {
     return live
 }
 
-/** The made-up group, day and holiday, until the real ones exist (home/PreviewData.kt). */
+/**
+ * Tells the recording that the app is on the screen, and that it left it (spec 10, rule 6: after an arrival the
+ * recording starts at the first opening). Nothing is told before the first run is finished.
+ */
+@Composable
+fun OpenWatch(onboardDone: Boolean) {
+    val context = LocalContext.current
+    LifecycleResumeEffect(onboardDone) {
+        if (onboardDone) RecPlace.opened(context)
+        onPauseOrDispose { RecPlace.closed() }
+    }
+}
+
+/** The made-up group, day and holiday, until the real ones exist (home/PreviewData.kt). The resort's name is real. */
 private fun homeData(prefs: Prefs): HomeData {
     val data = if (prefs.devSampleData) HomePreview.designed else HomePreview.empty
     return if (prefs.lastResortName.isEmpty()) data else data.copy(resort = prefs.lastResortName)
@@ -86,8 +103,11 @@ private fun homeData(prefs: Prefs): HomeData {
 fun TabsHost(state: ShellState, prefs: Prefs) {
     val tabs: @Composable () -> Unit = { TabBar(state.tab) { state.tab = it } }
     val soon: (Int) -> () -> Unit = { title -> { state.go(Dest.Soon(title)) } }
+    HistoryStart()
     when (state.tab) {
         Tab.Home -> HomeRoute(state, prefs, tabs)
+        Tab.Holidays -> HolidaysRoute(state, tabs)
+        Tab.Stats -> StatsRoute(tabs)
         Tab.More -> {
             var inResort by remember { mutableStateOf(prefs.devInResort) }
             var sample by remember { mutableStateOf(prefs.devSampleData) }
@@ -95,10 +115,11 @@ fun TabsHost(state: ShellState, prefs: Prefs) {
                 partner = homeData(prefs).partner,
                 act = MoreActions(
                     group = soon(R.string.more_group), avatar = soon(R.string.more_avatar), sites = soon(R.string.more_sites),
-                    planner = soon(R.string.more_planner), editMap = soon(R.string.more_edit), navigate = { state.go(Dest.NavPlan) },
+                    planner = soon(R.string.more_planner), editMap = soon(R.string.more_edit), navigate = { state.go(if (NavGuidance.active) Dest.NavGo else Dest.NavPlan) },
                     transfer = soon(R.string.more_transfer), settings = { state.go(Dest.Settings) },
                     partner = { state.tab = Tab.Partners },
                     devRecord = { state.go(Dest.DevRecord) }, devMap = { state.go(Dest.DevMap) }, devDay = { state.go(Dest.DevDay) },
+                    devImport = { state.go(Dest.DevImport) }, devNavSim = { state.go(Dest.NavSim) },
                 ),
                 dev = DevSwitches(
                     inResort, sample,
@@ -125,31 +146,34 @@ fun TabsHost(state: ShellState, prefs: Prefs) {
 private fun HomeRoute(state: ShellState, prefs: Prefs, tabs: @Composable () -> Unit) {
     val context = LocalContext.current
     val status by RecState.status.collectAsStateWithLifecycle()
+    remember { RecPlace.publish(context) }
+    val place by PlaceState.status.collectAsStateWithLifecycle()
     val live = rememberLive()
-    var stopped by remember { mutableStateOf(prefs.recStoppedByUser) }
+    val now = System.currentTimeMillis()
+    // "כאילו אני באתר" (More > פיתוח) shows the home screen of a resort wherever the phone is
     val pretend = prefs.devInResort
-    val inResort = pretend || Boot.recentlyInResort(prefs.lastInResortMs, System.currentTimeMillis())
+    val inResort = pretend || Boot.recentlyInResort(place.mem.lastSiteMs, now)
     val missing = Perm.entries.filter { it !in live.granted }
     val soon: (Int) -> () -> Unit = { title -> { state.go(Dest.Soon(title)) } }
 
-    val line = RecLine.of(status.running, stopped, inResort, live.phone.locationOn, missing.size)
+    val line = RecLine.of(status.running, place.mode, pretend, live.phone.locationOn, missing.size)
     val strip = when (line) {
         RecLine.Recording -> StripState(
             StripTone.Recording, AnnotatedString(stringResource(R.string.strip_recording)), stringResource(R.string.stop),
-            onAction = {
-                RecordingService.stop(context)
-                prefs.recStoppedByUser = true
-                stopped = true
-            },
+            onAction = { RecordingService.stop(context) },
         )
         RecLine.Stopped -> StripState(
             StripTone.Warning, AnnotatedString(stringResource(R.string.strip_stopped)), stringResource(R.string.resume),
             onAction = {
-                if (Perm.Fine in live.granted) {
-                    RecordingService.start(context)
-                    prefs.recStoppedByUser = false
-                    stopped = false
-                } else state.go(Dest.PermissionsAgain)
+                // after a stop by hand this is "המשך"; with "כאילו אני באתר" outside a stay it records by hand
+                if (Perm.Fine in live.granted) RecordingService.start(context) else state.go(Dest.PermissionsAgain)
+            },
+        )
+        RecLine.Checking -> StripState(
+            StripTone.Calm,
+            buildAnnotatedString {
+                withStyle(SpanStyle(color = Ink.Text, fontWeight = FontWeight.Bold)) { append(stringResource(R.string.strip_idle_bold)) }
+                append(stringResource(R.string.strip_idle_checking))
             },
         )
         RecLine.Far -> StripState(
@@ -183,8 +207,10 @@ private fun HomeRoute(state: ShellState, prefs: Prefs, tabs: @Composable () -> U
         globe = soon(R.string.home_globe), timeline = soon(R.string.today_timeline), holiday = soon(R.string.away_last_holiday),
         planner = soon(R.string.more_planner), sites = soon(R.string.more_sites),
     )
-    val data = homeData(prefs)
-    if (inResort) HomeResortScreen(data, strip, here = pretend, act = act, tabs = tabs)
+    val here = place.atSite(now)
+    val resort = if (here) place.here else place.last
+    val data = homeData(prefs).let { if (resort.isEmpty()) it else it.copy(resort = resort) }
+    if (inResort) HomeResortScreen(data, strip, here = here || pretend, act = act, tabs = tabs)
     else HomeAwayScreen(data, strip, act, tabs)
 }
 
@@ -193,8 +219,10 @@ private fun HomeRoute(state: ShellState, prefs: Prefs, tabs: @Composable () -> U
 fun SettingsRoute(state: ShellState, prefs: Prefs) {
     val context = LocalContext.current
     val status by RecState.status.collectAsStateWithLifecycle()
+    remember { RecPlace.publish(context) }
+    val place by PlaceState.status.collectAsStateWithLifecycle()
     val live = rememberLive()
-    var stopped by remember { mutableStateOf(prefs.recStoppedByUser) }
+    val stopped = place.mode == RecMode.Stopped
     var values by remember {
         mutableStateOf(
             SettingsValues(
@@ -202,6 +230,7 @@ fun SettingsRoute(state: ShellState, prefs: Prefs) {
                 prefs.hideMe, prefs.walkie, prefs.improveMap, prefs.autoBackup,
                 // only Hebrew texts exist so far, so Hebrew is what is shown until the user picks
                 prefs.language.ifEmpty { "he" },
+                prefs.navVoice,
             ),
         )
     }
@@ -218,6 +247,9 @@ fun SettingsRoute(state: ShellState, prefs: Prefs) {
         prefs.improveMap = v.improveMap
         prefs.autoBackup = v.autoBackup
         prefs.language = v.language
+        prefs.navVoice = v.navVoice
+        // "דגימה מלאה בכל מקום" changes what the recording does at once
+        RecPlace.tick(context, "SETTINGS")
     }
     LifecycleResumeEffect(Unit) {
         // the switch is on only while Android really lets the app show itself over others
@@ -244,18 +276,8 @@ fun SettingsRoute(state: ShellState, prefs: Prefs) {
         SettingsActions(
             back = { state.back() },
             change = { save(it) },
-            stopRec = {
-                RecordingService.stop(context)
-                prefs.recStoppedByUser = true
-                stopped = true
-            },
-            resumeRec = {
-                if (Perm.Fine in live.granted) {
-                    RecordingService.start(context)
-                    prefs.recStoppedByUser = false
-                    stopped = false
-                } else state.go(Dest.PermissionsAgain)
-            },
+            stopRec = { RecordingService.stop(context) },
+            resumeRec = { if (Perm.Fine in live.granted) RecPlace.resume(context) else state.go(Dest.PermissionsAgain) },
             askOverlay = {
                 overlayAsked = true
                 open(context, Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + context.packageName)))

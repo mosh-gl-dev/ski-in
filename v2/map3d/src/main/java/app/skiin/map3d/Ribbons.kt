@@ -10,8 +10,9 @@ import kotlin.math.hypot
  * right edge) whose heights are read from [Ground], so a ribbon follows the slope along and across.
  *
  * A vertex is: centre x, y, z | side x, y, z (what one metre of half width adds; zero for the centre vertex) |
- * across (-1, 0, 1), metres along the line, half width in metres, smallest half width in dp | r, g, b, style.
- * The shader widens a ribbon that would get thinner than its smallest width on screen.
+ * across (-1, 0, 1), metres along the line, half width in metres, smallest half width in dp | r, g, b, style |
+ * the slope of the ground under the centre (dz/dx, dz/dy), by which the shader lights the ribbon like the snow
+ * it lies on. The shader widens a ribbon that would get thinner than its smallest width on screen.
  */
 class Ribbons(doc: SiteDoc, ground: Ground) {
     val vertices: FloatArray
@@ -36,9 +37,10 @@ class Ribbons(doc: SiteDoc, ground: Ground) {
         !r.open -> 0
         r.grade == Grade.OTHER -> 1
         r.grade == Grade.LINK -> 2
-        r.grade == Grade.BLUE -> 3
-        r.grade == Grade.RED -> 4
-        else -> 5
+        r.grade == Grade.GREEN -> 3
+        r.grade == Grade.BLUE -> 4
+        r.grade == Grade.RED -> 5
+        else -> 6
     }
 
     private fun add(v: FloatList, idx: Array<IntList>, p: DoubleArray, run: Run, ground: Ground) {
@@ -47,6 +49,7 @@ class Ribbons(doc: SiteDoc, ground: Ground) {
         val half = if (thin) Map3dRules.LINK_HALF_WIDTH_M else Map3dRules.RUN_HALF_WIDTH_M
         val minDp = if (thin) Map3dRules.LINK_MIN_HALF_DP else Map3dRules.RUN_MIN_HALF_DP
         val colour = when (run.grade) {
+            Grade.GREEN -> MapColors.PISTE_GREEN
             Grade.BLUE -> MapColors.PISTE_BLUE
             Grade.RED -> MapColors.PISTE_RED
             Grade.BLACK -> MapColors.PISTE_BLACK_CORE
@@ -56,7 +59,7 @@ class Ribbons(doc: SiteDoc, ground: Ground) {
             !run.open -> STYLE_CLOSED
             run.grade == Grade.RED -> STYLE_RED
             run.grade == Grade.BLACK -> STYLE_BLACK
-            run.grade == Grade.OTHER -> STYLE_FAINT
+            thin -> STYLE_FAINT
             else -> STYLE_PLAIN
         }
         val first = v.size / FLOATS
@@ -75,12 +78,15 @@ class Ribbons(doc: SiteDoc, ground: Ground) {
             val sx = -ty
             val sy = tx
             val zc = ground.heightAt(x, y) + Map3dRules.RIBBON_LIFT_M
+            val gx = (ground.heightAt(x + SLOPE_REACH_M, y) - ground.heightAt(x - SLOPE_REACH_M, y)) / (2 * SLOPE_REACH_M).toFloat()
+            val gy = (ground.heightAt(x, y + SLOPE_REACH_M) - ground.heightAt(x, y - SLOPE_REACH_M)) / (2 * SLOPE_REACH_M).toFloat()
             for (side in -1..1) {
                 val ze = ground.heightAt(x - side * sx * half, y - side * sy * half) + Map3dRules.RIBBON_LIFT_M
                 v.add(x.toFloat()); v.add(y.toFloat()); v.add(zc)
                 v.add((-side * sx).toFloat()); v.add((-side * sy).toFloat()); v.add(if (side == 0) 0f else (ze - zc) / half)
                 v.add(side.toFloat()); v.add(along.toFloat()); v.add(half); v.add(minDp)
                 v.add(MapColors.r(colour)); v.add(MapColors.g(colour)); v.add(MapColors.b(colour)); v.add(style)
+                v.add(gx); v.add(gy)
             }
         }
         var stride = 1
@@ -113,7 +119,9 @@ class Ribbons(doc: SiteDoc, ground: Ground) {
     }
 
     companion object {
-        const val FLOATS = 14
+        const val FLOATS = 16
+        /** The slope a ribbon is lit by is measured over this many metres to each side of its centre. */
+        private const val SLOPE_REACH_M = 12.0
         const val LEVELS = 3
         const val STYLE_PLAIN = 0f
         /** Red: a white hairline down the middle (the design's double red line), so grade is not colour alone. */
@@ -122,7 +130,7 @@ class Ribbons(doc: SiteDoc, ground: Ground) {
         const val STYLE_BLACK = 2f
         /** Closed: dashed and dim. */
         const val STYLE_CLOSED = 3f
-        /** Ungraded: half transparent. */
+        /** The faint classes, ungraded ski routes and links: thin and half transparent. */
         const val STYLE_FAINT = 4f
     }
 }

@@ -16,7 +16,10 @@ import app.skiin.core.sitedoc.Heights
 import app.skiin.core.sitedoc.SiteDoc
 
 /** What a line of the destination list is. The list is grouped by it, in this order. */
-enum class TargetKind { LIFT, FOOD, VILLAGE, PEAK, OTHER }
+enum class TargetKind { LIFT, FOOD, TOILETS, VILLAGE, PEAK, OTHER }
+
+/** The quick destinations of the plan screen. "חבר" joins them when there are groups. */
+enum class Quick(val kind: TargetKind?) { FOOD(TargetKind.FOOD), LIFT(TargetKind.LIFT), TOILETS(TargetKind.TOILETS), HOTEL(null) }
 
 /** One line of the destination list: a lift (its bottom station) or a place of the map. */
 class NavTarget(
@@ -50,6 +53,7 @@ class NavSite(val doc: SiteDoc, val planner: NavPlanner, val targets: List<NavTa
                 val end = planner.endOf(p)
                 val kind = when (p.kind) {
                     "food" -> TargetKind.FOOD
+                    "toilets", "wc" -> TargetKind.TOILETS
                     "village" -> TargetKind.VILLAGE
                     "peak" -> TargetKind.PEAK
                     else -> TargetKind.OTHER
@@ -71,7 +75,11 @@ class NavModel {
     /** Null: from my position. */
     var from by mutableStateOf<NavTarget?>(null)
     var to by mutableStateOf<NavTarget?>(null)
+    /** The quick destination the current one was picked through; it is the chip that is marked. */
+    var quick by mutableStateOf<Quick?>(null)
     var level by mutableStateOf(Level.UP_TO_RED)
+    /** The level saved from the last time was put into [level]; done once. */
+    var levelRestored = false
     /** The card that is open on the plan screen, by the first of its names. */
     var opened by mutableStateOf(OptionKind.EASIEST)
     /** The route drawn on the map, and the destination it leads to. */
@@ -112,11 +120,21 @@ class NavModel {
         shown = null
     }
 
-    /** Start and destination change places. Only between two chosen points: my position cannot be a destination yet. */
-    fun swap() {
-        val a = from ?: return
+    /**
+     * Start and destination change places. When the start is my position, [mine] is the point it stands at
+     * now: it becomes the destination, a fixed point of the map from then on.
+     */
+    fun swap(mine: NavTarget? = null) {
+        val a = from ?: mine ?: return
         val b = to ?: return
         from = b
         to = a
+        quick = null
+    }
+
+    /** The picked destination; [through] is the quick destination it came from, if any. */
+    fun pickTo(target: NavTarget, through: Quick? = null) {
+        to = target
+        quick = through
     }
 }

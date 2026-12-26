@@ -7,6 +7,14 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
     // renders every screen to a PNG on the PC, without a phone (src/test, ScreenShots)
     id("app.cash.paparazzi") version "1.3.5"
+    // generates the Room database code (app.skiin.data)
+    id("com.google.devtools.ksp") version "2.1.20-2.0.1"
+}
+
+ksp {
+    // the schema of the database of processed days is kept beside the code: app/schemas
+    arg("room.schemaLocation", "$projectDir/schemas")
+    arg("room.incremental", "true")
 }
 
 val buildTime: String = SimpleDateFormat("yyMMdd-HHmm").format(Date())
@@ -59,6 +67,9 @@ dependencies {
     implementation("androidx.compose.foundation:foundation")
     implementation("androidx.compose.material3:material3")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
+    implementation("androidx.room:room-runtime:2.7.2")
+    implementation("androidx.room:room-ktx:2.7.2")
+    ksp("androidx.room:room-compiler:2.7.2")
     testImplementation("junit:junit:4.13.2")
 }
 

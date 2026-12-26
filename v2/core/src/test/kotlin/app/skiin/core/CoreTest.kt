@@ -84,4 +84,29 @@ class CoreTest {
             assertTrue(e.message!!.startsWith("JSON"))
         }
     }
+
+    @Test
+    fun greenRunsAreReadAndDeletedObjectsAndRemovedLiftsAreSkipped() {
+        val line = "[[0,0],[50,50]]"
+        val doc = SiteDocParser.parse(
+            """{"doc":"sitedoc/1","frame":{"origin_ll":[46.9,10.3]},"objects":{
+            "run:1":{"kind":"run","props":{"grade":"green"},"segs":[{"id":"run:1/s01","line":$line}]},
+            "run:2":{"kind":"run","deleted":true,"props":{"grade":"blue"},"segs":[{"id":"run:2/s01","line":$line}]},
+            "seg:x":{"kind":"seg","deleted":true,"props":{"grade":"blue"},"line":$line},
+            "place:a":{"kind":"place","deleted":true,"name":"A","at":[1,1]},
+            "place:b":{"kind":"place","deleted":false,"name":"B","at":[1,1]},
+            "place:c":{"kind":"place","deleted":1,"name":"C","at":[1,1]},
+            "place:d":{"kind":"place","deleted":0,"gone":null,"name":"D","at":[1,1]},
+            "run:3":{"kind":"run","gone":true,"props":{"grade":"no such grade"},"segs":[]},
+            "lift:a":{"kind":"lift","props":{"state":"removed"},"sections":[{"id":"lift:a/1","line":$line}]},
+            "lift:b":{"kind":"lift","props":{"state":"closed"},"sections":[{"id":"lift:b/1","line":$line}]},
+            "lift:c":{"kind":"lift","deleted":true,"sections":[{"id":"lift:c/1","line":$line}]},
+            "lift:d":{"kind":"lift","props":{"state":"open"},"sections":[{"id":"lift:d/1","line":$line}]}}}""",
+        )
+        assertEquals(listOf("run:1"), doc.runs.map { it.id })
+        assertEquals(Grade.GREEN, doc.runs[0].grade)
+        assertEquals(listOf("place:b", "place:d"), doc.places.map { it.id })
+        assertEquals(listOf("lift:b", "lift:d"), doc.lifts.map { it.id })
+        assertEquals(listOf(false, true), doc.lifts.map { it.open })
+    }
 }

@@ -1,0 +1,243 @@
+package app.skiin.nav
+
+import android.annotation.SuppressLint
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.app.Service
+import android.content.Context
+import android.content.Intent
+import android.content.pm.ServiceInfo
+import android.os.Build
+import android.os.IBinder
+import android.os.PowerManager
+import android.util.Log
+import app.skiin.Prefs
+import app.skiin.R
+import app.skiin.core.Rules
+import app.skiin.core.nav.Level
+import app.skiin.core.nav.NavGuide
+import app.skiin.core.nav.NavPlanner
+import app.skiin.core.nav.NavRoute
+import app.skiin.core.nav.OptionKind
+import app.skiin.core.nav.RouteSim
+import app.skiin.core.sitedoc.SiteDoc
+import app.skiin.ui.MainActivity
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
+
+/** How the simulated skier behaves; null in [GuideStart.sim] means the real position. */
+enum class SimKind { PLAIN, WRONG_TURN }
+
+/** What "התחל ניווט" hands over: the site, the open option, and how it was chosen. */
+class GuideStart(
+    val doc: SiteDoc, val planner: NavPlanner, val route: NavRoute, val level: Level, val kind: OptionKind,
+    val sim: SimKind? = null,
+)
+
+/**
+ * The one active guidance of the app, for the screens: they read [ui] and ask through the functions here.
+ * The guidance itself lives in [GuideService], so it goes on with the screen off and the phone in a pocket.
+ */
+object NavGuidance {
+    private val flow = MutableStateFlow<GuideUi?>(null)
+
+    /** Null when there is no guidance. */
+    val ui: StateFlow<GuideUi?> get() = flow
+
+    val active: Boolean get() = flow.value != null
+
+    internal var pending: GuideStart? = null
+    internal var session: GuideSession? = null
+
+    internal fun set(ui: GuideUi?) {
+        flow.value = ui
+    }
+
+    /** Starts guidance along [start]; one that is going on is replaced. Call it while the app is on the screen. */
+    fun start(context: Context, start: GuideStart) {
+        pending = start
+        context.startForegroundService(Intent(context, GuideService::class.java))
+    }
+
+    /** "סיום הניווט". */
+    fun stop(context: Context) {
+        pending = null
+        context.stopService(Intent(context, GuideService::class.java))
+    }
+
+    fun acceptHarder() {
+        session?.acceptHarder()
+    }
+
+    /** The voice control was tapped: on becomes off and off becomes on; when something else keeps it silent, the reason is shown. */
+    fun toggleVoice(prefs: Prefs) {
+        val s = session ?: return
+        if (s.ui.block != null) {
+            s.voiceChanged(showWhy = true)
+            return
+        }
+        prefs.navVoice = !prefs.navVoice
+        s.voiceChanged()
+    }
+
+    fun dismissNote() {
+        session?.dismissNote()
+    }
+}
+
+/**
+ * Guidance while skiing, kept alive with the screen off: a foreground service of its own, with its own line
+ * on the lock screen ("עכשיו: רכבל B2 · ואז: מסלול 11, אדום · הגעה ב-11:54") and the processor kept awake.
+ * It is of the kind "media playback" because what it does in the background is speak; it reads no location
+ * itself. The positions come from the recording through [RecFeed], or from the simulation.
+ */
+class GuideService : Service() {
+    private var scope: CoroutineScope? = null
+    private var voice: NavVoice? = null
+    private var wakeLock: PowerManager.WakeLock? = null
+    private var shown = ""
+    private var shownAtMs = 0L
+    private var legShown = -1
+    private var routeShown: NavRoute? = null
+    private lateinit var words: NavWords
+    private var dest = ""
+
+    override fun onBind(intent: Intent?): IBinder? = null
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (intent?.action == ACTION_STOP) {
+            finish()
+            return START_NOT_STICKY
+        }
+        val start = NavGuidance.pending
+        NavGuidance.pending = null
+        words = NavWords { id, args -> getString(id, *args) }
+        try {
+            val text = getString(R.string.nav_notif_starting)
+            if (Build.VERSION.SDK_INT >= 29) startForeground(NOTIF_ID, notification(text), ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
+            else startForeground(NOTIF_ID, notification(text))
+        } catch (t: Throwable) {
+            Log.e("SkiIn", "cannot start guidance", t)
+            finish()
+            return START_NOT_STICKY
+        }
+        if (start == null) {
+            // restarted by the system without its route: there is nothing to guide along
+            if (NavGuidance.session == null) finish()
+            return START_NOT_STICKY
+        }
+        begin(start)
+        return START_NOT_STICKY
+    }
+
+    @SuppressLint("WakelockTimeout")
+    private fun begin(start: GuideStart) {
+        close()
+        val prefs = Prefs(this)
+        dest = words.place(start.route.to)
+        if (wakeLock == null) {
+            wakeLock = (getSystemService(Context.POWER_SERVICE) as PowerManager).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "skiin:guidance").apply {
+                setReferenceCounted(false)
+                acquire() // released when guidance ends; it ends by itself after NAV_IDLE_END_MS without movement
+            }
+        }
+        val mine = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+        scope = mine
+        lateinit var session: GuideSession
+        val speaker = NavVoice(this, words, { prefs.navVoice }) { if (scope === mine) session.voiceChanged() }
+        voice = speaker
+        val guide = NavGuide(start.planner, start.route, start.level, start.kind)
+        val feed: GuideFeed =
+            if (start.sim == null) RecFeed(start.doc)
+            else SimFeed(RouteSim(start.route, detour = start.sim == SimKind.WRONG_TURN), System.currentTimeMillis()) {
+                NavGuidance.ui.value?.snap?.let { it.notice != null || it.blocked } == true
+            }
+        session = GuideSession(guide, feed::nowMs, speaker, start.sim != null, onRoute = feed::follow) { ui ->
+            NavGuidance.set(ui)
+            show(ui)
+        }
+        NavGuidance.session = session
+        session.start()
+        mine.launch { feed.fixes.collect { session.onFix(it) } }
+        mine.launch {
+            while (true) {
+                delay(Rules.NAV_TICK_MS)
+                if (!session.tick()) {
+                    finish()
+                    break
+                }
+            }
+        }
+    }
+
+    /** Keeps the lock-screen line current: at once when the leg or the route changes, the arrival time no more than once a minute. */
+    private fun show(ui: GuideUi) {
+        val text = words.status(ui.snap, clock(ui.snap.arrivalMs))
+        val changed = ui.snap.current != legShown || ui.snap.route !== routeShown || ui.snap.arrived
+        val now = System.currentTimeMillis()
+        if (text == shown || (!changed && now - shownAtMs < Rules.NAV_NOTIFICATION_ETA_MS)) return
+        shown = text; shownAtMs = now; legShown = ui.snap.current; routeShown = ui.snap.route
+        (getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).notify(NOTIF_ID, notification(text))
+    }
+
+    private fun close() {
+        scope?.cancel()
+        scope = null
+        voice?.close()
+        voice = null
+        NavGuidance.session = null
+        shown = ""; legShown = -1; routeShown = null
+    }
+
+    private fun finish() {
+        close()
+        NavGuidance.set(null)
+        try { wakeLock?.release() } catch (_: Throwable) {}
+        wakeLock = null
+        if (Build.VERSION.SDK_INT >= 24) stopForeground(STOP_FOREGROUND_REMOVE)
+        stopSelf()
+    }
+
+    override fun onDestroy() {
+        finish()
+        super.onDestroy()
+    }
+
+    private fun notification(text: String): Notification {
+        val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        nm.createNotificationChannel(NotificationChannel(CHANNEL, getString(R.string.nav_notif_channel), NotificationManager.IMPORTANCE_LOW))
+        val open = PendingIntent.getActivity(
+            this, 2, Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        val stop = PendingIntent.getService(
+            this, 3, Intent(this, GuideService::class.java).setAction(ACTION_STOP),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        return Notification.Builder(this, CHANNEL)
+            .setSmallIcon(R.drawable.ic_stat_rec)
+            .setContentTitle(if (dest.isEmpty()) getString(R.string.more_nav) else getString(R.string.nav_notif_to, dest))
+            .setContentText(text)
+            .setStyle(Notification.BigTextStyle().bigText(text))
+            .setContentIntent(open)
+            .setOngoing(true)
+            .setOnlyAlertOnce(true)
+            .setVisibility(Notification.VISIBILITY_PUBLIC)
+            .addAction(Notification.Action.Builder(null, getString(R.string.nav_end), stop).build())
+            .build()
+    }
+
+    private companion object {
+        const val CHANNEL = "guidance"
+        const val NOTIF_ID = 2
+        const val ACTION_STOP = "app.skiin.nav.STOP"
+    }
+}

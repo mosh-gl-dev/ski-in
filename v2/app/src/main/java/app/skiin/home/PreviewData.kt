@@ -4,6 +4,7 @@ import app.skiin.ui.FaceColors
 import app.skiin.ui.Ink
 
 // PREVIEW DATA. Everything in this file is made up.
+// Whether the phone is at a resort, which one, and what the recording does are real now (rec/PlaceState).
 // The group, today's figures, the last holiday and the downloaded maps are not built yet. Until they are,
 // the home screens, "עוד" and the settings get them from here: [HomePreview.empty] is what a real user has today
 // (no group, no ski day, no holiday), and [HomePreview.designed] is the sample of the design canvas, used by the
@@ -48,7 +49,7 @@ data class HomeData(
 )
 
 object HomePreview {
-    /** The only map the app ships today. */
+    /** Shown only while no real resort is known (the switch "כאילו אני באתר" on a phone that was never at one): the only map the app ships today. */
     private const val RESORT = "אישגל"
 
     /** What is true today: nothing of the above exists yet, so every screen shows its designed empty state. */

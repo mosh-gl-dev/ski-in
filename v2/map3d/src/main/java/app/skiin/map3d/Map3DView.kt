@@ -46,6 +46,7 @@ class Map3DView(context: Context) : GLSurfaceView(context) {
     private var fitPending = false
     /** A place asked for through [centreOn] before there was ground to look at: e, n, distance (NaN = as it is). */
     private var lookPending: DoubleArray? = null
+    private var debugLook: Map3dDebug.Look? = null
 
     // gesture baseline
     private var lastSpan = 0f
@@ -61,12 +62,25 @@ class Map3DView(context: Context) : GLSurfaceView(context) {
         preserveEGLContextOnPause = true
         setRenderer(renderer)
         renderMode = RENDERMODE_WHEN_DIRTY
+        // chairs and cabins move by themselves: while some are in view each frame asks for the next
+        renderer.onMoving = { requestRender() }
     }
 
     /** Milliseconds of CPU the last frame took, and the triangles and terrain chunks it drew. For a bench display. */
     val lastFrameMs: Float get() = renderer.lastFrameMs
     val lastTriangles: Int get() = renderer.lastTriangles
     val lastChunks: Int get() = renderer.lastChunks
+    val lastRiders: Int get() = renderer.lastRiders
+
+    /**
+     * True draws frame after frame and measures: [fps] frames shown per second and [frameMs] the milliseconds
+     * spent drawing one.
+     */
+    var measuring: Boolean
+        get() = renderer.measuring
+        set(v) { renderer.measuring = v; requestRender() }
+    val fps: Float get() = renderer.fps
+    val frameMs: Float get() = renderer.frameMs
 
     /**
      * Shows [doc] on [heights]. A new document on the same heights rebuilds only the lines (the quick edit loop);
@@ -96,6 +110,8 @@ class Map3DView(context: Context) : GLSurfaceView(context) {
                     if (fitPending) { fitPending = false; camera.fit() }
                     lookPending?.let { camera.lookAt(it[0], it[1], if (it[2].isNaN()) camera.distance else it[2]) }
                     lookPending = null
+                    debugLook?.let { camera.look(it.e, it.n, it.distanceM, it.tiltDeg, it.headingDeg) }
+                    debugLook = null
                     // not queueEvent: while the view is off its window there is no GL thread to run it
                     if (mesh != null) renderer.setTerrain(mesh)
                     renderer.setLines(lines)
@@ -124,6 +140,16 @@ class Map3DView(context: Context) : GLSurfaceView(context) {
             return
         }
         camera.lookAt(e, n, distance ?: camera.distance)
+        changed()
+    }
+
+    /** A scripted view ([Map3dDebug.look]); kept until there is ground to look at. */
+    fun look(l: Map3dDebug.Look) {
+        lookPending = null
+        debugLook = l
+        if (!camera.hasGround) return
+        debugLook = null
+        camera.look(l.e, l.n, l.distanceM, l.tiltDeg, l.headingDeg)
         changed()
     }
 

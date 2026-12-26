@@ -3,13 +3,15 @@ package app.skiin.map3d
 import app.skiin.core.sitedoc.SiteDoc
 
 /**
- * Everything that is rebuilt when the site document changes: the run ribbons, the lifts and the labels.
+ * Everything that is rebuilt when the site document changes: the run ribbons, the lifts, their riders and the labels.
  * Built off the main thread from the document and the ground; the terrain itself is not part of it, so an
  * edit of the JSON never rebuilds the mountain.
  */
 class SceneLines(val doc: SiteDoc, ground: Ground) {
     val ribbons = Ribbons(doc, ground)
     val lifts = Lifts(doc, ground)
+    /** What moves on the lifts. Used by the thread that draws, and only by it. */
+    val rides = Rides(lifts.lines)
     /** Most important first. */
     val labels: List<MapLabel> = Labels.of(doc, ground).sortedByDescending { it.priority }
 }

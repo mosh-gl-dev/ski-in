@@ -82,7 +82,7 @@ class LinesTest {
             val sideLen = Math.hypot(r.vertices[k * f + 3].toDouble(), r.vertices[k * f + 4].toDouble())
             assertEquals(if (across == 0f) 0.0 else 1.0, sideLen, 1e-4)
         }
-        assertEquals(setOf(Ribbons.STYLE_PLAIN, Ribbons.STYLE_RED, Ribbons.STYLE_BLACK, Ribbons.STYLE_CLOSED), styles)
+        assertEquals(setOf(Ribbons.STYLE_PLAIN, Ribbons.STYLE_RED, Ribbons.STYLE_BLACK, Ribbons.STYLE_CLOSED, Ribbons.STYLE_FAINT), styles)
         // far away the coarser levels are used
         assertEquals(0, r.levelFor(1f))
         assertEquals(1, r.levelFor(5f))
@@ -107,18 +107,256 @@ class LinesTest {
         val l = Lifts(doc, ground)
         assertTrue(l.cables.all { it.isFinite() } && l.stations.all { it.isFinite() })
         assertEquals(0, l.cables.size % (Lifts.CABLE_FLOATS * 4))
-        val stationVertices = 5 * 6 // a roof and four walls, two triangles each
-        assertEquals(0, l.stations.size % (Lifts.STATION_FLOATS * stationVertices))
+        assertEquals(0, l.stations.size % (Lifts.STATION_FLOATS * Lifts.STATION_VERTICES))
         assertEquals(l.cables.size / Lifts.CABLE_FLOATS / 4 * 6, l.cableIndices.size)
-        assertEquals(doc.lifts.sumOf { it.lines.size } * 2, l.stations.size / (Lifts.STATION_FLOATS * stationVertices))
-        var low = Float.MAX_VALUE; var high = 0f
-        for (line in l.samples) for (k in 0 until line.size / 3) {
-            val over = line[k * 3 + 2] - ground.heightAt(line[k * 3].toDouble(), line[k * 3 + 1].toDouble())
+        val sections = doc.lifts.sumOf { it.lines.size }
+        assertEquals(sections * 2, l.stations.size / (Lifts.STATION_FLOATS * Lifts.STATION_VERTICES))
+        assertEquals(sections, l.lines.size)
+        var low = Float.MAX_VALUE; var high = 0f; var lowMid = Float.MAX_VALUE; var lowHanging = Float.MAX_VALUE
+        for (line in l.lines) for (k in 0 until line.size) {
+            val over = line.xyz[k * 3 + 2] - ground.heightAt(line.xyz[k * 3].toDouble(), line.xyz[k * 3 + 1].toDouble())
             low = minOf(low, over); high = maxOf(high, over)
+            val fromEnd = minOf(line.along[k], line.length - line.along[k])
+            if (line.kind.low) assertEquals(line.kind.clearM, over, 0.05f)
+            else {
+                lowHanging = minOf(lowHanging, over)
+                // past the span next to a station (no span is longer than the distance between pylons) a hanging
+                // cable keeps the whole height of its kind over the ground; a line of one span from where it has climbed to it
+                val whole = if (line.kind.pylonEveryM > 0f) fromEnd > line.kind.pylonEveryM
+                else fromEnd * Map3dRules.STATION_CLIMB + Map3dRules.STATION_CABLE_M >= line.kind.clearM
+                if (whole) lowMid = minOf(lowMid, over - line.kind.clearM)
+            }
         }
-        Fixtures.report("$name lifts: %d cable and pylon segments, %d stations, cables %.1f..%.1f m over the ground".format(l.cableIndices.size / 6, l.stations.size / (Lifts.STATION_FLOATS * stationVertices), low, high))
-        // never lower than a drag lift's height over the ground
-        assertTrue("$name cable $low m over the ground", low >= Map3dRules.CABLE_LOW_HEIGHT_M - 0.01f)
+        val tall = pylonHeights(l, ground)
+        Fixtures.report(
+            "$name lifts: %d cable, pylon and arm segments, %d pylons (tallest %.1f m, half of them under %.1f m), %d stations, cables %.1f..%.1f m over the ground".format(
+                l.cableIndices.size / 6, l.pylons, tall.max(), tall.sorted()[tall.size / 2],
+                l.stations.size / (Lifts.STATION_FLOATS * Lifts.STATION_VERTICES), low, high,
+            ),
+        )
+        // never under the ground, and never lower than the kind allows between the stations
+        assertTrue("$name cable $low m over the ground", low >= Map3dRules.CARPET_HEIGHT_M - 0.05f)
+        assertTrue("$name hanging cable $lowHanging m over the ground", lowHanging >= Map3dRules.STATION_SPAN_CLEAR_M - 0.05f)
+        assertTrue("$name cable ${lowMid} m under its least height", lowMid >= -0.05f)
+        assertEquals(l.pylons, tall.size)
+        assertTrue(l.pylons > 0)
+    }
+
+    /** Height over the ground of the top of every pylon: the vertical segments among the cables. */
+    private fun pylonHeights(l: Lifts, ground: Ground): List<Float> {
+        val out = ArrayList<Float>()
+        var k = 0
+        while (k < l.cables.size) {
+            if (l.cables[k] == l.cables[k + 3] && l.cables[k + 1] == l.cables[k + 4]) {
+                out.add(l.cables[k + 5] - ground.heightAt(l.cables[k].toDouble(), l.cables[k + 1].toDouble()))
+            }
+            k += Lifts.CABLE_FLOATS * 4
+        }
+        return out
+    }
+
+    /**
+     * A chairlift across a valley 1,250 m deep: the cable goes down into it and up again on pylons no taller than
+     * its kind may have, instead of crossing from rim to rim. (Before the review it crossed, on pylons as tall as
+     * the valley is deep; on Ischgl chairlifts stood on pylons of 45 to 75 m and trams on pylons of 200 to 350 m.)
+     */
+    @Test fun aCableGoesDownIntoAValleyOnPylonsThatCanBeBuilt() {
+        val valley = Fixtures.heights { x, _ -> 100 + x * x / 5000 }
+        val line = app.skiin.core.sitedoc.Line("l", intArrayOf(-2500, 0, 2500, 0))
+        for (kind in listOf(LiftKind.CHAIR, LiftKind.GONDOLA, LiftKind.BIG, LiftKind.TRAM)) {
+            val doc = SiteDoc(
+                "x", "x", "", "", 1, 47.0, 10.0, 3.0, emptyList(),
+                listOf(app.skiin.core.sitedoc.Lift("lift:x", "X", null, null, kind.name.lowercase(), 4, true, listOf(line))), emptyList(), emptyMap(),
+            )
+            val ground = Ground.around(valley, doc.bounds)
+            val l = Lifts(doc, ground)
+            val cable = l.lines.single()
+            val tall = pylonHeights(l, ground)
+            assertTrue(tall.isNotEmpty())
+            // a tram's spans are 900 m long and sag by tens of metres: its pylons grow by what that takes, and no more
+            val sagRoom = if (kind == LiftKind.TRAM) kind.sag * kind.pylonEveryM * 2 else 0.5f
+            assertTrue("$kind pylon ${tall.max()} m", tall.max() <= kind.clearM * Map3dRules.PYLON_MAX_SHARE + sagRoom)
+            assertTrue("$kind pylon ${tall.min()} m", tall.min() >= kind.clearM - 0.05f)
+            // in plain numbers, whatever the rules say: nothing like the 1,250 m from the rims down to the valley floor
+            assertTrue("$kind pylon ${tall.max()} m", tall.max() < 130f)
+            for (k in 0 until cable.size) {
+                val over = cable.xyz[k * 3 + 2] - cable.groundZ[k]
+                val fromEnd = minOf(cable.along[k], cable.length - cable.along[k])
+                assertTrue("$kind cable $over m over the ground", over >= Map3dRules.STATION_SPAN_CLEAR_M - 0.05f)
+                if (fromEnd > kind.pylonEveryM) assertTrue("$kind cable $over m over the ground at $fromEnd m", over >= kind.clearM - 0.05f)
+            }
+        }
+    }
+
+    /** Close to a long lift whose cabins are far apart there are moments with no cabin in the picture: the map must go on drawing. */
+    @Test fun theMapKeepsMovingWhileALiftIsInViewAlthoughNoCabinIs() {
+        val line = app.skiin.core.sitedoc.Line("l", intArrayOf(-2500, 0, 2500, 0))
+        val doc = SiteDoc(
+            "x", "x", "", "", 1, 47.0, 10.0, 3.0, emptyList(),
+            listOf(app.skiin.core.sitedoc.Lift("lift:x", "X", null, null, "big", 24, true, listOf(line))), emptyList(), emptyMap(),
+        )
+        val ground = Ground.around(Fixtures.heights { x, _ -> 500 + x / 10 }, doc.bounds)
+        val rides = SceneLines(doc, ground).rides
+        val cam = MapCamera()
+        cam.setViewport(1080, 2340)
+        cam.setGround(ground, doc.bounds)
+        cam.look(0.0, 0.0, Map3dRules.MIN_DISTANCE_M, 0.0, 0.0)
+        var empty = 0; var full = 0
+        for (half in 0 until 120) {
+            val n = rides.place(cam.frame(), half * 0.5f)
+            if (n == 0) empty++ else full++
+            assertTrue("at ${half * 0.5f} s", rides.moving)
+        }
+        assertTrue("$empty moments without a cabin, $full with one", empty > 0 && full > 0)
+        // from far away nothing is shown, and nothing asks for another frame
+        cam.fit()
+        cam.look(0.0, 0.0, 0.0, 0.0, 0.0)
+        if (cam.metresPerPixel() > Map3dRules.RIDE_HIDE_MPP * 1.5) {
+            assertEquals(0, rides.place(cam.frame(), 3f))
+            assertFalse(rides.moving)
+        }
+    }
+
+    @Test fun aSpanSagsAndItsPylonsReachTheCable() {
+        val ground = Ground.around(Fixtures.hills, Fixtures.toyDoc.bounds)
+        val l = Lifts(Fixtures.toyDoc, ground)
+        val chair = l.lines.first { it.kind == LiftKind.BUBBLE }
+        assertEquals(Map3dRules.CHAIR_GAUGE_M, chair.gauge, 0f)
+        // between two supports the cable is lower than the straight line between them
+        var sagging = 0
+        for (k in 1 until chair.size - 1) {
+            val chord = (chair.xyz[(k - 1) * 3 + 2] + chair.xyz[(k + 1) * 3 + 2]) / 2
+            if (chair.xyz[k * 3 + 2] < chord - 0.01f) sagging++
+        }
+        assertTrue("$sagging of ${chair.size} samples sag", sagging > chair.size / 2)
+        // the point half way along is on the line, and its direction has unit length
+        val p = FloatArray(6)
+        chair.at(chair.length / 2, p)
+        assertEquals(1.0, Math.hypot(p[3].toDouble(), p[4].toDouble()), 1e-4)
+        assertTrue(p[2] - p[5] >= Map3dRules.CHAIR_CLEAR_M - 0.05f)
+        // pylon segments: vertical, from under the ground to the height of the cable
+        val f = Lifts.CABLE_FLOATS
+        var pylons = 0
+        var k = 0
+        while (k < l.cables.size) {
+            val vertical = l.cables[k] == l.cables[k + 3] && l.cables[k + 1] == l.cables[k + 4]
+            if (vertical) {
+                pylons++
+                val g = ground.heightAt(l.cables[k].toDouble(), l.cables[k + 1].toDouble())
+                assertTrue(l.cables[k + 2] < g && l.cables[k + 5] > g + Map3dRules.DRAG_HEIGHT_M - 0.1f)
+            }
+            k += f * 4
+        }
+        assertEquals(l.pylons, pylons)
+    }
+
+    @Test fun whatRidesEachLift() {
+        val ground = Ground.around(Fixtures.hills, Fixtures.toyDoc.bounds)
+        val lines = SceneLines(Fixtures.toyDoc, ground)
+        val rides = lines.rides
+        val cam = MapCamera()
+        cam.setViewport(1080, 2340)
+        cam.setGround(ground, Fixtures.toyDoc.bounds)
+        // from far away nothing is big enough to show
+        cam.fit()
+        assertTrue(cam.metresPerPixel() > Map3dRules.RIDE_HIDE_MPP)
+        assertEquals(0, rides.place(cam.frame(), 10f))
+        // close to the middle of the chairlift: chairs, each on one of the two cables
+        cam.look(-550.0, -300.0, 1500.0, 60.0, 40.0)
+        val n = rides.place(cam.frame(), 10f)
+        assertTrue("$n riders", n in 2..Map3dRules.RIDE_MAX)
+        assertEquals(n, rides.count.sum())
+        val chair = lines.lifts.lines.first { it.kind == LiftKind.BUBBLE }
+        val at = FloatArray(Rides.INSTANCE_FLOATS * n) { rides.instances[it] }
+        assertTrue(at.all { it.isFinite() })
+        for (k in 0 until n) {
+            val o = k * Rides.INSTANCE_FLOATS
+            assertEquals(1.0, Math.hypot(at[o + 4].toDouble(), at[o + 5].toDouble()), 1e-3)
+            assertTrue(at[o + 3] > 0f && at[o + 3] <= Map3dRules.RIDE_MAX_GROW)
+            assertTrue(at[o + 2] >= ground.heightAt(at[o].toDouble(), at[o + 1].toDouble()))
+        }
+        assertTrue(rides.moving)
+        // a chair hangs on one of the two cables: half the gauge to the side of the middle of the line, on the
+        // left of the line when it travels along it and on the right when it comes back
+        val ux = 2900.0 / Math.hypot(2900.0, 2600.0)
+        val uy = 2600.0 / Math.hypot(2900.0, 2600.0)
+        var along = 0; var back = 0
+        for (k in 0 until n) {
+            val o = k * Rides.INSTANCE_FLOATS
+            if (at[o + 2] - ground.heightAt(at[o].toDouble(), at[o + 1].toDouble()) < Map3dRules.DRAG_HEIGHT_M) continue // a skier on the drag lift
+            val left = (at[o] + 2000.0) * -uy + (at[o + 1] + 1600.0) * ux
+            val forward = at[o + 4] * ux + at[o + 5] * uy
+            assertEquals(1.0, Math.abs(forward), 1e-3)
+            assertEquals(Map3dRules.CHAIR_GAUGE_M / 2.0 * Math.signum(forward), left, 0.05)
+            if (forward > 0) along++ else back++
+        }
+        assertTrue("$along chairs going up, $back coming down", along > 0 && back > 0)
+        // they move
+        rides.place(cam.frame(), 11f)
+        assertTrue((0 until n * Rides.INSTANCE_FLOATS).any { rides.instances[it] != at[it] })
+        // a closed lift is a cable and pylons: nothing rides it
+        val closed = SiteDoc(
+            "x", "x", "", "", 1, 47.0, 10.0, 3.0, emptyList(),
+            Fixtures.toyDoc.lifts.map { app.skiin.core.sitedoc.Lift(it.id, it.ref, it.name, it.he, it.liftKind, it.seats, false, it.lines) },
+            emptyList(), emptyMap(),
+        )
+        val still = SceneLines(closed, ground)
+        assertTrue(still.lifts.cableIndices.isNotEmpty())
+        assertEquals(0, still.rides.place(cam.frame(), 10f))
+        assertFalse(still.rides.moving)
+        assertEquals(chair.size, still.lifts.lines.first { it.kind == LiftKind.BUBBLE }.size)
+    }
+
+    @Test fun rideModelsByKindAndSeats() {
+        val f = RideModels.FLOATS
+        val two = RideModels.chair(2, bubble = false, loaded = true, plain = false)
+        val eight = RideModels.chair(8, bubble = false, loaded = true, plain = false)
+        fun wide(m: FloatArray) = (0 until m.size / f).maxOf { m[it * f + 1] } - (0 until m.size / f).minOf { m[it * f + 1] }
+        assertTrue(wide(eight) > wide(two) * 2.5f)
+        assertTrue(eight.size > RideModels.chair(8, bubble = false, loaded = false, plain = false).size)
+        assertTrue(RideModels.chair(6, bubble = true, loaded = true, plain = true).size < RideModels.chair(6, bubble = true, loaded = true, plain = false).size)
+        for (m in listOf(two, eight, RideModels.gondola(false), RideModels.big(false), RideModels.tram(1, false), RideModels.tram(2, false), RideModels.person(0, true, false), RideModels.zip(false))) {
+            assertEquals(0, m.size % (f * 3))
+            assertTrue(m.all { it.isFinite() })
+            // unit normals
+            for (k in 0 until m.size / f) assertEquals(1f, Math.abs(m[k * f + 3]) + Math.abs(m[k * f + 4]) + Math.abs(m[k * f + 5]), 1e-6f)
+        }
+        // what hangs, hangs under its grip; who stands, stands on the ground
+        assertTrue((0 until eight.size / f).all { eight[it * f + 2] <= 0.1f })
+        val person = RideModels.person(1, false, false)
+        assertTrue((0 until person.size / f).all { person[it * f + 2] >= 0f })
+        assertTrue(RideModels.reach(RideModels.tram(2, false)) > RideModels.reach(RideModels.tram(1, false)))
+        assertEquals(LiftKind.CHAIR, LiftKind.of("something new"))
+        assertEquals(LiftKind.DOUBLE, LiftKind.of("double"))
+    }
+
+    @Test fun noiseRepeatsAndUsesItsRange() {
+        val n = Noise(32)
+        assertEquals(32 * 32 * 4, n.rgba.size)
+        for (ch in 0 until 4) {
+            val v = IntArray(32 * 32) { n.rgba[it * 4 + ch].toInt() and 255 }
+            assertEquals(0, v.min()); assertEquals(255, v.max())
+            // no seam where it repeats: the step across the edge is as small as the steps inside
+            var inside = 0; var across = 0
+            for (y in 0 until 32) {
+                for (x in 0 until 31) inside = maxOf(inside, Math.abs(v[y * 32 + x + 1] - v[y * 32 + x]))
+                across = maxOf(across, Math.abs(v[y * 32] - v[y * 32 + 31]))
+            }
+            assertTrue("channel $ch: $across across the edge, $inside inside", across <= inside)
+        }
+    }
+
+    @Test fun aGreenRunIsDrawnGreen() {
+        val line = app.skiin.core.sitedoc.Line("l", intArrayOf(-500, -500, 0, 0, 500, 300))
+        val doc = SiteDoc(
+            "x", "x", "", "", 1, 47.0, 10.0, 3.0,
+            listOf(app.skiin.core.sitedoc.Run("r", "9", null, app.skiin.core.sitedoc.Grade.GREEN, true, listOf(line))), emptyList(), emptyList(), emptyMap(),
+        )
+        val lines = SceneLines(doc, Ground.around(Fixtures.hills, doc.bounds))
+        val v = lines.ribbons.vertices
+        assertEquals(MapColors.g(MapColors.PISTE_GREEN), v[11], 0f)
+        assertEquals(Ribbons.STYLE_PLAIN, v[13], 0f)
+        assertEquals(MapColors.PISTE_GREEN, lines.labels.single().colour)
     }
 
     @Test fun toyCablesHangOverTheGround() = cables(Fixtures.toyDoc, Fixtures.hills, "toy")
@@ -135,6 +373,19 @@ class LinesTest {
         assertTrue(texts.containsAll(listOf("פסגה", "מסעדה", "A1 רכבל בדיקה", "B1", "1", "2", "3", "4")))
         assertEquals(LabelKind.PEAK, lines.labels.first().kind) // most important first
         assertTrue(lines.labels.all { it.z.isFinite() && it.z > ground.heightAt(it.x, it.y) })
+        // the name of a lift stands at its bottom station, whichever way its line was drawn
+        val up = app.skiin.core.sitedoc.Line("u", intArrayOf(-2000, -1600, 900, 1000))
+        val down = app.skiin.core.sitedoc.Line("d", intArrayOf(900, 1000, -2000, -1600))
+        val at = listOf(up, down).map { line ->
+            val doc = SiteDoc(
+                "x", "x", "", "", 1, 47.0, 10.0, 3.0, emptyList(),
+                listOf(app.skiin.core.sitedoc.Lift("lift:x", "X", null, null, "chair", 4, true, listOf(line))), emptyList(), emptyMap(),
+            )
+            Labels.of(doc, ground).single()
+        }
+        assertEquals(at[0].x, at[1].x, 0.0); assertEquals(at[0].y, at[1].y, 0.0)
+        val low = if (ground.heightAt(-2000.0, -1600.0) < ground.heightAt(900.0, 1000.0)) -2000.0 else 900.0
+        assertEquals(low, at[0].x, 0.0)
         val mid = Labels.midpoint(doubleArrayOf(0.0, 0.0, 10.0, 0.0, 10.0, 30.0))!!
         assertEquals(10.0, mid[0], 1e-9); assertEquals(10.0, mid[1], 1e-9)
     }

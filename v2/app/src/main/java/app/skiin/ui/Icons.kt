@@ -69,6 +69,18 @@ object Icons {
     val Warning = IconDef("M12 4L2.8 20h18.4zM12 10v4.5M12 17.4v.2")
     val Clock = IconDef(circle(12f, 12f, 9f) + "M12 7.5V12l3 2")
     val Sliders = IconDef("M4 7h9M17 7h3M4 17h3M11 17h9" + circle(15f, 7f, 2f) + circle(9f, 17f, 2f))
+
+    // navigation (designs NavPlan and NavGo)
+    val NavArrow = IconDef("M12 3l7 17-7-4-7 4z")
+    val Food = IconDef("M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 3c-2 1.5-3 4-3 7h3zM17 10v11")
+    val LiftCabin = IconDef("M3 6l18-3M12 4.5V9" + box(6f, 9f, 12f, 10f, 2.5f) + "M6 14h12")
+    val Toilets = IconDef(circle(7.5f, 5f, 2f) + "M7.5 9v12M4.5 13l3-4 3 4" + circle(16.5f, 5f, 2f) + "M14 9h5l1 7h-7zM15.3 16v5M17.7 16v5")
+    val Bed = IconDef("M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6" + circle(7f, 11f, 2f))
+    val Headphones = IconDef("M4 14v-2a8 8 0 0 1 16 0v2" + box(3f, 13.5f, 4.5f, 7f, 2f) + box(16.5f, 13.5f, 4.5f, 7f, 2f))
+    val Speaker = IconDef("M4 9.5v5h3.5L12 19V5L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11")
+    val SpeakerOff = IconDef("M4 9.5v5h3.5L12 19V5L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5")
+    val Close = IconDef("M6 6l12 12M18 6L6 18")
+    val Reroute = IconDef("M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5")
 }
 
 /** Draws one icon of [Icons] at a size and in a colour. */

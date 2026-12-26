@@ -9,7 +9,10 @@ import kotlin.math.sin
  * Every function fills [out] and allocates nothing.
  */
 object Uniforms {
-    /** uSun: light from the upper left of the screen, whichever way the map is turned; relief reads best that way. */
+    /**
+     * uSun: the light comes from the left of the screen and from a little beyond what the camera looks at,
+     * whichever way the map is turned. So it is always day, and every ridge has a lit side and a shaded side.
+     */
     fun sun(yaw: Float, out: FloatArray) {
         val az = yaw - Math.toRadians(Map3dRules.SUN_LEFT_DEG).toFloat()
         val high = Math.toRadians(Map3dRules.SUN_UP_DEG).toFloat()
@@ -29,9 +32,28 @@ object Uniforms {
         out[0] = (s[0] + s[2]) / 2f; out[1] = (s[1] + s[3]) / 2f; out[2] = (s[2] - s[0]) / 2f; out[3] = (s[3] - s[1]) / 2f
     }
 
-    /** uFade: edge fade, where the haze starts (a little behind what the camera looks at), its range, viewport height. */
-    fun fade(f: FrameState, out: FloatArray) {
-        out[0] = Map3dRules.EDGE_FADE_M; out[1] = f.distance * Map3dRules.HAZE_START_SHARE; out[2] = Map3dRules.HAZE_RANGE_M; out[3] = f.height.toFloat()
+    /**
+     * uFog: where the ground fog starts (metres from the eye), one over the metres it builds up in, and how much
+     * of the colour of the sky the farthest ground takes. The fog grows with the tilt: looking down there is
+     * little air in the way, looking along the slopes there is a lot.
+     */
+    fun fog(f: FrameState, out: FloatArray) {
+        out[0] = f.distance * Map3dRules.FOG_START_SHARE
+        out[1] = 1f / (Map3dRules.FOG_RANGE_M + f.distance * Map3dRules.FOG_RANGE_SHARE)
+        out[2] = Map3dRules.FOG_FLAT + Map3dRules.FOG_TILT * (f.tilt / TILT_MAX).coerceIn(0f, 1f)
+        out[3] = 0f
+    }
+
+    /**
+     * uDetail: how much of the mid and of the fine ground detail is drawn (1 near, 0 far), by the metres per
+     * pixel where the camera looks; the metres of the edge fade; how ragged the edge is, in metres.
+     */
+    fun detail(f: FrameState, out: FloatArray) {
+        val mpp = f.metresPerPixel
+        out[0] = 1f - smooth(Map3dRules.DETAIL_MID_NEAR_MPP, Map3dRules.DETAIL_MID_FAR_MPP, mpp)
+        out[1] = 1f - smooth(Map3dRules.DETAIL_FINE_NEAR_MPP, Map3dRules.DETAIL_FINE_FAR_MPP, mpp)
+        out[2] = Map3dRules.EDGE_FADE_M
+        out[3] = Map3dRules.EDGE_FADE_M * Map3dRules.EDGE_RAGGED_SHARE
     }
 
     /** uHeights: lowest ground and 1 / (highest - lowest). */
@@ -44,6 +66,17 @@ object Uniforms {
         out[0] = density; out[1] = f.metresPerPixelAtOne; out[2] = Map3dRules.LINE_DEPTH_BIAS; out[3] = last
     }
 
+    /** The free value of uView for the ribbons: how far their colour goes towards white at this zoom. */
+    fun lighten(f: FrameState): Float =
+        Map3dRules.PISTE_LIGHTEN * (1f - smooth(Map3dRules.PISTE_LIGHTEN_NEAR_MPP, Map3dRules.PISTE_LIGHTEN_FAR_MPP, f.metresPerPixel))
+
+    /** 0 at or under [a], 1 at or over [b], smooth in between. */
+    fun smooth(a: Float, b: Float, x: Float): Float {
+        val t = ((x - a) / (b - a)).coerceIn(0f, 1f)
+        return t * t * (3f - 2f * t)
+    }
+
     /** The free value of uView for the stations: smallest size on screen in dp per metre of station. */
     const val STATION_GROW = Map3dRules.STATION_MIN_DP / Map3dRules.STATION_LENGTH_M
+    private val TILT_MAX = Math.toRadians(Map3dRules.TILT_MAX_DEG).toFloat()
 }

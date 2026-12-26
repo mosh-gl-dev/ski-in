@@ -19,7 +19,12 @@ true)` draws it hollow and still, `MePosition(pulse = false)` solid and still (s
 | `Map3dRules.kt`, `MapColors.kt` | Every number and colour of the map, by name. |
 | `Ground.kt` | The surface that is drawn: the 100 m grid smoothed to 25 m. Everything else asks this one surface. |
 | `TerrainMesh.kt`, `TerrainLod.kt` | Terrain chunks with seven levels of detail and skirts; the per-pixel slope texture; which chunk is drawn how fine. |
-| `Ribbons.kt`, `Lifts.kt`, `Polyline.kt` | Runs as ribbons draped on the ground, cables, pylons and stations. |
+| `Ribbons.kt`, `Polyline.kt` | Runs as ribbons draped on the ground, with the slope under them for the light. |
+| `Lifts.kt`, `LiftKind.kt` | Cables that sag between pylons standing on the ground, crossarms, stations; the numbers of each kind of lift. |
+| `Rides.kt`, `RideModels.kt` | What rides each lift (cabin, chair by seats, T-bar, belt rider, tram car), where it is now, and its box models. Nothing rides a closed lift. |
+| `Noise.kt` | The repeating noise picture behind the fine detail of snow and rock. |
+| `FrameState.kt` | One frame's camera, as plain numbers. |
+| `Map3dDebug.kt` | The developer hook: a scripted camera view, the frame-rate line, layers switched off. |
 | `MapCamera.kt` | Camera, picking, projection and the gestures that hold the ground under the fingers. |
 | `TwoFingers.kt` | Tells a two-finger tilt from a pinch or a turn. |
 | `Labels.kt` | Names and run numbers, and which of them get room. |
@@ -31,6 +36,11 @@ Everything above the last row is plain Kotlin and is tested on the PC:
 ```
 .\gradlew.bat :map3d:assembleDebug :map3d:testDebugUnitTest
 ```
+
+A frame is drawn in this order: terrain, sky (only where nothing was drawn), run ribbons (polygon offset, on the
+slope), stations, riders (instanced), and last cables and pylons, depth-tested, so a cable is in front of a run it
+crosses and behind a ridge that hides it. The map redraws only when something changed, and continuously while
+a lift that carries riders is in view near enough to show them.
 
 The tests write the numbers they measured to `map3d/build/map3d-report.txt`. `WebGlExport` is reported as
 skipped unless `-Pmap3dExport` is given.
@@ -48,3 +58,18 @@ sh map3d/webgl/render.sh /c/some/scratch/folder
 It writes `shaders.txt` (compile and link results) and `view0.png` ... into that folder. The page repeats the GL
 calls of `MapRenderer.kt` in JavaScript and draws the labels roughly; it is a check of shaders, geometry and
 look, not of the Android code. Keep the folder outside the repo.
+
+## Scripted views and frame rate on a phone
+
+In a debuggable build `MainActivity` opens the map from intent extras (see `Map3dDebug.kt`):
+
+```
+adb -s <serial> shell am start --activity-single-top -n app.skiin.next/app.skiin.ui.MainActivity \
+  --ez map3d true --ef e -1900 --ef n 1600 --ef dist 1500 --ef tilt 66 --ef heading 200 --ez fps true --ei off 0
+```
+
+`e`, `n` are metres from the site's origin, `dist` 0 means the whole site, `tilt` NaN keeps the default. With
+`fps` the map draws every frame, shows the rate and logs once a second under the tag `Map3D`
+(`fps, frame ms, cpu ms, triangles, chunks, riders`). `off` is a mask of layers left out: 1 sky, 2 terrain,
+4 runs, 8 stations and cables, 16 riders, 32 names; 64 adds a `glFinish` to each frame so that `frame ms`
+includes the GPU (this itself lowers the rate, use it only to compare layers).

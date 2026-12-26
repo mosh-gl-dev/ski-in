@@ -132,6 +132,7 @@ fun TopMap(doc: SiteDoc, state: TopMapState, me: MePosition?, route: MapRoute?, 
             val round = { w: Float -> Stroke(width = px(w), cap = StrokeCap.Round, join = StrokeJoin.Round) }
             drawPath(drawn.byGrade.getValue(Grade.OTHER), Ink.Dim.copy(alpha = 0.6f), style = round(1.5f))
             drawPath(drawn.byGrade.getValue(Grade.LINK), Ink.Dim, style = round(1.5f))
+            drawPath(drawn.byGrade.getValue(Grade.GREEN), Ink.Good, style = round(3.2f))
             drawPath(drawn.byGrade.getValue(Grade.BLUE), Ink.PisteBlue, style = round(3.2f))
             drawPath(drawn.byGrade.getValue(Grade.RED), Ink.PisteRed, style = round(3.2f))
             drawPath(drawn.byGrade.getValue(Grade.BLACK), Ink.PisteBlack, style = round(3.2f))

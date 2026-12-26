@@ -11,7 +11,7 @@ enum class Level(val maxRank: Int) { BLUE_ONLY(0), UP_TO_RED(1), ANY(3) }
 /** How hard a grade is for the level limit: blue and connectors 0, red 1, black 2, ungraded ski routes 3. */
 val Grade.rank: Int
     get() = when (this) {
-        Grade.BLUE, Grade.LINK -> 0
+        Grade.GREEN, Grade.BLUE, Grade.LINK -> 0
         Grade.RED -> 1
         Grade.BLACK -> 2
         Grade.OTHER -> 3

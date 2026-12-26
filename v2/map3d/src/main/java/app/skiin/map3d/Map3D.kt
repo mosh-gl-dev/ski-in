@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -36,6 +37,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import kotlinx.coroutines.delay
 import app.skiin.core.sitedoc.SiteDoc
 
 /** Lets a screen move the camera of a [Map3D] it shows: a "whole site" button, a "where am I" button. */
@@ -102,6 +104,18 @@ fun Map3D(
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer) }
     }
+    val look = Map3dDebug.look
+    LaunchedEffect(look, view) { if (look != null) view?.look(look) }
+    val measuring = Map3dDebug.fps
+    var measured by remember { mutableStateOf("") }
+    LaunchedEffect(measuring, view) {
+        val v = view ?: return@LaunchedEffect
+        v.measuring = measuring
+        while (measuring) {
+            measured = "%.0f fps   %.1f ms   %d k tri   %d riders".format(v.fps, v.frameMs, v.lastTriangles / 1000, v.lastRiders)
+            delay(Map3dRules.FPS_SHOWN_EVERY_MS)
+        }
+    }
     DisposableEffect(controller, view) {
         controller?.view = view
         onDispose { controller?.view = null }
@@ -125,7 +139,7 @@ fun Map3D(
             tick // read, so every camera move redraws the layer
             val v = view ?: return@Canvas
             if (!v.camera.hasGround) return@Canvas
-            drawLabels(v, paints, layout, density)
+            if (Map3dDebug.off and 32 == 0) drawLabels(v, paints, layout, density)
         }
         if (route != null) {
             Canvas(Modifier.fillMaxSize()) {
@@ -133,6 +147,11 @@ fun Map3D(
                 val v = view ?: return@Canvas
                 if (!v.camera.hasGround) return@Canvas
                 drawRoute(v, route, density)
+            }
+        }
+        if (measuring) {
+            Canvas(Modifier.fillMaxSize()) {
+                drawContext.canvas.nativeCanvas.drawText(measured, 12f * density, size.height * Map3dRules.FPS_SHOWN_AT, paints.bench)
             }
         }
         if (me != null) {
@@ -154,22 +173,28 @@ fun Map3D(
 
 /** The text styles of the label layer. */
 private class LabelPaints(private val dp: Float) {
-    private fun text(sp: Float, colour: Int, bold: Boolean) = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        textSize = sp * dp
+    private fun text(kind: LabelKind, colour: Int, bold: Boolean) = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        textSize = LabelLayout.textSp(kind) * dp
         color = colour
         textAlign = Paint.Align.CENTER
         typeface = if (bold) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
-        setShadowLayer(3f * dp, 0f, 0f, MapColors.BG)
     }
 
-    val major = text(Map3dRules.LABEL_MAJOR_SP, MapColors.TEXT, true)
-    val minor = text(Map3dRules.LABEL_MINOR_SP, MapColors.TEXT, false)
-    val lift = text(Map3dRules.LABEL_LIFT_SP, MapColors.LIFT, true)
-    val badge = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        textSize = Map3dRules.LABEL_RUN_SP * dp
-        color = MapColors.WHITE
-        textAlign = Paint.Align.CENTER
-        typeface = Typeface.DEFAULT_BOLD
+    val major = text(LabelKind.VILLAGE, MapColors.TEXT, true)
+    val minor = text(LabelKind.PLACE, MapColors.TEXT, false)
+    val food = text(LabelKind.FOOD, MapColors.AMBER, false)
+    val lift = text(LabelKind.LIFT, MapColors.LIFT, true)
+    val badge = text(LabelKind.RUN, MapColors.WHITE, true)
+    /** The dark plate a name stands on, as the name plates of the design: readable on snow and on rock alike. */
+    val plate = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = MapColors.BG
+        alpha = (Map3dRules.LABEL_PLATE_ALPHA * 255).toInt()
+    }
+    val bench = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        textSize = 13f * dp
+        color = MapColors.BG
+        typeface = Typeface.MONOSPACE
+        setShadowLayer(3f * dp, 0f, 0f, MapColors.WHITE)
     }
     /** Text width per label of the current list, measured once. */
     var widthsFor: List<MapLabel>? = null
@@ -179,10 +204,16 @@ private class LabelPaints(private val dp: Float) {
         LabelKind.VILLAGE, LabelKind.PEAK -> major
         LabelKind.LIFT -> lift
         LabelKind.RUN -> badge
+        LabelKind.FOOD -> food
         else -> minor
     }
 }
 
+/**
+ * The names over the picture. The list is sorted most important first, and a name is drawn only where no name
+ * before it stands, so nothing is ever written over something else; what shows at all depends on the kind of
+ * the name and on how big the ground under it is on the screen.
+ */
 private fun DrawScope.drawLabels(v: Map3DView, paints: LabelPaints, layout: LabelLayout, density: Float) {
     val cam = v.camera
     val labels = v.labels
@@ -191,33 +222,31 @@ private fun DrawScope.drawLabels(v: Map3DView, paints: LabelPaints, layout: Labe
         paints.widthsFor = labels
     }
     val canvas = drawContext.canvas.nativeCanvas
-    val p = DoubleArray(3)
-    val gap = Map3dRules.LABEL_GAP_DP * density
-    layout.reset()
-    for (k in labels.indices) {
+    val padY = Map3dRules.LABEL_PLATE_PAD_Y_DP * density
+    val dot = Map3dRules.LABEL_DOT_DP * density
+    val n = layout.lay(cam, labels, paints.widths, density)
+    for (i in 0 until n) {
+        val k = layout.shown[i]
         val l = labels[k]
-        if (!cam.project(l.x, l.y, l.z, p)) continue
-        if (cam.metresPerPixel(p[2]) > l.maxMetresPerPixel) continue
-        val x = p[0].toFloat()
-        val y = p[1].toFloat()
-        if (x < 0f || y < 0f || x > size.width || y > size.height) continue
-        if (!cam.sees(l.x, l.y, l.z)) continue
+        val x = layout.at[i * 2]
+        val y = layout.at[i * 2 + 1]
         val paint = paints.paintOf(l)
         val w = paints.widths[k]
         if (l.kind == LabelKind.RUN) {
             // a run number in a disc of its grade, as on the design
-            val r = maxOf(Map3dRules.LABEL_DISC_DP * density, w / 2 + 4f * density)
-            if (!layout.take(x - r, y - r, x + r, y + r, gap)) continue
+            val r = LabelLayout.discRadius(w, density)
             drawCircle(Color(MapColors.WHITE), r + 1.5f * density, Offset(x, y))
             drawCircle(Color(l.colour), r, Offset(x, y))
             canvas.drawText(l.text, x, y + paint.textSize * 0.36f, paint)
         } else {
-            val dot = Map3dRules.LABEL_DOT_DP * density
-            val top = y - dot - 4f * density - paint.textSize
-            if (!layout.take(x - w / 2, top, x + w / 2, y + dot, gap)) continue
+            // a name on a dark plate, over a dot that marks the place
+            val high = LabelLayout.plateHeight(l.kind, density)
+            val bottom = y - dot - Map3dRules.LABEL_STEM_DP * density
+            val half = w / 2 + Map3dRules.LABEL_PLATE_PAD_X_DP * density
             drawCircle(Color(MapColors.BG), dot + 1.2f * density, Offset(x, y))
             drawCircle(Color(l.colour), dot, Offset(x, y))
-            canvas.drawText(l.text, x, y - dot - 5f * density, paint)
+            canvas.drawRoundRect(x - half, bottom - high, x + half, bottom, high / 2, high / 2, paints.plate)
+            canvas.drawText(l.text, x, bottom - padY - paint.textSize * 0.16f, paint)
         }
     }
 }

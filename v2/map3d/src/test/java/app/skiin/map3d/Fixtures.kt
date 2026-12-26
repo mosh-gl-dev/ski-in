@@ -14,16 +14,19 @@ object Fixtures {
 
     /** A rolling made-up mountain range on a 100 m grid, 12 km square, written and read back as a heights file. */
     val hills: Heights by lazy {
+        heights { x, y -> 900 + 600 * sin(x / 900) * cos(y / 1300) + 250 * sin((x + y) / 400) + 0.05 * x }
+    }
+
+    /** A 12 km square of ground on a 100 m grid whose height at (x, y) is [h] metres, written and read back as a heights file. */
+    fun heights(h: (x: Double, y: Double) -> Double): Heights {
         val n = 121
         val raw = ByteArray(n * n * 2)
         for (j in 0 until n) for (i in 0 until n) {
-            val x = i * 100.0 - 6000
-            val y = j * 100.0 - 6000
-            val h = (900 + 600 * sin(x / 900) * cos(y / 1300) + 250 * sin((x + y) / 400) + 0.05 * x).toInt()
-            raw[(j * n + i) * 2] = (h and 255).toByte()
-            raw[(j * n + i) * 2 + 1] = (h shr 8).toByte()
+            val v = h(i * 100.0 - 6000, j * 100.0 - 6000).toInt()
+            raw[(j * n + i) * 2] = (v and 255).toByte()
+            raw[(j * n + i) * 2 + 1] = (v shr 8).toByte()
         }
-        Heights.parse(
+        return Heights.parse(
             """{"heights":"sitedoc-heights/1","step_m":100,"e0":-6000,"n0":-6000,"nx":$n,"ny":$n,"unit":"m",""" +
                 """"i16le_b64":"${Base64.getEncoder().encodeToString(raw)}"}""",
         )

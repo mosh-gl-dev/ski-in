@@ -55,6 +55,8 @@ data class SettingsValues(
     val autoBackup: Boolean = true,
     /** he, en, de or fr. */
     val language: String = "he",
+    /** "הנחיות קול בניווט". */
+    val navVoice: Boolean = true,
 )
 
 /** The three things the recording row can say. */
@@ -167,6 +169,11 @@ fun SettingsScreen(v: SettingsValues, f: SettingsFacts, act: SettingsActions) {
                     }
                 }
             }
+            RowLine()
+            SwitchRow(
+                stringResource(R.string.settings_nav_voice), v.navVoice, { act.change(v.copy(navVoice = it)) },
+                sub = stringResource(R.string.settings_nav_voice_sub),
+            )
             RowLine()
             LinkRow(stringResource(R.string.set_units), act.units, value = stringResource(R.string.set_units_metric))
             RowLine()
