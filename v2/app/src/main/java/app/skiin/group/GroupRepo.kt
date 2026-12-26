@@ -5,6 +5,9 @@ import app.skiin.Prefs
 import app.skiin.net.Api
 import app.skiin.net.ints
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -58,6 +61,8 @@ data class GroupUi(
     val removedFrom: String? = null,
     val voice: Voice? = null,
     val speaker: String? = null,
+    /** When the speaker's floor ends (server time); a new floor of the same speaker changes it. */
+    val speakerUntil: Long = 0,
 )
 
 /**
@@ -83,6 +88,15 @@ object GroupRepo {
     }
 
     /** Asks the server for me and my group. */
+    private val bg = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    /** The settings switch changed. Not in a group: nothing to tell. A failure is put right by the next [refresh]. */
+    fun walkieChanged(ctx: Context, on: Boolean) {
+        val app = ctx.applicationContext
+        if (Prefs(app).groupId.isEmpty()) return
+        bg.launch { runCatching { Api.call(app, "PUT", "/v1/me", JSONObject().put("walkie", on)) } }
+    }
+
     suspend fun refresh(ctx: Context) = io {
         val me = Api.call(ctx, "GET", "/v1/me")
         val gj = me.optJSONObject("group")
@@ -92,6 +106,9 @@ object GroupRepo {
         // the switch on the phone is the truth for hiding; the server follows it
         val hide = Prefs(ctx).hideMe
         if (me.optBoolean("hidden") != hide) Api.call(ctx, "POST", "/v1/hide", JSONObject().put("on", hide))
+        // the same for the walkie-talkie switch: the server sends no voice to someone who switched it off (spec 03)
+        val walkie = Prefs(ctx).walkie
+        if (me.optBoolean("walkie", true) != walkie) Api.call(ctx, "PUT", "/v1/me", JSONObject().put("walkie", walkie))
         flow.update {
             it.copy(loaded = true, me = me.getString("account"), myName = me.optString("name").takeUnless { me.isNull("name") } ?: "",
                 group = g, offline = false, removedFrom = removed ?: it.removedFrom, points = if (g == null) emptyMap() else it.points)
@@ -147,7 +164,8 @@ object GroupRepo {
                 keep(ctx, g, d)
                 flow.update { s -> s.copy(group = g, points = s.points.filterKeys { k -> g.members.any { it.id == k && !it.hidden } }) }
             }
-            "floor" -> flow.update { it.copy(speaker = d.optString("speaker")) }
+            // speaker null: the floor was given back (a cancelled message)
+            "floor" -> flow.update { it.copy(speaker = d.optString("speaker").takeUnless { d.isNull("speaker") || it.isEmpty() }, speakerUntil = d.optLong("until")) }
             "voice" -> flow.update { it.copy(speaker = null, voice = Voice(d.getString("id"), d.getString("from"), d.getLong("t"), d.getInt("ms"))) }
             "bye" -> {
                 keep(ctx, null, null)

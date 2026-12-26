@@ -488,7 +488,7 @@
     <string name="tl_run_red">מסלול אדום</string>
     <string name="tl_run_black">מסלול שחור</string>
     <string name="tl_run_plain">מסלול</string>
-    <string name="tl_run_to">%1$s עד %2$s</string>
+    <string name="tl_run_to">&#x2068;%1$s&#x2069; עד &#x2068;%2$s&#x2069;</string>
     <string name="tl_run_off">ירידה מחוץ למסלול מסומן</string>
     <string name="tl_run_unknown">ירידה, המסלול לא ידוע</string>
     <string name="tl_drop">%1$s מ׳ ירידה</string>
@@ -501,7 +501,7 @@
     <string name="tl_lunch">הפסקת צהריים, %1$d דק׳</string>
     <string name="tl_coffee">הפסקת קפה, %1$d דק׳</string>
     <string name="tl_break">הפסקה, %1$d דק׳</string>
-    <string name="tl_rest_at">ב-%1$s</string>
+    <string name="tl_rest_at">ב-&#x2068;%1$s&#x2069;</string>
     <string name="tl_rest">מנוחה</string>
     <string name="tl_end">סוף יום הגלישה</string>
     <string name="tl_now">עכשיו</string>
@@ -514,7 +514,7 @@
     <string name="st_last">החופשה האחרונה</string>
     <string name="st_cap_all">גלשת עד היום</string>
     <string name="st_cap_season">גלשת העונה, %1$s</string>
-    <string name="st_cap_last">גלשת ב%1$s, %2$s</string>
+    <string name="st_cap_last">גלשת ב&#x2068;%1$s&#x2069;, %2$s</string>
     <string name="st_empty">הסטטיסטיקות יתמלאו אחרי יום הגלישה הראשון</string>
     <string name="st_no_season">עוד לא גלשת העונה</string>
     <string name="st_tiles_all">כל הזמן במספרים</string>
@@ -734,5 +734,7 @@
     <string name="grp_not_now">לא עכשיו</string>
     <string name="grp_full">הקבוצה מלאה</string>
     <string name="grp_error">משהו השתבש. נסה שוב</string>
-    <string name="grp_walkie_soon">ווקי-טוקי: לחץ ודבר יגיע בגרסה הבאה</string>
+    <string name="grp_show_on_map">&#x200F;הראה את %1$s במפה</string>
+    <string name="grp_navigate_to">&#x200F;נווט אל %1$s</string>
+    <string name="grp_navigate_no_me">כדי לנווט צריך את המיקום שלך: אפשר להפעיל הקלטה באתר.</string>
 </resources>

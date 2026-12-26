@@ -69,10 +69,11 @@ class NavGoActions(
  * "הנחיה בזמן גלישה" (design: NavGo): the whole route at once. On top the map of all the legs, under it the leg
  * the skier is on and the one after it, then every leg in order with the current one framed, the profile, and
  * the sums of what is left. Nothing here is a turn instruction, a distance to a turn or a speed.
- * [doc] gives the rest of the site for the map's background.
+ * [doc] gives the rest of the site for the map's background. [friendNote] is "[שם] הפסיק לשתף מיקום" while the
+ * friend the way leads to shares no position (spec 05); the way goes on to their last point.
  */
 @Composable
-fun NavGoScreen(ui: GuideUi, doc: SiteDoc?, act: NavGoActions) {
+fun NavGoScreen(ui: GuideUi, doc: SiteDoc?, act: NavGoActions, friendNote: String? = null) {
     var askEnd by rememberSaveable { mutableStateOf(false) }
     val bars = LocalBars.current
     val snap = ui.snap
@@ -87,6 +88,7 @@ fun NavGoScreen(ui: GuideUi, doc: SiteDoc?, act: NavGoActions) {
             }
         }
         Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = bars.bottom + 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            if (friendNote != null) FriendNote(friendNote)
             if (ui.voiceNote != null) VoiceNote(ui.voiceNote, act.dismissNote)
             when {
                 snap.arrived -> ArrivedCard(snap)
@@ -193,6 +195,17 @@ private fun OffRouteStrip() {
         Column(Modifier.weight(1f)) {
             Txt(stringResource(R.string.nav_off_route), 18f, color = Ink.Warn, weight = 900, line = 23f, maxLines = 1)
             Txt(stringResource(R.string.nav_off_route_sub), 13.5f, weight = 500, line = 19f, maxLines = 1)
+        }
+    }
+}
+
+/** The friend the way leads to stopped sharing: stays while they do not share, so it needs no close button. */
+@Composable
+private fun FriendNote(text: String) {
+    Card(Modifier.fillMaxWidth(), bg = Ink.AmberSoft, line = Ink.AmberSoft, pad = PaddingValues(horizontal = 14.dp, vertical = 12.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+            LineIcon(Icons.Person, 22.dp, Ink.Warn)
+            Txt(text, 14f, Modifier.weight(1f), line = 20f)
         }
     }
 }

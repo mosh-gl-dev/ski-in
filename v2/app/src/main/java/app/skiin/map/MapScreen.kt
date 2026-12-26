@@ -18,9 +18,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -30,6 +34,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.skiin.R
 import app.skiin.core.Rules
 import app.skiin.core.sitedoc.Heights
+import app.skiin.group.GroupRepo
 import app.skiin.map3d.Map3D
 import app.skiin.map3d.Map3DController
 import app.skiin.map3d.MapRoute
@@ -41,6 +46,7 @@ import app.skiin.ui.Txt
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlinx.coroutines.delay
 
 /** What the map screen can ask the shell for. */
 class MapActions(
@@ -54,6 +60,7 @@ class MapActions(
  * The mountain map: the site's JSON document in 3D on its height grid, or seen from above, by the switch on the
  * screen. Both views draw the document object that [KeepMapLoaded] keeps in [model], so a saved edit of the file
  * shows in whichever is open. [route] is the planned way drawn on both, and [routeTitle] the line that names it.
+ * The friends of the group stand on both with their names; [MapModel.focusFriend] opens the map on one of them.
  */
 @Composable
 fun MapScreen(model: MapModel, route: MapRoute?, routeTitle: String?, act: MapActions) {
@@ -75,6 +82,23 @@ fun MapScreen(model: MapModel, route: MapRoute?, routeTitle: String?, act: MapAc
     val camera = remember { Map3DController() }
     val flat = remember { Heights.flat() }
 
+    KeepGroupLive()
+    val group by GroupRepo.state.collectAsStateWithLifecycle()
+    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(FriendRules.CLOCK_MS)
+            now = System.currentTimeMillis()
+        }
+    }
+    // the friend "הראה במפה" opened the map on stays marked for as long as the map is open
+    var marked by remember { mutableStateOf<String?>(null) }
+    val noName = stringResource(R.string.friends_no_name)
+    val context = LocalContext.current
+    val friends = remember(group, doc, now, marked, noName) {
+        FriendMarks.of(group, doc, now, marked, noName) { context.getString(R.string.friends_age, it) }
+    }
+
     // a route that was just planned is what the map opens on; afterwards the user moves the map freely
     LaunchedEffect(route, model.view3d, top.size) {
         if (model.view3d) {
@@ -86,10 +110,29 @@ fun MapScreen(model: MapModel, route: MapRoute?, routeTitle: String?, act: MapAc
             else if (top.scale == 0f) top.fit(doc)
         }
     }
+    // after the route, so that a friend asked for wins: looked at once, as soon as the view can show them
+    val focus = model.focusFriend
+    val focusAt = focus?.let { id -> friends.firstOrNull { it.id == id } }
+    LaunchedEffect(focus, focusAt, model.view3d, top.size) {
+        if (focus == null) return@LaunchedEffect
+        if (focusAt == null) {
+            model.focusFriend = null
+            return@LaunchedEffect
+        }
+        if (model.view3d) camera.centreOn(focusAt.e, focusAt.n, FriendRules.VIEW_M)
+        else if (top.size.width > 0) {
+            val m = FriendRules.TOP_MARGIN_M
+            top.show(focusAt.e - m, focusAt.n - m, focusAt.e + m, focusAt.n + m)
+        } else return@LaunchedEffect
+        marked = focus
+        model.focusFriend = null
+    }
+    // a request the map could not honour while it was open is not kept for the next time it opens
+    DisposableEffect(model) { onDispose { model.focusFriend = null } }
 
     Box(Modifier.fillMaxSize().background(Ink.Snow)) {
-        if (model.view3d) Map3D(doc, model.heights ?: flat, me, Modifier.fillMaxSize(), camera, route)
-        else TopMap(doc, top, me, route, Modifier.fillMaxSize())
+        if (model.view3d) Map3D(doc, model.heights ?: flat, me, Modifier.fillMaxSize(), camera, route, friends)
+        else TopMap(doc, top, me, route, Modifier.fillMaxSize(), friends)
 
         Column(
             Modifier.align(Alignment.TopCenter).fillMaxWidth().padding(12.dp)
@@ -136,7 +179,6 @@ fun MapScreen(model: MapModel, route: MapRoute?, routeTitle: String?, act: MapAc
             }
         }
         // last child: the voice edit covers the map and lets touches through wherever it draws nothing
-        val context = LocalContext.current
         val scope = rememberCoroutineScope()
         EditMic(
             MapModel.SITE,

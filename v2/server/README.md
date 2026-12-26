@@ -78,7 +78,7 @@ server keeps the last point of each member only, never a speed, and deletes it a
 | `pos` | `{member, lat, lon, alt, t, doing, site}` |
 | `gone` | `{member}`: hidden, left, removed, or midnight |
 | `members` | the group view, after any change of members, names, avatars or hiding |
-| `floor` | `{speaker, until}`: someone holds the talk button |
+| `floor` | `{speaker, until}`: someone holds the talk button; `{speaker: null, until: 0}`: they gave it back |
 | `voice` | `{id, from, t, ms}`: a new message; fetch it with `GET /v1/group/voice` |
 | `bye` | the account is no longer in this group; the line ends |
 
@@ -90,7 +90,8 @@ up to date.
 | Call | Body | Answer |
 |---|---|---|
 | `POST /v1/group/floor` | | `{granted: true, until}` for 35 s, or `{granted: false, speaker, speaker_name, until}` |
-| `POST /v1/group/voice` | the audio bytes, `Content-Type` its type, `X-Duration-Ms` up to 30,000 | `{ok, id}`; the floor ends. `409 no_floor` without it |
+| `DELETE /v1/group/floor` | | `{ok}`. Gives my floor back (a cancelled or too short message); nothing when I don't hold it |
+| `POST /v1/group/voice` | the audio bytes, `Content-Type` its type, `X-Duration-Ms` up to 30,000 | `{ok, id}`; the floor ends. `409 no_floor` without it. Not sent to members whose `walkie` is off |
 | `GET /v1/group/voice` | | the last message of the group from the last 24 hours, with `X-Voice-Id`, `X-From`, `X-T`, `X-Duration-Ms`; `204` when none |
 
 ### Anonymous counter

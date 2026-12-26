@@ -336,6 +336,19 @@ class Store:
             self.db.execute('INSERT OR REPLACE INTO floor VALUES(?,?,?)', (gid, aid, now + FLOOR_MS))
         return gid, {'granted': True, 'until': now + FLOOR_MS}
 
+    def release_floor(self, aid):
+        """Gives the floor back (a cancelled or too short message), so the others need not wait the whole 35 s.
+        True when this account held it."""
+        gid = self._need_group(aid)
+        with self.tx():
+            n = self.db.execute('DELETE FROM floor WHERE grp=? AND account=?', (gid, aid)).rowcount
+        return gid, n > 0
+
+    def walkie_off(self, gid):
+        """Members who switched the walkie-talkie off: no voice is sent to them (spec 03)."""
+        return {r[0] for r in self.q('SELECT m.account FROM members m JOIN accounts a ON a.id=m.account '
+                                     'WHERE m.grp=? AND a.walkie=0', gid)}
+
     def put_voice(self, aid, data, ms, mime):
         gid = self._need_group(aid)
         if not data or len(data) > 1_000_000:

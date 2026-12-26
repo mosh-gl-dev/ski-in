@@ -40,10 +40,13 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.delay
 import app.skiin.core.sitedoc.SiteDoc
 
-/** Lets a screen move the camera of a [Map3D] it shows: a "whole site" button, a "where am I" button. */
 /** See [Map3DController.look]. */
 data class Look(val e: Double, val n: Double, val distanceM: Double, val headingDeg: Double)
 
+/**
+ * Lets a screen move the camera of a [Map3D] it shows: a "whole site" button, a "where am I" button, a friend the
+ * map was opened on ([centreOn]).
+ */
 class Map3DController {
     /** What was asked before the view existed; done when it arrives. Only the last request is kept. */
     private var pending: ((Map3DView) -> Unit)? = null
@@ -83,8 +86,8 @@ class Map3DController {
 
 /**
  * The mountain in 3D, drawn straight from the site document: snow terrain from [heights], the runs and lifts of
- * [doc], the names of its places, the navigation [route] when there is one, and the skier at [me]. Drag moves, pinch zooms, two fingers turn, and two
- * fingers sliding up or down together tilt.
+ * [doc], the names of its places, the navigation [route] when there is one, the [friends] of the group and the
+ * skier at [me]. Drag moves, pinch zooms, two fingers turn, and two fingers sliding up or down together tilt.
  *
  * A new [doc] object (the quick edit loop reloads the JSON) rebuilds only the lines and labels: the GL surface
  * and the terrain stay as they are, and the camera does not move.
@@ -97,12 +100,15 @@ fun Map3D(
     modifier: Modifier = Modifier,
     controller: Map3DController? = null,
     route: MapRoute? = null,
+    friends: List<Friend> = emptyList(),
 ) {
     var view by remember { mutableStateOf<Map3DView?>(null) }
     var tick by remember { mutableIntStateOf(0) }
     val density = LocalDensity.current.density
     val paints = remember(density) { LabelPaints(density) }
     val layout = remember { LabelLayout() }
+    val friendPaints = remember(density) { FriendPaints(density) }
+    val ordered = remember(friends) { Friend.drawOrder(friends) }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
 
     DisposableEffect(lifecycle, view) {
@@ -157,6 +163,15 @@ fun Map3D(
                 val v = view ?: return@Canvas
                 if (!v.camera.hasGround) return@Canvas
                 drawRoute(v, route, density)
+            }
+        }
+        if (ordered.isNotEmpty()) {
+            // a handful of markers: projected again on every frame, as the skier is
+            Canvas(Modifier.fillMaxSize()) {
+                tick
+                val v = view ?: return@Canvas
+                if (!v.camera.hasGround) return@Canvas
+                drawFriends(v.camera, ordered, friendPaints, density)
             }
         }
         if (measuring) {

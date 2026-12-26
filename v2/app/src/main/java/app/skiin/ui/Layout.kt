@@ -23,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -55,8 +56,10 @@ fun Page(
     val bars = LocalBars.current
     Column(Modifier.fillMaxSize().background(Ink.Bg)) {
         Column(
-            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())
-                .padding(start = 16.dp, end = 16.dp, top = bars.top + 8.dp, bottom = 16.dp),
+            // the status bar stays clear: the page scrolls below it, not under its clock and icons
+            Modifier.padding(top = bars.top).weight(1f).fillMaxWidth().clipToBounds().verticalScroll(rememberScrollState())
+                // with nothing below the page, its end must clear the system navigation bar
+                .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp + if (pinned == null && tabs == null) bars.bottom else 0.dp),
             verticalArrangement = Arrangement.spacedBy(gap),
             content = body,
         )

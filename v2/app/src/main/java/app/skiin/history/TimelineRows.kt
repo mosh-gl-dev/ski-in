@@ -148,9 +148,10 @@ private fun estimatedTag(e: Estimated): String? = when (e) {
 /** A plain row: a bold name and a grey remark beside it. A lift's name is Latin, as it is written on the map. */
 @Composable
 private fun Line(title: String, sub: String, latin: Boolean, tag: String?) {
-    Row(Modifier.fillMaxWidth().height(48.dp).padding(bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-        if (latin) CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { Txt(title, 15f, Modifier.weight(1f, fill = false), weight = 700, maxLines = 1) }
-        else Txt(title, 15f, Modifier.weight(1f, fill = false), weight = 700, maxLines = 1)
+    // a long name wraps to a second line instead of being cut to its first letter by the remark beside it
+    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (latin) CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { Txt(title, 15f, Modifier.weight(1f, fill = false), weight = 700, maxLines = 2, line = 20f) }
+        else Txt(title, 15f, Modifier.weight(1f, fill = false), weight = 700, maxLines = 2, line = 20f)
         Txt(sub, 12.5f, color = Ink.Dim, maxLines = 1)
         if (tag != null) GreyTag(tag)
     }

@@ -37,6 +37,7 @@ class App:
         r('POST', r'/v1/group/remove', self.remove)
         r('GET', r'/v1/group/stream', self.stream)
         r('POST', r'/v1/group/floor', self.floor)
+        r('DELETE', r'/v1/group/floor', self.release_floor)
         r('POST', r'/v1/group/voice', self.put_voice)
         r('GET', r'/v1/group/voice', self.get_voice)
         r('GET', r'/v1/invite/(?P<code>[A-Za-z0-9]{6})', self.preview)
@@ -162,10 +163,16 @@ class App:
             self.hub.send(gid, 'floor', {'speaker': rq.aid, 'until': out['until']}, skip=rq.aid)
         return 200, out
 
+    def release_floor(self, rq):
+        gid, held = self.st.release_floor(rq.aid)
+        if held:
+            self.hub.send(gid, 'floor', {'speaker': None, 'until': 0}, skip=rq.aid)
+        return 200, {'ok': True}
+
     def put_voice(self, rq):
         gid, v = self.st.put_voice(rq.aid, rq.body, rq.headers.get('X-Duration-Ms'),
                                    rq.headers.get('Content-Type'))
-        self.hub.send(gid, 'voice', v, skip=rq.aid)
+        self.hub.send(gid, 'voice', v, skip={rq.aid} | self.st.walkie_off(gid))
         return 200, {'ok': True, 'id': v['id']}
 
     def get_voice(self, rq):

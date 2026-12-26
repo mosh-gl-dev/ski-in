@@ -305,6 +305,23 @@ object Map3dRules {
     /** How much of the marker is left when a ridge stands between it and the eye. */
     const val ME_HIDDEN_ALPHA = 0.45f
 
+    // ---- friends of the group ("דמויות חברי הקבוצה עם שם", spec 04), drawn in the 2D layer like the skier
+    /** A friend's marker stands this high over the ground, metres. */
+    const val FRIEND_HEIGHT_M = 2.0
+    /** Radii of a friend's marker, dp: dark edge, white ring, the dot in their jacket's colour. */
+    const val FRIEND_EDGE_DP = 8.5f
+    const val FRIEND_RING_DP = 7f
+    const val FRIEND_DOT_DP = 5.2f
+    /** The amber ring round the friend the map was opened on ("הראה במפה", spec 05): radius and stroke, dp. */
+    const val FRIEND_MARK_DP = 13f
+    const val FRIEND_MARK_STROKE_DP = 2.5f
+    /** Text sizes of a friend's name and of the line under it (the age of the point), sp. */
+    const val FRIEND_NAME_SP = 12.5f
+    const val FRIEND_NOTE_SP = 10.5f
+    /** How much is left of a friend whose point is old ("סף עמעום דמות חבר", spec 10), and of one behind a ridge. */
+    const val FRIEND_DIM_ALPHA = 0.5f
+    const val FRIEND_HIDDEN_ALPHA = 0.45f
+
     // ---- the navigation route (drawn in the 2D layer over the picture)
     /** A route gets a point at least every this many metres, so it follows the ground. */
     const val ROUTE_STEP_M = 20f

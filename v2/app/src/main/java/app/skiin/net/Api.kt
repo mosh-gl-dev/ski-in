@@ -39,6 +39,8 @@ object Api {
     /** This app's account id on the current server, or null before the first call made one. */
     fun account(ctx: Context): String? = sp(ctx).takeIf { it.getString("for", null) == base(ctx) }?.getString("account", null)
 
+    /** One account per phone: two calls that start together (the group, the presence, the walkie) must not both make
+     * one, or the later answer replaces the account that the group knows. */
     @Synchronized
     private fun token(ctx: Context): String {
         val p = sp(ctx)
@@ -51,13 +53,21 @@ object Api {
 
     /** A call with the account. [readMs]: how long to wait for the answer (a map edit by a big model takes longer). */
     fun call(ctx: Context, method: String, path: String, body: JSONObject? = null, readMs: Int = READ_MS): JSONObject {
+        val used = token(ctx)
         try {
-            return send(ctx, method, path, body, token(ctx), readMs)
+            return send(ctx, method, path, body, used, readMs)
         } catch (f: Fail) {
             if (f.status != 401 || f.code != "no_account") throw f
-            sp(ctx).edit().remove("for").remove("token").remove("account").apply()   // the server forgot it
+            forget(ctx, used)
             return send(ctx, method, path, body, token(ctx), readMs)
         }
+    }
+
+    /** The server forgot the account: drop it, unless another call already put a new one in its place. */
+    @Synchronized
+    private fun forget(ctx: Context, used: String) {
+        val p = sp(ctx)
+        if (p.getString("token", null) == used) p.edit().remove("for").remove("token").remove("account").apply()
     }
 
     /** A call without the account and without any id (spec 12: presence, segments, answers). */

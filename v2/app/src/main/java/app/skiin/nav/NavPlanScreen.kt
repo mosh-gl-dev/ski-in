@@ -69,6 +69,8 @@ class NavPlanView(
     val nowMs: Long,
     /** The quick destination the current one was picked through: its chip is marked. */
     val quick: Quick? = null,
+    /** The user is in a group: the quick destination "חבר" is shown (spec 04). */
+    val friends: Boolean = false,
 ) {
     /** Guidance starts only at my own position, with an option open. */
     val canStart: Boolean get() = open != null && from == null && hasPosition
@@ -115,7 +117,7 @@ fun NavPlanScreen(v: NavPlanView, act: NavPlanActions) {
     ) {
         TopBar(stringResource(R.string.more_nav), act.back)
         Ends(v, act)
-        QuickRow(v.quick, act.quick)
+        QuickRow(v.quick, v.friends, act.quick)
         LevelPicker(v.level, act.level)
         val plan = v.plan
         when {
@@ -150,11 +152,12 @@ private fun StartButton(enabled: Boolean, onClick: () -> Unit) {
     }
 }
 
-/** The quick destinations, sharing the width of the row. "חבר" joins them when there are groups. */
+/** The quick destinations, sharing the width of the row. "חבר" joins them when the user is in a group ([friends]). */
 @Composable
-private fun QuickRow(chosen: Quick?, onPick: (Quick) -> Unit) {
+private fun QuickRow(chosen: Quick?, friends: Boolean, onPick: (Quick) -> Unit) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         for (q in Quick.entries) {
+            if (q == Quick.FRIEND && !friends) continue
             val on = q == chosen
             val shape = RoundedCornerShape(16.dp)
             Column(
@@ -164,6 +167,7 @@ private fun QuickRow(chosen: Quick?, onPick: (Quick) -> Unit) {
             ) {
                 LineIcon(
                     when (q) {
+                        Quick.FRIEND -> Icons.Person
                         Quick.FOOD -> Icons.Food
                         Quick.LIFT -> Icons.LiftCabin
                         Quick.TOILETS -> Icons.Toilets
@@ -174,6 +178,7 @@ private fun QuickRow(chosen: Quick?, onPick: (Quick) -> Unit) {
                 Txt(
                     stringResource(
                         when (q) {
+                            Quick.FRIEND -> R.string.nav_quick_friend
                             Quick.FOOD -> R.string.nav_quick_food
                             Quick.LIFT -> R.string.nav_quick_lift
                             Quick.TOILETS -> R.string.nav_quick_toilets

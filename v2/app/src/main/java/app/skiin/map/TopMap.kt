@@ -28,8 +28,11 @@ import androidx.compose.ui.unit.IntSize
 import app.skiin.core.Rules
 import app.skiin.core.sitedoc.Grade
 import app.skiin.core.sitedoc.SiteDoc
+import app.skiin.map3d.Friend
+import app.skiin.map3d.FriendPaints
 import app.skiin.map3d.MapRoute
 import app.skiin.map3d.MePosition
+import app.skiin.map3d.drawFriend
 import app.skiin.ui.Ink
 
 /** The lines of a document, ready to draw. Built once per loaded document. */
@@ -81,13 +84,18 @@ class TopMapState {
 
 /**
  * The mountain map drawn straight from the site's JSON document, seen from above: runs by grade, lifts, names
- * when there is room, the navigation [route] and the skier. Drag to move, pinch to zoom.
+ * when there is room, the navigation [route], the [friends] of the group (drawn as on the 3D map) and the skier.
+ * Drag to move, pinch to zoom.
  */
 @Composable
-fun TopMap(doc: SiteDoc, state: TopMapState, me: MePosition?, route: MapRoute?, modifier: Modifier = Modifier) {
+fun TopMap(
+    doc: SiteDoc, state: TopMapState, me: MePosition?, route: MapRoute?, modifier: Modifier = Modifier, friends: List<Friend> = emptyList(),
+) {
     val drawn = remember(doc) { Drawn(doc) }
     val routePaths = remember(route) { route?.lines?.map { l -> Path().also { add(it, l.xy) } } }
     val density = LocalDensity.current.density
+    val friendPaints = remember(density) { FriendPaints(density) }
+    val ordered = remember(friends) { Friend.drawOrder(friends) }
     val label = remember(density) {
         Paint(Paint.ANTI_ALIAS_FLAG).apply {
             textSize = 12f * density
@@ -180,6 +188,7 @@ fun TopMap(doc: SiteDoc, state: TopMapState, me: MePosition?, route: MapRoute?, 
             drawCircle(Ink.Amber, 6.5f * density, p)
             drawCircle(Ink.SnowLight, 3f * density, p)
         }
+        for (f in ordered) drawFriend(screen(f.e.toFloat(), f.n.toFloat()), f, friendPaints, density)
         if (me != null) {
             val p = screen(me.e.toFloat(), me.n.toFloat())
             drawCircle(Ink.Primary.copy(alpha = 0.25f), 16f * density, p)

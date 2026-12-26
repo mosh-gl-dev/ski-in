@@ -230,6 +230,57 @@ class NavShots {
         shoot("sim-1") { NavSimScreen(NavSimView(false, way.from?.title, way.to?.title, way.route), {}, {}) }
     }
 
+    /**
+     * A friend of the group: the list of "חבר", the plan screen leading to a friend, guidance once the friend
+     * stopped sharing, and the friends on the view from above (one marked, one with an old point).
+     */
+    @Test
+    fun friends() {
+        val site = Ischgl.site
+        val doc = Ischgl.doc
+        val a1 = site.target("lift:a1")!!
+        val food = site.targets.filter { it.onMap && it.kind == TargetKind.FOOD }
+        val now = Ischgl.NOW
+        fun at(id: String, t: NavTarget, ageMs: Long) =
+            app.skiin.map.MapFriendsTest.point(doc, id, t.end.e.toDouble(), t.end.n.toDouble(), now - ageMs)
+        val members = listOf("me" to "משה", "dana" to "דנה", "yoav" to "יואב", "noa" to "נועה", "omer" to "עומר")
+            .map { (id, name) -> app.skiin.group.Member(id, name, null, id == "omer") }
+        val ui = app.skiin.group.GroupUi(
+            loaded = true, me = "me", group = app.skiin.group.GroupView("g", "החבר׳ה באישגל", "me", members, null),
+            points = mapOf("me" to at("me", a1, 0), "dana" to at("dana", food[0], 30_000), "yoav" to at("yoav", food[1], 6 * 60_000L)),
+        )
+        val lines = FriendTargets.lines(site, ui, a1.end, Level.UP_TO_RED, now, "חבר")
+        shoot("friend-1-list") { NavFriendScreen(stringResource(R.string.nav_quick_friend_title), stringResource(R.string.nav_friend_group), lines, {}, {}) }
+
+        val dana = FriendTargets.target(lines.first().dest!!, site)
+        val plan = site.planner.plan(a1.end, dana.end, Level.UP_TO_RED, now)
+        shoot("friend-2-plan") {
+            NavPlanScreen(
+                NavPlanView(null, true, dana.title, Level.UP_TO_RED, plan, false, plan.options.firstOrNull { it.canOpen }, now, Quick.FRIEND, friends = true),
+                NavPlanActions(),
+            )
+        }
+        val trip = Trip(plan.options.first { it.canOpen }.route)
+        val going = trip.until { it.snap.current >= 0 && it.snap.fraction > .3f }
+        shoot("friend-3-go-stopped", GO) {
+            NavGoScreen(going, doc, NavGoActions(), stringResource(R.string.nav_friend_stopped, dana.title))
+        }
+
+        val marks = app.skiin.map.FriendMarks.of(ui, doc, now + 5 * 60_000L, "dana", "חבר") { "לפני $it דק׳" }
+        // me and both friends in one piece of the screen, 780 px wide
+        val es = listOf(a1, food[0], food[1]).map { it.end.e }
+        val ns = listOf(a1, food[0], food[1]).map { it.end.n }
+        val top = app.skiin.map.TopMapState().apply {
+            scale = 780f / ((es.max() - es.min()).coerceAtLeast(ns.max() - ns.min()) * 1.4f)
+            centre = androidx.compose.ui.geometry.Offset((es.max() + es.min()) / 2, -(ns.max() + ns.min()) / 2)
+        }
+        shoot("friend-4-top-map", PIECE) {
+            Box(Modifier.fillMaxSize().background(Ink.Snow)) {
+                app.skiin.map.TopMap(doc, top, app.skiin.map3d.MePosition(a1.end.e.toDouble(), a1.end.n.toDouble()), null, Modifier.fillMaxSize(), marks)
+            }
+        }
+    }
+
     private companion object {
         /** The guidance screen is as tall as its design: 1243 dp. */
         const val GO = 1266

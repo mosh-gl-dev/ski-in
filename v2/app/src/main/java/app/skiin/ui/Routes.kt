@@ -257,6 +257,7 @@ fun SettingsRoute(state: ShellState, prefs: Prefs) {
         prefs.selfOpen = v.selfOpen
         prefs.fullSampling = v.fullSampling
         prefs.hideMe = v.hideMe
+        if (prefs.walkie != v.walkie) app.skiin.group.GroupRepo.walkieChanged(context, v.walkie)
         prefs.walkie = v.walkie
         prefs.improveMap = v.improveMap
         prefs.autoBackup = v.autoBackup

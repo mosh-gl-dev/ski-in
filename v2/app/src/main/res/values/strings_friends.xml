@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Friends of the group on the mountain map and as a destination (spec 04, 05). -->
+<resources>
+    <!-- under a friend's name on the map, when the point is over 2 minutes old (spec 04: "לפני 4 דק׳") -->
+    <string name="friends_age">לפני %1$d דק׳</string>
+    <!-- a friend who has not given a name yet -->
+    <string name="friends_no_name">חבר</string>
+
+    <!-- the quick destination "חבר" and its list (spec 04) -->
+    <string name="nav_quick_friend">חבר</string>
+    <string name="nav_quick_friend_title">נווט אל חבר</string>
+    <string name="nav_friend_group">חברי הקבוצה</string>
+    <string name="nav_friend_hidden">מוסתר</string>
+    <!-- spec 10, "גיל מיקום": "מיקום מלפני 4 דק׳" -->
+    <string name="nav_friend_age">מיקום מלפני %1$d דק׳</string>
+    <string name="nav_friend_none">אין עוד חברים בקבוצה.</string>
+    <!-- spec 05 and spec 10, decision 17: the friend guidance leads to hid himself -->
+    <string name="nav_friend_stopped">%1$s הפסיק לשתף מיקום</string>
+</resources>

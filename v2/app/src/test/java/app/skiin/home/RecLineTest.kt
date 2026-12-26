@@ -23,9 +23,9 @@ class RecLineTest {
     }
 
     @Test
-    fun recordingWinsOverEverything() {
+    fun recordingWinsOverEverythingButAMissingPermission() {
         assertEquals(RecLine.Recording, line(rec = true, mode = RecMode.Recording))
-        assertEquals(RecLine.Recording, line(rec = true, mode = RecMode.Recording, missing = 1))
+        assertEquals(RecLine.PermissionMissing, line(rec = true, mode = RecMode.Recording, missing = 1))
         // recording by hand far from the resorts (development) shows as recording too
         assertEquals(RecLine.Recording, line(rec = true))
     }

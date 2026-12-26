@@ -20,6 +20,8 @@ import app.skiin.group.GroupView
 import app.skiin.group.JoinAsk
 import app.skiin.group.MyNameAsk
 import app.skiin.group.MyPlace
+import app.skiin.group.WalkieCard
+import app.skiin.nav.FriendDest
 import app.skiin.net.Api
 import app.skiin.rec.PlaceState
 import app.skiin.rec.RecState
@@ -71,6 +73,7 @@ fun GroupRoute(state: ShellState) {
     val inviteTitle = ui.group?.name ?: ""
     GroupScreen(
         ui, me, now, busy = busy, error = error,
+        walkie = { WalkieCard(ui, openSettings = { state.go(Dest.Settings) }) },
         act = GroupActions(
             back = { state.back() },
             needName = { then -> if (ui.myName.isNotEmpty()) then() else askName = then },
@@ -99,6 +102,14 @@ fun GroupRoute(state: ShellState) {
             remove = { id -> run { GroupRepo.remove(context, id) } },
             retry = { listenKey++ },
             removedSeen = { GroupRepo.seenRemoved() },
+            showOnMap = { m ->
+                state.map.focusFriend = m.id
+                state.go(Dest.DevMap)
+            },
+            navigateTo = { m, p ->
+                state.nav.pickFriend(FriendDest.of(m, p, context.getString(R.string.friends_no_name)))
+                state.go(Dest.NavPlan)
+            },
         ),
     )
     askName?.let { then ->

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The walkie-talkie of the group screen (spec 05, "ווקי-טוקי"). -->
+<resources>
+    <string name="walkie_talk">לחץ ודבר</string>
+    <string name="walkie_to_all">מדבר לכל הקבוצה</string>
+    <string name="walkie_asking">מתחבר…</string>
+    <string name="walkie_release">משחרר ושולח</string>
+    <string name="walkie_slide">החלקה למטה מבטלת</string>
+    <string name="walkie_sending">שולח…</string>
+    <string name="walkie_failed">ההודעה לא נשלחה</string>
+    <string name="walkie_send_again">שלח שוב</string>
+    <string name="walkie_delete">מחק</string>
+    <!-- The leading RLM keeps the line right-to-left when the name is in Latin letters ("Dana מדבר" would read backwards). -->
+    <string name="walkie_speaking">‏%1$s מדבר</string>
+    <string name="walkie_speaking_someone">חבר אחר מדבר</string>
+    <string name="walkie_no_signal">אין קליטה, אי אפשר לדבר עכשיו</string>
+    <string name="walkie_alone">אין עדיין למי לדבר</string>
+    <string name="walkie_off">הווקי-טוקי כבוי</string>
+    <string name="walkie_turn_on">הפעל בהגדרות</string>
+    <string name="walkie_too_short">ההודעה קצרה מדי ולא נשלחה</string>
+    <string name="walkie_cancelled">ההודעה בוטלה</string>
+    <string name="walkie_mic_busy">המיקרופון תפוס כרגע. נסה שוב</string>
+    <string name="walkie_error">משהו השתבש. נסה שוב</string>
+    <string name="walkie_mic_why">כדי לדבר עם הקבוצה צריך גישה למיקרופון. אפשר לתת אותה בהגדרות המכשיר. לשמוע הודעות אפשר גם בלי.</string>
+    <string name="walkie_mic_settings">פתח את הגדרות המכשיר</string>
+    <string name="walkie_last">הודעה אחרונה</string>
+    <string name="walkie_last_from">הודעה אחרונה · %1$s</string>
+    <string name="walkie_me">אני</string>
+    <string name="walkie_now">לפני רגע</string>
+    <string name="walkie_min_ago">לפני %1$d דק׳</string>
+    <string name="walkie_hours_ago">לפני %1$d שע׳</string>
+    <string name="walkie_unheard">לא נשמעה</string>
+    <string name="walkie_play">השמע את ההודעה האחרונה</string>
+    <string name="walkie_stop">עצור</string>
+</resources>

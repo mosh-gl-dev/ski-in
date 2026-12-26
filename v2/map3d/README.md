@@ -8,7 +8,14 @@ Map3D(doc = doc, heights = Heights.parse(heightsJson), me = MePosition(doc.east(
 ```
 
 A new `doc` object rebuilds only the lines and labels (the quick edit loop); the GL surface, the terrain and the
-camera stay. `Map3DController` gives a screen `fit()` and `centreOn(e, n)`.
+camera stay. `Map3DController` gives a screen `fit()` and `centreOn(e, n, distanceM)` (also used to open the map
+on a friend).
+
+`Map3D(..., friends = listOf(Friend(id, name, e, n, colour, dim, note, marked)))` stands the friends of the group
+on the map: a dot in the colour of their jacket in a white ring and a dark edge, their name on a plate above it,
+the age of an old point under the name, faint when `dim`, an amber ring round the `marked` one. The view from
+above draws them with the same `drawFriend`, so the two views agree. Like the skier, they are a 2D layer
+projected on every frame; a handful of markers cost nothing next to the terrain.
 
 Gestures: one finger moves, two fingers zoom and turn, two fingers sliding up or down together tilt (between
 straight down and 75 degrees; "whole site" forgets the tilt). The skier's marker pulses; `MePosition(approximate =
@@ -30,8 +37,9 @@ true)` draws it hollow and still, `MePosition(pulse = false)` solid and still (s
 | `Labels.kt` | Names and run numbers, and which of them get room. |
 | `Shaders.kt`, `Uniforms.kt` | The GLSL ES 3.00 programs and the values they are given. |
 | `MapRenderer.kt`, `Map3DView.kt`, `Map3D.kt` | The only Android code: GL calls, touch, the composable and its 2D label layer. |
+| `Friends.kt` | The friends of the group over the picture: what the map is told about one, the order they are drawn in (tested on the PC), and their marker, drawn with Android text. |
 
-Everything above the last row is plain Kotlin and is tested on the PC:
+Everything above the last two rows is plain Kotlin and is tested on the PC:
 
 ```
 .\gradlew.bat :map3d:assembleDebug :map3d:testDebugUnitTest

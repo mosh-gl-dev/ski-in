@@ -18,8 +18,11 @@ import app.skiin.core.sitedoc.SiteDoc
 /** What a line of the destination list is. The list is grouped by it, in this order. */
 enum class TargetKind { LIFT, FOOD, TOILETS, VILLAGE, PEAK, OTHER }
 
-/** The quick destinations of the plan screen. "חבר" joins them when there are groups. */
-enum class Quick(val kind: TargetKind?) { FOOD(TargetKind.FOOD), LIFT(TargetKind.LIFT), TOILETS(TargetKind.TOILETS), HOTEL(null) }
+/**
+ * The quick destinations of the plan screen, in the order of the row. "חבר" is shown only to someone in a group
+ * (spec 04); it and "למלון" have no kind of target of the map behind them.
+ */
+enum class Quick(val kind: TargetKind?) { FRIEND(null), FOOD(TargetKind.FOOD), LIFT(TargetKind.LIFT), TOILETS(TargetKind.TOILETS), HOTEL(null) }
 
 /** One line of the destination list: a lift (its bottom station) or a place of the map. */
 class NavTarget(
@@ -75,6 +78,9 @@ class NavModel {
     /** Null: from my position. */
     var from by mutableStateOf<NavTarget?>(null)
     var to by mutableStateOf<NavTarget?>(null)
+    /** The friend [to] leads to, when the destination is one; null for a place of the map. */
+    var friend by mutableStateOf<FriendDest?>(null)
+        private set
     /** The quick destination the current one was picked through; it is the chip that is marked. */
     var quick by mutableStateOf<Quick?>(null)
     var level by mutableStateOf(Level.UP_TO_RED)
@@ -95,13 +101,24 @@ class NavModel {
     fun use(next: NavSite, nowMs: Long) {
         val old = shown
         site = next
-        from = next.target(from?.id)
-        to = next.target(to?.id)
+        from = again(from, next)
+        to = friend?.let { FriendTargets.target(it, next) } ?: again(to, next)
         val dest = to
         // a route from my position starts again where it started; one from a chosen point, at that point
         val start = if (shownFromMe) old?.from else from?.end
         shown = if (old == null || dest == null || start == null) null
         else next.planner.plan(start, dest.end, level, nowMs).options.firstOrNull { shownKind in it.kinds && it.canOpen }?.route
+    }
+
+    /**
+     * [t] on the new map [next], found by id. A friend's point that "swap" made a fixed end is no target of the map:
+     * it is kept where it is and snapped to the new network.
+     */
+    private fun again(t: NavTarget?, next: NavSite): NavTarget? {
+        if (t == null) return null
+        next.target(t.id)?.let { return it }
+        if (!t.id.startsWith(FriendTargets.ID_PREFIX)) return null
+        return NavTarget(t.id, t.kind, t.title, t.sign, t.end, next.planner.nodeOf(t.end) >= 0)
     }
 
     /** The card that is open: the one the user opened when it can be, else the first that can. */
@@ -130,11 +147,36 @@ class NavModel {
         from = b
         to = a
         quick = null
+        // the friend's point becomes a fixed start; it no longer follows them
+        friend = null
     }
 
     /** The picked destination; [through] is the quick destination it came from, if any. */
     fun pickTo(target: NavTarget, through: Quick? = null) {
         to = target
         quick = through
+        friend = null
+    }
+
+    /**
+     * "נווט אל [שם]" and the list of "חבר" (spec 04, 05): the destination is the friend's last point. It can be
+     * called before the network is built; the destination is put on the map as soon as it is ([use]).
+     */
+    fun pickFriend(f: FriendDest) {
+        friend = f
+        quick = Quick.FRIEND
+        to = site?.let { FriendTargets.target(f, it) }
+    }
+
+    /**
+     * The friend who is the destination has a new point [now]: the destination follows when they moved more than
+     * [FriendTargets.MOVED_M] (spec 04), which plans the options again. A friend who stops sharing sends no point,
+     * so the destination stays at the last one seen.
+     */
+    fun followFriend(now: FriendDest) {
+        val was = friend ?: return
+        if (was.id != now.id || !FriendTargets.moved(was, now)) return
+        friend = now
+        to = site?.let { FriendTargets.target(now, it) }
     }
 }

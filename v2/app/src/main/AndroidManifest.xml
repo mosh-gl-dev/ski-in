@@ -14,6 +14,9 @@
     <!-- the server: the group, the walkie-talkie, map editing in words (spec 12) -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <!-- the walkie-talkie: asked on the first press of "לחץ ודבר" (spec 05); its vibrations -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.VIBRATE" />
     <!-- the recording comes back by itself after the phone was restarted (spec 10, rule 6) -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 

@@ -334,6 +334,35 @@ class Walkie(Base):
         finally:
             st.close()
 
+    def test_release_and_switched_off(self):
+        a, ta = self.new('Anna')
+        b, tb = self.new('Ben')
+        _, g = self.call('POST', '/v1/groups', {'name': 'GG'}, ta)
+        self.call('POST', '/v1/join', {'code': g['invite']['code']}, tb)
+        st = Stream(self.port, tb)
+        try:
+            st.wait('snapshot')
+            self.assertTrue(self.call('POST', '/v1/group/floor', token=ta)[1]['granted'])
+            self.assertFalse(self.call('POST', '/v1/group/floor', token=tb)[1]['granted'])
+            self.assertEqual(self.call('DELETE', '/v1/group/floor', token=tb)[0], 200)   # not his: nothing changes
+            self.assertFalse(self.call('POST', '/v1/group/floor', token=tb)[1]['granted'])
+            self.call('DELETE', '/v1/group/floor', token=ta)                         # a cancelled message
+            f = st.wait('floor', 2)[1]
+            self.assertEqual(f, {'speaker': None, 'until': 0})
+            self.assertTrue(self.call('POST', '/v1/group/floor', token=tb)[1]['granted'])
+            self.call('DELETE', '/v1/group/floor', token=tb)
+            # Ben switched the walkie-talkie off: Anna's message is not sent to him
+            self.call('PUT', '/v1/me', {'walkie': False}, tb)
+            self.call('POST', '/v1/group/floor', token=ta)
+            self.assertEqual(self.call('POST', '/v1/group/voice', b'OggS', ta, {'Content-Type': 'audio/ogg',
+                                                                                'X-Duration-Ms': '1500'})[0], 200)
+            self.call('POST', '/v1/group/floor', token=ta)
+            self.call('DELETE', '/v1/group/floor', token=ta)
+            st.wait('floor', 4)                                   # later events arrived, the voice did not
+            self.assertEqual([e for e, _ in st.events if e == 'voice'], [])
+        finally:
+            st.close()
+
     def test_too_long(self):
         _, ta = self.new()
         self.call('POST', '/v1/groups', {'name': 'GG'}, ta)

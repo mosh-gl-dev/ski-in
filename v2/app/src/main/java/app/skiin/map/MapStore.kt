@@ -109,6 +109,11 @@ class MapModel {
         internal set
     /** True for the 3D view, false for the view from above. */
     var view3d by mutableStateOf(true)
+    /**
+     * "הראה את [שם] במפה" (spec 05): the member id of the friend the map is to open on. The map screen looks at
+     * them and marks them once, then sets this back to null; a friend with no point at the site is let go.
+     */
+    var focusFriend by mutableStateOf<String?>(null)
     internal var stamp = Long.MIN_VALUE
     internal var heightsRead = false
 

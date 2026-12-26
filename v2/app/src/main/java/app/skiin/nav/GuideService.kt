@@ -36,10 +36,10 @@ import kotlinx.coroutines.launch
 /** How the simulated skier behaves; null in [GuideStart.sim] means the real position. */
 enum class SimKind { PLAIN, WRONG_TURN }
 
-/** What "התחל ניווט" hands over: the site, the open option, and how it was chosen. */
+/** What "התחל ניווט" hands over: the site, the open option, how it was chosen, and the [friend] it leads to, if any. */
 class GuideStart(
     val doc: SiteDoc, val planner: NavPlanner, val route: NavRoute, val level: Level, val kind: OptionKind,
-    val sim: SimKind? = null,
+    val sim: SimKind? = null, val friend: FriendDest? = null,
 )
 
 /**
@@ -54,16 +54,22 @@ object NavGuidance {
 
     val active: Boolean get() = flow.value != null
 
+    /** The friend the running guidance leads to; the guidance screen tells when they stop sharing (spec 05). */
+    var friend: FriendDest? = null
+        private set
+
     internal var pending: GuideStart? = null
     internal var session: GuideSession? = null
 
     internal fun set(ui: GuideUi?) {
         flow.value = ui
+        if (ui == null) friend = null
     }
 
     /** Starts guidance along [start]; one that is going on is replaced. Call it while the app is on the screen. */
     fun start(context: Context, start: GuideStart) {
         pending = start
+        friend = start.friend
         context.startForegroundService(Intent(context, GuideService::class.java))
     }
 

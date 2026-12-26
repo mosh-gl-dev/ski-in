@@ -23,6 +23,8 @@ import app.skiin.core.nav.NavEnd
 import app.skiin.core.nav.NavRoute
 import app.skiin.core.nav.OptionKind
 import app.skiin.core.nav.Plan
+import app.skiin.group.GroupRepo
+import app.skiin.map.KeepGroupLive
 import app.skiin.map.KeepMapLoaded
 import app.skiin.rec.RecState
 import app.skiin.ui.Dest
@@ -81,6 +83,15 @@ fun NavPlanRoute(state: ShellState) {
     }
     val me = myPosition(state)
     val site = nav.site
+    KeepGroupLive()
+    val group by GroupRepo.state.collectAsStateWithLifecycle()
+    val noName = stringResource(R.string.friends_no_name)
+    // a friend who is the destination and moves takes the destination along (spec 04)
+    // a friend who hides is not followed: the destination stays at the last point that was shared (spec 04)
+    val friendNow = nav.friend?.id?.let { FriendTargets.current(it, group, noName) }
+    LaunchedEffect(friendNow) {
+        if (friendNow != null) nav.followFriend(friendNow)
+    }
     // the moment the shown options were planned for: their arrival times are counted from it
     val now = remember(site, nav.from, nav.to, nav.level, me) { System.currentTimeMillis() }
     val from = nav.from?.end ?: me
@@ -95,9 +106,10 @@ fun NavPlanRoute(state: ShellState) {
     val here = stringResource(R.string.nav_point_here)
     NavPlanScreen(
         NavPlanView(
-            from = nav.from?.title, hasPosition = me != null, to = nav.to?.title, level = nav.level, plan = plan,
+            // a friend chosen before the network was built is the destination already
+            from = nav.from?.title, hasPosition = me != null, to = nav.to?.title ?: nav.friend?.name, level = nav.level, plan = plan,
             planning = site == null || (planned?.first != now && to != null && from != null),
-            open = open, nowMs = now, quick = nav.quick,
+            open = open, nowMs = now, quick = nav.quick, friends = group.group != null,
         ),
         NavPlanActions(
             back = { state.back() },
@@ -127,7 +139,7 @@ fun NavPlanRoute(state: ShellState) {
                 val doc = site?.doc
                 if (open != null && site != null && doc != null && nav.from == null) {
                     nav.show(open)
-                    NavGuidance.start(context, GuideStart(doc, site.planner, open.route, nav.level, open.kinds.first()))
+                    NavGuidance.start(context, GuideStart(doc, site.planner, open.route, nav.level, open.kinds.first(), friend = nav.friend))
                     // the guidance screen takes the place of this one: back from it leads to where planning began
                     state.back()
                     state.go(Dest.NavGo)
@@ -162,27 +174,35 @@ fun NavPickRoute(state: ShellState, start: Boolean, quick: Quick? = null) {
     val site = nav.site
     val from = nav.from?.end ?: myPosition(state)
     val level = nav.level
+    val title = stringResource(
+        when (quick) {
+            Quick.FRIEND -> R.string.nav_quick_friend_title
+            Quick.FOOD -> R.string.nav_quick_food_title
+            Quick.LIFT -> R.string.nav_quick_lift_title
+            Quick.TOILETS -> R.string.nav_quick_toilets_title
+            Quick.HOTEL -> R.string.nav_quick_hotel_title
+        },
+    )
+    val group = stringResource(
+        when (quick) {
+            Quick.FRIEND -> R.string.nav_friend_group
+            Quick.FOOD -> R.string.nav_pick_food
+            Quick.LIFT -> R.string.nav_pick_lifts
+            Quick.TOILETS -> R.string.nav_quick_toilets
+            Quick.HOTEL -> R.string.nav_quick_hotel_group
+        },
+    )
+    if (quick == Quick.FRIEND) {
+        NavFriendRoute(state, title, group, from)
+        return
+    }
     val lines by produceState<List<QuickLine>?>(null, site, from, level, quick) {
         value = null
         if (site != null) value = withContext(Dispatchers.Default) { QuickLines.of(site, quick, from, level, System.currentTimeMillis()) }
     }
     NavQuickScreen(
-        title = stringResource(
-            when (quick) {
-                Quick.FOOD -> R.string.nav_quick_food_title
-                Quick.LIFT -> R.string.nav_quick_lift_title
-                Quick.TOILETS -> R.string.nav_quick_toilets_title
-                Quick.HOTEL -> R.string.nav_quick_hotel_title
-            },
-        ),
-        group = stringResource(
-            when (quick) {
-                Quick.FOOD -> R.string.nav_pick_food
-                Quick.LIFT -> R.string.nav_pick_lifts
-                Quick.TOILETS -> R.string.nav_quick_toilets
-                Quick.HOTEL -> R.string.nav_quick_hotel_group
-            },
-        ),
+        title = title,
+        group = group,
         sub = if (quick == Quick.HOTEL) stringResource(R.string.nav_quick_hotel_sub) else null,
         lines = lines,
         onBack = { state.back() },
@@ -194,6 +214,26 @@ fun NavPickRoute(state: ShellState, start: Boolean, quick: Quick? = null) {
     )
 }
 
+/** The list of "חבר": the friends of the group, planned to from [from] whenever one of them moves. */
+@Composable
+private fun NavFriendRoute(state: ShellState, title: String, group: String, from: NavEnd?) {
+    KeepGroupLive()
+    val nav = state.nav
+    val site = nav.site
+    val level = nav.level
+    val ui by GroupRepo.state.collectAsStateWithLifecycle()
+    val noName = stringResource(R.string.friends_no_name)
+    val lines by produceState<List<FriendLine>?>(null, site, ui, from, level) {
+        if (site != null) value = withContext(Dispatchers.Default) { FriendTargets.lines(site, ui, from, level, System.currentTimeMillis(), noName) }
+    }
+    NavFriendScreen(title, group, lines, onBack = { state.back() }, onPick = { picked ->
+        // the list may be a moment old: a friend who has just hidden is not picked, one who moved is picked where they are now
+        val now = FriendTargets.current(picked.id, GroupRepo.state.value, noName) ?: return@NavFriendScreen
+        nav.pickFriend(now)
+        state.back()
+    })
+}
+
 /** What the list of a quick destination holds. */
 object QuickLines {
     /**
@@ -202,8 +242,8 @@ object QuickLines {
      * map's list and without minutes. A few milliseconds a place: call it off the main thread.
      */
     fun of(site: NavSite, quick: Quick, from: NavEnd?, level: Level, nowMs: Long): List<QuickLine> {
-        val all = site.targets.filter { it.onMap && if (quick.kind == null) it.kind != TargetKind.LIFT else it.kind == quick.kind }
-        if (quick.kind == null || from == null) return all.map { QuickLine(it, null) }
+        val all = site.targets.filter { it.onMap && if (quick == Quick.HOTEL) it.kind != TargetKind.LIFT else it.kind == quick.kind }
+        if (quick == Quick.HOTEL || from == null) return all.map { QuickLine(it, null) }
         return all.map { t ->
             // the first option is always the easiest way, the one the plan screen opens
             val minutes = site.planner.plan(from, t.end, level, nowMs).options.firstOrNull()?.route?.totalMinutes
@@ -219,6 +259,12 @@ fun NavGoRoute(state: ShellState) {
     val context = LocalContext.current
     val prefs = remember { Prefs(context) }
     val ui by NavGuidance.ui.collectAsStateWithLifecycle()
+    KeepGroupLive()
+    val group by GroupRepo.state.collectAsStateWithLifecycle()
+    // spec 05: guidance goes on to the last point seen, and says why the friend no longer moves
+    val friend = NavGuidance.friend
+    // a right-to-left mark first: a name in Latin letters would otherwise turn the whole line left-to-right
+    val friendNote = if (friend != null && FriendTargets.stoppedSharing(friend.id, group)) "‏" + stringResource(R.string.nav_friend_stopped, friend.name) else null
     var seen by remember { mutableStateOf(false) }
     val now = ui
     if (now != null) seen = true
@@ -247,6 +293,7 @@ fun NavGoRoute(state: ShellState) {
             harder = { NavGuidance.acceptHarder() },
             end = { NavGuidance.stop(context) },
         ),
+        friendNote,
     )
 }
 

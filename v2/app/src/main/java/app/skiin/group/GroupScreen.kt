@@ -1,6 +1,7 @@
 package app.skiin.group
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -69,13 +70,20 @@ class GroupActions(
     val remove: (String) -> Unit = {},
     val retry: () -> Unit = {},
     val removedSeen: () -> Unit = {},
+    /** "הראה את [שם] במפה". */
+    val showOnMap: (Member) -> Unit = {},
+    /** "נווט אל [שם]"; offered only when I have a position. */
+    val navigateTo: (Member, Point) -> Unit = { _, _ -> },
 )
 
 private enum class Ask { None, Create, Code, Leave, Rename, RemovePick }
 
 /** "הקבוצה שלי" (spec 05). No speed of anyone, and no ranking, anywhere on it. */
 @Composable
-fun GroupScreen(ui: GroupUi, me: MyPlace, nowMs: Long, act: GroupActions, busy: Boolean = false, error: String? = null) {
+fun GroupScreen(
+    ui: GroupUi, me: MyPlace, nowMs: Long, act: GroupActions, busy: Boolean = false, error: String? = null,
+    walkie: @Composable () -> Unit = {},
+) {
     var ask by remember { mutableStateOf(Ask.None) }
     var removeWho by remember { mutableStateOf<Member?>(null) }
     var menu by remember { mutableStateOf(false) }
@@ -107,7 +115,7 @@ fun GroupScreen(ui: GroupUi, me: MyPlace, nowMs: Long, act: GroupActions, busy: 
             !ui.loaded && ui.offline -> TextLink(stringResource(R.string.grp_retry), act.retry)
             !ui.loaded -> Skeleton()
             g == null -> NoGroup(busy, onCreate = { act.needName { ask = Ask.Create } }, onCode = { act.needName { ask = Ask.Code } })
-            else -> InGroup(ui, g, me, nowMs, hidden, act)
+            else -> InGroup(ui, g, me, nowMs, hidden, act, walkie)
         }
     }
 
@@ -168,7 +176,7 @@ private fun NoGroup(busy: Boolean, onCreate: () -> Unit, onCode: () -> Unit) {
 }
 
 @Composable
-private fun InGroup(ui: GroupUi, g: GroupView, me: MyPlace, nowMs: Long, hidden: Boolean, act: GroupActions) {
+private fun InGroup(ui: GroupUi, g: GroupView, me: MyPlace, nowMs: Long, hidden: Boolean, act: GroupActions, walkie: @Composable () -> Unit) {
     val onMountain = g.members.count { m -> !m.hidden && ui.points[m.id]?.let { nowMs - it.t < ON_MOUNTAIN_MS } == true } +
         (if (!hidden && me.atSite && me.recording) 1 else 0)
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -190,20 +198,16 @@ private fun InGroup(ui: GroupUi, g: GroupView, me: MyPlace, nowMs: Long, hidden:
             Txt(stringResource(R.string.grp_friends), 17f, Modifier.weight(1f), weight = 800)
             Txt(stringResource(if (me.lat != null) R.string.grp_by_distance else R.string.grp_no_me), 12.5f, color = Ink.Dim)
         }
+        var open by remember { mutableStateOf<String?>(null) }
         Card(Modifier.fillMaxWidth()) {
             val rows = sortMembers(others, ui.points, me, nowMs)
             rows.forEachIndexed { i, m ->
                 if (i > 0) RowLine()
-                MemberRow(m, ui.points[m.id], me, nowMs, m.id == g.admin)
+                MemberRow(m, ui.points[m.id], me, nowMs, m.id == g.admin, open == m.id, { open = if (open == m.id) null else m.id }, act)
             }
         }
     }
-    Card(Modifier.fillMaxWidth(), pad = PaddingValues(16.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconBubble(Icons.Speaker, bg = Ink.Chip, tint = Ink.Dim)
-            Txt(stringResource(R.string.grp_walkie_soon), 14f, color = Ink.Dim, line = 20f)
-        }
-    }
+    walkie()
 }
 
 @Composable
@@ -234,10 +238,14 @@ private fun Availability(hidden: Boolean, me: MyPlace, offline: Boolean, onChang
 }
 
 @Composable
-private fun MemberRow(m: Member, p: Point?, me: MyPlace, nowMs: Long, admin: Boolean) {
+private fun MemberRow(
+    m: Member, p: Point?, me: MyPlace, nowMs: Long, admin: Boolean, open: Boolean, toggle: () -> Unit, act: GroupActions,
+) {
     val shown = !m.hidden && p != null
+    Column {
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 68.dp).padding(horizontal = 14.dp, vertical = 10.dp),
+        Modifier.fillMaxWidth().heightIn(min = 68.dp).then(if (shown) Modifier.clickable(onClick = toggle) else Modifier)
+            .padding(horizontal = 14.dp, vertical = 10.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically,
     ) {
         Face(faceOf(m), 44.dp, Modifier.alpha(if (m.hidden) .4f else 1f))
@@ -262,6 +270,25 @@ private fun MemberRow(m: Member, p: Point?, me: MyPlace, nowMs: Long, admin: Boo
             }
         }
         if (m.hidden) Tag(stringResource(R.string.grp_tag_hidden), Ink.AmberSoft, Ink.Warn)
+    }
+    // spec 05: the two actions only for a friend whose position is shown; "נווט אל" needs my position
+    if (open && shown) {
+        Row(
+            Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, bottom = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            val name = m.name.ifEmpty { "—" }
+            PillButton(stringResource(R.string.grp_show_on_map, name), Ink.PrimarySoft, Ink.PrimaryText, { act.showOnMap(m) },
+                Modifier.weight(1f), pad = 12.dp)
+            val canNav = me.lat != null && me.lon != null
+            PillButton(stringResource(R.string.grp_navigate_to, name), if (canNav) Ink.PrimarySoft else Ink.Chip,
+                if (canNav) Ink.PrimaryText else Ink.Dim, { if (canNav) act.navigateTo(m, p!!) }, Modifier.weight(1f), pad = 12.dp)
+        }
+        if (me.lat == null || me.lon == null) {
+            Txt(stringResource(R.string.grp_navigate_no_me), 12.5f, Modifier.padding(start = 14.dp, end = 14.dp, bottom = 12.dp),
+                color = Ink.Dim, line = 18f)
+        }
+    }
     }
 }
 

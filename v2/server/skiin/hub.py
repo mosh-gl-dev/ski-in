@@ -40,10 +40,12 @@ class Hub:
                     del self.groups[gid]
 
     def send(self, gid, ev, data, skip=None):
+        """[skip]: one account, or several (the sender, and those who switched the walkie-talkie off)."""
+        skips = {skip} if isinstance(skip, str) else set(skip or ())
         with self.lock:
             targets = list(self.groups.get(gid, ()))
         for lis in targets:
-            if lis.account != skip:
+            if lis.account not in skips:
                 lis.put(ev, data)
 
     def kick(self, gid, account):

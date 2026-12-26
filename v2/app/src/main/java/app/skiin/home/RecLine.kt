@@ -24,8 +24,11 @@ enum class RecLine {
          * ([recording]). Warnings are shown only inside the recording range, because far from the resorts
          * nothing is recorded anyway. [pretend] is the development switch "כאילו אני באתר": outside a stay it
          * offers "המשך", which records by hand wherever the phone is.
+         * While recording, a missing permission still wins: it is what stops the recording once the screen goes
+         * off, so it must be seen now. "עצור" stays on the permanent notification.
          */
         fun of(recording: Boolean, mode: RecMode, pretend: Boolean, locationOn: Boolean, missing: Int): RecLine = when {
+            recording && missing > 0 -> PermissionMissing
             recording -> Recording
             mode == RecMode.Stopped -> Stopped
             mode == RecMode.Sleeping && !pretend -> Far
