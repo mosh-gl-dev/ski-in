@@ -13,6 +13,11 @@ object EditConst {
     const val BASE_URL = "http://127.0.0.1:8787"
 
     const val EDIT_PATH = "/edit"
+    /** The Ski-In server (v2/server): the edit, and the submit after "אישור". */
+    const val SERVER_EDIT_PATH = "/v1/edit"
+    const val SERVER_SUBMIT_PATH = "/v1/edit/submit"
+    /** Spec 10 ("מרחק למשקל 2 בתשובה"): within this many metres of a run's entry or a lift's bottom station, a report weighs 2. */
+    const val WEIGHT2_M = 50.0
     const val HEALTH_PATH = "/health"
 
     const val CONNECT_TIMEOUT_MS = 3_000
@@ -54,7 +59,7 @@ object EditConst {
     const val DEVICE = "phone"
 
     /** batch_schema req: the user's words kept with a batch, cut as the harness cuts them. */
-    const val REQ_MAX = 500
+    const val REQ_MAX = 300           // the Ski-In server takes 2-300 characters (v2/server README)
 
     /** context.py: finger candidates within this distance of a line (points use the same radius). */
     const val CAND_LINE_M = 80.0

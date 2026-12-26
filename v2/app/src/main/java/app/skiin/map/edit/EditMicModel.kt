@@ -391,6 +391,13 @@ class EditMicModel(
                         val shown = emit(step.doc, base?.hash ?: "")
                         if (shown) ui = MicUi.Saved(step.messageHe, step.summaryHe, step.doc.warningsHe)
                         openUndo()
+                        step.submit?.let { sub ->
+                            // the server's review queue: best effort, off the UI path; the edit is already the user's own
+                            scope.launch(io) {
+                                val r = runCatching { client.submit(sub.serverBatch, sub.weight) }.getOrNull()
+                                android.util.Log.i("EditMic", "submit ${sub.serverBatch} w=${sub.weight}: ${r?.javaClass?.simpleName}")
+                            }
+                        }
                     }
                     is EditStep.NotDone -> ui = MicUi.Message(step.messageHe, codesOf(step.errors.map { it.code }), MicTone.Warn)
                 }

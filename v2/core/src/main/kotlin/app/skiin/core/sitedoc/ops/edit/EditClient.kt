@@ -53,6 +53,8 @@ class EditProposal(
     val proposal: Proposal,
     /** The ops context it was validated with (finger, me, focus point...): accept() re-resolves with it. */
     val ctx: DocCtx,
+    /** The server's id of the batch it answered with (answer.batch.batch): what POST /v1/edit/submit takes. */
+    val serverBatch: String? = null,
 ) {
     val summaryText: String get() = summaryHe.joinToString("\n")
 }
@@ -188,12 +190,27 @@ data class EditRequest(
  * resolves and checks it with DocOps.propose against the phone's own base + personal layer, and uses the phone's
  * resolution (`res`), never the server's. Texts for the user are cleaned ([EditClean.display]).
  */
+/**
+ * How one HTTP exchange is made when it is not the client's own HttpURLConnection: the app passes one that goes
+ * through its account (app.skiin.net.Api: token, base URL, account made on first use). Runs on the client's worker
+ * thread inside the client's deadline; a cancelled or late call is abandoned, its answer dropped.
+ */
+fun interface EditTransport {
+    fun exchange(method: String, path: String, body: String?, readMs: Int): EditClient.Raw
+}
+
 class EditClient(
     val baseUrl: String = EditConst.BASE_URL,
     private val connectTimeoutMs: Int = EditConst.CONNECT_TIMEOUT_MS,
     private val readTimeoutMs: Int = EditConst.READ_TIMEOUT_MS,
     private val totalTimeoutMs: Long = EditConst.totalTimeoutMs(connectTimeoutMs, readTimeoutMs),
     private val maxAnswerBytes: Int = EditConst.MAX_ANSWER_BYTES,
+    /** null = this client's own HTTP to [baseUrl] (the PC harness); else every exchange goes through it. */
+    private val transport: EditTransport? = null,
+    /** "/edit" on the PC harness, "/v1/edit" on the Ski-In server. */
+    val editPath: String = EditConst.EDIT_PATH,
+    /** "/v1/edit/submit" on the Ski-In server; null where there is nothing to submit to (the harness). */
+    val submitPath: String? = null,
 ) {
     /** A transport outcome: the answer JSON (HTTP 200), or the failure as an [EditResult]. */
     sealed class Raw {
@@ -227,7 +244,17 @@ class EditClient(
     }
 
     /** POST /edit. */
-    fun send(req: EditRequest, call: Call = Call()): Raw = call("POST", EditConst.EDIT_PATH, DocJson.stringify(req.json()), call, readTimeoutMs)
+    fun send(req: EditRequest, call: Call = Call()): Raw = call("POST", editPath, DocJson.stringify(req.json()), call, readTimeoutMs)
+
+    /**
+     * After "אישור": hands the accepted proposal to the server's review queue ([submitPath]) with its [weight] (2 = the
+     * skier was at the place, 1 = not: spec 10, rule 18). null when this client has nowhere to submit.
+     */
+    fun submit(serverBatch: String, weight: Int, call: Call = Call()): Raw? {
+        val path = submitPath ?: return null
+        val body = DocJson.stringify(linkedMapOf<String, Any?>("batch" to serverBatch, "weight" to if (weight == 2) 2L else 1L))
+        return call("POST", path, body, call, readTimeoutMs)
+    }
 
     /** [send] + [validate] in one go. */
     fun edit(req: EditRequest, ops: DocOps, base: Map<String, Any?>, ctx: DocCtx, clock: () -> Long = System::currentTimeMillis): EditResult =
@@ -246,7 +273,11 @@ class EditClient(
         val stop = AtomicBoolean()
         val connected = AtomicBoolean()
         val f = try {
-            WORKERS.submit<Raw> { exchange(method, path, body, call, readMs, stop, connected) }
+            WORKERS.submit<Raw> {
+                val t = transport
+                if (t == null) exchange(method, path, body, call, readMs, stop, connected)
+                else { connected.set(true); t.exchange(method, path, body, readMs) }
+            }
         } catch (e: Exception) {
             return Raw.Failed(failure(e, false))
         }
@@ -418,7 +449,8 @@ class EditClient(
             val focus = focusRaw.map { tmp2u[it] ?: it }.filter { it in effObjs }.distinct()
             val diff = p.diff!!
             val summary = EditSummary.lines(ops, p.prev, p.effective!!, diff, batch)
-            return EditResult.Applied(EditProposal(req.say, reply, raw, batch, diff, summary, focus, p.orphans, model, p, ctx))
+            return EditResult.Applied(EditProposal(req.say, reply, raw, batch, diff, summary, focus, p.orphans, model, p, ctx,
+                serverBatch = ((answer["batch"] as? Map<*, *>)?.get("batch") as? String)?.take(ID_MAX)))
         }
     }
 }

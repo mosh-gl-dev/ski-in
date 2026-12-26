@@ -18,6 +18,7 @@ import app.skiin.BuildConfig
  *
  *     adb shell am broadcast -a app.skiin.EDIT_DEBUG --es cmd say --es say64 <base64 of the UTF-8 words>
  *     adb shell am broadcast -a app.skiin.EDIT_DEBUG --es cmd accept      (also: reject, undo, cancel, dismiss)
+ *     adb shell am broadcast -a app.skiin.EDIT_DEBUG --es cmd transport --es to harness   (or server; next app start)
  *
  * Only while the map screen with EditMic is shown. Each command is logged under the tag "EditDebug".
  */
@@ -41,6 +42,7 @@ internal fun EditDebugHook(model: EditMicModel) {
                     "undo" -> model.undo()
                     "cancel" -> model.cancel()
                     "dismiss" -> model.dismiss()
+                    "transport" -> EditTransports.set(c, i.getStringExtra("to") ?: "server")
                 }
             }
         }

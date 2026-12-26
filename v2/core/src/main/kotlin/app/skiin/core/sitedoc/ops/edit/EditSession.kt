@@ -1,11 +1,13 @@
 package app.skiin.core.sitedoc.ops.edit
 
+import kotlin.math.hypot
 import app.skiin.core.sitedoc.ops.DocCtx
 import app.skiin.core.sitedoc.ops.DocError
 import app.skiin.core.sitedoc.ops.DocHeights
 import app.skiin.core.sitedoc.ops.DocOps
 import app.skiin.core.sitedoc.ops.FoldReport
 import app.skiin.core.sitedoc.ops.JMap
+import app.skiin.core.sitedoc.ops.Pt
 import app.skiin.core.sitedoc.ops.renderText
 import java.io.File
 import java.util.concurrent.atomic.AtomicLong
@@ -38,7 +40,16 @@ sealed class EditStep {
     abstract val messageHe: String
 
     /** Stored; [doc] is the new folded doc. [summaryHe] = what changed (for undo: what came back). */
-    class Done(val doc: FoldedDoc, val summaryHe: List<String>, override val messageHe: String) : EditStep()
+    class Done(
+        val doc: FoldedDoc,
+        val summaryHe: List<String>,
+        override val messageHe: String,
+        /** After an accept: what to hand to the server's review queue (EditClient.submit), off the UI path. */
+        val submit: Submit? = null,
+    ) : EditStep()
+
+    /** [serverBatch] = the server's batch id from the answer; [weight] 2 when the skier was at the place, else 1. */
+    data class Submit(val serverBatch: String, val weight: Int)
 
     /** Nothing stored ([errors] when validation failed, e.g. the layer changed under a pending proposal). */
     class NotDone(override val messageHe: String, val errors: List<DocError> = emptyList()) : EditStep()
@@ -195,7 +206,8 @@ class EditSession(
             return EditStep.NotDone(EditTexts.SAVE_FAILED, listOf(DocError("IO", null, e.toString())))
         }
         val summary = EditSummary.lines(ops, prop.prev, prop.effective!!, prop.diff!!, prop.batch)
-        return EditStep.Done(current(), summary, EditTexts.ACCEPTED)
+        val submit = p.serverBatch?.let { EditStep.Submit(it, weightOf(p.ctx.me, prop.effective!!, prop.diff!!)) }
+        return EditStep.Done(current(), summary, EditTexts.ACCEPTED, submit)
     }
 
     /** Drops the pending proposal; nothing is stored. */
@@ -225,6 +237,27 @@ class EditSession(
         // lastFocus stays: the harness rule is "the focus of the last turn", and an undo is no turn
         val summary = EditSummary.lines(ops, p.prev, p.effective!!, p.diff!!, p.batch)
         return EditStep.Done(current(), summary, EditTexts.UNDONE)
+    }
+
+    /**
+     * Spec 10, rule 18: a report weighs 2 when the skier was at the place — within [EditConst.WEIGHT2_M] of a touched
+     * run's entry (the first point of its first section), a lift's bottom station, or a point object — else 1. Here
+     * "was at" is where the phone is when the request is sent (EditContext.me); null me = 1.
+     */
+    private fun weightOf(me: Pt?, effective: Map<String, Any?>, diff: Map<String, List<String>>): Int {
+        if (me == null || !me.e.isFinite() || !me.n.isFinite()) return 1
+        @Suppress("UNCHECKED_CAST") val objs = effective["objects"] as? Map<String, Any?> ?: return 1
+        for (id in diff.values.flatten().toSet()) {
+            @Suppress("UNCHECKED_CAST") val o = objs[id] as? Map<String, Any?> ?: continue
+            val at = try {
+                when (o["kind"]) {
+                    "run", "seg" -> ops.runPolys(o).firstOrNull()?.firstOrNull()
+                    else -> ops.objPoint(o, heights, 0.0)                 // lift: t=0 of the uphill line = bottom station
+                }
+            } catch (_: Exception) { null } ?: continue
+            if (hypot(at.e - me.e, at.n - me.n) <= EditConst.WEIGHT2_M) return 2
+        }
+        return 1
     }
 
     companion object {

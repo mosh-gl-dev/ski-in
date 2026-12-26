@@ -94,7 +94,7 @@ fun EditMic(
     val scope = rememberCoroutineScope()
     val model = remember(site, context) {
         EditMicStore.of(context)?.model(site, context)
-            ?: EditMicModel(site, AndroidEditFiles(context), EditClient(EditConst.BASE_URL), scope)
+            ?: EditMicModel(site, AndroidEditFiles(context), EditTransports.client(context), scope)
     }
     SideEffect {
         model.focus = focus

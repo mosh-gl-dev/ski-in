@@ -28,7 +28,7 @@ class EditMicStore : ViewModel() {
     private val models = HashMap<String, EditMicModel>()
 
     fun model(site: String, context: Context): EditMicModel =
-        models.getOrPut(site) { EditMicModel(site, AndroidEditFiles(context), EditClient(EditConst.BASE_URL), scope) }
+        models.getOrPut(site) { EditMicModel(site, AndroidEditFiles(context), EditTransports.client(context), scope) }
 
     override fun onCleared() {
         scope.cancel()
