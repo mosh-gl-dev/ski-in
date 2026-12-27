@@ -1,0 +1,2533 @@
+{
+"maps": "skiin-maps/1",
+"sites": [
+{
+"bytes": 11180,
+"country": "LB",
+"id": "0032fa0c96b0",
+"name_en": "Laklouk",
+"name_he": "לקלוק (לבנון)",
+"version": "5febffc3f900"
+},
+{
+"bytes": 184558,
+"country": "AT",
+"id": "004010c4dc5c",
+"name_en": "Ötscher – Annaberg",
+"name_he": "אטשר – אנאברג",
+"version": "7c750823f8e8"
+},
+{
+"bytes": 15845,
+"country": "IT",
+"id": "010bebb03b47",
+"name_en": "Monte Piselli",
+"name_he": "מונטה פיזלי",
+"version": "21a6ebccd198"
+},
+{
+"bytes": 61189,
+"country": "FR",
+"id": "0169f5d2933f",
+"name_en": "Les Rousses – La Serra",
+"name_he": "לה רוס",
+"version": "0669ad538a87"
+},
+{
+"bytes": 16355,
+"country": "FR",
+"id": "020a1538fce6",
+"name_en": "Gréolières-Les-Neiges",
+"name_he": "גראוליר לה נז'",
+"version": "50e6f501ffae"
+},
+{
+"bytes": 28399,
+"country": "FR",
+"id": "023d64ef6004",
+"name_en": "Piau-Engaly",
+"name_he": "פיו אנגלי",
+"version": "3348c6cd523c"
+},
+{
+"bytes": 22600,
+"country": "FR",
+"id": "02ad68e7f5b3",
+"name_en": "Col de Rousset",
+"name_he": "קול דה רוסה",
+"version": "2481c476f762"
+},
+{
+"bytes": 11805,
+"country": "AT",
+"id": "02cb7c8efa9e",
+"name_en": "Skilift Compedal",
+"version": "68fad39a79a9"
+},
+{
+"bytes": 15740,
+"country": "FR",
+"id": "02ce1f1cd5fe",
+"name_en": "Passy Plaine-Joux",
+"name_he": "פסי פלן-ז'ו",
+"version": "5ea22ca930a9"
+},
+{
+"bytes": 112856,
+"country": "IL",
+"id": "033ab94c9e44",
+"name_en": "Mount Hermon",
+"name_he": "חרמון",
+"version": "734ed7c69031"
+},
+{
+"bytes": 60780,
+"country": "IT",
+"id": "035f45cc6f98",
+"name_en": "Campo Felice – Ovindoli",
+"name_he": "קמפו פליצ'ה – אובינדולי",
+"version": "863f41e3e997"
+},
+{
+"bytes": 39940,
+"country": "AT",
+"id": "03a23c5e61d8",
+"name_en": "Kreischberg",
+"name_he": "קריישברג",
+"version": "f5e4d2ce7229"
+},
+{
+"bytes": 104939,
+"country": "FR",
+"id": "03cbc87cbdc0",
+"name_en": "Valmorel – Saint-François-Longchamp (Le Grand Domaine)",
+"name_he": "ואלמורל – סן פרנסואה לונשאן",
+"version": "e7313794839a"
+},
+{
+"bytes": 302233,
+"country": "FR",
+"id": "046d8b4ba8e4",
+"name_en": "Haute Maurienne Vanoise (Val Cenis – Aussois – La Norma – Valfréjus)",
+"name_he": "הוט מוריין ונואז (ואל סניס – אוסואה – לה נורמה)",
+"version": "dc83386b6b41"
+},
+{
+"bytes": 17788,
+"country": "IT",
+"id": "04c4fdecf5ac",
+"name_en": "Sellata - Arioso",
+"name_he": "סלאטה – אריוזו",
+"version": "e5e42fcb3cc2"
+},
+{
+"bytes": 15818,
+"country": "AT",
+"id": "05238450206e",
+"name_en": "Simonhöhe",
+"version": "1a2cffc4c28c"
+},
+{
+"bytes": 329734,
+"country": "IT",
+"id": "0591fc23171c",
+"name_en": "Bormio – Stelvio – Sulden (Santa Caterina – Trafoi)",
+"name_he": "בורמיו – סטלביו – זולדן (סנטה קתרינה – טרפוי)",
+"version": "79152b721815"
+},
+{
+"bytes": 65164,
+"country": "IT",
+"id": "05a22559f8f5",
+"name_en": "Mottarone",
+"name_he": "מוטרונה",
+"version": "5c4662c94f20"
+},
+{
+"bytes": 16030,
+"country": "TR",
+"id": "0656f5495606",
+"name_en": "Kartepe",
+"name_he": "קרטפה",
+"version": "62dcd673482d"
+},
+{
+"bytes": 8944,
+"country": "AT",
+"id": "06eb8ae48f4c",
+"name_en": "Arralifte Harmanschlag",
+"version": "5d34577cf8e5"
+},
+{
+"bytes": 267562,
+"country": "FR",
+"id": "073ea448ef66",
+"name_en": "Paradiski",
+"name_he": "פרדיסקי (לה פלאן – לז ארק)",
+"version": "7c4d31ed72dc"
+},
+{
+"bytes": 9957,
+"country": "AT",
+"id": "099f4044b044",
+"name_en": "Skilift Eberschwang",
+"version": "56f9117c4e3b"
+},
+{
+"bytes": 44728,
+"country": "AT",
+"id": "0aa7ab925a8b",
+"name_en": "Mölltaler Gletscher",
+"name_he": "קרחון מולטל",
+"version": "94e54f4a0637"
+},
+{
+"bytes": 11791,
+"country": "AT",
+"id": "0aa99e933059",
+"name_en": "Forsteralm",
+"version": "ca2da233e036"
+},
+{
+"bytes": 15371,
+"country": "IT",
+"id": "0ae4a1dcae9a",
+"name_en": "Gambarie",
+"name_he": "גמבריה (אספרומונטה)",
+"version": "9a0899f1ef70"
+},
+{
+"bytes": 26091,
+"country": "AT",
+"id": "0cce0cada10f",
+"name_en": "Rossfeld – Zinken (Dürrnberg)",
+"name_he": "רוספלד – צינקן",
+"version": "40a89a8e1434"
+},
+{
+"bytes": 255032,
+"country": "IT",
+"id": "0cf91d9e9f55",
+"name_en": "Abetone – Monte Cimone – Corno alle Scale",
+"name_he": "אבטונה – מונטה צ'ימונה – קורנו אלה סקאלה",
+"version": "0ff6ba9bb681"
+},
+{
+"bytes": 11660,
+"country": "AT",
+"id": "0dec3224137b",
+"name_en": "Skilifte Stanzach",
+"version": "c786ef32d37e"
+},
+{
+"bytes": 99616,
+"country": "FR",
+"id": "0df02d9f1297",
+"name_en": "Métabief – Les Fourgs",
+"name_he": "מטאבייף",
+"version": "3ea84b3c0a2f"
+},
+{
+"bytes": 37709,
+"country": "IR",
+"id": "1137a941f120",
+"name_en": "Tochal",
+"name_he": "טוצ'אל",
+"version": "218a4cd57705"
+},
+{
+"bytes": 142924,
+"country": "IT",
+"id": "1181eaf7ddef",
+"name_en": "Carnia (Sappada – Sauris – Forni di Sopra)",
+"name_he": "קרניה (ספאדה – סאוריס – פורני די סופרה)",
+"version": "70852aa93eb2"
+},
+{
+"bytes": 25791,
+"country": "FR",
+"id": "11d23b3f7b8a",
+"name_en": "La Pierre Saint-Martin",
+"name_he": "לה פייר סן מרטן",
+"version": "ef8dc7ad6efc"
+},
+{
+"bytes": 47694,
+"country": "FR",
+"id": "11d3b35955e5",
+"name_en": "Mont-Saxonnex – Romme – Le Reposoir",
+"name_he": "מון סקסונה – לה רפוזואר",
+"version": "47c88331cb0a"
+},
+{
+"bytes": 344715,
+"country": "IT",
+"id": "120700dd0534",
+"name_en": "Meran – Sarntal – Ritten (Meran 2000 – Reinswald – Rittner Horn)",
+"name_he": "מראן – זארנטל – ריטן (מראן 2000)",
+"version": "f49348f49a35"
+},
+{
+"bytes": 10445,
+"country": "AT",
+"id": "12642f99af57",
+"name_en": "Gaißau -Hintersee",
+"version": "617e0f3a6341"
+},
+{
+"bytes": 51464,
+"country": "FR",
+"id": "127d0f678f76",
+"name_en": "Corse (Val d'Ese – Ghisoni)",
+"name_he": "קורסיקה (ואל ד'אז – גיזוני)",
+"version": "852ea5db882c"
+},
+{
+"bytes": 76990,
+"country": "AT",
+"id": "12f570b0b30a",
+"name_en": "Kühtai – Hochoetz",
+"name_he": "קוהטאי – הוכאץ",
+"version": "36e36bcfa3bf"
+},
+{
+"bytes": 11807,
+"country": "IR",
+"id": "145e9dd400ed",
+"name_en": "Pooladkaf (Shiraz)",
+"name_he": "פולאדכף (שיראז)",
+"version": "b94aef900e85"
+},
+{
+"bytes": 10674,
+"country": "AT",
+"id": "1496e0a4f6be",
+"name_en": "Grünberglift Navis",
+"version": "98e134a7cb17"
+},
+{
+"bytes": 244329,
+"country": "IT",
+"id": "14b19251268d",
+"name_en": "Via Lattea (Sestriere – Sauze d'Oulx – Montgenèvre – Pragelato)",
+"name_he": "ויה לאטאה (ססטרייר – סאוזה – מונז'נבר)",
+"version": "5013d9081104"
+},
+{
+"bytes": 181453,
+"country": "FR",
+"id": "150d5f9be7e8",
+"name_en": "Chartreuse (Saint-Pierre – Col de Marcieu – Les Entremonts)",
+"name_he": "שארטרז",
+"version": "e7bf23c618a6"
+},
+{
+"bytes": 73072,
+"country": "AT",
+"id": "15bec34994f5",
+"name_en": "Aflenz – Seeberg – Turnau",
+"name_he": "אפלנץ – זיברג – טורנאו",
+"version": "f198761dc365"
+},
+{
+"bytes": 159961,
+"country": "AT",
+"id": "15ef98129689",
+"name_en": "Bad Kleinkirchheim – Turracher Höhe",
+"name_he": "באד קליינקירכהיים – טוראכר הוהה",
+"version": "1e6d8ed33d30"
+},
+{
+"bytes": 54421,
+"country": "AT",
+"id": "1684df93e460",
+"name_en": "Lienz (Zettersfeld – Hochstein)",
+"name_he": "ליינץ (צטרספלד – הוכשטיין)",
+"version": "d65250172393"
+},
+{
+"bytes": 20664,
+"country": "AT",
+"id": "16aca05f4148",
+"name_en": "Präbichl",
+"version": "74bb62d30299"
+},
+{
+"bytes": 95311,
+"country": "IT",
+"id": "176380195dff",
+"name_en": "Aprica – Teglio",
+"name_he": "אפריקה – טליו (ואלטלינה)",
+"version": "0af4a24de99b"
+},
+{
+"bytes": 49958,
+"country": "IT",
+"id": "1788de32ef8c",
+"name_en": "Gitschberg Jochtal",
+"name_he": "גיטשברג יוכטאל",
+"version": "18b6246fe340"
+},
+{
+"bytes": 55164,
+"country": "IR",
+"id": "185c78b7ed1d",
+"name_en": "Dizin – Darbandsar – Shemshak (Alborz)",
+"name_he": "דיזין – דרבנדסר – שמשק (הרי אלבורז)",
+"version": "e89936b2fdee"
+},
+{
+"bytes": 31193,
+"country": "AT",
+"id": "18bbce17e9dd",
+"name_en": "Weißsee Gletscherwelt",
+"version": "139a8fede004"
+},
+{
+"bytes": 344063,
+"country": "IT",
+"id": "19a26b53475a",
+"name_en": "Orobie (Piani di Bobbio – Foppolo – Carona)",
+"name_he": "אורוביה (פיאני די בוביו – פופולו – קרונה)",
+"version": "2e5dac96ff8a"
+},
+{
+"bytes": 52202,
+"country": "IT",
+"id": "1a4968854e32",
+"name_en": "San Domenico – Alpe Devero",
+"name_he": "סן דומניקו – אלפה דברו",
+"version": "0f8a35a9059b"
+},
+{
+"bytes": 120163,
+"country": "IT",
+"id": "1a7ce7d05104",
+"name_en": "Paganella – Monte Bondone (Trento)",
+"name_he": "פגנלה – מונטה בונדונה (טרנטו)",
+"version": "643d1d6ff010"
+},
+{
+"bytes": 154268,
+"country": "IT",
+"id": "1aab9a4c2be5",
+"name_en": "Pila – Cogne",
+"name_he": "פילה – קון (אאוסטה)",
+"version": "0fa15771525a"
+},
+{
+"bytes": 69964,
+"country": "AT",
+"id": "1b2a538b7b39",
+"name_en": "St. Jakob im Walde – Strallegg – Hauereck",
+"name_he": "סנט יאקוב אים ואלדה – שטראלג – האואראק",
+"version": "5650d0c39e3f"
+},
+{
+"bytes": 116855,
+"country": "FR",
+"id": "1bd1176716f3",
+"name_en": "Champsaur (Ancelle – Saint-Léger – Chaillol – Laye)",
+"name_he": "שאנסור (אנסל – סן לז'ה – שאיול)",
+"version": "d554b85cef1f"
+},
+{
+"bytes": 83396,
+"country": "FR",
+"id": "1c0ec02f81dc",
+"name_en": "Blanche Serre-Ponçon (Montclar – Chabanon)",
+"name_he": "מונקלאר – שבאנון",
+"version": "57a44cac9836"
+},
+{
+"bytes": 173621,
+"country": "IT",
+"id": "1c8964bdc3ed",
+"name_en": "3 Zinnen Dolomites – Auronzo",
+"name_he": "דריי צינן (טרה צ'ימה) – אאורונצו",
+"version": "8d88bf8e753c"
+},
+{
+"bytes": 258101,
+"country": "AT",
+"id": "1e72aceb2e07",
+"name_en": "Tiroler Zugspitz Arena – Reutte",
+"name_he": "צוגשפיץ ארנה טירול – רויטה",
+"version": "db62daf18e60"
+},
+{
+"bytes": 45351,
+"country": "FR",
+"id": "1f430723e01e",
+"name_en": "Auron",
+"name_he": "אורון",
+"version": "72e151a0f7bd"
+},
+{
+"bytes": 21971,
+"country": "IT",
+"id": "1fcfb8a9285e",
+"name_en": "Piancavallo",
+"name_he": "פיאנקוואלו",
+"version": "f4d5d669a017"
+},
+{
+"bytes": 11496,
+"country": "IR",
+"id": "20d3e035bea1",
+"name_en": "Shirbad (Mashhad)",
+"name_he": "שירבאד (משהד)",
+"version": "fc042cb40afc"
+},
+{
+"bytes": 8399,
+"country": "IR",
+"id": "22af63bfa243",
+"name_en": "Fereydunshahr Ski Resort",
+"name_he": "פרידונשהר",
+"version": "ad7f35d572d5"
+},
+{
+"bytes": 20916,
+"country": "IT",
+"id": "22f9a086ee82",
+"name_en": "Domobianca",
+"name_he": "דומוביאנקה",
+"version": "27ef897164a3"
+},
+{
+"bytes": 17771,
+"country": "IT",
+"id": "2310afb58467",
+"name_en": "Lagorai – Passo Brocon",
+"name_he": "לגוראי – פאסו ברוקון",
+"version": "5e2cac6985ae"
+},
+{
+"bytes": 12267,
+"country": "IR",
+"id": "24c298f6bdab",
+"name_en": "Khor Ski Resort",
+"name_he": "חור (אלבורז)",
+"version": "06cd17d2195f"
+},
+{
+"bytes": 13918,
+"country": "AT",
+"id": "259d4ea15302",
+"name_en": "Gaaler Lifte",
+"version": "f30e4a8d272c"
+},
+{
+"bytes": 14802,
+"country": "AT",
+"id": "26afa1fc27bb",
+"name_en": "Königsberg - Hollenstein",
+"version": "a96a41c7e0f5"
+},
+{
+"bytes": 72318,
+"country": "IT",
+"id": "270a08c9126c",
+"name_en": "Majella (Campo di Giove – Passo San Leonardo)",
+"name_he": "מאיילה (קמפו די ג'ובה)",
+"version": "9f309f22571c"
+},
+{
+"bytes": 455790,
+"country": "AT",
+"id": "27423b30e5a2",
+"name_en": "SkiWelt – Kitzbühel – St. Johann",
+"name_he": "SkiWelt – קיצביהל – סנט יוהאן",
+"version": "acffa1f18553"
+},
+{
+"bytes": 154660,
+"country": "FR",
+"id": "28041e999f4e",
+"name_en": "Cauterets",
+"name_he": "קוטרה",
+"version": "a64503948353"
+},
+{
+"bytes": 21046,
+"country": "AT",
+"id": "28453d86027a",
+"name_en": "Golzentipp/Obertilliach",
+"version": "e537d32c8ff2"
+},
+{
+"bytes": 336766,
+"country": "AT",
+"id": "28e352089780",
+"name_en": "Ski Arlberg",
+"name_he": "ארלברג (סנט אנטון – לך – צירס)",
+"version": "14d77f227473"
+},
+{
+"bytes": 52736,
+"country": "RU",
+"id": "29a4596b132f",
+"name_en": "Arkhyz",
+"name_he": "ארחיז",
+"version": "abc3e0901728"
+},
+{
+"bytes": 217214,
+"country": "FR",
+"id": "29a6ba64c914",
+"name_en": "Vercors – Quatre Montagnes (Villard-de-Lans – Autrans)",
+"name_he": "ורקור (וילאר דה לאנס – לאנס – אוטרן)",
+"version": "e3a3ec16f523"
+},
+{
+"bytes": 149755,
+"country": "FR",
+"id": "2cfb6898776a",
+"name_en": "Pra Loup – Val d'Allos",
+"name_he": "פרה לו – ואל ד'אלוס",
+"version": "0d0ff89bdf5d"
+},
+{
+"bytes": 20622,
+"country": "IT",
+"id": "2e85664719ec",
+"name_en": "Prali",
+"name_he": "פראלי",
+"version": "e6616522f3ec"
+},
+{
+"bytes": 15307,
+"country": "FR",
+"id": "2f20f58ead14",
+"name_en": "Lus la Jarjatte",
+"name_he": "לוס לה ז'ארז'אט",
+"version": "76ba0d108708"
+},
+{
+"bytes": 12378,
+"country": "AT",
+"id": "2f92aaa4ceeb",
+"name_en": "Hochlecken",
+"version": "44aaf09c11f7"
+},
+{
+"bytes": 71952,
+"country": "IT",
+"id": "2fc9c30dd5e5",
+"name_en": "Alpe di Mera – Bielmonte (Oasi Zegna)",
+"name_he": "אלפה די מרה – ביאלמונטה",
+"version": "58ffbb92cd06"
+},
+{
+"bytes": 235466,
+"country": "FR",
+"id": "2fecd80515a2",
+"name_en": "Puy-Saint-Vincent – Vallouise",
+"name_he": "פואי סן ונסן – ואלואיז",
+"version": "454b68316d4e"
+},
+{
+"bytes": 124975,
+"country": "FR",
+"id": "30a3c67abb78",
+"name_en": "Le Grand Massif (Flaine)",
+"name_he": "גראן מאסיף (פליין)",
+"version": "898085c1cd87"
+},
+{
+"bytes": 26788,
+"country": "IT",
+"id": "34076ac8d6e2",
+"name_en": "Schwemmalm",
+"name_he": "שוואמאלם (אולטנטל)",
+"version": "f4b3920ef51e"
+},
+{
+"bytes": 356204,
+"country": "FR",
+"id": "3596c86f861c",
+"name_en": "Les Trois Vallées",
+"name_he": "שלושת העמקים (ואל טורנס, קורשבל, מריבל)",
+"version": "0a3f2f4fb966"
+},
+{
+"bytes": 14501,
+"country": "FR",
+"id": "36ada4a27a10",
+"name_en": "Le Champ du Feu",
+"name_he": "שאן דו פו",
+"version": "6ee23b8455fe"
+},
+{
+"bytes": 100616,
+"country": "AT",
+"id": "37f44d4aa135",
+"name_en": "Bödele – Schuttannen – Ebnit",
+"name_he": "בדלה – שוטאנן – אבניט",
+"version": "12e61cda3694"
+},
+{
+"bytes": 70951,
+"country": "FR",
+"id": "3867d5b952b2",
+"name_en": "Saint-Lary-Soulan",
+"name_he": "סן לארי סולאן",
+"version": "24a093d64b69"
+},
+{
+"bytes": 13789,
+"country": "AT",
+"id": "39c606bbda9a",
+"name_en": "Embergeralm",
+"version": "6d185e73ceb6"
+},
+{
+"bytes": 110072,
+"country": "AT",
+"id": "3a462f3815c0",
+"name_en": "Brandnertal – Gurtis – Nenzing",
+"name_he": "ברנדנרטל – גורטיס – ננצינג",
+"version": "025810bb4a6d"
+},
+{
+"bytes": 31385,
+"country": "TR",
+"id": "3ad75bc6095c",
+"name_en": "Ergan Dağı (Erzincan)",
+"name_he": "ארגן (ארזינג'אן)",
+"version": "42496c1dd888"
+},
+{
+"bytes": 286652,
+"country": "AT",
+"id": "3b3d243581c7",
+"name_en": "Montafon (Silvretta – Golm – Gargellen – Kristberg)",
+"name_he": "מונטפון (סילברטה – גולם – גרגלן – קריסטברג)",
+"version": "7f33f04829c4"
+},
+{
+"bytes": 24171,
+"country": "IT",
+"id": "3b4f32d3365a",
+"name_en": "Argentera",
+"name_he": "ארג'נטרה",
+"version": "fead322bf47f"
+},
+{
+"bytes": 20406,
+"country": "AT",
+"id": "3c650dc52ed6",
+"name_en": "Klippitztörl",
+"version": "d96b39312cc7"
+},
+{
+"bytes": 95558,
+"country": "IT",
+"id": "3c7587860e01",
+"name_en": "Monte Baldo (Polsa – San Valentino – Malcesine)",
+"name_he": "מונטה בלדו (פולסה – סן ולנטינו – מלצ'זינה)",
+"version": "09b942c57f93"
+},
+{
+"bytes": 27714,
+"country": "AT",
+"id": "3df6f79f3b31",
+"name_en": "Hochficht-Böhmerwald",
+"version": "e2248fa13e0a"
+},
+{
+"bytes": 83783,
+"country": "FR",
+"id": "3e2be003619a",
+"name_en": "Aubrac (Laguiole – Brameloup – Saint-Urcize)",
+"name_he": "אוברק",
+"version": "b2fe091c2cc5"
+},
+{
+"bytes": 152935,
+"country": "AT",
+"id": "3e67d6a45d39",
+"name_en": "Ischgl – Samnaun (Silvretta Arena)",
+"name_he": "אישגל – סמנאון",
+"version": "3f340ae214a4"
+},
+{
+"bytes": 120198,
+"country": "FR",
+"id": "3ea0755b566f",
+"name_en": "Les Sybelles",
+"name_he": "לה סיבל (לה טוסואר – לה קורבייה)",
+"version": "54ed4cb97768"
+},
+{
+"bytes": 11569,
+"country": "AT",
+"id": "3ece823c298b",
+"name_en": "Skilifte Prägraten am Großvenediger",
+"version": "741696c65c4d"
+},
+{
+"bytes": 106655,
+"country": "RU",
+"id": "3f3d685178a3",
+"name_en": "Dombay",
+"name_he": "דומבאי",
+"version": "c59db2dc8649"
+},
+{
+"bytes": 11364,
+"country": "AM",
+"id": "3fb8a48537b3",
+"name_en": "Jermuk",
+"name_he": "ג'רמוק (ארמניה)",
+"version": "14551d13eee3"
+},
+{
+"bytes": 37401,
+"country": "FR",
+"id": "4010f420e1bf",
+"name_en": "Chamrousse",
+"name_he": "שמרוס",
+"version": "02f30670c5f6"
+},
+{
+"bytes": 64187,
+"country": "FR",
+"id": "40fc0f16d614",
+"name_en": "Peyragudes – Val Louron",
+"name_he": "פיירגוד – ואל לורון",
+"version": "41be654a815e"
+},
+{
+"bytes": 19794,
+"country": "IT",
+"id": "422e3b0561d0",
+"name_en": "Febbio – Rescadore",
+"name_he": "פביו (מונטה צ'וזנה)",
+"version": "0acad6c9023d"
+},
+{
+"bytes": 76140,
+"country": "TR",
+"id": "42b8e642dac2",
+"name_en": "Palandöken – Konaklı (Erzurum)",
+"name_he": "פלנדוקן – קונקלי (ארזורום)",
+"version": "9e6ac0622fe6"
+},
+{
+"bytes": 304346,
+"country": "FR",
+"id": "43fd957deb81",
+"name_en": "Chamonix Mont-Blanc",
+"name_he": "שמוני מון בלאן",
+"version": "53e89a64ccac"
+},
+{
+"bytes": 11102,
+"country": "AT",
+"id": "44b862d62fe6",
+"name_en": "Schilift Obdach",
+"version": "bc2416275b70"
+},
+{
+"bytes": 36453,
+"country": "FR",
+"id": "4559a5d7b186",
+"name_en": "Isola 2000",
+"name_he": "איזולה 2000",
+"version": "ec110971cdc0"
+},
+{
+"bytes": 72104,
+"country": "LB",
+"id": "45b8ade0781e",
+"name_en": "The Cedars",
+"name_he": "הארזים",
+"version": "7ff96e699361"
+},
+{
+"bytes": 41847,
+"country": "IT",
+"id": "45eacfaaf652",
+"name_en": "Madesimo – Campodolcino (Valchiavenna)",
+"name_he": "מדזימו",
+"version": "81bf9c765d8d"
+},
+{
+"bytes": 36942,
+"country": "IT",
+"id": "468ede703729",
+"name_en": "Terminillo – Campo Stella",
+"name_he": "טרמינילו",
+"version": "7431aa687193"
+},
+{
+"bytes": 31317,
+"country": "TR",
+"id": "475399c50b04",
+"name_en": "Ilgaz (Yıldıztepe – Yurduntepe)",
+"name_he": "אילגאז (ילדיזטפה – יורדונטפה)",
+"version": "d8ccd20dd20b"
+},
+{
+"bytes": 16171,
+"country": "IT",
+"id": "47c3ff7f8530",
+"name_en": "Campitello Matese",
+"name_he": "קמפיטלו מטזה",
+"version": "7b32840cd7f1"
+},
+{
+"bytes": 1253996,
+"country": "IT",
+"id": "49dc5593e400",
+"name_en": "Dolomiti (Sella Ronda – Val Gardena – Alta Badia – Cortina – Kronplatz)",
+"name_he": "הדולומיטים (סלה רונדה – ואל גרדנה – קורטינה – קרונפלאץ)",
+"version": "a40dab097912"
+},
+{
+"bytes": 23789,
+"country": "AT",
+"id": "49ed81be8220",
+"name_en": "Hochrindl",
+"version": "3db9983bfe2d"
+},
+{
+"bytes": 32246,
+"country": "FR",
+"id": "4b3b0aaece76",
+"name_en": "L'Alpe du Grand Serre",
+"name_he": "אלפ דו גראן סר",
+"version": "cc818748372c"
+},
+{
+"bytes": 75817,
+"country": "FR",
+"id": "4c244f71b3fa",
+"name_en": "Monts Jura (Crozet – Lélex – Mijoux – La Faucille)",
+"name_he": "מון ז'ורה",
+"version": "8148432399ab"
+},
+{
+"bytes": 69529,
+"country": "AT",
+"id": "4c4159ef9ed2",
+"name_en": "Tannheimer Tal",
+"name_he": "טאנהיימר טאל",
+"version": "70a900db8d23"
+},
+{
+"bytes": 16202,
+"country": "AT",
+"id": "4dda315571de",
+"name_en": "Flattnitz",
+"version": "1d97539020c8"
+},
+{
+"bytes": 62923,
+"country": "TR",
+"id": "4e8e449f21d9",
+"name_en": "Erciyes",
+"name_he": "ארג'ייס",
+"version": "20e286a63660"
+},
+{
+"bytes": 16258,
+"country": "FR",
+"id": "4f5669dfbaad",
+"name_en": "La Colmiane",
+"name_he": "לה קולמיאן",
+"version": "feb5fa821bd0"
+},
+{
+"bytes": 133757,
+"country": "FR",
+"id": "50ef6c3d8abb",
+"name_en": "Espace Diamant (Les Saisies)",
+"name_he": "אספס דיאמאן (לה סזי)",
+"version": "ec3f0adb11e9"
+},
+{
+"bytes": 15427,
+"country": "TR",
+"id": "52a39b8d1b48",
+"name_en": "Denizli – Bozdağ",
+"name_he": "דניזלי – בוזדאג",
+"version": "a6e1eac44830"
+},
+{
+"bytes": 17001,
+"country": "IT",
+"id": "5456c390f666",
+"name_en": "Monte Avena",
+"name_he": "מונטה אוונה (פלטרה)",
+"version": "b110efb01c03"
+},
+{
+"bytes": 626388,
+"country": "AT",
+"id": "558b67da3520",
+"name_en": "Innsbruck – Stubai (Olympia SkiWorld)",
+"name_he": "אינסברוק – שטובאי (אולימפיה סקי-וורלד)",
+"version": "c176a1d417fa"
+},
+{
+"bytes": 15179,
+"country": "IT",
+"id": "56ad3eaf141a",
+"name_en": "Val d'Aveto",
+"name_he": "ואל ד'אבטו",
+"version": "8d8ba134f597"
+},
+{
+"bytes": 19879,
+"country": "GE",
+"id": "5759f7c0ffc1",
+"name_en": "Goderdzi",
+"name_he": "גודרדזי",
+"version": "043a423cbe64"
+},
+{
+"bytes": 65199,
+"country": "AT",
+"id": "580aff80fc28",
+"name_en": "Planneralm – Riesneralm",
+"name_he": "פלאנראלם – ריזנראלם",
+"version": "4244f6ec4fce"
+},
+{
+"bytes": 17419,
+"country": "FR",
+"id": "583fc15ff973",
+"name_en": "Le Mourtis",
+"name_he": "לה מורטיס",
+"version": "1a0fb6ae6ba8"
+},
+{
+"bytes": 48736,
+"country": "IT",
+"id": "586fb47d0c0d",
+"name_en": "Etna (Nicolosi – Linguaglossa)",
+"name_he": "אתנה (ניקולוזי – לינגואגלוסה)",
+"version": "16e96167bebf"
+},
+{
+"bytes": 9206,
+"country": "DE",
+"id": "588a509eeda9",
+"name_en": "Scheidegg",
+"version": "b0fa118ede80"
+},
+{
+"bytes": 22475,
+"country": "FR",
+"id": "59eacb622b30",
+"name_en": "Les Brasses",
+"name_he": "לה בראס",
+"version": "0df0ce31aa08"
+},
+{
+"bytes": 136835,
+"country": "TR",
+"id": "5ba6c51fb3aa",
+"name_en": "Uludağ",
+"name_he": "אולודאג",
+"version": "2cda1d2e1360"
+},
+{
+"bytes": 9505,
+"country": "AT",
+"id": "5c7d00c54af7",
+"name_en": "Preggrabenhöhe",
+"version": "f5ce9b0433c2"
+},
+{
+"bytes": 300366,
+"country": "IT",
+"id": "5c96ab9f4ff1",
+"name_en": "Presolana – Val Camonica (Monte Pora – Colere – Borno – Montecampione)",
+"name_he": "פרזולנה – ואל קמוניקה (מונטה פורה – בורנו)",
+"version": "db57d8de9a36"
+},
+{
+"bytes": 26035,
+"country": "AT",
+"id": "5ca955ef2ebf",
+"name_en": "Bergeralm",
+"version": "b077f2a8fc3a"
+},
+{
+"bytes": 21690,
+"country": "AT",
+"id": "5d3ba8804fbe",
+"name_en": "Hochkössen - Unterberghorn",
+"version": "d1a66414654b"
+},
+{
+"bytes": 37683,
+"country": "AT",
+"id": "5e464c2c43ba",
+"name_en": "Weissensee – Gitschtal",
+"name_he": "וייסנזה – גיטשטל",
+"version": "2b930aeea6a6"
+},
+{
+"bytes": 122211,
+"country": "AT",
+"id": "5e4b28120e37",
+"name_en": "Katschberg – Speiereck – Fanningberg (Lungau)",
+"name_he": "קאצ'ברג – שפייראק – פנינגברג (לונגאו)",
+"version": "95f1baecc476"
+},
+{
+"bytes": 58619,
+"country": "IT",
+"id": "6090034ebfad",
+"name_en": "Bardonecchia – Jafferau",
+"name_he": "ברדונקיה – ז'אפרו",
+"version": "8b481602cf8c"
+},
+{
+"bytes": 17999,
+"country": "IT",
+"id": "6136a789820d",
+"name_en": "Schia – Monte Caio",
+"name_he": "סקיה – מונטה קאיו",
+"version": "5406ab0ac2ab"
+},
+{
+"bytes": 74897,
+"country": "AT",
+"id": "61d982123589",
+"name_en": "Feuerkogel",
+"version": "7290f802aa1e"
+},
+{
+"bytes": 37120,
+"country": "FR",
+"id": "61e9740bdc4f",
+"name_en": "Luchon-Superbagnères",
+"name_he": "לושון – סופרבנייר",
+"version": "e9c2e08676f4"
+},
+{
+"bytes": 67100,
+"country": "IT",
+"id": "6311cb56b2dc",
+"name_en": "Alpe del Nevegàl",
+"name_he": "נבגל (בלונו)",
+"version": "53c35da53d5c"
+},
+{
+"bytes": 64919,
+"country": "AT",
+"id": "63f4c48a0363",
+"name_en": "Sillian – Kartitsch",
+"name_he": "זיליאן – קרטיטש",
+"version": "95b07bc259c0"
+},
+{
+"bytes": 156467,
+"country": "FR",
+"id": "63f68834af1a",
+"name_en": "Gourette – Artouste",
+"name_he": "גורט – ארטוסט",
+"version": "4f2212e8e607"
+},
+{
+"bytes": 41228,
+"country": "AT",
+"id": "6489d3f8e72b",
+"name_en": "Puchberg am Schneeberg (Puchis Welt)",
+"version": "b4311973dfec"
+},
+{
+"bytes": 111016,
+"country": "IT",
+"id": "64a3cee56a37",
+"name_en": "Skiworld Ahrntal (Speikboden – Klausberg – Rein)",
+"name_he": "ארנטל (שפייקבודן – קלאוסברג)",
+"version": "f4c05b75acee"
+},
+{
+"bytes": 14136,
+"country": "IT",
+"id": "65bded920fdf",
+"name_en": "Sirino Sci",
+"name_he": "סירינו",
+"version": "d5d5aa942718"
+},
+{
+"bytes": 309618,
+"country": "GE",
+"id": "66a87a292b88",
+"name_en": "Svaneti – Mestia (Tetnuldi – Hatsvali)",
+"name_he": "סוואנטי – מסטיה (טטנולדי – חצוואלי)",
+"version": "bf1c42d82838"
+},
+{
+"bytes": 29498,
+"country": "AT",
+"id": "679f531749ac",
+"name_en": "Loser-Altaussee",
+"version": "429bd4e0fdc9"
+},
+{
+"bytes": 13135,
+"country": "FR",
+"id": "68bf27b5e8e0",
+"name_en": "Camurac",
+"name_he": "קמורק",
+"version": "c518e3dfa15d"
+},
+{
+"bytes": 43183,
+"country": "FR",
+"id": "695fa1e660d7",
+"name_en": "Le Sauze – Super Sauze",
+"name_he": "לה סוז",
+"version": "312ab7e06215"
+},
+{
+"bytes": 21605,
+"country": "IT",
+"id": "6966b665cc5f",
+"name_en": "Maniva",
+"name_he": "מניבה",
+"version": "d8c008d58c33"
+},
+{
+"bytes": 43888,
+"country": "AT",
+"id": "69c4099bfec0",
+"name_en": "Gaberl – Salzstiegl",
+"name_he": "גאברל – זלצשטיגל",
+"version": "bf6de4b73089"
+},
+{
+"bytes": 148243,
+"country": "FR",
+"id": "6ad86b3cb30c",
+"name_en": "Les Deux Alpes – La Grave – La Meije",
+"name_he": "לה דז אלפ – לה גראב – לה מז'",
+"version": "d0961cea19dd"
+},
+{
+"bytes": 31358,
+"country": "FR",
+"id": "6b244a1f6708",
+"name_en": "Ascou – Mijanès-Donezan",
+"name_he": "אסקו – מיז'אנס",
+"version": "5e7eff8fba66"
+},
+{
+"bytes": 12354,
+"country": "TR",
+"id": "6bb92110bd52",
+"name_en": "Çambaşı (Ordu)",
+"name_he": "צ'מבשי (אורדו)",
+"version": "9220515f7425"
+},
+{
+"bytes": 175672,
+"country": "AT",
+"id": "6c355d58c0b2",
+"name_en": "Kleinwalsertal – Fellhorn – Ifen – Diedamskopf",
+"name_he": "קליינוולזרטל – פלהורן – איפן – דידאמסקופף",
+"version": "347cef9e1045"
+},
+{
+"bytes": 183987,
+"country": "IT",
+"id": "6c8fcb0d98c2",
+"name_en": "Madonna di Campiglio – Folgarida-Marilleva – Pinzolo",
+"name_he": "מדונה די קמפיליו – פולגרידה-מרילבה – פינצולו",
+"version": "ca31cfecd46a"
+},
+{
+"bytes": 11385,
+"country": "AT",
+"id": "6d057016c408",
+"name_en": "Aichelberglifte Karlstift",
+"version": "4c2f2949889e"
+},
+{
+"bytes": 185465,
+"country": "AZ",
+"id": "6d311008118e",
+"name_en": "Shahdag",
+"name_he": "שאהדאג",
+"version": "d5ee2b9b8e14"
+},
+{
+"bytes": 17305,
+"country": "IT",
+"id": "6d7b2485b34c",
+"name_en": "Ala di Stura",
+"name_he": "אלה די סטורה",
+"version": "c4d7caf17f8a"
+},
+{
+"bytes": 427836,
+"country": "FR",
+"id": "6dc5981c34d4",
+"name_en": "Les Portes du Soleil",
+"name_he": "פורט דו סוליי (אבוריאז, מורזין)",
+"version": "a86b80ee8f6a"
+},
+{
+"bytes": 11374,
+"country": "AT",
+"id": "6e2025baf511",
+"name_en": "Viehberg",
+"version": "4786e29a774d"
+},
+{
+"bytes": 58603,
+"country": "FR",
+"id": "6e9515b9ce97",
+"name_en": "Gavarnie-Gèdre",
+"name_he": "גווארני – ז'דר",
+"version": "a40001f83842"
+},
+{
+"bytes": 190966,
+"country": "AT",
+"id": "6eec964375fe",
+"name_en": "Großglockner Resort Kals – Matrei",
+"name_he": "קאלס – מטריי (גרוסגלוקנר ריזורט)",
+"version": "b2937690c0f5"
+},
+{
+"bytes": 31758,
+"country": "AT",
+"id": "6f3dfb775905",
+"name_en": "Kasberg Grünau - Almtal",
+"version": "012acf6fa724"
+},
+{
+"bytes": 13520,
+"country": "FR",
+"id": "6fba0af0b7ab",
+"name_en": "Les Estables",
+"name_he": "לז אסטאבל",
+"version": "33c459331038"
+},
+{
+"bytes": 25481,
+"country": "AZ",
+"id": "6fbde359b163",
+"name_en": "Tufandag (Gabala)",
+"name_he": "טופנדאג (גבלה)",
+"version": "8af1bbb0e0c8"
+},
+{
+"bytes": 16845,
+"country": "FR",
+"id": "6fd1248fb890",
+"name_en": "Col d'Ornon",
+"name_he": "קול ד'אורנון",
+"version": "35bdb5f8dc8b"
+},
+{
+"bytes": 26852,
+"country": "TR",
+"id": "713239e1984e",
+"name_en": "Kartalkaya",
+"name_he": "קרטלקאיה",
+"version": "3063c1124d0e"
+},
+{
+"bytes": 62480,
+"country": "AT",
+"id": "714034573339",
+"name_en": "Wildkogel-Arena",
+"name_he": "וילדקוגל",
+"version": "91a338500b55"
+},
+{
+"bytes": 39884,
+"country": "AT",
+"id": "71f803e8f00c",
+"name_en": "Großglockner Heiligenblut",
+"name_he": "הייליגנבלוט – גרוסגלוקנר",
+"version": "bdf5ac91c67b"
+},
+{
+"bytes": 70060,
+"country": "FR",
+"id": "735fd21cddb3",
+"name_en": "Les Orres – Crévoux",
+"name_he": "לז אור – קרבו",
+"version": "0fc11de15f9b"
+},
+{
+"bytes": 26175,
+"country": "AT",
+"id": "73edfbcb3c3f",
+"name_en": "Grebenzen",
+"version": "45f5b2a71d4a"
+},
+{
+"bytes": 116248,
+"country": "FR",
+"id": "747cf313a008",
+"name_en": "Arêches-Beaufort",
+"name_he": "ארש בופור",
+"version": "cea81b052a49"
+},
+{
+"bytes": 73851,
+"country": "FR",
+"id": "76c49920ae2d",
+"name_en": "Ballon d'Alsace – La Planche des Belles Filles",
+"name_he": "באלון ד'אלזס",
+"version": "db737b77c9c1"
+},
+{
+"bytes": 148642,
+"country": "FR",
+"id": "7a308f33897d",
+"name_en": "Aravis (La Clusaz – Manigod – Le Grand-Bornand)",
+"name_he": "ארוויס (לה קלוזה – לה גרן בורנן)",
+"version": "51f40618135f"
+},
+{
+"bytes": 20937,
+"country": "FR",
+"id": "7ad15d551a92",
+"name_en": "Le Semnoz",
+"name_he": "לה סמנוז",
+"version": "284466cac0d3"
+},
+{
+"bytes": 28017,
+"country": "IT",
+"id": "7b4da33dccbd",
+"name_en": "Zoncolan",
+"name_he": "זונקולן",
+"version": "72226bd9c20f"
+},
+{
+"bytes": 38114,
+"country": "IT",
+"id": "7b6fe547a8f4",
+"name_en": "Tarvisio",
+"name_he": "טרביזיו",
+"version": "49691f66fd38"
+},
+{
+"bytes": 138928,
+"country": "IT",
+"id": "7e614a8b5474",
+"name_en": "Courmayeur",
+"name_he": "קורמאיור",
+"version": "aba6628911d0"
+},
+{
+"bytes": 20242,
+"country": "FR",
+"id": "7fe4bf76c2ed",
+"name_en": "Sainte-Anne la Condamine",
+"name_he": "סנט אן לה קונדמין",
+"version": "5ce432701cd4"
+},
+{
+"bytes": 14436,
+"country": "AT",
+"id": "815471118516",
+"name_en": "Goldegger Buchberg",
+"version": "9b0aa88e9d40"
+},
+{
+"bytes": 204088,
+"country": "AT",
+"id": "821564f944e0",
+"name_en": "Hochkönig – Arthurhaus",
+"name_he": "הוכקניג – ארתורהאוס",
+"version": "0e9e96b17aa1"
+},
+{
+"bytes": 24959,
+"country": "AM",
+"id": "82e8ad6ad4cb",
+"name_en": "Myler Mountain Resort",
+"name_he": "מיילר (ארמניה)",
+"version": "8d94f1d688db"
+},
+{
+"bytes": 52765,
+"country": "FR",
+"id": "83fa4638eb2d",
+"name_en": "Ax 3 Domaines",
+"name_he": "אקס 3 דומיין",
+"version": "37670b1cd45f"
+},
+{
+"bytes": 12391,
+"country": "IT",
+"id": "853394dc2396",
+"name_en": "Zum Zeri",
+"name_he": "צום צרי",
+"version": "1d3e1183b480"
+},
+{
+"bytes": 33187,
+"country": "FR",
+"id": "86bd4c4e604e",
+"name_en": "Mont Ventoux",
+"name_he": "מון ונטו",
+"version": "5fd7cc52f2ad"
+},
+{
+"bytes": 17663,
+"country": "FR",
+"id": "86e0730a99c0",
+"name_en": "Les Monts d'Olmes",
+"name_he": "מון ד'אולם",
+"version": "cefdfb5c1e76"
+},
+{
+"bytes": 48531,
+"country": "AT",
+"id": "87c8e3cc5a3e",
+"name_en": "Lechtal (Jöchelspitze – Holzgau)",
+"name_he": "לכטל (יכלשפיצה – הולצגאו)",
+"version": "0b7a29801ea1"
+},
+{
+"bytes": 150406,
+"country": "FR",
+"id": "87ef64bf0bb9",
+"name_en": "Neiges Catalanes (Font-Romeu – Les Angles – Cambre d'Aze)",
+"name_he": "פון רומיי – לז אנגל",
+"version": "770a677ddd5b"
+},
+{
+"bytes": 57850,
+"country": "FR",
+"id": "89a11306d352",
+"name_en": "Plateau de Retord – Terre Ronde",
+"name_he": "פלאטו דה רטור",
+"version": "8f04fe289430"
+},
+{
+"bytes": 75005,
+"country": "IT",
+"id": "8a7a8581f704",
+"name_en": "Cerreto Laghi – Ventasso",
+"name_he": "צ'רטו לאגי – ונטאסו",
+"version": "8d154dc46d55"
+},
+{
+"bytes": 213137,
+"country": "FR",
+"id": "8b4761b8e40e",
+"name_en": "Megève – Saint-Gervais – Les Contamines (Evasion Mont Blanc)",
+"name_he": "מז'ב – סן ז'רווה – לה קונטמין",
+"version": "20d4f22093ce"
+},
+{
+"bytes": 20799,
+"country": "AT",
+"id": "8c1959d8c087",
+"name_en": "Petzen",
+"version": "768c417eceaa"
+},
+{
+"bytes": 179537,
+"country": "AT",
+"id": "8e730b54356c",
+"name_en": "Semmering – Stuhleck – Wechsel",
+"name_he": "זמרינג – שטולק – וקסל",
+"version": "b9523d790af8"
+},
+{
+"bytes": 44893,
+"country": "FR",
+"id": "8f09e7e21e8d",
+"name_en": "Le Lioran",
+"name_he": "לה ליוראן",
+"version": "2c0bb2010a7e"
+},
+{
+"bytes": 62765,
+"country": "AT",
+"id": "8f43edf60492",
+"name_en": "Gerlitzen Alpe",
+"name_he": "גרליצן",
+"version": "48d5801de31b"
+},
+{
+"bytes": 141644,
+"country": "RU",
+"id": "909d5fa1f3eb",
+"name_en": "Elbrus – Cheget",
+"name_he": "אלברוס – צ'גט",
+"version": "49aaa8239625"
+},
+{
+"bytes": 130185,
+"country": "AT",
+"id": "911c30922475",
+"name_en": "Koralpe – Weinebene",
+"name_he": "קוראלפה – ויינאבנה",
+"version": "8c07b5b53071"
+},
+{
+"bytes": 30966,
+"country": "AT",
+"id": "9392d7ac1af4",
+"name_en": "Kaunertaler Gletscher",
+"name_he": "קרחון קאונרטל",
+"version": "c50a57b941b1"
+},
+{
+"bytes": 63524,
+"country": "FR",
+"id": "9399e2de7bda",
+"name_en": "Grand Tourmalet (La Mongie – Barèges)",
+"name_he": "גראן טורמלה (לה מונז'י – ברז')",
+"version": "2027b34118af"
+},
+{
+"bytes": 14132,
+"country": "AT",
+"id": "9420f36973b3",
+"name_en": "Sternsteinlifte",
+"version": "c2561a8f43c0"
+},
+{
+"bytes": 96450,
+"country": "FR",
+"id": "94566b76f2df",
+"name_en": "Bauges (Les Aillons-Margériaz – Savoie Grand Revard)",
+"name_he": "בוז' (לז איון-מרז'ריאז – גראן רבאר)",
+"version": "fdf80f2e5ee2"
+},
+{
+"bytes": 41014,
+"country": "FR",
+"id": "94dbf2cb06d1",
+"name_en": "Praz de Lys – Sommand",
+"name_he": "פרה דה ליס – סומאן",
+"version": "9127a586e91d"
+},
+{
+"bytes": 21475,
+"country": "AT",
+"id": "95c388ac0a49",
+"name_en": "Hochkar",
+"version": "880bfa051d55"
+},
+{
+"bytes": 41612,
+"country": "GE",
+"id": "96e7afe25ff2",
+"name_en": "Bakuriani (Kokhta – Mitarbi – Didveli)",
+"name_he": "בקוריאני (קוחטה – מיטרבי – דידוולי)",
+"version": "d51d3aaac13f"
+},
+{
+"bytes": 26295,
+"country": "AT",
+"id": "977b131abcc7",
+"name_en": "St. Jakob im Defereggental (Brunnalm)",
+"version": "cc31929d7093"
+},
+{
+"bytes": 50562,
+"country": "AT",
+"id": "97de9f42b95d",
+"name_en": "Nauders",
+"name_he": "נאודרס",
+"version": "ad5ef5eabd8f"
+},
+{
+"bytes": 17605,
+"country": "FR",
+"id": "98ccae3a1862",
+"name_en": "Hautacam",
+"name_he": "אוטאקאם",
+"version": "3bfd2072cec1"
+},
+{
+"bytes": 32769,
+"country": "FR",
+"id": "9a4f1b4391fe",
+"name_en": "Guzet-Neige",
+"name_he": "גוזה",
+"version": "02daabd31a74"
+},
+{
+"bytes": 107004,
+"country": "IT",
+"id": "9a6aa8f40f17",
+"name_en": "Sterzing (Ratschings – Rosskopf – Ladurns)",
+"name_he": "שטרצינג (ראטשינגס – רוסקופף – לדורנס)",
+"version": "cf56524394fc"
+},
+{
+"bytes": 11627,
+"country": "FR",
+"id": "9b4176775592",
+"name_en": "Mouthe",
+"name_he": "מוט",
+"version": "ffd97b7bc912"
+},
+{
+"bytes": 63281,
+"country": "FR",
+"id": "9b9844341ed6",
+"name_en": "Orcières Merlette – Serre Eyraud",
+"name_he": "אורסייר מרלט",
+"version": "bf1ac0419f4e"
+},
+{
+"bytes": 22726,
+"country": "AT",
+"id": "9c8e17e8c928",
+"name_en": "Hoch-Imst",
+"version": "b7e7de3e5008"
+},
+{
+"bytes": 751028,
+"country": "AT",
+"id": "9e0d21d6084f",
+"name_en": "Snow Space Salzburg – Gastein – Großarl",
+"name_he": "סנואו ספייס זלצבורג – גשטיין – גרוסארל",
+"version": "e1477e509c75"
+},
+{
+"bytes": 26251,
+"country": "AT",
+"id": "9ed528d8df78",
+"name_en": "Lachtal",
+"version": "08608dff618d"
+},
+{
+"bytes": 19166,
+"country": "IT",
+"id": "9f8e6c1c07a1",
+"name_en": "Pfelders",
+"name_he": "פפלדרס (פלאן)",
+"version": "80c42bf6a249"
+},
+{
+"bytes": 48843,
+"country": "FR",
+"id": "a01d864577df",
+"name_en": "Les Karellis – Albiez-Montrond",
+"name_he": "לה קרליס – אלבייה",
+"version": "72794d213314"
+},
+{
+"bytes": 89151,
+"country": "AT",
+"id": "a26063680c93",
+"name_en": "Steinplatte – Winklmoosalm – Lofer",
+"name_he": "שטיינפלטה – וינקלמוס – לופר",
+"version": "340e985d45e1"
+},
+{
+"bytes": 15481,
+"country": "IT",
+"id": "a278e5e116b8",
+"name_en": "Pratospilla",
+"name_he": "פרטוספילה",
+"version": "cfd91abf46a5"
+},
+{
+"bytes": 45366,
+"country": "FR",
+"id": "a52e6439adb3",
+"name_en": "Les 7 Laux",
+"name_he": "לה סט לו",
+"version": "0490062609fe"
+},
+{
+"bytes": 11386,
+"country": "AT",
+"id": "a55972a5a244",
+"name_en": "Hinterthiersee – Tirolina",
+"version": "b5e19c6b2cad"
+},
+{
+"bytes": 218267,
+"country": "IT",
+"id": "a61cb09c07d3",
+"name_en": "Roccaraso – Alto Sangro – Scanno – Pescasseroli",
+"name_he": "רוקאראסו – ריביסונדולי – סקאנו – פסקסרולי",
+"version": "fcb9afbd1dae"
+},
+{
+"bytes": 47555,
+"country": "AT",
+"id": "a74b6791a004",
+"name_en": "Unterberg – Rohr im Gebirge",
+"name_he": "אונטרברג – רוהר",
+"version": "ded7e7395e97"
+},
+{
+"bytes": 30010,
+"country": "FR",
+"id": "a76c89ed7f70",
+"name_en": "Porté-Puymorens",
+"name_he": "פורטה-פויימורן",
+"version": "799cdbc30f97"
+},
+{
+"bytes": 16876,
+"country": "AT",
+"id": "a77be16aed30",
+"name_en": "Zahmer Kaiser",
+"version": "38dd05fb1607"
+},
+{
+"bytes": 18211,
+"country": "FR",
+"id": "a7e1e7368868",
+"name_en": "Chalmazel",
+"name_he": "שאלמזל",
+"version": "32e6456fbdd7"
+},
+{
+"bytes": 513787,
+"country": "IT",
+"id": "a80f8e93df40",
+"name_en": "Matterhorn – Monte Rosa (Zermatt – Cervinia – Monterosa Ski)",
+"name_he": "מטרהורן – מונטה רוזה (צרמט – צ'רביניה – מונטרוזה סקי)",
+"version": "d89548311b46"
+},
+{
+"bytes": 26179,
+"country": "AT",
+"id": "a85aac006d5b",
+"name_en": "Ankogel Mallnitz",
+"version": "d744adfb6993"
+},
+{
+"bytes": 94796,
+"country": "AT",
+"id": "a93ee1b08809",
+"name_en": "Achensee (Christlum – Rofan – Karwendel)",
+"name_he": "אכנזה (כריסטלום – רופאן – קרוונדל)",
+"version": "279489ab3c56"
+},
+{
+"bytes": 30341,
+"country": "AT",
+"id": "abc2aeb7c4e1",
+"name_en": "Innerkrems",
+"version": "799ece636242"
+},
+{
+"bytes": 59326,
+"country": "FR",
+"id": "ad572a0f30bb",
+"name_en": "Gresse en Vercors",
+"name_he": "גרס אן ורקור",
+"version": "a294486c16d2"
+},
+{
+"bytes": 97246,
+"country": "AT",
+"id": "aefe948135ca",
+"name_en": "Hinterstoder – Wurzeralm",
+"name_he": "הינטרשטודר – וורצראלם",
+"version": "723ce4f0c5c6"
+},
+{
+"bytes": 70410,
+"country": "IT",
+"id": "af063d28fa9f",
+"name_en": "Gran Sasso (Campo Imperatore – Prati di Tivo – Prato Selva)",
+"name_he": "גראן סאסו (קמפו אימפרטורה – פראטי די טיבו)",
+"version": "8fad13c052b5"
+},
+{
+"bytes": 17912,
+"country": "IT",
+"id": "b0232581c651",
+"name_en": "Monte Catria",
+"name_he": "מונטה קטריה",
+"version": "bd2c2402662a"
+},
+{
+"bytes": 10913,
+"country": "TR",
+"id": "b2190e9c677d",
+"name_en": "Keltepe (Karabük)",
+"name_he": "קלטפה (קרביק)",
+"version": "815258cd9b4c"
+},
+{
+"bytes": 19123,
+"country": "FR",
+"id": "b2625a0e6d8d",
+"name_en": "Réallon",
+"name_he": "ראלון",
+"version": "57b369bc2052"
+},
+{
+"bytes": 481568,
+"country": "IT",
+"id": "b2daca58b1e8",
+"name_en": "Val di Fiemme – San Pellegrino – San Martino di Castrozza",
+"name_he": "ואל די פיימה – סן פלגרינו – סן מרטינו",
+"version": "a5bc9ca4b2e5"
+},
+{
+"bytes": 246016,
+"country": "FR",
+"id": "b3249f293ca1",
+"name_en": "Tignes - Val d'Isère",
+"name_he": "טין – ואל ד'איזר",
+"version": "dde8d5e473a0"
+},
+{
+"bytes": 10945,
+"country": "TR",
+"id": "b589add5c7ff",
+"name_en": "Bingöl Hesarek",
+"name_he": "הסארק (בינגל)",
+"version": "2f0bfe5a862e"
+},
+{
+"bytes": 62691,
+"country": "AT",
+"id": "b59e914ca9aa",
+"name_en": "Nassfeld",
+"name_he": "נאספלד",
+"version": "72865a9595ec"
+},
+{
+"bytes": 101895,
+"country": "AT",
+"id": "b66d0d66285f",
+"name_en": "Bregenzerwald (Schetteregg – Niedere – Hochhäderich)",
+"name_he": "ברגנצרוואלד (שטרג – נידרה – הוכהדריך)",
+"version": "e6f79be3a82f"
+},
+{
+"bytes": 8833,
+"country": "CY",
+"id": "b82ba41c36b2",
+"name_en": "Troodos",
+"name_he": "טרודוס",
+"version": "163b3682f129"
+},
+{
+"bytes": 96270,
+"country": "IT",
+"id": "b88c83a81ca5",
+"name_en": "Schnalstal – Val Senales",
+"name_he": "ואל סנאלס (שנאלסטאל)",
+"version": "a3d44ca73bbd"
+},
+{
+"bytes": 9675,
+"country": "IR",
+"id": "b9dc0484472f",
+"name_en": "Alvares Ski Complex",
+"name_he": "אלווארס (סבלאן)",
+"version": "f04e91b58f40"
+},
+{
+"bytes": 61857,
+"country": "IT",
+"id": "bcf9686c4d53",
+"name_en": "Rhêmes – Valgrisenche",
+"name_he": "רם – ולגריזנש",
+"version": "f833d4c85e1d"
+},
+{
+"bytes": 53881,
+"country": "AT",
+"id": "bd0f3cf3f37c",
+"name_en": "Obertauern",
+"name_he": "אוברטאורן",
+"version": "23fe6d6df2db"
+},
+{
+"bytes": 24347,
+"country": "TR",
+"id": "bd89556f641b",
+"name_en": "Sarıkamış",
+"name_he": "סריקמיש",
+"version": "3078fdb35fc7"
+},
+{
+"bytes": 26503,
+"country": "FR",
+"id": "be0e041a2f3b",
+"name_en": "Le Collet d'Allevard",
+"name_he": "לה קולה ד'אלוואר",
+"version": "af07da13df6d"
+},
+{
+"bytes": 64578,
+"country": "AT",
+"id": "be40e489e361",
+"name_en": "Galtür – Bielerhöhe",
+"name_he": "גלטור – בילרהוהה",
+"version": "f8f46c3295e5"
+},
+{
+"bytes": 120361,
+"country": "RU",
+"id": "bed7ff13ec27",
+"name_en": "Krasnaya Polyana (Rosa Khutor – Gazprom – Alpika)",
+"name_he": "קרסניה פוליאנה (רוזה חוטור – גזפרום), סוצ'י",
+"version": "746000bfdd7e"
+},
+{
+"bytes": 42006,
+"country": "AT",
+"id": "bf0b0b3c8cc3",
+"name_en": "Seefeld",
+"name_he": "זיפלד",
+"version": "f4c9f4f3917f"
+},
+{
+"bytes": 43197,
+"country": "AT",
+"id": "c00b8943e1bc",
+"name_en": "Veitsch – Niederalpl",
+"name_he": "וייטש – נידראלפל",
+"version": "bd0426930192"
+},
+{
+"bytes": 41698,
+"country": "AT",
+"id": "c02d9d1fe668",
+"name_en": "Mariazell – Gemeindealpe",
+"name_he": "מריאצל – גמיינדאלפה",
+"version": "ee814816bfeb"
+},
+{
+"bytes": 46989,
+"country": "FR",
+"id": "c0fe46a725cd",
+"name_en": "Lac Blanc – Col des Bagenelles",
+"name_he": "לאק בלאן",
+"version": "0a51a7c400ad"
+},
+{
+"bytes": 93884,
+"country": "IT",
+"id": "c293da68fe21",
+"name_en": "Reschensee (Schöneben – Haideralm – Watles)",
+"name_he": "אגם רשן (שנבן – היידראלם – ואטלס)",
+"version": "eebf8870852d"
+},
+{
+"bytes": 139874,
+"country": "AT",
+"id": "c40f8bfdaa1b",
+"name_en": "Damüls – Mellau – Faschina – Sonntag",
+"name_he": "דמילס – מלאו – פאשינה – זונטאג",
+"version": "2f2dca017561"
+},
+{
+"bytes": 335949,
+"country": "AT",
+"id": "c4f3523df666",
+"name_en": "Schladming – Dachstein",
+"name_he": "שלאדמינג – דכשטיין",
+"version": "0c72a810cee8"
+},
+{
+"bytes": 11156,
+"country": "TR",
+"id": "c5d0a5c57ae4",
+"name_en": "Saklıkent (Antalya)",
+"name_he": "סקליקנט (אנטליה)",
+"version": "77064b85aab3"
+},
+{
+"bytes": 75039,
+"country": "FR",
+"id": "c73309593d4c",
+"name_en": "Massif du Sancy (Super-Besse – Le Mont-Dore – Chastreix)",
+"name_he": "מאסיף דו סנסי (סופר בס – מון דור)",
+"version": "a00fb9ed2af1"
+},
+{
+"bytes": 63316,
+"country": "IT",
+"id": "c766fce6b462",
+"name_en": "Campocatino – Campo Staffi",
+"name_he": "קמפוקטינו – קמפו סטפי",
+"version": "bf1cb81f9fd8"
+},
+{
+"bytes": 188726,
+"country": "IT",
+"id": "c7b5a26cb1b6",
+"name_en": "Mondolè – Lurisia – San Giacomo di Roburent",
+"name_he": "מונדולה – לוריזיה – סן ג'קומו",
+"version": "404cb035d4c8"
+},
+{
+"bytes": 41343,
+"country": "AT",
+"id": "c975a2ef3480",
+"name_en": "Laterns – Übersaxen",
+"name_he": "לאטרנס – איברזאקסן",
+"version": "954e88df4ab9"
+},
+{
+"bytes": 28618,
+"country": "AT",
+"id": "ca613268b8cb",
+"name_en": "Hochzeiger",
+"name_he": "הוכצייגר",
+"version": "049eb2f914a0"
+},
+{
+"bytes": 133484,
+"country": "FR",
+"id": "ca846821f17a",
+"name_en": "Alpe d'Huez",
+"name_he": "אלפ דואז",
+"version": "7f47965020d7"
+},
+{
+"bytes": 24924,
+"country": "AM",
+"id": "caa75143bd38",
+"name_en": "Tsaghkadzor",
+"name_he": "צחקדזור",
+"version": "61aabaf7bc48"
+},
+{
+"bytes": 152017,
+"country": "AT",
+"id": "cc7b7a2a08d2",
+"name_en": "Ski Juwel Alpbachtal – Wildschönau",
+"name_he": "סקי יובל אלפבאכטל – וילדשנאו",
+"version": "91f408065167"
+},
+{
+"bytes": 9890,
+"country": "AT",
+"id": "ce73e64a7e68",
+"name_en": "Bodental",
+"version": "401c3eb8187b"
+},
+{
+"bytes": 11206,
+"country": "AT",
+"id": "cfa1e693c513",
+"name_en": "Teichalm Lifte",
+"version": "2ce334a99b42"
+},
+{
+"bytes": 24261,
+"country": "FR",
+"id": "cfd017cc873a",
+"name_en": "Luz-Ardiden",
+"name_he": "לוז-ארדידן",
+"version": "62ae29506666"
+},
+{
+"bytes": 194015,
+"country": "AT",
+"id": "cff2c8e54489",
+"name_en": "Sölden – Gurgl – Pitztal",
+"name_he": "זולדן – גורגל – פיצטל",
+"version": "a181d5f0ac37"
+},
+{
+"bytes": 202762,
+"country": "IT",
+"id": "d0c2062c00b0",
+"name_en": "Livigno",
+"name_he": "ליביניו",
+"version": "614ff166fafc"
+},
+{
+"bytes": 17172,
+"country": "AT",
+"id": "d45a72ab8a38",
+"name_en": "Vorhegg",
+"version": "99f64a634257"
+},
+{
+"bytes": 226618,
+"country": "FR",
+"id": "d4db595e0940",
+"name_en": "Hautes Vosges (La Bresse – Gérardmer – Le Markstein)",
+"name_he": "הוט ווז' (לה ברס – ז'רארמה – מרקשטיין)",
+"version": "97b5e02076bb"
+},
+{
+"bytes": 12611,
+"country": "AT",
+"id": "d5292be13d28",
+"name_en": "Sonnberglifte Wald am Schoberpass",
+"version": "381fd94c36fa"
+},
+{
+"bytes": 16300,
+"country": "AT",
+"id": "d5c095ab5fab",
+"name_en": "Hohentauern",
+"version": "c843b1ccee7e"
+},
+{
+"bytes": 159021,
+"country": "IT",
+"id": "d5cdf023c960",
+"name_en": "Valmalenco – Alpe Palù",
+"name_he": "ולמלנקו",
+"version": "06c4dadd936b"
+},
+{
+"bytes": 71925,
+"country": "FR",
+"id": "d60d30054ade",
+"name_en": "Le Dévoluy",
+"name_he": "דבולואי",
+"version": "a05e12fa5412"
+},
+{
+"bytes": 26740,
+"country": "IT",
+"id": "d69dcc499556",
+"name_en": "Piana di Vigezzo",
+"name_he": "פיאנה די ויג'צו",
+"version": "e96d1ff83075"
+},
+{
+"bytes": 16278,
+"country": "FR",
+"id": "d6b29a1ad28a",
+"name_en": "L'Audibergue",
+"name_he": "לודיברג",
+"version": "b0deac17123f"
+},
+{
+"bytes": 81752,
+"country": "AT",
+"id": "d7b8c5eac45d",
+"name_en": "Tauplitz – Wörschachwald",
+"name_he": "טאופליץ – ורשאכוואלד",
+"version": "40c1371b88ac"
+},
+{
+"bytes": 790951,
+"country": "AT",
+"id": "d8dcbcc70f10",
+"name_en": "Zillertal (Arena – Mayrhofen – Hochzillertal – Hintertux)",
+"name_he": "צילרטל (ארנה – מאיירהופן – הוכצילרטל – הינטרטוקס)",
+"version": "72e57ed4250e"
+},
+{
+"bytes": 556937,
+"country": "AT",
+"id": "d9ddfcb4f8cc",
+"name_en": "Saalbach – Zell am See – Kaprun",
+"name_he": "זאלבאך – צל אם זה – קאפרון",
+"version": "3ae879dada2e"
+},
+{
+"bytes": 42274,
+"country": "IT",
+"id": "da130b56d608",
+"name_en": "Limone Piemonte (Riserva Bianca)",
+"name_he": "לימונה פיימונטה",
+"version": "696fae632df0"
+},
+{
+"bytes": 81437,
+"country": "FR",
+"id": "daf8f4d29a2b",
+"name_en": "Thollon-les-Mémises – Bernex",
+"name_he": "טולון – ברנה",
+"version": "589bf961dba5"
+},
+{
+"bytes": 20429,
+"country": "FR",
+"id": "db8e874d1e1e",
+"name_en": "Font d'Urle Chaud Clapier",
+"name_he": "פון ד'אורל",
+"version": "4fd99451608b"
+},
+{
+"bytes": 58144,
+"country": "FR",
+"id": "dcb9720ba1af",
+"name_en": "Pralognan-la-Vanoise",
+"name_he": "פרלוניאן לה ונואז",
+"version": "4cdbb8c7f0d3"
+},
+{
+"bytes": 60041,
+"country": "AT",
+"id": "dd5f134bc24f",
+"name_en": "Rauris – Embach",
+"name_he": "ראוריס – אמבאך",
+"version": "b1fe8d344999"
+},
+{
+"bytes": 176909,
+"country": "AT",
+"id": "ddc0a1f69a22",
+"name_en": "Dachstein West – Abtenau – Postalm",
+"name_he": "דכשטיין וסט – אבטנאו – פוסטאלם",
+"version": "96ab22b26ab3"
+},
+{
+"bytes": 28536,
+"country": "FR",
+"id": "ddee626fe590",
+"name_en": "Hirmentaz - Les Habères",
+"name_he": "הירמנטז – לז אבר",
+"version": "4d937f5666bf"
+},
+{
+"bytes": 20632,
+"country": "AT",
+"id": "ddf4963c1de2",
+"name_en": "Dreiländereck - Arnoldstein",
+"version": "91981f32d973"
+},
+{
+"bytes": 24053,
+"country": "IT",
+"id": "ddf971e636c7",
+"name_en": "Crévacol",
+"name_he": "קרבקול (גראן סן ברנאר)",
+"version": "865235a7ca1a"
+},
+{
+"bytes": 67206,
+"country": "FR",
+"id": "debd499b8b98",
+"name_en": "Valberg – Beuil – Roubion",
+"name_he": "ואלברג – רוביון",
+"version": "624548bff78d"
+},
+{
+"bytes": 63637,
+"country": "LB",
+"id": "df7940ddf5cb",
+"name_en": "Mzaar Kfardebian – Qanat Bakish – Zaarour",
+"name_he": "מזאר כפרדביאן – קנאת בקיש – זערור",
+"version": "20933fc59d6a"
+},
+{
+"bytes": 36363,
+"country": "TR",
+"id": "e0afb9cb68cb",
+"name_en": "Davraz (Isparta)",
+"name_he": "דברז (איספרטה)",
+"version": "f1b5e3bab2e8"
+},
+{
+"bytes": 202520,
+"country": "IT",
+"id": "e0eda73c9626",
+"name_en": "Monviso (Crissolo – Pontechianale – Sampeyre – Pian Munè)",
+"name_he": "מונוויזו (קריסולו – פונטקיאנלה – סמפיירה)",
+"version": "25f9c5b610e6"
+},
+{
+"bytes": 12843,
+"country": "AT",
+"id": "e1411dbd6533",
+"name_en": "Hagenberg",
+"version": "5ba3641ec243"
+},
+{
+"bytes": 27732,
+"country": "AT",
+"id": "e16bb8b4042d",
+"name_en": "Werfenweng",
+"version": "a91c70279d2a"
+},
+{
+"bytes": 233084,
+"country": "FR",
+"id": "e1d85a6a8dbb",
+"name_en": "Queyras",
+"name_he": "קיירה",
+"version": "425d56850bc6"
+},
+{
+"bytes": 413675,
+"country": "IT",
+"id": "e2b53fda9992",
+"name_en": "Alpe Cimbra – Asiago (Folgaria – Lavarone – Verena – Melette)",
+"name_he": "אלפה צ'ימברה – אזיאגו (פולגריה – לברונה)",
+"version": "74a9430ac626"
+},
+{
+"bytes": 216153,
+"country": "IT",
+"id": "e33e663b0152",
+"name_en": "Pontedilegno – Tonale – Pejo",
+"name_he": "פונטה די לניו – טונאלה – פייו",
+"version": "cb816e0d7de0"
+},
+{
+"bytes": 16490,
+"country": "FR",
+"id": "e407190c6c97",
+"name_en": "Prat Peyrot – Mont Aigoual",
+"name_he": "פרה פיירו – מון אגואל",
+"version": "fa62d3f0b6e9"
+},
+{
+"bytes": 147758,
+"country": "FR",
+"id": "e40c2b2f2a5c",
+"name_en": "Serre Chevalier",
+"name_he": "סר שבלייה",
+"version": "c87fe74431b0"
+},
+{
+"bytes": 12745,
+"country": "FR",
+"id": "e89fb27ca08d",
+"name_en": "Le Bleymard – Mont Lozère",
+"name_he": "לה בליימאר – מון לוזר",
+"version": "0ac38d8a5c1e"
+},
+{
+"bytes": 301894,
+"country": "AT",
+"id": "e9ce45fe1404",
+"name_en": "Serfaus-Fiss-Ladis – See – Kappl – Venet",
+"name_he": "סרפאוס-פיס-לאדיס – זה (פצנאון) – קאפל – ונט",
+"version": "c15cfa21f7a2"
+},
+{
+"bytes": 28083,
+"country": "AT",
+"id": "ee5c7a99d5b7",
+"name_en": "Goldeck",
+"version": "f6c162595b68"
+},
+{
+"bytes": 7183,
+"country": "IR",
+"id": "f01f081ed8b6",
+"name_en": "Papaei Ski Resort",
+"name_he": "פפאיי (זנג'אן)",
+"version": "18574d92be66"
+},
+{
+"bytes": 82751,
+"country": "FR",
+"id": "f088f212c5d8",
+"name_en": "Vars – Risoul (La Forêt Blanche)",
+"name_he": "ואר – ריזול",
+"version": "7aeaf4f113a2"
+},
+{
+"bytes": 25762,
+"country": "IT",
+"id": "f0902c6d8346",
+"name_en": "Champorcher",
+"name_he": "שמפורשה",
+"version": "31b145b29b39"
+},
+{
+"bytes": 25638,
+"country": "FR",
+"id": "f2ff69acfc4b",
+"name_en": "Bonneval-sur-Arc",
+"name_he": "בונבל סור ארק",
+"version": "0c2ef39dbb8e"
+},
+{
+"bytes": 26966,
+"country": "FR",
+"id": "f779413fc0d0",
+"name_en": "Sainte-Foy Tarentaise",
+"name_he": "סנט פואה טרנטז",
+"version": "7d89da572d3c"
+},
+{
+"bytes": 95214,
+"country": "SI",
+"id": "f837e6bc2ecf",
+"name_en": "Kanin – Sella Nevea",
+"name_he": "קאנין – סלה נבאה",
+"version": "585ef923dda2"
+},
+{
+"bytes": 16604,
+"country": "AT",
+"id": "f90388e0a551",
+"name_en": "Rieseralm",
+"version": "0b04f1600e70"
+},
+{
+"bytes": 12133,
+"country": "AT",
+"id": "fab97c010fae",
+"name_en": "Niederthai",
+"version": "c466ee99afbe"
+},
+{
+"bytes": 127013,
+"country": "FR",
+"id": "fade02c3f18b",
+"name_en": "La Rosière – La Thuile (Espace San Bernardo)",
+"name_he": "לה רוזייר – לה טואיל",
+"version": "828e8e2336b1"
+},
+{
+"bytes": 10845,
+"country": "AT",
+"id": "fbebfabd0ad7",
+"name_en": "Kirchschlag",
+"version": "5c056d227d1d"
+},
+{
+"bytes": 476785,
+"country": "GE",
+"id": "fd890b34b239",
+"name_en": "Gudauri",
+"name_he": "גודאורי",
+"version": "c3f161fa9eda"
+},
+{
+"bytes": 110252,
+"country": "IT",
+"id": "fd8bf9b7994c",
+"name_en": "Monti Sibillini (Frontignano – Bolognola – Sarnano)",
+"name_he": "מונטי סיביליני (פרונטיניאנו – בולוניולה – סרנאנו)",
+"version": "6df19ebf08fc"
+},
+{
+"bytes": 13586,
+"country": "IT",
+"id": "fe090f211c05",
+"name_en": "Villaggio Palumbo",
+"name_he": "וילאג'ו פלומבו (סילה)",
+"version": "602b2a694d6c"
+},
+{
+"bytes": 12985,
+"country": "AT",
+"id": "fff28bdf7555",
+"name_en": "Kaiserau",
+"version": "ae9f50342bac"
+},
+{
+"bytes": 208408,
+"country": "FR",
+"id": "fffe48c28b45",
+"name_en": "Valloire – Valmeinier (Galibier-Thabor)",
+"name_he": "ואלואר – ואלמנייה",
+"version": "03d623abdd62"
+}
+]
+}

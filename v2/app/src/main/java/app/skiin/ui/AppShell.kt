@@ -34,6 +34,8 @@ import app.skiin.onboard.PermissionsRoute
 import app.skiin.onboard.PrivacyScreen
 import app.skiin.onboard.SplashScreen
 import app.skiin.onboard.WelcomeScreen
+import app.skiin.sitelist.SiteListRoute
+import app.skiin.sitepage.SitePageRoute
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -136,6 +138,8 @@ fun AppShell(state: ShellState, prefs: Prefs) {
             Dest.DevImport -> ImportRoute(state)
             Dest.Group -> GroupRoute(state)
             Dest.Globe -> GlobeRoute(state)
+            is Dest.SiteList -> SiteListRoute(state, dest.from)
+            is Dest.SitePage -> SitePageRoute(state, dest.id)
             is Dest.Soon -> SoonScreen(stringResource(dest.title)) { state.back() }
         }
     }

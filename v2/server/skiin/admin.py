@@ -133,14 +133,14 @@ svg{width:100%;height:520px}.empty{position:absolute;inset:0;display:grid;place-
 #bub{position:absolute;background:#0d1b2a;border:1px solid #2c4560;padding:6px 10px;border-radius:8px;display:none}
 .bars{display:flex;gap:3px;align-items:flex-end;height:80px;padding:10px}.bars div{background:#3d8bfd;flex:1;position:relative}
 </style></head><body>
-<header><b>סקי-אין · מבט חי</b><a href="/admin/queue" id="qmenu">שינויי מפה</a><span class="sp"></span><a href="/admin/logout">יציאה</a></header>
+<header><b>סקי-אין · מבט חי</b><a href="/admin/queue" id="qmenu">שינויי מפה</a><a href="/admin/hours">שעות סגירה</a><span class="sp"></span><a href="/admin/logout">יציאה</a></header>
 <div class="sum"><div>אתרים פעילים<span id="s1">–</span></div><div>גולשים עכשיו<span id="s2">–</span></div>
 <div>קבוצות פעילות<span id="s3">–</span></div><div>חשבונות<span id="s4">–</span></div></div>
 <div id="upd">טוען…</div>
 <main><section><input id="q" maxlength="40" placeholder="חיפוש אתר"><table><thead><tr><th>אתר</th><th>מדינה</th>
 <th>עכשיו</th><th>נקודות</th></tr></thead><tbody id="rows"></tbody></table></section>
 <section><div id="map"><div class="empty" id="empty">בחרו אתר מהרשימה</div><svg id="svg"></svg><div id="bub"></div></div>
-<div class="bars" id="bars"></div><a id="qlink" style="display:none;color:#9fc3ff">שינויים ממתינים באתר הזה</a></section></main>
+<div class="bars" id="bars"></div><a id="qlink" style="display:none;color:#9fc3ff">שינויים ממתינים באתר הזה</a> <a id="hlink" style="display:none;color:#9fc3ff">שעות סגירה באתר הזה</a></section></main>
 <script>
 const W={lift:'ברכבל',ski:'גולש',stand:'עומד',walk:'הולך',eat:'במסעדה',unknown:'לא ידוע'};
 let live=null,sel=null,last=0;
@@ -155,7 +155,7 @@ async function tick(){try{live=await get('/admin/api/live');last=Date.now();cons
  $('s1').textContent=m.sites;$('s2').textContent=m.skiers;$('s3').textContent=m.groups;$('s4').textContent=m.accounts;rows();
  if(sel)site()}catch(e){}
  try{const q=await get('/admin/api/queue?tab=pending');$('qmenu').textContent='שינויי מפה ('+q.counts.pending+')'}catch(e){}}
-async function site(){const ql=$('qlink');ql.href='/admin/queue?site='+sel;
+async function site(){const ql=$('qlink');ql.href='/admin/queue?site='+sel;$('hlink').href='/admin/hours?site='+sel;$('hlink').style.display='inline';
  get('/admin/api/queue?tab=pending&site='+sel).then(q=>{const n=q.counts.pending;ql.textContent=`${n} שינויים ממתינים באתר הזה`;
   ql.style.display=n?'inline':'none'}).catch(()=>{});
  const d=await get('/admin/api/site/'+sel);const svg=$('svg');let xs=[],ys=[];
@@ -202,7 +202,7 @@ button.main{background:#3d8bfd;border-color:#3d8bfd;font-weight:600}button:disab
 .cb{display:inline-flex;gap:4px;align-items:center}.col{border:2px solid transparent}.col.sug{border-color:#ffd54f}.col.on{background:#3d8bfd}
 #bub{position:fixed;background:#0d1b2a;border:1px solid #2c4560;padding:4px 8px;border-radius:8px;display:none}
 </style></head><body>
-<header><b>סקי-אין · שינויי מפה</b><a href="/admin">מבט חי</a><a class="on" href="/admin/queue">שינויי מפה</a><span class="sp"></span><a href="/admin/logout">יציאה</a></header>
+<header><b>סקי-אין · שינויי מפה</b><a href="/admin">מבט חי</a><a class="on" href="/admin/queue">שינויי מפה</a><a href="/admin/hours">שעות סגירה</a><span class="sp"></span><a href="/admin/logout">יציאה</a></header>
 <div class="bar"><button class="tab" data-t="pending">ממתינים <span id="c_pending"></span></button>
 <button class="tab" data-t="published">פורסמו <span id="c_published"></span></button>
 <button class="tab" data-t="rejected">נדחו <span id="c_rejected"></span></button>
@@ -312,4 +312,43 @@ async function act(a,body){body.shown=det.evidence;const ids=(list?list.items:[]
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{tab=b.dataset.t;sel=null;$('det').style.display='none';loadList(true)});
 $('fsite').onchange=()=>{site=$('fsite').value;sel=null;loadList(true)};$('fkind').onchange=()=>{kind=$('fkind').value;sel=null;loadList(true)};
 $('refresh').onclick=()=>loadDetail();loadList(true);setInterval(()=>loadList(),60000);
+</script></body></html>"""
+
+# Lift closing times per site (spec 04, decision 113); data and checks in skiin/hours.py. An empty field = unknown.
+HOURS_HTML = """<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>סקי-אין · שעות סגירה</title>
+<meta name="robots" content="noindex"><style>
+body{font:15px system-ui,sans-serif;background:#0d1b2a;color:#e8eef5;margin:0}
+header{display:flex;gap:18px;align-items:center;padding:12px 20px;background:#16283b}
+header b{font-size:18px}header a{color:#9fc3ff}header a.on{color:#fff;font-weight:700;text-decoration:none}header .sp{flex:1}
+main{display:grid;grid-template-columns:380px 1fr;gap:16px;padding:16px 20px}
+input,button{font:inherit;padding:7px;border-radius:8px;border:1px solid #2c4560;background:#0d1b2a;color:inherit}
+#q{width:100%;box-sizing:border-box}button{background:#22384f;cursor:pointer;padding:7px 14px}button.main{background:#3d8bfd;border-color:#3d8bfd;font-weight:600}
+table{width:100%;border-collapse:collapse;margin-top:8px}td,th{padding:6px;text-align:right;border-bottom:1px solid #22384f}
+tr.s{cursor:pointer}tr.s:hover,tr.on{background:#1d3450}.muted{color:#9fb3c8;font-size:13px}
+#det{background:#16283b;border-radius:12px;padding:16px;min-height:200px}#msg{min-height:1.2em;margin-top:8px}#msg.e{color:#ff8a80}
+</style></head><body>
+<header><b>סקי-אין · שעות סגירה</b><a href="/admin">מבט חי</a><a href="/admin/queue">שינויי מפה</a><a class="on" href="/admin/hours">שעות סגירה</a><span class="sp"></span><a href="/admin/logout">יציאה</a></header>
+<main><section><input id="q" maxlength="40" placeholder="חיפוש אתר"><table><thead><tr><th>אתר</th><th>מדינה</th><th>שעות</th></tr></thead>
+<tbody id="rows"></tbody></table></section><section><div id="det"><p class="muted">בחרו אתר מהרשימה</p></div></section></main>
+<script>
+const $=id=>document.getElementById(id);let sites=[],sel=new URLSearchParams(location.search).get('site')||'',det=null;if(!/^[0-9a-f]{12}$/.test(sel))sel='';
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+async function api(u,body){const o=body?{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},
+ body:JSON.stringify(body)}:{credentials:'same-origin'};const r=await fetch(u,o);if(r.status==401){location.href='/admin';throw 0}
+ const j=await r.json();if(!r.ok)throw j;return j}
+function rows(){const q=$('q').value.trim().toLowerCase();$('rows').innerHTML=sites.filter(s=>!q||(s.he+' '+s.en).toLowerCase().includes(q))
+ .map(s=>`<tr class="s${s.id==sel?' on':''}" data-id="${s.id}"><td>${esc(s.he)}</td><td>${esc(s.country)}</td><td>${s.n||''}</td></tr>`).join('')||
+ '<tr><td colspan=3>אין אתרים</td></tr>';document.querySelectorAll('tr.s').forEach(r=>r.onclick=()=>{sel=r.dataset.id;rows();load()})}
+async function load(){try{det=await api('/admin/api/hours/'+sel)}catch(e){$('det').innerHTML='<p>לא הצלחנו לטעון</p>';return}
+ const h=det.hours;let s=`<h3>${esc(det.he)}</h3><p class="muted">שעת הנסיעה האחרונה, בשעון האתר. שדה ריק: לא ידוע (הטלפון לא מזהיר על סגירה).</p>
+ <label>כל הרכבלים <input type="time" id="def" value="${esc(h['*']||'')}"></label>`;
+ if(det.lifts.length)s+=`<table><thead><tr><th>רכבל</th><th>שעה משלו</th></tr></thead><tbody>${det.lifts.map(l=>
+  `<tr><td>${esc(l.name)}</td><td><input type="time" data-ref="${esc(l.ref)}" value="${esc(h[l.ref]||'')}"></td></tr>`).join('')}</tbody></table>`;
+ else s+='<p class="muted">אין מפה לאתר הזה: אפשר לקבוע רק שעה לכל הרכבלים</p>';
+ s+='<p><button class="main" id="save">שמור</button></p><div id="msg"></div>';$('det').innerHTML=s;$('save').onclick=save}
+async function save(){const out={'*':$('def').value};document.querySelectorAll('[data-ref]').forEach(i=>{if(i.value)out[i.dataset.ref]=i.value});
+ try{await api('/admin/api/hours/'+sel,{hours:out});$('msg').className='';$('msg').textContent='נשמר. הטלפונים באתר יקבלו את השעות מיד';
+  const x=sites.find(s=>s.id==sel);if(x){x.n=Object.values(out).filter(v=>v).length;rows()}}
+ catch(e){$('msg').className='e';$('msg').textContent=(e&&e.he)||'לא נשמר. נסה שוב'}}
+$('q').oninput=rows;api('/admin/api/hours').then(d=>{sites=d.sites;rows();if(sel)load()}).catch(()=>{$('rows').innerHTML='<tr><td>לא הצלחנו לטעון</td></tr>'});
 </script></body></html>"""

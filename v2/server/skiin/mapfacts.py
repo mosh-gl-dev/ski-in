@@ -16,9 +16,9 @@ calls Store.sweep once a minute, and Store.sweep calls tick() here: question win
 suspicion check (11:00 to 15:00 site time), the daily step after the site's midnight, and colour proposals.
 Every step is idempotent: a mark per site and day says it was done.
 
-The daily anonymous token (Play Integrity, architecture decision 73) is not built yet. TODO: when it is, the
-segment and answer calls carry it and the 200-segments-a-day quota of spec 10 applies per token. Until then a
-per-site daily cap stops a flood (SITE_DAY_CAP)."""
+The daily anonymous token (skiin/token.py) is checked and counted by the HTTP side before a segment or an answer
+reaches this module (200 segments a token); nothing of it is kept here. While the token is not required
+(SKIIN_TOKEN_REQUIRED off, for older builds) a per-site daily cap still stops a flood (SITE_DAY_CAP)."""
 import datetime
 import hashlib
 import hmac
@@ -36,8 +36,8 @@ from .store import Err
 SEG_MAX_BYTES = 20 * 1024        # spec 10, "משקל מרבי של מקטע אנונימי": 20 KB
 SEG_MAX_POINTS = 4000            # a 20 KB body holds fewer; a bound for the parser
 SEG_MAX_AGE_DAYS = 15            # spec 10 / rule 9: the phone drops a segment after 14 days; one day of slack
-SITE_DAY_CAP = 100_000           # TODO(decision 73): per token (200 a day, spec 10) once the daily token exists
-ANSWERS_PER_QUESTION_MAX = 1000  # TODO(decision 73): bounds the answers table until the daily token exists (spec 12
+SITE_DAY_CAP = 100_000           # not in the spec: a backstop while the daily token is optional (skiin/token.py)
+ANSWERS_PER_QUESTION_MAX = 1000  # not in the spec: bounds the answers table while the daily token is optional (spec 12
                                  # has 5 open questions a site, 60 minutes each; real answers are far fewer)
 SEG_KEEP_DAYS = 730              # spec 12, "מקטע אנונימי": 24 months, then only the daily count per ref
 ANSWER_KEEP_DAYS = 365           # spec 12, "תשובה לשאלה": 12 months
@@ -177,6 +177,7 @@ class MapFacts:
         self.hub = Hub()                               # the site channels: site id -> listeners (no account)
         self.geos = sitegeo.Geos()
         self.versions = None                           # skiin/mapversions.Versions, set by skiin/mapqueue.py
+        self.hours_of = None                           # site -> lift closing times, set by skiin/hours.py
         self.lock = threading.RLock()                  # one decision at a time: answers, segments, the sweeper
         # the key of the report_marks hash lives only in this process: the database alone cannot test an account
         # against a mark (a restart forgets it, so an account may report once more on a question open across it)
@@ -364,7 +365,11 @@ class MapFacts:
             if r[1] == 'new_run':
                 q['line'] = json.loads(r[6] or '[]')
             qs.append(q)
-        return {'site': s.id, 'version': self.version(s.id), 'status': status, 'questions': qs, 't': now}
+        out = {'site': s.id, 'version': self.version(s.id), 'status': status, 'questions': qs, 't': now}
+        hours = self.hours_of(s.id) if self.hours_of is not None else None
+        if hours:                                       # left out when unknown: the phone warns of no closing
+            out['hours'] = hours
+        return out
 
     def changed(self, site):
         """(3) the site channel: the whole state again after every change of a state or of the open questions."""
@@ -391,7 +396,7 @@ class MapFacts:
             if self.st.one('SELECT status FROM questions WHERE id=?', qid)[0] != 'open':
                 raise Err(409, 'closed', HE_CLOSED)
             if self.st.one('SELECT COUNT(*) FROM answers WHERE question=?', qid)[0] >= ANSWERS_PER_QUESTION_MAX:
-                return {'ok': True}       # TODO(decision 73): a flood without the daily token; accepted, not kept
+                return {'ok': True}       # a flood while the daily token is optional: accepted, not kept
             self.st.q('INSERT INTO answers VALUES(?,?,?,?,?)', qid, secrets.token_hex(8), key, w, now - now % HOUR_MS)
             if self._decide(qid):
                 self._open_waiting(q[0])
@@ -474,6 +479,15 @@ class MapFacts:
         if ctx is not None:
             ctx['counted'] = counted
         return rest
+
+    def only_reports(self, site, batch):
+        """True when the batch holds state reports only: answers, not proposals, so the edit flow's 20 proposals a
+        day (spec 10, rule 21) neither count nor stop it. A batch that cannot be read is treated as a proposal."""
+        try:
+            rest, reports = self._split_reports(site, batch)
+        except Exception:                                     # noqa: BLE001 - counted, as the hook keeps it whole
+            return False
+        return rest is None and bool(reports)
 
     def _split_reports(self, site, batch):
         """(the batch without its state reports or None when nothing is left, {ref: 'closed' | 'open'})."""

@@ -2,6 +2,7 @@ package app.skiin.site
 
 import android.content.Context
 import android.util.Log
+import app.skiin.core.token.TokenUse
 import app.skiin.net.Api
 import org.json.JSONArray
 import org.json.JSONObject
@@ -11,7 +12,7 @@ import java.util.concurrent.TimeUnit
 
 /**
  * Answers to the server's questions on their way out (spec 11, "שאלה מהשרת"; rule 9): `POST /v1/answers` without
- * the account and without any id of the phone, only {question, answer, weight}. Without signal an answer waits, tried
+ * the account and without any id of the phone, only {question, answer, weight} and the anonymous daily token. Without signal an answer waits, tried
  * again after 30 s, then twice as long each time up to 15 minutes, and is dropped without a word once its question
  * closed (rule 9's exception). Kept in the app's private settings, so a restart of the app does not lose it.
  */
@@ -21,7 +22,11 @@ object SiteAnswers {
     private var retry: ScheduledFuture<*>? = null
     private var wait = SiteRules.ANSWER_RETRY_FIRST_MS
 
-    /** What goes to the server: nothing else (rule 18: no position, run, account or device id). */
+    /** The server's refusals of the daily token that a new token cures (v2/server/README.md). */
+    private val TOKEN_WAIT = setOf("no_token", "bad_token", "token_expired")
+
+    /** What goes to the server: nothing else (rule 18: no position, run, account or device id); the daily token
+     * goes in a header (net/DayTokens.kt). */
     fun body(question: String, answer: String, weight: Int): JSONObject =
         JSONObject().put("question", question).put("answer", answer).put("weight", weight)
 
@@ -64,10 +69,13 @@ object SiteAnswers {
             if (a.optLong("closes") <= now) continue                  // closed meanwhile: dropped, no message
             if (offline) { left.add(a); continue }
             try {
-                Api.anonymous(ctx, "POST", "/v1/answers", body(a.getString("question"), a.getString("answer"), a.getInt("weight")))
+                Api.anonymous(ctx, "POST", "/v1/answers", body(a.getString("question"), a.getString("answer"), a.getInt("weight")),
+                    TokenUse.ANSWER)
             } catch (f: Api.Fail) {
                 when {
                     f.status == 0 || f.status >= 500 -> { offline = true; left.add(a) }
+                    // no daily token yet, or one the server did not take: a new one is on its way, the answer waits
+                    f.status == 403 && f.code in TOKEN_WAIT -> { offline = true; left.add(a) }
                     // 409 closed, 400 bad_answer: the server will never take it
                     else -> Log.w("SkiIn", "answer: ${f.status} ${f.code}")
                 }

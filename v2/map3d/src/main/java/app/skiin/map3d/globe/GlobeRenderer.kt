@@ -18,6 +18,10 @@ import kotlin.math.sqrt
  * shoulder, and the air thickening towards its rim. Nothing on it is chosen or lit up: the sites are drawn over it
  * by the 2D layer, from [GlobeCamera.project]. Ported from the first app's region globe without the region map.
  *
+ * Close up, the one picture of the Earth (4096 x 2048) is soft: from [GlobeLook.DETAIL_FROM_ZOOM] on the shader
+ * draws the coasts crisp again and adds made-up relief to the land (never to the sea or a border), from a small
+ * noise texture made here at start ([GlobeNoise]), so the close look is sharp without a bigger picture.
+ *
  * Draws only when asked ([GLSurfaceView.RENDERMODE_WHEN_DIRTY]); every number of the look is in [GlobeLook].
  */
 class GlobeRenderer(private val picture: Bitmap, private val cam: GlobeCamera) : GLSurfaceView.Renderer {
@@ -32,11 +36,17 @@ class GlobeRenderer(private val picture: Bitmap, private val cam: GlobeCamera) :
     private var skyVao = 0
     private var indexCount = 0
     private var tex = 0
+    private var noiseTex = 0
+    private var picW = 1
+    private var picH = 1
     private var uMvp = -1
     private var uLight = -1
     private var uOut = -1
     private var uPic = -1
     private var uTan = -1
+    private var uNoise = -1
+    private var uDetail = -1
+    private var uPicSize = -1
 
     private val mvp = FloatArray(16)
     private val e = DoubleArray(3)
@@ -57,6 +67,9 @@ class GlobeRenderer(private val picture: Bitmap, private val cam: GlobeCamera) :
         uOut = GLES30.glGetUniformLocation(ballProg, "uOut")
         uPic = GLES30.glGetUniformLocation(ballProg, "uPic")
         uTan = GLES30.glGetUniformLocation(skyProg, "uTan")
+        uNoise = GLES30.glGetUniformLocation(ballProg, "uNoise")
+        uDetail = GLES30.glGetUniformLocation(ballProg, "uDetail")
+        uPicSize = GLES30.glGetUniformLocation(ballProg, "uPicSize")
 
         val vertices = GlobeBall.vertices(GlobeLook.BALL_COLS, GlobeLook.BALL_ROWS)
         val indices = GlobeBall.indices(GlobeLook.BALL_COLS, GlobeLook.BALL_ROWS)
@@ -78,6 +91,7 @@ class GlobeRenderer(private val picture: Bitmap, private val cam: GlobeCamera) :
 
         try {
             tex = uploadPicture()
+            noiseTex = uploadNoise()
         } catch (t: Throwable) {
             fail("the globe picture cannot be uploaded", t)
         }
@@ -99,12 +113,34 @@ class GlobeRenderer(private val picture: Bitmap, private val cam: GlobeCamera) :
             Bitmap.createScaledBitmap(picture, (picture.width * s).toInt().coerceAtLeast(1), (picture.height * s).toInt().coerceAtLeast(1), true)
         }
         GLUtils.texImage2D(GLES30.GL_TEXTURE_2D, 0, bmp, 0)
+        picW = bmp.width
+        picH = bmp.height
         if (bmp !== picture) bmp.recycle()
         GLES30.glGenerateMipmap(GLES30.GL_TEXTURE_2D)
         GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_MIN_FILTER, GLES30.GL_LINEAR_MIPMAP_LINEAR)
         GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_MAG_FILTER, GLES30.GL_LINEAR)
         GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_WRAP_S, GLES30.GL_REPEAT)
         GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_WRAP_T, GLES30.GL_CLAMP_TO_EDGE)
+        return ids[0]
+    }
+
+    /** The relief noise as a small single-channel 3D texture that repeats every way, mipmapped so it fades out far off. */
+    private fun uploadNoise(): Int {
+        val ids = IntArray(1)
+        GLES30.glGenTextures(1, ids, 0)
+        GLES30.glBindTexture(GLES30.GL_TEXTURE_3D, ids[0])
+        val bytes = GlobeNoise.bytes()
+        val buf = java.nio.ByteBuffer.allocateDirect(bytes.size).put(bytes)
+        buf.position(0)
+        val n = GlobeNoise.SIZE
+        GLES30.glPixelStorei(GLES30.GL_UNPACK_ALIGNMENT, 1)
+        GLES30.glTexImage3D(GLES30.GL_TEXTURE_3D, 0, GLES30.GL_R8, n, n, n, 0, GLES30.GL_RED, GLES30.GL_UNSIGNED_BYTE, buf)
+        GLES30.glGenerateMipmap(GLES30.GL_TEXTURE_3D)
+        GLES30.glTexParameteri(GLES30.GL_TEXTURE_3D, GLES30.GL_TEXTURE_MIN_FILTER, GLES30.GL_LINEAR_MIPMAP_LINEAR)
+        GLES30.glTexParameteri(GLES30.GL_TEXTURE_3D, GLES30.GL_TEXTURE_MAG_FILTER, GLES30.GL_LINEAR)
+        GLES30.glTexParameteri(GLES30.GL_TEXTURE_3D, GLES30.GL_TEXTURE_WRAP_S, GLES30.GL_REPEAT)
+        GLES30.glTexParameteri(GLES30.GL_TEXTURE_3D, GLES30.GL_TEXTURE_WRAP_T, GLES30.GL_REPEAT)
+        GLES30.glTexParameteri(GLES30.GL_TEXTURE_3D, GLES30.GL_TEXTURE_WRAP_R, GLES30.GL_REPEAT)
         return ids[0]
     }
 
@@ -153,6 +189,12 @@ class GlobeRenderer(private val picture: Bitmap, private val cam: GlobeCamera) :
         GLES30.glActiveTexture(GLES30.GL_TEXTURE0)
         GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, tex)
         GLES30.glUniform1i(uPic, 0)
+        GLES30.glActiveTexture(GLES30.GL_TEXTURE1)
+        GLES30.glBindTexture(GLES30.GL_TEXTURE_3D, noiseTex)
+        GLES30.glUniform1i(uNoise, 1)
+        GLES30.glActiveTexture(GLES30.GL_TEXTURE0)
+        GLES30.glUniform1f(uDetail, GlobeLook.detail(cam.zoom))
+        GLES30.glUniform2f(uPicSize, picW.toFloat(), picH.toFloat())
         GLES30.glBindVertexArray(ballVao)
         GLES30.glDrawElements(GLES30.GL_TRIANGLES, indexCount, GLES30.GL_UNSIGNED_SHORT, 0)
         GLES30.glBindVertexArray(0)
@@ -188,6 +230,50 @@ internal object GlobeLook {
     const val STAR_CELLS_X = 260.0f
     const val STAR_CELLS_Y = 520.0f
     const val STAR_THRESHOLD = 0.9982f
+
+    /**
+     * The close-up detail fades in between these zooms: at 6 a texel of the picture is about 6 pixels on a phone,
+     * where its softness starts to show; from 24 (about 22 pixels a texel) it is all there.
+     */
+    const val DETAIL_FROM_ZOOM = 6.0
+    const val DETAIL_FULL_ZOOM = 24.0
+
+    /**
+     * The picture's sea is blue over green, its land is not: blue minus green from [SEA_LO] (land) to [SEA_HI] (sea).
+     * [COAST_LO]..[COAST_HI] is the wider range a texel blended of both falls in, which marks the coast.
+     */
+    const val SEA_LO = 0.03f
+    const val SEA_HI = 0.08f
+    const val COAST_LO = -0.11f
+    const val COAST_HI = 0.09f
+    /** The coast: how far either side the pure land and sea colours are read, in texels, and how much the relief bends it. */
+    const val COAST_REACH = 2.5f
+    const val COAST_WIGGLE = 0.8f
+    /**
+     * The picture's borders are soft dark bands about two texels wide: land darker than the land [BAND_REACH] texels
+     * round it by [BAND_LO]..[BAND_HI] in luminance. The relief keeps off them, so a border is never broken up.
+     */
+    const val BAND_REACH = 1.5f
+    const val BAND_LO = 0.012f
+    const val BAND_HI = 0.03f
+    /**
+     * The noise is read at two scales, in noise cubes per Earth radius. A cube is [GlobeNoise.SIZE] texels, so at
+     * the fine scale a texel is about 500 m: a few pixels at the closest look, where a texel of the picture is 60.
+     */
+    const val NOISE_COARSE = 27.0f
+    const val NOISE_FINE = 197.0f
+    /**
+     * How much the relief brightens or darkens the land, and how much its slope towards the sun shades it (per
+     * radian of the ball: the same hills look the same steepness at every zoom).
+     */
+    const val LAND_TONE = 0.08f
+    const val LAND_RELIEF = 0.0003f
+
+    /** The share of the close-up detail at [zoom]: 0 far off, 1 close. */
+    fun detail(zoom: Double): Float {
+        val t = ((zoom - DETAIL_FROM_ZOOM) / (DETAIL_FULL_ZOOM - DETAIL_FROM_ZOOM)).coerceIn(0.0, 1.0)
+        return (t * t * (3 - 2 * t)).toFloat()
+    }
 
     fun glsl(v: Float): String = String.format(java.util.Locale.ROOT, "%.4f", v)
     fun glsl(v: FloatArray): String = v.joinToString(", ") { glsl(it) }
@@ -252,17 +338,85 @@ void main() {
 }
 """
 
-    /** The painted Earth in sunlight, and the air towards the rim where it is seen edge-on. */
+    /**
+     * The painted Earth in sunlight, and the air towards the rim where it is seen edge-on. Close up ([uDetail] above
+     * 0) the coast is drawn crisp and the land gets relief; the sea and the borders get no noise.
+     */
     val BALL_FS = HEAD + """
 in vec2 vUv;
 in vec3 vN;
 uniform sampler2D uPic;
+uniform highp sampler3D uNoise;
 uniform vec3 uLight;
 uniform vec3 uOut;
+uniform float uDetail;
+uniform vec2 uPicSize;
 out vec4 o;
+
+float seaOf(vec3 c) { return smoothstep(${GlobeLook.glsl(GlobeLook.SEA_LO)}, ${GlobeLook.glsl(GlobeLook.SEA_HI)}, c.b - c.g); }
+float coastOf(vec3 c) { return smoothstep(${GlobeLook.glsl(GlobeLook.COAST_LO)}, ${GlobeLook.glsl(GlobeLook.COAST_HI)}, c.b - c.g); }
+float lum(vec3 c) { return dot(c, vec3(0.3, 0.59, 0.11)); }
+vec3 pic(vec2 uv) { return textureLod(uPic, uv, 0.0).rgb; }
+
+// made-up relief, about -0.75..0.75: the noise cube read at the point of the ball, at two scales
+float relief(vec3 n) {
+  return texture(uNoise, n * ${GlobeLook.glsl(GlobeLook.NOISE_COARSE)}).r
+    + 0.5 * texture(uNoise, n * ${GlobeLook.glsl(GlobeLook.NOISE_FINE)} + 0.37).r - 0.75;
+}
+
+vec3 detail(vec3 col, vec3 n) {
+  float h = relief(n);
+  float px = length(fwidth(n));   // radians of the ball per pixel
+  float slope = (dFdx(h) - dFdy(h)) / max(px, 1e-7);
+  vec2 t = 1.0 / uPicSize;
+  vec2 tp = fwidth(vUv) * uPicSize;
+  float tpp = max(tp.x, tp.y);    // texels of the picture per pixel
+  vec3 out0 = col;
+
+  // the coast: a texel blended of land and sea is split again, crisp, between the land and the sea read a little
+  // way off either side, at a line bent by the relief; towards either end of the blend it goes back to the picture
+  float m = seaOf(col);
+  float c0 = coastOf(col);
+  if (c0 > 0.005 && c0 < 0.995) {
+    vec2 g = vec2(coastOf(pic(vUv + vec2(t.x, 0.0))) - coastOf(pic(vUv - vec2(t.x, 0.0))),
+                  coastOf(pic(vUv + vec2(0.0, t.y))) - coastOf(pic(vUv - vec2(0.0, t.y))));
+    float gl = length(g);
+    if (gl > 0.02) {
+      vec2 dir = g / gl;
+      vec3 seaCol = pic(vUv + dir * t * ${GlobeLook.glsl(GlobeLook.COAST_REACH)});
+      vec3 landCol = pic(vUv - dir * t * ${GlobeLook.glsl(GlobeLook.COAST_REACH)});
+      if (seaOf(seaCol) > 0.5 && seaOf(landCol) < 0.5) {
+        vec3 span = seaCol - landCol;
+        float a = clamp(dot(col - landCol, span) / max(dot(span, span), 1e-4), 0.0, 1.0);
+        float w = max(0.6 * tpp, 0.002);
+        float edge = smoothstep(0.5 - w, 0.5 + w, a + h * ${GlobeLook.glsl(GlobeLook.COAST_WIGGLE)} * (1.0 - abs(a * 2.0 - 1.0)));
+        vec3 landSide = mix(landCol, col, 1.0 - smoothstep(0.0, 0.5, a));
+        vec3 seaSide = mix(seaCol, col, smoothstep(0.5, 1.0, a));
+        out0 = mix(landSide, seaSide, edge);
+        m = edge;
+      }
+    }
+  }
+
+  // the picture's borders: the relief keeps off a soft band darker than the land round it (open sea skips this)
+  float band = 0.0;
+  if (m < 0.99) {
+    float r = ${GlobeLook.glsl(GlobeLook.BAND_REACH)};
+    float round4 = 0.25 * (lum(pic(vUv + vec2(t.x * r, 0.0))) + lum(pic(vUv - vec2(t.x * r, 0.0)))
+                         + lum(pic(vUv + vec2(0.0, t.y * r))) + lum(pic(vUv - vec2(0.0, t.y * r))));
+    band = smoothstep(${GlobeLook.glsl(GlobeLook.BAND_LO)}, ${GlobeLook.glsl(GlobeLook.BAND_HI)}, round4 - lum(col));
+  }
+
+  // the land, never the sea or a border: brighter and darker patches, and their slopes lit from the upper left
+  float shade = 1.0 + ${GlobeLook.glsl(GlobeLook.LAND_TONE)} * h + ${GlobeLook.glsl(GlobeLook.LAND_RELIEF)} * slope;
+  out0 = mix(out0, out0 * shade, (1.0 - m) * (1.0 - band));
+  return mix(col, out0, uDetail);
+}
+
 void main() {
   vec3 n = normalize(vN);
   vec3 col = texture(uPic, vUv).rgb;
+  if (uDetail > 0.0) col = detail(col, n);
   float dif = max(dot(n, uLight), 0.0);
   float face = max(dot(n, uOut), 0.0);
   col *= ${GlobeLook.glsl(GlobeLook.SHADE)} + ${GlobeLook.glsl(GlobeLook.SUN)} * dif;

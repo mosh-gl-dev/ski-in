@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.Log
 import app.skiin.Prefs
 import app.skiin.core.rec.Fix
+import app.skiin.core.token.TokenUse
 import app.skiin.net.Api
 import app.skiin.site.SiteChannel
 import app.skiin.sites.Sites
@@ -21,7 +22,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  * - my position to my group: only at a site, in a group and not hidden; every 10 s moving, every 60 s standing.
  *   An old position is never sent late: a send that is still going when the next one is due is simply skipped.
  * - the anonymous presence beacon: every 5 minutes at a site, hidden or not, in a group or not, with a random id
- *   of the day and site and nothing else.
+ *   of the day and site and the anonymous daily token (net/DayTokens.kt), nothing else.
  */
 object LiveSender {
     const val MOVING_EVERY_MS = 10_000L
@@ -84,8 +85,11 @@ object LiveSender {
 
     private fun presence(ctx: Context, site: String) {
         try {
-            Api.anonymous(ctx, "POST", "/v1/presence", JSONObject().put("site", site).put("pid", presenceId(ctx, site)))
+            // with the daily token (spec 12, "אות נוכחות": site, the day's id and the token; 300 a token)
+            Api.anonymous(ctx, "POST", "/v1/presence", JSONObject().put("site", site).put("pid", presenceId(ctx, site)),
+                TokenUse.PING)
         } catch (f: Api.Fail) {
+            // a full quota or a missing token: this beacon is lost, the next one goes in 5 minutes
             if (f.status != 0) Log.w("SkiIn", "presence: ${f.message}")
         }
     }

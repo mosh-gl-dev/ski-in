@@ -38,6 +38,7 @@ import app.skiin.core.nav.GuideNotice
 import app.skiin.core.nav.GuideSnap
 import app.skiin.core.nav.Leg
 import app.skiin.core.sitedoc.SiteDoc
+import app.skiin.map3d.Friend
 import app.skiin.ui.AskDialog
 import app.skiin.ui.Card
 import app.skiin.ui.DialogText
@@ -74,10 +75,14 @@ class NavGoActions(
  * the sums of what is left. Nothing here is a turn instruction, a distance to a turn or a speed.
  * [doc] gives the rest of the site for the map's background. [friendNote] is "[שם] הפסיק לשתף מיקום" while the
  * friend the way leads to shares no position (spec 05); the way goes on to their last point. [waiting] is the
- * friend who waits at the destination, for the row "[שם] מחכה ביעד" (spec 04).
+ * friend who waits at the destination, for the row "[שם] מחכה ביעד" (spec 04). [friends] are their figures on the
+ * map ([GuideFriends.figures]); a tap on one hands its id to [onFriend].
  */
 @Composable
-fun NavGoScreen(ui: GuideUi, doc: SiteDoc?, act: NavGoActions, friendNote: String? = null, waiting: Waiting? = null) {
+fun NavGoScreen(
+    ui: GuideUi, doc: SiteDoc?, act: NavGoActions, friendNote: String? = null, waiting: Waiting? = null,
+    friends: List<Friend> = emptyList(), onFriend: (String) -> Unit = {},
+) {
     var askEnd by rememberSaveable { mutableStateOf(false) }
     val bars = LocalBars.current
     val snap = ui.snap
@@ -85,7 +90,7 @@ fun NavGoScreen(ui: GuideUi, doc: SiteDoc?, act: NavGoActions, friendNote: Strin
         Box(Modifier.fillMaxWidth().height(MAP_HEIGHT + bars.top)) {
             // a strip ("יצאת מהמסלול", "היעד זז", "המסלול השתנה") covers more of the map: the route is framed under it
             val covered = if (snap.notice != null) BAR_HEIGHT + 8.dp else 0.dp
-            RouteMap(snap, doc, bars.top + BAR_HEIGHT + 8.dp + covered, Modifier.fillMaxSize())
+            RouteMap(snap, doc, bars.top + BAR_HEIGHT + 8.dp + covered, Modifier.fillMaxSize(), friends, onFriend)
             Column(Modifier.padding(start = 12.dp, end = 12.dp, top = bars.top + 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 TopRow(ui, act)
                 when (snap.notice) {

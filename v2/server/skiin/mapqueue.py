@@ -67,7 +67,10 @@ REASONS = {'not_marked': 'לא מסלול מסומן', 'not_enough': 'ראיות
            'wrong': 'שגוי', 'other': 'אחר'}
 KIND_HE = {'new_run': 'מסלול חדש', 'remove_run': 'הסרת מסלול', 'remove_lift': 'הסרת רכבל', 'color': 'צבע',
            'unresolved': 'מצב זמני', 'name': 'שם', 'line': 'קו', 'move': 'הזזת נקודה', 'add': 'הוספת נקודה',
-           'remove': 'הסרת נקודה', 'restore': 'החזרה למפה', 'state': 'מצב קבוע', 'props': 'מאפיינים'}
+           'remove': 'הסרת נקודה', 'restore': 'החזרה למפה', 'state': 'הצעת שינוי מצב', 'props': 'מאפיינים'}
+# 'state': decision 114 - open / closed on a run or lift of the map is a report (an answer, never an item); what is
+# left is a proposal to change the state of a piece without a number (seg:), or of another object. It is not a
+# permanent state ("מצב קבוע" named it wrongly): spec 12 has open and closed as temporary states only
 # the type filter of the queue screen
 FILTERS = {'new_run': ('מסלול חדש', ('new_run',)), 'remove_run': ('הסרת מסלול', ('remove_run',)),
            'color': ('צבע', ('color',)), 'line': ('קו', ('line',)), 'name': ('שם', ('name',)),
@@ -946,6 +949,8 @@ class MapQueue:
             doc = self.v.current(site)[1] or {}
         o = (doc.get('objects') or {}).get(doc_id(ref)) or {}
         n = o.get('he') or o.get('name') or o.get('ref') or doc_id(ref)
+        if n == doc_id(ref) and str(n).startswith('seg:'):
+            return 'חלק מסלול בלי מספר'                  # decision 114: the piece has no number to show
         prefix = 'מסלול ' if ref.startswith('piste:') else 'רכבל ' if ref.startswith('lift:') else ''
         return mapfacts._rtl(prefix + str(n), n)
 
@@ -998,6 +1003,9 @@ class MapQueue:
         s = '%d גולשים הציעו' % ev.get('accounts', 0)
         if k == 'name' and ev.get('proposed'):
             s = mapfacts._rtl('%s "%s"' % (s, ev['proposed']), ev['proposed'])
+        if k == 'state' and ev.get('proposed'):
+            st = str(ev['proposed']).lower()
+            s += ' "%s"' % STATE_HE.get(st, st)
         if k == 'line':
             s += ', %d מקטעים מתאימים' % ev.get('segments', 0)
         return s

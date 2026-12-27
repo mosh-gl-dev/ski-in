@@ -10,6 +10,7 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -40,9 +41,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -52,8 +50,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -70,9 +66,9 @@ import app.skiin.core.globe.GlobeCamera
 import app.skiin.core.globe.GlobeMark
 import app.skiin.core.globe.GlobeMarks
 import app.skiin.core.globe.GlobeRules
-import app.skiin.core.globe.GlobeSearch
 import app.skiin.core.sites.Site
 import app.skiin.map3d.globe.GlobeGlView
+import app.skiin.sites.SiteText
 import app.skiin.ui.Card
 import app.skiin.ui.ChoiceChip
 import app.skiin.ui.IconBubble
@@ -84,7 +80,6 @@ import app.skiin.ui.PrimaryButton
 import app.skiin.ui.RoundButton
 import app.skiin.ui.RowLine
 import app.skiin.ui.Tag
-import app.skiin.ui.TextInput
 import app.skiin.ui.TextLink
 import app.skiin.ui.TopBar
 import app.skiin.ui.Txt
@@ -165,10 +160,12 @@ class GlobeView(
     val mine: GlobeMine,
     /** The index of the site the phone is at now ("אתה כאן"), -1 for none. */
     val here: Int,
-    /** The id of the one site whose map the app has. */
-    val mapSite: String,
+    /** Is the map of a site (by id) on the phone: its card offers "פתח את המפה". */
+    val mapOnDevice: (String) -> Boolean,
     /** The screen's height over its width. */
     val aspect: Double,
+    /** The index of a site to turn to and open the card of once the globe is shown, -1 for none. */
+    val focus: Int = -1,
 )
 
 /** What the globe screen can ask the shell to do. */
@@ -178,7 +175,10 @@ class GlobeActions(
     val openMap: () -> Unit = {},
     /** "גלשת כאן N ימים": the holiday page of this id. */
     val openTrip: (String) -> Unit = {},
-    val siteInfo: () -> Unit = {},
+    /** "מידע על האתר" of the card's site: its id. */
+    val siteInfo: (String) -> Unit = {},
+    /** "חיפוש אתר": opens "רשימת אתרים". */
+    val search: () -> Unit = {},
     /** The look (lat, lon, zoom) when the screen goes, kept for the next opening in this process. */
     val keep: (DoubleArray) -> Unit = {},
 )
@@ -192,21 +192,17 @@ private val SearchIcon = app.skiin.ui.IconDef("M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.
 /**
  * "הגלובוס" (spec 11): the Earth in 3D with a mark for every ski site, amber where I skied, a search, the chip
  * "האתרים שלי" and the card of one site. The dark space and the top bar show at once; the globe comes when its
- * picture is read. When the 3D drawing fails the search still opens the cards.
+ * picture is read. "חיפוש אתר" opens "רשימת אתרים", also when the 3D drawing fails.
  */
 @Composable
 fun GlobeScreen(view: GlobeView, act: GlobeActions) {
     val context = LocalContext.current
     val density = LocalDensity.current.density
     val bars = LocalBars.current
-    val keyboard = LocalSoftwareKeyboardController.current
-    val focus = LocalFocusManager.current
     val sites = view.sites
     val mine = view.mine
 
     var selected by rememberSaveable { mutableIntStateOf(-1) }
-    var query by rememberSaveable { mutableStateOf("") }
-    var searching by rememberSaveable { mutableStateOf(false) }
     var mineOnly by rememberSaveable { mutableStateOf(false) }
     var group by remember { mutableStateOf<IntArray?>(null) }
     var glFailed by remember { mutableStateOf(false) }
@@ -216,18 +212,11 @@ fun GlobeScreen(view: GlobeView, act: GlobeActions) {
     val measurer = rememberTextMeasurer()
     val painter = remember(measurer, density) { MarkPainter(measurer, density) }
     val taps = remember { LastTap() }
-    val searchFocus = remember { FocusRequester() }
     val keepNow by rememberUpdatedState(act.keep)
 
     val failed = view.pictureFailed || glFailed
     val live = shown && !failed
     val only = if (mineOnly && mine.indices.isNotEmpty()) mine.indices else null
-
-    fun closeSearch() {
-        focus.clearFocus()
-        keyboard?.hide()
-        searching = false
-    }
 
     /** Opens the card of site [i] and brings it to the middle, at least [zoom] close. */
     fun open(i: Int, zoom: Double) {
@@ -242,7 +231,6 @@ fun GlobeScreen(view: GlobeView, act: GlobeActions) {
 
     fun tapAt(x: Float, y: Float) {
         val all = sites ?: return
-        if (searching) closeSearch()
         val m = painter.hit(painter.marks(globe.cam, all, only, frame.intValue, selected), x, y)
         if (m == null) {
             if (selected >= 0 || group != null) {
@@ -301,19 +289,18 @@ fun GlobeScreen(view: GlobeView, act: GlobeActions) {
         null
     }
 
-    // the search counts only while it shows something: an empty field left focused after the keyboard went down
-    // (the first back hides the keyboard by itself) must not eat a back press that changes nothing on the screen
-    BackHandler(enabled = selected >= 0 || group != null || (searching && query.isNotEmpty())) {
-        when {
-            selected >= 0 || group != null -> {
-                selected = -1
-                group = null
-            }
-            else -> {
-                closeSearch()
-                query = ""
-            }
-        }
+    // "כשכרטיס אתר פתוח, החזרה סוגרת קודם את הכרטיס"
+    BackHandler(enabled = selected >= 0 || group != null) {
+        selected = -1
+        group = null
+    }
+    // a site picked in "רשימת אתרים" or sent by "הצג על הגלובוס": its card opens, and the globe turns to it once it
+    // is drawn (without a globe the card still opens)
+    var focused by remember { mutableStateOf(false) }
+    LaunchedEffect(view.focus, shown, failed, sites) {
+        if (focused || view.focus < 0 || sites == null || !(shown || failed)) return@LaunchedEffect
+        focused = true
+        open(view.focus, GlobeRules.FOUND_ZOOM)
     }
 
     Box(Modifier.fillMaxSize().background(Ink.Bg)) {
@@ -346,12 +333,8 @@ fun GlobeScreen(view: GlobeView, act: GlobeActions) {
                 IconBubble(Icons.Globe, size = 56.dp, iconSize = 30.dp)
                 Txt(stringResource(R.string.globe_failed), 18f, weight = 700, align = TextAlign.Center)
                 Txt(stringResource(R.string.globe_failed_hint), 14f, color = Ink.Dim, align = TextAlign.Center)
-                // spec 11: "וכפתור שפותח את 'רשימת אתרים'": the list is the search field here
-                PrimaryButton(stringResource(R.string.globe_failed_search), {
-                    searching = true
-                    searchFocus.requestFocus()
-                    keyboard?.show()
-                }, height = 52.dp, textSize = 17f, arrow = false)
+                // spec 11: "וכפתור שפותח את 'רשימת אתרים'"
+                PrimaryButton(stringResource(R.string.globe_failed_search), act.search, height = 52.dp, textSize = 17f, arrow = false)
             }
         }
 
@@ -360,33 +343,9 @@ fun GlobeScreen(view: GlobeView, act: GlobeActions) {
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             TopBar(stringResource(R.string.globe_title), act.back)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.weight(1f)) {
-                    TextInput(
-                        query, {
-                            query = it
-                            searching = true
-                        },
-                        stringResource(R.string.globe_search_hint),
-                        Modifier.focusRequester(searchFocus).onFocusChanged { if (it.isFocused) searching = true },
-                    )
-                    if (query.isEmpty()) LineIcon(SearchIcon, 20.dp, Ink.Dim, Modifier.align(Alignment.CenterEnd).padding(end = 14.dp))
-                }
-                if (query.isNotEmpty()) {
-                    RoundButton(Icons.Close, stringResource(R.string.globe_search_clear), {
-                        query = ""
-                        searching = true
-                    }, iconSize = 20.dp)
-                }
-            }
-            val found = remember(query, sites) { if (sites == null) emptyList() else GlobeSearch.find(sites, query) }
-            if (searching && query.trim().length >= GlobeRules.SEARCH_MIN && sites != null) {
-                Results(found, sites) { i ->
-                    closeSearch()
-                    query = ""
-                    open(i, GlobeRules.FOUND_ZOOM)
-                }
-            } else if (mine.indices.isNotEmpty() && sites != null) {
+            // "כפתור 'חיפוש אתר'": it looks like a search field and opens "רשימת אתרים"
+            SearchButton(stringResource(R.string.globe_search_hint), act.search)
+            if (mine.indices.isNotEmpty() && sites != null) {
                 ChoiceChip(stringResource(R.string.globe_mine), mineOnly, {
                     mineOnly = !mineOnly
                     // "האתרים שלי" דולק: מוצגים רק סמני הענבר, והגלובוס מתרחק עד שכולם נראים
@@ -402,7 +361,7 @@ fun GlobeScreen(view: GlobeView, act: GlobeActions) {
         if (site != null) {
             SiteCard(
                 site, mine.days[selected] ?: 0, mine.trips[selected], here = selected == view.here,
-                openable = site.id == view.mapSite, act = act, onClose = { selected = -1 }, modifier = cardMod,
+                openable = view.mapOnDevice(site.id), act = act, onClose = { selected = -1 }, modifier = cardMod,
             )
         } else if (members != null && sites != null) {
             GroupCard(members, sites, onPick = { open(it, 1.0) }, onClose = { group = null }, modifier = cardMod)
@@ -447,45 +406,28 @@ private class LastTap {
     }
 }
 
-/** The name of a site as the spec shows it: Hebrew when there is one, else the Latin. */
-private fun title(s: Site): String = s.name(hebrew = true)
+private fun title(s: Site): String = SiteText.title(s)
 
-/** The Latin name under the Hebrew one; null when they are the same. */
-private fun latin(s: Site): String? = s.en.takeIf { s.he.isNotEmpty() && it.isNotEmpty() && it != s.he }
+private fun latin(s: Site): String? = SiteText.latin(s)
 
-/** The main country of a site in Hebrew ("אוסטריה"). */
-private fun country(s: Site): String {
-    val cc = s.countries.firstOrNull() ?: return ""
-    return try {
-        Locale("", cc).getDisplayCountry(Locale("he")).ifEmpty { cc }
-    } catch (_: Throwable) {
-        cc
-    }
-}
+private fun country(s: Site): String = SiteText.country(s)
 
 /** Kilometres of piste as the card writes them: whole above 10, one decimal below. */
 private fun kmText(km: Double): String =
     if (km >= 10 || km == floor(km)) km.roundToInt().toString() else String.format(Locale.US, "%.1f", km)
 
-/** The rows found by the search; a tap picks one. */
+/** The globe's "חיפוש אתר": a field-like button over the globe that opens the list. */
 @Composable
-private fun Results(found: List<Int>, sites: List<Site>, onPick: (Int) -> Unit) {
-    Card(Modifier.fillMaxWidth().ownTouches()) {
-        if (found.isEmpty()) {
-            Txt(stringResource(R.string.globe_search_none), 14f, Modifier.padding(16.dp), color = Ink.Dim)
-        }
-        found.forEachIndexed { n, i ->
-            if (n > 0) RowLine()
-            val s = sites[i]
-            Column(
-                Modifier.fillMaxWidth().heightIn(min = 52.dp).clickable(role = Role.Button) { onPick(i) }
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(1.dp),
-            ) {
-                Txt(title(s), 15.5f, weight = 700, maxLines = 1)
-                Txt(listOfNotNull(latin(s), country(s).ifEmpty { null }).joinToString(" · "), 12.5f, color = Ink.Dim, maxLines = 1)
-            }
-        }
+private fun SearchButton(text: String, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(14.dp)
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 52.dp).clip(shape).background(Ink.Bg).border(1.dp, Ink.LineHi, shape)
+            .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 14.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Txt(text, 15f, Modifier.weight(1f), color = Ink.Dim, maxLines = 1)
+        LineIcon(SearchIcon, 20.dp, Ink.Dim)
     }
 }
 
@@ -533,7 +475,7 @@ private fun SiteCard(
         } else {
             Txt(stringResource(R.string.globe_map_not_ready), 14f, color = Ink.Dim)
         }
-        TextLink(stringResource(R.string.globe_site_info), act.siteInfo)
+        TextLink(stringResource(R.string.globe_site_info), { act.siteInfo(site.id) })
     }
 }
 

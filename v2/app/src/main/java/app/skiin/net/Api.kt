@@ -2,6 +2,8 @@ package app.skiin.net
 
 import android.content.Context
 import app.skiin.BuildConfig
+import app.skiin.core.token.TokenRules
+import app.skiin.core.token.TokenUse
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.BufferedReader
@@ -70,9 +72,20 @@ object Api {
         if (p.getString("token", null) == used) p.edit().remove("for").remove("token").remove("account").apply()
     }
 
-    /** A call without the account and without any id (spec 12: presence, segments, answers). */
-    fun anonymous(ctx: Context, method: String, path: String, body: JSONObject? = null): JSONObject =
-        send(ctx, method, path, body, null)
+    /**
+     * A call without the account and without any id (spec 12: presence, segments, answers). With [use] it carries
+     * the anonymous daily token when the phone has one ([DayTokens]); what the server says of the token (a full
+     * quota, a token it does not take) is remembered there before the failure goes on to the caller.
+     */
+    fun anonymous(ctx: Context, method: String, path: String, body: JSONObject? = null, use: TokenUse? = null): JSONObject {
+        val day = use?.let { DayTokens.header(ctx, it) }
+        try {
+            return send(ctx, method, path, body, null, extra = day?.let { mapOf(TokenRules.HEADER to it) } ?: emptyMap())
+        } catch (f: Fail) {
+            if (day != null && use != null) DayTokens.answered(ctx, day, use, f)
+            throw f
+        }
+    }
 
     /** Raw bytes up (the walkie-talkie). */
     fun upload(ctx: Context, path: String, bytes: ByteArray, mime: String, headers: Map<String, String>): JSONObject {
@@ -131,8 +144,12 @@ object Api {
         }
     }
 
-    private fun send(ctx: Context, method: String, path: String, body: JSONObject?, token: String?, readMs: Int = READ_MS): JSONObject {
+    private fun send(
+        ctx: Context, method: String, path: String, body: JSONObject?, token: String?, readMs: Int = READ_MS,
+        extra: Map<String, String> = emptyMap(),
+    ): JSONObject {
         val c = open(ctx, method, path, token, readMs)
+        for ((k, v) in extra) c.setRequestProperty(k, v)
         val bytes = body?.toString()?.toByteArray(Charsets.UTF_8)
         if (bytes != null) {
             c.setRequestProperty("Content-Type", "application/json; charset=utf-8")

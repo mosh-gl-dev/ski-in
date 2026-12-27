@@ -15,6 +15,7 @@ class GlobeSearchTest {
         site("kuehtai", "Kühtai", 47.21, 11.02, 44.0),
         site("zell", "Zell am See", 47.32, 12.79, 77.0, "צל אם זה"),
         site("alta", "Alta Badia", 46.55, 11.88, 130.0, country = "IT"),
+        site("cerm", "Cermis", 46.27, 11.48, 23.0, "צ'רמיס", "IT"),
     )
 
     private fun ids(q: String, limit: Int = GlobeRules.SEARCH_ROWS) = GlobeSearch.find(sites, q, limit).map { sites[it].id }
@@ -45,6 +46,18 @@ class GlobeSearchTest {
         // niqqud typed in the query is folded away
         assertEquals(listOf("anton"), ids("סַנְט"))
         assertEquals(listOf("zell"), ids("צל אם"))
+    }
+
+    @Test
+    fun gereshAndApostrophesAreIgnored() {
+        // spec 07: "מתעלם... מגרש וגרשיים"
+        assertEquals(listOf("cerm"), ids("צרמיס"))
+        assertEquals(listOf("cerm"), ids("צ'רמיס"))
+        assertEquals(listOf("cerm"), ids("צ׳רמיס"))
+        assertEquals(listOf("val"), ids("val d'isere"))
+        assertEquals(listOf("val"), ids("val disere"))
+        assertEquals(listOf("ahuez"), ids("alpe d huez"))
+        assertEquals(listOf("ahuez"), ids("alpe dhuez"))
     }
 
     @Test

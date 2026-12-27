@@ -131,6 +131,14 @@ class EditService:
             out.pop(k, None) if isinstance(out, dict) else None
         return code, out
 
+    def peek(self, aid, batch_id):
+        """As take, without taking it: the daily limit is checked first, on the site of the batch."""
+        with self.lock:
+            p = self.pending.get(batch_id)
+            if not p or p[0] != aid or self.clock() - p[4] > PENDING_MS:
+                return None
+            return p
+
     def take(self, aid, batch_id):
         """The batch the account was shown, if it is still waiting for "אשר"."""
         with self.lock:

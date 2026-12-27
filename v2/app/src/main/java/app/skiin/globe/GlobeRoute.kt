@@ -11,7 +11,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import app.skiin.R
 import app.skiin.core.globe.GlobeCamera
 import app.skiin.core.globe.GlobeOpen
 import app.skiin.core.globe.GlobeRules
@@ -19,9 +18,10 @@ import app.skiin.core.sites.Site
 import app.skiin.core.sites.SiteCatalog
 import app.skiin.core.trips.SkiDay
 import app.skiin.core.trips.Trips
-import app.skiin.map.MapModel
 import app.skiin.rec.PlaceState
 import app.skiin.rec.RecPlace
+import app.skiin.sitelist.SiteListFrom
+import app.skiin.sites.SiteMaps
 import app.skiin.sites.Sites
 import app.skiin.ui.Dest
 import app.skiin.ui.HistoryHub
@@ -47,6 +47,14 @@ object GlobeMemory {
     /** lat, lon, zoom. */
     @Volatile
     var look: DoubleArray? = null
+
+    /**
+     * The site the globe is to turn to and open the card of when it is shown next: picked in "רשימת אתרים" opened
+     * from the globe ("בחירת אתר שם מחזירה לגלובוס ממורכז על האתר, עם הכרטיס שלו פתוח"), or "הצג על הגלובוס" of a
+     * site's page. Taken once.
+     */
+    @Volatile
+    var focus: String? = null
 }
 
 /** The sites with ski days of mine, by catalogue index: how many ("גלשת כאן N ימים") and the latest holiday there. */
@@ -151,6 +159,9 @@ fun GlobeRoute(state: ShellState) {
     }
     val cat = catalog
     val mine = remember(history.days, cat) { if (cat == null) GlobeMine.NONE else GlobeMine.of(history.days, cat) }
+    // taken as the screen is shown, so a later return (from a holiday page) does not fly to it again
+    val focusId = remember { GlobeMemory.focus.also { GlobeMemory.focus = null } }
+    val focus = remember(cat, focusId) { if (cat == null || focusId == null) -1 else cat.sites.indexOfFirst { it.id == focusId } }
     val config = LocalConfiguration.current
     val aspect = config.screenHeightDp.toDouble() / config.screenWidthDp.coerceAtLeast(1)
     // decided once per showing of the screen: the remembered look of this process, or the spec's opening rule
@@ -172,14 +183,16 @@ fun GlobeRoute(state: ShellState) {
             start = start,
             mine = mine,
             here = here,
-            mapSite = MapModel.SITE,
+            mapOnDevice = SiteMaps::mapOnDevice,
             aspect = aspect,
+            focus = focus,
         ),
         GlobeActions(
             back = { state.back() },
             openMap = { state.go(Dest.DevMap) },
             openTrip = { state.go(Dest.Trip(it)) },
-            siteInfo = { state.go(Dest.Soon(R.string.globe_site_info)) },
+            siteInfo = { state.go(Dest.SitePage(it)) },
+            search = { state.go(Dest.SiteList(SiteListFrom.Globe)) },
             keep = { GlobeMemory.look = it },
         ),
     )

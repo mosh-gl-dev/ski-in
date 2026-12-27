@@ -8,6 +8,7 @@ import androidx.lifecycle.ViewModel
 import app.skiin.map.MapModel
 import app.skiin.nav.NavModel
 import app.skiin.nav.Quick
+import app.skiin.sitelist.SiteListFrom
 
 /** Every place the shell can show. A screen never names another screen; it reports a tap and the shell decides. */
 sealed interface Dest {
@@ -45,6 +46,10 @@ sealed interface Dest {
     data object Group : Dest
     /** "הגלובוס" (spec 11): every ski site of the world. */
     data object Globe : Dest
+    /** "רשימת אתרים" (spec 07); [from] decides what a tap on a site does. */
+    data class SiteList(val from: SiteListFrom) : Dest
+    /** "מידע על אתר" (spec 07) of the catalogue site [id]. */
+    data class SitePage(val id: String) : Dest
     /** A screen of the spec that is not built yet; [title] is its name (a string resource). */
     data class Soon(val title: Int) : Dest
 }
@@ -75,6 +80,17 @@ class ShellState : ViewModel() {
     fun back(): Boolean {
         if (stack.size <= 1) return false
         stack.removeAt(stack.lastIndex)
+        return true
+    }
+
+    /**
+     * Closes screens down to the nearest [dest] under the current one, which is then shown. False, and nothing
+     * closed, when [dest] is not in the stack below the top.
+     */
+    fun backTo(dest: Dest): Boolean {
+        val at = stack.subList(0, (stack.size - 1).coerceAtLeast(0)).lastIndexOf(dest)
+        if (at < 0) return false
+        while (stack.size > at + 1) stack.removeAt(stack.lastIndex)
         return true
     }
 

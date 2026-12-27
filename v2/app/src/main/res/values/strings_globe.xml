@@ -2,15 +2,13 @@
 <!-- "הגלובוס" (spec 11): every ski site of the world, the sites I skied at, and the card of one site. -->
 <resources>
     <string name="globe_title">הגלובוס</string>
-    <!-- the search field over the globe; the spec's separate "רשימת אתרים" screen does not exist yet -->
+    <!-- the button over the globe that opens "רשימת אתרים" -->
     <string name="globe_search_hint">חיפוש אתר</string>
-    <string name="globe_search_clear">ניקוי החיפוש</string>
-    <string name="globe_search_none">לא נמצא אתר בשם הזה</string>
     <!-- the chip: only the sites with at least one ski day of mine -->
     <string name="globe_mine">האתרים שלי</string>
     <string name="globe_failed">הגלובוס לא נפתח במכשיר הזה</string>
-    <string name="globe_failed_hint">אפשר עדיין לחפש אתר בשורת החיפוש ולפתוח את הכרטיס שלו</string>
-    <!-- the failure's button: opens the search, the screen's "רשימת אתרים" -->
+    <string name="globe_failed_hint">אפשר עדיין לחפש אתר ברשימת האתרים ולפתוח את הכרטיס שלו</string>
+    <!-- the failure's button: opens "רשימת אתרים" -->
     <string name="globe_failed_search">חיפוש אתר</string>
     <string name="globe_close">סגירה</string>
 

@@ -11,6 +11,7 @@ says and as the app sends it (core SegRef): the run "run:12a" is "piste:run:12a"
 without the kind word ("piste:12a", "lift:b3") and the bare doc id ("run:12a") are read as the same element; the
 server always answers in the full spelling. Unnamed run pieces ("seg:...") are "piste:seg:...": they are stored, but
 no rule asks about them (they have no number to ask with)."""
+import gzip
 import json
 import math
 import os
@@ -22,6 +23,7 @@ ROOT = os.environ.get('SKIIN_ROOT') or os.path.dirname(os.path.dirname(os.path.d
     os.path.abspath(__file__)))))
 MAPS = os.path.join(ROOT, 'v2', 'app', 'src', 'main', 'assets', 'maps')
 SITEDOC_TOOLS = os.path.join(ROOT, 'tools', 'sitedoc')
+PACKS = os.path.join(ROOT, 'v2', 'server', 'data', 'maps')
 
 LEADS_M = 300.0         # spec 12, "רכבל שמוביל אל מסלול": the top station within 300 m of the run's entry point
 SAME_WAY_M = 25.0       # spec 12, "אותה דרך": 80% of the length within 25 m
@@ -244,6 +246,13 @@ def _load(site):
                     heights = ops.Heights(json.load(fh))
             else:
                 heights = ops.load_heights(site)
+            if heights is None:
+                # the country packs carry every site's heights (v2/tools/build_map_packs.py), so the generated
+                # data-sources/sitedocs/heights files need not be in git or in the image
+                gp = os.path.join(PACKS, site + '.heights.json.gz')
+                if os.path.exists(gp):
+                    with gzip.open(gp, 'rt', encoding='utf-8') as fh:
+                        heights = ops.Heights(json.load(fh))
         except (OSError, ValueError, KeyError):
             heights = None
     return Geo(site, doc, heights)

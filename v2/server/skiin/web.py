@@ -3,6 +3,7 @@
 Plain http.server with a thread per request. TLS is the job of the host in front (Fly.io terminates it)."""
 import json
 import re
+import sys
 import threading
 import time
 import urllib.parse
@@ -11,8 +12,12 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from . import admin as admin_mod
 from .mapfacts import MapFacts
 from .mapqueue import MapQueue
+from .maps import Maps
+from .hours import Hours
 from .hub import frame
 from .store import Err
+from . import token as tok_mod
+from .token import DayToken, utc_day
 
 MAX_BODY = 1_100_000
 PING_S = 20                 # a ping on the event line (keeps it open through the network); a phone in a pocket holds
@@ -24,6 +29,7 @@ class App:
         self.st, self.hub, self.edit, self.admin, self.log = store, hub, edit, admin, log
         self.mf = MapFacts(store, log)                 # segments, questions, run and lift states (spec 12)
         self.mq = MapQueue(store, self.mf, admin, log)  # map versions, publishing, the admin queue (spec 12)
+        self.tok = DayToken(store)                     # the anonymous daily token and the edit flow's daily limit
         if edit is not None and hasattr(edit, 'shared'):   # map edits in words work on the published map
             edit.shared.source = lambda site: self.mq.v.current(site)[1]
             self.mq.on_map_change.append(edit.shared.forget)
@@ -53,6 +59,8 @@ class App:
         r('POST', r'/v1/live', self.live)
         r('POST', r'/v1/hide', self.hide)
         r('POST', r'/v1/presence', self.presence, auth='anon')
+        r('GET', r'/v1/token/key', self.token_key, auth='anon')    # no account: the key is the same for every phone
+        r('POST', r'/v1/token', self.token_sign)
         r('GET', r'/v1/counts', self.counts, auth=None)
         r('POST', r'/v1/edit', self.do_edit)
         r('POST', r'/v1/edit/submit', self.submit_edit)
@@ -66,6 +74,10 @@ class App:
         r('GET', r'/admin/api/live', self.admin_live, auth='admin')
         r('GET', r'/admin/api/site/(?P<site>[0-9a-f]{12})', self.admin_site, auth='admin')
         self.mq.install(self)                          # /v1/site/<site>/map and the queue pages
+        self.maps = Maps(self.mq.v, log=log)           # /v1/maps: the map packs per country
+        self.maps.install(self)
+        self.hours = Hours(store, self.mf, self.maps, admin, log)   # lift closing times in the site state
+        self.hours.install(self)                       # /admin/hours
 
     def route(self, method, pattern, fn, auth='account'):
         self.routes.append((method, re.compile(pattern + '$'), fn, auth))
@@ -96,6 +108,7 @@ class App:
         return 200, {'ok': True}
 
     def del_me(self, rq):
+        self.tok.forget_account(rq.aid)
         g = self.st.delete_account(rq.aid)
         if g:
             self._group_changed(g, gone=rq.aid)
@@ -198,8 +211,19 @@ class App:
 
     def presence(self, rq):
         b = rq.json()
-        self.st.presence(b.get('site'), b.get('pid'))
+        ticket = self.tok.take(rq, 'ping')
+        try:
+            self.st.presence(b.get('site'), b.get('pid'))
+        except Err:
+            self.tok.refund(ticket)
+            raise
         return 200, {'ok': True}
+
+    def token_key(self, rq):
+        return 200, self.tok.public()
+
+    def token_sign(self, rq):
+        return 200, self.tok.issue(rq.aid, rq.json())
 
     def counts(self, rq):
         ids = [x for x in (rq.query.get('site') or '').split(',') if x][:200]
@@ -213,12 +237,24 @@ class App:
 
     def submit_edit(self, rq):
         b = rq.json()
-        p = self.edit.take(rq.aid, str(b.get('batch') or ''))
+        bid = str(b.get('batch') or '')
+        p = self.edit.peek(rq.aid, bid)
+        if not p:
+            return 410, {'ok': False, 'error': 'expired', 'he': 'עברו יותר מ-10 דקות. אמור את הבקשה שוב'}
+        # spec 10, rule 21: 20 proposals a day per user, by the site's day. A batch of state reports only is answers
+        # (rule 21: "נספר כתשובה"), not a proposal: it neither counts nor is stopped
+        s = self.st.cat.by_id.get(p[1])
+        day = s.local_day(self.st.clock())[0] if s else utc_day(self.st.clock())
+        if self.tok.submit_full(rq.aid, day) and not self.mf.only_reports(p[1], p[3]):
+            return 429, {'ok': False, 'error': 'proposals_full', 'he': tok_mod.HE_PROPOSALS_FULL}
+        p = self.edit.take(rq.aid, bid)
         if not p:
             return 410, {'ok': False, 'error': 'expired', 'he': 'עברו יותר מ-10 דקות. אמור את הבקשה שוב'}
         aid, site, say, batch, _ = p
         ctx = {'reports': b.get('reports') if isinstance(b.get('reports'), dict) else {}}
         pid = self.st.add_proposal(aid, site, say, batch, b.get('weight'), ctx)
+        if pid:
+            self.tok.count_submit(rq.aid, day)
         # state reports ("סגור עכשיו" / "פתוח עכשיו") are answers: "counted" when at least one was counted, "noted"
         # when none was (a question already decided, the element locked, already in that state, a report from far)
         status = 'review' if pid else 'counted' if ctx.get('counted') else 'noted'
@@ -227,9 +263,19 @@ class App:
     # ------------------------------------------------------------------ map facts (anonymous) and the site channel
 
     def segment(self, rq):
-        return 200, self.mf.add_segment(rq.json(), len(rq.body))
+        b = rq.json()
+        ticket = self.tok.take(rq, 'seg')                # spec 12: 200 segments a token; a re-send is not counted
+        try:
+            out = self.mf.add_segment(b, len(rq.body))
+        except Err:
+            self.tok.refund(ticket)
+            raise
+        if out.get('dup'):
+            self.tok.refund(ticket)
+        return 200, out
 
     def answer(self, rq):
+        self.tok.take(rq, None)                          # a valid token when it is required; no quota of its own
         return 200, self.mf.answer(rq.json())
 
     def site_state(self, rq, site):
@@ -412,7 +458,10 @@ def make_handler(app):
                 self._send(e.status, {'ok': False, 'error': e.code, 'he': e.he})
             except Exception as e:                             # keep serving; report the failure
                 app.stats['err'] += 1
-                app.log('error %s %s: %s: %s' % (method, self.path.split('?')[0], type(e).__name__, e))
+                # an anonymous call's failure is logged without its text, which may quote the body
+                app.log('%s error %s %s: %s%s' % (time.strftime('%Y-%m-%d %H:00', time.gmtime()), method,
+                                                  urllib.parse.urlsplit(self.path).path, type(e).__name__,
+                                                  '' if self.anon else ': %s' % e))
                 try:
                     self._send(500, {'ok': False, 'error': 'server'})
                 except OSError:
@@ -442,18 +491,42 @@ def make_handler(app):
         def do_DELETE(self):
             self._go('DELETE')
 
-        def log_message(self, fmt, *args):
-            # Spec 12, "יומני מערכת": anonymous calls are logged without the address and with the hour only.
+        def log_request(self, code='-', size='-'):
+            # spec 12, "יומני מערכת": the hour, the kind of call and the result. No network address on any line
+            # (an account call next to an address would say where a member is), no query string, and only the
+            # whole hour, so that a line cannot be matched to an anonymous segment, beacon, answer or report
+            hour = time.strftime('%Y-%m-%d %H:00', time.gmtime())
+            # a refused request line (too long, malformed) is answered before http.server sets self.path
+            path = urllib.parse.urlsplit(getattr(self, 'path', '') or '').path or '-'
             if self.anon:
-                app.log('%s anon %s' % (time.strftime('%Y-%m-%d %H:00'), self.path.split('?')[0]))
+                app.log('%s anon %s' % (hour, path))         # nor the method and result: the same line for every call
             else:
-                app.log('%s %s %s' % (time.strftime('%Y-%m-%d %H:%M:%S'), self.client_address[0], fmt % args))
+                app.log('%s %s %s %s' % (hour, getattr(self, 'command', None) or '-', path,
+                                         getattr(code, 'value', code)))
+
+        def log_message(self, fmt, *args):
+            # http.server's own notes (a bad request line, a timeout): the hour and the note only, never the address
+            # or the request line, which may hold an anonymous call's path
+            vals = tuple(str(a) if isinstance(a, int) else '?' for a in args)
+            try:
+                note = str(fmt).replace('%d', '%s').replace('%r', '%s') % vals
+            except (TypeError, ValueError):
+                note = str(fmt)
+            app.log('%s server: %s' % (time.strftime('%Y-%m-%d %H:00', time.gmtime()), note))
 
     return Handler
 
 
+class _Server(ThreadingHTTPServer):
+    def handle_error(self, request, client_address):
+        # socketserver prints the client's address and a traceback to stderr; spec 12 ("יומני מערכת") allows no
+        # address on any line, so only the kind of failure is logged
+        self.app.log('%s server: %s' % (time.strftime('%Y-%m-%d %H:00', time.gmtime()), sys.exc_info()[0].__name__))
+
+
 def serve(app, host, port):
-    srv = ThreadingHTTPServer((host, port), make_handler(app))
+    srv = _Server((host, port), make_handler(app))
+    srv.app = app
     srv.daemon_threads = True
 
     def sweeper():

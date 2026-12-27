@@ -67,9 +67,21 @@ class Replan(
  * every plan and every new route leaves them out (spec 04, "רכבל או מסלול גלישה שמצבו אינו 'פתוח' ... אינם נכללים
  * בחישוב"; spec 10, "מצב מסלול או רכבל"), on top of [NavConditions.closed] of the call. It is asked on every plan, so
  * a closure that arrives during guidance counts from the next new route on. Called from any thread.
+ *
+ * [hours] gives the closing hours of the lifts today (the site state's `"hours"`, decision 113), null while there are
+ * none: asked on every plan like [closedNow], they become [NavConditions.closesAtMs] for every lift the call's own
+ * conditions give no time for, so a lift reached after it closes is left out and one reached shortly before is warned
+ * of ("רכבל [קוד] נסגר ב-"); guidance asks [closingAtMs] for the lifts ahead. It comes before [closedNow] so that the
+ * callers that pass the closures as a trailing lambda keep doing so.
  */
-class NavPlanner(val net: SiteNet, private val closedNow: () -> Set<String> = { emptySet() }) {
+class NavPlanner(
+    val net: SiteNet,
+    private val hours: () -> ClosingHours? = { null },
+    private val closedNow: () -> Set<String> = { emptySet() },
+) {
     private val router = Router(net)
+    /** Every lift of the network, once. */
+    private val liftIds: List<String> = net.rides.map { it.lift.id }.distinct()
 
     fun endAt(e: Float, n: Float, name: String = ""): NavEnd = NavEnd(name, null, e, n)
     fun endOf(place: Place): NavEnd = NavEnd(place.name, place.he, place.e.toFloat(), place.n.toFloat())
@@ -87,7 +99,7 @@ class NavPlanner(val net: SiteNet, private val closedNow: () -> Set<String> = { 
         end.liftId?.let { net.liftBottom(it) } ?: net.nearest(end.e, end.n, Rules.NAV_POINT_SNAP_M)
 
     fun plan(from: NavEnd, to: NavEnd, level: Level, nowMs: Long, cond0: NavConditions = NavConditions()): Plan {
-        val cond = withClosures(cond0)
+        val cond = withClosures(cond0, nowMs)
         val start = nodeOf(from)
         if (start < 0) return Plan(emptyList(), NoRoute.START_OFF_MAP)
         val targets = targetsOf(to) ?: return Plan(emptyList(), NoRoute.DESTINATION_OFF_MAP)
@@ -118,7 +130,7 @@ class NavPlanner(val net: SiteNet, private val closedNow: () -> Set<String> = { 
 
     /** A whole new route from where the skier is now, of the kind and level that were chosen. */
     fun replan(from: NavEnd, to: NavEnd, level: Level, kind: OptionKind, nowMs: Long, cond0: NavConditions = NavConditions()): Replan {
-        val cond = withClosures(cond0)
+        val cond = withClosures(cond0, nowMs)
         val start = nodeOf(from)
         val targets = targetsOf(to)
         if (start < 0 || targets == null) return Replan(null, null)
@@ -131,12 +143,27 @@ class NavPlanner(val net: SiteNet, private val closedNow: () -> Set<String> = { 
         return Replan(null, easiest(from, to, start, targets, nowMs, cond))
     }
 
-    /** [cond] with the runs and lifts that are closed now added to its own closures. */
-    private fun withClosures(cond: NavConditions): NavConditions {
+    /**
+     * [cond] with the runs and lifts that are closed now added to its own closures, and the closing hours of the day of
+     * [nowMs] added for the lifts it has no time for.
+     */
+    private fun withClosures(cond: NavConditions, nowMs: Long): NavConditions {
         val now = try { closedNow() } catch (_: Exception) { emptySet() }
-        if (now.isEmpty()) return cond
-        return NavConditions(cond.closed + now, cond.queues, cond.closesAtMs)
+        val h = closingHours()
+        if (now.isEmpty() && h == null) return cond
+        var closes = cond.closesAtMs
+        if (h != null) {
+            val add = HashMap<String, Long>()
+            for (id in liftIds) if (id !in closes) h.closesAtMs(id, nowMs)?.let { add[id] = it }
+            if (add.isNotEmpty()) closes = closes + add
+        }
+        return NavConditions(cond.closed + now, cond.queues, closes)
     }
+
+    private fun closingHours(): ClosingHours? = try { hours()?.takeIf { !it.isEmpty } } catch (_: Exception) { null }
+
+    /** When the lift [liftId] stops taking people on the day of [nowMs] by the closing hours, epoch ms; null when unknown. */
+    fun closingAtMs(liftId: String, nowMs: Long): Long? = closingHours()?.closesAtMs(liftId, nowMs)
 
     /** The ids of the runs and lifts left out of planning now: those of [closedNow]. */
     fun closures(): Set<String> = try { closedNow() } catch (_: Exception) { emptySet() }

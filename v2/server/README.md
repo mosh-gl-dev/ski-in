@@ -28,6 +28,8 @@ With a phone on USB: `adb -s <serial> reverse tcp:8080 tcp:8080`, then the app t
 | `SKIIN_EDIT_MODEL` | `haiku` | `haiku`, `sonnet`, `opus` or a model id |
 | `ANTHROPIC_API_KEY` | none | **only here**, never in the app or the repo |
 | `ADMIN_PASSWORD_HASH`, `ADMIN_TOTP_SECRET` | none | from `server.py admin-setup`; without them `/admin` stays closed |
+| `SKIIN_TOKEN_REQUIRED` | off | `on`: anonymous calls without a valid daily token are refused (below). Off until every build in use sends tokens |
+| `SKIIN_INTEGRITY` | `off` | the Play Integrity check of `POST /v1/token`. `off` accepts every verdict (no Play console yet); any other value refuses with `503 integrity_unavailable` until the check is written |
 
 ## The contract
 
@@ -102,15 +104,65 @@ up to date.
 | `POST /v1/presence` (no token, no cookie: else `400 not_anonymous`) | `{site, pid}`: `pid` is the phone's random id of the day and site | `{ok}`. Every 5 minutes while recording at a site, hidden or not |
 | `GET /v1/counts?site=a,b` or `?country=AT` | | `{counts: {site: skiers in the last 10 minutes}}` |
 
-The day's ids of a site are deleted at its midnight; only the hourly and daily counts stay. The daily anonymous
-token of spec 12 (after the Play Integrity check) is not built yet.
+The day's ids of a site are deleted at its midnight; only the hourly and daily counts stay. The exact time of a
+beacon is kept 10 minutes (spec 12, "האות עצמו: 10 דקות"); after that the row keeps its hour only. The beacon
+carries the daily token (below): 300 a token.
+
+### The anonymous daily token
+
+`skiin/token.py`; the phone's side is `core/.../token/BlindRsa.kt` and `app/.../net/DayTokens.kt`. Spec 12 wants a
+token a day per phone, after the Play Integrity check, that the server cannot link to an account or a device. It
+is an RSA blind signature: the server signs a number that hides the token, so it never sees the token it signed.
+
+| Call | Body | Answer |
+|---|---|---|
+| `GET /v1/token/key` (anonymous: no account, no cookie) | | `{alg: "rsa-fdh-day-v1", kid, n (hex), day (UTC "YYYY-MM-DD"), e (hex)}` |
+| `POST /v1/token` (account) | `{kid, day, blinded (hex), integrity (the Play Integrity verdict; "" until the app has one)}` | `{day, sig (hex)}`. `409 new_key` (fetch the key again), `409 wrong_day` (UTC midnight passed), `400 bad_token`, `403 integrity_failed`, `503 integrity_unavailable`, `429 token_taken` (2 a UTC day per account) |
+
+An anonymous call (`/v1/segments`, `/v1/presence`, `/v1/answers`) carries the header
+`X-Day-Token: <day>.<token: 32 bytes, hex>.<sig hex>`. Refusals: `403 no_token` (only when required),
+`403 bad_token`, `403 token_expired`, and `429 quota_full` "המכסה היומית מלאה" after 200 segments or 300 beacons on
+one token. A segment sent twice, or refused, is not counted.
+
+- The math: `m = fdh(t)`: SHA-256 of `"skiin-day-token-v1" || counter (4 bytes, big end) || t`, blocks joined up
+  to the length of n plus 16 bytes, read big end, mod n. `e` of a day: the first 8 bytes of
+  SHA-256(`"skiin-day-token-e-v1" || day`), shifted right 2, with bits 61 and 0 set, then the first prime from
+  there in steps of 2 (Miller-Rabin with the bases 2 to 37, exact at this size). The phone sends
+  `b = m * r^e mod n`, gets `b^d mod n` and divides by r. The server checks `sig^e == fdh(t) mod n` with the
+  exponent of the token's day. One modulus, one exponent a day, as in the IETF partially blind RSA draft; the phone
+  derives e itself and refuses a day other than its own UTC day (one day of slack), so the server cannot vary the
+  exponent per phone. It could still serve one phone a modulus of its own (the key call has no account, but it has
+  the network address); the phone does not pin the modulus yet (see "Not built yet").
+- Valid: on the token's day and the next UTC day, and 24 hours from its first use (kept to the hour). A token of
+  another day does not verify.
+- Kept: `token_issued(account, day, n)` (no token, no blinded value, no time) and `token_use(h = sha256(t), day,
+  first (the hour), seg, ping)`, both dropped 2 days after their day. No table holds a token next to a segment, a
+  beacon, an answer or an account. The key is `token_key.txt` next to the database (made at the first need, about
+  a second of pure Python; keep it with the database and out of backups that leave the host).
+- `SKIIN_TOKEN_REQUIRED` off (the default): a call without a token, or with one that does not verify, goes on
+  uncounted; a valid token is counted and its quota holds. On: every anonymous call needs a valid token.
+- The phone asks for a token 20 hours after the last one, first uses a new one 2 to 10 minutes after it came (so
+  the token call and the first anonymous call cannot be paired by time), and holds back its queue of segments while
+  its token is full.
+
+### Privacy of the logs and the edit limit
+
+- Log lines carry no network address and no query string, and the whole hour only (UTC): `<hour> anon <path>` for
+  an anonymous or public call, `<hour> <method> <path> <status>` for an account call, so no line can be matched to
+  a segment, beacon, answer or state report. A failure of an anonymous call is logged without its text, and a
+  failure inside http.server itself (a refused request line, a broken connection) only by its kind, never with the
+  client's address that socketserver would print. The admin's own sign-in log (`admin_log`) keeps the admin's
+  address for 7 days (spec 12, "יומני מערכת").
+- 20 proposals a site day per account (`submit_day`: an HMAC of the account and the day with a key in memory only,
+  as `report_marks`; a restart forgets the day's count). A submit counts when it stores a proposal row; a batch of
+  state reports only is answers (rule 21: "נספר כתשובה"): it neither counts nor is refused when the 20 are used.
 
 ### Map editing in words
 
 | Call | Body | Answer |
 |---|---|---|
 | `POST /v1/edit` | as `tools/ai/edit_harness.py serve` takes it: `{site, base_rev, context, say (2-300), batch?, personal?}` | the harness's answer without the token counts: `{ok, kind, reply_he, ask, focus, batch, diff, errors, attempts, ms}`. `503 edit_off`, `404 no_map` |
-| `POST /v1/edit/submit` | `{batch: <batch.batch of the answer>, weight: 2 or 1, reports?: {doc id: 0, 1 or 2}}`: `reports` is the weight of each state report on its own (rule 18; 0 = not near, not counted), `weight` the lowest, at least 1, for the rest | `{ok, proposal, status}`: `"review"` while a proposal row was stored; when the batch held only state reports (below) `proposal` is `null` and `status` is `"counted"` if at least one report was counted as an answer, else `"noted"` (a question already answered by this account, the element locked or set by the admin, already in that state, every report 0). `410 expired` after 10 minutes, for another account, or the second time |
+| `POST /v1/edit/submit` | `{batch: <batch.batch of the answer>, weight: 2 or 1, reports?: {doc id: 0, 1 or 2}}`: `reports` is the weight of each state report on its own (rule 18; 0 = not near, not counted), `weight` the lowest, at least 1, for the rest | `429 proposals_full` "שלחת היום 20 הצעות. אפשר להמשיך מחר" on the 21st "אשר" of the account's site day (spec 10, rule 21; a batch of state reports only is not counted nor refused; the batch stays waiting). `{ok, proposal, status}`: `"review"` while a proposal row was stored; when the batch held only state reports (below) `proposal` is `null` and `status` is `"counted"` if at least one report was counted as an answer, else `"noted"` (a question already answered by this account, the element locked or set by the admin, already in that state, every report 0). `410 expired` after 10 minutes, for another account, or the second time |
 
 Each account has its own conversation, so "קצת יותר למעלה" follows that account's last turn. The phone turns speech
 into text itself, so no recording reaches the server.
@@ -161,8 +213,8 @@ way that is not on the map. The server also reads the short spelling (`piste:12a
 | Call | Body | Answer |
 |---|---|---|
 | `POST /v1/segments` (anonymous: no token, no cookie, else `400 not_anonymous`) | `{id: 16 hex characters, random, site, ref, kind: "run" or "lift", map_version, date: "YYYY-MM-DD" (site day), part: "am" (before 11:00), "mid" (11:00-14:00) or "pm", line: [[lat, lon, alt], ...] (2 points or more)}`, at most 20 KB | `{ok}`; `{ok, dup: true}` for an id already received (recorded once); `400 bad_segment` (a field, kind and ref that do not match, a date more than 15 days old or after tomorrow, over 20 KB); `400 outside_site` when a point is outside the site area (outline + 2 km); `429 quota_full` "המכסה היומית מלאה" |
-| `POST /v1/answers` (anonymous) | `{question, answer: a key of the question, weight: 1 or 2}` | `{ok}`; `409 closed` "השאלה נסגרה" after the question closed (also after a decision); `400 bad_answer` for an unknown question, key or weight. `unknown` is accepted and never counts. New-run and colour answers always count 2 (only skiers of the way or run itself see them). Until the daily token exists a question keeps at most 1,000 answers; more are answered `{ok}` and not kept |
-| `GET /v1/site/<site>/state` (public) | | `{site, version, status, questions, t}`, below. `404 no_site` |
+| `POST /v1/answers` (anonymous) | `{question, answer: a key of the question, weight: 1 or 2}` | `{ok}`; `409 closed` "השאלה נסגרה" after the question closed (also after a decision); `400 bad_answer` for an unknown question, key or weight. `unknown` is accepted and never counts. New-run and colour answers always count 2 (only skiers of the way or run itself see them). While the daily token is not required a question keeps at most 1,000 answers; more are answered `{ok}` and not kept |
+| `GET /v1/site/<site>/state` (public) | | `{site, version, status, questions, t, hours?}`, below (`hours`: "Lift closing times"). `404 no_site` |
 | `GET /v1/site/<site>/stream` (public) | | `text/event-stream`: `state` with the object of `/state` first, then `state` again after every change of a status or of the open questions; `: ping` every 20 s |
 
 The two public calls are logged like anonymous ones (no address, the hour only), since a phone holds the site
@@ -256,8 +308,8 @@ and the admin can override them by writing a `ref_state` row with `by = 'admin'`
 
 A state report of the edit flow ("סגור עכשיו") is an answer: see "State reports" under map editing.
 
-Not built in part 1: the daily anonymous token (TODO in `mapfacts.py`; until then a per-site cap of 100,000 segments
-a day).
+Segments, beacons and answers carry the daily token (below); while it is not required a per-site cap of 100,000
+segments a day stays as a backstop.
 
 ### Map versions and the map call
 
@@ -349,6 +401,63 @@ No admin answer carries an account id or a display name; the letters "גולש �
 | `prop_decisions` | `proposal, status` (`rejected`, `published`), `t`: for the "3 rejections in 30 days" rule (one rejection of an item counts once per account, however many times it proposed the change) | while the proposal exists (24 months after the decision) |
 | `partner_points` (in `store.py`) | `account, item, site, points, status` (`todo`), `t` | deleted with the account |
 
+### Map packs per country
+
+`skiin/maps.py`. The packs are built by `v2/tools/build_map_packs.py` into `v2/server/data/maps/` (committed: public,
+OSM-derived): per site `<site>.doc.json.gz` and `<site>.heights.json.gz` (the files of `tools/sitedoc` as they are,
+gzip -9, mtime 0, so the same input gives the same bytes) and `index.json`. Every site that has a home-planet doc and
+heights has a pack (323 sites, 14 countries, 29.7 MB). The image carries them (`Dockerfile`). All three calls are
+public site data: no account is read, and they are logged like an anonymous call (the hour and the path).
+
+| Call | Answer |
+|---|---|
+| `GET /v1/maps/index` | `{maps: "skiin-maps/1", sites: <count>, bytes: <total>, countries: [{country, sites, bytes, maps: [{id, name_en, name_he?, version, bytes, map_version}]}]}`, countries sorted by ISO code, maps by id. `bytes` = both `.gz` files (what the phone downloads). `ETag`; `If-None-Match` with it answers `304`. Packed with gzip when the request says `Accept-Encoding: gzip` (~50 KB of JSON) |
+| `GET /v1/maps/<site>/doc` | the doc, `Content-Encoding: gzip`, `Content-Type: application/json`, `ETag: "<version>"`, `X-Map-Version: <N>`; `304` on `If-None-Match`. `404 no_map` for a site without a pack; an id that is not 12 lowercase hex digits is `404 no_route` |
+| `GET /v1/maps/<site>/heights` | the heights (`sitedoc-heights/1`), the same way; its `ETag` is the sha1 of the packed file (12 hex digits) |
+
+`version` = the first 12 hex digits of the sha1 of the doc bytes the call sends. `map_version` / `X-Map-Version` = the
+number `GET /v1/site/<site>/map?version=N` continues from: 1 for the packed doc (it is version 1 of that site), N when
+a version was published (decision 97: the server's map wins). Then `/doc` sends the published doc (packed once per
+version) and the index entry names its version and size, so the index `ETag` changes with every publish.
+`Cache-Control: no-cache`: the phone keeps the files and asks again with `If-None-Match`. A client must accept
+gzip (OkHttp does it by itself).
+
+Resume (spec 12, "a download that was cut continues from where it stopped"): `/doc` and `/heights` send
+`Accept-Ranges: bytes` and answer `Range: bytes=N-` (or `bytes=N-M`, one range) with `206` and
+`Content-Range: bytes N-M/<total>` over the stored gzip bytes. Send `If-Range: <the ETag of the first part>`: when the
+file changed meanwhile the answer is `200` with the whole new file, never a mixed one. A start past the end is `416`
+with `Content-Range: bytes */<total>`; another range form is answered with the whole file. With a `Range` OkHttp does
+not unpack by itself: the client keeps the raw gzip bytes and unpacks the whole file when it is complete.
+
+### Lift closing times
+
+`skiin/hours.py`. Per site a default last ride (`*`) and per-lift times, set by the admin on `/admin/hours` and sent
+in the site state (`GET /v1/site/<site>/state` and every `state` on the site channel):
+
+    "hours": {"*": "16:30", "lift:lift:a1": "16:00"}
+
+Refs as decision 94 (`lift:` + the doc id), times `HH:MM` on the site's clock (the zone and summer rules of
+`skiin/sites.py`, decision 71). A lift without its own time closes at `*`. `hours` is left out when nothing is known
+for the site, and a lift is unknown when neither it nor `*` has a time: the phone then shows no closing warning.
+Only lifts of the current (published) map are sent. A change goes out on the site channel at once. One time per lift
+for every day (not in the spec). Not in `/v1/maps/index`.
+
+Seed: what OSM has (`v2/tools/build_map_packs.py --scan-hours`, then by hand into `SEED`): only Ischgl, Silvrettabahn
+A1 16:00 (bottom station, node 247908090). Its other stations' times are marked as summer 2018 hours and are left out.
+A seed is written once per site; the admin may change or delete it and it does not come back.
+
+| Admin call | Body | Answer |
+|---|---|---|
+| `GET /admin/api/hours` | | `{sites: [{id, he, en, country, n}]}`: the sites with a pack, and any other with hours |
+| `GET /admin/api/hours/<site>` | | `{site, he, hours: {ref: "HH:MM"} as stored, lifts: [{ref, name}]}` |
+| `POST /admin/api/hours/<site>` | `{hours: {"*": "16:30", "<lift ref>": "HH:MM", ...}}`, the whole set; `""` or `null` drops a ref | `{ok, hours}` as the site state sends them. `400 bad_hours` (not an object, over 400 refs), `400 bad_ref` (not a lift of the map; a site without a map takes only `*`), `400 bad_time` (not `HH:MM`, 00:00-23:59), `404 no_site` |
+
+| Table | What | Kept |
+|---|---|---|
+| `site_hours` | `site, ref, hhmm, by` (`admin`, `osm`), `t` | until changed |
+| `site_hours_seeded` | `site, t`: the seed was written (or the admin set the site) | always |
+| `site_hours_log` | `site, t, by, hours` (the whole set after the change) | without a limit |
+
 ### Admin
 
 `/admin` in a desktop browser: password and a one-time code from an authenticator app. 5 failures block sign-in for
@@ -358,6 +467,6 @@ speeds, and the points come in a new random order on every refresh.
 
 ## Not built yet
 
-Sending pushes (FCM), the daily anonymous token, country packs, weather, site pages and content, the planner, the
+Sending pushes (FCM), the Play Integrity check of the daily token, pinning the token key on the phone, weather, site pages and content, the planner, the
 partner programme (published changes leave `todo` rows), backup, share pages, leaderboards, the group summary, the
 "דיווח בטקסט" queue item (no text-report call exists yet).

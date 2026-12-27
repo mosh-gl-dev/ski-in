@@ -30,6 +30,12 @@ object Sites {
         }
     }
 
+    /**
+     * The catalogue if it was read already, else null: a screen shown again takes it in its first frame, so a list
+     * is not empty for a frame (which would lose its saved scroll position).
+     */
+    fun cached(): SiteCatalog? = loaded
+
     /** The name of the site [id] in the language of the app, empty for an unknown id. */
     fun name(context: Context, id: String): String =
         catalog(context).site(id)?.name(hebrew = Prefs(context).language.ifEmpty { "he" } == "he") ?: ""

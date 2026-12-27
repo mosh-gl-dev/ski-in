@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "רשימת אתרים" and "מידע על אתר" (spec 07). -->
+<resources>
+    <!-- the list -->
+    <string name="sites_title">אתרי סקי</string>
+    <string name="sites_search_hint">חפש אתר, עמק או מדינה</string>
+    <string name="sites_search_clear">ניקוי החיפוש</string>
+    <!-- the chip that opens every country of the catalogue -->
+    <string name="sites_more_countries">עוד</string>
+    <!-- the title of that list of countries (not in the spec) -->
+    <string name="sites_countries_title">כל המדינות</string>
+    <string name="sites_close">סגירה</string>
+    <string name="sites_none">לא מצאנו אתר בשם הזה</string>
+    <!-- under "לא מצאנו": the text that was typed -->
+    <string name="sites_none_typed">„%1$s”</string>
+    <string name="sites_offline">אין קליטה. מספר הגולשים עכשיו לא מוצג</string>
+    <string name="sites_km">%1$s ק״מ מסלולים</string>
+    <string name="sites_top">פסגה %1$s מ׳</string>
+    <!-- spec 07: the wording must always hold the words "סקי-אין" -->
+    <plurals name="sites_now">
+        <item quantity="one">גולש סקי-אין אחד באתר עכשיו</item>
+        <item quantity="two">%1$d גולשי סקי-אין באתר עכשיו</item>
+        <item quantity="many">%1$d גולשי סקי-אין באתר עכשיו</item>
+        <item quantity="other">%1$d גולשי סקי-אין באתר עכשיו</item>
+    </plurals>
+
+    <!-- the page of one site -->
+    <string name="site_page_title">מידע על האתר</string>
+    <string name="site_page_open_map">פתח את המפה</string>
+    <string name="site_page_map_on_phone">המפה במכשיר</string>
+    <string name="site_page_map_not_ready">המפה של האתר הזה עוד לא מוכנה</string>
+    <string name="site_page_plan">תכנן טיול לכאן</string>
+    <!-- not in the spec: back to the globe, turned to this site with its card open -->
+    <string name="site_page_globe">הצג על הגלובוס</string>
+    <string name="site_page_now_note">נספרים רק גולשים שהאפליקציה פעילה אצלם</string>
+    <!-- the left-to-right mark keeps the plus in front of the number on a right-to-left screen ("+6", not "6+") -->
+    <string name="site_page_plus">‎+%1$d</string>
+    <string name="site_page_km">ק״מ מסלולים</string>
+    <string name="site_page_lifts">רכבלים</string>
+    <string name="site_page_altitude">גובה במטרים</string>
+    <string name="site_page_unknown">לא ידוע</string>
+
+    <!-- the four parts of what skiers added -->
+    <string name="site_page_food">איפה אוכלים</string>
+    <string name="site_page_rent">השכרת ציוד בזול</string>
+    <string name="site_page_tips">טיפים מגולשים</string>
+    <string name="site_page_parking">חניה והגעה</string>
+    <!-- "[נושא]" of the empty part's sentence -->
+    <string name="site_page_food_topic">מקומות לאכול</string>
+    <string name="site_page_rent_topic">השכרת ציוד</string>
+    <string name="site_page_tips_topic">טיפים</string>
+    <string name="site_page_parking_topic">חניה והגעה</string>
+    <!-- "ל[שם האתר]": joined to a Hebrew name, with a hyphen before a Latin one -->
+    <string name="site_page_to_he">ל%1$s</string>
+    <string name="site_page_to_latin">ל-%1$s</string>
+    <string name="site_page_empty">אף אחד עוד לא הוסיף מידע על %1$s %2$s. אין לנו מה להראות כאן עד שגולש יוסיף.</string>
+    <string name="site_page_first">היה הראשון להוסיף</string>
+    <string name="site_page_add">הוסף</string>
+    <string name="site_page_missing">חסר משהו? הוסף וצבור נקודות שותף</string>
+    <string name="site_page_all">הצג הכול (%1$d)</string>
+    <string name="site_page_by_m">הוסיף %1$s</string>
+    <string name="site_page_by_f">הוסיפה %1$s</string>
+    <!-- the title of the screen "הוספת מידע" while it is not built -->
+    <string name="site_page_add_info">הוספת מידע</string>
+</resources>

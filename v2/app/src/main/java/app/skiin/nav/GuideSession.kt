@@ -59,9 +59,13 @@ class GuideUi(
  * It is handed positions and ticks and keeps [ui] current. No Android in it and no threads, so a test can feed
  * it positions; the service calls it from the main thread only.
  *
- * A run or lift ahead that closes is looked for at every tick and whenever the site's state changes
- * ([closuresChanged]); the new route it calls for is planned through [plan], which the service runs on a worker
- * thread and hands back on the main thread (a test runs it at once). One planning at a time.
+ * Every whole new route is planned through [plan], which the service runs on a worker thread and hands back on the
+ * main thread (a test runs it at once), so no planning stalls the thread of guidance (decision 112): the new route of
+ * leaving the route, of a new try while "אין דרך מכאן ליעד ברמה שבחרת" is up and of a friend who moved, which the
+ * guide asks for when it is made with `planLater` ([NavGuide.nextAsk]), and the one of a run or lift ahead that
+ * closes, looked for at every tick and whenever the site's state changes ([closuresChanged]). One planning at a time;
+ * a new route the skier's position asked for goes before a closure, and an answer that went stale meanwhile is
+ * dropped by the guide.
  */
 class GuideSession(
     val guide: NavGuide,
@@ -85,7 +89,7 @@ class GuideSession(
     private var movedE = Float.NaN
     private var movedN = Float.NaN
     private var route = guide.route
-    /** A new route for a closure is being planned. */
+    /** A new route is being planned. */
     private var planning = false
 
     /** Guidance is over: arrived and shown for its time, or nobody moved for [Rules.NAV_IDLE_END_MS]. */
@@ -102,6 +106,7 @@ class GuideSession(
         }
         speak(guide.onFix(fix))
         refresh()
+        planNext()
     }
 
     /**
@@ -112,33 +117,53 @@ class GuideSession(
     fun onFriend(e: Float, n: Float) {
         speak(guide.onFriend(clock(), e, n))
         refresh()
+        planNext()
     }
 
     /** The clock moved. False when guidance is over and should be closed. */
     fun tick(): Boolean {
-        checkClosures()
+        planNext()
         refresh()
         return !ended
     }
 
     /** The site channel brought a new state: a closure ahead is looked for now, not at the next tick. */
     fun closuresChanged() {
-        checkClosures()
+        planNext()
     }
 
-    /** True while a new route for a closure is being planned (for the tests). */
+    /** True while a new route is being planned (for the tests). */
     val replanning: Boolean get() = planning
 
-    private fun checkClosures() {
+    /**
+     * Starts the next planning when none is running: first the new route the guide asked for, else (with [closures])
+     * one for a closure ahead. When a planning comes back, an ask that came meanwhile starts at once; closures wait for
+     * the next tick, so a closure whose planning fails or is dropped is not planned again and again without a pause.
+     */
+    private fun planNext(closures: Boolean = true) {
         if (planning) return
-        val ask = guide.closureAhead(clock()) ?: return
+        val ask = guide.nextAsk()
+        if (ask != null) {
+            planning = true
+            plan({ guide.planRoute(ask) }) { found ->
+                planning = false
+                // a failed planning (null) is told too: the guide asks again once the skier has moved on
+                speak(guide.replanned(clock(), ask, found))
+                refresh()
+                planNext(closures = false)
+            }
+            return
+        }
+        if (!closures) return
+        val closure = guide.closureAhead(clock()) ?: return
         planning = true
-        plan({ guide.planClosure(ask) }) { found ->
+        plan({ guide.planClosure(closure) }) { found ->
             planning = false
             if (found != null) {
-                speak(guide.closed(clock(), ask, found))
+                speak(guide.closed(clock(), closure, found))
                 refresh()
             }
+            planNext(closures = false)
         }
     }
 

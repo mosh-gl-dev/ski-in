@@ -463,6 +463,8 @@ class Store:
                                     (site, day)).fetchone()[0]
                 self.db.execute('INSERT OR REPLACE INTO presence_day VALUES(?,?,?,?)', (site, day, -1, n))
                 self.db.execute('DELETE FROM presence WHERE site=? AND day=?', (site, day))
+        # spec 12, "אות נוכחות": the beacon itself is kept 10 minutes; after that only its hour stays with the id
+        self.q('UPDATE presence SET t=0 WHERE t>0 AND t<=?', now - PRESENCE_NOW_MS)
         self.q('DELETE FROM voice WHERE t<?', now - VOICE_KEEP_MS)
         self.q('DELETE FROM floor WHERE until<?', now)
         self.q('DELETE FROM seen_items WHERE t<?', now - 30 * 86_400_000)

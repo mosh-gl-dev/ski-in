@@ -12,6 +12,7 @@ import app.skiin.core.segments.Segmenter
 import app.skiin.core.segments.SiteDay
 import app.skiin.core.sitedoc.Heights
 import app.skiin.core.sitedoc.SiteDoc
+import app.skiin.core.token.TokenUse
 import app.skiin.core.trips.DayBuilder
 import app.skiin.core.trips.SiteMap
 import app.skiin.core.trips.SiteRef
@@ -20,6 +21,7 @@ import app.skiin.group.Trend
 import app.skiin.map.MapModel
 import app.skiin.map.MapStore
 import app.skiin.net.Api
+import app.skiin.net.DayTokens
 import app.skiin.rec.RecordingService
 import app.skiin.sites.Sites
 import org.json.JSONObject
@@ -42,8 +44,9 @@ import java.util.concurrent.atomic.AtomicBoolean
  * after what the skier does changed (skiing, riding, standing), and every 10 minutes at the most otherwise.
  * Nothing is cut, queued or sent while "עזור לשפר את המפה" is off, and turning it off empties the queue.
  *
- * TODO(decision 73): the daily anonymous token of spec 12 (Play Integrity) is not built: no token goes with a
- * segment; the server caps each site's day instead, and a segment it refuses as "quota_full" waits and goes later.
+ * Each segment carries the anonymous daily token (net/DayTokens.kt; spec 12: 200 segments a token). A segment the
+ * server refuses as "quota_full" stays in the queue, and nothing is sent while the token is full: the queue goes
+ * with the next token (spec 12: "נשלח עם האסימון של היום הבא").
  */
 object AnonSegments {
     /**
@@ -255,8 +258,11 @@ object AnonSegments {
     private fun post(ctx: Context, item: SegmentQueue.Item): SendResult {
         // a body that is no JSON cannot become one later
         val body = try { JSONObject(item.body) } catch (_: Exception) { return SendResult.REFUSED }
+        // the token is full: sent without it the segment would slip past the quota while the server does not
+        // require one yet, so it waits for the next token instead
+        if (DayTokens.blocked(ctx, TokenUse.SEGMENT)) return SendResult.QUOTA
         return try {
-            val r = Api.anonymous(ctx, "POST", "/v1/segments", body)
+            val r = Api.anonymous(ctx, "POST", "/v1/segments", body, TokenUse.SEGMENT)
             // {ok} or {ok, dup}: either way it is there. Anything else that came back with 200 (a hotel's login
             // page, a proxy) is not the server: the segment waits for it.
             if (r.optBoolean("ok", false)) SendResult.SENT else SendResult.OFFLINE
@@ -268,6 +274,7 @@ object AnonSegments {
                     SendResult.REFUSED
                 }
                 f.status == 429 && f.code == "quota_full" -> SendResult.QUOTA
+                // 403 no_token / bad_token / token_expired: a token is on its way, the segment waits like offline
                 // no answer, the server failing, a server without this call yet: the segment waits (14 days at most)
                 else -> SendResult.OFFLINE
             }

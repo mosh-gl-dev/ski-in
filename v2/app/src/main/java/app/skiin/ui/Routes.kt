@@ -46,6 +46,7 @@ import app.skiin.rec.RecPlace
 import app.skiin.rec.RecState
 import app.skiin.rec.RecordingService
 import app.skiin.settings.NoteActions
+import app.skiin.sitelist.SiteListFrom
 import app.skiin.settings.NoteChannels
 import app.skiin.settings.NoteFacts
 import app.skiin.settings.NoteSwitch
@@ -123,7 +124,7 @@ fun TabsHost(state: ShellState, prefs: Prefs) {
             MoreScreen(
                 partner = homeData(prefs).partner,
                 act = MoreActions(
-                    group = { state.go(Dest.Group) }, avatar = soon(R.string.more_avatar), sites = soon(R.string.more_sites),
+                    group = { state.go(Dest.Group) }, avatar = soon(R.string.more_avatar), sites = { state.go(Dest.SiteList(SiteListFrom.More)) },
                     planner = soon(R.string.more_planner), editMap = { state.go(Dest.DevMap) }, navigate = { state.go(if (NavGuidance.active) Dest.NavGo else Dest.NavPlan) },
                     transfer = soon(R.string.more_transfer), settings = { state.go(Dest.Settings) },
                     partner = { state.tab = Tab.Partners },
@@ -214,7 +215,7 @@ private fun HomeRoute(state: ShellState, prefs: Prefs, tabs: @Composable () -> U
     val act = HomeActions(
         avatar = soon(R.string.more_avatar), group = { state.go(Dest.Group) }, map = { state.go(Dest.DevMap) },
         globe = { state.go(Dest.Globe) }, timeline = soon(R.string.today_timeline), holiday = soon(R.string.away_last_holiday),
-        planner = soon(R.string.more_planner), sites = soon(R.string.more_sites),
+        planner = soon(R.string.more_planner), sites = { state.go(Dest.SiteList(SiteListFrom.Home)) },
     )
     val here = place.atSite(now)
     val resort = if (here) place.here else place.last

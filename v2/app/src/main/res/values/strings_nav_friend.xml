@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Friends on the map of the guidance screen and the friend card it opens (spec 04, spec 05). The card also uses
+     the texts of "הקבוצה שלי" (grp_doing_*, grp_m_away, grp_km_away, grp_updated, grp_show_on_map, grp_navigate_to). -->
+<resources>
+    <!-- what a screen reader says for a friend's figure on the route map: a tap opens their card -->
+    <string name="nav_friend_figure">&#x200F;%1$s, פתח את הכרטיס</string>
+    <!-- on the card of the friend the guidance leads to -->
+    <string name="nav_friend_card_dest">היעד של הניווט</string>
+</resources>

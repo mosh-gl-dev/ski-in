@@ -9,6 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -286,11 +287,36 @@ fun NavGoRoute(state: ShellState) {
     // "[שם] מחכה ביעד" (spec 04): at the friend's point now when the way leads to one, else at the destination.
     // The group's points carry the real time, also in the simulation.
     val snap = now.snap
-    val waiting = if (doc == null) null else {
-        val e = if (snap.friendE.isNaN()) snap.route.to.e else snap.friendE
-        val n = if (snap.friendN.isNaN()) snap.route.to.n else snap.friendN
-        FriendTargets.waiting(group, doc, e.toDouble(), n.toDouble(), friend?.id, System.currentTimeMillis(), noName)
+    val wall = System.currentTimeMillis()
+    val destE = (if (snap.friendE.isNaN()) snap.route.to.e else snap.friendE).toDouble()
+    val destN = (if (snap.friendN.isNaN()) snap.route.to.n else snap.friendN).toDouble()
+    val waiting = if (doc == null) null else FriendTargets.waiting(group, doc, destE, destN, friend?.id, wall, noName)
+    // the figures at the destination, and the card a tap on one opens (spec 04, spec 05)
+    val figures = if (doc == null) emptyList() else GuideFriends.figures(group, doc, destE, destN, friend?.id, wall, noName) {
+        context.getString(R.string.friends_age, it)
     }
+    var cardFor by rememberSaveable { mutableStateOf<String?>(null) }
+    // a friend who hides or leaves the site meanwhile takes the card away with their figure
+    val card = cardFor?.let { id -> doc?.let { GuideFriends.card(group, it, id, snap.meE, snap.meN, friend?.id, wall, noName) } }
+    if (card == null && cardFor != null) LaunchedEffect(cardFor) { cardFor = null }
+    if (card != null) GuideFriendCard(
+        card,
+        onClose = { cardFor = null },
+        onShowOnMap = {
+            cardFor = null
+            // the mountain map on them; back from it returns here, and guidance goes on
+            state.map.focusFriend = card.member.id
+            state.go(Dest.DevMap)
+        },
+        onNavigate = {
+            cardFor = null
+            // as "מסלול אחר": the plan screen with them as the destination; this guidance goes on until "התחל ניווט" there
+            val p = GroupRepo.state.value.points[card.member.id] ?: return@GuideFriendCard
+            state.nav.from = null
+            state.nav.pickFriend(FriendDest.of(card.member, p, noName))
+            state.go(Dest.NavPlan)
+        },
+    )
     NavGoScreen(
         now, doc,
         NavGoActions(
@@ -310,6 +336,8 @@ fun NavGoRoute(state: ShellState) {
         ),
         friendNote,
         waiting,
+        figures,
+        onFriend = { cardFor = it },
     )
 }
 

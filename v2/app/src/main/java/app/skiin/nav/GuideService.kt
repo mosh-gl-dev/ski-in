@@ -175,7 +175,8 @@ class GuideService : Service() {
         val speaker = NavVoice(this, words, { prefs.navVoice }) { if (scope === mine) session.voiceChanged() }
         voice = speaker
         val friend = start.friend
-        val guide = NavGuide(start.planner, start.route, start.level, start.kind, toFriend = friend != null)
+        // every whole new route is planned off this thread (decision 112): leaving the route, a friend who moved, a closure
+        val guide = NavGuide(start.planner, start.route, start.level, start.kind, toFriend = friend != null, planLater = true)
         val feed: GuideFeed =
             if (start.sim == null) RecFeed(start.doc)
             else SimFeed(RouteSim(start.route, detour = start.sim == SimKind.WRONG_TURN), System.currentTimeMillis()) {
@@ -187,9 +188,10 @@ class GuideService : Service() {
                 NavGuidance.set(ui)
                 show(ui)
             },
-            // a whole new route for a closure is planned on a worker thread and taken on this one; a guidance that
-            // ended meanwhile (its scope cancelled) never takes it. A planning that fails costs that one new route,
-            // not the guidance (an exception here would end the app with no handler on this scope)
+            // a whole new route (left the route, a friend who moved, a closure ahead) is planned on a worker thread and
+            // taken on this one; a guidance that ended meanwhile (its scope cancelled) never takes it. A planning that
+            // fails costs that one new route, not the guidance (an exception here would end the app with no handler
+            // on this scope); the session runs one at a time
             plan = { work, done ->
                 mine.launch {
                     val found = try {
@@ -197,7 +199,7 @@ class GuideService : Service() {
                     } catch (e: CancellationException) {
                         throw e
                     } catch (e: Exception) {
-                        Log.w("SkiIn", "closure replan: ${e.javaClass.simpleName}")
+                        Log.w("SkiIn", "guidance replan: ${e.javaClass.simpleName}")
                         null
                     }
                     done(found)

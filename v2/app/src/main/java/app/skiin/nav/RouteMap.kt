@@ -3,6 +3,7 @@ package app.skiin.nav
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -30,8 +31,10 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
@@ -43,6 +46,9 @@ import app.skiin.core.nav.Leg
 import app.skiin.core.nav.Polyline
 import app.skiin.core.sitedoc.Grade
 import app.skiin.core.sitedoc.SiteDoc
+import app.skiin.map3d.Friend
+import app.skiin.map3d.FriendPaints
+import app.skiin.map3d.drawFriend
 import app.skiin.ui.Icons
 import app.skiin.ui.Ink
 import app.skiin.ui.LineIcon
@@ -77,9 +83,13 @@ private fun Polyline.point(t: Float): FloatArray = FloatArray(2).also { at(lengt
  * and two arrowheads pointing up it. In the middle of each leg stands its sign with its number, the same
  * number as in the strip. Legs that are done are grey and carry no arrows. The other runs and lifts of the
  * site are pale behind. The map is not dragged and not turned. [top] is the room the bar over it takes.
+ * [friends] stand at the destination as on the mountain map ([GuideFriends.figures]); a tap on one gives their id to
+ * [onFriend], which opens their card.
  */
 @Composable
-fun RouteMap(snap: GuideSnap, doc: SiteDoc?, top: Dp, modifier: Modifier = Modifier) {
+fun RouteMap(
+    snap: GuideSnap, doc: SiteDoc?, top: Dp, modifier: Modifier = Modifier, friends: List<Friend> = emptyList(), onFriend: (String) -> Unit = {},
+) {
     val route = snap.route
     val said = stringResource(R.string.nav_map_said, route.legs.size)
     val label = stringResource(if (snap.searching) R.string.nav_searching else R.string.nav_you_are_here)
@@ -206,6 +216,7 @@ fun RouteMap(snap: GuideSnap, doc: SiteDoc?, top: Dp, modifier: Modifier = Modif
                 val end = Offset(frame.x(route.to.e), frame.y(route.to.n))
                 Box(Modifier.offset(end.x.dp - 9.dp, end.y.dp - 9.dp).size(18.dp).clip(CircleShape).background(Ink.SnowLight).padding(3.dp).clip(CircleShape).background(Ink.Amber))
                 Chip(stringResource(R.string.nav_destination), Ink.Amber, Ink.OnWarn, null, end, w, pin = true)
+                if (friends.isNotEmpty()) Friends(friends, frame, onFriend)
                 if (snap.hasPosition && !snap.arrived) {
                     val me = Offset(frame.x(snap.meE), frame.y(snap.meN))
                     Box(Modifier.offset(me.x.dp - 22.dp, me.y.dp - 22.dp).size(44.dp).clip(CircleShape).background(Ink.Primary.copy(alpha = .35f)), contentAlignment = Alignment.Center) {
@@ -217,6 +228,32 @@ fun RouteMap(snap: GuideSnap, doc: SiteDoc?, top: Dp, modifier: Modifier = Modif
                 }
             }
         }
+    }
+}
+
+/**
+ * The friends over the destination, drawn by the same [drawFriend] as both views of the mountain map (decision 80): a
+ * dot in the colour of their jacket in a white ring, the name on a plate above it, dim after 10 minutes, the age under
+ * the name after 2, the friend guidance leads to ringed. Each has a touch area of [FRIEND_TOUCH] dp round its dot.
+ */
+@Composable
+private fun Friends(friends: List<Friend>, frame: Frame, onFriend: (String) -> Unit) {
+    val density = LocalDensity.current.density
+    val paints = remember(density) { FriendPaints(density) }
+    val ordered = remember(friends) { Friend.drawOrder(friends) }
+    Canvas(Modifier.fillMaxSize()) {
+        val k = density
+        for (f in ordered) drawFriend(Offset(frame.x(f.e.toFloat()) * k, frame.y(f.n.toFloat()) * k), f, paints, density)
+    }
+    // the one drawn on top is the one a tap finds first
+    for (f in ordered.asReversed()) {
+        val x = frame.x(f.e.toFloat())
+        val y = frame.y(f.n.toFloat())
+        val said = stringResource(R.string.nav_friend_figure, f.name)
+        Box(
+            Modifier.offset((x - FRIEND_TOUCH / 2).dp, (y - FRIEND_TOUCH / 2).dp).size(FRIEND_TOUCH.dp).clip(CircleShape)
+                .clickable(role = Role.Button) { onFriend(f.id) }.semantics { contentDescription = said },
+        )
     }
 }
 
@@ -270,3 +307,5 @@ private val SIGN_ASIDE = listOf(46f, 70f, 94f).flatMap { d ->
 /** Two signs nearer than this, dp, would cover each other. */
 private const val SIGN_ROOM = 44f
 private const val CHIP_WIDTH = 104f
+/** Not in the spec: the touch area round a friend's dot on the route map, dp (the 48 of Android's touch targets). */
+private const val FRIEND_TOUCH = 48f

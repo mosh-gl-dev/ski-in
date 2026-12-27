@@ -75,9 +75,19 @@ object FriendTargets {
      * Null when nobody waits; a friend who hides is never named.
      */
     fun waiting(ui: GroupUi, doc: SiteDoc, destE: Double, destN: Double, friendId: String?, nowMs: Long, noName: String): Waiting? {
-        val members = ui.group?.members ?: return null
-        if (ui.me == null) return null
-        val near = members.mapNotNull { m ->
+        val near = waitingNear(ui, doc, destE, destN, friendId, nowMs, noName)
+        val first = near.firstOrNull() ?: return null
+        return Waiting(first.first.id, first.second, near.size - 1)
+    }
+
+    /**
+     * Everyone [waiting] counts, nearest the destination first, each with the name shown: the row "[שם] מחכה ביעד" and
+     * the figures at the destination of the guidance map ([GuideFriends.figures]) are the same people.
+     */
+    fun waitingNear(ui: GroupUi, doc: SiteDoc, destE: Double, destN: Double, friendId: String?, nowMs: Long, noName: String): List<Pair<Member, String>> {
+        val members = ui.group?.members ?: return emptyList()
+        if (ui.me == null) return emptyList()
+        return members.mapNotNull { m ->
             if (m.id == ui.me || m.hidden) return@mapNotNull null
             val p = ui.points[m.id] ?: return@mapNotNull null
             val still = if (m.id == friendId) p.doing !in MOVING else nowMs - p.t <= FriendRules.DIM_MS && p.doing in STILL
@@ -85,9 +95,7 @@ object FriendTargets {
             val at = FriendMarks.at(p, doc) ?: return@mapNotNull null
             val d = if (m.id == friendId) 0.0 else hypot(at.e - destE, at.n - destN)
             if (d > WAITING_M) null else Triple(m, d, m.name.ifEmpty { noName })
-        }.sortedWith(compareBy({ it.second }, { it.third }))
-        val first = near.firstOrNull() ?: return null
-        return Waiting(first.first.id, first.third, near.size - 1)
+        }.sortedWith(compareBy({ it.second }, { it.third })).map { it.first to it.third }
     }
 
     /**
