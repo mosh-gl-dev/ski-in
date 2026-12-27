@@ -477,7 +477,7 @@ class EditMicModel(
                                     "counted" -> app.skiin.core.sitedoc.ops.edit.EditTexts.REPORT_COUNTED
                                     "review" -> app.skiin.core.sitedoc.ops.edit.EditTexts.PROPOSAL_SENT
                                     "noted" -> app.skiin.core.sitedoc.ops.edit.EditTexts.REPORT_NOTED
-                                    else -> null
+                                    else -> refusedNote(r)
                                 }
                                 // only on the card of this very accept, if it is still up
                                 if (note != null && ui === saved) ui = saved.copy(noteHe = note)
@@ -514,6 +514,18 @@ class EditMicModel(
                 }
             }
         }
+    }
+
+    /**
+     * The server refused the submit with its own words (429 "שלחת היום 20 הצעות…", 410 expired): they go on the card.
+     * A transport failure (no signal) says nothing: the edit is the user's own either way.
+     */
+    private fun refusedNote(r: EditClient.Raw?): String? {
+        val e = ((r as? EditClient.Raw.Failed)?.result as? EditResult.HttpError) ?: return null
+        if (e.code !in 400..499) return null
+        val he = e.he.ifBlank { runCatching { app.skiin.core.sitedoc.ops.DocJson.parseObj(e.body)["he"] as? String }.getOrNull() ?: "" }
+        return app.skiin.core.sitedoc.ops.edit.EditClean.display(he).takeIf { it.isNotBlank() }
+            ?: app.skiin.core.sitedoc.ops.edit.EditTexts.NOT_SENT
     }
 
     private fun openUndo() {

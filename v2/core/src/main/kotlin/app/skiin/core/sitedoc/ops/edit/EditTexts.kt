@@ -27,6 +27,10 @@ object EditTexts {
     const val INVALID = "השינוי שהוצע לא עבר את הבדיקה בטלפון ולא הוחל."
     const val ASK_DEFAULT = "למה התכוונת?"
     const val NO_PENDING = "אין הצעה שמחכה לאישור."
+    /** As the server's 410 "expired". */
+    const val EXPIRED = "עברו יותר מ-10 דקות. אמור את הבקשה שוב."
+    /** A submit the server refused without its own words. */
+    const val NOT_SENT = "השינוי נשמר אצלך, אבל לא נשלח לשרת."
     const val ACCEPTED = "השינוי נשמר במפה שלך."
     /** Spec 10 rules 18/21: a state report from far away stays on the phone. */
     const val REPORT_FAR = "הדיווח נשמר רק אצלך: הוא נספר רק ממי שהיה ליד המקום בחצי השעה האחרונה."

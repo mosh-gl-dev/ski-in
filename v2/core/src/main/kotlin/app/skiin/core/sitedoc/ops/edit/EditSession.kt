@@ -91,6 +91,8 @@ class EditSession(
     private val client: EditClient = EditClient(),
     private val newBatchId: () -> String = defaultBatchIds(),
     private val clock: () -> Long = System::currentTimeMillis,
+    /** Where "today" is for state reports (spec 10: the site's day; the phone is at the site when it reports). */
+    private val zone: java.time.ZoneId = java.time.ZoneId.systemDefault(),
 ) {
     constructor(site: String, ops: DocOps, base: JMap, heights: DocHeights?, dir: File, client: EditClient = EditClient()) :
         this(site, ops, base, heights, PersonalLayer(File(dir, EditConst.personalFileName(site)), site), client)
@@ -101,6 +103,7 @@ class EditSession(
     private var lastFocus: List<String> = emptyList()
     private var pendingProposal: EditProposal? = null
     private var pendingHash: String? = null
+    private var pendingAt = 0L
     /** Bumped by every [say] and [cancel]: an answer of an older generation is dropped. Lock-free, see [cancel]. */
     private val gen = java.util.concurrent.atomic.AtomicLong()
     private val inflight = java.util.concurrent.atomic.AtomicReference<EditClient.Call?>()
@@ -111,11 +114,36 @@ class EditSession(
     /** Base + personal layer, folded (cached by the layer's content; a pushed or changed file is folded again). */
     @Synchronized
     fun current(): FoldedDoc {
+        sweepReports()
         val h = layer.contentHash()
         folded?.let { if (it.layerHash == h) return it }
         val ctx = DocCtx(EditConst.SPAN_M_DEFAULT, heights = heights)   // replay uses res: the context does not matter
         val (eff, rep) = layer.fold(ops, base, ctx)
         return FoldedDoc(renderText(eff), eff, rep, layer.broken(), h).also { folded = it }
+    }
+
+    private var sweptDay: java.time.LocalDate? = null
+
+    /**
+     * Spec 12 ("שלוש רמות של שינוי"): open / closed are states of a day, never a lasting change. A batch of state
+     * reports only (EditReport) from before today leaves the personal layer, so tomorrow the map shows the state the
+     * server publishes again. Checked once a day; a mixed batch (a report and a lasting change) stays.
+     */
+    private fun sweepReports() {
+        val now = clock()
+        val today = java.time.Instant.ofEpochMilli(now).atZone(zone).toLocalDate()
+        if (today == sweptDay) return
+        val start = today.atStartOfDay(zone).toInstant().toEpochMilli()
+        val old = layer.batches().filter { b ->
+            val t = (b["t"] as? Number)?.toLong() ?: return@filter false
+            t < start && EditReport.of(b, base).pure
+        }.mapNotNull { it["batch"] as? String }.toSet()
+        try {
+            layer.drop(old)
+            sweptDay = today
+        } catch (_: java.io.IOException) {
+            // the file could not be written: the reports stay until the next try
+        }
     }
 
     /** Hebrew label of an object of the current doc (for ask options). */
@@ -193,6 +221,7 @@ class EditSession(
             if (r is EditResult.Applied) {
                 pendingProposal = r.proposal
                 pendingHash = layer.contentHash()
+                pendingAt = clock()
             }
             return r
         }
@@ -220,6 +249,8 @@ class EditSession(
     fun accept(track: List<TrackPart> = emptyList()): EditStep {
         val p = pendingProposal ?: return EditStep.NotDone(EditTexts.NO_PENDING)
         pendingProposal = null
+        // spec 10 ("תוקף כרטיס הבנתי כך": 10 minutes); the server forgets the reading then too (410 expired)
+        if (clock() - pendingAt > EditConst.PROPOSAL_VALID_MS) return EditStep.NotDone(EditTexts.EXPIRED)
         val layerNow = layer.batches()
         val prop = if (layer.contentHash() == pendingHash) p.proposal else ops.propose(base, emptyList(), layerNow, p.raw, p.ctx)
         if (!prop.ok) return EditStep.NotDone(EditTexts.INVALID, prop.errors)

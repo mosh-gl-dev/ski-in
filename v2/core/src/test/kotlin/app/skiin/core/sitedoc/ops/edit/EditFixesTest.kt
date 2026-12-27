@@ -61,6 +61,52 @@ class EditFixesTest {
     private fun session() = EditSession(site, ops, base, heights, PersonalLayer(File(dir, "p.jsonl"), site), EditClient(url),
         run { var n = 0; { "f-${++n}" } })
 
+    private fun stateAnswer(vararg sets: Pair<String, List<Pair<String, String>>>): String = DocJson.stringify(linkedMapOf<String, Any?>(
+        "ok" to true, "kind" to "applied", "model" to "m", "reply_he" to "", "ask" to null, "focus" to emptyList<Any?>(),
+        "batch" to linkedMapOf("ops" to sets.map { (id, kv) ->
+            linkedMapOf("op" to "set", "id" to id, "props" to kv.map { linkedMapOf("k" to it.first, "v" to it.second) }, "because" to "") })))
+
+    private fun liftOpen(s: EditSession, id: String) =
+        ((s.current().effective["objects"] as Map<String, Any?>)[id] as Map<String, Any?>).let { (it["props"] as? Map<String, Any?>)?.get("state") } != "closed"
+
+    /** Spec 12: open / closed are of a day. Yesterday's report leaves the map; a lasting change made with it stays. */
+    @Test
+    fun yesterdaysStateReportLeavesThePersonalMap() {
+        val zone = java.time.ZoneId.of("Europe/Vienna")
+        var now = java.time.ZonedDateTime.of(2026, 12, 26, 15, 0, 0, 0, zone).toInstant().toEpochMilli()
+        val s = EditSession(site, ops, base, heights, PersonalLayer(File(dir, "p.jsonl"), site), EditClient(url),
+            run { var n = 0; { "f-${++n}" } }, { now }, zone)
+        handler = { reply(it, stateAnswer("lift:b3" to listOf("state" to "closed"))) }
+        assertTrue(s.say("B3 סגור", ctx) is EditResult.Applied)
+        assertTrue(s.accept() is EditStep.Done)
+        handler = { reply(it, stateAnswer("lift:a1" to listOf("state" to "closed", "name" to "Alpha"))) }
+        assertTrue(s.say("A1 סגור וקוראים לו אלפא", ctx) is EditResult.Applied)
+        assertTrue(s.accept() is EditStep.Done)
+        assertFalse(liftOpen(s, "lift:b3"))
+        assertEquals(2, s.layer.batches().size)
+
+        now += 8 * 3_600_000L                                   // 23:00, the same day: still closed
+        assertFalse(liftOpen(s, "lift:b3"))
+        now += 2 * 3_600_000L                                   // 01:00 the next day
+        assertTrue(liftOpen(s, "lift:b3"))
+        assertEquals(1, s.layer.batches().size)                 // the mixed batch (a name) stays, closed with it
+        assertFalse(liftOpen(s, "lift:a1"))
+    }
+
+    /** Spec 10, "תוקף כרטיס הבנתי כך": after 10 minutes "אשר" saves nothing. */
+    @Test
+    fun aProposalOlderThanTenMinutesIsNotSaved() {
+        var now = 1_800_000_000_000L
+        val s = EditSession(site, ops, base, heights, PersonalLayer(File(dir, "p.jsonl"), site), EditClient(url),
+            run { var n = 0; { "f-${++n}" } }, { now })
+        handler = { reply(it, stateAnswer("lift:b3" to listOf("state" to "closed"))) }
+        assertTrue(s.say("B3 סגור", ctx) is EditResult.Applied)
+        now += 10 * 60_000L + 1
+        assertEquals(EditTexts.EXPIRED, (s.accept() as EditStep.NotDone).messageHe)
+        assertEquals(0, s.layer.batches().size)
+        assertTrue(liftOpen(s, "lift:b3"))
+    }
+
     /** The server takes 2-300 code points after collapsing whitespace: outside that the phone says so and sends nothing. */
     @Test
     fun sayOutsideTheServersLengthIsRefusedOnThePhone() {

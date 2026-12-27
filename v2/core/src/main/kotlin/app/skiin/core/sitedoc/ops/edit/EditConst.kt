@@ -18,6 +18,8 @@ object EditConst {
     const val SERVER_SUBMIT_PATH = "/v1/edit/submit"
     /** Spec 10 ("מרחק למשקל 2 בתשובה"): within this many metres of a run's entry or a lift's bottom station, a report weighs 2. */
     const val WEIGHT2_M = 50.0
+    /** Spec 10, "תוקף כרטיס הבנתי כך": a proposal can be approved for 10 minutes (the server's PENDING_MS). */
+    const val PROPOSAL_VALID_MS = 10 * 60_000L
     /** Spec 10, rule 18: within this many metres of a run or lift (or riding a lift leading to the run), a report weighs 1. */
     const val WEIGHT1_M = 300.0
     /** Spec 10, rule 18: only the last 30 minutes of the measured track count toward weight 2. */

@@ -20,7 +20,8 @@ data class BrokenLine(val line: Int, val reason: String, val text: String)
  * The L3 personal layer of one site (docs/MAPDOC-PLAN.md): the batches this phone accepted, in device order, as JSON
  * lines in [file], one resolved batch (batch_schema.json, with `res`) per line.
  *
- * - **Append only.** Undo never deletes a line: it appends a revert batch (`{"op": "revert", "batch": <id>}`, alone
+ * - **Append only**, with one exception: a state report ("סגור עכשיו") is for its day only, so [drop] takes such
+ *   batches (and the reverts of them) out of the file once the day is over (EditSession). Undo never deletes a line: it appends a revert batch (`{"op": "revert", "batch": <id>}`, alone
  *   in its batch). ops.py / DocOps define revert `prev` as the latest earlier batch of the layer that is neither
  *   reverted nor itself a revert, so undo, undo walks back; a revert cannot be reverted (v1), so there is no redo.
  * - **Atomic.** Every write puts the whole file in `<name>.tmp` and renames it over the file
@@ -101,6 +102,24 @@ class PersonalLayer(val file: File, val site: String) {
         batchesCache = ok
         brokenCache = bad
         return true
+    }
+
+    /**
+     * Rewrites the file without the batches [ids] and the revert-only batches that name one of them (atomically).
+     * Broken lines stay. Returns how many lines went. Throws IOException when the file cannot be written.
+     */
+    fun drop(ids: Set<String>): Int = synchronized(lock) {
+        reload()
+        if (ids.isEmpty()) return@synchronized 0
+        val keep = lines.filterNot { raw ->
+            val m = try { DocJson.parse(raw) as? Map<*, *> } catch (_: Exception) { null } ?: return@filterNot false
+            if (m["batch"] in ids) return@filterNot true
+            val ops = m["ops"] as? List<*> ?: return@filterNot false
+            ops.isNotEmpty() && ops.all { o -> (o as? Map<*, *>)?.let { (it["op"] as? String)?.lowercase() == "revert" && it["batch"] in ids } == true }
+        }
+        val gone = lines.size - keep.size
+        if (gone > 0) { writeLines(keep); reload() }
+        gone
     }
 
     /** Appends one resolved batch (atomically). Throws IOException when the file cannot be written. */
