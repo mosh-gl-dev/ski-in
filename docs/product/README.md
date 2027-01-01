@@ -32,6 +32,7 @@ Ski-In (סקי-אין) היא אפליקציה לגולשי סקי: היא מק�
 | [12-server-admin.md](spec/12-server-admin.md) | שרת וניהול |
 | [13-position-cleanup.md](spec/13-position-cleanup.md) | ניקוי והשלמה של מיקומים: דריפט, קפיצות, השלמת חורים |
 | [91-open-issues.md](spec/91-open-issues.md) | בעיות פתוחות באפיון שעוד לא תוקנו |
+| [92-gaps.md](spec/92-gaps.md) | מה שהאפיון מבקש ועוד לא בנוי (רשימת עבודה, 1.1.2027) |
 | [90-review-findings.md](spec/90-review-findings.md) | ממצאי הביקורת על האפיון (היסטורי) |
 
 ## מצב המסמכים
