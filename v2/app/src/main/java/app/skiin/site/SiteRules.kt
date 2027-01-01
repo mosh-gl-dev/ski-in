@@ -50,8 +50,14 @@ object SiteRules {
     const val QUIET_FROM_H = 22
     const val QUIET_TO_H = 7
 
-    /** The site's clock for "היום" (rule 39). Only Ischgl has a map for now; AnonSegments keeps the same constant. */
-    const val SITE_ZONE = "Europe/Vienna"
+    // The site's clock for "היום" (rule 39) is SiteClock: the catalogue's country and longitude (decision 71).
+
+    /**
+     * Saved lift closing times count on the site's day they came on and this many days after it; 0: only that day
+     * (not in the spec: spec 04 keeps them "with the map" for use without reception, and the server sends one time per
+     * lift for every day).
+     */
+    const val HOURS_KEEP_DAYS = 0L
 
     // ---- the site channel (spec 12, "ערוץ האתר"; the same shape as the group line, decision 84)
 

@@ -48,8 +48,33 @@ sealed interface Dest {
     data object Globe : Dest
     /** "רשימת אתרים" (spec 07); [from] decides what a tap on a site does. */
     data class SiteList(val from: SiteListFrom) : Dest
-    /** "מידע על אתר" (spec 07) of the catalogue site [id]. */
-    data class SitePage(val id: String) : Dest
+    /** "מידע על אתר" (spec 07) of the catalogue site [id]; [part] ("rent") is the part it opens scrolled to. */
+    data class SitePage(val id: String, val part: String? = null) : Dest
+    /** "תכנון טיול" (spec 07); [site] set when it came from a site's page ("תכנן טיול לכאן"). */
+    data class Planner(val site: String? = null) : Dest
+    /** "הוספת מידע" (spec 07) for [site], with the kind [kind] ("food", "rent", "tip", "parking", "fix") marked. */
+    data class AddInfo(val site: String, val kind: String? = null) : Dest
+    /** "מפות ואחסון" (spec 11): the map packs per country. */
+    data object Packs : Dest
+    /** "איפה אתה גולש בעיקר" (spec 11): the fourth step of the first run ([firstRun]), or opened from "מפות ואחסון". */
+    data class MainCountries(val firstRun: Boolean) : Dest
+    /**
+     * "הדמות שלי" (spec 05). [nameFirst]: opened to give a name before an action (spec 10, rule 2): the name field
+     * takes the keyboard, and after "שמור" the screen under it goes on with what it was doing.
+     */
+    data class Avatar(val nameFirst: Boolean = false) : Dest
+    /** "יחידות" (spec 11). */
+    data object Units : Dest
+    /** "אודות ומקורות מידע" and its "רישיונות קוד פתוח" (spec 11). */
+    data object About : Dest
+    data object Licences : Dest
+    /** "תנאי שימוש ופרטיות", the document (spec 11). */
+    data object Terms : Dest
+    /** "החשבון שלי" (spec 11) and the confirmation of "מחיקת החשבון והנתונים". */
+    data object Account : Dest
+    data object AccountDelete : Dest
+    /** "ייצוא, ייבוא, גיבוי ושחזור" (spec 11); [start] is the flow to begin at once (a settings row), or none. */
+    data class Transfer(val start: app.skiin.transfer.Flow? = null) : Dest
     /** A screen of the spec that is not built yet; [title] is its name (a string resource). */
     data class Soon(val title: Int) : Dest
 }

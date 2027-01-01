@@ -7,8 +7,20 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.skiin.R
+import app.skiin.community.CommunityRepo
+import app.skiin.community.CommunityState
+import app.skiin.community.ItemQueue
+import app.skiin.weather.rememberForecast
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
 import app.skiin.globe.GlobeMemory
 import app.skiin.globe.GlobeMine
+import app.skiin.map.MapSite
+import app.skiin.packs.PackAskDialogs
+import app.skiin.packs.PackOffer
+import app.skiin.packs.PackStore
+import app.skiin.packs.PackSummary
+import app.skiin.packs.rememberPackAsk
 import app.skiin.sites.SiteCounts
 import app.skiin.sites.SiteMaps
 import app.skiin.sites.Sites
@@ -21,7 +33,7 @@ import kotlinx.coroutines.withContext
 
 /** "מידע על אתר" of the catalogue site [id]: the catalogue, my ski days there, its counter, and where its buttons lead. */
 @Composable
-fun SitePageRoute(state: ShellState, id: String) {
+fun SitePageRoute(state: ShellState, id: String, part: String? = null) {
     val context = LocalContext.current
     val catalog by produceState(Sites.cached()) { if (value == null) value = withContext(Dispatchers.IO) { Sites.catalog(context) } }
     val store = remember { HistoryHub.store(context) }
@@ -31,29 +43,69 @@ fun SitePageRoute(state: ShellState, id: String) {
     val index = remember(cat, id) { cat?.sites?.indexOfFirst { it.id == id } ?: -1 }
     // "נשלח לשרת: מזהה האתר בלבד. צפייה בדף לא נרשמת כמיקום של המשתמש."
     val counts = rememberCounts(SiteCounts.siteKey(id)) { SiteCounts.site(it, id) }
+    // is the map on the phone, and else the country pack it comes in; read again when a pack comes or goes
+    val changes by PackStore.changes.collectAsStateWithLifecycle()
+    val indexTick by app.skiin.packs.PackLocal.indexTick.collectAsStateWithLifecycle()
+    val pack by produceState<Pair<Boolean, PackOffer?>?>(null, id, changes, indexTick) {
+        value = withContext(Dispatchers.IO) {
+            if (SiteMaps.mapOnDevice(context, id)) true to null
+            else false to PackSummary.read(context).let { s -> s.index?.countryOf(id)?.let { cc -> PackOffer(cc, s.plan(cc)?.fetchBytes ?: 0L) } }
+        }
+    }
+    // no index kept yet: ask for it once, so that the download line can show (a new one ticks indexTick)
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        withContext(Dispatchers.IO) { app.skiin.packs.PackDownloads.refreshIndex(context, app.skiin.core.packs.PackRules.INDEX_EVERY_MS) }
+    }
+    // the one download question of the app; a download that starts shows its progress in "מפות ואחסון"
+    val ask = rememberPackAsk { state.go(Dest.Packs) }
+    PackAskDialogs(ask)
+    // what skiers added: the server's approved items and my pending ones, else the copy kept (spec 07)
+    var reload by remember { mutableIntStateOf(0) }
+    val community by produceState(CommunityState.LOADING, id, reload) {
+        value = withContext(Dispatchers.IO) {
+            ItemQueue.flush(context)
+            CommunityRepo.load(context, id)
+        }
+    }
+    val forecast = rememberForecast(id)
     SitePageScreen(
         SitePageView(
             site = cat?.site(id),
             days = mine.days[index] ?: 0,
             trip = mine.trips[index],
-            mapOnDevice = SiteMaps.mapOnDevice(id),
+            mapOnDevice = pack?.first ?: (id == PackStore.SHIPPED),
+            offer = pack?.second,
+            loading = community.loading,
+            problem = community.problem,
+            copyAgeMs = community.copyAgeMs,
+            forecast = forecast,
+            nowMs = System.currentTimeMillis(),
+            part = part,
             // "מונה 0, מונה שגילו מעל 5 דקות או אין קליטה: כרטיס המונה לא מוצג"
             now = if (counts.offline) 0 else counts.of(id, System.currentTimeMillis()),
-            community = SiteCommunity.EMPTY,
+            community = community.page?.let { p ->
+                SiteCommunity.of(p) { n ->
+                    p.currency?.let { context.getString(R.string.cm_price, n, it) } ?: context.getString(R.string.cm_price_bare, n)
+                }
+            } ?: SiteCommunity.EMPTY,
         ),
         SitePageActions(
             back = { state.back() },
             // the map screen has no "צפייה" mode yet: it opens as from the globe's card
-            openMap = { state.go(Dest.DevMap) },
-            plan = { state.go(Dest.Soon(R.string.more_planner)) },
+            openMap = {
+                MapSite.open(id)
+                state.go(Dest.DevMap)
+            },
+            plan = { state.go(Dest.Planner(id)) },
             showOnGlobe = {
                 GlobeMemory.focus = id
                 // opened from the globe's card: back to that globe, not a second one over it
                 if (!state.backTo(Dest.Globe)) state.go(Dest.Globe)
             },
             openTrip = { state.go(Dest.Trip(it)) },
-            add = { state.go(Dest.Soon(R.string.site_page_add_info)) },
-            onDownload = { /* the downloads by country will start here (spec 11, "מפות ואחסון") */ },
+            add = { kind -> state.go(Dest.AddInfo(id, kind.item.key)) },
+            retry = { reload++ },
+            onDownload = ask::site,
         ),
     )
 }

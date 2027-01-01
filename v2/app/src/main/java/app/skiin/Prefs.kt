@@ -116,6 +116,11 @@ class Prefs(context: Context) {
         get() = sp.getString("language", "") ?: ""
         set(v) = sp.edit().putString("language", v).apply()
 
+    /** "יחידות" (spec 11): the key of a [app.skiin.core.units.UnitSystem]; "metric" until the user chooses. */
+    var units: String
+        get() = sp.getString("units", "metric") ?: "metric"
+        set(v) = sp.edit().putString("units", v).apply()
+
     // ---- the group (05-group-avatar)
 
     /** The id of my group on the server, empty when I am in none. The recording sends my position only when set. */
@@ -127,6 +132,30 @@ class Prefs(context: Context) {
     var groupCache: String
         get() = sp.getString("groupCache", "") ?: ""
         set(v) = sp.edit().putString("groupCache", v).apply()
+
+    // ---- "הדמות שלי" (05-group-avatar): fixed keys, never colour codes (app.skiin.core.avatar.Avatar.encode)
+
+    /** "השם שלי", empty until the user saves one. */
+    val myName: String get() = sp.getString("myName", "") ?: ""
+
+    /** My figure as [app.skiin.core.avatar.Avatar.encode], empty until the user saves one. */
+    val myAvatar: String get() = sp.getString("myAvatar", "") ?: ""
+
+    /** When the figure was last saved (phone clock, ms); 0 while it never was. The later save wins (spec 05). */
+    val myAvatarMs: Long get() = sp.getLong("myAvatarMs", 0)
+
+    /** The name and the figure wait to be sent to the server. Only the last save is sent (spec 05). */
+    var profilePending: Boolean
+        get() = flag("profilePending", false)
+        set(v) = put("profilePending", v)
+
+    /**
+     * Saves "השם שלי" and the figure at once, written before it returns (spec 05: a storage error keeps the screen
+     * open). [pending] marks them for the server; false when they came from it. False when storage failed.
+     */
+    fun saveProfile(name: String, avatar: String, ms: Long, pending: Boolean): Boolean =
+        sp.edit().putString("myName", name).putString("myAvatar", avatar).putLong("myAvatarMs", ms)
+            .putBoolean("profilePending", pending).commit()
 
     // ---- navigation (04-map-navigation)
 
@@ -173,6 +202,32 @@ class Prefs(context: Context) {
     var devSampleData: Boolean
         get() = flag("dev.sampleData", false)
         set(v) = put("dev.sampleData", v)
+
+    /** The site the mountain map showed last (map/MapSite.kt): "למפת ההר" opens it when the phone is at no site with a map. */
+    var lastMapSite: String
+        get() = sp.getString("lastMapSite", "") ?: ""
+        set(v) = sp.edit().putString("lastMapSite", v).apply()
+
+    // ---- map downloads (spec 11, "איפה אתה גולש בעיקר" and "מפות ואחסון")
+
+    /**
+     * "איפה אתה גולש בעיקר": the countries chosen (ISO codes), in the order they were marked. The globe opens on the
+     * first; "מפות ואחסון" lists them first. Kept on the phone only.
+     */
+    var mainCountries: List<String>
+        get() = (sp.getString("mainCountries", "") ?: "").split(',').filter { it.length == 2 }
+        set(v) = sp.edit().putString("mainCountries", v.joinToString(",")).apply()
+
+    /** "עדכון מפות אוטומטי": whole packs update by themselves on Wi-Fi. "דולק כברירת מחדל". */
+    var autoMapUpdates: Boolean
+        get() = flag("autoMapUpdates", true)
+        set(v) = put("autoMapUpdates", v)
+
+    /**
+     * Forgets every saved choice, the first run and the install's id: the account was deleted and the app starts as
+     * a new install (spec 11, "החשבון שלי"). Nothing here is backed up or restored.
+     */
+    fun clearAll() = sp.edit().clear().commit()
 
     private fun flag(key: String, default: Boolean) = sp.getBoolean(key, default)
 

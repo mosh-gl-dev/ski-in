@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.SystemClock
 import android.util.Log
 import app.skiin.Prefs
+import app.skiin.core.nav.ClosingHours
 import app.skiin.core.rec.Fix
 import app.skiin.core.sitedoc.Heights
 import app.skiin.core.sitedoc.SiteDoc
@@ -26,7 +27,6 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
-import java.time.ZoneId
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.coroutines.coroutineContext
 
@@ -131,7 +131,12 @@ object SiteChannel {
         }
     }
 
-    private var appCtx: Context? = null
+    @Volatile private var appCtx: Context? = null
+
+    /** Gives the channel the app's context before anything held it: the closing hours need it ([closingHours]). */
+    fun attach(ctx: Context) {
+        if (appCtx == null) appCtx = ctx.applicationContext
+    }
 
     /** The site's map is on screen ([on]) or went away: a question is then a card, not a notification. */
     fun mapShown(on: Boolean) {
@@ -249,8 +254,12 @@ object SiteChannel {
         if (s.site != site) return
         val now = System.currentTimeMillis()
         flow.update { it.copy(site = site, state = s, freshMs = now) }
-        app.getSharedPreferences(SP, Context.MODE_PRIVATE).edit()
-            .putString("state.$site", text).putLong("stateAt.$site", now).apply()
+        val edit = app.getSharedPreferences(SP, Context.MODE_PRIVATE).edit()
+            .putString("state.$site", text).putLong("stateAt.$site", now)
+        // the closing hours are kept apart, with the site's day they came on (SiteHours); none known: none kept
+        if (s.hours.isEmpty()) edit.remove("hours.$site").remove("hoursDay.$site")
+        else edit.putString("hours.$site", SiteHours.encode(s.hours)).putString("hoursDay.$site", SiteClock.today(app, site).toString())
+        edit.apply()
         SiteAnswers.resend(app)
         MapUpdates.announced(app, site, s.version)
         scope.launch { evaluate(app) }
@@ -276,6 +285,29 @@ object SiteChannel {
         return SiteRefs.closedIds(d, s.status, System.currentTimeMillis())
     }
 
+    private class HoursMemo(val site: String, val day: LocalDate, val text: String?, val hours: ClosingHours?)
+
+    @Volatile private var hoursMemo: HoursMemo? = null
+
+    /**
+     * When the lifts of [d] stop taking people today (README "Lift closing times", decision 135): the last closing times
+     * the site channel brought for its site, saved so they hold without reception, and only on the site's day they came
+     * on (SiteHours). Null when none are known: then no lift is left out or warned of for its hour. The same object
+     * while nothing changed, so a screen can key on it. Any thread (the planner asks on every plan).
+     */
+    fun closingHours(d: SiteDoc): ClosingHours? {
+        val app = appCtx ?: return null
+        val site = d.site.ifEmpty { return null }
+        val zone = SiteClock.zone(app, site, d.originLon)
+        val today = LocalDate.now(zone)
+        val sp = app.getSharedPreferences(SP, Context.MODE_PRIVATE)
+        val text = sp.getString("hours.$site", null)
+        hoursMemo?.let { m -> if (m.site == site && m.day == today && m.text == text) return m.hours }
+        val hours = if (text != null && SiteHours.current(sp.getString("hoursDay.$site", null), today)) SiteHours.of(SiteHours.decode(text), zone) else null
+        hoursMemo = HoursMemo(site, today, text, hours)
+        return hours
+    }
+
     // ------------------------------------------------------------------ questions
 
     private fun pacer(app: Context): QuestionPacer =
@@ -286,7 +318,8 @@ object SiteChannel {
         app.getSharedPreferences(SP, Context.MODE_PRIVATE).edit().putString("pacer", p.encode()).apply()
     }
 
-    private fun today(): String = LocalDate.now(ZoneId.of(SiteRules.SITE_ZONE)).toString()
+    /** Today by the clock of the site whose line is open (rule 39). */
+    private fun today(app: Context): String = SiteClock.today(app, flow.value.site).toString()
 
     /** Looks at the open questions: drops the card of one that closed, and puts the next one in front when it may. */
     private suspend fun evaluate(app: Context) {
@@ -315,7 +348,7 @@ object SiteChannel {
             var still: Boolean? = null
             for (q in s.questions) {
                 // everything but standing first: the motion and the doc are looked at only for a question that may go
-                val hold = p.blocked(q, now, today(), switchOn, NavGuidance.active, true)
+                val hold = p.blocked(q, now, today(app), switchOn, NavGuidance.active, true)
                 if (hold == Hold.QUOTA || hold == Hold.GAP || hold == Hold.SWITCH_OFF || hold == Hold.GUIDANCE) break
                 if (hold != null) continue
                 // a notification cannot be shown now (quiet hours, no permission): nothing is weighed for nothing
@@ -327,7 +360,7 @@ object SiteChannel {
                 if (w <= 0) continue
                 // put in front: the card when the map is on screen, else the notification (spec 11)
                 if (!mapOn && !SiteNotes.show(app, q, w)) break
-                p.shown(q, now, today())
+                p.shown(q, now, today(app))
                 savePacer(app)
                 flow.update { it.copy(card = q, cardWeight = w) }
                 break

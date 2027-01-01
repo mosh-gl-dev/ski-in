@@ -5,6 +5,7 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.util.Log
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -21,7 +22,14 @@ import app.skiin.core.trips.Trips
 import app.skiin.rec.PlaceState
 import app.skiin.rec.RecPlace
 import app.skiin.sitelist.SiteListFrom
-import app.skiin.sites.SiteMaps
+import app.skiin.core.packs.PackIndex
+import app.skiin.core.packs.PackRules
+import app.skiin.map.MapSite
+import app.skiin.packs.PackDownloads
+import app.skiin.packs.PackOffer
+import app.skiin.packs.PackStore
+import app.skiin.packs.PackSummary
+import app.skiin.packs.rememberPackAsk
 import app.skiin.sites.Sites
 import app.skiin.ui.Dest
 import app.skiin.ui.HistoryHub
@@ -157,6 +165,17 @@ fun GlobeRoute(state: ShellState) {
         withTimeoutOrNull(GlobeUi.HISTORY_WAIT_MS) { store.state.first { it.loaded || it.failed } }
         value = true
     }
+    val mainCountry = remember { app.skiin.Prefs(context).mainCountries.firstOrNull() }
+    // the maps on the phone and the country packs, read again when a pack comes or goes
+    val changes by PackStore.changes.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) {
+        // "מהשרת: עדכון קטלוג האתרים וגודלי החבילות, פעם ביום לכל היותר"
+        withContext(Dispatchers.IO) { PackDownloads.refreshIndex(context, PackRules.INDEX_EVERY_MS) }
+    }
+    // a first index (or a new one) brings the cards' "להורדה · [מדינה] · [X] MB"
+    val indexTick by app.skiin.packs.PackLocal.indexTick.collectAsStateWithLifecycle()
+    val packs by produceState<GlobePacks?>(null, changes, indexTick) { value = withContext(Dispatchers.IO) { GlobePacks.read(context) } }
+    val ask = rememberPackAsk { state.go(Dest.Packs) }
     val cat = catalog
     val mine = remember(history.days, cat) { if (cat == null) GlobeMine.NONE else GlobeMine.of(history.days, cat) }
     // taken as the screen is shown, so a later return (from a holiday page) does not fly to it again
@@ -169,12 +188,15 @@ fun GlobeRoute(state: ShellState) {
         if (cat == null || !historyReady) return@remember null
         GlobeMemory.look?.copyOf() ?: run {
             val lastDay = history.days.lastOrNull { it.skiDay }?.site?.key
-            val last = lastDay?.takeIf { cat.site(it) != null } ?: place.mem.lastSite
-            GlobeOpen.start(cat.sites, last, aspect)
+            val last = lastDay?.takeIf { cat.site(it) != null }
+            // "משתמש בלי ימי גלישה שבחר מדינה בשאלה 'איפה אתה גולש בעיקר': ממורכז על המדינה הראשונה שבחר"
+            val main = if (last == null) mainCountry?.let { GlobeOpen.country(cat.sites, it, aspect) } else null
+            main ?: GlobeOpen.start(cat.sites, last ?: place.mem.lastSite, aspect)
         }
     }
     val now = System.currentTimeMillis()
     val here = cat?.let { c -> place.mem.siteNow(now).takeIf { it.isNotEmpty() }?.let { id -> c.sites.indexOfFirst { it.id == id } } } ?: -1
+    app.skiin.packs.PackAskDialogs(ask)
     GlobeScreen(
         GlobeView(
             sites = cat?.sites,
@@ -183,19 +205,37 @@ fun GlobeRoute(state: ShellState) {
             start = start,
             mine = mine,
             here = here,
-            mapOnDevice = SiteMaps::mapOnDevice,
+            mapOnDevice = { id -> id == PackStore.SHIPPED || packs?.onPhone?.contains(id) == true },
+            offer = { id -> packs?.offer(id) },
             aspect = aspect,
             focus = focus,
         ),
         GlobeActions(
             back = { state.back() },
-            openMap = { state.go(Dest.DevMap) },
+            openMap = {
+                MapSite.open(it)
+                state.go(Dest.DevMap)
+            },
+            download = ask::site,
+            packs = { state.go(Dest.Packs) },
             openTrip = { state.go(Dest.Trip(it)) },
             siteInfo = { state.go(Dest.SitePage(it)) },
             search = { state.go(Dest.SiteList(SiteListFrom.Globe)) },
             keep = { GlobeMemory.look = it },
         ),
     )
+}
+
+/** The maps on the phone and what each country pack takes, for the cards. Read off the main thread. */
+private class GlobePacks(val onPhone: Set<String>, private val index: PackIndex?, private val fetch: Map<String, Long>) {
+    fun offer(id: String): PackOffer? = index?.countryOf(id)?.let { cc -> PackOffer(cc, fetch[cc] ?: 0L) }
+
+    companion object {
+        fun read(context: Context): GlobePacks {
+            val s = PackSummary.read(context)
+            return GlobePacks(PackStore.sites(context).toSet(), s.index, s.plans.associate { it.cc to it.fetchBytes })
+        }
+    }
 }
 
 /** A value that finished loading, which may itself be null (a read that failed). */

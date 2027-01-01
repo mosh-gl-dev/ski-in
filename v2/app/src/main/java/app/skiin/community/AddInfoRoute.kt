@@ -1,0 +1,261 @@
+package app.skiin.community
+
+import android.widget.Toast
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.skiin.R
+import app.skiin.core.planner.AddDraft
+import app.skiin.core.planner.AddError
+import app.skiin.core.planner.AddField
+import app.skiin.core.planner.AddPoint
+import app.skiin.core.planner.AddRules
+import app.skiin.core.planner.CommunityItem
+import app.skiin.core.planner.ItemKind
+import app.skiin.core.planner.MapSpot
+import app.skiin.core.planner.MapSpots
+import app.skiin.core.planner.PlannerRules
+import app.skiin.group.GroupRepo
+import app.skiin.group.MyNameAsk
+import app.skiin.net.Api
+import app.skiin.packs.PackStore
+import app.skiin.sitepage.SitePageRules
+import app.skiin.sites.SiteText
+import app.skiin.sites.Sites
+import app.skiin.ui.AskDialog
+import app.skiin.ui.ChoiceChip
+import app.skiin.ui.DialogText
+import app.skiin.ui.Ink
+import app.skiin.ui.Page
+import app.skiin.ui.PrimaryButton
+import app.skiin.ui.ShellState
+import app.skiin.ui.TopBar
+import app.skiin.ui.Txt
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.json.JSONObject
+
+/**
+ * The draft of each site's form, kept while the app runs ("טיוטת הטופס נשמרת עד שליחה או יציאה מאושרת"): the form
+ * can be left for a moment (the map, a call) and comes back as it was.
+ */
+private object AddDrafts {
+    val bySite = HashMap<String, AddDraft>()
+}
+
+/** "הוספת מידע" (spec 07) for [site], with [kind] marked ("מסעדה" when none was given). */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var draft by remember {
+        val start = AddDrafts.bySite[site] ?: AddDraft(site)
+        mutableStateOf(ItemKind.of(kind)?.let { start.copy(kind = it) } ?: start)
+    }
+    fun set(d: AddDraft) {
+        draft = d
+        AddDrafts.bySite[site] = d
+    }
+    val catalogSite by produceState(Sites.cached()?.site(site), site) {
+        if (value == null) value = withContext(Dispatchers.IO) { Sites.catalog(context)?.site(site) }
+    }
+    val community by produceState(CommunityState.LOADING, site) { value = withContext(Dispatchers.IO) { CommunityRepo.load(context, site) } }
+    val mapHere = remember(site) { PackStore.onDevice(context, site) }
+    val spots by produceState(emptyList<MapSpot>(), site, mapHere) { if (mapHere) value = withContext(Dispatchers.IO) { spotsOf(context, site) } }
+    val group by GroupRepo.state.collectAsStateWithLifecycle()
+    // the map's "בחירת נקודה" mode, when it exists, hands its point back here
+    LaunchedEffect(spots) {
+        val p = PointPick.chosen ?: return@LaunchedEffect
+        PointPick.chosen = null
+        val near = MapSpots.nearest(spots, p.first, p.second)?.name ?: ""
+        set(draft.copy(point = AddPoint(p.first, p.second, near)))
+    }
+    var touched by remember { mutableStateOf(emptySet<AddField>()) }
+    var busy by remember { mutableStateOf(false) }
+    var message by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(Unit) {
+        withContext(Dispatchers.IO) { ItemQueue.flush(context) }
+        // "פריט שלא נשלח במשך 30 ימים נמחק מהתור, והמשתמש מקבל הודעה"
+        if (ItemQueue.dropped > 0) {
+            message = context.getString(R.string.add_queue_dropped)
+            ItemQueue.seenDropped()
+        }
+    }
+    var picking by remember { mutableStateOf(false) }
+    var leaving by remember { mutableStateOf(false) }
+    var dup by remember { mutableStateOf<CommunityItem?>(null) }
+    var askName by remember { mutableStateOf(false) }
+
+    fun close() {
+        AddDrafts.bySite.remove(site)
+        state.back()
+    }
+    BackHandler { if (draft.dirty) leaving = true else close() }
+
+    val texts = errorTexts()
+    val errors = AddRules.errors(draft)
+    fun err(f: AddField): String? = if (f in touched) errors[f]?.let { texts[it] } else null
+
+    fun send(d: AddDraft) {
+        busy = true
+        message = null
+        scope.launch {
+            val r = withContext(Dispatchers.IO) { ItemQueue.send(context, d) }
+            busy = false
+            when (r) {
+                SendResult.Sent -> {
+                    Toast.makeText(context, R.string.add_sent, Toast.LENGTH_LONG).show()
+                    close()
+                }
+                SendResult.Queued -> {
+                    Toast.makeText(context, R.string.add_queued, Toast.LENGTH_LONG).show()
+                    close()
+                }
+                SendResult.NeedName -> askName = true
+                is SendResult.Failed -> message = r.he.ifEmpty {
+                    context.getString(
+                        when (r.code) {
+                            "items_full" -> R.string.add_full
+                            "proposals_full" -> R.string.add_proposals_full
+                            "outside_site" -> R.string.add_outside
+                            else -> R.string.add_failed
+                        },
+                    )
+                }
+            }
+        }
+    }
+
+    /** The duplicate question first (spec 07, "כפילות"): the copy of the page, then the server when it answers. */
+    fun trySend() {
+        if (draft.updates != null) return send(draft)
+        val approved = community.page?.items.orEmpty().filter { !it.pending }
+        AddRules.duplicate(draft, approved)?.let { dup = it; return }
+        val p = draft.point
+        if (p == null || (draft.kind != ItemKind.FOOD && draft.kind != ItemKind.RENT)) return send(draft)
+        busy = true
+        scope.launch {
+            val found = withContext(Dispatchers.IO) {
+                runCatching {
+                    val body = JSONObject().put("kind", draft.kind.key).put("name", draft.name.trim()).put("lat", p.lat).put("lon", p.lon)
+                    Api.call(context, "POST", "/v1/sites/$site/items/check", body).optJSONObject("dup")
+                }.getOrNull()
+            }
+            busy = false
+            if (found != null) {
+                dup = CommunityItem(found.optString("id"), draft.kind, found.optString("name"), "", null, null, null, null, "", false)
+            } else send(draft)
+        }
+    }
+
+    val name = catalogSite?.let { SiteText.title(it) } ?: ""
+    val toName = if (name.isEmpty()) "" else stringResource(if (SitePageRules.hebrew(name)) R.string.site_page_to_he else R.string.site_page_to_latin, name)
+    val currency = community.page?.currency
+    Page(gap = 16.dp) {
+        TopBar(stringResource(R.string.add_title, toName), { if (draft.dirty) leaving = true else close() })
+        Txt(stringResource(R.string.add_what), 13.5f, color = Ink.Dim, weight = 700)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            for (k in listOf(ItemKind.FOOD, ItemKind.RENT, ItemKind.TIP, ItemKind.PARKING, ItemKind.FIX)) {
+                ChoiceChip(stringResource(kindName(k)), draft.kind == k, { set(draft.copy(kind = k, updates = null)) })
+            }
+            ChoiceChip(stringResource(R.string.add_kind_photo), false, { message = context.getString(R.string.add_photo_soon) })
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            for (f in AddRules.fields(draft.kind)) when (f) {
+                AddField.NAME -> FormField(
+                    stringResource(if (draft.kind.named) R.string.add_name_food else R.string.add_name_title), draft.name,
+                    { set(draft.copy(name = it)) }, if (draft.kind.named) PlannerRules.NAME_MAX else PlannerRules.TITLE_MAX,
+                    err(f), { touched = touched + f },
+                )
+                AddField.POINT -> WhereRow(draft.point?.near?.takeIf { it.isNotEmpty() }, mapHere, { picking = true }, err(f))
+                AddField.PRICE -> FormField(
+                    priceLabel(draft.kind, currency), draft.price, { v -> set(draft.copy(price = v.filter { it.isDigit() })) }, 3,
+                    err(f), { touched = touched + f }, number = true,
+                )
+                AddField.RATING -> RatingRow(draft.rating, { set(draft.copy(rating = it)); touched = touched + f }, err(f))
+                AddField.DETAIL -> FormField(
+                    stringResource(if (draft.kind.named) R.string.add_order else R.string.add_detail), draft.detail,
+                    { set(draft.copy(detail = it)) }, if (draft.kind.named) PlannerRules.ORDER_MAX else PlannerRules.DETAIL_MAX,
+                    err(f), { touched = touched + f }, lines = 4,
+                )
+            }
+        }
+        community.page?.points?.takeIf { it > 0 }?.let { Txt(stringResource(R.string.add_points, it), 14f, color = Ink.GoodText, weight = 700) }
+        message?.let { Txt(it, 14f, color = Ink.Bad, weight = 700) }
+        PrimaryButton(
+            stringResource(if (busy) R.string.add_sending else R.string.add_send), { trySend() },
+            enabled = !busy && AddRules.canSend(draft), height = 56.dp, textSize = 17f, arrow = false,
+        )
+        if (group.myName.isNotEmpty()) Txt(stringResource(R.string.add_credit, group.myName), 13f, color = Ink.Dim)
+        Txt(stringResource(R.string.add_explain), 12.5f, color = Ink.Dim, line = 19f)
+    }
+
+    if (picking) SpotPickDialog(spots, { s ->
+        picking = false
+        set(draft.copy(point = AddPoint(s.lat, s.lon, spotName(s))))
+        touched = touched + AddField.POINT
+    }, { picking = false; touched = touched + AddField.POINT })
+    if (leaving) AskDialog(
+        stringResource(R.string.add_leave_title), stringResource(R.string.add_keep), { leaving = false },
+        stringResource(R.string.add_leave), { leaving = false; close() },
+    ) {}
+    dup?.let { d ->
+        AskDialog(
+            stringResource(R.string.add_dup_title, d.name), stringResource(R.string.add_dup_update),
+            { dup = null; set(draft.copy(updates = d.id)); send(draft) },
+            stringResource(R.string.add_dup_new), { dup = null; send(draft) },
+            onOutside = { dup = null },
+        ) { DialogText(stringResource(R.string.add_dup_body)) }
+    }
+    if (askName) MyNameAsk(ok = { n ->
+        askName = false
+        scope.launch {
+            val ok = runCatching { GroupRepo.setName(context, n) }.isSuccess
+            if (ok) send(draft) else message = context.getString(R.string.add_failed)
+        }
+    }, cancel = { askName = false })
+}
+
+/** The name a chosen spot gives the button: the lift, run or place. */
+private fun spotName(s: MapSpot): String = s.name
+
+private fun kindName(k: ItemKind): Int = when (k) {
+    ItemKind.FOOD -> R.string.add_kind_food
+    ItemKind.RENT -> R.string.add_kind_rent
+    ItemKind.TIP -> R.string.add_kind_tip
+    ItemKind.PARKING -> R.string.add_kind_parking
+    ItemKind.FIX -> R.string.add_kind_fix
+}
+
+@Composable
+private fun priceLabel(kind: ItemKind, currency: String?): String =
+    if (currency == null) stringResource(if (kind == ItemKind.FOOD) R.string.add_price_food_bare else R.string.add_price_rent_bare)
+    else stringResource(if (kind == ItemKind.FOOD) R.string.add_price_food else R.string.add_price_rent, currency)
+
+@Composable
+private fun errorTexts(): Map<AddError, String> = mapOf(
+    AddError.NAME_LENGTH to stringResource(R.string.add_err_name),
+    AddError.NAME_NO_LETTER to stringResource(R.string.add_err_name_letter),
+    AddError.TITLE_LENGTH to stringResource(R.string.add_err_title),
+    AddError.DETAIL_LENGTH to stringResource(R.string.add_err_detail),
+    AddError.ORDER_LENGTH to stringResource(R.string.add_err_order),
+    AddError.PRICE_RANGE to stringResource(R.string.add_err_price),
+    AddError.RATING_NEEDED to stringResource(R.string.add_err_rating),
+    AddError.POINT_NEEDED to stringResource(R.string.add_err_point),
+)

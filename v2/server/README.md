@@ -41,14 +41,19 @@ JSON both ways. An account call carries `Authorization: Bearer <token>`. A refus
 | Call | Body | Answer |
 |---|---|---|
 | `POST /v1/account` (no token) | `{lang, app}` | `{account, token}`. The token is shown once; the server keeps only its hash |
-| `GET /v1/me` | | `{account, name, avatar, hidden, walkie, group: <group view> or null, removed_from}` |
-| `PUT /v1/me` | any of `{name (2-16), avatar (9 numbers 0-63), walkie}` | `{ok}`; the group sees the change |
+| `GET /v1/me` | | `{account, name, avatar, avatar_t, hidden, walkie, group: <group view> or null, removed_from}` |
+| `PUT /v1/me` | any of `{name (2-16), avatar (9 to 16 numbers 0-63), avatar_t, walkie}` | `{ok}`; the group sees the change. `avatar_t` is when the phone saved the figure (ms; never later than the server's now; without it, now): a figure older than the kept one changes nothing and the answer is `{ok, avatar, avatar_t}` of the kept one (spec 05: the later save wins). `400 bad_avatar`, `bad_name`: nothing of the call is kept |
 | `DELETE /v1/me` | | `{ok}`. The live point, the voice message, the group membership and the proposals go at once |
 | `POST /v1/push-token` | `{token, kinds}`; without `token` only `kinds` (the notification switches that are on) change and the stored address stays | `{ok}` (sending pushes is not built yet) |
 
 ### Group (one group per account, 12 members at most)
 
 Group view: `{id, name, admin, members: [{id, name, avatar, hidden}], invite: {code, expires}}`.
+
+`avatar` ("הדמות שלי", spec 05) is null until the member saves one, else the codes of the spec's rows in its order:
+who (0 man, 1 woman), age (0 adult, 1 teen, 2 child), skin, helmet, lens (5 is the clear one), jacket, gloves, pants,
+skis; each a fixed code of `app.skiin.core.avatar.Avatar`, never a colour. Values after the ninth are rows of a later
+app and are kept as they are. Friends get the figure only, never `avatar_t`.
 
 | Call | Body | Answer |
 |---|---|---|
@@ -458,6 +463,73 @@ A seed is written once per site; the admin may change or delete it and it does n
 | `site_hours_seeded` | `site, t`: the seed was written (or the admin set the site) | always |
 | `site_hours_log` | `site, t, by, hours` (the whole set after the change) | without a limit |
 
+### What skiers add to a site
+
+`skiin/community.py` (spec 07, "הוספת מידע" and "מידע על אתר"; spec 12, "אישור תוכן"). Kinds: `food` (מסעדה),
+`rent` (השכרת ציוד), `tip` (טיפ), `parking` (חניה והגעה, the sixth kind spec 07 recommends) and `fix` (תיקון במפה,
+a report in words with a point: shown to the admin, never on the site page). Photos are not taken yet.
+
+| Call | Body | Answer |
+|---|---|---|
+| `GET /v1/sites/<site>/items` (public, logged like an anonymous call) | | `{site, currency, rev, points, pass, items: [{id, kind, name, detail, price, rating, lat, lon, by, female}]}`: the approved `food`, `rent`, `tip`, `parking` items, in the page's order (spec 07: food and rent by rating then the newer, tips and parking the newer first). `by` is the display name of the sender ("גולש סקי-אין" after the account was deleted), `female` from the first avatar choice ("מי אני", 1 = woman). `currency` is the site's (ISO, null when unknown); `price` is the typical price (food) or the price a day (rent). `rev` changes with the approved items (the planner's "יש מידע חדש"). `pass`: `{adult, child, season, currency}` a day, or null. No time leaves the server. `404 no_site` |
+| `POST /v1/sites/<site>/items` (account) | `{cid, kind, name, detail, price, rating, lat, lon, updates?}`: `name` is the restaurant's name (food, 2-60, a letter in it) or the short title (3-80); `detail` is "מה כדאי להזמין" for food (up to 500), else "פירוט" (10-500; required for tip, parking and fix, optional for rent); `price` 1-999 (food, rent; optional); `rating` 1-5 (food, required); the point is required for food, rent and fix, optional otherwise, and must be in the site's area (outline + 2 km). `updates`: the id of an approved item of the same kind this one is to replace ("לעדכן אותו במקום להוסיף"). `cid`: the phone's random id, so an item its queue sends twice is kept once | `{ok, item, status: "review", points}`. `400 bad_kind`, `bad_name`, `bad_title`, `bad_detail`, `bad_order`, `bad_price`, `bad_rating`, `need_point`, `bad_point`, `outside_site` "הנקודה מחוץ לשטח האתר"; `404 no_site`, `404 no_item` (`updates`); `409 no_name` (no display name yet, spec 10 rule 2); `429 items_full` "הגעת למספר ההוספות להיום" (20 a site day per account); a `fix` also counts in the 20 proposals of the edit flow: `429 proposals_full` |
+| `POST /v1/sites/<site>/items/check` (account) | `{kind, name, lat, lon}` | `{dup: {id, name} or null}`: an approved food or rent item of the same name (spaces, capitals and punctuation dropped) within 150 m. An item sent anyway (from the phone's queue) is stored and the admin sees "אולי כפילות" |
+| `GET /v1/me/items[?site=]` (account) | | `{items: [{id, site, kind, name, detail, price, rating, lat, lon, status: review, approved or rejected, points (0 until approved), date (the site day it was sent)}]}`, newest first ("התרומות שלי"; the site page shows the `review` ones as "בבדיקה") |
+| `DELETE /v1/me/items/<id>` (account) | | `{ok}` while it is `review`; `404 no_item` otherwise. Its content is emptied at once; the empty row still counts in that day's 20 and goes after 2 days |
+
+Approving writes a `partner_points` row (20, `todo`, item `c:<id>`; the value is not in the spec). The admin page
+`/admin/content` (tabs ממתינים / אושרו / נדחו והוסרו, a filter by site) shows the item without any name, account or
+phone; `POST /admin/api/content/<id>/approve`, `.../reject {reason: wrong, duplicate, offensive, ad or other, text}`
+(`400 need_reason`), `.../remove` (an approved item off the page); `409 decided`. With a site chosen it also sets the
+site's ski-pass prices: `GET|POST /admin/api/prices/<site>` `{adult, child, season}` (whole numbers in the site's
+currency; both empty deletes them).
+
+| Table | What | Kept |
+|---|---|---|
+| `community_items` | `id, site, kind, account, cid, name, detail, price, rating, lat, lon, status` (`review`, `approved`, `rejected`, `replaced`, `removed`), `updates, dup_of, day, created, decided, reason, points` | approved: until replaced or removed; the rest 12 months after the decision. On account deletion the pending and rejected items go and the approved ones lose the account |
+| `community_log` | `t, item, action, detail`: the admin's decisions, no account | 12 months |
+| `site_prices` | `site, adult, child, season, t` | until changed |
+
+### Weather
+
+`skiin/weather.py` (spec 12, "מזג אוויר"). The phone asks this server by site; the server asks Open-Meteo
+(`api.open-meteo.com`, free, no key, CC BY 4.0: the app names "Open-Meteo.com" as the source) for the site's centre
+from the catalogue, so no weather service ever sees a phone or its position. An answer is kept 30 minutes per site;
+after a failed fetch the service is asked again for that site only a minute later (the last copy, or 503, meanwhile).
+
+| Call | Answer |
+|---|---|
+| `GET /v1/sites/<site>/weather` (public, logged like an anonymous call) | `{site, t (ms of the fetch), source: "open-meteo", stale, today (the site's date), now: {temp_c, code, wind_kmh, snow_depth_cm}, new_snow_24h_cm, days: [{date, code, tmin_c, tmax_c, snow_cm, wind_kmh}] (today and 6 more)}`. `code` is the WMO weather code; numbers are whole except snow (one decimal); a missing value is null. `stale: true` when the service failed and this is the last copy (see `t`). `503 weather_unavailable` when there is no copy at all, `404 no_site` |
+| `GET /v1/sites/<site>/weather/history?from=YYYY-MM-DD&to=YYYY-MM-DD` (public) | `{site, source, days: [...]}` as above, for the days up to today that a fetch saw (at most 120). `400 bad_range` |
+
+| Table | What | Kept |
+|---|---|---|
+| `weather_cache` | `site, t, body` (the answer above without site and time) | replaced on each fetch |
+| `weather_day` | `site, day, code, tmin, tmax, snow_cm, wind_kmh, t` | without a limit (spec 12) |
+
+### The user's own data: backup of ski days
+
+`skiin/mydata.py` (spec 11, "החשבון שלי" and "ייצוא, ייבוא, גיבוי ושחזור"; spec 12). A backed-up day is the phone's
+recording file of that date (the lines of `core/rec/RecFormat.kt` without the install's id), gzip, opaque to the
+server. It belongs to the account, is shown to nobody else and never in the admin view. The body limit is 1.1 MB, so
+a day goes up in parts of at most 900 KB; a new copy replaces the old one only when its last part is in.
+
+| Call (account) | Body | Answer |
+|---|---|---|
+| `GET /v1/me/stored` | | `{name, avatar, group, push}` (1 or 0), `{backup_days, backup_bytes, proposals, points}` (counts): "מה שמור עליי בשרת" |
+| `GET /v1/backup` | | `{days: [{date, site, rec_ms, bytes, parts, t}], bytes}`, oldest first, complete copies only |
+| `PUT` or `POST /v1/backup/<date>/<part>` | the part's raw bytes (`application/gzip`); headers `X-Parts` (1-64), `X-Version` (`[A-Za-z0-9._:\|-]{1,64}`, the same for every part of one copy), `X-Site` (the site key or empty, up to 64), `X-Rec-Ms` (the day's recording time) | `{ok, complete}`. `400 bad_part`, `bad_version`, `empty`, `bad_day`; `413 backup_full` (1 GB packed per account, not in the spec) |
+| `GET /v1/backup/<date>/<part>` | | the part's bytes, headers `X-Parts`, `X-Site`, `X-Rec-Ms`, `X-Version`; `404 no_day` |
+| `DELETE /v1/backup/<date>` | | `{ok}`: a day deleted on the phone |
+| `DELETE /v1/backup` | | `{ok, days}`: "מחק מהשרת" |
+
+`DELETE /v1/me` deletes the backup with the account.
+
+| Table | What | Kept |
+|---|---|---|
+| `backup_days` | `account, date, version, site, rec_ms, parts, bytes, t`: the complete copy of each day | until the user deletes it or the account |
+| `backup_parts` | `account, date, version, part, parts, site, rec_ms, data` | the parts of the complete copy and of one coming up |
+
 ### Admin
 
 `/admin` in a desktop browser: password and a one-time code from an authenticator app. 5 failures block sign-in for
@@ -467,6 +539,6 @@ speeds, and the points come in a new random order on every refresh.
 
 ## Not built yet
 
-Sending pushes (FCM), the Play Integrity check of the daily token, pinning the token key on the phone, weather, site pages and content, the planner, the
-partner programme (published changes leave `todo` rows), backup, share pages, leaderboards, the group summary, the
+Sending pushes (FCM), the Play Integrity check of the daily token, pinning the token key on the phone, photos of sites, the weather health line of the admin view, building and saving plans on the server, the
+partner programme (published changes leave `todo` rows), transfer codes and the recovery phone number, share pages, leaderboards, the group summary, the
 "דיווח בטקסט" queue item (no text-report call exists yet).

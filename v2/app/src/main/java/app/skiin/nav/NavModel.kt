@@ -45,8 +45,9 @@ class NavSite(val doc: SiteDoc, val planner: NavPlanner, val targets: List<NavTa
     companion object {
         /** Builds the network of [doc]. Some tenths of a second for a big site: call it off the main thread. */
         fun build(doc: SiteDoc, heights: Heights?): NavSite {
-            // runs and lifts the site channel says are not open are never part of a route (spec 04, spec 12)
-            val planner = NavPlanner(SiteNet(doc, heights?.asGround())) { SiteChannel.closedIds(doc) }
+            // runs and lifts the site channel says are not open are never part of a route (spec 04, spec 12), and a lift
+            // reached after its closing time neither (decision 135)
+            val planner = NavPlanner(SiteNet(doc, heights?.asGround()), hours = { SiteChannel.closingHours(doc) }) { SiteChannel.closedIds(doc) }
             // lifts by their codes (A1, A2, B1 ...), those without a code after them; places by name inside their kind
             val out = ArrayList<NavTarget>()
             for (l in doc.lifts) {

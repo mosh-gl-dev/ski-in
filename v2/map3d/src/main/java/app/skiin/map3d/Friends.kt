@@ -2,17 +2,22 @@ package app.skiin.map3d
 
 import android.graphics.Paint
 import android.graphics.Typeface
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.nativeCanvas
+import app.skiin.map3d.avatar.AvatarViewRules
 
 /**
  * A friend of the skier's group on the map ("דמויות חברי הקבוצה עם שם", spec 04): where their last point puts
  * them in site metres, their name, the colour of their jacket (ARGB), [dim] for a point too old to trust as it
  * is, [note] for a line under the name (how old the point is, "לפני 6 דק׳"), and [marked] for the friend the
- * map was opened on ("הראה במפה", spec 05). The map is told nothing else about a friend, and never a speed.
+ * map was opened on ("הראה במפה", spec 05). With [face] the dot is the friend's small round figure instead of a
+ * plain dot (spec 05: "בדמות הקטנה העגולה נראים רק מעיל, עור, קסדה ועדשה"). The map is told nothing else about a
+ * friend, and never a speed.
  */
 class Friend(
     val id: String,
@@ -23,6 +28,7 @@ class Friend(
     val dim: Boolean = false,
     val note: String? = null,
     val marked: Boolean = false,
+    val face: FriendFace? = null,
 ) {
     companion object {
         /**
@@ -32,6 +38,12 @@ class Friend(
         fun drawOrder(friends: List<Friend>): List<Friend> = friends.sortedBy { if (it.marked) 2 else if (it.dim) 0 else 1 }
     }
 }
+
+/**
+ * The four colours of a friend's small round figure, ARGB: what the group screen's face shows too. They are the
+ * friend's own choice (app.skiin.core.avatar.Avatar), so they are data and not map colours.
+ */
+class FriendFace(val jacket: Int, val helmet: Int, val skin: Int, val lens: Int)
 
 /** The text styles of the friend markers, for one screen density. The 3D map and the view from above share them. */
 class FriendPaints(dp: Float) {
@@ -85,7 +97,9 @@ fun DrawScope.drawFriend(at: Offset, f: Friend, paints: FriendPaints, density: F
     }
     drawCircle(Color(MapColors.BG).copy(alpha = a), Map3dRules.FRIEND_EDGE_DP * density, at)
     drawCircle(Color(MapColors.WHITE).copy(alpha = a), Map3dRules.FRIEND_RING_DP * density, at)
-    drawCircle(Color(f.colour).copy(alpha = a), Map3dRules.FRIEND_DOT_DP * density, at)
+    val face = f.face
+    if (face == null) drawCircle(Color(f.colour).copy(alpha = a), Map3dRules.FRIEND_DOT_DP * density, at)
+    else drawFace(at, face, AvatarViewRules.FRIEND_FACE_DP * density, a)
 
     val canvas = drawContext.canvas.nativeCanvas
     val padY = Map3dRules.LABEL_PLATE_PAD_Y_DP * density
@@ -101,6 +115,30 @@ fun DrawScope.drawFriend(at: Offset, f: Friend, paints: FriendPaints, density: F
     val nameBase = top + padY + nameH * 0.84f
     canvas.drawText(f.name, at.x, nameBase, paints.name)
     if (f.note != null) canvas.drawText(f.note, at.x, nameBase + padY + paints.note.textSize, paints.note)
+}
+
+/**
+ * The small round figure of [face] in a circle of radius [r] round [at]: the jacket all round, the face, the helmet
+ * over it and the goggles across, as the group screen's face (ui/Art.kt, `Face`) on its 38-unit canvas, where the
+ * jacket's circle has radius 17. Five shapes and no allocation, so a dozen friends cost nothing per frame.
+ */
+private fun DrawScope.drawFace(at: Offset, face: FriendFace, r: Float, alpha: Float) {
+    val u = r / 17f
+    drawCircle(Color(face.jacket).copy(alpha = alpha), r, at)
+    drawCircle(Color(face.skin).copy(alpha = alpha), 10f * u, Offset(at.x, at.y - u))
+    // the helmet: the upper half of a disc of radius 10.5 round (19, 17), the face's centre being (19, 19)
+    drawArc(
+        Color(face.helmet).copy(alpha = alpha), 180f, 180f, true,
+        Offset(at.x - 10.5f * u, at.y - 2f * u - 10.5f * u), Size(21f * u, 21f * u),
+    )
+    drawRoundRect(
+        Color(MapColors.BG).copy(alpha = alpha), Offset(at.x - 9f * u, at.y - 3.5f * u), Size(18f * u, 6f * u),
+        CornerRadius(3f * u),
+    )
+    drawRoundRect(
+        Color(face.lens).copy(alpha = alpha), Offset(at.x - 7f * u, at.y - 2f * u), Size(14f * u, 3f * u),
+        CornerRadius(1.5f * u),
+    )
 }
 
 /** Every friend over the 3D picture, standing on the ground at their point; faint where a ridge hides them. */

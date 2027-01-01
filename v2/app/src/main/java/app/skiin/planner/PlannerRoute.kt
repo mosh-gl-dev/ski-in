@@ -1,0 +1,281 @@
+package app.skiin.planner
+
+import android.app.DatePickerDialog
+import android.content.Context
+import android.content.Intent
+import android.widget.Toast
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
+import app.skiin.R
+import app.skiin.community.CommunityRepo
+import app.skiin.community.CommunityState
+import app.skiin.community.ItemQueue
+import app.skiin.core.planner.Area
+import app.skiin.core.planner.Areas
+import app.skiin.core.planner.Budget
+import app.skiin.core.planner.CommunityPage
+import app.skiin.core.planner.ItemKind
+import app.skiin.core.planner.Lunch
+import app.skiin.core.planner.Plan
+import app.skiin.core.planner.PlanBuilder
+import app.skiin.core.planner.PlanShelf
+import app.skiin.core.planner.PlanText
+import app.skiin.core.planner.PlannerRules
+import app.skiin.core.planner.SavedPlan
+import app.skiin.core.planner.Trip
+import app.skiin.core.sitedoc.SiteDoc
+import app.skiin.core.sitedoc.SiteDocParser
+import app.skiin.map.MapFiles
+import app.skiin.packs.PackStore
+import app.skiin.sitelist.SitePick
+import app.skiin.sites.SiteText
+import app.skiin.sites.Sites
+import app.skiin.ui.AskDialog
+import app.skiin.ui.DialogText
+import app.skiin.ui.RowLine
+import app.skiin.ui.ShellState
+import app.skiin.ui.Txt
+import app.skiin.weather.rememberForecast
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+
+/** Where the planner's buttons lead; the shell decides the screens. */
+class PlannerExits(
+    val back: () -> Unit,
+    /** "החלף אתר" / "בחר אתר": the site list in its pick mode; the choice comes back through [SitePick]. */
+    val chooseSite: () -> Unit,
+    /** "לרשימה": the site page at its part "השכרת ציוד בזול". */
+    val rentList: (site: String) -> Unit,
+    /** "הוספת מידע" for the site, with [ItemKind] marked or none ("מסעדה"). */
+    val add: (site: String, kind: ItemKind?) -> Unit,
+)
+
+/** A [Trip] kept through the screens over it, as the planner's text format. */
+private val tripSaver = Saver<Trip, String>(save = { PlanText.write(SavedPlan(it)) }, restore = { PlanText.read(it)?.trip })
+
+/** The map of a site for the plan's areas: the doc, and its areas made once. */
+private class SiteMap(val doc: SiteDoc, val areas: List<Area>)
+
+/**
+ * "תכנון טיול" (spec 07). [site] is set when it was opened from a site's page ("האתר מוגדר. התאריכים ריקים");
+ * otherwise it opens on the plan edited last, or empty the first time.
+ *
+ * The plan is built on the phone from the approved items of the site (the copy kept, when there is no signal) and
+ * from its map when the map is on the phone; see [PlanBuilder] for why not on the server.
+ */
+@Composable
+fun PlannerRoute(site: String?, exits: PlannerExits) {
+    val context = LocalContext.current
+    var trip by rememberSaveable(stateSaver = tripSaver) { mutableStateOf(firstTrip(context, site)) }
+    // "לחיצה על אתר חוזרת ל'תכנון טיול' עם האתר שנבחר"
+    LaunchedEffect(Unit) {
+        SitePick.chosen?.let {
+            SitePick.chosen = null
+            trip = trip.withSite(it)
+        }
+    }
+    LaunchedEffect(trip) { withContext(Dispatchers.IO) { PlannerStore.keepDraft(context, SavedPlan(trip)) } }
+
+    val catalog by produceState(Sites.cached()) { if (value == null) value = withContext(Dispatchers.IO) { Sites.catalog(context) } }
+    val s = trip.site?.let { catalog?.site(it) }
+    var reload by remember { mutableIntStateOf(0) }
+    val community by produceState(CommunityState.LOADING, trip.site, reload) {
+        val id = trip.site ?: return@produceState
+        value = CommunityState.LOADING
+        value = withContext(Dispatchers.IO) {
+            ItemQueue.flush(context)
+            CommunityRepo.load(context, id)
+        }
+    }
+    val mapHere = remember(trip.site) { trip.site?.let { PackStore.onDevice(context, it) } ?: false }
+    val map by produceState<SiteMap?>(null, trip.site, mapHere) {
+        val id = trip.site
+        value = null
+        if (id == null || !mapHere) return@produceState
+        value = withContext(Dispatchers.Default) {
+            runCatching { MapFiles.docText(context, id)?.let { SiteDocParser.parse(it) }?.let { SiteMap(it, Areas.of(it)) } }.getOrNull()
+        }
+    }
+
+    // "שינוי בשלבים 1 עד 3 בונה את התוכנית מחדש אחרי 500 אלפיות שנייה בלי שינוי נוסף"; people change only the budget
+    var planned by rememberSaveable(stateSaver = tripSaver) { mutableStateOf(trip) }
+    var waiting by remember { mutableStateOf(false) }
+    LaunchedEffect(trip) {
+        if (trip.needsRebuild(planned)) {
+            waiting = true
+            delay(PlannerRules.REBUILD_QUIET_MS)
+        }
+        planned = trip
+        waiting = false
+    }
+    val page: CommunityPage? = community.page ?: if (community.loading) null else trip.site?.takeIf { community.problem == null }?.let { CommunityPage.empty(it) }
+    val plan: Plan? = remember(planned, page, map) {
+        if (!planned.ready || page == null) null
+        else map?.let { m -> PlanBuilder.build(planned, page, m.areas) { lat, lon -> m.doc.east(lon) to m.doc.north(lat) } }
+            ?: PlanBuilder.build(planned, page, emptyList(), null)
+    }
+    val budget = plan?.let { Budget.of(it, planned.copy(adults = trip.adults, children = trip.children)) }
+
+    var shelf by remember { mutableStateOf(emptyList<SavedPlan>()) }
+    LaunchedEffect(Unit) { shelf = withContext(Dispatchers.IO) { PlannerStore.saved(context) } }
+    val savedSame = shelf.firstOrNull { it.trip.saveKey != null && it.trip.saveKey == trip.saveKey }
+    val news = savedSame != null && savedSame.rev.isNotEmpty() && community.problem == null && page != null && page.rev != savedSame.rev
+    var confirmDrop by remember { mutableStateOf<SavedPlan?>(null) }
+    var showMine by remember { mutableStateOf(false) }
+    val forecast = rememberForecast(trip.site)
+    val today = remember { LocalDate.now() }
+
+    val scope = rememberCoroutineScope()
+    fun doSave() {
+        val p = SavedPlan(trip, System.currentTimeMillis(), page?.rev ?: "")
+        scope.launch {
+            shelf = withContext(Dispatchers.IO) { PlannerStore.save(context, p) }
+            Toast.makeText(context, R.string.plan_saved, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    val name = s?.let { SiteText.title(it) } ?: ""
+    PlannerScreen(
+        PlannerView(
+            trip = trip,
+            where = s?.let { context.getString(R.string.plan_site_country, name, SiteText.country(it)).trimEnd(',', ' ') },
+            siteName = name,
+            plan = plan,
+            gear = page?.let { PlanBuilder.gear(it) },
+            building = waiting || (community.loading && trip.site != null),
+            budget = budget,
+            currency = page?.currency,
+            problem = community.problem,
+            noCommunity = community.page == null && !community.loading,
+            mapHere = mapHere,
+            forecast = forecast,
+            nowMs = System.currentTimeMillis(),
+            saved = PlanShelf.isSaved(shelf, trip),
+            news = news,
+            hasSaved = shelf.isNotEmpty(),
+        ),
+        PlannerActions(
+            back = exits.back,
+            chooseSite = exits.chooseSite,
+            pickFrom = { pickDate(context, trip.from ?: today, today, null) { trip = trip.withFrom(it, today) } },
+            pickTo = {
+                val from = trip.from ?: today
+                pickDate(context, trip.to ?: from, from, from.plusDays(PlannerRules.MAX_RANGE_DAYS - 1L)) { trip = trip.withTo(it, today) }
+            },
+            skiDays = { trip = trip.withSkiDays(it) },
+            adults = { trip = trip.withAdults(it) },
+            children = { trip = trip.withChildren(it) },
+            level = { trip = trip.copy(level = it) },
+            save = { confirmDrop = PlanShelf.wouldDrop(shelf, SavedPlan(trip)) ?: run { doSave(); null } },
+            // "שומר ופותח את חלון השיתוף": saved first, unless saving would need the question of the 10 plans
+            share = {
+                plan?.let {
+                    if (!PlanShelf.isSaved(shelf, trip) && PlanShelf.wouldDrop(shelf, SavedPlan(trip)) == null) doSave()
+                    share(context, it, name, budget, page?.currency)
+                }
+            },
+            add = { trip.site?.let { exits.add(it, null) } },
+            addRent = { trip.site?.let { exits.add(it, ItemKind.RENT) } },
+            rentList = { trip.site?.let(exits.rentList) },
+            retry = { reload++ },
+            // "עדכן תוכנית": the plan is built from the newest content already; saving again takes its version
+            update = { doSave() },
+            mine = { showMine = true },
+        ),
+    )
+    confirmDrop?.let { old ->
+        AskDialog(
+            stringResource(R.string.plan_full_title), stringResource(R.string.plan_full_ok), { confirmDrop = null; doSave() },
+            stringResource(R.string.plan_full_cancel), { confirmDrop = null },
+        ) { DialogText(stringResource(R.string.plan_full_body, label(old, catalog?.site(old.trip.site ?: "")?.let { SiteText.title(it) }))) }
+    }
+    if (showMine) AskDialog(stringResource(R.string.plan_mine), stringResource(R.string.plan_mine_close), { showMine = false }, null, { showMine = false }) {
+        if (shelf.isEmpty()) DialogText(stringResource(R.string.plan_mine_empty))
+        Column {
+            shelf.forEachIndexed { i, p ->
+                if (i > 0) RowLine()
+                Txt(
+                    label(p, catalog?.site(p.trip.site ?: "")?.let { SiteText.title(it) }), 15f,
+                    Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button) {
+                        showMine = false
+                        trip = p.trip
+                    }.padding(vertical = 12.dp),
+                    maxLines = 1,
+                )
+            }
+        }
+    }
+}
+
+/** The trip the screen opens with: the site of the page it came from, else the draft, else an empty one. */
+private fun firstTrip(ctx: Context, site: String?): Trip {
+    val draft = PlannerStore.draft(ctx)?.trip
+    if (site == null) return draft ?: Trip()
+    // the draft of the same site keeps its dates; another site starts with empty dates and the same people
+    if (draft?.site == site) return draft
+    return Trip(site = site, adults = draft?.adults ?: PlannerRules.ADULTS_DEFAULT, children = draft?.children ?: PlannerRules.CHILDREN_DEFAULT,
+        level = draft?.level ?: app.skiin.core.planner.Level.DEFAULT)
+}
+
+private val shortDate = DateTimeFormatter.ofPattern("dd.MM.yyyy")
+
+@Composable
+private fun label(p: SavedPlan, siteName: String?): String =
+    stringResource(R.string.plan_mine_row, siteName ?: p.trip.site ?: "", p.trip.from?.format(shortDate) ?: "")
+
+/** The system's date picker ("תאריכים נבחרים רק בבורר"), limited to [min]..[max]. */
+private fun pickDate(ctx: Context, at: LocalDate, min: LocalDate, max: LocalDate?, set: (LocalDate) -> Unit) {
+    val d = DatePickerDialog(ctx, { _, y, m, day -> set(LocalDate.of(y, m + 1, day)) }, at.year, at.monthValue - 1, at.dayOfMonth)
+    val zone = ZoneId.systemDefault()
+    d.datePicker.minDate = min.atStartOfDay(zone).toInstant().toEpochMilli()
+    max?.let { d.datePicker.maxDate = it.atStartOfDay(zone).toInstant().toEpochMilli() }
+    d.show()
+}
+
+/**
+ * "שתף את התוכנית": the Android share sheet with the plan in words (site, dates, people, days, budget). There is no
+ * plan page on the server yet, so no link; the text holds no position.
+ */
+private fun share(ctx: Context, plan: Plan, siteName: String, budget: Budget?, currency: String?) {
+    val t = plan.trip
+    val days = plan.days.joinToString("\n") { d ->
+        val lunch = (d.lunch as? Lunch.At)?.item?.name
+        val where = listOfNotNull(d.morning?.name, lunch, d.afternoon?.name).joinToString(" · ")
+        ctx.getString(R.string.plan_share_day, d.index, where.ifEmpty { "—" })
+    }
+    val total = budget?.total?.let { n ->
+        val num = java.text.NumberFormat.getIntegerInstance(java.util.Locale.US).format(n)
+        ctx.getString(R.string.plan_share_budget, if (currency == null) num else "$num $currency")
+    }
+    val range = "${t.from?.format(shortDate)}–${t.to?.format(shortDate)}"
+    val text = ctx.getString(
+        R.string.plan_share_text, siteName, range, t.skiDays.toString(), t.adults.toString(), t.children.toString(),
+        listOfNotNull(days, total).joinToString("\n"),
+    )
+    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
+    ctx.startActivity(Intent.createChooser(send, ctx.getString(R.string.plan_share_chooser)))
+}

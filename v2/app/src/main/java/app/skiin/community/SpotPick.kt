@@ -1,0 +1,87 @@
+package app.skiin.community
+
+import android.content.Context
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import app.skiin.R
+import app.skiin.core.planner.MapSpot
+import app.skiin.core.planner.MapSpots
+import app.skiin.core.planner.SpotKind
+import app.skiin.core.planner.foldName
+import app.skiin.core.sitedoc.SiteDocParser
+import app.skiin.map.MapFiles
+import app.skiin.ui.Card
+import app.skiin.ui.Ink
+import app.skiin.ui.RowLine
+import app.skiin.ui.SkiInTheme
+import app.skiin.ui.TextInput
+import app.skiin.ui.TextLink
+import app.skiin.ui.Txt
+
+/**
+ * The hook for the map's "בחירת נקודה" mode (spec 07, "איפה על ההר"), the same way as SitePick: when the map can
+ * pick a point, it sets [chosen] (lat, lon) for the form's site and goes back; the form takes it when it is shown
+ * again and names it by [MapSpots.nearest]. Until the map has that mode the form picks from [SpotPickDialog].
+ */
+object PointPick {
+    @Volatile
+    var chosen: Pair<Double, Double>? = null
+}
+
+/** The named spots of a site's map on the phone; empty without the map or when it cannot be read. Blocking. */
+internal fun spotsOf(ctx: Context, site: String): List<MapSpot> = runCatching {
+    MapFiles.docText(ctx, site)?.let { MapSpots.of(SiteDocParser.parse(it)) }
+}.getOrNull().orEmpty()
+
+/** A spot as the list and the form's button name it. */
+@Composable
+internal fun spotLabel(s: MapSpot): String = when (s.kind) {
+    SpotKind.LIFT_BOTTOM -> stringResource(R.string.spot_lift_bottom, s.name)
+    SpotKind.LIFT_TOP -> stringResource(R.string.spot_lift_top, s.name)
+    SpotKind.RUN -> stringResource(R.string.spot_run, s.name)
+    SpotKind.PLACE -> stringResource(R.string.spot_place, s.name)
+}
+
+/** The list of the map's named spots with a search over their names. */
+@Composable
+internal fun SpotPickDialog(spots: List<MapSpot>, pick: (MapSpot) -> Unit, close: () -> Unit) {
+    var q by remember { mutableStateOf("") }
+    Dialog(onDismissRequest = close) {
+        SkiInTheme {
+            Card(Modifier.fillMaxWidth(), radius = 26.dp, bg = Ink.SurfaceHi, line = Ink.LineHi, pad = PaddingValues(16.dp), gap = 10.dp) {
+                Txt(stringResource(R.string.spot_title), 20f, weight = 800)
+                TextInput(q, { q = it }, stringResource(R.string.spot_search), maxLength = 40)
+                val f = foldName(q)
+                val shown = if (f.isEmpty()) spots else spots.filter { foldName(it.name).contains(f) }
+                Column(Modifier.fillMaxWidth().heightIn(max = 380.dp).verticalScroll(rememberScrollState())) {
+                    if (shown.isEmpty()) Txt(stringResource(R.string.spot_none), 14f, Modifier.padding(12.dp), color = Ink.Dim)
+                    shown.forEachIndexed { i, s ->
+                        if (i > 0) RowLine()
+                        Txt(
+                            spotLabel(s), 15f,
+                            Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button) { pick(s) }.padding(horizontal = 8.dp, vertical = 13.dp),
+                            maxLines = 1,
+                        )
+                    }
+                }
+                TextLink(stringResource(R.string.plan_mine_close), close, color = Ink.Dim)
+            }
+        }
+    }
+}

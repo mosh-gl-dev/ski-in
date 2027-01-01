@@ -17,6 +17,7 @@ INVITE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'   # 6 characters, nothing t
 NAME_MIN, NAME_MAX = 2, 16
 GROUP_NAME_MIN, GROUP_NAME_MAX = 2, 24
 AVATAR_VALUES = 9
+AVATAR_VALUES_MAX = 16          # room for rows added later (a snowboard, spec 05): older phones read the first 9
 VOICE_MAX_MS = 30_000
 VOICE_KEEP_MS = 24 * 3600_000
 FLOOR_MS = 35_000
@@ -89,6 +90,7 @@ class Store:
         self.db = sqlite3.connect(path, check_same_thread=False, isolation_level=None)
         self.db.execute('PRAGMA journal_mode=WAL')
         self.db.executescript(SCHEMA)
+        self._add_column('accounts', 'avatar_t', 'INTEGER')   # when the phone saved the avatar (spec 05: later wins)
         self.lock = threading.RLock()
         self.cat = catalog
         self.clock = clock
@@ -96,6 +98,13 @@ class Store:
         # steps before a proposal is stored: (account, site, batch, weight) -> the batch left to store, or None for
         # nothing (skiin/mapfacts.py takes out "סגור עכשיו" / "פתוח עכשיו": they are answers, not proposals)
         self.proposal_hooks = []
+        # steps of an account's deletion, inside its transaction: (account) -> None (skiin/community.py: the items)
+        self.delete_hooks = []
+
+    def _add_column(self, table, column, kind):
+        """A column added after the first release: older files get it on start, new ones too."""
+        if column not in [r[1] for r in self.db.execute(f'PRAGMA table_info({table})')]:
+            self.db.execute(f'ALTER TABLE {table} ADD COLUMN {column} {kind}')
 
     def q(self, sql, *a):
         with self.lock:
@@ -124,21 +133,35 @@ class Store:
         return r[0]
 
     def me(self, aid):
-        r = self.one('SELECT name, avatar, hidden, walkie, removed_from FROM accounts WHERE id=?', aid)
+        r = self.one('SELECT name, avatar, hidden, walkie, removed_from, avatar_t FROM accounts WHERE id=?', aid)
         g = self.group_of(aid)
         return {'account': aid, 'name': r[0], 'avatar': json.loads(r[1]) if r[1] else None, 'hidden': bool(r[2]),
-                'walkie': bool(r[3]), 'group': g, 'removed_from': r[4]}
+                'walkie': bool(r[3]), 'group': g, 'removed_from': r[4], 'avatar_t': r[5]}
 
-    def set_profile(self, aid, name=None, avatar=None, walkie=None):
+    def set_profile(self, aid, name=None, avatar=None, walkie=None, avatar_t=None):
+        """Returns None, or {avatar, avatar_t} when the avatar sent is older than the one kept (spec 05: the later
+        save wins), which is then left as it is and given back for the phone to take."""
+        if avatar is not None:
+            if not (isinstance(avatar, list) and AVATAR_VALUES <= len(avatar) <= AVATAR_VALUES_MAX
+                    and all(isinstance(v, int) and not isinstance(v, bool) and 0 <= v < 64 for v in avatar)):
+                raise Err(400, 'bad_avatar')
+            if avatar_t is not None and (not isinstance(avatar_t, int) or isinstance(avatar_t, bool) or avatar_t < 0):
+                raise Err(400, 'bad_avatar')
         if name is not None:
             self.q('UPDATE accounts SET name=? WHERE id=?', clean_name(name, NAME_MIN, NAME_MAX), aid)
+        newer = None
         if avatar is not None:
-            if not (isinstance(avatar, list) and len(avatar) == AVATAR_VALUES
-                    and all(isinstance(v, int) and 0 <= v < 64 for v in avatar)):
-                raise Err(400, 'bad_avatar')
-            self.q('UPDATE accounts SET avatar=? WHERE id=?', json.dumps(avatar), aid)
+            # a phone clock ahead of the server's must not win for ever: no save is later than now
+            t = min(avatar_t, self.clock()) if avatar_t is not None else self.clock()
+            with self.lock:
+                kept = self.one('SELECT avatar, avatar_t FROM accounts WHERE id=?', aid)
+                if kept and kept[0] and kept[1] is not None and kept[1] > t:
+                    newer = {'avatar': json.loads(kept[0]), 'avatar_t': kept[1]}
+                else:
+                    self.q('UPDATE accounts SET avatar=?, avatar_t=? WHERE id=?', json.dumps(avatar), t, aid)
         if walkie is not None:
             self.q('UPDATE accounts SET walkie=? WHERE id=?', 1 if walkie else 0, aid)
+        return newer
 
     def set_push(self, aid, token, kinds):
         """token None: only the kinds change, the stored push address stays."""
@@ -159,6 +182,8 @@ class Store:
                         'DELETE FROM partner_points WHERE account=?',
                         'DELETE FROM accounts WHERE id=?'):
                 self.db.execute(sql, (aid,))
+            for hook in self.delete_hooks:
+                hook(aid)
         return g
 
     # ------------------------------------------------------------------ groups

@@ -28,6 +28,32 @@ object GlobeOpen {
     }
 
     /**
+     * "פתיחה, משתמש בלי ימי גלישה שבחר מדינה בשאלה 'איפה אתה גולש בעיקר': ממורכז על המדינה הראשונה שבחר": the
+     * middle of the sites of country [cc] (their mean direction from the centre of the Earth) and far enough to
+     * see them all, with the margin of a last site's country. Null when the catalogue has no site there.
+     */
+    fun country(sites: List<Site>, cc: String, aspectHOverW: Double): DoubleArray? {
+        val own = sites.filter { it.countries.firstOrNull() == cc }
+        if (own.isEmpty()) return null
+        var x = 0.0
+        var y = 0.0
+        var z = 0.0
+        for (s in own) {
+            val la = Math.toRadians(s.lat)
+            val lo = Math.toRadians(s.lon)
+            x += cos(la) * cos(lo); y += cos(la) * sin(lo); z += sin(la)
+        }
+        val len = sqrt(x * x + y * y + z * z)
+        if (len < 1e-9) return null
+        val lat = Math.toDegrees(asin((z / len).coerceIn(-1.0, 1.0)))
+        val lon = Math.toDegrees(kotlin.math.atan2(y, x))
+        var reach = 0.0
+        for (s in own) reach = maxOf(reach, angleDeg(lat, lon, s.lat, s.lon))
+        val zoom = fitZoom(reach * GlobeRules.COUNTRY_MARGIN, aspectHOverW)
+        return doubleArrayOf(lat.coerceIn(-GlobeRules.MAX_LAT, GlobeRules.MAX_LAT), GlobeCamera.wrap(lon), zoom)
+    }
+
+    /**
      * The zoom at which every place within [angularRadiusDeg] of the middle of the screen is on the screen,
      * across its narrower side; 1..[GlobeRules.MAX_ZOOM]. A place on the cap's edge is seen sin(a) / (DIST - cos(a))
      * off the middle, in lens tangents; past the horizon the ball's own outline is what has to fit.

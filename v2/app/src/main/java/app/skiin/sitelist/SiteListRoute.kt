@@ -31,8 +31,8 @@ import java.text.Collator
 import java.util.Locale
 
 /**
- * The site picked in "מצב בחירה", for "תכנון טיול" to take when it is shown again. The planner is not built yet:
- * this is where it will read the choice ("לחיצה על אתר חוזרת ל'תכנון טיול' עם האתר שנבחר") and set it back to null.
+ * The site picked in "מצב בחירה", for "תכנון טיול" to take when it is shown again: the planner reads the choice
+ * ("לחיצה על אתר חוזרת ל'תכנון טיול' עם האתר שנבחר") and sets it back to null (planner/PlannerRoute.kt).
  */
 object SitePick {
     @Volatile

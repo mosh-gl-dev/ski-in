@@ -40,6 +40,7 @@ import app.skiin.ui.RowGroup
 import app.skiin.ui.RowLine
 import app.skiin.ui.SwitchRow
 import app.skiin.ui.Tag
+import app.skiin.ui.TextLink
 import app.skiin.ui.TopBar
 import app.skiin.ui.Txt
 
@@ -73,6 +74,12 @@ data class SettingsFacts(
     val partner: Boolean = false,
     val hasSkiDays: Boolean = false,
     val version: String = "",
+    /** "יחידות" is "רגל ומייל לשעה". */
+    val imperial: Boolean = false,
+    /** The line under "גיבוי אוטומטי": "גובה לאחרונה: ...", or "הגיבוי כבוי ...". */
+    val backupStatus: String = "",
+    /** "N ימים עוד לא גובו. התחבר ל-Wi-Fi", shown in the warning colour with "גבה עכשיו בסלולר"; null when all is well. */
+    val backupWarn: String? = null,
 )
 
 /** What the settings screen can ask the shell to do. */
@@ -93,6 +100,10 @@ class SettingsActions(
     val export: () -> Unit = {},
     val import: () -> Unit = {},
     val sync: () -> Unit = {},
+    /** "גבה עכשיו בסלולר". */
+    val backupCell: () -> Unit = {},
+    /** "כיבוי הגיבוי" answered: "מחק מהשרת" (true) or "השאר"; the switch is off in both. */
+    val backupOff: (deleteServer: Boolean) -> Unit = {},
     val partner: () -> Unit = {},
     val about: () -> Unit = {},
     val privacy: () -> Unit = {},
@@ -109,6 +120,7 @@ fun SettingsScreen(v: SettingsValues, f: SettingsFacts, act: SettingsActions) {
     var askFull by rememberSaveable { mutableStateOf(false) }
     var askSelfOpen by rememberSaveable { mutableStateOf(false) }
     var showWho by rememberSaveable { mutableStateOf(false) }
+    var askBackupOff by rememberSaveable { mutableStateOf(false) }
     val km = Rules.RECORDING_RANGE_KM
 
     Page(gap = 20.dp) {
@@ -176,7 +188,7 @@ fun SettingsScreen(v: SettingsValues, f: SettingsFacts, act: SettingsActions) {
                 sub = stringResource(R.string.settings_nav_voice_sub),
             )
             RowLine()
-            LinkRow(stringResource(R.string.set_units), act.units, value = stringResource(R.string.set_units_metric))
+            LinkRow(stringResource(R.string.set_units), act.units, value = stringResource(if (f.imperial) R.string.units_imperial else R.string.set_units_metric))
             RowLine()
             LinkRow(stringResource(R.string.set_notifications), act.notifications)
         }
@@ -188,7 +200,20 @@ fun SettingsScreen(v: SettingsValues, f: SettingsFacts, act: SettingsActions) {
             RowLine()
             LinkRow(stringResource(R.string.set_account), act.account)
             RowLine()
-            SwitchRow(stringResource(R.string.set_backup), v.autoBackup, { act.change(v.copy(autoBackup = it)) })
+            SwitchRow(
+                stringResource(R.string.set_backup), v.autoBackup,
+                // switching off asks what to do with the backup already on the server (spec 11)
+                { if (it) act.change(v.copy(autoBackup = true)) else askBackupOff = true },
+                sub = f.backupStatus.ifEmpty { null },
+                below = {
+                    if (v.autoBackup && f.backupWarn != null) {
+                        Txt(f.backupWarn, 12.5f, color = Ink.Warn, weight = 700, line = 18f)
+                        TextLink(stringResource(R.string.tr_backup_cell), act.backupCell)
+                    }
+                    // no recovery method can be set yet, so the hint stands while the backup is on
+                    if (v.autoBackup) TextLink(stringResource(R.string.tr_add_recovery), act.account, color = Ink.Dim)
+                },
+            )
             RowLine()
             LinkRow(stringResource(R.string.set_restore), act.restore)
             RowLine()
@@ -243,6 +268,21 @@ fun SettingsScreen(v: SettingsValues, f: SettingsFacts, act: SettingsActions) {
             },
             stringResource(R.string.cancel), { askSelfOpen = false },
         ) { DialogText(stringResource(R.string.set_self_open_ask)) }
+    }
+    if (askBackupOff) {
+        AskDialog(
+            stringResource(R.string.set_backup), stringResource(R.string.acc_delete_server),
+            {
+                askBackupOff = false
+                act.backupOff(true)
+            },
+            stringResource(R.string.tr_keep),
+            {
+                askBackupOff = false
+                act.backupOff(false)
+            },
+            onOutside = { askBackupOff = false },
+        ) { DialogText(stringResource(R.string.tr_backup_off_ask)) }
     }
     if (showWho) {
         AskDialog(stringResource(R.string.set_who), stringResource(R.string.close), { showWho = false }, null, { showWho = false }) {

@@ -1,0 +1,81 @@
+package app.skiin.account
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import app.skiin.R
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+/** "החשבון שלי" with the server behind it, asked again every time the screen opens. */
+@Composable
+fun AccountRoute(onBack: () -> Unit, onAvatar: () -> Unit, onSoon: (Int) -> Unit, onDelete: () -> Unit) {
+    val ctx = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var facts by remember { mutableStateOf(AccountFacts()) }
+    var tick by remember { mutableStateOf(0) }
+    LaunchedEffect(tick) {
+        facts = withContext(Dispatchers.IO) {
+            try {
+                val i = AccountData.info(ctx)
+                facts.copy(loaded = true, offline = false, name = i.name, backupDays = i.backupDays)
+            } catch (_: Exception) {
+                facts.copy(loaded = false, offline = true)
+            }
+        }
+    }
+    AccountScreen(
+        facts,
+        AccountActions(
+            back = onBack,
+            avatar = onAvatar,
+            stored = {
+                scope.launch {
+                    val s = withContext(Dispatchers.IO) { runCatching { AccountData.stored(ctx) }.getOrNull() }
+                    facts = if (s == null) facts.copy(offline = true) else facts.copy(stored = s)
+                }
+            },
+            closeStored = { facts = facts.copy(stored = null) },
+            recovery = { onSoon(R.string.acc_recovery) },
+            toNew = { onSoon(R.string.acc_to_new) },
+            fromOld = { onSoon(R.string.acc_from_old) },
+            deleteBackup = {
+                scope.launch {
+                    val ok = withContext(Dispatchers.IO) { runCatching { AccountData.deleteBackup(ctx) }.isSuccess }
+                    if (ok) facts = facts.copy(backupDays = 0) else tick++
+                }
+            },
+            deleteAccount = onDelete,
+        ),
+    )
+}
+
+/**
+ * The confirmation of "מחיקת החשבון והנתונים". [onDone] runs after the phone was emptied: the app starts again at
+ * "מה האפליקציה עושה", as after a new install.
+ */
+@Composable
+fun AccountDeleteRoute(onExport: () -> Unit, onDone: () -> Unit, onCancel: () -> Unit) {
+    val ctx = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var working by remember { mutableStateOf(false) }
+    AccountDeleteScreen(
+        working, onExport,
+        onDelete = {
+            if (!working) {
+                working = true
+                scope.launch {
+                    withContext(Dispatchers.IO) { AccountData.deleteAccount(ctx) }
+                    onDone()
+                }
+            }
+        },
+        onCancel = onCancel,
+    )
+}

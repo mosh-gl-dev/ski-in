@@ -101,7 +101,9 @@ fun NavPlanRoute(state: ShellState) {
     // spec 04: the options change within 60 s of a run or lift closing (the site channel brings the closure)
     val siteUi by app.skiin.site.SiteChannel.ui.collectAsStateWithLifecycle()
     val closed = remember(site, siteUi) { site?.planner?.closures() ?: emptySet() }
-    val planned by produceState<Pair<Long, Plan?>?>(null, site, from, to, level, closed) {
+    // the lifts' closing times come with the same state (decision 135); the same object while they do not change
+    val hours = remember(site, siteUi) { site?.let { app.skiin.site.SiteChannel.closingHours(it.doc) } }
+    val planned by produceState<Pair<Long, Plan?>?>(null, site, from, to, level, closed, hours) {
         value = null
         value = now to if (site == null || from == null || to == null) null else withContext(Dispatchers.Default) { site.planner.plan(from, to, level, now) }
     }

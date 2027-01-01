@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The map downloads by country (spec 11, "מפות ואחסון" and "איפה אתה גולש בעיקר"; spec 10, rule 11).
+     Sizes and percents come in already wrapped in a left-to-right isolate (packs/PackText.kt). -->
+<resources>
+    <!-- the one download question of the whole app (rule 11) -->
+    <string name="pack_ask_title">להוריד את המפה של %1$s?</string>
+    <!-- sites in the pack · size -->
+    <string name="pack_ask_body">%1$s · %2$s</string>
+    <string name="pack_ask_note">המפה נשמרת בטלפון ועובדת גם בלי קליטה</string>
+    <string name="pack_ask_download">הורד</string>
+    <string name="pack_ask_later">לא עכשיו</string>
+    <!-- the second question on mobile data (rule 11); the title is not in the spec -->
+    <string name="pack_cell_title">הורדה ברשת סלולרית</string>
+    <string name="pack_cell_body">ההורדה תשתמש ב-%1$s מהחבילה הסלולרית. להוריד עכשיו?</string>
+    <string name="pack_cell_now">הורד עכשיו</string>
+    <string name="pack_cell_wait">חכה ל-Wi-Fi</string>
+    <string name="pack_offline">אין קליטה. אפשר להוריד את המפה כשתחזור קליטה. ההקלטה ממשיכה</string>
+    <!-- the title of the dialogs that only say why nothing downloads (not in the spec) -->
+    <string name="pack_cannot_title">אי אפשר להוריד עכשיו</string>
+    <string name="pack_no_space">אין מספיק מקום במכשיר. חסרים %1$s</string>
+    <string name="pack_not_ready">המפה של האתר הזה עוד לא מוכנה</string>
+    <string name="pack_ok">הבנתי</string>
+    <plurals name="pack_sites">
+        <item quantity="one">אתר אחד</item>
+        <item quantity="two">%1$d אתרים</item>
+        <item quantity="many">%1$d אתרים</item>
+        <item quantity="other">%1$d אתרים</item>
+    </plurals>
+
+    <!-- "מפות ואחסון" -->
+    <string name="pack_title">מפות ואחסון</string>
+    <string name="pack_summary">המפות תופסות %1$s · פנויים במכשיר %2$s</string>
+    <string name="pack_on_phone">במכשיר</string>
+    <string name="pack_available">אפשר להוריד</string>
+    <string name="pack_none">עוד לא הורדו מפות. בחר מדינה מהרשימה למטה</string>
+    <!-- a downloaded country: size · "עודכן" and the date -->
+    <string name="pack_row_done">%1$s · עודכן %2$s</string>
+    <string name="pack_update_tag">יש עדכון · %1$s</string>
+    <string name="pack_update">עדכן</string>
+    <string name="pack_download">הורד</string>
+    <string name="pack_pause">השהה</string>
+    <string name="pack_resume">המשך</string>
+    <string name="pack_downloading">מוריד · %1$s</string>
+    <string name="pack_waiting_wifi">ממתין ל-Wi-Fi</string>
+    <string name="pack_on_cellular">הורד בסלולר</string>
+    <string name="pack_stopped">ההורדה נעצרה ב-%1$s</string>
+    <string name="pack_paused">מושהה ב-%1$s</string>
+    <string name="pack_failed">ההורדה לא הצליחה</string>
+    <string name="pack_retry">נסה שוב</string>
+    <!-- a third download waits for one of the two that run (not in the spec) -->
+    <string name="pack_queued">ממתין בתור</string>
+    <string name="pack_delete">מחק</string>
+    <string name="pack_cancel">ביטול</string>
+    <!-- title and body together are the spec's sentence: "למחוק את מפת [מדינה]? [X] MB יתפנו. ימי הגלישה שלך נשארים" -->
+    <string name="pack_delete_title">למחוק את מפת %1$s?</string>
+    <string name="pack_delete_body">%1$s יתפנו. ימי הגלישה שלך נשארים</string>
+    <string name="pack_delete_trip">אתה באמצע חופשה ב%1$s. בלי המפה לא יהיו מפת ההר והניווט, אבל ההקלטה תמשיך</string>
+    <!-- the group of the switch and of "איפה אתה גולש בעיקר" (not in the spec) -->
+    <string name="pack_settings_group">הגדרות הורדה</string>
+    <string name="pack_auto">עדכון מפות אוטומטי</string>
+    <string name="pack_auto_sub">חבילות שלמות, ב-Wi-Fi בלבד. תיקונים קטנים יורדים תמיד</string>
+    <!-- the row that opens "איפה אתה גולש בעיקר" again (not in the spec: the spec has it in the first run only) -->
+    <string name="pack_main_row">איפה אתה גולש בעיקר</string>
+    <string name="pack_main_none">לא נבחר</string>
+    <!-- a country of "איפה אתה גולש בעיקר" in the list to download -->
+    <string name="pack_main_tag">גולש כאן</string>
+
+    <!-- the notifications (rule 8) -->
+    <string name="pack_note_channel">התקדמות הורדת מפה</string>
+    <string name="pack_note_progress">מוריד את המפה של %1$s · &#x2066;%2$d%%&#x2069;</string>
+    <string name="pack_note_done">המפה של %1$s ירדה</string>
+
+    <!-- "איפה אתה גולש בעיקר" (spec 11), the fourth step of the first run -->
+    <string name="pack_main_title">איפה אתה גולש בעיקר?</string>
+    <string name="pack_main_sub">נוריד את מפות המדינות שבחרת, כדי שהמפה תהיה מוכנה על ההר גם בלי קליטה</string>
+    <!-- a country row: sites · size -->
+    <string name="pack_main_row_sub">%1$s · %2$s</string>
+    <string name="pack_main_here">אתה נמצא כאן עכשיו</string>
+    <plurals name="pack_main_summary">
+        <item quantity="one">נבחרה מדינה אחת · %2$s</item>
+        <item quantity="two">נבחרו %1$d מדינות · %2$s</item>
+        <item quantity="many">נבחרו %1$d מדינות · %2$s</item>
+        <item quantity="other">נבחרו %1$d מדינות · %2$s</item>
+    </plurals>
+    <string name="pack_main_wifi">ההורדה תתחיל ב-Wi-Fi</string>
+    <string name="pack_main_go">הורד והמשך</string>
+    <string name="pack_main_cellular">הורד עכשיו גם בסלולר</string>
+    <string name="pack_main_later">אבחר אחר כך</string>
+    <!-- opened again from "מפות ואחסון" -->
+    <string name="pack_main_save">שמור והורד</string>
+    <string name="pack_main_save_only">שמור בלי להוריד</string>
+    <!-- the server's list could not be read and none is kept (not in the spec) -->
+    <string name="pack_main_no_list">רשימת המדינות תופיע כשתחזור קליטה</string>
+    <string name="pack_check">סימון %1$s</string>
+
+    <!-- the download question waits for the server's sizes (not in the spec) -->
+    <string name="pack_loading">בודק את גודל ההורדה</string>
+    <!-- the settings row "מפות שהורדו": the countries and their size, as the summary of "מפות ואחסון" -->
+    <string name="pack_settings_one">%1$s · %2$s</string>
+    <plurals name="pack_settings_many">
+        <item quantity="one">מדינה אחת · %2$s</item>
+        <item quantity="two">%1$d מדינות · %2$s</item>
+        <item quantity="many">%1$d מדינות · %2$s</item>
+        <item quantity="other">%1$d מדינות · %2$s</item>
+    </plurals>
+</resources>

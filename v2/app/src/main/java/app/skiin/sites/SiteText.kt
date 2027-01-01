@@ -43,6 +43,18 @@ object SiteText {
         else -> metres(top)
     }
 
+    /**
+     * [altitudes] as a Hebrew screen shows it: inside a left-to-right isolate, or the RTL paragraph turns
+     * "1,349–2,868" round and it reads top first. The range itself stays "low–high".
+     */
+    fun altitudesShown(low: Int, top: Int): String? = altitudes(low, top)?.let { ltr(it) }
+
+    /**
+     * [s] wrapped in a left-to-right isolate (U+2066 ... U+2069): numbers, ranges and units keep their order inside
+     * Hebrew text and do not pull the words around them.
+     */
+    fun ltr(s: String): String = "\u2066$s\u2069"
+
     private val HEBREW = Locale("he")
 
     private fun name(cc: String, lang: Locale): String = try {

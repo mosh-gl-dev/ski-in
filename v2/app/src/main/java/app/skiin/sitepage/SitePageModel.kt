@@ -1,36 +1,40 @@
 package app.skiin.sitepage
 
 import app.skiin.R
+import app.skiin.core.planner.CommunityPage
+import app.skiin.core.planner.ItemKind
 import app.skiin.core.sites.SiteListRules
 import kotlin.math.min
 
 /** The four parts of what skiers added, in the spec's fixed order (spec 07, "מצבים ותנאים", "רגיל"). */
-enum class SiteSectionKind(val title: Int, val topic: Int) {
-    Food(R.string.site_page_food, R.string.site_page_food_topic),
-    Rent(R.string.site_page_rent, R.string.site_page_rent_topic),
-    Tips(R.string.site_page_tips, R.string.site_page_tips_topic),
-    Parking(R.string.site_page_parking, R.string.site_page_parking_topic);
-
-    /**
-     * The kind "הוספת מידע" opens with: "חניה והגעה" has no kind of its own there yet, so it opens "טיפ" ("עד
-     * שיוחלט על סוג נפרד", spec 07, line 153).
-     */
-    val addKind: SiteSectionKind get() = if (this == Parking) Tips else this
+enum class SiteSectionKind(val title: Int, val topic: Int, val item: ItemKind) {
+    Food(R.string.site_page_food, R.string.site_page_food_topic, ItemKind.FOOD),
+    Rent(R.string.site_page_rent, R.string.site_page_rent_topic, ItemKind.RENT),
+    Tips(R.string.site_page_tips, R.string.site_page_tips_topic, ItemKind.TIP),
+    // spec 07 recommends a sixth kind "חניה והגעה" (line 153: "עד שיוחלט על סוג נפרד"); the server has it, so the
+    // part opens its own kind rather than "טיפ"
+    Parking(R.string.site_page_parking, R.string.site_page_parking_topic, ItemKind.PARKING),
 }
 
-/** One approved item of a part: its name, its price as approved (local currency, may be missing), a note, the credit. */
-class SiteItem(val name: String, val price: String?, val note: String, val by: String, val female: Boolean)
-
 /**
- * What skiers added to a site, by part. The server has no endpoint for it yet, so today every part is empty and the
- * page shows the spec's empty state; the endpoint, the 30-day copy and the loading, offline and error states of
- * spec 07 come with it.
+ * One item of a part: its name, its price as approved (local currency, may be missing), a note, the credit; [pending]
+ * for my own item still "בבדיקה" (shown only to me, first in its part).
  */
+class SiteItem(val name: String, val price: String?, val note: String, val by: String, val female: Boolean, val pending: Boolean = false)
+
+/** What skiers added to a site, by part (from community/CommunityRepo.kt). */
 class SiteCommunity(val parts: Map<SiteSectionKind, List<SiteItem>>) {
     fun of(kind: SiteSectionKind): List<SiteItem> = parts[kind] ?: emptyList()
 
     companion object {
         val EMPTY = SiteCommunity(emptyMap())
+
+        /** The server's page by part, my pending items first; [price] writes an item's price in the site's money. */
+        fun of(page: CommunityPage, price: (Int) -> String): SiteCommunity = SiteCommunity(
+            SiteSectionKind.entries.associateWith { k ->
+                page.of(k.item).map { SiteItem(it.name, it.price?.let(price), it.detail, it.by, it.female, it.pending) }
+            },
+        )
     }
 }
 

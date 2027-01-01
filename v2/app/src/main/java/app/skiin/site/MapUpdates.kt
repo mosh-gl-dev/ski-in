@@ -6,6 +6,7 @@ import app.skiin.core.sitedoc.ops.DocJson
 import app.skiin.core.sitedoc.ops.DocOps
 import app.skiin.core.sitedoc.ops.HeightsGrid
 import app.skiin.core.sitedoc.ops.JMap
+import app.skiin.map.MapFiles
 import app.skiin.net.Api
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -46,13 +47,19 @@ object MapUpdates {
     /** The JSON the map is drawn from when an update is kept, else null. Blocking. */
     fun shownText(ctx: Context, site: String): String? {
         val f = file(ctx, site)
-        if (!f.isFile) return null
+        if (!f.isFile || !keptCounts(ctx, site)) return null
         return try {
             MapUpdate.shownText(DocJson.parseObj(f.readText(Charsets.UTF_8)))
         } catch (e: Exception) {
             null
         }
     }
+
+    /**
+     * The kept update is at least as new as the downloaded pack of the site. A pack that came later (a newer
+     * published version, packed by the server) wins over an older kept update. Blocking.
+     */
+    private fun keptCounts(ctx: Context, site: String): Boolean = storedVersion(ctx, site) >= MapFiles.packVersion(ctx, site)
 
     /** Asks whether a new map version is out. [opening]: the map was just opened; else only when 24 h passed. */
     fun check(ctx: Context, site: String, opening: Boolean) {
@@ -109,20 +116,23 @@ object MapUpdates {
     }
 
     /**
-     * The raw document updates apply to, and its version: the kept update, else the map shipped in the app. The
+     * The raw document updates apply to, and its version: the kept update, else the pack or the map shipped in the app. The
      * version is always the one of the document returned: a kept file that cannot be read falls back to the shipped
      * map with the shipped map's version, so changes are never laid on a document they do not follow.
      */
     private fun base(ctx: Context, site: String): Pair<JMap, Int>? {
         val f = file(ctx, site)
-        if (f.isFile) try {
+        if (f.isFile && keptCounts(ctx, site)) try {
             val doc = DocJson.parseObj(f.readText(Charsets.UTF_8))
             val v = storedVersion(ctx, site).takeIf { it > 0 } ?: (doc["rev"] as? Number)?.toInt()
             if (v != null && v > 0) return doc to v
         } catch (_: Exception) {
         }
-        val doc = asset(ctx, "maps/$site.doc.json")?.let { runCatching { DocJson.parseObj(it) }.getOrNull() } ?: return null
-        return doc to ((doc["rev"] as? Number)?.toInt()?.takeIf { it > 0 } ?: 1)
+        // the map as it came to the phone: a downloaded pack, else the one shipped in the app. A pack is the version its
+        // meta names (it may be a published one whose doc keeps its old rev); the shipped doc is version 1 (README)
+        val doc = MapFiles.docText(ctx, site)?.let { runCatching { DocJson.parseObj(it) }.getOrNull() } ?: return null
+        val v = MapFiles.packVersion(ctx, site).takeIf { it > 0 } ?: (doc["rev"] as? Number)?.toInt()?.takeIf { it > 0 } ?: 1
+        return doc to v
     }
 
     private fun run(ctx: Context, site: String) {
@@ -135,7 +145,7 @@ object MapUpdates {
                 is MapAnswer.Full -> UpdatedDoc(MapUpdate.full(answer.doc, answer.version), answer.version, (answer.version - have).takeIf { it > 0 })
                 is MapAnswer.Changes -> try {
                     val ops = engine ?: MapUpdate.engine { asset(ctx, it) }?.also { engine = it } ?: throw IllegalStateException("no edit rules")
-                    val h = asset(ctx, "maps/$site.heights.json")?.let { runCatching { HeightsGrid.parse(it) }.getOrNull() }
+                    val h = MapFiles.heightsText(ctx, site)?.let { runCatching { HeightsGrid.parse(it) }.getOrNull() }
                     UpdatedDoc(MapUpdate.apply(ops, base, answer.changes, answer.version, h), answer.version, answer.count)
                 } catch (e: Exception) {
                     // a change that does not apply here: the whole map instead (version 0 is unknown to the server)

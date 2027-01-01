@@ -3,6 +3,7 @@ package app.skiin.map
 import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -14,7 +15,10 @@ import app.skiin.core.sitedoc.SiteDoc
 import app.skiin.core.sitedoc.SiteDocError
 import app.skiin.core.sitedoc.SiteDocParser
 import app.skiin.map.edit.EditFold
+import app.skiin.packs.PackStore
 import app.skiin.site.MapUpdates
+import app.skiin.site.SiteChannel
+import app.skiin.site.SiteClock
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -30,7 +34,8 @@ class LoadedMap(
 )
 
 /**
- * Where maps come from. The app ships a map per site; a file with the same name in the phone's
+ * Where maps come from. The app ships a map per site, and a country download brings more (MapFiles); a file with the
+ * same name in the phone's
  * `maps` folder replaces it, and is read again whenever it changes. That is the quick edit loop:
  * change the JSON on the PC, push the file, see the map change with the app still open.
  * Between the two, a map update from the server (app.skiin.site.MapUpdates) replaces the shipped map.
@@ -52,17 +57,28 @@ class MapStore(context: Context) {
         return SiteDocParser.parse(shipped(site))
     }
 
+    /**
+     * The server's map version of [doc], as [builtIn] gave it for [site]: a downloaded pack is the version its meta
+     * names, which its doc's `rev` does not say (MapFiles.packVersion); a kept update and the shipped doc carry it in
+     * `rev` (README "Map versions"). Blocking.
+     */
+    fun version(site: String, doc: SiteDoc): Int {
+        val pack = MapFiles.packVersion(app, site)
+        return if (pack > 0 && MapUpdates.storedVersion(app, site) < pack) pack else maxOf(1, doc.rev)
+    }
+
+    /** The map as it came to the phone: a downloaded pack or the app's assets (MapFiles). Throws when neither has it. */
     private fun shipped(site: String): String =
-        app.assets.open("maps/$site.doc.json").use { it.readBytes().toString(Charsets.UTF_8) }
+        MapFiles.docText(app, site) ?: throw java.io.FileNotFoundException("no map of $site on the phone")
 
     private fun published(site: String): String = MapUpdates.shownText(app, site) ?: shipped(site)
 
     /**
-     * The site's height grid from the app's assets, or null when the app ships none or it cannot be read: the
-     * map is then drawn flat and navigation does not know up from down.
+     * The site's height grid from its downloaded pack or the app's assets, or null when there is none or it cannot
+     * be read: the map is then drawn flat and navigation does not know up from down.
      */
     fun heights(site: String): Heights? = try {
-        Heights.parse(app.assets.open("maps/$site.heights.json").use { it.readBytes().toString(Charsets.UTF_8) })
+        MapFiles.heightsText(app, site)?.let { Heights.parse(it) }
     } catch (_: Exception) {
         null
     }
@@ -118,6 +134,9 @@ class MapStore(context: Context) {
  * coming back to the map does not read or build anything again.
  */
 class MapModel {
+    /** The site whose map [loaded] is; null before the first one was read. */
+    var site by mutableStateOf<String?>(null)
+        internal set
     var loaded by mutableStateOf<LoadedMap?>(null)
         internal set
     /** Null until they are read, and for a site that has none. */
@@ -132,32 +151,74 @@ class MapModel {
     var focusFriend by mutableStateOf<String?>(null)
     internal var stamp = Long.MIN_VALUE
     internal var heightsRead = false
+    /** The pack of [site] the map was read from (MapFiles.signature): written again or removed since, it is read again. */
+    internal var packs = Long.MIN_VALUE
 
     companion object {
-        /** The one site shipped for now. The site catalogue replaces this constant. */
-        const val SITE = "3e67d6a45d39"
+        /**
+         * The site whose map the app ships. Which site the map shows is [MapSite.current]; this stays only for the
+         * code that still names the shipped site.
+         */
+        @Deprecated("The map shows MapSite.current; the shipped site is PackStore.SHIPPED", ReplaceWith("PackStore.SHIPPED", "app.skiin.packs.PackStore"))
+        const val SITE = PackStore.SHIPPED
     }
 }
 
 /**
- * Keeps [model] equal to what [MapStore] has, for as long as the calling screen is shown: reads the map once,
- * and again whenever the edited file changes. This is the phone's side of the quick edit loop.
+ * Keeps [model] equal to what [MapStore] has for the site of [MapSite.current], for as long as the calling screen is
+ * shown: reads the map once, again whenever the edited file changes (the phone's side of the quick edit loop), and
+ * from the start when the shown site changes or a pack is written or removed ([PackStore.changes]).
  */
 @Composable
 fun KeepMapLoaded(model: MapModel) {
     val context = LocalContext.current
     val store = remember { MapStore(context) }
-    LaunchedEffect(model) {
+    remember { MapSite.ensure(context) }
+    val site by MapSite.current.collectAsState()
+    val packs by PackStore.changes.collectAsState()
+    LaunchedEffect(model, site, packs) {
+        // the closing hours are read with the site's clock, which needs the catalogue (app.skiin.site.SiteClock)
+        SiteChannel.attach(context)
+        val (there, sig) = withContext(Dispatchers.IO) {
+            // the site's clock reads the catalogue once: here, not on the main thread where the planner asks for it
+            SiteClock.zone(context, site)
+            PackStore.onDevice(context, site) to MapFiles.signature(context, site)
+        }
+        if (!there) {
+            // a pack removed while its map was chosen: the shipped map, which is always there
+            MapSite.open(PackStore.SHIPPED)
+            return@LaunchedEffect
+        }
+        if (model.site != site) {
+            // another site: nothing of the last one is shown meanwhile, nor kept as its "last good" map
+            model.loaded = null
+            model.heights = null
+            model.site = site
+            model.heightsRead = false
+            model.stamp = Long.MIN_VALUE
+        } else if (model.packs != sig) {
+            // its own pack changed (a country download ticks once per site: the others do not read the map again)
+            model.heightsRead = false
+            model.stamp = Long.MIN_VALUE
+        }
+        model.packs = sig
         if (!model.heightsRead) {
-            model.heights = withContext(Dispatchers.IO) { store.heights(MapModel.SITE) }
+            model.heights = withContext(Dispatchers.IO) { store.heights(site) }
             model.heightsRead = true
         }
         while (true) {
-            val stamp = withContext(Dispatchers.IO) { store.stamp(MapModel.SITE) }
+            val stamp = withContext(Dispatchers.IO) { store.stamp(site) }
             if (stamp != model.stamp) {
                 val last = model.loaded?.doc
-                model.loaded = withContext(Dispatchers.IO) { store.load(MapModel.SITE, last) }
+                val next = withContext(Dispatchers.IO) { runCatching { store.load(site, last) }.getOrNull() }
+                if (next == null) {
+                    // neither the pack nor the assets could be read: the shipped map rather than an endless "loading"
+                    if (site != PackStore.SHIPPED) MapSite.open(PackStore.SHIPPED)
+                    return@LaunchedEffect
+                }
+                model.loaded = next
                 model.stamp = stamp
+                MapSite.shown(context, site)
             }
             delay(Rules.MAP_RELOAD_CHECK_MS)
         }

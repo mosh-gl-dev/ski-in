@@ -1,0 +1,148 @@
+package app.skiin.community
+
+import android.content.Context
+import android.util.Log
+import app.skiin.core.planner.AddDraft
+import app.skiin.core.planner.AddField
+import app.skiin.core.planner.AddRules
+import app.skiin.core.planner.CommunityItem
+import app.skiin.core.planner.ItemKind
+import app.skiin.core.planner.PlannerRules
+import app.skiin.net.Api
+import org.json.JSONObject
+import java.io.File
+import java.util.UUID
+
+/** How a send ended. */
+sealed interface SendResult {
+    /** "קיבלנו. המידע בבדיקה": the server took it. */
+    data object Sent : SendResult
+    /** "נשמר. יישלח כשתחזור קליטה": no signal, kept in the queue. */
+    data object Queued : SendResult
+    /** The server needs a display name first (spec 10, rule 2): ask it and send again. */
+    data object NeedName : SendResult
+    /** A refusal: [code] of the server and its Hebrew, when it gave one. */
+    class Failed(val code: String, val he: String) : SendResult
+}
+
+/**
+ * Sends what the user adds (`POST /v1/sites/<site>/items`, with the account), and keeps what could not be sent for
+ * lack of signal (spec 07: "פריט בתור השליחה נשלח מעצמו כשיש קליטה"). Each queued item is a file
+ * `community/queue/<cid>.item`: a line with the time it was made, a line with the site, then the request body as it
+ * will be sent. The body carries the phone's random `cid`, so an item sent twice (an answer lost on the way) is kept
+ * once by the server. Only the point the user picked is sent, never the phone's position.
+ */
+object ItemQueue {
+    private fun dir(ctx: Context) = File(ctx.applicationContext.filesDir, "community/queue").also { it.mkdirs() }
+    private val lock = Any()
+
+    /** Items dropped after 30 days unsent since the last time a screen said so ("והמשתמש מקבל הודעה"). */
+    @Volatile var dropped = 0
+        private set
+
+    fun seenDropped() {
+        dropped = 0
+    }
+
+    /** The request body of a draft: only the fields its kind has (the rest "מוסתרים ולא נשלחים"). */
+    fun body(d: AddDraft, cid: String): JSONObject {
+        val fields = AddRules.fields(d.kind)
+        val o = JSONObject().put("cid", cid).put("kind", d.kind.key).put("name", d.name.trim()).put("detail", d.detail.trim())
+        if (AddField.PRICE in fields) AddRules.price(d.price)?.let { o.put("price", it) }
+        if (AddField.RATING in fields && d.rating > 0) o.put("rating", d.rating)
+        d.point?.let { o.put("lat", it.lat).put("lon", it.lon) }
+        d.updates?.let { o.put("updates", it) }
+        return o
+    }
+
+    /** Sends [d] now, or queues it when there is no signal. Blocking. */
+    fun send(ctx: Context, d: AddDraft): SendResult {
+        val cid = UUID.randomUUID().toString().replace("-", "").take(16)
+        val body = body(d, cid)
+        return try {
+            Api.call(ctx, "POST", "/v1/sites/${d.site}/items", body)
+            markSent(ctx)
+            flush(ctx)
+            SendResult.Sent
+        } catch (f: Api.Fail) {
+            when {
+                f.status == 0 -> {
+                    keep(ctx, cid, d.site, body)
+                    SendResult.Queued
+                }
+                f.code == "no_name" -> SendResult.NeedName
+                else -> SendResult.Failed(f.code, f.he)
+            }
+        } catch (e: Exception) {
+            // an answer that is not JSON and the like: "לא הצלחנו לשלוח", the form stays full
+            Log.w("SkiIn", "item send: ${e.javaClass.simpleName}")
+            SendResult.Failed("server", "")
+        }
+    }
+
+    private fun keep(ctx: Context, cid: String, site: String, body: JSONObject) = synchronized(lock) {
+        File(dir(ctx), "$cid.item").writeText("${System.currentTimeMillis()}\n$site\n$body")
+    }
+
+    /**
+     * Sends what waits, oldest first, until the server cannot be reached or fails. A refusal (a point outside the
+     * site, a bad field) drops the item: it would be refused again. A full day (429) and a server failure (5xx) keep
+     * it for a later try. Items 30 days old go unsent. Blocking.
+     */
+    fun flush(ctx: Context, nowMs: Long = System.currentTimeMillis()) = synchronized(lock) {
+        val files = dir(ctx).listFiles { f -> f.name.endsWith(".item") }.orEmpty().sortedBy { it.lastModified() }
+        for (f in files) {
+            val (at, site, body) = read(f) ?: run { f.delete(); null } ?: continue
+            if (nowMs - at > PlannerRules.QUEUE_MAX_AGE_MS) {
+                f.delete()
+                dropped++
+                continue
+            }
+            try {
+                Api.call(ctx, "POST", "/v1/sites/$site/items", body)
+                markSent(ctx)
+                f.delete()
+            } catch (e: Api.Fail) {
+                if (e.status == 0 || e.status >= 500) return@synchronized
+                if (e.code == "no_name" || e.status == 429) continue      // kept: a name, or tomorrow, lets it through
+                Log.w("SkiIn", "queued item refused: ${e.code}")
+                f.delete()
+            } catch (e: Exception) {
+                return@synchronized
+            }
+        }
+    }
+
+    /** The items of [site] that wait in the queue, as my pending items. */
+    fun pending(ctx: Context, site: String): List<CommunityItem> = synchronized(lock) {
+        dir(ctx).listFiles { f -> f.name.endsWith(".item") }.orEmpty().mapNotNull { f ->
+            val (_, s, b) = read(f) ?: return@mapNotNull null
+            if (s != site) return@mapNotNull null
+            val kind = ItemKind.of(b.optString("kind")) ?: return@mapNotNull null
+            CommunityItem(
+                id = "q:" + f.name.removeSuffix(".item"), kind = kind, name = b.optString("name"), detail = b.optString("detail"),
+                price = if (b.has("price")) b.optInt("price") else null, rating = if (b.has("rating")) b.optInt("rating") else null,
+                lat = if (b.has("lat")) b.optDouble("lat") else null, lon = if (b.has("lon")) b.optDouble("lon") else null,
+                by = "", female = false, pending = true,
+            )
+        }
+    }
+
+    /**
+     * Did this phone ever have an item taken by the server. Only then do the site pages ask for my items in review
+     * (with the account): a phone that never added anything never tells the server, by account, which pages it opens.
+     */
+    fun everSent(ctx: Context): Boolean = File(dir(ctx).parentFile, "sent").isFile
+
+    private fun markSent(ctx: Context) {
+        runCatching { File(dir(ctx).parentFile, "sent").takeIf { !it.isFile }?.writeText("1") }
+    }
+
+    /** Is anything waiting. */
+    fun any(ctx: Context): Boolean = dir(ctx).listFiles { f -> f.name.endsWith(".item") }.orEmpty().isNotEmpty()
+
+    private fun read(f: File): Triple<Long, String, JSONObject>? = runCatching {
+        val lines = f.readText().split('\n', limit = 3)
+        Triple(lines[0].toLong(), lines[1], JSONObject(lines[2]))
+    }.getOrNull()
+}

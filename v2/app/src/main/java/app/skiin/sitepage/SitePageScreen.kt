@@ -14,6 +14,10 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -60,6 +64,18 @@ class SitePageView(
     /** "גולשי סקי-אין באתר עכשיו", 0 when it is not shown (0, too old, no reception). */
     val now: Int,
     val community: SiteCommunity,
+    /** The site's country pack when its map is not on the phone: "פתח את המפה" asks to download it. */
+    val offer: app.skiin.packs.PackOffer? = null,
+    /** The community parts: grey while the first answer comes, and why a copy (or nothing) is shown. */
+    val loading: Boolean = false,
+    val problem: app.skiin.community.LoadProblem? = null,
+    /** How old the copy shown is, when it is the copy kept ("עודכן לפני [זמן]"). */
+    val copyAgeMs: Long? = null,
+    /** The site's weather (the label under the title), null when there is none. */
+    val forecast: app.skiin.core.weather.Forecast? = null,
+    val nowMs: Long = 0L,
+    /** The part the page opens scrolled to ("rent" from the planner's "לרשימה"). */
+    val part: String? = null,
 )
 
 /** What the page can ask for. */
@@ -75,10 +91,12 @@ class SitePageActions(
     /** "הוספת מידע" with the kind marked. */
     val add: (SiteSectionKind) -> Unit = {},
     /**
-     * The download of the site's map, for when downloads exist (spec 07: "אם המפה לא הורדה, פותח את שאלת ההורדה").
-     * Not offered on the screen yet: until then a site without its map says so.
+     * "פתח את המפה" of a site whose map is not on the phone but is in a country pack (spec 07: "אם המפה לא הורדה,
+     * פותח את שאלת ההורדה"): the site's id.
      */
     val onDownload: (String) -> Unit = {},
+    /** "נסה שוב" when the community could not be loaded and no copy is kept. */
+    val retry: () -> Unit = {},
 )
 
 /**
@@ -91,10 +109,16 @@ fun SitePageScreen(view: SitePageView, act: SitePageActions) {
         TopBar(stringResource(R.string.site_page_title), act.back)
         val s = view.site ?: return@Page
         Header(s)
+        app.skiin.weather.WeatherCard(view.forecast, view.nowMs)
         if (view.days > 0) Days(view.days, view.trip, act.openTrip)
         if (view.mapOnDevice) {
             Txt(stringResource(R.string.site_page_map_on_phone), 13f, color = Ink.Good)
             PrimaryButton(stringResource(R.string.site_page_open_map), act.openMap, height = 56.dp, textSize = 17f)
+        } else if (view.offer != null) {
+            // spec 07: "אם המפה לא הורדה, פותח את שאלת ההורדה"
+            val o = view.offer
+            Txt(stringResource(R.string.site_page_map_download, SiteText.country(o.cc), app.skiin.packs.PackText.mb(o.bytes)), 13f, color = Ink.Dim)
+            PrimaryButton(stringResource(R.string.site_page_open_map), { act.onDownload(s.id) }, height = 56.dp, textSize = 17f)
         } else {
             Txt(stringResource(R.string.site_page_map_not_ready), 14f, color = Ink.Dim)
         }
@@ -105,7 +129,7 @@ fun SitePageScreen(view: SitePageView, act: SitePageActions) {
         // the bar of piste colours: the catalogue has no split yet, and "אם אין חלוקה כלל, הפס והמקרא לא מוצגים"
         val name = SiteText.title(s)
         val toName = stringResource(if (SitePageRules.hebrew(name)) R.string.site_page_to_he else R.string.site_page_to_latin, name)
-        for (kind in SiteSectionKind.entries) Part(kind, view.community.of(kind), toName) { act.add(kind.addKind) }
+        CommunityParts(view, toName, act)
     }
 }
 
@@ -185,7 +209,7 @@ private fun Numbers(s: Site) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Figure(if (s.km > 0) SiteText.km(s.km) else unknown, stringResource(R.string.site_page_km), Modifier.weight(1f), size = 21f)
             Figure(if (s.lifts > 0) s.lifts.toString() else unknown, stringResource(R.string.site_page_lifts), Modifier.weight(1f), size = 21f)
-            Figure(SiteText.altitudes(s.low, s.top) ?: unknown, stringResource(R.string.site_page_altitude), Modifier.weight(1.7f), size = 21f)
+            Figure(SiteText.altitudesShown(s.low, s.top) ?: unknown, stringResource(R.string.site_page_altitude), Modifier.weight(1.7f), size = 21f)
         }
     }
 }
@@ -195,9 +219,9 @@ private fun Numbers(s: Site) {
  * in its title, up to 3 items, "הצג הכול (N)" and the link to add more.
  */
 @Composable
-private fun Part(kind: SiteSectionKind, items: List<SiteItem>, toName: String, onAdd: () -> Unit) {
+private fun Part(kind: SiteSectionKind, items: List<SiteItem>, toName: String, modifier: Modifier = Modifier, onAdd: () -> Unit) {
     var expanded by rememberSaveable(kind) { mutableStateOf(false) }
-    Card(Modifier.fillMaxWidth(), pad = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 8.dp), gap = 8.dp) {
+    Card(modifier.fillMaxWidth(), pad = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 8.dp), gap = 8.dp) {
         Row(Modifier.heightIn(min = 36.dp), verticalAlignment = Alignment.CenterVertically) {
             Txt(stringResource(kind.title), 17f, Modifier.weight(1f).semantics { heading() }, weight = 800)
             if (items.isNotEmpty()) {
@@ -230,6 +254,46 @@ private fun Item(it: SiteItem) {
             it.price?.takeIf { p -> p.isNotBlank() }?.let { p -> Txt(p, 14f, color = Ink.Dim, maxLines = 1) }
         }
         if (it.note.isNotBlank()) Txt(it.note, 13.5f, line = 20f)
-        Txt(stringResource(if (it.female) R.string.site_page_by_f else R.string.site_page_by_m, it.by), 12f, color = Ink.Dim)
+        // my own item still in review: "מוצג רק לי, בראש החלק שלו, עם התווית 'בבדיקה'"
+        if (it.pending) Tag(stringResource(R.string.cm_pending), Ink.AmberSoft, Ink.Amber)
+        else Txt(stringResource(if (it.female) R.string.site_page_by_f else R.string.site_page_by_m, it.by), 12f, color = Ink.Dim)
+    }
+}
+
+/**
+ * The four parts of what skiers added, with the states of spec 07: grey while the first answer comes; the copy kept
+ * with "אין קליטה. מוצג המצב האחרון שידוע" and "עודכן לפני [זמן]"; without a copy, the message and "נסה שוב".
+ */
+@Composable
+private fun CommunityParts(view: SitePageView, toName: String, act: SitePageActions) {
+    if (view.loading) {
+        for (k in SiteSectionKind.entries) Card(Modifier.fillMaxWidth().height(96.dp), bg = Ink.SurfaceHi) {}
+        return
+    }
+    val problem = view.problem
+    if (problem != null && view.copyAgeMs == null) {
+        Card(Modifier.fillMaxWidth(), pad = PaddingValues(16.dp), gap = 6.dp) {
+            val offline = problem == app.skiin.community.LoadProblem.OFFLINE
+            Txt(stringResource(if (offline) R.string.cm_offline_none else R.string.cm_error_none), 14.5f, weight = 700)
+            TextLink(stringResource(R.string.cm_retry), act.retry)
+        }
+        return
+    }
+    if (problem != null) {
+        val offline = problem == app.skiin.community.LoadProblem.OFFLINE
+        Card(Modifier.fillMaxWidth(), bg = Ink.AmberSoft, line = Ink.AmberSoft, pad = PaddingValues(horizontal = 16.dp, vertical = 10.dp), gap = 2.dp) {
+            Txt(stringResource(if (offline) R.string.cm_offline_copy else R.string.cm_error_copy), 14f, color = Ink.Amber, weight = 700)
+            view.copyAgeMs?.let { Txt(stringResource(R.string.cm_updated, app.skiin.weather.ageText(it)), 12.5f, color = Ink.Amber) }
+        }
+    }
+    val rent = remember { BringIntoViewRequester() }
+    LaunchedEffect(view.part) {
+        if (view.part != "rent") return@LaunchedEffect
+        androidx.compose.runtime.withFrameNanos { }          // after the first layout, when the part has its place
+        rent.bringIntoView()
+    }
+    for (kind in SiteSectionKind.entries) {
+        val m = if (kind == SiteSectionKind.Rent) Modifier.bringIntoViewRequester(rent) else Modifier
+        Part(kind, view.community.of(kind), toName, m) { act.add(kind) }
     }
 }

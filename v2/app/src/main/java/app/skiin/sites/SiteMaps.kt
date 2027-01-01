@@ -1,18 +1,45 @@
 package app.skiin.sites
 
+import android.content.Context
 import app.skiin.core.sites.SiteCatalog
-import app.skiin.map.MapModel
+import app.skiin.packs.PackLocal
+import app.skiin.packs.PackStore
 
 /**
- * Which sites have their map on this phone. Today that is the one map the app ships with ([MapModel.SITE],
- * Ischgl); the downloads by country (spec 11, "מפות ואחסון") will answer here, and every screen that offers
- * "פתח את המפה" (the globe's card, "מידע על אתר") asks only this.
+ * Which sites have their map on this phone: the one the app ships with ([PackStore.SHIPPED], Ischgl) and every site
+ * of a downloaded country (spec 11, "מפות ואחסון"). Every screen that offers "פתח את המפה" (the globe's card,
+ * "מידע על אתר") asks only this.
  */
 object SiteMaps {
-    /** Is the map of site [siteId] on the phone, so "פתח את המפה" opens it without a download question. */
-    fun mapOnDevice(siteId: String): Boolean = siteId.isNotEmpty() && siteId == MapModel.SITE
+    /** Is the map of site [siteId] on the phone, so "פתח את המפה" opens it without a download question. Blocking (a file check). */
+    fun mapOnDevice(ctx: Context, siteId: String): Boolean = siteId.isNotEmpty() && PackStore.onDevice(ctx, siteId)
 
-    /** The countries whose map is on the phone, the first downloaded first (spec 07's default chip asks this). */
+    /**
+     * Only the map shipped in the app, for code that has no Context (the rules tests). Screens use the Context one,
+     * which also knows the downloads.
+     */
+    @Deprecated("knows only the shipped map", ReplaceWith("mapOnDevice(ctx, siteId)"))
+    fun mapOnDevice(siteId: String): Boolean = siteId.isNotEmpty() && siteId == PackStore.SHIPPED
+
+    /**
+     * The countries whose map is on the phone, the first downloaded first (spec 07's default chip asks this): the
+     * downloaded countries in the order their packs were written, then the shipped map's country. Blocking.
+     */
+    fun countries(ctx: Context, catalog: SiteCatalog): List<String> {
+        val index = PackLocal.index(ctx)
+        val downloaded = PackStore.sites(ctx).sortedBy { PackLocal.writtenMs(ctx, it) }
+            .mapNotNull { index?.countryOf(it) ?: catalog.site(it)?.countries?.firstOrNull() }
+        val shipped = listOfNotNull(catalog.site(PackStore.SHIPPED)?.countries?.firstOrNull())
+        return (downloaded + shipped).distinct().also { known = it }
+    }
+
+    /**
+     * The same for a caller without a Context: what the last call with one found (the shell asks once at start), or
+     * the shipped map's country before that.
+     */
     fun countries(catalog: SiteCatalog): List<String> =
-        listOf(MapModel.SITE).filter { mapOnDevice(it) }.mapNotNull { catalog.site(it)?.countries?.firstOrNull() }.distinct()
+        known ?: listOfNotNull(catalog.site(PackStore.SHIPPED)?.countries?.firstOrNull())
+
+    @Volatile
+    private var known: List<String>? = null
 }

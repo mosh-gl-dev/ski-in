@@ -38,8 +38,17 @@ import app.skiin.history.Loading
 import app.skiin.history.TripActions
 import app.skiin.history.TripScreen
 import app.skiin.history.TripView
-import app.skiin.map.MapModel
+import app.skiin.history.rememberWords
+import app.skiin.home.HomeHistory
+import app.skiin.home.HomeRules
+import app.skiin.home.LastHoliday
+import app.skiin.home.TodayFigures
+import app.skiin.history.HistorySites
 import app.skiin.map.MapStore
+import app.skiin.packs.PackStore
+import app.skiin.site.SiteClock
+import app.skiin.sites.SiteText
+import app.skiin.sites.Sites
 import app.skiin.onboard.Perm
 import app.skiin.onboard.PermAndroid
 import app.skiin.rec.RecState
@@ -72,10 +81,6 @@ object HistoryHub {
     /** "בכל הפעלה של האפליקציה הבורר מתחיל ב'כל הזמן'". */
     var range by mutableStateOf(StatsRange.ALL)
 
-    /** The clock and the country of the one site shipped for now. The site catalogue replaces these two constants. */
-    private const val SITE_ZONE = "Europe/Vienna"
-    private val SITE_COUNTRY = R.string.country_austria
-
     /**
      * The store, made on the first call. From then on the processed days are brought up to date when the app
      * starts and every time a recording stops, for as long as the process lives, on threads of its own.
@@ -85,10 +90,8 @@ object HistoryHub {
             val app = context.applicationContext
             val maps = MapStore(app)
             val store = HistoryStore(app, RecordingService.recDir(app)) {
-                // the map is read when a day is about to be computed, so a day is read with the map of that moment
-                val doc = maps.load(MapModel.SITE, null).doc
-                val ref = SiteRef(MapModel.SITE, doc.titleHe, doc.titleEn, app.getString(SITE_COUNTRY), doc.originLat, doc.originLon, SITE_ZONE, doc.radiusKm)
-                listOf(SiteMap(ref, doc, maps.heights(MapModel.SITE) ?: Heights.flat()))
+                // the maps are read when a day is about to be computed, so a day is read with the maps of that moment
+                HistoryMaps.sites(app, maps)
             }
             CoroutineScope(SupervisorJob() + Dispatchers.Default).launch {
                 // the first value is the state at the start of the app; every later "not running" is a recording that stopped
@@ -96,6 +99,30 @@ object HistoryHub {
             }
             made = store
             store
+        }
+    }
+}
+
+/**
+ * The sites a day can be read at: every site whose map is on the phone (the shipped one, the downloaded packs) that
+ * the recording was ever at (HistorySites), each with its catalogue name, country and clock (decision 71). A day at a
+ * site without a map on the phone stays a day with no story, as before.
+ */
+object HistoryMaps {
+    fun sites(app: Context, maps: MapStore): List<SiteMap> {
+        val seen = HistorySites.all(app)
+        val ids = listOf(PackStore.SHIPPED) + PackStore.sites(app).filter { it in seen && it != PackStore.SHIPPED }
+        val catalog = Sites.catalog(app)
+        return ids.mapNotNull { id ->
+            // one map that cannot be read does not keep the days of the others from being read
+            val doc = try { maps.load(id, null).doc } catch (_: Exception) { return@mapNotNull null }
+            val site = catalog.site(id)
+            val zone = SiteClock.zone(app, id, doc.originLon).id
+            val ref = SiteRef(
+                id, doc.titleHe.ifEmpty { site?.he.orEmpty() }, doc.titleEn.ifEmpty { site?.en.orEmpty() }, site?.let { SiteText.country(it) }.orEmpty(),
+                doc.originLat, doc.originLon, zone, doc.radiusKm,
+            )
+            SiteMap(ref, doc, maps.heights(id) ?: Heights.flat())
         }
     }
 }
@@ -118,6 +145,46 @@ private fun rememberHistory(): Pair<History, HistoryStore> {
     val history by store.state.collectAsStateWithLifecycle()
     LaunchedEffect(store) { store.refresh() }
     return history to store
+}
+
+/** What the home screens show of the processed days (spec 03), and where a tap on each leads. */
+class HomeDays(
+    val today: TodayFigures? = null,
+    /** The date of [today], for "ציר הזמן של היום". */
+    val todayDate: String? = null,
+    val holiday: LastHoliday? = null,
+    /** The id of [holiday], for its page. */
+    val holidayId: String? = null,
+)
+
+/**
+ * "היום על ההר" and "החופשה האחרונה" from the same store of days as the tab "חופשות". While the recording runs, the
+ * day is read again every [HomeRules.TODAY_REFRESH_MS] (spec 03), as long as the calling screen is shown.
+ */
+@Composable
+fun rememberHomeDays(): HomeDays {
+    val (h, store) = rememberHistory()
+    val words = rememberWords()
+    val rec by RecState.status.collectAsStateWithLifecycle()
+    LaunchedEffect(rec.running) {
+        while (rec.running) {
+            delay(HomeRules.TODAY_REFRESH_MS)
+            store.refresh()
+        }
+    }
+    // the minute changes "today" at midnight and moves the line's end
+    var minute by remember { mutableStateOf(System.currentTimeMillis() / 60_000L) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(60_000L)
+            minute = System.currentTimeMillis() / 60_000L
+        }
+    }
+    return remember(h.days, words, minute) {
+        val day = HomeHistory.today(h.days, System.currentTimeMillis())
+        val last = HomeHistory.lastHoliday(h.days, { a, b -> words.span(a, b) }, { words.kmCount(it) })
+        HomeDays(day?.let { HomeHistory.figures(it) }, day?.date?.toString(), last?.second, last?.first)
+    }
 }
 
 /** Grey skeletons stand in only when the reading takes longer than [Rules.SKELETON_AFTER_MS]. */

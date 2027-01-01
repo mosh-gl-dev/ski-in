@@ -1,0 +1,184 @@
+package app.skiin.account
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import app.skiin.R
+import app.skiin.ui.AskDialog
+import app.skiin.ui.Card
+import app.skiin.ui.DialogText
+import app.skiin.ui.Icons
+import app.skiin.ui.LineIcon
+import app.skiin.ui.Ink
+import app.skiin.ui.LinkRow
+import app.skiin.ui.Page
+import app.skiin.ui.PrimaryButton
+import app.skiin.ui.RowGroup
+import app.skiin.ui.RowLine
+import app.skiin.ui.TextLink
+import app.skiin.ui.TopBar
+import app.skiin.ui.Txt
+
+/** What "החשבון שלי" knows right now. */
+data class AccountFacts(
+    /** False until the server answered, or while there is no signal. */
+    val loaded: Boolean = false,
+    val offline: Boolean = false,
+    val name: String? = null,
+    val backupDays: Int = 0,
+    /** "מה שמור עליי בשרת", once asked for. */
+    val stored: Stored? = null,
+)
+
+/** What "החשבון שלי" can ask the route to do. */
+class AccountActions(
+    val back: () -> Unit = {},
+    /** "השם שלי" and "הדמות שלי" both open "הדמות שלי". */
+    val avatar: () -> Unit = {},
+    val stored: () -> Unit = {},
+    val closeStored: () -> Unit = {},
+    /** "אמצעי שחזור", "העברה לטלפון חדש", "העברה מטלפון ישן": not built yet. */
+    val recovery: () -> Unit = {},
+    val toNew: () -> Unit = {},
+    val fromOld: () -> Unit = {},
+    val deleteBackup: () -> Unit = {},
+    val deleteAccount: () -> Unit = {},
+)
+
+/**
+ * "החשבון שלי" (spec 11): how the app knows the user without a sign-up, what the server keeps, and the two deletions.
+ * Without signal the explanation and the deletion of the account still work; the rest says "אין קליטה".
+ */
+@Composable
+fun AccountScreen(f: AccountFacts, act: AccountActions) {
+    var askBackup by rememberSaveable { mutableStateOf(false) }
+    val offline = stringResource(R.string.acc_offline)
+    Page(gap = 20.dp) {
+        TopBar(stringResource(R.string.set_account), act.back)
+        Txt(stringResource(R.string.acc_intro), 14.5f, Modifier.padding(horizontal = 4.dp), color = Ink.Dim, line = 21f)
+        if (f.offline) Txt(offline, 13f, Modifier.padding(horizontal = 4.dp), color = Ink.Warn, weight = 700)
+
+        RowGroup(stringResource(R.string.set_account)) {
+            LinkRow(
+                stringResource(R.string.acc_name), act.avatar,
+                value = when {
+                    !f.loaded -> null
+                    else -> f.name ?: stringResource(R.string.acc_name_none)
+                },
+                sub = if (!f.loaded && !f.offline) stringResource(R.string.acc_loading) else null,
+            )
+            RowLine()
+            LinkRow(stringResource(R.string.more_avatar), act.avatar)
+            RowLine()
+            LinkRow(stringResource(R.string.acc_stored), act.stored, enabled = !f.offline)
+        }
+
+        RowGroup(stringResource(R.string.acc_recovery)) {
+            LinkRow(stringResource(R.string.acc_recovery), act.recovery, sub = stringResource(R.string.acc_recovery_none), enabled = !f.offline)
+            RowLine()
+            LinkRow(stringResource(R.string.acc_to_new), act.toNew, enabled = !f.offline)
+            RowLine()
+            LinkRow(stringResource(R.string.acc_from_old), act.fromOld, enabled = !f.offline)
+        }
+
+        RowGroup(stringResource(R.string.set_data)) {
+            if (f.backupDays > 0) {
+                LinkRow(stringResource(R.string.acc_delete_backup), { askBackup = true }, enabled = !f.offline)
+                RowLine()
+            }
+            DangerRow(stringResource(R.string.acc_delete), act.deleteAccount)
+        }
+    }
+
+    if (askBackup) {
+        AskDialog(stringResource(R.string.acc_delete_backup), stringResource(R.string.acc_delete_server), {
+            askBackup = false
+            act.deleteBackup()
+        }, stringResource(R.string.cancel), { askBackup = false }) { DialogText(stringResource(R.string.acc_delete_backup_ask)) }
+    }
+    f.stored?.let { s ->
+        AskDialog(stringResource(R.string.acc_stored), stringResource(R.string.close), act.closeStored, null, act.closeStored) {
+            StoredList(s)
+        }
+    }
+}
+
+/** "מחיקת החשבון והנתונים": a row in red (spec 11). */
+@Composable
+private fun DangerRow(title: String, onClick: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 56.dp).clickable(role = Role.Button, onClick = onClick).padding(horizontal = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Txt(title, 15f, Modifier.weight(1f), color = Ink.Bad, weight = 700)
+        LineIcon(Icons.Chevron, 18.dp, Ink.Bad)
+    }
+}
+
+/** One row of "מה שמור עליי בשרת" for each kind the server keeps, with its count. */
+@Composable
+private fun StoredList(s: Stored) {
+    val yes = stringResource(R.string.stored_yes)
+    val no = stringResource(R.string.stored_no)
+    fun has(n: Int) = if (n > 0) yes else no
+    val rows = listOf(
+        stringResource(R.string.stored_always) to stringResource(R.string.stored_always_value),
+        stringResource(R.string.stored_name) to has(s.name),
+        stringResource(R.string.stored_avatar) to has(s.avatar),
+        stringResource(R.string.stored_group) to has(s.group),
+        stringResource(R.string.stored_days) to s.backupDays.toString(),
+        stringResource(R.string.stored_proposals) to s.proposals.toString(),
+        stringResource(R.string.stored_points) to s.points.toString(),
+        stringResource(R.string.stored_push) to has(s.push),
+    )
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        for ((k, v) in rows) {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Txt(k, 14f, Modifier.weight(1f), line = 20f)
+                Txt(v, 14f, color = Ink.Dim, weight = 700)
+            }
+        }
+    }
+}
+
+/**
+ * The one confirmation of "מחיקת החשבון והנתונים" (spec 11; spec 10, rule 13): what will be deleted, the sentence on
+ * the anonymous routes, and "ייצא קודם את ימי הגלישה", "מחק הכול", "בטל".
+ */
+@Composable
+fun AccountDeleteScreen(working: Boolean, onExport: () -> Unit, onDelete: () -> Unit, onCancel: () -> Unit) {
+    Page(
+        gap = 16.dp,
+        pinned = {
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                PrimaryButton(stringResource(if (working) R.string.del_working else R.string.del_all), onDelete, enabled = !working, arrow = false)
+                TextLink(stringResource(R.string.del_export), onExport)
+                TextLink(stringResource(R.string.cancel), onCancel, color = Ink.Dim)
+            }
+        },
+    ) {
+        TopBar(stringResource(R.string.acc_delete), onCancel)
+        Card(Modifier.fillMaxWidth(), pad = PaddingValues(16.dp), gap = 8.dp) {
+            Txt(stringResource(R.string.del_intro), 15f, weight = 700)
+            for (item in stringArrayResource(R.array.del_items)) Txt("• $item", 14.5f, line = 21f)
+        }
+        Txt(stringResource(R.string.del_anon), 14f, Modifier.padding(horizontal = 4.dp), color = Ink.Text, weight = 700, line = 21f)
+        Txt(stringResource(R.string.del_content), 13f, Modifier.padding(horizontal = 4.dp), color = Ink.Dim, line = 19f)
+    }
+}

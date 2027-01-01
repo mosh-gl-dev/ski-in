@@ -31,10 +31,11 @@ class SitePageRulesTest {
     }
 
     @Test
-    fun parkingAddsATipUntilItHasAKind() {
-        // "'היה הראשון להוסיף' בחלק 'חניה והגעה' פותח 'הוספת מידע' עם 'טיפ' מסומן"
-        assertEquals(SiteSectionKind.Tips, SiteSectionKind.Parking.addKind)
-        assertEquals(SiteSectionKind.Rent, SiteSectionKind.Rent.addKind)
+    fun parkingAddsItsOwnKind() {
+        // spec 07 recommends a sixth kind "חניה והגעה", and the server has it: the part opens it, not "טיפ"
+        assertEquals(app.skiin.core.planner.ItemKind.PARKING, SiteSectionKind.Parking.item)
+        assertEquals(app.skiin.core.planner.ItemKind.RENT, SiteSectionKind.Rent.item)
+        assertEquals(app.skiin.core.planner.ItemKind.TIP, SiteSectionKind.Tips.item)
         assertEquals(listOf("Food", "Rent", "Tips", "Parking"), SiteSectionKind.entries.map { it.name })
     }
 

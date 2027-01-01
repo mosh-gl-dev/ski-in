@@ -18,11 +18,13 @@ import app.skiin.core.trips.SiteMap
 import app.skiin.core.trips.SiteRef
 import app.skiin.data.RecFiles
 import app.skiin.group.Trend
-import app.skiin.map.MapModel
+import app.skiin.history.HistorySites
 import app.skiin.map.MapStore
 import app.skiin.net.Api
 import app.skiin.net.DayTokens
+import app.skiin.packs.PackStore
 import app.skiin.rec.RecordingService
+import app.skiin.site.SiteClock
 import app.skiin.sites.Sites
 import org.json.JSONObject
 import java.io.File
@@ -50,10 +52,11 @@ import java.util.concurrent.atomic.AtomicBoolean
  */
 object AnonSegments {
     /**
-     * The site's clock. Only Ischgl has a map for now, and HistoryHub keeps the same constant: the site catalogue
-     * replaces both.
+     * The site the recording was last at whose map is on the phone, from the catalogue (spec 10, rule 5): the day is
+     * read at that site. Empty before the first one.
      */
-    private const val SITE_ZONE = "Europe/Vienna"
+    @Volatile
+    private var site = ""
 
     private val pool = Executors.newSingleThreadScheduledExecutor { r -> Thread(r, "skiin-segments").apply { isDaemon = true } }
     private val busy = AtomicBoolean(false)
@@ -84,12 +87,15 @@ object AnonSegments {
      * Read whether "עזור לשפר את המפה" is on or off: the switch decides only what is sent.
      */
     fun todayTrack(): List<app.skiin.core.day.TrackPart> {
-        val t = lastTrack
-        return if (t.first == LocalDate.now(ZoneId.of(SITE_ZONE))) t.second else emptyList()
+        val t = lastTrack ?: return emptyList()
+        return if (t.date == LocalDate.now(t.zone)) t.track else emptyList()
     }
 
+    /** The track of the last read, with the site's day and clock it was read by. */
+    private class Track(val site: String, val zone: ZoneId, val date: LocalDate, val track: List<app.skiin.core.day.TrackPart>)
+
     @Volatile
-    private var lastTrack: Pair<LocalDate?, List<app.skiin.core.day.TrackPart>> = null to emptyList()
+    private var lastTrack: Track? = null
 
     /** A position the recording wrote. Cheap: the work, when there is any, goes to the thread of the segments. */
     fun onFix(ctx: Context, f: Fix) {
@@ -120,11 +126,15 @@ object AnonSegments {
         val due = (changed && now - changedAt >= Rules.SEG_SETTLE_MS && now - readAt >= Rules.SEG_READ_GAP_MS) ||
             now - readAt >= Rules.SEG_READ_EVERY_MS
         if (!due) return
-        // (only at the site whose map the phone has: elsewhere there is nothing to match a descent to)
-        if (Sites.catalog(app).siteAt(f.lat, f.lon)?.id != MapModel.SITE) {
+        // (only at a site whose map the phone has: elsewhere there is nothing to match a descent to)
+        val at = Sites.catalog(app).siteAt(f.lat, f.lon)?.id
+        // the history reads a day with the maps of the sites the recording was at (HistorySites)
+        if (at != null) HistorySites.saw(app, at)
+        if (at == null || !PackStore.onDevice(app, at)) {
             readAt = now
             return
         }
+        site = at
         if (!busy.compareAndSet(false, true)) return
         readAt = now
         changed = false
@@ -200,21 +210,24 @@ object AnonSegments {
      * today has nothing at the site. Read on the phone only: nothing of it leaves the phone unless [cut] queues it.
      */
     private fun readToday(ctx: Context): Today? {
+        val id = site.ifEmpty { return null }
+        if (!PackStore.onDevice(ctx, id)) return null
         val maps = MapStore(ctx)
-        // the map the server knows: the one shipped in the app (rev 1 for now), without this phone's own edits
-        val doc = maps.builtIn(MapModel.SITE)
-        val outline = Sites.catalog(ctx).site(doc.site.ifEmpty { MapModel.SITE }) ?: return null
-        val heights = maps.heights(MapModel.SITE) ?: Heights.flat()
-        val zone = ZoneId.of(SITE_ZONE)
+        // the map the server knows: the published one, else the pack or the shipped one, without this phone's own edits
+        val doc = maps.builtIn(id)
+        val outline = Sites.catalog(ctx).site(doc.site.ifEmpty { id }) ?: return null
+        val heights = maps.heights(id) ?: Heights.flat()
+        // the site's own clock (decision 71), as the server cuts the site's day
+        val zone = SiteClock.zone(ctx, outline.id, outline.lon)
         val date = LocalDate.now(zone)
         val files = RecFiles(RecordingService.recDir(ctx))
         val rec = RecReader.read(SiteDay.lines(date, zone, ZoneId.systemDefault(), files::lines))
-        val here = SiteMap(SiteRef(doc.site, doc.titleHe, doc.titleEn, "", doc.originLat, doc.originLon, SITE_ZONE, doc.radiusKm), doc, heights)
+        val here = SiteMap(SiteRef(doc.site, doc.titleHe, doc.titleEn, "", doc.originLat, doc.originLon, zone.id, doc.radiusKm), doc, heights)
         if (DayBuilder.siteOf(rec, listOf(here)) == null) return null
         // spec 12: only from inside the site's own outline, without the 2 km around it (not the village, not the hotel)
         val seg = Segmenter(doc, heights, { lat, lon -> outline.borderDistM(lat, lon) == 0.0 }, zone)
         val story = seg.read(rec, date)
-        lastTrack = date to story.track
+        lastTrack = Track(id, zone, date, story.track)
         return Today(doc, seg, story, date)
     }
 
@@ -234,7 +247,7 @@ object AnonSegments {
         val quotaFile = File(dir(ctx), "day.txt")
         val quota = (runCatching { DayQuota.decode(quotaFile.readText(Charsets.UTF_8)) }.getOrNull() ?: DayQuota(doc.site, date)).forDay(doc.site, date)
         val doneBefore = quota.doneMs
-        val out = t.seg.next(t.story, date, quota, finishedOnly, maxOf(1, doc.rev), offMark(ctx))
+        val out = t.seg.next(t.story, date, quota, finishedOnly, MapStore(ctx).version(doc.site.ifEmpty { site }, doc), offMark(ctx))
         if (out.isEmpty() && quota.doneMs == doneBefore) return
         // the quota first: when the app dies in between, a segment is lost rather than sent twice under two ids
         writeAtomic(quotaFile, quota.encode())

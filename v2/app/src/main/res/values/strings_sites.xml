@@ -29,6 +29,8 @@
     <string name="site_page_open_map">פתח את המפה</string>
     <string name="site_page_map_on_phone">המפה במכשיר</string>
     <string name="site_page_map_not_ready">המפה של האתר הזה עוד לא מוכנה</string>
+    <!-- a site whose country pack can be downloaded: "להורדה · [מדינה] · [X] MB" (as on the globe's card) -->
+    <string name="site_page_map_download">להורדה · %1$s · %2$s</string>
     <string name="site_page_plan">תכנן טיול לכאן</string>
     <!-- not in the spec: back to the globe, turned to this site with its card open -->
     <string name="site_page_globe">הצג על הגלובוס</string>

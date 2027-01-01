@@ -70,9 +70,11 @@ class MapActions(
 @Composable
 fun MapScreen(model: MapModel, route: MapRoute?, routeTitle: String?, act: MapActions) {
     KeepMapLoaded(model)
+    // the site whose map is loaded; the channel follows the shown site (MapSite.current)
+    val site by MapSite.current.collectAsStateWithLifecycle()
     // the site channel: the state of runs and lifts, questions, map updates (app.skiin.site)
-    HoldSiteChannel(MapModel.SITE)
-    val map = model.loaded
+    HoldSiteChannel(site)
+    val map = model.loaded?.takeIf { model.site == site }
     if (map == null) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             Txt(stringResource(R.string.map_loading), 15f, color = Ink.Dim)
@@ -168,7 +170,7 @@ fun MapScreen(model: MapModel, route: MapRoute?, routeTitle: String?, act: MapAc
                 13f, color = if (map.editedAtMs == 0L) Ink.Dim else Ink.Good,
             )
             if (model.view3d && model.heights == null) Txt(stringResource(R.string.map_no_heights), 13f, color = Ink.Warn)
-            SiteMapLines(MapModel.SITE, now)
+            SiteMapLines(site, now)
             if (map.error != null) {
                 Txt(stringResource(R.string.map_error), 13f, color = Ink.Bad, weight = 700)
                 Txt(map.error, 13f, color = Ink.Bad)
@@ -179,7 +181,7 @@ fun MapScreen(model: MapModel, route: MapRoute?, routeTitle: String?, act: MapAc
             Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            SiteQuestionCard(MapModel.SITE)
+            SiteQuestionCard(site)
             if (route != null && routeTitle != null) {
                 Row(
                     Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Ink.Surface.copy(alpha = 0.92f))
@@ -205,7 +207,7 @@ fun MapScreen(model: MapModel, route: MapRoute?, routeTitle: String?, act: MapAc
         // last child: the voice edit covers the map and lets touches through wherever it draws nothing
         val scope = rememberCoroutineScope()
         EditMic(
-            MapModel.SITE,
+            site,
             // "here" is the middle of the screen in 3D; in the view from above, where I stand, else the middle of the site
             focus = {
                 camera.look()?.takeIf { model.view3d }?.let { Pt(it.e, it.n) }

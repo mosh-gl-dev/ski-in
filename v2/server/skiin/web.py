@@ -14,6 +14,9 @@ from .mapfacts import MapFacts
 from .mapqueue import MapQueue
 from .maps import Maps
 from .hours import Hours
+from .community import Community
+from .weather import Weather
+from .mydata import MyData
 from .hub import frame
 from .store import Err
 from . import token as tok_mod
@@ -78,6 +81,12 @@ class App:
         self.maps.install(self)
         self.hours = Hours(store, self.mf, self.maps, admin, log)   # lift closing times in the site state
         self.hours.install(self)                       # /admin/hours
+        self.community = Community(store, log)         # what skiers add to a site, and /admin/content
+        self.community.install(self)
+        self.weather = Weather(store, log=log)         # /v1/sites/<site>/weather: Open-Meteo through this server
+        self.weather.install(self)
+        self.mydata = MyData(store)                    # /v1/backup and /v1/me/stored: the user's own data (spec 11)
+        self.mydata.install(self)
 
     def route(self, method, pattern, fn, auth='account'):
         self.routes.append((method, re.compile(pattern + '$'), fn, auth))
@@ -101,14 +110,16 @@ class App:
 
     def put_me(self, rq):
         b = rq.json()
-        self.st.set_profile(rq.aid, b.get('name'), b.get('avatar'), b.get('walkie'))
+        newer = self.st.set_profile(rq.aid, b.get('name'), b.get('avatar'), b.get('walkie'), b.get('avatar_t'))
         g = self.st.group_of(rq.aid)
         if g:
             self.hub.send(g, 'members', self.st.group_view(g))
-        return 200, {'ok': True}
+        # an avatar older than the kept one changed nothing: the newer one goes back to the phone (spec 05)
+        return 200, dict({'ok': True}, **(newer or {}))
 
     def del_me(self, rq):
         self.tok.forget_account(rq.aid)
+        self.mydata.forget(rq.aid)                     # the backup of ski days goes with the account (spec 12)
         g = self.st.delete_account(rq.aid)
         if g:
             self._group_changed(g, gone=rq.aid)

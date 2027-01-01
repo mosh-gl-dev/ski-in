@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The settings sub-screens of wave B: units, about, terms, my account, export / import / backup / restore / sync
+     (spec 11; spec 03, "הגדרות"). Numbers and dates inside a sentence sit in a left-to-right isolate
+     (U+2066 ... U+2069) so that "23,000" or "2026-12-16" keep their order in right-to-left text. -->
+<resources>
+    <!-- a number and its unit: "122 ק״מ" -->
+    <string name="unit_amount">&#x2066;%1$s&#x2069; %2$s</string>
+    <string name="unit_mi">מייל</string>
+    <string name="unit_ft">רגל</string>
+    <string name="unit_mph">מייל לשעה</string>
+    <!-- a promise given in km, in imperial units (spec 10, rule 15): "62 מייל (100 ק״מ)" -->
+    <string name="unit_promise_imperial">&#x2066;%1$s&#x2069; מייל (&#x2066;%2$d&#x2069; ק״מ)</string>
+    <string name="unit_promise_metric">&#x2066;%1$d&#x2069; ק״מ</string>
+
+    <!-- "יחידות" -->
+    <string name="units_imperial">רגל ומייל לשעה</string>
+    <string name="units_sample_title">דוגמה</string>
+    <string name="units_sample">%1$s · %2$s</string>
+    <string name="units_note">מרחק, גובה ומהירות ממוצעת של ירידה מוצגים ביחידות שבחרת. החישובים עצמם נעשים תמיד במטרים.</string>
+
+    <!-- "אודות ומקורות מידע" -->
+    <string name="about_version">גרסה &#x2066;%1$s&#x2069; · בנייה &#x2066;%2$d&#x2069;</string>
+    <string name="about_version_hint">לחיצה ארוכה מעתיקה את מספר הגרסה</string>
+    <string name="about_copied">מספר הגרסה הועתק</string>
+    <string name="about_maps">מקור המפות</string>
+    <string name="about_maps_value">OpenStreetMap ו-OpenSkiMap</string>
+    <string name="about_maps_credit">© תורמי OpenStreetMap. נתוני המפה זמינים ברישיון Open Database License ‏(ODbL), ושטחי האתרים והמסלולים מבוססים על OpenSkiMap.</string>
+    <string name="about_weather">מקור מזג האוויר</string>
+    <string name="about_weather_value">Open-Meteo.com</string>
+    <string name="about_weather_credit">נתוני מזג האוויר מ-Open-Meteo.com, ברישיון CC BY 4.0. הטלפון מבקש אותם מהשרת של סקי-אין, ואף שירות חיצוני אינו רואה את המיקום שלך.</string>
+    <string name="about_licences">רישיונות קוד פתוח</string>
+    <string name="about_write">כתוב לנו</string>
+    <string name="about_write_none">הכתובת תיקבע לפני השחרור לחנות</string>
+    <string name="about_mail_subject">סקי-אין %1$s</string>
+    <string name="licences_title">רישיונות קוד פתוח</string>
+    <string name="licences_intro">האפליקציה בנויה גם מהרכיבים והנתונים האלה. לחיצה על שורה פותחת את נוסח הרישיון בדפדפן.</string>
+
+    <!-- "תנאי שימוש ופרטיות" -->
+    <string name="terms_updated">עודכן: &#x2066;%1$s&#x2069;</string>
+    <string name="terms_draft">זה נוסח ראשון. הנוסח הסופי ייקבע עם עורך דין לפני השחרור לחנות.</string>
+    <string name="terms_toc">תוכן העניינים</string>
+    <string name="terms_h1">מה האפליקציה עושה</string>
+    <string name="terms_p1">סקי-אין מקליטה את המסלול שלך באתרי סקי, מציגה אותו על מפת ההר, מחברת אותך לקבוצה שלך ועוזרת למצוא את הדרך באתר. אין הרשמה, אין סיסמה ואין כתובת דוא״ל: האפליקציה מזהה את הטלפון במספר אקראי שאינו נגזר מהטלפון, מחשבון הגוגל או ממזהה הפרסום.</string>
+    <string name="terms_h2">מתי מקליטים</string>
+    <string name="terms_p2">המיקום נשמר רק בטווח של %1$s מאתר סקי. רחוק יותר האפליקציה ישנה, לא שומרת ולא שולחת מיקום, אלא אם הדלקת בעצמך את ״דגימה מלאה בכל מקום״. אפשר לעצור את ההקלטה בכל רגע.</string>
+    <string name="terms_h3">מה נשאר בטלפון ומה נשלח</string>
+    <string name="terms_p3">ימי הגלישה נשמרים בטלפון. לשרת נשלחים: המיקום שלך לחברי הקבוצה, רק בזמן שאתה באתר סקי ולא מוסתר; ימי הגלישה לגיבוי, רק כש״גיבוי אוטומטי״ דולק; ומקטעים של מסלולים לשיפור המפה, בלי שם ובלי מזהה, כש״עזור לשפר את המפה״ דולק. בקשות כאלה אינן נושאות חשבון, והשרת אינו רושם לצידן כתובת IP או שעה מדויקת. מזג אוויר ומפות מגיעים דרך השרת של סקי-אין, כך שאף שירות חיצוני אינו מקבל את המיקום שלך.</string>
+    <string name="terms_h4">הקבוצה</string>
+    <string name="terms_p4">רק חברי הקבוצה שלך רואים איפה אתה, ורק כשאתה באתר סקי. ״הסתר אותי״ מפסיק את השליחה מיד. המיקום החי האחרון נמחק בחצות לפי שעון האתר, והודעה קולית נמחקת אחרי 24 שעות. מנהל המערכת רואה גולשים על המפה בלי שם ובלי פרטים מזהים.</string>
+    <string name="terms_h5">מה שמור עליך בשרת</string>
+    <string name="terms_p5">מזהה החשבון, שם התצוגה, ערכי הדמות, החברות בקבוצה, ימי הגלישה שבגיבוי, תרומות, הצעות ונקודות שותף, השפה וכתובת ההתראות של המכשיר, ומצב המתגים ״הסתר אותי״, ״ווקי-טוקי״ וההתראות. אנשי קשר, תמונות שלא שלחת ומיקום מחוץ לאתרי סקי אינם נשמרים. את הרשימה המלאה, עם כמות לכל סוג, רואים ב״החשבון שלי״.</string>
+    <string name="terms_h6">מחיקה</string>
+    <string name="terms_p6">״מחיקת החשבון והנתונים״ מוחקת את הכול מהטלפון מיד, ומהשרת בתוך 30 ימים, כולל עותקי הגיבוי שלו. מסלולים אנונימיים שכבר נשלחו אינם נמחקים, כי אינם מקושרים אליך. תוכן שהוספת ואושר נשאר, והקרדיט בשמך מוחלף ב״גולש סקי-אין״.</string>
+    <string name="terms_h7">תוכן שאתה מוסיף</string>
+    <string name="terms_p7">מסעדות, טיפים ותיקונים במפה שאתה שולח נבדקים לפני שהם מוצגים, ומוצגים לכל הגולשים עם שם התצוגה שלך. אל תשלח תוכן פוגעני, פרסומת או מידע על אנשים אחרים.</string>
+    <string name="terms_h8">מקורות ואחריות</string>
+    <string name="terms_p8">המפות מבוססות על OpenStreetMap ו-OpenSkiMap ומזג האוויר על Open-Meteo. המידע באפליקציה, כולל מצב מסלולים ורכבלים, עשוי להיות חלקי או לא מעודכן: הסתמך תמיד על השילוט ועל צוות האתר, וגלוש בזהירות.</string>
+
+    <!-- "החשבון שלי" -->
+    <string name="acc_intro">אין הרשמה. האפליקציה מזהה את הטלפון הזה במספר אקראי</string>
+    <string name="acc_name">השם שלי</string>
+    <string name="acc_name_none">עוד לא נבחר</string>
+    <string name="acc_stored">מה שמור עליי בשרת</string>
+    <string name="acc_recovery">אמצעי שחזור</string>
+    <string name="acc_recovery_none">לא הוגדר. אם הטלפון יאבד, הנתונים לא ישוחזרו</string>
+    <string name="acc_to_new">העברה לטלפון חדש</string>
+    <string name="acc_from_old">העברה מטלפון ישן</string>
+    <string name="acc_delete_backup">מחק את ימי הגלישה מהשרת</string>
+    <string name="acc_delete_backup_ask">ימי הגלישה יימחקו מהגיבוי בשרת. בטלפון הזה הם נשארים.</string>
+    <string name="acc_delete_server">מחק מהשרת</string>
+    <string name="acc_delete">מחיקת החשבון והנתונים</string>
+    <string name="acc_offline">אין קליטה. נסה שוב כשתחזור קליטה</string>
+    <string name="acc_loading">בודק מול השרת…</string>
+    <string name="stored_always">מזהה החשבון, תאריך היצירה וגרסת האפליקציה</string>
+    <string name="stored_always_value">תמיד</string>
+    <string name="stored_name">שם תצוגה</string>
+    <string name="stored_avatar">ערכי הדמות</string>
+    <string name="stored_group">חברות בקבוצה</string>
+    <string name="stored_days">ימי גלישה בגיבוי</string>
+    <string name="stored_proposals">הצעות לשינוי המפה</string>
+    <string name="stored_points">נקודות שותף</string>
+    <string name="stored_push">כתובת ההתראות של המכשיר</string>
+    <string name="stored_yes">יש</string>
+    <string name="stored_no">אין</string>
+    <string name="del_intro">יימחקו:</string>
+    <string-array name="del_items">
+        <item>ימי הגלישה, בשרת ובטלפון הזה</item>
+        <item>הדמות ושם התצוגה</item>
+        <item>מספר הטלפון לשחזור</item>
+        <item>החברות בקבוצה</item>
+        <item>הצעות שממתינות לבדיקה</item>
+        <item>נקודות השותף</item>
+        <item>דפי שיתוף והשורה בלוח המובילים</item>
+        <item>תוכניות טיול שמורות</item>
+    </string-array>
+    <string name="del_anon">מסלולים אנונימיים שכבר נשלחו לשיפור המפה אינם נמחקים, כי אינם מקושרים אליך</string>
+    <string name="del_content">תוכן שהוספת ואושר נשאר במפה ובמידע על האתר, והקרדיט בשמך מוחלף ב״גולש סקי-אין״.</string>
+    <string name="del_export">ייצא קודם את ימי הגלישה</string>
+    <string name="del_all">מחק הכול</string>
+    <string name="del_working">מוחק…</string>
+
+    <!-- "ייצוא, ייבוא, גיבוי ושחזור" -->
+    <string name="tr_title">גיבוי, ייצוא וייבוא</string>
+    <string name="tr_backup_last">גובה לאחרונה: %1$s · %2$d ימי גלישה</string>
+    <string name="tr_backup_never">עוד לא גובה</string>
+    <string name="tr_backup_off">הגיבוי כבוי. ימי הגלישה נמצאים רק בטלפון הזה</string>
+    <string name="tr_today_at">היום &#x2066;%1$s&#x2069;</string>
+    <string name="tr_at">&#x2066;%1$s&#x2069;</string>
+    <plurals name="tr_unbacked">
+        <item quantity="one">יום אחד עוד לא גובה. התחבר ל-Wi-Fi</item>
+        <item quantity="other">%1$d ימים עוד לא גובו. התחבר ל-Wi-Fi</item>
+    </plurals>
+    <string name="tr_backup_cell">גבה עכשיו בסלולר</string>
+    <string name="tr_add_recovery">כדי לשחזר אם הטלפון יאבד, הוסף אמצעי שחזור</string>
+    <string name="tr_backup_off_ask">למחוק גם את הגיבוי שכבר בשרת?</string>
+    <string name="tr_keep">השאר</string>
+    <string name="tr_sync_sub">מגבה עכשיו ומוריד מהשרת ימים שחסרים בטלפון</string>
+    <string name="tr_syncing">מסנכרן…</string>
+    <string name="tr_preparing">מכין…</string>
+    <string name="tr_synced">סונכרן עכשיו</string>
+    <string name="tr_no_signal_sync">אין קליטה. ננסה שוב כשתחזור קליטה</string>
+    <string name="tr_no_signal">אין קליטה. נסה שוב כשתחזור קליטה</string>
+    <string name="tr_failed">הפעולה לא הושלמה. מה שכבר הועבר נשאר</string>
+    <string name="tr_result">נוספו %1$d ימים, עודכנו %2$d, %3$d כבר היו</string>
+    <string name="tr_reading">מחשב מחדש את החופשות, הסטטיסטיקות והשיאים…</string>
+    <string name="tr_export_sub">קובץ אחד עם כל ימי הגלישה, שאפשר לייבא בכל טלפון</string>
+    <string name="tr_export_warn">הקובץ כולל את כל המסלולים שלך, גם הדרך למלון. שלח אותו רק למי שאתה סומך עליו</string>
+    <string name="tr_continue">המשך</string>
+    <string name="tr_exporting">מייצא יום %1$d מתוך %2$d</string>
+    <string name="tr_exporting_left">נותרו %1$d ימים</string>
+    <string name="tr_export_done">הקובץ נשמר · %1$d ימי גלישה</string>
+    <string name="tr_export_space">אין מספיק מקום ליצירת הקובץ. חסרים %1$d MB</string>
+    <string name="tr_export_failed">הקובץ לא נשמר</string>
+    <string name="tr_import_sub">קובץ שנוצר ב״ייצוא״ של סקי-אין</string>
+    <string name="tr_import_ask">בקובץ %1$d ימי גלישה, מ-&#x2066;%2$s&#x2069; עד &#x2066;%3$s&#x2069;. לייבא?</string>
+    <string name="tr_import_go">ייבא</string>
+    <string name="tr_importing">מייבא יום %1$d מתוך %2$d</string>
+    <string name="tr_bad_file">הקובץ לא נקרא. לא שונה דבר</string>
+    <string name="tr_newer">הקובץ נוצר בגרסה חדשה יותר. עדכן את האפליקציה ונסה שוב</string>
+    <string name="tr_restore_sub">ימי גלישה מהגיבוי בשרת שאינם בטלפון</string>
+    <string name="tr_restore_checking">בודק את הגיבוי…</string>
+    <string name="tr_restore_found">נמצאו %1$d ימי גלישה ב-%2$d חופשות</string>
+    <string name="tr_restore_go">שחזר</string>
+    <string name="tr_restore_none">אין בגיבוי ימים שחסרים בטלפון</string>
+    <string name="tr_cell_restore">להוריד בסלולר?</string>
+    <string name="tr_cell_size">גודל ההורדה: &#x2066;%1$d MB&#x2069;</string>
+    <string name="tr_cell_sync">יועברו &#x2066;%1$d MB&#x2069; ברשת הסלולרית. להמשיך?</string>
+    <string name="tr_download">הורד</string>
+    <string name="tr_wait_wifi">חכה ל-Wi-Fi</string>
+    <!-- development only: the first app's recording file (More > "פיתוח" > the same screen) -->
+    <string name="tr_first_app">ייבוא הקלטה מהאפליקציה הראשונה</string>
+</resources>

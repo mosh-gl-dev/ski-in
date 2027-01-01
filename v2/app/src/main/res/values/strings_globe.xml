@@ -33,6 +33,10 @@
     <string name="globe_map_on_phone">המפה במכשיר</string>
     <string name="globe_map_not_ready">המפה של האתר הזה עוד לא מוכנה</string>
     <string name="globe_site_info">מידע על האתר</string>
+    <!-- "המדינות שהורדתי" (spec 11): opens "מפות ואחסון" -->
+    <string name="globe_packs">המדינות שהורדתי</string>
+    <!-- the card's map line of a site in a country pack: "להורדה · [מדינה] · [X] MB" -->
+    <string name="globe_map_download">להורדה · %1$s · %2$s</string>
 
     <!-- the card of a group mark that does not come apart even at the closest look -->
     <plurals name="globe_group_title">

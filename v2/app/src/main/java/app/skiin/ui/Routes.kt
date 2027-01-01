@@ -114,6 +114,12 @@ fun TabsHost(state: ShellState, prefs: Prefs) {
     val tabs: @Composable () -> Unit = { TabBar(state.tab) { state.tab = it } }
     val soon: (Int) -> () -> Unit = { title -> { state.go(Dest.Soon(title)) } }
     HistoryStart()
+    // my saved figure for every screen that draws me, and a save still waiting for the server (spec 05)
+    val ctx = LocalContext.current
+    remember {
+        app.skiin.avatar.MyAvatar.load(ctx)
+        app.skiin.avatar.AvatarSync.start(ctx)
+    }
     when (state.tab) {
         Tab.Home -> HomeRoute(state, prefs, tabs)
         Tab.Holidays -> HolidaysRoute(state, tabs)
@@ -124,9 +130,15 @@ fun TabsHost(state: ShellState, prefs: Prefs) {
             MoreScreen(
                 partner = homeData(prefs).partner,
                 act = MoreActions(
-                    group = { state.go(Dest.Group) }, avatar = soon(R.string.more_avatar), sites = { state.go(Dest.SiteList(SiteListFrom.More)) },
-                    planner = soon(R.string.more_planner), editMap = { state.go(Dest.DevMap) }, navigate = { state.go(if (NavGuidance.active) Dest.NavGo else Dest.NavPlan) },
-                    transfer = soon(R.string.more_transfer), settings = { state.go(Dest.Settings) },
+                    group = { state.go(Dest.Group) }, avatar = { state.go(Dest.Avatar()) }, sites = { state.go(Dest.SiteList(SiteListFrom.More)) },
+                    // "עריכת המפה" and "ניווט בהר": the current site, else the last one (spec 03); guidance keeps its own site
+                    planner = { state.go(Dest.Planner()) },
+                    editMap = { app.skiin.map.MapSite.open(app.skiin.map.MapSite.pick(ctx)); state.go(Dest.DevMap) },
+                    navigate = {
+                        if (!NavGuidance.active) app.skiin.map.MapSite.open(app.skiin.map.MapSite.pick(ctx))
+                        state.go(if (NavGuidance.active) Dest.NavGo else Dest.NavPlan)
+                    },
+                    transfer = { state.go(Dest.Transfer()) }, settings = { state.go(Dest.Settings) },
                     partner = { state.tab = Tab.Partners },
                     devRecord = { state.go(Dest.DevRecord) }, devMap = { state.go(Dest.DevMap) }, devDay = { state.go(Dest.DevDay) },
                     devImport = { state.go(Dest.DevImport) }, devNavSim = { state.go(Dest.NavSim) },
@@ -212,17 +224,27 @@ private fun HomeRoute(state: ShellState, prefs: Prefs, tabs: @Composable () -> U
             onClick = { state.go(Dest.PermissionsAgain) },
         )
     }
+    // "היום על ההר" and "החופשה האחרונה" from the days of "חופשות" (spec 03); the sample of the design under "נתוני הדגמה"
+    val days = rememberHomeDays()
     val act = HomeActions(
-        avatar = soon(R.string.more_avatar), group = { state.go(Dest.Group) }, map = { state.go(Dest.DevMap) },
-        globe = { state.go(Dest.Globe) }, timeline = soon(R.string.today_timeline), holiday = soon(R.string.away_last_holiday),
-        planner = soon(R.string.more_planner), sites = { state.go(Dest.SiteList(SiteListFrom.Home)) },
+        avatar = { state.go(Dest.Avatar()) }, group = { state.go(Dest.Group) },
+        // "למפת ההר": the site the phone is at when its map is here, else the last one the map showed (spec 03)
+        map = {
+            app.skiin.map.MapSite.open(app.skiin.map.MapSite.pick(context))
+            state.go(Dest.DevMap)
+        },
+        globe = { state.go(Dest.Globe) },
+        timeline = { days.todayDate?.let { state.go(Dest.DayLine(it)) } },
+        holiday = { days.holidayId?.let { state.go(Dest.Trip(it)) } },
+        planner = { state.go(Dest.Planner()) }, sites = { state.go(Dest.SiteList(SiteListFrom.Home)) },
     )
     val here = place.atSite(now)
     val resort = if (here) place.here else place.last
     // the group strip is live while home is open (spec 12, "מצב הקבוצה")
     val grp by GroupRepo.state.collectAsStateWithLifecycle()
     app.skiin.group.HoldGroupLine()
-    val data = homeData(prefs).let { if (resort.isEmpty()) it else it.copy(resort = resort) }.let { d ->
+    val data = homeData(prefs).let { if (resort.isEmpty()) it else it.copy(resort = resort) }
+        .let { if (prefs.devSampleData) it else it.copy(today = days.today, lastHoliday = days.holiday) }.let { d ->
         val g = grp.group ?: return@let d
         val hidden = prefs.hideMe
         val fresh = g.members.count { m -> m.id != grp.me && !m.hidden && grp.points[m.id]?.let { now - it.t < ON_MOUNTAIN_MS } == true }
@@ -287,11 +309,18 @@ fun SettingsRoute(state: ShellState, prefs: Prefs) {
         resort = data.resort,
         inGroup = data.group != null,
         missingPerms = Perm.entries.count { it !in live.granted },
-        maps = data.maps,
+        // "הגודל הכולל בשורה 'מפות שהורדו' בהגדרות שווה לשורת הסיכום" of "מפות ואחסון"
+        maps = app.skiin.packs.rememberPacksLine() ?: data.maps.takeIf { prefs.devSampleData },
         partner = data.partner,
-        hasSkiDays = data.lastHoliday != null,
         version = stringResource(R.string.set_version_value, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE),
-    )
+    ).let { f ->
+        // "ייצוא" and the backup line from the stored days (spec 11); the units row from the saved choice
+        val b = app.skiin.transfer.rememberBackupFacts(values.autoBackup)
+        f.copy(
+            hasSkiDays = b.hasSkiDays, backupStatus = b.status, backupWarn = b.warn,
+            imperial = app.skiin.settings.rememberUnits() == app.skiin.core.units.UnitSystem.Imperial,
+        )
+    }
     SettingsScreen(
         values, facts,
         SettingsActions(
@@ -304,10 +333,18 @@ fun SettingsRoute(state: ShellState, prefs: Prefs) {
                 open(context, Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + context.packageName)))
             },
             checklist = { state.go(Dest.PermissionsAgain) },
-            units = soon(R.string.set_units), notifications = { state.go(Dest.Notifications) }, maps = soon(R.string.set_maps),
-            account = soon(R.string.set_account), restore = soon(R.string.set_restore), export = soon(R.string.set_export),
-            import = soon(R.string.set_import), sync = soon(R.string.set_sync),
-            partner = soon(R.string.set_partners), about = soon(R.string.set_about_row),
+            units = { state.go(Dest.Units) }, notifications = { state.go(Dest.Notifications) }, maps = { state.go(Dest.Packs) },
+            account = { state.go(Dest.Account) },
+            restore = { state.go(Dest.Transfer(app.skiin.transfer.Flow.Restore)) },
+            export = { state.go(Dest.Transfer(app.skiin.transfer.Flow.Export)) },
+            import = { state.go(Dest.Transfer(app.skiin.transfer.Flow.Import)) },
+            sync = { state.go(Dest.Transfer(app.skiin.transfer.Flow.Sync)) },
+            backupCell = { state.go(Dest.Transfer(app.skiin.transfer.Flow.BackupNow)) },
+            backupOff = { deleteServer ->
+                save(values.copy(autoBackup = false))
+                if (deleteServer) app.skiin.transfer.TransferModel.deleteBackup(context)
+            },
+            partner = soon(R.string.set_partners), about = { state.go(Dest.About) },
             privacy = { state.go(Dest.PrivacyAgain) },
         ),
     )

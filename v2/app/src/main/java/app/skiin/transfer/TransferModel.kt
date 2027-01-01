@@ -1,0 +1,353 @@
+package app.skiin.transfer
+
+import android.content.Context
+import android.net.Uri
+import android.provider.DocumentsContract
+import androidx.annotation.StringRes
+import app.skiin.BuildConfig
+import app.skiin.Prefs
+import app.skiin.R
+import app.skiin.core.Rules
+import app.skiin.core.packs.PackNet
+import app.skiin.core.transfer.DayMerge
+import app.skiin.core.transfer.ExportDay
+import app.skiin.core.transfer.Manifest
+import app.skiin.core.transfer.Merge
+import app.skiin.core.transfer.MergeCount
+import app.skiin.core.transfer.SkiinFile
+import app.skiin.core.transfer.SyncPlan
+import app.skiin.core.transfer.TransferCount
+import app.skiin.core.transfer.TransferError
+import app.skiin.core.transfer.TransferRules
+import app.skiin.net.Api
+import app.skiin.packs.PackNets
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import java.io.IOException
+import java.time.LocalDate
+
+/** The four flows of spec 11, "ייצוא, ייבוא, גיבוי ושחזור", and "גבה עכשיו בסלולר". */
+enum class Flow { Export, Import, Restore, Sync, BackupNow }
+
+/** A question waiting for the user. */
+sealed interface Ask {
+    /** "בקובץ N ימי גלישה, מ-[תאריך] עד [תאריך]. לייבא?" */
+    data class Import(val uri: Uri, val days: Int, val first: LocalDate, val last: LocalDate) : Ask
+    /** "נמצאו N ימי גלישה ב-M חופשות" with "שחזר". */
+    data class Restore(val days: Int, val holidays: Int) : Ask
+    /** The size in MB before moving it on mobile data: "להוריד בסלולר?" (restore) or above 5 MB (sync, backup). */
+    data class Cellular(val flow: Flow, val mb: Long) : Ask
+}
+
+/** What the screen says when a flow ended. */
+sealed interface Note {
+    /** "נוספו N ימים, עודכנו K, M כבר היו". */
+    data class Result(val flow: Flow, val count: MergeCount) : Note
+    data class Exported(val days: Int) : Note
+    /** A sentence of the string files, with its one number when it has one. */
+    data class Say(@StringRes val text: Int, val arg: Long? = null) : Note
+}
+
+/** Everything the transfer screen shows; the flows outlive the screen, so this lives in [TransferModel]. */
+data class TransferState(
+    val busy: Flow? = null,
+    /** Days done and the days of the flow, for "מייבא יום N מתוך M"; of = 0 while it is still counting. */
+    val done: Int = 0,
+    val of: Int = 0,
+    /** The days are being processed again before the result shows. */
+    val reading: Boolean = false,
+    val ask: Ask? = null,
+    val note: Note? = null,
+)
+
+/**
+ * Runs export, import, restore, sync and the automatic backup off the main thread, one at a time, for as long as the
+ * process lives. Every flow ends in a [Note]; import and restore never delete anything from the phone (spec 11).
+ */
+object TransferModel {
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val flow = MutableStateFlow(TransferState())
+    private var job: Job? = null
+    @Volatile private var stopped = false
+    /** What the cellular question is about, until it is answered. */
+    private var pending: (suspend () -> Unit)? = null
+
+    val state: StateFlow<TransferState> get() = flow
+
+    val running: Boolean get() = job?.isActive == true
+
+    /** "עצור": what was already done stays. */
+    fun stop() {
+        stopped = true
+    }
+
+    fun dismiss() = flow.update { it.copy(note = null, ask = null) }
+
+    private fun run(f: Flow, work: suspend () -> Unit) {
+        if (running) return
+        stopped = false
+        flow.value = TransferState(busy = f)
+        job = scope.launch {
+            try {
+                work()
+            } catch (e: Api.Fail) {
+                val text = if (e.status == 0) (if (f == Flow.Sync) R.string.tr_no_signal_sync else R.string.tr_no_signal) else R.string.tr_failed
+                end(Note.Say(text))
+            } catch (e: Exception) {
+                // the reason is not logged: a message of a reader may quote a line of a recording
+                android.util.Log.e("SkiIn", "transfer: ${f.name} failed (" + e.javaClass.simpleName + ")")
+                end(Note.Say(R.string.tr_failed))
+            }
+        }
+    }
+
+    private fun end(n: Note?, ask: Ask? = null) {
+        flow.value = TransferState(note = n, ask = ask)
+    }
+
+    private fun progress(done: Int, of: Int) = flow.update { it.copy(done = done, of = of) }
+
+    /** Recomputes holidays, statistics and records before the result shows (spec 11). */
+    private suspend fun reread(days: PhoneDays, n: Note) {
+        flow.update { it.copy(reading = true) }
+        days.settled()
+        end(n)
+    }
+
+    // ------------------------------------------------------------------ export
+
+    /** Writes every ski day into [uri], a file the user created in Android's save dialog. */
+    fun export(ctx: Context, uri: Uri) = run(Flow.Export) {
+        val app = ctx.applicationContext
+        val days = PhoneDays(app)
+        val list = days.ski()
+        if (list.isEmpty()) return@run end(Note.Say(R.string.set_export_none))
+        progress(0, list.size)
+        val m = Manifest(TransferRules.FORMAT_VERSION, LocalDate.now(), BuildConfig.VERSION_NAME, Rules.DAY_RULES_VERSION, list)
+        try {
+            val out = app.contentResolver.openOutputStream(uri, "wt") ?: throw IOException("no stream")
+            out.use { SkiinFile.write(it, m, days::lines, { n -> progress(n, list.size) }, { stopped }) }
+        } catch (e: IOException) {
+            drop(app, uri)
+            val full = (e.message ?: "").let { it.contains("ENOSPC") || it.contains("No space", ignoreCase = true) }
+            return@run end(if (full) Note.Say(R.string.tr_export_space, TransferCount.mb(list.sumOf { days.bytes(it.date) })) else Note.Say(R.string.tr_export_failed))
+        }
+        if (stopped) {
+            drop(app, uri)
+            return@run end(null)
+        }
+        end(Note.Exported(list.size))
+    }
+
+    /** A file left half written is no export: it goes. */
+    private fun drop(ctx: Context, uri: Uri) {
+        runCatching { DocumentsContract.deleteDocument(ctx.contentResolver, uri) }
+    }
+
+    // ------------------------------------------------------------------ import
+
+    /** Reads only the table of contents of the picked file and asks before anything changes. */
+    fun pickedForImport(ctx: Context, uri: Uri) = run(Flow.Import) {
+        val m = try {
+            ctx.contentResolver.openInputStream(uri)?.use { SkiinFile.readManifest(it) } ?: throw TransferError(TransferError.Kind.Unreadable)
+        } catch (e: TransferError) {
+            return@run end(Note.Say(if (e.kind == TransferError.Kind.Newer) R.string.tr_newer else R.string.tr_bad_file))
+        } catch (e: IOException) {
+            return@run end(Note.Say(R.string.tr_bad_file))
+        } catch (e: SecurityException) {
+            return@run end(Note.Say(R.string.tr_bad_file))
+        }
+        val first = m.first
+        val last = m.last
+        if (first == null || last == null) return@run end(Note.Say(R.string.tr_bad_file))
+        end(null, Ask.Import(uri, m.days.size, first, last))
+    }
+
+    /** "ייבא": merges day by day by spec 10, rule 4. A day cut in the middle is not kept; a second import completes it. */
+    fun import(ctx: Context, uri: Uri) = run(Flow.Import) {
+        val app = ctx.applicationContext
+        val days = PhoneDays(app)
+        val local = days.all().associateBy { it.date }
+        var count = MergeCount()
+        var n = 0
+        try {
+            val total = app.contentResolver.openInputStream(uri)?.use { SkiinFile.readManifest(it) }?.days?.size
+                ?: throw TransferError(TransferError.Kind.Unreadable)
+            progress(0, total)
+            app.contentResolver.openInputStream(uri)?.use { input ->
+                SkiinFile.read(input, { day, lines ->
+                    n++
+                    count += merge(days, local[day.date], day, lines)
+                    progress(n, total)
+                }, { stopped })
+            } ?: throw TransferError(TransferError.Kind.Unreadable)
+        } catch (e: TransferError) {
+            if (count == MergeCount()) return@run end(Note.Say(if (e.kind == TransferError.Kind.Newer) R.string.tr_newer else R.string.tr_bad_file))
+        } catch (_: IOException) {
+            // the file broke inside a day: that day was dropped, the ones before it stay
+        }
+        reread(days, Note.Result(Flow.Import, count))
+    }
+
+    /** One incoming day against the phone's copy; the phone keeps a day being recorded right now. */
+    private fun merge(days: PhoneDays, local: ExportDay?, incoming: ExportDay, lines: Sequence<String>): Merge {
+        if (days.busy(incoming.date)) return Merge.Keep
+        val m = DayMerge.decide(local, incoming)
+        if (m == Merge.Keep) return m
+        // the table of contents only promised the recording time: the day itself decides
+        val wrote = days.write(incoming.date, lines) { ms -> local == null || ms >= local.recordedMs + TransferRules.REPLACE_LONGER_MS }
+        return if (wrote) m else Merge.Keep
+    }
+
+    // ------------------------------------------------------------------ restore
+
+    /** "שחזור מגיבוי": what the backup holds that the phone lacks. */
+    fun checkRestore(ctx: Context) = run(Flow.Restore) {
+        val app = ctx.applicationContext
+        val days = PhoneDays(app)
+        val missing = missing(app, days)
+        if (missing.isEmpty()) return@run end(Note.Say(R.string.tr_restore_none))
+        end(null, Ask.Restore(missing.size, TransferCount.holidays(missing.map { it.first.day })))
+    }
+
+    /** "שחזר": asks first on mobile data, with the size. */
+    fun restore(ctx: Context) = run(Flow.Restore) {
+        val app = ctx.applicationContext
+        val days = PhoneDays(app)
+        val missing = missing(app, days)
+        if (missing.isEmpty()) return@run end(Note.Say(R.string.tr_restore_none))
+        val go: suspend () -> Unit = { download(app, days, missing, Flow.Restore, same = 0) }
+        if (PackNets.now(app) != PackNet.Wifi) {
+            pending = go
+            return@run end(null, Ask.Cellular(Flow.Restore, TransferCount.mb(missing.sumOf { it.first.bytes })))
+        }
+        go()
+    }
+
+    private suspend fun missing(ctx: Context, days: PhoneDays): List<Pair<BackedDay, Merge>> {
+        val server = BackupNet.list(ctx)
+        val local = days.all().associateBy { it.date }
+        return server.mapNotNull { b -> DayMerge.decide(local[b.day.date], b.day).takeIf { it != Merge.Keep }?.let { b to it } }
+    }
+
+    private suspend fun download(ctx: Context, days: PhoneDays, list: List<Pair<BackedDay, Merge>>, f: Flow, same: Int) {
+        flow.update { it.copy(busy = f) }
+        val local = days.all().associateBy { it.date }
+        val prefs = TransferPrefs(ctx)
+        var count = MergeCount(kept = same)
+        list.forEachIndexed { i, (b, _) ->
+            if (stopped) return@forEachIndexed
+            progress(i, list.size)
+            val lines = BackupNet.get(ctx, b.day.date)
+            val m = if (lines == null) Merge.Keep else merge(days, local[b.day.date], b.day, lines)
+            // a day that came from the backup is in it as it is now: it does not go up again
+            if (m != Merge.Keep) prefs.sent = prefs.sent + (b.day.date to days.stamp(b.day.date))
+            count += m
+        }
+        progress(list.size, list.size)
+        reread(days, Note.Result(f, count))
+    }
+
+    /** The answer to [Ask.Cellular]: go on, or wait for Wi-Fi. */
+    fun cellular(ctx: Context, go: Boolean) {
+        val work = pending
+        val f = (flow.value.ask as? Ask.Cellular)?.flow
+        pending = null
+        if (!go || work == null || f == null) return dismiss()
+        run(f) { work() }
+    }
+
+    // ------------------------------------------------------------------ sync and backup
+
+    /** "סנכרון": backs up now and brings down what the phone lacks, on any network; above 5 MB on mobile data it asks. */
+    fun sync(ctx: Context) = run(Flow.Sync) { syncWork(ctx.applicationContext, Flow.Sync, down = true, ask = true) }
+
+    /** "גבה עכשיו בסלולר": the backup only. */
+    fun backupNow(ctx: Context) = run(Flow.BackupNow) { syncWork(ctx.applicationContext, Flow.BackupNow, down = false, ask = true) }
+
+    /**
+     * The automatic backup (spec 03): once in [TransferRules.BACKUP_EVERY_MS], on Wi-Fi only, up only. Called when
+     * the app opens; does nothing while another flow runs or when the switch is off.
+     */
+    fun maybeBackup(ctx: Context) {
+        val app = ctx.applicationContext
+        val prefs = TransferPrefs(app)
+        val wifi = PackNets.now(app) == PackNet.Wifi
+        if (wifi) prefs.lastWifiMs = System.currentTimeMillis()
+        // nothing goes to the server before the first run is done (the privacy screen is confirmed there)
+        if (!Prefs(app).onboardDone || !Prefs(app).autoBackup || !wifi || running) return
+        if (prefs.deleteBackupPending) {
+            scope.launch { if (runCatching { BackupNet.deleteAll(app) }.isSuccess) prefs.deleteBackupPending = false }
+            return
+        }
+        if (System.currentTimeMillis() - prefs.lastBackupMs < TransferRules.BACKUP_EVERY_MS) return
+        scope.launch {
+            // quietly: nothing of it shows on the screen, and a failure waits for the next opening
+            runCatching { syncWork(app, Flow.BackupNow, down = false, ask = false, quiet = true) }
+        }
+    }
+
+    private suspend fun syncWork(ctx: Context, f: Flow, down: Boolean, ask: Boolean, quiet: Boolean = false) {
+        val days = PhoneDays(ctx)
+        val prefs = TransferPrefs(ctx)
+        val phone = days.ski()
+        // the automatic backup of a phone without ski days has nothing to say to the server
+        if (quiet && phone.isEmpty()) return
+        val server = BackupNet.list(ctx)
+        val plan = SyncPlan.of(phone, days::stamp, prefs.sent, server.map { it.day }, deleted = emptySet())
+        val down0 = if (down) plan.download else emptyList()
+        val bytes = plan.upload.sumOf { days.bytes(it) / PLAIN_TO_GZIP } + down0.sumOf { (d, _) -> server.first { it.day.date == d.date }.bytes }
+        val go: suspend () -> Unit = {
+            if (!quiet) flow.update { it.copy(busy = f) }
+            val byDate = phone.associateBy { it.date }
+            plan.upload.forEachIndexed { i, date ->
+                if (stopped && !quiet) return@forEachIndexed
+                if (!quiet) progress(i, plan.upload.size + down0.size)
+                val day = byDate[date] ?: return@forEachIndexed
+                val stamp = days.stamp(date)
+                val packed = days.packed(date) ?: return@forEachIndexed
+                BackupNet.put(ctx, day, stamp, packed)
+                prefs.sent = prefs.sent + (date to stamp)
+            }
+            for (date in plan.remove) BackupNet.delete(ctx, date)
+            prefs.lastBackupMs = System.currentTimeMillis()
+            prefs.backedDays = BackupNet.list(ctx).size
+            if (down) {
+                val list = down0.map { (d, m) -> server.first { it.day.date == d.date } to m }
+                download(ctx, days, list, f, same = plan.same)
+            } else if (!quiet) {
+                end(Note.Result(f, MergeCount(kept = plan.same)))
+            }
+        }
+        if (ask && !quiet && PackNets.now(ctx) == PackNet.Cellular && bytes > TransferRules.CELL_ASK_BYTES) {
+            pending = go
+            return end(null, Ask.Cellular(f, TransferCount.mb(bytes)))
+        }
+        go()
+    }
+
+    /** "כיבוי הגיבוי" answered "מחק מהשרת": without signal it waits for the next backup check. */
+    fun deleteBackup(ctx: Context) {
+        val app = ctx.applicationContext
+        scope.launch {
+            val prefs = TransferPrefs(app)
+            try {
+                BackupNet.deleteAll(app)
+                prefs.deleteBackupPending = false
+                prefs.sent = emptyMap()
+                prefs.backedDays = 0
+            } catch (_: Exception) {
+                prefs.deleteBackupPending = true
+            }
+        }
+    }
+
+    /** Not in the spec: a day's file shrinks about this much in gzip; only for the size shown before a sync. */
+    private const val PLAIN_TO_GZIP = 5
+}

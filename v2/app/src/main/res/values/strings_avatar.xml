@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "הדמות שלי" (spec 05): the figure editor. The names of the shades are those of the spec's lists. -->
+<resources>
+    <string name="av_title">הדמות שלי</string>
+    <string name="av_name">השם שלי</string>
+    <string name="av_name_hint">שם תצוגה, 2 עד 16 תווים</string>
+    <string name="av_name_bad">השם צריך 2 עד 16 תווים: אותיות, ספרות, רווח או מקף</string>
+    <string name="av_surprise">הפתע אותי</string>
+    <string name="av_preview">תצוגה מקדימה של הדמות. גרירה לצדדים מסובבת אותה</string>
+    <string name="av_save">שמור</string>
+    <string name="av_save_failed">השמירה לא הצליחה, נסה שוב</string>
+    <!-- spec 10, the "אין קליטה" table: "שמירת דמות" -->
+    <string name="av_saved_offline">נשמר. החברים יראו את הדמות החדשה כשתחזור קליטה</string>
+
+    <!-- "לצאת בלי לשמור?" (spec 05; spec 10, rule 10) -->
+    <string name="av_leave_title">לצאת בלי לשמור?</string>
+    <string name="av_leave_body">השינויים בדמות עוד לא נשמרו. החברים רואים את הדמות הקודמת.</string>
+    <string name="av_leave_save">שמור</string>
+    <string name="av_leave_discard">אל תשמור</string>
+    <string name="av_leave_stay">המשך לערוך</string>
+
+    <!-- the rows, in the spec's order -->
+    <string name="av_row_who">מי אני</string>
+    <string name="av_row_age">גיל</string>
+    <string name="av_row_skin">צבע עור</string>
+    <string name="av_row_helmet">קסדה</string>
+    <string name="av_row_lens">משקפת</string>
+    <string name="av_row_jacket">מעיל</string>
+    <string name="av_row_gloves">כפפות</string>
+    <string name="av_row_pants">מכנסיים</string>
+    <string name="av_row_skis">מגלשיים</string>
+
+    <string name="av_who_man">גבר</string>
+    <string name="av_who_woman">אישה</string>
+    <string name="av_age_adult">מבוגר</string>
+    <string name="av_age_teen">נוער</string>
+    <string name="av_age_child">ילד</string>
+
+    <string name="av_skin_very_light">בהיר מאוד</string>
+    <string name="av_skin_light">בהיר</string>
+    <string name="av_skin_wheat">חיטה</string>
+    <string name="av_skin_tan">שזוף</string>
+    <string name="av_skin_brown">חום</string>
+    <string name="av_skin_dark">כהה</string>
+
+    <string name="av_lens_clear">שקופה</string>
+    <string name="av_lens_amber">ענבר</string>
+
+    <!-- colour names shared by the rows of gear and clothes -->
+    <string name="av_c_white">לבן</string>
+    <string name="av_c_black">שחור</string>
+    <string name="av_c_red">אדום</string>
+    <string name="av_c_blue">כחול</string>
+    <string name="av_c_orange">כתום</string>
+    <string name="av_c_pink">ורוד</string>
+    <string name="av_c_ice_blue">כחול קרח</string>
+    <string name="av_c_green">ירוק</string>
+    <string name="av_c_silver">כסוף</string>
+    <string name="av_c_violet">סגול</string>
+    <string name="av_c_yellow">צהוב</string>
+    <string name="av_c_grey">אפור</string>
+    <string name="av_c_navy">כחול כהה</string>
+    <string name="av_c_olive">ירוק זית</string>
+
+    <!-- read aloud for a colour circle: "מעיל: סגול, נבחר" -->
+    <string name="av_choice_a11y">%1$s: %2$s</string>
+    <string name="av_selected">נבחר</string>
+</resources>

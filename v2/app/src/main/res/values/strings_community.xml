@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "הוספת מידע" and what skiers added on "מידע על אתר" (spec 07). Numbers inside a sentence come wrapped in a
+     left-to-right isolate (\u2066 ... \u2069) so they read in the right order in the RTL text. -->
+<resources>
+    <!-- the site page: states of the four parts -->
+    <string name="cm_pending">בבדיקה</string>
+    <string name="cm_offline_copy">אין קליטה. מוצג המצב האחרון שידוע</string>
+    <string name="cm_error_copy">לא הצלחנו לטעון. מוצג המצב האחרון שידוע</string>
+    <string name="cm_updated">עודכן לפני %1$s</string>
+    <string name="cm_offline_none">אין קליטה. מידע מגולשים יוצג כשתחזור קליטה</string>
+    <string name="cm_error_none">לא הצלחנו לטעון</string>
+    <string name="cm_retry">נסה שוב</string>
+    <string name="cm_price">\u2066%1$d %2$s\u2069</string>
+    <string name="cm_price_bare">\u2066%1$d\u2069</string>
+    <string name="cm_rating">\u2066%1$d/5\u2069</string>
+    <string name="cm_age_min">\u2066%1$d\u2069 דק׳</string>
+    <string name="cm_age_hours">\u2066%1$d\u2069 שעות</string>
+    <string name="cm_age_days">\u2066%1$d\u2069 ימים</string>
+
+    <!-- "הוספת מידע" -->
+    <string name="add_title">הוספת מידע %1$s</string>
+    <string name="add_what">מה אתה מוסיף</string>
+    <string name="add_kind_food">מסעדה</string>
+    <string name="add_kind_rent">השכרת ציוד</string>
+    <string name="add_kind_tip">טיפ</string>
+    <string name="add_kind_parking">חניה והגעה</string>
+    <string name="add_kind_fix">תיקון במפה</string>
+    <string name="add_kind_photo">תמונה</string>
+    <string name="add_photo_soon">תמונות עוד לא נשלחות בגרסה הזו</string>
+    <string name="add_name_food">שם המסעדה</string>
+    <string name="add_name_title">כותרת קצרה</string>
+    <string name="add_where">איפה על ההר</string>
+    <string name="add_where_pick">בחר נקודה על המפה</string>
+    <string name="add_where_no_map">המפה של האתר עוד לא במכשיר. בלי מפה אי אפשר לבחור נקודה</string>
+    <string name="add_price_food">מחיר טיפוסי (%1$s)</string>
+    <string name="add_price_rent">מחיר ליום (%1$s)</string>
+    <string name="add_price_food_bare">מחיר טיפוסי</string>
+    <string name="add_price_rent_bare">מחיר ליום</string>
+    <string name="add_order">מה כדאי להזמין</string>
+    <string name="add_detail">פירוט</string>
+    <string name="add_rating">הדירוג שלך</string>
+    <string name="add_rating_of">\u2066%1$d\u2069 מתוך \u20665\u2069</string>
+    <string name="add_rating_star">פתית %1$d</string>
+    <string name="add_points">\u2066+%1$d\u2069 נקודות שותף על מידע חדש שאושר</string>
+    <string name="add_send">שלח</string>
+    <string name="add_sending">שולח…</string>
+    <string name="add_credit">יוצג לצד השם %1$s</string>
+    <string name="add_explain">כל מה שנשלח נבדק לפני שהוא מופיע בדף האתר. המיקום שלך לא נשלח, רק הנקודה שבחרת.</string>
+    <string name="add_sent">קיבלנו. המידע בבדיקה, והנקודות יתווספו אחרי אישור</string>
+    <string name="add_queued">נשמר. יישלח כשתחזור קליטה</string>
+    <string name="add_failed">לא הצלחנו לשלוח</string>
+    <string name="add_full">הגעת למספר ההוספות להיום</string>
+    <string name="add_proposals_full">שלחת היום \u206620\u2069 הצעות. אפשר להמשיך מחר</string>
+    <string name="add_outside">הנקודה מחוץ לשטח האתר</string>
+    <string name="add_leave_title">לצאת בלי לשמור?</string>
+    <string name="add_leave">צא</string>
+    <string name="add_keep">המשך לערוך</string>
+    <string name="add_dup_title">כבר קיים %1$s</string>
+    <string name="add_dup_body">לעדכן אותו במקום להוסיף?</string>
+    <string name="add_dup_update">עדכן אותו</string>
+    <string name="add_dup_new">הוסף בכל זאת</string>
+    <string name="add_queue_dropped">פריט שלא נשלח במשך \u206630\u2069 יום נמחק מתור השליחה</string>
+
+    <!-- the errors under the fields -->
+    <string name="add_err_name">צריך שם בין \u20662\u2069 ל-\u206660\u2069 תווים</string>
+    <string name="add_err_name_letter">השם צריך לכלול לפחות אות אחת</string>
+    <string name="add_err_title">צריך כותרת בין \u20663\u2069 ל-\u206680\u2069 תווים</string>
+    <string name="add_err_detail">צריך פירוט בין \u206610\u2069 ל-\u2066500\u2069 תווים</string>
+    <string name="add_err_order">עד \u2066500\u2069 תווים</string>
+    <string name="add_err_price">מספר שלם בין \u20661\u2069 ל-\u2066999\u2069</string>
+    <string name="add_err_rating">בחר דירוג</string>
+    <string name="add_err_point">בחר נקודה על המפה</string>
+
+    <!-- the point picker: the named spots of the site's map, until the map has its "בחירת נקודה" mode -->
+    <string name="spot_title">איפה על ההר</string>
+    <string name="spot_search">חיפוש מקום במפה</string>
+    <string name="spot_lift_bottom">תחנה תחתונה · %1$s</string>
+    <string name="spot_lift_top">תחנה עליונה · %1$s</string>
+    <string name="spot_run">מסלול · %1$s</string>
+    <string name="spot_place">%1$s</string>
+    <string name="spot_none">אין במפה מקומות עם שם</string>
+</resources>

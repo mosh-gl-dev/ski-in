@@ -133,7 +133,7 @@ svg{width:100%;height:520px}.empty{position:absolute;inset:0;display:grid;place-
 #bub{position:absolute;background:#0d1b2a;border:1px solid #2c4560;padding:6px 10px;border-radius:8px;display:none}
 .bars{display:flex;gap:3px;align-items:flex-end;height:80px;padding:10px}.bars div{background:#3d8bfd;flex:1;position:relative}
 </style></head><body>
-<header><b>סקי-אין · מבט חי</b><a href="/admin/queue" id="qmenu">שינויי מפה</a><a href="/admin/hours">שעות סגירה</a><span class="sp"></span><a href="/admin/logout">יציאה</a></header>
+<header><b>סקי-אין · מבט חי</b><a href="/admin/queue" id="qmenu">שינויי מפה</a><a href="/admin/hours">שעות סגירה</a><a href="/admin/content">תוכן מגולשים</a><span class="sp"></span><a href="/admin/logout">יציאה</a></header>
 <div class="sum"><div>אתרים פעילים<span id="s1">–</span></div><div>גולשים עכשיו<span id="s2">–</span></div>
 <div>קבוצות פעילות<span id="s3">–</span></div><div>חשבונות<span id="s4">–</span></div></div>
 <div id="upd">טוען…</div>
@@ -202,7 +202,7 @@ button.main{background:#3d8bfd;border-color:#3d8bfd;font-weight:600}button:disab
 .cb{display:inline-flex;gap:4px;align-items:center}.col{border:2px solid transparent}.col.sug{border-color:#ffd54f}.col.on{background:#3d8bfd}
 #bub{position:fixed;background:#0d1b2a;border:1px solid #2c4560;padding:4px 8px;border-radius:8px;display:none}
 </style></head><body>
-<header><b>סקי-אין · שינויי מפה</b><a href="/admin">מבט חי</a><a class="on" href="/admin/queue">שינויי מפה</a><a href="/admin/hours">שעות סגירה</a><span class="sp"></span><a href="/admin/logout">יציאה</a></header>
+<header><b>סקי-אין · שינויי מפה</b><a href="/admin">מבט חי</a><a class="on" href="/admin/queue">שינויי מפה</a><a href="/admin/hours">שעות סגירה</a><a href="/admin/content">תוכן מגולשים</a><span class="sp"></span><a href="/admin/logout">יציאה</a></header>
 <div class="bar"><button class="tab" data-t="pending">ממתינים <span id="c_pending"></span></button>
 <button class="tab" data-t="published">פורסמו <span id="c_published"></span></button>
 <button class="tab" data-t="rejected">נדחו <span id="c_rejected"></span></button>
@@ -327,7 +327,7 @@ table{width:100%;border-collapse:collapse;margin-top:8px}td,th{padding:6px;text-
 tr.s{cursor:pointer}tr.s:hover,tr.on{background:#1d3450}.muted{color:#9fb3c8;font-size:13px}
 #det{background:#16283b;border-radius:12px;padding:16px;min-height:200px}#msg{min-height:1.2em;margin-top:8px}#msg.e{color:#ff8a80}
 </style></head><body>
-<header><b>סקי-אין · שעות סגירה</b><a href="/admin">מבט חי</a><a href="/admin/queue">שינויי מפה</a><a class="on" href="/admin/hours">שעות סגירה</a><span class="sp"></span><a href="/admin/logout">יציאה</a></header>
+<header><b>סקי-אין · שעות סגירה</b><a href="/admin">מבט חי</a><a href="/admin/queue">שינויי מפה</a><a class="on" href="/admin/hours">שעות סגירה</a><a href="/admin/content">תוכן מגולשים</a><span class="sp"></span><a href="/admin/logout">יציאה</a></header>
 <main><section><input id="q" maxlength="40" placeholder="חיפוש אתר"><table><thead><tr><th>אתר</th><th>מדינה</th><th>שעות</th></tr></thead>
 <tbody id="rows"></tbody></table></section><section><div id="det"><p class="muted">בחרו אתר מהרשימה</p></div></section></main>
 <script>
@@ -351,4 +351,74 @@ async function save(){const out={'*':$('def').value};document.querySelectorAll('
   const x=sites.find(s=>s.id==sel);if(x){x.n=Object.values(out).filter(v=>v).length;rows()}}
  catch(e){$('msg').className='e';$('msg').textContent=(e&&e.he)||'לא נשמר. נסה שוב'}}
 $('q').oninput=rows;api('/admin/api/hours').then(d=>{sites=d.sites;rows();if(sel)load()}).catch(()=>{$('rows').innerHTML='<tr><td>לא הצלחנו לטעון</td></tr>'});
+</script></body></html>"""
+
+# What skiers added to sites (spec 12, "אישור תוכן"; spec 07, "הוספת מידע") and the ski-pass prices ("מחירי סקי-פס");
+# data and decisions in skiin/community.py. No name, account or phone of the sender is shown here.
+CONTENT_HTML = """<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>סקי-אין · תוכן מגולשים</title>
+<meta name="robots" content="noindex"><style>
+body{font:15px system-ui,sans-serif;background:#0d1b2a;color:#e8eef5;margin:0}
+header{display:flex;gap:18px;align-items:center;padding:12px 20px;background:#16283b}
+header b{font-size:18px}header a{color:#9fc3ff}header a.on{color:#fff;font-weight:700;text-decoration:none}header .sp{flex:1}
+.bar{display:flex;gap:10px;align-items:center;padding:12px 20px;flex-wrap:wrap}
+.tab{background:#16283b;border:1px solid #2c4560;color:inherit;border-radius:8px;padding:7px 14px;cursor:pointer;font:inherit}
+.tab.on{background:#3d8bfd;border-color:#3d8bfd}
+select,input{font:inherit;padding:7px;border-radius:8px;border:1px solid #2c4560;background:#0d1b2a;color:inherit}
+main{display:grid;grid-template-columns:minmax(380px,40%) 1fr;gap:16px;padding:0 20px 20px}
+.row{background:#16283b;border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer;display:grid;gap:3px}
+.row:hover,.row.on{background:#1d3450}.muted{color:#9fb3c8;font-size:13px}
+.tag{border-radius:6px;padding:1px 8px;font-size:13px;background:#2c4560}.tag.warn{background:#8a5a00}
+#det{background:#16283b;border-radius:12px;padding:16px;min-height:200px}.card{background:#0f2133;border-radius:10px;padding:10px 12px;margin-top:10px}
+button{font:inherit;padding:7px 14px;border-radius:8px;border:1px solid #2c4560;background:#22384f;color:inherit;cursor:pointer}
+button.main{background:#3d8bfd;border-color:#3d8bfd;font-weight:600}.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+#msg{color:#ff8a80;min-height:1.2em;margin-top:8px}p.pre{white-space:pre-wrap}
+</style></head><body>
+<header><b>סקי-אין · תוכן מגולשים</b><a href="/admin">מבט חי</a><a href="/admin/queue">שינויי מפה</a><a href="/admin/hours">שעות סגירה</a><a class="on" href="/admin/content">תוכן מגולשים</a><span class="sp"></span><a href="/admin/logout">יציאה</a></header>
+<div class="bar"><button class="tab" data-t="review">ממתינים <span id="c_review"></span></button>
+<button class="tab" data-t="approved">אושרו <span id="c_approved"></span></button>
+<button class="tab" data-t="rejected">נדחו והוסרו <span id="c_rejected"></span></button>
+<select id="fsite"><option value="">כל האתרים</option></select><span class="muted">יעד: הכרעה בתוך 48 שעות מהשליחה</span></div>
+<main><section id="list"></section><section><div id="det"><p class="muted">בחרו פריט מהרשימה</p></div><div id="prices"></div></section></main>
+<script>
+const $=id=>document.getElementById(id);let tab='review',site=new URLSearchParams(location.search).get('site')||'',list=null,sel=null;
+if(!/^[0-9a-f]{12}$/.test(site))site='';
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+async function api(u,body){const o=body?{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},
+ body:JSON.stringify(body)}:{credentials:'same-origin'};const r=await fetch(u,o);if(r.status==401){location.href='/admin';throw 0}
+ const j=await r.json();if(!r.ok)throw j;return j}
+function age(h){return h<24?`לפני ${h} שעות`:`לפני ${Math.floor(h/24)} ימים`}
+async function load(){try{list=await api(`/admin/api/content?tab=${tab}&site=${site}`)}catch(e){$('list').innerHTML='<p>לא הצלחנו לטעון</p>';return}
+ for(const t of ['review','approved','rejected'])$('c_'+t).textContent=list.counts[t];
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t==tab));
+ if($('fsite').options.length<2){list.sites.forEach(s=>$('fsite').add(new Option(s.he,s.id)));$('fsite').value=site}
+ $('list').innerHTML=list.items.map(r=>`<div class="row${r.id==sel?' on':''}" data-id="${r.id}"><div><b>${esc(r.kind_he)}</b> · ${esc(r.name)}
+  ${r.dup_of?'<span class="tag warn">אולי כפילות</span>':''}${r.updates?'<span class="tag">עדכון לפריט קיים</span>':''}</div>
+  <div class="muted">${esc(r.site_he)} · ${age(r.age_h)}${r.reason?' · '+esc(r.reason):''}</div></div>`).join('')||'<p>אין פריטים</p>';
+ document.querySelectorAll('.row').forEach(e=>e.onclick=()=>{sel=e.dataset.id;show()});if(sel)show();prices()}
+function show(){const d=(list.items||[]).find(r=>r.id==sel);document.querySelectorAll('.row').forEach(e=>e.classList.toggle('on',e.dataset.id==sel));
+ if(!d){$('det').innerHTML='<p class="muted">בחרו פריט מהרשימה</p>';return}
+ let h=`<h3>${esc(d.kind_he)} · ${esc(d.name)}</h3><p class="muted">${esc(d.site_he)} · ${age(d.age_h)}</p>`;
+ if(d.detail)h+=`<div class="card"><p class="pre">${esc(d.detail)}</p></div>`;
+ const f=[];if(d.price!=null)f.push(`מחיר: ${d.price} ${esc(d.currency||'')}`);if(d.rating!=null)f.push(`דירוג: ${d.rating} מתוך 5`);
+ if(d.lat!=null)f.push(`נקודה: ${d.lat.toFixed(5)}, ${d.lon.toFixed(5)}`);if(f.length)h+=`<p>${f.join(' · ')}</p>`;
+ if(d.dup_of)h+=`<p class="tag warn">קיים כבר פריט מאושר בשם דומה עד 150 מ׳: ${esc(d.dup_of.name)}</p>`;
+ if(d.updates)h+=`<p>מעדכן את: ${esc(d.updates.name)}. באישור הוא יחליף אותו.</p>`;
+ h+='<div class="acts">';
+ if(d.status=='review')h+=`<button class="main" id="b_ok">אשר</button><select id="reason"><option value="">סיבה…</option>${list.reasons.map(r=>`<option value="${r.key}">${esc(r.he)}</option>`).join('')}</select>
+  <input id="rtext" maxlength="200" placeholder="פירוט" style="display:none"><button id="b_no">דחה</button>`;
+ if(d.status=='approved')h+=`<button id="b_rm">הסר מהדף</button>`;h+='</div><div id="msg"></div>';$('det').innerHTML=h;
+ if($('reason'))$('reason').onchange=()=>{$('rtext').style.display=$('reason').value=='other'?'inline':'none'};
+ if($('b_ok'))$('b_ok').onclick=()=>act('approve',{});
+ if($('b_no'))$('b_no').onclick=()=>{const r=$('reason').value;if(!r){$('msg').textContent='בחרו סיבה';return}act('reject',{reason:r,text:$('rtext').value})};
+ if($('b_rm'))$('b_rm').onclick=()=>{if(confirm('להסיר את הפריט מדף האתר?'))act('remove',{})}}
+async function act(a,body){try{await api(`/admin/api/content/${sel}/${a}`,body)}catch(e){$('msg').textContent=(e&&e.he)||'ההכרעה לא נשמרה. נסה שוב';return}
+ const ids=list.items.map(r=>r.id),i=ids.indexOf(sel);sel=ids[i+1]||ids[i-1]||null;load()}
+async function prices(){if(!site){$('prices').innerHTML='';return}let p;try{p=await api('/admin/api/prices/'+site)}catch(e){return}
+ $('prices').innerHTML=`<div class="card"><h4>מחירי סקי-פס · ${esc(p.he)}</h4><p class="muted">מחיר יומי במטבע המקומי (${esc(p.currency||'לא ידוע')}). ריק: אין מחיר, והתקציב בתכנון הטיול אומר "אין מחיר עדיין".</p>
+ <div class="acts"><label>מבוגר <input id="pa" type="number" min="1" value="${p.adult??''}"></label><label>ילד <input id="pc" type="number" min="1" value="${p.child??''}"></label>
+ <label>עונה <input id="ps" maxlength="20" value="${esc(p.season)}" placeholder="2026/27"></label><button class="main" id="psave">שמור</button></div><div id="pmsg" class="muted"></div></div>`;
+ $('psave').onclick=async()=>{const n=v=>v===''?null:parseInt(v,10);try{await api('/admin/api/prices/'+site,{adult:n($('pa').value),child:n($('pc').value),season:$('ps').value});
+  $('pmsg').textContent='נשמר'}catch(e){$('pmsg').textContent=(e&&e.he)||'לא נשמר'}}}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{tab=b.dataset.t;sel=null;$('det').innerHTML='<p class="muted">בחרו פריט מהרשימה</p>';load()});
+$('fsite').onchange=()=>{site=$('fsite').value;sel=null;load()};load();setInterval(load,60000);
 </script></body></html>"""

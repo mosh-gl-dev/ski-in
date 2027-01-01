@@ -59,6 +59,11 @@ data class SiteState(
     val questions: List<Question>,
     /** The server's clock when it was sent. */
     val t: Long,
+    /**
+     * The lifts' closing times of the day (README "Lift closing times", decision 129): "HH:MM" on the site's clock by
+     * lift ref, and "*" for every lift without one. Empty when the server knows none for the site.
+     */
+    val hours: Map<String, String> = emptyMap(),
 ) {
     companion object {
         /** Reads the JSON of the contract; throws IllegalArgumentException when it is not that. */
@@ -75,7 +80,10 @@ data class SiteState(
                 status[ref] = RefStatus(state, (m["until"] as? Number)?.toLong(), m["by"] as? String ?: "rules")
             }
             val questions = ((j["questions"] as? List<*>) ?: emptyList<Any?>()).mapNotNull { q -> question(q as? Map<String, Any?>) }
-            return SiteState(site, (j["version"] as? Number)?.toInt() ?: 0, status, questions, (j["t"] as? Number)?.toLong() ?: 0L)
+            // a value that is not a string is left out here; one that is no time, by ClosingHours.parse
+            val hours = LinkedHashMap<String, String>()
+            (j["hours"] as? Map<String, Any?>)?.forEach { (ref, v) -> if (v is String) hours[ref] = v }
+            return SiteState(site, (j["version"] as? Number)?.toInt() ?: 0, status, questions, (j["t"] as? Number)?.toLong() ?: 0L, hours)
         }
 
         @Suppress("UNCHECKED_CAST")

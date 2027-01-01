@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import app.skiin.Prefs
 import app.skiin.R
 import app.skiin.core.Rules
+import app.skiin.avatar.AvatarRoute
 import app.skiin.globe.GlobeRoute
 import app.skiin.nav.GuideWatch
 import app.skiin.nav.NavGoRoute
@@ -36,6 +37,9 @@ import app.skiin.onboard.SplashScreen
 import app.skiin.onboard.WelcomeScreen
 import app.skiin.sitelist.SiteListRoute
 import app.skiin.sitepage.SitePageRoute
+import app.skiin.planner.PlannerRoute
+import app.skiin.planner.plannerExits
+import app.skiin.community.AddInfoRoute
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -56,13 +60,23 @@ object Boot {
         else -> listOf(Dest.Welcome)
     }
 
+    /**
+     * [route] and the fourth step of the first run, "איפה אתה גולש בעיקר" (spec 11): "היכרות שנקטעה בשלב הזה נפתחת
+     * בו שוב בהפעלה הבאה". The permissions step saves step 4 when it is done.
+     */
+    fun start(onboardDone: Boolean, step: Int, privacyAccepted: Boolean): List<Dest> {
+        val route = route(onboardDone, step, privacyAccepted)
+        val fourth = !onboardDone && step >= Rules.ONBOARDING_STEPS && route.lastOrNull() == Dest.Permissions
+        return if (fourth) route + Dest.MainCountries(firstRun = true) else route
+    }
+
     /** "היה באתר לאחרונה": the home screen is the one of a resort inside this window. */
     fun recentlyInResort(lastInResortMs: Long, nowMs: Long): Boolean =
         lastInResortMs > 0 && nowMs - lastInResortMs < Rules.RECENT_RESORT_MS
 }
 
 /** The screens of the first run: while one of them is on top the recording is not told that the app is open. */
-private val firstRun = setOf(Dest.Welcome, Dest.Privacy, Dest.Permissions)
+private val firstRun = setOf(Dest.Welcome, Dest.Privacy, Dest.Permissions, Dest.MainCountries(firstRun = true))
 
 /**
  * The shell of the app: the splash screen while the saved state loads, then whatever [ShellState] says.
@@ -79,6 +93,15 @@ fun AppShell(state: ShellState, prefs: Prefs) {
     }
     OpenWatch(onboardDone = state.top != null && state.top !in firstRun && prefs.onboardDone)
     GuideWatch(state)
+    // once a start: a deletion of the account that had no signal, then the daily backup on Wi-Fi (spec 11)
+    val bootContext = LocalContext.current
+    LaunchedEffect(Unit) {
+        withContext(Dispatchers.IO) {
+            app.skiin.account.AccountData.retry(bootContext)
+            app.skiin.transfer.TransferModel.maybeBackup(bootContext)
+        }
+    }
+    app.skiin.packs.PackWatch(state, prefs.onboardDone)
     val soon: (Int) -> () -> Unit = { title -> { state.go(Dest.Soon(title)) } }
     // every screen of the stack keeps its scroll position while another covers it, and loses it when it is closed
     val holder = rememberSaveableStateHolder()
@@ -108,23 +131,28 @@ fun AppShell(state: ShellState, prefs: Prefs) {
                     if (prefs.onboardStep < 3) prefs.onboardStep = 3
                     state.go(Dest.Permissions)
                 },
-                onTerms = soon(R.string.privacy_terms),
+                onTerms = { state.go(Dest.Terms) },
             )
             Dest.Permissions -> PermissionsRoute(
                 prefs, firstRun = true, onBack = { state.back() },
                 onDone = {
-                    // the fourth step, "איפה אתה גולש בעיקר", is not built yet: the first run ends here
+                    // the fourth step, "איפה אתה גולש בעיקר"; a first run cut there opens there again
                     prefs.onboardStep = Rules.ONBOARDING_STEPS
-                    prefs.onboardDone = true
-                    prefs.onboardDoneMs = System.currentTimeMillis()
-                    state.tab = Tab.Home
-                    state.start(Dest.Tabs)
+                    state.go(Dest.MainCountries(firstRun = true))
                 },
             )
+            is Dest.MainCountries -> app.skiin.packs.MainCountriesRoute(state, prefs, dest.firstRun, done = {
+                prefs.onboardStep = Rules.ONBOARDING_STEPS
+                prefs.onboardDone = true
+                prefs.onboardDoneMs = System.currentTimeMillis()
+                state.tab = Tab.Home
+                state.start(Dest.Tabs)
+            })
+            Dest.Packs -> app.skiin.packs.PacksRoute(state, prefs)
             Dest.Tabs -> TabsHost(state, prefs)
             Dest.Settings -> SettingsRoute(state, prefs)
             Dest.Notifications -> NotificationsRoute(state, prefs)
-            Dest.PrivacyAgain -> PrivacyScreen(firstRun = false, onBack = { state.back() }, onAccept = {}, onTerms = soon(R.string.privacy_terms))
+            Dest.PrivacyAgain -> PrivacyScreen(firstRun = false, onBack = { state.back() }, onAccept = {}, onTerms = { state.go(Dest.Terms) })
             Dest.PermissionsAgain -> PermissionsRoute(prefs, firstRun = false, onBack = { state.back() }, onDone = { state.back() })
             Dest.DevRecord -> DevFrame(stringResource(R.string.rec_title), { state.back() }) { RecordScreen() }
             Dest.DevMap -> DevFrame(stringResource(R.string.tab_map), { state.back() }) { MountainMapRoute(state) }
@@ -139,7 +167,30 @@ fun AppShell(state: ShellState, prefs: Prefs) {
             Dest.Group -> GroupRoute(state)
             Dest.Globe -> GlobeRoute(state)
             is Dest.SiteList -> SiteListRoute(state, dest.from)
-            is Dest.SitePage -> SitePageRoute(state, dest.id)
+            is Dest.SitePage -> SitePageRoute(state, dest.id, dest.part)
+            is Dest.Planner -> PlannerRoute(dest.site, plannerExits(state))
+            is Dest.AddInfo -> AddInfoRoute(state, dest.site, dest.kind)
+            is Dest.Avatar -> AvatarRoute(dest.nameFirst) { state.back() }
+            Dest.Units -> app.skiin.settings.UnitsRoute { state.back() }
+            Dest.About -> app.skiin.settings.AboutScreen({ state.back() }, { state.go(Dest.Licences) })
+            Dest.Licences -> app.skiin.settings.LicencesScreen { state.back() }
+            Dest.Terms -> app.skiin.settings.TermsScreen { state.back() }
+            Dest.Account -> app.skiin.account.AccountRoute(
+                onBack = { state.back() }, onAvatar = { state.go(Dest.Avatar(nameFirst = true)) },
+                onSoon = { state.go(Dest.Soon(it)) }, onDelete = { state.go(Dest.AccountDelete) },
+            )
+            Dest.AccountDelete -> app.skiin.account.AccountDeleteRoute(
+                onExport = { state.go(Dest.Transfer(app.skiin.transfer.Flow.Export)) },
+                // a new install: the first run again, from "מה האפליקציה עושה"
+                onDone = {
+                    state.tab = Tab.Home
+                    state.start(Dest.Welcome)
+                },
+                onCancel = { state.back() },
+            )
+            is Dest.Transfer -> app.skiin.transfer.TransferRoute(
+                dest.start, onBack = { state.back() }, onAccount = { state.go(Dest.Account) }, onFirstApp = { state.go(Dest.DevImport) },
+            )
             is Dest.Soon -> SoonScreen(stringResource(dest.title)) { state.back() }
         }
     }
@@ -165,7 +216,7 @@ private fun Splash(state: ShellState, prefs: Prefs) {
             progress = 0f
         }
         try {
-            val route = withContext(Dispatchers.IO) { Boot.route(prefs.onboardDone, prefs.onboardStep, prefs.privacyAcceptedMs > 0) }
+            val route = withContext(Dispatchers.IO) { Boot.start(prefs.onboardDone, prefs.onboardStep, prefs.privacyAcceptedMs > 0) }
             bar.cancel()
             state.tab = Tab.Home
             state.start(*route.toTypedArray())

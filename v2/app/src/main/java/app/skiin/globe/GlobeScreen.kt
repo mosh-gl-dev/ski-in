@@ -68,6 +68,8 @@ import app.skiin.core.globe.GlobeMarks
 import app.skiin.core.globe.GlobeRules
 import app.skiin.core.sites.Site
 import app.skiin.map3d.globe.GlobeGlView
+import app.skiin.packs.PackOffer
+import app.skiin.packs.PackText
 import app.skiin.sites.SiteText
 import app.skiin.ui.Card
 import app.skiin.ui.ChoiceChip
@@ -166,13 +168,19 @@ class GlobeView(
     val aspect: Double,
     /** The index of a site to turn to and open the card of once the globe is shown, -1 for none. */
     val focus: Int = -1,
+    /** The download of a site's country pack, null when the site is in none (decision 128): its card offers it. */
+    val offer: (String) -> PackOffer? = { null },
 )
 
 /** What the globe screen can ask the shell to do. */
 class GlobeActions(
     val back: () -> Unit = {},
-    /** "פתח את המפה" of the site whose map the app has. */
-    val openMap: () -> Unit = {},
+    /** "פתח את המפה" of a site (by id) whose map is on the phone. */
+    val openMap: (String) -> Unit = {},
+    /** "פתח את המפה" of a site (by id) whose map is not on the phone: the download question. */
+    val download: (String) -> Unit = {},
+    /** "המדינות שהורדתי": opens "מפות ואחסון". */
+    val packs: () -> Unit = {},
     /** "גלשת כאן N ימים": the holiday page of this id. */
     val openTrip: (String) -> Unit = {},
     /** "מידע על האתר" of the card's site: its id. */
@@ -345,12 +353,16 @@ fun GlobeScreen(view: GlobeView, act: GlobeActions) {
             TopBar(stringResource(R.string.globe_title), act.back)
             // "כפתור 'חיפוש אתר'": it looks like a search field and opens "רשימת אתרים"
             SearchButton(stringResource(R.string.globe_search_hint), act.search)
-            if (mine.indices.isNotEmpty() && sites != null) {
-                ChoiceChip(stringResource(R.string.globe_mine), mineOnly, {
-                    mineOnly = !mineOnly
-                    // "האתרים שלי" דולק: מוצגים רק סמני הענבר, והגלובוס מתרחק עד שכולם נראים
-                    if (mineOnly && live) GlobeFit.of(sites, mine.indices, view.aspect)?.let { globe.flyTo(it[0], it[1], it[2]) }
-                }, Modifier.widthIn(min = 132.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (mine.indices.isNotEmpty() && sites != null) {
+                    ChoiceChip(stringResource(R.string.globe_mine), mineOnly, {
+                        mineOnly = !mineOnly
+                        // "האתרים שלי" דולק: מוצגים רק סמני הענבר, והגלובוס מתרחק עד שכולם נראים
+                        if (mineOnly && live) GlobeFit.of(sites, mine.indices, view.aspect)?.let { globe.flyTo(it[0], it[1], it[2]) }
+                    }, Modifier.widthIn(min = 132.dp))
+                }
+                // "כפתור 'המדינות שהורדתי'": always
+                ChoiceChip(stringResource(R.string.globe_packs), false, act.packs, Modifier.widthIn(min = 132.dp))
             }
         }
 
@@ -361,7 +373,7 @@ fun GlobeScreen(view: GlobeView, act: GlobeActions) {
         if (site != null) {
             SiteCard(
                 site, mine.days[selected] ?: 0, mine.trips[selected], here = selected == view.here,
-                openable = view.mapOnDevice(site.id), act = act, onClose = { selected = -1 }, modifier = cardMod,
+                openable = view.mapOnDevice(site.id), offer = view.offer(site.id), act = act, onClose = { selected = -1 }, modifier = cardMod,
             )
         } else if (members != null && sites != null) {
             GroupCard(members, sites, onPick = { open(it, 1.0) }, onClose = { group = null }, modifier = cardMod)
@@ -432,12 +444,12 @@ private fun SearchButton(text: String, onClick: () -> Unit) {
 }
 
 /**
- * "כרטיס אתר": its name, country, piste and top, my ski days there and the map. Spec 11 also has "המפה במכשיר"
- * or a download line: only one site's map exists, so the others say it is not ready instead of a download.
+ * "כרטיס אתר": its name, country, piste and top, my ski days there and the map: "המפה במכשיר", or "להורדה · [מדינה]
+ * · [X] MB" when the site is in a country pack, or (in no pack) that its map is not ready.
  */
 @Composable
 private fun SiteCard(
-    site: Site, days: Int, trip: String?, here: Boolean, openable: Boolean, act: GlobeActions, onClose: () -> Unit,
+    site: Site, days: Int, trip: String?, here: Boolean, openable: Boolean, offer: PackOffer?, act: GlobeActions, onClose: () -> Unit,
     modifier: Modifier,
 ) {
     Card(modifier, radius = 24.dp, pad = PaddingValues(16.dp), gap = 12.dp) {
@@ -471,7 +483,10 @@ private fun SiteCard(
         }
         if (openable) {
             Txt(stringResource(R.string.globe_map_on_phone), 13f, color = Ink.Good)
-            PrimaryButton(stringResource(R.string.globe_open_map), act.openMap, height = 52.dp, textSize = 17f)
+            PrimaryButton(stringResource(R.string.globe_open_map), { act.openMap(site.id) }, height = 52.dp, textSize = 17f)
+        } else if (offer != null) {
+            Txt(stringResource(R.string.globe_map_download, SiteText.country(offer.cc), PackText.mb(offer.bytes)), 13f, color = Ink.Dim)
+            PrimaryButton(stringResource(R.string.globe_open_map), { act.download(site.id) }, height = 52.dp, textSize = 17f)
         } else {
             Txt(stringResource(R.string.globe_map_not_ready), 14f, color = Ink.Dim)
         }
