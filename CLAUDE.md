@@ -25,6 +25,7 @@ The phones are three Galaxy A16 (90 Hz, 11.1 ms frame budget).
 | `RF8Y91HJA4H` | free test phone, no lock screen |
 | `RF8Y80NPLZW` | has a lock screen and **live GPS recordings** |
 | `RF8Y60PP2XZ` | travelling with the owner: **do not update unless told** |
+| `RF8Y30L038L` | a fourth A16, connected 2027-01-01: only the new app (`app.skiin.next`, v2) is on it, no recordings of the first app |
 
 - Only `adb -s <serial> install -r <apk>`. **Never** uninstall, clear data, run
   `connectedAndroidTest` / `connectedDebugAndroidTest` (they uninstall), or stop
@@ -57,6 +58,12 @@ Packages under `app/src/main/java/app/skiin/`:
   route was not.
 - `universe`: the older single-Europe universe. Superseded by `planet`, still
   in the tree.
+- `history`: "היסטוריית גלישה". Ski days read from the altitude and the map of the
+  resort (`DayReader`), grouped into holidays (`Trips`), told in words
+  (`StoryWords`) and replayed in fast motion on the planet (`ReplayController`,
+  `PlanetActivity` with `EXTRA_REPLAY`). README, "היסטוריית גלישה". Built
+  2026-12-24/25; the engine was checked against the real Ischgl recordings, the
+  screens and the replay were not seen on a phone yet.
 - `avatar`, `stats`, `ui` (`MainActivity`).
 
 ## Navigation (decided by the owner, 2026-12-14)
