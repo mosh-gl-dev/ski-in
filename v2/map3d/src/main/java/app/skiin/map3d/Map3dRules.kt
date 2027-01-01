@@ -338,4 +338,17 @@ object Map3dRules {
     const val ROUTE_VIEW_FACTOR = 1.8
     /** Radius of the ring that marks the destination, in dp. */
     const val ROUTE_END_DP = 9f
+
+    // ---- my own map proposals that wait for a decision (spec 11: dashed, with the tag "ממתין לאישור")
+    /** Width of the dashed line and of the light edge under it, in dp: thinner than a route, it is a mark and no way. */
+    const val PENDING_CORE_DP = 3.5f
+    const val PENDING_EDGE_DP = 6f
+    /** Dash and gap of the line, in dp. */
+    const val PENDING_DASH_DP = 7f
+    /** Radius of the dashed ring round a point object, and its shorter dash, in dp. */
+    const val PENDING_RING_DP = 12f
+    const val PENDING_RING_DASH_DP = 4f
+    /** Text size of the tag, and how far over its point the plate stands (clear of the ring), in dp. */
+    const val PENDING_TAG_SP = 11.5f
+    const val PENDING_TAG_RISE_DP = 16f
 }

@@ -57,7 +57,11 @@ sealed class EditStep {
      * report's own weight 0-2 by object id (EditReport), 0 = not near: the server should not count that one;
      * [report] = only state reports: the server counts them as answers and stores no proposal.
      */
-    data class Submit(val serverBatch: String, val weight: Int, val report: Boolean = false, val reports: Map<String, Int> = emptyMap())
+    data class Submit(
+        val serverBatch: String, val weight: Int, val report: Boolean = false, val reports: Map<String, Int> = emptyMap(),
+        /** The id of the batch as it was stored in the personal layer: the phone marks it "ממתין לאישור" ([PendingStore]). */
+        val localBatch: String = "",
+    )
 
     /** Nothing stored ([errors] when validation failed, e.g. the layer changed under a pending proposal). */
     class NotDone(override val messageHe: String, val errors: List<DocError> = emptyList()) : EditStep()
@@ -274,7 +278,7 @@ class EditSession(
         val wr = reports.states.keys.associateWith { id -> byId[id]?.let { EditWeight.of(listOf(it), p.ctx.me, track, now, liftTop) } ?: 0 }
         val far = reports.pure && wr.values.all { it == 0 }
         val weight = if (wr.isEmpty()) maxOf(1, w) else maxOf(1, wr.values.min())
-        val submit = p.serverBatch?.takeUnless { far }?.let { EditStep.Submit(it, weight, reports.pure, wr) }
+        val submit = p.serverBatch?.takeUnless { far }?.let { EditStep.Submit(it, weight, reports.pure, wr, prop.batch?.get("batch") as? String ?: "") }
         return EditStep.Done(current(), summary, EditTexts.ACCEPTED, submit, if (far && p.serverBatch != null) EditTexts.REPORT_FAR else null)
     }
 

@@ -20,6 +20,8 @@ object EditConst {
     const val WEIGHT2_M = 50.0
     /** Spec 10, "תוקף כרטיס הבנתי כך": a proposal can be approved for 10 minutes (the server's PENDING_MS). */
     const val PROPOSAL_VALID_MS = 10 * 60_000L
+    /** Spec 10, rule 21 / spec 11: the proposer sees an undecided proposal dashed on the map for 30 days, then the mark goes. */
+    const val PENDING_SHOWN_MS = 30L * 24 * 60 * 60_000L
     /** Spec 10, rule 18: within this many metres of a run or lift (or riding a lift leading to the run), a report weighs 1. */
     const val WEIGHT1_M = 300.0
     /** Spec 10, rule 18: only the last 30 minutes of the measured track count toward weight 2. */

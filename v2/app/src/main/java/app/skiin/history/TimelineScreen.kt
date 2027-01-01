@@ -41,7 +41,6 @@ import app.skiin.ui.Icons
 import app.skiin.ui.Ink
 import app.skiin.ui.LineIcon
 import app.skiin.ui.Page
-import app.skiin.ui.TopBar
 import app.skiin.ui.Txt
 import java.time.LocalDate
 
@@ -63,6 +62,8 @@ class DayLineView(
     val day: SkiDay?,
     val phase: DayPhase = DayPhase.Closed,
     val today: LocalDate = LocalDate.MIN,
+    /** The day is being recorded right now: the menu explains instead of asking (the file is still written). */
+    val deleteBlocked: Boolean = false,
 )
 
 /** What the time line of a day can ask the shell for. */
@@ -72,6 +73,8 @@ class DayLineActions(
     /** Shows another day of the same holiday in this screen. */
     val show: (SkiDay) -> Unit = {},
     val retry: () -> Unit = {},
+    /** "מחק את היום", after the question was confirmed. */
+    val delete: (SkiDay) -> Unit = {},
 )
 
 /**
@@ -85,12 +88,15 @@ fun DayLineScreen(v: DayLineView, act: DayLineActions) {
     val day = v.day
     val trip = v.trip
     val number = if (day != null && trip != null) trip.dayNumber(day.date) else 0
+    // the menu of the page (spec 06: "תפריט בראש המסך ... מציע מחיקה של היום"): only over a day that is shown
+    val canDelete = day != null && v.loading == Loading.Ready
+    var ask by rememberSaveable { mutableStateOf(false) }
     Page(gap = 20.dp) {
         val title = if (day == null) stringResource(R.string.today_timeline)
         // a day that is in no holiday (no descent yet) has no number: its date alone names it
         else if (number < 1) words.dateShort(day.date, v.today)
         else stringResource(R.string.tl_title, words.dayName(number), words.dateShort(day.date, v.today))
-        TopBar(title, act.back)
+        MenuBar(title, onBack = act.back, item = if (canDelete) stringResource(R.string.hdel_day) else null, onItem = { ask = true })
         when {
             v.loading == Loading.Quiet -> return@Page
             v.loading == Loading.Skeleton -> {
@@ -121,6 +127,17 @@ fun DayLineScreen(v: DayLineView, act: DayLineActions) {
                 if (after != null) Neighbour(words.dayName(number + 1), Icons.Chevron, false) { act.show(after) } else Box(Modifier.weight(1f))
             }
         }
+    }
+    if (ask && day != null && canDelete) {
+        DeleteAsk(
+            stringResource(R.string.hdel_day_title, words.dateShort(day.date, v.today)), stringResource(R.string.hdel_day_text),
+            stringResource(R.string.hdel_day), v.deleteBlocked,
+            onConfirm = {
+                ask = false
+                act.delete(day)
+            },
+            onClose = { ask = false },
+        )
     }
 }
 

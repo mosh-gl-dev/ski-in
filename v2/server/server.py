@@ -4,7 +4,8 @@
     python -I -X utf8 v2/server/server.py admin-setup
 
 Settings come from the environment: PORT, HOST, DATA_DIR, SITES_BIN, SKIIN_ROOT (the repo root, for tools/ai and
-the site maps), SKIIN_EDIT, SKIIN_EDIT_MODEL, ANTHROPIC_API_KEY, ADMIN_PASSWORD_HASH, ADMIN_TOTP_SECRET.
+the site maps), SKIIN_EDIT, SKIIN_EDIT_MODEL, ANTHROPIC_API_KEY, ADMIN_PASSWORD_HASH, ADMIN_TOTP_SECRET,
+SKIIN_WEATHER_REFRESH (off: the server does not refresh the weather by itself), ALERT_MAIL_TO, ALERT_SMTP_HOST.
 See v2/server/README.md."""
 import argparse
 import os
@@ -41,6 +42,8 @@ def main():
     a = ap.parse_args()
     from skiin.web import serve
     app = build(a.data, a.sites, a.edit, log=lambda s: print(s, flush=True))
+    # only the running server refreshes the weather by itself: build() alone (the tests) never calls out
+    app.weather.auto = os.environ.get('SKIIN_WEATHER_REFRESH', 'on') != 'off'
     srv = serve(app, a.host, a.port)
     print('Ski-In 2 server on http://%s:%d  (%d sites, edit %s, admin %s)' % (
         a.host, a.port, len(app.st.cat.sites), app.edit.mode, 'on' if app.admin.configured else 'not set up'),

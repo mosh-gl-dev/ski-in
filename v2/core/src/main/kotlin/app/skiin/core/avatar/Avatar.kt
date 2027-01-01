@@ -195,8 +195,9 @@ data class Avatar(
         }
 
         /**
-         * The figure of a member who never saved one: the gear and clothes picked from the account id, the same on
-         * every phone, so two such friends do not look alike. Who, age and skin stay the default. Not in the spec.
+         * A figure with the gear and clothes picked from the account id, the same on every phone. Who, age and skin
+         * stay the default. Not in the spec, and no longer what a member who never saved a figure is drawn with: that
+         * is [DEFAULT] (spec 05). Kept for sample data only.
          */
         fun seeded(id: String): Avatar {
             var h = id.hashCode().toLong() and 0xffffffffL

@@ -17,6 +17,7 @@ from .hours import Hours
 from .community import Community
 from .weather import Weather
 from .mydata import MyData
+from .alert import Mail
 from .hub import frame
 from .store import Err
 from . import token as tok_mod
@@ -85,8 +86,12 @@ class App:
         self.community.install(self)
         self.weather = Weather(store, log=log)         # /v1/sites/<site>/weather: Open-Meteo through this server
         self.weather.install(self)
+        self.mail = Mail(log=log)                      # the admin's alert; sends only when set up (skiin/alert.py)
+        self.weather.notify = self.mail.send
         self.mydata = MyData(store)                    # /v1/backup and /v1/me/stored: the user's own data (spec 11)
         self.mydata.install(self)
+        self.daily_day = None                          # the UTC day whose daily pass is done
+        store.sweep_hooks.append(self.daily)
 
     def route(self, method, pattern, fn, auth='account'):
         self.routes.append((method, re.compile(pattern + '$'), fn, auth))
@@ -118,12 +123,37 @@ class App:
         return 200, dict({'ok': True}, **(newer or {}))
 
     def del_me(self, rq):
-        self.tok.forget_account(rq.aid)
-        self.mydata.forget(rq.aid)                     # the backup of ski days goes with the account (spec 12)
-        g = self.st.delete_account(rq.aid)
-        if g:
-            self._group_changed(g, gone=rq.aid)
+        self.delete_account(rq.aid)
         return 200, {'ok': True}
+
+    def delete_account(self, aid):
+        """Everything "מחק הכול" deletes (spec 11, spec 12 "מחיקה"). One place, so an account deleted for being
+        dormant loses exactly what one deleted by its user does."""
+        self.tok.forget_account(aid)
+        self.mydata.forget(aid)                        # the backup of ski days goes with the account (spec 12)
+        g = self.st.delete_account(aid)
+        if g:
+            self._group_changed(g, gone=aid)
+
+    def daily(self):
+        """Once a UTC day, on the minute sweep (and at the first sweep after a start): the dormant accounts go (spec
+        12: 24 months without activity, and no backup, group or points), and the write-ahead file is emptied.
+        Returns the number of accounts deleted, or None when today's pass is done already."""
+        day = utc_day(self.st.clock())
+        if day == self.daily_day:
+            return None
+        self.daily_day = day
+        n = 0
+        for aid in self.st.dormant_accounts():
+            # looked at again one by one: a call of the account may have come in since the list was made
+            if self.mydata.has_backup(aid) or not self.st.dormant_accounts(only=aid):
+                continue
+            self.delete_account(aid)
+            n += 1
+        if n:
+            self.log('dormant accounts deleted: %d' % n)       # the number only, never an id
+        self.st.compact()
+        return n
 
     def push_token(self, rq):
         b = rq.json()
@@ -342,7 +372,8 @@ class App:
         return 303, b'', {'Location': '/admin', 'Set-Cookie': 'adm=; Path=/admin; Max-Age=0'}
 
     def admin_live(self, rq):
-        return 200, self.st.admin_live()
+        # with the weather now of each site and the weather line of the health panel (spec 12, "מבט חי")
+        return 200, self.weather.admin(self.st.admin_live())
 
     def admin_site(self, rq, site):
         return 200, self.st.admin_points(site)
@@ -550,5 +581,19 @@ def serve(app, host, port):
             except Exception as e:
                 app.log('sweep: %s' % e)
 
+    def weather_loop():
+        # the server's own weather refresh (spec 12) and its alert. A thread of its own: a slow weather service must
+        # not hold back the minute sweep (the live points' midnight). Off unless `auto` is set (server.py sets it)
+        while True:
+            time.sleep(60)
+            if not app.weather.auto:
+                continue
+            try:
+                app.weather.refresh()
+                app.weather.watch()
+            except Exception as e:                             # noqa: BLE001 - keep the loop alive
+                app.log('weather refresh: %s' % type(e).__name__)
+
     threading.Thread(target=sweeper, daemon=True).start()
+    threading.Thread(target=weather_loop, daemon=True).start()
     return srv

@@ -22,7 +22,9 @@ import app.skiin.core.trips.SiteMap
 import app.skiin.core.trips.SiteRef
 import app.skiin.core.trips.SkiDay
 import app.skiin.core.trips.StatsRange
+import app.skiin.core.trips.Trip
 import app.skiin.core.trips.Trips
+import app.skiin.core.transfer.DeletedDays
 import app.skiin.data.History
 import app.skiin.data.HistoryStore
 import app.skiin.data.RecFiles
@@ -31,6 +33,8 @@ import app.skiin.history.DayLineActions
 import app.skiin.history.DayLineScreen
 import app.skiin.history.DayLineView
 import app.skiin.history.DayPhase
+import app.skiin.history.DeleteFailed
+import app.skiin.history.DeleteRules
 import app.skiin.history.HistoryActions
 import app.skiin.history.HistoryScreen
 import app.skiin.history.HistoryView
@@ -61,6 +65,7 @@ import app.skiin.rec.RecordingService
 import app.skiin.stats.StatsActions
 import app.skiin.stats.StatsScreen
 import app.skiin.stats.StatsView
+import app.skiin.transfer.DayDelete
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -259,6 +264,11 @@ fun TripRoute(state: ShellState, id: String) {
     val (h, store) = rememberHistory()
     val trip = remember(h.days, id) { Trips.group(h.days).firstOrNull { it.id == id } }
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val rec by RecState.status.collectAsStateWithLifecycle()
+    var deleteFailed by remember { mutableStateOf(false) }
+    // a holiday that holds the day being recorded is not deleted: the recording still writes that day's file
+    val blocked = trip != null && DeletedDays.blocked(trip.days.map { it.date }, rec.running, LocalDate.now())
     val travelWords = rememberTravelWords()
     // The recordings around the holiday and the places asset are read off the main thread, once for the holiday
     // as it is now (a day read again every half minute while recording does not start it anew). Until it is ready,
@@ -276,14 +286,45 @@ fun TripRoute(state: ShellState, id: String) {
         }
     }
     TripScreen(
-        TripView(loadingOf(h), trip, travel),
+        TripView(loadingOf(h), trip, travel, blocked),
         TripActions(
             back = { state.back() },
             play = { state.go(Dest.Soon(R.string.trip_play)) },
             day = { state.go(Dest.DayLine(it.date.toString())) },
             retry = { store.refresh() },
+            delete = { t ->
+                // spec 10, rule 13: every ski day of the holiday goes from the phone at once; files, so off this thread
+                scope.launch {
+                    val out = withContext(Dispatchers.IO) { DayDelete.delete(context, t.days.map { it.date }) }
+                    // back to where the page was opened from: the list of holidays no longer holds it
+                    if (out != DayDelete.Outcome.Done) deleteFailed = true
+                    if (out == DayDelete.Outcome.Done) state.back()
+                }
+            },
         ),
     )
+    if (deleteFailed) DeleteFailed(onClose = { deleteFailed = false })
+}
+
+/**
+ * Leaves the time line of a day that was just deleted. Back leads to where the screen was opened from; when that
+ * is the page of the day's holiday, the page is opened for the holiday as it is now: a holiday is named by its
+ * first ski day, so without that day it has another name, and without its only day it is gone.
+ */
+private fun leaveDeletedDay(state: ShellState, trip: Trip?, date: LocalDate) {
+    if (trip == null) {
+        state.back()
+        return
+    }
+    val page = Dest.Trip(trip.id)
+    if (!state.backTo(page)) {
+        state.back()
+        return
+    }
+    val next = DeleteRules.tripAfter(trip.days.map { it.date }, date)
+    if (next == page.id) return
+    state.back()
+    if (next != null) state.go(Dest.Trip(next))
 }
 
 /**
@@ -293,6 +334,9 @@ fun TripRoute(state: ShellState, id: String) {
 @Composable
 fun DayLineRoute(state: ShellState, prefs: Prefs, date: String) {
     val (h, store) = rememberHistory()
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var deleteFailed by remember { mutableStateOf(false) }
     val rec by RecState.status.collectAsStateWithLifecycle()
     var shown by rememberSaveable { mutableStateOf(date) }
     val found = remember(h.days, shown) {
@@ -308,14 +352,25 @@ fun DayLineRoute(state: ShellState, prefs: Prefs, date: String) {
         else -> DayPhase.Closed
     }
     DayLineScreen(
-        DayLineView(loadingOf(h), found.first, day, phase, now),
+        // the file of the phone's own calendar day is the one the recording writes, whatever the site's clock says
+        DayLineView(loadingOf(h), found.first, day, phase, now, day != null && DeletedDays.blocked(listOf(day.date), rec.running, LocalDate.now())),
         DayLineActions(
             back = { state.back() },
             play = { state.go(Dest.Soon(R.string.tl_play)) },
             show = { shown = it.date.toString() },
             retry = { store.refresh() },
+            delete = { d ->
+                val trip = found.first
+                // spec 10, rule 13: the day goes from the phone at once; files, so off this thread
+                scope.launch {
+                    val out = withContext(Dispatchers.IO) { DayDelete.delete(context, listOf(d.date)) }
+                    if (out != DayDelete.Outcome.Done) deleteFailed = true
+                    if (out == DayDelete.Outcome.Done) leaveDeletedDay(state, trip, d.date)
+                }
+            },
         ),
     )
+    if (deleteFailed) DeleteFailed(onClose = { deleteFailed = false })
 }
 
 /** More > "פיתוח" > the import of a recording file of the first app. The file is copied off the main thread. */

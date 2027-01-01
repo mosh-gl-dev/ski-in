@@ -3,6 +3,7 @@ package app.skiin.ui
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.graphics.Color
+import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -20,6 +21,7 @@ import androidx.compose.runtime.setValue
 import app.skiin.Prefs
 import app.skiin.group.WalkieNotes
 import app.skiin.map3d.Map3dDebug
+import app.skiin.transfer.TransferModel
 
 /** The one activity. It draws behind the system bars and hands the screen to [AppShell]. */
 class MainActivity : ComponentActivity() {
@@ -28,6 +30,9 @@ class MainActivity : ComponentActivity() {
     private var debugMapAsked by mutableIntStateOf(0)
     /** Counts the taps on "הודעה קולית מ[שם]" (spec 10, rule 8), so that each one opens the group screen once. */
     private var groupAsked by mutableIntStateOf(0)
+    /** Counts the export files opened from another app ("פתח באמצעות", spec 11); [importUri] is the last of them. */
+    private var importAsked by mutableIntStateOf(0)
+    private var importUri: Uri? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge(SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT))
@@ -35,6 +40,8 @@ class MainActivity : ComponentActivity() {
         val prefs = Prefs(this)
         debugIntent(intent)
         if (savedInstanceState == null && WalkieNotes.opensGroup(intent)) groupAsked++
+        // not after a rotation: the file was already asked about once
+        if (savedInstanceState == null) openedFile(intent)
         if (savedInstanceState == null && app.skiin.site.SiteNotes.opensQuestion(intent)) debugMapAsked++   // the card waits on the map
         setContent {
             SkiInTheme {
@@ -51,6 +58,20 @@ class MainActivity : ComponentActivity() {
                         shell.start(*listOfNotNull(Dest.Tabs, Dest.NavGo.takeIf { app.skiin.nav.NavGuidance.active }, Dest.Group).toTypedArray())
                     }
                 }
+                // a file opened from another app: the transfer screen with the import question, as after picking
+                // the file in "ייבוא". Before the first run ended nothing is imported: the consent comes first.
+                LaunchedEffect(importAsked, shell.booted) {
+                    if (importAsked > 0 && shell.booted) {
+                        val uri = importUri
+                        importAsked = 0
+                        importUri = null
+                        if (uri != null && prefs.onboardDone) {
+                            // only the table of contents is read; nothing changes before "ייבא" (TransferModel)
+                            TransferModel.pickedForImport(applicationContext, uri)
+                            shell.go(Dest.Transfer())
+                        }
+                    }
+                }
                 val insets = WindowInsets.systemBars.asPaddingValues()
                 CompositionLocalProvider(LocalBars provides Bars(insets.calculateTopPadding(), insets.calculateBottomPadding())) {
                     AppShell(shell, prefs)
@@ -64,6 +85,16 @@ class MainActivity : ComponentActivity() {
         debugIntent(intent)
         if (WalkieNotes.opensGroup(intent)) groupAsked++
         if (app.skiin.site.SiteNotes.opensQuestion(intent)) debugMapAsked++
+        openedFile(intent)
+    }
+
+    /** "פתח באמצעות" on an export file (the intent filters of the manifest): remembered until the shell has routed. */
+    private fun openedFile(intent: Intent?) {
+        if (intent == null) return
+        val uri = intent.data ?: return
+        if (!OpenWith.accepts(intent.action, uri.scheme)) return
+        importUri = uri
+        importAsked++
     }
 
     /**
@@ -98,4 +129,14 @@ class MainActivity : ComponentActivity() {
         const val EXTRA_TILT = "tilt"
         const val EXTRA_HEADING = "heading"
     }
+}
+
+/**
+ * Which intents are a file handed over by another app for import (spec 11: "פתיחת קובץ ייצוא מאפליקציה אחרת ... פותחת
+ * את שאלת הייבוא"). Only a view of a content address: another app cannot hand over a plain file path on today's
+ * Android, and the app holds no storage permission to read one. Whether it is an export file at all is decided by
+ * its content when it is read, not by its name or type.
+ */
+object OpenWith {
+    fun accepts(action: String?, scheme: String?): Boolean = action == Intent.ACTION_VIEW && scheme == "content"
 }

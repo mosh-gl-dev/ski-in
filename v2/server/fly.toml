@@ -13,6 +13,10 @@ primary_region = "fra"
 [mounts]
   source = "skiin2_data"
   destination = "/data"
+  # Fly's daily copies of the volume are the server's only backup copies. Spec 10 and 12: what a user deleted is gone
+  # from them within 30 days, so a copy is never kept longer than that (days; tests/test_dormant.py checks it).
+  # A volume that exists already takes it with: fly volumes update <id> --snapshot-retention 5
+  snapshot_retention = 5
 
 [http_service]
   internal_port = 8080

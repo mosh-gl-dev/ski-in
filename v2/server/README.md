@@ -29,6 +29,8 @@ With a phone on USB: `adb -s <serial> reverse tcp:8080 tcp:8080`, then the app t
 | `ANTHROPIC_API_KEY` | none | **only here**, never in the app or the repo |
 | `ADMIN_PASSWORD_HASH`, `ADMIN_TOTP_SECRET` | none | from `server.py admin-setup`; without them `/admin` stays closed |
 | `SKIIN_TOKEN_REQUIRED` | off | `on`: anonymous calls without a valid daily token are refused (below). Off until every build in use sends tokens |
+| `SKIIN_WEATHER_REFRESH` | `on` | `off`: the server does not refresh the weather by itself (a local run then calls the weather service only when a phone asks) |
+| `ALERT_MAIL_TO`, `ALERT_SMTP_HOST` | none | the admin's alert by mail (`skiin/alert.py`; also `ALERT_MAIL_FROM`, `ALERT_SMTP_PORT` 587, `ALERT_SMTP_USER`, `ALERT_SMTP_PASSWORD`). Without them an alert is a log line and the red bar of the admin view |
 | `SKIIN_INTEGRITY` | `off` | the Play Integrity check of `POST /v1/token`. `off` accepts every verdict (no Play console yet); any other value refuses with `503 integrity_unavailable` until the check is written |
 
 ## The contract
@@ -45,6 +47,17 @@ JSON both ways. An account call carries `Authorization: Bearer <token>`. A refus
 | `PUT /v1/me` | any of `{name (2-16), avatar (9 to 16 numbers 0-63), avatar_t, walkie}` | `{ok}`; the group sees the change. `avatar_t` is when the phone saved the figure (ms; never later than the server's now; without it, now): a figure older than the kept one changes nothing and the answer is `{ok, avatar, avatar_t}` of the kept one (spec 05: the later save wins). `400 bad_avatar`, `bad_name`: nothing of the call is kept |
 | `DELETE /v1/me` | | `{ok}`. The live point, the voice message, the group membership and the proposals go at once |
 | `POST /v1/push-token` | `{token, kinds}`; without `token` only `kinds` (the notification switches that are on) change and the stored address stays | `{ok}` (sending pushes is not built yet) |
+
+**Dormant accounts** (spec 12, the account row; spec 10: 24 months). Once a UTC day, as a step of the minute sweep
+(`App.daily`), an account without any call for 24 calendar months that has no backup, is in no group and has no
+points is deleted, with everything `DELETE /v1/me` deletes (one function, `App.delete_account`). An account with a
+backup, a group or points stays with all its data. The recovery phone number and the partner registration are not
+built; when they are, they must keep an account too (`Store.dormant_accounts`).
+
+**Deleted means gone from the files** (spec 12, "מחיקה": within 30 days, "כולל מעותקי גיבוי של השרת"). The
+database runs with `secure_delete`, so a deleted row is overwritten, and the daily pass empties the write-ahead file.
+The server makes no backup copies of its own; the host's daily copies of the volume are kept 5 days
+(`snapshot_retention` in `fly.toml`, never more than 30), so a deleted account is in no copy after 5 days.
 
 ### Group (one group per account, 12 members at most)
 
@@ -497,15 +510,25 @@ currency; both empty deletes them).
 from the catalogue, so no weather service ever sees a phone or its position. An answer is kept 30 minutes per site;
 after a failed fetch the service is asked again for that site only a minute later (the last copy, or 503, meanwhile).
 
+**The server refreshes by itself** (`Weather.refresh`, one pass a minute in a thread of its own): a site with skiers
+(a presence beacon in the last 10 minutes) when its copy is 30 minutes old, the rest the oldest copy first. Every
+call out, a phone's or the server's, is taken from one budget: 60 a minute, 600 an hour, 5,000 a UTC day; over it
+nothing goes out. All 3,452 sites every 3 hours would be 27,616 calls a day, so the interval of a site without
+skiers is stretched to what fits 3,500 calls a day (`IDLE_DAY_CALLS`): 23.7 hours with today's catalogue
+(`Weather.slow_ms`; logged once). The other 1,500 are for sites with skiers (48 a day each when busy all day) and
+for phones. Each fetch brings the 2 days before today too, so the daily history has a closed row for every day as
+long as a site is fetched once in 48 hours. A pass makes at most 30 calls and stops after 3 failures; a site without
+skiers that failed is tried again after 30 minutes.
+
 | Call | Answer |
 |---|---|
 | `GET /v1/sites/<site>/weather` (public, logged like an anonymous call) | `{site, t (ms of the fetch), source: "open-meteo", stale, today (the site's date), now: {temp_c, code, wind_kmh, snow_depth_cm}, new_snow_24h_cm, days: [{date, code, tmin_c, tmax_c, snow_cm, wind_kmh}] (today and 6 more)}`. `code` is the WMO weather code; numbers are whole except snow (one decimal); a missing value is null. `stale: true` when the service failed and this is the last copy (see `t`). `503 weather_unavailable` when there is no copy at all, `404 no_site` |
-| `GET /v1/sites/<site>/weather/history?from=YYYY-MM-DD&to=YYYY-MM-DD` (public) | `{site, source, days: [...]}` as above, for the days up to today that a fetch saw (at most 120). `400 bad_range` |
+| `GET /v1/sites/<site>/weather/history?from=YYYY-MM-DD&to=YYYY-MM-DD` (public) | `{site, source, days: [...]}` as above, for the days up to today that a fetch saw (at most 120), each with `sky`: the 12 weather codes of 07:00 to 18:00 by the site's clock (null for an hour or a day without them). `400 bad_range` |
 
 | Table | What | Kept |
 |---|---|---|
 | `weather_cache` | `site, t, body` (the answer above without site and time) | replaced on each fetch |
-| `weather_day` | `site, day, code, tmin, tmax, snow_cm, wind_kmh, t` | without a limit (spec 12) |
+| `weather_day` | `site, day, code, tmin, tmax, snow_cm, wind_kmh, t, sky` (JSON: 12 hourly codes) | without a limit (spec 12) |
 
 ### The user's own data: backup of ski days
 
@@ -537,8 +560,14 @@ a day goes up in parts of at most 900 KB; a new copy replaces the old one only w
 rounded to 10 m, with what the skier does and the age of the point. It has no names, accounts, groups, tracks or
 speeds, and the points come in a new random order on every refresh.
 
+`GET /admin/api/live` also gives each site `weather: {t, temp_c, code}` (the kept copy; the view never calls the
+weather service; dimmed when older than 3 hours) and `health: [{key: "weather", name, state (ok, slow, fault), label,
+last, since, note}]`: the time of the last fetch that worked for a site with skiers (for any site when none has
+skiers): under an hour "תקין", under 3 hours "איטי", over them "תקלה" and the red bar "תקלה: מזג אוויר מאז HH:MM".
+A fault that lasts 5 minutes sends one mail (when mail is set up), and not more than one an hour.
+
 ## Not built yet
 
-Sending pushes (FCM), the Play Integrity check of the daily token, pinning the token key on the phone, photos of sites, the weather health line of the admin view, building and saving plans on the server, the
+Sending pushes (FCM), the Play Integrity check of the daily token, pinning the token key on the phone, photos of sites, the other lines of the admin's health panel and its 24-hour graphs (only the weather line exists), building and saving plans on the server, the
 partner programme (published changes leave `todo` rows), transfer codes and the recovery phone number, share pages, leaderboards, the group summary, the
 "דיווח בטקסט" queue item (no text-report call exists yet).

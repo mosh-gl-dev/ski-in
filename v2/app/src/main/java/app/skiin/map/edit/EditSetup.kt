@@ -160,6 +160,9 @@ object EditSetup {
 
     fun personalFile(files: EditFiles, site: String) = File(files.personalDir, EditConst.personalFileName(site))
 
+    /** The file of the site's proposals that wait for a decision (core PendingStore). */
+    fun sentFile(files: EditFiles, site: String) = File(files.personalDir, EditConst.sentFileName(site))
+
     private fun sha1(b: ByteArray): String =
         MessageDigest.getInstance("SHA-1").digest(b).joinToString("") { "%02x".format(it) }
 }

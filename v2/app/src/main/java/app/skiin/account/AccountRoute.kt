@@ -60,10 +60,11 @@ fun AccountRoute(onBack: () -> Unit, onAvatar: () -> Unit, onSoon: (Int) -> Unit
 
 /**
  * The confirmation of "מחיקת החשבון והנתונים". [onDone] runs after the phone was emptied: the app starts again at
- * "מה האפליקציה עושה", as after a new install.
+ * "מה האפליקציה עושה", as after a new install. [partner]: the person is a registered partner (spec 10: the
+ * registration was approved), which adds the line about the points; false until the shell has that status to give.
  */
 @Composable
-fun AccountDeleteRoute(onExport: () -> Unit, onDone: () -> Unit, onCancel: () -> Unit) {
+fun AccountDeleteRoute(onExport: () -> Unit, onDone: () -> Unit, onCancel: () -> Unit, partner: Boolean = false) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     var working by remember { mutableStateOf(false) }
@@ -87,5 +88,6 @@ fun AccountDeleteRoute(onExport: () -> Unit, onDone: () -> Unit, onCancel: () ->
             }
         },
         onCancel = onCancel,
+        partner = partner,
     )
 }

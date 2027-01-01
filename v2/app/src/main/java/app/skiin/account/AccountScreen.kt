@@ -1,6 +1,8 @@
 package app.skiin.account
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -131,38 +133,57 @@ private fun DangerRow(title: String, onClick: () -> Unit) {
     }
 }
 
-/** One row of "מה שמור עליי בשרת" for each kind the server keeps, with its count. */
+/**
+ * One row of "מה שמור עליי בשרת" for each kind the server keeps, with its count ([StoredRules.rows]). The list is
+ * longer than a small screen leaves for a dialog, so it scrolls inside it.
+ */
 @Composable
 private fun StoredList(s: Stored) {
-    val yes = stringResource(R.string.stored_yes)
-    val no = stringResource(R.string.stored_no)
-    fun has(n: Int) = if (n > 0) yes else no
-    val rows = listOf(
-        stringResource(R.string.stored_always) to stringResource(R.string.stored_always_value),
-        stringResource(R.string.stored_name) to has(s.name),
-        stringResource(R.string.stored_avatar) to has(s.avatar),
-        stringResource(R.string.stored_group) to has(s.group),
-        stringResource(R.string.stored_days) to s.backupDays.toString(),
-        stringResource(R.string.stored_proposals) to s.proposals.toString(),
-        stringResource(R.string.stored_points) to s.points.toString(),
-        stringResource(R.string.stored_push) to has(s.push),
-    )
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        for ((k, v) in rows) {
+    Column(Modifier.heightIn(max = 360.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        for (row in StoredRules.rows(s)) {
+            val value = when (row.say) {
+                StoredSay.ALWAYS -> stringResource(R.string.stored_always_value)
+                StoredSay.YES -> stringResource(R.string.stored_yes)
+                StoredSay.NO -> stringResource(R.string.stored_no)
+                StoredSay.ON -> stringResource(R.string.stored_on)
+                StoredSay.OFF -> stringResource(R.string.stored_off)
+                StoredSay.PHONE_ONLY -> stringResource(R.string.stored_phone_only)
+                StoredSay.COUNT -> row.count.toString()
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Txt(k, 14f, Modifier.weight(1f), line = 20f)
-                Txt(v, 14f, color = Ink.Dim, weight = 700)
+                Txt(stringResource(storedTitle(row.kind)), 14f, Modifier.weight(1f), line = 20f)
+                Txt(value, 14f, color = Ink.Dim, weight = 700)
             }
         }
     }
 }
 
+/** The name of a kind of "מה שמור עליי בשרת", from the string files. */
+private fun storedTitle(k: StoredKind): Int = when (k) {
+    StoredKind.ALWAYS -> R.string.stored_always
+    StoredKind.NAME -> R.string.stored_name
+    StoredKind.AVATAR -> R.string.stored_avatar
+    StoredKind.GROUP -> R.string.stored_group
+    StoredKind.DAYS -> R.string.stored_days
+    StoredKind.ITEMS -> R.string.stored_items
+    StoredKind.PROPOSALS -> R.string.stored_proposals
+    StoredKind.POINTS -> R.string.stored_points
+    StoredKind.LANGUAGE -> R.string.stored_language
+    StoredKind.PUSH -> R.string.stored_push
+    StoredKind.HIDE -> R.string.stored_hide
+    StoredKind.WALKIE -> R.string.stored_walkie
+    StoredKind.NOTES_OFF -> R.string.stored_notes_off
+    StoredKind.TERMS -> R.string.stored_terms
+    StoredKind.PLANS -> R.string.stored_plans
+}
+
 /**
  * The one confirmation of "מחיקת החשבון והנתונים" (spec 11; spec 10, rule 13): what will be deleted, the sentence on
- * the anonymous routes, and "ייצא קודם את ימי הגלישה", "מחק הכול", "בטל".
+ * the anonymous routes, and "ייצא קודם את ימי הגלישה", "מחק הכול", "בטל". For a registered partner ([partner]) it adds
+ * "אתה שותף רשום. המחיקה מוותרת על הנקודות שלך; מסמכי ההסכם נשמרים כנדרש בחוק".
  */
 @Composable
-fun AccountDeleteScreen(working: Boolean, onExport: () -> Unit, onDelete: () -> Unit, onCancel: () -> Unit) {
+fun AccountDeleteScreen(working: Boolean, onExport: () -> Unit, onDelete: () -> Unit, onCancel: () -> Unit, partner: Boolean = false) {
     // while "מוחק…" shows nothing leaves the screen: the deletion is already on its way and cannot be cancelled
     val nothing: () -> Unit = {}
     val export: () -> Unit = if (working) nothing else onExport
@@ -182,6 +203,7 @@ fun AccountDeleteScreen(working: Boolean, onExport: () -> Unit, onDelete: () -> 
             Txt(stringResource(R.string.del_intro), 15f, weight = 700)
             for (item in stringArrayResource(R.array.del_items)) Txt("• $item", 14.5f, line = 21f)
         }
+        if (partner) Txt(stringResource(R.string.del_partner), 14f, Modifier.padding(horizontal = 4.dp), color = Ink.Warn, weight = 700, line = 21f)
         Txt(stringResource(R.string.del_anon), 14f, Modifier.padding(horizontal = 4.dp), color = Ink.Text, weight = 700, line = 21f)
         Txt(stringResource(R.string.del_content), 13f, Modifier.padding(horizontal = 4.dp), color = Ink.Dim, line = 19f)
     }

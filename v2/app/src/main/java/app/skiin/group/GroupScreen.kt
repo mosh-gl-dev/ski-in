@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -59,8 +60,11 @@ data class MyPlace(val lat: Double?, val lon: Double?, val atSite: Boolean, val 
 
 class GroupActions(
     val back: () -> Unit = {},
-    /** Asks for my name first when I have none; [then] runs after it was saved. */
-    val needName: (then: () -> Unit) -> Unit = { it() },
+    /**
+     * Runs [then] when I have a name. Without one the action is cut: "הדמות שלי" opens on the name field (spec 10,
+     * rule 2), and after "שמור" the screen is given the action back as [GroupScreen]'s `resume`.
+     */
+    val needName: (what: NameFor, then: () -> Unit) -> Unit = { _, then -> then() },
     val create: (String) -> Unit = {},
     val haveCode: (String) -> Unit = {},
     val invite: () -> Unit = {},
@@ -83,8 +87,21 @@ private enum class Ask { None, Create, Code, Leave, Rename, RemovePick }
 fun GroupScreen(
     ui: GroupUi, me: MyPlace, nowMs: Long, act: GroupActions, busy: Boolean = false, error: String? = null,
     walkie: @Composable () -> Unit = {},
+    /** The action that was cut to give a name, now that there is one: its question opens; then [resumed] is called. */
+    resume: NameFor? = null,
+    resumed: () -> Unit = {},
 ) {
     var ask by remember { mutableStateOf(Ask.None) }
+    LaunchedEffect(resume) {
+        // only the two questions of someone without a group; anything else is not this screen's to go on with
+        val next = when (resume) {
+            NameFor.CreateGroup -> Ask.Create
+            NameFor.JoinGroup -> Ask.Code
+            else -> null
+        }
+        if (next != null && ui.group == null) ask = next
+        if (resume != null) resumed()
+    }
     var removeWho by remember { mutableStateOf<Member?>(null) }
     var menu by remember { mutableStateOf(false) }
     val g = ui.group
@@ -114,7 +131,8 @@ fun GroupScreen(
         when {
             !ui.loaded && ui.offline -> TextLink(stringResource(R.string.grp_retry), act.retry)
             !ui.loaded -> Skeleton()
-            g == null -> NoGroup(busy, onCreate = { act.needName { ask = Ask.Create } }, onCode = { act.needName { ask = Ask.Code } })
+            g == null -> NoGroup(busy, onCreate = { act.needName(NameFor.CreateGroup) { ask = Ask.Create } },
+                onCode = { act.needName(NameFor.JoinGroup) { ask = Ask.Code } })
             else -> InGroup(ui, g, me, nowMs, hidden, act, walkie)
         }
     }
@@ -325,7 +343,10 @@ private fun TextAsk(
     }
 }
 
-/** The name dialog shown before the first create or join: a display name is needed first (rule 2). */
+/**
+ * The small name dialog. The group and the add form no longer use it: they open "הדמות שלי" on the name field
+ * (spec 10, rule 2). It stays for the site page's queue question, until that moves too.
+ */
 @Composable
 fun MyNameAsk(ok: (String) -> Unit, cancel: () -> Unit) =
     TextAsk(stringResource(R.string.grp_myname_title), stringResource(R.string.grp_myname_hint), 16, "", ok, cancel,

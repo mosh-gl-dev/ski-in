@@ -3,6 +3,7 @@
 Three kinds of location data never meet: the live point for a group (one row per member, the last one only), the
 anonymous presence beacons (site + a daily id, no account) and nothing else yet. No table links them.
 """
+import datetime
 import hashlib
 import json
 import secrets
@@ -26,6 +27,7 @@ WRONG_CODE_BLOCK_MS = 15 * 60_000
 PRESENCE_NOW_MS = 10 * 60_000    # "גולשים עכשיו": a beacon in the last 10 minutes
 PRESENCE_MIN_GAP_MS = 4 * 60_000 # the phone sends every 5 minutes; faster is not counted again
 DOINGS = ('lift', 'ski', 'stand', 'walk', 'eat', 'unknown')
+DORMANT_MONTHS = 24              # spec 10, "מחיקת חשבון לא פעיל": 24 months, by the calendar
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS accounts(
@@ -74,6 +76,15 @@ def now_ms():
     return int(time.time() * 1000)
 
 
+def months_back(t_ms, months):
+    """The same day and hour of the month `months` earlier (UTC); the month's last day when it has no such day."""
+    d = datetime.datetime.fromtimestamp(t_ms / 1000, datetime.timezone.utc)
+    m = d.year * 12 + d.month - 1 - months
+    y, mo = m // 12, m % 12 + 1
+    last = (datetime.date(y + mo // 12, mo % 12 + 1, 1) - datetime.timedelta(days=1)).day
+    return int(d.replace(year=y, month=mo, day=min(d.day, last)).timestamp() * 1000)
+
+
 def _hash(token):
     return hashlib.sha256(token.encode('ascii')).hexdigest()
 
@@ -94,6 +105,9 @@ class Store:
     def __init__(self, path, catalog, clock=now_ms):
         self.db = sqlite3.connect(path, check_same_thread=False, isolation_level=None)
         self.db.execute('PRAGMA journal_mode=WAL')
+        # what is deleted is overwritten in the file, not only unlinked: a deleted account, backup or live point must
+        # not stay readable in the file or in a copy of it (spec 12, "מחיקה"; see `compact`)
+        self.db.execute('PRAGMA secure_delete=ON')
         self.db.executescript(SCHEMA)
         self._add_column('accounts', 'avatar_t', 'INTEGER')   # when the phone saved the avatar (spec 05: later wins)
         self.lock = threading.RLock()
@@ -190,6 +204,28 @@ class Store:
             for hook in self.delete_hooks:
                 hook(aid)
         return g
+
+    def dormant_accounts(self, only=None):
+        """Spec 12, the account row: "חשבון בלי אמצעי שחזור, בלי גיבוי, בלי חברות בקבוצה, בלי נקודות ובלי רישום
+        שותף, שלא היה פעיל 24 חודשים, נמחק". The ids without a call for 24 months, outside every group and without
+        points. Activity is any account call (`account_of`). The backup is checked by the caller (skiin/mydata.py);
+        the recovery phone number and the partner registration are not built yet: when they are, an account that
+        has one must be left out here. `only`: the check of one account."""
+        sql = ('SELECT id FROM accounts a WHERE COALESCE(a.last_seen, a.created) < ? '
+               'AND NOT EXISTS(SELECT 1 FROM members m WHERE m.account = a.id) '
+               'AND NOT EXISTS(SELECT 1 FROM partner_points p WHERE p.account = a.id)')
+        cut = months_back(self.clock(), DORMANT_MONTHS)
+        rows = self.q(sql, cut) if only is None else self.q(sql + ' AND a.id = ?', cut, only)
+        return [r[0] for r in rows]
+
+    def compact(self):
+        """The pages of the write-ahead file go into the database file and the file is emptied, so what was deleted
+        (and overwritten: secure_delete) is not left readable beside the database either. Once a day."""
+        with self.lock:
+            try:
+                self.db.execute('PRAGMA wal_checkpoint(TRUNCATE)').fetchall()
+            except sqlite3.OperationalError:               # busy: the next day's pass does it
+                pass
 
     # ------------------------------------------------------------------ groups
 

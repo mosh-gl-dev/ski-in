@@ -42,6 +42,17 @@ enum class NoteSwitch(
 
         /** The kinds the server may send, for the push registration (spec 11: "לשרת: אילו סוגי התראות כבויים"). */
         fun kindsOn(on: (NoteSwitch) -> Boolean): List<String> = entries.filter(on).map { it.kind }
+
+        /**
+         * How many switches the server knows as off, for "מה שמור עליי בשרת" (spec 11: "אילו מתגי התראות כבויים").
+         * [mark] is what [NoteSync] wrote when the server last took the set: "account|kind,kind". Without a mark
+         * of [account] the server was never told, and it keeps no switch as off.
+         */
+        fun offIn(mark: String?, account: String?): Int {
+            if (mark == null || account.isNullOrEmpty() || !mark.startsWith("$account|")) return 0
+            val on = mark.substring(account.length + 1).split(",")
+            return entries.count { it.kind !in on }
+        }
     }
 }
 

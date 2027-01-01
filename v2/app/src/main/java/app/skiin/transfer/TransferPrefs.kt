@@ -41,6 +41,34 @@ class TransferPrefs(ctx: Context) {
         get() = map("recorded")
         set(v) = putMap("recorded", v)
 
+    /**
+     * The days the user deleted on this phone that the server was not told of yet (spec 10, rule 13), one date a
+     * line. Only the date is kept, and only until the day is out of the backup (DeletedDays in core). Read freely;
+     * changed only through [addDeleted] and [dropDeleted], as the screens and the backup change it from two threads.
+     */
+    val deleted: Set<LocalDate>
+        get() = (sp.getString("deleted", "") ?: "").lineSequence().mapNotNull { runCatching { LocalDate.parse(it) }.getOrNull() }.toSet()
+
+    private fun putDeleted(v: Set<LocalDate>) {
+        // commit and not apply: a deletion must not be forgotten when the app is closed right after it
+        sp.edit().putString("deleted", v.sorted().joinToString("\n")).commit()
+    }
+
+    fun addDeleted(dates: Collection<LocalDate>) = synchronized(LOCK) { putDeleted(deleted + dates) }
+
+    fun dropDeleted(dates: Collection<LocalDate>) = synchronized(LOCK) {
+        val now = deleted
+        val left = now - dates.toSet()
+        if (left != now) putDeleted(left)
+    }
+
+    /** The days are gone from the phone: what was kept about their files goes with them. */
+    fun forgetDays(dates: Collection<LocalDate>) = synchronized(LOCK) {
+        val gone = dates.toSet()
+        sent = sent.filterKeys { it !in gone }
+        recorded = recorded.filterKeys { it !in gone }
+    }
+
     fun clear() = sp.edit().clear().apply()
 
     private fun map(key: String): Map<LocalDate, String> =
@@ -54,5 +82,7 @@ class TransferPrefs(ctx: Context) {
 
     private companion object {
         const val FILE = "skiin.transfer"
+        /** One for the process: every [TransferPrefs] reads and writes the same file. */
+        val LOCK = Any()
     }
 }

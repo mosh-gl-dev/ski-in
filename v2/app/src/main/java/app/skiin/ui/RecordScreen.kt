@@ -45,9 +45,13 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.skiin.R
 import app.skiin.core.rec.MinuteRow
+import app.skiin.core.units.Shown
+import app.skiin.core.units.UnitSystem
+import app.skiin.core.units.Units
 import app.skiin.rec.PhoneState
 import app.skiin.rec.RecState
 import app.skiin.rec.RecordingService
+import app.skiin.settings.rememberUnitText
 import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -131,10 +135,12 @@ fun RecordScreen() {
         if (status.running) item {
             Panel {
                 val f = status.lastFix
+                // in the chosen units ("יחידות", spec 11); a fix that reports no accuracy keeps its "?"
+                val units = rememberUnitText()
                 Text(
                     if (f == null) stringResource(R.string.rec_no_fix)
                     else stringResource(
-                        R.string.rec_last_fix, age(now - f.timeMs), f.hAcc?.let { "%.0f".format(Locale.US, it) } ?: "?",
+                        R.string.rec_last_fix_u, age(now - f.timeMs), fixAccuracy(f.hAcc, units.sys)?.let { units.text(it) } ?: "?",
                     ),
                     color = if (f != null && f.usable && now - f.timeMs < 10_000) Ink.Good else Ink.Amber, fontSize = 15.sp,
                 )
@@ -252,3 +258,10 @@ private fun open(c: Context, intent: Intent) {
         try { c.startActivity(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Throwable) {}
     }
 }
+
+/**
+ * The accuracy of a fix in the chosen units; null when the fix reports none. Metric: whole metres, as before.
+ * Imperial: feet rounded to 10, the finest rounding rule 15 has. Its 50 feet of a short distance would write
+ * "0 רגל" for a good fix and hide the 25 m line of a usable fix, which is what this line is read for.
+ */
+internal fun fixAccuracy(hAcc: Float?, sys: UnitSystem): Shown? = hAcc?.let { Units.height(it.toDouble(), sys) }

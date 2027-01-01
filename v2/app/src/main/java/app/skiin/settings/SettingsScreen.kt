@@ -106,6 +106,7 @@ class SettingsActions(
     val backupOff: (deleteServer: Boolean) -> Unit = {},
     val partner: () -> Unit = {},
     val about: () -> Unit = {},
+    /** The row "תנאי שימוש ופרטיות": opens the document itself (spec 11, "מסכי המשנה של ההגדרות"). */
     val privacy: () -> Unit = {},
 )
 
@@ -121,7 +122,8 @@ fun SettingsScreen(v: SettingsValues, f: SettingsFacts, act: SettingsActions) {
     var askSelfOpen by rememberSaveable { mutableStateOf(false) }
     var showWho by rememberSaveable { mutableStateOf(false) }
     var askBackupOff by rememberSaveable { mutableStateOf(false) }
-    val km = Rules.RECORDING_RANGE_KM
+    // the range is a promise: "100 ק״מ", and "62 מייל (100 ק״מ)" in imperial (spec 10, rule 15), as on the privacy screen
+    val km = promiseKm(Rules.RECORDING_RANGE_KM)
 
     Page(gap = 20.dp) {
         TopBar(stringResource(R.string.more_settings), act.back, backIcon = 22.dp)
@@ -144,7 +146,7 @@ fun SettingsScreen(v: SettingsValues, f: SettingsFacts, act: SettingsActions) {
             SwitchRow(
                 stringResource(R.string.set_full), v.fullSampling,
                 { if (it) askFull = true else act.change(v.copy(fullSampling = false)) },
-                sub = stringResource(R.string.set_full_sub, km),
+                sub = stringResource(R.string.set_full_sub_u, km),
                 below = if (v.fullSampling) ({ Txt(stringResource(R.string.set_full_on), 12.5f, color = Ink.Warn, weight = 700, line = 18f) }) else null,
             )
             RowLine()
@@ -257,7 +259,7 @@ fun SettingsScreen(v: SettingsValues, f: SettingsFacts, act: SettingsActions) {
                 act.change(v.copy(fullSampling = true))
             },
             stringResource(R.string.cancel), { askFull = false },
-        ) { DialogText(stringResource(R.string.set_full_ask, km)) }
+        ) { DialogText(stringResource(R.string.set_full_ask_u, km)) }
     }
     if (askSelfOpen) {
         AskDialog(

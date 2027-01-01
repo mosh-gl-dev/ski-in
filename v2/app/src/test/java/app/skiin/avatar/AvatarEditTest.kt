@@ -43,6 +43,18 @@ class AvatarEditTest {
         assertFalse(AvatarEdit.open("דנה", null).copy(name = "  ").nameOk)
     }
 
+    @Test fun aScreenOpenedForTheNameDoesNotSaveWithoutOne() {
+        // spec 10, rule 2: opened before a group or a first contribution, "שמור" must leave with a name
+        val e = AvatarEdit.open("", null)
+        assertTrue(e.nameOkFor(needed = false))              // opened from "עוד": a figure alone may be saved
+        assertFalse(e.nameOkFor(needed = true))
+        assertFalse(e.copy(name = "   ").nameOkFor(needed = true))
+        assertFalse(e.copy(name = "ד").nameOkFor(needed = true))
+        assertTrue(e.copy(name = "דנה").nameOkFor(needed = true))
+        // a name saved before is enough as it is
+        assertTrue(AvatarEdit.open("דנה", null).nameOkFor(needed = true))
+    }
+
     @Test fun aSavedNameThatBreaksTheRuleDoesNotBlockTheFigure() {
         // given in the group's dialog, which checked the length only
         val e = AvatarEdit.open("ג.ו", Avatar(jacket = Jacket.Red)).copy(avatar = Avatar(jacket = Jacket.Violet))

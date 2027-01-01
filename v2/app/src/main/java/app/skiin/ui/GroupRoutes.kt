@@ -8,6 +8,7 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -20,8 +21,9 @@ import app.skiin.group.GroupLine
 import app.skiin.group.GroupView
 import app.skiin.group.HoldGroupLine
 import app.skiin.group.JoinAsk
-import app.skiin.group.MyNameAsk
 import app.skiin.group.MyPlace
+import app.skiin.group.NameFirst
+import app.skiin.group.NameFor
 import app.skiin.group.WalkieCard
 import app.skiin.nav.FriendDest
 import app.skiin.net.Api
@@ -41,7 +43,16 @@ fun GroupRoute(state: ShellState) {
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
-    var askName by remember { mutableStateOf<(() -> Unit)?>(null) }
+    // The action cut to give a name (spec 10, rule 2): kept as its key in the saved state of this screen, which
+    // lives on while "הדמות שלי" covers it. Back here, with a name, the action goes on; without one, nothing does.
+    var nameFor by rememberSaveable { mutableStateOf<String?>(null) }
+    var resume by remember { mutableStateOf<NameFor?>(null) }
+    LaunchedEffect(Unit) {
+        val asked = nameFor ?: return@LaunchedEffect
+        nameFor = null
+        // "שמור" of the avatar screen tells the group's state the name before it closes (MyAvatar.save)
+        resume = NameFirst.resume(asked, GroupRepo.state.value.myName)
+    }
     var joining by remember { mutableStateOf<Triple<GroupView, Boolean, String?>?>(null) }
     var joinCode by remember { mutableStateOf("") }
     val generic = stringResource(R.string.grp_error)
@@ -77,7 +88,12 @@ fun GroupRoute(state: ShellState) {
         walkie = { WalkieCard(ui, openSettings = { state.go(Dest.Settings) }) },
         act = GroupActions(
             back = { state.back() },
-            needName = { then -> if (ui.myName.isNotEmpty()) then() else askName = then },
+            needName = { what, then ->
+                if (!NameFirst.needed(ui.myName)) then() else {
+                    nameFor = what.key
+                    state.go(Dest.Avatar(nameFirst = true))
+                }
+            },
             create = { name -> run { GroupRepo.create(context, name); GroupLine.restart(context) } },
             haveCode = { code ->
                 run {
@@ -112,16 +128,9 @@ fun GroupRoute(state: ShellState) {
                 state.go(Dest.NavPlan)
             },
         ),
+        resume = resume,
+        resumed = { resume = null },
     )
-    askName?.let { then ->
-        MyNameAsk(ok = { name ->
-            askName = null
-            run {
-                GroupRepo.setName(context, name)
-                then()
-            }
-        }, cancel = { askName = null })
-    }
     joining?.let { (g, full, leaves) ->
         JoinAsk(g, full, leaves, join = {
             joining = null

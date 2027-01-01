@@ -71,6 +71,15 @@ class UnitStringsTest {
     }
 
     @Test
+    fun theLastFixLineTakesItsAccuracyWhole() {
+        // the recording screen: the text names no unit, so one text serves both systems
+        val text = File("src/main/res/values/strings_w5_units2.xml").readText()
+        for (unit in listOf("ק״מ", "מ׳", "קמ״ש", "מייל", "רגל")) assertFalse("strings_w5_units2 names $unit", Regex(">[^<]*$unit[^<]*</string>").containsMatchIn(text))
+        assertEquals("מיקום אחרון: לפני 3 שנ׳, דיוק 8 מ׳", s(R.string.rec_last_fix_u, "3 שנ׳", amount(Units.height(8.0, UnitSystem.Metric))))
+        assertEquals("מיקום אחרון: לפני 3 שנ׳, דיוק 30 רגל", s(R.string.rec_last_fix_u, "3 שנ׳", amount(Units.height(8.0, UnitSystem.Imperial))))
+    }
+
+    @Test
     fun noScreenOfTheseFoldersWritesAMetricFigureByItself() {
         // the texts with a unit written into them, which these screens used before the units reached them
         val old = listOf(
@@ -81,9 +90,10 @@ class UnitStringsTest {
             "R.string.nav_lift_detail_down,", "R.string.nav_profile_peak,", "R.string.nav_profile_end,", "R.string.nav_waiting_at,",
             "R.string.grp_m_away", "R.string.grp_km_away", "R.string.sites_km,", "R.string.sites_top,", "R.string.privacy_s1,", "R.string.privacy_s2,",
             "R.string.privacy_s3_text,", "R.string.privacy_s4,", "R.string.privacy_ring_says,", "R.string.unit_kmh", "DayText.",
+            "R.string.globe_km,", "R.string.globe_top,", "R.string.rec_last_fix,",
         )
         val root = File("src/main/java/app/skiin")
-        for (dir in listOf("history", "stats", "nav", "home", "sitelist", "dev", "group", "onboard")) {
+        for (dir in listOf("history", "stats", "nav", "home", "sitelist", "dev", "group", "onboard", "globe", "ui")) {
             for (f in File(root, dir).walkTopDown().filter { it.isFile && it.name.endsWith(".kt") }) {
                 val code = f.readText()
                 for (o in old) assertFalse("${f.name} still uses $o", code.contains(o))

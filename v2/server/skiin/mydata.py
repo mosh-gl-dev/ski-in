@@ -140,6 +140,11 @@ class MyData:
     def h_delete_all(self, rq):
         return 200, {'ok': True, 'days': self.delete(rq.aid)}
 
+    def has_backup(self, aid):
+        """A day kept, or one coming up: an account with a backup is never deleted for being dormant (spec 12)."""
+        return bool(self.st.one('SELECT 1 FROM backup_days WHERE account=? LIMIT 1', aid)
+                    or self.st.one('SELECT 1 FROM backup_parts WHERE account=? LIMIT 1', aid))
+
     def forget(self, aid):
         """The account is deleted (spec 12): its backup goes with it."""
         self.delete(aid)

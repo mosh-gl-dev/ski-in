@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Units leftovers ("יחידות", spec 11; spec 10, rule 15): texts that take a whole amount, number and unit together
+     (R.string.unit_amount), so that one text serves both unit systems. -->
+<resources>
+    <!-- the recording screen: "מיקום אחרון: לפני 3 שנ׳, דיוק 8 מ׳" / "דיוק 30 רגל"; "?" when the fix reports none -->
+    <string name="rec_last_fix_u">מיקום אחרון: לפני %1$s, דיוק %2$s</string>
+</resources>

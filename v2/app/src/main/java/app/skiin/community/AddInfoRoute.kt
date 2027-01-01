@@ -13,12 +13,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.skiin.R
+import app.skiin.avatar.MyAvatar
 import app.skiin.core.planner.AddDraft
 import app.skiin.core.planner.AddError
 import app.skiin.core.planner.AddField
@@ -30,7 +32,9 @@ import app.skiin.core.planner.MapSpot
 import app.skiin.core.planner.MapSpots
 import app.skiin.core.planner.PlannerRules
 import app.skiin.group.GroupRepo
-import app.skiin.group.MyNameAsk
+import app.skiin.group.NameFirst
+import app.skiin.group.NameFor
+import app.skiin.group.NoNameStep
 import app.skiin.net.Api
 import app.skiin.packs.PackStore
 import app.skiin.sitepage.SitePageRules
@@ -38,6 +42,7 @@ import app.skiin.sites.SiteText
 import app.skiin.sites.Sites
 import app.skiin.ui.AskDialog
 import app.skiin.ui.ChoiceChip
+import app.skiin.ui.Dest
 import app.skiin.ui.DialogText
 import app.skiin.ui.Ink
 import app.skiin.ui.Page
@@ -56,6 +61,12 @@ import org.json.JSONObject
  */
 private object AddDrafts {
     val bySite = HashMap<String, AddDraft>()
+
+    /**
+     * The send the server refused for the missing display name, as it was (with its "update this one" choice),
+     * while "הדמות שלי" covers the form: sent again once the name is saved (spec 10, rule 2).
+     */
+    val heldBySite = HashMap<String, AddDraft>()
 }
 
 /** "הוספת מידע" (spec 07) for [site], with [kind] marked ("מסעדה" when none was given). */
@@ -64,10 +75,17 @@ private object AddDrafts {
 fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    remember { MyAvatar.load(context) }
+    // False only the first time the form is composed: coming back from "הדמות שלי" the draft returns as it was left
+    // ("חוזר לטופס המלא", spec 07), and the kind the form was opened with does not undo a kind chosen since.
+    var opened by rememberSaveable { mutableStateOf(false) }
     var draft by remember {
         val start = AddDrafts.bySite[site] ?: AddDraft(site)
-        mutableStateOf(ItemKind.of(kind)?.let { start.copy(kind = it) } ?: start)
+        mutableStateOf(if (opened) start else ItemKind.of(kind)?.let { start.copy(kind = it) } ?: start)
     }
+    LaunchedEffect(Unit) { opened = true }
+    // The send that was cut to give a name (a NameFor key), kept while "הדמות שלי" covers the form.
+    var nameFor by rememberSaveable { mutableStateOf<String?>(null) }
     fun set(d: AddDraft) {
         draft = d
         AddDrafts.bySite[site] = d
@@ -92,9 +110,8 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
     var picking by remember { mutableStateOf(false) }
     var leaving by remember { mutableStateOf(false) }
     var dup by remember { mutableStateOf<CommunityItem?>(null) }
-    var askName by remember { mutableStateOf(false) }
-    // what was being sent when the server asked for a display name: sent again, as it was, once the name is set
-    var held by remember { mutableStateOf<AddDraft?>(null) }
+    /** The display name this phone knows: the group's state has it from the server, "הדמות שלי" from a save here. */
+    fun myName(): String = GroupRepo.state.value.myName.ifEmpty { MyAvatar.name }
     LaunchedEffect(Unit) {
         withContext(Dispatchers.IO) { ItemQueue.flush(context) }
         // "פריט שלא נשלח במשך 30 ימים נמחק מהתור, והמשתמש מקבל הודעה"
@@ -107,8 +124,14 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
             message = context.getString(R.string.add_queue_refused)
             ItemQueue.seenRefused()
         }
-        // an item queued without signal waits only for a display name: the question it never met
-        if (ItemQueue.waitsName) askName = true
+        // An item queued without signal waits only for a display name. When this phone has one (saved in "הדמות
+        // שלי" and not at the server yet) it is handed over and the queue sent; without one nothing is asked on
+        // opening the form: "שלח" asks (below), and a send that goes through takes the queue with it.
+        val known = myName()
+        if (ItemQueue.waitsName && !NameFirst.needed(known)) {
+            runCatching { GroupRepo.setName(context, known) }
+            withContext(Dispatchers.IO) { ItemQueue.flush(context) }
+        }
     }
 
     fun close() {
@@ -122,7 +145,14 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
     val errors = AddRules.errors(ItemRules.normal(draft))
     fun err(f: AddField): String? = if (f in touched) errors[f]?.let { texts[it] } else null
 
-    fun send(d: AddDraft) {
+    /** Spec 10, rule 2: to the field "השם שלי" of "הדמות שלי"; back here [what] goes on (the effect further down). */
+    fun askName(what: NameFor) {
+        nameFor = what.key
+        state.go(Dest.Avatar(nameFirst = true))
+    }
+
+    /** [pushed]: this send already handed the phone's name to the server, so a second refusal for it is a failure. */
+    fun send(d: AddDraft, pushed: Boolean = false) {
         busy = true
         message = null
         scope.launch {
@@ -138,8 +168,20 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
                     close()
                 }
                 SendResult.NeedName -> {
-                    held = d
-                    askName = true
+                    val known = myName()
+                    when (NameFirst.onNoName(known, pushed)) {
+                        NoNameStep.ASK -> {
+                            AddDrafts.heldBySite[site] = d
+                            askName(NameFor.Resend)
+                        }
+                        // saved on this phone and still on its way to the server: handed over now, sent once more
+                        NoNameStep.PUSH -> {
+                            busy = true
+                            runCatching { GroupRepo.setName(context, known) }
+                            send(d, pushed = true)
+                        }
+                        NoNameStep.FAIL -> message = context.getString(R.string.add_failed)
+                    }
                 }
                 is SendResult.Failed -> message = r.he.ifEmpty {
                     context.getString(
@@ -157,6 +199,8 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
 
     /** The duplicate question first (spec 07, "כפילות"): the copy of the page, then the server when it answers. */
     fun trySend() {
+        // "משתמש בלי שם תצוגה שלוחץ שלח מועבר לשדה השם שלי" (spec 07): before anything is sent or queued
+        if (NameFirst.needed(myName())) return askName(NameFor.Send)
         val approved = community.page?.items.orEmpty().filter { !it.pending }
         AddRules.duplicate(draft, approved)?.let { dup = it; return }
         val p = draft.point
@@ -173,6 +217,23 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
             if (found != null) {
                 dup = CommunityItem(found.optString("id"), draft.kind, found.optString("name"), "", null, null, null, null, "", false)
             } else send(draft)
+        }
+    }
+
+    // Back from "הדמות שלי" with a name: the send that was cut goes on. Without one the form just stays full.
+    LaunchedEffect(Unit) {
+        val asked = nameFor ?: return@LaunchedEffect
+        nameFor = null
+        val waiting = AddDrafts.heldBySite.remove(site)
+        val next = NameFirst.resume(asked, myName())
+        if (next == NameFor.Resend && waiting != null) {
+            // as it was sent (with its "update this one" choice); the name goes first, the save may still be on its way
+            busy = true
+            runCatching { GroupRepo.setName(context, myName()) }
+            send(waiting, pushed = true)
+        } else if (next == NameFor.Send && AddRules.errors(ItemRules.normal(draft)).isEmpty()) {
+            // from the start of "שלח": the duplicate question was not asked yet
+            trySend()
         }
     }
 
@@ -237,21 +298,6 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
             onOutside = { dup = null },
         ) { DialogText(stringResource(R.string.add_dup_body)) }
     }
-    if (askName) MyNameAsk(ok = { n ->
-        askName = false
-        val waiting = held
-        held = null
-        scope.launch {
-            val ok = runCatching { GroupRepo.setName(context, n) }.isSuccess
-            when {
-                !ok -> message = context.getString(R.string.add_failed)
-                // sent as it was (with its "update this one" choice); a successful send flushes the queue too
-                waiting != null -> send(waiting)
-                // the name was asked for the queue alone
-                else -> withContext(Dispatchers.IO) { ItemQueue.flush(context) }
-            }
-        }
-    }, cancel = { askName = false; held = null })
 }
 
 /** The name a chosen spot gives the button: the lift, run or place. */

@@ -86,4 +86,18 @@ class NoteSwitchTest {
             assertEquals(NoteTap.Nothing, r.tap)
         }
     }
+
+    @Test
+    fun theSwitchesTheServerKnowsAsOff() {
+        // the mark NoteSync keeps of the last set the server took: "account|kinds that are on"
+        assertEquals(0, NoteSwitch.offIn("a1|rec,group,questions,maps,partners", "a1"))
+        assertEquals(2, NoteSwitch.offIn("a1|rec,group,maps", "a1"))
+        assertEquals(5, NoteSwitch.offIn("a1|", "a1"))
+        // never told, or told for an account that is gone: the server keeps no switch as off
+        assertEquals(0, NoteSwitch.offIn(null, "a1"))
+        assertEquals(0, NoteSwitch.offIn("a0|rec", "a1"))
+        assertEquals(0, NoteSwitch.offIn("a1|rec", null))
+        // an account whose id only begins like another's is not that account
+        assertEquals(0, NoteSwitch.offIn("a11|rec", "a1"))
+    }
 }

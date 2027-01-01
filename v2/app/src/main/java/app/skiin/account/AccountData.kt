@@ -5,10 +5,14 @@ import android.os.Handler
 import android.os.Looper
 import app.skiin.Prefs
 import app.skiin.avatar.MyAvatar
+import app.skiin.community.MyItemState
+import app.skiin.community.MyItemsRepo
 import app.skiin.history.HistorySites
 import app.skiin.net.Api
+import app.skiin.planner.PlannerStore
 import app.skiin.rec.RecordingService
 import app.skiin.settings.AppUnits
+import app.skiin.settings.NoteSync
 import app.skiin.transfer.PhoneDays
 import app.skiin.transfer.TransferModel
 import app.skiin.transfer.TransferPrefs
@@ -16,9 +20,13 @@ import app.skiin.ui.HistoryHub
 import java.net.HttpURLConnection
 import java.net.URL
 
-/** "מה שמור עליי בשרת" (spec 11): a count for each kind, as `GET /v1/me/stored` gives it. */
+/**
+ * "מה שמור עליי בשרת" (spec 11): a count for each kind, as `GET /v1/me/stored` gives it, and in [more] the kinds
+ * that answer does not have.
+ */
 data class Stored(
     val name: Int, val avatar: Int, val group: Int, val backupDays: Int, val proposals: Int, val points: Int, val push: Int,
+    val more: StoredMore = StoredMore(),
 )
 
 /** What "החשבון שלי" shows of the account on the server. */
@@ -40,7 +48,30 @@ object AccountData {
         val j = Api.call(ctx, "GET", "/v1/me/stored")
         return Stored(
             j.optInt("name"), j.optInt("avatar"), j.optInt("group"), j.optInt("backup_days"),
-            j.optInt("proposals"), j.optInt("points"), j.optInt("push"),
+            j.optInt("proposals"), j.optInt("points"), j.optInt("push"), more(ctx),
+        )
+    }
+
+    /**
+     * The kinds of spec 11 that `GET /v1/me/stored` does not count, from answers the server already gives
+     * (`GET /v1/me`, `GET /v1/me/items`) and from the phone. Each on its own: one that fails leaves its row out
+     * and the rest of the list stands.
+     */
+    private fun more(ctx: Context): StoredMore {
+        val me = runCatching { Api.call(ctx, "GET", "/v1/me") }.getOrNull()
+        // the list as "התרומות שלי" loads it: the server's answer, or the copy the phone kept of the last one
+        val mine = runCatching { MyItemsRepo.load(ctx) }.getOrNull()
+        val items = StoredRules.serverItems(
+            mine?.items?.map { it.state == MyItemState.QUEUED },
+            known = mine != null && (mine.problem == null || mine.copyAgeMs != null),
+        )
+        return StoredMore(
+            items = items,
+            hidden = me?.takeIf { it.has("hidden") }?.optBoolean("hidden"),
+            walkie = me?.takeIf { it.has("walkie") }?.optBoolean("walkie"),
+            notesOff = runCatching { NoteSync.offOnServer(ctx) }.getOrDefault(0),
+            termsOnPhone = Prefs(ctx).privacyAcceptedMs > 0,
+            plansOnPhone = runCatching { PlannerStore.saved(ctx).size }.getOrDefault(0),
         )
     }
 

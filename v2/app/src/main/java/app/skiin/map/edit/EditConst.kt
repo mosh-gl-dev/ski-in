@@ -28,6 +28,11 @@ object EditConst {
     /** The personal layer (L3): filesDir/edits/<site>.ops.jsonl, one accepted batch per line. */
     const val PERSONAL_DIR = "edits"
     fun personalFileName(site: String) = "$site.ops.jsonl"
+    /**
+     * Next to it: the proposals of the site this phone sent to review and that are not decided yet, for their dashed
+     * marks on the map (spec 11: kept on the phone only).
+     */
+    fun sentFileName(site: String) = "$site.sent.jsonl"
 
     // ---------------------------------------------------------------- behaviour
 

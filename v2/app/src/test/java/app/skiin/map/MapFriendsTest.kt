@@ -124,7 +124,7 @@ class MapFriendsTest {
     fun myOwnFigureIsTheDefaultUntilISaveOneAndIsDroppedByAReset() {
         val me = Member("me-${System.nanoTime()}", "משה", null, false)
         try {
-            assertEquals(Avatar.seeded(me.id), avatarOf(me))          // not known to be me: as any member who never chose
+            assertEquals(Avatar.DEFAULT, avatarOf(me))                // not known to be me: as any member who never chose
             MyAvatar.accountIs(me.id)
             assertEquals(Avatar.DEFAULT, avatarOf(me))                // me: the figure the editor opens with
             // a figure the server has for me (a new phone, before it is fetched) still comes first
@@ -133,13 +133,30 @@ class MapFriendsTest {
             MyAvatar.reset()                                          // "מחק הכול"
             assertNull(MyAvatar.account)
             assertFalse(MyAvatar.isMe(me.id))
-            assertEquals(Avatar.seeded(me.id), avatarOf(me))
+            assertEquals(Avatar.DEFAULT, avatarOf(me))
             assertEquals("", MyAvatar.name)
             assertFalse(MyAvatar.saved)
             assertEquals(Avatar.DEFAULT, MyAvatar.avatar)
         } finally {
             MyAvatar.accountIs(null)
         }
+    }
+
+    @Test
+    fun aMemberWhoNeverSavedAFigureIsTheDefaultFigureOnTheMapToo() {
+        // spec 05: the default figure is the figure of whoever saved none; never one made up from the account id
+        val friend = Member("never-${System.nanoTime()}", "דנה", null, false)
+        assertEquals(Avatar.DEFAULT, avatarOf(friend))
+        val face = friendFaceOf(friend)
+        assertEquals(Avatar.DEFAULT.jacket.argb, face.jacket)
+        assertEquals(Avatar.DEFAULT.helmet.argb, face.helmet)
+        assertEquals(Avatar.DEFAULT.skin.argb, face.skin)
+        assertEquals(Avatar.DEFAULT.lensSeen(), face.lens)
+        // a value the server gave that no row knows falls to that row's default, not to a made-up figure
+        assertEquals(Avatar.DEFAULT, avatarOf(friend.copy(avatar = emptyList())))
+        val dana = FriendMarks.of(group(), doc, now, null, "חבר") { "" }.first { it.id == "dana" }
+        assertEquals(Avatar.DEFAULT.jacket.argb, dana.face?.jacket)
+        assertEquals(Avatar.DEFAULT.jacket.argb, dana.colour)
     }
 
     @Test

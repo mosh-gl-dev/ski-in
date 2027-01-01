@@ -2,6 +2,7 @@ package app.skiin.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -10,6 +11,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.skiin.R
 import app.skiin.core.Rules
 import app.skiin.core.day.DayReader
@@ -21,6 +23,10 @@ import app.skiin.dev.DayView
 import app.skiin.map.KeepMapLoaded
 import app.skiin.map.MapActions
 import app.skiin.map.MapScreen
+import app.skiin.map.MapSite
+import app.skiin.map.edit.LocalEditMyItems
+import app.skiin.map.edit.pendingOverlay
+import app.skiin.map3d.LocalPendingOverlay
 import app.skiin.nav.KeepNavSite
 import app.skiin.nav.NavDraw
 import app.skiin.nav.liftCount
@@ -42,7 +48,13 @@ fun MountainMapRoute(state: ShellState) {
     val title = shown?.let {
         stringResource(R.string.map_route_title, it.to.nameHe ?: it.to.name, it.totalMinutes, liftCount(it.liftCount))
     }
-    MapScreen(state.map, drawn, title, MapActions(navigate = { state.go(Dest.NavPlan) }, clearRoute = { state.nav.clear() }))
+    // spec 11 ("דבר אל המפה"): the edit sheet's "ההצעות שלי" opens "התרומות שלי", and my own proposals that wait for a
+    // decision are marked on the map. Both are provided here, over the map screen, to the sheet and to the map view.
+    val site by MapSite.current.collectAsStateWithLifecycle()
+    val openMyItems: () -> Unit = { state.go(Dest.MyItems) }
+    CompositionLocalProvider(LocalEditMyItems provides openMyItems, LocalPendingOverlay provides pendingOverlay(site)) {
+        MapScreen(state.map, drawn, title, MapActions(navigate = { state.go(Dest.NavPlan) }, clearRoute = { state.nav.clear() }))
+    }
 }
 
 /** The day screen: the recorded days in the recording folder, and the one that is open read by the day reader. */

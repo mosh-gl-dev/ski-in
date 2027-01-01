@@ -86,8 +86,9 @@ class Map3DController {
 
 /**
  * The mountain in 3D, drawn straight from the site document: snow terrain from [heights], the runs and lifts of
- * [doc], the names of its places, the navigation [route] when there is one, the [friends] of the group and the
- * skier at [me]. Drag moves, pinch zooms, two fingers turn, and two fingers sliding up or down together tilt.
+ * [doc], the names of its places, the navigation [route] when there is one, the [friends] of the group, the
+ * dashed marks of the user's own [pending] proposals and the skier at [me]. Drag moves, pinch zooms, two fingers
+ * turn, and two fingers sliding up or down together tilt.
  *
  * A new [doc] object (the quick edit loop reloads the JSON) rebuilds only the lines and labels: the GL surface
  * and the terrain stay as they are, and the camera does not move.
@@ -101,6 +102,8 @@ fun Map3D(
     controller: Map3DController? = null,
     route: MapRoute? = null,
     friends: List<Friend> = emptyList(),
+    /** My own proposals that wait for a decision; by default what the screen above provides ([LocalPendingOverlay]). */
+    pending: PendingOverlay? = LocalPendingOverlay.current,
 ) {
     var view by remember { mutableStateOf<Map3DView?>(null) }
     var tick by remember { mutableIntStateOf(0) }
@@ -108,6 +111,7 @@ fun Map3D(
     val paints = remember(density) { LabelPaints(density) }
     val layout = remember { LabelLayout() }
     val friendPaints = remember(density) { FriendPaints(density) }
+    val pendingPaints = remember(density) { PendingPaints(density) }
     val ordered = remember(friends) { Friend.drawOrder(friends) }
     val plates = remember { FriendPlates() }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -160,6 +164,15 @@ fun Map3D(
             if (Map3dDebug.off and 32 == 0) {
                 if (ordered.isEmpty()) plates.clear() else plates.place(v.camera, ordered, friendPaints.widths(ordered), density)
                 drawLabels(v, paints, layout, density, plates)
+            }
+        }
+        if (pending != null && pending.shapes.isNotEmpty()) {
+            // under the route and the friends: a mark on the map, not something to follow
+            Canvas(Modifier.fillMaxSize()) {
+                tick
+                val v = view ?: return@Canvas
+                if (!v.camera.hasGround) return@Canvas
+                drawPending(v, pending, pendingPaints, density)
             }
         }
         if (route != null) {

@@ -45,7 +45,6 @@ import app.skiin.ui.Ink
 import app.skiin.ui.LineIcon
 import app.skiin.ui.Page
 import app.skiin.ui.RowLine
-import app.skiin.ui.TopBar
 import app.skiin.ui.Txt
 
 /** Everything the page of a holiday shows. [trip] is null when it is not among the stored days (it was deleted). */
@@ -54,6 +53,8 @@ class TripView(
     val trip: Trip?,
     /** "הדרך לשם ובחזרה": the flights and the city nights of the holiday; empty when the recordings hold none. */
     val travel: List<TravelLine> = emptyList(),
+    /** One of its days is being recorded right now: the menu explains instead of asking. */
+    val deleteBlocked: Boolean = false,
 )
 
 /** What the page of a holiday can ask the shell for. */
@@ -62,6 +63,8 @@ class TripActions(
     val play: () -> Unit = {},
     val day: (SkiDay) -> Unit = {},
     val retry: () -> Unit = {},
+    /** "מחק את החופשה", after the question was confirmed. */
+    val delete: (Trip) -> Unit = {},
 )
 
 /**
@@ -73,9 +76,15 @@ class TripActions(
 fun TripScreen(v: TripView, act: TripActions) {
     val words = rememberWords()
     val t = v.trip
+    // the menu of the page (spec 06: "תפריט בראש העמוד ... מציע מחיקה של החופשה"): only over a holiday that is shown
+    val canDelete = t != null && v.loading == Loading.Ready
+    var ask by rememberSaveable { mutableStateOf(false) }
     Page(gap = 24.dp) {
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            TopBar(if (t != null) words.tripName(t) else stringResource(R.string.hs_title), act.back)
+            MenuBar(
+                if (t != null) words.tripName(t) else stringResource(R.string.hs_title), onBack = act.back,
+                item = if (canDelete) stringResource(R.string.hdel_trip) else null, onItem = { ask = true },
+            )
             when {
                 v.loading == Loading.Quiet -> {}
                 v.loading == Loading.Skeleton -> Skeleton(250.dp, radius = 26.dp)
@@ -103,6 +112,18 @@ fun TripScreen(v: TripView, act: TripActions) {
                 namesFirst = false, barHeight = 16.dp, pad = PaddingValues(horizontal = 14.dp, vertical = 16.dp),
             )
         }
+    }
+    if (ask && t != null && canDelete) {
+        DeleteAsk(
+            stringResource(R.string.hdel_trip_title),
+            stringResource(R.string.hdel_trip_text, words.skiDays(t.days.size), words.span(t.first, t.last)),
+            stringResource(R.string.hdel_trip), v.deleteBlocked,
+            onConfirm = {
+                ask = false
+                act.delete(t)
+            },
+            onClose = { ask = false },
+        )
     }
 }
 

@@ -7,14 +7,11 @@
 
 - העברה בין טלפונים לא קיימת: אין קוד העברה בן 8 ספרות, אין QR, אין אמצעי שחזור (מספר טלפון + SMS), ואין לכך נקודות קצה בשרת. שלוש השורות מובילות ל"בקרוב". לכן "שחזור מגיבוי" אחרי התקנה מחדש לא יכול להגיע לגיבוי של החשבון הקודם.
 - הקישור "יש לי כבר חשבון" במסך "מה האפליקציה עושה" והקישור "שחזור מגיבוי" ב"החופשות שלי" הריק לא קיימים.
-- מחיקת יום או חופשה לא מחווטת: אין פעולת מחיקה בממשק, ו-TransferModel.kt:303 מעביר deleted = emptySet(), כך שיום שנמחק לעולם לא יוסר מהגיבוי.
 - הגיבוי האוטומטי נבדק רק בעליית האפליקציה (LaunchedEffect(Unit) ב-AppShell), לא "פעם ביום אחרי סוף יום הגלישה". אין עבודה מתוזמנת. כרגע הוא גם לא רץ בכלל, ראו ממצא 1.
 - קובץ הייצוא והגיבוי לא כוללים את נקודת המלון של כל חופשה (הדמות כבר בפנים).
-- פתיחת קובץ ‎.skiin מאפליקציה אחרת ("פתח באמצעות"): אין intent-filter במניפסט.
-- "מה שמור עליי בשרת" חלקי: חסרים תרומות (פריטי קהילה), שפה, מצב "הסתר אותי", ווקי-טוקי, מתגי התראות כבויים, אישור התנאים ותוכניות טיול.
-- מסך אישור המחיקה: אין שורת "אתה שותף רשום". מסמך התנאים: אין הורדת גרסה חדשה מהשרת ואין חלונית "עדכנו את התנאים". "כתוב לנו" מושבת (CONTACT_EMAIL ריק).
-- השורה "תנאי שימוש ופרטיות" בהגדרות פותחת את מסך הפרטיות ולא את המסמך ישירות, בניגוד לאפיון 11.
-- שרת: אין מחיקה אוטומטית של חשבון רדום אחרי 24 חודשים, ואין טיפול ב"מעותקי הגיבוי בתוך 30 יום" (לא מצאתי בקבצים שבתחום).
+- "מה שמור עליי בשרת": הרשימה מלאה ככל שהמידע קיים. אישור התנאים ותוכניות הטיול מוצגים כ"בטלפון בלבד", כי השרת עוד לא שומר אותם (האפיון אומר שכן); השפה מוצגת רק כ"יש".
+- מסך אישור המחיקה: השורה "אתה שותף רשום" בנויה אבל אין עדיין מצב שותף אמיתי שמדליק אותה. מסמך התנאים: אין הורדת גרסה חדשה מהשרת ואין חלונית "עדכנו את התנאים". "כתוב לנו" מושבת (CONTACT_EMAIL ריק).
+- שרת: מחיקת חשבון רדום אחרי 24 חודשים בנויה; כשייבנו מספר שחזור ורישום שותף צריך להוסיף אותם לבדיקת הרדימות. שליחת התראה במייל דורשת הגדרות SMTP (החלטת בעלים).
 
 נשאר אחרי התיקונים:
 
@@ -22,14 +19,14 @@
 - site/community (optional): ItemQueue.dropped is not reset by the wipe (the counter is private set); an ItemQueue.clear() under its lock could reset it. Only affects a "dropped items" notice.
 - group/rec (optional): Walkie and RecPlace may keep in-memory state of the deleted person until the process ends; their files and prefs are wiped, but they have no reset function to call.
 
-- יחידות, מה שנשאר במטרי בלבד: מסך הגלובוס, שורת הדיוק במסך ההקלטה, וטקסטי '100 ק״מ' בהגדרות. טמפרטורה נשארת בצלזיוס ורוח בקמ״ש (האפיון מגדיר רק מרחק, גובה ומהירות ירידה); שלג מוצג באינץ׳. צריך החלטת בעלים אם רוצים פרנהייט.
+
+- יחידות: טמפרטורה נשארת בצלזיוס ורוח בקמ״ש; שלג באינץ׳. צריך החלטת בעלים אם רוצים פרנהייט.
 
 ## הדמות שלי
 
-- Friends on the mountain map are still plain jacket-colour dots: map/MapFriends.kt:69-72 builds Friend without face, and friendFaceOf (group/MemberFace.kt:23) has no caller, so Friends.kt drawFace never runs. Spec 05: after a save the figure updates on the mountain map.
-- Name-required flows do not open the avatar screen on the name field and return to the interrupted action (spec 05 / rule 2): creating or joining a group uses a small dialog (ui/GroupRoutes.kt:116, MyNameAsk) that checks length only; the first contribution (community/AddInfoRoute.kt) never goes to Dest.Avatar. nameFirst=true is used only from the Account screen.
-- Deviation, marked 'Not in the spec' in code: a member who never saved is drawn with Avatar.seeded(id) (random gear colours) instead of the default figure, so my own face in the group list differs from the default figure the editor opens with until the first save.
 - Nothing here was seen on a phone: GL preview, the 1 s fallback switch, drag versus page scroll inside the scrolling page, and the 68-72 % / 118-122 % screenshot checks are unverified.
+
+- The site page's queue question (sitepage/SitePageRoute.kt) still asks the name in the small MyNameAsk dialog instead of the avatar screen.
 
 ## דף אתר, קהילה, מזג אוויר
 
@@ -66,3 +63,10 @@
 נשאר אחרי התיקונים:
 
 - Finding 0, the data-source part: not a code fix. The recording still keeps no point farther than 100 km from a ski site, so for default users the travel section never appears; only recordings that hold the way (full sampling, manual recording, imported old-app days) show it.
+
+
+## עריכת המפה
+
+- סימון 'ממתין לאישור' (קו מקווקו ותווית) מצויר על ההצעות שלי בשני המבטים, ל-30 יום. הוא לא יורד באישור או בדחייה, כי השרת לא מחזיר למציע את ההחלטה: צריך `GET /v1/me/proposals` (או הרחבה של `/v1/me/items`), קריאה ל-`EditPending.decided`, והצגת ההצעות ב'התרומות שלי'.
+- מזג אוויר: הרענון העצמי של השרת לאתרים בלי גולשים הוא פעם ב-23.7 שעות ולא כל 3 שעות, כי 3,452 אתרים כל 3 שעות הם 27,616 קריאות ביום מול תקציב של 5,000. כדי לעמוד באפיון צריך תוכנית בתשלום של Open-Meteo (החלטת בעלים).
+- מחיקת חופשה מוחקת רק את ימי הגלישה שלה; קובצי ימי הנסיעה שסביבה נשארים בטלפון (הם לא מגובים). אולי הבעלים ירצה למחוק גם אותם.

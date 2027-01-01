@@ -12,6 +12,15 @@ A site's answer is kept and served for 30 minutes (spec 12: "ולכל היותר
 the last copy with its time and `stale: true`, so the phone shows its age. The daily summaries of every fetch are
 kept as the site's history (spec 12: "היסטוריה: בלי הגבלה").
 
+The server also refreshes by itself (spec 12: "מתעדכן כל 30 דקות לאתר שיש בו גולשים וכל 3 שעות לשאר"), so the history
+has a row for every day, also of a site nobody opened: `refresh()` is one pass, called once a minute from its own
+thread (web.serve) when `auto` is on. It takes its calls from the same budget, so it can never go over it. All the
+catalogue's sites every 3 hours are far more calls than the budget has in a day, so the slow interval is stretched to
+what fits (`slow_ms`); each fetch asks for the 2 days before today too, so a site fetched less than once in 48 hours
+is the first that would lose a day.
+
+`health()` is the weather line of the admin's health panel and `watch()` its alert (spec 12, "מדדי בריאות").
+
 The fetcher is injected (`Weather(fetch=...)`): the tests never touch the network."""
 import json
 import threading
@@ -30,6 +39,23 @@ FAIL_WAIT_MS = 60_000             # not in the spec: after a failed fetch the se
 # our one address) and every real page would lose its weather. (window in ms, calls out in it), well under that
 # allowance; over any of them the last copy is served, and the service is not asked.
 BUDGET = ((60_000, 60), (3_600_000, 600), (86_400_000, 5_000))
+DAY_MS = 86_400_000
+SLOW_MS = 3 * 3_600_000           # spec 12: "וכל 3 שעות לשאר" (a site without skiers), when the budget has room for it
+# Not in the spec. The part of the day's budget (the last window of BUDGET) the server's own refresh of sites without
+# skiers may use; the rest is for the sites with skiers (48 calls a day each) and for phones opening a page.
+IDLE_DAY_CALLS = 3_500
+PASS_MAX = 30                     # not in the spec: calls out in one pass (a minute), half of the minute's budget
+PASS_FAILS = 3                    # not in the spec: a pass stops after this many failures (the service is down)
+IDLE_FAIL_WAIT_MS = 30 * 60_000   # not in the spec: a site without skiers whose fetch failed is tried again after this
+PAST_DAYS = 2                     # not in the spec: days before today in each fetch, which close the history's rows
+SKY_FROM, SKY_TO = 7, 18          # spec 12: "מצב השמיים לפי שעה מ-07:00 עד 18:00" (both hours included: 12 values)
+HEALTH_OK_MS = 3_600_000          # spec 12, "מדדי בריאות", the weather line: "תקין" under an hour
+HEALTH_FAULT_MS = 3 * 3_600_000   # "תקלה" over 3 hours
+ALERT_AFTER_MS = 5 * 60_000       # spec 12: "מדד במצב תקלה במשך 5 דקות רצופות שולח למנהל הודעת דואר אחת"
+ALERT_GAP_MS = 3_600_000          # "ולא יותר מהודעה אחת בשעה לאותו מדד"
+HE_STATE = {'ok': 'תקין', 'slow': 'איטי', 'fault': 'תקלה'}
+HE_METRIC = 'מזג אוויר'
+HE_NO_ACTIVE = 'אין אתר פעיל'     # not in the spec: the line is then measured on the last fetch of any site
 SOURCE = 'open-meteo'
 URL = 'https://api.open-meteo.com/v1/forecast'
 HE_NONE = 'אין נתוני מזג אוויר כרגע'   # not in the spec
@@ -52,9 +78,9 @@ def request_url(lat, lon):
     q = {
         'latitude': '%.4f' % lat, 'longitude': '%.4f' % lon,
         'current': 'temperature_2m,weather_code,wind_speed_10m',
-        'hourly': 'snowfall,snow_depth',
+        'hourly': 'snowfall,snow_depth,weather_code',
         'daily': 'weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,wind_speed_10m_max',
-        'timezone': 'auto', 'past_days': '1', 'forecast_days': str(FORECAST_DAYS),
+        'timezone': 'auto', 'past_days': str(PAST_DAYS), 'forecast_days': str(FORECAST_DAYS),
     }
     return URL + '?' + urllib.parse.urlencode(q)
 
@@ -70,7 +96,8 @@ def _at(arr, i):
 
 
 def parse(raw):
-    """Open-Meteo's answer -> (the phone's answer without site and time, the daily rows up to today)."""
+    """Open-Meteo's answer -> (the phone's answer without site and time, the daily rows up to today). A daily row of
+    the history has `sky` too: the weather code of each hour from 07:00 to 18:00, or None when no hour has one."""
     d = json.loads(raw.decode('utf-8') if isinstance(raw, bytes) else raw)
     cur = d.get('current') or {}
     hourly = d.get('hourly') or {}
@@ -88,6 +115,8 @@ def parse(raw):
            'wind_kmh': _num(cur.get('wind_speed_10m')),
            'snow_depth_cm': _num(depth * 100) if isinstance(depth, (int, float)) else None}
     days, history = [], []
+    at_hour = {h: i for i, h in enumerate(hours)}
+    codes = hourly.get('weather_code')
     for i, day in enumerate(daily.get('time') or []):
         row = {'date': day, 'code': _num(_at(daily.get('weather_code'), i)),
                'tmin_c': _num(_at(daily.get('temperature_2m_min'), i)),
@@ -95,7 +124,8 @@ def parse(raw):
                'snow_cm': _num(_at(daily.get('snowfall_sum'), i), 1),
                'wind_kmh': _num(_at(daily.get('wind_speed_10m_max'), i))}
         if day <= today:
-            history.append(row)
+            sky = [_num(_at(codes, at_hour.get('%sT%02d:00' % (day, h), -1))) for h in range(SKY_FROM, SKY_TO + 1)]
+            history.append(dict(row, sky=sky if any(v is not None for v in sky) else None))
         if day >= today and len(days) < FORECAST_DAYS:
             days.append(row)
     if now['code'] is None and not days:
@@ -108,6 +138,15 @@ class Weather:
         self.st, self.log = store, log
         self.fetch = fetch or fetch_url
         store.db.executescript(SCHEMA)
+        store._add_column('weather_day', 'sky', 'TEXT')    # the hourly sky 07:00-18:00: JSON, 12 weather codes
+        self.auto = False                                  # the server's own refresh: on in server.py, off in tests
+        self.idle_day_calls = IDLE_DAY_CALLS
+        self.idle_spent = [0, 0]                           # [which UTC day, calls out for sites without skiers]
+        self.slow_said = None                              # the stretched interval already logged
+        self.started = store.clock()
+        self.notify = None                                 # (subject, text) -> None: the alert (skiin/alert.py)
+        self.fault_seen = None                             # since when watch() sees "תקלה" without a break
+        self.alerted = None                                # when the last alert went out
         self.locks = {}
         self.guard = threading.Lock()
         self.failed = {}                                   # site -> when its last fetch failed (ms)
@@ -156,23 +195,156 @@ class Weather:
                 if row:
                     return self._answer(s.id, row[0], row[1], True)
                 raise Err(503, 'weather_unavailable', HE_NONE)
-            try:
-                body, history = parse(self.fetch(request_url(s.lat, s.lon)))
-            except Exception as e:                         # noqa: BLE001 - the service is outside: any failure
-                self.failed[s.id] = now
-                self.log('weather %s: %s' % (s.id, type(e).__name__))
+            text = self._pull(s, now)
+            if text is None:
                 if row:
                     return self._answer(s.id, row[0], row[1], True)
                 raise Err(503, 'weather_unavailable', HE_NONE)
-            self.failed.pop(s.id, None)
-            text = json.dumps(body, ensure_ascii=False, separators=(',', ':'))
-            with self.st.tx() as db:
-                db.execute('INSERT OR REPLACE INTO weather_cache VALUES(?,?,?)', (s.id, now, text))
-                for h in history:
-                    db.execute('INSERT OR REPLACE INTO weather_day VALUES(?,?,?,?,?,?,?,?)',
-                               (s.id, h['date'], h['code'], h['tmin_c'], h['tmax_c'], h['snow_cm'], h['wind_kmh'],
-                                now))
             return self._answer(s.id, now, text, False)
+
+    def _pull(self, s, now):
+        """One call out for a site, and its answer stored: the copy and the history's rows. The text of the copy, or
+        None when the call or its answer failed. The caller holds the site's lock and took the call from the budget."""
+        try:
+            body, history = parse(self.fetch(request_url(s.lat, s.lon)))
+        except Exception as e:                             # noqa: BLE001 - the service is outside: any failure
+            self.failed[s.id] = now
+            self.log('weather %s: %s' % (s.id, type(e).__name__))
+            return None
+        self.failed.pop(s.id, None)
+        text = json.dumps(body, ensure_ascii=False, separators=(',', ':'))
+        with self.st.tx() as db:
+            db.execute('INSERT OR REPLACE INTO weather_cache VALUES(?,?,?)', (s.id, now, text))
+            for h in history:
+                # a later fetch replaces the day's numbers (today's are a forecast until the day is over); an answer
+                # without the day's hours leaves the sky it already has
+                db.execute('INSERT INTO weather_day(site, day, code, tmin, tmax, snow_cm, wind_kmh, t, sky) '
+                           'VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(site, day) DO UPDATE SET code=excluded.code, '
+                           'tmin=excluded.tmin, tmax=excluded.tmax, snow_cm=excluded.snow_cm, '
+                           'wind_kmh=excluded.wind_kmh, t=excluded.t, sky=COALESCE(excluded.sky, weather_day.sky)',
+                           (s.id, h['date'], h['code'], h['tmin_c'], h['tmax_c'], h['snow_cm'], h['wind_kmh'], now,
+                            json.dumps(h['sky']) if h.get('sky') else None))
+        return text
+
+    # ------------------------------------------------------------------ the server's own refresh (spec 12)
+
+    def active_sites(self):
+        """Spec 12: "אתר שיש בו גולשים": a presence beacon in the last 10 minutes, the counter everyone sees."""
+        return {sid for sid, n in self.st.counts_all().items() if n > 0 and sid in self.st.cat.by_id}
+
+    def slow_ms(self, idle_sites):
+        """The interval of a site without skiers: the spec's 3 hours, stretched until all of them fit the part of
+        the day's budget that is theirs."""
+        return max(SLOW_MS, -(-idle_sites * DAY_MS // max(1, self.idle_day_calls)))
+
+    def _auto(self, s, fresh_ms, fail_wait_ms):
+        """The refresh of one site: 'ok', 'fail', 'fresh' (a phone fetched it meanwhile), 'wait' (it failed a short
+        while ago) or 'budget' (no call is left: nothing went out)."""
+        with self._lock(s.id):
+            now = self.st.clock()
+            row = self.st.one('SELECT t FROM weather_cache WHERE site=?', s.id)
+            if row and now - row[0] < fresh_ms:
+                return 'fresh'
+            if now - self.failed.get(s.id, -fail_wait_ms) < fail_wait_ms:
+                return 'wait'
+            if not self._may_fetch(now):
+                return 'budget'
+            return 'ok' if self._pull(s, now) is not None else 'fail'
+
+    def refresh(self):
+        """One pass, once a minute: the sites with skiers whose copy is 30 minutes old, then the sites without, the
+        oldest copy first, as many as their part of the budget gives this minute. Every call goes through the
+        budget of `_may_fetch`, which phones share, so a pass can only use what is left. Returns {'active': calls
+        that brought a copy, 'idle': the same, 'failed', 'slow_ms'}."""
+        now = self.st.clock()
+        by_id = self.st.cat.by_id
+        active = self.active_sites()
+        age = {r[0]: r[1] for r in self.st.q('SELECT site, t FROM weather_cache')}
+        # from the whole catalogue, not from the sites without skiers at this minute: one steady interval
+        out = {'active': 0, 'idle': 0, 'failed': 0, 'slow_ms': self.slow_ms(len(by_id))}
+        if out['slow_ms'] != SLOW_MS and out['slow_ms'] != self.slow_said:
+            self.slow_said = out['slow_ms']
+            self.log('weather: %d sites every 3 hours do not fit %d calls a day: every %.1f hours instead'
+                     % (len(by_id), self.idle_day_calls, out['slow_ms'] / 3_600_000))
+        left = PASS_MAX
+
+        def go(sid, kind, fresh_ms, fail_wait_ms):
+            """False when the pass is over."""
+            nonlocal left
+            r = self._auto(by_id[sid], fresh_ms, fail_wait_ms)
+            if r == 'budget':
+                return False
+            if r in ('ok', 'fail'):
+                left -= 1
+                if kind == 'idle':
+                    self.idle_spent[1] += 1
+                out[kind if r == 'ok' else 'failed'] += 1
+            return left > 0 and out['failed'] < PASS_FAILS
+
+        for sid in sorted(active, key=lambda x: (age.get(x, 0), x)):
+            if sid in age and now - age[sid] < FRESH_MS:
+                continue
+            if not go(sid, 'active', FRESH_MS, FAIL_WAIT_MS):
+                return out
+        if self.idle_spent[0] != now // DAY_MS:
+            self.idle_spent = [now // DAY_MS, 0]
+        # twice the even pace, so a day's part is used also after a start with no copies, and never more than it
+        per_pass = max(1, -(-2 * self.idle_day_calls // 1440))
+        due = sorted((age.get(sid, 0), sid) for sid in by_id
+                     if sid not in active and (sid not in age or now - age[sid] >= out['slow_ms']))
+        n0 = self.idle_spent[1]
+        for _, sid in due:
+            if self.idle_spent[1] - n0 >= per_pass or self.idle_spent[1] >= self.idle_day_calls:
+                break
+            if not go(sid, 'idle', out['slow_ms'], IDLE_FAIL_WAIT_MS):
+                break
+        return out
+
+    # ------------------------------------------------------------------ the admin view: the column, the health line
+
+    def health(self):
+        """Spec 12, "מדדי בריאות": "מזג אוויר: ההבאה המוצלחת האחרונה לאתר פעיל": under an hour "תקין", under 3 hours
+        "איטי", over them "תקלה". The last fetch that worked among the sites with skiers; with no such site (or none
+        of them fetched yet) among all sites, since the server refreshes those too; with no copy at all, the start."""
+        now = self.st.clock()
+        age = {r[0]: r[1] for r in self.st.q('SELECT site, t FROM weather_cache')}
+        with_skiers = self.active_sites()
+        active = [age[sid] for sid in with_skiers if sid in age]
+        last = max(active) if active else max(age.values()) if age else self.started
+        gone = now - last
+        state = 'ok' if gone < HEALTH_OK_MS else 'slow' if gone < HEALTH_FAULT_MS else 'fault'
+        return {'key': 'weather', 'name': HE_METRIC, 'state': state, 'label': HE_STATE[state], 'last': last,
+                'since': last + HEALTH_FAULT_MS if state == 'fault' else None,
+                'note': '' if with_skiers else HE_NO_ACTIVE}
+
+    def watch(self):
+        """The alert, once a minute after `refresh`: "תקלה" for 5 minutes without a break sends one message, and
+        not more than one an hour. True when one went out."""
+        now = self.st.clock()
+        h = self.health()
+        if h['state'] != 'fault':
+            self.fault_seen = None
+            return False
+        if self.fault_seen is None:
+            self.fault_seen = now
+        if now - self.fault_seen < ALERT_AFTER_MS or (self.alerted is not None and now - self.alerted < ALERT_GAP_MS):
+            return False
+        self.alerted = now
+        hours = (now - h['last']) / 3_600_000
+        self.log('weather alert: no fetch for %.1f hours' % hours)
+        if self.notify:
+            self.notify('Ski-In: תקלה במזג האוויר', 'ההבאה המוצלחת האחרונה של מזג האוויר הייתה לפני %.1f שעות.' % hours)
+        return True
+
+    def admin(self, live):
+        """Adds to the admin's live view (Store.admin_live) the "מזג האוויר עכשיו" column, from the kept copy only
+        (the view never makes a call out), and the health line."""
+        for row in live.get('sites') or []:
+            r = self.st.one('SELECT t, body FROM weather_cache WHERE site=?', row['id'])
+            now = (json.loads(r[1]).get('now') or {}) if r else {}
+            row['weather'] = {'t': r[0], 'temp_c': now.get('temp_c'), 'code': now.get('code')} if r else None
+        live['health'] = [self.health()]
+        return live
 
     @staticmethod
     def _answer(site, t, text, stale):
@@ -184,11 +356,12 @@ class Weather:
         s = self.site(site_id)
         if not (_is_day(start) and _is_day(end)) or end < start:
             raise Err(400, 'bad_range')
-        rows = self.st.q('SELECT day, code, tmin, tmax, snow_cm, wind_kmh FROM weather_day WHERE site=? AND day>=? '
-                         'AND day<=? ORDER BY day LIMIT ?', s.id, start, end, HISTORY_MAX_DAYS)
+        rows = self.st.q('SELECT day, code, tmin, tmax, snow_cm, wind_kmh, sky FROM weather_day WHERE site=? '
+                         'AND day>=? AND day<=? ORDER BY day LIMIT ?', s.id, start, end, HISTORY_MAX_DAYS)
         return {'site': s.id, 'source': SOURCE,
                 'days': [{'date': r[0], 'code': r[1], 'tmin_c': _num(r[2]), 'tmax_c': _num(r[3]),
-                          'snow_cm': r[4], 'wind_kmh': _num(r[5])} for r in rows]}
+                          'snow_cm': r[4], 'wind_kmh': _num(r[5]),
+                          'sky': json.loads(r[6]) if r[6] else None} for r in rows]}
 
     # ------------------------------------------------------------------ HTTP: public site data, logged like anonymous
 

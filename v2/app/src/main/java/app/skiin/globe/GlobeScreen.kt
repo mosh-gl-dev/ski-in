@@ -70,6 +70,7 @@ import app.skiin.core.sites.Site
 import app.skiin.map3d.globe.GlobeGlView
 import app.skiin.packs.PackOffer
 import app.skiin.packs.PackText
+import app.skiin.settings.rememberUnitText
 import app.skiin.sites.SiteText
 import app.skiin.ui.Card
 import app.skiin.ui.ChoiceChip
@@ -86,12 +87,8 @@ import app.skiin.ui.TextLink
 import app.skiin.ui.TopBar
 import app.skiin.ui.Txt
 import app.skiin.ui.inkStyle
-import java.text.NumberFormat
-import java.util.Locale
-import kotlin.math.floor
 import kotlin.math.hypot
 import kotlin.math.max
-import kotlin.math.roundToInt
 
 /**
  * The numbers of the globe screen that only the screen uses: how the marks and names are drawn and how long the
@@ -424,10 +421,6 @@ private fun latin(s: Site): String? = SiteText.latin(s)
 
 private fun country(s: Site): String = SiteText.country(s)
 
-/** Kilometres of piste as the card writes them: whole above 10, one decimal below. */
-private fun kmText(km: Double): String =
-    if (km >= 10 || km == floor(km)) km.roundToInt().toString() else String.format(Locale.US, "%.1f", km)
-
 /** The globe's "חיפוש אתר": a field-like button over the globe that opens the list. */
 @Composable
 private fun SearchButton(text: String, onClick: () -> Unit) {
@@ -462,9 +455,11 @@ private fun SiteCard(
             }
             RoundButton(Icons.Close, stringResource(R.string.globe_close), onClose, iconSize = 20.dp)
         }
+        // in the chosen units ("יחידות", spec 11), with the texts the sites list uses: they name no unit themselves
+        val units = rememberUnitText()
         val facts = buildList {
-            if (site.km > 0) add(stringResource(R.string.globe_km, kmText(site.km)))
-            if (site.top > 0) add(stringResource(R.string.globe_top, NumberFormat.getIntegerInstance(Locale.US).format(site.top)))
+            if (site.km > 0) add(stringResource(R.string.sites_km_u, units.text(GlobeText.pisteKm(site.km, units.sys))))
+            if (site.top > 0) add(stringResource(R.string.sites_top_u, units.text(GlobeText.top(site.top, units.sys))))
             if (site.lifts > 0) add(pluralStringResource(R.plurals.globe_lifts, site.lifts, site.lifts))
         }
         if (facts.isNotEmpty()) Txt(facts.joinToString(" · "), 14.5f, weight = 500)
@@ -497,6 +492,7 @@ private fun SiteCard(
 /** The sites of a group mark that stays together at the closest look, to pick one. */
 @Composable
 private fun GroupCard(members: IntArray, sites: List<Site>, onPick: (Int) -> Unit, onClose: () -> Unit, modifier: Modifier) {
+    val units = rememberUnitText()
     Card(modifier, radius = 24.dp, pad = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 8.dp), gap = 4.dp) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Txt(pluralStringResource(R.plurals.globe_group_title, members.size, members.size), 17f, Modifier.weight(1f), weight = 800)
@@ -511,7 +507,7 @@ private fun GroupCard(members: IntArray, sites: List<Site>, onPick: (Int) -> Uni
                     verticalArrangement = Arrangement.spacedBy(1.dp),
                 ) {
                     Txt(title(s), 15.5f, weight = 700, maxLines = 1)
-                    val sub = listOfNotNull(latin(s), if (s.km > 0) stringResource(R.string.globe_km, kmText(s.km)) else null)
+                    val sub = listOfNotNull(latin(s), if (s.km > 0) stringResource(R.string.sites_km_u, units.text(GlobeText.pisteKm(s.km, units.sys))) else null)
                     if (sub.isNotEmpty()) Txt(sub.joinToString(" · "), 12.5f, color = Ink.Dim, maxLines = 1)
                 }
             }

@@ -26,7 +26,7 @@ private val editSaver = Saver<AvatarEdit, List<String>>(
 
 /**
  * "הדמות שלי" with the phone's storage and the server behind it. [nameFirst]: opened to give a name before an action
- * (spec 10, rule 2), so the name field takes the keyboard at once. [done] closes the screen: "חזרה" without changes,
+ * (spec 10, rule 2), so the name field takes the keyboard at once and "שמור" asks for a name. [done] closes the screen: "חזרה" without changes,
  * "שמור", "אל תשמור" (spec 05: back to where it was opened from).
  */
 @Composable
@@ -46,7 +46,8 @@ fun AvatarRoute(nameFirst: Boolean, done: () -> Unit) {
 
     fun save() {
         asking = false
-        if (!edit.nameOk) {
+        // opened for the name: "שמור" without one would go back to the action that still cannot go on
+        if (!edit.nameOkFor(nameFirst)) {
             nameError = true
             return
         }
@@ -71,6 +72,7 @@ fun AvatarRoute(nameFirst: Boolean, done: () -> Unit) {
             save = ::save,
         ),
         nameFocus = focus,
+        nameNeeded = nameFirst,
     ) { m -> AvatarPreview(edit.avatar, stringResource(R.string.av_preview), m) }
     if (asking) LeaveAsk(save = ::save, discard = { asking = false; done() }, stay = { asking = false })
 }

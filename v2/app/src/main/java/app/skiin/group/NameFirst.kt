@@ -1,0 +1,58 @@
+package app.skiin.group
+
+/**
+ * An action that needs "השם שלי" first (spec 10, rule 2: before creating a group, before joining one and before the
+ * first contribution). [key] is what the screen keeps of it while "הדמות שלי" covers it: a short text, so it
+ * survives in the screen's saved state and says which action to go back to.
+ */
+enum class NameFor(val key: String) {
+    /** "צור קבוצה". */
+    CreateGroup("create"),
+    /** "יש לי קישור הזמנה". */
+    JoinGroup("join"),
+    /** "שלח" of the add form, stopped on the phone before anything was sent: the form is sent from its start. */
+    Send("send"),
+    /** A send the server refused for the missing name: that same draft is sent again, with its choices. */
+    Resend("resend");
+
+    companion object {
+        fun of(key: String?): NameFor? = entries.firstOrNull { it.key == key }
+    }
+}
+
+/** What to do when the server refuses a contribution for the missing display name (`no_name`). */
+enum class NoNameStep {
+    /** No name on this phone either: open "הדמות שלי" on the name field. */
+    ASK,
+    /** The phone has a name the server has not taken yet: hand it over and send once more, without asking again. */
+    PUSH,
+    /** The name was handed over and the server still refuses: say the send failed, do not go round again. */
+    FAIL,
+}
+
+/**
+ * The rule of the name-required flows (spec 05, "כניסה ויציאה"; spec 10, rule 2): whoever tries without a name is
+ * taken to the field "השם שלי" of "הדמות שלי", and after "שמור" goes on with the action that was cut. Plain Kotlin,
+ * tested on the PC.
+ */
+object NameFirst {
+    /** Whether the action must wait for a name: [name] is the display name this phone knows, empty when none. */
+    fun needed(name: String): Boolean = name.isEmpty()
+
+    /**
+     * Back from "הדמות שלי": the action to go on with. [asked] is the [NameFor.key] kept when the screen was left
+     * (null when it was not left for a name), [nameNow] the name after it. None when the user came back without a
+     * name ("חזרה", "אל תשמור"): the action stays cut and nothing is asked a second time by itself.
+     */
+    fun resume(asked: String?, nameNow: String): NameFor? = if (needed(nameNow)) null else NameFor.of(asked)
+
+    /**
+     * The server said `no_name` to a contribution. [nameOnPhone] is the name this phone knows; [pushed] whether
+     * this very send already handed the name to the server.
+     */
+    fun onNoName(nameOnPhone: String, pushed: Boolean): NoNameStep = when {
+        pushed -> NoNameStep.FAIL
+        needed(nameOnPhone) -> NoNameStep.ASK
+        else -> NoNameStep.PUSH
+    }
+}

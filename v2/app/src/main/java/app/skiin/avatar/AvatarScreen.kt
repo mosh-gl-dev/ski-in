@@ -79,6 +79,8 @@ fun AvatarScreen(
     saveFailed: Boolean,
     act: AvatarActions,
     nameFocus: FocusRequester? = null,
+    /** The screen was opened to give a name (spec 10, rule 2): an empty one is an error too. */
+    nameNeeded: Boolean = false,
     preview: @Composable (Modifier) -> Unit,
 ) {
     val a = edit.avatar
@@ -96,7 +98,7 @@ fun AvatarScreen(
                 if (nameFocus != null) Modifier.focusRequester(nameFocus) else Modifier,
                 maxLength = app.skiin.core.avatar.AvatarRules.NAME_MAX,
             )
-            if (nameError && !edit.nameOk) Txt(stringResource(R.string.av_name_bad), 13f, Modifier.padding(horizontal = 4.dp), color = Ink.Bad)
+            if (nameError && !edit.nameOkFor(nameNeeded)) Txt(stringResource(R.string.av_name_bad), 13f, Modifier.padding(horizontal = 4.dp), color = Ink.Bad)
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
             PillButton(stringResource(R.string.av_surprise), Ink.SurfaceHi, Ink.Text, act.surprise)

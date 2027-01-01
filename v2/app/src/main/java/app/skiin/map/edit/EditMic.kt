@@ -95,6 +95,8 @@ fun EditMic(
     view: () -> EditView? = { null },
     /** Today's clean track on this site (DayReader's DayStory.track); it raises a report's weight, and never leaves the phone. */
     track: () -> List<app.skiin.core.day.TrackPart> = { emptyList() },
+    /** "ההצעות שלי" (spec 11): opens "התרומות שלי"; by default what the route above provides ([LocalEditMyItems]). */
+    onMyItems: (() -> Unit)? = LocalEditMyItems.current,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -206,6 +208,7 @@ fun EditMic(
             onAccept = model::accept, onReject = model::reject, onUndo = model::undo, onCancel = model::cancel,
             onDismiss = model::dismiss, onRetry = model::retry, onOff = model::explainOff,
             onCamera = takePhoto, onGallery = pickPhoto, onSendPhoto = model::sendPhoto,
+            onMyItems = onMyItems,
         ),
         photoThumb = model.photoThumb,
         modifier = modifier

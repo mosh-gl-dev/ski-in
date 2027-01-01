@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings and account gaps (spec 11): the recording range as a promise in both unit systems, the rows added to
+     "מה שמור עליי בשרת", and the line a registered partner sees before deleting the account. -->
+<resources>
+    <!-- "דגימה מלאה בכל מקום": %1$s is the range whole, "100 ק״מ" or "62 מייל (100 ק״מ)" (spec 10, rule 15) -->
+    <string name="set_full_sub_u">כבוי כברירת מחדל: רחוק יותר מ-%1$s מאתר סקי האפליקציה ישנה, לא שומרת ולא שולחת מיקום. כך נשמרות הפרטיות והסוללה.</string>
+    <string name="set_full_ask_u">ההגדרה הזאת מבטלת בטלפון הזה את כלל הטווח של %1$s: האפליקציה תקליט מיקום בכל מקום, גם רחוק מאתרי סקי, וההתראה הקבועה תוצג כל עוד היא מקליטה. גם אז המיקום לא נשלח לקבוצה מחוץ לאתר סקי.</string>
+
+    <!-- "מה שמור עליי בשרת": the kinds of spec 11 that the list did not have -->
+    <string name="stored_items">תרומות שנשלחו (מסעדות, טיפים, תיקונים)</string>
+    <string name="stored_language">שפה, לצורך התראות</string>
+    <string name="stored_hide">מצב ״הסתר אותי״</string>
+    <string name="stored_walkie">מצב המתג ״ווקי-טוקי״</string>
+    <string name="stored_notes_off">מתגי התראות כבויים</string>
+    <string name="stored_terms">אישור התנאים</string>
+    <string name="stored_plans">תוכניות טיול שמורות</string>
+    <string name="stored_on">דולק</string>
+    <string name="stored_off">כבוי</string>
+    <string name="stored_phone_only">בטלפון בלבד</string>
+
+    <!-- the confirmation of "מחיקת החשבון והנתונים", for a registered partner -->
+    <string name="del_partner">אתה שותף רשום. המחיקה מוותרת על הנקודות שלך; מסמכי ההסכם נשמרים כנדרש בחוק</string>
+</resources>

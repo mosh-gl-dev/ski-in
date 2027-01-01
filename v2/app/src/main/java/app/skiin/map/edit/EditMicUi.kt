@@ -45,6 +45,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -59,7 +60,9 @@ import app.skiin.ui.IconDef
 import app.skiin.ui.Icons
 import app.skiin.ui.Ink
 import app.skiin.ui.LineIcon
+import app.skiin.R
 import app.skiin.ui.PillButton
+import app.skiin.ui.TextLink
 import app.skiin.ui.Txt
 import app.skiin.ui.inkStyle
 
@@ -79,6 +82,8 @@ internal class MicActions(
     val onCamera: () -> Unit = {},
     val onGallery: () -> Unit = {},
     val onSendPhoto: (String) -> Unit = {},
+    /** "ההצעות שלי" at the bottom of every card (spec 11); null draws no link. */
+    val onMyItems: (() -> Unit)? = null,
 )
 
 /** Icons the design canvas has none of (ui.Icons belongs to the screen session): the same 24-box line style. */
@@ -229,7 +234,7 @@ private fun ThinkingPill(act: MicActions) {
 
 /** A card at the bottom. It takes every touch on it (nothing reaches the map below) and is a pane for TalkBack. */
 @Composable
-private fun SheetCard(modifier: Modifier, onClose: (() -> Unit)?, content: @Composable ColumnScope.() -> Unit) {
+private fun SheetCard(modifier: Modifier, onClose: (() -> Unit)?, onMyItems: (() -> Unit)?, content: @Composable ColumnScope.() -> Unit) {
     val shape = RoundedCornerShape(20.dp)
     Box(
         modifier.swallowTouches().shadow(10.dp, shape).clip(shape).background(Ink.Surface).border(1.dp, Ink.Line, shape)
@@ -237,6 +242,8 @@ private fun SheetCard(modifier: Modifier, onClose: (() -> Unit)?, content: @Comp
     ) {
         Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             content()
+            // spec 11: "ההצעות שלי" is always there, at the bottom of the sheet
+            if (onMyItems != null) TextLink(stringResource(R.string.edit_my_proposals), onMyItems)
         }
         if (onClose != null) {
             Box(
@@ -269,7 +276,7 @@ private fun TypingCard(ui: MicUi.Typing, voice: Boolean, act: MicActions, modifi
     val ready = text.isNotBlank() && (ui.askHe != null || app.skiin.core.sitedoc.ops.edit.EditClean.serverLength(text) >=
         app.skiin.core.sitedoc.ops.edit.EditConst.TYPED_MIN)
     val send = { if (ready) act.onSend(text) }
-    SheetCard(modifier, act.onDismiss) {
+    SheetCard(modifier, act.onDismiss, act.onMyItems) {
         Title(ui.askHe ?: EditTexts.SPEECH_PROMPT)
         ui.noteHe?.let { Txt(it, 13.5f, color = Ink.Warn, line = 19f) }
         if (ui.options.isNotEmpty()) {
@@ -310,7 +317,7 @@ private fun TypingCard(ui: MicUi.Typing, voice: Boolean, act: MicActions, modifi
 private fun PhotoCard(ui: MicUi.Photo, thumb: ImageBitmap?, act: MicActions, modifier: Modifier, draft: String) {
     var text by rememberSaveable(ui) { mutableStateOf(draft) }
     val send = { act.onSendPhoto(text) }
-    SheetCard(modifier, act.onDismiss) {
+    SheetCard(modifier, act.onDismiss, act.onMyItems) {
         Title(EditTexts.PHOTO_TITLE)
         ui.noteHe?.let { Txt(it, 13.5f, color = Ink.Warn, line = 19f) }
         if (thumb != null) {
@@ -349,7 +356,7 @@ private fun PhotoCard(ui: MicUi.Photo, thumb: ImageBitmap?, act: MicActions, mod
 
 @Composable
 private fun ProposalCard(ui: MicUi.Proposal, act: MicActions, modifier: Modifier) {
-    SheetCard(modifier, act.onReject) {
+    SheetCard(modifier, act.onReject, act.onMyItems) {
         Txt("“${ui.say}”", 13.5f, Modifier.padding(end = 44.dp), color = Ink.Dim, maxLines = 2)
         Title(ui.replyHe)
         if (ui.summaryHe.isNotEmpty()) {
@@ -365,7 +372,7 @@ private fun ProposalCard(ui: MicUi.Proposal, act: MicActions, modifier: Modifier
 
 @Composable
 private fun SavedCard(ui: MicUi.Saved, undoOpen: Boolean, act: MicActions, modifier: Modifier) {
-    SheetCard(modifier, act.onDismiss) {
+    SheetCard(modifier, act.onDismiss, act.onMyItems) {
         Title(ui.messageHe, Ink.Good)
         Lines(ui.summaryHe)
         Lines(ui.warningsHe, Ink.Warn)
@@ -384,7 +391,7 @@ private fun MessageCard(ui: MicUi.Message, act: MicActions, modifier: Modifier) 
         MicTone.Warn -> Ink.Warn
         MicTone.Bad -> Ink.Bad
     }
-    SheetCard(modifier, act.onDismiss) {
+    SheetCard(modifier, act.onDismiss, act.onMyItems) {
         Title(ui.textHe, color)
         ui.hintHe?.let { Txt(it, 13.5f, color = Ink.Dim, line = 19f) }
         Lines(ui.lines)

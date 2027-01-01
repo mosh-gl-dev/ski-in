@@ -124,6 +124,9 @@ header b{font-size:18px}header a{color:#9fc3ff}header .sp{flex:1}
 .sum{display:flex;gap:12px;padding:14px 20px}.sum div{background:#16283b;border-radius:10px;padding:10px 16px}
 .sum span{display:block;font-size:24px;font-weight:700}
 #upd{padding:0 20px;color:#9fb3c8}#upd.warn{color:#ffb74d}
+#bar{display:none;background:#b3261e;color:#fff;padding:8px 20px;cursor:pointer;font-weight:600}
+#health{padding:0 20px 24px;max-width:640px}.tag{padding:2px 10px;border-radius:8px}
+.tag.ok{background:#1b5e20}.tag.slow{background:#8d6e00}.tag.fault{background:#b3261e}
 main{display:grid;grid-template-columns:420px 1fr;gap:16px;padding:16px 20px}
 input{font:inherit;padding:8px;border-radius:8px;border:1px solid #2c4560;background:#0d1b2a;color:inherit;width:100%;box-sizing:border-box}
 table{width:100%;border-collapse:collapse;margin-top:8px}td,th{padding:6px;text-align:right;border-bottom:1px solid #22384f}
@@ -134,25 +137,37 @@ svg{width:100%;height:520px}.empty{position:absolute;inset:0;display:grid;place-
 .bars{display:flex;gap:3px;align-items:flex-end;height:80px;padding:10px}.bars div{background:#3d8bfd;flex:1;position:relative}
 </style></head><body>
 <header><b>סקי-אין · מבט חי</b><a href="/admin/queue" id="qmenu">שינויי מפה</a><a href="/admin/hours">שעות סגירה</a><a href="/admin/content">תוכן מגולשים</a><span class="sp"></span><a href="/admin/logout">יציאה</a></header>
+<div id="bar"></div>
 <div class="sum"><div>אתרים פעילים<span id="s1">–</span></div><div>גולשים עכשיו<span id="s2">–</span></div>
 <div>קבוצות פעילות<span id="s3">–</span></div><div>חשבונות<span id="s4">–</span></div></div>
 <div id="upd">טוען…</div>
 <main><section><input id="q" maxlength="40" placeholder="חיפוש אתר"><table><thead><tr><th>אתר</th><th>מדינה</th>
-<th>עכשיו</th><th>נקודות</th></tr></thead><tbody id="rows"></tbody></table></section>
+<th>עכשיו</th><th>נקודות</th><th>מזג האוויר עכשיו</th></tr></thead><tbody id="rows"></tbody></table></section>
 <section><div id="map"><div class="empty" id="empty">בחרו אתר מהרשימה</div><svg id="svg"></svg><div id="bub"></div></div>
 <div class="bars" id="bars"></div><a id="qlink" style="display:none;color:#9fc3ff">שינויים ממתינים באתר הזה</a> <a id="hlink" style="display:none;color:#9fc3ff">שעות סגירה באתר הזה</a></section></main>
+<section id="health"><b>בריאות המערכת</b><table><tbody id="hrows"></tbody></table></section>
 <script>
 const W={lift:'ברכבל',ski:'גולש',stand:'עומד',walk:'הולך',eat:'במסעדה',unknown:'לא ידוע'};
 let live=null,sel=null,last=0;
 const $=id=>document.getElementById(id);
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 async function get(u){const r=await fetch(u,{credentials:'same-origin'});if(r.status==401){location.href='/admin';throw 0}return r.json()}
+function sky(c){return c==null?'':c==0?'בהיר':c<=2?'מעונן חלקית':c==3?'מעונן':c<=48?'ערפל':c<=67?'גשם':c<=77?'שלג':
+ c<=82?'ממטרים':c<=86?'שלג':'סופת רעמים'}
+function wx(w){if(!w||(w.temp_c==null&&w.code==null))return '–';const old=live.t-w.t>108e5;
+ return `<span${old?' style="opacity:.45"':''}>${w.temp_c==null?'':'<span dir="ltr">'+Number(w.temp_c)+'°</span> '}${sky(w.code)}</span>`}
+function hm(t){const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function health(){const h=live.health||[];$('hrows').innerHTML=h.map(m=>`<tr><td>${esc(m.name)}</td>
+ <td><span class="tag ${esc(m.state)}">${esc(m.label)}</span></td>
+ <td>${m.last?'הבאה אחרונה '+hm(m.last):''}${m.note?' · '+esc(m.note):''}</td></tr>`).join('');
+ const f=h.filter(m=>m.state=='fault'),b=$('bar');b.style.display=f.length?'block':'none';
+ b.textContent=f.map(m=>`תקלה: ${m.name} מאז ${hm(m.since)}`).join(' · ')}
 function rows(){const q=$('q').value.trim().toLowerCase();$('rows').innerHTML=(live?live.sites:[]).filter(s=>!q||
  (s.name+' '+(s.name_he||'')).toLowerCase().includes(q)).map(s=>`<tr class="s${s.id==sel?' on':''}" data-id="${s.id}">
- <td>${esc(s.name_he||s.name)}</td><td>${esc(s.country)}</td><td>${s.now}</td><td>${s.points}</td></tr>`).join('')||
- '<tr><td colspan=4>אין גולשים עכשיו</td></tr>';document.querySelectorAll('tr.s').forEach(r=>r.onclick=()=>{sel=r.dataset.id;rows();site()})}
+ <td>${esc(s.name_he||s.name)}</td><td>${esc(s.country)}</td><td>${s.now}</td><td>${s.points}</td><td>${wx(s.weather)}</td></tr>`).join('')||
+ '<tr><td colspan=5>אין גולשים עכשיו</td></tr>';document.querySelectorAll('tr.s').forEach(r=>r.onclick=()=>{sel=r.dataset.id;rows();site()})}
 async function tick(){try{live=await get('/admin/api/live');last=Date.now();const m=live.summary;
- $('s1').textContent=m.sites;$('s2').textContent=m.skiers;$('s3').textContent=m.groups;$('s4').textContent=m.accounts;rows();
+ $('s1').textContent=m.sites;$('s2').textContent=m.skiers;$('s3').textContent=m.groups;$('s4').textContent=m.accounts;rows();health();
  if(sel)site()}catch(e){}
  try{const q=await get('/admin/api/queue?tab=pending');$('qmenu').textContent='שינויי מפה ('+q.counts.pending+')'}catch(e){}}
 async function site(){const ql=$('qlink');ql.href='/admin/queue?site='+sel;$('hlink').href='/admin/hours?site='+sel;$('hlink').style.display='inline';
@@ -172,7 +187,7 @@ async function site(){const ql=$('qlink');ql.href='/admin/queue?site='+sel;$('hl
  let h='';for(let k=0;k<24;k++){const n=d.hours[k]||0;h+=`<div title="${k}:00 · ${n}" style="height:${4+n*4}px"></div>`}$('bars').innerHTML=h}
 setInterval(()=>{const s=Math.round((Date.now()-last)/1000);$('upd').textContent=last?(s>90?'הנתונים אינם מתעדכנים':
  `עודכן לפני ${s} שניות`):'טוען…';$('upd').className=s>90&&last?'warn':''},1000);
-$('q').oninput=rows;tick();setInterval(tick,30000);
+$('q').oninput=rows;$('bar').onclick=()=>$('health').scrollIntoView();tick();setInterval(tick,30000);
 </script></body></html>"""
 
 # The map changes queue (spec 12, "תצוגת המנהל: תור שינויי מפה"); its data and decisions are in skiin/mapqueue.py.

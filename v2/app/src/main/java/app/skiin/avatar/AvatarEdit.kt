@@ -20,8 +20,8 @@ data class AvatarEdit(
 
     /**
      * Whether "שמור" writes anything. Without changes it only goes back (spec 05, "אין שינויים"), except on a first
-     * opening: the default figure saved as it is becomes the one friends see, instead of the figure picked from the
-     * account id that stands for someone who never chose. Not in the spec.
+     * opening: the default figure saved as it is counts as a chosen figure from then on (it reaches the server and
+     * the backup like any other). Not in the spec.
      */
     val needsSave: Boolean get() = dirty || neverSaved
 
@@ -32,6 +32,12 @@ data class AvatarEdit(
      * was given where only the length was checked): it must not block saving the figure.
      */
     val nameOk: Boolean get() = name.isBlank() && savedName.isEmpty() || AvatarRules.cleanName(name) != null || nameKept
+
+    /**
+     * [nameOk] for "שמור" of a screen opened to give a name ([needed]: before a group or a first contribution, spec
+     * 10 rule 2): there an empty name is not enough, else the user would come back to the action still without one.
+     */
+    fun nameOkFor(needed: Boolean): Boolean = nameOk && (!needed || nameToSave.isNotEmpty())
 
     /** The name to save: cleaned, the saved one when it was not touched, or empty when none was given. */
     val nameToSave: String get() = AvatarRules.cleanName(name) ?: if (nameKept) savedName else ""

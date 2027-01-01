@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "דבר אל המפה" (spec 11; spec 10, rule 21): my own map proposals that wait for a decision. -->
+<resources>
+    <!-- the tag on the dashed mark of a proposal I sent, on my own map only, until it is decided or 30 days pass -->
+    <string name="edit_pending_tag">ממתין לאישור</string>
+    <!-- the link at the bottom of the edit sheet: opens "התרומות שלי" -->
+    <string name="edit_my_proposals">ההצעות שלי</string>
+</resources>

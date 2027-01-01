@@ -15,7 +15,11 @@ import app.skiin.core.sitedoc.ops.edit.EditResult
 import app.skiin.core.sitedoc.ops.edit.EditSession
 import app.skiin.core.sitedoc.ops.edit.EditStep
 import app.skiin.core.sitedoc.ops.edit.FoldedDoc
+import app.skiin.core.sitedoc.ops.edit.PendingMark
+import app.skiin.core.sitedoc.ops.edit.PendingMarks
+import app.skiin.core.sitedoc.ops.edit.PendingStore
 import app.skiin.core.sitedoc.ops.edit.PersonalLayer
+import app.skiin.core.sitedoc.ops.edit.SentProposal
 import app.skiin.core.sitedoc.ops.edit.Unreach
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
@@ -112,6 +116,13 @@ class EditMicModel(
     var photoThumb: ImageBitmap? by mutableStateOf(null)
         private set
 
+    /**
+     * The objects of my proposals that the server took for review and has not decided yet: the map draws them dashed
+     * with "ממתין לאישור" (spec 11; spec 10, rule 21), on this phone only, until a decision or for 30 days.
+     */
+    var pending: List<PendingMark> by mutableStateOf(emptyList())
+        private set
+
     /** Set by the composable on every composition (the latest lambdas of the screen). */
     var focus: () -> Pt? = { null }
     var me: () -> Pt? = { null }
@@ -146,6 +157,10 @@ class EditMicModel(
     private var undoJob: Job? = null
     private var lastSay: String? = null
     private var lastSelected: String? = null
+    /** Which of my proposals wait for a decision: a file next to the personal layer, never sent anywhere. */
+    private val sentStore = PendingStore(EditSetup.sentFile(files, site))
+    /** What [pending] was last made from (base, layer and the waiting proposals); null = nothing waits. */
+    @Volatile private var pendingKey: String? = null
 
     // ---------------------------------------------------------------- life
 
@@ -193,6 +208,7 @@ class EditMicModel(
         ready = true
         if (ui == MicUi.Loading) ui = MicUi.Idle
         emitIfChanged(force = false)
+        refreshPending()
         pendingSay?.let { (w, sel, p) ->
             pendingSay = null
             say(w, sel, p)
@@ -231,6 +247,37 @@ class EditMicModel(
         // MapStore.load folds the personal layer itself (EditFold.apply), so its own reloads keep the edits:
         // the doc is handed over only when the base or the layer really changed.
         emitIfChanged(force = false)
+        // the marks of my waiting proposals follow the same check: a decision, the 30 days, an undo, a new base
+        refreshPending()
+    }
+
+    /**
+     * Makes [pending] again when the base doc, the personal layer or the list of waiting proposals changed. With no
+     * waiting proposal (nearly always) it costs one look for a file.
+     */
+    private suspend fun refreshPending() {
+        val s = session ?: return
+        val o = ops ?: return
+        val b = base ?: return
+        val now = clock()
+        val next: List<PendingMark>? = withContext(io) {
+            try {
+                val sent = sentStore.live(now)                 // a proposal older than 30 days leaves the file here
+                if (sent.isEmpty()) {
+                    pendingKey = null
+                    emptyList<PendingMark>()
+                } else {
+                    val key = b.hash + "|" + s.layer.contentHash() + "|" + sent.hashCode()
+                    if (key == pendingKey) null else {
+                        val doc = s.current()
+                        PendingMarks.of(o, doc.effective, s.layer.batches(), doc.report.applied, sent, now).also { pendingKey = key }
+                    }
+                }
+            } catch (_: Exception) {
+                null                                           // the map keeps the marks it shows
+            }
+        }
+        if (next != null && !(next.isEmpty() && pending.isEmpty())) pending = next
     }
 
     private fun off(reasonHe: String) {
@@ -472,6 +519,13 @@ class EditMicModel(
                             scope.launch {
                                 val r = withContext(io) { runCatching { client.submit(sub.serverBatch, sub.weight, reports = sub.reports) }.getOrNull() }
                                 val status = ((r as? app.skiin.core.sitedoc.ops.edit.EditClient.Raw.Answer)?.json?.get("status") as? String)
+                                if (status == "review" && sub.localBatch.isNotEmpty()) {
+                                    // the server took it for review: from now the change is marked "ממתין לאישור" on my map
+                                    val pid = (r as? EditClient.Raw.Answer)?.json?.get("proposal") as? String ?: ""
+                                    val sent = SentProposal(sub.localBatch, pid, clock(), sub.reports.keys.toList())
+                                    withContext(io) { runCatching { sentStore.add(sent) } }
+                                    refreshPending()
+                                }
                                 runCatching { android.util.Log.i("EditMic", "submit ${sub.serverBatch} w=${sub.weight} report=${sub.report}: ${r?.javaClass?.simpleName} $status") }
                                 val note = when (status) {
                                     "counted" -> app.skiin.core.sitedoc.ops.edit.EditTexts.REPORT_COUNTED
@@ -513,6 +567,7 @@ class EditMicModel(
                     is EditStep.NotDone -> ui = MicUi.Message(step.messageHe, codesOf(step.errors.map { it.code }), MicTone.Warn)
                 }
             }
+            refreshPending()                                   // an undone proposal is off my map: its mark goes with it
         }
     }
 

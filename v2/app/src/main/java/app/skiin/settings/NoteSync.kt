@@ -29,6 +29,10 @@ object NoteSync {
     /** For the start of the app: what did not reach the server goes now. */
     fun resend(ctx: Context) = changed(ctx)
 
+    /** How many switches the server keeps as off: those of the last set it took from this account. */
+    fun offOnServer(ctx: Context): Int =
+        NoteSwitch.offIn(ctx.applicationContext.getSharedPreferences(SP, Context.MODE_PRIVATE).getString("sent", null), Api.account(ctx))
+
     @Synchronized
     private fun send(ctx: Context) {
         val acc = Api.account(ctx) ?: return

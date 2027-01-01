@@ -15,6 +15,7 @@ import app.skiin.core.packs.PackNet
 import app.skiin.core.transfer.BackupCheck
 import app.skiin.core.transfer.BackupStep
 import app.skiin.core.transfer.DayMerge
+import app.skiin.core.transfer.DeletedDays
 import app.skiin.core.transfer.ExportDay
 import app.skiin.core.transfer.Manifest
 import app.skiin.core.transfer.Merge
@@ -34,6 +35,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import java.io.IOException
 import java.time.LocalDate
 
@@ -82,6 +85,12 @@ object TransferModel {
     @Volatile private var stopped = false
     /** What the cellular question is about, until it is answered. */
     private var pending: (suspend () -> Unit)? = null
+    /**
+     * Held by whatever changes the days of the backup on the server: a backup or a sync, and the deletion of single
+     * days ([sendDeleted]). Without it a day deleted while its copy goes up could be deleted on the server first and
+     * arrive there a moment later, and then come back in a restore.
+     */
+    private val serverDays = Mutex()
 
     val state: StateFlow<TransferState> get() = flow
 
@@ -198,7 +207,7 @@ object TransferModel {
             app.contentResolver.openInputStream(uri)?.use { input ->
                 SkiinFile.read(input, { day, lines ->
                     n++
-                    count += merge(days, local[day.date], day, lines)
+                    count += merge(days, local[day.date], day, lines, fromFile = true)
                     progress(n, total)
                 }, { stopped })
             } ?: throw TransferError(TransferError.Kind.Unreadable)
@@ -223,9 +232,14 @@ object TransferModel {
         if (MyAvatar.takeImported(app, figure, m.avatarMs)) AvatarSync.saved(app, offlineNote = false)
     }
 
-    /** One incoming day against the phone's copy; the phone keeps a day being recorded right now. */
-    private fun merge(days: PhoneDays, local: ExportDay?, incoming: ExportDay, lines: Sequence<String>): Merge {
+    /**
+     * One incoming day against the phone's copy; the phone keeps a day being recorded right now. A day the user
+     * deleted here does not come back from the backup, also when it was deleted while the flow runs; only a file
+     * that holds it brings it back ([fromFile]; spec 11: "יום שנמחק יכול לחזור רק בייבוא של קובץ ישן שכולל אותו").
+     */
+    private fun merge(days: PhoneDays, local: ExportDay?, incoming: ExportDay, lines: Sequence<String>, fromFile: Boolean = false): Merge {
         if (days.busy(incoming.date)) return Merge.Keep
+        if (!fromFile && days.deleted(incoming.date)) return Merge.Keep
         val m = DayMerge.decide(local, incoming)
         if (m == Merge.Keep) return m
         // the table of contents only promised the recording time: the day itself decides
@@ -259,7 +273,10 @@ object TransferModel {
     }
 
     private suspend fun missing(ctx: Context, days: PhoneDays): List<Pair<BackedDay, Merge>> {
-        val server = BackupNet.list(ctx)
+        // a day deleted here that is still in the backup is not offered: "אינם חוזרים בשחזור" (spec 10, rule 13)
+        val listed = BackupNet.list(ctx)
+        val back = DeletedDays.offered(listed.map { it.day }, TransferPrefs(ctx).deleted).map { it.date }.toSet()
+        val server = listed.filter { it.day.date in back }
         val local = days.all().associateBy { it.date }
         return server.mapNotNull { b -> DayMerge.decide(local[b.day.date], b.day).takeIf { it != Merge.Keep }?.let { b to it } }
     }
@@ -313,6 +330,8 @@ object TransferModel {
         val prefs = TransferPrefs(app)
         val wifi = PackNets.now(app) == PackNet.Wifi
         if (wifi) prefs.lastWifiMs = System.currentTimeMillis()
+        // days deleted on this phone that the server was not told of: whatever the switch and the network say
+        sendDeleted(app)
         val step = BackupCheck.next(
             Prefs(app).onboardDone, Prefs(app).autoBackup, wifi, running, prefs.deleteBackupPending,
             System.currentTimeMillis() - prefs.lastBackupMs,
@@ -340,6 +359,8 @@ object TransferModel {
             prefs.deleteBackupPending = false
             prefs.sent = emptyMap()
             prefs.backedDays = 0
+            // the whole backup is gone, and with it every day that waited to be deleted from it
+            prefs.dropDeleted(prefs.deleted)
         } catch (_: Exception) {
             // stays waiting
         }
@@ -349,10 +370,13 @@ object TransferModel {
         val days = PhoneDays(ctx)
         val prefs = TransferPrefs(ctx)
         val phone = days.ski()
-        // the automatic backup of a phone without ski days has nothing to say to the server
-        if (quiet && phone.isEmpty()) return
+        // The days deleted on this phone since the server was last told (spec 10, rule 13): they leave the backup,
+        // are not sent and do not come down. Taken once, so a day deleted while this runs waits for the next time.
+        val deleted = prefs.deleted
+        // the automatic backup of a phone without ski days has nothing to say to the server, but for its deletions
+        if (quiet && phone.isEmpty() && deleted.isEmpty()) return
         val server = BackupNet.list(ctx)
-        val plan = SyncPlan.of(phone, days::stamp, prefs.sent, server.map { it.day }, deleted = emptySet())
+        val plan = SyncPlan.of(phone, days::stamp, prefs.sent, server.map { it.day }, deleted = deleted)
         val down0 = if (down) plan.download else emptyList()
         val bytes = plan.upload.sumOf { days.bytes(it) / PLAIN_TO_GZIP } + down0.sumOf { (d, _) -> server.first { it.day.date == d.date }.bytes }
         val go: suspend () -> Unit = {
@@ -360,16 +384,23 @@ object TransferModel {
             // the figure's part of the backup is the account's copy on the server: a save that still waits goes now
             AvatarSync.start(ctx)
             val byDate = phone.associateBy { it.date }
-            plan.upload.forEachIndexed { i, date ->
-                if (stopped && !quiet) return@forEachIndexed
-                if (!quiet) progress(i, plan.upload.size + down0.size)
-                val day = byDate[date] ?: return@forEachIndexed
-                val stamp = days.stamp(date)
-                val packed = days.packed(date) ?: return@forEachIndexed
-                BackupNet.put(ctx, day, stamp, packed)
-                prefs.sent = prefs.sent + (date to stamp)
+            serverDays.withLock {
+                // the deletions go first: should the rest be cut, the deleted days are out of the backup already
+                for (date in plan.remove) BackupNet.delete(ctx, date)
+                // every day that was deleted before this started is out of the backup now, or was never in it
+                prefs.dropDeleted(deleted)
+                for ((i, date) in plan.upload.withIndex()) {
+                    if (stopped && !quiet) break
+                    if (!quiet) progress(i, plan.upload.size + down0.size)
+                    val day = byDate[date] ?: continue
+                    // deleted a moment ago, while this runs: its copy does not go up after it
+                    if (days.deleted(date)) continue
+                    val stamp = days.stamp(date)
+                    val packed = days.packed(date) ?: continue
+                    BackupNet.put(ctx, day, stamp, packed)
+                    prefs.sent = prefs.sent + (date to stamp)
+                }
             }
-            for (date in plan.remove) BackupNet.delete(ctx, date)
             prefs.lastBackupMs = System.currentTimeMillis()
             prefs.backedDays = BackupNet.list(ctx).size
             if (down) {
@@ -384,6 +415,39 @@ object TransferModel {
             return end(null, Ask.Cellular(f, TransferCount.mb(bytes)))
         }
         go()
+    }
+
+    /**
+     * Tells the server of the days that were deleted on this phone, now and apart from the daily backup (spec 06:
+     * "חוץ ממחיקה, המסך אינו שולח דבר לשרת"; spec 11: "בלי קליטה עובדים: ... מחיקת יום"). A date that could not be
+     * sent stays remembered: it goes when the app is next opened ([maybeBackup]) or with the next backup or sync.
+     * Nothing but the dates is sent, and nothing at all from a phone without an account.
+     */
+    fun sendDeleted(ctx: Context) {
+        val app = ctx.applicationContext
+        scope.launch {
+            try {
+                pushDeleted(app)
+            } catch (_: Exception) {
+                // no signal, or the server refused: the dates stay and are sent again later
+            }
+        }
+    }
+
+    private suspend fun pushDeleted(app: Context) {
+        val prefs = TransferPrefs(app)
+        if (!DeletedDays.sendsNow(Prefs(app).onboardDone, Api.account(app) != null, prefs.deleted.isNotEmpty())) return
+        serverDays.withLock {
+            // read again under the lock: a sync that just ended may have told the server already
+            val waiting = prefs.deleted.sorted()
+            if (waiting.isEmpty()) return@withLock
+            for (date in waiting) {
+                BackupNet.delete(app, date)
+                prefs.dropDeleted(listOf(date))
+            }
+            // "מה שמור עליי" and the backup line count the days that are left
+            prefs.backedDays = BackupNet.list(app).size
+        }
     }
 
     /** "כיבוי הגיבוי" answered "מחק מהשרת": without signal it waits for the next backup check ([maybeBackup]). */

@@ -29,6 +29,11 @@ import app.skiin.core.Rules
 import app.skiin.core.sitedoc.Grade
 import app.skiin.core.sitedoc.SiteDoc
 import app.skiin.map3d.Friend
+import app.skiin.map3d.LocalPendingOverlay
+import app.skiin.map3d.PendingPaints
+import app.skiin.map3d.drawPendingRing
+import app.skiin.map3d.drawPendingTag
+import app.skiin.map3d.pendingStroke
 import app.skiin.map3d.FriendFace
 import app.skiin.map3d.FriendPaints
 import app.skiin.map3d.FriendPlate
@@ -103,6 +108,10 @@ fun TopMap(
     val routePaths = remember(route) { route?.lines?.map { l -> Path().also { add(it, l.xy) } } }
     val density = LocalDensity.current.density
     val friendPaints = remember(density) { FriendPaints(density) }
+    // my own proposals that still wait for approval: the same dashed marks the 3D view draws
+    val pending = LocalPendingOverlay.current
+    val pendingPaths = remember(pending) { pending?.shapes?.flatMap { s -> s.lines.map { l -> Path().also { add(it, l) } } } }
+    val pendingPaints = remember(density) { PendingPaints(density) }
     val ordered = remember(friends) { Friend.drawOrder(friends) }
     val label = remember(density) {
         Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -162,6 +171,10 @@ fun TopMap(
             )
             drawPath(drawn.lifts, Ink.Bg, style = round(4f))
             drawPath(drawn.lifts, Ink.Lift, style = round(2f))
+            pendingPaths?.forEach { path ->
+                drawPath(path, Ink.SnowLight, style = pendingStroke(px(Map3dRules.PENDING_EDGE_DP), px(Map3dRules.PENDING_DASH_DP)))
+                drawPath(path, Ink.Amber, style = pendingStroke(px(Map3dRules.PENDING_CORE_DP), px(Map3dRules.PENDING_DASH_DP)))
+            }
             if (route != null && routePaths != null) {
                 // the route over everything: a light edge round the colour of each stretch, a walked stretch dashed
                 for ((k, path) in routePaths.withIndex()) {
@@ -206,6 +219,13 @@ fun TopMap(
             if (plates.hits(p.x - 3f * density, base - label.textSize, p.x + 6f * density + placeWidths[k], base + label.descent(), gap)) continue
             drawCircle(if (pl.kind == "food") Ink.Amber else Ink.Text, 3f * density, p)
             canvas.drawText(pl.he ?: pl.name, p.x + 6f * density, base, label)
+        }
+        pending?.let { po ->
+            for (sh in po.shapes) {
+                if (sh.point) drawPendingRing(screen(sh.pointE.toFloat(), sh.pointN.toFloat()), density)
+                val t = screen(sh.tagE.toFloat(), sh.tagN.toFloat())
+                drawPendingTag(t.x, t.y, po.tag, pendingPaints, density)
+            }
         }
         if (route != null) {
             val p = screen(route.endE.toFloat(), route.endN.toFloat())

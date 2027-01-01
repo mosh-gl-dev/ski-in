@@ -114,6 +114,24 @@ class HistoryStore(
         }
     }
 
+    /**
+     * The recording files of [dates] were just deleted by the user (spec 10, rule 13: the day leaves the holiday
+     * page at once). The days leave the screens here, before the pass: a pass reads the maps and computes the
+     * neighbours of a deleted day again, which can take seconds. The stored rows go in that pass, as for any day
+     * whose file is gone.
+     */
+    fun drop(dates: Set<LocalDate>) {
+        if (dates.isEmpty()) return
+        scope.launch {
+            // under the lock: a pass that is running holds its own list of the days and would put them back
+            lock.withLock {
+                val now = flow.value
+                flow.value = now.copy(days = now.days.filterNot { it.date in dates })
+            }
+            refresh()
+        }
+    }
+
     private suspend fun pass() {
         try {
             val base = db ?: HistoryDb.open(app).also { db = it }

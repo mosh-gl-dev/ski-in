@@ -345,7 +345,7 @@ fun SettingsRoute(state: ShellState, prefs: Prefs) {
                 if (deleteServer) app.skiin.transfer.TransferModel.deleteBackup(context)
             },
             partner = soon(R.string.set_partners), about = { state.go(Dest.About) },
-            privacy = { state.go(Dest.PrivacyAgain) },
+            privacy = { state.go(Dest.Terms) },
         ),
     )
 }

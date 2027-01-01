@@ -45,6 +45,28 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- "פתח באמצעות" on an export file (spec 11). Android does not match a file by its ending reliably,
+                 so there are two ways in. This one: the type the export is saved with, which is also what Files
+                 and most apps give a file of an unknown ending. Another file of that type answers
+                 "הקובץ לא נקרא. לא שונה דבר". -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:mimeType="application/octet-stream" />
+            </intent-filter>
+            <!-- and this one: any type, when the address itself ends in ".skiin". The three patterns are one rule:
+                 ".*" stops at the first dot, so each pattern allows one more dot earlier in the path. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:host="*" />
+                <data android:mimeType="*/*" />
+                <data android:pathPattern=".*\\.skiin" />
+                <data android:pathPattern=".*\\..*\\.skiin" />
+                <data android:pathPattern=".*\\..*\\..*\\.skiin" />
+            </intent-filter>
         </activity>
 
         <service

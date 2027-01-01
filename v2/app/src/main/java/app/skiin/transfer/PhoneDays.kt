@@ -5,6 +5,7 @@ import app.skiin.core.transfer.ExportDay
 import app.skiin.core.transfer.RecLines
 import app.skiin.core.transfer.TransferRules
 import app.skiin.data.History
+import app.skiin.data.RecDelete
 import app.skiin.data.RecFiles
 import app.skiin.rec.RecState
 import app.skiin.rec.RecordingService
@@ -126,6 +127,15 @@ class PhoneDays(ctx: Context) {
         }
         return out.toByteArray()
     }
+
+    /**
+     * Deletes the recording of [date]: the user deleted the day or its holiday (spec 10, rule 13). True when no
+     * recording of the day is left.
+     */
+    fun delete(date: LocalDate): Boolean = RecDelete.day(dir, date)
+
+    /** The user deleted [date] here and the backup was not told yet: a restore or a sync does not write it back. */
+    fun deleted(date: LocalDate): Boolean = date in prefs.deleted
 
     /** Deletes every recording file: the account is deleted (spec 11). */
     fun deleteAll() {

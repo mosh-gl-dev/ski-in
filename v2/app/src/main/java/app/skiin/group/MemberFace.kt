@@ -9,12 +9,11 @@ import app.skiin.ui.FaceColors
 /**
  * A member's figure: my own as this phone saved it (it may be ahead of the server's copy), else the nine values the
  * server gave (spec 05: "מצוירת מנתוני הדמות שלו ... ונשמרת במכשיר", the group view kept in [app.skiin.Prefs.groupCache]),
- * else, for one who never chose, a figure picked from the account id, the same on every phone. An unknown value
- * becomes its row's default ([Avatar.fromCodes]). I myself, before I ever chose, am the default figure (spec 05: it
- * is the one used until a figure is chosen): the same figure "הדמות שלי" opens with, not one picked from my id.
+ * else, for one who never saved a figure, the default figure (spec 05, "פעם ראשונה": it is the figure of whoever has
+ * not saved one, the same one "הדמות שלי" opens with; the spec has no other figure for such a member, and the name
+ * beside the face tells two of them apart). An unknown value becomes its row's default ([Avatar.fromCodes]).
  */
-fun avatarOf(m: Member): Avatar =
-    MyAvatar.of(m.id) ?: Avatar.fromCodes(m.avatar) ?: if (MyAvatar.isMe(m.id)) Avatar.DEFAULT else Avatar.seeded(m.id)
+fun avatarOf(m: Member): Avatar = MyAvatar.of(m.id) ?: Avatar.fromCodes(m.avatar) ?: Avatar.DEFAULT
 
 /** The small round face: "רק מעיל, עור, קסדה ועדשה" (spec 05). */
 fun faceOf(m: Member): FaceColors = faceOf(avatarOf(m))

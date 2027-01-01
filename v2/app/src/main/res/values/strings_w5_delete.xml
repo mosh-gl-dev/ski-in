@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Deleting a ski day ("ציר זמן של יום") or a holiday ("עמוד חופשה"): spec 06; spec 10, rule 13. One question that
+     says what will be deleted. The spec gives no wording for it; these are ours. -->
+<resources>
+    <!-- the round button at the end of the top bar, read by the screen reader -->
+    <string name="hdel_menu">אפשרויות</string>
+
+    <string name="hdel_day">מחק את היום</string>
+    <!-- %1$s: the date, "16 בדצמבר" -->
+    <string name="hdel_day_title">למחוק את %1$s?</string>
+    <string name="hdel_day_text">יימחקו מהטלפון ההקלטה של היום, ציר הזמן והמספרים שלו. החופשה, הסטטיסטיקות והשיאים יחושבו מחדש בלעדיו.</string>
+
+    <string name="hdel_trip">מחק את החופשה</string>
+    <string name="hdel_trip_title">למחוק את החופשה?</string>
+    <!-- %1$s: "3 ימי גלישה" or "יום גלישה אחד"; %2$s: the dates, "15–17 בדצמבר 2026" -->
+    <string name="hdel_trip_text">יימחקו מהטלפון %1$s, %2$s: ההקלטות, צירי הזמן והמספרים. הסטטיסטיקות והשיאים יחושבו מחדש בלי החופשה.</string>
+
+    <!-- under both questions -->
+    <string name="hdel_backup">אם יש גיבוי, המחיקה תגיע גם אליו, והימים לא יחזרו בשחזור. אי אפשר לבטל את המחיקה.</string>
+
+    <!-- today is being recorded: nothing is deleted -->
+    <string name="hdel_rec_title">ההקלטה פועלת</string>
+    <string name="hdel_rec_text">אי אפשר למחוק את היום הנוכחי בזמן שההקלטה פועלת. עצור את ההקלטה ונסה שוב.</string>
+
+    <string name="hdel_failed_title">המחיקה לא הושלמה</string>
+    <string name="hdel_failed_text">לא הצלחנו למחוק הכול. נסה שוב.</string>
+</resources>
