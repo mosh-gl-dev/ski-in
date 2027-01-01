@@ -20,6 +20,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -56,7 +57,22 @@ class Map3DController {
             field = v
             if (v != null) pending?.let { it(v) }
             if (v != null) pending = null
+            // a layer that drew before the view was there must draw again now that it is
+            changed()
         }
+
+    /**
+     * Counts the changes of the picture (camera or scene) of the map this controller moves. It is snapshot state,
+     * so a layer laid over the map ([MeFace3D]) that reads it while drawing is drawn again exactly when the
+     * picture changed, instead of looking at the camera on every frame.
+     */
+    internal var changes by mutableIntStateOf(0)
+        private set
+
+    /** The picture changed. Main thread, as [Map3DView.onChanged]. */
+    internal fun changed() {
+        changes++
+    }
 
     private fun on(f: (Map3DView) -> Unit) {
         val v = view
@@ -115,6 +131,8 @@ fun Map3D(
     val ordered = remember(friends) { Friend.drawOrder(friends) }
     val plates = remember { FriendPlates() }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
+    // the view is made once and its callback with it; the controller of a later composition must still be told
+    val told by rememberUpdatedState(controller)
 
     DisposableEffect(lifecycle, view) {
         val v = view
@@ -146,7 +164,10 @@ fun Map3D(
         AndroidView(
             factory = { context ->
                 Map3DView(context).also { v ->
-                    v.onChanged = { tick++ }
+                    v.onChanged = {
+                        tick++
+                        told?.changed()
+                    }
                     view = v
                 }
             },
@@ -349,12 +370,11 @@ private fun DrawScope.drawRoute(v: Map3DView, route: MapRoute, density: Float) {
  * hollow when the position is a guess, faint when a ridge hides it.
  */
 private fun DrawScope.drawMe(v: Map3DView, me: MePosition, density: Float, pulse: Float?) {
-    val cam = v.camera
-    val ground = cam.groundHeight(me.e, me.n) + Map3dRules.ME_HEIGHT_M
     val p = DoubleArray(3)
-    if (!cam.project(me.e, me.n, ground, p)) return
+    // the same answer the figure over the marker gets (MeFace3D)
+    val alpha = meSpot(v.camera, me.e, me.n, p)
+    if (alpha == 0f) return
     val at = Offset(p[0].toFloat(), p[1].toFloat())
-    val alpha = if (cam.sees(me.e, me.n, ground)) 1f else Map3dRules.ME_HIDDEN_ALPHA
     val primary = Color(MapColors.PRIMARY)
     val white = Color(MapColors.WHITE)
     drawCircle(primary.copy(alpha = 0.25f * alpha), Map3dRules.ME_HALO_DP * density, at)

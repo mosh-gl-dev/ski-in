@@ -145,11 +145,17 @@ class Store:
         return aid, token
 
     def account_of(self, token):
-        r = self.one('SELECT id FROM accounts WHERE token_hash=?', _hash(token)) if token else None
-        if not r:
+        if not token:
             return None
-        self.q('UPDATE accounts SET last_seen=? WHERE id=?', self.clock(), r[0])
-        return r[0]
+        # One step under the lock: a deletion (the dormant pass holds the lock over its recheck and the delete, see
+        # App.daily) is either before it, and the token is unknown, or after it, and the recheck saw this call.
+        # An id is returned only when its row took the call's time, never for an account deleted in between.
+        with self.lock:
+            r = self.db.execute('SELECT id FROM accounts WHERE token_hash=?', (_hash(token),)).fetchone()
+            if not r:
+                return None
+            n = self.db.execute('UPDATE accounts SET last_seen=? WHERE id=?', (self.clock(), r[0])).rowcount
+            return r[0] if n else None
 
     def me(self, aid):
         r = self.one('SELECT name, avatar, hidden, walkie, removed_from, avatar_t FROM accounts WHERE id=?', aid)
@@ -193,16 +199,17 @@ class Store:
     def delete_account(self, aid):
         """Spec 12, "מחיקה": the live point and the voice message at once, and everything linked to the account.
         Returns the group it left, so the caller can tell the others."""
-        g = self.group_of(aid)
-        if g:
-            self.leave(aid)
-        with self.tx():
-            for sql in ('DELETE FROM proposals WHERE account=?', 'DELETE FROM wrong_codes WHERE account=?',
-                        'DELETE FROM partner_points WHERE account=?',
-                        'DELETE FROM accounts WHERE id=?'):
-                self.db.execute(sql, (aid,))
-            for hook in self.delete_hooks:
-                hook(aid)
+        with self.lock:                                    # leaving the group and the rows: nothing in between
+            g = self.group_of(aid)
+            if g:
+                self.leave(aid)
+            with self.tx():
+                for sql in ('DELETE FROM proposals WHERE account=?', 'DELETE FROM wrong_codes WHERE account=?',
+                            'DELETE FROM partner_points WHERE account=?',
+                            'DELETE FROM accounts WHERE id=?'):
+                    self.db.execute(sql, (aid,))
+                for hook in self.delete_hooks:
+                    hook(aid)
         return g
 
     def dormant_accounts(self, only=None):
@@ -592,7 +599,13 @@ class _Tx:
 
     def __enter__(self):
         self.st.lock.acquire()
-        self.st.db.execute('BEGIN IMMEDIATE')
+        try:
+            self.st.db.execute('BEGIN IMMEDIATE')
+        except BaseException:
+            # __exit__ is not called when __enter__ raises: without this the lock would stay taken for ever by a
+            # thread that comes back here every minute (the weather refresh on a volume that cannot be written)
+            self.st.lock.release()
+            raise
         return self.st.db
 
     def __exit__(self, et, ev, tb):

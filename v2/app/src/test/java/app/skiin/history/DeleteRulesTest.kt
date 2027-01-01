@@ -23,6 +23,42 @@ class DeleteRulesTest {
     }
 
     @Test
+    fun aDeletedHolidayTakesTheRecordingsOfItsDaysWithoutADescent() {
+        val d10 = LocalDate.of(2030, 1, 10)
+        val d11 = LocalDate.of(2030, 1, 11)
+        val d12 = LocalDate.of(2030, 1, 12)
+        val d13 = LocalDate.of(2030, 1, 13)
+        val d14 = LocalDate.of(2030, 1, 14)
+        // skied on the 11th and the 13th; the 12th is a rest day with a recording of a walk in the village, the
+        // 10th and the 14th are the travel there and back
+        val dates = DeleteRules.tripDates(listOf(d11, d13), listOf(d10, d11, d12, d13, d14))
+        assertEquals(listOf(d11, d12, d13), dates)
+    }
+
+    @Test
+    fun theTravelDaysAroundAHolidayStay() {
+        val d14 = LocalDate.of(2030, 1, 14)
+        val d18 = LocalDate.of(2030, 1, 18)
+        assertEquals(listOf(d15, d16, d17), DeleteRules.tripDates(listOf(d15, d16, d17), listOf(d14, d15, d16, d17, d18)))
+        // a holiday of one day takes that day only
+        assertEquals(listOf(d16), DeleteRules.tripDates(listOf(d16), listOf(d15, d16, d17)))
+    }
+
+    @Test
+    fun aSkiDayGoesAlsoWhenNoFileIsListedForIt() {
+        // the day is dated by the site's clock and the files by the phone's: its date is asked for all the same
+        assertEquals(listOf(d15, d17), DeleteRules.tripDates(listOf(d17, d15), emptyList()))
+        assertEquals(emptyList<LocalDate>(), DeleteRules.tripDates(emptyList(), listOf(d15, d16)))
+    }
+
+    @Test
+    fun theSpanOfAHolidayHoldsEveryDayFromItsFirstToItsLast() {
+        assertEquals(listOf(d15, d16, d17), DeleteRules.tripSpan(listOf(d15, d17)))
+        assertEquals(listOf(d16), DeleteRules.tripSpan(listOf(d16)))
+        assertEquals(emptyList<LocalDate>(), DeleteRules.tripSpan(emptyList()))
+    }
+
+    @Test
     fun deletingTheOnlyDayEndsTheHoliday() {
         assertNull(DeleteRules.tripAfter(listOf(d16), d16))
         assertNull(DeleteRules.tripAfter(emptyList(), d16))

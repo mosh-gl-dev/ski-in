@@ -98,6 +98,36 @@ object GroupRepo {
     private val flow = MutableStateFlow(GroupUi())
     val state: StateFlow<GroupUi> get() = flow
 
+    /**
+     * Goes up at every [reset] ("מחק הכול"). A call to the server that was on its way when the person was erased
+     * comes back with the erased account's answer; whoever read [mark] before the call writes through [since],
+     * which drops it.
+     */
+    @Volatile
+    private var epoch = 0
+
+    /** [reset] and every write of an answer take turns, so an answer is never written just after the erasing. */
+    private val gate = Any()
+
+    /**
+     * "מחק הכול" (the account's wipe): my name, my account and the group held in memory are dropped, so the erased
+     * person's name is not shown, not used to skip the name question and not handed to the next account. Answers
+     * still on their way are dropped ([since]). The next [warm] reads the (emptied) storage anew. Safe on any
+     * thread.
+     */
+    fun reset() = synchronized(gate) {
+        epoch++
+        flow.value = GroupUi()
+    }
+
+    /** Read before a call to the server whose answer is then written through [since]. */
+    internal fun mark(): Int = epoch
+
+    /** Runs [write] unless the person was erased ([reset]) since [at] was read with [mark]. */
+    internal fun since(at: Int, write: () -> Unit) {
+        synchronized(gate) { if (at == epoch) write() }
+    }
+
     private fun keep(ctx: Context, g: GroupView?, raw: JSONObject?) {
         val p = Prefs(ctx)
         p.groupId = g?.id ?: ""
@@ -133,11 +163,14 @@ object GroupRepo {
         bg.launch { runCatching { Api.call(app, "PUT", "/v1/me", JSONObject().put("walkie", on)) } }
     }
 
-    suspend fun refresh(ctx: Context) = io {
+    suspend fun refresh(ctx: Context): Unit = io {
+        val at = mark()
         val me = Api.call(ctx, "GET", "/v1/me")
         val gj = me.optJSONObject("group")
         val g = gj?.let { GroupView.of(it) }
-        keep(ctx, g, gj)
+        since(at) { keep(ctx, g, gj) }
+        // "מחק הכול" meanwhile: this is the erased account's answer, nothing of it is kept or sent on
+        if (at != mark()) return@io
         val removed = if (g == null) Api.call(ctx, "GET", "/v1/group").optString("removed_from").takeIf { it.isNotEmpty() && it != "null" } else null
         // the switch on the phone is the truth for hiding; the server follows it
         val hide = Prefs(ctx).hideMe
@@ -147,11 +180,14 @@ object GroupRepo {
         if (me.optBoolean("walkie", true) != walkie) Api.call(ctx, "PUT", "/v1/me", JSONObject().put("walkie", walkie))
         val serverName = me.optString("name").takeUnless { me.isNull("name") } ?: ""
         // a name the server has and this phone does not (given on another phone, or before a reinstall) is kept here too
-        if (serverName.isNotEmpty() && Prefs(ctx).myName.isEmpty()) MyAvatar.named(ctx, serverName)
-        val myName = Prefs(ctx).let { p -> GroupUi.nameAfter(serverName, p.myName, p.profilePending) }
-        flow.update {
-            it.copy(loaded = true, me = me.getString("account"), myName = myName,
-                group = g, offline = false, removedFrom = removed ?: it.removedFrom, points = if (g == null) emptyMap() else it.points)
+        // (all of it under [since]: the erased person's name must not be written back into the emptied storage)
+        since(at) {
+            if (serverName.isNotEmpty() && Prefs(ctx).myName.isEmpty()) MyAvatar.named(ctx, serverName)
+            val myName = Prefs(ctx).let { p -> GroupUi.nameAfter(serverName, p.myName, p.profilePending) }
+            flow.update {
+                it.copy(loaded = true, me = me.getString("account"), myName = myName,
+                    group = g, offline = false, removedFrom = removed ?: it.removedFrom, points = if (g == null) emptyMap() else it.points)
+            }
         }
     }
 
@@ -163,6 +199,8 @@ object GroupRepo {
         warm(ctx)
         var wait = 2_000L
         while (coroutineContext.isActive) {
+            // the events of a line opened for an account that was erased meanwhile are dropped
+            val at = mark()
             try {
                 refresh(ctx)
                 if (flow.value.group == null) {
@@ -182,7 +220,7 @@ object GroupRepo {
                     }
                     try {
                         io {
-                            Api.stream(ctx, "/v1/group/stream", stop = { job?.isActive != true }, opened = { close.set(it) }) { ev, d -> onEvent(ctx, ev, d) }
+                            Api.stream(ctx, "/v1/group/stream", stop = { job?.isActive != true }, opened = { close.set(it) }) { ev, d -> since(at) { onEvent(ctx, ev, d) } }
                         }
                     } finally {
                         watcher.cancel()
@@ -231,17 +269,23 @@ object GroupRepo {
 
     // ---- actions. Each throws Api.Fail; the screen shows its Hebrew text.
 
-    suspend fun setName(ctx: Context, name: String) = io {
+    suspend fun setName(ctx: Context, name: String): Unit = io {
+        val at = mark()
         Api.call(ctx, "PUT", "/v1/me", JSONObject().put("name", name))
-        flow.update { it.named(name) }
-        // the same name is "השם שלי" of the avatar screen from now on, without waiting for GET /v1/me
-        MyAvatar.named(ctx, name)
+        since(at) {
+            flow.update { it.named(name) }
+            // the same name is "השם שלי" of the avatar screen from now on, without waiting for GET /v1/me
+            MyAvatar.named(ctx, name)
+        }
     }
 
-    suspend fun create(ctx: Context, name: String) = io {
+    suspend fun create(ctx: Context, name: String): Unit = io {
+        val at = mark()
         val g = Api.call(ctx, "POST", "/v1/groups", JSONObject().put("name", name))
-        keep(ctx, GroupView.of(g), g)
-        flow.update { it.copy(group = GroupView.of(g), removedFrom = null) }
+        since(at) {
+            keep(ctx, GroupView.of(g), g)
+            flow.update { it.copy(group = GroupView.of(g), removedFrom = null) }
+        }
     }
 
     /** The confirmation of an invite: the group, whether it is full, and the group the join would leave. */
@@ -250,10 +294,13 @@ object GroupRepo {
         Triple(GroupView.of(j), j.optBoolean("full"), j.optString("leaves").takeIf { !j.isNull("leaves") && it.isNotEmpty() })
     }
 
-    suspend fun join(ctx: Context, code: String) = io {
+    suspend fun join(ctx: Context, code: String): Unit = io {
+        val at = mark()
         val g = Api.call(ctx, "POST", "/v1/join", JSONObject().put("code", codeOf(code)))
-        keep(ctx, GroupView.of(g), g)
-        flow.update { it.copy(group = GroupView.of(g), removedFrom = null, points = emptyMap()) }
+        since(at) {
+            keep(ctx, GroupView.of(g), g)
+            flow.update { it.copy(group = GroupView.of(g), removedFrom = null, points = emptyMap()) }
+        }
     }
 
     suspend fun leave(ctx: Context) = io {

@@ -25,6 +25,9 @@ class UnitStringsTest {
     /** A number and its unit as a line of text, without the direction marks of R.string.unit_amount. */
     private fun amount(v: Shown) = v.number + " " + s(unitRes(v.unit))
 
+    /** A text without its direction marks. TestStrings reads the XML as written, where a mark is still "&#x2066;". */
+    private fun plain(text: String) = text.replace("&#x2066;", "").replace("&#x2069;", "").replace("\u2066", "").replace("\u2069", "")
+
     @Test
     fun everyUnitHasAWord() {
         assertEquals(listOf("ק״מ", "מ׳", "מייל", "רגל", "קמ״ש", "מייל לשעה"), UnitName.entries.map { s(unitRes(it)) })
@@ -67,7 +70,26 @@ class UnitStringsTest {
     fun thePrivacyRangeIsAPromise() {
         // spec 11: "טקסט שהוא התחייבות, כמו '100 ק״מ' במסך הפרטיות, מוצג '62 מייל (100 ק״מ)'"
         assertEquals("62", Units.promiseMiles(100.0, UnitSystem.Imperial))
-        assertEquals("יותר מ-62 מייל (100 ק״מ) מכל אתר", s(R.string.privacy_s1_u, "62 מייל (100 ק״מ)"))
+        // the promise is built from the texts promiseKm fills, with its arguments in its order: the miles as text
+        // first, the km as a whole number second. A swapped pair or a changed %d fails here and not on a phone.
+        val imperial = plain(s(R.string.unit_promise_imperial, Units.promiseMiles(100.0, UnitSystem.Imperial)!!, 100))
+        assertEquals("62 מייל (100 ק״מ)", imperial)
+        val metric = plain(s(R.string.unit_promise_metric, 100))
+        assertEquals("100 ק״מ", metric)
+        assertEquals("יותר מ-62 מייל (100 ק״מ) מכל אתר", s(R.string.privacy_s1_u, imperial))
+        assertEquals("יותר מ-100 ק״מ מכל אתר", s(R.string.privacy_s1_u, metric))
+    }
+
+    @Test
+    fun thePromiseIsFilledAsItsTextsExpect() {
+        // promiseKm is a composable, so no test calls it: its call is checked as text against the two strings
+        val code = File("src/main/java/app/skiin/settings/AppUnits.kt").readText()
+        assertTrue(code.contains("stringResource(R.string.unit_promise_metric, km)"))
+        assertTrue(code.contains("stringResource(R.string.unit_promise_imperial, miles, km)"))
+        val strings = File("src/main/res/values/strings_settings2.xml").readText()
+        val imperial = Regex("<string name=\"unit_promise_imperial\">(.*?)</string>").find(strings)!!.groupValues[1]
+        assertTrue(imperial.indexOf("%1\$s") in 0 until imperial.indexOf("מייל"))
+        assertTrue(imperial.indexOf("%2\$d") in imperial.indexOf("מייל") until imperial.indexOf("ק״מ"))
     }
 
     @Test

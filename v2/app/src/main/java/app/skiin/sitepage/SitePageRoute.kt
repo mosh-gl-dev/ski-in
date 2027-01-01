@@ -3,10 +3,11 @@ package app.skiin.sitepage
 import android.widget.Toast
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import app.skiin.avatar.MyAvatar
 import app.skiin.group.GroupRepo
-import app.skiin.group.MyNameAsk
-import kotlinx.coroutines.launch
+import app.skiin.group.NameFirst
+import app.skiin.group.QueueNameStep
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -67,10 +68,12 @@ fun SitePageRoute(state: ShellState, id: String, part: String? = null) {
     PackAskDialogs(ask)
     // what skiers added: the server's approved items and my pending ones, else the copy kept (spec 07)
     var reload by remember { mutableIntStateOf(0) }
-    val scope = rememberCoroutineScope()
-    var askName by remember { mutableStateOf(false) }
-    // asked once for each time the page is opened: "not now" is not answered by the same question a moment later
-    var nameAsked by remember { mutableStateOf(false) }
+    remember { MyAvatar.load(context) }
+    // Asked once for each time the page is opened: coming back from "הדמות שלי" without a name is not answered by
+    // the same screen a moment later. Saved, because the page leaves the composition while that screen covers it.
+    var nameAsked by rememberSaveable { mutableStateOf(false) }
+    // the phone's name handed to the server once for each showing of the page: a refusal after it is not tried again
+    var namePushed by remember { mutableStateOf(false) }
     val community by produceState(CommunityState.LOADING, id, reload) {
         value = withContext(Dispatchers.IO) {
             ItemQueue.flush(context)
@@ -81,19 +84,23 @@ fun SitePageRoute(state: ShellState, id: String, part: String? = null) {
             Toast.makeText(context, R.string.add_queue_refused, Toast.LENGTH_LONG).show()
             ItemQueue.seenRefused()
         }
-        // an item queued without signal waits only for a display name (spec 10, rule 2): the question it never met
-        if (ItemQueue.waitsName && !nameAsked) {
-            nameAsked = true
-            askName = true
+        // An item queued without signal waits only for a display name (spec 10, rule 2), the question it never met.
+        // As everywhere else the name is given in "הדמות שלי", on the field "השם שלי"; back here the page is composed
+        // anew, finds the name on the phone and hands it over.
+        val known = GroupRepo.state.value.myName.ifEmpty { MyAvatar.name }
+        when (NameFirst.forQueue(ItemQueue.waitsName, known, pushed = namePushed, asked = nameAsked)) {
+            QueueNameStep.PUSH -> {
+                namePushed = true
+                // the name set: load again, which sends the queue first. Not set (no signal): the item goes on waiting
+                if (runCatching { GroupRepo.setName(context, known) }.isSuccess) reload++
+            }
+            QueueNameStep.ASK -> {
+                nameAsked = true
+                state.go(Dest.Avatar(nameFirst = true, nameNeeded = true))
+            }
+            QueueNameStep.NONE -> {}
         }
     }
-    if (askName) MyNameAsk(ok = { n ->
-        askName = false
-        scope.launch {
-            // the name set: load again, which sends the queue first. Not set (no signal): the item goes on waiting
-            if (runCatching { GroupRepo.setName(context, n) }.isSuccess) reload++
-        }
-    }, cancel = { askName = false })
     val forecast = rememberForecast(id)
     // did this phone send an item, or does it hold one to send: then the way to "התרומות שלי" shows. Read from the
     // phone only, after each load (the load sends the queue, which sets the mark)

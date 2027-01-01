@@ -61,10 +61,12 @@ sealed interface Dest {
     /** "איפה אתה גולש בעיקר" (spec 11): the fourth step of the first run ([firstRun]), or opened from "מפות ואחסון". */
     data class MainCountries(val firstRun: Boolean) : Dest
     /**
-     * "הדמות שלי" (spec 05). [nameFirst]: opened to give a name before an action (spec 10, rule 2): the name field
-     * takes the keyboard, and after "שמור" the screen under it goes on with what it was doing.
+     * "הדמות שלי" (spec 05). [nameFirst]: the name field takes the keyboard at once, and nothing more (the row
+     * "השם שלי" of "החשבון שלי": a figure may still be saved without a name). [nameNeeded]: opened to give a name
+     * before an action (spec 10, rule 2: a group, a first contribution): "שמור" is refused without a name, and after
+     * it the screen under this one goes on with what it was doing.
      */
-    data class Avatar(val nameFirst: Boolean = false) : Dest
+    data class Avatar(val nameFirst: Boolean = false, val nameNeeded: Boolean = false) : Dest
     /** "יחידות" (spec 11). */
     data object Units : Dest
     /** "אודות ומקורות מידע" and its "רישיונות קוד פתוח" (spec 11). */

@@ -4,7 +4,11 @@ import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import app.skiin.Prefs
+import app.skiin.avatar.AvatarSync
 import app.skiin.avatar.MyAvatar
+import app.skiin.community.forgetAddDrafts
+import app.skiin.group.GroupLine
+import app.skiin.group.GroupRepo
 import app.skiin.community.MyItemState
 import app.skiin.community.MyItemsRepo
 import app.skiin.history.HistorySites
@@ -181,8 +185,17 @@ object AccountData {
         runCatching { PhoneDays(ctx).deleteAll() }
         // the processed days of files that are gone are dropped by the next pass
         runCatching { HistoryHub.store(ctx).refresh() }
+        // Before the storage is emptied: the group's line and the profile's sync stop, and answers of theirs that are
+        // still on their way are dropped from here on. Else one that lands after the clearing would write the erased
+        // person's name back, into the phone and then to the new account.
+        runCatching { GroupLine.stop() }
+        runCatching { GroupRepo.reset() }
+        runCatching { AvatarSync.reset() }
         runCatching { WipeList.files(ctx.filesDir, ctx.cacheDir) }
         runCatching { Prefs(ctx).clearAll() }
+        // and again now that the storage is empty: a screen may have read the old name into the group's state in
+        // between. Not posted to the main thread: it must be done before the first run composes.
+        runCatching { GroupRepo.reset() }
         runCatching { TransferPrefs(ctx).clear() }
         // which sites the person skied at: its own file, and a copy in memory
         runCatching { HistorySites.clear(ctx) }
@@ -190,7 +203,12 @@ object AccountData {
         AppUnits.reset()
         // the name and the figure live on in memory as Compose state: emptied on the main thread, before the first
         // run shows again (the caller returns to the main thread after this was queued)
-        Handler(Looper.getMainLooper()).post { runCatching { MyAvatar.reset() } }
+        Handler(Looper.getMainLooper()).post {
+            runCatching { MyAvatar.reset() }
+            // MyAvatar.save tells the group's state the name: emptied once more after the last writer of the name
+            runCatching { GroupRepo.reset() }
+            runCatching { forgetAddDrafts() }
+        }
     }
 
     /** The settings file of net/Api.kt. */

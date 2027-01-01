@@ -30,6 +30,12 @@ import urllib.request
 from .store import Err
 
 FRESH_MS = 30 * 60_000            # spec 12: "לכל היותר פעם ב-30 דקות"
+# Not in the spec. The server's own refresh takes a site with skiers this much before its copy is 30 minutes old. The
+# passes are a minute apart, so a copy that is 29:59 old at one pass would otherwise wait for the next one, behind a
+# slow pass and the other sites in it, and be older than the 31 minutes spec 12's check allows. A phone's own call
+# (`get`) still fetches at 30 minutes only.
+ACTIVE_EARLY_MS = 2 * 60_000
+ACTIVE_DUE_MS = FRESH_MS - ACTIVE_EARLY_MS
 FORECAST_DAYS = 7                 # spec 12: "תחזית ל-7 ימים"
 TIMEOUT_S = 10                    # not in the spec
 HISTORY_MAX_DAYS = 120            # not in the spec: one history answer covers a long holiday and more
@@ -42,7 +48,9 @@ BUDGET = ((60_000, 60), (3_600_000, 600), (86_400_000, 5_000))
 DAY_MS = 86_400_000
 SLOW_MS = 3 * 3_600_000           # spec 12: "וכל 3 שעות לשאר" (a site without skiers), when the budget has room for it
 # Not in the spec. The part of the day's budget (the last window of BUDGET) the server's own refresh of sites without
-# skiers may use; the rest is for the sites with skiers (48 calls a day each) and for phones opening a page.
+# skiers may use; the rest is for the sites with skiers (52 calls a day each when busy all day) and for phones
+# opening a page. It is a ceiling, not a promise: the sites without skiers stop earlier when what is left of the day
+# is needed by the sites that have skiers now (`Weather.reserve`).
 IDLE_DAY_CALLS = 3_500
 PASS_MAX = 30                     # not in the spec: calls out in one pass (a minute), half of the minute's budget
 PASS_FAILS = 3                    # not in the spec: a pass stops after this many failures (the service is down)
@@ -56,6 +64,10 @@ ALERT_GAP_MS = 3_600_000          # "ולא יותר מהודעה אחת בשע�
 HE_STATE = {'ok': 'תקין', 'slow': 'איטי', 'fault': 'תקלה'}
 HE_METRIC = 'מזג אוויר'
 HE_NO_ACTIVE = 'אין אתר פעיל'     # not in the spec: the line is then measured on the last fetch of any site
+# Not in the spec: the line is not "תקין" and our own budget of calls out is used up, so the cause is on our side and
+# not the weather service's. The state and the alert stay (the weather did stop); the note and the mail name the cause.
+HE_BUDGET = 'מכסת הקריאות היוצאות נוצלה'
+HE_BUDGET_MAIL = ' מכסת הקריאות היוצאות של השרת נוצלה: שירות מזג האוויר לא נשאל עד שהמכסה מתחדשת.'
 SOURCE = 'open-meteo'
 URL = 'https://api.open-meteo.com/v1/forecast'
 HE_NONE = 'אין נתוני מזג אוויר כרגע'   # not in the spec
@@ -167,6 +179,26 @@ class Weather:
                 k[1] += 1
             return True
 
+    def _left(self, now, win):
+        """The calls out still free in one window of the budget at `now`; None when the budget has no such window."""
+        with self.guard:
+            most = dict(self.budget).get(win)
+            if most is None:
+                return None
+            k = self.spent.get(win)
+            return most - (k[1] if k is not None and k[0] == now // win else 0)
+
+    def budget_out(self, now):
+        """True when a window of the budget is used up at `now`: no call goes out, whoever asks."""
+        return any(self._left(now, win) <= 0 for win, _ in self.budget)
+
+    def reserve(self, now, active_sites):
+        """The calls the sites with skiers still need until the UTC day's window is over, if they keep their skiers
+        all that time. The sites without skiers may not take the day's window below this, so they are the ones that
+        give way when the day is short of calls. The day's total is not changed by it: every call still goes through
+        `_may_fetch`. Not in the spec."""
+        return -(-active_sites * (DAY_MS - now % DAY_MS) // ACTIVE_DUE_MS)
+
     def _lock(self, site):
         with self.guard:
             return self.locks.setdefault(site, threading.Lock())
@@ -211,19 +243,28 @@ class Weather:
             self.failed[s.id] = now
             self.log('weather %s: %s' % (s.id, type(e).__name__))
             return None
-        self.failed.pop(s.id, None)
         text = json.dumps(body, ensure_ascii=False, separators=(',', ':'))
-        with self.st.tx() as db:
-            db.execute('INSERT OR REPLACE INTO weather_cache VALUES(?,?,?)', (s.id, now, text))
-            for h in history:
-                # a later fetch replaces the day's numbers (today's are a forecast until the day is over); an answer
-                # without the day's hours leaves the sky it already has
-                db.execute('INSERT INTO weather_day(site, day, code, tmin, tmax, snow_cm, wind_kmh, t, sky) '
-                           'VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(site, day) DO UPDATE SET code=excluded.code, '
-                           'tmin=excluded.tmin, tmax=excluded.tmax, snow_cm=excluded.snow_cm, '
-                           'wind_kmh=excluded.wind_kmh, t=excluded.t, sky=COALESCE(excluded.sky, weather_day.sky)',
-                           (s.id, h['date'], h['code'], h['tmin_c'], h['tmax_c'], h['snow_cm'], h['wind_kmh'], now,
-                            json.dumps(h['sky']) if h.get('sky') else None))
+        try:
+            with self.st.tx() as db:
+                db.execute('INSERT OR REPLACE INTO weather_cache VALUES(?,?,?)', (s.id, now, text))
+                for h in history:
+                    # a later fetch replaces the day's numbers (today's are a forecast until the day is over); an
+                    # answer without the day's hours leaves the sky it already has
+                    db.execute('INSERT INTO weather_day(site, day, code, tmin, tmax, snow_cm, wind_kmh, t, sky) '
+                               'VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(site, day) DO UPDATE SET code=excluded.code, '
+                               'tmin=excluded.tmin, tmax=excluded.tmax, snow_cm=excluded.snow_cm, '
+                               'wind_kmh=excluded.wind_kmh, t=excluded.t, '
+                               'sky=COALESCE(excluded.sky, weather_day.sky)',
+                               (s.id, h['date'], h['code'], h['tmin_c'], h['tmax_c'], h['snow_cm'], h['wind_kmh'],
+                                now, json.dumps(h['sky']) if h.get('sky') else None))
+        except Exception as e:                             # noqa: BLE001 - a full volume, a locked file
+            # The copy could not be kept, so for the server this fetch failed like one the service refused: the
+            # site waits like after any failure (not asked again every minute), the pass counts it and goes on or
+            # stops after PASS_FAILS, and nothing is raised into the refresh loop, whose alert must still run.
+            self.failed[s.id] = now
+            self.log('weather %s: store %s' % (s.id, type(e).__name__))
+            return None
+        self.failed.pop(s.id, None)
         return text
 
     # ------------------------------------------------------------------ the server's own refresh (spec 12)
@@ -252,16 +293,18 @@ class Weather:
             return 'ok' if self._pull(s, now) is not None else 'fail'
 
     def refresh(self):
-        """One pass, once a minute: the sites with skiers whose copy is 30 minutes old, then the sites without, the
-        oldest copy first, as many as their part of the budget gives this minute. Every call goes through the
+        """One pass, once a minute: the sites with skiers whose copy is nearly 30 minutes old (ACTIVE_DUE_MS), then
+        the sites without, the oldest copy first, as many as their part of the budget gives this minute and only
+        while the day's window keeps what the sites with skiers still need (`reserve`). Every call goes through the
         budget of `_may_fetch`, which phones share, so a pass can only use what is left. Returns {'active': calls
-        that brought a copy, 'idle': the same, 'failed', 'slow_ms'}."""
+        that brought a copy, 'idle': the same, 'failed', 'slow_ms', 'reserve'}."""
         now = self.st.clock()
         by_id = self.st.cat.by_id
         active = self.active_sites()
         age = {r[0]: r[1] for r in self.st.q('SELECT site, t FROM weather_cache')}
         # from the whole catalogue, not from the sites without skiers at this minute: one steady interval
-        out = {'active': 0, 'idle': 0, 'failed': 0, 'slow_ms': self.slow_ms(len(by_id))}
+        out = {'active': 0, 'idle': 0, 'failed': 0, 'slow_ms': self.slow_ms(len(by_id)),
+               'reserve': self.reserve(now, len(active))}
         if out['slow_ms'] != SLOW_MS and out['slow_ms'] != self.slow_said:
             self.slow_said = out['slow_ms']
             self.log('weather: %d sites every 3 hours do not fit %d calls a day: every %.1f hours instead'
@@ -282,9 +325,9 @@ class Weather:
             return left > 0 and out['failed'] < PASS_FAILS
 
         for sid in sorted(active, key=lambda x: (age.get(x, 0), x)):
-            if sid in age and now - age[sid] < FRESH_MS:
+            if sid in age and now - age[sid] < ACTIVE_DUE_MS:
                 continue
-            if not go(sid, 'active', FRESH_MS, FAIL_WAIT_MS):
+            if not go(sid, 'active', ACTIVE_DUE_MS, FAIL_WAIT_MS):
                 return out
         if self.idle_spent[0] != now // DAY_MS:
             self.idle_spent = [now // DAY_MS, 0]
@@ -295,6 +338,12 @@ class Weather:
         n0 = self.idle_spent[1]
         for _, sid in due:
             if self.idle_spent[1] - n0 >= per_pass or self.idle_spent[1] >= self.idle_day_calls:
+                break
+            # the sites without skiers give way first: they start at 00:00 UTC, before anybody skis, and without
+            # this they could leave the day's window too short for the sites with skiers and for phones, which
+            # would then get no weather until the next UTC day
+            day_left = self._left(now, DAY_MS)
+            if day_left is not None and day_left <= out['reserve']:
                 break
             if not go(sid, 'idle', out['slow_ms'], IDLE_FAIL_WAIT_MS):
                 break
@@ -313,9 +362,13 @@ class Weather:
         last = max(active) if active else max(age.values()) if age else self.started
         gone = now - last
         state = 'ok' if gone < HEALTH_OK_MS else 'slow' if gone < HEALTH_FAULT_MS else 'fault'
+        notes = [] if with_skiers else [HE_NO_ACTIVE]
+        budget = state != 'ok' and self.budget_out(now)
+        if budget:
+            notes.append(HE_BUDGET)
         return {'key': 'weather', 'name': HE_METRIC, 'state': state, 'label': HE_STATE[state], 'last': last,
                 'since': last + HEALTH_FAULT_MS if state == 'fault' else None,
-                'note': '' if with_skiers else HE_NO_ACTIVE}
+                'note': ' · '.join(notes), 'budget': budget}
 
     def watch(self):
         """The alert, once a minute after `refresh`: "תקלה" for 5 minutes without a break sends one message, and
@@ -331,9 +384,10 @@ class Weather:
             return False
         self.alerted = now
         hours = (now - h['last']) / 3_600_000
-        self.log('weather alert: no fetch for %.1f hours' % hours)
+        self.log('weather alert: no fetch for %.1f hours%s' % (hours, ' (budget used up)' if h['budget'] else ''))
         if self.notify:
-            self.notify('Ski-In: תקלה במזג האוויר', 'ההבאה המוצלחת האחרונה של מזג האוויר הייתה לפני %.1f שעות.' % hours)
+            self.notify('Ski-In: תקלה במזג האוויר', 'ההבאה המוצלחת האחרונה של מזג האוויר הייתה לפני %.1f שעות.' % hours
+                        + (HE_BUDGET_MAIL if h['budget'] else ''))
         return True
 
     def admin(self, live):

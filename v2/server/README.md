@@ -51,7 +51,10 @@ JSON both ways. An account call carries `Authorization: Bearer <token>`. A refus
 **Dormant accounts** (spec 12, the account row; spec 10: 24 months). Once a UTC day, as a step of the minute sweep
 (`App.daily`), an account without any call for 24 calendar months that has no backup, is in no group and has no
 points is deleted, with everything `DELETE /v1/me` deletes (one function, `App.delete_account`). An account with a
-backup, a group or points stays with all its data. The recovery phone number and the partner registration are not
+backup, a group or points stays with all its data. The pass holds the store's lock over its last look at an account
+and the deletion, and `Store.account_of` takes the same lock: a call that came first keeps the account, one that
+comes after gets 401. A backup part for an account that is gone is refused (401) in the write's own transaction.
+The recovery phone number and the partner registration are not
 built; when they are, they must keep an account too (`Store.dormant_accounts`).
 
 **Deleted means gone from the files** (spec 12, "מחיקה": within 30 days, "כולל מעותקי גיבוי של השרת"). The
@@ -511,12 +514,18 @@ from the catalogue, so no weather service ever sees a phone or its position. An 
 after a failed fetch the service is asked again for that site only a minute later (the last copy, or 503, meanwhile).
 
 **The server refreshes by itself** (`Weather.refresh`, one pass a minute in a thread of its own): a site with skiers
-(a presence beacon in the last 10 minutes) when its copy is 30 minutes old, the rest the oldest copy first. Every
+(a presence beacon in the last 10 minutes) when its copy is 28 minutes old (2 minutes early, `ACTIVE_EARLY_MS`, so
+a slow pass or a queue never leaves it older than the 31 minutes of spec 12's check; a phone's own call still fetches
+at 30), the rest the oldest copy first. The passes start a minute apart whatever one took (`web.tick_wait`), and the
+alert runs also when the refresh raised (`web.weather_pass`). Every
 call out, a phone's or the server's, is taken from one budget: 60 a minute, 600 an hour, 5,000 a UTC day; over it
 nothing goes out. All 3,452 sites every 3 hours would be 27,616 calls a day, so the interval of a site without
 skiers is stretched to what fits 3,500 calls a day (`IDLE_DAY_CALLS`): 23.7 hours with today's catalogue
-(`Weather.slow_ms`; logged once). The other 1,500 are for sites with skiers (48 a day each when busy all day) and
-for phones. Each fetch brings the 2 days before today too, so the daily history has a closed row for every day as
+(`Weather.slow_ms`; logged once). The other 1,500 are for sites with skiers (52 a day each when busy all day) and
+for phones. The 3,500 are a ceiling: a site without skiers is not fetched while the day's window has no more left
+than the sites with skiers now still need until 00:00 UTC (`Weather.reserve`: one call per 28 minutes each), so when
+a day is short of calls the sites without skiers give way first (one not fetched for 48 hours loses a day of its
+history), and the total stays inside the 5,000. Each fetch brings the 2 days before today too, so the daily history has a closed row for every day as
 long as a site is fetched once in 48 hours. A pass makes at most 30 calls and stops after 3 failures; a site without
 skiers that failed is tried again after 30 minutes.
 
@@ -564,7 +573,9 @@ speeds, and the points come in a new random order on every refresh.
 weather service; dimmed when older than 3 hours) and `health: [{key: "weather", name, state (ok, slow, fault), label,
 last, since, note}]`: the time of the last fetch that worked for a site with skiers (for any site when none has
 skiers): under an hour "תקין", under 3 hours "איטי", over them "תקלה" and the red bar "תקלה: מזג אוויר מאז HH:MM".
-A fault that lasts 5 minutes sends one mail (when mail is set up), and not more than one an hour.
+A fault that lasts 5 minutes sends one mail (when mail is set up), and not more than one an hour. When the line is
+not "תקין" and the server's own budget of calls out is used up, `note` says so ("מכסת הקריאות היוצאות נוצלה",
+`budget: true`) and so does the mail: the cause is then our budget, not the weather service.
 
 ## Not built yet
 

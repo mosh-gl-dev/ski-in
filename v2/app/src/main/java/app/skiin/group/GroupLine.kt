@@ -55,6 +55,20 @@ object GroupLine {
         }
     }
 
+    /**
+     * "מחק הכול" (the account's wipe): the line of the erased account closes now and nobody holds it any more, so
+     * it is not read on, and not opened again, with what is being deleted. The next screen that holds it opens a
+     * new one. Safe on any thread.
+     */
+    @Synchronized
+    fun stop() {
+        closing?.cancel()
+        closing = null
+        job?.cancel()
+        job = null
+        holders.clear()
+    }
+
     /** A new group (made or joined here): the line starts again at once instead of after the 15 s wait for a group. */
     @Synchronized
     fun restart(ctx: Context) {

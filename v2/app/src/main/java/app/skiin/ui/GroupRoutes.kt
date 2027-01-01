@@ -91,7 +91,7 @@ fun GroupRoute(state: ShellState) {
             needName = { what, then ->
                 if (!NameFirst.needed(ui.myName)) then() else {
                     nameFor = what.key
-                    state.go(Dest.Avatar(nameFirst = true))
+                    state.go(Dest.Avatar(nameFirst = true, nameNeeded = true))
                 }
             },
             create = { name -> run { GroupRepo.create(context, name); GroupLine.restart(context) } },

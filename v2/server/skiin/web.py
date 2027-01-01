@@ -129,9 +129,12 @@ class App:
     def delete_account(self, aid):
         """Everything "מחק הכול" deletes (spec 11, spec 12 "מחיקה"). One place, so an account deleted for being
         dormant loses exactly what one deleted by its user does."""
-        self.tok.forget_account(aid)
-        self.mydata.forget(aid)                        # the backup of ski days goes with the account (spec 12)
-        g = self.st.delete_account(aid)
+        # one step under the store's lock (an RLock): no write of the account (a backup part, see MyData.put) can
+        # land between the backup's deletion and the account row's, and stay behind under a dead id
+        with self.st.lock:
+            self.tok.forget_account(aid)
+            self.mydata.forget(aid)                    # the backup of ski days goes with the account (spec 12)
+            g = self.st.delete_account(aid)
         if g:
             self._group_changed(g, gone=aid)
 
@@ -145,10 +148,14 @@ class App:
         self.daily_day = day
         n = 0
         for aid in self.st.dormant_accounts():
-            # looked at again one by one: a call of the account may have come in since the list was made
-            if self.mydata.has_backup(aid) or not self.st.dormant_accounts(only=aid):
-                continue
-            self.delete_account(aid)
+            # looked at again one by one: a call of the account may have come in since the list was made. The
+            # store's lock is held over the look and the deletion, and Store.account_of takes it too: a call that
+            # came first is seen here and the account stays, one that comes after finds no account (401). Without
+            # it a call could get the id in between and store a backup under an account that is gone.
+            with self.st.lock:
+                if self.mydata.has_backup(aid) or not self.st.dormant_accounts(only=aid):
+                    continue
+                self.delete_account(aid)
             n += 1
         if n:
             self.log('dormant accounts deleted: %d' % n)       # the number only, never an id
@@ -566,6 +573,31 @@ class _Server(ThreadingHTTPServer):
         self.app.log('%s server: %s' % (time.strftime('%Y-%m-%d %H:00', time.gmtime()), sys.exc_info()[0].__name__))
 
 
+WEATHER_TICK_S = 60         # spec 12: the weather refresh and its alert look once a minute
+
+
+def weather_pass(app):
+    """One minute of the weather thread: the refresh, then the alert. Each in its own try: the alert only reads,
+    so it must run (and its mail go out) exactly when the refresh cannot work, for example when the volume is full
+    and every write of a copy raises."""
+    try:
+        app.weather.refresh()
+    except Exception as e:                                     # noqa: BLE001 - keep the loop alive
+        app.log('weather refresh: %s' % type(e).__name__)
+    try:
+        app.weather.watch()
+    except Exception as e:                                     # noqa: BLE001 - keep the loop alive
+        app.log('weather watch: %s' % type(e).__name__)
+
+
+def tick_wait(took_s, tick_s=WEATHER_TICK_S):
+    """The sleep until the next pass, so passes start a minute apart whatever a pass took (a slow weather service
+    makes one take minutes): sleeping a full minute after each would make the period a minute plus the pass, and
+    the alert of spec 12 ("אחרי 3 שעות ו-6 דקות") late by the sum. A pass longer than the tick starts the next at
+    once, after a second's breath."""
+    return max(1.0, tick_s - took_s)
+
+
 def serve(app, host, port):
     srv = _Server((host, port), make_handler(app))
     srv.app = app
@@ -584,15 +616,15 @@ def serve(app, host, port):
     def weather_loop():
         # the server's own weather refresh (spec 12) and its alert. A thread of its own: a slow weather service must
         # not hold back the minute sweep (the live points' midnight). Off unless `auto` is set (server.py sets it)
+        took = 0.0
         while True:
-            time.sleep(60)
+            time.sleep(tick_wait(took))
+            took = 0.0
             if not app.weather.auto:
                 continue
-            try:
-                app.weather.refresh()
-                app.weather.watch()
-            except Exception as e:                             # noqa: BLE001 - keep the loop alive
-                app.log('weather refresh: %s' % type(e).__name__)
+            t0 = time.monotonic()
+            weather_pass(app)
+            took = time.monotonic() - t0
 
     threading.Thread(target=sweeper, daemon=True).start()
     threading.Thread(target=weather_loop, daemon=True).start()

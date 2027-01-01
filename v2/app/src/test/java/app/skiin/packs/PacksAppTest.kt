@@ -1,6 +1,7 @@
 package app.skiin.packs
 
 import app.skiin.core.Rules
+import app.skiin.core.packs.CatalogCountry
 import app.skiin.core.packs.PackNet
 import app.skiin.core.packs.QueueItem
 import app.skiin.core.packs.QueueState
@@ -26,6 +27,17 @@ class PacksAppTest {
         assertEquals(listOf(Dest.Tabs), Boot.start(true, step, true))
         // never past the privacy step without its consent
         assertEquals(listOf(Dest.Welcome, Dest.Privacy), Boot.start(false, step, false))
+    }
+
+    @Test
+    fun aMarkedCountryThatLeftTheListIsNeitherSavedNorDownloaded() {
+        val server = listOf(CatalogCountry(cc = "FR", sites = 300, bytes = 90_000_000L), CatalogCountry(cc = "AT", sites = 250, bytes = 70_000_000L))
+        // "XK" was marked from the catalogue of the APK; the server's index came without it
+        assertEquals(listOf("FR"), MainChoice.picked(listOf("XK", "FR"), server))
+        assertEquals(emptyList<String>(), MainChoice.picked(listOf("XK"), server))
+        assertEquals(listOf("AT", "FR"), MainChoice.picked(listOf("AT", "FR"), server))
+        // no list at all: the saved choice is not wiped by "שמור בלי להוריד"
+        assertEquals(listOf("XK", "FR"), MainChoice.picked(listOf("XK", "FR"), emptyList()))
     }
 
     @Test

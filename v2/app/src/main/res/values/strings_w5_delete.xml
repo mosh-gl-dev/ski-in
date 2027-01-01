@@ -13,7 +13,9 @@
     <string name="hdel_trip">מחק את החופשה</string>
     <string name="hdel_trip_title">למחוק את החופשה?</string>
     <!-- %1$s: "3 ימי גלישה" or "יום גלישה אחד"; %2$s: the dates, "15–17 בדצמבר 2026" -->
-    <string name="hdel_trip_text">יימחקו מהטלפון %1$s, %2$s: ההקלטות, צירי הזמן והמספרים. הסטטיסטיקות והשיאים יחושבו מחדש בלי החופשה.</string>
+    <!-- the recordings of the days without a descent between the first and the last ski day go as well (they are
+         shown on no screen, so nothing else could delete them); the travel days before and after the holiday stay -->
+    <string name="hdel_trip_text">יימחקו מהטלפון %1$s, %2$s: ההקלטות, צירי הזמן והמספרים. יימחקו גם ההקלטות של ימים בלי גלישה שבין יום הגלישה הראשון לאחרון. ההקלטות של ימי הנסיעה שלפני החופשה ואחריה נשארות. הסטטיסטיקות והשיאים יחושבו מחדש בלי החופשה.</string>
 
     <!-- under both questions -->
     <string name="hdel_backup">אם יש גיבוי, המחיקה תגיע גם אליו, והימים לא יחזרו בשחזור. אי אפשר לבטל את המחיקה.</string>

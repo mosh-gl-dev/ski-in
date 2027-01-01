@@ -1,7 +1,9 @@
 package app.skiin.group
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class GroupLogicTest {
@@ -47,6 +49,45 @@ class GroupLogicTest {
         assertEquals("טלפון", GroupUi.nameAfter("שרת", "טלפון", waiting = true))     // my save is still on its way
         assertEquals("שרת", GroupUi.nameAfter("שרת", "", waiting = true))           // a figure waits, no name was given
         assertEquals("", GroupUi.nameAfter("", "", waiting = true))
+    }
+
+    // ---- "מחק הכול": nothing of the erased person stays in the group's state or comes back into it
+
+    @Test
+    fun afterTheWipeTheErasedNameIsNotInTheGroupsState() {
+        try {
+            GroupRepo.nameIs("דנה")
+            assertEquals("דנה", GroupRepo.state.value.myName)
+            GroupRepo.reset()
+            // as a phone that never had a name: the name question is asked, and no name is there to hand to a new account
+            assertEquals(GroupUi(), GroupRepo.state.value)
+            assertTrue(NameFirst.needed(GroupRepo.state.value.myName))
+            assertEquals(NoNameStep.ASK, NameFirst.onNoName(GroupRepo.state.value.myName, pushed = false))
+        } finally {
+            GroupRepo.reset()
+        }
+    }
+
+    @Test
+    fun anAnswerOnItsWayDuringTheWipeIsDropped() {
+        try {
+            // a call that started before the wipe and comes back after it (GET /v1/me of the erased account)
+            val before = GroupRepo.mark()
+            GroupRepo.reset()
+            var written = false
+            GroupRepo.since(before) {
+                written = true
+                GroupRepo.nameIs("דנה")
+            }
+            assertFalse(written)
+            assertEquals("", GroupRepo.state.value.myName)
+            // a call made after the wipe (the new account's) is written as always
+            val after = GroupRepo.mark()
+            GroupRepo.since(after) { GroupRepo.nameIs("יואב") }
+            assertEquals("יואב", GroupRepo.state.value.myName)
+        } finally {
+            GroupRepo.reset()
+        }
     }
 
     private fun feed(tr: Trend, rate: Double, speed: Float) {

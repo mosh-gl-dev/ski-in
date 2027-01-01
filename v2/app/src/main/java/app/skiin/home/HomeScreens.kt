@@ -122,7 +122,7 @@ private fun LastHolidayCard(h: LastHoliday, onClick: () -> Unit) {
             Figure(h.days.toString(), stringResource(R.string.holiday_days), Modifier.weight(1f), size = 22f)
             // in the chosen units ("יחידות", spec 11): whole kilometres, or whole miles
             val units = rememberUnitText()
-            val km = Units.km(h.skiM, units.sys)
+            val km = Units.total(h.skiM, units.sys)
             Figure(km.number, units.word(km.unit), Modifier.weight(1f), size = 22f)
             Figure(h.runs.toString(), stringResource(R.string.holiday_runs), Modifier.weight(1f), size = 22f)
         }

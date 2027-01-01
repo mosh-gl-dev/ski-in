@@ -15,6 +15,8 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -75,6 +77,9 @@ object Boot {
         lastInResortMs > 0 && nowMs - lastInResortMs < Rules.RECENT_RESORT_MS
 }
 
+/** The names of the stack's screens whose state the shell keeps ([EntryKeys]), saved as a plain list. */
+private val seenSaver = Saver<HashSet<String>, ArrayList<String>>(save = { ArrayList(it) }, restore = { HashSet(it) })
+
 /** The screens of the first run: while one of them is on top the recording is not told that the app is open. */
 private val firstRun = setOf(Dest.Welcome, Dest.Privacy, Dest.Permissions, Dest.MainCountries(firstRun = true))
 
@@ -105,7 +110,10 @@ fun AppShell(state: ShellState, prefs: Prefs) {
     val soon: (Int) -> () -> Unit = { title -> { state.go(Dest.Soon(title)) } }
     // every screen of the stack keeps its scroll position while another covers it, and loses it when it is closed
     val holder = rememberSaveableStateHolder()
-    val seen = remember { HashSet<String>() }
+    // The names are saved with the holder's own state: the stack dies with the process while the holder's entries are
+    // restored, so without the names nothing would ever remove them, and a screen opened much later at the same
+    // depth would get the old one's state (an action it had cut for a name, going on by itself).
+    val seen = rememberSaveable(saver = seenSaver) { HashSet<String>() }
     val key = EntryKeys.of(state.depth, state.top)
     SideEffect {
         for (gone in EntryKeys.dead(seen, key)) {
@@ -171,12 +179,13 @@ fun AppShell(state: ShellState, prefs: Prefs) {
             is Dest.Planner -> PlannerRoute(dest.site, plannerExits(state))
             is Dest.AddInfo -> AddInfoRoute(state, dest.site, dest.kind)
             Dest.MyItems -> app.skiin.community.MyItemsRoute(state)
-            is Dest.Avatar -> AvatarRoute(dest.nameFirst) { state.back() }
+            is Dest.Avatar -> AvatarRoute(nameFirst = dest.nameFirst, nameNeeded = dest.nameNeeded, done = { state.back() })
             Dest.Units -> app.skiin.settings.UnitsRoute { state.back() }
             Dest.About -> app.skiin.settings.AboutScreen({ state.back() }, { state.go(Dest.Licences) })
             Dest.Licences -> app.skiin.settings.LicencesScreen { state.back() }
             Dest.Terms -> app.skiin.settings.TermsScreen { state.back() }
             Dest.Account -> app.skiin.account.AccountRoute(
+                // on the name field, and no more: no action waits for a name here, a figure alone may be saved
                 onBack = { state.back() }, onAvatar = { state.go(Dest.Avatar(nameFirst = true)) },
                 onSoon = { state.go(Dest.Soon(it)) }, onDelete = { state.go(Dest.AccountDelete) },
             )

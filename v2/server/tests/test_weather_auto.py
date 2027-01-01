@@ -6,6 +6,7 @@ live view and raises the alert after 3 hours without a fetch. The fetcher and th
 """
 import json
 import os
+import sqlite3
 import sys
 import unittest
 import urllib.parse
@@ -18,6 +19,7 @@ from test_weather import Fake, answer  # noqa: E402
 from skiin import admin as admin_mod  # noqa: E402
 from skiin import alert as alert_mod  # noqa: E402
 from skiin import weather as wx  # noqa: E402
+from skiin import web as web_mod  # noqa: E402
 
 ISCHGL = ts.ISCHGL
 MIN, HOUR = 60_000, 3_600_000
@@ -74,7 +76,7 @@ class Auto(ts.Base):
             w.refresh()
             self.assertLessEqual(self.clock.t - self.copy_t(), 31 * MIN, minute)
             self.clock.t += MIN
-        self.assertEqual(len(self.fake.urls), 7)           # at 0, 30, ... 180 minutes: never more often
+        self.assertEqual(len(self.fake.urls), 7)           # at 0, 28, ... 168 minutes: never more often
         self.assertEqual({urllib.parse.parse_qs(urllib.parse.urlsplit(u).query)['latitude'][0]
                           for u in self.fake.urls}, {'%.4f' % self.lat})
 
@@ -271,6 +273,182 @@ class Auto(ts.Base):
 
     def test_c_off_unless_the_server_turns_it_on(self):
         self.assertFalse(self.app.weather.auto)            # build() alone never refreshes: no test calls out
+
+    # ------------------------------------------------------------------ review wave 45
+
+    def skiers(self, sites):
+        self.app.st.q('DELETE FROM presence')
+        for sid in sites:
+            self.app.st.presence(sid, 'auto-test-pid')
+
+    def test_d_passes_that_are_not_a_minute_apart(self):
+        """Spec 12's 31 minutes also when a pass is slow and the passes are 110 s apart: a copy that is just under
+        30 minutes old at one pass must not wait for the next one."""
+        w = self.app.weather
+        w.idle_day_calls = 0
+        step, t_end = 110_000, self.clock.t + 3 * HOUR
+        while self.clock.t <= t_end:
+            self.skier()
+            if self.copy_t() is not None:                  # what a check sees just before the pass
+                self.assertLessEqual(self.clock.t - self.copy_t(), 31 * MIN)
+            w.refresh()
+            self.assertLessEqual(self.clock.t - self.copy_t(), 31 * MIN)
+            self.clock.t += step
+        self.assertLess(wx.ACTIVE_DUE_MS, wx.FRESH_MS)
+        self.assertLessEqual(len(self.fake.urls), 3 * HOUR // wx.ACTIVE_DUE_MS + 1)    # and not more often than that
+
+    def test_e_the_tick_does_not_add_the_pass_to_the_minute(self):
+        self.assertEqual(web_mod.tick_wait(0.0), 60)
+        self.assertEqual(web_mod.tick_wait(12.5), 47.5)
+        self.assertEqual(web_mod.tick_wait(300.0), 1.0)    # a pass longer than the minute: the next one at once
+
+    def test_f_the_alert_runs_when_the_refresh_raises(self):
+        app, w = self.app, self.app.weather
+        lines, seen = [], []
+        keep = (app.log, w.refresh, w.watch)
+
+        def back():
+            app.log = keep[0]
+            del w.refresh, w.watch                         # the instance's fakes go: the class's methods are back
+
+        def boom():
+            raise sqlite3.OperationalError('database or disk is full')
+
+        self.addCleanup(back)
+        app.log = lines.append
+        w.refresh = boom
+        w.watch = lambda: seen.append('watch')
+        web_mod.weather_pass(app)
+        self.assertEqual(seen, ['watch'])
+        self.assertEqual(lines, ['weather refresh: OperationalError'])
+
+    def test_g_a_copy_that_cannot_be_stored(self):
+        """The volume is full: every write of a copy raises. The pass does not raise, the site waits like after a
+        failed fetch, and after 3 hours the mail goes out (spec 12: a fault for 5 minutes sends one message)."""
+        app, w, st = self.app, self.app.weather, self.app.st
+        w.idle_day_calls = 0
+        self.skier()
+        w.refresh()
+        t_ok = self.clock.t
+        lines = []
+        keep = (app.log, w.log)
+
+        def full():
+            raise sqlite3.OperationalError('database or disk is full')
+
+        def back():
+            app.log, w.log = keep
+            st.__dict__.pop('tx', None)
+
+        self.addCleanup(back)
+        app.log = w.log = lines.append
+        st.tx = full
+        self.clock.t = t_ok + 30 * MIN
+        self.skier()
+        n0 = len(self.fake.urls)
+        out = w.refresh()                                  # not raised
+        self.assertEqual((out['active'], out['failed']), (0, 1))
+        self.assertEqual(w.failed.get(ISCHGL), self.clock.t)
+        self.assertEqual(self.copy_t(), t_ok)              # the copy that was kept stays
+        self.assertEqual(lines, ['weather %s: store OperationalError' % ISCHGL])
+        w.refresh()                                        # the same minute: the site waits, no second call out
+        self.assertEqual(len(self.fake.urls), n0 + 1)
+        s, b = self.call('GET', '/v1/sites/%s/weather' % ISCHGL)
+        self.assertEqual((s, b['stale'], b['t']), (200, True, t_ok))
+        for minutes in range(181, 188):
+            self.clock.t = t_ok + minutes * MIN
+            self.skier()
+            web_mod.weather_pass(app)
+        self.assertEqual(len(self.sent), 1)
+        self.assertFalse([x for x in lines if x.startswith('weather refresh')])
+        # the lock of the store is free again after each failed write
+        del st.tx
+        self.clock.t += MIN
+        self.skier()
+        self.assertEqual(w.refresh()['active'], 1)
+
+    def test_h_a_failed_begin_frees_the_lock(self):
+        st = self.app.st
+        st.db.execute('BEGIN')
+        try:
+            with self.assertRaises(sqlite3.OperationalError):
+                with st.tx():                              # a transaction inside a transaction: BEGIN fails
+                    pass
+        finally:
+            st.db.execute('ROLLBACK')
+        self.assertFalse(st.lock._is_owned())
+
+    def test_i_sites_without_skiers_give_way(self):
+        """A day short of calls: the sites with skiers keep their 31 minutes to the end of the UTC day, the total
+        stays inside the day's budget, and the sites without skiers get only what is over."""
+        w = self.app.weather
+        day_calls = 100
+        w.budget = ((wx.DAY_MS, day_calls),)
+        three = sorted(self.app.st.cat.by_id)[:3]
+        self.clock.t = (self.t0 // wx.DAY_MS + 1) * wx.DAY_MS + 12 * HOUR      # noon of a UTC day
+        start = self.clock.t
+        idle = 0
+        for minute in range(12 * 60):
+            if minute % 5 == 0:
+                self.skiers(three)
+            out = w.refresh()
+            idle += out['idle']
+            for sid in three:
+                self.assertLessEqual(self.clock.t - self.copy_t(sid), 31 * MIN, (minute, sid))
+            self.clock.t += MIN
+        self.assertLessEqual(len(self.fake.urls), day_calls)                   # never over the day's budget
+        need = 3 * (12 * HOUR // wx.ACTIVE_DUE_MS + 1)                         # what the 3 sites took
+        self.assertEqual(len(self.fake.urls) - idle, need)
+        self.assertGreater(idle, 0)                                            # what is over is used
+        self.assertLessEqual(idle, day_calls - need)
+        self.assertEqual(self.clock.t, start + 12 * HOUR)
+        # the reserve is what the sites with skiers need to the day's end, and nothing when nobody skis
+        self.assertEqual(w.reserve(start, 0), 0)
+        self.assertEqual(w.reserve(start, 3), -(-3 * 12 * HOUR // wx.ACTIVE_DUE_MS))
+        self.assertGreaterEqual(w.reserve(start, 3), need)
+
+    def test_j_no_day_window_no_reserve(self):
+        w = self.app.weather
+        w.budget = ((MIN, 50), (HOUR, 500))                # a budget without a day's window: nothing is held back
+        self.skier()
+        out = w.refresh()
+        self.assertEqual(out['active'], 1)
+        self.assertGreater(out['idle'], 0)
+
+    def test_k_the_alert_names_a_used_up_budget(self):
+        """The server's own budget is used up: the line is still "תקלה" and the mail still goes out (the weather did
+        stop), and both say that the cause is the budget."""
+        w = self.app.weather
+        w.idle_day_calls = 0
+        w.budget = ((wx.DAY_MS, 1),)
+        self.clock.t = (self.t0 // wx.DAY_MS + 1) * wx.DAY_MS + HOUR
+        self.skier()
+        w.refresh()
+        t_ok = self.clock.t
+        h = w.health()
+        self.assertEqual((h['state'], h['note'], h['budget']), ('ok', '', False))     # used up, but nothing is wrong yet
+        for minutes in range(181, 187):
+            self.clock.t = t_ok + minutes * MIN
+            self.skier()
+            self.assertEqual(w.refresh()['active'], 0)
+            w.watch()
+        h = w.health()
+        self.assertEqual((h['state'], h['note'], h['budget']), ('fault', wx.HE_BUDGET, True))
+        self.assertEqual(len(self.fake.urls), 1)
+        self.assertEqual(len(self.sent), 1)
+        self.assertIn(wx.HE_BUDGET_MAIL.strip(), self.sent[0][1])
+        # a service that is down, with calls left: no word about the budget
+        w.budget = wx.BUDGET
+        w.spent.clear()
+        self.fake.fail = True
+        w.alerted = None
+        self.clock.t += MIN
+        self.skier()
+        w.refresh()
+        self.assertTrue(w.watch())
+        h = w.health()
+        self.assertEqual((h['state'], h['note'], h['budget']), ('fault', '', False))
+        self.assertNotIn(wx.HE_BUDGET_MAIL.strip(), self.sent[1][1])
 
 
 class FakeSmtp:

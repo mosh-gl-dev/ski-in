@@ -267,8 +267,9 @@ fun TripRoute(state: ShellState, id: String) {
     val scope = rememberCoroutineScope()
     val rec by RecState.status.collectAsStateWithLifecycle()
     var deleteFailed by remember { mutableStateOf(false) }
-    // a holiday that holds the day being recorded is not deleted: the recording still writes that day's file
-    val blocked = trip != null && DeletedDays.blocked(trip.days.map { it.date }, rec.running, LocalDate.now())
+    // a holiday that holds the day being recorded is not deleted: the recording still writes that day's file. Asked
+    // of every day from its first to its last ski day, as the recordings of all of them go (DeleteRules.tripDates).
+    val blocked = trip != null && DeletedDays.blocked(DeleteRules.tripSpan(trip.days.map { it.date }), rec.running, LocalDate.now())
     val travelWords = rememberTravelWords()
     // The recordings around the holiday and the places asset are read off the main thread, once for the holiday
     // as it is now (a day read again every half minute while recording does not start it anew). Until it is ready,
@@ -293,9 +294,14 @@ fun TripRoute(state: ShellState, id: String) {
             day = { state.go(Dest.DayLine(it.date.toString())) },
             retry = { store.refresh() },
             delete = { t ->
-                // spec 10, rule 13: every ski day of the holiday goes from the phone at once; files, so off this thread
+                // spec 10, rule 13: every ski day of the holiday goes from the phone at once, and with them the
+                // recordings of the days without a descent between its first and its last ski day, which no screen
+                // shows and nothing else could delete; the question says so. Files, so off this thread.
                 scope.launch {
-                    val out = withContext(Dispatchers.IO) { DayDelete.delete(context, t.days.map { it.date }) }
+                    val out = withContext(Dispatchers.IO) {
+                        val recorded = RecFiles(RecordingService.recDir(context)).dates()
+                        DayDelete.delete(context, DeleteRules.tripDates(t.days.map { it.date }, recorded))
+                    }
                     // back to where the page was opened from: the list of holidays no longer holds it
                     if (out != DayDelete.Outcome.Done) deleteFailed = true
                     if (out == DayDelete.Outcome.Done) state.back()

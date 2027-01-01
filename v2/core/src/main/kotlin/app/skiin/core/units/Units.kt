@@ -43,6 +43,12 @@ object UnitRules {
     /** Not in the spec: a short distance that is shown in metres on a metric screen is shown with this many decimals of a mile. */
     const val SHORT_MI_DECIMALS = 1
 
+    /**
+     * Not in the spec: a total that is always in miles (see [Units.total]) gets digits after the point, up to this
+     * many, only while it would otherwise be written as zero ("0.4 מייל" and "0.03 מייל" instead of "0 מייל").
+     */
+    const val TOTAL_MAX_DECIMALS = 2
+
     /** Spec 05, "350 מ׳ ממך": a straight-line distance to a friend is in metres below this, and in km from it up. */
     const val AWAY_KM_FROM_M = 1000.0
 
@@ -65,13 +71,43 @@ object Units {
     /**
      * A distance that a metric screen shows in km with [decimals] digits ("122 ק״מ", "4.3 ק״מ"). Imperial: miles with
      * the same digits from [UnitRules.MILES_FROM] up, feet rounded to [UnitRules.SHORT_FT_STEP] below.
+     *
+     * Two cases rule 15 does not speak of. Nothing at all is "0" in miles, as metric writes "0 ק״מ": it is no short
+     * distance, and in feet it stood beside sibling figures in miles. And a distance that whole miles would write as
+     * "0" (0.2 to 0.5 mile) stays in feet ("1,950 רגל"), so that a longer distance is never written smaller than a
+     * shorter one. Only here: [meters] and [away] keep "0 רגל" for a friend who stands beside you.
+     *
+     * A total beside other totals (a holiday, a season, a day, a colour of the grade split) uses [total] instead.
      */
     fun km(m: Double, sys: UnitSystem, decimals: Int = 0): Shown {
         val v = clean(m)
         return when (sys) {
             UnitSystem.Metric -> Shown(fixed(v / 1000.0, decimals), UnitName.Km)
-            UnitSystem.Imperial -> imperialDistance(v, decimals)
+            UnitSystem.Imperial -> when {
+                v <= 0.0 -> Shown(fixed(0.0, decimals), UnitName.Mi)
+                decimals <= 0 && isZero(fixed(v / UnitRules.M_PER_MI, decimals)) -> feet(v)
+                else -> imperialDistance(v, decimals)
+            }
         }
+    }
+
+    /**
+     * A total that stands in a tile or a row beside other totals (a holiday, a season, a day, the colours of the
+     * grade split): it keeps the unit of its tile, so imperial is always miles and never feet. Metric is [km] exactly.
+     *
+     * Rule 15 puts a distance under 0.2 mile in feet; a total is not such a "short distance" but a sum whose tile and
+     * whose siblings are in miles ("הכי הרבה מיילים ביום"), so it stays in miles. Nothing is "0". A total that
+     * [decimals] digits would write as zero gets one more digit at a time, up to [UnitRules.TOTAL_MAX_DECIMALS]
+     * ("0.4", "0.03"), so a real distance is not shown as none; below that (about 8 m) it is written as zero.
+     */
+    fun total(m: Double, sys: UnitSystem, decimals: Int = 0): Shown {
+        val v = clean(m)
+        if (sys == UnitSystem.Metric) return Shown(fixed(v / 1000.0, decimals), UnitName.Km)
+        val mi = v / UnitRules.M_PER_MI
+        var d = maxOf(decimals, 0)
+        while (d < UnitRules.TOTAL_MAX_DECIMALS && isZero(fixed(mi, d))) d++
+        // still nothing at the finest digits: the plain zero of the asked digits, not "0.00"
+        return Shown(if (isZero(fixed(mi, d))) fixed(0.0, decimals) else fixed(mi, d), UnitName.Mi)
     }
 
     /**
@@ -128,9 +164,14 @@ object Units {
 
     private fun imperialDistance(m: Double, decimals: Int): Shown {
         val mi = m / UnitRules.M_PER_MI
-        return if (mi >= UnitRules.MILES_FROM) Shown(fixed(mi, decimals), UnitName.Mi)
-        else Shown(grouped(step(m / UnitRules.M_PER_FT, UnitRules.SHORT_FT_STEP)), UnitName.Ft)
+        return if (mi >= UnitRules.MILES_FROM) Shown(fixed(mi, decimals), UnitName.Mi) else feet(m)
     }
+
+    /** Rule 15's short distance: feet rounded to [UnitRules.SHORT_FT_STEP]. */
+    private fun feet(m: Double) = Shown(grouped(step(m / UnitRules.M_PER_FT, UnitRules.SHORT_FT_STEP)), UnitName.Ft)
+
+    /** Whether a formatted number is written as zero ("0", "0.0", "0.00"). */
+    private fun isZero(number: String) = number.all { it == '0' || it == '.' }
 
     private fun clean(v: Double) = if (v.isFinite() && v > 0) v else 0.0
 

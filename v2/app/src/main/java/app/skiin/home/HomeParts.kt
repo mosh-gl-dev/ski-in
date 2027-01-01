@@ -141,7 +141,7 @@ fun TodayCard(today: TodayFigures, onTimeline: () -> Unit) {
             Figure(today.runs.toString(), stringResource(R.string.today_runs), Modifier.weight(1f))
             // in the chosen units ("יחידות", spec 11); metric writes what DayText does: one decimal, the drop rounded
             val units = rememberUnitText()
-            val km = Units.km(today.km * 1000.0, units.sys, 1)
+            val km = Units.total(today.km * 1000.0, units.sys, 1)
             val drop = Units.height(today.dropM.toDouble(), units.sys, Rules.DROP_ROUND_M)
             Figure(km.number, stringResource(R.string.today_km_u, units.word(km.unit)), Modifier.weight(1f))
             Figure(drop.number, stringResource(R.string.today_drop_u, units.word(drop.unit)), Modifier.weight(1f))

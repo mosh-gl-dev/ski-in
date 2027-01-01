@@ -44,7 +44,7 @@ class Words(private val res: Resources, val sys: UnitSystem = UnitSystem.Metric)
     // ("יחידות", spec 11): the number and its unit apart, since many screens write the unit small beside the number.
 
     /** The distance of a holiday, a season or all time: whole kilometres, or whole miles. */
-    fun dist(m: Double): Shown = Units.km(m, sys)
+    fun dist(m: Double): Shown = Units.total(m, sys)
 
     /** The whole kilometres of a holiday, always metric: for a caller that keeps the number and converts it itself. */
     fun kmCount(m: Double): Long = Math.round(clean(m) / 1000.0)
@@ -73,7 +73,10 @@ class Words(private val res: Resources, val sys: UnitSystem = UnitSystem.Metric)
     fun minutes(ms: Long): Int = Math.round(maxOf(ms, 0) / 60_000.0).toInt()
 
     /** "מתוכם X ק״מ משוערים": a whole number, and one digit after the point under a kilometre. */
-    fun estimated(m: Double): Shown = if (m < 1000.0) dist1(m) else dist(m)
+    fun estimated(m: Double): Shown = if (m < 1000.0) dayDist(m) else dist(m)
+
+    /** The distance of a whole day: one digit after the point, always in the unit of its tile (miles, never feet). */
+    fun dayDist(m: Double): Shown = Units.total(m, sys, 1)
 
     private fun clean(v: Double) = if (v.isFinite() && v > 0) v else 0.0
 

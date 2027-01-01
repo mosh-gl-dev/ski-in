@@ -45,7 +45,7 @@ object DayMerge {
 
 /** What a sync does: which days go up, which come down, which leave the backup. */
 data class SyncPlan(
-    /** Days of the phone that are not in the backup as they are now. */
+    /** Days of the phone that are not in the backup as they are now. Sent after [remove] was done. */
     val upload: List<LocalDate>,
     /** Days of the backup the phone lacks, or holds shorter by a minute or more, with what each will be. */
     val download: List<Pair<ExportDay, Merge>>,
@@ -58,7 +58,8 @@ data class SyncPlan(
         /**
          * [phone]: the days on the phone; [sent]: for each date, the stamp of the copy that was backed up from this
          * phone ([stamp] of the day now, when it did not change since); [server]: the days in the backup; [deleted]:
-         * the dates the user deleted here. A day that is on both sides and was not sent from here is left alone on
+         * the dates the user deleted here; one of them that is on the phone again is both removed and sent, and
+         * never comes down. A day that is on both sides and was not sent from here is left alone on
          * the server: it was backed up by an earlier phone of the account, and the merge rule decides which copy stays.
          */
         fun of(
@@ -71,7 +72,11 @@ data class SyncPlan(
                 val s = theirs[d.date]
                 val was = sent[d.date]
                 when {
-                    d.date in deleted -> false
+                    // Deleted here, and on the phone again since (an import of an old file, a new recording on
+                    // that date): the copy in the backup is the deleted one and leaves ([remove], which the sync
+                    // does first), and the day as it is now goes up in the same sync. Left out, the sync would
+                    // end well with this day in no backup at all.
+                    d.date in deleted -> true
                     s == null -> true
                     was == stamp(d.date) -> false
                     // a copy in the backup longer by a minute is not overwritten by a shorter one: it comes down instead

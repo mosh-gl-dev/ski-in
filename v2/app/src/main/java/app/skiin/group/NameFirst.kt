@@ -30,6 +30,16 @@ enum class NoNameStep {
     FAIL,
 }
 
+/** What a screen does for the items that wait in the queue for a display name ([NameFirst.forQueue]). */
+enum class QueueNameStep {
+    /** Nothing waits for a name, or this opening of the screen already did its part. */
+    NONE,
+    /** The phone has a name the server has not taken yet: hand it over and send the queue again. */
+    PUSH,
+    /** No name on this phone: open "הדמות שלי" on the name field, where "שמור" needs a name. */
+    ASK,
+}
+
 /**
  * The rule of the name-required flows (spec 05, "כניסה ויציאה"; spec 10, rule 2): whoever tries without a name is
  * taken to the field "השם שלי" of "הדמות שלי", and after "שמור" goes on with the action that was cut. Plain Kotlin,
@@ -54,5 +64,18 @@ object NameFirst {
         pushed -> NoNameStep.FAIL
         needed(nameOnPhone) -> NoNameStep.ASK
         else -> NoNameStep.PUSH
+    }
+
+    /**
+     * An item queued without signal never met the name question (spec 10, rule 2), so the screen that sent the queue
+     * answers for it. [waits]: the queue holds an item the server refused for the missing name. [nameOnPhone] is the
+     * name this phone knows. [pushed] and [asked]: this opening of the screen already handed the name over, or
+     * already opened "הדמות שלי" for it. Each is done once: a user who came back without a name is not taken there
+     * again a moment later, and a server that still refuses does not make the screen go round.
+     */
+    fun forQueue(waits: Boolean, nameOnPhone: String, pushed: Boolean, asked: Boolean): QueueNameStep = when {
+        !waits -> QueueNameStep.NONE
+        !needed(nameOnPhone) -> if (pushed) QueueNameStep.NONE else QueueNameStep.PUSH
+        else -> if (asked) QueueNameStep.NONE else QueueNameStep.ASK
     }
 }

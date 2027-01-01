@@ -1,5 +1,7 @@
 package app.skiin.map.edit
 
+import app.skiin.core.day.PartKind
+import app.skiin.core.day.TrackPart
 import app.skiin.core.sitedoc.ops.DocJson
 import app.skiin.core.sitedoc.ops.Pt
 import app.skiin.core.sitedoc.ops.edit.EditClient
@@ -88,12 +90,32 @@ class EditPendingTest {
 
     private fun ui(m: EditMicModel): MicUi = runBlocking { withContext(main) { m.ui } }
 
-    /** The model's answer: a lasting change (a name), so the server stores a proposal; or a state report. */
-    private fun setA1(key: String, value: String) = DocJson.stringify(linkedMapOf("ok" to true, "kind" to "applied", "model" to "m",
+    /** One `set` of the model's answer: [key] = [value] on the object [id]. */
+    private fun set(id: String, key: String, value: String): Map<String, Any?> = linkedMapOf("op" to "set", "id" to id,
+        "props" to listOf(linkedMapOf("k" to key, "v" to value)), "because" to "")
+
+    /** The model's answer with the ops [ops]. */
+    private fun answer(vararg ops: Map<String, Any?>) = DocJson.stringify(linkedMapOf("ok" to true, "kind" to "applied", "model" to "m",
         "reply_he" to "בסדר.", "ask" to null, "focus" to listOf("lift:a1"),
-        "batch" to linkedMapOf("v" to 1L, "batch" to "x", "ops" to listOf(linkedMapOf("op" to "set", "id" to "lift:a1",
-            "props" to listOf(linkedMapOf("k" to key, "v" to value)), "because" to "")), "res" to emptyList<Any?>()),
+        "batch" to linkedMapOf("v" to 1L, "batch" to "x", "ops" to ops.toList(), "res" to emptyList<Any?>()),
         "errors" to emptyList<Any?>()))
+
+    /** The model's answer: a lasting change (a name), so the server stores a proposal; or a state report. */
+    private fun setA1(key: String, value: String) = answer(set("lift:a1", key, value))
+
+    /**
+     * A clean track that rode lift:a1 a few minutes ago, so a report about it weighs 2 and is sent (spec 10, rule
+     * 18). The session weighs by the clock of the computer and the model stamps by [now]: one part for each, so the
+     * test does not depend on which of the two the weight reads.
+     */
+    private fun rodeA1(): List<TrackPart> {
+        fun part(t0: Long, t1: Long) = TrackPart(
+            kind = PartKind.MEASURED, liftId = "lift:a1", runIds = arrayOf(null, null), t = longArrayOf(t0, t1),
+            e = doubleArrayOf(0.0, 0.0), n = doubleArrayOf(0.0, 0.0), alt = doubleArrayOf(0.0, 0.0), lengthM = 100.0,
+        )
+        val real = System.currentTimeMillis()
+        return listOf(part(real - 600_000, real - 300_000), part(now - 600, now - 300))
+    }
 
     /** say -> the card -> "אשר", with [submitAnswer] as what the server says to the submit. */
     private fun propose(m: EditMicModel, answer: String, submitAnswer: Pair<Int, String>): MicUi.Saved {
@@ -160,15 +182,63 @@ class EditPendingTest {
         waitFor("the mark to go") { pending(m).isEmpty() }
     }
 
+    /**
+     * An older check of the marks that ends after a newer one (the answer of a submit against an undo) shows its old
+     * marks last. They must not stay: the key that comes with them is not the real one, so the next check of the
+     * open map makes the marks again.
+     */
     @Test
-    fun aStateReportAndAProposalThatWasNotSentAreNotMarked() {
-        // "סגור עכשיו" is an answer, not a proposal (spec 10, rule 21): the server stores none, nothing waits
+    fun marksOfAnOvertakenCheckAreMadeAgainAtTheNextOne() {
         val m = model()
         assertTrue(init(m))
-        propose(m, setA1("state", "closed"), 200 to """{"ok": true, "proposal": null, "status": "noted"}""")
-        Thread.sleep(300)
+        propose(m, setA1("name", "Alpha"), review)
+        waitFor("the mark") { pending(m).isNotEmpty() }
+        val old = runBlocking { withContext(main) { m.pendingShown() } }
+        assertEquals(listOf("lift:a1"), old.marks.map { it.id })
+        onMain { m.undo() }
+        waitFor("the mark to go") { pending(m).isEmpty() }
+        // the proposal still waits in the file (an undo does not take it out), so the marks have a key of their own
+        assertTrue(File(dir, "files/edits/$site.sent.jsonl").isFile)
+        val fresh = runBlocking { withContext(main) { m.pendingShown() } }
+        assertTrue("the undo changed what the marks are made of", fresh.key != null && fresh.key != old.key)
+        // the overtaken check hands its result in only now
+        onMain { m.showPending(old) }
+        assertEquals(listOf("lift:a1"), pending(m).map { it.id })
+        watch(m)
+        assertTrue("the undone proposal is still marked", pending(m).isEmpty())
+    }
+
+    /** A batch of a report and a lasting change, taken for review: the change is marked, the report is not. */
+    @Test
+    fun ofAReportAndAChangeTogetherOnlyTheChangeIsMarked() {
+        val m = model().apply { track = { rodeA1() } }
+        assertTrue(init(m))
+        propose(m, answer(set("lift:a1", "state", "closed"), set("lift:b3", "name", "Beta")), review)
+        waitFor("the note of the server") { (ui(m) as? MicUi.Saved)?.noteHe == CoreTexts.PROPOSAL_SENT }
+        assertEquals(listOf("lift:b3"), pending(m).map { it.id })
+        val sent = PendingStore(File(dir, "files/edits/$site.sent.jsonl")).list().single()
+        assertEquals(listOf("lift:a1"), sent.skip)
+    }
+
+    @Test
+    fun aStateReportAndAProposalThatWasNotSentAreNotMarked() {
+        // "סגור עכשיו" is an answer, not a proposal (spec 10, rule 21): the server stores none, nothing waits.
+        // The skier rode the lift, so the report is really sent and the server really answers "noted": from far away
+        // nothing would be sent at all, and this test would pass without asking the server anything.
+        val m = model().apply { track = { rodeA1() } }
+        assertTrue(init(m))
+        server.next = 200 to setA1("state", "closed")
+        onMain { m.say("הרכבל הזה סגור") }
+        waitFor("a proposal") { ui(m) is MicUi.Proposal }
+        val before = server.requests.size
+        server.next = 200 to """{"ok": true, "proposal": null, "status": "noted"}"""
+        onMain { m.accept() }
+        waitFor("the answer to the report") { (ui(m) as? MicUi.Saved)?.noteHe == CoreTexts.REPORT_NOTED }
+        val submit = DocJson.parseObj(server.requests.drop(before).single())
+        assertEquals(2L, (submit["weight"] as Number).toLong())
         watch(m)
         assertTrue(pending(m).isEmpty())
+        assertFalse("an answered report is not kept as a waiting proposal", File(dir, "files/edits/$site.sent.jsonl").exists())
         // the submit failed (the server is down): the change is on my map, but no approval is waited for
         onMain { m.dismiss() }
         propose(m, setA1("name", "Alpha"), 503 to """{"ok": false, "error": "down"}""")

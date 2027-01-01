@@ -41,7 +41,8 @@ data class History(
  * get its story once such a map comes. So the stamp of a day without a site also says which maps the phone could
  * read days with when it was computed, and the day is computed again when that changes: a country pack came or was
  * deleted, or the recording was seen at a new site. A day with a site keeps the plain stamp of its files: a new map
- * somewhere else does not change it.
+ * somewhere else does not change it. The one exception is a day with a site whose map is gone from the phone: it
+ * keeps its story and is stored with the maps key as well ([kept]).
  *
  * The maps are named by a short digest and not by their ids, so the stamp column stays small and holds no list of
  * where the person skied. Nothing of it leaves the phone.
@@ -73,6 +74,25 @@ internal object NoSiteDays {
      * this rule has the plain stamp of its files, so it is computed again once and gets the maps key then.
      */
     fun stale(stored: String, files: String, noSite: Boolean, key: String): Boolean = stored != stamp(files, noSite, key)
+
+    /**
+     * Is the stored story of a day kept though the day was just computed again. The day was stored at the site
+     * [oldSite]; the maps the phone can read days with now are [maps], and with them it came out at [newSite]
+     * (empty: at no site, or it could not be read). When the old site's map is no longer on the phone (its country
+     * pack was deleted) the empty result says nothing about the day, only about the maps: stored in place of the
+     * story it would take the day out of its holiday, the statistics, the records, the export and the backup,
+     * though "הגלישות שלי" is to work without the map (spec 06). A day is computed again whenever a file beside it
+     * changes (a neighbour deleted, imported or recorded) or the rules do, so this is no rare path.
+     */
+    fun kept(oldSite: String, newSite: String, maps: Collection<String>): Boolean =
+        oldSite.isNotEmpty() && newSite.isEmpty() && oldSite !in maps
+
+    /**
+     * Was the day stored with the maps key ([stamp] with noSite). So is every day with no site, and a day whose
+     * story was kept ([kept]): both are computed again when the maps change, the latter because the pack of its
+     * site may be back and the day was last read without it.
+     */
+    fun keyed(stored: String): Boolean = MARK in stored
 }
 
 /**
@@ -154,7 +174,9 @@ class HistoryStore(
             val noSite = flow.value.days.filter { it.site.key.isEmpty() }.map { it.date }.toSet()
             fun staleWith(key: String) = dates.filter { d ->
                 val s = stored[d.toString()]
-                s == null || s.rulesVersion != Rules.DAY_RULES_VERSION || NoSiteDays.stale(s.stamp, files.stamp(d), d in noSite, key)
+                // a day whose story was kept without its map (NoSiteDays.kept) has a site and the maps key both
+                s == null || s.rulesVersion != Rules.DAY_RULES_VERSION ||
+                    NoSiteDays.stale(s.stamp, files.stamp(d), d in noSite || NoSiteDays.keyed(s.stamp), key)
             }
             var stale = staleWith(mapsKey())
             if (gone.isEmpty() && stale.isEmpty()) return
@@ -180,6 +202,14 @@ class HistoryStore(
                 val day = try { builder.build(date) } catch (t: Exception) {
                     android.util.Log.e("SkiIn", "history: a day could not be read (" + t.javaClass.simpleName + ")")
                     SkiDay(date, SiteRef.NONE, Sum(), emptyList(), 0L)
+                }
+                val old = days[date]
+                if (old != null && NoSiteDays.kept(old.site.key, day.site.key, maps.map { it.ref.key })) {
+                    // The map of the day's site is not on the phone any more, so the day came out empty: its
+                    // stored story stays. Only what it was computed from is brought up to date, with the maps
+                    // key, so it is not read again in every pass but is once its map comes back.
+                    dao.keepDay(date.toString(), NoSiteDays.stamp(stamp, noSite = true, key = key), Rules.DAY_RULES_VERSION)
+                    continue
                 }
                 val rows = Rows.of(day, NoSiteDays.stamp(stamp, day.site.key.isEmpty(), key), System.currentTimeMillis())
                 dao.replaceDay(rows.day, rows.legs, rows.pauses)

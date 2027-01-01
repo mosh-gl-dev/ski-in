@@ -35,6 +35,12 @@ object TransferRules {
 
     /** Not in the spec: a day file bigger than this (packed) is not backed up; a day at 1 Hz is about 1 MB packed. */
     const val BACKUP_DAY_MAX_BYTES = 48L * 1024 * 1024
+
+    /**
+     * Not in the spec: how long the table of contents of a file picked or opened for import is waited for. The file
+     * is served by another app, and one that never answers must not hold every other flow ([BoundedRead]).
+     */
+    const val OPEN_FILE_TIMEOUT_MS = 20_000L
 }
 
 /** What the backup check at the opening of the app does next. */

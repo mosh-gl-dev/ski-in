@@ -69,6 +69,15 @@ private object AddDrafts {
     val heldBySite = HashMap<String, AddDraft>()
 }
 
+/**
+ * "מחק הכול" (the account's wipe): the forms the erased person left half written are dropped from memory. On the main
+ * thread, like every other use of the drafts.
+ */
+fun forgetAddDrafts() {
+    AddDrafts.bySite.clear()
+    AddDrafts.heldBySite.clear()
+}
+
 /** "הוספת מידע" (spec 07) for [site], with [kind] marked ("מסעדה" when none was given). */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -148,7 +157,7 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
     /** Spec 10, rule 2: to the field "השם שלי" of "הדמות שלי"; back here [what] goes on (the effect further down). */
     fun askName(what: NameFor) {
         nameFor = what.key
-        state.go(Dest.Avatar(nameFirst = true))
+        state.go(Dest.Avatar(nameFirst = true, nameNeeded = true))
     }
 
     /** [pushed]: this send already handed the phone's name to the server, so a second refusal for it is a failure. */

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fixes of review wave 45, the deletion and transfer area. The spec gives no wording for these; they are ours. -->
+<resources>
+    <!-- a file was picked or opened for import while a sync, an export or another import is still running: the
+         file was not looked at, and the user is told instead of it being dropped without a word -->
+    <string name="tr_import_busy">פעולה אחרת עדיין פועלת, והקובץ לא נפתח. פתח אותו שוב כשהיא תסתיים.</string>
+</resources>

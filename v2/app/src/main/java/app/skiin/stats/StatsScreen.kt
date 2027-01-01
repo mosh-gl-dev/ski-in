@@ -238,7 +238,7 @@ private fun PersonalCard(r: PersonalRecords, words: Words) {
     val rows = ArrayList<@Composable () -> Unit>()
     fun where(day: SkiDay) = words.two(day.site.nameHe.ifEmpty { day.site.nameEn }, words.date(day.date))
     r.fastest?.let { rows.add { RecordRow(stringResource(R.string.rec_fastest), where(it.day), words.speed(it.leg.avgKmh ?: 0), words) } }
-    r.mostKm?.let { rows.add { RecordRow(stringResource(if (words.sys == UnitSystem.Imperial) R.string.st_most_mi else R.string.st_most_km), where(it), words.dist1(it.sum.skiM), words) } }
+    r.mostKm?.let { rows.add { RecordRow(stringResource(if (words.sys == UnitSystem.Imperial) R.string.st_most_mi else R.string.st_most_km), where(it), words.dayDist(it.sum.skiM), words) } }
     r.mostDescent?.let { rows.add { RecordRow(stringResource(R.string.st_most_descent), where(it), words.drop(it.sum.descentM), words) } }
     r.longest?.let {
         rows.add {

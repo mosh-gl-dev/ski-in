@@ -46,6 +46,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.skiin.R
 import app.skiin.core.rec.MinuteRow
 import app.skiin.core.units.Shown
+import app.skiin.core.units.UnitName
+import app.skiin.core.units.UnitRules
 import app.skiin.core.units.UnitSystem
 import app.skiin.core.units.Units
 import app.skiin.rec.PhoneState
@@ -261,7 +263,12 @@ private fun open(c: Context, intent: Intent) {
 
 /**
  * The accuracy of a fix in the chosen units; null when the fix reports none. Metric: whole metres, as before.
- * Imperial: feet rounded to 10, the finest rounding rule 15 has. Its 50 feet of a short distance would write
- * "0 רגל" for a good fix and hide the 25 m line of a usable fix, which is what this line is read for.
+ * Imperial: feet rounded to 10, the finest rounding rule 15 has; its 50 feet of a short distance would hide the 25 m
+ * line of a usable fix, which is what this line is read for. Ten feet still round a fix better than 5 feet (1.5 m,
+ * which a dual-frequency phone reports) down to "0 רגל", so such a fix is written as one step, "10 רגל": no fix is
+ * exact, and metric writes "1 מ׳" for it.
  */
-internal fun fixAccuracy(hAcc: Float?, sys: UnitSystem): Shown? = hAcc?.let { Units.height(it.toDouble(), sys) }
+internal fun fixAccuracy(hAcc: Float?, sys: UnitSystem): Shown? = hAcc?.let {
+    val shown = Units.height(it.toDouble(), sys)
+    if (sys == UnitSystem.Imperial && it > 0f && shown.number == "0") Shown(UnitRules.HEIGHT_FT_STEP.toString(), UnitName.Ft) else shown
+}

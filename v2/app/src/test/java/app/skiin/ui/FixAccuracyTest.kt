@@ -24,6 +24,18 @@ class FixAccuracyTest {
     }
 
     @Test
+    fun aVeryGoodFixIsNotWrittenAsZeroFeet() {
+        // 1.2 m is 3.9 ft, which rounds to 0: it is written as one step of the rounding
+        assertEquals(Shown("10", UnitName.Ft), fixAccuracy(1.2f, UnitSystem.Imperial))
+        assertEquals(Shown("10", UnitName.Ft), fixAccuracy(0.3f, UnitSystem.Imperial))
+        assertEquals(Shown("10", UnitName.Ft), fixAccuracy(1.6f, UnitSystem.Imperial))
+        assertEquals(Shown("1", UnitName.M), fixAccuracy(1.2f, UnitSystem.Metric))
+        // a fix that reports an accuracy of exactly nothing stays 0
+        assertEquals(Shown("0", UnitName.Ft), fixAccuracy(0f, UnitSystem.Imperial))
+        assertEquals(Shown("0", UnitName.M), fixAccuracy(0f, UnitSystem.Metric))
+    }
+
+    @Test
     fun aFixWithoutAccuracyHasNoAmount() {
         assertNull(fixAccuracy(null, UnitSystem.Metric))
         assertNull(fixAccuracy(null, UnitSystem.Imperial))

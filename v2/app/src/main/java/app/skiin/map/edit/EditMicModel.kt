@@ -260,24 +260,39 @@ class EditMicModel(
         val o = ops ?: return
         val b = base ?: return
         val now = clock()
-        val next: List<PendingMark>? = withContext(io) {
+        val shownKey = pendingKey
+        val next: PendingResult? = withContext(io) {
             try {
                 val sent = sentStore.live(now)                 // a proposal older than 30 days leaves the file here
-                if (sent.isEmpty()) {
-                    pendingKey = null
-                    emptyList<PendingMark>()
-                } else {
+                if (sent.isEmpty()) PendingResult(null, emptyList()) else {
                     val key = b.hash + "|" + s.layer.contentHash() + "|" + sent.hashCode()
-                    if (key == pendingKey) null else {
+                    if (key == shownKey) null else {
                         val doc = s.current()
-                        PendingMarks.of(o, doc.effective, s.layer.batches(), doc.report.applied, sent, now).also { pendingKey = key }
+                        PendingResult(key, PendingMarks.of(o, doc.effective, s.layer.batches(), doc.report.applied, sent, now))
                     }
                 }
             } catch (_: Exception) {
                 null                                           // the map keeps the marks it shows
             }
         }
-        if (next != null && !(next.isEmpty() && pending.isEmpty())) pending = next
+        if (next != null) showPending(next)
+    }
+
+    /** What [refreshPending] worked out: the marks, and the key of what they were made of (null: nothing waits). */
+    internal class PendingResult(val key: String?, val marks: List<PendingMark>)
+
+    /** The marks the map shows now with their key (internal for tests). */
+    internal fun pendingShown(): PendingResult = PendingResult(pendingKey, pending)
+
+    /**
+     * Shows the result of one [refreshPending]. The key is written here, in the same step as the marks and never
+     * before them: refreshes can overlap (the watch, the answer of a submit, an undo), and when an older one ends
+     * last its old marks come with their old key, so the next check sees that the key is not the real one and makes
+     * them again. Written apart, the new key could stay with the old marks, and the check would leave them for good.
+     */
+    internal fun showPending(r: PendingResult) {
+        pendingKey = r.key
+        if (!(r.marks.isEmpty() && pending.isEmpty())) pending = r.marks
     }
 
     private fun off(reasonHe: String) {

@@ -5,6 +5,7 @@ import android.content.pm.ApplicationInfo
 import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
@@ -19,9 +20,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 import app.skiin.Prefs
+import app.skiin.R
 import app.skiin.group.WalkieNotes
 import app.skiin.map3d.Map3dDebug
 import app.skiin.transfer.TransferModel
+import kotlinx.coroutines.delay
 
 /** The one activity. It draws behind the system bars and hands the screen to [AppShell]. */
 class MainActivity : ComponentActivity() {
@@ -42,6 +45,11 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null && WalkieNotes.opensGroup(intent)) groupAsked++
         // not after a rotation: the file was already asked about once
         if (savedInstanceState == null) openedFile(intent)
+        // a file that was still waiting for a running transfer when the screen was rebuilt (see the effect below)
+        else savedInstanceState.getString(KEY_IMPORT_URI)?.let {
+            importUri = Uri.parse(it)
+            importAsked++
+        }
         if (savedInstanceState == null && app.skiin.site.SiteNotes.opensQuestion(intent)) debugMapAsked++   // the card waits on the map
         setContent {
             SkiInTheme {
@@ -60,16 +68,38 @@ class MainActivity : ComponentActivity() {
                 }
                 // a file opened from another app: the transfer screen with the import question, as after picking
                 // the file in "ייבוא". Before the first run ended nothing is imported: the consent comes first.
+                // The address is kept until the transfer model really took it: the model runs one flow at a time and
+                // ignores a call made while another runs, so a file opened during a sync or an export waits for it to
+                // end (and for its result to be closed) instead of being dropped without a word. importAsked is not
+                // reset here: it is a key of this effect, and resetting it would cancel the wait.
                 LaunchedEffect(importAsked, shell.booted) {
-                    if (importAsked > 0 && shell.booted) {
-                        val uri = importUri
-                        importAsked = 0
-                        importUri = null
-                        if (uri != null && prefs.onboardDone) {
-                            // only the table of contents is read; nothing changes before "ייבא" (TransferModel)
-                            TransferModel.pickedForImport(applicationContext, uri)
-                            shell.go(Dest.Transfer())
+                    val uri = importUri
+                    if (importAsked > 0 && shell.booted && uri != null) {
+                        if (!prefs.onboardDone) {
+                            importUri = null
+                            return@LaunchedEffect
                         }
+                        var waited = false
+                        while (true) {
+                            val st = TransferModel.state.value
+                            if (OpenWith.handOver(TransferModel.running, waited, st.note != null || st.ask != null)) {
+                                // only the table of contents is read; nothing changes before "ייבא" (TransferModel).
+                                // Typed Any so that an answer of false ("another flow got in first") is honoured
+                                // whether or not the model reports one.
+                                val started: Any = TransferModel.pickedForImport(applicationContext, uri)
+                                if (started != false) break
+                            }
+                            if (!waited) {
+                                waited = true
+                                // the running flow's progress is what the user sees meanwhile, with a word about the file
+                                if (shell.top !is Dest.Transfer) shell.go(Dest.Transfer())
+                                Toast.makeText(applicationContext, R.string.openwith_waits, Toast.LENGTH_LONG).show()
+                            }
+                            delay(IMPORT_WAIT_MS)
+                        }
+                        // not a newer file that came meanwhile (it restarts this effect with its own address)
+                        if (importUri == uri) importUri = null
+                        if (shell.top !is Dest.Transfer) shell.go(Dest.Transfer())
                     }
                 }
                 val insets = WindowInsets.systemBars.asPaddingValues()
@@ -88,9 +118,18 @@ class MainActivity : ComponentActivity() {
         openedFile(intent)
     }
 
+    /** The file that still waits for the transfer model survives a rotation; a handed-over one is not asked about again. */
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        importUri?.let { outState.putString(KEY_IMPORT_URI, it.toString()) }
+    }
+
     /** "פתח באמצעות" on an export file (the intent filters of the manifest): remembered until the shell has routed. */
     private fun openedFile(intent: Intent?) {
         if (intent == null) return
+        // The same intent given again by the list of recent apps is not a new "open with": without this the import
+        // question (or "הקובץ לא נקרא", once the grant is gone) came back on every return to the app.
+        if (OpenWith.fromHistory(intent.flags)) return
         val uri = intent.data ?: return
         if (!OpenWith.accepts(intent.action, uri.scheme)) return
         importUri = uri
@@ -128,6 +167,9 @@ class MainActivity : ComponentActivity() {
         const val EXTRA_DIST = "dist"
         const val EXTRA_TILT = "tilt"
         const val EXTRA_HEADING = "heading"
+        const val KEY_IMPORT_URI = "app.skiin.import_uri"
+        /** How often a waiting file looks whether the transfer model is free. */
+        const val IMPORT_WAIT_MS = 500L
     }
 }
 
@@ -139,4 +181,19 @@ class MainActivity : ComponentActivity() {
  */
 object OpenWith {
     fun accepts(action: String?, scheme: String?): Boolean = action == Intent.ACTION_VIEW && scheme == "content"
+
+    /**
+     * Whether the intent with these [flags] is an old one that Android gave again because the task was reopened from
+     * the list of recent apps. Such a file was already asked about once (as WalkieNotes.opensGroup and
+     * SiteNotes.opensQuestion do for their taps).
+     */
+    fun fromHistory(flags: Int): Boolean = flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
+
+    /**
+     * Whether an opened file can be given to the transfer model now. Never while a flow runs: the model would ignore
+     * it. A file that had to wait ([waited]) also waits until the result or the question the other flow left
+     * ([shown]) was closed, since reading the file replaces what the transfer screen shows. A file that did not wait
+     * goes at once, as a file picked in "ייבוא" does.
+     */
+    fun handOver(running: Boolean, waited: Boolean, shown: Boolean): Boolean = !running && !(waited && shown)
 }

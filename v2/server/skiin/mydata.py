@@ -90,6 +90,11 @@ class MyData:
             raise Err(413, 'backup_full')
         st = self.st
         with st.tx():
+            # In the same transaction as the write: a call that got its account id just before the account was
+            # deleted (by its user, or for being dormant) must not leave a day of recordings under an id that no
+            # token opens any more, which nobody could ever read or delete.
+            if st.db.execute('SELECT 1 FROM accounts WHERE id=?', (aid,)).fetchone() is None:
+                raise Err(401, 'no_account')
             st.db.execute('INSERT OR REPLACE INTO backup_parts VALUES(?,?,?,?,?,?,?,?)',
                           (aid, date, version, part, parts, site, rec_ms, bytes(data)))
             n, size = st.db.execute('SELECT COUNT(*), SUM(LENGTH(data)) FROM backup_parts WHERE account=? AND date=? '

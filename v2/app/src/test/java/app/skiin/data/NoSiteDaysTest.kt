@@ -61,6 +61,39 @@ class NoSiteDaysTest {
     }
 
     @Test
+    fun aDayKeepsItsStoryWhenTheMapOfItsSiteIsGone() {
+        // the day before it was deleted, so it is computed again; the pack of its site was deleted long ago
+        assertTrue(NoSiteDays.kept(oldSite = a, newSite = "", maps = listOf("shipped")))
+        assertTrue(NoSiteDays.kept(oldSite = a, newSite = "", maps = emptyList()))
+        // the map is there and the day still came out empty: the recording itself changed, and the result is taken
+        assertFalse(NoSiteDays.kept(oldSite = a, newSite = "", maps = listOf("shipped", a)))
+        // it was read at a site: the new result is taken
+        assertFalse(NoSiteDays.kept(oldSite = a, newSite = b, maps = listOf(b)))
+        assertFalse(NoSiteDays.kept(oldSite = a, newSite = a, maps = listOf(a)))
+        // a day that never had a site has no story to keep
+        assertFalse(NoSiteDays.kept(oldSite = "", newSite = "", maps = emptyList()))
+    }
+
+    @Test
+    fun aKeptDayIsNotReadAgainInEveryPassButIsWhenItsMapComesBack() {
+        // 14 to 16 January at a site whose pack is gone; the 15th was deleted, so the files of the 14th changed
+        val before = "|2030-01-14.csv:900:1|2030-01-15.csv:800:2"
+        val after = "|2030-01-14.csv:900:1|"
+        val gone = NoSiteDays.key(emptyList(), listOf(a))
+        // stored with a site, so with the plain stamp: stale once the neighbour is gone
+        assertFalse(NoSiteDays.keyed(before))
+        assertTrue(NoSiteDays.stale(before, after, noSite = NoSiteDays.keyed(before), key = gone))
+        // kept: stored with the new files and the maps key, and the next pass leaves it alone
+        val kept = NoSiteDays.stamp(after, noSite = true, key = gone)
+        assertTrue(NoSiteDays.keyed(kept))
+        assertFalse(NoSiteDays.stale(kept, after, noSite = NoSiteDays.keyed(kept), key = gone))
+        // the pack is downloaded again: the day is read with its map
+        assertTrue(NoSiteDays.stale(kept, after, noSite = NoSiteDays.keyed(kept), key = NoSiteDays.key(listOf(a), listOf(a))))
+        // and is then stored with the plain stamp again, whatever the maps do later
+        assertFalse(NoSiteDays.stale(after, after, noSite = NoSiteDays.keyed(after), key = gone))
+    }
+
+    @Test
     fun changedFilesMakeAnyDayStale() {
         val key = NoSiteDays.key(emptyList(), emptyList())
         val grown = "|2026-12-15.rec.gz:1900:1766055600000|"

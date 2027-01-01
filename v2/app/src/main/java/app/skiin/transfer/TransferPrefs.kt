@@ -1,6 +1,7 @@
 package app.skiin.transfer
 
 import android.content.Context
+import app.skiin.core.transfer.DeletedDays
 import java.time.LocalDate
 
 /**
@@ -56,9 +57,13 @@ class TransferPrefs(ctx: Context) {
 
     fun addDeleted(dates: Collection<LocalDate>) = synchronized(LOCK) { putDeleted(deleted + dates) }
 
+    /**
+     * The server was told of [dates], or they are on the phone after all. A sync passes the dates as they were when
+     * it started, never the list as it is now: a day deleted while it ran stays for the next one ([DeletedDays.after]).
+     */
     fun dropDeleted(dates: Collection<LocalDate>) = synchronized(LOCK) {
         val now = deleted
-        val left = now - dates.toSet()
+        val left = DeletedDays.after(now, dates.toSet())
         if (left != now) putDeleted(left)
     }
 

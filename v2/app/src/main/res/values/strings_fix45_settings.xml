@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fixes of review wave 45, settings: a file opened from another app while a transfer runs. -->
+<resources>
+    <!-- "פתח באמצעות" while a sync, an export, an import or a restore is running: the file waits for it -->
+    <string name="openwith_waits">הקובץ ייפתח כשהפעולה הנוכחית תסתיים</string>
+</resources>

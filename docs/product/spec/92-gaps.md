@@ -26,7 +26,6 @@
 
 - Nothing here was seen on a phone: GL preview, the 1 s fallback switch, drag versus page scroll inside the scrolling page, and the 68-72 % / 118-122 % screenshot checks are unverified.
 
-- The site page's queue question (sitepage/SitePageRoute.kt) still asks the name in the small MyNameAsk dialog instead of the avatar screen.
 
 ## דף אתר, קהילה, מזג אוויר
 
@@ -69,4 +68,4 @@
 
 - סימון 'ממתין לאישור' (קו מקווקו ותווית) מצויר על ההצעות שלי בשני המבטים, ל-30 יום. הוא לא יורד באישור או בדחייה, כי השרת לא מחזיר למציע את ההחלטה: צריך `GET /v1/me/proposals` (או הרחבה של `/v1/me/items`), קריאה ל-`EditPending.decided`, והצגת ההצעות ב'התרומות שלי'.
 - מזג אוויר: הרענון העצמי של השרת לאתרים בלי גולשים הוא פעם ב-23.7 שעות ולא כל 3 שעות, כי 3,452 אתרים כל 3 שעות הם 27,616 קריאות ביום מול תקציב של 5,000. כדי לעמוד באפיון צריך תוכנית בתשלום של Open-Meteo (החלטת בעלים).
-- מחיקת חופשה מוחקת רק את ימי הגלישה שלה; קובצי ימי הנסיעה שסביבה נשארים בטלפון (הם לא מגובים). אולי הבעלים ירצה למחוק גם אותם.
+- מחיקת חופשה מוחקת גם הקלטות של ימים בלי גלישה שבין יום הגלישה הראשון לאחרון; ימי הנסיעה שלפני ואחרי נשארים בטלפון (הם לא מגובים).

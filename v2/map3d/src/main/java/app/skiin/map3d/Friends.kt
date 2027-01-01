@@ -4,12 +4,7 @@ import android.graphics.Paint
 import android.graphics.Typeface
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -165,8 +160,18 @@ fun DrawScope.drawMeFace(at: Offset, face: FriendFace, density: Float, alpha: Fl
     )
 }
 
-/** Where the skier's figure is drawn over the 3D picture: screen pixels, and how much of it is left (0 = not drawn). */
-private class MeSpot(val x: Float, val y: Float, val alpha: Float)
+/**
+ * Where the skier's marker stands on the screen: pixel x and y into [out], and how much of it is left as the result
+ * (1 in plain sight, [Map3dRules.ME_HIDDEN_ALPHA] behind a ridge, 0 when it is not to be drawn: no ground yet, or
+ * the point is behind the camera). The marker of the map and the figure over it both ask here, so the figure can
+ * never stand anywhere but on its ring.
+ */
+internal fun meSpot(cam: MapCamera, e: Double, n: Double, out: DoubleArray): Float {
+    if (!cam.hasGround) return 0f
+    val z = cam.groundHeight(e, n) + Map3dRules.ME_HEIGHT_M
+    if (!cam.project(e, n, z, out)) return 0f
+    return if (cam.sees(e, n, z)) 1f else Map3dRules.ME_HIDDEN_ALPHA
+}
 
 /**
  * The skier's own figure over a [Map3D] that [controller] moves: a layer the size of the map, laid over it by the
@@ -174,40 +179,23 @@ private class MeSpot(val x: Float, val y: Float, val alpha: Float)
  * the ground, and as faint behind a ridge). It takes no touches. Nothing is drawn for a guessed position, whose
  * hollow marker must stay what it is.
  *
- * The camera tells only the map itself when it moves, so this layer looks at it once a frame and draws again only
- * when the point moved on the screen: one projection a frame, as the pulse of the marker costs already.
+ * It does not look at the camera on every frame: the map counts its changes in [Map3DController.changes], and the
+ * draw below reads that count, so the figure is projected again only when the picture changed or the skier moved,
+ * and in the very frame the map draws its ring there. A still map with a still skier costs nothing.
  */
 @Composable
 fun MeFace3D(controller: Map3DController, me: MePosition?, face: FriendFace, modifier: Modifier = Modifier) {
     if (me == null || me.approximate) return
     val density = LocalDensity.current.density
-    var spot by remember { mutableStateOf(MeSpot(0f, 0f, 0f)) }
-    // keyed by the place and not by the object: the screen makes a new MePosition every time it is composed
+    val p = remember { DoubleArray(3) }
+    // read here and not in the draw: the screen makes a new MePosition every time it is composed
     val e = me.e
     val n = me.n
-    LaunchedEffect(controller, e, n) {
-        val p = DoubleArray(3)
-        while (true) {
-            withFrameNanos { }
-            val cam = controller.view?.camera
-            var x = 0f
-            var y = 0f
-            var alpha = 0f
-            if (cam != null && cam.hasGround) {
-                val z = cam.groundHeight(e, n) + Map3dRules.ME_HEIGHT_M
-                if (cam.project(e, n, z, p)) {
-                    x = p[0].toFloat()
-                    y = p[1].toFloat()
-                    alpha = if (cam.sees(e, n, z)) 1f else Map3dRules.ME_HIDDEN_ALPHA
-                }
-            }
-            val now = spot
-            if (now.x != x || now.y != y || now.alpha != alpha) spot = MeSpot(x, y, alpha)
-        }
-    }
     Canvas(modifier) {
-        val s = spot
-        if (s.alpha > 0f) drawMeFace(Offset(s.x, s.y), face, density, s.alpha)
+        controller.changes // read, so every change of the picture draws the figure again, as the map's own layers
+        val cam = controller.view?.camera ?: return@Canvas
+        val alpha = meSpot(cam, e, n, p)
+        if (alpha > 0f) drawMeFace(Offset(p[0].toFloat(), p[1].toFloat()), face, density, alpha)
     }
 }
 

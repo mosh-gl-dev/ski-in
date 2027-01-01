@@ -55,6 +55,13 @@ abstract class DayDao {
     @Query("UPDATE day SET holiday = :holiday WHERE date IN (:dates)")
     protected abstract suspend fun setHoliday(holiday: String, dates: List<String>)
 
+    /**
+     * The stored day stays as it is and only what it was computed from changes: it was computed again and the
+     * result was not taken (NoSiteDays.kept).
+     */
+    @Query("UPDATE day SET stamp = :stamp, rulesVersion = :rulesVersion WHERE date = :date")
+    abstract suspend fun keepDay(date: String, stamp: String, rulesVersion: Int)
+
     /** Stores a day in place of whatever was stored for its date. */
     @Transaction
     open suspend fun replaceDay(day: DayRow, legs: List<LegRow>, pauses: List<PauseRow>) {

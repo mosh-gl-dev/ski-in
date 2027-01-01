@@ -1,5 +1,6 @@
 package app.skiin.transfer
 
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
@@ -13,6 +14,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.skiin.BuildConfig
 import app.skiin.Prefs
+import app.skiin.R
 import app.skiin.core.transfer.SkiinFile
 import java.time.LocalDate
 
@@ -31,7 +33,11 @@ fun TransferRoute(start: Flow?, onBack: () -> Unit, onAccount: () -> Unit, onFir
         if (uri != null) TransferModel.export(ctx, uri)
     }
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) TransferModel.pickedForImport(ctx, uri)
+        // another flow still runs (the picker was opened before it began, or from the settings row): the file was
+        // not looked at, and that is said instead of leaving the user waiting for a question that never comes
+        if (uri != null && !TransferModel.pickedForImport(ctx, uri)) {
+            Toast.makeText(ctx, R.string.tr_import_busy, Toast.LENGTH_LONG).show()
+        }
     }
     var started by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(Unit) {

@@ -81,6 +81,69 @@ class UnitsTest {
     }
 
     @Test
+    fun nothingIsZeroMilesAndNotZeroFeet() {
+        // a colour of the grade split with no distance stood as "0 רגל" beside "19 מייל" and "9 מייל"
+        assertEquals(Shown("0", UnitName.Mi), Units.km(0.0, Imperial))
+        assertEquals(Shown("0.0", UnitName.Mi), Units.km(0.0, Imperial, 1))
+        assertEquals(Shown("0", UnitName.Mi), Units.km(Double.NaN, Imperial))
+        assertEquals(Shown("0", UnitName.Km), Units.km(0.0, Metric))
+        // a friend who stands beside you is still a short distance: metric says "0 מ׳ ממך"
+        assertEquals(Shown("0", UnitName.Ft), Units.away(0.0, Imperial))
+        assertEquals(Shown("0", UnitName.Ft), Units.meters(0.0, Imperial))
+    }
+
+    @Test
+    fun wholeMilesNeverWriteARealDistanceAsZero() {
+        // 300 m was "1,000 רגל" and 600 m (0.37 mile) was "0 מייל": more skied, less shown
+        assertEquals(Shown("1,000", UnitName.Ft), Units.km(300.0, Imperial))
+        assertEquals(Shown("1,950", UnitName.Ft), Units.km(600.0, Imperial))
+        assertEquals(Shown("2,300", UnitName.Ft), Units.km(700.0, Imperial))
+        // from half a mile the whole-mile figure is 1
+        assertEquals(Shown("1", UnitName.Mi), Units.km(805.0, Imperial))
+        // with a digit after the point nothing changes
+        assertEquals(Shown("0.4", UnitName.Mi), Units.km(600.0, Imperial, 1))
+        assertEquals(Shown("0.4", UnitName.Mi), Units.away(600.0, Imperial))
+    }
+
+    @Test
+    fun aTotalKeepsTheUnitOfItsTile() {
+        // metric is the km figure exactly
+        for (m in listOf(0.0, 300.0, 600.0, 31_400.0, 122_000.0)) {
+            assertEquals(Units.km(m, Metric), Units.total(m, Metric))
+            assertEquals(Units.km(m, Metric, 1), Units.total(m, Metric, 1))
+        }
+        // imperial: always miles, whatever the size
+        assertEquals(Shown("76", UnitName.Mi), Units.total(122_000.0, Imperial))
+        assertEquals(Shown("19.5", UnitName.Mi), Units.total(31_400.0, Imperial, 1))
+        assertEquals(Shown("0", UnitName.Mi), Units.total(0.0, Imperial))
+        assertEquals(Shown("0.0", UnitName.Mi), Units.total(0.0, Imperial, 1))
+        assertEquals(Shown("0", UnitName.Mi), Units.total(Double.NaN, Imperial))
+        // a real distance that whole miles would write as 0 gets digits, not feet and not a bare 0
+        assertEquals(Shown("0.2", UnitName.Mi), Units.total(300.0, Imperial))
+        assertEquals(Shown("0.4", UnitName.Mi), Units.total(600.0, Imperial))
+        assertEquals(Shown("0.4", UnitName.Mi), Units.total(700.0, Imperial))
+        assertEquals(Shown("1", UnitName.Mi), Units.total(1_000.0, Imperial))
+        assertEquals(Shown("0.03", UnitName.Mi), Units.total(50.0, Imperial))
+        assertEquals(Shown("0.1", UnitName.Mi), Units.total(161.0, Imperial, 1))
+        assertEquals(Shown("0.03", UnitName.Mi), Units.total(50.0, Imperial, 1))
+        // under the finest digit there is nothing to show
+        assertEquals(Shown("0", UnitName.Mi), Units.total(5.0, Imperial))
+        assertEquals(Shown("0.0", UnitName.Mi), Units.total(5.0, Imperial, 1))
+    }
+
+    @Test
+    fun aTotalIsOnlyWrittenZeroWhenItIsNextToNothing() {
+        // the grade split draws a piece of the bar for a colour whose figure is not "0"
+        var m = 10.0
+        while (m < 5_000.0) {
+            val s = Units.total(m, Imperial)
+            assertEquals(UnitName.Mi, s.unit)
+            assertEquals("$m m", false, s.number == "0")
+            m += 10.0
+        }
+    }
+
+    @Test
     fun savedKeysComeBack() {
         for (s in UnitSystem.entries) assertEquals(s, UnitSystem.of(s.key))
         assertEquals(Metric, UnitSystem.of(null))

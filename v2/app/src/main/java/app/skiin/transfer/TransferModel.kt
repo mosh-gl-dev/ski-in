@@ -2,6 +2,7 @@ package app.skiin.transfer
 
 import android.content.Context
 import android.net.Uri
+import android.os.CancellationSignal
 import android.provider.DocumentsContract
 import androidx.annotation.StringRes
 import app.skiin.BuildConfig
@@ -14,12 +15,14 @@ import app.skiin.core.avatar.Avatar
 import app.skiin.core.packs.PackNet
 import app.skiin.core.transfer.BackupCheck
 import app.skiin.core.transfer.BackupStep
+import app.skiin.core.transfer.BoundedRead
 import app.skiin.core.transfer.DayMerge
 import app.skiin.core.transfer.DeletedDays
 import app.skiin.core.transfer.ExportDay
 import app.skiin.core.transfer.Manifest
 import app.skiin.core.transfer.Merge
 import app.skiin.core.transfer.MergeCount
+import app.skiin.core.transfer.ReadEnd
 import app.skiin.core.transfer.SkiinFile
 import app.skiin.core.transfer.SyncPlan
 import app.skiin.core.transfer.TransferCount
@@ -37,8 +40,10 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import java.io.Closeable
 import java.io.IOException
 import java.time.LocalDate
+import java.util.concurrent.atomic.AtomicReference
 
 /** The four flows of spec 11, "ייצוא, ייבוא, גיבוי ושחזור", and "גבה עכשיו בסלולר". */
 enum class Flow { Export, Import, Restore, Sync, BackupNow }
@@ -104,7 +109,12 @@ object TransferModel {
     fun dismiss() = flow.update { it.copy(note = null, ask = null) }
 
     private fun run(f: Flow, work: suspend () -> Unit) {
-        if (running) return
+        start(f, work)
+    }
+
+    /** Starts [work] as the flow [f]. False when another flow is running: nothing was started and nothing changed. */
+    private fun start(f: Flow, work: suspend () -> Unit): Boolean {
+        if (running) return false
         stopped = false
         flow.value = TransferState(busy = f)
         job = scope.launch {
@@ -119,6 +129,7 @@ object TransferModel {
                 end(Note.Say(R.string.tr_failed))
             }
         }
+        return true
     }
 
     private fun end(n: Note?, ask: Ask? = null) {
@@ -173,20 +184,54 @@ object TransferModel {
 
     // ------------------------------------------------------------------ import
 
-    /** Reads only the table of contents of the picked file and asks before anything changes. */
-    fun pickedForImport(ctx: Context, uri: Uri) = run(Flow.Import) {
-        val m = try {
-            ctx.contentResolver.openInputStream(uri)?.use { SkiinFile.readManifest(it) } ?: throw TransferError(TransferError.Kind.Unreadable)
-        } catch (e: TransferError) {
-            return@run end(Note.Say(if (e.kind == TransferError.Kind.Newer) R.string.tr_newer else R.string.tr_bad_file))
-        } catch (e: IOException) {
-            return@run end(Note.Say(R.string.tr_bad_file))
-        } catch (e: SecurityException) {
-            return@run end(Note.Say(R.string.tr_bad_file))
+    /**
+     * Reads only the table of contents of the picked file and asks before anything changes. Returns false when
+     * another flow is running: the file was not looked at, and the caller says so (a file opened from another app
+     * would otherwise be dropped without a word).
+     *
+     * The file is served by whatever app handed it over, and a provider that never answers cannot be interrupted.
+     * So the read is waited for on the side ([BoundedRead]): for [TransferRules.OPEN_FILE_TIMEOUT_MS] at most, and
+     * only until "עצור". A read that was given up is cancelled where the provider listens and left to end by itself;
+     * this flow ends either way, so the other flows are not held for the life of the process.
+     */
+    fun pickedForImport(ctx: Context, uri: Uri): Boolean = start(Flow.Import) {
+        val signal = CancellationSignal()
+        val opened = AtomicReference<Closeable?>(null)
+        val got = BoundedRead.run(
+            timeoutMs = TransferRules.OPEN_FILE_TIMEOUT_MS,
+            stopped = { stopped },
+            giveUp = {
+                // a provider blocked in its open hears the signal; one blocked in a read loses its stream
+                runCatching { signal.cancel() }
+                runCatching { opened.get()?.close() }
+            },
+            read = {
+                // what openInputStream does for a content address, with a signal the wait can cancel
+                val fd = ctx.contentResolver.openAssetFileDescriptor(uri, "r", signal) ?: throw TransferError(TransferError.Kind.Unreadable)
+                val input = try { fd.createInputStream() } catch (e: IOException) {
+                    runCatching { fd.close() }
+                    throw e
+                }
+                input.use {
+                    opened.set(it)
+                    SkiinFile.readManifest(it)
+                }
+            },
+        )
+        val m: Manifest = when (got) {
+            is ReadEnd.Done -> got.value
+            // "עצור": nothing was read into the phone, so there is nothing to say
+            is ReadEnd.Stopped -> return@start end(null)
+            is ReadEnd.TimedOut -> return@start end(Note.Say(R.string.tr_bad_file))
+            is ReadEnd.Failed -> {
+                // not there, not allowed, not an export: nothing changed, whatever the reason
+                val e = got.error
+                return@start end(Note.Say(if (e is TransferError && e.kind == TransferError.Kind.Newer) R.string.tr_newer else R.string.tr_bad_file))
+            }
         }
         val first = m.first
         val last = m.last
-        if (first == null || last == null) return@run end(Note.Say(R.string.tr_bad_file))
+        if (first == null || last == null) return@start end(Note.Say(R.string.tr_bad_file))
         end(null, Ask.Import(uri, m.days.size, first, last))
     }
 
@@ -236,6 +281,8 @@ object TransferModel {
      * One incoming day against the phone's copy; the phone keeps a day being recorded right now. A day the user
      * deleted here does not come back from the backup, also when it was deleted while the flow runs; only a file
      * that holds it brings it back ([fromFile]; spec 11: "יום שנמחק יכול לחזור רק בייבוא של קובץ ישן שכולל אותו").
+     * Such a day stays in the list of deleted days on purpose: the copy in the backup is still the deleted one, and
+     * the next sync removes it and sends the day as it is now ([SyncPlan.of]).
      */
     private fun merge(days: PhoneDays, local: ExportDay?, incoming: ExportDay, lines: Sequence<String>, fromFile: Boolean = false): Merge {
         if (days.busy(incoming.date)) return Merge.Keep
@@ -393,7 +440,8 @@ object TransferModel {
                     if (stopped && !quiet) break
                     if (!quiet) progress(i, plan.upload.size + down0.size)
                     val day = byDate[date] ?: continue
-                    // deleted a moment ago, while this runs: its copy does not go up after it
+                    // deleted a moment ago, while this runs: its copy does not go up after it. A day that was
+                    // deleted before and is on the phone again was just forgotten above, and goes up.
                     if (days.deleted(date)) continue
                     val stamp = days.stamp(date)
                     val packed = days.packed(date) ?: continue

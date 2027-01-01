@@ -42,6 +42,7 @@ class DeletedDaysTest {
         assertFalse(DeletedDays.sendsNow(onboardDone = false, hasAccount = true, waiting = true))
     }
 
+    /** The rule behind TransferPrefs.dropDeleted, which a sync calls with the dates as they were when it started. */
     @Test
     fun aSyncForgetsWhatItHandledAndKeepsWhatWasDeletedMeanwhile() {
         assertEquals(emptySet<LocalDate>(), DeletedDays.after(setOf(d15, d16), setOf(d15, d16)))
@@ -49,15 +50,43 @@ class DeletedDaysTest {
     }
 
     @Test
-    fun aDeletedDayLeavesTheBackupAndIsNeitherSentNorBroughtDown() {
-        // d15 was deleted here and is in the backup; d16 was deleted, recorded again since, and is in the backup too
-        val phone = listOf(ExportDay(d16, "s", 600_000), ExportDay(d17, "s", 600_000))
-        val server = listOf(ExportDay(d15, "s", 900_000), ExportDay(d16, "s", 7_200_000))
-        val plan = SyncPlan.of(phone, { "x" }, emptyMap(), server, setOf(d15, d16))
-        assertEquals(listOf(d15, d16), plan.remove)
+    fun aDeletedDayLeavesTheBackupAndIsNotBroughtDown() {
+        // d15 was deleted here and is in the backup
+        val phone = listOf(ExportDay(d17, "s", 600_000))
+        val server = listOf(ExportDay(d15, "s", 900_000))
+        val plan = SyncPlan.of(phone, { "x" }, emptyMap(), server, setOf(d15))
+        assertEquals(listOf(d15), plan.remove)
         assertEquals(listOf(d17), plan.upload)
         assertTrue(plan.download.isEmpty())
         assertEquals(0, plan.same)
+    }
+
+    @Test
+    fun aDeletedDayThatIsOnThePhoneAgainIsRemovedAndSentInTheSameSync() {
+        // d16 was deleted with no signal, then came back (an old file was imported, or it was recorded again); the
+        // backup still holds the deleted copy, longer than the new one
+        val phone = listOf(ExportDay(d16, "s", 600_000), ExportDay(d17, "s", 600_000))
+        val server = listOf(ExportDay(d16, "s", 7_200_000))
+        val plan = SyncPlan.of(phone, { "x" }, emptyMap(), server, setOf(d16))
+        // the deleted copy leaves the backup and the day as it is now goes up: a sync never ends with it unbacked
+        assertEquals(listOf(d16), plan.remove)
+        assertEquals(listOf(d16, d17), plan.upload)
+        // and the long deleted copy does not come down over the new one
+        assertTrue(plan.download.isEmpty())
+        assertEquals(0, plan.same)
+    }
+
+    @Test
+    fun aDeletedDayThatIsOnThePhoneAgainGoesUpAlsoWhenItsOldStampWasSent() {
+        // the stamp of the copy that was sent is still remembered and equal: the server's copy is removed all the
+        // same, so the day must go up again
+        val plan = SyncPlan.of(listOf(ExportDay(d16, "s", 600_000)), { "x" }, mapOf(d16 to "x"), listOf(ExportDay(d16, "s", 600_000)), setOf(d16))
+        assertEquals(listOf(d16), plan.remove)
+        assertEquals(listOf(d16), plan.upload)
+        // not in the backup at all: nothing to remove, and it still goes up
+        val fresh = SyncPlan.of(listOf(ExportDay(d16, "s", 600_000)), { "x" }, emptyMap(), emptyList(), setOf(d16))
+        assertTrue(fresh.remove.isEmpty())
+        assertEquals(listOf(d16), fresh.upload)
     }
 
     @Test

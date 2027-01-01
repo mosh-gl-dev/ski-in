@@ -176,18 +176,20 @@ fun MainCountriesRoute(state: ShellState, prefs: Prefs, firstRun: Boolean, done:
         seededHere = true
         if (preCheck !in chosen) chosen.add(preCheck)
     }
+    // what is saved, counted and downloaded: never a country whose row the list no longer has (MainChoice)
+    val picked = MainChoice.picked(chosen, catalog)
     var askCell by remember { mutableStateOf(false) }
     // the number of the country (the server's, or the APK's until it comes), without the map the app ships
     val rows = PackCatalog.firstRunOrder(catalog, hereCc).map { c ->
         MainRowView(c.cc, SiteText.country(c.cc), c.sites, c.bytes, c.cc == hereCc)
     }
     // the room check and the mobile-data question count the catalogue's size while no plan can be made
-    val fetch = chosen.sumOf { cc -> PackCatalog.fetchBytes(cc, s?.plan(cc)?.fetchBytes, catalog) }
+    val fetch = picked.sumOf { cc -> PackCatalog.fetchBytes(cc, s?.plan(cc)?.fetchBytes, catalog) }
     val view = MainCountriesView(
         firstRun = firstRun,
         rows = rows,
-        chosen = chosen.toSet(),
-        mb = rows.filter { it.cc in chosen }.sumOf { PackPlan.mb(it.bytes) },
+        chosen = picked.toSet(),
+        mb = rows.filter { it.cc in picked }.sumOf { PackPlan.mb(it.bytes) },
         shortMb = PackPlan.shortMb(fetch, s?.freeBytes ?: Long.MAX_VALUE),
         net = s?.net ?: app.skiin.core.packs.PackNet.None,
         // only when the catalogue of the APK was read and gave nothing either
@@ -195,9 +197,9 @@ fun MainCountriesRoute(state: ShellState, prefs: Prefs, firstRun: Boolean, done:
     )
 
     fun finish(download: Boolean, cellular: Boolean) {
-        prefs.mainCountries = chosen.toList()
+        prefs.mainCountries = picked
         // on mobile data without the confirmation the queue waits for the next Wi-Fi ("ההורדה מתחילה לבד")
-        if (download) for (cc in chosen) PackDownloads.downloadCountry(ctx, cc, cellular)
+        if (download) for (cc in picked) PackDownloads.downloadCountry(ctx, cc, cellular)
         if (firstRun) done() else state.back()
     }
     MainCountriesScreen(
@@ -214,7 +216,7 @@ fun MainCountriesRoute(state: ShellState, prefs: Prefs, firstRun: Boolean, done:
             // ("בלי קליטה: אפשר לבחור") and the choice is kept as the preference; opened again, "שמור בלי להוריד"
             later = {
                 val offline = view.net == app.skiin.core.packs.PackNet.None
-                if (firstRun && !(offline && chosen.isNotEmpty())) done() else finish(download = false, cellular = false)
+                if (firstRun && !(offline && picked.isNotEmpty())) done() else finish(download = false, cellular = false)
             },
         ),
     )
@@ -230,6 +232,18 @@ fun MainCountriesRoute(state: ShellState, prefs: Prefs, firstRun: Boolean, done:
             onOutside = { askCell = false },
         )
     }
+}
+
+/** Which of the marked countries count on "איפה אתה גולש בעיקר". */
+object MainChoice {
+    /**
+     * The marked countries that still have a row. The list can change under the marks: the catalogue of the APK is
+     * replaced by the server's index when it arrives, and a country the server dropped loses its row, so it could
+     * neither be unmarked nor downloaded, yet it was saved and queued. With no list at all (nothing read yet, or no
+     * index and no catalogue) the marks stay whole: "שמור בלי להוריד" must not wipe the saved choice.
+     */
+    fun picked(chosen: List<String>, catalog: List<CatalogCountry>): List<String> =
+        if (catalog.isEmpty()) chosen.toList() else chosen.filter { cc -> catalog.any { it.cc == cc } }
 }
 
 /**

@@ -20,7 +20,12 @@ object DayDelete {
         Failed,
     }
 
-    /** Deletes the days [dates]: one day, or every ski day of a holiday. */
+    /**
+     * Deletes the days [dates]: one day, or every day of a holiday from its first to its last ski day that has a
+     * recording (DeleteRules.tripDates), so no recording of a rest day inside it is left behind unseen. A date of
+     * a day without a descent is remembered for the backup like the others; it was never in it, and is forgotten by
+     * the next sync.
+     */
     fun delete(ctx: Context, dates: Collection<LocalDate>): Outcome {
         val app = ctx.applicationContext
         if (dates.isEmpty()) return Outcome.Done

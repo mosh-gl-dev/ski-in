@@ -233,7 +233,7 @@ private fun RecordsCard(t: Trip, words: Words) {
         rows.add {
             RecordRow(
                 HistoryIcons.Trophy, stringResource(R.string.rec_big_day), words.two(words.dayName(t.dayNumber(d.date)), words.runs(d.sum.runs)),
-                words.dist1(d.sum.skiM), words,
+                words.dayDist(d.sum.skiM), words,
             )
         }
     }
@@ -317,7 +317,7 @@ private fun DaysList(t: Trip, words: Words, act: TripActions) {
                             Txt(
                                 stringResource(
                                     R.string.trip_day_sub_u, words.weekday(d.date), stringResource(R.string.hs_date_short, d.date.dayOfMonth, words.month(d.date)),
-                                    words.runs(d.sum.runs), words.amount(words.dist1(d.sum.skiM)),
+                                    words.runs(d.sum.runs), words.amount(words.dayDist(d.sum.skiM)),
                                 ),
                                 12.5f, color = Ink.Dim, line = 18f, maxLines = 1,
                             )
