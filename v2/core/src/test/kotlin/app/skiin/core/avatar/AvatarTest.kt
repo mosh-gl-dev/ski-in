@@ -137,6 +137,8 @@ class AvatarTest {
         assertNull(AvatarRules.cleanName("12345678901234567"))
         assertEquals("1234567890123456", AvatarRules.cleanName("1234567890123456"))
         assertNull(AvatarRules.cleanName("a\nb"))
+        assertEquals("ג'ו", AvatarRules.cleanName("ג'ו"))          // the geresh of a Hebrew name
+        assertNull(AvatarRules.cleanName("Dana!"))
         assertNull(AvatarRules.cleanName("dana!"))
         assertNull(AvatarRules.cleanName("   "))
     }

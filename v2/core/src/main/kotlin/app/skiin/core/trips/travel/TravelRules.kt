@@ -16,6 +16,20 @@ object TravelRules {
     const val FLIGHT_MIN_KMH = 250.0
 
     /**
+     * Not in the spec. A journey with fixes on the way is a flight only when some stretch of it, at least
+     * [FLIGHT_SURE_KM] long, was faster than this, km/h: the fastest trains run at 320 to 350 km/h and hold
+     * more than [FLIGHT_MIN_KMH] for an hour between two fixes of their cruise, a turboprop cruises at 450 and
+     * more, a jet at 700 and more.
+     */
+    const val FLIGHT_SURE_KMH = 400.0
+
+    /**
+     * Not in the spec. The speed of [FLIGHT_SURE_KMH] is measured over at least this much ground, km, so a
+     * vague fix (up to [MAX_FIX_ACCURACY_M] off) cannot make a train look like a plane for one minute.
+     */
+    const val FLIGHT_SURE_KM = 50.0
+
+    /**
      * Not in the spec. A jump this long is a flight already at [LONG_JUMP_MIN_KMH] on average, km: nobody
      * drives or rides a train 1,500 km at 120 km/h door to door, and a phone may stay off for hours after landing.
      */
@@ -79,4 +93,24 @@ object TravelRules {
      * its last, ms, when no flight bounds it on that side.
      */
     const val TRIP_EDGE_MS = 36 * 3_600_000L
+
+    /**
+     * Not in the spec. Two flights are legs of one journey when the second takes off within this long of the
+     * landing of the first, ms: a connection, also one with a night at the airport hotel.
+     */
+    const val CONNECTION_MS = 12 * 3_600_000L
+
+    /**
+     * Not in the spec. The flight there landed at most this long before the first ski day began, and the
+     * flight home took off at most this long after the last ended, ms. A flight farther away belongs to
+     * another journey (the flight home of the holiday before, when this one was driven to).
+     */
+    const val TRIP_FLIGHT_EDGE_MS = 3 * 86_400_000L
+
+    /**
+     * Not in the spec. The travel of a holiday is told from the recordings of this many days before its first
+     * ski day and after its last: [TRIP_FLIGHT_EDGE_MS], a connection before it, and a day for a recording
+     * file that is cut by another clock than the site's.
+     */
+    const val AROUND_DAYS = 5L
 }

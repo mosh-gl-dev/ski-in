@@ -43,6 +43,20 @@ class AvatarEditTest {
         assertFalse(AvatarEdit.open("דנה", null).copy(name = "  ").nameOk)
     }
 
+    @Test fun aSavedNameThatBreaksTheRuleDoesNotBlockTheFigure() {
+        // given in the group's dialog, which checked the length only
+        val e = AvatarEdit.open("ג.ו", Avatar(jacket = Jacket.Red)).copy(avatar = Avatar(jacket = Jacket.Violet))
+        assertTrue(e.nameOk)
+        assertEquals("ג.ו", e.nameToSave)           // kept as it is, not emptied
+        assertTrue(e.copy(name = " ג.ו ").nameOk)
+        // once it is edited the rule holds again
+        assertFalse(e.copy(name = "ג.וני").nameOk)
+        assertEquals("", e.copy(name = "ג.וני").nameToSave)
+        assertEquals("גוני", e.copy(name = "גוני").nameToSave)
+        // and it still cannot be emptied
+        assertFalse(e.copy(name = "").nameOk)
+    }
+
     @Test fun everyChoiceHasAName() {
         val all = Who.entries + Age.entries + Skin.entries + Helmet.entries + Lens.entries + Jacket.entries +
             Gloves.entries + Pants.entries + Skis.entries

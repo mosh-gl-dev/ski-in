@@ -8,5 +8,7 @@ class SkiInApp : Application() {
         // anonymous segments left from an earlier run go out now, not at the next recording (rule 9)
         runCatching { app.skiin.segments.AnonSegments.resend(this) }
         runCatching { app.skiin.settings.NoteSync.resend(this) }
+        // a map download the closing of the app cut goes on in any process of the app, also one started by the boot
+        runCatching { app.skiin.packs.PackDownloads.resumeSaved(this) }
     }
 }

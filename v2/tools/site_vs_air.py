@@ -29,8 +29,8 @@ RUN = {'novice': (60, 220, 90), 'easy': (70, 150, 255), 'intermediate': (255, 70
 Z = 17
 
 
-def tile_xy(lat, lon, z=Z):
-    n = 2 ** z
+def tile_xy(lat, lon, z=None):
+    n = 2 ** (Z if z is None else z)          # (Z is read now: a caller may ask for a closer zoom)
     return (lon + 180) / 360 * n, (1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * n
 
 

@@ -289,4 +289,16 @@ class PlannerTest {
         assertEquals(listOf("9", "3"), merged.of(ItemKind.TIP).map { it.id })
         assertTrue(merged.of(ItemKind.TIP)[0].pending)
     }
+
+    @Test
+    fun theDraftIsWrittenOnAChangeOnly() {
+        // opened from another site's page and left at once: the draft on the phone stays
+        val opened = Trip(site = "other")
+        val gate = DraftGate(opened)
+        assertFalse(gate.keeps(opened))
+        assertFalse(gate.keeps(Trip(site = "other")))
+        assertTrue(gate.keeps(opened.withAdults(3)))
+        // back at the opened value after a change: that is a change too
+        assertTrue(gate.keeps(opened))
+    }
 }

@@ -78,9 +78,14 @@ def _hash(token):
     return hashlib.sha256(token.encode('ascii')).hexdigest()
 
 
-def clean_name(s, lo, hi):
+def clean_name(s, lo, hi, plain=False):
+    """`plain`: a display name (spec 05, "שם תצוגה"): letters, digits, space and hyphen only. It is shown to the
+    group and beside public contributions, so nothing else (markup, control characters, symbols) is stored."""
     s = ' '.join(str(s or '').split())
     if not lo <= len(s) <= hi:
+        raise Err(400, 'bad_name')
+    # the apostrophe and the Hebrew geresh too (ג'ו, צ׳רלי): the same three marks as AvatarRules.NAME_MARKS on the phone
+    if plain and not all(c.isalpha() or c.isdecimal() or c in " -'\u2019\u05f3" for c in s):
         raise Err(400, 'bad_name')
     return s
 
@@ -148,7 +153,7 @@ class Store:
             if avatar_t is not None and (not isinstance(avatar_t, int) or isinstance(avatar_t, bool) or avatar_t < 0):
                 raise Err(400, 'bad_avatar')
         if name is not None:
-            self.q('UPDATE accounts SET name=? WHERE id=?', clean_name(name, NAME_MIN, NAME_MAX), aid)
+            self.q('UPDATE accounts SET name=? WHERE id=?', clean_name(name, NAME_MIN, NAME_MAX, plain=True), aid)
         newer = None
         if avatar is not None:
             # a phone clock ahead of the server's must not win for ever: no save is later than now

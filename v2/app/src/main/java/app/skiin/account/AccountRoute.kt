@@ -1,5 +1,6 @@
 package app.skiin.account
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -10,6 +11,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import app.skiin.R
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -65,14 +67,22 @@ fun AccountDeleteRoute(onExport: () -> Unit, onDone: () -> Unit, onCancel: () ->
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     var working by remember { mutableStateOf(false) }
+    // the deletion cannot be taken back once it began: the system back waits for it too (the screen's own "בטל",
+    // arrow and export do the same), so the person is never left in the app believing it was cancelled
+    BackHandler(enabled = working) {}
     AccountDeleteScreen(
         working, onExport,
         onDelete = {
             if (!working) {
                 working = true
                 scope.launch {
-                    withContext(Dispatchers.IO) { AccountData.deleteAccount(ctx) }
-                    onDone()
+                    try {
+                        // not cancellable: once it began, the phone is emptied whatever happens to the screen
+                        withContext(NonCancellable + Dispatchers.IO) { runCatching { AccountData.deleteAccount(ctx) } }
+                    } finally {
+                        // always: the app must not stay open on data that is gone
+                        onDone()
+                    }
                 }
             }
         },

@@ -46,6 +46,9 @@ object AboutRules {
         Licence("OpenStreetMap", "Open Database License (ODbL) 1.0", "https://opendatacommons.org/licenses/odbl/1-0/"),
         Licence("OpenSkiMap", "Open Database License (ODbL) 1.0", "https://openskimap.org/"),
         Licence("Open-Meteo", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"),
+        // the cities and the airports of assets/places/places.bin (the travel of a holiday)
+        Licence("GeoNames", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"),
+        Licence("OurAirports", "Public Domain", "https://ourairports.com/data/"),
         Licence("Kotlin, kotlinx.coroutines", "Apache License 2.0", "https://www.apache.org/licenses/LICENSE-2.0"),
         Licence("Android Jetpack (Compose, Room, AndroidX)", "Apache License 2.0", "https://www.apache.org/licenses/LICENSE-2.0"),
         Licence("Heebo", "SIL Open Font License 1.1", "https://openfontlicense.org/"),
@@ -84,6 +87,8 @@ fun AboutScreen(onBack: () -> Unit, onLicences: () -> Unit) {
         }
         Txt(stringResource(R.string.about_maps_credit), 12.5f, Modifier.padding(horizontal = 4.dp), color = Ink.Dim, line = 18f)
         Txt(stringResource(R.string.about_weather_credit), 12.5f, Modifier.padding(horizontal = 4.dp), color = Ink.Dim, line = 18f)
+        // CC BY 4.0 asks for the source, the licence and a word that the data was changed
+        Txt(stringResource(R.string.about_places_credit), 12.5f, Modifier.padding(horizontal = 4.dp), color = Ink.Dim, line = 18f)
     }
 }
 

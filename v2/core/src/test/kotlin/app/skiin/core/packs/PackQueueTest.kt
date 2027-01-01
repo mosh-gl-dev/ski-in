@@ -84,4 +84,40 @@ class PackQueueTest {
         assertEquals(2000L, PackResume.total("bytes 1000-1999/2000"))
         assertEquals(-1L, PackResume.total(null))
     }
+
+    @Test
+    fun anAutomaticUpdateThatGaveUpIsArmedAgainByTheNextIndex() {
+        val site = QueueItem(QueueItem.ofSite("aaaaaaaaaaa1"), order = 5, cellular = true, user = false)
+        val dead = site.copy(fails = PackRules.MAX_FAILS, retryAt = 999)
+        assertEquals(QueueState.Failed, PackQueue.state(dead, PackNet.Wifi, 0))
+        val again = PackQueue.addAuto(listOf(at, dead), site.copy(order = 9))
+        assertEquals(2, again.size)
+        val a = again.first { it.target == site.target }
+        assertEquals(QueueState.Ready, PackQueue.state(a, PackNet.Wifi, 0))
+        assertEquals(5L, a.order)
+        // one still trying keeps its count and its wait; a new target is added
+        val trying = site.copy(fails = 1, retryAt = 999)
+        assertEquals(listOf(trying), PackQueue.addAuto(listOf(trying), site))
+        assertEquals(listOf(at, site), PackQueue.addAuto(listOf(at), site))
+        // a download the user pressed stays "ההורדה לא הצליחה" until "נסה שוב", and stays the user's
+        val mine = at.copy(fails = PackRules.MAX_FAILS)
+        assertEquals(listOf(mine), PackQueue.addAuto(listOf(mine), at.copy(user = false)))
+    }
+
+    @Test
+    fun aSiteUpdateWithNothingLeftToFetchLeavesTheQueue() {
+        val one = QueueItem(QueueItem.ofSite("aaaaaaaaaaa1"), 5, true, fails = PackRules.MAX_FAILS, user = false)
+        val two = QueueItem(QueueItem.ofSite("bbbbbbbbbbb1"), 6, true, user = false)
+        assertEquals(listOf(at, two), PackQueue.dropSites(listOf(at, one, two), setOf("aaaaaaaaaaa1")))
+        // countries are never dropped by it, whatever their code
+        assertEquals(listOf(at, one, two), PackQueue.dropSites(listOf(at, one, two), setOf("AT")))
+    }
+
+    @Test
+    fun aCutDownloadIsReadyAgainFromItsSavedLine() {
+        // the process died while AT ran and FR waited for its next try: both lines come back and may run
+        val saved = PackQueue.encode(listOf(at, fr.copy(fails = 1, retryAt = 100)))
+        val back = PackQueue.decode(saved)
+        assertEquals(listOf(at.target, fr.target), PackQueue.pick(back, PackNet.Wifi, 100, emptySet()).map { it.target })
+    }
 }

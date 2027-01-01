@@ -1,6 +1,7 @@
 package app.skiin.history
 
 import android.content.Context
+import app.skiin.data.RecFiles
 import java.util.concurrent.ConcurrentHashMap
 
 /**
@@ -12,6 +13,9 @@ import java.util.concurrent.ConcurrentHashMap
 object HistorySites {
     private const val SP = "skiin.history.sites"
     private const val KEY = "seen"
+    /** The recording files [learn] looked at already, each as name:size:time. No position and no site in it. */
+    private const val KEY_FILES = "files"
+    private val learning = Any()
     private val seen = ConcurrentHashMap.newKeySet<String>()
     @Volatile private var read = false
 
@@ -21,6 +25,36 @@ object HistorySites {
         load(ctx)
         if (!seen.add(site)) return
         sp(ctx).edit().putStringSet(KEY, HashSet(seen)).apply()
+    }
+
+    /**
+     * Tells [saw] of the sites of every recording file that was not looked at yet, or that changed since: days that
+     * were restored, transferred or imported were not recorded by this phone, so nothing told of their sites, and
+     * they would be read without their map and stay days with no story. [siteAt] gives the catalogue id of the site
+     * a place is in. Reads files: never on the main thread.
+     */
+    fun learn(ctx: Context, files: RecFiles, siteAt: (Double, Double) -> String?) {
+        synchronized(learning) {
+            val sp = sp(ctx)
+            val known = sp.getStringSet(KEY_FILES, null) ?: emptySet<String>()
+            val now = HashSet<String>()
+            for (date in files.dates()) {
+                val f = files.file(date) ?: continue
+                val stamp = f.name + ":" + f.length() + ":" + f.lastModified()
+                if (stamp in known) {
+                    now.add(stamp)
+                    continue
+                }
+                // a file that could not be read is not noted, so it is looked at again the next time
+                try {
+                    val lines = files.lines(date) ?: continue
+                    for (id in RecSites.of(lines, siteAt)) saw(ctx, id)
+                    now.add(stamp)
+                } catch (_: Exception) {
+                }
+            }
+            if (now != known) sp.edit().putStringSet(KEY_FILES, now).apply()
+        }
     }
 
     /** Every site [saw] was told of. */

@@ -101,3 +101,18 @@ data class Trip(
     fun needsRebuild(before: Trip): Boolean =
         site != before.site || from != before.from || to != before.to || skiDays != before.skiDays || level != before.level
 }
+
+/**
+ * "הטיוטה נשמרת בכל שינוי" (spec 07): says when the draft is to be written. The trip the screen [opened] with is not
+ * a change: opened from another site's page and left at once, it must not replace the draft the user was editing.
+ * After the first change every value is written, the opened one too (a count raised and lowered back again).
+ */
+class DraftGate(private val opened: Trip) {
+    private var changed = false
+
+    fun keeps(trip: Trip): Boolean {
+        if (!changed && trip == opened) return false
+        changed = true
+        return true
+    }
+}

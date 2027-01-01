@@ -5,6 +5,9 @@ account), and the server asks Open-Meteo (free, no key, CC BY 4.0: the app names
 centre from the catalogue. So no third party ever sees a phone, its address or its position, and our log has the
 hour and the path only, as for every public call.
 
+All sites together make a bounded number of outbound calls a minute, an hour and a day (`BUDGET`): the call is public,
+so a loop over the site ids must not spend the weather service's allowance for everyone.
+
 A site's answer is kept and served for 30 minutes (spec 12: "ולכל היותר פעם ב-30 דקות"); a fetch that fails serves
 the last copy with its time and `stale: true`, so the phone shows its age. The daily summaries of every fetch are
 kept as the site's history (spec 12: "היסטוריה: בלי הגבלה").
@@ -22,6 +25,11 @@ FORECAST_DAYS = 7                 # spec 12: "תחזית ל-7 ימים"
 TIMEOUT_S = 10                    # not in the spec
 HISTORY_MAX_DAYS = 120            # not in the spec: one history answer covers a long holiday and more
 FAIL_WAIT_MS = 60_000             # not in the spec: after a failed fetch the service is asked again only this much later
+# Not in the spec. The call is public and has no account, and every site id is one outbound call: without a cap for
+# the whole server, a loop over the catalogue's ids would spend the weather service's free allowance (it is counted by
+# our one address) and every real page would lose its weather. (window in ms, calls out in it), well under that
+# allowance; over any of them the last copy is served, and the service is not asked.
+BUDGET = ((60_000, 60), (3_600_000, 600), (86_400_000, 5_000))
 SOURCE = 'open-meteo'
 URL = 'https://api.open-meteo.com/v1/forecast'
 HE_NONE = 'אין נתוני מזג אוויר כרגע'   # not in the spec
@@ -103,6 +111,22 @@ class Weather:
         self.locks = {}
         self.guard = threading.Lock()
         self.failed = {}                                   # site -> when its last fetch failed (ms)
+        self.budget = BUDGET
+        self.spent = {}                                    # window (ms) -> [which window, calls out in it]
+
+    def _may_fetch(self, now):
+        """Takes one outbound call from the budget of every window; False, and nothing taken, when one is used up."""
+        with self.guard:
+            for win, most in self.budget:
+                k = self.spent.get(win)
+                if k is not None and k[0] == now // win and k[1] >= most:
+                    return False
+            for win, most in self.budget:
+                k = self.spent.get(win)
+                if k is None or k[0] != now // win:
+                    k = self.spent[win] = [now // win, 0]
+                k[1] += 1
+            return True
 
     def _lock(self, site):
         with self.guard:
@@ -123,6 +147,12 @@ class Weather:
                 return self._answer(s.id, row[0], row[1], False)
             # the service is down: every phone opening a page must not wait for it again (nor hammer it) for a minute
             if now - self.failed.get(s.id, -FAIL_WAIT_MS) < FAIL_WAIT_MS:
+                if row:
+                    return self._answer(s.id, row[0], row[1], True)
+                raise Err(503, 'weather_unavailable', HE_NONE)
+            # the whole server's budget of outbound calls is used up: the last copy with its age, and no call out.
+            # Not marked as a failure of the site: the next window lets it through at once.
+            if not self._may_fetch(now):
                 if row:
                     return self._answer(s.id, row[0], row[1], True)
                 raise Err(503, 'weather_unavailable', HE_NONE)

@@ -37,4 +37,24 @@ object SiteHours {
     /** The planner's form; null when nothing usable is known (no closing warning at all, README). */
     fun of(hours: Map<String, String>, zone: ZoneId): ClosingHours? =
         if (hours.isEmpty()) null else ClosingHours.parse(hours, zone).takeIf { !it.isEmpty }
+
+    /**
+     * The last answer of "the closing hours of this site today", so the planner (which asks on every plan) gets the
+     * same object while nothing changed. The day the hours were saved on is part of the key: the site sends the same
+     * times every day, so the saved text does not change when today's state arrives, only its day does. Without it
+     * "no hours" worked out from yesterday's saved ones would be given all day.
+     */
+    class Memo {
+        private class Kept(val site: String, val day: LocalDate, val text: String?, val savedDay: String?, val hours: ClosingHours?)
+
+        @Volatile private var kept: Kept? = null
+
+        /** [text] and [savedDay] as they are kept now ([encode]d hours and the site's day they came on). */
+        fun hours(site: String, today: LocalDate, text: String?, savedDay: String?, zone: ZoneId): ClosingHours? {
+            kept?.let { m -> if (m.site == site && m.day == today && m.text == text && m.savedDay == savedDay) return m.hours }
+            val hours = if (text != null && current(savedDay, today)) of(decode(text), zone) else null
+            kept = Kept(site, today, text, savedDay, hours)
+            return hours
+        }
+    }
 }

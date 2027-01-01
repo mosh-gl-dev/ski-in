@@ -55,7 +55,8 @@ data class CityStay(
 
 /**
  * Tells flights and city stays from the positions of a holiday. Long drives and trains are no flights: they
- * are slower than [TravelRules.FLIGHT_MIN_KMH] on average. A silence at a ski site (the phone dozing) is
+ * are slower than [TravelRules.FLIGHT_MIN_KMH] from door to door, and with fixes on the way no stretch of
+ * them reaches [TravelRules.FLIGHT_SURE_KMH]. A silence at a ski site (the phone dozing) is
  * nothing: it neither jumps far nor lies in a city. Pure: the same fixes always give the same events.
  *
  * [isSki] tells whether a place is inside a ski site; [skiTest] makes it from the site catalogue.
@@ -144,6 +145,9 @@ class Travel(private val places: Places, private val isSki: (Double, Double) -> 
             val to = f[b]
             val d = km(from, to)
             if (d < TravelRules.FLIGHT_MIN_KM || !airborne(d, to.timeMs - from.timeMs)) continue
+            // with fixes on the way the two ends are inside the cruise and not at the stations, so a fast train
+            // passes the test above; a silence and a jump (one pair) has its ends where the journey began and ended
+            if (b - a >= 2 && !surelyFlew(f, a, b)) continue
             val flight = Flight(
                 places.airportNear(from.lat, from.lon), places.airportNear(to.lat, to.lon),
                 places.cityNear(from.lat, from.lon), places.cityNear(to.lat, to.lon),
@@ -152,6 +156,23 @@ class Travel(private val places: Places, private val isSki: (Double, Double) -> 
             out.add((a to b) to flight)
         }
         return out
+    }
+
+    /**
+     * Was some stretch of the fixes [a]..[b], at least [TravelRules.FLIGHT_SURE_KM] long, faster than any train
+     * ([TravelRules.FLIGHT_SURE_KMH])? A jump between two neighbours that is a flight by its length alone
+     * ([TravelRules.LONG_JUMP_KM]) counts as well.
+     */
+    private fun surelyFlew(f: List<TravelFix>, a: Int, b: Int): Boolean {
+        for (i in a until b) {
+            var j = i + 1
+            while (j < b && km(f[i], f[j]) < TravelRules.FLIGHT_SURE_KM) j++
+            val d = km(f[i], f[j])
+            val v = kmh(d, f[j].timeMs - f[i].timeMs)
+            if (d >= TravelRules.FLIGHT_SURE_KM && v >= TravelRules.FLIGHT_SURE_KMH) return true
+            if (j == i + 1 && d >= TravelRules.LONG_JUMP_KM && v >= TravelRules.LONG_JUMP_MIN_KMH) return true
+        }
+        return false
     }
 
     /**
@@ -189,7 +210,8 @@ class Travel(private val places: Places, private val isSki: (Double, Double) -> 
             if (prev != null && prev.city === s.city && s.fromMs - prev.toMs <= TravelRules.CITY_MERGE_MS &&
                 flights.none { it.departMs >= prev.toMs && it.arriveMs <= s.fromMs }
             ) {
-                merged[merged.size - 1] = CityStay(s.city, prev.fromMs, s.toMs, prev.nights + s.nights)
+                // counted anew over the whole stay: a night may lie in the silence between the two rows
+                merged[merged.size - 1] = CityStay(s.city, prev.fromMs, s.toMs, nights(prev.fromMs, s.toMs, s.city.lon))
             } else {
                 merged.add(s)
             }

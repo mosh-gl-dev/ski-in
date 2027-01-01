@@ -27,4 +27,12 @@ object AvatarMerge {
         repeat((attempt - 1).coerceIn(0, 30)) { ms = (ms * 2).coerceAtMost(AvatarRules.RETRY_MAX_MS) }
         return ms
     }
+
+    /**
+     * Whether an answer of the server with HTTP [status] ends a save for good: only a refusal that sending the same
+     * save again cannot change (4xx). A server that is restarting or busy (5xx), a timeout (408) and "too many
+     * calls" (429) pass, so the save keeps waiting and is tried again like one sent without signal; giving up on
+     * them left friends with the old figure for ever.
+     */
+    fun givesUp(status: Int): Boolean = status in 400..499 && status != 408 && status != 429
 }

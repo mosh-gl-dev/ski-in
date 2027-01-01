@@ -49,6 +49,8 @@ class Weather(ts.Base):
         self.app.weather.fetch = self.fake
         self.app.st.q('DELETE FROM weather_cache')
         self.app.weather.failed.clear()
+        self.app.weather.spent.clear()
+        self.app.weather.budget = wx.BUDGET
 
     def get(self, site=ISCHGL):
         return self.call('GET', '/v1/sites/%s/weather' % site)
@@ -130,6 +132,35 @@ class Weather(ts.Base):
         finally:
             self.app.log = lambda s: None
         self.assertTrue(lines and all(' anon /v1/sites/' in x for x in lines), lines)
+
+    def test_7_one_budget_for_all_sites(self):
+        """A loop over the site ids (the call is public) makes a bounded number of outbound calls."""
+        w = self.app.weather
+        w.budget = ((60_000, 2), (3_600_000, 3))
+        sites = [x for x in self.app.st.cat.by_id if x != ISCHGL][:4]
+        t0 = self.clock.t
+        hour = 3_600_000
+        t1 = self.clock.t = (t0 // hour + 1) * hour                           # the start of an hour: the windows are the clock's
+        try:
+            self.assertEqual(self.get()[0], 200)                              # Ischgl has a copy
+            self.assertEqual(self.get(sites[0])[0], 200)
+            s, b = self.get(sites[1])
+            self.assertEqual((s, b['error'], len(self.fake.urls)), (503, 'weather_unavailable', 2))
+            # a site with a copy that went old gets that copy, marked stale, and nothing goes out
+            self.clock.t += wx.FRESH_MS + 1
+            self.assertEqual(self.get(sites[1])[0], 200)                      # a new minute: the third of the hour
+            s, b = self.get()
+            self.assertEqual((s, b['stale'], b['t'], len(self.fake.urls)), (200, True, t1, 3))
+            self.assertEqual(self.get(sites[2])[0], 503)                      # the hour is used up
+            self.assertEqual(len(self.fake.urls), 3)
+            # the refusal is not kept against the site: the next hour lets it through at once
+            self.clock.t = t1 + hour
+            self.assertEqual(self.get(sites[2])[0], 200)
+            self.assertEqual(len(self.fake.urls), 4)
+        finally:
+            self.clock.t = t0
+            w.budget = wx.BUDGET
+            w.spent.clear()
 
 
 if __name__ == '__main__':

@@ -52,10 +52,13 @@ private val backdrop = Brush.verticalGradient(
 fun AvatarPreview(avatar: Avatar, description: String, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     var ready by remember { mutableStateOf(false) }
-    var failed by remember { mutableStateOf(false) }
+    // A phone without OpenGL ES 3 gets the flat figure from the first frame and the 3D view is never made: a GL
+    // view without a renderer fails once it is attached to the window.
+    val can3d = remember { AvatarView.supported(context) }
+    var failed by remember { mutableStateOf(!can3d) }
     var late by remember { mutableStateOf(false) }
-    val view = remember {
-        AvatarView(context).apply {
+    val view: AvatarView? = remember {
+        if (!can3d) null else AvatarView(context).apply {
             backdrop(Ink.SkyTop.toArgb(), Ink.SkyLow.toArgb(), Ink.SnowShade.toArgb(), Ink.SnowLight.toArgb())
             onReady = { ready = true }
             onFailed = { failed = true }
@@ -63,8 +66,8 @@ fun AvatarPreview(avatar: Avatar, description: String, modifier: Modifier = Modi
     }
     DisposableEffect(view) {
         onDispose {
-            view.onReady = null
-            view.onFailed = null
+            view?.onReady = null
+            view?.onFailed = null
         }
     }
     LaunchedEffect(Unit) {
@@ -72,13 +75,16 @@ fun AvatarPreview(avatar: Avatar, description: String, modifier: Modifier = Modi
         late = true
     }
     // a choice shows on the next frame, well within the 100 ms spec 05 allows
-    LaunchedEffect(avatar) { view.show(avatar) }
+    LaunchedEffect(avatar) { view?.show(avatar) }
     LifecycleResumeEffect(view) {
-        view.onResume()
-        onPauseOrDispose { view.onPause() }
+        view?.onResume()
+        onPauseOrDispose { view?.onPause() }
     }
     Box(modifier.background(backdrop).semantics { contentDescription = description }) {
-        if (!failed) AndroidView({ view }, Modifier.fillMaxSize())
+        if (view != null && !failed) {
+            val gl: AvatarView = view
+            AndroidView({ gl }, Modifier.fillMaxSize())
+        }
         when {
             failed || (late && !ready) -> FlatFigure(avatar, Modifier.fillMaxSize().background(backdrop))
             !ready -> Box(Modifier.fillMaxSize().background(backdrop))   // the backdrop only, over the empty surface

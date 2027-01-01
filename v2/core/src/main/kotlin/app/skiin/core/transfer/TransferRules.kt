@@ -36,3 +36,25 @@ object TransferRules {
     /** Not in the spec: a day file bigger than this (packed) is not backed up; a day at 1 Hz is about 1 MB packed. */
     const val BACKUP_DAY_MAX_BYTES = 48L * 1024 * 1024
 }
+
+/** What the backup check at the opening of the app does next. */
+enum class BackupStep { Nothing, DeleteOnServer, Backup }
+
+/** The order of the backup check: what is asked before what. Plain values in, so a test can hold the order. */
+object BackupCheck {
+    /**
+     * A "מחק מהשרת" that did not reach the server goes first, on any network and whether the switch is on or off:
+     * it is a small request, and it is there exactly because the user turned the backup off. Only then do the
+     * switch, Wi-Fi and the 24 hours decide on a backup. Nothing goes before the first run is done (the privacy
+     * screen is confirmed there) or while another flow runs.
+     */
+    fun next(
+        onboardDone: Boolean, autoBackup: Boolean, wifi: Boolean, running: Boolean, deletePending: Boolean, sinceBackupMs: Long,
+    ): BackupStep = when {
+        !onboardDone || running -> BackupStep.Nothing
+        deletePending -> BackupStep.DeleteOnServer
+        !autoBackup || !wifi -> BackupStep.Nothing
+        sinceBackupMs < TransferRules.BACKUP_EVERY_MS -> BackupStep.Nothing
+        else -> BackupStep.Backup
+    }
+}

@@ -14,6 +14,7 @@ import app.skiin.group.GroupUi
 import app.skiin.group.Point
 import app.skiin.group.STALE_MS
 import app.skiin.group.faceOf
+import app.skiin.group.friendFaceOf
 import app.skiin.map3d.Friend
 
 /** The numbers of friends on the map and as a destination. */
@@ -69,6 +70,8 @@ object FriendMarks {
             Friend(
                 m.id, m.name.ifEmpty { noName }, at.e, at.n, faceOf(m).jacket.toArgb(),
                 dim = dim(p, nowMs), note = if (showsAge(p, nowMs)) age(ageMinutes(p, nowMs)) else null, marked = m.id == marked,
+                // the small round figure (spec 05: a saved figure shows on the mountain map), not only the jacket's colour
+                face = friendFaceOf(m),
             )
         }
     }

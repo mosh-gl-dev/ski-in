@@ -6,45 +6,64 @@ import app.skiin.core.trips.Trip
 
 /**
  * What the summary of one holiday tells of its travel, picked out of all the travel events around it. No
- * words here: the words of "הגלישות שלי" live in the app (history/HistoryWords.kt), which reads the string
- * resources. How they are put together is in the comment of [TravelSummary.of].
+ * words here: the words of "הגלישות שלי" live in the app (history/TravelWords.kt), which reads the string
+ * resources.
  */
 class TravelSummary(
-    /** The flight there: the last flight that landed before the first ski day began. */
-    val outbound: Flight?,
-    /** The flight home: the first flight that took off after the last ski day ended. */
-    val homeward: Flight?,
+    /**
+     * The flights there, in time order: the last flight that landed before the first ski day began (no more
+     * than [TravelRules.TRIP_FLIGHT_EDGE_MS] before), with the legs of a connection before it
+     * ([TravelRules.CONNECTION_MS]).
+     */
+    val outbound: List<Flight>,
+    /** The flights home, in time order: the first flight that took off after the last ski day ended, and its connections. */
+    val homeward: List<Flight>,
     /** Flights while the holiday went on (from one ski area to another). */
     val between: List<Flight>,
-    /** City stays from the landing of [outbound] to the take-off of [homeward], in time order. */
+    /** City stays from the first landing of [outbound] to the last take-off of [homeward], in time order. */
     val stays: List<CityStay>,
 ) {
-    val isEmpty: Boolean get() = outbound == null && homeward == null && between.isEmpty() && stays.isEmpty()
+    val isEmpty: Boolean get() = outbound.isEmpty() && homeward.isEmpty() && between.isEmpty() && stays.isEmpty()
+
+    /** Every flight of the holiday, in time order. */
+    val flights: List<Flight> get() = outbound + between + homeward
 
     companion object {
         /**
          * The travel of a holiday that skied from [tripFromMs] to [tripToMs], out of [events] (from
-         * [Travel.events] over the recordings of the holiday's days and the days around it). On a side with no
-         * flight, stays count up to [TravelRules.TRIP_EDGE_MS] beyond the ski days (so the night before
-         * driving home may be the home town's own; nothing tells home here).
-         *
-         * The words (the app, Hebrew; a sketch of the contract):
-         *  - a place of a flight: the airport's city and its code, "תל אביב (TLV)" ([Airport.cityName]);
-         *    with no airport the city alone, "מינכן" ([City.name]); with neither, that end is left out;
-         *  - a flight: "טסת מ{from} ל{to}"; the prefix is glued to a Hebrew name and takes a hyphen before
-         *    Latin letters ("מ-Friedrichshafen"), as decision 87 does with names;
-         *  - a stay: "לילה ב{city}", "{n} לילות ב{city}", and with no night "ביקור ב{city}";
-         *  - the parts in time order, joined with " · ", the ski days ("3 ימי גלישה באישגל") between the
-         *    outbound flight with the stays before the first ski day, and the rest.
+         * [Travel.events] over the recordings of the holiday's days and [TravelRules.AROUND_DAYS] around them).
+         * On a side with no flight, stays count up to [TravelRules.TRIP_EDGE_MS] beyond the ski days (so the
+         * night before driving home may be the home town's own; nothing tells home here).
          */
         fun of(events: List<TravelEvent>, tripFromMs: Long, tripToMs: Long): TravelSummary {
-            val flights = events.filterIsInstance<Flight>()
-            val outbound = flights.lastOrNull { it.arriveMs <= tripFromMs }
-            val homeward = flights.firstOrNull { it.departMs >= tripToMs }
+            val flights = events.filterIsInstance<Flight>().sortedBy { it.departMs }
+            val edge = TravelRules.TRIP_FLIGHT_EDGE_MS
+
+            val outbound = ArrayList<Flight>()
+            var k = flights.indexOfLast { it.arriveMs <= tripFromMs }
+            if (k >= 0 && flights[k].arriveMs >= tripFromMs - edge) {
+                outbound.add(flights[k])
+                // a connection: the leg before landed a short while before this one took off
+                while (k > 0 && flights[k].departMs - flights[k - 1].arriveMs <= TravelRules.CONNECTION_MS) {
+                    k--
+                    outbound.add(0, flights[k])
+                }
+            }
+
+            val homeward = ArrayList<Flight>()
+            var n = flights.indexOfFirst { it.departMs >= tripToMs }
+            if (n >= 0 && flights[n].departMs <= tripToMs + edge) {
+                homeward.add(flights[n])
+                while (n < flights.size - 1 && flights[n + 1].departMs - flights[n].arriveMs <= TravelRules.CONNECTION_MS) {
+                    n++
+                    homeward.add(flights[n])
+                }
+            }
+
             val between = flights.filter { it.departMs < tripToMs && it.arriveMs > tripFromMs }
-            val from = outbound?.arriveMs ?: (tripFromMs - TravelRules.TRIP_EDGE_MS)
-            val to = homeward?.departMs ?: (tripToMs + TravelRules.TRIP_EDGE_MS)
-            val stays = events.filterIsInstance<CityStay>().filter { it.toMs >= from && it.fromMs <= to }
+            val from = outbound.firstOrNull()?.arriveMs ?: (tripFromMs - TravelRules.TRIP_EDGE_MS)
+            val to = homeward.lastOrNull()?.departMs ?: (tripToMs + TravelRules.TRIP_EDGE_MS)
+            val stays = events.filterIsInstance<CityStay>().filter { it.toMs >= from && it.fromMs <= to }.sortedBy { it.fromMs }
             return TravelSummary(outbound, homeward, between, stays)
         }
 

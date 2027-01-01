@@ -56,9 +56,9 @@ class AvatarView(context: Context) : GLSurfaceView(context) {
     }
 
     init {
-        val gles = (context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager)?.deviceConfigurationInfo?.reqGlEsVersion ?: 0
-        if (gles < GLES3) {
-            Log.w(GlUtil.TAG, "no OpenGL ES 3 for the avatar: " + Integer.toHexString(gles))
+        if (!supported(context)) {
+            // The host should not have made this view ([supported]): without a renderer it must not be put on a screen.
+            Log.w(GlUtil.TAG, "no OpenGL ES 3 for the avatar")
             ui.post { onFailed?.invoke() }
         } else {
             setEGLContextClientVersion(3)
@@ -162,8 +162,18 @@ class AvatarView(context: Context) : GLSurfaceView(context) {
         }
     }
 
-    private companion object {
-        const val GLES3 = 0x30000
-        const val EGL_OPENGL_ES3_BIT = 0x40
+    companion object {
+        private const val GLES3 = 0x30000
+        private const val EGL_OPENGL_ES3_BIT = 0x40
+
+        /**
+         * Whether this phone can draw the figure in 3D (OpenGL ES 3). Ask before making the view: a GLSurfaceView
+         * without a renderer fails when it is attached to a window, so on a phone without ES 3 the host draws the
+         * flat figure and never creates this view.
+         */
+        fun supported(context: Context): Boolean {
+            val am = context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
+            return (am?.deviceConfigurationInfo?.reqGlEsVersion ?: 0) >= GLES3
+        }
     }
 }

@@ -327,7 +327,7 @@ private fun TextAsk(
 @Composable
 fun MyNameAsk(ok: (String) -> Unit, cancel: () -> Unit) =
     TextAsk(stringResource(R.string.grp_myname_title), stringResource(R.string.grp_myname_hint), 16, "", ok, cancel,
-        valid = { it.trim().length in 2..16 })
+        valid = { app.skiin.core.avatar.AvatarRules.cleanName(it) != null })   // the rule of "השם שלי": the server refuses any other name
 
 /** "הזמנה לקבוצה": a link alone joins nobody. */
 @Composable

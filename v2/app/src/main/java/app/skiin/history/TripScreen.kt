@@ -46,7 +46,12 @@ import app.skiin.ui.TopBar
 import app.skiin.ui.Txt
 
 /** Everything the page of a holiday shows. [trip] is null when it is not among the stored days (it was deleted). */
-class TripView(val loading: Loading, val trip: Trip?)
+class TripView(
+    val loading: Loading,
+    val trip: Trip?,
+    /** "הדרך לשם ובחזרה": the flights and the city nights of the holiday; empty when the recordings hold none. */
+    val travel: List<TravelLine> = emptyList(),
+)
 
 /** What the page of a holiday can ask the shell for. */
 class TripActions(
@@ -87,6 +92,7 @@ fun TripScreen(v: TripView, act: TripActions) {
         Tiles(t, words)
         RecordsCard(t, words)
         DaysList(t, words, act)
+        TravelCard(v.travel)
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             SectionTitle(stringResource(R.string.trip_grades))
             GradeSplit(
@@ -235,6 +241,32 @@ private fun RecordRow(icon: IconDef, title: String, sub: String, value: String, 
             if (tag != null) Box(Modifier.padding(top = 3.dp)) { AmberTag(tag) }
         }
         Amount(value, unit, 22f, 26f)
+    }
+}
+
+/**
+ * "הדרך לשם ובחזרה": how the skier got to the holiday and home, as far as the recordings tell. With nothing to
+ * tell there is no title and no box: most people record only near ski sites.
+ */
+@Composable
+private fun TravelCard(lines: List<TravelLine>) {
+    if (lines.isEmpty()) return
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        SectionTitle(stringResource(R.string.trip_travel))
+        Card(Modifier.fillMaxWidth(), pad = PaddingValues(horizontal = 14.dp)) {
+            for ((i, l) in lines.withIndex()) {
+                if (i > 0) RowLine()
+                Row(
+                    Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(vertical = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Box(Modifier.size(40.dp).clip(CircleShape).background(Ink.AmberSoft), contentAlignment = Alignment.Center) {
+                        LineIcon(if (l.kind == TravelKind.FLIGHT) HistoryIcons.Plane else Icons.Bed, 22.dp, Ink.Amber)
+                    }
+                    Txt(l.text, 15f, Modifier.weight(1f), weight = 700, line = 21f)
+                }
+            }
+        }
     }
 }
 

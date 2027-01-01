@@ -39,12 +39,18 @@ object AvatarRules {
     const val MOUTH_ON_DARK = 0xFF2A150C.toInt()
 
     /**
+     * The apostrophe and the Hebrew geresh, as in ג'ו and צ׳רלי. Spec 05 lists letters, digits, space and hyphen only;
+     * without these a common Hebrew name cannot be typed at all (decided 2027-01-01). The server's clean_name has the same three.
+     */
+    const val NAME_MARKS = "'\u2019\u05F3"
+
+    /**
      * "השם שלי" cleaned for saving, or null when it breaks the rule: 2 to 16 letters, digits, spaces and hyphens, the
      * spaces at the ends cut (spec 05; spec 10, rule 2). No new lines, as no other character is let through.
      */
     fun cleanName(s: String): String? {
         val t = s.trim()
         if (t.length !in NAME_MIN..NAME_MAX) return null
-        return if (t.all { it.isLetterOrDigit() || it == ' ' || it == '-' }) t else null
+        return if (t.all { it.isLetterOrDigit() || it == ' ' || it == '-' || it in NAME_MARKS }) t else null
     }
 }

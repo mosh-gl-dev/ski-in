@@ -107,6 +107,17 @@ object PackDownloads {
         scope.launch { loop() }
     }
 
+    /**
+     * Starts the downloader when a download was left in the saved queue, and only then: for a process that starts
+     * without a screen (the Application, after a boot, with the recording service), so that a download the closing
+     * of the app cut goes on as soon as the app's process lives again. With an empty queue it does nothing, so such
+     * a process asks the server for nothing by itself.
+     */
+    fun resumeSaved(ctx: Context) {
+        val c = ctx.applicationContext
+        if (app == null && PackLocal.queue(c).isNotEmpty()) start(c)
+    }
+
     /** Looks at the queue now rather than at the next poll. */
     fun poke() {
         wake.trySend(Unit)
@@ -211,7 +222,7 @@ object PackDownloads {
             lastIndexTryMs = now
             refreshIndex(c, PackRules.INDEX_EVERY_MS)
         }
-        val items = PackLocal.queue(c)
+        val items = dropCurrentSites(c, PackLocal.queue(c))
         // a running item the network no longer allows (Wi-Fi gone, reception gone) stops and keeps its bytes
         for (it in items) if (jobs.containsKey(it.target) && PackQueue.state(it, net, now) != QueueState.Ready) jobs[it.target]?.cancel()
         // an automatic country update waits while guidance runs ("רק כשאין הנחיה פעילה"), and while the switch
@@ -267,6 +278,20 @@ object PackDownloads {
         val cc = item.country
         if (cc != null && item.user) PackLocal.setCountry(c, cc, true)
         if (item.user && cc != null && !onScreen) PackNotes.done(c, cc)
+    }
+
+    /**
+     * Takes off the queue the single-site updates that have nothing left to fetch (the site came with a download of
+     * its country, or left the index). One that runs is left alone: it takes itself off when it ends.
+     */
+    private fun dropCurrentSites(c: Context, items: List<QueueItem>): List<QueueItem> {
+        if (items.none { it.site != null }) return items
+        val index = PackLocal.index(c) ?: return items
+        val current = items.filter { it.site != null && !jobs.containsKey(it.target) && fetchList(c, index, it).isEmpty() }
+            .mapNotNull { it.site }.toSet()
+        if (current.isEmpty()) return items
+        for (s in current) live.remove(QueueItem.ofSite(s))
+        return PackLocal.editQueue(c) { q -> PackQueue.dropSites(q, current) }
     }
 
     /** A failed try: a cut without reception waits for it; any other failure counts, up to "ההורדה לא הצליחה". */
@@ -356,7 +381,8 @@ object PackDownloads {
             if (full && auto) add += QueueItem(QueueItem.ofCountry(plan.cc), now, cellular = false, user = false)
         }
         if (add.isEmpty()) return
-        PackLocal.editQueue(c) { q -> add.fold(q) { acc, it -> if (acc.any { a -> a.target == it.target }) acc else acc + it } }
+        // an automatic item that gave up is armed again by each new answer of the index ([PackQueue.addAuto])
+        PackLocal.editQueue(c) { q -> add.fold(q) { acc, it -> PackQueue.addAuto(acc, it) } }
         poke()
     }
 }

@@ -1,10 +1,13 @@
 package app.skiin.map
 
+import app.skiin.avatar.MyAvatar
+import app.skiin.core.avatar.Avatar
 import app.skiin.core.sitedoc.SiteDoc
 import app.skiin.group.GroupUi
 import app.skiin.group.GroupView
 import app.skiin.group.Member
 import app.skiin.group.Point
+import app.skiin.group.avatarOf
 import app.skiin.nav.Ischgl
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -83,6 +86,44 @@ class MapFriendsTest {
         val fs = FriendMarks.of(ui, doc, now, null, "חבר") { "" }
         assertEquals(300, fs.size)
         assertTrue(fs.none { it.colour == app.skiin.map3d.MapColors.PRIMARY })
+    }
+
+    @Test
+    fun aFriendIsDrawnAsTheirSmallRoundFigure() {
+        // who, age, skin, helmet, lens, jacket, gloves, pants, skis: a figure Dana saved
+        val saved = Avatar.fromCodes(listOf(1, 0, 2, 3, 1, 3, 4, 0, 0))!!
+        val ui = group().let { g ->
+            g.copy(group = g.group!!.copy(members = g.group!!.members.map { if (it.id == "dana") it.copy(avatar = saved.codes()) else it }))
+        }
+        val dana = FriendMarks.of(ui, doc, now, null, "חבר") { "" }.single()
+        val face = dana.face!!
+        assertEquals(saved.jacket.argb, face.jacket)
+        assertEquals(saved.helmet.argb, face.helmet)
+        assertEquals(saved.skin.argb, face.skin)
+        assertEquals(saved.lensSeen(), face.lens)
+        assertEquals(saved.jacket.argb, dana.colour)
+    }
+
+    @Test
+    fun myOwnFigureIsTheDefaultUntilISaveOneAndIsDroppedByAReset() {
+        val me = Member("me-${System.nanoTime()}", "משה", null, false)
+        try {
+            assertEquals(Avatar.seeded(me.id), avatarOf(me))          // not known to be me: as any member who never chose
+            MyAvatar.accountIs(me.id)
+            assertEquals(Avatar.DEFAULT, avatarOf(me))                // me: the figure the editor opens with
+            // a figure the server has for me (a new phone, before it is fetched) still comes first
+            val kept = Avatar.DEFAULT.surprise()
+            assertEquals(kept, avatarOf(me.copy(avatar = kept.codes())))
+            MyAvatar.reset()                                          // "מחק הכול"
+            assertNull(MyAvatar.account)
+            assertFalse(MyAvatar.isMe(me.id))
+            assertEquals(Avatar.seeded(me.id), avatarOf(me))
+            assertEquals("", MyAvatar.name)
+            assertFalse(MyAvatar.saved)
+            assertEquals(Avatar.DEFAULT, MyAvatar.avatar)
+        } finally {
+            MyAvatar.accountIs(null)
+        }
     }
 
     @Test

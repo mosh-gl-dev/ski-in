@@ -1,5 +1,6 @@
 package app.skiin.core.packs
 
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -23,5 +24,16 @@ class PackOrderTest {
         val plans = PackPlan.countries(index, emptyMap(), emptyMap(), emptySet(), shipped)
         assertEquals(listOf("AT", "FR"), PackPlan.order(plans, emptyList()).map { it.cc })
         assertEquals(listOf("FR", "AT"), PackPlan.order(plans, listOf("FR")).map { it.cc })
+    }
+
+    @Test
+    fun theCountryOfThePhoneIsMarkedWhenItBecomesKnown() {
+        // the list shows before the index or the first position came: nothing to mark yet, and nothing is used up
+        assertNull(PackPlan.preCheck(firstRun = true, hereCc = null, seeded = false, touched = false))
+        assertEquals("AT", PackPlan.preCheck(firstRun = true, hereCc = "AT", seeded = false, touched = false))
+        // once only, never over the user's own choice, and not when opened again from "מפות ואחסון"
+        assertNull(PackPlan.preCheck(firstRun = true, hereCc = "AT", seeded = true, touched = false))
+        assertNull(PackPlan.preCheck(firstRun = true, hereCc = "AT", seeded = false, touched = true))
+        assertNull(PackPlan.preCheck(firstRun = false, hereCc = "AT", seeded = false, touched = false))
     }
 }

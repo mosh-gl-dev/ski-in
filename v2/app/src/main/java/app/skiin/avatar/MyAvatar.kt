@@ -31,6 +31,10 @@ object MyAvatar {
         private set
 
     private var loaded = false
+
+    /** Goes up at every [reset], so a figure on its way to the screen from before it is not shown after it. */
+    @Volatile
+    private var epoch = 0
     private val ui by lazy { Handler(Looper.getMainLooper()) }
 
     /** Reads what is saved, once per process. */
@@ -41,8 +45,24 @@ object MyAvatar {
         account = Api.account(ctx)
     }
 
+    /**
+     * "מחק הכול" (the account's wipe): drops the name and the figure held in memory, so the erased person is not
+     * drawn, offered in the editor or sent to the server again, and the next [load] reads the storage anew. Also
+     * stops the sync of the erased profile.
+     */
+    fun reset() {
+        epoch++
+        loaded = false
+        account = null
+        show("", Avatar.DEFAULT, false)
+        AvatarSync.reset()
+    }
+
     /** My figure when [memberId] is me and I saved one: the group's copy may be older than this phone's. */
     fun of(memberId: String): Avatar? = if (saved && memberId == account) avatar else null
+
+    /** Whether [memberId] is my own account. */
+    fun isMe(memberId: String): Boolean = memberId == account
 
     /**
      * "שמור": written to the phone's storage before it returns, and marked for the server. False when storage
@@ -59,8 +79,9 @@ object MyAvatar {
      * null keeps "no figure saved yet".
      */
     fun adopt(ctx: Context, name: String, avatar: Avatar?, ms: Long) {
+        val at = epoch
         if (Prefs(ctx).saveProfile(name, avatar?.encode() ?: "", if (avatar == null) 0L else ms, pending = false)) {
-            ui.post { show(name, avatar ?: Avatar.DEFAULT, avatar != null) }
+            ui.post { if (at == epoch) show(name, avatar ?: Avatar.DEFAULT, avatar != null) }
         }
     }
 

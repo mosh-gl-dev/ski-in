@@ -1,6 +1,12 @@
 package app.skiin.sitepage
 
+import android.widget.Toast
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
+import app.skiin.group.GroupRepo
+import app.skiin.group.MyNameAsk
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -61,12 +67,33 @@ fun SitePageRoute(state: ShellState, id: String, part: String? = null) {
     PackAskDialogs(ask)
     // what skiers added: the server's approved items and my pending ones, else the copy kept (spec 07)
     var reload by remember { mutableIntStateOf(0) }
+    val scope = rememberCoroutineScope()
+    var askName by remember { mutableStateOf(false) }
+    // asked once for each time the page is opened: "not now" is not answered by the same question a moment later
+    var nameAsked by remember { mutableStateOf(false) }
     val community by produceState(CommunityState.LOADING, id, reload) {
         value = withContext(Dispatchers.IO) {
             ItemQueue.flush(context)
             CommunityRepo.load(context, id)
         }
+        // an item of the queue the server would not take is gone: said once
+        if (ItemQueue.refused > 0) {
+            Toast.makeText(context, R.string.add_queue_refused, Toast.LENGTH_LONG).show()
+            ItemQueue.seenRefused()
+        }
+        // an item queued without signal waits only for a display name (spec 10, rule 2): the question it never met
+        if (ItemQueue.waitsName && !nameAsked) {
+            nameAsked = true
+            askName = true
+        }
     }
+    if (askName) MyNameAsk(ok = { n ->
+        askName = false
+        scope.launch {
+            // the name set: load again, which sends the queue first. Not set (no signal): the item goes on waiting
+            if (runCatching { GroupRepo.setName(context, n) }.isSuccess) reload++
+        }
+    }, cancel = { askName = false })
     val forecast = rememberForecast(id)
     SitePageScreen(
         SitePageView(

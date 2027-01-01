@@ -89,6 +89,12 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
     var touched by remember { mutableStateOf(emptySet<AddField>()) }
     var busy by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
+    var picking by remember { mutableStateOf(false) }
+    var leaving by remember { mutableStateOf(false) }
+    var dup by remember { mutableStateOf<CommunityItem?>(null) }
+    var askName by remember { mutableStateOf(false) }
+    // what was being sent when the server asked for a display name: sent again, as it was, once the name is set
+    var held by remember { mutableStateOf<AddDraft?>(null) }
     LaunchedEffect(Unit) {
         withContext(Dispatchers.IO) { ItemQueue.flush(context) }
         // "פריט שלא נשלח במשך 30 ימים נמחק מהתור, והמשתמש מקבל הודעה"
@@ -96,11 +102,14 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
             message = context.getString(R.string.add_queue_dropped)
             ItemQueue.seenDropped()
         }
+        // an item of the queue the server would not take is gone: said once, not left to be wondered about
+        if (ItemQueue.refused > 0) {
+            message = context.getString(R.string.add_queue_refused)
+            ItemQueue.seenRefused()
+        }
+        // an item queued without signal waits only for a display name: the question it never met
+        if (ItemQueue.waitsName) askName = true
     }
-    var picking by remember { mutableStateOf(false) }
-    var leaving by remember { mutableStateOf(false) }
-    var dup by remember { mutableStateOf<CommunityItem?>(null) }
-    var askName by remember { mutableStateOf(false) }
 
     fun close() {
         AddDrafts.bySite.remove(site)
@@ -109,7 +118,8 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
     BackHandler { if (draft.dirty) leaving = true else close() }
 
     val texts = errorTexts()
-    val errors = AddRules.errors(draft)
+    // checked as the server will count it (runs of spaces as one): what passes here is not refused later for its length
+    val errors = AddRules.errors(ItemRules.normal(draft))
     fun err(f: AddField): String? = if (f in touched) errors[f]?.let { texts[it] } else null
 
     fun send(d: AddDraft) {
@@ -127,7 +137,10 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
                     Toast.makeText(context, R.string.add_queued, Toast.LENGTH_LONG).show()
                     close()
                 }
-                SendResult.NeedName -> askName = true
+                SendResult.NeedName -> {
+                    held = d
+                    askName = true
+                }
                 is SendResult.Failed -> message = r.he.ifEmpty {
                     context.getString(
                         when (r.code) {
@@ -144,7 +157,6 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
 
     /** The duplicate question first (spec 07, "כפילות"): the copy of the page, then the server when it answers. */
     fun trySend() {
-        if (draft.updates != null) return send(draft)
         val approved = community.page?.items.orEmpty().filter { !it.pending }
         AddRules.duplicate(draft, approved)?.let { dup = it; return }
         val p = draft.point
@@ -153,7 +165,7 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
         scope.launch {
             val found = withContext(Dispatchers.IO) {
                 runCatching {
-                    val body = JSONObject().put("kind", draft.kind.key).put("name", draft.name.trim()).put("lat", p.lat).put("lon", p.lon)
+                    val body = JSONObject().put("kind", draft.kind.key).put("name", ItemRules.clean(draft.name)).put("lat", p.lat).put("lon", p.lon)
                     Api.call(context, "POST", "/v1/sites/$site/items/check", body).optJSONObject("dup")
                 }.getOrNull()
             }
@@ -200,7 +212,7 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
         message?.let { Txt(it, 14f, color = Ink.Bad, weight = 700) }
         PrimaryButton(
             stringResource(if (busy) R.string.add_sending else R.string.add_send), { trySend() },
-            enabled = !busy && AddRules.canSend(draft), height = 56.dp, textSize = 17f, arrow = false,
+            enabled = !busy && errors.isEmpty(), height = 56.dp, textSize = 17f, arrow = false,
         )
         if (group.myName.isNotEmpty()) Txt(stringResource(R.string.add_credit, group.myName), 13f, color = Ink.Dim)
         Txt(stringResource(R.string.add_explain), 12.5f, color = Ink.Dim, line = 19f)
@@ -218,18 +230,28 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
     dup?.let { d ->
         AskDialog(
             stringResource(R.string.add_dup_title, d.name), stringResource(R.string.add_dup_update),
-            { dup = null; set(draft.copy(updates = d.id)); send(draft) },
+            // the choice goes with this one send and is not kept in the draft: were the send to fail and the name or
+            // the point then change, a different place would be sent as a replacement of this approved item
+            { dup = null; send(draft.copy(updates = d.id)) },
             stringResource(R.string.add_dup_new), { dup = null; send(draft) },
             onOutside = { dup = null },
         ) { DialogText(stringResource(R.string.add_dup_body)) }
     }
     if (askName) MyNameAsk(ok = { n ->
         askName = false
+        val waiting = held
+        held = null
         scope.launch {
             val ok = runCatching { GroupRepo.setName(context, n) }.isSuccess
-            if (ok) send(draft) else message = context.getString(R.string.add_failed)
+            when {
+                !ok -> message = context.getString(R.string.add_failed)
+                // sent as it was (with its "update this one" choice); a successful send flushes the queue too
+                waiting != null -> send(waiting)
+                // the name was asked for the queue alone
+                else -> withContext(Dispatchers.IO) { ItemQueue.flush(context) }
+            }
         }
-    }, cancel = { askName = false })
+    }, cancel = { askName = false; held = null })
 }
 
 /** The name a chosen spot gives the button: the lift, run or place. */

@@ -47,4 +47,22 @@ class SiteHoursTest {
         assertNull(SiteHours.of(emptyMap(), zone))
         assertNull(SiteHours.of(mapOf("*" to "late"), zone))
     }
+
+    /** The site sends the same times every day: the answer must change when only the saved day does. */
+    @Test
+    fun theMemoSeesTodaysHoursArriveWithTheSameText() {
+        val memo = SiteHours.Memo()
+        val today = LocalDate.of(2027, 1, 12)
+        val text = SiteHours.encode(mapOf("*" to "16:30"))
+        // asked before the site line brought today's state: yesterday's saved hours do not count
+        assertNull(memo.hours("x", today, text, "2027-01-11", zone))
+        // the line brings the same times, saved with today
+        val c = memo.hours("x", today, text, "2027-01-12", zone)
+        assertEquals(LocalTime.of(16, 30), c!!.timeOf("lift:b2"))
+        // nothing changed: the same object, so a screen can key on it
+        assertTrue(c === memo.hours("x", today, text, "2027-01-12", zone))
+        // past the site's midnight the kept answer is not given again
+        assertNull(memo.hours("x", today.plusDays(1), text, "2027-01-12", zone))
+        assertNull(memo.hours("y", today, null, null, zone))
+    }
 }

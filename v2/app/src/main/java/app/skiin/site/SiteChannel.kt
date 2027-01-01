@@ -285,9 +285,7 @@ object SiteChannel {
         return SiteRefs.closedIds(d, s.status, System.currentTimeMillis())
     }
 
-    private class HoursMemo(val site: String, val day: LocalDate, val text: String?, val hours: ClosingHours?)
-
-    @Volatile private var hoursMemo: HoursMemo? = null
+    private val hoursMemo = SiteHours.Memo()
 
     /**
      * When the lifts of [d] stop taking people today (README "Lift closing times", decision 135): the last closing times
@@ -301,11 +299,8 @@ object SiteChannel {
         val zone = SiteClock.zone(app, site, d.originLon)
         val today = LocalDate.now(zone)
         val sp = app.getSharedPreferences(SP, Context.MODE_PRIVATE)
-        val text = sp.getString("hours.$site", null)
-        hoursMemo?.let { m -> if (m.site == site && m.day == today && m.text == text) return m.hours }
-        val hours = if (text != null && SiteHours.current(sp.getString("hoursDay.$site", null), today)) SiteHours.of(SiteHours.decode(text), zone) else null
-        hoursMemo = HoursMemo(site, today, text, hours)
-        return hours
+        // the saved day is part of what the memo is kept by (SiteHours.Memo): the text alone is the same every day
+        return hoursMemo.hours(site, today, sp.getString("hours.$site", null), sp.getString("hoursDay.$site", null), zone)
     }
 
     // ------------------------------------------------------------------ questions

@@ -44,10 +44,29 @@ object ItemQueue {
         dropped = 0
     }
 
-    /** The request body of a draft: only the fields its kind has (the rest "מוסתרים ולא נשלחים"). */
+    /** Queued items the server refused (and so were deleted) since the last time a screen said so. */
+    @Volatile var refused = 0
+        private set
+
+    fun seenRefused() {
+        refused = 0
+    }
+
+    /**
+     * An item waits only for a display name (spec 10, rule 2: the name is asked at the first contribution). An item
+     * queued without signal never met that question, so the screen that flushed asks it, else the item would wait
+     * unseen until it is 30 days old. Cleared by a flush that went through the whole queue and met none.
+     */
+    @Volatile var waitsName = false
+        private set
+
+    /**
+     * The request body of a draft: only the fields its kind has (the rest "מוסתרים ולא נשלחים"). The texts go as the
+     * server will count them (ItemRules), so what the queue shows as waiting is what will be kept.
+     */
     fun body(d: AddDraft, cid: String): JSONObject {
         val fields = AddRules.fields(d.kind)
-        val o = JSONObject().put("cid", cid).put("kind", d.kind.key).put("name", d.name.trim()).put("detail", d.detail.trim())
+        val o = JSONObject().put("cid", cid).put("kind", d.kind.key).put("name", ItemRules.clean(d.name)).put("detail", ItemRules.text(d.detail))
         if (AddField.PRICE in fields) AddRules.price(d.price)?.let { o.put("price", it) }
         if (AddField.RATING in fields && d.rating > 0) o.put("rating", d.rating)
         d.point?.let { o.put("lat", it.lat).put("lon", it.lon) }
@@ -86,10 +105,12 @@ object ItemQueue {
 
     /**
      * Sends what waits, oldest first, until the server cannot be reached or fails. A refusal (a point outside the
-     * site, a bad field) drops the item: it would be refused again. A full day (429) and a server failure (5xx) keep
-     * it for a later try. Items 30 days old go unsent. Blocking.
+     * site, a bad field) drops the item: it would be refused again; [refused] counts it so a screen can say so. A
+     * full day (429), a missing display name ([waitsName]) and a server failure (5xx) keep it for a later try.
+     * Items 30 days old go unsent. Blocking.
      */
     fun flush(ctx: Context, nowMs: Long = System.currentTimeMillis()) = synchronized(lock) {
+        var name = false
         val files = dir(ctx).listFiles { f -> f.name.endsWith(".item") }.orEmpty().sortedBy { it.lastModified() }
         for (f in files) {
             val (at, site, body) = read(f) ?: run { f.delete(); null } ?: continue
@@ -103,14 +124,25 @@ object ItemQueue {
                 markSent(ctx)
                 f.delete()
             } catch (e: Api.Fail) {
-                if (e.status == 0 || e.status >= 500) return@synchronized
-                if (e.code == "no_name" || e.status == 429) continue      // kept: a name, or tomorrow, lets it through
-                Log.w("SkiIn", "queued item refused: ${e.code}")
-                f.delete()
+                when (ItemRules.afterFail(e.status, e.code)) {
+                    QueueStep.STOP -> return@synchronized
+                    QueueStep.KEEP -> {}                           // kept: tomorrow lets it through
+                    QueueStep.KEEP_FOR_NAME -> {
+                        name = true
+                        waitsName = true
+                    }
+                    QueueStep.REFUSED -> {
+                        Log.w("SkiIn", "queued item refused: ${e.code}")
+                        f.delete()
+                        refused++
+                    }
+                }
             } catch (e: Exception) {
                 return@synchronized
             }
         }
+        // only a pass over the whole queue knows that nothing waits for a name any more
+        waitsName = name
     }
 
     /** The items of [site] that wait in the queue, as my pending items. */

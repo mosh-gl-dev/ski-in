@@ -163,17 +163,21 @@ private fun StoredList(s: Stored) {
  */
 @Composable
 fun AccountDeleteScreen(working: Boolean, onExport: () -> Unit, onDelete: () -> Unit, onCancel: () -> Unit) {
+    // while "מוחק…" shows nothing leaves the screen: the deletion is already on its way and cannot be cancelled
+    val nothing: () -> Unit = {}
+    val export: () -> Unit = if (working) nothing else onExport
+    val cancel: () -> Unit = if (working) nothing else onCancel
     Page(
         gap = 16.dp,
         pinned = {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 PrimaryButton(stringResource(if (working) R.string.del_working else R.string.del_all), onDelete, enabled = !working, arrow = false)
-                TextLink(stringResource(R.string.del_export), onExport)
-                TextLink(stringResource(R.string.cancel), onCancel, color = Ink.Dim)
+                TextLink(stringResource(R.string.del_export), export, color = if (working) Ink.Dim else Ink.Primary)
+                TextLink(stringResource(R.string.cancel), cancel, color = Ink.Dim)
             }
         },
     ) {
-        TopBar(stringResource(R.string.acc_delete), onCancel)
+        TopBar(stringResource(R.string.acc_delete), cancel)
         Card(Modifier.fillMaxWidth(), pad = PaddingValues(16.dp), gap = 8.dp) {
             Txt(stringResource(R.string.del_intro), 15f, weight = 700)
             for (item in stringArrayResource(R.array.del_items)) Txt("• $item", 14.5f, line = 21f)

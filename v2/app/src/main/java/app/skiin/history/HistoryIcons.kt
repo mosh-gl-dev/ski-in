@@ -9,6 +9,8 @@ object HistoryIcons {
     val LongRun = IconDef("M6 4c6 3-3 6 3 9s-2 5 4 7M17 16l-4 4.2 5 .8")
     val Trophy = IconDef("M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1.2 4.5 3.4 4.8M17 6h3c0 3-1.2 4.5-3.4 4.8M12 14v4M8.5 20h7")
     val ChevronDown = IconDef("M6 9l6 6 6-6")
+    /** Not in the designs (the travel of a holiday came after them): a plane from above, in the line style of the others. */
+    val Plane = IconDef("M12 3v18M12 8.5l-8.5 6M12 8.5l8.5 6M12 18l-3.5 2.5M12 18l3.5 2.5")
     /** Towards the day before: the mirror of the chevron that leads forward. */
     val ChevronBack = IconDef("M9 6l6 6-6 6", directional = true)
 

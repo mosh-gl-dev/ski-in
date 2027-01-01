@@ -75,6 +75,22 @@ class AvatarTest(Base):
         me = self.call('GET', '/v1/me', token=tok)[1]
         self.assertEqual((me['name'], me['avatar']), (None, longer))
 
+    def test_the_display_name_is_letters_digits_space_and_hyphen(self):
+        _, tok = self.fresh()
+        for good in ('Dana', 'דנה כהן', 'Yoav-2', 'Zoë 7', "ג'ו", 'צ\u05f3רלי', '  Noa  '):
+            s, r = self.call('PUT', '/v1/me', {'name': good}, tok)
+            self.assertEqual((s, r), (200, {'ok': True}), good)
+            self.assertEqual(self.call('GET', '/v1/me', token=tok)[1]['name'], good.strip())
+        for bad in ('<b>x</b>', 'Dana!', 'a.b', 'Dan\u2620', 'Da\u0000na', 'Da\u200fna', 'Dan_a', 'x', 'a' * 17):
+            s, r = self.call('PUT', '/v1/me', {'name': bad}, tok)
+            self.assertEqual((s, r['error']), (400, 'bad_name'), repr(bad))
+        # a refused name changed nothing
+        self.assertEqual(self.call('GET', '/v1/me', token=tok)[1]['name'], 'Noa')
+        # the rule is the display name's only: a group's name keeps its own (spec 05: 2 to 24 characters)
+        self.call('PUT', '/v1/me', {'name': 'Anna'}, tok)
+        s, g = self.call('POST', '/v1/groups', {'name': 'החבר׳ה באישגל!'}, tok)
+        self.assertEqual(s, 200)
+
     def test_the_group_sees_the_figure(self):
         a, ta = self.new('Anna')
         b, tb = self.new('Ben')

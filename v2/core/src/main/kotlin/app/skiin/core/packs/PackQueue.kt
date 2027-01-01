@@ -100,6 +100,27 @@ object PackQueue {
         return items.map { if (it.target == item.target) merged else it }
     }
 
+    /**
+     * Queues an automatic update [item] (`user` false). A target already queued stays as it is, with one exception:
+     * an automatic item that gave up after [PackRules.MAX_FAILS] failures is armed again. No screen has "נסה שוב" for
+     * a single site, so without this a published fix whose first tries met a dead server would never arrive. It is
+     * called once per answer of the index, so a server that stays down is tried a few times per index check and not
+     * in a loop. An item the user pressed keeps its "ההורדה לא הצליחה" until the user presses "נסה שוב".
+     */
+    fun addAuto(items: List<QueueItem>, item: QueueItem): List<QueueItem> {
+        val old = items.firstOrNull { it.target == item.target } ?: return items + item
+        if (old.user || old.fails < PackRules.MAX_FAILS) return items
+        return items.map { if (it.target == item.target) it.copy(fails = 0, retryAt = 0L) else it }
+    }
+
+    /**
+     * Drops the single-site updates whose site is in [current]: the site is at the index's version already (a
+     * download of its country brought it) or the index no longer has it, so the line has nothing left to fetch. A
+     * failed one would otherwise stay in the saved queue for ever.
+     */
+    fun dropSites(items: List<QueueItem>, current: Set<String>): List<QueueItem> =
+        items.filterNot { it.site?.let { s -> s in current } == true }
+
     fun encode(items: List<QueueItem>): String = items.joinToString("\n") {
         listOf(it.target, it.order, it.cellular.bit(), it.paused.bit(), it.fails, it.user.bit(), it.retryAt).joinToString(" ")
     }

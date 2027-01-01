@@ -9,6 +9,8 @@ import app.skiin.Prefs
 import app.skiin.R
 import app.skiin.core.Rules
 import app.skiin.core.packs.PackNet
+import app.skiin.core.transfer.BackupCheck
+import app.skiin.core.transfer.BackupStep
 import app.skiin.core.transfer.DayMerge
 import app.skiin.core.transfer.ExportDay
 import app.skiin.core.transfer.Manifest
@@ -273,23 +275,43 @@ object TransferModel {
 
     /**
      * The automatic backup (spec 03): once in [TransferRules.BACKUP_EVERY_MS], on Wi-Fi only, up only. Called when
-     * the app opens; does nothing while another flow runs or when the switch is off.
+     * the app opens; does nothing while another flow runs or when the switch is off. A "מחק מהשרת" that waits goes
+     * first, whatever the switch and the network say ([BackupCheck]).
      */
     fun maybeBackup(ctx: Context) {
         val app = ctx.applicationContext
         val prefs = TransferPrefs(app)
         val wifi = PackNets.now(app) == PackNet.Wifi
         if (wifi) prefs.lastWifiMs = System.currentTimeMillis()
-        // nothing goes to the server before the first run is done (the privacy screen is confirmed there)
-        if (!Prefs(app).onboardDone || !Prefs(app).autoBackup || !wifi || running) return
-        if (prefs.deleteBackupPending) {
-            scope.launch { if (runCatching { BackupNet.deleteAll(app) }.isSuccess) prefs.deleteBackupPending = false }
-            return
+        val step = BackupCheck.next(
+            Prefs(app).onboardDone, Prefs(app).autoBackup, wifi, running, prefs.deleteBackupPending,
+            System.currentTimeMillis() - prefs.lastBackupMs,
+        )
+        when (step) {
+            BackupStep.Nothing -> Unit
+            BackupStep.DeleteOnServer -> scope.launch { deleteOnServer(app) }
+            BackupStep.Backup -> scope.launch {
+                // quietly: nothing of it shows on the screen, and a failure waits for the next opening
+                runCatching { syncWork(app, Flow.BackupNow, down = false, ask = false, quiet = true) }
+            }
         }
-        if (System.currentTimeMillis() - prefs.lastBackupMs < TransferRules.BACKUP_EVERY_MS) return
-        scope.launch {
-            // quietly: nothing of it shows on the screen, and a failure waits for the next opening
-            runCatching { syncWork(app, Flow.BackupNow, down = false, ask = false, quiet = true) }
+    }
+
+    /**
+     * Deletes the whole backup on the server. The request is marked as waiting before it goes, so one that is cut
+     * (no signal, the app closed in the middle) is sent again by [maybeBackup]; when the server took it the phone
+     * forgets what it had sent, as nothing of it is there any more.
+     */
+    private fun deleteOnServer(app: Context) {
+        val prefs = TransferPrefs(app)
+        prefs.deleteBackupPending = true
+        try {
+            BackupNet.deleteAll(app)
+            prefs.deleteBackupPending = false
+            prefs.sent = emptyMap()
+            prefs.backedDays = 0
+        } catch (_: Exception) {
+            // stays waiting
         }
     }
 
@@ -332,20 +354,10 @@ object TransferModel {
         go()
     }
 
-    /** "כיבוי הגיבוי" answered "מחק מהשרת": without signal it waits for the next backup check. */
+    /** "כיבוי הגיבוי" answered "מחק מהשרת": without signal it waits for the next backup check ([maybeBackup]). */
     fun deleteBackup(ctx: Context) {
         val app = ctx.applicationContext
-        scope.launch {
-            val prefs = TransferPrefs(app)
-            try {
-                BackupNet.deleteAll(app)
-                prefs.deleteBackupPending = false
-                prefs.sent = emptyMap()
-                prefs.backedDays = 0
-            } catch (_: Exception) {
-                prefs.deleteBackupPending = true
-            }
-        }
+        scope.launch { deleteOnServer(app) }
     }
 
     /** Not in the spec: a day's file shrinks about this much in gzip; only for the size shown before a sync. */

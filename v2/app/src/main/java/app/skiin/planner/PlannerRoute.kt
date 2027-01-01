@@ -98,7 +98,11 @@ fun PlannerRoute(site: String?, exits: PlannerExits) {
             trip = trip.withSite(it)
         }
     }
-    LaunchedEffect(trip) { withContext(Dispatchers.IO) { PlannerStore.keepDraft(context, SavedPlan(trip)) } }
+    // written on a change only, never for the value the screen opened with: see [DraftGate]
+    val gate = remember { app.skiin.core.planner.DraftGate(trip) }
+    LaunchedEffect(trip) {
+        if (gate.keeps(trip)) withContext(Dispatchers.IO) { PlannerStore.keepDraft(context, SavedPlan(trip)) }
+    }
 
     val catalog by produceState(Sites.cached()) { if (value == null) value = withContext(Dispatchers.IO) { Sites.catalog(context) } }
     val s = trip.site?.let { catalog?.site(it) }

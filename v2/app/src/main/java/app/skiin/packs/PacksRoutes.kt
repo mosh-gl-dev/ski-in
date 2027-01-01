@@ -152,7 +152,16 @@ fun MainCountriesRoute(state: ShellState, prefs: Prefs, firstRun: Boolean, done:
     var seeded by remember { mutableStateOf(false) }
     if (!seeded && s != null) {
         seeded = true
-        if (firstRun) hereCc?.let { chosen.add(it) } else chosen.addAll(prefs.mainCountries)
+        if (!firstRun) chosen.addAll(prefs.mainCountries)
+    }
+    // The first run's pre-check waits for the country to be known: the index or the first position often comes after
+    // the list first shows. Marked once, and not after the user touched a row.
+    var seededHere by remember { mutableStateOf(false) }
+    var touched by remember { mutableStateOf(false) }
+    val preCheck = PackPlan.preCheck(firstRun, hereCc, seededHere, touched)
+    if (preCheck != null) {
+        seededHere = true
+        if (preCheck !in chosen) chosen.add(preCheck)
     }
     var askCell by remember { mutableStateOf(false) }
     val rows = if (index == null) emptyList() else PackPlan.firstRunOrder(index.countries, hereCc).map { c ->
@@ -180,7 +189,10 @@ fun MainCountriesRoute(state: ShellState, prefs: Prefs, firstRun: Boolean, done:
         view,
         MainCountriesActions(
             back = { state.back() },
-            toggle = { cc -> if (!chosen.remove(cc)) chosen.add(cc) },
+            toggle = { cc ->
+                touched = true
+                if (!chosen.remove(cc)) chosen.add(cc)
+            },
             go = { finish(download = true, cellular = false) },
             cellular = { askCell = true },
             // "אבחר אחר כך" leaves without keeping anything, except without reception, where the spec lets one choose

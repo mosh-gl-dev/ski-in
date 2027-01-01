@@ -1,13 +1,20 @@
 package app.skiin.account
 
 import android.content.Context
+import android.os.Handler
+import android.os.Looper
 import app.skiin.Prefs
+import app.skiin.avatar.MyAvatar
+import app.skiin.history.HistorySites
 import app.skiin.net.Api
 import app.skiin.rec.RecordingService
 import app.skiin.settings.AppUnits
 import app.skiin.transfer.PhoneDays
+import app.skiin.transfer.TransferModel
 import app.skiin.transfer.TransferPrefs
 import app.skiin.ui.HistoryHub
+import java.net.HttpURLConnection
+import java.net.URL
 
 /** "מה שמור עליי בשרת" (spec 11): a count for each kind, as `GET /v1/me/stored` gives it. */
 data class Stored(
@@ -37,10 +44,15 @@ object AccountData {
         )
     }
 
-    /** "מחק את ימי הגלישה מהשרת": the backup goes, the phone stays as it is. */
+    /**
+     * "מחק את ימי הגלישה מהשרת": the backup goes, the phone stays as it is. The automatic backup is switched off
+     * with it (the question says so): left on, the next daily backup would send every day up again without asking.
+     */
     fun deleteBackup(ctx: Context) {
         Api.call(ctx, "DELETE", "/v1/backup")
+        Prefs(ctx).autoBackup = false
         TransferPrefs(ctx).apply {
+            deleteBackupPending = false
             sent = emptyMap()
             backedDays = 0
         }
@@ -48,59 +60,130 @@ object AccountData {
 
     /**
      * "מחק הכול" (spec 11; spec 10, rule 13): the phone is emptied at once and the server is asked to delete the
-     * account. Without signal the request waits in [AccountPrefs] and goes at the next start that has signal
-     * ([retry]). Map packs stay: they are nobody's. Returns true when the server already took the request.
+     * account. Without signal the request waits in [AccountPrefs], with the key of the account it is about, and goes
+     * at the next start that has signal ([retry]). The phone forgets the key either way, so whatever the person does
+     * next is a new account and the request that waits can never delete it ("גם אם המשתמש כבר התחיל חשבון חדש").
+     * Map packs stay: they are nobody's. Returns true when the server already took the request.
      */
+    @Synchronized
     fun deleteAccount(ctx: Context): Boolean {
         val app = ctx.applicationContext
+        val tried = current(app)
         // never had signal: there is no account on the server to delete
-        val sent = Api.account(app) == null || try {
-            Api.call(app, "DELETE", "/v1/me")
-            true
-        } catch (_: Exception) {
-            false
-        }
-        AccountPrefs(app).deletePending = !sent
+        val sent = tried == null || deleteOnServer(tried)
+        // a call that ran beside the request may have made another account meanwhile: it goes as well
+        val left = detach(app)
+        val waiting = ArrayList<OldAccount>()
+        if (!sent && tried != null) waiting.add(tried)
+        if (left != null && left != tried) waiting.add(left)
+        if (waiting.isNotEmpty()) AccountPrefs(app).apply { pending = pending + waiting }
         wipe(app)
         return sent
     }
 
     /** A deletion that could not be sent: sent now, quietly; it stays pending while there is no signal. */
+    @Synchronized
     fun retry(ctx: Context) {
         val app = ctx.applicationContext
         val p = AccountPrefs(app)
-        if (!p.deletePending) return
-        if (Api.account(app) == null) {
+        if (p.deletePending) {
+            // a request kept by an earlier build, which left the key where the calls use it
+            detach(app)?.let { p.pending = p.pending + it }
             p.deletePending = false
-            return
         }
-        try {
-            Api.call(app, "DELETE", "/v1/me")
-            p.deletePending = false
-        } catch (f: Api.Fail) {
-            // the server no longer knows it: nothing is left to delete
-            if (f.status == 401 || f.status == 404) p.deletePending = false
+        val waiting = p.pending
+        if (waiting.isEmpty()) return
+        val left = waiting.filterNot { deleteOnServer(it) }
+        if (left.size != waiting.size) p.pending = left
+    }
+
+    /** The account the calls use now with the server it is on, or null before the first call made one. */
+    private fun current(app: Context): OldAccount? {
+        val sp = app.getSharedPreferences(NET_PREFS, Context.MODE_PRIVATE)
+        val base = sp.getString("for", null)
+        val token = sp.getString("token", null)
+        return if (base.isNullOrBlank() || token.isNullOrBlank()) null else OldAccount(base, token)
+    }
+
+    /**
+     * Takes the account out of the place net/Api.kt keeps it in ("skiin.net": for, token, account), so the next call
+     * makes a new one. Under Api's own lock: its `token()` is synchronized on the object, and must not write a new
+     * account between the read and the removal here.
+     */
+    private fun detach(app: Context): OldAccount? = synchronized(Api) {
+        val old = current(app)
+        app.getSharedPreferences(NET_PREFS, Context.MODE_PRIVATE).edit().remove("for").remove("token").remove("account").commit()
+        old
+    }
+
+    /**
+     * `DELETE /v1/me` with the key of [a] itself, not through [Api.call]: that one uses the phone's account of now,
+     * and makes a new one when the server does not know the key. True when the account is gone from the server.
+     */
+    private fun deleteOnServer(a: OldAccount): Boolean {
+        var c: HttpURLConnection? = null
+        return try {
+            c = URL(a.base + "/v1/me").openConnection() as HttpURLConnection
+            c.requestMethod = "DELETE"
+            // as net/Api.kt: Android's default names the phone model and build
+            c.setRequestProperty("User-Agent", "SkiIn")
+            c.setRequestProperty("Authorization", "Bearer " + a.token)
+            c.connectTimeout = CONNECT_MS
+            c.readTimeout = Api.READ_MS
+            c.useCaches = false
+            PendingDeletes.gone(c.responseCode)
         } catch (_: Exception) {
+            false
+        } finally {
+            c?.disconnect()
         }
     }
 
-    /** Everything of the person on the phone: recordings, processed days, settings and the backup bookkeeping. */
+    /**
+     * Everything of the person on the phone: recordings, processed days, settings, the backup bookkeeping, and what
+     * the other screens keep ([WipeList]). Each step on its own, so one that fails does not leave the rest behind.
+     */
     private fun wipe(ctx: Context) {
         runCatching { RecordingService.stop(ctx) }
-        PhoneDays(ctx).deleteAll()
+        // a flow that is running stops at its next day: it must not write days back beside the deletion
+        runCatching { TransferModel.stop() }
+        runCatching { PhoneDays(ctx).deleteAll() }
         // the processed days of files that are gone are dropped by the next pass
-        HistoryHub.store(ctx).refresh()
-        Prefs(ctx).clearAll()
-        TransferPrefs(ctx).clear()
+        runCatching { HistoryHub.store(ctx).refresh() }
+        runCatching { WipeList.files(ctx.filesDir, ctx.cacheDir) }
+        runCatching { Prefs(ctx).clearAll() }
+        runCatching { TransferPrefs(ctx).clear() }
+        // which sites the person skied at: its own file, and a copy in memory
+        runCatching { HistorySites.clear(ctx) }
+        for (name in WipeList.PREFS) runCatching { ctx.getSharedPreferences(name, Context.MODE_PRIVATE).edit().clear().commit() }
         AppUnits.reset()
+        // the name and the figure live on in memory as Compose state: emptied on the main thread, before the first
+        // run shows again (the caller returns to the main thread after this was queued)
+        Handler(Looper.getMainLooper()).post { runCatching { MyAvatar.reset() } }
     }
+
+    /** The settings file of net/Api.kt. */
+    private const val NET_PREFS = "skiin.net"
+    private const val CONNECT_MS = 10_000
 }
 
-/** What must outlive the deletion of the account on the phone: the request to the server that is still to go. */
+/**
+ * What must outlive the deletion of the account on the phone: the requests to the server that are still to go, each
+ * with the key of the account it deletes. Written with commit: a request lost here is an account that stays.
+ */
 class AccountPrefs(ctx: Context) {
     private val sp = ctx.applicationContext.getSharedPreferences("skiin.account", Context.MODE_PRIVATE)
 
+    /** Only read: an earlier build kept the request as a flag and left the key in "skiin.net" ([AccountData.retry]). */
     var deletePending: Boolean
         get() = sp.getBoolean("deletePending", false)
-        set(v) = sp.edit().putBoolean("deletePending", v).apply()
+        set(v) {
+            sp.edit().putBoolean("deletePending", v).commit()
+        }
+
+    var pending: List<OldAccount>
+        get() = PendingDeletes.decode(sp.getString("pending", null))
+        set(v) {
+            sp.edit().putString("pending", PendingDeletes.encode(v)).commit()
+        }
 }

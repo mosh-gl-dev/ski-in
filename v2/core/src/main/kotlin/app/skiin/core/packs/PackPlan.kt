@@ -93,6 +93,15 @@ object PackPlan {
      */
     fun firstRunOrder(countries: List<PackCountry>, hereCc: String?): List<PackCountry> =
         countries.sortedWith(compareBy<PackCountry>({ if (it.cc == hereCc) 0 else 1 }, { -it.maps.size }, { it.cc }))
+
+    /**
+     * "המדינה של האתר מסומנת מראש": the country to mark now in the first-run list, or null. The country of the phone
+     * ([hereCc]) is often not known when the list first shows (the index or the first position comes a moment
+     * later), so it is marked whenever it becomes known, once ([seeded]), and never after the user marked or
+     * cleared a row ([touched]): the user's own choice is not changed under their finger.
+     */
+    fun preCheck(firstRun: Boolean, hereCc: String?, seeded: Boolean, touched: Boolean): String? =
+        if (firstRun && !seeded && !touched) hereCc else null
 }
 
 /** What a press of "הורד" or "עדכן" leads to (spec 10, rule 11), before anything downloads. */

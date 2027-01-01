@@ -2,7 +2,6 @@ package app.skiin.core.trips.travel
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
@@ -18,6 +17,7 @@ object Trav {
     val inn = Airport("INN", "Innsbruck Airport", "Innsbruck", "אינסברוק", "AT", 47.2603, 11.3439, false)
     val muc = Airport("MUC", "Munich Airport", "Munich", "מינכן", "DE", 48.3538, 11.7861, true)
     val nan = Airport("NAN", "Nadi International Airport", "Nadi", "", "FJ", -17.7554, 177.4434, true)
+    val vie = Airport("VIE", "Vienna International Airport", "Vienna", "וינה", "AT", 48.1103, 16.5697, true)
     val apw = Airport("APW", "Faleolo International Airport", "Apia", "", "WS", -13.8300, -172.0083, false)
 
     val telAviv = City("Tel Aviv", "תל אביב", "IL", 32.0809, 34.7806, 432_892)
@@ -26,7 +26,7 @@ object Trav {
     /** Made up, just east of the date line. */
     val eastOfLine = City("East", "", "ZZ", -16.0, -179.95, 200_000)
 
-    val places = Places(listOf(apw, inn, muc, nan, tlv), listOf(munich, telAviv, eastOfLine, innsbruck))
+    val places = Places(listOf(apw, inn, muc, nan, tlv, vie), listOf(munich, telAviv, eastOfLine, innsbruck))
 
     /** Two made-up round ski sites: one where Ischgl is, one 11 km from the centre of Innsbruck. */
     val ischgl = doubleArrayOf(46.97, 10.29, 8.0)
@@ -269,11 +269,13 @@ class TravelTest {
         val e = travel.events(fixes)
         assertEquals(2, flights(e).size)
         val s = TravelSummary.of(e, at(1, 8), at(3, 15, 30))
-        assertNotNull(s.outbound)
-        assertSame(tlv, s.outbound!!.fromAirport)
-        assertSame(inn, s.outbound.toAirport)
-        assertSame(inn, s.homeward!!.fromAirport)
-        assertSame(tlv, s.homeward.toAirport)
+        val there = s.outbound.single()
+        assertSame(tlv, there.fromAirport)
+        assertSame(inn, there.toAirport)
+        val home = s.homeward.single()
+        assertSame(inn, home.fromAirport)
+        assertSame(tlv, home.toAirport)
+        assertEquals(listOf(there, home), s.flights)
         assertTrue(s.between.isEmpty())
         val stay = s.stays.single()
         assertSame(innsbruck, stay.city)
@@ -287,5 +289,92 @@ class TravelTest {
     fun theSummaryOfAHolidayWithNoTravelIsEmpty() = with(Trav) {
         val e = travel.events((0..2).flatMap { skiDay(it) + ischglNight(it) })
         assertTrue(TravelSummary.of(e, at(0, 8), at(2, 15, 30)).isEmpty)
+    }
+
+    @Test
+    fun aFastTrainWithFixesOnTheWayIsNoFlight() = with(Trav) {
+        // Paris to Lyon: about 390 km in 80 minutes, 295 km/h between every two fixes of the ride
+        val paris = doubleArrayOf(48.8443, 2.3740)
+        val lyon = doubleArrayOf(45.7606, 4.8594)
+        for (step in listOf(1, 10)) {
+            val fixes = stay(paris[0], paris[1], at(0, 6), at(0, 7)) +
+                line(paris[0], paris[1], lyon[0], lyon[1], at(0, 7), at(0, 8, 20), step) +
+                stay(lyon[0], lyon[1], at(0, 8, 21), at(0, 9))
+            assertTrue("a fix every $step min", flights(travel.events(fixes)).isEmpty())
+            // and with the phone awake only in the middle of the ride, both ends of the row inside the cruise
+            val cruise = line(paris[0], paris[1], lyon[0], lyon[1], at(0, 7), at(0, 8, 20), step).drop(1).dropLast(1)
+            assertTrue("the cruise alone, a fix every $step min", flights(travel.events(cruise)).isEmpty())
+        }
+    }
+
+    @Test
+    fun aShortFlightWithFixesInTheAirIsStillAFlight() = with(Trav) {
+        // a turboprop from Vienna to Innsbruck: about 390 km, 50 minutes, a fix every minute all the way
+        val air = line(vie.lat, vie.lon, inn.lat, inn.lon, at(0, 9), at(0, 9, 50))
+        val fixes = stay(vie.lat, vie.lon, at(0, 8), at(0, 8, 59)) + air + stay(inn.lat, inn.lon, at(0, 9, 51), at(0, 10, 30))
+        val f = flights(travel.events(fixes)).single()
+        assertTrue(f.seenInAir)
+        assertSame(vie, f.fromAirport)
+        assertSame(inn, f.toAirport)
+    }
+
+    @Test
+    fun aNightInTheSilenceBetweenTwoRowsOfACityIsCounted() = with(Trav) {
+        // the last fix in Innsbruck in the afternoon, the next one 17 hours later: two rows, one stay, one night
+        val fixes = stay(innsbruck.lat, innsbruck.lon, at(0, 14), at(0, 16), 10) + stay(innsbruck.lat, innsbruck.lon, at(1, 9), at(1, 10), 10)
+        val s = stays(travel.events(fixes)).single()
+        assertSame(innsbruck, s.city)
+        assertEquals(at(0, 14), s.fromMs)
+        assertEquals(at(1, 10), s.toMs)
+        assertEquals(1, s.nights)
+    }
+
+    @Test
+    fun bothLegsOfAConnectionAreInTheSummary() = with(Trav) {
+        val fixes =
+            stay(tlv.lat, tlv.lon, at(0, 3), at(0, 4, 30)) +
+                // two hours at the airport of Vienna, with fixes
+                stay(vie.lat, vie.lon, at(0, 8), at(0, 10)) +
+                stay(inn.lat, inn.lon, at(0, 11), at(0, 11, 30)) + line(inn.lat, inn.lon, 46.97, 10.29, at(0, 11, 30), at(0, 13, 30)) +
+                ischglNight(0) + skiDay(1) + ischglNight(1) + skiDay(2) +
+                line(46.97, 10.29, inn.lat, inn.lon, at(2, 16), at(2, 18)) + stay(inn.lat, inn.lon, at(2, 18), at(2, 19)) +
+                stay(vie.lat, vie.lon, at(2, 20), at(2, 21, 30)) +
+                stay(tlv.lat, tlv.lon, at(3, 1), at(3, 2))
+        val e = travel.events(fixes)
+        assertEquals(4, flights(e).size)
+        val s = TravelSummary.of(e, at(1, 8), at(2, 15, 30))
+        assertEquals(listOf("TLV>VIE", "VIE>INN"), s.outbound.map { "${it.fromAirport}>${it.toAirport}" })
+        assertEquals(listOf("INN>VIE", "VIE>TLV"), s.homeward.map { "${it.fromAirport}>${it.toAirport}" })
+        assertTrue(s.between.isEmpty())
+        assertEquals(4, s.flights.size)
+    }
+
+    private fun flight(from: Airport, to: Airport, departMs: Long, arriveMs: Long) =
+        Flight(from, to, null, null, departMs, arriveMs, Places.km(from.lat, from.lon, to.lat, to.lon), false)
+
+    @Test
+    fun aFlightLongBeforeOrAfterTheHolidayIsNotItsFlight() = with(Trav) {
+        // flew home from the holiday before five days earlier and drove to this one; flew away a week after it
+        val before = flight(inn, tlv, at(-5, 10), at(-5, 14))
+        val after = flight(tlv, muc, at(10, 6), at(10, 10))
+        val s = TravelSummary.of(listOf(before, after), at(0, 8), at(3, 15))
+        assertTrue(s.outbound.isEmpty())
+        assertTrue(s.homeward.isEmpty())
+        assertTrue(s.isEmpty)
+        // within three days it is the holiday's own
+        val near = flight(tlv, muc, at(-2, 6), at(-2, 10))
+        assertEquals(listOf(near), TravelSummary.of(listOf(before, near), at(0, 8), at(3, 15)).outbound)
+    }
+
+    @Test
+    fun aFlightADayBeforeTheOutboundOneIsNoConnection() = with(Trav) {
+        val earlier = flight(inn, tlv, at(-2, 6), at(-2, 10))
+        val there = flight(tlv, muc, at(-1, 12), at(-1, 16))
+        val hop = flight(muc, inn, at(1, 18), at(1, 19))
+        val s = TravelSummary.of(listOf(hop, there, earlier), at(0, 8), at(3, 15))
+        assertEquals(listOf(there), s.outbound)
+        // a flight while the holiday went on is neither the way there nor the way home
+        assertEquals(listOf(hop), s.between)
+        assertTrue(s.homeward.isEmpty())
     }
 }

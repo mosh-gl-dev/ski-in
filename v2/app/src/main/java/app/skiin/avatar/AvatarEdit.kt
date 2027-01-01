@@ -28,12 +28,16 @@ data class AvatarEdit(
     /**
      * Whether "השם שלי" may be saved as it is: empty while no name was ever saved (the name is required only before
      * a group or a contribution, spec 10 rule 2), else 2 to 16 letters, digits, spaces and hyphens. A saved name
-     * cannot be emptied: the server keeps one.
+     * cannot be emptied: the server keeps one. A saved name left as it is passes even when it breaks the rule (it
+     * was given where only the length was checked): it must not block saving the figure.
      */
-    val nameOk: Boolean get() = name.isBlank() && savedName.isEmpty() || AvatarRules.cleanName(name) != null
+    val nameOk: Boolean get() = name.isBlank() && savedName.isEmpty() || AvatarRules.cleanName(name) != null || nameKept
 
-    /** The name to save: cleaned, or empty when none was given. */
-    val nameToSave: String get() = AvatarRules.cleanName(name) ?: ""
+    /** The name to save: cleaned, the saved one when it was not touched, or empty when none was given. */
+    val nameToSave: String get() = AvatarRules.cleanName(name) ?: if (nameKept) savedName else ""
+
+    /** The saved name was not changed. */
+    private val nameKept: Boolean get() = savedName.isNotEmpty() && name.trim() == savedName
 
     companion object {
         /** The editor opened on what is saved; the figure of a first opening is the spec's default. */

@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -24,6 +25,7 @@ import app.skiin.core.trips.StatsRange
 import app.skiin.core.trips.Trips
 import app.skiin.data.History
 import app.skiin.data.HistoryStore
+import app.skiin.data.RecFiles
 import app.skiin.data.RecImporter
 import app.skiin.history.DayLineActions
 import app.skiin.history.DayLineScreen
@@ -36,8 +38,11 @@ import app.skiin.history.ImportScreen
 import app.skiin.history.ImportState
 import app.skiin.history.Loading
 import app.skiin.history.TripActions
+import app.skiin.history.TravelLine
 import app.skiin.history.TripScreen
+import app.skiin.history.TripTravel
 import app.skiin.history.TripView
+import app.skiin.history.rememberTravelWords
 import app.skiin.history.rememberWords
 import app.skiin.home.HomeHistory
 import app.skiin.home.HomeRules
@@ -107,12 +112,25 @@ object HistoryHub {
  * The sites a day can be read at: every site whose map is on the phone (the shipped one, the downloaded packs) that
  * the recording was ever at (HistorySites), each with its catalogue name, country and clock (decision 71). A day at a
  * site without a map on the phone stays a day with no story, as before.
+ *
+ * Called by the store on its own thread, at the start of a pass that has a day to compute.
  */
 object HistoryMaps {
     fun sites(app: Context, maps: MapStore): List<SiteMap> {
-        val seen = HistorySites.all(app)
-        val ids = listOf(PackStore.SHIPPED) + PackStore.sites(app).filter { it in seen && it != PackStore.SHIPPED }
         val catalog = Sites.catalog(app)
+        val packs = PackStore.sites(app).filter { it != PackStore.SHIPPED }
+        // Days that were restored, transferred or imported were not recorded here, so nothing told HistorySites of
+        // their sites: their files are looked at before the days are computed, or they would be stored with no
+        // story for good. With no downloaded map there is nothing to choose, and no file is read.
+        if (packs.isNotEmpty()) {
+            try {
+                HistorySites.learn(app, RecFiles(RecordingService.recDir(app))) { lat, lon -> catalog.siteAt(lat, lon)?.id }
+            } catch (t: Exception) {
+                android.util.Log.e("SkiIn", "history: the sites of the recordings were not looked up (" + t.javaClass.simpleName + ")")
+            }
+        }
+        val seen = HistorySites.all(app)
+        val ids = listOf(PackStore.SHIPPED) + packs.filter { it in seen }
         return ids.mapNotNull { id ->
             // one map that cannot be read does not keep the days of the others from being read
             val doc = try { maps.load(id, null).doc } catch (_: Exception) { return@mapNotNull null }
@@ -240,8 +258,25 @@ fun StatsRoute(tabs: @Composable () -> Unit) {
 fun TripRoute(state: ShellState, id: String) {
     val (h, store) = rememberHistory()
     val trip = remember(h.days, id) { Trips.group(h.days).firstOrNull { it.id == id } }
+    val context = LocalContext.current
+    val travelWords = rememberTravelWords()
+    // The recordings around the holiday and the places asset are read off the main thread, once for the holiday
+    // as it is now (a day read again every half minute while recording does not start it anew). Until it is ready,
+    // and when the recordings hold no travel, the page shows nothing about it.
+    val travel by produceState(emptyList<TravelLine>(), trip?.id, trip?.last, travelWords) {
+        val t = trip
+        value = if (t == null) emptyList<TravelLine>() else withContext(Dispatchers.IO) {
+            try {
+                travelWords.lines(TripTravel.summary(context, t))
+            } catch (e: Throwable) {
+                // the reason is not logged with its text: it may quote a line of a recording
+                android.util.Log.e("SkiIn", "history: the travel of a holiday was not read (" + e.javaClass.simpleName + ")")
+                emptyList<TravelLine>()
+            }
+        }
+    }
     TripScreen(
-        TripView(loadingOf(h), trip),
+        TripView(loadingOf(h), trip, travel),
         TripActions(
             back = { state.back() },
             play = { state.go(Dest.Soon(R.string.trip_play)) },
