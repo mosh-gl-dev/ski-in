@@ -2,6 +2,8 @@ package app.skiin.map.edit
 
 import android.content.Context
 import app.skiin.core.sitedoc.SiteDocParser
+import app.skiin.map.MapFiles
+import app.skiin.packs.PackStore
 import app.skiin.site.MapUpdates
 import app.skiin.core.sitedoc.ops.DocHeights
 import app.skiin.core.sitedoc.ops.DocJson
@@ -30,6 +32,18 @@ interface EditFiles {
      * instead of the asset; null where there is none.
      */
     fun publishedDoc(site: String): File? = null
+
+    /**
+     * The site's map as it came to the phone, before the published update and the user's edits: the app's asset, or on
+     * the phone a downloaded country pack (app.skiin.map.MapFiles). Null when the phone has no map of the site.
+     */
+    fun shippedDoc(site: String): String? = asset(EditConst.assetDoc(site))
+
+    /** The height grid that came with [shippedDoc], or null. */
+    fun shippedHeights(site: String): String? = asset(EditConst.assetHeights(site))
+
+    /** Changes when [shippedDoc] of the site is another file (a pack downloaded again); empty for the app's asset. */
+    fun shippedStamp(site: String): String = ""
 }
 
 /** The phone: app assets, <external files>/maps (as MapStore), filesDir/edits. Call off the main thread. */
@@ -49,6 +63,14 @@ class AndroidEditFiles(context: Context) : EditFiles {
     override val personalDir: File get() = File(app.filesDir, EditConst.PERSONAL_DIR)
 
     override fun publishedDoc(site: String): File = MapUpdates.file(app, site)
+
+    // as MapStore reads them: a downloaded pack before the asset. Without this the edit knew only the shipped site.
+    override fun shippedDoc(site: String): String? = MapFiles.docText(app, site)
+
+    override fun shippedHeights(site: String): String? = MapFiles.heightsText(app, site)
+
+    override fun shippedStamp(site: String): String =
+        if (PackStore.downloaded(app, site)) java.lang.Long.toHexString(MapFiles.signature(app, site)) else ""
 }
 
 /** The edit engine, or why there is none. */
@@ -57,7 +79,7 @@ sealed class EngineSetup {
     class Off(val reasonHe: String, val detail: String = "") : EngineSetup()
 }
 
-/** The base doc the map shows: its tree and a content hash ("a:" asset or "f:<sha1>" of the edited file). */
+/** The base doc the map shows: its tree and a content hash ("a:" the map that came to the phone, "u:<sha1>" a published update, "f:<sha1>" the edited file). */
 class BaseDoc(val tree: JMap, val hash: String)
 
 /** Reading the rules, the base doc and the heights. Blocking: call off the main thread. */
@@ -95,7 +117,7 @@ object EditSetup {
             hashCache?.let { (k, h) -> if (k == key) return h }
             return try { ("u:" + sha1(u.readBytes())).also { hashCache = key to it } } catch (_: IOException) { "a:" }
         }
-        return "a:"
+        return "a:" + files.shippedStamp(site)
     }
 
     @Volatile private var hashCache: Pair<Triple<String, Long, Long>, String>? = null
@@ -127,13 +149,14 @@ object EditSetup {
                 // as MapStore.builtIn: an update this build cannot read leaves the shipped map
             }
         }
-        val text = files.asset(EditConst.assetDoc(site)) ?: return null
-        return try { BaseDoc(DocJson.parseObj(text), "a:") } catch (_: Exception) { null }
+        val stamp = files.shippedStamp(site)               // before the read: a pack that changes meanwhile is read again
+        val text = files.shippedDoc(site) ?: return null
+        return try { BaseDoc(DocJson.parseObj(text), "a:$stamp") } catch (_: Exception) { null }
     }
 
     /** The site's heights grid, or null (then folding treats the ground as unknown, as context.py without heights). */
     fun heights(files: EditFiles, site: String): DocHeights? =
-        files.asset(EditConst.assetHeights(site))?.let { try { HeightsGrid.parse(it) } catch (_: Exception) { null } }
+        files.shippedHeights(site)?.let { try { HeightsGrid.parse(it) } catch (_: Exception) { null } }
 
     fun personalFile(files: EditFiles, site: String) = File(files.personalDir, EditConst.personalFileName(site))
 

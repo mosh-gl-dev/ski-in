@@ -59,6 +59,9 @@ object EditFold {
     @Volatile private var engine: DocOps? = null
     private val heightsBySite = HashMap<String, DocHeights?>()
 
+    // with the stamp: a pack that comes later brings its heights, and "no heights" must not be remembered for the site
+    private fun heightsKey(files: EditFiles, site: String) = site + "|" + files.shippedStamp(site)
+
     fun apply(context: Context, site: String, baseDocText: String): String? = apply(AndroidEditFiles(context), site, baseDocText)
 
     fun apply(files: EditFiles, site: String, baseDocText: String): String? = try {
@@ -68,7 +71,7 @@ object EditFold {
             if (layer.batches().isEmpty()) null else {
                 val ops = engine ?: (EditSetup.engine(files) as? EngineSetup.Ready)?.ops?.also { engine = it }
                 if (ops == null) null else {
-                    val h = synchronized(heightsBySite) { heightsBySite.getOrPut(site) { EditSetup.heights(files, site) } }
+                    val h = heightsKey(files, site).let { k -> synchronized(heightsBySite) { heightsBySite.getOrPut(k) { EditSetup.heights(files, site) } } }
                     val base = DocJson.parseObj(baseDocText)
                     renderText(layer.fold(ops, base, DocCtx(CoreConst.SPAN_M_DEFAULT, heights = h)).first)
                 }

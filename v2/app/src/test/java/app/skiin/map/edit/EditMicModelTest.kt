@@ -289,6 +289,32 @@ class EditMicModelTest {
     }
 
     /**
+     * A site that is not in the app's assets but came in a country pack (decision 128): the edit reads the pack's map
+     * and heights, and sees the pack change. Before this the mic said "not available" on every site but the shipped one.
+     */
+    @Test
+    fun aDownloadedPackIsTheBaseOfItsSite() {
+        val pack = "0123456789ab"
+        val text = File(assets, EditConst.assetDoc(site)).readText(Charsets.UTF_8)
+        var stamp = "1f"
+        val files = object : EditFiles by Files0() {
+            override fun shippedDoc(site: String): String? = if (site == pack) text else null
+            override fun shippedHeights(site: String): String? =
+                if (site == pack) File(assets, EditConst.assetHeights(this@EditMicModelTest.site)).takeIf { it.isFile }?.readText(Charsets.UTF_8) else null
+            override fun shippedStamp(site: String): String = if (site == pack) stamp else ""
+        }
+        assertEquals(null, Files0().shippedDoc(pack))                    // the assets do not have it
+        val b = EditSetup.base(files, pack, null)!!
+        assertEquals("a:1f", b.hash)
+        assertEquals("a:1f", EditSetup.baseHash(files, pack))
+        assertTrue((b.tree["objects"] as Map<*, *>).isNotEmpty())
+        if (File(assets, EditConst.assetHeights(site)).isFile) assertTrue(EditSetup.heights(files, pack) != null)
+        stamp = "2a"                                                     // the pack was downloaded again
+        assertEquals("a:2a", EditSetup.baseHash(files, pack))
+        assertEquals(null, EditSetup.base(files, "ffffffffffff", null))  // a site the phone has no map of
+    }
+
+    /**
      * Spec 10 rules 18 + 21 with the server's 0a66793: "B3 closed" is a state report. From someone who rode B3 in
      * the last half hour it is sent with weight 2 and the card says it was counted; from far away it stays on the
      * phone and nothing is sent.

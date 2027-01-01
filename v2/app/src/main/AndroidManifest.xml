@@ -13,6 +13,9 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <!-- the server: the group, the walkie-talkie, map editing in words (spec 12) -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Wi-Fi or cellular (packs.PackNets): without it every check threw and answered "cellular", so the automatic
+         backup never ran and every map download asked about the cellular plan -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <!-- the walkie-talkie: asked on the first press of "לחץ ודבר" (spec 05); its vibrations -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
