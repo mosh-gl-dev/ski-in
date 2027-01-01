@@ -162,6 +162,49 @@ class Community(ts.Base):
         s, r = self.call('GET', '/admin/api/content')
         self.assertEqual(s, 401)
 
+    def test_5b_my_items_carry_the_reason_and_the_points(self):
+        """Spec 08, "התרומות שלי": the state of each item, the points, and the rejection reason for the sender."""
+        _, tok = self.new('Noa')
+        _, other = self.new('Ido')
+        tip = {'kind': 'tip', 'detail': 'A tip that is long enough'}
+        ids = []
+        for name in ('Wrong tip', 'Other tip', 'Good tip', 'Waiting tip'):
+            s, b = self.call('POST', '/v1/sites/%s/items' % ISCHGL, dict(tip, name=name), tok)
+            self.assertEqual(s, 200, b)
+            ids.append(b['item'])
+            self.clock.t += 60_000
+        s, r = self.adm('POST', '/admin/api/content/%s/reject' % ids[0], {'reason': 'wrong', 'text': 'the lift  moved'})
+        self.assertEqual(s, 200, r)
+        s, r = self.adm('POST', '/admin/api/content/%s/reject' % ids[1], {'reason': 'other', 'text': 'not about skiing'})
+        self.assertEqual(s, 200, r)
+        self.approve(ids[2])
+        s, mine = self.call('GET', '/v1/me/items', token=tok)
+        self.assertEqual(s, 200)
+        by = {x['id']: x for x in mine['items']}
+        self.assertEqual([x['id'] for x in mine['items']], ids[::-1])           # the newest first
+        # rejected: the admin's reason in words, no points
+        self.assertEqual((by[ids[0]]['status'], by[ids[0]]['reason'], by[ids[0]]['points'], by[ids[0]]['expect']),
+                         ('rejected', 'מידע שגוי: the lift moved', 0, 0))
+        self.assertEqual(by[ids[1]]['reason'], 'not about skiing')               # "אחר": the written words alone
+        # approved: its points, and they are the whole total; in review: only what is expected
+        self.assertEqual((by[ids[2]]['status'], by[ids[2]]['points'], by[ids[2]]['reason']), ('approved', cm.POINTS, None))
+        self.assertEqual((by[ids[3]]['status'], by[ids[3]]['points'], by[ids[3]]['expect'], by[ids[3]]['reason']),
+                         ('review', 0, cm.POINTS, None))
+        self.assertEqual(sum(x['points'] for x in mine['items']), cm.POINTS)
+        # nobody else reads them, and the public page gives no reason and no rejected item
+        s, theirs = self.call('GET', '/v1/me/items', token=other)
+        self.assertEqual(theirs['items'], [])
+        pub = self.public()['items']
+        self.assertNotIn(ids[0], [x['id'] for x in pub])
+        self.assertFalse(any('reason' in x for x in pub))
+        # a reason chosen without words is the reason's own words
+        s, b = self.call('POST', '/v1/sites/%s/items' % ISCHGL, dict(tip, name='An advert'), tok)
+        s, r = self.adm('POST', '/admin/api/content/%s/reject' % b['item'], {'reason': 'ad'})
+        s, mine = self.call('GET', '/v1/me/items?site=' + ISCHGL, token=tok)
+        self.assertEqual(mine['items'][0]['reason'], 'פרסומת')
+        self.assertEqual(cm.reason_he(None), None)
+        self.assertEqual(cm.reason_he('gone_key:words'), 'gone_key:words')
+
     def test_6_daily_limit_resend_withdraw(self):
         _, tok = self.new('Omer')
         body = {'kind': 'tip', 'name': 'Same tip', 'detail': 'A tip that is long enough', 'cid': 'q1'}

@@ -34,10 +34,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.skiin.R
 import app.skiin.core.Rules
 import app.skiin.core.sitedoc.Heights
+import app.skiin.avatar.MyAvatar
 import app.skiin.group.GroupRepo
+import app.skiin.group.friendFaceOf
 import app.skiin.map3d.Map3D
 import app.skiin.map3d.Map3DController
 import app.skiin.map3d.MapRoute
+import app.skiin.map3d.MeFace3D
 import app.skiin.map3d.MePosition
 import app.skiin.rec.RecState
 import app.skiin.site.HoldSiteChannel
@@ -107,6 +110,11 @@ fun MapScreen(model: MapModel, route: MapRoute?, routeTitle: String?, act: MapAc
     val friends = remember(group, doc, now, marked, noName) {
         FriendMarks.of(group, doc, now, marked, noName) { context.getString(R.string.friends_age, it) }
     }
+    // My own marker carries my figure (spec 05: the figure stands for the user on the map, and a save shows there at
+    // once): the saved one, or the default figure until one is chosen. MyAvatar is screen state, so "שמור" redraws it.
+    remember { MyAvatar.load(context) }
+    val myFigure = MyAvatar.avatar
+    val meFace = remember(myFigure) { friendFaceOf(myFigure) }
     // runs and lifts that are not open are drawn as closed on both views (spec 04, spec 12)
     val siteUi by SiteChannel.ui.collectAsStateWithLifecycle()
     LaunchedEffect(doc, model.heights) { SiteChannel.useDoc(doc, model.heights) }
@@ -155,8 +163,11 @@ fun MapScreen(model: MapModel, route: MapRoute?, routeTitle: String?, act: MapAc
     DisposableEffect(model) { onDispose { model.focusFriend = null } }
 
     Box(Modifier.fillMaxSize().background(Ink.Snow)) {
-        if (model.view3d) Map3D(shownDoc, model.heights ?: flat, me, Modifier.fillMaxSize(), camera, route, friends)
-        else TopMap(shownDoc, top, me, route, Modifier.fillMaxSize(), friends)
+        if (model.view3d) {
+            Map3D(shownDoc, model.heights ?: flat, me, Modifier.fillMaxSize(), camera, route, friends)
+            // right over the map and under the cards: the figure on the marker the map itself draws
+            MeFace3D(camera, me, meFace, Modifier.fillMaxSize())
+        } else TopMap(shownDoc, top, me, route, Modifier.fillMaxSize(), friends, meFace)
 
         Column(
             Modifier.align(Alignment.TopCenter).fillMaxWidth().padding(12.dp)

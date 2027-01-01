@@ -94,10 +94,10 @@ object HistoryHub {
         made ?: run {
             val app = context.applicationContext
             val maps = MapStore(app)
-            val store = HistoryStore(app, RecordingService.recDir(app)) {
+            val store = HistoryStore(app, RecordingService.recDir(app), sites = {
                 // the maps are read when a day is about to be computed, so a day is read with the maps of that moment
                 HistoryMaps.sites(app, maps)
-            }
+            })
             CoroutineScope(SupervisorJob() + Dispatchers.Default).launch {
                 // the first value is the state at the start of the app; every later "not running" is a recording that stopped
                 RecState.status.map { it.running }.distinctUntilChanged().collect { running -> if (!running) store.refresh() }

@@ -14,6 +14,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.skiin.Prefs
+import app.skiin.core.packs.CatalogCountry
+import app.skiin.core.packs.PackCatalog
 import app.skiin.core.packs.PackPlan
 import app.skiin.core.packs.QueueItem
 import app.skiin.core.packs.QueueState
@@ -146,8 +148,19 @@ fun MainCountriesRoute(state: ShellState, prefs: Prefs, firstRun: Boolean, done:
     val place by PlaceState.status.collectAsStateWithLifecycle()
     val s = summary
     val index = s?.index
-    // "המכשיר נמצא עכשיו באתר סקי: המדינה של האתר מסומנת מראש ומוצגת ראשונה"
-    val hereCc = place.mem.siteNow(System.currentTimeMillis()).takeIf { it.isNotEmpty() }?.let { index?.countryOf(it) }
+    // "אין קליטה: רשימת המדינות מוצגת מהקטלוג שבהתקנה, עם הגדלים שנשמרו בו": the catalogue of the APK fills the
+    // list until the server's index was fetched once; from then on the server's numbers are the ones shown
+    val bundled by produceState<List<CatalogCountry>?>(null) {
+        value = withContext(Dispatchers.IO) { PackLocal.catalog(ctx) }
+    }
+    // not before the summary was read: a phone that has the server's index must not show the APK's numbers first
+    val catalog: List<CatalogCountry> = if (s == null) emptyList() else PackCatalog.rows(index, bundled.orEmpty(), PackStore.SHIPPED)
+    // "המכשיר נמצא עכשיו באתר סקי: המדינה של האתר מסומנת מראש ומוצגת ראשונה". Without the server's index the
+    // site's country is the main one of the site catalogue in the APK, which is what the packs are grouped by.
+    val hereCc = place.mem.siteNow(System.currentTimeMillis()).takeIf { it.isNotEmpty() }?.let { id ->
+        if (index != null) index.countryOf(id)
+        else Sites.cached()?.site(id)?.countries?.firstOrNull()?.takeIf { cc -> catalog.any { it.cc == cc } }
+    }
     val chosen = remember { mutableStateListOf<String>() }
     var seeded by remember { mutableStateOf(false) }
     if (!seeded && s != null) {
@@ -164,11 +177,12 @@ fun MainCountriesRoute(state: ShellState, prefs: Prefs, firstRun: Boolean, done:
         if (preCheck !in chosen) chosen.add(preCheck)
     }
     var askCell by remember { mutableStateOf(false) }
-    val rows = if (index == null) emptyList() else PackPlan.firstRunOrder(index.countries, hereCc).map { c ->
-        // the server's number for the country, without the map the app ships
-        MainRowView(c.cc, SiteText.country(c.cc), c.maps.size, c.maps.filter { it.id != PackStore.SHIPPED }.sumOf { it.bytes }, c.cc == hereCc)
+    // the number of the country (the server's, or the APK's until it comes), without the map the app ships
+    val rows = PackCatalog.firstRunOrder(catalog, hereCc).map { c ->
+        MainRowView(c.cc, SiteText.country(c.cc), c.sites, c.bytes, c.cc == hereCc)
     }
-    val fetch = chosen.sumOf { cc -> s?.plan(cc)?.fetchBytes ?: 0L }
+    // the room check and the mobile-data question count the catalogue's size while no plan can be made
+    val fetch = chosen.sumOf { cc -> PackCatalog.fetchBytes(cc, s?.plan(cc)?.fetchBytes, catalog) }
     val view = MainCountriesView(
         firstRun = firstRun,
         rows = rows,
@@ -176,7 +190,8 @@ fun MainCountriesRoute(state: ShellState, prefs: Prefs, firstRun: Boolean, done:
         mb = rows.filter { it.cc in chosen }.sumOf { PackPlan.mb(it.bytes) },
         shortMb = PackPlan.shortMb(fetch, s?.freeBytes ?: Long.MAX_VALUE),
         net = s?.net ?: app.skiin.core.packs.PackNet.None,
-        noIndex = s != null && index == null,
+        // only when the catalogue of the APK was read and gave nothing either
+        noIndex = s != null && index == null && bundled != null && catalog.isEmpty(),
     )
 
     fun finish(download: Boolean, cellular: Boolean) {

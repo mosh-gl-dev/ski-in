@@ -61,9 +61,13 @@ class HomeHistoryTest {
         assertEquals("Far Hill", h.resort)
         assertEquals(1, h.days)
         assertEquals(8, h.km)
+        // the metres behind the figure, for a screen in miles ("יחידות", spec 11)
+        assertEquals(8_000.0, h.skiM, 1e-6)
         assertEquals(4, h.runs)
         val first = HomeHistory.lastHoliday(days.take(2), { a, b -> "$a..$b" }, { Math.round(it / 1000.0) })!!.second
         assertEquals(LastHoliday("הר הבדיקה", "$d1..${d1.plusDays(1)}", 2, 10, 5), first)
+        // built by hand, as the preview data is, the metres are the whole kilometres
+        assertEquals(122_000.0, LastHoliday("x", "", 3, 122, 41).skiM, 1e-6)
         assertNull(HomeHistory.lastHoliday(listOf(day(d1, 0)), { _, _ -> "" }, { 0L }))
     }
 }

@@ -1,5 +1,7 @@
 package app.skiin.stats
 
+import app.skiin.core.units.Shown
+import app.skiin.core.units.UnitSystem
 import app.skiin.history.UnknownRunsLine
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -160,8 +162,9 @@ private fun Hero(s: Stats, words: Words) {
         Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Txt(caption, 14f, color = Ink.Dim, weight = 500, line = 20f, maxLines = 1)
             Row(Modifier.height(68.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Txt(words.km(s.sum.skiM), 68f, Modifier.alignByBaseline(), weight = 900, line = 68f, spacing = -1.5f, maxLines = 1)
-                Txt(stringResource(R.string.unit_km), 24f, Modifier.alignByBaseline(), color = Ink.Primary, weight = 800, maxLines = 1)
+                val km = words.dist(s.sum.skiM)
+                Txt(km.number, 68f, Modifier.alignByBaseline(), weight = 900, line = 68f, spacing = -1.5f, maxLines = 1)
+                Txt(words.unit(km.unit), 24f, Modifier.alignByBaseline(), color = Ink.Primary, weight = 800, maxLines = 1)
             }
             Txt(sub, 14f, weight = 500, line = 21f, maxLines = 1)
             if (s.sum.unknownRuns > 0) UnknownRunsLine(s.sum.unknownRuns)
@@ -175,20 +178,20 @@ private class Tile(val icon: IconDef, val amber: Boolean, val value: String, val
 @Composable
 private fun Tiles(s: Stats, words: Words) {
     val sum = s.sum
-    val km = stringResource(R.string.unit_km)
-    val m = stringResource(R.string.unit_m)
+    // a figure in the chosen units: the number, and the unit it came out in beside it
+    fun tile(icon: IconDef, amber: Boolean, v: Shown, name: String) = Tile(icon, amber, v.number, words.unit(v.unit), name)
     val first = listOf(
-        Tile(HistoryIcons.Descent, false, words.metres(sum.descentM), m, stringResource(R.string.tile_descent)),
+        tile(HistoryIcons.Descent, false, words.drop(sum.descentM), stringResource(R.string.tile_descent)),
         Tile(HistoryIcons.Turns, false, words.count(sum.runs.toLong()), null, stringResource(R.string.tile_runs)),
     )
     val rest = ArrayList<Tile>()
     rest.add(Tile(HistoryIcons.Gondola, true, words.count(sum.lifts.toLong()), null, stringResource(R.string.tile_lifts)))
-    rest.add(Tile(HistoryIcons.LiftLine, true, words.km(sum.liftM), km, stringResource(R.string.tile_lift_km)))
+    rest.add(tile(HistoryIcons.LiftLine, true, words.dist(sum.liftM), stringResource(R.string.tile_lift_km)))
     // no qualifying descent in the range: the tile is left out and the others close the row
-    s.fastest?.let { rest.add(Tile(HistoryIcons.Gauge, false, it.leg.avgKmh.toString(), stringResource(R.string.unit_kmh), stringResource(R.string.tile_fastest))) }
-    sum.topAltM?.let { rest.add(Tile(HistoryIcons.Peak, false, words.count(Math.round(it)), m, stringResource(R.string.tile_top))) }
+    s.fastest?.let { rest.add(tile(HistoryIcons.Gauge, false, words.speed(it.leg.avgKmh ?: 0), stringResource(R.string.tile_fastest))) }
+    sum.topAltM?.let { rest.add(tile(HistoryIcons.Peak, false, words.altitude(it), stringResource(R.string.tile_top))) }
     rest.add(Tile(Icons.Clock, false, words.hours(sum.netSkiMs), stringResource(R.string.unit_hours), stringResource(R.string.tile_net)))
-    s.longest?.let { rest.add(Tile(HistoryIcons.Way, false, words.km1(it.leg.lengthM), km, stringResource(R.string.tile_longest))) }
+    s.longest?.let { rest.add(tile(HistoryIcons.Way, false, words.dist1(it.leg.lengthM), stringResource(R.string.tile_longest))) }
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         SectionTitle(
@@ -234,13 +237,13 @@ private fun TileRow(pair: List<Tile>) {
 private fun PersonalCard(r: PersonalRecords, words: Words) {
     val rows = ArrayList<@Composable () -> Unit>()
     fun where(day: SkiDay) = words.two(day.site.nameHe.ifEmpty { day.site.nameEn }, words.date(day.date))
-    r.fastest?.let { rows.add { RecordRow(stringResource(R.string.rec_fastest), where(it.day), it.leg.avgKmh.toString(), stringResource(R.string.unit_kmh)) } }
-    r.mostKm?.let { rows.add { RecordRow(stringResource(R.string.st_most_km), where(it), words.km1(it.sum.skiM), stringResource(R.string.unit_km)) } }
-    r.mostDescent?.let { rows.add { RecordRow(stringResource(R.string.st_most_descent), where(it), words.metres(it.sum.descentM), stringResource(R.string.unit_m)) } }
+    r.fastest?.let { rows.add { RecordRow(stringResource(R.string.rec_fastest), where(it.day), words.speed(it.leg.avgKmh ?: 0), words) } }
+    r.mostKm?.let { rows.add { RecordRow(stringResource(if (words.sys == UnitSystem.Imperial) R.string.st_most_mi else R.string.st_most_km), where(it), words.dist1(it.sum.skiM), words) } }
+    r.mostDescent?.let { rows.add { RecordRow(stringResource(R.string.st_most_descent), where(it), words.drop(it.sum.descentM), words) } }
     r.longest?.let {
         rows.add {
             RecordRow(
-                stringResource(R.string.tile_longest), where(it.day), words.km1(it.leg.lengthM), stringResource(R.string.unit_km),
+                stringResource(R.string.tile_longest), where(it.day), words.dist1(it.leg.lengthM), words,
                 tag = if (Records.partEstimated(it)) stringResource(R.string.tag_part_estimated) else null,
             )
         }
@@ -258,7 +261,7 @@ private fun PersonalCard(r: PersonalRecords, words: Words) {
 }
 
 @Composable
-private fun RecordRow(title: String, where: String, value: String, unit: String, tag: String? = null) {
+private fun RecordRow(title: String, where: String, value: Shown, words: Words, tag: String? = null) {
     Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
         AmberTag(stringResource(R.string.st_record), height = 24.dp, pad = 9.dp, weight = 800)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
@@ -266,7 +269,7 @@ private fun RecordRow(title: String, where: String, value: String, unit: String,
             Txt(where, 12.5f, color = Ink.Dim, line = 18f, maxLines = 1)
             if (tag != null) Box(Modifier.padding(top = 3.dp)) { AmberTag(tag) }
         }
-        Amount(value, unit, 20f, 24f, unitWeight = 700)
+        Amount(value.number, words.unit(value.unit), 20f, 24f, unitWeight = 700)
     }
 }
 
@@ -298,7 +301,7 @@ private fun RowScope.Bar(b: SeasonBar, share: Float, words: Words, modifier: Mod
     val site = b.site.nameHe.ifEmpty { b.site.nameEn }
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-            Txt(stringResource(R.string.hs_km, words.km(b.skiM)), 15f, color = if (b.current) Ink.Primary else Ink.Text, weight = 800, line = 20f, maxLines = 1)
+            Txt(words.amount(words.dist(b.skiM)), 15f, color = if (b.current) Ink.Primary else Ink.Text, weight = 800, line = 20f, maxLines = 1)
         }
         Box(
             Modifier.width(56.dp).height((BAR_MAX_DP * share).coerceAtLeast(4f).dp)

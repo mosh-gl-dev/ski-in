@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The texts of the screens that show a distance, a height or a speed in the units the user chose ("יחידות",
+     spec 11; spec 10, rule 15). An amount comes in whole, number and unit together ("122 ק״מ", "76 מייל",
+     R.string.unit_amount), so that one text serves both unit systems. -->
+<resources>
+    <!-- under a figure of a ski day: "ק״מ גלישה" / "מייל גלישה", "מ׳ ירידה" / "רגל ירידה" -->
+    <string name="today_km_u">%1$s גלישה</string>
+    <string name="today_drop_u">%1$s ירידה</string>
+
+    <!-- "הגלישות שלי" -->
+    <string name="est_line_u">מתוכם %1$s משוערים לפי המפה</string>
+    <string name="grades_says_u">חלוקת המרחק לפי צבע המסלול: כחול %1$s, אדום %2$s, שחור %3$s</string>
+    <string name="tl_lift_up_u">רכבל · %1$s עלייה</string>
+    <string name="tl_lift_down_u">רכבל · %1$s ירידה</string>
+    <string name="tl_up_u">%1$s עלייה</string>
+    <string name="tl_down_u">%1$s ירידה</string>
+    <!-- the average speed of a whole continuous descent, the only speed there is -->
+    <string name="tl_avg_u">ממוצע %1$s</string>
+    <string name="trip_day_sub_u">%1$s, %2$s · %3$s · %4$s</string>
+    <!-- a flight with no named end: the number and the unit, "טיסה של 2,650 ק״מ" -->
+    <string name="travel_flight_dist">טיסה של %1$s %2$s</string>
+    <string name="st_most_mi">הכי הרבה מיילים ביום</string>
+    <plurals name="unknown_runs_line_mi">
+        <item quantity="one">ירידה אחת בלי מסלול ידוע לא נכנסת למיילים</item>
+        <item quantity="other">%1$d ירידות בלי מסלול ידוע לא נכנסות למיילים</item>
+    </plurals>
+
+    <!-- the development screen of a recorded day -->
+    <string name="day_times_u">גלישה נטו %1$d דק׳ · מנוחה %2$d דק׳ · מתוך הגלישה %3$s משוערים</string>
+    <string name="day_up_u">עלייה %1$s</string>
+    <string name="day_down_u">ירידה %1$s</string>
+
+    <!-- navigation: a height against the start keeps its sign in front of the number, then the unit -->
+    <string name="nav_profile_peak_u">שיא %1$s %2$s</string>
+    <string name="nav_profile_end_u">היעד · %1$s %2$s</string>
+    <string name="nav_run_detail_u">%1$s · %2$s · %3$s</string>
+    <string name="nav_run_detail_then_u">%1$s · %2$s · %3$s למטה</string>
+    <string name="nav_lift_detail_up_u">%1$s · %2$s למעלה</string>
+    <string name="nav_lift_detail_down_u">%1$s · %2$s למטה</string>
+    <!-- the destination's name and its height; the right-to-left mark keeps a Latin name from pulling the line -->
+    <string name="nav_waiting_at_u">%1$s&#x200F; · %2$s</string>
+
+    <!-- a friend: "350 מ׳ ממך", "800 רגל ממך" -->
+    <string name="grp_away">%1$s ממך</string>
+
+    <!-- the list of sites -->
+    <string name="sites_km_u">%1$s מסלולים</string>
+    <string name="sites_top_u">פסגה %1$s</string>
+
+    <!-- "מתי מקליטים ומתי לא": the range is a promise, so imperial shows "62 מייל (100 ק״מ)" (spec 11) -->
+    <string name="privacy_ring_says_u">תרשים: אתר סקי במרכז וסביבו טבעת של %1$s. בתוך הטבעת האפליקציה מקליטה, מחוץ לה היא ישנה</string>
+    <string name="privacy_s1_u">יותר מ-%1$s מכל אתר</string>
+    <string name="privacy_s2_u">בטווח %1$s מאתר</string>
+    <string name="privacy_s3_text_u">ההקלטה מתחילה לבד וממשיכה גם כשהמסך כבוי והטלפון בכיס, כל עוד אתה בטווח %1$s מהאתר. אין צורך לפתוח את האפליקציה שוב.</string>
+    <string name="privacy_s4_u">התרחקת יותר מ-%1$s</string>
+    <string name="perm_always_rule_imperial">גם אז חל כלל הטווח של %1$s: רחוק מאתר סקי לא שומרים ולא שולחים מיקום, ולא מקליטים.</string>
+</resources>

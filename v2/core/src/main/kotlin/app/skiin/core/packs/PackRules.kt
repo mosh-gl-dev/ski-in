@@ -8,6 +8,12 @@ object PackRules {
     /** The answer format of `GET /v1/maps/index` this app reads (v2/server/README.md, "Map packs per country"). */
     const val FORMAT = "skiin-maps/1"
 
+    /**
+     * The format of the catalogue bundled in the APK (assets/packs/index.json, written by
+     * v2/tools/build_map_packs.py): the countries with their site count and size, for the first-run list offline.
+     */
+    const val CATALOG_FORMAT = "skiin-pack-catalog/1"
+
     /** Spec 10, rule 11: "נדרש מקום פנוי של פי 1.5 מגודל ההורדה". */
     const val SPACE_FACTOR = 1.5
 

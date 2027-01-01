@@ -161,6 +161,33 @@ object ItemQueue {
     }
 
     /**
+     * Everything that waits in the queue, of every site, as rows of "התרומות שלי" with the tag "ממתין לשליחה" (spec
+     * 08), the newest first. The day is the phone's day the item was made on: the server has not given it one yet.
+     */
+    fun waiting(ctx: Context): List<MyItem> = synchronized(lock) {
+        dir(ctx).listFiles { f -> f.name.endsWith(".item") }.orEmpty().mapNotNull { f ->
+            val (at, site, b) = read(f) ?: return@mapNotNull null
+            val kind = ItemKind.of(b.optString("kind")) ?: return@mapNotNull null
+            val day = java.time.Instant.ofEpochMilli(at).atZone(java.time.ZoneId.systemDefault()).toLocalDate().toString()
+            at to MyItem(
+                id = MyItemsRules.QUEUE_ID + f.name.removeSuffix(".item"), site = site, kind = kind, name = b.optString("name"),
+                date = day, state = MyItemState.QUEUED, points = 0, expect = 0, reason = "",
+            )
+        }.sortedByDescending { it.first }.map { it.second }
+    }
+
+    /**
+     * Takes the queued item [cid] back before it was ever sent: its file is deleted, so nothing of it leaves the
+     * phone. False when it is not there any more (it was sent in the meantime).
+     */
+    fun remove(ctx: Context, cid: String): Boolean = synchronized(lock) {
+        // a cid is letters and digits (send): anything else is not a name of a file of this folder
+        if (cid.isEmpty() || !cid.all { it.isLetterOrDigit() }) return@synchronized false
+        val f = File(dir(ctx), "$cid.item")
+        f.isFile && f.delete()
+    }
+
+    /**
      * Did this phone ever have an item taken by the server. Only then do the site pages ask for my items in review
      * (with the account): a phone that never added anything never tells the server, by account, which pages it opens.
      */

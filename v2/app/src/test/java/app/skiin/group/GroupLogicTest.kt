@@ -12,6 +12,43 @@ class GroupLogicTest {
         assertEquals("AB3XYZ", GroupRepo.codeOf("בוא לקבוצה “החבר׳ה” בסקי-אין. במסך הקבוצה: “יש לי קישור הזמנה”, ואז הקוד AB3XYZ"))
     }
 
+    // ---- my name in the group's state (spec 05: a name saved in "הדמות שלי" shows everywhere at once)
+
+    private fun ui(myName: String = "") = GroupUi(
+        loaded = true, me = "me", myName = myName,
+        group = GroupView("g", "החבר׳ה", "me", listOf(Member("me", myName, null, false), Member("dana", "דנה", listOf(1, 0, 2), false)), null),
+    )
+
+    @Test
+    fun aSavedNameIsMyNameAndMyLineInTheGroupAtOnce() {
+        val after = ui().named("יואב")
+        assertEquals("יואב", after.myName)
+        assertEquals(listOf("יואב", "דנה"), after.group!!.members.map { it.name })
+        // nobody else changes, and nothing else of the view
+        assertEquals(ui().group!!.members[1], after.group!!.members[1])
+        assertEquals("me", after.me)
+    }
+
+    @Test
+    fun aNameIsNeverTakenAwayAndWorksWithoutAGroup() {
+        assertEquals(ui("יואב"), ui("יואב").named(""))
+        assertEquals("יואב", GroupUi().named("יואב").myName)
+        // before the phone knows which member is me, no line of the list is renamed
+        val unknown = ui().copy(me = null).named("יואב")
+        assertEquals(listOf("", "דנה"), unknown.group!!.members.map { it.name })
+        assertEquals("יואב", unknown.myName)
+    }
+
+    @Test
+    fun myNameAfterAnAnswerOfTheServer() {
+        assertEquals("שרת", GroupUi.nameAfter("שרת", "", waiting = false))
+        assertEquals("שרת", GroupUi.nameAfter("שרת", "טלפון", waiting = false))     // saved on another phone since
+        assertEquals("טלפון", GroupUi.nameAfter("", "טלפון", waiting = false))      // the server has none
+        assertEquals("טלפון", GroupUi.nameAfter("שרת", "טלפון", waiting = true))     // my save is still on its way
+        assertEquals("שרת", GroupUi.nameAfter("שרת", "", waiting = true))           // a figure waits, no name was given
+        assertEquals("", GroupUi.nameAfter("", "", waiting = true))
+    }
+
     private fun feed(tr: Trend, rate: Double, speed: Float) {
         for (i in 0..30) tr.add(i * 1000L, 2000 + rate * i, speed)
     }

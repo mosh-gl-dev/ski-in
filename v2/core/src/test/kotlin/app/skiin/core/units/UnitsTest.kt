@@ -62,6 +62,18 @@ class UnitsTest {
     }
 
     @Test
+    fun aFriendsDistanceIsMetresThenKm() {
+        // spec 05: "350 מ׳ ממך" rounded to 10, "1.2 ק״מ ממך" from a kilometre up
+        assertEquals(Shown("350", UnitName.M), Units.away(348.0, Metric))
+        assertEquals(Shown("1,000", UnitName.M), Units.away(996.0, Metric))
+        assertEquals(Shown("1.2", UnitName.Km), Units.away(1_234.0, Metric))
+        // rule 15: feet rounded to 50 below 0.2 mile, miles with the same one decimal above it
+        assertEquals(Shown("800", UnitName.Ft), Units.away(250.0, Imperial))
+        assertEquals(Shown("0.8", UnitName.Mi), Units.away(1_234.0, Imperial))
+        assertEquals(Shown("0", UnitName.M), Units.away(Double.NaN, Metric))
+    }
+
+    @Test
     fun badValuesShowAsZero() {
         assertEquals("0", Units.km(Double.NaN, Metric).number)
         assertEquals("0", Units.height(-5.0, Imperial).number)

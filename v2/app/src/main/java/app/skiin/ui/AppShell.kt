@@ -170,6 +170,7 @@ fun AppShell(state: ShellState, prefs: Prefs) {
             is Dest.SitePage -> SitePageRoute(state, dest.id, dest.part)
             is Dest.Planner -> PlannerRoute(dest.site, plannerExits(state))
             is Dest.AddInfo -> AddInfoRoute(state, dest.site, dest.kind)
+            Dest.MyItems -> app.skiin.community.MyItemsRoute(state)
             is Dest.Avatar -> AvatarRoute(dest.nameFirst) { state.back() }
             Dest.Units -> app.skiin.settings.UnitsRoute { state.back() }
             Dest.About -> app.skiin.settings.AboutScreen({ state.back() }, { state.go(Dest.Licences) })

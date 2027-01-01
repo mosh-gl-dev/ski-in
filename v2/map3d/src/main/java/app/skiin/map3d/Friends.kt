@@ -2,6 +2,15 @@ package app.skiin.map3d
 
 import android.graphics.Paint
 import android.graphics.Typeface
+import androidx.compose.foundation.Canvas
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -9,6 +18,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.platform.LocalDensity
 import app.skiin.map3d.avatar.AvatarViewRules
 
 /**
@@ -139,6 +149,66 @@ private fun DrawScope.drawFace(at: Offset, face: FriendFace, r: Float, alpha: Fl
         Color(face.lens).copy(alpha = alpha), Offset(at.x - 7f * u, at.y - 2f * u), Size(14f * u, 3f * u),
         CornerRadius(1.5f * u),
     )
+}
+
+/**
+ * The skier's own small round figure at the screen point [at], over the skier's marker (spec 05: the figure stands
+ * for the user on the map; "בדמות הקטנה העגולה נראים רק מעיל, עור, קסדה ועדשה"). It takes the place of the plain dot
+ * inside the marker's white ring, and a thin ring in the marker's own light blue goes round it: with the halo and
+ * the pulse, which stay, that is what tells "me" from a friend, whose figure has a dark edge and a name.
+ */
+fun DrawScope.drawMeFace(at: Offset, face: FriendFace, density: Float, alpha: Float = 1f) {
+    drawFace(at, face, AvatarViewRules.ME_FACE_DP * density, alpha)
+    drawCircle(
+        Color(MapColors.PRIMARY).copy(alpha = alpha), AvatarViewRules.ME_FACE_EDGE_DP * density, at,
+        style = Stroke(AvatarViewRules.ME_FACE_EDGE_STROKE_DP * density),
+    )
+}
+
+/** Where the skier's figure is drawn over the 3D picture: screen pixels, and how much of it is left (0 = not drawn). */
+private class MeSpot(val x: Float, val y: Float, val alpha: Float)
+
+/**
+ * The skier's own figure over a [Map3D] that [controller] moves: a layer the size of the map, laid over it by the
+ * screen, that draws [face] where the map draws the skier's marker (the same point, [Map3dRules.ME_HEIGHT_M] over
+ * the ground, and as faint behind a ridge). It takes no touches. Nothing is drawn for a guessed position, whose
+ * hollow marker must stay what it is.
+ *
+ * The camera tells only the map itself when it moves, so this layer looks at it once a frame and draws again only
+ * when the point moved on the screen: one projection a frame, as the pulse of the marker costs already.
+ */
+@Composable
+fun MeFace3D(controller: Map3DController, me: MePosition?, face: FriendFace, modifier: Modifier = Modifier) {
+    if (me == null || me.approximate) return
+    val density = LocalDensity.current.density
+    var spot by remember { mutableStateOf(MeSpot(0f, 0f, 0f)) }
+    // keyed by the place and not by the object: the screen makes a new MePosition every time it is composed
+    val e = me.e
+    val n = me.n
+    LaunchedEffect(controller, e, n) {
+        val p = DoubleArray(3)
+        while (true) {
+            withFrameNanos { }
+            val cam = controller.view?.camera
+            var x = 0f
+            var y = 0f
+            var alpha = 0f
+            if (cam != null && cam.hasGround) {
+                val z = cam.groundHeight(e, n) + Map3dRules.ME_HEIGHT_M
+                if (cam.project(e, n, z, p)) {
+                    x = p[0].toFloat()
+                    y = p[1].toFloat()
+                    alpha = if (cam.sees(e, n, z)) 1f else Map3dRules.ME_HIDDEN_ALPHA
+                }
+            }
+            val now = spot
+            if (now.x != x || now.y != y || now.alpha != alpha) spot = MeSpot(x, y, alpha)
+        }
+    }
+    Canvas(modifier) {
+        val s = spot
+        if (s.alpha > 0f) drawMeFace(Offset(s.x, s.y), face, density, s.alpha)
+    }
 }
 
 /** Every friend over the 3D picture, standing on the ground at their point; faint where a ridge hides them. */

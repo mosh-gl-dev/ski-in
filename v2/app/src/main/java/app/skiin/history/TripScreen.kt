@@ -33,6 +33,9 @@ import app.skiin.core.trips.Records
 import app.skiin.core.trips.SkiDay
 import app.skiin.core.trips.Timeline
 import app.skiin.core.trips.Trip
+import app.skiin.core.units.Shown
+import app.skiin.core.units.UnitSystem
+import app.skiin.settings.rememberUnits
 import app.skiin.ui.AskDialog
 import app.skiin.ui.Card
 import app.skiin.ui.DialogText
@@ -125,18 +128,18 @@ private class Tile(val value: String, val unit: String?, val name: String)
 @Composable
 private fun Tiles(t: Trip, words: Words) {
     val s = t.sum
-    val km = stringResource(R.string.unit_km)
-    val m = stringResource(R.string.unit_m)
     val tiles = ArrayList<Tile>()
-    tiles.add(Tile(words.km(s.skiM), km, stringResource(R.string.tile_ski)))
-    tiles.add(Tile(words.metres(s.descentM), m, stringResource(R.string.tile_descent)))
+    // a figure in the chosen units: the number, and the unit it came out in beside it
+    fun tile(v: Shown, name: String) = Tile(v.number, words.unit(v.unit), name)
+    tiles.add(tile(words.dist(s.skiM), stringResource(R.string.tile_ski)))
+    tiles.add(tile(words.drop(s.descentM), stringResource(R.string.tile_descent)))
     tiles.add(Tile(words.count(s.runs.toLong()), null, stringResource(R.string.tile_runs)))
     tiles.add(Tile(words.count(s.lifts.toLong()), null, stringResource(R.string.tile_lifts)))
     // no qualifying descent: the tile is left out and the others close the row
-    t.records.fastest?.let { tiles.add(Tile(it.leg.avgKmh.toString(), stringResource(R.string.unit_kmh), stringResource(R.string.tile_fastest))) }
-    s.topAltM?.let { tiles.add(Tile(words.count(Math.round(it)), m, stringResource(R.string.tile_top))) }
+    t.records.fastest?.let { tiles.add(tile(words.speed(it.leg.avgKmh ?: 0), stringResource(R.string.tile_fastest))) }
+    s.topAltM?.let { tiles.add(tile(words.altitude(it), stringResource(R.string.tile_top))) }
     tiles.add(Tile(words.hours(s.netSkiMs), stringResource(R.string.unit_hours), stringResource(R.string.tile_net)))
-    tiles.add(Tile(words.km(s.liftM), km, stringResource(R.string.tile_lift_km)))
+    tiles.add(tile(words.dist(s.liftM), stringResource(R.string.tile_lift_km)))
 
     var explain by rememberSaveable { mutableStateOf(false) }
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -149,13 +152,13 @@ private fun Tiles(t: Trip, words: Words) {
             }
             if (pair.size == 1) Box(Modifier.weight(1f))
         }
-        if (s.estimatedM >= Rules.ESTIMATED_SHOWN_FROM_M) EstimatedLine(words.estimatedKm(s.estimatedM)) { explain = true }
+        if (s.estimatedM >= Rules.ESTIMATED_SHOWN_FROM_M) EstimatedLine(words.amount(words.estimated(s.estimatedM))) { explain = true }
         if (s.unknownRuns > 0) UnknownRunsLine(s.unknownRuns)
     }
     if (explain) EstimatedDialog { explain = false }
 }
 
-/** "מתוכם X ק״מ משוערים לפי המפה": a tap explains what an estimated stretch is. */
+/** "מתוכם X ק״מ משוערים לפי המפה": a tap explains what an estimated stretch is. [km] is the amount with its unit. */
 @Composable
 fun EstimatedLine(km: String, onClick: () -> Unit) {
     Row(
@@ -163,7 +166,7 @@ fun EstimatedLine(km: String, onClick: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically,
     ) {
         LineIcon(Icons.Info, 16.dp, Ink.Dim)
-        Txt(stringResource(R.string.est_line, km), 12.5f, color = Ink.Dim, line = 18f)
+        Txt(stringResource(R.string.est_line_u, km), 12.5f, color = Ink.Dim, line = 18f)
     }
 }
 
@@ -172,7 +175,9 @@ fun EstimatedLine(km: String, onClick: () -> Unit) {
 fun UnknownRunsLine(count: Int) {
     Row(Modifier.heightIn(min = 28.dp).padding(horizontal = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
         LineIcon(Icons.Info, 16.dp, Ink.Dim)
-        Txt(pluralStringResource(R.plurals.unknown_runs_line, count, count), 12.5f, color = Ink.Dim, line = 18f)
+        // the line names the unit of the figure it explains
+        val text = if (rememberUnits() == UnitSystem.Imperial) R.plurals.unknown_runs_line_mi else R.plurals.unknown_runs_line
+        Txt(pluralStringResource(text, count, count), 12.5f, color = Ink.Dim, line = 18f)
     }
 }
 
@@ -191,7 +196,7 @@ private fun RecordsCard(t: Trip, words: Words) {
         rows.add {
             RecordRow(
                 HistoryIcons.Bolt, stringResource(R.string.rec_fastest), where(words.dayName(t.dayNumber(f.day.date)), f.leg.sign),
-                f.leg.avgKmh.toString(), stringResource(R.string.unit_kmh), note = stringResource(R.string.rec_fastest_note),
+                words.speed(f.leg.avgKmh ?: 0), words, note = stringResource(R.string.rec_fastest_note),
             )
         }
     }
@@ -199,7 +204,7 @@ private fun RecordsCard(t: Trip, words: Words) {
         rows.add {
             RecordRow(
                 HistoryIcons.LongRun, stringResource(R.string.rec_longest), where(words.dayName(t.dayNumber(l.day.date)), l.leg.sign),
-                words.km1(l.leg.lengthM), stringResource(R.string.unit_km), tag = if (Records.partEstimated(l)) stringResource(R.string.tag_part_estimated) else null,
+                words.dist1(l.leg.lengthM), words, tag = if (Records.partEstimated(l)) stringResource(R.string.tag_part_estimated) else null,
             )
         }
     }
@@ -207,7 +212,7 @@ private fun RecordsCard(t: Trip, words: Words) {
         rows.add {
             RecordRow(
                 HistoryIcons.Trophy, stringResource(R.string.rec_big_day), words.two(words.dayName(t.dayNumber(d.date)), words.runs(d.sum.runs)),
-                words.km1(d.sum.skiM), stringResource(R.string.unit_km),
+                words.dist1(d.sum.skiM), words,
             )
         }
     }
@@ -228,7 +233,7 @@ private fun where(day: String, sign: String?): String =
     if (sign == null) day else stringResource(R.string.hs_two, day, stringResource(R.string.rec_run, sign))
 
 @Composable
-private fun RecordRow(icon: IconDef, title: String, sub: String, value: String, unit: String, note: String? = null, tag: String? = null) {
+private fun RecordRow(icon: IconDef, title: String, sub: String, value: Shown, words: Words, note: String? = null, tag: String? = null) {
     Row(
         Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically,
@@ -240,7 +245,7 @@ private fun RecordRow(icon: IconDef, title: String, sub: String, value: String, 
             if (note != null) Txt(note, 11.5f, color = Ink.Dim, line = 16f)
             if (tag != null) Box(Modifier.padding(top = 3.dp)) { AmberTag(tag) }
         }
-        Amount(value, unit, 22f, 26f)
+        Amount(value.number, words.unit(value.unit), 22f, 26f)
     }
 }
 
@@ -290,8 +295,8 @@ private fun DaysList(t: Trip, words: Words, act: TripActions) {
                             }
                             Txt(
                                 stringResource(
-                                    R.string.trip_day_sub, words.weekday(d.date), stringResource(R.string.hs_date_short, d.date.dayOfMonth, words.month(d.date)),
-                                    words.runs(d.sum.runs), words.km1(d.sum.skiM),
+                                    R.string.trip_day_sub_u, words.weekday(d.date), stringResource(R.string.hs_date_short, d.date.dayOfMonth, words.month(d.date)),
+                                    words.runs(d.sum.runs), words.amount(words.dist1(d.sum.skiM)),
                                 ),
                                 12.5f, color = Ink.Dim, line = 18f, maxLines = 1,
                             )

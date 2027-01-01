@@ -61,4 +61,21 @@ class WeatherTest {
         assertEquals(Sky.STORM, Sky.of(95))
         assertEquals(Sky.UNKNOWN, Sky.of(1234))
     }
+
+    /** "יחידות" set to "רגל ומייל לשעה": snow is written in inches, one digit after the point below 10. */
+    @Test
+    fun snowInInches() {
+        assertEquals("33", WeatherUnits.inches(85.0))           // 33.46
+        assertEquals("4.7", WeatherUnits.inches(12.0))          // 4.72
+        assertEquals("0.2", WeatherUnits.inches(0.5))           // the least snow a forecast day names
+        assertEquals("1.0", WeatherUnits.inches(2.54))
+        // 9.96 is "10", not "10.0" and not "9.9"
+        assertEquals("10", WeatherUnits.inches(25.3))
+        assertEquals("100", WeatherUnits.inches(254.0))
+        // nothing, less than a twentieth of an inch, and values that are no amount
+        assertEquals("0", WeatherUnits.inches(0.0))
+        assertEquals("0", WeatherUnits.inches(0.1))
+        assertEquals("0", WeatherUnits.inches(-3.0))
+        assertEquals("0", WeatherUnits.inches(Double.NaN))
+    }
 }

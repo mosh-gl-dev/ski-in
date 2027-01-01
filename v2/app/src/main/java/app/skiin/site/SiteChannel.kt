@@ -289,8 +289,8 @@ object SiteChannel {
 
     /**
      * When the lifts of [d] stop taking people today (README "Lift closing times", decision 135): the last closing times
-     * the site channel brought for its site, saved so they hold without reception, and only on the site's day they came
-     * on (SiteHours). Null when none are known: then no lift is left out or warned of for its hour. The same object
+     * the site channel brought for its site, saved so they hold without reception, on the site's day they came on and
+     * the mornings after it (SiteHours, SiteRules.HOURS_KEEP_DAYS). Null when none are known: then no lift is left out or warned of for its hour. The same object
      * while nothing changed, so a screen can key on it. Any thread (the planner asks on every plan).
      */
     fun closingHours(d: SiteDoc): ClosingHours? {

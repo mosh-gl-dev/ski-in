@@ -75,7 +75,11 @@ class PlannerExits(
 )
 
 /** A [Trip] kept through the screens over it, as the planner's text format. */
-private val tripSaver = Saver<Trip, String>(save = { PlanText.write(SavedPlan(it)) }, restore = { PlanText.read(it)?.trip })
+private val tripSaver = Saver<Trip, String>(
+    save = { PlanText.write(SavedPlan(it)) },
+    // a screen restored on a later day: its dates may have passed meanwhile
+    restore = { PlanText.read(it)?.trip?.notBefore(LocalDate.now()) },
+)
 
 /** The map of a site for the plan's areas: the doc, and its areas made once. */
 private class SiteMap(val doc: SiteDoc, val areas: List<Area>)
@@ -226,7 +230,9 @@ fun PlannerRoute(site: String?, exits: PlannerExits) {
                     label(p, catalog?.site(p.trip.site ?: "")?.let { SiteText.title(it) }), 15f,
                     Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button) {
                         showMine = false
-                        trip = p.trip
+                        // "'מתאריך' לא לפני היום" also for a saved plan whose dates passed; the saved one stays
+                        // on the shelf as it was, the moved one is a new plan (another "מתאריך", another key)
+                        trip = p.trip.notBefore(LocalDate.now())
                     }.padding(vertical = 12.dp),
                     maxLines = 1,
                 )
@@ -235,9 +241,13 @@ fun PlannerRoute(site: String?, exits: PlannerExits) {
     }
 }
 
-/** The trip the screen opens with: the site of the page it came from, else the draft, else an empty one. */
+/**
+ * The trip the screen opens with: the site of the page it came from, else the draft, else an empty one. A draft
+ * whose dates passed opens by the rule of the date fields ("'מתאריך' לא לפני היום", [Trip.notBefore]); the file is
+ * written again at the user's next change, as for any opened trip.
+ */
 private fun firstTrip(ctx: Context, site: String?): Trip {
-    val draft = PlannerStore.draft(ctx)?.trip
+    val draft = PlannerStore.draft(ctx)?.trip?.notBefore(LocalDate.now())
     if (site == null) return draft ?: Trip()
     // the draft of the same site keeps its dates; another site starts with empty dates and the same people
     if (draft?.site == site) return draft

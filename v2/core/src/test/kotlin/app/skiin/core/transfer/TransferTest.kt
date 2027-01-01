@@ -1,5 +1,10 @@
 package app.skiin.core.transfer
 
+import app.skiin.core.avatar.Avatar
+import app.skiin.core.avatar.Helmet
+import app.skiin.core.avatar.Jacket
+import app.skiin.core.avatar.Lens
+import app.skiin.core.avatar.Who
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -95,12 +100,84 @@ class TransferTest {
 
     @Test
     fun unknownKeysAndStrayEntriesAreSkipped() {
-        val m = SkiinFile.parseManifest("format=skiin-export\nversion=1\ncreated=2030-01-01\navatar=1,2,3\nday=2030-01-16,s,5\n")
+        val m = SkiinFile.parseManifest("format=skiin-export\nversion=1\ncreated=2030-01-01\nhotel=1,2,3\nday=2030-01-16,s,5\n")
         assertEquals(1, m.days.size)
         val zip = zipOf(SkiinFile.MANIFEST to SkiinFile.manifestText(m), "days/2030-01-15.csv" to p(1), "notes.txt" to "x", "days/2030-01-16.csv" to p(2))
         val read = ArrayList<LocalDate>()
         SkiinFile.read(ByteArrayInputStream(zip), { d, lines -> lines.toList(); read.add(d.date) })
         assertEquals(listOf(d16), read)
+    }
+
+    // ---- the figure in the file (spec 05: "הדמות נכללת בגיבוי, בייצוא ובייבוא"; spec 11: "בנוסף 9 ערכי הדמות")
+
+    @Test
+    fun theFigureGoesIntoTheFileAndComesBack() {
+        val figure = Avatar(who = Who.Woman, helmet = Helmet.Red, lens = Lens.Clear, jacket = Jacket.Violet)
+        val m = Manifest(1, LocalDate.of(2030, 1, 20), "2.0.0", 1, listOf(ExportDay(d16, "s1", 119_000)), figure, 1_900_000_000_000L)
+        val out = ByteArrayOutputStream()
+        SkiinFile.write(out, m, { day(1_000_000L, 5).asSequence() })
+
+        val head = SkiinFile.readManifest(ByteArrayInputStream(out.toByteArray()))
+        assertEquals(figure, head.avatar)
+        assertEquals(1_900_000_000_000L, head.avatarMs)
+        // the walk over the days gives the same table of contents, and the days are as before
+        val read = ArrayList<LocalDate>()
+        val walked = SkiinFile.read(ByteArrayInputStream(out.toByteArray()), { d, lines -> lines.toList(); read.add(d.date) })
+        assertEquals(figure, walked.avatar)
+        assertEquals(listOf(d16), read)
+    }
+
+    /** The format itself, line by line: what another version of the app will have to read. */
+    @Test
+    fun theFormatOfTheFigureLines() {
+        val m = Manifest(1, LocalDate.of(2030, 1, 20), "2.0.0", 3, listOf(ExportDay(d16, "s1", 7)), Avatar.DEFAULT, 42L)
+        assertEquals(
+            "format=skiin-export\nversion=1\ncreated=2030-01-20\napp=2.0.0\nrules=3\n" +
+                "avatar=${Avatar.DEFAULT.encode()}\navatar_t=42\nday=2030-01-16,s1,7\n",
+            SkiinFile.manifestText(m),
+        )
+        // "1" and the nine codes of the rows, in the order of the spec: who, age, skin, helmet, lens, jacket, gloves, pants, skis
+        assertEquals("1001000400", Avatar.DEFAULT.encode())
+        // the figure did not change the version: an app from before it still reads the file (it skips the two lines)
+        assertEquals(1, TransferRules.FORMAT_VERSION)
+        // nothing of the person: no name line, whatever is saved on the phone
+        assertFalse(SkiinFile.manifestText(m).contains("name"))
+    }
+
+    @Test
+    fun aFileWithoutAFigureHasNoFigureLines() {
+        val m = Manifest(1, LocalDate.of(2030, 1, 20), "2.0.0", 1, listOf(ExportDay(d16, "s1", 7)))
+        assertFalse(SkiinFile.manifestText(m).contains("avatar"))
+        val back = SkiinFile.parseManifest(SkiinFile.manifestText(m))
+        assertNull(back.avatar)
+        assertEquals(0L, back.avatarMs)
+    }
+
+    @Test
+    fun anOldFileWithoutTheFigureStillReads() {
+        // exactly what the app wrote before the figure was part of the file
+        val old = "format=skiin-export\nversion=1\ncreated=2026-12-25\napp=2.0.0\nrules=1\nday=2030-01-16,s1,119000\n"
+        val m = SkiinFile.parseManifest(old)
+        assertNull(m.avatar)
+        assertEquals(0L, m.avatarMs)
+        assertEquals(listOf(d16), m.days.map { it.date })
+        assertEquals(old, SkiinFile.manifestText(m))
+    }
+
+    @Test
+    fun aFigureThisAppCannotReadIsNoFigureAndNeverABrokenFile() {
+        val head = "format=skiin-export\nversion=1\ncreated=2030-01-01\n"
+        // a figure text of another version, an empty one, and a time that is no number
+        assertNull(SkiinFile.parseManifest(head + "avatar=9zzzzzzzzz\navatar_t=5\nday=2030-01-16,s,5\n").avatar)
+        assertEquals(0L, SkiinFile.parseManifest(head + "avatar=9zzzzzzzzz\navatar_t=5\n").avatarMs)
+        assertNull(SkiinFile.parseManifest(head + "avatar=\navatar_t=5\n").avatar)
+        val noTime = SkiinFile.parseManifest(head + "avatar=${Avatar.DEFAULT.encode()}\navatar_t=soon\n")
+        assertEquals(Avatar.DEFAULT, noTime.avatar)
+        assertEquals(0L, noTime.avatarMs)
+        assertEquals(0L, SkiinFile.parseManifest(head + "avatar=${Avatar.DEFAULT.encode()}\navatar_t=-7\n").avatarMs)
+        // a value of a row this app does not know becomes the row's default, and a tenth value (a row added later) is ignored
+        val later = SkiinFile.parseManifest(head + "avatar=1zz1300400Q\n").avatar
+        assertEquals(Avatar.DEFAULT.copy(helmet = Helmet.Blue), later)
     }
 
     @Test

@@ -43,6 +43,15 @@ object UnitRules {
     /** Not in the spec: a short distance that is shown in metres on a metric screen is shown with this many decimals of a mile. */
     const val SHORT_MI_DECIMALS = 1
 
+    /** Spec 05, "350 מ׳ ממך": a straight-line distance to a friend is in metres below this, and in km from it up. */
+    const val AWAY_KM_FROM_M = 1000.0
+
+    /** Spec 05: the metres of such a distance are rounded to this. */
+    const val AWAY_STEP_M = 10
+
+    /** Spec 05, "1.2 ק״מ ממך": the decimals of such a distance in km. */
+    const val AWAY_KM_DECIMALS = 1
+
     /** Spec 11, the sample row of "יחידות": "122 ק״מ · 23,000 מ׳". */
     const val SAMPLE_KM = 122.0
     const val SAMPLE_DROP_M = 23_000.0
@@ -74,6 +83,21 @@ object Units {
         return when (sys) {
             UnitSystem.Metric -> Shown(grouped(step(v, stepM)), UnitName.M)
             UnitSystem.Imperial -> imperialDistance(v, UnitRules.SHORT_MI_DECIMALS)
+        }
+    }
+
+    /**
+     * A straight-line distance to a friend ("350 מ׳ ממך", "1.2 ק״מ ממך", spec 05): metric in metres rounded to
+     * [UnitRules.AWAY_STEP_M] below [UnitRules.AWAY_KM_FROM_M] and in km above it. Imperial by rule 15: feet rounded
+     * to 50 below 0.2 mile ("800 רגל ממך"), miles with the decimals of the km figure above it.
+     */
+    fun away(m: Double, sys: UnitSystem): Shown {
+        val v = clean(m)
+        return when (sys) {
+            UnitSystem.Metric ->
+                if (v < UnitRules.AWAY_KM_FROM_M) Shown(grouped(step(v, UnitRules.AWAY_STEP_M)), UnitName.M)
+                else Shown(fixed(v / 1000.0, UnitRules.AWAY_KM_DECIMALS), UnitName.Km)
+            UnitSystem.Imperial -> imperialDistance(v, UnitRules.AWAY_KM_DECIMALS)
         }
     }
 

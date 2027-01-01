@@ -2,6 +2,8 @@ package app.skiin.packs
 
 import android.content.Context
 import android.util.Log
+import app.skiin.core.packs.CatalogCountry
+import app.skiin.core.packs.PackCatalog
 import app.skiin.core.packs.PackIndex
 import app.skiin.core.packs.PackMeta
 import app.skiin.core.packs.PackQueue
@@ -95,6 +97,31 @@ object PackLocal {
         cached = index
         sp(ctx).edit().putString(INDEX_ETAG, etag).putLong(INDEX_AT, atMs).apply()
         indexBump.value = indexBump.value + 1
+    }
+
+    // ---- the catalogue that comes with the app
+
+    /** Written by v2/tools/build_map_packs.py from the server's pack index. */
+    private const val CATALOG_ASSET = "packs/index.json"
+
+    @Volatile
+    private var catalogCached: List<CatalogCountry>? = null
+
+    /**
+     * The countries with a map pack as the APK knows them (spec 11: "אין קליטה: רשימת המדינות מוצגת מהקטלוג
+     * שבהתקנה, עם הגדלים שנשמרו בו"). Shown only until the server's index was fetched once ([index]). Empty when
+     * the asset cannot be read. Blocking on its first read; nothing is asked of the network.
+     */
+    fun catalog(ctx: Context): List<CatalogCountry> {
+        catalogCached?.let { return it }
+        val read = try {
+            PackCatalog.parse(ctx.applicationContext.assets.open(CATALOG_ASSET).use { it.readBytes().toString(Charsets.UTF_8) })
+        } catch (e: Exception) {
+            Log.w("SkiIn", "packs: bundled catalogue unreadable (${e.javaClass.simpleName})")
+            emptyList()
+        }
+        catalogCached = read
+        return read
     }
 
     fun touchIndex(ctx: Context, atMs: Long) = sp(ctx).edit().putLong(INDEX_AT, atMs).apply()

@@ -76,6 +76,12 @@ class SitePageView(
     val nowMs: Long = 0L,
     /** The part the page opens scrolled to ("rent" from the planner's "לרשימה"). */
     val part: String? = null,
+    /** The chosen units ("יחידות", spec 11): the piste length and the altitudes are written in them. */
+    val units: app.skiin.core.units.UnitSystem = app.skiin.core.units.UnitSystem.Metric,
+    /** The site's day pass, null when the admin entered no price. */
+    val pass: SitePass? = null,
+    /** This phone sent an item (or holds one to send): the link to "התרומות שלי" shows. */
+    val mine: Boolean = false,
 )
 
 /** What the page can ask for. */
@@ -97,6 +103,8 @@ class SitePageActions(
     val onDownload: (String) -> Unit = {},
     /** "נסה שוב" when the community could not be loaded and no copy is kept. */
     val retry: () -> Unit = {},
+    /** "התרומות שלי". */
+    val myItems: () -> Unit = {},
 )
 
 /**
@@ -109,7 +117,7 @@ fun SitePageScreen(view: SitePageView, act: SitePageActions) {
         TopBar(stringResource(R.string.site_page_title), act.back)
         val s = view.site ?: return@Page
         Header(s)
-        app.skiin.weather.WeatherCard(view.forecast, view.nowMs)
+        app.skiin.weather.WeatherCard(view.forecast, view.nowMs, units = view.units)
         if (view.days > 0) Days(view.days, view.trip, act.openTrip)
         if (view.mapOnDevice) {
             Txt(stringResource(R.string.site_page_map_on_phone), 13f, color = Ink.Good)
@@ -125,11 +133,38 @@ fun SitePageScreen(view: SitePageView, act: SitePageActions) {
         OutlineButton(stringResource(R.string.site_page_plan), act.plan)
         TextLink(stringResource(R.string.site_page_globe), act.showOnGlobe)
         if (view.now > 0) NowCard(view.now, s.id)
-        Numbers(s)
+        Numbers(s, view.units)
+        view.pass?.let { PassCard(it) }
         // the bar of piste colours: the catalogue has no split yet, and "אם אין חלוקה כלל, הפס והמקרא לא מוצגים"
         val name = SiteText.title(s)
         val toName = stringResource(if (SitePageRules.hebrew(name)) R.string.site_page_to_he else R.string.site_page_to_latin, name)
         CommunityParts(view, toName, act)
+        // not in the spec (its entries are on the partner screens): who sent something from this phone gets here too
+        if (view.mine) TextLink(stringResource(R.string.site_page_mine), act.myItems)
+    }
+}
+
+/**
+ * The day pass of the site, as the admin entered it in "מחירי סקי-פס" (spec 11: a change there shows here after the
+ * page is opened again). A price that was not entered has no row.
+ */
+@Composable
+private fun PassCard(p: SitePass) {
+    Card(Modifier.fillMaxWidth(), pad = PaddingValues(16.dp), gap = 6.dp) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Txt(stringResource(R.string.site_page_pass), 17f, Modifier.weight(1f).semantics { heading() }, weight = 800)
+            if (p.season.isNotEmpty()) Txt(stringResource(R.string.site_page_pass_season, p.season), 12.5f, color = Ink.Dim, maxLines = 1)
+        }
+        p.adult?.let { PassRow(stringResource(R.string.site_page_pass_adult), it) }
+        p.child?.let { PassRow(stringResource(R.string.site_page_pass_child), it) }
+    }
+}
+
+@Composable
+private fun PassRow(who: String, price: String) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Txt(who, 15f, Modifier.weight(1f))
+        Txt(price, 15f, weight = 700, maxLines = 1)
     }
 }
 
@@ -201,15 +236,26 @@ private fun NowCard(now: Int, siteId: String) {
     }
 }
 
-/** "שלושה מספרים: 'ק״מ מסלולים', 'רכבלים', 'גובה במטרים'", a missing one as "לא ידוע". */
+/**
+ * "שלושה מספרים: 'ק״מ מסלולים', 'רכבלים', 'גובה במטרים'", a missing one as "לא ידוע". With "רגל ומייל לשעה" the
+ * length is in miles and the altitudes in feet, and the two names say so (spec 10, rule 15; spec 11, "יחידות").
+ */
 @Composable
-private fun Numbers(s: Site) {
+private fun Numbers(s: Site, units: app.skiin.core.units.UnitSystem) {
     val unknown = stringResource(R.string.site_page_unknown)
+    val imperial = units == app.skiin.core.units.UnitSystem.Imperial
     Card(Modifier.fillMaxWidth(), pad = PaddingValues(16.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Figure(if (s.km > 0) SiteText.km(s.km) else unknown, stringResource(R.string.site_page_km), Modifier.weight(1f), size = 21f)
+            Figure(
+                if (s.km > 0) SitePageRules.pisteLength(s.km, units) else unknown,
+                stringResource(if (imperial) R.string.site_page_mi else R.string.site_page_km), Modifier.weight(1f), size = 21f,
+            )
             Figure(if (s.lifts > 0) s.lifts.toString() else unknown, stringResource(R.string.site_page_lifts), Modifier.weight(1f), size = 21f)
-            Figure(SiteText.altitudesShown(s.low, s.top) ?: unknown, stringResource(R.string.site_page_altitude), Modifier.weight(1.7f), size = 21f)
+            Figure(
+                // inside a left-to-right isolate, or the RTL paragraph turns the range round (SiteText.altitudesShown)
+                SitePageRules.altitudes(s.low, s.top, units)?.let { SiteText.ltr(it) } ?: unknown,
+                stringResource(if (imperial) R.string.site_page_altitude_ft else R.string.site_page_altitude), Modifier.weight(1.7f), size = 21f,
+            )
         }
     }
 }

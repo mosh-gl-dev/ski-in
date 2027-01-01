@@ -55,7 +55,7 @@ object HomeHistory {
     fun lastHoliday(days: List<SkiDay>, span: (LocalDate, LocalDate) -> String, km: (Double) -> Long): Pair<String, LastHoliday>? {
         val t = Trips.group(days).maxByOrNull { it.last } ?: return null
         val name = t.site.nameHe.ifEmpty { t.site.nameEn }
-        return t.id to LastHoliday(name, span(t.first, t.last), t.sum.days, km(t.sum.skiM).toInt(), t.sum.runs)
+        return t.id to LastHoliday(name, span(t.first, t.last), t.sum.days, km(t.sum.skiM).toInt(), t.sum.runs).also { it.skiM = t.sum.skiM }
     }
 
     private fun add(line: MutableList<DaySeg>, kind: SegKind, ms: Long) {

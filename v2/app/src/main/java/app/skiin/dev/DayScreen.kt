@@ -17,11 +17,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.skiin.R
+import app.skiin.core.Rules
 import app.skiin.core.day.DayTotals
 import app.skiin.core.day.Estimated
 import app.skiin.core.sitedoc.Grade
+import app.skiin.core.units.Units
+import app.skiin.settings.rememberUnitText
 import app.skiin.ui.Card
-import app.skiin.ui.DayText
 import app.skiin.ui.Figure
 import app.skiin.ui.Icons
 import app.skiin.ui.InfoRow
@@ -84,15 +86,19 @@ private fun Note(text: String) {
 @Composable
 private fun Day(d: DayRead) {
     val t = d.totals
+    // in the chosen units ("יחידות", spec 11); metric writes what DayText does: one decimal, the drop rounded
+    val units = rememberUnitText()
+    val km = Units.km(t.skiM.toDouble(), units.sys, 1)
+    val drop = Units.height(t.descentM.toDouble(), units.sys, Rules.DROP_ROUND_M)
     Card(Modifier.fillMaxWidth(), pad = PaddingValues(16.dp), gap = 12.dp) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Figure(t.runs.toString(), stringResource(R.string.today_runs), Modifier.weight(1f))
             Figure(t.lifts.toString(), stringResource(R.string.day_lifts), Modifier.weight(1f))
-            Figure(DayText.km(t.skiM / 1000), stringResource(R.string.today_km), Modifier.weight(1f))
-            Figure(DayText.drop(t.descentM.toInt()), stringResource(R.string.today_drop), Modifier.weight(1f))
+            Figure(km.number, stringResource(R.string.today_km_u, units.word(km.unit)), Modifier.weight(1f))
+            Figure(drop.number, stringResource(R.string.today_drop_u, units.word(drop.unit)), Modifier.weight(1f))
         }
         Txt(
-            stringResource(R.string.day_times, minutes(t.netSkiMs), minutes(t.restMs), DayText.km(t.skiEstimatedM / 1000)),
+            stringResource(R.string.day_times_u, minutes(t.netSkiMs), minutes(t.restMs), units.text(Units.km(t.skiEstimatedM.toDouble(), units.sys, 1))),
             13f, color = Ink.Dim, line = 19f,
         )
         Txt(stringResource(R.string.day_points, d.points, d.usable, d.readMs), 13f, color = Ink.Dim, line = 19f)
@@ -118,10 +124,14 @@ private fun Line(r: DayRow) {
         else -> stringResource(R.string.day_run, r.signs.joinToString(", "))
     }
     val time = stringResource(R.string.day_span, clock(r.startMs), clock(r.endMs))
-    val vertical = stringResource(if (r.lift && !r.down) R.string.day_up else R.string.day_down, DayText.drop(r.verticalM.toInt()))
+    val units = rememberUnitText()
+    val vertical = stringResource(
+        if (r.lift && !r.down) R.string.day_up_u else R.string.day_down_u,
+        units.text(Units.height(r.verticalM.toDouble(), units.sys, Rules.DROP_ROUND_M)),
+    )
     val parts = ArrayList<String>()
     parts.add(time)
-    if (!r.routeUnknown && r.lengthM > 0) parts.add(stringResource(R.string.day_km, DayText.km(r.lengthM / 1000)))
+    if (!r.routeUnknown && r.lengthM > 0) parts.add(units.text(Units.km(r.lengthM.toDouble(), units.sys, 1)))
     parts.add(vertical)
     when (r.estimated) {
         Estimated.ALL -> parts.add(stringResource(R.string.day_estimated))

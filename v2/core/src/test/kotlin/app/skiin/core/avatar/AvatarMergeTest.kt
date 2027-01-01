@@ -22,6 +22,15 @@ class AvatarMergeTest {
         assertFalse(AvatarMerge.serverWins(localMs = 10, serverHas = true, serverMs = null))
     }
 
+    @Test fun anImportedFigureWinsOnlyWhenItIsLaterOrThePhoneHasNone() {
+        assertTrue(AvatarMerge.fileWins(localMs = 0, fileMs = 0))          // a phone that never saved one
+        assertTrue(AvatarMerge.fileWins(localMs = 0, fileMs = 5))
+        assertTrue(AvatarMerge.fileWins(localMs = 1_000, fileMs = 2_000))
+        assertFalse(AvatarMerge.fileWins(localMs = 2_000, fileMs = 1_000))
+        assertFalse(AvatarMerge.fileWins(localMs = 2_000, fileMs = 2_000))  // the same save: nothing to do
+        assertFalse(AvatarMerge.fileWins(localMs = 10, fileMs = 0))        // a file that does not say when
+    }
+
     @Test fun retriesWaitLongerUpToFifteenMinutes() {
         assertEquals(30_000L, AvatarMerge.retryMs(1))
         assertEquals(60_000L, AvatarMerge.retryMs(2))

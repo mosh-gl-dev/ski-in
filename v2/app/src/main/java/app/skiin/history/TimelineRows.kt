@@ -111,8 +111,8 @@ fun LegRow(leg: DayLeg, zone: ZoneId, first: Boolean, record: Boolean, words: Wo
         LegType.LIFT -> RailRow(time, RailDot.Fill(Ink.Lift), first = first) {
             // a lift with no name is called "רכבל" itself, so the remark beside it does not say the word again
             val sub = when {
-                leg.name == null -> stringResource(if (leg.down) R.string.tl_down else R.string.tl_up, words.metres(leg.verticalM))
-                else -> stringResource(if (leg.down) R.string.tl_lift_down else R.string.tl_lift_up, words.metres(leg.verticalM))
+                leg.name == null -> stringResource(if (leg.down) R.string.tl_down_u else R.string.tl_up_u, words.amount(words.drop(leg.verticalM)))
+                else -> stringResource(if (leg.down) R.string.tl_lift_down_u else R.string.tl_lift_up_u, words.amount(words.drop(leg.verticalM)))
             }
             Line(leg.name ?: stringResource(R.string.tl_lift), sub, latin = leg.name != null, tag = estimatedTag(leg.estimated))
         }
@@ -186,10 +186,10 @@ private fun RunCard(leg: DayLeg, color: Color?, record: Boolean, words: Words) {
         else -> grade
     }
     val parts = ArrayList<String>()
-    if (!unknown && leg.lengthM > 0) parts.add(stringResource(R.string.hs_km, words.km1(leg.lengthM)))
-    parts.add(stringResource(R.string.tl_drop, words.metres(leg.verticalM)))
+    if (!unknown && leg.lengthM > 0) parts.add(words.amount(words.dist1(leg.lengthM)))
+    parts.add(stringResource(R.string.tl_down_u, words.amount(words.drop(leg.verticalM))))
     if (unknown) parts.add(stringResource(R.string.tl_minutes, words.minutes(leg.durationMs)))
-    else leg.avgKmh?.let { parts.add(stringResource(R.string.tl_avg, it)) }
+    else leg.avgKmh?.let { parts.add(stringResource(R.string.tl_avg_u, words.amount(words.speed(it)))) }
     val tag = when {
         unknown -> null
         leg.estimated != Estimated.NONE -> estimatedTag(leg.estimated)

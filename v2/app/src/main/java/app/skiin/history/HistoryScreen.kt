@@ -144,7 +144,8 @@ private fun BigCard(t: Trip, inProgress: Boolean, words: Words, act: HistoryActi
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     BigFigure(t.sum.days.toString(), stringResource(R.string.hs_ski_days))
-                    BigFigure(words.km(t.sum.skiM), stringResource(R.string.holiday_km))
+                    val km = words.dist(t.sum.skiM)
+                    BigFigure(km.number, words.unit(km.unit))
                     BigFigure(words.count(t.sum.runs.toLong()), stringResource(R.string.holiday_runs))
                 }
             }
@@ -175,7 +176,7 @@ private fun TripRow(t: Trip, index: Int, words: Words, act: HistoryActions) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
                     Txt(name, 16f, weight = 700, line = 22f, maxLines = 1)
                     Txt(words.two(words.monthSpan(t.first, t.last), words.skiDays(t.sum.days)), 12.5f, color = Ink.Dim, line = 18f, maxLines = 1)
-                    Txt(words.two(stringResource(R.string.hs_km, words.km(t.sum.skiM)), words.runs(t.sum.runs)), 13f, weight = 500, line = 19f, maxLines = 1)
+                    Txt(words.two(words.amount(words.dist(t.sum.skiM)), words.runs(t.sum.runs)), 13f, weight = 500, line = 19f, maxLines = 1)
                 }
             }
             val says = stringResource(R.string.hs_play_says, name)

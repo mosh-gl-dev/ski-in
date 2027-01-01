@@ -2,6 +2,7 @@ package app.skiin.group
 
 import android.content.Context
 import app.skiin.Prefs
+import app.skiin.avatar.MyAvatar
 import app.skiin.net.Api
 import app.skiin.net.ints
 import kotlinx.coroutines.CancellationException
@@ -65,7 +66,29 @@ data class GroupUi(
     val speaker: String? = null,
     /** When the speaker's floor ends (server time); a new floor of the same speaker changes it. */
     val speakerUntil: Long = 0,
-)
+) {
+    /**
+     * This view with my display name set to [name]: the name the screens ask for before a group or a contribution,
+     * and my own line in the list of members. An empty [name] changes nothing: a name is never taken away here.
+     */
+    fun named(name: String): GroupUi {
+        if (name.isEmpty()) return this
+        val mine = me
+        val renamed = if (mine == null) group else group?.let { g -> g.copy(members = g.members.map { if (it.id == mine) it.copy(name = name) else it }) }
+        return copy(myName = name, group = renamed)
+    }
+
+    companion object {
+        /**
+         * My name after an answer of the server. While a save of "הדמות שלי" still waits for the server ([waiting]),
+         * the phone's own name ([phone]) is the later one and stays; else the server's, or the phone's when the
+         * server has none. So a name saved on the phone is never asked for a second time, and an answer that is
+         * older than the save does not bring the old name back.
+         */
+        fun nameAfter(server: String, phone: String, waiting: Boolean): String =
+            if (waiting && phone.isNotEmpty()) phone else server.ifEmpty { phone }
+    }
+}
 
 /**
  * The one holder of the group: the screens read [state], the recording reads [Prefs.groupId] and [Prefs.hideMe].
@@ -86,8 +109,19 @@ object GroupRepo {
         if (flow.value.loaded) return
         val p = Prefs(ctx)
         val g = p.groupCache.takeIf { it.isNotEmpty() }?.let { runCatching { GroupView.of(JSONObject(it)) }.getOrNull() }
-        flow.update { it.copy(loaded = g != null || p.groupId.isEmpty() && Api.account(ctx) != null, group = g, me = Api.account(ctx)) }
+        flow.update {
+            // the name saved on this phone ("הדמות שלי") is known before any answer of the server
+            it.copy(loaded = g != null || p.groupId.isEmpty() && Api.account(ctx) != null, group = g, me = Api.account(ctx),
+                myName = it.myName.ifEmpty { p.myName })
+        }
     }
+
+    /**
+     * "השם שלי" was saved in "הדמות שלי": the group's screens show it at once, without waiting for the next
+     * `GET /v1/me` (spec 05: after a save the figure and the name change everywhere). Nothing is sent from here;
+     * the save itself goes to the server through AvatarSync.
+     */
+    fun nameIs(name: String) = flow.update { it.named(name) }
 
     /** Asks the server for me and my group. */
     private val bg = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -111,8 +145,12 @@ object GroupRepo {
         // the same for the walkie-talkie switch: the server sends no voice to someone who switched it off (spec 03)
         val walkie = Prefs(ctx).walkie
         if (me.optBoolean("walkie", true) != walkie) Api.call(ctx, "PUT", "/v1/me", JSONObject().put("walkie", walkie))
+        val serverName = me.optString("name").takeUnless { me.isNull("name") } ?: ""
+        // a name the server has and this phone does not (given on another phone, or before a reinstall) is kept here too
+        if (serverName.isNotEmpty() && Prefs(ctx).myName.isEmpty()) MyAvatar.named(ctx, serverName)
+        val myName = Prefs(ctx).let { p -> GroupUi.nameAfter(serverName, p.myName, p.profilePending) }
         flow.update {
-            it.copy(loaded = true, me = me.getString("account"), myName = me.optString("name").takeUnless { me.isNull("name") } ?: "",
+            it.copy(loaded = true, me = me.getString("account"), myName = myName,
                 group = g, offline = false, removedFrom = removed ?: it.removedFrom, points = if (g == null) emptyMap() else it.points)
         }
     }
@@ -195,7 +233,9 @@ object GroupRepo {
 
     suspend fun setName(ctx: Context, name: String) = io {
         Api.call(ctx, "PUT", "/v1/me", JSONObject().put("name", name))
-        flow.update { it.copy(myName = name) }
+        flow.update { it.named(name) }
+        // the same name is "השם שלי" of the avatar screen from now on, without waiting for GET /v1/me
+        MyAvatar.named(ctx, name)
     }
 
     suspend fun create(ctx: Context, name: String) = io {

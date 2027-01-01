@@ -95,6 +95,16 @@ fun SitePageRoute(state: ShellState, id: String, part: String? = null) {
         }
     }, cancel = { askName = false })
     val forecast = rememberForecast(id)
+    // did this phone send an item, or does it hold one to send: then the way to "התרומות שלי" shows. Read from the
+    // phone only, after each load (the load sends the queue, which sets the mark)
+    val sentAny by produceState(false, community) {
+        value = withContext(Dispatchers.IO) { ItemQueue.everSent(context) || ItemQueue.any(context) }
+    }
+    val units = app.skiin.settings.rememberUnits()
+    // prices in the site's money, as the items' prices are written
+    val money: (Int) -> String = { n ->
+        community.page?.currency?.let { context.getString(R.string.cm_price, n, it) } ?: context.getString(R.string.cm_price_bare, n)
+    }
     SitePageScreen(
         SitePageView(
             site = cat?.site(id),
@@ -108,6 +118,10 @@ fun SitePageRoute(state: ShellState, id: String, part: String? = null) {
             forecast = forecast,
             nowMs = System.currentTimeMillis(),
             part = part,
+            units = units,
+            // from the server's answer or the copy kept: a price changed by the admin shows when the page is opened again
+            pass = SitePass.of(community.page?.pass, money),
+            mine = sentAny,
             // "מונה 0, מונה שגילו מעל 5 דקות או אין קליטה: כרטיס המונה לא מוצג"
             now = if (counts.offline) 0 else counts.of(id, System.currentTimeMillis()),
             community = community.page?.let { p ->
@@ -132,6 +146,7 @@ fun SitePageRoute(state: ShellState, id: String, part: String? = null) {
             openTrip = { state.go(Dest.Trip(it)) },
             add = { kind -> state.go(Dest.AddInfo(id, kind.item.key)) },
             retry = { reload++ },
+            myItems = { state.go(Dest.MyItems) },
             onDownload = ask::site,
         ),
     )

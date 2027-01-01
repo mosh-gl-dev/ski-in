@@ -11,6 +11,7 @@ import app.skiin.core.trips.travel.Flight
 import app.skiin.core.trips.travel.Places
 import app.skiin.core.trips.travel.TravelFix
 import app.skiin.core.trips.travel.TravelSummary
+import app.skiin.core.units.UnitSystem
 import app.skiin.nav.TestStrings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -52,6 +53,8 @@ class TravelWordsTest {
         assertEquals("טיסה מתל אביב", words.flight(flight(tlv, null, at(0, 6))))
         assertEquals("טיסה למינכן", words.flight(flight(null, muc, at(0, 6))))
         assertEquals("טיסה של 2,650 ק״מ", words.flight(flight(null, null, at(0, 6))))
+        // "יחידות" (spec 11): the same flight in miles after "רגל ומייל לשעה"
+        assertEquals("טיסה של 1,647 מייל", TravelWords(TestStrings::text, sys = UnitSystem.Imperial).flight(flight(null, null, at(0, 6))))
     }
 
     @Test

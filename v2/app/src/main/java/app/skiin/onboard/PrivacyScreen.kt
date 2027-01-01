@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.skiin.R
 import app.skiin.core.Rules
+import app.skiin.settings.promiseKm
 import app.skiin.ui.Card
 import app.skiin.ui.Dot
 import app.skiin.ui.IconDef
@@ -53,11 +54,12 @@ import app.skiin.ui.Txt
  * Step 2 of the first run, and the page "תנאי שימוש ופרטיות" of the settings: when the app records and when not.
  * It is also the prominent disclosure that must come before any location permission, so it is never shortened.
  * With [firstRun] it shows the step dots and "הבנתי, ממשיכים"; opened again it shows "סגור".
- * The one distance in it is [Rules.RECORDING_RANGE_KM].
+ * The one distance in it is [Rules.RECORDING_RANGE_KM]. It is a promise, so in imperial units it is written
+ * "62 מייל (100 ק״מ)" and the kilometres stay in sight (spec 11, "יחידות").
  */
 @Composable
 fun PrivacyScreen(firstRun: Boolean, onBack: () -> Unit, onAccept: () -> Unit, onTerms: () -> Unit) {
-    val km = Rules.RECORDING_RANGE_KM
+    val km = promiseKm(Rules.RECORDING_RANGE_KM)
     Page(
         gap = 16.dp,
         pinned = {
@@ -85,19 +87,19 @@ fun PrivacyScreen(firstRun: Boolean, onBack: () -> Unit, onAccept: () -> Unit, o
         }
         Card(Modifier.fillMaxWidth(), pad = PaddingValues(16.dp), gap = 16.dp) {
             Step(
-                1, stringResource(R.string.privacy_s1, km), stringResource(R.string.privacy_s1_tag),
+                1, stringResource(R.string.privacy_s1_u, km), stringResource(R.string.privacy_s1_tag),
                 stringResource(R.string.privacy_s1_text, Rules.COARSE_CHECK_HOURS), Ink.Chip, Ink.Text,
             )
             Step(
-                2, stringResource(R.string.privacy_s2, km), stringResource(R.string.privacy_s2_tag),
+                2, stringResource(R.string.privacy_s2_u, km), stringResource(R.string.privacy_s2_tag),
                 stringResource(R.string.privacy_s2_text), Ink.PrimarySoft, Ink.PrimaryText,
             )
             Step(
                 3, stringResource(R.string.privacy_s3), stringResource(R.string.privacy_s3_tag),
-                stringResource(R.string.privacy_s3_text, km), Ink.GoodSoft, Ink.GoodText, live = true,
+                stringResource(R.string.privacy_s3_text_u, km), Ink.GoodSoft, Ink.GoodText, live = true,
             )
             Step(
-                4, stringResource(R.string.privacy_s4, km), stringResource(R.string.privacy_s4_tag),
+                4, stringResource(R.string.privacy_s4_u, km), stringResource(R.string.privacy_s4_tag),
                 stringResource(R.string.privacy_s4_text), Ink.Chip, Ink.Text,
             )
         }
@@ -114,8 +116,8 @@ fun PrivacyScreen(firstRun: Boolean, onBack: () -> Unit, onAccept: () -> Unit, o
 
 /** The ring diagram with its labels. The picture scales with the width, and the labels move with it. */
 @Composable
-private fun Ring(km: Int) {
-    val says = stringResource(R.string.privacy_ring_says, km)
+private fun Ring(km: String) {
+    val says = stringResource(R.string.privacy_ring_says_u, km)
     BoxWithConstraints(Modifier.fillMaxWidth().height(190.dp).clearAndSetSemantics { contentDescription = says }) {
         val s = maxOf(maxWidth / 356.dp, 1f)
         fun y(design: Float): Dp = (95f + (design - 95f) * s).dp
@@ -124,7 +126,7 @@ private fun Ring(km: Int) {
             Modifier.align(Alignment.TopCenter).offset(y = y(14f)).height(26.dp).clip(RoundedCornerShape(13.dp))
                 .background(Ink.Bg).border(1.dp, Ink.Good, RoundedCornerShape(13.dp)).padding(horizontal = 12.dp),
             contentAlignment = Alignment.Center,
-        ) { Txt(stringResource(R.string.km, km), 13f, weight = 800) }
+        ) { Txt(km, 13f, weight = 800) }
         Row(
             Modifier.align(Alignment.TopCenter).offset(y = y(130f)),
             horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically,

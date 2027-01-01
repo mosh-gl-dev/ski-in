@@ -45,4 +45,14 @@ object AvatarViewRules {
      * (Map3dRules.FRIEND_RING_DP = 7): a little wider than the plain dot (5.2), so the helmet and the goggles read.
      */
     const val FRIEND_FACE_DP = 6.3f
+
+    /**
+     * Radius, dp, of the skier's own small round figure on the map. It lies over the marker's dot and inside its
+     * white ring, on both views: the 3D marker's dot is 6 and its ring 8.5 (Map3dRules.ME_DOT_DP, ME_RING_DP), the
+     * view from above draws 6 and 8. So it must cover 6 and leave white round it under 8.
+     */
+    const val ME_FACE_DP = 7f
+    /** The thin ring in the marker's light blue round the skier's own figure: its radius and its stroke, dp. */
+    const val ME_FACE_EDGE_DP = 8.5f
+    const val ME_FACE_EDGE_STROKE_DP = 1.5f
 }

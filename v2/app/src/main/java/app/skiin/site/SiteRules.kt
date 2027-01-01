@@ -53,11 +53,13 @@ object SiteRules {
     // The site's clock for "היום" (rule 39) is SiteClock: the catalogue's country and longitude (decision 71).
 
     /**
-     * Saved lift closing times count on the site's day they came on and this many days after it; 0: only that day
-     * (not in the spec: spec 04 keeps them "with the map" for use without reception, and the server sends one time per
-     * lift for every day).
+     * Saved lift closing times count on the site's day they came on and this many days after it. Spec 04: "אין קליטה:
+     * ... שעות הסגירה ... לפי המידע האחרון שנשמר" and "שעות פעילות קבועות נשמרות עם המפה": the first morning without
+     * reception still has the times the last day with reception brought (the server sends one time per lift for every
+     * day, so yesterday's are today's). The spec gives no end; a week (not in the spec) covers a holiday in a valley
+     * without reception and drops the times of last season, which may have changed since.
      */
-    const val HOURS_KEEP_DAYS = 0L
+    const val HOURS_KEEP_DAYS = 7L
 
     // ---- the site channel (spec 12, "ערוץ האתר"; the same shape as the group line, decision 84)
 

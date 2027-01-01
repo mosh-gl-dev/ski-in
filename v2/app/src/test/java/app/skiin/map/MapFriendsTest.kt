@@ -8,6 +8,7 @@ import app.skiin.group.GroupView
 import app.skiin.group.Member
 import app.skiin.group.Point
 import app.skiin.group.avatarOf
+import app.skiin.group.friendFaceOf
 import app.skiin.nav.Ischgl
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -38,6 +39,21 @@ class MapFriendsTest {
                 "omer" to far,
             ),
         )
+    }
+
+    /** Spec 05: my own marker on the map carries my figure; "בדמות הקטנה העגולה נראים רק מעיל, עור, קסדה ועדשה". */
+    @Test
+    fun myMarkerShowsTheFourColoursOfMyFigure() {
+        val a = Avatar.DEFAULT
+        val face = friendFaceOf(a)
+        assertEquals(listOf(a.jacket.argb, a.helmet.argb, a.skin.argb, a.lens.argb), listOf(face.jacket, face.helmet, face.skin, face.lens))
+        // a clear lens shows the skin behind the glass, as in the group's list, and not the glass's own tint
+        val clear = a.copy(lens = app.skiin.core.avatar.Lens.Clear)
+        assertEquals(clear.lensSeen(), friendFaceOf(clear).lens)
+        assertFalse(clear.lens.argb == friendFaceOf(clear).lens)
+        // before a figure was ever saved, the marker is the default figure, the one "הדמות שלי" opens with
+        assertFalse(MyAvatar.saved)
+        assertEquals(Avatar.DEFAULT, MyAvatar.avatar)
     }
 
     @Test

@@ -41,6 +41,20 @@
     <string name="site_page_lifts">רכבלים</string>
     <string name="site_page_altitude">גובה במטרים</string>
     <string name="site_page_unknown">לא ידוע</string>
+    <!-- the same two numbers when the units are "רגל ומייל לשעה" (spec 10, rule 15) -->
+    <string name="site_page_mi">מייל מסלולים</string>
+    <string name="site_page_altitude_ft">גובה ברגל</string>
+    <!-- the day pass the admin entered for the site ("מחירי סקי-פס", spec 11 and 12) -->
+    <string name="site_page_pass">סקי-פס ליום</string>
+    <string name="site_page_pass_adult">מבוגר</string>
+    <string name="site_page_pass_child">ילד</string>
+    <string name="site_page_pass_season">עונה \u2066%1$s\u2069</string>
+    <!-- not in the spec: the way from the site page to "התרומות שלי", for who sent something from this phone -->
+    <string name="site_page_mine">התרומות שלי</string>
+    <!-- snow in inches, when the units are "רגל ומייל לשעה" -->
+    <string name="wx_fresh_in">\u2066%1$s\u2069 אינץ׳ שלג טרי</string>
+    <string name="wx_depth_in">שלג על הקרקע \u2066%1$s\u2069 אינץ׳</string>
+    <string name="wx_day_snow_in">\u2066%1$s\u2069 אינץ׳ שלג</string>
 
     <!-- the four parts of what skiers added -->
     <string name="site_page_food">איפה אוכלים</string>

@@ -109,6 +109,21 @@ def currency_of(site):
     return 'EUR' if cc in EURO else CURRENCY.get(cc)
 
 
+def reason_he(stored):
+    """The rejection reason as the sender reads it, one sentence (spec 08, "סיבת הדחייה, משפט אחד"): the words of
+    the reason the admin chose, and what the admin wrote after them; "אחר" gives the written words alone. Stored as
+    `key` or `key:text` (decide). None when nothing is stored."""
+    if not stored:
+        return None
+    key, _, text = str(stored).partition(':')
+    he = REASONS.get(key)
+    if he is None:
+        return str(stored)
+    if not text:
+        return he
+    return text if key == 'other' else '%s: %s' % (he, text)
+
+
 class Community:
     def __init__(self, store, log=print):
         self.st, self.log = store, log
@@ -250,8 +265,11 @@ class Community:
                 'lat': lat, 'lon': lon, 'by': by or CREDIT_GONE, 'female': female, 't': decided or 0}
 
     def mine(self, aid, site_id=None):
-        sql = ('SELECT id, site, kind, name, detail, price, rating, lat, lon, status, points, day FROM community_items '
-               'WHERE account=? AND status IN (\'review\', \'approved\', \'rejected\')')
+        """My items in every state (spec 08, "התרומות שלי": "מהשרת: רשימת התרומות, המצב של כל אחת, הנקודות וסיבת
+        הדחייה"). `points` are the approved ones only, so their sum is the total; `expect` is what an item in review
+        will bring ("תוכן בבדיקה מוצג עם הנקודות הצפויות"); `reason` is the admin's, for a rejected item only."""
+        sql = ('SELECT id, site, kind, name, detail, price, rating, lat, lon, status, points, day, reason '
+               'FROM community_items WHERE account=? AND status IN (\'review\', \'approved\', \'rejected\')')
         args = [aid]
         if site_id:
             sql += ' AND site=?'
@@ -259,7 +277,9 @@ class Community:
         rows = self.st.q(sql + ' ORDER BY created DESC', *args)
         return {'items': [{'id': r[0], 'site': r[1], 'kind': r[2], 'name': r[3], 'detail': r[4], 'price': r[5],
                            'rating': r[6], 'lat': r[7], 'lon': r[8], 'status': r[9],
-                           'points': r[10] if r[9] == 'approved' else 0, 'date': r[11]} for r in rows]}
+                           'points': r[10] if r[9] == 'approved' else 0,
+                           'expect': r[10] if r[9] == 'review' else 0, 'date': r[11],
+                           'reason': reason_he(r[12]) if r[9] == 'rejected' else None} for r in rows]}
 
     def withdraw(self, aid, iid):
         """Spec 07 (open question, the recommendation): an item may be deleted while it is still "בבדיקה". Its

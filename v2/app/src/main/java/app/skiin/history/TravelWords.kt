@@ -10,7 +10,10 @@ import app.skiin.core.trips.travel.City
 import app.skiin.core.trips.travel.CityStay
 import app.skiin.core.trips.travel.Flight
 import app.skiin.core.trips.travel.TravelSummary
-import java.util.Locale
+import app.skiin.core.units.UnitSystem
+import app.skiin.core.units.Units
+import app.skiin.settings.rememberUnits
+import app.skiin.settings.unitRes
 
 /** What a line of "הדרך" on the page of a holiday is about: it picks the icon. */
 enum class TravelKind { FLIGHT, STAY }
@@ -22,9 +25,9 @@ class TravelLine(val kind: TravelKind, val text: String)
  * The words of the travel of a holiday (the owner's idea of 2026-12-27; not in spec 06): the flights there and
  * home, and the big cities a night was spent in on the way. [text] looks a string resource up, so the wording
  * lives in strings.xml and a test can read it without a phone. [hebrew] picks the Hebrew name of a place when the
- * data has one.
+ * data has one. [sys] is the unit system a length is told in ("יחידות", spec 11).
  */
-class TravelWords(private val text: (Int, Array<out Any>) -> String, private val hebrew: Boolean = true) {
+class TravelWords(private val text: (Int, Array<out Any>) -> String, private val hebrew: Boolean = true, private val sys: UnitSystem = UnitSystem.Metric) {
     private fun s(id: Int, vararg args: Any): String = text(id, args)
 
     /**
@@ -50,7 +53,7 @@ class TravelWords(private val text: (Int, Array<out Any>) -> String, private val
                 s(R.string.travel_flight, glued(R.string.travel_from, R.string.travel_from_latin, from), glued(R.string.travel_to, R.string.travel_to_latin, to))
             from != null -> s(R.string.travel_flight_one, glued(R.string.travel_from, R.string.travel_from_latin, from))
             to != null -> s(R.string.travel_flight_one, glued(R.string.travel_to, R.string.travel_to_latin, to))
-            else -> s(R.string.travel_flight_km, String.format(Locale.US, "%,d", Math.round(f.km)))
+            else -> Units.km(f.km * 1000.0, sys).let { s(R.string.travel_flight_dist, it.number, s(unitRes(it.unit))) }
         }
     }
 
@@ -81,8 +84,9 @@ class TravelWords(private val text: (Int, Array<out Any>) -> String, private val
 fun rememberTravelWords(): TravelWords {
     val context = LocalContext.current
     val res = context.resources
-    return remember(res) {
+    val sys = rememberUnits()
+    return remember(res, sys) {
         // the same rule as the names of the sites: until a language is chosen the app speaks Hebrew
-        TravelWords({ id, args -> res.getString(id, *args) }, hebrew = Prefs(context).language.ifEmpty { "he" } == "he")
+        TravelWords({ id, args -> res.getString(id, *args) }, hebrew = Prefs(context).language.ifEmpty { "he" } == "he", sys = sys)
     }
 }

@@ -38,7 +38,9 @@ import app.skiin.core.nav.GuideNotice
 import app.skiin.core.nav.GuideSnap
 import app.skiin.core.nav.Leg
 import app.skiin.core.sitedoc.SiteDoc
+import app.skiin.core.units.Units
 import app.skiin.map3d.Friend
+import app.skiin.settings.rememberUnitText
 import app.skiin.ui.AskDialog
 import app.skiin.ui.Card
 import app.skiin.ui.DialogText
@@ -49,7 +51,6 @@ import app.skiin.ui.LocalBars
 import app.skiin.ui.PrimaryButton
 import app.skiin.ui.Tag
 import app.skiin.ui.Txt
-import java.util.Locale
 import kotlin.math.roundToInt
 
 /** What the guidance screen can ask for. */
@@ -234,7 +235,8 @@ private fun WaitingRow(w: Waiting, snap: GuideSnap, onClick: () -> Unit) {
     val title = "‏" + if (w.more > 0) stringResource(R.string.nav_waiting_more, w.name, w.more) else stringResource(R.string.nav_waiting, w.name)
     val place = snap.route.to.nameHe ?: snap.route.to.name
     val h = snap.route.endH
-    val sub = "‏" + if (h.isNaN()) place else stringResource(R.string.nav_waiting_at, place, String.format(Locale.US, "%,d", h.roundToInt()))
+    val units = rememberUnitText()
+    val sub = "‏" + if (h.isNaN()) place else stringResource(R.string.nav_waiting_at_u, place, units.text(Units.height(h.toDouble(), units.sys)))
     val open = stringResource(R.string.nav_waiting_open)
     val shape = RoundedCornerShape(20.dp)
     Row(
@@ -293,19 +295,24 @@ private fun BigSign(leg: Leg) {
     }
 }
 
-/** One decimal of kilometres, as the design writes a length: 1.4. */
-private fun km(meters: Float): String = ((meters / 100f).roundToInt() / 10f).toString()
-
 /** "אדום · 5 דק׳ · 1.2 ק״מ" for a run; "7 דק׳ · 440 מ׳ למעלה" for a lift (the climb, when the heights are known). */
 @Composable
 private fun legDetail(leg: Leg, then: Boolean): String {
     val minutes = stringResource(R.string.nav_minutes, leg.minutes)
-    if (!leg.isLift) return stringResource(if (then) R.string.nav_run_detail_then else R.string.nav_run_detail, gradeWord(leg.grade), minutes, km(leg.meters))
+    // in the chosen units ("יחידות", spec 11): a length with one decimal as the design writes it (1.4), a climb whole
+    val units = rememberUnitText()
+    if (!leg.isLift) {
+        return stringResource(
+            if (then) R.string.nav_run_detail_then_u else R.string.nav_run_detail_u,
+            gradeWord(leg.grade), minutes, units.text(Units.km(leg.meters.toDouble(), units.sys, 1)),
+        )
+    }
     val climb = (leg.endH - leg.startH).let { if (it.isNaN()) 0 else it.roundToInt() }
+    val height = units.text(Units.height(kotlin.math.abs(climb).toDouble(), units.sys))
     return when {
         leg.busy && then -> stringResource(R.string.nav_lift_detail_queue, leg.waitMinutes, leg.minutes)
-        climb > 0 -> stringResource(R.string.nav_lift_detail_up, minutes, climb)
-        climb < 0 -> stringResource(R.string.nav_lift_detail_down, minutes, -climb)
+        climb > 0 -> stringResource(R.string.nav_lift_detail_up_u, minutes, height)
+        climb < 0 -> stringResource(R.string.nav_lift_detail_down_u, minutes, height)
         else -> minutes
     }
 }
@@ -428,6 +435,8 @@ private fun WarningRow(snap: GuideSnap, onOther: () -> Unit) {
 @Composable
 private fun Sums(snap: GuideSnap) {
     val r = snap.remaining
+    val units = rememberUnitText()
+    val ski = Units.km(r.skiMeters.toDouble(), units.sys, 1)
     Card(Modifier.fillMaxWidth().height(78.dp), pad = PaddingValues(horizontal = 14.dp)) {
         Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             Sum(stringResource(R.string.nav_sum_to_go), Modifier.weight(1f)) {
@@ -435,8 +444,8 @@ private fun Sums(snap: GuideSnap) {
                 Txt(stringResource(R.string.nav_unit_minutes), 14f, weight = 700, maxLines = 1)
             }
             Sum(stringResource(R.string.nav_sum_ski), Modifier.weight(1f)) {
-                Txt(km(r.skiMeters), 26f, weight = 900, line = 30f, maxLines = 1)
-                Txt(stringResource(R.string.nav_unit_km), 14f, weight = 700, maxLines = 1)
+                Txt(ski.number, 26f, weight = 900, line = 30f, maxLines = 1)
+                Txt(units.word(ski.unit), 14f, weight = 700, maxLines = 1)
             }
             Sum(stringResource(R.string.nav_sum_lifts), Modifier.weight(1f)) {
                 Txt(r.lifts.toString(), 26f, weight = 900, line = 30f, maxLines = 1)

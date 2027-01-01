@@ -67,6 +67,18 @@ data class Trip(
         return reDays(f, t)
     }
 
+    /**
+     * "'מתאריך' לא לפני היום" (spec 07, line 219) for a trip that was not just picked: a draft or a saved plan opened
+     * again after its dates passed. The same rule as a pick of its own "מתאריך" today ([withFrom]), so the screen
+     * has one behaviour: "מתאריך" becomes today, "עד תאריך" stays when it is still ahead (a holiday in progress keeps
+     * its end and shows the days left) and moves to today when it passed too, and the ski days follow the shorter
+     * range. A trip without dates, or one that starts today or later, is returned as it is.
+     */
+    fun notBefore(today: LocalDate): Trip {
+        val f = from ?: return this
+        return if (f.isBefore(today)) withFrom(f, today) else this
+    }
+
     /** "'עד תאריך' לא לפני 'מתאריך'" and at most [PlannerRules.MAX_RANGE_DAYS] from it. Without "מתאריך" it sets both. */
     fun withTo(day: LocalDate, today: LocalDate): Trip {
         val f = from ?: (if (day.isBefore(today)) today else day)

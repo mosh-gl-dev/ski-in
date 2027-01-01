@@ -8,6 +8,8 @@ import app.skiin.core.trips.SkiDay
 import app.skiin.core.trips.SiteRef
 import app.skiin.core.trips.Sum
 import app.skiin.core.trips.Trips
+import app.skiin.history.HistorySites
+import app.skiin.packs.PackStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -17,6 +19,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.io.File
+import java.security.MessageDigest
 import java.time.LocalDate
 import java.time.ZoneId
 import java.util.concurrent.atomic.AtomicBoolean
@@ -34,6 +37,45 @@ data class History(
 )
 
 /**
+ * A stored day with no site ([SiteRef.NONE]) was computed when the phone had no map of the place it was at; it may
+ * get its story once such a map comes. So the stamp of a day without a site also says which maps the phone could
+ * read days with when it was computed, and the day is computed again when that changes: a country pack came or was
+ * deleted, or the recording was seen at a new site. A day with a site keeps the plain stamp of its files: a new map
+ * somewhere else does not change it.
+ *
+ * The maps are named by a short digest and not by their ids, so the stamp column stays small and holds no list of
+ * where the person skied. Nothing of it leaves the phone.
+ */
+internal object NoSiteDays {
+    /** Between the stamp of the files and the maps key. No recording file name holds it. */
+    const val MARK = '#'
+
+    /** Not in the spec: hex digits of the digest kept; enough to tell two sets of maps apart. */
+    const val KEY_HEX = 12
+
+    /**
+     * The maps a day can be read with, as a short text: the site packs on the phone ([packs]) and the sites the
+     * recording was ever at ([seen], HistorySites). Both are needed: a day is read with the packs among the seen
+     * sites, and the sites of imported recordings are only learned once a pack is on the phone. The order of the
+     * ids does not matter, and a pack is never mistaken for a seen site.
+     */
+    fun key(packs: Collection<String>, seen: Collection<String>): String {
+        val text = packs.toSortedSet().joinToString(",") + "|" + seen.toSortedSet().joinToString(",")
+        val sha = MessageDigest.getInstance("SHA-1").digest(text.toByteArray(Charsets.UTF_8))
+        return sha.joinToString("") { "%02x".format(it) }.take(KEY_HEX)
+    }
+
+    /** The stamp a day is stored with: of its files ([files]), and for a day with no site also of the maps ([key]). */
+    fun stamp(files: String, noSite: Boolean, key: String): String = if (noSite) files + MARK + key else files
+
+    /**
+     * Must the day be computed again. [stored] is the stamp it was stored with. A day without a site stored before
+     * this rule has the plain stamp of its files, so it is computed again once and gets the maps key then.
+     */
+    fun stale(stored: String, files: String, noSite: Boolean, key: String): Boolean = stored != stamp(files, noSite, key)
+}
+
+/**
  * Keeps the database of processed days equal to the raw recording files, and holds the days for the screens.
  * [refresh] reads every recording day that was not processed yet or whose files changed since, through the day
  * reader, and stores the result; it works on its own threads and never on the main one. The recording files are
@@ -44,6 +86,14 @@ class HistoryStore(
     private val recDir: File,
     /** The sites the phone has maps of, read at the start of every pass that has a day to compute. */
     private val sites: () -> List<SiteMap>,
+    /**
+     * Which maps [sites] can give, as a short text ([NoSiteDays.key]). Cheap (a folder listing and a kept set), so
+     * it is asked at every pass, where [sites] itself reads whole maps and is only asked when a day is computed.
+     */
+    private val mapsKey: () -> String = {
+        val c = context.applicationContext
+        NoSiteDays.key(PackStore.sites(c), HistorySites.all(c))
+    },
 ) {
     private val app = context.applicationContext
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -82,10 +132,13 @@ class HistoryStore(
             val stored = dao.stamps().associateBy { it.date }
             val dates = files.dates()
             val gone = stored.keys - dates.map { it.toString() }.toSet()
-            val stale = dates.filter { d ->
+            // the days stored with no site: computed again when the maps they could be read with changed
+            val noSite = flow.value.days.filter { it.site.key.isEmpty() }.map { it.date }.toSet()
+            fun staleWith(key: String) = dates.filter { d ->
                 val s = stored[d.toString()]
-                s == null || s.rulesVersion != Rules.DAY_RULES_VERSION || s.stamp != files.stamp(d)
+                s == null || s.rulesVersion != Rules.DAY_RULES_VERSION || NoSiteDays.stale(s.stamp, files.stamp(d), d in noSite, key)
             }
+            var stale = staleWith(mapsKey())
             if (gone.isEmpty() && stale.isEmpty()) return
             flow.value = flow.value.copy(building = true)
             val days = flow.value.days.associateBy { it.date }.toSortedMap()
@@ -96,6 +149,11 @@ class HistoryStore(
             // the maps are read once for the whole pass and not once for every day; a failure here ends the pass
             // with nothing stored, so no day is kept as empty because of a map that could not be read
             val maps = sites()
+            // reading the maps may have learned the sites of recordings this phone did not record (a restore, an
+            // import), so the key is asked again: the days are stored with the maps they were really read with,
+            // and a day without a site that was current a moment ago is read again in this same pass
+            val key = mapsKey()
+            stale = staleWith(key)
             val builder = DayBuilder({ maps }, ZoneId.systemDefault(), files::lines)
             for (date in stale) {
                 // the stamp is taken before the files are read: lines added meanwhile make the day stale again
@@ -105,7 +163,7 @@ class HistoryStore(
                     android.util.Log.e("SkiIn", "history: a day could not be read (" + t.javaClass.simpleName + ")")
                     SkiDay(date, SiteRef.NONE, Sum(), emptyList(), 0L)
                 }
-                val rows = Rows.of(day, stamp, System.currentTimeMillis())
+                val rows = Rows.of(day, NoSiteDays.stamp(stamp, day.site.key.isEmpty(), key), System.currentTimeMillis())
                 dao.replaceDay(rows.day, rows.legs, rows.pauses)
                 days[date] = day
                 flow.value = flow.value.copy(days = days.values.toList())

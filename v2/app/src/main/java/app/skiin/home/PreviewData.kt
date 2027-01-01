@@ -35,7 +35,13 @@ data class TodayFigures(
 )
 
 /** "החופשה האחרונה". */
-data class LastHoliday(val resort: String, val dates: String, val days: Int, val km: Int, val runs: Int)
+data class LastHoliday(val resort: String, val dates: String, val days: Int, val km: Int, val runs: Int) {
+    /**
+     * The metres on skis that [km] rounds, for a screen in miles: converting the whole kilometres would round twice.
+     * Outside the constructor, so two holidays with the same figures stay equal.
+     */
+    var skiM: Double = km * 1000.0
+}
 
 /** Everything the home screens, "עוד" and the settings show that does not come from the phone itself. */
 data class HomeData(

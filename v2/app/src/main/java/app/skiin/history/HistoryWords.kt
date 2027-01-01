@@ -8,6 +8,12 @@ import app.skiin.R
 import app.skiin.core.Rules
 import app.skiin.core.trips.SkiDay
 import app.skiin.core.trips.Trip
+import app.skiin.core.units.Shown
+import app.skiin.core.units.UnitName
+import app.skiin.core.units.UnitSystem
+import app.skiin.core.units.Units
+import app.skiin.settings.rememberUnits
+import app.skiin.settings.unitRes
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -17,7 +23,7 @@ import java.util.Locale
  * How "הגלישות שלי" writes dates, counts and amounts (spec 06 and the rounding rows of the constants table).
  * Every word comes from the string resources; this class only puts them together.
  */
-class Words(private val res: Resources) {
+class Words(private val res: Resources, val sys: UnitSystem = UnitSystem.Metric) {
     private val months = res.getStringArray(R.array.hs_months)
     private val weekdays = res.getStringArray(R.array.hs_weekdays)
     private val dayNames = res.getStringArray(R.array.trip_day_names)
@@ -34,17 +40,32 @@ class Words(private val res: Resources) {
     /** A whole number with a comma above 999. */
     fun count(n: Long): String = String.format(Locale.US, "%,d", maxOf(n, 0))
 
-    /** Kilometres of a holiday, a season or all time: a whole number. */
-    fun km(m: Double): String = count(kmCount(m))
+    // Every distance, height and speed below is given in metres or km/h and comes back in the units the user chose
+    // ("יחידות", spec 11): the number and its unit apart, since many screens write the unit small beside the number.
 
-    /** The whole kilometres that [km] writes. */
+    /** The distance of a holiday, a season or all time: whole kilometres, or whole miles. */
+    fun dist(m: Double): Shown = Units.km(m, sys)
+
+    /** The whole kilometres of a holiday, always metric: for a caller that keeps the number and converts it itself. */
     fun kmCount(m: Double): Long = Math.round(clean(m) / 1000.0)
 
-    /** Kilometres of a day or of one descent: one digit after the point. */
-    fun km1(m: Double): String = String.format(Locale.US, "%.1f", clean(m) / 1000.0)
+    /** The distance of a day or of one descent: one digit after the point. */
+    fun dist1(m: Double): Shown = Units.km(m, sys, 1)
 
-    /** Metres rounded to [Rules.DROP_ROUND_M]. */
-    fun metres(m: Double): String = count(Math.round(clean(m) / Rules.DROP_ROUND_M) * Rules.DROP_ROUND_M)
+    /** A total descent or the height of one leg: metres rounded to [Rules.DROP_ROUND_M], or feet. */
+    fun drop(m: Double): Shown = Units.height(m, sys, Rules.DROP_ROUND_M)
+
+    /** A height above the sea, to the metre. */
+    fun altitude(m: Double): Shown = Units.height(m, sys)
+
+    /** "הירידה המהירה": the average speed of a continuous descent. */
+    fun speed(kmh: Int): Shown = Units.speed(kmh.toDouble(), sys)
+
+    /** The word of a unit: "ק״מ", "רגל". */
+    fun unit(u: UnitName): String = res.getString(unitRes(u))
+
+    /** A number and its unit in a line: "122 ק״מ", the number kept left to right. */
+    fun amount(s: Shown): String = res.getString(R.string.unit_amount, s.number, unit(s.unit))
 
     /** Hours with one digit after the point. */
     fun hours(ms: Long): String = String.format(Locale.US, "%.1f", maxOf(ms, 0) / 3_600_000.0)
@@ -52,7 +73,7 @@ class Words(private val res: Resources) {
     fun minutes(ms: Long): Int = Math.round(maxOf(ms, 0) / 60_000.0).toInt()
 
     /** "מתוכם X ק״מ משוערים": a whole number, and one digit after the point under a kilometre. */
-    fun estimatedKm(m: Double): String = if (m < 1000.0) km1(m) else km(m)
+    fun estimated(m: Double): Shown = if (m < 1000.0) dist1(m) else dist(m)
 
     private fun clean(v: Double) = if (v.isFinite() && v > 0) v else 0.0
 
@@ -117,5 +138,7 @@ class Words(private val res: Resources) {
 @Composable
 fun rememberWords(): Words {
     val res = LocalContext.current.resources
-    return remember(res) { Words(res) }
+    // a change of "יחידות" makes new words, and every screen that holds them is drawn again
+    val sys = rememberUnits()
+    return remember(res, sys) { Words(res, sys) }
 }

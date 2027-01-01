@@ -29,11 +29,19 @@ class SiteHoursTest {
         assertEquals(mapOf("*" to "16:30"), SiteHours.decode("*\n*  \n* 16:30\n"))
     }
 
+    /** Spec 04: without reception the closing hours are the last ones saved, so the next morning still has them. */
     @Test
-    fun theyCountOnlyOnTheSitesDayTheyCameOn() {
+    fun theyCountOnTheNextMorningsToo() {
         val today = LocalDate.of(2027, 1, 12)
         assertTrue(SiteHours.current("2027-01-12", today))
-        assertFalse(SiteHours.current("2027-01-11", today))
+        // yesterday's, on a morning without reception
+        assertTrue(SiteHours.current("2027-01-11", today))
+        // the last day they are kept, and the first they are not
+        assertTrue(SiteHours.current(today.minusDays(SiteRules.HOURS_KEEP_DAYS).toString(), today))
+        assertFalse(SiteHours.current(today.minusDays(SiteRules.HOURS_KEEP_DAYS + 1).toString(), today))
+        // at least the next morning, whatever the number becomes
+        assertTrue(SiteRules.HOURS_KEEP_DAYS >= 1L)
+        // a day after today (the clock was moved back) is not trusted
         assertFalse(SiteHours.current("2027-01-13", today))
         assertFalse(SiteHours.current(null, today))
         assertFalse(SiteHours.current("yesterday", today))
@@ -54,15 +62,19 @@ class SiteHoursTest {
         val memo = SiteHours.Memo()
         val today = LocalDate.of(2027, 1, 12)
         val text = SiteHours.encode(mapOf("*" to "16:30"))
-        // asked before the site line brought today's state: yesterday's saved hours do not count
-        assertNull(memo.hours("x", today, text, "2027-01-11", zone))
+        val old = today.minusDays(SiteRules.HOURS_KEEP_DAYS + 1).toString()
+        // asked before the site line brought today's state: saved hours that are too old do not count
+        assertNull(memo.hours("x", today, text, old, zone))
         // the line brings the same times, saved with today
         val c = memo.hours("x", today, text, "2027-01-12", zone)
         assertEquals(LocalTime.of(16, 30), c!!.timeOf("lift:b2"))
         // nothing changed: the same object, so a screen can key on it
         assertTrue(c === memo.hours("x", today, text, "2027-01-12", zone))
-        // past the site's midnight the kept answer is not given again
-        assertNull(memo.hours("x", today.plusDays(1), text, "2027-01-12", zone))
+        // the next morning without reception: the same times, on the new day
+        val next = memo.hours("x", today.plusDays(1), text, "2027-01-12", zone)
+        assertEquals(LocalTime.of(16, 30), next!!.timeOf("lift:b2"))
+        // once they are too old the kept answer is not given again
+        assertNull(memo.hours("x", today.plusDays(SiteRules.HOURS_KEEP_DAYS + 1), text, "2027-01-12", zone))
         assertNull(memo.hours("y", today, null, null, zone))
     }
 }

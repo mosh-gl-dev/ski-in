@@ -19,6 +19,15 @@ object AvatarMerge {
     }
 
     /**
+     * Whether the figure of an imported export file replaces the phone's (spec 05: "הדמות נכללת בגיבוי, בייצוא
+     * ובייבוא"; the later save wins, as between the phone and the server). A phone that never saved one ([localMs]
+     * 0) takes the file's; a file without a time of its save ([fileMs] 0) never beats a figure the phone saved; equal
+     * times are the same save, so nothing changes. Import never takes anything away: a file without a figure is not
+     * asked here at all.
+     */
+    fun fileWins(localMs: Long, fileMs: Long): Boolean = serverWins(localMs, true, fileMs.takeIf { it > 0L })
+
+    /**
      * The wait before try number [attempt] (1 = the first retry) of a save the server did not get: 30 seconds, then
      * twice as long each time, up to 15 minutes (spec 10, rule 9; [AvatarRules.RETRY_FIRST_MS]).
      */

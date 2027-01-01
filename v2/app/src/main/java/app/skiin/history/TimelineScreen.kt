@@ -146,11 +146,13 @@ private fun Numbers(day: SkiDay, line: Timeline, phase: DayPhase, words: Words) 
     Card(Modifier.fillMaxWidth(), pad = PaddingValues(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 16.dp), gap = 14.dp) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Number(words.count(day.sum.runs.toLong()), stringResource(R.string.today_runs))
-            Number(words.km1(day.sum.skiM), stringResource(R.string.tl_km))
-            Number(words.metres(day.sum.descentM), stringResource(R.string.today_drop))
+            val km = words.dist1(day.sum.skiM)
+            val drop = words.drop(day.sum.descentM)
+            Number(km.number, words.unit(km.unit))
+            Number(drop.number, stringResource(R.string.today_drop_u, words.unit(drop.unit)))
             Number(words.count(day.sum.lifts.toLong()), stringResource(R.string.day_lifts))
         }
-        if (day.sum.estimatedM >= Rules.ESTIMATED_SHOWN_FROM_M) EstimatedLine(words.km1(day.sum.estimatedM)) { explain = true }
+        if (day.sum.estimatedM >= Rules.ESTIMATED_SHOWN_FROM_M) EstimatedLine(words.amount(words.dist1(day.sum.estimatedM))) { explain = true }
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             DayStrip(line.strip(), stringResource(R.string.today_line_says), 14.dp)
             if (line.legs.isNotEmpty()) CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {

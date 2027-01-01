@@ -22,4 +22,7 @@ fun faceOf(m: Member): FaceColors = faceOf(avatarOf(m))
 fun faceOf(a: Avatar): FaceColors = FaceColors(Color(a.jacket.argb), Color(a.helmet.argb), Color(a.skin.argb), Color(a.lensSeen()))
 
 /** The same four colours for a friend's marker on the mountain map and in the guidance ([app.skiin.map3d.Friend.face]). */
-fun friendFaceOf(m: Member): FriendFace = avatarOf(m).let { FriendFace(it.jacket.argb, it.helmet.argb, it.skin.argb, it.lensSeen()) }
+fun friendFaceOf(m: Member): FriendFace = friendFaceOf(avatarOf(m))
+
+/** The four colours of the figure [a] for a marker on the map: a friend's, and the skier's own (MapScreen). */
+fun friendFaceOf(a: Avatar): FriendFace = FriendFace(a.jacket.argb, a.helmet.argb, a.skin.argb, a.lensSeen())

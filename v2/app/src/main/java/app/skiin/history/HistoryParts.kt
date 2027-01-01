@@ -40,6 +40,7 @@ import app.skiin.R
 import app.skiin.core.trips.StripKind
 import app.skiin.core.trips.StripSeg
 import app.skiin.core.trips.Sum
+import app.skiin.core.units.Shown
 import app.skiin.ui.Card
 import app.skiin.ui.Dot
 import app.skiin.ui.Ink
@@ -159,10 +160,10 @@ fun GradeDot(color: Color, size: Dp, modifier: Modifier = Modifier) {
 @Composable
 fun GradeSplit(sum: Sum, words: Words, names: List<String>, namesFirst: Boolean, barHeight: Dp, pad: PaddingValues) {
     val parts = listOf(Triple(sum.blueM, Ink.PisteBlue, names[0]), Triple(sum.redM, Ink.PisteRed, names[1]), Triple(sum.blackM, Ink.PisteBlackCore, names[2]))
-    val says = stringResource(R.string.grades_says, words.km(sum.blueM), words.km(sum.redM), words.km(sum.blackM))
+    val says = stringResource(R.string.grades_says_u, words.amount(words.dist(sum.blueM)), words.amount(words.dist(sum.redM)), words.amount(words.dist(sum.blackM)))
     Card(Modifier.fillMaxWidth(), pad = pad, gap = 14.dp) {
         // a colour whose kilometres are written 0 has no piece of the bar
-        val shown = parts.filter { words.kmCount(it.first) > 0 }
+        val shown = parts.filter { words.dist(it.first).number != "0" }
         if (shown.isNotEmpty()) Row(Modifier.fillMaxWidth().height(barHeight).semantics { contentDescription = says }, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
             for ((i, p) in shown.withIndex()) {
                 val shape: Shape = if (namesFirst) RoundedCornerShape(5.dp) else RoundedCornerShape(
@@ -176,13 +177,13 @@ fun GradeSplit(sum: Sum, words: Words, names: List<String>, namesFirst: Boolean,
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            for (p in parts) GradeFigure(words.km(p.first), p.third, p.second, namesFirst)
+            for (p in parts) GradeFigure(words.dist(p.first), words, p.third, p.second, namesFirst)
         }
     }
 }
 
 @Composable
-private fun RowScope.GradeFigure(km: String, name: String, color: Color, nameFirst: Boolean) {
+private fun RowScope.GradeFigure(km: Shown, words: Words, name: String, color: Color, nameFirst: Boolean) {
     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         val label: @Composable () -> Unit = {
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -191,7 +192,7 @@ private fun RowScope.GradeFigure(km: String, name: String, color: Color, nameFir
             }
         }
         if (nameFirst) label()
-        if (nameFirst) Amount(km, stringResource(R.string.unit_km), 20f, 24f, unitWeight = 700) else Amount(km, stringResource(R.string.unit_km), 22f, 26f)
+        if (nameFirst) Amount(km.number, words.unit(km.unit), 20f, 24f, unitWeight = 700) else Amount(km.number, words.unit(km.unit), 22f, 26f)
         if (!nameFirst) label()
     }
 }

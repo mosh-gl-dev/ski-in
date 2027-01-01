@@ -29,6 +29,7 @@ import app.skiin.core.Rules
 import app.skiin.core.sitedoc.Grade
 import app.skiin.core.sitedoc.SiteDoc
 import app.skiin.map3d.Friend
+import app.skiin.map3d.FriendFace
 import app.skiin.map3d.FriendPaints
 import app.skiin.map3d.FriendPlate
 import app.skiin.map3d.FriendPlates
@@ -36,6 +37,7 @@ import app.skiin.map3d.Map3dRules
 import app.skiin.map3d.MapRoute
 import app.skiin.map3d.MePosition
 import app.skiin.map3d.drawFriend
+import app.skiin.map3d.drawMeFace
 import app.skiin.ui.Ink
 
 /** The lines of a document, ready to draw. Built once per loaded document. */
@@ -88,12 +90,14 @@ class TopMapState {
 /**
  * The mountain map drawn straight from the site's JSON document, seen from above: runs by grade, lifts, names
  * when there is room, the navigation [route], the [friends] of the group (drawn as on the 3D map; no name is written
- * under a friend's marker) and the skier.
+ * under a friend's marker) and the skier, whose marker carries the small round figure [meFace] when one is given
+ * (spec 05: the figure stands for the user on the map).
  * Drag to move, pinch to zoom.
  */
 @Composable
 fun TopMap(
     doc: SiteDoc, state: TopMapState, me: MePosition?, route: MapRoute?, modifier: Modifier = Modifier, friends: List<Friend> = emptyList(),
+    meFace: FriendFace? = null,
 ) {
     val drawn = remember(doc) { Drawn(doc) }
     val routePaths = remember(route) { route?.lines?.map { l -> Path().also { add(it, l.xy) } } }
@@ -217,7 +221,9 @@ fun TopMap(
             val p = screen(me.e.toFloat(), me.n.toFloat())
             drawCircle(Ink.Primary.copy(alpha = 0.25f), 16f * density, p)
             drawCircle(Ink.SnowLight, 8f * density, p)
-            drawCircle(Ink.Primary, 6f * density, p)
+            // my own figure inside the white ring, as on the 3D map; the plain dot for a guessed position or no figure
+            if (meFace != null && !me.approximate) drawMeFace(p, meFace, density)
+            else drawCircle(Ink.Primary, 6f * density, p)
         }
     }
 }

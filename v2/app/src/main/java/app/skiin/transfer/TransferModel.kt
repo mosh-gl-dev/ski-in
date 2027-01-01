@@ -7,7 +7,10 @@ import androidx.annotation.StringRes
 import app.skiin.BuildConfig
 import app.skiin.Prefs
 import app.skiin.R
+import app.skiin.avatar.AvatarSync
+import app.skiin.avatar.MyAvatar
 import app.skiin.core.Rules
+import app.skiin.core.avatar.Avatar
 import app.skiin.core.packs.PackNet
 import app.skiin.core.transfer.BackupCheck
 import app.skiin.core.transfer.BackupStep
@@ -131,7 +134,14 @@ object TransferModel {
         val list = days.ski()
         if (list.isEmpty()) return@run end(Note.Say(R.string.set_export_none))
         progress(0, list.size)
-        val m = Manifest(TransferRules.FORMAT_VERSION, LocalDate.now(), BuildConfig.VERSION_NAME, Rules.DAY_RULES_VERSION, list)
+        // The figure as it is saved on the phone goes with the days (spec 05: "הדמות נכללת בגיבוי, בייצוא ובייבוא");
+        // a phone that never saved one writes none. The display name stays out: the file names nobody (SkiinFile).
+        val prefs = Prefs(app)
+        val figure = Avatar.decode(prefs.myAvatar)
+        val m = Manifest(
+            TransferRules.FORMAT_VERSION, LocalDate.now(), BuildConfig.VERSION_NAME, Rules.DAY_RULES_VERSION, list,
+            figure, if (figure == null) 0L else prefs.myAvatarMs,
+        )
         try {
             val out = app.contentResolver.openOutputStream(uri, "wt") ?: throw IOException("no stream")
             out.use { SkiinFile.write(it, m, days::lines, { n -> progress(n, list.size) }, { stopped }) }
@@ -178,9 +188,12 @@ object TransferModel {
         val local = days.all().associateBy { it.date }
         var count = MergeCount()
         var n = 0
+        var head: Manifest? = null
         try {
-            val total = app.contentResolver.openInputStream(uri)?.use { SkiinFile.readManifest(it) }?.days?.size
+            val first = app.contentResolver.openInputStream(uri)?.use { SkiinFile.readManifest(it) }
                 ?: throw TransferError(TransferError.Kind.Unreadable)
+            head = first
+            val total = first.days.size
             progress(0, total)
             app.contentResolver.openInputStream(uri)?.use { input ->
                 SkiinFile.read(input, { day, lines ->
@@ -194,7 +207,20 @@ object TransferModel {
         } catch (_: IOException) {
             // the file broke inside a day: that day was dropped, the ones before it stay
         }
+        if (!stopped) takeFigure(app, head)
         reread(days, Note.Result(Flow.Import, count))
+    }
+
+    /**
+     * The figure of an imported file (spec 05: "הדמות נכללת בגיבוי, בייצוא ובייבוא"). The phone keeps its own unless
+     * it never saved one or the file's was saved later (MyAvatar.takeImported); import takes nothing away, so a file
+     * without a figure changes nothing. A figure that was taken is the account's figure from now on, so it goes to
+     * the server like a save made on this phone, without the "no signal" note of the editor.
+     */
+    private fun takeFigure(app: Context, m: Manifest?) {
+        if (m == null) return
+        val figure = m.avatar ?: return
+        if (MyAvatar.takeImported(app, figure, m.avatarMs)) AvatarSync.saved(app, offlineNote = false)
     }
 
     /** One incoming day against the phone's copy; the phone keeps a day being recorded right now. */
@@ -253,6 +279,10 @@ object TransferModel {
             count += m
         }
         progress(list.size, list.size)
+        // The figure is kept with the account, not with the days: a restore asks for it again, so a phone that was
+        // just moved to its old account shows the old figure with the old days (spec 05: "מגיע מהשרת: הדמות השמורה
+        // בעת שחזור"). A figure saved later on this phone stays.
+        AvatarSync.restored(ctx)
         reread(days, Note.Result(f, count))
     }
 
@@ -327,6 +357,8 @@ object TransferModel {
         val bytes = plan.upload.sumOf { days.bytes(it) / PLAIN_TO_GZIP } + down0.sumOf { (d, _) -> server.first { it.day.date == d.date }.bytes }
         val go: suspend () -> Unit = {
             if (!quiet) flow.update { it.copy(busy = f) }
+            // the figure's part of the backup is the account's copy on the server: a save that still waits goes now
+            AvatarSync.start(ctx)
             val byDate = phone.associateBy { it.date }
             plan.upload.forEachIndexed { i, date ->
                 if (stopped && !quiet) return@forEachIndexed

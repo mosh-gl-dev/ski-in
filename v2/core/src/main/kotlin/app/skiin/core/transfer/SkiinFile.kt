@@ -1,5 +1,6 @@
 package app.skiin.core.transfer
 
+import app.skiin.core.avatar.Avatar
 import java.io.BufferedReader
 import java.io.InputStream
 import java.io.InputStreamReader
@@ -22,6 +23,14 @@ data class Manifest(
     /** The version of the day-reading rules the summaries were computed with (spec 11: "גרסת החישוב"). */
     val rules: Int,
     val days: List<ExportDay>,
+    /**
+     * The figure of "הדמות שלי" as it was saved when the file was made (spec 05: "הדמות נכללת בגיבוי, בייצוא
+     * ובייבוא"; spec 11: "בנוסף 9 ערכי הדמות"). Null when none was ever saved, and in a file written before the
+     * figure was part of it.
+     */
+    val avatar: Avatar? = null,
+    /** When [avatar] was saved, ms; 0 when the file does not say. An import keeps the later of the two saves. */
+    val avatarMs: Long = 0L,
 ) {
     val first: LocalDate? get() = days.minOfOrNull { it.date }
     val last: LocalDate? get() = days.maxOfOrNull { it.date }
@@ -47,14 +56,19 @@ class TransferError(val kind: Kind) : Exception(kind.name) {
  *   created=2026-12-25   the day the file was made
  *   app=2.0.0            the version name of the app that made it
  *   rules=1              the version of the day-reading rules
+ *   avatar=1012345670    the nine values of the figure (Avatar.encode), only when one was saved
+ *   avatar_t=<ms>        when that figure was saved: an import keeps the later save
  *   day=2026-12-16,<site key>,<recording ms>     one line per day, oldest first
  * days/2026-12-16.csv    the raw recording file of that day, every line as recorded (core/rec/RecFormat.kt), without
  *                        the install's id and the first app's nickname (RecLines.scrub)
  * ```
  *
- * Keys a reader does not know are skipped, so a later version can add some (the 9 avatar values, the hotel of each
- * holiday) without breaking this one. Nothing in the file names the person, the phone or the account. The clean
- * points, the stories and the sums are not in it: the phone computes them again from the raw lines.
+ * Keys a reader does not know are skipped, so a later version can add some (the hotel of each holiday) without
+ * breaking this one. The two avatar lines were added that way: the version stayed 1, a file without them reads as
+ * "no figure", and an app from before them reads a file that has them. Nothing in the file names the person, the
+ * phone or the account: the figure is no identifying detail (spec 05: it holds no name, picture or real age), and
+ * the display name stays out (spec 11: it belongs to the account and comes back with it). The clean points, the
+ * stories and the sums are not in it: the phone computes them again from the raw lines.
  */
 object SkiinFile {
     const val MANIFEST = "skiin.txt"
@@ -71,6 +85,10 @@ object SkiinFile {
         append("created=").append(m.created).append('\n')
         append("app=").append(m.app.replace('\n', ' ')).append('\n')
         append("rules=").append(m.rules).append('\n')
+        if (m.avatar != null) {
+            append("avatar=").append(m.avatar.encode()).append('\n')
+            append("avatar_t=").append(m.avatarMs.coerceAtLeast(0L)).append('\n')
+        }
         for (d in m.days.sortedBy { it.date }) {
             append("day=").append(d.date).append(',').append(d.site.replace(',', ' ').replace('\n', ' ')).append(',').append(d.recordedMs).append('\n')
         }
@@ -97,7 +115,11 @@ object SkiinFile {
             ExportDay(date, p[1], p[2].toLongOrNull()?.coerceAtLeast(0) ?: throw TransferError(TransferError.Kind.Unreadable))
         }
         if (days.map { it.date }.toSet().size != days.size) throw TransferError(TransferError.Kind.Unreadable)
-        return Manifest(version, created, one("app") ?: "", one("rules")?.toIntOrNull() ?: 0, days)
+        // A figure this reader cannot read (another version of its text) is "no figure", never a broken file: the ski
+        // days are what the file is for. A value it does not know becomes its row's default (Avatar.decode).
+        val avatar = Avatar.decode(one("avatar"))
+        val avatarMs = if (avatar == null) 0L else one("avatar_t")?.toLongOrNull()?.coerceAtLeast(0L) ?: 0L
+        return Manifest(version, created, one("app") ?: "", one("rules")?.toIntOrNull() ?: 0, days, avatar, avatarMs)
     }
 
     /**

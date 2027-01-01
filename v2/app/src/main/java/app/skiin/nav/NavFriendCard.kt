@@ -16,11 +16,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import app.skiin.R
 import app.skiin.core.sitedoc.SiteDoc
+import app.skiin.core.units.Units
 import app.skiin.group.GroupUi
 import app.skiin.group.Member
 import app.skiin.group.faceOf
 import app.skiin.map.FriendMarks
 import app.skiin.map3d.Friend
+import app.skiin.settings.rememberUnitText
 import app.skiin.ui.Card
 import app.skiin.ui.Face
 import app.skiin.ui.Ink
@@ -30,7 +32,6 @@ import app.skiin.ui.Tag
 import app.skiin.ui.TextLink
 import app.skiin.ui.Txt
 import kotlin.math.hypot
-import kotlin.math.roundToInt
 
 /**
  * What the card of a friend on the guidance map shows (spec 04, "כרטיס חבר: מצב, מרחק, 'נווט אל'"; spec 05, the row
@@ -153,6 +154,8 @@ private fun doingText(d: String): String = stringResource(
  * with one decimal ("1.2 ק״מ ממך"). The rule of the private `distanceText` of group/GroupScreen.kt, on site metres.
  */
 @Composable
-private fun distanceText(m: Double): String =
-    if (m < 1000) stringResource(R.string.grp_m_away, (m / 10).roundToInt() * 10)
-    else stringResource(R.string.grp_km_away, "%.1f".format(java.util.Locale.US, m / 1000))
+private fun distanceText(m: Double): String {
+    // in imperial "800 רגל ממך" (spec 10, rule 15); the rounding of both systems is core's Units.away
+    val units = rememberUnitText()
+    return stringResource(R.string.grp_away, units.text(Units.away(m, units.sys)))
+}

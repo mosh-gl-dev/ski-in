@@ -4,6 +4,8 @@
     python -I -X utf8 v2/tools/build_map_packs.py --heights      first writes the missing heights (needs numpy:
                                                                   data-sources/pyenv/Scripts/python.exe)
     python -I -X utf8 v2/tools/build_map_packs.py --scan-hours   prints lift closing times found in the OSM extracts
+    python -I -X utf8 v2/tools/build_map_packs.py --asset        writes only the app's bundled catalogue, from the
+                                                                  index.json already in v2/server/data/maps/
 
 Inputs (public, OSM-derived; none of them is changed):
   app/src/main/assets/sitedoc/<site>.doc.json             the site documents (sitedoc/1) of tools/sitedoc. A site
@@ -20,6 +22,15 @@ Outputs, for every site that has a doc and heights:
   index.json               {"maps": "skiin-maps/1", "sites": [{id, country, name_en, name_he, version, bytes}]}
                            sorted by id; version = the first 12 hex digits of the sha1 of the doc file, bytes = the
                            size of both .gz files. name_he is left out when the catalogue has none.
+
+
+And for the app, v2/app/src/main/assets/packs/index.json (spec 11: the first-run country list shows without reception
+"from the catalogue in the installation, with the sizes saved in it"):
+  {"catalog": "skiin-pack-catalog/1", "countries": [{country, sites, bytes}]}
+                           sorted by country; sites = every site of the country's pack, bytes = what a download of
+                           the country takes, so a site whose map ships inside the v2 app (V2_MAPS) is counted in
+                           sites and not in bytes: the phone never fetches it. Countries only, a few hundred bytes:
+                           no site ids or versions, a download always reads the server's index first.
 
 The server (v2/server/skiin/maps.py) serves these files under /v1/maps. Nothing is written when the total is over
 MAX_TOTAL_MB."""
@@ -38,6 +49,8 @@ HEIGHTS = os.path.join(ROOT, 'data-sources', 'sitedocs', 'heights')
 SITES_BIN = os.path.join(ROOT, 'v2', 'app', 'src', 'main', 'assets', 'sites', 'sites.bin')
 V2_MAPS = os.path.join(ROOT, 'v2', 'app', 'src', 'main', 'assets', 'maps')
 OUT = os.path.join(ROOT, 'v2', 'server', 'data', 'maps')
+APP_CATALOG = os.path.join(ROOT, 'v2', 'app', 'src', 'main', 'assets', 'packs', 'index.json')
+CATALOG_FORMAT = 'skiin-pack-catalog/1'    # read by v2/core PackCatalog.parse (PackRules.CATALOG_FORMAT)
 MAKE_HEIGHTS = os.path.join(ROOT, 'tools', 'sitedoc', 'make_heights.py')
 PYENV = os.path.join(ROOT, 'data-sources', 'pyenv', 'Scripts', 'python.exe')
 OSM = os.path.join(ROOT, 'data-sources', 'osm')
@@ -138,6 +151,52 @@ def build(docs, cat, write=True):
     index = {'maps': 'skiin-maps/1', 'sites': sorted(entries, key=lambda e: e['id'])}
     with open(os.path.join(OUT, 'index.json'), 'w', encoding='utf-8', newline='\n') as fh:
         fh.write(json.dumps(index, ensure_ascii=False, sort_keys=True, indent=0) + '\n')
+    write_catalog(index['sites'])
+    return True
+
+
+def shipped_sites():
+    """The sites whose map ships inside the v2 app: on the phone with the app, never downloaded."""
+    if not os.path.isdir(V2_MAPS):
+        return set()
+    return {m.group(1) for m in (HOME_DOC.match(f) for f in os.listdir(V2_MAPS)) if m}
+
+
+def catalog(sites, shipped):
+    """The bundled catalogue of the app from the entries of index.json: per country, its number of sites and the
+    bytes a download of it takes. The same grouping the server does for GET /v1/maps/index (skiin/maps.py), and the
+    same filter the app applies (two capital letters), so the list offline names the countries the list online
+    does."""
+    by = {}
+    for e in sites:
+        cc = e.get('country') or ''
+        if not re.match(r'^[A-Z]{2}$', cc):
+            continue
+        c = by.setdefault(cc, {'country': cc, 'sites': 0, 'bytes': 0})
+        c['sites'] += 1
+        if e['id'] not in shipped:
+            c['bytes'] += int(e['bytes'])
+    return {'catalog': CATALOG_FORMAT, 'countries': [by[k] for k in sorted(by)]}
+
+
+def write_catalog(sites):
+    out = catalog(sites, shipped_sites())
+    os.makedirs(os.path.dirname(APP_CATALOG), exist_ok=True)
+    with open(APP_CATALOG, 'w', encoding='utf-8', newline='\n') as fh:
+        fh.write(json.dumps(out, ensure_ascii=False, sort_keys=True, separators=(',', ':')) + '\n')
+    print('app catalogue: %d countries, %d sites, %.1f MB to download' % (
+        len(out['countries']), sum(c['sites'] for c in out['countries']),
+        sum(c['bytes'] for c in out['countries']) / 1e6))
+
+
+def asset_only():
+    """Writes the app's catalogue from the index.json already built, without packing the maps again."""
+    with open(os.path.join(OUT, 'index.json'), encoding='utf-8') as fh:
+        index = json.load(fh)
+    if index.get('maps') != 'skiin-maps/1':
+        print('index.json: another format, nothing written')
+        return False
+    write_catalog(index.get('sites') or [])
     return True
 
 
@@ -177,9 +236,14 @@ def main():
     ap.add_argument('--force-heights', action='store_true', help='write all heights again')
     ap.add_argument('--dry', action='store_true', help='count only, write nothing')
     ap.add_argument('--scan-hours', action='store_true')
+    ap.add_argument('--asset', action='store_true', help="write only the app's bundled catalogue from index.json")
     a = ap.parse_args()
     if a.scan_hours:
         return scan_hours()
+    if a.asset:
+        if not asset_only():
+            sys.exit(1)
+        return
     docs = home_docs()
     if a.heights or a.force_heights:
         make_heights(docs, a.force_heights)

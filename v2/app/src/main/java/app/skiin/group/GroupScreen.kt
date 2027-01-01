@@ -27,6 +27,8 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.skiin.R
+import app.skiin.core.units.Units
+import app.skiin.settings.rememberUnitText
 import app.skiin.ui.AskDialog
 import app.skiin.ui.Card
 import app.skiin.ui.DialogText
@@ -49,7 +51,6 @@ import app.skiin.ui.TopBar
 import app.skiin.ui.Txt
 import kotlin.math.atan2
 import kotlin.math.cos
-import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.math.sqrt
 
@@ -308,8 +309,9 @@ private fun distanceText(me: MyPlace, p: Point): String? {
     val lat = me.lat ?: return null
     val lon = me.lon ?: return null
     val d = metres(lat, lon, p.lat, p.lon)
-    return if (d < 1000) stringResource(R.string.grp_m_away, (d / 10).roundToInt() * 10)
-    else stringResource(R.string.grp_km_away, "%.1f".format(java.util.Locale.US, d / 1000))
+    // "350 מ׳ ממך", "1.2 ק״מ ממך", and in imperial "800 רגל ממך" (spec 10, rule 15): the rounding is core's Units.away
+    val units = rememberUnitText()
+    return stringResource(R.string.grp_away, units.text(Units.away(d.toDouble(), units.sys)))
 }
 
 @Composable

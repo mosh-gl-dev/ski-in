@@ -14,10 +14,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.skiin.R
+import app.skiin.core.units.UnitSystem
 import app.skiin.core.weather.Forecast
 import app.skiin.core.weather.Sky
 import app.skiin.core.weather.WeatherDay
 import app.skiin.core.weather.WeatherRules
+import app.skiin.core.weather.WeatherUnits
+import app.skiin.settings.rememberUnits
 import app.skiin.ui.Card
 import app.skiin.ui.Ink
 import app.skiin.ui.Txt
@@ -70,9 +73,12 @@ fun ageText(ms: Long): String {
  * The site's weather label (spec 07, open question: "להוסיף אז תווית קבועה מתחת לכותרת"; spec 12: the state now and
  * the snow): the sky and the temperature, new snow and the snow on the ground, its age when it is not fresh, and the
  * source the licence asks to name. Nothing when there is no weather or it is over 3 hours old.
+ *
+ * [units] is the choice of "יחידות" (spec 11): with "רגל ומייל לשעה" the snow is written in inches
+ * ([WeatherUnits]). The temperature stays in Celsius: the choice names feet, miles and miles an hour only.
  */
 @Composable
-fun WeatherCard(f: Forecast?, nowMs: Long, modifier: Modifier = Modifier) {
+fun WeatherCard(f: Forecast?, nowMs: Long, modifier: Modifier = Modifier, units: UnitSystem = rememberUnits()) {
     if (f == null || !f.showable(nowMs)) return
     Card(modifier.fillMaxWidth(), pad = PaddingValues(horizontal = 16.dp, vertical = 12.dp), gap = 4.dp) {
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -80,8 +86,14 @@ fun WeatherCard(f: Forecast?, nowMs: Long, modifier: Modifier = Modifier) {
             Column(Modifier.weight(1f)) {
                 Txt(skyText(f.now.sky), 15f, weight = 700)
                 val snow = listOfNotNull(
-                    f.freshSnowCm?.let { stringResource(R.string.wx_fresh, it) },
-                    f.now.snowDepthCm?.takeIf { it > 0 }?.let { stringResource(R.string.wx_depth, it) },
+                    f.freshSnowCm?.let {
+                        if (units == UnitSystem.Imperial) stringResource(R.string.wx_fresh_in, WeatherUnits.inches(it.toDouble()))
+                        else stringResource(R.string.wx_fresh, it)
+                    },
+                    f.now.snowDepthCm?.takeIf { it > 0 }?.let {
+                        if (units == UnitSystem.Imperial) stringResource(R.string.wx_depth_in, WeatherUnits.inches(it.toDouble()))
+                        else stringResource(R.string.wx_depth, it)
+                    },
                 ).joinToString(" · ")
                 if (snow.isNotEmpty()) Txt(snow, 13f, color = Ink.Dim)
             }
@@ -91,13 +103,16 @@ fun WeatherCard(f: Forecast?, nowMs: Long, modifier: Modifier = Modifier) {
     }
 }
 
-/** One day of the forecast in a line: sky, low to high, and the snow that falls. */
+/** One day of the forecast in a line: sky, low to high, and the snow that falls (in inches with "רגל ומייל לשעה"). */
 @Composable
-fun WeatherDayLine(d: WeatherDay, modifier: Modifier = Modifier) {
+fun WeatherDayLine(d: WeatherDay, modifier: Modifier = Modifier, units: UnitSystem = rememberUnits()) {
     val parts = listOfNotNull(
         skyText(d.sky),
         if (d.minC != null && d.maxC != null) stringResource(R.string.wx_range, d.minC!!, d.maxC!!) else null,
-        d.snowCm?.takeIf { it >= WeatherRules.DAY_SNOW_MIN_CM }?.let { stringResource(R.string.wx_day_snow, String.format(Locale.US, "%.0f", it)) },
+        d.snowCm?.takeIf { it >= WeatherRules.DAY_SNOW_MIN_CM }?.let {
+            if (units == UnitSystem.Imperial) stringResource(R.string.wx_day_snow_in, WeatherUnits.inches(it))
+            else stringResource(R.string.wx_day_snow, String.format(Locale.US, "%.0f", it))
+        },
     )
     Txt(parts.joinToString(" · "), 13f, modifier, color = Ink.Dim)
 }

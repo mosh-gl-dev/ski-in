@@ -17,6 +17,27 @@
     <string name="cm_age_hours">\u2066%1$d\u2069 שעות</string>
     <string name="cm_age_days">\u2066%1$d\u2069 ימים</string>
 
+    <!-- "התרומות שלי" (spec 08) -->
+    <string name="mine_title">התרומות שלי</string>
+    <string name="mine_points">\u2066%1$d\u2069 נקודות</string>
+    <string name="mine_points_num">\u2066%1$d\u2069</string>
+    <string name="mine_state_approved">אושר</string>
+    <string name="mine_state_rejected">נדחה</string>
+    <string name="mine_state_queued">ממתין לשליחה</string>
+    <!-- "סוג ומקום": "מסעדה · אישגל" -->
+    <string name="mine_where">%1$s · %2$s</string>
+    <string name="mine_note">נקודות על תוכן שבבדיקה נוספות רק אחרי שהוא מאושר.</string>
+    <string name="mine_empty">עוד לא הוספת תוכן. התרומה הראשונה מזכה בנקודות</string>
+    <string name="mine_offline_none">אין קליטה. נסה שוב כשתחזור קליטה</string>
+    <!-- taking back an item nobody decided on yet (spec 07, the recommendation) -->
+    <string name="mine_withdraw">מחק</string>
+    <string name="mine_withdraw_title">למחוק את %1$s?</string>
+    <string name="mine_withdraw_body">הפריט יימחק ולא ייבדק. אי אפשר לבטל את המחיקה.</string>
+    <string name="mine_withdraw_body_queued">הפריט יימחק מהמכשיר ולא יישלח.</string>
+    <string name="mine_withdraw_keep">השאר</string>
+    <string name="mine_withdraw_offline">אין קליטה. אי אפשר למחוק עכשיו</string>
+    <string name="mine_withdraw_failed">לא הצלחנו למחוק. ייתכן שהפריט כבר נבדק</string>
+
     <!-- "הוספת מידע" -->
     <string name="add_title">הוספת מידע %1$s</string>
     <string name="add_what">מה אתה מוסיף</string>

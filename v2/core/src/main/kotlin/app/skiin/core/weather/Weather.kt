@@ -10,7 +10,9 @@ import kotlinx.serialization.json.doubleOrNull
 import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.longOrNull
 import java.time.LocalDate
+import java.util.Locale
 import kotlin.math.roundToInt
+import kotlin.math.roundToLong
 
 /** Every number of the weather on the phone, once, with its spec line or "not in the spec". */
 object WeatherRules {
@@ -34,6 +36,27 @@ object WeatherRules {
 
     /** Not in the spec: after an ask that failed, the phone asks again after this long, ms. */
     const val RETRY_MS = 60_000L
+}
+
+/**
+ * Snow for a screen set to "רגל ומייל לשעה" ("יחידות", spec 11). Not in the spec: rule 15 of spec 10 converts
+ * distances, heights and the average speed, and says nothing of snow; feet rounded to 10 cannot say how much snow
+ * fell, so snow is written in inches. Every value of the weather itself stays in cm; this only writes a number.
+ */
+object WeatherUnits {
+    const val CM_PER_IN = 2.54
+
+    /** Below this many inches the number keeps one digit after the point ("4.7"), from it up it is whole ("33"). */
+    const val IN_WHOLE_FROM = 10.0
+
+    /** [cm] of snow in inches, Latin digits. A value that is no number, or below zero, is "0". */
+    fun inches(cm: Double): String {
+        val v = if (cm.isFinite() && cm > 0) cm / CM_PER_IN else 0.0
+        // rounded to a tenth first, so 9.96 is "10" and not "10.0"
+        val tenth = (v * 10).roundToLong() / 10.0
+        if (tenth <= 0.0) return "0"
+        return if (tenth < IN_WHOLE_FROM) String.format(Locale.US, "%.1f", tenth) else v.roundToLong().toString()
+    }
 }
 
 /** The sky in a few words: what a WMO weather code (Open-Meteo's `weather_code`) is shown as. */

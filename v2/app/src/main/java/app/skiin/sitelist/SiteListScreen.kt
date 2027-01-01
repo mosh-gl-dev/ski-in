@@ -39,6 +39,8 @@ import app.skiin.R
 import app.skiin.core.globe.GlobeRules
 import app.skiin.core.sites.Site
 import app.skiin.core.sites.SiteListRules
+import app.skiin.core.units.Units
+import app.skiin.settings.rememberUnitText
 import app.skiin.sites.SiteCounts
 import app.skiin.sites.SiteText
 import app.skiin.ui.Card
@@ -202,9 +204,11 @@ private fun SiteRow(s: Site, now: Int, onClick: () -> Unit) {
         // the catalogue has no region yet: the country alone ("החלק החסר מושמט מהשורה")
         val where = listOfNotNull(SiteText.latin(s), SiteText.country(s).ifEmpty { null })
         if (where.isNotEmpty()) Txt(where.joinToString(" · "), 13f, color = Ink.Dim, maxLines = 1)
+        // in the chosen units ("יחידות", spec 11). Whole kilometres, and a site under one still shows 1 (spec 07)
+        val units = rememberUnitText()
         val facts = buildList {
-            if (s.km > 0) add(stringResource(R.string.sites_km, SiteText.km(s.km)))
-            if (s.top > 0) add(stringResource(R.string.sites_top, SiteText.metres(s.top)))
+            if (s.km > 0) add(stringResource(R.string.sites_km_u, units.text(Units.km(maxOf(s.km, 1.0) * 1000.0, units.sys))))
+            if (s.top > 0) add(stringResource(R.string.sites_top_u, units.text(Units.height(s.top.toDouble(), units.sys))))
         }
         if (facts.isNotEmpty()) Txt(facts.joinToString(" · "), 13.5f, weight = 500, maxLines = 1)
         if (now > 0) {

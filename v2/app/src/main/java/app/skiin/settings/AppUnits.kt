@@ -1,9 +1,11 @@
 package app.skiin.settings
 
 import android.content.Context
+import android.content.res.Resources
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import app.skiin.Prefs
@@ -17,6 +19,7 @@ import kotlinx.coroutines.flow.StateFlow
 
 /**
  * The unit system the user chose ("יחידות", spec 11), for every screen that shows a distance, a height or a speed.
+ * There is no temperature unit: the two systems of the spec are metres with km/h and feet with miles per hour.
  * The numbers themselves come from core's [Units]; this only holds the choice and puts units into words. A screen
  * reads [rememberUnits] and formats with [shown], so a change on the units screen shows everywhere at once.
  */
@@ -51,18 +54,40 @@ fun rememberUnits(): UnitSystem {
     return sys ?: UnitSystem.Metric
 }
 
+/** The string of a unit's word; for code that puts words together outside a composition. */
+fun unitRes(u: UnitName): Int = when (u) {
+    UnitName.Km -> R.string.unit_km
+    UnitName.M -> R.string.unit_m
+    UnitName.Mi -> R.string.unit_mi
+    UnitName.Ft -> R.string.unit_ft
+    UnitName.Kmh -> R.string.unit_kmh
+    UnitName.Mph -> R.string.unit_mph
+}
+
 /** The word of a unit, from the string files. */
 @Composable
-fun unitWord(u: UnitName): String = stringResource(
-    when (u) {
-        UnitName.Km -> R.string.unit_km
-        UnitName.M -> R.string.unit_m
-        UnitName.Mi -> R.string.unit_mi
-        UnitName.Ft -> R.string.unit_ft
-        UnitName.Kmh -> R.string.unit_kmh
-        UnitName.Mph -> R.string.unit_mph
-    },
-)
+fun unitWord(u: UnitName): String = stringResource(unitRes(u))
+
+/**
+ * The chosen system with the words of its units, for a screen that writes many amounts: [word] under or beside a
+ * big number, [text] for a number and its unit inside a line.
+ */
+class UnitText(private val res: Resources, val sys: UnitSystem) {
+    val imperial: Boolean get() = sys == UnitSystem.Imperial
+
+    fun word(u: UnitName): String = res.getString(unitRes(u))
+
+    /** "122 ק״מ", the number kept left to right. */
+    fun text(s: Shown): String = res.getString(R.string.unit_amount, s.number, word(s.unit))
+}
+
+/** [UnitText] of the system now; a new one, and so a recomposition, when the choice changes. */
+@Composable
+fun rememberUnitText(): UnitText {
+    val res = LocalContext.current.resources
+    val sys = rememberUnits()
+    return remember(res, sys) { UnitText(res, sys) }
+}
 
 /** "122 ק״מ", "75,460 רגל": a number and its unit, the number kept left to right. */
 @Composable

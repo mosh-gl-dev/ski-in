@@ -67,6 +67,21 @@ object AvatarSync {
     }
 
     /**
+     * After "שחזור מגיבוי" and "סנכרון" brought days down: the figure kept with the account is asked for again, so
+     * a phone that was just moved to an old account shows its figure with its days (spec 05: "מגיע מהשרת: הדמות
+     * השמורה בעת שחזור"). A figure this phone saved later stays ([AvatarMerge.serverWins]). Only for a phone that
+     * has an account: none is made for this. A job that already runs asks when its turn comes.
+     */
+    @Synchronized
+    fun restored(ctx: Context) {
+        val app = ctx.applicationContext
+        if (Api.account(app) == null) return
+        pulled = false
+        if (job?.isActive == true) return
+        job = scope.launch { run(app, offlineNote = false) }
+    }
+
+    /**
      * "מחק הכול": nothing waits for the server any more, and the next [start] asks it again. A call already on its
      * way cannot be stopped; its answer is dropped ([epoch]) instead of being written back to the phone.
      */

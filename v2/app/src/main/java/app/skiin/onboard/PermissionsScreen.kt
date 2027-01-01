@@ -23,6 +23,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.skiin.R
 import app.skiin.core.Rules
+import app.skiin.core.units.UnitSystem
+import app.skiin.settings.promiseKm
+import app.skiin.settings.rememberUnits
 import app.skiin.ui.AskDialog
 import app.skiin.ui.Card
 import app.skiin.ui.DialogCard
@@ -202,7 +205,10 @@ private fun PermCard(p: Perm, state: PermState, onApprove: (Perm) -> Unit, onSki
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Txt(stringResource(p.why), 13.5f, color = Ink.Dim, line = 20.25f)
                     if (p == Perm.Always) {
-                        Txt(stringResource(R.string.perm_always_rule, Rules.RECORDING_RANGE_KM), 13.5f, weight = 500, line = 20.25f)
+                        // a promise: in imperial units "62 מייל (100 ק״מ)" (spec 11, "יחידות"); metric keeps its words
+                        val rule = if (rememberUnits() == UnitSystem.Imperial) stringResource(R.string.perm_always_rule_imperial, promiseKm(Rules.RECORDING_RANGE_KM))
+                        else stringResource(R.string.perm_always_rule, Rules.RECORDING_RANGE_KM)
+                        Txt(rule, 13.5f, weight = 500, line = 20.25f)
                     }
                     if (p == Perm.Fine && state.coarseOnly && tag != PermTag.Granted) {
                         Txt(stringResource(R.string.perm_fine_coarse), 13.5f, color = Ink.Warn, weight = 500, line = 20.25f)

@@ -54,6 +54,8 @@ sealed interface Dest {
     data class Planner(val site: String? = null) : Dest
     /** "הוספת מידע" (spec 07) for [site], with the kind [kind] ("food", "rent", "tip", "parking", "fix") marked. */
     data class AddInfo(val site: String, val kind: String? = null) : Dest
+    /** "התרומות שלי" (spec 08): everything I sent, its state and the points. */
+    data object MyItems : Dest
     /** "מפות ואחסון" (spec 11): the map packs per country. */
     data object Packs : Dest
     /** "איפה אתה גולש בעיקר" (spec 11): the fourth step of the first run ([firstRun]), or opened from "מפות ואחסון". */

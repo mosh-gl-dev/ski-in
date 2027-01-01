@@ -37,6 +37,9 @@ import app.skiin.core.nav.OptionTag
 import app.skiin.core.nav.Plan
 import app.skiin.core.nav.RouteOption
 import app.skiin.core.sitedoc.Grade
+import app.skiin.core.units.Shown
+import app.skiin.core.units.Units
+import app.skiin.settings.rememberUnitText
 import app.skiin.ui.Card
 import app.skiin.ui.Dot
 import app.skiin.ui.Icons
@@ -335,15 +338,21 @@ private fun ProfileLabels(r: NavRoute, fromMe: Boolean) {
     val legs = r.legs
     if (legs.any { it.startH.isNaN() || it.endH.isNaN() }) return
     val start = legs.first().startH
-    fun rel(h: Float): String {
+    // in the chosen units ("יחידות", spec 11): whole metres, or feet rounded to 10
+    val units = rememberUnitText()
+    fun rel(h: Float): Shown {
         val d = (h - start).roundToInt()
-        // the sign stays in front of the number inside the Hebrew line
-        return if (d > 0) "\u200E+$d" else if (d < 0) "\u200E\u2212${-d}" else "0"
+        val v = Units.height(kotlin.math.abs(d).toDouble(), units.sys)
+        // the sign stays in front of the number inside the Hebrew line; a difference that rounds to nothing has none
+        val number = if (d == 0 || v.number == "0") "0" else if (d > 0) "\u200E+${v.number}" else "\u200E\u2212${v.number}"
+        return Shown(number, v.unit)
     }
+    val peak = rel(legs.maxOf { maxOf(it.startH, it.endH) })
+    val end = rel(legs.last().endH)
     Row(verticalAlignment = Alignment.CenterVertically) {
         Txt(stringResource(if (fromMe) R.string.nav_profile_now else R.string.nav_profile_start), 12f, Modifier.weight(1f), color = Ink.Dim, maxLines = 1)
-        Txt(stringResource(R.string.nav_profile_peak, rel(legs.maxOf { maxOf(it.startH, it.endH) })), 12f, color = Ink.Dim, maxLines = 1)
-        Txt(stringResource(R.string.nav_profile_end, rel(legs.last().endH)), 12f, Modifier.weight(1f), color = Ink.Dim, maxLines = 1, align = TextAlign.End)
+        Txt(stringResource(R.string.nav_profile_peak_u, peak.number, units.word(peak.unit)), 12f, color = Ink.Dim, maxLines = 1)
+        Txt(stringResource(R.string.nav_profile_end_u, end.number, units.word(end.unit)), 12f, Modifier.weight(1f), color = Ink.Dim, maxLines = 1, align = TextAlign.End)
     }
 }
 

@@ -53,7 +53,10 @@ class MainCountriesView(
     /** "חסרים [X] MB" for the chosen countries, 0 when there is room. */
     val shortMb: Long,
     val net: PackNet,
-    /** The server's list was never read: nothing to choose from yet. */
+    /**
+     * Nothing to choose from: the server's list was never read and the catalogue of the APK is unreadable. With a
+     * healthy APK this is never true: the list shows offline from the bundled catalogue (spec 11).
+     */
     val noIndex: Boolean,
 )
 

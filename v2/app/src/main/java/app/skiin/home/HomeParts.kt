@@ -28,8 +28,9 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import app.skiin.R
 import app.skiin.core.Rules
+import app.skiin.core.units.Units
+import app.skiin.settings.rememberUnitText
 import app.skiin.ui.Card
-import app.skiin.ui.DayText
 import app.skiin.ui.Face
 import app.skiin.ui.Figure
 import app.skiin.ui.IconBubble
@@ -138,8 +139,12 @@ fun TodayCard(today: TodayFigures, onTimeline: () -> Unit) {
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Figure(today.runs.toString(), stringResource(R.string.today_runs), Modifier.weight(1f))
-            Figure(DayText.km(today.km), stringResource(R.string.today_km), Modifier.weight(1f))
-            Figure(DayText.drop(today.dropM), stringResource(R.string.today_drop), Modifier.weight(1f))
+            // in the chosen units ("יחידות", spec 11); metric writes what DayText does: one decimal, the drop rounded
+            val units = rememberUnitText()
+            val km = Units.km(today.km * 1000.0, units.sys, 1)
+            val drop = Units.height(today.dropM.toDouble(), units.sys, Rules.DROP_ROUND_M)
+            Figure(km.number, stringResource(R.string.today_km_u, units.word(km.unit)), Modifier.weight(1f))
+            Figure(drop.number, stringResource(R.string.today_drop_u, units.word(drop.unit)), Modifier.weight(1f))
         }
         val says = stringResource(R.string.today_line_says)
         // time runs left to right in every language

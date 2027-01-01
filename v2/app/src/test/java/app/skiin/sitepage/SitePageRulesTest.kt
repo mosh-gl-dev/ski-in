@@ -56,6 +56,46 @@ class SitePageRulesTest {
         assertEquals("1", SiteText.km(0.4))
     }
 
+    /** Spec 10, rule 15, and spec 11 "יחידות": the page's length and altitudes in the chosen units. */
+    @Test
+    fun numbersInTheChosenUnits() {
+        val metric = app.skiin.core.units.UnitSystem.Metric
+        val imperial = app.skiin.core.units.UnitSystem.Imperial
+        // metric: exactly what the page wrote before
+        assertEquals("239", SitePageRules.pisteLength(239.4, metric))
+        assertEquals("1,377–2,872", SitePageRules.altitudes(1377, 2872, metric))
+        // miles, whole as the km figure, never 0
+        assertEquals("149", SitePageRules.pisteLength(239.4, imperial))
+        assertEquals("1", SitePageRules.pisteLength(0.4, imperial))
+        // feet rounded to 10, with the thousands separator
+        assertEquals("4,520–9,420", SitePageRules.altitudes(1377, 2872, imperial))
+        assertEquals("9,420", SitePageRules.altitudes(0, 2872, imperial))
+        assertNull(SitePageRules.altitudes(1377, 0, imperial))
+    }
+
+    /** Spec 11: the price the admin enters in "מחירי סקי-פס" shows on the page; spec 12: none entered, none shown. */
+    @Test
+    fun theDayPassOfTheSite() {
+        val price: (Int) -> String = { "$it EUR" }
+        val p = SitePass.of(app.skiin.core.planner.PassPrice(75, 45, " 2026/27 "), price)!!
+        assertEquals("75 EUR", p.adult)
+        assertEquals("45 EUR", p.child)
+        assertEquals("2026/27", p.season)
+        // only one of the two entered: the other has no row
+        val adultOnly = SitePass.of(app.skiin.core.planner.PassPrice(80, null, ""), price)!!
+        assertEquals("80 EUR", adultOnly.adult)
+        assertNull(adultOnly.child)
+        // nothing entered: no card at all
+        assertNull(SitePass.of(null, price))
+        assertNull(SitePass.of(app.skiin.core.planner.PassPrice(null, null, "2026/27"), price))
+        assertNull(SitePass.of(app.skiin.core.planner.PassPrice(0, null, ""), price))
+        // the page reads it from the server's answer
+        val page = app.skiin.core.planner.CommunityJson.page(
+            """{"site":"3e67d6a45d39","currency":"EUR","items":[],"rev":"x","points":20,"pass":{"adult":79,"child":47,"season":"2026/27","currency":"EUR"}}""",
+        )
+        assertEquals("79 EUR", SitePass.of(page.pass, price)!!.adult)
+    }
+
     @Test
     fun namesAndTheMapOnThePhone() {
         val ischgl = Site("3e67d6a45d39", "Ischgl", "אישגל", listOf("AT"), 47.0, 10.3, emptyList())
