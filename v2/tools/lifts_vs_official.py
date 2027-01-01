@@ -105,8 +105,8 @@ def at_fetch(lat0, lon0, lat1, lon1):
 
     def row(pr, f):
         k = pr.get('F_NAME') or ''
-        if k.startswith('Seilrutsche') or 'Material' in k:
-            return None          # zip lines and goods ropeways are not lifts of a ski map
+        if k.startswith('Seilrutsche') or 'Material' in k or 'Lawinen' in k:
+            return None          # zip lines, goods ropeways and avalanche-blasting cables are not lifts of a ski map
         return {'id': f.get('id'), 'name': pr.get('NAME') or '', 'kind': 'drag' if 'Schlepp' in k else 'big', 'kind_name': k, 'state': '',
                 'precision_m': 3.0, 'confirmed': (pr.get('BEARB_DAT') or '')[:10]}
     return merc_lines(feats, row)
