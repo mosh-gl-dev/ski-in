@@ -18,6 +18,8 @@ from .community import Community
 from .weather import Weather
 from .mydata import MyData
 from .handover import Handover
+from .plans import Plans
+from .signup import Signup
 from .alert import Mail
 from .hub import frame
 from .store import Err
@@ -93,6 +95,10 @@ class App:
         self.mydata.install(self)
         self.handover = Handover(store, hub, log)      # /v1/move: the account goes to another phone (spec 11)
         self.handover.install(self)
+        self.plans = Plans(store, self.mydata)         # /v1/me/terms, /v1/me/plans and the shared page /p/<link>
+        self.plans.install(self)
+        self.signup = Signup(store.clock)              # how many new accounts a network, and all of them, may make
+        store.sweep_hooks.append(self.signup.sweep)
         self.daily_day = None                          # the UTC day whose daily pass is done
         store.sweep_hooks.append(self.daily)
 
@@ -107,6 +113,7 @@ class App:
 
     def account(self, rq):
         b = rq.json()
+        self.signup.take(rq.ip)                        # 429 too_many or busy (skiin/signup.py)
         aid, token = self.st.create_account(b.get('lang', 'he'), b.get('app', ''))
         return 200, {'account': aid, 'token': token}
 

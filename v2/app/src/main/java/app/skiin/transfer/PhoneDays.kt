@@ -113,11 +113,19 @@ class PhoneDays(ctx: Context) {
         }
     }
 
-    /** The day's lines as the backup keeps them: without the install's id (RecLines.scrub), gzip. Null when too big. */
-    fun packed(date: LocalDate): ByteArray? {
+    /**
+     * The day's lines as the backup keeps them: without the install's id (RecLines.scrub), gzip. Null when too big.
+     * [first] goes before them when given: the hotel line of the day's site (Hotels.dayLine), which is no recording
+     * line, so [write] and every reader of recordings drop it.
+     */
+    fun packed(date: LocalDate, first: String? = null): ByteArray? {
         val src = lines(date) ?: return null
         val out = ByteArrayOutputStream()
         GZIPOutputStream(out).bufferedWriter(Charsets.UTF_8).use { w ->
+            if (first != null && !RecLines.isRecord(first)) {
+                w.write(first)
+                w.write("\n")
+            }
             for (line in src) {
                 if (!RecLines.isRecord(line)) continue
                 w.write(RecLines.scrub(line))

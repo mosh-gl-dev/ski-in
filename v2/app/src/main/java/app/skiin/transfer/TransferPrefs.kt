@@ -32,6 +32,19 @@ class TransferPrefs(ctx: Context) {
         get() = sp.getBoolean("deleteBackupPending", false)
         set(v) = sp.edit().putBoolean("deleteBackupPending", v).apply()
 
+    /**
+     * The id of the account that a move between phones brought to this phone ("העברה מטלפון ישן"); empty when none
+     * did. "שחזור מגיבוי" asks to identify the earlier account only while the account on the phone is not this one.
+     */
+    var movedIn: String
+        get() = sp.getString("movedIn", "") ?: ""
+        set(v) = sp.edit().putString("movedIn", v).apply()
+
+    /** The ski days of the account [movedIn] are still to come down by themselves (spec 11: "יורדים ברקע"). */
+    var restoreDue: Boolean
+        get() = sp.getBoolean("restoreDue", false)
+        set(v) = sp.edit().putBoolean("restoreDue", v).apply()
+
     /** For each day, the stamp of its file when it was backed up from this phone (or restored to it). */
     var sent: Map<LocalDate, String>
         get() = map("sent")

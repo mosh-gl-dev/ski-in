@@ -289,6 +289,7 @@ fun SettingsRoute(state: ShellState, prefs: Prefs) {
         prefs.walkie = v.walkie
         prefs.improveMap = v.improveMap
         prefs.autoBackup = v.autoBackup
+        app.skiin.work.WorkPlan.backup(context)
         prefs.language = v.language
         prefs.navVoice = v.navVoice
         // "דגימה מלאה בכל מקום" changes what the recording does at once

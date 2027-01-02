@@ -107,11 +107,9 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
     val spots by produceState(emptyList<MapSpot>(), site, mapHere) { if (mapHere) value = withContext(Dispatchers.IO) { spotsOf(context, site) } }
     val group by GroupRepo.state.collectAsStateWithLifecycle()
     // the map's "בחירת נקודה" mode, when it exists, hands its point back here
-    LaunchedEffect(spots) {
-        val p = PointPick.chosen ?: return@LaunchedEffect
-        PointPick.chosen = null
-        val near = MapSpots.nearest(spots, p.first, p.second)?.name ?: ""
-        set(draft.copy(point = AddPoint(p.first, p.second, near)))
+    LaunchedEffect(Unit) {
+        val p = PointPick.take(site) ?: return@LaunchedEffect
+        set(draft.copy(point = AddPoint(p.first, p.second, p.third ?: "")))
     }
     var touched by remember { mutableStateOf(emptySet<AddField>()) }
     var busy by remember { mutableStateOf(false) }
@@ -265,7 +263,7 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
                     { set(draft.copy(name = it)) }, if (draft.kind.named) PlannerRules.NAME_MAX else PlannerRules.TITLE_MAX,
                     err(f), { touched = touched + f },
                 )
-                AddField.POINT -> WhereRow(draft.point?.near?.takeIf { it.isNotEmpty() }, mapHere, { picking = true }, err(f))
+                AddField.POINT -> WhereRow(draft.point?.near?.takeIf { it.isNotEmpty() }, mapHere, { state.go(Dest.MapPick(site)) }, err(f))
                 AddField.PRICE -> FormField(
                     priceLabel(draft.kind, currency), draft.price, { v -> set(draft.copy(price = v.filter { it.isDigit() })) }, 3,
                     err(f), { touched = touched + f }, number = true,

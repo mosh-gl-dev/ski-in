@@ -22,7 +22,6 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 import app.skiin.globe.GlobeMemory
 import app.skiin.globe.GlobeMine
-import app.skiin.map.MapSite
 import app.skiin.packs.PackAskDialogs
 import app.skiin.packs.PackOffer
 import app.skiin.packs.PackStore
@@ -139,11 +138,8 @@ fun SitePageRoute(state: ShellState, id: String, part: String? = null) {
         ),
         SitePageActions(
             back = { state.back() },
-            // the map screen has no "צפייה" mode yet: it opens as from the globe's card
-            openMap = {
-                MapSite.open(id)
-                state.go(Dest.DevMap)
-            },
+            // spec 07: "פותח את מפת ההר של האתר במצב צפייה"
+            openMap = { state.go(Dest.SiteMap(id)) },
             plan = { state.go(Dest.Planner(id)) },
             showOnGlobe = {
                 GlobeMemory.focus = id

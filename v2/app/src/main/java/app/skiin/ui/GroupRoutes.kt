@@ -73,7 +73,8 @@ fun GroupRoute(state: ShellState) {
             try {
                 block()
             } catch (f: Api.Fail) {
-                error = f.he.ifEmpty { if (f.status == 0) offlineText else generic }
+                // the account moved to another phone: the shell says so, and the next tap offers a new account
+                error = if (app.skiin.group.ParkedRules.moved(f.status, f.code)) null else f.he.ifEmpty { if (f.status == 0) offlineText else generic }
             } finally {
                 busy = false
             }

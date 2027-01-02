@@ -5,11 +5,11 @@
 
 ## חשבון, הגדרות, ייצוא וגיבוי
 
-- העברה בין טלפונים: קוד העברה בן 8 ספרות ו-QR בנויים (שרת ואפליקציה, שתי השורות ב"החשבון שלי", והודעת "החשבון עבר לטלפון אחר" בטלפון הישן); נבדק על מכשיר מול שרת מקומי. חסר: אמצעי שחזור (מספר טלפון + SMS) עדיין מוביל ל"בקרוב" ודורש ספק חיצוני; "שחזור מגיבוי" על חשבון חדש וריק לא פותח לבד את זיהוי החשבון; ימי הגלישה לא יורדים לבד אחרי ההעברה (לוחצים "שחזר"); אין סורק QR בתוך האפליקציה (המצלמה של הטלפון פותחת את הקישור); בטלפון ישן שהחשבון שלו עבר, יצירת קבוצה או הדלקת גיבוי נכשלות בלי להציע "התחל חשבון חדש בטלפון הזה" (ההצעה קיימת רק ב"החשבון שלי"); אם השרת מופעל מחדש בין ההעברה לבין קבלת התשובה בטלפון החדש, החשבון נשאר בלי מפתח; פתיחת חשבונות חדשים בשרת לא מוגבלת לכתובת רשת.
-- הקישור "יש לי כבר חשבון" במסך "מה האפליקציה עושה" והקישור "שחזור מגיבוי" ב"החופשות שלי" הריק לא קיימים.
-- הגיבוי האוטומטי נבדק רק בעליית האפליקציה (LaunchedEffect(Unit) ב-AppShell), לא "פעם ביום אחרי סוף יום הגלישה". אין עבודה מתוזמנת. כרגע הוא גם לא רץ בכלל, ראו ממצא 1.
-- קובץ הייצוא והגיבוי לא כוללים את נקודת המלון של כל חופשה (הדמות כבר בפנים).
-- "מה שמור עליי בשרת": הרשימה מלאה ככל שהמידע קיים. אישור התנאים ותוכניות הטיול מוצגים כ"בטלפון בלבד", כי השרת עוד לא שומר אותם (האפיון אומר שכן); השפה מוצגת רק כ"יש".
+- העברה בין טלפונים: קוד העברה בן 8 ספרות ו-QR בנויים (שרת ואפליקציה, שתי השורות ב"החשבון שלי", והודעת "החשבון עבר לטלפון אחר" בטלפון הישן); נבדק על מכשיר מול שרת מקומי. חסר: אמצעי שחזור (מספר טלפון + SMS) עדיין מוביל ל"בקרוב" ודורש ספק חיצוני; אין סורק QR בתוך האפליקציה (המצלמה של הטלפון פותחת את הקישור); אם השרת מופעל מחדש בין ההעברה לבין קבלת התשובה בטלפון החדש, החשבון נשאר בלי מפתח.
+- נקודות הכניסה לחשבון (הקישור "יש לי כבר חשבון" בכניסה הראשונה, "שחזור מגיבוי" ב"החופשות שלי" הריק, זיהוי לפני שחזור, הורדת הימים אחרי העברה, "התחל חשבון חדש" לפני קבוצה או גיבוי) נבנו ולא נבדקו על מכשיר.
+- עבודות רקע (`app.skiin.work`, WorkManager): גיבוי יומי (בדיקה כל 3 שעות ב-Wi-Fi, לא בזמן הקלטה), שליחת תור התרומות כשיש רשת, והמשך הורדת מפות כשהאפליקציה סגורה (ריצות של 9 דקות בשרשרת, בלי שירות קדמי). לא נבדק על מכשיר עם אפליקציה סגורה. "מתחיל תוך 60 שניות מ-Wi-Fi" לא מובטח: אנדרואיד מחליט מתי להריץ.
+- נקודת המלון נשמרת בקובץ ובגיבוי לפי אתר (`HotelPoints`); מלון של אתר בלי יום גלישה בטלפון לא מגיע לגיבוי עד שיום באתר הזה עולה.
+- "מה שמור עליי בשרת": הרשימה מלאה ככל שהמידע קיים. השרת שומר עכשיו אישור תנאים ותוכניות טיול (`/v1/me/terms`, `/v1/me/plans`), אבל האפליקציה עוד לא שולחת אותם ולא קוראת את הספירות החדשות, ולכן הם עדיין מוצגים כ"בטלפון בלבד" (האפיון אומר שכן); השפה מוצגת רק כ"יש".
 - מסך אישור המחיקה: השורה "אתה שותף רשום" בנויה אבל אין עדיין מצב שותף אמיתי שמדליק אותה. מסמך התנאים: אין הורדת גרסה חדשה מהשרת ואין חלונית "עדכנו את התנאים". "כתוב לנו" מושבת (CONTACT_EMAIL ריק).
 - שרת: מחיקת חשבון רדום אחרי 24 חודשים בנויה; כשייבנו מספר שחזור ורישום שותף צריך להוסיף אותם לבדיקת הרדימות. שליחת התראה במייל דורשת הגדרות SMTP (החלטת בעלים).
 
@@ -29,35 +29,28 @@
 
 ## דף אתר, קהילה, מזג אוויר
 
-- Map 'בחירת נקודה' mode (spec 07 'איפה על ההר'): PointPick.chosen is never set by anything; the point is picked from a list of named lifts/runs/places, so a restaurant gets the exact coordinates of a lift station. No centring on my position.
+- Map 'בחירת נקודה' mode (spec 07 'איפה על ההר') is built and seen on a phone: a crosshair on the map, 'בחר נקודה זו' returns the exact point and the nearest named element to the form. Missing: the same mode for the navigation destination, centring on my position, and the form shows only the element's name without its kind.
 - Without the site's map the form only shows a text (AddFields.kt WhereRow); spec asks for the download question with the size in MB. Food / rent / map-fix cannot be sent at all for a site whose map is not on the phone.
 - Photo kind: the tile only shows 'soon' (AddInfoRoute.kt:177); no picker, no downscaling, no server support.
-- Queue is not sent 'by itself when reception returns, also in the background' (spec 07, rule 9): ItemQueue.flush runs only when the site page, the planner or the add form is opened, or after another successful send. No worker, no connectivity trigger.
 - 'התרומות שלי': המסך בנוי (כולל סיבת דחייה ומחיקת פריט שבבדיקה), נפתח מדף האתר ומ'ההצעות שלי' ב'דבר אל המפה', ומציג גם הצעות עריכת מפה עם מצב וסיבת דחייה. חסרים: הכניסה ממסכי השותפים, התראה על אישור או דחייה, וספירת ההצעות ב'מה שמור עליי'.
 - 'הצטרף לתוכנית השותפים' link under the points line: not built. Entry to the add form from the partner board: not built.
-- Site page: the map opens as the normal map, not in 'צפייה' mode (comment at SitePageRoute.kt:94); piste colour bar / 'החלוקה עוד לא אומתה' not shown; no 'report a wrong item'.
+- Site page: piste colour bar / 'החלוקה עוד לא אומתה' not shown; no 'report a wrong item'. (The map now opens in 'צפייה' mode, seen on a phone.)
 - Weather, spec 12: the server fetches only when a phone asks (no 30-min refresh for active sites / 3-hour for the rest), so the daily history has holes on days nobody opened the site; no hourly sky 07:00-18:00 in the history; no 'weather now' column in the admin live view and no alert after 3 hours without a fetch. The app never calls the history endpoint (trip / day pages). No weather screen and no weather on the map; only the card on the site page and planner. 'About: weather source' link and the Open-Meteo licence check (free tier is non-commercial) are open.
 
 ## חבילות מפות ותכנון טיול
 
-- Nothing keeps a download alive outside the open app: no foreground service or WorkManager job, and the downloader is not started at boot or from the Application. Spec 11 asks that it continues in the background and starts by itself within 60 s of Wi-Fi.
 - Detail levels 'קלה'/'מלאה' (picker in both screens, per-country level, add-on download, row menu 'עבור לרמה...') are not built; a tap on a downloaded row goes straight to the delete question.
-- Planner share has no link and no read-only plan page on the server (plain text only); the string plan_share_offline is unused.
-- Saved plans are not backed up or synced to the server (spec 07: 'בשמירה, התוכנית עצמה לגיבוי').
+- Planner: the server saves plans (PUT /v1/me/plans/<id>) and serves a read-only page (/p/<link>); the app does not call them yet (save sync, share link, plan_share_offline), and its saved plan holds no day cards or budget to show there.
 - The plan is built on the phone, so without the site's map on the phone there are no areas (spec: building must not require the country map); an approved tip does not affect the day order.
-- The map screen has no 'צפייה' mode for a site opened from the globe or site page: it opens the full dev map (Dest.DevMap).
+- Map 'צפייה' mode: built for the site page and the globe. Missing: the automatic switch from 'חי' to 'צפייה' when the phone is outside the site or has no location permission (rule 12), and view mode does not block 'התחל ניווט'.
 
 נשאר אחרי התיקונים:
 
-- 2, the remaining part: downloads still stop when the process is frozen or killed, and the spec's 'starts within 60 s of Wi-Fi without any action' and 'continues in the background' are not guaranteed. That needs a dataSync foreground service or WorkManager (new manifest entries / dependency), which the task forbade. The ongoing progress notification can also stay at its last value after a kill until the next process start.
-- Owner decision for finding 2: a dataSync foreground service or a WorkManager job with a network constraint, to meet the spec's background download checks.
 
 ## נסיעות והיסטוריה
 
 - אין מקור נתונים בברירת המחדל: v2 לא שומר נקודות רחוק מ-100 ק"מ מאתר העוגן (ראה ממצא 1), אז בבית ובשדה התעופה אין נקודות. ההקלטות של דצמבר עבדו כי האפליקציה הישנה דגמה בכל מקום. צריך החלטת בעלים: או להציג טיסות רק למי שהדליק "דגימה מלאה בכל מקום", או כלל פרטיות חדש
 - אין החלטה ב-docs/product/architecture.md ואין סעיף באפיון 06 על טיסות וערים; כל הספים ב-TravelRules מסומנים "Not in the spec"
-- קרדיט ל-GeoNames (CC BY 4.0) חסר: Places.kt אומר "the About screen credits it", אבל אין GeoNames/OurAirports באף קובץ תחת v2/app/src/main, בזמן שהנתונים כבר נארזים ב-APK
-- HistorySites.clear קיים ולא נקרא מאף מקום (ראה ממצא 2)
 
 נשאר אחרי התיקונים:
 

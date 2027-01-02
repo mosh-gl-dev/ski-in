@@ -24,18 +24,23 @@ import app.skiin.ui.Ink
 import app.skiin.ui.Page
 import app.skiin.ui.PrimaryButton
 import app.skiin.ui.StepDots
+import app.skiin.ui.TextLink
 import app.skiin.ui.Txt
 import app.skiin.ui.WelcomeArt
 
-/** Step 1 of the first run: what the app does, in four fixed lines. Nothing is asked and nothing is read here. */
+/**
+ * Step 1 of the first run: what the app does, in four fixed lines. Nothing is asked and nothing is read here.
+ * [onHaveAccount]: the link "יש לי כבר חשבון" (spec 11, "החשבון שלי") under the button; not shown without it.
+ */
 @Composable
-fun WelcomeScreen(onNext: () -> Unit) {
+fun WelcomeScreen(onHaveAccount: (() -> Unit)? = null, onNext: () -> Unit) {
     Page(
         gap = 20.dp,
         pinned = {
             StepDots(1, Rules.ONBOARDING_STEPS)
             Spacer(Modifier.height(20.dp))
             PrimaryButton(stringResource(R.string.welcome_next), onNext)
+            if (onHaveAccount != null) TextLink(stringResource(R.string.w7_have_account), onHaveAccount, color = Ink.Dim)
         },
     ) {
         Card(Modifier.fillMaxWidth().height(294.dp), radius = 26.dp, bg = Ink.SkyTop) { WelcomeArt(Modifier.fillMaxSize()) }

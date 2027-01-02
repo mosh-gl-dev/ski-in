@@ -38,6 +38,7 @@ import app.skiin.ui.Ink
 import app.skiin.ui.LineIcon
 import app.skiin.ui.Page
 import app.skiin.ui.TabHeader
+import app.skiin.ui.TextLink
 import app.skiin.ui.Txt
 import java.time.LocalDate
 
@@ -71,6 +72,8 @@ class HistoryActions(
     val play: (Trip) -> Unit = {},
     val permissions: () -> Unit = {},
     val retry: () -> Unit = {},
+    /** The link "שחזור מגיבוי" of the empty screen (spec 06; spec 10, rule 4); not shown without it. */
+    val restore: (() -> Unit)? = null,
 )
 
 /**
@@ -200,6 +203,8 @@ private fun Empty(v: HistoryView, act: HistoryActions) {
             if (v.building) Txt(stringResource(R.string.hs_building), 13f, Modifier.padding(top = 6.dp), color = Ink.Primary, weight = 500)
         }
     }
+    // after a new install the days are in the backup of the account: the same action as the row in the settings
+    act.restore?.let { TextLink(stringResource(R.string.set_restore), it) }
     if (v.missingAlways) Card(Modifier.fillMaxWidth(), line = Ink.Warn, onClick = act.permissions) {
         InfoRow(stringResource(R.string.hs_empty_perm), sub = stringResource(R.string.hs_empty_perm_sub), bold = true) {
             LineIcon(Icons.Chevron, 18.dp, Ink.Dim)

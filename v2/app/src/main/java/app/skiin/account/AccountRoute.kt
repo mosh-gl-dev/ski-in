@@ -110,7 +110,7 @@ fun AccountRoute(
             startNew = {
                 scope.launch {
                     // the person's own word: the next call makes a new, empty account for this phone
-                    withContext(Dispatchers.IO) { runCatching { AccountData.startNew(ctx) } }
+                    withContext(Dispatchers.IO) { runCatching { app.skiin.group.StartNew.go(ctx) } }
                     tick++
                 }
             },

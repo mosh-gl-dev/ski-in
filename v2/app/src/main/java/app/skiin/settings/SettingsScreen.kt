@@ -122,6 +122,7 @@ fun SettingsScreen(v: SettingsValues, f: SettingsFacts, act: SettingsActions) {
     var askSelfOpen by rememberSaveable { mutableStateOf(false) }
     var showWho by rememberSaveable { mutableStateOf(false) }
     var askBackupOff by rememberSaveable { mutableStateOf(false) }
+    val account = app.skiin.group.rememberStartNewGate()
     // the range is a promise: "100 ק״מ", and "62 מייל (100 ק״מ)" in imperial (spec 10, rule 15), as on the privacy screen
     val km = promiseKm(Rules.RECORDING_RANGE_KM)
 
@@ -205,7 +206,8 @@ fun SettingsScreen(v: SettingsValues, f: SettingsFacts, act: SettingsActions) {
             SwitchRow(
                 stringResource(R.string.set_backup), v.autoBackup,
                 // switching off asks what to do with the backup already on the server (spec 11)
-                { if (it) act.change(v.copy(autoBackup = true)) else askBackupOff = true },
+                // and on a phone whose account moved to another phone, switching on asks for a new account first
+                { if (it) account.go { act.change(v.copy(autoBackup = true)) } else askBackupOff = true },
                 sub = f.backupStatus.ifEmpty { null },
                 below = {
                     if (v.autoBackup && f.backupWarn != null) {

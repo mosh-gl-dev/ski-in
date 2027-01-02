@@ -1,18 +1,29 @@
 package app.skiin.ui
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.skiin.R
+import app.skiin.community.PointPick
 import app.skiin.core.Rules
 import app.skiin.core.day.DayReader
 import app.skiin.core.sitedoc.Heights
@@ -22,6 +33,8 @@ import app.skiin.dev.DayScreen
 import app.skiin.dev.DayView
 import app.skiin.map.KeepMapLoaded
 import app.skiin.map.MapActions
+import app.skiin.map.MapMode
+import app.skiin.map.MapPick
 import app.skiin.map.MapScreen
 import app.skiin.map.MapSite
 import app.skiin.map.edit.LocalEditMyItems
@@ -31,6 +44,7 @@ import app.skiin.nav.KeepNavSite
 import app.skiin.nav.NavDraw
 import app.skiin.nav.liftCount
 import app.skiin.rec.RecordingService
+import app.skiin.sites.Sites
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -39,9 +53,9 @@ import java.io.File
 // document (ShellState.map) and to the way planned on it (ShellState.nav). The screens of navigation itself are
 // in nav/NavRoutes.kt; see Routes.kt for the others.
 
-/** "מפת ההר" with the planned way on it. */
+/** "מפת ההר" with the planned way on it, in "חי" mode or, for a site opened to look at, in "צפייה" ([mode]). */
 @Composable
-fun MountainMapRoute(state: ShellState) {
+fun MountainMapRoute(state: ShellState, mode: MapMode = MapMode.LIVE) {
     KeepNavSite(state)
     val shown = state.nav.shown
     val drawn = remember(shown) { shown?.let { NavDraw.of(it) } }
@@ -53,8 +67,56 @@ fun MountainMapRoute(state: ShellState) {
     val site by MapSite.current.collectAsStateWithLifecycle()
     val openMyItems: () -> Unit = { state.go(Dest.MyItems) }
     CompositionLocalProvider(LocalEditMyItems provides openMyItems, LocalPendingOverlay provides pendingOverlay(site)) {
-        MapScreen(state.map, drawn, title, MapActions(navigate = { state.go(Dest.NavPlan) }, clearRoute = { state.nav.clear() }))
+        MapScreen(state.map, drawn, title, MapActions(navigate = { state.go(Dest.NavPlan) }, clearRoute = { state.nav.clear() }), mode)
     }
+}
+
+/**
+ * "מפת ההר" of [site] in "צפייה" mode (spec 10, rule 12), opened from the site's page and from the globe: the map
+ * and the way to plan between two points, without my marker and without the friends. Back returns to the caller.
+ */
+@Composable
+fun SiteMapRoute(state: ShellState, site: String) {
+    remember(site) { MapSite.open(site) }
+    MountainMapRoute(state, MapMode.VIEW)
+}
+
+/**
+ * "מפת ההר" of [site] in "בחירת נקודה" mode for "איפה על ההר" of "הוספת מידע" (spec 07). "בחר נקודה זו" hands the
+ * point under the cross to the form through [PointPick] and goes back; "בטל" and back return without a point.
+ * The site the map showed before is shown again when this screen closes.
+ */
+@Composable
+fun MapPickRoute(state: ShellState, site: String) {
+    val context = LocalContext.current
+    val before = remember(site) { MapSite.current.value.also { MapSite.open(site) } }
+    DisposableEffect(site) { onDispose { if (before != site && MapSite.current.value == site) MapSite.open(before) } }
+    val shown by MapSite.current.collectAsStateWithLifecycle()
+    // "בשטח האתר" as the server checks it: the catalogue's outline of the site and 2 km
+    val area by produceState(Sites.cached()?.site(site), site) {
+        if (value == null) value = withContext(Dispatchers.IO) { runCatching { Sites.catalog(context).site(site) }.getOrNull() }
+    }
+    if (shown != site) {
+        // the map of the site is not on the phone (its pack was removed): a point of another map is never handed back
+        Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                Txt(stringResource(R.string.w7_pick_no_map), 15f, color = Ink.Dim, align = TextAlign.Center)
+                PillButton(stringResource(R.string.w7_pick_cancel), Ink.Chip, Ink.Text, onClick = { state.back() })
+            }
+        }
+        return
+    }
+    MapScreen(
+        state.map, null, null, MapActions(), MapMode.PICK,
+        MapPick(
+            inArea = { lat, lon -> area?.inArea(lat, lon) },
+            choose = { lat, lon, near ->
+                PointPick.choose(site, lat, lon, near)
+                state.back()
+            },
+            cancel = { state.back() },
+        ),
+    )
 }
 
 /** The day screen: the recorded days in the recording folder, and the one that is open read by the day reader. */

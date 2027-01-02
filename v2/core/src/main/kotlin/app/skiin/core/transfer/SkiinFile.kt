@@ -31,6 +31,11 @@ data class Manifest(
     val avatar: Avatar? = null,
     /** When [avatar] was saved, ms; 0 when the file does not say. An import keeps the later of the two saves. */
     val avatarMs: Long = 0L,
+    /**
+     * The hotel of each holiday, one a site (spec 11: "ונקודת המלון של כל חופשה"). Empty when none was marked, and
+     * in a file written before the hotels were part of it.
+     */
+    val hotels: List<HotelPoint> = emptyList(),
 ) {
     val first: LocalDate? get() = days.minOfOrNull { it.date }
     val last: LocalDate? get() = days.maxOfOrNull { it.date }
@@ -58,15 +63,17 @@ class TransferError(val kind: Kind) : Exception(kind.name) {
  *   rules=1              the version of the day-reading rules
  *   avatar=1012345670    the nine values of the figure (Avatar.encode), only when one was saved
  *   avatar_t=<ms>        when that figure was saved: an import keeps the later save
+ *   hotel=<site key>,<ms>,<place id>             one line per site with a marked hotel (Hotels): the place of the
+ *                        site's map, and when it was marked; an import keeps the later marking
  *   day=2026-12-16,<site key>,<recording ms>     one line per day, oldest first
  * days/2026-12-16.csv    the raw recording file of that day, every line as recorded (core/rec/RecFormat.kt), without
  *                        the install's id and the first app's nickname (RecLines.scrub)
  * ```
  *
- * Keys a reader does not know are skipped, so a later version can add some (the hotel of each holiday) without
- * breaking this one. The two avatar lines were added that way: the version stayed 1, a file without them reads as
- * "no figure", and an app from before them reads a file that has them. Nothing in the file names the person, the
- * phone or the account: the figure is no identifying detail (spec 05: it holds no name, picture or real age), and
+ * Keys a reader does not know are skipped, so a later version can add some without breaking this one. The two
+ * avatar lines and the hotel lines were added that way: the version stayed 1, a file without them reads as "no
+ * figure" and "no hotel", and an app from before them reads a file that has them. Nothing in the file names the
+ * person, the phone or the account: the figure is no identifying detail (spec 05: it holds no name, picture or real age), and
  * the display name stays out (spec 11: it belongs to the account and comes back with it). The clean points, the
  * stories and the sums are not in it: the phone computes them again from the raw lines.
  */
@@ -88,6 +95,9 @@ object SkiinFile {
         if (m.avatar != null) {
             append("avatar=").append(m.avatar.encode()).append('\n')
             append("avatar_t=").append(m.avatarMs.coerceAtLeast(0L)).append('\n')
+        }
+        for (h in Hotels.merge(emptyList(), m.hotels)) {
+            Hotels.value(h)?.let { append(Hotels.KEY).append('=').append(it).append('\n') }
         }
         for (d in m.days.sortedBy { it.date }) {
             append("day=").append(d.date).append(',').append(d.site.replace(',', ' ').replace('\n', ' ')).append(',').append(d.recordedMs).append('\n')
@@ -119,7 +129,9 @@ object SkiinFile {
         // days are what the file is for. A value it does not know becomes its row's default (Avatar.decode).
         val avatar = Avatar.decode(one("avatar"))
         val avatarMs = if (avatar == null) 0L else one("avatar_t")?.toLongOrNull()?.coerceAtLeast(0L) ?: 0L
-        return Manifest(version, created, one("app") ?: "", one("rules")?.toIntOrNull() ?: 0, days, avatar, avatarMs)
+        // A hotel line this reader cannot read is skipped like a key it does not know, never a broken file.
+        val hotels = Hotels.merge(emptyList(), kv.filter { it.first == Hotels.KEY }.mapNotNull { Hotels.parse(it.second) })
+        return Manifest(version, created, one("app") ?: "", one("rules")?.toIntOrNull() ?: 0, days, avatar, avatarMs, hotels)
     }
 
     /**

@@ -130,10 +130,19 @@ fun AppShell(state: ShellState, prefs: Prefs) {
     }
     holder.SaveableStateProvider(key) {
         when (val dest = state.top) {
-            null, Dest.Welcome -> WelcomeScreen(onNext = {
-                if (prefs.onboardStep < 2) prefs.onboardStep = 2
-                state.go(Dest.Privacy)
-            })
+            null, Dest.Welcome -> WelcomeScreen(
+                // spec 11: "יש לי כבר חשבון" opens "העברה מטלפון ישן"; the privacy screen is confirmed first
+                onHaveAccount = {
+                    app.skiin.onboard.HaveAccount.linkTapped()
+                    if (prefs.onboardStep < 2) prefs.onboardStep = 2
+                    state.go(Dest.Privacy)
+                },
+                onNext = {
+                    app.skiin.onboard.HaveAccount.nextTapped()
+                    if (prefs.onboardStep < 2) prefs.onboardStep = 2
+                    state.go(Dest.Privacy)
+                },
+            )
             Dest.Privacy -> PrivacyScreen(
                 firstRun = true,
                 onBack = { state.back() },
@@ -143,7 +152,10 @@ fun AppShell(state: ShellState, prefs: Prefs) {
                         prefs.privacyTermsVersion = Rules.TERMS_VERSION
                     }
                     if (prefs.onboardStep < 3) prefs.onboardStep = 3
-                    state.go(Dest.Permissions)
+                    when (app.skiin.onboard.HaveAccount.afterConsent(app.skiin.onboard.HaveAccount.asked, prefs.privacyAcceptedMs > 0)) {
+                        app.skiin.onboard.FirstRunNext.MOVE_IN -> state.go(Dest.MoveIn())
+                        app.skiin.onboard.FirstRunNext.PERMISSIONS -> state.go(Dest.Permissions)
+                    }
                 },
                 onTerms = { state.go(Dest.Terms) },
             )
@@ -170,6 +182,8 @@ fun AppShell(state: ShellState, prefs: Prefs) {
             Dest.PermissionsAgain -> PermissionsRoute(prefs, firstRun = false, onBack = { state.back() }, onDone = { state.back() })
             Dest.DevRecord -> DevFrame(stringResource(R.string.rec_title), { state.back() }) { RecordScreen() }
             Dest.DevMap -> DevFrame(stringResource(R.string.tab_map), { state.back() }) { MountainMapRoute(state) }
+            is Dest.SiteMap -> DevFrame(stringResource(R.string.tab_map), { state.back() }) { SiteMapRoute(state, dest.site) }
+            is Dest.MapPick -> DevFrame(stringResource(R.string.w7_pick_title), { state.back() }) { MapPickRoute(state, dest.site) }
             Dest.DevDay -> DayRoute(state)
             Dest.NavPlan -> NavPlanRoute(state)
             is Dest.NavPick -> NavPickRoute(state, dest.start, dest.quick)
@@ -198,8 +212,15 @@ fun AppShell(state: ShellState, prefs: Prefs) {
             )
             is Dest.MoveIn -> app.skiin.handover.MoveInRoute(
                 onBack = { state.back() },
-                onRestore = { state.back(); state.go(Dest.Transfer(app.skiin.transfer.Flow.Restore)) },
+                // in the first run the restore screen is not opened: the days come down by themselves
+                onRestore = if (prefs.onboardDone) ({ state.back(); state.go(Dest.Transfer(app.skiin.transfer.Flow.Restore)) }) else null,
                 code = dest.code,
+                // the first run goes on after the move: the permissions, then "איפה אתה גולש בעיקר"
+                onDone = if (prefs.onboardDone) null else ({
+                    app.skiin.onboard.HaveAccount.moved()
+                    state.back()
+                    state.go(Dest.Permissions)
+                }),
             )
             Dest.AccountDelete -> app.skiin.account.AccountDeleteRoute(
                 onExport = { state.go(Dest.Transfer(app.skiin.transfer.Flow.Export)) },
@@ -212,6 +233,7 @@ fun AppShell(state: ShellState, prefs: Prefs) {
             )
             is Dest.Transfer -> app.skiin.transfer.TransferRoute(
                 dest.start, onBack = { state.back() }, onAccount = { state.go(Dest.Account) }, onFirstApp = { state.go(Dest.DevImport) },
+                onIdentify = { state.go(Dest.MoveIn()) },
             )
             is Dest.Soon -> SoonScreen(stringResource(dest.title)) { state.back() }
         }

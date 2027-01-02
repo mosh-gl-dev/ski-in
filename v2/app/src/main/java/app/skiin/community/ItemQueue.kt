@@ -87,6 +87,7 @@ object ItemQueue {
             when {
                 f.status == 0 -> {
                     keep(ctx, cid, d.site, body)
+                    app.skiin.work.WorkPlan.queue(ctx)
                     SendResult.Queued
                 }
                 f.code == "no_name" -> SendResult.NeedName

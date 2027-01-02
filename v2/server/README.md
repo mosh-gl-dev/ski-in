@@ -42,11 +42,21 @@ JSON both ways. An account call carries `Authorization: Bearer <token>`. A refus
 
 | Call | Body | Answer |
 |---|---|---|
-| `POST /v1/account` (no token) | `{lang, app}` | `{account, token}`. The token is shown once; the server keeps only its hash |
+| `POST /v1/account` (no token) | `{lang, app}` | `{account, token}`. The token is shown once; the server keeps only its hash. `429 too_many` ("נפתחו יותר מדי חשבונות חדשים מהרשת הזאת. נסה שוב מאוחר יותר") and `429 busy` ("השרת עמוס כרגע. נסה שוב בעוד כמה דקות"): the limit below |
 | `GET /v1/me` | | `{account, name, avatar, avatar_t, hidden, walkie, group: <group view> or null, removed_from}` |
 | `PUT /v1/me` | any of `{name (2-16), avatar (9 to 16 numbers 0-63), avatar_t, walkie}` | `{ok}`; the group sees the change. `avatar_t` is when the phone saved the figure (ms; never later than the server's now; without it, now): a figure older than the kept one changes nothing and the answer is `{ok, avatar, avatar_t}` of the kept one (spec 05: the later save wins). `400 bad_avatar`, `bad_name`: nothing of the call is kept |
 | `DELETE /v1/me` | | `{ok}`. The live point, the voice message, the group membership and the proposals go at once |
 | `POST /v1/push-token` | `{token, kinds}`; without `token` only `kinds` (the notification switches that are on) change and the stored address stays | `{ok}` (sending pushes is not built yet) |
+
+**The limit on new accounts** (`skiin/signup.py`; not in the spec). The app makes one account a phone, by itself,
+at its first start with reception. One network (an IPv4 address, or the /64 of an IPv6 address, as in the move
+codes) may make 600 accounts an hour and 2,000 in 24 hours: a resort's Wi-Fi or a mobile operator puts hundreds of
+real phones behind one address, and that many first starts in an hour is more than a holiday morning brings, while
+a script on one address stops at 2,000 a day. All networks together may make 10,000 an hour; above it every new
+phone gets `429 busy` until the hour is over, and the app tries again later. A refused call is not counted, so a
+block ends when its window does. Calls of an account that exists are never limited by this. The counts are in
+memory only (one small entry a network, 50,000 networks at most, gone after 24 hours and on a restart), and no
+address is written anywhere.
 
 **Dormant accounts** (spec 12, the account row; spec 10: 24 months). Once a UTC day, as a step of the minute sweep
 (`App.daily`), an account without any call for 24 calendar months that has no backup, is in no group and has no
@@ -549,7 +559,7 @@ a day goes up in parts of at most 900 KB; a new copy replaces the old one only w
 
 | Call (account) | Body | Answer |
 |---|---|---|
-| `GET /v1/me/stored` | | `{name, avatar, group, push}` (1 or 0), `{backup_days, backup_bytes, proposals, points}` (counts): "מה שמור עליי בשרת" |
+| `GET /v1/me/stored` | | `{name, avatar, group, push, terms}` (1 or 0), `{backup_days, backup_bytes, proposals, points, plans, plan_links}` (counts; `plan_links` is the plans that have a live shared page): "מה שמור עליי בשרת" |
 | `GET /v1/backup` | | `{days: [{date, site, rec_ms, bytes, parts, t}], bytes}`, oldest first, complete copies only |
 | `PUT` or `POST /v1/backup/<date>/<part>` | the part's raw bytes (`application/gzip`); headers `X-Parts` (1-64), `X-Version` (`[A-Za-z0-9._:\|-]{1,64}`, the same for every part of one copy), `X-Site` (the site key or empty, up to 64), `X-Rec-Ms` (the day's recording time) | `{ok, complete}`. `400 bad_part`, `bad_version`, `empty`, `bad_day`; `413 backup_full` (1 GB packed per account, not in the spec) |
 | `GET /v1/backup/<date>/<part>` | | the part's bytes, headers `X-Parts`, `X-Site`, `X-Rec-Ms`, `X-Version`; `404 no_day` |
@@ -562,6 +572,53 @@ a day goes up in parts of at most 900 KB; a new copy replaces the old one only w
 |---|---|---|
 | `backup_days` | `account, date, version, site, rec_ms, parts, bytes, t`: the complete copy of each day | until the user deletes it or the account |
 | `backup_parts` | `account, date, version, part, parts, site, rec_ms, data` | the parts of the complete copy and of one coming up |
+
+### The terms, the saved trip plans and the shared plan page
+
+`skiin/plans.py` (spec 12, the row "אישור תנאים"; spec 07, "תכנון טיול": "בשמירה, התוכנית עצמה לגיבוי", "עד 10
+תוכניות שמורות", "'שתף את התוכנית' יוצר קישור לדף התוכנית, לקריאה בלבד").
+
+| Call (account) | Body | Answer |
+|---|---|---|
+| `PUT /v1/me/terms` | `{version, t}`: the version of the document (`[A-Za-z0-9._-]{1,32}`) and when the user accepted it on the phone (ms; without it, or later than the server's now: now) | `{ok, version, t, accepted}` as the GET. A version sent again keeps its first time. `400 bad_version`, `bad_time` |
+| `GET /v1/me/terms` | | `{version, t, accepted: [{version, t}]}`: the last acceptance (both null when there is none) and every version accepted, the last first (20 at most, not in the spec) |
+| `PUT /v1/me/plans/<id>` | the plan: a JSON object, at most 32,768 bytes and 8 levels deep (not in the spec). `<id>` is the phone's key of the plan (`[A-Za-z0-9_-]{1,64}`; the app's is `<site>_<first day>`) | `{ok, id, t}`. The same id again replaces the plan. `409 plans_full` at an eleventh plan ("אפשר לשמור עד 10 תוכניות. מחק תוכנית ונסה שוב"); `413 plan_too_big` ("התוכנית גדולה מדי לשמירה"); `400 bad_plan` (not a JSON object, too deep, `NaN`, half a character) |
+| `GET /v1/me/plans` | | `{plans: [{id, t, plan, share}], max: 10}`, the last saved first; `share` is the link of the plan's page or null |
+| `GET /v1/me/plans/<id>` | | `{id, t, plan, share}`; `404 no_plan` |
+| `DELETE /v1/me/plans/<id>` | | `{ok}`; its shared page goes with it |
+| `POST /v1/me/plans/<id>/share` | | `{ok, link, path: "/p/<link>", t, expires}`. `link` is 22 characters (128 random bits); the page's address is the server's address and `path`. A plan that is shared already gets the same link. `404 no_plan` |
+| `DELETE /v1/me/plans/<id>/share` | | `{ok}`: the page is removed at once; sharing again makes a new link |
+
+`GET /p/<link>` (no token, a browser): the plan's page, Hebrew, right to left, read only; `404` with the page "הדף
+הוסר" for a link that was ended, is older than 12 months (spec 12) or never was. The page is one HTML file with its
+own style and nothing else: no script, picture, form or link, under a `Content-Security-Policy` of `default-src
+'none'`. It is not cached (`no-store`) and not for search engines (`X-Robots-Tag: noindex` and the same in the page).
+It shows the plan as it is kept now, so a plan saved again is what its link shows.
+
+The server does not read a plan when it is saved. The page reads these fields only, each checked for its kind and
+escaped, and shows nothing else of the plan and nothing of the account (no name, id or time):
+
+| Field of the plan | On the page |
+|---|---|
+| `site` | the site id; the name is the server's catalogue's. `site_name` is shown when the id is not in the catalogue |
+| `country` | beside the name |
+| `from`, `to` | `YYYY-MM-DD`, shown as `DD.MM.YYYY` |
+| `days`, `adults`, `children` | whole numbers: "ימי גלישה", "מבוגרים", "ילדים" |
+| `level` | `beginner`, `intermediate`, `advanced` (`Level.key` in `core/planner/Trip.kt`) |
+| `cards: [{date, morning, lunch, afternoon}]` | a card a day, 21 at most: the names of the areas and of the restaurant (80 characters each). A missing area is "כל ההר", a missing lunch "עוד אין המלצה מגולשים" |
+| `gear: {shop, price}` | the shop's name and its price a day |
+| `budget: {pass, rent, food, total, partial, currency}` | whole numbers; a missing row is "אין מחיר עדיין"; `total` with "(חלקי)" when `partial` is true; `currency` up to 8 characters |
+
+- Everything is kept by the account: a move to another phone keeps the terms, the plans and the links, and
+  `DELETE /v1/me` and the dormant pass delete them (a step of `Store.delete_account`). They do not keep a dormant
+  account: spec 12 lists what does. A write for an account that is gone is refused (401) in its own transaction.
+- A link is never in the log: the log line of the page is `anon /p`.
+
+| Table | What | Kept |
+|---|---|---|
+| `terms` | `account, version, t, recv`: a row a version the account accepted; `t` by the phone, `recv` by the server | until the account is deleted (spec 12) |
+| `plans` | `account, id, body, t`: the plan as JSON text | until the user deletes it or the account; 10 an account |
+| `plan_links` | `link, account, plan, t`: one live link a plan | until sharing stops, the plan or the account is deleted, or 12 months (spec 12) |
 
 ### Moving the account to another phone
 
@@ -633,6 +690,6 @@ not "תקין" and the server's own budget of calls out is used up, `note` says 
 
 ## Not built yet
 
-Sending pushes (FCM), the Play Integrity check of the daily token, pinning the token key on the phone, photos of sites, the other lines of the admin's health panel and its 24-hour graphs (only the weather line exists), building and saving plans on the server, the
-partner programme (published changes leave `todo` rows), the recovery phone number (an SMS code; transfer codes exist), share pages, leaderboards, the group summary, the
+Sending pushes (FCM), the Play Integrity check of the daily token, pinning the token key on the phone, photos of sites, the other lines of the admin's health panel and its 24-hour graphs (only the weather line exists), building plans on the server (the phone builds them; saving and the shared page exist), the
+partner programme (published changes leave `todo` rows), the recovery phone number (an SMS code; transfer codes exist), share pages of a holiday (the plan's page exists), leaderboards, the group summary, the
 "דיווח בטקסט" queue item (no text-report call exists yet).

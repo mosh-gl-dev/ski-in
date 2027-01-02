@@ -37,7 +37,8 @@ object GroupLine {
         closing?.cancel()
         closing = null
         Walkie.attach(app)                                       // the walkie follows the same state
-        if (job == null) job = scope.launch { GroupRepo.listen(app) }
+        // a line that ended by itself (the account moved to another phone) is opened again by the next holder
+        if (job?.isActive != true) job = scope.launch { GroupRepo.listen(app) }
     }
 
     @Synchronized

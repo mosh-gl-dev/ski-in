@@ -230,7 +230,7 @@ class MoveInActions(
  * לטלפון הזה" and "בטל", then the way on to "שחזור מגיבוי". [code] holds digits only.
  */
 @Composable
-fun MoveInScreen(step: MoveInStep, code: String, act: MoveInActions) {
+fun MoveInScreen(step: MoveInStep, code: String, act: MoveInActions, restoreLine: (@Composable () -> Unit)? = null) {
     var lost by rememberSaveable { mutableStateOf(false) }
     // The window is drawn edge to edge and the page's frame does not know the keyboard: without this the pinned
     // "המשך" and "הטלפון הישן לא אצלי" stood behind the number keyboard. The frame ends where the keyboard begins,
@@ -239,7 +239,7 @@ fun MoveInScreen(step: MoveInStep, code: String, act: MoveInActions) {
     val bars = LocalBars.current
     Box(Modifier.fillMaxSize().background(Ink.Bg).imePadding()) {
         CompositionLocalProvider(LocalBars provides if (keyboardUp) bars.copy(bottom = 0.dp) else bars) {
-            MoveInPage(step, code, act, onLost = { lost = true }, pinnedBottom = if (keyboardUp) 10.dp else 24.dp)
+            MoveInPage(step, code, act, onLost = { lost = true }, pinnedBottom = if (keyboardUp) 10.dp else 24.dp, restoreLine = restoreLine)
         }
     }
     if (lost) {
@@ -251,7 +251,9 @@ fun MoveInScreen(step: MoveInStep, code: String, act: MoveInActions) {
 }
 
 @Composable
-private fun MoveInPage(step: MoveInStep, code: String, act: MoveInActions, onLost: () -> Unit, pinnedBottom: Dp) {
+private fun MoveInPage(
+    step: MoveInStep, code: String, act: MoveInActions, onLost: () -> Unit, pinnedBottom: Dp, restoreLine: (@Composable () -> Unit)? = null,
+) {
     Page(
         gap = 16.dp,
         pinnedBottom = pinnedBottom,
@@ -328,7 +330,9 @@ private fun MoveInPage(step: MoveInStep, code: String, act: MoveInActions, onLos
                     Txt(stringResource(R.string.mv_done_text), 14.5f, color = Ink.Dim, line = 21f)
                     if (step.days > 0) {
                         Txt(pluralStringResource(R.plurals.mv_days, step.days, step.days), 14.5f, weight = 700, line = 21f)
-                        if (act.restore == null) Txt(stringResource(R.string.mv_done_restore_hint), 13f, color = Ink.Dim, line = 19f)
+                        // the progress of the restore that the move started; without it, where the days are brought down
+                        if (restoreLine != null) restoreLine()
+                        else if (act.restore == null) Txt(stringResource(R.string.mv_done_restore_hint), 13f, color = Ink.Dim, line = 19f)
                     }
                 }
             }

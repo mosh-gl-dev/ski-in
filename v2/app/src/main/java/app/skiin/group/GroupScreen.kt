@@ -92,6 +92,8 @@ fun GroupScreen(
     resumed: () -> Unit = {},
 ) {
     var ask by remember { mutableStateOf(Ask.None) }
+    // on a phone whose account moved to another phone, a group starts with "התחל חשבון חדש בטלפון הזה" (spec 11)
+    val account = rememberStartNewGate()
     LaunchedEffect(resume) {
         // only the two questions of someone without a group; anything else is not this screen's to go on with
         val next = when (resume) {
@@ -131,8 +133,8 @@ fun GroupScreen(
         when {
             !ui.loaded && ui.offline -> TextLink(stringResource(R.string.grp_retry), act.retry)
             !ui.loaded -> Skeleton()
-            g == null -> NoGroup(busy, onCreate = { act.needName(NameFor.CreateGroup) { ask = Ask.Create } },
-                onCode = { act.needName(NameFor.JoinGroup) { ask = Ask.Code } })
+            g == null -> NoGroup(busy, onCreate = { account.go { act.needName(NameFor.CreateGroup) { ask = Ask.Create } } },
+                onCode = { account.go { act.needName(NameFor.JoinGroup) { ask = Ask.Code } } })
             else -> InGroup(ui, g, me, nowMs, hidden, act, walkie)
         }
     }

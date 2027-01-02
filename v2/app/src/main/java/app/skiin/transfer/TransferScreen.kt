@@ -118,6 +118,8 @@ fun TransferScreen(t: TransferState, b: BackupFacts, act: TransferActions, expor
                 DialogText(stringResource(R.string.tr_cell_sync, ask.mb.toInt()))
             }
         }
+        // the route leaves for the identification of the account; nothing is asked on this screen
+        Ask.Identify -> {}
         null -> {}
     }
 }

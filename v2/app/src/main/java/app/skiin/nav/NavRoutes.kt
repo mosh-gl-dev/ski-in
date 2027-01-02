@@ -132,11 +132,11 @@ fun NavPlanRoute(state: ShellState) {
                     nav.show(open)
                     // back to the map this screen was opened from; from "עוד" the map is opened in its place
                     state.back()
-                    if (state.top != Dest.DevMap) state.go(Dest.DevMap)
+                    if (state.top != Dest.DevMap && state.top !is Dest.SiteMap) state.go(Dest.DevMap)
                 }
             },
             quick = { q ->
-                val hotel = site?.target(prefs.navHotel)?.takeIf { it.onMap }
+                val hotel = site?.let { s -> s.target(app.skiin.transfer.HotelPoints.of(context, s.doc.site).ifEmpty { prefs.navHotel }) }?.takeIf { it.onMap }
                 // "למלון" leads to the marked hotel; a second tap on it opens the list to mark another
                 if (q == Quick.HOTEL && hotel != null && nav.quick != Quick.HOTEL) nav.pickTo(hotel, Quick.HOTEL)
                 else state.go(Dest.NavPick(start = false, quick = q))
@@ -213,7 +213,7 @@ fun NavPickRoute(state: ShellState, start: Boolean, quick: Quick? = null) {
         lines = lines,
         onBack = { state.back() },
         onPick = {
-            if (quick == Quick.HOTEL) Prefs(context).navHotel = it.id
+            if (quick == Quick.HOTEL) { val s = site; if (s != null) app.skiin.transfer.HotelPoints.mark(context, s.doc.site, it.id) else Prefs(context).navHotel = it.id }
             nav.pickTo(it, quick)
             state.back()
         },

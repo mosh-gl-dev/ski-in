@@ -78,6 +78,8 @@ object LiveSender {
                     Api.call(ctx, "POST", "/v1/hide", JSONObject().put("on", false))   // the phone's switch is the truth
                 }
                 Api.OFFLINE, "outside_site", "old_point" -> {}
+                // the account moved to another phone: this phone is in no group any more, and nothing is sent again
+                Api.MOVED -> Prefs(ctx).groupId = ""
                 else -> Log.w("SkiIn", "live: ${f.message}")
             }
         }

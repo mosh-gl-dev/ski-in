@@ -10,5 +10,7 @@ class SkiInApp : Application() {
         runCatching { app.skiin.settings.NoteSync.resend(this) }
         // a map download the closing of the app cut goes on in any process of the app, also one started by the boot
         runCatching { app.skiin.packs.PackDownloads.resumeSaved(this) }
+        // the background jobs: the daily backup, the queue of added items, a map download that was cut
+        runCatching { app.skiin.work.WorkPlan.schedule(this) }
     }
 }

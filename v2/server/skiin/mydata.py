@@ -30,6 +30,8 @@ CREATE TABLE IF NOT EXISTS backup_parts(
 class MyData:
     def __init__(self, store):
         self.st = store
+        # more of what is kept for an account, by other modules: (account) -> {kind: count} (skiin/plans.py)
+        self.stored_more = []
         with store.lock:
             store.db.executescript(SCHEMA)
 
@@ -51,7 +53,7 @@ class MyData:
         q, one = self.st.q, self.st.one
         a = one('SELECT name, avatar, push FROM accounts WHERE id=?', aid)
         days = one('SELECT COUNT(*), COALESCE(SUM(bytes), 0) FROM backup_days WHERE account=?', aid)
-        return {
+        out = {
             'name': 1 if a and a[0] else 0,
             'avatar': 1 if a and a[1] else 0,
             'group': 1 if self.st.group_of(aid) else 0,
@@ -61,6 +63,9 @@ class MyData:
             'points': q('SELECT COUNT(*) FROM partner_points WHERE account=?', aid)[0][0],
             'push': 1 if a and a[2] else 0,
         }
+        for more in self.stored_more:
+            out.update(more(aid))
+        return out
 
     def h_stored(self, rq):
         return 200, self.stored(rq.aid)

@@ -49,6 +49,11 @@ object AboutRules {
         // the cities and the airports of assets/places/places.bin (the travel of a holiday)
         Licence("GeoNames", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"),
         Licence("OurAirports", "Public Domain", "https://ourairports.com/data/"),
+        // the ground heights of every map (assets/maps/*.heights.json and the map packs); SRTM where the DEM has none
+        Licence("Copernicus DEM GLO-30", "© DLR e.V. 2010-2014, © Airbus Defence and Space GmbH 2014-2018", "https://spacedata.copernicus.eu/collections/copernicus-digital-elevation-model"),
+        Licence("SRTM (NASA)", "Public Domain", "https://www.earthdata.nasa.gov/data/instruments/srtm"),
+        // the land of the globe (assets/globe/globe.webp, v2/tools/build_globe.py)
+        Licence("Natural Earth", "Public Domain", "https://www.naturalearthdata.com/about/terms-of-use/"),
         Licence("Kotlin, kotlinx.coroutines", "Apache License 2.0", "https://www.apache.org/licenses/LICENSE-2.0"),
         Licence("Android Jetpack (Compose, Room, AndroidX)", "Apache License 2.0", "https://www.apache.org/licenses/LICENSE-2.0"),
         Licence("Heebo", "SIL Open Font License 1.1", "https://openfontlicense.org/"),
@@ -89,6 +94,8 @@ fun AboutScreen(onBack: () -> Unit, onLicences: () -> Unit) {
         Txt(stringResource(R.string.about_weather_credit), 12.5f, Modifier.padding(horizontal = 4.dp), color = Ink.Dim, line = 18f)
         // CC BY 4.0 asks for the source, the licence and a word that the data was changed
         Txt(stringResource(R.string.about_places_credit), 12.5f, Modifier.padding(horizontal = 4.dp), color = Ink.Dim, line = 18f)
+        // the Copernicus DEM licence asks for its notice wherever the heights are used
+        Txt(stringResource(R.string.w7_about_ground_credit), 12.5f, Modifier.padding(horizontal = 4.dp), color = Ink.Dim, line = 18f)
     }
 }
 

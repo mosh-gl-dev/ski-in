@@ -139,10 +139,11 @@ fun MoveOutRoute(onBack: () -> Unit) {
  * "העברה מטלפון ישן" with the server behind it. Where the flow stands is kept by [MoveInFlow], not here, so the
  * screen built again (the phone turned) shows the same step and asks the server nothing. [code]: digits that came
  * with the link of the QR; the account they are of is asked for once, when the screen is opened. [onRestore] opens
- * "שחזור מגיבוי" after the move; null when the caller cannot. [onBack] also closes the screen after the move.
+ * "שחזור מגיבוי" after the move; null when the caller cannot. [onBack] also closes the screen after the move,
+ * unless [onDone] is given: then that closes it once the account is here (the first run goes on from there).
  */
 @Composable
-fun MoveInRoute(onBack: () -> Unit, onRestore: (() -> Unit)? = null, code: String? = null) {
+fun MoveInRoute(onBack: () -> Unit, onRestore: (() -> Unit)? = null, code: String? = null, onDone: (() -> Unit)? = null) {
     val ctx = LocalContext.current.applicationContext
     val step by MoveInFlow.step.collectAsStateWithLifecycle()
     val typed by MoveInFlow.typed.collectAsStateWithLifecycle()
@@ -155,8 +156,9 @@ fun MoveInRoute(onBack: () -> Unit, onRestore: (() -> Unit)? = null, code: Strin
         }
     }
     val close: () -> Unit = {
+        val moved = MoveInFlow.step.value is MoveInStep.Done
         MoveInFlow.leave()
-        onBack()
+        if (moved && onDone != null) onDone() else onBack()
     }
     // back: from the confirmation to the code; nothing while the server is asked or the account moves
     val back: () -> Unit = {
@@ -184,6 +186,8 @@ fun MoveInRoute(onBack: () -> Unit, onRestore: (() -> Unit)? = null, code: Strin
             },
             close = close,
         ),
+        // the ski days started to come down with the move: how far they are
+        restoreLine = { app.skiin.transfer.RestoreLine() },
     )
 }
 

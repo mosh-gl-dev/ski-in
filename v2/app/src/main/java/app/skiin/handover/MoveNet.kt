@@ -21,6 +21,7 @@ import app.skiin.group.GroupRepo
 import app.skiin.net.Api
 import app.skiin.net.ints
 import app.skiin.settings.NoteSync
+import app.skiin.transfer.TransferModel
 import app.skiin.transfer.TransferPrefs
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -309,6 +310,9 @@ object MoveIn {
         }
         settleLocal(app, account, c.days)
         PendingClaim.clear(app, c)
+        // spec 11: "ימי הגלישה יורדים ברקע עם מד התקדמות, ב-Wi-Fi כברירת מחדל"; started here, so it goes on whatever
+        // screen shows, and the account counts as identified for "שחזור מגיבוי"
+        runCatching { TransferModel.afterMove(app, account) }
         runCatching { AccountData.retry(app) }
         settleNet(app)
         return c.days

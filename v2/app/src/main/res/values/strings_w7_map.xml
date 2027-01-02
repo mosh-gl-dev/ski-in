@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "מפת ההר" in "בחירת נקודה" mode (spec 10, rule 12), opened from "איפה על ההר" of "הוספת מידע" (spec 07). -->
+<resources>
+    <!-- the title of the screen -->
+    <string name="w7_pick_title">איפה על ההר</string>
+    <!-- under the name of the site: how the point is chosen -->
+    <string name="w7_pick_hint">הזז את המפה עד שהצלב על המקום</string>
+    <string name="w7_pick_choose">בחר נקודה זו</string>
+    <string name="w7_pick_cancel">בטל</string>
+    <!-- the cross is more than 2 km outside the site: the point cannot be chosen -->
+    <string name="w7_pick_outside">הנקודה מחוץ לשטח האתר. הזז את המפה חזרה אל האתר</string>
+    <!-- in place of the nearest name, on a map that names nothing -->
+    <string name="w7_pick_no_name">נקודה במפה</string>
+    <!-- the map of the site is no longer on the phone -->
+    <string name="w7_pick_no_map">המפה של האתר לא במכשיר. אי אפשר לבחור נקודה</string>
+</resources>

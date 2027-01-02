@@ -193,7 +193,9 @@ object GroupRepo {
 
     /**
      * Keeps the event line open while the calling screen lives: the whole picture first, then every change.
-     * Without signal it marks the state offline and tries again after 2, 4, 8 ... 30 seconds.
+     * Without signal it marks the state offline and tries again after 2, 4, 8 ... 30 seconds. On a phone whose
+     * account moved to another phone it ends: every call fails there at once, and only the person starts an account
+     * again (whoever does calls [GroupLine.restart]). The screen then shows "no group", with its two buttons.
      */
     suspend fun listen(ctx: Context) {
         warm(ctx)
@@ -230,7 +232,17 @@ object GroupRepo {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                if (e !is Api.Fail || e.status == 0) flow.update { it.copy(offline = true, loaded = true) }
+                val f = e as? Api.Fail
+                when (ParkedRules.afterFail(f?.status, f?.code)) {
+                    LineStep.STOP -> {
+                        // not through [since]: the call that learned of the move has reset the state meanwhile, and
+                        // nothing of the account that moved is written here
+                        flow.update { it.copy(loaded = true, offline = false, group = null, points = emptyMap()) }
+                        return
+                    }
+                    LineStep.RETRY_OFFLINE -> flow.update { it.copy(offline = true, loaded = true) }
+                    LineStep.RETRY -> Unit
+                }
                 delay(wait)
                 wait = (wait * 2).coerceAtMost(30_000L)
             }

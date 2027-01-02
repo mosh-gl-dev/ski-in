@@ -246,6 +246,7 @@ fun HolidaysRoute(state: ShellState, tabs: @Composable () -> Unit) {
             play = { state.go(Dest.Soon(R.string.hs_play_on_map)) },
             permissions = { state.go(Dest.PermissionsAgain) },
             retry = { store.refresh() },
+            restore = { state.go(Dest.Transfer(app.skiin.transfer.Flow.Restore)) },
         ),
         tabs,
     )

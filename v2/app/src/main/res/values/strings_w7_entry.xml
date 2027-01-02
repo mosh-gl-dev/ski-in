@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The ways into the account (spec 11, "החשבון שלי" and "ייצוא, ייבוא, גיבוי ושחזור"; spec 10, rule 4): the link
+     of the first run, the restore after a move, and a phone whose account moved away. The spec's own wordings are
+     marked; the rest are ours. -->
+<resources>
+    <!-- spec 11: the link on "מה האפליקציה עושה" -->
+    <string name="w7_have_account">יש לי כבר חשבון</string>
+
+    <!-- after a move: the ski days come down by themselves. %1$d: the day now; %2$d: all of them -->
+    <string name="w7_restore_coming">ימי הגלישה יורדים ברקע: יום %1$d מתוך %2$d</string>
+    <string name="w7_restore_waits">ימי הגלישה יירדו כשהטלפון יתחבר ל-Wi-Fi</string>
+    <!-- %1$d: the size in MB -->
+    <string name="w7_restore_cell">הורד עכשיו בסלולר, &#x2066;%1$d MB&#x2069;</string>
+
+    <!-- a phone whose account moved to another phone: before a group or a backup -->
+    <string name="w7_parked_why">החשבון של הטלפון הזה עבר לטלפון אחר. כדי להמשיך צריך חשבון בטלפון הזה.</string>
+    <!-- sync or backup on such a phone -->
+    <string name="w7_tr_moved">החשבון עבר לטלפון אחר. אפשר להתחיל חשבון חדש במסך החשבון שלי</string>
+</resources>

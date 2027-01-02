@@ -1,5 +1,6 @@
 package app.skiin.transfer
 
+import app.skiin.work.WorkPlan
 import android.content.Context
 import app.skiin.core.transfer.DeletedDays
 import app.skiin.net.Api
@@ -39,6 +40,7 @@ object DayDelete {
         // between. On a phone without an account there is no backup, and nothing is kept.
         val remember = DeletedDays.remembered(Api.account(app) != null)
         if (remember) prefs.addDeleted(dates)
+        if (remember) WorkPlan.backup(app)   // the deletion reaches the backup also with the app closed
         val gone = ArrayList<LocalDate>()
         val left = ArrayList<LocalDate>()
         for (date in dates) {

@@ -212,10 +212,7 @@ fun GlobeRoute(state: ShellState) {
         ),
         GlobeActions(
             back = { state.back() },
-            openMap = {
-                MapSite.open(it)
-                state.go(Dest.DevMap)
-            },
+            openMap = { state.go(Dest.SiteMap(it)) },
             download = ask::site,
             packs = { state.go(Dest.Packs) },
             openTrip = { state.go(Dest.Trip(it)) },

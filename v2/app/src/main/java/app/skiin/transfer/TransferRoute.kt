@@ -22,9 +22,13 @@ import java.time.LocalDate
  * "ייצוא, ייבוא, גיבוי ושחזור" with the flows behind it. [start] is the settings row the user came from: that flow
  * begins at once, once (export opens its privacy warning, import the file picker). The export file is saved where the
  * user picks in Android's save dialog (the Storage Access Framework); the app never sends it anywhere by itself.
+ * [onIdentify] opens "העברה מטלפון ישן" when "שחזור מגיבוי" finds that the account on the phone is new and has no
+ * backup (spec 10, rule 4); without it "החשבון שלי" opens, where that row is.
  */
 @Composable
-fun TransferRoute(start: Flow?, onBack: () -> Unit, onAccount: () -> Unit, onFirstApp: () -> Unit) {
+fun TransferRoute(
+    start: Flow?, onBack: () -> Unit, onAccount: () -> Unit, onFirstApp: () -> Unit, onIdentify: (() -> Unit)? = null,
+) {
     val ctx = LocalContext.current
     val t by TransferModel.state.collectAsStateWithLifecycle()
     val autoBackup = remember { Prefs(ctx).autoBackup }
@@ -37,6 +41,14 @@ fun TransferRoute(start: Flow?, onBack: () -> Unit, onAccount: () -> Unit, onFir
         // not looked at, and that is said instead of leaving the user waiting for a question that never comes
         if (uri != null && !TransferModel.pickedForImport(ctx, uri)) {
             Toast.makeText(ctx, R.string.tr_import_busy, Toast.LENGTH_LONG).show()
+        }
+    }
+    val identify = t.ask == Ask.Identify
+    LaunchedEffect(identify) {
+        if (identify) {
+            // answered by leaving: back here, the screen does not send the person away a second time by itself
+            TransferModel.dismiss()
+            (onIdentify ?: onAccount)()
         }
     }
     var started by rememberSaveable { mutableStateOf(false) }

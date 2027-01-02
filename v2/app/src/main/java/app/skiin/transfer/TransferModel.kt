@@ -1,5 +1,6 @@
 package app.skiin.transfer
 
+import app.skiin.work.WorkPlan
 import android.content.Context
 import android.net.Uri
 import android.os.CancellationSignal
@@ -19,6 +20,8 @@ import app.skiin.core.transfer.BoundedRead
 import app.skiin.core.transfer.DayMerge
 import app.skiin.core.transfer.DeletedDays
 import app.skiin.core.transfer.ExportDay
+import app.skiin.core.transfer.HotelPoint
+import app.skiin.core.transfer.Hotels
 import app.skiin.core.transfer.Manifest
 import app.skiin.core.transfer.Merge
 import app.skiin.core.transfer.MergeCount
@@ -30,6 +33,7 @@ import app.skiin.core.transfer.TransferError
 import app.skiin.core.transfer.TransferRules
 import app.skiin.net.Api
 import app.skiin.packs.PackNets
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -56,6 +60,11 @@ sealed interface Ask {
     data class Restore(val days: Int, val holidays: Int) : Ask
     /** The size in MB before moving it on mobile data: "להוריד בסלולר?" (restore) or above 5 MB (sync, backup). */
     data class Cellular(val flow: Flow, val mb: Long) : Ask
+    /**
+     * "שחזור מגיבוי" on a phone whose account is new and has no backup, or that holds no account: the identification
+     * of the earlier account opens ("העברה מטלפון ישן"), and nothing is brought down (spec 10, rule 4).
+     */
+    data object Identify : Ask
 }
 
 /** What the screen says when a flow ended. */
@@ -121,6 +130,12 @@ object TransferModel {
             try {
                 work()
             } catch (e: Api.Fail) {
+                if (RestoreRules.movedAway(e.status, e.code)) {
+                    // the account of this phone moved to another phone: a restore leads to the identification, and
+                    // the rest say why nothing went instead of "נכשל"
+                    if (f == Flow.Restore) end(null, Ask.Identify) else end(Note.Say(R.string.w7_tr_moved))
+                    return@launch
+                }
                 val text = if (e.status == 0) (if (f == Flow.Sync) R.string.tr_no_signal_sync else R.string.tr_no_signal) else R.string.tr_failed
                 end(Note.Say(text))
             } catch (e: Exception) {
@@ -161,6 +176,8 @@ object TransferModel {
         val m = Manifest(
             TransferRules.FORMAT_VERSION, LocalDate.now(), BuildConfig.VERSION_NAME, Rules.DAY_RULES_VERSION, list,
             figure, if (figure == null) 0L else prefs.myAvatarMs,
+            // the hotel of each holiday, one a site (spec 11: "ונקודת המלון של כל חופשה")
+            hotels = HotelPoints.all(app),
         )
         try {
             val out = app.contentResolver.openOutputStream(uri, "wt") ?: throw IOException("no stream")
@@ -262,6 +279,8 @@ object TransferModel {
             // the file broke inside a day: that day was dropped, the ones before it stay
         }
         if (!stopped) takeFigure(app, head)
+        // the hotels of the file: for each site the later marking stays, and nothing is taken away
+        if (!stopped) head?.let { HotelPoints.take(app, it.hotels) }
         reread(days, Note.Result(Flow.Import, count))
     }
 
@@ -299,8 +318,14 @@ object TransferModel {
     /** "שחזור מגיבוי": what the backup holds that the phone lacks. */
     fun checkRestore(ctx: Context) = run(Flow.Restore) {
         val app = ctx.applicationContext
+        // a phone that holds no account has no backup to look at, and no account is made for the question
+        if (RestoreRules.before(Api.parked(app), Api.account(app) != null) == RestoreStart.IDENTIFY) return@run end(null, Ask.Identify)
         val days = PhoneDays(app)
-        val missing = missing(app, days)
+        val listed = BackupNet.list(app)
+        // spec 11: "כשהחשבון שבטלפון חדש ואין לו גיבוי: פותחת את זיהוי החשבון הקודם"
+        val identified = RestoreRules.identified(TransferPrefs(app).movedIn, Api.account(app))
+        if (RestoreRules.afterList(identified, listed.size) == RestoreStart.IDENTIFY) return@run end(null, Ask.Identify)
+        val missing = missing(app, days, listed)
         if (missing.isEmpty()) return@run end(Note.Say(R.string.tr_restore_none))
         end(null, Ask.Restore(missing.size, TransferCount.holidays(missing.map { it.first.day })))
     }
@@ -319,9 +344,55 @@ object TransferModel {
         go()
     }
 
-    private suspend fun missing(ctx: Context, days: PhoneDays): List<Pair<BackedDay, Merge>> {
+    /**
+     * The account [account] came to this phone by a move between phones (app.skiin.handover): it is the identified
+     * one from now on, and its ski days start to come down by themselves (spec 11, "החשבון שלי": "ימי הגלישה יורדים
+     * ברקע עם מד התקדמות, ב-Wi-Fi כברירת מחדל"). On mobile data the question of the restore is put, with the size;
+     * answered "חכה ל-Wi-Fi", or with no answer, the days come down at the next opening of the app on Wi-Fi.
+     */
+    fun afterMove(ctx: Context, account: String) {
+        val app = ctx.applicationContext
+        TransferPrefs(app).apply {
+            movedIn = account
+            restoreDue = true
+        }
+        autoRestore(app, asks = true)
+    }
+
+    /**
+     * The restore that follows a move, when one is still due for the account on the phone. [asks]: on mobile data
+     * the question is put; without it the restore waits. False when nothing was started. A failure says nothing
+     * and leaves the restore due: nobody asked for it just now.
+     */
+    private fun autoRestore(app: Context, asks: Boolean): Boolean {
+        val prefs = TransferPrefs(app)
+        if (!prefs.restoreDue || !RestoreRules.identified(prefs.movedIn, Api.account(app))) return false
+        return start(Flow.Restore) {
+            try {
+                val days = PhoneDays(app)
+                val missing = missing(app, days)
+                when (RestoreRules.auto(due = true, missing = missing.size, wifi = PackNets.now(app) == PackNet.Wifi, asks = asks)) {
+                    AutoRestore.NOTHING, AutoRestore.WAIT -> end(null)
+                    AutoRestore.OVER -> {
+                        prefs.restoreDue = false
+                        end(null)
+                    }
+                    AutoRestore.DOWNLOAD -> download(app, days, missing, Flow.Restore, same = 0)
+                    AutoRestore.ASK -> {
+                        pending = { download(app, days, missing, Flow.Restore, same = 0) }
+                        end(null, Ask.Cellular(Flow.Restore, TransferCount.mb(missing.sumOf { it.first.bytes })))
+                    }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                end(null)
+            }
+        }
+    }
+
+    private suspend fun missing(ctx: Context, days: PhoneDays, listed: List<BackedDay> = BackupNet.list(ctx)): List<Pair<BackedDay, Merge>> {
         // a day deleted here that is still in the backup is not offered: "אינם חוזרים בשחזור" (spec 10, rule 13)
-        val listed = BackupNet.list(ctx)
         val back = DeletedDays.offered(listed.map { it.day }, TransferPrefs(ctx).deleted).map { it.date }.toSet()
         val server = listed.filter { it.day.date in back }
         val local = days.all().associateBy { it.date }
@@ -333,20 +404,26 @@ object TransferModel {
         val local = days.all().associateBy { it.date }
         val prefs = TransferPrefs(ctx)
         var count = MergeCount(kept = same)
+        // the hotel lines of the days that come down (Hotels: the first line of a day's copy), each with its day
+        val hotels = ArrayList<Pair<ExportDay, HotelPoint>>()
         list.forEachIndexed { i, (b, _) ->
             if (stopped) return@forEachIndexed
             progress(i, list.size)
-            val lines = BackupNet.get(ctx, b.day.date)
+            val lines = BackupNet.get(ctx, b.day.date)?.let { raw -> Hotels.tap(lines = raw, onHotel = { h -> hotels.add(b.day to h) }) }
             val m = if (lines == null) Merge.Keep else merge(days, local[b.day.date], b.day, lines)
             // a day that came from the backup is in it as it is now: it does not go up again
             if (m != Merge.Keep) prefs.sent = prefs.sent + (b.day.date to days.stamp(b.day.date))
             count += m
         }
         progress(list.size, list.size)
+        // the restore that a move asked for has run, whole or until "עצור": it does not start by itself again
+        if (f == Flow.Restore) prefs.restoreDue = false
         // The figure is kept with the account, not with the days: a restore asks for it again, so a phone that was
         // just moved to its old account shows the old figure with the old days (spec 05: "מגיע מהשרת: הדמות השמורה
         // בעת שחזור"). A figure saved later on this phone stays.
         AvatarSync.restored(ctx)
+        // the hotels came with the days: the later marking of each site stays (spec 11: "ונקודת המלון של כל חופשה")
+        HotelPoints.restored(ctx, hotels)
         reread(days, Note.Result(f, count))
     }
 
@@ -379,6 +456,9 @@ object TransferModel {
         if (wifi) prefs.lastWifiMs = System.currentTimeMillis()
         // days deleted on this phone that the server was not told of: whatever the switch and the network say
         sendDeleted(app)
+        // The ski days of an account that moved to this phone and waited for Wi-Fi come down now (spec 11: "ב-Wi-Fi
+        // כברירת מחדל"). The backup of this opening then waits for the next one ([running]).
+        if (wifi && Prefs(app).onboardDone) autoRestore(app, asks = false)
         val step = BackupCheck.next(
             Prefs(app).onboardDone, Prefs(app).autoBackup, wifi, running, prefs.deleteBackupPending,
             System.currentTimeMillis() - prefs.lastBackupMs,
@@ -405,6 +485,8 @@ object TransferModel {
             BackupNet.deleteAll(app)
             prefs.deleteBackupPending = false
             prefs.sent = emptyMap()
+            // the hotel lines went with the days that carried them
+            HotelPoints.forgetSent(app)
             prefs.backedDays = 0
             // the whole backup is gone, and with it every day that waited to be deleted from it
             prefs.dropDeleted(prefs.deleted)
@@ -425,6 +507,12 @@ object TransferModel {
         val server = BackupNet.list(ctx)
         val plan = SyncPlan.of(phone, days::stamp, prefs.sent, server.map { it.day }, deleted = deleted)
         val down0 = if (down) plan.download else emptyList()
+        // The hotel of a site goes up inside the copies of its days. One marked after its days were backed up has
+        // its site's last day sent again, only when that copy in the backup is this phone's own as it is now.
+        val hotels = HotelPoints.all(ctx)
+        val sentNow = prefs.sent
+        val mine = phone.map { it.date }.filter { d -> sentNow[d].let { it != null && it == days.stamp(d) } }.toSet()
+        val upload = plan.upload + HotelPoints.resend(ctx, hotels, phone, plan.upload.toSet(), mine)
         val bytes = plan.upload.sumOf { days.bytes(it) / PLAIN_TO_GZIP } + down0.sumOf { (d, _) -> server.first { it.day.date == d.date }.bytes }
         val go: suspend () -> Unit = {
             if (!quiet) flow.update { it.copy(busy = f) }
@@ -436,17 +524,18 @@ object TransferModel {
                 for (date in plan.remove) BackupNet.delete(ctx, date)
                 // every day that was deleted before this started is out of the backup now, or was never in it
                 prefs.dropDeleted(deleted)
-                for ((i, date) in plan.upload.withIndex()) {
+                for ((i, date) in upload.withIndex()) {
                     if (stopped && !quiet) break
-                    if (!quiet) progress(i, plan.upload.size + down0.size)
+                    if (!quiet) progress(i, upload.size + down0.size)
                     val day = byDate[date] ?: continue
                     // deleted a moment ago, while this runs: its copy does not go up after it. A day that was
                     // deleted before and is on the phone again was just forgotten above, and goes up.
                     if (days.deleted(date)) continue
                     val stamp = days.stamp(date)
-                    val packed = days.packed(date) ?: continue
+                    val packed = days.packed(date, HotelPoints.dayLine(hotels, day.site)) ?: continue
                     BackupNet.put(ctx, day, stamp, packed)
                     prefs.sent = prefs.sent + (date to stamp)
+                    HotelPoints.wentUp(ctx, hotels, day)
                 }
             }
             prefs.lastBackupMs = System.currentTimeMillis()
@@ -502,6 +591,7 @@ object TransferModel {
     fun deleteBackup(ctx: Context) {
         val app = ctx.applicationContext
         scope.launch { deleteOnServer(app) }
+        WorkPlan.backup(app)
     }
 
     /** Not in the spec: a day's file shrinks about this much in gzip; only for the size shown before a sync. */

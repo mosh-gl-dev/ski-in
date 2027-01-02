@@ -35,13 +35,42 @@ import app.skiin.ui.TextLink
 import app.skiin.ui.Txt
 
 /**
- * The hook for the map's "בחירת נקודה" mode (spec 07, "איפה על ההר"), the same way as SitePick: when the map can
- * pick a point, it sets [chosen] (lat, lon) for the form's site and goes back; the form takes it when it is shown
- * again and names it by [MapSpots.nearest]. Until the map has that mode the form picks from [SpotPickDialog].
+ * The hook for the map's "בחירת נקודה" mode (spec 07, "איפה על ההר"), the same way as SitePick: the map opened by
+ * Dest.MapPick sets [chosen] (lat, lon) for the form's site with "בחר נקודה זו" and goes back; the form takes it
+ * when it is shown again. [near] is the name of the run, lift or place nearest the point, as the map measured it
+ * along the whole line ("" when the map names nothing): the form shows it on the button. [SpotPickDialog] is the
+ * list the form picked from before the map had the mode.
  */
 object PointPick {
     @Volatile
     var chosen: Pair<Double, Double>? = null
+    /** The name that goes with [chosen]; null when nobody set one, and then the form names the point itself. */
+    @Volatile
+    var near: String? = null
+    /** The site [chosen] was picked on. */
+    @Volatile
+    var site: String? = null
+
+    /** The map's "בחר נקודה זו". */
+    fun choose(site: String, lat: Double, lon: Double, near: String) {
+        this.site = site
+        this.near = near
+        chosen = lat to lon
+    }
+
+    /**
+     * The point picked for [site], taken once: its latitude, longitude and name (null: not named by the map). Null
+     * when there is none, or when it was picked on another site, which is dropped.
+     */
+    fun take(site: String): Triple<Double, Double, String?>? {
+        val p = chosen ?: return null
+        val of = this.site
+        val name = near
+        chosen = null
+        near = null
+        this.site = null
+        return if (of == null || of == site) Triple(p.first, p.second, name) else null
+    }
 }
 
 /** The named spots of a site's map on the phone; empty without the map or when it cannot be read. Blocking. */

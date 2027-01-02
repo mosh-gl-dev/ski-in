@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "אודות ומקורות מידע" (spec 11): the credit of the sources the other string files do not name yet. The maps
+     (OpenStreetMap, OpenSkiMap), the weather (Open-Meteo) and the cities and airports (GeoNames, OurAirports) are
+     credited in strings_settings.xml and strings.xml. Names of projects and owners are proper names: not translated. -->
+<resources>
+    <!-- The ground heights of every map (assets/maps/*.heights.json and the map packs) and the land of the globe
+         (assets/globe). The Copernicus DEM licence asks for this notice. -->
+    <string name="w7_about_ground_credit">גובה הקרקע במפות מ-Copernicus DEM GLO-30, ‏© DLR e.V. 2010-2014 ו-© Airbus Defence and Space GmbH 2014-2018, מסופק במסגרת COPERNICUS על ידי האיחוד האירופי ו-ESA, כל הזכויות שמורות. באזורים שהוא לא מכסה הגובה מ-SRTM של NASA, נחלת הכלל. קווי היבשות בגלובוס מ-Natural Earth, נחלת הכלל.</string>
+</resources>
