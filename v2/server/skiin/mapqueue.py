@@ -84,6 +84,9 @@ PUBLISHABLE = ('new_run', 'remove_run', 'remove_lift', 'color', 'name', 'line', 
 LETTERS = 'אבגדהוזחטיכלמנסעפצקרשת'
 COLOUR_HE = {'blue': 'כחול', 'red': 'אדום', 'black': 'שחור'}
 STATE_HE = {'open': 'פתוח', 'closed_today': 'סגור היום', 'closed': 'סגור'}
+MY_PROPOSALS_DAYS = 90           # GET /v1/me/proposals: the proposer's own list goes this far back
+MY_PROPOSALS_MAX = 200           # and holds this many at most (the newest)
+HE_UNDONE = 'השינוי בוטל אחרי הפרסום'   # the proposer's reason when a published change was undone
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS queue_extra(
@@ -103,6 +106,22 @@ def _js(v):
 def norm_name(s):
     """Spec 12, "אותו שינוי" for a name: the same after ignoring spaces, capitals and punctuation."""
     return ''.join(c for c in unicodedata.normalize('NFKC', str(s or '')).casefold() if c.isalnum())
+
+
+def reason_he(stored, status='rejected'):
+    """The rejection reason as the proposer reads it, the way skiin/community.py words it for an item: the words of
+    the reason the admin chose; "אחר" gives the written words alone. Stored in queue_extra.reason as `key`,
+    `other: text`, or `undo` (a published change taken back). None when nothing is stored."""
+    if status == 'offpiste':
+        return REASONS['not_marked']
+    if not stored:
+        return None
+    key, _, text = str(stored).partition(':')
+    if key == 'undo':
+        return HE_UNDONE
+    if key == 'other':
+        return text.strip() or None
+    return REASONS.get(key)
 
 
 def doc_id(ref):
@@ -709,6 +728,52 @@ class MapQueue:
         for f in self.on_map_change:
             f(site)
 
+    # ------------------------------------------------------------------ the proposer's own list
+
+    def my_proposals(self, aid):
+        """GET /v1/me/proposals: what happened to the caller's proposals of the last 90 days, newest first.
+
+        The truth is the queue items that name the proposal in their evidence (one item per change, so a proposal of
+        two changes has two): any item still open (waiting, ready, approved, unresolved) -> `review`; all published
+        -> `approved`; all rejected (or undone, or "גלישת שטח") -> `rejected`; both -> `partial`. `approved` of the
+        queue is still `review` here: the change is on the map only after the night's publish. A proposal no item
+        names is `review`, unless its own row was decided (by hand, or by an older server). Nothing of the admin or
+        of the other proposers leaves: only the reason, in the words of REASONS."""
+        with self.mf.lock:
+            now = self.now()
+            rows = self.st.proposals_of(aid, now - MY_PROPOSALS_DAYS * DAY_MS, MY_PROPOSALS_MAX)
+            items = {r[0]: [] for r in rows}
+            for site in sorted({r[1] for r in rows}):
+                for status, decided, ev, reason in self.st.q(
+                        'SELECT q.status, q.decided, q.evidence, x.reason FROM map_queue q LEFT JOIN queue_extra x '
+                        "ON x.item=q.id WHERE q.site=? AND q.evidence LIKE '%\"proposals\"%'", site):
+                    try:
+                        pids = json.loads(ev).get('proposals') or []
+                    except (ValueError, AttributeError):
+                        continue
+                    for pid in pids:
+                        if isinstance(pid, str) and pid in items:
+                            items[pid].append((status, decided, reason))
+            out = []
+            for pid, site, say, t, own in rows:
+                its = items[pid]
+                status, decided, reason = 'review', None, None
+                if not its:
+                    if own in ('published', 'rejected'):
+                        status = 'approved' if own == 'published' else 'rejected'
+                        d = self.st.one('SELECT t FROM prop_decisions WHERE proposal=?', pid)
+                        decided = d[0] if d else None
+                elif all(i[0] in ('published', 'rejected', 'offpiste') for i in its):
+                    pub = [i for i in its if i[0] == 'published']
+                    rej = sorted((i for i in its if i[0] != 'published'), key=lambda i: i[1] or 0)
+                    status = 'partial' if pub and rej else 'approved' if pub else 'rejected'
+                    decided = max((i[1] for i in its if i[1]), default=None)
+                    if rej:
+                        reason = reason_he(rej[-1][2], rej[-1][0])
+                out.append({'id': pid, 'site': site, 'say': say, 'created': t, 'status': status, 'decided': decided,
+                            'reason': reason})
+            return {'proposals': out}
+
     # ------------------------------------------------------------------ the admin's decisions
 
     def act(self, iid, action, b, ip=None):
@@ -1296,6 +1361,7 @@ class MapQueue:
     def install(self, app):
         r = app.route
         r('GET', r'/v1/site/(?P<site>[0-9a-f]{12})/map', self.h_map, auth='quiet')
+        r('GET', r'/v1/me/proposals', self.h_mine)
         r('GET', r'/admin/queue', self.h_page, auth=None)
         r('GET', r'/admin/api/queue', self.h_list, auth='admin')
         r('GET', r'/admin/api/queue/(?P<iid>[0-9a-f]{16})', self.h_detail, auth='admin')
@@ -1311,6 +1377,9 @@ class MapQueue:
             body = gzip.compress(body, 6)          # a whole doc is ~150 KB, ~40 KB packed (phones on cellular)
             headers.update({'Content-Encoding': 'gzip', 'Vary': 'Accept-Encoding'})
         return 200, body, headers
+
+    def h_mine(self, rq):
+        return 200, self.my_proposals(rq.aid)
 
     def h_page(self, rq):
         html = admin_html.QUEUE_HTML if self.admin is not None and self.admin.check(rq.cookie('adm')) else \

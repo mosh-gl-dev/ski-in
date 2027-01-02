@@ -77,6 +77,8 @@ sealed interface Dest {
     /** "החשבון שלי" (spec 11) and the confirmation of "מחיקת החשבון והנתונים". */
     data object Account : Dest
     data object AccountDelete : Dest
+    /** "העברה מטלפון ישן" opened directly: the QR link of the old phone (skiin://move). */
+    data class MoveIn(val code: String? = null) : Dest
     /** "ייצוא, ייבוא, גיבוי ושחזור" (spec 11); [start] is the flow to begin at once (a settings row), or none. */
     data class Transfer(val start: app.skiin.transfer.Flow? = null) : Dest
     /** A screen of the spec that is not built yet; [title] is its name (a string resource). */

@@ -7,29 +7,78 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import app.skiin.R
+import app.skiin.handover.MoveInRoute
+import app.skiin.handover.MoveOutRoute
+import app.skiin.handover.MovedAway
+import app.skiin.handover.MovedNoticeDialog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** "החשבון שלי" with the server behind it, asked again every time the screen opens. */
+/**
+ * "החשבון שלי" with the server behind it, asked again every time the screen opens. "העברה לטלפון חדש" and "העברה
+ * מטלפון ישן" (app.skiin.handover) open inside this screen and close back to it; "אמצעי שחזור" (a phone number and an
+ * SMS) is not built and goes to [onSoon]. [onRestore] opens "שחזור מגיבוי" after an account moved to this phone; null
+ * when the caller has no way there, and then the screen says where the row is.
+ */
 @Composable
-fun AccountRoute(onBack: () -> Unit, onAvatar: () -> Unit, onSoon: (Int) -> Unit, onDelete: () -> Unit) {
+fun AccountRoute(
+    onBack: () -> Unit, onAvatar: () -> Unit, onSoon: (Int) -> Unit, onDelete: () -> Unit, onRestore: (() -> Unit)? = null,
+) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     var facts by remember { mutableStateOf(AccountFacts()) }
     var tick by remember { mutableStateOf(0) }
+    // which of the two transfer screens is open over this one: SUB_NONE, SUB_TO_NEW or SUB_FROM_OLD
+    var sub by rememberSaveable { mutableStateOf(SUB_NONE) }
+    var movedAway by remember { mutableStateOf(false) }
     LaunchedEffect(tick) {
         facts = withContext(Dispatchers.IO) {
+            // a phone whose account moved to another one learns it here, before a call makes it a new account
+            runCatching { MovedAway.check(ctx) }
             try {
                 val i = AccountData.info(ctx)
                 facts.copy(loaded = true, offline = false, name = i.name, backupDays = i.backupDays)
             } catch (_: Exception) {
                 facts.copy(loaded = false, offline = true)
             }
+        }
+        movedAway = MovedAway.notice(ctx)
+    }
+    when (sub) {
+        SUB_TO_NEW -> {
+            MoveOutRoute(onBack = {
+                sub = SUB_NONE
+                tick++
+            })
+            return
+        }
+        SUB_FROM_OLD -> {
+            MoveInRoute(
+                onBack = {
+                    sub = SUB_NONE
+                    tick++
+                },
+                onRestore = onRestore?.let { go ->
+                    {
+                        sub = SUB_NONE
+                        tick++
+                        go()
+                    }
+                },
+            )
+            return
+        }
+    }
+    if (movedAway) {
+        MovedNoticeDialog {
+            MovedAway.seen(ctx)
+            movedAway = false
         }
     }
     AccountScreen(
@@ -45,8 +94,8 @@ fun AccountRoute(onBack: () -> Unit, onAvatar: () -> Unit, onSoon: (Int) -> Unit
             },
             closeStored = { facts = facts.copy(stored = null) },
             recovery = { onSoon(R.string.acc_recovery) },
-            toNew = { onSoon(R.string.acc_to_new) },
-            fromOld = { onSoon(R.string.acc_from_old) },
+            toNew = { sub = SUB_TO_NEW },
+            fromOld = { sub = SUB_FROM_OLD },
             deleteBackup = {
                 scope.launch {
                     val ok = withContext(Dispatchers.IO) { runCatching { AccountData.deleteBackup(ctx) }.isSuccess }
@@ -57,6 +106,10 @@ fun AccountRoute(onBack: () -> Unit, onAvatar: () -> Unit, onSoon: (Int) -> Unit
         ),
     )
 }
+
+private const val SUB_NONE = 0
+private const val SUB_TO_NEW = 1
+private const val SUB_FROM_OLD = 2
 
 /**
  * The confirmation of "מחיקת החשבון והנתונים". [onDone] runs after the phone was emptied: the app starts again at

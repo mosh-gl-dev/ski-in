@@ -59,7 +59,9 @@ class OpenWithTest {
     fun theManifestOffersTheAppForAnExportFile() {
         val manifest = File("src/main/AndroidManifest.xml").readText()
         val filters = Regex("<intent-filter>(.*?)</intent-filter>", RegexOption.DOT_MATCHES_ALL).findAll(manifest)
-            .map { it.groupValues[1] }.filter { it.contains("android.intent.action.VIEW") }.toList()
+            .map { it.groupValues[1] }.filter { it.contains("android.intent.action.VIEW") }
+            // the link of the transfer QR (skiin://move) is another way in, not a file
+            .filter { !it.contains("android:scheme=\"skiin\"") }.toList()
         assertEquals(2, filters.size)
         for (f in filters) {
             // without DEFAULT Android never lists the app in "פתח באמצעות"

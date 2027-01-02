@@ -47,6 +47,14 @@ fun MyItemsRoute(state: ShellState) {
         if (first == null && value.items == null) value = MyItemsState(emptyList(), false, LoadProblem.OFFLINE, null)
         value = first ?: job.await()
     }
+    // my map proposals ("דבר אל המפה"): the copy kept at once, then the server's list (asked at most once in 10 minutes)
+    val props by produceState(MyProposalsState.NONE, reload) {
+        if (value.list.isEmpty()) value = withContext(Dispatchers.IO) { MyProposalsRepo.start(context) }
+        value = withContext(Dispatchers.IO) { MyProposalsRepo.load(context) }
+    }
+    val zone = remember { java.time.ZoneId.systemDefault() }
+    // one strip for the screen: the items' own problem first; else the proposals shown from their kept copy
+    val itemsProblem = mine.problem != null
     val cat = catalog
     val rows = mine.items?.filter { it.id !in gone }
     MyItemsScreen(
@@ -54,8 +62,11 @@ fun MyItemsRoute(state: ShellState) {
             rows = rows?.map { item -> MyItemRow(item, cat?.site(item.site)?.let { SiteText.title(it) } ?: "") },
             total = MyItemsRules.total(rows ?: emptyList()),
             loading = mine.loading,
-            problem = mine.problem,
-            copyAgeMs = mine.copyAgeMs,
+            problem = if (itemsProblem) mine.problem else props.problem,
+            copyAgeMs = if (itemsProblem) mine.copyAgeMs else props.copyAgeMs,
+            proposals = props.list.map { p ->
+                MyProposalRow(p, cat?.site(p.site)?.let { SiteText.title(it) } ?: "", MyProposalsRules.day(p.createdMs, zone))
+            },
         ),
         MyItemsActions(
             back = { state.back() },

@@ -55,7 +55,7 @@ class AccountActions(
     val avatar: () -> Unit = {},
     val stored: () -> Unit = {},
     val closeStored: () -> Unit = {},
-    /** "אמצעי שחזור", "העברה לטלפון חדש", "העברה מטלפון ישן": not built yet. */
+    /** "אמצעי שחזור" (not built yet), "העברה לטלפון חדש", "העברה מטלפון ישן" (app.skiin.handover). */
     val recovery: () -> Unit = {},
     val toNew: () -> Unit = {},
     val fromOld: () -> Unit = {},

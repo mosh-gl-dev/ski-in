@@ -5,7 +5,7 @@
 
 ## חשבון, הגדרות, ייצוא וגיבוי
 
-- העברה בין טלפונים לא קיימת: אין קוד העברה בן 8 ספרות, אין QR, אין אמצעי שחזור (מספר טלפון + SMS), ואין לכך נקודות קצה בשרת. שלוש השורות מובילות ל"בקרוב". לכן "שחזור מגיבוי" אחרי התקנה מחדש לא יכול להגיע לגיבוי של החשבון הקודם.
+- העברה בין טלפונים: קוד העברה בן 8 ספרות ו-QR בנויים (שרת ואפליקציה, שתי השורות ב"החשבון שלי", והודעת "החשבון עבר לטלפון אחר" בטלפון הישן); נבדק על מכשיר מול שרת מקומי. חסר: אמצעי שחזור (מספר טלפון + SMS) עדיין מוביל ל"בקרוב" ודורש ספק חיצוני; "שחזור מגיבוי" על חשבון חדש וריק לא פותח לבד את זיהוי החשבון; ימי הגלישה לא יורדים לבד אחרי ההעברה (לוחצים "שחזר"); אין סורק QR בתוך האפליקציה (המצלמה של הטלפון פותחת את הקישור); אחרי העברה הטלפון הישן מקבל חשבון חדש וריק בקריאה הבאה לשרת.
 - הקישור "יש לי כבר חשבון" במסך "מה האפליקציה עושה" והקישור "שחזור מגיבוי" ב"החופשות שלי" הריק לא קיימים.
 - הגיבוי האוטומטי נבדק רק בעליית האפליקציה (LaunchedEffect(Unit) ב-AppShell), לא "פעם ביום אחרי סוף יום הגלישה". אין עבודה מתוזמנת. כרגע הוא גם לא רץ בכלל, ראו ממצא 1.
 - קובץ הייצוא והגיבוי לא כוללים את נקודת המלון של כל חופשה (הדמות כבר בפנים).
@@ -33,7 +33,7 @@
 - Without the site's map the form only shows a text (AddFields.kt WhereRow); spec asks for the download question with the size in MB. Food / rent / map-fix cannot be sent at all for a site whose map is not on the phone.
 - Photo kind: the tile only shows 'soon' (AddInfoRoute.kt:177); no picker, no downscaling, no server support.
 - Queue is not sent 'by itself when reception returns, also in the background' (spec 07, rule 9): ItemQueue.flush runs only when the site page, the planner or the add form is opened, or after another successful send. No worker, no connectivity trigger.
-- 'התרומות שלי': המסך בנוי (כולל סיבת דחייה ומחיקת פריט שבבדיקה) ונפתח מדף האתר. חסרים: הכניסות שהאפיון מבקש (מסכי השותפים, 'ההצעות שלי' ב'דבר אל המפה'), התראה על אישור או דחייה, והצעות עריכת מפה ברשימה.
+- 'התרומות שלי': המסך בנוי (כולל סיבת דחייה ומחיקת פריט שבבדיקה), נפתח מדף האתר ומ'ההצעות שלי' ב'דבר אל המפה', ומציג גם הצעות עריכת מפה עם מצב וסיבת דחייה. חסרים: הכניסה ממסכי השותפים, התראה על אישור או דחייה, וספירת ההצעות ב'מה שמור עליי'.
 - 'הצטרף לתוכנית השותפים' link under the points line: not built. Entry to the add form from the partner board: not built.
 - Site page: the map opens as the normal map, not in 'צפייה' mode (comment at SitePageRoute.kt:94); piste colour bar / 'החלוקה עוד לא אומתה' not shown; no 'report a wrong item'.
 - Weather, spec 12: the server fetches only when a phone asks (no 30-min refresh for active sites / 3-hour for the rest), so the daily history has holes on days nobody opened the site; no hourly sky 07:00-18:00 in the history; no 'weather now' column in the admin live view and no alert after 3 hours without a fetch. The app never calls the history endpoint (trip / day pages). No weather screen and no weather on the map; only the card on the site page and planner. 'About: weather source' link and the Open-Meteo licence check (free tier is non-commercial) are open.
@@ -66,6 +66,6 @@
 
 ## עריכת המפה
 
-- סימון 'ממתין לאישור' (קו מקווקו ותווית) מצויר על ההצעות שלי בשני המבטים, ל-30 יום. הוא לא יורד באישור או בדחייה, כי השרת לא מחזיר למציע את ההחלטה: צריך `GET /v1/me/proposals` (או הרחבה של `/v1/me/items`), קריאה ל-`EditPending.decided`, והצגת ההצעות ב'התרומות שלי'.
+- סימון 'ממתין לאישור' (קו מקווקו ותווית) מצויר על ההצעות שלי בשני המבטים ויורד כשההצעה הוכרעה (`GET /v1/me/proposals`, נשאל בפתיחת מפה ובפתיחת 'התרומות שלי', לכל היותר פעם ב-10 דקות). חסר: ב'אושר חלקית' השרת לא אומר איזה חלק נדחה, ולכן כל הסימון יורד; הצעה שלא קיבלה פריט בתור נשארת 'בבדיקה' והסימון שלה יורד רק אחרי 30 יום. לא נראה על מכשיר עם הצעה אמיתית.
 - מזג אוויר: הרענון העצמי של השרת לאתרים בלי גולשים הוא פעם ב-23.7 שעות ולא כל 3 שעות, כי 3,452 אתרים כל 3 שעות הם 27,616 קריאות ביום מול תקציב של 5,000. כדי לעמוד באפיון צריך תוכנית בתשלום של Open-Meteo (החלטת בעלים).
 - מחיקת חופשה מוחקת גם הקלטות של ימים בלי גלישה שבין יום הגלישה הראשון לאחרון; ימי הנסיעה שלפני ואחרי נשארים בטלפון (הם לא מגובים).

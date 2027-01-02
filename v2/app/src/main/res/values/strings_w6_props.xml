@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "התרומות שלי" (spec 08) with my map proposals of "דבר אל המפה" (spec 11) as rows of their own. -->
+<resources>
+    <!-- the kind of a map proposal's row, where an item's row names its kind -->
+    <string name="props_kind">הצעת שינוי במפה</string>
+    <!-- the tag of a proposal of which some changes were approved and some rejected -->
+    <string name="props_state_partial">אושר חלקית</string>
+    <!-- under a partly approved proposal: the reason of the part that was rejected -->
+    <string name="props_partial_reason">החלק שנדחה: %1$s</string>
+</resources>

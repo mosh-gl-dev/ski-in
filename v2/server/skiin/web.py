@@ -17,6 +17,7 @@ from .hours import Hours
 from .community import Community
 from .weather import Weather
 from .mydata import MyData
+from .handover import Handover
 from .alert import Mail
 from .hub import frame
 from .store import Err
@@ -90,6 +91,8 @@ class App:
         self.weather.notify = self.mail.send
         self.mydata = MyData(store)                    # /v1/backup and /v1/me/stored: the user's own data (spec 11)
         self.mydata.install(self)
+        self.handover = Handover(store, hub, log)      # /v1/move: the account goes to another phone (spec 11)
+        self.handover.install(self)
         self.daily_day = None                          # the UTC day whose daily pass is done
         store.sweep_hooks.append(self.daily)
 

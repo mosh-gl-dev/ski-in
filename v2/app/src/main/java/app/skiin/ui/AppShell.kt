@@ -106,6 +106,8 @@ fun AppShell(state: ShellState, prefs: Prefs) {
             app.skiin.transfer.TransferModel.maybeBackup(bootContext)
         }
     }
+    // the old phone of a moved account says so at the next start (spec 11)
+    app.skiin.handover.MovedNotice()
     app.skiin.packs.PackWatch(state, prefs.onboardDone)
     val soon: (Int) -> () -> Unit = { title -> { state.go(Dest.Soon(title)) } }
     // every screen of the stack keeps its scroll position while another covers it, and loses it when it is closed
@@ -188,6 +190,12 @@ fun AppShell(state: ShellState, prefs: Prefs) {
                 // on the name field, and no more: no action waits for a name here, a figure alone may be saved
                 onBack = { state.back() }, onAvatar = { state.go(Dest.Avatar(nameFirst = true)) },
                 onSoon = { state.go(Dest.Soon(it)) }, onDelete = { state.go(Dest.AccountDelete) },
+                onRestore = { state.go(Dest.Transfer(app.skiin.transfer.Flow.Restore)) },
+            )
+            is Dest.MoveIn -> app.skiin.handover.MoveInRoute(
+                onBack = { state.back() },
+                onRestore = { state.back(); state.go(Dest.Transfer(app.skiin.transfer.Flow.Restore)) },
+                code = dest.code,
             )
             Dest.AccountDelete -> app.skiin.account.AccountDeleteRoute(
                 onExport = { state.go(Dest.Transfer(app.skiin.transfer.Flow.Export)) },

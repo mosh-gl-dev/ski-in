@@ -184,6 +184,7 @@ one token. A segment sent twice, or refused, is not counted.
 |---|---|---|
 | `POST /v1/edit` | as `tools/ai/edit_harness.py serve` takes it: `{site, base_rev, context, say (2-300), batch?, personal?}` | the harness's answer without the token counts: `{ok, kind, reply_he, ask, focus, batch, diff, errors, attempts, ms}`. `503 edit_off`, `404 no_map` |
 | `POST /v1/edit/submit` | `{batch: <batch.batch of the answer>, weight: 2 or 1, reports?: {doc id: 0, 1 or 2}}`: `reports` is the weight of each state report on its own (rule 18; 0 = not near, not counted), `weight` the lowest, at least 1, for the rest | `429 proposals_full` "שלחת היום 20 הצעות. אפשר להמשיך מחר" on the 21st "אשר" of the account's site day (spec 10, rule 21; a batch of state reports only is not counted nor refused; the batch stays waiting). `{ok, proposal, status}`: `"review"` while a proposal row was stored; when the batch held only state reports (below) `proposal` is `null` and `status` is `"counted"` if at least one report was counted as an answer, else `"noted"` (a question already answered by this account, the element locked or set by the admin, already in that state, every report 0). `410 expired` after 10 minutes, for another account, or the second time |
+| `GET /v1/me/proposals` (account) | | `{proposals: [{id, site, say, created, status, decided, reason}]}`: the caller's own proposals of the last 90 days, newest first, 200 at most ("ההצעות שלי"; the phone takes the "ממתין לאישור" marking down when `status` is no longer `review`). `id` is the `proposal` of the submit, `say` the words that were said, `created` and `decided` in ms (`decided` null while in review). `status` is read from the queue items that name the proposal (one per change, `skiin/mapqueue.py` `my_proposals`): `review` while any of them is open (waiting, ready, or approved and not yet published) or none exists yet; `approved` when all were published; `rejected` when all were rejected, or undone after publishing; `partial` when some were published and some rejected. `reason`: a short Hebrew text for `rejected` and for the rejected part of `partial` when the queue has one (the reason the admin chose: "לא מסלול מסומן", "ראיות לא מספיקות", "כפילות", "שגוי"; the written words for "אחר"; "השינוי בוטל אחרי הפרסום" for an undo), else null. No account, admin or other proposer is in the answer. Nothing new is stored: the list goes with the `proposals` rows on `DELETE /v1/me` |
 
 Each account has its own conversation, so "קצת יותר למעלה" follows that account's last turn. The phone turns speech
 into text itself, so no recording reaches the server.
@@ -562,6 +563,41 @@ a day goes up in parts of at most 900 KB; a new copy replaces the old one only w
 | `backup_days` | `account, date, version, site, rec_ms, parts, bytes, t`: the complete copy of each day | until the user deletes it or the account |
 | `backup_parts` | `account, date, version, part, parts, site, rec_ms, data` | the parts of the complete copy and of one coming up |
 
+### Moving the account to another phone
+
+`skiin/handover.py` (spec 11, "החשבון שלי": "העברה לטלפון חדש", "העברה מטלפון ישן"; spec 10, rules 1 and 4). The old
+phone asks for a transfer code and shows it as 8 digits and as a QR of `skiin://move?code=<8 digits>`; the QR is the
+same code, so the server has nothing more for it. The new phone sends the code to see whose account it is, and again
+to take it. The server keeps only the hash of a token, so the new phone gets a fresh token and the old one stops
+working at once: the old phone is signed out (rule 1: one phone at a time).
+
+| Call | Body | Answer |
+|---|---|---|
+| `POST /v1/move/code` (account, the old phone) | | `{code: "12345678", expires (ms), valid_s: 600, uri: "skiin://move?code=12345678"}`. One live code per account: a new one ends the one before. `429 too_many` after 10 codes in 10 minutes (not in the spec) |
+| `POST /v1/move/find` (no token, the new phone) | `{code}` | `{name, days}`: the display name (or null) and the number of backed-up days, for "נמצא החשבון של [שם]. N ימי גלישה". The code stays live |
+| `POST /v1/move/claim` (no token, the new phone) | `{code}`, and optionally `{lang, app}` of the new phone | `{account, token}`, the shape of `POST /v1/account`. The code is used up |
+| `GET /v1/move/state` (no account; `Authorization: Bearer <a token that got 401>`) | | `{moved}`: true when that token was ended by a move, for "החשבון עבר לטלפון אחר" on the old phone; false for any other token or none |
+
+- `code` is 8 digits; spaces and hyphens between them are dropped. Anything else is `400 bad_code` and is not
+  counted as a guess.
+- `410 expired` ("הקוד פג. צור קוד חדש"): the code ran out (10 minutes), was used once, or was replaced by a newer
+  one. `404 not_found` ("הקוד לא נמצא. בדוק את הספרות ונסה שוב", not in the spec): no such code in the last 20 minutes.
+- `429 blocked` ("יותר מדי ניסיונות. נסה שוב בעוד 10 דקות", not in the spec): 5 wrong or ended codes from one network
+  address within 10 minutes, on `find` and `claim` together; the right code is refused too until the oldest of the
+  five is 10 minutes old. Every live code is compared in constant time.
+- On a claim: the old token answers `401 no_account` on every call, the stored push address is cleared, the old
+  phone's live point is deleted and the group gets `gone`, and its open event line gets `bye`. The account keeps its
+  name, figure, group membership, points, proposals and backup; the new phone reads them with the usual calls
+  (`GET /v1/me`, `GET /v1/backup`).
+- Codes, the count of codes per account and the addresses of wrong guesses are in memory only, for 10 to 20 minutes:
+  a restart ends every live code. A code is never logged (it travels in the body; the log has the hour, the path and
+  the result).
+- Identifying the account by the recovery phone number (an SMS code) is not built: it needs an outside provider.
+
+| Table | What | Kept |
+|---|---|---|
+| `moved_tokens` | `token_hash, account, t`: the hash of a token ended by a move; it only answers `/v1/move/state` | 90 days (not in the spec), or until the account is deleted |
+
 ### Admin
 
 `/admin` in a desktop browser: password and a one-time code from an authenticator app. 5 failures block sign-in for
@@ -580,5 +616,5 @@ not "תקין" and the server's own budget of calls out is used up, `note` says 
 ## Not built yet
 
 Sending pushes (FCM), the Play Integrity check of the daily token, pinning the token key on the phone, photos of sites, the other lines of the admin's health panel and its 24-hour graphs (only the weather line exists), building and saving plans on the server, the
-partner programme (published changes leave `todo` rows), transfer codes and the recovery phone number, share pages, leaderboards, the group summary, the
+partner programme (published changes leave `todo` rows), the recovery phone number (an SMS code; transfer codes exist), share pages, leaderboards, the group summary, the
 "דיווח בטקסט" queue item (no text-report call exists yet).

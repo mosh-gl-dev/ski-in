@@ -18,6 +18,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import app.skiin.Prefs
 import app.skiin.R
@@ -36,6 +37,8 @@ class MainActivity : ComponentActivity() {
     /** Counts the export files opened from another app ("פתח באמצעות", spec 11); [importUri] is the last of them. */
     private var importAsked by mutableIntStateOf(0)
     private var importUri: Uri? = null
+    /** The transfer code of a scanned QR (skiin://move, spec 11), until the shell has routed. */
+    private var moveCode by mutableStateOf<String?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge(SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT))
@@ -45,6 +48,7 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null && WalkieNotes.opensGroup(intent)) groupAsked++
         // not after a rotation: the file was already asked about once
         if (savedInstanceState == null) openedFile(intent)
+        if (savedInstanceState == null) movedLink(intent)
         // a file that was still waiting for a running transfer when the screen was rebuilt (see the effect below)
         else savedInstanceState.getString(KEY_IMPORT_URI)?.let {
             importUri = Uri.parse(it)
@@ -102,6 +106,13 @@ class MainActivity : ComponentActivity() {
                         if (shell.top !is Dest.Transfer) shell.go(Dest.Transfer())
                     }
                 }
+                LaunchedEffect(moveCode, shell.booted) {
+                    val code = moveCode
+                    if (code != null && shell.booted) {
+                        moveCode = null
+                        if (prefs.onboardDone && shell.top !is Dest.MoveIn) shell.go(Dest.MoveIn(code))
+                    }
+                }
                 val insets = WindowInsets.systemBars.asPaddingValues()
                 CompositionLocalProvider(LocalBars provides Bars(insets.calculateTopPadding(), insets.calculateBottomPadding())) {
                     AppShell(shell, prefs)
@@ -116,6 +127,13 @@ class MainActivity : ComponentActivity() {
         if (WalkieNotes.opensGroup(intent)) groupAsked++
         if (app.skiin.site.SiteNotes.opensQuestion(intent)) debugMapAsked++
         openedFile(intent)
+        movedLink(intent)
+    }
+
+    /** The QR of the old phone: the code it carries opens "העברה מטלפון ישן" with the digits filled in. */
+    private fun movedLink(intent: Intent?) {
+        if (intent == null || OpenWith.fromHistory(intent.flags)) return
+        app.skiin.handover.MoveLinks.code(intent)?.let { moveCode = it }
     }
 
     /** The file that still waits for the transfer model survives a rotation; a handed-over one is not asked about again. */

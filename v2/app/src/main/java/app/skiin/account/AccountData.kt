@@ -140,6 +140,33 @@ object AccountData {
         return if (base.isNullOrBlank() || token.isNullOrBlank()) null else OldAccount(base, token)
     }
 
+    /** The key the calls use now with the server it is on (the move between phones asks about it), or null. */
+    fun key(ctx: Context): OldAccount? = current(ctx.applicationContext)
+
+    /**
+     * "העבר לטלפון הזה" (app.skiin.handover): the account that moved here takes the place net/Api.kt keeps the
+     * account in, with the server the app talks to now. Under Api's own lock, as [detach]. Returns the account the
+     * phone had until now, or null when it had none.
+     */
+    fun adopt(ctx: Context, account: String, token: String): OldAccount? = synchronized(Api) {
+        val app = ctx.applicationContext
+        val old = current(app)
+        app.getSharedPreferences(NET_PREFS, Context.MODE_PRIVATE).edit()
+            .putString("for", Api.base(app)).putString("account", account).putString("token", token).commit()
+        old
+    }
+
+    /**
+     * The account moved to another phone: its key, which opens nothing any more, leaves this phone, unless a call
+     * already put another account in its place. True when it was removed.
+     */
+    fun dropKey(ctx: Context, token: String): Boolean = synchronized(Api) {
+        val app = ctx.applicationContext
+        if (current(app)?.token != token) return@synchronized false
+        app.getSharedPreferences(NET_PREFS, Context.MODE_PRIVATE).edit().remove("for").remove("token").remove("account").commit()
+        true
+    }
+
     /**
      * Takes the account out of the place net/Api.kt keeps it in ("skiin.net": for, token, account), so the next call
      * makes a new one. Under Api's own lock: its `token()` is synchronized on the object, and must not write a new

@@ -55,6 +55,8 @@ class MyItemsView(
     val loading: Boolean = false,
     val problem: LoadProblem? = null,
     val copyAgeMs: Long? = null,
+    /** My map proposals ("דבר אל המפה"), newest first: rows of their own in the same list. */
+    val proposals: List<MyProposalRow> = emptyList(),
 )
 
 /** What the screen can ask for. */
@@ -89,6 +91,7 @@ fun MyItemsScreen(view: MyItemsView, act: MyItemsActions) {
     var pages by rememberSaveable { mutableIntStateOf(1) }
     var asking by remember { mutableStateOf<MyItem?>(null) }
     val rows = view.rows
+    val all = remember(rows, view.proposals) { MyProposalsRules.merge(rows ?: emptyList(), view.proposals) }
     Column(Modifier.fillMaxSize().background(Ink.Bg).padding(top = bars.top + 8.dp)) {
         Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             TopBar(stringResource(R.string.mine_title), act.back)
@@ -126,15 +129,20 @@ fun MyItemsScreen(view: MyItemsView, act: MyItemsActions) {
                 if (view.loading) items(3) { Card(Modifier.fillMaxWidth().height(84.dp), bg = Ink.SurfaceHi) {} }
                 return@LazyColumn
             }
-            if (rows.isEmpty()) {
+            if (all.isEmpty()) {
                 if (problem == null && !view.loading) item("empty") {
                     Txt(stringResource(R.string.mine_empty), 14.5f, Modifier.fillMaxWidth().padding(vertical = 24.dp, horizontal = 4.dp), color = Ink.Dim, line = 21f)
                 }
                 return@LazyColumn
             }
-            val shown = MyItemsRules.shown(rows.size, pages)
-            items(rows.take(shown), key = { it.item.id }) { row -> ItemRow(row) { asking = row.item } }
-            if (MyItemsRules.more(rows.size, pages)) {
+            val shown = MyItemsRules.shown(all.size, pages)
+            items(all.take(shown), key = { it.key }) { row ->
+                when (row) {
+                    is MyRow.Item -> ItemRow(row.row) { asking = row.row.item }
+                    is MyRow.Proposal -> ProposalRow(row.row)
+                }
+            }
+            if (MyItemsRules.more(all.size, pages)) {
                 // "טעינת המשך בגלילה": this last row enters the screen only at the end of the list, and asks for the next page
                 item("more") {
                     LaunchedEffect(pages) { pages += 1 }

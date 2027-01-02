@@ -501,6 +501,11 @@ class Store:
                2 if weight == 2 else 1, self.clock(), 'review')
         return pid
 
+    def proposals_of(self, aid, since, limit):
+        """The account's own proposals made after `since`, newest first: [(id, site, say, t, status)]."""
+        return self.q('SELECT id, site, say, t, status FROM proposals WHERE account=? AND t>? '
+                      'ORDER BY t DESC, rowid DESC LIMIT ?', aid, since, limit)
+
     def seen_item(self, item_id):
         """Spec 12: a queue item sent twice is recorded once. True when this id is new."""
         if not item_id:

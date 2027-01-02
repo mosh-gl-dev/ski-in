@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Moving the account to another phone by a transfer code (spec 11, "החשבון שלי": "העברה לטלפון חדש" and
+     "העברה מטלפון ישן"; spec 10: 8 digits, 10 minutes, one use). The spec's own wordings are marked; the rest are ours. -->
+<resources>
+    <!-- "N ימי גלישה", inside the sentences below -->
+    <plurals name="mv_days">
+        <item quantity="one">יום גלישה אחד</item>
+        <item quantity="two">%d ימי גלישה</item>
+        <item quantity="many">%d ימי גלישה</item>
+        <item quantity="other">%d ימי גלישה</item>
+    </plurals>
+
+    <!-- the old phone: "העברה לטלפון חדש" -->
+    <string name="mv_out_intro">הקוד מזהה את החשבון בטלפון החדש. בטלפון החדש פתח הגדרות, החשבון שלי, העברה מטלפון ישן, והקלד אותו</string>
+    <string name="mv_out_warn">אחרי ההעברה הטלפון הזה מתנתק מהחשבון. ימי הגלישה נשארים בו לצפייה</string>
+    <string name="mv_out_loading">מבקש קוד…</string>
+    <!-- %1$s: the time left, "9:59" -->
+    <string name="mv_out_left">תקף עוד &#x2066;%1$s&#x2069; דקות, לשימוש אחד</string>
+    <string name="mv_out_qr">אפשר גם לסרוק את הקוד במצלמה של הטלפון החדש</string>
+    <!-- read by the screen reader -->
+    <string name="mv_out_qr_desc">קוד QR של קוד ההעברה</string>
+    <!-- %1$s: the digits, one by one, for the screen reader -->
+    <string name="mv_out_code_desc">קוד ההעברה: %1$s</string>
+    <string name="mv_out_new">קוד חדש</string>
+    <string name="mv_retry">נסה שוב</string>
+    <!-- spec 11 -->
+    <string name="mv_expired">הקוד פג. צור קוד חדש</string>
+    <string name="mv_too_many">יותר מדי קודים. נסה שוב בעוד 10 דקות</string>
+
+    <!-- the old phone after the move; the title is the spec's -->
+    <string name="mv_moved_title">החשבון עבר לטלפון אחר</string>
+    <string name="mv_moved_text">ימי הגלישה נשארים בטלפון הזה לצפייה. הטלפון הזה כבר לא בקבוצה, לא שולח מיקום ולא מגבה לחשבון. הגיבוי האוטומטי כובה.</string>
+    <string name="mv_ok">הבנתי</string>
+
+    <!-- the new phone: "העברה מטלפון ישן" -->
+    <string name="mv_in_intro">הקלד את 8 הספרות שמוצגות בטלפון הישן, במסך החשבון שלי, בשורה העברה לטלפון חדש</string>
+    <string name="mv_in_hint">8 ספרות</string>
+    <string name="mv_in_go">המשך</string>
+    <string name="mv_in_checking">בודק…</string>
+    <string name="mv_bad_code">הקוד הוא 8 ספרות</string>
+    <string name="mv_not_found">הקוד לא נמצא. בדוק את הספרות ונסה שוב</string>
+    <string name="mv_blocked">יותר מדי ניסיונות. נסה שוב בעוד 10 דקות</string>
+    <string name="mv_other">השרת לא ענה. נסה שוב</string>
+
+    <!-- spec 11: "נמצא החשבון של [שם התצוגה]. N ימי גלישה". %1$s: the name; %2$s: "3 ימי גלישה" -->
+    <string name="mv_found">נמצא החשבון של %1$s. %2$s</string>
+    <!-- an account that never chose a name. %1$s: "3 ימי גלישה" -->
+    <string name="mv_found_noname">נמצא חשבון בלי שם. %1$s</string>
+    <string name="mv_found_note">הטלפון הישן יתנתק מהחשבון</string>
+    <!-- spec 11: "בטלפון הזה יש N ימי גלישה. הם יתווספו לחשבון שעובר" -->
+    <plurals name="mv_phone_days">
+        <item quantity="one">בטלפון הזה יש יום גלישה אחד. הוא יתווסף לחשבון שעובר</item>
+        <item quantity="two">בטלפון הזה יש %d ימי גלישה. הם יתווספו לחשבון שעובר</item>
+        <item quantity="many">בטלפון הזה יש %d ימי גלישה. הם יתווספו לחשבון שעובר</item>
+        <item quantity="other">בטלפון הזה יש %d ימי גלישה. הם יתווספו לחשבון שעובר</item>
+    </plurals>
+    <string name="mv_take">העבר לטלפון הזה</string>
+    <string name="mv_cancel">בטל</string>
+    <string name="mv_taking">מעביר…</string>
+
+    <string name="mv_done_title">החשבון עבר לטלפון הזה</string>
+    <string name="mv_done_text">השם, הדמות והקבוצה של החשבון כבר כאן. ההגדרות נשארות כמו שהן בטלפון הזה.</string>
+    <string name="mv_done_restore">שחזר את ימי הגלישה</string>
+    <string name="mv_done_restore_hint">את ימי הגלישה מורידים בהגדרות, בשורה שחזור מגיבוי</string>
+
+    <!-- the old phone is gone; the first sentence is the spec's -->
+    <string name="mv_lost">הטלפון הישן לא אצלי</string>
+    <string name="mv_lost_text">בלי קוד העברה ובלי מספר טלפון אי אפשר לזהות את החשבון</string>
+    <string name="mv_lost_more">אימות מספר טלפון עוד לא פעיל. אם יש לך קובץ ייצוא, אפשר לייבא אותו בהגדרות.</string>
+</resources>

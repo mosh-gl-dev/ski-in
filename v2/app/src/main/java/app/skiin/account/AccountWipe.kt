@@ -20,9 +20,10 @@ object WipeList {
 
     /**
      * Settings files other than "skiin" and "skiin.transfer": the recording's memory of sites, the walkie, the
-     * daily presence id, and the mark of the notification switches (it names the account).
+     * daily presence id, the mark of the notification switches (it names the account), and the key a transfer code
+     * was shown with (app.skiin.handover.MovedAway).
      */
-    val PREFS = listOf("skiin.rec", "skiin.walkie", "skiin.presence", "skiin.notes.sync")
+    val PREFS = listOf("skiin.rec", "skiin.walkie", "skiin.presence", "skiin.notes.sync", "skiin.move")
 
     /** Deletes the folders; false when one of them could not be deleted whole. */
     fun files(filesDir: File, cacheDir: File?): Boolean {

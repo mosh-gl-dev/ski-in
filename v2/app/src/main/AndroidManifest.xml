@@ -67,6 +67,13 @@
                 <data android:pathPattern=".*\\..*\\.skiin" />
                 <data android:pathPattern=".*\\..*\\..*\\.skiin" />
             </intent-filter>
+            <!-- the QR of "העברה לטלפון חדש" (spec 11): skiin://move?code=12345678, read by the phone's camera -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="skiin" android:host="move" />
+            </intent-filter>
         </activity>
 
         <service
