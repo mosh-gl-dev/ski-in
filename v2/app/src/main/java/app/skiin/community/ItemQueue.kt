@@ -219,7 +219,7 @@ object ItemQueue {
             val names = items.map { it.name.removeSuffix(".item") }.toSet()
             // a picture whose item is gone (taken back, or the write was cut between the two files)
             for (f in all) if (f.name.endsWith(".jpg") && f.name.removeSuffix(".jpg") !in names) f.delete()
-            items.sortedBy { it.lastModified() }
+            items.map { it to it.lastModified() }.sortedBy { it.second }.map { it.first }
         }
         for (f in files) {
             // read just before it is sent, and only then with its picture

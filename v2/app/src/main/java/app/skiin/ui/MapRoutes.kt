@@ -16,6 +16,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -28,9 +29,11 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.skiin.Prefs
 import app.skiin.R
+import app.skiin.community.PickFor
 import app.skiin.community.PointPick
 import app.skiin.core.Rules
 import app.skiin.core.day.DayReader
+import app.skiin.core.nav.Level
 import app.skiin.core.sitedoc.Heights
 import app.skiin.core.sites.Site
 import app.skiin.dev.DayRead
@@ -45,14 +48,19 @@ import app.skiin.map.MapActions
 import app.skiin.map.MapMode
 import app.skiin.map.MapPick
 import app.skiin.map.MapScreen
+import app.skiin.map.MapShortcut
 import app.skiin.map.MapSite
+import app.skiin.map.PickedPoint
 import app.skiin.map.edit.LocalEditMyItems
 import app.skiin.map.edit.pendingOverlay
 import app.skiin.map3d.LocalPendingOverlay
 import app.skiin.nav.KeepNavSite
 import app.skiin.nav.NavDraw
 import app.skiin.nav.NavGuidance
+import app.skiin.nav.Quick
+import app.skiin.nav.QuickLines
 import app.skiin.nav.liftCount
+import app.skiin.nav.myPosition
 import app.skiin.onboard.Perm
 import app.skiin.onboard.PermAndroid
 import app.skiin.rec.LightCheck
@@ -60,11 +68,13 @@ import app.skiin.rec.PlaceState
 import app.skiin.rec.RecState
 import app.skiin.rec.RecordingService
 import app.skiin.sites.Sites
+import app.skiin.transfer.HotelPoints
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -174,6 +184,60 @@ fun MountainMapRoute(state: ShellState, mode: MapMode = MapMode.LIVE) {
     val title = shown?.let {
         stringResource(R.string.map_route_title, it.to.nameHe ?: it.to.name, it.totalMinutes, liftCount(it.liftCount))
     }
+    // The destination shortcuts of "חי" (spec 04). They lead from where I am: my position is the start again.
+    val mine = if (shownMode == MapMode.LIVE) myPosition(state) else null
+    val scope = rememberCoroutineScope()
+    var seeking by remember { mutableStateOf(false) }
+    // "תכנון מסלול", and over it the list of the category when there is one: back from the list is the plan
+    fun openPlan(list: Quick? = null) {
+        model.askViewPlan(state.depth + 1, only = false)
+        state.go(Dest.NavPlan)
+        if (list != null) state.go(Dest.NavPick(start = false, quick = list))
+    }
+    val shortcut: (MapShortcut) -> Unit = { s ->
+        val nav = state.nav
+        nav.from = null
+        when (s) {
+            MapShortcut.FRIENDS -> openPlan(Quick.FRIEND)
+            MapShortcut.FOOD -> openPlan(Quick.FOOD)
+            MapShortcut.LIFT -> {
+                // "לרכבל הקרוב": the nearest by the minutes of the way, not in a straight line, at the chosen level.
+                // Without my position or before the network is built there is no nearest: the list of the lifts.
+                val navSite = nav.site
+                if (navSite == null || mine == null) openPlan(Quick.LIFT)
+                else if (!seeking) {
+                    seeking = true
+                    if (!nav.levelRestored) {
+                        nav.levelRestored = true
+                        Level.entries.firstOrNull { it.name == Prefs(context).navLevel }?.let { nav.level = it }
+                    }
+                    val level = nav.level
+                    scope.launch {
+                        val nearest = withContext(Dispatchers.Default) {
+                            QuickLines.of(navSite, Quick.LIFT, mine, level, System.currentTimeMillis()).firstOrNull { it.reachable && it.minutes != null }
+                        }
+                        seeking = false
+                        if (nearest == null) openPlan(Quick.LIFT)
+                        else {
+                            nav.pickTo(nearest.target, through = Quick.LIFT)
+                            openPlan()
+                        }
+                    }
+                }
+            }
+            MapShortcut.HOTEL -> {
+                // the hotel marked for this site, as the plan screen's "למלון" finds it; not marked yet: the list to mark it in
+                val hotel = nav.site?.let { n ->
+                    n.target(HotelPoints.of(context, n.doc.site).ifEmpty { Prefs(context).navHotel })?.takeIf { it.onMap }
+                }
+                if (hotel == null) openPlan(Quick.HOTEL)
+                else {
+                    nav.pickTo(hotel, through = Quick.HOTEL)
+                    openPlan()
+                }
+            }
+        }
+    }
     // spec 11 ("דבר אל המפה"): the edit sheet's "ההצעות שלי" opens "התרומות שלי", and my own proposals that wait for a
     // decision are marked on the map. Both are provided here, over the map screen, to the sheet and to the map view.
     val openMyItems: () -> Unit = { state.go(Dest.MyItems) }
@@ -188,6 +252,7 @@ fun MountainMapRoute(state: ShellState, mode: MapMode = MapMode.LIVE) {
                 },
                 clearRoute = { state.nav.clear() },
                 permissions = { state.go(Dest.PermissionsAgain) },
+                shortcut = shortcut,
             ),
             shownMode,
             noPermission = LiveGate.permissionLine(mode, entry, permission),
@@ -213,14 +278,20 @@ fun SiteMapRoute(state: ShellState, site: String) {
 }
 
 /**
- * "מפת ההר" of [site] in "בחירת נקודה" mode for "איפה על ההר" of "הוספת מידע" (spec 07). "בחר נקודה זו" hands the
- * point under the cross to the form through [PointPick] and goes back; "בטל" and back return without a point.
+ * "מפת ההר" of [site] in "בחירת נקודה" mode (spec 10, rule 12), for [purpose]: "איפה על ההר" of "הוספת מידע" (spec
+ * 07), or "בחר נקודה במפה" of the list a start or a destination of a route is picked from. "בחר נקודה זו" hands the
+ * point under the cross to the caller through [PointPick] and goes back; "בטל" and back return without a point.
+ * A point of a route can be chosen only where the planner can lead: near a run or a station ([PickedPoint.routable]);
+ * the caller makes its target of it with [PickedPoint.take].
  * The site the map showed before is shown again when this screen closes. When no map was opened in this process
  * yet, that is the site [MapSite.ensure] chooses (the one the phone is at), and not the flow's default: the entries
  * that only call ensure (the group's "הראה במפה", a question's notification) must not get the shipped site afterwards.
  */
 @Composable
-fun MapPickRoute(state: ShellState, site: String) {
+fun MapPickRoute(state: ShellState, site: String, purpose: PickFor = PickFor.INFO) {
+    // a point of a route is checked against the network of the site, which is built here when the plan screen under
+    // this one has not built it yet
+    if (purpose.route) KeepNavSite(state)
     val context = LocalContext.current
     val before = remember(site) {
         MapSite.ensure(context)
@@ -247,10 +318,14 @@ fun MapPickRoute(state: ShellState, site: String) {
         MapPick(
             inArea = { lat, lon -> area?.inArea(lat, lon) },
             choose = { lat, lon, near ->
-                PointPick.choose(site, lat, lon, near)
+                PointPick.choose(site, lat, lon, near, purpose)
                 state.back()
             },
             cancel = { state.back() },
+            // null until the network of this site is built: the point cannot be chosen meanwhile
+            routable = if (!purpose.route) null else { e: Double, n: Double ->
+                state.nav.site?.takeIf { it.doc === state.map.loaded?.doc }?.let { PickedPoint.routable(it, e, n) }
+            },
         ),
     )
 }

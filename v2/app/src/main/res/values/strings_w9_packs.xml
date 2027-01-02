@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The detail levels of the map packs (spec 10, rule 11; spec 11, "מפות ואחסון" and "איפה אתה גולש בעיקר").
+     Sizes come in already wrapped in a left-to-right isolate (packs/PackText.kt). -->
+<resources>
+    <string name="pack_level_light">קלה</string>
+    <string name="pack_level_full">מלאה</string>
+    <!-- the picker of "איפה אתה גולש בעיקר" -->
+    <string name="pack_level_pick">רמת פירוט</string>
+    <!-- the picker of "מפות ואחסון" -->
+    <string name="pack_level_pick_new">רמת פירוט להורדות חדשות</string>
+    <!-- what the two levels hold in this version (not the spec's wording: the maps have no decorations yet) -->
+    <string name="pack_level_sub">קלה: מסלולים, רכבלים ופני שטח בסיסיים. מלאה: גם פני שטח מפורטים</string>
+    <!-- the level in the download question and in the menu of a downloaded country -->
+    <string name="pack_level_line">רמת פירוט: %1$s</string>
+    <!-- a downloaded country: level · size · "עודכן" and the date -->
+    <string name="pack_row_done_level">%1$s · %2$s · עודכן %3$s</string>
+    <!-- the menu of a downloaded country -->
+    <string name="pack_to_full">עבור לרמה מלאה</string>
+    <string name="pack_to_light">עבור לרמה קלה</string>
+    <!-- the size of the add-on, before it downloads -->
+    <string name="pack_to_full_sub">הורדה של %1$s</string>
+    <string name="pack_to_full_offline">אין קליטה. המעבר לרמה מלאה דורש הורדה</string>
+    <string name="pack_to_light_sub">מיד, בלי הורדה. פני השטח יוצגו בפירוט נמוך יותר</string>
+    <string name="pack_menu_close">סגור</string>
+</resources>

@@ -27,12 +27,13 @@ import app.skiin.ui.Txt
  * any run is listed and cannot be picked.
  */
 @Composable
-fun NavPickScreen(title: String, targets: List<NavTarget>, withMe: Boolean, onBack: () -> Unit, onMe: () -> Unit, onPick: (NavTarget) -> Unit) {
+fun NavPickScreen(title: String, targets: List<NavTarget>, withMe: Boolean, onBack: () -> Unit, onMe: () -> Unit, onPick: (NavTarget) -> Unit, onMap: (() -> Unit)? = null) {
     Page(gap = 16.dp) {
         TopBar(title, onBack)
         if (withMe) RowGroup(stringResource(R.string.nav_pick_me_group)) {
             LinkRow(stringResource(R.string.nav_my_position), onMe, chevron = false, tag = { Dot(Ink.Primary, 14.dp) })
         }
+        if (onMap != null) RowGroup(stringResource(R.string.w9_pick_nav_title)) { LinkRow(stringResource(R.string.w9_pick_nav_row), onMap) }
         if (targets.isEmpty()) Txt(stringResource(R.string.nav_planning), 14.5f, color = Ink.Dim)
         for (kind in TargetKind.entries) {
             val group = targets.filter { it.kind == kind }

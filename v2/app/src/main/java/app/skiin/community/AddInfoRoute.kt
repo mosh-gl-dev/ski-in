@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.skiin.R
 import app.skiin.avatar.MyAvatar
+import app.skiin.core.packs.QueueItem
 import app.skiin.core.planner.AddDraft
 import app.skiin.core.planner.AddError
 import app.skiin.core.planner.AddField
@@ -38,7 +39,11 @@ import app.skiin.group.NameFirst
 import app.skiin.group.NameFor
 import app.skiin.group.NoNameStep
 import app.skiin.net.Api
+import app.skiin.packs.PackAskDialogs
+import app.skiin.packs.PackDownloads
+import app.skiin.packs.PackLocal
 import app.skiin.packs.PackStore
+import app.skiin.packs.rememberPackAsk
 import app.skiin.sitepage.SitePageRules
 import app.skiin.sites.SiteText
 import app.skiin.sites.Sites
@@ -166,7 +171,23 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
         if (value == null) value = withContext(Dispatchers.IO) { Sites.catalog(context)?.site(site) }
     }
     val community by produceState(CommunityState.LOADING, site) { value = withContext(Dispatchers.IO) { CommunityRepo.load(context, site) } }
-    val mapHere = remember(site) { PackStore.onDevice(context, site) }
+    // read again when a pack is written: the map that was asked for from this form arrives while the form is open
+    val packTick by PackStore.changes.collectAsStateWithLifecycle()
+    val mapHere = remember(site, packTick) { PackStore.onDevice(context, site) }
+    // Spec 07: "מפת המדינה לא הורדה: לחיצה על 'איפה על ההר' מציגה שאלת הורדה עם הגודל ב-MB". The one download question
+    // of the app; the download then runs apart from this screen and the form stays as it is, with its draft.
+    // [wantPoint]: the point was asked for without the map, so "בחירת נקודה" opens when the map is here.
+    var wantPoint by rememberSaveable { mutableStateOf(false) }
+    val packAsk = rememberPackAsk(onStarted = { wantPoint = true })
+    val packsNow by PackDownloads.now.collectAsStateWithLifecycle()
+    val indexTick by PackLocal.indexTick.collectAsStateWithLifecycle()
+    // the country whose pack holds the site, once an index is kept: its download may be on its way already
+    val packCountry by produceState<String?>(null, site, indexTick, mapHere) {
+        value = if (mapHere) null else withContext(Dispatchers.IO) { PackLocal.index(context)?.countryOf(site) }
+    }
+    val packTarget = packCountry?.let { QueueItem.ofCountry(it) }
+    val packPercent = packTarget?.let { packsNow.progress[it]?.percent } ?: 0
+    val whereLoad = packTarget?.let { WhereRules.load(packsNow.state(it), it in packsNow.running, packPercent) }
     val spots by produceState(emptyList<MapSpot>(), site, mapHere) { if (mapHere) value = withContext(Dispatchers.IO) { spotsOf(context, site) } }
     val group by GroupRepo.state.collectAsStateWithLifecycle()
     // the map's "בחירת נקודה" mode, when it exists, hands its point back here
@@ -179,6 +200,26 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
     val sending = PhotoDrafts.sending[site] == true
     var checking by remember { mutableStateOf(false) }
     val busy = sending || checking
+    // the map that was asked for is on the phone: the form goes on to the point, as the tap meant
+    LaunchedEffect(wantPoint, mapHere, busy) {
+        if (WhereRules.goOn(wantPoint, mapHere, busy)) {
+            wantPoint = false
+            state.go(Dest.MapPick(site))
+        }
+    }
+    /** A tap on "איפה על ההר": the point, or first the map (WhereRules.tap). */
+    fun pickPoint() {
+        when (WhereRules.tap(mapHere, whereLoad)) {
+            WhereTap.PICK -> state.go(Dest.MapPick(site))
+            WhereTap.ASK -> packAsk.site(site)
+            WhereTap.WAIT -> wantPoint = true
+            // paused, failed or waiting for Wi-Fi: "מפות ואחסון" has the buttons for it; the draft stays kept
+            WhereTap.PACKS -> {
+                wantPoint = true
+                state.go(Dest.Packs)
+            }
+        }
+    }
     var message by remember { mutableStateOf<String?>(null) }
     var picking by remember { mutableStateOf(false) }
     var leaving by remember { mutableStateOf(false) }
@@ -369,7 +410,10 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
                     { set(draft.copy(name = it)) }, if (draft.kind.named) PlannerRules.NAME_MAX else PlannerRules.TITLE_MAX,
                     err(f), { touched = touched + f },
                 )
-                AddField.POINT -> WhereRow(draft.point?.near?.takeIf { it.isNotEmpty() }, mapHere, { state.go(Dest.MapPick(site)) }, err(f))
+                AddField.POINT -> WhereRow(
+                    draft.point?.near?.takeIf { it.isNotEmpty() }, mapHere, { pickPoint() }, err(f),
+                    load = whereLoad, percent = packPercent, wanted = wantPoint,
+                )
                 AddField.PRICE -> FormField(
                     priceLabel(draft.kind, currency), draft.price, { v -> set(draft.copy(price = v.filter { it.isDigit() })) }, 3,
                     err(f), { touched = touched + f }, number = true,
@@ -394,6 +438,7 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
         Txt(stringResource(R.string.add_explain), 12.5f, color = Ink.Dim, line = 19f)
     }
 
+    PackAskDialogs(packAsk)
     if (picking) SpotPickDialog(spots, { s ->
         picking = false
         set(draft.copy(point = AddPoint(s.lat, s.lon, spotName(s))))

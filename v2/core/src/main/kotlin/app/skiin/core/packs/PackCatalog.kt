@@ -13,9 +13,16 @@ class CatalogCountry(
     val cc: String,
     /** Sites in the country's pack, the map the app ships included (the number the row shows). */
     val sites: Int,
-    /** The bytes a download of the whole country takes: the map the app ships is not counted, it is never fetched. */
+    /**
+     * The bytes a download of the whole country takes at the level "מלאה": the map the app ships is not counted, it
+     * is never fetched.
+     */
     val bytes: Long,
-)
+    /** The same at the level "קלה"; equal to [bytes] when the catalogue names one size only. */
+    val lightBytes: Long = bytes,
+) {
+    fun bytes(level: PackLevel): Long = if (level == PackLevel.Light) lightBytes else bytes
+}
 
 /**
  * The pack catalogue that comes inside the APK (spec 11, "איפה אתה גולש בעיקר": "אין קליטה: רשימת המדינות מוצגת
@@ -41,10 +48,12 @@ object PackCatalog {
         return try {
             root["countries"]?.jsonArray.orEmpty().map { c ->
                 val o = c.jsonObject
+                val bytes = o["bytes"]?.jsonPrimitive?.longOrNull?.coerceAtLeast(0L) ?: 0L
                 CatalogCountry(
                     cc = o["country"]?.jsonPrimitive?.contentOrNull ?: "",
                     sites = o["sites"]?.jsonPrimitive?.intOrNull ?: 0,
-                    bytes = o["bytes"]?.jsonPrimitive?.longOrNull?.coerceAtLeast(0L) ?: 0L,
+                    bytes = bytes,
+                    lightBytes = o["bytes_light"]?.jsonPrimitive?.longOrNull?.takeIf { it in 0L..bytes } ?: bytes,
                 )
             }.filter { PackIndex.CC.matches(it.cc) && it.sites > 0 }
         } catch (e: IllegalArgumentException) {
@@ -54,7 +63,8 @@ object PackCatalog {
 
     /** The same rows from the server's index: its numbers, without the map the app ships ([shipped]). */
     fun of(index: PackIndex, shipped: String): List<CatalogCountry> = index.countries.map { c ->
-        CatalogCountry(c.cc, c.maps.size, c.maps.filter { it.id != shipped }.sumOf { it.bytes })
+        val fetched = c.maps.filter { it.id != shipped }
+        CatalogCountry(c.cc, c.maps.size, fetched.sumOf { it.bytes }, fetched.sumOf { it.bytes(PackLevel.Light) })
     }
 
     /**
@@ -75,8 +85,8 @@ object PackCatalog {
     /**
      * What a download of country [cc] takes, for the room check and the mobile-data question: the exact number of
      * the plan made from the server's index ([planBytes], it leaves out what is already on the phone), or the
-     * catalogue's number while there is no index.
+     * catalogue's number at [level] while there is no index.
      */
-    fun fetchBytes(cc: String, planBytes: Long?, rows: List<CatalogCountry>): Long =
-        planBytes ?: rows.firstOrNull { it.cc == cc }?.bytes ?: 0L
+    fun fetchBytes(cc: String, planBytes: Long?, rows: List<CatalogCountry>, level: PackLevel = PackLevel.Full): Long =
+        planBytes ?: rows.firstOrNull { it.cc == cc }?.bytes(level) ?: 0L
 }

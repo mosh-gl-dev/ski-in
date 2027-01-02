@@ -451,6 +451,7 @@ public site data: no account is read, and they are logged like an anonymous call
 | `GET /v1/maps/index` | `{maps: "skiin-maps/1", sites: <count>, bytes: <total>, countries: [{country, sites, bytes, maps: [{id, name_en, name_he?, version, bytes, map_version}]}]}`, countries sorted by ISO code, maps by id. `bytes` = both `.gz` files (what the phone downloads). `ETag`; `If-None-Match` with it answers `304`. Packed with gzip when the request says `Accept-Encoding: gzip` (~50 KB of JSON) |
 | `GET /v1/maps/<site>/doc` | the doc, `Content-Encoding: gzip`, `Content-Type: application/json`, `ETag: "<version>"`, `X-Map-Version: <N>`; `304` on `If-None-Match`. `404 no_map` for a site without a pack; an id that is not 12 lowercase hex digits is `404 no_route` |
 | `GET /v1/maps/<site>/heights` | the heights (`sitedoc-heights/1`), the same way; its `ETag` is the sha1 of the packed file (12 hex digits) |
+| `GET /v1/maps/<site>/heights-light` | the heights of the detail level "קלה": every second node of the same grid (step 200 m), made from the packed heights on the first request; its own `ETag`; resume as `/heights` |
 
 `version` = the first 12 hex digits of the sha1 of the doc bytes the call sends. `map_version` / `X-Map-Version` = the
 number `GET /v1/site/<site>/map?version=N` continues from: 1 for the packed doc (it is version 1 of that site), N when
@@ -547,13 +548,19 @@ for phones. The 3,500 are a ceiling: a site without skiers is not fetched while 
 than the sites with skiers now still need until 00:00 UTC (`Weather.reserve`: one call per 28 minutes each), so when
 a day is short of calls the sites without skiers give way first (one not fetched for 48 hours loses a day of its
 history), and the total stays inside the 5,000. Each fetch brings the 2 days before today too, so the daily history has a closed row for every day as
-long as a site is fetched once in 48 hours. A pass makes at most 30 calls and stops after 3 failures; a site without
+long as a site is fetched once in 48 hours. When one of the site's last 7 days has no row, or only a row written
+before that day was over (a forecast of it), the fetch asks for the days back to it, up to 7 (`Weather.past_days`,
+`PAST_MAX`): a new site gets its last week at once, and days the server was down or the budget was short are closed
+by the first fetch after them. It is the same one call: Open-Meteo counts a request of up to 2 weeks as one call,
+and 7 days back with 7 ahead are 2 weeks. A hole older than 7 days stays (closing it needs the archive service:
+more calls). The request has 11 variables, and Open-Meteo counts more than 10 as a fraction more than one call
+(about 1.1), so 5,000 of ours are about 5,500 of its 10,000 a day. A pass makes at most 30 calls and stops after 3 failures; a site without
 skiers that failed is tried again after 30 minutes.
 
 | Call | Answer |
 |---|---|
 | `GET /v1/sites/<site>/weather` (public, logged like an anonymous call) | `{site, t (ms of the fetch), source: "open-meteo", stale, today (the site's date), now: {temp_c, code, wind_kmh, snow_depth_cm}, new_snow_24h_cm, days: [{date, code, tmin_c, tmax_c, snow_cm, wind_kmh}] (today and 6 more)}`. `code` is the WMO weather code; numbers are whole except snow (one decimal); a missing value is null. `stale: true` when the service failed and this is the last copy (see `t`). `503 weather_unavailable` when there is no copy at all, `404 no_site` |
-| `GET /v1/sites/<site>/weather/history?from=YYYY-MM-DD&to=YYYY-MM-DD` (public) | `{site, source, days: [...]}` as above, for the days up to today that a fetch saw (at most 120), each with `sky`: the 12 weather codes of 07:00 to 18:00 by the site's clock (null for an hour or a day without them). `400 bad_range` |
+| `GET /v1/sites/<site>/weather/history?from=YYYY-MM-DD&to=YYYY-MM-DD` (public) | `{site, source, sky_from: 7, sky_to: 18, missing: [dates], days: [...]}`: `days` as above, for the days up to today that a fetch saw (the first 120 days of the range), each with `sky`: the 12 weather codes of 07:00 to 18:00 by the site's clock (`sky[0]` is 07:00; null for an hour or a day without them), and `final`: true when the row was written after the day was over at the site (false: a forecast of the rest of that day, as today's always is). `missing`: the days of the range, up to the site's today, that have no row. `400 bad_range` (also for a date that does not exist) |
 
 | Table | What | Kept |
 |---|---|---|
@@ -596,6 +603,7 @@ a day goes up in parts of at most 900 KB; a new copy replaces the old one only w
 | `GET /v1/me/plans` | | `{plans: [{id, t, plan, share}], max: 10}`, the last saved first; `share` is the link of the plan's page or null |
 | `GET /v1/me/plans/<id>` | | `{id, t, plan, share}`; `404 no_plan` |
 | `DELETE /v1/me/plans/<id>` | | `{ok}`; its shared page goes with it |
+| `GET /v1/terms[?have=N]` | public, no account | `{terms:'skiin-terms/1', version, material, updated, sections?: [{h, p}]}`: the terms document in force, from `skiin/terms.json` or `SKIIN_TERMS_FILE`; `sections` only when `version > have`; `version: 0` when the server has no document. `material` is the last version that changed what the user agreed to; `{km}` in a paragraph is the recording range |
 | `POST /v1/me/plans/<id>/share` | | `{ok, link, path: "/p/<link>", t, expires}`. `link` is 22 characters (128 random bits); the page's address is the server's address and `path`. A plan that is shared already gets the same link. `404 no_plan` |
 | `DELETE /v1/me/plans/<id>/share` | | `{ok}`: the page is removed at once; sharing again makes a new link |
 
@@ -702,8 +710,34 @@ A fault that lasts 5 minutes sends one mail (when mail is set up), and not more 
 not "תקין" and the server's own budget of calls out is used up, `note` says so ("מכסת הקריאות היוצאות נוצלה",
 `budget: true`) and so does the mail: the cause is then our budget, not the weather service.
 
+**The health panel** (`admin.Health`, spec 12 "מדדי בריאות"; installed by `Weather.install`, its minute runs from
+`Weather.watch`). `health` has a line for each metric of the spec's table, in its order, each
+`{key, name, state (ok, slow, fault, none), label, last, since, note, value, unit, text}`:
+
+| `key` | Measured from | תקין / איטי / תקלה |
+|---|---|---|
+| `up` | not measured here: only a check from outside can see that the server is down. Always `none` ("לא נמדד") | |
+| `latency` | `Health.took(ms)`, which the HTTP side does not call yet: `none` until it does | median of 5 minutes: to 500 ms / to 2 s / over |
+| `live` | the live points that came in the last 5 minutes: arrival here minus the fix's time on the phone (the point goes on to the group in the same call). Only the median leaves the function | to 5 s / to 15 s / over |
+| `voice` | `Health.voice_sent(ms, ok)`, not called yet: `none` until it is | median of 5 minutes: to 1 s / to 10 s / over, or more than 5% not sent in half an hour |
+| `weather` | `Weather.health` (above) | under 1 h / under 3 h / over |
+| `nightly` | the queue: `publish_failed` in `queue_log` in the last 24 hours is a fault; an approved change or an undo still waiting more than an hour after its 03:00 is a delay | |
+| `errors` | the server's counters (`App.stats`: every request, and those answered 5xx), a minute apart, over 5 minutes | to 1% / to 5% / over |
+| `disk` | the volume of the database file | over 30% free / 10% to 30% / under 10% |
+
+A line with no call of its kind in the last 5 minutes is "תקין" with the note "אין תעבורה"; a line that cannot be
+read is `none` with the kind of failure as its note, and the others go on. A line in "תקלה" for 5 minutes without a
+break sends one mail, and not more than one an hour for that line (the weather line's mail is the weather's own).
+`GET /admin/api/health/<key>` (admin) is the line's last 24 hours:
+`{key, name, unit, from, to, samples: [[t, state, value], ...]}`, a point a minute; a click on a line of the panel
+draws it. The points are kept in memory (the panel must work when the volume is full), so a restart starts the
+graphs again, and they are taken only while the server's own weather refresh is on (`SKIIN_WEATHER_REFRESH`).
+
+`GET /admin/api/live` also gives each site of the list `questions` (open questions) and `pending` (map changes in
+the queue's tab "ממתינים"), and `summary.questions` (open questions at all sites).
+
 ## Not built yet
 
-Sending pushes (FCM), the Play Integrity check of the daily token, pinning the token key on the phone, photos of sites, the other lines of the admin's health panel and its 24-hour graphs (only the weather line exists), building plans on the server (the phone builds them; saving and the shared page exist), the
+Sending pushes (FCM), the Play Integrity check of the daily token, pinning the token key on the phone, photos of sites, three lines of the admin's health panel (the availability needs a check from outside; the response time and the voice relay wait for the HTTP side to report them: `Health.took`, `Health.voice_sent`), building plans on the server (the phone builds them; saving and the shared page exist), the
 partner programme (published changes leave `todo` rows), the recovery phone number (an SMS code; transfer codes exist), share pages of a holiday (the plan's page exists), leaderboards, the group summary, the
 "דיווח בטקסט" queue item (no text-report call exists yet).

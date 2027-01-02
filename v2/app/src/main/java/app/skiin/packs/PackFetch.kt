@@ -2,6 +2,8 @@ package app.skiin.packs
 
 import android.content.Context
 import app.skiin.core.packs.PackIndex
+import app.skiin.core.packs.PackLevel
+import app.skiin.core.packs.PackLevels
 import app.skiin.core.packs.PackMap
 import app.skiin.core.packs.PackMeta
 import app.skiin.core.packs.PackResume
@@ -61,31 +63,45 @@ object PackFetch {
     }
 
     /** The raw bytes of [site]'s files kept so far from a cut download, for the progress of a stopped one. */
-    fun keptBytes(ctx: Context, site: String): Long = gz(ctx, site, DOC).length() + gz(ctx, site, HEIGHTS).length()
+    fun keptBytes(ctx: Context, site: String): Long = PARTS.sumOf { gz(ctx, site, it).length() }
 
     /**
-     * Downloads and installs [map]: both files into [PackStore.tmpDir], resumed where an earlier try stopped, checked
-     * by reading them as a site doc and a height grid, then moved into place (heights first, doc last) and the meta
-     * line written. Until then the site's old pack, if any, stays in use ("עד אז המפה הישנה ממשיכה לשמש").
-     * [onBytes] hears every chunk that arrives; [stop] is asked between chunks. Throws [PackFail].
+     * Downloads and installs [map] at detail level [level]: its files into [PackStore.tmpDir], resumed where an
+     * earlier try stopped, checked by reading them as a site doc and a height grid, then moved into place (heights
+     * first, doc last) and the meta line written. Until then the site's old pack, if any, stays in use ("עד אז המפה
+     * הישנה ממשיכה לשמש"). The level "קלה" asks for the thinned heights (`heights-light`), the level "מלאה" for the
+     * whole grid. A file the phone already has at the server's version is not sent again (a 304): a site that is
+     * there at "קלה" and moves to "מלאה" downloads its heights alone ("יורדת רק התוספת"). A site that is there at
+     * "מלאה" keeps its whole grid whatever is asked. [onBytes] hears every chunk that arrives; [stop] is asked
+     * between chunks. Throws [PackFail].
      */
-    fun site(ctx: Context, map: PackMap, onBytes: (Long) -> Unit, stop: () -> Boolean) {
+    fun site(ctx: Context, map: PackMap, level: PackLevel, onBytes: (Long) -> Unit, stop: () -> Boolean) {
         val old = PackLocal.meta(ctx, map.id)
         val heightsInPlace = PackStore.heightsFile(ctx, map.id).isFile
-        val h = file(ctx, map.id, HEIGHTS, have = old?.heightsEtag?.takeIf { heightsInPlace }, onBytes, stop)
+        val docInPlace = PackStore.docFile(ctx, map.id).isFile
+        val whole = heightsInPlace && old != null && old.level == PackLevel.Full
+        val want = if (whole) PackLevel.Full else map.served(level)
+        val part = if (want == PackLevel.Light) HEIGHTS_LIGHT else HEIGHTS
+        val haveHeights = old?.heightsEtag?.takeIf { heightsInPlace && old.level == want && it.isNotEmpty() }
+        val h = file(ctx, map.id, part, have = haveHeights, onBytes, stop)
         // stopped during the heights: no request for the doc
         if (stop()) return
-        val d = file(ctx, map.id, DOC, have = null, onBytes, stop)
+        // the doc is asked for with the phone's ETag only when the index says the phone has that very doc (a move
+        // between levels); an update always takes the doc the server sends
+        val haveDoc = old?.docEtag?.takeIf { docInPlace && heightsInPlace && it.isNotEmpty() && it == map.version }
+        val d = file(ctx, map.id, DOC, have = haveDoc, onBytes, stop)
         if (stop()) return
-        if (d == null) throw PackFail(false, "doc not sent")
+        if (d == null && old == null) throw PackFail(false, "doc not sent")
         val tmp = PackStore.tmpDir(ctx)
         val docJson = File(tmp, "${map.id}.doc.json")
         val heightsJson = File(tmp, "${map.id}.heights.json")
         try {
-            unpack(gz(ctx, map.id, DOC), docJson)
-            SiteDocParser.parse(docJson.readText(Charsets.UTF_8))
+            if (d != null) {
+                unpack(gz(ctx, map.id, DOC), docJson)
+                SiteDocParser.parse(docJson.readText(Charsets.UTF_8))
+            }
             if (h != null) {
-                unpack(gz(ctx, map.id, HEIGHTS), heightsJson)
+                unpack(gz(ctx, map.id, part), heightsJson)
                 Heights.parse(heightsJson.readText(Charsets.UTF_8))
             }
         } catch (e: Exception) {
@@ -96,18 +112,52 @@ object PackFetch {
             throw PackFail(false, "check ${map.id}: ${e.javaClass.simpleName}")
         }
         if (h != null) move(heightsJson, PackStore.heightsFile(ctx, map.id))
-        move(docJson, PackStore.docFile(ctx, map.id))
-        val meta = PackMeta(d.etag, h?.etag ?: old?.heightsEtag ?: "", d.mapVersion, map.bytes)
-        val metaTmp = File(tmp, "${map.id}.meta")
-        metaTmp.writeText(meta.line(), Charsets.UTF_8)
-        move(metaTmp, PackStore.metaFile(ctx, map.id))
+        if (d != null) move(docJson, PackStore.docFile(ctx, map.id))
+        val meta = PackMeta(
+            d?.etag ?: old?.docEtag ?: "", h?.etag ?: old?.heightsEtag ?: "", d?.mapVersion ?: old?.mapVersion ?: 1,
+            map.bytes(want), want,
+        )
+        writeMeta(ctx, map.id, meta)
         forget(ctx, map.id)
         PackStore.changed()
     }
 
+    /**
+     * "מעבר מ'מלאה' ל'קלה' ... מיד, בלי הורדה": thins the height grid of [site] on the phone ([PackLevels.thin], the
+     * grid the server sends for the level) and marks the site "קלה". [bytes]: the index's size of the site at the
+     * level, null when there is no index (the old number stays). False when the site is not on the phone at
+     * "מלאה". A grid that cannot be thinned stays and the site is marked all the same. Blocking; the caller holds
+     * the site's lock.
+     */
+    fun thin(ctx: Context, site: String, bytes: Long?): Boolean {
+        val old = PackLocal.meta(ctx, site) ?: return false
+        if (old.level != PackLevel.Full || !PackStore.downloaded(ctx, site)) return false
+        val file = PackStore.heightsFile(ctx, site)
+        val text = try {
+            PackLevels.thin(file.readText(Charsets.UTF_8))?.also { Heights.parse(it) }
+        } catch (e: Exception) {
+            null
+        }
+        if (text != null) {
+            val tmp = File(PackStore.tmpDir(ctx), "$site.heights.json")
+            tmp.writeText(text, Charsets.UTF_8)
+            move(tmp, file)
+        }
+        // no ETag: the grid on the phone is no file of the server, so a later download never takes it for one
+        writeMeta(ctx, site, PackMeta(old.docEtag, "", old.mapVersion, bytes ?: old.bytes, PackLevel.Light))
+        forget(ctx, site)
+        return true
+    }
+
+    private fun writeMeta(ctx: Context, site: String, meta: PackMeta) {
+        val metaTmp = File(PackStore.tmpDir(ctx), "$site.meta")
+        metaTmp.writeText(meta.line(), Charsets.UTF_8)
+        move(metaTmp, PackStore.metaFile(ctx, site))
+    }
+
     /** The kept parts of a site's download: gone once it is installed, or when it is cancelled. */
     fun forget(ctx: Context, site: String) {
-        for (part in listOf(DOC, HEIGHTS)) {
+        for (part in PARTS) {
             gz(ctx, site, part).delete()
             tag(ctx, site, part).delete()
         }
@@ -215,4 +265,8 @@ object PackFetch {
 
     private const val DOC = "doc"
     private const val HEIGHTS = "heights"
+
+    /** The heights of the level "קלה" (v2/server/skiin/maps.py, LIGHT_PART). */
+    private const val HEIGHTS_LIGHT = "heights-light"
+    private val PARTS = listOf(DOC, HEIGHTS, HEIGHTS_LIGHT)
 }

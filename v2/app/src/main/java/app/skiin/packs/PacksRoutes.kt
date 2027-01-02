@@ -16,6 +16,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.skiin.Prefs
 import app.skiin.core.packs.CatalogCountry
 import app.skiin.core.packs.PackCatalog
+import app.skiin.core.packs.PackLevel
 import app.skiin.core.packs.PackPlan
 import app.skiin.core.packs.QueueItem
 import app.skiin.core.packs.QueueState
@@ -66,6 +67,8 @@ fun PacksRoute(state: ShellState, prefs: Prefs) {
     val summary = rememberSummary(ctx, reload)
     val now by PackDownloads.now.collectAsStateWithLifecycle()
     var auto by remember { mutableStateOf(prefs.autoMapUpdates) }
+    // "רמת פירוט להורדות חדשות": the sizes under "אפשר להוריד" follow it at once
+    var fresh by remember { mutableStateOf(PackLocal.freshLevel(ctx)) }
     remember { RecPlace.publish(ctx) }
     val place by PlaceState.status.collectAsStateWithLifecycle()
     // the download question of this screen: it stays here, where the row shows the progress
@@ -79,10 +82,13 @@ fun PacksRoute(state: ShellState, prefs: Prefs) {
             PackRowView(
                 p.cc, SiteText.country(p.cc), p.sites, p.diskBytes, date(s?.writtenMs?.get(p.cc) ?: 0L),
                 if (p.hasUpdate) p.fetchBytes else 0L, p.cc in s?.main.orEmpty(), load(now, p.cc),
+                level = p.level.takeIf { p.hasLevels }, upBytes = p.upBytes,
             )
         },
         available = s?.available.orEmpty().map { p ->
-            PackRowView(p.cc, SiteText.country(p.cc), p.sites, p.fetchBytes, null, 0L, p.cc in s?.main.orEmpty(), load(now, p.cc))
+            // a country whose download waits in the queue keeps the level it was asked for at
+            val bytes = if (now.item(QueueItem.ofCountry(p.cc)) != null) p.fetchBytes else p.fetchBytesAt(fresh)
+            PackRowView(p.cc, SiteText.country(p.cc), p.sites, bytes, null, 0L, p.cc in s?.main.orEmpty(), load(now, p.cc))
         },
         offline = s != null && s.net == app.skiin.core.packs.PackNet.None,
         noIndex = s != null && s.index == null,
@@ -91,6 +97,7 @@ fun PacksRoute(state: ShellState, prefs: Prefs) {
         // "חופשה בתהליך": the stay's anchor site; its pack's deletion asks the mid-holiday question
         tripCc = anchor.takeIf { it.isNotEmpty() }?.let { s?.index?.countryOf(it) },
         tripSite = anchor.takeIf { it.isNotEmpty() }?.let { Sites.cached()?.site(it)?.let(SiteText::title) },
+        fresh = fresh,
     )
     PacksScreen(
         view,
@@ -112,6 +119,18 @@ fun PacksRoute(state: ShellState, prefs: Prefs) {
                 prefs.autoMapUpdates = it
             },
             main = { state.go(Dest.MainCountries(firstRun = false)) },
+            level = { cc, to ->
+                if (to == PackLevel.Full) ask.levelFull(cc)
+                else scope.launch {
+                    withContext(Dispatchers.IO) { PackDownloads.levelLight(ctx, cc) }
+                    reload++
+                }
+            },
+            fresh = {
+                fresh = it
+                PackLocal.setFreshLevel(ctx, it)
+                reload++
+            },
         ),
     )
     PackAskDialogs(ask)
@@ -179,12 +198,15 @@ fun MainCountriesRoute(state: ShellState, prefs: Prefs, firstRun: Boolean, done:
     // what is saved, counted and downloaded: never a country whose row the list no longer has (MainChoice)
     val picked = MainChoice.picked(chosen, catalog)
     var askCell by remember { mutableStateOf(false) }
+    // "בורר רמת פירוט ... קובע את הרמה לכל המדינות שסומנו; הגדלים בשורות מתעדכנים". It is the level of new downloads,
+    // the same one "מפות ואחסון" shows.
+    var level by remember { mutableStateOf(PackLocal.freshLevel(ctx)) }
     // the number of the country (the server's, or the APK's until it comes), without the map the app ships
     val rows = PackCatalog.firstRunOrder(catalog, hereCc).map { c ->
-        MainRowView(c.cc, SiteText.country(c.cc), c.sites, c.bytes, c.cc == hereCc)
+        MainRowView(c.cc, SiteText.country(c.cc), c.sites, c.bytes(level), c.cc == hereCc)
     }
     // the room check and the mobile-data question count the catalogue's size while no plan can be made
-    val fetch = picked.sumOf { cc -> PackCatalog.fetchBytes(cc, s?.plan(cc)?.fetchBytes, catalog) }
+    val fetch = picked.sumOf { cc -> PackCatalog.fetchBytes(cc, s?.plan(cc)?.fetchBytesAt(level), catalog, level) }
     val view = MainCountriesView(
         firstRun = firstRun,
         rows = rows,
@@ -194,12 +216,13 @@ fun MainCountriesRoute(state: ShellState, prefs: Prefs, firstRun: Boolean, done:
         net = s?.net ?: app.skiin.core.packs.PackNet.None,
         // only when the catalogue of the APK was read and gave nothing either
         noIndex = s != null && index == null && bundled != null && catalog.isEmpty(),
+        level = level,
     )
 
     fun finish(download: Boolean, cellular: Boolean) {
         prefs.mainCountries = picked
         // on mobile data without the confirmation the queue waits for the next Wi-Fi ("ההורדה מתחילה לבד")
-        if (download) for (cc in picked) PackDownloads.downloadCountry(ctx, cc, cellular)
+        if (download) for (cc in picked) PackDownloads.downloadCountry(ctx, cc, cellular, level)
         if (firstRun) done() else state.back()
     }
     MainCountriesScreen(
@@ -212,6 +235,10 @@ fun MainCountriesRoute(state: ShellState, prefs: Prefs, firstRun: Boolean, done:
             },
             go = { finish(download = true, cellular = false) },
             cellular = { askCell = true },
+            level = {
+                level = it
+                PackLocal.setFreshLevel(ctx, it)
+            },
             // "אבחר אחר כך" leaves without keeping anything, except without reception, where the spec lets one choose
             // ("בלי קליטה: אפשר לבחור") and the choice is kept as the preference; opened again, "שמור בלי להוריד"
             later = {

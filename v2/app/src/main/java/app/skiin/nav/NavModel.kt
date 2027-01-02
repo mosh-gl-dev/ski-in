@@ -120,7 +120,7 @@ class NavModel {
     private fun again(t: NavTarget?, next: NavSite): NavTarget? {
         if (t == null) return null
         next.target(t.id)?.let { return it }
-        if (!t.id.startsWith(FriendTargets.ID_PREFIX)) return null
+        if (!t.id.startsWith(FriendTargets.ID_PREFIX) && !t.id.startsWith(app.skiin.map.PickedPoint.ID_PREFIX)) return null
         return NavTarget(t.id, t.kind, t.title, t.sign, t.end, next.planner.nodeOf(t.end) >= 0)
     }
 

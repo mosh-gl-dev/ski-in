@@ -16,17 +16,24 @@ The server also refreshes by itself (spec 12: "מתעדכן כל 30 דקות ל�
 has a row for every day, also of a site nobody opened: `refresh()` is one pass, called once a minute from its own
 thread (web.serve) when `auto` is on. It takes its calls from the same budget, so it can never go over it. All the
 catalogue's sites every 3 hours are far more calls than the budget has in a day, so the slow interval is stretched to
-what fits (`slow_ms`); each fetch asks for the 2 days before today too, so a site fetched less than once in 48 hours
-is the first that would lose a day.
+what fits (`slow_ms`); each fetch asks for the 2 days before today too, and for up to 7 when one of the site's last
+7 days has no row in the history or only a forecast of it (`Weather.past_days`: a new site, a server that was down,
+days the budget was short). Open-Meteo counts a request of up to 2 weeks as one call, and 7 days back with the 7
+ahead are exactly 2 weeks, so closing a hole costs no call. A hole older than 7 days stays: closing it would take
+calls to another service (the archive), which the budget does not have.
 
-`health()` is the weather line of the admin's health panel and `watch()` its alert (spec 12, "מדדי בריאות").
+`health()` is the weather line of the admin's health panel and `watch()` its alert (spec 12, "מדדי בריאות"). The other
+lines of the panel are in skiin/admin.py (`Health`), which this module installs: the admin's live view and the
+minute's tick already pass through here (`admin`, `watch`).
 
 The fetcher is injected (`Weather(fetch=...)`): the tests never touch the network."""
+import datetime
 import json
 import threading
 import urllib.parse
 import urllib.request
 
+from .admin import Health
 from .store import Err
 
 FRESH_MS = 30 * 60_000            # spec 12: "לכל היותר פעם ב-30 דקות"
@@ -56,6 +63,9 @@ PASS_MAX = 30                     # not in the spec: calls out in one pass (a mi
 PASS_FAILS = 3                    # not in the spec: a pass stops after this many failures (the service is down)
 IDLE_FAIL_WAIT_MS = 30 * 60_000   # not in the spec: a site without skiers whose fetch failed is tried again after this
 PAST_DAYS = 2                     # not in the spec: days before today in each fetch, which close the history's rows
+# Not in the spec: the most days before today in one fetch, asked only when the history has a hole in them. With the 7
+# days of forecast it is 2 weeks, the longest request Open-Meteo counts as one call (more is counted as more).
+PAST_MAX = 7
 SKY_FROM, SKY_TO = 7, 18          # spec 12: "מצב השמיים לפי שעה מ-07:00 עד 18:00" (both hours included: 12 values)
 HEALTH_OK_MS = 3_600_000          # spec 12, "מדדי בריאות", the weather line: "תקין" under an hour
 HEALTH_FAULT_MS = 3 * 3_600_000   # "תקלה" over 3 hours
@@ -86,13 +96,13 @@ def fetch_url(url):
         return r.read()
 
 
-def request_url(lat, lon):
+def request_url(lat, lon, past_days=PAST_DAYS):
     q = {
         'latitude': '%.4f' % lat, 'longitude': '%.4f' % lon,
         'current': 'temperature_2m,weather_code,wind_speed_10m',
         'hourly': 'snowfall,snow_depth,weather_code',
         'daily': 'weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,wind_speed_10m_max',
-        'timezone': 'auto', 'past_days': str(PAST_DAYS), 'forecast_days': str(FORECAST_DAYS),
+        'timezone': 'auto', 'past_days': str(past_days), 'forecast_days': str(FORECAST_DAYS),
     }
     return URL + '?' + urllib.parse.urlencode(q)
 
@@ -164,6 +174,7 @@ class Weather:
         self.failed = {}                                   # site -> when its last fetch failed (ms)
         self.budget = BUDGET
         self.spent = {}                                    # window (ms) -> [which window, calls out in it]
+        self.system = None                                 # the whole health panel (skiin/admin.py), set by install
 
     def _may_fetch(self, now):
         """Takes one outbound call from the budget of every window; False, and nothing taken, when one is used up."""
@@ -234,11 +245,24 @@ class Weather:
                 raise Err(503, 'weather_unavailable', HE_NONE)
             return self._answer(s.id, now, text, False)
 
+    def past_days(self, s, now):
+        """How many days before today the next fetch of the site asks for: PAST_DAYS, and up to PAST_MAX when one of
+        those days has no row in the history, or a row written before the day was over (a forecast of it). The same
+        one call either way."""
+        try:
+            today = datetime.date.fromisoformat(s.local_day(now)[0])
+            back = [(today - datetime.timedelta(days=k)).isoformat() for k in range(1, PAST_MAX + 1)]
+            done = {day for day, t in self.st.q('SELECT day, t FROM weather_day WHERE site=? AND day>=? AND day<=?',
+                                                s.id, back[-1], back[0]) if s.local_day(t)[0] > day}
+            return max([PAST_DAYS] + [k for k, day in enumerate(back, 1) if day not in done])
+        except Exception:                                  # noqa: BLE001 - the history cannot be read: the usual call
+            return PAST_DAYS
+
     def _pull(self, s, now):
         """One call out for a site, and its answer stored: the copy and the history's rows. The text of the copy, or
         None when the call or its answer failed. The caller holds the site's lock and took the call from the budget."""
         try:
-            body, history = parse(self.fetch(request_url(s.lat, s.lon)))
+            body, history = parse(self.fetch(request_url(s.lat, s.lon, self.past_days(s, now))))
         except Exception as e:                             # noqa: BLE001 - the service is outside: any failure
             self.failed[s.id] = now
             self.log('weather %s: %s' % (s.id, type(e).__name__))
@@ -373,6 +397,7 @@ class Weather:
     def watch(self):
         """The alert, once a minute after `refresh`: "תקלה" for 5 minutes without a break sends one message, and
         not more than one an hour. True when one went out."""
+        self.tick()
         now = self.st.clock()
         h = self.health()
         if h['state'] != 'fault':
@@ -390,6 +415,16 @@ class Weather:
                         + (HE_BUDGET_MAIL if h['budget'] else ''))
         return True
 
+    def tick(self):
+        """The minute's look of the whole health panel (skiin/admin.py: a sample of every line for its 24-hour graph,
+        and the alert of the lines other than this one). Never raises: the weather loop must go on."""
+        if self.system is None:
+            return
+        try:
+            self.system.tick()
+        except Exception as e:                             # noqa: BLE001 - keep the loop alive
+            self.log('health tick: %s' % type(e).__name__)
+
     def admin(self, live):
         """Adds to the admin's live view (Store.admin_live) the "מזג האוויר עכשיו" column, from the kept copy only
         (the view never makes a call out), and the health line."""
@@ -397,8 +432,10 @@ class Weather:
             r = self.st.one('SELECT t, body FROM weather_cache WHERE site=?', row['id'])
             now = (json.loads(r[1]).get('now') or {}) if r else {}
             row['weather'] = {'t': r[0], 'temp_c': now.get('temp_c'), 'code': now.get('code')} if r else None
-        live['health'] = [self.health()]
-        return live
+        if self.system is None:
+            live['health'] = [self.health()]
+            return live
+        return self.system.view(live)                      # every line of the panel, and the list's other columns
 
     @staticmethod
     def _answer(site, t, text, stale):
@@ -410,12 +447,27 @@ class Weather:
         s = self.site(site_id)
         if not (_is_day(start) and _is_day(end)) or end < start:
             raise Err(400, 'bad_range')
-        rows = self.st.q('SELECT day, code, tmin, tmax, snow_cm, wind_kmh, sky FROM weather_day WHERE site=? '
-                         'AND day>=? AND day<=? ORDER BY day LIMIT ?', s.id, start, end, HISTORY_MAX_DAYS)
-        return {'site': s.id, 'source': SOURCE,
+        try:
+            d0, d1 = datetime.date.fromisoformat(start), datetime.date.fromisoformat(end)
+        except ValueError:                                 # 2026-02-30
+            raise Err(400, 'bad_range')
+        # one answer holds the first HISTORY_MAX_DAYS days of the range, and the history has no day after the
+        # site's today: the rows of those days, and the days among them that no fetch saw
+        last = min(d1, datetime.date.fromisoformat(s.local_day(self.st.clock())[0]),
+                   d0 + datetime.timedelta(days=HISTORY_MAX_DAYS - 1))
+        rows = self.st.q('SELECT day, code, tmin, tmax, snow_cm, wind_kmh, sky, t FROM weather_day WHERE site=? '
+                         'AND day>=? AND day<=? ORDER BY day LIMIT ?', s.id, start, last.isoformat(),
+                         HISTORY_MAX_DAYS)
+        have = {r[0] for r in rows}
+        missing = [d for d in ((d0 + datetime.timedelta(days=k)).isoformat() for k in range((last - d0).days + 1))
+                   if d not in have]
+        # `final`: the row was written after the day was over at the site, so its numbers are what was measured
+        # and not a forecast of the rest of the day
+        return {'site': s.id, 'source': SOURCE, 'sky_from': SKY_FROM, 'sky_to': SKY_TO, 'missing': missing,
                 'days': [{'date': r[0], 'code': r[1], 'tmin_c': _num(r[2]), 'tmax_c': _num(r[3]),
                           'snow_cm': r[4], 'wind_kmh': _num(r[5]),
-                          'sky': json.loads(r[6]) if r[6] else None} for r in rows]}
+                          'sky': json.loads(r[6]) if r[6] else None,
+                          'final': s.local_day(r[7])[0] > r[0]} for r in rows]}
 
     # ------------------------------------------------------------------ HTTP: public site data, logged like anonymous
 
@@ -423,12 +475,22 @@ class Weather:
         r = app.route
         r('GET', r'/v1/sites/(?P<site>[0-9a-f]{12})/weather', self.h_get, auth='quiet')
         r('GET', r'/v1/sites/(?P<site>[0-9a-f]{12})/weather/history', self.h_history, auth='quiet')
+        # the whole health panel of the admin's live view: its lines come out through `admin`, its minute through
+        # `watch`, and the 24 hours of one line through this call
+        self.system = Health(app, self)
+        r('GET', r'/admin/api/health/(?P<key>[a-z]{2,12})', self.h_health, auth='admin')
 
     def h_get(self, rq, site):
         return 200, self.get(site)
 
     def h_history(self, rq, site):
         return 200, self.history(site, rq.query.get('from') or '', rq.query.get('to') or '')
+
+    def h_health(self, rq, key):
+        out = self.system.graph(key)
+        if out is None:
+            raise Err(404, 'no_metric')
+        return 200, out
 
 
 def _is_day(s):

@@ -27,7 +27,8 @@ object SiteMaps {
      */
     fun countries(ctx: Context, catalog: SiteCatalog): List<String> {
         val index = PackLocal.index(ctx)
-        val downloaded = PackStore.sites(ctx).sortedBy { PackLocal.writtenMs(ctx, it) }
+        // the times are read once: a pack written during the sort would break the order's contract
+        val downloaded = PackStore.sites(ctx).map { it to PackLocal.writtenMs(ctx, it) }.sortedBy { it.second }.map { it.first }
             .mapNotNull { index?.countryOf(it) ?: catalog.site(it)?.countries?.firstOrNull() }
         val shipped = listOfNotNull(catalog.site(PackStore.SHIPPED)?.countries?.firstOrNull())
         return (downloaded + shipped).distinct().also { known = it }

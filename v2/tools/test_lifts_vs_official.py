@@ -1,8 +1,9 @@
-"""Tests of lifts_vs_official.py: the chaining rule, the matching and the ranks of the work list. No network, no files.
+"""Tests of lifts_vs_official.py: the chaining rule, the matching and the ranks of the work list, the state registers
+and the third source (on recorded samples). No network; the only files are in a temporary folder.
 
   python -I -X utf8 v2/tools/test_lifts_vs_official.py
 """
-import os, sys, unittest
+import contextlib, io, json, os, shutil, sys, tempfile, unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lifts_vs_official as L
@@ -328,6 +329,343 @@ class Sheets(unittest.TestCase):
         self.assertEqual(len(L.sheet_crops([[47.0, 11.0], [47.01, 11.0]], L.SHEET_LONG_M)), 1)
         self.assertEqual(len(L.sheet_crops([[47.0, 11.0], [47.01, 11.0]], L.SHEET_LONG_M + 1)), 2)
         self.assertEqual(len(L.sheet_crops([[47.0, 11.0], [47.01, 11.0]], None)), 1)
+
+
+# ---- recorded samples (cut to the fields that matter) ----------------------------------------------------------------
+# Overpass `out meta geom`, 2027-01-02. (c) OpenStreetMap contributors, ODbL. The names of the editors are replaced.
+OVERPASS_SAMPLE = {
+    'version': 0.6, 'generator': 'Overpass API', 'elements': [
+        {'type': 'way', 'id': 227817176, 'timestamp': '2026-12-09T10:00:00Z', 'version': 9, 'changeset': 1, 'user': 'someone', 'uid': 1,
+         'geometry': [{'lat': 47.3299093, 'lon': 13.3201526}, {'lat': 47.3233329, 'lon': 13.2907161}],
+         'tags': {'aerialway': 'cable_car', 'aerialway:occupancy': '145', 'name': 'G-Link Wagrain', 'start_date': '2013'}},
+        {'type': 'way', 'id': 226625461, 'timestamp': '2026-12-30T10:00:00Z', 'version': 8, 'changeset': 2, 'user': 'someone', 'uid': 1,
+         'geometry': [{'lat': 47.2674493, 'lon': 12.7603501}, {'lat': 47.26265, 'lon': 12.7607283}],
+         'tags': {'access': 'private', 'disused:aerialway': 't-bar', 'name': 'Lechnerberg 2 (stillgelegt)', 'oneway': 'yes'}},
+        {'type': 'way', 'id': 27313351, 'timestamp': '2024-11-07T10:00:00Z', 'version': 14, 'changeset': 3, 'user': 'someone', 'uid': 1,
+         'geometry': [{'lat': 47.40636, 'lon': 9.9257085}, {'lat': 47.4012006, 'lon': 9.9374313}],
+         'tags': {'removed:aerialway': 'chair_lift', 'was:name': 'Doppelsesselbahn Niedere'}},
+        {'type': 'way', 'id': 224491888, 'timestamp': '2015-06-01T10:00:00Z', 'version': 3, 'changeset': 4, 'user': 'someone', 'uid': 1,
+         'geometry': [{'lat': 47.2740442, 'lon': 13.4456418}, {'lat': 47.2732684, 'lon': 13.4463446}],
+         'tags': {'aerialway:occupancy': '8', 'name': 'Weltcupexpress', 'railway': 'funicular', 'ref': '16'}},
+        {'type': 'way', 'id': 5, 'timestamp': '2020-01-01T10:00:00Z', 'version': 1, 'geometry': [{'lat': 47.0, 'lon': 13.0}, {'lat': 47.0, 'lon': 13.001}],
+         'tags': {'aerialway': 'station', 'building': 'yes'}},
+        {'type': 'node', 'id': 6, 'lat': 47.0, 'lon': 13.0, 'tags': {'aerialway': 'pylon'}}]}
+# vogis:seilbahn (Land Vorarlberg, CC BY 4.0) and Liftanlagen Land Salzburg (CC BY 4.0), 2027-01-02
+VORARLBERG_SAMPLE = [
+    {'type': 'Feature', 'id': 'seilbahn.23', 'geometry': {'type': 'MultiLineString', 'coordinates': [[[9.85027422, 47.44136332], [9.84977531, 47.43853245]]]},
+     'properties': {'name': 'Berchtoldshöhe', 'typ': 'Schlepplift', 'subtyp': 'Schlepplift mit hoher Seilführung', 'zustand': 'außer Betrieb'}},
+    {'type': 'Feature', 'id': 'seilbahn.3', 'geometry': {'type': 'MultiLineString', 'coordinates': [[[10.14594012, 47.21257311], [10.13908944, 47.22421427]]]},
+     'properties': {'name': 'Schlossköpfe', 'typ': 'Seilbahn', 'subtyp': 'Doppelsessellift', 'zustand': 'in Betrieb'}},
+    {'type': 'Feature', 'id': 'seilbahn.278', 'geometry': {'type': 'MultiLineString', 'coordinates': [[[9.81045154, 47.44964961], [9.80421807, 47.45057157]]]},
+     'properties': {'name': 'Zoll-Bereute', 'typ': 'Materialseilbahn', 'subtyp': 'landwirtschaftliche Materialseilbahn', 'zustand': 'außer Betrieb'}},
+    {'type': 'Feature', 'id': 'seilbahn.9', 'geometry': {'type': 'MultiLineString', 'coordinates': [[[9.9, 47.3], [9.91, 47.3]]]},
+     'properties': {'name': 'Alt', 'typ': 'Schlepplift', 'subtyp': 'Schlepplift mit niederer Seilführung', 'zustand': '2009 in Betrieb'}}]
+SALZBURG_SAMPLE = [
+    {'type': 'Feature', 'id': 1, 'geometry': {'type': 'LineString', 'coordinates': [[13.652270187476201, 47.12461256248983], [13.649000237080406, 47.12829251221927]]},
+     'properties': {'Name': 'Sonnenalm', 'Anlagenart': 'Sessellift (fixgeklemmt)', 'Status': 'laufend'}},
+    {'type': 'Feature', 'geometry': {'type': 'LineString', 'coordinates': [[13.167290989712619, 47.232992573974904], [13.164509359109596, 47.22808197910896]]},
+     'properties': {'Name': 'Sonnenbahn-Großarltal', 'Anlagenart': 'Sessellift (fixgeklemmt)', 'Status': 'ruhend'}}]
+
+
+def register(xy, state, kind='big', name='R'):
+    return {'name': name, 'kind': kind, 'state': state, 'state_word': state, 'source': 'salzburg', 'pts': [tuple(q) for q in ll(xy)]}
+
+
+def way(id, xy, tags, edited='2026-06-01'):
+    return {'id': id, 'tags': tags, 'pts': ll(xy), 'edited': edited, 'version': 1}
+
+
+class Registers(unittest.TestCase):
+    def test_vorarlberg_sample(self):
+        r = L.register_rows(VORARLBERG_SAMPLE, 'vorarlberg', 'name', ('typ', 'subtyp'), 'zustand')
+        self.assertEqual([(x['name'], x['kind'], x['state']) for x in r],
+                         [('Berchtoldshöhe', 'drag', 'außer Betrieb'), ('Schlossköpfe', 'big', 'in_service'), ('Alt', 'drag', '')])      # (no goods ropeway)
+        self.assertEqual(r[0]['pts'][0], (47.44136332, 9.85027422))
+        self.assertEqual(r[2]['state_word'], '2009 in Betrieb')
+
+    def test_salzburg_sample(self):
+        r = L.register_rows(SALZBURG_SAMPLE, 'salzburg', 'Name', ('Anlagenart',), 'Status')
+        self.assertEqual([(x['name'], x['kind'], x['state'], x['source']) for x in r],
+                         [('Sonnenalm', 'big', 'in_service', 'salzburg'), ('Sonnenbahn-Großarltal', 'big', 'ruhend', 'salzburg')])
+
+    def test_a_surveyed_line_takes_the_state_of_the_register_line_on_it(self):
+        off = [surveyed('A', [(0, 0), (800, 0)]), surveyed('B', [(0, 500), (800, 500)]), surveyed('C', [(0, 900), (800, 900)], 'big', 'En service')]
+        n = L.add_state(off, [register([(5, 3), (790, -4)], 'ruhend'), register([(0, 900), (800, 900)], 'ruhend'), register([(0, 300), (800, 300)], 'in_service')], M)
+        self.assertEqual(n, 1)
+        self.assertEqual((off[0]['state'], off[0]['state_source'], off[0]['state_name']), ('ruhend', 'salzburg', 'R'))
+        self.assertEqual(off[1]['state'], '')                 # (no register line on it)
+        self.assertEqual(off[2]['state'], 'En service')       # (a state the survey gave is kept)
+
+    def test_the_register_line_of_the_same_class_and_one_that_says_nothing(self):
+        off = [surveyed('A', [(0, 0), (800, 0)], 'drag')]
+        L.add_state(off, [register([(0, 0), (800, 0)], 'ruhend', 'big'), register([(0, 10), (800, 10)], 'in_service', 'drag')], M)
+        self.assertEqual(off[0]['state'], 'in_service')
+        off = [surveyed('A', [(0, 0), (800, 0)], 'drag')]
+        self.assertEqual(L.add_state(off, [register([(0, 0), (800, 0)], '', 'drag')], M), 0)
+        self.assertEqual(off[0]['state'], '')
+
+    def test_a_state_gives_austria_ranks_1_and_2(self):
+        off = [surveyed('A', [(0, 0), (800, 0)], 'drag'), surveyed('B', [(0, 500), (800, 500)], 'drag'), surveyed('C', [(0, 900), (800, 900)])]
+        L.add_state(off, [register([(0, 0), (800, 0)], 'ruhend', 'drag'), register([(0, 500), (800, 500)], 'in_service', 'drag'),
+                          register([(0, 900), (800, 900)], 'ad Acta')], M)
+        w = work([ours('a', [(0, 0), (800, 0)], 't-bar'), ours('b', [(0, 500), (800, 500)], 't-bar', 'disused')], off)
+        self.assertEqual([(x['rank'], x['lift'], x['state_source']) for x in w], [(1, 'a', 'salzburg'), (2, 'b', 'salzburg')])
+        self.assertEqual(w[0]['case'], 'we show it working, the survey says: ruhend')      # (and C, not in service, is not "missing")
+
+
+class OsmSource(unittest.TestCase):
+    def test_the_recorded_answer(self):
+        ways = L.osm_ways(json.dumps(OVERPASS_SAMPLE).encode())
+        self.assertEqual([w['id'] for w in ways], [227817176, 226625461, 27313351, 224491888, 5])
+        self.assertEqual(sorted(ways[0]), ['edited', 'id', 'pts', 'tags', 'version'])          # (nothing of who edited it)
+        self.assertEqual((ways[0]['pts'][0], ways[0]['edited'], ways[0]['version']), ([47.3299093, 13.3201526], '2026-12-09', 9))
+        rows = L.osm_rows(ways)
+        self.assertEqual([(r['id'], r['liftType'], r['status'], r['name']) for r in rows],
+                         [('way/227817176', 'cable_car', 'operating', 'G-Link Wagrain'), ('way/226625461', 't-bar', 'disused', 'Lechnerberg 2 (stillgelegt)'),
+                          ('way/27313351', 'chair_lift', 'removed', ''), ('way/224491888', 'funicular', 'operating', 'Weltcupexpress')])
+        self.assertEqual(rows[0]['src'], ['osm:way/227817176'])
+
+    def test_an_answer_cut_short_is_no_answer(self):
+        self.assertIsNone(L.osm_ways(b'{"elements": [], "remark": "runtime error: Query timed out"}'))
+        self.assertIsNone(L.osm_ways(b'{}'))
+
+    def test_the_ways_osm_writes_a_lifecycle(self):
+        self.assertEqual(L.osm_lift({'aerialway': 'gondola'}), ('gondola', 'operating'))
+        self.assertEqual(L.osm_lift({'aerialway': 't-bar', 'disused': 'yes'}), ('t-bar', 'disused'))
+        self.assertEqual(L.osm_lift({'abandoned:aerialway': 'platter'}), ('platter', 'abandoned'))
+        self.assertEqual(L.osm_lift({'demolished:aerialway': 'drag_lift'}), ('drag_lift', 'removed'))
+        self.assertEqual(L.osm_lift({'aerialway': 'construction', 'construction': 'chair_lift'}), ('chair_lift', 'construction'))
+        self.assertEqual(L.osm_lift({'aerialway': 'proposed'}), ('yes', 'proposed'))
+        self.assertEqual(L.osm_lift({'railway': 'disused', 'disused': 'funicular', 'disused:railway': 'funicular'}), ('funicular', 'disused'))
+        self.assertEqual(L.osm_lift({'abandoned:railway': 'funicular'}), ('funicular', 'abandoned'))
+        for not_a_lift in ({'aerialway': 'station'}, {'aerialway': 'goods'}, {'removed:aerialway': 'goods'}, {'disused:aerialway': 'station'}, {'aerialway': 'zip_line'},
+                           {'railway': 'rail'}, {'railway': 'construction', 'construction': 'rail'}, {'highway': 'path'}):
+            self.assertIsNone(L.osm_lift(not_a_lift), not_a_lift)
+
+    def test_one_query_for_the_box(self):
+        q = L.overpass_query(47.0, 13.0, 47.1, 13.2)
+        self.assertEqual(q.count('(47.00000,13.00000,47.10000,13.20000)'), 4)
+        self.assertTrue(q.startswith('[out:json]') and q.endswith('out meta geom;'))
+        self.assertIn('way["aerialway"]', q); self.assertIn('razed', q); self.assertIn('funicular', q)
+
+    def source(self, answers, **more):
+        """An Overpass whose server gives the listed (status, body) answers; the clock moves only when it sleeps."""
+        self.now, self.slept, self.asked = 0.0, [], []
+
+        def post(query):
+            self.asked.append(query); self.now += 1.0
+            return answers.pop(0)
+
+        def sleep(s):
+            self.slept.append(s); self.now += s
+        return L.Overpass(post=post, sleep=sleep, clock=lambda: self.now, **more)
+
+    def test_at_least_five_seconds_between_calls(self):
+        ok = (200, json.dumps(OVERPASS_SAMPLE).encode())
+        s = self.source([ok, ok, ok])
+        self.assertEqual(len(s.ask(47.0, 13.0, 47.1, 13.2)), 5)
+        self.assertEqual(self.slept, [])
+        s.ask(47.0, 13.0, 47.1, 13.2)
+        self.assertEqual(self.slept, [L.OSM_GAP_S])           # (counted from the end of the call before)
+        self.now += 60.0
+        s.ask(47.0, 13.0, 47.1, 13.2)
+        self.assertEqual(self.slept, [L.OSM_GAP_S])           # (long enough already)
+        self.assertGreaterEqual(L.OSM_GAP_S, 5.0)
+        self.assertEqual(L.Overpass(gap=1.0).gap, L.OSM_GAP_S)
+        self.assertEqual(L.Overpass(gap=12.0).gap, 12.0)
+
+    def test_two_refusals_and_no_more_calls(self):
+        ok = (200, json.dumps(OVERPASS_SAMPLE).encode())
+        s = self.source([(429, b''), ok, (504, b''), ok])
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertIsNone(s.ask(47.0, 13.0, 47.1, 13.2))
+            self.assertIsNotNone(s.ask(47.0, 13.0, 47.1, 13.2))
+            self.assertIsNone(s.ask(47.0, 13.0, 47.1, 13.2))
+            self.assertIsNone(s.ask(47.0, 13.0, 47.1, 13.2))       # (stopped: the server is not asked)
+        self.assertEqual((len(self.asked), s.refused, s.calls), (3, 2, 3))
+
+    def test_without_fetch_nothing_is_asked(self):
+        s = self.source([], fetch=False)
+        self.assertIsNone(s.ask(47.0, 13.0, 47.1, 13.2))
+        self.assertEqual(self.asked, [])
+
+    def test_the_user_agent_names_no_one(self):
+        self.assertNotIn('@', L.OSM_UA)
+        self.assertRegex(L.OSM_UA, r'^[a-z-]+/[0-9.]+ \(')
+
+
+class OsmSays(unittest.TestCase):
+    def rows(self, *ways):
+        return L.osm_rows(list(ways))
+
+    def test_a_lift_of_ours_by_the_way_it_was_made_from(self):
+        a = dict(ours('a', [(0, 0), (800, 0)], 'chair_lift'), src=['osm:way/7'])
+        got = L.osm_for_lift(a, self.rows(way(7, [(0, 0), (800, 0)], {'aerialway': 'chair_lift', 'name': 'A'}), way(8, [(0, 0), (800, 0)], {'disused:aerialway': 'chair_lift'})), M)
+        self.assertEqual((got['state'], got['how'], got['way'], got['moved_m'], got['edited']), ('operating', 'id', 'way/7', 0.0, '2026-06-01'))
+        got = L.osm_for_lift(a, self.rows(way(7, [(0, 0), (700, 0)], {'disused:aerialway': 'chair_lift'})), M, {'way/7': 'Survey name'})
+        self.assertEqual((got['state'], got['moved_m'], got['survey_today']), ('disused', 100.0, 'Survey name'))
+        # the number now belongs to a lift somewhere else: it says nothing of ours
+        got = L.osm_for_lift(a, self.rows(way(7, [(0, 900), (800, 900)], {'abandoned:aerialway': 'chair_lift'})), M)
+        self.assertEqual((got['state'], got['how'], got['now'], got['moved_m']), ('unclear', 'id', 'abandoned', 900.0))
+        self.assertEqual(L.decide(5, got), ('human', None))
+
+    def test_a_lift_of_ours_whose_way_is_gone(self):
+        a = dict(ours('a', [(0, 0), (800, 0)], 'chair_lift'), src=['osm:way/7'])
+        self.assertEqual(L.osm_for_lift(a, [], M)['state'], 'gone')
+        self.assertEqual(L.osm_for_lift(a, self.rows(way(9, [(0, 300), (800, 300)], {'aerialway': 'chair_lift'})), M)['state'], 'gone')
+        # drawn again under another number: the two ends fit
+        got = L.osm_for_lift(a, self.rows(way(9, [(10, 5), (790, 0)], {'aerialway': 'gondola'}), way(10, [(0, 0), (800, 0)], {'abandoned:aerialway': 'chair_lift'})), M)
+        self.assertEqual((got['state'], got['how'], got['way']), ('operating', 'place', 'way/9'))
+        # cut in two ways: they run along our whole line
+        got = L.osm_for_lift(a, self.rows(way(11, [(0, 0), (300, 0)], {'aerialway': 'chair_lift'}), way(12, [(300, 0), (800, 0)], {'aerialway': 'chair_lift'})), M)
+        self.assertEqual((got['state'], got['how']), ('operating', 'along'))
+        got = L.osm_for_lift(a, self.rows(way(11, [(0, 0), (300, 0)], {'razed:aerialway': 'chair_lift'}), way(12, [(300, 0), (800, 0)], {'disused:aerialway': 'chair_lift'})), M)
+        self.assertEqual(got['state'], 'unclear')
+
+    def says(self, o, off, ways, our_src=(), elsewhere=None):
+        rows = self.rows(*ways)
+        return L.osm_for_survey(o, rows, L.compare(rows, off, M)[0], M, our_src, elsewhere)
+
+    def test_a_surveyed_line_osm_has_too(self):
+        off = [surveyed('S', [(0, 0), (800, 0)]), surveyed('T', [(0, 500), (800, 500)])]
+        w = [way(7, [(5, 0), (795, 3)], {'aerialway': 'gondola', 'name': 'New'}), way(8, [(0, 0), (800, 0)], {'removed:aerialway': 'chair_lift'})]
+        got = self.says(off[0], off, w)
+        self.assertEqual((got['state'], got['how'], got['ways'], got['name'], got['on_our_map']), ('operating', 'match', ['way/7'], 'New', False))
+        self.assertTrue(self.says(off[0], off, w, our_src={'osm:way/7'})['on_our_map'])
+        self.assertEqual(self.says(off[0], off, w, elsewhere={'osm:way/7': 'other'})['on_other_site'], 'other')
+        self.assertEqual(self.says(off[0], off, w[1:])['state'], 'removed')
+        self.assertEqual(self.says(off[1], off, w), {'state': 'gone', 'how': None, 'ways': []})
+
+    def test_a_surveyed_line_osm_draws_otherwise(self):
+        off = [surveyed('S', [(0, 0), (2000, 0)])]
+        got = self.says(off[0], off, [way(7, [(0, 20), (1200, 20)], {'aerialway': 'gondola', 'name': 'Half'})], our_src={'osm:way/7'})
+        self.assertEqual((got['state'], got['how'], got['ways'], got['on_our_map']), ('unclear', 'along', ['way/7'], True))
+
+    def test_a_lift_the_survey_drew_twice(self):
+        off = [surveyed('S', [(0, 0), (1000, 0)]), surveyed('S again', [(0, 10), (600, 10)])]
+        w = [way(7, [(0, 0), (1000, 0)], {'aerialway': 'gondola'})]
+        self.assertEqual(self.says(off[0], off, w)['state'], 'operating')
+        got = self.says(off[1], off, w)
+        self.assertEqual((got['state'], got['ways']), ('double', ['way/7']))
+        self.assertEqual(L.decide(3, got), ('drop', None))
+        # a short lift beside a long surveyed line does not make the long one a double
+        off = [surveyed('Long', [(0, 0), (2000, 0)]), surveyed('Short', [(0, 20), (300, 20)], 'drag')]
+        got = self.says(off[0], off, [way(8, [(0, 20), (300, 20)], {'aerialway': 't-bar'})])
+        self.assertEqual(got['state'], 'unclear')
+
+    def test_the_classes(self):
+        d = L.decide
+        self.assertEqual(d(1, None), ('no_osm', None))
+        self.assertEqual(d(3, {'state': 'unclear'}), ('human', None))
+        # we show it working; the survey says it is not in service, or does not have it
+        for rank in (1, 5):
+            self.assertEqual(d(rank, {'state': 'operating'}), ('drop', None))
+            self.assertEqual(d(rank, {'state': 'disused'}), ('fix', 'set_status:disused'))
+            self.assertEqual(d(rank, {'state': 'construction'}), ('fix', 'set_status:construction'))
+            self.assertEqual(d(rank, {'state': 'gone'}), ('fix', 'remove'))
+            self.assertEqual(d(rank, {'state': 'removed'}), ('fix', 'remove'))
+        self.assertEqual(d(1, {'state': 'operating'}, old=True), ('human', None))
+        self.assertEqual(d(5, {'state': 'operating'}, old=True), ('drop', None))
+        self.assertEqual(d(5, {'state': 'operating', 'survey_today': 'X', 'moved_m': 120.0}), ('fix', 'redraw_from_osm'))
+        self.assertEqual(d(5, {'state': 'operating', 'survey_today': 'X', 'moved_m': 3.0}), ('drop', None))
+        # we show it closed; the survey says in service
+        self.assertEqual(d(2, {'state': 'operating'}), ('fix', 'set_status:operating'))
+        self.assertEqual(d(2, {'state': 'abandoned'}), ('drop', None))
+        self.assertEqual(d(2, {'state': 'gone'}), ('human', None))
+        self.assertEqual(d(2, {'state': 'proposed'}), ('human', None))
+        # the survey has a lift our map lacks
+        for rank in (3, 6):
+            self.assertEqual(d(rank, {'state': 'operating'}), ('fix', 'add_lift'))
+            self.assertEqual(d(rank, {'state': 'gone'}), ('drop', None))
+            self.assertEqual(d(rank, {'state': 'removed'}), ('drop', None))
+            self.assertEqual(d(rank, {'state': 'operating', 'on_our_map': True}), ('human', None))
+            self.assertEqual(d(rank, {'state': 'operating', 'on_other_site': 'x'}), ('drop', None))
+            self.assertEqual(d(rank, {'state': 'disused'}), ('fix', 'add_lift:disused'))
+            self.assertEqual(d(rank, {'state': 'disused'}, survey_in_service=True), ('human', None))
+            self.assertEqual(d(rank, {'state': 'construction'}), ('human', None))
+
+    def test_every_action_and_class_has_hebrew(self):
+        for a in ('add_lift', 'add_lift:disused', 'add_lift:abandoned', 'remove', 'redraw_from_osm', 'set_status:operating', 'set_status:disused',
+                  'set_status:abandoned', 'set_status:construction', 'set_status:proposed'):
+            self.assertIn(a, L.ACTION_HE)
+        self.assertEqual(sorted(L.CLASS_HE), ['drop', 'fix', 'human', 'no_osm'])
+        for r in L.THIRD_RANKS:
+            self.assertIn(r, L.RANK_HE)
+
+    def test_stale(self):
+        self.assertFalse(L.stale('2026-03-01', '2027-01-02'))
+        self.assertTrue(L.stale('2024-12-31', '2027-01-02'))
+        self.assertFalse(L.stale('2025-01-02', '2027-01-02'))
+        self.assertTrue(L.stale('2026-03-01', '2027-01-02', '2026-06-01'))       # (edited before the survey confirmed its line)
+        self.assertFalse(L.stale('', '2027-01-02'))
+        self.assertFalse(L.stale(None, None))
+
+
+class Third(unittest.TestCase):
+    """The whole mode on a small site in a temporary folder: the report's work list in, the decision list out."""
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        self.keep = (L.SRC, L.CACHE, L.AIR)
+        L.SRC, L.AIR = os.path.join(self.dir, 'src'), os.path.join(self.dir, 'air')
+        L.CACHE = os.path.join(L.AIR, 'official')
+        for d in (L.SRC, os.path.join(L.CACHE, 'FR'), os.path.join(self.dir, 'rep')):
+            os.makedirs(d)
+
+    def tearDown(self):
+        L.SRC, L.CACHE, L.AIR = self.keep
+        shutil.rmtree(self.dir, ignore_errors=True)
+
+    def put(self, *path, doc):
+        with open(os.path.join(self.dir, *path), 'w', encoding='utf-8') as f:
+            json.dump(doc, f)
+
+    def test_the_decision_list(self):
+        lifts = [dict(ours('a', [(0, 0), (800, 0)], 'chair_lift'), src=['osm:way/1']),                 # the survey: destroyed; OSM: disused
+                 dict(ours('b', [(0, 500), (800, 500)], 'chair_lift'), src=['osm:way/2']),             # unknown to the survey; OSM: still there
+                 dict(ours('c', [(0, 900), (800, 900)], 'chair_lift'), src=['osm:way/3']),             # unknown to the survey; gone from OSM
+                 dict(ours('d', [(0, 1300), (800, 1300)], 't-bar'), src=['osm:way/5'])]                # the survey: not run; OSM: working, last edited long ago
+        off = [surveyed('A', [(0, 0), (800, 0)], 'Télésiège', 'Détruit'), surveyed('N', [(0, -300), (800, -300)], 'Télésiège', 'En service'),
+               surveyed('O', [(0, 1600), (800, 1600)], 'Télésiège', 'En service'), surveyed('D', [(0, 1300), (800, 1300)], 'Téléski', 'Non exploité')]
+        ways = [way(1, [(0, 0), (800, 0)], {'disused:aerialway': 'chair_lift'}), way(2, [(0, 500), (800, 500)], {'aerialway': 'chair_lift'}),
+                way(4, [(0, -300), (800, -300)], {'aerialway': 'gondola', 'name': 'New one'}), way(5, [(0, 1300), (800, 1300)], {'aerialway': 't-bar'}, '2019-05-05')]
+        box = [-0.02, -0.01, 0.02, 0.02]
+        self.put('src', 's.skimap.json', doc={'bbox': box, 'lifts': lifts, 'runs': []})
+        self.put('src', 't.skimap.json', doc={'bbox': box, 'lifts': [], 'runs': []})
+        self.put('air', 'official', 'FR', 's.json', doc=off)
+        rows, missing = L.compare(lifts, off, L.metres(0.0))
+        wl = L.work_of({'rows': rows, 'survey_missing_from_ours': missing}, 's', 'Site')
+        self.assertEqual(sorted(w['rank'] for w in wl), [1, 1, 3, 3, 5, 5])
+        self.put('rep', 'worklist.json', doc=wl + [{'site': 't', 'site_name': 'Other', 'rank': 5, 'lift': 'x', 'name': 'X', 'ends': [[0, 0], [0, 0.01]]},
+                                                   {'site': 's', 'site_name': 'Site', 'rank': 4, 'lift': 'a', 'name': 'a'}])
+        asked = []
+
+        def post(query):
+            asked.append(query)
+            if len(asked) == 1:
+                return 200, json.dumps({'elements': [{'type': 'way', 'id': w['id'], 'timestamp': w['edited'] + 'T00:00:00Z', 'version': 1, 'user': 'someone', 'tags': w['tags'],
+                                                      'geometry': [{'lat': q[0], 'lon': q[1]} for q in w['pts']]} for w in ways]}).encode()
+            return 429, b''
+        out = os.path.join(self.dir, 'decisions')
+        with contextlib.redirect_stdout(io.StringIO()):
+            doc = L.third_osm(os.path.join(self.dir, 'rep'), 'FR', out, [1, 2, 3, 5], True, source=L.Overpass(post=post, sleep=lambda s: None))
+        got = {d.get('lift') or d['survey']: (d['decision'], d['action']) for d in doc['decisions']}
+        self.assertEqual(got, {'a': ('fix', 'set_status:disused'), 'b': ('drop', None), 'c': ('fix', 'remove'), 'd': ('human', None), 'N': ('fix', 'add_lift'),
+                               'O': ('drop', None), 'x': ('no_osm', None)})
+        self.assertEqual(doc['counts'], {'fix': {'1': 1, '3': 1, '5': 1}, 'human': {'1': 1}, 'drop': {'3': 1, '5': 1}, 'no_osm': {'5': 1}})
+        self.assertEqual((doc['cases'], doc['sites'], doc['sites_without_osm'], doc['other_ranks']), (7, 2, 1, {'4': 1}))
+        self.assertEqual(len(asked), 2)                       # one query a site
+        kept = L.read_json(L.AIR, 'osm', 'FR', 's.json')
+        self.assertEqual(len(kept['ways']), 4); self.assertNotIn('someone', json.dumps(kept))
+        self.assertFalse(os.path.exists(os.path.join(L.AIR, 'osm', 'FR', 't.json')))
+        self.assertEqual(L.read_json(out, 'FR.json')['counts'], doc['counts'])
+        with open(os.path.join(out, 'FR.md'), encoding='utf-8') as f:
+            md = f.read()
+        self.assertIn('להוסיף רכבל', md); self.assertIn('New one', md); self.assertIn('עריכה ישנה', md)
+        # a second run asks only for the site that is not in the cache
+        with contextlib.redirect_stdout(io.StringIO()):
+            L.third_osm(os.path.join(self.dir, 'rep'), 'FR', out, [1, 2, 3, 5], False)
+        self.assertEqual(len(asked), 2)
 
 
 if __name__ == '__main__':

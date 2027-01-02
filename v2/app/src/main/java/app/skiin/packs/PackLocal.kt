@@ -5,8 +5,10 @@ import android.util.Log
 import app.skiin.core.packs.CatalogCountry
 import app.skiin.core.packs.PackCatalog
 import app.skiin.core.packs.PackIndex
+import app.skiin.core.packs.PackLevel
 import app.skiin.core.packs.PackMeta
 import app.skiin.core.packs.PackQueue
+import app.skiin.core.packs.PackRules
 import app.skiin.core.packs.QueueItem
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -47,6 +49,34 @@ object PackLocal {
         val now = countries(ctx)
         sp(ctx).edit().putStringSet(COUNTRIES, if (on) now + cc else now - cc).apply()
     }
+
+    // ---- the detail levels (spec 10, rule 11: "נקבעת לכל מדינה בנפרד")
+
+    private const val LEVEL = "level."
+    private const val FRESH = "levelNew"
+
+    /** The level the user chose for each country: at its download, or by "עבור לרמה ...". */
+    fun levels(ctx: Context): Map<String, PackLevel> {
+        val out = HashMap<String, PackLevel>()
+        for ((k, v) in sp(ctx).all) {
+            if (k.startsWith(LEVEL)) PackLevel.of(v as? String)?.let { out[k.removePrefix(LEVEL)] = it }
+        }
+        return out
+    }
+
+    fun level(ctx: Context, cc: String): PackLevel? = PackLevel.of(sp(ctx).getString(LEVEL + cc, null))
+
+    /** Keeps [level] for country [cc]; null forgets it (the country was deleted). */
+    fun setLevel(ctx: Context, cc: String, level: PackLevel?) {
+        val e = sp(ctx).edit()
+        if (level == null) e.remove(LEVEL + cc) else e.putString(LEVEL + cc, level.code)
+        e.apply()
+    }
+
+    /** "רמת פירוט להורדות חדשות": the picker of both screens. "קלה" until the user picks. */
+    fun freshLevel(ctx: Context): PackLevel = PackLevel.of(sp(ctx).getString(FRESH, null)) ?: PackRules.DEFAULT_LEVEL
+
+    fun setFreshLevel(ctx: Context, level: PackLevel) = sp(ctx).edit().putString(FRESH, level.code).apply()
 
     // ---- the index
 

@@ -29,7 +29,7 @@ sealed interface Dest {
     /** "מפת ההר" of the site [site] in "צפייה" mode (spec 10, rule 12): opened from the site's page and the globe. */
     data class SiteMap(val site: String) : Dest
     /** "מפת ההר" of [site] in "בחירת נקודה" mode, for "איפה על ההר" of "הוספת מידע" (spec 07). */
-    data class MapPick(val site: String) : Dest
+    data class MapPick(val site: String, val purpose: app.skiin.community.PickFor = app.skiin.community.PickFor.INFO) : Dest
     /** The recorded days of this app, read by the day reader. */
     data object DevDay : Dest
     /** "תכנון מסלול". */

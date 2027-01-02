@@ -14,6 +14,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import app.skiin.R
 import app.skiin.core.packs.PackGate
+import app.skiin.core.packs.PackLevel
 import app.skiin.core.packs.PackNet
 import app.skiin.core.packs.PackPlan
 import app.skiin.core.packs.QueueItem
@@ -37,8 +38,11 @@ sealed interface AskStep {
     /** The site is in no country pack: "המפה של האתר הזה עוד לא מוכנה". */
     data object NotReady : AskStep
 
-    /** The one download question of the app (rule 11): the country, its sites and the MB. */
-    data class Ask(val cc: String, val sites: Int, val bytes: Long) : AskStep
+    /**
+     * The one download question of the app (rule 11): the country, its sites, the detail level and the MB. [level]
+     * is null for a country the server has one size of: no level to name.
+     */
+    data class Ask(val cc: String, val sites: Int, val bytes: Long, val level: PackLevel? = null) : AskStep
 
     /** "אין מספיק מקום במכשיר. חסרים [X] MB". */
     data class NoSpace(val mb: Long) : AskStep
@@ -76,17 +80,36 @@ class PackAsk internal constructor(
     }
 
     /** "הורד" or "עדכן" of country [cc]: the checks of rule 11, then the download. */
-    fun country(cc: String) {
+    fun country(cc: String) = gated(
+        cc, bytes = { it.plan(cc)?.fetchBytes ?: 0L },
+        queue = { cellular -> PackDownloads.downloadCountry(ctx, cc, cellular) },
+    )
+
+    /**
+     * "עבור לרמה מלאה" of a downloaded country [cc]: the same checks with the size of the add-on, then its download.
+     */
+    fun levelFull(cc: String) = gated(
+        cc, bytes = { it.plan(cc)?.upBytes ?: 0L },
+        queue = { cellular -> PackDownloads.levelFull(ctx, cc, cellular) },
+    )
+
+    /** The checks of rule 11 in its order for a download of [bytes], then [queue] with the network approved. */
+    private fun gated(cc: String, bytes: (PackSummary) -> Long, queue: (Boolean) -> Unit) {
+        fun start(cellular: Boolean) {
+            queue(cellular)
+            step = null
+            onStarted(cc)
+        }
         scope.launch {
             // the summary, the network and the free room are read off the main thread, once
             val s = withContext(Dispatchers.IO) { PackSummary.read(ctx) }
-            val bytes = s.plan(cc)?.fetchBytes ?: 0L
-            step = when (PackPlan.gate(s.net, bytes, s.freeBytes)) {
+            val n = bytes(s)
+            step = when (PackPlan.gate(s.net, n, s.freeBytes)) {
                 PackGate.Offline -> AskStep.Offline
-                PackGate.NoSpace -> AskStep.NoSpace(PackPlan.shortMb(bytes, s.freeBytes))
-                PackGate.Cellular -> AskStep.Cellular(bytes, now = { start(cc, cellular = true) }, wait = { start(cc, cellular = false) })
+                PackGate.NoSpace -> AskStep.NoSpace(PackPlan.shortMb(n, s.freeBytes))
+                PackGate.Cellular -> AskStep.Cellular(n, now = { start(cellular = true) }, wait = { start(cellular = false) })
                 PackGate.Go -> {
-                    start(cc, cellular = false)
+                    start(cellular = false)
                     null
                 }
             }
@@ -105,12 +128,6 @@ class PackAsk internal constructor(
         )
     }
 
-    private fun start(cc: String, cellular: Boolean) {
-        PackDownloads.downloadCountry(ctx, cc, cellular)
-        step = null
-        onStarted(cc)
-    }
-
     /** Blocking: where site [id] stands, asking the server for its index only when none was ever kept. */
     private fun resolve(id: String): AskStep {
         val c = ctx.applicationContext
@@ -122,7 +139,7 @@ class PackAsk internal constructor(
         val cc = index.countryOf(id) ?: return AskStep.NotReady
         if (net == PackNet.None) return AskStep.Offline
         val plan = PackSummary.read(c).plan(cc) ?: return AskStep.NotReady
-        return AskStep.Ask(cc, plan.sites, plan.fetchBytes)
+        return AskStep.Ask(cc, plan.sites, plan.fetchBytes, plan.level.takeIf { plan.hasLevels })
     }
 }
 
@@ -153,6 +170,7 @@ fun PackAskDialogs(ask: PackAsk) {
             { ask.country(s.cc) }, stringResource(R.string.pack_ask_later), ask::close,
         ) {
             DialogText(stringResource(R.string.pack_ask_body, pluralStringResource(R.plurals.pack_sites, s.sites, s.sites), PackText.mb(s.bytes)))
+            s.level?.let { DialogText(stringResource(R.string.pack_level_line, stringResource(levelName(it)))) }
             DialogText(stringResource(R.string.pack_ask_note), dim = true)
         }
         is AskStep.Cellular -> CellularDialog(s.bytes, s.now, s.wait, onOutside = ask::close)

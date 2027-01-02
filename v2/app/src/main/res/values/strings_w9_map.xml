@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "מפת ההר" in "חי" (spec 04): the data line, the centre button, the destination shortcuts and the visibility strip;
+     and "בחירת נקודה" for a start or a destination of a route (spec 10, rule 12). -->
+<resources>
+    <!-- the data line under the name of the site: run number, grade in a word, height in whole metres. Never a speed -->
+    <string name="w9_map_line_run_grade">מסלול %1$s %2$s · %3$s מ׳</string>
+    <string name="w9_map_line_run">מסלול %1$s · %2$s מ׳</string>
+    <string name="w9_map_line_alt">%1$s מ׳</string>
+    <!-- the same on a position that has no height -->
+    <string name="w9_map_line_run_grade_no_alt">מסלול %1$s %2$s</string>
+    <string name="w9_map_line_run_no_alt">מסלול %1$s</string>
+    <!-- centres the map on my position and follows it again -->
+    <string name="w9_map_centre">מרכז את המפה עליי</string>
+    <!-- the destination shortcuts -->
+    <string name="w9_map_to_friends">לחברים</string>
+    <string name="w9_map_to_food">למסעדה</string>
+    <string name="w9_map_to_lift">לרכבל הקרוב</string>
+    <string name="w9_map_to_hotel">חזרה למלון</string>
+    <!-- the main button: opens the route plan with no destination -->
+    <string name="w9_map_where">לאן גולשים?</string>
+    <!-- the visibility strip and its button -->
+    <string name="w9_map_seen">הקבוצה רואה אותך</string>
+    <string name="w9_map_hide">הסתר אותי</string>
+    <string name="w9_map_unseen">הקבוצה לא רואה אותך</string>
+    <string name="w9_map_show">הצג אותי</string>
+    <!-- under the strip: hidden without signal, the server still has the last position -->
+    <string name="w9_map_hide_later">ההסתרה תיכנס לתוקף כשתחזור קליטה</string>
+    <!-- "בחירת נקודה" for a route: the title of the screen, and the row of the list that opens it -->
+    <string name="w9_pick_nav_title">נקודה במפה</string>
+    <string name="w9_pick_nav_row">בחר נקודה במפה</string>
+    <!-- the cross is far from every run and station: no route can lead there -->
+    <string name="w9_pick_off_ways">אין מסלול או רכבל ליד הנקודה. הזז את המפה אל מסלול</string>
+</resources>

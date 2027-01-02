@@ -22,6 +22,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import app.skiin.R
+import app.skiin.core.packs.PackLevel
 import app.skiin.ui.AskDialog
 import app.skiin.ui.DialogText
 import app.skiin.ui.Icons
@@ -74,6 +75,13 @@ class PackRowView(
     /** A country of "איפה אתה גולש בעיקר". */
     val main: Boolean,
     val load: RowLoad?,
+    /**
+     * Under "במכשיר": the detail level of the country, null when the server has one size of it (no level is named and
+     * its menu holds "מחק" alone).
+     */
+    val level: PackLevel? = null,
+    /** "עבור לרמה מלאה": what the move downloads, shown before it. */
+    val upBytes: Long = 0L,
 )
 
 /** What "מפות ואחסון" shows. */
@@ -92,6 +100,8 @@ class PacksView(
     /** "אתה באמצע חופשה ב[שם האתר]": the country of the holiday's site and its name, when a holiday is in progress. */
     val tripCc: String? = null,
     val tripSite: String? = null,
+    /** "רמת פירוט להורדות חדשות". */
+    val fresh: PackLevel = PackLevel.Light,
 )
 
 /** What the screen can ask for. */
@@ -108,16 +118,21 @@ class PacksActions(
     val auto: (Boolean) -> Unit = {},
     /** "איפה אתה גולש בעיקר", opened again. */
     val main: () -> Unit = {},
+    /** "עבור לרמה מלאה" / "עבור לרמה קלה" of a downloaded country. */
+    val level: (String, PackLevel) -> Unit = { _, _ -> },
+    /** The picker "רמת פירוט להורדות חדשות". */
+    val fresh: (PackLevel) -> Unit = {},
 )
 
 /**
  * "מפות ואחסון" (spec 11): what the maps take, the countries on the phone (with their update and their download),
- * the countries to download, and the automatic updates. A tap on a downloaded country asks to delete it: there is
- * one detail level for now, so its menu would hold "מחק" alone.
+ * the countries to download, the detail level of new downloads and the automatic updates. A tap on a downloaded
+ * country opens its menu: the move to the other detail level, and "מחק", which asks first.
  */
 @Composable
 fun PacksScreen(view: PacksView, act: PacksActions) {
     var deleting by rememberSaveable { mutableStateOf<String?>(null) }
+    var menu by rememberSaveable { mutableStateOf<String?>(null) }
     Page(gap = 16.dp) {
         TopBar(stringResource(R.string.pack_title), act.back)
         Txt(stringResource(R.string.pack_summary, PackText.mbWhole(view.usedMb), PackText.gb(view.freeBytes)), 14f, color = Ink.Dim)
@@ -128,7 +143,7 @@ fun PacksScreen(view: PacksView, act: PacksActions) {
             RowGroup(stringResource(R.string.pack_on_phone)) {
                 view.onPhone.forEachIndexed { i, r ->
                     if (i > 0) RowLine()
-                    CountryRow(r, view.offline, act, onTap = { deleting = r.cc })
+                    CountryRow(r, view.offline, act, onTap = { menu = r.cc })
                 }
             }
         }
@@ -143,10 +158,27 @@ fun PacksScreen(view: PacksView, act: PacksActions) {
             }
         }
         RowGroup(stringResource(R.string.pack_settings_group)) {
+            LevelPicker(stringResource(R.string.pack_level_pick_new), view.fresh, onPick = act.fresh)
+            RowLine()
             SwitchRow(stringResource(R.string.pack_auto), view.auto, act.auto, sub = stringResource(R.string.pack_auto_sub))
             RowLine()
             LinkRow(stringResource(R.string.pack_main_row), act.main, value = view.main ?: stringResource(R.string.pack_main_none))
         }
+    }
+    val open = view.onPhone.firstOrNull { it.cc == menu }
+    if (open != null) {
+        LevelMenu(
+            LevelMenuView(open.name, open.level, open.upBytes, view.offline),
+            onLevel = {
+                menu = null
+                act.level(open.cc, it)
+            },
+            onDelete = {
+                menu = null
+                deleting = open.cc
+            },
+            onClose = { menu = null },
+        )
     }
     val cc = deleting
     val row = view.onPhone.firstOrNull { it.cc == cc }
@@ -179,7 +211,8 @@ private fun CountryRow(r: PackRowView, offline: Boolean, act: PacksActions, onTa
         RowLoad.WaitingWifi -> stringResource(R.string.pack_waiting_wifi)
         RowLoad.Failed -> stringResource(R.string.pack_failed)
         RowLoad.Queued -> stringResource(R.string.pack_queued)
-        null -> if (r.updated != null) stringResource(R.string.pack_row_done, PackText.mb(r.bytes), r.updated)
+        null -> if (r.updated != null && r.level != null) stringResource(R.string.pack_row_done_level, stringResource(levelName(r.level)), PackText.mb(r.bytes), r.updated)
+        else if (r.updated != null) stringResource(R.string.pack_row_done, PackText.mb(r.bytes), r.updated)
         else stringResource(R.string.pack_main_row_sub, sites, PackText.mb(r.bytes))
     }
     val warn = r.load == RowLoad.Failed

@@ -20,7 +20,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import app.skiin.R
 import app.skiin.core.Rules
+import app.skiin.core.packs.PackLevel
 import app.skiin.core.packs.PackNet
+import app.skiin.packs.LevelPicker
 import app.skiin.packs.PackText
 import app.skiin.ui.Card
 import app.skiin.ui.Icons
@@ -58,6 +60,8 @@ class MainCountriesView(
      * healthy APK this is never true: the list shows offline from the bundled catalogue (spec 11).
      */
     val noIndex: Boolean,
+    /** The picker: the detail level the marked countries download at; the sizes of the rows are at this level. */
+    val level: PackLevel = PackLevel.Light,
 )
 
 class MainCountriesActions(
@@ -69,12 +73,14 @@ class MainCountriesActions(
     val cellular: () -> Unit = {},
     /** "אבחר אחר כך" (first run) or "שמור בלי להוריד". */
     val later: () -> Unit = {},
+    /** The picker "קלה" / "מלאה". */
+    val level: (PackLevel) -> Unit = {},
 )
 
 /**
  * "איפה אתה גולש בעיקר" (spec 11): the countries with a map pack, to mark the ones to download now. The choice is
- * also kept as a preference (the globe opens on the first). There is one detail level for now, so the spec's
- * "קלה"/"מלאה" picker is not shown.
+ * also kept as a preference (the globe opens on the first). The picker "קלה"/"מלאה" sets the detail level of the
+ * marked countries, and the sizes of the rows follow it.
  */
 @Composable
 fun MainCountriesScreen(view: MainCountriesView, act: MainCountriesActions) {
@@ -105,6 +111,9 @@ fun MainCountriesScreen(view: MainCountriesView, act: MainCountriesActions) {
                     if (i > 0) RowLine()
                     CountryCheck(r, r.cc in view.chosen) { act.toggle(r.cc) }
                 }
+            }
+            Card(Modifier.fillMaxWidth()) {
+                LevelPicker(stringResource(R.string.pack_level_pick), view.level, onPick = act.level)
             }
         }
         if (any) {

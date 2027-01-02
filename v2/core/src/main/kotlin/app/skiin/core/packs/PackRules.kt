@@ -14,6 +14,18 @@ object PackRules {
      */
     const val CATALOG_FORMAT = "skiin-pack-catalog/1"
 
+    /** Spec 10, rule 11: "רמת הפירוט ההתחלתית היא 'קלה'". */
+    val DEFAULT_LEVEL = PackLevel.Light
+
+    /**
+     * The level "קלה" keeps every second node of the height grid, east and north (not in the spec; the same number
+     * as LIGHT_EVERY in v2/server/skiin/maps.py).
+     */
+    const val LIGHT_EVERY = 2
+
+    /** The step of the whole height grid, metres: a grid of another step is a thinned one already. */
+    const val FULL_STEP_M = 100
+
     /** Spec 10, rule 11: "נדרש מקום פנוי של פי 1.5 מגודל ההורדה". */
     const val SPACE_FACTOR = 1.5
 

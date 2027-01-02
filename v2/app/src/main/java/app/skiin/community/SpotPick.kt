@@ -35,40 +35,64 @@ import app.skiin.ui.TextLink
 import app.skiin.ui.Txt
 
 /**
- * The hook for the map's "בחירת נקודה" mode (spec 07, "איפה על ההר"), the same way as SitePick: the map opened by
- * Dest.MapPick sets [chosen] (lat, lon) for the form's site with "בחר נקודה זו" and goes back; the form takes it
- * when it is shown again. [near] is the run, lift station or place nearest the point with its kind ("מסלול · 81"),
- * as the map's card showed it, or "נקודה במפה" when the map names nothing: the form shows it on the button. [SpotPickDialog] is the
- * list the form picked from before the map had the mode.
+ * What a point picked on the map is for (spec 10, rule 12, "בחירת נקודה": "איפה על ההר" בהוספת מידע, "נקודה במפה"
+ * בבחירת יעד). The screen that opens the map names it, and only the same purpose takes the point back.
+ */
+enum class PickFor {
+    /** "איפה על ההר" of "הוספת מידע" (spec 07). */
+    INFO,
+    /** "בחר נקודה במפה" of the list a destination is picked from. */
+    NAV_DEST,
+    /** The same row of the list a start is picked from. */
+    NAV_START;
+
+    /** A point of a route: it must be one the planner can lead to or from. */
+    val route: Boolean get() = this != INFO
+}
+
+/**
+ * The hook for the map's "בחירת נקודה" mode, the same way as SitePick: the map opened by Dest.MapPick sets [chosen]
+ * (lat, lon) for the caller's site and purpose ([PickFor]) with "בחר נקודה זו" and goes back; the caller takes it when
+ * it is shown again. [near] is the run, lift station or place nearest the point with its kind ("מסלול · 81"), as the
+ * map's card showed it, or "נקודה במפה" when the map names nothing: the form shows it on the button, and the plan
+ * screen as the name of the start or the destination. [SpotPickDialog] is the list the form picked from before the
+ * map had the mode.
  */
 object PointPick {
     @Volatile
     var chosen: Pair<Double, Double>? = null
-    /** The name that goes with [chosen]; null when nobody set one, and then the form names the point itself. */
+    /** The name that goes with [chosen]; null when nobody set one, and then the caller names the point itself. */
     @Volatile
     var near: String? = null
     /** The site [chosen] was picked on. */
     @Volatile
     var site: String? = null
+    /** What [chosen] was picked for. */
+    @Volatile
+    var purpose: PickFor = PickFor.INFO
 
     /** The map's "בחר נקודה זו". */
-    fun choose(site: String, lat: Double, lon: Double, near: String) {
+    fun choose(site: String, lat: Double, lon: Double, near: String, purpose: PickFor = PickFor.INFO) {
         this.site = site
         this.near = near
+        this.purpose = purpose
         chosen = lat to lon
     }
 
     /**
-     * The point picked for [site], taken once: its latitude, longitude and name (null: not named by the map). Null
-     * when there is none, or when it was picked on another site, which is dropped.
+     * The point picked for [site] and [purpose], taken once: its latitude, longitude and name (null: not named by
+     * the map). Null when there is none. A point picked for another purpose is left for the screen that asked for
+     * it; one of the same purpose picked on another site is dropped.
      */
-    fun take(site: String): Triple<Double, Double, String?>? {
+    fun take(site: String, purpose: PickFor = PickFor.INFO): Triple<Double, Double, String?>? {
         val p = chosen ?: return null
+        if (this.purpose != purpose) return null
         val of = this.site
         val name = near
         chosen = null
         near = null
         this.site = null
+        this.purpose = PickFor.INFO
         return if (of == null || of == site) Triple(p.first, p.second, name) else null
     }
 }

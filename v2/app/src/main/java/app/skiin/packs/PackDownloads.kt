@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.Log
 import app.skiin.Prefs
 import app.skiin.core.packs.PackIndex
+import app.skiin.core.packs.PackLevel
 import app.skiin.core.packs.PackMap
 import app.skiin.core.packs.PackNet
 import app.skiin.core.packs.PackPlan
@@ -77,6 +78,9 @@ object PackDownloads {
      * site current.
      */
     private val siteLocks = ConcurrentHashMap<String, Mutex>()
+
+    /** Targets the loop must not start now: their country is moving to the level "קלה" ([levelLight]). */
+    private val held: MutableSet<String> = ConcurrentHashMap.newKeySet()
     private val wake = Channel<Unit>(Channel.CONFLATED)
     private val flow = MutableStateFlow(PacksNow.EMPTY)
 
@@ -125,9 +129,62 @@ object PackDownloads {
 
     /**
      * "הורד" (or "עדכן") of country [cc]. [cellular]: the user approved mobile data for it ("הורד עכשיו");
-     * otherwise it runs on Wi-Fi only, now or at the next Wi-Fi.
+     * otherwise it runs on Wi-Fi only, now or at the next Wi-Fi. A country that is not on the phone yet comes at
+     * detail level [level], or at the level of new downloads when none is given, and keeps it from then on, whatever
+     * the picker says later; a country that is on the phone keeps the level it has.
      */
-    fun downloadCountry(ctx: Context, cc: String, cellular: Boolean) = add(ctx, QueueItem(QueueItem.ofCountry(cc), System.currentTimeMillis(), cellular))
+    fun downloadCountry(ctx: Context, cc: String, cellular: Boolean, level: PackLevel? = null) {
+        val c = ctx.applicationContext
+        if (PackLocal.level(c, cc) == null && cc !in PackLocal.countries(c)) {
+            PackLocal.setLevel(c, cc, level ?: PackLocal.freshLevel(c))
+        }
+        add(c, QueueItem(QueueItem.ofCountry(cc), System.currentTimeMillis(), cellular))
+    }
+
+    /**
+     * "עבור לרמה מלאה" of a downloaded country [cc]: the country is "מלאה" from now on, and the heights its sites
+     * lack are queued like any download ("יורדת רק התוספת"). [cellular] as in [downloadCountry].
+     */
+    fun levelFull(ctx: Context, cc: String, cellular: Boolean) {
+        val c = ctx.applicationContext
+        PackLocal.setLevel(c, cc, PackLevel.Full)
+        add(c, QueueItem(QueueItem.ofCountry(cc), System.currentTimeMillis(), cellular))
+    }
+
+    /**
+     * "עבור לרמה קלה" of a downloaded country [cc]: at once and without a download, the height grid of each of its
+     * sites is thinned on the phone. A download of the country that runs stops first and goes on afterwards at the
+     * new level (an add-on that was on its way has nothing left to fetch).
+     */
+    suspend fun levelLight(ctx: Context, cc: String) {
+        val c = ctx.applicationContext
+        val target = QueueItem.ofCountry(cc)
+        held += target
+        try {
+            PackLocal.setLevel(c, cc, PackLevel.Light)
+            jobs[target]?.cancelAndJoin()
+            // without the kept index nothing says which sites are the country's: nothing is thinned
+            val index = PackLocal.index(c) ?: PackIndex.EMPTY
+            for (s in PackStore.sites(c)) {
+                val map = index.map(s)
+                // a site the server has no "קלה" of stays whole: a later update would bring the whole grid back
+                if (s == PackStore.SHIPPED || map == null || index.countryOf(s) != cc || !map.hasLight) continue
+                siteLocks.getOrPut(s) { Mutex() }.withLock {
+                    try {
+                        PackFetch.thin(c, s, map.bytes(PackLevel.Light))
+                    } catch (f: PackFail) {
+                        Log.w("SkiIn", "packs: thin $s ${f.message}")
+                    }
+                }
+            }
+        } finally {
+            held -= target
+        }
+        live.remove(target)
+        PackStore.changed()
+        refresh(c)
+        poke()
+    }
 
     /** "השהה": the item stops and keeps its bytes. */
     fun pause(ctx: Context, target: String) {
@@ -170,6 +227,8 @@ object PackDownloads {
         }
         for (t in targets) live.remove(t)
         PackLocal.setCountry(c, cc, false)
+        // the next download of the country comes at the level of new downloads
+        PackLocal.setLevel(c, cc, null)
         PackStore.changed()
         refresh(c)
     }
@@ -228,7 +287,7 @@ object PackDownloads {
         // an automatic country update waits while guidance runs ("רק כשאין הנחיה פעילה"), and while the switch
         // "עדכון מפות אוטומטי" is off (it may have been turned off after the update was queued)
         val auto = Prefs(c).autoMapUpdates
-        val allowed = items.filter { it.user || it.country == null || (auto && !NavGuidance.active) }
+        val allowed = items.filter { it.target !in held && (it.user || it.country == null || (auto && !NavGuidance.active)) }
         for (item in PackQueue.pick(allowed, net, now, jobs.keys)) launch(c, item)
         publish(c, net)
     }
@@ -261,14 +320,16 @@ object PackDownloads {
         val todo = fetchList(c, index, item)
         live[item.target] = progressOf(c, index, item)
         val me = coroutineContext[Job]
-        for (m in todo) {
+        for (t in todo) {
             if (me?.isActive == false) return
+            val m = t.map
             siteLocks.getOrPut(m.id) { Mutex() }.withLock {
                 // another item may have brought this site while this one waited for it
-                if (PackLocal.meta(c, m.id)?.docEtag == m.version && PackStore.downloaded(c, m.id)) {
-                    add(c, item.target, m.bytes)
+                val here = PackStore.downloaded(c, m.id)
+                if (here && PackPlan.need(m, true, PackLocal.meta(c, m.id), t.level) == null) {
+                    add(c, item.target, t.bytes)
                 } else {
-                    PackFetch.site(c, m, onBytes = { add(c, item.target, it) }, stop = { me?.isActive == false })
+                    PackFetch.site(c, m, t.level, onBytes = { add(c, item.target, it) }, stop = { me?.isActive == false })
                 }
             }
         }
@@ -317,16 +378,25 @@ object PackDownloads {
         }
     }
 
-    /** The sites [item] still has to fetch: missing on the phone, or at another version than the index's. */
-    private fun fetchList(c: Context, index: PackIndex, item: QueueItem): List<PackMap> {
+    /** One site an item fetches: at which detail level, and the bytes that takes. */
+    private class Todo(val map: PackMap, val level: PackLevel, val bytes: Long)
+
+    /**
+     * The sites [item] still has to fetch: missing on the phone, at another version than the index's, or at the
+     * level "קלה" in a country that moved to "מלאה". A single-site update keeps the level the site has.
+     */
+    private fun fetchList(c: Context, index: PackIndex, item: QueueItem): List<Todo> {
         val metas = PackLocal.metas(c)
         item.site?.let { id ->
             val m = index.map(id) ?: return emptyList()
-            return if (id != PackStore.SHIPPED && metas[id]?.docEtag != m.version) listOf(m) else emptyList()
+            if (id == PackStore.SHIPPED || metas[id]?.docEtag == m.version) return emptyList()
+            val level = metas[id]?.level ?: PackLevel.Full
+            return listOf(Todo(m, level, m.bytes(level)))
         }
         val cc = item.country ?: return emptyList()
-        return PackPlan.countries(index, metas, emptyMap(), PackLocal.countries(c), PackStore.SHIPPED)
-            .firstOrNull { it.cc == cc }?.fetch.orEmpty()
+        val plan = PackPlan.countries(index, metas, emptyMap(), PackLocal.countries(c), PackStore.SHIPPED, PackLocal.levels(c), PackLocal.freshLevel(c))
+            .firstOrNull { it.cc == cc } ?: return emptyList()
+        return plan.fetch.map { Todo(it, plan.level, plan.cost[it.id] ?: it.bytes(plan.level)) }
     }
 
     /**
@@ -336,11 +406,12 @@ object PackDownloads {
      */
     private fun progressOf(c: Context, index: PackIndex, item: QueueItem): PackProgress {
         val todo = fetchList(c, index, item)
-        val kept = todo.sumOf { PackFetch.keptBytes(c, it.id) }
+        val kept = todo.sumOf { PackFetch.keptBytes(c, it.map.id) }
         val cc = item.country
         if (cc == null || cc in PackLocal.countries(c)) return PackProgress(kept, todo.sumOf { it.bytes })
+        val level = todo.firstOrNull()?.level ?: PackLocal.level(c, cc) ?: PackLocal.freshLevel(c)
         val all = index.country(cc)?.maps.orEmpty().filter { it.id != PackStore.SHIPPED }
-        val total = all.sumOf { it.bytes }
+        val total = all.sumOf { it.bytes(level) }
         return PackProgress(total - todo.sumOf { it.bytes } + kept, total)
     }
 
@@ -371,7 +442,7 @@ object PackDownloads {
         val auto = Prefs(c).autoMapUpdates
         val now = System.currentTimeMillis()
         val add = ArrayList<QueueItem>()
-        for (plan in PackPlan.countries(index, PackLocal.metas(c), emptyMap(), chosen, PackStore.SHIPPED)) {
+        for (plan in PackPlan.countries(index, PackLocal.metas(c), emptyMap(), chosen, PackStore.SHIPPED, PackLocal.levels(c), PackLocal.freshLevel(c))) {
             if (!plan.hasUpdate) continue
             var full = plan.cc in chosen && plan.fetch.any { it.id !in plan.updates }
             for ((id, kind) in plan.updates) {

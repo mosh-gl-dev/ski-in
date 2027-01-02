@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "הוספת מידע" without the site's map (spec 07), and the update of the terms document (spec 11). -->
+<resources>
+    <!-- under "איפה על ההר" when the site's map is not on the phone: a tap asks to download it -->
+    <string name="w9_where_need_map">המפה של האתר עוד לא במכשיר. לחיצה תציע להוריד אותה</string>
+    <!-- the percent comes wrapped left to right (packs/PackText.kt) -->
+    <string name="w9_where_loading">המפה יורדת · %1$s</string>
+    <string name="w9_where_opens">בחירת הנקודה תיפתח כשהמפה תרד</string>
+
+    <!-- spec 11: the question after a material change of the terms, with "קרא" and "הבנתי" -->
+    <string name="w9_terms_new_title">עדכנו את התנאים</string>
+    <!-- the body is not in the spec -->
+    <string name="w9_terms_new_text">תנאי השימוש ומדיניות הפרטיות השתנו. כדאי לקרוא את הנוסח החדש</string>
+    <string name="w9_terms_new_read">קרא</string>
+    <string name="w9_terms_new_ok">הבנתי</string>
+</resources>

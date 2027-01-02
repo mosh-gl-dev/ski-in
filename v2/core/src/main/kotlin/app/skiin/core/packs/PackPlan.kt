@@ -32,9 +32,29 @@ class CountryPlan(
     val downloaded: Boolean,
     /** Of [fetch], the sites that are on the phone at an older version, and what kind of update each is. */
     val updates: Map<String, PackUpdate>,
+    /** The detail level of the country ([PackLevels.ofCountry]): what its row says and what its downloads fetch. */
+    val level: PackLevel = PackLevel.Full,
+    /**
+     * What each site of [fetch] downloads: the whole site at [level], or the heights alone for a site that is on the
+     * phone at "קלה" in a country that moved to "מלאה" ("יורדת רק התוספת").
+     */
+    val cost: Map<String, Long> = emptyMap(),
+    /**
+     * "עבור לרמה מלאה": what the move downloads, shown before it ("השורה מציגה את גודלה לפני ההורדה"). 0 for a
+     * country that is at "מלאה" with nothing missing.
+     */
+    val upBytes: Long = 0L,
+    /** False when the server has one size only for the country: no level to move to, no picker effect. */
+    val hasLevels: Boolean = false,
 ) {
     /** The bytes a download of the country takes: the server's numbers of the sites it fetches. */
-    val fetchBytes: Long = fetch.sumOf { it.bytes }
+    val fetchBytes: Long = fetch.sumOf { cost[it.id] ?: it.bytes }
+
+    /**
+     * The bytes "הורד" takes when the download is asked for at [at]: a country with nothing on the phone comes at
+     * the level chosen at that moment; one that is on the phone keeps its own.
+     */
+    fun fetchBytesAt(at: PackLevel): Long = if (downloaded) fetchBytes else fetch.sumOf { it.bytes(at) }
 
     /** "יש עדכון · [X] MB": a downloaded country with something new (a newer version, or a site added to it). */
     val hasUpdate: Boolean get() = downloaded && fetch.isNotEmpty()
@@ -53,13 +73,24 @@ object PackPlan {
     /**
      * Every country of [index] with what the phone has. [metas]: the meta line of each downloaded site; [disk]: the
      * bytes of each downloaded site's files; [chosen]: the countries the user downloaded. The app's own map
-     * ([shipped]) is never fetched: it is on the phone with the app.
+     * ([shipped]) is never fetched: it is on the phone with the app. [levels]: the detail level the user chose per
+     * country; [fresh]: the level of new downloads (the picker).
      */
     fun countries(
         index: PackIndex, metas: Map<String, PackMeta?>, disk: Map<String, Long>, chosen: Set<String>, shipped: String,
+        levels: Map<String, PackLevel> = emptyMap(), fresh: PackLevel = PackRules.DEFAULT_LEVEL,
     ): List<CountryPlan> = index.countries.map { c ->
-        val fetch = c.maps.filter { it.id != shipped && (it.id !in metas || metas[it.id]?.docEtag != it.version) }
         val here = c.maps.filter { it.id in metas && it.id != shipped }
+        val level = PackLevels.ofCountry(levels[c.cc], here.map { metas[it.id] }, fresh)
+        val cost = LinkedHashMap<String, Long>()
+        var up = 0L
+        for (m in c.maps) {
+            if (m.id == shipped) continue
+            val now = need(m, m.id in metas, metas[m.id], level)
+            if (now != null) cost[m.id] = now
+            up += need(m, m.id in metas, metas[m.id], PackLevel.Full) ?: 0L
+        }
+        val fetch = c.maps.filter { it.id in cost }
         CountryPlan(
             cc = c.cc,
             sites = c.maps.size,
@@ -69,7 +100,25 @@ object PackPlan {
             downloaded = c.cc in chosen || here.isNotEmpty(),
             // a site on the phone whose meta line cannot be read is of no known version: a whole fetch, not "None"
             updates = fetch.filter { it.id in metas }.associate { it.id to (metas[it.id]?.let { m -> update(it, m) } ?: PackUpdate.Full) },
+            level = level,
+            cost = cost,
+            upBytes = up,
+            hasLevels = c.maps.any { it.id != shipped && it.hasLight },
         )
+    }
+
+    /**
+     * The bytes site [map] downloads to be on the phone at [level], null when it needs nothing. [onPhone] with
+     * [meta]: its pack is there with that meta line (null: a line that cannot be read, a whole fetch). A site that
+     * is there at "מלאה" in a country at "קלה" needs nothing: it only has more than asked.
+     */
+    fun need(map: PackMap, onPhone: Boolean, meta: PackMeta?, level: PackLevel): Long? {
+        val want = map.served(level)
+        return when {
+            !onPhone || meta == null || meta.docEtag != map.version -> map.bytes(want)
+            want == PackLevel.Full && meta.level == PackLevel.Light -> map.addOnBytes
+            else -> null
+        }
     }
 
     /** Whole MB as the spec shows them ("גודל ב-MB במספר שלם"), rounded up so that a small pack is never "0 MB". */

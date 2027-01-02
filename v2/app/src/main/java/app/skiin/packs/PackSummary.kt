@@ -4,6 +4,7 @@ import android.content.Context
 import app.skiin.Prefs
 import app.skiin.core.packs.CountryPlan
 import app.skiin.core.packs.PackIndex
+import app.skiin.core.packs.PackLevel
 import app.skiin.core.packs.PackNet
 import app.skiin.core.packs.PackPlan
 import app.skiin.core.packs.order
@@ -26,6 +27,8 @@ class PackSummary(
     val net: PackNet,
     /** "איפה אתה גולש בעיקר", in the order marked. */
     val main: List<String>,
+    /** "רמת פירוט להורדות חדשות" as it was when the plans were made. */
+    val fresh: PackLevel = PackLevel.Light,
 ) {
     /** The countries under "במכשיר". */
     val onPhone: List<CountryPlan> get() = plans.filter { it.downloaded }
@@ -41,8 +44,10 @@ class PackSummary(
             val index = PackLocal.index(c)
             val main = Prefs(c).mainCountries
             val metas = PackLocal.metas(c)
+            val fresh = PackLocal.freshLevel(c)
             val plans = if (index == null) emptyList() else PackPlan.order(
-                PackPlan.countries(index, metas, PackLocal.disk(c), PackLocal.countries(c), PackStore.SHIPPED), main,
+                PackPlan.countries(index, metas, PackLocal.disk(c), PackLocal.countries(c), PackStore.SHIPPED, PackLocal.levels(c), fresh),
+                main,
             )
             val written = HashMap<String, Long>()
             if (index != null) {
@@ -51,7 +56,7 @@ class PackSummary(
                     written[cc] = maxOf(written[cc] ?: 0L, PackLocal.writtenMs(c, s))
                 }
             }
-            return PackSummary(index, plans, written, PackPlan.shownMb(plans), PackNets.freeBytes(c), PackNets.now(c), main)
+            return PackSummary(index, plans, written, PackPlan.shownMb(plans), PackNets.freeBytes(c), PackNets.now(c), main, fresh)
         }
     }
 }

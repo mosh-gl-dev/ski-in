@@ -21,11 +21,32 @@ class PackMap(
     val bytes: Long,
     /** The site map version the doc is (1 for the packed doc, N after a publish). */
     val mapVersion: Int,
-)
+    /**
+     * The doc and the thinned heights, what the phone downloads at the level "קלה"; [NO_LIGHT] when the server's
+     * index names no such size (a server from before the levels): the site then has the level "מלאה" only.
+     */
+    val lightBytes: Long = NO_LIGHT,
+    /** The whole heights file alone: what a site that is on the phone at "קלה" downloads to become "מלאה". */
+    val addOnBytes: Long = bytes,
+) {
+    val hasLight: Boolean get() = lightBytes >= 0L
+
+    /** What a download of the site takes at [level]. */
+    fun bytes(level: PackLevel): Long = if (served(level) == PackLevel.Light) lightBytes else bytes
+
+    /** The level the site really comes at when [level] is asked for: "מלאה" when the server has no "קלה" of it. */
+    fun served(level: PackLevel): PackLevel = if (hasLight) level else PackLevel.Full
+
+    companion object {
+        const val NO_LIGHT = -1L
+    }
+}
 
 /** One country's pack: every site whose main valley station is in it (spec 10, rule 11). */
 class PackCountry(val cc: String, val maps: List<PackMap>) {
     val bytes: Long = maps.sumOf { it.bytes }
+
+    fun bytes(level: PackLevel): Long = maps.sumOf { it.bytes(level) }
 }
 
 /**
@@ -73,13 +94,18 @@ class PackIndex(val countries: List<PackCountry>) {
             val id = o.str("id")
             val version = o.str("version")
             if (!ID.matches(id) || version.isEmpty()) return null
+            val bytes = o["bytes"]?.jsonPrimitive?.longOrNull?.coerceAtLeast(0L) ?: 0L
+            // a light size that is not smaller than the whole pack is no level of its own
+            val light = o["bytes_light"]?.jsonPrimitive?.longOrNull?.takeIf { it in 0L..bytes } ?: PackMap.NO_LIGHT
             return PackMap(
                 id = id,
                 nameEn = o.str("name_en"),
                 nameHe = o.str("name_he"),
                 version = version,
-                bytes = o["bytes"]?.jsonPrimitive?.longOrNull?.coerceAtLeast(0L) ?: 0L,
+                bytes = bytes,
                 mapVersion = o["map_version"]?.jsonPrimitive?.intOrNull ?: 1,
+                lightBytes = light,
+                addOnBytes = o["bytes_addon"]?.jsonPrimitive?.longOrNull?.takeIf { it in 0L..bytes } ?: bytes,
             )
         }
 

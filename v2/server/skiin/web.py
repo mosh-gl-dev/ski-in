@@ -19,6 +19,7 @@ from .weather import Weather
 from .mydata import MyData
 from .handover import Handover
 from .plans import Plans
+from .termsdoc import TermsDoc
 from .signup import Signup
 from .alert import Mail
 from .hub import frame
@@ -97,6 +98,8 @@ class App:
         self.handover.install(self)
         self.plans = Plans(store, self.mydata)         # /v1/me/terms, /v1/me/plans and the shared page /p/<link>
         self.plans.install(self)
+        self.termsdoc = TermsDoc(log=log)              # GET /v1/terms: the terms document in force (spec 11)
+        self.termsdoc.install(self)
         self.signup = Signup(store.clock)              # how many new accounts a network, and all of them, may make
         store.sweep_hooks.append(self.signup.sweep)
         self.daily_day = None                          # the UTC day whose daily pass is done
@@ -260,7 +263,13 @@ class App:
     def put_voice(self, rq):
         gid, v = self.st.put_voice(rq.aid, rq.body, rq.headers.get('X-Duration-Ms'),
                                    rq.headers.get('Content-Type'))
-        self.hub.send(gid, 'voice', v, skip={rq.aid} | self.st.walkie_off(gid))
+        t0 = time.monotonic()
+        try:
+            self.hub.send(gid, 'voice', v, skip={rq.aid} | self.st.walkie_off(gid))
+        except Exception:
+            self.weather.system.voice_sent(0, ok=False)
+            raise
+        self.weather.system.voice_sent((time.monotonic() - t0) * 1000)
         return 200, {'ok': True, 'id': v['id']}
 
     def get_voice(self, rq):
@@ -505,6 +514,7 @@ def make_handler(app):
 
         def _go(self, method):
             app.stats['req'] += 1
+            t0 = time.monotonic()
             # decided before the body is read, so that a refused anonymous call (too big, a bad length) is still
             # logged without its address (spec 12, "יומני מערכת")
             path = urllib.parse.urlsplit(self.path).path.rstrip('/') or '/'
@@ -531,6 +541,7 @@ def make_handler(app):
                     out = fn(rq, **mt.groupdict())
                     if out is not None:
                         self._send(*out)
+                        app.weather.system.took((time.monotonic() - t0) * 1000)
                     return
                 raise Err(404, 'no_route')
             except Err as e:

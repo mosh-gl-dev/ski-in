@@ -176,7 +176,7 @@ class Auto(ts.Base):
         self.assertEqual(self.call('GET', '/v1/sites/%s/weather' % ISCHGL)[0], 200)
         q = urllib.parse.parse_qs(urllib.parse.urlsplit(self.fake.urls[0]).query)
         self.assertIn('weather_code', q['hourly'][0].split(','))
-        self.assertEqual(q['past_days'], [str(wx.PAST_DAYS)])
+        self.assertEqual(q['past_days'], [str(wx.PAST_MAX)])    # a site without history: as far back as one call goes
         s, b = self.call('GET', '/v1/sites/%s/weather/history?from=2026-12-25&to=2026-12-26' % ISCHGL)
         self.assertEqual(s, 200, b)
         # spec 12: "מצב השמיים לפי שעה מ-07:00 עד 18:00"
@@ -267,7 +267,8 @@ class Auto(ts.Base):
         s, live = self.call('GET', '/admin/api/live', headers=cookie)
         row = [x for x in live['sites'] if x['id'] == ISCHGL][0]
         self.assertEqual(row['weather'], {'t': self.clock.t, 'temp_c': -6, 'code': 73})
-        self.assertEqual([(m['key'], m['name'], m['state']) for m in live['health']], [('weather', 'מזג אוויר', 'ok')])
+        self.assertEqual([(m['key'], m['name'], m['state']) for m in live['health'] if m['key'] == 'weather'],
+                         [('weather', 'מזג אוויר', 'ok')])
         for part in ('מזג האוויר עכשיו', 'בריאות המערכת', 'id="bar"'):
             self.assertIn(part, admin_mod.LIVE_HTML)
 

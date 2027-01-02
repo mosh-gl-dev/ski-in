@@ -42,15 +42,25 @@ data class MapShows(
     val dev: Boolean,
     /** The cross, the nearest name and the two buttons of "בחירת נקודה". */
     val pick: Boolean,
+    /** The data line under the name of the site: the run I am on and the height (spec 04). */
+    val dataLine: Boolean = false,
+    /** "מרכז את המפה עליי" and the follow of my position it brings back. */
+    val centre: Boolean = false,
+    /** The destination shortcuts: "לחברים", "למסעדה", "לרכבל הקרוב", "חזרה למלון". */
+    val shortcuts: Boolean = false,
+    /** The visibility strip: "הקבוצה רואה אותך" with "הסתר אותי", or "הקבוצה לא רואה אותך" with "הצג אותי". */
+    val visibility: Boolean = false,
 )
 
 object MapModes {
     /**
      * Rule 12's table. "צפייה" shows the map, the way to plan between two points and the microphone, and leaves out
      * the marker and the friends. "בחירת נקודה" leaves out the friends, the destinations and the microphone.
+     * The data line, the centre button, the destination shortcuts and the visibility strip are of "חי" alone (spec
+     * 04, "צפייה": "אין כפתור מרכוז, אין קיצורי יעד, ואין פס נראות").
      */
     fun shows(mode: MapMode): MapShows = when (mode) {
-        MapMode.LIVE -> MapShows(me = true, friends = true, question = true, route = true, plan = true, mic = true, siteLines = true, dev = true, pick = false)
+        MapMode.LIVE -> MapShows(me = true, friends = true, question = true, route = true, plan = true, mic = true, siteLines = true, dev = true, pick = false, dataLine = true, centre = true, shortcuts = true, visibility = true)
         MapMode.VIEW -> MapShows(me = false, friends = false, question = false, route = true, plan = true, mic = true, siteLines = true, dev = false, pick = false)
         MapMode.PICK -> MapShows(me = true, friends = false, question = false, route = false, plan = false, mic = false, siteLines = false, dev = false, pick = true)
     }
@@ -206,14 +216,16 @@ class PickNear(val spot: MapSpot, val distM: Double)
 
 /** Whether the point under the cross can be chosen. */
 enum class PickState {
-    /** The map is not placed yet: there is no point. */
+    /** The map is not placed yet: there is no point. Also while the caller cannot say yet whether a way leads there. */
     WAIT,
     OK,
     /** "הנקודה מחוץ לשטח האתר": more than 2 km outside the site. */
     OUTSIDE,
+    /** For a start or a destination of a route: no run and no station is near enough for a way to lead there. */
+    OFF_WAYS,
 }
 
-/** The rules of "בחירת נקודה" for "איפה על ההר" (spec 07). Pure. */
+/** The rules of "בחירת נקודה" for "איפה על ההר" (spec 07) and for a point of a route (spec 10, rule 12). Pure. */
 object PickRules {
     /** How often the screen reads where the cross stands, ms. Not in the spec. */
     const val POLL_MS = 200L
@@ -234,11 +246,15 @@ object PickRules {
      * Can the point be chosen (spec 07: "הנקודה חייבת להיות בשטח האתר", "יותר מ-2 ק״מ מגבול האתר, נדחית עם הסבר").
      * [inArea] is the catalogue's answer for the point (the site's outline and 2 km, the rule the server checks by);
      * null when the catalogue does not know the site, and then the lines of the map and the same margin decide.
+     * [routable] is asked only for a point of a route ("נקודה במפה" of "בחירת יעד"): whether the planner can lead
+     * there, null while it cannot say yet; true for every other purpose.
      */
-    fun state(at: PickAt?, inArea: Boolean?, bounds: IntArray): PickState = when {
+    fun state(at: PickAt?, inArea: Boolean?, bounds: IntArray, routable: Boolean? = true): PickState = when {
         at == null -> PickState.WAIT
-        inArea ?: inBounds(bounds, at.e, at.n) -> PickState.OK
-        else -> PickState.OUTSIDE
+        !(inArea ?: inBounds(bounds, at.e, at.n)) -> PickState.OUTSIDE
+        routable == null -> PickState.WAIT
+        routable -> PickState.OK
+        else -> PickState.OFF_WAYS
     }
 
     /** The latitude and longitude of a point of the map: the inverse of [SiteDoc.east] and [SiteDoc.north]. */

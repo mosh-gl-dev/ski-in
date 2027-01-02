@@ -112,6 +112,7 @@ fun AppShell(state: ShellState, prefs: Prefs) {
     }
     // the old phone of a moved account says so (spec 11), and the new phone says that a move was finished
     app.skiin.handover.MovedNotice()
+    app.skiin.settings.TermsUpdateNotice(onboardDone = prefs.onboardDone, onRead = { state.go(Dest.Terms) })
     app.skiin.packs.PackWatch(state, prefs.onboardDone)
     val soon: (Int) -> () -> Unit = { title -> { state.go(Dest.Soon(title)) } }
     // every screen of the stack keeps its scroll position while another covers it, and loses it when it is closed
@@ -149,7 +150,7 @@ fun AppShell(state: ShellState, prefs: Prefs) {
                 onAccept = {
                     if (prefs.privacyAcceptedMs == 0L) { // a second tap after coming back leaves the first consent as it is
                         prefs.privacyAcceptedMs = System.currentTimeMillis()
-                        prefs.privacyTermsVersion = Rules.TERMS_VERSION
+                        prefs.privacyTermsVersion = app.skiin.settings.TermsCheck.inForce(bootContext)
                     }
                     if (prefs.onboardStep < 3) prefs.onboardStep = 3
                     when (app.skiin.onboard.HaveAccount.afterConsent(app.skiin.onboard.HaveAccount.asked, prefs.privacyAcceptedMs > 0)) {
@@ -191,7 +192,7 @@ fun AppShell(state: ShellState, prefs: Prefs) {
             Dest.DevRecord -> DevFrame(stringResource(R.string.rec_title), { state.back() }) { RecordScreen() }
             Dest.DevMap -> DevFrame(stringResource(R.string.tab_map), { state.back() }) { MountainMapRoute(state) }
             is Dest.SiteMap -> DevFrame(stringResource(R.string.tab_map), { state.back() }) { SiteMapRoute(state, dest.site) }
-            is Dest.MapPick -> DevFrame(stringResource(R.string.w7_pick_title), { state.back() }) { MapPickRoute(state, dest.site) }
+            is Dest.MapPick -> DevFrame(stringResource(if (dest.purpose.route) R.string.w9_pick_nav_title else R.string.w7_pick_title), { state.back() }) { MapPickRoute(state, dest.site, dest.purpose) }
             Dest.DevDay -> DayRoute(state)
             Dest.NavPlan -> NavPlanRoute(state)
             is Dest.NavPick -> NavPickRoute(state, dest.start, dest.quick)

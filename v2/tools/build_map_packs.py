@@ -6,6 +6,12 @@
     python -I -X utf8 v2/tools/build_map_packs.py --scan-hours   prints lift closing times found in the OSM extracts
     python -I -X utf8 v2/tools/build_map_packs.py --asset        writes only the app's bundled catalogue, from the
                                                                   index.json already in v2/server/data/maps/
+    python -I -X utf8 v2/tools/build_map_packs.py --levels       adds the size of the detail level "קלה" to the
+                                                                  index.json already built, from the packed heights
+                                                                  (no pack is written again; a few seconds), then
+                                                                  writes the app's catalogue
+    python -I -X utf8 v2/tools/build_map_packs.py --light-files DIR   writes the thinned heights of every site into
+                                                                  DIR, to look at them (the server never reads them)
 
 Inputs (public, OSM-derived; none of them is changed):
   app/src/main/assets/sitedoc/<site>.doc.json             the site documents (sitedoc/1) of tools/sitedoc. A site
@@ -19,16 +25,20 @@ Inputs (public, OSM-derived; none of them is changed):
 Outputs, for every site that has a doc and heights:
   <site>.doc.json.gz       the doc file as it is, gzip -9, mtime 0 (the same input gives the same bytes)
   <site>.heights.json.gz   the heights file as it is, the same way
-  index.json               {"maps": "skiin-maps/1", "sites": [{id, country, name_en, name_he, version, bytes}]}
+  index.json               {"maps": "skiin-maps/1", "sites": [{id, country, name_en, name_he, version, bytes,
+                           bytes_light}]}
                            sorted by id; version = the first 12 hex digits of the sha1 of the doc file, bytes = the
-                           size of both .gz files. name_he is left out when the catalogue has none.
+                           size of both .gz files (the detail level "מלאה"), bytes_light = the doc .gz and the
+                           thinned heights (the level "קלה": every second node, skiin/maps.light_heights; that file
+                           is not stored, the server makes it from the packed heights). name_he is left out when
+                           the catalogue has none.
 
 
 And for the app, v2/app/src/main/assets/packs/index.json (spec 11: the first-run country list shows without reception
 "from the catalogue in the installation, with the sizes saved in it"):
-  {"catalog": "skiin-pack-catalog/1", "countries": [{country, sites, bytes}]}
+  {"catalog": "skiin-pack-catalog/1", "countries": [{country, sites, bytes, bytes_light}]}
                            sorted by country; sites = every site of the country's pack, bytes = what a download of
-                           the country takes, so a site whose map ships inside the v2 app (V2_MAPS) is counted in
+                           the country takes at the level "מלאה" and bytes_light at the level "קלה", so a site whose map ships inside the v2 app (V2_MAPS) is counted in
                            sites and not in bytes: the phone never fetches it. Countries only, a few hundred bytes:
                            no site ids or versions, a download always reads the server's index first.
 
@@ -60,6 +70,7 @@ VERSION_HEX = 12           # not in the spec: a short sha1, the same length as a
 HOME_DOC = re.compile(r'^([0-9a-f]{12})\.doc\.json$')     # <site>.<planet>.doc.json does not match: a duplicate
 
 sys.path.insert(0, os.path.join(ROOT, 'v2', 'server'))
+from skiin.maps import light_gz  # noqa: E402
 from skiin.sites import Catalog  # noqa: E402
 
 
@@ -119,7 +130,7 @@ def build(docs, cat, write=True):
         s = cat.by_id.get(site)
         e = {'id': site, 'country': (s.cc[0] if s and s.cc else ''),
              'name_en': s.en if s else '', 'version': hashlib.sha1(doc).hexdigest()[:VERSION_HEX],
-             'bytes': len(gd) + len(gh)}
+             'bytes': len(gd) + len(gh), 'bytes_light': len(gd) + len(light_gz(gh))}
         if s and s.he:
             e['name_he'] = s.he
         if s is None:
@@ -131,8 +142,8 @@ def build(docs, cat, write=True):
     countries = {}
     for e in entries:
         countries[e['country']] = countries.get(e['country'], 0) + 1
-    print('%d sites in %d countries, %.1f MB packed (%d without heights)' % (
-        len(entries), len(countries), total / 1e6, len(missing)))
+    print('%d sites in %d countries, %.1f MB packed, %.1f MB at the light level (%d without heights)' % (
+        len(entries), len(countries), total / 1e6, sum(e['bytes_light'] for e in entries) / 1e6, len(missing)))
     if total > MAX_TOTAL_MB * 1e6:
         print('over %d MB: nothing written' % MAX_TOTAL_MB)
         return False
@@ -148,11 +159,57 @@ def build(docs, cat, write=True):
         if not os.path.exists(p) or open(p, 'rb').read() != data:
             with open(p, 'wb') as fh:
                 fh.write(data)
-    index = {'maps': 'skiin-maps/1', 'sites': sorted(entries, key=lambda e: e['id'])}
+    write_index(sorted(entries, key=lambda e: e['id']))
+    write_catalog(entries)
+    return True
+
+
+def write_index(sites):
+    index = {'maps': 'skiin-maps/1', 'sites': sites}
     with open(os.path.join(OUT, 'index.json'), 'w', encoding='utf-8', newline='\n') as fh:
         fh.write(json.dumps(index, ensure_ascii=False, sort_keys=True, indent=0) + '\n')
-    write_catalog(index['sites'])
+
+
+def light_bytes(entry, out=None):
+    """bytes_light of an index entry from the files already packed in [out]: the doc's share of "bytes" and the
+    thinned heights."""
+    out = out or OUT
+    with open(os.path.join(out, entry['id'] + '.heights.json.gz'), 'rb') as fh:
+        gh = fh.read()
+    return int(entry['bytes']) - len(gh) + len(light_gz(gh))
+
+
+def levels_only():
+    """Adds bytes_light to every entry of the index.json already built, and writes the app's catalogue. No pack
+    file is read from its sources or written again, so the versions and the sizes of the level "מלאה" stay."""
+    with open(os.path.join(OUT, 'index.json'), encoding='utf-8') as fh:
+        index = json.load(fh)
+    if index.get('maps') != 'skiin-maps/1':
+        print('index.json: another format, nothing written')
+        return False
+    sites = index.get('sites') or []
+    for e in sites:
+        e['bytes_light'] = light_bytes(e)
+    write_index(sites)
+    print('%d sites, %.1f MB packed, %.1f MB at the light level' % (
+        len(sites), sum(e['bytes'] for e in sites) / 1e6, sum(e['bytes_light'] for e in sites) / 1e6))
+    write_catalog(sites)
     return True
+
+
+def light_files(to):
+    """Writes <site>.heights-light.json.gz of every packed site into [to]: what GET /v1/maps/<site>/heights-light
+    answers, to look at outside the server."""
+    os.makedirs(to, exist_ok=True)
+    n = 0
+    for f in sorted(os.listdir(OUT)):
+        if f.endswith('.heights.json.gz'):
+            with open(os.path.join(OUT, f), 'rb') as fh:
+                data = light_gz(fh.read())
+            with open(os.path.join(to, f.replace('.heights.', '.heights-light.')), 'wb') as fh:
+                fh.write(data)
+            n += 1
+    print('%d light height files in %s' % (n, to))
 
 
 def shipped_sites():
@@ -167,7 +224,7 @@ def catalog(sites, shipped):
     bytes a download of it takes. The same grouping the server does for GET /v1/maps/index (skiin/maps.py), and the
     same filter the app applies (two capital letters), so the list offline names the countries the list online
     does."""
-    by = {}
+    by, light = {}, {}
     for e in sites:
         cc = e.get('country') or ''
         if not re.match(r'^[A-Z]{2}$', cc):
@@ -176,6 +233,12 @@ def catalog(sites, shipped):
         c['sites'] += 1
         if e['id'] not in shipped:
             c['bytes'] += int(e['bytes'])
+        light.setdefault(cc, []).append(int(e.get('bytes_light', -1)) if e['id'] not in shipped else 0)
+    for cc, sizes in light.items():
+        # the level "קלה" is named only when every site of the country has its size: an index built before the
+        # levels gives none, and the app then shows the one size it has for both levels
+        if all(x >= 0 for x in sizes):
+            by[cc]['bytes_light'] = sum(sizes)
     return {'catalog': CATALOG_FORMAT, 'countries': [by[k] for k in sorted(by)]}
 
 
@@ -237,9 +300,17 @@ def main():
     ap.add_argument('--dry', action='store_true', help='count only, write nothing')
     ap.add_argument('--scan-hours', action='store_true')
     ap.add_argument('--asset', action='store_true', help="write only the app's bundled catalogue from index.json")
+    ap.add_argument('--levels', action='store_true', help='add the light level sizes to index.json, then the catalogue')
+    ap.add_argument('--light-files', metavar='DIR', help='write the thinned heights of every site into DIR')
     a = ap.parse_args()
     if a.scan_hours:
         return scan_hours()
+    if a.light_files:
+        return light_files(a.light_files)
+    if a.levels:
+        if not levels_only():
+            sys.exit(1)
+        return
     if a.asset:
         if not asset_only():
             sys.exit(1)

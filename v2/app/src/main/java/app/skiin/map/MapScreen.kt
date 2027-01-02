@@ -11,6 +11,8 @@ import kotlinx.coroutines.withContext
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,6 +28,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -40,6 +43,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.skiin.R
 import app.skiin.core.Rules
 import app.skiin.core.planner.SpotKind
+import app.skiin.core.sitedoc.Grade
 import app.skiin.core.sitedoc.Heights
 import app.skiin.core.sitedoc.SiteDoc
 import app.skiin.avatar.MyAvatar
@@ -73,6 +77,8 @@ class MapActions(
     val clearRoute: () -> Unit = {},
     /** The link of "אין הרשאת מיקום": open "רשימת בדיקות והרשאות". */
     val permissions: () -> Unit = {},
+    /** A destination shortcut of the map in "חי": open "תכנון מסלול" with its category or its destination (spec 04). */
+    val shortcut: (MapShortcut) -> Unit = {},
 )
 
 /** What "בחירת נקודה" needs from the screen that opened the map ([MapMode.PICK]). */
@@ -83,6 +89,11 @@ class MapPick(
     val choose: (lat: Double, lon: Double, near: String) -> Unit = { _, _, _ -> },
     /** "בטל". */
     val cancel: () -> Unit = {},
+    /**
+     * Set when the point is a start or a destination of a route: whether a way can lead to the point (site metres),
+     * null while that cannot be said yet. A point no way leads to cannot be chosen ([PickState.OFF_WAYS]).
+     */
+    val routable: ((e: Double, n: Double) -> Boolean?)? = null,
 )
 
 /**
@@ -91,7 +102,9 @@ class MapPick(
  * shows in whichever is open. [route] is the planned way drawn on both, and [routeTitle] the line that names it.
  * The friends of the group stand on both with their names; [MapModel.focusFriend] opens the map on one of them.
  * [mode] decides what is shown over the map ([MapModes.shows], spec 10 rule 12); [pick] serves [MapMode.PICK].
- * [noPermission] puts "אין הרשאת מיקום" and its link under the title (spec 04).
+ * [noPermission] puts "אין הרשאת מיקום" and its link under the title (spec 04), in place of the data line.
+ * In "חי" the screen also has the data line, "מרכז את המפה עליי", the destination shortcuts and the visibility strip
+ * ([MapLive]); a map in "צפייה" has none of them.
  */
 @Composable
 fun MapScreen(
@@ -190,6 +203,47 @@ fun MapScreen(
             top.show(at[0] - m, at[1] - m, at[0] + m, at[1] + m)
         }
     }
+    // The data line (spec 04): the run I am on and the height, never a speed. The run is held off the main thread,
+    // once for every position of the recording (one a second).
+    val lineFix = rec.lastFix?.takeIf { shows.dataLine }
+    val runHold = remember(site) { RunHold() }
+    val whereNow by produceState<WhereNow?>(null, lineFix, doc) {
+        value = if (lineFix == null) null else withContext(Dispatchers.Default) {
+            WhereNow(runHold.next(doc, doc.east(lineFix.lon), doc.north(lineFix.lat), lineFix.timeMs, lineFix.alt, lineFix.hAcc), MapLive.altM(lineFix.alt))
+        }
+    }
+    // "מרכז את המפה עליי" centres on my position and brings the follow back; moving the map by hand ends it (spec 04)
+    val mePt = me?.let { PickAt(it.e, it.n) }
+    val canCentre = MapLive.centre(shows, doc.bounds, mePt)
+    var following by remember { mutableStateOf(false) }
+    val follow = remember { FollowHold() }
+    fun viewAt(): PickAt? =
+        if (view3d) camera.look()?.let { PickAt(it.e, it.n) }
+        else if (top.scale > 0f) PickAt(top.centre.x.toDouble(), -top.centre.y.toDouble()) else null
+    // [near]: the button also comes near from a view of the whole site; the follow keeps the zoom the user chose
+    fun centreMe(near: Boolean) {
+        val p = mePt ?: return
+        if (view3d) {
+            val far = near && (camera.look()?.distanceM ?: 0.0) > FriendRules.VIEW_M
+            camera.centreOn(p.e, p.n, if (far) FriendRules.VIEW_M else null)
+        } else if (top.scale > 0f) {
+            val m = FriendRules.TOP_MARGIN_M
+            if (near && top.size.width / top.scale > 4 * m) top.show(p.e - m, p.n - m, p.e + m, p.n + m)
+            else top.centre = Offset(p.e.toFloat(), -p.n.toFloat())
+        } else return
+        follow.at = viewAt()
+        follow.view3d = view3d
+    }
+    LaunchedEffect(following, mePt, view3d) {
+        if (!following) return@LaunchedEffect
+        if (!canCentre || (follow.view3d == view3d && MapLive.movedByHand(follow.at, viewAt()))) {
+            following = false
+            return@LaunchedEffect
+        }
+        centreMe(near = false)
+    }
+    val scope = rememberCoroutineScope()
+
     // a request the map could not honour while it was open is not kept for the next time it opens
     DisposableEffect(model) { onDispose { model.focusFriend = null } }
 
@@ -248,6 +302,8 @@ fun MapScreen(
                     color = Ink.Primary, weight = 700, underline = true,
                 )
             }
+            val dataLine = MapLive.line(whereNow).takeIf { shows.dataLine && !noPermission }
+            if (dataLine != null) Txt(dataLineText(dataLine), 13.5f, color = Ink.Dim, weight = 700, maxLines = 1)
             if (shows.dev) Txt(stringResource(R.string.map_counts, doc.runs.size, doc.lifts.size, doc.places.size, doc.rev), 13f, color = Ink.Dim)
             if (shows.dev) Txt(
                 if (map.editedAtMs == 0L) stringResource(R.string.map_source_built_in)
@@ -259,6 +315,30 @@ fun MapScreen(
             if (shows.dev && map.error != null) {
                 Txt(stringResource(R.string.map_error), 13f, color = Ink.Bad, weight = 700)
                 Txt(map.error, 13f, color = Ink.Bad)
+            }
+            if (MapLive.strip(shows, group.group != null)) {
+                val hidden = group.group?.members?.firstOrNull { it.id == group.me }?.hidden ?: false
+                VisibilityStrip(
+                    hidden, later = hidden && group.offline,
+                    // one tap, no question (spec 04); the phone stops at once and the server is told now or later
+                    toggle = { scope.launch { runCatching { GroupRepo.setHidden(context, !hidden) } } },
+                )
+            }
+            val shortcuts = MapLive.shortcuts(shows, group.group != null)
+            if (shortcuts.isNotEmpty()) Row(
+                Modifier.padding(top = 6.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                for (s in shortcuts) PillButton(
+                    stringResource(
+                        when (s) {
+                            MapShortcut.FRIENDS -> R.string.w9_map_to_friends
+                            MapShortcut.FOOD -> R.string.w9_map_to_food
+                            MapShortcut.LIFT -> R.string.w9_map_to_lift
+                            MapShortcut.HOTEL -> R.string.w9_map_to_hotel
+                        },
+                    ),
+                    Ink.Chip, Ink.Text, onClick = { act.shortcut(s) }, pad = 14.dp,
+                )
             }
         }
 
@@ -278,8 +358,17 @@ fun MapScreen(
                     PillButton(stringResource(R.string.map_route_clear), Ink.Chip, Ink.Text, act.clearRoute, pad = 14.dp)
                 }
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (shows.plan) PillButton(stringResource(R.string.map_nav), Ink.Primary, Ink.OnPrimary, act.navigate)
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (shows.plan) PillButton(stringResource(R.string.w9_map_where), Ink.Primary, Ink.OnPrimary, act.navigate)
+                if (canCentre) PillButton(
+                    stringResource(R.string.w9_map_centre),
+                    if (following) Ink.PrimarySoft else Ink.Surface.copy(alpha = 0.92f), if (following) Ink.PrimaryText else Ink.Primary,
+                    onClick = {
+                        centreMe(near = true)
+                        following = true
+                    },
+                    pad = 14.dp,
+                )
                 PillButton(
                     stringResource(if (view3d) R.string.map_view_top else R.string.map_view_3d),
                     Ink.Surface.copy(alpha = 0.92f), Ink.Primary,
@@ -297,7 +386,6 @@ fun MapScreen(
             }
         }
         // last child: the voice edit covers the map and lets touches through wherever it draws nothing
-        val scope = rememberCoroutineScope()
         if (shows.mic) EditMic(
             site,
             // "here" is the middle of the screen in 3D; in the view from above, where I stand, else the middle of the site
@@ -371,12 +459,21 @@ private fun PickBar(doc: SiteDoc, cross: PickAt?, pick: MapPick, at: () -> PickA
             name,
         )
     })
-    val state = PickRules.state(cross, cross?.let { c -> PickRules.latLon(doc, c.e, c.n).let { pick.inArea(it.first, it.second) } }, doc.bounds)
+    // for a point of a route: whether a way can lead there
+    fun routable(p: PickAt): Boolean? {
+        val ask = pick.routable ?: return true
+        return ask(p.e, p.n)
+    }
+    val state = PickRules.state(
+        cross, cross?.let { c -> PickRules.latLon(doc, c.e, c.n).let { pick.inArea(it.first, it.second) } }, doc.bounds,
+        if (cross == null) true else routable(cross),
+    )
     Column(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Ink.Surface.copy(alpha = 0.92f)).padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         if (state == PickState.OUTSIDE) Txt(stringResource(R.string.w7_pick_outside), 14.5f, color = Ink.Bad, weight = 700)
+        else if (state == PickState.OFF_WAYS) Txt(stringResource(R.string.w9_pick_off_ways), 14.5f, color = Ink.Bad, weight = 700)
         else Txt(label(near), 15.5f, weight = 700, maxLines = 1)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             PrimaryButton(
@@ -386,7 +483,7 @@ private fun PickBar(doc: SiteDoc, cross: PickAt?, pick: MapPick, at: () -> PickA
                     val p = at() ?: cross
                     if (p != null) {
                         val (lat, lon) = PickRules.latLon(doc, p.e, p.n)
-                        if (PickRules.state(p, pick.inArea(lat, lon), doc.bounds) == PickState.OK) {
+                        if (PickRules.state(p, pick.inArea(lat, lon), doc.bounds, routable(p)) == PickState.OK) {
                             pick.choose(lat, lon, label(PickRules.near(doc, p.e, p.n)))
                         }
                     }
@@ -395,5 +492,56 @@ private fun PickBar(doc: SiteDoc, cross: PickAt?, pick: MapPick, at: () -> PickA
             )
             PillButton(stringResource(R.string.w7_pick_cancel), Ink.Chip, Ink.Text, onClick = pick.cancel, height = 52.dp)
         }
+    }
+}
+
+/** Where the follow of my position last put the view, and in which of the two views: what tells a move by hand. */
+private class FollowHold {
+    var at: PickAt? = null
+    var view3d = true
+}
+
+/** The data line as it is written (spec 04): "מסלול 4 כחול · 2,320 מ׳", "מסלול 4 · 2,320 מ׳", or the height alone. */
+@Composable
+private fun dataLineText(line: DataLine): String {
+    val grade = when (line.grade) {
+        Grade.GREEN -> stringResource(R.string.grade_green)
+        Grade.BLUE -> stringResource(R.string.grade_blue)
+        Grade.RED -> stringResource(R.string.grade_red)
+        Grade.BLACK -> stringResource(R.string.grade_black)
+        else -> null
+    }
+    val run = line.run
+    val alt = line.alt
+    return when {
+        run != null && grade != null && alt != null -> stringResource(R.string.w9_map_line_run_grade, run, grade, alt)
+        run != null && grade != null -> stringResource(R.string.w9_map_line_run_grade_no_alt, run, grade)
+        run != null && alt != null -> stringResource(R.string.w9_map_line_run, run, alt)
+        run != null -> stringResource(R.string.w9_map_line_run_no_alt, run)
+        else -> stringResource(R.string.w9_map_line_alt, alt.orEmpty())
+    }
+}
+
+/**
+ * The visibility strip (spec 04): "הקבוצה רואה אותך" with "הסתר אותי", or, in the warning colour, "הקבוצה לא רואה
+ * אותך" with "הצג אותי". [later]: hidden without signal, so the note that the server still has the last position.
+ */
+@Composable
+private fun VisibilityStrip(hidden: Boolean, later: Boolean, toggle: () -> Unit) {
+    Column(
+        Modifier.fillMaxWidth().padding(top = 6.dp).clip(RoundedCornerShape(12.dp))
+            .background(if (hidden) Ink.AmberSoft else Ink.GoodSoft).padding(start = 12.dp, end = 6.dp, top = 4.dp, bottom = 4.dp),
+    ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Txt(
+                stringResource(if (hidden) R.string.w9_map_unseen else R.string.w9_map_seen), 14f, Modifier.weight(1f),
+                color = if (hidden) Ink.Warn else Ink.GoodText, weight = 700, maxLines = 1,
+            )
+            PillButton(
+                stringResource(if (hidden) R.string.w9_map_show else R.string.w9_map_hide),
+                if (hidden) Ink.Warn else Ink.Chip, if (hidden) Ink.OnWarn else Ink.Text, onClick = toggle, pad = 14.dp,
+            )
+        }
+        if (later) Txt(stringResource(R.string.w9_map_hide_later), 12.5f, Modifier.padding(bottom = 4.dp), color = Ink.Amber, line = 18f)
     }
 }

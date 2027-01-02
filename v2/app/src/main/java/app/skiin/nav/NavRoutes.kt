@@ -171,6 +171,15 @@ fun NavPickRoute(state: ShellState, start: Boolean, quick: Quick? = null) {
     KeepNavSite(state)
     val nav = state.nav
     if (quick == null) {
+        val navSite = nav.site
+        val noName = stringResource(R.string.w7_pick_no_name)
+        // the point "בחר נקודה במפה" handed back: it is the start or the destination, and the list closes
+        LaunchedEffect(navSite) {
+            val s = navSite ?: return@LaunchedEffect
+            val t = app.skiin.map.PickedPoint.take(s, app.skiin.map.MapSite.current.value, start, noName) ?: return@LaunchedEffect
+            if (start) nav.from = t else nav.pickTo(t)
+            state.back()
+        }
         NavPickScreen(
             stringResource(if (start) R.string.nav_pick_start else R.string.nav_pick_destination),
             // not for a plan opened from a map in "צפייה": it has no position of mine to start from
@@ -184,6 +193,7 @@ fun NavPickRoute(state: ShellState, start: Boolean, quick: Quick? = null) {
                 if (start) nav.from = it else nav.pickTo(it)
                 state.back()
             },
+            onMap = { state.go(Dest.MapPick(app.skiin.map.MapSite.current.value, app.skiin.map.PickedPoint.purpose(start))) },
         )
         return
     }

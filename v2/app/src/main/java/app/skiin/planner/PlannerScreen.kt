@@ -150,7 +150,7 @@ fun PlannerScreen(v: PlannerView, act: PlannerActions) {
         if (plan != null) {
             val n = plan.sourceItems
             Txt(
-                if (n > 0) stringResource(R.string.plan_source, n, v.siteName) else stringResource(R.string.plan_source_none, v.siteName),
+                if (n == 1) stringResource(R.string.plan_source_one, v.siteName) else if (n > 0) stringResource(R.string.plan_source, n, v.siteName) else stringResource(R.string.plan_source_none, v.siteName),
                 13f, color = Ink.Dim,
             )
             if (!plan.areas && !v.mapHere) Txt(stringResource(R.string.plan_source_no_map), 13f, color = Ink.Dim, line = 19f)

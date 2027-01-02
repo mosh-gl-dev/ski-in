@@ -3,9 +3,11 @@ of ours the survey does not know, and which surveyed lifts our map lacks.
 
   python -I -X utf8 v2/tools/lifts_vs_official.py <out dir> [--country FR] [--site <id> ...]
   python -I -X utf8 v2/tools/lifts_vs_official.py <out dir> --country FR --sheets <sheet dir> [--rank 4 7] [--limit N] [--fetch]
+  python -I -X utf8 v2/tools/lifts_vs_official.py <out dir> --country FR --third osm [--decisions <dir>] [--rank 1 2 3 5] [--fetch]
 
 Austria: BEV DLM Verkehr (CC BY 4.0, +-3 m). Italy: South Tyrol's lift register only (CC0). Neither says whether a
-lift is in service, so they measure place and completeness, not state.
+lift is in service, so they measure place and completeness, not state. In Salzburg and Vorarlberg the state comes
+from the state's own lift register (`add_state`).
 France: IGN BD TOPO `transport_par_cable` (Licence Ouverte 2.0; source STRMTG, the state's cable transport registry;
 planimetric precision 2.5 m, with altitudes). Read through the public WFS of data.geopf.fr and kept in
 SKIIN_AIR_CACHE/official (default ~/SkiIn-data/air/official), outside the repo.
@@ -15,9 +17,13 @@ changed: this only measures. A lift is "matched" when both its ends are within t
 surveyed line, or of a chain of surveyed sections (and a chain of our sections counts as one lift): the rule is at
 `chains`. What is left is matched station by station to surveyed lines that run along it.
 The second form draws the cases of the work list over the aerial photo (six squares a sheet; a long lift gets one
-square on each station). Tests: python -I -X utf8 v2/tools/test_lifts_vs_official.py
+square on each station).
+The third form settles the cases that are about what exists (ranks 1, 2, 3, 5) with a third source, today's
+OpenStreetMap, and writes a decision list per country (default SKIIN_AIR_CACHE/decisions): see `third_osm`. Without
+--fetch only the sites whose OSM is already in the cache are decided.
+Tests: python -I -X utf8 v2/tools/test_lifts_vs_official.py
 """
-import argparse, collections, json, math, os, statistics, sys, time, urllib.parse, urllib.request
+import argparse, collections, json, math, os, statistics, sys, time, urllib.error, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC = os.path.join(ROOT, 'data-sources', 'sitedocs', 'src')
@@ -156,10 +162,15 @@ OUR_DRAG = ('t-bar', 'platter', 'drag_lift', 'j-bar', 'rope_tow')
 OUR_BIG = ('chair_lift', 'gondola', 'cable_car', 'funicular', 'mixed_lift')
 
 
+def read_json(*path):
+    with open(os.path.join(*path), encoding='utf-8') as f:
+        return json.load(f)
+
+
 def official(cc, site, bbox):
     p = os.path.join(CACHE, cc, site + '.json')
     if os.path.exists(p):
-        return json.load(open(p, encoding='utf-8'))
+        return read_json(p)
     pad = 0.004
     rows = PROVIDERS[cc](bbox[0] - pad, bbox[1] - pad, bbox[2] + pad, bbox[3] + pad)
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -476,6 +487,8 @@ def compare(lifts, off, m):
             o0 = offs[V['members'][0][0]]['o']
             ids = [offs[i]['o']['id'] for i, _ in V['members']]
             mid = [line_dist(p, vfull) for p in u['xy']]
+            if o0.get('state_source'):
+                row['official_state_source'] = o0['state_source']
             row.update({'match': ids[0] if len(ids) == 1 else ids, 'match_kind': 'line' if len(U['members']) + len(V['members']) == 2 else 'chain',
                         'official_name': next((offs[i]['o']['name'] for i, _ in V['members'] if offs[i]['o']['name']), ''), 'official_kind': o0['kind'],
                         'official_state': o0['state'], 'official_confirmed': o0['confirmed'],
@@ -544,7 +557,9 @@ def check(site, cc):
     off = official(cc, site, d['bbox'])
     if not off:
         return None              # no open survey covers this site
-    rows, missing = compare(d['lifts'], off, metres((d['bbox'][0] + d['bbox'][2]) / 2))
+    m = metres((d['bbox'][0] + d['bbox'][2]) / 2)
+    add_state(off, registers(cc), m)
+    rows, missing = compare(d['lifts'], off, m)
     ends = [v for r in rows for v in row_ends(r)]
     return {'site': site, 'country': cc, 'lifts': len(rows), 'matched': sum(1 for r in rows if r['match']),
             'end_median_m': round(statistics.median(ends), 1) if ends else None, 'end_p90_m': p90(ends),
@@ -569,10 +584,11 @@ def work_of(r, site, site_name):
         if x['match']:
             known = x['official_state'] != ''
             closed_there = known and x['official_state'] not in IN_SERVICE
+            said = dict({'state_source': x['official_state_source']} if x.get('official_state_source') else {}, confirmed=x['official_confirmed'])
             if x['status'] == 'operating' and closed_there:
-                work.append(dict(base, case='we show it working, the survey says: ' + x['official_state'], rank=1, survey=x['official_name']))
+                work.append(dict(base, case='we show it working, the survey says: ' + x['official_state'], rank=1, survey=x['official_name'], **said))
             elif x['status'] in ('disused', 'abandoned') and known and not closed_there:
-                work.append(dict(base, case='we show it closed, the survey says in service', rank=2, survey=x['official_name']))
+                work.append(dict(base, case='we show it closed, the survey says in service', rank=2, survey=x['official_name'], **said))
             ends = [x['end_a_m'], x['end_b_m']]
             far = [i for i in (0, 1) if ends[i] is not None and ends[i] > WORK_M]
             if far:
@@ -595,8 +611,467 @@ def work_of(r, site, site_name):
     for x in r['survey_missing_from_ours']:
         if x['state'] in IN_SERVICE + ('',) and x['kind'] in BIG_KINDS + DRAG:
             work.append({'site': site, 'site_name': site_name, 'case': 'in the survey, missing from our map', 'rank': 3 if x['kind'] not in DRAG else 6,
-                         'survey': x['name'], 'kind': x['kind'], 'length_m': x['length_m'], 'ends': x['ends'], 'confirmed': x['confirmed']})
+                         'survey': x['name'], 'survey_id': x['id'], 'state': x['state'], 'kind': x['kind'], 'length_m': x['length_m'], 'ends': x['ends'],
+                         'confirmed': x['confirmed']})
     return work
+
+
+# ---- a state of service for Austria: the lift registers of two of its states --------------------------------------
+#
+# BEV does not say whether a lift runs. Salzburg and Vorarlberg publish their registers of lifts with a state (both
+# CC BY 4.0, straight lines between the stations), so a BEV line gets the state of the register line whose two ends
+# fit its own (`add_state`). Only the state is taken: the place stays BEV's. A register is read whole, once, and
+# kept in the cache; when its server does not answer, the sites go on without a state.
+
+SALZBURG = 'https://service.salzburg.gv.at/arcgis/rest/services/OGD/OGD_FreizeitundKultur_Land_Salzburg/MapServer/22/query'
+VORARLBERG = 'https://vogis.cnv.at/geoserver/vogis/ows'
+STATE_WORDS = {'laufend': 'in_service', 'in Betrieb': 'in_service', '2009 in Betrieb': ''}     # ('2009 ...': seen running in 2009 and not since: says nothing of today)
+NOT_A_LIFT = ('Material', 'Lawinen', 'Wasser', 'Aufzug', 'Einschienen')
+
+
+def register_rows(features, source, name, kinds, state):
+    """GeoJSON features of a state's register (EPSG:4326) as [{name, kind: drag|big, state, state_word, source, pts}].
+    `name` and `state` are property keys, `kinds` the keys whose words say what the lift is. The state is
+    'in_service', the register's own word for a lift that does not run, or '' when the register does not say."""
+    out = []
+    for f in features:
+        pr, g = f.get('properties') or {}, f.get('geometry') or {}
+        k = ' '.join(pr.get(x) or '' for x in kinds)
+        if any(w in k for w in NOT_A_LIFT):
+            continue
+        word = (pr.get(state) or '').strip()
+        parts = [g['coordinates']] if g.get('type') == 'LineString' else (g['coordinates'] if g.get('type') == 'MultiLineString' else [])
+        for c in parts:
+            if len(c) > 1:
+                out.append({'name': pr.get(name) or '', 'kind': 'drag' if 'Schlepp' in k else 'big', 'state': STATE_WORDS.get(word, word), 'state_word': word,
+                            'source': source, 'pts': [(q[1], q[0]) for q in c]})
+    return out
+
+
+def salzburg_fetch():
+    """Liftanlagen Land Salzburg (ArcGIS REST, CC BY 4.0): Status laufend / ruhend / ad Acta."""
+    feats, start = [], 0
+    while True:
+        p = {'where': '1=1', 'outFields': 'Name,Anlagenart,Status', 'outSR': '4326', 'f': 'geojson', 'orderByFields': 'OBJECTID',
+             'resultOffset': str(start), 'resultRecordCount': '1000'}
+        got = get_json(SALZBURG + '?' + urllib.parse.urlencode(p))['features']
+        feats += got
+        if len(got) < 1000:
+            return register_rows(feats, 'salzburg', 'Name', ('Anlagenart',), 'Status')
+        start += 1000
+
+
+def vorarlberg_fetch():
+    """vogis:seilbahn (WFS, CC BY 4.0): zustand in Betrieb / außer Betrieb."""
+    p = {'service': 'WFS', 'version': '2.0.0', 'request': 'GetFeature', 'typeNames': 'vogis:seilbahn', 'srsName': 'EPSG:4326', 'outputFormat': 'application/json'}
+    return register_rows(get_json(VORARLBERG + '?' + urllib.parse.urlencode(p))['features'], 'vorarlberg', 'name', ('typ', 'subtyp'), 'zustand')
+
+
+REGISTERS = {'AT': (('salzburg', salzburg_fetch), ('vorarlberg', vorarlberg_fetch))}
+_registers = {}
+
+
+def registers(cc):
+    """The state registers of a country, each read once (cache: official/<CC>_state/<name>.json). One that does not
+    answer is said so and skipped."""
+    if cc not in _registers:
+        rows = []
+        for name, fetch in REGISTERS.get(cc, ()):
+            p = os.path.join(CACHE, cc + '_state', name + '.json')
+            if os.path.exists(p):
+                rows += json.load(open(p, encoding='utf-8'))
+                continue
+            try:
+                got = fetch()
+            except Exception as e:
+                print('state register %s did not answer (%s): its sites go on without a state of service' % (name, repr(e)[:120]))
+                continue
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            json.dump(got, open(p, 'w', encoding='utf-8'), ensure_ascii=False)
+            rows += got
+        _registers[cc] = rows
+    return _registers[cc]
+
+
+def add_state(off, reg, m):
+    """Gives each surveyed line that has no state the state of the register line on it: both ends within the match
+    limit of the surveyed line, a line of the same class before another, then the nearest. A register line that
+    does not say ('') gives nothing. Returns how many lines got a state."""
+    reg = [dict(r, xy=[m(q) for q in r['pts']]) for r in reg if r['state']]
+    n = 0
+    for o in off:
+        if o.get('state') or len(o['pts']) < 2:
+            continue
+        u = {'xy': unloop([m(q) for q in o['pts']])[0]}
+        lim, best = match_limit(length(u['xy'])), None
+        for r in reg:
+            d = end_fit(u, r)[0]
+            if d <= lim:
+                key = (survey_class(o['kind']) != r['kind'], d)
+                if best is None or key < best[0]:
+                    best = (key, r)
+        if best:
+            o['state'], o['state_source'], o['state_name'] = best[1]['state'], best[1]['source'], best[1]['name']
+            n += 1
+    return n
+
+
+# ---- a third source: today's OpenStreetMap ------------------------------------------------------------------------
+#
+# The cases that say a lift is missing from our map (rank 3), is not in service (1, 2) or is unknown to the survey
+# (5) are a question of what exists, and today's OSM answers it a third time. One Overpass query per site box (the
+# lift ways with their tags), kept in SKIIN_AIR_CACHE/osm/<CC>/<site>.json; OSM_GAP_S between calls; after two
+# refusals the run stops asking and works from what is cached. Each case then gets one of:
+#   fix    the survey and OSM agree against our map: a correction to propose (never applied here)
+#   drop   OSM agrees with our map against the survey: an oddity of the survey, off the list (also a lift the survey
+#          drew twice, and a lift that is on our map of the neighbouring site)
+#   human  the three differ, or OSM is unclear: a person has to look
+#   no_osm the site's OSM was not fetched: undecided
+# Our maps were built from OSM, so "OSM agrees with us" means the mappers have not changed the lift since, not a
+# second survey. The date of the way's last edit is kept with the decision, and where the survey says a lift of ours
+# is not in service (rank 1) an OSM way that still shows it working drops the case only if it was edited within
+# OSM_FRESH_YEARS and not before the survey confirmed its line: otherwise a person has to look (`stale`).
+
+OVERPASS = 'https://overpass-api.de/api/interpreter'
+OSM_UA = 'ski-map-accuracy-check/0.1 (one cached query per ski area, 5 s apart)'
+OSM_GAP_S = 5.0
+OSM_STOP_AFTER = 2       # refusals (429, 504, or no answer) before the run works from the cache only
+OSM_LIFECYCLE = {'disused': 'disused', 'abandoned': 'abandoned', 'razed': 'removed', 'removed': 'removed', 'demolished': 'removed', 'was': 'removed',
+                 'construction': 'construction', 'proposed': 'proposed', 'planned': 'proposed'}
+OSM_NOT_LIFTS = ('station', 'pylon', 'goods', 'zip_line', 'explosive', 'canopy', 'loading_point', 'no')
+OSM_SAME_M = 30.0        # our line within this of today's OSM lift lines for OSM_SAME_SHARE of its length: still there, under other ways
+OSM_SAME_SHARE = 0.8
+OSM_FRESH_YEARS = 2      # a way nobody has edited for longer (or since the survey confirmed its line) cannot overrule a survey that says "not in service"
+THIRD_RANKS = (1, 2, 3, 5)
+AIR = os.path.dirname(CACHE)
+
+
+def overpass_query(lat0, lon0, lat1, lon1):
+    box = '(%.5f,%.5f,%.5f,%.5f)' % (lat0, lon0, lat1, lon1)
+    pre = '|'.join(OSM_LIFECYCLE)
+    return ('[out:json][timeout:120];(way["aerialway"]%s;way[~"^(%s):aerialway$"~"."]%s;way["railway"="funicular"]%s;'
+            'way[~"^(%s):railway$"~"^funicular$"]%s;);out meta geom;' % (box, pre, box, box, pre, box))
+
+
+def overpass_post(query):
+    """(HTTP status, body); 0 when the server did not answer at all."""
+    req = urllib.request.Request(OVERPASS, data=urllib.parse.urlencode({'data': query}).encode(), headers={'User-Agent': OSM_UA})
+    try:
+        with urllib.request.urlopen(req, timeout=180) as r:
+            return r.status, r.read()
+    except urllib.error.HTTPError as e:
+        return e.code, b''
+    except Exception:
+        return 0, b''
+
+
+def osm_ways(body):
+    """An Overpass answer as [{id, tags, pts: [[lat, lon]], edited: date, version}], or None when the answer is not a
+    whole one (the server ran out of time). Who edited the way is not kept."""
+    j = json.loads(body)
+    if j.get('remark') or 'elements' not in j:
+        return None
+    return [{'id': e['id'], 'tags': e.get('tags') or {}, 'pts': [[q['lat'], q['lon']] for q in e.get('geometry') or [] if q], 'edited': (e.get('timestamp') or '')[:10],
+             'version': e.get('version')} for e in j['elements'] if e.get('type') == 'way']
+
+
+class Overpass:
+    """Asks Overpass politely: never sooner than OSM_GAP_S after the call before, and not at all once it has refused
+    OSM_STOP_AFTER times (429, 504 or no answer). `post`, `sleep` and `clock` can be replaced in tests."""
+
+    def __init__(self, fetch=True, post=None, sleep=None, clock=None, gap=OSM_GAP_S):
+        self.fetch, self.post, self.sleep, self.clock = fetch, post or overpass_post, sleep or time.sleep, clock or time.monotonic
+        self.gap = max(OSM_GAP_S, gap)
+        self.last, self.refused, self.calls = None, 0, 0
+
+    def ask(self, lat0, lon0, lat1, lon1):
+        """The ways of the box, or None: not allowed to fetch, stopped, refused or an answer cut short."""
+        if not self.fetch or self.refused >= OSM_STOP_AFTER:
+            return None
+        if self.last is not None:
+            wait = self.gap - (self.clock() - self.last)
+            if wait > 0:
+                self.sleep(wait)
+        status, body = self.post(query=overpass_query(lat0, lon0, lat1, lon1))
+        self.last = self.clock(); self.calls += 1
+        ways = None
+        if status == 200:
+            try:
+                ways = osm_ways(body)
+            except ValueError:
+                ways = None
+        if ways is None:
+            self.refused += 1
+            print('overpass: status %s, refusal %d of %d%s' % (status, self.refused, OSM_STOP_AFTER, ': no more calls, working from the cache' if self.refused >= OSM_STOP_AFTER else ''))
+        return ways
+
+
+def osm_site(cc, site, bbox, source):
+    """Today's OSM lift ways of a site: from the cache, else asked once and kept. None when there is neither."""
+    p = os.path.join(AIR, 'osm', cc, site + '.json')
+    if os.path.exists(p):
+        return read_json(p)
+    pad = 0.004
+    ways = source.ask(bbox[0] - pad, bbox[1] - pad, bbox[2] + pad, bbox[3] + pad)
+    if ways is None:
+        return None
+    doc = {'fetched': time.strftime('%Y-%m-%d'), 'bbox': bbox, 'ways': ways}
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, 'w', encoding='utf-8') as f:
+        json.dump(doc, f, ensure_ascii=False)
+    return doc
+
+
+def osm_lift(tags):
+    """(lift type, status) of an OSM way, or None when it is not a lift. Status: operating, disused, abandoned,
+    removed (razed and the like), construction, proposed. The lifecycle is read the three ways OSM writes it:
+    `disused:aerialway=gondola`, `aerialway=construction` + `construction=gondola`, `aerialway=gondola` + `disused=yes`."""
+    for key in ('aerialway', 'railway'):
+        v = tags.get(key)
+        known = (lambda t: t == 'funicular') if key == 'railway' else (lambda t: bool(t) and t not in OSM_NOT_LIFTS and t not in OSM_LIFECYCLE)
+        if v in OSM_LIFECYCLE and (known(tags.get(v)) or key == 'aerialway'):
+            return (tags.get(v) if known(tags.get(v)) else 'yes'), OSM_LIFECYCLE[v]
+        if known(v):
+            return v, next((s for s in ('abandoned', 'disused') if tags.get(s) == 'yes'), 'operating')
+        for pre, status in OSM_LIFECYCLE.items():
+            if known(tags.get(pre + ':' + key)):
+                return tags[pre + ':' + key], status
+    return None
+
+
+def osm_rows(ways):
+    """The lift ways of an OSM answer as rows of a site map (`compare` takes them as "our" lifts)."""
+    out = []
+    for w in ways:
+        k = osm_lift(w.get('tags') or {})
+        if k and len(w.get('pts') or []) > 1:
+            out.append({'id': 'way/%d' % w['id'], 'name': w['tags'].get('name') or w['tags'].get('ref') or '', 'geom': 'LineString', 'liftType': k[0], 'status': k[1],
+                        'src': ['osm:way/%d' % w['id']], 'll': w['pts'], 'edited': w.get('edited') or ''})
+    return out
+
+
+def osm_for_lift(lift, rows, m, matched=None):
+    """What today's OSM says of a lift of ours (a row of a site map): {state, how, way, name, type, edited, moved_m}.
+    state: the way's status; 'gone' = no lift there any more; 'unclear' = only closed or planned lines run there, or
+    the way our lift was made from now lies beyond the match limit of ours.
+    how: 'id' = the way our lift was made from, 'place' = another way whose two ends fit ours, 'along' = other ways
+    run along our whole line. `matched` = {OSM row id: the surveyed name its line is matched to today}."""
+    xy = unloop([m(q) for q in lift['ll']])[0]
+    u = {'xy': xy}
+    fit = lambda r: end_fit(u, {'xy': unloop([m(q) for q in r['ll']])[0]})[0]
+
+    def told(r, how):
+        out = {'state': r['status'], 'how': how, 'way': r['id'], 'name': r['name'], 'type': r['liftType'], 'edited': r['edited'], 'moved_m': round(fit(r), 1)}
+        if matched and r['id'] in matched:
+            out['survey_today'] = matched[r['id']]
+        return out
+    by = {r['src'][0]: r for r in rows}
+    lim = match_limit(length(xy))
+    for s in lift.get('src') or []:
+        if s in by:
+            got = told(by[s], 'id')
+            if got['moved_m'] > lim:         # the way is a lift somewhere else now: not a word about ours
+                got.update(state='unclear', now=by[s]['status'])
+            return got
+    near = [r for r in rows if fit(r) <= lim]
+    if near:
+        cls = our_class(lift.get('liftType', ''))
+        return told(min(near, key=lambda r: (r['status'] != 'operating', our_class(r['liftType']) != cls, fit(r))), 'place')
+    for live in (True, False):
+        lines = [[m(q) for q in r['ll']] for r in rows if (r['status'] == 'operating') == live]
+        if lines and along_share(xy, lines, OSM_SAME_M) >= OSM_SAME_SHARE:
+            return {'state': 'operating' if live else 'unclear', 'how': 'along', 'way': None}
+    return {'state': 'gone', 'how': None, 'way': None}
+
+
+def osm_for_survey(o, rows, osm_match, m, our_src=(), elsewhere=None):
+    """What today's OSM says of a surveyed line o (a row of `official`): {state, how, ways, name, type, edited,
+    on_our_map, on_other_site}. osm_match = the rows `compare(rows, official, m)` gave: OSM's lifts matched to the
+    survey. state 'gone' = OSM has no lift on that line either; 'unclear' = OSM lifts run along it but none is
+    matched to it; 'double' = the OSM lifts along it are matched to other surveyed lines (the survey drew the lift twice,
+    or keeps the lift that stood there before). our_src = the OSM ways of the site's map; elsewhere = {OSM way: another site of ours that has it}."""
+    out = _osm_for_survey(o, rows, osm_match, m, our_src)
+    other = next((elsewhere['osm:' + w] for w in out['ways'] if 'osm:' + w in elsewhere), None) if elsewhere and not out.get('on_our_map') else None
+    if other:
+        out['on_other_site'] = other
+    return out
+
+
+def _osm_for_survey(o, rows, osm_match, m, our_src):
+    by = {r['id']: r for r in rows}
+    hit = [by[x['id']] for x in osm_match if x['match'] and o['id'] in (x['match'] if isinstance(x['match'], list) else [x['match']])]
+    if hit:
+        hit.sort(key=lambda r: r['status'] != 'operating')
+        same = [r for r in hit if r['status'] == hit[0]['status']]
+        return {'state': hit[0]['status'], 'how': 'match', 'ways': [r['id'] for r in same], 'name': next((r['name'] for r in same if r['name']), ''),
+                'type': hit[0]['liftType'], 'edited': max(r['edited'] for r in same), 'on_our_map': any(r['src'][0] in our_src for r in same)}
+    xy = unloop([m(q) for q in o['pts']])[0]
+    beside = [r for r in rows if along_share(xy, [[m(q) for q in r['ll']]], ALONG_M) >= ALONG_SHARE or along_share([m(q) for q in r['ll']], [xy], ALONG_M) >= ALONG_SHARE]
+    if beside:
+        # the survey's second drawing of a lift: the OSM lifts beside it are all matched to other surveyed lines, and cover it
+        taken = set(x['id'] for x in osm_match if x['match'])
+        double = all(r['id'] in taken for r in beside) and along_share(xy, [[m(q) for q in r['ll']] for r in beside], ALONG_M) >= OSM_SAME_SHARE
+        return {'state': 'double' if double else 'unclear', 'how': 'along', 'ways': [r['id'] for r in beside], 'name': next((r['name'] for r in beside if r['name']), ''),
+                'on_our_map': any(r['src'][0] in our_src for r in beside)}
+    return {'state': 'gone', 'how': None, 'ways': []}
+
+
+def stale(edited, fetched, confirmed=''):
+    """Is an OSM way's last edit (a date, as are the other two) too old to count against the survey: more than
+    OSM_FRESH_YEARS before the day OSM was read, or before the day the survey confirmed its line?"""
+    if not edited:
+        return False
+    return (bool(fetched) and edited < '%04d%s' % (int(fetched[:4]) - OSM_FRESH_YEARS, fetched[4:])) or (bool(confirmed) and edited < confirmed)
+
+
+def decide(rank, osm, survey_in_service=False, old=False):
+    """(class, action) of a case from what OSM says (`osm_for_lift` for ranks 1, 2 and 5, `osm_for_survey` for 3
+    and 6; None = no OSM for the site). old = the OSM way is `stale`. Actions: add_lift[:status], set_status:<status>,
+    remove, redraw_from_osm."""
+    if osm is None:
+        return 'no_osm', None
+    s = osm['state']
+    if s == 'unclear':
+        return 'human', None
+    gone = s in ('gone', 'removed')
+    if rank in (1, 5):               # we show a working lift; the survey says it is not in service, or does not have it
+        if s == 'operating':
+            # (OSM has redrawn the lift since our copy, and the new line is one the survey has: ours is the old drawing)
+            if rank == 5 and osm.get('survey_today') is not None and (osm.get('moved_m') or 0) > FAR_M:
+                return 'fix', 'redraw_from_osm'
+            return ('human', None) if rank == 1 and old else ('drop', None)
+        return ('fix', 'remove') if gone else ('fix', 'set_status:' + s)
+    if rank == 2:                    # we show it closed; the survey says in service
+        if s == 'operating':
+            return 'fix', 'set_status:operating'
+        return ('drop', None) if s in ('disused', 'abandoned') else ('human', None)
+    if gone or s == 'double':        # 3, 6: the survey has a lift our map lacks
+        return 'drop', None
+    if osm.get('on_our_map'):
+        return 'human', None         # the same way is on our map, drawn or matched otherwise
+    if osm.get('on_other_site'):
+        return 'drop', None          # the lift is on our map of the neighbouring site
+    if s == 'operating':
+        return 'fix', 'add_lift'
+    if s in ('disused', 'abandoned') and not survey_in_service:
+        return 'fix', 'add_lift:' + s
+    return 'human', None
+
+
+CLASS_HE = {'fix': 'תיקון מוצע: המדידה ו-OSM מסכימים נגד המפה שלנו', 'drop': 'יורד מהרשימה: OSM מסכים עם המפה שלנו נגד המדידה',
+            'human': 'דורש מבט אנושי: שלושת המקורות חלוקים, או ש-OSM לא חד', 'no_osm': 'לא הוכרע: אין נתוני OSM לאתר'}
+ACTION_HE = {'add_lift': 'להוסיף רכבל', 'add_lift:disused': 'להוסיף רכבל, מסומן לא פעיל', 'add_lift:abandoned': 'להוסיף רכבל, מסומן נטוש',
+             'remove': 'להסיר את הרכבל', 'redraw_from_osm': 'לעדכן את הקו לפי OSM של היום', 'set_status:operating': 'לסמן כפועל',
+             'set_status:disused': 'לסמן כלא פעיל', 'set_status:abandoned': 'לסמן כנטוש', 'set_status:construction': 'לסמן כבבנייה',
+             'set_status:proposed': 'לסמן כמתוכנן'}
+RANK_HE = {1: 'אצלנו פועל, המדידה: לא בשירות', 2: 'אצלנו סגור, המדידה: בשירות', 3: 'רכבל גדול במדידה שחסר אצלנו', 5: 'רכבל גדול שלנו שאין במדידה',
+           6: 'משיכה במדידה שחסרה אצלנו'}
+STATE_HE = {'operating': 'פועל', 'disused': 'לא פעיל', 'abandoned': 'נטוש', 'removed': 'פורק', 'construction': 'בבנייה', 'proposed': 'מתוכנן',
+            'gone': 'אין שם רכבל', 'unclear': 'יש קווים לאורכו, בלי התאמה', 'double': 'הרכבלים שלאורכו מותאמים לקווים נמדדים אחרים'}
+
+
+def decisions_md(doc):
+    """The decision list of a country as a Hebrew page."""
+    cell = lambda s: str(s if s is not None else '').replace('|', '/').replace('\n', ' ')
+    out = ['# החלטות דיוק מפה: %s' % doc['country'], '',
+           'נוצר ב-%s מרשימת העבודה (%d מקרים), עם OSM של היום כמקור שלישי לדרגות %s. שום מפה לא שונתה: זו רשימת הצעות,' % (
+               doc['made'], doc['worklist'], ', '.join(str(r) for r in doc['ranks'])),
+           'והתיקונים ייכנסו דרך מנגנון העריכה. המפות שלנו נבנו מ-OSM, ולכן "OSM מסכים איתנו" פירושו שהממפים לא שינו את',
+           'הרכבל מאז, לא מדידה שנייה. נתוני OSM: © תורמי OpenStreetMap, ODbL.', '',
+           '| סיווג | סה״כ | ' + ' | '.join('דרגה %d' % r for r in doc['ranks']) + ' |', '|---|---|' + '---|' * len(doc['ranks'])]
+    for c in ('fix', 'drop', 'human', 'no_osm'):
+        n = doc['counts'].get(c, {})
+        out.append('| %s | %d | %s |' % (CLASS_HE[c], sum(n.values()), ' | '.join(str(n.get(str(r), 0)) for r in doc['ranks'])))
+    if doc.get('actions'):
+        out += ['', 'התיקונים המוצעים לפי פעולה: ' + ', '.join('%s %d' % (ACTION_HE.get(k, k), v) for k, v in doc['actions'].items()) + '.']
+    if doc.get('other_ranks'):
+        out += ['', 'דרגות שהמקור השלישי לא נוגע בהן (מיקום, לא קיום) ונשארות לבדיקה על התצלום: ' + ', '.join(
+            'דרגה %s: %d' % kv for kv in doc['other_ranks'].items()) + '.']
+    for c in ('fix', 'human', 'drop', 'no_osm'):
+        rows = [d for d in doc['decisions'] if d['decision'] == c]
+        if not rows:
+            continue
+        out += ['', '## %s (%d)' % (CLASS_HE[c], len(rows)), '', '| אתר | רכבל | סוג | אורך (מ׳) | המקרה | המדידה | OSM היום | הצעה |', '|---|---|---|---|---|---|---|---|']
+        for d in rows:
+            o = d.get('osm') or {}
+            ways = ([o['way']] if o.get('way') else []) + list(o.get('ways') or [])
+            osm = (STATE_HE.get(o.get('state'), 'אין נתונים') if not o.get('now') else 'הקו שממנו נבנה הרכבל נמצא היום במקום אחר') + (' (%s)' % ', '.join(ways[:3]) if ways else '') + (', נערך %s' % o['edited'] if o.get('edited') else '') + (
+                ', הקו זז %d מ׳' % o['moved_m'] if (o.get('moved_m') or 0) > FAR_M else '') + (', כבר במפה שלנו' if o.get('on_our_map') else '') + (
+                ', במפת אתר שכן שלנו' if o.get('on_other_site') else '') + (', עריכה ישנה' if d.get('osm_stale') and d['rank'] == 1 else '')
+            survey = d.get('survey') or ''
+            if d['rank'] == 5:
+                survey = 'אין' + (', התחנה הנמדדת הקרובה %d מ׳' % d['nearest_m'] if d.get('nearest_m') is not None else '')
+            elif d['rank'] == 1:
+                survey = (survey + ': ' if survey else '') + d['case'].split(': ', 1)[-1]
+            name = d.get('name') or d.get('survey') or ''
+            if 'lift' not in d and o.get('name') and o['name'] != name:
+                name = (name + ' / ' if name.strip(' -') else '') + 'ב-OSM: ' + o['name']
+            out.append('| %s | %s | %s | %s | %s | %s | %s | %s |' % (
+                cell(d['site_name']), cell(name), cell(d.get('type') or d.get('kind') or ''), cell(d.get('length_m')),
+                RANK_HE.get(d['rank'], d['rank']), cell(survey), cell(osm), ACTION_HE.get(d.get('action'), d.get('action') or '')))
+    return '\n'.join(out) + '\n'
+
+
+def third_osm(rep, cc, out, ranks, fetch, source=None, gap=OSM_GAP_S):
+    """Classifies the cases of <rep>/worklist.json of the given ranks with today's OSM and writes <out>/<CC>.json and
+    <out>/<CC>.md. Only the sites that have such cases are asked for. Returns the document."""
+    work = read_json(rep, 'worklist.json')
+    cases = [w for w in work if w['rank'] in ranks]
+    source = source or Overpass(fetch, gap=gap)
+    sites, decisions, every = {}, [], {}
+    for f in os.listdir(SRC):            # the OSM ways of all our site maps: a lift "missing" here may be on the neighbour's map
+        if f.endswith('.skimap.json'):
+            for l in read_json(SRC, f)['lifts']:
+                for x in l.get('src') or []:
+                    every.setdefault(x, f.split('.')[0])
+    for w in cases:
+        s = w['site']
+        if s not in sites:
+            d = read_json(SRC, s + '.skimap.json')
+            got = osm_site(cc, s, d['bbox'], source)
+            if got is None:
+                sites[s] = None
+            else:
+                m = metres((d['bbox'][0] + d['bbox'][2]) / 2)
+                off = official(cc, s, d['bbox'])
+                add_state(off, registers(cc), m)
+                rows = osm_rows(got['ways'])
+                match = compare(rows, off, m)[0]
+                sites[s] = {'m': m, 'off': off, 'rows': rows, 'match': match, 'fetched': got.get('fetched'), 'lifts': {l['id']: l for l in d['lifts']},
+                            'our_src': set(x for l in d['lifts'] for x in l.get('src') or []),
+                            'matched': {x['id']: x.get('official_name') or '' for x in match if x['match']}}
+        S = sites[s]
+        osm = None
+        if S is not None and 'lift' in w:
+            osm = osm_for_lift(S['lifts'][w['lift']], S['rows'], S['m'], S['matched'])
+        elif S is not None:
+            o = next((o for o in S['off'] if o['id'] == w.get('survey_id')), None) if w.get('survey_id') is not None else None
+            o = o or next((o for o in S['off'] if max(abs(o['pts'][0][0] - w['ends'][0][0]), abs(o['pts'][0][1] - w['ends'][0][1])) < 1e-7 and o['name'] == w['survey']), None)
+            osm = osm_for_survey(o, S['rows'], S['match'], S['m'], S['our_src'], every) if o else {'state': 'unclear', 'how': None, 'ways': []}
+        old = bool(osm) and stale(osm.get('edited'), S['fetched'], w.get('confirmed') or '')
+        cls, action = decide(w['rank'], osm, survey_in_service=w.get('state') in IN_SERVICE, old=old)
+        decisions.append(dict(w, osm=osm, osm_fetched=S and S['fetched'], osm_stale=old, decision=cls, action=action))
+    counts = {}
+    for d in decisions:
+        counts.setdefault(d['decision'], collections.Counter())[str(d['rank'])] += 1
+    doc = {'country': cc, 'made': time.strftime('%Y-%m-%d'), 'third': 'osm', 'ranks': sorted(ranks), 'worklist': len(work), 'cases': len(cases),
+           'sites': len(sites), 'sites_without_osm': sum(1 for v in sites.values() if v is None),
+           'counts': {c: dict(sorted(n.items())) for c, n in counts.items()},
+           'actions': dict(collections.Counter(d['action'] for d in decisions if d['action']).most_common()),
+           'other_ranks': {str(k): v for k, v in sorted(collections.Counter(w['rank'] for w in work if w['rank'] not in ranks).items())},
+           'classes': {'fix': 'the survey and OSM agree against our map', 'drop': 'OSM agrees with our map against the survey',
+                       'human': 'the three differ, or OSM is unclear', 'no_osm': 'no OSM for the site: undecided'},
+           'decisions': decisions}
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, cc + '.json'), 'w', encoding='utf-8') as f:
+        json.dump(doc, f, ensure_ascii=False, indent=1)
+    with open(os.path.join(out, cc + '.md'), 'w', encoding='utf-8') as f:
+        f.write(decisions_md(doc))
+    print('%s: %d cases of ranks %s on %d sites (%d without OSM), %d Overpass calls' % (cc, len(cases), sorted(ranks), len(sites), doc['sites_without_osm'], source.calls))
+    for c in ('fix', 'drop', 'human', 'no_osm'):
+        print('  %-6s %3d  %s' % (c, sum(doc['counts'].get(c, {}).values()), doc['counts'].get(c, {})))
+    print('  actions', doc['actions'])
+    return doc
 
 
 # ---- case sheets: the cases of the work list over the aerial photo ------------------------------------------------
@@ -684,13 +1159,19 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('out'); ap.add_argument('--country', default='FR'); ap.add_argument('--site', nargs='*')
     ap.add_argument('--sheets', metavar='DIR', help='do not measure: draw the cases of <out>/worklist.json over the photo, into DIR')
-    ap.add_argument('--rank', type=int, nargs='*', default=[4], help='with --sheets: the ranks to draw (default 4)')
+    ap.add_argument('--rank', type=int, nargs='*', help='with --sheets: the ranks to draw (default 4); with --third: the ranks to decide (default 1 2 3 5)')
     ap.add_argument('--limit', type=int, default=0, help='with --sheets: at most this many cases of a rank')
-    ap.add_argument('--fetch', action='store_true', help='with --sheets: ask the photo service for tiles that are not in the cache')
+    ap.add_argument('--fetch', action='store_true', help='with --sheets: ask the photo service for tiles that are not in the cache; '
+                    'with --third: ask Overpass for the sites that are not in the cache')
+    ap.add_argument('--third', choices=['osm'], help='do not measure: decide the cases of <out>/worklist.json with a third source')
+    ap.add_argument('--decisions', metavar='DIR', help='with --third: where the decision lists go (default SKIIN_AIR_CACHE/decisions)')
+    ap.add_argument('--gap', type=float, default=OSM_GAP_S, help='with --third --fetch: seconds between two Overpass calls (at least %d)' % OSM_GAP_S)
     a = ap.parse_args()
+    if a.third:
+        return third_osm(a.out, a.country, a.decisions or os.path.join(AIR, 'decisions'), a.rank or list(THIRD_RANKS), a.fetch, gap=a.gap) and None
     if a.sheets:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        return sheets(a.out, a.country, a.sheets, a.rank, a.fetch, a.limit)
+        return sheets(a.out, a.country, a.sheets, a.rank or [4], a.fetch, a.limit)
     idx = json.load(open(os.path.join(ROOT, 'v2', 'server', 'data', 'maps', 'index.json'), encoding='utf-8'))
     names = {s['id']: s for s in idx['sites']}
     sites = a.site or [s['id'] for s in idx['sites'] if s['country'] == a.country]
