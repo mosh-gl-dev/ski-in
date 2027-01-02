@@ -1,6 +1,7 @@
 package app.skiin.work
 
 import app.skiin.planner.PlanSync
+import app.skiin.core.planner.PlanPass
 import android.content.Context
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
@@ -26,10 +27,9 @@ class QueueWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
             PlanSync.quiet(app)
             // "מחק הכול" or a move away while the flush ran: what is left is not this job's any more
             if (isStopped || !sends(app)) return@withContext Result.success()
-            when (WorkRules.queueEnd(left = ItemQueue.any(app) || PlanSync.any(app), waitsName = ItemQueue.waitsName)) {
-                QueueEnd.Done -> Result.success()
-                QueueEnd.Retry -> Result.retry()
-            }
+            val items = WorkRules.queueEnd(left = ItemQueue.any(app), waitsName = ItemQueue.waitsName)
+            // a plan that did not go is tried again whatever the items wait for: only an item can wait for a name
+            if (PlanPass.jobRetries(plansLeft = PlanSync.any(app), itemsRetry = items == QueueEnd.Retry)) Result.retry() else Result.success()
         } catch (t: Throwable) {
             android.util.Log.w("SkiIn", "queue job: ${t.javaClass.simpleName}")
             Result.retry()

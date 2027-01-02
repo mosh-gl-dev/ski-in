@@ -28,6 +28,7 @@ import app.skiin.core.nav.Plan
 import app.skiin.group.GroupRepo
 import app.skiin.map.KeepGroupLive
 import app.skiin.map.KeepMapLoaded
+import app.skiin.map.rememberPlanOnly
 import app.skiin.rec.RecState
 import app.skiin.ui.Dest
 import app.skiin.ui.Ink
@@ -84,7 +85,8 @@ fun NavPlanRoute(state: ShellState) {
         Level.entries.firstOrNull { it.name == prefs.navLevel }?.let { nav.level = it }
     }
     // a plan opened from a map in "צפייה" only plans: it neither uses my position nor starts guidance
-    val me = myPosition(state).takeIf { !state.map.planOnly(state.depth) }
+    val planOnly = rememberPlanOnly(state.map, depth = { state.depth })
+    val me = myPosition(state).takeIf { !planOnly }
     val site = nav.site
     KeepGroupLive()
     val group by GroupRepo.state.collectAsStateWithLifecycle()
@@ -151,7 +153,7 @@ fun NavPlanRoute(state: ShellState) {
             },
             start = {
                 val doc = site?.doc
-                if (open != null && site != null && doc != null && nav.from == null && !state.map.planOnly(state.depth)) {
+                if (open != null && site != null && doc != null && nav.from == null && !planOnly) {
                     nav.show(open)
                     NavGuidance.start(context, GuideStart(doc, site.planner, open.route, nav.level, open.kinds.first(), friend = nav.friend))
                     // the guidance screen takes the place of this one: back from it leads to where planning began
@@ -171,7 +173,8 @@ fun NavPickRoute(state: ShellState, start: Boolean, quick: Quick? = null) {
     if (quick == null) {
         NavPickScreen(
             stringResource(if (start) R.string.nav_pick_start else R.string.nav_pick_destination),
-            nav.site?.targets ?: emptyList(), withMe = start,
+            // not for a plan opened from a map in "צפייה": it has no position of mine to start from
+            nav.site?.targets ?: emptyList(), withMe = start && !state.map.planOnly(state.depth - 1),
             onBack = { state.back() },
             onMe = {
                 nav.from = null

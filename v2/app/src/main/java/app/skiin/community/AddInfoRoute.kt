@@ -1,6 +1,7 @@
 package app.skiin.community
 
 import app.skiin.partner.PartnerJoinLink
+import android.content.Context
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
@@ -52,6 +53,7 @@ import app.skiin.ui.ShellState
 import app.skiin.ui.TopBar
 import app.skiin.ui.Txt
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
@@ -77,7 +79,48 @@ private object AddDrafts {
 fun forgetAddDrafts() {
     AddDrafts.bySite.clear()
     AddDrafts.heldBySite.clear()
-    PhotoDrafts.bySite.clear()
+    PhotoDrafts.forgetAll()
+}
+
+/** How long after the last change of the form its text is written down (PhotoDrafts.saveText). */
+private const val DRAFT_SAVE_MS = 500L
+
+/**
+ * The send of a form, apart from the screen that started it. The screen is thrown away when the phone is turned or
+ * another screen covers it, while the upload goes on; were the send the screen's own, its end would reach nobody:
+ * the form would come back full and a second "שלח" would send everything again. So it runs in the app's scope
+ * (PhotoDrafts.scope), one at a time for each site: [PhotoDrafts.sending] shows the form as busy also when it was
+ * made anew, the draft is emptied here the moment the server took it or the queue has it, and how it ended waits in
+ * [PhotoDrafts.outcome] for the form to go on from (close, ask the name, show why it failed).
+ */
+private object AddSends {
+    fun start(ctx: Context, d: AddDraft, pushed: Boolean) {
+        val site = d.site
+        if (PhotoDrafts.sending[site] == true) return
+        val appCtx = ctx.applicationContext
+        // the photos as they are now: a send that waited for a name goes with the photos the form still holds
+        val pictures = PhotoDrafts.photos(site).map { PhotoToSend(it.cid, it.data) }
+        val batch = PhotoDrafts.batch(site)
+        PhotoDrafts.sending[site] = true
+        PhotoDrafts.outcome.remove(site)
+        PhotoDrafts.scope.launch {
+            val r: SendResult = try {
+                withContext(Dispatchers.IO) {
+                    if (d.kind == ItemKind.PHOTO) ItemQueue.sendPhotos(appCtx, d, pictures, batch) else ItemQueue.send(appCtx, d)
+                }
+            } catch (e: Exception) {
+                SendResult.Failed("server", "")                // the queue could not be written, and the like
+            }
+            val done = r is SendResult.Sent || r is SendResult.Queued
+            if (done) {
+                AddDrafts.bySite.remove(site)
+                PhotoDrafts.clear(appCtx, site)
+                Toast.makeText(appCtx, if (r is SendResult.Sent) R.string.add_sent else R.string.add_queued, Toast.LENGTH_LONG).show()
+            }
+            PhotoDrafts.outcome[site] = SendOutcome(r, d, pushed)
+            PhotoDrafts.sending.remove(site)
+        }
+    }
 }
 
 /** "הוספת מידע" (spec 07) for [site], with [kind] marked ("מסעדה" when none was given). */
@@ -90,8 +133,12 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
     // False only the first time the form is composed: coming back from "הדמות שלי" the draft returns as it was left
     // ("חוזר לטופס המלא", spec 07), and the kind the form was opened with does not undo a kind chosen since.
     var opened by rememberSaveable { mutableStateOf(false) }
+    // How a send ended before this form was opened anew (its form was left while it was on its way): not this
+    // form's to act on. A form that comes back (the phone turned, a screen over it closed) does act on it.
+    val staleOutcome = remember { if (!opened && PhotoDrafts.sending[site] != true) PhotoDrafts.outcome[site] else null }
     var draft by remember {
-        val start = AddDrafts.bySite[site] ?: AddDraft(site)
+        // in memory while the app runs; from its file when Android ended the app in between (the camera was open)
+        val start = AddDrafts.bySite[site] ?: PhotoDrafts.loadText(context, site) ?: AddDraft(site)
         val first = if (opened) start else ItemKind.of(kind)?.let { start.copy(kind = it) } ?: start
         // kept from the first moment: the map's "בחירת נקודה" takes the form off the screen, and the form that comes
         // back must find the kind it was opened with even when nothing was typed before the point was asked for
@@ -105,13 +152,16 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
         draft = d
         AddDrafts.bySite[site] = d
     }
-    // the photos of the kind "תמונה": kept with the draft, so the map's "בחירת נקודה" and "הדמות שלי" do not lose them
-    var photos by remember { mutableStateOf(PhotoDrafts.bySite[site] ?: emptyList()) }
-    fun setPhotos(list: List<PickedPhoto>) {
-        photos = list
-        if (list.isEmpty()) PhotoDrafts.bySite.remove(site) else PhotoDrafts.bySite[site] = list
+    // the photos of the kind "תמונה": kept with the draft apart from this screen (PhotoDrafts), so the map's "בחירת
+    // נקודה", "הדמות שלי" and a turn of the phone do not lose them, nor the ones still being made small
+    val photos = PhotoDrafts.bySite[site] ?: emptyList()
+    val preparing = (PhotoDrafts.preparing[site] ?: 0) > 0
+    LaunchedEffect(Unit) { PhotoDrafts.restore(context, site) }
+    // the text is written down a moment after it last changed, while this is still the draft of the form
+    LaunchedEffect(draft) {
+        delay(DRAFT_SAVE_MS)
+        if (AddDrafts.bySite[site] === draft) PhotoDrafts.saveText(context, draft)
     }
-    var preparing by remember { mutableStateOf(false) }
     val catalogSite by produceState(Sites.cached()?.site(site), site) {
         if (value == null) value = withContext(Dispatchers.IO) { Sites.catalog(context)?.site(site) }
     }
@@ -125,7 +175,10 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
         set(draft.copy(point = AddPoint(p.first, p.second, p.third ?: "")))
     }
     var touched by remember { mutableStateOf(emptySet<AddField>()) }
-    var busy by remember { mutableStateOf(false) }
+    // a send on its way (also one started by the form this one replaced), or a question to the server before it
+    val sending = PhotoDrafts.sending[site] == true
+    var checking by remember { mutableStateOf(false) }
+    val busy = sending || checking
     var message by remember { mutableStateOf<String?>(null) }
     var picking by remember { mutableStateOf(false) }
     var leaving by remember { mutableStateOf(false) }
@@ -156,26 +209,38 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
 
     fun close() {
         AddDrafts.bySite.remove(site)
-        PhotoDrafts.bySite.remove(site)
+        PhotoDrafts.clear(context, site)
         state.back()
     }
     /** "יציאה עם קלט שלא נשלח": a chosen photo is input too. */
-    fun dirty(): Boolean = draft.dirty || photos.isNotEmpty()
-    BackHandler { if (dirty()) leaving = true else close() }
+    fun dirty(): Boolean = draft.dirty || PhotoDrafts.photos(site).isNotEmpty()
+    /** Back: while a send is on its way the form is only left (the send empties it when it ends), never asked about. */
+    fun leave() {
+        when {
+            PhotoDrafts.sending[site] == true -> state.back()
+            dirty() -> leaving = true
+            else -> close()
+        }
+    }
+    BackHandler { leave() }
     val pickers = rememberPhotoPickers(
-        onPhotos = { picked, unread ->
-            val fit = PhotoRules.fit(photos.size, picked)
-            setPhotos(photos + fit)
-            message = when {
-                fit.size < picked.size -> context.getString(R.string.w8_photo_full, PhotoRules.MAX_PHOTOS)
-                unread > 0 && picked.isEmpty() -> context.getString(R.string.w8_photo_unreadable)
-                unread > 0 -> context.getString(R.string.w8_photo_some_unreadable)
-                else -> null
-            }
-        },
-        onBusy = { preparing = it },
+        site,
+        // Android may end the app while the picker or the camera covers it: the text is written down first
+        onLeave = { PhotoDrafts.saveText(context, draft) },
         onNoApp = { message = context.getString(R.string.w8_photo_no_app) },
     )
+    // what became of the photos that were picked (PhotoDrafts made them small apart from this screen): said once
+    val notice = PhotoDrafts.notice[site]
+    LaunchedEffect(notice) {
+        val n = notice ?: return@LaunchedEffect
+        PhotoDrafts.notice.remove(site)
+        message = when {
+            n.full -> context.getString(R.string.w8_photo_full, PhotoRules.MAX_PHOTOS)
+            n.unread > 0 && n.read == 0 -> context.getString(R.string.w8_photo_unreadable)
+            n.unread > 0 -> context.getString(R.string.w8_photo_some_unreadable)
+            else -> null
+        }
+    }
 
     val texts = errorTexts()
     // checked as the server will count it (runs of spaces as one): what passes here is not refused later for its length
@@ -188,54 +253,13 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
         state.go(Dest.Avatar(nameFirst = true, nameNeeded = true))
     }
 
-    /** [pushed]: this send already handed the phone's name to the server, so a second refusal for it is a failure. */
+    /**
+     * [pushed]: this send already handed the phone's name to the server, so a second refusal for it is a failure.
+     * The send runs apart from this screen (AddSends); how it ended comes back through PhotoDrafts.outcome, below.
+     */
     fun send(d: AddDraft, pushed: Boolean = false) {
-        busy = true
         message = null
-        scope.launch {
-            // the photos as they are now: a send that waited for a name goes with the photos the form still holds
-            val pictures = photos.map { it.data }
-            val r = withContext(Dispatchers.IO) {
-                if (d.kind == ItemKind.PHOTO) ItemQueue.sendPhotos(context, d, pictures) else ItemQueue.send(context, d)
-            }
-            busy = false
-            when (r) {
-                SendResult.Sent -> {
-                    Toast.makeText(context, R.string.add_sent, Toast.LENGTH_LONG).show()
-                    close()
-                }
-                SendResult.Queued -> {
-                    Toast.makeText(context, R.string.add_queued, Toast.LENGTH_LONG).show()
-                    close()
-                }
-                SendResult.NeedName -> {
-                    val known = myName()
-                    when (NameFirst.onNoName(known, pushed)) {
-                        NoNameStep.ASK -> {
-                            AddDrafts.heldBySite[site] = d
-                            askName(NameFor.Resend)
-                        }
-                        // saved on this phone and still on its way to the server: handed over now, sent once more
-                        NoNameStep.PUSH -> {
-                            busy = true
-                            runCatching { GroupRepo.setName(context, known) }
-                            send(d, pushed = true)
-                        }
-                        NoNameStep.FAIL -> message = context.getString(R.string.add_failed)
-                    }
-                }
-                is SendResult.Failed -> message = r.he.ifEmpty {
-                    context.getString(
-                        when (r.code) {
-                            "items_full" -> R.string.add_full
-                            "proposals_full" -> R.string.add_proposals_full
-                            "outside_site" -> R.string.add_outside
-                            else -> R.string.add_failed
-                        },
-                    )
-                }
-            }
-        }
+        AddSends.start(context, d, pushed)
     }
 
     /** The duplicate question first (spec 07, "כפילות"): the copy of the page, then the server when it answers. */
@@ -246,7 +270,7 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
         AddRules.duplicate(draft, approved)?.let { dup = it; return }
         val p = draft.point
         if (p == null || (draft.kind != ItemKind.FOOD && draft.kind != ItemKind.RENT)) return send(draft)
-        busy = true
+        checking = true
         scope.launch {
             val found = withContext(Dispatchers.IO) {
                 runCatching {
@@ -254,10 +278,51 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
                     Api.call(context, "POST", "/v1/sites/$site/items/check", body).optJSONObject("dup")
                 }.getOrNull()
             }
-            busy = false
+            checking = false
             if (found != null) {
                 dup = CommunityItem(found.optString("id"), draft.kind, found.optString("name"), "", null, null, null, null, "", false)
             } else send(draft)
+        }
+    }
+
+    // How the send ended (AddSends): the form goes on from it, also a form made anew while the send was on its way.
+    val outcome = PhotoDrafts.outcome[site]
+    LaunchedEffect(outcome) {
+        val o = outcome ?: return@LaunchedEffect
+        PhotoDrafts.outcome.remove(site)
+        if (o === staleOutcome) return@LaunchedEffect
+        val d = o.draft
+        when (val r = o.result) {
+            // "קיבלנו. המידע בבדיקה" / "נשמר. יישלח כשתחזור קליטה" was said and the draft emptied where the send ended
+            SendResult.Sent, SendResult.Queued -> close()
+            SendResult.NeedName -> {
+                val known = myName()
+                when (NameFirst.onNoName(known, o.pushed)) {
+                    NoNameStep.ASK -> {
+                        AddDrafts.heldBySite[site] = d
+                        askName(NameFor.Resend)
+                    }
+                    // saved on this phone and still on its way to the server: handed over now, sent once more
+                    NoNameStep.PUSH -> {
+                        checking = true
+                        runCatching { GroupRepo.setName(context, known) }
+                        checking = false
+                        send(d, pushed = true)
+                    }
+                    NoNameStep.FAIL -> message = context.getString(R.string.add_failed)
+                }
+            }
+            is SendResult.Failed -> message = r.he.ifEmpty {
+                context.getString(
+                    when (r.code) {
+                        "items_full" -> R.string.add_full
+                        "proposals_full" -> R.string.add_proposals_full
+                        "outside_site" -> R.string.add_outside
+                        PhotoRules.QUEUE_FULL -> R.string.w8_photo_queue_full
+                        else -> R.string.add_failed
+                    },
+                )
+            }
         }
     }
 
@@ -269,8 +334,9 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
         val next = NameFirst.resume(asked, myName())
         if (next == NameFor.Resend && waiting != null) {
             // as it was sent (with its "update this one" choice); the name goes first, the save may still be on its way
-            busy = true
+            checking = true
             runCatching { GroupRepo.setName(context, myName()) }
+            checking = false
             send(waiting, pushed = true)
         } else if (next == NameFor.Send && AddRules.errors(ItemRules.normal(draft)).isEmpty() && PhotoRules.canSend(draft.kind, photos.size)) {
             // from the start of "שלח": the duplicate question was not asked yet
@@ -282,7 +348,7 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
     val toName = if (name.isEmpty()) "" else stringResource(if (SitePageRules.hebrew(name)) R.string.site_page_to_he else R.string.site_page_to_latin, name)
     val currency = community.page?.currency
     Page(gap = 16.dp) {
-        TopBar(stringResource(R.string.add_title, toName), { if (dirty()) leaving = true else close() })
+        TopBar(stringResource(R.string.add_title, toName), { leave() })
         Txt(stringResource(R.string.add_what), 13.5f, color = Ink.Dim, weight = 700)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             for (k in listOf(ItemKind.FOOD, ItemKind.RENT, ItemKind.TIP, ItemKind.PARKING, ItemKind.FIX, ItemKind.PHOTO)) {
@@ -295,7 +361,7 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
                 photos, preparing,
                 onGallery = { pickers.gallery(PhotoRules.room(photos.size)) },
                 onCamera = { pickers.camera() },
-                onRemove = { p -> setPhotos(photos.filter { it.id != p.id }) },
+                onRemove = { p -> PhotoDrafts.remove(context, site, p) },
             )
             for (f in AddRules.fields(draft.kind)) when (f) {
                 AddField.NAME -> FormField(

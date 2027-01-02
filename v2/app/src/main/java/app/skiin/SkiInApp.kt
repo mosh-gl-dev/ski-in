@@ -11,6 +11,8 @@ class SkiInApp : Application() {
         // the acceptance of the terms and the saved plans that did not reach the server go now, and when an account appears
         runCatching { app.skiin.account.TermsSync.start(this) }
         runCatching { app.skiin.planner.PlanSync.start(this) }
+        // a camera shot a process death left is taken into its form or deleted
+        runCatching { app.skiin.community.recoverPhotoShot(this) }
         // a map download the closing of the app cut goes on in any process of the app, also one started by the boot
         runCatching { app.skiin.packs.PackDownloads.resumeSaved(this) }
         // the background jobs: the daily backup, the queue of added items, a map download that was cut

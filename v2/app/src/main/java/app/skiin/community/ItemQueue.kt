@@ -1,6 +1,7 @@
 package app.skiin.community
 
 import android.content.Context
+import android.util.Base64
 import android.util.Log
 import app.skiin.core.planner.AddDraft
 import app.skiin.core.planner.AddField
@@ -12,6 +13,7 @@ import app.skiin.net.Api
 import org.json.JSONObject
 import java.io.File
 import java.util.UUID
+import java.util.concurrent.atomic.AtomicBoolean
 
 /** How a send ended. */
 sealed interface SendResult {
@@ -26,15 +28,30 @@ sealed interface SendResult {
 }
 
 /**
+ * One photo of a send: [cid] is the phone's id of it, given when the photo was picked and the same in every try, so
+ * the server keeps it once however often it is sent; [data] is the JPEG in base64.
+ */
+class PhotoToSend(val cid: String, val data: String)
+
+/**
  * Sends what the user adds (`POST /v1/sites/<site>/items`, with the account), and keeps what could not be sent for
  * lack of signal (spec 07: "פריט בתור השליחה נשלח מעצמו כשיש קליטה"). Each queued item is a file
  * `community/queue/<cid>.item`: a line with the time it was made, a line with the site, then the request body as it
  * will be sent. The body carries the phone's random `cid`, so an item sent twice (an answer lost on the way) is kept
  * once by the server. Only the point the user picked is sent, never the phone's position.
+ *
+ * The picture of a queued photo is not in that body: it waits beside it as `<cid>.jpg` and is put into the body
+ * only when the item is sent. So listing the queue (every site page and "התרומות שלי" do) reads a few hundred bytes
+ * per item and never the pictures. At most [PhotoRules.MAX_QUEUED] photos wait at once.
+ *
+ * [lock] is held for the short file steps only, never while the server is asked: a slow upload does not hold up a
+ * page that lists the queue. One flush runs at a time ([flushing]); a second one asked for meanwhile leaves the
+ * work to the first.
  */
 object ItemQueue {
     private fun dir(ctx: Context) = File(ctx.applicationContext.filesDir, "community/queue").also { it.mkdirs() }
     private val lock = Any()
+    private val flushing = AtomicBoolean(false)
 
     /** Items dropped after 30 days unsent since the last time a screen said so ("והמשתמש מקבל הודעה"). */
     @Volatile var dropped = 0
@@ -102,31 +119,36 @@ object ItemQueue {
 
     /**
      * Sends the [photos] of [d] (kind "תמונה"; each a JPEG in base64, already small and without its notes), one item
-     * a photo: the server keeps one picture per item. All carry the same `batch`, so "התרומות שלי" can show them as
-     * one row (spec 08). A photo that cannot be sent for lack of signal waits in the queue with the ones after it, as
-     * a body like every other item ("פריטים שממתינים בתור השליחה, כולל התמונות המוקטנות"). Blocking.
+     * a photo: the server keeps one picture per item. All carry the same [batch], so "התרומות שלי" can show them as
+     * one row (spec 08). A photo that cannot be sent for lack of signal waits in the queue with the ones after it
+     * ("פריטים שממתינים בתור השליחה, כולל התמונות המוקטנות"), unless the queue has no room for them: then none of
+     * them is queued and the send fails with [PhotoRules.QUEUE_FULL], the form staying full.
+     *
+     * Each photo goes with its own lasting id and the batch is the form's, so a send repeated after a failure, or
+     * after an answer that never came back, adds nothing twice: the server answers with the item it already has.
+     * Blocking.
      */
-    fun sendPhotos(ctx: Context, d: AddDraft, photos: List<String>): SendResult {
-        val batch = newCid()
+    fun sendPhotos(ctx: Context, d: AddDraft, photos: List<PhotoToSend>, batch: String): SendResult {
         var sent = 0
         var queued = 0
         var failed: SendResult.Failed? = null
-        for (photo in photos) {
-            val cid = newCid()
-            val body = body(d, cid).put("photo", photo).put("batch", batch)
+        for ((k, photo) in photos.withIndex()) {
+            val meta = body(d, photo.cid).put("batch", batch)
             if (queued > 0) {                                  // behind one that waits: in the order they were picked
-                keep(ctx, cid, d.site, body)
+                keepPhoto(ctx, photo, d.site, meta)
                 queued++
                 continue
             }
             try {
-                Api.call(ctx, "POST", "/v1/sites/${d.site}/items", body)
+                Api.call(ctx, "POST", "/v1/sites/${d.site}/items", body(d, photo.cid).put("batch", batch).put("photo", photo.data))
                 markSent(ctx)
                 sent++
             } catch (f: Api.Fail) {
                 when (PhotoRules.afterFail(f.status, f.code, sent)) {
                     PhotoStep.QUEUE -> {
-                        keep(ctx, cid, d.site, body)
+                        // this one and the ones after it wait together, or none does
+                        if (!PhotoRules.queueFits(queuedPhotos(ctx), photos.size - k)) return SendResult.Failed(PhotoRules.QUEUE_FULL, "")
+                        keepPhoto(ctx, photo, d.site, meta)
                         queued++
                     }
                     PhotoStep.NEED_NAME -> return SendResult.NeedName
@@ -149,36 +171,79 @@ object ItemQueue {
         }
     }
 
-    private fun newCid(): String = UUID.randomUUID().toString().replace("-", "").take(16)
-
     private fun keep(ctx: Context, cid: String, site: String, body: JSONObject) = synchronized(lock) {
         File(dir(ctx), "$cid.item").writeText("${System.currentTimeMillis()}\n$site\n$body")
+    }
+
+    /** The picture first, then the item that names it: a listed item always has its picture. */
+    private fun keepPhoto(ctx: Context, photo: PhotoToSend, site: String, meta: JSONObject) = synchronized(lock) {
+        File(dir(ctx), "${photo.cid}.jpg").writeBytes(Base64.decode(photo.data, Base64.NO_WRAP))
+        File(dir(ctx), "${photo.cid}.item").writeText("${System.currentTimeMillis()}\n$site\n$meta")
+    }
+
+    /** How many photos wait in the queue. */
+    private fun queuedPhotos(ctx: Context): Int = synchronized(lock) {
+        dir(ctx).listFiles { f -> f.name.endsWith(".jpg") }.orEmpty().size
+    }
+
+    /** The picture that waits beside the queued item [item]. */
+    private fun picture(item: File): File = File(item.parentFile, item.name.removeSuffix(".item") + ".jpg")
+
+    private fun drop(item: File) {
+        item.delete()
+        picture(item).delete()
     }
 
     /**
      * Sends what waits, oldest first, until the server cannot be reached or fails. A refusal (a point outside the
      * site, a bad field) drops the item: it would be refused again; [refused] counts it so a screen can say so. A
      * full day (429), a missing display name ([waitsName]) and a server failure (5xx) keep it for a later try.
-     * Items 30 days old go unsent. Blocking.
+     * Items 30 days old go unsent. Blocking. When a flush is already running this one returns at once.
      */
-    fun flush(ctx: Context, nowMs: Long = System.currentTimeMillis()) = synchronized(lock) {
+    fun flush(ctx: Context, nowMs: Long = System.currentTimeMillis()) {
+        // a camera shot left in the cache by an app that was ended with the camera open is taken in or deleted
+        runCatching { recoverPhotoShot(ctx) }
+        if (!flushing.compareAndSet(false, true)) return
+        try {
+            flushAll(ctx, nowMs)
+        } finally {
+            flushing.set(false)
+        }
+    }
+
+    private fun flushAll(ctx: Context, nowMs: Long) {
         var name = false
-        val files = dir(ctx).listFiles { f -> f.name.endsWith(".item") }.orEmpty().sortedBy { it.lastModified() }
+        val files = synchronized(lock) {
+            val all = dir(ctx).listFiles().orEmpty()
+            val items = all.filter { it.name.endsWith(".item") }
+            val names = items.map { it.name.removeSuffix(".item") }.toSet()
+            // a picture whose item is gone (taken back, or the write was cut between the two files)
+            for (f in all) if (f.name.endsWith(".jpg") && f.name.removeSuffix(".jpg") !in names) f.delete()
+            items.sortedBy { it.lastModified() }
+        }
         for (f in files) {
-            val (at, site, body) = read(f) ?: run { f.delete(); null } ?: continue
-            if (nowMs - at > PlannerRules.QUEUE_MAX_AGE_MS) {
-                f.delete()
-                dropped++
-                continue
-            }
+            // read just before it is sent, and only then with its picture
+            val item = synchronized(lock) {
+                if (!f.isFile) return@synchronized null        // taken back or wiped since the list was made
+                val read = whole(f)
+                if (read == null) {
+                    drop(f)
+                    refused++
+                } else if (nowMs - read.at > PlannerRules.QUEUE_MAX_AGE_MS) {
+                    drop(f)
+                    dropped++
+                    return@synchronized null
+                }
+                read
+            } ?: continue
             try {
                 if (!f.isFile) continue   // wiped by "מחק הכול" in the middle of this flush: not sent with a new account
-                Api.call(ctx, "POST", "/v1/sites/$site/items", body)
+                Api.call(ctx, "POST", "/v1/sites/${item.site}/items", item.body)
                 markSent(ctx)
-                f.delete()
+                synchronized(lock) { drop(f) }
             } catch (e: Api.Fail) {
                 when (ItemRules.afterFail(e.status, e.code)) {
-                    QueueStep.STOP -> return@synchronized
+                    QueueStep.STOP -> return
                     QueueStep.KEEP -> {}                           // kept: tomorrow lets it through
                     QueueStep.KEEP_FOR_NAME -> {
                         name = true
@@ -186,12 +251,12 @@ object ItemQueue {
                     }
                     QueueStep.REFUSED -> {
                         Log.w("SkiIn", "queued item refused: ${e.code}")
-                        f.delete()
+                        synchronized(lock) { drop(f) }
                         refused++
                     }
                 }
             } catch (e: Exception) {
-                return@synchronized
+                return
             }
         }
         // only a pass over the whole queue knows that nothing waits for a name any more
@@ -201,8 +266,9 @@ object ItemQueue {
     /** The items of [site] that wait in the queue, as my pending items. */
     fun pending(ctx: Context, site: String): List<CommunityItem> = synchronized(lock) {
         dir(ctx).listFiles { f -> f.name.endsWith(".item") }.orEmpty().mapNotNull { f ->
-            val (_, s, b) = read(f) ?: return@mapNotNull null
-            if (s != site) return@mapNotNull null
+            val q = read(f) ?: return@mapNotNull null
+            if (q.site != site) return@mapNotNull null
+            val b = q.body
             val kind = ItemKind.of(b.optString("kind")) ?: return@mapNotNull null
             CommunityItem(
                 id = "q:" + f.name.removeSuffix(".item"), kind = kind, name = b.optString("name"), detail = b.optString("detail"),
@@ -219,7 +285,10 @@ object ItemQueue {
      */
     fun waiting(ctx: Context): List<MyItem> = synchronized(lock) {
         dir(ctx).listFiles { f -> f.name.endsWith(".item") }.orEmpty().mapNotNull { f ->
-            val (at, site, b) = read(f) ?: return@mapNotNull null
+            val q = read(f) ?: return@mapNotNull null
+            val at = q.at
+            val site = q.site
+            val b = q.body
             val kind = ItemKind.of(b.optString("kind")) ?: return@mapNotNull null
             val day = java.time.Instant.ofEpochMilli(at).atZone(java.time.ZoneId.systemDefault()).toLocalDate().toString()
             at to MyItem(
@@ -230,14 +299,16 @@ object ItemQueue {
     }
 
     /**
-     * Takes the queued item [cid] back before it was ever sent: its file is deleted, so nothing of it leaves the
-     * phone. False when it is not there any more (it was sent in the meantime).
+     * Takes the queued item [cid] back before it was ever sent: its file is deleted, and its picture with it, so
+     * nothing of it leaves the phone. False when it is not there any more (it was sent in the meantime).
      */
     fun remove(ctx: Context, cid: String): Boolean = synchronized(lock) {
         // a cid is letters and digits (send): anything else is not a name of a file of this folder
         if (cid.isEmpty() || !cid.all { it.isLetterOrDigit() }) return@synchronized false
         val f = File(dir(ctx), "$cid.item")
-        f.isFile && f.delete()
+        val was = f.isFile && f.delete()
+        picture(f).delete()
+        was
     }
 
     /**
@@ -253,8 +324,25 @@ object ItemQueue {
     /** Is anything waiting. */
     fun any(ctx: Context): Boolean = dir(ctx).listFiles { f -> f.name.endsWith(".item") }.orEmpty().isNotEmpty()
 
-    private fun read(f: File): Triple<Long, String, JSONObject>? = runCatching {
+    /** A queued item as its file holds it: when it was made, its site, and its body without the picture. */
+    private class Queued(val at: Long, val site: String, val body: JSONObject)
+
+    private fun read(f: File): Queued? = runCatching {
         val lines = f.readText().split('\n', limit = 3)
-        Triple(lines[0].toLong(), lines[1], JSONObject(lines[2]))
+        Queued(lines[0].toLong(), lines[1], JSONObject(lines[2]))
     }.getOrNull()
+
+    /**
+     * The queued item of [f] as it is sent: a photo gets its picture from the file beside it. Null when the item
+     * cannot be read, or is a photo whose picture is gone or is no picture of ours.
+     */
+    private fun whole(f: File): Queued? {
+        val q = read(f) ?: return null
+        if (q.body.optString("kind") != ItemKind.PHOTO.key || q.body.has("photo")) return q
+        val bytes = runCatching {
+            picture(f).takeIf { it.isFile && it.length() in 1..PhotoRules.MAX_BYTES }?.readBytes()
+        }.getOrNull() ?: return null
+        q.body.put("photo", Base64.encodeToString(bytes, Base64.NO_WRAP))
+        return q
+    }
 }

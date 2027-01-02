@@ -2,11 +2,13 @@ package app.skiin.map
 
 import android.content.Context
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import app.skiin.core.Rules
@@ -152,27 +154,35 @@ class MapModel {
     /**
      * Set to true by the caller that opens the development map (More > "פיתוח", the debug intent), right before it
      * goes to the map: that map stays "חי" wherever the phone is (rule 12's check is not made, [LiveEntry.DEV]).
-     * The map route sets it back to false when its screen is closed.
+     * It is a request, not a state: the map in "חי" that opens next, or the one already on the screen, takes it and
+     * sets it back to false at once, and keeps the answer with its own screen. So nothing of it is left for a map
+     * opened later, whatever happened to the stack in between.
      */
     var devEntry by mutableStateOf(false)
     /**
-     * The depth of the stack at which a "תכנון מסלול" opened from a map in "צפייה" stands; -1 when there is none.
-     * Written by the map route only: set when "ניווט" is tapped there, taken back whenever a map is on the screen.
-     * The plan screen asks [planOnly].
+     * The request of a map in "צפייה" for a plan that only plans: the depth of the stack the "תכנון מסלול" it is
+     * opening right now will stand at, -1 for none. The plan screen that opens takes it ([rememberPlanOnly]) and
+     * keeps the answer with its own screen, so a second map, a closed map or a stack started again change nothing
+     * for a plan that is already open, and leave nothing behind for a plan opened later at the same depth.
      */
-    var viewPlanDepth by mutableStateOf(-1)
-        internal set
+    internal var viewPlanAsk = -1
+    /**
+     * The depth of the plan screen that is planning only and is on the screen now, or under the list it opened; -1
+     * when that plan is not such a one. Written by the plan screen itself each time it is shown ([rememberPlanOnly]).
+     */
+    internal var viewPlanDepth by mutableStateOf(-1)
+
+    /** Called by the map right before it opens "תכנון מסלול" at [depth]: [only] when the map is in "צפייה". */
+    fun askViewPlan(depth: Int, only: Boolean) {
+        viewPlanAsk = if (only) depth else -1
+    }
 
     /**
-     * For the plan screen standing at [depth] of the stack (ShellState.depth): true when it was opened from a map
-     * in "צפייה", and so plans between two points without my position and without "התחל ניווט" (spec 04, rule 12).
+     * For the list opened over the plan screen standing at [depth] of the stack (ShellState.depth): true when that
+     * plan was opened from a map in "צפייה", and so plans between two points without my position and without
+     * "התחל ניווט" (spec 04, rule 12). The plan screen itself uses what [rememberPlanOnly] returns.
      */
     fun planOnly(depth: Int): Boolean = LiveGate.planOnly(viewPlanDepth, depth)
-    /**
-     * How the map standing at a depth of the stack and showing a site was opened (depth, site, entry): the map route
-     * keeps it here while its screen is in the stack, so a map covered by another screen comes back as it was.
-     */
-    var entryKept: Triple<Int, String, LiveEntry>? = null
     internal var stamp = Long.MIN_VALUE
     internal var heightsRead = false
     /** The pack of [site] the map was read from (MapFiles.signature): written again or removed since, it is read again. */
@@ -186,6 +196,28 @@ class MapModel {
         @Deprecated("The map shows MapSite.current; the shipped site is PackStore.SHIPPED", ReplaceWith("PackStore.SHIPPED", "app.skiin.packs.PackStore"))
         const val SITE = PackStore.SHIPPED
     }
+}
+
+/**
+ * For "תכנון מסלול": whether this plan screen only plans, because the map that opened it was in "צפייה" (spec 04,
+ * rule 12, decision 168). [depth] reads the depth of the stack (ShellState.depth). The answer is taken once, when
+ * the screen opens, and kept with the screen itself (the shell keeps what a screen saves for as long as it is in the
+ * stack, through the screens that cover it and through a rotation), so it belongs to this one plan screen and to
+ * no other. While the screen is shown, and under the list it opens, [MapModel.planOnly] answers the same for its depth.
+ */
+@Composable
+fun rememberPlanOnly(model: MapModel, depth: () -> Int): Boolean {
+    val at = remember { depth() }
+    val only = rememberSaveable { model.viewPlanAsk == at }
+    DisposableEffect(model, only) {
+        model.viewPlanAsk = -1
+        model.viewPlanDepth = if (only) at else -1
+        onDispose {
+            // closed or replaced, and not covered by the list opened over it
+            if (depth() <= at && model.viewPlanDepth == at) model.viewPlanDepth = -1
+        }
+    }
+    return only
 }
 
 /**

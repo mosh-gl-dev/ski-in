@@ -33,6 +33,10 @@ LOOP_M = 20.0            # a line whose two ends are this near is drawn up and b
 ON_LINE_M = 15.0         # an end this near the other side's line is on it: the two lines differ in length, not in place
 ALONG_M = 60.0           # station-by-station matching takes only surveyed lines whose middle is this near our line (or ours near theirs)
 BENT_M = 20.0            # our line strays this far from straight, and from a straight surveyed line: "bent against straight"
+RUN_MAX_M = 80.0         # "same line, one drawn longer" (rank 7) holds up to this much difference in length ...
+RUN_SHARE = 0.2          # ... and up to this share of our lift's length; beyond either it is a far station (rank 4)
+ALONG_SHARE = 0.5        # each section of a chain of ours must run along the surveyed line for this share of its length
+SECTION_M = 150.0        # two chains of as many sections, each at least this long, are compared section for section
 SHEET_LONG_M = 1200.0    # a lift longer than this gets two squares on its stations in the case sheets ...
 SHEET_STATION_KM = 0.6   # ... each this wide
 
@@ -189,10 +193,14 @@ def line_dist(p, line):
 # else), (2) an end of one is within JOIN_M of an end of the other, and (3) the second goes on where the first was
 # heading: the angle between the two chords (first end to last end of each) is at most TURN_DEG. A chain holds up to
 # MAX_CHAIN lines. Chains never replace the single lines: both are candidates, on our side and on the survey's, and
-# a lift is matched to the candidate pair whose two outer ends fit best (`pick`). So a chain of two different lifts
-# that merely follow each other costs nothing: each is still matched alone.
+# a lift is matched to the candidate pair whose two outer ends fit best (`pick`). A chain of ours is a candidate only
+# when none of its lines is matched alone (within its match limit, to a surveyed line no worse in class and state),
+# or when all its lines carry one name (the pieces of one lift):
+# so two different lifts that merely follow each other are each matched alone, and a short lift beside the base of a
+# long one cannot hide the long one's far station. Each section of a chain of ours must also run along the surveyed
+# line.
 # A closed line (the survey draws some drag lifts up and back down, and so do a few of ours) is first cut at its
-# farthest point, which is its top station (`unloop`).
+# farthest point, which is its top station (`unloop`). The way up may be either half: `legs` gives both.
 
 def length(xy):
     return sum(dist(xy[i], xy[i + 1]) for i in range(len(xy) - 1))
@@ -206,6 +214,47 @@ def unloop(xy):
         if k >= 1:
             return xy[:k + 1], k
     return xy, len(xy) - 1
+
+
+def legs(full, last):
+    """The two halves of an up-and-back line, both from the bottom to the top (`last` as `unloop` gave it); an open
+    line is its own only leg."""
+    if last >= len(full) - 1:
+        return [full]
+    return [full[:last + 1], full[last:][::-1]]
+
+
+def middle(xy):
+    return xy[len(xy) // 2] if len(xy) > 2 else ((xy[0][0] + xy[-1][0]) / 2, (xy[0][1] + xy[-1][1]) / 2)
+
+
+def sample(xy, n=16):
+    """n + 1 points at equal steps of length along the line."""
+    total = length(xy)
+    if total == 0:
+        return [xy[0]]
+    out, i, done = [], 0, 0.0
+    for s in range(n + 1):
+        want = total * s / n
+        while i < len(xy) - 2 and done + dist(xy[i], xy[i + 1]) < want:
+            done += dist(xy[i], xy[i + 1]); i += 1
+        seg = dist(xy[i], xy[i + 1])
+        t = 0.0 if seg == 0 else min(1.0, (want - done) / seg)
+        out.append((xy[i][0] + t * (xy[i + 1][0] - xy[i][0]), xy[i][1] + t * (xy[i + 1][1] - xy[i][1])))
+    return out
+
+
+def along_share(xy, lines, tol):
+    """The share of the line's length that is within tol of any of the lines."""
+    pts = sample(xy)
+    return sum(1 for p in pts if min(line_dist(p, l) for l in lines) <= tol) / len(pts)
+
+
+def nearer_leg(o, line):
+    """The leg of a surveyed up-and-back line that runs nearer the given line of ours (an open line: itself)."""
+    if len(o['legs']) == 1:
+        return o['legs'][0]
+    return min(o['legs'], key=lambda g: statistics.mean(line_dist(p, line) for p in sample(g)))
 
 
 def turn_deg(a0, a1, b0, b1):
@@ -246,17 +295,19 @@ def chains(lines, classes):
 
 def units(lines, classes):
     """The candidates of one side: every line alone and every chain. A unit is {members: ((index, reversed), ...),
-    xy: the whole line, joints: the points where two members meet, length}."""
-    out = [{'members': ((i, False),), 'xy': lines[i], 'joints': [], 'length': length(lines[i]), 'shortest': length(lines[i]), 'cls': classes[i]}
-           for i in range(len(lines)) if len(lines[i]) > 1]
+    xy: the whole line, parts: the line of each member in the unit's direction, joints: where two members meet, as
+    (the end of the one before, the start of the one after): two stations up to JOIN_M apart, not one point, length}."""
+    out = [{'members': ((i, False),), 'xy': lines[i], 'parts': [lines[i]], 'joints': [], 'length': length(lines[i]), 'shortest': length(lines[i]),
+            'cls': classes[i]} for i in range(len(lines)) if len(lines[i]) > 1]
     for c in chains(lines, classes):
-        xy, joints = [], []
+        xy, joints, parts = [], [], []
         for n, (i, rev) in enumerate(c):
             part = lines[i][::-1] if rev else lines[i]
             if n:
-                joints.append(((xy[-1][0] + part[0][0]) / 2, (xy[-1][1] + part[0][1]) / 2))
-            xy = xy + list(part)
-        out.append({'members': c, 'xy': xy, 'joints': joints, 'length': length(xy), 'shortest': min(length(lines[i]) for i, _ in c), 'cls': classes[c[0][0]]})
+                joints.append((xy[-1], part[0]))
+            xy = xy + list(part); parts.append(part)
+        out.append({'members': c, 'xy': xy, 'parts': parts, 'joints': joints, 'length': length(xy), 'shortest': min(length(lines[i]) for i, _ in c),
+                    'cls': classes[c[0][0]]})
     return out
 
 
@@ -272,9 +323,38 @@ def end_fit(u, v):
     return (fwd, False) if fwd <= back else (back, True)
 
 
-def pick(k, ours, survey):
+def one_name(names):
+    """Do the lines carry one lift's name: the same name, or the shortest of them followed by more words
+    ("Poutran", "Poutran 1")? A line without a name says nothing."""
+    n = [' '.join((x or '').lower().split()) for x in names]
+    base = min(n, key=len)
+    return base != '' and all(x == base or x.startswith(base + ' ') for x in n)
+
+
+def grade(u, v):
+    """How wrong a surveyed unit is for ours before any distance: (another class, out of service)."""
+    return (u['cls'] != v['cls'], bool(v.get('out')))
+
+
+def alone_grades(ours, survey):
+    """For each line of ours that some surveyed unit fits alone, within its match limit: the best grade of those."""
+    out = {}
+    for u in ours:
+        if len(u['members']) != 1:
+            continue
+        lim = match_limit(u['shortest'])
+        g = [grade(u, v) for v in survey if end_fit(u, v)[0] <= lim]
+        if g:
+            out[u['members'][0][0]] = min(g)
+    return out
+
+
+def pick(k, ours, survey, alone=None):
     """The best (our unit, surveyed unit, reversed, worst end distance) for our line number k, or None. Both outer
-    ends must fit within the match limit of the shortest of our lines in the unit. Pairs whose ends fit within FAR_M
+    ends must fit within the match limit of the shortest of our lines in the unit. A chain of ours is passed over
+    when one of its lines fits a surveyed unit alone (`alone`, from `alone_grades`) at a grade no worse than the
+    chain's: that line keeps its own match and its measured stations, far or not, and the chain is not a lift
+    (unless its lines carry one name, `one_name`: then they are the pieces of one lift). It is also passed over when one of its sections does not run along the surveyed line. Pairs whose ends fit within FAR_M
     come first; then a surveyed line of our lift's class (a drag lift to a drag lift), then one the survey does not
     call out of service (it often keeps the old lift and the planned one on the same line); then, among good fits,
     the fewest lines (a lift alone before a chain); then the nearest ends."""
@@ -287,6 +367,12 @@ def pick(k, ours, survey):
             d, rev = end_fit(u, v)
             if d > lim:
                 continue
+            if len(u['members']) > 1:
+                g = grade(u, v)
+                if alone and not u.get('one_name') and any(i in alone and alone[i] <= g for i, _ in u['members']):
+                    continue
+                if any(along_share(part, v.get('full') or v['parts'], ALONG_M) < ALONG_SHARE for part in u['parts']):
+                    continue
             good = d <= FAR_M
             key = (0 if good else 1, u['cls'] != v['cls'], bool(v.get('out')), len(u['members']) + len(v['members']) if good else 0, d)
             if best is None or key < best[0]:
@@ -335,11 +421,15 @@ def compare(lifts, off, m):
             continue
         full = [m(q) for q in o['pts']]
         xy, last = unloop(full)
-        offs.append({'o': o, 'xy': xy, 'full': full, 'last': last})
+        offs.append({'o': o, 'xy': xy, 'full': full, 'last': last, 'legs': legs(full, last)})
     our_units = units([u['xy'] for u in ours], [our_class(u['l'].get('liftType', '')) for u in ours])
     off_units = units([o['xy'] for o in offs], [survey_class(o['o']['kind']) for o in offs])
     for v in off_units:
         v['out'] = any(offs[i]['o']['state'] not in IN_SERVICE + ('',) for i, _ in v['members'])
+        v['full'] = [offs[i]['full'] for i, _ in v['members']]
+    alone = alone_grades(our_units, off_units)
+    for u in our_units:
+        u['one_name'] = one_name([ours[i]['l'].get('name') for i, _ in u['members']])
     by_lift = {}
     for u in our_units:
         for i, _ in u['members']:
@@ -347,29 +437,42 @@ def compare(lifts, off, m):
     # the fallback of a lift no line or chain fits: each station of ours against the nearest surveyed station,
     # whichever line it ends, as long as that line runs along ours (a drag lift beside the bottom of a chair is not it)
     stations = [(p, k) for k, o in enumerate(offs) for p in (o['xy'][0], o['xy'][-1])]
-    rows = []
+    rows, taken = [], set()             # taken: the surveyed lines a lift of ours is matched to
     for k, u in enumerate(ours):
         a, b = u['xy'][0], u['xy'][-1]
         l = u['l']
         row = {'id': l['id'], 'name': l.get('name') or l.get('ref') or '', 'type': l.get('liftType', ''), 'status': l.get('status', ''), 'src': l.get('src', []),
                'length_m': round(length(u['xy'])), 'ends': [list(l['ll'][0]), list(l['ll'][u['last']])]}
-        got = pick(k, by_lift.get(k, []), off_units)
+        got = pick(k, by_lift.get(k, []), off_units, alone)
         if got:
             U, V, rev, _ = got
+            taken.update(i for i, _ in V['members'])
             c, e = (V['xy'][-1], V['xy'][0]) if rev else (V['xy'][0], V['xy'][-1])
             vfull = [p for i, _ in V['members'] for p in offs[i]['full']]
+            # the surveyed line as it runs beside ours: of an up-and-back drawing, the leg nearer our lift
+            vlegs = [nearer_leg(offs[i], U['xy']) for i, _ in V['members']]
+            vxy = [p for g in vlegs for p in g]
+            # the surveyed joints in the direction of our unit: (the station that ends the section before, the one that starts the section after)
+            vj = [(q, p) for p, q in reversed(V['joints'])] if rev else V['joints']
+            n, r = next((n, r) for n, (i, r) in enumerate(U['members']) if i == k)
             ends, run = [], []
-            for p in (a, b):
-                if dist(p, U['xy'][0]) < 0.01:
+            for p, head in ((a, not r), (b, r)):          # head: p is where our line starts, in the direction of the unit
+                if head and n == 0:
                     s = c
-                elif dist(p, U['xy'][-1]) < 0.01:
+                elif not head and n == len(U['members']) - 1:
                     s = e
-                else:                   # a middle station of ours: measured only where the survey has one too
-                    s = min(V['joints'], key=lambda j: dist(p, j), default=None)
-                    if s is not None and dist(p, s) > match_limit(length(u['xy'])):
-                        s = None
+                else:
+                    # a middle station of ours, against the surveyed station of the section on its own side of the
+                    # joint (two lifts that meet have two stations there, up to JOIN_M apart)
+                    j, side = (n - 1, 1) if head else (n, 0)
+                    if len(U['members']) == len(V['members']) and min(length(g) for g in U['parts'] + V['parts']) >= SECTION_M:
+                        s = vj[j][side]          # section for section: its own joint, however far (a far one is a case)
+                    else:                        # another number of sections, or short pieces: only where the survey has a station too
+                        s = min((q[side] for q in vj), key=lambda q: dist(p, q), default=None)
+                        if s is not None and dist(p, s) > match_limit(length(u['xy'])):
+                            s = None
                 ends.append(None if s is None else round(dist(p, s), 1))
-                run.append(None if s is None else overrun(p, s, U['xy'], V['xy']))
+                run.append(None if s is None else overrun(p, s, U['xy'], vxy))
             o0 = offs[V['members'][0][0]]['o']
             ids = [offs[i]['o']['id'] for i, _ in V['members']]
             mid = [line_dist(p, vfull) for p in u['xy']]
@@ -381,12 +484,12 @@ def compare(lifts, off, m):
                 row['our_chain'] = [ours[i]['l']['id'] for i, _ in U['members']]
             if any(run):
                 row['overrun'] = run
-            sa, sv = sagitta(u['xy']), max(sagitta(offs[i]['xy']) for i, _ in V['members'])
+            sa, sv = sagitta(u['xy']), max(sagitta(g) for g in vlegs)
             if row['match_kind'] == 'line' and sa >= BENT_M and sv <= max(5.0, sa / 4) and max(mid) >= BENT_M:
                 row['bent'] = {'ours_m': round(sa, 1), 'survey_m': round(sv, 1)}
         else:
-            mp = u['xy'][len(u['xy']) // 2] if len(u['xy']) > 2 else ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
-            along = set(i for i, o in enumerate(offs) if min(line_dist(mp, o['full']), line_dist(o['xy'][len(o['xy']) // 2], u['xy'])) <= ALONG_M)
+            mp = middle(u['xy'])
+            along = set(i for i, o in enumerate(offs) if min([line_dist(mp, o['full'])] + [line_dist(middle(g), u['xy']) for g in o['legs']]) <= ALONG_M)
             near = [s for s in stations if s[1] in along]
             na = min(near, key=lambda s: dist(a, s[0]), default=None)
             nb = min(near, key=lambda s: dist(b, s[0]), default=None)
@@ -395,7 +498,8 @@ def compare(lifts, off, m):
             if na is not None and dist(a, na[0]) <= lim and dist(b, nb[0]) <= lim and dist(na[0], nb[0]) >= 0.5 * dist(a, b):
                 oa, ob = offs[na[1]]['o'], offs[nb[1]]['o']
                 mid = [min(line_dist(p, offs[na[1]]['full']), line_dist(p, offs[nb[1]]['full'])) for p in u['xy']]
-                run = [overrun(a, na[0], u['xy'], offs[na[1]]['xy']), overrun(b, nb[0], u['xy'], offs[nb[1]]['xy'])]
+                run = [overrun(a, na[0], u['xy'], nearer_leg(offs[na[1]], u['xy'])), overrun(b, nb[0], u['xy'], nearer_leg(offs[nb[1]], u['xy']))]
+                taken.update((na[1], nb[1]))
                 row.update({'match': oa['id'] if oa is ob else [oa['id'], ob['id']], 'match_kind': 'stations', 'official_name': oa['name'] or ob['name'],
                             'official_kind': oa['kind'], 'official_state': oa['state'], 'official_confirmed': oa['confirmed'],
                             'end_a_m': round(dist(a, na[0]), 1), 'end_b_m': round(dist(b, nb[0]), 1), 'line_max_m': round(max(mid), 1)})
@@ -410,10 +514,13 @@ def compare(lifts, off, m):
     our_ends = [p for x in all_xy for p in (x[0], x[-1])]
     missing = []
     for k, o in enumerate(offs):
+        if k in taken:           # a lift of ours is matched to it (alone, as a section of a chain, or by its stations)
+            continue
         c, e = o['xy'][0], o['xy'][-1]
-        midp = o['xy'][len(o['xy']) // 2] if len(o['xy']) > 2 else ((c[0] + e[0]) / 2, (c[1] + e[1]) / 2)
-        # known to our map: one of its stations is one of ours, or it runs along one of our lift lines
-        if min((min(dist(c, p), dist(e, p)) for p in our_ends), default=1e9) <= MATCH_M and min((line_dist(midp, x) for x in all_xy), default=1e9) <= 60:
+        # known to our map: one of its stations is one of ours, and it runs along one of our lift lines (an
+        # up-and-back drawing: either of its legs does)
+        if min((min(dist(c, p), dist(e, p)) for p in our_ends), default=1e9) <= MATCH_M and \
+                min((line_dist(middle(g), x) for g in o['legs'] for x in all_xy), default=1e9) <= 60:
             continue
         near = min((min(line_dist(c, x), line_dist(e, x)) for x in all_xy), default=1e9)
         if near <= NEAR_M:
@@ -472,7 +579,8 @@ def work_of(r, site, site_name):
                 worst = max(ends[i] for i in far)
                 run = x.get('overrun') or [None, None]
                 more = dict(survey=x['official_name'], end_a_m=ends[0], end_b_m=ends[1], match_kind=x.get('match_kind'))
-                if all(run[i] for i in far) and (x['type'] in OUR_DRAG or x['official_kind'] in DRAG):
+                # (a return wheel against a dismount point: a drag lift of ours, and a difference that size, not a third of the lift)
+                if all(run[i] for i in far) and x['type'] in OUR_DRAG and worst <= min(RUN_MAX_M, RUN_SHARE * x['length_m']):
                     who = 'the surveyed line runs %d m past our end' if run[far[0]] == 'survey' else 'our line runs %d m past the surveyed end'
                     work.append(dict(base, case='a drag lift on the same line: ' + who % worst, rank=7, **more))
                 elif all(run[i] for i in far):

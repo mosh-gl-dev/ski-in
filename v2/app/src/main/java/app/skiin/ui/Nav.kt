@@ -131,6 +131,17 @@ class ShellState : ViewModel() {
         return true
     }
 
+    /**
+     * As [backTo], to the nearest screen under the current one that [match] takes (the partner screen: back to the
+     * "הוספת מידע" it was opened from, rather than a second one over it).
+     */
+    fun backWhere(match: (Dest) -> Boolean): Boolean {
+        val at = stack.subList(0, (stack.size - 1).coerceAtLeast(0)).indexOfLast(match)
+        if (at < 0) return false
+        while (stack.size > at + 1) stack.removeAt(stack.lastIndex)
+        return true
+    }
+
     /** Forgets the history and starts from [dests]; the last one is shown. */
     fun start(vararg dests: Dest) {
         stack.clear()

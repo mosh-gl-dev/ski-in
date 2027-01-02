@@ -26,7 +26,9 @@ object PartnerRules {
 
     /**
      * Does the row "התרומות שלי · N נקודות" show: "למי ששלח תרומה אחת לפחות" (spec 08). An item still waiting in
-     * the phone's send queue counts: it is listed in "התרומות שלי" too.
+     * the phone's send queue counts: it is listed in "התרומות שלי" too. So does an item in the copy of my list kept
+     * for this account ([keptItems]): an account that came to this phone (a move, a restore) has no mark of a
+     * sending on it.
      */
-    fun showMine(everSent: Boolean, queued: Boolean): Boolean = everSent || queued
+    fun showMine(everSent: Boolean, queued: Boolean, keptItems: Int = 0): Boolean = everSent || queued || keptItems > 0
 }

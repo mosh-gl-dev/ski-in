@@ -83,6 +83,9 @@ private val tripSaver = Saver<Trip, String>(
     restore = { PlanText.read(it)?.trip?.notBefore(LocalDate.now()) },
 )
 
+/** What a save or a share takes: the plan as the server gets it, and the cards and the budget it was made from. */
+private class Shot(val saved: SavedPlan, val plan: Plan, val budget: Budget)
+
 /** The map of a site for the plan's areas: the doc, and its areas made once. */
 private class SiteMap(val doc: SiteDoc, val areas: List<Area>)
 
@@ -143,11 +146,11 @@ fun PlannerRoute(site: String?, exits: PlannerExits) {
         waiting = false
     }
     val page: CommunityPage? = community.page ?: if (community.loading) null else trip.site?.takeIf { community.problem == null }?.let { CommunityPage.empty(it) }
-    val plan: Plan? = remember(planned, page, map) {
-        if (!planned.ready || page == null) null
-        else map?.let { m -> PlanBuilder.build(planned, page, m.areas) { lat, lon -> m.doc.east(lon) to m.doc.north(lat) } }
-            ?: PlanBuilder.build(planned, page, emptyList(), null)
-    }
+    fun build(t: Trip): Plan? =
+        if (!t.ready || page == null) null
+        else map?.let { m -> PlanBuilder.build(t, page, m.areas) { lat, lon -> m.doc.east(lon) to m.doc.north(lat) } }
+            ?: PlanBuilder.build(t, page, emptyList(), null)
+    val plan: Plan? = remember(planned, page, map) { build(planned) }
     val budget = plan?.let { Budget.of(it, planned.copy(adults = trip.adults, children = trip.children)) }
 
     var shelf by remember { mutableStateOf(emptyList<SavedPlan>()) }
@@ -169,18 +172,27 @@ fun PlannerRoute(site: String?, exits: PlannerExits) {
     val scope = rememberCoroutineScope()
     val name = s?.let { SiteText.title(it) } ?: ""
 
-    /** The plan as it is on the screen now, with what its page on the server shows ([PlanWire]). */
-    fun snapshot(): SavedPlan {
+    /**
+     * The plan of the trip as the fields say it now, with what its page on the server shows ([PlanWire]). In the
+     * 500 ms after a change of the fields the cards on the screen are still those of the trip before it: the plan
+     * is built for the new fields here, so a save or a share in that moment never holds the days of other dates.
+     * Null while the content of a site that was just chosen is not here yet: there is nothing of it to save.
+     */
+    fun snapshot(): Shot? {
+        val stale = trip.needsRebuild(planned)
+        if (stale && (trip.site != planned.site || page?.site != trip.site)) return null
+        val shown = (if (stale) build(trip) else plan) ?: return null
+        val cost = Budget.of(shown, trip)
         val now = System.currentTimeMillis()
         val rev = page?.rev ?: ""
         val body = PlanWire.body(
-            trip, plan?.days.orEmpty(), plan?.gear, budget, name, s?.let { SiteText.country(it) } ?: "", page?.currency, now, rev,
+            trip, shown.days, shown.gear, cost, name, s?.let { SiteText.country(it) } ?: "", page?.currency, now, rev,
         )
-        return SavedPlan(trip, now, rev, body)
+        return Shot(SavedPlan(trip, now, rev, body), shown, cost)
     }
 
     fun doSave() {
-        val p = snapshot()
+        val p = snapshot()?.saved ?: return
         scope.launch {
             shelf = withContext(Dispatchers.IO) { PlannerStore.save(context, p) }
             // to the server now, or when reception returns ("השמירה מסתנכרנת כשהקליטה חוזרת")
@@ -190,16 +202,17 @@ fun PlannerRoute(site: String?, exits: PlannerExits) {
     }
 
     /** "שומר ופותח את חלון השיתוף של אנדרואיד עם קישור לתוכנית"; without reception nothing opens and the plan stays saved. */
-    fun doShare(shown: Plan) {
+    fun doShare() {
         if (sharing) return
-        val p = snapshot()
+        val shot = snapshot() ?: return
+        val p = shot.saved
         val key = p.trip.saveKey ?: return
         sharing = true
         scope.launch {
             try {
                 shelf = withContext(Dispatchers.IO) { PlannerStore.save(context, p) }
                 when (val end = withContext(Dispatchers.IO) { PlanSync.share(context, key) }) {
-                    is ShareEnd.Link -> share(context, shown, name, budget, page?.currency, end.url)
+                    is ShareEnd.Link -> share(context, shot.plan, name, shot.budget, page?.currency, end.url)
                     ShareEnd.Offline -> Toast.makeText(context, R.string.plan_share_offline, Toast.LENGTH_LONG).show()
                     is ShareEnd.Failed ->
                         Toast.makeText(context, end.he.ifEmpty { context.getString(R.string.plan_share_failed) }, Toast.LENGTH_LONG).show()
@@ -247,9 +260,9 @@ fun PlannerRoute(site: String?, exits: PlannerExits) {
             },
             // "שומר ופותח את חלון השיתוף": saved first, after the question of the 10 plans when saving needs it
             share = {
-                plan?.let {
+                if (plan != null) {
                     val drop = PlanShelf.wouldDrop(shelf, SavedPlan(trip))
-                    if (drop == null) doShare(it) else {
+                    if (drop == null) doShare() else {
                         dropForShare = true
                         confirmDrop = drop
                     }
@@ -269,8 +282,7 @@ fun PlannerRoute(site: String?, exits: PlannerExits) {
             stringResource(R.string.plan_full_title), stringResource(R.string.plan_full_ok),
             {
                 confirmDrop = null
-                val shown = plan
-                if (dropForShare && shown != null) doShare(shown) else doSave()
+                if (dropForShare) doShare() else doSave()
             },
             stringResource(R.string.plan_full_cancel), { confirmDrop = null },
         ) { DialogText(stringResource(R.string.plan_full_body, label(old, catalog?.site(old.trip.site ?: "")?.let { SiteText.title(it) }))) }

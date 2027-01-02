@@ -16,7 +16,7 @@ object WipeList {
     val FILE_DIRS = listOf("plans", "community", "weather", "walkie", "edits")
 
     /** Folders under the app's cache: the group's last voice message. */
-    val CACHE_DIRS = listOf("walkie")
+    val CACHE_DIRS = listOf("walkie", "edit_photo", "site_photos")
 
     /**
      * Settings files other than "skiin" and "skiin.transfer": the recording's memory of sites, the walkie, the

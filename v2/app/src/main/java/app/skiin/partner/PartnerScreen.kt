@@ -31,7 +31,9 @@ class PartnerSite(val id: String, val name: String)
 
 /** What the partner tab shows. */
 class PartnerView(
-    /** My approved points, null for who never sent an item: the row "התרומות שלי · N נקודות" is then not shown. */
+    /** Does the row "התרומות שלי" show: not for who never sent an item. */
+    val mine: Boolean,
+    /** My approved points as last heard from the server; null when the phone keeps no copy: the row has no number. */
     val points: Int?,
     /** "מה להוסיף עכשיו": the sites I skied at, the latest first; empty for the one general card. */
     val sites: List<PartnerSite>,
@@ -63,9 +65,11 @@ fun PartnerScreen(view: PartnerView, act: PartnerActions, tabs: (@Composable () 
             Txt(stringResource(R.string.w8_partner_text), 14f, line = 21f)
         }
         // spec 08: "שורה 'התרומות שלי · N נקודות'", "למי ששלח תרומה אחת לפחות"
-        view.points?.let { n ->
+        if (view.mine) {
+            val row = view.points?.let { stringResource(R.string.w8_partner_mine, PartnerRules.points(it)) }
+                ?: stringResource(R.string.w8_partner_mine_plain)
             Card(Modifier.fillMaxWidth()) {
-                LinkRow(stringResource(R.string.w8_partner_mine, PartnerRules.points(n)), onClick = act.myItems, sub = stringResource(R.string.w8_partner_note))
+                LinkRow(row, onClick = act.myItems, sub = stringResource(R.string.w8_partner_note))
             }
         }
         Txt(stringResource(R.string.w8_partner_what), 17f, Modifier.semantics { heading() }, weight = 800)
@@ -77,7 +81,7 @@ fun PartnerScreen(view: PartnerView, act: PartnerActions, tabs: (@Composable () 
                 Suggest(stringResource(R.string.w8_partner_site, s.name), stringResource(R.string.w8_partner_site_why), onAdd = { act.add(s.id) })
             }
         }
-        if (view.points != null) TextLink(stringResource(R.string.w8_partner_all), onClick = act.myItems)
+        if (view.mine) TextLink(stringResource(R.string.w8_partner_all), onClick = act.myItems)
     }
 }
 

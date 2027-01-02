@@ -32,11 +32,13 @@ import app.skiin.community.PointPick
 import app.skiin.core.Rules
 import app.skiin.core.day.DayReader
 import app.skiin.core.sitedoc.Heights
+import app.skiin.core.sites.Site
 import app.skiin.dev.DayRead
 import app.skiin.dev.DayRows
 import app.skiin.dev.DayScreen
 import app.skiin.dev.DayView
 import app.skiin.map.EntryRead
+import app.skiin.map.LiveEntry
 import app.skiin.map.KeepMapLoaded
 import app.skiin.map.LiveGate
 import app.skiin.map.MapActions
@@ -59,6 +61,10 @@ import app.skiin.rec.RecState
 import app.skiin.rec.RecordingService
 import app.skiin.sites.Sites
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -74,40 +80,46 @@ import kotlin.coroutines.resume
  * A map asked for in "חי" switches by itself to "צפייה" (spec 10, rule 12) when there is no location permission, or
  * when the one position read at the entry is outside the site. Which entries that check applies to is [LiveGate.entry]:
  * not the development map ([app.skiin.map.MapModel.devEntry], "כאילו אני באתר"), not "הראה במפה" of a friend, and not
- * while guidance runs. "ניווט" on a map in "צפייה" opens a plan that only plans ([app.skiin.map.MapModel.planOnly]).
+ * while guidance runs. "ניווט" on a map in "צפייה" opens a plan that only plans ([app.skiin.map.rememberPlanOnly]).
+ *
+ * How the map was opened and what the position at the entry said are kept with the screen itself (rememberSaveable:
+ * the shell keeps it for as long as the screen is in the stack, under the screens that cover it and through a
+ * rotation, and drops it when the screen is closed). So each map screen of the stack has its own, and a second map
+ * opened over this one, or a stack started again, neither changes it nor inherits it.
  */
 @Composable
 fun MountainMapRoute(state: ShellState, mode: MapMode = MapMode.LIVE) {
     KeepNavSite(state)
     val context = LocalContext.current
     val model = state.map
-    val depth = remember { state.depth }
     val site by MapSite.current.collectAsStateWithLifecycle()
     // How this map was opened. Kept for as long as its screen is in the stack: "הראה במפה" is still that after the
     // plan screen covered the map and went away, when the friend asked for is no longer waiting in the model.
-    val entry = remember {
-        val kept = model.entryKept?.takeIf { it.first == depth && it.second == site }?.third
-        (kept ?: LiveGate.entry(dev = model.devEntry || Prefs(context).devInResort, friend = model.focusFriend != null, guiding = NavGuidance.active))
-            .also { model.entryKept = Triple(depth, site, it) }
+    // Guidance is not part of what is kept: it is looked at as it is now (below).
+    var opened by rememberSaveable {
+        mutableStateOf(LiveGate.entry(dev = model.devEntry || Prefs(context).devInResort, friend = model.focusFriend != null, guiding = false))
     }
-    DisposableEffect(Unit) {
-        // a plan opened from a map in "צפייה" is marked only while it stands over that map
-        model.viewPlanDepth = -1
-        onDispose {
-            // closed, and not covered by a screen opened over it
-            if (state.depth < depth) {
-                model.entryKept = null
-                model.devEntry = false
-            }
+    // The request for the development map is taken by the map in "חי" it was made for: the one opening now, or this
+    // one when it is already on the screen (the debug intent then opens no second map). Taken, it is gone.
+    val devAsked = model.devEntry
+    LaunchedEffect(devAsked) {
+        if (devAsked && mode == MapMode.LIVE) {
+            opened = LiveEntry.DEV
+            model.devEntry = false
         }
     }
+    // a map under running guidance stays "חי" (decision 168), also one that was opened before guidance began
+    val guiding by remember { NavGuidance.ui.map { it != null }.distinctUntilChanged() }
+        .collectAsStateWithLifecycle(NavGuidance.active)
+    val entry = LiveGate.now(opened, guiding)
     var permission by remember { mutableStateOf(hasLocation(context)) }
     LifecycleResumeEffect(Unit) {
         permission = hasLocation(context)
         onPauseOrDispose { }
     }
     // rule 12: "בכניסה נקרא מיקום אחד". Once per opening of the map of a site, and only where the answer matters.
-    var read by remember(site) { mutableStateOf(EntryRead.WAIT) }
+    // The answer stays with the screen: coming back from a screen that covered the map reads nothing again.
+    var read by rememberSaveable(site) { mutableStateOf(EntryRead.WAIT) }
     val reads = LiveGate.reads(mode, entry, permission)
     val ready = model.loaded != null && model.site == site
     LaunchedEffect(site, reads, ready) {
@@ -119,17 +131,42 @@ fun MountainMapRoute(state: ShellState, mode: MapMode = MapMode.LIVE) {
             return@LaunchedEffect
         }
         // "שטח האתר" by the catalogue (the outline and 2 km); the lines of the map and the same margin without it
-        val area = Sites.cached()?.site(site) ?: withContext(Dispatchers.IO) { runCatching { Sites.catalog(context).site(site) }.getOrNull() }
-        fun judge(lat: Double, lon: Double): EntryRead = LiveGate.read(area?.inArea(lat, lon), doc.bounds, doc.east(lon), doc.north(lat))
+        val area = siteArea(context, site)
+        // a position that is outside by less than its own accuracy does not say "מחוץ לאתר"
+        fun judge(lat: Double, lon: Double, accuracyM: Float?): EntryRead =
+            LiveGate.read(area?.borderDistM(lat, lon), doc.bounds, doc.east(lon), doc.north(lat), accuracyM)
+        fun judgeOf(l: Location): EntryRead = judge(l.latitude, l.longitude, if (l.hasAccuracy()) l.accuracy else null)
         val rec = RecState.status.value
-        val fix = rec.lastFix?.takeIf { rec.running }
-        read = if (fix != null) judge(fix.lat, fix.lon) else {
-            // one position, used for this answer and dropped (LightCheck: a fresh one the phone has, else a coarse one)
+        val fix = rec.lastFix?.takeIf { rec.running && it.usable }
+        read = if (fix != null) judge(fix.lat, fix.lon, fix.hAcc) else {
+            // One position, used for this answer and dropped (LightCheck: a fresh one the phone has, else a coarse
+            // one). The satellites are asked only when the coarse one is vague and the site may be within it, as in
+            // the light check of the recording.
             val at = suspendCancellableCoroutine<Location?> { wait ->
-                LightCheck.run(context, sharper = { false }, done = { if (wait.isActive) wait.resume(it) })
+                LightCheck.run(
+                    context,
+                    sharper = { l -> LiveGate.sharper(judgeOf(l), if (l.hasAccuracy()) l.accuracy else null) },
+                    done = { if (wait.isActive) wait.resume(it) },
+                )
             }
-            if (at == null) EntryRead.NONE else judge(at.latitude, at.longitude)
+            if (at == null) EntryRead.NONE else judgeOf(at)
         }
+    }
+    // "מחוץ לאתר" is taken back when the recording learns that the phone is at this site, or gets a usable position
+    // in its area: the map of someone who is on the mountain does not stay in "צפייה" because of one bad position.
+    LaunchedEffect(site, reads, ready, read) {
+        val doc = model.loaded?.doc
+        if (!reads || !ready || doc == null || read != EntryRead.OUTSIDE) return@LaunchedEffect
+        val area = siteArea(context, site)
+        combine(PlaceState.status, RecState.status) { place, rec ->
+            val fix = rec.lastFix?.takeIf { rec.running && it.usable }
+            LiveGate.lifted(
+                EntryRead.OUTSIDE,
+                atSite = place.mem.siteNow(System.currentTimeMillis()) == site,
+                fix = fix?.let { LiveGate.read(area?.borderDistM(it.lat, it.lon), doc.bounds, doc.east(it.lon), doc.north(it.lat), it.hAcc) },
+            )
+        }.first { it != EntryRead.OUTSIDE }
+        read = EntryRead.INSIDE
     }
     val shownMode = LiveGate.mode(mode, entry, permission, read)
     val shown = state.nav.shown
@@ -146,7 +183,7 @@ fun MountainMapRoute(state: ShellState, mode: MapMode = MapMode.LIVE) {
             MapActions(
                 navigate = {
                     // from "צפייה" the plan only plans between two points: no position, no "התחל ניווט" (spec 04)
-                    model.viewPlanDepth = if (shownMode == MapMode.VIEW) state.depth + 1 else -1
+                    model.askViewPlan(state.depth + 1, only = shownMode == MapMode.VIEW)
                     state.go(Dest.NavPlan)
                 },
                 clearRoute = { state.nav.clear() },
@@ -157,6 +194,10 @@ fun MountainMapRoute(state: ShellState, mode: MapMode = MapMode.LIVE) {
         )
     }
 }
+
+/** The site of the catalogue whose outline and 2 km are "שטח האתר" of [site]; null when the catalogue does not know it. */
+private suspend fun siteArea(context: Context, site: String): Site? =
+    Sites.cached()?.site(site) ?: withContext(Dispatchers.IO) { runCatching { Sites.catalog(context).site(site) }.getOrNull() }
 
 /** Is any location permission given, precise or approximate (spec 04: "אין הרשאת מיקום" is none at all). */
 private fun hasLocation(context: Context): Boolean = Perm.Fine in PermAndroid.granted(context) || PermAndroid.coarseOnly(context)

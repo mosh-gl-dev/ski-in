@@ -174,6 +174,9 @@ fun SitePageRoute(state: ShellState, id: String, part: String? = null) {
                         ReportResult.AGAIN -> R.string.w8_report_again
                         ReportResult.OFFLINE -> R.string.w8_report_offline
                         ReportResult.FAILED -> R.string.w8_report_failed
+                        ReportResult.NO_ACCOUNT -> R.string.w8_report_no_account
+                        // the same item's report is on its way: its own answer is the one said
+                        ReportResult.BUSY -> return@launch
                     }
                     Toast.makeText(context, text, Toast.LENGTH_LONG).show()
                 }

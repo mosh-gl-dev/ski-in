@@ -25,6 +25,8 @@
     <string name="w8_report_offline">אין קליטה. נסה שוב כשתחזור קליטה</string>
     <string name="w8_report_failed">לא הצלחנו לשלוח</string>
     <string name="w8_report_again">כבר דיווחת על הפריט הזה</string>
+    <!-- a report is sent with the account and does not make one -->
+    <string name="w8_report_no_account">דיווח נשלח מחשבון סקי-אין, ובטלפון הזה עוד אין חשבון</string>
 
     <!-- spec 07, "הוספת מידע": the link under the points line -->
     <string name="w8_partner_join">הצטרף לתוכנית השותפים</string>
@@ -35,6 +37,8 @@
     <string name="w8_partner_text">מוסיפים מידע על אתרי סקי וצוברים נקודות שותף על מידע חדש שאושר. ההרשמה לתוכנית עוד לא נפתחה. הנקודות שצברת נשמרות על שמך.</string>
     <!-- spec 08: the row of who sent at least one item. %1$s: the points, with a thousands separator -->
     <string name="w8_partner_mine">התרומות שלי · \u2066%1$s\u2069 נקודות</string>
+    <!-- the same row when the phone does not know the points yet -->
+    <string name="w8_partner_mine_plain">התרומות שלי</string>
     <string name="w8_partner_all">כל התרומות</string>
     <string name="w8_partner_what">מה להוסיף עכשיו</string>
     <!-- a suggestion for a site I skied at. %1$s: the site's name -->

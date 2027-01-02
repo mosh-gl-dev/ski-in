@@ -201,4 +201,72 @@ class PlanWireTest {
         assertEquals(OpStep.DROP, PlanOps.after(413, "plan_too_big"))
         assertEquals(OpStep.FULL, PlanOps.after(409, "plans_full"))
     }
+
+    private fun step(
+        by: PassBy, account: String?, owner: String?, waiting: Boolean = true, consent: Boolean = false,
+        onboardDone: Boolean = true, parked: Boolean = false, stopped: Boolean = false,
+    ) = PlanPass.step(by, account, owner, waiting, consent, onboardDone, parked, stopped)
+
+    @Test
+    fun aSaveWithoutAnAccountIsSentLaterByTheOpenApp() {
+        // the tap itself makes the account
+        assertEquals(PassStep.SEND, step(PassBy.TAP, account = null, owner = null))
+        // no reception then: the open app sends it later, by the consent of that tap
+        assertEquals(PassStep.SEND, step(PassBy.SCREEN, account = null, owner = null, consent = true))
+        // without such a save nothing makes an account, and the job never does
+        assertEquals(PassStep.NOTHING, step(PassBy.SCREEN, account = null, owner = null, consent = false))
+        assertEquals(PassStep.NOTHING, step(PassBy.JOB, account = null, owner = null, consent = true))
+        // not before the first run ended, not on a parked phone, not with an empty queue
+        assertEquals(PassStep.NOTHING, step(PassBy.SCREEN, account = null, owner = null, consent = true, onboardDone = false))
+        assertEquals(PassStep.NOTHING, step(PassBy.SCREEN, account = null, owner = null, consent = true, parked = true))
+        assertEquals(PassStep.NOTHING, step(PassBy.TAP, account = null, owner = null, parked = true))
+        assertEquals(PassStep.NOTHING, step(PassBy.SCREEN, account = null, owner = null, waiting = false, consent = true))
+        // a queue of an account that left the phone makes no new account by itself
+        assertEquals(PassStep.NOTHING, step(PassBy.SCREEN, account = null, owner = "a1", consent = true))
+    }
+
+    @Test
+    fun aQueueOfAnotherAccountIsNotSentBeforeTheMerge() {
+        // written without an account, or under another one, and the phone got an account meanwhile
+        assertEquals(PassStep.ADOPT, step(PassBy.SCREEN, account = "a2", owner = null))
+        assertEquals(PassStep.ADOPT, step(PassBy.JOB, account = "a2", owner = "a1"))
+        assertEquals(PassStep.ADOPT, step(PassBy.TAP, account = "a2", owner = "a1"))
+        // its own queue goes as it is; an empty queue has nothing of anybody
+        assertEquals(PassStep.SEND, step(PassBy.JOB, account = "a2", owner = "a2"))
+        assertEquals(PassStep.SEND, step(PassBy.SCREEN, account = "a2", owner = "a1", waiting = false))
+        assertEquals(PassStep.NOTHING, step(PassBy.JOB, account = "a2", owner = "a2", onboardDone = false))
+        assertEquals(PassStep.NOTHING, step(PassBy.JOB, account = "a2", owner = "a2", parked = true))
+    }
+
+    @Test
+    fun nothingGoesWhileEverythingIsDeleted() {
+        for (by in PassBy.entries) {
+            assertEquals(PassStep.NOTHING, step(by, account = "a1", owner = "a1", stopped = true))
+            assertEquals(PassStep.NOTHING, step(by, account = null, owner = null, consent = true, stopped = true))
+        }
+        // a pass goes on only for the account it started with
+        assertTrue(PlanPass.goesOn(start = "a1", now = "a1", stopped = false))
+        assertFalse(PlanPass.goesOn(start = "a1", now = null, stopped = false))      // detached by "מחק הכול"
+        assertFalse(PlanPass.goesOn(start = "a1", now = "a2", stopped = false))      // another account took its place
+        assertFalse(PlanPass.goesOn(start = "a1", now = "a1", stopped = true))
+        // only the first call of a pass without an account may make one
+        assertTrue(PlanPass.goesOn(start = null, now = null, stopped = false))
+        assertFalse(PlanPass.goesOn(start = null, now = "a2", stopped = false))
+    }
+
+    @Test
+    fun aPlanThatIsLeftIsTriedAgainAlsoWhenAnItemWaitsForAName() {
+        // the items wait for a display name (no retry of theirs) and a plan did not go: the job comes back
+        assertTrue(PlanPass.jobRetries(plansLeft = true, itemsRetry = false))
+        assertTrue(PlanPass.jobRetries(plansLeft = false, itemsRetry = true))
+        assertFalse(PlanPass.jobRetries(plansLeft = false, itemsRetry = false))
+    }
+
+    @Test
+    fun theMarkOfBroughtPlansEndsWhenTheAccountLeaves() {
+        assertTrue(PlanPass.markHolds("a1", "a1"))
+        assertFalse(PlanPass.markHolds("a1", "a2"))
+        assertFalse(PlanPass.markHolds(null, "a1"))
+        assertFalse(PlanPass.markHolds("a1", null))                  // moved away: it comes back with a pull
+    }
 }

@@ -59,6 +59,8 @@ internal object EditPhotoPrep {
             open()?.use { ExifInterface(it).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL) }
         }.getOrNull() ?: ExifInterface.ORIENTATION_NORMAL
         var bmp = opaque(upright(scaled(decoded, EditConst.PHOTO_LONG_EDGE), orientation))
+        // an Ultra HDR picture: its gain map would be written as a second image, which the server cuts off
+        if (android.os.Build.VERSION.SDK_INT >= 34 && bmp.hasGainmap()) bmp.setGainmap(null)
         var quality = EditConst.PHOTO_QUALITY
         while (true) {
             val b64 = jpeg64(bmp, quality)

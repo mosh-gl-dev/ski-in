@@ -9,6 +9,8 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -385,9 +387,11 @@ private fun CommunityParts(view: SitePageView, toName: String, act: SitePageActi
 @Composable
 private fun ReportDialog(item: SiteItem, send: (ReportReason) -> Unit, close: () -> Unit) {
     var reason by rememberSaveable { mutableStateOf(ReportReason.Wrong) }
+    // a second tap on "שלח דיווח" before the dialog is gone sends nothing
+    val done = remember { booleanArrayOf(false) }
     AskDialog(
         title = stringResource(R.string.w8_report_title), confirm = stringResource(R.string.w8_report_send),
-        onConfirm = { send(reason) }, dismiss = stringResource(R.string.cancel), onDismiss = close,
+        onConfirm = { if (!done[0]) { done[0] = true; send(reason) } }, dismiss = stringResource(R.string.cancel), onDismiss = close,
     ) {
         if (item.name.isNotBlank()) Txt(item.name, 15f, weight = 700)
         DialogText(stringResource(R.string.w8_report_what), dim = true)
@@ -419,6 +423,7 @@ private fun nameOf(grade: Grade): Int = when (grade) {
  * "פס 'המסלולים לפי צבע' ומקרא": each colour's share of the pistes' length, and "החלוקה עוד לא אומתה" while the
  * server did not approve the split. Nothing at all without a split.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PisteBar(split: PisteSplit?) {
     val shares = SitePageRules.bar(split)
@@ -436,7 +441,8 @@ private fun PisteBar(split: PisteSplit?) {
         ) {
             for ((g, pct) in shares) Box(Modifier.weight(pct.toFloat()).height(14.dp).background(colourOf(g)))
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+        // four colours do not fit one line on a narrow phone or with a large font: the legend goes on to a second line
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             shares.forEachIndexed { k, (g, _) ->
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                     Dot(colourOf(g), 10.dp)

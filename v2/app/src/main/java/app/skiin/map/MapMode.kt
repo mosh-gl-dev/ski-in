@@ -1,5 +1,6 @@
 package app.skiin.map
 
+import app.skiin.core.Rules
 import app.skiin.core.planner.MapSpot
 import app.skiin.core.planner.SpotKind
 import app.skiin.core.sitedoc.Grade
@@ -79,7 +80,10 @@ enum class LiveEntry {
     CHECKED,
     /** "הראה במפה" of a friend: the map is there to show where the friend is, wherever this phone is. */
     FRIEND,
-    /** Guidance is running (spec 04, "הנחיה פעילה"): the map under it stays "חי", as guidance itself reads positions. */
+    /**
+     * Guidance is running (spec 04, "הנחיה פעילה"): the map under it stays "חי", as guidance itself reads positions.
+     * Never kept for a screen: it holds while guidance runs and ends with it ([LiveGate.now]).
+     */
     GUIDANCE,
     /** The development map (More > "פיתוח", the debug intent, "כאילו אני באתר"): always "חי", with its lines. */
     DEV,
@@ -89,7 +93,10 @@ enum class LiveEntry {
 enum class EntryRead {
     /** Not read yet. */
     WAIT,
-    /** No position came: nothing says the phone is outside the site. */
+    /**
+     * No position came, or the one that came is outside the site by less than its own accuracy: nothing says the
+     * phone is outside the site.
+     */
     NONE,
     INSIDE,
     /** "מחוץ לשטח האתר". */
@@ -107,6 +114,17 @@ object LiveGate {
         friend -> LiveEntry.FRIEND
         guiding -> LiveEntry.GUIDANCE
         else -> LiveEntry.CHECKED
+    }
+
+    /**
+     * The kind of entry as it is at this moment, from the kind the screen [opened] with and keeps while it is in
+     * the stack. The development map and a friend's map stay what they are. Any other map is under guidance exactly
+     * while guidance runs: also one opened before "התחל ניווט" and come back to from the guidance screen
+     * (decision 168), and no longer once guidance ended.
+     */
+    fun now(opened: LiveEntry, guiding: Boolean): LiveEntry = when (opened) {
+        LiveEntry.DEV, LiveEntry.FRIEND -> opened
+        LiveEntry.GUIDANCE, LiveEntry.CHECKED -> if (guiding) LiveEntry.GUIDANCE else LiveEntry.CHECKED
     }
 
     /**
@@ -132,17 +150,50 @@ object LiveGate {
         asked == MapMode.LIVE && entry != LiveEntry.DEV && !permission
 
     /**
-     * Is the position (site metres of the map) "בשטח האתר". [inArea] is the catalogue's answer for it (the site's
-     * outline and 2 km); null when the catalogue does not know the site, and then the lines of the map and "שולי
-     * שטח האתר" decide, as for a friend's point and for a picked point.
+     * Is the position (site metres of the map) "בשטח האתר". [borderM] is how far the catalogue says it is outside the
+     * site's outline (Site.borderDistM; the area is the outline and 2 km); null when the catalogue does not know the
+     * site, and then the lines of the map and "שולי שטח האתר" decide, as for a friend's point and for a picked point.
+     *
+     * [accuracyM] is the accuracy the position came with, null when it has none. A position that is outside the area
+     * by no more than its accuracy does not say that the phone is outside the site (a position of the cell network
+     * is often kilometres off on a mountain): the answer is [EntryRead.NONE], and the map stays "חי".
      */
-    fun read(inArea: Boolean?, bounds: IntArray, e: Double, n: Double): EntryRead =
-        if (inArea ?: PickRules.inBounds(bounds, e, n)) EntryRead.INSIDE else EntryRead.OUTSIDE
+    fun read(borderM: Double?, bounds: IntArray, e: Double, n: Double, accuracyM: Float? = null): EntryRead {
+        val out = if (borderM != null) borderM - Rules.SITE_MARGIN_KM * 1000.0 else outsideBoundsM(bounds, e, n)
+        return when {
+            out <= 0.0 -> EntryRead.INSIDE
+            accuracyM != null && out <= accuracyM -> EntryRead.NONE
+            else -> EntryRead.OUTSIDE
+        }
+    }
+
+    /** How far (e, n) is outside the lines of the map and "שולי שטח האתר" around them, metres; 0 within them. */
+    internal fun outsideBoundsM(bounds: IntArray, e: Double, n: Double, marginM: Int = FriendRules.SITE_MARGIN_M): Double {
+        val dx = maxOf(0.0, bounds[0] - marginM - e, e - bounds[2] - marginM)
+        val dy = maxOf(0.0, bounds[1] - marginM - n, n - bounds[3] - marginM)
+        return hypot(dx, dy)
+    }
+
+    /**
+     * Whether the satellites are worth asking after a coarse position whose answer was [read]: only when it left the
+     * question open and is as vague as the light check of the recording asks them for ([Rules.CHECK_SITE_ACCURACY_M]).
+     */
+    fun sharper(read: EntryRead, accuracyM: Float?): Boolean =
+        read == EntryRead.NONE && accuracyM != null && accuracyM > Rules.CHECK_SITE_ACCURACY_M
+
+    /**
+     * The answer of the entry after something newer is known. "מחוץ לאתר" is taken back when the recording says the
+     * phone is at this site ([atSite]) or a usable position of the running recording is in its area ([fix], null
+     * when there is none). Nothing ever turns another answer into "מחוץ לאתר": the rule reads one position, at the entry.
+     */
+    fun lifted(read: EntryRead, atSite: Boolean, fix: EntryRead?): EntryRead =
+        if (read == EntryRead.OUTSIDE && (atSite || fix == EntryRead.INSIDE)) EntryRead.INSIDE else read
 
     /**
      * Whether "תכנון מסלול" is planning only: it was opened from a map in "צפייה" ([viewPlanDepth] is the depth of
      * the stack that plan screen stands at, -1 for none) and is the screen at [depth] now. Such a plan reads no
-     * position and cannot start guidance (spec 04: "תכנון בין שתי נקודות בלי התחלת הנחיה").
+     * position, does not offer "המיקום שלי" as the start and cannot start guidance (spec 04: "תכנון בין שתי נקודות
+     * בלי התחלת הנחיה").
      */
     fun planOnly(viewPlanDepth: Int, depth: Int): Boolean = viewPlanDepth >= 0 && viewPlanDepth == depth
 }

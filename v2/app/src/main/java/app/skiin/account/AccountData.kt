@@ -1,5 +1,6 @@
 package app.skiin.account
 
+import app.skiin.planner.PlanSync
 import app.skiin.transfer.HotelPoints
 import app.skiin.work.WorkPlan
 import android.content.Context
@@ -113,6 +114,7 @@ object AccountData {
         val app = ctx.applicationContext
         // the background jobs and the quiet backup stop before the key goes: none of them may make a new account
         runCatching { WorkPlan.cancelAll(app) }
+        runCatching { PlanSync.reset(app) }
         val tried = current(app)
         // never had signal: there is no account on the server to delete
         val sent = tried == null || deleteOnServer(tried)

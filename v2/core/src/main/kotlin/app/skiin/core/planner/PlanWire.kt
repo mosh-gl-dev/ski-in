@@ -204,3 +204,77 @@ object PlanOps {
         else -> OpStep.STOP
     }
 }
+
+/** Who starts a pass of the plan sync. */
+enum class PassBy {
+    /** The user's tap on "שמור תוכנית" or "שתף את התוכנית": saving is an act of the account and may make it. */
+    TAP,
+
+    /** The start of the app, the opening of the planner, a change of the account: no tap, but the open app. */
+    SCREEN,
+
+    /** The background job: it never makes an account (decision 162). */
+    JOB,
+}
+
+/** What a pass of the plan sync does. */
+enum class PassStep {
+    /** No call: the phone may not talk to the server for the plans now. */
+    NOTHING,
+
+    /** The queue is sent as it is (its first call makes the account when the phone has none), then the pull if due. */
+    SEND,
+
+    /**
+     * The queue was written under another account, or under none, than the one the phone has now: the plans of
+     * the account come first ([PlanMerge]) and only what the merge asks for is sent; the old ops are dropped.
+     */
+    ADOPT,
+}
+
+/**
+ * When the plan sync talks to the server and in which order. Not in the spec, the rules chosen:
+ *  - a save that could not go while the phone had no account is sent later by the open app, and makes the account
+ *    then: the consent was the tap on "שמור תוכנית" ([consent]; "השמירה מסתנכרנת כשהקליטה חוזרת", spec 07);
+ *  - ops written for one account are never sent to another: a move to this phone merges first.
+ */
+object PlanPass {
+    /**
+     * [account]: the phone's account now, null when it has none. [owner]: the account the queue was written under,
+     * null when the phone had none then. [waiting]: the queue is not empty. [consent]: an op of the queue came from
+     * the user's own save and was not sent yet. [stopped]: "מחק הכול" runs.
+     */
+    fun step(
+        by: PassBy, account: String?, owner: String?, waiting: Boolean, consent: Boolean,
+        onboardDone: Boolean, parked: Boolean, stopped: Boolean,
+    ): PassStep = when {
+        stopped || parked -> PassStep.NOTHING
+        account == null -> when {
+            !waiting -> PassStep.NOTHING
+            by == PassBy.TAP -> PassStep.SEND
+            // a queue that belonged to an account that left the phone does not make a new account by itself
+            by == PassBy.SCREEN && consent && owner == null && onboardDone -> PassStep.SEND
+            else -> PassStep.NOTHING
+        }
+        by != PassBy.TAP && !onboardDone -> PassStep.NOTHING
+        waiting && owner != account -> PassStep.ADOPT
+        else -> PassStep.SEND
+    }
+
+    /**
+     * May the next call of a pass go. [start]: the account the pass works for, null while its first call is still to
+     * make one; [now]: the phone's account at this moment. A pass never goes on for another account than its own:
+     * after "מחק הכול" or a move, what is left belongs to a later pass, which looks at the queue anew.
+     */
+    fun goesOn(start: String?, now: String?, stopped: Boolean): Boolean = !stopped && start == now
+
+    /**
+     * Does the queue job run again later (with its growing wait). The plans and the added items are two queues of
+     * one job: a plan that is left is tried again also when the items only wait for a display name, which stops
+     * the job for them ([itemsRetry] false).
+     */
+    fun jobRetries(plansLeft: Boolean, itemsRetry: Boolean): Boolean = plansLeft || itemsRetry
+
+    /** Is the mark "the plans of this account were brought" still good: never after the account left the phone. */
+    fun markHolds(mark: String?, account: String?): Boolean = account != null && mark == account
+}

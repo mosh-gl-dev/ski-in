@@ -121,10 +121,18 @@ object SitePageRules {
     fun showAll(total: Int, expanded: Boolean): Boolean = !expanded && total > SiteListRules.SECTION_ROWS
 
     /**
-     * May this item be reported as wrong: an approved item the server knows by its id. My own item still "בבדיקה"
-     * is taken back in "התרומות שלי" instead, and an item of the send queue never reached the server.
+     * Is "דווח על פריט שגוי" offered at all. Closed: the server has no `POST /v1/sites/<site>/items/<item>/report`
+     * yet (docs/product/spec/92-gaps.md), so a report could only fail. While it is closed the page shows no hint,
+     * takes no long press and sends nothing. Open since the server got the route (community.py, h_report).
      */
-    fun canReport(item: SiteItem): Boolean = !item.pending && ITEM_ID.matches(item.id)
+    const val REPORTS_OPEN = true
+
+    /**
+     * May this item be reported as wrong: an approved item the server knows by its id, while the report is [open].
+     * My own item still "בבדיקה" is taken back in "התרומות שלי" instead, and an item of the send queue never
+     * reached the server.
+     */
+    fun canReport(item: SiteItem, open: Boolean = REPORTS_OPEN): Boolean = open && !item.pending && ITEM_ID.matches(item.id)
 
     /** An item's id as the server gives it (v2/server/skiin/community.py: 16 hex digits). */
     private val ITEM_ID = Regex("[0-9a-f]{16}")

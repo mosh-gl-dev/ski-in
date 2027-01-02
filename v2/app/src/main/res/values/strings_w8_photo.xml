@@ -16,6 +16,8 @@
     <string name="w8_photo_some_unreadable">חלק מהתמונות לא נקראו ולא נוספו</string>
     <string name="w8_photo_full">אפשר לשלוח עד %1$d תמונות בבת אחת</string>
     <string name="w8_photo_no_app">אין במכשיר אפליקציה לבחירת תמונות</string>
+    <!-- no signal, and the send queue already holds the most photos it keeps: nothing was queued, the form stays full -->
+    <string name="w8_photo_queue_full">יותר מדי תמונות כבר ממתינות לשליחה. נסה שוב כשתחזור קליטה</string>
     <string name="w8_photo_privacy">התמונות מוקטנות לפני השליחה. המיקום ופרטי המכשיר נמחקים מהקובץ</string>
     <string name="w8_photo_people">כל תמונה נבדקת לפני הפרסום. תמונה שרואים בה בבירור אדם אחר לא תאושר</string>
 

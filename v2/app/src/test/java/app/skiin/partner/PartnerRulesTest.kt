@@ -1,5 +1,7 @@
 package app.skiin.partner
 
+import app.skiin.ui.Dest
+import app.skiin.ui.ShellState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -42,5 +44,33 @@ class PartnerRulesTest {
         assertFalse(PartnerRules.showMine(everSent = false, queued = false))
         assertTrue(PartnerRules.showMine(everSent = true, queued = false))
         assertTrue(PartnerRules.showMine(everSent = false, queued = true))
+    }
+
+    @Test
+    fun theRowShowsForAnAccountThatCameToThisPhone() {
+        // no mark of a sending on this phone, but the copy kept for the account has items
+        assertTrue(PartnerRules.showMine(everSent = false, queued = false, keptItems = 3))
+        assertFalse(PartnerRules.showMine(everSent = false, queued = false, keptItems = 0))
+    }
+
+    @Test
+    fun addOverAFormOfTheSiteGoesBackToItAndOpensNoSecondOne() {
+        // "הוספת מידע" of a -> "הצטרף לתוכנית השותפים" -> "הוסף" on the card of a
+        val s = ShellState()
+        s.start(Dest.Tabs, Dest.SitePage("a"), Dest.AddInfo("a", "tip"), Dest.Partner)
+        assertTrue(s.backWhere(match = { it is Dest.AddInfo && it.site == "a" }))
+        assertEquals(Dest.AddInfo("a", "tip"), s.top)
+        assertEquals(3, s.depth)
+        // no form of that site under the screen: nothing is closed, and the caller opens one
+        s.go(Dest.Partner)
+        assertFalse(s.backWhere(match = { it is Dest.AddInfo && it.site == "b" }))
+        assertEquals(4, s.depth)
+        // the screen on top is never the one gone back to
+        s.start(Dest.Tabs, Dest.AddInfo("a"))
+        assertFalse(s.backWhere(match = { it is Dest.AddInfo }))
+        // the nearest of two
+        s.start(Dest.AddInfo("a"), Dest.Partner, Dest.AddInfo("b"), Dest.Partner)
+        assertTrue(s.backWhere(match = { it is Dest.AddInfo }))
+        assertEquals(Dest.AddInfo("b"), s.top)
     }
 }

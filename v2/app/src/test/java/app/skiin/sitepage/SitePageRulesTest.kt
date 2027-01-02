@@ -127,10 +127,36 @@ class SitePageW8Test {
 
     @Test
     fun onlyAnApprovedItemOfTheServerIsReported() {
+        assertTrue(SitePageRules.canReport(item("0123456789abcdef"), open = true))
+        assertFalse(SitePageRules.canReport(item("0123456789abcdef", pending = true), open = true))
+        assertFalse(SitePageRules.canReport(item(""), open = true))
+        assertFalse(SitePageRules.canReport(item("q:17"), open = true))
+    }
+
+    @Test
+    fun aReportIsOfferedOnlyWhileTheSwitchIsOpen() {
+        assertTrue(SitePageRules.REPORTS_OPEN)
         assertTrue(SitePageRules.canReport(item("0123456789abcdef")))
-        assertFalse(SitePageRules.canReport(item("0123456789abcdef", pending = true)))
-        assertFalse(SitePageRules.canReport(item("")))
-        assertFalse(SitePageRules.canReport(item("q:17")))
+        assertFalse(SitePageRules.canReport(item("0123456789abcdef"), open = false))
+    }
+
+    @Test
+    fun aSecondReportOfAnItemIsNotSentWhileTheFirstIsOnItsWay() {
+        val g = ReportGuard()
+        assertNull(g.begin("a"))
+        // the same item again before the answer: dropped; another item goes
+        assertEquals(ReportResult.BUSY, g.begin("a"))
+        assertNull(g.begin("b"))
+        assertFalse(g.reported("a"))
+        g.end("a", ReportResult.DONE)
+        assertTrue(g.reported("a"))
+        assertEquals(ReportResult.AGAIN, g.begin("a"))
+        // a report that failed may be tried again
+        g.end("b", ReportResult.OFFLINE)
+        assertFalse(g.reported("b"))
+        assertNull(g.begin("b"))
+        g.end("b", ReportResult.AGAIN)
+        assertEquals(ReportResult.AGAIN, g.begin("b"))
     }
 
     @Test

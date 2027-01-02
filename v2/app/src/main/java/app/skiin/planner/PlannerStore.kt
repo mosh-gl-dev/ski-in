@@ -60,17 +60,22 @@ object PlannerStore {
     /**
      * The plans the account has on the [server] come to the shelf by [PlanMerge]: a plan this phone saved later
      * than the server's copy stays as it is. True when the shelf changed.
+     *
+     * [adopt]: what waits in the queue was written for another account than the one of [server] (a move to this
+     * phone, or an account made after plans were saved without one). Those waiting saves and deletions are not
+     * that account's: the deletions do not hold its plans back, and the queue is left with what this merge asks
+     * for only (a plan saved here later than the account's copy is among it).
      */
     @Synchronized
-    fun merge(ctx: Context, server: List<SavedPlan>): Boolean {
+    fun merge(ctx: Context, server: List<SavedPlan>, adopt: Boolean = false): Boolean {
         val before = saved(ctx)
-        val m = PlanMerge.merge(before, server, PlanSync.deleting(ctx))
+        val m = PlanMerge.merge(before, server, if (adopt) emptySet() else PlanSync.deleting(ctx))
         keepOnly(ctx, m.shelf)
         for (p in m.shelf) {
             if (before.any { it === p }) continue
             p.trip.saveKey?.let { File(savedDir(ctx), "${safe(it)}.plan").writeText(PlanText.write(p)) }
         }
-        PlanSync.note(ctx, put = m.put, delete = m.delete)
+        PlanSync.note(ctx, put = m.put, delete = m.delete, fresh = adopt)
         return m.shelf.map { it.trip.saveKey to it.savedMs } != before.map { it.trip.saveKey to it.savedMs }
     }
 
