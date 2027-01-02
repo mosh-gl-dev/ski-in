@@ -18,7 +18,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import app.skiin.Prefs
 import app.skiin.R
@@ -37,8 +36,11 @@ class MainActivity : ComponentActivity() {
     /** Counts the export files opened from another app ("פתח באמצעות", spec 11); [importUri] is the last of them. */
     private var importAsked by mutableIntStateOf(0)
     private var importUri: Uri? = null
-    /** The transfer code of a scanned QR (skiin://move, spec 11), until the shell has routed. */
-    private var moveCode by mutableStateOf<String?>(null)
+    /**
+     * Counts the scanned QR links (skiin://move, spec 11). The code itself waits in handover.MoveLinkBox, on the
+     * disk, until "העברה מטלפון ישן" can open: a new phone scans the QR before its first run is over.
+     */
+    private var moveAsked by mutableIntStateOf(0)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge(SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT))
@@ -106,12 +108,23 @@ class MainActivity : ComponentActivity() {
                         if (shell.top !is Dest.Transfer) shell.go(Dest.Transfer())
                     }
                 }
-                LaunchedEffect(moveCode, shell.booted) {
-                    val code = moveCode
-                    if (code != null && shell.booted) {
-                        moveCode = null
-                        if (prefs.onboardDone && shell.top !is Dest.MoveIn) shell.go(Dest.MoveIn(code))
+                // The QR of the old phone. Before the first run ended nothing opens (the consent comes first): the
+                // code waits, at most the 10 minutes it lives, and the screen opens when the first run is done
+                // (shell.top is a key for that: it changes when the tabs start). A link that comes while the screen
+                // already shows an older code takes its place, unless an account is moving right now.
+                val top = shell.top
+                LaunchedEffect(moveAsked, shell.booted, top) {
+                    if (!shell.booted || !prefs.onboardDone || top == null) return@LaunchedEffect
+                    val code = app.skiin.handover.MoveLinkBox.waiting(applicationContext) ?: return@LaunchedEffect
+                    when (MoveLinkOpen.of(onTop = (top as? Dest.MoveIn)?.let { it.code ?: "" }, code = code, idle = app.skiin.handover.MoveInFlow.idle)) {
+                        MoveLinkOpen.OPEN -> shell.go(Dest.MoveIn(code))
+                        MoveLinkOpen.REPLACE -> {
+                            shell.back()
+                            shell.go(Dest.MoveIn(code))
+                        }
+                        MoveLinkOpen.NOTHING -> Unit
                     }
+                    app.skiin.handover.MoveLinkBox.forget(applicationContext)
                 }
                 val insets = WindowInsets.systemBars.asPaddingValues()
                 CompositionLocalProvider(LocalBars provides Bars(insets.calculateTopPadding(), insets.calculateBottomPadding())) {
@@ -133,7 +146,11 @@ class MainActivity : ComponentActivity() {
     /** The QR of the old phone: the code it carries opens "העברה מטלפון ישן" with the digits filled in. */
     private fun movedLink(intent: Intent?) {
         if (intent == null || OpenWith.fromHistory(intent.flags)) return
-        app.skiin.handover.MoveLinks.code(intent)?.let { moveCode = it }
+        val code = app.skiin.handover.MoveLinks.code(intent) ?: return
+        app.skiin.handover.MoveLinkBox.keep(applicationContext, code)
+        moveAsked++
+        // not dropped without a word: the first run goes on, and the move opens after it
+        if (!Prefs(this).onboardDone) Toast.makeText(applicationContext, R.string.mv_link_waits, Toast.LENGTH_LONG).show()
     }
 
     /** The file that still waits for the transfer model survives a rotation; a handed-over one is not asked about again. */
@@ -188,6 +205,24 @@ class MainActivity : ComponentActivity() {
         const val KEY_IMPORT_URI = "app.skiin.import_uri"
         /** How often a waiting file looks whether the transfer model is free. */
         const val IMPORT_WAIT_MS = 500L
+    }
+}
+
+/** What a link of the QR does when it comes: plain, so a test can show it. */
+enum class MoveLinkOpen {
+    OPEN, REPLACE, NOTHING;
+
+    companion object {
+        /**
+         * [onTop]: the code of "העברה מטלפון ישן" when that screen is on top ("" when it was opened without one), null
+         * when another screen is. [idle]: no account is being asked about or moved there. The same code again changes
+         * nothing; another code takes the screen's place, unless the screen is busy, and then the link is let go.
+         */
+        fun of(onTop: String?, code: String, idle: Boolean): MoveLinkOpen = when {
+            onTop == null -> OPEN
+            onTop == code || !idle -> NOTHING
+            else -> REPLACE
+        }
     }
 }
 

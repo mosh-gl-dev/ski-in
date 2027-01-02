@@ -8,8 +8,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -30,7 +34,9 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -54,6 +60,7 @@ import app.skiin.ui.AskDialog
 import app.skiin.ui.Card
 import app.skiin.ui.DialogText
 import app.skiin.ui.Ink
+import app.skiin.ui.LocalBars
 import app.skiin.ui.Page
 import app.skiin.ui.PrimaryButton
 import app.skiin.ui.TextLink
@@ -188,8 +195,18 @@ fun QrImage(text: String, modifier: Modifier = Modifier, side: Dp = 208.dp) {
 sealed interface MoveInStep {
     /** Typing the code; [busy] while the server is asked whose it is. */
     data class Type(val busy: Boolean = false, val problem: MoveProblem? = null) : MoveInStep
-    /** "נמצא החשבון של [שם]. N ימי גלישה"; [phoneDays]: ski days already on this phone. [busy] while it moves. */
-    data class Found(val name: String?, val days: Int, val phoneDays: Int, val busy: Boolean = false) : MoveInStep
+    /**
+     * "נמצא החשבון של [שם]. N ימי גלישה"; [phoneDays]: ski days already on this phone. [busy] while it moves.
+     * [own]: the account this phone holds, when something is kept in it: the move deletes it from the server, and
+     * the screen says so and asks for it in the button's own words. [problem]: the move was sent and no answer came;
+     * the same button sends it again.
+     */
+    data class Found(
+        val name: String?, val days: Int, val phoneDays: Int, val busy: Boolean = false, val own: OwnAccount? = null,
+        val problem: MoveProblem? = null,
+    ) : MoveInStep
+    /** A move that was sent before and never got its answer is being finished. */
+    data object Resuming : MoveInStep
     /** The account is on this phone; [days] wait in its backup. */
     data class Done(val days: Int) : MoveInStep
 }
@@ -215,8 +232,29 @@ class MoveInActions(
 @Composable
 fun MoveInScreen(step: MoveInStep, code: String, act: MoveInActions) {
     var lost by rememberSaveable { mutableStateOf(false) }
+    // The window is drawn edge to edge and the page's frame does not know the keyboard: without this the pinned
+    // "המשך" and "הטלפון הישן לא אצלי" stood behind the number keyboard. The frame ends where the keyboard begins,
+    // and while it is up the gap of the system bar (which is under the keyboard) is not added again.
+    val keyboardUp = WindowInsets.ime.getBottom(LocalDensity.current) > 0
+    val bars = LocalBars.current
+    Box(Modifier.fillMaxSize().background(Ink.Bg).imePadding()) {
+        CompositionLocalProvider(LocalBars provides if (keyboardUp) bars.copy(bottom = 0.dp) else bars) {
+            MoveInPage(step, code, act, onLost = { lost = true }, pinnedBottom = if (keyboardUp) 10.dp else 24.dp)
+        }
+    }
+    if (lost) {
+        AskDialog(stringResource(R.string.mv_lost), stringResource(R.string.close), { lost = false }, null, { lost = false }) {
+            DialogText(stringResource(R.string.mv_lost_text))
+            DialogText(stringResource(R.string.mv_lost_more), dim = true)
+        }
+    }
+}
+
+@Composable
+private fun MoveInPage(step: MoveInStep, code: String, act: MoveInActions, onLost: () -> Unit, pinnedBottom: Dp) {
     Page(
         gap = 16.dp,
+        pinnedBottom = pinnedBottom,
         pinned = {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 when (step) {
@@ -225,15 +263,23 @@ fun MoveInScreen(step: MoveInStep, code: String, act: MoveInActions) {
                             stringResource(if (step.busy) R.string.mv_in_checking else R.string.mv_in_go), onClick = act.find,
                             enabled = !step.busy && code.length == MoveCode.DIGITS, arrow = !step.busy,
                         )
-                        TextLink(stringResource(R.string.mv_lost), onClick = { lost = true }, color = Ink.Dim)
+                        TextLink(stringResource(R.string.mv_lost), onClick = onLost, color = Ink.Dim)
                     }
                     is MoveInStep.Found -> {
                         PrimaryButton(
-                            stringResource(if (step.busy) R.string.mv_taking else R.string.mv_take), onClick = act.take,
-                            enabled = !step.busy, arrow = false,
+                            stringResource(
+                                when {
+                                    step.busy -> R.string.mv_taking
+                                    // the account of this phone is deleted by the move: the button itself says it
+                                    step.own != null -> R.string.mv_take_drop
+                                    else -> R.string.mv_take
+                                },
+                            ),
+                            onClick = act.take, enabled = !step.busy, arrow = false, textSize = if (step.own != null && !step.busy) 17f else 19f,
                         )
                         TextLink(stringResource(R.string.mv_cancel), onClick = if (step.busy) ({}) else act.cancel, color = Ink.Dim)
                     }
+                    MoveInStep.Resuming -> PrimaryButton(stringResource(R.string.mv_taking), onClick = {}, enabled = false, arrow = false)
                     is MoveInStep.Done -> {
                         val restore = act.restore
                         if (restore != null && step.days > 0) {
@@ -269,7 +315,13 @@ fun MoveInScreen(step: MoveInStep, code: String, act: MoveInActions) {
                         Modifier.padding(horizontal = 4.dp), weight = 700, line = 21f,
                     )
                 }
+                step.own?.let { OwnAccountCard(it) }
+                step.problem?.let {
+                    Txt(moveProblemText(it), 14.5f, Modifier.padding(horizontal = 4.dp), color = Ink.Warn, weight = 700, line = 21f)
+                    Txt(stringResource(R.string.mv_take_again), 13f, Modifier.padding(horizontal = 4.dp), color = Ink.Dim, line = 19f)
+                }
             }
+            MoveInStep.Resuming -> Txt(stringResource(R.string.mv_resuming), 14.5f, Modifier.padding(horizontal = 4.dp), color = Ink.Dim, line = 21f)
             is MoveInStep.Done -> {
                 Card(Modifier.fillMaxWidth(), pad = PaddingValues(16.dp), gap = 8.dp) {
                     Txt(stringResource(R.string.mv_done_title), 17f, weight = 800, line = 24f)
@@ -282,11 +334,25 @@ fun MoveInScreen(step: MoveInStep, code: String, act: MoveInActions) {
             }
         }
     }
-    if (lost) {
-        AskDialog(stringResource(R.string.mv_lost), stringResource(R.string.close), { lost = false }, null, { lost = false }) {
-            DialogText(stringResource(R.string.mv_lost_text))
-            DialogText(stringResource(R.string.mv_lost_more), dim = true)
+}
+
+/**
+ * On the confirmation, when this phone holds an account with something in it: what it has, and that the move deletes
+ * it from the server. Without this the account stayed on the server for good with its key on no phone: a member of
+ * its group who never moves again, and a backup nobody could delete.
+ */
+@Composable
+private fun OwnAccountCard(own: OwnAccount) {
+    Card(Modifier.fillMaxWidth(), pad = PaddingValues(16.dp), gap = 6.dp, line = Ink.Warn) {
+        Txt(stringResource(R.string.mv_own_title), 16f, weight = 800, line = 23f)
+        if (own.name != null) Txt(stringResource(R.string.mv_own_name, own.name), 14.5f, line = 21f)
+        if (own.group) Txt(stringResource(R.string.mv_own_group), 14.5f, line = 21f)
+        if (own.backupDays > 0) {
+            Txt(stringResource(R.string.mv_own_backup, pluralStringResource(R.plurals.mv_days, own.backupDays, own.backupDays)), 14.5f, line = 21f)
         }
+        if (own.proposals > 0) Txt(stringResource(R.string.mv_own_proposals, own.proposals), 14.5f, line = 21f)
+        if (own.points > 0) Txt(stringResource(R.string.mv_own_points, own.points), 14.5f, line = 21f)
+        Txt(stringResource(R.string.mv_own_warn), 14f, color = Ink.Warn, weight = 700, line = 20f)
     }
 }
 
@@ -307,10 +373,16 @@ private val GroupedCode = VisualTransformation { text ->
 private fun CodeField(value: String, onChange: (String) -> Unit, enabled: Boolean, onDone: () -> Unit) {
     val shape = RoundedCornerShape(14.dp)
     val hint = stringResource(R.string.mv_in_hint)
+    val keyboard = LocalSoftwareKeyboardController.current
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         BasicTextField(
             value = value,
-            onValueChange = { onChange(MoveCode.typed(it)) },
+            onValueChange = {
+                val digits = MoveCode.typed(it)
+                onChange(digits)
+                // the code is whole: the keyboard goes, and "המשך" has the screen
+                if (digits.length == MoveCode.DIGITS && value.length < MoveCode.DIGITS) keyboard?.hide()
+            },
             modifier = Modifier.fillMaxWidth().heightIn(min = 68.dp).clip(shape).background(Ink.Bg).border(1.dp, Ink.LineHi, shape)
                 .padding(horizontal = 14.dp, vertical = 12.dp),
             enabled = enabled,

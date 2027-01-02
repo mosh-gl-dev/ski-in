@@ -11,6 +11,7 @@ import app.skiin.group.GroupLine
 import app.skiin.group.GroupRepo
 import app.skiin.community.MyItemState
 import app.skiin.community.MyItemsRepo
+import app.skiin.core.handover.LostKeyRules
 import app.skiin.history.HistorySites
 import app.skiin.net.Api
 import app.skiin.planner.PlannerStore
@@ -146,25 +147,42 @@ object AccountData {
     /**
      * "העבר לטלפון הזה" (app.skiin.handover): the account that moved here takes the place net/Api.kt keeps the
      * account in, with the server the app talks to now. Under Api's own lock, as [detach]. Returns the account the
-     * phone had until now, or null when it had none.
+     * phone had until now, or null when it had none. A phone that was parked ([parked]) is not any more.
      */
     fun adopt(ctx: Context, account: String, token: String): OldAccount? = synchronized(Api) {
         val app = ctx.applicationContext
         val old = current(app)
         app.getSharedPreferences(NET_PREFS, Context.MODE_PRIVATE).edit()
-            .putString("for", Api.base(app)).putString("account", account).putString("token", token).commit()
+            .putString("for", Api.base(app)).putString("account", account).putString("token", token).remove("parked").commit()
         old
     }
 
     /**
-     * The account moved to another phone: its key, which opens nothing any more, leaves this phone, unless a call
-     * already put another account in its place. True when it was removed.
+     * The account of the key [token] moved to another phone. When that key is this phone's, it leaves the phone (it
+     * opens nothing any more) and the phone is parked in the same write: no call makes a new account by itself
+     * ([Api.parked]). A phone with no key at all is parked as well. True when the phone holds no key now; false,
+     * and nothing changed, when it holds another key (an account that moved in or was made meanwhile).
      */
-    fun dropKey(ctx: Context, token: String): Boolean = synchronized(Api) {
+    fun release(ctx: Context, token: String): Boolean = synchronized(Api) {
         val app = ctx.applicationContext
-        if (current(app)?.token != token) return@synchronized false
-        app.getSharedPreferences(NET_PREFS, Context.MODE_PRIVATE).edit().remove("for").remove("token").remove("account").commit()
+        val now = current(app)
+        if (!LostKeyRules.leaves(removed = now?.token == token, hasKey = now != null)) return@synchronized false
+        app.getSharedPreferences(NET_PREFS, Context.MODE_PRIVATE).edit()
+            .remove("for").remove("token").remove("account").putString("parked", Api.base(app)).commit()
         true
+    }
+
+    /** The account of this phone moved to another phone and the person has not started a new one here ([Api.parked]). */
+    fun parked(ctx: Context): Boolean = Api.parked(ctx.applicationContext)
+
+    /**
+     * "התחל חשבון חדש בטלפון הזה" on a phone whose account moved away: the next call makes a new, empty account,
+     * as on a new install. Only an act of the person leads here.
+     */
+    fun startNew(ctx: Context) {
+        synchronized(Api) {
+            ctx.applicationContext.getSharedPreferences(NET_PREFS, Context.MODE_PRIVATE).edit().remove("parked").commit()
+        }
     }
 
     /**
@@ -174,7 +192,9 @@ object AccountData {
      */
     private fun detach(app: Context): OldAccount? = synchronized(Api) {
         val old = current(app)
-        app.getSharedPreferences(NET_PREFS, Context.MODE_PRIVATE).edit().remove("for").remove("token").remove("account").commit()
+        // "מחק הכול" on a phone whose account moved away starts over as well: the mark of that goes with the key
+        app.getSharedPreferences(NET_PREFS, Context.MODE_PRIVATE).edit()
+            .remove("for").remove("token").remove("account").remove("parked").commit()
         old
     }
 

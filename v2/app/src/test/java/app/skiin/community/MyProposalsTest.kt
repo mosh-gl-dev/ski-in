@@ -147,6 +147,40 @@ class MyProposalsTest {
     }
 
     @Test
+    fun theKeptCopyBelongsToOneAccount() {
+        val body = """{"proposals":[{"id":"p1","site":"val-thorens","say":"x","created":5,"status":"review"}]}"""
+        val text = MyProposalsCopy.write(1700000000000L, "acc-A", body)
+        val mine = MyProposalsCopy.read(text, "acc-A")
+        assertEquals(1700000000000L, mine?.first)
+        assertEquals(body, mine?.second)
+        assertEquals(1, MyProposalsJson.proposals(mine!!.second).size)
+        // another account on this phone (a move in, or a new one after a move away) is not shown it
+        assertNull(MyProposalsCopy.read(text, "acc-B"))
+        assertNull(MyProposalsCopy.read(text, "acc-A2"))
+        assertNull(MyProposalsCopy.read(text, "acc"))
+        assertNull(MyProposalsCopy.read(text, ""))
+        // a copy that does not say whose it is (the first line was the time alone) is nobody's
+        assertNull(MyProposalsCopy.read("1700000000000\n$body", "acc-A"))
+        assertNull(MyProposalsCopy.read("1700000000000 \n$body", ""))
+        assertNull(MyProposalsCopy.read("soon acc-A\n$body", "acc-A"))
+        assertNull(MyProposalsCopy.read(" acc-A\n$body", "acc-A"))
+        assertNull(MyProposalsCopy.read("1700000000000 acc-A", "acc-A"))
+        assertNull(MyProposalsCopy.read("", "acc-A"))
+        // a body of several lines stays whole
+        assertEquals("a\nb", MyProposalsCopy.read(MyProposalsCopy.write(7L, "acc-A", "a\nb"), "acc-A")?.second)
+    }
+
+    @Test
+    fun anAnswerIsKeptOnlyWhileItsAccountIsThePhones() {
+        assertTrue(MyProposalsRules.mine("acc-A", "acc-A"))
+        // "מחק הכול" while the server was asked: no account any more
+        assertFalse(MyProposalsRules.mine("acc-A", null))
+        // a move in, or a new account made meanwhile
+        assertFalse(MyProposalsRules.mine("acc-A", "acc-B"))
+        assertFalse(MyProposalsRules.mine("", ""))
+    }
+
+    @Test
     fun theDayOfAProposal() {
         // 2026-12-27 23:30 UTC is already the 28th in Vienna
         val ms = 1798414200000L

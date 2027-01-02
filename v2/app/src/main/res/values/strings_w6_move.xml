@@ -31,6 +31,11 @@
     <string name="mv_moved_title">החשבון עבר לטלפון אחר</string>
     <string name="mv_moved_text">ימי הגלישה נשארים בטלפון הזה לצפייה. הטלפון הזה כבר לא בקבוצה, לא שולח מיקום ולא מגבה לחשבון. הגיבוי האוטומטי כובה.</string>
     <string name="mv_ok">הבנתי</string>
+    <!-- "החשבון שלי" on a phone whose account moved away: no account is made for it until the person asks -->
+    <string name="mv_parked_text">הטלפון הזה לא מחובר לחשבון. ימי הגלישה נשארים בו לצפייה. אפשר להעביר אליו חשבון מטלפון אחר, או להתחיל בו חשבון חדש.</string>
+    <string name="mv_start_new">התחל חשבון חדש בטלפון הזה</string>
+    <string name="mv_start_new_ask">ייפתח חשבון חדש וריק לטלפון הזה. החשבון שעבר נשאר בטלפון האחר, עם הקבוצה והגיבוי שלו. ימי הגלישה שבטלפון הזה יגובו לחשבון החדש רק אם תפעיל גיבוי.</string>
+    <string name="mv_start_new_go">התחל חשבון חדש</string>
 
     <!-- the new phone: "העברה מטלפון ישן" -->
     <string name="mv_in_intro">הקלד את 8 הספרות שמוצגות בטלפון הישן, במסך החשבון שלי, בשורה העברה לטלפון חדש</string>
@@ -57,6 +62,24 @@
     <string name="mv_take">העבר לטלפון הזה</string>
     <string name="mv_cancel">בטל</string>
     <string name="mv_taking">מעביר…</string>
+    <!-- the move was sent and no answer came: the same button sends it again, and the account cannot be lost -->
+    <string name="mv_take_again">ההעברה לא הושלמה. לחץ שוב על הכפתור כדי להמשיך אותה</string>
+    <!-- a move that was sent before (no signal, the app closed) is being finished -->
+    <string name="mv_resuming">ממשיך העברה שהתחילה קודם…</string>
+    <!-- the QR was scanned before the first run of the app ended -->
+    <string name="mv_link_waits">קוד ההעברה נשמר. ההעברה תיפתח בסיום ההיכרות</string>
+
+    <!-- the confirmation, when this phone holds an account with something in it: the move deletes it -->
+    <string name="mv_own_title">בטלפון הזה כבר יש חשבון</string>
+    <!-- %1$s: the display name -->
+    <string name="mv_own_name">שם: %1$s</string>
+    <string name="mv_own_group">חבר בקבוצה</string>
+    <!-- %1$s: "3 ימי גלישה" -->
+    <string name="mv_own_backup">בגיבוי: %1$s</string>
+    <string name="mv_own_proposals">הצעות למפה: %1$d</string>
+    <string name="mv_own_points">נקודות שותף: %1$d</string>
+    <string name="mv_own_warn">אם תעביר, החשבון הזה יימחק מהשרת: הוא יוצא מהקבוצה, והגיבוי והנקודות שלו נמחקים. ימי הגלישה שבטלפון הזה נשארים.</string>
+    <string name="mv_take_drop">מחק אותו והעבר לטלפון הזה</string>
 
     <string name="mv_done_title">החשבון עבר לטלפון הזה</string>
     <string name="mv_done_text">השם, הדמות והקבוצה של החשבון כבר כאן. ההגדרות נשארות כמו שהן בטלפון הזה.</string>

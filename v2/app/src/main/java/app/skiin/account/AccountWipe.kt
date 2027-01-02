@@ -20,8 +20,9 @@ object WipeList {
 
     /**
      * Settings files other than "skiin" and "skiin.transfer": the recording's memory of sites, the walkie, the
-     * daily presence id, the mark of the notification switches (it names the account), and the key a transfer code
-     * was shown with (app.skiin.handover.MovedAway).
+     * daily presence id, the mark of the notification switches (it names the account), and what the move between
+     * phones keeps (app.skiin.handover): the key a transfer code was shown with, a claim that waits for its answer,
+     * a link that waits for the first run, and the notices.
      */
     val PREFS = listOf("skiin.rec", "skiin.walkie", "skiin.presence", "skiin.notes.sync", "skiin.move")
 

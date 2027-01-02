@@ -53,6 +53,7 @@ CREATE TABLE IF NOT EXISTS presence_day(site TEXT NOT NULL, day TEXT NOT NULL, h
 CREATE TABLE IF NOT EXISTS proposals(
   id TEXT PRIMARY KEY, account TEXT NOT NULL, site TEXT NOT NULL, say TEXT NOT NULL, batch TEXT NOT NULL,
   weight INTEGER NOT NULL, t INTEGER NOT NULL, status TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS proposals_account ON proposals(account, t);
 CREATE TABLE IF NOT EXISTS seen_items(id TEXT PRIMARY KEY, t INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS wrong_codes(account TEXT PRIMARY KEY, n INTEGER NOT NULL, until INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS admin_log(t INTEGER NOT NULL, ip TEXT, what TEXT NOT NULL);
@@ -502,8 +503,9 @@ class Store:
         return pid
 
     def proposals_of(self, aid, since, limit):
-        """The account's own proposals made after `since`, newest first: [(id, site, say, t, status)]."""
-        return self.q('SELECT id, site, say, t, status FROM proposals WHERE account=? AND t>? '
+        """The account's own proposals made after `since`, newest first: [(id, site, say, t, status, batch)].
+        Read through the index proposals_account."""
+        return self.q('SELECT id, site, say, t, status, batch FROM proposals WHERE account=? AND t>? '
                       'ORDER BY t DESC, rowid DESC LIMIT ?', aid, since, limit)
 
     def seen_item(self, item_id):

@@ -2,6 +2,8 @@ package app.skiin.net
 
 import android.content.Context
 import app.skiin.BuildConfig
+import app.skiin.core.handover.LostKeyRules
+import app.skiin.core.handover.LostKeyStep
 import app.skiin.core.token.TokenRules
 import app.skiin.core.token.TokenUse
 import org.json.JSONArray
@@ -23,6 +25,8 @@ object Api {
     class Fail(val status: Int, val code: String, val he: String = "") : Exception("$status $code")
 
     const val OFFLINE = "offline"
+    /** The code of the 401 a call gets on a phone whose account moved to another phone (see [parked]). */
+    const val MOVED = "moved"
     private const val CONNECT_MS = 10_000
     const val READ_MS = 15_000
     /** For POST /v1/edit: Sonnet or Opus with a validator retry can take this long. */
@@ -41,6 +45,15 @@ object Api {
     /** This app's account id on the current server, or null before the first call made one. */
     fun account(ctx: Context): String? = sp(ctx).takeIf { it.getString("for", null) == base(ctx) }?.getString("account", null)
 
+    /**
+     * The account of this phone moved to another phone (spec 11: the old phone "אינו מקליט לחשבון… ואינו מגבה"): the
+     * phone holds no key, and no call makes a new account by itself; each throws [Fail] 401 [MOVED]. The mark is set
+     * with the removal of the key (AccountData.release) and ends only by an act of the person: an account moved to
+     * this phone, "התחל חשבון חדש בטלפון הזה", or "מחק הכול". A new install has no mark, so its first call makes
+     * the account as before.
+     */
+    fun parked(ctx: Context): Boolean = !LostKeyRules.mayMake(sp(ctx).getString("parked", null), base(ctx))
+
     /** One account per phone: two calls that start together (the group, the presence, the walkie) must not both make
      * one, or the later answer replaces the account that the group knows. */
     @Synchronized
@@ -48,6 +61,7 @@ object Api {
         val p = sp(ctx)
         val b = base(ctx)
         if (p.getString("for", null) == b) p.getString("token", null)?.let { return it }
+        if (!LostKeyRules.mayMake(p.getString("parked", null), b)) throw Fail(401, MOVED)
         val r = send(ctx, "POST", "/v1/account", JSONObject().put("lang", "he").put("app", BuildConfig.VERSION_NAME), null)
         p.edit().putString("for", b).putString("account", r.getString("account")).putString("token", r.getString("token")).apply()
         return r.getString("token")
@@ -60,8 +74,35 @@ object Api {
             return send(ctx, method, path, body, used, readMs)
         } catch (f: Fail) {
             if (f.status != 401 || f.code != "no_account") throw f
+            // a key that a move ended is not a forgotten account: the phone must not get a new one by itself
+            lostKey(ctx, used, null)
             forget(ctx, used)
             return send(ctx, method, path, body, token(ctx), readMs)
+        }
+    }
+
+    /**
+     * The server does not know the key [used]. It is asked whether a move to another phone ended it
+     * (`GET /v1/move/state`, app.skiin.handover): if so the phone has left the account by now and the call fails
+     * with 401 [MOVED]. Without an answer nobody can tell, and the call fails ([orElse], or as without signal)
+     * rather than make an account beside the one that may have moved. Returns only when the key did not move;
+     * with [orElse] it never returns.
+     */
+    private fun lostKey(ctx: Context, used: String, orElse: Fail?) {
+        when (LostKeyRules.step(app.skiin.handover.MovedAway.ended(ctx, base(ctx), used))) {
+            LostKeyStep.MOVED -> throw Fail(401, MOVED)
+            LostKeyStep.NO_ANSWER -> throw orElse ?: Fail(0, OFFLINE)
+            LostKeyStep.NEW_ACCOUNT -> if (orElse != null) throw orElse
+        }
+    }
+
+    /** [block] with the key [used]; a 401 no_account of it is looked into ([lostKey]) before it goes on to the caller. */
+    private inline fun <T> keyed(ctx: Context, used: String, block: () -> T): T {
+        try {
+            return block()
+        } catch (f: Fail) {
+            if (f.status == 401 && f.code == "no_account") lostKey(ctx, used, f)
+            throw f
         }
     }
 
@@ -89,16 +130,22 @@ object Api {
 
     /** Raw bytes up (the walkie-talkie). */
     fun upload(ctx: Context, path: String, bytes: ByteArray, mime: String, headers: Map<String, String>): JSONObject {
-        val c = open(ctx, "POST", path, token(ctx))
+        val used = token(ctx)
+        val c = open(ctx, "POST", path, used)
         c.setRequestProperty("Content-Type", mime)
         for ((k, v) in headers) c.setRequestProperty(k, v)
         c.doOutput = true
-        return finish(c) { c.outputStream.use { it.write(bytes) } }
+        return keyed(ctx, used) { finish(c) { c.outputStream.use { it.write(bytes) } } }
     }
 
     /** Raw bytes down, with the answer's headers; null on 204. */
     fun download(ctx: Context, path: String): Pair<ByteArray, Map<String, String>>? {
-        val c = open(ctx, "GET", path, token(ctx))
+        val used = token(ctx)
+        return keyed(ctx, used) { download(ctx, path, used) }
+    }
+
+    private fun download(ctx: Context, path: String, used: String): Pair<ByteArray, Map<String, String>>? {
+        val c = open(ctx, "GET", path, used)
         try {
             val code = c.responseCode
             if (code == 204) return null
@@ -119,7 +166,14 @@ object Api {
     fun stream(
         ctx: Context, path: String, stop: () -> Boolean, opened: (close: () -> Unit) -> Unit = {}, onEvent: (String, JSONObject) -> Unit,
     ) {
-        val c = open(ctx, "GET", path, token(ctx), readMs = 50_000)   // the server pings every 20 s
+        val used = token(ctx)
+        keyed(ctx, used) { stream(ctx, path, used, stop, opened, onEvent) }
+    }
+
+    private fun stream(
+        ctx: Context, path: String, used: String, stop: () -> Boolean, opened: (close: () -> Unit) -> Unit, onEvent: (String, JSONObject) -> Unit,
+    ) {
+        val c = open(ctx, "GET", path, used, readMs = 50_000)   // the server pings every 20 s
         opened { c.disconnect() }                                      // a blocked read ends at once, not at the next ping
         try {
             val code = c.responseCode

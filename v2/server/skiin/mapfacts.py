@@ -130,6 +130,7 @@ CREATE TABLE IF NOT EXISTS map_queue(
   created INTEGER NOT NULL, updated INTEGER NOT NULL, decided INTEGER, ask_until TEXT, note TEXT, line TEXT,
   color TEXT, evidence TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS map_queue_site ON map_queue(site, kind, status);
+CREATE INDEX IF NOT EXISTS map_queue_site_updated ON map_queue(site, updated);
 CREATE TABLE IF NOT EXISTS map_locks(site TEXT NOT NULL, ref TEXT NOT NULL, until INTEGER NOT NULL,
   PRIMARY KEY(site, ref));
 CREATE TABLE IF NOT EXISTS mf_marks(k TEXT PRIMARY KEY, v TEXT NOT NULL);

@@ -5,24 +5,23 @@ import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.skiin.R
+import app.skiin.account.AccountData
 import app.skiin.core.handover.MoveCode
-import app.skiin.core.handover.MoveProblem
 import app.skiin.net.Api
-import app.skiin.transfer.PhoneDays
 import app.skiin.ui.AskDialog
 import app.skiin.ui.DialogText
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -44,26 +43,53 @@ object MoveLinks {
     fun code(intent: Intent?): String? = if (intent?.action == Intent.ACTION_VIEW) MoveCode.fromUri(intent.dataString) else null
 }
 
-/** The code the old phone shows now: kept while the app lives, so a turn of the screen or a way out and back shows the same one. */
+/**
+ * The code the old phone shows now, and how the last one ended: kept while the app lives, so a turn of the screen or
+ * a way out and back shows the same thing. Without [ended], a turn on "הקוד פג" asked for a new code by itself.
+ */
 private object LiveTicket {
     @Volatile
     var ticket: MoveTicket? = null
+
+    /** [MoveOut.Expired] or [MoveOut.Failed] of the last code; null while a code shows or before the first. */
+    @Volatile
+    var ended: MoveOut? = null
 }
 
-private fun problemOf(e: Throwable?): MoveProblem = (e as? Api.Fail)?.let { MoveProblem.of(it.status, it.code) } ?: MoveProblem.OTHER
+private fun movedAway(e: Throwable?): Boolean = e is Api.Fail && e.status == 401 && e.code == Api.MOVED
 
 /**
- * "העברה לטלפון חדש" with the server behind it. A code is asked for when the screen opens (unless one still shows)
- * and on "קוד חדש". While it shows, the server is asked every few seconds whether the account was taken with it.
+ * "העברה לטלפון חדש" with the server behind it. A code is asked for when the screen is opened (unless one still
+ * shows) and on "קוד חדש", never because the screen was built again. While it shows, the server is asked every few
+ * seconds whether the account was taken with it. A phone whose account already moved shows that, and asks for nothing.
  */
 @Composable
 fun MoveOutRoute(onBack: () -> Unit) {
     val ctx = LocalContext.current.applicationContext
     var state by remember { mutableStateOf<MoveOut>(MoveOut.Loading) }
+    // counts the taps on "קוד חדש" on this build of the screen only: after a turn it is 0 and nothing is asked for
     var ask by remember { mutableStateOf(0) }
+    // false on the first build of a visit, true after a turn of the screen
+    var entered by rememberSaveable { mutableStateOf(false) }
     val qr = remember { MoveLinks.opens(ctx) }
     BackHandler(onBack = onBack)
+    // "החשבון עבר לטלפון אחר" is said by this screen itself: no notice is kept for the shell meanwhile
+    DisposableEffect(Unit) {
+        MovedAway.saying.incrementAndGet()
+        onDispose { MovedAway.saying.decrementAndGet() }
+    }
     LaunchedEffect(ask) {
+        if (!entered || ask > 0) LiveTicket.ended = null
+        entered = true
+        if (withContext(Dispatchers.IO) { AccountData.parked(ctx) }) {
+            LiveTicket.ticket = null
+            state = MoveOut.Moved
+            return@LaunchedEffect
+        }
+        LiveTicket.ended?.let {
+            state = it
+            return@LaunchedEffect
+        }
         val shown = LiveTicket.ticket?.takeIf { ask == 0 && it.leftMs() > 0 }
         val t: MoveTicket
         if (shown != null) {
@@ -72,7 +98,9 @@ fun MoveOutRoute(onBack: () -> Unit) {
             state = MoveOut.Loading
             val r = withContext(Dispatchers.IO) { runCatching { MoveNet.newCode(ctx) } }
             t = r.getOrNull() ?: run {
-                state = MoveOut.Failed(problemOf(r.exceptionOrNull()))
+                val e = r.exceptionOrNull()
+                // the account was taken with the code that showed until now: said, and no account is made to get a code for
+                state = if (movedAway(e)) MoveOut.Moved else MoveOut.Failed(problemOf(e)).also { LiveTicket.ended = it }
                 return@LaunchedEffect
             }
             LiveTicket.ticket = t
@@ -81,7 +109,8 @@ fun MoveOutRoute(onBack: () -> Unit) {
         val watcher = launch {
             while (isActive && !gone) {
                 delay(POLL_MS)
-                if (withContext(Dispatchers.IO) { MovedAway.check(ctx) }) gone = true
+                // the watched key, or any call of the app that learned it meanwhile
+                if (withContext(Dispatchers.IO) { MovedAway.check(ctx) || AccountData.parked(ctx) }) gone = true
             }
         }
         while (!gone) {
@@ -92,13 +121,14 @@ fun MoveOutRoute(onBack: () -> Unit) {
         }
         watcher.cancel()
         // taken in its last seconds: asked once more before "הקוד פג"
-        if (!gone) gone = withContext(Dispatchers.IO) { MovedAway.check(ctx) }
+        if (!gone) gone = withContext(Dispatchers.IO) { MovedAway.check(ctx) || AccountData.parked(ctx) }
         LiveTicket.ticket = null
         if (gone) {
             // said here, on the screen: the notice of the next start is not needed any more
             MovedAway.seen(ctx)
             state = MoveOut.Moved
         } else {
+            LiveTicket.ended = MoveOut.Expired
             state = MoveOut.Expired
         }
     }
@@ -106,81 +136,53 @@ fun MoveOutRoute(onBack: () -> Unit) {
 }
 
 /**
- * "העברה מטלפון ישן" with the server behind it. [code]: digits that came with the link of the QR; the account they
- * are of is then asked for at once. [onRestore] opens "שחזור מגיבוי" after the move; null when the caller cannot.
- * [onBack] also closes the screen after the move.
+ * "העברה מטלפון ישן" with the server behind it. Where the flow stands is kept by [MoveInFlow], not here, so the
+ * screen built again (the phone turned) shows the same step and asks the server nothing. [code]: digits that came
+ * with the link of the QR; the account they are of is asked for once, when the screen is opened. [onRestore] opens
+ * "שחזור מגיבוי" after the move; null when the caller cannot. [onBack] also closes the screen after the move.
  */
 @Composable
 fun MoveInRoute(onBack: () -> Unit, onRestore: (() -> Unit)? = null, code: String? = null) {
     val ctx = LocalContext.current.applicationContext
-    val scope = rememberCoroutineScope()
-    var typed by rememberSaveable { mutableStateOf(MoveCode.typed(code.orEmpty())) }
-    var step by remember { mutableStateOf<MoveInStep>(MoveInStep.Type()) }
-
-    val find: () -> Unit = find@{
-        val now = step
-        if (now !is MoveInStep.Type || now.busy) return@find
-        val c = MoveCode.clean(typed)
-        if (c == null) {
-            step = MoveInStep.Type(problem = MoveProblem.BAD_CODE)
-            return@find
-        }
-        step = MoveInStep.Type(busy = true)
-        scope.launch {
-            val r = withContext(Dispatchers.IO) { runCatching { MoveNet.find(ctx, c) } }
-            val found = r.getOrNull()
-            step = if (found == null) {
-                MoveInStep.Type(problem = problemOf(r.exceptionOrNull()))
-            } else {
-                // spec 11: "בטלפון הזה יש N ימי גלישה. הם יתווספו לחשבון שעובר"
-                val own = withContext(Dispatchers.IO) { runCatching { PhoneDays(ctx).ski().size }.getOrDefault(0) }
-                MoveInStep.Found(found.name, found.days, own)
-            }
-        }
-    }
-    val take: () -> Unit = take@{
-        val now = step
-        val c = MoveCode.clean(typed)
-        if (now !is MoveInStep.Found || now.busy || c == null) return@take
-        step = now.copy(busy = true)
-        scope.launch {
-            // not cancellable: once the server gave the account to this phone, the phone must finish taking it
-            val r = withContext(NonCancellable + Dispatchers.IO) { runCatching { MoveIn.take(ctx, c, now.days) } }
-            step = if (r.isSuccess) MoveInStep.Done(now.days) else MoveInStep.Type(problem = problemOf(r.exceptionOrNull()))
-        }
-    }
-    // the system back: from the confirmation to the code; nothing while the server is asked or the account moves
-    BackHandler {
-        when (val now = step) {
-            is MoveInStep.Found -> if (!now.busy) step = MoveInStep.Type()
-            is MoveInStep.Type -> if (!now.busy) onBack()
-            is MoveInStep.Done -> onBack()
-        }
-    }
+    val step by MoveInFlow.step.collectAsStateWithLifecycle()
+    val typed by MoveInFlow.typed.collectAsStateWithLifecycle()
+    // false on the first build of a visit, true after a turn of the screen
+    var entered by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(Unit) {
-        // opened from the QR: the code is whole already
-        if (code != null && MoveCode.clean(typed) != null) find()
+        if (!entered) {
+            entered = true
+            MoveInFlow.enter(ctx, code)
+        }
     }
+    val close: () -> Unit = {
+        MoveInFlow.leave()
+        onBack()
+    }
+    // back: from the confirmation to the code; nothing while the server is asked or the account moves
+    val back: () -> Unit = {
+        when (val now = step) {
+            is MoveInStep.Found -> MoveInFlow.cancel()
+            is MoveInStep.Type -> if (!now.busy) close()
+            is MoveInStep.Done -> close()
+            MoveInStep.Resuming -> Unit
+        }
+    }
+    BackHandler(onBack = back)
     MoveInScreen(
         step, typed,
         MoveInActions(
-            back = {
-                when (val now = step) {
-                    is MoveInStep.Found -> if (!now.busy) step = MoveInStep.Type()
-                    is MoveInStep.Type -> if (!now.busy) onBack()
-                    is MoveInStep.Done -> onBack()
+            back = back,
+            code = { MoveInFlow.type(it) },
+            find = { MoveInFlow.find(ctx) },
+            take = { MoveInFlow.take(ctx) },
+            cancel = { MoveInFlow.cancel() },
+            restore = onRestore?.let { go ->
+                {
+                    MoveInFlow.leave()
+                    go()
                 }
             },
-            code = {
-                typed = it
-                // a problem said about the digits before is not about these
-                (step as? MoveInStep.Type)?.let { s -> if (!s.busy && s.problem != null) step = MoveInStep.Type() }
-            },
-            find = find,
-            take = take,
-            cancel = { step = MoveInStep.Type() },
-            restore = onRestore,
-            close = onBack,
+            close = close,
         ),
     )
 }
@@ -194,24 +196,39 @@ fun MovedNoticeDialog(onClose: () -> Unit) {
 }
 
 /**
- * For the shell of the app (spec 11: "בפתיחה הבאה מוצגת הודעה 'החשבון עבר לטלפון אחר'"): when this phone showed a
- * transfer code, the server is asked once whether the account was taken with it, and the notice shows until closed.
- * Costs nothing on a phone that never showed a code.
+ * For the shell of the app. On the old phone (spec 11: "בפתיחה הבאה מוצגת הודעה 'החשבון עבר לטלפון אחר'"): the notice
+ * shows until closed, at the start and also the moment a call learns that the account moved. On the new phone: a move
+ * whose answer was lost and that the start of the app finished says "החשבון עבר לטלפון הזה". The asking itself is
+ * [MoveStart.run], which the shell runs before anything else talks to the server. Costs nothing on a phone that
+ * never showed or typed a code.
  */
 @Composable
 fun MovedNotice() {
     val ctx = LocalContext.current.applicationContext
-    var show by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) {
-        show = withContext(Dispatchers.IO) {
-            if (MovedAway.watching(ctx)) runCatching { MovedAway.check(ctx) }
-            MovedAway.notice(ctx)
-        }
+    val tick by MovedAway.changes.collectAsStateWithLifecycle()
+    var away by remember { mutableStateOf(false) }
+    var here by remember { mutableStateOf(false) }
+    LaunchedEffect(tick) {
+        val (a, h) = withContext(Dispatchers.IO) { MovedAway.notice(ctx) to MoveIn.notice(ctx) }
+        away = a
+        here = h
     }
-    if (show) {
+    if (away) {
         MovedNoticeDialog {
             MovedAway.seen(ctx)
-            show = false
+            away = false
+        }
+    } else if (here) {
+        val close: () -> Unit = {
+            MoveIn.seen(ctx)
+            here = false
+        }
+        AskDialog(
+            title = stringResource(R.string.mv_done_title), confirm = stringResource(R.string.mv_ok), onConfirm = close,
+            dismiss = null, onDismiss = close,
+        ) {
+            DialogText(stringResource(R.string.mv_done_text))
+            DialogText(stringResource(R.string.mv_done_restore_hint), dim = true)
         }
     }
 }

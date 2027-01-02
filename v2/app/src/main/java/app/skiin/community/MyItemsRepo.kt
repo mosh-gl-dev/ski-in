@@ -29,14 +29,15 @@ enum class WithdrawResult { DONE, OFFLINE, FAILED }
  * copies (CommunityRepo) leaves it alone.
  */
 object MyItemsRepo {
-    private fun file(ctx: Context) = File(File(ctx.applicationContext.filesDir, "community").also { it.mkdirs() }, "mine.list")
+    private fun file(ctx: Context) = File(File(ctx.applicationContext.filesDir, "community"), "mine.list")
 
     /** The copy kept and its time, or null. Blocking. */
     fun kept(ctx: Context): Pair<List<MyItem>, Long>? = runCatching {
+        // the copy names its account: after a move to another phone or a new account the old list is nobody's
+        val account = Api.account(ctx) ?: return null
         val f = file(ctx).takeIf { it.isFile } ?: return null
-        val text = f.readText()
-        val at = text.substringBefore('\n').toLong()
-        MyItemsJson.items(text.substringAfter('\n')) to at
+        val (at, body) = MyProposalsCopy.read(f.readText(), account) ?: return null
+        MyItemsJson.items(body) to at
     }.getOrNull()
 
     /** What can be shown at once, before the server answers: the copy kept with the queue, or nothing yet. Blocking. */
@@ -56,10 +57,14 @@ object MyItemsRepo {
             if (copy != null) MyItemsState(MyItemsRules.list(copy.first, queued), false, problem, nowMs - copy.second)
             else MyItemsState(queued, false, problem, null)
         if (Api.base(ctx).isEmpty()) return fallback(LoadProblem.OFFLINE)
+        val account = Api.account(ctx)
         return try {
             val body = Api.call(ctx, "GET", "/v1/me/items").toString()
             val items = MyItemsJson.items(body)
-            runCatching { file(ctx).writeText("$nowMs\n$body") }
+            // not when the account changed or went while the call was on its way ("מחק הכול", a move)
+            if (account != null && Api.account(ctx) == account) runCatching {
+                file(ctx).apply { parentFile?.mkdirs() }.writeText(MyProposalsCopy.write(nowMs, account, body))
+            }
             MyItemsState(MyItemsRules.list(items, queued), false, null, null)
         } catch (f: Api.Fail) {
             fallback(if (f.status == 0) LoadProblem.OFFLINE else LoadProblem.ERROR)

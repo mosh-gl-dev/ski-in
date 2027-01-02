@@ -14,7 +14,7 @@ import app.skiin.R
 import app.skiin.handover.MoveInRoute
 import app.skiin.handover.MoveOutRoute
 import app.skiin.handover.MovedAway
-import app.skiin.handover.MovedNoticeDialog
+import app.skiin.net.Api
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
@@ -25,6 +25,10 @@ import kotlinx.coroutines.withContext
  * מטלפון ישן" (app.skiin.handover) open inside this screen and close back to it; "אמצעי שחזור" (a phone number and an
  * SMS) is not built and goes to [onSoon]. [onRestore] opens "שחזור מגיבוי" after an account moved to this phone; null
  * when the caller has no way there, and then the screen says where the row is.
+ *
+ * On a phone whose account moved to another phone the server is not asked about the account at all (a call would
+ * have to make a new one): the screen says "החשבון עבר לטלפון אחר" and offers "התחל חשבון חדש בטלפון הזה". The
+ * notice itself is the shell's (handover.MovedNotice).
  */
 @Composable
 fun AccountRoute(
@@ -36,19 +40,25 @@ fun AccountRoute(
     var tick by remember { mutableStateOf(0) }
     // which of the two transfer screens is open over this one: SUB_NONE, SUB_TO_NEW or SUB_FROM_OLD
     var sub by rememberSaveable { mutableStateOf(SUB_NONE) }
-    var movedAway by remember { mutableStateOf(false) }
     LaunchedEffect(tick) {
         facts = withContext(Dispatchers.IO) {
-            // a phone whose account moved to another one learns it here, before a call makes it a new account
+            // a phone that showed a transfer code learns here whether the account was taken with it
             runCatching { MovedAway.check(ctx) }
-            try {
-                val i = AccountData.info(ctx)
-                facts.copy(loaded = true, offline = false, name = i.name, backupDays = i.backupDays)
-            } catch (_: Exception) {
-                facts.copy(loaded = false, offline = true)
+            val gone = facts.copy(loaded = false, offline = false, moved = true, name = null, backupDays = 0, stored = null)
+            if (AccountData.parked(ctx)) {
+                gone
+            } else {
+                try {
+                    val i = AccountData.info(ctx)
+                    facts.copy(loaded = true, offline = false, moved = false, name = i.name, backupDays = i.backupDays)
+                } catch (f: Api.Fail) {
+                    // this very call learned that the account moved: it made no new one
+                    if (f.status == 401 && f.code == Api.MOVED) gone else facts.copy(loaded = false, offline = true, moved = false)
+                } catch (_: Exception) {
+                    facts.copy(loaded = false, offline = true, moved = false)
+                }
             }
         }
-        movedAway = MovedAway.notice(ctx)
     }
     when (sub) {
         SUB_TO_NEW -> {
@@ -75,12 +85,6 @@ fun AccountRoute(
             return
         }
     }
-    if (movedAway) {
-        MovedNoticeDialog {
-            MovedAway.seen(ctx)
-            movedAway = false
-        }
-    }
     AccountScreen(
         facts,
         AccountActions(
@@ -103,6 +107,13 @@ fun AccountRoute(
                 }
             },
             deleteAccount = onDelete,
+            startNew = {
+                scope.launch {
+                    // the person's own word: the next call makes a new, empty account for this phone
+                    withContext(Dispatchers.IO) { runCatching { AccountData.startNew(ctx) } }
+                    tick++
+                }
+            },
         ),
     )
 }

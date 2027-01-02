@@ -69,6 +69,12 @@ object MyProposalsRules {
     fun due(lastMs: Long, nowMs: Long, seen: Set<String>, waiting: Set<String>): Boolean =
         lastMs <= 0L || nowMs < lastMs || nowMs - lastMs >= REFRESH_MS || !seen.containsAll(waiting)
 
+    /**
+     * Is an answer that was asked for [asked] still the phone's: [now] is the phone's account when it came (null when
+     * the account was deleted or moved away meanwhile). Only then it is kept and shown.
+     */
+    fun mine(asked: String, now: String?): Boolean = asked.isNotEmpty() && asked == now
+
     /** Is the dashed mark of [p] over: the server decided all of it (approved, rejected, or some of each). */
     fun decided(p: MyProposal): Boolean = p.state != MyProposalState.REVIEW
 
@@ -108,6 +114,30 @@ object MyProposalsRules {
         }
         while (p < proposals.size) out.add(MyRow.Proposal(proposals[p++]))
         return out
+    }
+}
+
+/**
+ * The copy of the server's answer that the phone keeps (`community/mine.proposals`): a first line with the time the
+ * answer came and the account it belongs to ("<ms> <account>"), then the server's body. The account is there so that
+ * another account on the same phone (after a move, or a new one) is never shown this one's proposals.
+ */
+object MyProposalsCopy {
+    fun write(atMs: Long, account: String, body: String): String = "$atMs $account\n$body"
+
+    /**
+     * The time and the body of the copy [text] when it is [account]'s; null for another account's copy, for a copy
+     * without an account in its first line (nobody knows whose it is) and for anything else.
+     */
+    fun read(text: String, account: String): Pair<Long, String>? {
+        val nl = text.indexOf('\n')
+        if (nl < 0 || account.isEmpty()) return null
+        val head = text.substring(0, nl).trimEnd('\r')
+        val sp = head.indexOf(' ')
+        if (sp <= 0) return null
+        val at = head.substring(0, sp).toLongOrNull() ?: return null
+        if (head.substring(sp + 1) != account) return null
+        return at to text.substring(nl + 1)
     }
 }
 

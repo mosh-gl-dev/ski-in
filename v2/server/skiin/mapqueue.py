@@ -87,6 +87,9 @@ STATE_HE = {'open': 'פתוח', 'closed_today': 'סגור היום', 'closed': '
 MY_PROPOSALS_DAYS = 90           # GET /v1/me/proposals: the proposer's own list goes this far back
 MY_PROPOSALS_MAX = 200           # and holds this many at most (the newest)
 HE_UNDONE = 'השינוי בוטל אחרי הפרסום'   # the proposer's reason when a published change was undone
+HE_GONE = 'האובייקט כבר לא במפה'          # ... when the object of the proposal left the published map
+MY_REMOVALS = ('remove_run', 'remove_lift', 'remove')
+MY_DONE = ('published', 'rejected', 'offpiste')   # the decided statuses of a queue item, as the proposer reads them
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS queue_extra(
@@ -733,46 +736,239 @@ class MapQueue:
     def my_proposals(self, aid):
         """GET /v1/me/proposals: what happened to the caller's proposals of the last 90 days, newest first.
 
-        The truth is the queue items that name the proposal in their evidence (one item per change, so a proposal of
-        two changes has two): any item still open (waiting, ready, approved, unresolved) -> `review`; all published
-        -> `approved`; all rejected (or undone, or "גלישת שטח") -> `rejected`; both -> `partial`. `approved` of the
-        queue is still `review` here: the change is on the map only after the night's publish. A proposal no item
-        names is `review`, unless its own row was decided (by hand, or by an older server). Nothing of the admin or
-        of the other proposers leaves: only the reason, in the words of REASONS."""
+        The answer is made per change of the proposal (its stored batch read again: `_changes`, the colour changes of
+        part 1, and the changes the scan drops), never per item alone, so a proposal is final only when every change
+        of it is decided. For each change, the first that holds:
+
+        1. a queue item of that change names the proposal in its evidence: open (waiting, ready, approved,
+           unresolved) -> in review; published -> approved; rejected, undone or "גלישת שטח" -> rejected. `approved`
+           of the queue is still review here: the change is on the map only after the night's publish;
+        2. the map has the value already (a `set` of what is there, a removal of what is gone): approved, at the time
+           of the published item of that change if there is one, else at the proposal's own time;
+        3. the object left the published map: rejected with HE_GONE, at the time of the published removal if it
+           came after the proposal, else at the proposal's own time;
+        4. an open item of the same change exists (the next scan names the proposal; a colour item names only the
+           first proposal of each account): in review;
+        5. an item of the same change was decided after the proposal was made and never named it (the proposal came
+           in between two scans, or it is a later colour proposal): that item's decision;
+        6. the lock rule holds it (the latest decision on the same change was a rejection before the proposal, less
+           than 90 days ago, and the lock outlives the 30 days the proposal counts): rejected with that reason. Six
+           accounts can still bring it back ("returns"): then an item names it and it is in review again;
+        7. else in review (no item yet: fewer than 3 accounts, or not grouped yet).
+
+        All approved -> `approved`; all rejected -> `rejected`; both -> `partial`; any in review -> `review`. A
+        proposal no item names whose own row was decided (by hand, or by an older server) is read from the row.
+        Nothing of the admin or of the other proposers leaves: only the reason, in the words of REASONS.
+
+        The rows are read under the rules' lock (one indexed read of the caller's proposals, and per site the items
+        touched since 90 days before the caller's oldest proposal there); the JSON and the matching are done after
+        the lock is released."""
+        now = self.now()
         with self.mf.lock:
-            now = self.now()
             rows = self.st.proposals_of(aid, now - MY_PROPOSALS_DAYS * DAY_MS, MY_PROPOSALS_MAX)
-            items = {r[0]: [] for r in rows}
-            for site in sorted({r[1] for r in rows}):
-                for status, decided, ev, reason in self.st.q(
-                        'SELECT q.status, q.decided, q.evidence, x.reason FROM map_queue q LEFT JOIN queue_extra x '
-                        "ON x.item=q.id WHERE q.site=? AND q.evidence LIKE '%\"proposals\"%'", site):
+            oldest = {}
+            for r in rows:
+                oldest[r[1]] = min(oldest.get(r[1], r[3]), r[3])
+            raw, maps = {}, {}
+            for site, t0 in oldest.items():
+                cut = t0 - LOCK_DAYS * DAY_MS
+                raw[site] = self.st.q(
+                    'SELECT q.id, q.kind, q.ref, q.status, q.decided, q.created, q.color, q.evidence, x.ckey, '
+                    'x.reason FROM map_queue q LEFT JOIN queue_extra x ON x.item=q.id WHERE q.site=? AND '
+                    '(q.updated>=? OR q.created>=? OR q.decided>=?)', site, cut, cut, cut)
+                maps[site] = self._my_map(site)
+            own_t = {}
+            for r in rows:
+                if r[4] in ('published', 'rejected'):
+                    d = self.st.one('SELECT t FROM prop_decisions WHERE proposal=?', r[0])
+                    own_t[r[0]] = d[0] if d else None
+        mine = {r[0] for r in rows}
+        items = {}
+        for site, rs in raw.items():
+            items[site] = []
+            for iid, kind, ref, status, decided, created, colour, ev, ckey, reason in rs:
+                pids = ()
+                if ev and '"proposals"' in ev:
                     try:
-                        pids = json.loads(ev).get('proposals') or []
+                        pids = [p for p in json.loads(ev).get('proposals') or [] if isinstance(p, str) and p in mine]
                     except (ValueError, AttributeError):
-                        continue
-                    for pid in pids:
-                        if isinstance(pid, str) and pid in items:
-                            items[pid].append((status, decided, reason))
-            out = []
-            for pid, site, say, t, own in rows:
-                its = items[pid]
-                status, decided, reason = 'review', None, None
-                if not its:
-                    if own in ('published', 'rejected'):
-                        status = 'approved' if own == 'published' else 'rejected'
-                        d = self.st.one('SELECT t FROM prop_decisions WHERE proposal=?', pid)
-                        decided = d[0] if d else None
-                elif all(i[0] in ('published', 'rejected', 'offpiste') for i in its):
-                    pub = [i for i in its if i[0] == 'published']
-                    rej = sorted((i for i in its if i[0] != 'published'), key=lambda i: i[1] or 0)
-                    status = 'partial' if pub and rej else 'approved' if pub else 'rejected'
-                    decided = max((i[1] for i in its if i[1]), default=None)
-                    if rej:
-                        reason = reason_he(rej[-1][2], rej[-1][0])
-                out.append({'id': pid, 'site': site, 'say': say, 'created': t, 'status': status, 'decided': decided,
-                            'reason': reason})
-            return {'proposals': out}
+                        pids = ()
+                try:
+                    ckey = json.loads(ckey) if ckey else None
+                except ValueError:
+                    ckey = None
+                items[site].append({'id': iid, 'kind': kind, 'ref': ref, 'status': status, 'decided': decided,
+                                    'created': created, 'color': colour, 'pids': pids,
+                                    'ckey': ckey if isinstance(ckey, dict) else None, 'reason': reason})
+        out = []
+        for pid, site, say, t, own, batch in rows:
+            status, decided, reason = self._my_status(pid, t, own, own_t.get(pid), batch, items[site], maps[site], now)
+            out.append({'id': pid, 'site': site, 'say': say, 'created': t, 'status': status, 'decided': decided,
+                        'reason': reason})
+        return {'proposals': out}
+
+    def _my_map(self, site):
+        """(doc, heights, ops, geo) of the published map of a site, or None when the site has no map to read the
+        changes of a proposal against."""
+        try:
+            _, doc = self.v.current(site)
+            if doc is None:
+                return None
+            return doc, self.v.heights(site), self.v.ops(), self.mf.geo(site)
+        except Exception:                                     # noqa: BLE001 - no tools, no map: items alone decide
+            return None
+
+    def _my_changes(self, site, batch, doc, H, ops, geo):
+        """Every change of one stored proposal batch as [(state, change)]: 'open' for the changes the scan groups
+        (`_changes`) and for a colour the map does not have; 'on_map' for what `_changes` drops because the map has
+        it already; 'gone' (the change is the ref alone) for an op on an object that left the published map. A colour change is
+        {'kind': 'color', 'ref', 'norm': the colour}."""
+        out = [('open', ch) for ch in self._changes(site, batch, doc, H, ops)]
+        try:
+            b = json.loads(batch)
+        except ValueError:
+            return out
+        if not isinstance(b, dict):
+            return out
+        objs = doc.get('objects') or {}
+        opl, resl = b.get('ops') or [], b.get('res') or []
+        for i, raw in enumerate(opl):                         # the same reading as _changes, for what it skips
+            if not isinstance(raw, dict):
+                continue
+            try:
+                op = ops.norm_op(raw)
+            except Exception:                                 # noqa: BLE001 - a broken stored op is skipped
+                continue
+            r = resl[i] if i < len(resl) and isinstance(resl[i], dict) else {}
+            name = op.get('op')
+            oid = r.get('id') or op.get('id')
+            if isinstance(oid, str) and oid not in objs and oid.lower() in objs:
+                oid = oid.lower()
+            o = objs.get(oid) if isinstance(oid, str) else None
+            if o is None:
+                continue
+            okind = o.get('kind')
+            ref = sitegeo.doc_ref(okind, oid) if okind in ('run', 'seg', 'lift') else oid
+            if o.get('deleted') and name != 'restore':
+                if name == 'delete':                          # what was proposed is what the map shows
+                    kind = 'remove_run' if okind in ('run', 'seg') else 'remove_lift' if okind == 'lift' else 'remove'
+                    out.append(('on_map', self._ch(kind, ref, '', '', None, None, 'large', None, None)))
+                elif name in ('set', 'move', 'nudge', 'reshape_lift'):
+                    out.append(('gone', {'ref': ref}))
+                continue
+            if name != 'set':
+                continue
+            props = ops.norm_props(op.get('props')) or {}
+            if not isinstance(props, dict):
+                continue
+            for k, v in sorted(props.items()):
+                if k == 'grade':
+                    continue                                  # below, the way part 1 reads it
+                now_v = o.get(k, (o.get('props') or {}).get(k))
+                if not (v == now_v or isinstance(v, str) and isinstance(now_v, str) and v.strip() == now_v.strip()):
+                    continue
+                if k in ('name', 'he', 'ref'):
+                    kind, norm = 'name', norm_name(v)
+                elif k == 'state':
+                    kind, norm = 'state', str(v).lower()
+                else:
+                    kind, norm = 'props', _js(v).lower()
+                if norm:
+                    out.append(('on_map', self._ch(kind, ref, k, norm, None, v, None, None, None)))
+        if geo is not None:
+            for ref, colour in mapfacts._colour_changes(batch, geo):
+                o = objs.get(doc_id(ref))
+                if o is None or o.get('deleted'):
+                    continue                                  # counted as 'gone' above
+                cur = str((o.get('props') or {}).get('grade', o.get('grade')) or '').lower()
+                out.append(('on_map' if cur == colour else 'open',
+                            self._ch('color', ref, '', colour, None, colour, 'large', None, None)))
+        return out
+
+    def _covers(self, it, ch):
+        """True when the queue item is an item of this change (the scan's own matching; a colour item by its run
+        and colour)."""
+        if ch['kind'] == 'color' or it['kind'] == 'color':
+            return it['kind'] == ch['kind'] and it['ref'] == ch['ref'] and it['color'] == ch['norm']
+        if it['ckey'] is not None:
+            try:
+                return self.same(it['ckey'], ch)
+            except (KeyError, TypeError):
+                return False
+        return it['kind'] in ('remove_run', 'remove_lift') and it['kind'] == ch['kind'] and it['ref'] == ch['ref']
+
+    @staticmethod
+    def _my_verdict(it, t=None):
+        """(status, decided, reason) of one change from the item that decided it; `t` replaces the item's time (the
+        lock rule: the proposal was put aside when it was made)."""
+        if it['status'] == 'published':
+            return 'published', it['decided'], None
+        return 'rejected', it['decided'] if t is None else t, reason_he(it['reason'], it['status'])
+
+    def _my_status(self, pid, t, own, own_t, batch, items, mp, now):
+        """(status, decided, reason) of one proposal of the caller: see my_proposals."""
+        named = [it for it in items if pid in it['pids']]
+        if not named and own in ('published', 'rejected'):
+            return 'approved' if own == 'published' else 'rejected', own_t, None
+        changes = self._my_changes(None, batch, *mp) if mp is not None else []
+        used, gone, verdicts = set(), {}, []
+        for state, ch in changes:
+            if state == 'gone':
+                # at the removal that was published after the proposal, else at the proposal's own time
+                gone[ch['ref']] = max((it['decided'] for it in items if it['ref'] == ch['ref']
+                                       and it['kind'] in MY_REMOVALS and it['status'] == 'published'
+                                       and (it['decided'] or 0) >= t), default=t)
+                continue
+            match = [it for it in items if self._covers(it, ch)]
+            mine = [it for it in match if pid in it['pids']]
+            if mine:                                              # 1
+                used.update(it['id'] for it in mine)
+                if any(it['status'] not in MY_DONE for it in mine):
+                    verdicts.append(('review', None, None))
+                else:
+                    verdicts.append(self._my_verdict(max(mine, key=lambda it: it['decided'] or 0)))
+                continue
+            colour = ch['kind'] == 'color'
+            # a colour item holds the proposals of the 30 days before it was made; other items name every proposal
+            # the scan still reads, so nothing older is left unnamed
+            near = [it for it in match if not colour or it['created'] - PROPOSAL_DAYS * DAY_MS < t]
+            after = sorted((it for it in near if it['status'] in MY_DONE and (it['decided'] or 0) >= t),
+                           key=lambda it: it['decided'])
+            if state == 'on_map':                                 # 2
+                pub = [it for it in after if it['status'] == 'published']
+                verdicts.append(('published', pub[0]['decided'] if pub else t, None))
+            elif any(it['status'] not in MY_DONE for it in near):  # 4
+                verdicts.append(('review', None, None))
+            elif after:                                           # 5
+                verdicts.append(self._my_verdict(after[0]))
+            else:                                                 # 6, 7
+                before = [it for it in match if it['status'] in MY_DONE and it['decided']]
+                last = max(before, key=lambda it: it['decided'], default=None)
+                if (last is not None and last['status'] != 'published'
+                        and now - last['decided'] < LOCK_DAYS * DAY_MS
+                        and t + PROPOSAL_DAYS * DAY_MS <= last['decided'] + LOCK_DAYS * DAY_MS):
+                    verdicts.append(self._my_verdict(last, t))
+                else:
+                    verdicts.append(('review', None, None))
+        # an item that names the proposal and matched no change read today (the map moved on) is a change of its
+        # own. An open one on an object that is gone will never be published: 3
+        rest = [it for it in named if it['id'] not in used]
+        for it in rest:
+            if it['status'] in MY_DONE:
+                verdicts.append(self._my_verdict(it))
+            elif it['ref'] in gone:
+                verdicts.append(('rejected', gone[it['ref']], HE_GONE))
+            else:
+                verdicts.append(('review', None, None))
+        for ref, when in gone.items():                            # 3, with no item at all
+            if not any(it['ref'] == ref for it in rest):
+                verdicts.append(('rejected', when, HE_GONE))
+        if not verdicts or any(v[0] == 'review' for v in verdicts):
+            return 'review', None, None
+        pub = [v for v in verdicts if v[0] == 'published']
+        rej = sorted((v for v in verdicts if v[0] != 'published'), key=lambda v: v[1] or 0)
+        return ('partial' if pub and rej else 'approved' if pub else 'rejected',
+                max((v[1] for v in verdicts if v[1]), default=None), rej[-1][2] if rej else None)
 
     # ------------------------------------------------------------------ the admin's decisions
 

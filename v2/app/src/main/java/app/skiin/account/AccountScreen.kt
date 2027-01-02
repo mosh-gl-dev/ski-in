@@ -46,6 +46,8 @@ data class AccountFacts(
     val backupDays: Int = 0,
     /** "מה שמור עליי בשרת", once asked for. */
     val stored: Stored? = null,
+    /** The account moved to another phone and no new one was started here: nothing is asked of the server. */
+    val moved: Boolean = false,
 )
 
 /** What "החשבון שלי" can ask the route to do. */
@@ -61,6 +63,8 @@ class AccountActions(
     val fromOld: () -> Unit = {},
     val deleteBackup: () -> Unit = {},
     val deleteAccount: () -> Unit = {},
+    /** "התחל חשבון חדש בטלפון הזה", on a phone whose account moved to another phone. */
+    val startNew: () -> Unit = {},
 )
 
 /**
@@ -70,11 +74,21 @@ class AccountActions(
 @Composable
 fun AccountScreen(f: AccountFacts, act: AccountActions) {
     var askBackup by rememberSaveable { mutableStateOf(false) }
+    var askNew by rememberSaveable { mutableStateOf(false) }
     val offline = stringResource(R.string.acc_offline)
+    // without an account of this phone there is nothing on the server to show, recover or move out
+    val server = !f.offline && !f.moved
     Page(gap = 20.dp) {
         TopBar(stringResource(R.string.set_account), act.back)
         Txt(stringResource(R.string.acc_intro), 14.5f, Modifier.padding(horizontal = 4.dp), color = Ink.Dim, line = 21f)
         if (f.offline) Txt(offline, 13f, Modifier.padding(horizontal = 4.dp), color = Ink.Warn, weight = 700)
+        if (f.moved) {
+            Card(Modifier.fillMaxWidth(), pad = PaddingValues(16.dp), gap = 8.dp, line = Ink.Warn) {
+                Txt(stringResource(R.string.mv_moved_title), 17f, weight = 800, line = 24f)
+                Txt(stringResource(R.string.mv_parked_text), 14.5f, color = Ink.Dim, line = 21f)
+                TextLink(stringResource(R.string.mv_start_new), onClick = { askNew = true })
+            }
+        }
 
         RowGroup(stringResource(R.string.set_account)) {
             LinkRow(
@@ -83,18 +97,18 @@ fun AccountScreen(f: AccountFacts, act: AccountActions) {
                     !f.loaded -> null
                     else -> f.name ?: stringResource(R.string.acc_name_none)
                 },
-                sub = if (!f.loaded && !f.offline) stringResource(R.string.acc_loading) else null,
+                sub = if (!f.loaded && server) stringResource(R.string.acc_loading) else null,
             )
             RowLine()
             LinkRow(stringResource(R.string.more_avatar), act.avatar)
             RowLine()
-            LinkRow(stringResource(R.string.acc_stored), act.stored, enabled = !f.offline)
+            LinkRow(stringResource(R.string.acc_stored), act.stored, enabled = server)
         }
 
         RowGroup(stringResource(R.string.acc_recovery)) {
-            LinkRow(stringResource(R.string.acc_recovery), act.recovery, sub = stringResource(R.string.acc_recovery_none), enabled = !f.offline)
+            LinkRow(stringResource(R.string.acc_recovery), act.recovery, sub = stringResource(R.string.acc_recovery_none), enabled = server)
             RowLine()
-            LinkRow(stringResource(R.string.acc_to_new), act.toNew, enabled = !f.offline)
+            LinkRow(stringResource(R.string.acc_to_new), act.toNew, enabled = server)
             RowLine()
             LinkRow(stringResource(R.string.acc_from_old), act.fromOld, enabled = !f.offline)
         }
@@ -113,6 +127,16 @@ fun AccountScreen(f: AccountFacts, act: AccountActions) {
             askBackup = false
             act.deleteBackup()
         }, stringResource(R.string.cancel), { askBackup = false }) { DialogText(stringResource(R.string.acc_delete_backup_ask)) }
+    }
+    if (askNew) {
+        AskDialog(
+            title = stringResource(R.string.mv_start_new), confirm = stringResource(R.string.mv_start_new_go),
+            onConfirm = {
+                askNew = false
+                act.startNew()
+            },
+            dismiss = stringResource(R.string.cancel), onDismiss = { askNew = false },
+        ) { DialogText(stringResource(R.string.mv_start_new_ask)) }
     }
     f.stored?.let { s ->
         AskDialog(stringResource(R.string.acc_stored), stringResource(R.string.close), act.closeStored, null, act.closeStored) {

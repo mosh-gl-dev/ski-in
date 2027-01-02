@@ -184,7 +184,7 @@ one token. A segment sent twice, or refused, is not counted.
 |---|---|---|
 | `POST /v1/edit` | as `tools/ai/edit_harness.py serve` takes it: `{site, base_rev, context, say (2-300), batch?, personal?}` | the harness's answer without the token counts: `{ok, kind, reply_he, ask, focus, batch, diff, errors, attempts, ms}`. `503 edit_off`, `404 no_map` |
 | `POST /v1/edit/submit` | `{batch: <batch.batch of the answer>, weight: 2 or 1, reports?: {doc id: 0, 1 or 2}}`: `reports` is the weight of each state report on its own (rule 18; 0 = not near, not counted), `weight` the lowest, at least 1, for the rest | `429 proposals_full` "שלחת היום 20 הצעות. אפשר להמשיך מחר" on the 21st "אשר" of the account's site day (spec 10, rule 21; a batch of state reports only is not counted nor refused; the batch stays waiting). `{ok, proposal, status}`: `"review"` while a proposal row was stored; when the batch held only state reports (below) `proposal` is `null` and `status` is `"counted"` if at least one report was counted as an answer, else `"noted"` (a question already answered by this account, the element locked or set by the admin, already in that state, every report 0). `410 expired` after 10 minutes, for another account, or the second time |
-| `GET /v1/me/proposals` (account) | | `{proposals: [{id, site, say, created, status, decided, reason}]}`: the caller's own proposals of the last 90 days, newest first, 200 at most ("ההצעות שלי"; the phone takes the "ממתין לאישור" marking down when `status` is no longer `review`). `id` is the `proposal` of the submit, `say` the words that were said, `created` and `decided` in ms (`decided` null while in review). `status` is read from the queue items that name the proposal (one per change, `skiin/mapqueue.py` `my_proposals`): `review` while any of them is open (waiting, ready, or approved and not yet published) or none exists yet; `approved` when all were published; `rejected` when all were rejected, or undone after publishing; `partial` when some were published and some rejected. `reason`: a short Hebrew text for `rejected` and for the rejected part of `partial` when the queue has one (the reason the admin chose: "לא מסלול מסומן", "ראיות לא מספיקות", "כפילות", "שגוי"; the written words for "אחר"; "השינוי בוטל אחרי הפרסום" for an undo), else null. No account, admin or other proposer is in the answer. Nothing new is stored: the list goes with the `proposals` rows on `DELETE /v1/me` |
+| `GET /v1/me/proposals` (account) | | `{proposals: [{id, site, say, created, status, decided, reason}]}`: the caller's own proposals of the last 90 days, newest first, 200 at most ("ההצעות שלי"; the phone takes the "ממתין לאישור" marking down when `status` is no longer `review`). `id` is the `proposal` of the submit, `say` the words that were said, `created` and `decided` in ms (`decided` null while in review). `status` is made per change of the proposal (`skiin/mapqueue.py` `my_proposals`; the stored batch is read again, so a proposal of two changes is final only when both are decided, also when one of them has no item yet). A change is decided by the queue item of that change: the item that names the proposal, or, when none names it, the item of the same change decided after the proposal was made (a proposal that came in between two scans; a colour item names only the first proposal of each account). A change with an open item (waiting, ready, or approved and not yet published) or with no item yet is in review. Without an item a change is also decided when the map has the proposed value already (approved), when its object left the published map (rejected, "האובייקט כבר לא במפה"), and when the 90-day lock rule holds it: the latest decision on the same change was a rejection before the proposal and the lock outlives the 30 days the proposal counts (rejected with the reason of that rejection, `decided` = `created`; if six accounts bring the change back, the new item names the proposal and it is `review` again). `review` while any change is in review; `approved` when all were published; `rejected` when all were rejected, or undone after publishing; `partial` when some were published and some rejected. `reason`: a short Hebrew text for `rejected` and for the rejected part of `partial` when there is one (the reason the admin chose: "לא מסלול מסומן", "ראיות לא מספיקות", "כפילות", "שגוי"; the written words for "אחר"; "השינוי בוטל אחרי הפרסום" for an undo; "האובייקט כבר לא במפה"), else null. Cost: the caller's rows through the index `proposals_account`, and per site only the queue items touched since 90 days before the caller's oldest proposal there; the rules' lock is held for these reads only. No account, admin or other proposer is in the answer. Nothing new is stored: the list goes with the `proposals` rows on `DELETE /v1/me` |
 
 Each account has its own conversation, so "קצת יותר למעלה" follows that account's last turn. The phone turns speech
 into text itself, so no recording reaches the server.
@@ -573,9 +573,9 @@ working at once: the old phone is signed out (rule 1: one phone at a time).
 
 | Call | Body | Answer |
 |---|---|---|
-| `POST /v1/move/code` (account, the old phone) | | `{code: "12345678", expires (ms), valid_s: 600, uri: "skiin://move?code=12345678"}`. One live code per account: a new one ends the one before. `429 too_many` after 10 codes in 10 minutes (not in the spec) |
+| `POST /v1/move/code` (account, the old phone) | | `{code: "12345678", expires (ms), valid_s: 600, uri: "skiin://move?code=12345678"}`. One live code per account: a new one ends the one before. `429 too_many` after 10 codes in 10 minutes (not in the spec); `429 busy` after 10,000 codes of all accounts in 10 minutes; `401 no_account` when the token was ended by a move while the call was on its way |
 | `POST /v1/move/find` (no token, the new phone) | `{code}` | `{name, days}`: the display name (or null) and the number of backed-up days, for "נמצא החשבון של [שם]. N ימי גלישה". The code stays live |
-| `POST /v1/move/claim` (no token, the new phone) | `{code}`, and optionally `{lang, app}` of the new phone | `{account, token}`, the shape of `POST /v1/account`. The code is used up |
+| `POST /v1/move/claim` (no token, the new phone) | `{code, secret}`, and optionally `{lang, app}` of the new phone. `secret`: 16 to 128 printable ASCII characters without spaces that the new phone made at random for this move and keeps until it has the answer (`400 bad_secret` otherwise) | `{account, token}`, the shape of `POST /v1/account`. The code is used up. Sent again with the same `code` and `secret` within 10 minutes of the first time, it answers the same `{account, token}` and changes nothing |
 | `GET /v1/move/state` (no account; `Authorization: Bearer <a token that got 401>`) | | `{moved}`: true when that token was ended by a move, for "החשבון עבר לטלפון אחר" on the old phone; false for any other token or none |
 
 - `code` is 8 digits; spaces and hyphens between them are dropped. Anything else is `400 bad_code` and is not
@@ -584,9 +584,27 @@ working at once: the old phone is signed out (rule 1: one phone at a time).
   one. `404 not_found` ("הקוד לא נמצא. בדוק את הספרות ונסה שוב", not in the spec): no such code in the last 20 minutes.
 - `429 blocked` ("יותר מדי ניסיונות. נסה שוב בעוד 10 דקות", not in the spec): 5 wrong or ended codes from one network
   address within 10 minutes, on `find` and `claim` together; the right code is refused too until the oldest of the
-  five is 10 minutes old. Every live code is compared in constant time.
+  five is 10 minutes old. An IPv6 address counts as its /64 (one line or one server has all of it); an IPv4 address
+  counts as itself, so phones behind one shared address share the five.
+- `429 busy` ("השרת עמוס כרגע. נסה שוב בעוד כמה דקות", not in the spec): 60 wrong or ended codes within a minute from
+  all addresses together close `find` and `claim` for everybody until the minute passes (a refused call is not
+  counted). With that, blind guessing gets at most 86,400 tries a day against 10^8 codes, whatever the number of
+  addresses; the price is that a flood of wrong codes can hold moves up while it lasts. When the memory of wrong
+  guesses is full (50,000 networks) its oldest network is dropped, never all of them.
+- **A lost answer.** The new token is only in the answer of the claim. A claim that came with a `secret` can be sent
+  again, with the same code and secret, for 10 minutes after the first time: it gets the same token and account,
+  signs nobody out and is not counted as a guess. Another secret, or none, gets `410 expired` like any ended code,
+  and so does a repeat after the account moved on to a third phone. The token of such a claim is derived from the
+  code, the secret and a key made when the server starts; only a hash of the secret is kept, in memory. A claim
+  without `secret` (an older app) works once and cannot be repeated. A restart of the server inside those 10
+  minutes ends the repeat too.
+- Codes are held by a keyed hash of the code (the key is made at start): a code is found in one step however many
+  codes there are, and the time of the look says nothing about the digits. What ran out is dropped from a heap in
+  time order. The handover's lock is held for a few dictionary steps; a guess never takes the store's lock.
 - On a claim: the old token answers `401 no_account` on every call, the stored push address is cleared, the old
-  phone's live point is deleted and the group gets `gone`, and its open event line gets `bye`. The account keeps its
+  phone's live point is deleted and the group gets `gone`, and its open event line gets `bye`. A code the old phone
+  asked for while the claim was running ends with the claim. `Handover.current(account, token)` says whether a
+  token is still the account's, for calls that checked it just before the move. The account keeps its
   name, figure, group membership, points, proposals and backup; the new phone reads them with the usual calls
   (`GET /v1/me`, `GET /v1/backup`).
 - Codes, the count of codes per account and the addresses of wrong guesses are in memory only, for 10 to 20 minutes:

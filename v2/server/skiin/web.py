@@ -221,8 +221,11 @@ class App:
 
     def live(self, rq):
         b = rq.json()
-        gid, p = self.st.put_live(rq.aid, b.get('lat'), b.get('lon'), b.get('alt'), b.get('t', self.st.clock()),
-                                  b.get('doing'), b.get('site'))
+        with self.st.lock:                                   # a move to another phone changes the token under this lock
+            if not self.handover.current(rq.aid, rq.bearer()):
+                raise Err(401, 'no_account')
+            gid, p = self.st.put_live(rq.aid, b.get('lat'), b.get('lon'), b.get('alt'), b.get('t', self.st.clock()),
+                                      b.get('doing'), b.get('site'))
         self.hub.send(gid, 'pos', p, skip=rq.aid)
         return 200, {'ok': True, 'site': p['site']}
 
@@ -396,6 +399,9 @@ class App:
         if not gid:
             raise Err(409, 'no_group')
         lis = self.hub.listen(gid, rq.aid)
+        if not self.handover.current(rq.aid, rq.bearer()):   # the account moved to another phone meanwhile
+            self.hub.drop(gid, lis)
+            raise Err(401, 'no_account')
         h = rq.handler
         try:
             h.send_response(200)
@@ -410,7 +416,7 @@ class App:
                 try:
                     ev, data = lis.q.get(timeout=PING_S)
                 except Exception:
-                    if self.st.group_of(rq.aid) != gid:
+                    if self.st.group_of(rq.aid) != gid or not self.handover.current(rq.aid, rq.bearer()):
                         ev, data = 'bye', {}
                     else:
                         h.wfile.write(b': ping\n\n')

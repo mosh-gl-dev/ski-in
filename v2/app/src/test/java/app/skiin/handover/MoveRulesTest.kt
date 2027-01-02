@@ -3,6 +3,7 @@ package app.skiin.handover
 import app.skiin.account.OldAccount
 import app.skiin.account.WipeList
 import app.skiin.core.handover.MoveCode
+import app.skiin.core.handover.MoveProblem
 import app.skiin.core.handover.Qr
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -57,5 +58,49 @@ class MoveRulesTest {
     @Test
     fun deletingEverythingAlsoForgetsTheKeyACodeWasShownWith() {
         assertTrue("skiin.move" in WipeList.PREFS)
+    }
+
+    private val found = MoveInStep.Found(name = "דנה", days = 4, phoneDays = 2)
+
+    @Test
+    fun nothingLeavesTheScreenWhileTheServerIsAskedOrTheAccountMoves() {
+        assertFalse(MoveInRules.busy(MoveInStep.Type()))
+        assertTrue(MoveInRules.busy(MoveInStep.Type(busy = true)))
+        assertFalse(MoveInRules.busy(found))
+        assertTrue(MoveInRules.busy(found.copy(busy = true)))
+        assertTrue(MoveInRules.busy(MoveInStep.Resuming))
+        assertFalse(MoveInRules.busy(MoveInStep.Done(4)))
+    }
+
+    @Test
+    fun aScreenOpenedAnewGoesOnOnlyWithAMoveThatRunsOrTheDoneOfItsOwnLink() {
+        // the account is moving: whatever opens the screen shows it
+        assertTrue(MoveInRules.keeps(found.copy(busy = true), shown = "12345678", link = null))
+        assertTrue(MoveInRules.keeps(found.copy(busy = true), shown = "12345678", link = "87654321"))
+        assertTrue(MoveInRules.keeps(MoveInStep.Resuming, shown = "12345678", link = null))
+        // the link of a code that already moved the account is not asked about again ("הקוד פג")
+        assertTrue(MoveInRules.keeps(MoveInStep.Done(4), shown = "12345678", link = "12345678"))
+        // another link, or the row in "החשבון שלי", starts from the field
+        assertFalse(MoveInRules.keeps(MoveInStep.Done(4), shown = "12345678", link = "87654321"))
+        assertFalse(MoveInRules.keeps(MoveInStep.Done(4), shown = "12345678", link = null))
+        assertFalse(MoveInRules.keeps(found, shown = "12345678", link = "12345678"))
+        assertFalse(MoveInRules.keeps(MoveInStep.Type(problem = MoveProblem.EXPIRED), shown = "12345678", link = "12345678"))
+        assertFalse(MoveInRules.keeps(MoveInStep.Type(busy = true), shown = "12345678", link = null))
+    }
+
+    @Test
+    fun aTakeWithoutAnAnswerStaysOnTheConfirmationSoTheSameButtonSendsItAgain() {
+        val busy = found.copy(busy = true)
+        assertEquals(found.copy(problem = MoveProblem.OFFLINE), MoveInRules.afterFailedTake(busy, MoveProblem.OFFLINE, waits = true))
+        // the server said the code is over: back to the field, with the reason
+        assertEquals(MoveInStep.Type(problem = MoveProblem.EXPIRED), MoveInRules.afterFailedTake(busy, MoveProblem.EXPIRED, waits = false))
+    }
+
+    @Test
+    fun aRepeatedClaimDeletesTheAccountTheClaimRemembersNotTheOneThatMovedIn() {
+        // first time: the phone's account is the one that was looked at
+        assertTrue(AdoptRules.dropsOld(checked = mine, replaced = mine, empty = true, newToken = "new-key"))
+        // the phone had no account when the move began
+        assertFalse(AdoptRules.dropsOld(checked = null, replaced = OldAccount(mine.base, "new-key"), empty = true, newToken = "new-key"))
     }
 }

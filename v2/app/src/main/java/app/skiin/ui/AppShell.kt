@@ -98,15 +98,19 @@ fun AppShell(state: ShellState, prefs: Prefs) {
     }
     OpenWatch(onboardDone = state.top != null && state.top !in firstRun && prefs.onboardDone)
     GuideWatch(state)
-    // once a start: a deletion of the account that had no signal, then the daily backup on Wi-Fi (spec 11)
+    // once a start: a deletion of the account that had no signal, then the move between phones, then the daily
+    // backup on Wi-Fi (spec 11). The move comes before the backup: the old phone of a moved account must learn it
+    // before a backup goes out (it would make a new account and send every day up beside the one that moved), and
+    // a move to this phone whose answer was lost is finished before anything is sent with the account it replaces.
     val bootContext = LocalContext.current
     LaunchedEffect(Unit) {
         withContext(Dispatchers.IO) {
             app.skiin.account.AccountData.retry(bootContext)
+            app.skiin.handover.MoveStart.run(bootContext)
             app.skiin.transfer.TransferModel.maybeBackup(bootContext)
         }
     }
-    // the old phone of a moved account says so at the next start (spec 11)
+    // the old phone of a moved account says so (spec 11), and the new phone says that a move was finished
     app.skiin.handover.MovedNotice()
     app.skiin.packs.PackWatch(state, prefs.onboardDone)
     val soon: (Int) -> () -> Unit = { title -> { state.go(Dest.Soon(title)) } }
