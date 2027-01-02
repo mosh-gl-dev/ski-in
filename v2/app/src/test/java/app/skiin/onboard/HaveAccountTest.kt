@@ -37,4 +37,18 @@ class HaveAccountTest {
         HaveAccount.moved()
         assertFalse(HaveAccount.asked)
     }
+
+    @Test
+    fun aMoveThatWasClosedWithoutAnAccountIsNotOpenedAgainByThePrivacyScreen() {
+        HaveAccount.linkTapped()
+        assertEquals(FirstRunNext.MOVE_IN, HaveAccount.afterConsent(HaveAccount.asked, consentSaved = true))
+        // the old phone is not at hand: back from "העברה מטלפון ישן" to the privacy screen
+        HaveAccount.closed()
+        assertFalse(HaveAccount.asked)
+        // "הבנתי, ממשיכים" goes on with the first run instead of opening the move in a loop
+        assertEquals(FirstRunNext.PERMISSIONS, HaveAccount.afterConsent(HaveAccount.asked, consentSaved = true))
+        // the link of "מה האפליקציה עושה" still opens it once more
+        HaveAccount.linkTapped()
+        assertEquals(FirstRunNext.MOVE_IN, HaveAccount.afterConsent(HaveAccount.asked, consentSaved = true))
+    }
 }

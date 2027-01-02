@@ -37,8 +37,8 @@ import app.skiin.ui.Txt
 /**
  * The hook for the map's "בחירת נקודה" mode (spec 07, "איפה על ההר"), the same way as SitePick: the map opened by
  * Dest.MapPick sets [chosen] (lat, lon) for the form's site with "בחר נקודה זו" and goes back; the form takes it
- * when it is shown again. [near] is the name of the run, lift or place nearest the point, as the map measured it
- * along the whole line ("" when the map names nothing): the form shows it on the button. [SpotPickDialog] is the
+ * when it is shown again. [near] is the run, lift station or place nearest the point with its kind ("מסלול · 81"),
+ * as the map's card showed it, or "נקודה במפה" when the map names nothing: the form shows it on the button. [SpotPickDialog] is the
  * list the form picked from before the map had the mode.
  */
 object PointPick {

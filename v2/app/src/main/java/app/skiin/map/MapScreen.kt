@@ -37,7 +37,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.skiin.R
 import app.skiin.core.Rules
-import app.skiin.community.spotLabel
+import app.skiin.core.planner.SpotKind
 import app.skiin.core.sitedoc.Heights
 import app.skiin.core.sitedoc.SiteDoc
 import app.skiin.avatar.MyAvatar
@@ -75,7 +75,7 @@ class MapActions(
 class MapPick(
     /** Is the place in the area of the site, by the catalogue; null when the catalogue does not know the site. */
     val inArea: (lat: Double, lon: Double) -> Boolean? = { _, _ -> null },
-    /** "בחר נקודה זו": the point under the cross, and the name of what is nearest it on the map ("" when nothing is named). */
+    /** "בחר נקודה זו": the point under the cross, and what the card named it by ([PickRules.label]; never empty). */
     val choose: (lat: Double, lon: Double, near: String) -> Unit = { _, _, _ -> },
     /** "בטל". */
     val cancel: () -> Unit = {},
@@ -92,6 +92,8 @@ class MapPick(
 fun MapScreen(model: MapModel, route: MapRoute?, routeTitle: String?, act: MapActions, mode: MapMode = MapMode.LIVE, pick: MapPick? = null) {
     KeepMapLoaded(model)
     val shows = MapModes.shows(mode)
+    // "בחירת נקודה" is always seen from above; the user's choice of view is kept for the other modes
+    val view3d = MapModes.view3d(mode, model.view3d)
     // a way planned elsewhere is not drawn under the cross of "בחירת נקודה"
     @Suppress("NAME_SHADOWING") val route = route?.takeIf { shows.route }
     // the site whose map is loaded; the channel follows the shown site (MapSite.current)
@@ -143,8 +145,8 @@ fun MapScreen(model: MapModel, route: MapRoute?, routeTitle: String?, act: MapAc
     val shownDoc = remember(doc, closed) { SiteRefs.withClosed(doc, closed) }
 
     // a route that was just planned is what the map opens on; afterwards the user moves the map freely
-    LaunchedEffect(route, model.view3d, top.size) {
-        if (model.view3d) {
+    LaunchedEffect(route, view3d, top.size) {
+        if (view3d) {
             if (route != null) camera.show(route, Rules.MAP_ROUTE_VIEW_MIN_M)
         } else if (top.size.width > 0) {
             val b = route?.bounds
@@ -156,13 +158,13 @@ fun MapScreen(model: MapModel, route: MapRoute?, routeTitle: String?, act: MapAc
     // after the route, so that a friend asked for wins: looked at once, as soon as the view can show them
     val focus = model.focusFriend
     val focusAt = focus?.let { id -> friends.firstOrNull { it.id == id } }
-    LaunchedEffect(focus, focusAt, model.view3d, top.size) {
+    LaunchedEffect(focus, focusAt, view3d, top.size) {
         if (focus == null) return@LaunchedEffect
         if (focusAt == null) {
             model.focusFriend = null
             return@LaunchedEffect
         }
-        if (model.view3d) camera.centreOn(focusAt.e, focusAt.n, FriendRules.VIEW_M)
+        if (view3d) camera.centreOn(focusAt.e, focusAt.n, FriendRules.VIEW_M)
         else if (top.size.width > 0) {
             val m = FriendRules.TOP_MARGIN_M
             top.show(focusAt.e - m, focusAt.n - m, focusAt.e + m, focusAt.n + m)
@@ -172,9 +174,9 @@ fun MapScreen(model: MapModel, route: MapRoute?, routeTitle: String?, act: MapAc
     }
     // the question card opens the map on its run or lift, once per question (spec 11)
     val card = siteUi.card?.takeIf { shows.question }
-    LaunchedEffect(card?.id, model.view3d, top.size) {
+    LaunchedEffect(card?.id, view3d, top.size) {
         val at = card?.let { SiteRefs.focus(doc, it) } ?: return@LaunchedEffect
-        if (model.view3d) camera.centreOn(at[0], at[1], FriendRules.VIEW_M)
+        if (view3d) camera.centreOn(at[0], at[1], FriendRules.VIEW_M)
         else if (top.size.width > 0) {
             val m = FriendRules.TOP_MARGIN_M
             top.show(at[0] - m, at[1] - m, at[0] + m, at[1] + m)
@@ -185,28 +187,25 @@ fun MapScreen(model: MapModel, route: MapRoute?, routeTitle: String?, act: MapAc
 
     // "בחירת נקודה": the point under the cross is the middle of the screen in both views
     fun crossAt(): PickAt? =
-        if (model.view3d) camera.look()?.let { PickAt(it.e, it.n) }
+        if (view3d) camera.look()?.let { PickAt(it.e, it.n) }
         else if (top.scale > 0f) PickAt(top.centre.x.toDouble(), -top.centre.y.toDouble()) else null
-    // Where the view is to be put: at the opening on my place (spec 07), and after a switch between 3D and the view
-    // from above on the point the cross stood on, so the point is not lost with the switch. [carryZoom]: from near.
+    // Where the view is to be put at the opening: on my place (spec 07), from near.
     var carry by remember {
         val s = RecState.status.value
         val mine = s.lastFix?.takeIf { shows.pick }?.let { PickAt(doc.east(it.lon), doc.north(it.lat)) }
         mutableStateOf(PickRules.start(doc.bounds, s.running, mine))
     }
-    var carryZoom by remember { mutableStateOf(true) }
-    LaunchedEffect(carry, model.view3d, top.size) {
+    LaunchedEffect(carry, view3d, top.size) {
         val c = carry ?: return@LaunchedEffect
-        if (model.view3d) camera.centreOn(c.e, c.n, if (carryZoom) FriendRules.VIEW_M else null)
+        if (view3d) camera.centreOn(c.e, c.n, FriendRules.VIEW_M)
         else if (top.size.width > 0) {
             val m = FriendRules.TOP_MARGIN_M
-            if (carryZoom || top.scale == 0f) top.show(c.e - m, c.n - m, c.e + m, c.n + m)
-            else top.centre = Offset(c.e.toFloat(), -c.n.toFloat())
+            top.show(c.e - m, c.n - m, c.e + m, c.n + m)
         } else return@LaunchedEffect
         carry = null
     }
     var cross by remember { mutableStateOf<PickAt?>(null) }
-    if (shows.pick) LaunchedEffect(model.view3d) {
+    if (shows.pick) LaunchedEffect(view3d) {
         while (true) {
             cross = crossAt()
             delay(PickRules.POLL_MS)
@@ -214,7 +213,7 @@ fun MapScreen(model: MapModel, route: MapRoute?, routeTitle: String?, act: MapAc
     }
 
     Box(Modifier.fillMaxSize().background(Ink.Snow)) {
-        if (model.view3d) {
+        if (view3d) {
             Map3D(shownDoc, model.heights ?: flat, me, Modifier.fillMaxSize(), camera, route, friends)
             // right over the map and under the cards: the figure on the marker the map itself draws
             MeFace3D(camera, me, meFace, Modifier.fillMaxSize())
@@ -233,7 +232,7 @@ fun MapScreen(model: MapModel, route: MapRoute?, routeTitle: String?, act: MapAc
                 else stringResource(R.string.map_source_edited, SimpleDateFormat("HH:mm:ss", Locale.US).format(Date(map.editedAtMs))),
                 13f, color = if (map.editedAtMs == 0L) Ink.Dim else Ink.Good,
             )
-            if (shows.dev && model.view3d && model.heights == null) Txt(stringResource(R.string.map_no_heights), 13f, color = Ink.Warn)
+            if (shows.dev && view3d && model.heights == null) Txt(stringResource(R.string.map_no_heights), 13f, color = Ink.Warn)
             if (shows.siteLines) SiteMapLines(site, now)
             if (shows.dev && map.error != null) {
                 Txt(stringResource(R.string.map_error), 13f, color = Ink.Bad, weight = 700)
@@ -259,19 +258,16 @@ fun MapScreen(model: MapModel, route: MapRoute?, routeTitle: String?, act: MapAc
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (shows.plan) PillButton(stringResource(R.string.map_nav), Ink.Primary, Ink.OnPrimary, act.navigate)
-                PillButton(
-                    stringResource(if (model.view3d) R.string.map_view_top else R.string.map_view_3d),
+                // no switch in "בחירת נקודה": the point is chosen on the view from above (MapModes.view3d)
+                if (!shows.pick) PillButton(
+                    stringResource(if (view3d) R.string.map_view_top else R.string.map_view_3d),
                     Ink.Surface.copy(alpha = 0.92f), Ink.Primary,
-                    {
-                        // the other view opens on the point the cross stands on
-                        if (shows.pick) crossAt()?.let { carry = it; carryZoom = false }
-                        model.view3d = !model.view3d
-                    },
+                    { model.view3d = !model.view3d },
                     pad = 14.dp,
                 )
                 PillButton(
                     stringResource(R.string.map_fit), Ink.Surface.copy(alpha = 0.92f), Ink.Primary,
-                    { if (model.view3d) camera.fit() else top.fit(doc) }, pad = 14.dp,
+                    { if (view3d) camera.fit() else top.fit(doc) }, pad = 14.dp,
                 )
             }
         }
@@ -281,19 +277,21 @@ fun MapScreen(model: MapModel, route: MapRoute?, routeTitle: String?, act: MapAc
             site,
             // "here" is the middle of the screen in 3D; in the view from above, where I stand, else the middle of the site
             focus = {
-                camera.look()?.takeIf { model.view3d }?.let { Pt(it.e, it.n) }
+                camera.look()?.takeIf { view3d }?.let { Pt(it.e, it.n) }
                     ?: me?.let { Pt(it.e, it.n) } ?: doc.bounds.let { b -> Pt((b[0] + b[2]) / 2.0, (b[1] + b[3]) / 2.0) }
             },
             // spec 10, rule 18: "where I stand" only from a recording that runs now, a fix of the last 30 minutes and
             // within the usable accuracy; anything older or vaguer is not a place to weigh a report by
+            // "צפייה" reads no position (spec 04, spec 11): the sheet works, and a subject must be marked on the map
             me = {
                 val s = RecState.status.value
                 s.lastFix?.takeIf { f ->
-                    s.running && System.currentTimeMillis() - f.timeMs <= app.skiin.core.sitedoc.ops.edit.EditConst.WEIGHT_WINDOW_MS &&
+                    shows.me && s.running && System.currentTimeMillis() - f.timeMs <= app.skiin.core.sitedoc.ops.edit.EditConst.WEIGHT_WINDOW_MS &&
                         (f.hAcc ?: Float.MAX_VALUE) <= Rules.USABLE_ACCURACY_M
                 }?.let { f -> Pt(doc.east(f.lon), doc.north(f.lat)) }
             },
-            track = { app.skiin.segments.AnonSegments.todayTrack() },
+            // today's track is of the site the phone is at: it weighs nothing on a map that is only looked at
+            track = { if (shows.me) app.skiin.segments.AnonSegments.todayTrack() else emptyList() },
             onDoc = { json ->
                 scope.launch {
                     val next = withContext(Dispatchers.Default) { MapStore(context).folded(json, model.loaded) }
@@ -301,7 +299,7 @@ fun MapScreen(model: MapModel, route: MapRoute?, routeTitle: String?, act: MapAc
                 }
             },
             // "קצת / הרבה" follow the zoom and "שמאלה / ימינה" the camera; the view from above has neither
-            view = { camera.look()?.takeIf { model.view3d }?.let { EditView.fromCamera(it.distanceM, it.headingDeg) } },
+            view = { camera.look()?.takeIf { view3d }?.let { EditView.fromCamera(it.distanceM, it.headingDeg) } },
         )
     }
 }
@@ -335,13 +333,26 @@ private const val PICK_CROSS_DP = 44
 @Composable
 private fun PickBar(doc: SiteDoc, cross: PickAt?, pick: MapPick, at: () -> PickAt?) {
     val near = remember(doc, cross) { cross?.let { PickRules.near(doc, it.e, it.n) } }
+    val context = LocalContext.current
+    // the name with its kind, as the card shows it and as the form's button gets it
+    fun label(n: PickNear?): String = PickRules.label(n, context.getString(R.string.w7_pick_no_name), of = { kind, name ->
+        context.getString(
+            when (kind) {
+                SpotKind.LIFT_BOTTOM -> R.string.spot_lift_bottom
+                SpotKind.LIFT_TOP -> R.string.spot_lift_top
+                SpotKind.RUN -> R.string.spot_run
+                SpotKind.PLACE -> R.string.spot_place
+            },
+            name,
+        )
+    })
     val state = PickRules.state(cross, cross?.let { c -> PickRules.latLon(doc, c.e, c.n).let { pick.inArea(it.first, it.second) } }, doc.bounds)
     Column(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Ink.Surface.copy(alpha = 0.92f)).padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         if (state == PickState.OUTSIDE) Txt(stringResource(R.string.w7_pick_outside), 14.5f, color = Ink.Bad, weight = 700)
-        else Txt(near?.let { spotLabel(it.spot) } ?: stringResource(R.string.w7_pick_no_name), 15.5f, weight = 700, maxLines = 1)
+        else Txt(label(near), 15.5f, weight = 700, maxLines = 1)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             PrimaryButton(
                 stringResource(R.string.w7_pick_choose),
@@ -351,7 +362,7 @@ private fun PickBar(doc: SiteDoc, cross: PickAt?, pick: MapPick, at: () -> PickA
                     if (p != null) {
                         val (lat, lon) = PickRules.latLon(doc, p.e, p.n)
                         if (PickRules.state(p, pick.inArea(lat, lon), doc.bounds) == PickState.OK) {
-                            pick.choose(lat, lon, PickRules.near(doc, p.e, p.n)?.spot?.name ?: "")
+                            pick.choose(lat, lon, label(PickRules.near(doc, p.e, p.n)))
                         }
                     }
                 },

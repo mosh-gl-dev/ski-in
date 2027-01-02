@@ -24,6 +24,8 @@ import app.skiin.rec.RecPlace
 import app.skiin.sitelist.SiteListFrom
 import app.skiin.core.packs.PackIndex
 import app.skiin.core.packs.PackRules
+import app.skiin.map.MapMode
+import app.skiin.map.MapModes
 import app.skiin.map.MapSite
 import app.skiin.packs.PackDownloads
 import app.skiin.packs.PackOffer
@@ -212,7 +214,13 @@ fun GlobeRoute(state: ShellState) {
         ),
         GlobeActions(
             back = { state.back() },
-            openMap = { state.go(Dest.SiteMap(it)) },
+            // spec 11: the "אתה כאן" card opens the map in "חי", every other site in "צפייה"
+            openMap = { id ->
+                if (MapModes.opens(id, place.mem.siteNow(System.currentTimeMillis())) == MapMode.LIVE) {
+                    MapSite.open(id)
+                    state.go(Dest.DevMap)
+                } else state.go(Dest.SiteMap(id))
+            },
             download = ask::site,
             packs = { state.go(Dest.Packs) },
             openTrip = { state.go(Dest.Trip(it)) },

@@ -444,6 +444,22 @@ def _voice_head(v):
     return None if not v else {k: v[k] for k in ('id', 'from', 't', 'ms')}
 
 
+def log_path(raw):
+    """The path of a request as the log may have it: no query string, and every address of a shared plan page as
+    "/p", since what follows is the link that opens the page (skiin/plans.py; also a link that a character was
+    added to, or that came with a method or a body the page does not take)."""
+    raw = raw or ''
+    try:
+        path = urllib.parse.urlsplit(raw).path or '-'
+    except ValueError:                                 # not an address at all
+        return '-'
+    for p in (path, raw):                              # raw: "//p/<link>" is read as a host "p" and a path "/<link>"
+        p = '/' + urllib.parse.unquote(p).lstrip('/').lower()
+        if p == '/p' or p.startswith('/p/'):
+            return '/p'
+    return path
+
+
 class Request:
     def __init__(self, handler, method):
         self.handler, self.method = handler, method
@@ -525,7 +541,7 @@ def make_handler(app):
                 app.stats['err'] += 1
                 # an anonymous call's failure is logged without its text, which may quote the body
                 app.log('%s error %s %s: %s%s' % (time.strftime('%Y-%m-%d %H:00', time.gmtime()), method,
-                                                  urllib.parse.urlsplit(self.path).path, type(e).__name__,
+                                                  log_path(self.path), type(e).__name__,
                                                   '' if self.anon else ': %s' % e))
                 try:
                     self._send(500, {'ok': False, 'error': 'server'})
@@ -547,6 +563,14 @@ def make_handler(app):
         def do_GET(self):
             self._go('GET')
 
+        def do_HEAD(self):
+            # a link previewer or a mail scanner asks for the head of a shared plan page: the GET without its body
+            # (_send). The other calls are the app's, which never sends HEAD; some of them stream
+            if log_path(self.path) == '/p':
+                self._go('GET')
+            else:
+                self._send(405, b'', {'Allow': 'GET, POST, PUT, DELETE'})
+
         def do_POST(self):
             self._go('POST')
 
@@ -562,7 +586,7 @@ def make_handler(app):
             # whole hour, so that a line cannot be matched to an anonymous segment, beacon, answer or report
             hour = time.strftime('%Y-%m-%d %H:00', time.gmtime())
             # a refused request line (too long, malformed) is answered before http.server sets self.path
-            path = urllib.parse.urlsplit(getattr(self, 'path', '') or '').path or '-'
+            path = log_path(getattr(self, 'path', ''))
             if self.anon:
                 app.log('%s anon %s' % (hour, path))         # nor the method and result: the same line for every call
             else:

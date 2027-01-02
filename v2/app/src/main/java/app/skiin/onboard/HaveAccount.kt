@@ -38,6 +38,15 @@ object HaveAccount {
         asked = false
     }
 
+    /**
+     * "העברה מטלפון ישן" was closed without "החשבון עבר לטלפון הזה" on it: the move was given up (the old phone is
+     * not at hand), or the start of the app finished it meanwhile. "הבנתי, ממשיכים" then goes on to the permissions
+     * instead of opening the move again and again; the link of "מה האפליקציה עושה" opens it once more.
+     */
+    fun closed() {
+        asked = false
+    }
+
     /** What "הבנתי, ממשיכים" of the privacy screen opens, once the consent is saved. */
     fun afterConsent(asked: Boolean, consentSaved: Boolean): FirstRunNext =
         if (asked && consentSaved) FirstRunNext.MOVE_IN else FirstRunNext.PERMISSIONS

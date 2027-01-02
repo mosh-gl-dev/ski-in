@@ -1,6 +1,10 @@
 package app.skiin.transfer
 
 import app.skiin.work.WorkPlan
+import app.skiin.work.StepEnd
+import java.util.concurrent.atomic.AtomicBoolean
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import android.content.Context
 import android.net.Uri
 import android.os.CancellationSignal
@@ -99,6 +103,10 @@ object TransferModel {
     @Volatile private var stopped = false
     /** What the cellular question is about, until it is answered. */
     private var pending: (suspend () -> Unit)? = null
+    /** The question now in the state was put by the restore that follows a move ([autoRestore]), not by a tap here. */
+    @Volatile private var autoAsk = false
+    /** How many screens of the move between phones show now: only there is that question put, and answered. */
+    private val moveScreens = java.util.concurrent.atomic.AtomicInteger(0)
     /**
      * Held by whatever changes the days of the backup on the server: a backup or a sync, and the deletion of single
      * days ([sendDeleted]). Without it a day deleted while its copy goes up could be deleted on the server first and
@@ -125,6 +133,7 @@ object TransferModel {
     private fun start(f: Flow, work: suspend () -> Unit): Boolean {
         if (running) return false
         stopped = false
+        autoAsk = false
         flow.value = TransferState(busy = f)
         job = scope.launch {
             try {
@@ -260,6 +269,8 @@ object TransferModel {
         var count = MergeCount()
         var n = 0
         var head: Manifest? = null
+        // "מחק הכול" while this runs: the hotels of the file are not written after it
+        val hotelEra = HotelPoints.era(app)
         try {
             val first = app.contentResolver.openInputStream(uri)?.use { SkiinFile.readManifest(it) }
                 ?: throw TransferError(TransferError.Kind.Unreadable)
@@ -280,7 +291,7 @@ object TransferModel {
         }
         if (!stopped) takeFigure(app, head)
         // the hotels of the file: for each site the later marking stays, and nothing is taken away
-        if (!stopped) head?.let { HotelPoints.take(app, it.hotels) }
+        if (!stopped) head?.let { HotelPoints.take(app, it.hotels, hotelEra) }
         reread(days, Note.Result(Flow.Import, count))
     }
 
@@ -355,18 +366,42 @@ object TransferModel {
         TransferPrefs(app).apply {
             movedIn = account
             restoreDue = true
+            restoreFails = 0
+            restoreFailMs = 0
         }
-        autoRestore(app, asks = true)
+        // the question of mobile data is put only where it shows: a move that the start of the app finished, with
+        // no screen of the move open, waits for Wi-Fi instead of leaving a question for another screen
+        autoRestore(app, asks = moveScreens.get() > 0)
+    }
+
+    /** A screen of the move between phones is built ([shown]) or gone: see [afterMove]. */
+    fun moveScreen(shown: Boolean) {
+        if (shown) moveScreens.incrementAndGet() else moveScreens.updateAndGet { maxOf(0, it - 1) }
+    }
+
+    /**
+     * The screen of the move was closed by the person. A question of the restore after the move that nobody
+     * answered goes with it ("חכה ל-Wi-Fi": the days come down at the next opening of the app on Wi-Fi), so it does
+     * not show later on the transfer screen over another action.
+     */
+    fun moveClosed() {
+        if (!RestoreRules.dropsAsk(flow.value, autoAsk)) return
+        autoAsk = false
+        pending = null
+        flow.update { if (RestoreRules.dropsAsk(it, true)) it.copy(ask = null) else it }
     }
 
     /**
      * The restore that follows a move, when one is still due for the account on the phone. [asks]: on mobile data
      * the question is put; without it the restore waits. False when nothing was started. A failure says nothing
-     * and leaves the restore due: nobody asked for it just now.
+     * and leaves the restore due: nobody asked for it just now. Failures are counted, and after a few the restore
+     * starts by itself once a day only ([RestoreRules.autoTries]): one day of the backup that cannot be read must
+     * not be asked for at every opening of the app.
      */
     private fun autoRestore(app: Context, asks: Boolean): Boolean {
         val prefs = TransferPrefs(app)
         if (!prefs.restoreDue || !RestoreRules.identified(prefs.movedIn, Api.account(app))) return false
+        if (!asks && !RestoreRules.autoTries(prefs.restoreFails, System.currentTimeMillis() - prefs.restoreFailMs)) return false
         return start(Flow.Restore) {
             try {
                 val days = PhoneDays(app)
@@ -381,11 +416,17 @@ object TransferModel {
                     AutoRestore.ASK -> {
                         pending = { download(app, days, missing, Flow.Restore, same = 0) }
                         end(null, Ask.Cellular(Flow.Restore, TransferCount.mb(missing.sumOf { it.first.bytes })))
+                        autoAsk = true
                     }
                 }
             } catch (e: CancellationException) {
                 throw e
-            } catch (_: Exception) {
+            } catch (e: Exception) {
+                // no signal is not the restore's failure: it is tried again at the next opening, as before
+                if (RestoreRules.autoFailCounts((e as? Api.Fail)?.status)) {
+                    prefs.restoreFails = prefs.restoreFails + 1
+                    prefs.restoreFailMs = System.currentTimeMillis()
+                }
                 end(null)
             }
         }
@@ -399,21 +440,29 @@ object TransferModel {
         return server.mapNotNull { b -> DayMerge.decide(local[b.day.date], b.day).takeIf { it != Merge.Keep }?.let { b to it } }
     }
 
-    private suspend fun download(ctx: Context, days: PhoneDays, list: List<Pair<BackedDay, Merge>>, f: Flow, same: Int) {
+    private suspend fun download(
+        ctx: Context, days: PhoneDays, list: List<Pair<BackedDay, Merge>>, f: Flow, same: Int,
+        // when the flow began, for its hotels: they are not written after "מחק הכול" (HotelPoints.era)
+        hotelEra: String = HotelPoints.era(ctx),
+    ) {
         flow.update { it.copy(busy = f) }
         val local = days.all().associateBy { it.date }
         val prefs = TransferPrefs(ctx)
         var count = MergeCount(kept = same)
-        // the hotel lines of the days that come down (Hotels: the first line of a day's copy), each with its day
-        val hotels = ArrayList<Pair<ExportDay, HotelPoint>>()
         list.forEachIndexed { i, (b, _) ->
             if (stopped) return@forEachIndexed
             progress(i, list.size)
+            // the hotel line of the day that comes down (Hotels: the first line of a day's copy)
+            val hotels = ArrayList<Pair<ExportDay, HotelPoint>>()
             val lines = BackupNet.get(ctx, b.day.date)?.let { raw -> Hotels.tap(lines = raw, onHotel = { h -> hotels.add(b.day to h) }) }
             val m = if (lines == null) Merge.Keep else merge(days, local[b.day.date], b.day, lines)
             // a day that came from the backup is in it as it is now: it does not go up again
             if (m != Merge.Keep) prefs.sent = prefs.sent + (b.day.date to days.stamp(b.day.date))
             count += m
+            // The hotel came with the day: the later marking of each site stays (spec 11: "ונקודת המלון של כל
+            // חופשה"). Taken now and not after the last day: a later day that fails leaves this one on the phone,
+            // and a day that is on the phone is never read from the backup again.
+            HotelPoints.restored(ctx, hotels, hotelEra)
         }
         progress(list.size, list.size)
         // the restore that a move asked for has run, whole or until "עצור": it does not start by itself again
@@ -422,8 +471,6 @@ object TransferModel {
         // just moved to its old account shows the old figure with the old days (spec 05: "מגיע מהשרת: הדמות השמורה
         // בעת שחזור"). A figure saved later on this phone stays.
         AvatarSync.restored(ctx)
-        // the hotels came with the days: the later marking of each site stays (spec 11: "ונקודת המלון של כל חופשה")
-        HotelPoints.restored(ctx, hotels)
         reread(days, Note.Result(f, count))
     }
 
@@ -457,19 +504,33 @@ object TransferModel {
         // days deleted on this phone that the server was not told of: whatever the switch and the network say
         sendDeleted(app)
         // The ski days of an account that moved to this phone and waited for Wi-Fi come down now (spec 11: "ב-Wi-Fi
-        // כברירת מחדל"). The backup of this opening then waits for the next one ([running]).
-        if (wifi && Prefs(app).onboardDone) autoRestore(app, asks = false)
+        // כברירת מחדל"). The backup check of this opening follows the restore, however it ends: a restore that
+        // fails again and again must not keep the days recorded on this phone out of the backup.
+        if (wifi && Prefs(app).onboardDone && autoRestore(app, asks = false)) {
+            val restoring = job
+            scope.launch {
+                restoring?.join()
+                backupStep(app)
+            }
+            return
+        }
+        backupStep(app)
+    }
+
+    /** The backup check itself ([BackupCheck]); never starts a restore, so it can follow one. */
+    private fun backupStep(app: Context) {
+        val prefs = TransferPrefs(app)
+        val wifi = PackNets.now(app) == PackNet.Wifi
         val step = BackupCheck.next(
             Prefs(app).onboardDone, Prefs(app).autoBackup, wifi, running, prefs.deleteBackupPending,
             System.currentTimeMillis() - prefs.lastBackupMs,
         )
         when (step) {
             BackupStep.Nothing -> Unit
-            BackupStep.DeleteOnServer -> scope.launch { deleteOnServer(app) }
-            BackupStep.Backup -> scope.launch {
-                // quietly: nothing of it shows on the screen, and a failure waits for the next opening
-                runCatching { syncWork(app, Flow.BackupNow, down = false, ask = false, quiet = true) }
-            }
+            // both through the one gate of the quiet steps, so the background job and this never send the same twice
+            BackupStep.DeleteOnServer -> scope.launch { deleteAllQuiet(app) }
+            // quietly: nothing of it shows on the screen, and a failure waits for the next opening
+            BackupStep.Backup -> scope.launch { backupQuiet(app) }
         }
     }
 
@@ -510,6 +571,7 @@ object TransferModel {
         // The hotel of a site goes up inside the copies of its days. One marked after its days were backed up has
         // its site's last day sent again, only when that copy in the backup is this phone's own as it is now.
         val hotels = HotelPoints.all(ctx)
+        val hotelEra = HotelPoints.era(ctx)
         val sentNow = prefs.sent
         val mine = phone.map { it.date }.filter { d -> sentNow[d].let { it != null && it == days.stamp(d) } }.toSet()
         val upload = plan.upload + HotelPoints.resend(ctx, hotels, phone, plan.upload.toSet(), mine)
@@ -526,6 +588,7 @@ object TransferModel {
                 prefs.dropDeleted(deleted)
                 for ((i, date) in upload.withIndex()) {
                     if (stopped && !quiet) break
+                    if (quiet) quietAlive()
                     if (!quiet) progress(i, upload.size + down0.size)
                     val day = byDate[date] ?: continue
                     // deleted a moment ago, while this runs: its copy does not go up after it. A day that was
@@ -535,14 +598,18 @@ object TransferModel {
                     val packed = days.packed(date, HotelPoints.dayLine(hotels, day.site)) ?: continue
                     BackupNet.put(ctx, day, stamp, packed)
                     prefs.sent = prefs.sent + (date to stamp)
-                    HotelPoints.wentUp(ctx, hotels, day)
+                    HotelPoints.wentUp(ctx, hotels, day, hotelEra)
                 }
             }
+            // "מחק הכול" while the quiet backup ran: nothing of it is asked or written after the phone was emptied
+            if (quiet) quietAlive()
             prefs.lastBackupMs = System.currentTimeMillis()
-            prefs.backedDays = BackupNet.list(ctx).size
+            val kept = BackupNet.list(ctx).size
+            if (quiet) quietAlive()
+            prefs.backedDays = kept
             if (down) {
                 val list = down0.map { (d, m) -> server.first { it.day.date == d.date } to m }
-                download(ctx, days, list, f, same = plan.same)
+                download(ctx, days, list, f, same = plan.same, hotelEra = hotelEra)
             } else if (!quiet) {
                 end(Note.Result(f, MergeCount(kept = plan.same)))
             }
@@ -590,8 +657,89 @@ object TransferModel {
     /** "כיבוי הגיבוי" answered "מחק מהשרת": without signal it waits for the next backup check ([maybeBackup]). */
     fun deleteBackup(ctx: Context) {
         val app = ctx.applicationContext
-        scope.launch { deleteOnServer(app) }
-        WorkPlan.backup(app)
+        scope.launch {
+            deleteOnServer(app)
+            // planned after the try, when the mark says how it ended: a request that did not arrive goes with the
+            // background job on the first network, also with the app closed
+            WorkPlan.backup(app)
+        }
+    }
+
+    // ------------------------------------------------------------------ the quiet steps (maybeBackup and app.skiin.work)
+
+    /** One quiet step at a time in the process: the automatic backup or "מחק מהשרת", whoever asked for it. */
+    private val quietBusy = AtomicBoolean(false)
+
+    /** "מחק הכול" while a quiet backup runs ([stopQuiet]): it stops at its next day and writes nothing more. */
+    @Volatile private var quietStop = false
+
+    private class QuietStopped : Exception()
+
+    /** A quiet backup or a quiet "מחק מהשרת" runs now. They never show in [running], which is of the screen's flows. */
+    val backupRunning: Boolean get() = quietBusy.get()
+
+    /** Stops the quiet backup that runs, if one does; the next one starts as usual. Returns at once. */
+    fun stopQuiet() {
+        quietStop = true
+    }
+
+    /** Inside the quiet backup, before each request and each write: ends it when it was stopped or its job cancelled. */
+    private suspend fun quietAlive() {
+        currentCoroutineContext().ensureActive()
+        if (quietStop) throw QuietStopped()
+    }
+
+    private suspend fun quietStep(work: suspend () -> Boolean): StepEnd {
+        if (running || !quietBusy.compareAndSet(false, true)) return StepEnd.Busy
+        quietStop = false
+        return try {
+            if (work()) StepEnd.Done else StepEnd.Failed
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            StepEnd.Failed
+        } finally {
+            quietBusy.set(false)
+        }
+    }
+
+    /**
+     * The automatic backup itself, up only, with nothing on the screen. It answers how it ended, so the background
+     * job need not guess: [StepEnd.Busy] when a flow of the screen or another quiet step runs (nothing was started,
+     * so the same days never go up twice), [StepEnd.Failed] when the server did not take it.
+     */
+    suspend fun backupQuiet(ctx: Context): StepEnd {
+        val app = ctx.applicationContext
+        return quietStep {
+            syncWork(app, Flow.BackupNow, down = false, ask = false, quiet = true)
+            true
+        }
+    }
+
+    /** A "מחק מהשרת" that waits, sent now; [StepEnd.Done] only when the server took it. */
+    suspend fun deleteAllQuiet(ctx: Context): StepEnd {
+        val app = ctx.applicationContext
+        return quietStep {
+            deleteOnServer(app)
+            !TransferPrefs(app).deleteBackupPending
+        }
+    }
+
+    /**
+     * The dates of the days deleted on this phone, sent now ([sendDeleted], with its end). [StepEnd.Busy] while a
+     * backup or a sync holds the days of the server: it takes the dates it knew of, and the rest go at the next try.
+     */
+    suspend fun deletedQuiet(ctx: Context): StepEnd {
+        val app = ctx.applicationContext
+        if (serverDays.isLocked) return StepEnd.Busy
+        return try {
+            pushDeleted(app)
+            if (TransferPrefs(app).deleted.isEmpty()) StepEnd.Done else StepEnd.Failed
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            StepEnd.Failed
+        }
     }
 
     /** Not in the spec: a day's file shrinks about this much in gzip; only for the size shown before a sync. */

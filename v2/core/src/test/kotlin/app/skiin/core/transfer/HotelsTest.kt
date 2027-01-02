@@ -175,4 +175,76 @@ class HotelsTest {
         // a hotel of a site without a ski day has no day to go with
         assertTrue(Hotels.resend(listOf(HotelPoint("s9", "place:x", 5)), emptyMap(), days, emptySet(), all).isEmpty())
     }
+
+    // ---- the fixes of wave 7
+
+    @Test
+    fun aPlaceMarkedAfterTheClockWasSetBackIsStillTheLaterOne() {
+        // the clock was ahead when x was marked; y is marked after it was set right
+        val ahead = Hotels.marked(emptyList(), "s1", "place:x", 5_000_000)
+        val now = Hotels.marked(ahead, "s1", "place:y", 1_000)
+        assertEquals(listOf(HotelPoint("s1", "place:y", 5_000_001)), now)
+        // the old marking still in another day's copy or an older file does not come back
+        assertEquals(now, Hotels.merge(now, ahead))
+        assertEquals(now, Hotels.merge(ahead, now))
+        // a clock that runs right stamps the marking with its own time
+        assertEquals(9_000_000L, Hotels.marked(ahead, "s1", "place:y", 9_000_000).single().savedMs)
+        // the last time there is has nothing after it: the marking is still taken
+        val end = listOf(HotelPoint("s1", "place:x", Long.MAX_VALUE))
+        assertEquals("place:y", Hotels.marked(end, "s1", "place:y", 1_000).single().place)
+    }
+
+    @Test
+    fun aHotelFromBeforeTheSitesIsFiledWithoutATime() {
+        val one = Hotels.adopted(emptyList(), "s1", "place:old")
+        assertEquals(listOf(HotelPoint("s1", "place:old", 0)), one)
+        // it is written and read like any other
+        assertEquals(one, Hotels.decode(Hotels.encode(one)))
+        // every real marking is later: on the phone, in a file, in the backup
+        assertEquals(listOf(HotelPoint("s1", "place:new", 1)), Hotels.merge(one, listOf(HotelPoint("s1", "place:new", 1))))
+        assertEquals("place:new", Hotels.marked(one, "s1", "place:new", 700).single().place)
+        // a site that has a hotel keeps it, and a place known at another site is not filed twice
+        assertEquals(listOf(a), Hotels.adopted(listOf(a), "s1", "place:old"))
+        assertEquals(listOf(a), Hotels.adopted(listOf(a), "s2", a.place))
+        assertEquals(listOf(a, HotelPoint("s2", "place:old", 0)), Hotels.adopted(listOf(a), "s2", "place:old"))
+        assertTrue(Hotels.adopted(emptyList(), "", "place:old").isEmpty())
+        assertTrue(Hotels.adopted(emptyList(), "s1", "").isEmpty())
+    }
+
+    @Test
+    fun noMoreHotelsThanTheLimit() {
+        val many = (1..500).map { HotelPoint("x$it", "p", it.toLong()) }
+        // the ones marked last stay
+        val cut = Hotels.bound(many)
+        assertEquals(Hotels.MAX_HOTELS, cut.size)
+        assertEquals(301L, cut.minOf { it.savedMs })
+        assertEquals(cut.sortedBy { it.site }, cut)
+        // the sites the reader knows stay first, whatever their time
+        val kept = Hotels.bound(many + a.copy(savedMs = 0), keep = setOf("s1"))
+        assertEquals(Hotels.MAX_HOTELS, kept.size)
+        assertTrue(kept.any { it.site == "s1" })
+        assertEquals(302L, kept.filter { it.site != "s1" }.minOf { it.savedMs })
+        // a list within the limit is left as it is
+        assertEquals(listOf(b, a), Hotels.bound(listOf(b, a)))
+        assertEquals(listOf(a), Hotels.bound(listOf(b, a), keep = setOf("s1"), max = 1))
+        // the phone's own storage reads no more either
+        assertEquals(Hotels.MAX_HOTELS, Hotels.decode(many.joinToString("\n") { "${it.site},${it.savedMs},${it.place}" }).size)
+    }
+
+    @Test
+    fun aFileFullOfHotelLinesGivesNoMoreThanTheLimit() {
+        val text = buildString {
+            append(head)
+            for (i in 1..5_000) append("hotel=x").append(i).append(",9000000000000,p\n")
+            append("hotel=s1,1900000000000,place:alpenhaus\n")
+            append("day=2030-01-16,s1,7\n")
+        }
+        val m = SkiinFile.parseManifest(text)
+        assertEquals(Hotels.MAX_HOTELS, m.hotels.size)
+        // the hotel of the file's own day is among them, though the others claim a later time
+        assertEquals(a, Hotels.of(m.hotels, "s1"))
+        // and a file within the limit keeps a hotel of a site without a day in it
+        val small = SkiinFile.parseManifest(head + "hotel=s2,1900000500000,place:chalet\nday=2030-01-16,s1,7\n")
+        assertEquals(listOf(b), small.hotels)
+    }
 }

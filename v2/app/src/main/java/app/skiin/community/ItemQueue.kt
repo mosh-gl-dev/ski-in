@@ -121,6 +121,7 @@ object ItemQueue {
                 continue
             }
             try {
+                if (!f.isFile) continue   // wiped by "מחק הכול" in the middle of this flush: not sent with a new account
                 Api.call(ctx, "POST", "/v1/sites/$site/items", body)
                 markSent(ctx)
                 f.delete()

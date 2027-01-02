@@ -1,5 +1,6 @@
 package app.skiin.nav
 
+import app.skiin.transfer.HotelPoints
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -136,7 +137,13 @@ fun NavPlanRoute(state: ShellState) {
                 }
             },
             quick = { q ->
-                val hotel = site?.let { s -> s.target(app.skiin.transfer.HotelPoints.of(context, s.doc.site).ifEmpty { prefs.navHotel }) }?.takeIf { it.onMap }
+                val hotel = site?.let { s ->
+                    val marked = HotelPoints.of(context, s.doc.site)
+                    val t = s.target(marked.ifEmpty { prefs.navHotel })?.takeIf { it.onMap }
+                    // a hotel kept from before the hotels had a site, found on this site's map, becomes this site's hotel
+                    if (marked.isEmpty() && t != null) HotelPoints.adopt(context, s.doc.site, prefs.navHotel)
+                    t
+                }
                 // "למלון" leads to the marked hotel; a second tap on it opens the list to mark another
                 if (q == Quick.HOTEL && hotel != null && nav.quick != Quick.HOTEL) nav.pickTo(hotel, Quick.HOTEL)
                 else state.go(Dest.NavPick(start = false, quick = q))
@@ -213,7 +220,7 @@ fun NavPickRoute(state: ShellState, start: Boolean, quick: Quick? = null) {
         lines = lines,
         onBack = { state.back() },
         onPick = {
-            if (quick == Quick.HOTEL) { val s = site; if (s != null) app.skiin.transfer.HotelPoints.mark(context, s.doc.site, it.id) else Prefs(context).navHotel = it.id }
+            if (quick == Quick.HOTEL) { val s = site; if (s != null) HotelPoints.mark(context, s.doc.site, it.id) else Prefs(context).navHotel = it.id }
             nav.pickTo(it, quick)
             state.back()
         },

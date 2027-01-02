@@ -19,6 +19,7 @@ import app.skiin.R
 import app.skiin.account.AccountData
 import app.skiin.core.handover.MoveCode
 import app.skiin.net.Api
+import app.skiin.transfer.TransferModel
 import app.skiin.ui.AskDialog
 import app.skiin.ui.DialogText
 import kotlinx.coroutines.Dispatchers
@@ -155,9 +156,16 @@ fun MoveInRoute(onBack: () -> Unit, onRestore: (() -> Unit)? = null, code: Strin
             MoveInFlow.enter(ctx, code)
         }
     }
+    // the restore that a move starts asks about mobile data only while this screen shows
+    DisposableEffect(Unit) {
+        TransferModel.moveScreen(shown = true)
+        onDispose { TransferModel.moveScreen(shown = false) }
+    }
     val close: () -> Unit = {
         val moved = MoveInFlow.step.value is MoveInStep.Done
         MoveInFlow.leave()
+        // "להוריד בסלולר?" that was not answered here is not left for another screen: the days wait for Wi-Fi
+        TransferModel.moveClosed()
         if (moved && onDone != null) onDone() else onBack()
     }
     // back: from the confirmation to the code; nothing while the server is asked or the account moves

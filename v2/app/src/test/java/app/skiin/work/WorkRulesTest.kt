@@ -17,11 +17,11 @@ class WorkRulesTest {
     private fun run(
         onboardDone: Boolean = true, hasAccount: Boolean = true, parked: Boolean = false, autoBackup: Boolean = true,
         wifi: Boolean = true, recording: Boolean = false, flowRunning: Boolean = false, deletePending: Boolean = false,
-        deletedWaiting: Boolean = false, hasSkiDays: Boolean = true, sinceBackupMs: Long = day,
+        deletedWaiting: Boolean = false, hasSkiDays: Boolean = true, sinceBackupMs: Long = day, restoreDue: Boolean = false,
     ) = WorkRules.backupRun(
         onboardDone = onboardDone, hasAccount = hasAccount, parked = parked, autoBackup = autoBackup, wifi = wifi,
         recording = recording, flowRunning = flowRunning, deletePending = deletePending, deletedWaiting = deletedWaiting,
-        hasSkiDays = hasSkiDays, sinceBackupMs = sinceBackupMs,
+        hasSkiDays = hasSkiDays, sinceBackupMs = sinceBackupMs, restoreDue = restoreDue,
     )
 
     private fun country(cc: String, cellular: Boolean = false, paused: Boolean = false, fails: Int = 0, user: Boolean = true, retryAt: Long = 0L) =
@@ -85,14 +85,65 @@ class WorkRulesTest {
         assertFalse(WorkRules.backupPending(false, true, false, deletePending = true, deletedWaiting = true))
     }
 
+    @Test
+    fun aDeleteFromTheServerThatWaitsBehindARunningFlowKeepsTheJob() {
+        // Skip would end the one-time job, and nothing would plan it again while the process lives
+        assertEquals(BackupRun.Wait, run(deletePending = true, flowRunning = true))
+        assertEquals(BackupRun.Wait, run(deletePending = true, flowRunning = true, autoBackup = false, wifi = false))
+        // the dates of deleted days go first; the look after them finds the request still waiting
+        assertEquals(BackupRun.Deleted, run(deletePending = true, flowRunning = true, deletedWaiting = true))
+        // nothing waits: a running flow is no reason to try again
+        assertEquals(BackupRun.Skip, run(flowRunning = true))
+        assertEquals(BackupRun.DeleteAll, run(deletePending = true, flowRunning = false))
+        // never on a phone that may not talk to the server
+        assertEquals(BackupRun.Skip, run(deletePending = true, flowRunning = true, hasAccount = false))
+        assertEquals(BackupRun.Skip, run(deletePending = true, flowRunning = true, parked = true))
+    }
+
+    @Test
+    fun theBackupWaitsForTheDaysOfAMovedAccountToComeDown() {
+        assertEquals(BackupRun.Skip, run(restoreDue = true))
+        assertEquals(BackupRun.Deleted, run(restoreDue = true, deletedWaiting = true))
+        assertEquals(BackupRun.DeleteAll, run(restoreDue = true, deletePending = true))
+    }
+
+    @Test
+    fun aRunEndsOnlyWhenItsStepWentThrough() {
+        assertTrue(WorkRules.backupOver(StepEnd.Done))
+        // another backup or a flow of the screen runs: tried again, with no waiting inside the run
+        assertFalse(WorkRules.backupOver(StepEnd.Busy))
+        assertFalse(WorkRules.backupOver(StepEnd.Failed))
+    }
+
+    @Test
+    fun thePlansAreLookedAtAgainWhenTheFirstRunEndsOrTheAccountChanges() {
+        assertTrue(WorkRules.replans(WorkRules.PREFS_APP, "onboardDone"))
+        assertTrue(WorkRules.replans(WorkRules.PREFS_APP, "autoBackup"))
+        assertTrue(WorkRules.replans(WorkRules.PREFS_NET, "account"))
+        // "התחל חשבון חדש בטלפון הזה" takes the mark away; a move away sets it
+        assertTrue(WorkRules.replans(WorkRules.PREFS_NET, "parked"))
+        // a cleared file ("מחק הכול")
+        assertTrue(WorkRules.replans(WorkRules.PREFS_APP, null))
+        assertTrue(WorkRules.replans(WorkRules.PREFS_NET, null))
+        assertFalse(WorkRules.replans(WorkRules.PREFS_APP, "mapFirst"))
+        assertFalse(WorkRules.replans(WorkRules.PREFS_NET, "base"))
+        assertFalse(WorkRules.replans("skiin.transfer", "account"))
+    }
+
     // ------------------------------------------------------------------ queue
 
     @Test
     fun theQueueJobIsPlannedOnlyWhenItemsWait() {
-        assertTrue(WorkRules.queueJob(onboardDone = true, parked = false, waiting = true))
-        assertFalse(WorkRules.queueJob(onboardDone = true, parked = false, waiting = false))
-        assertFalse(WorkRules.queueJob(onboardDone = true, parked = true, waiting = true))
-        assertFalse(WorkRules.queueJob(onboardDone = false, parked = false, waiting = true))
+        assertTrue(WorkRules.queueJob(onboardDone = true, hasAccount = true, parked = false, waiting = true))
+        assertFalse(WorkRules.queueJob(onboardDone = true, hasAccount = true, parked = false, waiting = false))
+        assertFalse(WorkRules.queueJob(onboardDone = true, hasAccount = true, parked = true, waiting = true))
+        assertFalse(WorkRules.queueJob(onboardDone = false, hasAccount = true, parked = false, waiting = true))
+    }
+
+    @Test
+    fun theQueueJobNeverMakesAnAccount() {
+        // a flush would make the account at its first call: the items of such a phone wait for a screen
+        assertFalse(WorkRules.queueJob(onboardDone = true, hasAccount = false, parked = false, waiting = true))
     }
 
     @Test

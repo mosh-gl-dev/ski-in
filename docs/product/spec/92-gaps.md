@@ -6,7 +6,7 @@
 ## חשבון, הגדרות, ייצוא וגיבוי
 
 - העברה בין טלפונים: קוד העברה בן 8 ספרות ו-QR בנויים (שרת ואפליקציה, שתי השורות ב"החשבון שלי", והודעת "החשבון עבר לטלפון אחר" בטלפון הישן); נבדק על מכשיר מול שרת מקומי. חסר: אמצעי שחזור (מספר טלפון + SMS) עדיין מוביל ל"בקרוב" ודורש ספק חיצוני; אין סורק QR בתוך האפליקציה (המצלמה של הטלפון פותחת את הקישור); אם השרת מופעל מחדש בין ההעברה לבין קבלת התשובה בטלפון החדש, החשבון נשאר בלי מפתח.
-- נקודות הכניסה לחשבון (הקישור "יש לי כבר חשבון" בכניסה הראשונה, "שחזור מגיבוי" ב"החופשות שלי" הריק, זיהוי לפני שחזור, הורדת הימים אחרי העברה, "התחל חשבון חדש" לפני קבוצה או גיבוי) נבנו ולא נבדקו על מכשיר.
+- נקודות הכניסה לחשבון (הקישור "יש לי כבר חשבון" בכניסה הראשונה, "שחזור מגיבוי" ב"החופשות שלי" הריק, זיהוי לפני שחזור, הורדת הימים אחרי העברה, "התחל חשבון חדש" לפני קבוצה או גיבוי) נבנו; על מכשיר נראה רק הקישור ב"החופשות שלי" הריק.
 - עבודות רקע (`app.skiin.work`, WorkManager): גיבוי יומי (בדיקה כל 3 שעות ב-Wi-Fi, לא בזמן הקלטה), שליחת תור התרומות כשיש רשת, והמשך הורדת מפות כשהאפליקציה סגורה (ריצות של 9 דקות בשרשרת, בלי שירות קדמי). לא נבדק על מכשיר עם אפליקציה סגורה. "מתחיל תוך 60 שניות מ-Wi-Fi" לא מובטח: אנדרואיד מחליט מתי להריץ.
 - נקודת המלון נשמרת בקובץ ובגיבוי לפי אתר (`HotelPoints`); מלון של אתר בלי יום גלישה בטלפון לא מגיע לגיבוי עד שיום באתר הזה עולה.
 - "מה שמור עליי בשרת": הרשימה מלאה ככל שהמידע קיים. השרת שומר עכשיו אישור תנאים ותוכניות טיול (`/v1/me/terms`, `/v1/me/plans`), אבל האפליקציה עוד לא שולחת אותם ולא קוראת את הספירות החדשות, ולכן הם עדיין מוצגים כ"בטלפון בלבד" (האפיון אומר שכן); השפה מוצגת רק כ"יש".
@@ -29,7 +29,7 @@
 
 ## דף אתר, קהילה, מזג אוויר
 
-- Map 'בחירת נקודה' mode (spec 07 'איפה על ההר') is built and seen on a phone: a crosshair on the map, 'בחר נקודה זו' returns the exact point and the nearest named element to the form. Missing: the same mode for the navigation destination, centring on my position, and the form shows only the element's name without its kind.
+- Map 'בחירת נקודה' mode (spec 07 'איפה על ההר') is built and seen on a phone: a crosshair on the map, 'בחר נקודה זו' returns the exact point and the nearest named element to the form. Missing: the same mode for the navigation destination. The point is chosen only on the view from above (no 3D in this mode) until map3d gives the ground point under the screen centre and wider camera limits.
 - Without the site's map the form only shows a text (AddFields.kt WhereRow); spec asks for the download question with the size in MB. Food / rent / map-fix cannot be sent at all for a site whose map is not on the phone.
 - Photo kind: the tile only shows 'soon' (AddInfoRoute.kt:177); no picker, no downscaling, no server support.
 - 'התרומות שלי': המסך בנוי (כולל סיבת דחייה ומחיקת פריט שבבדיקה), נפתח מדף האתר ומ'ההצעות שלי' ב'דבר אל המפה', ומציג גם הצעות עריכת מפה עם מצב וסיבת דחייה. חסרים: הכניסה ממסכי השותפים, התראה על אישור או דחייה, וספירת ההצעות ב'מה שמור עליי'.

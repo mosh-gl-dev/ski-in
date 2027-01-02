@@ -1,5 +1,7 @@
 package app.skiin.account
 
+import app.skiin.transfer.HotelPoints
+import app.skiin.work.WorkPlan
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
@@ -104,6 +106,8 @@ object AccountData {
     @Synchronized
     fun deleteAccount(ctx: Context): Boolean {
         val app = ctx.applicationContext
+        // the background jobs and the quiet backup stop before the key goes: none of them may make a new account
+        runCatching { WorkPlan.cancelAll(app) }
         val tried = current(app)
         // never had signal: there is no account on the server to delete
         val sent = tried == null || deleteOnServer(tried)
@@ -238,6 +242,7 @@ object AccountData {
         runCatching { GroupLine.stop() }
         runCatching { GroupRepo.reset() }
         runCatching { AvatarSync.reset() }
+        runCatching { HotelPoints.reset() }
         runCatching { WipeList.files(ctx.filesDir, ctx.cacheDir) }
         runCatching { Prefs(ctx).clearAll() }
         // and again now that the storage is empty: a screen may have read the old name into the group's state in

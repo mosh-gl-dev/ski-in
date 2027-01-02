@@ -114,7 +114,9 @@ class MainActivity : ComponentActivity() {
                 // already shows an older code takes its place, unless an account is moving right now.
                 val top = shell.top
                 LaunchedEffect(moveAsked, shell.booted, top) {
-                    if (!shell.booted || !prefs.onboardDone || top == null) return@LaunchedEffect
+                    if (!shell.booted || top == null) return@LaunchedEffect
+                    // in the first run the link is used only by "העברה מטלפון ישן" itself, which opens after the consent was saved
+                    if (!prefs.onboardDone && top !is Dest.MoveIn) return@LaunchedEffect
                     val code = app.skiin.handover.MoveLinkBox.waiting(applicationContext) ?: return@LaunchedEffect
                     when (MoveLinkOpen.of(onTop = (top as? Dest.MoveIn)?.let { it.code ?: "" }, code = code, idle = app.skiin.handover.MoveInFlow.idle)) {
                         MoveLinkOpen.OPEN -> shell.go(Dest.MoveIn(code))
@@ -150,7 +152,7 @@ class MainActivity : ComponentActivity() {
         app.skiin.handover.MoveLinkBox.keep(applicationContext, code)
         moveAsked++
         // not dropped without a word: the first run goes on, and the move opens after it
-        if (!Prefs(this).onboardDone) Toast.makeText(applicationContext, R.string.mv_link_waits, Toast.LENGTH_LONG).show()
+        if (!Prefs(this).onboardDone && shell.top !is Dest.MoveIn) Toast.makeText(applicationContext, R.string.mv_link_waits, Toast.LENGTH_LONG).show()
     }
 
     /** The file that still waits for the transfer model survives a rotation; a handed-over one is not asked about again. */

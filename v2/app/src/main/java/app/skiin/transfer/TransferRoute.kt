@@ -43,12 +43,23 @@ fun TransferRoute(
             Toast.makeText(ctx, R.string.tr_import_busy, Toast.LENGTH_LONG).show()
         }
     }
+    // "שחזור מגיבוי" was started on this visit of the screen and its answer did not come yet. The flows outlive the
+    // screen: an answer that comes after the screen was closed stays in the model, and the next visit, for any
+    // action, must not be sent to the identification by it.
+    var restoreAsked by rememberSaveable { mutableStateOf(false) }
+    val checkRestore: () -> Unit = {
+        restoreAsked = true
+        TransferModel.checkRestore(ctx)
+    }
     val identify = t.ask == Ask.Identify
     LaunchedEffect(identify) {
         if (identify) {
             // answered by leaving: back here, the screen does not send the person away a second time by itself
             TransferModel.dismiss()
-            (onIdentify ?: onAccount)()
+            if (RestoreRules.leavesToIdentify(restoreAsked)) {
+                restoreAsked = false
+                (onIdentify ?: onAccount)()
+            }
         }
     }
     var started by rememberSaveable { mutableStateOf(false) }
@@ -57,7 +68,7 @@ fun TransferRoute(
         started = true
         when (start) {
             Flow.Import -> pick.launch(arrayOf("*/*"))
-            Flow.Restore -> TransferModel.checkRestore(ctx)
+            Flow.Restore -> checkRestore()
             Flow.Sync -> TransferModel.sync(ctx)
             Flow.BackupNow -> TransferModel.backupNow(ctx)
             // export waits for the answer to its privacy warning
@@ -72,7 +83,7 @@ fun TransferRoute(
             export = { save.launch(SkiinFile.fileName(LocalDate.now())) },
             // any type: Android does not know ".skiin", and the file is checked by its content
             import = { pick.launch(arrayOf("*/*")) },
-            restore = { TransferModel.checkRestore(ctx) },
+            restore = checkRestore,
             backupCell = { TransferModel.backupNow(ctx) },
             stop = { TransferModel.stop() },
             dismiss = { TransferModel.dismiss() },

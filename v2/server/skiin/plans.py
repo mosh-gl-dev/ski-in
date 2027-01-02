@@ -15,8 +15,9 @@ listed by search engines, "הדף הוסר" once the link is ended). The page sh
 saved again is what the link shows. It is built from the fields named in `page` only, every value escaped; it has
 no script, no picture, no link out, and nothing of the account (no name, no id, no time of saving).
 
-A link is 128 random bits. It is not written to the log: the handler swaps the request's path for "/p" before the
-answer is logged (web.py logs the path of every call).
+A link is 128 random bits. It is not written to the log: web.py logs every path under "/p/" as "/p" (web.log_path),
+whatever the method, the result or the failure, so a link that did not reach the page's handler (a HEAD of a
+previewer, a link pasted with a ")" after it, a refused body) is not logged either.
 
 All of it is keyed by the account, so a move to another phone (skiin/handover.py) keeps it, and the deletion of the
 account, by its user or for being dormant, deletes it (a step of Store.delete_account). Plans and the terms do not
@@ -46,6 +47,7 @@ DATE_RE = re.compile(r'^(\d{4})-(\d{2})-(\d{2})$')
 
 HE_FULL = 'אפשר לשמור עד 10 תוכניות. מחק תוכנית ונסה שוב'       # spec 12, the check of the eleventh plan
 HE_BIG = 'התוכנית גדולה מדי לשמירה'                              # not in the spec
+TERMS_ORDER = 'ORDER BY recv DESC, t DESC, version DESC'       # the last heard by the server first
 HE_GONE = 'הדף הוסר'                                            # spec 12
 
 SCHEMA = """
@@ -56,7 +58,8 @@ CREATE TABLE IF NOT EXISTS plans(account TEXT NOT NULL, id TEXT NOT NULL, body T
 CREATE TABLE IF NOT EXISTS plan_links(link TEXT PRIMARY KEY, account TEXT NOT NULL, plan TEXT NOT NULL,
   t INTEGER NOT NULL, UNIQUE(account, plan));
 """
-# terms: t is when the phone says the user accepted (never later than the server's now), recv when the server heard.
+# terms: t is when the phone says the user accepted (never later than the server's now), recv when the server heard;
+# the order of the versions is by recv.
 # plans: body is the plan as JSON text. plan_links: one live link a plan at most.
 
 LEVELS = {'beginner': 'מתחיל', 'intermediate': 'בינוני', 'advanced': 'מתקדם'}     # core/planner/Trip.kt, Level.key
@@ -64,7 +67,7 @@ LEVELS = {'beginner': 'מתחיל', 'intermediate': 'בינוני', 'advanced': 
 
 def parse_plan(raw):
     """The plan of a PUT body as the JSON text that is kept: a JSON object, not too deep, without numbers that are
-    not JSON (NaN) and without half a character (a lone surrogate), so it can always be sent back. 400 bad_plan."""
+    not JSON (NaN, or one too large to be a number: 1e999) and without half a character (a lone surrogate), so it can always be sent back. 400 bad_plan."""
     def no(_):
         raise ValueError('not a JSON number')
     try:
@@ -80,10 +83,11 @@ def parse_plan(raw):
             break
     else:
         raise Err(400, 'bad_plan')
-    text = json.dumps(v, ensure_ascii=False, separators=(',', ':'))
     try:
+        # allow_nan: a number that overflowed to infinity while it was read is refused, not kept as "Infinity"
+        text = json.dumps(v, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
         text.encode('utf-8')
-    except UnicodeEncodeError:
+    except (ValueError, RecursionError):                       # UnicodeEncodeError is a ValueError
         raise Err(400, 'bad_plan')
     return text
 
@@ -110,6 +114,8 @@ class Plans:
         r('DELETE', r'/v1/me/plans/%s/share' % PID, self.h_unshare)
         # public, and logged like the other public site data: without the failure's text (web.py, 'quiet')
         r('GET', r'/p/%s' % LINK, self.h_page, auth='quiet')
+        # a link that lost or gained a character on its way (a "." or ")" after it) gets the page too, not JSON
+        r('GET', r'/p(?:/.*)?', self.h_gone, auth='quiet')
 
     def _need_account(self, aid):
         """Inside a transaction: a call that got its account id just before the account was deleted must not leave a
@@ -129,7 +135,8 @@ class Plans:
     # ------------------------------------------------------------------ the terms
 
     def terms(self, aid):
-        rows = self.st.q('SELECT version, t FROM terms WHERE account=? ORDER BY t DESC, recv DESC, version DESC', aid)
+        # the last is the one the server heard last (recv): the phone's clock (t) may be behind, and is only shown
+        rows = self.st.q('SELECT version, t FROM terms WHERE account=? ' + TERMS_ORDER, aid)
         last = rows[0] if rows else (None, None)
         return {'version': last[0], 't': last[1], 'accepted': [{'version': r[0], 't': r[1]} for r in rows]}
 
@@ -147,7 +154,7 @@ class Plans:
             # a phone clock ahead of the server's: nothing was accepted later than now
             st.db.execute('INSERT OR IGNORE INTO terms VALUES(?,?,?,?)', (aid, version, min(t or now, now), now))
             st.db.execute('DELETE FROM terms WHERE account=? AND version NOT IN (SELECT version FROM terms '
-                          'WHERE account=? ORDER BY t DESC, recv DESC, version DESC LIMIT ?)', (aid, aid, TERMS_MAX))
+                          'WHERE account=? ' + TERMS_ORDER + ' LIMIT ?)', (aid, aid, TERMS_MAX))
             return self.terms(aid)
 
     def h_terms(self, rq):
@@ -255,12 +262,12 @@ class Plans:
         return json.loads(r[0]) if r else None
 
     def h_page(self, rq, link):
-        handler = getattr(rq, 'handler', None)
-        if handler is not None:
-            handler.path = '/p'                        # the log gets the kind of call, never the link
-        plan = self.shared(link)
+        plan = self.shared(link)                       # the log line is "anon /p" (web.log_path), never the link
         text = self.page(plan) if plan is not None else gone_page()
         return (200 if plan is not None else 404), text.encode('utf-8'), dict(PAGE_HEADERS)
+
+    def h_gone(self, rq):
+        return 404, gone_page().encode('utf-8'), dict(PAGE_HEADERS)
 
     def page(self, plan):
         s = self.st.cat.by_id.get(plan.get('site')) if isinstance(plan.get('site'), str) else None

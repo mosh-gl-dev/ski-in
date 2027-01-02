@@ -30,6 +30,24 @@ enum class BackupRun {
 
     /** The daily backup. */
     Backup,
+
+    /**
+     * A "מחק מהשרת" waits and cannot go now, because a flow of the open app runs: the job is tried again, so the
+     * one-time job does not end before the request has really gone.
+     */
+    Wait,
+}
+
+/** How a step of the backup job ended (what TransferModel's quiet functions answer). */
+enum class StepEnd {
+    /** It went through, or there was nothing to send. */
+    Done,
+
+    /** A flow of the open app or another backup runs right now: nothing was started. */
+    Busy,
+
+    /** No answer, a refusal of the server, or "מחק הכול" in the middle. */
+    Failed,
 }
 
 /** How a run of the queue job ends. */
@@ -65,10 +83,6 @@ object WorkRules {
      * on Wi-Fi after the recording stopped. Not in the spec.
      */
     const val BACKUP_LOOK_HOURS = 3L
-
-    /** Not in the spec: how long a run waits for the backup to end, and for the small requests (the deletions). */
-    const val BACKUP_WAIT_MS = 5 * 60_000L
-    const val SMALL_WAIT_MS = 60_000L
 
     /** Not in the spec: the first wait after a run that has to be tried again; doubled each time by WorkManager. */
     const val BACKUP_BACKOFF_MIN = 10L
@@ -108,24 +122,60 @@ object WorkRules {
      * phone does nothing. The order is that of [BackupCheck]. The backup waits while the recording runs (spec 11:
      * "פעם ביום, אחרי סוף יום הגלישה"), and is not started on a phone with nothing to send ([hasSkiDays], or
      * deletions). The deleted dates are small and go in any case.
+     *
+     * [flowRunning]: a flow of the open app or another backup runs. A "מחק מהשרת" that waits behind it is [BackupRun.Wait]
+     * and not Skip, so the job stays until the request went. [restoreDue]: the ski days of an account that moved to
+     * this phone did not come down yet; the backup waits for them as in the open app (the restore goes first), and
+     * the job itself never starts a restore.
      */
     fun backupRun(
         onboardDone: Boolean, hasAccount: Boolean, parked: Boolean, autoBackup: Boolean, wifi: Boolean, recording: Boolean,
         flowRunning: Boolean, deletePending: Boolean, deletedWaiting: Boolean, hasSkiDays: Boolean, sinceBackupMs: Long,
+        restoreDue: Boolean = false,
     ): BackupRun {
         if (!onboardDone || !hasAccount || parked) return BackupRun.Skip
         val small = if (deletedWaiting) BackupRun.Deleted else BackupRun.Skip
         return when (BackupCheck.next(onboardDone, autoBackup, wifi, flowRunning, deletePending, sinceBackupMs)) {
             BackupStep.DeleteOnServer -> BackupRun.DeleteAll
-            BackupStep.Backup -> if (recording || !(hasSkiDays || deletedWaiting)) small else BackupRun.Backup
-            BackupStep.Nothing -> small
+            BackupStep.Backup -> if (recording || restoreDue || !(hasSkiDays || deletedWaiting)) small else BackupRun.Backup
+            BackupStep.Nothing -> when {
+                deletedWaiting -> BackupRun.Deleted
+                flowRunning && deletePending -> BackupRun.Wait
+                else -> BackupRun.Skip
+            }
         }
     }
 
+    /**
+     * Is the run over, or is the job tried again with its backoff. Only a step that went through ends it: one that
+     * failed or found another flow running is tried again at once by the answer, with no waiting inside the run.
+     */
+    fun backupOver(end: StepEnd): Boolean = end == StepEnd.Done
+
+    /**
+     * Does a change of a stored value ask for the plans to be looked at again. [file] is the preferences file and
+     * [key] the value that changed; null is a clearing of the whole file. The values are those the plans read: the
+     * end of the first run and the backup switch (Prefs), the account and the mark of a moved account (Api).
+     */
+    fun replans(file: String, key: String?): Boolean = when (file) {
+        PREFS_APP -> key == null || key == "onboardDone" || key == "autoBackup"
+        PREFS_NET -> key == null || key == "account" || key == "parked"
+        else -> false
+    }
+
+    /** The preferences files of Prefs and of net/Api.kt. */
+    const val PREFS_APP = "skiin"
+    const val PREFS_NET = "skiin.net"
+
     // ------------------------------------------------------------------ the community queue
 
-    /** Is the queue job planned: only when items wait, and never on a parked phone (its items would be refused). */
-    fun queueJob(onboardDone: Boolean, parked: Boolean, waiting: Boolean): Boolean = onboardDone && !parked && waiting
+    /**
+     * Is the queue job planned, and does a run of it send: only when items wait, never on a parked phone (its items
+     * would be refused), and never on a phone without an account: the first call of a flush would make one, and no
+     * job makes an account (decision 162). Such items wait for a flush of a screen.
+     */
+    fun queueJob(onboardDone: Boolean, hasAccount: Boolean, parked: Boolean, waiting: Boolean): Boolean =
+        onboardDone && hasAccount && !parked && waiting
 
     /**
      * After a flush. Items that wait only for a display name are not tried again by the job: only a screen can ask

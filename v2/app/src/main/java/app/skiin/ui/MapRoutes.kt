@@ -84,12 +84,17 @@ fun SiteMapRoute(state: ShellState, site: String) {
 /**
  * "מפת ההר" of [site] in "בחירת נקודה" mode for "איפה על ההר" of "הוספת מידע" (spec 07). "בחר נקודה זו" hands the
  * point under the cross to the form through [PointPick] and goes back; "בטל" and back return without a point.
- * The site the map showed before is shown again when this screen closes.
+ * The site the map showed before is shown again when this screen closes. When no map was opened in this process
+ * yet, that is the site [MapSite.ensure] chooses (the one the phone is at), and not the flow's default: the entries
+ * that only call ensure (the group's "הראה במפה", a question's notification) must not get the shipped site afterwards.
  */
 @Composable
 fun MapPickRoute(state: ShellState, site: String) {
     val context = LocalContext.current
-    val before = remember(site) { MapSite.current.value.also { MapSite.open(site) } }
+    val before = remember(site) {
+        MapSite.ensure(context)
+        MapSite.current.value.also { MapSite.open(site) }
+    }
     DisposableEffect(site) { onDispose { if (before != site && MapSite.current.value == site) MapSite.open(before) } }
     val shown by MapSite.current.collectAsStateWithLifecycle()
     // "בשטח האתר" as the server checks it: the catalogue's outline of the site and 2 km

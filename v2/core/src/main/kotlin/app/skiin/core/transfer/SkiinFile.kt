@@ -130,7 +130,12 @@ object SkiinFile {
         val avatar = Avatar.decode(one("avatar"))
         val avatarMs = if (avatar == null) 0L else one("avatar_t")?.toLongOrNull()?.coerceAtLeast(0L) ?: 0L
         // A hotel line this reader cannot read is skipped like a key it does not know, never a broken file.
-        val hotels = Hotels.merge(emptyList(), kv.filter { it.first == Hotels.KEY }.mapNotNull { Hotels.parse(it.second) })
+        // No more than Hotels.MAX_HOTELS are taken, the ones of the sites of the file's days first: a file made with
+        // hundreds of thousands of hotel lines must not fill the phone's storage.
+        val hotels = Hotels.bound(
+            Hotels.merge(emptyList(), kv.filter { it.first == Hotels.KEY }.mapNotNull { Hotels.parse(it.second) }),
+            keep = days.mapTo(HashSet()) { it.site },
+        )
         return Manifest(version, created, one("app") ?: "", one("rules")?.toIntOrNull() ?: 0, days, avatar, avatarMs, hotels)
     }
 

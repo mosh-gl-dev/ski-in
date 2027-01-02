@@ -92,4 +92,50 @@ class RestoreRulesTest {
         assertEquals(RestoreSays.Hint, RestoreLineRules.says(TransferState(note = Note.Result(Flow.Import, MergeCount(added = 3)))))
         assertEquals(RestoreSays.Hint, RestoreLineRules.says(TransferState(ask = Ask.Identify)))
     }
+
+    @Test
+    fun aRestoreThatKeepsFailingIsTriedOnceADayAndNeverGivenUp() {
+        val day = RestoreRules.AUTO_AGAIN_MS
+        // the first failures: tried again at every opening of the app on Wi-Fi
+        assertTrue(RestoreRules.autoTries(fails = 0, sinceFailMs = 0))
+        assertTrue(RestoreRules.autoTries(fails = RestoreRules.AUTO_TRIES - 1, sinceFailMs = 1_000))
+        // after them: not at every opening, so the backup of the phone's own days is not held behind it
+        assertFalse(RestoreRules.autoTries(fails = RestoreRules.AUTO_TRIES, sinceFailMs = 1_000))
+        assertFalse(RestoreRules.autoTries(fails = 50, sinceFailMs = day - 1))
+        // but once a day, for as long as it is due
+        assertTrue(RestoreRules.autoTries(fails = RestoreRules.AUTO_TRIES, sinceFailMs = day))
+        assertTrue(RestoreRules.autoTries(fails = 50, sinceFailMs = 3 * day))
+        // the clock of the phone went back: not held forever
+        assertTrue(RestoreRules.autoTries(fails = 50, sinceFailMs = -5_000))
+    }
+
+    @Test
+    fun noSignalIsNotCountedAsAFailureOfTheRestore() {
+        assertFalse(RestoreRules.autoFailCounts(0))
+        // the server refused or broke, or the day could not be read or written on the phone
+        assertTrue(RestoreRules.autoFailCounts(500))
+        assertTrue(RestoreRules.autoFailCounts(401))
+        assertTrue(RestoreRules.autoFailCounts(null))
+    }
+
+    @Test
+    fun theUnansweredQuestionOfTheRestoreAfterAMoveGoesWithTheMoveScreen() {
+        val asked = TransferState(ask = Ask.Cellular(Flow.Restore, 12))
+        assertTrue(RestoreRules.dropsAsk(asked, auto = true))
+        // "שחזר" on the transfer screen asked the same question: it is the person's own and stays
+        assertFalse(RestoreRules.dropsAsk(asked, auto = false))
+        // other questions and a flow that runs are never touched
+        assertFalse(RestoreRules.dropsAsk(TransferState(ask = Ask.Cellular(Flow.Sync, 12)), auto = true))
+        assertFalse(RestoreRules.dropsAsk(TransferState(ask = Ask.Restore(3, 1)), auto = true))
+        assertFalse(RestoreRules.dropsAsk(TransferState(ask = Ask.Identify), auto = true))
+        assertFalse(RestoreRules.dropsAsk(TransferState(busy = Flow.Restore, ask = Ask.Cellular(Flow.Restore, 12)), auto = true))
+        assertFalse(RestoreRules.dropsAsk(TransferState(), auto = true))
+    }
+
+    @Test
+    fun onlyTheVisitThatStartedTheRestoreLeavesForTheIdentification() {
+        assertTrue(RestoreRules.leavesToIdentify(startedHere = true))
+        // the answer of a check whose screen was closed before it came: "ייצוא" or "ייבוא" opened later stay put
+        assertFalse(RestoreRules.leavesToIdentify(startedHere = false))
+    }
 }

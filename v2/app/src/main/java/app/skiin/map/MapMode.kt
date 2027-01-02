@@ -53,6 +53,21 @@ object MapModes {
         MapMode.VIEW -> MapShows(me = false, friends = false, question = false, route = true, plan = true, mic = true, siteLines = true, dev = false, pick = false)
         MapMode.PICK -> MapShows(me = true, friends = false, question = false, route = false, plan = false, mic = false, siteLines = false, dev = false, pick = true)
     }
+
+    /**
+     * The mode the map of [site] opens in from a card that can stand for the site the phone is at ([here], "" when
+     * it is at none): "חי" there, "צפייה" anywhere else (spec 11, the globe: on the "אתה כאן" card the map opens in
+     * "חי" and not in "צפייה").
+     */
+    fun opens(site: String, here: String): MapMode = if (site.isNotEmpty() && site == here) MapMode.LIVE else MapMode.VIEW
+
+    /**
+     * Whether the map is drawn in 3D: the user's choice ([wanted]), except in "בחירת נקודה", which is always seen
+     * from above. There the middle of the screen is exactly a point of the map and can reach the village outside the
+     * lines; the 3D camera is held inside the lines' bounds and its middle is not the ground under the cross while
+     * its height still follows a drag.
+     */
+    fun view3d(mode: MapMode, wanted: Boolean): Boolean = wanted && mode != MapMode.PICK
 }
 
 /** A point of the site map in site metres. */
@@ -134,6 +149,13 @@ object PickRules {
         }
         return best
     }
+
+    /**
+     * What the pick card shows and hands to the form for [near]: the name with its kind as [of] writes it ("מסלול ·
+     * 81", "תחנה עליונה · B2"), or [noName] when the map names nothing there, so a chosen point always has a text.
+     */
+    fun label(near: PickNear?, noName: String, of: (kind: SpotKind, name: String) -> String): String =
+        near?.spot?.takeIf { it.name.isNotBlank() }?.let { of(it.kind, it.name) }?.takeIf { it.isNotBlank() } ?: noName
 
     /** The point of [lines] nearest (e, n) and its distance: east, north, metres. Null when they have no point. */
     internal fun nearestOn(lines: List<Line>, e: Double, n: Double): DoubleArray? {

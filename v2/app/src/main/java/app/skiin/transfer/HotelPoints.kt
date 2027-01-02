@@ -12,8 +12,12 @@ import java.time.LocalDate
  * "ונקודת המלון של כל חופשה"). Kept in the settings file of [Prefs] beside the hotel the route planner reads
  * (Prefs.navHotel), so deleting the account empties it with the rest (Prefs.clearAll). Any thread.
  *
- * The route planner keeps one marked place and not the site it is at. Until it marks through [mark], a place it
- * saved that is not known here yet is taken as the hotel of the site the map showed last ([all]).
+ * The route planner keeps one marked place and not the site it is at. A place it saved before the hotels had a site
+ * is filed under a site only once the planner found it on that site's map ([adopt]); nothing is guessed from the
+ * map that was shown last, which may be of another site.
+ *
+ * "מחק הכול" must not get the erased person's hotels back from a restore that was still running: what a flow
+ * writes ([take], [restored], [wentUp]) is dropped when the storage was emptied since the flow began ([era]).
  */
 object HotelPoints {
     /** The file of Prefs. */
@@ -21,22 +25,41 @@ object HotelPoints {
     private const val KEY = "navHotels"
     /** For each site, which day's copy in the backup carries its hotel (Hotels.carried), one "site=..." a line. */
     private const val KEY_SENT = "navHotelsSent"
+    /** Written once into the file; emptied with it by Prefs.clearAll, which is how a flow sees the deletion. */
+    private const val KEY_ERA = "navHotelsEra"
     private val lock = Any()
+    /** Goes up on [reset]: the deletion of the account, for a flow that began before it. */
+    @Volatile private var epoch = 0
 
     private fun sp(ctx: Context) = ctx.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
-    /** Every hotel the phone knows, one a site. */
-    fun all(ctx: Context): List<HotelPoint> = synchronized(lock) {
+    /**
+     * What a flow (import, restore, sync) takes when it begins and gives back with what it writes: the writing is
+     * dropped when everything of the person was deleted in between. Two signs, as either may be the one that is
+     * seen: [reset], and a mark in the file that Prefs.clearAll empties with the rest.
+     */
+    fun era(ctx: Context): String = synchronized(lock) {
         val sp = sp(ctx)
-        val stored = Hotels.decode(sp.getString(KEY, ""))
-        val prefs = Prefs(ctx)
-        val place = prefs.navHotel
-        val site = prefs.lastMapSite
-        if (place.isEmpty() || site.isEmpty() || stored.any { it.place == place }) return@synchronized stored
-        val now = Hotels.marked(stored, site, place, System.currentTimeMillis())
-        if (now != stored) sp.edit().putString(KEY, Hotels.encode(now)).apply()
-        now
+        var mark = sp.getString(KEY_ERA, "").orEmpty()
+        if (mark.isEmpty()) {
+            mark = System.currentTimeMillis().toString(36) + "-" + System.nanoTime().toString(36)
+            sp.edit().putString(KEY_ERA, mark).apply()
+        }
+        "$epoch:$mark"
     }
+
+    /** Call under [lock]. True when [era] is still the phone's: null is a writing that belongs to no flow. */
+    private fun live(ctx: Context, era: String?): Boolean =
+        era == null || era == "$epoch:" + sp(ctx).getString(KEY_ERA, "").orEmpty()
+
+    /**
+     * Everything of the person is being deleted (AccountData.wipe, before the storage is emptied): what a flow
+     * that began before writes from now on is dropped.
+     */
+    fun reset() = synchronized(lock) { epoch++ }
+
+    /** Every hotel the phone knows, one a site. */
+    fun all(ctx: Context): List<HotelPoint> = synchronized(lock) { Hotels.decode(sp(ctx).getString(KEY, "")) }
 
     /** The id of the place marked as the hotel at [site]; empty when none was. */
     fun of(ctx: Context, site: String): String = Hotels.of(all(ctx), site)?.place.orEmpty()
@@ -51,16 +74,33 @@ object HotelPoints {
     }
 
     /**
+     * [place], the hotel the route planner kept from before the hotels had a site (Prefs.navHotel alone), is on
+     * the map of [site]: the caller found it there. It becomes that site's hotel with "time not known", so any
+     * real marking, here or in a file or the backup, is the later one. Nothing changes when the site has a hotel
+     * or the place is the hotel of another site. True when it was filed.
+     */
+    fun adopt(ctx: Context, site: String, place: String): Boolean = synchronized(lock) {
+        val sp = sp(ctx)
+        val stored = Hotels.decode(sp.getString(KEY, ""))
+        val now = Hotels.adopted(stored, site, place)
+        if (now == stored) return@synchronized false
+        sp.edit().putString(KEY, Hotels.encode(now)).apply()
+        true
+    }
+
+    /**
      * The hotels of an imported file or of the backup. For each site the later marking stays (Hotels.merge), and
      * nothing is taken away. The one place the route planner reads follows: a phone that had none gets the hotel
      * marked last, and a phone whose own hotel was replaced by a later marking gets that one. True when something
-     * changed.
+     * changed. No more than Hotels.MAX_HOTELS are kept, the phone's own sites first. [era] is the flow's ([era]):
+     * nothing is written when the person's data was deleted since.
      */
-    fun take(ctx: Context, incoming: List<HotelPoint>): Boolean {
+    fun take(ctx: Context, incoming: List<HotelPoint>, era: String? = null): Boolean {
         if (incoming.isEmpty()) return false
-        val before = all(ctx)
         return synchronized(lock) {
-            val after = Hotels.merge(before, incoming)
+            if (!live(ctx, era)) return@synchronized false
+            val before = Hotels.decode(sp(ctx).getString(KEY, ""))
+            val after = Hotels.bound(Hotels.merge(before, incoming), keep = before.mapTo(HashSet()) { it.site })
             if (after == before) return@synchronized false
             sp(ctx).edit().putString(KEY, Hotels.encode(after)).apply()
             val prefs = Prefs(ctx)
@@ -92,12 +132,14 @@ object HotelPoints {
         Hotels.resend(hotels, sent(ctx), phone, uploading, mine)
 
     /** The copy of [day] is in the backup with the hotel of its site in it: sent now, or just restored. */
-    fun wentUp(ctx: Context, hotels: List<HotelPoint>, day: ExportDay) {
+    fun wentUp(ctx: Context, hotels: List<HotelPoint>, day: ExportDay, era: String? = null) {
         val h = Hotels.of(hotels, day.site) ?: return
-        note(ctx, day.date, h)
+        note(ctx, day.date, h, era)
     }
 
-    private fun note(ctx: Context, date: LocalDate, h: HotelPoint) = synchronized(lock) { putSent(ctx, sent(ctx) + (h.site to Hotels.carried(date, h))) }
+    private fun note(ctx: Context, date: LocalDate, h: HotelPoint, era: String?) = synchronized(lock) {
+        if (live(ctx, era)) putSent(ctx, sent(ctx) + (h.site to Hotels.carried(date, h)))
+    }
 
     /** The whole backup was deleted on the server: no hotel is in it any more. */
     fun forgetSent(ctx: Context) = synchronized(lock) { sp(ctx).edit().remove(KEY_SENT).apply() }
@@ -105,11 +147,13 @@ object HotelPoints {
     /**
      * The hotels that came down with the days of a restore or a sync, each with the day that carried it. They are
      * taken like those of a file ([take]); one that is the phone's hotel afterwards is noted as being in the backup.
+     * Called as each day comes down, so a restore that is cut later keeps the hotels of the days it wrote. [era]
+     * as in [take].
      */
-    fun restored(ctx: Context, found: List<Pair<ExportDay, HotelPoint>>) {
+    fun restored(ctx: Context, found: List<Pair<ExportDay, HotelPoint>>, era: String? = null) {
         if (found.isEmpty()) return
-        take(ctx, found.map { it.second })
+        take(ctx, found.map { it.second }, era)
         val now = all(ctx)
-        for ((day, h) in found) if (Hotels.of(now, h.site) == h) note(ctx, day.date, h)
+        for ((day, h) in found) if (Hotels.of(now, h.site) == h) note(ctx, day.date, h, era)
     }
 }

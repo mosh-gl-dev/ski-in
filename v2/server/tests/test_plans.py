@@ -97,6 +97,26 @@ class Terms(PlansBase):
         self.assertEqual((b['version'], b['t']), ('2', T0 + DAY))
         self.assertEqual([a['version'] for a in b['accepted']], ['2', '1'])
 
+    def test_a_phone_clock_that_is_behind_does_not_hide_the_newer_acceptance(self):
+        aid, tok = self.new()
+        self.call('PUT', '/v1/me/terms', {'version': '1', 't': T0}, tok)
+        self.clock.t = T0 + 40 * DAY
+        b = self.call('PUT', '/v1/me/terms', {'version': '2', 't': T0 - 30 * DAY}, tok)[1]
+        self.assertEqual((b['version'], b['t']), ('2', T0 - 30 * DAY))  # the last heard; the phone's time is shown
+        self.assertEqual([a['version'] for a in b['accepted']], ['2', '1'])
+        self.assertEqual(self.call('GET', '/v1/me/terms', token=tok)[1]['version'], '2')
+
+    def test_the_twenty_first_version_with_an_old_phone_time_is_the_one_kept(self):
+        aid, tok = self.new()
+        for i in range(pl.TERMS_MAX):
+            self.clock.t = T0 + i * DAY
+            self.call('PUT', '/v1/me/terms', {'version': 'v%d' % i}, tok)
+        self.clock.t = T0 + 100 * DAY
+        s, b = self.call('PUT', '/v1/me/terms', {'version': 'new', 't': T0 - 300 * DAY}, tok)
+        self.assertEqual((s, b['version'], len(b['accepted'])), (200, 'new', pl.TERMS_MAX))
+        self.assertEqual(b['accepted'][-1]['version'], 'v1')            # the first heard went, not the new one
+        self.assertEqual(self.rows(aid)[0], pl.TERMS_MAX)
+
     def test_bad_input_keeps_nothing(self):
         aid, tok = self.new()
         for body in ({}, {'version': ''}, {'version': 7}, {'version': 'x' * 33}, {'version': '<b>'}, {'version': 'a b'}):
@@ -185,6 +205,22 @@ class SavedPlans(PlansBase):
         ok = b'{"a":' * 8 + b'1' + b'}' * 8
         self.assertEqual(self.call('PUT', '/v1/me/plans/x', ok, tok)[0], 200)
         self.assertEqual(self.rows(aid)[1], 1)
+
+    def test_a_number_too_large_to_be_a_number_is_refused(self):
+        aid, tok = self.new()
+        for raw in (b'{"days":1e999}', b'{"days":-1e999}', b'{"a":[{"b":[1,2,1e400]}]}', b'{"days":Infinity}',
+                    b'{"days":-Infinity}', b'{"days":NaN}'):
+            self.assertEqual(self.call('PUT', '/v1/me/plans/' + PID, raw, tok),
+                             (400, {'ok': False, 'error': 'bad_plan', 'he': ''}), raw)
+            self.assertRaises(pl.Err, pl.parse_plan, raw)
+        self.assertEqual(self.rows(aid)[1], 0)
+        self.assertEqual(pl.parse_plan(b'{"a":1e-999,"b":1.5e300,"c":' + b'9' * 400 + b'}')[:9], '{"a":0.0,')
+        self.assertEqual(self.put(tok, plan={'days': 3})[0], 200)       # and the list is JSON that any parser reads
+        s, b, r = self.call('GET', '/v1/me/plans', token=tok, raw=True)
+
+        def strict(x):
+            raise ValueError(x)
+        self.assertEqual(json.loads(b.decode('utf-8'), parse_constant=strict)['plans'][0]['plan'], {'days': 3})
 
     def test_the_key_of_a_plan(self):
         _, tok = self.new()
@@ -364,6 +400,72 @@ class SharedPage(PlansBase):
         self.assertEqual(len(lines), 3)
         self.assertTrue(lines[0].endswith(' anon /p') and lines[2].endswith(' anon /p'), lines)
         self.assertFalse(any(link in line for line in lines))
+
+    def test_the_link_is_not_logged_by_a_call_that_does_not_reach_the_page(self):
+        _, tok = self.new()
+        self.put(tok)
+        link = self.share(tok)
+        path = '/p/' + link
+        lines, keep = [], self.app.log
+        self.app.log = lines.append
+        try:
+            self.assertEqual(self.call('HEAD', path)[0], 200)                       # a link previewer
+            for tail in ('.', ')', '/x', 'A', '%29'):                               # pasted with a character after it
+                s, b, r = self.call('GET', path + tail, raw=True)
+                self.assertEqual(s, 404, tail)
+                self.assertIn('הדף הוסר', b.decode('utf-8'))
+            self.assertEqual(self.call('GET', path + '?a=1')[0], 200)
+            self.assertEqual(self.call('GET', '/P/' + link)[0], 404)
+            self.assertEqual(self.call('GET', '/%70/' + link)[0], 404)
+            for method in ('POST', 'PUT', 'DELETE'):
+                self.assertEqual(self.call(method, path, {})[0], 404, method)
+            for method in ('OPTIONS', 'PATCH'):                                     # http.server's own 501
+                self.assertEqual(self.call(method, path)[0], 501, method)
+            self.assertEqual(self.head(path, {'Content-Length': '2000000'}), 413)   # refused before the page
+            self.assertEqual(self.head(path, {'Content-Length': 'many'}), 500)
+            self.assertEqual(self.call('GET', path, token=tok)[0], 200)
+        finally:
+            self.app.log = keep
+        self.assertGreaterEqual(len(lines), 17)
+        self.assertEqual([line for line in lines if link in line], [])
+        calls = [line for line in lines if ' server: ' not in line]                 # without http.server's own notes
+        self.assertEqual([line for line in calls if not line.endswith((' anon /p', ' /p 404', ' /p 501', ' error GET /p: ValueError'))], [])
+        self.assertTrue(lines[0].endswith(' anon /p'), lines[0])
+
+    def head(self, path, headers):
+        """A GET whose headers are sent as they are (a length that is not the body's); the status."""
+        import socket
+        c = socket.create_connection(('127.0.0.1', self.port), timeout=10)
+        try:
+            c.sendall(('GET %s HTTP/1.1\r\nHost: x\r\nConnection: close\r\n%s\r\n' % (
+                path, ''.join('%s: %s\r\n' % kv for kv in headers.items()))).encode('ascii'))
+            return int(c.makefile('rb').readline().split()[1])
+        finally:
+            c.close()
+
+    def test_the_head_of_a_page_is_the_page_without_its_body(self):
+        _, tok = self.new()
+        self.put(tok)
+        link = self.share(tok)
+        s, b, r = self.call('HEAD', '/p/' + link, raw=True)
+        self.assertEqual((s, b), (200, b''))
+        self.assertEqual(r.getheader('Content-Type'), 'text/html; charset=utf-8')
+        self.assertEqual(int(r.getheader('Content-Length')), len(self.call('GET', '/p/' + link, raw=True)[1]))
+        self.assertEqual(r.getheader('X-Robots-Tag'), 'noindex, nofollow, noarchive')
+        self.assertEqual(self.call('HEAD', '/p/' + 'A' * 22)[0], 404)
+        # HEAD is for the page only: the app's calls never use it, and some of them stream
+        s, b, r = self.call('HEAD', '/v1/me', token=tok, raw=True)
+        self.assertEqual((s, b, r.getheader('Allow')), (405, b'', 'GET, POST, PUT, DELETE'))
+        self.assertEqual(self.call('HEAD', '/v1/health')[0], 405)
+
+    def test_what_the_log_has_of_a_path(self):
+        from skiin.web import log_path
+        for raw in ('/p/abc', '/p', '/p/', '/p/abc?x=1', '//p/abc', '/P/abc', '/%70/abc', '/p/abc/def',
+                    'http://host/p/abc', '/p/abc#f'):
+            self.assertEqual(log_path(raw), '/p', raw)
+        for raw, path in (('/v1/me?x=/p/abc', '/v1/me'), ('/pp/abc', '/pp/abc'), ('/v1/p/abc', '/v1/p/abc'),
+                          ('', '-'), (None, '-'), ('/', '/'), ('/v1/sites/x/items', '/v1/sites/x/items')):
+            self.assertEqual(log_path(raw), path, raw)
 
 
 class WithTheAccount(PlansBase):

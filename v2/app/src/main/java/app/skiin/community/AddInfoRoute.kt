@@ -90,7 +90,11 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
     var opened by rememberSaveable { mutableStateOf(false) }
     var draft by remember {
         val start = AddDrafts.bySite[site] ?: AddDraft(site)
-        mutableStateOf(if (opened) start else ItemKind.of(kind)?.let { start.copy(kind = it) } ?: start)
+        val first = if (opened) start else ItemKind.of(kind)?.let { start.copy(kind = it) } ?: start
+        // kept from the first moment: the map's "בחירת נקודה" takes the form off the screen, and the form that comes
+        // back must find the kind it was opened with even when nothing was typed before the point was asked for
+        AddDrafts.bySite[site] = first
+        mutableStateOf(first)
     }
     LaunchedEffect(Unit) { opened = true }
     // The send that was cut to give a name (a NameFor key), kept while "הדמות שלי" covers the form.

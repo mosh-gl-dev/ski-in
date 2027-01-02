@@ -166,4 +166,53 @@ class MapModeTest {
         PointPick.chosen = 1.0 to 2.0
         assertEquals(Triple(1.0, 2.0, null), PointPick.take("a"))
     }
+
+    @Test
+    fun theHereCardOpensLiveAndEveryOtherSiteOpensView() {
+        // spec 11, the globe: on the "אתה כאן" card the map opens in "חי" and not in "צפייה"
+        assertEquals(MapMode.LIVE, MapModes.opens("ischgl", here = "ischgl"))
+        assertEquals(MapMode.VIEW, MapModes.opens("val-thorens", here = "ischgl"))
+        // the phone is at no site
+        assertEquals(MapMode.VIEW, MapModes.opens("ischgl", here = ""))
+        assertEquals(MapMode.VIEW, MapModes.opens("", here = ""))
+    }
+
+    @Test
+    fun thePointIsAlwaysChosenFromAbove() {
+        assertFalse(MapModes.view3d(MapMode.PICK, wanted = true))
+        assertFalse(MapModes.view3d(MapMode.PICK, wanted = false))
+        // the other modes keep the user's choice
+        for (m in listOf(MapMode.LIVE, MapMode.VIEW)) {
+            assertTrue(MapModes.view3d(m, wanted = true))
+            assertFalse(MapModes.view3d(m, wanted = false))
+        }
+    }
+
+    @Test
+    fun viewModeGivesTheVoiceEditNoPosition() {
+        // the gate of "where I stand" and of today's track for the microphone (MapScreen): spec 11, a subject is marked
+        assertFalse(MapModes.shows(MapMode.VIEW).me)
+        assertTrue(MapModes.shows(MapMode.VIEW).mic)
+        assertTrue(MapModes.shows(MapMode.LIVE).me)
+    }
+
+    @Test
+    fun theFormGetsTheNameWithItsKindAndNeverAnEmptyText() {
+        val of = { kind: SpotKind, name: String -> "$kind:$name" }
+        assertEquals("RUN:7", PickRules.label(PickRules.near(doc, 40.0, 500.0), "none", of = of))
+        // the station of a lift is kept
+        assertEquals("LIFT_TOP:Silvretta", PickRules.label(PickRules.near(doc, 1900.0, 480.0), "none", of = of))
+        assertEquals("LIFT_BOTTOM:Silvretta", PickRules.label(PickRules.near(doc, 1100.0, 480.0), "none", of = of))
+        // a map that names nothing, and a place with a blank name: the point still has a text
+        assertEquals("none", PickRules.label(null, "none", of = of))
+        val blank = SiteDoc("s", "k", "", "", 1, 47.0, 10.0, 3.0, emptyList(), emptyList(), listOf(Place("p", " ", null, "food", 0, 0)), emptyMap())
+        assertEquals("none", PickRules.label(PickRules.near(blank, 0.0, 0.0), "none", of = of))
+    }
+
+    @Test
+    fun aPointInTheVillageOutsideTheLinesCanBeChosen() {
+        // 300 m below the lowest end of the lines: inside the 2 km of the site
+        val b = doc.bounds
+        assertEquals(PickState.OK, PickRules.state(PickAt(0.0, b[1] - 300.0), null, b))
+    }
 }

@@ -32,6 +32,10 @@ class SignupRules(unittest.TestCase):
         self.assertGreaterEqual(su.NET_HOUR, 500)          # hundreds of real first starts behind one address
         self.assertLessEqual(su.NET_DAY, 5_000)            # a script on one address: not "thousands" a day
         self.assertGreater(su.ALL_HOUR, su.NET_HOUR * 10)  # one network never closes the door for everybody
+        self.assertGreaterEqual(su.FEW_HOUR, 2)            # a home with two new phones is let in during a flood
+        self.assertGreaterEqual(su.ALL_HARD, su.ALL_HOUR * 2)
+        # the ceiling needs this many wide networks in an hour, not 17
+        self.assertGreaterEqual((su.ALL_HARD - su.ALL_HOUR) // su.FEW_HOUR, 1_000)
 
     def test_a_full_hour_of_one_network_is_let_in_and_the_next_is_refused(self):
         s = su.Signup(self.clock)
@@ -68,13 +72,84 @@ class SignupRules(unittest.TestCase):
         s.take('2001:db8:1:2::1')
         s.take('2001:db8:1:2:aaaa:bbbb:cccc:dddd')
         self.assertEqual(refused(s, '2001:db8:1:2::99').code, 'too_many')
-        self.assertIsNone(refused(s, '2001:db8:1:3::1'))
+        s = su.Signup(self.clock, net_hour=2, net_day=100)
+        s.take('2001:db8:1:2::1')
+        s.take('2001:db8:2:2::1')                          # the same /64 number in another /48: another network
+        self.assertIsNone(refused(s, '2001:db8:3:2::1'))
         s.take('198.51.100.4')
         s.take('::ffff:198.51.100.4')
         self.assertEqual(refused(s, '198.51.100.4').code, 'too_many')
 
+    def test_the_48_of_ipv6_is_counted_beside_its_64s(self):
+        self.assertEqual(su.nets_of('2001:db8:1:2:aaaa::1'), ('2001:db8:1:2::/64', '2001:db8:1::/48'))
+        self.assertEqual(su.nets_of('198.51.100.4'), ('198.51.100.4', '198.51.100.4'))
+        self.assertEqual(su.nets_of('::ffff:198.51.100.4'), ('198.51.100.4', '198.51.100.4'))
+        self.assertEqual(su.nets_of(None), ('', ''))
+        s = su.Signup(self.clock, net_hour=4, net_day=6)
+        for i in range(4):                                 # four /64s of one /56: one line, one wide network
+            s.take('2001:db8:1:%x::1' % i)
+        self.assertEqual(refused(s, '2001:db8:1:ff00::1').code, 'too_many')
+        self.assertIsNone(refused(s, '2001:db8:2::1'))     # the /48 beside it
+        self.clock.t += HOUR
+        s.take('2001:db8:1:10::1')
+        s.take('2001:db8:1:11::1')                         # the sixth of the /48 in 24 hours
+        self.clock.t += HOUR
+        self.assertEqual(refused(s, '2001:db8:1:12::1').code, 'too_many')
+        # an IPv4 address is counted once, not as a network and again as its wide network
+        s = su.Signup(self.clock, net_hour=4)
+        for _ in range(4):
+            s.take('198.51.100.9')
+        self.assertEqual(refused(s, '198.51.100.9').code, 'too_many')
+
+    def test_a_flood_of_a_few_networks_does_not_close_the_door(self):
+        # 17 /64s, each under its own limit, filled the count of all networks (and 17 IPv4 addresses do the same)
+        s = su.Signup(self.clock)
+        made = 0
+        for i in range(40):
+            for _ in range(su.NET_HOUR):
+                if refused(s, '2001:db8:%x:1::1' % i) is None:
+                    made += 1
+        self.assertEqual(made, su.ALL_HOUR + (40 - 17) * su.FEW_HOUR)   # 16 full /48s, 400 of the 17th, then 5 each
+        self.assertEqual(refused(s, '2001:db8:3:1::1').code, 'too_many')    # a full one
+        self.assertEqual(refused(s, '2001:db8:20:1::1').code, 'busy')       # one that made its few
+        for i in range(su.FEW_HOUR):                       # a new phone at home and the ones beside it
+            self.assertIsNone(refused(s, '203.0.113.7'), i)
+        self.assertEqual(refused(s, '203.0.113.7').code, 'busy')
+        self.assertIsNone(refused(s, '2a00:1:2:3::1'))
+        # the /64s of one /48 are one network here: its few are not one each
+        for i in range(su.FEW_HOUR - 1):
+            self.assertIsNone(refused(s, '2a00:1:2:%x::1' % (i + 4)))
+        self.assertEqual(refused(s, '2a00:1:2:99::1').code, 'busy')
+
+    def test_the_ceiling_is_for_everybody(self):
+        s = su.Signup(self.clock, all_hour=3, few=2, all_hard=6)
+        for i in range(6):
+            self.assertIsNone(refused(s, '198.51.100.%d' % i))
+        e = refused(s, '198.51.100.200')
+        self.assertEqual((e.status, e.code, e.he), (429, 'busy', su.HE_BUSY))
+        self.assertEqual(s.total, 6)                       # a refused call is not counted
+
+    def test_the_60_minutes_of_all_networks_slide(self):
+        s = su.Signup(self.clock, all_hour=4, few=0)
+        s.take('198.51.100.1')
+        s.take('198.51.100.2')
+        self.clock.t += 40 * 60_000
+        s.take('198.51.100.3')
+        s.take('198.51.100.4')
+        self.assertEqual(refused(s, '198.51.100.5').code, 'busy')
+        self.clock.t += 20 * 60_000                        # an hour after the first two: room for two, not for four
+        self.assertIsNone(refused(s, '198.51.100.5'))
+        self.assertIsNone(refused(s, '198.51.100.6'))
+        self.assertEqual(refused(s, '198.51.100.7').code, 'busy')
+        self.clock.t += 40 * 60_000
+        self.assertIsNone(refused(s, '198.51.100.7'))
+        self.assertEqual(s.total, sum(n for _, n in s.mins))
+        self.clock.t -= 10 * HOUR                          # a clock that went back blocks nobody
+        self.assertIsNone(refused(s, '198.51.100.8'))
+        self.assertEqual((s.total, len(s.mins)), (1, 1))
+
     def test_all_networks_together(self):
-        s = su.Signup(self.clock, all_hour=5)
+        s = su.Signup(self.clock, all_hour=5, few=0)
         for i in range(5):
             s.take('198.51.100.%d' % i)
         e = refused(s, '198.51.100.200')
@@ -83,7 +158,7 @@ class SignupRules(unittest.TestCase):
         self.assertIsNone(refused(s, '198.51.100.200'))
 
     def test_a_blocked_network_is_told_so_even_when_all_are_full(self):
-        s = su.Signup(self.clock, net_hour=1, all_hour=1)
+        s = su.Signup(self.clock, net_hour=1, all_hour=1, few=0)
         s.take('198.51.100.1')
         self.assertEqual(refused(s, '198.51.100.1').code, 'too_many')
         self.assertEqual(refused(s, '198.51.100.2').code, 'busy')
@@ -100,6 +175,11 @@ class SignupRules(unittest.TestCase):
         self.clock.t += 1
         s.sweep()
         self.assertEqual(len(s.nets), 0)
+        self.assertEqual((s.total, len(s.mins)), (0, 0))   # the minutes of all networks leave too
+        s = su.Signup(self.clock, nets_max=100)
+        for i in range(1000):                              # a /64 and its /48 are two entries
+            s.take('2001:db8:%x:1::1' % i)
+        self.assertEqual(len(s.nets), 100)
 
     def test_a_clock_that_went_back_blocks_nobody_for_ever(self):
         s = su.Signup(self.clock, net_hour=1)
@@ -117,14 +197,13 @@ class SignupOverHttp(Base):
     def setUp(self):
         self.clock.t = T0
         s = self.app.signup
-        with s.lock:
-            s.nets.clear()
-            s.all[:] = [0, 0]
-        self.keep = (s.net_hour, s.net_day, s.all_hour)
+        s.reset()
+        self.keep = (s.net_hour, s.net_day, s.all_hour, s.few, s.all_hard)
 
     def tearDown(self):
         s = self.app.signup
-        s.net_hour, s.net_day, s.all_hour = self.keep
+        s.net_hour, s.net_day, s.all_hour, s.few, s.all_hard = self.keep
+        s.reset()
         self.clock.t = T0
 
     def make(self, ip):
@@ -133,6 +212,7 @@ class SignupOverHttp(Base):
     def test_the_server_uses_the_numbers_of_the_module(self):
         s = self.app.signup
         self.assertEqual((s.net_hour, s.net_day, s.all_hour), (su.NET_HOUR, su.NET_DAY, su.ALL_HOUR))
+        self.assertEqual((s.few, s.all_hard), (su.FEW_HOUR, su.ALL_HARD))
 
     def test_429_in_the_usual_shape_and_no_account_is_made(self):
         self.app.signup.net_hour = 3
@@ -149,11 +229,16 @@ class SignupOverHttp(Base):
         self.clock.t += HOUR
         self.assertEqual(self.make('203.0.113.50')[0], 200)
 
-    def test_busy_for_everybody_at_the_ceiling(self):
-        self.app.signup.all_hour = 2
+    def test_busy_for_a_busy_network_and_at_the_ceiling_for_everybody(self):
+        g = self.app.signup
+        g.all_hour, g.few, g.all_hard = 2, 1, 4
         self.assertEqual(self.make('203.0.113.60')[0], 200)
         self.assertEqual(self.make('203.0.113.61')[0], 200)
-        s, b = self.make('203.0.113.62')
+        s, b = self.make('203.0.113.60')                               # it made one already: busy
+        self.assertEqual((s, b), (429, {'ok': False, 'error': 'busy', 'he': su.HE_BUSY}))
+        self.assertEqual(self.make('203.0.113.62')[0], 200)            # a network that made none is let in
+        self.assertEqual(self.make('203.0.113.63')[0], 200)
+        s, b = self.make('203.0.113.64')                               # the ceiling
         self.assertEqual((s, b), (429, {'ok': False, 'error': 'busy', 'he': su.HE_BUSY}))
 
     def test_an_account_that_exists_is_never_refused(self):

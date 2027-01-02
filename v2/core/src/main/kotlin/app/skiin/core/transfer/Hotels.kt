@@ -35,6 +35,12 @@ object Hotels {
     /** Not in the spec: an id longer than this is no id of a site or a place. */
     const val MAX_ID = 200
 
+    /**
+     * Not in the spec: how many hotels a file or a phone may hold, one a site. Far above the sites a person skis
+     * at, and it keeps a file made to be huge from filling the phone's storage ([bound]).
+     */
+    const val MAX_HOTELS = 200
+
     /** `<site>,<ms>,<place id>`; null for a point that cannot be written (an empty id, a comma in the site, a line break). */
     fun value(h: HotelPoint): String? {
         if (!valid(h)) return null
@@ -88,20 +94,46 @@ object Hotels {
     }
 
     /**
+     * [list] cut to [max] hotels at most. Those of [keep] (the sites the reader knows: of the days of the file, or
+     * the hotels the phone had before) stay first, then the ones marked last. Sorted by site like [merge].
+     */
+    fun bound(list: List<HotelPoint>, keep: Set<String> = emptySet(), max: Int = MAX_HOTELS): List<HotelPoint> {
+        if (list.size <= max) return list
+        return list.sortedWith(compareBy<HotelPoint> { if (it.site in keep) 0 else 1 }.thenByDescending { it.savedMs }.thenBy { it.site })
+            .take(max.coerceAtLeast(0)).sortedBy { it.site }
+    }
+
+    /**
      * [mine] after [place] was marked as the hotel at [site] at [nowMs]. The same place again changes nothing: the
-     * time of the first marking stays, so a copy of it in a file is not "later" than the phone's.
+     * time of the first marking stays, so a copy of it in a file is not "later" than the phone's. A new place is
+     * stamped later than the one it replaces also when the clock says otherwise (it was ahead at the first marking
+     * and was set right since): the marking made last on this phone is the later one wherever the two meet ([merge]).
      */
     fun marked(mine: List<HotelPoint>, site: String, place: String, nowMs: Long): List<HotelPoint> {
-        val h = HotelPoint(site, place, nowMs.coerceAtLeast(1L))
+        val old = of(mine, site)
+        if (old?.place == place) return mine
+        val after = if (old == null || old.savedMs == Long.MAX_VALUE) 0L else old.savedMs + 1
+        val h = HotelPoint(site, place, maxOf(nowMs, 1L, after))
         if (!valid(h)) return mine
-        if (of(mine, site)?.place == place) return mine
         return (mine.filter { it.site != site } + h).sortedBy { it.site }
+    }
+
+    /**
+     * [mine] after [place], a hotel kept from before the hotels had a site, was found on the map of [site] (the
+     * caller checked that). It is filed there with "time not known" (0), so every real marking is later; nothing
+     * changes when the site has a hotel already, or when the place is known as the hotel of another site.
+     */
+    fun adopted(mine: List<HotelPoint>, site: String, place: String): List<HotelPoint> {
+        val h = HotelPoint(site, place, 0L)
+        if (!valid(h)) return mine
+        if (mine.any { it.site == site || it.place == place }) return mine
+        return (mine + h).sortedBy { it.site }
     }
 
     /** The points as text, one a line, for the phone's own storage; [decode] reads it back. */
     fun encode(list: List<HotelPoint>): String = list.mapNotNull { value(it) }.joinToString("\n")
 
-    fun decode(text: String?): List<HotelPoint> = merge(emptyList(), (text ?: "").lineSequence().mapNotNull { parse(it) }.toList())
+    fun decode(text: String?): List<HotelPoint> = bound(merge(emptyList(), (text ?: "").lineSequence().mapNotNull { parse(it) }.toList()))
 
     /** What the phone notes when the copy of [date] went up with [h] in it; [resend] reads it. */
     fun carried(date: LocalDate, h: HotelPoint): String = "$date|${value(h).orEmpty()}"

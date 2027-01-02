@@ -313,6 +313,9 @@ object MoveIn {
         // spec 11: "ימי הגלישה יורדים ברקע עם מד התקדמות, ב-Wi-Fi כברירת מחדל"; started here, so it goes on whatever
         // screen shows, and the account counts as identified for "שחזור מגיבוי"
         runCatching { TransferModel.afterMove(app, account) }
+        // a QR link that still waits (it came in the first run) is of a code that is used by now, or of an account
+        // this phone no longer looks for: it is not opened after the move
+        runCatching { MoveLinkBox.forget(app) }
         runCatching { AccountData.retry(app) }
         settleNet(app)
         return c.days

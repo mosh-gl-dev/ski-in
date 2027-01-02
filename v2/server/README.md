@@ -52,11 +52,16 @@ JSON both ways. An account call carries `Authorization: Bearer <token>`. A refus
 at its first start with reception. One network (an IPv4 address, or the /64 of an IPv6 address, as in the move
 codes) may make 600 accounts an hour and 2,000 in 24 hours: a resort's Wi-Fi or a mobile operator puts hundreds of
 real phones behind one address, and that many first starts in an hour is more than a holiday morning brings, while
-a script on one address stops at 2,000 a day. All networks together may make 10,000 an hour; above it every new
-phone gets `429 busy` until the hour is over, and the app tries again later. A refused call is not counted, so a
-block ends when its window does. Calls of an account that exists are never limited by this. The counts are in
-memory only (one small entry a network, 50,000 networks at most, gone after 24 hours and on a restart), and no
-address is written anywhere.
+a script on one address stops at 2,000 a day. The /48 of an IPv6 address is counted as well, with the same 600 and
+2,000 (a home line or a rented server often has a /56 or a /48, hundreds of /64s). All networks together may make
+10,000 in any 60 minutes (a sliding count by the minute, so it does not empty at once at the start of an hour);
+above it a network that made 5 accounts or more in its hour (an IPv4 address, an IPv6 /48) gets `429 busy` and the
+app tries again later, while a network that made fewer is still let in, so a flood from a few networks does not
+stop a new phone at home. At 20,000 in 60 minutes every new phone gets `429 busy`: that bounds what a flood from
+many addresses can write (reaching it takes 2,000 networks in an hour). A refused call is not counted, so a block
+of one network ends when its window does. Calls of an account that exists are never limited by this. The counts
+are in memory only (one small entry a network, 50,000 entries at most, gone after 24 hours and on a restart), and
+no address is written anywhere.
 
 **Dormant accounts** (spec 12, the account row; spec 10: 24 months). Once a UTC day, as a step of the minute sweep
 (`App.daily`), an account without any call for 24 calendar months that has no backup, is in no group and has no
@@ -581,8 +586,8 @@ a day goes up in parts of at most 900 KB; a new copy replaces the old one only w
 | Call (account) | Body | Answer |
 |---|---|---|
 | `PUT /v1/me/terms` | `{version, t}`: the version of the document (`[A-Za-z0-9._-]{1,32}`) and when the user accepted it on the phone (ms; without it, or later than the server's now: now) | `{ok, version, t, accepted}` as the GET. A version sent again keeps its first time. `400 bad_version`, `bad_time` |
-| `GET /v1/me/terms` | | `{version, t, accepted: [{version, t}]}`: the last acceptance (both null when there is none) and every version accepted, the last first (20 at most, not in the spec) |
-| `PUT /v1/me/plans/<id>` | the plan: a JSON object, at most 32,768 bytes and 8 levels deep (not in the spec). `<id>` is the phone's key of the plan (`[A-Za-z0-9_-]{1,64}`; the app's is `<site>_<first day>`) | `{ok, id, t}`. The same id again replaces the plan. `409 plans_full` at an eleventh plan ("אפשר לשמור עד 10 תוכניות. מחק תוכנית ונסה שוב"); `413 plan_too_big` ("התוכנית גדולה מדי לשמירה"); `400 bad_plan` (not a JSON object, too deep, `NaN`, half a character) |
+| `GET /v1/me/terms` | | `{version, t, accepted: [{version, t}]}`: the last acceptance (both null when there is none) and every version accepted, the last first (20 at most, not in the spec). "Last" is by when the server heard of it, not by `t`, so a phone clock that is behind does not hide a newer version |
+| `PUT /v1/me/plans/<id>` | the plan: a JSON object, at most 32,768 bytes and 8 levels deep (not in the spec). `<id>` is the phone's key of the plan (`[A-Za-z0-9_-]{1,64}`; the app's is `<site>_<first day>`) | `{ok, id, t}`. The same id again replaces the plan. `409 plans_full` at an eleventh plan ("אפשר לשמור עד 10 תוכניות. מחק תוכנית ונסה שוב"); `413 plan_too_big` ("התוכנית גדולה מדי לשמירה"); `400 bad_plan` (not a JSON object, too deep, `NaN`, a number too large to be one such as `1e999`, half a character) |
 | `GET /v1/me/plans` | | `{plans: [{id, t, plan, share}], max: 10}`, the last saved first; `share` is the link of the plan's page or null |
 | `GET /v1/me/plans/<id>` | | `{id, t, plan, share}`; `404 no_plan` |
 | `DELETE /v1/me/plans/<id>` | | `{ok}`; its shared page goes with it |
@@ -590,7 +595,9 @@ a day goes up in parts of at most 900 KB; a new copy replaces the old one only w
 | `DELETE /v1/me/plans/<id>/share` | | `{ok}`: the page is removed at once; sharing again makes a new link |
 
 `GET /p/<link>` (no token, a browser): the plan's page, Hebrew, right to left, read only; `404` with the page "הדף
-הוסר" for a link that was ended, is older than 12 months (spec 12) or never was. The page is one HTML file with its
+הוסר" for a link that was ended, is older than 12 months (spec 12) or never was, and for any other address under
+`/p/` (a link pasted with a character after it). `HEAD /p/<link>` (a link previewer) is the same answer without
+its body; `HEAD` of any other address is `405`. The page is one HTML file with its
 own style and nothing else: no script, picture, form or link, under a `Content-Security-Policy` of `default-src
 'none'`. It is not cached (`no-store`) and not for search engines (`X-Robots-Tag: noindex` and the same in the page).
 It shows the plan as it is kept now, so a plan saved again is what its link shows.
@@ -612,7 +619,9 @@ escaped, and shows nothing else of the plan and nothing of the account (no name,
 - Everything is kept by the account: a move to another phone keeps the terms, the plans and the links, and
   `DELETE /v1/me` and the dormant pass delete them (a step of `Store.delete_account`). They do not keep a dormant
   account: spec 12 lists what does. A write for an account that is gone is refused (401) in its own transaction.
-- A link is never in the log: the log line of the page is `anon /p`.
+- A link is never in the log: the log line of the page is `anon /p`, and every other line has `/p` for any address
+  under `/p/` (`web.log_path`), whatever the method, the result or the failure: a link with a character after
+  it is `anon /p`, a `POST` is `POST /p 404`, a refused body `anon /p`, a failure `error GET /p: <its kind>`.
 
 | Table | What | Kept |
 |---|---|---|

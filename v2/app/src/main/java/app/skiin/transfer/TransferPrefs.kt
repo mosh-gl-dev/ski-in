@@ -45,6 +45,16 @@ class TransferPrefs(ctx: Context) {
         get() = sp.getBoolean("restoreDue", false)
         set(v) = sp.edit().putBoolean("restoreDue", v).apply()
 
+    /** How many times the restore that is due ([restoreDue]) failed when it ran by itself; 0 after a new move. */
+    var restoreFails: Int
+        get() = sp.getInt("restoreFails", 0)
+        set(v) = sp.edit().putInt("restoreFails", v).apply()
+
+    /** When it last failed; 0 before the first failure. */
+    var restoreFailMs: Long
+        get() = sp.getLong("restoreFailMs", 0)
+        set(v) = sp.edit().putLong("restoreFailMs", v).apply()
+
     /** For each day, the stamp of its file when it was backed up from this phone (or restored to it). */
     var sent: Map<LocalDate, String>
         get() = map("sent")

@@ -153,7 +153,13 @@ fun AppShell(state: ShellState, prefs: Prefs) {
                     }
                     if (prefs.onboardStep < 3) prefs.onboardStep = 3
                     when (app.skiin.onboard.HaveAccount.afterConsent(app.skiin.onboard.HaveAccount.asked, prefs.privacyAcceptedMs > 0)) {
-                        app.skiin.onboard.FirstRunNext.MOVE_IN -> state.go(Dest.MoveIn())
+                        app.skiin.onboard.FirstRunNext.MOVE_IN -> {
+                            // a QR of the old phone that was scanned before the consent: its digits open the move,
+                            // and the link is not opened a second time when the first run ends
+                            val link = app.skiin.handover.MoveLinkBox.waiting(bootContext)
+                            if (link != null) app.skiin.handover.MoveLinkBox.forget(bootContext)
+                            state.go(Dest.MoveIn(link))
+                        }
                         app.skiin.onboard.FirstRunNext.PERMISSIONS -> state.go(Dest.Permissions)
                     }
                 },
@@ -170,6 +176,8 @@ fun AppShell(state: ShellState, prefs: Prefs) {
             is Dest.MainCountries -> app.skiin.packs.MainCountriesRoute(state, prefs, dest.firstRun, done = {
                 prefs.onboardStep = Rules.ONBOARDING_STEPS
                 prefs.onboardDone = true
+                // the first run is over: the daily backup and the queue are planned now, not at the next start
+                app.skiin.work.WorkPlan.account(bootContext)
                 prefs.onboardDoneMs = System.currentTimeMillis()
                 state.tab = Tab.Home
                 state.start(Dest.Tabs)
@@ -211,7 +219,11 @@ fun AppShell(state: ShellState, prefs: Prefs) {
                 onRestore = { state.go(Dest.Transfer(app.skiin.transfer.Flow.Restore)) },
             )
             is Dest.MoveIn -> app.skiin.handover.MoveInRoute(
-                onBack = { state.back() },
+                // closed without a move: "הבנתי, ממשיכים" of the first run goes on to the permissions from now on
+                onBack = {
+                    app.skiin.onboard.HaveAccount.closed()
+                    state.back()
+                },
                 // in the first run the restore screen is not opened: the days come down by themselves
                 onRestore = if (prefs.onboardDone) ({ state.back(); state.go(Dest.Transfer(app.skiin.transfer.Flow.Restore)) }) else null,
                 code = dest.code,
