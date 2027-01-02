@@ -6,6 +6,7 @@ import app.skiin.core.planner.CommunityItem
 import app.skiin.core.planner.CommunityJson
 import app.skiin.core.planner.CommunityPage
 import app.skiin.core.planner.PlannerRules
+import app.skiin.core.planner.SitePhoto
 import app.skiin.net.Api
 import java.io.File
 
@@ -67,22 +68,26 @@ object CommunityRepo {
             return copy?.let { state(ctx, site, it.first, LoadProblem.ERROR, nowMs - it.second, emptyList()) }
                 ?: CommunityState(null, false, LoadProblem.ERROR, null)
         }
-        return state(ctx, site, fresh, null, null, minePending(ctx, site))
+        val mine = minePending(ctx, site)
+        return state(ctx, site, fresh, null, null, mine.first, mine.second)
     }
 
-    private fun state(ctx: Context, site: String, page: CommunityPage, problem: LoadProblem?, age: Long?, server: List<CommunityItem>) =
-        CommunityState(page.withMine(server + ItemQueue.pending(ctx, site)), false, problem, age)
+    private fun state(
+        ctx: Context, site: String, page: CommunityPage, problem: LoadProblem?, age: Long?, server: List<CommunityItem>,
+        photos: List<SitePhoto> = emptyList(),
+    ) = CommunityState(page.withMine(server + ItemQueue.pending(ctx, site), photos), false, problem, age)
 
     /**
      * My items of [site] still in review on the server; none when the phone has no account or never sent an item, or
      * no answer. All my items are asked and filtered here, so the account call does not name the page opened.
      */
-    private fun minePending(ctx: Context, site: String): List<CommunityItem> {
-        if (Api.account(ctx) == null || !ItemQueue.everSent(ctx)) return emptyList()
+    private fun minePending(ctx: Context, site: String): Pair<List<CommunityItem>, List<SitePhoto>> {
+        if (Api.account(ctx) == null || !ItemQueue.everSent(ctx)) return emptyList<CommunityItem>() to emptyList<SitePhoto>()
         return try {
-            CommunityJson.minePending(Api.call(ctx, "GET", "/v1/me/items").toString(), site)
+            val text = Api.call(ctx, "GET", "/v1/me/items").toString()
+            CommunityJson.minePending(text, site) to CommunityJson.minePendingPhotos(text, site)
         } catch (e: Exception) {
-            emptyList()
+            emptyList<CommunityItem>() to emptyList<SitePhoto>()
         }
     }
 

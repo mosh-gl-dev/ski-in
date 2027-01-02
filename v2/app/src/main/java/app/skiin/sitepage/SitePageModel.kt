@@ -4,6 +4,8 @@ import app.skiin.R
 import app.skiin.core.planner.CommunityPage
 import app.skiin.core.planner.ItemKind
 import app.skiin.core.planner.PassPrice
+import app.skiin.core.sitedoc.Grade
+import app.skiin.core.sites.PisteSplit
 import app.skiin.core.sites.SiteListRules
 import app.skiin.core.units.UnitRules
 import app.skiin.core.units.UnitSystem
@@ -25,9 +27,21 @@ enum class SiteSectionKind(val title: Int, val topic: Int, val item: ItemKind) {
 
 /**
  * One item of a part: its name, its price as approved (local currency, may be missing), a note, the credit; [pending]
- * for my own item still "בבדיקה" (shown only to me, first in its part).
+ * for my own item still "בבדיקה" (shown only to me, first in its part). [id] is the server's, for the report of a
+ * wrong item; empty when the item has none.
  */
-class SiteItem(val name: String, val price: String?, val note: String, val by: String, val female: Boolean, val pending: Boolean = false)
+class SiteItem(
+    val name: String, val price: String?, val note: String, val by: String, val female: Boolean, val pending: Boolean = false,
+    val id: String = "",
+)
+
+/** What is wrong with an item, as "דווח על פריט שגוי" sends it to the server ([key]). */
+enum class ReportReason(val key: String, val label: Int) {
+    Wrong("wrong", R.string.w8_report_wrong),
+    Old("old", R.string.w8_report_old),
+    Closed("closed", R.string.w8_report_closed),
+    Offensive("offensive", R.string.w8_report_offensive),
+}
 
 /** What skiers added to a site, by part (from community/CommunityRepo.kt). */
 class SiteCommunity(val parts: Map<SiteSectionKind, List<SiteItem>>) {
@@ -39,7 +53,7 @@ class SiteCommunity(val parts: Map<SiteSectionKind, List<SiteItem>>) {
         /** The server's page by part, my pending items first; [price] writes an item's price in the site's money. */
         fun of(page: CommunityPage, price: (Int) -> String): SiteCommunity = SiteCommunity(
             SiteSectionKind.entries.associateWith { k ->
-                page.of(k.item).map { SiteItem(it.name, it.price?.let(price), it.detail, it.by, it.female, it.pending) }
+                page.of(k.item).map { SiteItem(it.name, it.price?.let(price), it.detail, it.by, it.female, it.pending, it.id) }
             },
         )
     }
@@ -105,6 +119,24 @@ object SitePageRules {
 
     /** Does "הצג הכול (N)" show: "בחלק שיש בו יותר מ-3 פריטים", until it was pressed. */
     fun showAll(total: Int, expanded: Boolean): Boolean = !expanded && total > SiteListRules.SECTION_ROWS
+
+    /**
+     * May this item be reported as wrong: an approved item the server knows by its id. My own item still "בבדיקה"
+     * is taken back in "התרומות שלי" instead, and an item of the send queue never reached the server.
+     */
+    fun canReport(item: SiteItem): Boolean = !item.pending && ITEM_ID.matches(item.id)
+
+    /** An item's id as the server gives it (v2/server/skiin/community.py: 16 hex digits). */
+    private val ITEM_ID = Regex("[0-9a-f]{16}")
+
+    /**
+     * The bar of piste colours as the page draws it: each colour the site has with its percent, easiest first;
+     * empty when there is no split ("אם אין חלוקה כלל, הפס והמקרא לא מוצגים").
+     */
+    fun bar(split: PisteSplit?): List<Pair<Grade, Int>> = split?.shares() ?: emptyList()
+
+    /** "תווית 'החלוקה עוד לא אומתה'": "כשהחלוקה לא אושרה בשרת", and only beside a bar. */
+    fun unverified(split: PisteSplit?): Boolean = split != null && !split.verified && split.shares().isNotEmpty()
 
     /** Does a name start with a Hebrew letter: "לאישגל" is joined, "ל-Ischgl" takes a hyphen. */
     fun hebrew(name: String): Boolean = name.firstOrNull { it.isLetter() }?.let { it in 'א'..'ת' } ?: false

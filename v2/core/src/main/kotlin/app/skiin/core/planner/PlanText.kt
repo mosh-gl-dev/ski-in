@@ -2,8 +2,12 @@ package app.skiin.core.planner
 
 import java.time.LocalDate
 
-/** A plan kept on the phone: what the user set, when it was saved (0 for the draft) and the content it was built on. */
-data class SavedPlan(val trip: Trip, val savedMs: Long = 0L, val rev: String = "")
+/**
+ * A plan kept on the phone: what the user set, when it was saved (0 for the draft) and the content it was built on.
+ * [body] is the plan as it goes to the server and to its shared page ([PlanWire]: the day cards, the gear and the
+ * budget as they were at the save); empty for the draft and for a plan saved before the app sent plans.
+ */
+data class SavedPlan(val trip: Trip, val savedMs: Long = 0L, val rev: String = "", val body: String = "")
 
 /**
  * The planner's small text format (the app keeps JSON for maps and server bodies only). One `key=value` a line under
@@ -20,6 +24,10 @@ data class SavedPlan(val trip: Trip, val savedMs: Long = 0L, val rev: String = "
  *     level=intermediate
  *     saved=1798275600000
  *     rev=4be1c0de99aa
+ *     body={"v":1,"site":"3e67d6a45d39",...}
+ *
+ * `body` is the one value that is JSON: it is the server body of the plan ([PlanWire]), kept as it is sent, on one
+ * line.
  */
 object PlanText {
     private const val HEAD = "skiin-plan/1"
@@ -35,6 +43,7 @@ object PlanText {
         appendLine("level=${p.trip.level.key}")
         appendLine("saved=${p.savedMs}")
         if (p.rev.isNotEmpty()) appendLine("rev=${clean(p.rev)}")
+        if (p.body.isNotEmpty()) appendLine("body=${clean(p.body)}")
     }
 
     /** Null when [text] is not a plan of this format. Values outside the rules are brought back inside them. */
@@ -58,7 +67,7 @@ object PlanText {
             .withChildren(kv["children"]?.toIntOrNull() ?: PlannerRules.CHILDREN_DEFAULT)
         val range = trip.rangeDays
         trip = trip.copy(skiDays = if (range == 0) 0 else (kv["days"]?.toIntOrNull() ?: range).coerceIn(1, range))
-        return SavedPlan(trip, kv["saved"]?.toLongOrNull() ?: 0L, kv["rev"] ?: "")
+        return SavedPlan(trip, kv["saved"]?.toLongOrNull() ?: 0L, kv["rev"] ?: "", kv["body"] ?: "")
     }
 
     /** A value never holds a line break or a stray "=" of its own. */

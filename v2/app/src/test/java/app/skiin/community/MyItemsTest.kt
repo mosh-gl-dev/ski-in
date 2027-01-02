@@ -17,7 +17,7 @@ class MyItemsTest {
          "lat":47.0,"lon":10.3,"status":"approved","points":20,"expect":0,"date":"2026-12-26","reason":null},
         {"id":"aaaaaaaaaaaaaaa2","site":"3e67d6a45d39","kind":"tip","name":"Wrong tip","detail":"d","status":"rejected",
          "points":0,"expect":0,"date":"2026-12-25","reason":"מידע שגוי: the lift moved"},
-        {"id":"aaaaaaaaaaaaaaa1","site":"3e67d6a45d39","kind":"photo","name":"A new kind","status":"approved","points":20},
+        {"id":"aaaaaaaaaaaaaaa1","site":"3e67d6a45d39","kind":"video","name":"A new kind","status":"approved","points":20},
         {"id":"aaaaaaaaaaaaaaa0","site":"3e67d6a45d39","kind":"tip","name":"Gone","status":"withdrawn","points":0},
         "not an item"]}"""
 

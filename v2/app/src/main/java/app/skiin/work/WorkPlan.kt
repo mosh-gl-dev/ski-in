@@ -1,5 +1,6 @@
 package app.skiin.work
 
+import app.skiin.planner.PlanSync
 import android.content.Context
 import android.content.SharedPreferences
 import android.util.Log
@@ -172,7 +173,7 @@ object WorkPlan {
         val wm = WorkManager.getInstance(app)
         val due = WorkRules.queueJob(
             onboardDone = Prefs(app).onboardDone, hasAccount = Api.account(app) != null, parked = Api.parked(app),
-            waiting = ItemQueue.any(app),
+            waiting = ItemQueue.any(app) || PlanSync.any(app),
         )
         if (!due) {
             wm.cancelUniqueWork(QUEUE)

@@ -83,7 +83,8 @@ fun NavPlanRoute(state: ShellState) {
         nav.levelRestored = true
         Level.entries.firstOrNull { it.name == prefs.navLevel }?.let { nav.level = it }
     }
-    val me = myPosition(state)
+    // a plan opened from a map in "צפייה" only plans: it neither uses my position nor starts guidance
+    val me = myPosition(state).takeIf { !state.map.planOnly(state.depth) }
     val site = nav.site
     KeepGroupLive()
     val group by GroupRepo.state.collectAsStateWithLifecycle()
@@ -150,7 +151,7 @@ fun NavPlanRoute(state: ShellState) {
             },
             start = {
                 val doc = site?.doc
-                if (open != null && site != null && doc != null && nav.from == null) {
+                if (open != null && site != null && doc != null && nav.from == null && !state.map.planOnly(state.depth)) {
                     nav.show(open)
                     NavGuidance.start(context, GuideStart(doc, site.planner, open.route, nav.level, open.kinds.first(), friend = nav.friend))
                     // the guidance screen takes the place of this one: back from it leads to where planning began
@@ -185,7 +186,7 @@ fun NavPickRoute(state: ShellState, start: Boolean, quick: Quick? = null) {
     }
     val context = LocalContext.current
     val site = nav.site
-    val from = nav.from?.end ?: myPosition(state)
+    val from = nav.from?.end ?: myPosition(state).takeIf { !state.map.planOnly(state.depth - 1) }
     val level = nav.level
     val title = stringResource(
         when (quick) {

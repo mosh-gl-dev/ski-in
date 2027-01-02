@@ -100,6 +100,57 @@ object ItemQueue {
         }
     }
 
+    /**
+     * Sends the [photos] of [d] (kind "תמונה"; each a JPEG in base64, already small and without its notes), one item
+     * a photo: the server keeps one picture per item. All carry the same `batch`, so "התרומות שלי" can show them as
+     * one row (spec 08). A photo that cannot be sent for lack of signal waits in the queue with the ones after it, as
+     * a body like every other item ("פריטים שממתינים בתור השליחה, כולל התמונות המוקטנות"). Blocking.
+     */
+    fun sendPhotos(ctx: Context, d: AddDraft, photos: List<String>): SendResult {
+        val batch = newCid()
+        var sent = 0
+        var queued = 0
+        var failed: SendResult.Failed? = null
+        for (photo in photos) {
+            val cid = newCid()
+            val body = body(d, cid).put("photo", photo).put("batch", batch)
+            if (queued > 0) {                                  // behind one that waits: in the order they were picked
+                keep(ctx, cid, d.site, body)
+                queued++
+                continue
+            }
+            try {
+                Api.call(ctx, "POST", "/v1/sites/${d.site}/items", body)
+                markSent(ctx)
+                sent++
+            } catch (f: Api.Fail) {
+                when (PhotoRules.afterFail(f.status, f.code, sent)) {
+                    PhotoStep.QUEUE -> {
+                        keep(ctx, cid, d.site, body)
+                        queued++
+                    }
+                    PhotoStep.NEED_NAME -> return SendResult.NeedName
+                    PhotoStep.FAIL -> return SendResult.Failed(f.code, f.he)
+                    PhotoStep.SKIP -> failed = SendResult.Failed(f.code, f.he)
+                }
+            } catch (e: Exception) {
+                Log.w("SkiIn", "photo send: ${e.javaClass.simpleName}")
+                failed = SendResult.Failed("server", "")
+            }
+        }
+        if (queued > 0) app.skiin.work.WorkPlan.queue(ctx)
+        return when {
+            queued > 0 -> SendResult.Queued
+            sent > 0 -> {
+                flush(ctx)
+                SendResult.Sent
+            }
+            else -> failed ?: SendResult.Failed("server", "")
+        }
+    }
+
+    private fun newCid(): String = UUID.randomUUID().toString().replace("-", "").take(16)
+
     private fun keep(ctx: Context, cid: String, site: String, body: JSONObject) = synchronized(lock) {
         File(dir(ctx), "$cid.item").writeText("${System.currentTimeMillis()}\n$site\n$body")
     }

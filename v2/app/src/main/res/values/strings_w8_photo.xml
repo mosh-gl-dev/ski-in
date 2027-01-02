@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The kind "תמונה" of "הוספת מידע" (spec 07): 1 to 5 photos in one send, made small on the phone, without the
+     position and the device details of the file; and the photos of a site on its page. -->
+<resources>
+    <!-- the form: over the photos -->
+    <string name="w8_photo_label">תמונות</string>
+    <!-- how many were chosen out of the most a send takes: "2 מתוך 5" -->
+    <string name="w8_photo_count">%1$d מתוך %2$d</string>
+    <string name="w8_photo_pick">בחר תמונות</string>
+    <string name="w8_photo_camera">צלם</string>
+    <string name="w8_photo_remove_hint">לחיצה על תמונה מסירה אותה</string>
+    <!-- for a screen reader: the photo by its place in the row -->
+    <string name="w8_photo_remove_cd">הסר את תמונה %1$d</string>
+    <string name="w8_photo_preparing">מכין את התמונות</string>
+    <string name="w8_photo_unreadable">לא הצלחנו לקרוא את התמונה</string>
+    <string name="w8_photo_some_unreadable">חלק מהתמונות לא נקראו ולא נוספו</string>
+    <string name="w8_photo_full">אפשר לשלוח עד %1$d תמונות בבת אחת</string>
+    <string name="w8_photo_no_app">אין במכשיר אפליקציה לבחירת תמונות</string>
+    <string name="w8_photo_privacy">התמונות מוקטנות לפני השליחה. המיקום ופרטי המכשיר נמחקים מהקובץ</string>
+    <string name="w8_photo_people">כל תמונה נבדקת לפני הפרסום. תמונה שרואים בה בבירור אדם אחר לא תאושר</string>
+
+    <!-- the site page: the part of the photos -->
+    <string name="w8_photos_title">תמונות מגולשים</string>
+    <!-- %1$s: the site with its "ל", as in the other parts ("לאישגל") -->
+    <string name="w8_photos_empty">אף אחד עוד לא הוסיף תמונות %1$s. אין לנו מה להראות כאן עד שגולש יוסיף.</string>
+    <string name="w8_photos_add">הוסף</string>
+    <string name="w8_photos_first">היה הראשון להוסיף</string>
+    <string name="w8_photos_by_m">הוסיף %1$s</string>
+    <string name="w8_photos_by_f">הוסיפה %1$s</string>
+    <string name="w8_photos_pending">בבדיקה</string>
+    <string name="w8_photos_failed">התמונה לא נטענה</string>
+    <!-- for a screen reader: a photo without a title, by its place in the row -->
+    <string name="w8_photos_cd">תמונה %1$d</string>
+    <string name="w8_photos_close">סגור</string>
+</resources>

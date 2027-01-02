@@ -10,6 +10,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,6 +34,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.skiin.R
@@ -69,6 +71,8 @@ class MapActions(
     val navigate: () -> Unit = {},
     /** Take the shown route off the map. */
     val clearRoute: () -> Unit = {},
+    /** The link of "אין הרשאת מיקום": open "רשימת בדיקות והרשאות". */
+    val permissions: () -> Unit = {},
 )
 
 /** What "בחירת נקודה" needs from the screen that opened the map ([MapMode.PICK]). */
@@ -87,12 +91,16 @@ class MapPick(
  * shows in whichever is open. [route] is the planned way drawn on both, and [routeTitle] the line that names it.
  * The friends of the group stand on both with their names; [MapModel.focusFriend] opens the map on one of them.
  * [mode] decides what is shown over the map ([MapModes.shows], spec 10 rule 12); [pick] serves [MapMode.PICK].
+ * [noPermission] puts "אין הרשאת מיקום" and its link under the title (spec 04).
  */
 @Composable
-fun MapScreen(model: MapModel, route: MapRoute?, routeTitle: String?, act: MapActions, mode: MapMode = MapMode.LIVE, pick: MapPick? = null) {
+fun MapScreen(
+    model: MapModel, route: MapRoute?, routeTitle: String?, act: MapActions, mode: MapMode = MapMode.LIVE, pick: MapPick? = null,
+    noPermission: Boolean = false,
+) {
     KeepMapLoaded(model)
     val shows = MapModes.shows(mode)
-    // "בחירת נקודה" is always seen from above; the user's choice of view is kept for the other modes
+    // the user's choice of view, in every mode
     val view3d = MapModes.view3d(mode, model.view3d)
     // a way planned elsewhere is not drawn under the cross of "בחירת נקודה"
     @Suppress("NAME_SHADOWING") val route = route?.takeIf { shows.route }
@@ -185,9 +193,11 @@ fun MapScreen(model: MapModel, route: MapRoute?, routeTitle: String?, act: MapAc
     // a request the map could not honour while it was open is not kept for the next time it opens
     DisposableEffect(model) { onDispose { model.focusFriend = null } }
 
-    // "בחירת נקודה": the point under the cross is the middle of the screen in both views
+    // "בחירת נקודה": the point under the cross is the middle of the screen in both views. In 3D that is the ground the
+    // sight line through the middle meets, not the point the camera turns about; the map follows the line only when
+    // the camera moved since the last reading.
     fun crossAt(): PickAt? =
-        if (view3d) camera.look()?.let { PickAt(it.e, it.n) }
+        if (view3d) camera.centreGround()?.let { PickAt(it.first, it.second) }
         else if (top.scale > 0f) PickAt(top.centre.x.toDouble(), -top.centre.y.toDouble()) else null
     // Where the view is to be put at the opening: on my place (spec 07), from near.
     var carry by remember {
@@ -214,7 +224,11 @@ fun MapScreen(model: MapModel, route: MapRoute?, routeTitle: String?, act: MapAc
 
     Box(Modifier.fillMaxSize().background(Ink.Snow)) {
         if (view3d) {
-            Map3D(shownDoc, model.heights ?: flat, me, Modifier.fillMaxSize(), camera, route, friends)
+            Map3D(
+                shownDoc, model.heights ?: flat, me, Modifier.fillMaxSize(), camera, route, friends,
+                // a point up to "שולי שטח האתר" outside the lines can be chosen: the camera may go that far
+                reachM = if (shows.pick) FriendRules.SITE_MARGIN_M else 0,
+            )
             // right over the map and under the cards: the figure on the marker the map itself draws
             MeFace3D(camera, me, meFace, Modifier.fillMaxSize())
         } else TopMap(shownDoc, top, me, route, Modifier.fillMaxSize(), friends, meFace)
@@ -226,6 +240,14 @@ fun MapScreen(model: MapModel, route: MapRoute?, routeTitle: String?, act: MapAc
         ) {
             Txt(doc.titleHe, 18f, weight = 700)
             if (shows.pick) Txt(stringResource(R.string.w7_pick_hint), 13f, color = Ink.Dim)
+            if (noPermission) Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                Txt(stringResource(R.string.w8_map_no_permission), 13f, color = Ink.Warn, weight = 700)
+                Txt(
+                    stringResource(R.string.w8_map_permissions_link), 13f,
+                    Modifier.clip(RoundedCornerShape(8.dp)).clickable(role = Role.Button, onClick = act.permissions).padding(vertical = 10.dp),
+                    color = Ink.Primary, weight = 700, underline = true,
+                )
+            }
             if (shows.dev) Txt(stringResource(R.string.map_counts, doc.runs.size, doc.lifts.size, doc.places.size, doc.rev), 13f, color = Ink.Dim)
             if (shows.dev) Txt(
                 if (map.editedAtMs == 0L) stringResource(R.string.map_source_built_in)
@@ -258,11 +280,14 @@ fun MapScreen(model: MapModel, route: MapRoute?, routeTitle: String?, act: MapAc
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (shows.plan) PillButton(stringResource(R.string.map_nav), Ink.Primary, Ink.OnPrimary, act.navigate)
-                // no switch in "בחירת נקודה": the point is chosen on the view from above (MapModes.view3d)
-                if (!shows.pick) PillButton(
+                PillButton(
                     stringResource(if (view3d) R.string.map_view_top else R.string.map_view_3d),
                     Ink.Surface.copy(alpha = 0.92f), Ink.Primary,
-                    { model.view3d = !model.view3d },
+                    {
+                        // "בחירת נקודה": the other view opens on the point the cross stands on
+                        if (shows.pick) carry = crossAt()
+                        model.view3d = !model.view3d
+                    },
                     pad = 14.dp,
                 )
                 PillButton(

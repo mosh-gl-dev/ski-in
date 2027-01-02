@@ -1,5 +1,7 @@
 package app.skiin.ui
 
+import android.content.Context
+import android.location.Location
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -9,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -21,7 +24,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.skiin.Prefs
 import app.skiin.R
 import app.skiin.community.PointPick
 import app.skiin.core.Rules
@@ -31,7 +36,9 @@ import app.skiin.dev.DayRead
 import app.skiin.dev.DayRows
 import app.skiin.dev.DayScreen
 import app.skiin.dev.DayView
+import app.skiin.map.EntryRead
 import app.skiin.map.KeepMapLoaded
+import app.skiin.map.LiveGate
 import app.skiin.map.MapActions
 import app.skiin.map.MapMode
 import app.skiin.map.MapPick
@@ -42,21 +49,89 @@ import app.skiin.map.edit.pendingOverlay
 import app.skiin.map3d.LocalPendingOverlay
 import app.skiin.nav.KeepNavSite
 import app.skiin.nav.NavDraw
+import app.skiin.nav.NavGuidance
 import app.skiin.nav.liftCount
+import app.skiin.onboard.Perm
+import app.skiin.onboard.PermAndroid
+import app.skiin.rec.LightCheck
+import app.skiin.rec.PlaceState
+import app.skiin.rec.RecState
 import app.skiin.rec.RecordingService
 import app.skiin.sites.Sites
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import java.io.File
+import kotlin.coroutines.resume
 
 // The routes of the map: they join the map screen, the plan screen and the day screen to the one loaded map
 // document (ShellState.map) and to the way planned on it (ShellState.nav). The screens of navigation itself are
 // in nav/NavRoutes.kt; see Routes.kt for the others.
 
-/** "מפת ההר" with the planned way on it, in "חי" mode or, for a site opened to look at, in "צפייה" ([mode]). */
+/**
+ * "מפת ההר" with the planned way on it, in "חי" mode or, for a site opened to look at, in "צפייה" ([mode]).
+ *
+ * A map asked for in "חי" switches by itself to "צפייה" (spec 10, rule 12) when there is no location permission, or
+ * when the one position read at the entry is outside the site. Which entries that check applies to is [LiveGate.entry]:
+ * not the development map ([app.skiin.map.MapModel.devEntry], "כאילו אני באתר"), not "הראה במפה" of a friend, and not
+ * while guidance runs. "ניווט" on a map in "צפייה" opens a plan that only plans ([app.skiin.map.MapModel.planOnly]).
+ */
 @Composable
 fun MountainMapRoute(state: ShellState, mode: MapMode = MapMode.LIVE) {
     KeepNavSite(state)
+    val context = LocalContext.current
+    val model = state.map
+    val depth = remember { state.depth }
+    val site by MapSite.current.collectAsStateWithLifecycle()
+    // How this map was opened. Kept for as long as its screen is in the stack: "הראה במפה" is still that after the
+    // plan screen covered the map and went away, when the friend asked for is no longer waiting in the model.
+    val entry = remember {
+        val kept = model.entryKept?.takeIf { it.first == depth && it.second == site }?.third
+        (kept ?: LiveGate.entry(dev = model.devEntry || Prefs(context).devInResort, friend = model.focusFriend != null, guiding = NavGuidance.active))
+            .also { model.entryKept = Triple(depth, site, it) }
+    }
+    DisposableEffect(Unit) {
+        // a plan opened from a map in "צפייה" is marked only while it stands over that map
+        model.viewPlanDepth = -1
+        onDispose {
+            // closed, and not covered by a screen opened over it
+            if (state.depth < depth) {
+                model.entryKept = null
+                model.devEntry = false
+            }
+        }
+    }
+    var permission by remember { mutableStateOf(hasLocation(context)) }
+    LifecycleResumeEffect(Unit) {
+        permission = hasLocation(context)
+        onPauseOrDispose { }
+    }
+    // rule 12: "בכניסה נקרא מיקום אחד". Once per opening of the map of a site, and only where the answer matters.
+    var read by remember(site) { mutableStateOf(EntryRead.WAIT) }
+    val reads = LiveGate.reads(mode, entry, permission)
+    val ready = model.loaded != null && model.site == site
+    LaunchedEffect(site, reads, ready) {
+        val doc = model.loaded?.doc
+        if (!reads || !ready || doc == null || read != EntryRead.WAIT) return@LaunchedEffect
+        // "באתר" as the recording already knows it: nothing more to read
+        if (PlaceState.status.value.mem.siteNow(System.currentTimeMillis()) == site) {
+            read = EntryRead.INSIDE
+            return@LaunchedEffect
+        }
+        // "שטח האתר" by the catalogue (the outline and 2 km); the lines of the map and the same margin without it
+        val area = Sites.cached()?.site(site) ?: withContext(Dispatchers.IO) { runCatching { Sites.catalog(context).site(site) }.getOrNull() }
+        fun judge(lat: Double, lon: Double): EntryRead = LiveGate.read(area?.inArea(lat, lon), doc.bounds, doc.east(lon), doc.north(lat))
+        val rec = RecState.status.value
+        val fix = rec.lastFix?.takeIf { rec.running }
+        read = if (fix != null) judge(fix.lat, fix.lon) else {
+            // one position, used for this answer and dropped (LightCheck: a fresh one the phone has, else a coarse one)
+            val at = suspendCancellableCoroutine<Location?> { wait ->
+                LightCheck.run(context, sharper = { false }, done = { if (wait.isActive) wait.resume(it) })
+            }
+            if (at == null) EntryRead.NONE else judge(at.latitude, at.longitude)
+        }
+    }
+    val shownMode = LiveGate.mode(mode, entry, permission, read)
     val shown = state.nav.shown
     val drawn = remember(shown) { shown?.let { NavDraw.of(it) } }
     val title = shown?.let {
@@ -64,12 +139,27 @@ fun MountainMapRoute(state: ShellState, mode: MapMode = MapMode.LIVE) {
     }
     // spec 11 ("דבר אל המפה"): the edit sheet's "ההצעות שלי" opens "התרומות שלי", and my own proposals that wait for a
     // decision are marked on the map. Both are provided here, over the map screen, to the sheet and to the map view.
-    val site by MapSite.current.collectAsStateWithLifecycle()
     val openMyItems: () -> Unit = { state.go(Dest.MyItems) }
     CompositionLocalProvider(LocalEditMyItems provides openMyItems, LocalPendingOverlay provides pendingOverlay(site)) {
-        MapScreen(state.map, drawn, title, MapActions(navigate = { state.go(Dest.NavPlan) }, clearRoute = { state.nav.clear() }), mode)
+        MapScreen(
+            model, drawn, title,
+            MapActions(
+                navigate = {
+                    // from "צפייה" the plan only plans between two points: no position, no "התחל ניווט" (spec 04)
+                    model.viewPlanDepth = if (shownMode == MapMode.VIEW) state.depth + 1 else -1
+                    state.go(Dest.NavPlan)
+                },
+                clearRoute = { state.nav.clear() },
+                permissions = { state.go(Dest.PermissionsAgain) },
+            ),
+            shownMode,
+            noPermission = LiveGate.permissionLine(mode, entry, permission),
+        )
     }
 }
+
+/** Is any location permission given, precise or approximate (spec 04: "אין הרשאת מיקום" is none at all). */
+private fun hasLocation(context: Context): Boolean = Perm.Fine in PermAndroid.granted(context) || PermAndroid.coarseOnly(context)
 
 /**
  * "מפת ההר" of [site] in "צפייה" mode (spec 10, rule 12), opened from the site's page and from the globe: the map

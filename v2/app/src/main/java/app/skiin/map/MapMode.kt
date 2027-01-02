@@ -62,12 +62,89 @@ object MapModes {
     fun opens(site: String, here: String): MapMode = if (site.isNotEmpty() && site == here) MapMode.LIVE else MapMode.VIEW
 
     /**
-     * Whether the map is drawn in 3D: the user's choice ([wanted]), except in "בחירת נקודה", which is always seen
-     * from above. There the middle of the screen is exactly a point of the map and can reach the village outside the
-     * lines; the 3D camera is held inside the lines' bounds and its middle is not the ground under the cross while
-     * its height still follows a drag.
+     * Whether the map is drawn in 3D: the user's choice ([wanted]) in every mode. "בחירת נקודה" too: the 3D map
+     * tells the ground point under the cross (Map3DController.centreGround) and lets its camera reach "שולי שטח
+     * האתר" outside the lines (Map3D's reachM), as the view from above does.
      */
-    fun view3d(mode: MapMode, wanted: Boolean): Boolean = wanted && mode != MapMode.PICK
+    @Suppress("UNUSED_PARAMETER")
+    fun view3d(mode: MapMode, wanted: Boolean): Boolean = wanted
+}
+
+/** How a map asked for in "חי" was opened: what decides whether rule 12's check at the entry applies to it. */
+enum class LiveEntry {
+    /**
+     * "למפת ההר", the fixed notification, a question's notification, "עריכת המפה", "הצג במפה" of the plan screen, the
+     * "אתה כאן" card of the globe: the position read at the entry and the location permission decide (rule 12).
+     */
+    CHECKED,
+    /** "הראה במפה" of a friend: the map is there to show where the friend is, wherever this phone is. */
+    FRIEND,
+    /** Guidance is running (spec 04, "הנחיה פעילה"): the map under it stays "חי", as guidance itself reads positions. */
+    GUIDANCE,
+    /** The development map (More > "פיתוח", the debug intent, "כאילו אני באתר"): always "חי", with its lines. */
+    DEV,
+}
+
+/** What the one position read at the entry of "חי" said (rule 12: "בכניסה נקרא מיקום אחד"). */
+enum class EntryRead {
+    /** Not read yet. */
+    WAIT,
+    /** No position came: nothing says the phone is outside the site. */
+    NONE,
+    INSIDE,
+    /** "מחוץ לשטח האתר". */
+    OUTSIDE,
+}
+
+/**
+ * Rule 12 of spec 10 and spec 04 ("צפייה", "אין הרשאת מיקום"): the map opened as "חי" switches by itself to "צפייה"
+ * when the position read at the entry is outside the site, or when there is no location permission. Pure.
+ */
+object LiveGate {
+    /** Which kind of entry this is. The first that holds wins: the development map, a friend, running guidance. */
+    fun entry(dev: Boolean, friend: Boolean, guiding: Boolean): LiveEntry = when {
+        dev -> LiveEntry.DEV
+        friend -> LiveEntry.FRIEND
+        guiding -> LiveEntry.GUIDANCE
+        else -> LiveEntry.CHECKED
+    }
+
+    /**
+     * The mode the screen is in. Only a map asked for in "חי" ever changes, and only to "צפייה". While the position
+     * is being read, and when none came, it stays "חי": the rule speaks of a position that is outside the site.
+     */
+    fun mode(asked: MapMode, entry: LiveEntry, permission: Boolean, read: EntryRead): MapMode = when {
+        asked != MapMode.LIVE || entry != LiveEntry.CHECKED -> asked
+        !permission || read == EntryRead.OUTSIDE -> MapMode.VIEW
+        else -> MapMode.LIVE
+    }
+
+    /** Whether a position is to be read at the entry at all: only where its answer can change the mode. */
+    fun reads(asked: MapMode, entry: LiveEntry, permission: Boolean): Boolean =
+        asked == MapMode.LIVE && entry == LiveEntry.CHECKED && permission
+
+    /**
+     * "אין הרשאת מיקום" and its link, in place of the data line (spec 04): on every map asked for in "חי" without
+     * the permission, also one that stays "חי" for a friend or for guidance, where it says why my marker is missing.
+     * Not on the development map.
+     */
+    fun permissionLine(asked: MapMode, entry: LiveEntry, permission: Boolean): Boolean =
+        asked == MapMode.LIVE && entry != LiveEntry.DEV && !permission
+
+    /**
+     * Is the position (site metres of the map) "בשטח האתר". [inArea] is the catalogue's answer for it (the site's
+     * outline and 2 km); null when the catalogue does not know the site, and then the lines of the map and "שולי
+     * שטח האתר" decide, as for a friend's point and for a picked point.
+     */
+    fun read(inArea: Boolean?, bounds: IntArray, e: Double, n: Double): EntryRead =
+        if (inArea ?: PickRules.inBounds(bounds, e, n)) EntryRead.INSIDE else EntryRead.OUTSIDE
+
+    /**
+     * Whether "תכנון מסלול" is planning only: it was opened from a map in "צפייה" ([viewPlanDepth] is the depth of
+     * the stack that plan screen stands at, -1 for none) and is the screen at [depth] now. Such a plan reads no
+     * position and cannot start guidance (spec 04: "תכנון בין שתי נקודות בלי התחלת הנחיה").
+     */
+    fun planOnly(viewPlanDepth: Int, depth: Int): Boolean = viewPlanDepth >= 0 && viewPlanDepth == depth
 }
 
 /** A point of the site map in site metres. */

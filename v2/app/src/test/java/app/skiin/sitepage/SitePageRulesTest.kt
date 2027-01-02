@@ -108,3 +108,38 @@ class SitePageRulesTest {
         assertFalse(SiteMaps.mapOnDevice(""))
     }
 }
+
+/** "מידע על אתר" (spec 07): the bar of piste colours, its label, and which items may be reported as wrong. */
+class SitePageW8Test {
+    private fun item(id: String, pending: Boolean = false) = SiteItem("שם", null, "", "דנה", female = true, pending = pending, id = id)
+
+    @Test
+    fun theBarAndItsLabel() {
+        val measured = app.skiin.core.sites.PisteSplit.of(0.0, 30.0, 50.0, 20.0, verified = false)
+        assertEquals(listOf(30, 50, 20), SitePageRules.bar(measured).map { it.second })
+        // "כשחלוקת הצבעים לא אומתה, מוצגת התווית 'החלוקה עוד לא אומתה' ליד הפס"
+        assertTrue(SitePageRules.unverified(measured))
+        assertFalse(SitePageRules.unverified(app.skiin.core.sites.PisteSplit.of(0.0, 30.0, 50.0, 20.0, verified = true)))
+        // "אם אין חלוקה כלל, הפס והמקרא לא מוצגים", and no label without a bar
+        assertTrue(SitePageRules.bar(null).isEmpty())
+        assertFalse(SitePageRules.unverified(null))
+    }
+
+    @Test
+    fun onlyAnApprovedItemOfTheServerIsReported() {
+        assertTrue(SitePageRules.canReport(item("0123456789abcdef")))
+        assertFalse(SitePageRules.canReport(item("0123456789abcdef", pending = true)))
+        assertFalse(SitePageRules.canReport(item("")))
+        assertFalse(SitePageRules.canReport(item("q:17")))
+    }
+
+    @Test
+    fun theReportCallAndWhatItsFailureMeans() {
+        assertEquals("/v1/sites/3e67d6a45d39/items/0123456789abcdef/report", ItemReports.path("3e67d6a45d39", "0123456789abcdef"))
+        assertEquals(listOf("wrong", "old", "closed", "offensive"), ReportReason.entries.map { it.key })
+        assertEquals(ReportResult.OFFLINE, ItemReports.result(0))
+        assertEquals(ReportResult.AGAIN, ItemReports.result(409))
+        assertEquals(ReportResult.FAILED, ItemReports.result(404))
+        assertEquals(ReportResult.FAILED, ItemReports.result(500))
+    }
+}

@@ -9,7 +9,7 @@
 - נקודות הכניסה לחשבון (הקישור "יש לי כבר חשבון" בכניסה הראשונה, "שחזור מגיבוי" ב"החופשות שלי" הריק, זיהוי לפני שחזור, הורדת הימים אחרי העברה, "התחל חשבון חדש" לפני קבוצה או גיבוי) נבנו; על מכשיר נראה רק הקישור ב"החופשות שלי" הריק.
 - עבודות רקע (`app.skiin.work`, WorkManager): גיבוי יומי (בדיקה כל 3 שעות ב-Wi-Fi, לא בזמן הקלטה), שליחת תור התרומות כשיש רשת, והמשך הורדת מפות כשהאפליקציה סגורה (ריצות של 9 דקות בשרשרת, בלי שירות קדמי). לא נבדק על מכשיר עם אפליקציה סגורה. "מתחיל תוך 60 שניות מ-Wi-Fi" לא מובטח: אנדרואיד מחליט מתי להריץ.
 - נקודת המלון נשמרת בקובץ ובגיבוי לפי אתר (`HotelPoints`); מלון של אתר בלי יום גלישה בטלפון לא מגיע לגיבוי עד שיום באתר הזה עולה.
-- "מה שמור עליי בשרת": הרשימה מלאה ככל שהמידע קיים. השרת שומר עכשיו אישור תנאים ותוכניות טיול (`/v1/me/terms`, `/v1/me/plans`), אבל האפליקציה עוד לא שולחת אותם ולא קוראת את הספירות החדשות, ולכן הם עדיין מוצגים כ"בטלפון בלבד" (האפיון אומר שכן); השפה מוצגת רק כ"יש".
+- "מה שמור עליי בשרת": הרשימה מלאה ככל שהמידע קיים. השרת שומר עכשיו אישור תנאים ותוכניות טיול (`/v1/me/terms`, `/v1/me/plans`), והאפליקציה שולחת אותם וקוראת את הספירות; "בטלפון בלבד" מוצג רק עד שהשליחה מצליחה (לא נבדק על מכשיר) (האפיון אומר שכן); השפה מוצגת רק כ"יש".
 - מסך אישור המחיקה: השורה "אתה שותף רשום" בנויה אבל אין עדיין מצב שותף אמיתי שמדליק אותה. מסמך התנאים: אין הורדת גרסה חדשה מהשרת ואין חלונית "עדכנו את התנאים". "כתוב לנו" מושבת (CONTACT_EMAIL ריק).
 - שרת: מחיקת חשבון רדום אחרי 24 חודשים בנויה; כשייבנו מספר שחזור ורישום שותף צריך להוסיף אותם לבדיקת הרדימות. שליחת התראה במייל דורשת הגדרות SMTP (החלטת בעלים).
 
@@ -29,20 +29,20 @@
 
 ## דף אתר, קהילה, מזג אוויר
 
-- Map 'בחירת נקודה' mode (spec 07 'איפה על ההר') is built and seen on a phone: a crosshair on the map, 'בחר נקודה זו' returns the exact point and the nearest named element to the form. Missing: the same mode for the navigation destination. The point is chosen only on the view from above (no 3D in this mode) until map3d gives the ground point under the screen centre and wider camera limits.
+- Map 'בחירת נקודה' mode (spec 07 'איפה על ההר') is built and seen on a phone: a crosshair on the map, 'בחר נקודה זו' returns the exact point and the nearest named element to the form. Missing: the same mode for the navigation destination. The point can be chosen in 3D too (map3d ray-casts the ground under the screen centre; the camera reaches 2 km outside the lines); seen on a phone.
 - Without the site's map the form only shows a text (AddFields.kt WhereRow); spec asks for the download question with the size in MB. Food / rent / map-fix cannot be sent at all for a site whose map is not on the phone.
-- Photo kind: the tile only shows 'soon' (AddInfoRoute.kt:177); no picker, no downscaling, no server support.
-- 'התרומות שלי': המסך בנוי (כולל סיבת דחייה ומחיקת פריט שבבדיקה), נפתח מדף האתר ומ'ההצעות שלי' ב'דבר אל המפה', ומציג גם הצעות עריכת מפה עם מצב וסיבת דחייה. חסרים: הכניסה ממסכי השותפים, התראה על אישור או דחייה, וספירת ההצעות ב'מה שמור עליי'.
-- 'הצטרף לתוכנית השותפים' link under the points line: not built. Entry to the add form from the partner board: not built.
-- Site page: piste colour bar / 'החלוקה עוד לא אומתה' not shown; no 'report a wrong item'. (The map now opens in 'צפייה' mode, seen on a phone.)
+- Photo kind: built (picker or camera, downscale, EXIF dropped, server refuses a JPEG with GPS data, admin sees the photo, approved photos on the site page). The form and the empty section were seen on a phone; picking, sending and approval were not. Open: a batch of photos is one row each in 'התרומות שלי', queued photos are not previewed on the site page, photos cannot be reported.
+- 'התרומות שלי': המסך בנוי (כולל סיבת דחייה ומחיקת פריט שבבדיקה), נפתח מדף האתר ומ'ההצעות שלי' ב'דבר אל המפה', ומציג גם הצעות עריכת מפה עם מצב וסיבת דחייה. חסרים: התראה על אישור או דחייה, וספירת ההצעות ב'מה שמור עליי'.
+- 'הצטרף לתוכנית השותפים' under the points line and the partner tab (my points row to 'התרומות שלי', 'מה להוסיף עכשיו' to the add form) are built and seen on a phone; the programme itself (presentation with the calculator, sign-up, board with share and worth, partner state from the server) is not.
+- Site page: the piste colour bar is shown only for a site whose map is on the phone (measured on the map, always with 'החלוקה עוד לא אומתה': the server sends no split and no approval). 'דווח על פריט שגוי' (long press on an item) is built in the app; the server endpoint POST /v1/sites/<site>/items/<item>/report is missing.
 - Weather, spec 12: the server fetches only when a phone asks (no 30-min refresh for active sites / 3-hour for the rest), so the daily history has holes on days nobody opened the site; no hourly sky 07:00-18:00 in the history; no 'weather now' column in the admin live view and no alert after 3 hours without a fetch. The app never calls the history endpoint (trip / day pages). No weather screen and no weather on the map; only the card on the site page and planner. 'About: weather source' link and the Open-Meteo licence check (free tier is non-commercial) are open.
 
 ## חבילות מפות ותכנון טיול
 
 - Detail levels 'קלה'/'מלאה' (picker in both screens, per-country level, add-on download, row menu 'עבור לרמה...') are not built; a tap on a downloaded row goes straight to the delete question.
-- Planner: the server saves plans (PUT /v1/me/plans/<id>) and serves a read-only page (/p/<link>); the app does not call them yet (save sync, share link, plan_share_offline), and its saved plan holds no day cards or budget to show there.
+- Planner: saved plans go to the server with day cards, gear and budget, wait in a queue without reception, and the share text carries the link of the read-only page. Not seen on a phone. Open: no button to delete a saved plan or to stop sharing (the spec has none).
 - The plan is built on the phone, so without the site's map on the phone there are no areas (spec: building must not require the country map); an approved tip does not affect the day order.
-- Map 'צפייה' mode: built for the site page and the globe. Missing: the automatic switch from 'חי' to 'צפייה' when the phone is outside the site or has no location permission (rule 12), and view mode does not block 'התחל ניווט'.
+- Map 'צפייה' mode: built for the site page and the globe, and the map opened as 'חי' switches to it by itself when the position read at entry is outside the site or there is no location permission (rule 12), with the 'אין הרשאת מיקום' line; a plan opened from it only plans. The automatic switch was not seen on a phone. Missing in view mode per spec 04: the real data line, centre button, destination shortcuts and visibility strip.
 
 נשאר אחרי התיקונים:
 

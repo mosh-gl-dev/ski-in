@@ -21,9 +21,9 @@ data class StoredMore(
     val walkie: Boolean? = null,
     /** Notification switches the server was told are off (settings/NoteSync.kt). */
     val notesOff: Int = 0,
-    /** The terms were accepted on this phone. The server is not told: it has no place for it yet. */
+    /** The terms were accepted on this phone (account/TermsSync.kt tells the server once there is an account). */
     val termsOnPhone: Boolean = false,
-    /** Saved trip plans on this phone. They are never sent: the server has no place for them yet. */
+    /** Saved trip plans on this phone (planner/PlanSync.kt sends them; without reception they wait). */
     val plansOnPhone: Int = 0,
 )
 
@@ -32,9 +32,11 @@ object StoredRules {
     private fun has(n: Int) = if (n > 0) StoredSay.YES else StoredSay.NO
 
     /**
-     * Every kind spec 11 names, each with its amount. The terms acceptance and the trip plans are kept by the phone
-     * alone in this version, and the rows say so instead of a count, so the list stays true to what the server has.
-     * Not listed: the partner's details and the recovery phone number, which nobody can give yet.
+     * Every kind spec 11 names, each with its amount. The terms acceptance and the trip plans are what the server
+     * says it holds ([Stored.terms], [Stored.plans]); while it holds none and the phone has some (not sent yet, or a
+     * server that does not count them) the row says "בטלפון בלבד", so the list stays true to what the server has.
+     * Not listed: the partner's details and the recovery phone number, which nobody can give yet, and the shared
+     * pages of plans: spec 11 does not name them in this list (they end with their plan).
      */
     fun rows(s: Stored): List<StoredRow> {
         val m = s.more
@@ -53,8 +55,14 @@ object StoredRules {
         if (m.hidden != null) out.add(StoredRow(StoredKind.HIDE, if (m.hidden) StoredSay.ON else StoredSay.OFF))
         if (m.walkie != null) out.add(StoredRow(StoredKind.WALKIE, if (m.walkie) StoredSay.ON else StoredSay.OFF))
         out.add(StoredRow(StoredKind.NOTES_OFF, StoredSay.COUNT, m.notesOff))
-        out.add(StoredRow(StoredKind.TERMS, if (m.termsOnPhone) StoredSay.PHONE_ONLY else StoredSay.NO))
-        out.add(StoredRow(StoredKind.PLANS, if (m.plansOnPhone > 0) StoredSay.PHONE_ONLY else StoredSay.NO))
+        out.add(
+            StoredRow(StoredKind.TERMS, if ((s.terms ?: 0) > 0) StoredSay.YES else if (m.termsOnPhone) StoredSay.PHONE_ONLY else StoredSay.NO),
+        )
+        val plans = s.plans ?: 0
+        out.add(
+            if (plans > 0) StoredRow(StoredKind.PLANS, StoredSay.COUNT, plans)
+            else StoredRow(StoredKind.PLANS, if (m.plansOnPhone > 0) StoredSay.PHONE_ONLY else StoredSay.NO),
+        )
         return out
     }
 
@@ -63,5 +71,8 @@ object StoredRules {
      * phone's send queue: the server never saw those. [known] is false when neither the server nor a kept copy of
      * its list could be read; then the count is unknown (null), not zero.
      */
+    /** A count of `GET /v1/me/stored` that a server may not give yet: null when the key is missing. */
+    fun count(has: Boolean, value: Int): Int? = if (has) value.coerceAtLeast(0) else null
+
     fun serverItems(queued: List<Boolean>?, known: Boolean): Int? = if (!known || queued == null) null else queued.count { !it }
 }

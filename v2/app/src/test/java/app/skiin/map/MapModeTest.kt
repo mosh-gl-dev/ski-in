@@ -178,11 +178,9 @@ class MapModeTest {
     }
 
     @Test
-    fun thePointIsAlwaysChosenFromAbove() {
-        assertFalse(MapModes.view3d(MapMode.PICK, wanted = true))
-        assertFalse(MapModes.view3d(MapMode.PICK, wanted = false))
-        // the other modes keep the user's choice
-        for (m in listOf(MapMode.LIVE, MapMode.VIEW)) {
+    fun everyModeKeepsTheUsersChoiceOfView() {
+        // "בחירת נקודה" too, since the 3D map tells the ground point under the cross and reaches outside the lines
+        for (m in MapMode.entries) {
             assertTrue(MapModes.view3d(m, wanted = true))
             assertFalse(MapModes.view3d(m, wanted = false))
         }

@@ -1,5 +1,6 @@
 package app.skiin.community
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -8,9 +9,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
@@ -24,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -113,4 +119,57 @@ internal fun WhereRow(near: String?, mapHere: Boolean, onPick: () -> Unit, error
         }
         if (error != null) Txt(error, 12.5f, color = Ink.Bad)
     }
+}
+
+/**
+ * "כפתור 'בחר תמונות' ותמונות ממוזערות" (spec 07, the kind "תמונה"): the system picker and the camera, then the small
+ * pictures of what was chosen; "לחיצה על תמונה מסירה אותה". [busy] while the chosen photos are being made small.
+ */
+@Composable
+internal fun PhotosField(
+    photos: List<PickedPhoto>, busy: Boolean, onGallery: () -> Unit, onCamera: () -> Unit, onRemove: (PickedPhoto) -> Unit,
+) {
+    val room = PhotoRules.room(photos.size) > 0 && !busy
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Txt(stringResource(R.string.w8_photo_label), 13.5f, Modifier.weight(1f), color = Ink.Dim, weight = 700)
+            if (photos.isNotEmpty()) Txt(stringResource(R.string.w8_photo_count, photos.size, PhotoRules.MAX_PHOTOS), 13f, color = Ink.Dim)
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            PhotoButton(stringResource(R.string.w8_photo_pick), room, onClick = onGallery, modifier = Modifier.weight(1f))
+            PhotoButton(stringResource(R.string.w8_photo_camera), room, onClick = onCamera, modifier = Modifier.weight(1f))
+        }
+        if (busy) Txt(stringResource(R.string.w8_photo_preparing), 13f, color = Ink.Dim)
+        if (photos.isNotEmpty()) {
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                photos.forEachIndexed { k, p ->
+                    val label = stringResource(R.string.w8_photo_remove_cd, k + 1)
+                    val shape = RoundedCornerShape(12.dp)
+                    Box(
+                        Modifier.size(88.dp).clip(shape).background(Ink.SurfaceHi).border(1.dp, Ink.LineHi, shape)
+                            .clickable(role = Role.Button) { onRemove(p) }.semantics { contentDescription = label },
+                    ) {
+                        p.thumb?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
+                        Box(
+                            Modifier.align(Alignment.TopEnd).padding(4.dp).size(22.dp).clip(CircleShape).background(Ink.Bg),
+                            contentAlignment = Alignment.Center,
+                        ) { LineIcon(Icons.Close, 12.dp, Ink.Text) }
+                    }
+                }
+            }
+            Txt(stringResource(R.string.w8_photo_remove_hint), 12.5f, color = Ink.Dim)
+        }
+        Txt(stringResource(R.string.w8_photo_privacy), 12.5f, color = Ink.Dim, line = 19f)
+        Txt(stringResource(R.string.w8_photo_people), 12.5f, color = Ink.Dim, line = 19f)
+    }
+}
+
+@Composable
+private fun PhotoButton(text: String, enabled: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val shape = RoundedCornerShape(14.dp)
+    Box(
+        modifier.heightIn(min = 52.dp).clip(shape).background(Ink.SurfaceHi).border(1.dp, Ink.LineHi, shape)
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick).padding(horizontal = 14.dp),
+        contentAlignment = Alignment.Center,
+    ) { Txt(text, 15f, color = if (enabled) Ink.Primary else Ink.Dim, weight = 700, maxLines = 1) }
 }

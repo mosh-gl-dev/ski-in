@@ -54,9 +54,15 @@ class MapCamera {
     private val viewProj = DoubleArray(16)
 
     private var ground: Ground? = null
+    /** The rectangle of the site's lines (minE, minN, maxE, maxN): what the farthest view holds. */
+    private var site = intArrayOf(-1000, -1000, 1000, 1000)
+    /** The rectangle the target may move in: [site] and [reachM] around it. */
     private var limits = intArrayOf(-1000, -1000, 1000, 1000)
+    /** How far outside the lines of the site the camera may look, metres. See [setReach]. */
+    var reachM = 0; private set
     private var anchor: DoubleArray? = null
     private val holdRay = DoubleArray(3)
+    private val hit = DoubleArray(3)
     private val tanHalf = tan(Math.toRadians(Map3dRules.FOV_DEG) / 2)
 
     val hasGround: Boolean get() = ground != null
@@ -64,10 +70,32 @@ class MapCamera {
     /** The surface to stand on and the rectangle (minE, minN, maxE, maxN) the target may move in. */
     fun setGround(g: Ground, bounds: IntArray) {
         ground = g
-        limits = bounds.copyOf()
+        site = bounds.copyOf()
+        spread()
         fitDistance()
         clampTarget()
         settle()
+    }
+
+    /**
+     * Lets the target go [marginM] metres outside the lines of the site (0: it stays inside them). The point picker
+     * asks for it: a point up to that far outside the lines can be chosen. Out there the ground goes on as the edge
+     * of the drawn surface ([Ground.heightAt]), and a finger on it holds it as it holds the mountain. The farthest
+     * view is still the one that holds the lines.
+     */
+    fun setReach(marginM: Int) {
+        val m = max(marginM, 0)
+        if (m == reachM) return
+        reachM = m
+        spread()
+        anchor = null
+        clampTarget()
+        settle()
+    }
+
+    private fun spread() {
+        limits[0] = site[0] - reachM; limits[1] = site[1] - reachM
+        limits[2] = site[2] + reachM; limits[3] = site[3] + reachM
     }
 
     fun setViewport(w: Int, h: Int) {
@@ -83,8 +111,8 @@ class MapCamera {
 
     /** The whole site in view, north up. */
     fun fit() {
-        targetX = (limits[0] + limits[2]) / 2.0
-        targetY = (limits[1] + limits[3]) / 2.0
+        targetX = (site[0] + site[2]) / 2.0
+        targetY = (site[1] + site[3]) / 2.0
         yaw = 0.0
         distance = maxDistance
         tiltBias = 0.0
@@ -182,8 +210,8 @@ class MapCamera {
 
     private fun fitDistance() {
         val aspect = width.toDouble() / height
-        val w = (limits[2] - limits[0]).coerceAtLeast(500).toDouble()
-        val h = (limits[3] - limits[1]).coerceAtLeast(500).toDouble()
+        val w = (site[2] - site[0]).coerceAtLeast(500).toDouble()
+        val h = (site[3] - site[1]).coerceAtLeast(500).toDouble()
         maxDistance = max(max(w / (2 * tanHalf * aspect), h / (2 * tanHalf)) * Map3dRules.FIT_ROOM, Map3dRules.MIN_DISTANCE_M * 2)
         distance = distance.coerceIn(Map3dRules.MIN_DISTANCE_M, maxDistance)
     }
@@ -264,6 +292,32 @@ class MapCamera {
         val g = ground ?: return null
         val r = DoubleArray(3)
         ray(x, y, r)
+        if (!cast(g, r, hit)) return null
+        // the drawn ground, and around it what the target may reach (setReach)
+        val on = g.inside(hit[0], hit[1]) ||
+            (hit[0] >= limits[0] && hit[0] <= limits[2] && hit[1] >= limits[1] && hit[1] <= limits[3])
+        return if (on) hit.copyOf() else null
+    }
+
+    /**
+     * The ground point under the middle of the view: east, north and height into [out]. It is not the target: the
+     * target is where the camera turns about, and its height runs behind the ground while the map is dragged
+     * ([targetZ]), so on a slope the sight line through the middle of a tilted view meets the ground somewhere
+     * else. The surface goes on past the drawn ground as its edge, so there is a point wherever the view looks
+     * down. False before there is a ground, and when the sight line meets none within the far distance. Nothing
+     * is allocated.
+     */
+    fun centreGround(out: DoubleArray): Boolean {
+        val g = ground ?: return false
+        // the sight line through the middle of the view is the camera's forward direction itself
+        return cast(g, fwd, out)
+    }
+
+    /**
+     * Follows the sight line from the eye along [r] (unit length) to the surface of [g]: steps until the line is
+     * under the surface, then halves the last step. The point into [out]; false when the line stays over the surface.
+     */
+    private fun cast(g: Ground, r: DoubleArray, out: DoubleArray): Boolean {
         var t0 = 0.0
         var t = 0.0
         while (t < far * 1.5) {
@@ -277,14 +331,15 @@ class MapCamera {
                     val m = (lo + hi) / 2
                     if (eye[2] + r[2] * m <= g.heightAt(eye[0] + r[0] * m, eye[1] + r[1] * m)) hi = m else lo = m
                 }
-                val hx = eye[0] + r[0] * hi
-                val hy = eye[1] + r[1] * hi
-                return if (g.inside(hx, hy)) doubleArrayOf(hx, hy, eye[2] + r[2] * hi) else null
+                out[0] = eye[0] + r[0] * hi
+                out[1] = eye[1] + r[1] * hi
+                out[2] = eye[2] + r[2] * hi
+                return true
             }
             t0 = t
             t += max(PICK_STEP_M, t * 0.01)
         }
-        return null
+        return false
     }
 
     /**

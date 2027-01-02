@@ -31,6 +31,16 @@ class Map3DView(context: Context) : GLSurfaceView(context) {
         private set
     /** Called on the main thread whenever the picture changed (camera or scene). */
     var onChanged: (() -> Unit)? = null
+    /** How far outside the lines of the site the camera may look, metres ([MapCamera.setReach]). Main thread. */
+    var reachM: Int = 0
+        set(v) {
+            if (v == field) return
+            field = v
+            camera.setReach(v)
+            // it is set while Compose lays the view out: the picture is told of afterwards, and before there is a
+            // ground there is no picture to change
+            if (camera.hasGround) post { changed() }
+        }
 
     private val renderer = MapRenderer(resources.displayMetrics.density)
     /** One build at a time, in order; the thread goes away when there is nothing to build. */

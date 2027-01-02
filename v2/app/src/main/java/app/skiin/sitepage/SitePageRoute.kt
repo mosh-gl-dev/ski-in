@@ -1,5 +1,6 @@
 package app.skiin.sitepage
 
+import app.skiin.core.planner.ItemKind
 import android.widget.Toast
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
@@ -17,6 +18,11 @@ import app.skiin.R
 import app.skiin.community.CommunityRepo
 import app.skiin.community.CommunityState
 import app.skiin.community.ItemQueue
+import app.skiin.core.sitedoc.SiteDocParser
+import app.skiin.core.sites.PisteSplit
+import app.skiin.map.MapFiles
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import app.skiin.weather.rememberForecast
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
@@ -107,6 +113,12 @@ fun SitePageRoute(state: ShellState, id: String, part: String? = null) {
         value = withContext(Dispatchers.IO) { ItemQueue.everSent(context) || ItemQueue.any(context) }
     }
     val units = app.skiin.settings.rememberUnits()
+    // "המסלולים לפי צבע": measured on the site's map when it is on the phone (the catalogue has no split, and the
+    // server sends none yet); read again when a pack comes or goes
+    val split by produceState<PisteSplit?>(null, id, changes) {
+        value = withContext(Dispatchers.IO) { MapSplit.of(context, id) }
+    }
+    val scope = rememberCoroutineScope()
     // prices in the site's money, as the items' prices are written
     val money: (Int) -> String = { n ->
         community.page?.currency?.let { context.getString(R.string.cm_price, n, it) } ?: context.getString(R.string.cm_price_bare, n)
@@ -114,6 +126,7 @@ fun SitePageRoute(state: ShellState, id: String, part: String? = null) {
     SitePageScreen(
         SitePageView(
             site = cat?.site(id),
+            photos = community.page?.photos ?: emptyList(),
             days = mine.days[index] ?: 0,
             trip = mine.trips[index],
             mapOnDevice = pack?.first ?: (id == PackStore.SHIPPED),
@@ -128,6 +141,7 @@ fun SitePageRoute(state: ShellState, id: String, part: String? = null) {
             // from the server's answer or the copy kept: a price changed by the admin shows when the page is opened again
             pass = SitePass.of(community.page?.pass, money),
             mine = sentAny,
+            split = split,
             // "מונה 0, מונה שגילו מעל 5 דקות או אין קליטה: כרטיס המונה לא מוצג"
             now = if (counts.offline) 0 else counts.of(id, System.currentTimeMillis()),
             community = community.page?.let { p ->
@@ -138,6 +152,7 @@ fun SitePageRoute(state: ShellState, id: String, part: String? = null) {
         ),
         SitePageActions(
             back = { state.back() },
+            addPhoto = { state.go(Dest.AddInfo(id, ItemKind.PHOTO.key)) },
             // spec 07: "פותח את מפת ההר של האתר במצב צפייה"
             openMap = { state.go(Dest.SiteMap(id)) },
             plan = { state.go(Dest.Planner(id)) },
@@ -151,6 +166,41 @@ fun SitePageRoute(state: ShellState, id: String, part: String? = null) {
             retry = { reload++ },
             myItems = { state.go(Dest.MyItems) },
             onDownload = ask::site,
+            report = { item, reason ->
+                scope.launch {
+                    val r = withContext(Dispatchers.IO) { ItemReports.send(context, id, item, reason) }
+                    val text = when (r) {
+                        ReportResult.DONE -> R.string.w8_report_done
+                        ReportResult.AGAIN -> R.string.w8_report_again
+                        ReportResult.OFFLINE -> R.string.w8_report_offline
+                        ReportResult.FAILED -> R.string.w8_report_failed
+                    }
+                    Toast.makeText(context, text, Toast.LENGTH_LONG).show()
+                }
+            },
         ),
     )
+}
+
+/**
+ * The split of a site's pistes by colour as measured on its map on the phone; null without the map, when it cannot
+ * be read, or when it has no graded run. The last site's answer is kept while its map files do not change, so going
+ * back to the page does not read the map again.
+ */
+internal object MapSplit {
+    private var key: Pair<String, Long>? = null
+    private var kept: PisteSplit? = null
+
+    /** Blocking: call off the main thread. */
+    fun of(ctx: android.content.Context, site: String): PisteSplit? {
+        if (site.isEmpty()) return null
+        val now = site to MapFiles.signature(ctx, site)
+        synchronized(this) { if (key == now) return kept }
+        val split = runCatching { MapFiles.docText(ctx, site)?.let { PisteSplit.of(SiteDocParser.parse(it)) } }.getOrNull()
+        synchronized(this) {
+            key = now
+            kept = split
+        }
+        return split
+    }
 }

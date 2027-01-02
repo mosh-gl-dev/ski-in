@@ -1,8 +1,11 @@
 package app.skiin.sitepage
 
+import app.skiin.community.SitePhotosPart
+import app.skiin.core.planner.SitePhoto
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,16 +29,25 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import app.skiin.R
+import app.skiin.core.sitedoc.Grade
+import app.skiin.core.sites.PisteSplit
 import app.skiin.core.sites.Site
 import app.skiin.sites.SiteText
+import app.skiin.ui.AskDialog
 import app.skiin.ui.Card
+import app.skiin.ui.ChoiceChip
+import app.skiin.ui.DialogText
+import app.skiin.ui.Dot
 import app.skiin.ui.Face
 import app.skiin.ui.FaceColors
 import app.skiin.ui.Figure
@@ -55,6 +67,8 @@ import app.skiin.ui.Txt
 /** What the page of one site shows. [site] is null while the catalogue is read, or for an id it does not know. */
 class SitePageView(
     val site: Site?,
+    /** The approved photos of the site (spec 07). */
+    val photos: List<SitePhoto> = emptyList(),
     /** "גלשת כאן N ימים" (not in spec 07: the globe's card has it, and the page keeps it), 0 for none. */
     val days: Int,
     /** The latest holiday with a ski day here, for that row. */
@@ -82,11 +96,15 @@ class SitePageView(
     val pass: SitePass? = null,
     /** This phone sent an item (or holds one to send): the link to "התרומות שלי" shows. */
     val mine: Boolean = false,
+    /** "המסלולים לפי צבע": the site's pistes by colour, null when there is no split (the bar is then not shown). */
+    val split: PisteSplit? = null,
 )
 
 /** What the page can ask for. */
 class SitePageActions(
     val back: () -> Unit = {},
+    /** "הוסף תמונה". */
+    val addPhoto: () -> Unit = {},
     /** "פתח את המפה" of a site whose map is on the phone. */
     val openMap: () -> Unit = {},
     /** "תכנן טיול לכאן". */
@@ -105,6 +123,8 @@ class SitePageActions(
     val retry: () -> Unit = {},
     /** "התרומות שלי". */
     val myItems: () -> Unit = {},
+    /** "דווח על פריט שגוי", sent: the item's id and what is wrong with it. */
+    val report: (String, ReportReason) -> Unit = { _, _ -> },
 )
 
 /**
@@ -135,7 +155,8 @@ fun SitePageScreen(view: SitePageView, act: SitePageActions) {
         if (view.now > 0) NowCard(view.now, s.id)
         Numbers(s, view.units)
         view.pass?.let { PassCard(it) }
-        // the bar of piste colours: the catalogue has no split yet, and "אם אין חלוקה כלל, הפס והמקרא לא מוצגים"
+        // "אם אין חלוקה כלל, הפס והמקרא לא מוצגים"
+        PisteBar(view.split)
         val name = SiteText.title(s)
         val toName = stringResource(if (SitePageRules.hebrew(name)) R.string.site_page_to_he else R.string.site_page_to_latin, name)
         CommunityParts(view, toName, act)
@@ -265,7 +286,10 @@ private fun Numbers(s: Site, units: app.skiin.core.units.UnitSystem) {
  * in its title, up to 3 items, "הצג הכול (N)" and the link to add more.
  */
 @Composable
-private fun Part(kind: SiteSectionKind, items: List<SiteItem>, toName: String, modifier: Modifier = Modifier, onAdd: () -> Unit) {
+private fun Part(
+    kind: SiteSectionKind, items: List<SiteItem>, toName: String, modifier: Modifier = Modifier,
+    onReport: (SiteItem) -> Unit = {}, onAdd: () -> Unit,
+) {
     var expanded by rememberSaveable(kind) { mutableStateOf(false) }
     Card(modifier.fillMaxWidth(), pad = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 8.dp), gap = 8.dp) {
         Row(Modifier.heightIn(min = 36.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -284,7 +308,7 @@ private fun Part(kind: SiteSectionKind, items: List<SiteItem>, toName: String, m
         val n = SitePageRules.shownItems(items.size, expanded)
         items.take(n).forEachIndexed { k, it ->
             if (k > 0) RowLine()
-            Item(it)
+            Item(it, onReport)
         }
         if (SitePageRules.showAll(items.size, expanded)) TextLink(stringResource(R.string.site_page_all, items.size), { expanded = true })
         TextLink(stringResource(R.string.site_page_missing), onAdd, color = Ink.Dim)
@@ -293,8 +317,13 @@ private fun Part(kind: SiteSectionKind, items: List<SiteItem>, toName: String, m
 
 /** "שם, מחיר, הערה, 'הוסיף/ה'": a missing price is left out. */
 @Composable
-private fun Item(it: SiteItem) {
-    Column(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+private fun Item(it: SiteItem, onReport: (SiteItem) -> Unit) {
+    // "הפריטים לא לחיצים"; a long press on an approved one opens "דווח על פריט שגוי" (spec 07, open question)
+    val reportLabel = stringResource(R.string.w8_report_title)
+    val press: Modifier = if (!SitePageRules.canReport(it)) Modifier else Modifier
+        .pointerInput(it.id) { detectTapGestures(onLongPress = { _ -> onReport(it) }) }
+        .semantics { onLongClick(reportLabel) { onReport(it); true } }
+    Column(Modifier.fillMaxWidth().then(press).padding(vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Txt(it.name, 15f, Modifier.weight(1f), weight = 700)
             it.price?.takeIf { p -> p.isNotBlank() }?.let { p -> Txt(p, 14f, color = Ink.Dim, maxLines = 1) }
@@ -338,8 +367,82 @@ private fun CommunityParts(view: SitePageView, toName: String, act: SitePageActi
         androidx.compose.runtime.withFrameNanos { }          // after the first layout, when the part has its place
         rent.bringIntoView()
     }
+    // the item a report is being written for; kept by its id, so a turn of the phone does not lose the question
+    var reporting by rememberSaveable { mutableStateOf<String?>(null) }
     for (kind in SiteSectionKind.entries) {
         val m = if (kind == SiteSectionKind.Rent) Modifier.bringIntoViewRequester(rent) else Modifier
-        Part(kind, view.community.of(kind), toName, m) { act.add(kind) }
+        Part(kind, view.community.of(kind), toName, m, onReport = { reporting = it.id }) { act.add(kind) }
+    }
+    SitePhotosPart(view.photos, toName, onAdd = act.addPhoto)
+    val all = SiteSectionKind.entries.flatMap { view.community.of(it) }
+    if (all.any { SitePageRules.canReport(it) }) Txt(stringResource(R.string.w8_report_hint), 12.5f, color = Ink.Dim)
+    all.firstOrNull { it.id == reporting && SitePageRules.canReport(it) }?.let { item ->
+        ReportDialog(item, send = { reason -> reporting = null; act.report(item.id, reason) }, close = { reporting = null })
+    }
+}
+
+/** "דווח על פריט שגוי": the item's name, what is wrong with it (one of four), and the sending. */
+@Composable
+private fun ReportDialog(item: SiteItem, send: (ReportReason) -> Unit, close: () -> Unit) {
+    var reason by rememberSaveable { mutableStateOf(ReportReason.Wrong) }
+    AskDialog(
+        title = stringResource(R.string.w8_report_title), confirm = stringResource(R.string.w8_report_send),
+        onConfirm = { send(reason) }, dismiss = stringResource(R.string.cancel), onDismiss = close,
+    ) {
+        if (item.name.isNotBlank()) Txt(item.name, 15f, weight = 700)
+        DialogText(stringResource(R.string.w8_report_what), dim = true)
+        for (pair in ReportReason.entries.chunked(2)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                for (r in pair) ChoiceChip(stringResource(r.label), r == reason, onClick = { reason = r }, modifier = Modifier.weight(1f))
+            }
+        }
+        DialogText(stringResource(R.string.w8_report_note), dim = true)
+    }
+}
+
+/** The colour a piste grade is drawn in, as on the map. */
+private fun colourOf(grade: Grade): Color = when (grade) {
+    Grade.GREEN -> Ink.Good
+    Grade.BLUE -> Ink.PisteBlue
+    Grade.RED -> Ink.PisteRed
+    else -> Ink.PisteBlack
+}
+
+private fun nameOf(grade: Grade): Int = when (grade) {
+    Grade.GREEN -> R.string.grade_green
+    Grade.BLUE -> R.string.grade_blue
+    Grade.RED -> R.string.grade_red
+    else -> R.string.grade_black
+}
+
+/**
+ * "פס 'המסלולים לפי צבע' ומקרא": each colour's share of the pistes' length, and "החלוקה עוד לא אומתה" while the
+ * server did not approve the split. Nothing at all without a split.
+ */
+@Composable
+private fun PisteBar(split: PisteSplit?) {
+    val shares = SitePageRules.bar(split)
+    if (shares.isEmpty()) return
+    val words = shares.map { (g, pct) -> stringResource(R.string.w8_split_share, stringResource(nameOf(g)), pct) }
+    val read = stringResource(R.string.w8_split_read, words.joinToString(", "))
+    Card(Modifier.fillMaxWidth(), pad = PaddingValues(16.dp), gap = 10.dp) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Txt(stringResource(R.string.w8_split_title), 17f, Modifier.weight(1f).semantics { heading() }, weight = 800)
+            if (SitePageRules.unverified(split)) Tag(stringResource(R.string.w8_split_unverified), Ink.AmberSoft, Ink.Amber)
+        }
+        Row(
+            Modifier.fillMaxWidth().height(14.dp).clip(RoundedCornerShape(7.dp)).semantics { contentDescription = read },
+            horizontalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
+            for ((g, pct) in shares) Box(Modifier.weight(pct.toFloat()).height(14.dp).background(colourOf(g)))
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+            shares.forEachIndexed { k, (g, _) ->
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Dot(colourOf(g), 10.dp)
+                    Txt(words[k], 13.5f, maxLines = 1)
+                }
+            }
+        }
     }
 }

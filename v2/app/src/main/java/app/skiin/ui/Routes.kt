@@ -1,5 +1,6 @@
 package app.skiin.ui
 
+import app.skiin.partner.PartnerRoute
 import app.skiin.group.GroupRepo
 import app.skiin.group.ON_MOUNTAIN_MS
 import app.skiin.group.faceOf
@@ -140,7 +141,7 @@ fun TabsHost(state: ShellState, prefs: Prefs) {
                     },
                     transfer = { state.go(Dest.Transfer()) }, settings = { state.go(Dest.Settings) },
                     partner = { state.tab = Tab.Partners },
-                    devRecord = { state.go(Dest.DevRecord) }, devMap = { state.go(Dest.DevMap) }, devDay = { state.go(Dest.DevDay) },
+                    devRecord = { state.go(Dest.DevRecord) }, devMap = { state.map.devEntry = true; state.go(Dest.DevMap) }, devDay = { state.go(Dest.DevDay) },
                     devImport = { state.go(Dest.DevImport) }, devNavSim = { state.go(Dest.NavSim) },
                 ),
                 dev = DevSwitches(
@@ -157,6 +158,7 @@ fun TabsHost(state: ShellState, prefs: Prefs) {
                 tabs = tabs,
             )
         }
+        Tab.Partners -> PartnerRoute(state, tabs = tabs)
         else -> Page(tabs = tabs) {
             TabHeader(stringResource(state.tab.label))
             SoonCard()

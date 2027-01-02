@@ -1,5 +1,6 @@
 package app.skiin.work
 
+import app.skiin.planner.PlanSync
 import android.content.Context
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
@@ -22,9 +23,10 @@ class QueueWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
         try {
             if (!sends(app)) return@withContext Result.success()
             ItemQueue.flush(app)
+            PlanSync.quiet(app)
             // "מחק הכול" or a move away while the flush ran: what is left is not this job's any more
             if (isStopped || !sends(app)) return@withContext Result.success()
-            when (WorkRules.queueEnd(left = ItemQueue.any(app), waitsName = ItemQueue.waitsName)) {
+            when (WorkRules.queueEnd(left = ItemQueue.any(app) || PlanSync.any(app), waitsName = ItemQueue.waitsName)) {
                 QueueEnd.Done -> Result.success()
                 QueueEnd.Retry -> Result.retry()
             }
@@ -36,6 +38,6 @@ class QueueWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
 
     private fun sends(app: Context): Boolean = WorkRules.queueJob(
         onboardDone = Prefs(app).onboardDone, hasAccount = Api.account(app) != null, parked = Api.parked(app),
-        waiting = ItemQueue.any(app),
+        waiting = ItemQueue.any(app) || PlanSync.any(app),
     )
 }

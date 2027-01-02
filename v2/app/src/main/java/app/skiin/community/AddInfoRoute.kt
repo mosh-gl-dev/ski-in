@@ -1,5 +1,6 @@
 package app.skiin.community
 
+import app.skiin.partner.PartnerJoinLink
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
@@ -76,6 +77,7 @@ private object AddDrafts {
 fun forgetAddDrafts() {
     AddDrafts.bySite.clear()
     AddDrafts.heldBySite.clear()
+    PhotoDrafts.bySite.clear()
 }
 
 /** "הוספת מידע" (spec 07) for [site], with [kind] marked ("מסעדה" when none was given). */
@@ -103,6 +105,13 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
         draft = d
         AddDrafts.bySite[site] = d
     }
+    // the photos of the kind "תמונה": kept with the draft, so the map's "בחירת נקודה" and "הדמות שלי" do not lose them
+    var photos by remember { mutableStateOf(PhotoDrafts.bySite[site] ?: emptyList()) }
+    fun setPhotos(list: List<PickedPhoto>) {
+        photos = list
+        if (list.isEmpty()) PhotoDrafts.bySite.remove(site) else PhotoDrafts.bySite[site] = list
+    }
+    var preparing by remember { mutableStateOf(false) }
     val catalogSite by produceState(Sites.cached()?.site(site), site) {
         if (value == null) value = withContext(Dispatchers.IO) { Sites.catalog(context)?.site(site) }
     }
@@ -147,9 +156,26 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
 
     fun close() {
         AddDrafts.bySite.remove(site)
+        PhotoDrafts.bySite.remove(site)
         state.back()
     }
-    BackHandler { if (draft.dirty) leaving = true else close() }
+    /** "יציאה עם קלט שלא נשלח": a chosen photo is input too. */
+    fun dirty(): Boolean = draft.dirty || photos.isNotEmpty()
+    BackHandler { if (dirty()) leaving = true else close() }
+    val pickers = rememberPhotoPickers(
+        onPhotos = { picked, unread ->
+            val fit = PhotoRules.fit(photos.size, picked)
+            setPhotos(photos + fit)
+            message = when {
+                fit.size < picked.size -> context.getString(R.string.w8_photo_full, PhotoRules.MAX_PHOTOS)
+                unread > 0 && picked.isEmpty() -> context.getString(R.string.w8_photo_unreadable)
+                unread > 0 -> context.getString(R.string.w8_photo_some_unreadable)
+                else -> null
+            }
+        },
+        onBusy = { preparing = it },
+        onNoApp = { message = context.getString(R.string.w8_photo_no_app) },
+    )
 
     val texts = errorTexts()
     // checked as the server will count it (runs of spaces as one): what passes here is not refused later for its length
@@ -167,7 +193,11 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
         busy = true
         message = null
         scope.launch {
-            val r = withContext(Dispatchers.IO) { ItemQueue.send(context, d) }
+            // the photos as they are now: a send that waited for a name goes with the photos the form still holds
+            val pictures = photos.map { it.data }
+            val r = withContext(Dispatchers.IO) {
+                if (d.kind == ItemKind.PHOTO) ItemQueue.sendPhotos(context, d, pictures) else ItemQueue.send(context, d)
+            }
             busy = false
             when (r) {
                 SendResult.Sent -> {
@@ -242,7 +272,7 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
             busy = true
             runCatching { GroupRepo.setName(context, myName()) }
             send(waiting, pushed = true)
-        } else if (next == NameFor.Send && AddRules.errors(ItemRules.normal(draft)).isEmpty()) {
+        } else if (next == NameFor.Send && AddRules.errors(ItemRules.normal(draft)).isEmpty() && PhotoRules.canSend(draft.kind, photos.size)) {
             // from the start of "שלח": the duplicate question was not asked yet
             trySend()
         }
@@ -252,15 +282,21 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
     val toName = if (name.isEmpty()) "" else stringResource(if (SitePageRules.hebrew(name)) R.string.site_page_to_he else R.string.site_page_to_latin, name)
     val currency = community.page?.currency
     Page(gap = 16.dp) {
-        TopBar(stringResource(R.string.add_title, toName), { if (draft.dirty) leaving = true else close() })
+        TopBar(stringResource(R.string.add_title, toName), { if (dirty()) leaving = true else close() })
         Txt(stringResource(R.string.add_what), 13.5f, color = Ink.Dim, weight = 700)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            for (k in listOf(ItemKind.FOOD, ItemKind.RENT, ItemKind.TIP, ItemKind.PARKING, ItemKind.FIX)) {
+            for (k in listOf(ItemKind.FOOD, ItemKind.RENT, ItemKind.TIP, ItemKind.PARKING, ItemKind.FIX, ItemKind.PHOTO)) {
                 ChoiceChip(stringResource(kindName(k)), draft.kind == k, { set(draft.copy(kind = k, updates = null)) })
             }
-            ChoiceChip(stringResource(R.string.add_kind_photo), false, { message = context.getString(R.string.add_photo_soon) })
         }
         Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            // the photos stay chosen when another kind is marked for a moment; they are sent only with "תמונה"
+            if (draft.kind == ItemKind.PHOTO) PhotosField(
+                photos, preparing,
+                onGallery = { pickers.gallery(PhotoRules.room(photos.size)) },
+                onCamera = { pickers.camera() },
+                onRemove = { p -> setPhotos(photos.filter { it.id != p.id }) },
+            )
             for (f in AddRules.fields(draft.kind)) when (f) {
                 AddField.NAME -> FormField(
                     stringResource(if (draft.kind.named) R.string.add_name_food else R.string.add_name_title), draft.name,
@@ -281,10 +317,12 @@ fun AddInfoRoute(state: ShellState, site: String, kind: String?) {
             }
         }
         community.page?.points?.takeIf { it > 0 }?.let { Txt(stringResource(R.string.add_points, it), 14f, color = Ink.GoodText, weight = 700) }
+        PartnerJoinLink(onClick = { state.go(Dest.Partner) })
         message?.let { Txt(it, 14f, color = Ink.Bad, weight = 700) }
         PrimaryButton(
             stringResource(if (busy) R.string.add_sending else R.string.add_send), { trySend() },
-            enabled = !busy && errors.isEmpty(), height = 56.dp, textSize = 17f, arrow = false,
+            enabled = !busy && !preparing && errors.isEmpty() && PhotoRules.canSend(draft.kind, photos.size),
+            height = 56.dp, textSize = 17f, arrow = false,
         )
         if (group.myName.isNotEmpty()) Txt(stringResource(R.string.add_credit, group.myName), 13f, color = Ink.Dim)
         Txt(stringResource(R.string.add_explain), 12.5f, color = Ink.Dim, line = 19f)
@@ -320,6 +358,7 @@ private fun kindName(k: ItemKind): Int = when (k) {
     ItemKind.TIP -> R.string.add_kind_tip
     ItemKind.PARKING -> R.string.add_kind_parking
     ItemKind.FIX -> R.string.add_kind_fix
+    ItemKind.PHOTO -> R.string.add_kind_photo
 }
 
 @Composable

@@ -191,6 +191,7 @@ class MainActivity : ComponentActivity() {
                 intent.getFloatExtra(EXTRA_HEADING, 0f).toDouble(),
             )
         }
+        shell.map.devEntry = true   // the scripted map stays "חי" wherever the phone is
         debugMapAsked++
     }
 

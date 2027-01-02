@@ -2,6 +2,7 @@
 of ours the survey does not know, and which surveyed lifts our map lacks.
 
   python -I -X utf8 v2/tools/lifts_vs_official.py <out dir> [--country FR] [--site <id> ...]
+  python -I -X utf8 v2/tools/lifts_vs_official.py <out dir> --country FR --sheets <sheet dir> [--rank 4 7] [--limit N] [--fetch]
 
 Austria: BEV DLM Verkehr (CC BY 4.0, +-3 m). Italy: South Tyrol's lift register only (CC0). Neither says whether a
 lift is in service, so they measure place and completeness, not state.
@@ -9,10 +10,14 @@ France: IGN BD TOPO `transport_par_cable` (Licence Ouverte 2.0; source STRMTG, t
 planimetric precision 2.5 m, with altitudes). Read through the public WFS of data.geopf.fr and kept in
 SKIIN_AIR_CACHE/official (default ~/SkiIn-data/air/official), outside the repo.
 
-Writes <out>/<site>.json per site and <out>/summary.json + summary.md. Nothing of the map is changed: this only
-measures. A lift is "matched" when both its ends are within MATCH_M of the ends of one surveyed line.
+Writes <out>/<site>.json per site and <out>/summary.json, worklist.json and totals.json. Nothing of the map is
+changed: this only measures. A lift is "matched" when both its ends are within the match limit of the two ends of one
+surveyed line, or of a chain of surveyed sections (and a chain of our sections counts as one lift): the rule is at
+`chains`. What is left is matched station by station to surveyed lines that run along it.
+The second form draws the cases of the work list over the aerial photo (six squares a sheet; a long lift gets one
+square on each station). Tests: python -I -X utf8 v2/tools/test_lifts_vs_official.py
 """
-import argparse, json, math, os, statistics, sys, time, urllib.parse, urllib.request
+import argparse, collections, json, math, os, statistics, sys, time, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC = os.path.join(ROOT, 'data-sources', 'sitedocs', 'src')
@@ -20,6 +25,16 @@ CACHE = os.path.join(os.environ.get('SKIIN_AIR_CACHE') or os.path.join(os.path.e
 MATCH_M = 150.0          # both ends of ours within this of the ends of a surveyed line: the same lift
 NEAR_M = 400.0           # a surveyed lift nobody matched counts as "missing from our map" only this near to our lines
 FAR_M = 25.0             # an end farther than this from the surveyed end is listed
+WORK_M = 50.0            # ... and farther than this it goes to the work list
+JOIN_M = 40.0            # two sections are chained when an end of one is this near an end of the other ...
+TURN_DEG = 60.0          # ... and the second goes on within this angle of the first
+MAX_CHAIN = 6            # sections in one chain, at most
+LOOP_M = 20.0            # a line whose two ends are this near is drawn up and back: only the way up is the lift
+ON_LINE_M = 15.0         # an end this near the other side's line is on it: the two lines differ in length, not in place
+ALONG_M = 60.0           # station-by-station matching takes only surveyed lines whose middle is this near our line (or ours near theirs)
+BENT_M = 20.0            # our line strays this far from straight, and from a straight surveyed line: "bent against straight"
+SHEET_LONG_M = 1200.0    # a lift longer than this gets two squares on its stations in the case sheets ...
+SHEET_STATION_KM = 0.6   # ... each this wide
 
 
 def fr_fetch(lat0, lon0, lat1, lon1):
@@ -133,6 +148,8 @@ PROVIDERS = {'FR': fr_fetch, 'AT': at_fetch, 'IT': it_fetch}
 IN_SERVICE = ('En service', 'in_service')      # '' = the survey does not say
 DRAG = ('Téléski', 'drag')
 BIG_KINDS = ('Télésiège', 'Télécabine, téléphérique', 'Funiculaire ou crémaillère', 'big')
+OUR_DRAG = ('t-bar', 'platter', 'drag_lift', 'j-bar', 'rope_tow')
+OUR_BIG = ('chair_lift', 'gondola', 'cable_car', 'funicular', 'mixed_lift')
 
 
 def official(cc, site, bbox):
@@ -166,41 +183,228 @@ def line_dist(p, line):
     return min(seg_dist(p, line[i], line[i + 1]) for i in range(len(line) - 1)) if len(line) > 1 else dist(p, line[0])
 
 
-def check(site, cc):
-    d = json.load(open(os.path.join(SRC, site + '.skimap.json'), encoding='utf-8'))
-    off = official(cc, site, d['bbox'])
-    if not off:
-        return None              # no open survey covers this site
-    m = metres((d['bbox'][0] + d['bbox'][2]) / 2)
+# ---- sections: one lift of ours against two or three surveyed lines, or the reverse -------------------------------
+#
+# The rule. Two lines are chained at a joint when (1) they are of the same class (drag lift, carpet, everything
+# else), (2) an end of one is within JOIN_M of an end of the other, and (3) the second goes on where the first was
+# heading: the angle between the two chords (first end to last end of each) is at most TURN_DEG. A chain holds up to
+# MAX_CHAIN lines. Chains never replace the single lines: both are candidates, on our side and on the survey's, and
+# a lift is matched to the candidate pair whose two outer ends fit best (`pick`). So a chain of two different lifts
+# that merely follow each other costs nothing: each is still matched alone.
+# A closed line (the survey draws some drag lifts up and back down, and so do a few of ours) is first cut at its
+# farthest point, which is its top station (`unloop`).
+
+def length(xy):
+    return sum(dist(xy[i], xy[i + 1]) for i in range(len(xy) - 1))
+
+
+def unloop(xy):
+    """A line that comes back to its start is an up-and-back drawing: its way out, to the farthest point. Other
+    lines are returned as they are. Returns (line, index of its last point in the given line)."""
+    if len(xy) > 2 and dist(xy[0], xy[-1]) <= LOOP_M and length(xy) > 4 * LOOP_M:
+        k = max(range(len(xy)), key=lambda i: dist(xy[0], xy[i]))
+        if k >= 1:
+            return xy[:k + 1], k
+    return xy, len(xy) - 1
+
+
+def turn_deg(a0, a1, b0, b1):
+    """The angle between the way a0->a1 and the way b0->b1, 0 (straight on) to 180 (back)."""
+    ux, uy, vx, vy = a1[0] - a0[0], a1[1] - a0[1], b1[0] - b0[0], b1[1] - b0[1]
+    n = math.hypot(ux, uy) * math.hypot(vx, vy)
+    if n == 0:
+        return 180.0
+    return math.degrees(math.acos(max(-1.0, min(1.0, (ux * vx + uy * vy) / n))))
+
+
+def chains(lines, classes):
+    """Every chain of 2..MAX_CHAIN of the lines by the rule above, each once, as a tuple of (index, reversed)."""
+    def ends(i, rev):
+        return (lines[i][-1], lines[i][0]) if rev else (lines[i][0], lines[i][-1])
+    out, seen = [], set()
+
+    def grow(path):
+        i, rev = path[-1]
+        h, t = ends(i, rev)
+        for j in range(len(lines)):
+            if classes[j] != classes[i] or any(j == p[0] for p in path):
+                continue
+            for r in (False, True):
+                h2, t2 = ends(j, r)
+                if dist(t, h2) <= JOIN_M and turn_deg(h, t, h2, t2) <= TURN_DEG:
+                    p2 = path + [(j, r)]
+                    key = min(tuple(p2), tuple((k, not v) for k, v in reversed(p2)))
+                    if key not in seen:
+                        seen.add(key); out.append(key)
+                    if len(p2) < MAX_CHAIN:
+                        grow(p2)
+    for i in range(len(lines)):
+        if len(lines[i]) > 1:
+            grow([(i, False)]); grow([(i, True)])
+    return out
+
+
+def units(lines, classes):
+    """The candidates of one side: every line alone and every chain. A unit is {members: ((index, reversed), ...),
+    xy: the whole line, joints: the points where two members meet, length}."""
+    out = [{'members': ((i, False),), 'xy': lines[i], 'joints': [], 'length': length(lines[i]), 'shortest': length(lines[i]), 'cls': classes[i]}
+           for i in range(len(lines)) if len(lines[i]) > 1]
+    for c in chains(lines, classes):
+        xy, joints = [], []
+        for n, (i, rev) in enumerate(c):
+            part = lines[i][::-1] if rev else lines[i]
+            if n:
+                joints.append(((xy[-1][0] + part[0][0]) / 2, (xy[-1][1] + part[0][1]) / 2))
+            xy = xy + list(part)
+        out.append({'members': c, 'xy': xy, 'joints': joints, 'length': length(xy), 'shortest': min(length(lines[i]) for i, _ in c), 'cls': classes[c[0][0]]})
+    return out
+
+
+def match_limit(length_m):
+    # a short lift (a carpet, a rope tow) beside a big one must not borrow its station: the limit follows the length
+    return min(MATCH_M, max(30.0, 0.3 * length_m))
+
+
+def end_fit(u, v):
+    """How well unit u lies on unit v: (the worse of the two end distances, whether v is taken reversed)."""
+    a, b, c, e = u['xy'][0], u['xy'][-1], v['xy'][0], v['xy'][-1]
+    fwd, back = max(dist(a, c), dist(b, e)), max(dist(a, e), dist(b, c))
+    return (fwd, False) if fwd <= back else (back, True)
+
+
+def pick(k, ours, survey):
+    """The best (our unit, surveyed unit, reversed, worst end distance) for our line number k, or None. Both outer
+    ends must fit within the match limit of the shortest of our lines in the unit. Pairs whose ends fit within FAR_M
+    come first; then a surveyed line of our lift's class (a drag lift to a drag lift), then one the survey does not
+    call out of service (it often keeps the old lift and the planned one on the same line); then, among good fits,
+    the fewest lines (a lift alone before a chain); then the nearest ends."""
+    best = None
+    for u in ours:
+        if not any(i == k for i, _ in u['members']):
+            continue
+        lim = match_limit(u['shortest'])
+        for v in survey:
+            d, rev = end_fit(u, v)
+            if d > lim:
+                continue
+            good = d <= FAR_M
+            key = (0 if good else 1, u['cls'] != v['cls'], bool(v.get('out')), len(u['members']) + len(v['members']) if good else 0, d)
+            if best is None or key < best[0]:
+                best = (key, u, v, rev, d)
+    return best and best[1:]
+
+
+def sagitta(xy):
+    """How far a line strays from the straight line between its ends."""
+    return max((seg_dist(p, xy[0], xy[-1]) for p in xy[1:-1]), default=0.0)
+
+
+def overrun(p, s, our_xy, survey_xy):
+    """An end of ours p against the surveyed station s, more than FAR_M apart: are the two on one line, only of
+    different length? 'survey' = the surveyed line runs on past our end, 'ours' = ours runs on past the surveyed end,
+    None = the station is truly somewhere else."""
+    if dist(p, s) <= FAR_M:
+        return None
+    if line_dist(p, survey_xy) <= ON_LINE_M:
+        return 'survey'
+    if line_dist(s, our_xy) <= ON_LINE_M:
+        return 'ours'
+    return None
+
+
+def our_class(lift_type):
+    return 'drag' if lift_type in OUR_DRAG else ('carpet' if lift_type == 'magic_carpet' else 'big')
+
+
+def survey_class(kind):
+    return 'drag' if kind in DRAG else ('carpet' if kind.startswith('Tapis') else 'big')
+
+
+def compare(lifts, off, m):
+    """Our lifts (rows of a site map) against the surveyed lines (rows of `official`), m = the projection to metres.
+    Returns (rows, missing): a row per lift of ours, and the surveyed lines our map does not have."""
     ours = []
-    for l in d['lifts']:
+    for l in lifts:
         if l['geom'] != 'LineString' or len(l['ll']) < 2:
             continue
-        ours.append({'l': l, 'xy': [m(q) for q in l['ll']]})
-    offs = [{'o': o, 'xy': [m(q) for q in o['pts']]} for o in off if len(o['pts']) > 1]
-    # A station of ours against the nearest surveyed station, whichever line it ends: the survey often cuts one lift
-    # into sections (a middle station) or keeps two lines where we have one, so lines are not compared one to one.
+        xy, last = unloop([m(q) for q in l['ll']])
+        ours.append({'l': l, 'xy': xy, 'last': last})
+    offs = []
+    for o in off:
+        if len(o['pts']) < 2:
+            continue
+        full = [m(q) for q in o['pts']]
+        xy, last = unloop(full)
+        offs.append({'o': o, 'xy': xy, 'full': full, 'last': last})
+    our_units = units([u['xy'] for u in ours], [our_class(u['l'].get('liftType', '')) for u in ours])
+    off_units = units([o['xy'] for o in offs], [survey_class(o['o']['kind']) for o in offs])
+    for v in off_units:
+        v['out'] = any(offs[i]['o']['state'] not in IN_SERVICE + ('',) for i, _ in v['members'])
+    by_lift = {}
+    for u in our_units:
+        for i, _ in u['members']:
+            by_lift.setdefault(i, []).append(u)
+    # the fallback of a lift no line or chain fits: each station of ours against the nearest surveyed station,
+    # whichever line it ends, as long as that line runs along ours (a drag lift beside the bottom of a chair is not it)
     stations = [(p, k) for k, o in enumerate(offs) for p in (o['xy'][0], o['xy'][-1])]
     rows = []
-    for u in ours:
+    for k, u in enumerate(ours):
         a, b = u['xy'][0], u['xy'][-1]
         l = u['l']
         row = {'id': l['id'], 'name': l.get('name') or l.get('ref') or '', 'type': l.get('liftType', ''), 'status': l.get('status', ''), 'src': l.get('src', []),
-               'length_m': round(sum(dist(u['xy'][i], u['xy'][i + 1]) for i in range(len(u['xy']) - 1))),
-               'ends': [list(l['ll'][0]), list(l['ll'][-1])]}
-        na = min(stations, key=lambda s: dist(a, s[0]), default=None)
-        nb = min(stations, key=lambda s: dist(b, s[0]), default=None)
-        # a short lift (a carpet, a rope tow) beside a big one must not borrow its station: the limit follows the length
-        lim = min(MATCH_M, max(30.0, 0.3 * row['length_m']))
-        if na is not None and dist(a, na[0]) <= lim and dist(b, nb[0]) <= lim:
-            oa, ob = offs[na[1]]['o'], offs[nb[1]]['o']
-            # how far our line strays from the surveyed lines it was matched to
-            mid = [min(line_dist(p, offs[na[1]]['xy']), line_dist(p, offs[nb[1]]['xy'])) for p in u['xy']]
-            row.update({'match': oa['id'] if oa is ob else [oa['id'], ob['id']], 'official_name': oa['name'] or ob['name'], 'official_kind': oa['kind'],
-                        'official_state': oa['state'], 'official_confirmed': oa['confirmed'],
-                        'end_a_m': round(dist(a, na[0]), 1), 'end_b_m': round(dist(b, nb[0]), 1), 'line_max_m': round(max(mid), 1)})
+               'length_m': round(length(u['xy'])), 'ends': [list(l['ll'][0]), list(l['ll'][u['last']])]}
+        got = pick(k, by_lift.get(k, []), off_units)
+        if got:
+            U, V, rev, _ = got
+            c, e = (V['xy'][-1], V['xy'][0]) if rev else (V['xy'][0], V['xy'][-1])
+            vfull = [p for i, _ in V['members'] for p in offs[i]['full']]
+            ends, run = [], []
+            for p in (a, b):
+                if dist(p, U['xy'][0]) < 0.01:
+                    s = c
+                elif dist(p, U['xy'][-1]) < 0.01:
+                    s = e
+                else:                   # a middle station of ours: measured only where the survey has one too
+                    s = min(V['joints'], key=lambda j: dist(p, j), default=None)
+                    if s is not None and dist(p, s) > match_limit(length(u['xy'])):
+                        s = None
+                ends.append(None if s is None else round(dist(p, s), 1))
+                run.append(None if s is None else overrun(p, s, U['xy'], V['xy']))
+            o0 = offs[V['members'][0][0]]['o']
+            ids = [offs[i]['o']['id'] for i, _ in V['members']]
+            mid = [line_dist(p, vfull) for p in u['xy']]
+            row.update({'match': ids[0] if len(ids) == 1 else ids, 'match_kind': 'line' if len(U['members']) + len(V['members']) == 2 else 'chain',
+                        'official_name': next((offs[i]['o']['name'] for i, _ in V['members'] if offs[i]['o']['name']), ''), 'official_kind': o0['kind'],
+                        'official_state': o0['state'], 'official_confirmed': o0['confirmed'],
+                        'end_a_m': ends[0], 'end_b_m': ends[1], 'line_max_m': round(max(mid), 1)})
+            if len(U['members']) > 1:
+                row['our_chain'] = [ours[i]['l']['id'] for i, _ in U['members']]
+            if any(run):
+                row['overrun'] = run
+            sa, sv = sagitta(u['xy']), max(sagitta(offs[i]['xy']) for i, _ in V['members'])
+            if row['match_kind'] == 'line' and sa >= BENT_M and sv <= max(5.0, sa / 4) and max(mid) >= BENT_M:
+                row['bent'] = {'ours_m': round(sa, 1), 'survey_m': round(sv, 1)}
         else:
-            row.update({'match': None, 'nearest_m': round(max(dist(a, na[0]), dist(b, nb[0])), 1) if na else None})
+            mp = u['xy'][len(u['xy']) // 2] if len(u['xy']) > 2 else ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+            along = set(i for i, o in enumerate(offs) if min(line_dist(mp, o['full']), line_dist(o['xy'][len(o['xy']) // 2], u['xy'])) <= ALONG_M)
+            near = [s for s in stations if s[1] in along]
+            na = min(near, key=lambda s: dist(a, s[0]), default=None)
+            nb = min(near, key=lambda s: dist(b, s[0]), default=None)
+            lim = match_limit(row['length_m'])
+            # (two stations of the survey, as far apart as ours: not one station near both ends of a carpet)
+            if na is not None and dist(a, na[0]) <= lim and dist(b, nb[0]) <= lim and dist(na[0], nb[0]) >= 0.5 * dist(a, b):
+                oa, ob = offs[na[1]]['o'], offs[nb[1]]['o']
+                mid = [min(line_dist(p, offs[na[1]]['full']), line_dist(p, offs[nb[1]]['full'])) for p in u['xy']]
+                run = [overrun(a, na[0], u['xy'], offs[na[1]]['xy']), overrun(b, nb[0], u['xy'], offs[nb[1]]['xy'])]
+                row.update({'match': oa['id'] if oa is ob else [oa['id'], ob['id']], 'match_kind': 'stations', 'official_name': oa['name'] or ob['name'],
+                            'official_kind': oa['kind'], 'official_state': oa['state'], 'official_confirmed': oa['confirmed'],
+                            'end_a_m': round(dist(a, na[0]), 1), 'end_b_m': round(dist(b, nb[0]), 1), 'line_max_m': round(max(mid), 1)})
+                if any(run):
+                    row['overrun'] = run
+            else:
+                every = min((max(dist(a, s[0]), dist(b, s[0])) for s in stations), default=None)
+                far = max(min((dist(a, s[0]) for s in stations), default=0.0), min((dist(b, s[0]) for s in stations), default=0.0))
+                row.update({'match': None, 'nearest_m': round(far, 1) if every is not None else None})
         rows.append(row)
     all_xy = [u['xy'] for u in ours]
     our_ends = [p for x in all_xy for p in (x[0], x[-1])]
@@ -214,27 +418,176 @@ def check(site, cc):
         near = min((min(line_dist(c, x), line_dist(e, x)) for x in all_xy), default=1e9)
         if near <= NEAR_M:
             missing.append({'id': o['o']['id'], 'name': o['o']['name'], 'kind': o['o']['kind'], 'state': o['o']['state'], 'confirmed': o['o']['confirmed'],
-                            'length_m': round(sum(dist(o['xy'][i], o['xy'][i + 1]) for i in range(len(o['xy']) - 1))),
-                            'ends': [list(o['o']['pts'][0]), list(o['o']['pts'][-1])], 'from_our_lines_m': round(near)})
-    ends = [v for r in rows if r['match'] for v in (r['end_a_m'], r['end_b_m'])]
-    res = {'site': site, 'country': cc, 'lifts': len(rows), 'matched': sum(1 for r in rows if r['match']),
-           'end_median_m': round(statistics.median(ends), 1) if ends else None,
-           'end_p90_m': round(sorted(ends)[int(len(ends) * 0.9) - 1], 1) if len(ends) >= 10 else (round(max(ends), 1) if ends else None),
-           'far': [r for r in rows if r['match'] and max(r['end_a_m'], r['end_b_m']) > FAR_M],
-           'ours_unknown_to_survey': [r for r in rows if not r['match']],
-           'survey_missing_from_ours': missing, 'rows': rows}
-    return res
+                            'length_m': round(length(o['xy'])),
+                            'ends': [list(o['o']['pts'][0])[:2], list(o['o']['pts'][o['last']])[:2]], 'from_our_lines_m': round(near)})
+    return rows, missing
+
+
+def p90(v):
+    return round(sorted(v)[int(len(v) * 0.9) - 1], 1) if len(v) >= 10 else (round(max(v), 1) if v else None)
+
+
+def row_ends(r):
+    """The measured end distances of a matched row (a middle station the survey does not have is not measured)."""
+    return [v for v in (r['end_a_m'], r['end_b_m']) if v is not None] if r['match'] else []
+
+
+def check(site, cc):
+    d = json.load(open(os.path.join(SRC, site + '.skimap.json'), encoding='utf-8'))
+    off = official(cc, site, d['bbox'])
+    if not off:
+        return None              # no open survey covers this site
+    rows, missing = compare(d['lifts'], off, metres((d['bbox'][0] + d['bbox'][2]) / 2))
+    ends = [v for r in rows for v in row_ends(r)]
+    return {'site': site, 'country': cc, 'lifts': len(rows), 'matched': sum(1 for r in rows if r['match']),
+            'end_median_m': round(statistics.median(ends), 1) if ends else None, 'end_p90_m': p90(ends),
+            'far': [r for r in rows if max(row_ends(r), default=0) > FAR_M],
+            'ours_unknown_to_survey': [r for r in rows if not r['match']],
+            'survey_missing_from_ours': missing, 'rows': rows}
+
+
+RANKS = {1: 'we show it working, the survey says it is not', 2: 'we show it closed, the survey says in service',
+         3: 'a big lift of the survey missing from our map', 4: 'a station far from the surveyed one',
+         5: 'a big lift of ours the survey does not have', 6: 'a drag lift of the survey missing from our map',
+         7: 'a drag lift, same line, one of the two drawn longer', 8: 'our line bends, the surveyed one is straight'}
+
+
+def work_of(r, site, site_name):
+    """The cases of one site's report worth a person's look. Each needs a third source (the photo, today's OSM, the
+    resort's own lift list) before the map is changed. Ranks 7 and 8 are seldom a fault of the map."""
+    work = []
+    for x in r['rows']:
+        base = {'site': site, 'site_name': site_name, 'lift': x['id'], 'name': x['name'], 'type': x['type'], 'ours': x['status'], 'src': x['src'],
+                'ends': x['ends'], 'length_m': x['length_m']}
+        if x['match']:
+            known = x['official_state'] != ''
+            closed_there = known and x['official_state'] not in IN_SERVICE
+            if x['status'] == 'operating' and closed_there:
+                work.append(dict(base, case='we show it working, the survey says: ' + x['official_state'], rank=1, survey=x['official_name']))
+            elif x['status'] in ('disused', 'abandoned') and known and not closed_there:
+                work.append(dict(base, case='we show it closed, the survey says in service', rank=2, survey=x['official_name']))
+            ends = [x['end_a_m'], x['end_b_m']]
+            far = [i for i in (0, 1) if ends[i] is not None and ends[i] > WORK_M]
+            if far:
+                worst = max(ends[i] for i in far)
+                run = x.get('overrun') or [None, None]
+                more = dict(survey=x['official_name'], end_a_m=ends[0], end_b_m=ends[1], match_kind=x.get('match_kind'))
+                if all(run[i] for i in far) and (x['type'] in OUR_DRAG or x['official_kind'] in DRAG):
+                    who = 'the surveyed line runs %d m past our end' if run[far[0]] == 'survey' else 'our line runs %d m past the surveyed end'
+                    work.append(dict(base, case='a drag lift on the same line: ' + who % worst, rank=7, **more))
+                elif all(run[i] for i in far):
+                    work.append(dict(base, case='a station %d m from the surveyed one, along the same line' % worst, rank=4, **more))
+                else:
+                    work.append(dict(base, case='a station %d m from the surveyed one' % worst, rank=4, **more))
+            if x.get('bent'):
+                work.append(dict(base, case='our line bends %d m off straight and strays %d m from the surveyed one, which is straight' % (
+                    x['bent']['ours_m'], x['line_max_m']), rank=8, survey=x['official_name'], line_max_m=x['line_max_m']))
+        elif x['status'] == 'operating' and x['type'] in OUR_BIG:
+            work.append(dict(base, case='a big lift of ours the survey does not have (new, or across the border)', rank=5, nearest_m=x.get('nearest_m')))
+    for x in r['survey_missing_from_ours']:
+        if x['state'] in IN_SERVICE + ('',) and x['kind'] in BIG_KINDS + DRAG:
+            work.append({'site': site, 'site_name': site_name, 'case': 'in the survey, missing from our map', 'rank': 3 if x['kind'] not in DRAG else 6,
+                         'survey': x['name'], 'kind': x['kind'], 'length_m': x['length_m'], 'ends': x['ends'], 'confirmed': x['confirmed']})
+    return work
+
+
+# ---- case sheets: the cases of the work list over the aerial photo ------------------------------------------------
+
+def sheet_crops(ends, length_m):
+    """The squares to show for a case, as [(lat, lon, km wide, label)]. A lift up to SHEET_LONG_M long is one square
+    around its middle that holds all of it; a longer one is two squares of SHEET_STATION_KM, one on each station,
+    where the answer is (a square wide enough for the whole line shows no station at all)."""
+    a, b = ends[0], ends[1]
+    if length_m is None or length_m <= SHEET_LONG_M:
+        return [((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, max(0.7, (length_m or 600) / 1000 * 1.3), 'whole')]
+    return [(a[0], a[1], SHEET_STATION_KM, 'end A'), (b[0], b[1], SHEET_STATION_KM, 'end B')]
+
+
+def sheets(rep, cc, out, ranks, fetch, limit):
+    """<out>/rank<r>_<n>.jpg: six squares a sheet. Surveyed lines cyan, our lifts yellow, our runs thin white, the
+    two ends of the case ringed. The photos are those of site_vs_air.py and its cache; a tile that is not in the
+    cache is left grey unless --fetch is given (then it is asked for once, slowly, and kept)."""
+    import site_vs_air as A
+    from PIL import Image, ImageDraw, ImageFont
+    get = A.tile
+
+    def cached(src, z, x, y):
+        if os.path.exists(os.path.join(A.CACHE, src, str(z), str(x), '%d.jpg' % y)):
+            return get(src, z, x, y)
+        if not fetch:
+            return None
+        time.sleep(0.15)
+        return get(src, z, x, y)
+    A.tile = cached
+    size, f = 700, ImageFont.truetype('arial.ttf', 15)
+    work = json.load(open(os.path.join(rep, 'worklist.json'), encoding='utf-8'))
+    os.makedirs(out, exist_ok=True)
+    index = []
+    for rank in ranks:
+        tiles = []
+        for k, w in enumerate([w for w in work if w['rank'] == rank][:limit or None]):
+            off = json.load(open(os.path.join(CACHE, cc, w['site'] + '.json'), encoding='utf-8'))
+            src = json.load(open(os.path.join(SRC, w['site'] + '.skimap.json'), encoding='utf-8'))
+            for lat, lon, km, label in sheet_crops(w['ends'], w.get('length_m')):
+                photo = {'FR': 'fr', 'AT': 'at'}.get(cc, 'esri')
+                im, px, miss = A.photo(photo, lat, lon, km, size)
+                if photo != 'esri' and A.blank(im) and not miss:          # (across the border of a national photo)
+                    photo = 'esri'; im, px, miss = A.photo(photo, lat, lon, km, size)
+                dr = ImageDraw.Draw(im)
+                inside = lambda p, pad: any(-pad < x < size + pad and -pad < y < size + pad for x, y in p)
+                for r in src['runs']:
+                    p = [px(q) for q in r['ll']]
+                    if len(p) > 1 and inside(p, 0):
+                        dr.line(p, fill=(255, 255, 255), width=1)
+                for o in off:
+                    p = [px(q) for q in o['pts']]
+                    if len(p) > 1 and inside(p, 100):
+                        dr.line(p, fill=(0, 255, 255), width=2)
+                        for q in (p[0], p[-1]):
+                            dr.rectangle([q[0] - 4, q[1] - 4, q[0] + 4, q[1] + 4], outline=(0, 255, 255), width=2)
+                for l in src['lifts']:
+                    p = [px(q) for q in l['ll']]
+                    if len(p) > 1 and inside(p, 100):
+                        dr.line(p, fill=(255, 235, 0), width=2)
+                for q in (px(w['ends'][0]), px(w['ends'][1])):
+                    dr.ellipse([q[0] - 9, q[1] - 9, q[0] + 9, q[1] + 9], outline=(255, 0, 255), width=3)
+                dr.text((6, 4), '%d %s | %s %s %s m | %s' % (k, w['site_name'][:22], w.get('name') or w.get('survey') or '', w.get('type', w.get('kind', '')),
+                                                          w.get('length_m', ''), label), fill=(255, 255, 255), font=f, stroke_width=2, stroke_fill=(0, 0, 0))
+                dr.text((6, 24), w['case'][:84] + ('  (%d tiles not in the cache)' % miss if miss else ''), fill=(255, 255, 255), font=f, stroke_width=2, stroke_fill=(0, 0, 0))
+                bar = 100.0 / (km * 1000) * size
+                dr.line([(20, size - 20), (20 + bar, size - 20)], fill=(255, 255, 255), width=4)
+                dr.text((24, size - 42), '100 m', fill=(255, 255, 255), font=f, stroke_width=2, stroke_fill=(0, 0, 0))
+                tiles.append(im)
+                index.append({'rank': rank, 'n': k, 'sheet': 'rank%d_%d.jpg' % (rank, (len(tiles) - 1) // 6), 'site': w['site'], 'lift': w.get('lift'),
+                              'name': w.get('name') or w.get('survey') or '', 'crop': label, 'lat': round(lat, 5), 'lon': round(lon, 5), 'km': round(km, 2),
+                              'photo': photo, 'missing_tiles': miss})
+        for s in range(0, len(tiles), 6):
+            g = tiles[s:s + 6]
+            sheet = Image.new('RGB', (size * 3, ((len(g) + 2) // 3) * size))
+            for i, t in enumerate(g):
+                sheet.paste(t, ((i % 3) * size, (i // 3) * size))
+            sheet.save(os.path.join(out, 'rank%d_%d.jpg' % (rank, s // 6)), quality=85)
+        print('rank %d: %d squares on %d sheets' % (rank, len(tiles), (len(tiles) + 5) // 6))
+    json.dump(index, open(os.path.join(out, 'sheets_index.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    A.tile = get
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('out'); ap.add_argument('--country', default='FR'); ap.add_argument('--site', nargs='*')
+    ap.add_argument('--sheets', metavar='DIR', help='do not measure: draw the cases of <out>/worklist.json over the photo, into DIR')
+    ap.add_argument('--rank', type=int, nargs='*', default=[4], help='with --sheets: the ranks to draw (default 4)')
+    ap.add_argument('--limit', type=int, default=0, help='with --sheets: at most this many cases of a rank')
+    ap.add_argument('--fetch', action='store_true', help='with --sheets: ask the photo service for tiles that are not in the cache')
     a = ap.parse_args()
+    if a.sheets:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        return sheets(a.out, a.country, a.sheets, a.rank, a.fetch, a.limit)
     idx = json.load(open(os.path.join(ROOT, 'v2', 'server', 'data', 'maps', 'index.json'), encoding='utf-8'))
     names = {s['id']: s for s in idx['sites']}
     sites = a.site or [s['id'] for s in idx['sites'] if s['country'] == a.country]
     os.makedirs(a.out, exist_ok=True)
-    summ = []
+    summ, work, ends, kinds = [], [], [], collections.Counter()
     for s in sites:
         try:
             r = check(s, a.country)
@@ -248,45 +601,26 @@ def main():
                     'unknown_operating': sum(1 for x in r['ours_unknown_to_survey'] if x['status'] == 'operating'),
                     'missing': len(r['survey_missing_from_ours']), 'missing_in_service': sum(1 for x in r['survey_missing_from_ours'] if x['state'] in IN_SERVICE + ('',))})
         summ.append(row)
+        ends += [v for x in r['rows'] for v in row_ends(x)]
+        kinds.update(x['match_kind'] for x in r['rows'] if x['match'])
+        work += work_of(r, s, row['name'])
         print('%s %-44s lifts %3d matched %3d  median %5s m  p90 %5s m  far %2d  unknown %2d  missing(in service) %2d' % (
             s, row['name'][:44], row['lifts'], row['matched'], row['end_median_m'], row['end_p90_m'], row['far'], row['unknown'], row['missing_in_service']))
     json.dump(summ, open(os.path.join(a.out, 'summary.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    # the cases worth a person's look, most important first: each needs a third source (the photo, today's OSM, the
-    # resort's own lift list) before the map is changed
-    work = []
-    BIG = ('chair_lift', 'gondola', 'cable_car', 'funicular', 'mixed_lift')
-    for s in sites:
-        p = os.path.join(a.out, s + '.json')
-        if not os.path.exists(p):
-            continue
-        r = json.load(open(p, encoding='utf-8'))
-        nm = names.get(s, {}).get('name_en', '')
-        for x in r['rows']:
-            base = {'site': s, 'site_name': nm, 'lift': x['id'], 'name': x['name'], 'type': x['type'], 'ours': x['status'], 'src': x['src'], 'ends': x['ends']}
-            if x['match']:
-                known = x['official_state'] != ''
-                closed_there = known and x['official_state'] not in IN_SERVICE
-                if x['status'] == 'operating' and closed_there:
-                    work.append(dict(base, case='we show it working, the survey says: ' + x['official_state'], rank=1, survey=x['official_name']))
-                elif x['status'] in ('disused', 'abandoned') and known and not closed_there:
-                    work.append(dict(base, case='we show it closed, the survey says in service', rank=2, survey=x['official_name']))
-                worst = max(x['end_a_m'], x['end_b_m'])
-                if worst > 50:
-                    work.append(dict(base, case='a station %d m from the surveyed one' % worst, rank=4, survey=x['official_name'], end_a_m=x['end_a_m'], end_b_m=x['end_b_m']))
-            elif x['status'] == 'operating' and x['type'] in BIG:
-                work.append(dict(base, case='a big lift of ours the survey does not have (new, or across the border)', rank=5, nearest_m=x.get('nearest_m')))
-        for x in r['survey_missing_from_ours']:
-            if x['state'] in IN_SERVICE + ('',) and x['kind'] in BIG_KINDS + DRAG:
-                work.append({'site': s, 'site_name': nm, 'case': 'in the survey, missing from our map', 'rank': 3 if x['kind'] not in DRAG else 6,
-                             'survey': x['name'], 'kind': x['kind'], 'length_m': x['length_m'], 'ends': x['ends'], 'confirmed': x['confirmed']})
     work.sort(key=lambda w: (w['rank'], w['site_name']))
     json.dump(work, open(os.path.join(a.out, 'worklist.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    import collections
-    print('work list:', len(work), dict(collections.Counter(w['rank'] for w in work)))
+    ranks = dict(sorted(collections.Counter(w['rank'] for w in work).items()))
+    print('work list:', len(work), ranks)
     ok = [x for x in summ if 'error' not in x]
     tot = lambda k: sum(x[k] for x in ok)
-    print('TOTAL sites %d  lifts %d  matched %d  far %d  unknown %d (operating %d)  missing in service %d' % (
-        len(ok), tot('lifts'), tot('matched'), tot('far'), tot('unknown'), tot('unknown_operating'), tot('missing_in_service')))
+    total = {'country': a.country, 'sites': len(ok), 'lifts': tot('lifts'), 'matched': tot('matched'), 'matched_by': dict(kinds),
+             'end_median_m': round(statistics.median(ends), 1) if ends else None, 'end_p90_m': p90(ends), 'ends_measured': len(ends),
+             'far': tot('far'), 'unknown': tot('unknown'), 'unknown_operating': tot('unknown_operating'), 'missing_in_service': tot('missing_in_service'),
+             'worklist': len(work), 'worklist_by_rank': {str(k): v for k, v in ranks.items()}, 'ranks': {str(k): v for k, v in RANKS.items()}}
+    json.dump(total, open(os.path.join(a.out, 'totals.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('TOTAL sites %d  lifts %d  matched %d %s  median %s m  p90 %s m  far %d  unknown %d (operating %d)  missing in service %d' % (
+        len(ok), tot('lifts'), tot('matched'), dict(kinds), total['end_median_m'], total['end_p90_m'], tot('far'), tot('unknown'), tot('unknown_operating'),
+        tot('missing_in_service')))
 
 
 if __name__ == '__main__':

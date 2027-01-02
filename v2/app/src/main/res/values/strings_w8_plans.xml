@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "תכנון טיול" (spec 07): the link of the plan's read-only page in the share text, and the message when the
+     server could not give one. "אין קליטה. נסה שוב כשתחזור קליטה" is plan_share_offline in strings_planner.xml. -->
+<resources>
+    <string name="plan_share_link">לצפייה בתוכנית: %1$s</string>
+    <string name="plan_share_failed">לא הצלחנו ליצור קישור לתוכנית. נסה שוב</string>
+</resources>

@@ -1,6 +1,7 @@
 package app.skiin.planner
 
 import android.content.Context
+import app.skiin.core.planner.PlanMerge
 import app.skiin.core.planner.PlanShelf
 import app.skiin.core.planner.PlanText
 import app.skiin.core.planner.SavedPlan
@@ -28,19 +29,62 @@ object PlannerStore {
             .mapNotNull { f -> runCatching { PlanText.read(f.readText()) }.getOrNull() }
             .sortedByDescending { it.savedMs }
 
+    /** The saved plan kept under [key] ([app.skiin.core.planner.Trip.saveKey]), or null. */
+    fun byKey(ctx: Context, key: String): SavedPlan? = saved(ctx).firstOrNull { it.trip.saveKey == key }
+
     /**
      * Saves [p] by the shelf's rules: the same site and first day replaced, the oldest dropped when there are 10.
-     * One save at a time: a second one running beside it would delete the file the first just wrote.
+     * One save at a time: a second one running beside it would delete the file the first just wrote. The server is
+     * told of both later ([PlanSync]): the plan saved, and the one that left the shelf.
      */
     @Synchronized
     fun save(ctx: Context, p: SavedPlan): List<SavedPlan> {
-        val after = PlanShelf.save(saved(ctx), p)
-        val keep = after.mapNotNull { it.trip.saveKey?.let(::safe) }.toSet()
+        val before = saved(ctx)
+        val after = PlanShelf.save(before, p)
+        keepOnly(ctx, after)
+        p.trip.saveKey?.let { File(savedDir(ctx), "${safe(it)}.plan").writeText(PlanText.write(p)) }
+        PlanSync.note(ctx, put = listOfNotNull(p.trip.saveKey), delete = gone(before, after))
+        return after
+    }
+
+    /** Deletes the saved plan of [key] from the phone; the server is told later ([PlanSync]). The shelf after it. */
+    @Synchronized
+    fun delete(ctx: Context, key: String): List<SavedPlan> {
+        val before = saved(ctx)
+        val after = before.filter { it.trip.saveKey != key }
+        keepOnly(ctx, after)
+        PlanSync.note(ctx, put = emptyList(), delete = gone(before, after))
+        return after
+    }
+
+    /**
+     * The plans the account has on the [server] come to the shelf by [PlanMerge]: a plan this phone saved later
+     * than the server's copy stays as it is. True when the shelf changed.
+     */
+    @Synchronized
+    fun merge(ctx: Context, server: List<SavedPlan>): Boolean {
+        val before = saved(ctx)
+        val m = PlanMerge.merge(before, server, PlanSync.deleting(ctx))
+        keepOnly(ctx, m.shelf)
+        for (p in m.shelf) {
+            if (before.any { it === p }) continue
+            p.trip.saveKey?.let { File(savedDir(ctx), "${safe(it)}.plan").writeText(PlanText.write(p)) }
+        }
+        PlanSync.note(ctx, put = m.put, delete = m.delete)
+        return m.shelf.map { it.trip.saveKey to it.savedMs } != before.map { it.trip.saveKey to it.savedMs }
+    }
+
+    /** The files of plans that are not in [shelf] go. */
+    private fun keepOnly(ctx: Context, shelf: List<SavedPlan>) {
+        val keep = shelf.mapNotNull { it.trip.saveKey?.let(::safe) }.toSet()
         for (f in savedDir(ctx).listFiles { f -> f.name.endsWith(".plan") }.orEmpty()) {
             if (f.name.removeSuffix(".plan") !in keep) f.delete()
         }
-        p.trip.saveKey?.let { File(savedDir(ctx), "${safe(it)}.plan").writeText(PlanText.write(p)) }
-        return after
+    }
+
+    private fun gone(before: List<SavedPlan>, after: List<SavedPlan>): List<String> {
+        val left = after.mapNotNull { it.trip.saveKey }.toSet()
+        return before.mapNotNull { it.trip.saveKey }.filter { it !in left }
     }
 
     /** A file name from a key: the site id and a date, nothing else is let through. */

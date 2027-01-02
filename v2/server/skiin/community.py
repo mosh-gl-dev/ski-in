@@ -12,17 +12,29 @@ When the account is deleted its pending and rejected items go, and its approved 
 "גולש סקי-אין" (spec 12: "תוכן שאושר נשאר אחרי מחיקת חשבון").
 
 Ski-pass prices per site (spec 12, "מחירי סקי-פס"; spec 07, the planner's budget) are set by the admin on the same
-page and are sent with the items."""
+page and are sent with the items.
+
+A photo (kind `photo`; spec 07: "כל תמונה מוקטנת בטלפון לצלע ארוכה של 1,600 פיקסלים ... נתוני המיקום והמכשיר שבקובץ
+נמחקים") is one JPEG per item, sent in the item's body. The file is kept under the data folder with a random name and
+is given only once the item is approved (and to its sender while it waits, and to the admin who decides). It goes
+with the item: on a rejection, a removal, a withdrawal and when the account is deleted. A file that still carries a
+position (an Exif GPS part) is refused, and every other note in the file (camera, time, comments) is cut off before
+it is stored, so only the picture is kept."""
+import base64
+import binascii
 import hashlib
 import math
+import os
 import re
 import secrets
+import tempfile
 
 from .store import Err
 
-KINDS = ('food', 'rent', 'tip', 'parking', 'fix')
-SHOWN = ('food', 'rent', 'tip', 'parking')     # a map correction is a report to the admin, never shown on the page
-KIND_HE = {'food': 'מסעדה', 'rent': 'השכרת ציוד', 'tip': 'טיפ', 'parking': 'חניה והגעה', 'fix': 'תיקון במפה'}
+KINDS = ('food', 'rent', 'tip', 'parking', 'fix', 'photo')
+SHOWN = ('food', 'rent', 'tip', 'parking', 'photo')   # a map correction is a report to the admin, never on the page
+KIND_HE = {'food': 'מסעדה', 'rent': 'השכרת ציוד', 'tip': 'טיפ', 'parking': 'חניה והגעה', 'fix': 'תיקון במפה',
+           'photo': 'תמונה'}
 
 NAME_MIN, NAME_MAX = 2, 60       # spec 07: "שם המסעדה": 2 עד 60 תווים, לא רק ספרות או סימנים
 TITLE_MIN, TITLE_MAX = 3, 80     # spec 07 / spec 10: "כותרת קצרה" 3 עד 80
@@ -38,10 +50,18 @@ REASON_TEXT_MAX = 200            # not in the spec: as the map queue's "other" r
 CREDIT_GONE = 'גולש סקי-אין'      # spec 12: the credit after the account was deleted
 PASS_MAX = 100_000               # not in the spec: a day pass above this is a typo (yen included)
 SHOWN_MAX = 500                  # not in the spec: items of one site in one answer
+PHOTO_MAX_BYTES = 600_000        # not in the spec: the JPEG of one photo (the phone sends 525 KB at most)
+PHOTO_MAX_EDGE = 1600            # spec 07 / spec 10: "צלע ארוכה של תמונה שנשלחת" 1,600 פיקסלים
+PHOTO_MIN_EDGE = 32              # not in the spec: smaller than this is not a photo of a place
+PHOTO_ORPHAN_MS = 3_600_000      # not in the spec: a file without an item is deleted once it is an hour old
+BATCH_MAX = 32                   # the phone's id of photos sent together (spec 08: "קבוצת תמונות ... שורה אחת")
 
 HE_FULL = 'הגעת למספר ההוספות להיום'                        # spec 07, "מגבלת שליחה"
 HE_OUTSIDE = 'הנקודה מחוץ לשטח האתר'                         # spec 07: "נדחית עם הסבר"
 HE_NO_NAME = 'צריך שם תצוגה לפני שליחת התרומה הראשונה'       # spec 10, rule 2
+HE_PHOTO_BAD = 'הקובץ אינו תמונה שאפשר לשלוח'
+HE_PHOTO_BIG = 'התמונה גדולה מדי'
+HE_PHOTO_GPS = 'בתמונה נשאר מיקום הצילום, ולכן היא לא נשמרה'
 
 REASONS = {'wrong': 'מידע שגוי', 'duplicate': 'כפילות', 'offensive': 'תוכן פוגעני', 'ad': 'פרסומת',
            'other': 'אחר'}
@@ -70,6 +90,8 @@ CREATE TABLE IF NOT EXISTS community_log(t INTEGER NOT NULL, item TEXT NOT NULL,
 CREATE TABLE IF NOT EXISTS site_prices(site TEXT PRIMARY KEY, adult INTEGER, child INTEGER, season TEXT,
   t INTEGER NOT NULL);
 """
+# Added after the first release (Store._add_column): photo (the random name of the file under photos/, NULL once the
+# file is gone), photo_w, photo_h (pixels), batch (the phone's id of photos sent together).
 # status: review (בבדיקה), approved, rejected, replaced (an approved item an approved update took the place of),
 # removed (the admin took an approved item down), withdrawn (the sender deleted it while pending: content emptied). `day` is the site's day of the sending (the daily limit).
 # community_log: the admin's decisions, without any account.
@@ -104,6 +126,151 @@ def _dist_m(lat1, lon1, lat2, lon2):
     return math.hypot((lon2 - lon1) * k, (lat2 - lat1) * 111_200.0)
 
 
+def _bad_photo():
+    return Err(400, 'bad_photo', HE_PHOTO_BAD)
+
+
+def _exif_gps(tiff):
+    """Does the TIFF block of an Exif part point at a GPS folder (tag 0x8825). A block that cannot be read counts
+    as one that does: nothing proves it carries no position."""
+    try:
+        order = {b'II': 'little', b'MM': 'big'}[bytes(tiff[:2])]
+        num = lambda at, n: int.from_bytes(tiff[at:at + n], order)           # noqa: E731
+        if len(tiff) < 8 or num(2, 2) != 42:
+            return True
+        todo, seen = [num(4, 4)], set()
+        while todo:
+            at = todo.pop()
+            if at == 0 or at in seen:
+                continue
+            seen.add(at)
+            if len(seen) > 16 or at + 2 > len(tiff):
+                return True
+            count = num(at, 2)
+            if at + 2 + count * 12 + 4 > len(tiff) + 4:
+                return True
+            for k in range(count):
+                e = at + 2 + k * 12
+                tag = num(e, 2)
+                if tag == 0x8825:
+                    return True
+                if tag == 0x8769:                          # the Exif folder: looked into as well
+                    todo.append(num(e + 8, 4))
+            todo.append(num(at + 2 + count * 12, 4))       # the next folder (the small picture)
+        return False
+    except (KeyError, IndexError, ValueError):
+        return True
+
+
+def read_jpeg(data):
+    """Checks that `data` is one whole JPEG picture within the limits and returns (the file without its notes,
+    width, height). Read by its parts, no image library: the start and end marks, every part by its length, the
+    size from the frame header (SOF), the picture data up to the next mark.
+
+    Refused: anything that is not such a file, a file with bytes after its end, a picture over 600 KB or with a side
+    over 1,600 px, and a file whose Exif or XMP part carries a position (`photo_gps`). Cut off and not stored: every
+    Exif / XMP / IPTC part and every comment, so the camera, the time and the small inner picture are not kept. The
+    colour parts a picture needs to look right stay (JFIF, an ICC profile, Adobe's colour mark)."""
+    if not isinstance(data, (bytes, bytearray)) or len(data) < 64:
+        raise _bad_photo()
+    if len(data) > PHOTO_MAX_BYTES:
+        raise Err(413, 'photo_big', HE_PHOTO_BIG)
+    data = bytes(data)
+    if data[:3] != b'\xff\xd8\xff':
+        raise _bad_photo()
+    n, i, out, size, scans = len(data), 2, [b'\xff\xd8'], None, 0
+    while True:
+        if i >= n or data[i] != 0xFF:
+            raise _bad_photo()
+        while i < n and data[i] == 0xFF:                   # a mark may be led by fill bytes
+            i += 1
+        if i >= n:
+            raise _bad_photo()
+        m = data[i]
+        i += 1
+        if m == 0xD9:                                      # the end: nothing may follow it
+            if i != n:
+                raise _bad_photo()
+            out.append(b'\xff\xd9')
+            break
+        if m in (0x00, 0x01, 0xD8) or 0xD0 <= m <= 0xD7 or i + 2 > n:
+            raise _bad_photo()
+        ln = int.from_bytes(data[i:i + 2], 'big')
+        if ln < 2 or i + ln > n:
+            raise _bad_photo()
+        seg = data[i + 2:i + ln]
+        whole = b'\xff' + bytes([m]) + data[i:i + ln]
+        i += ln
+        if m == 0xE1:                                      # Exif or XMP: never kept
+            if seg[:6] == b'Exif\x00\x00':
+                if _exif_gps(seg[6:]):
+                    raise Err(400, 'photo_gps', HE_PHOTO_GPS)
+            elif b'GPS' in seg:
+                raise Err(400, 'photo_gps', HE_PHOTO_GPS)
+        elif m == 0xE0 or m == 0xEE or (m == 0xE2 and seg[:12] == b'ICC_PROFILE\x00'):
+            out.append(whole)
+        elif 0xE0 <= m <= 0xEF or m == 0xFE:               # other notes of the camera or an editor, and comments
+            pass
+        elif m in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+            if size is not None or len(seg) < 6:
+                raise _bad_photo()
+            size = (int.from_bytes(seg[3:5], 'big'), int.from_bytes(seg[1:3], 'big'))
+            out.append(whole)
+        elif m == 0xDA:                                    # a scan: its header, then picture data to the next mark
+            if size is None:
+                raise _bad_photo()
+            scans += 1
+            j = i
+            while True:
+                j = data.find(b'\xff', j)
+                if j < 0 or j + 1 >= n:
+                    raise _bad_photo()
+                nxt = data[j + 1]
+                if nxt == 0x00 or 0xD0 <= nxt <= 0xD7:
+                    j += 2
+                elif nxt == 0xFF:
+                    j += 1
+                else:
+                    break
+            out.append(whole)
+            out.append(data[i:j])
+            i = j
+        elif m in (0xDB, 0xC4, 0xDD, 0xCC):                # the tables and the restart interval
+            out.append(whole)
+        else:
+            raise _bad_photo()
+    if size is None or not scans:
+        raise _bad_photo()
+    w, h = size
+    if min(w, h) < PHOTO_MIN_EDGE:
+        raise _bad_photo()
+    if max(w, h) > PHOTO_MAX_EDGE:
+        raise Err(413, 'photo_big', HE_PHOTO_BIG)
+    return b''.join(out), w, h
+
+
+def photo_of(b):
+    """The checked picture of a `photo` item's body (`photo`: the JPEG in base64): (bytes, width, height)."""
+    raw = b.get('photo')
+    if not isinstance(raw, str) or not raw:
+        raise Err(400, 'need_photo', HE_PHOTO_BAD)
+    if len(raw) > PHOTO_MAX_BYTES * 4 // 3 + 8:
+        raise Err(413, 'photo_big', HE_PHOTO_BIG)
+    try:
+        data = base64.b64decode(raw, validate=True)
+    except (binascii.Error, ValueError):
+        raise _bad_photo()
+    return read_jpeg(data)
+
+
+def _photo_dir(store):
+    """photos/ beside the database file (the data folder); a database in memory gets a folder of its own."""
+    for row in store.db.execute('PRAGMA database_list'):
+        if row[1] == 'main' and row[2]:
+            return os.path.join(os.path.dirname(row[2]), 'photos')
+    return tempfile.mkdtemp(prefix='skiin-photos-')
+
+
 def currency_of(site):
     cc = site.cc[0] if site.cc else ''
     return 'EUR' if cc in EURO else CURRENCY.get(cc)
@@ -125,9 +292,15 @@ def reason_he(stored):
 
 
 class Community:
-    def __init__(self, store, log=print):
+    def __init__(self, store, log=print, photo_dir=None):
         self.st, self.log = store, log
         store.db.executescript(SCHEMA)
+        for column, kind in (('photo', 'TEXT'), ('photo_w', 'INTEGER'), ('photo_h', 'INTEGER'), ('batch', 'TEXT')):
+            store._add_column('community_items', column, kind)
+        store.db.execute('CREATE INDEX IF NOT EXISTS community_photo ON community_items(photo)')
+        self.photo_dir = photo_dir or _photo_dir(store)
+        os.makedirs(self.photo_dir, exist_ok=True)
+        self.orphans_at = 0                       # when files without an item were last looked for
         store.sweep_hooks.append(self.sweep)
         store.delete_hooks.append(self.forget_account)
         self.tok = None                           # the edit flow's daily count of proposals (a map correction counts)
@@ -153,7 +326,8 @@ class Community:
             if len(detail) > ORDER_MAX:
                 raise Err(400, 'bad_order')
         else:
-            if not TITLE_MIN <= len(name) <= TITLE_MAX:
+            # spec 07: "כותרת קצרה ... בסוג 'תמונה' רשות"
+            if not (kind == 'photo' and not name) and not TITLE_MIN <= len(name) <= TITLE_MAX:
                 raise Err(400, 'bad_title', 'כותרת קצרה: 3 עד 80 תווים')
             need = kind in ('tip', 'parking', 'fix')
             if (need or detail) and not DETAIL_MIN <= len(detail) <= DETAIL_MAX:
@@ -191,6 +365,66 @@ class Community:
                 return iid, n
         return None
 
+    # ------------------------------------------------------------------ the photo files
+
+    def _photo_path(self, name):
+        return os.path.join(self.photo_dir, name + '.jpg')
+
+    def _photo_write(self, data):
+        """Stores the picture under a new random name and returns the name."""
+        name = secrets.token_hex(16)
+        tmp = os.path.join(self.photo_dir, name + '.part')
+        try:
+            with open(tmp, 'wb') as f:
+                f.write(data)
+            os.replace(tmp, self._photo_path(name))
+        except OSError:
+            self._photo_drop_file(tmp)
+            raise Err(507, 'photo_store')
+        return name
+
+    @staticmethod
+    def _photo_drop_file(path):
+        """Deleted like the rows of the database (secure_delete): overwritten, then unlinked. Never fails."""
+        try:
+            size = os.path.getsize(path)
+            with open(path, 'r+b') as f:
+                f.write(b'\0' * size)
+                f.flush()
+                os.fsync(f.fileno())
+        except OSError:
+            pass
+        try:
+            os.remove(path)
+        except OSError:
+            pass
+
+    def _photo_drop(self, names):
+        for name in names:
+            if name and re.fullmatch('[0-9a-f]{32}', str(name)):
+                self._photo_drop_file(self._photo_path(name))
+
+    def _photo_read(self, name):
+        try:
+            with open(self._photo_path(name), 'rb') as f:
+                return f.read()
+        except OSError:
+            raise Err(404, 'no_photo')
+
+    def photo(self, name, aid=None):
+        """The picture `name` for anyone once its item is approved, and for its sender while it waits. Every other
+        case is the same 404, so a name tells nothing about an item that is not public."""
+        r = self.st.one('SELECT status, account FROM community_items WHERE photo=?', name)
+        if not r or not (r[0] == 'approved' or (r[0] == 'review' and aid and r[1] == aid)):
+            raise Err(404, 'no_photo')
+        return self._photo_read(name), r[0] == 'approved'
+
+    def admin_photo(self, iid):
+        r = self.st.one('SELECT photo FROM community_items WHERE id=?', iid)
+        if not r or not r[0]:
+            raise Err(404, 'no_photo')
+        return self._photo_read(r[0])
+
     # ------------------------------------------------------------------ the phone's calls
 
     def add(self, aid, site_id, b):
@@ -203,7 +437,7 @@ class Community:
         if old:                                            # a queued item sent again is kept once (spec 12)
             return {'ok': True, 'item': old[0], 'status': old[1], 'points': old[2]}
         kind, name, detail, price, rating, lat, lon = self._fields(s, b)
-        updates = str(b.get('updates') or '') or None
+        updates = (str(b.get('updates') or '') or None) if kind != 'photo' else None
         if updates and not self.st.one("SELECT 1 FROM community_items WHERE id=? AND site=? AND kind=? "
                                        "AND status='approved'", updates, s.id, kind):
             raise Err(404, 'no_item')
@@ -218,9 +452,20 @@ class Community:
             raise Err(429, 'proposals_full', HE_PROPOSALS_FULL)
         dup = None if updates else self.duplicate(s, kind, name, lat, lon)
         iid = secrets.token_hex(8)
-        self.st.q('INSERT INTO community_items VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', iid, s.id, kind, aid,
-                  cid, name, detail, price, rating, lat, lon, 'review', updates, dup[0] if dup else None, day, now,
-                  None, None, POINTS)
+        photo = pw = ph = batch = None
+        if kind == 'photo':                                # checked last: a full day is told before the file is read
+            data, pw, ph = photo_of(b)
+            batch = ''.join(ch for ch in str(b.get('batch') or '') if ch.isalnum())[:BATCH_MAX] or None
+            photo = self._photo_write(data)
+        try:
+            self.st.q('INSERT INTO community_items(id, site, kind, account, cid, name, detail, price, rating, lat, '
+                      'lon, status, updates, dup_of, day, created, decided, reason, points, photo, photo_w, photo_h, '
+                      'batch) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', iid, s.id, kind, aid,
+                      cid, name, detail, price, rating, lat, lon, 'review', updates, dup[0] if dup else None, day,
+                      now, None, None, POINTS, photo, pw, ph, batch)
+        except Exception:
+            self._photo_drop([photo])                      # no item: the file is not left behind
+            raise
         if kind == 'fix' and self.tok is not None:
             self.tok.count_submit(aid, day)
         return {'ok': True, 'item': iid, 'status': 'review', 'points': POINTS}
@@ -239,8 +484,10 @@ class Community:
         """The approved items of a site, each kind in the page's order, with the credit and the site's prices."""
         s = self.site(site_id)
         rows = self.st.q("SELECT c.id, c.kind, c.name, c.detail, c.price, c.rating, c.lat, c.lon, c.decided, "
-                         "a.name, a.avatar FROM community_items c LEFT JOIN accounts a ON a.id=c.account "
-                         "WHERE c.site=? AND c.status='approved' AND c.kind IN ('food','rent','tip','parking')", s.id)
+                         "a.name, a.avatar, c.photo, c.photo_w, c.photo_h "
+                         "FROM community_items c LEFT JOIN accounts a ON a.id=c.account "
+                         "WHERE c.site=? AND c.status='approved' AND (c.kind IN ('food','rent','tip','parking') "
+                         "OR (c.kind='photo' AND c.photo IS NOT NULL))", s.id)
         items = [self._view(r) for r in rows]
         items.sort(key=_order)
         items = items[:SHOWN_MAX]
@@ -254,43 +501,57 @@ class Community:
 
     @staticmethod
     def _view(r):
-        iid, kind, name, detail, price, rating, lat, lon, decided, by, avatar = r
+        iid, kind, name, detail, price, rating, lat, lon, decided, by, avatar, photo, pw, ph = r
         female = False
         if avatar:                                         # spec 05: the first of the nine choices is "מי אני"
             try:
                 female = int(str(avatar).strip('[]').split(',')[0]) % 2 == 1
             except ValueError:
                 female = False
-        return {'id': iid, 'kind': kind, 'name': name, 'detail': detail, 'price': price, 'rating': rating,
-                'lat': lat, 'lon': lon, 'by': by or CREDIT_GONE, 'female': female, 't': decided or 0}
+        out = {'id': iid, 'kind': kind, 'name': name, 'detail': detail, 'price': price, 'rating': rating,
+               'lat': lat, 'lon': lon, 'by': by or CREDIT_GONE, 'female': female, 't': decided or 0}
+        if kind == 'photo':
+            out.update(photo=photo_url(photo), w=pw, h=ph)
+        return out
 
     def mine(self, aid, site_id=None):
         """My items in every state (spec 08, "התרומות שלי": "מהשרת: רשימת התרומות, המצב של כל אחת, הנקודות וסיבת
         הדחייה"). `points` are the approved ones only, so their sum is the total; `expect` is what an item in review
         will bring ("תוכן בבדיקה מוצג עם הנקודות הצפויות"); `reason` is the admin's, for a rejected item only."""
-        sql = ('SELECT id, site, kind, name, detail, price, rating, lat, lon, status, points, day, reason '
+        sql = ('SELECT id, site, kind, name, detail, price, rating, lat, lon, status, points, day, reason, photo, '
+               'photo_w, photo_h, batch '
                'FROM community_items WHERE account=? AND status IN (\'review\', \'approved\', \'rejected\')')
         args = [aid]
         if site_id:
             sql += ' AND site=?'
             args.append(str(site_id))
         rows = self.st.q(sql + ' ORDER BY created DESC', *args)
-        return {'items': [{'id': r[0], 'site': r[1], 'kind': r[2], 'name': r[3], 'detail': r[4], 'price': r[5],
-                           'rating': r[6], 'lat': r[7], 'lon': r[8], 'status': r[9],
-                           'points': r[10] if r[9] == 'approved' else 0,
-                           'expect': r[10] if r[9] == 'review' else 0, 'date': r[11],
-                           'reason': reason_he(r[12]) if r[9] == 'rejected' else None} for r in rows]}
+        out = []
+        for r in rows:
+            x = {'id': r[0], 'site': r[1], 'kind': r[2], 'name': r[3], 'detail': r[4], 'price': r[5],
+                 'rating': r[6], 'lat': r[7], 'lon': r[8], 'status': r[9],
+                 'points': r[10] if r[9] == 'approved' else 0,
+                 'expect': r[10] if r[9] == 'review' else 0, 'date': r[11],
+                 'reason': reason_he(r[12]) if r[9] == 'rejected' else None}
+            if r[2] == 'photo':                            # the file of a rejected photo is gone: no address
+                x.update(photo=photo_url(r[13]), w=r[14], h=r[15], batch=r[16])
+            out.append(x)
+        return {'items': out}
 
     def withdraw(self, aid, iid):
         """Spec 07 (open question, the recommendation): an item may be deleted while it is still "בבדיקה". Its
         content goes at once; an empty row stays until the day is over, so that sending and withdrawing does not get
         round the 20 items a day."""
         with self.st.tx() as db:
+            photos = [r[0] for r in db.execute("SELECT photo FROM community_items WHERE id=? AND account=? "
+                                               "AND status='review'", (iid, aid))]
             n = db.execute("UPDATE community_items SET status='withdrawn', name='', detail='', price=NULL, "
-                           "rating=NULL, lat=NULL, lon=NULL, updates=NULL, dup_of=NULL, decided=? "
+                           "rating=NULL, lat=NULL, lon=NULL, updates=NULL, dup_of=NULL, decided=?, photo=NULL, "
+                           "photo_w=NULL, photo_h=NULL, batch=NULL "
                            "WHERE id=? AND account=? AND status='review'", (self.st.clock(), iid, aid)).rowcount
         if not n:
             raise Err(404, 'no_item')
+        self._photo_drop(photos)
         return {'ok': True}
 
     # ------------------------------------------------------------------ the admin
@@ -304,7 +565,8 @@ class Community:
                   for t, v in (('review', ('review',)), ('approved', ('approved',)),
                                ('rejected', ('rejected', 'removed')))}
         sql = ('SELECT id, site, kind, name, detail, price, rating, lat, lon, status, updates, dup_of, created, '
-               'reason FROM community_items WHERE status IN (%s)' % ','.join('?' * len(status)))
+               'reason, photo, photo_w, photo_h FROM community_items WHERE status IN (%s)'
+               % ','.join('?' * len(status)))
         args = list(status)
         if site:
             sql += ' AND site=?'
@@ -319,7 +581,9 @@ class Community:
                         'rating': r[6], 'lat': r[7], 'lon': r[8], 'status': r[9], 'updates': self._ref(r[10]),
                         'dup_of': self._ref(r[11]), 'age_h': max(0, (now - r[12]) // 3_600_000),
                         'reason': REASONS.get((r[13] or '').split(':')[0], r[13]) if r[13] else None,
-                        'currency': currency_of(s) if s else None})
+                        'currency': currency_of(s) if s else None,
+                        # the picture itself: GET /admin/api/content/<id>/photo (never the file's name)
+                        'photo': bool(r[14]), 'w': r[15], 'h': r[16]})
         sites = sorted({r[0] for r in self.st.q('SELECT DISTINCT site FROM community_items')})
         return {'counts': counts, 'items': out, 'reasons': [{'key': k, 'he': v} for k, v in REASONS.items()],
                 'sites': [{'id': x, 'he': (self.st.cat.by_id[x].he or self.st.cat.by_id[x].en)}
@@ -332,10 +596,10 @@ class Community:
         return {'id': iid, 'name': r[0]} if r else None
 
     def decide(self, iid, action, b):
-        r = self.st.one('SELECT status, account, site, updates, points FROM community_items WHERE id=?', iid)
+        r = self.st.one('SELECT status, account, site, updates, points, photo FROM community_items WHERE id=?', iid)
         if not r:
             raise Err(404, 'no_item')
-        status, acc, site, updates, points = r
+        status, acc, site, updates, points, photo = r
         now = self.st.clock()
         if action == 'approve':
             if status != 'review':
@@ -360,15 +624,18 @@ class Community:
                 raise Err(400, 'need_reason', 'כתבו סיבה')
             full = reason + (':' + text if text else '')
             with self.st.tx() as db:
-                db.execute("UPDATE community_items SET status='rejected', decided=?, reason=? WHERE id=?",
-                           (now, full, iid))
+                db.execute("UPDATE community_items SET status='rejected', decided=?, reason=?, photo=NULL "
+                           "WHERE id=?", (now, full, iid))
                 db.execute('INSERT INTO community_log VALUES(?,?,?,?)', (now, iid, 'reject', full))
+            self._photo_drop([photo])                      # a rejected picture is not kept
         elif action == 'remove':
             if status != 'approved':
                 raise Err(409, 'not_approved')
             with self.st.tx() as db:
-                db.execute("UPDATE community_items SET status='removed', decided=? WHERE id=?", (now, iid))
+                db.execute("UPDATE community_items SET status='removed', decided=?, photo=NULL WHERE id=?",
+                           (now, iid))
                 db.execute('INSERT INTO community_log VALUES(?,?,?,?)', (now, iid, 'remove', None))
+            self._photo_drop([photo])                      # taken off the page: the picture goes too
         else:
             raise Err(404, 'no_route')
         return {'ok': True}
@@ -402,17 +669,54 @@ class Community:
     # ------------------------------------------------------------------ keeping
 
     def forget_account(self, aid):
-        """Pending and rejected items go with the account; approved ones stay without it ("גולש סקי-אין")."""
-        self.st.db.execute("DELETE FROM community_items WHERE account=? AND status NOT IN ('approved', 'replaced', "
-                           "'removed')", (aid,))
+        """Pending and rejected items go with the account; approved ones stay without it ("גולש סקי-אין"). Its
+        photos all go, the approved ones too: a picture somebody took is theirs more than a tip is."""
+        photos = [r[0] for r in self.st.db.execute('SELECT photo FROM community_items WHERE account=? '
+                                                   'AND photo IS NOT NULL', (aid,))]
+        self.st.db.execute("DELETE FROM community_items WHERE account=? AND (kind='photo' OR status NOT IN "
+                           "('approved', 'replaced', 'removed'))", (aid,))
         self.st.db.execute('UPDATE community_items SET account=NULL WHERE account=?', (aid,))
+        self._photo_drop(photos)
 
     def sweep(self):
-        cut = self.st.clock() - KEEP_REJECTED_MS
-        self.st.q("DELETE FROM community_items WHERE status IN ('rejected', 'replaced', 'removed') AND decided<?", cut)
-        self.st.q("DELETE FROM community_items WHERE status='withdrawn' AND created<?",
-                  self.st.clock() - WITHDRAWN_KEEP_MS)
-        self.st.q('DELETE FROM community_log WHERE t<?', cut)
+        now = self.st.clock()
+        cut = now - KEEP_REJECTED_MS
+        with self.st.tx() as db:
+            old = ("(status IN ('rejected', 'replaced', 'removed') AND decided<?) OR "
+                   "(status='withdrawn' AND created<?)")
+            args = (cut, now - WITHDRAWN_KEEP_MS)
+            photos = [r[0] for r in db.execute('SELECT photo FROM community_items WHERE photo IS NOT NULL AND (%s)'
+                                               % old, args)]
+            db.execute('DELETE FROM community_items WHERE ' + old, args)
+            db.execute('DELETE FROM community_log WHERE t<?', (cut,))
+        self._photo_drop(photos)
+        if now - self.orphans_at >= PHOTO_ORPHAN_MS or now < self.orphans_at:
+            self.orphans_at = now
+            self.sweep_orphans()
+
+    def sweep_orphans(self, wall_s=None):
+        """Files no item names (a crash between the file and its row, a row deleted by hand) are deleted once they
+        are an hour old by the file's own time: a picture being stored right now has no row yet."""
+        import time
+        wall_s = time.time() if wall_s is None else wall_s
+        try:
+            names = os.listdir(self.photo_dir)
+        except OSError:
+            return 0
+        known = {r[0] for r in self.st.q('SELECT photo FROM community_items WHERE photo IS NOT NULL')}
+        gone = 0
+        for fn in names:
+            path = os.path.join(self.photo_dir, fn)
+            if fn.endswith('.jpg') and fn[:-4] in known:
+                continue
+            try:
+                if wall_s - os.path.getmtime(path) < PHOTO_ORPHAN_MS / 1000 or not os.path.isfile(path):
+                    continue
+            except OSError:
+                continue
+            self._photo_drop_file(path)
+            gone += 1
+        return gone
 
     # ------------------------------------------------------------------ HTTP
 
@@ -425,6 +729,8 @@ class Community:
         r('POST', r'/v1/sites/(?P<site>[0-9a-f]{12})/items/check', self.h_check)
         r('GET', r'/v1/me/items', self.h_mine)
         r('DELETE', r'/v1/me/items/(?P<iid>[0-9a-f]{16})', self.h_withdraw)
+        r('GET', r'/v1/photos/(?P<name>[0-9a-f]{32})\.jpg', self.h_photo, auth='quiet')
+        r('GET', r'/admin/api/content/(?P<iid>[0-9a-f]{16})/photo', self.h_admin_photo, auth='admin')
         r('GET', r'/admin/content', self.h_page, auth=None)
         r('GET', r'/admin/api/content', self.h_list, auth='admin')
         r('POST', r'/admin/api/content/(?P<iid>[0-9a-f]{16})/(?P<action>approve|reject|remove)', self.h_decide,
@@ -447,10 +753,19 @@ class Community:
     def h_withdraw(self, rq, iid):
         return 200, self.withdraw(rq.aid, iid)
 
+    def h_photo(self, rq, name):
+        # public once approved; while it waits only its sender, known by the account key when one was sent
+        token = rq.bearer()
+        data, public = self.photo(name, self.st.account_of(token) if token else None)
+        return 200, data, _photo_headers('private, max-age=3600' if public else 'no-store')
+
+    def h_admin_photo(self, rq, iid):
+        return 200, self.admin_photo(iid), _photo_headers('no-store')
+
     def h_page(self, rq):
         from . import admin as admin_html
         ok = self.admin is not None and self.admin.check(rq.cookie('adm'))
-        html = admin_html.CONTENT_HTML if ok else admin_html.LOGIN_HTML.replace('%ERR%', '')
+        html = content_html(admin_html.CONTENT_HTML) if ok else admin_html.LOGIN_HTML.replace('%ERR%', '')
         return 200, html.encode('utf-8'), {'Content-Type': 'text/html; charset=utf-8'}
 
     def h_list(self, rq):
@@ -465,6 +780,28 @@ class Community:
 
     def h_set_prices(self, rq, site):
         return 200, self.set_prices(site, rq.json(), rq.ip)
+
+
+def photo_url(name):
+    """The address of a stored picture on this server, or None when the file is gone."""
+    return '/v1/photos/%s.jpg' % name if name else None
+
+
+def _photo_headers(cache):
+    return {'Content-Type': 'image/jpeg', 'Cache-Control': cache, 'X-Content-Type-Options': 'nosniff'}
+
+
+# The picture of a photo item in the admin's "אישור תוכן" (spec 12): one line put into the page of skiin/admin.py
+# where an item's details are drawn, so the one who decides sees what is to be published.
+ADMIN_PHOTO_AT = "if(d.detail)h+="
+ADMIN_PHOTO_JS = ("if(d.photo)h+=`<div class=\"card\"><img alt=\"\" src=\"/admin/api/content/${d.id}/photo\" "
+                  "style=\"max-width:100%;max-height:70vh;border-radius:8px;display:block\"></div>`;")
+
+
+def content_html(html):
+    if ADMIN_PHOTO_JS in html or ADMIN_PHOTO_AT not in html:
+        return html
+    return html.replace(ADMIN_PHOTO_AT, ADMIN_PHOTO_JS + ADMIN_PHOTO_AT, 1)
 
 
 def _order(x):

@@ -48,7 +48,7 @@ object AddRules {
         if (d.kind.named) {
             if (name.length !in PlannerRules.NAME_MIN..PlannerRules.NAME_MAX) out[AddField.NAME] = AddError.NAME_LENGTH
             else if (name.none { it.isLetter() }) out[AddField.NAME] = AddError.NAME_NO_LETTER
-        } else if (name.length !in PlannerRules.TITLE_MIN..PlannerRules.TITLE_MAX) {
+        } else if (name.length !in PlannerRules.TITLE_MIN..PlannerRules.TITLE_MAX && !(d.kind.titleOptional && name.isEmpty())) {
             out[AddField.NAME] = AddError.TITLE_LENGTH
         }
         val detail = d.detail.trim()

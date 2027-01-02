@@ -149,6 +149,30 @@ class MapModel {
      * them and marks them once, then sets this back to null; a friend with no point at the site is let go.
      */
     var focusFriend by mutableStateOf<String?>(null)
+    /**
+     * Set to true by the caller that opens the development map (More > "פיתוח", the debug intent), right before it
+     * goes to the map: that map stays "חי" wherever the phone is (rule 12's check is not made, [LiveEntry.DEV]).
+     * The map route sets it back to false when its screen is closed.
+     */
+    var devEntry by mutableStateOf(false)
+    /**
+     * The depth of the stack at which a "תכנון מסלול" opened from a map in "צפייה" stands; -1 when there is none.
+     * Written by the map route only: set when "ניווט" is tapped there, taken back whenever a map is on the screen.
+     * The plan screen asks [planOnly].
+     */
+    var viewPlanDepth by mutableStateOf(-1)
+        internal set
+
+    /**
+     * For the plan screen standing at [depth] of the stack (ShellState.depth): true when it was opened from a map
+     * in "צפייה", and so plans between two points without my position and without "התחל ניווט" (spec 04, rule 12).
+     */
+    fun planOnly(depth: Int): Boolean = LiveGate.planOnly(viewPlanDepth, depth)
+    /**
+     * How the map standing at a depth of the stack and showing a site was opened (depth, site, entry): the map route
+     * keeps it here while its screen is in the stack, so a map covered by another screen comes back as it was.
+     */
+    var entryKept: Triple<Int, String, LiveEntry>? = null
     internal var stamp = Long.MIN_VALUE
     internal var heightsRead = false
     /** The pack of [site] the map was read from (MapFiles.signature): written again or removed since, it is read again. */

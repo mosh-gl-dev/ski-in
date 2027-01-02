@@ -86,7 +86,7 @@ class Community(ts.Base):
                            ({'kind': 'tip', 'name': 'Go early', 'detail': 'short'}, 'bad_detail'),
                            ({'kind': 'parking', 'name': 'Park', 'detail': ''}, 'bad_detail'),
                            ({'kind': 'rent', 'name': 'Shop'}, 'need_point'),
-                           ({'kind': 'photo', 'name': 'x'}, 'bad_kind')):
+                           ({'kind': 'video', 'name': 'x'}, 'bad_kind')):
             s, b = self.call('POST', '/v1/sites/%s/items' % ISCHGL, dict(base if body['kind'] != 'rent' else {}, **body), tok)
             self.assertEqual((s, b['error']), (400, code), body)
         # a tip needs no point; a rental shop's detail is optional; a price of 25 is taken

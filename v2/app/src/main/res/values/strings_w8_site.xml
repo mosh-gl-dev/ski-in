@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "מידע על אתר" (spec 07): the bar of piste colours and the report of a wrong item; and the ways between the
+     partner tab, "הוספת מידע" and "התרומות שלי" (spec 07 and 08). The spec's own wordings are marked; the rest
+     are ours. -->
+<resources>
+    <!-- spec 07: the bar and its label -->
+    <string name="w8_split_title">המסלולים לפי צבע</string>
+    <string name="w8_split_unverified">החלוקה עוד לא אומתה</string>
+    <!-- one colour of the legend. %1$s: the colour's name; %2$d: its percent -->
+    <string name="w8_split_share">%1$s \u2066%2$d%%\u2069</string>
+    <!-- what a screen reader says of the bar. %1$s: the colours and their percents -->
+    <string name="w8_split_read">המסלולים לפי צבע: %1$s</string>
+
+    <!-- the report of a wrong item (spec 07, open question: a long press on an item) -->
+    <string name="w8_report_title">דווח על פריט שגוי</string>
+    <string name="w8_report_hint">לחיצה ארוכה על פריט: דיווח על פריט שגוי</string>
+    <string name="w8_report_what">מה לא נכון?</string>
+    <string name="w8_report_wrong">מידע שגוי</string>
+    <string name="w8_report_old">לא מעודכן</string>
+    <string name="w8_report_closed">המקום נסגר</string>
+    <string name="w8_report_offensive">תוכן פוגעני</string>
+    <string name="w8_report_send">שלח דיווח</string>
+    <string name="w8_report_note">הדיווח עובר לבדיקה. הפריט נשאר בדף עד שנבדוק.</string>
+    <string name="w8_report_done">קיבלנו. נבדוק את הפריט</string>
+    <string name="w8_report_offline">אין קליטה. נסה שוב כשתחזור קליטה</string>
+    <string name="w8_report_failed">לא הצלחנו לשלוח</string>
+    <string name="w8_report_again">כבר דיווחת על הפריט הזה</string>
+
+    <!-- spec 07, "הוספת מידע": the link under the points line -->
+    <string name="w8_partner_join">הצטרף לתוכנית השותפים</string>
+
+    <!-- the partner tab (spec 08) -->
+    <string name="w8_partner_label">תוכנית השותפים</string>
+    <string name="w8_partner_head">היה שותף בסקי-אין</string>
+    <string name="w8_partner_text">מוסיפים מידע על אתרי סקי וצוברים נקודות שותף על מידע חדש שאושר. ההרשמה לתוכנית עוד לא נפתחה. הנקודות שצברת נשמרות על שמך.</string>
+    <!-- spec 08: the row of who sent at least one item. %1$s: the points, with a thousands separator -->
+    <string name="w8_partner_mine">התרומות שלי · \u2066%1$s\u2069 נקודות</string>
+    <string name="w8_partner_all">כל התרומות</string>
+    <string name="w8_partner_what">מה להוסיף עכשיו</string>
+    <!-- a suggestion for a site I skied at. %1$s: the site's name -->
+    <string name="w8_partner_site">הוסף מידע על %1$s</string>
+    <string name="w8_partner_site_why">גלשת שם</string>
+    <!-- spec 08: the one general card when there is no suggestion -->
+    <string name="w8_partner_any">הוסף מידע על אתר שגלשת בו</string>
+    <string name="w8_partner_any_why">בחר אתר, ובדף שלו הוסף מסעדה, השכרת ציוד או טיפ</string>
+    <string name="w8_partner_add">הוסף</string>
+    <!-- spec 08, under the list of items -->
+    <string name="w8_partner_note">נקודות על תוכן שבבדיקה נוספות רק אחרי שהוא מאושר.</string>
+</resources>

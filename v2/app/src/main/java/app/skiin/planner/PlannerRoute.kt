@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -39,6 +40,7 @@ import app.skiin.core.planner.Plan
 import app.skiin.core.planner.PlanBuilder
 import app.skiin.core.planner.PlanShelf
 import app.skiin.core.planner.PlanText
+import app.skiin.core.planner.PlanWire
 import app.skiin.core.planner.PlannerRules
 import app.skiin.core.planner.SavedPlan
 import app.skiin.core.planner.Trip
@@ -149,24 +151,65 @@ fun PlannerRoute(site: String?, exits: PlannerExits) {
     val budget = plan?.let { Budget.of(it, planned.copy(adults = trip.adults, children = trip.children)) }
 
     var shelf by remember { mutableStateOf(emptyList<SavedPlan>()) }
-    LaunchedEffect(Unit) { shelf = withContext(Dispatchers.IO) { PlannerStore.saved(context) } }
+    // read again when plans of the account came from the server (a new phone, a move): see [PlanSync]
+    val synced by PlanSync.changed.collectAsState()
+    LaunchedEffect(synced) { shelf = withContext(Dispatchers.IO) { PlannerStore.saved(context) } }
+    // what waits for the server goes now; with no account on the phone nothing is sent and none is made
+    LaunchedEffect(Unit) { PlanSync.resend(context) }
     val savedSame = shelf.firstOrNull { it.trip.saveKey != null && it.trip.saveKey == trip.saveKey }
     val news = savedSame != null && savedSame.rev.isNotEmpty() && community.problem == null && page != null && page.rev != savedSame.rev
     var confirmDrop by remember { mutableStateOf<SavedPlan?>(null) }
+    // the question of the 10 plans was asked by "שתף את התוכנית": after "כן" the plan is saved and then shared
+    var dropForShare by remember { mutableStateOf(false) }
+    var sharing by remember { mutableStateOf(false) }
     var showMine by remember { mutableStateOf(false) }
     val forecast = rememberForecast(trip.site)
     val today = remember { LocalDate.now() }
 
     val scope = rememberCoroutineScope()
+    val name = s?.let { SiteText.title(it) } ?: ""
+
+    /** The plan as it is on the screen now, with what its page on the server shows ([PlanWire]). */
+    fun snapshot(): SavedPlan {
+        val now = System.currentTimeMillis()
+        val rev = page?.rev ?: ""
+        val body = PlanWire.body(
+            trip, plan?.days.orEmpty(), plan?.gear, budget, name, s?.let { SiteText.country(it) } ?: "", page?.currency, now, rev,
+        )
+        return SavedPlan(trip, now, rev, body)
+    }
+
     fun doSave() {
-        val p = SavedPlan(trip, System.currentTimeMillis(), page?.rev ?: "")
+        val p = snapshot()
         scope.launch {
             shelf = withContext(Dispatchers.IO) { PlannerStore.save(context, p) }
+            // to the server now, or when reception returns ("השמירה מסתנכרנת כשהקליטה חוזרת")
+            PlanSync.saved(context)
             Toast.makeText(context, R.string.plan_saved, Toast.LENGTH_SHORT).show()
         }
     }
 
-    val name = s?.let { SiteText.title(it) } ?: ""
+    /** "שומר ופותח את חלון השיתוף של אנדרואיד עם קישור לתוכנית"; without reception nothing opens and the plan stays saved. */
+    fun doShare(shown: Plan) {
+        if (sharing) return
+        val p = snapshot()
+        val key = p.trip.saveKey ?: return
+        sharing = true
+        scope.launch {
+            try {
+                shelf = withContext(Dispatchers.IO) { PlannerStore.save(context, p) }
+                when (val end = withContext(Dispatchers.IO) { PlanSync.share(context, key) }) {
+                    is ShareEnd.Link -> share(context, shown, name, budget, page?.currency, end.url)
+                    ShareEnd.Offline -> Toast.makeText(context, R.string.plan_share_offline, Toast.LENGTH_LONG).show()
+                    is ShareEnd.Failed ->
+                        Toast.makeText(context, end.he.ifEmpty { context.getString(R.string.plan_share_failed) }, Toast.LENGTH_LONG).show()
+                }
+            } finally {
+                sharing = false
+            }
+        }
+    }
+
     PlannerScreen(
         PlannerView(
             trip = trip,
@@ -198,12 +241,18 @@ fun PlannerRoute(site: String?, exits: PlannerExits) {
             adults = { trip = trip.withAdults(it) },
             children = { trip = trip.withChildren(it) },
             level = { trip = trip.copy(level = it) },
-            save = { confirmDrop = PlanShelf.wouldDrop(shelf, SavedPlan(trip)) ?: run { doSave(); null } },
-            // "שומר ופותח את חלון השיתוף": saved first, unless saving would need the question of the 10 plans
+            save = {
+                dropForShare = false
+                confirmDrop = PlanShelf.wouldDrop(shelf, SavedPlan(trip)) ?: run { doSave(); null }
+            },
+            // "שומר ופותח את חלון השיתוף": saved first, after the question of the 10 plans when saving needs it
             share = {
                 plan?.let {
-                    if (!PlanShelf.isSaved(shelf, trip) && PlanShelf.wouldDrop(shelf, SavedPlan(trip)) == null) doSave()
-                    share(context, it, name, budget, page?.currency)
+                    val drop = PlanShelf.wouldDrop(shelf, SavedPlan(trip))
+                    if (drop == null) doShare(it) else {
+                        dropForShare = true
+                        confirmDrop = drop
+                    }
                 }
             },
             add = { trip.site?.let { exits.add(it, null) } },
@@ -217,7 +266,12 @@ fun PlannerRoute(site: String?, exits: PlannerExits) {
     )
     confirmDrop?.let { old ->
         AskDialog(
-            stringResource(R.string.plan_full_title), stringResource(R.string.plan_full_ok), { confirmDrop = null; doSave() },
+            stringResource(R.string.plan_full_title), stringResource(R.string.plan_full_ok),
+            {
+                confirmDrop = null
+                val shown = plan
+                if (dropForShare && shown != null) doShare(shown) else doSave()
+            },
             stringResource(R.string.plan_full_cancel), { confirmDrop = null },
         ) { DialogText(stringResource(R.string.plan_full_body, label(old, catalog?.site(old.trip.site ?: "")?.let { SiteText.title(it) }))) }
     }
@@ -271,10 +325,10 @@ private fun pickDate(ctx: Context, at: LocalDate, min: LocalDate, max: LocalDate
 }
 
 /**
- * "שתף את התוכנית": the Android share sheet with the plan in words (site, dates, people, days, budget). There is no
- * plan page on the server yet, so no link; the text holds no position.
+ * "שתף את התוכנית": the Android share sheet with the plan in words (site, dates, people, days, budget) and the
+ * address of its read-only page ([link], from the server). The text holds no position.
  */
-private fun share(ctx: Context, plan: Plan, siteName: String, budget: Budget?, currency: String?) {
+private fun share(ctx: Context, plan: Plan, siteName: String, budget: Budget?, currency: String?, link: String) {
     val t = plan.trip
     val days = plan.days.joinToString("\n") { d ->
         val lunch = (d.lunch as? Lunch.At)?.item?.name
@@ -288,7 +342,7 @@ private fun share(ctx: Context, plan: Plan, siteName: String, budget: Budget?, c
     val range = "${t.from?.format(shortDate)}–${t.to?.format(shortDate)}"
     val text = ctx.getString(
         R.string.plan_share_text, siteName, range, t.skiDays.toString(), t.adults.toString(), t.children.toString(),
-        listOfNotNull(days, total).joinToString("\n"),
+        listOfNotNull(days, total, ctx.getString(R.string.plan_share_link, link)).joinToString("\n"),
     )
     val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
     ctx.startActivity(Intent.createChooser(send, ctx.getString(R.string.plan_share_chooser)))

@@ -60,6 +60,8 @@ sealed interface Dest {
     data class AddInfo(val site: String, val kind: String? = null) : Dest
     /** "התרומות שלי" (spec 08): everything I sent, its state and the points. */
     data object MyItems : Dest
+    /** The partner screen opened over another screen ("הצטרף לתוכנית השותפים" of "הוספת מידע"), with a back button. */
+    data object Partner : Dest
     /** "מפות ואחסון" (spec 11): the map packs per country. */
     data object Packs : Dest
     /** "איפה אתה גולש בעיקר" (spec 11): the fourth step of the first run ([firstRun]), or opened from "מפות ואחסון". */

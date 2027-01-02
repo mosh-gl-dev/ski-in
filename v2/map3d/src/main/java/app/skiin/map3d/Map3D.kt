@@ -72,7 +72,14 @@ class Map3DController {
     /** The picture changed. Main thread, as [Map3DView.onChanged]. */
     internal fun changed() {
         changes++
+        moves++
     }
+
+    /** [changes] as a plain number: asking for [centreGround] must not make the asker follow the camera. */
+    private var moves = 0
+    private var centreAt = -1
+    private var centre: Pair<Double, Double>? = null
+    private val centreXyz = DoubleArray(3)
 
     private fun on(f: (Map3DView) -> Unit) {
         val v = view
@@ -91,6 +98,23 @@ class Map3DController {
      * main thread, where the gestures move the camera.
      */
     fun look(): Look? = view?.camera?.let { Look(it.targetX, it.targetY, it.distance, Math.toDegrees(it.yaw)) }
+
+    /**
+     * The ground point under the middle of the view, in site metres (east, north): where a cross drawn in the middle
+     * of the map stands. Not [look]: in a tilted view the point the camera turns about is not the ground under the
+     * middle of the screen ([MapCamera.centreGround]). Null before the view and its ground exist. The sight line is
+     * followed only when the picture changed since the last call; otherwise the last answer is given again. Main
+     * thread.
+     */
+    fun centreGround(): Pair<Double, Double>? {
+        val cam = view?.camera ?: return null
+        if (!cam.hasGround) return null
+        if (centreAt != moves) {
+            centre = if (cam.centreGround(centreXyz)) Pair(centreXyz[0], centreXyz[1]) else null
+            centreAt = moves
+        }
+        return centre
+    }
 
     /** Look at the whole of [route], from far enough to see it and never nearer than [minDistanceM]. */
     fun show(route: MapRoute, minDistanceM: Double) {
@@ -120,6 +144,8 @@ fun Map3D(
     friends: List<Friend> = emptyList(),
     /** My own proposals that wait for a decision; by default what the screen above provides ([LocalPendingOverlay]). */
     pending: PendingOverlay? = LocalPendingOverlay.current,
+    /** How far outside the lines of the site the camera may look, metres: the point picker's "שולי שטח האתר". */
+    reachM: Int = 0,
 ) {
     var view by remember { mutableStateOf<Map3DView?>(null) }
     var tick by remember { mutableIntStateOf(0) }
@@ -171,7 +197,10 @@ fun Map3D(
                     view = v
                 }
             },
-            update = { it.setScene(doc, heights) },
+            update = {
+                it.reachM = reachM
+                it.setScene(doc, heights)
+            },
             modifier = Modifier.fillMaxSize(),
         )
         // names and the skier: 2D over the picture, at the points the camera projects them to. These layers take

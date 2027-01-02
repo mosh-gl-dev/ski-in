@@ -24,7 +24,7 @@ object WipeList {
      * phones keeps (app.skiin.handover): the key a transfer code was shown with, a claim that waits for its answer,
      * a link that waits for the first run, and the notices.
      */
-    val PREFS = listOf("skiin.rec", "skiin.walkie", "skiin.presence", "skiin.notes.sync", "skiin.move")
+    val PREFS = listOf("skiin.rec", "skiin.walkie", "skiin.presence", "skiin.notes.sync", "skiin.move", "skiin.terms.sync")
 
     /** Deletes the folders; false when one of them could not be deleted whole. */
     fun files(filesDir: File, cacheDir: File?): Boolean {

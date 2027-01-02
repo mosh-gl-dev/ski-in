@@ -34,6 +34,9 @@ import java.net.URL
 data class Stored(
     val name: Int, val avatar: Int, val group: Int, val backupDays: Int, val proposals: Int, val points: Int, val push: Int,
     val more: StoredMore = StoredMore(),
+    /** `terms` (1 or 0) and `plans` (a count) of the answer; null from a server that does not give them. */
+    val terms: Int? = null,
+    val plans: Int? = null,
 )
 
 /** What "החשבון שלי" shows of the account on the server. */
@@ -56,6 +59,8 @@ object AccountData {
         return Stored(
             j.optInt("name"), j.optInt("avatar"), j.optInt("group"), j.optInt("backup_days"),
             j.optInt("proposals"), j.optInt("points"), j.optInt("push"), more(ctx),
+            terms = StoredRules.count(j.has("terms"), j.optInt("terms")),
+            plans = StoredRules.count(j.has("plans"), j.optInt("plans")),
         )
     }
 

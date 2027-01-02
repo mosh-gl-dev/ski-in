@@ -77,6 +77,7 @@ private fun kindText(kind: ItemKind): String = stringResource(
         ItemKind.TIP -> R.string.add_kind_tip
         ItemKind.PARKING -> R.string.add_kind_parking
         ItemKind.FIX -> R.string.add_kind_fix
+        ItemKind.PHOTO -> R.string.add_kind_photo
     },
 )
 

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "מפת ההר": the map opened as "חי" that switches to "צפייה" (spec 10, rule 12; spec 04, "אין הרשאת מיקום"). -->
+<resources>
+    <!-- under the name of the site, in place of the data line: the map is shown without my marker -->
+    <string name="w8_map_no_permission">אין הרשאת מיקום</string>
+    <!-- the link beside it: opens the screen of that name -->
+    <string name="w8_map_permissions_link">רשימת בדיקות והרשאות</string>
+    <!-- "תכנון מסלול" opened from a map in "צפייה", before a start point is chosen: planning only, no guidance -->
+    <string name="w8_plan_view_only">המפה במצב צפייה. בחר נקודת מוצא ויעד כדי לתכנן מסלול</string>
+</resources>
